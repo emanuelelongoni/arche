@@ -16,7 +16,7 @@ export function Books() {
       ))}
       <path className="l" d={path([[8, 190], [W - 6, 190]])} />
       {even.map((n, i) => (
-        <rect key={n} className="fq" x={x(i)} y={191} width={17} height={170 / n} />
+        <rect key={n} className="fq edge" x={x(i)} y={191} width={17} height={170 / n} />
       ))}
       <text x={x(0) + 26} y={36}>1 euro</text>
       <text className="tq" x={x(1) + 26} y={150}>⅓</text>

@@ -137,7 +137,7 @@ export function Jewel() {
   );
 }
 
-/** The averages of the first states, of the first two, three, and so on. */
+/** The averages of the first sum, of the first two, three, and so on. A zero counts as a term. */
 function averages(states: number[], count: number) {
   let sum = 0;
   return Array.from({ length: count }, (_, n) => (sum += states[n % states.length]) / (n + 1));
@@ -152,7 +152,7 @@ export function Averages() {
     <Plate
       height={256}
       says="Two zigzag lines of averages. Those of the lamp settle at one half, those of Callet’s sum at two thirds."
-      caption="The averages after one press, two, three and so on up to thirty. For the lamp they close in on ½, and for Callet’s sum with its zeros on ⅔."
+      caption="The averages of the first one, two, three and so on up to thirty sums. For the lamp they close in on ½, and for Callet’s sum with its zeros on ⅔."
     >
       <path className="q" d={`${path([[44, y(0)], [W - 60, y(0)]])}${path([[44, y(1)], [44, y(0)]])}`} />
       <path className="q dash" d={`${path([[44, y(0.5)], [W - 52, y(0.5)]])}${path([[44, y(2 / 3)], [W - 52, y(2 / 3)]])}`} />

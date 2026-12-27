@@ -141,9 +141,9 @@ export function Eighth() {
       says="A globe with a triangle from the North Pole to the equator, a quarter of the way along it and back. All three corners are right angles."
       caption="Three right angles in one triangle. Eight of these cover the globe."
     >
-      <circle className="q" cx={cx} cy={cy} r={r} />
-      <path className="q" d={[-60, -30, 0, 30, 60].map((lat) => front(steps(-180, 180).flatMap((lon) => [at(lat, lon), at(lat, lon + 6)]))).join("")} />
-      <path className="q" d={Array.from({ length: 12 }, (_, n) => front(steps(-90, 90).map((lat) => at(lat, n * 30)))).join("")} />
+      <circle className="l" cx={cx} cy={cy} r={r} />
+      <path className="q firm" d={[-60, -30, 0, 30, 60].map((lat) => front(steps(-180, 180).flatMap((lon) => [at(lat, lon), at(lat, lon + 6)]))).join("")} />
+      <path className="q firm" d={Array.from({ length: 12 }, (_, n) => front(steps(-90, 90).map((lat) => at(lat, n * 30)))).join("")} />
       <path className="glow" d={path(sides.map(flat), true)} />
       <path className="a wide" d={path(sides.map(flat), true)} />
       <path className="a" d={`${mark([at(10, 0), at(10, 10), at(0, 10)])}${mark([at(10, 90), at(10, 80), at(0, 80)])}${mark([at(80, 0), at(76, 45), at(80, 90)])}`} />
@@ -189,7 +189,7 @@ export function Pizza() {
     <Plate
       height={272}
       says="Two slices of pizza held at the crust. The flat one hangs down at the tip. The one that is bent across stays straight along its length."
-      caption="Flat across, it can bend along its length, and the tip drops. Bent across, it has to stay straight."
+      caption="Flat across, it can bend along its length, and the tip drops. Bent most strongly straight across, it stays straight along its length."
     >
       {slice(180, hanging, "flat across")}
       {slice(410, held, "bent across")}

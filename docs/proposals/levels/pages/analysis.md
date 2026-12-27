@@ -1511,7 +1511,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): What the holes of a region do to this question.
    - *For the writer:* Begin the definition of the integral along a path here. It is in no other reading.
 2. **What does a walk round a field know about its inside?** 1 atoms.
-   - *Answer:* Its area, for one thing. If a field is smooth on the loop and in all of its inside, the work once round is the sum of all the small circulations inside, because along every inner line two neighbours cancel. For a field whose curl is 1 everywhere this sum is the area. A planimeter uses this and measures an area by running along its border.
+   - *Answer:* Its area, for one thing. Walk once round a border that does not cross itself, with the inside on your left. If a field is smooth on the border and in all of the inside, the work is the sum of all the small circulations inside, because along every inner line two neighbours cancel. For a field whose curl is 1 everywhere this sum is the area. A planimeter uses this and measures an area by running along its border.
    - *Opening:* There is an instrument with two arms and a small wheel. You lead a pin once round a lake on a map, and the wheel shows the area of the lake. The pin has never been inside. How does the wheel know?
    - *Afterwards the reader can* calculate an area from its border, with a field of curl 1 such as (0, x)
    - *Afterwards the reader can* prove Green's theorem for a rectangle and pass to other regions
@@ -1544,8 +1544,8 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Leads to* [Why do velocities not add?](physics.md#relativity): These equations have one speed in them, and no observer to whom it belongs.
    - *Leads to* [What does parallel transport measure?](physics.md#gauge): The same field as a curvature.
    - *Missing, statement:* Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀). The library holds Maxwell's equations as forms with all constants 1, without the wave.
-   - *Missing, statement:* The four laws for closed surfaces and for loops with a surface in them follow from the four differential laws, and imply them for smooth fields. The page reads the laws as statements about edges, and the library has only the differential form.
-   - *For the writer:* The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
+   - *Missing, statement:* For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it. The page reads the laws as statements about edges, and the library has only the differential form.
+   - *For the writer:* The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. If a loop moves, as a growing circle in a constant magnetic field, the law for it needs a further term. So keep the surfaces fixed. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
 
 <a id="heat-wave"></a>
 

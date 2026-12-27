@@ -46,7 +46,7 @@ theorem certificate :
     (Metric.ball_subset_ball (by norm_num)),disk,?_,?_,?_⟩
   · intro z
     simp [f,pow_two]
-    <;> ring
+    ring
   · intro h
     have a : ((1.5:ℝ) : ℂ) ∈ annulus := by norm_num [annulus]
     have b : -((1.5:ℝ) : ℂ) ∈ annulus := by simpa [annulus] using a

@@ -52,6 +52,7 @@ export default function SpinningBookPage() {
               <p>
                 A phone will do better than a book: it carries a sensor for its own spin. Thrown over a bed, with the free app phyphox recording, it gives a curve like the one under the bench, with your hand and the air in it. <a href="https://arxiv.org/abs/2011.02024">Physicists have done this and published the comparison.</a>
               </p>
+              <p className="lab__small">This text is a draft.</p>
             </div>
           </div>
         </section>

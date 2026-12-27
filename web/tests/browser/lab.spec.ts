@@ -3,7 +3,7 @@ import { open } from "./plates";
 
 /** Lets the book go from three degrees and marks two turnovers, 2.06 seconds apart in the exact motion. */
 async function measure(rig: Locator) {
-  await rig.getByRole("group", { name: "Nudge" }).getByRole("button", { name: "3°" }).click();
+  await rig.getByRole("group", { name: "Nudge" }).getByRole("button", { name: "3°", exact: true }).click();
   await rig.getByRole("button", { name: "Let go" }).click();
   const hit = rig.getByRole("button", { name: /^It turned over/ });
   await rig.page().waitForTimeout(1000);

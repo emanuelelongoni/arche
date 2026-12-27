@@ -32,7 +32,7 @@ export default function LabsPage() {
             </li>
           ))}
         </ul>
-        <p className="lab__wrap lab__small">What happens at these benches is calculated. It can show what a law says, and never whether nature obeys it.</p>
+        <p className="lab__wrap lab__small">What happens at these benches is calculated. It can show what a law says, and never whether nature obeys it. These texts are drafts.</p>
       </main>
     </div>
   );

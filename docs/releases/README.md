@@ -21,7 +21,7 @@ A text that changes after step 4 is read again, and its note renewed. If its mat
 | `lot` | reads the few texts of its batch that were drawn by lot; the others pass when those are approved |
 | `automatic` | is not asked to read it |
 
-A note can send any text to `yours`. It must do so if the text speaks about religion, living people or philosophical positions, or if Astra and Claude did not come to agree about it. A small correction of what is online goes automatically, but never on the route `yours`.
+A note can send any text to `yours`. It must do so if the text speaks about religion, living people or philosophical positions, or if Astra and Claude did not come to agree about it. A small correction of what is online goes automatically, but never on the route `yours`. A text that the owner has judged or commented on before comes back to them when it has changed, whatever its route. In a batch such a text needs its own approval before the batch passes.
 
 A batch is drawn from finished texts only: `python3 tools/release.py draw --name "Raised readings, first batch" --n 7 texts.txt`. The draw spreads over the subjects, and anyone can repeat it from the day and the name. If a comment on a drawn text is of a general kind, search the whole batch, repair what has the same fault, and draw a small new lot. While a comment on any text of a batch is open, the batch does not pass.
 

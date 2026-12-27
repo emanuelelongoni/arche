@@ -187,7 +187,7 @@ readings:
       homs/subgroups-of-a-quotient: The law passes to quotients.
       homs/dividing-out-the-kernel: The last step takes a homomorphism onto $C_p \times C_p$, and the subgroups that contain its kernel.
       fibres/product-size: The size of a product of two subgroups.
-      pid-modules/one-theorem-two-uses-abelian: A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
+      fg-abelian/how-matrix-describe-abelian-group: A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
       subgroups/generate: What commutes with the generators commutes with everything they generate.
     atoms: [grp.order.ore-locally-cyclic, grp.order.lattice-inequalities]
     shows:
@@ -210,9 +210,7 @@ readings:
     exists: dev.grp.order.normal-subgroup-lattice.which-survive
     answer: >-
       The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms
-      carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite
-      subgroups and abelian ones survive intersection but not the join: two of them can generate a group that is
-      infinite, or not abelian.
+      carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. The intersection of one or more finite subgroups is finite, and that of one or more abelian subgroups is abelian. The join is different: two finite subgroups can generate an infinite group, and two abelian ones a group that is not abelian.
     opening: >-
       Two subgroups have a certain property. Has it also the subgroup that they generate? Ask this for being normal,
       being of finite index, being finite and being abelian.
@@ -237,7 +235,8 @@ readings:
       grp.order.finite-index-sublattice-and-core: Part of the statement on finite index.
       grp.order.quotient-isomorphism-of-subgroup-lattices: The subgroups above a normal subgroup, known from the reading on quotients.
     leads:
-      without-distance/how-few-sets-suffice: Open sets allow only finitely many intersections as well. The cosets of the subgroups of finite index are a base of a topology on the group.
+      without-distance/how-few-sets-suffice: The intersection of finitely many open sets is open, and that of infinitely many need not be. In the same way infinitely many subgroups of finite index can have an intersection of infinite index. The cosets of the subgroups of finite index are a base of a topology on the group.
+      two-orders/best-answer: The sentence $f(A) \subseteq B$ if and only if $A \subseteq f^{-1}(B)$ was enough to show that images respect joins. There the same argument covers rounding down and "if, then", and one learns when a map that respects joins must have such a partner.
     note: >-
       The selected proof on finite index settles the normal subgroup inside. For the intersection send $g(H \cap K)$
       to the pair $(gH, gK)$, which loses nothing.

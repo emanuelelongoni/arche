@@ -61,4 +61,49 @@ lemma gather [DecidableEq (commutatorSet G)] (c : commutatorSet G)
       rw [cons,cons,er]
       simp [move,mul_assoc]
 
+open Subgroup
+variable [(center G).FiniteIndex]
+
+lemma reduce (c : commutatorSet G) :
+    ∃ l : List (commutatorSet G), l.length = (center G).index ∧
+      value l = c.val ^ ((center G).index+1) := by
+  obtain ⟨x,y,h⟩ := c.property
+  let d : commutatorSet G := ⟨_,commutator_mem_commutatorSet x (y^2)⟩
+  let e : commutatorSet G := ⟨_,commutator_mem_commutatorSet (y*x*y⁻¹) y⟩
+  refine ⟨d::List.replicate ((center G).index-1) e,?_,?_⟩
+  · simp only [List.length_cons,List.length_replicate]
+    exact Nat.sub_add_cancel index_pos
+  · rw [cons,copies,← h]
+    exact (Shorten.shorten x y).2.symm
+
+lemma shortest [Finite (commutatorSet G)] {g : G} (hg : g ∈ commutator G) :
+    ∃ l : List (commutatorSet G), value l = g ∧
+      l.length ≤ (center G).index * Nat.card (commutatorSet G) := by
+  classical
+  letI : DecidableEq (commutatorSet G) := Classical.typeDecidableEq _
+  letI : BEq (commutatorSet G) := instBEqOfDecidableEq
+  let n := (center G).index
+  obtain ⟨l,hl⟩ := represented hg
+  have p : ∃ k, ∃ w : List (commutatorSet G), value w = g ∧ w.length = k :=
+    ⟨_,l,hl,rfl⟩
+  obtain ⟨w,hw,len⟩ := Nat.find_spec p
+  refine ⟨w,hw,?_⟩
+  have bound (c : commutatorSet G) : w.count c ≤ n := by
+    by_contra! high
+    obtain ⟨r,hr,er⟩ := gather c w (n+1) high
+    obtain ⟨u,hu,eu⟩ := reduce c
+    have e : value (u++r) = g := by rw [app,eu,← er,hw]
+    have min := Nat.find_min' p (show ∃ z : List (commutatorSet G),
+      value z = g ∧ z.length = (u++r).length from ⟨_,e,rfl⟩)
+    rw [List.length_append,hu] at min
+    omega
+  calc
+    _ = ∑ c ∈ w.toFinset, w.count c := w.sum_toFinset_count_eq_length.symm
+    _ ≤ ∑ _c ∈ w.toFinset, n := Finset.sum_le_sum fun c _ => bound c
+    _ = n * w.toFinset.card := by simp [mul_comm]
+    _ ≤ _ := Nat.mul_le_mul_left n (by
+      let : Fintype (commutatorSet G) := Fintype.ofFinite _
+      rw [Nat.card_eq_fintype_card]
+      exact Finset.card_le_univ _)
+
 end Arche.Lessons.Astra.ExtensionsSchurCentreFiniteIndex1.Words

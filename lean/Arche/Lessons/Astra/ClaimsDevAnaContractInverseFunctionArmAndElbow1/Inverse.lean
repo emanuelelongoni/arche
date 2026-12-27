@@ -167,7 +167,7 @@ theorem m3 [CompleteSpace E] [Nontrivial E] {U : Set E} (hU : IsOpen U)
     linarith [(lt_div_iff₀ (by positivity : 0 < 2 * ‖B‖)).mp hy, B.le_opNorm (y - f a)]
   have hequiv (x : E) : S x = x ↔ f x = y := by
     simp [S, step, sub_eq_zero]
-    <;> exact eq_comm
+    exact eq_comm
   obtain ⟨p,hp,hfix,hu,ht⟩ := converge hr S hm hlip
   exact ⟨hm,hlip,hequiv,p,hp,hfix,(hequiv p).mp hfix,hu,
     fun z hz hz' => hu z hz ((hequiv z).mpr hz'),ht⟩

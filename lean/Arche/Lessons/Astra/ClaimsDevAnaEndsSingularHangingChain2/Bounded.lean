@@ -98,10 +98,10 @@ lemma unique (s : Sol u p) (t : Sol v q) (a : u 1 = v 1) (b : p 1 = q 1) :
     apply max_le
     · rw [dist_eq_norm, ← sub_div,norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_pos yp,
           div_eq_inv_mul, ← dist_eq_norm]
-      exact mul_le_mul ((one_div_le_one_div_of_le xp hy.1.le |>.trans (by simp)).trans
+      exact mul_le_mul ((show y⁻¹ ≤ x⁻¹ by simpa using one_div_le_one_div_of_le xp hy.1.le).trans
         (le_max_left _ _)) (le_max_right _ _) dist_nonneg (by positivity)
     · rw [dist_eq_norm, ← mul_sub,norm_mul,norm_neg,← dist_eq_norm]
-      exact mul_le_mul (by norm_num; exact le_max_right _ _) (le_max_left _ _) dist_nonneg (by positivity)
+      exact mul_le_mul (by norm_num) (le_max_left _ _) dist_nonneg (by positivity)
   have d {u p : ℝ → ℂ} (s : Sol u p) (y) (hy : y ∈ D) :
       HasDerivWithinAt (fun y => (u y,p y)) (F y (u y,p y)) D y :=
     (s y hy).1.prodMk (s y hy).2
@@ -117,3 +117,51 @@ lemma unique (s : Sol u p) (t : Sol v q) (a : u 1 = v 1) (b : p 1 = q 1) :
     (fun y hy => (d t y (sub (Ioc_subset_Icc_self hy))).mono_of_mem_nhdsWithin (nh y hy))
     (fun _ _ => mem_univ _) (by simp [a,b])
   exact congrArg Prod.fst (eq (left_mem_Icc.mpr hx.2))
+
+lemma scale (t : Sol v q) (c : ℂ) : Sol (fun x => c * v x) (fun x => c * q x) := by
+  intro x hx
+  constructor
+  · convert (t x hx).1.const_mul c using 1; ring
+  · convert (t x hx).2.const_mul c using 1; ring
+
+theorem certificate (u du v dv : ℝ → ℂ)
+    (su : ∀ x ∈ D, HasDerivWithinAt u (du x) D x ∧
+      HasDerivWithinAt (fun y : ℝ => (y:ℂ) * du y) (-5 * u x) D x)
+    (sv : ∀ x ∈ D, HasDerivWithinAt v (dv x) D x ∧
+      HasDerivWithinAt (fun y : ℝ => (y:ℂ) * dv y) (-5 * v x) D x)
+    (bu : Bdd u) (bv : Bdd v) :
+    (∀ x ∈ D, (x:ℂ) * (u x * dv x - du x * v x) = 0) ∧
+    ((∃ c : ℂ, ∀ x ∈ D, u x = c * v x) ∨ (∃ c : ℂ, ∀ x ∈ D, v x = c * u x)) := by
+  let p := fun x : ℝ => (x:ℂ) * du x
+  let q := fun x : ℝ => (x:ℂ) * dv x
+  have s : Sol u p := by
+    intro x hx
+    rw [show p x / x = du x by unfold p; have := hx.1; field_simp]
+    exact su x hx
+  have t : Sol v q := by
+    intro x hx
+    rw [show q x / x = dv x by unfold q; have := hx.1; field_simp]
+    exact sv x hx
+  have w := wronskian s t bu bv
+  constructor
+  · intro x hx
+    have e := w x hx
+    unfold p q at e
+    linear_combination e
+  have e := w 1 ⟨zero_lt_one,le_rfl⟩
+  by_cases h : v 1 ≠ 0
+  · left
+    refine ⟨u 1 / v 1, unique s (scale t _) (by field_simp) ?_⟩
+    dsimp only
+    field_simp
+    linear_combination -e
+  by_cases j : q 1 ≠ 0
+  · left
+    refine ⟨p 1 / q 1, unique s (scale t _) ?_ (by field_simp)⟩
+    dsimp only
+    field_simp
+    linear_combination e
+  · right
+    exact ⟨0,unique t (scale s 0) (by simp [not_ne_iff.mp h]) (by simp [not_ne_iff.mp j])⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Bounded

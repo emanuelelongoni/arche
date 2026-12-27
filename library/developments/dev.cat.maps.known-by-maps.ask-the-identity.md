@@ -6,6 +6,7 @@ commission: the reading "known-by-maps" of the inquiry "through-maps" in docs/pr
 checks: dev.cat.maps.known-by-maps.ask-the-identity/checks/
 mathematics: dev.cat.maps.known-by-maps.ask-the-identity/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

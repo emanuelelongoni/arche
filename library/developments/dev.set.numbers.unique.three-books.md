@@ -6,6 +6,7 @@ commission: the reading "only-one-line" of the inquiry "numbers" in docs/proposa
 checks: dev.set.numbers.unique.three-books/checks/
 mathematics: dev.set.numbers.unique.three-books/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

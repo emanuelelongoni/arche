@@ -6,6 +6,7 @@ commission: the reading "group-category" of the inquiry "through-maps" in docs/p
 checks: dev.cat.maps.isomorphisms-torsor.which-does-nothing/checks/
 mathematics: dev.cat.maps.isomorphisms-torsor.which-does-nothing/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

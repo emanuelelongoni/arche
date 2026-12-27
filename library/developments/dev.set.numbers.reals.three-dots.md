@@ -6,6 +6,7 @@ commission: the reading "filling-the-gaps" of the inquiry "numbers" in docs/prop
 checks: dev.set.numbers.reals.three-dots/checks/
 mathematics: dev.set.numbers.reals.three-dots/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

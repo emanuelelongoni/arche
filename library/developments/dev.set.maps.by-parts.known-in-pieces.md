@@ -6,6 +6,7 @@ commission: the reading "parts" of the inquiry "maps" in docs/proposals/levels, 
 checks: dev.set.maps.by-parts.known-in-pieces/checks/
 mathematics: dev.set.maps.by-parts.known-in-pieces/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

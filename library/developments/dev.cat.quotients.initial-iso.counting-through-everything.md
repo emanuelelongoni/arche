@@ -6,6 +6,7 @@ commission: the reading "what-end-category" of the inquiry "uniqueness" in docs/
 checks: dev.cat.quotients.initial-iso.counting-through-everything/checks/
 mathematics: dev.cat.quotients.initial-iso.counting-through-everything/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

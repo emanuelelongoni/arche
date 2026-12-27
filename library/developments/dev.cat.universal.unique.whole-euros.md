@@ -6,6 +6,7 @@ commission: the reading "best-approximation" of the inquiry "best-solution" in d
 checks: dev.cat.universal.unique.whole-euros/checks/
 mathematics: dev.cat.universal.unique.whole-euros/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "why-products-unique-what-sense" of the inquiry "uniquen
 checks: dev.cat.families.regroup.brackets/checks/
 mathematics: dev.cat.families.regroup.brackets/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "when-categories-same" of the inquiry "same-everywhere" 
 checks: dev.cat.adjunction.equivalence.what-a-computer-misses/checks/
 mathematics: dev.cat.adjunction.equivalence.what-a-computer-misses/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

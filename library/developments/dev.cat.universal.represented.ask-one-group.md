@@ -6,6 +6,7 @@ commission: the reading "one-object-answers" of the inquiry "best-solution" in d
 checks: dev.cat.universal.represented.ask-one-group/checks/
 mathematics: dev.cat.universal.represented.ask-one-group/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

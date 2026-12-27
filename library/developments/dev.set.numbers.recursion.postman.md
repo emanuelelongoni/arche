@@ -6,6 +6,7 @@ commission: the reading "counting-on" of the inquiry "numbers" in docs/proposals
 checks: dev.set.numbers.recursion.postman/checks/
 mathematics: dev.set.numbers.recursion.postman/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "no-best" of the inquiry "best-solution" in docs/proposa
 checks: dev.cat.universal.best-quotient.no-best-clock/checks/
 mathematics: dev.cat.universal.best-quotient.no-best-clock/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

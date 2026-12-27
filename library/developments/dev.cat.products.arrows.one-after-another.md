@@ -6,6 +6,7 @@ commission: the reading "what-maps-must-do" of the inquiry "through-maps" in doc
 checks: dev.cat.products.arrows.one-after-another/checks/
 mathematics: dev.cat.products.arrows.one-after-another/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

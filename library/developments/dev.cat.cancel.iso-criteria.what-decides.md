@@ -6,6 +6,7 @@ commission: the reading "what-can-cancelled" of the inquiry "through-maps" in do
 checks: dev.cat.cancel.iso-criteria.what-decides/checks/
 mathematics: dev.cat.cancel.iso-criteria.what-decides/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "arithmetic" of the inquiry "numbers" in docs/proposals/
 checks: dev.set.numbers.laws.same-step/checks/
 mathematics: dev.set.numbers.laws.same-step/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

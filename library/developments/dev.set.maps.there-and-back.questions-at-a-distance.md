@@ -6,6 +6,7 @@ commission: the reading "there-and-back" of the inquiry "maps" in docs/proposals
 checks: dev.set.maps.there-and-back.questions-at-a-distance/checks/
 mathematics: dev.set.maps.there-and-back.questions-at-a-distance/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

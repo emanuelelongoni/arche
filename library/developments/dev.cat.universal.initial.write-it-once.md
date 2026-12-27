@@ -6,6 +6,7 @@ commission: the reading "category-of-solutions" of the inquiry "best-solution" i
 checks: dev.cat.universal.initial.write-it-once/checks/
 mathematics: dev.cat.universal.initial.write-it-once/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

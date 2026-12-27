@@ -6,6 +6,7 @@ commission: the reading "what-natural" of the inquiry "same-everywhere" in docs/
 checks: dev.cat.natural.power-maps.a-rule-for-everyone/checks/
 mathematics: dev.cat.natural.power-maps.a-rule-for-everyone/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "least" of the inquiry "numbers" in docs/proposals/level
 checks: dev.set.numbers.least.nobody-in-the-middle/checks/
 mathematics: dev.set.numbers.least.nobody-in-the-middle/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-can-pair-encode" of the inquiry "uniqueness" in do
 checks: dev.cat.pairing.cantor.one-number-two-answers/checks/
 mathematics: dev.cat.pairing.cantor.one-number-two-answers/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "choose" of the inquiry "maps" in docs/proposals/levels,
 checks: dev.set.maps.choice.hats-in-a-line/checks/
 mathematics: dev.set.maps.choice.hats-in-a-line/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

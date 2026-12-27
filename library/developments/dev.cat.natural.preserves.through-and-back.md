@@ -6,6 +6,7 @@ commission: the reading "what-functor" of the inquiry "same-everywhere" in docs/
 checks: dev.cat.natural.preserves.through-and-back/checks/
 mathematics: dev.cat.natural.preserves.through-and-back/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

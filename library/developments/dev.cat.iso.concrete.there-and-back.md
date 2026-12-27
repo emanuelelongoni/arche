@@ -6,6 +6,7 @@ commission: the reading "when-same" of the inquiry "through-maps" in docs/propos
 checks: dev.cat.iso.concrete.there-and-back/checks/
 mathematics: dev.cat.iso.concrete.there-and-back/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

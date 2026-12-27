@@ -6,6 +6,7 @@ commission: the reading "forget" of the inquiry "maps" in docs/proposals/levels,
 checks: dev.set.maps.quotient.what-a-map-forgets/checks/
 mathematics: dev.set.maps.quotient.what-a-map-forgets/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

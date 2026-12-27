@@ -14,7 +14,8 @@ function arrow(svg, [x1, y1], [x2, y2], r, bend, letter, cls = "") {
   const ax = x1 + r * Math.cos(from), ay = y1 + r * Math.sin(from), bx = x2 - (r + 11) * Math.cos(to), by = y2 - (r + 11) * Math.sin(to);
   S("path", { d: `M${ax},${ay} Q${cx},${cy} ${bx},${by}`, class: `way ${cls}` }, svg);
   head(svg, bx, by, to, `tip ${cls}`);
-  S("text", { x: (x1 + x2) / 2 + (bend + Math.sign(bend) * 17) * nx, y: (y1 + y2) / 2 + (bend + Math.sign(bend) * 17) * ny, class: "letter" }, svg).textContent = letter;
+  const far = bend + Math.sign(bend) * (21 + 7 * Math.abs(nx) * (letter.length - 1));
+  S("text", { x: (x1 + x2) / 2 + far * nx, y: (y1 + y2) / 2 + far * ny, class: "letter" }, svg).textContent = letter;
 }
 /** An arrow from a circle back to itself, above it. */
 function loop(svg, [x, y], r, letter, cls = "", up = -1) {
@@ -79,7 +80,7 @@ export const pieces = {
   },
 
   futures(box) {
-    const m = X.six, more = X.words("01", 3), two = [2, 5];
+    const m = X.six, more = X.words("01", 3), two = [0, 2];
     const rows = el('<div class="six"></div>'), grid = el('<div class="after"></div>'), says = line();
     const put = [0, 1].map((k) => {
       const r = el(`<div><span>${k ? "Second note" : "First note"}</span></div>`);
@@ -172,7 +173,7 @@ export const pieces = {
       shelf.replaceChildren(...all.map((k) => {
         const d = el(`<div class="${k === key ? "now" : ""}"></div>`);
         if (k in found) {
-          const s = picture(d, "0 0 100 200", `The table ${k}`);
+          const s = picture(d, "0 25 100 150", `The table ${k}`);
           k.split(",").forEach((t, q) => S("line", { x1: 12, y1: py(q), x2: 88, y2: py(+t), class: `thread t${q}` }, s));
           d.append(el(`<span>${found[k] || "nothing"}</span>`));
         }
@@ -194,7 +195,7 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       at.forEach((p, q) => arrow(svg, p, at[(q + 1) % 4], 34, q === 3 ? 14 : 1, q === 3 ? "a, b" : "a"));
-      [0, 1, 2].forEach((q) => S("text", { x: at[q][0] + (q === 0 ? -62 : 62), y: at[q][1] + 1, class: "letter" }, svg).textContent = "b ↺");
+      [0, 1, 2].forEach((q) => S("text", { x: at[q][0] + (q === 0 ? -70 : 70), y: at[q][1] + 1, class: "letter" }, svg).textContent = "b ↺");
       at.forEach((p, q) => note(svg, p, 34, q + 1, { on: on.includes(q) }));
       const k = word.length;
       says.innerHTML = inline(on.length === 1 ? `Only the note $${on[0] + 1}$ is possible, after ${times(k, "letter", "letters")}: $${word}$. ${k === best ? "Fewer are not enough." : "It can be done with fewer."}` : k ? `${times(k, "letter", "letters")}: $${word.length > 18 ? `\\dots ${word.slice(-18)}` : word}$. ${on.length} notes are still possible.` : "All four notes are possible.");

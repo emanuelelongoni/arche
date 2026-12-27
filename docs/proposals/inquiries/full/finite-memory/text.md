@@ -13,7 +13,7 @@ Somebody reads a number to you over the telephone, in binary, one digit after th
 :::piece voice
 :::
 
-*Hear a digit, then change your sign or leave it.* What a sign shall mean is for you to decide. When the voice stops, answer. With the circles you choose the digits yourself and see one way to do it.
+*Hear a digit, then change your sign or leave it.* What a sign shall mean is for you to decide. When the voice stops, answer. Try the sheet first. The circles show one way to do it, and there you choose the digits yourself.
 
 In the decimal system one looks at the end of a number in order to know whether it is divisible by $2$, $4$ or $5$. Perhaps the last few digits are enough here too?
 
@@ -46,7 +46,7 @@ A *machine* has finitely many *notes*. One of them is the note at the beginning,
 A word is any finite row of letters from a finite alphabet, also the empty one. Here the letters are $0$ and $1$. The empty row counts as the number $0$, and noughts in front do no harm.
 
 :::try both
-Now the voice reads a number, and you shall say whether it is divisible by $3$ *and* by $5$. A friend sits beside you. How do you do it together, and how many notes would one person need alone? What changes if the question is "by $3$ *or* by $5$"? What if it is "*not* by $3$"?
+Now the voice reads a number, and you shall say whether it is divisible by $3$ *and* by $5$. A friend sits beside you. How do you do it together, and how many notes would one person need alone? What changes if one asks for "or" in place of "and"? What if somebody only wants to know whether it is *not* divisible by $3$?
 +++ Ours
 You note the remainder for $3$, the friend that for $5$. At the end both must say yes. One person alone can write both notes side by side on one sheet, and there are $3 \cdot 5 = 15$ pairs. For "or" the pairs are the same, and only the list of those that mean yes is a different one. For "not" one keeps the machine and exchanges the notes that mean yes with all others.
 
@@ -104,7 +104,7 @@ For the second one take the futures themselves as notes. What is the future of $
 :::
 
 :::law The smallest machine
-A set $L$ of words can be recognised by a machine exactly if its words, and all others, have only finitely many different futures. Then the number of futures is the smallest possible number of notes.
+A set $L$ of words can be recognised by a machine exactly if all words together have only finitely many different futures. Then the number of futures is the smallest possible number of notes.
 :::
 
 John Myhill and Anil Nerode proved this in Chicago in 1957. It answers our question, in a way. It also turns it round: a memory is not a record of the past. *To remember is to have an opinion about the future.*
@@ -550,7 +550,7 @@ The most complicated set in the world becomes simple if one may leave out letter
 
 Take a single letter, a stroke. Let $L$ consist of all rows of $n$ strokes for which there is an odd perfect number that is at most $n$. A number is perfect if it is the sum of its smaller divisors, like $6 = 1 + 2 + 3$. Whether there is an odd one is not known. If there is none, $L$ is empty. If there is one, $L$ consists of all rows that are long enough. In both cases there is a machine for $L$, and a very simple one. *It exists, and today nobody can write it down.*
 
-So two finite lists have turned up. The first one decides everything about a machine, and one can work through it, since one knows how long it is. The second one is finite too, but nobody tells us where it ends.
+So two finite lists have turned up. The first one decides whether two machines agree on everything, and one can work through it, since one knows how long it is. The second one is finite too, but nobody tells us where it ends.
 
 # Your turn
 @ What is the note?
@@ -609,7 +609,7 @@ For every machine the numbers of accepted words obey such a rule from some lengt
 
 ## Still open
 
-**Telling two words apart.** Given are two different words with $n$ letters. How many notes does a machine need that says yes to one and no to the other? For some pairs the number grows at least like the logarithm of $n$. On the other side Zachary Chase showed in 2020 that, up to a power of the logarithm, the cube root of $n$ is always enough. A preprint of December 2026 claims the fourth root. Nobody knows what is right between the logarithm and such roots.
+**Telling two words apart.** Given are two different words with $n$ letters. How many notes does a machine need that says yes to one and no to the other? For some pairs the number grows at least like the logarithm of $n$. On the other side Zachary Chase showed in 2020 that, up to a power of the logarithm, the cube root of $n$ is always enough. A preprint of December 2026 claims the same with the fourth root. Nobody knows what is right between the logarithm and such roots.
 
 **Finding the way again.** If a machine with $n$ notes has a word after which only one note is possible, how long must it be? In the ring of four it was $9 = 3^2$. Ján Černý found for every $n$ a machine that needs $(n-1)^2$ letters. He conjectured that this is the worst case. For many kinds of machines it has been proved, and for all of them neither a proof nor a counterexample is known.
 
@@ -622,7 +622,7 @@ For every machine the numbers of accepted words obey such a rule from some lengt
 
 One does not have to ask what has happened, and not even what one knows about it. One asks which endings would still be good. If only finitely many answers occur, however long one listens, these answers are the notes, and no memory can do with fewer. If infinitely many occur, no sheet is large enough. So one proves that something is out of reach by naming infinitely many beginnings, each two of which are told apart by some ending.
 
-What one *does* with the finite memory hardly matters. One may guess, read backwards, walk to and fro, or cut the word into pieces and hand them out. The descriptions become shorter or longer, but the limit stays where it is. Inside it one can find out everything about a machine: whether it ever says yes, whether two of them agree, and whether a sentence about sums is true. For a finite memory must repeat itself, and so a finite list of words decides about all.
+What one *does* with the finite memory hardly matters. One may guess, read backwards, walk to and fro, or cut the word into pieces and hand them out. The descriptions become shorter or longer, but the limit stays where it is. Inside it the great questions have answers that one can find: whether it ever says yes, whether two of them agree, and whether a sentence about sums is true. For a finite memory must repeat itself, and so finitely many steps are enough for each of these questions.
 
 And when one is allowed to forget letters, every set comes inside this limit, even one that nobody can describe. Only the machine is then not always one that we can find.
 :::

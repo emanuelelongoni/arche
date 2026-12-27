@@ -45,12 +45,6 @@ The words "closer and closer" are not enough for a limit. The numbers $1, \tfrac
 Let $d(x, y)$ be the distance of $x$ and $y$. The sequence $x_1, x_2, x_3, \dots$ *converges* to $p$ if for every $\varepsilon > 0$ there is an $N$ such that $d(x_n, p) < \varepsilon$ for all $n \ge N$. One writes $x_n \to p$ and calls $p$ a *limit* of the sequence.
 :::
 
-:::aloud
-$d(x, y)$ | d of x and y
-$\varepsilon$ | epsilon
-$x_n \to p$ | x n tends to p
-:::
-
 So the sums converge to $-1$. We would like to say that $-1$ is *the* limit. But could they converge to $5$ as well?
 
 Suppose that some sequence converges to $p$ and also to $q$. Take a term $x$ far out. It is close to $p$, and it is close to $q$. Then [$p$ and $q$ ought to be close to each other][^third]. If distances deserve their name, a detour is never shorter:
@@ -157,11 +151,6 @@ In a metric space
 Now let $f$ be a map from one metric space to another. We write $d$ for both distances. If $x_n \to p$, we would like to have $f(x_n) \to f(p)$. What must $f$ promise for that?
 
 Somebody names an $\varepsilon > 0$ and wants $f(x_n)$ to be closer to $f(p)$ than $\varepsilon$, for all late $n$. All we know is that $x_n$ is as close to $p$ as we like. So $f$ has to tell us how close is close enough: a $\delta > 0$ such that $d(x, p) < \delta$ implies $d(f(x), f(p)) < \varepsilon$. If it has such an answer for every $\varepsilon$, it is *continuous at* $p$.
-
-:::aloud
-$\delta$ | delta
-$d(f(x), f(p))$ | d of f of x and f of p
-:::
 
 Next, let $x_1, x_2, \dots$ be only a Cauchy sequence. We would like $f(x_1), f(x_2), \dots$ to be one too. But now no $p$ is given at which to ask for $\delta$. We must compare $f(x_m)$ with $f(x_n)$, and both points move.
 

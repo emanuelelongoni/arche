@@ -175,10 +175,6 @@ $$\|f(b) - f(a)\| \le M\,(b - a) .$$
 
 ::live ana-deriv/arrows
 
-:::aloud
-$\|f(b) - f(a)\|$ | the length of f of b minus f of a
-:::
-
 How can one prove this without the mean value theorem? Go along with the walker and check. Allow them a little more, the speed $M + \varepsilon$, and a head start $\varepsilon$. Say that the time $t$ is *good* if up to $t$ everything was in order: for all $s$ from $a$ to $t$
 
 $$\|f(s) - f(a)\| \le (M + \varepsilon)(s - a) + \varepsilon .$$

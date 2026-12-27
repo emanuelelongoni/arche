@@ -148,10 +148,6 @@ Let $u$ be a whole number with $u\,f'(c) \equiv 1 \pmod{p^{2n}}$, and take $h = 
 
 $$f(c) + f'(c)\,h = f(c)\,\bigl(1 - u\,f'(c)\bigr)$$
 
-:::aloud
-$u\,f'(c) \equiv 1 \pmod{p^{2n}}$ | u times f prime of c is congruent to one, modulo p to the two n
-:::
-
 is divisible by $p^{2n}$. So $f(c + h)$ is, too. Since $p$ divides $h$, the slopes $f'(c + h)$ and $f'(c)$ leave the same remainder modulo $p$. So the next step can be made as well.
 
 From $p$ one gets to $p^2$, $p^4$, $p^8$ and so on, beyond every power. Could two walks from the same remainder part? Let $c$ and $c + h$ both be solutions modulo $p^n$, where $p$ divides $h$. Then $p^n$ divides
@@ -195,10 +191,6 @@ No order of the numbers was used, only their size. So it is true [for complex nu
 
 :::atom ana.complex-dynamics.newton | The nearer zero wins
 Let $a \ne b$ be complex numbers, and make the steps of Newton's method for $(z - a)(z - b)$. If the start is nearer to $a$ than to $b$, the walk goes to $a$. If it is nearer to $b$, it goes to $b$. If it is equally far from both, the walk stays on the line in the middle and has no limit, or it reaches the point halfway between $a$ and $b$, where the slope is $0$ and no step can be made.
-:::
-
-:::aloud
-$w \mapsto w^2$ | w goes to w squared
 :::
 
 On the line in the middle $|w| = 1$, and squaring $w$ doubles its angle. Such a walk has no limit. For the step would leave a limit alone, and only the angle $0$ is its own double, but $w = 1$ belongs to no point. You see this if you look for a zero of $x^2 + 1$ among the real numbers. The walk $x' = \tfrac12\left(x - \tfrac1x\right)$ wanders about among the real numbers, unless it comes to $0$ and breaks off. And the real line is just the line in the middle between $i$ and $-i$.

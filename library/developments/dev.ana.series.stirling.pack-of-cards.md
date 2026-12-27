@@ -48,10 +48,6 @@ $$\begin{aligned}f(1) + f(2) + \cdots + f(n) = \int_1^n f(x)\,dx &+ \frac{f(1) +
 [^saw]: ![saw]
   The saw $s$, and below it, drawn larger, functions with the slope $s$ except at the whole numbers: first the one that is $0$ at the whole numbers, called $q$, and then the one with the average $0$, called $b_2$. They have no jumps any more.
 
-:::aloud
-$\int_1^n s(x)\,f'(x)\,dx$ | the integral from one to n of s of x times the slope of f at x
-:::
-
 This is not an approximation. It is exactly true for every $f$ with a continuous slope.
 
 ::drills saw
@@ -131,11 +127,6 @@ From 2 and 4, with $m = 2n$: $2n\,\frac{\pi^2}4\,p_n^2 \to \frac\pi2$, so $\sqrt
 
 :::atom ana.series.stirling | Stirling's formula
 $$\frac{n!}{\sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n} \to 1 .$$
-:::
-
-:::aloud
-$\bigl(\frac ne\bigr)^n$ | n over e, to the power n
-$\sqrt{2\pi n}$ | the root of two pi n
 :::
 
 ::proofs cards

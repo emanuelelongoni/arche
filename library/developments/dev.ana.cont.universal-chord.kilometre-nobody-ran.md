@@ -26,10 +26,6 @@ $$w(x) = T(x + 1) - T(x)$$
 
 minutes. Here $x$ goes from $0$ to $2$. Think of a window that is one kilometre wide. It slides along the way, and $w(x)$ is the time that it shows.
 
-:::aloud
-$w(x) = T(x + 1) - T(x)$ | w of x equals T of x plus one, minus T of x
-:::
-
 First let us cut the way into three kilometres. They take $w(0)$, $w(1)$ and $w(2)$, and
 
 $$w(0) + w(1) + w(2) = T(3) - T(0) = 15 .$$
@@ -74,12 +70,6 @@ Why can the window not jump from $4.9$ to $5.1$? Because a small step of the win
 Let $f$ be a function on a set $D$ of real numbers, and let $x$ be a point of $D$. The function is *continuous at* $x$ if for every $\varepsilon > 0$ there is a $\delta > 0$ such that $|f(y) - f(x)| < \varepsilon$ for all $y$ in $D$ with $|y - x| < \delta$. It is *continuous* if it is continuous at every point of $D$.
 :::
 
-:::aloud
-$\varepsilon$ | epsilon
-$\delta$ | delta
-$|f(y) - f(x)| < \varepsilon$ | the absolute value of f of y minus f of x is less than epsilon
-:::
-
 This says something about $x$ and [its near surroundings][^sequences], and nothing about points far away. For the runner we need an assumption. She never stops, and we take this to mean that she has some slowest pace, say $M$ minutes for a kilometre. Then $|T(y) - T(x)| \le M\,|y - x|$. If $\varepsilon$ is demanded, $\delta = \frac\varepsilon M$ is good enough, at every point. So $T$ is continuous. And [then $w$ is continuous too][^sums].
 
 [^sequences]: One can say the same with sequences: whenever points $x_n$ of $D$ converge to $x$, the values $f(x_n)$ converge to $f(x)$. For distances of any kind this is in [Distances alone](/read/dev.ana.near.limits.distances-alone).
@@ -95,10 +85,6 @@ Let $f$ be continuous on the interval $[a, b]$, which includes its ends. Let $f(
 Walk from the right end back to the left, and stop at the first point where the function is no longer above $c$. In other words, take the *last* point that is not above. But is there a last one? We know [what to do about such a doubt][^sup]: take the least upper bound. Let $S$ be the set of all $x$ in $[a, b]$ with $f(x) \le c$. It contains $a$, and $b$ is an upper bound. So there is $s = \sup S$, and it lies in $[a, b]$.
 
 [^sup]: A least upper bound makes two promises. Nothing in $S$ is above $s$. And whoever goes below $s$, even a little, has something of $S$ above them. In the real numbers every set that is not empty and has an upper bound [has a least one](/read/dev.ana.line.supremum.the-missing-border).
-
-:::aloud
-$\sup S$ | the supremum of S, or: the least upper bound of S
-:::
 
 Now ask how $f(s)$ and $c$ compare.
 

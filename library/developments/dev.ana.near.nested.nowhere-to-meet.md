@@ -79,11 +79,6 @@ For each of them one can ask whether there is always something at the place. We 
 A metric space $X$ is complete exactly if this holds: whenever $A_1 \supseteq A_2 \supseteq A_3 \supseteq \cdots$ are closed subsets of $X$, none of them empty, and their diameters go to $0$, some point lies in all of them.
 :::
 
-:::aloud
-$A_1 \supseteq A_2$ | A one contains A two
-$\infty$ | infinity
-:::
-
 *From footprints to fences.* Let $X$ be complete, and let such sets be given. Leave a footprint inside each fence: choose $x_n$ in $A_n$. From the $N$th on all footprints are inside $A_N$, so they are no farther apart than its diameter. So they settle, and they converge to some $p$. And since $A_N$ is closed and contains all but finitely many of them, it contains $p$. This holds for each $N$.
 
 *From fences to footprints.* Let the test with the fences be passed, and let $x_1, x_2, x_3, \dots$ be a Cauchy sequence. We must [put up fences][^tails].

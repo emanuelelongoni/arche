@@ -55,10 +55,6 @@ $$|I_1| + |I_2| + |I_3| + \cdots ,$$
 where $I_1, I_2, I_3, \dots$ is a finite or endless sequence of bounded intervals that together cover $A$, and $|I|$ is the length of $I$. If each such sum is infinite, $\lambda^*(A) = \infty$. This number is called the *outer length* of $A$.
 :::
 
-:::aloud
-$\lambda^*(A)$ | the outer length of A, or: lambda star of A
-:::
-
 A sequence, but not more. If one could buy an interval for each point, [every set][^points] would be free, for a single point costs nothing.
 
 [^points]: The interval $[x, x]$ has the length $0$. In the [plane or in space](/atom/ana.lebesgue.existence) one covers with boxes, and a box costs its area or its volume. Everything on this page goes in the same way there.
@@ -119,11 +115,6 @@ If $A$ is measurable, so is its complement. If $A_1, A_2, A_3, \dots$ are measur
 $$\begin{aligned}&\lambda^*(A_1 \cup A_2 \cup \cdots) \\ &\quad= \lambda^*(A_1) + \lambda^*(A_2) + \cdots .\end{aligned}$$
 
 Every set of outer length $0$ is measurable.
-:::
-
-:::aloud
-$\lambda^*(T \cap A)$ | the outer length of what T and A have in common
-$T \setminus A$ | T without A
 :::
 
 *Proof.* Only one half has to be shown: the parts of $T$ together do not cost more than $T$. The other half is (1). The complement is clear, because the condition says the same about both sides of a cut.

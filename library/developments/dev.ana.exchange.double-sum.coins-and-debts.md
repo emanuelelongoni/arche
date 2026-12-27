@@ -149,10 +149,6 @@ For all $n$ and $k$ let $|a_{nk}| \le M_k$, and let $M_1 + M_2 + M_3 + \cdots$ h
 $$\lim_{n \to \infty}\ \sum_{k = 1}^\infty a_{nk} = \sum_{k = 1}^\infty a_k .$$
 :::
 
-:::aloud
-$\lim_{n \to \infty} \sum_{k = 1}^\infty a_{nk}$ | the limit, for n to infinity, of the sum over all k of a n k
-:::
-
 So we can settle a debt of our own. [A generous bank][^bank] pays the interest $x$ in $n$ parts. One coin becomes $\left(1 + \frac xn\right)^n$. Multiplied out, this is a sum of heaps, and the heap number $k$ is $\binom nk\frac{x^k}{n^k}$, for $k = 0, 1, 2, \dots$
 
 [^bank]: [What is $e$?](/read/dev.ana.series.e.the-generous-bank) There we could do it by hand for $x = 1$, because no heap was negative and none was larger than $\frac1{k!}$.
@@ -185,10 +181,6 @@ $$T(x) = s(x) + \frac{s(2x)}2 + \frac{s(4x)}4 + \frac{s(8x)}8 + \cdots$$
   The sums of the first one, two and three terms, and dark the sum of ten, for $x$ from $0$ to $1$.
 
 The term with $2^kx$ is never larger than $\frac1{2^k} \cdot \frac12$, and these numbers have a finite sum. So $T$ is continuous. But it has a corner on a corner on a corner. In fact it has a slope at no point at all. (We only quote this.) A ceiling keeps the *heights* together. For the slopes one needs another one.
-
-:::aloud
-$|f_k(x)| \le M_k$ | f k of x has at most the size M k
-:::
 
 ::proofs nearly-everything
 

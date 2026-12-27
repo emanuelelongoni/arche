@@ -75,10 +75,6 @@ $$H_{4n} - \tfrac12H_{2n} - \tfrac12H_n = \left(H_{4n} - H_{2n}\right) + \tfrac1
 The brackets are your own amounts after $4n$ and after $2n$ payments, so both go to $S$. So your friend comes to $S + \frac12S = \frac32S$. (Between $3n$ and $3n + 3$ payments nothing much happens, because the single amounts go to $0$.)
 :::
 
-:::aloud
-$H_{2n} - H_n$ | H two n minus H n
-:::
-
 In the end your friend has exactly one and a half times as much as you.
 
 :::atom ana.series.false-rearrangement | Not true
@@ -146,10 +142,6 @@ $$c_n = a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0 .$$
 
 [^table]: ![table]
   The products $a_ib_k$, with $i$ to the right and $k$ downwards. The partial sums multiplied give the square. The diagonals give the triangle. [Whoever only calculates with series](/read/dev.comb.genfun.operations.series-multiply), and does not ask for a value, multiplies in the same way.
-
-:::aloud
-$c_0 + \cdots + c_n$ | c zero plus and so on up to c n
-:::
 
 If one multiplies the partial sums up to $a_n$ and $b_n$, one gets a *square* of the table. If one adds $c_0 + \cdots + c_n$, one gets a *triangle*. The square has a head start: the part that the triangle does not have yet. Is it worth nothing in the end? If both sums have a value, and one of them converges absolutely, yes.
 

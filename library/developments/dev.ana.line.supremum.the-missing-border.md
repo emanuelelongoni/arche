@@ -79,10 +79,6 @@ If $r^2 < 2$, then $r'$ is larger than $r$, and still $r'^2 < 2$. If $r^2 > 2$, 
 Moreover $(r + 2)^2 > 4$. So the distance of the square from $2$ is less than half of what it was.
 :::
 
-:::aloud
-$r'$ | r prime
-:::
-
 Put all positive fractions into two crowds. In the *lower* crowd are those whose square is less than $2$, and in the *upper* crowd are the others, whose square is greater than $2$. Every positive fraction is in one of them, and each one of the lower crowd is smaller than each one of the upper.
 
 Who is the last of the lower crowd? Nobody, for if $r$ is in it, $r'$ is in it too and is larger. Who is the first of the upper crowd? Nobody, for the same reason. And if we go on with the step, the squares come as close to $2$ as we like, from below and from above. So the two crowds come [as close to each other as we like][^crowds].
@@ -96,10 +92,6 @@ So the gap has no width. And still something is missing: the two crowds have a b
 Let $S$ be a set of numbers. A number $b$ is an *upper bound* of $S$ if $x \le b$ for all $x$ in $S$. It is the *least upper bound* of $S$, written $\sup S$, if it is an upper bound and no smaller number is one.
 
 (*Number* means a number of the system in which we work: here a fraction, and later a real number.)
-:::
-
-:::aloud
-$\sup S$ | the supremum of S, or: the least upper bound of S
 :::
 
 So $s = \sup S$ makes two promises. Nothing in $S$ is above $s$. And whoever goes below $s$, even a little, has something of $S$ above them. The number $s$ may belong to $S$ or not.

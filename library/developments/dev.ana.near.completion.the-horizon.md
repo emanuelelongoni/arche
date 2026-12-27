@@ -31,10 +31,6 @@ Suppose that we add a point $p$ to which the lamps converge. How far is it from 
 
 $$\lim_{n \to \infty}\left|\tfrac1n - \tfrac15\right| = \tfrac15 .$$
 
-:::aloud
-$\lim_{n \to \infty}\left|\tfrac1n - \tfrac15\right|$ | the limit, as n tends to infinity, of the absolute value of one over n minus one fifth
-:::
-
 All the lamps together have decided how far each of them is from a point that does not exist.
 
 Nothing here depends on lamps. Let $X$ be a metric space, and let $x_1, x_2, x_3, \dots$ be a sequence in it that settles. For every point $y$ of $X$ [the distances][^reverse] $d(x_1, y), d(x_2, y), d(x_3, y), \dots$ settle too. They are numbers, and the real line is complete. So they have a limit. If there were a point $p$ with $x_n \to p$, this limit would be its distance from $y$.
@@ -160,11 +156,6 @@ Finally, let $\delta$ belong to $\varepsilon$ for $f$. If $x$ and $x'$ are close
 The first builder has made a completion $Y$ out of sequences, and the second a completion $Y'$ out of functions. Their points look quite different. Is it the same space?
 
 Both contain $X$, by maps $i$ and $i'$. On $X$ we know which point of $Y$ belongs to which point of $Y'$: to $i(x)$ belongs $i'(x)$. This keeps distances. And $X$ is dense in $Y$, and $Y'$ is complete. So the theorem gives exactly one continuous map $\varphi : Y \to Y'$ that continues this. In the same way there is a map $\psi : Y' \to Y$ back.
-
-:::aloud
-$\varphi : Y \to Y'$ | phi, from Y to Y prime
-$\psi \circ \varphi$ | psi after phi
-:::
 
 :::pause
 Why does one arrive at the same point if one goes to $Y'$ by $\varphi$ and back by $\psi$?

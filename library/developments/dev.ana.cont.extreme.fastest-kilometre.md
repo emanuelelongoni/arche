@@ -55,10 +55,6 @@ No time is negative. So the numbers $w(x)$ have a greatest lower bound $m$. Is $
 
 So the times $w(x_n)$ converge to $m$. Where are these kilometres? [The points $x_n$ may jump about][^gather], for there may be several fast parts of the way. They need not converge. But they all lie between $0$ and $9$. So [some of them converge][^select]: there are $n_1 < n_2 < \cdots$ such that the points $x_{n_1}, x_{n_2}, \dots$ converge to a point $x$, and $x$ is again between $0$ and $9$, ends included.
 
-:::aloud
-$x_{n_1}, x_{n_2}, \dots$ | x n one, x n two, and so on
-:::
-
 [^gather]: ![gather]
   The times $w$, with the points $x_1, x_2, \dots$ below. Two parts of the way are equally fast, and the points jump between them. Those on the right, the light ones, converge to $x$.
 

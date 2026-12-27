@@ -58,10 +58,6 @@ Since $1 + n^2x^2 \ge 2n|x|$, we have $|g_n(x)| \le \frac1{2n}$, with equality a
 The claim is false. A wave can be as low as one likes and still be steep at one point.
 :::
 
-:::aloud
-$\sum f_n'(x)$ | the sum of all f n prime of x
-:::
-
 So closeness of the heights does not make the slopes close. It is the wrong promise.
 
 ::drills heights
@@ -111,10 +107,6 @@ Look at the one function $f_m - f_n$. [A bound for the speed bounds the way.](/r
 :::
 
 [^two]: If $q_n \to q$ uniformly and each $q_n$ has a limit $L_n$ at $c$, then the $L_n$ converge, and $q$ has their limit at $c$. The values must lie in a complete space. [One late map stands for all](/read/dev.ana.exchange.limits.syrup-and-water)
-
-:::aloud
-$|q_m(x) - q_n(x)|$ | the distance of q m of x and q n of x
-:::
 
 The key is step 1. One bound for the slopes is a bound for *all* quotients, for long steps and for short ones.
 
@@ -177,11 +169,6 @@ By the mean value theorem the quotient is $\partial_tf(s, x)$ for some $s$ betwe
 :::
 
 [^rect]: For every $\varepsilon > 0$ there is one $\delta > 0$ for all points: values at points closer than $\delta$ differ by less than $\varepsilon$. [Compact metric spaces](/atom/ana.contract.compact)
-
-:::aloud
-$\partial_tf(t, x)$ | the slope of f in t, or: d f by d t, at t and x
-$F'(t)$ | capital F prime of t
-:::
 
 ::proofs pace
 

@@ -22,10 +22,6 @@ You could say: first take infinitely much water. Then the share is $0$, for ever
 
 $$\lim_{m \to \infty}\ \lim_{n \to \infty} \frac m{m + n} = 0, \qquad \lim_{n \to \infty}\ \lim_{m \to \infty} \frac m{m + n} = 1 .$$
 
-:::aloud
-$\lim_{m \to \infty} \lim_{n \to \infty} \frac m{m + n}$ | the limit for m to infinity of the limit for n to infinity of m over m plus n
-:::
-
 Nobody has made a mistake. The two only asked their questions in a different order.
 
 This would be a small joke about jugs, if limits did not stand one behind the other all over analysis. An infinite sum is a limit. A slope is a limit, and so is an area under a curve. That a function is continuous is a statement about a limit. Whoever takes the slope of an infinite sum takes two limits, and often exchanges them without a word. When is this allowed?
@@ -102,10 +98,6 @@ Let $S$ be a set, $Y$ a metric space, and let $f_1, f_2, \dots$ and $f$ be maps 
 
 :::note
 *Who chooses first?* "For every $s$ there is an $N$" and "there is an $N$ that serves for every $s$" sound alike. In the first a new $N$ may be chosen for each $s$. In the second one $N$ must do for all.
-:::
-
-:::aloud
-$d(f_n(s), f(s))$ | the distance of f n of s and f of s
 :::
 
 We met such a promise before. [A uniformly continuous map][^before] has one $\delta$ for all points. Here is one $N$ for all points.

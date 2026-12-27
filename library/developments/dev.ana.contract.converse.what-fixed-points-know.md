@@ -161,10 +161,6 @@ It sends $(0, 1)$ to $(10, 0)$, so it is far from a contraction. But do it twice
 [^tilt]: ![tilt]
   The walk from $(0, 1)$ goes far out, to $(10, 0)$. But every two steps halve the distance from the origin. (The two axes have different scales.)
 
-:::aloud
-$T^n$ | T to the n
-:::
-
 :::pause
 Let $T^n$ be a contraction of a complete space that is not empty, and let $p$ be its only fixed point. What does $T^n$ do with the point $Tp$?
 +++

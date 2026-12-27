@@ -36,19 +36,11 @@ Let a *state* be a point $p$ of the line, of the plane or of $\mathbb R^n$. A *l
 
 $$x'(t) = F(x(t)) .$$
 
-:::aloud
-$x'(t) = F(x(t))$ | x prime of t equals F of x of t
-:::
-
 We are given the first picture $x(0) = p$, and we look for a true film. The unknown stands on both sides, and one of them has a derivative. So let us [add up the speeds][^integral] from the beginning to the time $t$. Then a film $x$ is true and begins at $p$ exactly if, for all $t$,
 
 $$x(t) = p + \int_0^t F(x(s))\,ds .$$
 
 [^integral]: The integral of the rate of change is the change, and the derivative of $\int_0^t g(s)\,ds$ is $g(t)$ if $g$ is continuous. For states in the plane or in $\mathbb R^n$ this is done for each coordinate. And $\left|\int g\,\right| \le \int |g|$: a detour is never shorter.
-
-:::aloud
-$\int_0^t F(x(s))\,ds$ | the integral from zero to t of F of x of s, d s
-:::
 
 Read this as an instruction. Take *any* film $x$, true or not. Look up the speeds that the law gives for its pictures, and run with these speeds from $p$. This gives a new film $Sx$. The true films from $p$ are those that this correction leaves alone: $Sx = x$. We have turned a law into a step, and we know [something about steps][^banach].
 
@@ -72,10 +64,6 @@ How far apart can the films be after two corrections? And after $k$?
 $$\int_0^t L \cdot Ls\,D\,ds = \frac{(Lt)^2}2\,D .$$
 Each correction multiplies by $L$ and integrates once more. After three we have $\frac{(Lt)^3}{2 \cdot 3}D$, and after $k$ corrections at most
 $$\frac{(Lt)^k}{k!}\,D .$$
-:::
-
-:::aloud
-$k!$ | k factorial
 :::
 
 And [$k!$ wins against the powers of every fixed number][^hump]. However long the time $T$ and however large $L$, some number of corrections *together* is a contraction. This [is enough][^power] for exactly one fixed point, if the space of films has no holes.
@@ -202,10 +190,6 @@ The speed of the pair $(x, v)$ is $(v, -x)$, and this law is tame, with $L = 1$.
 Let a law on $\mathbb R^n$ be tame, and let it not mention the clock. Follow each state $p$ for the time $t$, and call the state at which one arrives $\Phi_t(p)$. For negative $t$, follow it back. Two things are clear: $\Phi_0(p) = p$, and
 
 $$\Phi_{s + t}(p) = \Phi_t(\Phi_s(p)) .$$
-
-:::aloud
-$\Phi_t(p)$ | phi t of p
-:::
 
 :::pause
 Why is this clear?

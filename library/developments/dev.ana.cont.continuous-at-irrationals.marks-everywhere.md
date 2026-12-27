@@ -55,11 +55,6 @@ If $\omega(x) = 0$, then in a small window all values are close to each other, a
 
 $$f \text{ is continuous at } x \iff \omega(x) = 0 .$$
 
-:::aloud
-$\omega(x)$ | omega of x
-$\iff$ | if and only if
-:::
-
 We shall call a point *calm* if its oscillation is $0$.
 
 :::pause

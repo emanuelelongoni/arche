@@ -47,10 +47,6 @@ A function can be undone if one can find out from the value where it was taken. 
 
 Something is remarkable here. The function $T$ jumps, and what undoes it is continuous. Is this always so? Let $f$ be a function on an interval $I$ of the line, with or without its ends, bounded or not. Suppose that $f$ goes strictly up: if $x < y$, then $f(x) < f(y)$. Whether it is continuous is left *open*. For each value $t$ of $f$ let $f^{-1}(t)$ be the only point $x$ with $f(x) = t$.
 
-:::aloud
-$f^{-1}(t)$ | f inverse of t
-:::
-
 Take a point $x_0$, and let $t_0 = f(x_0)$. Somebody demands that $f^{-1}(t)$ differs from $x_0$ by at most $\varepsilon$. How close must the value $t$ be to $t_0$?
 
 Look at the [two points][^barriers] $x_0 - \varepsilon$ and $x_0 + \varepsilon$. If they are in $I$, then
@@ -94,11 +90,6 @@ $$\begin{aligned} x_t &= (1 - t)\,x + t\,x', \\ y_t &= (1 - t)\,y + t\,y' . \end
 
 [^pair]: ![pair]
   Time goes upwards. The two points walk to their new places, and the distance between them never becomes $0$.
-
-:::aloud
-$x'$ | x prime
-$x_t$ | x t
-:::
 
 On the way they never meet, since $y_t - x_t = (1 - t)(y - x) + t\,(y' - x')$ is positive. So their values never agree. Now watch the difference $h(t) = f(y_t) - f(x_t)$. It is continuous, and it is never $0$. If it were positive at the beginning and negative at the end, it would have to be $0$ in between. So it keeps its sign: if the first pair goes up, the second does too.
 

@@ -73,10 +73,6 @@ Nothing depends on the number three, or on halving. The maps need not even keep 
 
 > Let $S_1, \dots, S_m$ be maps of the plane to itself, with $m \ge 1$ and one $q < 1$ such that $|S_i(x) - S_i(y)| \le q\,|x - y|$ for all $x$, $y$ and $i$. Then there is exactly one picture $K$ with $K = S_1(K) \cup \cdots \cup S_m(K)$. From every picture the walk comes as close to $K$ as you like.
 
-:::aloud
-$S_1(K) \cup \cdots \cup S_m(K)$ | the union of S one of K, and so on, up to S m of K
-:::
-
 (Instead of the sheet take a disc round $0$ whose radius $R$ is so large that $|S_i(0)| \le (1 - q)R$ for all $i$. Then $|S_i(x)| \le qR + (1 - q)R = R$ for all $x$ in the disc: all the maps keep us in it. And if several points of a sheet go to $x$, they form closed sets inside each other, which again have a point in common.)
 
 [This fern][^fern] is given by four maps. Each is a linear map and a shift, that is, six numbers. So the whole fern is $24$ numbers. How does one find such numbers? By an estimate that you know: $d(Y, K) \le \frac{d(Y, T(Y))}{1 - q}$ for *every* $Y$. Take a real leaf $Y$, and cover it with smaller, slanted copies of itself. If the cover misses the leaf by little, then the leaf is nearly left alone. So the picture $K$ that the machine makes misses the leaf by at most $\frac1{1 - q}$ times as much.
@@ -135,10 +131,6 @@ Let $\|\cdot\|$ be a norm on the complex $n$ by $n$ matrices with $\|AB\| \le \|
 $$(1 - C)^{-1} = \sum_{k=0}^\infty C^k .$$
 :::
 
-:::aloud
-$\|C\|$ | the norm of C
-:::
-
 (Let $\|C\|$ be the smallest $q$ with $|Cp| \le q\,|p|$ for all $p$ in $\mathbb C^n$. This is such a norm. For another norm take matrices as points, and the step $X \mapsto 1 + CX$. Its factor is $\|C\|$.)
 
 :::pause
@@ -170,10 +162,6 @@ It leaves $p$ alone exactly if $f(p) = y$. What do two guesses do? The derivativ
 
 :::atom ana.contract.inverse-function | The inverse function theorem
 Let $U$ be an open subset of $\mathbb R^n$, with $n \ge 1$, let $f : U \to \mathbb R^n$ be continuously differentiable, and let $a$ be a point of $U$ at which $Df(a)$ is invertible. There are open sets $W$ in $U$ with $a \in W$, and $V$ with $f(a) \in V$, such that $f$ maps $W$ bijectively onto $V$. The inverse map $g : V \to W$ is continuously differentiable, and $Dg(f(x)) = Df(x)^{-1}$ for all $x$ in $W$.
-:::
-
-:::aloud
-$Df(a)$ | D f of a, or: the derivative of f at a
 :::
 
 Our walk gives $V$, $W$ and $g$. Let $V$ consist of the $y$ with $|A^{-1}(y - f(a))| < \tfrac r2$. For such $y$ the solution $p$ lies inside the ball and not on its edge, by the same estimate. Let $W$ consist of the points inside the ball that $f$ sends into $V$. Both are open, because $f$ and $A^{-1}$ are continuous. And $Df(x)$ is invertible in the whole ball, because $A^{-1}Df(x)$ is the identity minus something that is at most $\tfrac12$.
@@ -213,10 +201,6 @@ How much room does the walk need? In the plane errors add up. Here they do not: 
 And is something missing? Look only at remainders modulo $7^n$. There are finitely many of them, and there are no holes between them. After $n - 1$ steps any two walkers that began with the remainder $4$ have the *same* remainder modulo $7^n$. One may be the other, a step ahead. So the walk stands still.
 
 > Let $f$ be a polynomial with whole coefficients, $\ell$ a prime number and $a$ a whole number. Let $f(a)$ be divisible by $\ell$ and $f'(a)$ not. Then for each $n \ge 1$ there is modulo $\ell^n$ exactly one remainder $x$ with $f(x) \equiv 0$ that agrees with $a$ modulo $\ell$.
-
-:::aloud
-$f(x) \equiv 0$ | f of x is congruent to zero
-:::
 
 (Choose $u$ with $u\,f'(a) \equiv 1$ modulo $\ell$. The step is $T(x) = x - u\,f(x)$.) You know this theorem from Newton's method, which doubles the number of good digits in each step. The walk with one fixed slope is sure of only one digit each time. But it is the *same walk* as the one in $\mathbb R^n$. [Three ways to improve a root](/atom/nt.padic.hensel.comparison) compares them.
 

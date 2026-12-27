@@ -49,10 +49,6 @@ Let $K$ be a system of numbers in which one can calculate and compare as usual, 
 
 To *select* means to take infinitely many terms and to keep their order. What one gets is called a *subsequence*. A sequence that settles in the sense of the fourth promise is called a [Cauchy sequence](/read/dev.ana.near.limits.distances-alone).
 
-:::aloud
-$\varepsilon > 0$ | epsilon greater than zero
-:::
-
 Two of the promises have a companion. To *Nest* and to *Settle* we add: *nobody is infinitely large*, that is, each element of $K$ is below some natural number. [Without it][^companion] they are too weak. With it, the six say the same.
 
 [^companion]: There are ordered fields with infinitely large elements in which every sequence that settles converges. They keep *Settle*, but not *Border*. We only [quote](/atom/ana.line.equivalent-forms) this. Below you will see where the companion is used.
@@ -107,10 +103,6 @@ Our way has added *Select* between the third and the fourth. The real numbers ke
 
 :::atom ana.line.bolzano-weierstrass | What is bounded piles up
 Let $x_1, x_2, x_3, \dots$ be real numbers between $a$ and $b$. Then there are places $n_1 < n_2 < n_3 < \cdots$ such that $x_{n_1}, x_{n_2}, x_{n_3}, \dots$ converges, and the limit lies between $a$ and $b$, ends included.
-:::
-
-:::aloud
-$x_{n_1}, x_{n_2}, \dots$ | x n one, x n two, and so on
 :::
 
 :::atom ana.line.cauchy | Cauchy's criterion

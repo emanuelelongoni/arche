@@ -54,8 +54,8 @@ annotations:
   - '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
     [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
   packaging:
-  - 'Direct, by counting: [[tech.compare-sizes-to-force-equality]], twice (a surjection of a finite set
-    to itself is a bijection; a subset with $|G|$ elements is $G$).'
+  - 'Direct, by counting: [[tech.compare-sizes-to-force-equality]], twice (a surjection of a finite set to itself
+    is a bijection; a subset with $|G|$ elements is $G$).'
 requires:
 - atom: grp.series.endomorphism-chains-stabilise
   capability: apply
@@ -76,3 +76,9 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Obtain normality of the subgroup that is the kernel of the chosen power.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesFittingLemma2/Count.lean
+  declaration: Arche.Lessons.Astra.SeriesFittingLemma2.Count.certificate
+  scope: For every normal endomorphism of a finite group, images stabilize and every adjacent image equality yields
+    the internal direct product of that image and kernel. Uses minimal image order, finite surjectivity and the
+    subgroup product count.

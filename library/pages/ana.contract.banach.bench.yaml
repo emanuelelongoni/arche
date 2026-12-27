@@ -1,0 +1,58 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$X$ has at least one point'
+- id: B
+  says: '$T$ maps $X$ into $X$'
+- id: C
+  says: 'one $q < 1$ serves for all pairs'
+- id: D
+  says: '$X$ is complete'
+lines:
+- says: 'Begin at some place $x$ of $X$ and repeat the step: $x_n = T^n x$.'
+  uses: [A, B]
+- says: 'The steps shrink: $d(x_n, x_{n+1}) \le q^n c$, where $c = d(x, Tx)$.'
+  uses: [1, C]
+- says: 'So from $x_n$ on, all that is still to come is at most $\frac{q^n c}{1 - q}$.'
+  uses: [2]
+- says: 'This tends to $0$, so the $x_n$ form a Cauchy sequence.'
+  uses: [3]
+- says: 'They converge to a point $p$ of $X$.'
+  uses: [4, D]
+- says: 'One step later, the places $Tx_n$ converge to $Tp$, since $d(Tx_n, Tp) \le q\,d(x_n, p)$.'
+  uses: [5, C]
+- says: 'These are places of the same walk, and a sequence has only one limit. So $Tp = p$.'
+  uses: [5, 6]
+- says: 'Two fixed points $p$ and $p''$ would have $d(p, p'') = d(Tp, Tp'') \le q\,d(p, p'')$. So they are one.'
+  uses: [C]
+without:
+  A:
+    instead: '$X$ may be empty'
+    stands: [8]
+    why: 'The very first line falls: there is no place to begin.'
+    still: Line 8 stands. It speaks of fixed points only if there are any.
+    example: 'Let $X$ be the empty set. It is complete, and its only step breaks no condition, since there are no two points
+      to compare. It has no fixed point.'
+  B:
+    instead: '$T$ may lead out of $X$'
+    stands: [8]
+    why: 'The very first line falls: after a step there may be no next one.'
+    still: Line 8 stands. It repeats no step.
+    example: 'Let $X$ be the numbers from $0$ to $1$, and $T(x) = \tfrac12x + 1$. It halves every distance. From $0$ you
+      get $1$, from $1$ you get $1\tfrac12$, and that is outside. The one number with $T(x) = x$ is $2$, which is outside
+      as well.'
+  C:
+    instead: any two different points only come closer
+    stands: [1, 8]
+    why: 'Line 2 falls. As long as the walk moves, each step is shorter than the one before. But no factor below $1$ is
+      promised for the whole walk.'
+    still: 'Line 8 stands for a simpler reason: two different fixed points cannot come closer, for they do not move.'
+    example: 'Let $X$ be the numbers $x \ge 1$, and $T(x) = x + \frac1x$. The steps of the walk from $1$ are $1, \tfrac12,
+      \tfrac25, \dots$ They tend to $0$, and still the walk passes every number. There is no fixed point.'
+  D:
+    instead: '$X$ may have holes'
+    stands: [1, 2, 3, 4, 8]
+    why: Line 5 falls. The walk settles, but there may be nothing where it settles.
+    still: Lines 1 to 4 speak of the walk alone, and line 8 of two points that are already there. They stand.
+    example: 'Let $X$ be the fractions from $\tfrac32$ to $2$, and $T(x) = 1 + \frac1x$. The factor $\tfrac49$ serves for
+      all pairs. The walk from $2$ closes in on $\frac{1 + \sqrt5}2$, which is not a fraction. There is no fixed point.'

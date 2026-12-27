@@ -29,32 +29,25 @@ source:
 cited_uses:
 - atom: grp.cosets.normal-closure
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 - atom: grp.foundations.check-on-generators
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 - atom: grp.free.presentation
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 - atom: grp.free.presentation-is-largest-model
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 - atom: grp.free.von-dyck
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 - atom: tech.define-on-generators-and-check-relations
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 - atom: tech.mutually-inverse-homs
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
 proves: grp.free.tietze-moves-preserve-the-group
 scope_review: reconciled
 references:
@@ -69,8 +62,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
-    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
-    [[tech.mutually-inverse-homs]].'
+    [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
   packaging:
   - Direct.
 requires:
@@ -86,3 +78,8 @@ requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Check that the two composites are identities and establish uniqueness on the common generators.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeTietze1/Preserve.lean
+  declaration: Arche.Lessons.Astra.FreeTietze1.Preserve.certificate
+  scope: All four moves, equal normal closures or mutually inverse maps, uniqueness on shared generators and compositions
+    along arbitrary finite paths.

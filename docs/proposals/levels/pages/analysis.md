@@ -1494,7 +1494,7 @@ The delta: differential equations and best functions.
 2. **What is the cheapest way?** 3 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](#contraction) · [How is a linear law of change solved?](linear.md#exponential) · [What do the powers of a matrix do in the long run?](linear.md#exponential)
 3. **What is the fastest way?** 3 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Are there enough continuous linear measurements?](#banach) · [What can be reached and what can be seen?](#control) · [How is a linear law of change solved?](linear.md#exponential) · [What are the three theorems?](#limit-integral)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Are there enough continuous linear measurements?](#banach) · [What can be reached and what can be seen?](#control) · [What does an equation with many derivatives ask?](linear.md#exponential) · [What are the three theorems?](#limit-integral)
 
 <a id="optimise"></a>
 

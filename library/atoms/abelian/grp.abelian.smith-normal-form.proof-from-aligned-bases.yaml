@@ -24,17 +24,17 @@ source:
   last: 353
 cited_uses:
 - atom: grp.abelian.aligned-bases
-  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
-    [[grp.abelian.rank-well-defined]].'
+  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]],
+    [[grp.abelian.surjection-onto-free-splits]], [[grp.abelian.rank-well-defined]].'
 - atom: grp.abelian.bases-and-unimodular-matrices
-  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
-    [[grp.abelian.rank-well-defined]].'
+  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]],
+    [[grp.abelian.surjection-onto-free-splits]], [[grp.abelian.rank-well-defined]].'
 - atom: grp.abelian.rank-well-defined
-  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
-    [[grp.abelian.rank-well-defined]].'
+  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]],
+    [[grp.abelian.surjection-onto-free-splits]], [[grp.abelian.rank-well-defined]].'
 - atom: grp.abelian.surjection-onto-free-splits
-  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
-    [[grp.abelian.rank-well-defined]].'
+  citation: '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]],
+    [[grp.abelian.surjection-onto-free-splits]], [[grp.abelian.rank-well-defined]].'
 proves: grp.abelian.smith-form-unimodular
 scope_review: reconciled
 references:
@@ -47,15 +47,15 @@ annotations:
   - '[[grp.abelian.aligned-bases]] (the largest-image proof), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
     [[grp.abelian.rank-well-defined]].'
   packaging:
-  - 'Direct, from the theorem on aligned bases. This proof gives unimodular $P$ and $Q$ but does not show
-    that they are products of elementary matrices; that part of the theorem comes from the smallest-entry proof. The smallest-entry proof also shows that every unimodular matrix $U$ is such a product: its Smith normal form $PUQ$ has determinant
-    $\pm 1$ and positive diagonal entries, so it is $I$, and $U = P^{-1} Q^{-1}$, a product of elementary
-    matrices because the inverse of an elementary matrix is elementary.'
+  - 'Direct, from the theorem on aligned bases. This proof gives unimodular $P$ and $Q$ but does not show that they
+    are products of elementary matrices; that part of the theorem comes from the smallest-entry proof. The smallest-entry
+    proof also shows that every unimodular matrix $U$ is such a product: its Smith normal form $PUQ$ has determinant
+    $\pm 1$ and positive diagonal entries, so it is $I$, and $U = P^{-1} Q^{-1}$, a product of elementary matrices
+    because the inverse of an elementary matrix is elementary.'
 requires:
 - atom: grp.abelian.aligned-bases
   capability: apply
-  reason: Applying the extremal-homomorphism argument to the row subgroup aligns its basis with the ambient
-    coordinates.
+  reason: Applying the extremal-homomorphism argument to the row subgroup aligns its basis with the ambient coordinates.
 - atom: grp.abelian.bases-and-unimodular-matrices
   capability: apply
   reason: Matrices whose rows form integer bases are unimodular, giving both allowed coordinate changes.
@@ -64,5 +64,11 @@ requires:
   reason: The surjection from row coefficients onto the free coordinate group has a section.
 - atom: grp.abelian.rank-well-defined
   capability: apply
-  reason: A basis of the kernel together with lifted basis vectors has as many elements as the original
-    integer basis.
+  reason: A basis of the kernel together with lifted basis vectors has as many elements as the original integer
+    basis.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm3/Aligned.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm3.Aligned.certificate
+  scope: Constructs unimodular changes from aligned bases of the row subgroup and a section with a kernel basis.
+    Proves the Smith shape and rational rank equality. The target smith-form-unimodular asks for no elementary product
+    decomposition.

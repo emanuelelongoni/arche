@@ -32,8 +32,7 @@ annotations:
 requires:
 - atom: grp.series.max-iff-subgroups-finitely-generated
   capability: apply
-  reason: Combine finite generation of each subgroup of N and of the quotient with the criterion for Max in
-    G.
+  reason: Combine finite generation of each subgroup of N and of the quotient with the criterion for Max in G.
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: Identify the quotient of an arbitrary subgroup by its intersection with N as a subgroup of G/N.
@@ -41,3 +40,9 @@ requires:
   capability: apply
   reason: Combine lifts of the quotient generators with generators of the intersection by reducing an arbitrary
     element modulo the intersection.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesChainConditions1/Generators.lean
+  declaration: Arche.Lessons.Astra.SeriesChainConditions1.Generators.lifts
+  scope: The Max extension implication. Restrict the quotient projection to H. Its kernel identifies with the intersection
+    inside N, and its range is a subgroup of the quotient. Mathlib lifts range generators and adds kernel generators,
+    giving finite generation of H and stabilization.

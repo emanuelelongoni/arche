@@ -1,0 +1,22 @@
+id: prob.martingales.forecast
+kind: statement
+cluster: prob-martingales
+status: draft
+title: An honest forecast that fails
+gist: An honest forecast may rise to ninety percent and then fail, but it can do so only rarely.
+body: |-
+  Let $X_1,\ldots,X_n$ be random variables on a finite probability space in which every point has a positive chance, and let $A$ be an event with the chance $p$. For $0\le t\le n$ let $M_t$ be the chance of $A$, given the values of $X_1,\ldots,X_t$. Let $0<r<1$.
+
+  (a) $M_0,\ldots,M_n$ is a martingale with $M_0=p$.
+
+  (b) The chance that $M_t\ge r$ for some $t$ and $A$ does not happen is at most $\dfrac{1-r}r\,p$.
+
+  (c) For $p\le r$ this bound is reached: let $M_1$ be $r$ with the chance $\frac pr$ and $0$ otherwise, and let it be decided afterwards whether $A$ happens.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.martingale
+  capability: read
+  reason: Fair games with finitely many rounds.

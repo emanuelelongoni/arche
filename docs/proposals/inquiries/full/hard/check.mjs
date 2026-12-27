@@ -20,6 +20,9 @@ const tryRow = (box) => {
   return [...new Set(box.flat())].some((x) => go(x, box));
 };
 isRow(X.layAll(X.boxes.one), X.boxes.one);
+// the piece chooses the end itself: the row can be reached all the same
+const byHand = (row, left) => !left.length || left.some((d, i) => X.put(row, d) && byHand(X.put(row, d), left.filter((_, j) => j !== i)));
+assert(byHand([], X.boxes.one));
 assert.equal(X.odd(X.boxes.two).length, 4);
 assert(X.odd(X.boxes.three).length <= 2 && !X.hangs(X.boxes.three));
 for (const k of ["two", "three"]) assert(!tryRow(X.boxes[k]));
@@ -37,7 +40,7 @@ assert(!tryRow([[1, 2], [1, 3], [1, 4]]));
 // the word in pieces
 {
   const word = "MISSISSIPPI", cut = range(word.length - 2).map((i) => word.slice(i, i + 3)).sort();
-  assert.deepEqual([...text.match(/^\$\$(\\text\{IPP\}.*)\$\$$/m)[1].matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(), cut);
+  assert.deepEqual(text.match(/^\*\*(IPP.*)\.\*\*$/m)[1].split(", ").sort(), cut);
   const found = new Set(), go = (w, left) => (left.length ? left.forEach((c, i) => c.startsWith(w.slice(-2)) && go(w + c[2], left.filter((_, j) => j !== i))) : found.add(w));
   cut.forEach((c, i) => go(c, cut.filter((_, j) => j !== i)));
   assert.deepEqual([...found], [word]);
@@ -54,7 +57,6 @@ assert(X.parties.two.lines.every(([a, b]) => a < 4 && b > 3));
 for (let run = 0; run < 60; run++) {
   const n = 2 + any(6), lines = range(n).flatMap((i) => range(i).map((j) => [j, i])).filter(() => chance() < 0.5), p = { n, lines }, r = X.rows(p);
   assert.equal(X.inRow(p), r > 0);
-  assert.equal(X.rowsBySums(p), r);
   const q = X.byQuestions(p);
   assert(q.asked <= (n * (n - 1)) / 2 + 1);
   if (q.left) assert(q.left.length === n - 1 && X.inRow({ n, lines: q.left }));
@@ -76,17 +78,11 @@ for (const k of ["two", "three"]) {
   assert(c.every((x) => x.length === (k === "two" ? 2 : 3)));
   assert.equal(invitations(6).filter((i) => X.good(c, i)).length, 1);
 }
+assert(X.follow(X.cards.two, { 1: true }).failed && !X.follow(X.cards.two, { 1: false }).failed);
 for (let run = 0; run < 3000; run++) {
   const n = 3 + any(4), c = X.drawn(n, any(14), chance, 1 + any(2)), can = invitations(n).filter((i) => X.good(c, i)), is = X.two(c, n);
   assert.equal(!!is, can.length > 0);
   if (is) assert(X.good(c, is));
-  // the chain from "g comes" to "g stays away" and back
-  if (!is) {
-    const to = {};
-    for (const x of c) for (const w of x) (to[-w] ??= []).push(...(x.length === 1 ? x : x.filter((v) => v !== w)));
-    const from = (w) => { const s = new Set([w]); for (const v of s) (to[v] ?? []).forEach((u) => s.add(u)); return s; };
-    assert(range(n).some((i) => from(i + 1).has(-i - 1) && from(-i - 1).has(i + 1)));
-  }
 }
 for (let run = 0; run < 400; run++) {
   const n = 4 + any(2), c = X.drawn(n, 1 + any(6), chance, 4), q = X.cut(c, n);

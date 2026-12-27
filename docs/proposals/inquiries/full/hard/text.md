@@ -68,7 +68,7 @@ Can one divide the guests into two groups so that nobody knows anybody in their 
 Four of the guests know only people among the other six, and these six know only people among the four. So in a row the two groups would alternate. Between any two of the six there would stand one of the four. But six people in a row have five gaps between them, and there are only four to fill them.
 :::
 
-A fine reason. But it is a reason for this party. If we divide the guests into groups and count, we may find an obstacle, or we may find none and still there is no row. For dominoes a single count decides every box in the world. *For guests nobody knows anything of the kind.*
+A fine reason, but it is a reason for this party. At another one we may count and find no obstacle, and still there is no row. For dominoes one looks whether the box hangs together, and counts, and that decides every box in the world. *For guests nobody knows anything of the kind.*
 
 ## The same thing, asked twice
 
@@ -82,7 +82,7 @@ Take the dominoes $1|2$, $1|3$ and $1|4$. Each two have a number in common, so a
 
 With pieces that may not be turned the sentence becomes true, and then something remarkable happens. A word has been cut into all its groups of three letters that follow each other, and the groups have been shuffled:
 
-$$\text{IPP} \quad \text{ISS} \quad \text{ISS} \quad \text{MIS} \quad \text{PPI} \quad \text{SIP} \quad \text{SIS} \quad \text{SSI} \quad \text{SSI}$$
+**IPP, ISS, ISS, MIS, PPI, SIP, SIS, SSI, SSI.**
 
 :::try shred
 Find the word. Then describe the task in two ways: with groups as *guests*, and with groups as *dominoes*. Which description would you give to a machine if the word had a million letters?
@@ -127,13 +127,13 @@ With a thousand times as many orders one gets from $20$ guests to $22$, for $21 
 If the task needs $n^2$ steps, $n$ may be larger by the factor $\sqrt{1000}$, which is about $31.6$. Instead of a thousand things there may be thirty thousand.
 :::
 
-So the number of steps for one size does not say much. What counts is how it *grows*. If it grows like $n$, $n^2$ or $n^3$, every better machine opens up a new world. If it doubles or worse with each new guest, a better machine gives a few guests more, and that is all.
+So the number of steps for one size does not say much. What counts is how it *grows*. If it doubles or worse with each new guest, a better machine gives a few guests more, and that is all.
 
 :::law What we call fast
 A method is *fast* if there are numbers $C$ and $k$ so that it needs at most $C\,n^k$ steps for every task whose description has $n$ signs, $n \ge 1$. A problem is *easy* if there is a fast method that answers it.
 :::
 
-That is an agreement, and one may quarrel with it. A method with $n^{100}$ steps is of no use to anybody. But the agreement has a great advantage: if one fast method calls another one, the whole is fast again, since a power of a power is a power. And what is a step? Let us imagine somebody with a pencil and a long strip of squared paper. They look at one square at a time and keep one of finitely many things in mind. In a step they write a sign, go one square to the left or right or stay, and change what they have in mind. *On trust:* whatever our computers do can be done like this, and the number of steps then grows at most to a fixed power of what it was.
+That is an agreement, and a method with $n^{100}$ steps is of no use to anybody. But it has a great advantage: if a fast method goes on with what another one has delivered, the whole is fast again, since a power of a power is a power. And what is a step? Let us imagine somebody with a pencil and a long strip of squared paper. They look at one square at a time and keep one of finitely many things in mind. In a step they write a sign, go one square to the left or right or stay, and change what they have in mind. *On trust:* whatever our usual computers do can be done like this, and the number of steps then grows at most to a fixed power of what it was.
 
 The method for dominoes is fast. For the guests, going through all orders is not.
 
@@ -153,7 +153,7 @@ And yet the number of groups doubles with each guest. With sixty guests the tabl
 
 ## Found and checked
 
-There is one thing about the guests that is easy. If somebody says "here is a row", one goes along it and looks. That takes a moment, even with a thousand guests.
+One thing about the guests is easy. If somebody says "here is a row", one goes along it and looks.
 
 :::law What we call quickly checked
 A question is *quickly checked* if there is a fast test, and a bound $C\,n^k$, such that for every task with $n$ signs:
@@ -162,9 +162,9 @@ A question is *quickly checked* if there is a fast test, and a bound $C\,n^k$, s
 - if the answer is no, the test accepts nothing.
 :::
 
-Can these guests stand in a row? The solution is the row. Is this number a product of two smaller ones? The solution is a factor. Every easy question belongs here as well, since the test can find the answer by itself and need not look at the solution. The easy problems are called P for short, and the quickly checked ones NP. Whether they are the same is what the rest of the world means when it asks whether "P is equal to NP".
+Can these guests stand in a row? The solution is the row. Is this number a product of two smaller ones? The solution is a factor. Every easy question belongs here as well, since the test can find the answer by itself and need not look at the solution. The easy problems are called P for short, and the quickly checked ones NP. Whether P is equal to NP is a famous question.
 
-Look at the two halves of the definition. They are not alike. For a "yes" there is something to show. If somebody says that a thousand guests can *not* stand in a row, what should they show us? For dominoes they would show four odd numbers. For guests nobody knows.
+The two halves of the definition are not alike. For a "yes" there is something to show. If somebody says that a thousand guests can *not* stand in a row, what should they show us? For dominoes they would show three odd numbers, or two parts without a common number. For guests nobody knows.
 
 :::try yesno
 A machine tells you at once, for each party, *whether* the guests can stand in a row. It says yes or no, and not a word more. How do you find a row with it?
@@ -220,15 +220,13 @@ If a wish on a card has failed, the arrow has made the other one come true. So a
 For $n$ guests there are at most $2n$ such walks along the arrows, and on each one looks at every card at most twice. That is fast.
 :::
 
-One may err for a moment, but the error shows at once. It is like with the dominoes: what has once been laid in the right way stays.
+An error shows at once here. As with the dominoes, what has once been laid in the right way stays.
 
 :::law Two wishes
-For cards with at most two wishes there is a fast method that finds an invitation which makes all friends content, or says that there is none.
+For cards with one or two wishes (a single wish may be written twice) there is a fast method that finds an invitation which makes all friends content, or says that there is none.
 :::
 
-There is even something to show for a "no". From "Anna comes" arrows lead to "Anna stays away", and from there arrows lead back to "Anna comes". Whoever sees this chain is convinced. (If the arrows lead from "Anna comes" to "Ben comes" and also to "Ben stays away", go the second way backwards. Every arrow has a partner that leads from the opposite of its head to the opposite of its tail. So one gets from "Ben comes" to "Anna stays away".)
-
-And now a third wish on each card. If one of three wishes fails, two are left, and the card says: this one *or* that one. *The arrow has split.* Nothing follows. One decides, follows what little there is to follow, decides again, and ten decisions later a friend is unhappy with all three wishes. Which of the ten was wrong? In the piece you may have felt it.
+And now a third wish on each card. If one of three wishes fails, two are left, and the card says: this one *or* that one. *The arrow has split.* Nothing follows. One decides, follows what little there is to follow, decides again, and ten decisions later a friend is unhappy with all three wishes. Which of the ten was wrong? You may have felt it above.
 
 Of course we can again go through all invitations. For $n$ guests there are $2^n$ of them. Nobody knows a fast method. But perhaps we have only not gone far enough, and four wishes are still worse than three?
 
@@ -239,9 +237,7 @@ Cut the card into two. Something has to connect the halves. You may invent new g
 +++ Another hint
 For a card with the wishes $a, b, c, d$ invent a guest $x$, and put "$x$ comes" on the one half.
 +++ Ours
-Replace the card "$a$ or $b$ or $c$ or $d$" by the two cards
-$$\text{“}a \text{ or } b \text{ or } x \text{ comes”} \quad\text{and}\quad \text{“}x \text{ stays away or } c \text{ or } d\text{”},$$
-where $x$ is a new guest who stands on no other card.
+Replace the card "$a$ or $b$ or $c$ or $d$" by the two cards "$a$ or $b$ or $x$ comes" and "$x$ stays away or $c$ or $d$", where $x$ is a new guest who stands on no other card.
 
 If one of the four wishes comes true, we can satisfy both cards: if it is $a$ or $b$, let $x$ stay away, and otherwise let $x$ come. Conversely, let both new cards be content. If $x$ comes, the second card needs $c$ or $d$. If $x$ stays away, the first one needs $a$ or $b$. So one of the four has come true.
 
@@ -253,7 +249,7 @@ From a card with $k$ wishes one cuts off two in this way, and $k - 1$ remain. So
 What we have done here is worth a name. We have solved nothing. We have *translated* one problem into another one, by a fast method, so that the answer stays the same. Whoever can do the second can now do the first.
 
 :::answer 1
-Dominoes that never have to be taken back. A table with too many groups. Arrows that lead on, and arrows that split. **What separates easy problems from hard ones?** Compare with what you wrote before.
+Dominoes that never have to be taken back. A table with too many groups. Arrows that lead on, and arrows that split. **What separates easy problems from hard ones?** Compare with your first answer.
 :::
 
 # The jigsaw
@@ -287,7 +283,7 @@ Only the lower edge of a tile is known. How many of the $32$ tiles fit? What has
 +++ Ours
 There are two dots on the lower edge, and all four cases occur equally often. For if one changes $c$, the last digit of the sum changes, and $a'$ can be chosen freely. So eight tiles fit, and nothing says which.
 
-Whoever fills the frame with $35$ below has split $35$ into two factors, $5 \cdot 7$. With a larger frame one could split numbers with six hundred digits, if one could only fill it. Nobody knows a fast method for that. Yet to check a filled frame one only looks along the edges.
+Whoever fills the frame with $35$ below has split $35$ into two factors, $5 \cdot 7$. With a larger frame, in which $a$ and $b$ may only have fewer digits than the number below, one could split numbers with six hundred digits, if one could only fill it. Nobody knows a fast method for that. Yet to check a filled frame one only looks along the edges.
 :::
 
 The same box, the same frame, the same rule. Laid from the one side the jigsaw is a calculation, and from the other side it is a search.
@@ -327,9 +323,9 @@ The rim may allow several marks at one place.
 +++ Ours
 Take the rules by which the person carries out the test, and the tiles for them. The person begins in the first square of the strip and never goes to the left of it. When they have finished, they have "yes" or "no" in mind and stay where they are.
 
-Let $T$ be a number of steps that is enough for this task and for each solution of the permitted length. The frame has $T$ rows and is wide enough for the task, the solution and $T$ steps to the right. On the upper rim we prescribe the task, sign by sign, with the pencil on the first square. In the squares for the solution *every sign is allowed, also the empty one*. Behind them all is empty. At the sides only empty edges are allowed. On the lower rim every mark is allowed, except one in which the person has something other than "yes" in mind.
+Let $T$ be a number of steps that is enough for this task and for each solution of the permitted length. The frame has $T$ rows and is wide enough for the task, the solution and $T$ steps to the right. On the upper rim we prescribe the task, sign by sign, with the pencil on the first square. In the squares for the solution *every sign is allowed, also the empty one*. (If there is a gap between the signs, the test shall say no.) Behind them all is empty. At the sides only empty edges are allowed. On the lower rim every mark is allowed, except one in which the person has something other than "yes" in mind.
 
-If there is a solution, write it on the upper rim. The test runs through, row by row, and ends with "yes". So the frame is filled. Conversely, let the frame be filled. Then *something* stands in the squares for the solution, and the rows are the run of the test for just this text. It ends with "yes". So the test has accepted a text, and the answer is yes.
+If there is a solution, write it on the upper rim. The test runs through, row by row, and ends with "yes". So the frame is filled. Conversely, let the frame be filled. Then *something* stands in the squares for the solution, and the rows are the run of the test for just what stands there. It ends with "yes". So the test has accepted a text, and the answer is yes.
 
 $T$ is at most $C\,n^k$ for some $C$ and $k$. So the frame has at most a power of $n$ places, and one writes it down quickly.
 :::
@@ -340,7 +336,7 @@ There it is. In the whole sheet there is just one place where anything is left t
 Every question that is quickly checked can be translated by a fast method into a jigsaw that can be filled exactly if the answer is yes. So if there is a fast method for jigsaws, there is one for every question that is quickly checked.
 :::
 
-Whoever could fill jigsaws quickly would do more than put guests in a row. "Is there a proof of this theorem with at most ten thousand signs?" is also quickly checked, if the proof is written out in every step. So the box of tiles would prove theorems. On 20 March 1956 Kurt Gödel wrote to John von Neumann, who was gravely ill, and asked how fast the number of steps grows that a machine needs to find proofs of length $n$. If it grew only like $n$ or $n^2$, he wrote, that would have consequences of the greatest importance. Fifteen years later others asked the same question again.
+Whoever could fill jigsaws quickly would do more than put guests in a row. "Is there a proof of this theorem with at most ten thousand signs?" is also quickly checked, if the proof is written out in every step. So the box of tiles would prove theorems. On 20 March 1956 Kurt Gödel wrote to John von Neumann, who was gravely ill, and asked how fast the number of steps grows that a machine needs to find proofs of length $n$. If it grew only like $n$ or $n^2$, he wrote, that would have consequences of the greatest importance. Fifteen years later others asked it again.
 
 ## The jigsaw at the party
 
@@ -395,9 +391,7 @@ A row is a walk through all points. It has no "comes" and no "stays away". But a
 
 First we allow one-way lanes: from some points one may only go in one direction. We want to visit all points, each once.
 
-For each guest $g$ from the cards build a *street*: a row of points with lanes in both directions between neighbours. If there are $m$ cards, the points are, from left to right,
-$$L,\ r_0,\ p_1, q_1,\ r_1,\ p_2, q_2,\ r_2,\ \dots,\ p_m, q_m,\ r_m,\ R .$$
-For each card $j$ there is one more point $K_j$. If the card has the wish "$g$ comes", there are lanes $p_j \to K_j \to q_j$ in the street of $g$. If it has the wish "$g$ stays away", there are lanes $q_j \to K_j \to p_j$. (No card shall name the same guest twice.) Finally put crossings $S_1, S_2, \dots, S_{n+1}$ before, between and after the streets. From $S_i$ lanes lead to both ends $L$ and $R$ of the street $i$, and from both ends lanes lead to $S_{i+1}$.
+For each guest $g$ from the cards build a *street*: a row of points with lanes in both directions between neighbours. From left to right come first $L$ and $r_0$, then for the cards $j = 1, 2, \dots, m$ three points each, $p_j, q_j, r_j$, and at last $R$. For each card $j$ there is one more point $K_j$. If the card has the wish "$g$ comes", there are lanes $p_j \to K_j \to q_j$ in the street of $g$. If it has the wish "$g$ stays away", there are lanes $q_j \to K_j \to p_j$. (No card shall name the same guest twice.) Finally put crossings $S_1, S_2, \dots, S_{n+1}$ before, between and after the streets. From $S_i$ lanes lead to both ends $L$ and $R$ of the street $i$, and from both ends lanes lead to $S_{i+1}$.
 
 :::try there
 All friends can be made content. Show that there is a walk through all points.
@@ -454,7 +448,7 @@ Some problems contain all the others, and so all of these stand or fall together
 # Where the hard part sits
 @ Is every party hard?
 
-A problem that contains all the others is hard, if it is hard, for *some* parties, namely for those that we have built from jigsaws. This says nothing about the party on Saturday. It is worth looking where the hard part sits.
+A problem that contains all the others is hard, if it is hard, for *some* parties, namely for those that we have built from jigsaws. This says nothing about the party on Saturday.
 
 ## In one small number
 
@@ -490,7 +484,7 @@ Forget how a sum has come about. Which sums can be reached with the first amount
 +++ Ours
 Keep a list with the numbers from $0$ to $25\,000$, and tick those that can be reached. At the beginning only $0$ is ticked. For each amount $a$ go once through the list, from top to bottom, and tick $t$ if $t - a$ is ticked. After sixty amounts one looks whether $25\,000$ is ticked. These are $60 \cdot 25\,000 = 1\,500\,000$ steps.
 
-If the amounts have sixty digits, the list is longer than $10^{59}$. But the task fits on a single page, for sixty amounts with sixty digits are $3600$ digits. A method is fast if its steps are bounded by a power of the length of the *description*. So this one is not fast, although it looks like it.
+If the amounts and the target have sixty digits, the list is longer than $10^{59}$. But the task fits on a single page, for sixty amounts with sixty digits are $3600$ digits. A method is fast if its steps are bounded by a power of the length of the *description*. So this one is not fast, although it looks like it.
 :::
 
 Here the hard part sits in the length of the numbers. With short ones many choices lead to the same sum, and one can forget the differences. It is the trick with the groups once more.
@@ -520,14 +514,14 @@ With few cards nearly every party succeeds, and with many nearly none does. And 
 
 With few cards one finds a good invitation almost without a search. With many cards one is soon stuck wherever one begins, and it is soon clear that there is none. The work is greatest in the middle, *where it is undecided*. For large parties the change becomes sharp, and it is seen near $4.27$ cards for each guest. *On trust:* physicists who study glass and magnets have calculated the value $4.267$ for it. That beyond this value nearly all parties fail is shown in a preprint of November 2026. That below it nearly all succeed has not been proved for three wishes. For two wishes one knows it exactly: the change comes at one card for each guest.
 
-So hard cases are not everywhere. They have to be sought, or built. But nobody can say of a method that *it* will not meet them.
+So hard cases are not everywhere. They have to be sought, or built. But that is no comfort to somebody whose party is one of them.
 
 # The closed box
 @ Why has nobody proved that anything is hard?
 
-Everybody believes that the guests are hard. Why does one not simply prove it? There are so many orders, and one cannot go through all of them. Is that not already a proof?
+Nearly everybody believes that the guests are hard. Why does one not simply prove it? There are so many orders. Is that not already a proof?
 
-Let us take this thought seriously. There are $2^n$ doors, one for each word of $n$ letters $a$ and $b$. Behind one of them there may be a star, or behind none. *Is there a star?*
+There are $2^n$ doors, one for each word of $n$ letters $a$ and $b$. Behind one of them there may be a star, or behind none. *Is there a star?*
 
 :::piece doors
 :::
@@ -549,9 +543,9 @@ This is a real proof that finding is harder than checking. One glance on the one
 :::try why
 Why does it not follow that there is no fast method for guests in a row? Test the argument on the dominoes.
 +++ Ours
-For the dominoes one could say the same. A thousand of them have more than $1000!$ orders. Each order is a door, and behind some there is a star. Yet one counts the odd numbers and knows the answer without opening a single door.
+For the dominoes one could say the same. A thousand of them have more than $1000!$ orders. Each order is a door, and behind some there may be a star. Yet one counts the odd numbers, looks whether the box hangs together, and knows the answer without opening a single door.
 
-The doors are all alike, and one learns nothing from one about another. But a box of dominoes is not a row of closed doors. It lies open on the table. One may look at it and *think*. In the same way the acquaintances of the guests lie open before us. Whoever wants to prove that the guests are hard would have to show that all thinking is in vain, of whatever kind it is.
+From one closed door one learns nothing about another. But a box of dominoes is not a row of closed doors. It lies open on the table. One may look at it and *think*. In the same way the acquaintances of the guests lie open before us. Whoever wants to prove that the guests are hard would have to show that all thinking is in vain, of whatever kind it is.
 :::
 
 :::law The closed doors
@@ -578,11 +572,11 @@ There are questions that a method can answer with at most $C\,3^n$ steps, and th
 
 $D$ has to carry the text of $P$ along and to count the steps, and so each step of $P$ costs $D$ at most a fixed power of $n$. Altogether that remains below $C\,3^n$. Juris Hartmanis and Richard Stearns proved such theorems in 1965.
 
-So something hard exists. Could one not catch the guests in the same way? One would need a question that is *quickly checked* and says the opposite of every fast method. For half a century people have tried. In 1975 it became clear why such attempts fail.
+So something hard exists. Could one not catch the guests in the same way? One would need a question that is *quickly checked* and says the opposite of every fast method. In 1975 it became clear why such attempts fail.
 
 ## Two worlds
 
-Imagine a book in which every finite text is written, and beside each stands yes or no. Everybody has it. Whoever wants to know what the book says about a text writes the text down, sign by sign, and then reads the answer in one step. Such a book may contain very wise things or pure nonsense. "Fast" and "quickly checked" now mean: with the help of the book.
+Imagine a book in which every finite text is written, and beside each stands yes or no. Everybody has it. Whoever wants to know what the book says about a text writes the text on a sheet of its own, sign by sign, and then reads the answer in one step. "Fast" and "quickly checked" now mean: with the help of the book.
 
 Much remains as it was. $D$ still works, for if $P$ looks into the book, $D$ looks into it too. The proof with the strokes is right in *every* such world, word for word.
 
@@ -593,7 +587,7 @@ How long can a question be that $P$ asks within $t$ steps? How long is the text 
 +++ Ours
 *No circle.* Within $t$ steps $P$ writes at most $t$ signs. So it can ask the book only about texts with at most $t$ signs. The text "$P$, $x$, $t$ strokes" is longer than $t$. So one can write the book in the order of the lengths of the texts. When a line is to be written, all lines to which it refers are there already. (Within $t$ steps $P$ can also read only $t$ signs of $y$, so only finitely many $y$ matter.)
 
-*Easy.* Let a question be quickly checked, with the test $P$, which uses the book. For a task $x$ with $n$ signs and each solution of the permitted length it needs at most $C\,n^k$ steps, and in this time it accepts nothing if the answer is no. So write "$P$, $x$" and $C\,n^k$ strokes, and look into the book. That is one single look.
+*Easy.* Let a question be quickly checked, with the test $P$, which uses the book. For a task $x$ with $n$ signs and each solution of the permitted length it needs at most $C\,n^k$ steps, and in this time it accepts nothing if the answer is no. So write "$P$, $x$" and $C\,n^k$ strokes, and look into the book.
 :::
 
 :::try hide
@@ -616,18 +610,16 @@ In the end all that has not been fixed gets the answer no. No fast method answer
 There is a book with which every question that is quickly checked is easy, and there is another one with which that is not so.
 :::
 
-Theodore Baker, John Gill and Robert Solovay published this in 1975. It is a theorem about *proofs*. Whoever proves that the guests are hard, and in doing so uses only what holds in both worlds, has made a mistake, for in the first world the claim is false. Whoever proves in this way that they are easy has also made one. That one program can carry out another one and say the opposite holds in both worlds. So one cannot get through with this alone.
-
-One has to use something that is only true in ours. We have seen something of this kind, the jigsaw. In our world each step of a calculation can be tested on neighbouring squares. A look into the book cannot. Between the question and the answer there is no row of tiles, only a book as thick as one likes.
+Theodore Baker, John Gill and Robert Solovay published this in 1975. It is a theorem about *proofs*. Whoever proves that something quickly checked is not easy, and in doing so uses only what holds in both worlds, has made a mistake, for in the first world the claim is false. Whoever proves in this way that all of it is easy has also made one. That one program can carry out another one and say the opposite holds in both worlds. So one has to use something that is only true in ours. We have seen something of this kind, the jigsaw. In our world each step of a calculation can be tested on neighbouring squares. A look into the book cannot.
 
 So the hard thing about the great question is that one has to open the box. One must not only say that there are many doors. One must understand what *every possible* clever thought can do with a party, and what it cannot.
 
 # Your turn
 @ Which way does the translation go?
 
-In each of these problems ask first: does something follow, or does it split? Is there anything that one may forget?
+Ask each time: does something follow, or does it split?
 
-## Four problems
+## Three problems
 
 :::try horn
 **Shy guests.** The cards may again have many wishes, but on each there is *at most one* wish that somebody comes. All other wishes are that somebody stays away. Find a fast method.
@@ -647,7 +639,7 @@ The number of wishes was not to blame, then. "If these all come, then that one c
 **Sums that think.** Given are whole numbers and a target. Can some of the numbers add up to exactly the target? Translate cards with at most three wishes into this question. Begin with the two guests $A$, $B$ and the cards "A stays away or B comes", "A comes or B stays away", and with the numbers
 $$1001,\ 1010,\ 110,\ 101 .$$
 +++ A hint
-Write the numbers under each other. The first two digits belong to the guests, the other two to the cards. What must the target be in the first two places?
+Write the numbers under each other. The first two digits belong to the guests, the last two to the cards. What must the target be in the first two places?
 +++ Another hint
 The sum at the place of a card says how many of its wishes have come true. It may be $1$, $2$ or $3$. Add small numbers that fill it up to the same target.
 +++ Ours
@@ -659,7 +651,7 @@ So the target can be reached exactly if all friends can be made content. The num
 :::
 
 :::try salesman
-**A thousand times too long.** Somebody claims to have a fast method for round trips. Given are towns and the lengths of all roads between them, any positive whole numbers. The method finds a round trip through all towns that is at most a *thousand* times as long as the shortest one. That sounds modest. Show that with it you could put guests in a row, quickly.
+**A thousand times too long.** Somebody claims to have a fast method for round trips. Given are towns and the lengths of all roads between them, any positive whole numbers. The method finds a round trip through all towns that is at most a *thousand* times as long as the shortest one. Show that with it you could put guests in a row, quickly.
 +++ A hint
 Make a road short if two guests know each other. How long must the others be?
 +++ Another hint
@@ -670,31 +662,13 @@ Let the guests be towns, and add one more town, a host whom everybody knows. Alt
 If the guests can stand in a row, one goes along the row and back over the host. This round trip has the length $N$. The method then finds one with a length of at most $1000\,N$. So it uses no long road. Cut out the host, and there is a row.
 
 If the guests cannot stand in a row, there is no round trip on short roads alone. Then the method finds one that contains a long road, and we see it. So the method answers our question in every case.
-
-It is different if no road is longer than a detour over another town. Then there is a fast method that is never more than half as long again as the shortest trip. In our construction the long roads are much longer than the detour over the host.
-:::
-
-:::try paper
-**With little paper.** The table of all groups needs a lot of paper. Here is a way to do without it. For a group $W$ of guests let $N(W)$ be the number of lists of $n$ names from $W$ in which neighbours know each other. Names *may be repeated*. Here $n$ is the number of all guests. Show how to find $N(W)$ quickly, and that the number of rows of all guests is
-$$\sum_W (-1)^{\,n - |W|}\, N(W),$$
-where $W$ runs through all groups.
-+++ A hint
-For $N(W)$ remember only how many lists of a certain length end with $x$.
-+++ Another hint
-Take a single list, and let $V$ be the set of names that occur in it. For which $W$ is it counted, and with which sign?
-+++ Ours
-*The lists.* Let $f_1(x) = 1$ for each $x$ in $W$, and let $f_{l+1}(x)$ be the sum of $f_l(y)$ over all $y$ in $W$ who know $x$. Then $f_l(x)$ is the number of lists with $l$ names that end with $x$, and $N(W)$ is the sum of all $f_n(x)$. For this one needs only two columns with $n$ numbers each.
-
-*The sum.* A list in which exactly the names from $V$ occur is counted in $N(W)$ for all $W$ that contain $V$. If $V$ is not the set of all guests, choose somebody $z$ who is not in $V$. The groups $W$ that contain $V$ come in pairs, once with $z$ and once without. The two have opposite signs, so this list cancels out. If $V$ is the set of all guests, only $W = V$ is possible, and the list is counted once, with the sign plus. But a list of $n$ names in which all $n$ guests occur is a row.
-
-One goes through all $2^n$ groups, one after the other, and keeps only the sum. That still takes long, but it needs only a few sheets of paper.
 :::
 
 ## Still open
 
 **Is what can be quickly checked also easy?** There is a prize of a million dollars for the answer, and in December 2026 it has not been awarded. It is enough to find a single fast method, for guests, for jigsaws, for wishes, for sums. Or it is enough to show for a single one of them that there is none.
 
-**Is there anything in between?** For many problems it was found out in the end that they are easy or that they contain all the others. For some it is not known. Two parties are given. Are they the same, up to the names of the guests? László Babai has found a method whose number of steps grows faster than every power, but only a little. Nobody knows a fast one, and nobody has been able to translate the cards into this question. *On trust:* Richard Ladner proved in 1975 that there must be questions in between, unless everything that is quickly checked is easy.
+**Is there anything in between?** For many problems it was found out in the end that they are easy or that they contain all the others. For some it is not known. Two parties are given. Are they the same, up to the names of the guests? László Babai has found a method with a bound for the number of steps that grows faster than every power, but only a little. Nobody knows a fast one, and nobody has been able to translate the cards into this question. *On trust:* Richard Ladner proved in 1975 that there must be questions in between, unless everything that is quickly checked is easy.
 
 :::answer 3
 **What separates easy problems from hard ones?** Answer once more. Say what one knows, what one only believes, and what one would have to show.

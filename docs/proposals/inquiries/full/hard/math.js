@@ -83,18 +83,6 @@ export function rows({ n, lines }) {
   for (let x = 0; x < n; x++) go(x, 1 << x);
   return c;
 }
-/** The same number with little paper. */
-export function rowsBySums({ n, lines }) {
-  const k = table(n, lines);
-  let sum = 0;
-  for (let W = 1; W < 1 << n; W++) {
-    const w = [...Array(n).keys()].filter((x) => (W >> x) & 1);
-    let f = Object.fromEntries(w.map((x) => [x, 1]));
-    for (let l = 1; l < n; l++) f = Object.fromEntries(w.map((x) => [x, w.reduce((s, y) => s + (k[x][y] ? f[y] : 0), 0)]));
-    sum += (-1) ** (n - w.length) * w.reduce((s, x) => s + f[x], 0);
-  }
-  return sum;
-}
 /** A row, found with a machine that only says yes or no, and the number of questions. */
 export function byQuestions({ n, lines }) {
   let asked = 1, left = [...lines];
@@ -109,7 +97,7 @@ export function byQuestions({ n, lines }) {
 
 // ---- cards: a wish is +g ("guest g comes") or -g ("g stays away"), g = 1, 2, ... ----
 export const cards = {
-  two: [[1, -4], [4, -2], [1, -5], [-3, -4], [-3, 6], [2, -3], [-1, 5], [-6, 5], [-5, -1]],
+  two: [[3, 5], [3, 1], [-4, 6], [5, -3], [2, 6], [-3, -1], [-6, -4], [4, -2], [-5, 3]],
   three: [[-4, -6, -1], [5, -4, -3], [4, 2, -1], [-3, 6, -5], [-2, -5, 6], [-2, 5, -1], [3, 1, -6], [2, 4, 3], [3, -6, -5], [5, 3, -2], [1, 5, 4], [2, -1, -4], [-6, -3, -2], [2, -4, 1]],
 };
 export const good = (list, inv) => list.every((c) => c.some((w) => inv[Math.abs(w)] === w > 0));

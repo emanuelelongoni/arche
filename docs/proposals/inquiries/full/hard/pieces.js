@@ -100,7 +100,7 @@ export const pieces = {
       }));
       const n = all.filter((c) => c.some((w) => is[Math.abs(w)] === w > 0)).length, forced = Object.keys(is).filter((g) => !mine.some(([x]) => x === +g));
       says.textContent = failed
-        ? `Somebody is unhappy with all wishes. Take something back.`
+        ? "Somebody is unhappy with all wishes. Take something back."
         : n === all.length
           ? "All are content."
           : `${n} of ${all.length} friends are content.${forced.length ? ` ${list(forced.map((g) => `${names[g - 1]} ${is[g] ? "must come" : "must stay away"}`))}.` : mine.length ? " Nothing more follows." : ""}`;
@@ -118,7 +118,7 @@ export const pieces = {
       });
       row.append(b);
     }
-    box.append(choice([["two", "Two wishes"], ["three", "Three wishes"]], key, (k) => ((key = k), start())), row, says, sheet, buttons([["Take back the last decision", () => (mine.pop(), draw())], ["Begin again", start]]));
+    box.append(choice([["two", "Two wishes"], ["three", "Three wishes"]], key, (k) => ((key = k), start())), row, says, buttons([["Take back the last decision", () => (mine.pop(), draw())], ["Begin again", start]]), sheet);
     draw();
   },
 
@@ -187,7 +187,7 @@ export const pieces = {
       S("polyline", { points: way.map((p) => p.join(",")).join(" "), class: "walk" }, svg);
       for (let g = 0; g < 3; g++) {
         const s = right[g] ? 1 : -1;
-        for (const x of [83, 287 - 39, 467 - 39 + 0, 562]) head(svg, x + 7 * s, sy(g), s > 0 ? 0 : Math.PI, 12, "walkhead");
+        for (const x of [83, 248, 428, 577]) head(svg, x + 7 * s, sy(g), s > 0 ? 0 : Math.PI, 12, "walkhead");
         for (const x of [L, R, ...cards.flatMap((_, j) => [px(j), qx(j)])]) S("circle", { cx: x, cy: sy(g), r: 6.5, class: "spot" }, svg);
         const b = group(svg, { "data-at": g });
         S("line", { x1: L, y1: sy(g), x2: R, y2: sy(g), class: "far" }, b);

@@ -81,23 +81,27 @@ requires:
   reason: Normal Sylow subgroups give an internal product with uniquely determined components.
 - atom: grp.products.order-in-product
   capability: apply
-  reason: Since factor orders are powers of distinct primes, the order of an element is the product of
-    its component orders.
+  reason: Since factor orders are powers of distinct primes, the order of an element is the product of its component
+    orders.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: Every subgroup and quotient decomposes as the product of the corresponding prime factors once
-    the components lie inside each subgroup.
+  reason: Every subgroup and quotient decomposes as the product of the corresponding prime factors once the components
+    lie inside each subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The quotient map identifies each image of a Sylow factor with its quotient by the intersected
-    kernel.
+  reason: The quotient map identifies each image of a Sylow factor with its quotient by the intersected kernel.
 - atom: grp.nilpotent.series-of-products
   capability: apply
-  reason: The upper and lower central terms of a product are products of the corresponding terms in each
-    factor.
+  reason: The upper and lower central terms of a product are products of the corresponding terms in each factor.
 - atom: grp.nilpotent.closure-properties
   capability: apply
   reason: The class of the finite product is the maximum of the factor classes.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: An intersected Sylow subgroup normal in the given subgroup is its unique Sylow subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentFiniteCharacterisation1/Primary.lean
+  declaration: Arche.Lessons.Astra.NilpotentFiniteCharacterisation1.Primary.certificate
+  scope: All four parts. The multiplication isomorphism gives unique coordinates and CRT gives a power for each
+    component. The subgroup order isomorphism, normality, quotients and both series use those coordinates. Lower
+    index n means gamma at n+1. The empty product has class zero as in ClosureOfNilpotency.

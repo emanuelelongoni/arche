@@ -1,7 +1,7 @@
 title: Perpendicular and nearest
 question: What is the nearest point of a subspace?
 answer: >-
-  A form that gives a number for two vectors decides what perpendicular means, and in finite dimension it is described by a matrix. If only the zero vector has the product zero with itself, every subspace of finite dimension and its perpendicular space together make up the whole. If the product of every nonzero vector with itself is positive, there are lengths too, and the foot of the perpendicular is the
+  A symmetric or alternating form, which gives a number for two vectors, decides what perpendicular means, and in finite dimension it is described by a matrix. If only the zero vector has the product zero with itself, every subspace of finite dimension and its perpendicular space together make up the whole. If the form is a symmetric one over the real numbers, or a Hermitian one over the complex numbers, and the product of every nonzero vector with itself is positive, there are lengths too, and the foot of the perpendicular on a subspace of finite dimension is its
   one nearest point. It can be computed from an orthonormal basis, and it gives the best answer to a system that has none.
 belongs: >-
   A reading belongs if it is about perpendicular vectors, lengths or nearest points in a vector space with a form. Operators and their adjoints belong with spectral. The classification of forms belongs with quadratic and symplectic, and nearest points in spaces of functions with hilbert.
@@ -11,7 +11,7 @@ readings:
     question: What does a form say without lengths?
     role: spine
     answer: >-
-      Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole.
+      Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. Let the form be symmetric or alternating, so that being perpendicular does not depend on the order. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole.
       But the two may overlap, and a line may even be perpendicular to itself.
     opening: >-
       Multiply lists of zeros and ones entry by entry and add, with $1+1=0$. The list $(1,1)$ has the product zero with itself. What does perpendicular mean here, and what can still be proved?
@@ -37,14 +37,14 @@ readings:
       no-simple-order/two-models: The seven columns in Hamming's code are all the nonzero vectors with three entries $0$ or $1$. Each of the $168$ invertible matrices of size three permutes them, and so permutes the seven places without changing the code. That group is studied there.
       whole-numbers/have-we-found-all: In a number field the trace of $xy$ is a symmetric form. A new basis changes its Gram determinant by $(\det P)^2$. There you see how this square factor can prove that a list of all whole numbers of the field is complete.
     note: >-
-      The picture shows the hyperbola $xy=1$ with the two axes, each perpendicular to itself for its form. The idea of duality is met here: taking the perpendicular space reverses inclusions, and doing it twice gives the subspace back, if the form is nondegenerate and the dimension finite. The page explains the sign $\oplus$. Problem x.lin.nearest.self-perpendicular belongs here and leads to codes that correct errors.
+      The picture shows the hyperbola $xy=1$ with the two axes, each perpendicular to itself for its form. The idea of duality is met here: taking the perpendicular space reverses inclusions, and doing it twice gives the subspace back, if the form is symmetric or alternating and nondegenerate and the dimension finite. The page explains the sign $\oplus$. Problem x.lin.nearest.self-perpendicular belongs here and leads to codes that correct errors.
 
   - id: what-does-positivity-add
     exists: dev.lin.nearest.length.at-most-three
     question: What does positivity add?
     role: spine
     answer: >-
-      Lengths. If the product of every nonzero vector with itself is positive, its square root behaves like a length: it obeys the triangle inequality, because the product of two vectors is at most the product of their lengths. The lengths know the whole product. Over the complex numbers the product must be conjugated in one place, or it could not be positive.
+      Lengths. Take a symmetric form over the real numbers. If the product of every nonzero vector with itself is positive, its square root behaves like a length. It obeys the triangle inequality, because the absolute value of the product of two vectors is at most the product of their lengths. The lengths know the whole product. Over the complex numbers the product must be conjugated in one place, or it could not be positive, and exchanging the two vectors conjugates it.
       Not every notion of length comes from such a product.
     opening: >-
       The numbers $x$, $y$, $z$ satisfy $x^2+y^2+z^2=1$. How large can $x+2y+2z$ be? The answer is 3, and one line proves it once the sum is read as a product of two vectors.
@@ -52,7 +52,7 @@ readings:
       - prove bounds for sums by reading them as inner products, and say when they are reached
       - compute an inner product from lengths alone
       - show with one parallelogram that a length does not come from an inner product
-      - bound the trace of a matrix by the sum of the squares of its entries
+      - for a real $n$ by $n$ matrix, bound the square of the trace by $n$ times the sum of the squares of its entries
     needs:
       nearest/what-form-say-without-lengths: Symmetric bilinear forms.
     atoms: [lin.rail.pythagoras, lin.nearest.cauchy-schwarz, lin.nearest.polarisation]
@@ -94,12 +94,12 @@ readings:
     leaves:
       lin.rail.closest: The nearest point of a line, the case of dimension one.
       lin.rail.coefficient: The coefficient for a line. The page derives it as the case of a unit vector.
-      lin.rail.probes: To be orthogonal to a line it is enough to be orthogonal to one vector of it. One line in the text.
+      lin.rail.probes: To be orthogonal to a line it is enough to be orthogonal to one nonzero vector of it. One line in the text.
       lin.rail.return: A numerical example for a line. It suits a drill.
       lin.rail.slide: The projection onto a line is linear and may change places. Contained in part (c).
     leads:
       compact-operators/which-operators-almost-finite: In a Hilbert space the formula $\sum\langle v,e_i\rangle e_i$ for the nearest point works for an infinite orthonormal family too. The sum converges to the point nearest to $v$ in the closure of the span of the $e_i$.
-      fair-games/what-martingale: The guess of a random number from partial knowledge with the least average square of the error is the nearest point in a space of random numbers.
+      fair-games/what-martingale: Let the square of a random number have a finite average. Its guess from partial knowledge with the least average square of the error is the nearest point in a subspace, that of the random numbers which are determined by this knowledge and whose squares have a finite average.
     note: >-
       The picture is the triangle with the vector, its shadow and the difference, and a second point of the subspace with its longer distance. The page proves the converse of (c) in a line, since $\langle v-Pv,Pw\rangle=\langle Pv-P^2v,w\rangle=0$, and says that the next page finds an orthonormal basis for every subspace of finite dimension. The form that sees only $v_1-2v_2$ shows that without positivity for all nonzero vectors a nearest point may exist and not be unique.
 
@@ -108,7 +108,7 @@ readings:
     question: What does the procedure of Gram and Schmidt give?
     role: spine
     answer: >-
-      An orthonormal basis, and with it all that was assumed so far. From each new vector subtract its shadow on the span of the earlier ones. If something is left, it is perpendicular to them, and divided by its length it is the next basis vector. The lengths of what is left multiply to a volume. So the determinant is at most the product of the lengths of its columns.
+      An orthonormal basis, and with it all that was assumed so far. From each new vector subtract its shadow on the span of the earlier ones. If something is left, it is perpendicular to them, and divided by its length it is the next basis vector. The lengths of what is left multiply to a volume. So the absolute value of a determinant is at most the product of the lengths of its columns.
     opening: >-
       Which line $a+bx$ is nearest to the parabola $x^2$ between $-1$ and $1$, if the square of the difference is averaged? The answer is a horizontal line, and finding it is one step of a procedure that uses only inner products, subtraction and division, and a square root when lengths are made 1.
     able:
@@ -130,7 +130,7 @@ readings:
       svd/which-axes-map-prefer: The best orthonormal bases for a given map.
       numerics/where-digits-go: The procedure written as a factorisation of matrices, and a way to it by rotations that protects the digits.
     note: >-
-      The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
+      The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the columns of the matrix of products. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
 
   - id: which-solution-best-when-none
     exists: dev.lin.nearest.best.three-points

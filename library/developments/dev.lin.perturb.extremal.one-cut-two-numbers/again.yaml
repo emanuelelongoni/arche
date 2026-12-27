@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two planes share a line
+  ask: 'An ellipsoid has the half-axes $a \ge b \ge c$. Why has every cut through its centre a longer half-axis of at least $b$ and a shorter one of at most $b$?'
+  say: 'The cutting plane shares a line with the plane of the two longer axes. There every point of the surface has at least the distance $b$ from the centre. It also shares a line with the plane of the two shorter axes, where no point has a larger distance than $b$.'
+- part: The same count for every operator
+  ask: 'How can one describe the $k$-th largest eigenvalue of a self-adjoint operator without naming an eigenvector? Why is the description right?'
+  say: 'In a space of finite dimension $n$ choose a subspace of dimension $k$ so that the least value of $\langle Tu, u \rangle$ on its unit vectors is as large as possible. This least value is $\lambda_k$. The span of the first $k$ eigenvectors reaches it. No other subspace does better, because each of them shares a unit vector with the span of $e_k, \dots, e_n$, whose dimension is $n - k + 1$.'
+- part: One good subspace is a proof
+  ask: 'You see only a corner with $k$ rows and $k$ columns of a real symmetric matrix. What does it say about the eigenvalues of the whole matrix, and why?'
+  say: 'The vectors that are $0$ outside the corner form a subspace of dimension $k$. There the values on unit vectors lie between the least and the largest eigenvalue of the corner. So at least $k$ eigenvalues of the whole matrix, counted with multiplicity, are as large as the least one of the corner or larger, and at least $k$ are as small as its largest one or smaller.'
+- part: Take one row away
+  ask: 'Why do the eigenvalues lie between the old ones when one removes a row and the same column of a symmetric matrix?'
+  say: 'The smaller matrix has the values of the larger one on a hyperplane. A largest value over fewer subspaces is not larger, so $\mu_k \le \lambda_k$. In the second form of the principle a smallest value over fewer subspaces is not smaller, so $\mu_k \ge \lambda_{k + 1}$.'

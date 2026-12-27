@@ -1569,3 +1569,26 @@ if reading("dev.ana.ode.logarithm.wheels-that-turn-back"):
             else:
                 f.dot(cx, cy - r, "a", 4)
         f.arrow(112, 62, 144, 62)
+
+if reading("dev.lin.perturb.extremal.one-cut-two-numbers"):
+    # The ellipse with the half-axes 3 and 2, the circle with the radius 2, and a line through the centre.
+    with Fig("share", 168) as f:
+        cx, cy, u, a = 128, 84, 36, math.radians(35)
+        f.raw(f'<ellipse class="wash" cx="{cx}" cy="{cy}" rx="{3 * u}" ry="{2 * u}"/>')
+        f.raw(f'<ellipse class="l" fill="none" cx="{cx}" cy="{cy}" rx="{3 * u}" ry="{2 * u}"/>')
+        f.raw(f'<circle class="h" fill="none" cx="{cx}" cy="{cy}" r="{2 * u}"/>')
+        r = 1 / math.sqrt(math.cos(a) ** 2 / 9 + math.sin(a) ** 2 / 4)
+        assert 2 < r < 3
+        x, y = math.cos(a) * u, math.sin(a) * u
+        f.line(cx - 3.2 * x, cy + 3.2 * y, cx + 3.2 * x, cy - 3.2 * y)
+        f.dot(cx, cy, "c", 3)
+        for s in (1, -1): f.dot(cx + s * r * x, cy - s * r * y, "a", 4.4)
+
+    # The number line with one eigenvalue; bounds from both sides.
+    with Fig("bounds", 112) as f:
+        y, x0 = 56, 128
+        f.line(14, y, 242, y, "h")
+        for x in (40, 74, 106): f.arrow(x, y - 24, x, y, k="a", cut=(0, 5)); f.dot(x, y, "a", 3.6)
+        for x in (150, 190, 224): f.arrow(x, y + 24, x, y, k="b", cut=(0, 5)); f.dot(x, y, "b", 3.6)
+        f.dot(x0, y, "c", 5.5); f.text(x0, y - 16, "_λ_ₖ")
+        f.text(70, 22, "least on _U_", size=12); f.text(188, 98, "largest on _W_", size=12)

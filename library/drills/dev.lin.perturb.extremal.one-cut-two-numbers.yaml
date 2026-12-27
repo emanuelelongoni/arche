@@ -1,0 +1,90 @@
+owner: dev.lin.perturb.extremal.one-cut-two-numbers
+piles:
+- name: cuts
+  title: Cuts of an ellipsoid
+  show: 1
+  place: before "The same count for every operator"
+  note: '*Two planes, two bounds.* The knife meets the plane of the two longer axes and the plane of the two shorter ones. Each of the two lines gives one inequality. For a pair of numbers check both.'
+  items:
+  - id: dev.lin.perturb.extremal.one-cut-two-numbers/which-cuts
+    marks: {purpose: middle-axis-bounds, capability: apply, about: [lin.spectral.courant-fischer], needs: [], world: ellipsoids, load: 2, belief: Every ellipse between the shortest and the longest axis occurs as a cut.}
+    form: choice
+    many: true
+    question: An ellipsoid has the half-axes $5$, $3$ and $2$. Which pairs are the longer and the shorter half-axis of some plane cut through its centre?
+    options:
+    - $4$ and $2\frac12$
+    - $2\frac45$ and $2\frac15$
+    - $3$ and $3$
+    - $4$ and $3\frac12$
+    - $5$ and $2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The longer half-axis of a cut lies between $3$ and $5$, the shorter one between $2$ and $3$. This excludes $2\frac45$ and $2\frac15$, and also $4$ and $3\frac12$. The others occur. The cut in the plane of the longest and the shortest axis has the half-axes $5$ and $2$. The two circles have the radius $3$. And every pair within the two bounds belongs to some cut, so $4$ and $2\frac12$ does too.
+    lean: {status: open, scope: To be written.}
+- name: subspaces
+  title: What a subspace proves
+  show: 2
+  place: before "Take one row away"
+  note: '*Which number does it bound?* A subspace of dimension $k$ bounds $\lambda_k$ from below by its least value. Used the other way it bounds $\lambda_{n-k+1}$ from above by its largest value.'
+  items:
+  - id: dev.lin.perturb.extremal.one-cut-two-numbers/from-the-corner
+    marks: {purpose: bound-from-a-corner, capability: apply, about: [lin.spectral.courant-fischer], needs: [], world: symmetric matrices, load: 2}
+    form: numbers
+    question: 'A real symmetric matrix has five rows, and its eigenvalues are $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_5$. In its upper left corner stands $\begin{pmatrix} 7 & 2 \\ 2 & 4 \end{pmatrix}$, and nothing else is known. Which are the best bounds?'
+    rows:
+    - $\lambda_2 \ge$
+    - $\lambda_4 \le$
+    answer:
+    - 3
+    - 8
+    explanation: The corner has the eigenvalues $8$ and $3$. On a plane the values at unit vectors lie between $3$ and $8$. A plane bounds $\lambda_2$ from below by its least value, and $\lambda_{5 - 2 + 1} = \lambda_4$ from above by its largest one. Nothing better can be said. With zeros beside the corner and three further diagonal entries $3$, we get $\lambda_2 = 3$. With three entries $8$ we get $\lambda_4 = 8$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.extremal.one-cut-two-numbers/which-is-the-second
+    marks: {purpose: max-min-and-min-max, capability: explain, about: [lin.spectral.courant-fischer], needs: [], world: self-adjoint operators, load: 3, belief: The order of max and min does not matter.}
+    form: choice
+    many: true
+    question: Let $T$ be a self-adjoint operator on a real space of dimension $3$, with the eigenvalues $\lambda_1 > \lambda_2 > \lambda_3$. For a unit vector $u$ call $\langle Tu, u \rangle$ the value at $u$. Which numbers are always equal to $\lambda_2$?
+    options:
+    - The largest value at the unit vectors that are perpendicular to an eigenvector for $\lambda_1$.
+    - Take the least value on each plane through $0$, and then the largest of these numbers.
+    - Take the largest value on each plane through $0$, and then the least of these numbers.
+    - Take the largest value on each plane through $0$, and then the largest of these numbers.
+    - The mean of the largest and the least value on the whole sphere.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Perpendicular to $e_1$ the values are averages of $\lambda_2$ and $\lambda_3$, so the largest is $\lambda_2$. The second and the third are the two forms of the extremal principle, for $n = 3$ and $k = 2$. The fourth is $\lambda_1$, since some plane contains $e_1$. The last one is $\frac12(\lambda_1 + \lambda_3)$, and with $\lambda_1, \lambda_2, \lambda_3 = 4, 1, 0$ this is $2$ and not $1$.
+    lean: {status: open, scope: To be written.}
+- name: rows
+  title: Between the old ones
+  show: 2
+  place: before "What to take with you"
+  note: '*Write the two lists above each other.* Each new number stands under the gap between two old ones. If the two are equal, there is no choice.'
+  items:
+  - id: dev.lin.perturb.extremal.one-cut-two-numbers/which-lists
+    marks: {purpose: interlacing-lists, capability: apply, about: [lin.spectral.interlacing], needs: [], world: symmetric matrices, load: 2}
+    form: choice
+    many: true
+    question: A real symmetric matrix has the eigenvalues $9, 5, 5, 1$. One row and the column with the same number are removed. Which lists can be the eigenvalues of the rest, for a suitable matrix?
+    options:
+    - $7, 5, 3$
+    - $8, 6, 2$
+    - $5, 5, 5$
+    - $9, 5, 1$
+    - $10, 5, 2$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first number lies between $9$ and $5$, the second between $5$ and $5$, and the third between $5$ and $1$. So $8, 6, 2$ and $10, 5, 2$ are impossible. The others occur. Split off one $5$ with a zero row and column beside it. What remains has the eigenvalues $9, 5, 1$, and in a suitable orthonormal basis one can reach every list that lies between, so also $7, 3$ and $5, 5$ and $9, 1$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.extremal.one-cut-two-numbers/positive-part
+    marks: {purpose: conclusions-from-a-part, capability: explain, about: [lin.spectral.interlacing], needs: [], world: symmetric matrices, load: 1, belief: A matrix whose large part is positive definite is positive definite.}
+    form: yesno
+    question: From a real symmetric matrix with three rows one removes the last row and the last column. The rest has two positive eigenvalues. Must all three eigenvalues of the whole matrix be positive?
+    answer: false
+    explanation: At least two of them are positive, since $\lambda_1 \ge \mu_1$ and $\lambda_2 \ge \mu_2$. The third one can be anything. The diagonal matrix with $1, 1, -1$ is an example.
+    lean: {status: open, scope: To be written.}

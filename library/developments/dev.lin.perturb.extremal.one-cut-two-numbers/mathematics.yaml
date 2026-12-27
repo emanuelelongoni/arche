@@ -1,0 +1,29 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Two planes share a line"'
+  claim: Let a >= b >= c > 0. Every plane through 0 meets the ellipsoid x^2/a^2 + y^2/b^2 + z^2/c^2 = 1 in an ellipse whose half-axes p >= s satisfy a >= p >= b >= s >= c.
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: '"Two planes share a line", the question on circles'
+  claim: Let a > b > c > 0. A plane through 0 meets the ellipsoid x^2/a^2 + y^2/b^2 + z^2/c^2 = 1 in a circle with the centre 0 if and only if it is one of the two different planes z^2(1/c^2 - 1/b^2) = x^2(1/b^2 - 1/a^2). Both contain the y-axis, and the radius is b. For a, b, c = 3, 2, 1 the planes are 27z^2 = 5x^2.
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: '"The same count for every operator", the second form'
+  claim: Let T be a self-adjoint operator on an inner product space of finite dimension n over R or C with eigenvalues l_1 >= ... >= l_n, listed with multiplicity. For 1 <= k <= n the number l_k is the minimum, over the subspaces W of dimension n - k + 1, of the maximum of <Tw, w> over the unit vectors w of W.
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: '"One good subspace is a proof"'
+  claim: Let A be a Hermitian n by n matrix with eigenvalues l_1 >= ... >= l_n, and let the k by k matrix in its upper left corner, 1 <= k <= n, have the least eigenvalue s and the largest eigenvalue g. Then l_k >= s, l_1 >= g, l_(n-k+1) <= g and l_n <= s. If the corner is (5 1; 1 5) and n = 10, then l_1 >= 6, l_2 >= 4, l_9 <= 6 and l_10 <= 4.
+  lean: {status: open, scope: To be written.}
+- id: m5
+  place: '"Take one row away"'
+  claim: If a number is an eigenvalue of multiplicity m >= 1 of a Hermitian n by n matrix, n >= 2, then its multiplicity as an eigenvalue of the matrix without row i and column i is at least m - 1.
+  lean: {status: open, scope: To be written.}
+- id: m6
+  place: The problem "Hold one bead"
+  claim: The matrix (2 -1 0; -1 2 -1; 0 -1 2) has the eigenvalues 2 + sqrt 2, 2, 2 - sqrt 2. Without row and column 2 the eigenvalues are 2, 2, and without row and column 1, or 3, they are 3, 1. If A is a square matrix, Av = lv with v not 0 and v_i = 0, then the matrix without row and column i has the eigenvalue l, with the vector v without its coordinate i.
+  lean: {status: open, scope: To be written.}
+- id: m7
+  place: The problem "Every cut that is allowed exists"
+  claim: Let T be self-adjoint on an inner product space of dimension n >= 2 with orthonormal eigenvectors e_i for l_1 > ... > l_n, w a unit vector with the coordinates w_i, H the space perpendicular to w, and T_H the self-adjoint operator on H with <T_H u, u> = <Tu, u>. Then det(T_H - t) is the sum over i of |w_i|^2 times the product over j != i of (l_j - t). For all real m_1, ..., m_(n-1) with l_1 >= m_1 >= l_2 >= ... >= m_(n-1) >= l_n there is a unit vector w for which T_H has the eigenvalues m_1, ..., m_(n-1).
+  lean: {status: open, scope: To be written.}

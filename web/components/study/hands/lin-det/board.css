@@ -1,0 +1,37 @@
+.squares .sq {
+  fill: transparent;
+  stroke: var(--ink-5);
+  stroke-dasharray: 2 5;
+}
+.squares .sq--black {
+  fill: var(--moss);
+  stroke: var(--canopy);
+  stroke-dasharray: none;
+}
+.squares .sq--white {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-dasharray: none;
+}
+.squares .bone {
+  fill: var(--ink);
+  fill-opacity: 0.08;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.squares .bone--still {
+  pointer-events: none;
+}
+.squares [role="button"] {
+  cursor: pointer;
+}
+.squares .bone--free:hover {
+  fill-opacity: 0.22;
+}
+.squares [role="button"]:focus {
+  outline: none;
+}
+.squares [role="button"]:focus-visible {
+  stroke: var(--other);
+  stroke-width: 5;
+}

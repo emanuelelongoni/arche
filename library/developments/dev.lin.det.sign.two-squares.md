@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-has-area-sign" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.sign.two-squares/checks/
 mathematics: dev.lin.det.sign.two-squares/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -29,11 +30,19 @@ This is false. Take $v = (1, 0)$, $w = (0, 1)$ and $w' = (0, -1)$ again. The vec
 
 There are two ways out. One can give up the rule, or one can give one of the squares the area $-1$. We take the second. *The price for the addition of areas is that they may be negative.* What do we get for it?
 
+::live lin-det/own-area show=add
+
 ## Stretch and slide
 
 Let us forget the addition for a moment, and ask what else we know about areas. Write $D(v, w)$ for the area that we are looking for. If one side is made three times as long, the area becomes three times as large. And if a side slides along its own line, then base and height stay the same, and so does the area:
 
 $$D(v, w + cv) = D(v, w) .$$
+
+:::aloud
+$D(v, w)$ | D of v and w
+$w'$ | w prime
+$D : V \times V \to K$ | D, from V cross V to K
+:::
 
 [^slides]: ![slides]
   First the upper side slides along its own line, parallel to $v$, until $w$ is upright. Then the right side slides along its own line, until $v$ lies flat. All three areas are equal.
@@ -73,6 +82,8 @@ $$\begin{aligned} D(e_2, e_1 + e_2) &= D(-e_1, e_1 + e_2) \\ &= D(-e_1, e_2) = -
 
 So the exchange costs a sign. With this the formula holds for $a = 0$ too: $bc\,D(e_2, e_1) = -bc\,D(e_1, e_2)$.
 :::
+
+::live lin-det/own-area show=slide
 
 Look at what has happened. We put in slides, and stretching by every factor. Addition was not mentioned. It *came out*, because $ad - bc$ is linear in $(c, d)$ and in $(a, b)$. It also came out that an exchange of the two sides costs a sign. So the sign that would save the addition, and the sign for a side that is turned round, are the same sign.
 

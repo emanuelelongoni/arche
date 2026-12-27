@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-determinant-computed-cleverly" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.clever.seventy-seven-years/checks/
 mathematics: dev.lin.det.clever.seventy-seven-years/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -13,6 +14,10 @@ The determinant of a matrix of size $20$ is a sum with [one term for each permut
 $$20! = 2\,432\,902\,008\,176\,640\,000$$
 
 of them. A computer that adds a thousand million terms in each second needs about $77$ years.
+
+:::aloud
+$20!$ | twenty factorial
+:::
 
 [^sum]: The sum was found in [Why are all volumes multiples of one?](/read/dev.lin.det.unique.twenty-seven-terms)
 
@@ -79,7 +84,14 @@ $$\det V = \prod_{i<j} (x_j - x_i) .$$
 
 The same steps prove it for every $n$. You will write them down below. This is the *determinant of Vandermonde*. Over a field it is $0$ only if two of the $x_i$ are equal. So for $n$ different points the matrix can be inverted, and this means:
 
+:::aloud
+$\prod_{i<j}$ | the product over all i less than j
+$x_i^{\,j-1}$ | x i, to the power j minus one
+:::
+
 *Over a field, for $n$ different points and any $n$ values, there is [exactly one polynomial][^curve] of degree less than $n$ that has these values at these points.* (The polynomial $0$ is counted among them.)
+
+::live lin-det/own-points
 
 [^curve]: ![curve]
   Three points, and the only polynomial of degree less than $3$ through them.

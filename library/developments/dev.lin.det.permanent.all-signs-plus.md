@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-if-all-signs-plus" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.permanent.all-signs-plus/checks/
 mathematics: dev.lin.det.permanent.all-signs-plus/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -49,6 +50,12 @@ Let $r_1, \dots, r_n$ and $c_1, \dots, c_n$ be points, and let $a_{ij}$ be the n
 
 Such a drawing, with two kinds of points and with lines only between points of different kinds, is called a *bipartite graph*. The proof for the table works here too: when $\sigma$ is chosen, there are $a_{\sigma(j)j}$ lines to choose from for each $j$.
 
+:::aloud
+$\operatorname{per} A$ | the permanent of A
+:::
+
+::live lin-det/own-table show=count
+
 ::drills count
 
 ## What the signs were good for
@@ -84,6 +91,8 @@ There is one bridge between the two sums. Each product stands in both, with the 
 *for a square matrix of integers the permanent and the determinant are both even or both odd.*
 
 For the table they are $3$ and $-1$.
+
+::live lin-det/own-table show=signs
 
 ## Easy and hard
 
@@ -137,6 +146,8 @@ and $\det K = 1 \cdot (0 - i) - i\,(1 - i^2) = -i - 2i = -3i$. So there are thre
 :::
 
 For the whole chessboard $K$ has size $32$. The sum has $32!$ terms, a number with $36$ digits. But the determinant can be calculated with slides, and it says that there are exactly $12\,988\,816$ tilings.
+
+::live lin-det/board
 
 *A determinant is easy to calculate, because slides do not change it. If one can choose the entries so that all its terms other than $0$ are equal, one can use this to count something.*
 

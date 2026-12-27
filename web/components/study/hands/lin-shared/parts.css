@@ -1,0 +1,30 @@
+.tab {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--cols), auto);
+  gap: 2px 0.75em;
+  padding: 2px 0.45em;
+  vertical-align: middle;
+  line-height: 1.3;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+  border-inline: 1.3px solid currentColor;
+  border-radius: 8px;
+}
+.quot {
+  white-space: nowrap;
+}
+.quot :is(sup, sub) {
+  font-size: 0.7em;
+  line-height: 0;
+}
+.said-sum {
+  font-feature-settings: "lnum";
+  overflow-wrap: break-word;
+}
+.page .plate > svg + .duo__say {
+  margin-top: 18px;
+}
+.triple {
+  white-space: nowrap;
+  font-feature-settings: "lnum";
+}

@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A sum without signs
+  ask: 'How does a sum of products count the ways to give $n$ tasks to $n$ people, one to each?'
+  say: 'Put $1$ into a table where a person can do a task, and $0$ elsewhere. A way to give out the tasks is a permutation, and it is allowed exactly if
+    the product of its $n$ entries is $1$. All other products are $0$. So the sum of the products over all permutations, the permanent, is the number of
+    ways.'
+- part: What the signs were good for
+  ask: 'What does one lose when all signs in the determinant are made plus, and what is left in common?'
+  say: 'The value for two equal columns need not be $0$ any more. So slides can change the permanent, and the permanent of a product need not be the product
+    of the permanents. For a square matrix of integers one thing remains: permanent and determinant are both even or both odd, since a sign does not change
+    this.'
+- part: Easy and hard
+  ask: 'Two sums have the same products and differ only in the signs. Why can one of them be computed fast?'
+  say: 'Slides do not change the determinant, so one can make zeros. For the permanent this way is closed. No fast method is known that gives the exact
+    permanent of every table of zeros and ones. That there is none has not been proved.'
+- part: Signs put in by hand
+  ask: 'How can a determinant count the ways to cover a board with dominoes?'
+  say: 'Take the black squares as rows and the white ones as columns, with $1$ for neighbours in a row, $i$ for neighbours in a column, and $0$ elsewhere.
+    When two dominoes side by side are turned, the sign of the permutation changes, and so does the product, as $i^2 = -1$. So the term stays. In a region
+    without holes one gets from each tiling to each other one by such turns. Then all terms are equal, and $|\det K|$ is their number.'

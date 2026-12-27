@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-without-division" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.division.one-in-five/checks/
 mathematics: dev.lin.det.division.one-in-five/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,6 +43,12 @@ If there are whole numbers $x$ and $y$, then $5$ divides $2b_1 - b_2$ and $3b_2 
 
 For each $b_1$ the test $5 \mid 2b_1 - b_2$ is passed by every fifth $b_2$. So the share is [one in five][^grid].
 
+:::aloud
+$5 \mid 2b_1 - b_2$ | five divides two b one minus b two
+:::
+
+::live lin-det/own-lattice show=reach
+
 [^grid]: ![grid]
   The points $(b_1, b_2)$ with whole coordinates. Large: the ones that are reached. The parallelogram has the sides $a_1$ and $a_2$, and the area $5$.
 
@@ -66,6 +73,10 @@ If $\det A$ has an inverse in $R$, one can solve this for $x_i$. This is *Cramer
 The determinants $\det(a_1, \dots, b, \dots, a_n)$ depend linearly on $b$. So they are the entries of a matrix times $b$. This matrix is called the *adjugate* of $A$, $\operatorname{adj}(A)$: the $i$th entry of $\operatorname{adj}(A)\,b$ is the determinant of $A$ with $b$ in the place of column $i$. For the matrix above
 
 $$\operatorname{adj}\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -1 & 3 \end{pmatrix} .$$
+
+:::aloud
+$\operatorname{adj}(A)$ | the adjugate of A
+:::
 
 :::pause
 Put $b = a_j$, a column of $A$ itself. What is the $i$th entry of $\operatorname{adj}(A)\,a_j$?
@@ -134,6 +145,8 @@ So *one* element of the ring, the determinant, tells whether the map is injectiv
 | neither | is injective, but not surjective | all others, such as $5$ |
 
 Exactly one of the three holds. Over a field the last line is empty.
+
+::live lin-det/own-lattice show=clock
 
 :::pause
 Why is the map not surjective if $\det A$ has no inverse?

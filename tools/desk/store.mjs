@@ -71,13 +71,37 @@ export function standing(text, kept) {
   return { approve: "approved", reject: "rejected" }[verdict.verdict] ?? "open";
 }
 
-/** Writes a verdict, if the rules allow it. */
-export function decide(store, text, verdict, now = new Date()) {
+const REVIEW = {
+  read: "Astra's review is finished, and Claude's corrections are settled.",
+  unread: "Astra has not reviewed it yet.",
+  reading: "Astra is reviewing it now.",
+  talk: "Astra and Claude are still settling what the review found.",
+  changed: "It has changed since Astra's last review.",
+};
+const count = (x, one, more = `${one}s`) => `${x} ${x === 1 ? one : more}`;
+
+/** How far a text has been checked: what Lean has certified, where Astra's review stands, and what is still missing. */
+export function checks(text) {
+  const { claims = 0, open = 0, used = 0, bare = [] } = text.lean ?? {}, own = claims + open, proof = [], lacks = [];
+  if (!text.lean) proof.push("Not counted yet.");
+  else if (!own && !used) proof.push("Nothing in this text is certified in Lean.");
+  if (own) proof.push(open ? `${open} of its ${count(own, "own claim")} ${open === 1 ? "has" : "have"} no Lean certificate yet.` : `${own === 1 ? "Its one claim is" : `All ${own} claims of its own are`} certified in Lean.`);
+  if (open) lacks.push(proof.at(-1));
+  if (used) proof.push(bare.length ? `${bare.length} of the ${count(used, "theorem")} it takes from the library ${bare.length === 1 ? "has" : "have"} no Lean certificate: ${bare.map((b) => b.title).join("; ")}.` : `${used === 1 ? "The theorem it takes from the library is" : `All ${used} theorems it takes from the library are`} certified in Lean.`);
+  if (bare.length) lacks.push(proof.at(-1));
+  if (text.review !== "read") lacks.push(REVIEW[text.review]);
+  return { lean: { state: lacks.some((l) => proof.includes(l)) ? "open" : own || used ? "done" : "none", says: proof }, astra: { state: text.review === "read" ? "done" : "open", says: REVIEW[text.review] }, lacks };
+}
+
+/** Writes a verdict, if the rules allow it. `sure` says that the editor was told what is not finished and approves all the same. */
+export function decide(store, text, verdict, { sure = false, now = new Date() } = {}) {
   const kept = store.read();
   const open = comments(text.id, kept).filter((c) => c.open).length;
   if (!["approve", "back", "reject"].includes(verdict)) throw new Refused("There is no such verdict.");
   if (verdict === "approve" && open) throw new Refused("There are open comments. Send it back with them, or delete them first.");
   if (verdict === "approve" && text.draft) throw new Refused("This is still being written, so there is nothing to approve yet.");
+  if (verdict === "approve" && text.rests) throw new Refused(`This text is being reworked. ${text.rests} It comes back to you after that.`);
+  if (verdict === "approve" && !sure && checks(text).lacks.length) throw new Refused(`This is not finished: ${checks(text).lacks.join(" ")}`);
   if (verdict === "back" && !open) throw new Refused("Say first what should change.");
   store.put("verdicts", text.id, { verdict, mark: text.mark, title: text.title, at: now.toISOString() });
 }

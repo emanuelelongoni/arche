@@ -12,7 +12,7 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 
 - **Gathers.** `prepare.mjs` merges the base branch, main and every open pull request, drafts too, into a throwaway checkout and builds the site there. Astra's `codex/` branches come in once they are merged. `collect.py` counts: every text that waits, what changed in those that are online, and every unit of the plan on its level, 0 to 6.
 - **Keeps itself up to date.** While the desk or a page is open, it looks every ten minutes for what was pushed. The new site is built in a second copy, with low priority, and takes the place of the first when it answers, so reading never pauses. "Fetched …" at the top fetches at once, or turns this off. The desk sees only what is pushed to an open pull request.
-- **Leaves out what does not build.** If the build fails, the pull requests that hold a file named in the error wait outside until they are pushed again, and Review names them.
+- **Leaves out what does not build.** If the build fails, the pull requests that hold a file named in the error wait outside until one of them is pushed again or the desk is started anew, and Review names them.
 - **Serves the real site**, with all links, drills and scenes, and lays a bar over each page (`ui/bar.js`). Stories of the next nine days come from a second server whose clock is ahead (`later.cjs`).
 - **Keeps** what the editor writes in `.desk/data`, one JSON file for each thing. The folder stands beside the main checkout, also when the desk is started from a worktree, and git ignores it. **The repository is public, so none of it belongs in a commit.**
 
@@ -22,6 +22,9 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 - A comment is settled by a reply of Claude's that says so. When all are settled, the text comes back to be read.
 - An approval holds for the text as it was read (`mark`). If the text changes, it has to be read again. If it changed while its page was open, the desk refuses the approval and offers the new version.
 - A text on a draft pull request can be commented on, not approved.
+- A text that is being reworked does not wait for the editor (the owner, 27 December 2026). It can be read and commented on, not approved, and assignments leave it out. These are the readings whose front matter has no `raised: <day>` yet, and what [`resting.yaml`](resting.yaml) names, each with its reason. Whoever finishes a rework takes its line out there; once that is on an open pull request, the desk shows the text again.
+- Each text shows what is certified in Lean and where Astra's review stands: `checks` in `store.mjs`. If a claim has no certificate, a theorem it takes from the library has none, or the review is not settled, the desk says so and asks before it takes an approval, for one text or for many.
+- Many texts can be chosen in Review, approved together and taken back together.
 - A text may go online when Astra has settled it and the editor has approved it as it stands.
 
 ## For Claude
@@ -38,7 +41,7 @@ The editor pastes what "Hand to Claude" copies. To give something back, write a 
 }
 ```
 
-`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
+`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all being reworked rests until one of them is finished; one with `after`, a list of texts, rests until none of those is being reworked. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
 
 ## Safety
 

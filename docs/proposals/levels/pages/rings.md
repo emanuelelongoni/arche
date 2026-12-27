@@ -323,7 +323,7 @@ Multiplying by an element $a$ is an additive map of the ring to itself. That $a$
 
 ### When an equation is imposed on a ring, which universal solution does it have, and what survives of the old ring?
 
-The quotient by the ideal that the equation generates. More becomes zero than was asked, sometimes everything. A map out of the quotient is a map out of the old ring that respects the equation. With a polynomial ring in front, the same step creates a solution where there was none.
+The quotient by the ideal that the equation generates. More can become zero than was asked, sometimes everything. A map out of the quotient is a map out of the old ring that respects the equation. With a polynomial ring in front, the same step creates a solution where there was none.
 
 *What belongs here.* A reading belongs if it sets elements of a ring equal to zero, or uses what maps out of the result are. Quotients that come apart as products are the next inquiry. Fields made by adjoining roots are studied for themselves elsewhere.
 
@@ -352,7 +352,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): What it means to be described by the maps out of a ring.
    - *Leads to* [How does one check a factorisation in many variables without multiplying out?](#polynomials): Over an infinite integral domain equal functions do come from equal polynomials. The proof counts roots.
 4. **How does one adjoin a root?** **Exists:** `dev.ring.quotient.kill.adjoin-root`. 7 atoms.
-   - *Answer:* Take $F[X]$ and set $f$ equal to zero. The class of $X$ is then a root of $f$. If $f$ is irreducible, the result is a field, in which every element is a polynomial in that root of degree less than that of $f$. If $f$ is reducible and not constant, take one of its irreducible factors instead.
+   - *Answer:* Let $F$ be a field and $f$ a polynomial over $F$ of positive degree. Take $F[X]$ and set $f$ equal to zero. The constants stay different, and the class of $X$ is a root of $f$. If $f$ is irreducible, the result is a field, in which every element is a polynomial in that root of degree less than that of $f$. If $f$ is reducible, take one of its irreducible factors instead.
    - *Opening:* No real number has square $-1$. How can one be made, by someone who has never heard of complex numbers?
    - *Afterwards the reader can* compute in $F[X]/(f)$, and invert elements when $f$ is irreducible
    - *Afterwards the reader can* build a field in which a given polynomial of positive degree has a root

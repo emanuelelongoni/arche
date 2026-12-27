@@ -241,8 +241,10 @@
     Read eight binary digits b_0, ..., b_7 as b_0 + 2 b_1 + ... + 64 b_6 - 128 b_7. If 1 is added at the right and
     what is carried over the left end is dropped, the number read grows by 1, or falls from 127 to -128.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaTauberianMethodsDoublingForEver1/Bits.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaTauberianMethodsDoublingForEver1.Bits.certificate
+    scope: "Propagates binary carries through the eight Boolean digits and discards the outgoing carry. The signed value increments by one or wraps from 127 to minus 128."
 - id: m15
   place: >-
     Two weights made to measure (web/components/study/hands/ana-tauberian/made-to-measure.tsx)
@@ -251,8 +253,10 @@
     limit. For a real z with |z| >= 1, z not 1, and the partial sums s_n of 1 + z + z^2 + ..., the y_n have the
     limit 1/(1-z) exactly if p = z/(z-1), and then all y_n are equal to it. For every other p they have no limit.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaTauberianMethodsDoublingForEver1/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaTauberianMethodsDoublingForEver1.Table.certificate
+    scope: "Every real weight preserves all convergent real sequences. For the geometric partial sums starting with one, proves the exact exceptional weight, constancy there, and absence of every finite limit otherwise in the stated range."
 - id: m16
   place: >-
     Where three methods find 1/(1-z) (web/components/study/hands/ana-tauberian/three-methods.tsx)
@@ -261,5 +265,7 @@
     exactly if -1 <= z < 1; the power series converges for all 0 <= x < 1 and goes to 1/(1-z) for x to 1 exactly
     if -1 <= z < 1; the averages with the weights e^(-t) t^n/n! go to 1/(1-z) for t to infinity exactly if z < 1.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaTauberianMethodsDoublingForEver1/Methods.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaTauberianMethodsDoublingForEver1.Methods.certificate
+    scope: "All three equivalences for every real z other than one, with averages through index n, summability throughout the Abel interval, and actual summability of the exponential averages at every real t. Reuses the existing m6 and m7 lemmas."

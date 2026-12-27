@@ -1,0 +1,22 @@
+.body>.piece--ask,.body>.piece--cards,.body>.piece--overlay{max-width:var(--page)}
+.body>.piece--board,.body>.piece--hidden{max-width:30rem}
+.piece--rooks,.piece--coin,.piece--crowd,.piece--solid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start}
+.sq{stroke:#8792a0;stroke-width:.02}.sq--white{fill:#fff}.sq--black{fill:#d5dbe2}.sq--burnt{fill:var(--ink)}.burn{stroke:#fff;stroke-width:.05;opacity:.55}
+.sq--now,.sq--in{fill:var(--gold)}.sq--near{fill:var(--you)}.sq--been{fill:#eceff2}
+.domino{fill:var(--you);pointer-events:none}.domino--thin{fill:none;stroke:var(--you);stroke-width:.07}.still{pointer-events:none}
+.piece--hidden .domino--thin{stroke:var(--ink);stroke-width:.05}
+.tie{stroke:#b9c0c8;stroke-width:3}.tie--on{stroke:var(--ink);stroke-width:7}.tie--ask{stroke:var(--you);stroke-width:4}.tie--gone{opacity:.15}
+.who rect,.who circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}.who text{font:600 19px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}
+.who--asked rect{fill:var(--gold)}.who--named circle{fill:var(--you)}.who--named text{fill:#fff}
+.deal{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:12px 0}.pile{display:grid;gap:3px}
+.card{padding:4px 0;text-align:center;font-weight:600;min-height:46px;line-height:1.1}.card i{display:block;font-style:normal;font-size:15px}.card--red{color:#b0103a}
+.card[aria-pressed=true]{background:var(--you);border-color:var(--you);color:#fff}.card[data-hand="1"]{background:var(--ink);border-color:var(--ink)}.card[data-hand="2"]{background:#fff;color:var(--ink);border-width:3px}.card[data-hand="3"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.rook{fill:var(--you);stroke:#fff;stroke-width:.04;pointer-events:none}.strip{fill:var(--gold);opacity:.5;pointer-events:none}.head{fill:#fff;stroke:var(--ink);stroke-width:.04}.head--on{fill:var(--gold)}
+.entry{font:.34px Hanken,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.step{stroke:var(--you);stroke-width:.12;stroke-linecap:round;pointer-events:none}.step--mine{stroke:var(--ink)}.coin{fill:var(--gold);stroke:var(--ink);stroke-width:.05;pointer-events:none}
+.lay{stroke-width:6;stroke-linecap:round}.lay--black{stroke:var(--ink)}.lay--red{stroke:#e0483a}.lay--wide{stroke:transparent;stroke-width:30}.point{fill:#fff;stroke:var(--ink);stroke-width:3}
+.man{fill:#fff;stroke:var(--ink);stroke-width:3}.man--paired{fill:var(--ink)}.man--now{fill:var(--gold)}.man--odd{fill:var(--you)}.man--gone{opacity:.15}
+.sq:focus-visible,.head:focus-visible,.face:focus-visible{outline-width:.08px;outline-offset:-.09px}
+.face{fill:#fff;stroke:var(--ink);stroke-width:.035;stroke-linejoin:round}.face--now{fill:var(--gold)!important}.seam{stroke-width:.07;pointer-events:none}
+.piece .says{min-height:3em}
+@media(max-width:760px){.body>.piece--rooks,.body>.piece--coin,.body>.piece--crowd,.body>.piece--solid{grid-template-columns:minmax(0,1fr)}.deal{grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 5px}}

@@ -7,14 +7,14 @@ For the writer of the next one. The models are the two in `full/`: [One is left 
 A reading gives an answer. An inquiry is one question that the reader holds until they can answer it. In length and substance it stands between a treatise and a reading.
 
 1. **One question, asked four times.** A reader can begin to answer it on the first page and cannot finish there. Each new answer is written beside the earlier ones. If the honest answer at the end is the one given at the beginning, the question is wrong.
-2. **About seven chapters, 8,000 to 11,000 words**, a formula counted as one. Each is a sitting and has its own question, which the one before has made necessary. Test: could two of them change places? Then the thread is missing.
+2. **About seven chapters, 8,000 to 11,000 words**, a formula counted as one. Eight chapters are fine when the thread needs them, more words are not. Each is a sitting and has its own question, which the one before has made necessary. Test: could two of them change places? Then the thread is missing.
 3. **It begins with something in the hand** that needs no knowledge: thirteen points to join, a key on a calculator. No definition before the reader misses it.
-4. **The reader tries before nearly every proof**, about thirty tasks. The hints go up in steps, and none gives the whole away. "Ours" is a complete proof, not a sketch. Keep a failed attempt when it teaches: the pairing that says nothing, the step that runs away.
+4. **The reader tries before nearly every proof**, about thirty tasks. The hints go up in steps, and none gives the whole away. A proof with several turns is cut into several tasks, so that nobody has to find all of it at once. "Ours" is a complete proof, not a sketch. Keep a failed attempt when it teaches: the pairing that says nothing, the step that runs away.
 5. **The same idea comes back in subjects that seem to have nothing to do with each other**, and each return adds something. A second example of the same thing is not a return.
 6. **About seven pieces to work with**, each where it *is* the mathematics. The reader acts, and the text under it answers what they did. Nothing plays by itself. Leave out a piece that only decorates.
 7. **One chapter on where the idea ends**: what fails, what stays silent, what is slow. Give the counterexamples.
 8. **At the end four problems** in which the reader has to choose the set, the step or the table, then what is still open in mathematics, then our answer to the question.
-9. **It is understood without the readings.** A reading is linked where a reader may want more, with the reason to open it.
+9. **It is understood without the readings.** A reading is linked where a reader may want more, with the reason to open it. Many designs name readings that are not written yet. Link only what exists, two or three neighbours if there is nothing nearer, and none for the sake of the number.
 
 It goes beyond the design. The design in `docs/proposals/levels/designs/<name>.yaml` gives the question, a first answer and the readings. Look for the surprising relatives yourself, and take the most beautiful proof, not the usual one. Aim for at least one thing that a mathematician has not seen told this way.
 
@@ -27,7 +27,7 @@ It goes beyond the design. The design in `docs/proposals/levels/designs/<name>.y
 - Do not explain what the reader plainly knows, and do not say how signs are read aloud.
 - No dashes (— –), no "Proof A", no closing maxim at the end of every section, no praise of the reader, no rhetorical drum roll.
 - `*On trust:*` marks what is said without proof. Use it seldom, never in the main line of the argument. Better: find a proof that fits.
-- History only with a source that you have opened. Words such as "first" and "because of" are usually wrong. Be fair to the people you name.
+- History only with a source that you have opened: a page or an abstract that you have read, not the summary of a search engine. An encyclopedia will do for a name and a year. For a cause, a motive, a first, or what is still open, open the paper itself or a survey. What you could not open is marked "search" in `notes.md` and stays out of the text if the sentence can do without it. Words such as "first" and "because of" are usually wrong. Be fair to the people you name.
 
 ## The files
 
@@ -89,7 +89,7 @@ What the reader has in hand at the end of a chapter.
 
 **Colour.** One dark colour for each inquiry, readable as text on white (contrast at least 4.5), not yet taken by another. In your pieces use `var(--you)` for what the reader moves, `var(--ink)`, `var(--quiet)`, and `var(--gold)` for what is found.
 
-**Pieces.** Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its size does not jump while one uses it. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
+**Pieces.** Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its height does not change while one uses it, or the text under it jumps: keep room for the longest line, and measure the height in your script. The text may speak of a piece ("the piece finds no four of a kind"), because the reader has it in the hand. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
 
 ## The way to work
 

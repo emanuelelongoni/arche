@@ -32,10 +32,10 @@ piles:
       A bound alone is not enough on the whole plane, for its area is infinite: put $1$ and $-1$ on unit squares as in an
       endless table of coins and debts.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
-      declaration: Arche.Drills.Items.TwoWaysToSlice.which_are_safe
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice2/Safe.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Safe.certificate
+      scope: "Tonelli, bounded square Fubini, explicit bounded plane table with iterated values zero and one, and exponential integrability via separated products."
   - id: dev.ana.measure.fubini.two-ways-to-slice/agree-by-accident
     marks: {purpose: when-to-exchange, capability: apply, about: [ana.measure.fubini], needs: [], world: a square, load: 2,
       belief: 'If the two orders agree, the integral exists.'}
@@ -47,10 +47,10 @@ piles:
       changes its sign with $x$, so each inner integral is $0$, in both orders. But near the origin the absolute value has
       an infinite double integral. That two orders agree does not prove that the function is harmless.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
-      declaration: Arche.Drills.Items.TwoWaysToSlice.agree_by_accident
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice2/Accident.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Accident.certificate
+      scope: "The stated measurable example has every slice integrable with zero integral, both iterated integrals exist and agree, and the absolute integral is infinite."
 - name: use
   title: Slice it the other way
   show: 2
@@ -64,7 +64,7 @@ piles:
     form: numbers
     question: Find the volumes from the areas of the slices.
     rows:
-    - The slice at the height $t$, for $0 \le t \le 3$, is a square with the side $3 - t$.
+    - A measurable solid lies between the heights $0$ and $3$, and its slice at each such height $t$ is a square with the side $3 - t$.
     - A ball of radius $3$. How many times $\pi$ is its volume?
     - All $(x, y, z)$ with $x^2 + z^2 \le 9$ and $y^2 + z^2 \le 9$.
     answer:
@@ -76,10 +76,10 @@ piles:
       at the height $t$ a square with the side $2\sqrt{9 - t^2}$ as its slice. So its volume is $\int_{-3}^34(9 - t^2)\,dt
       = 144$. There is no $\pi$ in it, although it is made of two cylinders.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
-      declaration: Arche.Drills.Items.TwoWaysToSlice.volumes_by_slices
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice2/Volumes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Volumes.certificate
+      scope: "Slicing gives 9 for a measurable solid with the given areas over the full stated height range and empty slices elsewhere, 36π for the ball and 144 for the cylinder intersection."
   - id: dev.ana.measure.fubini.two-ways-to-slice/turn-the-triangle
     marks: {purpose: exchange-to-calculate, capability: apply, about: [ana.measure.fubini], needs: [], world: a triangle,
       load: 2, belief: 'If the inner integral cannot be done, the double integral cannot be done.'}
@@ -93,7 +93,7 @@ piles:
       variable $x$ runs from $0$ to $y$, and the inner integral is $9y^2\sqrt{1 + y^3}$. This is the slope of $2(1 + y^3)^{3/2}$.
       So the result is $2(27 - 1) = 52$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
-      declaration: Arche.Drills.Items.TwoWaysToSlice.turn_the_triangle
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice2/Triangle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Triangle.certificate
+      scope: "Equality to the reversed iterated integral by Fubini on the triangle, and evaluation as 52 via the stated primitive."

@@ -24,10 +24,10 @@ piles:
       and $2^7 = 128$. And $0.9^{43}$ is a little larger than $0.01$, $0.9^{44}$ a little smaller. The closer the end is
       to $1$, the more steps are needed, and for $[0, 1)$ no number is enough.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/StayDry.lean
-      declaration: Arche.Drills.Items.StayDry.steps_for_powers
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureEgorovStayDry2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureEgorovStayDry2.Powers.steps_for_powers
+      scope: "Least positive exponents 2, 7 and 44 for the three uniform bounds."
   - id: dev.ana.measure.egorov.stay-dry/uniform-on-which
     marks: {purpose: late-points, capability: apply, about: [ana.measure.egorov], needs: [], world: powers, load: 2, belief: 'If
         the set does not contain the point 1, the convergence is uniform.'}
@@ -55,10 +55,10 @@ piles:
       to it on the left. In the two other sets there are points $x < 1$ as close to $1$ as one likes, and for each $n$ some
       of them satisfy $x^n > \frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/StayDry.lean
-      declaration: Arche.Drills.Items.StayDry.uniform_on_which
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureEgorovStayDry2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureEgorovStayDry2.Powers.uniform_on_which
+      scope: "Pointwise limit on the closed unit interval and the five uniform convergence decisions."
 - name: continuous
   title: Compare only with neighbours in the set
   show: 2
@@ -92,10 +92,10 @@ piles:
     explanation: On the first three sets $f$ is constant. In the fourth set the points $\frac{\sqrt2}n$ have the value $0$
       and tend to the point $0$, where the value is $1$. On an interval both values occur near every point.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/StayDry.lean
-      declaration: Arche.Drills.Items.StayDry.restrict_the_worst
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureEgorovStayDry2/Restrictions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureEgorovStayDry2.Restrictions.restrictTheWorst
+      scope: "All five continuity decisions for the rational indicator with both convergent sequences including zero."
   - id: dev.ana.measure.egorov.stay-dry/inside-an-interval
     marks: {purpose: continuous-on-a-set, capability: apply, about: [ana.measure.lusin], needs: [], world: the line, load: 2,
       belief: Continuity on a set never says anything about continuity on the line.}
@@ -108,10 +108,10 @@ piles:
       The trouble is only with points of $F$ that have points outside $F$ as close to them as one likes. For the dry points
       under the umbrellas every point is like this.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/StayDry.lean
-      declaration: Arche.Drills.Items.StayDry.inside_an_interval
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureEgorovStayDry2/Restrictions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureEgorovStayDry2.Restrictions.insideAnInterval
+      scope: "Relative continuity implies ambient continuity anywhere an open interval about the point lies in the closed set."
 - name: often
   title: Finitely often or not?
   show: 2
@@ -143,10 +143,10 @@ piles:
       have not. Then one can lay intervals of these lengths one after the other round and round over $[0, 1]$, and each
       point is covered again and again.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/StayDry.lean
-      declaration: Arche.Drills.Items.StayDry.finite_sum
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureEgorovStayDry2/Hits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureEgorovStayDry2.Hits.finiteChoices
+      scope: "All four guarantees for measurable sets of the exact prescribed lengths. Dyadic blocks of intervals hit the first half of the unit interval infinitely often for both negative answers."
   - id: dev.ana.measure.egorov.stay-dry/infinite-sum
     marks: {purpose: only-finitely-often, capability: apply, about: [ana.measure.false-borel-cantelli], needs: [], world: the
         unit interval, load: 2, belief: The converse of the lemma holds for all sets.}
@@ -158,7 +158,7 @@ piles:
       > 0$ lies only in those with $n \le \frac1x$. So only the point $0$ lies in infinitely many. For independent events
       the answer would be yes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/StayDry.lean
-      declaration: Arche.Drills.Items.StayDry.infinite_sum
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureEgorovStayDry2/Hits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureEgorovStayDry2.Hits.infiniteSum
+      scope: "Nested closed intervals of lengths 1/(n+1) in the unit interval have divergent total length but only zero occurs infinitely often."

@@ -4,49 +4,49 @@
   claim: If r is uniform on [0,1] and the direction is uniform and independent, the point (r cos t, r sin t) has the density
     1/(2 pi |x|) for the area on the unit disc. If the distance is the root of a uniform number, the density is 1/pi.
   lean:
-    path: lean/Arche/Developments/CrowdedField/Claim1.lean
-    declaration: Arche.Developments.CrowdedField.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1/Polar.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Polar.m1
+    scope: "For independent uniform radius and angle, computes both image measures on the closed unit disc, using zero for the density at the null singleton origin in the first case."
 - id: m2
   place: '''One small cube'', the displayed inequality'
   claim: 'Let U, V be open in R^n and phi : U -> V bijective, with phi and its inverse continuously differentiable. For
     every closed cube Q in U the volume of phi(Q) is at most the integral of |det D phi| over Q.'
   lean:
-    path: lean/Arche/Developments/CrowdedField/Claim2.lean
-    declaration: Arche.Developments.CrowdedField.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1/Volume.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Volume.image_bound
+    scope: "Proves the Jacobian upper bound for every measurable subset of the open domain under differentiability alone, hence for every closed cube and the specified diffeomorphism."
 - id: m3
   place: '''Back to the field'', the volume of balls'
   claim: The unit sphere S in R^n has sigma(S) = n times the volume of the unit ball.
   lean:
-    path: lean/Arche/Developments/CrowdedField/Claim3.lean
-    declaration: Arche.Developments.CrowdedField.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1/Volume.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Volume.sphere_area
+    scope: "Polar surface measure in every Euclidean dimension equals n times the volume of the unit ball."
 - id: m4
   place: '''An area that a map respects'''
   claim: The measure dx dy / y^2 on the upper half plane is invariant under z -> 2z and under z -> -1/z.
   lean:
-    path: lean/Arche/Developments/CrowdedField/Claim4.lean
-    declaration: Arche.Developments.CrowdedField.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1/Upper.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Upper.certificate
+    scope: "Both specified maps preserve upper half plane Lebesgue area weighted by the inverse square of height."
 - id: m5
   place: '''The area under the bell'''
   claim: The integral of exp(-x^2) over the line is the root of pi, and the unit sphere in R^4 has sigma(S) = 2 pi^2.
   lean:
-    path: lean/Arche/Developments/CrowdedField/Claim5.lean
-    declaration: Arche.Developments.CrowdedField.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1/Volume.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Volume.bell
+    scope: "Computes the real Gaussian integral and the area of the unit sphere in dimension four."
 - id: m6
   place: '''An even measure on a group'''
   claim: On the invertible real 2 x 2 matrices the measure with the density 1/(det X)^2 for the volume of R^4 is invariant
     under X -> MX for every invertible M, and dx/x on the positive numbers is invariant under multiplication.
   lean:
-    path: lean/Arche/Developments/CrowdedField/Claim6.lean
-    declaration: Arche.Developments.CrowdedField.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1/Groups.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Groups.certificate
+    scope: "Left multiplication acts on two columns with the stated invariant density extended by zero on singular matrices. Positive scaling preserves dx/x extended by zero off the positive ray."

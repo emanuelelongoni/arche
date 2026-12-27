@@ -30,10 +30,10 @@ piles:
     explanation: $\sqrt2 + \frac13$ and $\sqrt2 - 7$ differ from $\sqrt2$ by a fraction. But $2\sqrt2 - \sqrt2 = \sqrt2$
       is none. And if $(3 - \sqrt2) - \sqrt2 = 3 - 2\sqrt2$ were a fraction, $\sqrt2$ would be one too.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.same_class
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Class.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Class.certificate
+      scope: "All four rational difference tests against the square root of two."
   - id: dev.ana.length.no-length-inside.numbered-pieces/zero-or-infinite
     marks: {purpose: equal-pieces, capability: recognise, about: [set.size.vitali], needs: [], world: the circle, load: 1,
       belief: No set can be cut into equal pieces.}
@@ -45,10 +45,10 @@ piles:
       comes from a sequence of infinitely many equal pieces: there the sum is $0$ or infinite. With finitely many pieces
       each has the thousandth part.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.zero_or_infinite
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Arcs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Arcs.certificate
+      scope: "One thousand measurable disjoint rotated half-open arcs covering the unit circle, their lengths, and the dichotomy for infinite constant sums."
 - name: without
   title: Give up one wish
   show: 2
@@ -81,10 +81,10 @@ piles:
       $0$, and then the union contains it. So sums are right, for two sets and for sequences. But $[0, 1)$ has the value
       $1$ and its translate $[1, 2)$ the value $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.point_at_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Point.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Point.certificate
+      scope: "All four choices for arbitrary subsets, including countable additivity as a convergent sum and the specific failure of translation invariance."
   - id: dev.ana.length.no-length-inside.numbered-pieces/hidden-sum
     marks: {purpose: which-wish-fails, capability: apply, about: [set.size.vitali, ana.lebesgue.existence], needs: [], world: the
         circle, load: 2, belief: Outer lengths of sets without common points add up.}
@@ -103,10 +103,10 @@ piles:
       not measurable. Then the sum may be infinite while the union has the outer length $1$. This is what happens here,
       for if $\lambda^*(V)$ were $0$, the circle would have the outer length $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.hidden_sum
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Hidden.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Hidden.certificate
+      scope: "For any representative set the rational translates are disjoint and equally long, covering the unit circle with positive outer length each and infinite sum."
 - name: distances
   title: Which distances occur?
   show: 2
@@ -140,10 +140,10 @@ piles:
       - k$ in $[0, 1)$, with one whole number $k$ for each whole number $m$. They come close to every point, and two different
       ones differ by $(m - m'')\sqrt2$ less a whole number, which is no fraction.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.must_contain_small
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Distances.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Distances.certificate
+      scope: "Both positive cases by Steinhaus and both stated countable counterexamples, including density of the fractional parts."
   - id: dev.ana.length.no-length-inside.numbered-pieces/converse
     marks: {purpose: small-distances, capability: apply, about: [x.ana.length.two-dusts, ana.measure.cantor-set], needs: [],
       world: Cantor set, load: 2, belief: All small distances prove a positive length.}
@@ -155,10 +155,10 @@ piles:
       and $2$. Each number from $0$ to $2$ is the sum of two of them: halve it, write the half with digits $0, 1, 2$, and
       share out each digit. And with $c$ also $1 - c$ belongs to the set, so sums less $1$ are differences.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.converse
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Converse.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Converse.certificate
+      scope: "The closed null ternary Cantor set lies in the unit interval and realizes all required distances and sums."
 - name: borel
   title: Kept or lost?
   show: 1
@@ -190,7 +190,7 @@ piles:
       sets. The map $x + f(x)$ with the devil's staircase $f$ sends $C$ to a set of length $1$. And with this map one finds
       a part of $C$ that is no Borel set.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NumberedPieces.lean
-      declaration: Arche.Drills.Items.NumberedPieces.kept_by_maps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthNoLengthInsideNumberedPieces2/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Maps.certificate
+      scope: "Every subset is null and Lebesgue measurable, some subset is not Borel, continuous preimages preserve Borel sets, and adding the staircase increases the Cantor image length to one."

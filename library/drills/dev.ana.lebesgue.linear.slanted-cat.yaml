@@ -24,10 +24,10 @@ piles:
     explanation: The factor is $\frac{12}3 = 4$, for every Borel set. If $A$ is applied twice, the factor is $4 \cdot 4
       = 16$. The inverse map has the factor $\frac14$, so $4$ becomes $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.from_one_set
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Area.fromOne
+      scope: "For any plane linear equivalence calibrated by an area change from three to twelve, computes the image of any area-five set, twice-transformed unit square and preimage of every area-four set."
   - id: dev.ana.lebesgue.linear.slanted-cat/which-keep-areas
     marks: {purpose: one-factor, capability: apply, about: [ana.lebesgue.linear], needs: [], world: the plane, load: 2,
       belief: Only maps that keep lengths keep areas.}
@@ -54,10 +54,10 @@ piles:
       the coordinates. The fourth sends the unit square to a square with diagonal $2$, whose area is $2$. The last one sends
       the whole plane to a line, and its area is $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.which_keep_areas
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Area.which
+      scope: "Exactly the first three of the five coordinate maps preserve areas of every Borel set, by testing the determinant against the unit square."
 - name: ball
   title: Ask the ball
   show: 3
@@ -89,10 +89,10 @@ piles:
       1$. For the whole plane the equation says $\infty = \infty$, and for the line it says $0 = 0$. The map that doubles
       both coordinates sends both of them onto themselves, and it multiplies areas by $4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.disc_to_itself
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Area.disc
+      scope: "The unit disc and every invertible linear image of a positive centred square force area preservation. Doubling both coordinates refutes the whole plane and horizontal axis cases."
   - id: dev.ana.lebesgue.linear.slanted-cat/ellipses
     marks: {purpose: volume-of-an-image, capability: apply, about: [ana.lebesgue.linear], needs: [determinants], world: ellipsoids,
       load: 2, belief: One needs the axes to find the area of an ellipse.}
@@ -111,10 +111,10 @@ piles:
       y\right)$ sends the third set onto the unit disc, and its factor is $\frac13$. So the set itself has three times the
       area of the disc.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.ellipses
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Ellipse.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Ellipse.ellipses
+      scope: "The two explicit planar regions have areas 6π and 3π. The image of the Euclidean unit ball by the indicated triangular map has volume eight times 4π/3."
   - id: dev.ana.lebesgue.linear.slanted-cat/stretched-disc
     marks: {purpose: volume-of-an-image, capability: apply, about: [ana.lebesgue.linear], needs: [], world: ellipses, load: 1,
       belief: One needs an integral to find the area of an ellipse.}
@@ -131,10 +131,10 @@ piles:
     explanation: An ellipse with the half axes $a$ and $b$ is the disc after a stretch by $a$ in one direction and by $b$
       in the other. Its area is $\pi ab$. A rotation does not change it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.stretched_disc
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Ellipse.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Ellipse.stretchedDisc
+      scope: "Euclidean areas divided by π for the three stretched discs, including the rotation through π/6."
 - name: tiles
   title: Count with a volume
   show: 2
@@ -159,10 +159,10 @@ piles:
     explanation: The slanted tile with the two points as sides has the areas $2 \cdot 2 = 4$, $|4 \cdot 5 - 6 \cdot 2| =
       8$ and $|2 \cdot 2 - 4 \cdot 4| = 12$. A tile of unit squares, one for each coset, has the same area.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.index_by_area
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Tiles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Tiles.index_by_area
+      scope: "Indices of the three integer lattices generated by the stated column pairs."
   - id: dev.ana.lebesgue.linear.slanted-cat/corners
     marks: {purpose: volume-of-an-image, capability: apply, about: [x.ana.length.simplex], needs: [determinants], world: triangles,
       load: 2, belief: Each triangle needs a height.}
@@ -181,7 +181,7 @@ piles:
       = 9$. The pyramid is a sixth of the slanted box with the sides $(1, 0, 0)$, $(1, 2, 0)$, $(1, 2, 3)$, whose volume
       is $1 \cdot 2 \cdot 3 = 6$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlantedCat.lean
-      declaration: Arche.Drills.Items.SlantedCat.corners
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueLinearSlantedCat2/Tiles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Tiles.corners
+      scope: "Lebesgue volumes of the two triangles and tetrahedron given as convex combinations of their listed vertices."

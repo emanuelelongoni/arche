@@ -3,52 +3,52 @@
   place: The opening
   claim: Every number in [0,2] is a sum of two elements of the Cantor set.
   lean:
-    path: lean/Arche/Developments/DustInTheLight/Claim1.lean
-    declaration: Arche.Developments.DustInTheLight.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Cantor.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Cantor.sum
+    scope: "All numbers in the closed interval, including both endpoints. Applies CantorSums.by_digits to split the ternary digits of half the target between two zero-two expansions."
 - id: m2
   place: '''Energy'', the first pause'
   claim: Let mu be a finite measure on the plane with mu(U) <= c |U|^s for all Borel sets U and 0 < t < s. Then the integral
     of |x - y|^(-t) for mu in y is bounded by a number that does not depend on x.
   lean:
-    path: lean/Arche/Developments/DustInTheLight/Claim2.lean
-    declaration: Arche.Developments.DustInTheLight.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Energy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Energy.uniform
+    scope: "Uniform finite bound for all centres in the Euclidean plane under the stated Borel diameter estimate. Uses the dyadic ring estimate in Projections.potential with infinite kernel on the diagonal."
 - id: m3
   place: '''Energy'', the second pause'
   claim: If a finite measure mu > 0 lives on a Borel set F in R^d and its energy I_t(mu) is finite for a t > 0, then the
     dimension of F is at least t.
   lean:
-    path: lean/Arche/Developments/DustInTheLight/Claim3.lean
-    declaration: Arche.Developments.DustInTheLight.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Energy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Energy.dimension
+    scope: "All finite Euclidean dimensions and positive exponents. Uses Projections.dim_of_energy and needs only positive mass on the Borel set, allowing mass elsewhere too."
 - id: m4
   place: '''The average over all directions'''
   claim: The integral of |cos|^(-t) from 0 to pi is finite exactly for t < 1 (t > 0). For 0 < t < 1 and a finite measure
     mu on the plane with finite energy I_t, the integral of the energies of the images under p_theta over theta from 0 to
     pi is this number times I_t(mu).
   lean:
-    path: lean/Arche/Developments/DustInTheLight/Claim4.lean
-    declaration: Arche.Developments.DustInTheLight.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Projection.certificate
+    scope: "Sharp finiteness threshold for the cosine integral for all positive exponents, and the projected energy identity including finiteness under the stated hypotheses. Uses the existing angle average and compares the shifted singularity with a power integral."
 - id: m5
   place: '''Sums of dusts'''
   claim: For closed, bounded, nonempty sets A, B of real numbers and almost every t, dim(A + tB) is the minimum of dim(A
     x B) and 1.
   lean:
-    path: lean/Arche/Developments/DustInTheLight/Claim5.lean
-    declaration: Arche.Developments.DustInTheLight.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Sums.certificate
+    scope: "For all closed bounded real sets, including empty ones. Applies Projections.marstrand on the Euclidean plane and transfers its exceptional null set to slopes via tangent off the vertical direction. The continuous linear changes of coordinates and scale preserve Hausdorff dimension."
 - id: m6
   place: '''One list of points'''
   claim: The set of 0 and all 1/n has the box dimension 1/2 and the Hausdorff dimension 0.
   lean:
-    path: lean/Arche/Developments/DustInTheLight/Claim6.lean
-    declaration: Arche.Developments.DustInTheLight.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Box.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Box.certificate
+    scope: "For zero and the reciprocals of all positive integers proves Hausdorff dimension zero and convergence of the logarithmic covering ratio to one half, hence both box dimensions. Uses arbitrary diameter bounded covering pieces."

@@ -6,61 +6,61 @@
     positive and the negative part both have an infinite double integral. For 0 < r < 1 the double integral over the points
     with x^2 + y^2 >= r^2 is 0 in both orders.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim1.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Heaps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Heaps.certificate
+    scope: "Both section formulas, both signed iterated values, both infinite part integrals and both zero integrals for every stated radial cutoff."
 - id: m2
   place: '''The size of a set by its slices'', the pause on the cat'
   claim: If two measurable subsets of the plane have for each height y level slices that are translates of each other, they
     have the same area.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim2.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Slices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Slices.cat
+    scope: "Translated horizontal slices give equal areas for all Lebesgue measurable sets, with no regularity assumption on the translations."
 - id: m3
   place: '''What a second integral is good for'''
   claim: The integral of (e^(-x) - e^(-3x))/x over x > 0 is ln 3.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim3.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Exponential.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Exponential.certificate
+    scope: "The stated integral equals log 3 by integrating exp(-tx) in both orders after proving integrability."
 - id: m4
   place: '''What a second integral is good for'', the pause on layers'
   claim: If the measure mu on X is sigma-finite and f >= 0 is measurable, the size of the set of all (x,t) with 0 <= t <
     f(x) is the integral of f and also the integral of mu({f > t}) over t > 0.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim4.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Slices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Slices.layers
+    scope: "Subgraph volume equals both nonnegative integrals on any sigma-finite measure space, allowing even infinite function values."
 - id: m5
   place: '''Whole points in a moving set'''
   claim: For a Borel set E of the plane the integral over v in [0,1)x[0,1) of the number of points with whole coordinates
     in E + v is the area of E. If the area is larger than 1, E contains two different points whose difference has whole
     coordinates.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim5.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Points.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Points.certificate
+    scope: "Exact integrated count for every Borel set, and a nonzero integer difference when its area exceeds one."
 - id: m6
   place: '''How much do two sets overlap?'''
   claim: For Borel sets A and B of the line of finite length the integral over t of the length of the part of A in B + t
     is the product of the lengths of A and B.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim6.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Slices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Slices.overlap
+    scope: "The integral of overlap under translation equals the product of the lengths, including the finite case and extended lengths."
 - id: m7
   place: Drill 'agree-by-accident'
   claim: For xy/(x^2 + y^2)^2 on [-1,1]x[-1,1], with the value 0 at the origin, all inner integrals are 0 in both orders,
     and the double integral of the absolute value is infinite.
   lean:
-    path: lean/Arche/Developments/TwoWaysToSlice/Claim7.lean
-    declaration: Arche.Developments.TwoWaysToSlice.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureFubiniTwoWaysToSlice1/Accident.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice1.Accident.certificate
+    scope: "Every slice is integrable with integral zero in both orders, yet the absolute integral on the square is infinite."

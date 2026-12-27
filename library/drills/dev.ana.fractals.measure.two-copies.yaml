@@ -30,10 +30,10 @@ piles:
     explanation: The segment has the dimension $1$. For $s < 1$ the measure is infinite and for $s > 1$ it is $0$. For $s
       = 1$ it is the length, for no cover costs less than $1$, and $n$ equal pieces cost exactly $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoCopies.lean
-      declaration: Arche.Drills.Items.TwoCopies.sizes_of_a_segment
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsMeasureTwoCopies2/Segment.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Segment.sizes_of_a_segment
+      scope: "All four decisions for an arbitrary unit segment in a real normed space with its Borel structure, in particular the plane."
   - id: dev.ana.fractals.measure.two-copies/raise-by-stretching
     marks: {purpose: maps-and-dimension, capability: apply, about: [ana.fractals.rules], needs: [], world: the line, load: 2,
       belief: A large factor can raise the dimension.}
@@ -44,10 +44,10 @@ piles:
     explanation: Such a map does not raise the dimension, but $[0, 1]$ has the dimension $1$ and $C$ has the dimension $\frac{\ln2}{\ln3}
       < 1$. The staircase maps $C$ onto $[0, 1]$, but it is not of this kind.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoCopies.lean
-      declaration: Arche.Drills.Items.TwoCopies.raise_by_stretching
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsMeasureTwoCopies2/Segment.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Segment.raise_by_stretching
+      scope: "No surjective 1000-Lipschitz map from the Cantor set to the closed unit interval, by their actual Hausdorff dimensions."
 - name: mass
   title: Bounds from both sides
   show: 2
@@ -77,10 +77,10 @@ piles:
       the cover costs at most $1$ for the exponent $\frac12$. A single point can carry a mass, so the third fact says nothing.
       The rational numbers satisfy the last one and have the dimension $0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoCopies.lean
-      declaration: Arche.Drills.Items.TwoCopies.which_bound
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsMeasureTwoCopies2/Mass.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Mass.whichBound
+      scope: "All four options, including the upper bound by closed interval covers, the lower bound from mass, and singleton and rational counterexamples."
   - id: dev.ana.fractals.measure.two-copies/spread-too-well
     marks: {purpose: bounds-for-dimension, capability: apply, about: [ana.fractals.mass], needs: [], world: the plane, load: 1,
       belief: A small constant makes this possible.}
@@ -90,10 +90,10 @@ piles:
     answer: false
     explanation: By the mass distribution principle this would give $H^{3/2}(E) \ge \frac1{100}$, so $\dim E \ge \frac32$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoCopies.lean
-      declaration: Arche.Drills.Items.TwoCopies.spread_too_well
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsMeasureTwoCopies2/Mass.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Mass.spreadTooWell
+      scope: "No Borel set of Hausdorff dimension one in the Euclidean plane admits the proposed measure with the closed-set bound."
 - name: copies
   title: Count the copies
   show: 2
@@ -118,10 +118,10 @@ piles:
       of $4$ copies with the ratio $\frac13$, so $4 \cdot 3^{-s} = 1$. In the last case $2 \cdot 4^{-s} = 1$, so $s = \frac12$
       and $256^s = 16$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoCopies.lean
-      declaration: Arche.Drills.Items.TwoCopies.equation_for_s
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsMeasureTwoCopies2/Copies.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Copies.equation
+      scope: "All three powers for Hausdorff dimension of the iterated triangle, Cantor square and any nonempty compact attractor of two quarter-ratio similarities on the line satisfying the stated open set condition."
   - id: dev.ana.fractals.measure.two-copies/overlap
     marks: {purpose: copies-equation, capability: apply, about: [ana.fractals.self-similar, ana.fractals.rules], needs: [],
       world: the line, load: 2, belief: The equation holds for every set made of copies.}
@@ -132,7 +132,7 @@ piles:
     explanation: This number is $\frac{\ln3}{\ln2} > 1$, but the interval has the dimension $1$. The images overlap, and
       no open set satisfies the condition of the theorem.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoCopies.lean
-      declaration: Arche.Drills.Items.TwoCopies.overlap
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsMeasureTwoCopies2/Copies.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Copies.overlap
+      scope: "The three specified images cover the unit interval and overlap. Its dimension is one, whereas the unique solution is log 3 over log 2, greater than one. No bounded nonempty open set meets the separation condition."

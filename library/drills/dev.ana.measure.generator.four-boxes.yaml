@@ -26,10 +26,10 @@ piles:
     explanation: The first box holds $6 - 2 = 4$ and the third $5 - 2 = 3$. So the first three hold $9$, and the fourth
       holds $1$. Once the box that the two sets have in common is weighed, differences give everything else.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.one_more_weighing
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Weighing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Weighing.oneMore
+      scope: "The four weighing equations hold exactly for the real weights 4, 2, 3 and 1."
   - id: dev.ana.measure.generator.four-boxes/which-weighings-decide
     marks: {purpose: agree-on-simple-sets, capability: apply, about: [ana.measure.generator], needs: [], world: finite sets,
       load: 2, belief: A system that decides a measure must contain what two of its sets have in common.}
@@ -57,10 +57,10 @@ piles:
       the first two boxes are known, then the third, and the fourth is the rest. Only in the first and the last case does
       the system contain what two of its sets have in common. So this condition is enough, but it is not needed.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.which_weighings_decide
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Weighing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Weighing.which
+      scope: "All four uniqueness decisions for nonnegative real fillings with the same total and the listed subtotals, including two positive fillings for the failure."
 - name: proof
   title: Where the argument breaks
   show: 2
@@ -87,10 +87,10 @@ piles:
       each or $0, \frac12, 0, \frac12$, the two measures agree on $\{1, 2\}$ and on $\{2, 3\}$, but give the union the values
       $\frac34$ and $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.too_short_a_proof
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Proof.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Proof.tooShortAProof
+      scope: "Complement and increasing union steps and a generating four-point probability example refuting the binary union step with masses 3/4 and 1/2."
   - id: dev.ana.measure.generator.four-boxes/infinite-values
     marks: {purpose: infinite-whole, capability: apply, about: [ana.length.extension, ana.length.false-one-extension], needs: [],
       world: the line, load: 2, belief: Finiteness is only a convenience in the proof.}
@@ -102,10 +102,10 @@ piles:
       many, so both measures give it $\infty$. But a single fraction has the values $1$ and $2$. If all bounded intervals
       have finite values, the answer is yes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.infinite_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Proof.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Proof.infiniteValues
+      scope: "Counting rationals once and twice agrees on nonempty half-open intervals but differs at each rational singleton. Also proves uniqueness with finite interval values."
 - name: volume
   title: Only one volume
   show: 2
@@ -133,10 +133,10 @@ piles:
       $\mu$ is twice the area. The triangle has the area $\frac12$. A line has the area $0$. A square of side $\frac13$
       has the area $\frac19$, so nine times its value is $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.find_the_factor
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Volume.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Volume.find_the_factor
+      scope: "All four masses for a translation invariant Borel measure, deriving local finiteness from the one rectangle."
   - id: dev.ana.measure.generator.four-boxes/which-must-be-length
     marks: {purpose: one-volume, capability: apply, about: [ana.lebesgue.unique], needs: [], world: the line, load: 3, belief: Every
         measure that some translations keep is a multiple of the length.}
@@ -163,10 +163,10 @@ piles:
       $\mu$ counts points: then every set with infinitely many points has the value $\infty$, and this is no multiple of
       the length.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.which_must_be_length
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Volume.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Volume.which_must_be_length
+      scope: "Translation invariance for all sets. Real or rational shifts with normalization suffice. Counting integers with mass five and counting all points refute the other implications."
 - name: prices
   title: Is it a measure?
   show: 1
@@ -200,7 +200,7 @@ piles:
       price $1$, but it is the union of the intervals $\left[1 - \frac1n, 1 - \frac1{n+1}\right)$ for $n = 1, 2, 3, \dots$,
       and each of these has the price $0$. The weight sits at the end that does not belong to the set.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourBoxes.lean
-      declaration: Arche.Drills.Items.FourBoxes.price_lists
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureGeneratorFourBoxes2/Prices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Prices.choices
+      scope: "Length and squared endpoint differences on all finite disjoint interval unions, Dirac mass at zero on every Borel set, and impossibility of the tail rule even on initial intervals."

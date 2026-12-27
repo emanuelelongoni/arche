@@ -12,7 +12,7 @@ piles:
         interval, load: 1, belief: The density is multiplied by the slope.}
     form: numbers
     question: $X$ is uniform on $[0, 1]$. Find the density of $4X + 1$ at the point $2$, and the densities of $X^2$ at the
-      points $\frac1{16}$ and $\frac14$, in quarters.
+      points $\frac1{16}$ and $\frac14$, in quarters. Take the density that is continuous near the point.
     rows:
     - $4X + 1$ at $2$
     - $X^2$ at $\frac1{16}$
@@ -25,10 +25,10 @@ piles:
       has the slope $2x = 2\sqrt y$, so the density is $\frac1{2\sqrt y}$. At $\frac1{16}$ this is $2$, that is $8$ quarters,
       and at $\frac14$ it is $1$, that is $4$ quarters.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrowdedField.lean
-      declaration: Arche.Drills.Items.CrowdedField.image_density
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2/Density.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Density.images
+      scope: "Actual pushforward measures with continuous densities on the open image intervals and all three evaluations in quarters, using those representatives."
   - id: dev.ana.lebesgue.change-of-variables.crowded-field/image-of-any-map
     marks: {purpose: density-of-image, capability: apply, about: [ana.density.push-forward], needs: [], world: the line,
       load: 2, belief: A continuous map gives an image with a density.}
@@ -39,10 +39,10 @@ piles:
     explanation: 'Let $\varphi(x) = 0$ for all $x$. Then the image gives $1$ to the point $0$. The image exists for every
       such map, but a density needs more: the map must not press a set of positive length into a set of length $0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrowdedField.lean
-      declaration: Arche.Drills.Items.CrowdedField.image_of_any_map
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2/Density.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Density.constant
+      scope: "A continuous constant map sends unit interval length to a measure giving mass one to zero, impossible for any density against Lebesgue measure."
 - name: factor
   title: By which factor?
   show: 2
@@ -67,10 +67,10 @@ piles:
       & -2y\\ 2y & 2x\end{pmatrix}$ with the determinant $4(x^2 + y^2)$, which is $8$ at $(1, 1)$, and $\begin{pmatrix}0
       & 1\\ 5 & \cos y\end{pmatrix}$ with the determinant $-5$ and the absolute value $5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrowdedField.lean
-      declaration: Arche.Drills.Items.CrowdedField.factor_at_a_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2/Factor.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Factor.factorAtAPoint
+      scope: "Absolute Jacobians 7, 8 and 5, with the corresponding asymptotic area comparisons for shrinking open squares in the sup norm."
   - id: dev.ana.lebesgue.change-of-variables.crowded-field/not-injective
     marks: {purpose: local-factor, capability: apply, about: [ana.lebesgue.change-of-variables], needs: [], world: the plane,
       load: 3, belief: 'If the determinant is never zero, the formula holds.'}
@@ -82,10 +82,10 @@ piles:
       area $\pi$. The integral is $\int_0^{2\pi}\int_0^14r^2 \cdot r\,dr\,d\theta = 2\pi$. The map covers the disc twice,
       since $z$ and $-z$ land at the same point. The theorem needs a bijective map.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrowdedField.lean
-      declaration: Arche.Drills.Items.CrowdedField.not_injective
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2/Factor.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Factor.notInjective
+      scope: "Complex squaring in real coordinates on the punctured unit disc is noninjective and onto that disc. Its image has area π while the indicated integral is 2π."
 - name: polar
   title: Rings and shells
   show: 2
@@ -116,17 +116,17 @@ piles:
       -1$, that is $a < 3$. So near a point of space the function $\frac1{|x|^2}$ is harmless, though on the line it is
       not integrable near $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrowdedField.lean
-      declaration: Arche.Drills.Items.CrowdedField.which_powers
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2/Polar.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Polar.which_powers
+      scope: "All four choices on the three-dimensional unit ball using the proved threshold a < 3. The value assigned at the null centre does not affect integrability."
   - id: dev.ana.lebesgue.change-of-variables.crowded-field/grains-in-a-ball
     marks: {purpose: polar-integrals, capability: apply, about: [ana.lebesgue.polar], needs: [], world: plane and space,
       load: 1, belief: Half of the radius means half of the ball.}
     form: numbers
     question: A point is chosen in a ball of radius $1$, with chances in proportion to the volume. Let $R$ be its distance
       from the centre. Find the chance of $R \le \frac12$ in eighths, in the plane and in space, and the density of $R$
-      at $\frac12$ in space, in quarters.
+      at $\frac12$ in space, in quarters. Take the density that is continuous near $\frac12$.
     rows:
     - chance in the plane, in eighths
     - chance in space, in eighths
@@ -138,7 +138,7 @@ piles:
     explanation: The volume of the ball of radius $r$ is $r^n$ times the volume of the unit ball. So the chances are $\frac14
       = \frac28$ and $\frac18$. In space $R$ has the density $3r^2$, and at $\frac12$ this is $\frac34$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrowdedField.lean
-      declaration: Arche.Drills.Items.CrowdedField.grains_in_a_ball
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2/Polar.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Polar.grains_in_a_ball
+      scope: "Normalized volume probabilities in dimensions two and three about arbitrary centres, and density as derivative of the radial distribution function at one half."

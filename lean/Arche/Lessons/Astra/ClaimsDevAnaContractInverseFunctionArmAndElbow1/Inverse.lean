@@ -31,14 +31,49 @@ theorem m4 [FiniteDimensional ℝ E] :
 
 open scoped Matrix.Norms.Operator
 abbrev M := Matrix (Fin 2) (Fin 2) ℝ
-#synth NormedAlgebra ℝ M
-#check ContinuousLinearEquiv.ofBijective
-#check ContinuousLinearEquiv.ofBijective_apply
-#check ContinuousLinearEquiv.continuousLinearMapClass
-#check HasStrictFDerivAt.toOpenPartialHomeomorph
-#check HasStrictFDerivAt.mem_toOpenPartialHomeomorph_source
-#check HasStrictFDerivAt.image_mem_toOpenPartialHomeomorph_target
-#check LipschitzWith.of_dist_le_mul
-#check ContinuousLinearEquiv.toContinuousLinearMap_injective
-#check ContinuousLinearMap.opNorm_pos
+
+private theorem square (X : M) :
+    HasStrictFDerivAt (fun X : M => X^2) (fderiv ℝ (fun X : M => X^2) X) X ∧
+    ∀ H : M, fderiv ℝ (fun X : M => X^2) X H = X * H + H * X := by
+  have h := hasStrictFDerivAt_id (𝕜 := ℝ) X
+  have he : (fun X : M => X ^ 2) = id * id := by ext; simp [sq]
+  rw [he, (h.mul' h).hasFDerivAt.fderiv]
+  exact ⟨h.mul' h, fun H => rfl⟩
+
+theorem m8 :
+    (∀ X H : M, fderiv ℝ (fun X : M => X^2) X H = X * H + H * X) ∧
+    (∃ U V : Set M, IsOpen U ∧ IsOpen V ∧ 1 ∈ U ∧ 1 ∈ V ∧
+      ∀ Y ∈ V, ∃! X, X ∈ U ∧ X^2 = Y) ∧
+    (∀ c s : ℝ, c^2 + s^2 = 1 → (!![c,s;s,-c] : M)^2 = 1) ∧
+    ¬Function.Injective (fderiv ℝ (fun X : M => X^2) !![1,0;0,-1]) := by
+  refine ⟨fun X => (square X).2, ?_, ?_, ?_⟩
+  · let L := fderiv ℝ (fun X : M => X^2) 1
+    have hl (X : M) : L X = (2:ℝ) • X := by
+      simp [L, (square 1).2, two_smul]
+    have hi : Function.Injective L := by
+      intro X Y h
+      rw [hl, hl] at h
+      exact smul_right_injective ℝ (by norm_num : (2:ℝ) ≠ 0) h
+    let A : M ≃L[ℝ] M := ContinuousLinearEquiv.ofBijective L
+      (LinearMap.ker_eq_bot.mpr hi) (LinearMap.range_eq_top.mpr
+        ((LinearMap.injective_iff_surjective (f := L.toLinearMap)).mp hi))
+    have hd : HasStrictFDerivAt (fun X : M => X^2) (A : M →L[ℝ] M) 1 := (square 1).1
+    let e := hd.toOpenPartialHomeomorph _
+    refine ⟨e.source, e.target, e.open_source, e.open_target, hd.mem_toOpenPartialHomeomorph_source,
+      ?_, fun Y hY => ⟨e.symm Y, ⟨e.map_target hY, e.right_inv hY⟩, ?_⟩⟩
+    · simpa using hd.image_mem_toOpenPartialHomeomorph_target
+    · rintro X ⟨hx, rfl⟩
+      exact (e.left_inv hx).symm
+  · intro c s h
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [sq, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> nlinarith
+  · intro h
+    have he : (!![0,1;0,0] : M) = 0 := by
+      apply h
+      rw [(square _).2, map_zero]
+      ext i j
+      fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
+    have := congrArg (fun X : M => X 0 1) he
+    norm_num at this
 

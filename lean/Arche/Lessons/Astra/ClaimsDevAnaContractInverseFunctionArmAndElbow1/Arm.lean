@@ -68,7 +68,7 @@ private lemma normZ (p : P) : ‖z p‖ = len p := by
 
 private lemma rot (a b : ℝ) :
     z (f ![a,b]) = (Circle.exp a : ℂ) * z (f ![0,b]) := by
-  ext <;> simp [z, f, Circle.coe_exp, sin_add, cos_add] <;> ring
+  apply Complex.ext <;> simp [z, f, Circle.coe_exp, sin_add, cos_add] <;> ring
 
 private lemma inj : Function.Injective z := by
   intro p q h
@@ -95,13 +95,10 @@ private lemma shoulder {p : P} {b : ℝ} (hp : 0 < len p) (hb : len p ^ 2 = 2 + 
   have hn : ‖q‖ = len p := by
     apply (sq_eq_sq₀ (norm_nonneg _) hp.le).mp
     rw [show q = _ from rfl, normZ, lenSq, hb]
-  have hq : q ≠ 0 := norm_pos_iff.mp (hn.trans_lt' hp)
+  have hq : q ≠ 0 := norm_pos_iff.mp (by rw [hn]; exact hp)
   have hw : ‖z p / q‖ = 1 := by rw [norm_div, normZ, hn, div_self hp.ne']
   have he (a : ℝ) : f ![a,b] = p ↔ (Circle.exp a : ℂ) = z p / q := by
     rw [← inj.eq_iff, rot, eq_div_iff hq]
   simp_rw [he]
   exact angle hw
 
-#check intermediate_value_Icc'
-#check Real.arccos_lt_pi
-#check Real.arccos_pos

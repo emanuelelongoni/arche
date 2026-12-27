@@ -248,4 +248,8 @@ private theorem conclude
 theorem byRefinement : Claim.{u} :=
   conclude (fun _ _ _ => refine_count) (fun _ _ _ => refine_count)
 
+theorem byAdditivity : Claim.{u} :=
+  conclude (fun G _ _ S => sum_count S.length G S rfl)
+    (fun G _ _ S => sum_count S.length G S rfl)
+
 end Arche.Lessons.Astra.SeriesCompositionFactorsInPractice1.AbelianPieces

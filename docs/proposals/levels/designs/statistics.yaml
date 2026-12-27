@@ -2,7 +2,7 @@ title: The law behind the sample
 question: What does a sample say about the law it came from?
 answer: >-
   Several laws could have produced it, and it favours some of them more than others. A rule that turns data into an answer is judged by how it would do under each of these laws, before the data are seen. So the chances of statistics are chances of the method.
-  A chance for the law itself, given the data, can be had too, but only if one puts chances on the laws beforehand. Suppose that independent observations are added without end. Among finitely many different laws both ways lead to the truth with the chance $1$, if the true law had a positive chance beforehand. In a smooth family one number, the information, says how large the error of a good estimate is.
+  A chance for the law itself, given the data, can be had too, but only if one puts chances on the laws beforehand. Suppose that independent observations with the same law are added without end. If this law is one of finitely many different ones, both ways lead to it with the chance $1$, the second one if it had a positive chance beforehand. In a smooth family, under the conditions of a limit theorem, one number, the information, says how large the error of an estimate is that comes near the truth.
 belongs: >-
   A reading belongs if it judges a rule that turns data into a statement about an unknown law. The special case in which the unknown means lie in a subspace belongs to a line through a cloud of points. Models that answer with a chance belong to the inquiry on chances as answers. Choosing among very many rules by examples belongs to learning.
 readings:
@@ -19,10 +19,12 @@ readings:
       - find out which part of the data can be thrown away, and improve an estimator by averaging over it
       - find the information of a model with one parameter, and say when the bound of Cramér and Rao does not apply
     needs:
-      chance-means/whose-average: Expectation and variance on countably many outcomes.
+      chance-means/whose-average: Expectation and variance on finitely many outcomes.
       independence/what-new-information-chance: Conditional chances, for averaging over all samples with the same largest number.
       independence/when-does-one-say-nothing: The mean of a product of independent variables. It makes the information of several observations a sum.
     helps:
+      chance-means/can-any-number-be-drawn: Chances on countably many outcomes.
+      chance-means/can-fair-bets-be-unfair: Expectations that are infinite sums, and when they may be used.
       nearest/how-shadow-vector-computed: The averaged estimator is the shadow of the old one, and the error splits by Pythagoras.
     atoms: [prob.statistics.sufficient, prob.statistics.rao-blackwell, prob.statistics.cramer-rao]
     shows:
@@ -31,7 +33,7 @@ readings:
       examples: [prob.statistics.false-rate.witness]
       refutes: [prob.statistics.false-unbiased, prob.statistics.false-rate]
     leads:
-      nearest/how-shadow-vector-computed: Random variables with a finite mean square form a space with an inner product, the mean of the product, if one identifies two that are equal with the chance $1$. The functions of the summary form a closed subspace, and taking the mean given the summary is the projection onto it. So the theorem of Rao and Blackwell is an instance of the theorem on nearest points, for a subspace that may have infinite dimension.
+      nearest/how-shadow-vector-computed: Random variables with a finite mean square form a space with an inner product, the mean of the product, if one identifies two that are equal with the chance $1$. The functions of the summary form a closed subspace, and taking the mean given the summary is the projection onto it. So the theorem of Rao and Blackwell carries the picture of the nearest point over from subspaces of finite dimension to closed subspaces that may have infinite dimension.
       straight-line/why-least-squares: If the unknown means lie in a subspace, and the errors have the mean $0$ and the same variance and are uncorrelated, then the best rule among the linear unbiased ones can be drawn. For independent normal errors it is the best of all unbiased ones.
     note: >-
       The box leads through this page and the next three. The wrong turn is twice the average, minus one. It is right on average, for every $N$, and it breaks on the sample in the opening, where it says something impossible. For $N=40$ this happens in about one of six draws. Let the reader ask which tickets still matter once the largest is known. Given $M=30$, the other three are a random choice from $1,\ldots,29$, whatever $N$ is. This is the meaning of sufficient. Do x.prob.evidence.numbered-tickets in the text, and state Rao and Blackwell after it.
@@ -42,7 +44,7 @@ readings:
     role: spine
     exists: dev.prob.evidence.p-value.seven-in-a-thousand
     answer: >-
-      When it would be much less surprising if something else were true. For two given laws a best test of a given size compares the chances, or the densities, that they give to the data. The usual p-value looks at one law only and asks how rare a result at least as extreme would be. It is no chance that the hypothesis is true. Its promise holds for the plan for which it was calculated, and whoever chooses among several p-values or stops when it suits them must take this into account. For independent observations the quotient of the likelihoods may be watched as long as one likes, if the rival was fixed beforehand.
+      When it would be much less surprising if something else were true. For two given laws a best test of a given size compares the chances, or the densities, that they give to the data. The usual p-value looks at one law only and asks how rare a result at least as extreme would be. It is no chance that the hypothesis is true. Its promise holds for the plan for which it was calculated, and whoever chooses among several p-values or stops when it suits them must take this into account. For independent observations the likelihood of a rival, divided by the one of the hypothesis, may be watched as long as one likes, if the rival was fixed beforehand.
     opening: >-
       Somebody claims that the box holds $100$ tickets. You have drawn four, and the largest is $30$. If the claim is true, this or a still smaller largest number comes up in seven of a thousand draws. So is the claim true with the chance $0.007$?
     able:
@@ -54,7 +56,7 @@ readings:
       statistics/how-well-can-parameter-estimated: Models, and rules that are judged under each law.
       independence/what-new-information-chance: The rule of Bayes, for the share of true hypotheses among those rejected.
     helps:
-      averages-settle/which-events-far-future-certain: A statement about an endless row of independent observations with the same law, which stays true or false when finitely many of them are exchanged, has the chance zero or one. This is the law of Hewitt and Savage, and the page quotes it.
+      averages-settle/which-events-far-future-certain: A statement about an endless row of independent observations with the same law, which stays true or false when finitely many of them are exchanged, has the chance zero or one. This is the law of Hewitt and Savage, and the page quotes it. The reading named here has the law of Kolmogorov, for statements that do not change if finitely many observations are changed in any way.
     atoms: [prob.statistics.neyman-pearson, prob.evidence.p-value, prob.evidence.looking]
     shows:
       terms: [prob.evidence.confidence]
@@ -62,9 +64,9 @@ readings:
       examples: [prob.evidence.false-p-value.witness]
       refutes: [prob.evidence.false-p-value]
     leads:
-      fair-games/what-martingale: Let the observations be independent, and let the rival be fixed beforehand. If the hypothesis is true, the quotient of the likelihoods is the fortune in a fair game, or in one that is worse than fair if the rival allows results that the hypothesis excludes. That it reaches $\frac1\alpha$ at any time has at most the chance $\alpha$. This is a theorem about all such games in which one cannot get into debt.
+      fair-games/what-martingale: Let the observations be independent, and let the rival be fixed beforehand. Divide the likelihood of the rival by the one of the hypothesis, and begin with $1$. If the hypothesis is true, this quotient is the fortune in a fair game, or in one that is worse than fair if the rival allows results that the hypothesis excludes. That it reaches $\frac1\alpha$ at any time has at most the chance $\alpha$. This is a theorem about all such games in which one cannot get into debt.
     note: >-
-      The wrong turn is the last sentence of the opening. It breaks with the thousand questions of prob.evidence.false-p-value, which the reader fills into a table with two rows and two columns before any formula. The proof that teaches most is step one of Neyman and Pearson: a product of two factors with equal signs. Draw it as shopping with a limited budget. Let there be countably many possible observations. Each has a price, its chance under the hypothesis, and a worth, its chance under the rival. One buys what is worth most for its price. (With densities one compares the densities, and where several observations have the same quotient one may have to draw lots to spend the whole budget.)
+      The wrong turn is the last sentence of the opening. It breaks with the thousand questions of prob.evidence.false-p-value, which the reader fills into a table with two rows and two columns before any formula. The proof that teaches most is step one of Neyman and Pearson: a product of two factors with equal signs. Draw it as shopping with a limited budget. Let there be countably many possible observations. Each has a price, its chance under the hypothesis, and a worth, its chance under the rival. One buys what is worth most for its price. (With densities one compares the densities. For the observations at the border one may have to draw lots to spend the whole budget.)
       For p-values prove the case of a discrete law, and remark that equality for all levels needs a statistic whose law has no jumps. For looking again and again show part (b) in full, since it is five lines, and quote for (a) the central limit theorem and the law of zero or one. Give a drill with the coin of x.prob.evidence.two-plans, and x.prob.evidence.twenty-questions as the closing problem. Say plainly that the numbers $0.05$ and $1.96$ are habits.
 
   - id: what-does-level-promise
@@ -72,7 +74,7 @@ readings:
     role: spine
     exists: dev.prob.evidence.duality.behind-a-curtain
     answer: >-
-      To the method, before the data are seen. A confidence set is the list of all parameters that a test would not reject. Whatever the true parameter is, this list contains it with at least the promised chance. Once the data are there, the list contains the truth or it does not, and it can even be plain from the data that the promised chance is not the one that fits.
+      To the method, before the data are seen. For each parameter take a test that rejects it, if it is the true one, with at most the chance $\alpha$. The confidence set with the level $1 - \alpha$ is the list of all parameters that are not rejected. Whatever the true parameter is, this list contains it with at least the promised chance. Once the data are there, the list contains the truth or it does not, and it can even be plain from the data that the promised chance is not the one that fits.
     opening: >-
       Two fair coins are tossed for you behind a curtain, independently of each other. To a number that you do not know each of them adds $1$ for heads and subtracts $1$ for tails, and you are told the two results. If they are $7$ and $9$, the number is $8$. If they are $9$ and $9$, it is $8$ or $10$, and you guess $8$, always one less than the common result. This way to answer is right in three of four cases, whatever the number is. You have just heard $7$ and $9$. How sure are you?
     able:
@@ -99,7 +101,7 @@ readings:
     role: spine
     exists: dev.prob.statistics.glivenko.staircase
     answer: >-
-      If they are independent and have the same law, they show this law in the end. With the chance $1$ the proportions in the sample converge to the chances, for all thresholds at once. Among finitely many different laws the chance that a wrong one explains $n$ observations at least as well as the true one falls exponentially. In a smooth family a zero of the score that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$, where $I$ is the information of one observation, under the conditions of the limit theorem. For averages the data even contain a picture of their own error, since one can draw again from them.
+      If they are independent and have the same law, they show this law in the end. With the chance $1$ the proportions in the sample converge to the chances, for all thresholds at once. Among finitely many different laws the chance that a wrong one explains $n$ observations at least as well as the true one falls exponentially. In a smooth family a zero of the score that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$, where $I$ is the information of one observation, under the conditions of the limit theorem. For the average of bounded observations that are not constant, the data even contain a picture of its error, since one can draw again from them: the law of the error times $\sqrt n$ is imitated well.
     opening: >-
       Draw a staircase from your data: at each number $t$ let its height be the share of the observations that are at most $t$. With ten observations it is coarse. With ten thousand independent ones from the same law it can usually hardly be told from the true curve, at any place. But for a single place $t$ this is the law of large numbers, and there are infinitely many places. Why does none of them lag behind?
     able:
@@ -116,10 +118,10 @@ readings:
       proofs: [prob.statistics.glivenko.proof, prob.statistics.affinity.proof, prob.statistics.maximum.proof, prob.evidence.likelihood-limit.proof]
       refutes: [prob.statistics.false-all-sets, prob.statistics.false-bootstrap]
     leads:
-      learning/what-class-finite-dimension-allow: For which families of sets do the proportions converge for all sets at once? Rays do, for every law. For all Borel sets it can fail, for example if the numbers are spread evenly over an interval. A number that counts how richly a family can cut finite sets gives a sufficient condition.
+      learning/what-class-finite-dimension-allow: For which families of sets do the proportions converge for all sets at once? Rays do, for every law. For all Borel sets it can fail, for example if the numbers are spread evenly over an interval. For a countable family of measurable sets it is enough that a certain number is finite, which counts how richly the family can cut finite sets.
       derivative-first/how-well-polynomial-follow-function: The error of the estimator is found from Taylor's formula for the derivative of the logarithm of the likelihood. The linear part decides, and the rest has to be bounded.
     note: >-
-      The page has three parts, for all laws, for finitely many laws and for smooth families, and a writer may make two pages of it. The staircase is the picture. The wrong turn is that the law of large numbers holds for each of infinitely many places and therefore for all at once. It breaks on the set of the observations itself, prob.statistics.false-all-sets. Then countably many well chosen places are enough, because the staircase only climbs. Of the affinity show the trick with the square root. For the smooth family show the picture of a line that is almost straight near the truth, with a sure slope and a height that trembles, and fold the estimates. State that the theorem does not promise that the root is found or that there is only one.
+      The page has three parts, for all laws, for finitely many laws and for smooth families, and a writer may make two pages of it. The staircase is the picture. The wrong turn is that the law of large numbers holds for each of infinitely many places and therefore for all at once. It breaks on the set of the observations itself, prob.statistics.false-all-sets. Then countably many well chosen places are enough, because the staircase only climbs. At each of them one has to compare the values and also the limits from the left. Of the affinity show the trick with the square root. For the smooth family show the picture of a line that is almost straight near the truth, with a sure slope and a height that trembles, and fold the estimates. State that the theorem does not promise that the root is found or that there is only one.
       Of the bootstrap show what it means and the failure for the largest of numbers that are spread evenly from $0$ to an unknown end, which is the box with the tickets once more, now with a continuous scale. For a fair coin the largest value makes no trouble. Fold its proof.
 
   - id: what-should-one-believe-after
@@ -127,7 +129,7 @@ readings:
     role: spine
     exists: dev.prob.statistics.bayes.weighed-boxes
     answer: >-
-      What one believed before, with each possible law weighed again by how well it explains the data. This is the rule of Bayes. It gives true chances for the parameter, at the price of weights that were there before. With finitely many different laws and independent observations every start that does not exclude the truth ends at the truth, with the chance $1$. And if one believes of an endless row of zeros and ones only that the order tells nothing, then one already believes in a hidden coin with weights on its chances.
+      What one believed before, with each possible law weighed again by how well it explains the data. This is the rule of Bayes. It gives true chances for the parameter, at the price of weights that were there before. With finitely many different laws and independent observations that all follow the same one of them, every start that does not exclude the truth ends at the truth, with the chance $1$. And if one believes of an endless row of zeros and ones only that the order tells nothing, then one already believes in a hidden coin with weights on its chances.
     opening: >-
       Once more four tickets, the largest is $30$. Suppose you know that a printer makes boxes with $30$ up to $100$ tickets, and that all these sizes are equally common. Now the question that was forbidden has an answer: how likely is it that $N$ lies between $30$ and $61$? And how does the answer change if small boxes are more common?
     able:

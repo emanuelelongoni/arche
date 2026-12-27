@@ -28,8 +28,12 @@ lemma simple [IsSimpleGroup G] {Y : Subgroup G} (h : Y.IsSubnormal) :
 /-- A subnormal subgroup strictly above the lower term maps onto the
 simple quotient. Its full inverse image is itself. -/
 lemma gap {X H K : Subgroup G} (hX : X.IsSubnormal) (lo : K < X) (hi : X ≤ H)
-    (factor : FactorHas (fun Q _ => IsSimpleGroup Q) H K) : X = H := by
+    (factor : FactorHas (fun Q _ => IsSimpleGroup Q) H K) :
+    (K.subgroupOf X).Normal ∧ X = H := by
   obtain ⟨hn,hs⟩ := factor
+  constructor
+  · exact (Subgroup.normal_subgroupOf_iff_le_normalizer lo.le).mpr
+      (hi.trans ((Subgroup.normal_subgroupOf_iff_le_normalizer (lo.le.trans hi)).mp hn))
   let π := QuotientGroup.mk' (K.subgroupOf H)
   have restricted : (X.subgroupOf H).IsSubnormal := hX.subgroupOf
   have projected : ((X.subgroupOf H).map π).IsSubnormal := restricted.quotient
@@ -76,7 +80,7 @@ lemma terms (chain : Ordered G) {S : Series G} (hS : S.IsComposition) (X : Subgr
     · have miss : ¬ X ≤ tm S (i+1) :=
         Nat.findGreatest_is_greatest (P := P) (Nat.lt_succ_self i) lt
       have lower := (chain X _ hX (term_subnormal hS (i+1) lt)).resolve_left miss
-      exact (gap hX (lt_of_le_not_ge lower miss) hi (factorsHave_iff.mp hS i lt)).symm
+      exact (gap hX (lt_of_le_not_ge lower miss) hi (factorsHave_iff.mp hS i lt)).2.symm
   · rintro ⟨i,rfl⟩
     rw [← tm_val]
     exact term_subnormal hS _ (Nat.le_of_lt_succ i.isLt)

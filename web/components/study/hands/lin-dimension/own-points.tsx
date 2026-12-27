@@ -45,7 +45,7 @@ export default function OwnPoints() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.v.join() === v.join())} on={(i) => set(GIVEN[i].v)} label="Values to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 480 440" className="art art--square" role="img" aria-label={`The values ${v.map(signed).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 480 440" className="art art--square" role="group" aria-label={`The values ${v.map(signed).join(", ")}`}>
           <svg x={0} y={0} width={480} height={440} viewBox="0 0 480 440" overflow="hidden">
             <path d={`M0 ${Y(0)}H480M${X(0)} 0V440`} className="axis" />
             <path d={`M${curve.join("L")}`} className={`hop ${fits ? "hop-a" : "goal"}`} />

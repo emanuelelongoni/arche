@@ -59,7 +59,7 @@ export default function OwnPlaces() {
         label="Places to begin with"
       />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 480 440" className="art art--square areas" role="img" aria-label={`Heights ${heights.join(", ")} at ${at.map((p) => `${p}/12`).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 480 440" className="art art--square areas" role="group" aria-label={`Heights ${heights.join(", ")} at ${at.map((p) => `${p}/12`).join(", ")}`}>
           <svg x={0} y={0} width={480} height={440} viewBox="0 0 480 440" overflow="hidden">
             <path d={`M${X(0)} ${Y(0)}L${path()}L${X(12)} ${Y(0)}Z`} className="areas__in" />
             <path d={`M${path()}`} className="hop hop-a" />

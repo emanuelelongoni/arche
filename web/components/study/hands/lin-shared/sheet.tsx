@@ -6,10 +6,10 @@ import "./sheet.css";
 export type P2 = [number, number];
 export const [CX, CY] = [240, 210];
 
-/** A sheet of the plane with (0, 0) in the middle, where one step is `s` wide. `net` are two vectors whose multiples are drawn as lines. */
+/** A sheet of the plane with (0, 0) in the middle, where one step is `s` wide. With `svg` it holds points to pull, and so it is a group: an image would hide them from a screen reader. `net` are two vectors whose multiples are drawn as lines. */
 export function Sheet({ svg, s, net, label, children }: { svg?: RefObject<SVGSVGElement | null>; s: number; net?: [P2, P2] | null; label: string; children: ReactNode }) {
   return (
-    <svg ref={svg} viewBox="0 0 480 420" className="art art--square sheet2" role="img" aria-label={label}>
+    <svg ref={svg} viewBox="0 0 480 420" className="art art--square sheet2" role={svg ? "group" : "img"} aria-label={label}>
       <svg x={0} y={0} width={480} height={420} viewBox="0 0 480 420" overflow="hidden">
         {lattice([[1, 0], [0, 1]], s).map((d) => (
           <path key={d} d={d} className="sheet2__fine" />

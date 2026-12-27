@@ -162,6 +162,8 @@ So $1 - aX$ is zero at no point of $R[X]$. In particular it lies in no maximal i
 
 [^unit]: Its multiples form an ideal, and every ideal other than the whole ring lies in a maximal one. So this ideal is the whole ring, and $1$ is a multiple of $1 - aX$.
 
+::proofs two-proofs
+
 The first proof invents a new kind of largest ideal. The second uses only maximal ideals, but of a ring with one more letter, where modulo $1 - aX$ the letter $X$ is an inverse of $a$. In our example the ideal of all multiples of $1 - 5X$ in $\mathbb{Z}_{(5)}[X]$ [is maximal][^half], and it contains no number of $\mathbb{Z}_{(5)}$ other than $0$. So the missing point $(0)$ comes back.
 
 [^half]: Send $X$ to $\frac15$. This is a surjective homomorphism from $\mathbb{Z}_{(5)}[X]$ to the field $\mathbb{Q}$, and it sends $1 - 5X$ to $0$. Conversely, modulo $1 - 5X$ we have $aX^k = 5aX^{k+1}$. So every polynomial becomes a single term $cX^m$, and this goes to $\frac c{5^m}$. If that is $0$, then $c = 0$. So the kernel consists of the multiples of $1 - 5X$.

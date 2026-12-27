@@ -1,0 +1,43 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). What stands lower is used by what stands higher.
+alt: >-
+  Two proofs that an element a which is zero at every point has a power equal to 0, drawn as two stems on one ground. The ground: if some ideal
+  avoids a set, one of those that do is as large as possible. The left stem avoids the powers of a: such an ideal is prime, so it is a point at
+  which a is not zero. The right stem goes to the ring with one more letter: 1 - aX lies in no maximal ideal, so it has an inverse, and the
+  inverse 1 + aX + a^2 X^2 and so on has to stop.
+caption: 'On the left the set consists of all powers of $a$. On the right it is only $\lbrace 1 \rbrace$, but in a larger ring.'
+height: {wide: 690, narrow: 800}
+ground: {wide: 540, narrow: 640}
+rooms:
+  goal:
+    text: 'If $a$ is zero at every point,<br>some power of $a$ is $0$'
+    wide: [50, 52, 46, 84]
+    narrow: [50, 50, 80, 84]
+    tone: goal
+  prime:
+    text: 'Such an ideal<br>is prime: a point<br>where $a$ is not zero'
+    wide: [23, 224, 36, 110]
+    narrow: [23, 232, 42, 130]
+  stops:
+    text: 'The inverse is<br>$1 + aX + a^2X^2 + \cdots$,<br>and it has to stop'
+    wide: [77, 224, 38, 110]
+    narrow: [77, 232, 43, 130]
+  avoid:
+    text: '**Avoid the powers**<br>if none is $0$, take an<br>ideal without them,<br>as large as possible'
+    wide: [23, 414, 38, 130]
+    narrow: [23, 464, 43, 160]
+  letter:
+    text: '**One more letter**<br>$1 - aX$ lies in no<br>maximal ideal, so it<br>has an inverse'
+    wide: [77, 414, 38, 130]
+    narrow: [77, 464, 43, 160]
+  ground:
+    text: 'If some ideal avoids a set,<br>one of those that do<br>is as large as possible'
+    wide: [50, 616, 50, 104]
+    narrow: [50, 722, 80, 104]
+    tone: ground
+struts:
+  - [prime, goal, 14, -20]
+  - [stops, goal, 14, 20]
+  - [avoid, prime, 14, 0]
+  - [letter, stops, 14, 0]
+  - [ground, avoid, 14, -20]
+  - [ground, letter, 14, 20]

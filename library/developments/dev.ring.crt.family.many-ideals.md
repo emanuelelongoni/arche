@@ -119,6 +119,8 @@ $$1 = (i + c)(j + d) = ij + (id + cj + cd) .$$
 
 The bracket lies in $K$, so $1$ is in $IJ + K$. No two factors were exchanged, so the same proof works in every ring.
 
+::proofs two-proofs
+
 :::pause
 Both proofs rest on $1 \cdot 1 = 1$. Which of the two would you follow if you have solved three congruences, and then a fourth is added? And which if the moduli stay, and the remainders change every day?
 +++

@@ -88,6 +88,8 @@ We quote this. So $f$ cannot exist, and we have the theorem on the rank once mor
 
 Is the converse true, that an injective map is surjective? [For finite sets it is, but here it fails](/atom/lin.exterior.false-injective-surjective): doubling is an injective map from $\mathbb{Z}$ to itself, and it reaches only the even numbers.
 
+::proofs two-proofs
+
 | | by a field | by maps onto itself |
 |---|---|---|
 | what happens to $R$ | it is read in a field | nothing |

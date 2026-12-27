@@ -43,6 +43,8 @@ As $3$ is not $0$ on this clock, [this polynomial is not][^poly] $X^3 + 1$. The 
 
 With coefficients from the clock with three hours, $(X + 1)^3 = X^3 + 1$ is right. Here the formula holds for a reason: the numbers in the middle, $3$ and $3$, are $0$ on this clock. So let us ask for laws, that is, for formulas that hold in many rings for such a reason.
 
+::proofs law-and-accident
+
 Recall that the [*characteristic*][^char] of a ring is the least $m \ge 1$ such that the sum of $m$ ones is $0$, and it is $0$ if there is none. The clock with $m$ hours has characteristic $m$, and so have the polynomials with coefficients from it. Now the question is: for which $m \ge 2$ and $n \ge 2$ does the formula hold in *all* commutative rings of characteristic $m$? Then we call it a *law*.
 
 [^char]: In a ring of characteristic $m$ we have $mr = 0$ for every $r$. [What does the number one know about addition?](/read/dev.ring.cancel.divisible.the-half-turn)

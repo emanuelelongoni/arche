@@ -85,6 +85,8 @@ Let $f$ be irreducible over a field $K$, and let $g$ have coefficients in $K$. I
 
 So *a polynomial equation with coefficients in $K$ cannot distinguish the roots of an irreducible polynomial.* The polynomial $X^3 - X - 1$ is irreducible over the rational numbers: otherwise it would have a factor of degree $1$ and so a rational root, but [only $1$ and $-1$ are possible][^ratroot], and neither is a root. So the real number $r$ and its two complex companions satisfy exactly the same polynomial equations with rational coefficients. For such equations there is no "first" root. This is the beginning of the theory of Galois.
 
+::proofs remainder-or-one-root
+
 [^ratroot]: Let $\tfrac ab$ be a root in lowest terms, with $b \ge 1$. Then $a^3 = ab^2 + b^3$. So $b$ divides $a^3$, and $b = 1$. And $a$ divides $b^3 = 1$.
 
 :::recall guess

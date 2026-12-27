@@ -120,6 +120,8 @@ The list must be a part of the common list $0, \tfrac\pi2, \pi$, and it must hav
 
 This is the reason: *three points are common, a common divisor can take only two of them, and it matters which one is left out.*
 
+::proofs no-degree-or-three-zeros
+
 :::atom ring.circle.gcd | When two functions on the circle have a greatest common divisor
 Let $f, g \ne 0$ be in $T$, and let $m$ be the number of their common zeros on the circle, each counted with the smaller one of its two multiplicities.
 

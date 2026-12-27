@@ -1,0 +1,45 @@
+# Three proofs that 1 - J/101 is the inverse of 1 + J.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Three stems that rise from one ground to one goal: the inverse of 1 plus J is 1 minus J divided by 101. The ground: rows are multiplied by columns. Left stem: one calculates entry by
+  entry. The other two stems share a room, J is a column u times a row. In the middle one multiplies out with J squared equal to 100 J. On the right the large matrix is exchanged
+  for a single number, 101.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. Entry by entry one checks the inverse and learns nothing. The other two ways use that $J$ is a column times a row, and the last one finds the inverse without guessing.'
+height: {wide: 620, narrow: 640}
+ground: {wide: 496, narrow: 512}
+rooms:
+  goal:
+    text: 'The inverse of $1 + J$<br>is $1 - \tfrac1{101}J$'
+    wide: [50, 52, 40, 84]
+    narrow: [50, 52, 66, 86]
+    tone: goal
+  entries:
+    text: 'Entry by<br>entry'
+    wide: [17, 270, 22, 84]
+    narrow: [14, 276, 25, 92]
+  square:
+    text: '$J^2 = 100J$'
+    wide: [50, 222, 24, 70]
+    narrow: [50, 226, 27, 78]
+  number:
+    text: '$1 - vu$<br>is $101$'
+    wide: [83, 222, 24, 82]
+    narrow: [86, 226, 25, 90]
+  factors:
+    text: '$J$ is a column<br>times a row'
+    wide: [66, 386, 34, 82]
+    narrow: [67, 398, 48, 88]
+    tone: shared
+  ground:
+    text: 'Multiply rows by columns'
+    wide: [46, 560, 46, 66]
+    narrow: [46, 580, 70, 70]
+    tone: ground
+struts:
+  - [entries, goal, 13, -22]
+  - [square, goal, 14, 0]
+  - [number, goal, 14, 22]
+  - [factors, square, 14, -10]
+  - [factors, number, 14, 10]
+  - [ground, entries, 13, -16]
+  - [ground, factors, 15, 8]

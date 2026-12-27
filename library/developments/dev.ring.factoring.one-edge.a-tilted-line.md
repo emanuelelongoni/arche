@@ -142,6 +142,8 @@ In particular $X^n + 4$ is irreducible for all odd $n$.
 
 Eisenstein's criterion is the case where the line falls by $1$ altogether.
 
+::proofs remainders-or-line
+
 :::pause
 Use it to find for every $n \ge 1$ an irreducible polynomial of degree $n$ over the rational numbers.
 +++

@@ -66,6 +66,8 @@ Compare with your guess.
 
 Often a single prime is enough. If $p$ does not divide the leading coefficient and $f$ is irreducible modulo $p$, then $S_p$ contains only $0$ and $n$. For our $f$ this happens modulo $11$, as a calculation shows. But for some polynomials no single prime does it, and two do. [$X^4 + 8X + 12$ is one of them][^a4]. Modulo $5$ its irreducible factors have the degrees $1$ and $3$, and modulo $17$ the degrees $2$ and $2$.
 
+::proofs two-primes-or-one
+
 [^a4]: That no prime does it alone follows from a theorem on the symmetries of its roots, which we do not prove here.
 
 ::drills patterns

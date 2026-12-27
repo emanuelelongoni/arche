@@ -92,6 +92,8 @@ Let $u$ be a matrix with $m$ rows and $n$ columns and $v$ a matrix with $n$ rows
 
 For our matrix keep the column $u$ of ones, but let $v$ now be the row with the entries $-1$, so that $uv = -J$. Then $1 - vu = 101$, and we get $1 + u\,\tfrac1{101}v = 1 - \tfrac1{101}J$.
 
+::proofs three-checks
+
 This is of use in practice. Suppose that one knows the inverse of a large matrix $A$, and that one entry of $A$ changes. The new matrix is $A - uv$ with a column $u$ and a row $v$, and $A - uv = A\bigl(1 - (A^{-1}u)v\bigr)$. So a single number, $1 - vA^{-1}u$, tells whether the new matrix is invertible. If it is, the formula gives the inverse with little work.
 
 ::drills large

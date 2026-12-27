@@ -954,16 +954,16 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Afterwards the reader can* find the complements of a normal subgroup in a small group, or show that there is none
    - *Afterwards the reader can* use the orders to check one condition fewer
    - *Afterwards the reader can* compute with elements written as $nh$
-   - *Needs* [What does the diamond of subgroups say?](#homs): It identifies $H$ with $HN/N$.
-   - *Helped by* [What does one gain by choosing a point in every coset?](#fibres): Most sets of representatives are no subgroups.
+   - *Needs* [What does the diamond of subgroups say?](#homs): It identifies $H/(H \cap N)$ with $HN/N$, and so $H$ itself with $HN/N$ if $H \cap N$ has only the identity.
+   - *Helped by* [What does one gain by choosing a point in every coset?](#fibres): A set of representatives of the cosets need not be a subgroup. A complement is one that is.
 2. **What makes a section a homomorphism?** **Exists:** `dev.grp.products.complement.homomorphic-section`. 2 atoms.
    - *Answer:* Its image must be a subgroup. Complements of $N$ are the same as homomorphisms $s \colon G/N \to G$ that choose an element in each coset. If there is one, every element of the quotient has a representative of the same order.
    - *Opening:* The sign sends odd permutations to $-1$. Choose the identity for $1$ and a transposition for $-1$, and multiplication is respected. Now send the integers to their remainders modulo two, and try to choose an odd number that added to itself gives $0$.
    - *Afterwards the reader can* pass between complements and homomorphic sections
    - *Afterwards the reader can* rule out a complement by comparing orders of elements
-   - *Needs* [What is a complement?](#complements): The image of the section is one.
+   - *Needs* [What is a complement?](#complements): The image of a section that is a homomorphism is a complement. Is it enough that the image is a subgroup?
    - *Leads to* [What does a section fail by?](#cocycle): A section that is not a homomorphism fails by something definite.
-   - *Leads to* [When can one map be computed from another?](linear.md#rank): For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, since the values of $R$ on a basis may be chosen freely. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.
+   - *Leads to* [When can one map be computed from another?](linear.md#rank): For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, for one can choose, for each vector $b$ of a basis of the target, a vector $R(b)$ with $T(R(b)) = b$, and extend linearly. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.
 3. **What does the twist of a semidirect product do?** **Exists:** `dev.grp.products.semidirect.conjugation-twist`. 7 atoms.
    - *Answer:* It records how $H$ conjugates $N$: $(n,h)(n',h') = (n\,\varphi_h(n'),\,hh')$. Any homomorphism $\varphi \colon H \to \operatorname{Aut}(N)$ will do, and gives a group in which $N$ is normal and $H$ is a complement. The product is direct as a decomposition exactly when $\varphi$ is trivial.
    - *Opening:* Turn a pentagon and then reflect it, or reflect first and turn the other way. The reflection has reached past the rotation and inverted it.
@@ -984,7 +984,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [What makes a section a homomorphism?](#complements): Each $d$ corrects one section into another.
    - *Helped by* [How many conjugates has a subgroup or an element?](#orbit-counting): The number of conjugates is an index.
    - *Leads to* [When can the error be chosen away?](#cocycle): The same measure, taken of sections that are not homomorphisms.
-   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added, but no complement is zero, just as no point of a plane is.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added. If there is a complement, one can choose one and give it the difference zero, just as one chooses an origin in a plane. No complement is zero before the choice.
    - *Leads to* [When does the middle fall apart into the two ends?](algebra.md#sequences): If the elements of $H$ and $N$ commute, a crossed homomorphism is just a homomorphism $H \to N$. For abelian groups this is the theorem on ways back from a quotient: any two differ by a homomorphism into the subgroup, and every such homomorphism occurs.
 5. **How does one show that a normal subgroup has no complement?** **Exists:** `dev.grp.products.complements.no-copy-inside`. 2 atoms.
    - *Answer:* By a subgroup that cannot be avoided, for instance. In $Q_8$ every nontrivial subgroup contains $-1$, so only the trivial subgroup and the whole group have complements. The cause can also be subtler, and then the order of an element or a count reveals it. A subgroup isomorphic to $G/N$ proves nothing by itself.

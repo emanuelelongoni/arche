@@ -26,9 +26,9 @@ readings:
       - use the orders to check one condition fewer
       - compute with elements written as $nh$
     needs:
-      homs/diamond: It identifies $H$ with $HN/N$.
+      homs/diamond: It identifies $H/(H \cap N)$ with $HN/N$, and so $H$ itself with $HN/N$ if $H \cap N$ has only the identity.
     helps:
-      fibres/transversals: Most sets of representatives are no subgroups.
+      fibres/transversals: A set of representatives of the cosets need not be a subgroup. A complement is one that is.
     atoms: [grp.products.complement-is-transversal-subgroup, grp.products.finite-product-set-two-of-three, grp.products.semidirect-unique-factorisation,
       grp.products.semidirect-projection-and-quotient]
     shows:
@@ -53,17 +53,17 @@ readings:
       - pass between complements and homomorphic sections
       - rule out a complement by comparing orders of elements
     needs:
-      complements/complement: The image of the section is one.
+      complements/complement: The image of a section that is a homomorphism is a complement. Is it enough that the image is a subgroup?
     atoms: [grp.products.split-iff-section, grp.products.complement-lifts-element-orders]
     shows:
       proofs: [grp.products.split-iff-section.proof-invert-the-restricted-projection,
         grp.products.complement-lifts-element-orders.proof-restrict-the-projection]
       examples: [tech.split-with-a-section.eg-sign]
     leaves:
-      grp.products.complement-exists-iff-section-exists: One half of the first statement.
+      grp.products.complement-exists-iff-section-exists: Both directions once more, with the image named, but without the two maps that are inverse to each other.
     leads:
       cocycle/what-section-fail-by: A section that is not a homomorphism fails by something definite.
-      rank/when-map-computed-from-another: 'For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, since the values of $R$ on a basis may be chosen freely. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.'
+      rank/when-map-computed-from-another: 'For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, for one can choose, for each vector $b$ of a basis of the target, a vector $R(b)$ with $T(R(b)) = b$, and extend linearly. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.'
 
   - id: twist
     question: What does the twist of a semidirect product do?
@@ -133,7 +133,7 @@ readings:
       grp.products.crossed-homomorphisms-parametrise-complements: The count without its companions.
     leads:
       cocycle/when-may-better-choice-made: The same measure, taken of sections that are not homomorphisms.
-      affine/averages-need-no-origin: Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added, but no complement is zero, just as no point of a plane is.
+      affine/averages-need-no-origin: Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added. If there is a complement, one can choose one and give it the difference zero, just as one chooses an origin in a plane. No complement is zero before the choice.
       sequences/a-way-back: 'If the elements of $H$ and $N$ commute, a crossed homomorphism is just a homomorphism $H \to N$. For abelian groups this is the theorem on ways back from a quotient: any two differ by a homomorphism into the subgroup, and every such homomorphism occurs.'
 
   - id: no-copy

@@ -45,5 +45,14 @@ def test_a_text(tmp_path):
     assert [f.split(":")[0] for f in hands.check(text, tmp_path)] == ["no proof of y on the bench", "", "again", "aloud"]
 
 
+def test_the_page_of_an_atom_may_ask_for_its_statement(tmp_path):
+    page = tmp_path / "grp.x.md"
+    page.write_text("## One\n")
+    (tmp_path / "grp.x.again.yaml").write_text("- {part: The statement, ask: a, say: b}\n- {part: One, ask: a, say: b}\n")
+    assert hands.check(page, tmp_path) == []
+    (tmp_path / "grp.x.again.yaml").write_text("- {part: Two, ask: a, say: b}\n")
+    assert len(hands.check(page, tmp_path)) == 1
+
+
 def test_the_library():
     assert hands.main() == 0

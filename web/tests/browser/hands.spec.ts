@@ -102,10 +102,17 @@ test("remainders, a refuted claim, a sentence in another world", async ({ page }
   await press(refute, "The next claim");
   await expect(refute.locator(".big")).toHaveText("I say that 12 is a product of 12 and 18.");
   const [says, proof] = [page.locator(".plate", { hasText: "The same sentence, said of" }), page.locator(".plate", { hasText: "The same proof, told in" })];
+  const shown = (at: typeof says) => at.locator(".world > div:not([data-off])");
+  const height = (at: typeof says) => at.evaluate((x) => x.getBoundingClientRect().height);
+  const before = [await height(says), await height(proof)];
   await press(says, "Whole numbers, by division");
-  await expect(says).toContainText("greatest common divisor");
+  await expect(shown(says)).toContainText("greatest common divisor");
+  // The proof further down is told in the world that was chosen for the statement, and the other way round.
+  await expect(proof.getByRole("button", { name: "Whole numbers, by division" })).toHaveAttribute("aria-pressed", "true");
+  await expect(shown(proof)).toContainText("two positive whole numbers that divide each other are equal");
   await press(proof, "Real numbers, by size");
-  await expect(proof).toContainText("With the roles exchanged");
+  await expect(shown(says)).toContainText("It is the smaller of the two.");
+  expect([await height(says), await height(proof)]).toEqual(before);
 });
 
 test("coming back: the parts fold to their questions, one opens again, and the address remembers", async ({ page }) => {
@@ -120,6 +127,27 @@ test("coming back: the parts fold to their questions, one opens again, and the a
   await expect(page.getByText("Suppose two walkers stand on two fixed points")).toBeVisible();
   await press(page, "Read it");
   await expect(page.locator(".part[data-back]")).toHaveCount(0);
+});
+
+test("coming back to a theorem: its statement folds too, and what is for practice stays", async ({ page }) => {
+  await page.goto("/atom/ana.contract.banach");
+  const statement = page.locator(".folio__says");
+  await expect(statement).toBeVisible();
+  await expect(page.locator(".comeback")).toHaveCount(1);
+  await press(page, "Come back to it");
+  await expect(page.locator(".part[data-back]")).toHaveCount(7);
+  await expect(statement).toBeHidden();
+  await expect(page.locator(".bench")).toBeHidden();
+  await expect(page.getByText("A walk with small mistakes")).toBeVisible();
+  const first = page.locator(".part[data-back]").first();
+  await first.getByText("Compare").click();
+  await expect(first).toContainText("The space is complete and not empty.");
+  await press(first, "Read this part again");
+  await expect(statement).toBeVisible();
+  // A page without questions has no such choice.
+  await page.goto("/atom/grp.cosets.coset-equality");
+  await expect(page.locator(".folio__says")).toBeVisible();
+  await expect(page.locator(".comeback")).toHaveCount(0);
 });
 
 test("without scripts the text says everything", async ({ browser }) => {

@@ -4,15 +4,20 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { Html } from "./Html";
 import { Choose } from "./study/hands/kit";
 
-const Back = createContext(false);
+const Back = createContext<boolean | null>(null);
 
-/** A reading that knows a question for its parts: read it, or come back to it and find only the questions. */
+/**
+ * A page that knows a question for its parts: read it, or come back to it and find only the questions.
+ * Inside another one it adds nothing: the page of a theorem has one round the statement and the text.
+ */
 export function ComeBack({ children }: { children: ReactNode }) {
+  const outer = useContext(Back);
   const [back, set] = useState(false);
   // An address that ends in #again opens it folded.
   useEffect(() => {
     if (location.hash === "#again") set(true);
   }, []);
+  if (outer !== null) return children;
   return (
     <Back value={back}>
       <div className="comeback" data-study="">
@@ -24,15 +29,15 @@ export function ComeBack({ children }: { children: ReactNode }) {
   );
 }
 
-/** One part under its heading. For somebody who comes back it is its question, until they ask for the text. */
+/** One part under its heading, or without one. For somebody who comes back it is its question, until they ask for the text. */
 export function Part({ heading, ask, say, children }: { heading: string; ask: string; say: string; children: ReactNode }) {
-  const back = useContext(Back);
+  const back = !!useContext(Back);
   const [open, set] = useState(false);
   useEffect(() => set(false), [back]);
   const folded = back && !open;
   return (
     <section className="part" data-back={back || undefined}>
-      <Html className="prose" html={heading} />
+      {heading && <Html className="prose" html={heading} />}
       {back && (
         <div className="part__again">
           <Html className="part__ask" html={ask} />

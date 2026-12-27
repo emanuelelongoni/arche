@@ -78,7 +78,7 @@ Tried on `dev.ana.contract.banach.repeating-a-step` and `dev.cat.products.compar
 | `:::live <name>` sentences `:::` | Sentences whose numbers can be pulled. The page shows the sentences as written until it has come alive. | Where the first example is a computation |
 | `:::figure <name>` caption `:::` | A picture across text and margin | Where the picture carries the thought. Small pictures in the margin remain, and most pictures are small. |
 | `::bench <atom>`, or `::bench <atom> carry` | The proof on the bench, described in [library/pages](../pages/README.md). With `carry` its lines can also say what they mean for the reader's own step. | First of all on the page of the theorem. In a reading only where the story needs it. |
-| `::worlds statement`, `::worlds proof` | One statement, and one proof, told in several settings, from `<id>/worlds.yaml` | Only where the settings are truly cases of one thing, and each telling is exact by itself |
+| `::worlds statement`, `::worlds proof` | One statement, and one proof, told in several settings, from `<id>/worlds.yaml`. The setting that the reader chooses for one is kept for the other. | Only where the settings are truly cases of one thing, and each telling is exact by itself |
 | `:::aloud`, rows `$sign$ \| words`, `:::` | A note in the margin, "Read it as": how one says the sign out loud. Words only, no sound, and no explanation of what the sign means. | Where a sign first appears that a reader may not know how to say |
 | `<id>/again.yaml` | A choice under the title, "Come back to it": each part folds to one question, with something to compare with, and opens on demand | Every reading that is worth coming back to. A question asks for the idea of its part, not for a detail. |
 

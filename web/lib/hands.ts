@@ -38,9 +38,11 @@ export interface Again {
   ask: string;
   say: string;
 }
-/** The questions for coming back, by the heading of their part. */
-export function againOf(dev: string): Map<string, Again> {
-  const all = load<{ part: string; ask: string; say: string }[]>("developments", dev, "again.yaml") ?? [];
+/** The part of a page that has no heading: the statement itself. */
+export const STATEMENT = "The statement";
+/** The questions for coming back to a reading, or to the page of an atom, by the heading of their part. */
+export function againOf(id: string, page = false): Map<string, Again> {
+  const all = load<{ part: string; ask: string; say: string }[]>(...(page ? ["pages", `${id}.again.yaml`] : ["developments", id, "again.yaml"])) ?? [];
   return new Map(all.map((a) => [inline(a.part), { ask: md(a.ask), say: md(a.say) }]));
 }
 

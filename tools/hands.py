@@ -69,8 +69,8 @@ def worlds(w):
                   for x in w["worlds"] if len(x["proof"]) != len(w["steps"])]
 
 
-def again(questions, body):
-    heads = re.findall(r"^## (.+?)\s*$", body, re.M)
+def again(questions, body, page=False):
+    heads = re.findall(r"^## (.+?)\s*$", body, re.M) + ["The statement"] * page
     bad = dollars(questions) + [f"no part is called {q['part']}" for q in questions if q["part"] not in heads]
     if len({q["part"] for q in questions}) != len(questions):
         bad.append("two questions for one part")
@@ -93,6 +93,8 @@ def check(path, root=ROOT):
         bad += [f"worlds: {f}" for f in worlds(load(here / "worlds.yaml"))]
     if (here / "again.yaml").is_file():
         bad += [f"again: {f}" for f in again(load(here / "again.yaml"), body)]
+    if (own := path.with_suffix(".again.yaml")).is_file():
+        bad += [f"again: {f}" for f in again(load(own), body, page=True)]
     for block in re.findall(r"^:::aloud\s*\n(.*?)^:::\s*$", body, re.M | re.S):
         bad += [f"aloud: needs `$sign$ | words`, the words without signs: {row}" for row in block.split("\n")
                 if row.strip() and not ROW.fullmatch(row.strip())]

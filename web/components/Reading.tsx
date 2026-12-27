@@ -187,7 +187,7 @@ function Blocks({ blocks, all, id, page }: { blocks: Block[]; all: Block[]; id?:
           case "bench":
             return <Bench key={i} bench={b.bench} carry={b.carry} />;
           case "worlds":
-            return <Worlds key={i} worlds={b.worlds} proof={b.proof} />;
+            return <Worlds key={i} of={id ?? ""} worlds={b.worlds} proof={b.proof} />;
           case "proofs":
             return <ProofMap key={i} view={b.view} />;
           case "check":

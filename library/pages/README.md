@@ -57,6 +57,10 @@ It is written in `<atom id>.bench.yaml`:
 
 A line that uses the condition may still stand for another reason; then `still` gives the reason. Everything else that does not rest on the condition stands, and `python3 tools/hands.py` checks this. An `example` needs a proof like any other claim.
 
+## Coming back
+
+`<atom id>.again.yaml` turns on "Come back to it" under the title: each part folds to one question, as [in a reading](../developments/README.md). It has the same form. The part `The statement` stands for the theorem itself, which is folded too, so ask for it first. A part without a question stays open; leave the problems so.
+
 ## Neighbours
 
 Each kind has `items`, and perhaps a `note` for the margin. An item has a `name`, what it `says`, the `atom` it leads to, and for the first kind perhaps an atom that says `more`.

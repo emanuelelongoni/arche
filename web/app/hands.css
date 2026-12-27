@@ -622,9 +622,17 @@
 
 /* ── The same sentence in other places ───────────────────────────────────────────────────── */
 .world {
+  display: grid;
   max-width: 46rem;
   font-size: 1.12em;
   line-height: 1.55;
+}
+.world > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.world > [data-off] {
+  visibility: hidden;
 }
 .world strong {
   font-weight: 400;
@@ -712,7 +720,7 @@
 }
 
 /* Beside the text there is no room for these. */
-.sheet .plate {
+.sheet :is(.plate, .comeback) {
   display: none;
 }
 @media print {

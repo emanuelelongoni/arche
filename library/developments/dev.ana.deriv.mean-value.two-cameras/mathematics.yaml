@@ -189,8 +189,10 @@
     Let f have the slope s at x. Then for every number c the quotient |f(x+h) - f(x) - c h| / |h| goes to |c - s|
     if h goes to 0, h not 0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivMeanValueTwoCameras1/Slope.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivMeanValueTwoCameras1.Slope.certificate
+    scope: "For any real derivative s and trial slope c, proves the full punctured limit of the absolute error divided by the absolute step is the absolute slope difference."
 - id: m12
   place: >-
     The corner of |x| (web/components/study/hands/ana-deriv/magnify.tsx)
@@ -198,5 +200,7 @@
     For every real c and every h > 0 one of the two numbers | |h| - c h | / h and | |-h| + c h | / h is at least
     1.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivMeanValueTwoCameras1/Corner.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivMeanValueTwoCameras1.Corner.certificate
+    scope: "For every real slope and positive step, at least one of the two stated relative errors at the corner of the absolute value is at least one."

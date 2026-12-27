@@ -123,6 +123,8 @@ One can also count signs. If $g$ were odd, then $g^k$ would be a product of an o
 
 (So an element of odd order is always even in our sense.)
 
+::proofs square-and-signs
+
 If more than half of the elements of a finite group are squares, there is no room for a subgroup of index $2$.
 
 :::pause no

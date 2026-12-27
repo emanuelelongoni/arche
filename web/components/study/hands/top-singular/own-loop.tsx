@@ -38,7 +38,7 @@ export default function OwnLoop() {
         label="A line to begin with"
       />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 470 400" className="art art--square ownloop" role="img" aria-label={`A closed line. It goes around the left point ${count(now[0])}, and around the right one ${count(now[1])}.`}>
+        <svg ref={svg} viewBox="0 0 470 400" className="art art--square ownloop" role="group" aria-label={`A closed line. It goes around the left point ${count(now[0])}, and around the right one ${count(now[1])}.`}>
           <path className="string" d={`M${drawn.map((p) => p.join(" ")).join("L")}Z`} />
           {drawn
             .filter((_, i) => i % 24 === 12)

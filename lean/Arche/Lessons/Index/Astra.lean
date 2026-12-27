@@ -519,6 +519,7 @@ import Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Disc
 import Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Ring
 import Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Sign
 import Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Torsion
+import Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes3.Orientations
 import Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns1.Cuts
 import Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns1.Edges
 import Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns1.Trips
@@ -536,6 +537,7 @@ import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Film
 import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Holes
 import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Point
 import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Prism
+import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners3.Winding
 import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Elements
 import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve
 import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Swaps

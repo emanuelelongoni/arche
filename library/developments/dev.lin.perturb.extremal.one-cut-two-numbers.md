@@ -10,7 +10,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-An ellipsoid has the half-axes $3$, $2$ and $1$. Cut it with a knife through its centre. The cut is an ellipse, and it has two half-axes of its own, a longer one and a shorter one.
+An ellipsoid has the half-axes $3$, $2$ and $1$. Cut it with a knife through its centre. The cut is an ellipse, and it has two half-axes of its own, a longer one and a shorter one, or two that are equal.
 
 Of course both lie between $1$ and $3$. You may hold the knife as you like. Can you make the longer half-axis smaller than $2$?
 
@@ -27,7 +27,7 @@ $$\frac{x^2}9 + \frac{y^2}4 + z^2 = 1 .$$
 One cut is easy to know completely: the plane $z = 0$ of the two longer axes. There the ellipse has the half-axes $3$ and $2$, and [every point of it][^long] has at least the distance $2$ from the centre.
 
 [^long]: ![share]
-  The ellipse of the two longer axes, seen from above. All of it lies outside the circle with the radius $2$. The knife leaves this plane along a line, and this line meets the ellipse.
+  The ellipse of the two longer axes, seen from above. No point of it lies inside the circle with the radius $2$. The knife leaves this plane along a line, and this line meets the ellipse.
 
 Now hold the knife in any other plane $E$ through the centre.
 
@@ -50,18 +50,24 @@ What remains is $-\frac5{36}x^2 + \frac34z^2 = 0$, that is, $27z^2 = 5x^2$. This
 
 $$\bigl(\sqrt{27}\,z - \sqrt5\,x\bigr)\bigl(\sqrt{27}\,z + \sqrt5\,x\bigr) = 0 .$$
 
-It is $0$ in two planes, and both contain the middle axis. *If the three axes of an ellipsoid are different, exactly two of its cuts through the centre are circles.*
+It is $0$ in two planes, and both contain the middle axis. With any half-axes $a > b > c$ the same subtraction, for the radius $b$, leaves
+
+$$\Bigl(\frac1{a^2} - \frac1{b^2}\Bigr)x^2 + \Bigl(\frac1{c^2} - \frac1{b^2}\Bigr)z^2 = 0 .$$
+
+The first bracket is negative and the second is positive. So there are again two planes. *If the three axes of an ellipsoid are different, exactly two of its cuts through the centre are circles.*
 :::
 
 :::recall guess
 This was your guess about the cuts:
 :::
 
+The bounds have a converse. If one number lies between $2$ and $3$ and another between $1$ and $2$, then some cut has these two half-axes. The last problem shows it, for every ellipsoid with three different axes.
+
 ::drills cuts
 
 ## The same count for every operator
 
-What we have used is a count of dimensions, and it knows nothing of space. Let $T$ be a self-adjoint operator on an inner product space $V$ of dimension $n$, with the eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$ and [an orthonormal basis of eigenvectors][^basis] $e_1, \dots, e_n$. For a unit vector $u = \sum c_ie_i$
+What we have used is a count of dimensions, and it works in every dimension. Let $T$ be a self-adjoint operator on an inner product space $V$ of dimension $n$, with the eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$ and [an orthonormal basis of eigenvectors][^basis] $e_1, \dots, e_n$. For a unit vector $u = \sum c_ie_i$
 
 $$\langle Tu, u \rangle = \sum_i \lambda_i|c_i|^2, \qquad \sum_i |c_i|^2 = 1 .$$
 
@@ -71,7 +77,7 @@ $$\langle Tu, u \rangle = \sum_i \lambda_i|c_i|^2, \qquad \sum_i |c_i|^2 = 1 .$$
 
 And the second? One would like to say: the largest value on the unit vectors that are perpendicular to $e_1$. This is right. But to use it, one must have found $e_1$ first. The ellipsoid shows a better way. [Do not fix the plane, but let it be chosen.][^turned]
 
-[^turned]: The surface $\langle Tu, u \rangle = 1$ of the ellipsoid belongs to the operator with the eigenvalues $1$, $\frac14$ and $\frac19$. In the direction of a unit vector $u$ its distance from the centre is $r$ with $r^{-2} = \langle Tu, u \rangle$. So a *long* half-axis belongs to a *small* eigenvalue.
+[^turned]: The ellipsoid is the surface $\langle Tx, x \rangle = 1$. It belongs to the operator with the eigenvalues $1$, $\frac14$ and $\frac19$. In the direction of a unit vector $u$ its distance from the centre is $r$ with $r^{-2} = \langle Tu, u \rangle$. So a *long* half-axis belongs to a *small* eigenvalue.
 
 In a subspace $U$ of dimension $k$ look at the *least* value of $\langle Tu, u \rangle$ on unit vectors. Somebody wants to make this least value as large as possible, and may choose $U$. How far do they get?
 
@@ -93,11 +99,11 @@ $$\lambda_k = \max_{\dim U = k}\ \min_{u \in U,\ \|u\| = 1} \langle Tu, u \rangl
 where $U$ runs through the subspaces of dimension $k$.
 :::
 
-There is a second form, with the roles exchanged. It is the first one for $-T$, whose list of eigenvalues begins with $-\lambda_n$ and ends with $-\lambda_1$:
+There is a second form, with the roles exchanged. It is the first one for $-T$, whose list of eigenvalues begins with $-\lambda_n$ and ends with $-\lambda_1$, so that $-\lambda_k$ has the number $n - k + 1$ in it:
 
 $$\lambda_k = \min_{\dim W = n - k + 1}\ \max_{w \in W,\ \|w\| = 1} \langle Tw, w \rangle .$$
 
-For the ellipsoid $n = 3$ and $k = 2$, and both forms speak of planes. The first one says that every plane has a value of at most $\frac14$, so a point at a distance of at least $2$. The second one says the opposite.
+For the ellipsoid $n = 3$ and $k = 2$, and both forms speak of planes. The first one says that every plane has a value of at most $\frac14$, so a point at a distance of at least $2$. The second one says that every plane also has a value of at least $\frac14$, so a point at a distance of at most $2$.
 
 ## One good subspace is a proof
 
@@ -120,17 +126,17 @@ On the unit vectors $(x, y, 0, \dots, 0)$ the value is $5x^2 + 2xy + 5y^2$. The 
 
 ## Take one row away
 
-Now we see less than the whole matrix, but almost all of it. Remove one row, and the column with the same number. What becomes of the eigenvalues?
+Now we see less than the whole matrix, but almost all of it. Let $A$ now be any real symmetric or complex Hermitian matrix with $n \ge 2$ rows. Remove one row, and the column with the same number. What becomes of the eigenvalues?
 
 :::pause
-Let $B$ be the smaller matrix. On which vectors $x$ has $A$ the same values $\langle Ax, x \rangle$ as $B$?
+Let $B$ be the smaller matrix. Where among the values $\langle Ax, x \rangle$ of $A$ does one find the values of $B$?
 +++
-On the vectors whose coordinate with the removed number is $0$. For them the entries of the removed row and column are multiplied by $0$. These vectors form a subspace $H$ of dimension $n - 1$. Leaving out the zero changes neither the value nor the length.
+At the vectors whose coordinate with the removed number is $0$. For them the entries of the removed row and column are multiplied by $0$. These vectors form a subspace $H$ of dimension $n - 1$. Leaving out the zero changes neither the value nor the length.
 :::
 
-So $B$ is $A$, cut by a hyperplane: the ellipsoid and the knife once more. Let $\mu_1 \ge \dots \ge \mu_{n - 1}$ be the eigenvalues of $B$. By the principle, $\mu_k$ is a largest value over all subspaces of $H$ of dimension $k$, and $\lambda_k$ is the largest value of the same thing over *all* subspaces of dimension $k$. *Whoever may choose from fewer does not get more.* So $\mu_k \le \lambda_k$.
+So $B$ is $A$, cut by a hyperplane: the ellipsoid and the knife once more. Let $\mu_1 \ge \dots \ge \mu_{n - 1}$ be the eigenvalues of $B$. By the principle, $\mu_k$ is the largest of the least values on the subspaces of $H$ of dimension $k$, and $\lambda_k$ is the largest of the least values on *all* subspaces of dimension $k$. *Whoever may choose from fewer does not get more.* So $\mu_k \le \lambda_k$.
 
-The second form gives the other side. There $\mu_k$ is a smallest value over the subspaces of $H$ of dimension $(n - 1) - k + 1 = n - k$. And $\lambda_{k + 1}$ is the smallest value of the same thing over all subspaces of dimension $n - k$. So $\mu_k \ge \lambda_{k + 1}$.
+The second form gives the other side. There $\mu_k$ is the smallest of the largest values on the subspaces of $H$ of dimension $(n - 1) - k + 1 = n - k$. And $\lambda_{k + 1}$ is the smallest of the largest values on all subspaces of dimension $n - k$. So $\mu_k \ge \lambda_{k + 1}$.
 
 :::atom lin.spectral.interlacing | Eigenvalues of a part lie between those of the whole
 Let $A$ be a real symmetric or complex Hermitian matrix of size $n \ge 2$, and let $B$ be obtained from $A$ by removing one row and the column with the same number. Let $\lambda_1 \ge \dots \ge \lambda_n$ and $\mu_1 \ge \dots \ge \mu_{n - 1}$ be the eigenvalues of $A$ and $B$. Then
@@ -145,7 +151,7 @@ If an eigenvalue of $A$ is there twice, the number between the two has no room, 
 ::drills rows
 
 :::write principle proof | The principle, from memory
-Let $T$ be self-adjoint on a space of dimension $n$, with an orthonormal basis $Te_i = \lambda_ie_i$ and $\lambda_1 \ge \dots \ge \lambda_n$. Let $1 \le k \le n$. Prove:
+Let $T$ be self-adjoint on a space of dimension $n$, with an orthonormal basis $e_1, \dots, e_n$, where $Te_i = \lambda_ie_i$ and $\lambda_1 \ge \dots \ge \lambda_n$. Let $1 \le k \le n$. Prove:
 
 (a) There is a subspace of dimension $k$ on whose unit vectors $\langle Tu, u \rangle \ge \lambda_k$.
 
@@ -167,9 +173,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - For a self-adjoint operator on a space of finite dimension the value $\langle Tu, u \rangle$ at a unit vector is an average of the eigenvalues.
 - $\lambda_k$ is the best least value that a subspace of dimension $k$ can have. In this sentence no eigenvector occurs.
-- The reason is a count: a subspace of dimension $k$ and the span of $e_k, \dots, e_n$ must share a line.
+- The reason is a count: a subspace of dimension $k$ and the span of $e_k, \dots, e_n$ share at least a line.
 - One subspace of dimension $k$ proves a lower bound for $\lambda_k$. One of dimension $n - k + 1$ proves an upper bound.
-- If one removes a row and the same column of a symmetric or Hermitian matrix, the new eigenvalues lie between the old ones.
+- If one removes a row and the same column of a real symmetric or a Hermitian matrix, the new eigenvalues lie between the old ones.
 :::
 
 ## Problems
@@ -185,7 +191,7 @@ and an eigenvector says how far each bead swings. To hold a bead still means to 
 
 (b) Find the new eigenvalues if the middle bead is held, and if an outer one is held. Compare the lists.
 
-(c) Now take $n \ge 2$ beads and any real symmetric matrix. One bead is held. Can the lowest tone become lower? Can the highest become higher?
+(c) Now take $n \ge 2$ beads and any real symmetric matrix whose eigenvalues are all positive. One bead is held. Can the lowest tone become lower? Can the highest become higher?
 
 (d) Suppose that in some pure tone the held bead did not move anyway. Show that this tone remains.
 +++ hint
@@ -217,5 +223,5 @@ The factors in the denominator are negative for $j > i$, and these are $n - i$. 
 
 With these $w_i$ the polynomial $\sum_i w_i^2 \prod_{j \ne i} (\lambda_j - t)$ agrees with $p$ at the $n$ places $\lambda_1, \dots, \lambda_n$. Both have a degree of at most $n - 1$, so they are the same polynomial. Compare the coefficients of $t^{n - 1}$: they are $(-1)^{n - 1}\sum w_i^2$ and $(-1)^{n - 1}$. So $\sum w_i^2 = 1$, and $w$ is a unit vector. By the formula $\det(T_H - t) = p(t)$, and the eigenvalues are the $\mu_j$.
 
-For the ellipsoid with the half-axes $3$, $2$ and $1$: whatever numbers $p$ from $2$ to $3$ and $s$ from $1$ to $2$ you wish for, some cut through the centre has exactly these half-axes.
+The ellipsoid with the half-axes $3$, $2$ and $1$ belongs to the eigenvalues $1$, $\frac14$ and $\frac19$, and a cut with the half-axes $\ell \ge s$ to $\mu_1 = s^{-2}$ and $\mu_2 = \ell^{-2}$. So whatever numbers $\ell$ from $2$ to $3$ and $s$ from $1$ to $2$ you wish for, some cut through the centre has exactly these half-axes.
 :::

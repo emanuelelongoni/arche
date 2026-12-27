@@ -18,9 +18,9 @@ Whatever your numbers are, $(1, 1, 1, 1)$, $(1, -1, 1, -1)$, $(1, 1, -1, -1)$ an
 
 ::live lin-several/four
 
-To find the eigenvectors of a matrix, one has to know the matrix. How can these be known before the numbers are said?
+Usually one has to know a matrix to find its eigenvectors. How can these be known before the numbers are said?
 
-:::write guess area | Write your guess
+:::write guess line | Write your guess
 What do all these matrices have in common?
 :::
 
@@ -34,15 +34,17 @@ Which exchange belongs to the letter $d$? How can one write $M$ with $P$ and $Q$
 The letter $d$ exchanges the first with the fourth and the second with the third. This is what one gets by doing $P$ and $Q$ one after the other, in either order. So
 
 $$\begin{gathered} M = a + bP + cQ + dPQ, \\ PQ = QP . \end{gathered}$$
+
+Here the number $a$ stands for $a$ times the identity.
 :::
 
-The vector $(1, -1, 1, -1)$ is an eigenvector of $P$ for $-1$ and of $Q$ for $1$. So it is one of $M$, for the eigenvalue $a - b + c - d$. The three others are also common eigenvectors of $P$ and $Q$, each with its own pair of signs. *Not the numbers make the eigenvectors, but the two exchanges, and these were there all the time.*
+The vector $(1, -1, 1, -1)$ is an eigenvector of $P$ for $-1$ and of $Q$ for $1$. So it is one of $M$, for the eigenvalue $a - b + c - d$. The three others are also common eigenvectors of $P$ and $Q$, each with its own pair of signs. *The eigenvectors come from the two exchanges, not from the numbers, and the exchanges were there all the time.*
 
 :::recall guess
 This was your guess:
 :::
 
-But why have $P$ and $Q$ common eigenvectors, and a whole basis of them? It is not that every eigenvector of $P$ is one of $Q$. The vector $(1, 1, 0, 0)$ does not change under $P$, and $Q$ sends it to $(0, 0, 1, 1)$.
+But why do $P$ and $Q$ have common eigenvectors, and a whole basis of them? It is not that every eigenvector of $P$ is one of $Q$. The vector $(1, 1, 0, 0)$ does not change under $P$, and $Q$ sends it to $(0, 0, 1, 1)$.
 
 ## Commuting means keeping
 
@@ -54,7 +56,7 @@ Let $S$ and $T$ be operators with $ST = TS$, and let $Tv = \lambda v$. What can 
 $T(Sv) = S(Tv) = \lambda Sv$. So $Sv$ is $0$ or again an eigenvector of $T$, for the same eigenvalue.
 :::
 
-*An operator that commutes with $T$ maps each eigenspace of $T$ into itself.* It need not leave the vectors there where they are. But if the eigenspace is only a line, nothing else is left for it than to stretch the line.
+*An operator that commutes with $T$ maps each eigenspace of $T$ into itself.* We say that it *keeps* the eigenspace. It need not leave the vectors there where they are. But if the eigenspace is only a line, it can only multiply this line by a number, perhaps by $0$.
 
 This helps when one looks for eigenvectors. The matrix
 
@@ -65,7 +67,7 @@ does not change if one numbers the coordinates from the other end. So it commute
 :::pause
 What are the eigenspaces of $R$? What do you learn about the eigenvectors of $A$, before you calculate?
 +++
-$R$ has the eigenvalue $1$ on the plane of the vectors $(x, y, x)$ and $-1$ on the line of $(1, 0, -1)$. $A$ maps both into themselves. So $(1, 0, -1)$ must be an eigenvector of $A$, and the eigenvalue is $2$. The other ones can be sought among the $(x, y, x)$. There the question is one of size two.
+$R$ has the eigenvalue $1$ on the plane of the vectors $(x, y, x)$ and $-1$ on the line of $(1, 0, -1)$. $A$ maps both into themselves. So $(1, 0, -1)$ must be an eigenvector of $A$, and the eigenvalue is $2$. Now split any eigenvector of $A$ into its part in the plane and its part on the line. $A$ keeps both, so each part is $0$ or an eigenvector for the same eigenvalue. So the other ones can be sought among the $(x, y, x)$, and there the question is one of size two.
 :::
 
 ::drills keeping
@@ -74,7 +76,7 @@ $R$ has the eigenvalue $1$ on the plane of the vectors $(x, y, x)$ and $-1$ on t
 
 An operator on a space of finite dimension is called diagonalisable if there is a basis of eigenvectors. Now let several diagonalisable operators be given, any two of which commute. We look for one basis for all of them.
 
-If each of them only multiplies all vectors by a number, every basis will do. If not, one of them, say $T$, has [at least two eigenspaces, and the whole space is their direct sum][^descend]. Each of them is smaller than the whole space, and *all other operators keep it*. So the same question arises again, in smaller spaces.
+If each of them only multiplies all vectors by a number, every basis will do. If not, one of them, say $T$, has [at least two eigenspaces, and the whole space is their direct sum][^descend]. Each eigenspace is smaller than the whole space, and *all other operators keep it*. So the same question arises again in each of them.
 
 [^descend]: ![descend]
   Four dimensions, cut by the eigenspaces of $P$ into two and two. $Q$ keeps both planes and cuts each of them into two lines.
@@ -95,7 +97,7 @@ Conversely, operators that share a basis of eigenvectors commute.
 
 The converse is the easy half: on a vector of the basis both products multiply by the product of the two eigenvalues.
 
-If $V$ has an inner product and the operators are self-adjoint, the eigenspaces of $T$ are perpendicular to each other, and in the end one can choose an orthonormal basis in each piece:
+If $V$ has an inner product and the operators are self-adjoint, each of them is diagonalisable by the spectral theorem, and on a subspace that it keeps it is self-adjoint again. The eigenspaces of $T$ are now perpendicular to each other, and in the end one can choose an orthonormal basis in each piece:
 
 :::atom lin.spectral.commuting | Self-adjoint operators that commute
 Let $V$ be an inner product space of finite dimension over $\mathbb{R}$ or $\mathbb{C}$, and let $\mathcal F$ be a set of self-adjoint operators on $V$ that commute with each other. Then $V$ has an orthonormal basis whose vectors are eigenvectors of every operator in $\mathcal F$.
@@ -103,21 +105,21 @@ Let $V$ be an inner product space of finite dimension over $\mathbb{R}$ or $\mat
 
 ## Splitting a vector
 
-The descent treats the operators one after the other. One can also treat them all at once, and then one gets a formula. Let us split a vector $w$ into its parts for $P$. The part that does not change under $P$ is $\frac12(w + Pw)$, and the part that changes its sign is $\frac12(w - Pw)$. Together they are $w$.
+The descent treats the operators one after the other. One can also treat them all at once, and then one gets a formula. Let us split a vector $w$ into its parts for $P$. Since $P^2 = 1$, the part that does not change under $P$ is $\frac12(w + Pw)$, and the part that changes its sign is $\frac12(w - Pw)$. Together they are $w$.
 
 :::pause
 Now split for $P$ and $Q$ at the same time. Multiply $1 = \frac12(1 + P) + \frac12(1 - P)$ with the same line for $Q$. Why does each of the four terms send $w$ to a common eigenvector or to $0$?
 +++
 $$\begin{aligned} 1 = {} & \tfrac14(1 + P)(1 + Q) \\ & {} + \tfrac14(1 - P)(1 + Q) \\ & {} + \tfrac14(1 + P)(1 - Q) \\ & {} + \tfrac14(1 - P)(1 - Q) . \end{aligned}$$
 
-Since $P^2 = 1$, we have $P(1 \pm P) = \pm(1 \pm P)$. The factors can be exchanged, because $P$ and $Q$ commute. So $P$ and $Q$ only change the sign of each term.
+We have $P(1 \pm P) = \pm(1 \pm P)$. The factors can be exchanged, because $P$ and $Q$ commute. So $P$ and $Q$ either leave a term as it is or change its sign.
 :::
 
-Written out, the four parts of $w = (w_1, w_2, w_3, w_4)$ are multiples of the four vectors from the beginning, and the factors are averages with signs. The factor of $(1, -1, 1, -1)$, for example, is $\frac14(w_1 - w_2 + w_3 - w_4)$.
+Written out, the four parts of $w = (w_1, w_2, w_3, w_4)$ are multiples of the four vectors from the beginning, and the coefficients are averages with signs. The coefficient of $(1, -1, 1, -1)$, for example, is $\frac14(w_1 - w_2 + w_3 - w_4)$.
 
 ::live lin-several/split
 
-The same works for every diagonalisable operator $T$ with the eigenvalues $\lambda_1, \dots, \lambda_r$. The projection onto the eigenspace of $\lambda_i$, along the others, is a polynomial in $T$: the product of the factors $(T - \lambda_j)/(\lambda_i - \lambda_j)$ with $j \ne i$. These projections add up to $1$. If one multiplies the sums for several commuting operators, one gets $1$ as a sum of products. Each product sends every vector to a common eigenvector or to $0$. So the common eigenvectors span the whole space, and one can choose a basis among them.
+The same works for every diagonalisable operator $T$ with the eigenvalues $\lambda_1, \dots, \lambda_r$. The projection onto the eigenspace of $\lambda_i$, along the others, is a polynomial in $T$: the product of the factors $(T - \lambda_j)/(\lambda_i - \lambda_j)$ with $j \ne i$. On the eigenspace of $\lambda_i$ each factor is $1$, and on that of another $\lambda_j$ one factor is $0$. These projections add up to $1$. If one multiplies the sums for several commuting operators, one gets $1$ as a sum of products. The projections are polynomials in commuting operators, so they commute too, and in a product each of them can be moved to the front. So each product sends every vector to a common eigenvector or to $0$. So the common eigenvectors span the whole space, and one can choose a basis among them.
 
 For infinitely many operators one takes finitely many of them that span the same space of operators. An eigenvector of these is one of all the others.
 
@@ -134,10 +136,10 @@ The theorem has two conditions. That the operators commute is necessary, as we h
 :::pause
 "$P$ commutes with $1$, and $1$ commutes with $T$. So $P$ commutes with $T$." What is wrong? What does this mean for the theorem with three operators?
 +++
-Commuting does not pass on from one to the next. The identity commutes with everything, and so it cannot tell us anything about $P$ and $T$. In the theorem *each two* of the operators must commute. It is not enough that all commute with one of them.
+Commuting does not pass on from one to the next. The identity commutes with everything, and so it cannot tell us anything about $P$ and $T$. In the theorem *each two* of the operators must commute. It is not enough that all commute with one of them: $1$, the exchange of two coordinates and $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ have no common basis.
 :::
 
-It is different if the operator in the middle has eigenspaces that are all lines. Suppose $T$ has $n$ different eigenvalues in a space of dimension $n$, and $S$ and $S'$ both commute with $T$. Then both keep these $n$ lines, and so both are diagonal in the basis of $T$. *In this case $S$ and $S'$ commute with each other after all.*
+It is different if the operator in the middle has a basis of eigenvectors and all its eigenspaces are lines. Suppose $T$ has $n$ different eigenvalues in a space of dimension $n$, and $S$ and $S'$ both commute with $T$. Then both keep these $n$ lines, and so both are diagonal in the basis of $T$. *In this case $S$ and $S'$ commute with each other after all.*
 
 :::write shared proof | A common basis for two, from memory
 Let $S$ and $T$ be diagonalisable operators on a vector space $V$ of finite dimension, and let $ST = TS$. Prove that $V$ has a basis of vectors that are eigenvectors of both.
@@ -183,7 +185,7 @@ The vectors of the basis are eigenvectors of $T$, and $\sum_j c_j\lambda_j$ is t
 (b) A diagonal matrix over this field has only the numbers $0$ and $1$ on its diagonal. With three places, two of them have the same number, say the places $i$ and $j$. Then $e_i + e_j$ is an eigenvector of this matrix. But it is not an eigenvector of the diagonal matrix that has $1$ at the place $i$ and $0$ elsewhere. The diagonal matrices of size three commute and are diagonalisable, and every combination of them is again diagonal.
 :::
 
-:::write reflections proof | Counting reflections
+:::write reflections proof | Counting matrices with the square one
 Let $n \ge 1$, and let $G$ be a set of invertible real matrices of size $n$, any two of which commute, with $X^2 = 1$ for every $X \in G$.
 
 (a) Why is each $X \in G$ diagonalisable?
@@ -194,7 +196,7 @@ Let $n \ge 1$, and let $G$ be a set of invertible real matrices of size $n$, any
 +++ hint
 (a) $w = \frac12(w + Xw) + \frac12(w - Xw)$. (b) What can stand on the diagonal in a common basis? (c) An isomorphism of groups respects squares and commuting.
 +++
-(a) For each vector $w$ we have $w = \frac12(w + Xw) + \frac12(w - Xw)$. Because of $X^2 = 1$ the first part is kept by $X$, and the second changes its sign. So the eigenvectors of $X$ span the space, and one can choose a basis among them.
+(a) For each vector $w$ we have $w = \frac12(w + Xw) + \frac12(w - Xw)$. Because of $X^2 = 1$ $X$ leaves the first part as it is and changes the sign of the second. So the eigenvectors of $X$ span the space, and one can choose a basis among them.
 
 (b) In a common basis all $X \in G$ are diagonal, with eigenvalues $\lambda$ that satisfy $\lambda^2 = 1$. So only $1$ and $-1$ stand on the diagonal, and there are at most $2^n$ such matrices. The $2^n$ diagonal matrices with entries $\pm1$ satisfy all conditions.
 

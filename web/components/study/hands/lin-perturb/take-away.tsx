@@ -8,7 +8,7 @@ import "./take-away.css";
 type Six = [number, number, number, number, number, number];
 const AT = [[0, 1, 2], [1, 3, 4], [2, 4, 5]];
 const GIVEN: { name: string; m: Six }[] = [
-  { name: "three beads", m: [2, -1, 0, 2, -1, 2] },
+  { name: "three different numbers", m: [2, 1, 0, 1, 2, -1] },
   { name: "one number twice", m: [3, 1, 1, 3, 1, 3] },
   { name: "far apart", m: [4, 1, 0, -1, 2, -4] },
   { name: "nothing beside the diagonal", m: [3, 0, 0, 1, 0, -2] },
@@ -76,7 +76,9 @@ export default function TakeAway() {
             : twice
               ? `The number ${short(l[1])} is there twice in the whole, so it must be there in the part. No choice of a row can remove it.`
               : kept_.length === 2
-                ? "Both numbers of the part were there before."
+                ? near(mu[0], mu[1])
+                  ? `The part has the number ${short(mu[0])} twice, and the whole has it once.`
+                  : "Both numbers of the part were there before."
                 : kept_.length
                   ? `The number ${short(kept_[0])} has stayed where it was. The other one lies between two old ones.`
                   : "None of the old numbers is left. Each new one lies strictly between two old ones."}

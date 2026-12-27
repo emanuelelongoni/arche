@@ -9,14 +9,14 @@ piles:
   - id: dev.lin.several.size.five-of-size-four/six-and-seven
     marks: {purpose: largest-count, capability: apply, about: [lin.further.commuting-bound], needs: [], world: matrices, load: 1}
     form: numbers
-    question: What is the largest dimension of a space of real matrices, any two of which commute, of size $6$ and of size $7$?
+    question: Take the identity and all matrices whose entries lie in one block in the upper right corner, where no row number of the block is a column number of the block. Which dimension can the space spanned by them have at most, for size $6$ and for size $7$?
     rows:
     - size $6$
     - size $7$
     answer:
     - 10
     - 13
-    explanation: $3 \cdot 3 + 1 = 10$ and $3 \cdot 4 + 1 = 13$.
+    explanation: A block with $k$ rows and $n - k$ columns gives $k(n - k) + 1$. The largest values are $3 \cdot 3 + 1 = 10$ and $3 \cdot 4 + 1 = 13$.
     lean: {status: open, scope: To be written.}
   - id: dev.lin.several.size.five-of-size-four/which-units
     marks: {purpose: units-that-commute, capability: apply, about: [lin.further.commuting-bound], needs: [], world: matrices, load: 2}
@@ -39,7 +39,7 @@ piles:
   title: What must hold
   show: 1
   place: before "What to take with you"
-  note: '*Which condition is given?* A basis of eigenvectors makes the family small. Complex numbers give a common eigenvector. Over the real numbers even a single operator may have none.'
+  note: '*Which condition is given?* Look at the field first, and then at the kind of operators. Ask which common form they have, a diagonal or a triangle, or perhaps none.'
   items:
   - id: dev.lin.several.size.five-of-size-four/five-symmetric
     marks: {purpose: diagonalisable-families, capability: explain, about: [lin.operator.simultaneous], needs: [], world: matrices, load: 2}

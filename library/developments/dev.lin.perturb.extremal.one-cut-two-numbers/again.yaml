@@ -9,5 +9,5 @@
   ask: 'You see only a corner with $k$ rows and $k$ columns of a real symmetric matrix. What does it say about the eigenvalues of the whole matrix, and why?'
   say: 'The vectors that are $0$ outside the corner form a subspace of dimension $k$. There the values on unit vectors lie between the least and the largest eigenvalue of the corner. So at least $k$ eigenvalues of the whole matrix, counted with multiplicity, are as large as the least one of the corner or larger, and at least $k$ are as small as its largest one or smaller.'
 - part: Take one row away
-  ask: 'Why do the eigenvalues lie between the old ones when one removes a row and the same column of a symmetric matrix?'
+  ask: 'Why do the eigenvalues lie between the old ones when one removes a row and the same column of a real symmetric matrix?'
   say: 'The smaller matrix has the values of the larger one on a hyperplane. A largest value over fewer subspaces is not larger, so $\mu_k \le \lambda_k$. In the second form of the principle a smallest value over fewer subspaces is not smaller, so $\mu_k \ge \lambda_{k + 1}$.'

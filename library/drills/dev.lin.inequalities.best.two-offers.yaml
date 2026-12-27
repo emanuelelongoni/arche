@@ -4,7 +4,7 @@ piles:
   title: Which factors prove it
   show: 2
   place: before "Two offers"
-  note: '*Two things to check.* On the left no factor may be smaller than the one of the value. On the right stands the bound. A small bound is useless if the left side does not reach.'
+  note: '*Two things to check.* On the left no factor may be smaller than the one of the value. On the right stands the bound. A small bound is useless if a factor on the left is too small.'
   items:
   - id: dev.lin.inequalities.best.two-offers/at-most-sixteen
     marks: {purpose: check-a-bound, capability: apply, about: [geo.convex.duality], needs: [], world: bakery, load: 2, belief: The smaller the bound, the better the factors, whatever stands on the left.}
@@ -15,11 +15,11 @@ piles:
     - $2$ and $1$
     - $1$ and $2$
     - $3$ and $1$
-    - $2$ and $\frac12$
+    - $2$ and $0$
     answer:
     - 0
     - 1
-    explanation: With $2, 1$ the sum is $3x_1 + 5x_2 \le 14$. With $1, 2$ it is $3x_1 + 7x_2 \le 16$, and because of $x_2 \ge 0$ this is enough. With $3, 1$ the bound is only $18$. With $2, \frac12$ the sum begins with $2\frac12x_1$, which is less than $3x_1$, so its right side $11$ is no bound.
+    explanation: With $2, 1$ the sum is $3x_1 + 5x_2 \le 14$. With $1, 2$ it is $3x_1 + 7x_2 \le 16$, and because of $x_2 \ge 0$ this is enough. With $3, 1$ the bound is only $18$. With $2, 0$ the sum is $2x_1 + 2x_2 \le 8$. The point $(0, 4)$ satisfies this too, and there $3x_1 + 5x_2 = 20$. So this sum does not prove it.
     lean: {status: open, scope: To be written.}
   - id: dev.lin.inequalities.best.two-offers/largest-value
     marks: {purpose: find-value-and-proof, capability: apply, about: [geo.convex.duality], needs: [], world: inequalities, load: 3}
@@ -32,19 +32,19 @@ piles:
   title: What must be used up
   show: 2
   place: before "When there is no best value"
-  note: '*Read it in one direction only.* A price other than zero means that nothing is left over. If nothing is left over, the price can still be zero.'
+  note: '*Look at the products.* For a best plan and best prices each product of a price and of what is left over is $0$. Ask what this says about one factor if you know the other.'
   items:
   - id: dev.lin.inequalities.best.two-offers/left-over
     marks: {purpose: slack-and-price, capability: explain, about: [geo.convex.duality], needs: [], world: bakery, load: 2}
     form: yesno
-    question: A bakery has a best plan, and in it $2$ kilograms of sugar are left over. The prices $y$ give the least bound. Must the price of sugar be $0$?
+    question: Let $x$ have the largest value $c \cdot x$ among all $x \ge 0$ with $Ax \le b$, and let $y$ have the least $b \cdot y$ among all $y \ge 0$ with $A^{\mathsf T}y \ge c$. The $i$-th condition says that there are $b_i$ kilograms of sugar, and with $x$ exactly $2$ of them are left over. Must $y_i$ be $0$?
     answer: true
     explanation: The best value and the least bound are equal. So each product $y_i(b - Ax)_i$ is $0$, and for sugar the second factor is $2$.
     lean: {status: open, scope: To be written.}
   - id: dev.lin.inequalities.best.two-offers/nothing-left
     marks: {purpose: slack-and-price-converse, capability: explain, about: [geo.convex.duality], needs: [], world: inequalities, load: 2, belief: If a condition holds with equality in a best plan, its price is positive.}
     form: yesno
-    question: In a best plan a condition holds with equality, and $y$ gives the least bound. Must the factor $y_i$ of this condition be positive?
+    question: Let $x$ have the largest value $c \cdot x$ among all $x \ge 0$ with $Ax \le b$, and let $y$ have the least $b \cdot y$ among all $y \ge 0$ with $A^{\mathsf T}y \ge c$. The $i$-th condition holds for $x$ with equality. Must $y_i$ be positive?
     answer: false
     explanation: Take $x \ge 0$, with $x \le 1$ and once more $x \le 1$, and the value $x$. The factors $1$ and $0$ give the least bound $1$. In the best plan $x = 1$ both conditions hold with equality.
     lean: {status: open, scope: To be written.}

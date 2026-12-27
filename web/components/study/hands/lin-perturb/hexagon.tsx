@@ -49,7 +49,7 @@ export default function Hexagon() {
   const picks: { name: string; d: V3 }[] = [
     { name: "the eigenvalues", d: l },
     ...(even ? [{ name: "all equal", d: even }] : []),
-    { name: "too much for one", d: [l[0] + 1, l[1], l[2] - 1] },
+    { name: "one entry too large", d: [l[0] + 1, l[1], l[2] - 1] },
   ];
   const nudge = (s: number, up: boolean) => {
     const n: V3 = up ? [d[0] + s, d[1], d[2] - s] : [d[0], d[1] + s / 2, d[2] - s / 2];
@@ -103,9 +103,9 @@ export default function Hexagon() {
               <p>
                 {steps.length ? (
                   <>
-                    Possible. {few[steps.length]} there: {list(l)}
+                    Possible. {few[steps.length]} there: {list(back(l))}
                     {steps.map((s, i) => (
-                      <span key={i}> → {list(s.list)}</span>
+                      <span key={i}> → {list(back(s.list))}</span>
                     ))}
                     . A matrix, in decimals:
                   </>

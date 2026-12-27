@@ -7,7 +7,7 @@ import "./several.css";
 
 const GIVEN = [
   { name: "one place", w: [4, 0, 0, 0] },
-  { name: "all different", w: [7, 3, 1, 5] },
+  { name: "all different", w: [9, 1, 3, 7] },
   { name: "the first half", w: [4, 4, 0, 0] },
 ];
 const own = kept({ w: GIVEN[1].w });

@@ -34,7 +34,7 @@ export default function Discs() {
   const empty = out.map((e, i) => (e ? i : -1)).filter((i) => i >= 0);
   return (
     <div className="discs">
-      <p>Change the entries, or the units of the three coordinates on the right.</p>
+      <p>Change the entries, or the units of the three coordinates on the right. The rings are the eigenvalues.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.a.join() === a.join())} on={(i) => own.set({ a: GIVEN[i].a, s: [2, 2, 2] })} label="A matrix to begin with" />
       <div className="discs__m" role="group" aria-label="The matrix and the units">
         {[0, 1, 2].flatMap((i) => [
@@ -69,7 +69,7 @@ export default function Discs() {
         <p>
           The radii are {r.map((q, i) => (i ? (i === 2 ? " and " : ", ") : "") + show(q)).join("")}.{" "}
           {free ? "The point 0 lies in no disc, so the matrix is invertible." : l.some((z) => Math.hypot(z.re, z.im) < 1e-6) ? "The point 0 is an eigenvalue: the matrix is not invertible." : "The point 0 lies in a disc, so these discs do not say whether the matrix is invertible."}{" "}
-          {empty.length > 0 && `The disc of ${columns ? "column" : "row"} ${empty.map((i) => i + 1).join(" and of ")} is empty. `}
+          {empty.length > 0 && `The disc of ${columns ? "column" : "row"} ${empty.map((i) => i + 1).join(" and of ")} contains no eigenvalue. `}
           {symmetric && groups.length > 1 && `The matrix is symmetric, and the union of the discs has ${groups.length} separate parts. They hold ${groups.map((g) => g.length).join(groups.length === 2 ? " and " : ", ")} eigenvalues.`}
         </p>
       </div>

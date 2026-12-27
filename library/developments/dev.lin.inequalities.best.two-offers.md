@@ -14,7 +14,7 @@ A small bakery makes bread and cake. A tray of bread needs $1$ hour in the oven 
 
 The baker says: "I make $3$ trays of bread and $1$ of cake and earn $14$. More is not possible."
 
-:::write guess area | Write your guess
+:::write guess line | Write your guess
 Is the baker right? How could one be sure, without trying all possibilities?
 :::
 
@@ -39,12 +39,10 @@ This holds for every possible plan. The baker's plan reaches $14$, and so nothin
 $$(y_1 + y_2)x_1 + (y_1 + 3y_2)x_2 \le 4y_1 + 6y_2 .$$
 
 :::pause
-For which $y_1, y_2 \ge 0$ does this give a bound for $3x_1 + 5x_2$? The sum need not be exactly $3x_1 + 5x_2$.
+For which $y_1, y_2 \ge 0$ does this give a bound for $3x_1 + 5x_2$? Remember that $x_1$ and $x_2$ are not negative.
 +++
-It is enough that the factors on the left are not too small: $y_1 + y_2 \ge 3$ and $y_1 + 3y_2 \ge 5$. Because of $x_1, x_2 \ge 0$ the left side is then at least $3x_1 + 5x_2$. So the bound is $4y_1 + 6y_2$.
+It is enough that the factors on the left are not too small: $y_1 + y_2 \ge 3$ and $y_1 + 3y_2 \ge 5$. Because of $x_1, x_2 \ge 0$ the left side is then at least $3x_1 + 5x_2$. So the bound is $4y_1 + 6y_2$. The sum need not be exactly $3x_1 + 5x_2$.
 :::
-
-::live lin-inequalities/offers
 
 So there are two problems. In the first one looks for a plan $x$ with a large value. In the second one looks for factors $y$ with a small bound. Every value is at most every bound.
 
@@ -52,19 +50,21 @@ So there are two problems. In the first one looks for a plan $x$ with a large va
 
 ## Two offers
 
-The second problem has a meaning of its own. Somebody comes to the bakery and wants to buy the oven time and the ingredients, everything at once. They offer $y_1$ for each hour and $y_2$ for each kilogram.
+The second problem has a meaning of its own. Somebody comes to the bakery and wants to buy all the oven time and all the ingredients. They offer the price $y_1$ for each hour and $y_2$ for each kilogram, and the baker may sell as much or as little as they like.
 
 :::pause
-When will the baker prefer to sell? What does the buyer want? What does this say about the two problems?
+At which prices is no tray worth baking? What does the buyer want? What does this say about the two problems?
 +++
-The baker compares: what goes into a tray of bread would bring $y_1 + y_2$, and the tray itself earns $3$. For cake it is $y_1 + 3y_2$ and $5$. If neither of the two trays is worth more than its ingredients, the baker has no reason to bake. The buyer has to pay $4y_1 + 6y_2$ and wants to pay as little as possible. *These are exactly the conditions and the bound of the second problem.*
+The baker compares: what goes into a tray of bread would bring $y_1 + y_2$, and the tray itself earns $3$. For cake it is $y_1 + 3y_2$ and $5$. If neither of the two trays earns more than what goes into it would bring, no tray is worth baking, and the baker can sell everything. The buyer then has to pay $4y_1 + 6y_2$ and wants to pay as little as possible. *These are exactly the conditions and the bound of the second problem.*
 :::
 
-At the prices $2$ and $1$ the baker gets $14$ for everything, as much as from the best plan. So the price $2$ is what an hour in the oven is worth to this bakery. For one more hour, and not too many of them, [the best plan would earn $2$ more][^hour]. This has little to do with what the hour costs.
+::live lin-inequalities/offers
 
-[^hour]: How long this remains so is the question of the first problem at the end.
+At the prices $2$ and $1$ the baker gets $14$ for everything, as much as from the best plan. In this bakery the price $2$ also says what more time is worth: with one more hour [the best plan would earn $2$ more][^hour].
 
-## The two always meet
+[^hour]: Why this is so, and for how many hours it remains so, is the first problem at the end.
+
+## Do the two meet?
 
 Now in general. Let $A$ be a real matrix with $m$ rows and $n$ columns, $b$ a column of length $m$ and $c$ a column of length $n$. For columns, $x \ge 0$ means that no entry is negative. The plans and the prices form the sets
 
@@ -77,9 +77,13 @@ $$c \cdot x \le (A^{\mathsf T}y) \cdot x = y \cdot Ax \le y \cdot b .$$
 [The values lie on the left, the bounds on the right.][^gap] Could there be a gap between them, so that the best plan remains below every bound that can be proved in this way?
 
 [^gap]: ![gap]
-  Each plan gives a point from below, each list of prices one from above. The theorem says that they meet.
+  Each plan gives a point from below, each list of prices one from above. In the bakery they meet at $14$.
+
+To look for the largest or the least value of a linear function under linear inequalities is called a *linear program*. Here two such programs belong together, one for $x$ and one for $y$, and this pairing is called *duality*.
 
 :::atom geo.convex.duality | Duality of linear programs
+Let $A$, $b$, $c$, $X$ and $Y$ be as above.
+
 (a) For all $x \in X$ and $y \in Y$ we have $c \cdot x \le b \cdot y$.
 
 (b) If $X$ is not empty and $c \cdot x$ is bounded above on $X$, then $c \cdot x$ has a largest value on $X$, $b \cdot y$ has a least value on $Y$, and the two are equal.
@@ -119,22 +123,22 @@ This was your guess about the baker:
 
 ## Where equality must hold
 
-The baker's plan uses all hours and all kilograms. Is this an accident? Look once more at the chain
+The baker's plan uses all hours and all kilograms. It had to, as the chain shows. Look at it once more at the chain
 
 $$c \cdot x \le (A^{\mathsf T}y) \cdot x = y \cdot Ax \le y \cdot b .$$
 
 :::pause
-Let $x \in X$ and $y \in Y$. When is there equality at both places? Write the differences as sums over the products and over the conditions.
+Let $x \in X$ and $y \in Y$. When is there equality at both places? Write the first difference as a sum over the goods $j$ and the second as a sum over the conditions $i$.
 +++
 The first difference is $\sum_j x_j(A^{\mathsf T}y - c)_j$, the second is $\sum_i y_i(b - Ax)_i$. No term is negative. So a sum is $0$ only if each of its terms is $0$, and in each term one factor must be $0$.
 :::
 
-So a plan $x \in X$ and prices $y \in Y$ are both the best if and only if
+If the value of a plan is equal to the bound of some prices, both are the best. Conversely, if both are the best, the theorem says that they are equal. So a plan $x \in X$ and prices $y \in Y$ are both the best if and only if
 
-- a product that is made ($x_j > 0$) earns exactly what its ingredients are worth, and
+- a good that is made ($x_j > 0$) earns exactly what goes into it is worth, and
 - a condition whose price is not $0$ ($y_i > 0$) is satisfied with equality.
 
-*What is left over is worth nothing.* This turns the search into equations. Suppose there is a third product, a biscuit tray that needs $1$ hour and $2$ kilograms and earns $3\frac12$. At the prices $2$ and $1$ its ingredients are worth $4$. So the old plan remains the best one, with no biscuits. One need not calculate anything else.
+In the bakery both best prices are positive, so nothing can be left over in a best plan. Suppose there is a third good, a tray of biscuits that needs $1$ hour and $2$ kilograms and earns $3\frac12$. At the prices $2$ and $1$ what goes into it is worth $4$. So the old plan remains the best one, with no biscuits. One need not calculate anything else.
 
 ::drills equality
 
@@ -148,7 +152,7 @@ Look at the conditions $x_1 - x_2 \le -1$ and $-x_1 + x_2 \le 0$ with $x_1, x_2 
 The sum of the conditions is $0 \le -1$, so there is no plan. For the prices one needs $y_1 - y_2 \ge 1$ and $-y_1 + y_2 \ge 0$. The sum is $0 \ge 1$. So there are no prices either.
 :::
 
-Or there are prices, but the bounds fall below every number. This must happen if there is no plan but some prices. For if the bounds $b \cdot y$ were bounded from below, one could use the theorem for the second problem, and it would give a plan.
+Or there are prices, but the bounds fall below every number. The single condition $x \le -1$ with $x \ge 0$ and the value $x$ is an example: every $y \ge 1$ is allowed, and its bound is $-y$. This must happen if there is no plan but some prices. For if the bounds $b \cdot y$ were bounded from below, one could use the theorem for the second problem, written as: make $-b \cdot y$ large for $y \ge 0$ with $-A^{\mathsf T}y \le -c$. The prices of this problem are the $x \ge 0$ with $-Ax \ge -b$, that is, the plans. So there would be a plan.
 
 And whole numbers? If trays cannot be filled in part, the best value can lie below the best bound. For $2x \le 1$ and $x \ge 0$ the largest real $x$ is $\frac12$, and the best bound is $\frac12$ too. But the largest whole $x$ is $0$. *Prices see only the problem with fractions.*
 
@@ -179,8 +183,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Factors $y \ge 0$ with $A^{\mathsf T}y \ge c$ prove that $c \cdot x \le b \cdot y$ for all $x \ge 0$ with $Ax \le b$.
 - If there is such an $x$ and the values are bounded above, there is a best plan and a best bound, and they are equal. So a best plan comes with a short proof that it is the best.
-- The factors are prices. They say what one unit of each supply is worth.
-- A plan and prices are both the best exactly if what is made earns what its ingredients are worth, and what has a price other than $0$ is used up.
+- The factors can be read as prices for the supplies. In the bakery the best prices also say how much a little more of each supply would earn.
+- A plan and prices are both the best exactly if what is made earns what goes into it is worth, and what has a price other than $0$ is used up.
 - If there is no plan, there may also be no prices. With whole numbers the best value can be smaller than the best bound.
 :::
 
@@ -199,7 +203,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 (b) If the value is $14 + 2h$, plan and prices are both the best. Both prices are positive, so everything must be used up: $x_1 + x_2 = 4 + h$ and $x_1 + 3x_2 = 6$. This gives $x_2 = 1 - \frac h2$ and $x_1 = 3 + \frac{3h}2$. Both are at least $0$ exactly for $-2 \le h \le 2$. For these $h$ it is a plan with the value $9 + \frac{9h}2 + 5 - \frac{5h}2 = 14 + 2h$. So the answer is $-2 \le h \le 2$.
 
-(c) With $7$ hours the ingredients are the only limit. Six trays of bread need $6$ hours and $6$ kilograms and earn $18$. The prices $0$ and $3$ satisfy $0 + 3 \ge 3$ and $0 + 9 \ge 5$, and the bound is $18$. An hour is left over, and it is worth nothing.
+(c) With $7$ hours the sugar and butter are the only limit. Six trays of bread need $6$ hours and $6$ kilograms and earn $18$. The prices $0$ and $3$ satisfy $0 + 3 \ge 3$ and $0 + 9 \ge 5$, and the bound is $18$. An hour is left over, and it is worth nothing.
 :::
 
 :::write consequences proof | Every consequence is a sum
@@ -207,13 +211,13 @@ Let $Ax \le b$ be a system of $m \ge 1$ linear inequalities for $x \in \mathbb{R
 
 $$A^{\mathsf T}y = c \quad \text{and} \quad b \cdot y \le d .$$
 
-So whatever follows from the system can be obtained by adding its inequalities with factors that are not negative, and by making the right side larger.
+So every linear inequality that follows from a system with a solution can be obtained by adding the inequalities of the system with factors that are not negative, and by making the right side larger.
 +++ hint
 Every real number is a difference of two numbers that are not negative. Write $x = u - v$.
 +++
 Write $x = u - v$ with $u, v \ge 0$. The columns $u$ and $v$ together are a column of length $2n$. We look for the largest value of $c \cdot u - c \cdot v$ under the conditions $Au - Av \le b$ and $u, v \ge 0$.
 
-The set of these pairs is not empty. For if $x$ is a solution of $Ax \le b$, one can take the positive entries of $x$ for $u$ and the negative ones, with the sign changed, for $v$. For each pair $u - v$ is a solution of the system, so the values are at most $d$.
+The set of these pairs is not empty. For if $x$ is a solution of $Ax \le b$, one can take the positive entries of $x$ for $u$ and the negative ones, with the sign changed, for $v$, and $0$ in the other places. For each pair $(u, v)$ the difference $u - v$ is a solution of the system, so the values are at most $d$.
 
 By the theorem on duality there are prices $y \ge 0$ whose bound $b \cdot y$ is the largest value, and so $b \cdot y \le d$. The matrix has the columns of $A$ and of $-A$. So the conditions on the prices are $A^{\mathsf T}y \ge c$ and $-A^{\mathsf T}y \ge -c$. Together they say $A^{\mathsf T}y = c$.
 :::

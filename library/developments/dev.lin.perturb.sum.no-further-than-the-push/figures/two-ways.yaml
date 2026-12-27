@@ -4,9 +4,9 @@ alt: >-
   Two proofs that the k-th eigenvalue of A plus B is at most the k-th of A plus the first of B, drawn as two stems. The left one compares
   least values on one and the same subspace and uses the extremal principle. The right one finds a vector shared by three subspaces.
   Both use that a value on a unit vector is an average of the eigenvalues, and stand on orthonormal eigenvectors.
-caption: 'The left stem is shorter to climb. The right one is wider at the top: it also bounds $\lambda_{i + j - 1}(A + B)$ by $\lambda_i(A) + \lambda_j(B)$.'
-height: {wide: 660, narrow: 760}
-ground: {wide: 510, narrow: 604}
+caption: 'The left proof is short once the extremal principle is known. The right one gives more: it also bounds $\lambda_{i + j - 1}(A + B)$ by $\lambda_i(A) + \lambda_j(B)$ if $i + j \le n + 1$.'
+height: {wide: 830, narrow: 930}
+ground: {wide: 680, narrow: 774}
 rooms:
   goal:
     text: '$\lambda_k(A + B) \le \lambda_k(A) + \lambda_1(B)$'
@@ -14,27 +14,32 @@ rooms:
     narrow: [50, 46, 80, 66]
     tone: goal
   same:
-    text: '**The same space**<br>on each one the<br>least value rises by<br>at most $\lambda_1(B)$'
+    text: '**One space**<br>its least value<br>rises by<br>at most $\lambda_1(B)$'
     wide: [22, 206, 34, 132]
     narrow: [21, 210, 39, 156]
   three:
     text: '**Three spaces**<br>they share<br>a unit vector'
     wide: [78, 206, 32, 112]
     narrow: [79, 210, 39, 130]
+  principle:
+    text: 'the extremal<br>principle: the best<br>least value is $\lambda_k$'
+    wide: [22, 384, 34, 112]
+    narrow: [21, 410, 39, 136]
   average:
     text: 'the value at a unit vector<br>is an average of the eigenvalues'
-    wide: [50, 390, 44, 88]
-    narrow: [50, 430, 78, 88]
+    wide: [50, 560, 44, 88]
+    narrow: [50, 600, 78, 88]
     tone: shared
   ground:
     text: 'orthonormal eigenvectors<br>of $A$, of $B$ and of $A + B$'
-    wide: [50, 584, 48, 90]
-    narrow: [50, 684, 78, 92]
+    wide: [50, 754, 48, 90]
+    narrow: [50, 854, 78, 92]
     tone: ground
 struts:
   - [same, goal, 14, -20]
   - [three, goal, 14, 20]
-  - [average, same, 12, -16]
+  - [principle, same, 12, 0]
+  - [average, principle, 12, -16]
   - [average, three, 12, 16]
   - [ground, average, 16, 0]
   - [ground, three, 12, 90]

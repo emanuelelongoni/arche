@@ -5,6 +5,8 @@ export type C = { re: number; im: number };
 
 /** The roots of t³ + bt² + ct + d, the real one that is found first, then the two others. */
 export function cubic(b: number, c: number, d: number): C[] {
+  // Three equal roots, which a search would find only roughly.
+  if (b * b === 3 * c && b * c === 9 * d) return [0, 1, 2].map(() => ({ re: -b / 3 + 0, im: 0 }));
   const p = (t: number) => ((t + b) * t + c) * t + d;
   const far = 1 + Math.max(Math.abs(b), Math.abs(c), Math.abs(d));
   // Of the real roots take an outermost one: from the side on which the inflection lies.
@@ -33,7 +35,7 @@ export function eigenvalues(a: Mat): C[] {
 
 /** The radii of the discs of the rows, or of the columns, in the units s. */
 export const radii = (a: Mat, s: number[], columns = false) =>
-  a.map((_, i) => a.reduce((r, _, j) => (i === j ? r : r + (Math.abs(columns ? a[j][i] : a[i][j]) * s[j]) / s[i]), 0));
+  a.map((_, i) => a.reduce((r, _, j) => (i === j ? r : r + (columns ? (Math.abs(a[j][i]) * s[i]) / s[j] : (Math.abs(a[i][j]) * s[j]) / s[i])), 0));
 
 /** The parts of the union of the discs, as lists of indices. Discs that touch belong together. */
 export function parts(a: Mat, r: number[]): number[][] {

@@ -30,21 +30,21 @@ $$d_i = \sum_j w_{ij}\lambda_j \quad \text{with} \quad w_{ij} = |c_{ij}|^2 .$$
 The weights $w_{ij}$ are not negative, and their sum over $j$ is $1$, because $e_i$ has the length $1$. So $d_i$ is an average of the eigenvalues.
 :::
 
-An average of $6$, $2$ and $1$ is never $0$. This excludes $4\frac12, 4\frac12, 0$. For the two other diagonals nothing speaks against it so far.
+An average of $6$, $2$ and $1$ is never $0$. This excludes $4\frac12, 4\frac12, 0$. Nothing excludes the two other diagonals so far.
 
-One is tempted to stop here: each entry between the smallest and the largest eigenvalue, and the right sum. For size three this will turn out to be the whole truth. Now try size four. Let the eigenvalues be $6, 3, 2, 1$ and the diagonal $5, 5, 1, 1$. The sum is right, and each entry lies between $1$ and $6$. *And yet no matrix does this.* Two entries near $6$ would both have to live on the same eigenvector.
+One is tempted to stop here: each entry between the smallest and the largest eigenvalue, and the right sum. Try this with size four. Let the eigenvalues be $6, 3, 2, 1$ and the diagonal $5, 5, 1, 1$. The sum is right, and each entry lies between $1$ and $6$. *And yet no matrix does this.* Two entries near $6$ would both have to live on the same eigenvector.
 
 :::pause
 How much of the eigenvalue $\lambda_j$ can all the diagonal entries together use? Add the weights $w_{1j} + w_{2j} + \dots + w_{nj}$.
 +++
-$c_{ij} = \langle e_i, v_j \rangle$, so $\sum_i |c_{ij}|^2$ is the square of the length of $v_j$, and this is $1$. *Each eigenvalue is there only once.* In the table of the weights each row and also each column has the sum $1$.
+$c_{ij} = \langle e_i, v_j \rangle$, so $\sum_i |c_{ij}|^2$ is the square of the length of $v_j$, and this is $1$. *All entries together use each $\lambda_j$ with the total weight $1$.* In the table of the weights each row and also each column has the sum $1$.
 :::
 
-So in $d_1 + d_2$ each $\lambda_j$ has a weight of at most $1$, and all weights together are $2$. Such a sum is largest if the two largest eigenvalues get the full weight. For $6, 3, 2, 1$ this is $9$, and $5 + 5$ is too much.
+So in $d_1 + d_2$ each $\lambda_j$ has a weight of at most $1$, and all weights together are $2$. Such a sum is largest if the two largest eigenvalues get the full weight, as we shall prove in a moment. For $6, 3, 2, 1$ this is $9$, and $5 + 5$ is too much.
 
-## The best frame
+## The best orthonormal system
 
-Nothing in this argument depends on the vectors $e_1$ and $e_2$, only that they are orthonormal. So for $k$ of them we get another extremal principle, which this time describes a whole sum:
+Nothing in this argument depends on the vectors $e_1$ and $e_2$, only that they are orthonormal. So for $k$ of them we get a principle that describes a whole sum of eigenvalues as a maximum:
 
 :::atom lin.inequalities.ky-fan | The sum of the largest eigenvalues
 Let $A$ be a Hermitian matrix of size $n$ with the eigenvalues $\lambda_1 \ge \dots \ge \lambda_n$, and let $1 \le k \le n$. Then
@@ -55,11 +55,11 @@ where $u_1, \dots, u_k$ runs through the orthonormal systems with $k$ vectors.
 :::
 
 :::pause
-Why is a sum $\sum_j w_j\lambda_j$ with $0 \le w_j \le 1$ and $\sum_j w_j = k$ at most $\lambda_1 + \dots + \lambda_k$? Measure all eigenvalues from $\lambda_k$.
+Why is a sum $\sum_j w_j\lambda_j$ with $0 \le w_j \le 1$ and $\sum_j w_j = k$ at most $\lambda_1 + \dots + \lambda_k$? Measure all eigenvalues from $\lambda_k$. And for which $u_i$ is the maximum reached?
 +++
-$$\begin{aligned} \sum_j w_j\lambda_j - k\lambda_k &= \sum_j w_j(\lambda_j - \lambda_k) \\ &\le \sum_{j \le k} (\lambda_j - \lambda_k) . \end{aligned}$$
+$$\begin{aligned} \sum_j w_j\lambda_j - k\lambda_k &= \sum_j w_j(\lambda_j - \lambda_k) \\ &\le \sum_{j \le k} (\lambda_j - \lambda_k) \\ &= \lambda_1 + \dots + \lambda_k - k\lambda_k . \end{aligned}$$
 
-For $j > k$ the terms are at most $0$, and we may leave them out. For $j \le k$ they are at least $0$, and the weight $1$ makes them largest.
+For $j > k$ the terms are at most $0$, and we may leave them out. For $j \le k$ they are at least $0$, and the weight $1$ makes them largest. For $u_i = v_i$ there is equality.
 :::
 
 Applied to the vectors $e_i$ this gives a condition for every $k$: *the $k$ largest diagonal entries are together at most the sum of the $k$ largest eigenvalues.* For $k = n$ there is equality. We write $d \prec \lambda$ if two lists of real numbers of the same length satisfy all of this, and say that $\lambda$ *majorises* $d$.
@@ -76,7 +76,7 @@ Now the other direction. The eigenvalues are $6, 2, 1$, and we want a matrix. Be
 $$\begin{aligned} e_1' &= \cos\varphi\, e_1 + \sin\varphi\, e_2, \\ e_2' &= -\sin\varphi\, e_1 + \cos\varphi\, e_2 . \end{aligned}$$
 
 :::pause
-What stands on the new diagonal? For which angle is it $5, 3, 1$?
+What stands on the new diagonal? For which angle between $0°$ and $90°$ is it $5, 3, 1$?
 +++
 The first entry is $6\cos^2\varphi + 2\sin^2\varphi = 6 - 4\sin^2\varphi$, and the second is $2 + 4\sin^2\varphi$. For $\sin^2\varphi = \frac14$, that is, for a turn by $30°$, we get $5$ and $3$. Beside the diagonal stands $-4\sin\varphi\cos\varphi = -\sqrt3$. If one replaces $e_2'$ by $-e_2'$, the sign changes, and the matrix is
 
@@ -101,7 +101,7 @@ This we call a *transfer*: the richer gives to the poorer, at most until they ha
 
 ## Transfers are enough
 
-Let $d \prec \lambda$, and let both lists be in decreasing order. We go from $\lambda$ to $d$ by transfers. If the lists are different, look at the *last* place $j$ where $\lambda_j$ is too large, $\lambda_j > d_j$. Behind it there must be a place where $\lambda$ is too small, since the sums agree and since the end of the list $d$ is together at least as large as the end of $\lambda$. Let $k$ be the first such place after $j$. In between the lists agree.
+Let $d \prec \lambda$, and let both lists be in decreasing order. For the other orders one only has to renumber the basis vectors at the end. We go from $\lambda$ to $d$ by transfers. If the lists are different, look at the *last* place $j$ where $\lambda_j$ is too large, $\lambda_j > d_j$. Behind it there must be a place where $\lambda$ is too small, since the sums agree and since the end of the list $d$ is together at least as large as the end of $\lambda$. Let $k$ be the first such place after $j$. In between the lists agree.
 
 :::pause
 How much should the place $j$ give to the place $k$? What is better afterwards?
@@ -109,7 +109,7 @@ How much should the place $j$ give to the place $k$? What is better afterwards?
 As much as both can bear: the smaller one of the numbers $\lambda_j - d_j$ and $d_k - \lambda_k$. It is a transfer, because $\lambda_j > d_j \ge d_k > \lambda_k$, and nothing goes beyond the goal. Afterwards the lists agree at one of the two places, and where they agreed before, they still do.
 :::
 
-The new list is again in decreasing order and still majorises $d$. (At the places from $j$ to $k - 1$ the sum of the first entries exceeded that of $d$ by at least $\lambda_j - d_j$, and it has become smaller by no more than this.) So one can go on. After at most $n - 1$ transfers all places agree, because the last one is right as soon as the others are.
+The new list is again in decreasing order: the place $j$ still has at least $d_j$, the place $k$ at most $d_k$, and in between the lists agree. It still majorises $d$, too. (At the places from $j$ to $k - 1$ the sum of the first entries exceeded that of $d$ by at least $\lambda_j - d_j$, and it has become smaller by no more than this.) So one can go on. After at most $n - 1$ transfers all places agree, because the last one is right as soon as the others are. All turns are real, so the matrix stays real and symmetric.
 
 :::atom lin.inequalities.schur-horn | Diagonals and eigenvalues
 Let $d$ and $\lambda$ be two lists of $n$ real numbers.
@@ -129,7 +129,7 @@ This was your guess about the three diagonals:
 
 For size three one can see the whole answer. All lists $(d_1, d_2, d_3)$ with the sum $9$ form a plane in space. The conditions say: no entry is larger than $6$, and no two are together larger than $8$. With the sum $9$ the latter means that no entry is smaller than $1$. *So for size three "between the smallest and the largest eigenvalue" is enough after all, if the sum is right.*
 
-Three upper and three lower bounds cut a hexagon out of the plane. Its corners are the six orders of $6, 2, 1$.
+Three upper and three lower bounds cut a hexagon out of the plane. At a corner two bounds are reached. They cannot both be upper ones or both be lower ones, because of the sum. So one entry is $6$, one is $1$, and the last is $2$: the corners are the six orders of $6, 2, 1$.
 
 ::live lin-perturb/hexagon
 
@@ -139,7 +139,7 @@ What becomes of the hexagon if two eigenvalues are equal? If all three are?
 If exactly two are equal, there are only three different orders, and the hexagon is a triangle. If all three are equal, the matrix is a multiple of the identity in every orthonormal basis, and there is only one diagonal: a single point.
 :::
 
-For larger $n$ the possible diagonals form a body of the same kind in a space of the dimension $n - 1$, if not all eigenvalues are equal. It is the set of all averages of the orders of $\lambda$.
+For larger $n$ the possible diagonals form a body of the same kind in a space of the dimension $n - 1$, if not all eigenvalues are equal. It consists of all weighted averages of the orders of $\lambda$. We do not prove this here.
 
 ## More even
 
@@ -196,9 +196,9 @@ Let $A$ and $B$ be real symmetric matrices of size $n$, with the eigenvalues $\a
 
 $$\sum_i (\alpha_i - \beta_i)^2 \le \sum_{i, j} (a_{ij} - b_{ij})^2 .$$
 
-(d) No eigenvalue moves further than the push, the largest $|\lambda|$ of the eigenvalues of $B - A$. What does (c) say that this does not say?
+(d) Let $\rho$ be the largest absolute value of an eigenvalue of $B - A$. It is known that $|\alpha_i - \beta_i| \le \rho$ for every $i$: [no eigenvalue moves further than the push](/read/dev.lin.perturb.sum.no-further-than-the-push). What does (c) say that this does not say?
 +++ hint
-(a) Write the sum with the partial sums $D_k = d_1 + \dots + d_k$, and use that $\alpha_k - \alpha_{k + 1} \ge 0$. (b) What is the trace in a basis of eigenvectors of $A$? (c) The right side is $\operatorname{tr}\,(A - B)^2$.
+(a) Write the sum with the partial sums $D_k = d_1 + \dots + d_k$, and use that $\alpha_k - \alpha_{k + 1} \ge 0$. (b) What is the trace in a basis of eigenvectors of $A$? (c) The right side is $\operatorname{tr}\bigl((A - B)^2\bigr)$.
 +++
 (a) With $D_0 = 0$ we have $d_k = D_k - D_{k - 1}$, and so
 
@@ -208,7 +208,7 @@ The factors $\alpha_k - \alpha_{k + 1}$ are at least $0$, so the sum does not be
 
 (b) The trace of $AB$ does not change if both matrices are written in another basis. Take orthonormal eigenvectors of $A$ in the order of the $\alpha_i$. Then $A$ is diagonal, and $\operatorname{tr}(AB) = \sum_i \alpha_id_i$, where $d_1, \dots, d_n$ is the diagonal of $B$ in this basis. Any $k$ diagonal entries are together at most $\beta_1 + \dots + \beta_k$, and all together are the trace. So (a) applies.
 
-(c) The matrix $A - B$ is symmetric, so the right side is $\operatorname{tr}\,(A - B)^2 = \operatorname{tr}A^2 - 2\operatorname{tr}(AB) + \operatorname{tr}B^2$. The first and the last term are $\sum \alpha_i^2$ and $\sum \beta_i^2$. By (b) the whole is at least $\sum \alpha_i^2 - 2\sum \alpha_i\beta_i + \sum \beta_i^2$, and this is the left side.
+(c) The matrix $A - B$ is symmetric, so the right side is $\operatorname{tr}\bigl((A - B)^2\bigr) = \operatorname{tr}(A^2) - 2\operatorname{tr}(AB) + \operatorname{tr}(B^2)$. The first and the last term are $\sum \alpha_i^2$ and $\sum \beta_i^2$. By (b) the whole is at least $\sum \alpha_i^2 - 2\sum \alpha_i\beta_i + \sum \beta_i^2$, and this is the left side.
 
-(d) If $\|B - A\|$ is the push, each eigenvalue alone could move by $\|B - A\|$, and nothing is said about all of them together. By (c) they cannot always do this at the same time. If, for example, $B - A$ has only one eigenvalue that is not $0$, say $\rho$, then the squares of all movements together are at most $\rho^2$.
+(d) The bound $\rho$ speaks of each eigenvalue alone, and says nothing about all of them together. By (c) they cannot always move by $\rho$ at the same time. Let, for example, $B - A$ have one eigenvalue of the size $\rho > 0$ with multiplicity one, and let all others be $0$. Then the sum of the squares of all movements is at most $\rho^2$, and not only at most $n\rho^2$.
 :::

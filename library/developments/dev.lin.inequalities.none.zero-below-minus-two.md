@@ -18,7 +18,7 @@ Any two of them can be satisfied together. For the first two take $(3, 0)$, for 
 
 If there were a solution, you could show it, and everybody could check it in a moment. But there is none. What can you show to somebody who does not want to search?
 
-:::write guess area | Write your guess
+:::write guess line | Write your guess
 What could a short and convincing reason look like?
 :::
 
@@ -28,6 +28,8 @@ For a system of equations [the reason is known](/read/dev.lin.systems.obstructio
 
 $$\begin{aligned} x_1 + 2x_2 &\le 4 \\ -x_1 + x_2 &\le -3 \\ -x_2 &\le -1 \end{aligned}$$
 
+::live lin-inequalities/add
+
 :::pause
 By which numbers may one multiply an inequality so that it stays true? Find numbers for the three so that in the sum both unknowns disappear.
 +++
@@ -36,11 +38,9 @@ By every number that is not negative. A negative number would turn the sign arou
 Take the first and the second once and the third three times. On the left $x_1 + 2x_2 - x_1 + x_2 - 3x_2 = 0$. On the right $4 - 3 - 3 = -2$. So a solution of the three would prove that $0 \le -2$.
 :::
 
-*The three numbers $1, 1, 3$ are the whole reason.* Whoever sees them needs to search no more. They only need to add.
+*The three numbers $1, 1, 3$ are the whole reason.* Whoever sees them needs to search no more. They only need to multiply and add.
 
-::live lin-inequalities/add
-
-In general let $Ax \le b$ be a system of $m$ linear inequalities for $n$ unknown real numbers, one inequality in each row. The weights form a column $y$ of length $m$, and $y \ge 0$ means that no entry is negative. If $A^{\mathsf T}y = 0$ and $y \cdot b < 0$, there is no solution. For from $Ax \le b$ would follow
+In general let $Ax \le b$ be a system of $m \ge 1$ linear inequalities for $n$ unknown real numbers, one inequality in each row. The weights form a column $y$ of length $m$, and $y \ge 0$ means that no entry is negative. If $y \ge 0$, $A^{\mathsf T}y = 0$ and $y \cdot b < 0$, there is no solution. For from $Ax \le b$ would follow
 
 $$0 = (A^{\mathsf T}y) \cdot x = y \cdot Ax \le y \cdot b < 0 .$$
 
@@ -55,14 +55,14 @@ Let us search for a solution of the three conditions and see how the search fail
 $$x_2 + 3 \le x_1 \le 4 - 2x_2 .$$
 
 :::pause
-For which $x_2$ is there such an $x_1$? What remains if one uses this, and from where do the new conditions come?
+For which $x_2$ is there such an $x_1$? Which conditions on $x_2$ remain, and from which old ones does each come?
 +++
 There is an $x_1$ exactly if $x_2 + 3 \le 4 - 2x_2$, that is, $3x_2 \le 1$. This is the sum of the first and the second inequality. The third one, $-x_2 \le -1$, has no $x_1$ and remains.
 
-Now the same for $x_2$: it must be at least $1$ and at most $\frac13$. So $1 \le \frac13$, or, multiplied by $3$, $0 \le -2$. This is the sum of $3x_2 \le 1$ and three times $-x_2 \le -1$.
+Now the same for $x_2$: it must be at least $1$ and at most $\frac13$. So $1 \le \frac13$. If one multiplies by $3$ and subtracts $3$, this is $0 \le -2$. This is the sum of $3x_2 \le 1$ and three times $-x_2 \le -1$.
 :::
 
-*The search has produced the weights by itself.* And nothing in it depends on the example. Choose an unknown and look at all inequalities that contain it. Some give an upper bound for it, the others a lower bound. A suitable value exists exactly if each lower bound is at most each upper bound. Each of these conditions is a sum of two old inequalities, multiplied by positive numbers so that the unknown cancels.
+*The search has produced the weights by itself.* And nothing in it depends on the example. Choose an unknown and look at all inequalities that contain it. Some give an upper bound for it, the others a lower bound. A suitable value exists exactly if each lower bound is at most each upper bound. Each of these conditions is a sum of two old inequalities, multiplied by positive numbers so that the unknown cancels. The inequalities without the unknown are kept.
 
 :::pause
 What if there are only upper bounds for the unknown, or only lower bounds?
@@ -70,7 +70,7 @@ What if there are only upper bounds for the unknown, or only lower bounds?
 Then there is always a suitable value, a very small one or a very large one. The inequalities that contain the unknown may simply be dropped.
 :::
 
-After $n$ steps no unknown is left. What remains are inequalities of the form $0 \le c$, and each of them is a sum of the original ones with weights that are not negative. If all of them are true, one can go back and find values for all unknowns, one after the other. If one is false, its weights are the reason.
+After $n$ steps no unknown is left. What remains are inequalities of the form $0 \le c$, and each of them is a sum of the original ones with weights that are not negative, because sums of such sums are again such sums. If all of them are true, one can go back and find values for all unknowns, one after the other. If one is false, its weights are the reason.
 
 :::atom geo.convex.infeasible | When a system of inequalities has no solution
 Let $A$ be a real matrix with $m$ rows and $n$ columns and $b$ a column of length $m$. The system $Ax \le b$ has no solution $x \in \mathbb{R}^n$ if and only if there is a column $y \ge 0$ of length $m$ with
@@ -90,7 +90,7 @@ This was your guess about the reason:
 
 ## A vector outside a cone
 
-Often a system has another form: some equations, and the unknowns must not be negative. For example, [a mixture is to have given contents][^cone], and one cannot take a negative amount of an ingredient. So let $Ax = b$ with $x \ge 0$. All sums of columns of $A$ with factors that are not negative form a cone, and the question is whether $b$ lies in it.
+Often a system has another form: some equations, and the unknowns must not be negative. For example, [a mixture is to have given contents][^cone], and one cannot take a negative amount of an ingredient. So let $Ax = b$ with $x \ge 0$. All sums of columns of $A$ with factors that are not negative form a cone. The columns are its *generators*, and the question is whether $b$ lies in it.
 
 [^cone]: ![cone]
   The cone of all sums of multiples of the columns, with factors that are not negative. The vector $b$ lies outside, and a line through $0$ separates it from the cone.
@@ -106,7 +106,7 @@ Let $A$ be a real matrix with $m$ rows and $n$ columns and $b$ a column of lengt
 :::pause
 What does (b) say about the columns of $A$, and what about $b$? Why cannot both hold?
 +++
-It says that $y \cdot a \ge 0$ for every column $a$, and $y \cdot b < 0$. So the plane through $0$ that is perpendicular to $y$ has all columns on one side or on itself, and $b$ strictly on the other side. If $b$ were a sum of the columns with factors that are not negative, $y \cdot b$ would not be negative.
+It says that $y \cdot a \ge 0$ for every column $a$, and $y \cdot b < 0$. So the plane through $0$ that is perpendicular to $y$, the set of all $z$ with $y \cdot z = 0$, has all columns on one side or on itself, and $b$ strictly on the other side. If $b$ were a sum of the columns with factors that are not negative, $y \cdot b$ would not be negative.
 :::
 
 ::live lin-inequalities/cone
@@ -116,20 +116,20 @@ That at least one of the two holds can be seen in two ways.
 *By calculating.* An equation is two inequalities. So (a) says that the system $Ax \le b$, $-Ax \le -b$, $-x \le 0$ has a solution.
 
 :::pause
-Suppose it has none. Which weights does the theorem of the last part give? Read $y$ from them.
+Suppose it has none. Which weights does the theorem on impossible systems give? Read $y$ from them.
 +++
-There are columns $p, q, r \ge 0$ for the three groups, with $A^{\mathsf T}p - A^{\mathsf T}q - r = 0$ and $p \cdot b - q \cdot b < 0$. Put $y = p - q$. Then $A^{\mathsf T}y = r \ge 0$ and $y \cdot b < 0$. *That $y$ may have negative entries comes from the equations. They are allowed to be multiplied by negative numbers.*
+There are columns $p, q, r \ge 0$ for the three groups, with $A^{\mathsf T}p - A^{\mathsf T}q - r = 0$ and $p \cdot b - q \cdot b < 0$. Put $y = p - q$. Then $A^{\mathsf T}y = r \ge 0$ and $y \cdot b < 0$. *That $y$ may have negative entries comes from the equations, for an equation may be multiplied by a negative number.*
 :::
 
-*By looking.* The cone is convex. If $b$ does not lie in it, [there is a wall between a point and a closed convex set](/read/dev.geo.between.wall.sea-and-garden): numbers $c$ and a vector $u$ with $u \cdot z > c$ for all $z$ in the cone and $u \cdot b < c$.
+*By looking.* The cone is convex. If $b$ does not lie in it, [there is a wall between a point and a closed convex set](/read/dev.geo.between.wall.sea-and-garden): a number $c$ and a vector $u$ with $u \cdot z > c$ for all $z$ in the cone and $u \cdot b < c$.
 
 :::pause
-Why can one take $c = 0$? Remember that with $z$ also $0$ and all multiples $tz$ with $t \ge 0$ lie in the cone.
+Why is even $u \cdot z \ge 0$ on the whole cone, and $u \cdot b < 0$? Remember that with $z$ also $0$ and all multiples $tz$ with $t \ge 0$ lie in the cone.
 +++
 $z = 0$ gives $c < 0$, so $u \cdot b < 0$. If $u \cdot z$ were negative for some $z$ in the cone, then $u \cdot tz$ would fall below $c$ for a large $t$. So $u \cdot z \ge 0$ on the whole cone, and in particular for the columns. Take $y = u$.
 :::
 
-There is a gap in this. The theorem on walls needs a *closed* set. For cones with finitely many generators this is true:
+There is a gap in this. The theorem on walls needs a *closed* set. For cones with finitely many generators this is true, and we use it without a proof:
 
 :::atom geo.convex.cone-closed | Finitely generated cones are closed
 The cone generated by finitely many vectors in $\mathbb{R}^n$ is a closed set.
@@ -153,7 +153,7 @@ Look at $2x \le 1$ and $-2x \le -1$. Has it a solution? Has it a whole one? Are 
 The only real solution is $x = \frac12$. So there is no whole solution. And there are no weights either, since weights would show that there is no real solution.
 :::
 
-Here one needs another kind of reason: $2x$ is even, and $1$ is not. *The weights know everything about the real solutions and nothing about the whole ones.*
+Here one needs another kind of reason: $2x$ is even, and $1$ is not. *Weights exist exactly if there is no real solution. If only the whole solutions are missing, no weights can show it.*
 
 :::write system proof | One step, from memory
 Let a system of finitely many linear inequalities for $x_1, \dots, x_n$ be given, with $n \ge 1$. Describe a system for $x_1, \dots, x_{n - 1}$ alone with the following two properties, and prove them.
@@ -164,7 +164,7 @@ Let a system of finitely many linear inequalities for $x_1, \dots, x_n$ be given
 +++ hint
 Multiply each inequality by a positive number so that $x_n$ has the factor $1$, $-1$ or $0$.
 +++
-After multiplying by positive numbers, each inequality has one of the forms $x_n \le u_i$, $-x_n \le -l_j$ and $0 \le w_h$. Here $u_i$, $l_j$ and $w_h$ are expressions in $x_1, \dots, x_{n - 1}$. Take as the new system all $0 \le u_i - l_j$ and all $0 \le w_h$.
+After multiplying by positive numbers and moving the other terms to the right, each inequality has one of the forms $x_n \le u_i$, $-x_n \le -l_j$ and $0 \le w_h$. Here $u_i$, $l_j$ and $w_h$ are expressions in $x_1, \dots, x_{n - 1}$. Take as the new system all $0 \le u_i - l_j$ and all $0 \le w_h$.
 
 (a) If $x_n$ satisfies the old system, $l_j \le x_n \le u_i$ for all $i$ and $j$, and so $l_j \le u_i$. Conversely, let the new system be satisfied. Then every $l_j$ is at most every $u_i$. If there are lower bounds, take for $x_n$ the largest $l_j$. If there are none, but upper ones, take the smallest $u_i$. If there are neither, take $0$.
 
@@ -180,7 +180,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - One finds the weights by getting rid of one unknown after the other: every lower bound must be at most every upper bound.
 - In another form: a vector outside the cone of finitely many vectors is separated from it by a plane through $0$.
 - One can prove this by calculating, or by looking for a wall. For the wall one must know that the cone is closed.
-- Weights prove nothing about whole solutions if there are real ones.
+- If a system has real solutions but no whole ones, no weights can show this. One needs another reason.
 :::
 
 ## Problems
@@ -195,7 +195,7 @@ Exactly one of $n \ge 1$ things will happen. There are $k \ge 1$ bets. If one st
 - There are probabilities $p_1, \dots, p_n \ge 0$ with the sum $1$ for which no bet has an advantage: $\sum_j g_{ij}p_j = 0$ for all $i$.
 - There are stakes $s_1, \dots, s_k$ with which one gains in any case: $\sum_i s_ig_{ij} > 0$ for all $j$.
 
-(c) The bookmaker of (a) changes the first number, $2$, so that nobody can win for certain any more. Which number is it now?
+(c) The bookmaker of (a) changes the first number, $2$, so that nobody can win for certain any more, not even with negative stakes. Which number is it now?
 +++ hint
 (a) Stake so that you get the same back in any case. (b) The conditions on $p$ have the form $Ax = b$ with $x \ge 0$. What are $A$ and $b$? One row of $A$ consists of ones.
 +++
@@ -209,7 +209,7 @@ $$\sum_i s_ig_{ij} + t \ge 0 \quad \text{for all } j, \qquad t < 0 .$$
 
 So $\sum_i s_ig_{ij} \ge -t > 0$ for all $j$.
 
-(c) Let the numbers be $r_1, r_2, r_3$. The gain on the runner $i$ is $r_i - 1$ if this one wins, and $-1$ if not. The bet has no advantage if $r_ip_i - 1 = 0$, so $p_i = \frac1{r_i}$. The sum must be $1$. With $\frac13 + \frac17 = \frac{10}{21}$ this leaves $p_1 = \frac{11}{21}$, and the number is $\frac{21}{11}$, about $1.91$.
+(c) By (b) there must be probabilities for which no bet has an advantage. Let the numbers be $r_1, r_2, r_3$. The gain on the runner $i$ is $r_i - 1$ if this one wins, and $-1$ if not. The bet has no advantage if $r_ip_i - 1 = 0$, so $p_i = \frac1{r_i}$. The sum must be $1$. With $\frac13 + \frac17 = \frac{10}{21}$ this leaves $p_1 = \frac{11}{21}$, and the number is $\frac{21}{11}$, about $1.91$.
 :::
 
 :::write few proof | One more than the unknowns

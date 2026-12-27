@@ -25,7 +25,7 @@ export default function Pass() {
   return (
     <div className="push">
       <p>
-        Lead <i>t</i> from left to right. The entry <i>c</i> beside the diagonal is <Scrub value={c100} min={0} max={50} px={8} label="The entry c, in hundredths" show={(v) => dec(v / 100)} on={(v) => own.set({ c: v })} />.
+        Lead <i>t</i> from left to right. Here it is {dec(t)}. The entry <i>c</i> beside the diagonal is <Scrub value={c100} min={0} max={50} px={8} label="The entry c, in hundredths" show={(v) => dec(v / 100)} on={(v) => own.set({ c: v })} />.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 300" className="art" role="group" aria-label={`The two eigenvalues for every t. At ${dec(t)} they are ${dec(r)} and ${dec(-r)}`}>
@@ -52,15 +52,15 @@ export default function Pass() {
         </svg>
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "5.5em" } as React.CSSProperties}>
-        <p className="big">{free ? "Both eigenvalues are 0." : `${dec(r)} and ${dec(-r)}, with an eigenvector at ${deg}°`}</p>
+        <p className="big">{free ? "Both eigenvalues are 0." : `${dec(r)} and ${dec(-r)}. The larger one has an eigenvector at ${deg}°.`}</p>
         <p>
           {free
             ? "The matrix is zero, and every direction is an eigenvector. Just before, the larger eigenvalue belonged to e₂. Just after, it belongs to e₁."
             : c === 0
               ? `The larger eigenvalue belongs to ${t < 0 ? "e₂" : "e₁"}. The two lines cross at 0, and there the directions change places.`
               : Math.abs(t) <= c
-                ? "Here the eigenvalues are close, and the directions turn quickly."
-                : `The larger eigenvalue belongs to a direction near ${t < 0 ? "e₂" : "e₁"}.`}
+                ? "Here the eigenvalues are closest, and the directions turn fastest. The smaller c is, the faster."
+                : `The larger eigenvalue belongs to a direction that is nearer to ${t < 0 ? "e₂ than to e₁" : "e₁ than to e₂"}.`}
         </p>
       </div>
     </div>

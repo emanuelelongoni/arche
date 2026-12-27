@@ -26,7 +26,7 @@ function Quadrant({ at, on, area, level, kind, label, says, names, most }: { at:
         <path className="halves__level" d={`M${X(line[0][0])} ${Y(line[0][1])}L${X(line[1][0])} ${Y(line[1][1])}`} />
       </svg>
       <path className="axis" d="M32 10V318H332" />
-      <text x={300} y={336}>
+      <text x={332} y={336} style={{ textAnchor: "end" }}>
         {names[0]}
       </text>
       <text x={36} y={22} data-start="">
@@ -60,7 +60,7 @@ export default function Offers() {
   return (
     <>
       <p>
-        The bakery has <Scrub value={h} min={1} max={8} px={20} label="Hours in the oven" on={(t) => own.set({ b: [t, k] })} /> hours and <Scrub value={k} min={1} max={15} px={16} label="Kilograms" on={(t) => own.set({ b: [h, t] })} /> kilograms. Pull the plan up and the prices down.
+        The bakery has <Scrub value={h} min={1} max={8} px={20} label="Hours in the oven" on={(t) => own.set({ b: [t, k] })} /> hours and <Scrub value={k} min={1} max={15} px={16} label="Kilograms" on={(t) => own.set({ b: [h, t] })} /> kilograms. Pull the plan up and the prices down. On each broken line the value stays the same.
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.x.join() === x.join() && g.y.join() === y.join())} on={(i) => own.set({ x: GIVEN[i].x, y: GIVEN[i].y })} label="A plan and prices to begin with" />
       <div className="duo duo--even">
@@ -71,9 +71,9 @@ export default function Offers() {
           </p>
         </div>
         <div>
-          <Quadrant at={y} on={(p) => own.set({ y: p })} area={prices} level={(t) => [y[0] + k * t, y[1] - h * t]} kind="b" label="The prices" says={`${y[0]} for an hour and ${y[1]} for a kilogram`} names={["an hour", "a kilogram"]} most={6.5} />
+          <Quadrant at={y} on={(p) => own.set({ y: p })} area={prices} level={(t) => [y[0] + k * t, y[1] - h * t]} kind="b" label="The prices" says={`${y[0]} for an hour and ${y[1]} for a kilogram`} names={["price of an hour", "price of a kilogram"]} most={6.5} />
           <p>
-            The prices {pair(y)} {okY ? <>prove the bound <b><Mixed v={w} /></b>.</> : "are too low to prove anything."}
+            The prices {pair(y)} {okY ? <>prove the bound <b><Mixed v={w} /></b>.</> : "are too low: with them the sum does not reach the earnings of every tray."}
           </p>
         </div>
       </div>

@@ -55,7 +55,7 @@ export default function Cone() {
                 <i>y</i> = {pair(r.y!)}
               </p>
               <p>
-                <i>y</i> · {pair(a)} = {prod(a)} and <i>y</i> · {pair(c)} = {prod(c)}, but <i>y</i> · <i>b</i> = {prod(b)}. So <i>b</i> lies outside the cone.
+                <i>y</i> · {pair(a)} = {prod(a)} and <i>y</i> · {pair(c)} = {prod(c)}, but <i>y</i> · <i>b</i> = {prod(b)}. So <i>b</i> lies outside the cone. The broken line is the set of all <i>z</i> with <i>y</i> · <i>z</i> = 0.
               </p>
             </>
           )}

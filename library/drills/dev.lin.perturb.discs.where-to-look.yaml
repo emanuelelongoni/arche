@@ -3,14 +3,14 @@ piles:
 - name: look
   title: Look at the rows
   show: 2
-  place: before "An empty disc"
+  place: before "One eigenvalue for each disc?"
   note: '*Leave the diagonal out of the sum.* For each row add the sizes of the other entries, without their signs. Compare with the diagonal entry, or draw the disc around it.'
   items:
   - id: dev.lin.perturb.discs.where-to-look/which-dominate
     marks: {purpose: apply-dominance, capability: apply, about: [lin.positive.dominant], needs: [], world: matrices, load: 1, belief: The criterion for a dominant diagonal is also necessary for an inverse.}
     form: choice
     many: true
-    question: For which of these matrices does the criterion with the rows prove that they are invertible?
+    question: In which of these matrices is every diagonal entry larger in size than the sum of the sizes of the other entries in its row, so that the matrix must be invertible?
     options:
     - $\begin{pmatrix} 3 & -2 \\ 1 & 2 \end{pmatrix}$
     - $\begin{pmatrix} 2 & 2 \\ 0 & 1 \end{pmatrix}$
@@ -24,7 +24,7 @@ piles:
   - id: dev.lin.perturb.discs.where-to-look/is-i-possible
     marks: {purpose: exclude-a-number, capability: apply, about: [lin.positive.gershgorin], needs: [], world: complex plane, load: 2}
     form: yesno
-    question: In a real matrix with three rows all diagonal entries are $5$. In each row the two other entries together have at most the size $4$. Can the complex number $i$ be an eigenvalue?
+    question: In a real matrix with three rows all diagonal entries are $5$. In each row the sizes of the two other entries add up to at most $4$. Can the complex number $i$ be an eigenvalue?
     answer: false
     explanation: All three discs have the centre $5$ and at most the radius $4$. The distance from $i$ to $5$ is $\sqrt{26}$, and this is more than $4$.
     lean: {status: open, scope: To be written.}
@@ -39,12 +39,12 @@ piles:
   title: Units and counting
   show: 1
   place: before "What to take with you"
-  note: '*What changes and what does not?* Other units change the entries beside the diagonal. The centres and the eigenvalues stay. For a real symmetric matrix one may also count.'
+  note: '*What changes and what does not?* Other units change the entries off the diagonal. The centres and the eigenvalues stay. For a real symmetric matrix one may also count.'
   items:
   - id: dev.lin.perturb.discs.where-to-look/best-units
     marks: {purpose: choose-units, capability: apply, about: [lin.positive.gershgorin], needs: [], world: matrices, load: 2}
     form: numbers
-    question: For the matrix $\begin{pmatrix} 5 & 1 \\ 9 & 5 \end{pmatrix}$ one chooses positive units $s_1$ and $s_2$ so that both discs of the rows have the same radius. What is this radius?
+    question: With $x_1 = s_1y_1$ and $x_2 = s_2y_2$ for positive $s_1, s_2$ the matrix $\begin{pmatrix} 5 & 1 \\ 9 & 5 \end{pmatrix}$ becomes $\begin{pmatrix} 5 & s_2/s_1 \\ 9s_1/s_2 & 5 \end{pmatrix}$. Choose $s_1, s_2$ so that the discs of both rows have the same radius. What is this radius?
     answer: 3
     explanation: The radii are $s_2/s_1$ and $9s_1/s_2$. They are equal for $s_2 = 3s_1$, and then both are $3$. The eigenvalues are $5 + 3$ and $5 - 3$, on the border of the disc.
     lean: {status: open, scope: To be written.}

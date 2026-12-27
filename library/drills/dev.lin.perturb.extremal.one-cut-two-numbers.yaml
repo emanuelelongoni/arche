@@ -4,7 +4,7 @@ piles:
   title: Cuts of an ellipsoid
   show: 1
   place: before "The same count for every operator"
-  note: '*Two planes, two bounds.* The knife meets the plane of the two longer axes and the plane of the two shorter ones. Each of the two lines gives one inequality. For a pair of numbers check both.'
+  note: '*Two planes, two bounds.* The knife meets the plane of the two longer axes and the plane of the two shorter ones. Each of the two lines gives one inequality. For a pair of numbers check both. If the three axes are different, a pair that passes both does occur.'
   items:
   - id: dev.lin.perturb.extremal.one-cut-two-numbers/which-cuts
     marks: {purpose: middle-axis-bounds, capability: apply, about: [lin.spectral.courant-fischer], needs: [], world: ellipsoids, load: 2, belief: Every ellipse between the shortest and the longest axis occurs as a cut.}
@@ -21,7 +21,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: The longer half-axis of a cut lies between $3$ and $5$, the shorter one between $2$ and $3$. This excludes $2\frac45$ and $2\frac15$, and also $4$ and $3\frac12$. The others occur. The cut in the plane of the longest and the shortest axis has the half-axes $5$ and $2$. The two circles have the radius $3$. And every pair within the two bounds belongs to some cut, so $4$ and $2\frac12$ does too.
+    explanation: The longer half-axis of a cut lies between $3$ and $5$, the shorter one between $2$ and $3$. This excludes $2\frac45$ and $2\frac15$, and also $4$ and $3\frac12$. The others occur. The cut in the plane of the longest and the shortest axis has the half-axes $5$ and $2$. The two circles have the radius $3$. And every pair within the two bounds belongs to some cut of an ellipsoid with three different axes, so $4$ and $2\frac12$ does too.
     lean: {status: open, scope: To be written.}
 - name: subspaces
   title: What a subspace proves
@@ -86,5 +86,5 @@ piles:
     form: yesno
     question: From a real symmetric matrix with three rows one removes the last row and the last column. The rest has two positive eigenvalues. Must all three eigenvalues of the whole matrix be positive?
     answer: false
-    explanation: At least two of them are positive, since $\lambda_1 \ge \mu_1$ and $\lambda_2 \ge \mu_2$. The third one can be anything. The diagonal matrix with $1, 1, -1$ is an example.
+    explanation: At least two of them are positive, since $\lambda_1 \ge \mu_1$ and $\lambda_2 \ge \mu_2$. The third one is at most $\mu_2$, but it can be positive, zero or negative. The diagonal matrix with $1, 1, -1$ is an example.
     lean: {status: open, scope: To be written.}

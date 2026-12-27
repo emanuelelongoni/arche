@@ -3,8 +3,8 @@
   ask: 'Name five independent matrices of size four, any two of which commute. How many does the same idea give for size $n$?'
   say: 'The identity and the four matrices with a single $1$ in the rows $1, 2$ and the columns $3, 4$. All products of these four are $0$. For size $n$ a block with $k$ rows and $n - k$ columns gives $k(n - k) + 1$, at best $\lfloor \frac{n^2}4 \rfloor + 1$.'
 - part: A common triangle
-  ask: 'Why have commuting operators on a complex space of finite dimension, not $\{0\}$, a common eigenvector? How does one get a common triangle from it?'
-  say: 'If one of them is not a multiple of the identity, it has an eigenspace that is smaller than the whole space, and all the others keep it. Go on there. For the triangle, divide by the line of the common eigenvector and look for the next one in the quotient.'
+  ask: 'Why do commuting operators on a complex space of finite dimension, not $\{0\}$, have a common eigenvector? How does one get a common triangle from it?'
+  say: 'If one of them is not a multiple of the identity, it has an eigenvalue, because the numbers are complex. The eigenspace is smaller than the whole space, and all the others keep it. Go on there. For the triangle, divide by the line of the common eigenvector and look for the next one in the quotient.'
 - part: Two rooms that are too small
   ask: 'How does one show that a commuting space of triangular matrices of size $n$ has at most the dimension $\lfloor \frac{n^2}4 \rfloor + 1$?'
   say: 'By induction. If it were larger, the matrices with only a first row and those with only a last column would each form a space of at least the dimension $\lfloor \frac n2 \rfloor + 1$. Because they commute, each such row times each such column is $0$. So the two dimensions together are at most $n$, a contradiction.'

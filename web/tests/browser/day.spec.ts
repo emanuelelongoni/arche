@@ -218,6 +218,11 @@ test("every day has its story, with its sources, and it fits on a phone", async 
     await expect(page.locator("#story-title")).toContainText(title);
     await expect(page.getByRole("heading", { name: "Where this comes from" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), date).toBeLessThanOrEqual(0);
+    // From the 29th on every story has several pictures, each with words for those who can't see it.
+    if (date > "2026-12-28") {
+      expect(await page.locator(".plate").count(), date).toBeGreaterThanOrEqual(4);
+      expect(await page.locator('.plate svg[role="img"]:not([aria-label=""])').count(), date).toBe(await page.locator(".plate").count());
+    }
   }
 });
 

@@ -32,6 +32,7 @@
 | A small sheet of paper | What can be recognised with a finite memory? | `finite-memory` | about 9,300 | 31 | 8 |
 | Nothing found | When may you stop looking for a solution? | `diophantine` | about 9,100 | 42 | 9 |
 | Fifteen and sixteen | How many groups have a given number of elements? | `small-groups` | about 11,500 | 39 | 8 |
+| Back in order | Can one calculate with moves as with numbers? | `characters` | about 10,400 | 35 | 9 |
 | Around nothing | What is a hole? | `homology` | about 10,700 | 31 | 7 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 

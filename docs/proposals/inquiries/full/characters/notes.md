@@ -15,7 +15,7 @@ Opened on 27 December 2026, except where it says otherwise.
 | The counting of products of two rows: no picture known, and the conjecture that there is none | [I. Pak, What is a combinatorial interpretation?](https://arxiv.org/pdf/2209.06142), section 9, Conjecture 9.1: not in #P. "In an exact sense" stands for this |
 | Brauer's first problem | [arXiv 2407.20854](https://arxiv.org/pdf/2407.20854), introduction, which states it for algebras: which are group algebras? For complex numbers this is the question of the text. That it is still open was seen in a **search** only |
 
-That Schur's lemma was found by Issai Schur is said without a source that was opened. The two open questions should be looked at again before this goes online.
+The text says only that the lemma has its name from Issai Schur, not that he was the first to find it. The two open questions should be looked at again before this goes online.
 
 ## Theorems
 

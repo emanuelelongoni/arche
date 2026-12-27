@@ -273,7 +273,7 @@ For the second part look at what $T$ sends to $0$, and at the images.
 *Second part.* The vectors that $T$ sends to $0$ form a kept part of $V$: from $Tv = 0$ it follows that $Tgv = gTv = 0$. So this part is $0$ or $V$. The images $Tv$ form a kept part of $W$, because $gTv = Tgv$. So it is $0$ or $W$. If $T$ is not $0$, it sends only $0$ to $0$ and reaches everything. So it can be undone. And then $g = T^{-1}gT$ on $V$, where the $g$ on the right acts on $W$. So the traces agree.
 :::
 
-This was found by Issai Schur, and it is the hinge of everything that follows. It is where moves become numbers. A rule in a simple space may be as complicated as it likes: if it does not know the moves apart, it is only a number.
+This is called Schur's lemma, after Issai Schur, and it is the hinge of everything that follows. It is where moves become numbers. A rule in a simple space may be as complicated as it likes: if it does not know the moves apart, it is only a number.
 
 (One needs complex numbers. In the plane with real coordinates a quarter turn can change places with all turns by quarters, and it multiplies nothing by a real number. With complex coordinates this plane is not simple: it is the sum of the lines through $(1, i)$ and $(1, -i)$.)
 
@@ -671,7 +671,7 @@ This determinant is where the subject began. Richard Dedekind had found the fact
 :::
 
 :::ours
-Our answer. Not with a single move, and not with a single number. If products are to remain products, a move needs a table, and for four cards the only single numbers are $1$ for all moves, or $1$ and $-1$ for even and odd.
+**Our answer.** Not with a single move, and not with a single number. If products are to remain products, a move needs a table, and for four cards the only single numbers are $1$ for all moves, or $1$ and $-1$ for even and odd.
 
 But take all moves of a kind together. Their sum does not know the moves apart, and in a space that cannot be divided it is nothing but a number. There are as many such spaces as kinds of moves. So everything that is asked about whole kinds can be calculated with a few numbers at a time, one for each of these spaces: the ways back, the forgetting of a shuffle, the fate of the numbers on a die, the pitches of a molecule.
 

@@ -1,0 +1,61 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: hidden-rope
+  place: 'Try recover'
+  claim: 'Let $p, \tilde p$ be continuous and positive on $[0,1]$, $u_1(x) = \int_0^x\frac1p$, $R = u_1(1)$, $g = \frac{u_1(R-u_1)}R$, and $\tilde g$ in the same way for $\tilde p$. If $g = \tilde g$, then $p = \tilde p$.'
+  lean:
+    status: open
+- id: time-of-a-wave
+  place: 'Try travel'
+  claim: 'Let $p, w$ be positive and continuously differentiable on $[0,1]$, $T = \int_0^1\sqrt{w/p}$, and $\lambda_n$ the tone of $-(pu'')'' = \lambda wu$, $u(0) = u(1) = 0$, whose shape has $n - 1$ zeros in $(0,1)$. Then $\left|\sqrt{\lambda_n}\,T - n\pi\right| \le \int_0^1\frac{|(pw)''|}{4pw}$ for all $n \ge 1$.'
+  lean:
+    status: open
+- id: nail
+  place: 'Try nail'
+  claim: 'For each $x \in (0,1)$ one has $\frac{\ln(1 + x/\varepsilon)}{\ln(1 + 1/\varepsilon)} \to 1$ for $\varepsilon \to 0+$.'
+  lean:
+    status: open
+- id: between-the-still-points
+  place: 'The law "Between the still points", try jacobi'
+  claim: 'Let $p$ be positive and continuously differentiable and $w$ positive and continuous on $[0,1]$, $v \ne 0$ a solution of $-(pv'')'' = \lambda wv$ with $v(0) = v(1) = 0$, and $g$ continuous and piecewise continuously differentiable with $g = 0$ at all zeros of $v$. Then $\int_0^1pg''^2 \ge \lambda\int_0^1wg^2$.'
+  lean:
+    status: open
+- id: every-shape
+  place: 'The law "Every shape is a mixture", try fit, try complete'
+  claim: 'Let $p, w$ be as in between-the-still-points, $\lambda_n$ the tones and $u_n$ their shapes with $\int wu_n^2 = 1$. Let $f$ be continuous and piecewise continuously differentiable with $f(0) = f(1) = 0$ and $r_n = f - \sum_{k \le n}\left(\int wfu_k\right)u_k$. Then $\int pr_n''^2 \ge \lambda_{n+1}\int wr_n^2$ and $\int wr_n^2 \le \frac1{\lambda_{n+1}}\int pf''^2$ for all $n \ge 0$.'
+  lean:
+    status: open
+- id: a-push-contains-all-tones
+  place: 'The law "A push contains all tones", try trace'
+  claim: 'With $p, w, \lambda_n, u_n$ as in every-shape and $G(s,s) = \frac{u(s)(R - u(s))}R$, $u(s) = \int_0^s\frac1p$, $R = u(1)$: $G(s,s) = \sum_n\frac{u_n(s)^2}{\lambda_n}$ uniformly on $[0,1]$, and $\int_0^1w(s)G(s,s)\,ds = \sum_n\frac1{\lambda_n}$.'
+  lean:
+    status: open
+- id: rope-calculates
+  place: 'Try again'
+  claim: 'With $p, w, \lambda_1$ as in every-shape let $f_0 \ge 0$ be continuous and not $0$ everywhere, and $f_{k+1}$ the solution of $-(pf_{k+1}'')'' = wf_k$ with $f_{k+1}(0) = f_{k+1}(1) = 0$. Then $\frac{f_k(x)}{f_{k+1}(x)} \to \lambda_1$ for each $x \in (0,1)$.'
+  lean:
+    status: open
+- id: no-tones
+  place: 'Try oscillate'
+  claim: 'For no real $\lambda$ is there a bounded function $u \ne 0$ on $(0,1]$, twice differentiable, with $(x^2u'')'' + \lambda u = 0$ and $u(1) = 0$.'
+  lean:
+    status: open
+- id: silent-place
+  place: 'Try silent'
+  claim: 'Let $p, w$ be as in every-shape, $\lambda$ no tone, $0 < x < s < 1$, and $u$ the shape for a push at $s$. Then $u(x) = 0$ if and only if there is a solution $v \ne 0$ of $-(pv'')'' = \lambda wv$ with $v(0) = v(x) = 0$ or one with $v(s) = v(1) = 0$.'
+  lean:
+    status: open
+- id: thicker
+  place: 'Try thicker'
+  claim: 'Let $p$ be positive and continuously differentiable and $0 < w \le \tilde w$ continuous on $[0,1]$, $w \ne \tilde w$. For each $n$ the $n$-th tone of $(p, \tilde w)$ is smaller than that of $(p, w)$.'
+  lean:
+    status: open
+- id: factorial-series
+  place: 'Try factorials'
+  claim: 'For $x > 0$ let $y(x) = \int_0^\infty\frac{xe^{-t}}{1+xt}\,dt$. Then $x^2y''(x) + y(x) = x$, and $\left|y(x) - \sum_{k=0}^{n-1}(-1)^kk!\,x^{k+1}\right| \le n!\,x^{n+1}$ for all $n \ge 0$.'
+  lean:
+    status: open
+- id: gentle-ends
+  place: 'Try border'
+  claim: 'Let $1 \le a < 2$. The $\lambda$ for which $-(x^au'')'' = \lambda u$ on $(0,1]$ has a bounded solution $u \ne 0$ with $u(1) = 0$ form a sequence $0 < \lambda_1 < \lambda_2 < \dots$ with $\sum_n\frac1{\lambda_n} = \frac1{2-a}$.'
+  lean:
+    status: open

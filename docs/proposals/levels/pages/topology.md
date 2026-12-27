@@ -639,7 +639,7 @@ A continuous function that separates two sets needs a whole scale of open sets b
    - *Helped by* [When does a topology come from a distance?](#functions-enough): Families of sets of which only finitely many come near a point.
    - *Leads to* [When is there nothing to obstruct?](#sheaves): For a finite covering of a metric space the same averaging shows that nothing obstructs the step from local to global, for functions with values in the numbers. That is a theorem, top.sheaves.partition.
    - *Leads to* [What does a loop do to the points above it?](#coverings): The square root on the circle again. What decides whether a choice can be continued along a path and back?
-   - *Leads to* [What are the charts for?](#manifolds): On a manifold the weights can be smooth, by a theorem, geo.manifolds.partition.
+   - *Leads to* [What are charts for?](#manifolds): On a manifold the weights can be smooth, by a theorem, geo.manifolds.partition.
    - *For the writer:* In the corridor each step is a jump. The opening asks only that near each point some constant height fits, and the theorem needs no more. It is so, for example, if the points with $g(z)<c$ and those with $h(z)>c$ form open sets for every number $c$. This is the condition of the closing problem. That the circle has no continuous choice of square roots is also proved in an optional part of *What does a section fail by?*, so link it. New are the proof with the quotient of the values at opposite points, which follows no angle and needs only that the circle is connected, and the comparison with the corridor. In the picture for the local root $1+u$ is the diagonal of a rhombus with the sides $1$ and $u$. Build the weights from the distance to the outside. A first attempt divides these distances by their sum. On the interval from $0$ to $1$, with one set that ends at $1$ and one that begins at $0$, the second weight is $x$. If the choice on the second set is $\frac1x$, its share is $1$ up to $0$ and then disappears at once. So a weight has to stop before the border, and this is why one keeps only what exceeds half of the greatest weight. Compute this for the line and the three sets $x<1$, $0<x<3$ and $x>2$. At $x=0.4$ the weights are $\frac34$, $\frac14$ and $0$. The set on which a weight is at work means the closure of the set where it is not $0$. Only finitely many weights at each point are not enough. On the interval from $0$ to $1$ take the weight $1-x$, and $x$ times a row of hats with their peaks at $1,\frac12,\frac13,\dots$ whose sum is $1$ for $x>0$. The sum of all weights is $1$ everywhere, but with the constant choices $0$ for the first and $n$ for the hat at $\frac1n$ the mean jumps at $0$. Then the theorem on convex choices. Call a set convex if it contains with two points the segment between them, and show that it contains every mean of finitely many of its points with positive weights. For a compact space finitely many neighbourhoods suffice, and everything is proved on the page. For other metric spaces quote in one sentence that every covering by open sets has a covering by smaller ones of which only finitely many come near each point, with a link to top.metrisation.paracompact. The wrong turn is to average the two square roots as well. The mean of $w$ and $-w$ is $0$, and $0^2$ is not $z$. Convexity is what makes averaging allowed. Without it a choice may exist or not. Picture, three overlapping hats on a line and the three weights that arise from them. The problem x.top.functions.between closes the page.
 6. **Can every compact space be found again in its ring of functions?** *(tangent)* 1 atoms.
    - *Answer:* Yes, if it is a Hausdorff space. Its points are the maximal ideals of the ring, and which points a set touches can be read off from inclusions of ideals. So two compact Hausdorff spaces are homeomorphic exactly if their rings of functions are isomorphic, and every homomorphism between such rings that sends $1$ to $1$ comes from exactly one continuous map in the other direction.
@@ -936,7 +936,7 @@ How often it went round, if there is one hole to go round. This whole number can
    - *Needs* [How does one measure the angle along a path?](#loops-first): The degree of a product is the sum of the degrees.
    - *Needs* [Why is no value skipped?](analysis.md#continuity): A continuous function takes every value between two of its values.
    - *Leads to* [What do combinatorial coverings of a sphere prove?](#degree): The same theorem in all dimensions says that a sphere cannot be covered by too few sets, each open or closed, without opposite points in one of them. It gives bounds for numbers of colours. That is a theorem, comb.topological.antipodal.
-   - *Leads to* [What do zeros of a vector field add up to?](#degree): Where the wind is zero one can count its turns. What do these numbers add up to?
+   - *Leads to* [What do the zeros of a field add up to?](#degree): Where the wind is zero one can count its turns. What do these numbers add up to?
    - *For the writer:* The case of one quantity is the last problem on the page about the intermediate value theorem, and one sentence recalls it. The wrong turn is to use the walk twice. On each circle through the poles there is a pair of opposite places that are equally warm. Turn the circle by a half turn. The difference of the pressures at this pair changes its sign, so it is zero on the way. This breaks at the little word "this". There may be many such pairs on a circle, and in general one cannot choose one of them so that it moves without a jump. So take both differences together, as a point of the plane. If it is never $0$, it has a direction, and opposite places have opposite directions. On the equator such a map makes an odd number of turns, by Step 4 of the proof on the degree. But the equator bounds the northern hemisphere, so it makes none. The proof for the wind teaches most. Draw both hemispheres flat as seen from the north, the southern one through the earth. Then the wind on the equator makes $1+k$ turns in one picture and $1-k$ in the other. Each number has to be $0$, and their sum is $2$. Then ask whether a map of the whole earth can be drawn on one sheet, however distorted, without a tear and without two places on one spot. No further work is needed. The two coordinates on the sheet are two quantities, so two opposite places come to lie on each other. The latitude and the longitude are two quantities, but the longitude has no value at the poles and jumps at some line between them. The coordinates $x,y,z$ of a place are three quantities that are never all equal at opposite places. The cut of two regions is a third use and can stay in a fold. Picture, the equator with a wind field, and the two flat pictures of it, both seen from the north. The problem x.top.loops.three-sets closes the page.
 4. **Why do loops form a group?** 4 atoms.
    - *Answer:* Because a deformation forgets the timetable. Three loops can be joined in two ways that differ only in speed, and a way out followed by the same way back can be pulled in. So the classes of loops at a point form a group. For the circle it is the group of the whole numbers, and the number is the number of turns.
@@ -1313,11 +1313,75 @@ Cut the space into triangles and let every piece have a border with signs. The s
 
 ### What is gained by measuring cycles instead of counting them?
 
-1. **What can be multiplied?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](#coverings) · [Does a finer net catch more holes?](#homology) · [Can one count the holes of a whole from two halves?](#homology) · [Which round trips go around a hole?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
-2. **Why does a closed manifold look the same from both ends of its dimensions?** 3 atoms.
-   - *Needs, traced:* [What can be multiplied?](#cohomology) · [Where does what is lost go?](algebra.md#exact) · [Does a finer net catch more holes?](#homology) · [Do the holes belong to the space or to its triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder) · [Why are there only even dimensions?](linear.md#symplectic)
-3. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
+Numbers on the roads of a net can be added up along a trip. If they agree around every field, the sum depends only on the class of the trip, and so the measurements modulo the ones that come from clocks at the towns form a group of their own, the cohomology. Over a field it is the dual space of homology, so it holds no new numbers. But measurements can be multiplied, and the product tells a tyre from a sphere with two circles attached to it. On a closed surface with a sense of rotation each measurement is a river that the trips cross, and so the two ends of the dimensions show the same picture. On a smooth space the measurements are integrals.
+
+*What belongs here.* A reading belongs if it measures cycles by functions on chains, multiplies such functions, or compares them with integrals. What a hole is and how holes are computed belongs to *How can algebra count holes?* Coefficients that change from place to place belong to *What do local choices leave behind?* The number of meetings of two curves in space, and the zeros of a field, belong to *How often must two things meet?*
+
+1. **What can one measure on a round trip?** 2 atoms.
+   - *Answer:* Whatever adds up along the roads and gives nothing around a single field. Such a table of numbers may come from clocks at the towns, and then every round trip gives nothing. If it does not, some round trip shows it. Over a field every choice of values on the classes of round trips is given by a table, and only the tables from clocks give nothing at all. Tables of whole numbers up to clocks are the maps of the space to a circle, up to deformation.
+   - *Opening:* Phileas Fogg travels eastwards around the earth. At each border between two time zones he puts his watch forward by one hour, and each time this is right. When he is back, his watch has been put forward by 24 hours, and he has won his bet, because he is a day ahead of his own diary. Each single step was right and the sum is wrong. Where is the mistake? And could it happen on every planet?
+   - *Afterwards the reader can* decide whether a table of differences comes from numbers at the towns, and find a round trip that shows the contrary
+   - *Afterwards the reader can* say why the sum along a round trip depends only on its class
+   - *Afterwards the reader can* give a table with prescribed values on the classes of round trips, over a field
+   - *Afterwards the reader can* explain why a class of finite order cannot be measured by whole numbers, and where it shows itself instead
+   - *Needs* [Which round trips go around a hole?](#homology): The tyre with seven towns, and the classes of round trips.
+   - *Needs* [Why has a boundary no boundary?](#homology): Chains, borders with signs, and that a border has no border.
+   - *Helped by* [Which measurements read off the coordinates?](linear.md#dual): Measurements of vectors are linear functions, and they form the dual space.
+   - *Helped by* [What does the pattern of the overlaps know?](#sheaves): The same equation for three choices on three overlapping pieces.
+   - *Helped by* [Can one count the holes of a whole from two halves?](#homology): The projective plane and its round trip that must be made twice.
+   - *Helped by* [How does one measure the angle along a path?](#loops-first): The number of turns of a hand on a dial.
+   - *Leads to* [What can be multiplied?](#cohomology): Two numbers can be multiplied, two round trips cannot. What comes out if one multiplies two tables?
+   - *Leads to* [What can integrals of differential forms detect?](#cohomology): On a smooth space the tables are integrals, and "no disagreement around a field" becomes an equation between derivatives.
+   - *For the writer:* The wrong turn is to look for the wrong step. There is none. Say that a table without disagreement around each field is locally the difference of clocks, and ask whether it is so everywhere. On the border of a tetrahedron, or on any planet without a round trip that is no border, it is. So on a round earth with a town at each pole the time zones must disagree somewhere, and they do, around the pole. On the tyre there are tables that agree around every field and come from no clocks. The two numbers of the diary of steps were two such tables. Then the definitions, in the order function on chains, δ as "first take the border". Prove (a) of the theorem with a vector space of cycles and a complement. For whole numbers take the projective plane. A round trip that is a border when made twice has the sum 0. The torsion comes back one dimension higher, and one sees it on the smallest complex, multiplication by 2. Of part (b) print the statement and this idea. Then the circle. A hand at every place of the space that moves continuously gives a table of whole numbers after the choice of numbers at the towns. The other direction fills each triangle. This gives the answer to Fogg. No hand that is continuous on the whole earth, also at the poles, goes around once along the equator.
+2. **What can be multiplied?** 2 atoms.
+   - *Answer:* Two measurements. On a triangle with ordered corners take the first one along the front edge and the second one along the back edge. This product respects the classes, and it does not depend on the order, up to one sign. It is an area made of a width and a height. The tyre has a width and a height that make an area. A sphere with two circles attached to it has a width, a height and an area, and they have nothing to do with each other. So the product tells the two apart, although all their homology groups agree.
+   - *Opening:* A tyre, and a sphere with two circles attached at one point. One sees that they are different. But both have one piece, two independent round trips and one closed surface, so homology says the same about both. On the tyre the two ways around cross and span the whole surface. How does one say this in algebra?
+   - *Afterwards the reader can* multiply two tables on a surface made of triangles and add up the product
+   - *Afterwards the reader can* prove that the product of classes is well defined, in the lowest case
+   - *Afterwards the reader can* tell two spaces with the same homology apart by their products
+   - *Afterwards the reader can* explain why the square of a class of degree one need not be zero
+   - *Needs* [What can one measure on a round trip?](#cohomology): Tables, cocycles and coboundaries, and that a class is known by its values on cycles.
+   - *Needs* [Which round trips go around a hole?](#homology): The unrolled tyre and the sum of steps.
+   - *Needs* [Can one count the holes of a whole from two halves?](#homology): The homology of a space made of parts with one common point, and the projective plane.
+   - *Helped by* [Why must an area have a sign?](linear.md#determinant): The area of a parallelogram as a product with a sign.
+   - *Helped by* [Does a finer net catch more holes?](#homology): Two maps that stay in small acyclic pieces agree on classes. This is why the order of the corners does not matter.
+   - *Helped by* [Do the holes belong to the space or to its triangles?](#homology): The bouquet of a sphere and two circles.
+   - *Leads to* [Why does a closed manifold look the same from both ends of its dimensions?](#cohomology): On a closed surface every class that is not zero has a partner with which its product is not zero.
+   - *Leads to* [What is a tensor?](linear.md#tensors): A product of two functions, one for each factor, is a function on the tensor product of the chains.
+   - *For the writer:* The wrong turn is to multiply round trips. There is no natural result. The second one is to multiply the two numbers on the same edge. The result is no measurement, because it does not add up around a field. The third attempt comes from the area. Going first a to the right and then b up, one has spanned a rectangle with the area ab. Take the width along the front edge and the height along the back edge. Single triangles of the unrolled map get 1 and 0 instead of a half each, and nobody should be disturbed by that, for the sum over the tyre is 7, and 7 small parallelograms make up the tyre. Show the rule for the derivative of a product on one tetrahedron. Prove the sign rule for classes of degree one by hand, with the product on the same edge that was thrown away before. The general case is told in one sentence. Print the theorem on the tyre with its proof. The last act is the square. The rule says only that twice the square is zero, and on the projective plane modulo two the square of the class is not zero. Leave the ring structure on other spaces to problems.
+3. **Why does a closed manifold look the same from both ends of its dimensions?** 2 atoms.
+   - *Answer:* Because each piece of dimension p has a dual piece of dimension n − p that crosses it. On a surface the dual of an edge crosses the edge, so a table on the roads is a river that crosses the roads, and "no disagreement around a field" says that no water is lost in it. So the classes of tables are the classes of closed rivers. The product of two classes is the number of times that two rivers cross. A river that is no border is crossed by some round trip, not zero times in all.
+   - *Opening:* The tyre has 7 towns, 21 roads and 14 fields. Put a mill into each field and let a stream run from mill to mill across each road. Now there are 14 mills, 21 streams and 7 lakes, one around each town. It is the same tyre, drawn from the other end. Where the one map has a point, the other has a surface. What has the tyre lost and what has it gained?
+   - *Afterwards the reader can* turn a table without disagreement into a closed river, and back
+   - *Afterwards the reader can* count the crossings of a river and a round trip by the product of their classes
+   - *Afterwards the reader can* prove that a closed surface with a sense of rotation has an even Euler characteristic of at most two
+   - *Afterwards the reader can* find the ranks of the homology of a closed orientable manifold of dimension three from its first one
+   - *Needs* [What can be multiplied?](#cohomology): The product of two classes of degree one.
+   - *Needs* [What can one measure on a round trip?](#cohomology): Over a field a class is known by its values on cycles.
+   - *Needs* [Does a finer net catch more holes?](#homology): The net whose triangles are cut into six has the same homology.
+   - *Helped by* [Why are there only even dimensions?](linear.md#symplectic): A form that changes its sign when the arguments are exchanged and that forgets no vector lives in an even dimension.
+   - *Helped by* [Do the holes belong to the space or to its triangles?](#homology): Homology near a point of a manifold, for the general theorem.
+   - *Leads to* [When are two curves linked?](#degree): Two closed curves in space do not meet, but each can go through the other.
+   - *Leads to* [What do the zeros of a field add up to?](#degree): The Euler characteristic is a sum over the zeros of a field.
+   - *For the writer:* Begin with one river. It gives a toll for every road, plus one if one crosses it from its left bank to its right. Because a river that enters a field also leaves it, the tolls around a field add up to nothing. Is each table like this? For whole numbers yes, put as many streams across a road as the number says, and join them inside the fields. So the theorem in the lowest dimension is only a change of view. What must be proved is that nothing is lost on classes. A river that is the border of some lakes gives tolls that come from heights, one inside and zero outside. Conversely each closed river can be pushed off the towns. This needs that the fields around a town form a cycle. The pairing is then the product of the page before, by Step 3 of the proof. Work over a field, since the atom does. Then the harvest. The form is alternating, so its dimension is even, and the Euler characteristic of an orientable closed surface is 2 minus an even number. With six corners the projective plane has the characteristic 1. There a river loses the names of its banks. Modulo two everything works again. The general theorem is stated with the dual pieces for a net in space, and part (c) is proved from (b).
+4. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
+   - *Answer:* Exactly the holes that real numbers can count. The integral of a closed form over a closed curve does not change if the curve is moved. So it depends only on the class of the curve, and an exact form gives nothing. On a ball every closed form is exact, so nothing is found where there is nothing to find. On a compact manifold a closed form is exact if and only if all its integrals over cycles vanish, and the integrals over a basis of the classes can be prescribed.
+   - *Opening:* An electrician wants to know the current in a cable without cutting it. She closes a pair of tongs around it and reads the number. The tongs add up the magnetic field along their jaws. They need not be round, and the cable need not lie in the middle. The field near the cable is strong, far away it is weak. Why is the sum always the same?
+   - *Afterwards the reader can* show that an integral over a closed curve does not change when the curve is moved, and say what is used
+   - *Afterwards the reader can* find a function with a given closed form of degree one as its derivative on a star-shaped region, or a loop that forbids it
+   - *Afterwards the reader can* write each closed form of degree one on the plane without a point as a multiple of the angular form and a derivative
+   - *Afterwards the reader can* translate between tables on a net and forms on a smooth space
+   - *Needs* [What can one measure on a round trip?](#cohomology): Tables, clocks, and what is left of the one modulo the other.
+   - *Needs* [Does it matter in which direction one differentiates first?](analysis.md#best-linear): The mixed derivatives agree, so the derivative of a derivative is zero.
+   - *Needs* [What takes the place of the slope?](analysis.md#best-linear): The derivative as a linear map.
+   - *Helped by* [How does one measure the angle along a path?](#loops-first): The number of turns of a loop around a point.
+   - *Helped by* [Do the holes belong to the space or to its triangles?](#homology): Homology of a space and what a deformation does to it.
+   - *Helped by* [When does a round trip cost nothing?](analysis.md#holomorphic): Integrals of holomorphic functions along loops.
+   - *Helped by* [Where does what is lost go?](algebra.md#exact): Two exact sequences, side by side. This is the proof of de Rham's theorem.
+   - *Leads to* [Why does every class contain exactly one harmonic form?](geometry.md#harmonic-forms): Among all closed forms of one class there is one that is best.
+   - *Leads to* [What can be integrated over a smooth space?](#manifolds): What a form on a manifold is, and Stokes' theorem there.
+   - Joins: [What is a derivative, if not a slope?](analysis.md#best-linear) · [What does a loop remember after it is deformed?](#loops-first) · [Why does one complex derivative on an open set give all the others?](analysis.md#holomorphic)
+   - *For the writer:* Physics gives the picture, and mathematics proves the statement about one form. The field of a long straight wire with the current I, in suitable units, is I times the angular form. Compute it on circles, where the radius cancels. Then ask why the shape does not matter. The square that the moving loop sweeps over, Stokes' theorem on it, and two sides that cancel. This is the film of an edge from the page on singular homology, with an integral in place of a chain. Then locally. On a region that contains with each point the way to a fixed point, integrate along this way. Prove the case of degree one and state the general formula. So closed is the same as "locally a derivative". Around the wire it is not a derivative. How many such forms are there, apart from derivatives? One, by part (b) of the theorem on the angular form. Print this proof. The dictionary comes after that, table and form, border and derivative, clock and function. Then de Rham's theorem, with its condition on the cover, and in words why it is true. Both sides are computed from two pieces by the same kind of sequence, and both agree on a ball. Say that the quoted fact on good covers is quoted. The product of forms corresponds to the product of tables, but the library has no proof, so the text does not claim it. Point charges show degree two.
 
 <a id="sheaves"></a>
 
@@ -1401,14 +1465,65 @@ Near each point there are solutions, and two of them differ by a section of a sh
 
 ### How often must two things meet?
 
-1. **How often does a map cover a sphere?** 6 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What does an invertible derivative give?](analysis.md#implicit) · [What are the charts for?](#manifolds) · [What does a pass look like?](#morse)
-2. **What do zeros of a vector field add up to?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [What does an invertible derivative give?](analysis.md#implicit) · [How is bending measured?](geometry.md#inside-surface)
-3. **When are two curves linked?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How often does a map cover a sphere?](#degree) · [What does an invertible derivative give?](analysis.md#implicit)
-4. **What do combinatorial coverings of a sphere prove?** *(bridge)* 8 atoms.
+Often enough that a number with signs comes out, and this number does not change when the things are moved. A map covers a point a number of times that depends only on what happens at the border. The zeros of a tangent field on a closed surface have indices with the sum V − E + F. Two curves in space that do not meet go through each other a whole number of times. In each case single meetings can appear and vanish, but only in pairs with opposite signs.
+
+*What belongs here.* A reading belongs if it counts solutions, zeros or meetings with signs and shows that the count is stable. The number of turns of a loop in the plane belongs to *What does a loop remember after it is deformed?* The classes that lie behind these counts belong to *What is gained by measuring cycles instead of counting them?*
+
+1. **How often is a point covered?** 2 atoms.
+   - *Answer:* The number of layers over a point changes when the point crosses a fold, but only by two, one layer the right way up and one turned over. So count them with signs. This number, the degree, depends only on what the map does at the border. It is computed at one good point, or as an average over all points near it. If it is not zero, the point is covered. This gives fixed points, solutions of equations, and the theorem that a sphere of even dimension cannot be combed.
+   - *Opening:* A tablecloth of elastic material is fixed to the rim of a round table all the way round. In the middle it lies in folds, as the last guest has left it. Push a needle down through the cloth into the table. How many layers does it go through? Perhaps one, perhaps three or seven. Can it be none? Can it be two?
+   - *Afterwards the reader can* count the layers over a point with signs and find the same number at another point
+   - *Afterwards the reader can* compute the degree of a simple map from its values at the border
+   - *Afterwards the reader can* prove that an equation in several unknowns has a solution by deforming it
+   - *Afterwards the reader can* decide which spheres have a continuous tangent field without zeros, and prove it
+   - *Needs* [What does an invertible derivative give?](analysis.md#implicit): Near a point with an invertible derivative a map is a bijection onto a neighbourhood.
+   - *Needs* [How does a volume begin to change?](analysis.md#best-linear): The determinant of the derivative and its sign.
+   - *Helped by* [How does a bent map move volume?](analysis.md#averages): An integral after a change of variables.
+   - *Helped by* [What can a turning number prove?](#loops-first): The same in the plane, with the number of turns along the rim.
+   - *Helped by* [Must some point stay where it is?](#homology): Brouwer's theorem by colours.
+   - *Helped by* [What can integrals of differential forms detect?](#cohomology): An integral that does not change during a deformation.
+   - *Leads to* [What do the zeros of a field add up to?](#degree): A sphere of dimension two has no field without zeros. How many zeros are there, counted well?
+   - *Leads to* [When are two curves linked?](#degree): The direction from one curve to the other is a map from a tyre to the sphere, and it has a degree.
+   - *Leads to* [What is true of almost every value?](#manifolds): There are always points that are not on a fold, and almost all points are such.
+   - *For the writer:* The wrong turn is to count the layers without signs. Then only odd and even survive. First look at a strip of cloth from the side. A fold gives two layers at once, one up and one down. This is the intermediate value theorem in a better form, for it says how often a value is taken. Then the plane, where the sign is that of the determinant. The question is why the sum is the same for all needles and all cloths with the same rim. Take a thick needle, a smooth bump of volume one around the point, and compute the integral of the bump at f(x) times the determinant. For a thin needle this is the count. For a deformation the integral does not change, as long as the needle stays away from the rim. So the count does not change either. Print the three properties. Then the harvest, in rising order. Existence of solutions, Brouwer in two lines, and the hairy ball by the way from x to −x. Say that there is a second proof that uses only volumes, with a link, but do not tell it.
+2. **What do the zeros of a field add up to?** 3 atoms.
+   - *Answer:* Walk once around a zero and count how often the arrow turns. This is the index of the zero. In a flat region the indices inside add up to the turns along the border. On a closed surface made of triangles they add up to V − E + F, whatever the field and whatever the triangles. So the number of corners minus edges plus triangles belongs neither to the net nor to the field.
+   - *Opening:* Weather maps show the wind by small arrows. On a round earth there is always a place without wind, whatever the weather. How many such places must there be? One can do with a single one. On a planet of the shape of a tyre there may be none. And on a planet of the shape of a pretzel?
+   - *Afterwards the reader can* find the index of a zero from a drawing or from the derivative
+   - *Afterwards the reader can* find the sum of the indices in a region from the arrows at its border
+   - *Afterwards the reader can* prove that the indices on a closed surface made of triangles add up to V − E + F
+   - *Afterwards the reader can* say which closed orientable surfaces have a field without zeros, and draw one
+   - *Needs* [How does one measure the angle along a path?](#loops-first): The number of turns of a vector that never vanishes along a closed path.
+   - *Helped by* [Which round trips go around a hole?](#homology): The net on the tyre with seven corners.
+   - *Helped by* [How often is a point covered?](#degree): Counting with signs, and the theorem that a sphere of even dimension cannot be combed.
+   - *Helped by* [What do peaks, passes and pits count together?](analysis.md#second-order): Peaks, passes and pits are the zeros of one special field.
+   - *Leads to* [Why does the count not depend on the cutting?](#euler): The same number, from ranks of homology groups.
+   - *Leads to* [What does the total curvature know?](geometry.md#inside-surface): The missing angles of a polyhedron, and the curvature of a smooth surface, add up to a multiple of the same number.
+   - *Leads to* [How does one tell two surfaces apart?](#surfaces): This number and one more question tell all closed surfaces apart.
+   - *For the writer:* Begin with pictures of zeros. A source, a sink and a whirl have the index 1, a pass −1, and a dipole 2. Turning means turning against a fixed direction, and for this the plane is needed. On a surface there is no fixed direction, but one can compare the arrow with the direction away from the point, and add 1. This is part (a) of the theorem on the index, and it is what makes the count on a surface possible. In the plane, first the sum over a region, by cutting it into small pieces. Then ask what replaces the border on a closed surface. Nothing does, and still a number is left. One field shows which one. Let the arrows run from every corner to the middles of the edges, and from there to the middles of the triangles. The sources are at the corners, the passes on the edges, the sinks in the triangles, so the sum is V − E + F. The theorem says that every other field gives the same. The proof has one idea. Inside a triangle with its corners cut off, the arrow does not turn in all. Compared with the direction from the corners it loses half a turn, because the angles of a triangle add up to half a turn. Adding up over the triangles, the sides cancel. So the sum is V − F/2, and this is V − E + F, since each triangle has three sides and each side two triangles. State that the theorem for smooth surfaces is true and not shown.
+3. **When are two curves linked?** 5 atoms.
+   - *Answer:* If the linking number is not zero, they cannot be pulled apart. It counts how often one curve goes through a surface spanned by the other, or half the signs of the crossings in a drawing, or how often the direction from one to the other covers a point of the sphere. If it is zero, they may still be linked.
+   - *Opening:* Two closed wires hang on a wall. Can one be pulled off the other? In the drawing one sees four crossings. Somebody else has moved the wires, and in the new drawing there are ten. How can both find out the same thing?
+   - *Afterwards the reader can* compute the linking number from a drawing
+   - *Afterwards the reader can* explain why it does not change while the curves are moved without meeting
+   - *Afterwards the reader can* give two curves that are linked although the number is zero
+   - *Needs* [How often is a point covered?](#degree): A count with signs that is also an integral.
+   - *Helped by* [What can integrals of differential forms detect?](#cohomology): The current through a ring, measured along the ring.
+   - *Leads to* [What does the Hopf map show?](#fibrations): Any two fibres of one map of spheres are linked once.
+   - *Leads to* [How many crossings must be changed?](#knots): The linking number is one of the numbers that a change of a crossing alters in a known way.
+   - *For the writer:* Begin with drawings and the three moves. Then ask for a definition without a drawing. The direction from a point of the one curve to a point of the other is a map from a tyre to the sphere, and the drawing is the count over the north pole. So the number is a degree. Gauss's integral is its mean value. Close with the fibres of the Hopf map. The example of a linked pair with the number zero, Whitehead's link, needs a proof that it is linked, and the library has none, so it is quoted or replaced.
+4. **What do combinatorial coverings of a sphere prove?** *(bridge)* 9 atoms.
+   - *Answer:* That some things cannot be done with few colours, few cuts or few pieces. If a sphere is covered by few sets, each open or closed, one of them contains two opposite points. A problem about finite sets can be laid on a sphere such that opposite points stand for what must not come together.
+   - *Opening:* Two thieves steal an open necklace with pearls of three kinds, an even number of each. They want to cut it and share it so that both have the same number of each kind. How many cuts are always enough? The answer comes from points on a sphere.
+   - *Afterwards the reader can* derive the theorem on coverings from the theorem on opposite points, and conversely
+   - *Afterwards the reader can* translate a problem on finite sets into a covering of a sphere
+   - *Afterwards the reader can* prove a lower bound for the number of colours of a Kneser graph
+   - *Needs* [What is certain about the weather on the whole earth?](#loops-first): Two opposite places on the earth with the same temperature and the same pressure, and why.
+   - *Helped by* [How often is a point covered?](#degree): Counting solutions with signs or modulo two.
+   - *Helped by* [Must some point stay where it is?](#homology): Labels on the corners of a fine net.
+   - *Leads to* [Can every small part be harmless, and the whole need many colours?](combinatorics.md#colouring): Lower bounds for colours that come neither from cliques nor from counting.
    - Joins: [How many colours does a graph need, and what is the reason?](combinatorics.md#colouring)
+   - *For the writer:* The finite form, Tucker's lemma on labels with signs, is proved. The theorem on opposite points follows by a limit. From then on every application has the same two steps, lay the problem on a sphere and use the theorem. Show the necklace first, then the Kneser graph.
 
 <a id="fixed-hex"></a>
 
@@ -1446,20 +1561,65 @@ Surfaces, manifolds, knots and bundles.
 
 ### What is a smooth space?
 
-1. **What are the charts for?** 5 atoms.
-2. **How does a vector field move points?** 4 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What are the charts for?](#manifolds)
-3. **What is true of almost every value?** 5 atoms.
-   - *Needs, traced:* [What are the charts for?](#manifolds)
-4. **What can be integrated over a smooth space?** 3 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What are the charts for?](#manifolds)
+A space in which one can calculate near each point with a few numbers, such that a change from one choice of numbers to another is smooth. Most smooth spaces come as the solutions of equations. If the derivative of the equations is surjective at each solution, the solutions form a manifold, and almost every right-hand side is of this kind. On such a space one can follow vector fields and integrate forms, and what comes out does not depend on the numbers chosen.
+
+*What belongs here.* A reading belongs if it is about smooth manifolds, maps between them, fields and forms on them. Lengths and curvature belong to *What can be measured without leaving a surface?* Critical points of a function belong to *What do the critical points of a function say about its domain?* What is left of a manifold after all deformations belongs to homology and cohomology.
+
+1. **What are charts for?** 4 atoms.
+   - *Answer:* To calculate where no single choice of numbers works everywhere. The positions of a mechanism are the solutions of an equation. Near each of them one or another angle can serve as the coordinate, and where both can, one is a smooth function of the other. This is all that is needed to speak of derivatives. If the derivative of the equation is surjective at every solution, such coordinates exist. If the positions form a compact space of dimension one, it consists of circles, whatever the equation was.
+   - *Opening:* Four bars are joined by hinges to a quadrilateral, and one bar is screwed to the table. The driver turns one arm, and another arm goes to and fro, as in a windscreen wiper. How many positions does the mechanism have? They form a curve, one feels. But which curve? One would like to describe a position by the angle of the first arm. Yet at some positions this arm has to turn back, and there two positions have almost the same angle.
+   - *Afterwards the reader can* decide with the derivative whether the solutions of an equation form a manifold, and find its dimension
+   - *Afterwards the reader can* choose a coordinate near a given solution
+   - *Afterwards the reader can* say what a four-bar mechanism can do from the lengths of its bars
+   - *Afterwards the reader can* name the compact manifolds of dimension one, and use that a curve has two ends or none
+   - *Needs* [When does an equation make one unknown a function of the others?](analysis.md#implicit): When one unknown is a function of the others near a solution.
+   - *Needs* [What does an invertible derivative give?](analysis.md#implicit): A smooth map with an invertible derivative can be undone nearby.
+   - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The product of two circles.
+   - *Helped by* [Is there one margin for all points?](#compact): The solutions in a compact space of a closed condition form a compact space.
+   - *Helped by* [Is a space nothing but its pieces side by side?](#connected): The pieces of a space.
+   - *Leads to* [What is true of almost every value?](#manifolds): For which lengths of the bars does the mechanism have bad positions? For almost none.
+   - *Leads to* [How does a vector field move points?](#manifolds): To give a speed at every position is a vector field, and it moves all positions at once.
+   - *Leads to* [How often is a point covered?](#degree): A curve has two ends or none. So solutions vanish in pairs.
+   - *For the writer:* The mechanism carries the page. Its positions are pairs of angles, so points of a torus, with one equation between them. The wrong turn is to take the angle of the crank as the coordinate for all positions. It breaks where the coupler and the other arm lie on one line, for there the crank turns back. There the other angle works. Both fail only if all bars lie on one line, and then the sum of the lengths with some signs is zero. So for general lengths each position has a chart, and between two charts the change is smooth. Now the definition of a manifold, and the theorem on regular values with its proof, which is the same argument. Count the circles by hand. The length of the diagonal runs through an interval, and over each inner point there are four positions. At an end of the interval two and two of them meet. So there is one circle or there are two, and the lengths say which. The parallelogram is the case that the theorem leaves out, and there the curve crosses itself. The theorem on manifolds of dimension one says that the result, circles, was clear without the count. Its proof is told in two sentences, with length as the coordinate. The orthogonal matrices are the example in a high dimension.
+2. **What is true of almost every value?** 6 atoms.
+   - *Answer:* Almost every value of a smooth map is regular. So a general equation has a manifold of solutions, a general shift makes two submanifolds meet as they should, and a compact manifold fits into a space of a dimension that one can name.
+   - *Opening:* A mountain region on a map has contour lines. At some heights the line crosses itself at a pass or shrinks to a point at a summit. Could it be that this happens at every height? There are more points in the region than heights, so why not?
+   - *Afterwards the reader can* use Sard's theorem to choose a good value
+   - *Afterwards the reader can* bring a map into general position by a small change
+   - *Afterwards the reader can* explain why the number of solutions is constant near a regular value of a proper map
+   - *Needs* [What are charts for?](#manifolds): Regular values and their preimages.
+   - *Leads to* [What does a pass look like?](#morse): Almost every function has only simple critical points.
+   - *Leads to* [Where does a space of dimension $n$ fit?](#dimension-top): A compact manifold of dimension m fits into a space of dimension 2m + 1.
+   - *For the writer:* Smoothness is needed. Whitney's function that is not constant on a connected set of critical points is quoted, or left out, since the library has no atom for it. Prove the simplest case of Sard's theorem, equal dimensions, on the page, and print the general one. The count modulo two for proper maps is the harvest.
+3. **How does a vector field move points?** 4 atoms.
+   - *Answer:* Along solutions of a differential equation, all points at once. On a compact manifold the motion exists for all times and consists of smooth maps that can be undone. Two such motions can be exchanged exactly if the bracket of the fields is zero, and a family of planes is tangent to surfaces exactly if it contains the brackets of its own fields.
+   - *Opening:* To park a car sideways one steers and drives, steers back and drives back. In the end the car has moved in a direction in which it cannot drive. Where does this motion come from?
+   - *Afterwards the reader can* find the flow of a simple field and say whether it exists for all times
+   - *Afterwards the reader can* compute a bracket and say what it means for the two flows
+   - *Afterwards the reader can* decide whether a field of planes in space consists of tangent planes
+   - *Needs* [What are charts for?](#manifolds): Tangent vectors and charts.
+   - *Needs* [When does a law of change fix the future?](analysis.md#contraction): A differential equation has one solution with a given start.
+   - *Helped by* [Does it matter in which direction one differentiates first?](analysis.md#best-linear): Partial derivatives can be exchanged, so the bracket of coordinate fields is zero.
+   - *Leads to* [What happens to the shape when a critical height is passed?](#morse): The flow of the gradient carries one level of a function to another.
+   - *For the writer:* The car gives two fields on the space of its positions, driving and steering. Compute the bracket and read off the direction sideways. The converse, that all positions can be reached, is a problem of the library.
+4. **What can be integrated over a smooth space?** 4 atoms.
+   - *Answer:* Not functions but forms. A form of the highest degree changes under a change of charts by just the determinant that an integral needs, up to a sign. So an integral needs an orientation and nothing else, and the integral of a derivative over the whole is an integral over the border.
+   - *Opening:* Two people measure the average height of an island from the same satellite photograph. One takes the mean over the pixels of a map in one projection, the other in another projection. Both have made no mistake and they get different numbers. What did they integrate?
+   - *Afterwards the reader can* say how a form changes under a change of charts, and why a function has no integral without a further choice
+   - *Afterwards the reader can* apply Stokes' theorem on a surface with border
+   - *Afterwards the reader can* prove with an integral that a compact oriented manifold cannot be pulled back smoothly onto its border, if the border is not empty
+   - *Needs* [What are charts for?](#manifolds): Charts, tangent vectors and the border of a manifold.
+   - *Needs* [What can integrals of differential forms detect?](#cohomology): Forms in open sets of the space of n numbers, and Stokes' theorem for cubes.
+   - *Needs* [When do local choices give one choice for the whole space?](#functions-enough): Weights that add up to one.
+   - *Leads to* [Why does every class contain exactly one harmonic form?](geometry.md#harmonic-forms): With a way to measure lengths one can choose the best form in a class.
+   - *For the writer:* The two people have integrated two different forms. The partition of unity is what makes the definition possible, and the proof of Stokes' theorem is one line in a chart plus the partition.
 
 <a id="bundles"></a>
 
 ### How twisted can a family of vector spaces be?
 
 1. **What does a clutching map glue?** 4 atoms.
-   - *Needs, traced:* [Where do all bundles come from?](#bundles) · [Is a limit of solvable problems solvable?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often does a map cover a sphere?](#degree)
+   - *Needs, traced:* [Where do all bundles come from?](#bundles) · [Is a limit of solvable problems solvable?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often is a point covered?](#degree)
 2. **Where do all bundles come from?** 5 atoms.
 3. **How is a twist measured?** 4 atoms.
    - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [Where does what is lost go?](algebra.md#exact) · [Do the holes belong to the space or to its triangles?](#homology)
@@ -1469,11 +1629,11 @@ Surfaces, manifolds, knots and bundles.
 ### How does a map come apart into a base and a fibre?
 
 1. **What does the Hopf map show?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [When are two curves linked?](#degree) · [What does the long sequence compute?](#fibrations) · [Why has a boundary no boundary?](#homology) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
+   - *Needs, traced:* [How often is a point covered?](#degree) · [When are two curves linked?](#degree) · [What does the long sequence compute?](#fibrations) · [Why has a boundary no boundary?](#homology) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **What does the long sequence compute?** 5 atoms.
    - *Needs, traced:* [What do maps between spheres count?](#fibrations)
 3. **What do maps between spheres count?** 2 atoms.
-   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [How much must two subspaces share?](linear.md#dimension)
+   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often is a point covered?](#degree) · [How much must two subspaces share?](linear.md#dimension)
 4. **What do all the homotopy groups together know about a space?** 4 atoms.
    - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [Do the holes belong to the space or to its triangles?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder)
 

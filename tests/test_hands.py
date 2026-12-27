@@ -43,6 +43,9 @@ def test_a_text(tmp_path):
     (tmp_path / "x/again.yaml").write_text("- {part: Two, ask: a, say: b}\n")
     text.write_text("## One\n\n::bench y\n\n::worlds proof\n\n:::aloud\n$x_n$ | $x$ n\n:::\n")
     assert [f.split(":")[0] for f in hands.check(text, tmp_path)] == ["no proof of y on the bench", "", "again", "aloud"]
+    (tmp_path / "x/again.yaml").write_text("- {part: One, ask: a, say: b}\n")
+    text.write_text("## One\n\n:::aloud\n" + "$x$ | x\n" * 4 + ":::\n")
+    assert len(hands.check(text, tmp_path)) == 1
 
 
 def test_the_page_of_an_atom_may_ask_for_its_statement(tmp_path):

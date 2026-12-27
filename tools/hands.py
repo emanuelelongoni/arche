@@ -108,6 +108,9 @@ def check(path, root=ROOT):
         bad += [f"again: {f}" for f in again(load(here / "again.yaml"), body)]
     if (own := path.with_suffix(".again.yaml")).is_file():
         bad += [f"again: {f}" for f in again(load(own), body, page=True)]
+    rows = [r for b in re.findall(r"^:::aloud\s*\n(.*?)^:::\s*$", body, re.M | re.S) for r in b.split("\n") if r.strip()]
+    if len(rows) > 3:
+        bad.append(f"aloud: {len(rows)} rows, and at most three signs of a text need one")
     for block in re.findall(r"^:::aloud\s*\n(.*?)^:::\s*$", body, re.M | re.S):
         bad += [f"aloud: needs `$sign$ | words`, the words without signs: {row}" for row in block.split("\n")
                 if row.strip() and not ROW.fullmatch(row.strip())]

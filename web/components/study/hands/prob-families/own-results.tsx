@@ -36,7 +36,7 @@ function Said({ all }: { all: Pupil[] }) {
         <p>
           {a.on
             ? `At ${dec(a.at, 0)} ${a.at === 1 ? "hour" : "hours"} there are both results, and elsewhere those with more hours ${a.up ? "passed" : "failed"} and those with fewer ${a.up ? "failed" : "passed"}. Let the curve keep the right height at ${dec(a.at, 0)} and become steeper. Then the product rises towards ${about(a.most)} and never reaches it.`
-            : `All with more than ${dec(a.at, a.at % 1 ? 1 : 0)} hours ${a.up ? "passed" : "failed"}, and all with fewer ${a.up ? "failed" : "passed"}. The steeper the curve is there, the larger the product. It rises towards 1 and never reaches it.`}
+            : `All with more than ${dec(a.at, a.at % 1 ? 1 : 0)} hours ${a.up ? "passed" : "failed"}, and all with fewer ${a.up ? "failed" : "passed"}. Let the curve have the height one half there and become steeper. Then the product rises towards 1 and never reaches it.`}
         </p>
       </>
     );

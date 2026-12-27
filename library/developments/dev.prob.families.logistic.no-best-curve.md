@@ -120,7 +120,7 @@ $$b = \ln\left(\frac{k_1}{n_1 - k_1} : \frac{k_0}{n_0 - k_0}\right) ,$$
 
 [the logarithm of a quotient of odds][^ratio]. If one of the four numbers $k_0$, $n_0 - k_0$, $k_1$, $n_1 - k_1$ is $0$, there is no solution. This is not rare: a medicine helped all twelve patients who got it, and half of the others. Then no finite $b$ is the best.
 
-[^ratio]: See [Can one learn a chance from a sample with the wrong proportions?](/read/dev.prob.families.two-classes.half-are-ill) for why this number survives if the persons are chosen by their answer alone.
+[^ratio]: See [Can one learn a chance from a sample with the wrong proportions?](/read/dev.prob.families.two-classes.half-are-ill) for what remains if the persons are chosen by their answer alone, with positive chances. The logarithm of the quotient of the odds in the whole population is then the same for the chosen persons. The number that one calculates from the counts only estimates it, and can differ.
 
 What does one do in a case like that of the medicine? One can say honestly that the data give no upper bound for $b$. An interval that is open to one side is a good answer. Or one can bring in something else that one knows. If a slope of $47$ is absurd from the start, one can give large vectors a low weight beforehand, and maximise
 

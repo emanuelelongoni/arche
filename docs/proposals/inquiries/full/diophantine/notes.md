@@ -25,12 +25,12 @@ Opened on 27 December 2026. The original papers were not opened.
 | Fermat's one complete proof, in the margin of Diophantus | [Fermat's right triangle theorem](https://en.wikipedia.org/wiki/Fermat%27s_right_triangle_theorem) |
 | Three cubes: 42 in 2019, 114 not known, remainders on division by 9 | [Sums of three cubes](https://en.wikipedia.org/wiki/Sums_of_three_cubes) |
 
-From memory, no page opened: Gödel 1931, Lagrange's four squares, the age of the universe. Known only from the result of a search: that the cubic case is open.
+From memory, no page opened: Gödel 1931, Lagrange's four squares, the age of the universe.
 
 **This will date.** Look again before the text goes online:
 
 - *Fractions.* An OpenAI preprint of October 2026 and [Bhargava and Burungale](https://arxiv.org/abs/2611.16130) of November 2026 both say that no method exists for fractions. Neither is known to me as refereed. The text says that two papers appeared and are being examined.
-- *Degree three.* Open according to arXiv 2612.06358 (December 2026, seen only in a search). Another preprint, arXiv 2510.00759, claims that there is no method.
+- *Degree three.* Open, also for three unknowns, according to the abstract of [Grechuk](https://arxiv.org/abs/2612.06358) (December 2026). [Another preprint](https://arxiv.org/abs/2510.00759) once claimed that there is no method and has withdrawn that claim.
 - *Markov and 114.* No proof and no solution found by searches on this day.
 
 ## Theorems and atoms

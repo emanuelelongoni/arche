@@ -81,7 +81,8 @@ await Promise.all(
       if (r.status !== 200) bad.push(`${url}: status ${r.status}`);
       // What is shown, without the scripts and without the TeX kept for screen readers.
       const seen = text.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<annotation[\s\S]*?<\/annotation>/g, "");
-      if (!/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
+      // Treatises, subjects, arcs and turns of the atlas carry no notice of their own (the owner, 27 December 2026).
+      if (!/^\/(treatise|subject|arc|atlas)\//.test(url) && !/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
       if (url === "/library") for (const f of families) if (!seen.includes(`href="${f}"`)) bad.push(`${url}: ${f} is not there`);
       if (taught.includes(url) && !(seen.includes('class="pile"') && seen.includes('class="kin"'))) bad.push(`${url}: does not show its drills and neighbours`);
       if (url.startsWith("/family/") && !seen.includes('href="/atom/')) bad.push(`${url}: links to no atom`);

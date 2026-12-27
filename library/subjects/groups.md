@@ -4,16 +4,16 @@ question: What does a group act on?
 subject: Mathematics
 tree: groups
 needs: >-
-  You need no group theory. A *subgroup* is a selection of moves that contains doing nothing, and with each two moves also the one after the other, and with each move the way back. [One can stretch one round any moves](R:dev.grp.order.closure-operator.rubber-band), and [its cosets have one size](R:dev.grp.cosets.lagrange.equal-cosets). Each treatise says what it needs itself. This page tells what happened and proves nothing: the proofs belong to the parts.
+  You need no group theory. A *subgroup* is a selection of moves that contains doing nothing, and with each two moves also the one after the other, and with each move the way back. [One can stretch one round any moves](R:dev.grp.order.closure-operator.rubber-band), and [its cosets have one size](R:dev.grp.cosets.lagrange.equal-cosets).
 ---
 
 A group is a stock of moves. One can make a move, take it back, and make one after another, and each time it is a move from the stock. But moves of what?
 
-The answer has changed again and again in a hundred and forty years, and many parts of the subject began with one of the changes. This page follows them, with one group that never changes: *the $24$ ways to put four things into four places*.
+The answer has changed again and again since 1771, and many parts of the subject began with one of the changes. One group was there through all of them and never changed itself: *the $24$ ways to put four things into four places*.
 
 [[two|Exchange two]] [[both|Exchange both pairs]] [[three|Move three round]] [[four|Move all four round]]
 
-Press one of the moves, here or below the picture, at any place on this page. Whatever the group acts on will be moved by it, though some moves leave some things where they are.
+Press one of the moves, here or below the picture, now or in any later year. Whatever the group acts on will be moved by it, though some moves leave some things where they are.
 
 ## 1771: the roots of an equation
 @ How many values can an expression take?
@@ -24,12 +24,14 @@ There are $24$ ways to change the places, but the expression takes only three va
 
 He sees that this is always so: [the number of values divides $1\cdot2\cdots n$](https://archive.org/details/oeuvresdelagrang03lagr). {values} There is no group yet. There is only a number, and the discovery that it divides another. The three values satisfy an equation of the third degree. Its coefficients do not change under any of the $24$ moves, so one can calculate them from those of the given equation. And that one can be solved. So one climbs down from four roots to three.
 
-The treatise [The same number over every point](/treatise/table) begins here.
+[Why the one number always divides the other](/treatise/table) is a treatise of its own.
 
 ## 1832: the group decides
 @ When can an equation be solved?
 
-[[#apart]]For Évariste Galois every equation has its group, once it is settled which numbers count as known, and what one can do with the equation is written in it. He asks whether [the group can be taken apart](https://www.gutenberg.org/ebooks/40213): whether it has a subgroup whose left and right cosets are the same, other than the whole group and the one that only does nothing. If so, there is the subgroup, and there is a group of pieces. One goes on with both.
+[[#apart]]For Évariste Galois every equation has its group, once it is settled which numbers count as known, and what one can do with the equation is written in it. For this he looks at the groups inside the group. A selection of its moves is a *subgroup* if doing nothing belongs to it, and with any two moves also the one after the other, and with each move the way back. Take one move $g$ of the whole group, and make every move of the subgroup and then $g$. This gives a [coset, and all cosets have one size](R:dev.grp.cosets.lagrange.equal-cosets). One can also make $g$ first and the subgroup after it, and in general that is another coset.
+
+Galois asks whether [the group can be taken apart](https://www.gutenberg.org/ebooks/40213): whether it has a subgroup for which the two are always the same, other than the whole group and the one that only does nothing. If so, there is the subgroup, and the cosets are again a group. One goes on with both.
 
 The $24$ moves come apart like this. They fall into two halves, each half into three parts, each part into two, and each of these into two. The sizes $2,3,2,2$ are all prime {apart}, and so an equation of the fourth degree can be solved with square roots and a cube root, and arithmetic between them.
 
@@ -53,7 +55,7 @@ Four single roots cannot be packed so. But they have six pairs, and these shall 
 
 And four of the $24$ moves leave every block in its place: to do nothing, and to exchange two pairs, in the three ways in which one can. So the blocks find a subgroup that may be divided out. It is the part of size four that Galois came to. {blocks}
 
-The treatise [Every order once](/treatise/bells) is on moves of letters.
+Bell ringers had been moving letters for two hundred years by then, and [how they go through all orders without repeating one](/treatise/bells) is a matter of blocks too.
 
 ## 1872: its own parts
 @ What does one prime see?
@@ -73,14 +75,65 @@ Ludwig Sylow shows that for the highest power of a prime that divides the size o
 
 What had happened? Georg Frobenius had founded the theory of characters in 1896. Put the four roots at the corners of a tetrahedron with equal edges, and its centre at zero. Then each of the $24$ moves is a rotation or a reflection of space, or one after the other, and has a matrix. [[#sums]]Of its nine numbers keep one, the sum along the diagonal. Here it is the number of corners that stay, less one: $3$, $1$, $0$ or $-1$. Square the $24$ sums and add. The result is $24$. From this alone Frobenius' theory reads that *no line and no plane through the centre is kept by all the moves*. {sums} One number for each move, and it knows that.
 
+## 1987: words, and the view from afar
+@ How can one tell whether a word does nothing?
+
+Roots, pairs, corners: so far something was given, and the group was found on it. Matrices still are moves of a space. But one can also begin with nothing but letters, and say which laws they shall obey.
+
+Let $x$ be the exchange of two, and let $y$ move three round, chosen so that $x$ and then $y$ moves all four round. Every one of the $24$ moves is a word in these two letters, read from left to right. These three words do nothing:
+$$xx,\qquad yyy,\qquad xyxyxyxy .$$
+And that is the whole group. Whatever other word does nothing, it does so because of these three. {laws}
+
+[[#tiles]]In the picture every move is a tile on a ball, and *each letter takes you over one side of a tile*. A word is a walk, and it does nothing exactly if the walk ends where it began, on the red tile.
+
+[[x|x]] [[y|y]] [[clear|The empty word]]
+
+Now change a single number, and let the third law say that $xy$ does nothing if it is made five times, or six, or seven.
+
+[[n4|4 times]] [[n5|5 times]] [[n6|6 times]] [[n7|7 times]]
+
+With five the ball takes $60$ tiles, and the group is the one that Galois could not take apart. With six there is no ball any more. The tiles lie in a plane and never end. And with seven they need [a plane with more than one parallel](/inquiry/hyperbolic). {tiles}
+
+In all four one can walk and look. But what if somebody gives us letters and laws, and no picture? In 1911 Max Dehn asked for a procedure that tells of each word whether it does nothing. It sounds like a matter of patience. In 1955 Pyotr Novikov showed that it is not: there are finitely many letters and finitely many laws for which [no procedure can tell](/atom/grp.undecidable.novikov-boone).
+
+[[#afar]]Mikhail Gromov steps back. From far away one cannot make out single letters, and what remains is a shape. *Count the tiles that can be reached with a given number of letters*, where $y$ may also be made backwards. With six, there are $176$ within $12$ letters and $677$ within $24$: at twice the distance nearly four times as many, as in any plane. With seven, there are $288$ and $4616$. {growth} There each new letter multiplies them, and almost all of the world lies near its rim.
+
+In 1987 Gromov calls a group *hyperbolic* if from afar it is bent like this last one. For such groups Dehn's question has the best answer one could wish for. If a word does nothing and is not empty, then [some piece of it, no longer than a fixed bound, can be replaced by a shorter one](/atom/grp.hyperbolic.dehn). So one shortens until nothing is left, or until one is stuck, and then one knows.
+
+## 1995: four lines
+@ What has this group to do with Fermat?
+
+While some let groups grow without end, a very small one helped to settle the most famous question about numbers. It is ours.
+
+[[#nine]]Take a plane in which the coordinates are only the three remainders on division by $3$. It has nine points, and *exactly four lines go through zero*. A table of two rows moves the points and leaves zero where it is, and if its determinant is not $0$, it carries lines to lines. There are $48$ such tables, and two of them move the lines in the same way exactly if each is the other multiplied by $-1$. That makes $24$ moves of four lines: **all that there are.** {plane}
+
+[[#curve]]This little plane lies in every curve $y^2=x^3+ax+b$ whose right side has three different roots, real or not. [The points of such a curve can be added](/atom/nt.elliptic.group), and among those with complex coordinates there are nine that give zero if one adds them three times. (Zero itself is one of them, a point at infinity. Of the others the picture shows the two that are real. They are the points where the curve bends neither way.) On each of the four lines there are two points besides zero. They have the same $x$, and so there are four such numbers, the roots of
+$$3x^4+6ax^2+12bx-a^2=0 .$$ {triple}
+An equation of the fourth degree, its four roots, and at most $24$ moves. Lagrange could have written it down.
+
+This group can be taken apart, as Galois saw, and that is what counts. For complex matrices with two rows that move the lines through zero as such a group does, Robert Langlands and Jerrold Tunnell had proved around 1980 that their numbers come from a *modular form*, a function with a great deal of symmetry in the plane with more than one parallel. [Here Andrew Wiles sets in.](https://arxiv.org/abs/math/9407220) If the moves do not all keep one of the four lines, he climbs from the remainders modulo $3$ up to the whole curve, and if they do, he goes a way round by the prime $5$. In the end every curve of a large kind comes from a modular form. If $a^n+b^n=c^n$ had a solution without a zero for some $n>2$, then also for $n=3$ or $n=4$, which was excluded long before, or for a prime $n\ge5$. And then there would be a curve of this kind that does not, as Gerhard Frey had suspected and Kenneth Ribet had proved. So there is none. The proof was printed in 1995, with a second paper that Wiles wrote with Richard Taylor.
+
+Modulo $5$ one could not have begun. There are six lines through zero then, and among their moves are the $60$ that cannot be taken apart. {five}
+
+## 2004: every piece
+@ Which groups cannot be taken apart?
+
+What can be taken apart was the key in 1832 and again in 1995. So what are the pieces that cannot? One would like to have a list of all finite ones.
+
+In 1963 Walter Feit and John Thompson needed $255$ pages for its first line: a group that cannot be taken apart has an even number of elements, or it is one of the groups whose size is a prime. An even number means that some move, other than doing nothing, is its own way back, and with such moves the search began. Hundreds of papers followed. In the 1980s the list was believed to be finished, but a part of the proof had never been written down. Michael Aschbacher and Stephen Smith closed the gap, and in 2004 Aschbacher could write down [the theorem](https://authors.library.caltech.edu/24909/1/ASCnams04.pdf). There are the groups of prime size, the even ways to rearrange five or more things, the groups of tables over finite fields with their relatives, and $26$ that belong to no row. The largest of these has about $8\cdot10^{53}$ elements.
+
+So all pieces are known. But does one know a group if one knows its pieces? [[#fifteen]]Our $24$ moves come apart into $2$, $2$, $2$ and $3$. In the picture are the squares of *all groups with $24$ elements. There are fifteen, and every one of them has these four pieces.* {fifteen} Ours has the red frame. And from the single piece $2$, taken ten times, one can build [$49\,487\,367\,289$ different groups](https://www.tandfonline.com/doi/full/10.1080/00927872.2021.2006680).
+
+"In practice the Extension Problem is too hard, except in special cases," Aschbacher says of putting them together. "It seems better not to look too closely at the general finite group." Better to ask, once more, what a group can act on.
+
 ## What comes back
 @ Is the group what it moves?
 
-[[#wall]]Here are all of them together, and every move is made by all at once.
+[[#wall]]Here are six of the things that our group has acted on, side by side, and every move is made by all at once.
 
 Look at the four subgroups of size $3$. Each keeps one root in its place and turns the other three. So when a move carries the roots to new places, it carries these four subgroups in just the same way. The three subgroups of size $8$ belong to Lagrange's three values, for each of them is the eight moves that keep one value. {wall}
 
-We began with four things and their moves. Then Cayley threw the things away and kept only the square of products. And from the square alone one can find the subgroups, let the group move them, and there they are again: **four things, moved in $24$ ways**.
+We began with four things and their moves. Then Cayley threw the things away and kept only the square of products. And from the square alone one can find the subgroups, let the group move them, and there they are again: **four things, moved in $24$ ways**. The four lines of 1995 are no others.
 
 So a table says what a group is. To find out something about it, one lets it act, and often it brings along what it can act on.
 
@@ -95,7 +148,7 @@ Groups are found in other people's houses. With each neighbour they share someth
 - **Geometry.** The shifts of a plane are a group, and the plane is a copy of it with no first point. Of a figure the group knows only what is symmetric about it.
 - **Topology.** Loops in a space move [the sheets that lie above a point](/treatise/loops). If the space is in one piece, and simple enough near each point, the ways in which the group can do that are all the coverings that there are. But two different spaces may have the same group, as a point and a sphere do.
 - **Combinatorics.** As soon as one asks which necklaces are the same, a group has entered. Number the places of the beads. One counts, for each rotation, the ways to colour the numbered places that it leaves as they are. The average is the number of different necklaces {necklaces}, and nobody had to list them.
-- **Logic.** Some groups can be given by finitely many letters and laws, and among them there is one for which no procedure decides which words the laws make equal to one.
+- **Logic.** Letters and laws are a language, and in it one can write down any calculation of a machine. That is why no procedure can tell of every word whether it does nothing. But the sentences of logic also say "every" and "some", and no word in a group does.
 
 ## The parts
 @ Where does one go in?
@@ -104,4 +157,4 @@ Each part of the subject is an argument of its own. Two of them are written.
 
 ::treatises
 
-How groups are put together from smaller ones, abelian groups, and infinite groups seen from far away have no place in the account above. They have histories too, through numbers and through geometry.
+And there are more ways in. Groups in which the order of two moves never matters have a history of their own, through numbers, and so have the groups whose moves pass into one another without a jump, like all the turns of a ball.

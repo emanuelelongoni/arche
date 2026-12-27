@@ -15,7 +15,7 @@ A sheet of A4 paper is $297$ millimetres by $210$. It gives one large square, th
 
 [[sheet|The sheet again]] [[any|Any rectangle]]
 
-Nothing is chosen here but the end, and that makes no difference to what is left. And yet this one act finds common divisors, protects the prime numbers, gives a name to every ratio, tells why $\frac{355}{113}$ is so close to $\pi$, and writes $97$ as a sum of two squares. This page asks how it can know so much.
+Nothing is chosen here but the end, and that makes no difference to what is left. And yet this one act finds common divisors, protects the prime numbers, gives a name to every ratio, tells why $\frac{355}{113}$ is so close to $\pi$, and writes $97$ as a sum of two squares. How can it know so much?
 
 ## The last square
 @ What have two numbers in common?
@@ -108,7 +108,7 @@ $$3^2+2^2=13 .$$
 
 It always works. *Let $p>2$ be a prime that leaves $1$ on division by $4$. Then there is an $n<\frac p2$ such that $p$ divides $n^2+1$. The name of $\frac pn$ that cutting gives is the same backwards, and the rectangle that is left at the middle has sides $x,y$ with $x^2+y^2=p$.* {middle}
 
-*Proof.* That $p$ divides some $n^2+1$ is an older theorem, linked at the top of the page. For $n$ one may take its remainder on division by $p$, and if this is more than half of $p$, take $p-n$. So $0<n<\frac p2$.
+*Proof.* That $p$ divides some $n^2+1$ [is an older theorem](R:dev.nt.whole.gaussian-table.when-i-is-admitted). For $n$ one may take its remainder on division by $p$, and if this is more than half of $p$, take $p-n$. So $0<n<\frac p2$.
 
 A fraction has two names, and their lengths differ by one, for the last digit $a\ge2$ can also be written as $a-1,1$. Take the one with an even number of digits, and multiply its tables. In the first column stand $p$ and $n$, for they have no common divisor. Let $p',n'$ be the second column. There is an even number of factors with the determinant $-1$, so
 $$pn'-p'n=1 .$$

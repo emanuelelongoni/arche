@@ -61,7 +61,7 @@ npm run check:pages -- http://localhost:3100
 
 `npm run test:unit` tests the copy of a reader's work, the strokes, the whiteboard's movements and typed mathematics. `npm run test:browser` writes with a simulated pencil, finger and mouse on the built site, so run `npm run build` first. `python3 tools/check.py --only web`, from the repository root, runs both with the types, the build and `check:pages`: do so before you merge a change to `web/`, since GitHub runs them only on request (`.github/workflows/web.yml`). The browser may have to be downloaded once: `npx playwright install chromium`. A simulated pencil in Chromium says nothing about a real iPad.
 
-`check:pages` asks the server for every development, written or gathered, every inquiry, tree and chapter, every old address, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
+`check:pages` asks the server for every development, written or gathered, every inquiry, tree and chapter, every old address, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page of levels 0 to 2 must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
 
 ## Not here
 

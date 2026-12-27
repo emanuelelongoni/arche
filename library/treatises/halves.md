@@ -17,7 +17,7 @@ Make as many mountains as you like, in the sea and on the land. **Peaks less pas
 
 [[ball|A ball]] [[ring|A ring]] [[double|A double ring]]
 
-On the ring it is $0$, whatever you do. On the double ring it is $-2$. On this page four quite different things are counted on a surface, peaks, angles, countries and winds, and each time these numbers come out. There is one reason for all four, and it is about triangles: *each of them has one half to take away.*
+On the ring it is $0$, whatever you do. On the double ring it is $-2$. One can count quite different things on a surface, peaks, angles, countries or winds, and each time these numbers come out. There is one reason for all four, and it is about triangles: *each of them has one half to take away.*
 
 ## One half each
 @ What can be counted on a surface made of triangles?

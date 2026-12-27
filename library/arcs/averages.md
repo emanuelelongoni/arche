@@ -13,9 +13,9 @@ Somebody has painted a tenth of a ball red. You do not know who, and you do not 
 
 It can be done. Turn the cube long enough, and you will find a place for it. But could a cleverer painter prevent it?
 
-There are infinitely many ways to paint a tenth of a ball, in one spot or in a thousand. Nobody can try them all. This page says in a moment why no painter can win, and it does not say how the cube has to be turned.
+There are infinitely many ways to paint a tenth of a ball, in one spot or in a thousand. Nobody can try them all. And yet one can know that no painter wins, without knowing how the cube has to be turned.
 
-*The reason is an average.* It will come back in another subject at each station, and always under the picture you see the same three numbers: the smallest that has occurred, the average, and the largest.
+*The reason is an average.* The same reason works in counting, in number theory, for ellipses and in a city, and under each picture stand the same three numbers: the smallest that has occurred, the average, and the largest.
 
 ## The ball
 @ How can one know that something is there without finding it?

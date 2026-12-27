@@ -18,7 +18,7 @@ The puzzle has a solution, and to be sure of it one must know how to name loops,
 ## One nail counts
 @ What does a loop remember after it is deformed?
 
-Take one nail, and a loop of cord on the wall that begins and ends at the same place. It may be pulled about, but not over the nail, and *its beginning and end stay where they are*. So it is with every loop on this page. How many times does it go round?
+Take one nail, and a loop of cord on the wall that begins and ends at the same place. It may be pulled about, but not over the nail, and *its beginning and end stay where they are*. So it is with every loop here. How many times does it go round?
 
 Angles alone do not answer, since after a whole turn the angle is what it was. So build over the wall a ramp that winds about the nail, one storey higher after each turn. Every point of the wall except the nail now has infinitely many points above it, one on each storey, and near each of them the ramp looks just like the wall below. Such a thing is called a *covering*. It has one property that does all the work:
 

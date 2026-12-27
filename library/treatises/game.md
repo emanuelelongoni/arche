@@ -15,7 +15,7 @@ So play. There are three rounds. In each round *press a point in one of the rows
 
 You can win, but not in every way. With rows of $7$ and $8$ you cannot win in three rounds at all.
 
-What does this game have to do with logic? Everything a sentence can say about a world, it says by such moves. **If the page can defend itself for $n$ rounds, no sentence with at most $n$ moves can tell the two worlds apart.** This page proves it, and uses it to find out what sentences are blind to.
+What does this game have to do with logic? Everything a sentence can say about a world, it says by such moves. **If the page can defend itself for $n$ rounds, no sentence with at most $n$ moves can tell the two worlds apart.** So by playing one can find out what sentences are blind to.
 
 ## A sentence is a game
 @ What does one do when one says "every" and "some"?
@@ -26,7 +26,7 @@ Here is one row, and a sentence about it: *for every point there is a point furt
 
 A sentence is true if whoever defends it can win, however the other plays. The moves come in the order in which the words stand inside one another. "There is a point such that every point is further to the left or the same" lets the page begin, and it takes the last point and wins. The small words are moves too, though nobody presses a point: at "and" the doubter chooses one of the two parts, at "or" the defender does, and at "not" the two exchange their roles.
 
-In this page a sentence may speak of the points and of their order. It may use "and", "or", "not", and "for every point" and "there is a point" as often as it likes, one inside the other. It may not speak of sets of points, and it has no word for their number. The *depth* of a sentence is the largest number of "for every" and "there is" that stand one inside the other. The small words do not count. "For every $x$ there is a $y$ further to the right" has the depth $2$.
+Our sentences may speak of the points and of their order. They may use "and", "or", "not", and "for every point" and "there is a point" as often as they like, one inside the other. They may not speak of sets of points, and they have no word for their number. The *depth* of a sentence is the largest number of "for every" and "there is" that stand one inside the other. The small words do not count. "For every $x$ there is a $y$ further to the right" has the depth $2$.
 
 ## Two worlds
 @ When do two worlds satisfy the same sentences?

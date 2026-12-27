@@ -4,7 +4,7 @@ question: What is there at the end of something that has no end?
 subject: Mathematics
 tree: analysis
 needs: >-
-  You need no analysis. A *curve* stands here over the numbers from $0$ to $1$ and has one height $f(x)$ over each of them. It is *continuous* if the heights over $x$ and $y$ differ by as little as one likes, as soon as $x$ and $y$ are close enough. A sum without end *has the value* $a$ if its first $n$ terms together come as close to $a$ as one likes, and stay as close, when $n$ grows. This page tells what happened and gives a reason where one is short. For the rest it links to the parts.
+  You need no analysis. A *curve* stands here over the numbers from $0$ to $1$ and has one height $f(x)$ over each of them. It is *continuous* if the heights over $x$ and $y$ differ by as little as one likes, as soon as $x$ and $y$ are close enough. A sum without end *has the value* $a$ if its first $n$ terms together come as close to $a$ as one likes, and stay as close, when $n$ grows.
 ---
 
 A straight line, one unit long. Put a roof on it, with its top at the height $1$ over the middle. Now there are two straight pieces. Raise the middle of each by a quarter. Then there are four. Raise the middle of each by a quarter of that quarter, and so on.
@@ -13,9 +13,9 @@ A straight line, one unit long. Put a roof on it, with its top at the height $1$
 
 There is no last step. And still one believes that one sees what comes of it.
 
-*Below the picture you can set the number $r$: how high the new roofs are, compared with those of the step before.* The whole page is about this one construction. Its first step raises the middle by $1$, the second raises two middles by $r$, the third raises four by $r^2$. As a sum, it is
+*Below the picture you can set the number $r$: how high the new roofs are, compared with those of the step before.* Everything that follows is about this one construction. Its first step raises the middle by $1$, the second raises two middles by $r$, the third raises four by $r^2$. Over each $x$ the heights add up to
 $$f(x)=s(x)+r\,s(2x)+r^2s(4x)+r^3s(8x)+\dots$$
-Here $s(x)$ is twice the distance from $x$ to the nearest whole number. Between $0$ and $1$ that is the first roof, and $s(2x)$ is two roofs side by side.
+(The sum goes on without end. It *has the value* $a$ if its first $n$ terms together come as close to $a$ as one likes, and stay as close, when $n$ grows.) Here $s(x)$ is twice the distance from $x$ to the nearest whole number. Between $0$ and $1$ that is the first roof, and $s(2x)$ is two roofs side by side.
 
 [[quarter|A quarter]] [[half|A half]] [[root|0.707]] [[one|One]]
 
@@ -51,7 +51,7 @@ Isaac Newton had calculated with slopes since the 1660s, and in 1684 Gottfried W
 
 The staircase shows what he means. None of its steps is the slope at $x$. But the steps over $x$ come close to one number, and this number can be named: it is $4-8x$. The slope of a curve at $x$ is the number to which the slopes of the chords tend, over all intervals that contain $x$ and shrink to it. Nothing has to vanish for that.
 
-The treatise [Going nearer](/treatise/lens) begins here.
+What can be known from looking [nearer and nearer](/treatise/lens) is a treatise of its own.
 
 ## 1822: waves
 @ Can the same curve be made of something else?
@@ -63,14 +63,14 @@ $$\begin{aligned}4x(1-x)&=\frac{32}{\pi^3}\,\Big(\sin\pi x\\&\quad+\frac{\sin3\p
 
 The first wave alone is almost the parabola. In the middle it is too high, by about three hundredths. The second takes a little too much away, and so on in turn. The roofs came from below.
 
-Each roof stands at one place and leaves the rest alone. Each wave goes through the whole length. How one finds the share of each wave, and why together they give the curve back, is told in the treatise [Waves](/treatise/waves).
+Each roof stands at one place and leaves the rest alone. Each wave goes through the whole length. How one finds the share of each wave, and why together they give the curve back, is the subject of [another treatise](/treatise/waves).
 
 Many functions of which nobody had a formula could now be written down, as sums without end. How far can one trust such a sum?
 
 ## 1826: an exception
 @ Does the end have what all the steps have?
 
-In 1821 Augustin-Louis Cauchy had stated as a theorem: if continuous functions are added up, and the sum has a value everywhere, it is continuous. [[#abel]]Five years later Niels Henrik Abel writes in a footnote that this theorem, as it seems to him, ["admits exceptions"](https://archive.org/details/oeuvrescomplete01abelgoog), and he names one:
+A curve is *continuous* if its heights over $x$ and $y$ differ by as little as one likes, as soon as $x$ and $y$ are close enough. In 1821 Augustin-Louis Cauchy had stated as a theorem: if continuous functions are added up, and the sum has a value everywhere, it is continuous. [[#abel]]Five years later Niels Henrik Abel writes in a footnote that this theorem, as it seems to him, ["admits exceptions"](https://archive.org/details/oeuvrescomplete01abelgoog), and he names one:
 $$\sin x-\tfrac12\sin2x+\tfrac13\sin3x-\dots$$
 Every term is a smooth wave. {T: The sum is $\frac x2$ from $-\pi$ to $\pi$, without the ends, and there it is $0$. Then it begins again.} At $\pi$ it jumps.
 
@@ -175,4 +175,4 @@ Each part of the subject is an argument of its own. Two of them are written.
 
 ::treatises
 
-This page has kept to curves over a line. Functions of several variables, functions of a complex variable, and the equations that say how a thing changes from one moment to the next have histories of their own.
+So much came from a curve over a line. Functions of several variables, functions of a complex variable, and the equations that say how a thing changes from one moment to the next have histories of their own.

@@ -13,9 +13,9 @@ Lay dominoes on the board. Each covers two squares side by side, and no two may 
 
 You will probably get to nine, ten or eleven. Can one lay twelve? There are $24$ squares, $12$ dark and $12$ light. If you try for an hour and fail, you know that you have failed, and nothing else.
 
-To show that something is possible, one does it. But how does one show that nothing better is possible? This page follows one answer through dominoes, threads, water, electric current, walls and games. *Whoever wants the best has an opponent on the other side, who wants something else. When the two meet, both are finished.*
+To show that something is possible, one does it. But how does one show that nothing better is possible? There is one answer for dominoes, threads, water, electric current, walls and games. *Whoever wants the best has an opponent on the other side, who wants something else. When the two meet, both are finished.*
 
-Under the picture you see the two sides at every place of this page. Red comes from below, and blue from above.
+The two sides stand under every picture. Red comes from below, and blue from above.
 
 ## Dominoes
 @ What does the other side do here?
@@ -98,7 +98,7 @@ $$P=\sum w\cdot\text{drop}^2 .$$
 One can come from below. Send a current of total strength $1$ through the net in any way, as long as nothing is lost at a knot, and compute
 $$Q=\sum\frac{\text{flow}^2}{w} .$$
 
-[[#squeeze]]*Then $\frac1Q$ is at most $P$, whatever one has chosen.* For by the one line, and by Cauchy and Schwarz,
+[[#squeeze]]*Then $\frac1Q$ is at most $P$, whatever one has chosen.* For by the one line, and because the square of a sum of products is at most the product of the two sums of squares (Cauchy and Schwarz),
 $$\begin{aligned}1&=\sum\text{flow}\cdot\text{drop}\\[2pt] &=\sum\frac{\text{flow}}{\sqrt w}\cdot\sqrt w\,\text{drop}\;\le\;\sqrt{Q\,P} .\end{aligned}$$
 Press a knot, and it takes the voltage with which $P$ is smallest: the mean of its neighbours, weighted with the conductances. Press a loop, and a current runs round it that makes $Q$ as small as this loop can. (If the other voltages stay, $P$ depends on $x$, the one at the knot, as $\sum w\,(x-v)^2$ does, where $v$ runs through the neighbours. That is smallest at the weighted mean. If a current $x$ is added round a loop, $Q$ depends on it as $\sum(f\pm x)^2/w$ does, with the flows $f$ on the threads of the loop. That has a smallest value too.) {squeeze} *Knots push the blue number down, and loops push the red one up.*
 

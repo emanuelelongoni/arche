@@ -15,7 +15,7 @@ Each is printed in its own ink, and where all three lie over one another the pap
 
 [[swing|Swing a plane]] [[home|Put them back]]
 
-Now swing a plane. Subtract the first equation from the second, and the second plane is another plane. *The point has not moved.* One can change every equation and never the answer. This page asks how far that goes: what may be changed, and what stays?
+Now swing a plane. Subtract the first equation from the second, and the second plane is another plane. *The point has not moved.* One can change every equation and never the answer. How far does that go: what may be changed, and what stays?
 
 ## The planes swing
 @ What does elimination decide?
@@ -73,7 +73,7 @@ Nobody has said which lamps to press. We only know that nothing prevents it. Kla
 ## Every road, one end
 @ Why does every road lead to the same reduced matrix?
 
-Leave the unknowns away and keep the numbers. An elimination is now a play with the rows of a table. One may add a multiple of one row to another, multiply a row by a number that is not $0$, and exchange rows. Play until the table looks like this: each row that is not all zeros begins with a $1$, farther to the right than the row above, this $1$ stands alone in its column, and rows of zeros lie at the bottom.
+Leave the unknowns away and keep the numbers. An elimination is now a play with the rows of a table, or *matrix*. One may add a multiple of one row to another, multiply a row by a number that is not $0$, and exchange rows. Play until the table looks like this: each row that is not all zeros begins with a $1$, farther to the right than the row above, this $1$ stands alone in its column, and rows of zeros lie at the bottom.
 
 There are many ways to go. On the picture two players begin with one table, and each chooses by chance. So that the numbers stay small, they are counted modulo $5$: only the remainder on division by $5$ is kept, and $1:2$ is $3$, because $2\cdot3=6$.
 

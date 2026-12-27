@@ -15,7 +15,7 @@ A curve, and above it a lens. In the lens one sees a small piece of the curve, e
 
 At first there are hills. Then there is one slope, a little bent. And then a straight line, wherever the point is.
 
-From very far everything looks like a point, and from very near this curve looks like a line. A line through a given point is known by one number. So there is one number for each point of the curve, and this page asks what these numbers are worth. For whoever looks through a lens sees only what is near. How does one come back from there to the whole?
+From very far everything looks like a point, and from very near this curve looks like a line. A line through a given point is known by one number. So there is one number for each point of the curve. What are these numbers worth? Whoever looks through a lens sees only what is near. How does one come back from there to the whole?
 
 ## Straight
 @ When does a curve have a slope?

@@ -27,7 +27,7 @@ So let somebody know the start only to four digits. The first coordinate after t
 ## Forgotten
 @ When does the average over time equal the average over space?
 
-Something has settled. Halfway through the film, hold up a window, and it holds about as much grey as the whole picture does on average. Is that a law? On a square without grain, with all its points, it is. [[#ink]]Pour ink on a region $U$, let the rule run, and look at any region $V$ whose area is not $0$.
+Something has settled. Halfway through the film, hold up a window, and it holds about as much grey as the whole picture does on average. Is that a law? On a square without grain, with all its points, it is. [[#ink]]Pour ink on a region $U$, any set that has an area, let the rule run, and look at any region $V$ whose area is not $0$.
 
 **After many steps the share of ink in $V$ is as near as you like to the share of $U$ in the whole square.** The ink has *mixed*. Through a window that stays where it is, one can no longer see where it was poured. {mixing}
 

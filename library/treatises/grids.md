@@ -13,10 +13,12 @@ The dark dots are its multiples. They are the whole grid once more, turned and s
 
 With these numbers one can calculate and factor as with the integers. But not every grid is so kind. If one takes $\sqrt{-5}$ for $i$, then
 $$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}),$$
-and none of the four factors can be split any further, except by taking out $1$ or $-1$. In the nineteenth century this was a disaster for some proofs. It looks as if numbers were missing. **They are missing, and one can see their multiples all the same.** On this page we find out how many kinds of missing numbers there are, by drawing circles.
+and none of the four factors can be split any further, except by taking out $1$ or $-1$. In the nineteenth century this was a disaster for some proofs. It looks as if numbers were missing. **They are missing, and one can see their multiples all the same.** How many kinds of missing numbers are there? One finds out by drawing circles.
 
 ## Circles
 @ Why does factoring work at all?
+
+To multiply by a complex number $\alpha$ is to turn the plane and to stretch it by $|\alpha|$. We call $N(\alpha)=|\alpha|^2$ the *norm*, so $N(\alpha\beta)=N(\alpha)N(\beta)$.
 
 Let $\alpha\ne0$. Around each multiple of $\alpha$ we draw a disc with the radius $|\alpha|$. *Drag the golden $\alpha$ and the red $\beta$.*
 

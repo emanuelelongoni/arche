@@ -96,7 +96,7 @@ lemma inE (h : E ⊆ S) : val univ S β = 1 ∧ val univ S (eqn 2 A) = 1 ∧
     val univ S (eqn 3 B) = 1 := substitute _ (fun _ hr => kill (h hr))
 
 lemma forward : Up X {β} univ J 6 := by
-  have h0 := start (show Ok X {β} by simp [Ok,Uses,β,X])
+  have h0 := start (show Ok X {β} by simp [Ok,Uses,β,X]; grind)
   have h1 := h0.name (i := 2) (by simp [X]) (show Uses X A by simp [Uses,A,X])
   have h2 := h1.name (i := 3) (by simp [X]) (show Uses (insert 2 X) B by simp [Uses,B,X])
   rw [show insert 3 (insert 2 X) = (univ : Set I) by ext i; fin_cases i <;> simp [X]] at h2
@@ -107,11 +107,11 @@ lemma forward : Up X {β} univ J 6 := by
   exact h5.rel ρ (conjugate _ (kill (by simp)))
 
 lemma backward : Up Y {τ} univ J 6 := by
-  have h0 := start (show Ok Y {τ} by simp [Ok,Uses,τ,Y])
+  have h0 := start (show Ok Y {τ} by simp [Ok,Uses,τ,Y]; grind)
   have h1 : Up Y {τ} Y {ρ,τ} 1 := by
     obtain ⟨e,c,m⟩ := addRel h0.1 (show Uses Y ρ by simp [Uses,ρ,Y])
       (conjugate _ (kill (Set.mem_singleton τ)))
-    exact ⟨by simp [Ok,Uses,ρ,τ,Y],Subset.rfl,e,c,m⟩
+    exact ⟨by simp [Ok,Uses,ρ,τ,Y]; grind,Subset.rfl,e,c,m⟩
   have h2 := h1.name (i := 1) (by simp [Y]) (show Uses Y V by simp [Uses,V,Y])
   have h3 := h2.name (i := 0) (by simp [Y]) (show Uses (insert 1 Y) U by simp [Uses,U,Y])
   rw [show insert 0 (insert 1 Y) = (univ : Set I) by ext i; fin_cases i <;> simp [Y]] at h3
@@ -121,3 +121,37 @@ lemma backward : Up Y {τ} univ J 6 := by
   have h6 := h5.rel (eqn 3 B) (inE ((subset_insert _ _).trans (subset_insert _ _))).2.2
   rwa [show insert (eqn 3 B) (insert (eqn 2 A) (insert β E)) = J by
     ext; simp only [E,J,mem_insert_iff,mem_singleton_iff]; tauto] at h6
+
+def Claim : Prop :=
+  ∃ e, Chain X {β} Y {τ} 12 e ∧
+    e (gen X {β} 0) = (gen Y {τ} 3)⁻¹ * gen Y {τ} 2 ∧
+    e (gen X {β} 1) = (gen Y {τ} 2)⁻¹ * (gen Y {τ} 3)^2 ∧
+    e.symm (gen Y {τ} 2) = gen X {β} 0 * gen X {β} 1 * gen X {β} 0 ∧
+    e.symm (gen Y {τ} 3) = gen X {β} 0 * gen X {β} 1
+
+theorem certificate : Claim := by
+  obtain ⟨f,c,m⟩ := forward.2.2
+  obtain ⟨g,d,n⟩ := backward.2.2
+  have x := m 0 (by simp [X])
+  have y := m 1 (by simp [X])
+  have a := n 2 (by simp [Y])
+  have b := n 3 (by simp [Y])
+  have eq {i w} (h : eqn i w ∈ J) : gen univ J i = ev (gen univ J) w := by
+    have r := kill (X := univ) h
+    rwa [val,ev_eqn,inv_mul_eq_one] at r
+  refine ⟨_,c.trans d.symm,?_,?_,?_,?_⟩
+  · apply g.injective
+    rw [MulEquiv.trans_apply,g.apply_symm_apply,x,map_mul,map_inv,b,a]
+    simpa [U] using eq (show eqn 0 U ∈ J by simp [J])
+  · apply g.injective
+    rw [MulEquiv.trans_apply,g.apply_symm_apply,y,map_mul,map_inv,map_pow,b,a]
+    simpa [V,sq] using eq (show eqn 1 V ∈ J by simp [J])
+  · apply f.injective
+    rw [MulEquiv.symm_trans_apply,MulEquiv.symm_symm,f.apply_symm_apply,a,map_mul,map_mul,x,y]
+    simpa [A,mul_assoc] using eq (show eqn 2 A ∈ J by simp [J])
+  · apply f.injective
+    rw [MulEquiv.symm_trans_apply,MulEquiv.symm_symm,f.apply_symm_apply,b,map_mul,x,y]
+    simpa [B] using eq (show eqn 3 B ∈ J by simp [J])
+
+end
+end Arche.Lessons.Astra.FreeTietze1.TrefoilMoves

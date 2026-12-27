@@ -129,6 +129,7 @@ lemma swap (f : A → G) (x : A) (b : Bool) (u v : W A) :
         (ev f u)⁻¹ * ev f (single x false u v) * ev f u := by
       simp [solve,single,ev_append,mul_assoc]
     rw [e]
+    rw [mul_assoc,inv_mul_eq_one,eq_comm,← one_mul (ev f u)]
     simp
   · have e : ev f (eqn x (solve true u v)) =
         ev f v * (ev f (single x true u v))⁻¹ * (ev f v)⁻¹ := by
@@ -145,12 +146,41 @@ lemma closure {s t : W A}
     rintro _ ⟨r,hr,rfl⟩
     by_cases rs : r = s
     · subst r
-      rw [← PresentedGroup.mk_eq_one_iff,← val_mk,e]
+      apply PresentedGroup.mk_eq_one_iff.mp
+      rw [← val_mk,e]
       exact kill (mem_insert _ _)
     · exact subset_normalClosure ⟨r,Or.inr ⟨hr,rs⟩,rfl⟩
   · apply normalClosure_le_normal
     rintro _ ⟨r,hr,rfl⟩
     rcases hr with rfl|hr
-    · rw [← PresentedGroup.mk_eq_one_iff,← val_mk,← e]
+    · apply PresentedGroup.mk_eq_one_iff.mp
+      rw [← val_mk,← e]
       exact kill hs
     · exact subset_normalClosure ⟨r,hr.1,rfl⟩
+
+theorem certificate (ok : Ok X R) (hx : x ∈ X) :
+    (∀ w, Uses (X \ {x}) w → eqn x w ∈ R → ∃ σ, Specifies X R x w σ) ∧
+    (∀ (u v : W A) (b : Bool), Uses (X \ {x}) u → Uses (X \ {x}) v →
+      single x b u v ∈ R →
+      let s := single x b u v
+      let w := solve b u v
+      let t := eqn x w
+      let S := insert t (R \ {s})
+      Uses (X \ {x}) w ∧ val X {s} t = 1 ∧ val X {t} s = 1 ∧
+      Subgroup.normalClosure (rels X R) = Subgroup.normalClosure (rels X S) ∧
+      ∃ σ, Specifies X S x w σ) := by
+  refine ⟨fun _ hw h => general ok hx hw h,?_⟩
+  intro u v b hu hv hs s w t S
+  have hw := solve_uses b hu hv
+  have e (T) : val X T s = 1 ↔ val X T t = 1 := swap _ _ _ _ _
+  refine ⟨hw,(e _).mp (kill (mem_singleton s)),(e _).mpr (kill (mem_singleton t)),
+    closure hs e,general ?_ hx hw (mem_insert _ _)⟩
+  rintro r (rfl|hr)
+  · intro p hp
+    rcases List.mem_cons.mp hp with rfl|hp
+    · exact hx
+    · exact (hw _ hp).1
+  · exact ok _ hr.1
+
+end
+end Arche.Lessons.Astra.FreeTietze1.ElimWords

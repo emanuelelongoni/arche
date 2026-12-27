@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-only-second-dual-come" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.second.baskets-and-prices/checks/
 mathematics: dev.lin.dual.second.baskets-and-prices/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,11 @@ $$E_V(v)(f) = f(v) \qquad \text{for } f \in V^* .$$
 Let $V$ be a vector space over a field $K$, of any dimension. For every $v \in V$ the map $E_V(v)$ is linear, so it is in the *second dual* $V^{**} = (V^*)^*$. And the map $E_V : V \to V^{**}$ is linear.
 :::
 
+:::aloud
+$V^{**}$ | V star star, or: the second dual of V
+$E_V(v)(f)$ | E V of v, taken at f
+:::
+
 :::pause
 Two things are claimed here. Which equation shows that $E_V(v)$ is linear, and which that $E_V$ is linear? Which of the two uses that the elements of $V^*$ are linear?
 +++
@@ -65,6 +71,8 @@ Let $V$ be a vector space of finite dimension over a field. Then the evaluation 
 For the last line compare both sides at $b_i$. Each gives the functional on $V^*$ with the value $1$ at $b_i^*$ and $0$ at the other $b_j^*$.
 
 This line is a small wonder. Copy a basket into a price list, with some units. Copy this price list again, with the units that belong to it. Each step depends on the units, and the result does not. The million of the first step is undone by a millionth in the second.
+
+::live lin-dual/copy
 
 ::drills evaluate
 
@@ -96,6 +104,11 @@ Now test the first dual in the same way. Suppose that for each real space $V$ of
 
 :::atom cat.bidual.detour | Can all spaces be matched with their duals at once?
 For every finite-dimensional real vector space $V$ one can choose an isomorphism $\varphi_V : V \to V^*$ in such a way that $f^* \circ \varphi_W \circ f = \varphi_V$ for every linear map $f : V \to W$ between such spaces.
+:::
+
+:::aloud
+$\varphi_V$ | phi V
+$f^* \circ \varphi_W \circ f$ | first f, then phi W, then f star
 :::
 
 :::pause

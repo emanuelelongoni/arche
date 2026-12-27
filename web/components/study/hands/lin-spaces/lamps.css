@@ -1,48 +1,3 @@
-.lamps {
-  max-width: 480px;
-  margin-inline: auto;
-}
-.lamps .cord {
-  fill: none;
-  stroke: var(--ink-3);
-  stroke-width: 3.5;
-}
-.lamps .cord--no {
-  stroke: var(--ink-5);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 7;
-}
-.lamps .cord__hit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 26;
-}
-.lamps .lamp {
-  fill: var(--field);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
-.lamps .lamp__glow {
-  fill: var(--fruit);
-}
-.lamps .lamp__below {
-  fill: var(--ink-4);
-}
-.lamps .tie {
-  cursor: pointer;
-}
-.lamps .tie:focus {
-  outline: none;
-}
-.lamps .tie:hover .cord,
-.lamps .tie:focus-visible .cord {
-  stroke: var(--canopy);
-  stroke-width: 5;
-}
-.lamps .tie:is(:hover, :focus-visible) .lamp {
-  stroke: var(--canopy);
-  stroke-width: 5;
-}
 .pulls {
   display: grid;
   gap: 9px;
@@ -76,7 +31,4 @@
 .tied {
   white-space: nowrap;
   font-feature-settings: "lnum";
-}
-.lamps .lamp__no {
-  pointer-events: none;
 }

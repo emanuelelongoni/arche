@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-subspace-become-among-measurements" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.annihilator.equations-of-a-subspace/checks/
 mathematics: dev.lin.dual.annihilator.equations-of-a-subspace/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -30,9 +31,16 @@ Let $V$ be a vector space over a field $K$, let $V^*$ be its space of linear fun
 $$X^0 = \{ k \in V^* : k(x) = 0 \text{ for all } x \in X \} .$$
 :::
 
+:::aloud
+$X^0$ | X nought, or: the annihilator of X
+$k \in V^*$ | k in V star
+:::
+
 The equations of a set of vectors can be added and scaled. So $X^0$ is always a *subspace* of $V^*$, even if $X$ is only a set. And it does not notice whether $X$ or [its span](/read/dev.lin.spaces.span.what-is-reached) is given: what vanishes at $u$ and at $w$ vanishes at every $au + bw$.
 
 In the opening, two vectors span a plane $U$ in the space $\mathbb{R}^3$, and $U^0$ is a line in the dual space.
+
+::live lin-dual/own-equations
 
 ::drills equations
 
@@ -58,6 +66,8 @@ The second part follows at once, since every vector outside of $W$ is found out.
 So nothing is lost. From its equations a subspace comes back complete, and no stranger slips in. This holds in every dimension.
 
 To prove that $v$ is *not* in a span one might fear that one has to try all combinations. One measurement is enough. For example $(1, 0, 0)$ is not a combination of $(1, 1, 0)$ and $(0, 1, 1)$, because $x - y + z$ is $0$ at both and $1$ at $(1, 0, 0)$. Anybody can check this in a moment.
+
+::live lin-dual/own-equations show=stranger
 
 ## A single equation
 
@@ -102,6 +112,8 @@ We have met this in another dress. Collect the measurements into one map $T(v) =
 
 So "follows from" and "is a combination of" are the same for such equations. The first speaks of all solutions, perhaps infinitely many. The second is a short calculation.
 
+::live lin-dual/own-equations show=follows
+
 ::drills follows
 
 ## Two ladders
@@ -117,6 +129,11 @@ Let $V$ be a vector space of finite dimension over a field, and let $U$ and $W$ 
 - $\dim U^0 = \dim V - \dim U$ and $\dim F_0 = \dim V - \dim F$.
 - $(U^0)_0 = U$ and $(F_0)^0 = F$. So $U \mapsto U^0$ is a bijection from the subspaces of $V$ to the subspaces of $V^*$, and [it reverses inclusions][^ladders].
 - $(U + W)^0 = U^0 \cap W^0$ and $(U \cap W)^0 = U^0 + W^0$.
+:::
+
+:::aloud
+$F_0$ | F, lower nought
+$(U^0)_0 = U$ | U nought, lower nought, is U
 :::
 
 [^ladders]: ![ladders]

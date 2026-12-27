@@ -3,69 +3,12 @@
 import { useState } from "react";
 import { Choose, Mixed, Scrub } from "../kit";
 import { q, type Q } from "../lin-shared/exact";
+import { Lamps } from "../lin-shared/lamps";
 import { Combination, Ratio, and } from "../lin-shared/parts";
 import { NETS, join, reach, state, type Net } from "./network";
 import "./lamps.css";
 
-const [W, H] = [480, 380];
-/** The lamps stand on a circle; the first one is at the top, or two are if there are four. */
-const spot = (i: number, n: number) => {
-  const a = -Math.PI / 2 + ((i + (n === 4 ? -0.5 : 0)) * 2 * Math.PI) / n;
-  // Rounded, so that the page and the server write the same numbers.
-  return [W / 2 + Math.cos(a) * 140, (n === 3 ? 215 : 190) + Math.sin(a) * 140].map((v) => Math.round(v * 10) / 10);
-};
-const press = (f: () => void) => ({
-  role: "button",
-  tabIndex: 0,
-  onClick: f,
-  onKeyDown: (e: React.KeyboardEvent) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    e.preventDefault();
-    f();
-  },
-});
 const NAMES = "abc";
-
-function Lamps({ net, lit, edge, lamp, marks }: { net: Net; lit: Q[]; edge?: (a: number, b: number) => void; lamp?: (i: number) => void; marks?: Q[] }) {
-  const all = Array.from({ length: net.n }, (_, i) => i);
-  const pairs = edge ? all.flatMap((a) => all.slice(a + 1).map((b) => [a, b] as [number, number])) : net.edges;
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="art art--square lamps" role="group" aria-label="The lamps and their connections">
-      {pairs.map(([a, b]) => {
-        const [p, r] = [spot(a, net.n), spot(b, net.n)];
-        const on = net.edges.some(([x, y]) => x === a && y === b);
-        const d = `M${p}L${r}`;
-        return (
-          <g key={`${a}${b}`} className={edge && "tie"} {...(edge && { ...press(() => edge(a, b)), "aria-pressed": on, "aria-label": `Connection between lamp ${a + 1} and lamp ${b + 1}` })}>
-            <path d={d} className={on ? "cord" : "cord cord--no"} />
-            {edge && <path d={d} className="cord__hit" />}
-          </g>
-        );
-      })}
-      {all.map((i) => {
-        const [x, y] = spot(i, net.n);
-        const v = lit[i][0] / lit[i][1];
-        const off = 48;
-        const m = marks?.[i];
-        return (
-          <g key={i} className={lamp && "tie"} {...(lamp && { ...press(() => lamp(i)), "aria-pressed": v !== 0, "aria-label": `Lamp ${i + 1}` })}>
-            <circle cx={x} cy={y} r={26} className="lamp" />
-            <circle cx={x} cy={y} r={26} className={v < 0 ? "lamp__below" : "lamp__glow"} style={{ opacity: Math.min(1, Math.abs(v)) }} />
-            <text x={x} y={y + 6} className="lamp__no">
-              {i + 1}
-            </text>
-            {m && m[0] !== 0 && (
-              <text x={x + ((x - W / 2) / 140) * off} y={y + ((y - (net.n === 3 ? 215 : 190)) / 140) * off + 7} className="cap">
-                {m[0] < 0 ? "−1" : "+1"}
-              </text>
-            )}
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
 const TRIANGLE = NETS[0].net;
 /** The three lamps of the opening, with switches or with dials. */
 function Three({ dials }: { dials: boolean }) {

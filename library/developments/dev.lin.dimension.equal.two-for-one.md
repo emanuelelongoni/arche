@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-equal-dimension-buy" of the inquiry "dimension" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dimension.equal.two-for-one/checks/
 mathematics: dev.lin.dimension.equal.two-for-one/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -32,6 +33,8 @@ There is a polynomial for *every* choice of five rational values. [No formula wa
 
 [^curve]: ![curve]
   The only polynomial of degree at most $4$ through the five points. In this case it is $x^4 - \tfrac{47}{6}x^3 + 19x^2 - \tfrac{85}{6}x + 3$.
+
+::live lin-dimension/own-points
 
 :::atom lin.dimension.injective-iff-surjective | Between spaces of equal finite dimension, injective means surjective
 Let $V$ and $W$ be vector spaces over a field with $\dim V = \dim W = n$ finite, and let $T : V \to W$ be linear. Then the following are equivalent.
@@ -79,6 +82,13 @@ $$\dim V = \dim \ker T + \dim \operatorname{im} T .$$
 :::
 
 The dimension of the image is called the *rank* of $T$.
+
+:::aloud
+$\ker T$ | the kernel of T
+$\operatorname{im} T$ | the image of T
+:::
+
+::live lin-dimension/own-balance
 
 So the dimension of $V$ is divided into two parts: what is lost, and what arrives. The space $Y$ does not occur in the formula: it may be as large as you like.
 

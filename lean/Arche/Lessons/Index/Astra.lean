@@ -92,6 +92,10 @@ import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave
 import Arche.Lessons.Astra.ClaimsCatBidualDual1.Binary
 import Arche.Lessons.Astra.ClaimsCatBidualDual1.Dimension
 import Arche.Lessons.Astra.ClaimsCatBidualDual1.Plane
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Arrow
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Fixed
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Lists
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Additive
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Baire
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Ruler
@@ -356,6 +360,12 @@ import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Operators
 import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Patterns
 import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Plane
 import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.RationalAndRotation
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Basis
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Big
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Mirror
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Plane
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Range
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Rooms
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Maps
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Questions
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Statistics

@@ -18,7 +18,7 @@ theorem certificate (h : Solution f (Ico 0 T) u D) (y t : ℝ) (ht : 0 ≤ t) (h
   simp only [h.initial] at d
   have chain (s : ℝ) (hs : s ∈ Icc 0 t) :
       D (y+s*f y,s) (1,0) * (1+s*deriv f y) = deriv f y := by
-    have he : (fun x => u (x,s)) ∘ (fun z => z+s*f z) = f :=
+    have he : (fun x => u (x,s)) ∘ ((fun z => z) + fun z => s*f z) = f :=
       funext fun z => travel h z s hs.1 (fun _ hr => ⟨hr.1,hr.2.trans_lt (hs.2.trans_lt htT)⟩)
     have dg := (hasDerivAt_id' y).add (d.differentiableAt.hasDerivAt.const_mul s)
     have dh := (horizontal h (y+s*f y) s ⟨hs.1,hs.2.trans_lt htT⟩).comp y dg

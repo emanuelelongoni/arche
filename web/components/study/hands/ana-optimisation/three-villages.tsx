@@ -43,7 +43,7 @@ export default function ThreeVillages() {
       <p>Drag the well, the full point, until the pipes are as short as possible. The broken line shows which way the three strings pull it, and how hard. The villages can be moved too. Begin with</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.v.every((p, i) => p[0] === v[i][0] && p[1] === v[i][1]))} on={(i) => own.set({ v: GIVEN[i].v, x: [4.6, 3.6] })} label="Three villages" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 580 460" className="art art--square" role="img" aria-label="Three villages, a well, and a pipe to each village">
+        <svg ref={svg} viewBox="0 0 580 460" className="art art--square" role="group" aria-label="Three villages, a well, and a pipe to each village">
           {v.map((p, i) => (
             <path key={i} className="land land--high" d={`M${X(x[0])} ${Y(x[1])}L${X(p[0])} ${Y(p[1])}`} />
           ))}

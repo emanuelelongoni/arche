@@ -47,7 +47,7 @@ function Correct() {
       <p>Drag the ring to the place where you want the hand. The pale arm is the beginning, and every correction uses the matrix of that position. Begin with an elbow that is</p>
       <Choose names={BEGIN.map((b) => b.name)} at={BEGIN.findIndex((b) => b.bend === bend)} on={(i) => own.set({ bend: BEGIN[i].bend, n: 1 })} label="The bend of the elbow at the beginning" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label="An arm seen from above, and the place that its hand should reach">
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label="An arm seen from above, and the place that its hand should reach">
           <Reach />
           <Limbs at={from} pale />
           {now && <Limbs at={now} />}
@@ -125,7 +125,7 @@ function Field() {
     <>
       <p>Now bend the elbow yourself: drag the hand. The coloured field shows where the hand can go if each angle changes by at most 7 degrees.</p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The arm with a bend of ${look} degrees, and the field in which its hand can move`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The arm with a bend of ${look} degrees, and the field in which its hand can move`}>
           <Reach />
           <Limbs at={at} />
           <path className="patch" d={`M${field.map(P).join("L")}Z`} />

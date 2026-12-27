@@ -45,7 +45,7 @@ export default function OwnPath() {
       <p>Walk along the path: drag the full point. The three rings bend the path. Or take one that leads</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.at.every((a, i) => a === at[i]))} on={(i) => own.set({ at: GIVEN[i].at })} label="A path" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 670 450" className="art art--cut" role="img" aria-label="Contour lines of a mountain, a path, and a walker on it">
+        <svg ref={svg} viewBox="0 0 670 450" className="art art--cut" role="group" aria-label="Contour lines of a mountain, a path, and a walker on it">
           {LINES.map((d, i) => (
             <path key={i} className="land" d={d} />
           ))}

@@ -43,7 +43,7 @@ export default function TurnLine() {
       <p>Turn the line. In the coloured strip the ground is lower than at the start, and the second picture shows the ground along your line. Find a line whose stretch is as short as possible. Begin with one that is</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.deg === deg)} on={(i) => (i === 1 ? own.set({ deg: 26.6, least: Math.min(least, stretch(26.6)) }) : turn(GIVEN[i].deg))} label="A line to begin with" />
       <div className="duo duo--even">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square art--cut" role="img" aria-label={`Two parabolas, and a line that rises at ${dec(deg, 1)} degrees`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square art--cut" role="group" aria-label={`Two parabolas, and a line that rises at ${dec(deg, 1)} degrees`}>
           <path className="below" d={`M${[...between(1), ...between(2).reverse()].map(P).join("L")}Z`} />
           <path className="axis" d={`M${P([-1.3, 0])}L${P([1.3, 0])}`} />
           <path className="drawn" d={`M${P([-1.7 * u[0], -1.7 * u[1]])}L${P([1.7 * u[0], 1.7 * u[1]])}`} />

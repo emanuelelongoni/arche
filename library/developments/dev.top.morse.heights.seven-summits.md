@@ -160,6 +160,8 @@ In this argument one sentence is about the island and not about water. Which one
 "A ring of water cuts the dry land in two." On a ball it is true that a closed curve that does not meet itself cuts the surface in two pieces. On the surface of a ring it can fail: a curve once around the ring leaves it in one piece.
 :::
 
+::proofs two-ways
+
 ## The number of a ring
 
 Put [a ring upright][^torus], like a wheel on the road, and let the water rise. It begins at the lowest point. Then it reaches the lower rim of the hole. There it comes from the front and from the back and meets itself, and nothing is cut off. Now two arms of water rise, on the left and on the right. At the upper rim of the hole they meet, and again nothing is cut off. At last it closes over the top.

@@ -36,7 +36,7 @@ export default function HeightLine() {
       <p>Move the point. The strong line has the same height as your point.</p>
       <Choose names={LANDS.map((a) => a.name)} at={land} on={(i) => own.set({ land: i, at: LANDS[i].begin })} label="A landscape" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`Contour lines of ${l.says}, and the one through the point`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`Contour lines of ${l.says}, and the one through the point`}>
           {l.heights.map((k) => (
             <path key={k} className={`land${k < 0 ? " land--low" : ""}`} d={trace(contour(l.f, k, l.box, 56), P)} />
           ))}

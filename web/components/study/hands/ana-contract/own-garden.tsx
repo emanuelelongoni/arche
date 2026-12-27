@@ -32,7 +32,7 @@ export default function OwnGarden() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.w[0] === w[0] && g.w[1] === w[1])} on={(i) => own.set({ w: GIVEN[i].w })} label="A place for the well" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square art--cut" role="img" aria-label="A garden with two fences, a well, and the point of the garden that is nearest to the well">
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square art--cut" role="group" aria-label="A garden with two fences, a well, and the point of the garden that is nearest to the well">
           <rect className="meadow" x={-10} y={Y(2)} width={X(2 + t) + 10} height={460} />
           <path className="fence" data-on={now.prices[0] > 0 || undefined} d={`M${X(2 + t)} ${Y(2)}V470`} />
           <path className="fence" data-on={now.prices[1] > 0 || undefined} d={`M-10 ${Y(2)}H${X(2 + t)}`} />

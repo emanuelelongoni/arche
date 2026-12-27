@@ -119,14 +119,13 @@ piles:
     - It does not become larger, but it may stay the same.
     - It may become larger, since the new result has an error too.
     notes:
-    - What if the new result contains only $\beta_2$?
+    - What if each number was measured alone, and now $\beta_2$ is measured alone once more?
     - ''
     - One is free to give the new result the weight $0$.
     answer: 1
     explanation: 'Every old list is still allowed: give the new result the weight $0$. So the least variance cannot grow.
       It can stay the same, for example if one had measured $\beta_1$ alone and $\beta_2$ alone, and the new result measures
-      $\beta_2$ again. The mean of the estimate must be $\beta_1$ for all $\beta_2$, and the new column for $\beta_2$ brings
-      nothing about $\beta_1$.'
+      $\beta_2$ again. Then the only old result that contains $\beta_1$ must have the weight $1$, so no list is shorter than the one with $0$ for the other two results.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Plans.lean
@@ -217,8 +216,7 @@ piles:
     - 2
     explanation: 'The first and the third are the theorem of Gauss and Markov: the variance is $\sigma^2\|a_0\|^2 + \sigma^2\|a
       - a_0\|^2$, and the second term is $0$ only for $a = a_0$. The constant estimate $0$ is linear, with the weights $0$,
-      and has the variance $0$. For three errors spread evenly over an interval, the middle between the smallest and the
-      largest result has a smaller variance than the average.'
+      and has the variance $0$. For three measurements of the same number with independent errors, spread evenly from $-1$ to $1$, the middle between the smallest and the largest result is unbiased and has the variance $\frac{1}{10}$. The average has $\frac19$.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Best.lean

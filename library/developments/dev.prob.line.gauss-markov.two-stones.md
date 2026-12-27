@@ -39,11 +39,11 @@ The variance is halved, for *both* stones. The balance has not become better, an
 
 ## Uncertainty is a length
 
-Each estimate so far was a sum of the results with certain factors. Call these factors the *weights* of the estimate, and write them as a vector $a$. Let there be $n$ results $Y_1, \dots, Y_n$ with errors as above. The estimate is $a_1Y_1 + \dots + a_nY_n$, and its error is $a_1\varepsilon_1 + \dots + a_n\varepsilon_n$. When this is squared, the products of different errors have the mean $0$. What remains is
+Each estimate so far was a sum of the results with certain factors. Call these factors the *weights* of the estimate, and write them as a vector $a$. Let there be $n$ results $Y_1, \dots, Y_n$ with errors as above. The estimate is $a_1Y_1 + \dots + a_nY_n$ with fixed weights, and it differs from its mean by $a_1\varepsilon_1 + \dots + a_n\varepsilon_n$. If the mean is the number that one wants to know, this is the error of the estimate. When it is squared, the products of different errors have the mean $0$. What remains is
 
 $$\text{variance} = \sigma^2\,(a_1^2 + \dots + a_n^2) = \sigma^2\,\|a\|^2 .$$
 
-*So the uncertainty of an estimate is the length of its list of weights.* For one stone at a time the list for $\beta_1$ was $(1, 0)$. With both stones it was $\left(\frac12, \frac12\right)$, and [this is shorter][^shorter].
+*So the uncertainty of an estimate, its standard deviation, is $\sigma$ times the length of its list of weights.* For one stone at a time the list for $\beta_1$ was $(1, 0)$. With both stones it was $\left(\frac12, \frac12\right)$, and [this is shorter][^shorter].
 
 [^shorter]: ![shorter]
   Two lists of weights. The first one has the length $1$, the second one $\frac{1}{\sqrt2}$.
@@ -111,7 +111,7 @@ $$\operatorname{Var}(a^{\mathsf T}Y) = \sigma^2\|a_0\|^2 + \sigma^2\|a - a_0\|^2
 So among all unbiased estimates that are linear in $Y$, the one by least squares has the least variance.
 :::
 
-When one looks for the best solution of a system without a solution, squares are [a choice][^earlier] that makes the calculation easy. Here they have a reason. The variance of a sum of uncorrelated numbers is a sum of squares, and so it is a length in the sense of Pythagoras. *The right angle in the space of the data comes from errors that are uncorrelated.*
+When one looks for the best solution of a system without a solution, squares are [a choice][^earlier] that makes the calculation easy. Here they have a reason. The variance of a weighted sum of uncorrelated numbers with the same variance $\sigma^2$ is $\sigma^2$ times a sum of squares, and so it is a squared length in the sense of Pythagoras. *The right angle in the space of the data comes from errors that are uncorrelated and have the same variance.*
 
 [^earlier]: One could also make the sum of the errors without their signs least. As a rule this gives another line.
 
@@ -201,7 +201,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If the errors are uncorrelated and have the same variance, the standard deviation of a weighted sum is $\sigma$ times the length of the list of weights.
 - All unbiased lists have the same shadow on the space of the model. This shadow is the shortest of them, and it belongs to least squares.
-- How sure an estimate will be is decided by the plan of the experiment, before the results are there.
+- The variance of the least squares estimate is a multiple of $\sigma^2$. The plan of the experiment decides which multiple, before the results are there.
 - Ask what was compared. "Best" means here: among the linear unbiased estimates.
 :::
 
@@ -246,7 +246,7 @@ Divide each result by something, so that all errors have the same variance.
 :::
 
 :::write lines-that-cross proof | Two ways to know a line
-At the places $-1$, $0$, $1$ one measures the heights of a line $y = c + dx$.
+At the places $-1$, $0$, $1$ one measures the heights of a line $y = c + dx$. The errors are as in the text, with $\sigma > 0$.
 
 (a) Find the weights of the least squares estimates of $c$ and of $d$.
 
@@ -260,5 +260,5 @@ Two sums $a^{\mathsf T}Y$ and $a'^{\mathsf T}Y$ are uncorrelated exactly if $a^{
 
 (b) The mean of the product of the errors $a^{\mathsf T}\varepsilon$ and $a'^{\mathsf T}\varepsilon$ is $\sigma^2a^{\mathsf T}a'$, because only the products $\varepsilon_i\varepsilon_i$ have a mean different from $0$. Here $a^{\mathsf T}a' = 0$.
 
-(c) The height above $0$ is the height above the centre $1$ minus the slope. So its weights are $\left(\frac13, \frac13, \frac13\right) - \left(-\frac12, 0, \frac12\right) = \left(\frac56, \frac13, -\frac16\right)$. The product with $\left(-\frac12, 0, \frac12\right)$ is $-\frac5{12} - \frac1{12} = -\frac12$. So the covariance is $-\frac12\sigma^2$. The product of the two errors is negative on average: a line that is too steep passes through the centre at about the right height, and so it lies too low at $0$. This is a statement about a mean. How likely each sign is depends on the law of the errors.
+(c) The height above $0$ is the height above the centre $1$ minus the slope. So its weights are $\left(\frac13, \frac13, \frac13\right) - \left(-\frac12, 0, \frac12\right) = \left(\frac56, \frac13, -\frac16\right)$. The product with $\left(-\frac12, 0, \frac12\right)$ is $-\frac5{12} - \frac1{12} = -\frac12$. So the covariance is $-\frac12\sigma^2$. The error of the height at $0$ is the error of the height at $1$ minus the error of the slope. The first of these is uncorrelated with the error of the slope. So the covariance is minus the variance of the slope, and the product of the two errors is negative on average. This is a statement about a mean. How likely each sign is depends on the law of the errors.
 :::

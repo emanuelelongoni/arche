@@ -246,7 +246,7 @@
         ];
       }
       const stands = text && ({ approved: "Approved", back: `Sent back with ${many(open, "comment")}`, rejected: "Rejected" }[text.standing]
-        ?? `${text.rests ? "Being reworked" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.checks.lacks.length ? "Not finished" : "Finished checks"} · ${left} left`);
+        ?? `${text.rests ? "Being reworked" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.checks.lacks.length ? "Not finished" : "Finished"} · ${left} left`);
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
         text && h("button.word", { "aria-expanded": String(this.panel === "checks"), title: "What Lean has certified, and where Astra's review stands", onclick: () => this.show("checks") }, text.changes ? "Changes" : "Checks", h("i", {}, text.checks.lacks.length ? "!" : "✓")),

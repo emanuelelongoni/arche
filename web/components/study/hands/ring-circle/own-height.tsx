@@ -30,7 +30,7 @@ function Cut({ c, round }: { c: number; round: boolean }) {
       {round && r > 0 && <ellipse cx={C} cy={y} rx={r} ry={r * 0.2} className="chord-a" style={{ strokeWidth: 4 }} />}
       {!round && r > 0 && [-r, r].map((x) => <circle key={x} cx={C + x} cy={y} r={6} className="bar" />)}
       {Math.abs(c) === 1 && <circle cx={C} cy={y} r={6} className="bar" />}
-      <Grip svg={svg} x={round ? 248 : 266} y={y} now={c} says={`the height ${signed(c)}`} kind="b" label={round ? "Height of the plane" : "Height of the line"} move={(_, q) => put((C - q) / R)} nudge={(d) => put(c + d / 4)} />
+      <Grip svg={svg} x={round ? 248 : 266} y={y} now={c} min={-1.5} max={1.5} says={`the height ${signed(c)}`} kind="b" label={round ? "Height of the plane" : "Height of the line"} move={(_, q) => put((C - q) / R)} nudge={(d) => put(c + d / 4)} />
       <text x={C} y={290} className="cap">
         {round ? "sphere" : "circle"}
       </text>

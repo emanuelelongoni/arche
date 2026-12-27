@@ -60,8 +60,8 @@ export default function OwnAngle() {
           <text x={at(w, R + 26)[0]} y={at(w, R + 26)[1] + 6} className="cap">
             w
           </text>
-          <Grip svg={svg} x={at(one, R)[0]} y={at(one, R)[1]} now={one * 2.5} says={degrees(one)} kind="a" label="The angle that is the 1" move={(x, y) => own.set({ one: near(x, y, 1) })} nudge={(d) => own.set({ one: mod(one + d, TURN) })} />
-          <Grip svg={svg} x={at(w, R)[0]} y={at(w, R)[1]} now={w * 2.5} says={degrees(w)} kind="b" label="The product w" move={pullW} nudge={(d) => own.set({ w: mod(w + d, TURN) })} />
+          <Grip svg={svg} x={at(one, R)[0]} y={at(one, R)[1]} now={one * 2.5} min={0} max={360} says={degrees(one)} kind="a" label="The angle that is the 1" move={(x, y) => own.set({ one: near(x, y, 1) })} nudge={(d) => own.set({ one: mod(one + d, TURN) })} />
+          <Grip svg={svg} x={at(w, R)[0]} y={at(w, R)[1]} now={w * 2.5} min={0} max={360} says={degrees(w)} kind="b" label="The product w" move={pullW} nudge={(d) => own.set({ w: mod(w + d, TURN) })} />
         </svg>
         <Say high="13em">
           <p className="big">{sum === t ? "The first law is content. The second is not." : sum === 0 ? "The second law is content. The first is not." : "Neither law is content."}</p>

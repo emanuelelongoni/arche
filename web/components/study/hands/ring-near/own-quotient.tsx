@@ -67,7 +67,7 @@ export default function OwnQuotient({ ring = "five" }: { ring?: "five" | "ninete
               2z
             </text>
           )}
-          <Grip svg={svg} x={X(z.x)} y={Y(z.y)} now={right} says={`${right} to the right, ${s} rows up`} kind="a" label="The quotient z" move={(x, y) => put((x - W / 2) / S, (H / 2 - y) / S / r.w[1])} nudge={(d, up) => put(right + (up ? 0 : d * 0.05), s + (up ? d * 0.025 : 0))} />
+          <Grip svg={svg} x={X(z.x)} y={Y(z.y)} now={right} min={-1} max={1} says={`${right} to the right, ${s} rows up`} kind="a" label="The quotient z" move={(x, y) => put((x - W / 2) / S, (H / 2 - y) / S / r.w[1])} nudge={(d, up) => put(right + (up ? 0 : d * 0.05), s + (up ? d * 0.025 : 0))} />
           <text x={X(z.x) - 20} y={Y(z.y) + 6} className="cap">
             z
           </text>

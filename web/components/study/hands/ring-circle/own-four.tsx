@@ -71,7 +71,7 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
             );
           })}
           {p.map((k, i) => (
-            <Grip key={i} svg={svg} x={at(k)[0]} y={at(k)[1]} now={k * 15} says={degrees(k)} kind={show === "pieces" || w.indexOf(k) < 2 ? "a" : "b"} label={`Point ${i + 1}`} move={(x, y) => move(i, Math.round((Math.atan2(C - y, x - C) / (2 * Math.PI)) * PLACES))} nudge={(d) => move(i, k + d)} />
+            <Grip key={i} svg={svg} x={at(k)[0]} y={at(k)[1]} now={k * 15} min={0} max={360} says={degrees(k)} kind={show === "pieces" || w.indexOf(k) < 2 ? "a" : "b"} label={`Point ${i + 1}`} move={(x, y) => move(i, Math.round((Math.atan2(C - y, x - C) / (2 * Math.PI)) * PLACES))} nudge={(d) => move(i, k + d)} />
           ))}
         </svg>
         <svg viewBox={`0 0 ${W} ${H + 26}`} className="art art--square" role="img" aria-label={`The product over one turn. It is 0 at ${and([...new Set(sorted(p))].map(degrees))}.`}>

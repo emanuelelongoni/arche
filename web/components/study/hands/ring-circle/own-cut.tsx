@@ -63,8 +63,8 @@ export default function OwnCut() {
             {n}
           </text>
         )}
-        {s !== null && <Grip svg={svg} x={CX + s * R} y={CY} now={s} kind="b" label="The image on the line" move={(x) => put((x - CX) / R)} nudge={(d) => put(s + d / 4)} />}
-        <Grip svg={svg} x={px} y={py} now={s ?? 0} says={s === null ? "the point q" : `the point with the image ${n}`} kind="a" label="The point of the circle" move={pull} nudge={nudge} />
+        {s !== null && <Grip svg={svg} x={CX + s * R} y={CY} now={s} min={-MOST} max={MOST} kind="b" label="The image on the line" move={(x) => put((x - CX) / R)} nudge={(d) => put(s + d / 4)} />}
+        <Grip svg={svg} x={px} y={py} now={s ?? 0} min={-MOST} max={MOST} says={s === null ? "the point q" : `the point with the image ${n}`} kind="a" label="The point of the circle" move={pull} nudge={nudge} />
       </svg>
       <Say high="7em">
         {s === null ? (

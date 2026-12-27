@@ -40,7 +40,7 @@ export function Heights({ h, on }: { h: (number | null)[]; on?: (i: number, to: 
         ))}
       {h.map((v, i) =>
         on ? (
-          <Grip key={i} svg={svg} x={x(i)} y={y(v)} now={v ?? TOP + 1} says={v === null ? "the coefficient is 0" : `height ${v}`} kind={v === null || below.includes(i) ? "b" : "a"} label={`Height over ${i}`} move={(_, py) => put(i, Math.round((FLOOR - py) / UP))} nudge={(d) => put(i, (v ?? TOP + 1) + d)} />
+          <Grip key={i} svg={svg} x={x(i)} y={y(v)} now={v ?? TOP + 1} min={0} max={i > 0 && i < n ? TOP + 1 : TOP} says={v === null ? "the coefficient is 0" : `height ${v}`} kind={v === null || below.includes(i) ? "b" : "a"} label={`Height over ${i}`} move={(_, py) => put(i, Math.round((FLOOR - py) / UP))} nudge={(d) => put(i, (v ?? TOP + 1) + d)} />
         ) : (
           v !== null && <circle key={i} cx={x(i)} cy={y(v)} r={8} className={below.includes(i) ? "dot-b" : "bar"} />
         ),

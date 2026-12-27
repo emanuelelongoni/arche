@@ -33,7 +33,7 @@ export default function OwnZeros() {
     now[key].map((k, i) => {
       const pile = now[key].slice(0, i).filter((x) => x === k).length;
       const [x, y] = at(k, key === "f" ? R + 22 + 20 * pile : R - 22 - 20 * pile);
-      return <Grip key={`${key}${i}`} svg={svg} x={x} y={y} now={k * 15} says={degrees(k)} kind={key === "f" ? "a" : "b"} label={`Zero ${i + 1} of ${key}`} move={(px, py) => move(key, i, Math.round((Math.atan2(C - py, px - C) / (2 * Math.PI)) * PLACES))} nudge={(d) => move(key, i, k + d)} />;
+      return <Grip key={`${key}${i}`} svg={svg} x={x} y={y} now={k * 15} min={0} max={360} says={degrees(k)} kind={key === "f" ? "a" : "b"} label={`Zero ${i + 1} of ${key}`} move={(px, py) => move(key, i, Math.round((Math.atan2(C - py, px - C) / (2 * Math.PI)) * PLACES))} nudge={(d) => move(key, i, k + d)} />;
     });
   return (
     <>

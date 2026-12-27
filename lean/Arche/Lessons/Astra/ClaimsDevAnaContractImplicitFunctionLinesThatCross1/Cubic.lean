@@ -49,7 +49,7 @@ lemma allRoots {c x y z : ℝ} (hx : F c x = 0) (hy : F c y = 0) (hz : F c z = 0
     · exact .inl a
     by_cases b : t = y
     · exact .inr (.inl b)
-    exact .inr (.inr (by linarith [triple hx hy ht xy a.symm b.symm, triple hx hy hz xy xz yz]))
+    exact .inr (.inr (by linarith [triple hx hy ht xy (Ne.symm a) (Ne.symm b), triple hx hy hz xy xz yz]))
   · rintro (rfl | rfl | rfl) <;> assumption
 
 theorem certificate :

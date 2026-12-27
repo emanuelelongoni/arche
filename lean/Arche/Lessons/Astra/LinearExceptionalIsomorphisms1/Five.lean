@@ -164,4 +164,61 @@ def action : G →* Perm F where
   map_one' := (allActs 1).choose_spec.unique Acts.one
   map_mul' g h := (allActs _).choose_spec.unique ((allActs g).choose_spec.mul (allActs h).choose_spec)
 
+lemma values : action X = X' ∧ action T = T' ∧ action D = D' :=
+  ⟨(allActs X).choose_spec.unique ax,(allActs T).choose_spec.unique at',
+    (allActs D).choose_spec.unique ad⟩
+
+lemma psl : Nat.card J = 60 ∧ IsSimpleGroup J := by
+  obtain ⟨n,simp⟩ := Orders.tabulated (F := F) (n := 2) (m := 60)
+    (by rw [Nat.card_zmod]; decide)
+  obtain ⟨e⟩ := psl_equiv (F := F)
+  exact ⟨(Nat.card_congr e.toEquiv).symm.trans n,e.symm.isSimpleGroup⟩
+
+lemma sym : Nat.card (Perm F) = 120 := by rw [Nat.card_perm,Nat.card_zmod]; decide
+
+lemma even : J.map action = alternatingGroup F := by
+  have := psl.2
+  let f := action.comp J.subtype
+  have ne : f ⟨X,translation_mem _⟩ ≠ 1 := by
+    change action X ≠ 1
+    rw [values.1]
+    decide
+  have inj := Arche.Lessons.SmallSimple.OneSixtyEight.injective_of_simple f ne
+  have card : Nat.card f.range = 60 :=
+    (Nat.card_congr (MonoidHom.ofInjective inj).toEquiv).symm.trans psl.1
+  have eq : J.map action = f.range := by
+    ext g
+    exact ⟨fun ⟨a,ha,e⟩ => ⟨⟨a,ha⟩,e⟩,fun ⟨a,e⟩ => ⟨a.val,a.property,e⟩⟩
+  rw [eq]
+  apply Perm.eq_alternatingGroup_of_index_eq_two
+  have h := f.range.card_mul_index
+  rw [card,sym] at h
+  omega
+
+lemma bijective : Function.Bijective action := by
+  have card : Nat.card G = 120 := by rw [card_pgl,Nat.card_zmod]
+  have := Nat.finite_of_card_ne_zero (show Nat.card G ≠ 0 by omega)
+  refine (Nat.bijective_iff_surjective_and_card _).mpr ⟨MonoidHom.range_eq_top.mp ?_,card.trans sym.symm⟩
+  have lt : alternatingGroup F < action.range := by
+    refine lt_of_le_not_ge ?_ ?_
+    · rw [← even]
+      rintro _ ⟨g,_,rfl⟩
+      exact ⟨_,rfl⟩
+    intro le
+    have bad := le (show action D ∈ action.range from ⟨_,rfl⟩)
+    rw [values.2.2] at bad
+    change Perm.sign D' = 1 at bad
+    norm_num [D',show (4:F) ≠ 3 by decide,show (2:F) ≠ 4 by decide,
+      show (1:F) ≠ 2 by decide] at bad
+  have lower := card_lt_of_lt lt
+  have h := action.range.card_mul_index
+  rw [sym] at h
+  rw [nat_card_alternatingGroup,Nat.card_zmod,show Nat.factorial 5 / 2 = 60 by decide] at lower
+  apply eq_top_of_card_eq
+  rw [sym]
+  by_cases k : action.range.index ≤ 1
+  · interval_cases l : action.range.index <;> simp_all
+  have := Nat.mul_le_mul_left (Nat.card action.range) (show 2 ≤ action.range.index by omega)
+  omega
+
 end Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Five

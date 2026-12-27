@@ -21,7 +21,7 @@ export function Plane({ label, still = false, children }: { label: string; still
     </svg>
   );
 }
-export const complex = ([x, y]: Point, n = 1) => `${dec(x, n)} ${y < 0 ? "−" : "+"} ${dec(Math.abs(y), n)}i`;
+export const complex = ([x, y]: Point, n = 1) => `${dec(x, n)} ${Number(y.toFixed(n)) < 0 ? "−" : "+"} ${dec(Math.abs(y), n)}i`;
 
 /** A point of the plane that can be pulled, in steps, inside a frame or wherever `keep` puts it. With `turn`, a point of a circle round 0: the arrow keys turn it by so many degrees. */
 export function Hold({ svg, p, set, step = 0.5, one = ONE, kind = "a", label, reach = 3.8, turn, keep = ([x, y]) => [clamp(x, -3.8, 3.8), clamp(y, -2.8, 2.8)] }: { svg: RefObject<SVGSVGElement | null>; p: Point; set: (p: Point) => void; step?: number; one?: number; kind?: "a" | "b"; label: string; reach?: number; turn?: number; keep?: (p: Point) => Point }) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { kept, Scrub } from "../kit";
-import { polar, power, said, size, weight, type Point } from "./loops";
+import { polar, power, size, weight, type Point } from "./loops";
 import { at, complex, CX, CY, Hold, Plane, Said } from "./plane";
 
 const ONE = 104;
@@ -10,7 +10,8 @@ const own = kept({ n: 5, k: 3, z: [0.6, 0.5] as Point });
 /** What the corners of a regular polygon say about a power of z, and where they are wrong. */
 export default function Corners() {
   const { n, k, z } = own.use();
-  const [v, s] = [power(z, k), said(n, k, z)];
+  // The corners give z^(k mod n). Their average, computed as such (`said`), has other rounding errors, and the two could be shown as different where they are equal.
+  const [v, s] = [power(z, k), power(z, k % n)];
   const right = k < n;
   const zero = size(z) === 0 && k % n > 0; // for k ≥ n the only place in the disc where the two agree
   const alike = complex(v, 3) === complex(s, 3);

@@ -41,7 +41,9 @@ private lemma pair {f g : P → ℝ} {A B : P →L[ℝ] ℝ} {p : P} {k : ℝ}
   obtain ⟨s, hs, hs'⟩ := h.approximates_deriv_on_nhds (Or.inr hδ)
   obtain ⟨r, hr, hr'⟩ := Metric.mem_nhds_iff.mp hs
   filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hr)] with u hu'
-  have hsub := hs'.mono (ball_subset_ball (show u ≤ r from le_of_lt hu') |>.trans hr')
+  have sub : ball p u ⊆ s := (ball_subset_ball hu'.le).trans hr'
+  have hsub : ApproximatesLinearOn (fun x => ![f x, g x]) D (ball p u) δ :=
+    fun x hx y hy => hs' x (sub hx) y (sub hy)
   exact ⟨hl _ _ hsub, hu _ _ hsub⟩
 
 theorem factorAtAPoint :

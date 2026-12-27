@@ -28,7 +28,7 @@ lemma size [Finite G.E] (F : Fold f) : Nat.card G.E = Nat.card D.E + 1 := by
       by_cases h : x = F.e'
       · exact ⟨⟨F.e,F.different⟩, (F.edges _ _).mpr (Or.inr (Or.inl ⟨rfl,h⟩))⟩
       · exact ⟨⟨x,h⟩,rfl⟩
-  letI := Fintype.ofFinite G.E
+  let := Fintype.ofFinite G.E
   rw [← Nat.card_congr (Equiv.optionSubtypeNe F.e'), ← Nat.card_congr (Equiv.ofBijective r hr),
     Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_option]
 

@@ -4,6 +4,8 @@ title: If one generator is enough near every point, is one enough?
 status: draft
 commission: the reading "one-generator-everywhere" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.twist.one-for-all/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -121,6 +123,8 @@ In the same way the second column is $\sin\frac t2 \cdot v$. So it is the line [
 
 [^strip]: ![strip]
   At each point of the circle the line at half the angle. Follow the dark end of the line once around, beginning on the right.
+
+::live ring-near/turn
 
 Does the twist show in the ideal? Suppose that one function $g$ in $T$ generates it. Then all of its elements are zero where $g$ is zero, and $g$ is zero where all of them are.
 

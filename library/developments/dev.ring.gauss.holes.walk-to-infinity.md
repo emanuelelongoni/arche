@@ -4,6 +4,8 @@ title: Can one walk to infinity on the Gaussian primes with steps of bounded len
 status: draft
 commission: the reading "can-one-walk-to-infinity" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.holes.walk-to-infinity/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ The [Gaussian primes][^primes] lie in the plane like stones in water. You stand 
 Not very far. The whole island on which you stand has $100$ stones. The farthest are $11 + 4i$ and its images under turns and reflections. After that there is water on all sides.
 
 If you may jump up to $2$, the island has $720$ stones, and the farthest point is $42 + 17i$, again up to turns and reflections. With jumps up to $\sqrt8$ it has $2996$ stones, and one comes to $84 + 41i$.
+
+::live ring-gauss/walk
 
 :::write guess line
 Suppose that you can jump very far, say $1000$. Is there now a way that never ends? Guess, and say what your guess rests on.
@@ -78,6 +82,8 @@ For every real number $R > 0$ there is a Gaussian integer $w$ such that no Gauss
 :::
 
 ::drills lakes
+
+::live ring-gauss/lake
 
 ## Does this stop the walker?
 

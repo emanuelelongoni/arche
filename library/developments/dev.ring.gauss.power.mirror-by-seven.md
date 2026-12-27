@@ -4,6 +4,8 @@ title: What does the $p$-th power do to a Gaussian integer?
 status: draft
 commission: the reading "what-does-the-p-th-power-know" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.power.mirror-by-seven/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -71,6 +73,8 @@ $z^8 = N(z) = 13 = -1$. As $100 = 12 \cdot 8 + 4$, we get $z^{100} = (-1)^{12}\,
 For $p \equiv 1 \pmod 4$ it is even easier. If $z$ has an inverse modulo $p$, one may cancel it in $z^p = z$, and $z^{p-1} = 1$.
 
 ::drills powers
+
+::live ring-gauss/own-power
 
 ## One power, calculated twice
 

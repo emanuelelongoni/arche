@@ -4,6 +4,8 @@ title: Which primes stay prime?
 status: draft
 commission: the reading "which-primes-stay-prime" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.worlds.three-tables/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -109,6 +111,8 @@ The number $7$ has the remainder $3$ modulo $4$. So it gives a field, with $49$ 
 
 ::drills kinds
 
+::live ring-gauss/own-prime
+
 ## Not prime. So is there a factor?
 
 The number $5$ does not stay prime, and indeed $5 = (2 + i)(2 - i)$. And $1009$? It is a prime number with the remainder $1$ modulo $4$, so it does not stay prime. So it has a proper factor. Hasn't it?
@@ -163,6 +167,8 @@ So $\pi = -28 + 15i$, and $1009 = 28^2 + 15^2$. [Three divisions][^found] were e
 [^found]: How does one find $11$? One tries $2, 3, 5, \dots$ For at least half of the remainders the power is $-1$, so this does not take long as a rule. And $11^{252}$ needs only a few multiplications, if one squares again and again.
 
 ::drills roots
+
+::live ring-gauss/own-prime show=factor
 
 ## Which half fails?
 

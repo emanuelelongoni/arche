@@ -4,6 +4,8 @@ title: What can a matrix with $E^2 = E$ look like?
 status: draft
 commission: the reading "free-near-every-point" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.idempotent.both-ranks/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -131,6 +133,8 @@ So *if the rank changes, the ring is [a product][^product]*. This is one more wa
 [^product]: An idempotent $e$ other than $0$ and $1$ divides the ring into two. [What inside a ring shows that it is a product?](/read/dev.ring.splitting.idempotent.one-element)
 
 ::drills ranks
+
+::live ring-near/own-ranks
 
 ## The modules behind the matrices
 

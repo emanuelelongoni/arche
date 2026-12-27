@@ -4,6 +4,8 @@ title: Which rings with a square root of a negative number allow division?
 status: draft
 commission: the reading "which-quadratic-rings-allow-division" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.quadratic.discs.fill-the-holes/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -104,6 +106,8 @@ So [five of our grids][^five] have no holes.
 
 ::drills holes
 
+::live ring-quadratic/own-ring
+
 ## Perhaps one measures wrongly
 
 For the other rings we have shown only that the absolute value is no good measure. Perhaps another one does it. A *size* can be any rule that gives to each number of the ring other than $0$ one of the values $0, 1, 2, \dots$ One can divide if for all $b$ and all $a \ne 0$ there is a $q$ such that $b - qa$ is $0$ or has a smaller size than $a$. Nothing is said about distances. How can one exclude *all* such rules?
@@ -137,6 +141,8 @@ Without division there may still be one generator for every ideal. The finer gri
 [^nineteen]: [Must one be able to divide in order to have one generator?](/read/dev.ring.euclid.nineteen-principal.double-the-quotient)
 
 ::drills sizes
+
+::live ring-quadratic/own-ring show=size
 
 :::write whole-proof proof | No size at all, from memory
 Let $R$ be the ring of the numbers $x + y\sqrt{-6}$ with whole $x$ and $y$. Prove that there is no size with the values $0, 1, 2, \dots$ such that one can always divide in $R$ with a remainder that is $0$ or of smaller size. You may use that modulo $z \ne 0$ there are exactly $N(z) = |z|^2$ classes.

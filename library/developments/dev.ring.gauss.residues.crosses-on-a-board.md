@@ -4,6 +4,8 @@ title: What is left if a Gaussian integer is set to zero?
 status: draft
 commission: the reading "when-i-is-an-ordinary-number" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.residues.crosses-on-a-board/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -63,6 +65,8 @@ In this case let $c$ be an integer with $bc \equiv -a \pmod N$. Then $x + yi \ma
 Almost everything is proved. As $b^2c^2 \equiv a^2 \equiv -b^2$, we have $c^2 \equiv -1$ modulo $N$, and so the map respects products. It sends $z$ to $a + cb \equiv 0$. So there are *at least* $N$ classes. For $2 + i$ we saw that there are no more, because $5 = 0$. In the same way every number is now equal to some $x + cy$, and $N = 0$. So there are *at most* $N$.
 
 ::drills ordinary
+
+::live ring-gauss/own-zero
 
 ## How many, in every case?
 
@@ -124,6 +128,8 @@ $$\begin{aligned} u + v &= (2r + 1)m + n, \\ v - u &= (2r + 1)n - m . \end{align
 - If $|m| > |n|$, then $|u + v| \ge (2r + 1)|m| - |n| \ge 2r|m| + 1 \ge 2r + 1$.
 - If $|n| > |m|$, then the same holds for $|v - u|$.
 - If $|m| = |n|$, both are at least $1$, and one of $|u + v|$ and $|v - u|$ is $(2r + 2)|m|$. $\blacksquare$
+
+::live ring-gauss/own-zero show=tile
 
 :::write whole-proof proof | The number of classes, from memory
 Let $z$ be a Gaussian integer other than $0$, and $N = z\bar z$. Prove that there are exactly $N$ classes modulo $z$. You may use that there are $n^2$ classes modulo an ordinary integer $n \ge 1$.

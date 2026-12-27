@@ -4,6 +4,8 @@ title: What does $ab = 0$ say about the shape of the points?
 status: draft
 commission: the reading "how-prime-ideals-treat-products" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.minimal.two-that-meet/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -45,6 +47,8 @@ So the two copies of $\mathbb Z$ [cross at their points over $5$][^cross]. They 
 :::recall guess
 An equation $ab = 0$ alone does not make a ring a product. The two sets of zeros may meet. Whether our ring is a product for some other reason is a question for the end of the page.
 :::
+
+::live ring-spec/own-pairs
 
 ## Sets that cannot be filled by two
 
@@ -117,6 +121,8 @@ If $0$ is the only nilpotent element of $R$, then these are all: an element $a$ 
 :::
 
 ::drills partners
+
+::live ring-spec/own-pairs show=partner
 
 ## What the picture does not show
 

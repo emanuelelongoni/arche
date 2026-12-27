@@ -4,6 +4,8 @@ title: What does the space of the polynomials with whole coefficients look like?
 status: draft
 commission: the reading "what-shape-has-z-x" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.surface.where-curves-meet/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -144,6 +146,8 @@ $$\begin{aligned} 2^2 + 1 &= 5, & 7^2 + 1 &= 2 \cdot 5^2, \\ 57^2 + 1 &= 2 \cdot
 The lines $X - 2$, $X - 7$, $X - 57$ and $X - 182$ all meet the curve $X^2 + 1$ at the same point over $5$, each more closely than the one before.
 
 ::drills meet
+
+::live ring-spec/own-curve
 
 :::write whole-proof proof | Finitely many common points, from memory
 Let $f$ and $g$ be polynomials with whole coefficients that have no common divisor of positive degree in $\mathbb Q[X]$, and suppose that no prime number divides all coefficients of both. Prove that only finitely many prime ideals of $\mathbb Z[X]$ contain $f$ and $g$. You may use that in $K[X]$, for a field $K$, every ideal has one generator.

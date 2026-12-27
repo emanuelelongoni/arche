@@ -4,6 +4,8 @@ title: What does a map of rings do to the points?
 status: draft
 commission: the reading "what-a-ring-map-does-to-points" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.map.make-twelve-zero/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -90,6 +92,8 @@ For example the field $\mathbb Q$ has only the point $\lbrace 0 \rbrace$. It goe
 
 ::drills parts
 
+::live ring-spec/own-modulus
+
 ## Can one glue the parts again?
 
 Now to the pairs. Let $S = \mathbb Z/12 \times \mathbb Z[\frac1{12}]$, and let $\varphi$ send $n$ to $(n, n)$. In $S$ we have $(1, 0) \cdot (0, 1) = 0$. So at each point of $S$ one of these two is zero, and not both, since their sum is $1$. The points of $S$ are therefore the points of $\mathbb Z/12$ together with those of $\mathbb Z[\frac1{12}]$. So $\varphi^*$ is a bijection from the points of $S$ to the points of $\mathbb Z$, and it is continuous.
@@ -103,6 +107,8 @@ Did you count the points, or did you ask how they lie? The count is right, and t
 [^pieces]: That is, into two closed sets that are not empty and have no point in common. For the points of a commutative ring this happens exactly if there is an $e$ with $e^2 = e$ that is neither $0$ nor $1$. [When does the space of primes fall into two pieces?](/read/dev.ring.spec.pieces.two-islands)
 
 What was lost? All points are there. But in $\mathbb Z$ the points $(2)$ and $(3)$ touch $\lbrace 0 \rbrace$. In $S$ they lie in another piece and touch nothing outside it. [To know the points is not to know the space](/atom/ring.spec.false-bijection).
+
+::live ring-spec/own-modulus show=glue
 
 ## Both at once
 
@@ -146,6 +152,8 @@ If $P$ is maximal and $Q$ contains $\varphi(P)$, then $\varphi^{-1}(Q)$ contains
 There may be no points over $P$ at all. This happens exactly if the ring that one gets has $1 = 0$.
 
 ::drills over
+
+::live ring-spec/own-modulus show=over
 
 :::write whole-proof proof | The image and the kernel, from memory
 Let $\varphi \colon R \to S$ be a homomorphism of commutative rings, and let $P$ be a prime ideal of $R$. Prove that $P$ touches the set of all $\varphi^{-1}(Q)$, where $Q$ runs through the prime ideals of $S$, if and only if $P$ contains the kernel of $\varphi$. You may use that an element that lies in every prime ideal of $S$ is nilpotent.

@@ -28,12 +28,15 @@ noncomputable def states : Input α ≃ (α → State) := by
 def restricted : (Input α → Bool) ≃ ↥(C α) where
   toFun g := ⟨fun A B => g ⟨(A,A ∩ B), inter_subset_left⟩, by
     intro A B
-    simp [← inter_assoc]⟩
+    simp⟩
   invFun Q p := Q.val p.val.1 p.val.2
   left_inv g := by
     funext p
-    congr 1
-    exact Subtype.ext (Prod.ext rfl (inter_eq_right.mpr p.property))
+    apply congrArg g
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · exact inter_eq_right.mpr p.property
   right_inv Q := Subtype.ext (funext fun A => funext fun B => (Q.property A B).symm)
 
 def reversal : ↥(C α) ≃ ↥(R α) where
@@ -46,9 +49,9 @@ def diagonal : (Set α → Bool) ≃ ↥(C α ∩ R α) where
   toFun g := ⟨fun A B => g (A ∩ B), by
     constructor
     · intro A B
-      simp [← inter_assoc]
+      simp
     · intro A B
-      simp [rev, inter_assoc, inter_comm A B]⟩
+      simp [rev, inter_comm A B]⟩
   invFun Q A := Q.val A A
   left_inv g := by funext A; simp
   right_inv Q := by
@@ -67,6 +70,7 @@ theorem certificate (α : Type*) [Fintype α] (n : Fintype.card α = 2) :
   have s : Fintype.card State = 3 := by decide
   have i : Fintype.card (Input α) = 9 := by
     rw [Fintype.card_congr states, Fintype.card_fun, s, n]
+    decide
   have c : (C α).ncard = 512 := by
     rw [← Nat.card_coe_set_eq, Nat.card_congr restricted.symm, Nat.card_eq_fintype_card,
       Fintype.card_fun, i]
@@ -80,7 +84,7 @@ theorem certificate (α : Type*) [Fintype α] (n : Fintype.card α = 2) :
   have u := Set.ncard_union_add_ncard_inter (C α) (R α)
   have t : Nat.card (Word α) = 65536 := by
     rw [Nat.card_eq_fintype_card]
-    simp [Word, Fintype.card_fun, n]
+    simp [Word, n]
   exact ⟨c, r, b, by omega, t, by omega⟩
 
 end Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Counts

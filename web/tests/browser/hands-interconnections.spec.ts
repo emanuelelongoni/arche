@@ -40,7 +40,11 @@ test("one figure is carried to another, and heights do not arrive as heights", a
   await carry.getByRole("slider", { name: "R′ on the line" }).focus();
   await page.keyboard.press("ArrowRight");  await expect(carry).toContainText("None of them does it");
   await page.keyboard.press("ArrowRight");
-  await expect(carry.getByText("Q′ = R′")).toBeVisible();
+  const held = carry.getByRole("slider", { name: "R′ on the line" });
+  await expect(held).toHaveAttribute("aria-valuetext", "t = 1");
+  // Where R′ lies on Q′, each of the two can still be taken in hand.
+  const [q, r] = [await carry.getByRole("slider", { name: "Q′" }).locator(".dot-b").boundingBox(), await held.locator(".hit").boundingBox()];
+  expect(Math.hypot(q!.x + q!.width / 2 - r!.x - r!.width / 2, q!.y + q!.height / 2 - r!.y - r!.height / 2)).toBeGreaterThan(r!.width / 2 + q!.width / 2);
   await expect(one).toContainText("None of the heights arrives as a height.");
   await one.getByRole("button", { name: "two equal sides" }).click();
   await expect(one).toContainText("Only the height from C arrives as a height.");

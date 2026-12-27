@@ -58,8 +58,13 @@ requires:
   reason: Track the isomorphism for adding or removing each relation and the final defining generator.
 - atom: grp.free.consequence-of-relations
   capability: apply
-  reason: Show that the old and substituted relators are redundant in succession and that the two defining
-    relators are inverses.
+  reason: Show that the old and substituted relators are redundant in succession and that the two defining relators
+    are inverses.
 - atom: grp.free.defined-generator-elimination
   capability: apply
   reason: Interpret renaming as adding a fresh symbol and then substituting it for the old symbol.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeTietze1/Elim.lean
+  declaration: Arche.Lessons.Astra.FreeTietze1.Elim.certificate
+  scope: Elimination by moves with the stated bound and generator maps, renaming for arbitrary relator sets with
+    finite path when finite. ElimWords also handles a single occurrence of either sign.

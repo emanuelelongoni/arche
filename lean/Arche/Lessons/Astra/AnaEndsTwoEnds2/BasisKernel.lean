@@ -92,7 +92,7 @@ lemma subseq (ck : ContinuousOn k (Icc a b ×ˢ Icc a b)) (u : ℕ → H a b)
   have hx : ‖x‖ ≤ c := by
     have t := le_of_tendsto' (weak x).norm (fun n =>
       (norm_inner_le_norm x (u (d n))).trans (mul_le_mul_of_nonneg_left (h _) (norm_nonneg _)))
-    rw [inner_self_eq_norm_sq_to_K,RCLike.norm_ofReal,abs_of_nonneg (sq_nonneg _)] at t
+    rw [inner_self_eq_norm_sq_to_K,norm_pow, RCLike.norm_ofReal,abs_norm] at t
     nlinarith
   refine ⟨x,hx,d,hd,?_⟩
   obtain ⟨C,hC⟩ := rows ck

@@ -264,18 +264,22 @@ lemma Wpde (c : Continuous f) (b : ∀ y, |f y| ≤ M) {t : ℝ} (ht : 0 < t) (x
       (deriv (deriv (fun y => W f y t)) x) t := by
   let P := fun y : ℝ => fun _ : Fin 1 => y
   have eq (y : ℝ) {s} (hs : 0 < s) : W f y s = HeatSolution.heat (lift f) (P y) s :=
-    (Wpos hs y).trans (T_heat _ _ _)
+    (Wpos (f := f) hs y).trans (T_heat s f (P y))
   obtain ⟨sm,d,_⟩ := HeatSolution.heatKernel (lift f) (c.comp (continuous_apply _)) ⟨M,fun y => b (y 0)⟩
   have e : (fun y => W f y t) = (fun y => HeatSolution.heat (lift f) (P y) t) :=
     funext (fun y => eq y ht)
   rw [e]
   constructor
   · have cp : ContDiff ℝ 2 (fun y : ℝ => (P y,t)) := by unfold P; fun_prop
+    let D : Set ((Fin 1 → ℝ) × ℝ) := {z | 0 < z.2}
+    have o : IsOpen D := isOpen_lt continuous_const continuous_snd
+    have v : ContDiffOn ℝ 2 (fun z : (Fin 1 → ℝ) × ℝ => HeatSolution.heat (lift f) z.1 z.2) D :=
+      sm.of_le (by simp)
     apply contDiff_iff_contDiffAt.mpr
     intro y
-    exact (((sm.of_le (by simp : (2 : ℕ∞ω) ≤ ∞)).contDiffAt
-      ((isOpen_lt continuous_const continuous_snd).mem_nhds (show 0 < (P y, t).2 from ht))).comp
-      y cp.contDiffAt)
+    have hd := v.contDiffAt (o.mem_nhds (show (P y,t) ∈ D from ht))
+    have e' := hd.comp y (f := fun y : ℝ => (P y,t)) cp.contDiffAt
+    exact e'
   · have h := d (P x) t ht
     have hP : (fun s => Function.update (P x) 0 s) = P := by
       funext s i
@@ -285,7 +289,81 @@ lemma Wpde (c : Continuous f) (b : ∀ y, |f y| ≤ M) {t : ℝ} (ht : 0 < t) (x
     simp_rw [show ∀ s, Function.update (P x) 0 s = P s from congrFun hP] at h
     exact h.congr_of_eventuallyEq ((lt_mem_nhds ht).mono fun s hs => eq x hs)
 
-#check deriv_fun_sub
-#check HasDerivAt.comp_add_const
-#check HasDerivAt.comp_const_add
-#check PiLp.single_apply
+lemma compare (u : ℝ → ℝ → ℝ) (c : Continuous (Function.uncurry u))
+    (b : ∀ x t, 0 ≤ t → |u x t| ≤ M) (z : ∀ x, u x 0 = 0)
+    (pde : ∀ x t, 0 < t → ContDiff ℝ 2 (fun y => u y t) ∧
+      HasDerivAt (u x) (deriv (deriv (fun y => u y t)) x) t)
+    (x t : ℝ) (ht : 0 < t) : u x t = 0 := by
+  let U := fun (v : HeatUnique.Space 1) => u (v 0)
+  let d := fun (v : HeatUnique.Space 1) (r : ℝ) (_ : Fin 1) => deriv (deriv (fun y => u y r)) (v 0)
+  have C : Continuous (Function.uncurry U) :=
+    c.comp (show Continuous (fun p : HeatUnique.Space 1 × ℝ => (p.1 0,p.2)) by fun_prop)
+  have eq (v : HeatUnique.Space 1) (r : ℝ) (i : Fin 1) :
+      HeatUnique.line U v r i = (fun s => u (v 0 + s) r) := by
+    fin_cases i
+    funext s
+    simp [U,HeatUnique.line,HeatUnique.axis]
+  refine HeatUnique.unique U t M d C.continuousOn (fun v r hr => b _ _ hr.1)
+    (fun v => z _) ?_ (WithLp.toLp 2 (fun _ => x)) t ⟨ht.le,le_rfl⟩
+  intro v r hr _
+  obtain ⟨sm,h⟩ := pde (v 0) r hr
+  have hd := sm.differentiable (by norm_num)
+  refine ⟨fun i s => ?_,fun i => ?_,?_⟩
+  · rw [eq]
+    exact ((hd _).hasDerivAt.comp_const_add (v 0) s).differentiableAt
+  · rw [eq]
+    let F := fun y => u y r
+    rw [show deriv (fun s => u (v 0 + s) r) = fun s => deriv F (v 0 + s) from
+      funext (deriv_comp_const_add F (v 0))]
+    have D := (sm.differentiable_deriv_two (v 0 + 0)).hasDerivAt.comp_const_add (v 0) 0
+    rw [add_zero] at D
+    exact D
+  · rw [Fin.sum_univ_one]; exact h.hasDerivWithinAt
+
+def wave (k x t : ℝ) := exp (-k^2*t) * sin (k*x)
+
+lemma waveEq (k x t : ℝ) :
+    HasDerivAt (wave k x) (deriv (deriv (fun y => wave k y t)) x) t := by
+  have first : deriv (fun y => wave k y t) = fun y => exp (-k^2*t) * (cos (k*y)*k) := by
+    funext y
+    simpa using! ((((hasDerivAt_id' y).const_mul k).sin).const_mul (exp (-k^2*t))).deriv
+  have second := ((((hasDerivAt_id' x).const_mul k).cos.mul_const k).const_mul (exp (-k^2*t))).deriv
+  rw [first]
+  convert (((hasDerivAt_id' t).const_mul (-k^2)).exp.mul_const (sin (k*x))) using 1
+  rw [second]; ring
+
+lemma sine (k x t : ℝ) (ht : 0 < t) :
+    T t (fun y => sin (k*y)) x = exp (-k^2*t) * sin (k*x) := by
+  let g := fun y => sin (k*y)
+  have cg : Continuous g := by unfold g; fun_prop
+  have bg : ∀ y, |g y| ≤ 1 := fun y => abs_sin_le_one _
+  let v := fun y s => W g y s - wave k y s
+  have C : Continuous (Function.uncurry v) :=
+    (Wcont cg bg).sub (show Continuous (Function.uncurry (wave k)) by unfold Function.uncurry wave; fun_prop)
+  have B (y s : ℝ) (hs : 0 ≤ s) : |v y s| ≤ 2 := by
+    have u : |W g y s| ≤ 1 := by
+      rcases hs.eq_or_lt with h|h
+      · rw [← h,W0]; exact bg _
+      · rw [Wpos h, T_heat s g (fun _ => y)]
+        exact HeatSolution.bound (f:=lift g) (fun z => bg (z 0)) _ h
+    have w : |wave k y s| ≤ 1 := by
+      rw [wave,abs_mul,abs_of_pos (exp_pos _)]
+      exact mul_le_one₀ (exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
+        (neg_nonpos.mpr (sq_nonneg _)) hs)) (abs_nonneg _) (abs_sin_le_one _)
+    exact (abs_sub _ _).trans (by linarith)
+  have H : v x t = 0 := by
+    refine compare v C B (fun y => by simp [v,W0,g,wave]) ?_ x t ht
+    intro y s hs
+    obtain ⟨cw,dw⟩ := Wpde cg bg hs y
+    have cv : ContDiff ℝ 2 (fun z => wave k z s) := by unfold wave; fun_prop
+    refine ⟨cw.sub cv,?_⟩
+    have d1 := cw.differentiable (by norm_num)
+    have d2 := cv.differentiable (by norm_num)
+    have sub : deriv (fun z => v z s) =
+        fun z => deriv (fun a => W g a s) z - deriv (fun a => wave k a s) z :=
+      funext (fun z => deriv_fun_sub (d1 z) (d2 z))
+    rw [sub, deriv_fun_sub (cw.differentiable_deriv_two y) (cv.differentiable_deriv_two y)]
+    exact dw.sub (waveEq _ _ _)
+  unfold v at H
+  rw [Wpos ht] at H
+  exact sub_eq_zero.mp H

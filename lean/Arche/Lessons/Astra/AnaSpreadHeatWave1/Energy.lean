@@ -95,7 +95,7 @@ lemma rest (hL : 0 < L) (m : Motion L c 0 0 u X T A B) (x : ℝ) (hx : x ∈ Icc
       rw [intervalIntegral.integral_congr (g := fun _ => (0:ℝ))
         (by rw [uIcc_of_le hb]; exact fun s hs => row s hs.1)]
       simp
-    rw [intervalIntegral.integral_of_le hL.le,Measure.restrict_Ioc_eq_restrict_Icc] at ie
+    rw [intervalIntegral.integral_of_le hL.le,restrict_Ioc_eq_restrict_Icc] at ie
     have ae := (integral_eq_zero_iff_of_nonneg (f := e)
       (fun y => by unfold e; positivity) ce.integrableOn_Icc).mp ie
     have ex : T x b ^ 2 + c^2*X x b ^ 2 = 0 :=

@@ -120,13 +120,11 @@ private lemma exampleHeat (h : 0 < ε) (q : P) :
   · rw [heat,dx,D,D,(dt q).fderiv,((ed q).const_mul (-1/(2*ε))).fderiv]
     simp [X,T,l]
     field_simp
-    <;> ring
   · rw [velocity,dx]
     unfold temp wave bell
     dsimp only
     rw [show -(q.1-q.2/2)/(2*ε) = -((q.1-q.2/2)/(2*ε)) by ring,exp_neg]
     field_simp
-    <;> ring
 
 theorem certificate (h : 0 < ε) :
     (∀ U : Set P, IsOpen U → ∀ φ : Field, ContDiffOn ℝ 3 φ U → (∀ z ∈ U, 0 < φ z) →

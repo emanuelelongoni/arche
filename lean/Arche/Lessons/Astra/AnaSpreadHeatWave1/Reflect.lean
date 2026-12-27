@@ -1,0 +1,16 @@
+import Mathlib
+open Set
+#check HasDerivWithinAt.union
+#check HasDerivWithinAt.comp
+#check HasDerivWithinAt.scomp
+#check ContinuousOn.union
+#check HasDerivWithinAt.congr
+#check ContDiff.continuous
+#check contDiff_succ_iff_deriv
+#check contDiff_one_iff_deriv
+#check deriv_comp_neg
+#check deriv_const_mul_field
+#check deriv_comp_const_sub
+#check HasDerivWithinAt.hasDerivAt
+#check ContinuousWithinAt.union
+#check HasDerivWithinAt.union_of_isClosed

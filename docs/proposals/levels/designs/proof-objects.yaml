@@ -44,8 +44,7 @@ readings:
       Heyting algebras is for one purpose here: to show that something has no proof. The three values are enough for
       two of the formulas, but the third is true in them, so the open sets of the real line are used for it. A finite order with more values would do as well. The words partial order, greatest lower bound
       and least upper bound are explained in one line each; lane w2 defines them in general. Of the proof of
-      completeness show the first step in full and of the second only the line about "if". The tempting claim is that a formula which is
-      true for all truth values has a proof by these rules. It is refuted by the third value; `logic.lambda.false-classical`
+      completeness show the first step in full and of the second only the line about "if". The tempting claim is that a formula which is true for every choice of the two classical values, true and false, has a proof by these rules. It is refuted by the third value; `logic.lambda.false-classical`
       says the same with states of knowledge. Problem to use: `x.logic.typed.which`.
 
   - id: dependent
@@ -75,7 +74,7 @@ readings:
       proofs: [logic.typed.quantifiers.proof]
     leads:
       proofs-programs/what-proof-checker-checks: These rules, with a few more, are what the program checks that has checked the proofs of this library.
-      cut/can-every-detour-removed: Let a closed sentence "there is an $x$ with $A(x)$" have an intuitionistic proof without assumptions. A theorem there says that then there is a closed term $t$ for which $A(t)$ has such a proof.
+      cut/can-every-detour-removed: Take a first-order language without equality that has at least one constant. Let a closed sentence "there is an $x$ with $A(x)$" have an intuitionistic proof without assumptions. A theorem there says that then there is a closed term $t$ for which $A(t)$ has such a proof.
       gluing-spaces/how-many-coordinates-at-once: The machine that must answer after finitely many members can only sort sequences by sets that are open in the product. The set "a $1$ somewhere" is open, and "noughts only" is not. So no such machine tells them apart.
     note: >-
       The definition answers the opening: each answer lies in its own set, and the pairs of a number and its list form one

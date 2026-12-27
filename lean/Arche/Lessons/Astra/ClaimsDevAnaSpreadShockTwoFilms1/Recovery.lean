@@ -34,6 +34,26 @@ private lemma finite_of_pos {μ : Measure ℝ} (h : 0 < mgf id μ 0) :
   simp [mgf,measureReal_def] at h
   exact ⟨⟨(ENNReal.toReal_pos_iff.mp h).2⟩, by intro he; simp [he] at h⟩
 
+theorem smooth {a : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hf : Continuous f)
+    (pf : ∀ y, 0 < f y)
+    (pos : ∀ x : ℝ, 0 < ∫ y : ℝ, Real.exp (-(x-y)^2/(4*a)) * f y) :
+    Differentiable ℝ (fun x : ℝ => ∫ y : ℝ, Real.exp (-(x-y)^2/(4*a)) * f y) := by
+  have h (s : ℝ) : 0 < mgf id (weighted a f) s := by
+    rw [transform ha hf pf]
+    exact mul_pos (exp_pos _) (pos _)
+  have hu : integrableExpSet id (weighted a f) = univ :=
+    eq_univ_of_forall fun s => Integrable.of_integral_ne_zero (h s).ne'
+  have hd : Differentiable ℝ (mgf id (weighted a f)) := fun _ => differentiableAt_mgf (by simp [hu])
+  have eq : (fun x : ℝ => ∫ y : ℝ, Real.exp (-(x-y)^2/(4*a)) * f y) =
+      fun x : ℝ => mgf id (weighted a f) (x/(2*a)) / exp (a*(x/(2*a))^2) := by
+    funext x
+    rw [transform ha hf pf, mul_div_cancel₀ _ (show 2*a ≠ 0 by positivity),
+      mul_div_cancel_left₀ _ (exp_pos _).ne']
+  rw [eq]
+  exact (hd.comp (show Differentiable ℝ (fun x : ℝ => x/(2*a)) by fun_prop)).div
+    (show Differentiable ℝ (fun x : ℝ => exp (a*(x/(2*a))^2)) by fun_prop)
+    (fun _ => (exp_pos _).ne')
+
 theorem injective {a : ℝ} (ha : 0 < a) {f g : ℝ → ℝ} (hf : Continuous f)
     (hg : Continuous g) (pf : ∀ y, 0 < f y) (pg : ∀ y, 0 < g y)
     (pos : ∀ x : ℝ, 0 < ∫ y : ℝ, Real.exp (-(x-y)^2/(4*a)) * f y)

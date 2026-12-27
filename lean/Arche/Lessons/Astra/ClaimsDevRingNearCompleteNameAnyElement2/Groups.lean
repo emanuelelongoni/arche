@@ -18,7 +18,9 @@ lemma lower {G V : Type} [AddCommGroup G] [Finite G]
     rw [← Submodule.toAddSubgroup_eq_top, eq_top_iff, ← ht]
     exact AddSubgroup.closure_le _ |>.mpr Submodule.subset_span
   have b := finrank_span_le_card (R := F) (s : Set V)
-  rw [h, finrank_top, Set.toFinset_card, Fintype.card_coe, hs] at b
+  rw [h, finrank_top, Set.toFinset_card] at b
+  change finrank F V ≤ Fintype.card ↥s at b
+  rw [Fintype.card_coe, hs] at b
   exact b.trans (AddGroup.rank_le_of_surjective f hf)
 
 def red {n : ℕ} (h : 2 ∣ n) := (ZMod.castHom h F).toAddMonoidHom

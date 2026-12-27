@@ -1058,13 +1058,13 @@ ul.finder {
 .inkread {
   margin-top: 16px;
 }
-.page .inkread > p,
-.page .inkread__lines p {
+:is(.page, .inq__page) .inkread > p,
+:is(.page, .inq__page) .inkread__lines p {
   margin: 0 0 6px;
   font-size: 15px;
   color: var(--ink-3);
 }
-.page .inkread__lines {
+:is(.page, .inq__page) .inkread__lines {
   margin: 12px 0 14px;
   padding: 0;
   list-style: none;
@@ -1094,7 +1094,7 @@ ul.finder {
   text-decoration-color: var(--rule-strong);
   cursor: pointer;
 }
-.page .inkread__lines :is(.inkread__text, .inkread__other) p {
+:is(.page, .inq__page) .inkread__lines :is(.inkread__text, .inkread__other) p {
   display: inline;
   margin: 0;
   font-size: inherit;
@@ -1113,7 +1113,7 @@ ul.finder {
 .answer > div {
   margin-top: 12px;
 }
-.page .answer__acts {
+:is(.page, .inq__page) .answer__acts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1129,8 +1129,8 @@ ul.finder {
 .sheet .answer {
   display: none;
 }
-.page .answer__note,
-.page .review__foot {
+:is(.page, .inq__page) .answer__note,
+:is(.page, .inq__page) .review__foot {
   margin: 10px 0 0;
   font-size: 14px;
   color: var(--ink-3);

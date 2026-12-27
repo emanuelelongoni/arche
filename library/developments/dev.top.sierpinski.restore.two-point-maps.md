@@ -6,6 +6,7 @@ commission: the reading "what-maps-two-points-say" of the inquiry "opens" in doc
 checks: dev.top.sierpinski.restore.two-point-maps/checks/
 mathematics: dev.top.sierpinski.restore.two-point-maps/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

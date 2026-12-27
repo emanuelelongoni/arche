@@ -6,6 +6,7 @@ commission: the reading "what-a-filter-remembers" of the inquiry "convergence" i
 checks: dev.top.filters.filters-suffice.close-enough/checks/
 mathematics: dev.top.filters.filters-suffice.close-enough/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

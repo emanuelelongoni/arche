@@ -6,6 +6,7 @@ commission: the reading "what-a-set-touches" of the inquiry "without-distance" i
 checks: dev.top.nearness.touching.from-outside/checks/
 mathematics: dev.top.nearness.touching.from-outside/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

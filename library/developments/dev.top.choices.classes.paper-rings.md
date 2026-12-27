@@ -6,6 +6,7 @@ commission: the reading "what-local-choices-make" of the inquiry "sheaves" in do
 checks: dev.top.choices.classes.paper-rings/checks/
 mathematics: dev.top.choices.classes.paper-rings/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.cech, capability: apply}

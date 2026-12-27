@@ -6,6 +6,7 @@ commission: the reading "what-sheaf" of the inquiry "sheaves" in docs/proposals/
 checks: dev.top.sheaves.sheaf.near-each-point/checks/
 mathematics: dev.top.sheaves.sheaf.near-each-point/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.built.patching, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}

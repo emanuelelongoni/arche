@@ -6,6 +6,7 @@ commission: the reading "what-countable-lists-buy" of the inquiry "opens" in doc
 checks: dev.top.base.construct.countable-lists/checks/
 mathematics: dev.top.base.construct.countable-lists/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

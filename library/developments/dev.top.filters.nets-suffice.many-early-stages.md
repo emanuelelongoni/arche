@@ -6,6 +6,7 @@ commission: the reading "how-does-one-converge-without-counting" of the inquiry 
 checks: dev.top.filters.nets-suffice.many-early-stages/checks/
 mathematics: dev.top.filters.nets-suffice.many-early-stages/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "when-there-enough-opens-tell" of the inquiry "opens" in
 checks: dev.top.separation.compact.enough-opens/checks/
 mathematics: dev.top.separation.compact.enough-opens/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

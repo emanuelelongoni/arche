@@ -6,6 +6,7 @@ commission: the reading "how-few-sets-suffice" of the inquiry "without-distance"
 checks: dev.top.nearness.base-criterion.a-few-sets/checks/
 mathematics: dev.top.nearness.base-criterion.a-few-sets/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

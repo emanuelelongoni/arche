@@ -6,6 +6,7 @@ commission: the reading "what-surrounds-a-point" of the inquiry "without-distanc
 checks: dev.top.nearness.axioms.all-around/checks/
 mathematics: dev.top.nearness.axioms.all-around/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

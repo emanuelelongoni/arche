@@ -6,6 +6,7 @@ commission: the reading "what-is-a-sum-without-order" of the inquiry "convergenc
 checks: dev.top.filters.unordered-sums.no-first-term/checks/
 mathematics: dev.top.filters.unordered-sums.no-first-term/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

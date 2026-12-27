@@ -6,6 +6,7 @@ commission: the reading "what-a-part-inherits" of the inquiry "gluing-spaces" in
 checks: dev.top.built.patching.cut-and-join/checks/
 mathematics: dev.top.built.patching.cut-and-join/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

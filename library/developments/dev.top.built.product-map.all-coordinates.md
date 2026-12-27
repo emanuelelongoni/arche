@@ -6,6 +6,7 @@ commission: the reading "how-many-coordinates-at-once" of the inquiry "gluing-sp
 checks: dev.top.built.product-map.all-coordinates/checks/
 mathematics: dev.top.built.product-map.all-coordinates/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

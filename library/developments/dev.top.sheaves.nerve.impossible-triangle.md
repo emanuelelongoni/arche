@@ -6,6 +6,7 @@ commission: the reading "what-pattern-of-overlaps-know" of the inquiry "sheaves"
 checks: dev.top.sheaves.nerve.impossible-triangle/checks/
 mathematics: dev.top.sheaves.nerve.impossible-triangle/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}

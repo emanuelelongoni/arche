@@ -6,6 +6,7 @@ commission: the tangent "what-is-a-finite-space" of the inquiry "without-distanc
 checks: dev.top.nearness.preorders.arrows-between-points/checks/
 mathematics: dev.top.nearness.preorders.arrows-between-points/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

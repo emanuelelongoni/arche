@@ -6,6 +6,7 @@ commission: the reading "what-topology-construction-deserve" of the inquiry "glu
 checks: dev.top.built.initial.every-open-set-has-a-price/checks/
 mathematics: dev.top.built.initial.every-open-set-has-a-price/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

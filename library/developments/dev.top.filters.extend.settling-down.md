@@ -6,6 +6,7 @@ commission: the reading "what-does-equally-close-mean" of the inquiry "convergen
 checks: dev.top.filters.extend.settling-down/checks/
 mathematics: dev.top.filters.extend.settling-down/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

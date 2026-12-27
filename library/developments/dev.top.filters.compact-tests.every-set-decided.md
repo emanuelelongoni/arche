@@ -6,6 +6,7 @@ commission: the reading "what-if-a-filter-decides-everything" of the inquiry "co
 checks: dev.top.filters.compact-tests.every-set-decided/checks/
 mathematics: dev.top.filters.compact-tests.every-set-decided/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

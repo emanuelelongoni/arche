@@ -6,6 +6,7 @@ commission: the reading "what-replaces-sequences-when-sequences" of the inquiry 
 checks: dev.top.net.recover.stages/checks/
 mathematics: dev.top.net.recover.stages/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "how-points-are-glued" of the inquiry "gluing-spaces" in
 checks: dev.top.built.quotient-map.the-superfluous-point/checks/
 mathematics: dev.top.built.quotient-map.the-superfluous-point/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

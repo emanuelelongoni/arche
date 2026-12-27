@@ -6,6 +6,7 @@ commission: the reading "what-open-sets-keep" of the inquiry "opens" in docs/pro
 checks: dev.top.limits.continuity.open-sets-only/checks/
 mathematics: dev.top.limits.continuity.open-sets-only/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

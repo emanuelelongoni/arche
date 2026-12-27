@@ -6,6 +6,7 @@ commission: the reading "how-gluing-matching-work-with" of the inquiry "gluing-s
 checks: dev.top.limits.pushout.factor.two-climbers/checks/
 mathematics: dev.top.limits.pushout.factor.two-climbers/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

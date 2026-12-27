@@ -6,6 +6,7 @@ commission: the reading "where-surjectivity-lost" of the inquiry "sheaves" in do
 checks: dev.top.sheaves.exact.around-the-lamp/checks/
 mathematics: dev.top.sheaves.exact.around-the-lamp/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.stalks, capability: apply}

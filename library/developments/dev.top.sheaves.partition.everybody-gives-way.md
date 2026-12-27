@@ -6,6 +6,7 @@ commission: the reading "when-there-nothing-obstruct" of the inquiry "sheaves" i
 checks: dev.top.sheaves.partition.everybody-gives-way/checks/
 mathematics: dev.top.sheaves.partition.everybody-gives-way/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}

@@ -6,6 +6,7 @@ commission: the tangent "what-orbits-form" of the inquiry "gluing-spaces" in doc
 checks: dev.top.built.orbit-space.when-orbits-stay-apart/checks/
 mathematics: dev.top.built.orbit-space.when-orbits-stay-apart/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

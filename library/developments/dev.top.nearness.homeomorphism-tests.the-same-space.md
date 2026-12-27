@@ -6,6 +6,7 @@ commission: the reading "when-spaces-are-the-same" of the inquiry "without-dista
 checks: dev.top.nearness.homeomorphism-tests.the-same-space/checks/
 mathematics: dev.top.nearness.homeomorphism-tests.the-same-space/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

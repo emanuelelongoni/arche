@@ -132,3 +132,103 @@ private theorem unique {f g} (hf : Stream f) (hg : Stream g) {p h : ℝ}
   exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp ht).resolve_left (hpos t ht').ne'))
 
 
+private noncomputable def family {n : ℕ} (a : Fin n → ℝ) (t : ℝ) :=
+  ∑ i, a i * exp (-t) ^ (i : ℕ)
+
+private theorem family_stream {n : ℕ} (a : Fin n → ℝ) : Stream (family a) := by
+  refine ⟨by unfold family; fun_prop, ∑ i, ‖a i‖, fun t ht => ?_⟩
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [norm_mul, norm_pow]
+  apply mul_le_of_le_one_right (norm_nonneg _)
+  apply pow_le_one₀ (norm_nonneg _)
+  rw [Real.norm_eq_abs, abs_of_pos (exp_pos _), exp_le_one_iff]
+  linarith
+
+private theorem family_inj {n : ℕ} {a b : Fin n → ℝ}
+    (he : EqOn (family a) (family b) (Ioi 0)) : a = b := by
+  let P := fun c : Fin n → ℝ => ∑ i : Fin n, monomial (i : ℕ) (c i)
+  have hp : P a - P b = 0 := by
+    apply eq_zero_of_infinite_isRoot
+    have hinj : Function.Injective (fun t : ℝ => exp (-t)) :=
+      fun t s h => neg_injective (exp_injective h)
+    refine ((Ioi_infinite 0).image hinj.injOn).mono ?_
+    rintro _ ⟨t, ht, rfl⟩
+    change eval (exp (-t)) (P a - P b) = 0
+    simp only [P,eval_sub, eval_finsetSum,eval_monomial]
+    exact sub_eq_zero.mpr (he ht)
+  have hc (c : Fin n → ℝ) (i : Fin n) : (P c).coeff i = c i := by
+    simp [P, finsetSum_coeff, coeff_monomial, Fin.val_inj]
+  funext i
+  rw [← hc a i, sub_eq_zero.mp hp, hc]
+
+private noncomputable def value {n : ℕ} (k : ℝ → ℝ)
+    (hi : ∀ a : Fin n → ℝ, IntegrableOn (fun t => k t * family a t) (Ioi 0)) :
+    (Fin n → ℝ) →ₗ[ℝ] ℝ where
+  toFun a := ∫ t in Ioi 0, k t * family a t
+  map_add' a b := by
+    have he (t : ℝ) : k t * family (a+b) t = k t * family a t + k t * family b t := by
+      simp [family,add_mul,Finset.sum_add_distrib,mul_add]
+    simp_rw [he]
+    exact integral_add (hi a) (hi b)
+  map_smul' r a := by
+    have he (t : ℝ) : k t * family (r • a) t = r * (k t * family a t) := by
+      simp only [family,Pi.smul_apply,smul_eq_mul,mul_assoc, ← Finset.mul_sum]
+      ring
+    simp_rw [he]
+    exact integral_const_mul _ _
+
+private noncomputable def cost {n : ℕ} (p : ℝ) (hp : 0 < p) :
+    (Fin n → ℝ) →ₗ[ℝ] ℝ :=
+  value (fun t => exp (-p*t)) fun a => weighted hp (family_stream a)
+
+private noncomputable def year {n : ℕ} : (Fin n → ℝ) →ₗ[ℝ] ℝ :=
+  value ((Iic 1).indicator (fun _ : ℝ => (1 : ℝ))) fun a => by
+    simp only [← indicator_mul_left _ _ (family a), one_mul]
+    rw [integrableOn_indicator_iff measurableSet_Iic]
+    exact (show Continuous (family a) by unfold family; fun_prop).continuousOn.integrableOn_Icc.mono_set
+      (fun _ h => ⟨le_of_lt h.1, h.2⟩)
+
+private theorem year_eq {n : ℕ} (a : Fin n → ℝ) :
+    year a = ∫ t in Ioc (0 : ℝ) 1, family a t := by
+  change (∫ t in Ioi 0, (Iic 1).indicator (fun _ : ℝ => (1 : ℝ)) t * family a t) = _
+  simp only [← indicator_mul_left _ _ (family a), one_mul]
+  rw [setIntegral_indicator measurableSet_Iic, Ioi_inter_Iic]
+
+
+def Determines (D : (ℝ → ℝ) → (ℝ → ℝ) → Prop) :=
+  ∀ f g, Stream f → Stream g → D f g → EqOn f g (Ioi 0)
+
+theorem what_is_enough :
+    (¬ Determines (fun f g => ∀ i : Fin 100,
+      price ((i.val + 1 : ℝ)/100) f = price ((i.val + 1 : ℝ)/100) g)) ∧
+    Determines (fun f g => ∀ n : ℕ,
+      price (2 * (n+1 : ℝ)/100) f = price (2 * (n+1 : ℝ)/100) g) ∧
+    Determines (fun f g => ∀ p > 10, price p f = price p g) ∧
+    (¬ Determines (fun f g => price (5/100) f = price (5/100) g ∧
+      (∫ t in Ioc (0 : ℝ) 1, f t) = ∫ t in Ioc (0 : ℝ) 1, g t)) := by
+  refine ⟨?_,?_,?_,?_⟩
+  · intro h
+    let L : (Fin 101 → ℝ) →ₗ[ℝ] (Fin 100 → ℝ) :=
+      LinearMap.pi fun i => cost ((i.val + 1 : ℝ)/100) (by positivity)
+    have hinj : Function.Injective L := fun a b he =>
+      family_inj (h _ _ (family_stream a) (family_stream b) fun i => congrFun he i)
+    have := LinearMap.finrank_le_finrank_of_injective hinj
+    simp at this
+  · intro f g hf hg he
+    refine unique hf hg (p := 2/100) (h := 2/100) (by norm_num) (by norm_num) fun n => ?_
+    rw [show 2/100 + (n : ℝ) * (2/100) = 2 * (n+1 : ℝ)/100 by ring]
+    exact he n
+  · intro f g hf hg he
+    exact unique hf hg (p := 11) (h := 1) (by norm_num) one_pos fun n =>
+      he _ (by have := Nat.cast_nonneg (α := ℝ) n; linarith)
+  · intro h
+    let L : (Fin 3 → ℝ) →ₗ[ℝ] ℝ × ℝ := (cost (5/100) (by norm_num)).prod year
+    have hinj : Function.Injective L := by
+      intro a b he
+      refine family_inj (h _ _ (family_stream a) (family_stream b) ⟨congrArg Prod.fst he, ?_⟩)
+      rw [← year_eq, ← year_eq]
+      exact congrArg Prod.snd he
+    have := LinearMap.finrank_le_finrank_of_injective hinj
+    simp at this
+
+end Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Enough

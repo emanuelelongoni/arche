@@ -20,9 +20,8 @@ export default function Turn() {
   const [x, y] = [p + q * Math.cos(t), q * Math.sin(t)];
   const m = (a[0] + a[1] + b[0] + b[1]) / 2;
   const r = Math.hypot(x, y);
-  const S = 360 / (2 * (p + 2 * q) + 0.01 || 1);
-  const s = Math.min(S, 90);
-  const [ox, oy] = [230 - (p * s) / 2, 160];
+  const s = Math.min(410 / Math.max(2 * q, p + q, 0.1), 145 / Math.max(q, 0.1), 90);
+  const [ox, oy] = [230 - (s * (Math.min(0, p - q) + p + q)) / 2, 160];
   const at = (u: number, v: number): Pair => [n1(ox + u * s), n1(oy - v * s)];
   const [tx, ty] = at(x, y);
   const [px, py] = at(p, 0);

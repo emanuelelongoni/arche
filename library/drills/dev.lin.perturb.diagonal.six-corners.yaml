@@ -1,0 +1,60 @@
+owner: dev.lin.perturb.diagonal.six-corners
+piles:
+- name: diagonals
+  title: Which diagonals
+  show: 2
+  place: before "Turning two coordinates"
+  note: '*Put the list in order first.* Then add from the left, in both lists, and compare after each step. The last sums must be equal.'
+  items:
+  - id: dev.lin.perturb.diagonal.six-corners/four-entries
+    marks: {purpose: compare-partial-sums, capability: apply, about: [lin.inequalities.schur-horn, lin.inequalities.majorisation], needs: [], world: symmetric matrices, load: 2, belief: It is enough that each diagonal entry lies between the smallest and the largest eigenvalue.}
+    form: choice
+    many: true
+    question: A real symmetric matrix has the eigenvalues $7, 4, 2, 1$. Which lists are excluded as its diagonal by the sums of the largest entries?
+    options:
+    - $5, 5, 2, 2$
+    - $1, 7, 5, 1$
+    - $3\frac12, 3\frac12, 3\frac12, 3\frac12$
+    - $4, 3, 0, 7$
+    - $2, 4, 4, 4$
+    answer:
+    - 1
+    - 3
+    explanation: The sums of the largest eigenvalues are $7, 11, 13, 14$. In $7, 5, 1, 1$ the first two give $12$. In $7, 4, 3, 0$ the first three give $14$, and $0$ is smaller than every eigenvalue. The others give $5, 10, 12, 14$ and $3\frac12, 7, 10\frac12, 14$ and $4, 8, 12, 14$, and there nothing is too large.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.diagonal.six-corners/largest-on-the-diagonal
+    marks: {purpose: equality-case, capability: explain, about: [lin.inequalities.ky-fan], needs: [], world: symmetric matrices, load: 2}
+    form: yesno
+    question: A real symmetric matrix has the eigenvalues $6, 2, 1$, and $6$ is the first entry on its diagonal. Must all other entries of the first row be $0$?
+    answer: true
+    explanation: The entry is an average of $6$, $2$ and $1$ with weights that are not negative. It is $6$ only if $6$ gets the whole weight. So $e_1$ is an eigenvector for $6$, and the first column is $6e_1$. By symmetry the first row has only zeros after the $6$.
+    lean: {status: open, scope: To be written.}
+- name: even
+  title: Measuring with a function
+  show: 2
+  place: before "What to take with you"
+  note: '*Is the function convex?* If it is, the eigenvalues give the larger sum. If it is concave, so that $-f$ is convex, they give the smaller one.'
+  items:
+  - id: dev.lin.perturb.diagonal.six-corners/which-sums
+    marks: {purpose: convex-sums, capability: apply, about: [lin.inequalities.majorisation], needs: [], world: convex functions, load: 2}
+    form: choice
+    many: true
+    question: Let $A$ be a real symmetric matrix whose eigenvalues $\lambda_1, \dots, \lambda_n$ are all positive, with the diagonal $d_1, \dots, d_n$. Which inequalities hold for every such $A$?
+    options:
+    - $\sum_i d_i^2 \le \sum_i \lambda_i^2$
+    - $\sum_i \sqrt{d_i} \le \sum_i \sqrt{\lambda_i}$
+    - $\sum_i e^{d_i} \le \sum_i e^{\lambda_i}$
+    - $\sum_i |d_i - 1| \le \sum_i |\lambda_i - 1|$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The functions $t^2$, $e^t$ and $|t - 1|$ are convex. The root is concave, and there the inequality turns around. For the eigenvalues $4, 1$ and the diagonal $2\frac12, 2\frac12$ the roots give $2\sqrt{2\frac12} > 3$ on the left and $2 + 1 = 3$ on the right.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.diagonal.six-corners/beside-the-diagonal
+    marks: {purpose: rebuild-a-matrix, capability: apply, about: [lin.inequalities.schur-horn], needs: [], world: symmetric matrices, load: 2}
+    form: numbers
+    question: The matrix $\begin{pmatrix} 6 & c \\ c & 2 \end{pmatrix}$ with a real $c$ has the eigenvalues $8$ and $0$. What is $c^2$?
+    answer: 12
+    explanation: The determinant is the product of the eigenvalues, so $12 - c^2 = 0$. The trace is right already. The same number follows from the squares, $36 + 4 + 2c^2 = 64 + 0$.
+    lean: {status: open, scope: To be written.}

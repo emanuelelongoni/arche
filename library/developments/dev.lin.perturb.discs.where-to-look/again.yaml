@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The largest coordinate
+  ask: 'In each row of a square matrix the diagonal entry is larger in size than the sum of the sizes of the others. Why is the matrix invertible?'
+  say: 'Suppose $Ax = 0$ with $x \ne 0$, and look at the row of a coordinate $x_i$ of the largest size. There $a_{ii}x_i$ would have to be cancelled by the other terms, but together they are smaller.'
+- part: A disc for every row
+  ask: 'How do the discs of Gershgorin follow from the criterion for invertibility?'
+  say: 'If $\lambda$ is an eigenvalue, $A - \lambda$ is not invertible. So in some row the diagonal entry $a_{ii} - \lambda$ is not larger in size than the rest of the row. This says that $\lambda$ lies in the disc of this row.'
+- part: An empty disc
+  ask: 'Must each disc contain an eigenvalue? What changes if one stretches the coordinates?'
+  say: 'No: the matrix with the rows $(0, 1)$ and $(4, 0)$ has the eigenvalues $\pm2$, and the disc with the radius $1$ around $0$ is empty. In other units the entry $a_{ij}$ becomes $a_{ij}s_j/s_i$. The eigenvalues and the centres stay, the radii change. With $s = (1, 2)$ both radii are $2$.'
+- part: Counting with symmetric matrices
+  ask: 'Let $m$ of the intervals of a real symmetric matrix be disjoint from the others. Why do exactly $m$ eigenvalues lie in them?'
+  say: 'Let the entries beside the diagonal grow from $0$ to their full size. At the beginning the eigenvalues are the centres. They move without a jump, and the intervals of every moment lie in the final ones. So none can cross the gap.'

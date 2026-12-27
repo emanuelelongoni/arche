@@ -1601,3 +1601,26 @@ if reading("dev.lin.perturb.sum.no-further-than-the-push"):
         R = (Q[0] + u * math.cos(a), Q[1] - u * math.sin(a))
         f.arrow(*P, *Q, cut=(0, 0)); f.arrow(*Q, *R, cut=(0, 0)); f.arrow(*P, *R, k="h", cut=(0, 0))
         f.text(82, 122, "_A_"); f.text(172, 82, "_B_", "start"); f.text(92, 62, "_A_ + _B_", "end")
+
+if reading("dev.lin.perturb.diagonal.six-corners"):
+    # Three lists with the sum 9 as bars, and what one entry gives to another.
+    with Fig("bars", 124) as f:
+        h, y0 = 14, 104
+        for k, (x0, l) in enumerate(((22, (6, 2, 1)), (102, (5, 3, 1)), (182, (3, 3, 3)))):
+            assert sum(l) == 9
+            for i, v in enumerate(l):
+                f.raw(f'<rect class="a" x="{x0 + 18 * i}" y="{y0 - h * v}" width="13" height="{h * v}"/>')
+            f.text(x0 + 24.5, y0 + 16, ", ".join(map(str, l)), size=12)
+            if k: f.arrow(x0 - 22, 66, x0 - 6, 66, cut=(0, 0))
+        f.line(14, y0, 242, y0, "h")
+
+if reading("dev.lin.perturb.discs.where-to-look"):
+    # The two discs of the rows (0, 1) and (4, 0), the eigenvalues 2 and -2, and the common disc after stretching.
+    with Fig("empty", 196) as f:
+        cx, cy, u = 128, 98, 22
+        f.raw(f'<circle class="wash" cx="{cx}" cy="{cy}" r="{4 * u}"/><circle class="h" fill="none" cx="{cx}" cy="{cy}" r="{4 * u}"/>')
+        f.raw(f'<circle class="a" fill-opacity="0.35" cx="{cx}" cy="{cy}" r="{u}"/>')
+        f.raw(f'<circle class="l" fill="none" stroke-dasharray="3 5" cx="{cx}" cy="{cy}" r="{2 * u}"/>')
+        f.line(20, cy, 236, cy, "h")
+        for s in (1, -1): f.dot(cx + 2 * u * s, cy, "b", 4.4)
+        f.text(cx + 2 * u + 12, cy + 18, "2"); f.text(cx - 2 * u - 14, cy + 18, "−2")

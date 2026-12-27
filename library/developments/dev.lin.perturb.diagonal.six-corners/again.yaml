@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Every entry is an average
+  ask: 'Why is each diagonal entry of a Hermitian matrix an average of the eigenvalues? Why can the diagonal $5, 5, 1, 1$ not belong to the eigenvalues $6, 3, 2, 1$?'
+  say: 'In $e_i = \sum_j c_{ij}v_j$, with orthonormal eigenvectors, the weights $|c_{ij}|^2$ have the sum $1$, and $d_i = \sum_j |c_{ij}|^2\lambda_j$. The weights of one eigenvalue in all entries also have the sum $1$. So two entries are together at most $6 + 3$.'
+- part: The best frame
+  ask: 'Among all orthonormal systems of $k$ vectors, which one makes $\sum_i \langle Au_i, u_i \rangle$ as large as possible, for a Hermitian $A$?'
+  say: 'Orthonormal eigenvectors for the $k$ largest eigenvalues. The sum is $\sum_j w_j\lambda_j$ with weights between $0$ and $1$ and the total weight $k$, and this is at most $\lambda_1 + \dots + \lambda_k$.'
+- part: Turning two coordinates
+  ask: 'A symmetric matrix has $p \ge q$ at two places of its diagonal. How does one change them to $p - \delta$ and $q + \delta$ with $0 \le \delta \le p - q$, without changing an eigenvalue or another diagonal entry?'
+  say: 'Turn the two basis vectors in their plane. After a quarter turn the entries have changed places, and on the way the first one takes every value in between. The trace keeps the sum of the two.'
+- part: Transfers are enough
+  ask: 'Let $d \prec \lambda$ be two decreasing lists. How does one go from $\lambda$ to $d$ with at most $n - 1$ transfers?'
+  say: 'Take the last place where $\lambda$ is too large and the first one after it where $\lambda$ is too small. Transfer the smaller one of the two differences. Then one more place agrees, and the new list is still decreasing and still majorises $d$.'
+- part: Six corners
+  ask: 'What do the possible diagonals of the real symmetric matrices with the eigenvalues $6, 2, 1$ look like, and why?'
+  say: 'They fill a hexagon in the plane of the lists with the sum $9$. All entries lie between $1$ and $6$, and for size three with the right sum this is enough. The corners are the six orders of $6, 2, 1$.'
+- part: More even
+  ask: 'Why is $\sum f(d_i) \le \sum f(\lambda_i)$ for a convex $f$, if $d$ is the diagonal and $\lambda$ the eigenvalues of a Hermitian matrix?'
+  say: 'Each $d_i$ is an average of the eigenvalues, so $f(d_i)$ is at most the average of the $f(\lambda_j)$ with the same weights. In the sum over $i$ each $f(\lambda_j)$ gets the total weight $1$.'

@@ -1,0 +1,57 @@
+owner: dev.lin.perturb.discs.where-to-look
+piles:
+- name: look
+  title: Look at the rows
+  show: 2
+  place: before "An empty disc"
+  note: '*Leave the diagonal out of the sum.* For each row add the sizes of the other entries, without their signs. Compare with the diagonal entry, or draw the disc around it.'
+  items:
+  - id: dev.lin.perturb.discs.where-to-look/which-dominate
+    marks: {purpose: apply-dominance, capability: apply, about: [lin.positive.dominant], needs: [], world: matrices, load: 1, belief: The criterion for a dominant diagonal is also necessary for an inverse.}
+    form: choice
+    many: true
+    question: For which of these matrices does the criterion with the rows prove that they are invertible?
+    options:
+    - $\begin{pmatrix} 3 & -2 \\ 1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 2 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 5 & -2 & 2 \\ 1 & 3 & 1 \\ 0 & 2 & -3 \end{pmatrix}$
+    - $\begin{pmatrix} 4 & 2 & -2 \\ 1 & 5 & 1 \\ 0 & 1 & 7 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    explanation: In the first matrix $3 > 2$ and $2 > 1$. In the third $5 > 4$, $3 > 2$ and $3 > 2$. In the second the first row has only $2 = 2$. The matrix is invertible all the same, but the criterion does not show it. In the last one the first row has $4 = 2 + 2$, and again the criterion is silent.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.discs.where-to-look/is-i-possible
+    marks: {purpose: exclude-a-number, capability: apply, about: [lin.positive.gershgorin], needs: [], world: complex plane, load: 2}
+    form: yesno
+    question: In a real matrix with three rows all diagonal entries are $5$. In each row the two other entries together have at most the size $4$. Can the complex number $i$ be an eigenvalue?
+    answer: false
+    explanation: All three discs have the centre $5$ and at most the radius $4$. The distance from $i$ to $5$ is $\sqrt{26}$, and this is more than $4$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.discs.where-to-look/how-large
+    marks: {purpose: bound-the-size, capability: apply, about: [lin.positive.gershgorin], needs: [], world: matrices, load: 2}
+    form: numbers
+    question: What is the smallest bound for the sizes $|\lambda|$ of all eigenvalues that one can read from the discs of the rows of $\begin{pmatrix} 4 & 1 & -1 \\ 0 & -3 & 2 \\ 1 & 1 & -7 \end{pmatrix}$?
+    answer: 9
+    explanation: The discs have the centres $4$, $-3$, $-7$, and each has the radius $2$. Their points are at most $6$, $5$ and $9$ away from $0$.
+    lean: {status: open, scope: To be written.}
+- name: stretch
+  title: Units and counting
+  show: 1
+  place: before "What to take with you"
+  note: '*What changes and what does not?* Other units change the entries beside the diagonal. The centres and the eigenvalues stay. For a real symmetric matrix one may also count.'
+  items:
+  - id: dev.lin.perturb.discs.where-to-look/best-units
+    marks: {purpose: choose-units, capability: apply, about: [lin.positive.gershgorin], needs: [], world: matrices, load: 2}
+    form: numbers
+    question: For the matrix $\begin{pmatrix} 5 & 1 \\ 9 & 5 \end{pmatrix}$ one chooses positive units $s_1$ and $s_2$ so that both discs of the rows have the same radius. What is this radius?
+    answer: 3
+    explanation: The radii are $s_2/s_1$ and $9s_1/s_2$. They are equal for $s_2 = 3s_1$, and then both are $3$. The eigenvalues are $5 + 3$ and $5 - 3$, on the border of the disc.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.discs.where-to-look/how-many-below
+    marks: {purpose: count-eigenvalues, capability: apply, about: [lin.positive.gershgorin], needs: [], world: symmetric matrices, load: 2}
+    form: numbers
+    question: How many eigenvalues of $\begin{pmatrix} 9 & 1 & 1 \\ 1 & 3 & 1 \\ 1 & 1 & 2 \end{pmatrix}$ lie in the interval from $0$ to $5$, counted with multiplicity?
+    answer: 2
+    explanation: The intervals are $[7, 11]$, $[1, 5]$ and $[0, 4]$. The last two overlap, and together they are disjoint from the first. The matrix is real and symmetric, so exactly two eigenvalues lie in the union of these two, which is $[0, 5]$.
+    lean: {status: open, scope: To be written.}

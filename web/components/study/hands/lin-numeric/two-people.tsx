@@ -51,24 +51,28 @@ function Field({ points, start, move }: { points: Vec[]; start: Vec; move: (v: V
   );
 }
 
-const Rule = ({ f, other }: { f: number | null; other: boolean }) => {
+const Rule = ({ f, one, other }: { f: number | null; one: boolean; other: boolean }) => {
   const g = f === null ? 0 : Math.abs(f);
+  const more = Math.ceil(Math.log(1000) / -Math.log(g));
+  const percent = g > 0.995 ? "more than 99.5" : dec(g * 100, g < 0.000995 ? 3 : g < 0.0995 ? 1 : 0);
   return (
     <>
       <p className="big">
-        {f === null ? "One of them cannot answer." : g < 5e-4 ? "Two answers, and they are there." : Math.abs(g - 1) < 5e-4 ? "Round and round, for ever." : g < 1 ? `Each round leaves ${g > 0.995 ? "more than 99.5" : dec(g * 100, g < 0.0995 ? 1 : 0)}% of the error.` : `Each round makes the error ${dec(g, g < 20 ? 2 : 0)} times as large.`}
+        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : Math.abs(g - 1) < 5e-4 ? "Round and round, for ever." : g < 1 ? `From the second round on, each round leaves ${percent}% of the error.` : `From the second round on, each round makes the error ${dec(g, g < 20 ? 2 : 0)} times as large.`}
       </p>
       <p>
-        {f === null
-          ? "The unknown that is asked for does not occur in that equation. Its line runs in the very direction in which the point should be moved."
-          : g < 5e-4
-            ? "One of the equations contains only one of the unknowns, and that settles it."
-            : Math.abs(g - 1) < 5e-4
-              ? "The two lines are equally steep, in the sense that matters here. The error keeps its size."
-              : g < 1
-                ? `So ${Math.ceil(Math.log(1000) / -Math.log(g))} ${g <= 0.001 ? "round makes" : "rounds make"} it a thousand times smaller. Where the point begins does not matter.`
-                : "The solution is there, and they walk away from it. Let them exchange the unknowns."}
-        {f !== null && f < 0 && g >= 5e-4 && " The error changes its sign in each round, so the way winds around the solution."}
+        {one
+          ? `Every point of it is a solution.${f === null ? "" : " The first round already ends at one of them, and there they stay."}`
+          : f === null
+            ? "The unknown that is asked for does not occur in that equation. Its line runs in the very direction in which the point should be moved."
+            : g === 0
+              ? "One of the equations contains only one of the unknowns, and that settles it."
+              : Math.abs(g - 1) < 5e-4
+                ? "From the second round on, each round leads to the opposite side of the solution, just as far away."
+                : g < 1
+                  ? `So ${more} ${more === 1 ? "round" : "rounds"} after the first one ${more === 1 ? "makes" : "make"} the error at least a thousand times smaller, wherever the point begins.`
+                  : "They walk away from the solution, unless the value they begin with happens to be exact. Let them exchange the unknowns."}
+        {!one && f !== null && f < 0 && Math.abs(g - 1) >= 5e-4 && " The error changes its sign in each round, so the way winds around the solution."}
       </p>
       <p className="lab">{other ? "Clara moves the point up or down to the green line, Hugo sideways to the other." : "Clara moves the point sideways to the green line, Hugo up or down to the other."}</p>
     </>
@@ -85,7 +89,7 @@ function Lines() {
       <div className="duo">
         <Field points={stairs(clara, hugo, start, 60, other)} start={start} move={setStart} />
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
-          <Rule f={factor(clara, hugo, other)} other={other} />
+          <Rule f={factor(clara, hugo, other)} one={clara === hugo} other={other} />
           <p className="hands__acts">
             <button type="button" className="drill__link" onClick={() => own.set({ other: !other })}>
               Let them exchange the unknowns
@@ -126,7 +130,13 @@ function Mistake() {
           </svg>
           <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
             <p>
-              {way.moved ? "A mistake, or a new guess: they cannot tell the difference. Go on." : `The point is ${dec(len(now), 3)} away from the solution. ${f === null ? "One of them cannot answer." : Math.abs(f) < 1 ? "Whatever you did to it before is on its way out." : "With these lines nothing is ever forgotten, and it need not be a mistake that grows."}`}
+              {clara === hugo
+                ? "The two lines are one, and every point of it is a solution. Turn one of them to see what becomes of a mistake."
+                : f === null
+                  ? "One of them cannot answer with these lines."
+                  : way.moved
+                    ? "A mistake, or a new guess: they cannot tell the difference. Go on."
+                    : `The point is ${dec(len(now), 3)} away from the solution. ${Math.abs(f) < 1 ? "Whatever you did to it before is on its way out." : `A mistake in the value with which a round begins ${Math.abs(f) < 1.0005 ? "stays as large as it is" : "grows"}.`}`}
             </p>
           </div>
         </div>

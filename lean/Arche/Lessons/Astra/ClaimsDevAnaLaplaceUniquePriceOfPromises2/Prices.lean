@@ -87,7 +87,7 @@ theorem solution {x : ℝ → ℝ} (h0 : x 0 = 4)
     ring
   have eq (t) (ht : t ∈ Ioi (0:ℝ)) : x t = 1+3*exp (-t) := by
     have e := (convex_Ici (0:ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le d
-      (C := 0) (by simp) (left_mem_Ici) (show t ∈ Ici 0 from le_of_lt ht)
+      (C := 0) (by simp) (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) (show t ∈ Ici 0 from (show 0 < t from ht).le)
     have f0 : F 0 = 3 := by norm_num [F,h0]
     simp [f0, Real.norm_eq_abs,sub_eq_zero] at e
     change exp t * (x t - 1) = 3 at e

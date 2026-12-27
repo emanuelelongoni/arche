@@ -6,7 +6,7 @@ import { highest, polar, product, size, type Point } from "./loops";
 import { at, CX, CY, Hold, Plane, Said } from "./plane";
 
 const ONE = 108;
-const own = kept({ pins: [0.02, 0.3, 0.55, 0, 0, 0], n: 3, z: [0.3, -0.4] as Point });
+const own = kept({ pins: [7, 108, 198, 0, 0, 0].map((d) => d / 360), n: 3, z: [0.3, -0.4] as Point });
 const EDGE = Array.from({ length: 120 }, (_, i) => i / 120);
 const onEdge = ([x, y]: Point): Point => polar(1, Math.round((Math.atan2(y, x) / (2 * Math.PI)) * 360) / 360);
 

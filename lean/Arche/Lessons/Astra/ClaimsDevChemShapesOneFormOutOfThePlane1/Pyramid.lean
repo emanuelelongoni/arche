@@ -31,7 +31,7 @@ def M : L where
   norm_map' x := by
     rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)]
     simp [EuclideanSpace.norm_sq_eq,Fin.sum_univ_succ]
-    
+
 def det (T : L) := LinearMap.det T.toLinearEquiv.toLinearMap
 lemma det_trans (S T : L) : det (S.trans T) = det T * det S :=
   LinearMap.det_comp _ _
@@ -155,12 +155,12 @@ lemma motion_inj {r : ℝ} (hr : 0 < r) (k j : I) (m n : Bool)
 lemma sym_motion (r h : ℝ) (k : I) (m : Bool) : Sym r h (motion k m).toIsometryEquiv :=
   ⟨(spec r h k m).2.1,perm k m,(spec r h k m).2.2⟩
 
-def matches (r h d : ℝ) (x y : P) :=
+def Matches (r h d : ℝ) (x y : P) :=
   ∃ F : E ≃ᵢ E, F (tip h) = tip h ∧ direction F = d ∧
     ∀ i, F (p r i) = p r (y.symm (x i))
 
 lemma labels {r h : ℝ} (hr : 0 < r) (hh : 0 < h) (x y : P) (m : Bool) :
-    matches r h (if m then -1 else 1) x y ↔ ∃ k, ∀ i, x i = y (act k m i) := by
+    Matches r h (if m then -1 else 1) x y ↔ ∃ k, ∀ i, x i = y (act k m i) := by
   constructor
   · rintro ⟨F,t,d,e⟩
     obtain ⟨k,n,rfl⟩ := classify hr hh (F := F) ⟨t,x.trans y.symm,e⟩
@@ -180,8 +180,8 @@ two axes and the apex is at height h. Labels are assigned to positions. -/
 theorem certificate (r h : ℝ) (hr : 0 < r) (hh : 0 < h) :
     Nat.card {F : E ≃ᵢ E // Sym r h F} = 8 ∧
     Nat.card {F : E ≃ᵢ E // Sym r h F ∧ direction F = 1} = 4 ∧
-    (∀ x y : P, matches r h 1 x y ↔ proper x y) ∧
-    (∀ x y : P, matches r h (-1) x y ↔ mirrored x y) ∧ Counting.Claim := by
+    (∀ x y : P, Matches r h 1 x y ↔ proper x y) ∧
+    (∀ x y : P, Matches r h (-1) x y ↔ mirrored x y) ∧ Counting.Claim := by
   let f : I × Bool → {F : E ≃ᵢ E // Sym r h F} :=
     fun a => ⟨_,sym_motion r h a.1 a.2⟩
   have bf : Function.Bijective f := by

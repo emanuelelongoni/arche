@@ -25,7 +25,8 @@ lemma keep {P : I → V} {σ : S} {A : M} {u : V} (h : Moves P σ A u) (i j : I)
     ← dotProduct_mulVec, vecMul_transpose,mulVec_mulVec,h.1,one_mulVec]
 
 lemma first {P : I → V} (inj : Function.Injective P) (h : PairTransitive P) : Regular P := by
-  refine ⟨d (P 0) (P 1),dotProduct_self_pos_of_ne_zero (sub_ne_zero.mpr (inj.ne (by decide))),?_⟩
+  refine ⟨d (P 0) (P 1),?_,?_⟩
+  · simpa [d] using dotProduct_self_star_pos_iff.mpr (sub_ne_zero.mpr (inj.ne (by decide : (0:I) ≠ 1)))
   intro i j ne
   obtain ⟨σ,⟨A,u,e,_⟩,h⟩ := h i j 0 1 ne (by decide)
   rw [← keep e i j]
@@ -98,7 +99,7 @@ lemma full {P : I → V} (reg : Regular P) : (edges P).det ≠ 0 := by
     have c := w i.succ j.succ (by simpa using eq)
     unfold d at *
     rw [show P i.succ - P j.succ = P i.succ - P 0 - (P j.succ - P 0) by abel,
-      sub_dotProduct,dotProduct_sub,dotProduct_sub,a,b,dotProduct_comm (P j.succ-P 0)] at c
+      sub_dotProduct,dotProduct_sub,dotProduct_sub (P j.succ-P 0),a,b,dotProduct_comm (P j.succ-P 0)] at c
     linarith
   have k := congrArg Matrix.det e
   rw [det_mul,det_transpose] at k
@@ -132,3 +133,203 @@ lemma signed {P : I → V} (reg : Regular P) (σ : S) :
       rfl
     · rw [det_mul,d,f,map_mul,sign_swap h]
       simp
+
+lemma tetra {P : I → V} (reg : Regular P) :
+    acts P false = Set.univ ∧ acts P true = alternatingGroup I ∧ PairTransitive P ∧
+    ∀ σ A u, Moves P σ A u → A.det = -1 → σ ∉ acts P true := by
+  have all : acts P false = Set.univ := by
+    apply Set.eq_univ_iff_forall.mpr
+    intro σ
+    obtain ⟨A,u,e,_⟩ := signed reg σ
+    exact ⟨A,u,e,by simp⟩
+  refine ⟨all,?_,?_,?_⟩
+  · ext σ
+    obtain ⟨A,u,e,h⟩ := signed reg σ
+    change _ ↔ σ ∈ alternatingGroup I
+    rw [mem_alternatingGroup]
+    constructor
+    · rintro ⟨B,w,g,a⟩
+      rw [unique reg e g,a rfl] at h
+      rcases Int.units_eq_one_or (sign σ) with n|n
+      · exact n
+      · rw [n] at h; norm_num at h
+    · intro n
+      exact ⟨A,u,e,fun _ => by rw [h,n]; norm_num⟩
+  · intro i j k l x y
+    let a := swap i k
+    have z : a j ≠ k := by simpa [a] using a.injective.ne x.symm
+    exact ⟨swap (a j) l * a, by rw [all]; trivial, .inl
+      ⟨by rw [Perm.mul_apply,show a i = k from swap_apply_left _ _,swap_apply_of_ne_of_ne z.symm y],
+       by simp⟩⟩
+  · rintro σ A u h d ⟨B,w,e,f⟩
+    rw [unique reg h e,f rfl] at d
+    norm_num at d
+
+lemma product {P : I → V} {b : Bool} {σ τ : S} (h : σ ∈ acts P b) (g : τ ∈ acts P b) :
+    σ * τ ∈ acts P b := by
+  obtain ⟨A,u,a,d⟩ := h
+  obtain ⟨B,w,e,f⟩ := g
+  refine ⟨A*B,A *ᵥ w + u,⟨?_,?_⟩,?_⟩
+  · rw [transpose_mul,Matrix.mul_assoc,← Matrix.mul_assoc Aᵀ,a.1,one_mul,e.1]
+  · intro k
+    rw [← mulVec_mulVec, ← add_assoc, ← mulVec_add,e.2,a.2]
+    rfl
+  · intro t
+    rw [det_mul,d t,f t,one_mul]
+
+def group (P : I → V) (b : Bool) : Subgroup S where
+  carrier := acts P b
+  one_mem' := ⟨1,0,by simp [Moves], by simp⟩
+  mul_mem' := product
+  inv_mem' := by
+    rintro σ ⟨A,u,a,d⟩
+    refine ⟨Aᵀ,-(Aᵀ *ᵥ u),⟨?_,?_⟩,by simpa using d⟩
+    · rw [transpose_transpose]
+      exact mul_eq_one_comm.mp a.1
+    · intro i
+      have q := a.2 (σ⁻¹ i)
+      simp at q
+      rw [← q,mulVec_add,mulVec_mulVec,a.1,one_mulVec,add_neg_cancel_right]
+      rfl
+
+-- Four distinct labels amount to a bijection of places with label numbers.
+-- They form left cosets under precomposition (the action is free).
+def forms (P : I → V) (b : Bool) := Nat.card (S ⧸ group P b)
+
+lemma count {P : I → V} {b : Bool} :
+    forms P b * (acts P b).ncard = 24 := by
+  have m := (group P b).index_mul_card
+  rw [Nat.card_perm,Nat.card_fin] at m
+  rw [← Nat.card_coe_set_eq]
+  exact m
+
+def square (r : ℝ) : I → V := ![![r,0,0],![0,r,0],![-r,0,0],![0,-r,0]]
+def shift (k : I) : S := Equiv.addLeft k
+def flip (k : I) : S := (Equiv.neg I).trans (shift k)
+def D : Set S := Set.range shift ∪ Set.range flip
+
+lemma squareAll (r : ℝ) : D ⊆ acts (square r) true := by
+  have a : shift 1 ∈ acts (square r) true := by
+    refine ⟨!![0,-1,0;1,0,0;0,0,1],0,⟨?_,?_⟩,by norm_num [det_fin_three]⟩
+    · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply,Fin.sum_univ_three]
+    · intro i; ext j; fin_cases i <;> fin_cases j <;> norm_num [shift,square]
+  have b : flip 0 ∈ acts (square r) true := by
+    refine ⟨!![1,0,0;0,-1,0;0,0,-1],0,⟨?_,?_⟩,by norm_num [det_fin_three]⟩
+    · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply,Fin.sum_univ_three]
+    · intro i; ext j; fin_cases i <;> fin_cases j <;> norm_num [flip,shift,square]
+  have s (k : I) : shift k ∈ acts (square r) true := by
+    have e : ∀ k : I, shift k = shift 1 ^ k.val := by decide
+    rw [e]
+    exact (group (square r) true).pow_mem a _
+  rintro _ (⟨k,rfl⟩|⟨k,rfl⟩)
+  · exact s k
+  · rw [(by decide : ∀ k, flip k = shift k * flip 0) k]
+    exact product (s _) b
+
+lemma diameter {r : ℝ} (hr : 0 < r) (i j : I) :
+    d (square r i) (square r j) = 4*r^2 ↔ j = i + 2 := by
+  have e := sq_pos_of_pos hr
+  fin_cases i <;> fin_cases j <;>
+    simp (config := { decide := true }) [d,square,dotProduct,Fin.sum_univ_three] <;> linarith
+
+lemma squareActs {r : ℝ} (hr : 0 < r) (b : Bool) : acts (square r) b = D := by
+  have op (σ : S) (h : σ ∈ acts (square r) b) (i : I) : σ (i+2) = σ i+2 := by
+    obtain ⟨_,_,g,_⟩ := h
+    rw [← diameter hr, keep g,diameter hr]
+  apply Set.Subset.antisymm
+  · intro σ h
+    have e : σ 1 = σ 0 + 1 ∨ σ 1 = σ 0 - 1 := by
+      have n := σ.injective.ne (show (1:I) ≠ 2 by decide)
+      rw [show (2:I) = 0+2 by rfl,op σ h] at n
+      exact (by decide : ∀ i j : I, j ≠ i → j ≠ i+2 → j = i+1 ∨ j = i-1) _ _
+        (σ.injective.ne (by decide)) n
+    have u := op σ h 0
+    have w := op σ h 1
+    change σ 2 = _ at u
+    change σ 3 = _ at w
+    rcases e with e|e
+    · refine .inl ⟨σ 0,?_⟩
+      ext i : 1
+      fin_cases i <;> norm_num [shift,e,u,w,add_assoc]
+    · refine .inr ⟨σ 0,?_⟩
+      ext i : 1
+      fin_cases i <;> norm_num [flip,shift,e,u,w,sub_eq_add_neg,add_assoc] <;> decide
+  · intro σ h
+    obtain ⟨A,u,g,q⟩ := squareAll r h
+    exact ⟨A,u,g,fun _ => q rfl⟩
+
+lemma dSize : D.ncard = 8 := by
+  have hs : Function.Injective shift := by unfold Function.Injective; decide
+  have hf : Function.Injective flip := by unfold Function.Injective; decide
+  have neq : ∀ a b, shift a ≠ flip b := by decide
+  have dis : Disjoint (Set.range shift) (Set.range flip) :=
+    Set.disjoint_left.mpr (by rintro _ ⟨a,rfl⟩ ⟨b,e⟩; exact neq a b e.symm)
+  rw [D,Set.ncard_union_eq dis,Set.ncard_range_of_injective hs,Set.ncard_range_of_injective hf]
+  simp [I]
+
+def pairClass (T : Set S) (i j : I) := {q : I × I |
+  ∃ σ ∈ T, (σ i = q.1 ∧ σ j = q.2) ∨ (σ i = q.2 ∧ σ j = q.1)}
+def pairs (T : Set S) := {C | ∃ i j, i ≠ j ∧ C = pairClass T i j}
+
+lemma tetraPairs {P : I → V} (reg : Regular P) (b : Bool) :
+    (pairs (acts P b)).ncard = 1 := by
+  let C : Set (I × I) := {q | q.1 ≠ q.2}
+  suffices pairs (acts P b) = {C} by rw [this,Set.ncard_singleton]
+  have all (i j : I) (ne : i ≠ j) : pairClass (acts P b) i j = C := by
+    ext ⟨k,l⟩
+    change (∃ σ ∈ acts P b, (σ i = k ∧ σ j = l) ∨ (σ i = l ∧ σ j = k)) ↔ k ≠ l
+    constructor
+    · rintro ⟨σ,_,h⟩
+      have n := σ.injective.ne ne
+      grind
+    · intro y
+      obtain ⟨σ,_,a⟩ := (tetra reg).2.2.1 i j k l ne y
+      obtain ⟨A,u,h,d⟩ := signed reg σ
+      rcases Int.units_eq_one_or (sign σ) with e|e
+      · exact ⟨σ,⟨A,u,h,by rw [d,e]; norm_num⟩,a⟩
+      · obtain ⟨B,w,g,f⟩ := signed reg (σ * swap i j)
+        rw [map_mul,e,sign_swap ne] at f
+        exact ⟨_,⟨B,w,g,by rw [f]; norm_num⟩,by simp only [Perm.mul_apply,swap_apply_left,
+          swap_apply_right]; tauto⟩
+  ext Z
+  exact ⟨fun ⟨i,j,ne,e⟩ => e.trans (all i j ne),
+    fun e => ⟨0,1,by decide,(show Z = C from e).trans (all _ _ (by decide)).symm⟩⟩
+
+lemma squarePairs : (pairs D).ncard = 2 := by
+  let A : Set (I × I) := {q | q.1 ≠ q.2 ∧ q.2 ≠ q.1 + 2}
+  let B : Set (I × I) := {q | q.1 ≠ q.2 ∧ q.2 = q.1 + 2}
+  have ne : A ≠ B := by
+    intro h
+    have p : (0,1) ∈ A := by change (0:I) ≠ 1 ∧ (1:I) ≠ 0+2; decide
+    rw [h] at p
+    exact (by decide : (1:I) ≠ 0+2) p.2
+  have m : ∀ i j k l : I, i ≠ j →
+      ((∃ a, shift a i = k ∧ shift a j = l) ∨ (∃ a, flip a i = k ∧ flip a j = l)) ↔
+        k ≠ l ∧ (j = i+2 ↔ l = k+2) := by decide
+  have c (i j : I) (e : i ≠ j) : pairClass D i j = if j = i+2 then B else A := by
+    ext ⟨k,l⟩
+    have v : (k,l) ∈ pairClass D i j ↔ k ≠ l ∧ (j = i+2 ↔ l = k+2) := by
+      constructor
+      · rintro ⟨σ,h,q⟩
+        have w : σ i ≠ σ j ∧ (j = i+2 ↔ σ j = σ i+2) := by
+          apply (m _ _ _ _ e).mp
+          rcases h with ⟨a,rfl⟩|⟨a,rfl⟩
+          · exact .inl ⟨a,rfl,rfl⟩
+          · exact .inr ⟨a,rfl,rfl⟩
+        change (σ i = k ∧ σ j = l) ∨ (σ i = l ∧ σ j = k) at q
+        have s : k = l+2 ↔ l = k+2 := (by decide : ∀ k l : I, k = l+2 ↔ l = k+2) k l
+        grind
+      · intro q
+        rcases (m i j k l e).mpr q with ⟨a,g⟩|⟨a,g⟩
+        · exact ⟨_,.inl ⟨a,rfl⟩,.inl g⟩
+        · exact ⟨_,.inr ⟨a,rfl⟩,.inl g⟩
+    rw [v]; split <;> simp_all only [Set.mem_ofPred_eq,A,B] <;> tauto
+  suffices pairs D = {A,B} by rw [this,Set.ncard_pair ne]
+  ext C
+  constructor
+  · rintro ⟨i,j,h,rfl⟩
+    rw [c i j h]; split <;> simp
+  · simp only [Set.mem_insert_iff,Set.mem_singleton_iff]
+    rintro (rfl|rfl)
+    · exact ⟨0,1,by decide,by rw [c 0 1 (by decide),ite_eq_right (by decide)]⟩
+    · exact ⟨0,2,by decide,by rw [c 0 2 (by decide),ite_eq_left (by decide)]⟩

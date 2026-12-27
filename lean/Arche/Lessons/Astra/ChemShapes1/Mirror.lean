@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ChemShapes1.Shared
 open Filter Topology
 namespace Arche.Lessons.Astra.ChemShapes1.Mirror
 open Finset
@@ -18,6 +18,7 @@ theorem certificate (orientation : G →* ℤˣ) (s : G) (hs : orientation s = -
     (∀ [Fintype A] [Fintype B],
       (univ.filter (fun b => ∃ x, forget (form x) = b ∧ form (s • x) ≠ form x)).card =
         Fintype.card A - Fintype.card B) ∧
+    Shared.Flat ∧
     ((∃ reflection : G, orientation reflection = -1 ∧ ∀ x : X, reflection • x = x) →
       ∀ x, form (s • x) = form x) := by
   have pair (g : G) (hg : orientation g = -1) (x : X) : form (s • x) = form (g • x) := by
@@ -44,7 +45,7 @@ theorem certificate (orientation : G →* ℤˣ) (s : G) (hs : orientation s = -
       · rfl
       · exact ((full _ _).mpr ⟨s,rfl⟩).symm
   refine ⟨criterion, fun x => ⟨(turn _ _).mpr
-    ⟨s*s,by simp [hs],mul_smul _ _ _⟩ |>.symm, fiber x⟩, ?_, ?_⟩
+    ⟨s*s,by simp [hs],mul_smul _ _ _⟩ |>.symm, fiber x⟩, ?_, Shared.flat, ?_⟩
   · intro _ _
     let handed := fun b => ∃ x, forget (form x) = b ∧ form (s • x) ≠ form x
     have card (b : B) : (univ.filter (fun a => forget a = b)).card =
@@ -68,8 +69,7 @@ theorem certificate (orientation : G →* ℤˣ) (s : G) (hs : orientation s = -
     simp_rw [card] at total
     rw [sum_add_distrib, ← card_filter] at total
     simp only [card_univ,sum_const,nsmul_eq_mul,mul_one] at total
-    change (univ.filter handed).card = _
-    omega
+    simp only [total, Nat.cast_id, Nat.add_sub_cancel_left, handed]
   · rintro ⟨r,hr,fix⟩ x
     exact (pair r hr x).trans (congrArg form (fix x))
 end Arche.Lessons.Astra.ChemShapes1.Mirror

@@ -255,3 +255,59 @@ with Fig("wall", 168) as f:
     for i in range(5): f.line(*M[i], *M[(i + 1) % 5])
     for p in M: f.dot(*p, "b", 4)
     f.dot(*c)
+
+
+# ---------------------------------------------------------------- What can integrals of differential forms detect?
+reading("dev.ana.forms.winding.tongs-around-a-cable")
+THICK = ' style="stroke-width:3;stroke-linejoin:round"'
+
+
+def through(f, pts, k="l", more=""):
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), k, more)
+
+
+with Fig("tongs", 176) as f:
+    c = (112, 96)
+    for r in (22, 38, 53):
+        for i in range(12 if r > 30 else 8):
+            t = 360 / (12 if r > 30 else 8) * i
+            hand(f, turn(c, r, t), t + 90, 53 / r * 4 + 2, "h")
+    through(f, [(128 + 78 * math.cos(math.radians(t)), 90 - 66 * math.sin(math.radians(t)) * (1 + .12 * math.cos(math.radians(2 * t)))) for t in range(0, 361, 6)], "l", THICK)
+    f.dot(*c, "a", 6)
+
+with Fig("step", 164) as f:
+    o = (24, 140)
+    for t in (18, 40): f.line(*o, *turn(o, 226, t), "h")
+    for r in (92, 196):
+        through(f, [turn(o, r, 18 + 22 * i / 12) for i in range(13)], "l", THICK)
+        f.arrow(*turn(o, r, 38.6), *turn(o, r, 40), cut=(0, 0), head=5)
+    f.dot(*o)
+    label(f, turn(o, 50, 29), "_φ_"); label(f, o, "wire", 2, 14, 12)
+
+with Fig("film", 168) as f:
+    x, y, w = 74, 22, 112
+    f.raw(f'<rect class="wash" x="{x}" y="{y}" width="{w}" height="{w}"/>')
+    for i in (1, 2, 3): f.line(x + w * i / 4, y, x + w * i / 4, y + w, "h")
+    f.arrow(x, y + w, x, y, cut=(0, 0)); f.arrow(x + w, y + w, x + w, y, cut=(0, 0))
+    f.arrow(x, y + w, x + w, y + w, cut=(0, 0)); f.arrow(x, y, x + w, y, cut=(0, 0))
+    label(f, (x, y + w / 2), "_γ_₀", -16); label(f, (x + w, y + w / 2), "_γ_₁", 17)
+    label(f, (x + w / 2, y + w), "_s_", 0, 15); label(f, (x, y), "_t_", -12, 4)
+
+with Fig("star", 164) as f:
+    o = (108, 96)
+    rim = [turn(o, 56 + 16 * math.cos(math.radians(3 * t - 30)) + 9 * math.sin(math.radians(2 * t)), t) for t in range(0, 361, 6)]
+    poly(f, rim); through(f, rim, "h")
+    p, q = turn(o, 58, 18), turn(o, 58, 42)
+    f.arrow(*o, *p, cut=(5, 6)); f.arrow(*p, *q, cut=(5, 6)); f.arrow(*q, *o, cut=(6, 6))
+    f.dot(*o); f.dot(*p, "b"); f.dot(*q, "b")
+    label(f, o, "0", -11, 6); label(f, p, "_p_", 12, 4); label(f, q, "_q_", 4, -13)
+
+with Fig("unroll", 168) as f:
+    x, y, u = 20, 20, 72
+    for i in range(4): f.line(x + u * i, 14, x + u * i, 132, "h" if i in (0, 3) else "l")
+    f.raw(f'<rect class="wash" x="{x + u}" y="14" width="{u}" height="118"/>')
+    for i in range(3):
+        for r in (36, 74, 112):
+            f.arrow(x + u * i + 8, r, x + u * (i + 1) - 8, r, cut=(0, 0), k="l" if r == 74 else "h")
+    for i, s in enumerate(("0", "1")): label(f, (x + u * (i + 1), 132), s, 0, 14)
+    label(f, (x + u * 2.5, 132), "_θ_", 0, 14); label(f, (244, 40), "_ϱ_")

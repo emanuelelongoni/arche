@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Only the angle counts'
+  ask: 'Why do tongs around a long straight wire show the current, whatever their form is and wherever the wire hangs inside?'
+  say: 'The field has the strength $\frac{I}{2 \pi r}$ and points around the wire. A step that is seen from the wire under the angle $\varphi$, in
+    full turns, contributes $I \varphi$, since the distance cancels. Once around makes one turn, so the sum is $I$.'
+- part: 'A small square'
+  ask: 'What does it mean that a form $P \, dx + Q \, dy$ is closed, and what has this to do with small squares?'
+  say: 'It means $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$. The integral around a rectangle in the region is the integral of the difference
+    of these two functions over it. So a closed form gives $0$ around every rectangle that lies in the region with its inside.'
+- part: 'Move the tongs'
+  ask: 'Why does the integral of a closed form along a loop not change if the loop moves inside the region?'
+  say: 'The movement is the image of a square. The integral around the square is $0$. Two of its sides are the way of the point where the loop begins and
+    ends, and they cancel. The other two are the loop before and after.'
+- part: 'Is there a height?'
+  ask: 'For which regions does each closed form of degree one have a function whose derivative it is, and how does one find it? What goes wrong around a wire?'
+  say: 'It is so if the region contains with each point the straight way to a fixed point. Integrate along this way. The integral around each triangle with
+    a corner at the fixed point is $0$, so the derivative is right. Around a wire the angle has no single value, and the integral of
+    its derivative along a circle is $1$.'
+- part: 'How many are there?'
+  ask: 'Let the integral of a closed form along the unit circle be zero, on the plane without $0$. Why is the form the derivative of a function?'
+  say: 'Unroll the region with the logarithm of the distance and the angle as coordinates. There the lemma gives a function. If the angle grows by a full
+    turn, it changes by a constant, and this constant is the integral along the unit circle. So it is a function on the region itself.'
+- part: 'The same dictionary'
+  ask: 'What does de Rham''s theorem say about the closed forms on a compact manifold? Which holes do they not see?'
+  say: 'The closed forms of degree $k$ modulo the exact ones are the dual space of $H_k(M; \mathbb{R})$, by integration. So a closed form is exact if
+    and only if all its integrals over smooth cycles are $0$, and the integrals on a basis can be prescribed. Cycles of which a multiple is a border are not seen.'

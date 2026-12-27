@@ -1,0 +1,107 @@
+owner: dev.ana.forms.winding.tongs-around-a-cable
+piles:
+- name: around
+  title: Around what?
+  show: 3
+  place: before "Is there a height?"
+  note: '*Do not integrate at once.* If the form is closed, move the loop to a better place, or count how often it goes around
+    each point that is missing.'
+  items:
+  - id: dev.ana.forms.winding.tongs-around-a-cable/two-currents
+    marks: {purpose: add-the-turns, capability: apply, about: [ana.forms.winding], needs: [], world: plane, load: 1}
+    form: numbers
+    question: Let $\alpha_p$ and $\alpha_q$ be the forms $\frac{x\,dy - y\,dx}{2\pi(x^2 + y^2)}$, moved so that their centres are the
+      points $p$ and $q$. A loop goes around $p$ twice against the clock and around $q$ once with the clock. What is the integral of $3 \alpha_p
+      - 2 \alpha_q$ along it?
+    rows:
+    - integral
+    answer:
+    - 8
+    explanation: The integral of $\alpha_p$ is $2$ and that of $\alpha_q$ is $-1$. So the sum is $3 \cdot 2 - 2 \cdot (-1) = 8$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.forms.winding.tongs-around-a-cable/which-are-closed
+    marks: {purpose: test-closed, capability: recognise, about: [ana.forms.form], needs: [], world: plane, load: 1}
+    form: choice
+    many: true
+    question: Which of these forms on the plane are closed? Mark all.
+    options:
+    - $y \, dx + x \, dy$
+    - $y \, dx - x \, dy$
+    - $x \, dx + y^2 \, dy$
+    - $x \, dy$
+    answer:
+    - 0
+    - 2
+    explanation: For $P \, dx + Q \, dy$ compare $\frac{\partial Q}{\partial x}$ with $\frac{\partial P}{\partial y}$. They are $1$ and $1$, then
+      $-1$ and $1$, then $0$ and $0$, and $1$ and $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.forms.winding.tongs-around-a-cable/not-closed-square
+    marks: {purpose: stokes-on-a-square, capability: apply, about: [ana.forms.stokes], needs: [], world: plane, load: 2,
+      belief: The integral along a loop depends only on what the loop goes around.}
+    form: numbers
+    question: What is the integral of $x \, dy$ around the rectangle with the corners $(0, 0)$, $(3, 0)$, $(3, 2)$, $(0, 2)$, against the
+      clock?
+    rows:
+    - integral
+    answer:
+    - 6
+    explanation: $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1$, so the integral is the area $3 \cdot 2$. Directly, only the side $x = 3$
+      contributes, with $3 \cdot 2$. The form is not closed, so a smaller loop would give another number.
+    lean:
+      status: open
+      scope: To be written.
+- name: exact
+  title: Is it a derivative?
+  show: 3
+  place: before "The same dictionary"
+  note: '*Two questions.* First, is the form closed? Then, which loops of the region cannot be shrunk? Only their integrals
+    can forbid a function.'
+  items:
+  - id: dev.ana.forms.winding.tongs-around-a-cable/find-the-function
+    marks: {purpose: integrate-along-rays, capability: apply, about: [ana.forms.poincare], needs: [], world: plane, load: 1}
+    form: numbers
+    question: The form $2xy \, dx + (x^2 + 1) \, dy$ on the plane is $df$ for a function $f$ with $f(0, 0) = 0$. What is $f(2, 3)$?
+    rows:
+    - $f(2, 3)$
+    answer:
+    - 15
+    explanation: $f(x, y) = x^2 y + y$ has the derivatives $2xy$ and $x^2 + 1$, and it is $0$ at $(0, 0)$. So $f(2, 3) = 12 + 3 = 15$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.forms.winding.tongs-around-a-cable/zero-on-one-circle
+    marks: {purpose: one-number-decides, capability: recognise, about: [ana.forms.winding], needs: [], world: plane, load: 2,
+      belief: One must test all loops.}
+    form: yesno
+    question: A closed form of degree $1$ on the plane without $0$ has the integral $0$ along the circle of radius $2$ around $0$, run through once.
+      Is it the derivative of a smooth function?
+    answer: true
+    explanation: The circle of radius $2$ can be moved to the unit circle without touching $0$, so the integral along the unit circle is $0$ too. By the
+      theorem $\omega = c \, \alpha + df$ with $c = 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.forms.winding.tongs-around-a-cable/which-regions
+    marks: {purpose: regions-without-loops, capability: recognise, about: [ana.forms.poincare, geo.manifolds.de-rham], needs: [], world: space, load: 2,
+      belief: Every hole gives a closed form of degree one that is not exact.}
+    form: choice
+    many: true
+    question: On which of these regions is every closed form of degree $1$ the derivative of a function? Mark all.
+    options:
+    - the plane
+    - the plane without a point
+    - space without a point
+    - space without a straight line
+    answer:
+    - 0
+    - 2
+    explanation: In space without a point each loop can be pulled past the point and shrunk, so each closed form of degree $1$ has the integral $0$ along
+      it. Around a missing line one cannot do this, and the angle around the line gives a closed form that is not exact. For the plane without a point this
+      is the angular form.
+    lean:
+      status: open
+      scope: To be written.

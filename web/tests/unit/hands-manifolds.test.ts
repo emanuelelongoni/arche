@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { STEPS, mod7, places, town, type Field } from "../../components/study/hands/top-simplicial/net.ts";
+import { running } from "../../components/study/hands/ana-forms/wires.ts";
+import { curve, distance, turns, type Point } from "../../components/study/hands/top-singular/turns.ts";
 import { changed, met, onRoad, product, stepsOf, sum, total, type Table } from "../../components/study/hands/top-cohomology/table.ts";
 import { closed, course, drift, heights, paid, tolls, ways } from "../../components/study/hands/top-cohomology/river.ts";
 
@@ -79,4 +81,17 @@ test("a closed river takes toll without disagreement, and a round trip pays the 
   }
   assert.ok(borders > 20);
   assert.equal(STEPS.length, 6);
+});
+
+test("what tongs around two wires add up is the sum of the turns times the currents", () => {
+  const wires = [
+    { at: [150, 200] as Point, current: 3 },
+    { at: [320, 200] as Point, current: -2 },
+  ];
+  for (let n = 0; n < 200; n++) {
+    const line = curve(Array.from({ length: 6 }, (): Point => [20 + rand(430), 20 + rand(360)]));
+    if (wires.some((w) => distance(line, w.at) < 1)) continue;
+    const end = running(line, wires).at(-1)!;
+    assert.ok(Math.abs(end - wires.reduce((s, w) => s + w.current * turns(line, w.at), 0)) < 1e-9);
+  }
 });

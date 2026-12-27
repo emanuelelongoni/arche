@@ -29,12 +29,12 @@ How to read the columns is explained in [README.md](README.md).
 | Linear systems, elimination, rank | BSc | C-IA Vectors and Matrices; O-M1 | 20 | elimination, rank | – | 9 of 9 | written |  |
 | Determinant and trace | BSc | C-IB Linear Algebra | 10 | determinant | – | 6 of 6 | written |  |
 | Eigenvalues, minimal polynomial, Cayley–Hamilton | BSc | C-IB Linear Algebra; O-A0 | 30 | invariant, annihilate | – | 10 of 10 | written |  |
-| Jordan and rational canonical form | BSc | C-IB Linear Algebra; O-A0 | 18 | canonical | – | 0 of 6 | in part |  |
+| Jordan and rational canonical form | BSc | C-IB Linear Algebra; O-A0 | 18 | canonical | – | 6 of 6 | written |  |
 | Inner products, Gram–Schmidt, spectral theorem | BSc | C-IB Linear Algebra; O-A0 | 25 | nearest, spectral | – | 11 of 11 | written |  |
-| Singular values, least squares, low rank | BSc | O-A7; M-18.065 | 9 | – | svd | 0 of 2 | outline |  |
-| Bilinear, quadratic and hermitian forms | BSc | C-IB Linear Algebra | 24 | – | quadratic, witt, symplectic | 0 of 6 | outline |  |
+| Singular values, least squares, low rank | BSc | O-A7; M-18.065 | 9 | svd | – | 4 of 4 | written |  |
+| Bilinear, quadratic and hermitian forms | BSc | C-IB Linear Algebra | 24 | quadratic | witt, symplectic | 3 of 6 | in part |  |
 | Tensor products, exterior and symmetric powers | BSc | O-C2.2; M-18.952 | 19 | tensors | grassmann, tensor-symmetry | 5 of 8 | in part |  |
-| Exponential of a matrix | BSc | C-IB; M-18.03 | 9 | – | exponential | 0 of 2 | outline |  |
+| Exponential of a matrix | BSc | C-IB; M-18.03 | 9 | exponential | – | 4 of 4 | written |  |
 | Matrix inequalities, positive matrices | MSc | M-18.C25; O-C5.4 | 19 | – | positive-matrices, inequalities, perturb | 0 of 10 | outline |  |
 
 ## Groups and representations
@@ -107,7 +107,7 @@ How to read the columns is explained in [README.md](README.md).
 | Second order: Taylor in several variables, Hessian, kinds of critical points | BSc | C-IA Differential Equations; C-IB Analysis II; O-M5 | 5 | second-order | – | 3 of 3 | written |  |
 | Inverse and implicit functions, Lagrange multipliers | BSc | C-IB Analysis II; C-IB Variational Principles | 6 | implicit | – | 3 of 3 | written |  |
 | Line and surface integrals, Green, Gauss, Stokes | BSc | C-IA Vector Calculus; O-M5; M-18.02 | 13 | – | – | 0 of 0 | atoms without a place | line integrals and surfaces in general position; an inquiry of its own (physics thread) |
-| First ordinary differential equations: separable, linear, oscillations | BSc | C-IA Differential Equations; M-18.03; O-M3 | 10 | – | exponential | 0 of 2 | outline | separation, integrating factor, first solutions, resonance; an inquiry of its own (physics thread) (written on PR 1718, waiting) |
+| First ordinary differential equations: separable, linear, oscillations | BSc | C-IA Differential Equations; M-18.03; O-M3 | 10 | exponential | – | 4 of 4 | written | separation, integrating factor, first solutions, resonance; an inquiry of its own (physics thread) (written on PR 1718, waiting) |
 | Existence, uniqueness, dependence on the start | BSc | C-IB Analysis II; O-A1 | 15 | contraction | – | 5 of 5 | written | how long a solution lives |
 | Boundary value problems, Sturm–Liouville, Green's functions | BSc | C-IB Methods; O-A6 | 13 | two-ends | – | 0 of 4 | in part | special functions beyond the first ones |
 | Measure and Lebesgue integral | BSc | C-II Probability and Measure; O-A4; M-18.125 | 43 | measure, limit-integral, averages | – | 3 of 15 | in part |  |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 19 | 44 | 29 | 3 | 1 | 1 |
+| BSc | 97 | 23 | 44 | 25 | 3 | 1 | 1 |
 | MSc | 79 | 0 | 17 | 50 | 8 | 0 | 4 |

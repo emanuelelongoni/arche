@@ -113,13 +113,12 @@ references:
 - grp.series.sum-of-several-normal-endomorphisms
 annotations:
   uses_note:
-  - '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]],
-    [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
-    [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
-    [[grp.products.direct-factor-quotient]].'
+  - '[[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.direct-factors-and-idempotents]], [[grp.series.normal-endomorphism-properties]],
+    [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]], [[grp.products.internal-direct-product]],
+    [[grp.products.internal-product-of-many]], [[grp.products.independent-family]], [[grp.products.direct-factor-quotient]].'
   packaging:
-  - Part 1 is direct. Part 2 is an induction on the number of factors already exchanged, with a short
-    contradiction at the end to get $s = r$.
+  - Part 1 is direct. Part 2 is an induction on the number of factors already exchanged, with a short contradiction
+    at the end to get $s = r$.
 requires:
 - atom: grp.series.direct-factors-and-idempotents
   capability: apply
@@ -136,8 +135,8 @@ requires:
   reason: Define the sum of the round trips and deduce that one is an automorphism.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: Use normality, trivial intersection and full product to split the selected factor and exchange it
-    with the original factor.
+  reason: Use normality, trivial intersection and full product to split the selected factor and exchange it with
+    the original factor.
 - atom: grp.products.direct-factor-quotient
   capability: apply
   reason: Pass both normal subgroup chain conditions to a direct factor.
@@ -147,3 +146,9 @@ requires:
 - atom: grp.series.direct-factors-compose
   capability: apply
   reason: Refine the two-factor product after each exchange into the asserted many-factor decomposition.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesKrullRemakSchmidt1/Exchange.lean
+  declaration: Arche.Lessons.Astra.SeriesKrullRemakSchmidt1.Exchange.certificate
+  scope: General projection family, round trips summing to the identity, bijective summand under chain conditions
+    only on H, and both restricted isomorphisms for the selected factor without chain conditions. Includes the full
+    numbered exchange theorem.

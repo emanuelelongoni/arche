@@ -1,0 +1,95 @@
+title: One form in many coordinates
+question: When are two quadratic forms the same?
+answer: >-
+  If a change of coordinates carries one into the other. If two is not zero, every form on a space of finite dimension becomes a sum of squares with coefficients, but the coefficients depend on the way that one takes. What remains depends on the numbers. Over the real numbers it is how many coefficients are positive, negative and zero. Over a finite field with an odd number of elements, for a form that has no zero coefficient once it is diagonal, it is the dimension and whether the product of the coefficients is a square.
+belongs: >-
+  A reading belongs if it compares forms under all invertible changes of coordinates. If only changes that keep lengths are allowed, the question belongs to *Which operators have perpendicular eigenvectors?* What is left when parts are cancelled belongs to *What remains of a form when its trivial planes are removed?*, and forms over the rational numbers to *When does an equation of degree two have a rational solution?*
+readings:
+  - id: how-form-made-diagonal
+    exists: dev.lin.forms.diagonal.table-of-squares
+    question: How is a form made diagonal?
+    role: spine
+    answer: >-
+      Take one vector with a value that is not zero. The vectors perpendicular to it form a complement, and one goes on there. Such a vector exists as soon as the form is not zero, because the squares know all products: $4xy=(x+y)^2-(x-y)^2$. For this two must not be zero, and over the field with two elements the form $xy$ cannot be made diagonal in any way.
+    opening: >-
+      You want to multiply large numbers and have only a table of squares. Is this enough? It is: $47\cdot53=50^2-3^2=2500-9$. The squares know all products. There were printed tables for this. Antoine Voisin's table of 1817 gives the whole part of a quarter of each square. A multiplication takes two lookups and a subtraction, and the parts left out cancel, because the sum and the difference of two whole numbers are both even or both odd.
+    able:
+      - find the symmetric product that belongs to a quadratic form, and say where one divides by two
+      - complete squares in several variables, also if no square is there to begin with
+      - find a basis of perpendicular vectors for a given form
+      - explain why the coefficients are not determined, and how the determinant changes
+    needs:
+      nearest/what-form-say-without-lengths: Bilinear forms, Gram matrices, and when a space is the sum of a subspace and its perpendicular space.
+    helps:
+      nearest/what-gram-schmidt-s-procedure: For a positive definite form over the real numbers the same steps give an orthonormal basis, if one also divides each vector by its length.
+    atoms: [lin.forms.polarisation, lin.forms.orthogonal-split, lin.forms.diagonal]
+    shows:
+      terms: [lin.forms.quadratic]
+      proofs: [lin.forms.polarisation.proof, lin.forms.diagonal.proof]
+      examples: [lin.forms.eg-completing-the-square]
+      refutes: [lin.forms.false-characteristic-two]
+    leads:
+      quadratic/what-signs-real-form-mean: Two people get different coefficients. What must agree?
+      hasse/when-such-equation-fail-at-prime: Over the rational numbers one asks whether a form with three variables takes the value zero at a vector other than zero. The first step there is to make it diagonal.
+      whole-numbers/have-we-found-all: The trace of a product is a form of this kind, and its determinant is the discriminant. A new basis over the whole numbers has the determinant $1$ or $-1$, so there the number does not change at all.
+    note: >-
+      The wrong turn is that $xy+yz+zx$ cannot be begun, because no square is there. One makes a square, $x=u+v$, $y=u-v$. In words: if $q(e_1)=q(e_2)=0$ and $b(e_1,e_2)\ne0$, then $q(e_1+e_2)=2b(e_1,e_2)\ne0$. Over $\mathbb F_2$ show directly that $xy$ is no $ax^2+by^2$ in any coordinates: over this field $(x+y)^2=x^2+y^2$, so such a sum is additive, and $xy$ is not. Mind the sentence: what is refuted is that $xy$ comes from a symmetric product. The splitting $V=U\oplus U^\perp$ is known from the first reading of nearest, for finite dimension and for a form that is nondegenerate on $U$. Here $U$ is spanned by a vector $e$ with $q(e)\ne0$, so this holds. It can fail otherwise: for the form $xy$ the first axis is its own perpendicular space. The picture cuts a rectangle with the sides $53$ and $47$. A strip of $3$ by $47$ is taken from its end and laid along the longer side of the remaining $50$ by $47$. The square with the side $50$ is then full but for a corner of $3$ by $3$. Close with x.lin.forms.isotropic. The table of Voisin is described in Denis Roegel's collection, which the page links.
+
+  - id: what-signs-real-form-mean
+    exists: dev.lin.forms.inertia.no-more-plus
+    question: What do the signs of a real form mean?
+    role: spine
+    answer: >-
+      Each of them counts. The number of plus signs is the largest dimension of a subspace on which the form is positive away from zero, and this has nothing to do with coordinates. So two real forms on spaces of the same finite dimension are the same exactly if their signs agree in number. Whether all signs are plus can be read from the determinants of the corners. That they are not negative is not enough for a form that is nowhere negative.
+    opening: >-
+      Two people complete the squares in $x^2+6xy+y^2$. One gets $(x+3y)^2-8y^2$, the other $2(x+y)^2-(x-y)^2$. The coefficients are different, and both are right. Could a third person, with more skill, get two plus signs?
+    able:
+      - count the signs of a form in the way that is easiest for it
+      - prove that the number of plus signs does not depend on the way, with two subspaces that meet only in zero
+      - decide with corner determinants whether a form is positive, and say what the test does not say about zero
+      - make a positive form and another one diagonal at the same time
+    needs:
+      quadratic/how-form-made-diagonal: Every form is a sum of squares with coefficients.
+      dimension/how-two-subspaces-meet: Two subspaces whose dimensions add up to more than the dimension of the space share a vector other than zero.
+    helps:
+      spectral/why-has-symmetric-matrix-orthonormal: The signs are also those of the eigenvalues.
+    atoms: [lin.forms.inertia, lin.forms.definite-minors]
+    shows:
+      proofs: [lin.forms.inertia.proof, lin.forms.definite-minors.proof-by-splitting, lin.forms.definite-minors.proof-by-interlacing]
+      refutes: [lin.forms.false-semidefinite]
+      compares: [lin.forms.definite-minors.comparison]
+    leads:
+      second-order/what-second-derivative-decide: Let a function have continuous second derivatives, and let its first derivative vanish at a point. If the form of the second derivatives there has no zero coefficient once it is diagonal, its signs tell pits, peaks and passes apart.
+      gauge/what-parallel-transport-measure: In the geometry of space and time the form has one sign that differs from the others, and no choice of coordinates can remove it.
+      conserved/how-coupled-things-oscillate: For small oscillations about a stable rest the energy of motion is a positive definite form, and the energy of position is another one, which we also take to be positive definite. Making both diagonal at once finds the motions in which all parts swing in step.
+    note: >-
+      The proof is one picture: a cone in space, with a line inside it and a plane outside. The wrong turn is that the number of plus signs is the number of positive entries on the diagonal of the matrix. In $x^2+6xy+y^2$ both are positive. For the corners take the proof by splitting in full, $d_n=d_{n-1}q(w)$, and tell the proof by interlacing in two lines. The false claim: the matrix with the diagonal $0,-1$. The problem x.lin.forms.two-at-once is a tangent worth its place: with one positive form, the other one has perpendicular axes for it.
+
+  - id: what-forms-over-finite-field
+    exists: dev.lin.forms.finite.circle-on-a-clock
+    question: What are the forms over a finite field?
+    role: spine
+    answer: >-
+      If the number of elements is odd, there are only two in each dimension from one on, among those that have no zero coefficient once they are diagonal. From two variables on such a form takes every value other than zero, so one can split off a square again and again, until one coefficient is left. This matters only up to squares. And a conic $ax^2+by^2=c$ with $a,b,c$ different from zero has almost as many points as the field has elements, one more or one less.
+    opening: >-
+      How many points has a circle? Take the numbers from $0$ to $6$ and calculate as on a clock with seven hours. Then $x^2+y^2=1$ has exactly $8$ solutions. With thirteen hours there are $12$, with $11$ hours $12$ again. If the number of hours is an odd prime, it is always one more or one less than this number. Who has counted so evenly?
+    able:
+      - show that a form in two variables that has no zero coefficient once it is diagonal takes every value other than zero over a finite field with an odd number of elements, by comparing the sizes of two sets
+      - bring a form over a finite field to its short list, and decide when two are the same
+      - count the points of a conic with the lines through one of its points
+      - say what is different for the real numbers
+    needs:
+      quadratic/how-form-made-diagonal: Every form is a sum of squares with coefficients, and a determinant that is known up to squares.
+      split-ring/which-remainders-occur: Calculating with remainders.
+    helps:
+      quadratic/what-signs-real-form-mean: The same question over the real numbers.
+    atoms: [lin.forms.finite-values, lin.forms.finite-classification, lin.forms.conic-count]
+    shows:
+      proofs: [lin.forms.finite-values.proof, lin.forms.finite-classification.proof, lin.forms.conic-count.proof-by-lines, lin.forms.conic-count.proof-by-characters]
+      compares: [lin.forms.conic-count.comparison]
+    leads:
+      hasse/when-such-equation-fail-at-prime: If an odd prime divides none of the coefficients of $ax^2+by^2+cz^2=0$, there is a solution modulo this prime that is not zero. Some partial derivative is not zero there, so it can be improved to a solution with infinitely many digits. For the prime $2$ this fails.
+      gauss-sums/how-many-points-has-curve: For other curves the number of points is not so even, and one asks how far it is from the number of elements.
+      reciprocity/points-on-a-sphere: Counting the points of $x_1^2+\cdots+x_n^2=1$ in two ways gives the law for two odd primes.
+    note: >-
+      The circle: $-ab=-1$ is a square modulo $5$ and $13$ and not modulo $3$, $7$ and $11$. So the counts are $4,12$ and $4,8,12$. The wrong turn is that the lines through $P$ give one point each, so $s+1$ points: a line in a direction with $q(d)=0$ has no second point on the conic, and there are two such directions or none. The tangent has no second point either, and it stands for $P$ itself. The whole question needs an odd prime number of hours: with nine hours the circle has $12$ points. Whether a vector other than zero has the value zero is a separate question. The real circle shows the same lines. The second proof, with signs, is told in short. The picture shows the eight points of the circle modulo $7$. With coefficients: $x^2+y^2$ and $3x^2+3y^2$ are the same form modulo $7$, because $9$ is a square, although $3$ is no square there.

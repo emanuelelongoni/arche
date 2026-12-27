@@ -72,7 +72,7 @@ export default function CyclicTwist({ show = "centre" }: { show?: Show }) {
             );
           }}
         />
-        <div className="duo__say" aria-live="polite" style={{ "--say": show === "orders" ? "18em" : "13em" } as CSSProperties}>
+        <div className="duo__say" aria-live="polite" style={{ "--say": show === "orders" ? "19.5em" : "13em" } as CSSProperties}>
           {show === "centre" && (
             <>
               <p className="big">{with_.length === size(g) ? `${pair(at)} commutes with everything.` : `${pair(at)} commutes with ${with_.length} of the ${size(g)} elements.`}</p>

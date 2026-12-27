@@ -10,7 +10,7 @@ import "./rounds.css";
 const own = kept<{ mine: { a: number; m: number } | null }>({ mine: null });
 
 const Walk = ({ on, back }: { on: number[]; back: boolean }) => (
-  <p className="rounds" data-back={back || undefined}>
+  <p className="unitrounds" data-back={back || undefined}>
     {on.map((x) => (
       <b key={x}>{x}</b>
     ))}

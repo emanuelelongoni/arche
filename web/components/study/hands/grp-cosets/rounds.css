@@ -1,11 +1,11 @@
-.page .plate .rounds {
+.page .plate .unitrounds {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px 24px;
   margin: 0 0 9px;
 }
-.rounds b {
+.unitrounds b {
   position: relative;
   min-width: 1.9em;
   padding: 3px 0;
@@ -14,19 +14,19 @@
   background: var(--moss-soft);
   border-radius: 99px;
 }
-.rounds b:first-child {
+.unitrounds b:first-child {
   color: var(--air);
   background: var(--canopy);
 }
-.rounds b:not(:last-of-type)::after,
-.rounds[data-back] b::after {
+.unitrounds b:not(:last-of-type)::after,
+.unitrounds[data-back] b::after {
   content: "→";
   position: absolute;
   left: 100%;
   width: 24px;
   color: var(--ink-3);
 }
-.rounds i {
+.unitrounds i {
   color: var(--ink-3);
 }
 .rounds__all {

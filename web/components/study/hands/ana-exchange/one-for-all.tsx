@@ -36,7 +36,7 @@ export default function OneForAll() {
         <circle className={y < eps ? "found" : "dot-a"} cx={L + x * S} cy={B - y * H} r={7} />
         <text x={L} y={B + 42} textAnchor="middle">0</text>
         <text x={L + S} y={B + 42} textAnchor="middle">1</text>
-        <Grip svg={svg} x={L + x * S} y={B} now={x} kind="b" label="Your place" move={(u) => put((u - L) / S)} nudge={(d) => put(x + d / 100)} />
+        <Grip svg={svg} x={L + x * S} y={B} now={x} min={0} max={i === 2 ? 0.99 : 1} kind="b" label="Your place" move={(u) => put((u - L) / S)} nudge={(d) => put(x + d / 100)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9.5em" } as React.CSSProperties}>
         <p className="big">

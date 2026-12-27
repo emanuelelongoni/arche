@@ -49,7 +49,7 @@ export default function Wild() {
           <text x={C + 10} y={28} data-start="">
             price
           </text>
-          <Grip svg={svg} x={C + x * U} y={C - y * U} now={x} says={`amount ${dec(x, 1)}, price ${dec(y, 1)}`} kind="b" label="The amount and the price that you want" move={(px, py) => put((px - C) / U, (C - py) / U)} nudge={(d, upright) => (upright ? put(x, y + d / 10) : put(x + d / 10, y))} />
+          <Grip svg={svg} x={C + x * U} y={C - y * U} now={x} min={-2} max={2} says={`amount ${dec(x, 1)}, price ${dec(y, 1)}`} kind="b" label="The amount and the price that you want" move={(px, py) => put((px - C) / U, (C - py) / U)} nudge={(d, upright) => (upright ? put(x, y + d / 10) : put(x + d / 10, y))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p>

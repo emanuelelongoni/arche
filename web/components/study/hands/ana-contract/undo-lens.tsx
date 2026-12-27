@@ -35,7 +35,7 @@ export default function UndoLens() {
           {walk.map((q, k) => (
             <circle key={k} className={k === walk.length - 1 && !left ? "found" : "dot-a"} cx={C + q[0] * U} cy={C - q[1] * U} r={k === walk.length - 1 && !left ? 8 : 4} />
           ))}
-          <Grip svg={svg} x={C + y[0] * U} y={C - y[1] * U} now={y[0]} says={`${dec(y[0], 2)}, ${dec(y[1], 2)}`} kind="b" label="The place on the photograph" move={(a, b) => put((a - C) / U, (C - b) / U)} nudge={(d, upright) => (upright ? put(y[0], y[1] + d / 50) : put(y[0] + d / 50, y[1]))} />
+          <Grip svg={svg} x={C + y[0] * U} y={C - y[1] * U} now={y[0]} min={-1} max={1} says={`${dec(y[0], 2)}, ${dec(y[1], 2)}`} kind="b" label="The place on the photograph" move={(a, b) => put((a - C) / U, (C - b) / U)} nudge={(d, upright) => (upright ? put(y[0], y[1] + d / 50) : put(y[0] + d / 50, y[1]))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
           <p>

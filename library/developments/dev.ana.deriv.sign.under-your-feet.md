@@ -151,6 +151,8 @@ The slope of the chord, as a function of its moving end. For $x \ne a$ it is $\f
 
 [The two proofs compared](/atom/ana.deriv.darboux.comparison): the first needs a lowest point. The second explains why the theorem is true although $f'$ may be wild. The slopes of the chords change without a jump, and they are slopes of $f$.
 
+::proofs two-reasons
+
 ::drills point
 
 ## Without up and down

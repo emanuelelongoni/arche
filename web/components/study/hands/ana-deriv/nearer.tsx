@@ -55,7 +55,7 @@ export default function Nearer() {
               <text x={C + v * U} y={C + 34} textAnchor="middle">{dec(v, 0)}</text>
             </g>
           ))}
-          <Grip svg={svg} x={C + z[0] * U} y={C - z[1] * U} now={z[0]} says={at(z)} kind="b" label="The start" move={(x, y) => put((x - C) / U, (C - y) / U)} nudge={(d, up) => (up ? put(z[0], z[1] + d / 10) : put(z[0] + d / 10, z[1]))} />
+          <Grip svg={svg} x={C + z[0] * U} y={C - z[1] * U} now={z[0]} min={-2.4} max={2.4} says={at(z)} kind="b" label="The start" move={(x, y) => put((x - C) / U, (C - y) / U)} nudge={(d, up) => (up ? put(z[0], z[1] + d / 10) : put(z[0] + d / 10, z[1]))} />
         </svg>
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label="The same walk, seen by w">
           <circle className="pane-edge" cx={C} cy={C} r={R} />

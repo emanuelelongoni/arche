@@ -62,7 +62,7 @@ export default function Turn() {
           <text x={T(0)} y={446} textAnchor="middle">0</text>
           <text x={T(1)} y={446} textAnchor="middle">1</text>
           <text x={T(2)} y={446} textAnchor="middle">2</text>
-          <Grip svg={svg} x={T(2) + 18} y={V(c)} now={c} kind="b" label="The slope c" move={(_, v) => put(see.s[0] + ((390 - v) / 300) * (see.s[1] - see.s[0]))} nudge={(d) => put(c + d / 20)} />
+          <Grip svg={svg} x={T(2) + 18} y={V(c)} now={c} min={Math.ceil(bottom * 20) / 20} max={Math.floor(top * 20) / 20} kind="b" label="The slope c" move={(_, v) => put(see.s[0] + ((390 - v) / 300) * (see.s[1] - see.s[0]))} nudge={(d) => put(c + d / 20)} />
         </svg>
       </div>
       <p className="cap">Left the road and the chord. Right the slope of the chord, from the tangent at the left end (0) to the tangent at the right end (2).</p>

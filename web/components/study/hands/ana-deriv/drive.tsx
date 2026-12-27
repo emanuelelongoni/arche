@@ -53,7 +53,7 @@ export default function Drive() {
         <text x={L - 18} y={Y(10) + 6} textAnchor="end">10</text>
         <text x={L - 18} y={Y(0) + 6} textAnchor="end">0</text>
         {[1, 2, 3].map((i) => (
-          <Grip key={i} svg={svg} x={X(i)} y={Y(w[i])} now={w[i]} says={`${w[i]} kilometres`} kind="b" label={`Where the car is after ${i} ${i === 1 ? "minute" : "minutes"}`} move={(_, y) => put(i, (B - y) / 26)} nudge={(d) => put(i, w[i] + d / 2)} />
+          <Grip key={i} svg={svg} x={X(i)} y={Y(w[i])} now={w[i]} min={w[i - 1]} max={w[i + 1]} says={`${w[i]} kilometres`} kind="b" label={`Where the car is after ${i} ${i === 1 ? "minute" : "minutes"}`} move={(_, y) => put(i, (B - y) / 26)} nudge={(d) => put(i, w[i] + d / 2)} />
         ))}
       </svg>
       <p className="cap">Above: the kilometres from the first camera. Below: the needle, in kilometres an hour.</p>

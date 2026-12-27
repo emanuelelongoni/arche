@@ -37,7 +37,7 @@ export default function BorderWalk() {
           <path className="axis" d={`M20 ${C}H440M${C} 20V440`} />
           <circle className={r === 100 ? "border-rim border-rim-on" : "border-rim"} cx={C} cy={C} r={U} />
           <text x={C + U + 8} y={C + 28}>1</text>
-          <Grip svg={svg} x={C + z[0] * U} y={C - z[1] * U} now={a} says={`size ${dec(r / 100, 2)}, angle ${a} degrees`} kind="b" label="The point z" move={(x, y) => put((Math.hypot(x - C, C - y) / U) * 100, (Math.atan2(C - y, x - C) * 180) / Math.PI)} nudge={(d, up) => (up ? put(r + 5 * d, a) : put(r, a + 5 * d))} />
+          <Grip svg={svg} x={C + z[0] * U} y={C - z[1] * U} now={a} min={0} max={355} says={`size ${dec(r / 100, 2)}, angle ${a} degrees`} kind="b" label="The point z" move={(x, y) => put((Math.hypot(x - C, C - y) / U) * 100, (Math.atan2(C - y, x - C) * 180) / Math.PI)} nudge={(d, up) => (up ? put(r + 5 * d, a) : put(r, a + 5 * d))} />
         </svg>
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label="The walk of the partial sums">
           <clipPath id="border-view"><rect x={5} y={5} width={450} height={450} /></clipPath>

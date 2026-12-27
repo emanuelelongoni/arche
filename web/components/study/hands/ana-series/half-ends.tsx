@@ -30,7 +30,7 @@ export default function HalfEnds() {
         <path className="axis" d={`M${L - 20} ${B}H${L + S + 20}`} />
         <text x={X(0)} y={390} textAnchor="middle">0</text>
         <text x={X(1)} y={390} textAnchor="middle">1</text>
-        <Grip svg={svg} x={X(c)} y={B} now={h} says={dec(c, 2)} kind="b" label="The place c" move={(x) => put(((x - L) / S) * 100)} nudge={(d) => put(h + d)} />
+        <Grip svg={svg} x={X(c)} y={B} now={h} min={0} max={100} says={dec(c, 2)} kind="b" label="The place c" move={(x) => put(((x - L) / S) * 100)} nudge={(d) => put(h + d)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
         <p>For <i>c</i> = {dec(c, 2)} the blocks have the area {dec(blocks(f, c), 3)}, and the curve has {dec(area, 3)}.</p>

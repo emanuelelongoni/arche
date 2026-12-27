@@ -42,7 +42,7 @@ export default function Chairs() {
             <g key={i}>
               <path className="hop hop-a" d={`M${X(c, last)} ${y}H${X(chairs[to[i]], last)}`} />
               <circle className={bad?.includes(i) ? "seat seat-bad" : "seat"} cx={X(c, last)} cy={y} r={14} />
-              <Grip svg={svg} x={X(chairs[to[i]], last)} y={y} now={chairs[to[i]]} kind={to[i] === i ? "b" : "a"} label={`The person at ${c} goes to`} move={(px) => send(i, nearest(px))} nudge={(d) => send(i, to[i] + d)} />
+              <Grip svg={svg} x={X(chairs[to[i]], last)} y={y} now={chairs[to[i]]} min={chairs[0]} max={last} kind={to[i] === i ? "b" : "a"} label={`The person at ${c} goes to`} move={(px) => send(i, nearest(px))} nudge={(d) => send(i, to[i] + d)} />
             </g>
           );
         })}

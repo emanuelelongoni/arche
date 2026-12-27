@@ -166,7 +166,7 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
           )}
           <circle cx={C} cy={C} r={3.5} className="origin" />
           {at.map((v, i) => (
-            <Grip key={i} svg={svg} x={X(v[0]) + (s[i] ? 0 : [12, 9, 0, -9][i])} y={Y(v[1]) - (s[i] ? 0 : [0, 9, 12, 9][i])} now={s[i]} kind={s[i] ? "a" : "b"} label={NAMES[i]} move={(x, y) => set(i, along[i](x, y))} nudge={(k) => set(i, s[i] + k)} />
+            <Grip key={i} svg={svg} x={X(v[0]) + (s[i] ? 0 : [12, 9, 0, -9][i])} y={Y(v[1]) - (s[i] ? 0 : [0, 9, 12, 9][i])} now={s[i]} min={0} max={4} kind={s[i] ? "a" : "b"} label={NAMES[i]} move={(x, y) => set(i, along[i](x, y))} nudge={(k) => set(i, s[i] + k)} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>

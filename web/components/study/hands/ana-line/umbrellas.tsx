@@ -48,8 +48,8 @@ export default function Umbrellas() {
             <text x={X(24) + 18} y={46 + i * 36} data-start="">
               {i + 1}
             </text>
-            <Grip svg={svg} x={X(u)} y={40 + i * 36} now={u / N} kind="a" label={`Left end of interval ${i + 1}`} move={(px) => put(i, 0, ((px - L) / S) * N)} nudge={(d) => put(i, 0, u + d)} />
-            <Grip svg={svg} x={X(v)} y={40 + i * 36} now={v / N} kind="b" label={`Right end of interval ${i + 1}`} move={(px) => put(i, 1, ((px - L) / S) * N)} nudge={(d) => put(i, 1, v + d)} />
+            <Grip svg={svg} x={X(u)} y={40 + i * 36} now={u / N} min={-4 / N} max={(v - 1) / N} kind="a" label={`Left end of interval ${i + 1}`} move={(px) => put(i, 0, ((px - L) / S) * N)} nudge={(d) => put(i, 0, u + d)} />
+            <Grip svg={svg} x={X(v)} y={40 + i * 36} now={v / N} min={(u + 1) / N} max={24 / N} kind="b" label={`Right end of interval ${i + 1}`} move={(px) => put(i, 1, ((px - L) / S) * N)} nudge={(d) => put(i, 1, v + d)} />
           </g>
         ))}
       </svg>

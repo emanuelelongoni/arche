@@ -57,7 +57,7 @@ export default function CorrectFilm() {
         <path className="goal" d={line(goal)} />
         {k > 0 && <path className="hop hop-a film-now" d={line(films[k])} />}
         {knots.map((v, i) => (
-          <Grip key={i} svg={svg} x={X((i / 4) * END)} y={Y(v)} now={v} kind="b" label={`Your film, point ${i + 1}`} move={(_, y) => lift(i, lo + ((B - y) / H) * (hi - lo))} nudge={(d) => lift(i, v + d / 4)} />
+          <Grip key={i} svg={svg} x={X((i / 4) * END)} y={Y(v)} now={v} min={Math.max(lo, -1)} max={top} kind="b" label={`Your film, point ${i + 1}`} move={(_, y) => lift(i, lo + ((B - y) / H) * (hi - lo))} nudge={(d) => lift(i, v + d / 4)} />
         ))}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>

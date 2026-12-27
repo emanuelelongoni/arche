@@ -45,9 +45,9 @@ export default function TwoFilms() {
         <path className="guide" d={`M${X(t)} ${B}V${B - H}`} />
         {[x, y].map((v, i) => v <= HIGH && <circle key={i} className="found" cx={X(t)} cy={Y(v)} r={6} />)}
         {first.map((p, i) => (
-          <Grip key={i} svg={svg} x={X(0)} y={Y(p)} now={p} kind={i ? "b" : "a"} label={`First picture ${i + 1}`} move={(_, py) => put(i, ((B - py) / H) * HIGH)} nudge={(d) => put(i, p + d / 4)} />
+          <Grip key={i} svg={svg} x={X(0)} y={Y(p)} now={p} min={0} max={5} kind={i ? "b" : "a"} label={`First picture ${i + 1}`} move={(_, py) => put(i, ((B - py) / H) * HIGH)} nudge={(d) => put(i, p + d / 4)} />
         ))}
-        <Grip svg={svg} x={X(t)} y={B + 26} now={t} kind="a" label="The moment" move={(px) => when(((px - L) / S) * END)} nudge={(d) => when(t + d / 20)} />
+        <Grip svg={svg} x={X(t)} y={B + 26} now={t} min={0} max={END} kind="a" label="The moment" move={(px) => when(((px - L) / S) * END)} nudge={(d) => when(t + d / 20)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
         <p>

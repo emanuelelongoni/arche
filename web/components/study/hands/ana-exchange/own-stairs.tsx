@@ -28,7 +28,7 @@ export default function OwnStairs() {
           <path className="goal" d={line([[0, 0], [1, 1]])} />
           {k > 0 && <path className="hop hop-b" d={line([[0, 0], p, [1, 1]])} />}
           <path className="hop hop-a" d={line(zigzag(p, n))} />
-          <Grip svg={svg} x={L + p[0] * S} y={B - p[1] * S} now={p[0]} says={`${dec(p[0])} to the right, ${dec(p[1])} upwards`} kind="b" label="The corner of the way" move={(x, y) => put((x - L) / S, (B - y) / S)} nudge={(d, up) => (up ? put(p[0], p[1] + d / 20) : put(p[0] + d / 20, p[1]))} />
+          <Grip svg={svg} x={L + p[0] * S} y={B - p[1] * S} now={p[0]} min={0} max={1} says={`${dec(p[0])} to the right, ${dec(p[1])} upwards`} kind="b" label="The corner of the way" move={(x, y) => put((x - L) / S, (B - y) / S)} nudge={(d, up) => (up ? put(p[0], p[1] + d / 20) : put(p[0] + d / 20, p[1]))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p>Your way is nowhere farther from the diagonal than {dec(off(p) / n, 4)}.</p>

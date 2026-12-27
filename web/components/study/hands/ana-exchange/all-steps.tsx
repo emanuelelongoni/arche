@@ -35,8 +35,8 @@ export default function AllSteps() {
         <path className="guide" clipPath="url(#steps-view)" d={cone} />
         <path className="hop hop-a" d={`M${XS.map((t) => `${X(t).toFixed(1)} ${Y(d(t)).toFixed(1)}`).join("L")}`} />
         <path className="hop hop-b" d={`M${X(c)} ${Y(d(c))}L${X(x)} ${Y(d(x))}`} />
-        <Grip svg={svg} x={X(x)} y={Y(d(x))} now={x} kind="b" label="The place x" move={(u) => setX(grid((u - L) / S))} nudge={(k) => setX(grid(x + k / 20))} />
-        <Grip svg={svg} x={X(c)} y={Y(d(c))} now={c} kind="a" label="The place c" move={(u) => setC(grid((u - L) / S))} nudge={(k) => setC(grid(c + k / 20))} />
+        <Grip svg={svg} x={X(x)} y={Y(d(x))} now={x} min={0} max={4} kind="b" label="The place x" move={(u) => setX(grid((u - L) / S))} nudge={(k) => setX(grid(x + k / 20))} />
+        <Grip svg={svg} x={X(c)} y={Y(d(c))} now={c} min={0} max={4} kind="a" label="The place c" move={(u) => setC(grid((u - L) / S))} nudge={(k) => setC(grid(c + k / 20))} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         {x === c ? (

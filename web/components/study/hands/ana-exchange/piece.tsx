@@ -40,7 +40,7 @@ export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
               );
             }),
           )}
-          <Grip svg={svg} x={L + n * C} y={L + m * C} now={m} says={`${m} rows and ${n} columns`} kind="b" label="The corner of the piece" move={(x, y) => put((y - L) / C, (x - L) / C)} nudge={(d, up) => (up ? put(m - d, n) : put(m, n + d))} />
+          <Grip svg={svg} x={L + n * C} y={L + m * C} now={m} min={1} max={N} says={`${m} rows and ${n} columns`} kind="b" label="The corner of the piece" move={(x, y) => put((y - L) / C, (x - L) / C)} nudge={(d, up) => (up ? put(m - d, n) : put(m, n + d))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p>

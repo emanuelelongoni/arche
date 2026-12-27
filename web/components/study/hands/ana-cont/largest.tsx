@@ -42,7 +42,7 @@ export default function Largest() {
           <path className="guide" d={`M${X(0)} ${Y(sup)}H${X(1)}`} />
           <path className="hop hop-a tale" d={`M${k.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />
           {k.map((v, i) => (
-            <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
+            <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={1} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
           ))}
           {[!left && 0, !right && 4, moved && 2].map((i) => typeof i === "number" && <circle key={i} className="missing" cx={X(i / 4)} cy={Y(k[i])} r={9} />)}
           {moved && <circle className="dot-a" cx={X(1 / 2)} cy={Y(0)} r={6} />}

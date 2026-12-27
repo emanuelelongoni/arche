@@ -49,7 +49,7 @@ export default function PairWalk() {
             {h > 1e-9 ? "goes up" : h < -1e-9 ? "goes down" : "level"}
           </text>
           {k.map((v, i) => (
-            <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
+            <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={1} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>

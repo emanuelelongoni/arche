@@ -178,6 +178,8 @@ The sets $A_1$, $A_2 \setminus A_1$, $A_3 \setminus A_2$ and so on have no commo
 
 After $n$ steps the $2^n$ sticks have together the length $1 - \frac14 - \cdots - \frac1{2^{n+1}} = \frac12 + \frac1{2^{n+1}}$, and the limit is $\frac12$.
 
+::proofs two-weighings
+
 Now take one stick $J$ of those that remain after $n$ steps. All of them are treated alike from here on. So each contains the same part of the dust, $\frac12$ divided by $2^n$. The stick itself is only a little longer.
 
 :::atom ana.length.dust | How much of a stick is dust

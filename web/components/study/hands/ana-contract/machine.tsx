@@ -48,7 +48,7 @@ export default function Machine() {
             <rect key={i} className="frame-for" x={X(a / 16)} y={Y(b / 16 + 0.5)} width={S / 2} height={S / 2} />
           ))}
           {frames.map(([a, b], i) => (
-            <Grip key={i} svg={svg} x={X(a / 16 + 0.25)} y={Y(b / 16 + 0.25)} now={a} says={`${a} sixteenths to the right, ${b} up`} kind="a" label={`Frame ${i + 1}`} move={(mx, my) => put(i, ((mx - L) / S - 0.25) * 16, (1 - (my - L) / S - 0.25) * 16)} nudge={(d, upright) => (upright ? put(i, a, b + d) : put(i, a + d, b))} />
+            <Grip key={i} svg={svg} x={X(a / 16 + 0.25)} y={Y(b / 16 + 0.25)} now={a} min={0} max={8} says={`${a} sixteenths to the right, ${b} up`} kind="a" label={`Frame ${i + 1}`} move={(mx, my) => put(i, ((mx - L) / S - 0.25) * 16, (1 - (my - L) / S - 0.25) * 16)} nudge={(d, upright) => (upright ? put(i, a, b + d) : put(i, a + d, b))} />
           ))}
         </svg>
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The sheet after ${n} rounds`}>

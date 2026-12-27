@@ -1,0 +1,36 @@
+# Two ways to find the length of the dust. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs of one statement, drawn as one body. Top: the dust has the length one half. On the left one weighs what was taken away: all cuts together have the length one half. On the right one weighs what is still there: after n steps the sticks have together the length one half and a little more, and as the sets shrink, their lengths go to the length of what they have in common. All of this rests on one ground: an interval has its length, and lengths add up, along sequences too.
+caption: 'On the left one weighs what was taken away, on the right what is still there after each step. Both rest on the same adding.'
+height: {wide: 580, narrow: 650}
+ground: {wide: 430, narrow: 480}
+rooms:
+  top:
+    text: 'The dust has the length $\frac12$'
+    wide: [50, 60, 44, 92]
+    narrow: [50, 62, 70, 96]
+    tone: goal
+  cuts:
+    text: 'All cuts<br>together have<br>the length $\frac12$'
+    wide: [18, 262, 26, 112]
+    narrow: [18, 290, 32, 122]
+  limit:
+    text: 'The sets shrink,<br>and their lengths go<br>to that of the dust'
+    wide: [60, 212, 32, 112]
+    narrow: [63, 212, 42, 112]
+  sticks:
+    text: 'After $n$ steps<br>the sticks have<br>$\frac12 + \frac1{2^{n+1}}$'
+    wide: [84, 338, 26, 112]
+    narrow: [82, 362, 33, 116]
+  root:
+    text: 'An interval has its length,<br>and lengths add up,<br>along sequences too'
+    wide: [50, 505, 52, 116]
+    narrow: [50, 568, 76, 120]
+    tone: ground
+struts:
+  - [root, cuts, 14, 0]
+  - [root, sticks, 14, 0]
+  - [root, limit, 14, 0]
+  - [sticks, limit, 14, 0]
+  - [cuts, top, 14, 0]
+  - [limit, top, 14, 0]

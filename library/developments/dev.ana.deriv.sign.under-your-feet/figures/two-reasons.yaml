@@ -1,0 +1,46 @@
+# Two proofs that a slope skips no value. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs of one statement, drawn as one body. Top: a slope skips no value. On the left the ground is tilted: the lowest point of g lies inside, and this rests on the statement that a continuous function has a lowest point. On the right the chord is turned: at some moment its slope is c, so c is a slope of f. This rests on the statement that a continuous function skips no value, and on the mean value theorem, which stands on a lowest or highest point as well. At the bottom the common ground, a line without gaps.
+caption: 'On the left the tilted ground, on the right the turning chord. The mean value theorem makes the slope of a chord a slope of $f$, and it uses a highest or lowest point itself.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 500, narrow: 572}
+rooms:
+  top:
+    text: 'A slope skips no value'
+    wide: [50, 60, 40, 90]
+    narrow: [50, 62, 66, 92]
+    tone: goal
+  tilt:
+    text: 'Tilt the ground:<br>the lowest point<br>lies inside'
+    wide: [19, 212, 27, 112]
+    narrow: [20, 222, 37, 118]
+  chord:
+    text: 'Turn the chord:<br>once its slope is $c$,<br>and so is a slope of $f$'
+    wide: [77, 212, 34, 112]
+    narrow: [75, 222, 46, 118]
+  mean:
+    text: 'The mean<br>value theorem'
+    wide: [49, 322, 25, 92]
+    narrow: [49, 360, 32, 88]
+  lowest:
+    text: 'A continuous<br>function has<br>a lowest point'
+    wide: [20, 420, 27, 108]
+    narrow: [20, 486, 36, 116]
+  between:
+    text: 'A continuous<br>function skips<br>no value'
+    wide: [80, 420, 27, 108]
+    narrow: [80, 486, 36, 116]
+  line:
+    text: 'A line without gaps'
+    wide: [50, 578, 60, 92]
+    narrow: [50, 670, 74, 104]
+    tone: ground
+struts:
+  - [line, lowest, 14, 0]
+  - [line, between, 14, 0]
+  - [lowest, tilt, 14, 0]
+  - [lowest, mean, 14, 0]
+  - [mean, chord, 14, 0]
+  - [between, chord, 14, 0]
+  - [tilt, top, 14, 0]
+  - [chord, top, 14, 0]

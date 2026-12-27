@@ -32,7 +32,7 @@ export default function PayDates() {
         <text x={L} y={374} textAnchor="middle">0</text>
         <text x={L + S} y={374} textAnchor="middle">1</text>
         {d.map((v, i) => (
-          <Grip key={i} svg={svg} x={X(v / 100)} y={B} now={v} says={`after ${v} hundredths of the year`} kind="b" label={`Date ${i + 1}`} move={(x) => put(i, ((x - L) / S) * 100)} nudge={(s) => put(i, v + s)} />
+          <Grip key={i} svg={svg} x={X(v / 100)} y={B} now={v} min={(d[i - 1] ?? 0) + 1} max={(d[i + 1] ?? 100) - 1} says={`after ${v} hundredths of the year`} kind="b" label={`Date ${i + 1}`} move={(x) => put(i, ((x - L) / S) * 100)} nudge={(s) => put(i, v + s)} />
         ))}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.5em" } as React.CSSProperties}>

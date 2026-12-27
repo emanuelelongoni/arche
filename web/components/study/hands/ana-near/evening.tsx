@@ -53,8 +53,8 @@ export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {
           </text>
           <path className="hop hop-b" d={line(e)} />
           <path className="hop hop-a yours" d={line(r)} />
-          <Grip svg={svg} x={X(s)} y={Y(0)} now={s} says={when(s)} kind="a" label="The light begins" move={(x) => from(back(x))} nudge={(d) => from(s + d)} />
-          <Grip svg={svg} x={X(t)} y={Y(1)} now={t} says={when(t)} kind="a" label="The light is full" move={(x) => to(back(x))} nudge={(d) => to(t + d)} />
+          <Grip svg={svg} x={X(s)} y={Y(0)} now={s} min={-28} max={28} says={when(s)} kind="a" label="The light begins" move={(x) => from(back(x))} nudge={(d) => from(s + d)} />
+          <Grip svg={svg} x={X(t)} y={Y(1)} now={t} min={-28} max={28} says={when(t)} kind="a" label="The light is full" move={(x) => to(back(x))} nudge={(d) => to(t + d)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p>

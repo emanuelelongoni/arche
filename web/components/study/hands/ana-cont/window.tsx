@@ -87,9 +87,9 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         <path className="guide" d={`M${X(start)} ${BASE}V${HIGH}`} />
         <circle className="dot-b" cx={X(start)} cy={Y(kilometre(r, start))} r={6} />
         {r.pace.map((p, i) => (
-          <Grip key={i} svg={svg} x={X(i / 2) + STEP / 2} y={BASE - (p - 60) * SCALE} now={p} says={`${clock(p)} minutes`} kind="a" label={`Half kilometre ${i + 1}`} move={(_, y) => put(i, 60 + (BASE - y) / SCALE)} nudge={(d) => put(i, p + d * 2)} />
+          <Grip key={i} svg={svg} x={X(i / 2) + STEP / 2} y={BASE - (p - 60) * SCALE} now={p} min={90} max={240} says={`${clock(p)} minutes`} kind="a" label={`Half kilometre ${i + 1}`} move={(_, y) => put(i, 60 + (BASE - y) / SCALE)} nudge={(d) => put(i, p + d * 2)} />
         ))}
-        <Grip svg={svg} x={X(start)} y={HIGH + 10} now={start} kind="b" label="Where the window begins" move={(px) => slide((px - L) / (2 * STEP))} nudge={(d) => slide(start + d / 20)} />
+        <Grip svg={svg} x={X(start)} y={HIGH + 10} now={start} min={0} max={km - 1} kind="b" label="Where the window begins" move={(px) => slide((px - L) / (2 * STEP))} nudge={(d) => slide(start + d / 20)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8.4em" } as React.CSSProperties}>
         <p>

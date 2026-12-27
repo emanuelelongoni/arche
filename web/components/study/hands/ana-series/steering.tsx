@@ -30,7 +30,7 @@ export default function Steering() {
         <path className="goal" d={`M${L} ${Y(goal)}H${L + S}`} />
         <path className="hop hop-a" d={way} />
         <text x={L - 12} y={Y(0) + 6} textAnchor="end">0</text>
-        <Grip svg={svg} x={L + S + 24} y={Y(goal)} now={goal} kind="b" label="The amount in the end" move={(_, y) => put((Y(0) - y) / U)} nudge={(d) => put((t + d) / 10)} />
+        <Grip svg={svg} x={L + S + 24} y={Y(goal)} now={goal} min={-1} max={3} kind="b" label="The amount in the end" move={(_, y) => put((Y(0) - y) / U)} nudge={(d) => put((t + d) / 10)} />
       </svg>
       <p className="cap">The first {SHOWN} payments, from left to right.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>

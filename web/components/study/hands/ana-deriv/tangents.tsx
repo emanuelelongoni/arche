@@ -53,7 +53,7 @@ export default function Tangents() {
         {[-2, -1, 1, 2].map((t) => (
           <text key={t} x={X(t)} y={T + 30} textAnchor="middle">{dec(t, 0)}</text>
         ))}
-        <Grip svg={svg} x={X(x)} y={T} now={x} kind="b" label="The start" move={(u) => put((u - M) / U)} nudge={(d) => put(x + d / 100)} />
+        <Grip svg={svg} x={X(x)} y={T} now={x} min={-2.8} max={2.8} kind="b" label="The start" move={(u) => put((u - M) / U)} nudge={(d) => put(x + d / 100)} />
       </svg>
       <div className="duo">
         <div className="duo__say" aria-live="polite" style={{ "--say": "11em" } as React.CSSProperties}>

@@ -35,7 +35,7 @@ export default function Pile() {
         ))}
         {k > 0 && <path className="plumb" d={`M${EDGE + centre(k) * U} ${T}V${y(k) + 14}`} />}
         {right.map((r, i) => (
-          <Grip key={i} svg={svg} x={EDGE + r * U} y={y(i) + H / 2} now={d[i]} says={`${d[i]} twenty-fourths over what lies below`} kind="b" label={`The ${NAMES[i]}`} move={(x) => put(i, (x - EDGE) / U - (right[i + 1] ?? 0))} nudge={(s) => put(i, d[i] + s)} />
+          <Grip key={i} svg={svg} x={EDGE + r * U} y={y(i) + H / 2} now={d[i]} min={0} max={13} says={`${d[i]} twenty-fourths over what lies below`} kind="b" label={`The ${NAMES[i]}`} move={(x) => put(i, (x - EDGE) / U - (right[i + 1] ?? 0))} nudge={(s) => put(i, d[i] + s)} />
         ))}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>

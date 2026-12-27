@@ -75,6 +75,8 @@ export default function Balls() {
               x={X(i)}
               y={TOP + 4 * GAP + (o ? 88 : 52)}
               now={balls[o].p}
+              min={0}
+              max={15}
               kind={kinds[o]}
               label={`Centre of ball ${o + 1}`}
               move={(x) => to(Math.round(((x - 50) / (W - 100)) * 15))}

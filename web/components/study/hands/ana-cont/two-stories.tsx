@@ -70,7 +70,7 @@ export default function TwoStories() {
         <text x={right + V(x)} y={B + 28}>
           {dec(x, 2)}
         </text>
-        <Grip svg={svg} x={O + U(now)} y={B + 22} now={now} says={`${clock(now)} minutes`} kind="b" label="The moment" move={(px) => set(((px - O) / S) * end)} nudge={(d) => set(now + d * 5)} />
+        <Grip svg={svg} x={O + U(now)} y={B + 22} now={now} min={0} max={end} says={`${clock(now)} minutes`} kind="b" label="The moment" move={(px) => set(((px - O) / S) * end)} nudge={(d) => set(now + d * 5)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p>

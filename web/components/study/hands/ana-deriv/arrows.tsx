@@ -46,7 +46,7 @@ export default function Arrows() {
           <circle className={hit === null ? "hole" : "found"} cx={C + a[0] * U} cy={C - a[1] * U} r={9} />
           {vs.map((v, i) => (
             <g key={i}>
-              <Grip svg={svg} x={C + v[0] * U} y={C - v[1] * U} now={v[0]} says={at(v)} kind="b" label={`The velocity after ${i} ${i === 1 ? "second" : "seconds"}`} move={(x, y) => put(i, (x - C) / U, (C - y) / U)} nudge={(d, up) => (up ? put(i, v[0], v[1] + d / 2) : put(i, v[0] + d / 2, v[1]))} />
+              <Grip svg={svg} x={C + v[0] * U} y={C - v[1] * U} now={v[0]} min={-3} max={3} says={at(v)} kind="b" label={`The velocity after ${i} ${i === 1 ? "second" : "seconds"}`} move={(x, y) => put(i, (x - C) / U, (C - y) / U)} nudge={(d, up) => (up ? put(i, v[0], v[1] + d / 2) : put(i, v[0] + d / 2, v[1]))} />
               <text x={C + v[0] * U + 14} y={C - v[1] * U - 12}>{i}</text>
             </g>
           ))}

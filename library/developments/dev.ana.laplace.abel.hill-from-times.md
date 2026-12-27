@@ -6,6 +6,8 @@ commission: the reading "what-times-know-of-hill" of the inquiry "to-algebra" in
 checks: dev.ana.laplace.abel.hill-from-times/checks/
 mathematics: dev.ana.laplace.abel.hill-from-times/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Behind a curtain there is a hill, with a smooth track that leads down to its foot. You may let a bead go on the track at any height you like, and you measure how long it takes to come down. You do not see the track.
@@ -116,6 +118,8 @@ We needed $s' \ge 1$, and $s' = \sqrt{\frac{2r}y}$. So $y \le 2r$. At the height
 :::
 
 ::drills hill
+
+::live ana-laplace/own-hill
 
 ## What the times do not tell
 

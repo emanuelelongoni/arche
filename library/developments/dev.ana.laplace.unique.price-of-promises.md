@@ -6,6 +6,8 @@ commission: the reading "what-transform-remembers" of the inquiry "to-algebra" i
 checks: dev.ana.laplace.unique.price-of-promises/checks/
 mathematics: dev.ana.laplace.unique.price-of-promises/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Somebody promises you payments that go on for ever. They do not say how large the payments will be. You may only go to a bank and ask what the promise is worth *today*.
@@ -53,6 +55,8 @@ With ten prices it is the same. Take $1, e^{-t}, \ldots, e^{-10t}$ and ask for t
 [^independent]: The solution gives a stream that is not $0$, because the functions $1, e^{-t}, \ldots, e^{-10t}$ are linearly independent: with $x = e^{-t}$ a combination of them is a polynomial, and it has only finitely many zeros.
 
 ::drills prices
+
+::live ana-laplace/own-rates
 
 ## What prices are good for
 

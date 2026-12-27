@@ -87,8 +87,8 @@ function Angle({ svg, r, knots, first }: Part) {
   const high = Math.max(...points.map(([, u]) => Math.abs(u)));
   const wide = Math.max(...points.map(([m]) => Math.abs(m)));
   const U = scale(-high, high, 304, 176);
-  const next = first.find((l) => l > lambda * (1 + 1e-6));
-  const path = points.filter((_, i) => i % 2 === 0).map(([m, u]): [number, number] => [230 + (m / wide) * 190, 170 - (u / high) * 140]);
+  const next = first.slice(0, 4).find((l) => l > lambda * (1 + 1e-6));
+  const path = points.filter((_, i) => i % 2 === 0).map(([m, u]): [number, number] => [230 + (m / wide) * 165, 170 - (u / high) * 140]);
   return {
     tall: 320,
     says: `A shot with λ = ${dec(lambda, 1)} and ${still} still points`,

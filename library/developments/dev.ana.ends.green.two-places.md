@@ -6,6 +6,8 @@ commission: the reading "what-one-push-does" of the inquiry "two-ends" in docs/p
 checks: dev.ana.ends.green.two-places/checks/
 mathematics: dev.ana.ends.green.two-places/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A rope hangs in a stairwell from the ceiling to the floor. Its lower end is tied down, with a pull of a seventh of the rope's own weight.

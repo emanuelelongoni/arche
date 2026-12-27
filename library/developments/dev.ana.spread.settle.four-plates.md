@@ -6,6 +6,8 @@ commission: the reading "what-boundary-know-about-inside" of the inquiry "heat-w
 checks: dev.ana.spread.settle.four-plates/checks/
 mathematics: dev.ana.spread.settle.four-plates/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A square plate of metal. One side is kept at $100$ degrees, the other three sides at $0$ degrees. The two faces are insulated, so heat can enter and leave through the sides only. After a while the temperatures do not change any more.
@@ -95,6 +97,8 @@ In the middle it is $25$ degrees.
 :::
 
 ::drills border
+
+::live ana-spread/own-plate
 
 ## How the start is lost
 

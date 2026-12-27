@@ -44,7 +44,7 @@ export default function Nail() {
         </svg>
         <Say tall="10em">
           <p className="big">
-            The place {dec(x)} follows by {dec(f)}.
+            The place {dec(x)} follows by {dec(f, 3)}.
           </p>
           <p>
             {f <= 0.1 ? "That is less than a tenth of what the nail does. The rope hardly feels it there. " : ""}

@@ -6,6 +6,8 @@ commission: the reading "what-near-singular-point" of the inquiry "two-ends" in 
 checks: dev.ana.ends.singular.hanging-chain/checks/
 mathematics: dev.ana.ends.singular.hanging-chain/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Hold a thin chain at its upper end, a necklace for instance, and let it hang. Move your hand a little to and fro. In one rhythm the whole chain swings, much like a pendulum. In a rhythm more than twice as fast there is a [still point][^swings] in its lower part, and the end whips about.

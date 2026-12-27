@@ -6,6 +6,8 @@ commission: the reading "when-smooth-solution-stop-being" of the inquiry "heat-w
 checks: dev.ana.spread.shock.two-films/checks/
 mathematics: dev.ana.spread.shock.two-films/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Here are [two films][^films]. Each of them shows a quantity $u$ between $0$ and $1$ on a line, and both follow the same law: every value moves to the right, with a speed equal to itself. What has the value $1$ moves one unit in a second, and what has the value $\frac12$ moves half a unit.
@@ -123,6 +125,8 @@ The energy in the region grows by $\frac s2$ in a unit of time, and $\frac13$ fl
 But it was $\frac12$. So for functions with jumps the two balances contradict each other, although for smooth functions they say the same. The equation $u_t + u\,u_x = 0$ does not tell which one is right. *One must know which quantity is kept.* In our films it is $u$. Then the energy is not kept. With the speed $\frac12$ it grows by $\frac14$ in a unit of time, but $\frac13$ flows in. The jump destroys the rest, $\frac1{12}$.
 
 ::drills jumps
+
+::live ana-spread/own-waves
 
 ## Too many futures
 

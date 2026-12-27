@@ -6,6 +6,8 @@ commission: the reading "what-charge-want" of the inquiry "heat-wave" in docs/pr
 checks: dev.ana.spread.segment.shadow-of-a-circle/checks/
 mathematics: dev.ana.spread.segment.shadow-of-a-circle/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Four equal charges sit on a segment and push each other away. They can slide along the segment, but they cannot leave it. After a while they come to rest.
@@ -110,6 +112,8 @@ So the charge [crowds near the ends][^density]. This is the rule for a million c
   How dense the charge is on the segment: $\frac1{\pi\sqrt{1 - x^2}}$. Near the ends it grows without a bound, and yet the total is $1$. Dotted: the charge spread evenly.
 
 ::drills shadow
+
+::live ana-spread/own-charges
 
 ## Why constant means best
 

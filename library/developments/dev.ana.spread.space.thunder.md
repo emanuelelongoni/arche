@@ -6,6 +6,8 @@ commission: the reading "why-clap-ends" of the inquiry "heat-wave" in docs/propo
 checks: dev.ana.spread.space.thunder/checks/
 mathematics: dev.ana.spread.space.thunder/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Clap your hands once, on an open field. A friend who stands 340 metres away hears nothing for about a second. Then comes one short clap, and then nothing again.
@@ -170,6 +172,8 @@ So after a long time it is about $\frac1{2t}$. [Line, plane and space][^three] b
   What a friend at the distance $3$ hears of a push of radius $1$, on a line, in a plane and in space. The three curves have different scales.
 
 ::drills plane
+
+::live ana-spread/flash-path
 
 ## Why three?
 

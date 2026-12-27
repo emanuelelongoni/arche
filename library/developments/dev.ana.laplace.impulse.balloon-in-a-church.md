@@ -6,6 +6,8 @@ commission: the reading "how-sudden-push" of the inquiry "to-algebra" in docs/pr
 checks: dev.ana.laplace.impulse.balloon-in-a-church/checks/
 mathematics: dev.ana.laplace.impulse.balloon-in-a-church/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 In the year 2010 [somebody popped a balloon][^icons] in Hagia Sophia, the great domed building in Istanbul, and recorded what the building made of the bang. It went on sounding for more than ten seconds.
@@ -72,6 +74,8 @@ Only the third. The first one has a clock: a click at the time $0$ is not heard 
 :::
 
 ::drills click
+
+::live ana-laplace/own-room
 
 ## A tap on a swing
 
@@ -184,6 +188,8 @@ For $c < 1$ the errors add up like a geometric series, to less than $\frac1{1 - 
 :::recall guess
 The room adds up answers, and it does not change with time. Then every sound is a row of clicks, and the answer is the sum of the answers, each as old as its click.
 :::
+
+::live ana-laplace/echo
 
 ## What to take with you
 

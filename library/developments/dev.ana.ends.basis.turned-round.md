@@ -6,6 +6,8 @@ commission: the reading "what-tones-make" of the inquiry "two-ends" in docs/prop
 checks: dev.ana.ends.basis.turned-round/checks/
 mathematics: dev.ana.ends.basis.turned-round/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A rope hangs from the ceiling and is [tied to the floor][^rope]. Push it at some height with a small force, and note how far *this very place* gives way. Do the same at every height, always with the same force, and take the mean of all these numbers. In suitable units it is

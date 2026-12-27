@@ -6,6 +6,8 @@ commission: the reading "which-tones" of the inquiry "two-ends" in docs/proposal
 checks: dev.ana.ends.tones.half-turns/checks/
 mathematics: dev.ana.ends.tones.half-turns/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Shake a long rope at one end, slowly at first and then faster. For most rhythms nothing much happens. At one rhythm it swings in one large belly. Then, clearly faster, it swings in two bellies with a still point between them, and then in three.

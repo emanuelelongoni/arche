@@ -6,6 +6,8 @@ commission: the reading "how-heat-spread" of the inquiry "heat-wave" in docs/pro
 checks: dev.ana.spread.recover.two-rods/checks/
 mathematics: dev.ana.spread.recover.two-rods/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A long iron rod is heated for a moment at one point. One centimetre away from this point the rod is warmest [after about two seconds][^iron].
@@ -133,6 +135,8 @@ Compare this with the peak of $M\,K_t$, whose size is $\frac{|M|}{\sqrt{4\pi t}}
 [^centre]: The next term is $\frac{x}{2t}K_t(x)\int y\,f(y)\,dy$. It contains the centre of the heat. The one after it contains the width of the start. Each new number costs a further factor like $\sqrt t$ in exactness.
 
 ::drills forget
+
+::live ana-spread/own-lumps
 
 ## Can one go back?
 

@@ -6,6 +6,8 @@ commission: the reading "how-string-sound" of the inquiry "heat-wave" in docs/pr
 checks: dev.ana.spread.string.finger-in-the-middle/checks/
 mathematics: dev.ana.spread.string.finger-in-the-middle/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Pluck a guitar string exactly in the middle, and then touch it there lightly with a finger. It falls silent.
@@ -122,6 +124,8 @@ So the string forgets nothing. Its corners do not become round with time, and af
 
 ::drills mirror
 
+::live ana-spread/own-pluck show=run
+
 ## The same motion as a mixture of tones
 
 A string can also swing in place. The shape $\sin n\pi x$ satisfies $-u'' = n^2\pi^2u$ and is $0$ at both ends. So
@@ -173,6 +177,8 @@ A string that is plucked at a third falls silent at a third. And it falls silent
 For the string that was plucked at a third, both $\frac13$ and $\frac23$ are places of silence. The tones $3, 6, 9, \dots$ are missing there, and only they would survive.
 
 ::drills finger
+
+::live ana-spread/own-pluck show=finger
 
 ## Nothing else can happen
 

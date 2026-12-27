@@ -31,6 +31,8 @@ export default function OwnFall() {
   const curve = points.map((x) => `${X(x).toFixed(1)} ${Y(Math.log10(-Math.expm1(-2 * 10 ** x)) / 2).toFixed(1)}`).join("L");
   const off = 1 - free / t;
   const verdict = off < 0.01 ? "Here you may leave the air out: it costs less than one percent of the time." : part > 0.99 ? "Here it arrives almost at its final speed." : "Here you must reckon with the air, and with the beginning too.";
+  /** As many digits as it takes to tell the two times apart. */
+  const tell = (s: number) => (said(t) !== said(free) || off < 0.01 ? said(s) : dec(s, dec(t, 3) !== dec(free, 3) ? 3 : 4));
   const ratio = h / l;
   const times = ratio >= 1 ? `${Number(ratio.toPrecision(3))} times ℓ` : `${ratio < 0.01 ? dec(ratio, 4) : dec(ratio, 2)} of ℓ`;
   return (
@@ -68,7 +70,7 @@ export default function OwnFall() {
           {name[0].toUpperCase() + name.slice(1)} falls {metres(h)}. {verdict}
         </p>
         <p>
-          The height is {times}, for ℓ is about {l < 1 ? `${l * 100} centimetres` : `${l} metres`}. The fall takes {said(t)} seconds, {lost < 0.005 ? "hardly longer than without air" : `and ${said(free)} without air`}. The body arrives with {said(speed)} metres per second{fast - speed < 0.005 * fast ? "" : `, and not with ${said(fast)}`}. That is {part > 0.995 ? "as good as" : `${Math.round(part * 100)} percent of`} its final speed.
+          The height is {times}, for ℓ is about {l < 1 ? `${l * 100} centimetres` : `${l} metres`}. The fall takes {tell(t)} seconds, {lost < 0.005 && off < 0.01 ? "hardly longer than without air" : `and ${tell(free)} without air`}. The body arrives with {said(speed)} metres per second{fast - speed < 0.005 * fast ? "" : `, and not with ${said(fast)}`}. That is {part > 0.995 ? "as good as" : `${Math.round(part * 100)} percent of`} its final speed.
         </p>
         {body === "drop" && part > 0.99 && <p>Doubling this height would add less than one percent of the final speed.</p>}
       </div>

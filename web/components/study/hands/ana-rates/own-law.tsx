@@ -14,13 +14,21 @@ const GIVEN: { name: string; law: Law; a: number }[] = [
 ];
 /** At most two decimals, and none that are 0. */
 const short = (v: number) => dec(v, 2).replace(/\.?0+$/, "");
-/** A place of rest exactly: between two of the five points it is a whole number and a fraction. */
-function Exact({ law, at }: { law: Law; at: number }) {
+/** A place of rest as a whole number and a fraction. The rates are halves up to 2, so the denominator is at most 8. */
+function parts(at: number) {
   const i = Math.floor(at + 1e-9);
-  if (Math.abs(at - i) < 1e-9) return <>{i}</>;
-  // The rates are halves, so both numbers are whole.
-  let [n, d] = [Math.abs(2 * law[i]), Math.abs(2 * (law[i] - law[i + 1]))];
-  for (let k = n; k > 1; k--) if (n % k === 0 && d % k === 0) [n, d] = [n / k, d / k];
+  for (let d = 1; d <= 8; d++) if (Math.abs((at - i) * d - Math.round((at - i) * d)) < 1e-9) return [i, Math.round((at - i) * d), d];
+  return [i, 0, 1];
+}
+/** The beginning in words: every twentieth has two decimals, and a place of rest may need a fraction. */
+function told(a: number) {
+  const [i, n, d] = parts(a);
+  return Math.abs(a * 100 - Math.round(a * 100)) < 1e-9 ? dec(a) : `${i ? `${i} and ` : ""}${n}/${d}`;
+}
+/** A place of rest exactly. */
+function Exact({ at }: { at: number }) {
+  const [i, n, d] = parts(at);
+  if (!n) return <>{i}</>;
   return (
     <>
       {i > 0 && i}
@@ -71,10 +79,10 @@ export default function OwnLaw() {
     const other = Math.abs(beyond) < 1e-9 ? "Beyond this place your law is 0 on a whole piece." : beyond * f < 0 ? "From the other side one comes to it as well." : "On the other side the arrow leads away from it.";
     says = [
       <>
-        It approaches <Exact law={law} at={c} /> and never arrives.
+        It approaches <Exact at={c} /> and never arrives.
       </>,
       <>
-        Near <Exact law={law} at={c} />, on this side, the distance is halved again and again, each time in about {dec(Math.LN2 / slope)} units of time. {other}
+        Near <Exact at={c} />, on this side, the distance is halved again and again, each time in about {dec(Math.LN2 / slope)} units of time. {other}
       </>,
     ];
   }
@@ -105,7 +113,7 @@ export default function OwnLaw() {
           ))}
           <path className="guide" d={`M${X(0)} ${TRACK}H${X(4)}M${X(a)} ${ZERO}V${TRACK}`} />
           <circle cx={X(a)} cy={ZERO} r={6} className="dot-b" />
-          <Grip svg={svg} x={X(a)} y={TRACK} now={a} min={0} max={4} says={dec(a)} kind="b" label="Where the motion begins" move={(x) => setA((x - L) / U)} nudge={(d) => setA(a + d / 10, 0.049)} />
+          <Grip svg={svg} x={X(a)} y={TRACK} now={a} min={0} max={4} says={told(a)} kind="b" label="Where the motion begins" move={(x) => setA((x - L) / U)} nudge={(d) => setA(a + d / 10, 0.049)} />
           {law.map((v, i) => (
             <Grip key={i} svg={svg} x={X(i)} y={F(v)} now={v} min={-2} max={2} kind="a" label={`The rate at ${i}`} move={(_, y) => lift(i, (ZERO - y) / 60)} nudge={(d) => lift(i, v + d / 2)} />
           ))}

@@ -46,6 +46,9 @@ test("a law that the reader draws says where the motion goes", async ({ page }) 
   await press(page, law.getByRole("slider", { name: "The rate at 0" }), "ArrowUp", 4);
   await press(page, law.getByRole("slider", { name: "Where the motion begins" }), "ArrowLeft", 22);
   await expect(law.locator(".big")).toHaveText("It approaches 1⁄3 and never arrives.");
+  await press(page, law.getByRole("slider", { name: "Where the motion begins" }), "ArrowRight", 3);
+  await expect(law.locator(".big")).toHaveText("It stays where it is.");
+  await expect(law.getByRole("slider", { name: "Where the motion begins" })).toHaveAttribute("aria-valuetext", "1/3");
   await law.getByRole("button", { name: "a whole piece of rest" }).click();
   await press(page, law.getByRole("slider", { name: "Where the motion begins" }), "ArrowRight", 7);
   await expect(law.locator(".big")).toHaveText("It stays where it is.");
@@ -71,6 +74,13 @@ test("a longer arrow swings further and not longer, and the reader's valley goes
   await press(page, low, "ArrowDown", 11);
   await press(page, high, "ArrowDown", 11);
   await expect(valleys.nth(0).locator(".big")).toHaveText("Let go at 1, it stays there. The valley is level at this place.");
+  // From 1 this one nears −3 for ever: the curve is cut there, and no time is given.
+  await valleys.nth(0).getByRole("button", { name: "steeper outside" }).click();
+  await press(page, low, "ArrowDown", 5);
+  await press(page, high, "ArrowUp", 11);
+  await press(page, valleys.nth(1).getByRole("slider", { name: "The second derivative at the bottom" }), "ArrowRight", 8);
+  await expect(valleys.nth(1).locator(".big")).toHaveText("Let go at 1, it comes nearer and nearer to −3, and never arrives.");
+  await expect(valleys.nth(1).locator("svg text", { hasText: "no swing" })).toBeVisible();
   await valleys.nth(1).getByRole("button", { name: "x⁴ : 4" }).click();
   const out = valleys.nth(1).getByRole("slider", { name: "How far out the thing is let go" });
   await press(page, out, "ArrowLeft", 18);

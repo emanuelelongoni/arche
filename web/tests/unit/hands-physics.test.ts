@@ -3,7 +3,7 @@ import test from "node:test";
 import { fate, place, rate, rests } from "../../components/study/hands/ana-rates/lines.ts";
 import { FIRST, LAST, announced, people } from "../../components/study/hands/ana-rates/people.ts";
 import { area, arrival, lastDay } from "../../components/study/hands/ana-rates/powers.ts";
-import { CORNER, FLAT, SPRING, THREAD, keepsTime, nears, period, shaped, stays, turn } from "../../components/study/hands/ana-rates/valleys.ts";
+import { CORNER, FLAT, SPRING, THREAD, course, endless, keepsTime, period, shaped, turn } from "../../components/study/hands/ana-rates/valleys.ts";
 import { G, air, arrives, late, together, way } from "../../components/study/hands/phys-force/falls.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
@@ -70,11 +70,23 @@ test("valleys: known times of swings, and the two theorems on narrow ones", () =
   near(period(shaped(4, 0.3, 0), 0.01)!, Math.PI, 1e-3);
   // x²/2 − x⁴/4 is level at 1 and −1: there the thing stays, and from just inside it takes long.
   const hills = shaped(1, 0, -0.25);
-  assert.ok(stays(hills, 1) && period(hills, 1) === null && period(hills, 1.2) === null);
+  assert.ok(course(hills, 1).kind === "stays" && period(hills, 1) === null && period(hills, 1.2) === null);
   assert.ok(period(hills, 0.95)! > 9);
   // x²/2 + x³/3 is level at −1 with the height 1/6, which it also has at 1/2: from there the thing comes nearer to −1 for ever.
   const hill = shaped(1, 1 / 3, 0);
-  assert.ok(!stays(hill, 0.5) && turn(hill, 0.5) === null && Math.abs(nears(hill, 0.5)! + 1) < 1e-9 && nears(hill, 0.45) === null && turn(hill, 0.45)! > -1);
+  assert.deepEqual(course(hill, 0.5), { kind: "nears", place: -1 });
+  assert.ok(turn(hill, 0.5) === null && turn(hill, 0.45)! > -1);
+  near(endless(hill, 1.8)[0], 0.5);
+  near(endless(hills, 1.8)[0], 1);
+  // Over a low hill, through a second and deep hollow, and back from far away: 0.9 x² + 0.825 x³ + 0.025 x⁴.
+  const long = shaped(1.8, 0.825, 0.025);
+  near(turn(long, 1)!, -31.87266752, 1e-6);
+  near(period(long, 1)!, 5.97419, 1e-3);
+  // V' = 0.2 x (x + 3)²: only from 1 the thing nears −3. From every other place it comes back.
+  const step = shaped(1.8, 0.4, 0.05);
+  assert.equal(endless(step, 1.8).length, 1);
+  near(endless(step, 1.8)[0], 1);
+  assert.ok(course(step, 1).kind === "nears" && period(step, 0.99)! > 9 && period(step, 1.02)! > 14);
 });
 
 test("falls: the ways and the times belong together, and the race ends as the text says", () => {

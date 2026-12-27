@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { Choose, Grip, Scrub, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { CORNER, FLAT, THREAD, keepsTime, nears, period, shaped, stays, turn, type Valley } from "./valleys";
+import { CORNER, FLAT, THREAD, course, endless, keepsTime, period, shaped, type Valley } from "./valleys";
 import "./rates.css";
 
 /** A landscape of the reader's: its heights at −1 and at 1, and the second derivative at the bottom. */
@@ -22,6 +22,8 @@ const GIVEN: { name: string; valley?: Valley; shape: Shape; late?: true }[] = [
 ];
 /** At most two decimals, and none that are 0. */
 const short = (v: number) => dec(v, 2).replace(/\.?0+$/, "");
+/** A place in words, with "about" if two decimals do not give it exactly. */
+const near = (v: number) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? short(v) : `about ${dec(v)}`);
 const own = kept<Shape & { given: number; h: number }>({ ...GIVEN[1].shape, given: 1, h: 1 });
 
 const [CX, U, FLOOR, TALL] = [230, 105, 268, 120];
@@ -39,12 +41,18 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
   const svg = useRef<SVGSVGElement>(null);
   const valley = useMemo(() => GIVEN[given]?.valley ?? made({ left, right, bend }), [given, left, right, bend]);
   const good = useMemo(() => keepsTime(valley, 0.01, FAR), [valley]);
-  const all = useMemo(() => Array.from({ length: 60 }, (_, i) => ((i + 1) * FAR) / 60).map((a) => [a, period(valley, a)] as const), [valley]);
+  /** Where the time grows beyond every bound the curve is cut, and led close to that distance from both sides. */
+  const cuts = useMemo(() => endless(valley, FAR), [valley]);
+  const pieces = useMemo(() => {
+    const close = cuts.flatMap((c) => [3e-3, 1e-3, 1e-4, 1e-5, 1e-6].flatMap((e) => [c - e, c + e])).filter((a) => a > 0 && a <= FAR);
+    const all = [...Array.from({ length: 60 }, (_, i) => ((i + 1) * FAR) / 60), ...close].filter((a) => cuts.every((c) => Math.abs(a - c) > 5e-7)).sort((x, y) => x - y);
+    const timed = all.map((a) => [a, period(valley, a)] as const);
+    return [0, ...cuts].map((c, i) => timed.filter(([a]) => a > c && a < (cuts[i] ?? Infinity)));
+  }, [valley, cuts]);
   const T = valley.bend ? (2 * Math.PI) / Math.sqrt(valley.bend) : null;
   const t = period(valley, h);
-  const b = turn(valley, h);
-  const still = stays(valley, h);
-  const goal = nears(valley, h);
+  const goes = course(valley, h);
+  const b = goes.kind === "swings" ? goes.turn : null;
   const shape = (s: Partial<Shape>) => own.set({ left, right, bend, ...s, given: -1 });
   const far = (v: number) => own.set({ h: clamp(Math.round(v * 20) / 20, 0.05, FAR) });
   const side = (one: "left" | "right", v: number) => shape({ [one]: clamp(Math.round(v * 20) / 20, 0.1, 1.8) });
@@ -63,21 +71,21 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
   const offered = GIVEN.map((g, i) => ({ ...g, i })).filter((g) => show === "times" || !g.late);
   const part = T && t ? (t / T - 1) * 100 : 0;
   const compare = !T ? "" : Math.abs(part) < 0.05 ? "as long as the spring, as far as one can see here" : `${dec(Math.abs(part), 1)} percent ${part > 0 ? "longer" : "shorter"} than the spring`;
-  const times = all.map(([a, p]) => [H(a), p === null ? NaN : S(p)] as const);
+  const times = pieces.map((piece) => piece.map(([a, p]) => [H(a), p === null ? NaN : S(p)] as const));
   return (
     <>
       <p>
         {show === "spring"
           ? "Shape a valley with the two green points, and choose with the other one how far out the thing is let go. The dashed line is the spring at the bottom."
-          : "This is still your valley. The second picture shows the time of a swing for sixty distances up to 1.8, joined by a line. The narrow swings stand on the left. Where the line leaves the picture at the top, a swing takes longer than 14. Where it is missing, the thing does not swing to and fro about 0."}
+          : "This is still your valley. The second picture shows the time of a swing for distances up to 1.8, calculated at sixty of them and joined. The narrow swings stand on the left. Where the curve leaves the picture at the top, a swing takes longer than 14. At a dotted upright line the time grows beyond every bound. Where the curve is missing, there is no swing about 0."}
       </p>
       <Choose names={offered.map((g) => g.name)} at={offered.findIndex((g) => g.i === given)} on={(k) => own.set({ ...offered[k].shape, given: offered[k].i })} label="A valley to begin with" />
       <div className={show === "times" ? "duo duo--even" : "duo"}>
         <svg ref={svg} viewBox="0 0 460 320" className="art art--square" role="group" aria-label="A valley with a local minimum at 0, and the place where the thing is let go">
           {valley.bend ? <path className="beside beside--broken" d={line(ground.map(([x]) => [X(x), Y((valley.bend! * x * x) / 2)] as const), inside)} /> : null}
           <path className="law" d={line(ground.map(([x, v]) => [X(x), Y(v)] as const), inside)} />
-          {b !== null && <path className="guide" d={`M${X(b).toFixed(1)} ${Y(valley.v(h)).toFixed(1)}H${X(h).toFixed(1)}`} />}
-          {b !== null && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
+          {b !== null && <path className="guide" d={`M${X(Math.max(b, -2.1)).toFixed(1)} ${Y(valley.v(h)).toFixed(1)}H${X(h).toFixed(1)}`} />}
+          {b !== null && b > -2 && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
           <path className="guide" d={`M${X(h).toFixed(1)} ${clamp(Y(valley.v(h)), 8, 300).toFixed(1)}V300`} />
           <Grip svg={svg} x={X(-1)} y={Y(valley.v(-1))} now={left} min={0.1} max={1.8} kind="a" label="The height of the valley on the left" move={(_, y) => side("left", (FLOOR - y) / TALL)} nudge={(d) => side("left", valley.v(-1) + d / 20)} />
           <Grip svg={svg} x={X(1)} y={Y(valley.v(1))} now={right} min={0.1} max={1.8} kind="a" label="The height of the valley on the right" move={(_, y) => side("right", (FLOOR - y) / TALL)} nudge={(d) => side("right", valley.v(1) + d / 20)} />
@@ -98,8 +106,16 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
             ))}
             {T && T < LONG && <path className="beside beside--broken" d={`M${H(0)} ${S(T).toFixed(1)}H436`} />}
             <svg x={0} y={10} width={460} height={300} viewBox="0 10 460 300" overflow="hidden">
-              <path className="law" d={line(times, (q) => !Number.isNaN(q[1]))} />
+              <path className="law" d={times.map((piece) => line(piece, (q) => !Number.isNaN(q[1]))).join("")} />
             </svg>
+            {cuts.map((c) => (
+              <path key={c} className="guide" d={`M${H(c).toFixed(1)} 14V${BOTTOM}`} />
+            ))}
+            {t === null && (
+              <text x={clamp(H(h), 90, 400)} y={BOTTOM - 12}>
+                no swing
+              </text>
+            )}
             {t !== null && t > LONG && (
               <>
                 <path className="hop hop-b" d={`M${H(h).toFixed(1)} 62V34m-7 9l7 -9l7 9`} />
@@ -117,10 +133,11 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
               The second derivative at the bottom is <Scrub value={bend} min={0.2} max={3} step={0.1} label="The second derivative at the bottom" show={(v) => dec(v, 1)} on={(v) => shape({ bend: Math.round(v * 10) / 10 })} />.
             </p>
           )}
-          <p className="big">{t === null ? `Let go at ${short(h)}, ${still ? "it stays there. The valley is level at this place." : goal !== null ? `it comes nearer and nearer to ${dec(goal)}, and never arrives.` : "it does not swing to and fro about 0."}` : `Let go at ${short(h)}, it takes the time ${dec(t)} for one swing.`}</p>
+          <p className="big">{t === null ? `Let go at ${short(h)}, ${goes.kind === "stays" ? "it stays there. The valley is level at this place." : goes.kind === "nears" ? `it comes nearer and nearer to ${near(goes.place)}, and never arrives.` : "it does not swing to and fro about 0."}` : `Let go at ${short(h)}, it takes the time ${dec(t)} for one swing.`}</p>
           {T ? (
             <p>
               {t !== null && `That is ${compare}, which takes ${dec(T)}. `}
+              {b !== null && b <= -2 && `On the other side it goes as far as ${dec(b)}, beyond the picture. `}
               {good === null || good < 0.01
                 ? "Even at the distance 0.01 it is out by more than one percent. The theorem still promises that narrower swings come as near as you like."
                 : good >= FAR - 1e-9

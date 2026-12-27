@@ -128,7 +128,7 @@ What happens if one begins at $0.01$? At $1$? At $3$? Can a motion climb above $
 From $0.01$ it climbs, slowly at first, and approaches $1$. At $1$ it stays. From $3$ it falls towards $1$. Nothing can turn round: to turn round at a place, it would have to go through this place in both directions, and the arrow there has only one.
 :::
 
-This is so for every rule on a line, if only $f$ is not too steep near its zeros. "Not too steep" means that near each place the speeds at two states differ by [at most a fixed multiple of their distance][^tame].
+This is so for every rule on a line, if only $f$ is nowhere too steep. "Nowhere too steep" means that near each place the speeds at two states differ by [at most a fixed multiple of their distance][^tame].
 
 [^tame]: We have called such laws *tame* in the [reading on the one future](/read/dev.ana.contract.picard.one-future). Every $f$ with a continuous derivative is tame near each place.
 
@@ -182,7 +182,7 @@ They are equal. $\sqrt{20} = 2\sqrt5$, so from $20$ to the hole it takes twice a
 :::
 
 :::note
-*How long will it take?* Calculated, not measured: for a bottle eight centimetres wide and a round hole of three millimetres, through which about $0.6$ of the ideal stream passes, the water needs about two minutes from $20$ to $5$. The factor $0.6$ is a usual value for a sharp edge. Your hole has its own, and it cancels in every comparison.
+*How long will it take?* Calculated, not measured: for a bottle eight centimetres wide and a round hole of three millimetres, through which about $0.6$ of the ideal stream passes, the water needs about two minutes from $20$ to $5$. The factor $0.6$ is a usual value for a sharp edge. Your hole has its own. In a ratio of two times it cancels, if it stays the same in both runs and at all these heights.
 :::
 
 :::recall guess
@@ -231,7 +231,7 @@ $\int\frac{ds}{1 + s^2}$ is the arc tangent.
 +++
 $G(y) = \arctan y$, so $x(t) = \tan t$. It ends at $t = \frac\pi2$, where it grows beyond every bound. In the past it goes back to $-\frac\pi2$, where it comes from minus infinity. So it lives for the time $\pi$, about $3.14$ seconds.
 
-From $1000$ it is the same motion with another beginning: $\tan(t + \arctan1000)$. It has almost no future left, but its whole life is $\pi$ long as well. Every motion by this law has the same length of life.
+From $1000$ it is the same motion with another beginning: $\tan(t + \arctan1000)$. It has almost no future left, but its whole life is $\pi$ long as well. Every motion by this law lasts for the time $\pi$, if one follows it as far as it goes in both directions.
 :::
 
 :::write half-full short | The last part of the way

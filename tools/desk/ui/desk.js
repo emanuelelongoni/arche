@@ -290,15 +290,14 @@ function tip(e) {
 
 // ---- going online ----
 
-const HOW = { read: "You read it", listed: "You approved it from the list", batch: "Passed with its batch, not read by you", automatic: "Automatic, not read by you", unrecorded: "Before the log was kept" };
+const HOW = { read: "You read it", listed: "You approved it from the list", batch: "Passed with its batch, not read by you", automatic: "Automatic, not read by you", linked: "Only a link to a reading was added", unrecorded: "Before the log was kept" };
 const day = (at, more = {}) => new Date(at).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", ...more });
 
 /** The next release, whole: one yes lets it go. */
 function online() {
   const go = S.release ?? [], held = those("approved").filter((t) => !t.passes), given = Object.values(S.releases ?? {}).sort((a, b) => b.at.localeCompare(a.at))[0];
   const same = given && given.texts.map((t) => t.id + t.mark).sort().join() === go.map((t) => t.id + t.mark).sort().join();
-  const path = (id) => S.texts.find((t) => t.id === id)?.path;
-  const row = (t) => h(path(t.id) ? "a.text" : "div.text.text--two", { href: path(t.id) }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, t.why ?? stand(t)));
+  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, t.why ?? stand(t)));
   const open = (S.batches ?? []).map((b) => ({ ...b, left: S.texts.filter((t) => t.batch === b.name && t.asked && t.standing !== "approved").length, mates: S.texts.filter((t) => t.batch === b.name && !t.asked).length })).filter((b) => b.left);
   const count = (how) => go.filter((t) => how.includes(t.how)).length;
   return [
@@ -322,7 +321,7 @@ function online() {
 
 let log = null, sought = "", shown = 12;
 const diffs = {}; // what a release changed in a text, once it was asked for
-const named = (id) => { const [kind, name] = id.split(":"); return (kind === "drills" && S.names?.[`reading:${name}`] ? `Exercises: ${S.names[`reading:${name}`]}` : S.names?.[id]) ?? name; };
+const named = (id) => S.names?.[id] ?? id.split(":")[1];
 
 function published() {
   if (!log) {
@@ -330,13 +329,13 @@ function published() {
     return [h("h1", {}, "Published"), h("p.lead", {}, "Opening the log.")];
   }
   const of = Map.groupBy(log.filter((e) => e.text), (e) => e.release), fits = (e) => !sought || named(e.text).toLowerCase().includes(sought) || e.text.includes(sought);
-  const all = log.filter((e) => e.at).reverse().map((r) => ({ ...r, texts: (of.get(r.release) ?? []).filter(fits) })).filter((r) => r.texts.length);
+  const all = log.filter((e) => e.at).reverse().map((r) => ({ ...r, texts: (of.get(r.release) ?? []).filter(fits) })).filter((r) => r.texts.length || !sought);
   return [
     h("h1", {}, "Published"),
     h("p.lead", {}, "Everything that went online, was changed there or was taken down: when, by which route, and who had approved it. Before 27 December nobody kept a log, so those lines come from the history of the site and give no approvals."),
     h("input.seek", { type: "search", placeholder: "A title or a name", "aria-label": "Find a text in the log", value: sought, onchange(e) { sought = e.target.value.trim().toLowerCase(); shown = 12; draw(); } }),
     all.slice(0, shown).map((r) => h("section.group", {},
-      h("header", {}, h("h2", {}, day(r.at, { weekday: undefined })), h("p.small", {}, `${many(r.texts.length, "text")}${r.time === "merge" ? ", at the time of its merge" : ""}`), Object.values(r.atoms).some(Boolean) && h("p.small", {}, `Atoms: ${n(r.atoms.new)} new, ${n(r.atoms.changed)} changed, ${n(r.atoms.withdrawn)} withdrawn`)),
+      h("header", {}, h("h2", {}, day(r.at, { weekday: undefined })), h("p.small", {}, `${r.texts.length ? many(r.texts.length, "text") : "The site itself, no text"}${r.time === "merge" ? ", at the time of its merge" : ""}`), Object.values(r.atoms).some(Boolean) && h("p.small", {}, `Atoms: ${n(r.atoms.new)} new, ${n(r.atoms.changed)} changed, ${n(r.atoms.withdrawn)} withdrawn`)),
       h("div", {}, (sought ? r.texts : r.texts.slice(0, 40)).map((e) => entry(e)), !sought && r.texts.length > 40 && h("p.small", { style: "margin-top:12px" }, `and ${n(r.texts.length - 40)} more. Look for one above.`)))),
     all.length > shown && h("button.button", { style: "margin-top:24px", onclick() { shown += 24; draw(); } }, "Older ones"),
     !all.length && h("p.nothing", {}, "Nothing in the log fits."),

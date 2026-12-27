@@ -176,6 +176,16 @@ for entry in yaml.safe_load(listed.read_text()) or [] if listed.exists() else []
         rests |= {u: entry["why"] for u in present if (u.startswith(name[:-1]) if name.endswith("*") else u == name)}
 
 
+def place_of(unit):
+    """(title, address) of a text without a page of its own: exercises are called after the page where they stand."""
+    kind, name = unit.split(":")
+    if kind == "drills" and f"reading:{name}" in present:
+        return f"Exercises: {title_of(main_file(f'reading:{name}'), name)}", f"/read/{name}"
+    if kind == "drills" and name in here.atoms:
+        return f"Exercises: {title_of(None, name)}", f"/atom/{name}"
+    return title_of(main_file(unit), name), None
+
+
 def files_of(units):
     """The files of a text, with the list of certificates that a page above the inquiries keeps beside it."""
     files = [f for u in units for f in here.parts(u)]
@@ -277,7 +287,7 @@ for t in texts:
     t["ready"] = finished(t)
 
 # What has no page of its own at the desk: exercises, and plans that changed. They go online with the texts they belong to.
-beside = [{"id": u, "mark": present[u][:10], "title": title_of(here.parts(u)[0], u.split(":")[1]), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before,
+beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place_of(u))), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before,
            "ready": review(u) == "read" and not lean(files_of([u]))["open"] and u not in rests}
           for u in present if u.split(":")[0] in ("drills", "family") and u not in covered and before.get(u) != present[u]]
 
@@ -343,7 +353,7 @@ out.write_text(json.dumps({
     "rests": rests,
     "beside": beside,
     "batches": [{**b, "day": str(b["day"])} for b in batches],
-    "names": {u: title_of(main_file(u), u.split(":")[1]) for u in present},
+    "names": {u: place_of(u)[0] for u in present},
     "levels": by_level,
     "atoms": {"online": atoms_of(online), "written": atoms_of(here)},
     "online": {"sha": git("rev-parse", "--short", ONLINE).strip(), "at": git("log", "-1", "--format=%cI", ONLINE).strip()},

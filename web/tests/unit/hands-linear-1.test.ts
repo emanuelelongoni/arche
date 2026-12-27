@@ -19,6 +19,11 @@ import { det, good as nonzero, part, size } from "../../components/study/hands/l
 import { fill } from "../../components/study/hands/lin-systems/margins.ts";
 import { ORDERS, lu, minors } from "../../components/study/hands/lin-pivot/lu.ts";
 import { end, exact, exchange, plus, same, times as scaled } from "../../components/study/hands/lin-pivot/road.ts";
+import { ofOperator, ofVector, apply, exact as rational, one, powers as powersIn, remainder, roots, walk } from "../../components/study/hands/lin-shared/poly.ts";
+import { act, after as later, det as det2, direction, keptLines, mirrored, nearby, product as twice, scalar, trace as trace2, type V2 } from "../../components/study/hands/lin-invariant/plane.ts";
+import { count, once } from "../../components/study/hands/lin-invariant/room.ts";
+import { combined, order } from "../../components/study/hands/lin-annihilate/columns.ts";
+import { list, made, minus, nothing as zeros, product, reduced, trace, upTo as firstPowers } from "../../components/study/hands/lin-annihilate/rules.ts";
 import { hours } from "../../components/study/hands/lin-spaces/hours.ts";
 import { PRIMES, byPowers, good, parts, period, powers, sum } from "../../components/study/hands/lin-spaces/lists.ts";
 import { reach, state, type Net } from "../../components/study/hands/lin-spaces/network.ts";
@@ -404,5 +409,150 @@ test("no step moves the end of the road", () => {
       if (first >= 0) assert.ok(pivots.includes(first));
       pivots.forEach((p, i) => assert.equal(v[p] - c[i], 0));
     }
+  }
+});
+
+const twoByTwo = (from: number[]) => all(4, from).map((l) => [l.slice(0, 2), l.slice(2)]);
+const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9 * (1 + Math.abs(b)), `${a} and ${b}`);
+
+test("the map with the factors 5 and 2, and the lines that a matrix keeps", () => {
+  for (const v of all(2, [-3, -1, 0, 2, 3]) as V2[]) {
+    let w = v;
+    for (let n = 0; n <= 10; n++, w = act([[4, 1], [2, 3]], w)) assert.deepEqual(later(v, n).map((x) => x || 0), w.map((x) => x || 0));
+  }
+  for (const m of twoByTwo([-3, -1, 0, 1, 4])) {
+    const { exact: r, text, near: l } = roots(trace2(m), det2(m));
+    assert.equal(l.length > 0, trace2(m) ** 2 >= 4 * det2(m));
+    assert.equal(!!r || !!text, l.length > 0);
+    if (r) assert.deepEqual(r.map(num), l);
+    if (scalar(m)) continue;
+    for (const x of l) {
+      const v = direction(m, x);
+      assert.ok(Math.hypot(...v) > 1e-6);
+      act(m, v).forEach((n, i) => near(n - x * v[i], 0));
+      const found = all(2, upTo(9).map((n) => n - 4)).some((u) => (u[0] || u[1]) && act(m, u as V2).every((n, i) => n === x * u[i]));
+      assert.equal(nearby(m, x), found);
+    }
+  }
+  assert.equal(roots(7, 8).text, "(7 ± √17)/2");
+  assert.equal(roots(2, -1).text, "1 ± √2");
+  assert.equal(roots(0, -8).text, "± 2√2");
+  assert.equal(roots(2, -11).text, "1 ± 2√3");
+});
+
+test("lines that are kept over the remainders by p", () => {
+  for (const p of [2, 3, 5, 7])
+    for (const m of twoByTwo([-1, 0, 1, 3])) {
+      const lines = keptLines(m, p);
+      const values = new Set(upTo(p).filter((t) => mod(t * t - trace2(m) * t + det2(m), p) === 0));
+      assert.deepEqual(new Set(lines.map((o) => o.l)), values);
+      assert.ok([0, 1, 2, p + 1].includes(lines.length));
+    }
+  assert.deepEqual([2, 3, 5, 7].map((p) => keptLines([[0, 1], [-1, 0]], p).length), [1, 0, 2, 0]);
+});
+
+test("AB and BA: the same polynomial, and one operator unless exactly one of them is a multiple of 1", () => {
+  const some = twoByTwo([-1, 0, 2]).filter((_, i) => i % 3 === 0);
+  for (const a of some)
+    for (const b of some) {
+      const [x, y] = [twice(a, b), twice(b, a)];
+      assert.ok(trace2(x) === trace2(y));
+      assert.ok(det2(x) === det2(y));
+      // P with xP = Py: four equations for the entries of P; is there an invertible one?
+      const rows = [0, 1].flatMap((i) => [0, 1].map((j) => [0, 1].flatMap((k) => [0, 1].map((l) => q((l === j ? x[i][k] : 0) - (k === i ? y[l][j] : 0))))));
+      const ps = kernel(QQ, rows).map((v) => v.map(num));
+      const mixed = all(ps.length, [-1, 0, 1, 2]).map((c) => upTo(4).map((i) => c.reduce((s, n, k) => s + n * ps[k][i], 0)));
+      assert.equal(mixed.some((v) => Math.abs(v[0] * v[3] - v[1] * v[2]) > 1e-9), scalar(x) === scalar(y));
+    }
+});
+
+test("the mirror takes tables apart, but not modulo 2", () => {
+  for (const [b, c] of all(2, upTo(3))) {
+    const [[s, n], [k, d]] = mirrored(b, c, 0)!;
+    assert.deepEqual([s / n + k / d, s / n - k / d], [b, c]);
+    const [[t], [l]] = mirrored(b, c, 3)!;
+    assert.deepEqual([mod(t + l, 3), mod(t - l, 3)], [b, c]);
+    assert.equal(!!mirrored(b % 2, c % 2, 2), b % 2 === c % 2);
+  }
+});
+
+test("room for eigenvectors, counted and seen in one product", () => {
+  for (const l of all(6, [-1, 0, 2])) {
+    const a = [[l[0], l[1], l[2]], [0, l[3], l[4]], [0, 0, l[5]]];
+    const c = count(a);
+    assert.equal(c.reduce((s, o) => s + o.m, 0), 3);
+    assert.ok(c.every((o) => o.d >= 1 && o.d <= o.m));
+    const good = c.reduce((s, o) => s + o.d, 0) === 3;
+    assert.equal(once(a).flat().every(([n]) => !n), good);
+    assert.equal(ofOperator(rational(a)).length - 1 === c.length, good);
+  }
+});
+
+test("equations of vectors and operators, and remainders", () => {
+  const value = (A: Q[][], f: Q[], v: Q[]) => walk([...A, ...A].slice(0, A.length), v).slice(0, f.length).reduce((s, w, i) => s.map((x, j) => QQ.add(x, QQ.mul(f[i], w[j]))), v.map(() => q(0)));
+  for (const a of threeByThree([-1, 0, 2], 37)) {
+    const A = rational(a);
+    const g = ofOperator(A);
+    const zero = powersIn(A).slice(0, g.length).reduce((s, m, i) => s.map((r, j) => r.map((x, k) => QQ.add(x, QQ.mul(g[i], m[j][k])))), one(3).map((r) => r.map(() => q(0))));
+    assert.ok(zero.flat().every(([n]) => !n));
+    let best = 0;
+    for (const v of all(3, [0, 1, 3])) {
+      const f = ofVector(A, v.map((n) => q(n)));
+      best = Math.max(best, f.length);
+      assert.ok(value(A, f, v.map((n) => q(n))).every(([n]) => !n));
+      assert.ok(f.every(([, d]) => d === 1));
+      assert.ok(remainder(g, f).every(([n]) => !n));
+    }
+    assert.equal(best, g.length);
+  }
+  for (const a of [[[0, -1], [1, 0]], [[1, 1], [0, 1]], [[1, 0], [0, 2]], [[2, 0], [0, 2]]])
+    for (const v of all(2, [-2, 0, 1]))
+      for (const p of all(4, [-5, 0, 3])) {
+        const r = remainder(p.map((n) => q(n)), ofVector(rational(a), v.map((n) => q(n)))).map(num);
+        assert.deepEqual(combined(a, r, v), combined(a, p, v));
+      }
+  assert.deepEqual(apply(rational([[1, 2], [3, 4]]), [q(1), q(1)]).map(num), [3, 7]);
+  for (const n of [2, 6, 12]) for (const x of upTo(n)) assert.equal((order(x, n) * x) % n, 0);
+  assert.equal(order(2, 12), 6);
+});
+
+test("powers from an equation, zeros that come late, traces and commutators", () => {
+  for (const a of twoByTwo([-2, 0, 1, 3])) {
+    const [s, d] = [trace2(a), det2(a)];
+    firstPowers(a, 6, 0).forEach((m, i) => {
+      const [p, r] = reduced(s, -d, i + 1);
+      assert.deepEqual(m, a.map((x, k) => x.map((v, l) => p * v + (k === l ? r : 0) || 0)));
+    });
+  }
+  // The latest power at which the zeros come, among all matrices of size two.
+  for (const [p, late] of [[2, 2], [4, 4], [8, 6]]) {
+    const when = twoByTwo(upTo(p)).map((a) => firstPowers(a, 9, p).findIndex(zeros) + 1);
+    assert.equal(Math.max(...when), late);
+  }
+  for (const p of [2, 3])
+    for (const a of threeByThree(upTo(p), p === 2 ? 1 : 5)) {
+      const l = firstPowers(a, 6, p);
+      assert.equal(l.slice(0, 3).some(zeros), l.some(zeros));
+      if (l.some(zeros)) assert.ok(l.every((m) => trace(m, p) === 0));
+    }
+  for (const a of threeByThree([-1, 0, 2], 11)) {
+    const l = firstPowers(a, 3, 0);
+    assert.equal(l.some(zeros), l.every((m) => trace(m, 0) === 0));
+  }
+  const pairs = twoByTwo([0, 1]);
+  assert.ok(pairs.some((a) => pairs.some((b) => minus(product(a, b, 2), product(b, a, 2), 2).join() === "1,0,0,1")));
+  for (const a of pairs) for (const b of pairs) assert.equal(trace(minus(product(a, b, 0), product(b, a, 0), 0), 0), 0);
+});
+
+test("lists with the rule 5 and −6", () => {
+  for (const [x, y] of all(2, [-9, -2, 0, 1, 2, 3, 6])) {
+    const { e, moved, three, two } = made(x, y);
+    const l = list(x, y, 9);
+    const [first, next] = [list(0, 1, 10), list(0, 1, 10).slice(1)];
+    l.forEach((n, m) => {
+      assert.ok(n === e * first[m] + moved * next[m]);
+      assert.ok(n === three * 3 ** m + two * 2 ** m);
+    });
+    assert.equal(l[0] * l[2] !== l[1] * l[1], !!three && !!two);
   }
 });

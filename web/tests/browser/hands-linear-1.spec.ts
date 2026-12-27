@@ -262,3 +262,86 @@ test("own steps on two rows end at the reduced matrix", async ({ page }) => {
   const own = plates(page, "Times the first row");
   await expect(own).toContainText("It begins at place 3.");
 });
+
+test("a direction after ten times, and lines that a matrix keeps", async ({ page }) => {
+  await open(page, "dev.lin.invariant.lines.ten-times");
+  const walk = plates(page, "How many times");
+  await step(page, walk, "How many times", Array(7).fill("ArrowRight"));
+  await expect(walk).toContainText("The factor 5 has won.");
+  await step(page, walk, "Your vector v", ["ArrowDown"]);
+  await expect(walk).toContainText("It never turns towards the other line.");
+  const own = plates(page, "Row 1, column 1");
+  await own.getByRole("button", { name: "a shear" }).click();
+  await step(page, own, "Your vector v", ["ArrowDown", "ArrowDown"]);
+  await expect(own).toContainText("This is 1 times v, so v is an eigenvector.");
+});
+
+test("one matrix over many fields, and two products", async ({ page }) => {
+  await open(page, "dev.lin.invariant.field.quarter-turn");
+  const field = page.locator(".plate", { hasText: "complex numbers" });
+  await field.getByRole("button", { name: "Point 1, 2" }).click();
+  await expect(field).toContainText("This is 2 times your point, so its line is kept.");
+  await field.getByRole("button", { name: "7", exact: true }).click();
+  await expect(field).toContainText("It has no root modulo 7. No line is kept.");
+  await expect(field.getByRole("button", { name: /^Point/ })).toHaveCount(49);
+  const both = plates(page, "A, row 1, column 1");
+  await expect(both).toContainText("And here they are one operator in two bases.");
+});
+
+test("a partner for the kept line, and room for eigenvectors", async ({ page }) => {
+  await open(page, "dev.lin.invariant.blocks.deck-of-cards");
+  const own = plates(page, "The vector w");
+  await own.getByRole("button", { name: "different factors" }).click();
+  await step(page, own, "The vector w", ["ArrowDown"]);
+  await expect(own).toContainText("Here is a partner of U.");
+  await open(page, "dev.lin.invariant.diagonal.twice-is-nothing");
+  const mirror = page.locator(".plate", { hasText: "Which numbers do you use?" });
+  await step(page, mirror, "Row 1, column 2", ["ArrowRight"]);
+  await mirror.getByRole("button", { name: "remainders by 2" }).click();
+  await expect(mirror).toContainText("Here the mirror takes nothing apart.");
+  const count = page.locator(".plate", { hasText: "Pull at the numbers. Or begin with" });
+  await count.getByRole("button", { name: "one three times" }).click();
+  await expect(count).toContainText("There is no basis of eigenvectors.");
+  await expect(page.locator(".plate", { hasText: "Your matrix is still here." })).toContainText("in it a factor occurs again.");
+});
+
+test("an equation of one's own, and a projection", async ({ page }) => {
+  await open(page, "dev.lin.annihilate.equation.one-more-than-itself");
+  const rule = plates(page, "The number before T");
+  await step(page, rule, "The number alone", ["ArrowLeft"]);
+  await expect(rule).toContainText("The equation gives no way back.");
+  const own = plates(page, "The vector v");
+  await step(page, own, "The kernel, by k", ["ArrowRight", "ArrowRight", "ArrowDown"]);
+  await expect(own).toContainText("There is no such projection.");
+});
+
+test("a matrix in its own polynomial, and zeros that come late", async ({ page }) => {
+  await open(page, "dev.lin.annihilate.own.four-zeros");
+  const own = plates(page, "Row 1, column 1");
+  await step(page, own.nth(0), "Row 1, column 1", ["ArrowRight"]);
+  await expect(own.nth(0)).toContainText("s = 6, d = 10");
+  await expect(own.nth(1)).toContainText("satisfies A2 = 6");
+  await open(page, "dev.lin.annihilate.nilpotent.hundredth-power");
+  const powers = plates(page, "Row 1, column 1");
+  await powers.nth(0).getByRole("button", { name: "by 8" }).click();
+  await expect(powers.nth(0)).toContainText("The zeros come at the power 6.");
+  const two = plates(page, "B, row 1, column 1");
+  await two.getByRole("button", { name: "remainders by 2" }).click();
+  await step(page, two, "B, row 1, column 1", ["ArrowLeft"]);
+  await expect(two).toContainText("This is the identity.");
+});
+
+test("a list, a vector and what it reaches, and two columns", async ({ page }) => {
+  await open(page, "dev.lin.annihilate.cyclic.move-the-list");
+  const list = plates(page, "The second number");
+  await step(page, list, "The second number", ["ArrowLeft"]);
+  await expect(list).toContainText("Moving it only multiplies it by 3.");
+  const reach = plates(page, "v, entry 3");
+  await step(page, reach.nth(0), "v, entry 3", ["ArrowRight"]);
+  await expect(reach.nth(0)).toContainText("It reaches everything: v is cyclic.");
+  await expect(reach.nth(1)).toContainText("This is the companion matrix of your vector.");
+  await open(page, "dev.lin.annihilate.module.times-t");
+  const both = plates(page, "The modulus n");
+  await step(page, both, "The whole number m", ["ArrowRight"]);
+  await expect(both).toContainText("Divided by 6, the number 21 leaves the remainder 3.");
+});

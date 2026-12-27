@@ -1,0 +1,65 @@
+.sheet2 .kept-line {
+  stroke: var(--canopy);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+.sheet2 .line-u {
+  stroke: var(--canopy);
+  stroke-width: 6;
+  opacity: 0.35;
+}
+.page .plate .named__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 8px 0 20px;
+}
+.named {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.points {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  max-width: calc(var(--cols) * 52px);
+}
+.points button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.points span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.3;
+}
+.points [data-line] span {
+  width: 20px;
+  height: 20px;
+  background: var(--canopy);
+  opacity: 0.45;
+}
+.points [data-image] span {
+  box-shadow: 0 0 0 5px var(--other);
+  opacity: 1;
+}
+.points [aria-pressed="true"] span {
+  width: 24px;
+  height: 24px;
+  background: var(--canopy);
+  opacity: 1;
+}
+.page .plate .product {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+}

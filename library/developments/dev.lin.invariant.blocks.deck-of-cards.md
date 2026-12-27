@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-kept-subspace-look-like" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.blocks.deck-of-cards/checks/
 mathematics: dev.lin.invariant.blocks.deck-of-cards/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,6 +43,11 @@ Every linear map from a space $V$ to itself that sends a subspace $U$ into itsel
 Let $T$ be an operator on a vector space $V$, that is, a linear map $V \to V$. A subspace $U$ of $V$ is *invariant* under $T$ if $Tu \in U$ for every $u \in U$.
 
 If $U$ is invariant, $T$ gives two more operators. The *restriction* $T|_U : U \to U$ sends $u$ to $Tu$. The *induced operator* $\overline{T}$ on the quotient space $V/U$ sends the class $v + U$ to the class $Tv + U$.
+:::
+
+:::aloud
+$T|_U$ | T restricted to U
+$\overline{T}$ | T bar
 :::
 
 :::pause
@@ -110,6 +116,8 @@ This is false, and the shear shows it, over every field. A partner of the line $
 *A kept subspace gives zeros below. It does not always give zeros on the right.* [The same happens with groups][^groups].
 
 [^groups]: The group $\mathbb{Z}/4$ has a subgroup with two elements, and the quotient has two elements as well. The group $\mathbb{Z}/2 \times \mathbb{Z}/2$ has the same two parts. But in $\mathbb{Z}/4$ the subgroup has no partner.
+
+::live lin-invariant/own-partner
 
 ::drills partner
 

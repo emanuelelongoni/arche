@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-operator-satisfy-own-polynomial" of the inquiry "annihilate" in docs/proposals/levels (issue 1297)
 checks: dev.lin.annihilate.own.four-zeros/checks/
 mathematics: dev.lin.annihilate.own.four-zeros/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -17,6 +18,8 @@ For $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ this is
 $$\begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix} - \begin{pmatrix} 5 & 10 \\ 15 & 20 \end{pmatrix} - \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} .$$
 
 You get four zeros. Try your own numbers: it is always so.
+
+::live lin-annihilate/own-zeros
 
 And $t^2 - s\,t + d$ is the [characteristic polynomial][^charpoly] $\chi_A(t) = \det(tI - A)$. So the matrix is a root of its own polynomial.
 
@@ -51,6 +54,10 @@ For the determinant the result will turn out to be true. But the reason must use
 What the determinant has, and the trace has not, is the [adjugate][^adjugate]. For every square matrix $M$ over a commutative ring there is a matrix $\operatorname{adj}(M)$ with $M\operatorname{adj}(M) = \det(M)\,I$.
 
 [^adjugate]: Its entries are, up to the sign, determinants of the parts that remain when one row and one column are removed. See [What does a determinant say where one cannot divide?](/read/dev.lin.det.division.one-in-five)
+
+:::aloud
+$\operatorname{adj}(M)$ | the adjugate of M
+:::
 
 Take $M = tI - A$. Its entries are polynomials in $t$, and polynomials form a commutative ring. So there is a matrix $B(t)$ of polynomials with
 
@@ -100,6 +107,8 @@ Put $t = 2$ and $t = 3$ into $t^m = q\,\chi_A + at + b$. At both numbers $\chi_A
 
 $$A^m = (3^m - 2^m)A + (3 \cdot 2^m - 2 \cdot 3^m)I .$$
 :::
+
+::live lin-annihilate/own-zeros show=use
 
 ::drills use
 

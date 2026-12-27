@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Begin with size two'
+  ask: 'A matrix of size two has $A^{100} = 0$. When did the zeros come at the latest?'
+  say: 'Over a field at the second power, because $A^2 = (\operatorname{tr}A)A - (\det A)I$. Modulo $4$ it can take until the fourth power.'
+- part: 'Every size'
+  ask: 'A matrix of size $n$ over a field has some power that is $0$. What is its characteristic polynomial, and which power is $0$ at the latest?'
+  say: 'The minimal polynomial divides a power of $t$, and the characteristic one has the same irreducible factors. So it is $t^n$, and $A^n = 0$.'
+- part: 'Traces of the powers'
+  ask: 'All traces of $A, A^2, A^3, \dots$ are $0$. Is some power of $A$ equal to $0$?'
+  say: 'In characteristic $0$ yes. In characteristic $p$ it need not be so: for the identity matrix of size $p$ all these traces are $p \cdot 1 = 0$.'
+- part: 'An equation that has no solution'
+  ask: 'Why are there no matrices of size at least $1$ over the real numbers with $AB - BA = I$? Where is there a solution?'
+  say: '$AB$ and $BA$ have the same trace, so on the left the trace is $0$, and on the right it is $n$. In infinite dimension the derivative and multiplication by $x$ solve it. In characteristic $p$ there are matrices of size $p$.'

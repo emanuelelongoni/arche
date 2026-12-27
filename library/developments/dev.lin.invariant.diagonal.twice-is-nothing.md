@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-there-basis-eigenvectors" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.diagonal.twice-is-nothing/checks/
 mathematics: dev.lin.invariant.diagonal.twice-is-nothing/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -39,6 +40,8 @@ The same trick works for [functions][^functions]. Let $T$ send $f(x)$ to $f(-x)$
 
 [^functions]: For $e^x$ the two parts are $\frac12(e^x + e^{-x})$ and $\frac12(e^x - e^{-x})$. They are called $\cosh x$ and $\sinh x$.
 
+::live lin-invariant/own-mirror
+
 ::drills twice
 
 ## Is there room enough?
@@ -48,6 +51,10 @@ If a space has a basis of eigenvectors, the operator has [a diagonal matrix][^di
 [^diagonal]: Only the entries on the diagonal may be other than $0$. They are the eigenvalues.
 
 For an eigenvalue $\lambda$ the solutions of $Tv = \lambda v$ form a subspace, the *eigenspace* $E_\lambda$. It consists of the eigenvectors for $\lambda$ and $0$. Take a basis of each eigenspace. All these vectors together are independent. For in a relation collect the terms of each eigenspace. Each of these sums is $0$ or an eigenvector, and [eigenvectors for different eigenvalues are independent](/read/dev.lin.invariant.lines.ten-times). So all of the sums are $0$. So the question is whether there are enough of them.
+
+:::aloud
+$E_\lambda$ | E lambda
+:::
 
 :::pause
 Let $V$ have finite dimension, let $\lambda$ be an eigenvalue of $T$, and let its eigenspace have the dimension $d$. Why is the characteristic polynomial $\chi_T$ divisible by $(t - \lambda)^d$?
@@ -74,6 +81,8 @@ So there are exactly two things that can go wrong, and you know an example of ea
 - *Roots are missing.* The quarter turn of the real plane has the polynomial $t^2 + 1$. Over $\mathbb{C}$ it has the roots $i$ and $-i$.
 - *An eigenspace is too small.* The shear has the polynomial $(t - 1)^2$, but its eigenspace is only a line. Here a larger field does not help.
 
+::live lin-invariant/own-room
+
 ::drills counting
 
 ## An equation is enough
@@ -88,6 +97,10 @@ Find a polynomial $L_\lambda$ of degree $2$ with $L_\lambda(\lambda) = 1$ and $L
 $$L_\lambda(t) = \frac{(t - \mu)(t - \nu)}{(\lambda - \mu)(\lambda - \nu)} .$$
 
 $(T - \lambda)L_\lambda(T)$ is a multiple of $(T - \lambda)(T - \mu)(T - \nu) = 0$. So $T$ multiplies $L_\lambda(T)v$ by $\lambda$.
+:::
+
+:::aloud
+$L_\lambda(T)v$ | L lambda of T, applied to v
 :::
 
 Make $L_\mu$ and $L_\nu$ in the same way. The sum $L_\lambda + L_\mu + L_\nu$ has the value $1$ at three places, and its degree is at most $2$. So [it is the constant $1$][^agree]. Put $T$ for $t$ and apply it to $v$:
@@ -116,6 +129,8 @@ So $T$ is diagonalisable as soon as $(T - \lambda_1)\cdots(T - \lambda_k) = 0$ f
 For the converse, let there be a basis of eigenvectors, and multiply the factors $T - \lambda$ for all different eigenvalues. The product sends each vector of the basis to $0$. And the last sentence of the box holds because an equation for $T$ holds on every invariant subspace too.
 
 The word "different" is essential. The shear satisfies $(T - 1)(T - 1) = 0$.
+
+::live lin-invariant/own-room show=equation
 
 ::drills equation
 

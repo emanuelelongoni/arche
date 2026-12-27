@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-if-polynomials-scalars" of the inquiry "annihilate" in docs/proposals/levels (issue 1297)
 checks: dev.lin.annihilate.module.times-t/checks/
 mathematics: dev.lin.annihilate.module.times-t/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,11 @@ Let $V$ be a vector space over a field $K$.
 1. Let $T$ be an operator on $V$. With $p\,v = p(T)\,v$ the space $V$ becomes a module over $K[t]$, called $V_T$. Constants act as before, and $t\,v = T(v)$.
 2. Suppose that $V$ is a module over $K[t]$ in which constants act as before. Then $T(v) = t\,v$ defines an operator on $V$, and $p\,v = p(T)\,v$ for every $p \in K[t]$ and $v \in V$.
 3. These two ways are inverse to each other.
+:::
+
+:::aloud
+$K[t]$ | K t, or: the polynomials in t over K
+$V_T$ | V T
 :::
 
 *A space with an operator is one object: a module over $K[t]$.* The polynomials leave one place open, [the value of $t$](/read/dev.ring.free.universal.what-goes-for-x), and any operator may go there. (The operators on $V$ form a *$K$-algebra*: a ring whose elements can also be multiplied by numbers of $K$, in a way that fits with its product. A homomorphism of $K$-algebras out of $K[t]$ is fixed by the image of $t$, and every image is possible.)
@@ -111,9 +117,16 @@ $$\begin{aligned} K[t]/\operatorname{ann}(v) &\to \langle v \rangle_T, \\ p + \o
 onto the cyclic subspace $\langle v \rangle_T = \{p(T)v : p \in K[t]\}$ is well defined, and it is an isomorphism of $K[t]$-modules. Multiplication by $t$ on the left corresponds to $T$ on the right.
 :::
 
+:::aloud
+$\operatorname{ann}(v)$ | the annihilator of v
+$\langle v \rangle_T$ | the span of v under T
+:::
+
 (An *ideal* is a submodule of the ring itself. In finite dimension $\operatorname{ann}(v)$ consists of the multiples of $\mu_v$. One writes $(f)$ for the ideal of all multiples of $f$.)
 
 This is why the word *cyclic* is used for groups and for subspaces. A space of finite dimension $n \ge 1$ [that one vector carries](/read/dev.lin.annihilate.cyclic.move-the-list) is, up to isomorphism, $K[t]$ modulo one polynomial of degree $n$, and the operator is multiplication by $t$. In the basis $1, t, \dots, t^{n-1}$ its matrix is the companion matrix.
+
+::live lin-annihilate/two-columns
 
 ::drills generator
 

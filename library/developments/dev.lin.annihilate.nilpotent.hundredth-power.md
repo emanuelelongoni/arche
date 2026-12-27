@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-powers-nilpotent-matrix-show" of the inquiry "annihilate" in docs/proposals/levels (issue 1297)
 checks: dev.lin.annihilate.nilpotent.hundredth-power/checks/
 mathematics: dev.lin.annihilate.nilpotent.hundredth-power/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -23,6 +24,8 @@ You have what you need: $A^2 = (\operatorname{tr}A)\,A - (\det A)\,I$ for [every
 ::problem x.lin.charpoly.two-by-two
 
 So over a field the zeros are there after two steps, or they never come. Modulo $4$ it can take longer, because there $2 \ne 0$ but $2 \cdot 2 = 0$. The latest is the fourth power. For the remainders modulo $2$ form a field, so all entries of $A^2$ are even, and then $A^4 = 0$ modulo $4$. The matrix $\begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}$ needs all four steps. From now on the entries lie in a field.
+
+::live lin-annihilate/own-powers
 
 ## Every size
 
@@ -85,6 +88,8 @@ Let $K$ be a field of characteristic $0$ and let $A$ be an $n$ by $n$ matrix ove
 
 We have seen why, in characteristic $0$, an invertible matrix of size at least $1$ cannot have all these traces $0$. A general $A$ is made of two parts, one nilpotent and one invertible. You will take it apart yourself below, in "From the traces to the powers".
 
+::live lin-annihilate/own-powers show=traces
+
 ::drills traces
 
 ## An equation that has no solution
@@ -126,6 +131,8 @@ $$A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}, \quad B
 
 $AB$ has the diagonal $1, 2, 0$, and $BA$ has the diagonal $0, 1, 2$. All other entries are $0$. The difference has the diagonal $1, 1, -2$. And modulo $3$ the number $-2$ is $1$. So here $AB - BA = I$ has a solution of size three, as $3 = 0$.
 :::
+
+::live lin-annihilate/own-commutator
 
 ::drills commutator
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-one-equation-tell" of the inquiry "annihilate" in docs/proposals/levels (issue 1297)
 checks: dev.lin.annihilate.equation.one-more-than-itself/checks/
 mathematics: dev.lin.annihilate.equation.one-more-than-itself/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,6 +43,8 @@ High powers are easy too. $T^3 = T^2 + T = 2T + 1$, then $T^4 = 2T^2 + T = 3T + 
 
 All this holds in every real vector space, of any dimension, for every operator with this equation. *One knows nothing else about the operator, and already one can calculate with it.*
 
+::live lin-annihilate/own-rule
+
 ::drills equation
 
 ## The shortest equation
@@ -70,6 +73,11 @@ Let $T$ be an operator on a vector space $V$ over a field $K$, of any dimension.
 (c) There is exactly one monic polynomial $\mu_T$ such that, for every $h \in K[t]$, the equation $h(T) = 0$ holds if and only if $\mu_T$ divides $h$. It is called the *minimal polynomial* of $T$. The eigenvalues of $T$ in $K$ are exactly the roots of $\mu_T$ in $K$.
 
 (d) The following are equivalent: $T$ is injective; $T$ is surjective; $\mu_T(0) \ne 0$.
+:::
+
+:::aloud
+$\mu_T$ | mu T, or: the minimal polynomial of T
+$f(T)$ | f of T
 :::
 
 In (a) only one direction holds: a root of $f$ need not be an eigenvalue. The identity satisfies $(t - 1)(t - 2)$, but $2$ is not an eigenvalue. For the *smallest* equation both directions hold.
@@ -112,6 +120,8 @@ If $V$ has finite dimension, the trace of $P$ is the dimension of the image, rea
 For the trace, take a basis of the image and a basis of the kernel together: the matrix has ones and zeros on the diagonal and nothing else.
 
 Now write $P^2 = P$ as $P(P - 1) = 0$. For a number it would follow that $P$ is $0$ or $1$. For an operator this is wrong: both factors can be other than $0$, and still the product is $0$. *In an equation between operators one may not cancel a factor only because it is not $0$.*
+
+::live lin-annihilate/own-projection
 
 ::drills projection
 

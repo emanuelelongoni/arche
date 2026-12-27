@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-lines-map-keep" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.lines.ten-times/checks/
 mathematics: dev.lin.invariant.lines.ten-times/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,8 @@ This points almost exactly along $(1, 1)$. The part along $(1, 1)$ has grown muc
 [^parts]: ![parts]
   The vector $(1, 0)$ and its image $(4, 2)$. The dots show the parts: each vector is the sum of a part along $(1, 1)$ and a part along $(1, -2)$. The map multiplies the first part by $5$ and the second by $2$.
 
+::live lin-invariant/own-walk
+
 In the basis $(1, 0), (0, 1)$ the map has the matrix $\begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$. If somebody had given us only this matrix, we should hardly have seen all that. In the basis of the two special vectors it is $\begin{pmatrix} 5 & 0 \\ 0 & 2 \end{pmatrix}$. So it is worth while to look for such vectors.
 
 :::atom lin.turn.eigen | Eigenvalues and eigenvectors
@@ -45,6 +48,10 @@ Let $V$ be a vector space over a field $K$, and let $T : V \to V$ be linear. Suc
 $$Tv = \lambda v .$$
 
 This $\lambda$ is called an *eigenvalue* of $T$.
+:::
+
+:::aloud
+$Tv = \lambda v$ | T v is lambda v
 :::
 
 If $v$ is an eigenvector, all its multiples are sent to multiples of $v$. So $T$ maps the line through $0$ and $v$ into itself. We say that the line is *invariant*. No point leaves the line, but [the points may move along it][^zero].
@@ -75,6 +82,12 @@ Let $A$ be an $n$ by $n$ matrix over a commutative ring $R$. Its *characteristic
 $$\chi_A(t) = \det(tI - A) \in R[t] .$$
 
 Its highest term is $t^n$. Its coefficient at $t^{n-1}$ is $-\operatorname{tr} A$ for $n \ge 1$, and its constant term is $(-1)^n \det A$.
+:::
+
+:::aloud
+$\chi_A(t)$ | chi A of t
+$\operatorname{tr} A$ | the trace of A
+$R[t]$ | R t, or: the polynomials in t over R
 :::
 
 (In the sum for the determinant only the product of the diagonal contributes to $t^n$ and to $t^{n-1}$. For the constant term put $t = 0$. The entries of $tI - A$ are polynomials, and polynomials form a commutative ring. So [the rules for determinants over rings][^rules] hold.)
@@ -111,6 +124,8 @@ Let $T$ be an operator on a vector space $V$ over a field $K$, of any dimension,
 :::
 
 This is false. On the polynomials $K[t]$ let $T$ multiply by $t$. The polynomial $1$ is not reached, so $T - 0$ is not bijective. But $tf = 0$ only for $f = 0$, so $0$ is not an eigenvalue. In fact this map has no eigenvector at all, since $tf = \lambda f$ is impossible for $f \ne 0$: the degrees are different.
+
+::live lin-invariant/own-numbers
 
 ::drills numbers
 

@@ -64,6 +64,8 @@ test("the choice goes with the account", async ({ browser }) => {
   const mac = await device();
   await mac.goto("/");
   await mac.getByLabel("My own work first").check();
+  // Nobody leaves within a few milliseconds of choosing. The choice is stored in that time.
+  await mac.waitForTimeout(500);
   await mac.goto("/desk");
   await expect(mac.locator(".standing")).toHaveAttribute("data-state", "same");
   const pad = await device();

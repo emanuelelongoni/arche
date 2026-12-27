@@ -67,10 +67,10 @@ export function Tip({ svg, v, s, kind, name, most = 4, on }: { svg: RefObject<SV
   return <Grip svg={svg} x={CX + v[0] * s} y={CY - v[1] * s} now={v[0]} says={`${v[0]} and ${v[1]}`} kind={kind} label={name} move={(x, y) => put((x - CX) / s, (CY - y) / s)} nudge={(d, upright) => (upright ? put(v[0], v[1] + d) : put(v[0] + d, v[1]))} />;
 }
 
-/** A name beside the end of a vector, on the side away from (0, 0). */
-export function Name({ v, s, children, off = 24 }: { v: P2; s: number; children: ReactNode; off?: number }) {
-  const l = Math.hypot(...v) || 1;
-  const [x, y] = Math.hypot(...v) ? v : [-0.7, -0.7];
+/** A name beside the end of a vector, on the side away from (0, 0), or in the direction `side`. */
+export function Name({ v, s, children, off = 24, side = v }: { v: P2; s: number; children: ReactNode; off?: number; side?: P2 }) {
+  const l = Math.hypot(...side) || 1;
+  const [x, y] = Math.hypot(...side) ? side : [-0.7, -0.7];
   return (
     <text x={CX + v[0] * s + (x / l) * off} y={CY - v[1] * s - (y / l) * off + 7} className="cap">
       {children}

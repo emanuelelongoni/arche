@@ -5,11 +5,14 @@ import { gcd, upTo } from "./groups";
 import { cell, lcm, pieces } from "./integers";
 import { Places } from "./rows";
 import { and, count, sup } from "./said";
+import { raised } from "./parts";
 import "./own-pieces.css";
 
 const own = kept({ n: 30 });
 const table = kept({ m: 3, n: 5, k: 1 });
 const point = (t: number, r: number) => `${(210 + r * Math.sin(2 * Math.PI * t)).toFixed(2)} ${(210 - r * Math.cos(2 * Math.PI * t)).toFixed(2)}`;
+
+const g = (e: number) => (e === 0 ? "e" : e === 1 ? "g" : `g${sup(e)}`);
 
 /** One turn after the other, as arcs with a head, each a little further out. */
 function Turns({ n, steps }: { n: number; steps: number[] }) {
@@ -44,24 +47,22 @@ function Pieces() {
   const { n } = own.use();
   const all = pieces(n);
   const s = all.reduce((t, p) => t + p.e, 0);
-  const g = (e: number) => (e === 1 ? "g" : `g${sup(e)}`);
   return (
     <>
       <p>
-        Let <i>g</i> be one <Scrub value={n} min={2} max={90} label="The order of g" on={(v) => own.set({ n: v })} />
-        {n === 2 ? "nd" : n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"} of a turn. So <i>g</i> has order {n}.
+        Let <i>g</i> be a turn by 1/<Scrub value={n} min={2} max={90} label="The order of g" on={(v) => own.set({ n: v })} /> of the full circle. So <i>g</i> has order {n}.
       </p>
       <div className="duo">
         <Turns n={n} steps={all.map((p) => p.e)} />
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
-          <p className="big">{all.length > 1 ? `g = ${all.map((p) => g(p.e)).join(" · ")}` : "g cannot be cut."}</p>
+          <p className="big">{all.length > 1 ? raised(`g = ${all.map((p) => g(p.e)).join(" · ")}`) : "g cannot be cut."}</p>
           <p>
             {all.length > 1
               ? `The factors have the orders ${and(all.map((p) => p.q))}. No other commuting factors have these orders and this product.`
               : `Its order ${n} is a power of one prime. If g = xy and x and y commute, one of the two has again order ${n} or more.`}
           </p>
           <p>
-            {all.length > 1 && `The exponents make ${all.map((p) => p.e).join(" + ")} = ${s} = ${(s - 1) / n} · ${n} + 1. So the turns, one after the other, go round ${(s - 1) / n === 1 ? "once" : `${(s - 1) / n} times`} and one step more, to the dark point.`}
+            {all.length > 1 && `The exponents make ${all.map((p) => p.e).join(" + ")} = ${s} = ${s - 1 === n ? "" : `${(s - 1) / n} · `}${n} + 1. So the turns, one after the other, go round ${(s - 1) / n === 1 ? "once" : `${(s - 1) / n} times`} and one step more, to the dark point.`}
           </p>
         </div>
       </div>
@@ -89,13 +90,13 @@ function Table() {
           {once ? (
             <>
               <p className="big">
-                {`${k === 1 ? "g" : `g${sup(k)}`} = g${sup(x)} · g${sup(y)}`}
+                {raised(`${g(k)} = ${g(x)} · ${g(y)}`)}
               </p>
               <p>
                 In the row of {k} the first number is {x}, in its column {y}. {x + y === k ? `Together they are ${k}.` : `Together they are ${x + y}, and ${x + y} − ${m * n} = ${k}.`}
               </p>
               <p>
-                So for |g| = {m * n} the power g{sup(x)} has an order that divides {m}, and g{sup(y)} one that divides {n}. Every place is taken once.
+                So for |g| = {m * n} the element {raised(g(x))} has an order that divides {m}, and {raised(g(y))} one that divides {n}. Every place is taken once.
               </p>
             </>
           ) : (

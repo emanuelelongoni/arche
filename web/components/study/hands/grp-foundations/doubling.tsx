@@ -53,10 +53,10 @@ export default function Doubling() {
       <Chips names={g.names} look={(i) => (fresh.includes(i) ? "soft" : h.includes(i) ? "on" : undefined)} on={take} label="The elements of the group" />
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p className="big">
-          {sizes.join(", ")}
+          {sizes.length === 1 ? "1 element" : sizes.join(", ")}
           {all ? ", and this is the whole group." : ""}
         </p>
-        <p>{said || `The subgroup has one element, ${n(0)}.`}</p>
+        <p>{said || `The subgroup contains only ${n(0)}. How large can it become, step by step?`}</p>
       </div>
       <p className="hands__acts">
         <button type="button" className="btn" disabled={sizes.length === 1} onClick={() => put(START)}>

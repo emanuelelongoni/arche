@@ -34,7 +34,7 @@ function Diamond({ g, H, K, sum }: { g: Group; H: number[]; K: number[]; sum: bo
         {normal
           ? side === 1
             ? `K is normal, and both quotients have one element, since H lies in K.`
-            : `K is normal. So both sides are groups, and they are isomorphic: ${hk}/K and H/(H ∩ K).`
+            : `K is normal. So both sides are groups, and they are isomorphic: ${hk.includes(" ") ? `(${hk})` : hk}/K and H/(H ∩ K).`
           : whole
             ? `K is not normal in the whole group, but ${hk} is a subgroup. So [${hk} : K] = [H : H ∩ K].`
             : `${hk} is not even a subgroup. The numbers agree all the same, but only cosets are matched, and no groups.`}

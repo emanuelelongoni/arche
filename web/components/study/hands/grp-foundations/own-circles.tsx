@@ -15,29 +15,56 @@ const START = [
   { kind: 1, n: 12, g: "8" },
   { kind: 2, n: 15, g: "(1 2 3)" },
 ];
-const [GAP, W, HIGH] = [56, 470, 380];
+const [GAP, W, HIGH, GROW] = [56, 470, 380, 1.7];
 
-/** Arrows x ↦ f(x) on named things, each circle by itself, in rows. The one that holds `from` is dark. */
-function Arrows({ f, names, now, pick }: { f: number[]; names: string[]; now: number; pick: (i: number) => void }) {
+/** A curved arrow with a head, given by its four points. */
+const curve = (o: [number, number], p: [number, number], q: [number, number], e: [number, number]) => {
+  const l = Math.hypot(e[0] - q[0], e[1] - q[1]);
+  const [u, v] = [(e[0] - q[0]) / l, (e[1] - q[1]) / l];
+  const wing = (s: number) => `${(e[0] - 6 * u - 4 * s * v).toFixed(2)} ${(e[1] - 6 * v + 4 * s * u).toFixed(2)}`;
+  const at = (x: [number, number]) => x.map((c) => c.toFixed(2)).join(" ");
+  return `M${at(o)}C${at(p)} ${at(q)} ${at(e)}M${wing(1)}L${at(e)}L${wing(-1)}`;
+};
+/** From a thing to itself, above it. */
+const loop = ([x, y]: [number, number]) => curve([x - 9, y - 17], [x - 21, y - 41], [x + 21, y - 41], [x + 9, y - 17]);
+/** There, with room beside it for the way back. */
+const bent = ([x, y]: [number, number], [u, v]: [number, number]) => {
+  const l = Math.hypot(u - x, v - y);
+  const at = (along: number, side: number): [number, number] => [x + ((u - x) * along - (v - y) * side) / l, y + ((v - y) * along + (u - x) * side) / l];
+  return curve(at(15, 11), at(22, 17), at(l - 22, 17), at(l - 15, 11));
+};
+
+/** Every circle with its tails, side by side in rows of at most this width. */
+function rows(f: number[], most: number) {
   const at = new Map<number, [number, number]>();
   let [x, y, row, wide] = [0, 0, 0, 0];
-  const boxes = parts(f).map((p) => {
+  for (const p of parts(f)) {
     const places = laid(f, p, GAP);
-    const all = [...places.values()];
+    const all: [number, number][] = [...places.values(), ...(p.circle.length === 1 ? [[0, -16] as [number, number]] : [])];
     const [l, r, t, b] = [Math.min(...all.map((q) => q[0])), Math.max(...all.map((q) => q[0])), Math.min(...all.map((q) => q[1])), Math.max(...all.map((q) => q[1]))];
-    return { places, l, t, w: r - l + 48, h: b - t + 48 };
-  });
-  const most = Math.max(W, ...boxes.map((b) => b.w));
-  for (const { places, l, t, w, h } of boxes) {
-    if (x + w > most + 1) [x, y, row] = [0, y + row, 0];
+    const [w, h] = [r - l + 48, b - t + 48];
+    if (x > 0 && x + w > most + 1) [x, y, row] = [0, y + row, 0];
     for (const [k, [u, v]] of places) at.set(k, [x + u - l + 24, y + v - t + 24]);
     [x, row, wide] = [x + w, Math.max(row, h), Math.max(wide, x + w)];
   }
+  return { at, w: wide, h: y + row, scale: Math.min(W / wide, HIGH / (y + row), GROW) };
+}
+
+/** Arrows x ↦ f(x) on named things, each circle by itself, as large as the drawing allows. The one that holds `now` is dark. */
+function Arrows({ f, names, now, pick }: { f: number[]; names: string[]; now: number; pick: (i: number) => void }) {
+  const { at, w, h, scale } = upTo(16)
+    .map((i) => rows(f, 100 + 50 * i))
+    .reduce((x, y) => (y.scale > x.scale + 0.01 ? y : x));
   const home = parts(f).find((p) => p.circle.includes(now) || p.tail.includes(now));
   const mine = new Set([...(home?.circle ?? []), ...(home?.tail ?? [])]);
+  const [vw, vh] = [W / scale, HIGH / scale];
   return (
-    <svg viewBox={`${(wide - most) / 2} ${Math.min(0, (y + row - HIGH) / 2)} ${most} ${Math.max(HIGH, y + row)}`} className="art art--square elements circles" role="group" aria-label={names.map((n, i) => `${n} goes to ${names[f[i]]}`).join(", ")}>
-      {f.map((v, i) => (v === i ? null : <Arrow key={i} from={at.get(i)!} to={at.get(v)!} look={mine.has(i) ? "on" : undefined} head={f[v] !== i} />))}
+    <svg viewBox={[(w - vw) / 2, (h - vh) / 2, vw, vh].map((v) => v.toFixed(2)).join(" ")} className="art art--square elements circles" role="group" aria-label={names.map((n, i) => `${n} goes to ${names[f[i]]}`).join(", ")}>
+      {f.map((v, i) => {
+        const look = mine.has(i) ? "on" : undefined;
+        if (f[v] !== i) return <Arrow key={i} from={at.get(i)!} to={at.get(v)!} look={look} />;
+        return <path key={i} className="stroke" data-look={look} d={v === i ? loop(at.get(i)!) : bent(at.get(i)!, at.get(v)!)} />;
+      })}
       {names.map((n, i) => (
         <Disc key={i} x={at.get(i)![0]} y={at.get(i)![1]} name={n} look={i === 0 && names[0] !== "0" ? "soft" : mine.has(i) ? "on" : undefined} now={i === now} label={n} pick={() => pick(i)} />
       ))}

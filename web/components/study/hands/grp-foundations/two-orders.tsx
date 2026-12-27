@@ -3,17 +3,17 @@
 import { Choose, Scrub, kept } from "../kit";
 import { gcd, mod, upTo } from "./groups";
 import { divisors, lcm, shares } from "./integers";
-import { Arrow, Dial, hour } from "./parts";
+import { Arrow, Dial, hour, raised } from "./parts";
 import { Places } from "./rows";
 import { count, short, sup } from "./said";
 
 /** Two elements a and b of the residues modulo n. */
-const own = kept({ n: 12, a: 3, b: 9 });
+const own = kept({ n: 12, a: 1, b: 2 });
 const GIVEN = [
+  { n: 12, a: 1, b: 2 },
   { n: 12, a: 3, b: 9 },
   { n: 12, a: 4, b: 6 },
-  { n: 12, a: 2, b: 8 },
-  { n: 12, a: 1, b: 2 },
+  { n: 12, a: 3, b: 4 },
 ];
 const place = (n: number, k: number) => n / gcd(n, k);
 
@@ -79,7 +79,7 @@ function Table() {
           <p className="big">After {count(L, "step")} one is back at the corner.</p>
           <p>
             {L === m * n
-              ? `The walk goes through all ${m * n} places. So ab has order ${m} · ${n}${m * n > 1 ? ", and a and b themselves are among its powers" : ""}.`
+              ? `The walk goes through ${m * n > 1 ? `all ${m * n} places` : "the only place"}. So ab has order ${m} · ${n}${m * n > 1 ? ", and a and b themselves are among its powers" : ""}.`
               : `The walk goes through ${L} of the ${m * n} places. It never meets a or b, so these are no powers of ab.`}
           </p>
           <p>{L === m * n ? `${m} and ${n} have no common divisor except 1.` : `Both orders are divisible by ${gcd(m, n)}.`}</p>
@@ -122,11 +122,11 @@ function Reach() {
         </ul>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p className="big">
-            {x || y ? `${[x, y].filter(Boolean).join(" · ")} has order ${L}.` : "Both are e, of order 1."}
+            {x || y ? raised(`${[x, y].filter(Boolean).join(" · ")} has order ${L}.`) : "Both are e, of order 1."}
           </p>
           <p>
             {x && y
-              ? `For ${x} has order ${s.m}, and ${y} has order ${s.n}. These have no common divisor except 1, and ${s.m} · ${s.n} = ${L}.`
+              ? raised(`For ${x} has order ${s.m}, and ${y} has order ${s.n}. These have no common divisor except 1, and ${s.m} · ${s.n} = ${L}.`)
               : x || y
                 ? `${m === n ? "The two orders are the same" : `${L} is already the order of ${x ? "a" : "b"}`}, so the other element is not needed.`
                 : ""}

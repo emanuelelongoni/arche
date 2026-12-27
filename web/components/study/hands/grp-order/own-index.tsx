@@ -23,10 +23,10 @@ export default function OwnIndex() {
         </Places>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p className="big">
-            The intersection has index {L}. There are {m * n} places.
+            The intersection has index {L}. There {m * n === 1 ? "is one place" : `are ${m * n} places`}.
           </p>
           <p>
-            {d === 1 ? "Every place is taken, and the bound is reached." : `${m * n - L} places are empty. In a column and a row that meet, both numbers must leave the same remainder modulo ${d}, and this is the join: the multiples of ${d}.`}
+            {d === 1 ? "Every place is taken, and the bound is reached." : `${m * n - L} places are empty. A place is taken only if the numbers of its column and its row leave the same remainder modulo ${d}. The multiples of ${d} are the join.`}
           </p>
           <p>
             The coset of {k} goes to the place with column {k % m} and row {k % n}. {k + L} goes there too, but it is in the same coset of the intersection.

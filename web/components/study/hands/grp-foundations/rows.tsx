@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { upTo } from "./groups";
-import type { Look } from "./parts";
+import { raised, type Look } from "./parts";
 import "./rows.css";
 
 const STEP = 22;
@@ -11,7 +11,7 @@ export function Strip({ name, last, look, numbers, label }: { name: ReactNode; l
   return (
     <>
       <p className="strip__n">{name}</p>
-      <svg viewBox={`0 ${numbers ? -20 : 0} ${(last + 1) * STEP} ${numbers ? 40 : 20}`} className="art strip__s" role="img" aria-label={label}>
+      <svg viewBox={`0 ${numbers ? -26 : 0} ${(last + 1) * STEP} ${numbers ? 46 : 20}`} className="art strip__s" role="img" aria-label={label}>
         {upTo(last + 1).map((k) => (
           <circle key={k} cx={(k + 0.5) * STEP} cy={10} r={7} data-look={look(k)} />
         ))}
@@ -34,10 +34,10 @@ export function Places({ cols, rows, corner, children, look, now, pick, label }:
     <div className="places" role="group" aria-label={label} style={{ "--n": cols.length } as React.CSSProperties}>
       <span>{corner}</span>
       {cols.map((c, j) => (
-        <span key={j}>{c}</span>
+        <span key={j}>{raised(c)}</span>
       ))}
       {rows.map((r, i) => [
-        <span key={r}>{r}</span>,
+        <span key={`row ${r}`}>{raised(r)}</span>,
         ...cols.map((c, j) => (
           <button key={j} type="button" aria-label={`Row ${r}, column ${c}: ${children(i, j) || "empty"}`} aria-pressed={now?.[0] === i && now[1] === j} data-look={look(i, j)} onClick={() => pick?.(i, j)}>
             {children(i, j)}

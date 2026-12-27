@@ -12,7 +12,7 @@ import "./own-map.css";
 /** The reader's homomorphism x ↦ s·x from the residues modulo m to those modulo n. */
 const own = kept({ m: 12, n: 12, s: 8 });
 /** The coupling of two dials, which may fail. */
-const dials = kept({ m: 12, n: 18, s: 3 });
+const dials = kept({ m: 12, n: 18, s: 4 });
 const [MOST, DOTS] = [18, 24];
 
 function Head({ children }: { children?: React.ReactNode }) {
@@ -68,7 +68,7 @@ function Kernel() {
           {K.length === 1 ? "The kernel is {0}, and no value is taken twice." : `Every value that is reached is reached ${K.length === 2 ? "twice" : `${K.length} times`}.`}
         </p>
         <p>
-          {at} has the value {mine.value}. {K.length === 1 ? "No other element has it." : `Add to ${at} the elements ${and(K)} of the kernel: this gives ${and(K.map((k) => mod(at + k, m)))}${at + K.at(-1)! >= m ? ` modulo ${m}` : ""}, and these are all elements with the value ${mine.value}.`}
+          {at} has the value {mine.value}. {K.length === 1 ? "No other element has it." : `Add to ${at} the elements ${short(K)} of the kernel: this gives ${short(K.map((k) => mod(at + k, m)))}${at + K.at(-1)! >= m ? ` modulo ${m}` : ""}, and these are all elements with the value ${mine.value}.`}
         </p>
       </div>
     </>
@@ -92,7 +92,7 @@ function Steps() {
           The quotient has {count(r, "element")} and is a copy of the image.{" "}
           {r === n ? "The image is all of the target." : `It is not a copy of ℤ/${n}, for ${count(n - r, "element")} of the target ${n - r === 1 ? "is" : "are"} not reached.`}
         </p>
-        <p>With {m} elements in the source, the image can only have {divisors(m).join(" or ")} of them, whatever the target is.</p>
+        <p>With {count(m, "element")} in the source, the image can only have {and(divisors(m)).replace(" and ", " or ")} {m === 1 ? "element" : "elements"}, whatever the target is.</p>
       </div>
     </>
   );
@@ -123,15 +123,15 @@ function Travel() {
           <>
             <p className="big">{cut.length === mine.length ? "It comes down again unchanged." : `Of ${count(mine.length, "element")} only ${cut.length} ${cut.length === 1 ? "comes" : "come"} back.`}</p>
             <p>
-              Above {short(mine)} lie {short(back)}. {cut.length === mine.length ? "For every element of it is reached." : `These have only the values ${short(cut)}. What lies outside the image has been cut away.`}
+              Above {short(mine)} lie {short(back)}. {cut.length === mine.length ? "For every element of it is reached." : `These have only the ${cut.length === 1 ? "value" : "values"} ${short(cut)}. What lies outside the image has been cut away.`}
             </p>
           </>
         ) : (
           <>
             <p className="big">{back.length === mine.length ? "It comes up again unchanged." : `${count(mine.length, "element")} went down, and ${back.length} come up.`}</p>
             <p>
-              {short(mine)} {mine.length === 1 ? "has the value" : "have the values"} {short([...down].sort((a, b) => a - b))}.{" "}
-              {back.length === mine.length ? "It contains the kernel, and so nothing is added." : `It does not contain the whole kernel ${short(K)}. So all of its boxes come up in full.`}
+              {and(mine)} {mine.length === 1 ? "has the value" : down.length === 1 ? "have the value" : "have the values"} {short([...down].sort((a, b) => a - b))}.{" "}
+              {back.length === mine.length ? "It contains the kernel, and so nothing is added." : `The subgroup does not contain the whole kernel ${short(K)}. But each box that it meets comes up in full.`}
             </p>
           </>
         )}

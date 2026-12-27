@@ -48,7 +48,7 @@ export default function OwnNames() {
         <div className="duo__say" aria-live="polite" style={{ "--say": "9.5em" } as React.CSSProperties}>
           <p className="big">The {THINGS[e]} is the identity.</p>
           <p>
-            {THINGS[p]} times {THINGS[p]} is {THINGS[q]}, for 1 + 1 = 2. And {THINGS[p]} times {THINGS[q]} is {THINGS[e]}.
+            So {THINGS[p]} times {THINGS[p]} is {THINGS[q]}, for 1 + 1 = 2. And {THINGS[p]} times {THINGS[q]} is {THINGS[e]}.
           </p>
           <p>
             {before === "same"

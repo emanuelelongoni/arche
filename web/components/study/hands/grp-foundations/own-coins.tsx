@@ -32,6 +32,7 @@ function Coins() {
         <p>{d === 0 ? "This is a subgroup too: the multiples of 0." : coins.includes(d) ? `There is a coin of ${d}, and each other coin is worth a multiple of it.` : `For ${d} = ${sum(pay([a, b, c]), [a, b, c])}, and every coin is worth a multiple of ${d}.`}</p>
         <p>
           {pairs.length > 0 &&
+            !coins.includes(d) &&
             (pairs.every((p) => p > d)
               ? `All three coins are needed. Two of them alone pay only multiples of ${and(pairs)}, whichever two one takes.`
               : `Two of the coins would do: ${[[0, 1], [0, 2], [1, 2]].filter((_, i) => pairs[i] === d).map(([i, j]) => `${coins[i]} and ${coins[j]}`)[0]} pay the same amounts.`)}
@@ -70,7 +71,7 @@ function Two() {
                 ? `${l === m ? `${m}ℤ lies in ${n}ℤ, for ${n} divides ${m}` : `${n}ℤ lies in ${m}ℤ, for ${m} divides ${n}`}. So the two rows below repeat the two above.`
                 : `Neither lies in the other. ${l > LAST ? `The first common multiple after 0 is ${l}, beyond the end of the row.` : `The first common multiple after 0 is ${l}.`}`}
           </p>
-          <p>{m && n ? `And ${d} = ${sum(pay([m, n, 0]), [m, n, 0])}. Note that ${d} · ${l} = ${m} · ${n}.` : m || n ? `Every number divides 0. So 0ℤ lies in every other subgroup, and this is why gcd(${Math.max(m, n)}, 0) is ${Math.max(m, n)}.` : "Here the greatest common divisor is 0. This is the largest number, if one orders by divisibility."}</p>
+          <p>{m && n ? `And ${d} = ${sum(pay([m, n, 0]), [m, n, 0])}. ${m === n ? "" : `Note that ${d} · ${l} = ${m} · ${n}.`}` : m || n ? `Every number divides 0. So 0ℤ lies in every other subgroup, and this is why gcd(${Math.max(m, n)}, 0) is ${Math.max(m, n)}.` : "Here the greatest common divisor is 0. This is the largest number, if one orders by divisibility."}</p>
         </div>
       </div>
     </>

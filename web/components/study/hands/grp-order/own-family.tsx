@@ -12,7 +12,10 @@ const PLACE: [number, number][] = [[150, 290], [50, 200], [150, 200], [50, 110],
 
 /** A family of closed sets of the reader's own: is there a smallest one around every set (`family`)? What does closing do to a union (`union`)? Which rules, or keys, make it (`keys`)? */
 export default function OwnFamily({ show = "family" }: { show?: "family" | "union" | "keys" }) {
-  const { closed } = own.use();
+  const mine = own.use().closed;
+  // Further down only families count for which closing is possible. What is missing is put in, and named.
+  const closed = show === "family" ? mine : completed(mine);
+  const added = closed.filter((x) => !mine.includes(x));
   const letters = show === "keys" ? ["p", "q", "r"] : ["1", "2", "3"];
   const elements = (a: number) => letters.filter((_, i) => a & (1 << i));
   const set = (a: number) => (a ? `{${elements(a).join(", ")}}` : "∅");
@@ -26,7 +29,7 @@ export default function OwnFamily({ show = "family" }: { show?: "family" | "unio
   return (
     <>
       <p>
-        The eight subsets of {set(FULL)}. {show === "family" ? "Touch those that you want to call closed" : "Dark are those that you call closed. You can still change this"}.
+        The eight subsets of {set(FULL)}. {show === "family" ? "Touch those that you want to call closed" : "Dark are those that you call closed. You can still change this"}.{added.length > 0 && ` ${and(added.map(set))} ${added.length === 1 ? "is" : "are"} added, for without ${added.length === 1 ? "it" : "them"} closing is not possible.`}
       </p>
       <div className="duo">
         <svg viewBox="0 -10 300 330" className="art art--square elements" role="group" aria-label="The subsets, larger ones higher">
@@ -47,7 +50,7 @@ export default function OwnFamily({ show = "family" }: { show?: "family" | "unio
                 <p>
                   {around.length === 0
                     ? `No closed set contains ${set(bad)}${bad === FULL ? ", since the whole set is not closed" : ""}.`
-                    : `${and(least.map(set))} contain it, and ${least.length > 2 ? "none" : "neither"} of them lies in all the others. Their intersection ${set(least.reduce((x, y) => x & y))} is not closed.`}
+                    : `${and(least.map(set))} contain it, and ${least.length > 2 ? "none of them lies in all the others" : "neither lies in the other"}. Their intersection ${set(least.reduce((x, y) => x & y))} is not closed.`}
                 </p>
               </>
             ) : show === "union" ? (
@@ -76,11 +79,13 @@ export default function OwnFamily({ show = "family" }: { show?: "family" | "unio
               </>
             )}
           </div>
-          <p className="hands__acts">
-            <button type="button" className="btn btn--primary" disabled={bad === undefined} onClick={() => own.set({ closed: completed(closed) })}>
-              Add what is missing
-            </button>
-          </p>
+          {show === "family" && (
+            <p className="hands__acts">
+              <button type="button" className="btn btn--primary" disabled={bad === undefined} onClick={() => own.set({ closed: completed(closed) })}>
+                Add what is missing
+              </button>
+            </p>
+          )}
         </div>
       </div>
     </>

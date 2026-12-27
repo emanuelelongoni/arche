@@ -5,7 +5,7 @@ import { Scrub } from "../kit";
 import { dec } from "../numbers";
 
 const say = (p: number) => (p ? `${dec(Math.abs(p), Number.isInteger(+p.toFixed(6)) ? 0 : 1)} percent ${p > 0 ? "up" : "down"}` : "no change");
-const factor = (p: number) => dec(1 + p / 100, Number.isInteger(+(p / 10).toFixed(9)) ? 1 : 2);
+const factor = (p: number) => dec(1 + p / 100, p % 100 === 0 ? 0 : p % 10 === 0 ? 1 : 2);
 /** Two changes of a price, one after the other, as rises and as factors. */
 export default function OwnRise() {
   const [[x, y], put] = useState([10, 20]);
@@ -30,7 +30,7 @@ export default function OwnRise() {
         <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
           <p className="lab">as factors</p>
           <p className="big">
-            {factor(x)} · {factor(y)} = {dec((1 + x / 100) * (1 + y / 100), 4).replace(/0{1,3}$/, "")}
+            {factor(x)} · {factor(y)} = {dec((1 + x / 100) * (1 + y / 100), 4).replace(/\.?0+$/, "")}
           </p>
           <p>{x ? `To undo the first change, divide by ${factor(x)}. This is ${Number.isInteger(+back.toFixed(9)) ? "" : "about "}${say(back)}.` : "There is nothing to undo."}</p>
         </div>

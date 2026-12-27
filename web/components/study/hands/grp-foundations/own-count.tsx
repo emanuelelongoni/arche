@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { A4, D4, Q8, V4, census, generated, residues, size, units, upTo, type Group } from "./groups";
 import { phi } from "./integers";
-import { count } from "./said";
+import { raised } from "./parts";
+import { count, sup } from "./said";
 import "./own-count.css";
 
 const KINDS = ["residues, added", "units, multiplied", "quaternions", "even permutations of 1, 2, 3, 4", "e, a, b, c", "symmetries of a square"];
@@ -22,7 +23,7 @@ export default function OwnCount({ show = "orders", kind = 2 }: { show?: "orders
   const blocks = (these: number[]) => [...new Map(these.map((a) => [String(generated(g, [a])), a])).keys()].map((key) => these.filter((a) => String(generated(g, [a])) === key));
   const bad = rows.filter((r) => r.solutions > r.d);
   const cyclic = rows.at(-1)!.these.length > 0;
-  const eq = (d: number) => (sum ? `${d === 1 ? "" : d}x = 0` : `x${d === 1 ? "" : [...String(d)].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")} = ${g.names[0]}`);
+  const eq = (d: number) => (sum ? `${d === 1 ? "" : d}x = 0` : `x${d === 1 ? "" : sup(d)} = ${g.names[0]}`);
   return (
     <>
       <Choose names={KINDS} at={which} on={choose} label="Which group" />
@@ -32,7 +33,7 @@ export default function OwnCount({ show = "orders", kind = 2 }: { show?: "orders
             {which ? "The units" : "The residues"} modulo <Scrub value={n} min={1} max={24} label="The modulus" on={setN} />, with {which ? "multiplication" : "addition"}: {count(size(g), "element")}.
           </>
         ) : (
-          `${g.name[0].toUpperCase()}${g.name.slice(1)}: ${size(g)} elements.`
+          `${which === 4 ? "The group of e, a, b, c with a² = b² = c² = e" : `${g.name[0].toUpperCase()}${g.name.slice(1)}`}: ${size(g)} elements.`
         )}
       </p>
       <div className="census">
@@ -79,7 +80,7 @@ export default function OwnCount({ show = "orders", kind = 2 }: { show?: "orders
         <p>
           {cyclic
             ? `For every d the equation has exactly d solutions. ${show === "orders" ? `Each order has one block, and the blocks together hold ${count(size(g), "element")}.` : "They are the subgroup with d elements, and so there is no room for a second one."}`
-            : `The equation ${eq(bad[0].d)} has ${bad[0].solutions} solutions. ${show === "orders" ? `Where there is an empty frame, another order must hold more than one block, for all ${size(g)} elements have to go somewhere.` : rows.find((r) => r.d === bad[0].d)!.subs.length > 1 ? `So there is room for more than one subgroup with ${bad[0].d} elements, and there are ${rows.find((r) => r.d === bad[0].d)!.subs.length}.` : "There would be room for more than one subgroup of this size."}`}
+            : raised(`The equation ${eq(bad[0].d)} has ${bad[0].solutions} solutions. ${show === "orders" ? `Where there is an empty frame, another order must hold more than one block, for all ${size(g)} elements have to go somewhere.` : rows.find((r) => r.d === bad[0].d)!.subs.length > 1 ? `So there is room for more than one subgroup with ${bad[0].d} elements, and there are ${rows.find((r) => r.d === bad[0].d)!.subs.length}.` : "There would be room for more than one subgroup of this size."}`)}
         </p>
       </div>
     </>

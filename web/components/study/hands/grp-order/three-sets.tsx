@@ -5,7 +5,7 @@ import { upTo } from "../grp-foundations/groups";
 import { Chips } from "../grp-foundations/parts";
 import "./own-lamps.css";
 
-const ELEMENTS = upTo(8).map((i) => i + 1);
+const ELEMENTS = upTo(6).map((i) => i + 1);
 const either = (a: number[], b: number[]) => ELEMENTS.filter((x) => a.includes(x) !== b.includes(x));
 const say = (s: number[]) => (s.length ? `{${s.join(", ")}}` : "∅");
 

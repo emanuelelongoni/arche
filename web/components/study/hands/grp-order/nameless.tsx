@@ -46,7 +46,7 @@ export default function Nameless() {
             <p>
               {shown < 0
                 ? "Which group is it? Decide before you look."
-                : `This is ${all[shown].name}, with the orders of the subgroups. ${all.length > 1 ? `The same drawing belongs to ${all[1 - shown].name}.` : ""}`}
+                : `Now you see ${all[shown].name}, with the orders of the subgroups. ${all.length > 1 ? `The same drawing belongs to ${all[1 - shown].name}.` : ""}`}
             </p>
           </div>
           <p className="hands__acts">

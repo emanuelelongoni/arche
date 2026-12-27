@@ -41,7 +41,7 @@ export default function OwnRoots() {
                 ? `${n} is a prime. Whatever b and c you choose, there will be no third root.`
                 : `${n} is not a prime. So the theorem promises nothing here, although this polynomial does no harm.`}
           </p>
-          <p>{all.length > 2 && `So more roots than the degree 2 allows for a prime: ${and(all)}.`}</p>
+          <p>{all.length > 2 && `So there are more roots than the degree 2 allows modulo a prime: ${and(all)}.`}</p>
         </div>
       </div>
     </>

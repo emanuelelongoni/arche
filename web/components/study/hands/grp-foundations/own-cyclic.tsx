@@ -5,8 +5,8 @@ import { Choose, Scrub, kept } from "../kit";
 import { DivisorDrawing } from "./divisor-drawing";
 import { gcd, mod, upTo } from "./groups";
 import { divisors, factored, lcm } from "./integers";
-import { Dial } from "./parts";
-import { count, short } from "./said";
+import { Dial, raised } from "./parts";
+import { count, short, sup } from "./said";
 
 const own = kept({ n: 12, d: 4 });
 
@@ -41,8 +41,12 @@ function Pair() {
   const [m, j] = [gcd(a, b), lcm(a, b)];
   const custom = SIZES.indexOf(n);
   const most = factored(n).length;
-  const set = (v: number) => put({ n: v, a: v, b: 1, next: "a" });
-  const g = (k: number) => (k === 1 ? "g" : k === n ? "e" : `g${[...String(k)].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")}`);
+  const set = (v: number) => {
+    // Two that do not lie in each other, if there are two primes.
+    const [p = 1, q = 1] = factored(v).map(([x]) => x);
+    put({ n: v, a: v / p, b: v / q, next: "a" });
+  };
+  const g = (k: number) => (k === 1 ? "g" : k === n ? "e" : raised(`g${sup(k)}`));
   return (
     <>
       <Choose names={SIZES.map((s) => `order ${s}`)} at={custom} on={(i) => (SIZES[i] === 24 ? put({ n: 24, a: 8, b: 12, next: "a" }) : set(SIZES[i]))} label="The order of the group" />

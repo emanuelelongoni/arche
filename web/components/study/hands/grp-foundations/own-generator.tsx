@@ -3,7 +3,7 @@
 import { Choose, Scrub, kept } from "../kit";
 import { order, power, size, units, upTo } from "./groups";
 import { factored } from "./integers";
-import { Dial, Arrow, hour } from "./parts";
+import { Arrow, Dial, hour, raised } from "./parts";
 import { and, count, sup } from "./said";
 
 const own = kept({ n: 13, g: "2" });
@@ -42,7 +42,7 @@ export default function OwnGenerator() {
           <ul className="holds">
             {tests.map((t) => (
               <li key={t.q} data-no={t.v === 0 || undefined}>
-                {`For the prime ${t.q}: ${name}${sup(t.k)} = ${G.names[t.v]}${t.v ? ", not 1." : "."}`}
+                {raised(`For the prime ${t.q}: ${name}${sup(t.k)} = ${G.names[t.v]}${t.v ? ", not 1." : "."}`)}
               </li>
             ))}
           </ul>

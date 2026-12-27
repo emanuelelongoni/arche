@@ -1,13 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { open as reading } from "./plates";
 
-/** Open a reading, and wait until every plate has come alive. */
-async function open(page: Page, id: string) {
-  await page.goto(`/read/dev.grp.foundations.${id}`);
-  await page.waitForFunction(() => {
-    const said = [...document.querySelectorAll(".plate .big")];
-    return said.length > 0 && said.every((x) => Object.keys(x).some((k) => k.startsWith("__react")));
-  });
-}
+const open = (page: Page, id: string) => reading(page, `/read/dev.grp.foundations.${id}`);
 const plate = (page: Page, n: number) => page.locator(".plate").nth(n);
 const press = (p: Locator, name: string | RegExp) => p.getByRole("button", { name, exact: true }).click();
 async function keys(p: Locator, slider: string, key: string, times = 1) {

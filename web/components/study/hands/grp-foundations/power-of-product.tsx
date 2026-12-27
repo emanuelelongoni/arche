@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { D4, Q8, S3, commute, power, size, upTo } from "./groups";
+import { raised } from "./parts";
 import { sup } from "./said";
 import "./power-of-product.css";
 
@@ -62,7 +63,7 @@ export default function PowerOfProduct({ n: first = 2, group = 0 }: { n?: number
           <p className="lab">
             a = {g.names[a]}, b = {g.names[b]}
           </p>
-          <p className="big">{left === right ? `Both sides are ${g.names[left]}.` : `(ab)${sup(n)} is ${g.names[left]}, and a${sup(n)}b${sup(n)} is ${g.names[right]}.`}</p>
+          <p className="big">{left === right ? `Both sides are ${g.names[left]}.` : raised(`(ab)${sup(n)} is ${g.names[left]}, and a${sup(n)}b${sup(n)} is ${g.names[right]}.`)}</p>
           <p>{commute(g, a, b) ? "The two commute, so it is so for every n." : left === right ? "And yet ab ≠ ba. This exponent does not notice it." : "The two do not commute."}</p>
           <p>
             The equation holds for {good} of the {pairs.length} pairs, and {free} pairs commute.{" "}

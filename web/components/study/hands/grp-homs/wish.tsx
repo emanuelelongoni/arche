@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Choose } from "../kit";
 import { D4, Q8, S3, inverse, leaves, size, upTo } from "../grp-foundations/groups";
 import { conjugate, isNormal, isSubgroup, normalClosure } from "../grp-foundations/lattice";
-import { Chips } from "../grp-foundations/parts";
+import { Chips, raised } from "../grp-foundations/parts";
 import { beside, count } from "../grp-foundations/said";
 
 const GROUPS = [
@@ -41,7 +41,7 @@ export default function Wish() {
                 ? `If ${n(product.a)} ${product.a === product.b ? "goes" : `and ${n(product.b)} go`} to the identity, so does ${beside(n(product.a), n(product.b))} = ${n(product.out)}.`
                 : lone !== undefined
                   ? `With ${n(lone)} its inverse ${n(inverse(g, lone))} must go there too.`
-                  : `The set is a subgroup. But let t = ${n(moved!.x)}. If ${n(moved!.h)} goes to the identity, so does t · ${n(moved!.h)} · t⁻¹ = ${n(moved!.to)}.`}
+                  : raised(`The set is a subgroup. But let t = ${n(moved!.x)}. If ${n(moved!.h)} goes to the identity, so does t · ${n(moved!.h)} · t⁻¹ = ${n(moved!.to)}.`)}
         </p>
         <p>{!good && (N.length === size(g) ? "If one adds all that must come along, one gets the whole group. So only the trivial homomorphism is left." : `If one adds all that must come along, one gets ${N.length === 1 ? `only ${e}` : `${N.length} elements`}.`)}</p>
       </div>

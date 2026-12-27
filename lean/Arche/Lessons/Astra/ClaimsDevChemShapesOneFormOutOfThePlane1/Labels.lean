@@ -15,11 +15,11 @@ private lemma unchanged (i : Fin 4) :
 /-- Every pair of placements is related by a rotation. Each placement
 also has a mirror symmetry exchanging its two A positions. -/
 theorem certificate :
-    ∃ f : Sym tetra ≃* Perm (Fin 4),
+    ∃ f : SymmetryGroupsOfSolids.Sym tetra ≃* Perm (Fin 4),
       (∀ g i, g.val.val *ᵥ v i = v (f g i)) ∧
-      (∀ p q : Perm (Fin 4), ∃ g : Sym tetra, g.val.val.det = 1 ∧
+      (∀ p q : Perm (Fin 4), ∃ g : SymmetryGroupsOfSolids.Sym tetra, g.val.val.det = 1 ∧
         ∀ i, label q (f g i) = label p i) ∧
-      (∀ p : Perm (Fin 4), ∃ s : Sym tetra,
+      (∀ p : Perm (Fin 4), ∃ s : SymmetryGroupsOfSolids.Sym tetra,
         s.val.val = mirror (v (p.symm 0) - v (p.symm 1)) ∧
         s.val.val.det = -1 ∧ f s = swap (p.symm 0) (p.symm 1) ∧
         ∀ i, label p (f s i) = label p i) := by
@@ -45,8 +45,8 @@ theorem certificate :
     refine ⟨_,hm,hd,f.apply_symm_apply _,?_⟩
     intro i
     rw [f.apply_symm_apply]
-    unfold label
-    rw [Equiv.apply_swap_eq_self, p.apply_symm_apply, p.apply_symm_apply]
-    exact unchanged (p i)
+    apply Equiv.apply_swap_eq_self
+    simp only [label, p.apply_symm_apply]
+    rfl
 
 end Arche.Lessons.Astra.ClaimsDevChemShapesOneFormOutOfThePlane1.Labels

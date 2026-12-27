@@ -288,7 +288,6 @@ lemma upper_places (J : Set (Fin n)) :
     { toFun := fun p => ⟨⟨(block J p.val.1,block J p.val.2),p.property⟩,
         ⟨p.val.1,rfl⟩, ⟨p.val.2,rfl⟩⟩
       invFun := fun p => ⟨(p.2.1.val,p.2.2.val), by
-        change block J _ < block J _
         rw [p.2.1.property,p.2.2.property]
         exact p.1.property⟩
       left_inv := fun _ => rfl
@@ -398,10 +397,6 @@ lemma end_cuts (J : Set (Fin n)) :
   · intro i
     unfold rightEnd leftEnd
     congr 1
-    ext x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def,
-      Fin.val_castSucc, Fin.val_succ]
-    omega
   have e (k : Fin n) (hk : k ∉ J) :
       rightEnd J (block J k.castSucc) = k.val + 1 := by
     have r : Finset.univ.filter (fun i => block J i ≤ block J k.castSucc) =
@@ -410,17 +405,17 @@ lemma end_cuts (J : Set (Fin n)) :
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_Iic, ← not_lt,
         between]
       have : k.castSucc.val = k.val := rfl
-      exact not_congr ⟨by rintro ⟨l,_,a,b⟩; omega, fun h => ⟨k,hk,le_rfl,h⟩⟩
+      exact not_congr ⟨by rintro ⟨l,_,a,b⟩; omega, fun h => ⟨k,hk,by omega,h⟩⟩
     rw [rightEnd, r, Fin.card_Iic]; rfl
   have lt (k : Fin n) (hk : k ∉ J) : (block J k.castSucc).val < (cuts J).card :=
-    Finset.card_lt_card ⟨Finset.filter_subset _ _, fun h => by
+    Finset.card_lt_card ⟨Finset.filter_subset (fun l : Fin n => l.val < k.val) (cuts J), fun h => by
       have a := h (show k ∈ cuts J by simp [cuts,hk])
       simp at a⟩
   let r : ↥(cuts J) → Fin (cuts J).card := fun k =>
     ⟨(block J k.val.castSucc).val, lt k.val (Finset.mem_filter.mp k.property).2⟩
   have h : Function.Injective r := by
     intro k l hr
-    have a : block J k.val.castSucc = block J l.val.castSucc := Fin.ext (congrArg Fin.val hr)
+    have a : block J k.val.castSucc = block J l.val.castSucc := Fin.ext (congrArg (fun i : Fin (cuts J).card => i.val) hr)
     have t := congrArg (rightEnd J) a
     rw [e k.val (Finset.mem_filter.mp k.property).2, e l.val (Finset.mem_filter.mp l.property).2] at t
     exact Subtype.ext (Fin.ext (Nat.succ.inj t))
@@ -433,3 +428,50 @@ lemma end_cuts (J : Set (Fin n)) :
     exact ⟨k.val,hk,(e k.val hk).symm⟩
   · rintro ⟨k,hk,rfl⟩
     exact ⟨⟨_,lt k hk⟩, e k hk⟩
+
+lemma increasing (J : Set (Fin n)) :
+    StrictMono (fun i : Fin (cuts J).card => rightEnd J i.castSucc) := by
+  let f := fun i : Fin (cuts J).card => rightEnd J i.castSucc
+  have h : Monotone f := fun _ _ h => Finset.card_le_card
+    (Finset.monotone_filter_right _ (fun _ _ he => he.trans (Fin.castSucc_le_castSucc_iff.mpr h)))
+  have c : (Set.range f).ncard = Nat.card (Fin (cuts J).card) := by
+    rw [(end_cuts J).2.2.2, Set.ncard_image_of_injective _ (by
+      intro a b e; exact Fin.ext (Nat.succ.inj e))]
+    rw [Set.ncard_eq_toFinset_card', Nat.card_fin]
+    congr 1
+    ext; simp [cuts]
+  apply h.strictMono_of_injective
+  rw [← Set.image_univ, ← Set.ncard_univ] at c
+  exact Set.injOn_univ.mp ((Set.ncard_image_iff).mp c)
+
+variable (F n) in
+theorem certificate (J : Set (Fin n)) :
+    B F (n+1) ≤ par F J ∧ par F (∅ : Set (Fin n)) = B F (n+1) ∧
+    par F (Set.univ : Set (Fin n)) = ⊤ ∧
+    (∀ i, P F (s i) ∈ par F J ↔ i ∈ J) ∧
+    (par F J : Set G) = (⋃ w : S, ⋃ (_ : w ∈ W J), cell F w) ∧
+    (∀ H : Subgroup G, B F (n+1) ≤ H → par F (indices H) = H ∧ ∃! K, par F K = H) ∧
+    Nat.card (Set.Ici (B F (n+1))) = 2 ^ n ∧
+    (∀ K, par F J ≤ par F K ↔ J ⊆ K) ∧
+    (IsCoatom (B F (n+1)) ↔ n+1 = 2) ∧
+    (IsCoatom (par F J) ↔ ∃ i : Fin n, J = {i}ᶜ) ∧
+    Nat.card {H : Subgroup G // B F (n+1) ≤ H ∧ IsCoatom H} = n ∧
+    (∀ i : Fin n, ∀ g : G, g ∈ par F {i}ᶜ ↔ (V F i).map (mulVecLin g.val) = V F i) ∧
+    (∀ g : G, g ∈ par F J ↔ g.val.BlockTriangular (block J)) ∧
+    leftEnd J 0 = 0 ∧ rightEnd J (Fin.last _) = n+1 ∧
+    (∀ i : Fin (cuts J).card, rightEnd J i.castSucc = leftEnd J i.succ) ∧
+    Set.range (fun i : Fin (cuts J).card => rightEnd J i.castSucc) =
+      (fun i : Fin n => i.val + 1) '' Jᶜ ∧
+    StrictMono (fun i : Fin (cuts J).card => rightEnd J i.castSucc) ∧
+    (∀ a, m J a = rightEnd J a - leftEnd J a) ∧
+    (Finite F →
+      Nat.card (par F J) = Nat.card F ^ (∑ p : Pairs J, m J p.val.1 * m J p.val.2) *
+        (∏ a : Labels J, Nat.card (GL (Fin (m J a)) F)) ∧
+      Nat.card (par F J) = Nat.card (B F (n+1)) * ∑ w : W J, Nat.card F ^ inv w.val) := by
+  obtain ⟨a,b,c,d⟩ := end_cuts J
+  refine ⟨contains J, empty, full, reflection J, cells J, fun H h => ⟨classify h,unique h⟩,
+    number F n, inclusion J, borel_max, max_iff J, ?_, stabilizer, triangular J, a,b,c,d,
+    increasing J, width J, fun _ => ⟨order_by_blocks J,order_by_cells J⟩⟩
+  rw [← Nat.card_congr (maximals F n), Nat.card_fin]
+
+end Arche.Lessons.Astra.LinearBorelAndBruhat2.Parabolic

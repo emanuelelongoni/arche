@@ -147,11 +147,11 @@ lemma generated (w : Perm (Fin n)) :
   refine (criterion _ _).mpr ⟨Reduction.unit h c, ?_⟩
   intro a b hab
   change Matrix.transvection i j c a b = 0
-  have ne : a ≠ b := (w⁻¹).injective.ne hab.ne
+  have ne : a ≠ b := fun e => hab.ne (congrArg _ e)
   have p : ¬ (i = a ∧ j = b) := by
     rintro ⟨rfl,rfl⟩
     exact hab.not_gt e
-  simp [Matrix.transvection, Matrix.one_apply, Matrix.single_apply, ne]
+  simp [Matrix.transvection, Matrix.single_apply, ne]
   grind
 
 lemma onto (w : Perm (Fin n)) : Function.Surjective (expand (F := F) w) := by
@@ -179,7 +179,7 @@ theorem certificate (F : Type*) [Field F] (w : Perm (Fin n)) :
     (∀ g ∈ cell F w, ∃! p : allowed F w × B F n, g = p.1.val * P F w * p.2.val) ∧
     allowed F (1 : Perm (Fin n)) = ⊥ ∧ allowed F (Fin.revPerm (n := n)) = U F n := by
   refine ⟨low,fun _ h => h.1,criterion w,entries w,Shared.inv_inverse w,
-    fun [_ : Finite F] => count w,?_,extremes F n⟩
+    by intro; exact count w,?_,extremes F n⟩
   intro g hg
   obtain ⟨p,hp⟩ := onto w (⟨g,hg⟩ : ↥(cell F w))
   exact ⟨p,(congrArg Subtype.val hp).symm,fun q hq => unique w

@@ -145,7 +145,8 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=()):
+    def __init__(self, skip=(), last=()):
+        self.last = last  # pull requests whose certificates let those of the others go first
         self.main = astra.Tree("origin/main")
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
         self.base = astra.Tree(ahead) if ahead else self.main
@@ -185,8 +186,9 @@ def uncertified(library, busy, dealt):
     """
     out, seen = [], set(busy)
     base_branch = astra.AHEAD.removeprefix("origin/") if library.base is not library.main else "main"
+    pulls = sorted(library.pulls, key=lambda p: p[0] in library.last)
     places = [(i, tree, branch, [u[5:] for u in units if u.startswith("atom:")], PROVED + ["example"])
-              for i, (_, branch, tree, units) in enumerate(library.pulls)]
+              for i, (_, branch, tree, units) in enumerate(pulls)]
     places.append((len(places), library.base, base_branch, sorted(library.base.atoms), PROVED))
     users = defaultdict(int)
     sure = set()  # statements that have a certificate, their own or that of a proof
@@ -249,7 +251,7 @@ def pending(library, tree, path, dealt):
 
 def answered_for(claim):
     """The entries that a closed piece certified or left with a reason; None if its branch is gone."""
-    listed = astra.git("show", f"origin/{branch_of(claim['name'])}:{FOLDER}/{claim['name']}/certificates.txt", fails=True)
+    listed = astra.shown(f"origin/{branch_of(claim['name'])}:{FOLDER}/{claim['name']}/certificates.txt")
     return {line.split("|")[0].strip() for line in listed.splitlines()} | set(claim.get("left", [])) if listed else None
 
 
@@ -345,11 +347,10 @@ def again(claim, **more):
             "after": claim["comment"], **more}
 
 
-def by_hand(asked, claims, later=False):
-    """The first free piece that the plan names. With `later`, one of those that let the claims of pull requests go first."""
+def by_hand(asked, claims):
     busy = {c["name"] for c in claims if holds(c, claims)}
     for a in asked:
-        if a["name"] not in busy and bool(a.get("after")) == later:
+        if a["name"] not in busy:
             return {"name": a["name"], "kind": "certify", "units": [f"asked:{a['name']}"], "start": a["start"],
                     "asked": a}
     return None
@@ -377,8 +378,6 @@ def choose(kind, claims, library, todo, records):
     order = [kind] if kind else sorted(["certify", "review"], key=lately.count)
     for k in order:
         found = to_certify(library, claims) if k == "certify" else to_review(library, claims, records)
-        if k == "certify" and (not found or found["start"] not in {branch for _, branch, _, _ in library.pulls}):
-            found = by_hand(todo["asked"], claims, later=True) or found
         if found:
             return found
     return None
@@ -516,7 +515,7 @@ def next_piece(kind, wait):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo = plan()
-    library = Library(todo["skip"])
+    library = Library(todo["skip"], todo.get("certificates_last", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two

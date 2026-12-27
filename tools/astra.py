@@ -88,6 +88,12 @@ class Tree:
             if p.startswith(f"{KINDS['reading']}/"):
                 name, below, _ = p.removeprefix(f"{KINDS['reading']}/").partition("/")
                 self.beside.setdefault(name if below else name.removesuffix(".md"), []).append(p)
+        self.asking = {}  # inquiry: its assignments, and its chapters with the pieces, which say things too
+        for p in self.files:
+            if p.startswith(f"{KINDS['inquiry']}/"):
+                name, below, _ = p.removeprefix(f"{KINDS['inquiry']}/").partition("/")
+                if p.endswith(("/text.md", ".js", ".css")) if below else name.endswith(".yaml"):
+                    self.asking.setdefault(name if below else name.removesuffix(".yaml"), []).append(p)
 
     def read(self, path):
         return blob(self.files[path])
@@ -115,8 +121,8 @@ class Tree:
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
         elif kind == "story":
             own = [p for p in (f"{base}.tsx", f"{posixpath.dirname(KINDS[kind])}/pictures/{name}.tsx") if p in self.files]
-        elif kind == "inquiry":  # its assignments, and its chapters with the pieces, which say things too
-            own = [p for p in self.files if p == f"{base}.yaml" or p.startswith(f"{base}/") and p.endswith(("/text.md", ".js", ".css"))]
+        elif kind == "inquiry":
+            own = self.asking.get(name, [])
         elif kind in ("page", "guide"):
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:
@@ -159,17 +165,22 @@ class Tree:
         return found
 
 
-@functools.cache
-def blob(sha):
-    """The text of one git object, through one process for all: a unit rests on dozens of files."""
+def shown(name):
+    """The text of one git object, `<commit>:<path>` for example, or None. One process for all: a program of its own for each is slow."""
     if not blobs:
         blobs.append(subprocess.Popen(["git", "-C", str(ROOT), "cat-file", "--batch"],
                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE))
     pipe = blobs[0]
-    pipe.stdin.write(f"{sha}\n".encode())
+    pipe.stdin.write(f"{name}\n".encode())
     pipe.stdin.flush()
-    size = int(pipe.stdout.readline().split()[2])
-    return pipe.stdout.read(size + 1)[:-1].decode()
+    head = pipe.stdout.readline().split()
+    return None if head[-1] in (b"missing", b"ambiguous") else pipe.stdout.read(int(head[2]) + 1)[:-1].decode()
+
+
+@functools.cache
+def blob(sha):
+    """The text of one file as git stores it: a unit rests on dozens of them."""
+    return shown(sha)
 
 
 blobs = []

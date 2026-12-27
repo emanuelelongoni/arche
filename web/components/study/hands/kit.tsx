@@ -48,7 +48,7 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
 /** Where an event is, in the measures of the drawing. */
 export const place = (svg: SVGSVGElement, e: { clientX: number; clientY: number }) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
 
-/** A point of a drawing that can be dragged, or moved with the arrow keys. `says` tells in words where it is, if one number does not. Without `min` and `max` a reader of the screen takes them to be 0 and 100. */
+/** A point of a drawing that can be dragged, or moved with the arrow keys. `says` tells in words where it is, if one number does not, and `min` and `max` bound that number. The drawing must be a group, not an image: an image hides what is in it from a screen reader. */
 export function Grip({ svg, x, y, now, min, max, says, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; min?: number; max?: number; says?: string; kind: "a" | "b"; label: string; move: (x: number, y: number) => void; nudge: (d: number, upright: boolean) => void }) {
   const held = useRef(false);
   const end = () => (held.current = false);
@@ -59,8 +59,8 @@ export function Grip({ svg, x, y, now, min, max, says, kind, label, move, nudge 
       role="slider"
       tabIndex={0}
       aria-label={label}
-      aria-valuemin={min}
-      aria-valuemax={max}
+      aria-valuemin={min ?? Math.min(0, now)}
+      aria-valuemax={max ?? Math.max(100, now)}
       aria-valuenow={now}
       aria-valuetext={says}
       onPointerDown={(e: PointerEvent<SVGGElement>) => {

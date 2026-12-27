@@ -83,11 +83,11 @@ $c_1 = a_1 + a_2$ and $c_2 = a_3 + a_4$. As $a_1 \ge a_2 \ge a_3 \ge a_4$, the s
 
 So an odd number cannot occur twice in a row among the falls of a square. For $N$ the ranks are $2, 1, 0, 0$, and the falls are $1, 1, 0$. For $N^\prime$ the ranks are $3, 1, 0$, and the falls are $2, 1, 0$.
 
-Now the other direction. Let falls $c_1 \ge c_2 \ge \cdots$ be given in which no odd number occurs twice in a row. Cut each into two halves, the larger one first: $5 = 3 + 2$ and $4 = 2 + 2$. Then all halves in a row are again numbers that do not grow. For if $c_j$ is greater than $c_{j+1}$, its smaller half is at least as large as [the larger half of $c_{j+1}$][^half]. If they are equal, the number is even, and all four halves are equal.
+Now the other direction, for a nilpotent $T$. Let its falls be $c_1 \ge c_2 \ge \cdots$, and suppose that among them no odd number occurs twice in a row. Cut each into two halves, the larger one first: $5 = 3 + 2$ and $4 = 2 + 2$. Then all halves in a row are again numbers that do not grow. For if $c_j$ is greater than $c_{j+1}$, its smaller half is at least as large as [the larger half of $c_{j+1}$][^half]. If they are equal, the number is even, and all four halves are equal.
 
 [^half]: For example $5 > 4$ gives $3, 2, 2, 2$, and $4 > 3$ gives $2, 2, 2, 1$. In general let $c \ge d + 1$. The smaller half of $c$ is at least the smaller half of $d + 1$, and this is the larger half of $d$.
 
-A list of falls that do not grow and end in $0$ belongs to a nilpotent operator $R$: for each $j$ take $a_j - a_{j+1}$ chains of length exactly $j$. Then there are $a_j$ chains of length at least $j$, and the dimension is the sum of all $a_j$, which is the sum of all $c_j$, as it is for $T$. The falls of $R^2$ are the $c_j$. So for nilpotent $T$ the operators $R^2$ and $T$ have chains of the same lengths. Then $T = PR^2P^{-1} = (PRP^{-1})^2$ is a square.
+A list of falls that do not grow and end in $0$ belongs to a nilpotent operator $R$: for each $j$ take $a_j - a_{j+1}$ chains of length exactly $j$. Then there are $a_j$ chains of length at least $j$, and the dimension is the sum of all $a_j$, which is the sum of all $c_j$. This is also the dimension of the space of $T$, because the ranks of the powers of $T$ end at $0$. The falls of $R^2$ are the $c_j$. So for nilpotent $T$ the operators $R^2$ and $T$ have chains of the same lengths. Then $T = PR^2P^{-1} = (PRP^{-1})^2$ is a square.
 
 ::drills falls
 
@@ -104,7 +104,7 @@ Let $M^2 = 0$. Find a root of $\lambda(1 + M)$ for $\lambda \ne 0$. Why does the
 +++
 Let $\kappa^2 = \lambda$. Then $\kappa(1 + \frac12M)$ is a root, because $(1 + \frac12M)^2 = 1 + M + \frac14M^2 = 1 + M$.
 
-For $\lambda = 0$ the operator is $B$ itself. To write it as $\lambda(1 + M)$ one would need $M = \frac1\lambda B$, and one cannot divide by $0$.
+For $\lambda = 0$ the operator is $B$ itself. The step $M = \frac1\lambda B$ is not possible, since one cannot divide by $0$. And $0 \cdot (1 + M)$ is always $0$, so no $M$ gives a block $B \ne 0$.
 :::
 
 So over $\mathbb{C}$ every block with $\lambda \ne 0$ has a root. [Another proof uses ranks.][^ranks]

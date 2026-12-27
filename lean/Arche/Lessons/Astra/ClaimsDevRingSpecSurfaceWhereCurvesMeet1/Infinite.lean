@@ -1,0 +1,15 @@
+import Mathlib
+open Polynomial
+#check natDegree_map_eq_of_leadingCoeff_ne_zero
+#check Polynomial.natDegree_eq_zero_of_isUnit
+#check Ideal.exists_le_maximal
+#check Ideal.span_singleton_eq_top
+#check Ideal.comap_isPrime
+#check Polynomial.mapRingHom
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check CharP.charP_of_prime_eq_zero
+#check ringChar.eq
+#check Set.infinite_of_not_bddAbove
+#check Nat.exists_infinite_primes
+#check Ideal.Quotient.eq_zero_iff_mem
+#check Nat.Prime.not_dvd_one

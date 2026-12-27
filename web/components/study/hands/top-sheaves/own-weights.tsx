@@ -46,7 +46,7 @@ export default function OwnWeights() {
         {[0, 1, 2].map((i) => (
           <path key={i} className={`hand hand--${i}`} d={curve(i, (x) => Y(average(ends, c, i, x)))} />
         ))}
-        {Array.from({ length: 40 }, (_, j) => 4.5 + 9 * j).map((x) => {
+        {Array.from({ length: 40 }, (_, j) => 5 + 9 * j).map((x) => {
           const i = inside[x].findIndex((v) => v > 0);
           return <path key={x} className="pointer" d="M-6 0H6M2 -3.5L6 0L2 3.5" transform={`translate(${X(x)} 172) rotate(${(-360 * average(ends, c, i, x)).toFixed(1)})`} />;
         })}

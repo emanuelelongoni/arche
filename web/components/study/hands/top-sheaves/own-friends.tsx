@@ -8,7 +8,7 @@ import "./sheaves.css";
 
 const [W, FROM, TO, TURN] = [640, -75, 315, 52];
 const X = (t: number) => ((t - FROM) / (TO - FROM)) * W;
-const Y = (deg: number) => 212 - (deg / 360) * TURN;
+const Y = (deg: number) => Math.round((212 - (deg / 360) * TURN) * 100) / 100;
 const WHO = ["first", "second", "third"];
 const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 

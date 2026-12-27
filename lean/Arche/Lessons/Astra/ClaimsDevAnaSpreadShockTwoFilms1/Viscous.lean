@@ -55,7 +55,6 @@ lemma pde (he : 0 < e) (x t : ℝ) :
   change _ = e * deriv (deriv (w e) ∘ (fun r => r-t/2)) x
   rw [dd,u]
   field_simp
-  ring
 
 def Wave (e s : ℝ) (v : ℝ → ℝ) : Prop :=
   ContDiff ℝ 2 v ∧ Tendsto (deriv v) atBot (𝓝 0) ∧ Tendsto (deriv v) atTop (𝓝 0) ∧

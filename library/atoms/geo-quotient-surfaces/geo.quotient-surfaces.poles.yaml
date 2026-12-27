@@ -1,0 +1,35 @@
+id: geo.quotient-surfaces.poles
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: Poles, and the powers that belong to them
+gist: Except for two, each element of the group is a power of one generator that belongs to exactly one pole, so the
+  poles sort the whole group.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ that contains $-e$, and let $N=\frac12|G|$. A *pole* of $G$ is a line $p$ through $0$ in $\mathbb C^2$, that is, a point of $\mathbb P^1$, with $gp=p$ for some $g\in G$ different from $e$ and $-e$. Let $G_p=\{g\in G:gp=p\}$.
+
+  (a) For each pole $p$ there is an integer $n\ge2$ such that $G_p$ is cyclic of order $2n$. It has exactly one generator $g_p$ that multiplies the vectors of $p$ by $e^{\pi i/n}$, and the vectors orthogonal to $p$ by $e^{-\pi i/n}$. We have $g_p^n=-e$. The number $n$ is the same for all poles of one orbit, and the orbit has $\frac Nn$ points.
+
+  (b) Every $g\in G$ with $g\ne\pm e$ is $g_p^m$ for exactly one pole $p$ and one $m$ with $1\le m\le n-1$, where $n$ belongs to $p$.
+
+  (c) Let $O_1,\ldots,O_k$ be the orbits of poles, and let $n_1\le\cdots\le n_k$ be their numbers. If $N=1$, then $k=0$. If $N\ge2$, then
+  $$\sum_{j=1}^k\Bigl(1-\frac1{n_j}\Bigr)=2-\frac2N ,$$
+  and $(n_1,\ldots,n_k)$ is $(N,N)$, $(2,2,n)$ with $N=2n$ and $n\ge2$, $(2,3,3)$ with $N=12$, $(2,3,4)$ with $N=24$ or $(2,3,5)$ with $N=60$. For $(N,N)$ the group is cyclic.
+
+  (d) The conjugacy classes of $G$ are $\{e\}$, $\{-e\}$ and, for each orbit $O_j$ and each $m$ with $1\le m\le n_j-1$, the class $\{g_p^m:p\in O_j\}$. All these are different. So there are $2+\sum_j(n_j-1)$ of them.
+
+  (e) The homomorphism $SU(2)\to SO(3)$ with the kernel $\{e,-e\}$ carries $G$ to a group of $N$ rotations. Its poles on the sphere correspond to the poles of $G$, with the same orbits and the same numbers $n$: the rotation that belongs to $g_p$ turns by the angle $\frac{2\pi}n$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.pole-counting-equation
+  capability: read
+  reason: Compare the numbers with those of a group of rotations of space.
+- atom: grp.linear.su2-covers-so3
+  capability: read
+  reason: Know the homomorphism from the matrices to the rotations.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Know conjugation.

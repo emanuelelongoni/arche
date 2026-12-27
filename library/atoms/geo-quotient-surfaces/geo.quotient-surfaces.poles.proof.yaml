@@ -1,0 +1,85 @@
+id: geo.quotient-surfaces.poles.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Read the first eigenvalue
+gist: An element is known from its two eigenlines and one eigenvalue, and exactly one of its two eigenvalues lies in
+  the upper half plane.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p$ be a pole and $p^\perp$ the line orthogonal to it. A unitary matrix that preserves $p$ also preserves $p^\perp$. So $g\in G_p$ multiplies $p$ by a number $\zeta(g)$ of absolute value $1$, and $p^\perp$ by $\zeta(g)^{-1}$, as the determinant is $1$. So $g$ is known from $\zeta(g)$, and $G_p$ is isomorphic to a finite subgroup of $\mathbb C^\times$. Such a group is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]] and consists of all roots of unity of its order. It contains $\zeta(-e)=-1$, so the order is even, $2n$. As $p$ is a pole, $n\ge2$. The generator with $\zeta(g_p)=e^{\pi i/n}$ is the one we want, and $\zeta(g_p^n)=-1$. For $h\in G$ we have $G_{hp}=hG_ph^{-1}$, and $hg_ph^{-1}$ multiplies $hp$ by $e^{\pi i/n}$, so
+  $$hg_ph^{-1}=g_{hp}.$$
+  The orbit has $\frac{|G|}{|G_p|}=\frac Nn$ points by [[grp.actions.orbit-stabiliser-finite-count]].
+
+  *Step 2.* Part (b) holds. Let $g\ne\pm e$. Its eigenvalues are $\zeta$ and $\zeta^{-1}$ with $\zeta\ne\zeta^{-1}$, so $g$ has exactly two eigenlines, and both are poles. Exactly one of the two eigenvalues has a positive imaginary part. Let $p$ be its eigenline. As $g\in G_p$, we have $g=g_p^m$ with $\zeta=e^{\pi im/n}$, and here $0<m<n$. Conversely, if $g=g_p^m$ with $1\le m\le n-1$, then the eigenvalue of $g$ on $p$ has a positive imaginary part. So $p$ is this line, and $m$ is known from $\zeta$.
+
+  *Step 3.* Part (c) holds. If $N=1$, all elements are $\pm e$, and there is no pole. Let $N\ge2$. By Step 2 the $2N-2$ elements different from $\pm e$ correspond to the pairs $(p,m)$. The orbit $O_j$ gives $\frac N{n_j}(n_j-1)$ of them. Divide by $N$. This is the pole equation. Here $2\le n_j\le N$, and $k\ge1$. The solutions are found by arithmetic alone, in part 2 of [[grp.linear.pole-counting-equation]]. For $(N,N)$ an orbit has one point $p$. So $G=G_p$ is cyclic.
+
+  *Step 4.* Part (d) holds. By Step 1 the conjugates of $g_p^m$ are the $g_{hp}^m$ with $h\in G$. By Step 2 each element different from $\pm e$ is in exactly one of these sets. The elements $e$ and $-e$ commute with everything.
+
+  *Step 5.* Part (e) holds. Identify $SU(2)$ with the unit quaternions as in [[grp.linear.su2-covers-so3]]. Each $g\ne\pm e$ is $\cos\theta+\sin\theta\,u$ with exactly one unit vector $u$ and one $\theta$ with $0<\theta<\pi$. Its trace as a matrix is $2\cos\theta$. So $e^{i\theta}$ is its eigenvalue with positive imaginary part. The corresponding rotation turns about $u$ by $2\theta$. Let $p$ be a pole and $g_p=\cos\frac\pi n+\sin\frac\pi n\,u_p$. The powers $g_p^m$ with $1\le m\le n-1$ belong to the same $u_p$, because $(\cos\theta+\sin\theta\,u)^m=\cos m\theta+\sin m\theta\,u$. By Step 2 each $g\ne\pm e$ has the unit vector $u_p$ of its pole. A unit vector $u$ is a pole of the group of rotations if and only if it is fixed by a rotation different from the identity. Such a rotation belongs to some $g$ and to $-g$, and their unit vectors are $u'$ and $-u'$, the two points that are fixed. So the poles on the sphere are exactly the vectors $u_p$. If $u_p=u_q$, then $g_p$ and $g_q$ commute and have the same two eigenlines. The eigenvalue with positive imaginary part belongs to the same line for both, since the eigenline of $\cos\theta+\sin\theta\,u$ for $e^{i\theta}$ depends only on $u$: it consists of the vectors that $u$ multiplies by $i$. So $p=q$. From $hg_ph^{-1}=g_{hp}$ it follows that $u_{hp}$ is the image of $u_p$ under the rotation that belongs to $h$. So orbits correspond to orbits, with stabilisers $G_p/\{e,-e\}$ of order $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.poles
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The stabiliser of a pole is a finite group of complex numbers, so it is cyclic.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count the poles of one orbit.
+- atom: grp.linear.pole-counting-equation
+  capability: apply
+  reason: Take over the arithmetic solution of the equation.
+- atom: grp.linear.su2-covers-so3
+  capability: apply
+  reason: Read the axis and the angle of the rotation from a unit quaternion.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One pole
+  output: Part (a) holds.
+- id: s2
+  title: Each element has its pole
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: The equation
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Classes
+  output: Part (d) holds.
+  after:
+  - s1
+  - s2
+- id: s5
+  title: On the sphere
+  output: Part (e) holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s1
+  - s3
+  note: The stabilisers are finite groups of numbers, and the pairs can be counted.
+- hypothesis: $G$ contains $-e$
+  used_in:
+  - s1
+  - s3
+  note: It makes the order of each stabiliser even. A finite subgroup of $SU(2)$ without $-e$ is cyclic of odd order.
+techniques:
+- atom: tech.count-two-ways
+  citation: Step 3
+  span:
+  - s3

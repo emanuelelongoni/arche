@@ -1,0 +1,86 @@
+id: geo.quotient-surfaces.balance.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Count the zeros of the leading coefficient
+gist: On each line the first coefficient of the function has as many zeros as twice its order.
+body: |-
+  *The idea*
+
+  Near a line $E$ given by $b=0$ the function is $b^vg+\cdots$, where $g$ is a function on $E$. The zeros of $g$ are the crossings with the neighbours, with their orders as multiplicities, and the contacts of the curve $F=0$. So we have to show that $g$ has $2v$ zeros on $E$, counted in this way.
+
+  *The argument*
+
+  *Step 1.* The equation holds for every line of a chain. Let $E=E_k$ with $1\le k\le n-1$ in the notation of [[geo.quotient-surfaces.chain]], and $v=v_E$. In the chart $U_k$, with $a=a_k$ and $b=b_k$, the function is
+  $$F\circ\pi=b^vg(a)+b^{v+1}(\cdots),$$
+  with $g\ne0$. Here $g$ is a polynomial, for $F$ has finitely many monomials, and each of them gives a monomial in $a,b$. In $U_{k+1}$, with $a'=a_{k+1}=a^2b$ and $b'=b_{k+1}=\frac1a$, we have $a=\frac1{b'}$ and $b=a'b'^2$. So
+  $$F\circ\pi=a'^v\,b'^{2v}g\bigl(\tfrac1{b'}\bigr)+a'^{v+1}(\cdots).$$
+  On $E$ there is the coordinate $a$, and one more point $b'=0$. There the leading coefficient $b'^{2v}g(\frac1{b'})$ has a zero of order $2v-\deg g$. In the finite part $g$ has $\deg g$ zeros. The sum is $2v$. At the point $a=b=0$ the line $E_{k-1}$, given by $a=0$, crosses $E$ if $k\ge2$. Its order $v'$ is the largest power of $a$ that divides $F\circ\pi$, so the contact at this point is the order of the zero of $g$ minus $v'$. The same holds for $E_{k+1}$ at the point $b'=0$ if $k\le n-2$. For the first line of a chain in [[geo.quotient-surfaces.three-chains]] the same holds at $a=b=0$ with the middle line $E_0$ in place of $E_{k-1}$. At all other points of $E$ the contact is the order of the zero. So the sum of the contacts is $2v$ minus the orders along the lines that cross $E$.
+
+  *Step 2.* Let $G$ contain $-e$. On the middle line the leading coefficient is the lowest form of $F$. Let $d$ be the least degree of the monomials of $F$, and let $f$ be the sum of its monomials of degree $d$. As $G$ acts by linear maps, $f$ does not change under $G$. In the coordinates $w=x^2$, $t=\frac yx$ we have $F=w^{d/2}f(1,t)+w^{d/2+1}(\cdots)$. So $v_{E_0}=\frac d2$. We have to show that the orders along the neighbours of $E_0$ and the contacts with $E_0$ have the sum $d$.
+
+  *Step 3.* The sum on the middle line for the poles. Let $p\in O_j$, let $n=n_j$, and let $e_j$ be the multiplicity of the zero of $f$ at $p$. In the chart $U_1$ of the chain we have $w=s$ and, by [[geo.quotient-surfaces.chain]] (d) and its formulas, $s^\alpha t^\beta=a_1^{\alpha}b_1^{((n-1)\alpha+\beta)/n}$. The line $E_0$ is $a_1=0$. So the leading coefficient of $F\circ\pi$ along $E_0$ is the sum of the terms $c\,b_1^{((n-1)d/2+b)/n}$ for the monomials $cx^{d-b}y^b$ of $f$, and at $b_1=0$ it has a zero of the order
+  $$z_j=\frac{(n_j-1)\frac d2+e_j}{n_j}.$$
+  This is the sum of the order along the neighbour of $E_0$, which is $b_1=0$, and of the contact at this point.
+
+  *Step 4.* The equation holds for the middle line. At a point of $E_0$ that comes from an orbit of points that are no poles, $t$ is a coordinate on $E_0$, and the contact is the multiplicity of the zero of $f$ there. Let $c$ be the sum of these multiplicities over all such orbits. The form $f$ has $d$ zeros in $\mathbb P^1$. An orbit of poles $O_j$ has $\frac N{n_j}$ points and the others have $N$, where $N=\frac12|G|$. So $d=\sum_je_j\frac N{n_j}+cN$. Hence
+  $$c+\sum_jz_j=\frac dN-\sum_j\frac{e_j}{n_j}+\sum_j\Bigl(1-\frac1{n_j}\Bigr)\frac d2+\sum_j\frac{e_j}{n_j}=\frac dN+\frac d2\Bigl(2-\frac2N\Bigr)=d .$$
+  Here the pole equation in [[geo.quotient-surfaces.poles]] (c) was used. For $N=1$ there are no poles, and the equation is $c=d$. So the sum is $d=2v_{E_0}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.balance
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: apply
+  reason: Use the coordinates near the lines.
+- atom: geo.quotient-surfaces.chain
+  capability: apply
+  reason: Change between the two charts that cover a line.
+- atom: geo.quotient-surfaces.poles
+  capability: apply
+  reason: The pole equation gives the count on the middle line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lines of a chain
+  output: The equation holds for every line of a chain.
+- id: s2
+  title: The lowest form
+  output: On the middle line the leading coefficient is the lowest form of $F$, and $v_{E_0}=\frac d2$.
+- id: s3
+  title: At the poles
+  output: At the point of $E_0$ that belongs to $O_j$ the leading coefficient has a zero of order $z_j=\frac1{n_j}\bigl((n_j-1)\frac
+    d2+e_j\bigr)$.
+  after:
+  - s2
+- id: s4
+  title: The middle line
+  output: The equation holds for the middle line.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $F$ does not change under $G$
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: Otherwise it is no function on the quotient.
+- hypothesis: The determinants are $1$
+  used_in:
+  - s1
+  - s4
+  note: It gives the change of charts $a_{k+1}=a_k^2b_k$, and so the factor $2$. For other matrices the factor can be
+    different.
+techniques:
+- atom: tech.count-two-ways
+  citation: 'Steps 1 and 4: the zeros of the leading coefficient'
+  span:
+  - s1
+  - s4

@@ -1,0 +1,76 @@
+id: geo.quotient-surfaces.orbit-forms.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Compare zeros on the sphere
+gist: A form in two variables is known up to a factor from its zeros, and one degree is too small to hold two orbits.
+body: |-
+  *The idea*
+
+  A form of degree $d$ in two variables is a product of $d$ linear forms, so it has $d$ zeros in $\mathbb P^1$, counted with multiplicity, and they determine it up to a constant factor. If $gF$ is a multiple of $F$ for all $g\in G$, the zeros of $F$ with their multiplicities are a sum of orbits.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The zeros of $gF_j$ are the points $gp$ with $p\in O_j$, so $gF_j$ is a multiple $\chi_j(g)F_j$, and $\chi_j$ is a homomorphism. Let $p\in O_i$, let $v\ne0$ be a vector of $p$ and $w\ne0$ one of $p^\perp$. Put $\zeta=e^{\pi i/n_i}$, so $g_pv=\zeta v$ and $g_pw=\zeta^{-1}w$, and let $d=\frac N{n_j}$ be the degree of $F_j$. If $j\ne i$, then $F_j(v)\ne0$ and $(g_pF_j)(v)=F_j(\zeta^{-1}v)=\zeta^{-d}F_j(v)$. If $j=i$, then $p$ is a simple zero, so $F_j(v+rw)=cr+\cdots$ with $c\ne0$, where the dots stand for higher powers of $r$. Here
+  $$(g_pF_j)(v+rw)=F_j(\zeta^{-1}v+r\zeta w)=\zeta^{-d}F_j(v+r\zeta^2w)=\zeta^{-d+2}cr+\cdots .$$
+
+  *Step 2.* All $F_j^{n_j}$ and all $F_O$ are multiplied by the same number under each $g\in G$. For each $g_p$ with $p\in O_i$ this number is $\exp(-\frac{\pi i}{n_i}N)$: for $F_j^{n_j}$ with $j\ne i$ this is the $n_j$-th power of the number in (a), and for $j=i$ the $n_i$-th power, where $\exp(-\frac{\pi i}{n_i}(-2)n_i)=1$. For $F_O$ it follows as in Step 1, since $F_O(v)\ne0$. By [[geo.quotient-surfaces.poles]] (b) each $g\ne\pm e$ is a power of some $g_p$. Also $-e=g_p^{n_i}$ for a pole $p$, which exists as $N\ge2$.
+
+  *Step 3.* Part (b) holds. By Step 2 every combination $Q=\alpha F_1^{n_1}+\beta F_2^{n_2}$ is multiplied by $\varepsilon(g)$ under $g$. So the zeros of $Q$, if $Q\ne0$, are a sum of orbits. The two forms have no common zero, so they are independent. Now let $O$ be an orbit of $N$ points that are no poles, and choose $\alpha,\beta$, not both $0$, such that $Q$ is $0$ at one point of $O$. Then $Q$ is $0$ on $O$, and as its degree is $N$, it is a multiple of $F_O$. Let $k=3$, and choose $\alpha,\beta$ such that $Q$ is $0$ at one point of $O_3$. Neither form is $0$ there, so $\alpha\ne0$ and $\beta\ne0$, and $Q$ has no zero on $O_1$ or $O_2$. So its $N$ zeros are $O_3$ with some multiplicity $m\ge1$ and perhaps orbits of $N$ points. For these there is no room. So $m\frac N{n_3}=N$ and $Q$ is a multiple of $F_3^{n_3}$. All constants are different from $0$ and can be put into the forms $F_j$. For the last sentence let $Q\ne0$ be in the space, and let $w$ be a zero of $Q$. If $w\in O_1$, then $\beta=0$, and if $w\in O_2$, then $\alpha=0$. For the other orbits we have just seen it.
+
+  *Step 4.* Part (c) holds. Let $F$ be as stated. Its zeros are a sum of orbits. So $F$ is a constant times a product of forms $F_j$, with exponents $m_j$, and of forms $F_O$. By (b) each $F_O$ is a combination of $F_1^{n_1}$ and $F_2^{n_2}$. Expand the product. Since $F_1^{n_1}$ and $F_2^{n_2}$ are multiplied by the same $\varepsilon(g)$ as $F_O$, all monomials that arise are multiplied by the same number as $F$. This number is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.orbit-forms
+requires:
+- atom: geo.quotient-surfaces.poles
+  capability: apply
+  reason: Every element is a power of a generator that belongs to a pole.
+- atom: geo.quotient-surfaces.orbit-forms
+  capability: read
+  reason: Know the forms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The characters
+  output: Part (a) holds.
+- id: s2
+  title: One degree, one character
+  output: All $F_j^{n_j}$ and all $F_O$ are multiplied by the same number under each $g\in G$.
+  after:
+  - s1
+- id: s3
+  title: A space of dimension two
+  output: Part (b) holds.
+  after:
+  - s2
+- id: s4
+  title: All invariants
+  output: Part (c) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ is finite and contains $-e$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: It is used through the orbits of poles and their numbers.
+- hypothesis: $N\ge2$
+  used_in:
+  - s2
+  - s3
+  note: There are poles, and at least two orbits of them.
+techniques:
+- atom: tech.keep-the-multiplicities
+  citation: 'Steps 3 and 4: zeros are compared with their multiplicities'
+  span:
+  - s3
+  - s4

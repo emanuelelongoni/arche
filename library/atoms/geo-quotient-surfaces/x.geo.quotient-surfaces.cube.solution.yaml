@@ -1,0 +1,51 @@
+id: x.geo.quotient-surfaces.cube.solution
+kind: solution
+cluster: geo-quotient-surfaces
+status: draft
+title: Double zeros at the centres of the faces
+gist: The square has degree twelve and double zeros at six poles, and the balance shows where its curve goes.
+body: |-
+  *The answer*
+
+  (a) From the end to the middle the orders are $3,6$ on the arm of the edges, $2,4,6$ on the arm of the corners, and $3,4,5,6$ on the arm of the faces.
+
+  (b) Only the line at the end of the arm of the faces.
+
+  (c) The orders are proportional to the exponents along each arm, so the contacts are on the middle line only, and the zeros form orbits of $24$ points.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $F^2$ is homogeneous of degree $d=12$. It has zeros of multiplicity $e=2$ at the centres of the faces and no other zeros. By [[geo.quotient-surfaces.three-chains]] (c) the order along the middle line is $6$. On the arm with the number $n$ the $m$-th line from the end has the order $e+\frac{m(d-2e)}{2n}$. This is $\frac{12m}4=3m$ for the edges, $\frac{12m}6=2m$ for the corners, and $2+\frac{8m}8=2+m$ for the faces.
+
+  *Step 2.* Part (b) holds. By [[geo.quotient-surfaces.balance]] the number of contacts is $2v_E-\sum v_{E'}$. At the end of the arm of the faces it is $2\cdot3-4=2$. At the other ends it is $2\cdot3-6=0$ and $2\cdot2-4=0$. Between the ends and the middle the orders grow by equal steps, so it is $0$. For the middle line it is $12-3-4-5=0$. The two contacts are one point counted twice, because $F^2$ is a square and the zeros of $F$ form one orbit.
+
+  *Step 3.* Part (c) holds. Let $d$ be the degree of $H$. All its zeros at poles have the multiplicity $e=0$. So along an arm with the number $n$ the orders are $\frac{md}{2n}$ for $m=1,\ldots,n$, where $m=n$ is the middle. They grow by equal steps from $0$, so $2v_E-\sum v_{E'}=0$ for each line except the middle one. For the middle one the number of contacts is $d-\frac d2\bigl(\frac12+\frac23+\frac34\bigr)=\frac d{24}$. It is a whole number, and it is positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+solves: x.geo.quotient-surfaces.cube
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: apply
+  reason: Compute the orders.
+- atom: geo.quotient-surfaces.balance
+  capability: apply
+  reason: Compute the contacts.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Seven orders
+  output: Part (a) holds.
+- id: s2
+  title: Where the curve goes
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: No zero at a pole
+  output: Part (c) holds.

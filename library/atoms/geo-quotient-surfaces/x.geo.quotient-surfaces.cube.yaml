@@ -1,0 +1,33 @@
+id: x.geo.quotient-surfaces.cube
+kind: problem
+cluster: geo-quotient-surfaces
+status: draft
+title: The lines of the cube
+gist: Find the orders of one invariant along seven lines, and the place where its curve meets them.
+body: |-
+  Let $G$ be the group of $48$ matrices in $SU(2)$ that belongs to the $24$ rotations of a cube. Its poles are the midpoints of the $12$ edges, with the number $2$, the $8$ corners, with the number $3$, and the centres of the $6$ faces, with the number $4$. Let $F$ be the form of degree $6$ that is $0$ at the centres of the faces.
+
+  (a) $F$ is multiplied by $-1$ under some elements of $G$, and $F^2$ does not change. Find the orders of $F^2$ along the seven lines of the resolution of $\mathbb C^2/G$.
+
+  (b) Which lines does the curve $F=0$ meet?
+
+  (c) Let $H$ be a homogeneous polynomial, not constant, that does not change under $G$ and has no zero at a pole. Show that its curve meets only the middle line, and that its degree is a multiple of $24$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: apply
+  reason: Use the formula for the orders of a homogeneous invariant.
+- atom: geo.quotient-surfaces.balance
+  capability: apply
+  reason: Find the contacts from the orders.
+exercises:
+- atom: geo.quotient-surfaces.three-chains
+  capability: apply
+- atom: geo.quotient-surfaces.balance
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

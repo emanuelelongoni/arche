@@ -1,0 +1,50 @@
+id: geo.quotient-surfaces.lines-and-classes.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: The same list twice
+gist: The lines and the classes are both numbered by an orbit of poles and an exponent.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.quotient-surfaces.poles]] (d) the classes different from $\{e\}$ are $\{-e\}$ and the classes of $g_p^m$ with $p\in O_j$ and $1\le m\le n_j-1$, one for each pair $(j,m)$. By [[geo.quotient-surfaces.three-chains]] (a) the lines are $E_0$ and the $E_{j,m}$ for the same pairs. The order on the arm is that of the crossings given there.
+
+  *Step 2.* Part (b) holds. For $g=g_p^m$ with $p\in O_j$ and $n=n_j$ the eigenvalue on $p$ is $e^{\pi im/n}=e^{2\pi i\alpha}$ with $\alpha=\frac m{2n}$, and $0<\alpha<\frac12$. So $x$ belongs to $p$, and by [[geo.quotient-surfaces.three-chains]] (c) the order is the least value of $\frac{ma+(2n-m)b}{2n}=\alpha a+(1-\alpha)b$. Another element of the class gives the same, since $F$ does not change under $G$. For $g=-e$ we have $\alpha=\frac12$, and the order along $E_0$ is the least $\frac{a+b}2$, in every orthonormal basis.
+
+  *Step 3.* Part (c) holds. The number of pairs $(j,m)$ is $(p-1)+(q-1)+(r-1)$. Add $E_0$ for the lines, and $\{-e\}$ and $\{e\}$ for the classes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.lines-and-classes
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: apply
+  reason: Take the lines and the orders from there.
+- atom: geo.quotient-surfaces.poles
+  capability: apply
+  reason: Take the conjugacy classes from there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The bijection
+  output: Part (a) holds.
+- id: s2
+  title: The weights
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: The numbers
+  output: Part (c) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $G$ is finite and contains $-e$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: It is used through the two cited statements.

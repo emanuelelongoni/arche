@@ -1,0 +1,35 @@
+id: geo.quotient-surfaces.orbit-forms
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: Three forms from the three orbits of poles
+gist: Each orbit of poles is the set of zeros of one form, and these forms build every polynomial that the group leaves
+  unchanged.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ that contains $-e$, let $N=\frac12|G|\ge2$, and let $O_1,\ldots,O_k$ with the numbers $n_1,\ldots,n_k$ be its orbits of poles, as in [[geo.quotient-surfaces.poles]]. For a point $w=(c:d)$ of $\mathbb P^1$ let $\ell_w=dx-cy$, the linear form that is $0$ on $w$. Let
+  $$F_j=\prod_{p\in O_j}\ell_p .$$
+  This is a form of degree $\frac N{n_j}$ in $x,y$. For an orbit $O$ of $N$ points that are no poles let $F_O=\prod_{w\in O}\ell_w$, of degree $N$. For $g\in G$ let $(gF)(v)=F(g^{-1}v)$.
+
+  (a) For each $j$ there is a homomorphism $\chi_j:G\to\mathbb C^\times$ with $gF_j=\chi_j(g)F_j$. For $p\in O_i$
+  $$\chi_j(g_p)=\exp\Bigl(-\frac{\pi i}{n_i}\cdot\frac N{n_j}\Bigr)\quad\text{if }i\ne j,\qquad\chi_i(g_p)=\exp\Bigl(-\frac{\pi i}{n_i}\Bigl(\frac N{n_i}-2\Bigr)\Bigr).$$
+
+  (b) The forms $F_1^{n_1},\ldots,F_k^{n_k}$ and all $F_O$ have the degree $N$ and are multiplied by the same number $\varepsilon(g)$ under $g\in G$. The space that they span has dimension $2$, and $F_1^{n_1}$, $F_2^{n_2}$ are a basis of it. If $k=3$, one can multiply the forms $F_j$ by constants such that
+  $$F_1^{n_1}+F_2^{n_2}+F_3^{n_3}=0 .$$
+  Each element of this space that is not $0$ is a multiple of some $F_j^{n_j}$ or of some $F_O$.
+
+  (c) Every homogeneous polynomial $F\ne0$ that does not change under $G$ is a sum of monomials $cF_1^{m_1}\cdots F_k^{m_k}$, each of which does not change under $G$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.poles
+  capability: read
+  reason: Know the poles, their numbers and the generators that belong to them.
+- atom: ring.invariants.invariant
+  capability: read
+  reason: Know how a group acts on polynomials.
+relations:
+- relation: generalises
+  target: ring.invariants.klein
+  reason: There the forms and the relation are found for the icosahedron.

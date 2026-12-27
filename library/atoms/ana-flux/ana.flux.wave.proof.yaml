@@ -1,0 +1,42 @@
+id: ana.flux.wave.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: Take the curl twice
+gist: The curl of one field is the rate of the other, so two curls make two rates.
+body: |-
+  *The argument*
+
+  *Step 1.* For a field $F$ with continuous second partial derivatives in the space variables $\operatorname{curl}\operatorname{curl}F=\operatorname{grad}\operatorname{div}F-\Delta F$, where $\Delta F$ is the sum of the second derivatives for $x$, $y$ and $z$, taken in each component. The first component of the left side is
+  $$\frac\partial{\partial y}\Bigl(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\Bigr)-\frac\partial{\partial z}\Bigl(\frac{\partial F_1}{\partial z}-\frac{\partial F_3}{\partial x}\Bigr)=\frac\partial{\partial x}\Bigl(\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}\Bigr)-\frac{\partial^2F_1}{\partial y^2}-\frac{\partial^2F_1}{\partial z^2}.$$
+  Adding and subtracting $\frac{\partial^2F_1}{\partial x^2}$ gives the first component of the right side. The other two follow by exchanging $x,y,z$ in a circle.
+
+  *Step 2.* The second derivatives are continuous, so the derivative for the time may be exchanged with the curl. For $E$, whose divergence is $0$,
+  $$-\Delta E=\operatorname{curl}\operatorname{curl}E=-\frac\partial{\partial t}\operatorname{curl}B=-\frac1{c^2}\frac{\partial^2E}{\partial t^2}.$$
+  For $B$ in the same way $-\Delta B=\operatorname{curl}\operatorname{curl}B=\frac1{c^2}\frac\partial{\partial t}\operatorname{curl}E=-\frac1{c^2}\frac{\partial^2B}{\partial t^2}$. This is (a).
+
+  *Step 3.* In (b) both divergences are $0$, because $E_2$ does not depend on $y$ and $B_3$ does not depend on $z$. With $h'=h'(x-ct)$ we have $\operatorname{curl}E=(0,0,h')$ and $\frac{\partial B}{\partial t}=(0,0,-h')$. And $\operatorname{curl}B=\bigl(0,-\frac1ch',0\bigr)$, while $\frac1{c^2}\frac{\partial E}{\partial t}=\bigl(0,-\frac1ch',0\bigr)$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.flux.wave
+requires:
+- atom: ana.forms.vector-fields
+  capability: read
+  reason: Compute with curl and divergence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{curl}\operatorname{curl}F=\operatorname{grad}\operatorname{div}F-\Delta F$.
+  title: Two curls
+- id: s2
+  output: $\Delta E=\frac1{c^2}\frac{\partial^2E}{\partial t^2}$, and the same for $B$.
+  title: Two rates
+  after:
+  - s1
+- id: s3
+  output: The fields in (b) satisfy the four equations.
+  title: A wave of any shape

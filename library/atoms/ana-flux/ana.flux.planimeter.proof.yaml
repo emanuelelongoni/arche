@@ -1,0 +1,56 @@
+id: ana.flux.planimeter.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: What the rod sweeps
+gist: Split the area that the pin encircles into what the elbow encircles, what the rod sweeps sideways, and what it
+  sweeps by turning.
+body: |-
+  *The idea*
+
+  While the pin runs round the region, the rod sweeps over the plane, and area that is swept to and fro cancels. The elbow only moves on a circle. So the area inside the path of the pin is what the rod has swept, and this is its length times its movement sideways.
+
+  *The argument*
+
+  *Step 1.* The place $p$ determines the figure, and all its parts move as smoothly as $p$. For $|a-b|<|p|<a+b$ the triangle with the sides $a$, $b$ and $|p|$ is not degenerate, and its angles are smooth functions of $|p|$. Let $\varphi$ be the angle of the arm, so that $J=a(\cos\varphi,\sin\varphi)$. Then $\varphi$ and $\theta$ are the angle of the direction from $0$ to $p$ plus smooth functions of $|p|$. After one turn of the pin $|p|$ is what it was, so $\varphi$ and $\theta$ have both grown by $2\pi N$, where $N$ is the winding number of the path of $p$ around the pole. It is $0$ in (a) and $1$ in (b).
+
+  *Step 2.* For vectors $u$, $v$ of the plane write $\det(u,v)=u_1v_2-u_2v_1$. Then $\det(e,v)=\langle n,v\rangle$ and $\det(v,n)=\langle v,e\rangle$. With $p'=J'+b\theta'n$ we get
+  $$\det(p,p')=\det(J,J')+b\,\langle J,e\rangle\theta'+b\,\langle J',n\rangle+b^2\theta'.$$
+  Since $n'=-\theta'e$, the slope of $\langle J,n\rangle$ is $\langle J',n\rangle-\theta'\langle J,e\rangle$. So
+  $$\tfrac12\det(p,p')=\tfrac12\det(J,J')+b\,\langle J',n\rangle+\tfrac12b^2\theta'-\tfrac12b\,\langle J,n\rangle'.$$
+
+  *Step 3.* Integrate over the whole motion. By [[ana.flux.green]] the left side gives the area of $D$. We have $\det(J,J')=a^2\varphi'$. The function $\langle J,n\rangle$ has the same value at the beginning and at the end. And $\langle q',n\rangle=\langle J',n\rangle+c\,\theta'$. So the area of $D$ is
+  $$\tfrac12a^2\cdot2\pi N+b\,(W-2\pi Nc)+\tfrac12b^2\cdot2\pi N=b\,W+\pi N(a^2+b^2-2bc).$$
+  For $N=0$ this is (a), for $N=1$ it is (b). $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.flux.planimeter
+requires:
+- atom: ana.flux.green
+  capability: apply
+  reason: The area is an integral along the border.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Add up slopes along the motion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Over the whole motion the angles of arm and rod both grow by $2\pi N$, where $N$ is the winding number of the
+    path of the pin around the pole.
+  title: Turns
+- id: s2
+  output: $\frac12\det(p,p^{\prime})=\frac12\det(J,J^{\prime})+b\langle J^{\prime},n\rangle+\frac12b^2\theta^{\prime}-\frac12b\langle
+    J,n\rangle^{\prime}$.
+  title: What is swept
+- id: s3
+  output: The area is $b\,W+\pi N(a^2+b^2-2bc)$.
+  title: Add up
+  after:
+  - s1
+  - s2

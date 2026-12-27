@@ -1,0 +1,26 @@
+id: ana.flux.green
+kind: statement
+cluster: ana-flux
+status: draft
+title: What a walk round a region counts
+gist: The work of a field along a closed walk is the sum of its curl over the plane, in which each point counts as often
+  as the walk goes round it.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open, and let $P,Q:U\to\mathbb R$ have continuous first partial derivatives. Let $\gamma$ be a closed path in $U$ that consists of finitely many pieces with continuous derivatives. For a point $z$ that is not on $\gamma$ let $w(z)$ be the winding number of $\gamma$ around $z$. Suppose that every point $z$ with $w(z)\ne0$ lies in $U$. Then
+  $$\int_\gamma P\,dx+Q\,dy=\int_{\{w\ne0\}}w\,\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dx\,dy.$$
+
+  In particular, let $D$ be a bounded open set whose border is a closed path $\gamma$ of this kind with $w=1$ on $D$ and $w=0$ outside of $D$ and $\gamma$. This is what is meant by a path that runs once round $D$ with the inside on its left. If $U$ contains $D$ and $\gamma$, then
+  $$\int_\gamma P\,dx+Q\,dy=\int_D\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dx\,dy,\qquad\text{and}\qquad\frac12\int_\gamma x\,dy-y\,dx$$
+  is the area of $D$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.winding
+  capability: apply
+  reason: Write the winding number as an integral.
+relations:
+- relation: generalises
+  target: ana.forms.green
+  reason: There the walk is a circle, run through once.

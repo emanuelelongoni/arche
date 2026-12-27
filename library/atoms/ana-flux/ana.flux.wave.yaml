@@ -1,0 +1,30 @@
+id: ana.flux.wave
+kind: statement
+cluster: ana-flux
+status: draft
+title: A wave where there is nothing
+gist: Where there are neither charges nor currents, each component of the two fields satisfies the equation of a wave,
+  and its speed comes from the two constants.
+body: |-
+  Let $\varepsilon_0,\mu_0>0$ and $c=\frac1{\sqrt{\varepsilon_0\mu_0}}$. Let $U\subseteq\mathbb R\times\mathbb R^3$ be open, and let $E,B:U\to\mathbb R^3$ have continuous second partial derivatives and satisfy on $U$
+  $$\operatorname{div}E=0,\qquad\operatorname{div}B=0,\qquad\operatorname{curl}E=-\frac{\partial B}{\partial t},\qquad\operatorname{curl}B=\frac1{c^2}\frac{\partial E}{\partial t}.$$
+  These are Maxwell's equations where the density of charge and the density of current are both $0$.
+
+  (a) Every component $f$ of $E$ and of $B$ satisfies $\dfrac{\partial^2f}{\partial t^2}=c^2\Bigl(\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}+\dfrac{\partial^2f}{\partial z^2}\Bigr)$.
+
+  (b) Let $h:\mathbb R\to\mathbb R$ have a continuous second derivative. Then $E=(0,h(x-ct),0)$ and $B=\bigl(0,0,\tfrac1c\,h(x-ct)\bigr)$ satisfy the four equations on $\mathbb R\times\mathbb R^3$. This is a wave of any shape that moves in the direction of $x$ with the speed $c$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.flux.edges
+  capability: read
+  reason: Know the four laws and what they say about edges.
+- atom: ana.forms.vector-fields
+  capability: read
+  reason: Know curl and divergence.
+relations:
+- relation: illuminates
+  target: ana.forms.maxwell
+  reason: There the laws hold with charges and currents, and no wave is derived.

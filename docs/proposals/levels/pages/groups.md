@@ -2464,7 +2464,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Afterwards the reader can* run four tests in a fixed order (prime power, twice an odd number, a forced Sylow subgroup, the factorial) and find the orders up to two hundred that pass them, $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$
    - *Needs* [Why are they all conjugate?](#sylow): The possible numbers.
    - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A proper subgroup of finite index $k$ puts a simple group into $S_k$.
-   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A group of prime power order has a centre, so it is simple only if its order is prime.
+   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A nontrivial group of prime power order has a nontrivial centre, so it is simple only if its order is prime.
    - *Helped by* [What are the groups of order $p^2q$?](#small-groups): The first orders in which elements are counted.
    - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): A simple group of order $30$ would need $44$ elements of orders $3$ and $5$, and there is no room. There you find the simplest such count. With more objects than boxes, some box holds at least two, because one box is at least average.
    - *Leads to* [What do ordinary integers know about a larger number?](numbers.md#whole-numbers): The sign of the permutation $x \mapsto tx$ is the determinant of its matrix. For numbers in a number field the determinant of $x \mapsto \alpha x$ is the norm, and it tells which whole numbers have a whole inverse.
@@ -2537,7 +2537,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Answer:* Enough to bound it. The order of a finite simple group with an involution $t$ is bounded in terms of the order of the centraliser of $t$ alone. So for a given group $C$ only finitely many finite simple groups have an involution whose centraliser is isomorphic to $C$, and one can begin to look for all of them.
    - *Opening:* In $A_5$ the centraliser of an involution has four elements. How large can a simple group be if its involutions commute with so little?
    - *Afterwards the reader can* show that the order of the centraliser of one involution bounds the order of a finite simple group
-   - *Afterwards the reader can* explain why the search for simple groups began with involutions
+   - *Afterwards the reader can* explain why centralisers of involutions were a starting point for the classification of the finite simple groups
    - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A proper subgroup of bounded index bounds the order of a simple group.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Classes are counted through centralisers.
    - *Leads to* [Which maps keep distances?](geometry.md#plane-motions): Two mirrors through one point make a rotation. There one sees how far mirrors reach. Every map of the plane that keeps all distances is made of at most three reflections.

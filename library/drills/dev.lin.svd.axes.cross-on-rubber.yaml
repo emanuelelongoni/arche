@@ -5,7 +5,7 @@ piles:
   show: 2
   place: before "How to find them"
   note: '*Write the vector in the first basis.* The square of the length of the image is the sum of the numbers $\sigma_i^2|c_i|^2$,
-    where the $c_i$ are the coordinates of the vector.'
+    one for each singular value, where the $c_i$ are the coordinates of the vector.'
   items:
   - id: dev.lin.svd.axes.cross-on-rubber/perpendicular-to-the-first
     marks: {purpose: lengths-from-singular-values, capability: apply, about: [lin.svd.norm, lin.svd.existence], needs: [],
@@ -44,7 +44,7 @@ piles:
     - 1
     - 3
     explanation: In the first, second and fourth matrix the vectors $e_1$ and $e_2$ go to perpendicular vectors of the lengths
-      $2$ and $1$, in some order. The third has the determinant $2$ too, but it sends $e_1$ to $e_1$ and $e_2$ to a vector
+      $2$ and $1$, in some order. The determinant of the third also has the absolute value $2$, but it sends $e_1$ to $e_1$ and $e_2$ to a vector
       whose length is $\sqrt5$, greater than $2$. The last has the determinant $1$, and the product of the singular values
       is the absolute value of the determinant.
     lean:
@@ -84,7 +84,7 @@ piles:
         the matrix.}
     form: choice
     many: true
-    question: Which statements are true for every square complex matrix $A$?
+    question: Which statements are true for every square complex matrix $A$ of size at least $1$?
     options:
     - Every eigenvalue $\lambda$ of $A$ satisfies $|\lambda| \le \sigma_1$.
     - $A$ is invertible exactly if $0$ is not a singular value.

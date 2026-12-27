@@ -35,7 +35,7 @@ Let $A$ be a real matrix with $n$ columns and $m$ rows, not $0$. Among all vecto
 
 [^exists]: Such a vector exists, because the length of $Av$ is a continuous function on the unit sphere, and the sphere is closed and bounded.
 
-What happens to a vector $w$ that is perpendicular to $v_1$? If $Aw$ had a part in the direction of $Av_1$, one could tilt $v_1$ a little towards $w$ and get a longer image.
+What happens to a vector $w$ that is perpendicular to $v_1$? If $Aw$ had a part in the direction of $Av_1$, one could tilt $v_1$ a little towards $w$ or towards $-w$ and get a longer image.
 
 :::pause
 Make this precise. Let $\langle v_1, w \rangle = 0$. For every number $\varepsilon$ we have $\|A(v_1 + \varepsilon w)\| \le \sigma_1\|v_1 + \varepsilon w\|$. Square both sides, and conclude that $\langle Av_1, Aw \rangle = 0$.
@@ -47,7 +47,9 @@ $$\begin{aligned} \sigma_1^2 + 2\varepsilon\langle Av_1, Aw \rangle &+ \varepsil
 So $2\varepsilon\langle Av_1, Aw \rangle \le \varepsilon^2\sigma_1^2\|w\|^2$ for every $\varepsilon$, positive or negative. Divide by $\varepsilon$ and let $\varepsilon$ go to $0$ from both sides. Then $\langle Av_1, Aw \rangle$ is at most $0$ and at least $0$.
 :::
 
-So everything perpendicular to $v_1$ goes to something perpendicular to $Av_1$. *Now the same question stands there again, in one dimension less.* Look at the space perpendicular to $v_1$, find the longest image there, and go on. When only vectors with the image $0$ are left, take any orthonormal basis of them.
+So everything perpendicular to $v_1$ goes to something perpendicular to $Av_1$. *Now the same question stands there again, in one dimension less.* Look at the space perpendicular to $v_1$, find the longest image there, and go on. When only vectors with the image $0$ are left, take any orthonormal basis of them. [For complex matrices][^complex-case] the same proof works.
+
+[^complex-case]: There the inequality holds with the real part of $\langle Av_1, Aw \rangle$, for real $\varepsilon$. So the real part is $0$. Now take $iw$ in place of $w$: the imaginary part is $0$ too.
 
 This gives perpendicular unit vectors $v_1, v_2, \dots$ with perpendicular images. Divide each image that is not $0$ by its length $\sigma_i$, and call the result $u_i$. If there are fewer than $m$ of them, [complete them to an orthonormal basis][^complete].
 
@@ -63,9 +65,9 @@ The number of $\sigma_i$ that are not $0$ is the rank of $A$. In matrix form, $A
 
 *So every matrix is a diagonal matrix, if one may choose an orthonormal basis before the map and another one after it.* No matrix is excluded. It need not be square, and it need not have an eigenvector.
 
-A vector $v = c_1v_1 + \cdots + c_nv_n$ goes to $c_1\sigma_1u_1 + c_2\sigma_2u_2 + \cdots$, and by Pythagoras
+A vector $v = c_1v_1 + \cdots + c_nv_n$ goes to $c_1\sigma_1u_1 + \cdots + c_p\sigma_pu_p$, and by Pythagoras
 
-$$\|Av\|^2 = \sigma_1^2|c_1|^2 + \sigma_2^2|c_2|^2 + \cdots$$
+$$\|Av\|^2 = \sigma_1^2|c_1|^2 + \cdots + \sigma_p^2|c_p|^2 .$$
 
 This formula answers every question about lengths.
 
@@ -83,14 +85,14 @@ This number is called the *operator norm* $\|A\|$. Moreover, for $1 \le k \le p 
 
 To look for the longest image is a good proof and a poor recipe. How can one calculate the $\sigma_i$?
 
-Lengths and angles after the map are inner products $\langle Ax, Ay \rangle$. Move one $A$ to the other side: they are $\langle A^*Ax, y \rangle$, where $A^*$ is [the transposed matrix, with conjugate entries][^star]. *So the square matrix $A^*A$ knows all lengths and angles after the map.*
+The inner products $\langle Ax, Ay \rangle$ of the images determine their lengths and, for real vectors, their angles. Move one $A$ to the other side: $\langle Ax, Ay \rangle = \langle A^*Ax, y \rangle$, where $A^*$ is [the transposed matrix, with conjugate entries][^star]. *So the square matrix $A^*A$ knows all lengths and angles after the map.*
 
 [^star]: For real matrices it is the transpose: [What is the adjoint of an operator?](/read/dev.lin.spectral.adjoint.tests-for-an-equation)
 
 :::pause
-Let $Av_i = \sigma_iu_i$ as above. What is $A^*Av_i$?
+Let the $v_i$ be as in the theorem. What is $A^*Av_i$?
 +++
-$\langle A^*Av_i, v_j \rangle = \langle Av_i, Av_j \rangle$. This is $\sigma_i^2$ for $i = j$, and $0$ otherwise. So $A^*Av_i = \sigma_i^2v_i$. The $v_i$ are eigenvectors of $A^*A$, and the eigenvalues are the squares of the singular values.
+$\langle A^*Av_i, v_j \rangle = \langle Av_i, Av_j \rangle$. This is $0$ for $i \ne j$, and it is $\sigma_i^2$ for $i = j \le p$. So $A^*Av_i = \sigma_i^2v_i$ for $i \le p$, and $A^*Av_i = 0$ for $i > p$, because then $Av_i = 0$. The $v_i$ are eigenvectors of $A^*A$. The eigenvalues are the squares $\sigma_1^2, \dots, \sigma_p^2$ and $n - p$ more zeros.
 :::
 
 :::atom lin.svd.uniqueness | The singular values are determined by the matrix
@@ -105,15 +107,15 @@ Find the eigenvectors and eigenvalues of $A^{\mathsf T}A$. Which cross stays a c
 $(1, 1)$ belongs to $45$, and $(1, -1)$ to $5$. So the singular values are $\sqrt{45}$ and $\sqrt5$. The images are $A(1, 1) = (3, 9)$ and $A(1, -1) = (3, -1)$, and $3 \cdot 3 - 9 \cdot 1 = 0$. They are perpendicular.
 :::
 
-The last sentence of the theorem has a nice reason. From $Av_i = \sigma_iu_i$ it follows that $A^*u_i = \sigma_iv_i$: [the adjoint goes back along the same axes][^back], and it stretches by the same numbers. It is not the inverse, which would divide by them.
+The last sentence of the theorem has a nice reason. For $i \le p$ it follows from $Av_i = \sigma_iu_i$ that $A^*u_i = \sigma_iv_i$: [the adjoint goes back along the same axes][^back], and it stretches by the same numbers. If $A$ is invertible, the inverse goes back too, but it divides by these numbers. So it is the adjoint exactly if all of them are $1$.
 
-[^back]: $\langle A^*u_i, v_j \rangle = \langle u_i, Av_j \rangle$ is $\sigma_i$ for $j = i$ and $0$ for all other $j$.
+[^back]: $\langle A^*u_i, v_j \rangle = \langle u_i, Av_j \rangle$ is $\sigma_i$ for $j = i$ and $0$ for all other $j$. If $m > p$, the $u_i$ with $i > p$ are perpendicular to all $Av_j$, so $A^*u_i = 0$ for them.
 
-One could also begin with $A^*A$ and use [the theorem on symmetric matrices](/read/dev.lin.spectral.symmetric.tilted-ellipse) to get the $v_i$ at once. Our proof did not need that theorem. It has looked for the longest image instead, and this tells what the numbers mean.
+For real $A$ one could also begin with $A^{\mathsf T}A$ and use [the theorem on symmetric matrices](/read/dev.lin.spectral.symmetric.tilted-ellipse) to get the $v_i$ at once. For complex $A$ one needs the same theorem for matrices with $B^* = B$. Our proof did not need that theorem. It has looked for the longest image instead, and this tells what the numbers mean.
 
 ## Not the eigenvalues
 
-A square matrix has eigenvalues, and an eigenvalue $\lambda$ also says how much a vector is stretched. So are the singular values just the numbers $|\lambda|$?
+A square matrix of size at least $1$ has eigenvalues, if one allows complex numbers, and an eigenvalue $\lambda$ also says how much a vector is stretched. So are the singular values just the numbers $|\lambda|$?
 
 :::atom lin.svd.false-absolute-eigenvalues | Too much to hope for
 The singular values of a square complex matrix are the absolute values of its eigenvalues, each taken as often as it is a root of the characteristic polynomial.
@@ -155,8 +157,8 @@ This was your description of one arm of the cross:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - For every real or complex matrix there is an orthonormal basis whose images are perpendicular to each other. One finds it by looking for the longest image again and again.
-- The lengths of these images are the singular values. They depend only on the matrix, and their squares are the largest eigenvalues of $A^*A$.
-- The largest singular value is the greatest stretching.
+- The first $p = \min(m, n)$ of the lengths of these images, in decreasing order, are the singular values. They depend only on the matrix, and their squares are the $p$ largest eigenvalues of $A^*A$.
+- If the matrix has at least one row and one column, the largest singular value is the greatest stretching.
 - Singular values are in general not the absolute values of the eigenvalues. Eigenvalues can be small while the matrix stretches a lot.
 :::
 
@@ -173,7 +175,7 @@ Let $A$ be a complex matrix of size two with the eigenvalues $\lambda_1, \lambda
 +++
 (a) $\sigma_1^2\sigma_2^2$ is the product of the eigenvalues of $A^*A$, so it is $\det A^*A = |\det A|^2 = |\lambda_1\lambda_2|^2$. Let $v$ be an eigenvector of length $1$ for $\lambda_i$. Then $|\lambda_i|^2 = \|Av\|^2 = \sigma_1^2|c_1|^2 + \sigma_2^2|c_2|^2$ with $|c_1|^2 + |c_2|^2 = 1$. This lies between $\sigma_2^2$ and $\sigma_1^2$.
 
-(b) For the matrix in the hint the squares of the singular values have the product $\lambda_1^2\lambda_2^2 = \sigma_1^2\sigma_2^2$ and the sum $\lambda_1^2 + \lambda_2^2 + x^2$. Two numbers are determined by their sum and their product. So we need $x^2 = \sigma_1^2 + \sigma_2^2 - \lambda_1^2 - \lambda_2^2$, and it remains to see that the right side is not negative. As the products are equal, it is $(\sigma_1 - \sigma_2)^2 - (\lambda_1 - \lambda_2)^2$. And $\sigma_1 - \sigma_2 \ge \lambda_1 - \lambda_2 \ge 0$. *So for numbers $\lambda_i \ge 0$ no other inequalities hold in general.*
+(b) For the matrix in the hint the squares of the singular values have the product $\lambda_1^2\lambda_2^2 = \sigma_1^2\sigma_2^2$ and the sum $\lambda_1^2 + \lambda_2^2 + x^2$. Two numbers are determined by their sum and their product. So we need $x^2 = \sigma_1^2 + \sigma_2^2 - \lambda_1^2 - \lambda_2^2$, and it remains to see that the right side is not negative. As the products are equal, it is $(\sigma_1 - \sigma_2)^2 - (\lambda_1 - \lambda_2)^2$. And $\sigma_1 - \sigma_2 \ge \lambda_1 - \lambda_2 \ge 0$. *So for numbers $\lambda_i \ge 0$ in decreasing order the conditions in (a) are not only necessary. They are also enough.*
 :::
 
 :::write same-up-to-turning proof | The same up to turning

@@ -117,7 +117,7 @@ So among all unbiased estimates that are linear in $Y$, the one by least squares
 
 When one looks for the best solution of a system without a solution, squares are [a choice][^earlier] that makes the calculation easy. Here they have a reason. The variance of a weighted sum of uncorrelated numbers with the same variance $\sigma^2$ is $\sigma^2$ times a sum of squares, and so it is a squared length in the sense of Pythagoras. *The right angle in the space of the data comes from errors that are uncorrelated and have the same variance.*
 
-[^earlier]: One could also make the sum of the errors without their signs least. As a rule this gives another line.
+[^earlier]: One could also take the residuals, the results minus the heights of the line, and make the sum of their absolute values least. As a rule this gives another line.
 
 ::drills shortest
 

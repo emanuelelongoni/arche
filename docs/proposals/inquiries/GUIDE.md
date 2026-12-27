@@ -31,7 +31,7 @@ It goes beyond the design. The design in `docs/proposals/levels/designs/<name>.y
 
 ## The files
 
-One folder for each inquiry, `full/<name>/`. Nobody else writes in it, and you write nowhere else. If something in `workshop/` stands in your way, say so in your pull request and help yourself inside your folder.
+One folder for each inquiry, `full/<name>/`, named after its design. Nobody else writes in it, and you write nowhere else. If something in `workshop/` stands in your way, say so in your pull request and help yourself inside your folder.
 
 | File | What it holds |
 |---|---|
@@ -89,9 +89,9 @@ What the reader has in hand at the end of a chapter.
 
 **Colour.** One dark colour for each inquiry, readable as text on white (contrast at least 4.5), not yet taken by another. In your pieces use `var(--you)` for what the reader moves, `var(--ink)`, `var(--quiet)`, and `var(--gold)` for what is found.
 
-**What the format does not have.** A sign for code: write a program in bold. A quotation that ends with a formula: the closing mark comes out as an opening one. Tables in Markdown: use an `array` in a formula. A long formula with `\qquad` between two parts breaks badly on a phone: put the parts under each other in `aligned`.
+**What the format does not have.** A sign for code: write a program in bold. A quotation that ends with a formula: the closing mark comes out as an opening one. Tables in Markdown: use an `array` in a formula. A long formula with `\qquad` between two parts breaks badly on a phone: put the parts under each other in `aligned`, in one column.
 
-**Pieces.** A piece is drawn once before it is on the page. So give colours by classes or `var(…)`, and do not read computed styles or sizes in the first drawing. Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `grip` (a point that can be pulled, or moved with the arrow keys), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its height does not change while one uses it, or the text under it jumps: keep room for the longest line, and measure the height in your script. The text may speak of a piece ("the piece finds no four of a kind"), because the reader has it in the hand. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
+**Pieces.** No function that `math.js` exports may be called `then`, or the module never finishes loading. Look at the edge of a pattern that should go on for ever: copies may be missing there. A piece is drawn once before it is on the page. So give colours by classes or `var(…)`, and do not read computed styles or sizes in the first drawing. Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `grip` (a point that can be pulled, or moved with the arrow keys), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its height does not change while one uses it, or the text under it jumps: keep room for the longest line, and measure the height in your script. The text may speak of a piece ("the piece finds no four of a kind"), because the reader has it in the hand. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
 
 ## The way to work
 

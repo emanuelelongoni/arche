@@ -5,11 +5,14 @@ namespace Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow1.Ta
 
 def dx (z : ℝ × ℝ) := 1.2 - (cos z.1 + cos (z.1+z.2))
 def dy (z : ℝ × ℝ) := 1.1 - (sin z.1 + sin (z.1+z.2))
+-- The two rows of the inverse in m1 send (dx,dy) to (dy,-dx-dy).
 def arm : ℕ → ℝ × ℝ
   | 0 => (0,π/2)
   | n+1 => let z := arm n; (z.1 + dy z, z.2 - dx z - dy z)
 
 def err (n : ℕ) := 250 * √(dx (arm n)^2 + dy (arm n)^2)
+-- Track the shoulder angle and the forearm angle relative to the vertical.
+-- This keeps both trigonometric arguments in the alternating-series range.
 def near (n : ℕ) (a t r : ℝ) : Prop :=
   |(arm n).1 - a| ≤ r ∧ |((arm n).1 + (arm n).2 - π/2) - t| ≤ r
 
@@ -33,6 +36,9 @@ lemma approx {x a r s c : ℝ} (h : |x-a| ≤ r) (ha : |a| ≤ 1)
   · exact (abs_sub_le _ (cos a) _).trans (add_le_add ((Real.abs_cos_sub_cos_le x a).trans h)
       ((abs_sub_le _ (cp a) _).trans (by linarith)))
 
+-- At centres a,t use sine/cosine estimates (s,c),(u,v). The residual
+-- lies within q of (x,y) in each coordinate. Test the squared error
+-- against the rounding endpoints l,j and propagate radius w to (b,m).
 lemma frame {n : ℕ} {a t r : ℝ} (h : near n a t r) (s c u v x y q b m w l j : ℝ)
     (hs : |sp a - s| + |a|^11 / 39916800 ≤ tol)
     (hc : |cp a - c| + |a|^10 / 3628800 ≤ tol)

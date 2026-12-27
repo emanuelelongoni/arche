@@ -78,11 +78,98 @@ theorem m8 :
     have := congrArg (fun X : M => X 0 1) he
     norm_num at this
 
-#check smul_right_injective
-#check ContDiffOn.contDiffAt
-#check Metric.isClosed_closedBall
-#check HasStrictFDerivAt.sub
-#check HasStrictFDerivAt.comp
-#check norm_sub_le
-#check norm_sub_le_iff
 
+noncomputable def step (f : E → E) (A : E ≃L[ℝ] E) (y x : E) := x + A.symm (y - f x)
+
+omit [NormedSpace ℝ E] in
+private theorem converge [CompleteSpace E] {r : ℝ} {a : E} (hr : 0 < r) (S : E → E)
+    (hm : MapsTo S (closedBall a r) (ball a r))
+    (hl : ∀ x ∈ closedBall a r, ∀ z ∈ closedBall a r, ‖S x - S z‖ ≤ ‖x-z‖/2) :
+    ∃ p ∈ closedBall a r, S p = p ∧
+      (∀ z ∈ closedBall a r, S z = z → z = p) ∧
+      ∀ z ∈ closedBall a r, Tendsto (fun n => S^[n] z) atTop (𝓝 p) := by
+  have H := hm.mono_right ball_subset_closedBall
+  have hc : ContractingWith (1/2 : ℝ≥0) (H.restrict S _ _) := by
+    refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun x z => ?_⟩
+    change dist (S x) (S z) ≤ ((↑((1:ℝ≥0)/2)):ℝ) * dist (x:E) (z:E)
+    push_cast
+    rw [dist_eq_norm, dist_eq_norm]
+    linarith [hl x x.property z z.property]
+  obtain ⟨p,hp,hfix,_⟩ := ContractingWith.exists_fixedPoint' isClosed_closedBall.isComplete H hc
+    (mem_closedBall_self hr.le) (edist_ne_top _ _)
+  change S p = p at hfix
+  have hu : ∀ z ∈ closedBall a r, S z = z → z = p := by
+    intro z hz h
+    have h' := hl z hz p hp
+    rw [h,hfix] at h'
+    exact sub_eq_zero.mp (norm_eq_zero.mp (by linarith [norm_nonneg (z-p)]))
+  refine ⟨p,hp,hfix,hu,fun z hz => ?_⟩
+  obtain ⟨w,hw,hw',ht,_⟩ := ContractingWith.exists_fixedPoint' isClosed_closedBall.isComplete H hc
+    hz (edist_ne_top _ _)
+  rw [hu w hw hw'] at ht
+  exact ht
+
+theorem m3 [CompleteSpace E] [Nontrivial E] {U : Set E} (hU : IsOpen U)
+    {a : E} (ha : a ∈ U) {f : E → E} (hf : ContDiffOn ℝ 1 f U) (A : E ≃L[ℝ] E)
+    (hd : HasFDerivAt f (A : E →L[ℝ] E) a) :
+    ∃ r : ℝ, 0 < r ∧ closedBall a r ⊆ U ∧
+      (∀ x ∈ closedBall a r, ∀ z ∈ closedBall a r,
+        ‖x-z‖ ≤ 2 * ‖A.symm.toContinuousLinearMap‖ * ‖f x - f z‖) ∧
+      ∀ y : E, ‖y - f a‖ < r / (2 * ‖A.symm.toContinuousLinearMap‖) →
+        let S := step f A y
+        MapsTo S (closedBall a r) (ball a r) ∧
+        (∀ x ∈ closedBall a r, ∀ z ∈ closedBall a r, ‖S x - S z‖ ≤ ‖x-z‖/2) ∧
+        (∀ x, S x = x ↔ f x = y) ∧
+        ∃ p ∈ closedBall a r, S p = p ∧ f p = y ∧
+          (∀ z ∈ closedBall a r, S z = z → z = p) ∧
+          (∀ z ∈ closedBall a r, f z = y → z = p) ∧
+          ∀ z ∈ closedBall a r, Tendsto (fun n => S^[n] z) atTop (𝓝 p) := by
+  let B := A.symm.toContinuousLinearMap
+  have hd' := (hf.contDiffAt (hU.mem_nhds ha)).hasStrictFDerivAt hd (by norm_num)
+  have h := (hasStrictFDerivAt_id (𝕜 := ℝ) a).sub (B.hasStrictFDerivAt.comp a hd')
+  have he : ContinuousLinearMap.id ℝ E - B.comp (A : E →L[ℝ] E) = 0 := by
+    ext x; simp [B]
+  rw [he] at h
+  obtain ⟨V,hV,hl⟩ := h.approximates_deriv_on_nhds (c := 1/2) (Or.inr (by norm_num))
+  obtain ⟨r,hr,hrV⟩ := nhds_basis_closedBall.mem_iff.mp (inter_mem hV (hU.mem_nhds ha))
+  have h0 (x) (hx : x ∈ closedBall a r) (z) (hz : z ∈ closedBall a r) :
+      ‖x - B (f x) - (z - B (f z))‖ ≤ ‖x - z‖ / 2 := by
+    simpa [div_eq_mul_inv, mul_comm] using hl x (hrV hx).1 z (hrV hz).1
+  refine ⟨r,hr,fun x hx => (hrV hx).2,?_,?_⟩
+  · intro x hx z hz
+    have heq : x-z = x - B (f x) - (z - B (f z)) + B (f x - f z) := by
+      rw [map_sub]; abel
+    have hp := norm_add_le (x - B (f x) - (z - B (f z))) (B (f x - f z))
+    rw [← heq] at hp
+    change ‖x-z‖ ≤ 2 * ‖B‖ * ‖f x - f z‖
+    linarith [B.le_opNorm (f x - f z), h0 x hx z hz]
+  intro y hy
+  let S := step f A y
+  have hs (x : E) : S x = x + B (y - f x) := rfl
+  have hlip : ∀ x ∈ closedBall a r, ∀ z ∈ closedBall a r, ‖S x - S z‖ ≤ ‖x-z‖/2 := by
+    intro x hx z hz
+    rw [show S x - S z = x - B (f x) - (z - B (f z)) by rw [hs,hs,map_sub,map_sub]; abel]
+    exact h0 x hx z hz
+  have hB : 0 < ‖B‖ := by
+    apply norm_pos_iff.mpr
+    obtain ⟨x,hx⟩ := exists_ne (0:E)
+    intro h'
+    have h'' := DFunLike.congr_fun h' x
+    exact hx (A.symm.injective (by simpa [B] using h''))
+  have hm : MapsTo S (closedBall a r) (ball a r) := by
+    intro x hx
+    have heq : S x - a = S x - S a + B (y - f a) := by rw [hs a]; abel
+    rw [mem_ball, dist_eq_norm, heq]
+    apply (norm_add_le _ _).trans_lt
+    have hl' := hlip x hx a (mem_closedBall_self hr.le)
+    rw [mem_closedBall, dist_eq_norm] at hx
+    change ‖y - f a‖ < r / (2 * ‖B‖) at hy
+    linarith [(lt_div_iff₀ (by positivity : 0 < 2 * ‖B‖)).mp hy, B.le_opNorm (y - f a)]
+  have hequiv (x : E) : S x = x ↔ f x = y := by
+    simp [S, step, sub_eq_zero]
+    <;> exact eq_comm
+  obtain ⟨p,hp,hfix,hu,ht⟩ := converge hr S hm hlip
+  exact ⟨hm,hlip,hequiv,p,hp,hfix,(hequiv p).mp hfix,hu,
+    fun z hz hz' => hu z hz ((hequiv z).mpr hz'),ht⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow1.Inverse

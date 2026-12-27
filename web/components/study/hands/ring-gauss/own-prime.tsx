@@ -141,7 +141,7 @@ export default function OwnPrime({ show = "world" }: { show?: "world" | "factor"
         The numbers <i>x</i> + <i>y</i>i modulo {scrub}. Pull the point to any of them.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${S} ${S}`} className="art art--square" role="img" aria-label={`${p * p} numbers. ${a === null ? "Each except 0 has an inverse." : "The hollow ones have no inverse."}`}>
+        <svg ref={svg} viewBox={`0 0 ${S} ${S}`} className="art art--square" role="group" aria-label={`${p * p} numbers. ${a === null ? "Each except 0 has an inverse." : "The hollow ones have no inverse."}`}>
           {all.map((v) => all.map((u) => <circle key={`${u},${v}`} cx={at(u)} cy={S - at(v)} r={Math.min(7, D * 0.3)} className={(u * u + v * v) % p ? "rq-dot" : "rq-zero"} />))}
           <Grip svg={svg} x={at(x)} y={S - at(y)} now={y * p + x} says={say(GAUSS, [x, y])} kind="a" label="A number modulo p" move={(u, v) => put(Math.round((u - 20) / D - 0.5), Math.round((S - v - 20) / D - 0.5))} nudge={(d, up) => put(x + (up ? 0 : d), y + (up ? d : 0))} />
         </svg>

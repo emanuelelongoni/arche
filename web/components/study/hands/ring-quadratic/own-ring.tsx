@@ -94,7 +94,7 @@ export default function OwnRing({ show = "divide" }: { show?: "divide" | "size" 
       </p>
       <Choose names={["without the middles", "with the middles"]} at={fine ? 1 : 0} on={(i) => own.set({ fine: !!i })} label="Which grid" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={size ? `${few.length} numbers have a norm of at most 3` : `The distance from the quotient to the grid is ${dec(Math.sqrt(d2))}`}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={size ? `${few.length} numbers have a norm of at most 3` : `The distance from the quotient to the grid is ${dec(Math.sqrt(d2))}`}>
           <clipPath id={`rq-${show}`}>
             <rect width={W} height={H} rx={14} />
           </clipPath>

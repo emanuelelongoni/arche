@@ -47,7 +47,7 @@ export default function Lake() {
         label="Where to look"
       />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={`Around ${say(GAUSS, w)} there is no stone nearer than the square root of ${d2}`}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={`Around ${say(GAUSS, w)} there is no stone nearer than the square root of ${d2}`}>
           <clipPath id="rq-lake">
             <rect width={W} height={H} rx={14} />
           </clipPath>

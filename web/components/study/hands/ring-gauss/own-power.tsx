@@ -33,7 +33,7 @@ export default function OwnPower() {
     <>
       <Choose names={PRIMES.map((q) => `modulo ${q}`)} at={PRIMES.indexOf(p)} on={(i) => { const q = PRIMES[i]; const m = Math.floor(q / 2); choose(q); put([clamp(z[0], q === 2 ? 0 : -m, m), clamp(z[1], q === 2 ? 0 : -m, m)]); }} label="The prime number" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${S} ${S}`} className="art art--square" role="img" aria-label={`The powers of ${name}: ${powers.map((w) => say(GAUSS, w)).join(", ")}`}>
+        <svg ref={svg} viewBox={`0 0 ${S} ${S}`} className="art art--square" role="group" aria-label={`The powers of ${name}: ${powers.map((w) => say(GAUSS, w)).join(", ")}`}>
           <path className="guide" d={`M10 ${at([0, 0])[1]}H${S - 10}`} />
           {all.map((y) => all.map((x) => <circle key={`${x},${y}`} cx={at([x, y])[0]} cy={at([x, y])[1]} r={Math.min(5, D * 0.2)} className="rq-dot" />))}
           <path className="rq-path" d={`M${powers.map((w) => at(w).join(" ")).join("L")}`} />

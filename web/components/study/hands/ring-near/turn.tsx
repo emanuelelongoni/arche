@@ -40,7 +40,7 @@ export default function Turn() {
     <>
       <p>Carry the arrow once around the circle, and look at it when you are back on the right.</p>
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={`The arrow after ${dec(rounds)} turns`}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={`The arrow after ${dec(rounds)} turns`}>
           <circle cx={CX} cy={CY} r={R} className="rn-circle" />
           {trail.map((a) => (
             <path key={a} className="rn-trail" d={`M${along(a, -ARM)}L${along(a, ARM)}`} />

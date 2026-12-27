@@ -47,7 +47,7 @@ export default function OwnGame({ show = "name" }: { show?: "name" | "answer" })
       <p>{mine ? "Now you answer. Choose what I name, and pull your number to a good place." : "Name a number of I: pull the green point. I answer with the orange ring."}</p>
       {mine && <Choose names={GIVEN.map((g) => say(R5, g))} at={GIVEN.findIndex((g) => g.join() === a.join())} on={(i) => own.set({ a: GIVEN[i] })} label="The number that was named" />}
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={!mine ? "The multiples of your number among the numbers of I" : won ? "All numbers of I are reached" : "Not all numbers of I are reached"}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={!mine ? "The multiples of your number among the numbers of I" : won ? "All numbers of I are reached" : "Not all numbers of I are reached"}>
           <path className="guide" d={`M8 ${H / 2}H${W - 8}M${W / 2} 8V${H - 8}`} />
           {POINTS.map((p) => (
             <circle key={p.join()} cx={at(p)[0]} cy={at(p)[1]} r={holds(J, p) ? 5.5 : 4} className={holds(J, p) ? "rq-on" : "rn-miss"} />

@@ -257,12 +257,12 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [Which subgroups does a quotient have?](#homs): The law passes to quotients.
    - *Needs* [What does dividing out the kernel leave?](#homs): The last step takes a homomorphism onto $C_p \times C_p$, and the subgroups that contain its kernel.
    - *Needs* [How large is a product of two subgroups?](#fibres): The size of a product of two subgroups.
-   - *Needs* [When do two matrices describe the same operator?](rings.md#pid-modules): A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
+   - *Needs* [How does a matrix describe an abelian group?](#fg-abelian): A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
    - *Needs* [What does a set of elements generate?](#subgroups): What commutes with the generators commutes with everything they generate.
    - *Leads to* [Which pictures are forbidden?](algebra.md#lattices): Whether a lattice obeys this law can be read from two small pictures that must not occur in it.
    - *For the writer:* The proof first puts two intersections into the centraliser of $a$. Say there that the elements which commute with $a$ form a subgroup.
 6. **Which families of subgroups are closed under intersection and join?** *(tangent)* **Exists:** `dev.grp.order.normal-subgroup-lattice.which-survive`. 4 atoms.
-   - *Answer:* The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite subgroups and abelian ones survive intersection but not the join: two of them can generate a group that is infinite, or not abelian.
+   - *Answer:* The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. The intersection of one or more finite subgroups is finite, and that of one or more abelian subgroups is abelian. The join is different: two finite subgroups can generate an infinite group, and two abelian ones a group that is not abelian.
    - *Opening:* Two subgroups have a certain property. Has it also the subgroup that they generate? Ask this for being normal, being of finite index, being finite and being abelian.
    - *Afterwards the reader can* prove that a family of subgroups is closed under joins, or give two members whose join falls out
    - *Afterwards the reader can* bound the index of an intersection
@@ -272,7 +272,7 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [Which subgroups does a quotient have?](#homs): Images and preimages of subgroups.
    - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A subgroup of finite index contains a normal one of finite index.
    - *Needs* [How do indices multiply and intersect?](#index): The index of an intersection is at most the product of the indices.
-   - *Leads to* [How few open sets does one have to name?](topology.md#without-distance): Open sets allow only finitely many intersections as well. The cosets of the subgroups of finite index are a base of a topology on the group.
+   - *Leads to* [How few open sets does one have to name?](topology.md#without-distance): The intersection of finitely many open sets is open, and that of infinitely many need not be. In the same way infinitely many subgroups of finite index can have an intersection of infinite index. The cosets of the subgroups of finite index are a base of a topology on the group.
    - *Leads to* [When can a map be undone as well as possible?](algebra.md#two-orders): The sentence $f(A) \subseteq B$ if and only if $A \subseteq f^{-1}(B)$ was enough to show that images respect joins. There the same argument covers rounding down and "if, then", and one learns when a map that respects joins must have such a partner.
    - *For the writer:* The selected proof on finite index settles the normal subgroup inside. For the intersection send $g(H \cap K)$ to the pair $(gH, gK)$, which loses nothing.
 

@@ -22,7 +22,7 @@ Which pairs of eigenvalues can $A + B$ have? Could one of them be $5$?
 
 A symmetric matrix with two rows is a multiple of the identity and a rest:
 
-$$\begin{pmatrix} m + x & y \\ y & m - x \end{pmatrix} = m \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \begin{pmatrix} x & y \\ y & -x \end{pmatrix} .$$
+$$\begin{aligned} & \begin{pmatrix} m + x & y \\ y & m - x \end{pmatrix} \\[4pt] & \quad = m \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \begin{pmatrix} x & y \\ y & -x \end{pmatrix} . \end{aligned}$$
 
 :::pause
 Square the second matrix. What are the eigenvalues of the first one?
@@ -64,14 +64,14 @@ Compare $\langle (A + B)u, u \rangle$ with $\langle Au, u \rangle$ for one unit 
 +++
 For every unit vector
 
-$$\langle Au, u \rangle + \lambda_n(B) \le \langle (A + B)u, u \rangle \le \langle Au, u \rangle + \lambda_1(B) .$$
+$$\begin{aligned} \langle Au, u \rangle + \lambda_n(B) &\le \langle (A + B)u, u \rangle \\ &\le \langle Au, u \rangle + \lambda_1(B) . \end{aligned}$$
 
 If all values on a subspace rise by at least $\lambda_n(B)$ and at most $\lambda_1(B)$, then so does the least of them. This holds on every subspace of dimension $k$, and so also for the largest of the least values. This one is $\lambda_k$.
 :::
 
 That is the whole proof. For all $k$
 
-$$\lambda_k(A) + \lambda_n(B) \le \lambda_k(A + B) \le \lambda_k(A) + \lambda_1(B) .$$
+$$\begin{aligned} \lambda_k(A) + \lambda_n(B) &\le \lambda_k(A + B) \\ &\le \lambda_k(A) + \lambda_1(B) . \end{aligned}$$
 
 If $\|B\|$ denotes the largest $|\lambda_l(B)|$, this says that *no eigenvalue moves further than the push*:
 
@@ -106,7 +106,7 @@ Which eigenvalue of $A + B$ does this bound? On the span of the first $k$ eigenv
 +++
 Three subspaces of a space of dimension $n$ share a vector other than $0$ if their dimensions add up to more than $2n$. Here the sum is
 
-$$(n - i + 1) + (n - j + 1) + k = 2n + 2 + k - i - j .$$
+$$\begin{aligned} & (n - i + 1) + (n - j + 1) + k \\ & \quad = 2n + 2 + k - i - j . \end{aligned}$$
 
 This is more than $2n$ for $k = i + j - 1$. If there is an eigenvalue with this number, that is, if $i + j - 1 \le n$, then at the common unit vector the value is at least $\lambda_{i + j - 1}(A + B)$ and at most $\lambda_i(A) + \lambda_j(B)$.
 :::
@@ -149,9 +149,9 @@ Which step of the proof fails? The value $\langle Nu, u \rangle$ is no longer an
 
 And the eigenvectors of a symmetric matrix? Do they also move only a little? Let us walk through a family of matrices,
 
-$$M_t = \begin{pmatrix} t & c \\ c & -t \end{pmatrix}, \qquad \text{with the eigenvalues } \sqrt{t^2 + c^2} \text{ and } -\sqrt{t^2 + c^2} ,$$
+$$M_t = \begin{pmatrix} t & c \\ c & -t \end{pmatrix},$$
 
-and let $t$ run from $-1$ to $1$, with a fixed small number $c > 0$.
+with the eigenvalues $\sqrt{t^2 + c^2}$ and $-\sqrt{t^2 + c^2}$, and let $t$ run from $-1$ to $1$, with a fixed small number $c > 0$.
 
 ::live lin-perturb/pass
 
@@ -172,7 +172,7 @@ What is the largest value of $\langle Bu, u \rangle$ on unit vectors? Then eithe
 
 *With two subspaces.* Let $U$ be spanned by orthonormal eigenvectors of $A + B$ for its first $k$ eigenvalues, and $W$ by orthonormal eigenvectors of $A$ for its last $n - k + 1$ eigenvalues. The dimensions add up to $n + 1$, so $U$ and $W$ share a unit vector $u$. For it
 
-$$\lambda_k(A + B) \le \langle (A + B)u, u \rangle = \langle Au, u \rangle + \langle Bu, u \rangle \le \lambda_k(A) + \lambda_1(B) .$$
+$$\begin{aligned} \lambda_k(A + B) &\le \langle (A + B)u, u \rangle \\ &= \langle Au, u \rangle + \langle Bu, u \rangle \\ &\le \lambda_k(A) + \lambda_1(B) . \end{aligned}$$
 :::
 
 ## What to take with you
@@ -202,7 +202,7 @@ $A + B$ has no inverse if and only if one of its eigenvalues is $0$. How far has
 +++
 (a) The eigenvalues of $A$ are $3$, for $(1, 1)$, and $-1$, for $(1, -1)$. To lift $-1$ to $0$ and to leave the rest alone, take
 
-$$B = \frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}, \qquad A + B = \frac32\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} .$$
+$$\begin{aligned} B &= \frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}, \\ A + B &= \frac32\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} . \end{aligned}$$
 
 The eigenvalues of $B$ are $1$ and $0$, so $\|B\| = 1$. By (b) nothing smaller will do.
 

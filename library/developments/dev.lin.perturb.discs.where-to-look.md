@@ -63,7 +63,7 @@ This says that $\lambda$ lies in a disc around $a_{ii}$. Its radius is the sum o
 :::atom lin.positive.gershgorin | Gershgorin's discs
 Let $A = (a_{ij})$ be a complex matrix with $n$ rows and $n$ columns, and let $r_i = \sum_{j \ne i} |a_{ij}|$. Every eigenvalue of $A$ lies in at least one of the discs
 
-$$\{z \in \mathbb{C} : |z - a_{ii}| \le r_i\} \qquad (i = 1, \dots, n) .$$
+$$\{z \in \mathbb{C} : |z - a_{ii}| \le r_i\}, \quad i = 1, \dots, n .$$
 
 The same holds with the sums over the columns in place of the rows.
 :::

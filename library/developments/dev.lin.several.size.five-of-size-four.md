@@ -81,7 +81,7 @@ Over the complex numbers the condition on the polynomials is always satisfied. F
 
 Let $A$ be a space of matrices of size $n$, any two of which commute. We may assume that all of them are upper triangular. We show that $A$ has at most the dimension
 
-$$a_n = \Bigl\lfloor \frac{n^2}4 \Bigr\rfloor + 1, \qquad a_1, a_2, a_3, \dots = 1,\ 2,\ 3,\ 5,\ 7,\ 10,\ 13,\ \dots$$
+$$\begin{gathered} a_n = \Bigl\lfloor \frac{n^2}4 \Bigr\rfloor + 1, \\ a_1, a_2, a_3, \dots = 1,\ 2,\ 3,\ 5,\ 7,\ 10,\ 13,\ \dots \end{gathered}$$
 
 :::pause
 By how much does this number grow from $n - 1$ to $n$? What becomes of an upper triangular matrix, and of a product of two, if one removes the first row and the first column?

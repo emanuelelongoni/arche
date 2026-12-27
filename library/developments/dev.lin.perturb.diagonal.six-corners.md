@@ -57,7 +57,7 @@ where $u_1, \dots, u_k$ runs through the orthonormal systems with $k$ vectors.
 :::pause
 Why is a sum $\sum_j w_j\lambda_j$ with $0 \le w_j \le 1$ and $\sum_j w_j = k$ at most $\lambda_1 + \dots + \lambda_k$? Measure all eigenvalues from $\lambda_k$.
 +++
-$$\sum_j w_j\lambda_j - k\lambda_k = \sum_j w_j(\lambda_j - \lambda_k) \le \sum_{j \le k} (\lambda_j - \lambda_k) .$$
+$$\begin{aligned} \sum_j w_j\lambda_j - k\lambda_k &= \sum_j w_j(\lambda_j - \lambda_k) \\ &\le \sum_{j \le k} (\lambda_j - \lambda_k) . \end{aligned}$$
 
 For $j > k$ the terms are at most $0$, and we may leave them out. For $j \le k$ they are at least $0$, and the weight $1$ makes them largest.
 :::
@@ -73,7 +73,7 @@ Now the other direction. The eigenvalues are $6, 2, 1$, and we want a matrix. Be
 [^bars]: ![bars]
   From $6, 2, 1$ to $5, 3, 1$ and then to $3, 3, 3$. In each step one entry gives something to a smaller one.
 
-$$e_1' = \cos\varphi\, e_1 + \sin\varphi\, e_2, \qquad e_2' = -\sin\varphi\, e_1 + \cos\varphi\, e_2 .$$
+$$\begin{aligned} e_1' &= \cos\varphi\, e_1 + \sin\varphi\, e_2, \\ e_2' &= -\sin\varphi\, e_1 + \cos\varphi\, e_2 . \end{aligned}$$
 
 :::pause
 What stands on the new diagonal? For which angle is it $5, 3, 1$?
@@ -164,7 +164,7 @@ Expand $e_1, \dots, e_k$ in an orthonormal basis of eigenvectors. Which weight d
 +++
 Let $v_1, \dots, v_n$ be orthonormal eigenvectors. Then $d_i = \langle Ae_i, e_i \rangle = \sum_j \langle e_i, v_j \rangle^2\lambda_j$. So $d_1 + \dots + d_k = \sum_j w_j\lambda_j$ with $w_j = \sum_{i \le k} \langle e_i, v_j \rangle^2$. We have $0 \le w_j \le \sum_{i \le n} \langle e_i, v_j \rangle^2 = \|v_j\|^2 = 1$, and $\sum_j w_j = \sum_{i \le k} \|e_i\|^2 = k$. So
 
-$$\sum_j w_j\lambda_j - k\lambda_k = \sum_j w_j(\lambda_j - \lambda_k) \le \sum_{j \le k} (\lambda_j - \lambda_k) = \lambda_1 + \dots + \lambda_k - k\lambda_k ,$$
+$$\begin{aligned} \sum_j w_j\lambda_j - k\lambda_k &= \sum_j w_j(\lambda_j - \lambda_k) \\ &\le \sum_{j \le k} (\lambda_j - \lambda_k) \\ &= \lambda_1 + \dots + \lambda_k - k\lambda_k , \end{aligned}$$
 
 because for $j > k$ the terms are at most $0$, and for $j \le k$ the factor $\lambda_j - \lambda_k$ is at least $0$ and $w_j \le 1$.
 :::

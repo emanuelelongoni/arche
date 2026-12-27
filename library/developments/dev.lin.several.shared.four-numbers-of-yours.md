@@ -33,7 +33,7 @@ Which exchange belongs to the letter $d$? How can one write $M$ with $P$ and $Q$
 +++
 The letter $d$ exchanges the first with the fourth and the second with the third. This is what one gets by doing $P$ and $Q$ one after the other, in either order. So
 
-$$M = a + bP + cQ + dPQ, \qquad PQ = QP .$$
+$$\begin{gathered} M = a + bP + cQ + dPQ, \\ PQ = QP . \end{gathered}$$
 :::
 
 The vector $(1, -1, 1, -1)$ is an eigenvector of $P$ for $-1$ and of $Q$ for $1$. So it is one of $M$, for the eigenvalue $a - b + c - d$. The three others are also common eigenvectors of $P$ and $Q$, each with its own pair of signs. *Not the numbers make the eigenvectors, but the two exchanges, and these were there all the time.*
@@ -108,7 +108,7 @@ The descent treats the operators one after the other. One can also treat them al
 :::pause
 Now split for $P$ and $Q$ at the same time. Multiply $1 = \frac12(1 + P) + \frac12(1 - P)$ with the same line for $Q$. Why does each of the four terms send $w$ to a common eigenvector or to $0$?
 +++
-$$1 = \tfrac14(1 + P)(1 + Q) + \tfrac14(1 - P)(1 + Q) + \tfrac14(1 + P)(1 - Q) + \tfrac14(1 - P)(1 - Q) .$$
+$$\begin{aligned} 1 = {} & \tfrac14(1 + P)(1 + Q) + \tfrac14(1 - P)(1 + Q) \\ & {} + \tfrac14(1 + P)(1 - Q) + \tfrac14(1 - P)(1 - Q) . \end{aligned}$$
 
 Since $P^2 = 1$, we have $P(1 \pm P) = \pm(1 \pm P)$. The factors can be exchanged, because $P$ and $Q$ commute. So $P$ and $Q$ only change the sign of each term.
 :::

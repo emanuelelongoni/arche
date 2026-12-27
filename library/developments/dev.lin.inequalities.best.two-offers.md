@@ -22,14 +22,14 @@ Is the baker right? How could one be sure, without trying all possibilities?
 
 Let $x_1$ be the trays of bread and $x_2$ the trays of cake. The conditions are
 
-$$x_1 + x_2 \le 4, \qquad x_1 + 3x_2 \le 6, \qquad x_1, x_2 \ge 0 ,$$
+$$\begin{aligned} x_1 + x_2 &\le 4, \\ x_1 + 3x_2 &\le 6, \\ x_1, x_2 &\ge 0 , \end{aligned}$$
 
 and $3x_1 + 5x_2$ is to become as large as possible.
 
 :::pause
 Add twice the first condition and once the second. What do you see?
 +++
-$$3x_1 + 5x_2 = 2(x_1 + x_2) + (x_1 + 3x_2) \le 2 \cdot 4 + 6 = 14 .$$
+$$\begin{aligned} 3x_1 + 5x_2 &= 2(x_1 + x_2) + (x_1 + 3x_2) \\ &\le 2 \cdot 4 + 6 = 14 . \end{aligned}$$
 
 This holds for every possible plan. The baker's plan reaches $14$, and so nothing is better.
 :::
@@ -68,7 +68,7 @@ At the prices $2$ and $1$ the baker gets $14$ for everything, as much as from th
 
 Now in general. Let $A$ be a real matrix with $m$ rows and $n$ columns, $b$ a column of length $m$ and $c$ a column of length $n$. For columns, $x \ge 0$ means that no entry is negative. The plans and the prices form the sets
 
-$$X = \{x \ge 0 : Ax \le b\}, \qquad Y = \{y \ge 0 : A^{\mathsf T}y \ge c\} .$$
+$$\begin{aligned} X &= \{x \ge 0 : Ax \le b\}, \\ Y &= \{y \ge 0 : A^{\mathsf T}y \ge c\} . \end{aligned}$$
 
 For $x \in X$ and $y \in Y$ we have, as in the bakery,
 

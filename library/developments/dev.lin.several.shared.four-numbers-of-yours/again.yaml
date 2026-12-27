@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Three exchanges
+  ask: 'The rows of a matrix are $(a, b, c, d)$, $(b, a, d, c)$, $(c, d, a, b)$, $(d, c, b, a)$. Which vectors are eigenvectors for all $a, b, c, d$, and why?'
+  say: 'The matrix is $a + bP + cQ + dPQ$. $P$ exchanges the coordinates within the two halves, and $Q$ exchanges the halves. The four vectors $(1, 1, 1, 1)$, $(1, -1, 1, -1)$, $(1, 1, -1, -1)$, $(1, -1, -1, 1)$ are eigenvectors of $P$ and of $Q$.'
+- part: Commuting means keeping
+  ask: 'What does an operator $S$ that commutes with $T$ do to an eigenvector of $T$?'
+  say: 'It sends it to $0$ or to an eigenvector of $T$ for the same eigenvalue, because $T(Sv) = S(Tv) = \lambda Sv$. If the eigenspace is a line, the vector is an eigenvector of $S$ too.'
+- part: Descending into the eigenspaces
+  ask: 'How does one find a common basis of eigenvectors for commuting diagonalisable operators on a space of finite dimension?'
+  say: 'If one of them, $T$, is not a multiple of the identity, the space is the direct sum of the eigenspaces of $T$, which are smaller. All the others keep them, still commute there and are still diagonalisable there. So one goes on in each of them.'
+- part: Splitting a vector
+  ask: '$P^2 = Q^2 = 1$ and $PQ = QP$, over the real numbers. How does one write any vector as a sum of common eigenvectors, by a formula?'
+  say: 'With $1 = \frac12(1 + P) + \frac12(1 - P)$ and the same for $Q$. The product of the two sums has the four terms $\frac14(1 \pm P)(1 \pm Q)$. Each of them sends a vector to $0$ or to a common eigenvector.'
+- part: Where it can fail
+  ask: '$S$ commutes with $T$, and $T$ commutes with $S^\prime$. Must $S$ and $S^\prime$ commute?'
+  say: 'No. If $T$ is the identity, nothing follows. It is true if $T$ has $n$ different eigenvalues in a space of dimension $n$. Then $S$ and $S^\prime$ are diagonal in a basis of eigenvectors of $T$.'

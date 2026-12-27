@@ -1,0 +1,43 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that commuting diagonalisable operators have a common basis of eigenvectors, drawn as two stems. The left one descends into
+  the eigenspaces of one operator, which the others keep. The right one multiplies the projections onto the eigenspaces, which are polynomials
+  in the operators. Both stand on operators that commute and are diagonalisable.
+caption: 'On the left commuting keeps the spaces, on the right it lets the factors change places. Finite dimension ends the descent and makes a choice of finitely many operators enough.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 490, narrow: 584}
+rooms:
+  goal:
+    text: 'a basis of<br>common eigenvectors'
+    wide: [50, 50, 44, 84]
+    narrow: [50, 48, 70, 84]
+    tone: goal
+  descend:
+    text: '**Descend**<br>in each eigenspace<br>ask again'
+    wide: [22, 200, 34, 112]
+    narrow: [21, 206, 39, 126]
+  multiply:
+    text: '**Multiply**<br>the identity is a sum<br>of products'
+    wide: [78, 200, 34, 112]
+    narrow: [79, 206, 39, 126]
+  keep:
+    text: 'what commutes<br>with $T$ keeps its<br>eigenspaces'
+    wide: [22, 376, 34, 112]
+    narrow: [21, 420, 39, 126]
+  poly:
+    text: 'the projections<br>are polynomials<br>in $T$'
+    wide: [78, 376, 34, 112]
+    narrow: [79, 420, 39, 126]
+  ground:
+    text: 'finite dimension, each operator<br>diagonalisable, any two commute'
+    wide: [50, 564, 56, 90]
+    narrow: [50, 664, 84, 92]
+    tone: ground
+struts:
+  - [descend, goal, 14, -20]
+  - [multiply, goal, 14, 20]
+  - [keep, descend, 14, 0]
+  - [poly, multiply, 14, 0]
+  - [ground, keep, 14, -16]
+  - [ground, poly, 14, 16]

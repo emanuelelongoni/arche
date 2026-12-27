@@ -1,0 +1,70 @@
+owner: dev.lin.several.shared.four-numbers-of-yours
+piles:
+- name: keeping
+  title: What is kept
+  show: 1
+  place: before "Descending into the eigenspaces"
+  note: '*Spaces, not vectors.* What commutes with an operator keeps its eigenspaces as a whole. Only on a line does this say what happens to a single vector.'
+  items:
+  - id: dev.lin.several.shared.four-numbers-of-yours/what-follows
+    marks: {purpose: kept-eigenspaces, capability: explain, about: [lin.operator.simultaneous], needs: [], world: operators, load: 2, belief: An eigenvector of one of two commuting operators is an eigenvector of the other.}
+    form: choice
+    many: true
+    question: Let $S$ and $T$ be operators on a real vector space with $ST = TS$, and let $v \ne 0$ be a vector with $Tv = 3v$. Which statements always hold?
+    options:
+    - $T(Sv) = 3Sv$
+    - $Sv = 3v$
+    - $v$ is an eigenvector of $S$.
+    - If the solutions of $Tw = 3w$ form a line, $v$ is an eigenvector of $S$.
+    - $S$ maps the kernel of $T$ into itself.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: $T(Sv) = S(Tv) = 3Sv$. So $Sv$ lies in the eigenspace of $T$ for $3$. If this is a line, $Sv$ is a multiple of $v$. If not, $v$ can be moved within it. With $T = 3$ every $S$ commutes, and then $v$ need not be an eigenvector of $S$. The kernel of $T$ is the space of the solutions of $Tw = 0w$, and $S$ keeps it for the same reason.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.several.shared.four-numbers-of-yours/which-pairs
+    marks: {purpose: common-basis-or-not, capability: apply, about: [lin.operator.simultaneous], needs: [], world: matrices, load: 2, belief: Two commuting matrices always share a basis of eigenvectors.}
+    form: choice
+    many: true
+    question: Which pairs of real matrices share a basis of eigenvectors of $\mathbb{R}^2$?
+    options:
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $\begin{pmatrix} 2 & 5 \\ 5 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix}$ and $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    explanation: The second matrix of the first pair is $2 + 5P$ with the exchange $P$, so $(1, 1)$ and $(1, -1)$ are eigenvectors of both. In the last pair every vector other than $0$ is an eigenvector of the first matrix. The second pair does not commute. In the third pair the matrices commute, but the first one has only one line of eigenvectors.
+    lean: {status: open, scope: To be written.}
+- name: parts
+  title: The parts of a vector
+  show: 1
+  place: before "Where it can fail"
+  note: '*An average with signs.* The signs of the eigenvector are also the signs in the average. One needs no equations.'
+  items:
+  - id: dev.lin.several.shared.four-numbers-of-yours/one-factor
+    marks: {purpose: split-by-signs, capability: apply, about: [lin.operator.simultaneous], needs: [], world: vectors, load: 1}
+    form: numbers
+    question: Write $(7, 3, 1, 5)$ as a combination of $(1, 1, 1, 1)$, $(1, -1, 1, -1)$, $(1, 1, -1, -1)$ and $(1, -1, -1, 1)$. Which are the first and the last factor?
+    rows:
+    - factor of $(1, 1, 1, 1)$
+    - factor of $(1, -1, -1, 1)$
+    answer:
+    - 4
+    - 2
+    explanation: $\frac14(7 + 3 + 1 + 5) = 4$ and $\frac14(7 - 3 - 1 + 5) = 2$. The two others are $\frac14(7 - 3 + 1 - 5) = 0$ and $\frac14(7 + 3 - 1 - 5) = 1$. And indeed $4 + 1 + 2 = 7$ in the first place.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.several.shared.four-numbers-of-yours/two-eigenvalues
+    marks: {purpose: eigenvalues-by-signs, capability: apply, about: [lin.operator.simultaneous], needs: [], world: matrices, load: 1}
+    form: numbers
+    question: The matrix $M$ has the rows $(5, 1, 2, 3)$, $(1, 5, 3, 2)$, $(2, 3, 5, 1)$, $(3, 2, 1, 5)$. What are the largest and the smallest eigenvalue?
+    rows:
+    - largest
+    - smallest
+    answer:
+    - 11
+    - 1
+    explanation: The eigenvalues are $5 + 1 + 2 + 3 = 11$, $5 - 1 + 2 - 3 = 3$, $5 + 1 - 2 - 3 = 1$ and $5 - 1 - 2 + 3 = 5$.
+    lean: {status: open, scope: To be written.}

@@ -1624,3 +1624,13 @@ if reading("dev.lin.perturb.discs.where-to-look"):
         f.line(20, cy, 236, cy, "h")
         for s in (1, -1): f.dot(cx + 2 * u * s, cy, "b", 4.4)
         f.text(cx + 2 * u + 12, cy + 18, "2"); f.text(cx - 2 * u - 14, cy + 18, "−2")
+
+if reading("dev.lin.several.shared.four-numbers-of-yours"):
+    # The space, cut by P into two planes and by Q into four lines.
+    with Fig("descend", 172) as f:
+        f.box(34, 12, 188, 34, "wash", r=10); f.text(128, 34, "dimension 4", size=12)
+        for x, s in ((34, "_P_ = 1"), (134, "_P_ = −1")):
+            f.arrow(128, 46, x + 44, 70, cut=(3, 3), k="h"); f.box(x, 70, 88, 30, "wash", r=10); f.text(x + 44, 90, s, size=12)
+            for i, t in enumerate(("_Q_ = 1", "−1")):
+                u = x + 22 + 44 * i
+                f.arrow(x + 44, 100, u, 126, cut=(3, 3), k="h"); f.line(u - 15, 130, u + 15, 130); f.text(u, 150, t, size=12)

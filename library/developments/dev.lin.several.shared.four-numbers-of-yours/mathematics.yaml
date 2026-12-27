@@ -1,0 +1,21 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Three exchanges"
+  claim: Let a, b, c, d be real, P the permutation matrix that exchanges coordinates 1 and 2 and also 3 and 4, and Q the one that exchanges 1 and 3 and also 2 and 4. The matrix with the rows (a b c d), (b a d c), (c d a b), (d c b a) is a + bP + cQ + dPQ, and PQ = QP. The vectors (1,1,1,1), (1,-1,1,-1), (1,1,-1,-1), (1,-1,-1,1) are eigenvectors for a+b+c+d, a-b+c-d, a+b-c-d, a-b-c+d.
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: '"Splitting a vector"'
+  claim: With P and Q as in m1 and w in R^4, the vector (1/4)(1 + sP)(1 + tQ)w with signs s, t is a multiple of the common eigenvector for the eigenvalues s and t. For s = -1 and t = 1 it is (w1 - w2 + w3 - w4)/4 times (1,-1,1,-1). The four parts add up to w.
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: '"Where it can fail", the last paragraph'
+  claim: Let T be an operator on a space of dimension n >= 1 with n different eigenvalues, and let S and S' commute with T. Then S and S' are diagonal in every basis of eigenvectors of T, and SS' = S'S.
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: The problem "One operator for all"
+  claim: Let K be an infinite field and T_1, ..., T_m, m >= 1, commuting diagonalisable operators on a space of finite dimension over K. There are c_j in K such that every eigenvector of the sum of the c_j T_j is an eigenvector of every T_j. Over the field with two elements no diagonal matrix of size three has the property that all its eigenvectors are eigenvectors of all diagonal matrices.
+  lean: {status: open, scope: To be written.}
+- id: m5
+  place: The problem "Counting reflections"
+  claim: Let n >= 1. A set of real n by n matrices X with X^2 = 1, any two of which commute, has at most 2^n elements, and the diagonal matrices with entries 1 and -1 reach this number. If GL_n(R) and GL_m(R) are isomorphic as groups, m, n >= 1, then n = m.
+  lean: {status: open, scope: To be written.}

@@ -24,21 +24,14 @@ lemma unit (t) : ‖circle t‖ = 1 := by simp [circle,P,norm_exp]
 lemma sm : ContDiff ℝ ∞ circle := (ofRealCLM.contDiff.mul contDiff_const).cexp
 lemma ends : circle 1 = circle 0 := by simp [circle,P,exp_two_pi_mul_I]
 
-set_option maxHeartbeats 450000 in
-theorem certificate :
-    turns (fun t => circle t ^ 3 + 1/2) 3 ∧
-    turns (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) (-1) ∧
-    turns (fun t => 3 + circle t) 0 := by
+lemma first : turns (fun t => circle t ^ 3 + 1/2) 3 := by
   let f := fun t => 1 + 1 / (2 * circle t ^ 3)
   have hf (t) : f t ∈ slitPlane := mem_slitPlane_of_norm_lt_one (z := 1 / (2 * circle t ^ 3)) (by norm_num [unit])
   have cf : Continuous f := continuous_const.add
     (continuous_const.div (continuous_const.mul (sm.continuous.pow 3)) (fun t =>
       mul_ne_zero two_ne_zero (pow_ne_zero 3 (show circle t ≠ 0 from exp_ne_zero _))))
-  refine ⟨compute (fun t => circle t ^ 3 + 1/2) ((sm.pow 3).add contDiff_const)
-    (fun t => 3 * ((t:ℂ) * P) + log (f t)) ?_ ?_ (by simp [ends]) 3 ?_,
-    compute (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) ((sm.pow 2).mul ((conjCLE.contDiff.comp sm).pow 3))
-      (fun t => -((t:ℂ) * P)) (by fun_prop) ?_ (by simp [ends]) (-1) ?_,
-    compute (fun t => 3 + circle t) (contDiff_const.add sm) (fun t => log (3 + circle t)) ?_ ?_ (by simp [ends]) 0 ?_⟩
+  refine compute (fun t => circle t ^ 3 + 1/2) ((sm.pow 3).add contDiff_const)
+    (fun t => 3 * ((t:ℂ) * P) + log (f t)) ?_ ?_ (by simp [ends]) 3 ?_
   · exact Continuous.add (by fun_prop) (cf.clog hf)
   · intro t
     rw [exp_add,exp_log (slitPlane_ne_zero (hf t)),
@@ -50,11 +43,16 @@ theorem certificate :
     field_simp
     ring
   · simp [f,ends]
+lemma second : turns (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) (-1) := by
+  refine compute (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) ((sm.pow 2).mul ((conjCLE.contDiff.comp sm).pow 3))
+      (fun t => -((t:ℂ) * P)) (by fun_prop) ?_ (by simp [ends]) (-1) ?_
   · intro t
     have c : conj ((↑(t:ℝ):ℂ) * P) = -((t:ℂ) * P) := by simp [P]
     simp only [circle,← exp_conj,c,exp_neg]
     field_simp
   · simp
+lemma third : turns (fun t => 3 + circle t) 0 := by
+  refine compute (fun t => 3 + circle t) (contDiff_const.add sm) (fun t => log (3 + circle t)) ?_ ?_ (by simp [ends]) 0 ?_
   · apply (continuous_const.add sm.continuous).clog
     intro t
     apply mem_slitPlane_iff.mpr
@@ -69,4 +67,9 @@ theorem certificate :
     have r := congrArg norm (eq_neg_of_add_eq_zero_right h)
     norm_num [unit] at r
   · simp [ends]
+theorem certificate :
+    turns (fun t => circle t ^ 3 + 1/2) 3 ∧
+    turns (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) (-1) ∧
+    turns (fun t => 3 + circle t) 0 := by
+  exact ⟨first,second,third⟩
 end Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Turns

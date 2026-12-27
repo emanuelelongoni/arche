@@ -441,7 +441,7 @@ One need not ask all squares. If it is $Z_8$, three questions can be enough: the
 
 ## Twelve
 
-With $12$ elements the piece `half` gives four kinds. $Z_{12}$ and $Z_6 \times Z_2$ come from $t = 1$, the hexagon $D_6$ from $t = -1$ and $c = 0$. The fourth has $t = -1$ and $c = 3$, and we call it $Q_{12}$. Outside of its clock all elements have the order $4$.
+With $12$ elements two numbers $t$ and $c$ give four kinds. $Z_{12}$ and $Z_6 \times Z_2$ come from $t = 1$, the hexagon $D_6$ from $t = -1$ and $c = 0$. The fourth has $t = -1$ and $c = 3$, and we call it $Q_{12}$. Outside of its clock all elements have the order $4$.
 
 :::try twelve
 Show that these four are all the groups with $12$ elements that have an element of order $6$.

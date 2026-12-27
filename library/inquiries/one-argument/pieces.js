@@ -9,7 +9,7 @@ const button = (text, act, label) => {
   b.addEventListener("click", act);
   return b;
 };
-const colour = (name) => getComputedStyle(document.querySelector(".chapter")).getPropertyValue(name).trim();
+const colour = (box, name) => getComputedStyle(box).getPropertyValue(name).trim();
 
 export const pieces = {
   square(box) {
@@ -136,7 +136,7 @@ export const pieces = {
       g.fillStyle = "#fff";
       g.fillRect(0, 0, 640, 400);
       const size = Math.min(640 / wide, rows <= 60 ? 400 / Math.max(rows, 8) : 640), left = (640 - size * wide) / 2, high = rows <= 60 ? Math.min(size, 400 / rows) : 400 / H;
-      const ink = colour("--you"), gold = colour("--gold");
+      const ink = colour(box, "--you"), gold = colour(box, "--gold");
       let drawn = -1;
       X.work(machine, rows - 1, (tape, at, state, t) => {
         const y = Math.floor((t * H) / rows);

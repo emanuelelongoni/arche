@@ -1,17 +1,6 @@
 // Puts a chapter on the page: text, tasks with their hints, the question asked again, and the pieces.
-import { inline, md as plain, el, store } from "./kit.js";
+import { inline, md, el, store } from "./kit.js";
 import { blocks } from "./parse.js";
-
-/** A list may follow a line of text without an empty line between. */
-export const md = (s) => {
-  const out = [];
-  for (const line of s.trim().split("\n")) {
-    const before = out[out.length - 1] ?? "";
-    if (/^(- |1\. )/.test(line) && before && !/^- /.test(before)) out.push("");
-    out.push(line);
-  }
-  return plain(out.join("\n"));
-};
 
 /** A field that keeps what is written in it. */
 function field(key, label, rows) {

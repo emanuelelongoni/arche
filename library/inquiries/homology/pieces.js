@@ -1,5 +1,5 @@
 // The things the reader works with. Each gets an empty <figure> and fills it.
-import { el, S, picture, line, buttons, choice, slider, press } from "../draw.js";
+import { el, S, picture, line, buttons, choice, slider, press, focused } from "../draw.js";
 import * as X from "./math.js";
 
 const side = (...nodes) => {
@@ -27,7 +27,7 @@ const wide = (svg, [[a, b], [c, d]], w, name) => {
 
 /** Draw again, and give the focus back to the thing with the same name. */
 const keep = (svg, redraw) => {
-  const name = svg.contains(document.activeElement) && document.activeElement.getAttribute("aria-label");
+  const name = svg.contains(focused(svg)) && focused(svg).getAttribute("aria-label");
   redraw();
   if (name) [...svg.querySelectorAll("[aria-label]")].find((n) => n.getAttribute("aria-label") === name)?.focus({ preventScroll: true });
 };

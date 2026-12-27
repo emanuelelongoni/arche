@@ -2,8 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { parse } from "./parse.js";
-const here = import.meta.dirname, root = path.join(here, "../../../.."), full = path.join(here, "../full");
+import { parse } from "../../../../web/inquiry/parse.js";
+const here = import.meta.dirname, root = path.join(here, "../../../.."), full = path.join(root, "library/inquiries");
 const only = process.argv.slice(2);
 const kinds = ["piece", "try", "answer", "law", "read", "ours", "found"];
 // A page does not speak about itself.
@@ -17,12 +17,13 @@ try {
 }
 
 let bad = 0;
-for (const id of fs.readdirSync(full).filter((f) => !only.length || only.includes(f))) {
+for (const id of fs.readdirSync(full).filter((f) => fs.existsSync(path.join(full, f, "text.md")) && (!only.length || only.includes(f)))) {
   const at = (f) => path.join(full, id, f);
   const no = (ok, why) => ok || (bad++, console.log(`${id}: ${why}`));
   const t = fs.readFileSync(at("text.md"), "utf8"), pieces = fs.readFileSync(at("pieces.js"), "utf8");
   const p = parse(t);
   for (const k of ["title", "question", "design", "needs", "form"]) no(p[k], `the head has no ${k}`);
+  no(p.design === id, `its folder is not named after its design, ${p.design}`);
   no(/^#[0-9a-f]{6}$/.test(p.colour), "the head has no colour");
   for (const c of p.chapters) no(c.ask, `no question under "${c.title}"`);
   for (const [, r] of t.matchAll(/R:([\w.-]+)/g)) no(known.has(`${r}.md`), `no reading ${r}`);
@@ -35,6 +36,7 @@ for (const id of fs.readdirSync(full).filter((f) => !only.length || only.include
   no([...t.matchAll(/^:::answer (\d)/gm)].map((m) => m[1]).join("") === "0123", "the question is not asked at the stages 0, 1, 2, 3 in this order");
   no(t.match(/^:::\w/gm).length === t.match(/^:::$/gm).length, "a block is not closed");
   no(!/[—–]/.test(t), "a dash");
+  no(!t.includes("`"), "a name between backticks");
   no((t.replace(/\$\$[\s\S]*?\$\$/g, "").match(/\$/g) ?? []).length % 2 === 0, "an open $");
   t.split("\n").forEach((l, i) => !/^\w+: /.test(l) && [...l.matchAll(itself)].forEach((m) => no(false, `line ${i + 1} speaks about the page: "${m[0]}"`)));
   const words = t.replace(/^:::.*$/gm, " ").replace(/\$\$?[^$]*\$\$?/g, " x ").split(/\s+/).filter((w) => /\w/.test(w)).length;

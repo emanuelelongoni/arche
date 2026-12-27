@@ -50,11 +50,11 @@ A formula counts as one word. For comparison, the median reading has about 3,000
 
 **Not checked.** No sentence has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
 
-**How to write the next one:** [GUIDE.md](GUIDE.md). Each inquiry has a folder of its own in `full/`, with its text, its pieces, its tests, and in `notes.md` its sources and what is not yet checked. `workshop/` holds what they share.
+**How to write the next one:** [GUIDE.md](GUIDE.md). Each inquiry has a folder of its own in `library/inquiries/`, with its text, its pieces, its tests, and in `notes.md` its sources and what is not yet checked. `workshop/` holds what they share.
 
 **Before one can go online**
 
-- *A place on the site.* The page `/inquiry/<name>` shows a list of readings today. It needs the chapters, the tasks and the pieces, and the answers have to be kept with the account like others.
+- *A place on the site.* Built: `/inquiry/<name>` lists the chapters, and `/inquiry/<name>/<number>` is one of them, with its tasks, its pieces and the place for the reader's own answers, which are kept with the account.
 - *Certificates.* Each theorem has to be compared with an atom that has one, or gets one.
 - *Astra's review*, and the owner's word.
 

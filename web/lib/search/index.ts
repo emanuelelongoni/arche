@@ -141,8 +141,8 @@ function* entries(): Generator<Entry> {
   for (const t of plan().trees)
     for (const q of inquiries().filter((q) => q.tree === t.id)) {
       const questions = q.members.map((m) => m.question).join(" ");
-      const e = plain(`/inquiry/${q.name}`, `inquiry:${q.name}`, "inquiry", q.title, t.title, q.question === q.title ? q.answer : q.question, q.designed ? 14 : 3);
-      yield { ...e, texts: [...e.texts, [1, `${q.answer} ${questions}`]] };
+      const e = plain(`/inquiry/${q.name}`, `inquiry:${q.name}`, "inquiry", q.title, t.title, q.question === q.title ? q.answer : q.question, q.chapters.length ? 20 : q.designed ? 14 : 3);
+      yield { ...e, texts: [...e.texts, [1, `${q.answer} ${q.chapters.map((c) => `${c.title}. ${c.ask}`).join(" ")} ${questions}`]] };
     }
   for (const s of subjects()) {
     yield plain(`/library#${s.key}`, `subject:${s.key}`, "subject", s.title, "", s.families.slice(0, 5).map((f) => f.title).join(", ") + (s.families.length > 5 ? " …" : ""), 60);

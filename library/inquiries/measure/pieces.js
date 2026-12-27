@@ -2,7 +2,9 @@
 import { inline, el, S, picture, line, buttons, choice, slider, group, glide } from "../draw.js";
 import * as X from "./math.js";
 
-const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+/** The colours of the style sheet, for what is drawn on a canvas. */
+const TONE = { "--ink": "#0f1720", "--rule": "#0f172026", "--gold": "#ffb000", "--part1": "#7d5200", "--part2": "#1779a8", "--part3": "#c2411c", "--part4": "#5b4bb0", "--part5": "#eee6d8" };
+const css = (name) => TONE[name];
 const pts = (p) => p.map(([x, y]) => `${x.toFixed(4)},${(-y).toFixed(4)}`).join(" ");
 /** The colour of the inquiry. A piece is drawn once before it is on the page, where it has no style yet. */
 const youOf = (box) => getComputedStyle(box).getPropertyValue("--you").trim() || "#7d5200";

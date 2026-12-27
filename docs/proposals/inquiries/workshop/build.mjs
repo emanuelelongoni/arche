@@ -1,8 +1,8 @@
 // Puts the inquiries together in one folder: node build.mjs <folder> [name ...]. Without names, all of them. Needs web/node_modules.
 import fs from "node:fs";
 import path from "node:path";
-import { parse } from "./parse.js";
-const here = import.meta.dirname, full = path.join(here, "../full"), web = path.join(here, "../../../../web"), K = path.join(web, "node_modules/katex/dist");
+import { parse } from "../../../../web/inquiry/parse.js";
+const here = import.meta.dirname, web = path.join(here, "../../../../web"), full = path.join(web, "../library/inquiries"), shared = path.join(web, "inquiry"), K = path.join(web, "node_modules/katex/dist");
 const [out, ...only] = process.argv.slice(2);
 const write = (to, text) => (fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true }), fs.writeFileSync(path.join(out, to), text));
 const put = (from, to) => write(to, fs.readFileSync(from));
@@ -18,8 +18,10 @@ const all = names.map((id) => {
 });
 write("all.js", `export default ${JSON.stringify(all)};\n`);
 
-for (const f of fs.readdirSync(here)) if (/\.(js|css|html)$/.test(f)) put(path.join(here, f), f);
-put(path.join(here, "../trial/kit.js"), "kit.js");
+for (const f of fs.readdirSync(here)) if (/\.(js|html)$/.test(f)) put(path.join(here, f), f);
+for (const f of ["draw.js", "parse.js"]) put(path.join(shared, f), f);
+write("kit.js", fs.readFileSync(path.join(shared, "kit.js"), "utf8").replace('"katex"', '"./katex/katex.js"'));
+write("base.css", ["../../../../web/inquiry/piece.css", "base.css"].map((f) => fs.readFileSync(path.join(here, f), "utf8")).join("\n"));
 for (const [, f] of fs.readFileSync(path.join(here, "base.css"), "utf8").matchAll(/url\(fonts\/([\w-]+\.woff2)\)/g)) put(path.join(web, "public/treatise", f), `fonts/${f}`);
 put(path.join(K, "katex.mjs"), "katex/katex.js");
 write("katex/katex.min.css", fs.readFileSync(path.join(K, "katex.min.css"), "utf8").replace(/,url\([^)]*\.(woff|ttf)\) format\("[^"]*"\)/g, ""));

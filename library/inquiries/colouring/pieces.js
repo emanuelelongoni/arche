@@ -1,5 +1,5 @@
 // The things the reader works with. Each gets an empty <figure> and fills it.
-import { el, S, picture, line, buttons, choice, press, grip, group } from "../draw.js";
+import { el, S, picture, line, buttons, choice, press, grip, group, focused } from "../draw.js";
 import * as X from "./math.js";
 
 const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
@@ -58,7 +58,7 @@ export const pieces = {
     const svg = picture(box, "-150 -125 300 250", "A town with one-way streets"), says = line();
     const draw = () => {
       const { at, n } = X.towns[name], best = X.longest({ n, lines }), on = new Set(best.slice(1).map((v, i) => `${best[i]},${v}`));
-      const old = document.activeElement?.closest?.(".piece--streets") === box ? document.activeElement.dataset?.k : null;
+      const old = focused(box)?.closest(".piece--streets") === box ? focused(box).dataset.k : null;
       svg.replaceChildren();
       lines.forEach(([u, v], k) => {
         const g = group(svg, { "data-k": k }), gold = on.has(`${u},${v}`);

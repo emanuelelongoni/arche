@@ -82,3 +82,5 @@ export function grip(svg, { label, cls, step, at, to }) {
 }
 export const num = (x, d = 10) => (Math.abs(x) >= 1e6 ? x.toExponential(3) : x.toFixed(d)).replace("-", "−");
 export const group = (parent, at) => S("g", at, parent);
+/** What has the focus where `node` stands: a piece on the site is in a shadow tree, and the document does not see into it. */
+export const focused = (node) => node.getRootNode().activeElement;

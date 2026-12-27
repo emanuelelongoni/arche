@@ -1,5 +1,5 @@
 // The things the reader works with. Each gets an empty <figure> and fills it.
-import { inline, el, S, picture, line, buttons, choice, slider, press, group } from "../draw.js";
+import { inline, el, S, picture, line, buttons, choice, slider, press, group, focused } from "../draw.js";
 import * as X from "./math.js";
 
 const RED = 1, BLUE = 2;
@@ -87,7 +87,7 @@ export const pieces = {
       }
       for (let i = 0; i < n; i++) S("circle", { cx: at(i)[0], cy: at(i)[1], r: lit.includes(i) ? 15 : 11, class: `town${lit.includes(i) ? " town--lit" : ""}` }, svg);
       says.textContent = `The largest group of friends has ${got[0].length}, the largest group of strangers has ${got[1].length}. Thick lines join the group that is shown.`;
-      const old = document.activeElement?.dataset?.d;
+      const old = focused(box)?.dataset?.d;
       row.replaceChildren(
         ...Array.from({ length: Math.floor(n / 2) }, (_, k) => k + 1).map((d) => {
           const b = el(`<button type="button" data-d="${d}" aria-pressed="${near.includes(d)}">${d}</button>`);
@@ -245,7 +245,7 @@ export const pieces = {
       says.textContent = why
         ? `${why[0]} + ${why[1]} = ${n}, and ${why[0] === why[1] ? `${why[0]} stands` : "both stand"} in list ${why[2] + 1}.${end ? ` There is no place for ${n} in any list. You have got to ${put.length}.` : ""}`
         : end ? `There is no place for ${n} in any list. You have got to ${put.length}.` : `Where does ${n} go?`;
-      const back = document.activeElement?.parentElement === row ? [...row.children].indexOf(document.activeElement) : -1;
+      const back = focused(row)?.parentElement === row ? [...row.children].indexOf(focused(row)) : -1;
       row.replaceChildren(
         ...stop.map((s, i) => {
           const b = el(`<button type="button">${n} in list ${i + 1}</button>`);

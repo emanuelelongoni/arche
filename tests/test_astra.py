@@ -191,6 +191,18 @@ def test_the_drawing_of_a_story_is_read_with_it(repo):
     assert before.fingerprint("story:Pair") != after.fingerprint("story:Pair")
 
 
+def test_an_inquiry_in_chapters_is_read_with_its_pieces(repo):
+    at = "library/inquiries/homology"
+    head = commit(repo, {f"{at}/text.md": "# One\n", f"{at}/pieces.js": "export const pieces = {};\n", f"{at}/style.css": "", f"{at}/notes.md": "Sources.\n",
+                         f"{at}/check.mjs": "", "library/inquiries/draw.js": "", "library/inquiries/loops.yaml": "- id: a\n"})
+    tree = astra.Tree(head)
+    assert [u for u in tree.units() if u.startswith("inquiry:")] == ["inquiry:homology", "inquiry:loops"]
+    assert tree.parts("inquiry:homology") == [f"{at}/text.md", f"{at}/pieces.js", f"{at}/style.css"]
+    assert tree.context("inquiry:homology") == [f"{at}/notes.md"]
+    both = astra.Tree(commit(repo, {f"{at}.yaml": "- id: b\n"}))
+    assert f"{at}.yaml" in both.parts("inquiry:homology") and both.units().count("inquiry:homology") == 1
+
+
 def test_a_guide_is_read_with_its_claims(repo):
     guide = "library/guides/reading-a-proof"
     tree = astra.Tree(commit(repo, {f"{guide}.md": "Read.\n", f"{guide}.mathematics.yaml": "- id: one\n"}))

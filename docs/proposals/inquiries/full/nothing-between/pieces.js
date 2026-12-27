@@ -116,11 +116,11 @@ export const pieces = {
     let id = "B", n = 1;
     const svg = picture(box, "0 0 520 300", "The rest after each step, multiplied by the denominator"), side = el("<div></div>"), says = line();
     const draw = () => {
-      const s = X.sums[id], sx = (k) => 70 + (k - 1) * (420 / (s.steps - 1)), sy = (v) => 130 - Math.max(-6, Math.min(5, Math.log10(v))) * 22;
+      const s = X.sums[id], sx = (k) => 90 + (k - 1) * (410 / (s.steps - 1)), sy = (v) => 130 - Math.max(-6, Math.min(5, Math.log10(v))) * 22;
       svg.replaceChildren();
       for (const e of [4, 2, 0, -2, -4]) {
-        S("line", { x1: 50, x2: 510, y1: sy(10 ** e), y2: sy(10 ** e), class: e ? "axis" : "one" }, svg);
-        text(svg, 44, sy(10 ** e) + 6, e < 0 ? `0.${"0".repeat(-e - 1)}1` : 10 ** e, "end", "mark mark--small");
+        S("line", { x1: 72, x2: 515, y1: sy(10 ** e), y2: sy(10 ** e), class: e ? "axis" : "one" }, svg);
+        text(svg, 66, sy(10 ** e) + 6, e < 0 ? `0.${"0".repeat(-e - 1)}1` : 10 ** e, "end", "mark mark--small");
       }
       for (let k = 1; k <= n; k++) {
         const v = s.value(k);
@@ -212,8 +212,8 @@ export const pieces = {
       const { F, err } = (cache[p] ??= { F: X.hermite(p), err: [0, X.error(p, 1), X.error(p, 2)] });
       const s = a.reduce((t, v, i) => t + BigInt(v) * F[i], 0n), most = Math.abs(a[1] * err[1]) + Math.abs(a[2] * err[2]), size = Number(s < 0n ? -s : s);
       const left = a[0] + a[1] * Math.E + a[2] * Math.E ** 2;
-      const rows = [["$F(0),\\ F(1),\\ F(2)$", F.map((v) => `$${long(v)}$`).join(", ")], [`$S = ${a[0]}\\,F(0) ${a[1] < 0 ? "-" : "+"} ${Math.abs(a[1])}\\,F(1) ${a[2] < 0 ? "-" : "+"} ${Math.abs(a[2])}\\,F(2)$`, `$${long(s)}$`], ["The largest size of $S$, if the equation is true", `$${show(most)}$`]];
-      table.innerHTML = rows.map(([x, y]) => `<dt>${inline(x)}</dt><dd>${inline(y)}</dd>`).join("");
+      const rows = [["$F(0),\\ F(1),\\ F(2)$", F.map((v) => `$${long(v)}$`).join("<br>")], [`$S = ${a[0]}\\,F(0) ${a[1] < 0 ? "-" : "+"} ${Math.abs(a[1])}\\,F(1) ${a[2] < 0 ? "-" : "+"} ${Math.abs(a[2])}\\,F(2)$`, `$${long(s)}$`], ["The largest size of $S$, if the equation is true", `$${show(most)}$`]];
+      table.innerHTML = rows.map(([x, y]) => `<dt>${inline(x)}</dt><dd>${y.split("<br>").map(inline).join("<br>")}</dd>`).join("");
       says.innerHTML = inline(!a.some(Boolean) ? "All coefficients are $0$. This equation is true, and says nothing about $e$." : size > most * 1.0001 ? `$S$ is larger than it could be. So the equation is false. (Its left side is $${show(left)}$.)` : `No contradiction with the prime $${p}$. Take a larger one.`);
     };
     box.append(el("<figcaption>An equation for e. Change the three numbers, and choose the prime from which F is made.</figcaption>"), form, choice([2, 3, 5, 7, 11, 13].map((q) => [q, `$p = ${q}$`]), p, (q) => ((p = q), draw())), table, says);

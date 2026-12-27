@@ -33,9 +33,7 @@ The diagonal of the square is $\sqrt2$, because its square is $1 + 1$. A calcula
 $$1.4142135623 .$$
 This is a fraction, with the denominator $10^{10}$, and it is not $\sqrt2$. Every display shows a fraction, however many digits it has. So no calculation of digits will ever tell whether the number behind it is one.
 
-Nor does it help that fractions come as near to $\sqrt2$ as one likes. They come as near as one likes to $\frac13$ too: $\frac3{10}, \frac{33}{100}, \frac{333}{1000}$ and so on. The rulers ask something finer. Mark number $q$ of a ruler with the unit $\alpha$ stands at $q\alpha$. If the mark $p$ of the centimetre ruler is next to it, the gap is $|q\alpha - p|$. For $\alpha = \frac13$ the three fractions above belong to the gaps
-$$\left|10 \cdot \tfrac13 - 3\right|, \quad \left|100 \cdot \tfrac13 - 33\right|, \quad \left|1000 \cdot \tfrac13 - 333\right|,$$
-and each of them is $\frac13$. Nothing has been gained by the long denominators.
+Nor does it help that fractions come as near to $\sqrt2$ as one likes. They come as near as one likes to $\frac13$ too: $\frac3{10}, \frac{33}{100}, \frac{333}{1000}$ and so on. The rulers ask something finer. Mark number $q$ of a ruler with the unit $\alpha$ stands at $q\alpha$. If the mark $p$ of the centimetre ruler is next to it, the gap is $|q\alpha - p|$. For $\alpha = \frac13$ the three fractions above belong to the gaps $\left|10 \cdot \frac13 - 3\right|$, $\left|100 \cdot \frac13 - 33\right|$ and $\left|1000 \cdot \frac13 - 333\right|$, and each of them is $\frac13$. Nothing has been gained by the long denominators.
 
 :::try gaps
 Let the unit of the second ruler be a fraction, $\alpha = \frac ab$ with whole numbers $a$ and $b \ge 1$. How small can a gap be, if it is not $0$?
@@ -110,7 +108,7 @@ Do not calculate the new size yet. Only look whether it is smaller. Then do it a
 +++ Ours
 Crossings have whole coordinates, and $A - B + C$ is calculated from them by adding and subtracting. So $D$ has whole coordinates too.
 
-If one turns the picture by a fifth of a turn, it looks the same. So the five new points form a regular pentagon again, with the same centre. It is smaller, and always by the same factor. All its corners are crossings. So one can do the same with it, again and again. After enough steps the pentagon is as small as one likes. But two different crossings are at least $1$ apart. So there was no such pentagon in the beginning.
+If one turns the picture by a fifth of a turn, it looks the same. So the five new points form a regular pentagon again, with the same centre. It is smaller, as the picture shows, and always by the same factor. All its corners are crossings. So one can do the same with it, again and again. After enough steps the pentagon is as small as one likes. But two different crossings are at least $1$ apart. So there was no such pentagon in the beginning.
 :::
 
 *This is the proof for $\sqrt2$ once more.* There was a step that shrinks and does not leave a certain stock of things, and in this stock nothing can be arbitrarily small without being nothing.
@@ -217,14 +215,14 @@ Let $h$ be the height of one of the triangles. Cut through the top and through t
 $\frac13$ is not one of the five numbers. So the angle is not a fraction of a full turn, and however often one goes round, no tetrahedron stands exactly where the first one stands.
 :::
 
-:::read R:dev.lin.tensors.rings.cube-and-tetrahedron | A cube and a tetrahedron
+:::read R:dev.lin.tensors.rings.cube-and-tetrahedron | What changes over a ring?
 Can one cut a regular tetrahedron into finitely many pieces with flat faces and build a cube from them? The answer is no, and what decides it is that this angle is not a fraction of a turn.
 :::
 
 # What is still missing
 @ What if there is no equation?
 
-The number $e = 2.71828\dots$ is given by no equation of the kind that we used. It is given as a sum,
+For the number $e = 2.71828\dots$ we have no equation of the kind that we used. It is given as a sum,
 $$e = 1 + \frac1{1!} + \frac1{2!} + \frac1{3!} + \frac1{4!} + \cdots$$
 Where shall one find small numbers now? Before we look at $e$, here is a riddle about sums.
 
@@ -270,7 +268,7 @@ $$t_n = \frac1{n+1} + \frac1{(n+1)(n+2)} + \cdots < \frac1{n+1} + \frac1{(n+1)^2
 It is positive, and it tends to $0$. It has the form $n!\,e - p$ with a whole number $p$. So $e$ is irrational.
 :::
 
-This is much slower than $A$ and $B$. After six terms of the sum for $e$ more than a thousandth is missing. But the denominators are slower still, and only the race between the two counts.
+This is much slower than $A$ and $B$. After six terms of the sum for $e$ more than a thousandth is missing. But its denominators grow more slowly too, and only the race between the two counts.
 
 ## The square of e
 
@@ -341,7 +339,7 @@ The $j$-th derivative of $x^m$ at $0$ is $m!$ if $j = m$, and otherwise $0$. So 
 At $1$ it is the same, because $h(1 - x) = h(x)$. The derivatives there are those at $0$, up to the sign.
 :::
 
-The hump is flat at both ends: the first $n - 1$ derivatives are $0$ there. When something is left after that, differentiating has already produced enough factors to pay for the $n!$ below.
+The hump is flat at both ends: $h$ and its first $n - 1$ derivatives are $0$ there. When something is left after that, differentiating has already produced enough factors to pay for the $n!$ below.
 
 :::try primitive
 Let $s \geq 1$ be a whole number. Find a polynomial $G$ with $\left(G(x)\,e^{sx}\right)' = s^{2n+1}\,h(x)\,e^{sx}$. Conclude that $s^{2n+1}\int_0^1 h(x)\,e^{sx}\,dx$ has the form $u\,e^s - v$ with whole numbers $u$ and $v$.
@@ -371,9 +369,7 @@ If $r$ is a fraction and not $0$, then $e^r$ is irrational. If $r > 0$ is a frac
 
 The second part is the first one, read backwards: if $\ln r$ were a fraction, and it is not $0$, then $r = e^{\ln r}$ would be irrational. So $\ln 2$ and $\ln 10$ are done as well.
 
-For $e^3$ the numbers are in no hurry. For $n = 1$ to $10$ they are
-$$25,\ \ 21,\ \ 13,\ \ 6.5,\ \ 2.6,\ \ 0.89,\ \ 0.26,\ \ 0.070,\ \ 0.016,\ \ 0.0035 .$$
-At the beginning the powers $3^{2n+1}$ are stronger. In the end the factorial wins, and this time it is on our side.
+For $e^3$ the numbers are in no hurry. For $n = 1$ to $10$ they are $25$, $21$, $13$, $6.5$, $2.6$, $0.89$, $0.26$, $0.070$, $0.016$ and $0.0035$. At the beginning the powers $3^{2n+1}$ are stronger. In the end the factorial wins, and this time it is on our side.
 
 ## The circle
 
@@ -389,7 +385,7 @@ As before, look for a polynomial $G$, but let it lose *two* derivatives at each 
 $\left(G'\sin\pi x - \pi G\cos\pi x\right)' = (G'' + \pi^2G)\sin\pi x$. Choose $G$ so that $G'' + \pi^2G$ is a multiple of $h$. Then multiply by a power of $b$ to make the powers of $\pi^2$ whole.
 +++ Ours
 Let
-$$G = b^n\left(\pi^{2n}h - \pi^{2n-2}h'' + \pi^{2n-4}h'''' - \dots \pm h^{(2n)}\right) .$$
+$$G = b^n\bigl(\pi^{2n}h - \pi^{2n-2}h'' + \dots \pm h^{(2n)}\bigr) .$$
 In $G'' + \pi^2G$ everything cancels except $b^n\pi^{2n+2}h = \pi^2a^n\,h$. So
 $$\pi^2a^n\int_0^1 h(x)\sin\pi x\,dx = \Bigl[G'\sin\pi x - \pi G\cos\pi x\Bigr]_0^1 = \pi\,\bigl(G(0) + G(1)\bigr),$$
 and $I_n = G(0) + G(1)$. The numbers $b^n\pi^{2k} = a^kb^{n-k}$ are whole for $k \le n$, and the derivatives of $h$ at the ends are whole. So $I_n$ is whole.
@@ -611,7 +607,7 @@ If an equation is nearly true, then $S$ is small compared with $F(0)$, and one n
 
 Charles Hermite published his proof in 1873. In 1882 Ferdinand von Lindemann showed with similar methods that $\pi$ is transcendental too. This settled a very old question. Can one draw, with straightedge and compass alone, a square as large as a given circle? For the radius $1$ its side would be $\sqrt\pi$. Each new point of such a drawing is found by an equation of degree one or two over those before, and so every length that one can draw is algebraic. If $\sqrt\pi$ were algebraic, $\pi$ would be too. So the drawing does not exist.
 
-Why did it take nine more years? The bridge from $e$ to $\pi$ is the equation $e^{i\pi} + 1 = 0$. So one needs Hermite's proof for exponents that are not whole numbers, but algebraic. Take the exponent $\sqrt2$. Then $F(\sqrt2)$ has the form $u + v\sqrt2$, and we have seen at the very beginning that such numbers can be as small as one likes without being $0$. The floor under the proof is gone. The cure is to take $\sqrt2$ and $-\sqrt2$ together, for
+What was still missing in 1873? The bridge from $e$ to $\pi$ is the equation $e^{i\pi} + 1 = 0$. So one needs Hermite's proof for exponents that are not whole numbers, but algebraic. Take the exponent $\sqrt2$, and give $f$ the factor $(x^2 - 2)^p$. Then $F(\sqrt2)$ has the form $u + v\sqrt2$ with whole $u$ and $v$, and we have seen at the very beginning that such numbers can be as small as one likes without being $0$. The floor under the proof is gone. The cure is to take $\sqrt2$ and $-\sqrt2$ together, for
 $$F(\sqrt2) + F(-\sqrt2) = 2u$$
 is whole again. With this idea, applied to all solutions of an equation at once, Lindemann's theorem can be proved. *On trust:* that it goes through to the end.
 
@@ -676,7 +672,7 @@ $$A_n = \int_0^1 \frac{x^n(1-x)^n}{1+x}\,dx .$$
 :::try naive
 Divide $x^n(1-x)^n$ by $1 + x$, and show that $d_{2n}A_n$ has the form $q\ln 2 - p$ with whole $p$ and $q$. For $n = 1$ to $7$ the numbers $d_{2n}A_n$ are
 $$0.23,\ \ 0.27,\ \ 0.29,\ \ 0.90,\ \ 0.61,\ \ 1.6,\ \ 4.7 .$$
-Why is there no hope that they get small?
+Why can one not hope that they fall quickly?
 +++ A hint
 For the last question, compare $A_n$ with the area under the hump alone. You know something about that one.
 +++ Ours
@@ -684,14 +680,14 @@ Division by $1 + x$ gives $x^n(1-x)^n = (1+x)\,Q(x) + R$, where $Q$ has whole co
 
 Between $0$ and $1$ we have $\frac1{1+x} \ge \frac12$. So $A_n$ is at least half the area under the hump, and $d_{2n+1}$ times that area is at least $1$. So
 $$d_{2n+1}A_n \ge \tfrac12 .$$
-And $d_{2n+1}$ is at most $(2n+1)\,d_{2n}$. So the numbers $d_{2n}A_n$ are at least $\frac1{2(2n+1)}$. They cannot fall as fast as we were used to. Whether they might creep towards $0$ is not decided by this, but in fact they grow.
+And $d_{2n+1}$ is at most $(2n+1)\,d_{2n}$. So the numbers $d_{2n}A_n$ are at least $\frac1{2(2n+1)}$. They cannot fall as fast as we were used to. Whether they might creep towards $0$ is not decided by this. The numbers above do not look like it.
 :::
 
 *The same fact that gives us many primes ruins this proof.* The hump is too expensive. Its degree is $2n$, so one has to pay with $d_{2n}$, and that is more than one gains.
 
 One can halve the degree without losing the smallness. Take the $n$-th derivative of the hump,
 $$P_n(x) = \frac1{n!}\left(x^n(1-x)^n\right)^{(n)}, \qquad P_1 = 1 - 2x, \quad P_2 = 1 - 6x + 6x^2 .$$
-The coefficients are whole, as with $h$, and the degree is only $n$. These polynomials are named after Adrien-Marie Legendre.
+The degree is only $n$. The coefficients are whole, because the $n$-th derivative of $x^m$ is $n!\binom mn x^{m-n}$. Moved to the interval from $-1$ to $1$, these are the polynomials of Adrien-Marie Legendre.
 
 :::try legendre
 Let $B_n = \int_0^1\frac{P_n(x)}{1+x}\,dx$. Now $d_nB_n$ has the form $q\ln 2 - p$. Integrate by parts $n$ times to show that
@@ -746,7 +742,7 @@ For the fifth powers the same plan fails, because the denominators win. A proof 
 
 So the method has three parts, and each can break.
 
-**One finds no whole numbers.** For Euler's constant $\gamma = 0.5772\dots$, the limit of $1 + \frac12 + \dots + \frac1n - \ln n$, one knows sums and areas in abundance. In none of them do the denominators stay small enough. Nobody knows whether $\gamma$ is a fraction.
+**One finds no whole numbers.** For Euler's constant $\gamma = 0.5772\dots$, the limit of $1 + \frac12 + \dots + \frac1n - \ln n$, one knows sums and areas in abundance. In none that has been found do the denominators stay small enough. Nobody knows whether $\gamma$ is a fraction.
 
 **They are not small.** Then the fractions may be excellent, and prove nothing. So it was with the sum for $e^3$ and with the hump for $\ln2$.
 
@@ -772,7 +768,7 @@ In each of these problems whole numbers forbid something. Not all of them need a
 ## Four problems
 
 :::try music
-**Fifths and octaves.** On a string, a fifth multiplies the frequency by $\frac32$, and an octave by $2$. Whoever tunes a piano by pure fifths, twelve one after the other, comes almost to seven octaves, but not quite: $\left(\frac32\right)^{12} = 129.7\dots$ and $2^7 = 128$. Can a number of fifths ever make a number of octaves exactly? Which irrational number is behind it?
+**Fifths and octaves.** On a string, a fifth multiplies the frequency by $\frac32$, and an octave by $2$. Whoever tunes a piano by pure fifths, twelve one after the other, comes very near to seven octaves, but a little beyond them: $\left(\frac32\right)^{12} = 129.7\dots$ and $2^7 = 128$. Can a number of fifths ever make a number of octaves exactly? Which irrational number is behind it?
 +++ A hint
 Suppose $\left(\frac32\right)^a = 2^b$ with whole $a, b \geq 1$. Get rid of the fraction.
 +++ Ours

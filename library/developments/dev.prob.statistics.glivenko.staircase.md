@@ -8,7 +8,7 @@ mathematics: dev.prob.statistics.glivenko.staircase/mathematics.yaml
 assumes: []
 ---
 
-Draw a staircase from your data. Above each number $t$ let its height be the share of the observations that are at most $t$. The staircase goes up by $\frac1n$ at each of $n$ observations. With ten observations it is coarse. With a thousand it can hardly be told from [a smooth curve][^stairs].
+Draw a staircase from your data, which are independent observations with the same law. Above each number $t$ let its height be the share of the observations that are at most $t$. The staircase goes up by $\frac1n$ for each of $n$ observations, and by $\frac kn$ where $k$ of them are equal. With ten observations it is coarse. In [this example][^stairs], where the law has a smooth curve, two hundred are enough to come close to it.
 
 [^stairs]: ![stairs]
   Ten observations and two hundred, from the same law. The curve is the chance to observe at most $t$.
@@ -30,7 +30,7 @@ Each place has its own story. At one place the staircase may be close after a hu
 What helps is that both graphs only climb. Suppose that $F$ is continuous, and choose nine places with $F(t_1) = \frac1{10}$, $F(t_2) = \frac2{10}$ and so on up to $\frac9{10}$. These are finitely many, so after some time the staircase $F_n$ is within $\frac1{100}$ of $F$ at [all nine places][^posts].
 
 [^posts]: ![posts]
-  Between two posts the curve climbs by only $\frac{1}{10}$. The staircase climbs too, so it cannot leave the box by much.
+  A piece of the picture, enlarged. Between the two posts the curve climbs by only $\frac{1}{10}$. The staircase climbs too, and at both posts it is within $\frac{1}{100}$ of the curve. So between them it cannot leave the box.
 
 :::pause
 Let $t$ lie between two neighbouring places $t_j$ and $t_{j+1}$. How far can $F_n(t)$ be from $F(t)$?
@@ -38,28 +38,28 @@ Let $t$ lie between two neighbouring places $t_j$ and $t_{j+1}$. How far can $F_
 As both climb, $F_n(t) \le F_n(t_{j+1}) \le F(t_{j+1}) + \frac{1}{100}$, and $F(t_{j+1}) = F(t_j) + \frac{1}{10} \le F(t) + \frac{1}{10}$. So $F_n(t) \le F(t) + 0.11$. In the same way $F_n(t) \ge F(t) - 0.11$. To the left of $t_1$ and to the right of $t_9$ the values $0$ and $1$ take the place of the missing posts.
 :::
 
-With a thousand places in place of nine the bound becomes as small as we like. *Countably many places decide about all of them, since a monotone function has no time to run away in between.*
+Nine places give a bound that does not go to $0$. So do the same for each $k \ge 2$ with the $k - 1$ places where $F$ is $\frac jk$. After some time the errors at all of them are below $\frac1k$, and then the distance is at most $\frac2k$ everywhere. This holds with the chance $1$ for each $k$, and so also for all $k$ at once. *Countably many places decide about all of them, since a monotone function has no time to run away in between.*
 
 :::atom prob.statistics.glivenko | The data show the whole distribution
 Let $X_1, X_2, \dots$ be independent real random numbers with the same distribution function $F(t) = P(X_1 \le t)$, and let $F_n(t)$ be the share of the first $n$ observations that are at most $t$. Then, with the chance $1$,
 $$\sup_{t \in \mathbb{R}} |F_n(t) - F(t)| \to 0 .$$
 :::
 
-The theorem needs no assumption on $F$. If $F$ has jumps, one treats the largest jumps as places of their own.
+The theorem needs no assumption on $F$. If $F$ has jumps, one adds the largest jumps as places, and there one compares both the values and the limits from the left.
 
 :::pause no
-Instead of the rays $(-\infty, t]$ take all sets whose chance has a meaning. Does the share of the observations in $A$ tend to the chance of $A$, for all these sets $A$ at once?
+Instead of the rays $(-\infty, t]$ take all sets whose chance has a meaning. Look at the largest distance, the supremum over all these sets $A$, between the share of the observations in $A$ and the chance of $A$. Does it tend to $0$?
 +++
-Let the observations be spread evenly from $0$ to $1$. After $n$ observations let $A$ be the set of these $n$ numbers. All observations lie in $A$, so the share is $1$. But a finite set has the chance $0$. So the largest distance is $1$, and it stays $1$ for ever.
+Let the observations be spread evenly from $0$ to $1$. After $n$ observations let $A$ be the set of these $n$ numbers. All observations lie in $A$, so the share is $1$. But a finite set has the chance $0$. So the supremum is $1$, and it stays $1$ for ever. Even one single set can defeat the law of large numbers if it is chosen afterwards: the set of all the infinitely many observations is countable, so it has the chance $0$, and its share is always $1$.
 :::
 
-For each fixed set the share tends to the chance. But if one may choose the set *after* seeing the data, a rich family of sets always contains one that flatters them. The rays are a poor family: a ray cannot pick out the second smallest observation without taking the smallest one too.
+For each set that is fixed beforehand the share tends to the chance, with the chance $1$. But if one may choose the set *after* seeing the data, a rich family of sets always contains one that flatters them. The rays are a poor family: a ray cannot pick out the second smallest observation without taking the smallest one too.
 
 ::drills curve
 
 ## A duel of two explanations
 
-Now suppose that one knows more: the law is one of finitely many. Take two laws, the true one $p_0$ and a wrong one $p_1$, and multiply the chances that they give to the data. The quotient
+Now suppose that one knows more: the law is one of finitely many. The observations are again independent, all with the true law. Take two laws, the true one $p_0$ and a wrong one $p_1$, and multiply the chances that they give to the data. The quotient
 
 $$R_n = \frac{p_1(X_1) \cdots p_1(X_n)}{p_0(X_1) \cdots p_0(X_n)}$$
 
@@ -81,12 +81,12 @@ $$0 < \sum_x \left(\sqrt{p_0(x)} - \sqrt{p_1(x)}\right)^2 = 1 + 1 - 2\rho .$$
 
 [^root]: The lists $\sqrt{p_0}$ and $\sqrt{p_1}$ are vectors of length $1$, since the squares have the sum $1$. So $\rho$ is the cosine of the angle between them.
 
-By independence the mean of $\sqrt{R_n}$ is $\rho^n$. This goes to $0$ like a geometric sequence. If $R_n \ge 1$, then $\sqrt{R_n} \ge 1$, and so *the wrong law is at least as good as the true one with a chance of at most $\rho^n$.*
+By independence the mean of $\sqrt{R_n}$ is $\rho^n$. This goes to $0$ like a geometric sequence. If $R_n \ge 1$, then $\sqrt{R_n} \ge 1$, and so *this one wrong law is at least as good as the true one with a chance of at most $\rho^n$.* If there are several wrong laws, add these bounds.
 
 Let a coin show heads with the chance $\frac12$, and let the wrong law say $\frac45$. Then $\rho^2 = \frac{9}{10}$, and after $100$ tosses the bound is $0.9^{50} \approx 0.005$.
 
 :::atom prob.statistics.maximum | The parameter that explains the data best
-Let finitely many different laws be given, one of them the true one, and let $\rho_\theta < 1$ be the number above for the true law and the law with the parameter $\theta$. From $n$ independent observations choose the law that gives them the greatest chance or density. The chance that this is a wrong one is at most the sum of the $\rho_\theta^n$ over all wrong $\theta$. With the chance $1$ only finitely many choices are wrong.
+Let finitely many different laws be given, one of them the true one, and for each wrong $\theta$ let $\rho_\theta < 1$ be the number above for the true law and the law with the parameter $\theta$. (For densities with respect to a common measure it is an integral.) From $n$ independent observations choose the law that gives them the greatest chance or density, and if there are several, the first one in a fixed order. The chance that this is a wrong one is at most the sum of the $\rho_\theta^n$ over all wrong $\theta$. With the chance $1$ only finitely many choices are wrong.
 :::
 
 The rule "take the law that explains the data best" is called *maximum likelihood*.
@@ -95,13 +95,13 @@ The rule "take the law that explains the data best" is called *maximum likelihoo
 
 ## A whole family of laws
 
-Usually the parameter runs through an interval, for example the chance $\theta$ of heads. Then there are always wrong laws very close to the true one, and no duel with *all* of them is ever over. The best explanation $\hat\theta$ will miss the true $\theta_0$ a little. By how much?
+Usually the parameter runs through an interval, for example the chance $\theta$ of heads. Then there are always wrong laws very close to the true one, and no duel with *all* of them is ever over. A good estimate $\hat\theta$ will miss the true $\theta_0$ a little. By how much?
 
 Take the logarithm of the product and differentiate it for $\theta$. A best explanation that does not lie at the edge of the interval is a zero of the sum
 
 $$U_n(\theta) = \sum_{i=1}^n \frac{p_\theta'(X_i)}{p_\theta(X_i)} .$$
 
-At the true parameter each term has the mean $0$ and [the variance $I$][^info]. So $U_n(\theta_0)$ is a sum of $n$ independent terms, and its size is about $\sqrt{nI}$. The slope of $U_n$ at $\theta_0$ is a sum as well, and its terms have the mean $-I$. So it is close to $-nI$. [Look at the picture][^line]: near $\theta_0$ we have almost a straight line with a height that trembles and a slope that is almost sure. Its zero has from $\theta_0$ about the distance
+We look at a zero $\hat\theta$ of $U_n$ that comes near $\theta_0$. There may be other zeros far away. In a smooth family, as in the theorem below, each term has at the true parameter the mean $0$ and [the variance $I$][^info]. So $U_n(\theta_0)$ is a sum of $n$ independent terms, and its size is about $\sqrt{nI}$. The slope of $U_n$ at $\theta_0$ is a sum as well, and its terms have the mean $-I$. So it is close to $-nI$. [Look at the picture][^line]: near $\theta_0$ we have almost a straight line with a height that trembles and a slope that is almost sure. The zero near $\theta_0$ has from it a distance of about the size
 
 $$\frac{\sqrt{nI}}{nI} = \frac{1}{\sqrt{nI}} .$$
 
@@ -111,14 +111,16 @@ $$\frac{\sqrt{nI}}{nI} = \frac{1}{\sqrt{nI}} .$$
   Three samples of the same size. The lines have almost the same slope, and their heights at $\theta_0$ differ. The zeros scatter around $\theta_0$.
 
 :::atom prob.evidence.likelihood-limit | The error of the maximum likelihood estimator
-Let the densities be positive on the same set for all parameters of an open interval, with logarithms that have three continuous derivatives for $\theta$. Suppose that at the true $\theta_0$ the first derivative has the mean $0$ and the variance $I$ with $0 < I < \infty$, that the second one has the mean $-I$, and that near $\theta_0$ the third one is bounded by a function of the observation with a finite mean. Let $\hat\theta_n$ solve $U_n(\hat\theta_n) = 0$ and be close to $\theta_0$, both with a chance that tends to $1$. Then the law of $\sqrt n\,(\hat\theta_n - \theta_0)$ tends to the normal law with the mean $0$ and the variance $\frac1I$.
+Let the observations be independent with the law of the parameter $\theta_0$. Let the densities be positive on the same set for all parameters of an open interval, with logarithms that have three continuous derivatives for $\theta$. Suppose that at the true $\theta_0$ the first derivative has the mean $0$ and the variance $I$ with $0 < I < \infty$, that the second one has the mean $-I$, and that near $\theta_0$ the third one is bounded by a function of the observation with a finite mean. Let $\hat\theta_n$ be calculated from the observations. Suppose that $U_n(\hat\theta_n) = 0$ with a chance that tends to $1$, and that for every $\eta > 0$ the chance of $|\hat\theta_n - \theta_0| < \eta$ tends to $1$. Then the law of $\sqrt n\,(\hat\theta_n - \theta_0)$ tends to the normal law with the mean $0$ and the variance $\frac1I$.
 :::
 
-No unbiased rule can have a variance below $\frac{1}{nI}$ in such models. For many observations the limit law gives the best explanation just this spread, although it need not be unbiased itself.
+Compare this with [the bound of Cramér and Rao](/atom/prob.statistics.cramer-rao). It has conditions of its own, on the estimator too. Where they hold, an unbiased estimator has at least the variance $\frac{1}{nI}$. The limit law above has the variance $\frac1I$ for the error times $\sqrt n$, so the same spread. This speaks of the limit law: the variance of $\hat\theta_n$ itself need not come close to $\frac{1}{nI}$, and $\hat\theta_n$ need not be unbiased.
 
-But read what the theorem does *not* say. It does not say that the equation has only one solution, nor which one to take if there are several. And "for large $n$" is no number.
+But read what the theorem does *not* say. It does not say that the equation has only one solution, nor which one to take if there are several. Even a greatest value of the product can lie [at a wrong place][^two]. And "for large $n$" is no number.
 
-In practice one puts $\hat\theta$ into the unknown $I$. If $I$ depends continuously on $\theta$, this gives an interval that contains the true parameter with a chance near $0.95$:
+[^two]: Take normal observations with the variance $1$ and the mean $\theta^2$. The parameters $\theta$ and $-\theta$ give the same law, and so the product has always the same value for both.
+
+In practice one puts such a $\hat\theta$ into the unknown $I$. If $I$ is continuous and positive near $\theta_0$, this gives an interval that contains the true parameter with a chance that tends to $0.95$, rounded:
 
 $$\hat\theta \pm \frac{1.96}{\sqrt{nI(\hat\theta)}} .$$
 
@@ -127,23 +129,23 @@ A coin showed $400$ heads in $1000$ tosses. Calculate the interval. Then do the 
 +++
 For the first coin $\hat\theta = 0.4$ and $\frac{1}{nI(\hat\theta)} = \frac{0.4 \cdot 0.6}{1000} = 0.00024$. The root is about $0.0155$, so the interval is $0.4 \pm 0.03$.
 
-For the second one $\hat\theta = 0$, and the formula gives $0 \pm 0$. This is absurd. The parameter $0$ does not belong to the open interval, and $100$ is not large if the coin shows heads very rarely. An exact calculation shows that [chances up to about $0.03$][^three] are not refuted.
+For the second one the product $(1 - \theta)^{100}$ has no greatest value for $0 < \theta < 1$. If one allows $\theta = 0$ too, this is the best explanation. Put it blindly into $\frac{\theta(1-\theta)}{n}$, and the interval becomes $0 \pm 0$. This is absurd. The theorem does not speak about the edge, where $I$ is not even defined, and $100$ is not large if the coin shows heads very rarely. An exact calculation shows that [chances up to about $0.03$][^three] are not refuted.
 :::
 
 [^three]: If $(1 - \theta)^{100} > 0.05$, then the row without heads is not rare. This holds for $\theta < 0.0295$.
 
 ## Draw again from the data
 
-There is another way to find out how far an average may be from the truth, without a formula. The unknown law has produced the data. If we could ask it for a thousand further samples, we would see how much the average varies. We cannot. But the data are almost the law, as the staircase shows! So [draw from the data][^boot]: choose $n$ of the $n$ observations at random, and allow repetitions. Take the average, and do this a thousand times.
+There is another way to find out how far an average may be from the truth, without a formula. The unknown law has produced the data. If we could ask it for a thousand further samples, we would see how much the average varies. We cannot. But the data are almost the law, as the staircase shows! So [draw from the data][^boot]: choose $n$ times one of the $n$ observations, each time with equal chances and independently, so that repetitions are allowed. Take the average, and do this a thousand times.
 
 [^boot]: This is called the *bootstrap*. One pulls oneself up by the straps of one's own boots.
 
-For averages this works. If the observations are bounded and not constant, then with the chance $1$ the law of $\sqrt n$ times the new error, and the law of $\sqrt n$ times the true error, come as close to each other as one likes.
+For averages this works. Let $m$ be the true mean, $M_n$ the average of the data and $M_n^*$ the average of a new sample. If the observations are bounded and not constant, then with the chance $1$ the distribution function of $\sqrt n\,(M_n^* - M_n)$, for the given data, and that of $\sqrt n\,(M_n - m)$ come together: their largest distance tends to $0$. A thousand new samples show the first of the two only approximately.
 
 :::pause no
 Does it work for the largest value too? Let $\theta$ be the unknown end of an interval from which numbers are drawn evenly, and let $M$ be the largest of $n$ observations. We want to know how far $M$ is below $\theta$. So we look how far the largest value $M^*$ of a new sample from the data is below $M$.
 +++
-Often it is not below $M$ at all. The observation $M$ is missing in the new sample with the chance $\left(1 - \frac1n\right)^n$, and this is less than $\frac1e \approx 0.37$. So $M^* = M$ with a chance above $0.63$. But $M = \theta$ has the chance $0$. The imitation says "no error" in more than six of ten cases, and this does not become better with more data.
+Often it is not below $M$ at all. The observation $M$ is missing in the new sample with the chance $\left(1 - \frac1n\right)^n$, and this is less than $\frac1e \approx 0.37$. So $M^* = M$ with a chance above $0.63$. But $M = \theta$ has the chance $0$. The imitation says "no error" in more than six of ten cases, and this does not become better with more data. It does not help to multiply both errors by $n$, since $0$ remains $0$.
 :::
 
 An average listens to all observations a little. The largest value listens to one only, and there the staircase is not good enough: it is close to $F$, but it has steps, and an edge depends on the last step.
@@ -175,9 +177,9 @@ This was your guess about the staircase:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The staircase of the data comes near the true curve everywhere at once, because both only climb. For all sets at once this is false.
-- Among finitely many laws a wrong one is the better explanation with a chance of at most $\rho^n$.
-- In a smooth family the best explanation misses the truth by about $\frac{1}{\sqrt{nI}}$.
+- The staircase of independent data with one law comes near the true curve everywhere at once, because both only climb. For all sets at once this is false.
+- One given wrong law explains $n$ independent observations at least as well as the true one with a chance of at most $\rho^n$. For finitely many wrong laws add the bounds.
+- In a smooth family a zero of $U_n$ that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$.
 - One can draw again from the data and see how much an average varies. With a largest value this fails.
 :::
 
@@ -198,7 +200,7 @@ The observations are $x_1, \dots, x_n$ with $n$ odd. The model says that they ar
 
 (b) There the product is largest where $\sum (x_i - \theta)^2$ is smallest, and this is at the average.
 
-(c) The middle one moves at most to its neighbour in the order, and perhaps not at all. The average moves by $\frac{27.9}{n}$. A law whose tails are thicker takes a far observation less seriously. So the model of the errors decides how much one bad number can do.
+(c) For $n = 1$ both are the one observation. For $n \ge 3$ the new middle one lies between the old one and its next neighbour in the order, and perhaps it does not move at all. The average moves by $\frac{27.9}{n}$. Of these two laws the one with the thicker tails, with $e^{-|x-\theta|}$, takes a far observation less seriously. So the model of the errors decides how much one bad number can do.
 :::
 
 :::write resampling-counts proof | How many new samples are there?
@@ -216,7 +218,7 @@ From $n$ different observations one chooses $n$ times at random, with repetition
 +++
 (a) A list is a map from $\{1, \dots, n\}$ to the set of the observations. There are $n^n$, and $n!$ of them are bijections. So the chance is $\frac{n!}{n^n}$.
 
-(b) One needs numbers $k_1, \dots, k_n \ge 0$ with the sum $n$. These are the arrangements of $n$ stars and $n - 1$ bars, so there are $\binom{2n-1}{n}$. They are not equally likely.
+(b) One needs numbers $k_1, \dots, k_n \ge 0$ with the sum $n$. These are the arrangements of $n$ stars and $n - 1$ bars, so there are $\binom{2n-1}{n}$. For $n \ge 2$ they are not equally likely.
 
 (c) A given observation is missing with the chance $\left(1 - \frac1n\right)^n$. So the mean is $n\left(1 - \left(1 - \frac1n\right)^n\right)$. For large $n$ this is about the part $1 - \frac1e \approx 0.63$ of $n$.
 
@@ -230,7 +232,7 @@ Let $p$ and $q$ be two laws on a finite set, and let $\sqrt p$ and $\sqrt q$ be 
 
 (b) Now observe twice, independently. The laws on the pairs give the chances $p(x)p(y)$ and $q(x)q(y)$. Express the cosine of the new angle by $\alpha$. What happens with $n$ observations?
 
-(c) Let $p$ and $q$ be coins with the chances $\cos^2 s$ and $\cos^2 t$ for heads, where $s$ and $t$ lie between $0$ and a right angle. Find $\alpha$. Which coins are hard to tell apart from each other, those near $\frac12$ or those near $0$, if the chances differ by the same small amount?
+(c) Let $p$ and $q$ be coins with the chances $\cos^2 s$ and $\cos^2 t$ for heads, where $s$ and $t$ lie between $0$ and a right angle. Find $\alpha$. Which coins are hard to tell apart from each other, those near $\frac12$ or those near $0$, if the chances differ by the same small amount? Both chances are to lie strictly between $0$ and $1$.
 +++ hint
 (c) Write down the two vectors. For the last question ask how far $t$ moves if $\cos^2 t$ changes a little.
 +++
@@ -238,5 +240,5 @@ Let $p$ and $q$ be two laws on a finite set, and let $\sqrt p$ and $\sqrt q$ be 
 
 (b) $\sum_{x,y}\sqrt{p(x)p(y)q(x)q(y)} = \left(\sum_x\sqrt{p(x)q(x)}\right)^2 = \cos^2\alpha$. For $n$ observations it is $\cos^n\alpha$. If $p \ne q$, this tends to $0$, so with many observations any two different laws become almost perpendicular.
 
-(c) The vectors are $(\cos s, \sin s)$ and $(\cos t, \sin t)$. So $\alpha = |s - t|$. The derivative of $\cos^2 t$ is $-2\sin t\cos t$, so for a small change $h$ of the chance $\theta = \cos^2 t$ the angle changes by about $\frac{h}{2\sqrt{\theta(1-\theta)}}$. This is smallest for $\theta = \frac12$. So coins near $\frac12$ are the hardest to tell apart. *The information $\frac{1}{\theta(1-\theta)}$ is four times the square of the speed on this circle.*
+(c) The vectors are $(\cos s, \sin s)$ and $(\cos t, \sin t)$. So $\alpha = |s - t|$. The derivative of $\cos^2 t$ is $-2\sin t\cos t$, so for a fixed $\theta = \cos^2 t$ strictly between $0$ and $1$ and a small change $h$ of this chance the angle $\alpha$ is about $\frac{|h|}{2\sqrt{\theta(1-\theta)}}$. (From $\theta = 0$ to $h$ it is much larger, about $\sqrt h$.) This is smallest for $\theta = \frac12$. So coins near $\frac12$ are the hardest to tell apart. *The information $\frac{1}{\theta(1-\theta)}$ is four times the square of the speed on this circle.*
 :::

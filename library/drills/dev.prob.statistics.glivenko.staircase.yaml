@@ -4,8 +4,7 @@ piles:
   title: Near everywhere
   show: 2
   place: before "A duel of two explanations"
-  note: '*Look just before a step too.* The largest distance between a staircase and a continuous climbing curve is found
-    at a step, either on it or directly before it.'
+  note: '*Look just before a step too.* The largest distance between a staircase and a continuous climbing curve is found at a step. Compare the curve there with the height after the step and with the limit from the left, the height before it.'
   items:
   - id: dev.prob.statistics.glivenko.staircase/largest-distance
     marks: {purpose: distance-of-staircase, capability: apply, about: [prob.statistics.glivenko], needs: [], world: few
@@ -22,8 +21,7 @@ piles:
     - 1/4
     - 1/2
     explanation: With one observation the staircase jumps from $0$ to $1$ at $\frac12$. For the two observations $\frac14,
-      \frac34$ it has the height $\frac12$ between them, and the distance is $\frac14$ at $\frac14$ and nearly $\frac14$
-      just before $\frac34$. For $\frac14, \frac12$ it has the height $1$ from $\frac12$ on, and there the distance is $\frac12$.
+      \frac34$ it has the height $\frac12$ between them, and the distance is $\frac14$ at $\frac14$ and the limit from the left at $\frac34$ gives $\frac14$ too. For $\frac14, \frac12$ it has the height $1$ from $\frac12$ on, and there the distance is $\frac12$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Counts.lean
@@ -115,7 +113,7 @@ piles:
   title: One divided by a square root
   show: 3
   place: before the write "Intervals in place of rays"
-  note: '*Four times the data, half the error.* This is meant for the typical size of the error: exactly for the standard deviation of an average, and in the limit for the best explanation in a smooth family.
+  note: '*Four times the data, half the error.* This is meant for the typical size of the error: exactly for the standard deviation of an average, and in the limit law for a solution as in the theorem on the maximum likelihood estimator.
     Where an edge moves with the parameter, other laws hold.'
   items:
   - id: dev.prob.statistics.glivenko.staircase/approximate-interval
@@ -183,8 +181,7 @@ piles:
     - What is it that becomes normal?
     answer:
     - 1
-    explanation: The theorem gives the limit of the law of $\sqrt n(\hat\theta_n - \theta_0)$. It takes for granted that
-      $\hat\theta_n$ is close to $\theta_0$, and it says nothing about other solutions. It gives no $n$ from which on the
+    explanation: The theorem gives the limit of the law of $\sqrt n(\hat\theta_n - \theta_0)$. It takes for granted that $\hat\theta_n$ comes near $\theta_0$, within every given distance with a chance that tends to $1$, and it says nothing about other solutions. It gives no $n$ from which on the
       normal law may be used. And an approximation of the law of the error says nothing about the law of a single observation.
     lean:
       status: certified

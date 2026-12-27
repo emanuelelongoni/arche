@@ -26,10 +26,10 @@ piles:
     explanation: The first click gives $(2, 1, \frac12, 0, \ldots)$. The second one is two steps later and gives $(0, 0,
       4, 2, 1, 0, \ldots)$. The sum is $(2, 1, \frac92, 2, 1, 0, \ldots)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceBalloon.lean
-      declaration: Arche.Drills.Items.LaplaceBalloon.two_clicks
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceImpulseBalloonInAChurch2/Signal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Signal.clicks
+      scope: "Complete response of any complex linear device commuting with unit delay."
   - id: dev.ana.laplace.impulse.balloon-in-a-church/which-learned
     marks: {purpose: linear-without-clock, capability: recognise, about: [ana.laplace.machine], needs: [], world: devices,
       load: 1, belief: Every device that has a formula can be learned from one click.}
@@ -53,10 +53,10 @@ piles:
     explanation: $v_n = u_n + u_{n - 1}$ and $v_n = \frac12u_{n - 3}$ are linear and treat each time alike. $v_n = n\,u_n$
       has a clock. $v_n = u_n^2$ is not linear, since a click that is twice as loud gets four times the answer.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceBalloon.lean
-      declaration: Arche.Drills.Items.LaplaceBalloon.which_learned
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceImpulseBalloonInAChurch2/Signal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Signal.learned
+      scope: "All four linearity and delay tests with explicit failures."
 - name: push
   title: Pushes and roots
   show: 3
@@ -83,10 +83,10 @@ piles:
     explanation: It is the free motion with $k(0) = 0$ and $k'(0) = 1$. The free motions are combinations of $\sin2t$ and
       $\cos2t$. The slope of $\sin2t$ at $0$ is $2$, so $k = \frac12\sin2t$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceBalloon.lean
-      declaration: Arche.Drills.Items.LaplaceBalloon.sudden_push
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceImpulseBalloonInAChurch2/Sudden.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Sudden.certificate
+      scope: "All four candidates and uniqueness of the complex impulse response on the nonnegative half-line."
   - id: dev.ana.laplace.impulse.balloon-in-a-church/steady-push
     marks: {purpose: where-a-steady-push-leads, capability: apply, about: [ana.laplace.impulse], needs: [], world: equations,
       load: 1, belief: A push that goes on for ever moves a thing further and further.}
@@ -104,10 +104,10 @@ piles:
       tends to $\int_0^\infty k = \frac1{P(0)}$. In the end nothing changes any more, and only the last term on the left
       remains.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceBalloon.lean
-      declaration: Arche.Drills.Items.LaplaceBalloon.steady_push
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceImpulseBalloonInAChurch2/Steady.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Steady.certificate
+      scope: "All three real solutions from rest with uniqueness, kernel integrals, limits and complex characteristic roots."
   - id: dev.ana.laplace.impulse.balloon-in-a-church/which-harmless
     marks: {purpose: roots-on-the-left, capability: apply, about: [ana.laplace.impulse], needs: [], world: equations, load: 2,
       belief: 'If the free motions are bounded, bounded pushes do no harm.'}
@@ -130,10 +130,10 @@ piles:
     explanation: The roots are $-\frac12 \pm \frac{\sqrt3}2i$, then $\pm i$, then $\pm1$, then $-1$ and $-2$. In the first
       and the last all have a negative real part.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceBalloon.lean
-      declaration: Arche.Drills.Items.LaplaceBalloon.which_harmless
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceImpulseBalloonInAChurch2/Harmless.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Harmless.certificate
+      scope: "Exact quadratic root sets and full classification for bounded continuous complex pushes via integrating factors and two unbounded responses."
   - id: dev.ana.laplace.impulse.balloon-in-a-church/exact-room
     marks: {purpose: undo-an-echo, capability: apply, about: [ana.laplace.machine], needs: [], world: recordings, load: 2,
       belief: What can be undone exactly can also be undone nearly.}
@@ -145,7 +145,7 @@ piles:
     explanation: The inverse is $1 - z + z^2 - \cdots$ If the errors have the size $\frac1{1000}$ and alternate in sign,
       the error at the time $n$ has the size $\frac{n + 1}{1000}$. For $n = 100$ it is more than $\frac1{10}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceBalloon.lean
-      declaration: Arche.Drills.Items.LaplaceBalloon.exact_room
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceImpulseBalloonInAChurch2/Signal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Signal.error
+      scope: "Exact two-sided inverse, its alternating impulse response and error at every index for arbitrary recordings."

@@ -22,10 +22,10 @@ piles:
     - '5'
     explanation: The prices are $\frac2p = 20$, $\frac1{p^2} = 100$ and $\frac1{p + 1/10} = 5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplacePromises.lean
-      declaration: Arche.Drills.Items.LaplacePromises.price_list
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises2/Prices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Prices.price_list
+      scope: "Evaluates all three discounted integrals on positive time at the specified rate."
   - id: dev.ana.laplace.unique.price-of-promises/whose-price
     marks: {purpose: stream-of-a-price, capability: apply, about: [ana.laplace.rules], needs: [], world: payments, load: 1,
       belief: A product of prices is the price of the product.}
@@ -45,10 +45,10 @@ piles:
     explanation: $\frac1{p(p + 1)} = \frac1p - \frac1{p + 1}$, and this is the price of $1 - e^{-t}$. The others have the
       prices $\frac1{p + 1}$, $\frac1p + \frac1{p + 1}$ and $\frac1{(p + 1)^2}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplacePromises.lean
-      declaration: Arche.Drills.Items.LaplacePromises.whose_price
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises2/Prices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Prices.whose_price
+      scope: "All four integral prices for every positive rate. The three wrong choices already fail at rate two."
 - name: solve
   title: Equations without derivatives
   show: 2
@@ -72,10 +72,10 @@ piles:
     explanation: From $pX - 4 + X = \frac1p$ we get $X = \frac{4 + 1/p}{p + 1}$. For $p = 1$ this is $\frac52$, for $p =
       2$ it is $\frac{4.5}3 = \frac32$, and for $p = 3$ it is $\frac{13/3}4 = \frac{13}{12}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplacePromises.lean
-      declaration: Arche.Drills.Items.LaplacePromises.price_of_the_solution
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises2/Prices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Prices.solution
+      scope: "For every solution on nonnegative time proves the integral formula at every positive rate and all three values. Uses an integrating factor before taking the transform."
   - id: dev.ana.laplace.unique.price-of-promises/which-grow
     marks: {purpose: read-the-denominator, capability: apply, about: [ana.laplace.rules], needs: [], world: swing, load: 2,
       belief: Every push that goes on for ever makes the swing go higher and higher.}
@@ -99,10 +99,10 @@ piles:
       + 1)}$. A squared factor $p^2 + 1$ or $p^2 + 4$ gives a term with $t\cos$ or $t\sin$. In the first and the fourth
       all zeros of the denominator are simple, and the motions are combinations of sines, cosines and constants.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplacePromises.lean
-      declaration: Arche.Drills.Items.LaplacePromises.which_grow
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises2/Swing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Swing.which_grow
+      scope: "Explicit solutions, initial conditions and uniqueness for all four oscillators. Only the second and third are unbounded on nonnegative time. Companion prices verifies all four integral transforms."
 - name: back
   title: From the prices to the stream
   show: 2
@@ -133,10 +133,10 @@ piles:
       12, 13, \ldots$ A hundred prices are a finite list. In the last case one can add a stream of the form $a + b\,e^{-t}
       + c\,e^{-2t}$ that is not $0$ and changes neither of the two numbers.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplacePromises.lean
-      declaration: Arche.Drills.Items.LaplacePromises.what_is_enough
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises2/Enough.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Enough.what_is_enough
+      scope: "All four cases for continuous bounded streams on positive time. Equally spaced price uniqueness by polynomial approximation and both finite failures by linear dimension, with actual first-year integral."
   - id: dev.ana.laplace.unique.price-of-promises/one-moment
     marks: {purpose: close-prices, capability: recognise, about: [ana.laplace.false-near], needs: [], world: payments, load: 2,
       belief: 'If all prices are close, the payments at each moment are close.'}
@@ -147,7 +147,7 @@ piles:
     explanation: Take the streams $0$ and $\sin kt$ with $k = \frac\pi2 + 2\pi n$. At $t = 1$ the second one pays $\sin
       k = 1$. The prices differ by $\frac k{p^2 + k^2} < \frac1k$, and this is less than $10^{-6}$ if $n$ is large.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplacePromises.lean
-      declaration: Arche.Drills.Items.LaplacePromises.one_moment
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises2/Moment.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises2.Moment.one_moment
+      scope: "Continuous bounded streams with the two values at time one, integrable discounted payments and absolute price difference strictly below one millionth at every positive rate."

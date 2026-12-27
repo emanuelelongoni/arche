@@ -29,8 +29,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: The function $w(x,t)=\frac A{\cos1}e^{-t/R^2}\cos\frac{x_1-a_1}R$ solves $w_t=\Delta w$, where $a$ is the centre
-    of the ball and $A=\max|u(\cdot,0)-h|$.
+  output: The function $w(x,t)=\frac A{\cos1}e^{-t/R^2}\cos\frac{x_1-a_1}R$ solves $w_t=\Delta w$, where $a$ is
+    the centre of the ball and $A=\max|u(\cdot,0)-h|$.
   title: The cap
 - id: s2
   output: We have $u-h\le w$.
@@ -46,3 +46,8 @@ hypotheses:
 - hypothesis: $U$ lies in a ball of the radius $R$
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSpreadHeatWave1/Settle.lean
+  declaration: Arche.Lessons.Astra.AnaSpreadHeatWave1.Settle.certificate
+  scope: Same positive dimension convention as ana.pde.maximum. Cooling cosine cap and both comparisons, even with
+    the weaker Heat derivative assumptions.

@@ -43,8 +43,8 @@ references:
 - grp.pgroups.order-p-squared-classification
 annotations:
   uses_note:
-  - '[[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.homs.n-over-c]],
-    [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]].'
+  - '[[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]],
+    [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with two cases.
 requires:
@@ -53,11 +53,16 @@ requires:
   reason: A subgroup of order p squared has one of the two known abelian forms.
 - atom: grp.homs.n-over-c
   capability: apply
-  reason: Conjugation embeds the quotient by the centraliser into the automorphism group of the normal
-    subgroup.
+  reason: Conjugation embeds the quotient by the centraliser into the automorphism group of the normal subgroup.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: The automorphism group of the cyclic option has order p times p minus one.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The conjugation image has order a power of p dividing the size of the automorphism group.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsNormalMeetsCentre1/Automorphisms.lean
+  declaration: Arche.Lessons.Astra.PgroupsNormalMeetsCentre1.Automorphisms.automorphisms
+  scope: Classifies the order-p-squared subgroup, counts automorphisms via units or ordered generating pairs, and
+    applies the normalizer quotient embedding. Includes commutativity, both possible indices and the centrality
+    equivalence.

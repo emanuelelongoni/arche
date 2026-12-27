@@ -1,4 +1,3 @@
--- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.
 import Arche.Lessons.Astra.AbelianDivisible1.Avoid
 import Arche.Lessons.Astra.AbelianDivisible1.Closure
 import Arche.Lessons.Astra.AbelianDivisible1.Extension
@@ -90,6 +89,8 @@ import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Problems
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Rivals
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Table
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave
+import Arche.Lessons.Astra.ClaimsDevAlgClosurePolInvAReasonForEveryNo1.Windows
+import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome1.Six
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Additive
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Baire
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Ruler
@@ -108,6 +109,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Inver
 import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Jumps
 import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Pairs
 import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Rest
+import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer
@@ -117,6 +119,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Free
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Gap
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Intervals
+import Arche.Lessons.Astra.ClaimsDevAnaLineariseDerivativeStepThatVanished1.Inverse
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Blocks
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Gamma
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Roofs
@@ -153,6 +156,7 @@ import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Conjugate
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Fault
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Functions
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane
+import Arche.Lessons.Astra.ClaimsDevGeoAffineLinesWhereDidItGo1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations
@@ -163,6 +167,7 @@ import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Heights
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Relations
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Square
+import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet3.Heights
 import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads1.Beads
 import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting
 import Arche.Lessons.Astra.ClaimsDevGrpCosetsIndexTwoOneOtherCoset1.Squares
@@ -175,7 +180,9 @@ import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEn
 import Arche.Lessons.Astra.ClaimsDevGrpHomsCyclicUnitGroupsWhichModuli1.Criterion
 import Arche.Lessons.Astra.ClaimsDevGrpProductsHomsFromSumCommutingImagesSwitches1.Switches
 import Arche.Lessons.Astra.ClaimsDevGrpSylowNormaliserSelfNormalisingBackInside1.Factorization
+import Arche.Lessons.Astra.ClaimsDevGrpSylowOrderPqHowManyGroups1.Words
 import Arche.Lessons.Astra.ClaimsDevGrpSylowSimpleOrdersWhatANumberForbids1.Left
+import Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus1.Hollow
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Dyadic
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Gap
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Linear
@@ -186,6 +193,11 @@ import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Numbers
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Onto
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Prufer
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Trail
+import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail3.Trail
+import Arche.Lessons.Astra.ClaimsDevLinInvariantFlagPointLinePlane1.Walk
+import Arche.Lessons.Astra.ClaimsDevLinRankProductsFallingRanks1.Rank
+import Arche.Lessons.Astra.ClaimsDevLinRankRowsThousandRows1.Shift
+import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards1.Tables
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Local
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Pair
@@ -231,6 +243,7 @@ import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Projection
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Quotient
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.SpherePrimes
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Units
+import Arche.Lessons.Astra.ClaimsDevRingContentDescendHiddenSix1.Six
 import Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Descent
 import Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Norm
 import Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Obstruction
@@ -355,6 +368,7 @@ import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Larger
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.MatrixSize
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Modulo
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Resultant
+import Arche.Lessons.Astra.ClaimsDevTopFiltersFirstCountableALampForEveryNumber1.Bidual
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Triples
@@ -790,3 +804,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
+-- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

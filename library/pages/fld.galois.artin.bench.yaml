@@ -1,0 +1,47 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: F
+  says: $G$ is finite
+- id: P
+  says: with $\sigma$ and $\tau$ also $\tau\sigma$ and the inverses belong to $G$
+- id: A
+  says: the maps in $G$ respect sums *and products*
+lines:
+- says: The elements that stay in place form a field $K$. Let $u_1, \dots, u_{n+1}$ in $L$ be independent over $K$, with
+    $n = |G|$.
+  uses: [F, A]
+- says: The $n$ equations $\sum_j \sigma(u_j)x_j = 0$, one for each $\sigma \in G$, have a solution other than $0$.
+  uses: [F]
+- says: Choose one with as few entries other than $0$ as possible, and with an entry $1$.
+  uses: [2]
+- says: If $(x_j)$ is a solution, then $(\tau(x_j))$ is one too, for each $\tau \in G$.
+  uses: [P, A]
+- says: The difference of the two has fewer entries other than $0$. So it is $0$, and all $x_j$ lie in $K$.
+  uses: [3, 4]
+- says: 'The equation for the identity is a relation between the $u_j$ over $K$. This cannot be, so $[L : K] \le n$.'
+  uses: [1, 5, P]
+without:
+  F:
+    instead: $G$ may be infinite
+    stands: [4]
+    why: 'The first line falls: there is no number $n$ of equations that one could exceed by one.'
+    still: The fourth line speaks of a given solution, and the group may be as large as it likes.
+    example: Let $L = \mathbb Q(x)$, and let $G$ consist of the replacements of $x$ by $x + m$ for all whole numbers $m$.
+      Only the constants stay in place. The degree of $L$ over $\mathbb Q$ is infinite. But the replacement of $x$ by $2x$
+      leaves the constants in place too, and does not belong to $G$. So $G$ is not all of $\operatorname{Aut}(L/K)$.
+  P:
+    instead: $G$ is only a finite set of automorphisms that contains the identity
+    stands: [1, 2, 3]
+    why: The fourth line falls. If one applies $\tau$ to the equation for $\sigma$, one gets the equation for $\tau\sigma$,
+      and this need not be on the list.
+    still: The first three lines only count equations. The elements that stay in place are a field all the same.
+    example: Let $L$ be the field with eight elements, and take the identity and $a \mapsto a^2$. Only $0$ and $1$ stay
+      in place. So the degree is $3$, and not at most $2$.
+  A:
+    instead: the maps in $G$ need only respect sums
+    stands: [2, 3]
+    why: The first line falls. What stays in place need not be a field. The fourth line falls as well, since $\tau$ cannot
+      be pulled into the products.
+    still: The equations can be written down, and there are still more unknowns than equations.
+    example: On the complex numbers take $z \mapsto z$ and $z \mapsto -z$. They form a group. Only $0$ stays in place, and
+      this is no field.

@@ -1,0 +1,144 @@
+owner: ana.integral.fundamental-two
+piles:
+- name: apply
+  title: Find a road with this slope
+  show: 2
+  note: '*Differentiate to check.* You are given the slope and look for a height. Any road with this slope will do. How
+    high it lies at the beginning does not matter.'
+  items:
+  - id: ana.integral.fundamental-two/stage
+    marks: {purpose: only-the-ends, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
+      belief: 'The slope at the end, times the distance, gives the height.'}
+    form: numbers
+    question: After $x$ kilometres on the map a road has a slope at which it climbs $60x - 12x^2$ metres per kilometre.
+      How many metres higher is it after $5$ kilometres than at the beginning?
+    rows:
+    - $\square$ metres
+    answer:
+    - 250
+    explanation: The height $30x^2 - 4x^3$ has this slope. At $5$ it is $750 - 500 = 250$, and at $0$ it is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.integral.fundamental-two/which-antiderivative
+    marks: {purpose: only-the-ends, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
+      belief: There is only one right function.}
+    form: choice
+    many: true
+    question: Which of these functions can be used to calculate $\int_1^2 \frac{dx}x$ as a difference of two values?
+    options:
+    - $\ln x$
+    - $\ln(5x)$
+    - $\ln x + 3$
+    - $-\tfrac1{x^2}$
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The first three have the derivative $\tfrac1x$, for $\ln(5x) = \ln 5 + \ln x$. A constant cancels in the
+      difference. The last one is the *derivative* of $\tfrac1x$.
+    lean:
+      status: open
+      scope: To be written.
+- name: mountain
+  title: A sum and its ends
+  show: 2
+  note: '*What the slope does not tell.* The slope determines the differences between heights. Ask what else you need to
+    know the heights themselves.'
+  items:
+  - id: ana.integral.fundamental-two/same-slope
+    marks: {purpose: only-the-ends, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
+      belief: One must know $F$ and $G$ at one point.}
+    form: yesno
+    question: Two functions $F$ and $G$ have the same integrable derivative at every point from $0$ to $1$. Must $F(1) -
+      G(1) = F(0) - G(0)$?
+    answer: true
+    explanation: Both changes, $F(1) - F(0)$ and $G(1) - G(0)$, are the integral of the common derivative. The functions
+      themselves may differ by a constant.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.integral.fundamental-two/through-a-hole
+    marks: {purpose: only-the-ends, capability: explain, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
+      belief: It is enough to look at the two ends.}
+    form: fault
+    question: Somebody calculates $\int_{-1}^1 \frac{dx}{x^2}$ with $F(x) = -\frac1x$. Find the first line that does not
+      follow.
+    lines:
+    - For each $x \ne 0$ we have $F'(x) = \tfrac1{x^2}$.
+    - So $\int_{-1}^1 \tfrac{dx}{x^2} = F(1) - F(-1)$.
+    - So $\int_{-1}^1 \tfrac{dx}{x^2} = -1 - 1 = -2$.
+    answer: 1
+    explanation: At $0$ the function $F$ has no value and no derivative. The theorem needs a derivative at every point of
+      the interval. And $\tfrac1{x^2}$ has no bound near $0$, so it has no integral of this kind there at all.
+    lean:
+      status: open
+      scope: To be written.
+- name: inside
+  title: Inside the proof
+  show: 2
+  note: '*A point in each piece.* The mean value theorem promises a point at which the slope is the average slope of the
+    piece. For simple functions you can find it.'
+  items:
+  - id: ana.integral.fundamental-two/where-is-xi
+    marks: {purpose: follow-the-proof, capability: reconstruct, about: [ana.integral.fundamental-two], needs: [], world: R,
+      load: 1, belief: The point lies at an end of the piece.}
+    form: numbers
+    question: Let $F(x) = x^2$. At which point between $1$ and $5$ is the slope of $F$ equal to its average slope from $1$
+      to $5$?
+    rows:
+    - $\xi = \square$
+    answer:
+    - 3
+    explanation: The average slope is $\tfrac{25 - 1}4 = 6$, and $F'(x) = 2x = 6$ for $x = 3$. For $x^2$ it is always the
+      middle of the piece.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.integral.fundamental-two/which-proof
+    marks: {purpose: follow-the-proof, capability: select, about: [ana.integral.fundamental-two], needs: [], world: R, load: 2,
+      belief: Without continuity the integral does not exist.}
+    form: choice
+    question: A derivative $F'$ is integrable, but it is not continuous. Which part of the proof with the two roads breaks
+      down?
+    options:
+    - $G$ is not defined
+    - $G$ is not continuous
+    - one does not know that $G'(x) = F'(x)$ at every point
+    - a function with the slope $0$ everywhere need not be constant
+    answer: 2
+    explanation: Where $F'$ jumps back and forth, $G(x) = \int_a^x F'$ still exists and is continuous. But one no longer
+      knows that its slope at this point is $F'(x)$. If one knew it, the rest would go through.
+    lean:
+      status: open
+      scope: To be written.
+- name: careful
+  title: A few bad points
+  show: 2
+  note: '*Continuous or not?* A single point is not much. Whether it matters depends on what the function does there, not
+    only on what the slope does.'
+  items:
+  - id: ana.integral.fundamental-two/one-corner
+    marks: {purpose: exceptions, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 2,
+      belief: 'If a derivative is missing at one point, nothing can be said.'}
+    form: yesno
+    question: A function $F$ is continuous from $0$ to $1$, and at every point except $\frac12$ it has the slope $0$. Must
+      $F(0) = F(1)$?
+    answer: true
+    explanation: On the way from $0$ to $\tfrac12$ the function is constant, and since it is continuous, $F(\tfrac12)$ has
+      the same value. The same holds on the other side.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.integral.fundamental-two/one-jump
+    marks: {purpose: exceptions, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
+      belief: 'A single point never matters for an integral, so it does not matter here.'}
+    form: yesno
+    question: A function $F$ is defined from $0$ to $1$, and at every point except $\frac12$ it has the slope $0$. Must
+      $F(0) = F(1)$?
+    answer: false
+    explanation: Let $F$ be $0$ up to $\tfrac12$, and $1$ after it. At $\tfrac12$ it is not continuous. The slope knows
+      nothing of the jump.
+    lean:
+      status: open
+      scope: To be written.

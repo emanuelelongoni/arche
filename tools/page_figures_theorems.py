@@ -121,3 +121,34 @@ with Fig("last-digit", 140) as f:
     assert all((n % 5 == 0) == (n % 10 in (0, 5)) for n in range(1000))
     for d in range(10):
         f.text(20 + 24 * d, 124, str(d), size=12)
+
+# The road to the pass: slopes in percent for five kilometres, and the gains as steps that make up the whole height.
+SLOPES = (4, 7, -2, 9, 5)
+with Fig("pass", 150) as f:
+    X, Y = lambda km: 14 + 38 * km, lambda gain: 128 - .44 * gain
+    gains = [10 * s for s in SLOPES]
+    heights = [sum(gains[:i]) for i in range(6)]
+    assert heights[-1] == 230 == 1430 - 1200
+    f.line(X(0), Y(0), 250, Y(0), "h")
+    curve(f, [(X(i), Y(h)) for i, h in enumerate(heights)])
+    for i, h in enumerate(heights):
+        f.dot(X(i), Y(h), "a" if i in (0, 5) else "b", 4)
+        if 0 < i < 5:
+            f.line(X(i), Y(0), X(i), Y(h) + 6, "h")
+    f.line(X(5) + 8, Y(230), 250, Y(230), "h")
+    for i, (h, u) in enumerate(zip(heights, heights[1:])):
+        x = 222 + 9 * (i % 3)
+        f.line(x, Y(h), x, Y(u), "x" if u < h else "l")
+    f.text(X(0), 146, "valley", "start", 12); f.text(X(5), Y(230) - 10, "pass", size=12)
+
+# The function 1/(1 - x) on both sides of 0, its mirror image, and the half of the sum.
+with Fig("even-odd", 158) as f:
+    g = lambda x: 1 / (1 - x)
+    X, Y = lambda x: 128 + 140 * x, lambda y: 148 - 33 * y
+    xs = [i / 40 for i in range(-29, 30)]
+    even = lambda x: (g(x) + g(-x)) / 2
+    assert all(abs(even(x) - 1 / (1 - x * x)) < 1e-12 for x in xs)
+    f.line(14, Y(0), 242, Y(0), "h"); f.line(128, Y(0) + 6, 128, 10, "h")
+    curve(f, [(X(x), Y(g(x))) for x in xs])
+    curve(f, [(X(x), Y(g(-x))) for x in xs], "h")
+    curve(f, [(X(x), Y(even(x))) for x in xs], "x", ' stroke-width="2.6"')

@@ -62,7 +62,7 @@ This is the whole idea. Two wasteful maps are given. One uses the first, and whe
 | the plates with and without a rim | shrink | leave everything in place |
 | the finite words in the letters a to z, and the numbers $1, 2, 3, \dots$ | read the letters as digits from $1$ to $26$ in the base $27$; let the empty word be $27$ | write $n$ times the letter a |
 | the positive fractions and the numbers $1, 2, 3, \dots$ | send $\frac pq$ in lowest terms to $2^p3^q$ | $n$ is a fraction |
-| the sets of natural numbers and the real numbers | see below | see below |
+| the sets of natural numbers and the real numbers | a number with the digits $0$ and $1$ in the base $3$ | the places of all smaller rational numbers in a list |
 
 ::drills apply
 

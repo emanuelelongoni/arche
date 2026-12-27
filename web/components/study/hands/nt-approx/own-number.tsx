@@ -114,7 +114,7 @@ export default function OwnNumber({ show = "stop" }: { show?: "stop" | "best" })
             {q === 1
               ? "This is where one begins."
               : record(q - 1)
-                ? `A record: no smaller denominator comes so near to an integer. And ${now.p}⁄${q} is a convergent of your number.`
+                ? `A record: no smaller denominator comes so near to an integer. And ${now.p}/${q} is a convergent of your number.`
                 : <>The smaller denominator {before} does better: it misses by {small(all[before - 1])}.</>}
           </p>
           <p>Each line is as long as q times your number is away from the nearest integer. The dark lines are the records, and they are the denominators of convergents.</p>

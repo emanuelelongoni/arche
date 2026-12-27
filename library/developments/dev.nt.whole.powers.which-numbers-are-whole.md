@@ -121,7 +121,6 @@ A *number field* is a field $K$ with $\mathbb Q \subseteq K \subseteq \mathbb C$
 That they form a *ring* means that sums, differences and products of whole numbers in $K$ are again whole numbers in $K$, and that $0$ and $1$ are among them. This is what we have just shown, since $-1$ is whole. And what we know about fractions says $\mathcal O_K \cap \mathbb Q = \mathbb Z$.
 
 :::aloud
-$\mathcal O_K$ | O K, or: the ring of integers of K
 $\mathbb Q(\sqrt d)$ | Q adjoin the root of d
 :::
 

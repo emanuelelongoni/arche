@@ -53,10 +53,6 @@ How good is an approximate root $a$ of a polynomial $f$? We measure its value $f
 
 It is not. Take $x^2 = 3$ and $p = 3$. Here $0$ is a root modulo $3$. But a $3$-adic number whose square is $3$ would have a size whose square is $\frac13$, and sizes are powers of $3$ with *integers* as exponents. For $x^2 = 5$ and $p = 2$ even $1$ is a root modulo $4$. But a $2$-adic number whose square is $5$ would have the size $1$, so it would be an odd $2$-adic integer. The square of every odd $2$-adic integer leaves the remainder $1$ modulo $8$, and $5$ does not.
 
-:::aloud
-$|f(a)|_p$ | the size of f of a at p
-:::
-
 What is the reason in both cases? Look at the first steps of the expansion that [we know from Newton's method](/read/dev.ana.deriv.newton.what-was-dropped):
 $$f(a + h) = f(a) + f'(a)\,h + c\,h^2 .$$
 Here $f$ has $p$-adic integers as coefficients, $a$ and $h$ are $p$-adic integers, and so is $c$. The number $f'(a)$ is called the *slope* at $a$. In our two cases it is $0$ and $2$. Let $a$ be a root modulo $p$. We want to choose an $h$ that is divisible by $p$, so that everything vanishes. Then $c\,h^2$ is smaller than $h$. If the slope is a unit, a change of $h$ by one digit changes the value at the same digit. Then each digit is forced, and any root modulo $p$ will do. If $p$ divides the slope, the term $f'(a)\,h$ shows a digit of $h$ only later. For $x^2$ and $p = 2$ the slope is $2a$, and this is why we saw everything one step late.

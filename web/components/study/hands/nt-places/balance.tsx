@@ -8,7 +8,7 @@ import "./places.css";
 
 const own = kept({ a: 96, b: 35 });
 const GIVEN = [
-  { name: "96⁄35", a: 96, b: 35 },
+  { name: <Frac a={96} b={35} />, a: 96, b: 35 },
   { name: "an integer", a: 60, b: 1 },
   { name: "a prime", a: 97, b: 1 },
   { name: "1", a: 1, b: 1 },
@@ -45,7 +45,7 @@ export default function Balance() {
             ))}
           <path className="axis" d={`M10 ${MID}H${W - 10}`} />
         </svg>
-        <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
           {!a ? (
             <>
               <p className="big">0 has the size 0 at every place.</p>

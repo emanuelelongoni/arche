@@ -36,7 +36,6 @@ The last sentence holds because the two remainders differ by less than $m$, and 
 
 :::aloud
 $a \equiv b \pmod m$ | a is congruent to b modulo m
-$[a]$ | the class of a
 :::
 
 [^wound]: ![wound]

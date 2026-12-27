@@ -2,7 +2,7 @@
 
 import { Choose, Scrub, kept } from "../kit";
 import { clamp } from "../numbers";
-import { Cut, Frac, count } from "../nt-division/parts";
+import { Cut, Frac, One, count } from "../nt-division/parts";
 import { euclid, gcd } from "../nt-division/whole";
 import { second, table } from "./digits";
 import "../nt-division/division.css";
@@ -16,7 +16,7 @@ const GIVEN = [
   { name: "neighbours of Fibonacci", a: 55, b: 34 },
   { name: "a square", a: 40, b: 40 },
 ];
-const list = (d: number[]) => (d.length === 1 ? `[${d[0]}]` : `[${d[0]}; ${d.slice(1).join(", ")}]`);
+const list = (d: number[]) => <One>{d.length === 1 ? `[${d[0]}]` : `[${d[0]}; ${d.slice(1).join(", ")}]`}</One>;
 
 /** A sheet of the reader's own in three parts of the text: its squares and its shape (`cut`), the table from the front (`front`), and the digits backwards (`back`). */
 export default function OwnSheet({ show = "cut" }: { show?: "cut" | "front" | "back" }) {
@@ -39,7 +39,7 @@ export default function OwnSheet({ show = "cut" }: { show?: "cut" | "front" | "b
     const [one, two] = [digits, other].map((x) => ({ x, before: table(x).at(-2) ?? { p: 1, q: 0 } }));
     const combine = (n: { p: number; q: number }) => {
       const e = p * n.q - n.p * q;
-      return e === 1 ? `${a} · ${n.q} − ${b} · ${n.p} = ${d}` : `${b} · ${n.p} − ${a} · ${n.q} = ${d}`;
+      return <One>{e === 1 ? `${a} · ${n.q} − ${b} · ${n.p} = ${d}` : `${b} · ${n.p} − ${a} · ${n.q} = ${d}`}</One>;
     };
     return (
       <>
@@ -61,7 +61,7 @@ export default function OwnSheet({ show = "cut" }: { show?: "cut" | "front" | "b
               )}
             </div>
           </div>
-          <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
+          <div className="duo__say" aria-live="polite" style={{ "--say": "18em" } as React.CSSProperties}>
             <p className="big">
               In lowest terms your shape is <Frac a={p} b={q} />.
             </p>

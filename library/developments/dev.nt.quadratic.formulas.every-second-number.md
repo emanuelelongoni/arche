@@ -60,10 +60,6 @@ Let $v$ be a place, and let $a$ and $b$ be numbers in $\mathbb{Q}_v$ other than 
 
 Some things can be seen at once. The order of $a$ and $b$ does not matter. If one multiplies $a$ or $b$ by a square other than $0$, nothing changes, because the square can be put into $x$ or $y$. If $a$ or $b$ is a square, the symbol is $1$. We have $(a, -a)_v = 1$, for one can take $x = y = 1$ and $z = 0$. And at $\infty$ the symbol is $-1$ exactly if $a$ and $b$ are both negative.
 
-:::aloud
-$(a, b)_v$ | the symbol of a and b at v
-:::
-
 So $a$ and $b$ matter [only up to squares][^classes]. Then there are few cases. For an odd prime there are four classes, namely $1$, $e$, $p$ and $ep$, where $e$ is a unit that is not a square. For $p = 2$ there are eight, the products of some of the numbers $-1$, $2$ and $5$. In principle one could make a table for each prime. [Here are two of them][^tables].
 
 [^classes]: We say that two numbers other than $0$ are in the same class if their quotient is a square. Which $p$-adic numbers are squares can be read [from the exponent of $p$ and the last digits](/atom/nt.padic.squares).

@@ -146,10 +146,6 @@ Let $p$ be a prime and $n \ne 0$ an integer. The *exponent* of $p$ in $n$, writt
 
 For positive $n$ this is the number of times that $p$ occurs among the primes of $n$. It occurs at least $e$ times if $p^e$ divides $n$, because $p^e$ times the primes of the quotient is the only factorisation.
 
-:::aloud
-$v_p(n)$ | v p of n, or: the exponent of p in n
-:::
-
 So $360 = 2^3 \cdot 3^2 \cdot 5$ has $v_2 = 3$, $v_3 = 2$, $v_5 = 1$, and all other exponents are $0$. The list of its exponents says everything about a positive number, and questions about multiplying become questions about adding and comparing.
 
 :::atom nt.division.exponents | Calculating with exponents

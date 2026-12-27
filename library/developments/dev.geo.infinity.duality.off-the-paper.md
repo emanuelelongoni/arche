@@ -72,7 +72,6 @@ Let $W$ be a vector space of dimension $n + 1$ over a field $K$. For a flat $F =
 :::
 
 :::aloud
-$W^*$ | W star, the dual of W
 $F^\perp$ | F perp
 :::
 

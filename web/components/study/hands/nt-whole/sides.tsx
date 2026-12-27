@@ -128,7 +128,7 @@ export default function Sides({ show = "sides" }: { show?: "sides" | "factor" })
       <div className="duo">
         <Circle n={n} z={w} />
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
-          <div className="nt-line" style={{ minHeight: 50 }}>
+          <div className="nt-line" style={{ minHeight: 50, marginBottom: 18 }}>
             {primes.map((p, i) => {
               if (!p) return null;
               const [a, b] = two(p)!;

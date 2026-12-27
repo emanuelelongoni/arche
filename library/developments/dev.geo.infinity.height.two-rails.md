@@ -52,7 +52,6 @@ Let $W$ be a vector space over a field $K$. The *projective space* $\mathbb P(W)
 :::
 
 :::aloud
-$\mathbb P(W)$ | P of W: the projective space of W
 $[h : x : y]$ | h to x to y
 :::
 

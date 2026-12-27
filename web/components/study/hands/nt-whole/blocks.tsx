@@ -79,7 +79,7 @@ export default function Blocks() {
           </p>
           <p>
             {at === 1
-              ? "Here the lengths 1 and 2 never occur together. For p ≠ 3 one root r modulo p brings others, since −1⁄(1 + r) is a root too. So such a prime is inert or splits completely."
+              ? "Here the lengths 1 and 2 never occur together. For p ≠ 3 one root r modulo p brings others, since −1/(1 + r) is a root too. So such a prime is inert or splits completely."
               : `The discriminant is ${disc}, and only that prime is ramified. ${i < 40 ? "Go on, and compare the three other counts." : `About ${["one third", "one half", "one sixth"].join(", ")}: these are the parts to which the three other counts come close in the long run. We do not prove it here.`}`}
           </p>
         </div>

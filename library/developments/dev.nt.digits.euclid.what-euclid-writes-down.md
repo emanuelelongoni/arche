@@ -47,10 +47,6 @@ and call the numbers $a_k$ the *digits*. For $n = 0$ this is $[a_0] = a_0$.
 
 So $[a_0; a_1, \dots, a_n] = a_0 + \frac{1}{[a_1; a_2, \dots, a_n]}$ if $n \ge 1$. We have found $\frac{1071}{462} = \frac{51}{22} = [2; 3, 7]$, and the sheet of paper has the shape $\frac{297}{210} = \frac{99}{70} = [1; 2, 2, 2, 2, 2]$.
 
-:::aloud
-$[2; 3, 7]$ | the continued fraction two, three, seven
-:::
-
 ::live nt-digits/own-sheet
 
 :::pause

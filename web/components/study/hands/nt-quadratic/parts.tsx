@@ -34,7 +34,7 @@ export function why(a0: number, b0: number, v: Place): ReactNode {
   return (
     <>
       {signed(n)}
-      {!(a % v) && !(b % v) && `, which is −ab⁄${v * v},`} is {isSquareMod(n, v) ? "" : "not "}a square modulo {v}
+      {!(a % v) && !(b % v) && `, which is −ab/${v * v},`} is {isSquareMod(n, v) ? "" : "not "}a square modulo {v}
     </>
   );
 }

@@ -7,7 +7,7 @@ import "./places.css";
 
 const own = kept({ e: [4, 0, -1, 0], n: 3 });
 const GIVEN = [
-  { name: "16⁄5, as above", e: [4, 0, -1, 0] },
+  { name: <><Frac a={16} b={5} />, as above</>, e: [4, 0, -1, 0] },
   { name: "near 0 at 2 and 3, near 1 at 5 and 7", e: [1, 1, -1, -1] },
   { name: "2", e: [1, 0, 0, 0] },
   { name: "1", e: [0, 0, 0, 0] },

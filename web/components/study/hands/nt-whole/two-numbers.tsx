@@ -76,7 +76,7 @@ export default function TwoNumbers() {
           <p className="big">The discriminant is {index * index * F.disc}.</p>
           <p>
             Your numbers are {plus(one[0], one[1], F.w)} and {plus(two[0], two[1], F.w)}
-            {F.w === "φ" ? ", with φ = (1 + √5)⁄2" : ""}.
+            {F.w === "φ" ? ", with φ = (1 + √5)/2" : ""}.
           </p>
           <p>
             {!index

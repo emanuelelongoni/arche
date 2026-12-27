@@ -32,11 +32,6 @@ This is the *size of $x$ at $p$*. For integers it is the size that we know from 
 *The sign $\infty$.* It is only a name for the usual size, next to the names $2, 3, 5, \dots$ of the others. Nothing here is infinite. The primes and the sign $\infty$ are called *places*.
 :::
 
-:::aloud
-$|x|_p$ | the size of x at p
-$|x|_\infty$ | the usual size of x, or: the size of x at infinity
-:::
-
 What do all these sizes have in common, so that we may call them by one name?
 
 :::atom nt.padic.absolute-value | What a size has to satisfy

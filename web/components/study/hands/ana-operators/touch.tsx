@@ -83,7 +83,7 @@ export default function Touch({ show = "line" }: { show?: "line" | "extend" }) {
             </p>
           )}
           <p>
-            f(a, b) = {show2(f)}. For x = ({num(x[0])}, {num(x[1])}) it shows {num(value)}, and x has the length {num(long)}.
+            f(a, b) = {show2(f)}. For x = ({num(x[0])},&nbsp;{num(x[1])}) it shows {num(value)}, and x has the length {num(long)}.
           </p>
           <p className="big">{!honest ? "Not honest: the line cuts into the ball." : full ? "Honest, and it shows the full length." : "Honest, but it shows too little."}</p>
           {show === "line" ? (

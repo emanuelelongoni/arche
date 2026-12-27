@@ -58,7 +58,7 @@ export default function Stretch() {
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.5em" } as React.CSSProperties}>
         <p className="big">
-          ({num(x[0])}, {num(x[1])}) goes to ({num(y[0])}, {num(y[1])}), and the length 1 becomes {num(now)}.
+          ({num(x[0])},&nbsp;{num(x[1])}) goes to ({num(y[0])},&nbsp;{num(y[1])}), and the length 1 becomes {num(now)}.
         </p>
         <p>
           {most === 0 ? "Your matrix sends everything to 0, and its norm is 0." : reached ? `No image is longer. The norm of your matrix for this length is ${num(most)}.` : "There is a longer image. It touches the broken line."}{" "}

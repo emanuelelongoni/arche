@@ -66,7 +66,7 @@ export default function Pieces({ show = "turn" }: { show?: "turn" | "own" }) {
           {mine ? (
             <>
               <p className="big">
-                The ride ends at ({num(end[0])}, {num(end[1])}).
+                The ride ends at ({num(end[0])},&nbsp;{num(end[1])}).
               </p>
               <p>
                 {size(from) === 0

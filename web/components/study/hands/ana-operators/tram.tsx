@@ -30,7 +30,7 @@ export default function Tram() {
   };
   const along = (x: number, y: number) => (x * line[0] + y * line[1]) / (line[0] ** 2 + line[1] ** 2);
   const [[hx, hy], [sx, sy]] = [p.at(house), p.at(stop)];
-  const at = (t: number) => `(${num(t * line[0])}, ${num(t * line[1])})`;
+  const at = (t: number) => `(${num(t * line[0])},\u00a0${num(t * line[1])})`;
   return (
     <>
       <p>Pull the ring along the tram, to where you want to get off. You may pull the house too.</p>
@@ -70,7 +70,7 @@ export default function Tram() {
                   ? `Less is not possible. But this is not the only good stop: from ${at(least.from)} to ${at(least.to)} all are as good.`
                   : "Less is not possible: the ball only touches the line. This is the length of the class of your house."}
           </p>
-          <p>{good && least.length > 1e-9 && `Now move the house by (${line[0] / (line[1] || 2)}, ${line[1] && 1}), along the tram. The shortest walk keeps its length.`}</p>
+          <p>{good && least.length > 1e-9 && `Now move the house by (${line[0] / (line[1] || 2)},\u00a0${line[1] && 1}), along the tram. The shortest walk keeps its length.`}</p>
         </div>
       </div>
     </>

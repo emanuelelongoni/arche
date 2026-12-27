@@ -8,9 +8,9 @@ mathematics: dev.ana.complex.goursat.round-trip/mathematics.yaml
 assumes: []
 ---
 
-Walk round the triangle with the corners $0$, $4$ and $3i$, in this order and back to $0$. Every step is a small complex number. Multiply each step by the place where you are, and add everything up. In the end you have $0$.
+Walk round the triangle with the corners $0$, $4$ and $3i$, in this order and back to $0$. Every step is a small complex number. Multiply each step by the place where you are, and add everything up. The smaller the steps are, the nearer the sum comes to $0$.
 
-Now go round once more, but multiply each step by the mirror image $\bar z$ of the place $z$ instead. The result is $12i$.
+Now go round once more, but multiply each step by the mirror image $\bar z$ of the place $z$ instead. Now the sums tend to $12i$.
 
 The triangle has the area $6$. Try the second walk with another triangle, somewhere else in the plane. Again you will find $2i$ times the area, if you go round counterclockwise.
 
@@ -30,7 +30,7 @@ The multiplication is one of complex numbers. So a step upwards counts as $i$ ti
 
 How large can the result be? If $|f| \le M$ on the path, each product is at most $M$ times the length of the step. So the absolute value of the integral is [at most $M$ times the length of the path][^length].
 
-[^length]: The length is the integral of the speed $|\gamma'(t)|$. A step in one direction and the same step back cancel, so the integral along the way back is minus the integral.
+[^length]: The length is the integral of the speed $|\gamma'(t)|$. On the way back every small step has the opposite sign. So in the limit the integral along the way back is minus the integral.
 
 :::pause
 Go straight from $u$ to $v$. What does the walk with $f(z) = \bar z$ give?
@@ -76,11 +76,11 @@ $\bar uv - u\bar v$ is a number minus its conjugate.
 3. If the triangle is moved by $m$, then $\bar z$ grows by the constant $\bar m$ at corresponding places. A constant costs nothing on a round trip.
 :::
 
-Now remember [what a map of the plane does near a point][^arrows]. A small step $h$ becomes nearly $ah + b\bar h$, and the function has a complex derivative exactly if the part with $\bar h$ is missing. *It is just this part that a round trip is charged for.*
+Now remember [what a map of the plane does near a point][^arrows]. If the map has a derivative there as a map of the plane, a small step $h$ becomes nearly $ah + b\bar h$, and there is a complex derivative exactly if the part with $\bar h$ is missing. *It is just this part of $c + ah + b\bar h$ that a trip round a triangle is charged for.*
 
 [^arrows]: Every linear map of the plane has exactly one such form. [What does complex differentiability say about directions?](/read/dev.ana.complex.cauchy-riemann.square-every-point)
 
-So here is a bold guess. If a function has a complex derivative at *every* point, then every round trip should cost nothing.
+So here is a bold guess. If a function has a complex derivative at *every* point of a disc, then every round trip in the disc should cost nothing.
 
 ::drills steps
 
@@ -121,7 +121,7 @@ Choose a point in each triangle. What is bounded piles up somewhere.
 +++
 1. Choose a point $z_n$ in each $\Delta_n$. These points are bounded, so [a subsequence converges][^pile] to a point $z_0$. From the place $n$ on, all points of the sequence lie in $\Delta_n$. This triangle contains its border, so $z_0$ lies in it, too.
 2. As $z_0$ lies in $\Delta$, it lies in $U$, and $f$ has a complex derivative there. So $|\rho(z)| \le \varepsilon|z - z_0|$ near $z_0$. For large $n$ the whole triangle $\Delta_n$ is so near. Its diameter is $2^{-n}d$ and its circumference $2^{-n}\ell$. Now calculate as above.
-3. $|I(\Delta)| \le 4^n|I(\Delta_n)| \le \varepsilon d\ell$ for every $\varepsilon > 0$. So $I(\Delta) = 0$. The derivative was used at one point only, $z_0$. But we did not know in advance which point it would be.
+3. $|I(\Delta)| \le 4^n|I(\Delta_n)| \le \varepsilon d\ell$ for every $\varepsilon > 0$. So $I(\Delta) = 0$. That $f$ is continuous we used on all the triangles, so that the integrals exist. Beyond that the derivative was used at one point only, $z_0$. But we did not know in advance which point it would be.
 :::
 
 [^pile]: [In how many ways can one say that the line has no gaps?](/read/dev.ana.line.equivalent-forms.six-promises) Use it first for the real parts, and then for the imaginary parts of the chosen points.
@@ -135,7 +135,7 @@ The many triangles needed one size for all points. The worst one needs only what
 :::pause
 Let $f$ be continuous on $U$, and let it have a complex derivative at every point of $U$ except one point $p$, about which we know nothing. Is $I(\Delta) = 0$ still true if $p$ lies in $\Delta$?
 +++
-Yes. Cut $\Delta$ into $4^n$ small triangles. A small triangle without $p$ has the integral $0$. [At most six][^six] of them contain $p$. Let $|f| \le M$ on $\Delta$. Then each of these has an integral of at most $M\,2^{-n}\ell$. So $|I(\Delta)| \le 6M\,2^{-n}\ell$ for every $n$, and this tends to $0$.
+Yes. If the corners of $\Delta$ lie on one line, all steps cancel. Otherwise cut $\Delta$ into $4^n$ small triangles. A small triangle without $p$ has the integral $0$. [At most six][^six] of them contain $p$. Let $|f| \le M$ on $\Delta$. Then each of these has an integral of at most $M\,2^{-n}\ell$. So $|I(\Delta)| \le 6M\,2^{-n}\ell$ for every $n$, and this tends to $0$.
 :::
 
 [^six]: Six, if $p$ is a corner of the small triangles in the inside of $\Delta$. We shall need this case soon.
@@ -181,9 +181,9 @@ The function is not defined at $0$. No disc that contains the circle lies in the
 With $\gamma(t) = re^{it}$ we add up $\frac1{re^{it}} \cdot ire^{it} = i$. The result is $2\pi i$ for every $r$. (With $\bar z$ it would be $2\pi i\,r^2$.)
 :::
 
-So $\frac1z$ has no antiderivative on the plane without $0$. But on every disc that does not contain $0$ it has one. In such a disc one can choose [a logarithm][^log]. If one goes round $0$ and takes the logarithm along, one comes back with another one, larger by $2\pi i$. That is what the round trip costs. Whether *every* closed path costs nothing does not depend on the function alone, but also on the holes of the place where it lives.
+So $\frac1z$ has no antiderivative on the plane without $0$. But on every disc that does not contain $0$ it has one. In such a disc one can choose [a logarithm][^log]. If one goes once round $0$, counterclockwise, and takes the logarithm along, one comes back with another one, larger by $2\pi i$. That is what the round trip costs. Whether *every* closed path costs nothing does not depend on the function alone, but also on the holes of the place where it lives.
 
-[^log]: A function $F$ with $e^{F(z)} = z$. Then $F'(z)e^{F(z)} = 1$, so $F'(z) = \frac1z$. As $e^{2\pi i} = 1$, with $F$ also $F + 2\pi i$ is one.
+[^log]: A holomorphic function $F$ with $e^{F(z)} = z$. Then $F'(z)e^{F(z)} = 1$, so $F'(z) = \frac1z$. Conversely, let $P$ be an antiderivative of $\frac1z$ on the disc. The derivative of $ze^{-P(z)}$ is $0$, so this is a constant, and it is not $0$. Add a suitable constant to $P$, and $e^{P(z)} = z$. As $e^{2\pi i} = 1$, with $F$ also $F + 2\pi i$ is a logarithm.
 
 ::drills holes
 
@@ -192,12 +192,12 @@ So $\frac1z$ has no antiderivative on the plane without $0$. But on every disc t
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- An integral along a path adds up steps, each multiplied by the value of the function at its place. It is at most the largest value times the length.
+- An integral along a path adds up steps, each multiplied by the value of the function at its place. Its absolute value is at most the largest value of $|f|$ times the length.
 - If there is an antiderivative, only the ends count.
-- $\bar z$ measures area. A complex derivative forbids just the part that is charged for on a round trip.
-- To show that a triangle gives $0$, follow the worst of its parts. Then a derivative at every single point is enough, and nothing about its continuity is needed.
+- $\bar z$ measures area. Near a point $f$ is almost $c + ah + b\bar h$, if it has a derivative as a map of the plane. A triangle is charged only for the part with $\bar h$, and a complex derivative forbids this part.
+- To show that a triangle costs nothing if the function is holomorphic on it and inside, follow the worst of its parts. Then a derivative at every single point is enough, and nothing about its continuity is needed.
 - If all triangles in a disc cost nothing, there is an antiderivative, and all closed paths in the disc cost nothing.
-- $\frac1z$ costs $2\pi i$ round $0$, however small the circle is.
+- $\frac1z$ costs $2\pi i$ once round $0$, counterclockwise, however small the circle is.
 :::
 
 ## Problems
@@ -223,7 +223,7 @@ Water moves in the plane, and at the point $z$ it has the velocity $v(z) = p + i
 +++ hint
 The arrow $(dy, -dx)$ is the step after a quarter turn to the right.
 +++
-1. Multiply $(p - iq)(dx + i\,dy)$ out. The arrow $(dy, -dx)$ points to the right of the path, and so out of the region, and it is as long as the step. The product $p\,dy - q\,dx$ is the amount of water that crosses the step from the inside to the outside, in one unit of time. So the imaginary part is the outflow.
+1. Multiply $(p - iq)(dx + i\,dy)$ out. The arrow $(dy, -dx)$ points to the right of the path, and so out of the region, and it is as long as the step. The product $p\,dy - q\,dx$ is the amount of water that crosses the step from the inside to the outside, in one unit of time and for a depth of $1$. Water that crosses it inwards counts negatively. So the imaginary part is the outflow minus the inflow, and we call it the outflow for short.
 2. For $v = z$ we have $\bar v = \bar z$, and the integral is $2iS$. No circulation, and an outflow of twice the area: the water runs away from $0$ and becomes faster, so everywhere new water must be added. For $v = iz$ we have $\bar v = -i\bar z$, and the integral is $-i \cdot 2iS = 2S$. No outflow, but a circulation: the plane turns like a disc.
-3. Then every closed path in the disc gives $0$. Nowhere in the disc is water added or taken away, and round no closed path in it is there a circulation. For $\bar v = \frac1z$ we get $v = \frac1{\bar z} = \frac z{|z|^2}$. The water comes out of the point $0$ and runs away on all sides, more and more slowly. Through every circle around $0$ there flows the same amount, $2\pi$. At $0$ there is a source.
+3. Then every closed path in the disc gives $0$. Nowhere in the disc is water added or taken away, and round no closed path in it is there a circulation. For $\bar v = \frac1z$, where $z \ne 0$, we get $v = \frac1{\bar z} = \frac z{|z|^2}$. The water comes out of the point $0$ and runs away on all sides, more and more slowly. Outwards through every circle around $0$ there flows the same amount, $2\pi$. At $0$ there is a source.
 :::

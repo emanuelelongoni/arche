@@ -54,7 +54,7 @@ So for a point $z$ that is not the centre, one takes a *weighted* average. In th
 
 ## More and more corners
 
-Now let $|z| < 1$, and let $n$ grow. Then $z^n$ tends to $0$. As $\bar\omega = \frac1\omega$, the weight tends to
+Now let $|z| < 1$, and let $n$ grow. The corners move, but at every corner the weight $\frac{1 - z^n}{1 - z\bar\omega}$ differs from $\frac1{1 - z\bar\omega}$ by at most $\frac{|z|^n}{1 - |z|}$, and this tends to $0$. So for large $n$ we may take instead, as $\bar\omega = \frac1\omega$, the weight
 
 $$\frac1{1 - z\bar\omega} = \frac\omega{\omega - z} .$$
 
@@ -107,13 +107,13 @@ $$f(z) = \frac1{2\pi i}\int_{|w - a| = r}\frac{f(w)}{w - z}\,dw .$$
 In particular $f(a)$ is the average of $f(a + re^{it})$ over $0 \le t \le 2\pi$.
 :::
 
-So the polynomials were not special. Whoever knows a holomorphic function on a circle knows it everywhere inside. On the line there is nothing like it: the values of a smooth function at the two ends of an interval say nothing about the middle.
+So the polynomials were not special. If a function is holomorphic on an open set that contains a closed disc, then whoever knows it on the circle knows it everywhere inside. On the line there is nothing like it: the values of a smooth function at the two ends of an interval say nothing about the middle.
 
 ::drills formula
 
 ## Where does $z$ stand?
 
-Look at the formula again. On the right side $f$ is a list of values on the circle, as wild as you like. The point $z$ stands in one place only, in $\frac1{w - z}$. And this is a harmless function of $z$. It is a geometric series.
+Look at the formula again. On the right side only the values of $f$ on the circle occur. They are continuous, and they stay the same when $z$ moves. The point $z$ stands in one place only, in $\frac1{w - z}$. And this is a harmless function of $z$. It is a geometric series.
 
 :::pause
 Put the series into the formula. What do you get? How large can the coefficients be, if $|f| \le M$ on the circle?
@@ -204,7 +204,7 @@ On the line this is false, and the simplest example is a corner. [The functions 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The value in the centre is the average over the circle. For another point inside it is a weighted average, and the weight $\frac w{w - z}$ does not depend on the function.
+- The value in the centre is the average over the circle. For another point $z$ inside it is a weighted average. On the circle around $a$ the weight is $\frac{w - a}{w - z}$, and it does not depend on the function.
 - The point $z$ stands only in the weight. So whatever $\frac1{w - z}$ can do, $f$ can do: it is a power series.
 - One complex derivative at every point of an open set gives all derivatives.
 - A series around $a$ converges as far as the disc around $a$ in which the function is holomorphic.

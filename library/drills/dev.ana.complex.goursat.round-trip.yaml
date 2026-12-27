@@ -96,12 +96,12 @@ piles:
       the absolute value of its integral at least?
     rows:
     - circumference
-    - integral, at least
+    - absolute value of the integral, at least
     answer:
     - 1
     - 1
     explanation: 'With each step the circumference is halved: $8, 4, 2, 1$. Of four numbers with the sum $s$ one has at
-      least the absolute value $\frac{|s|}4$. So the integrals are at least $16$, then $4$, then $1$.'
+      least the absolute value $\frac{|s|}4$. So the absolute values of the integrals are at least $16$, then $4$, then $1$.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Triangles.lean
@@ -111,7 +111,7 @@ piles:
     marks: {purpose: spare-one-point, capability: apply, about: [ana.complex.goursat], needs: [], world: triangles, load: 2,
       belief: At one bad point the integral can keep a fixed amount.}
     form: numbers
-    question: A function is continuous on a triangle with its inside, and its absolute value there is at most $5$. The circumference
+    question: The corners of a triangle do not lie on one line. A function is continuous on the triangle with its inside, and its absolute value there is at most $5$. The circumference
       of the triangle is $16$. Round every smaller triangle inside it that does not contain a certain corner $p$ of the
       large one, the integral is $0$. Cut $n$ times into four through the midpoints of the sides, and use the bound "largest
       value times length" for the small triangles that contain $p$. Which bound for the integral round the large triangle
@@ -141,7 +141,7 @@ piles:
     marks: {purpose: integrate-one-over-z, capability: apply, about: [ana.complex.primitive], needs: [], world: the plane
         without $0$, load: 2, belief: A larger circle gives a larger integral.}
     form: numbers
-    question: The integral of $\frac1z\,dz$ along each of these paths is $k\pi i$ with a whole number $k$. Find $k$. The
+    question: The integral of $\frac1z\,dz$ along each of these paths is $k\pi i$ with an integer $k$, which may be negative. Find $k$. The
       circles are run through counterclockwise, if nothing else is said.
     rows:
     - the circle $|z| = 5$, once

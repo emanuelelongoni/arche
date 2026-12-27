@@ -156,4 +156,20 @@ test("the leash: safe only if every arc is, and narrow troughs are found", () =>
     if (zeros.every((a) => Math.abs(size(a) - R) > 0.02)) assert.equal(turns(around(zeros, R), [0, 0]), inside(zeros));
   }
   assert.ok(undecided < 5, `${undecided}`);
+  // Safe, but by less than a millionth: undecided, and never said to be too long.
+  assert.equal(above([[0, 0], [0, 0], [0, 0], [0.1, 2.1]], 1.1, size([0.3, 1.3])), null);
+});
+
+test("the drawn way of the values misses no zero at the edge, and no turn beside it", () => {
+  const low = (w: Point[]) => Math.min(...w.map(size));
+  // Two double zeros on the edge, and a double zero that appears there only with the constant.
+  assert.ok(low(around([[1.2, 0.5], [1.2, 0.5], [-1, -0.4], [-1, -0.4]], 1.3)) < 1e-9);
+  assert.ok(low(around([[1.7, 0.5], [0.7, 0.5], [3.2, 0.5], [-0.8, 0.5]], 1.3, [-1, 0])) < 1e-9);
+  // Four zeros that fall together on the edge.
+  assert.ok(low(around([[2, 0], [0, 0], [1, 1], [1, -1]], 1, [1, 0])) < 1e-9);
+  for (const e of [1e-2, 1e-3, 1e-5]) for (const n of [1, 2, 3, 4]) for (const t of [0.1234, 0.5, 0.7777]) for (const s of [1, -1]) {
+    const w = around(Array.from({ length: n }, () => polar(1 + s * e, t)), 1);
+    assert.equal(turns(w.map((v) => mul(v, [1 / size(v) , 0])), [0, 0]), s < 0 ? n : 0);
+    assert.ok(w.length < 30000, `${w.length}`);
+  }
 });

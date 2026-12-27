@@ -32,6 +32,9 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
   // The moved zeros are computed with rounding, so nothing is said about one that is too near the edge.
   const near = after.some((a) => Math.abs(size(a) - R) < 5e-3);
   const m = inside(after);
+  // Only a leash that is proved to be too long breaks the condition of the theorem.
+  const unsure = safe === false ? "So the theorem promises nothing." : "It has not shown that the leash is short enough.";
+  const exact = Math.abs(size(c) * 100 - Math.round(size(c) * 100)) < 1e-9;
   // A ring takes 8 units on each side of its centre.
   const fits = ([x, y]: Point) => Math.abs(x) * ONE <= CX - 8 && Math.abs(y) * ONE <= CY - 8;
   const away = after.filter((a) => !fits(a));
@@ -82,21 +85,21 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             <p className="big">
               {count(n)[0].toUpperCase() + count(n).slice(1)} inside, and f(z) goes {n ? (n === 1 ? "once" : `${n} times`) : "0 times"} round 0.
             </p>
-            <p>{n === 0 ? "The values may run round 0 for a while. But they turn back, and in the end no turn is left." : n === k ? "All zeros are inside. A larger disc changes nothing any more." : "A zero outside makes f(z) swing to and fro, and adds nothing in the end. Widen the disc until the edge passes over it."}</p>
+            <p>{n === 0 ? "The values may run round 0 for a while. But they turn back, and in the end no turn is left." : n === k ? "All zeros are inside. A larger disc changes nothing any more." : "For a zero a outside, the direction of z − a swings to and fro, and adds nothing in the end. Widen the disc until the edge passes over it."}</p>
           </>
         ) : (
           <>
             <p className="big">
-              |c| = {dec(size(c), 2)}, and the smallest value of |f| at the edge is about {dec(min, 2)}. {safe ? `The leash is short enough: ${count(n)} before and after.` : safe === false ? "The leash is too long at some place." : "The two are too close for this calculation to decide."}
+              |c| {exact ? "=" : "≈"} {dec(size(c), 2)}, and the smallest value of |f| at the edge is about {dec(min, 2)}. {safe ? `The leash is short enough: ${count(n)} before and after.` : safe === false ? "The leash is too long at some place." : "The two are too close for this calculation to decide."}
             </p>
             <p>
               {safe
-                ? size(c) === 0 ? "The zeros are unchanged." : "The zeros have moved to the small rings, but none has passed the edge."
+                ? size(c) === 0 ? "The zeros are unchanged." : `None of the zeros has passed the edge.${away.length < k ? ` ${away.length ? "The small rings show new places, as far as they fit in the drawing." : "The small rings show their new places."}` : ""}`
                 : near
-                  ? "Nothing is promised now. A zero of f + c is so near the edge that this calculation does not decide on which side."
+                  ? `${unsure} A zero of f + c is so near the edge that this calculation does not decide on which side.`
                   : m === n
-                    ? `Nothing is promised now. The count is still ${m}, but the theorem does not say so.`
-                    : `Nothing is promised now. In fact the disc had ${count(n)}, and with c it has ${m}.`}
+                    ? `${unsure} The computed count is still ${m}.`
+                    : `${unsure} In fact the disc had ${count(n)}, and with c it has ${m}.`}
             </p>
           </>
         )}

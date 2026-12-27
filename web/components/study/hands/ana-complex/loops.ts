@@ -115,15 +115,21 @@ export function above(zeros: Point[], R: number, length: number, budget = 20000)
   }
   return true;
 }
-/** The values on the circle, with more points wherever their direction changes fast. */
-export function around(zeros: Point[], R: number, c: Point = [0, 0], step = 0.15): Point[] {
+/**
+ * The values on the circle, so close together that no turn round 0 is missed between two of them.
+ * The direction of the product changes by at most the sum of the angles under which its zeros see the arc, so an arc is halved until that sum is small.
+ * Only arcs that come nearer to a zero than its rounding (1e-3 for four zeros in one place) are halved to the end: there the values are nearly 0.
+ */
+export function around(zeros: Point[], R: number, c: Point = [0, 0], step = 0.3): Point[] {
   const f = (t: number) => product(zeros, polar(R, t), c);
-  const between = (s: number, v: Point, t: number, w: Point, depth: number): Point[] => {
-    if (!depth || Math.abs(Math.atan2(cross(v, w), v[0] * w[0] + v[1] * w[1])) < step) return [v];
-    const m = f((s + t) / 2);
-    return [...between(s, v, (s + t) / 2, m, depth - 1), ...between((s + t) / 2, m, t, w, depth - 1)];
+  const own = size(c) ? moved(zeros, c) : zeros;
+  const wide = (t: number, half: number) => {
+    const w = polar(R, t);
+    return own.reduce((s, a) => s + 2 * Math.asin(Math.min(1, (TAU * R * half) / Math.max(1e-12, size(sub(w, a)) - 1e-3))), 0);
   };
-  return Array.from({ length: 360 }, (_, i) => between(i / 360, f(i / 360), (i + 1) / 360, f((i + 1) / 360), 14)).flat();
+  const between = (t: number, half: number, depth: number): Point[] =>
+    !depth || wide(t, half) < step ? [f(t - half)] : [...between(t - half / 2, half / 2, depth - 1), ...between(t + half / 2, half / 2, depth - 1)];
+  return Array.from({ length: 360 }, (_, i) => between((i + 0.5) / 360, 1 / 720, 14)).flat();
 }
 /** Where the product of the distances to pins on the unit circle is largest on this circle: the place in turns, and the product. */
 export function highest(pins: number[]): [number, number] {

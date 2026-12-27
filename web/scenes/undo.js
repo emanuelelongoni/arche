@@ -71,7 +71,7 @@ export const VALUES = {
   top: { name: "the largest", of: (l) => Math.max(0, ...l) },
   mean: { name: "the mean", of: (l) => l.reduce((a, b) => a + b, 0) / l.length },
 };
-const WORDS = [[[2, 4], [9], [1, 5, 3]], [[6, 2, 1], [3, 3]], [[8], [1, 1], [2, 0, 4]], [[5, 1], [7, 7, 1], [3]]];
+const WORDS = [[[2, 4], [9], [1, 5, 3]], [[6, 2, 1], [3, 5]], [[8], [1, 1], [2, 0, 4]], [[5, 1], [7, 7, 1], [3]]];
 const INKS = [PAPER, GOLD, WINE];
 
 export default {
@@ -249,7 +249,7 @@ const shades = (pen) => {
     },
   });
   const n = (l) => l.filter(Boolean).length;
-  foot(pen, `some cell is painted in ${n(lo)} columns, every cell in ${n(hi)}`, o.show === "over" ? "the fewest full columns that cover it" : o.show === "under" ? "the most full columns that fit into it" : "two answers");
+  foot(pen, `some cell is painted in ${n(lo)} column${n(lo) === 1 ? "" : "s"}, every cell in ${n(hi)}`, o.show === "over" ? "the fewest full columns that cover it" : o.show === "under" ? "the most full columns that fit into it" : "two answers");
 };
 const opening = (pen) => {
   shades(pen);
@@ -416,7 +416,7 @@ const rubber = (pen) => {
     o.pins = near >= 0 ? o.pins.filter((_, i) => i !== near) : [...o.pins, p];
   } });
   const n = o.pins.length;
-  foot(pen, `${n || "no"} pin${n === 1 ? "" : "s"}, and what lies in all half-planes round them`, n > 2 ? "the smallest figure without a dent" : "a third pin makes it wide");
+  foot(pen, `${n || "no"} pin${n === 1 ? "" : "s"}, and what lies in all half-planes round them`, n > 2 ? "the smallest figure without a dent that holds them" : "three pins that are not in line make it wide");
   tip(pen, "Press to put a pin, or to take one away");
   return px;
 };
@@ -559,6 +559,6 @@ const cut = (pen) => {
   word(g, p, x0 + (p * s) / 2, y0 + s * NY + px * 1.6, px * 1.2, INK, "center", 600);
   word(g, NX - p, x0 + (p + 0.6 + (NX - p) / 2) * s, y0 + s * NY + px * 1.6, px * 1.2, INK, "center", 600);
   word(g, NY, x0 - px * 0.7, y0 + (s * NY) / 2 + px * 0.4, px * 1.2, INK, "right", 600);
-  foot(pen, "pairs with a sum are a sum of pairs", `(${p} + ${NX - p}) · ${NY} = ${p} · ${NY} + ${NX - p} · ${NY}`);
+  foot(pen, "the whole, and its two parts", `(${p} + ${NX - p}) · ${NY} = ${p} · ${NY} + ${NX - p} · ${NY}`);
   return tip(pen, "Press a column to cut elsewhere");
 };

@@ -436,7 +436,7 @@ const colours = (pen) => {
       for (const q of l) disc(g, q[0], q[1], small ? 3 : 4.5, INK);
     });
   } else places(pen, v, o.pile, c);
-  if (on) foot(pen, `${c} walk${c === 1 ? "" : "s"}, each with ${a} step${a === 1 ? "" : "s"} down and ${b} up`, "no two of them meet");
+  if (on) foot(pen, c === 1 ? `one walk, with ${a} step${a === 1 ? "" : "s"} down and ${b} up` : `${c} walks, each with ${a} step${a === 1 ? "" : "s"} down and ${b} up`, c === 1 ? "from the left to the right" : "no two of them meet");
   else foot(pen, "lozenges of the three kinds", `${a * b} light, ${b * c} green, ${a * c} orange`);
   if (!on) tip(pen, "Press a yellow point");
 };

@@ -1,3 +1,4 @@
+import { Bridge, FalseDay, February, Jumps, Ruler, SameSteps } from "../pictures/Names";
 import { Source, Story, To } from "../Story";
 
 export default function NamesStory() {
@@ -13,13 +14,23 @@ export default function NamesStory() {
       }
     >
       <p>In 1712 the Swedes had a 30th of February. It was a Friday, and it was meant to mend a mistake. Twelve years before, they had wanted to pass gently from the old calendar to the new one, by leaving out all leap days for forty years. They left out the first. Then there was war, everybody had other things in mind, and the next two were kept by oversight. Now the Swedish calendar agreed with nobody’s. The King gave up. To get back to the old calendar, he put in one day more.</p>
+
+      <February />
+
       <p>Others did it at one stroke. In Rome, Thursday, 4 October 1582 was followed by Friday, 15 October. In London, Wednesday, 2 September 1752 was followed by Thursday, 14 September. It is often told that people rioted there and shouted for their eleven days. No record of the time speaks of such riots. The story seems to go back to satire, above all to a picture by Hogarth that mocks an election, with a placard on the floor.</p>
       <p>What would they have rioted about? Nobody had lost a day. On that Thursday everybody was exactly one day older than on that Wednesday. Only the names had jumped.</p>
+
+      <Jumps />
 
       <h3>What a name can’t tell you</h3>
       <p>Of two days one can say which came later. But how much is 25 December plus 2 January? That is not a hard question. It is not a question at all. A day is not a quantity.</p>
       <p>But the way from one day to another is. Take two days, and hold them fast. In the Hebrew, the Persian and the Ethiopian calendar they have quite different names. But the number of days from the first to the second is the same in all of them. It has a direction too: forwards it counts plus, backwards minus. And you can add a number to a day: in a hundred days it will be the day that it will be, whatever it is called.</p>
+
+      <SameSteps />
+
       <p>So there are two kinds of thing. Days, and steps between days. A day and a day make a step, a day and a step make a day, a step and a step make a step. The steps have a zero: stay where you are. The days have none. Mathematicians call such a thing a torsor. It is a ruler from which somebody has rubbed off all numbers and left the marks. <To id="dev.grp.actions.torsor.points-without-origin">One can do a surprising amount with it</To> without ever choosing where to begin.</p>
+
+      <Ruler />
 
       <h3>A day before all others</h3>
       <p>Whoever calculates needs a beginning all the same, and any will do. In 1583, a year after the reform in Rome, the scholar Joseph Scaliger looked for one that lay before everything that has been handed down in writing, so that historians might be spared negative numbers. From the cycles by which people counted he worked out the year 4713 before Christ, in the old calendar carried back to a time when nobody used it.</p>
@@ -30,8 +41,13 @@ export default function NamesStory() {
       <p>Spreadsheets count days too, and that is why one can calculate with dates in them. But if you ask Excel for day 60 of the calendar that begins with 1900, it answers: 29 February 1900. There was no such day. By the rule of 1582, a year that ends in two zeros is a leap year only if it can be divided by 400, and 1900 can’t. The error came from an older program. The makers of Excel knew about it and copied it on purpose, so that old tables would go on working.</p>
       <p>If two real days lie on the same side of the false one, their difference is right. If one lies before it and the other after, it is one day too many. That is the kindness of differences: an error that is made in both places drops out.</p>
 
+      <FalseDay />
+
       <h3>Twice is worse than not at all</h3>
       <p>Unless one takes it off in the wrong direction. At Laufenburg on the Rhine, Germans and Swiss built a bridge, each from their own bank. Heights are like days. There is a difference between two heights, but where zero is, somebody has to say, and the Germans measure from the North Sea, the Swiss from the Mediterranean. The two zeros are 27 centimetres apart. The engineers knew that, and corrected it, with the wrong sign. The two halves came towards each other with 54 centimetres between them. The bridge was opened in December 2004, after one side had been put right.</p>
+
+      <Bridge />
+
       <p>Temperatures are like that too. Yesterday it was ten degrees and today it is twenty. Is it twice as warm? The number has doubled, but ask somebody who counts in Fahrenheit: from 50 to 68. The step from yesterday to today can be compared with other steps, and this both will do in the same way. Whether a temperature has doubled depends on where one puts the zero, and neither of these two scales has it at the coldest cold.</p>
 
       <h3>What the calendars agree on</h3>

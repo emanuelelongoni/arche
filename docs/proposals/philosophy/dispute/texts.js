@@ -5,7 +5,7 @@ const SRC={
  grund:['Frege, Grundgesetze der Arithmetik, volume 1 (1893), section 11','https://archive.org/details/bub_gb_LZ5tAAAAMAAJ','Read.'],
  meinong:['Meinong, “Über Gegenstandstheorie” (1904), page 8','https://archive.org/details/untersuchungenzu00mein','Read, and translated here.'],
  fintel:['von Fintel, “Would You Believe It? The King of France is Back!” (2004)','http://web.mit.edu/fintel/fintel-2004-kof.pdf','Read. We know Strawson’s article of 1950 through this one and the encyclopedia below, and have not found it open.'],
- abr:['Abrusán and Szendrői, “Experimenting with the king of France”, Semantics and Pragmatics 6 (2013), article 10','https://doi.org/10.3765/sp.6.10','Read. The numbers are from table 3. Each counts the answers to eight sentences of one kind.'],
+ abr:['Abrusán and Szendrői, “Experimenting with the king of France”, Semantics and Pragmatics 6 (2013), article 10','https://doi.org/10.3765/sp.6.10','Read. The numbers are from table 3. Each is the percentage reported for eight sentences of one kind.'],
  bach:['Bach, “Referentially Used Descriptions”, European Journal of Analytic Philosophy 3 (2007)','https://hrcak.srce.hr/93210','Read. We know Donnellan’s article of 1966 through this one, through Devitt and through the encyclopedia below.'],
  devitt:['Devitt, “Referential Descriptions and Conversational Implicatures”, European Journal of Analytic Philosophy 3 (2007), page 10','https://hrcak.srce.hr/93209','Read.'],
  meinong2:['Meinong, Über die Stellung der Gegenstandstheorie im System der Wissenschaften (1907), page 16','https://archive.org/details/berdiestellungd00meingoog','Read. His answer to Russell.'],

@@ -20,15 +20,15 @@ works:
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
   - place: p. 10
     quote: Altogether, there were 253 items presented in three blocks.
-    says: Says how many sentences each person judged.
+    says: Says how many sentences the task had.
     stance: measures
-    used: Sentences came up, 253 for each of them, mostly easy ones
+    used: Sentences came up, 253 in the whole task, mostly easy ones
     second_reader:
       verdict: agrees
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
   - place: p. 9
     quote: Sometimes, it may happen that you cannot decide. In those cases, you should click on the ‘CAN’T SAY’ button.
-    says: Gives the instruction for the third button.
+    says: Gives the instruction for the button CAN'T SAY.
     stance: reports
     used: In the instructions of the experiment it was the button for the case that "you cannot decide".
     second_reader:
@@ -46,7 +46,7 @@ works:
     quote: Condition 0 3.1% (2.9%) 19.1% (17.2%) 77.8% (16.7%)
     says: Gives the shares of the three answers for "is bald".
     stance: measures
-    used: Percent of the answers, from table 3 of the article.
+    used: Percentages reported for each kind, from table 3 of the article.
     second_reader:
       verdict: agrees
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
@@ -64,7 +64,7 @@ works:
       and 10) received a significantly higher proportion of TRUE responses than Condition 6.'
     says: Finds that a second phrase that does refer raises the share of TRUE.
     stance: asserts
-    used: the authors found "that von Fintel's predictions were borne out"
+    used: They write "that von Fintel's predictions were borne out"
     second_reader:
       verdict: corrected after the second reader
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
@@ -108,7 +108,8 @@ works:
   - place: footnote 13, pp. 19-20
     quote: Even for C6, our negative base-line condition, these 4 individuals gave a TRUE judgment 84.4% of the time. (They
       judged C0 FALSE 96.88% of the time).
-    says: Describes four people whose answers fit Russell's view throughout.
+    says: Describes four people who mostly pressed TRUE for "isn't bald" and FALSE for "is bald". The comparison with
+      Russell is the page's.
     stance: measures
     used: answered for the most part as Russell would
     second_reader:
@@ -119,17 +120,34 @@ works:
       base-line (C0), but not on our control, C1.
     says: Describes seven people closest to the prediction of a gap.
     stance: measures
-    used: Seven used CAN'T SAY for at least three of the eight sentences of the first kind, but not for those that tested
-      whether they knew.
+    used: Another group of seven used CAN'T SAY for at least three of the eight sentences of the first kind, but not for
+      those that tested whether they knew.
     second_reader:
       verdict: corrected after the second reader
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: p. 18
+    quote: The significant difference between Conditions 6 and 8 supports Lasersohn’s theory.
+    says: The marriage to Carla Bruni got more TRUE than "isn't bald", as Lasersohn's theory leads one to expect.
+    stance: asserts
+    used: that the marriage "supports Lasersohn's theory"
+    second_reader:
+      verdict: found by the reviewer
+      by: GPT-6.3 Astra asked for the passage; Opus 5.6 looked it up
+  - place: footnote 13, p. 20
+    quote: 'the proportions of FALSE responses by these participants tallied with the predictions (summarised in Table 2)
+      for all the positive conditions: C0 (base line) 50%'
+    says: The seven pressed FALSE for half of the sentences of the kind "is bald".
+    stance: measures
+    used: of the answers of these seven to the first kind, half were FALSE
+    second_reader:
+      verdict: found by the reviewer
+      by: GPT-6.3 Astra asked for the passage; Opus 5.6 looked it up
   - place: p. 17
     quote: All but one of our participants successfully finished the task. The participant who failed to complete the task
       was excluded.
     says: One person was excluded; the article does not say how this relates to the number 33.
     stance: reports
-    used: One participant did not finish and was left out
+    used: The authors report testing 33 people and leaving out one who did not finish.
     second_reader:
       verdict: found by the second reader
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
@@ -145,7 +163,7 @@ works:
     quote: None of the predicted differences were found among the positive conditions (C0-C5).
     says: For the sentences without "not" no predicted difference was found.
     stance: measures
-    used: For the sentences without "not" they found no significant difference.
+    used: the authors found none of the predicted differences.
     second_reader:
       verdict: found by the second reader
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
@@ -267,9 +285,10 @@ works:
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
   - place: p. 277, note 12, quoting Strawson (1954)
     quote: the existence of a King of France is not, in this example, a presupposition of the whole discussion
-    says: Quotes Strawson, for whom the sentence about the drive does not presuppose a king.
+    says: Quotes Strawson on the drive with the king, and says that he disagrees with him. Whether Strawson speaks of the
+      sentence or of the conversation is left open.
     stance: reports
-    used: Strawson concluded that this sentence does not presuppose a king.
+    used: the existence of a king was not a presupposition of the whole discussion
     second_reader:
       verdict: found by the second reader
       by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase

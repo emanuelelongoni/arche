@@ -8,16 +8,16 @@ mathematics: dev.phil.absent.gap.thirty-three-people/mathematics.yaml
 assumes: []
 ---
 
-[Thirty-three people][^people] sat down at a screen, one after another. Sentences came up, 253 for each of them, mostly easy ones, such as "Paul McCartney was a member of The Beatles". Below every sentence there were three buttons: FALSE, CAN'T SAY and TRUE. And then there came:
+[Thirty-three people][^people] sat down at a screen, one after another. Sentences came up, 253 in the whole task, mostly easy ones, such as "Paul McCartney was a member of The Beatles". Below every sentence there were three buttons: FALSE, CAN'T SAY and TRUE. And then there came:
 
 > *The king of France is bald.*
 
-[^people]: *Read.* Márta Abrusán and Kriszta Szendrői, "Experimenting with the king of France", *Semantics and Pragmatics* 6 (2013), article 10, [open here](https://doi.org/10.3765/sp.6.10). One participant did not finish and was left out, and the article does not say whether the 33 include this one. We reckon with 33. *Read* at the head of a note means that the source itself was opened. *Read through* means that somebody else reports it.
+[^people]: *Read.* Márta Abrusán and Kriszta Szendrői, "Experimenting with the king of France", *Semantics and Pragmatics* 6 (2013), article 10, [open here](https://doi.org/10.3765/sp.6.10). The authors report testing 33 people and leaving out one who did not finish. They do not say whether the 33 include this one. *Read* at the head of a note means that the source itself was opened. *Read through* means that somebody else reports it.
 
 That France has no king was left to what they knew. Whether they knew it was tested with another sentence, "France has a king and he is bald".
 
 :::write guess line
-Which button was pressed most often, do you think? And for "The king of France isn't bald", at another moment of the quiz?
+The quiz had eight sentences of this kind, about eight things that do not exist. Which button was pressed most often for this kind, do you think? And for sentences of the kind "The king of France isn't bald", at other moments of the quiz?
 :::
 
 The numbers will come soon. Until then we find out why anybody should care which button it was. Two old answers to the question of the title make different predictions, and it is worth writing them down before one looks.
@@ -94,17 +94,17 @@ No. It says that at least one of the two must be right *if* your ear is right ab
 
 ## Three buttons
 
-Now back to the screen. The third button was meant, by the instructions, for the case that "you cannot decide". Let us take each theory in its simplest form, without any additions, and assume that whoever finds a sentence neither true nor false presses CAN'T SAY. What does each theory predict?
+Now back to the screen. CAN'T SAY was meant, by the instructions, for the case that "you cannot decide". Let us take each theory in its simplest form, without any additions, and assume that whoever finds a sentence neither true nor false presses CAN'T SAY. What does each theory predict?
 
 :::pause
-You press TRUE for what is true and FALSE for what is false. If a sentence is neither, you press CAN'T SAY. What should happen with "The king of France is bald" and "The king of France isn't bald", if Strawson is right? And if Russell is right?
+You press TRUE for what is true and FALSE for what is false. If a sentence is neither, you press CAN'T SAY. What should happen with sentences like "The king of France is bald" and "The king of France isn't bald", if Strawson is right? And if Russell is right?
 +++
 If Strawson is right, CAN'T SAY for both.
 
 If Russell is right, FALSE for the first. For the second it depends on what one hears: FALSE if "not" belongs only to "bald", and TRUE if it denies the whole. The two may be mixed. But nobody should press CAN'T SAY.
 :::
 
-The experiment had eight phrases that fit nothing, among them "the Pope's wife", "the volcanoes of Kent" and "the Belgian rainforest". (For the plural, Russell's "exactly one" becomes "at least one": there are volcanoes of Kent, and all of them are so.) So each number counts [answers to eight sentences of one kind][^counted]. The table gives percent, rounded, and one example for each kind. The largest number of a line is in bold.
+The experiment had eight phrases that fit nothing, among them "the Pope's wife", "the volcanoes of Kent" and "the Belgian rainforest". (For the plural, Russell's "exactly one" becomes "at least one": there are volcanoes of Kent, and all of them are so.) The table gives [the percentages that the article reports for each kind of sentence][^counted], and the king as the example of each kind. It does not say how the answers to a single sentence were spread. The largest number of a line is in bold.
 
 | | true | can't say | false |
 |:--|--:|--:|--:|
@@ -114,16 +114,16 @@ The experiment had eight phrases that fit nothing, among them "the Pope's wife",
 | … is not married to Carla Bruni. | **71.8** | 9.7 | 18.5 |
 
 [^counted]: ![answers]
-  *Counted.* Percent of the answers, from table 3 of the article. Dark: true. Shaded: can't say. White: false. From above: bald, not bald, not on a visit, not married. Each kind had seven sentences more, about other things that do not exist. The article tested eleven kinds, and four are shown here.
+  *Counted.* Percentages reported for each kind, from table 3 of the article. Dark: true. Shaded: can't say. White: false. From above: bald, not bald, not on a visit, not married. Each kind had seven sentences more, about other things that do not exist. The article tested eleven kinds, and four are shown here.
 
 :::recall guess
 
 :::pause
 Which of the four lines is most difficult for the simple form of Strawson's theory? Which is most difficult for the simple form of Russell's?
 +++
-For Strawson's every line is difficult, since CAN'T SAY is the most frequent answer in none. The hardest are the first, where more than three quarters of the answers are FALSE and only about a fifth CAN'T SAY, and the last, with so many answers TRUE.
+For Strawson's every line is difficult, since CAN'T SAY is the most frequent answer in none. If one measures by the share of answers that go against the prediction, the last is the hardest, with more than ninety percent. The first follows, with about eighty.
 
-For Russell's every CAN'T SAY is one too many, and the second line has the most: a third of the answers, though the sentence is false in one reading and true in the other. And why should TRUE rise so much from the second line to the last? These three all say that the king of France is *not* something.
+For Russell's every CAN'T SAY is one too many, and the second line has the most: a third of the answers, though such a sentence is false in one reading and true in the other. And why should TRUE rise so much from the second line to the last? These three kinds all say of something that does not exist that it is *not* so. With the king, they say that he is not bald, not on a visit, not married to Carla Bruni.
 :::
 
 So neither theory gets through in its simplest form: there are too many FALSE for the one, and too many CAN'T SAY for the other. This is the moment at which one learns something about theories. **An experiment does not meet a theory alone.** It meets the theory together with assumptions about what people do when they press a button. If a prediction fails, one may give up the theory or an assumption.
@@ -140,23 +140,23 @@ Here is what the two sides have to add, and what the authors of the experiment t
 
 **For Strawson.** We do not know what people meant when they pressed FALSE. Perhaps it was "I do not accept this". [So the authors say][^reject] that the first line is "not necessarily a fatal blow". But then, we may ask, why is the second line not mostly FALSE as well? This side needs an addition too. For instance, "not" may sometimes cancel the presupposition, so that one hears "it is not so that there is a king and he is bald", and this is true.
 
-Strawson himself had noticed in 1954 that some sentences that mention the king sound simply false. He imagines that he boasts of a friend, who went for a drive with the king of France. [Somebody might say][^drive] that this at least is false, "for there's no such person". Strawson concluded that this sentence does not presuppose a king.
+Strawson himself had noticed in 1954 that some sentences that mention the king sound simply false. He imagines that he boasts of a friend, who went for a drive with the king of France. [Somebody might say][^drive] that this at least is false, "for there's no such person". In this example, says Strawson, the existence of a king was not a presupposition of the whole discussion, as that of the friend was. One may take him to mean that this sentence does not presuppose a king.
 
 [^reject]: *Read.* Pages 26 to 28, also for the two uses of "not", which the authors describe in the terms of later theories. They add a possibility that goes further: that people have no reliable feeling at all for the difference between "false" and "no truth value". Then the experiment would have tested something that cannot be tested, and theories that rest on such feelings would be in trouble as well.
 
 [^drive]: *Read through* von Fintel, pages 275 and 277, who quotes Strawson (1954).
 
-Kai von Fintel thinks that it does. Why, then, does it sound false? [He proposes][^fallback] that people do not stop when they meet a sentence without a truth value. They fall back on a second question: can I reject it without having to talk about the king? With whom a certain friend went for a drive is something that one could find out about the friend. Then one says "false". About the hair of the king there is no such foothold, and one feels uneasy. In his view both sentences have no truth value, and we hear a difference all the same. In the experiment his prediction held for sentences with "not". For those without "not", such as "The king of France is bald" and "The king of France is on a state visit to Australia this week", no significant difference was found.
+Kai von Fintel says that he disagrees with Strawson here. For him the sentence does presuppose a king. Why, then, does it sound false? [He proposes][^fallback] that people do not stop when they meet a sentence without a truth value. They fall back on a second question: can I reject it without having to talk about the king? With whom a certain friend went for a drive is something that one could find out about the friend. Then one says "false". About the hair of the king there is no such foothold, and one feels uneasy. In his view both sentences have no truth value, and we hear a difference all the same. In the experiment his prediction held for sentences with "not": the visit to Australia got more answers TRUE than the bald head. Among the kinds without "not", such as "The king of France is bald" and "The king of France is on a state visit to Australia this week", the authors found none of the predicted differences.
 
-[^fallback]: *Read.* Von Fintel, pages 269 and 295. Peter Lasersohn had made a similar proposal in 1993. For him one has to know something that excludes the sentence, and for von Fintel it is enough that one *could* find out. The marriage to Carla Bruni and the visit to Australia were chosen to test these two. Neither proposal had been made for sentences with "not". For these the authors found "that von Fintel's predictions were borne out", and Lasersohn's as well. For the sentences without "not" they found no significant difference.
+[^fallback]: *Read.* Von Fintel, pages 269 and 295. Peter Lasersohn had made a similar proposal in 1993. For him one has to know something that excludes the sentence, and for von Fintel it is enough that one *could* find out. The marriage to Carla Bruni and the visit to Australia were chosen to test these two. Neither proposal had been made for sentences with "not". There the authors compared the shares of TRUE. The kinds with a visit and with a marriage both got significantly more than "isn't bald". They write "that von Fintel's predictions were borne out", and that the marriage "supports Lasersohn's theory".
 
 **There is also a way between the two.** One can keep Russell's truth values and explain the uneasiness by the rules of conversation. Whoever says "the king of France is bald" behaves as if it were settled that there is a king, and it is not. So we protest before we come to the question whether it is true. [Wilfrid Sellars][^sellars] answered Strawson in this way in 1954, and there are several theories of this kind.
 
 [^sellars]: *Read through* von Fintel, page 271, note 5, who quotes him: "Russell's analysis is correct, but needs to be supplemented by an account of the conventions relating to the dynamics of discussion or argument, the order in which assertions should be made and challenged."
 
-And people are not all alike. [Four of the thirty-three][^four] answered for the most part as Russell would, with the wide reading of "not". Seven used CAN'T SAY for at least three of the eight sentences of the first kind, but not for those that tested whether they knew. The authors see them as the group closest to what theories of gaps predict, though these seven too pressed FALSE in half of the cases of the first kind. The other 22 are not described.
+And people are not all alike. The authors single out [four participants][^four] who answered for the most part as Russell would, with the wide reading of "not". Another group of seven used CAN'T SAY for at least three of the eight sentences of the first kind, but not for those that tested whether they knew. The authors see them as the group closest to what theories of gaps predict, though of the answers of these seven to the first kind, half were FALSE. They give no such profile for the rest.
 
-[^four]: *Read.* Footnote 13 of the article. The four pressed TRUE for 84.4 percent of the sentences of the kind "isn't bald", and FALSE for 96.88 percent of the kind "is bald". That this is how Russell would answer is our comparison. The authors say that the group of seven is too small for statistics, and about the others they say nothing in particular.
+[^four]: *Read.* Footnote 13 of the article. The four pressed TRUE for 84.4 percent of the sentences of the kind "isn't bald", and FALSE for 96.88 percent of the kind "is bald". That this is how Russell would answer is our comparison. The authors say that the group of seven is too small for statistics.
 
 ## Is there a fact of the matter?
 
@@ -169,7 +169,7 @@ We would know better what people press. Whether this is evidence about truth val
 There are different views about this too.
 
 - [Scott Soames][^soames] wrote in 1976 that we can reliably tell what is true from what is not true, but that he does not think we can feel the difference between the false and what has no truth value. For him a gap is part of a theory, to be judged by what it explains.
-- [Stephen Neale][^neale] holds that the matter can be decided for Russell. For him "My mother is dating the present king of France" is clearly false, and with it other sentences of this kind. On Strawson's account they should be neither, just as the one about the bald king. Others have answered that small changes to such an example change our judgment.
+- [Stephen Neale][^neale] holds that the matter can be decided for Russell. For him "My mother is dating the present king of France" is clearly false, and with it other sentences of this kind. On the simple account with gaps, as we described it above, they should be neither, just as the one about the bald king. Strawson himself was more careful, as we saw. Others have answered that small changes to such an example change our judgment.
 - [Von Fintel][^diagnostic] works with gaps, and accepts that such sentences sound false. He denies that this shows anything about their presuppositions: our judgments "cannot serve as a direct diagnostic". Better evidence would be how such conditions behave when a sentence becomes part of a longer one. "If France has a king, the king of France is bald" does not seem to require a king. "Ann does not know that the king of France is bald" does seem to, though the king appears only in a part of it.
 
 [^soames]: *Read through* von Fintel, page 274, who quotes Soames (1976).
@@ -199,7 +199,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write people proof | Answers and people
-Suppose that thirty-three people each judge eight sentences of the kind "The king of France is bald", and that 50 of all these answers are CAN'T SAY. That is nearly the 19.1 percent of the table.
+Suppose that thirty-three people each judge eight sentences of the kind "The king of France is bald", and that 50 of all these answers are CAN'T SAY. That would be about 19 percent, close to the 19.1 of the table. The numbers are invented: the article does not give them.
 
 1. How many answers were there in all?
 2. What is the smallest number of people who can have given those 50 answers, and what is the largest?

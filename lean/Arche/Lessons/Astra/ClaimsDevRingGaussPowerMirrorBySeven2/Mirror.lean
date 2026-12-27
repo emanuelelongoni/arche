@@ -22,4 +22,20 @@ theorem power_as_coordinates :
     rw [h, one_pow, one_mul, sq, el_mul, el_inj]
     decide
 
+def Stays (z : G) := (7 : G) ∣ z ^ 7 - z
+
+theorem fixed_iff (z : G) : Stays z ↔ (7 : ℤ) ∣ z.im := by
+  obtain ⟨x,y⟩ := z
+  have h := ZMod.intCast_zmod_eq_zero_iff_dvd y 7
+  change ((y : ZMod 7) = 0 ↔ (7 : ℤ) ∣ y) at h
+  unfold Stays
+  change (↑(7 : ℕ) : G) ∣ _ ↔ (7 : ℤ) ∣ y
+  rw [← cl_eq, map_pow, cl_mk, pow_three_mod (p := 7) (by decide), el_inj, ← h]
+  exact and_iff_right rfl |>.trans ((by decide : ∀ t : ZMod 7, -t = t ↔ t = 0) _)
+
+theorem who_stays :
+    Stays ⟨4,0⟩ ∧ ¬ Stays ⟨0,3⟩ ∧ ¬ Stays ⟨2,5⟩ ∧ Stays ⟨6,7⟩ ∧ Stays ⟨0,14⟩ := by
+  simp only [fixed_iff]
+  decide
+
 end Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Mirror

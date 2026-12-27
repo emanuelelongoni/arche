@@ -49,8 +49,8 @@ annotations:
 requires:
 - atom: grp.extensions.extension
   capability: interpret
-  reason: Read the fixed image of the kernel and the prescribed quotient as the endpoints of the extensions
-    being counted.
+  reason: Read the fixed image of the kernel and the prescribed quotient as the endpoints of the extensions being
+    counted.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Describe every quotient map with kernel K by the resulting isomorphism from G/K to Q.
@@ -64,3 +64,8 @@ requires:
 - atom: grp.extensions.equivalence-is-isomorphism
   capability: apply
   reason: Identify each morphism with an automorphism carrying the appropriate kernel image onto the other.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsExtensionProblem1/Count.lean
+  declaration: Arche.Lessons.Astra.ExtensionsExtensionProblem1.Count.certificate
+  scope: Actual equivalence classes in bijection with cosets, finite formula, self-equivalences as the kernel, transport
+    and disjoint sum over orbit representatives. Uses inverse coordinates for right cosets.

@@ -33,16 +33,21 @@ annotations:
   uses_note:
   - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
   packaging:
-  - 'Direct. We know no second proof with a different idea: whatever route is taken, the work is the formula
-    for $(xy)^p$.'
+  - 'Direct. We know no second proof with a different idea: whatever route is taken, the work is the formula for
+    $(xy)^p$.'
 requires:
 - atom: grp.pgroups.class-two-identities
   capability: apply
-  reason: The commutator and product-power identities show that p-th powers are central and that the extra
-    product term vanishes for odd p.
+  reason: The commutator and product-power identities show that p-th powers are central and that the extra product
+    term vanishes for odd p.
 - atom: grp.pgroups.non-abelian-order-p-cubed-shape
   capability: apply
   reason: The centre and derived subgroup of a nonabelian group of order p cubed have order p.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The image in the centre has order one or p, so its order determines the kernel size.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsClassTwoAndOrderPCubed1/Power.lean
+  declaration: Arche.Lessons.Astra.PgroupsClassTwoAndOrderPCubed1.Power.certificate
+  scope: All three parts via the class two identities and divisibility of the binomial coefficient, with central
+    powers also for two and image and kernel orders for odd primes in the nonabelian cube case.

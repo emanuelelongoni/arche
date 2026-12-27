@@ -16,11 +16,11 @@ source:
   last: 310
 cited_uses:
 - atom: grp.abelian.divisible-group
-  citation: '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]].
-    Nothing about subgroups of $\mathbb{Q}$.'
+  citation: '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]]. Nothing about
+    subgroups of $\mathbb{Q}$.'
 - atom: grp.abelian.properties-of-sums-of-cyclics
-  citation: '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]].
-    Nothing about subgroups of $\mathbb{Q}$.'
+  citation: '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]]. Nothing about
+    subgroups of $\mathbb{Q}$.'
 proves: grp.abelian.infinitely-divisible-element-obstruction
 scope_review: reconciled
 references:
@@ -30,15 +30,20 @@ references:
 - grp.abelian.subgroups-of-prufer
 annotations:
   uses_note:
-  - '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]]. Nothing
-    about subgroups of $\mathbb{Q}$.'
+  - '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]]. Nothing about subgroups
+    of $\mathbb{Q}$.'
   packaging:
   - Contradiction.
 requires:
 - atom: grp.abelian.divisible-group
   capability: apply
-  reason: A nonzero element drawn from a divisible subgroup is divisible by every positive integer in
-    the ambient group.
+  reason: A nonzero element drawn from a divisible subgroup is divisible by every positive integer in the ambient
+    group.
 - atom: grp.abelian.properties-of-sums-of-cyclics
   capability: apply
   reason: The only element divisible by every positive integer in a direct sum of cyclic groups is zero.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics1/Properties.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics1.Properties.obstruction
+  scope: Both obstructions by the one-coordinate test. Cyclic sums expressed as an internal sum of lines on nonzero
+    generators.

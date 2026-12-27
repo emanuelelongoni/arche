@@ -63,7 +63,7 @@ export default function OwnCycles({ show = "sum" }: { show?: "sum" | "large" }) 
               <p>{size ? "Only the identity acts, so every point is fixed. There is nothing to leave out of the sum." : "There are no points at all, and so no fixed points. Both numbers are 0."}</p>
             ) : prime ? (
               <p>
-                {order} is a power of {prime}, so the long orbits together are a multiple of {prime}. Fixed are {n[0]}, and {size} − {n[0]} = {size - n[0]} is {(size - n[0]) / prime} · {prime}. {size % prime ? `${size} is no multiple of ${prime}, so some point had to be fixed.` : n[0] ? `${size} is a multiple of ${prime}, so one fixed point could not be alone.` : `It reads 0 ≡ 0, and there is no fixed point.`}
+                {order} is a power of {prime}, so the long orbits together are a multiple of {prime}. {count(n[0], "point")} {n[0] === 1 ? "is" : "are"} fixed, and {size} − {n[0]} = {size - n[0]} is {(size - n[0]) / prime} · {prime}. {size % prime ? `${size} is no multiple of ${prime}, so some point had to be fixed.` : n[0] ? `${size} is a multiple of ${prime}, so one fixed point could not be alone.` : `It reads 0 ≡ 0, and there is no fixed point.`}
               </p>
             ) : (
               <p>

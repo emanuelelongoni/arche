@@ -24,14 +24,14 @@ function Drawing({ children, corner, hold, svg }: { children: ReactNode; corner?
     <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square origins" style={{ overflow: "hidden" }}>
       {corner}
       {ps.map(([x, y], i) => (
-        <g key={i}>
-          <Grip svg={svg} x={x} y={y} now={x} says={`${x} across, ${y} down`} kind="a" label={`The point ${LETTERS[i]}`} move={(a, b) => hold(i, inPicture(a, b))} nudge={(d, up) => hold(i, up ? inPicture(x, y - 10 * d) : inPicture(x + 10 * d, y))} />
-          <text x={x} y={y - 16} className="cap">
-            {LETTERS[i]}
-          </text>
-        </g>
+        <Grip key={i} svg={svg} x={x} y={y} now={x} says={`${x} across, ${y} down`} kind="a" label={`The point ${LETTERS[i]}`} move={(a, b) => hold(i, inPicture(a, b))} nudge={(d, up) => hold(i, up ? inPicture(x, y - 10 * d) : inPicture(x + 10 * d, y))} />
       ))}
       {children}
+      {ps.map(([x, y], i) => (
+        <text key={i} x={x} y={y - 16} className="cap">
+          {LETTERS[i]}
+        </text>
+      ))}
     </svg>
   );
 }

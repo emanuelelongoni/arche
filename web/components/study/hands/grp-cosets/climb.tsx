@@ -7,6 +7,7 @@ import { D4, D6, Q8, S3, all, at, clock, generated, leftCosets, order, type Grou
 import { El, Pieces } from "./parts";
 import { and, count, list, sup } from "./said";
 import { gcd } from "./whole";
+import { Raised } from "./raised";
 
 const [C4, C12] = [clock(4), clock(12)];
 const centre = (g: Group) => centraliser(g, all(g));
@@ -39,7 +40,7 @@ export default function Climb({ show = "centre" }: { show?: "centre" | "orders" 
   const good = coset.filter((y) => order(g, y) === k);
   const pow = g.sum ? `${k} · ${g.names[x]}` : k === 1 ? g.names[x] : /^\(|²|³|⁴|⁵|⁻|s.*r/.test(g.names[x]) ? `the power ${k} of ${g.names[x]}` : `${g.names[x]}${sup(k)}`;
   return (
-    <>
+    <Raised>
       <Choose names={given.map((q) => q.name)} at={which} on={(i) => mine.set({ which: i, x: given[i].x })} label={show === "centre" ? "Which group" : "A normal subgroup N and its group"} />
       <div className="duo">
         <Pieces
@@ -75,6 +76,6 @@ export default function Climb({ show = "centre" }: { show?: "centre" | "orders" 
           )}
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

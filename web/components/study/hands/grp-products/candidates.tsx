@@ -8,6 +8,7 @@ import { centraliser } from "../grp-cosets/carried";
 import { El } from "../grp-cosets/parts";
 import { and, count, list } from "../grp-cosets/said";
 import "./candidates.css";
+import { Raised } from "../grp-cosets/raised";
 
 const D5 = dihedral(5, "symmetries of a pentagon");
 const GROUPS: { g: Group; name: string }[] = [
@@ -44,7 +45,7 @@ export default function Candidates({ show = "meet" }: { show?: "meet" | "classes
   const still = (h: number[]) => meet(n, centraliser(g, h)).length;
   const loose = classes.length === 1 && good.length > 1 && n.map((a) => [a, conj(g, a, good[0][1])]).find(([, x]) => !good[0].includes(x));
   return (
-    <>
+    <Raised>
       <Choose names={offer.map((i) => GROUPS[i].name)} at={offer.indexOf(which)} on={(i) => own.set({ g: offer[i] })} label="Which group" />
       <p className="lab">The normal subgroups, without the trivial one and the whole group. Touch one to take it for N.</p>
       <div className="cand" role="group" aria-label="The normal subgroup N">
@@ -97,6 +98,6 @@ export default function Candidates({ show = "meet" }: { show?: "meet" | "classes
           )
         )}
       </div>
-    </>
+    </Raised>
   );
 }

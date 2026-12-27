@@ -8,6 +8,7 @@ import { count, tight } from "../grp-cosets/said";
 import { direct, quotient } from "./builds";
 import { Grid } from "./grid";
 import { relations, tally } from "./twists";
+import { Raised } from "../grp-cosets/raised";
 
 const C4: Group = { ...clock(4), names: ["e", "c", "c²", "c³"], sum: undefined };
 /** Each factor with its shared element z of order two, and its elements sorted by their squares. */
@@ -47,7 +48,7 @@ function Count() {
   const dark = upTo(size(a.g) * size(b.g)).filter((i) => even(i % n, Math.floor(i / n))).length;
   const e = (v: number, p: typeof a) => (square(p, v) ? "e" : "z");
   return (
-    <>
+    <Raised>
       <Choose names={JOINS.map((j) => `${j.a.name} ∘ ${j.b.name}`)} at={which} on={(i) => own.count.set({ which: i, x: 1, y: 1 })} label="Which two groups are joined" />
       <div className="duo">
         <Grid
@@ -77,7 +78,7 @@ function Count() {
           </p>
         </div>
       </div>
-    </>
+    </Raised>
   );
 }
 
@@ -90,7 +91,7 @@ function Hunt() {
   const [r2, t2, turned, back] = [g.t[r][r], g.t[t][t], g.t[g.t[t][r]][inverse(g, t)], inverse(g, r)];
   const w = (x: number) => g.names[x];
   return (
-    <>
+    <Raised>
       <Choose names={JOINS.slice(0, 2).map((j) => `inside ${j.a.name} ∘ ${j.b.name}`)} at={which} on={(i) => own.hunt.set({ which: i, r: i ? 2 : 1, t: 4 })} label="Which joined group" />
       {(["r", "t"] as const).map((k) => (
         <div key={k} className="cels" role="group" aria-label={`The element ${k === "r" ? "u" : "t"}`}>
@@ -114,6 +115,6 @@ function Hunt() {
           Together they generate {count(made.length, "element")}. {products(g, made, generated(g, [c])).length === size(g) ? `With ${w(c)}, which commutes with everything, one gets the whole group.` : `Even with ${w(c)} one does not get the whole group.`}
         </p>
       </div>
-    </>
+    </Raised>
   );
 }

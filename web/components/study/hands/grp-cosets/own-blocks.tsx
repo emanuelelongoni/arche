@@ -7,6 +7,7 @@ import { areCosets, blockOf, blocks, byCosets, clash, mixed, recolour, thrown } 
 import { PickSet } from "./parts";
 import { beside, count, list, tight } from "./said";
 import "./own-blocks.css";
+import { Raised } from "./raised";
 
 /** The reader's own cut of a group: c[x] is the number of the block of x. */
 const C6 = clock(6);
@@ -25,7 +26,7 @@ function BySubgroup({ g, h, c }: { g: Group; h: number[]; c: number[] }) {
   const bad = thrown(g, h);
   const squares = blocks(g, c).length ** 2;
   return (
-    <>
+    <Raised>
       <p className="big">{bad ? `${count(mixed(g, c), "square")} of ${squares} ${mixed(g, c) === 1 ? "has" : "have"} more than one colour.` : `${squares === 1 ? "The one square has one colour." : `All ${squares} squares have one colour.`} The blocks multiply.`}</p>
       {bad ? (
         <p>
@@ -36,7 +37,7 @@ function BySubgroup({ g, h, c }: { g: Group; h: number[]; c: number[] }) {
           {g.sum ? "In this group nothing changes when it is carried past another element. So it is like this for each subgroup." : h.length === 1 ? "Each block is a single element, and one multiplies as in the group itself." : h.length === size(g) ? "There is only one block." : `Whatever b is, b⁻¹hb lies in H again for each h in H = {${list(g, h)}}.`}
         </p>
       )}
-    </>
+    </Raised>
   );
 }
 
@@ -58,7 +59,7 @@ function Any({ g, c }: { g: Group; c: number[] }) {
   const [a, a2, b, b2] = bad;
   const [p, q] = a === a2 ? [b, b2] : [a, a2];
   return (
-    <>
+    <Raised>
       <p className="big">Your blocks do not multiply.</p>
       <p>
         {n(p)} and {n(q)} lie in one block. But {beside(g, a, b)} = {n(g.t[a][b])} and {beside(g, a2, b2)} = {n(g.t[a2][b2])} do not.
@@ -68,7 +69,7 @@ function Any({ g, c }: { g: Group; c: number[] }) {
         {list(g, e)}
         {"}"}. {!isSubgroup(g, e) ? "It is not a subgroup." : !areCosets(g, c) ? "It is a subgroup, but the other blocks are not its cosets." : "It is a subgroup, and the blocks are its left cosets. But it is not normal."}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -99,7 +100,7 @@ export default function OwnBlocks({ show = "cosets" }: { show?: "cosets" | "any"
     </div>
   );
   return (
-    <>
+    <Raised>
       <Choose names={GROUPS.map((q) => q.name)} at={which} on={(i) => own.set({ which: i, c: byCosets(GROUPS[i].g, GROUPS[i].h) })} label="Which group" />
       {show === "cosets" ? (
         <>
@@ -136,6 +137,6 @@ export default function OwnBlocks({ show = "cosets" }: { show?: "cosets" | "any"
           {show === "any" ? <Any g={g} c={c} /> : h ? <BySubgroup g={g} h={h} c={c} /> : <p>There is no subgroup to speak of.</p>}
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

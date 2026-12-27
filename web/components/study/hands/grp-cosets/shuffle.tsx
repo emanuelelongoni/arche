@@ -6,6 +6,7 @@ import { upTo } from "./groups";
 import { power, shuffled } from "./whole";
 import { often, sup } from "./said";
 import "./shuffle.css";
+import { Raised } from "./raised";
 
 /** A pack of cards that the reader cuts in the middle and lets fall into each other, as often as they like. */
 export default function Shuffle() {
@@ -22,7 +23,7 @@ export default function Shuffle() {
   };
   const place = power(2, times, m);
   return (
-    <>
+    <Raised>
       <p>
         A pack of{" "}
         <Scrub
@@ -63,6 +64,6 @@ export default function Shuffle() {
             : `Follow card 1, which is outlined. After each shuffle its place is a power of 2, modulo ${m}.`}
         </p>
       </div>
-    </>
+    </Raised>
   );
 }

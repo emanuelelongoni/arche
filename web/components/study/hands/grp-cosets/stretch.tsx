@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { Choose, Mixed, Scrub, kept } from "../kit";
 import "./stretch.css";
+import { Raised } from "./raised";
 
 /** The map x(t) = 2^k t + b, with b in quarters, and whether H consists of the shifts by integers or of all shifts of the group. */
 const own = kept({ k: 1, b: 0, all: 0 });
@@ -16,7 +17,12 @@ function Marks({ step, c = 0, y, kind, name, dense }: { step: number; c?: number
   return (
     <g>
       <text x={-4} y={y - 32}>
-        {name}
+        {name.replace("⁻¹", "")}
+        {name.endsWith("⁻¹") && (
+          <tspan dy={-7} fontSize="0.7em">
+            −1
+          </tspan>
+        )}
       </text>
       <path d={`M0 ${y}H${W}`} className="stretch__line" />
       {dense ? <path d={`M0 ${y}H${W}`} className="stretch__dense" /> : out.map((t) => <circle key={t} cx={at(t)} cy={y} r={step < 0.25 ? 4 : 7.5} className={kind} data-zero={t === 0 || undefined} />)}
@@ -31,7 +37,7 @@ export default function Stretch({ show = "pass" }: { show?: "pass" | "sides" }) 
   const dense = all === 1;
   const many = (v: number) => (v === 1 ? "integers" : v > 1 ? `integer multiples of ${v}` : `integer multiples of 1/${1 / v}`);
   return (
-    <>
+    <Raised>
       <p>
         x(t) = 2<sup className="stretch__up"><Scrub value={k} min={-3} max={2} px={26} label="The exponent k" on={(k) => own.set({ k })} /></sup> t + <Scrub value={b} min={-8} max={8} px={16} label="The shift b" show={(v) => <Mixed v={v / 4} />} on={(b) => own.set({ b })} />
       </p>
@@ -75,6 +81,6 @@ export default function Stretch({ show = "pass" }: { show?: "pass" | "sides" }) 
           </>
         )}
       </div>
-    </>
+    </Raised>
   );
 }

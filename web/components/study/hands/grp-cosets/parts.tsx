@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { Group } from "./groups";
+import { raise } from "./raised";
 import { tight } from "./said";
 import "./parts.css";
 
@@ -12,8 +13,8 @@ export type Look = "on" | "warm" | "soft" | "out" | undefined;
 export function El({ g, x, look, ring, label, pressed, on, under, children }: { g: Group; x: number; look?: Look; ring?: boolean; label?: string; pressed?: boolean; on?: () => void; under?: ReactNode; children?: ReactNode }) {
   const inner = (
     <>
-      {children ?? tight(g, x)}
-      {under !== undefined && <small>{under}</small>}
+      {raise(children ?? tight(g, x))}
+      {under !== undefined && <small>{raise(under)}</small>}
     </>
   );
   const kind = under === undefined ? "cel" : "cel cel--two";
@@ -56,7 +57,7 @@ export function Pieces({ all, label, under, off, children }: { all: number[][]; 
           </div>
         ))}
       </div>
-      {under && <p className="lab ckey">{under}</p>}
+      {under && <p className="lab ckey">{raise(under)}</p>}
     </div>
   );
 }

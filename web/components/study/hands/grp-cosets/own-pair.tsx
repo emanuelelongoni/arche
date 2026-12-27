@@ -5,6 +5,7 @@ import { Choose, kept } from "../kit";
 import { D4, S3, all, at, clock, conj, doubleCosets, fault, generated, inside, inverse, isSubgroup, leftCosets, meet, middle, overlap, products, same, size, sorted, touch, ways, type Group } from "./groups";
 import { El, PickSet, Pieces, type Look } from "./parts";
 import { and, beside, count, list, often, tight } from "./said";
+import { Raised } from "./raised";
 
 /** Two subsets of a group, one product hk that is looked at, an element x to stand in the middle, and a third subgroup. */
 interface Pair {
@@ -45,7 +46,7 @@ function Ways({ g, h, k, now }: Pair & { g: Group }) {
   const subs = isSubgroup(g, h) && isSubgroup(g, k);
   const p = g.names[g.t[now[0]][now[1]]];
   return (
-    <>
+    <Raised>
       <Big>
         {count(h.length * k.length, g.sum ? "sum" : "product")}, {count(hk.length, "element")}. {lo === hi ? (hk.length === 1 ? `It is written ${often(lo)}.` : `Each is written ${often(lo)}.`) : `Some are written ${often(lo)}, some ${often(hi)}.`}
       </Big>
@@ -58,7 +59,7 @@ function Ways({ g, h, k, now }: Pair & { g: Group }) {
         {subs ? ", the same number." : "."}
         {!subs && ` But ${[why(g, h, "H"), same(h, k) ? "" : why(g, k, "K")].filter(Boolean).join(", and ")}.${lo === hi ? (lo === both.length ? " Here it comes out evenly all the same." : " It comes out evenly, but with another number.") : ""}`}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -77,7 +78,7 @@ function Pass({ g, h, k, now, set }: Pair & { g: Group; set: (c: Partial<Pair>) 
     );
   }
   return (
-    <>
+    <Raised>
       <p className="lab">take an x from H ∩ K across</p>
       <div className="cels cels--row">
         <div>
@@ -98,7 +99,7 @@ function Pass({ g, h, k, now, set }: Pair & { g: Group; set: (c: Partial<Pair>) 
               .map((x) => `x = ${n(x)} gives ${beside(g, g.t[a][x], g.t[inverse(g, x)][b])}`)
               .join(", and ")}${both.length > 4 ? ", and so on" : ""}.`}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -109,7 +110,7 @@ function Slabs({ g, h, k }: Pair & { g: Group }) {
   const other = h.find((x) => !both.includes(x));
   const mine = other === undefined ? names : h.filter((x) => k.includes(g.t[inverse(g, other)][x]));
   return (
-    <>
+    <Raised>
       <Big>
         HK is made of {count(slabs, "slab")} with {count(k.length, "element")}{slabs === 1 ? "." : ` each: ${hk.length} in all.`}
       </Big>
@@ -121,7 +122,7 @@ function Slabs({ g, h, k }: Pair & { g: Group }) {
         {list(g, both)}
         {"}"}, and <span className="cnum">{h.length} · {k.length} / {both.length} = {hk.length}</span>.
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -149,7 +150,7 @@ function Orders({ g, h, k }: Pair & { g: Group }) {
   const [a, b] = h.flatMap((a) => k.map((b) => [a, b])).find(([a, b]) => !hk.includes(g.t[b][a]))!;
   const y = inverse(g, g.t[b][a]);
   return (
-    <>
+    <Raised>
       <Big>HK ≠ KH. Neither is a subgroup.</Big>
       <p>
         {beside(g, b, a)} = {n(g.t[b][a])} is in KH, but not in HK. Its inverse {n(y)} = {beside(g, inverse(g, a), inverse(g, b))} is in HK. So HK does not contain the inverse of each of its elements.
@@ -159,7 +160,7 @@ function Orders({ g, h, k }: Pair & { g: Group }) {
           One could also have counted: {hk.length} does not divide {size(g)}.
         </p>
       )}
-    </>
+    </Raised>
   );
 }
 
@@ -171,7 +172,7 @@ function Middle({ g, h, k, x }: Pair & { g: Group }) {
   const moved = piece.find((y) => !same(overlap(g, h, y, k), o));
   const G = g.sum ? "g + K − g" : "gKg⁻¹";
   return (
-    <>
+    <Raised>
       <Big>
         From {n(x)} one reaches {piece.length === 1 ? "only itself" : `${piece.length} elements`}.
       </Big>
@@ -190,7 +191,7 @@ function Middle({ g, h, k, x }: Pair & { g: Group }) {
       <p>
         The whole group: {pieces.length === 1 ? "this one piece." : `${pieces.map((p) => p.length).join(" + ")} = ${size(g)}.`}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -201,7 +202,7 @@ function Third({ g, h, k, l }: Pair & { g: Group }) {
   const under = inside(h, l);
   const s = (o: number[]) => `{${list(g, o)}}`;
   return (
-    <>
+    <Raised>
       <Big>
         {under ? "H lies in L, and the law holds." : same(left, right) ? "H does not lie in L. Here both sides agree all the same." : "H does not lie in L, and the law fails."}
       </Big>
@@ -212,7 +213,7 @@ function Third({ g, h, k, l }: Pair & { g: Group }) {
       <p>
         With joins: {same(jl, jr) ? "" : "not equal. "}⟨H, K ∩ L⟩ {same(jl, jr) ? "and" : `has ${jl.length},`} ⟨H, K⟩ ∩ L {same(jl, jr) ? `are both ${s(jl)}.` : `has ${count(jr.length, "element")}.`} {under && (permute ? "H and K permute." : `H and K do not permute${same(jl, jr) ? ", and nothing goes wrong here" : ""}.`)}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -252,7 +253,7 @@ export default function OwnPair({ show = "ways", begin = "0" }: { show?: keyof t
     </Pieces>
   );
   return (
-    <>
+    <Raised>
       <Choose names={GROUPS.map((q) => q.name)} at={which} on={(i) => own.set({ v: start(i) })} label="Which group" />
       <PickSet g={g} name="H" set={h} look="on" on={(y) => put("h", y)} />
       <PickSet g={g} name="K" set={k} look="warm" on={(y) => put("k", y)} />
@@ -299,6 +300,6 @@ export default function OwnPair({ show = "ways", begin = "0" }: { show?: keyof t
           </div>
         </div>
       )}
-    </>
+    </Raised>
   );
 }

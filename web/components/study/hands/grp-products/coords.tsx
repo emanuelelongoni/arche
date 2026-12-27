@@ -6,6 +6,7 @@ import { split } from "./builds";
 import { A4, D4, D6, S3, S4, at, clock, conj, generated, isNormal, type Group } from "../grp-cosets/groups";
 import { El } from "../grp-cosets/parts";
 import { beside, tight } from "../grp-cosets/said";
+import { Raised } from "../grp-cosets/raised";
 
 interface Given {
   g: Group;
@@ -41,7 +42,7 @@ export default function Coords() {
   const e = g.names[0];
   const calm = isNormal(g, h);
   return (
-    <>
+    <Raised>
       <Choose names={GIVEN.map((q) => q.name)} at={which} on={(i) => own.set({ which: i, two: GIVEN[i].two })} label="N, its complement H, and the group" />
       <div className="duo">
         <div>
@@ -73,6 +74,6 @@ export default function Coords() {
           <p>{calm ? "Here nothing is ever changed: H is normal too, and the product is direct." : ""}</p>
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

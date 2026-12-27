@@ -6,6 +6,7 @@ import { D4, D6, Q8, S3, at, clock, generated, isNormal, meet, products, size, s
 import { C, direct } from "./builds";
 import { El, PickSet } from "../grp-cosets/parts";
 import { beside, count, list, tight } from "../grp-cosets/said";
+import { Raised } from "../grp-cosets/raised";
 
 const by = (g: Group, n: string) => generated(g, n.split(",").map((x) => at(g, x)));
 const GIVEN: { g: Group; name: string; h: number[]; k: number[] }[] = [
@@ -38,7 +39,7 @@ export default function Factors() {
     { name: "K", s: k },
   ].filter(({ s }) => !isNormal(g, s));
   return (
-    <>
+    <Raised>
       <Choose names={GIVEN.map((q) => q.name)} at={which} on={(i) => own.set({ which: i, h: GIVEN[i].h, k: GIVEN[i].k })} label="Which group" />
       <PickSet g={g} name="H" set={h} look="on" on={(x) => own.set({ h: touch(g, h, x) })} />
       <PickSet g={g} name="K" set={k} look="warm" on={(x) => own.set({ k: touch(g, k, x) })} />
@@ -64,6 +65,6 @@ export default function Factors() {
           <p>{ways[which] ? `This group is the direct product of two smaller subgroups in ${ways[which] === 1 ? "one way" : `${ways[which]} ways`}.` : "You may try all subgroups: this group is not the direct product of two smaller ones."}</p>
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

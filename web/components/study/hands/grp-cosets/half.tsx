@@ -5,6 +5,7 @@ import { Choose, kept } from "../kit";
 import { D4, S3, S4, all, at, generated, leftCosets, meet, order, size, touch, type Group } from "./groups";
 import { El, Pieces } from "./parts";
 import { count, list } from "./said";
+import { Raised } from "./raised";
 
 const EVEN = all(S4).filter((x) => S4.lists[x].flatMap((v, i, l) => l.slice(i + 1).filter((w) => w < v)).length % 2 === 0);
 const GIVEN: { g: Group; name: string; H: number[]; k: number[]; so: string }[] = [
@@ -26,7 +27,7 @@ export default function Half() {
   const met = parts.filter(Boolean).length;
   const inner = k.length / both.length;
   return (
-    <>
+    <Raised>
       <Choose names={GIVEN.map((q) => q.name)} at={which} on={(i) => own.set({ at: i, k: GIVEN[i].k })} label="A group and a subgroup H" />
       <div className="duo">
         <Pieces all={cosets} label="The group, cut into cosets of H" under="The first frame is H, the others are its cosets. The green elements are K. An element that you touch comes in with all that it generates. One that is in begins a new subgroup.">
@@ -50,6 +51,6 @@ export default function Half() {
           {index === 2 && inner === 1 && k.length > 1 && k.length % 2 === 1 && <p>K has {k.length} elements, an odd number, so a half was not possible. {k.some((x) => order(g, x) === 3) && "Every element of odd order is even."}</p>}
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

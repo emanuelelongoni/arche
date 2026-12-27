@@ -6,6 +6,7 @@ import { meet, order, products, rightCosets, same, size, type Group } from "./gr
 import { El, Pieces } from "./parts";
 import { SETTINGS, bothSides, carried, change, choices, complements, cosetsOf, named, type Setting } from "./points";
 import { and, beside, count, list, sup, tight } from "./said";
+import { Raised } from "./raised";
 
 
 /** The points that the reader has chosen, one in each left coset of H, for each group that was looked at. */
@@ -20,7 +21,7 @@ function Names({ s, points, last }: { s: Setting; points: number[]; last: number
   const [t] = named(s, points, last);
   const coset = cosetsOf(s).find((c) => c.includes(t))!;
   return (
-    <>
+    <Raised>
       <p className="big">
         {g.names[t]} stands for {count(coset.length, "element")}.
       </p>
@@ -28,7 +29,7 @@ function Names({ s, points, last }: { s: Setting; points: number[]; last: number
       <p>
         So each of the {size(g)} elements has one name: a point, and an element of H. There are {many(s)} ways to choose the points, since in each of the {size(g) / h.length} cosets there are {h.length} to choose from.
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -39,7 +40,7 @@ function Carry({ s, points }: { s: Setting; points: number[] }) {
   const one = bad.find(([a, b]) => a && b) ?? bad[0];
   const rest = one && named(s, points, g.t[one[0]][one[1]]);
   return (
-    <>
+    <Raised>
       <p className="big">{one ? `In ${bad.length} of ${all} places something is carried.` : "Nothing is carried: your points form a subgroup."}</p>
       {one && (
         <p>
@@ -49,7 +50,7 @@ function Carry({ s, points }: { s: Setting; points: number[] }) {
       <p>
         {best.length ? `Of the ${many(s)} choices of points, ${best.length === 1 ? "one is a subgroup" : `${best.length} are subgroups`}.` : `You may try all ${many(s)} choices: none of them is a subgroup.`}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -59,7 +60,7 @@ function Sides({ s, points }: { s: Setting; points: number[] }) {
   const [two, none] = [right.find((c) => meet(c, points).length > 1), right.find((c) => !meet(c, points).length)];
   const all = choices(s);
   return (
-    <>
+    <Raised>
       <p className="big">{two ? "One in each left coset, but not in each right one." : "Your points serve on both sides."}</p>
       {two && none && (
         <p>
@@ -71,7 +72,7 @@ function Sides({ s, points }: { s: Setting; points: number[] }) {
           ? "Here the left cosets are the right cosets, so every choice serves on both sides."
           : `Of the ${many(s)} choices, ${all.filter((p) => bothSides(s, p)).length} serve on both sides.`}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -90,7 +91,7 @@ function Orders({ s, last }: { s: Setting; last: number }) {
   const best = complements(s);
   const orders = [...new Set(coset.map((x) => order(g, x)))].sort((a, b) => a - b);
   return (
-    <>
+    <Raised>
       <p className="big">{bad.length ? (bad.length === 1 ? "One coset does not pass the test." : `${bad.length} cosets do not pass the test.`) : "Every coset passes the test."}</p>
       <p>
         The coset {`{${list(g, coset, 7)}}`} has order {above(s, last)}, and its elements have {orders.length === 1 ? `order ${orders[0]}` : `the orders ${and(orders)}`}. {passes(coset) ? "So it passes." : "So it does not pass."}
@@ -98,7 +99,7 @@ function Orders({ s, last }: { s: Setting; last: number }) {
       <p>
         {bad.length ? "One such coset is enough: H has no complement." : best.length === 0 ? "And yet H has no complement. The test can show that there is none, but not that there is one." : best.length === 1 ? "Here H has one complement." : `Here H has ${best.length} complements.`}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -132,7 +133,7 @@ export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"
     />
   );
   return (
-    <>
+    <Raised>
       <Choose names={offered.map((k) => SETTINGS[k].name)} at={offered.indexOf(key)} on={(i) => own.set({ now: offered[i] })} label="The subgroup H and the group" />
       <div className="duo">
         <div>
@@ -184,6 +185,6 @@ export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"
           </div>
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

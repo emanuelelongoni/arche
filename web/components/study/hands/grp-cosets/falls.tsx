@@ -6,6 +6,7 @@ import { D4, S4, all, at, clock, generated, leftCosets, order, size, upTo, type 
 import { El, Pieces } from "./parts";
 import { sup, tight } from "./said";
 import "./falls.css";
+import { Raised } from "./raised";
 
 const C12 = clock(12);
 const V = generated(S4, [at(S4, "(1 2)(3 4)"), at(S4, "(1 3)(2 4)")]);
@@ -29,7 +30,7 @@ export default function Falls() {
   const pow = (i: number) => (g.sum ? `${i} · ${n(x)}` : i === 1 ? "g" : `g${sup(i)}`);
   const beside = leftCosets(g, N).find((p) => p.includes(x))!.find((y) => order(g, y) !== o);
   return (
-    <>
+    <Raised>
       <Choose names={GIVEN.map((q) => q.name)} at={which} on={(i) => own.set({ at: i, x: GIVEN[i].x })} label="A group and a normal subgroup N" />
       <div className="duo">
         <Pieces all={leftCosets(g, N)} label="The group, cut into cosets of N" under="Each frame is a coset, and N is the first one. Touch an element to take it for g.">
@@ -58,6 +59,6 @@ export default function Falls() {
           </div>
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

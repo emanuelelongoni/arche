@@ -5,6 +5,7 @@ import { Scrub, kept } from "../kit";
 import { gcd, rounds, units, walk } from "./whole";
 import { count, sup } from "./said";
 import "./rounds.css";
+import { Raised } from "./raised";
 
 /** A number a and a modulus m. */
 const own = kept<{ mine: { a: number; m: number } | null }>({ mine: null });
@@ -27,7 +28,7 @@ export default function Rounds({ show = "powers" }: { show?: "powers" | "all" })
   const tail = w.indexOf(next);
   const [phi, k] = [units(m).length, w.length];
   return (
-    <>
+    <Raised>
       <p>
         Multiply by <Scrub value={a} min={1} max={30} px={10} label="The factor a" on={(a) => own.set({ mine: { a, m } })} /> modulo <Scrub value={m} min={3} max={37} px={10} label="The modulus m" on={(m) => own.set({ mine: { a, m } })} />
         {show === "powers" ? ", beginning with 1." : ". Each line is a round: from every number one goes to the next, and from the last to the first."}
@@ -65,6 +66,6 @@ export default function Rounds({ show = "powers" }: { show?: "powers" | "all" })
           </>
         )}
       </div>
-    </>
+    </Raised>
   );
 }

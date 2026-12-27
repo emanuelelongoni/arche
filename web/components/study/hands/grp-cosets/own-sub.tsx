@@ -6,6 +6,7 @@ import { centraliser, checks, classes, closure, conjugates, image, normaliser } 
 import { A4, D4, Q8, S3, S4, all, at, conj, fault, generated, same, size, sorted, touch, type Group } from "./groups";
 import { El, PickSet, Pieces } from "./parts";
 import { beside, count, list } from "./said";
+import { Raised } from "./raised";
 
 interface Mine {
   which: number;
@@ -36,7 +37,7 @@ function Normaliser({ g, h, a }: { g: Group; h: number[]; a: number }) {
   const [n, c, to] = [normaliser(g, h), centraliser(g, h), image(g, a, h)];
   const moved = h.filter((x) => conj(g, a, x) !== x);
   return (
-    <>
+    <Raised>
       <p className="big">
         {n.length} of {size(g)} elements carry H to itself, and {c.length === n.length ? "none of them moves anything in it" : c.length === 1 ? "one of them moves nothing in it" : `${c.length} of them move nothing in it`}.
       </p>
@@ -46,7 +47,7 @@ function Normaliser({ g, h, a }: { g: Group; h: number[]; a: number }) {
       <p>
         {n.length === size(g) ? "So H is normal in the whole group." : `So the largest subgroup in which H is normal has ${n.length} elements${n.length === h.length ? ": it is H itself" : ""}.`} In {count(n.length / c.length, "way")} H can be moved within itself: {n.length} : {c.length} = {n.length / c.length}.
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -54,7 +55,7 @@ function Free({ g, free }: { g: Group; free: number[] }) {
   const [a, c] = [generated(g, free), centraliser(g, free)];
   const rest = c.filter((x) => !a.includes(x));
   return (
-    <>
+    <Raised>
       <p className="big">{rest.length ? `${count(rest.length, "element")} may still come in.` : `Nothing more may come in. You have ${count(a.length, "element")}.`}</p>
       <p>
         {rest.length
@@ -62,21 +63,21 @@ function Free({ g, free }: { g: Group; free: number[] }) {
           : `The subgroup {${list(g, a)}} is maximal abelian. What commutes with all of it lies in it.`}
       </p>
       {!rest.length && <p>Begin again with other elements. Do you always end at the same subgroup, or at least with the same number of elements?</p>}
-    </>
+    </Raised>
   );
 }
 
 function Closure({ g, s }: { g: Group; s: number[] }) {
   const [plain, c, n] = [generated(g, s), conjugates(g, s), closure(g, s)];
   return s.length ? (
-    <>
+    <Raised>
       <p className="big">
         {s.length === 1 ? "It generates" : "They generate"} {count(plain.length, "element")}, and with all conjugates {same(plain, n) ? "no more" : n.length}.
       </p>
       <p>
         The conjugates are {list(g, c, 9)}. {same(plain, n) ? "They all lie in the subgroup that was there before, so it was normal already." : `The normal closure is ${n.length === size(g) ? "the whole group" : `{${list(g, n, 13)}}`}.`}
       </p>
-    </>
+    </Raised>
   ) : (
     <p className="big">The empty set generates only the identity.</p>
   );
@@ -87,7 +88,7 @@ function Checks({ g, t, s }: { g: Group; t: number[]; s: number[] }) {
   const whole = generated(g, t);
   const full = whole.length === size(g);
   return (
-    <>
+    <Raised>
       <p className="big">
         {t.length} · {s.length} = {count(of.length, "check")} in place of {size(g)} · {n.length} = {size(g) * n.length}.
       </p>
@@ -102,7 +103,7 @@ function Checks({ g, t, s }: { g: Group; t: number[]; s: number[] }) {
             : `All of them succeed. For instance, ${g.names[of.at(-1)!.a]} carries ${g.names[of.at(-1)!.x]} to ${g.names[of.at(-1)!.to]}.`}{" "}
         {!out.length && (full ? "So N is normal, since the group is finite." : "So each element that T generates carries N to itself. About the others we know nothing yet.")}
       </p>
-    </>
+    </Raised>
   );
 }
 
@@ -113,7 +114,7 @@ function Classes({ g, some }: { g: Group; some: number[] }) {
   const divides = n > 0 && size(g) % n === 0;
   const f = fault(g, set);
   return (
-    <>
+    <Raised>
       <p className="big">
         {mine.length > 1 ? `${mine.map((c) => c.length).join(" + ")} = ` : ""}
         {n}
@@ -128,7 +129,7 @@ function Classes({ g, some }: { g: Group; some: number[] }) {
               : `${divides ? "But your set is no subgroup" : "So this is no subgroup"}: ${beside(g, ...f)} = ${g.names[g.t[f[0]][f[1]]]} is not in it.`}
         </p>
       )}
-    </>
+    </Raised>
   );
 }
 
@@ -142,7 +143,7 @@ export default function OwnSub({ show = "normaliser", begin = 0 }: { show?: "nor
   const [span, may] = [generated(g, free), centraliser(g, free)];
   const [plain, conjs, whole] = [generated(g, s), conjugates(g, s), closure(g, s)];
   return (
-    <>
+    <Raised>
       <Choose names={GROUPS.map((q) => q.name)} at={which} on={(i) => own.set({ mine: GROUPS[i].mine })} label="Which group" />
       {show === "normaliser" && <PickSet g={g} name="H" set={h} look="on" on={(x) => put({ h: touch(g, h, x) })} />}
       {show === "checks" && <PickSet g={g} name="T" set={t} look="warm" on={(x) => put({ t: flip(t, x) })} />}
@@ -179,6 +180,6 @@ export default function OwnSub({ show = "normaliser", begin = 0 }: { show?: "nor
           {show === "normaliser" ? <Normaliser g={g} h={h} a={a} /> : show === "abelian" ? <Free g={g} free={free} /> : show === "closure" ? <Closure g={g} s={s} /> : show === "checks" ? <Checks g={g} t={t} s={s} /> : <Classes g={g} some={some} />}
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

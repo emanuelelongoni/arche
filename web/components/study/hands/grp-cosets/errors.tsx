@@ -7,6 +7,7 @@ import { own } from "./own-points";
 import { El, Pieces } from "./parts";
 import { SETTINGS, change, choices, cosetsOf, slip } from "./points";
 import { count, list, tight } from "./said";
+import { Raised } from "./raised";
 
 /** An error as a number: 0 for the neutral element of A, and b for the shift by b. */
 const zero = (g: Group, x: number) => (x === 0 ? "0" : g === SETTINGS.maps.g && x < 7 ? `${x}` : g.names[x]);
@@ -35,7 +36,7 @@ export default function Errors({ show = "table", groups = ["z10", "z4", "maps"] 
   const one = wrong[0];
   const op = (a: number, b: number) => (g.sum ? `${n(a)} + ${n(b)}` : `${n(a)} after ${n(b)}`);
   return (
-    <>
+    <Raised>
       <Choose names={offered.map((k) => SETTINGS[k].name)} at={offered.indexOf(key)} on={(i) => own.set({ now: offered[i] })} label="The subgroup A and the group" />
       <div className="duo">
         <Pieces all={cosets} label="The cosets of A" under={`Each frame is a coset of A = {${list(g, h, 7)}}. Green: the element that is chosen in it. Touch another one to change the choice. In A itself it stays ${n(0)}.`}>
@@ -96,6 +97,6 @@ export default function Errors({ show = "table", groups = ["z10", "z4", "maps"] 
           </div>
         </div>
       </div>
-    </>
+    </Raised>
   );
 }

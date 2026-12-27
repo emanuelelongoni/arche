@@ -248,14 +248,14 @@ export const pieces = {
   },
 
   arrows(box) {
-    let row = [1, 1, -1, -1, 1, -1, -1, 1, 1, 1, -1, 1], flip = false;
+    let row = [1, 1, -1, -1, 1, -1, -1, 1, 1, 1, -1, 1], flip = false, show = false;
     const n = row.length, isA = (i) => i % 2 === (flip ? 1 : 0), w = 60;
     const fig = el('<div class="arrows"></div>'), svg = picture(fig, `0 0 ${n * w + 40} 210`, "Twelve people of an endless row, as arrows"), says = line();
     const draw = (focus) => {
       svg.replaceChildren();
       const r = X.decide(row, isA), x = (i) => 20 + (i + 0.5) * w;
-      for (const [a, b] of r.pairs) S("path", { d: `M${x(a)},92 v${-14 - 9 * ((b - a - 1) / 2)} H${x(b)} V92`, class: "couple" }, svg);
-      for (const i of r.rest) S("rect", { x: x(i) - 28, y: 98, width: 56, height: 46, rx: 5, class: "rest" }, svg);
+      if (show) for (const [a, b] of r.pairs) S("path", { d: `M${x(a)},92 v${-14 - 9 * ((b - a - 1) / 2)} H${x(b)} V92`, class: "couple" }, svg);
+      if (show) for (const i of r.rest) S("rect", { x: x(i) - 28, y: 98, width: 56, height: 46, rx: 5, class: "rest" }, svg);
       row.forEach((a, i) => {
         const g = group(svg, { "data-at": i });
         S("rect", { x: x(i) - 25, y: 100, width: 50, height: 42, class: "pad" }, g);
@@ -265,23 +265,27 @@ export const pieces = {
         if (!isA(i)) g.classList.add("b");
         S("text", { x: x(i), y: 166 }, svg).textContent = isA(i) ? "A" : "B";
       });
-      if (r.way) {
+      if (show && r.way) {
         const [from, to] = r.way > 0 ? [x(0) - 10, x(n - 1) + 10] : [x(n - 1) + 10, x(0) - 10];
         S("line", { x1: from, y1: 190, x2: to, y2: 190, class: "to" }, svg);
         head(svg, to, 190, r.way > 0 ? 0 : Math.PI, 13, "toHead");
       }
-      says.textContent =
-        r.how === "couples"
+      ask.firstChild.setAttribute("aria-pressed", show);
+      says.textContent = !show
+        ? "Who goes with whom? You can turn people round, or look from behind."
+        : r.how === "couples"
           ? "Everybody has found a partner, always one of A and one of B."
           : r.how === "same"
             ? `${r.rest.length === 1 ? "One person remains and shows" : `${r.rest.length} people remain, and all of them point in the same direction. They show`} the way: everybody of A goes to the next one along the line below.`
             : `${r.rest.length} people remain, and they turn their backs on each other between ${isA(r.gap[0]) ? "an A" : "a B"} and ${isA(r.gap[1]) ? "an A" : "a B"}. The way leads from the A to the B, along the line below.`;
       if (focus !== undefined) svg.querySelector(`[data-at="${focus}"]`)?.focus();
     };
+    const ask = buttons([["Show the rule from the next two tasks", () => ((show = !show), draw())]]);
     box.append(
       el("<figcaption>Twelve people of an endless row. Everybody further out, on both sides, has found a partner there.</figcaption>"),
       fig,
       says,
+      ask,
       buttons([
         ["Look at the row from behind", () => ((row = row.map((a) => -a).reverse()), (flip = !flip), draw())],
         ["Another row", () => ((row = row.map(() => (Math.random() < 0.5 ? 1 : -1))), draw())],

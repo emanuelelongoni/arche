@@ -20,7 +20,7 @@ The curve is $F(t)$, the chance that a single observation is at most $t$. For on
 But there are infinitely many places $t$.
 
 :::write guess line | Everywhere at once?
-Each single place comes right in the end. Does it follow that the whole staircase comes near the curve, so that the largest distance tends to $0$? What could go wrong?
+Each single place comes right in the end. Does it follow that the whole staircase comes near the curve, so that the supremum of the distances tends to $0$? What could go wrong?
 :::
 
 ## A few places hold the rest
@@ -48,7 +48,7 @@ $$\sup_{t \in \mathbb{R}} |F_n(t) - F(t)| \to 0 .$$
 The theorem needs no assumption on $F$. If $F$ has jumps, one adds the largest jumps as places, and there one compares both the values and the limits from the left.
 
 :::pause no
-Instead of the rays $(-\infty, t]$ take all sets whose chance has a meaning. Look at the largest distance, the supremum over all these sets $A$, between the share of the observations in $A$ and the chance of $A$. Does it tend to $0$?
+Instead of the rays $(-\infty, t]$ take all sets whose chance has a meaning. Look at the supremum, over all these sets $A$, of the distance between the share of the observations in $A$ and the chance of $A$. Does it tend to $0$?
 +++
 Let the observations be spread evenly from $0$ to $1$. After $n$ observations let $A$ be the set of these $n$ numbers. All observations lie in $A$, so the share is $1$. But a finite set has the chance $0$. So the supremum is $1$, and it stays $1$ for ever. Even one single set can defeat the law of large numbers if it is chosen afterwards: the set of all the infinitely many observations is countable, so it has the chance $0$, and its share is always $1$.
 :::
@@ -59,11 +59,13 @@ For each set that is fixed beforehand the share tends to the chance, with the ch
 
 ## A duel of two explanations
 
-Now suppose that one knows more: the law is one of finitely many. The observations are again independent, all with the true law. Take two laws, the true one $p_0$ and a wrong one $p_1$, and multiply the chances that they give to the data. The quotient
+Now suppose that one knows more: the law is one of finitely many. The observations are again independent, all with the true law. Take two laws, the true one $p_0$ and a wrong one $p_1$. At first let there be finitely many possible results, and let $p_0(x)$ and $p_1(x)$ be their chances. (For [laws with densities][^dens] one takes the densities.) Multiply the chances that the laws give to the data. The quotient
 
 $$R_n = \frac{p_1(X_1) \cdots p_1(X_n)}{p_0(X_1) \cdots p_0(X_n)}$$
 
 says how much better the wrong law explains the data. We hope that it tends to $0$.
+
+[^dens]: The densities have to belong to the same measure, for example to the length on the line. Then all sums over the results become integrals. The exact data themselves have the chance $0$ under laws with a density on the line, so a quotient of their chances would mean nothing.
 
 :::pause
 Calculate the mean of $\frac{p_1(X)}{p_0(X)}$, if $X$ has the true law $p_0$ and all $p_0(x)$ are positive. What does it say about $R_n$?
@@ -95,9 +97,9 @@ The rule "take the law that explains the data best" is called *maximum likelihoo
 
 ## A whole family of laws
 
-Usually the parameter runs through an interval, for example the chance $\theta$ of heads. Then there are always wrong laws very close to the true one, and no duel with *all* of them is ever over. A good estimate $\hat\theta$ will miss the true $\theta_0$ a little. By how much?
+Usually the parameter runs through an interval, for example the chance $\theta$ of heads with $0 < \theta < 1$. For the coin there are always wrong laws very close to the true one, and no duel with *all* of them is ever over. A good estimate $\hat\theta$ will miss the true $\theta_0$ a little. By how much?
 
-Take the logarithm of the product and differentiate it for $\theta$. A best explanation that does not lie at the edge of the interval is a zero of the sum
+Take the logarithm of the product and differentiate it for $\theta$. Let all the factors be positive and differentiable. If the product has a greatest value at a point inside the interval, this point is a zero of the sum
 
 $$U_n(\theta) = \sum_{i=1}^n \frac{p_\theta'(X_i)}{p_\theta(X_i)} .$$
 
@@ -140,7 +142,7 @@ There is another way to find out how far an average may be from the truth, witho
 
 [^boot]: This is called the *bootstrap*. One pulls oneself up by the straps of one's own boots.
 
-For averages this works. Let $m$ be the true mean, $M_n$ the average of the data and $M_n^*$ the average of a new sample. If the observations are bounded and not constant, then with the chance $1$ the distribution function of $\sqrt n\,(M_n^* - M_n)$, for the given data, and that of $\sqrt n\,(M_n - m)$ come together: their largest distance tends to $0$. A thousand new samples show the first of the two only approximately.
+For averages this works. Let $m$ be the true mean, $M_n$ the average of the data and $M_n^*$ the average of a new sample. If the observations are bounded and not constant, then with the chance $1$ the distribution function of $\sqrt n\,(M_n^* - M_n)$, for the given data, and that of $\sqrt n\,(M_n - m)$ come together: the supremum of their distance tends to $0$. A thousand new samples show the first of the two only approximately.
 
 :::pause no
 Does it work for the largest value too? Let $\theta$ be the unknown end of an interval from which numbers are drawn evenly, and let $M$ be the largest of $n$ observations. We want to know how far $M$ is below $\theta$. So we look how far the largest value $M^*$ of a new sample from the data is below $M$.
@@ -179,8 +181,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The staircase of independent data with one law comes near the true curve everywhere at once, because both only climb. For all sets at once this is false.
 - One given wrong law explains $n$ independent observations at least as well as the true one with a chance of at most $\rho^n$. For finitely many wrong laws add the bounds.
-- In a smooth family a zero of $U_n$ that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$.
-- One can draw again from the data and see how much an average varies. With a largest value this fails.
+- In a smooth family a zero of $U_n$ that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$, if the conditions of the limit theorem hold, among them $0 < I < \infty$.
+
+- One can draw again from the data and see how much an average varies, if the observations are independent with one law, bounded and not constant. For the largest of numbers that are spread evenly over an interval with an unknown end this fails.
 :::
 
 ## Problems
@@ -222,7 +225,7 @@ From $n$ different observations one chooses $n$ times at random, with repetition
 
 (c) A given observation is missing with the chance $\left(1 - \frac1n\right)^n$. So the mean is $n\left(1 - \left(1 - \frac1n\right)^n\right)$. For large $n$ this is about the part $1 - \frac1e \approx 0.63$ of $n$.
 
-(d) $\binom{19}{10} = 92378$ is easy. $\binom{59}{30} \approx 5.9 \cdot 10^{16}$ is not. So one draws some thousands of samples at random and is content with a good approximation.
+(d) $\binom{19}{10} = 92378$ is easy. $\binom{59}{30} \approx 5.9 \cdot 10^{16}$ is not. So one draws some thousands of lists at random. This gives a useful approximation for chances that are not very small. For rare events one needs many more. Whoever goes through the samples of (b) instead must give each one its weight, the number of its orders divided by $n^n$.
 :::
 
 :::write circle-of-square-roots proof | Laws on a sphere
@@ -232,7 +235,7 @@ Let $p$ and $q$ be two laws on a finite set, and let $\sqrt p$ and $\sqrt q$ be 
 
 (b) Now observe twice, independently. The laws on the pairs give the chances $p(x)p(y)$ and $q(x)q(y)$. Express the cosine of the new angle by $\alpha$. What happens with $n$ observations?
 
-(c) Let $p$ and $q$ be coins with the chances $\cos^2 s$ and $\cos^2 t$ for heads, where $s$ and $t$ lie between $0$ and a right angle. Find $\alpha$. Which coins are hard to tell apart from each other, those near $\frac12$ or those near $0$, if the chances differ by the same small amount? Both chances are to lie strictly between $0$ and $1$.
+(c) Let $p$ and $q$ be coins with the chances $\cos^2 s$ and $\cos^2 t$ for heads, where $s$ and $t$ lie between $0$ and a right angle. Find $\alpha$. Let the two chances differ by the same small amount each time, and lie strictly between $0$ and $1$. Where is the angle smaller, near $\frac12$ or near $0$?
 +++ hint
 (c) Write down the two vectors. For the last question ask how far $t$ moves if $\cos^2 t$ changes a little.
 +++
@@ -240,5 +243,5 @@ Let $p$ and $q$ be two laws on a finite set, and let $\sqrt p$ and $\sqrt q$ be 
 
 (b) $\sum_{x,y}\sqrt{p(x)p(y)q(x)q(y)} = \left(\sum_x\sqrt{p(x)q(x)}\right)^2 = \cos^2\alpha$. For $n$ observations it is $\cos^n\alpha$. If $p \ne q$, this tends to $0$, so with many observations any two different laws become almost perpendicular.
 
-(c) The vectors are $(\cos s, \sin s)$ and $(\cos t, \sin t)$. So $\alpha = |s - t|$. The derivative of $\cos^2 t$ is $-2\sin t\cos t$, so for a fixed $\theta = \cos^2 t$ strictly between $0$ and $1$ and a small change $h$ of this chance the angle $\alpha$ is about $\frac{|h|}{2\sqrt{\theta(1-\theta)}}$. (From $\theta = 0$ to $h$ it is much larger, about $\sqrt h$.) This is smallest for $\theta = \frac12$. So coins near $\frac12$ are the hardest to tell apart. *The information $\frac{1}{\theta(1-\theta)}$ is four times the square of the speed on this circle.*
+(c) The vectors are $(\cos s, \sin s)$ and $(\cos t, \sin t)$. So $\alpha = |s - t|$. The derivative of $\cos^2 t$ is $-2\sin t\cos t$, so for a fixed $\theta = \cos^2 t$ strictly between $0$ and $1$ and a small change $h$ of this chance the angle $\alpha$ is about $\frac{|h|}{2\sqrt{\theta(1-\theta)}}$. (From $\theta = 0$ to $h$ it is much larger, about $\sqrt h$.) This is smallest for $\theta = \frac12$. So with this measure, and for the bound $\cos^n\alpha$ from many tosses, coins near $\frac12$ are the hardest to tell apart. *The information $\frac{1}{\theta(1-\theta)}$ is four times the square of the speed on this circle.*
 :::

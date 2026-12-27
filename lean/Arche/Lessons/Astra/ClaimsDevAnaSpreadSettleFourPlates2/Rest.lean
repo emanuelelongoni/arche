@@ -42,8 +42,13 @@ theorem which_at_rest :
     ring
   · intro x y
     dsimp only
-    rw [funext fun z => (((hasDerivAt_id' z).mul_const y).const_sub 5).deriv,
-        funext fun z => (((hasDerivAt_id' z).const_mul x).const_sub 5).deriv]
+    have dx : deriv (fun t : ℝ => 5-t*y) = fun _ => -y := by
+      funext t
+      simpa using! (((hasDerivAt_id' t).mul_const y).const_sub 5).deriv
+    have dy : deriv (fun t : ℝ => 5-x*t) = fun _ => -x := by
+      funext t
+      simpa using! (((hasDerivAt_id' t).const_mul x).const_sub 5).deriv
+    rw [dx,dy]
     simp
 
 end Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Rest

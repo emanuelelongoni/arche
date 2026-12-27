@@ -1,0 +1,10 @@
+import Mathlib
+open Ideal
+#check Irreducible.coprime_iff_not_dvd
+#check Prime.coprime_iff_not_dvd
+#check Int.prime_iff_natAbs_prime
+#check IsCoprime.pow_left
+#check IsCoprime.add_mul_right_left
+#check Ideal.mem_span_pair
+#check Ideal.span_le
+#check Ideal.span_singleton_le_iff_mem

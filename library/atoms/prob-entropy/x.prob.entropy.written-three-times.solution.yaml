@@ -1,0 +1,57 @@
+id: x.prob.entropy.written-three-times.solution
+kind: solution
+cluster: prob-entropy
+status: draft
+title: Squeeze the tosses, not the digits
+gist: The row of digits and the row of tosses determine each other, so they have the same entropy.
+body: |-
+  *The answer*
+
+  (a) One bit. (b) $m$, so a third of a bit for each digit. (c) About a third of the entropy of one toss, that is, about $0.156$ bits.
+
+  *The argument*
+
+  *Step 1.* Part (a). A single digit is $0$ or $1$, each with the chance $\frac12$. So its entropy is $1$.
+
+  *Step 2.* Part (b). The row of $3m$ digits is determined by the $m$ tosses, and the other way round. So it takes $2^m$ values, all with the same chance, and its entropy is $m$. By [[prob.finite.source-coding]] (b) no prefix code has a smaller average length. The code that writes each toss once has the average length $m$.
+
+  *Step 3.* Part (c). Again a code for the rows of digits is the same as a code for the rows of tosses. The tosses are independent. So by [[prob.entropy.blocks]] the least average length lies between $mH$ and $mH+1$, where $H$, about $0.469$, is the entropy of one toss. Divide by $3m$: this tends to $\frac H3$. A single digit has the entropy $H$, but the digits are not independent, so the theorem does not speak about them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.entropy.written-three-times
+requires:
+- atom: prob.entropy.blocks
+  capability: apply
+  reason: The best average length for independent letters.
+- atom: prob.finite.source-coding
+  capability: apply
+  reason: No prefix code has an average length below the entropy.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: One digit
+- id: s2
+  output: Part (b).
+  title: The rows
+- id: s3
+  output: Part (c).
+  title: The loaded coin
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/ThreeTimes.lean
+  declaration: Arche.Lessons.Next.N12Entropy.ThreeTimes.three_times
+  scope: All three parts, by the steps of the prose, for independent tosses on any probability space; such tosses
+    exist by the lemma tosses_exist. (a) Each digit has the entropy 1. (b) 2^m rows occur, with equal chances, the
+    entropy is m, and m is the least average length, attained by the code that writes each toss once. (c) A code
+    for the digits is the same as a code for the tosses, so the certified theorem prob.entropy.blocks gives mH ≤
+    L_m < mH+1 and L_m/(3m) → H/3 for the least average L_m; "about 0.469" and "about 0.156" mean an error below
+    0.0005. Each digit has the entropy H, and the digits are not independent, because the first two are equal. Digits
+    and tosses are numbered from 0, and prefix codes are for the rows that occur.

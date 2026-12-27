@@ -182,6 +182,9 @@ import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Both
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes
+import Arche.Lessons.Astra.ClaimsDevCatCancelIsoCriteriaWhatDecides1.Determine
+import Arche.Lessons.Astra.ClaimsDevCatIsoConcreteThereAndBack1.Counts
+import Arche.Lessons.Astra.ClaimsDevCatNaturalPreservesThroughAndBack1.Roots
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds

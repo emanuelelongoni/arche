@@ -33,7 +33,7 @@ Take the models one after the other: constants, lines, polynomials of degree at 
 
 [^sizes]: Two of these numbers are rounded. The gains are $6.4$, $\frac27$, $\frac{1}{10}$ and $\frac{45}{14}$.
 
-This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column is perpendicular to the old residual, the vector of the measured heights minus the fitted ones, with their signs. (A column that lies in the old subspace is always perpendicular to it.) So a gain alone proves nothing. The question is how large a gain is *without any reason*.
+This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column is perpendicular to the old residual, the vector of the measured heights minus the fitted ones, with their signs. (A column that lies in the old subspace is always perpendicular to it.) So a gain alone does not show that the truth needs the new term. The question is how large a gain is *without any reason*.
 
 :::pause
 Let $W_0 \subset W$ be subspaces of the dimensions $r_0 < r$ that were chosen before the measurement, and suppose that the true heights $\mu$ already lie in $W_0$. (Then we call the new terms *useless*.) The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How much does the larger space gain on average?
@@ -44,7 +44,7 @@ Let $P_0$ and $P$ be the projections. The gain is $\|Y - P_0Y\|^2 - \|Y - PY\|^2
 [^triangle]: ![triangle]
   $PY - P_0Y$ lies in $W$, and $Y - PY$ is perpendicular to $W$. So there is a right angle at $PY$.
 
-[^count]: The shadow of the noise in a space of the dimension $d$ has $d$ coordinates, each with the variance $\sigma^2$. See [How does one measure the noise with the same data?](/read/dev.prob.line.residual.three-angles)
+[^count]: In an orthonormal basis the shadow of the noise in a space of the dimension $d$ has $d$ coordinates, each with the variance $\sigma^2$. See [How does one measure the noise with the same data?](/read/dev.prob.line.residual.three-angles)
 
 *A term that was fixed beforehand, adds one dimension and is not needed for the truth gains one $\sigma^2$ on average.*
 
@@ -88,7 +88,7 @@ A test asks whether the data speak against the smaller model. Often one has anot
 
 Suppose that you measure once more at the same places. The true heights are still $\mu$. All errors, old and new, have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How far will the new heights $Y'$ be from the fitted ones?
 
-For the old data the fit has taken over the part $P\varepsilon$ of the noise, and this made the distance *shorter*:
+For the old data the fit has taken over the part $P\varepsilon$ of the noise. Without this part the noise is *shorter*, unless $P\varepsilon = 0$:
 
 $$Y - PY = (\mu - P\mu) + \varepsilon - P\varepsilon .$$
 
@@ -97,7 +97,7 @@ For the new data the same $P\varepsilon$ is simply an error, and it comes [on to
 $$Y' - PY = (\mu - P\mu) + \varepsilon' - P\varepsilon .$$
 
 [^twosigns]: ![twosigns]
-  On the left the old noise minus its own shadow. On the right the new noise, which is uncorrelated with the old one. There the shadow of the old noise makes the squared length larger on average.
+  On the left the old noise minus its own shadow. On the right the new noise, which is uncorrelated with the old one. There the shadow of the old noise makes the squared length larger on average, by $r\sigma^2$.
 
 :::pause
 Find the mean of the squared length in both cases, if $W$ has the dimension $r$.
@@ -114,7 +114,7 @@ Suppose that the truth is a sloping line with the slope $d$. Then $\|\mu - P_0\m
 | old data | $4\sigma^2 + 10d^2$ | $3\sigma^2$ | $2\sigma^2$ | $\sigma^2$ | $0$ |
 | new data | $6\sigma^2 + 10d^2$ | $7\sigma^2$ | $8\sigma^2$ | $9\sigma^2$ | $10\sigma^2$ |
 
-In the first row the largest model wins. In the second row it is the worst of all that contain the truth. The three terms too many cost $3\sigma^2$, although their true coefficients are $0$ and the estimates are right on average.
+In the first row the largest model wins. In the second row, for $\sigma > 0$, it is the worst of all that contain the truth. The three terms too many cost $3\sigma^2$, although their true coefficients are $0$ and the estimates are right on average.
 
 :::atom prob.line.new-data | Fitting is not predicting
 Let $Y = \mu + \varepsilon$ and $Y' = \mu + \varepsilon'$ in $\mathbb{R}^n$, where all $2n$ errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. Let $P$ be the orthogonal projection onto a subspace of the dimension $r$. The vector $\mu$ need not lie in it.
@@ -184,8 +184,8 @@ This was your choice among the three curves:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - No new term takes the fit farther from the data. One that was fixed beforehand and is not needed for the truth still gains $\sigma^2$ on average, if it adds a dimension.
-- Two models inside each other make a right-angled triangle. Take the squares of its short sides, divide each by its number of dimensions, and compare the two quotients.
-- The error on the old data is too friendly by $2r\sigma^2$ on average.
+- Two models inside each other, both fixed beforehand, make a right-angled triangle. If the larger one leaves a residual, take the squares of its short sides, divide each by its number of dimensions, and compare the two quotients.
+- For a model of the dimension $r$ that was fixed beforehand, the error on the old data is too friendly by $2r\sigma^2$ on average.
 - "Do the data speak against the smaller model?" and "Which model predicts better?" are two questions. A small true term can do harm.
 :::
 
@@ -214,15 +214,17 @@ At the places $-1, 0, 1$ one has measured $1, 2, 3$, in this order. Suppose that
 
 (a) Given these three heights, how likely is an order with a slope at least as large as this one? Only slopes in this direction count.
 
+For (b) and (c) let the places be $1, 2, \dots, n$ with $n \ge 2$.
+
 (b) Can a test of this kind with three different heights ever have a result that is rarer than $0.05$? How many different heights does one need at least, if only one direction counts, and how many if both do?
 
-(c) An order of $n$ different heights is turned round, so that the last height becomes the first. What happens to the slope if the places are $1, 2, \dots, n$? What is the mean of the slope over all orders?
+(c) An order of $n$ different heights is turned round, so that the last height becomes the first. What happens to the slope? What is the mean of the slope over all orders?
 +++ hint
 Count orders. For (c) compare each order with its reversed one.
 +++
 (a) Only the order $1, 2, 3$ itself gives the slope $1$, since the slope is half the difference between the last and the first height. So the chance is $\frac16$.
 
-(b) No. With three heights there are six orders, and each has the chance $\frac16$. With $n$ different heights the rarest result has at least the chance $\frac{1}{n!}$, and $\frac{1}{4!} = \frac{1}{24}$ is the first number below $0.05$. So one needs at least four. At the places $1, 2, 3, 4$ only one order gives the largest slope, and then the chance is $\frac1{24}$. If both directions count, the order turned round counts too, and the rarest result has at least the chance $\frac{2}{n!}$. This is $\frac{1}{12}$ for $n = 4$ and $\frac{1}{60}$ for $n = 5$. So then one needs at least five.
+(b) No. With three heights there are six orders, and each has the chance $\frac16$. With $n$ different heights the rarest result has at least the chance $\frac{1}{n!}$, and $\frac{1}{4!} = \frac{1}{24}$ is the first number below $0.05$. So one needs at least four. Only the increasing order gives the largest slope, since the exchange of two heights in the wrong order makes the slope larger. So for four heights the chance is $\frac1{24}$. If both directions count, the order turned round counts too, and the rarest result has at least the chance $\frac{2}{n!}$. This is $\frac{1}{12}$ for $n = 4$ and $\frac{1}{60}$ for $n = 5$. So then one needs at least five.
 
 (c) The slope changes its sign, because turning the order round is the same as reflecting the places at their centre. The orders come in pairs with opposite slopes. So the mean over all orders is $0$.
 :::

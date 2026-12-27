@@ -55,7 +55,7 @@ export default function OwnRule() {
             );
           })}
         </svg>
-        <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "16.5em" } as React.CSSProperties}>
           <p className="big">{ok ? "The echo stays bounded." : a === 2 ? "The echo grows slowly, without end." : "The echo explodes."}</p>
           <p>
             The zeros are 1 and {number(w)}. {a === 2 ? "So 1 is a double zero." : Math.abs(w) < 1 ? "The second one lies inside the unit circle." : w === -1 ? "The second one lies on the unit circle and is simple, so the echo never dies." : `The second one lies outside, and in the end each value is about ${number(w)} times the one before.`}

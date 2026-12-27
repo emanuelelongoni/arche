@@ -7,7 +7,7 @@ test("more steps help until the rounding is felt", async ({ page }) => {
   await expect(plate).toContainText("This is the order 1 at work.");
   await plate.getByRole("button", { name: "Four questions" }).click();
   await plate.getByRole("slider", { name: "Number of steps, as a power of two" }).focus();
-  await page.keyboard.press("End");
+  for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("Further to the right this picture does not go.");
 });
 

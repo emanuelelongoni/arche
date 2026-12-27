@@ -33,7 +33,7 @@ Take the models one after the other: constants, lines, polynomials of degree at 
 
 [^sizes]: Two of these numbers are rounded. The gains are $6.4$, $\frac27$, $\frac{1}{10}$ and $\frac{45}{14}$.
 
-This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column is perpendicular to the old residual, the vector of the distances that are left. (A column that lies in the old subspace is always perpendicular to it.) So a gain alone proves nothing. The question is how large a gain is *without any reason*.
+This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column is perpendicular to the old residual, the vector of the measured heights minus the fitted ones, with their signs. (A column that lies in the old subspace is always perpendicular to it.) So a gain alone proves nothing. The question is how large a gain is *without any reason*.
 
 :::pause
 Let $W_0 \subset W$ be subspaces of the dimensions $r_0 < r$ that were chosen before the measurement, and suppose that the true heights $\mu$ already lie in $W_0$. (Then we call the new terms *useless*.) The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How much does the larger space gain on average?

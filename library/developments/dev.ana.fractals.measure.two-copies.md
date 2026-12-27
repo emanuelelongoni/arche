@@ -141,7 +141,7 @@ $H^s(K) = \left(\frac12\right)^sH^s(K) + \left(\frac14\right)^sH^s(K)$. So $q + 
 
 The proof is the one for $C$ with one new idea. The mass goes to the $i$-th copy with the part $r_i^s$, and these parts add up to $1$. But after $n$ steps the pieces now have different sizes. So do not cut all branches after the same number of steps. Cut each branch as soon as its piece is smaller than $\rho$. Then all pieces have about the same size, and a set of diameter $\rho$ meets [only a limited number of them][^volumes].
 
-[^volumes]: Each piece belongs to an image of $V$ that contains a ball with a radius of about $\rho$. These images have no common points, and only a limited number of such balls fits near $U$. ([The proof](/atom/ana.fractals.self-similar.proof))
+[^volumes]: Each piece lies in the closure of an image of $V$, and this image contains a ball with a radius of about $\rho$. The open images have no common points, and only a limited number of such balls fits near $U$. ([The proof](/atom/ana.fractals.self-similar.proof))
 
 For example, [this curve][^koch] consists of four copies of itself with the ratio $\frac13$. So it has the dimension $\frac{\ln4}{\ln3} \approx 1.26$. It is more than a line and less than a surface.
 

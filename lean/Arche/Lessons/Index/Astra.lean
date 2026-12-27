@@ -126,6 +126,9 @@ import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Inver
 import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Jumps
 import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Pairs
 import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Rest
+import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Bench
+import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Segments
+import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Steps
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies1.Cantor
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies1.Dust
@@ -135,6 +138,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies1.Nine
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Copies
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Mass
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Segment
+import Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies3.Gaps
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Box
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Cantor
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Energy
@@ -143,6 +147,8 @@ import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Sums
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight2.Boxes
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight2.Energy
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight2.Shadow
+import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight3.Dust
+import Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight3.Stages
 import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock1.Approx
 import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock1.Dyadic
 import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock1.Ramps
@@ -153,6 +159,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock2.Carry
 import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock2.Limits
 import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock2.Norms
 import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock2.Root
+import Arche.Lessons.Astra.ClaimsDevAnaIntegrateInMeasureRunningBlock3.Blocks
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope1.Growth
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope1.Length
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope1.Oscillation
@@ -162,6 +169,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutS
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope2.Shade
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope2.Stair
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope2.Steep
+import Arche.Lessons.Astra.ClaimsDevAnaLebesgueAbsolutelyContinuousClimbWithoutSlope3.Hills
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Groups
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Polar
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Upper
@@ -169,6 +177,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField1.Vo
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Density
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Factor
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Polar
+import Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField3.Grains
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Block
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Grain
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Mixed
@@ -178,6 +187,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass2.Density
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass2.Greedy
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass2.Mixed
+import Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass3.Endpoints
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat1.Ellipse
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat1.Push
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat1.Tile
@@ -185,9 +195,6 @@ import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat1.Triangle
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Area
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Ellipse
 import Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Tiles
-import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Bench
-import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Segments
-import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Steps
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer
@@ -233,6 +240,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Accident
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Safe
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Triangle
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice2.Volumes
+import Arche.Lessons.Astra.ClaimsDevAnaMeasureFubiniTwoWaysToSlice3.Cut
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes1.Boxes
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes1.Coin
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes1.Line
@@ -261,6 +269,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaMeasureRadonNikodymWhichCoin2.Coin
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureRadonNikodymWhichCoin2.Densities
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureRadonNikodymWhichCoin2.Measures
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureRadonNikodymWhichCoin2.Split
+import Arche.Lessons.Astra.ClaimsDevAnaMeasureRadonNikodymWhichCoin3.Throws
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Door
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Merge
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Rate

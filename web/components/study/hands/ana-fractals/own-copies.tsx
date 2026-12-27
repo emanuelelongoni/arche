@@ -59,7 +59,9 @@ export default function OwnCopies() {
             ? "The copies lie partly on top of each other, and the equation counts the common part twice. The set is the whole stick, for the copies leave no gap. Its dimension is 1."
             : sum === 100
               ? "The copies fill the stick without a gap and without lying on top of each other. The set is the whole stick, and the equation gives its dimension."
-              : `The copies get ${list(r.map((x) => `${Math.round(100 * x ** s)}`))} hundredths of the mass. ${new Set(per).size === 1 ? "Equal copies get equal parts." : "The smaller copy gets less, but more than its ratio says."} The number s is the only one for which these parts add up to the whole.`}
+              : new Set(per).size === 1
+                ? `Equal copies get equal parts of the mass, ${per.length === 2 ? "a half" : "a third"} each. The number s is the only one for which these parts add up to the whole.`
+                : `Rounded to hundredths, the copies get ${list(r.map((x) => dec(x ** s)))} of the mass. The smaller a copy is, the less it gets, but always more than its ratio says. The number s is the only one for which the exact parts add up to the whole.`}
         </p>
       </div>
     </>

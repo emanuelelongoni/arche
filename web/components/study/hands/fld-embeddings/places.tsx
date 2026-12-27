@@ -30,7 +30,7 @@ export default function Places({ show = "places" }: { show?: "places" | "symmetr
         Let <i>r</i> be the positive <Scrub value={n} min={2} max={8} px={26} label="Which root of 2" show={(v) => ORDER[v]} on={(v) => (setN(v), setK(Math.min(k, v - 1)))} /> root of 2, and ℚ(<i>r</i>) the field that it generates. {show === "places" ? "Pull r to another root of the same equation. This is an embedding." : "Pull r to another root, and ask whether the field itself has a movement that leads there."}
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={`The ${n} complex roots of Xⁿ − 2 for n = ${n}. Those in the image of the field are filled.`}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={`The ${n} complex roots of Xⁿ − 2 for n = ${n}. Those in the image of the field are filled.`}>
           <circle cx={W / 2} cy={H / 2} r={R} className="guide" />
           <path className="axis" d={`M14 ${H / 2}H${W - 14}`} />
           {here.length > 1 && <path className="gap" d={`M${at(here[0]).join(" ")}L${at(here[1]).join(" ")}`} />}

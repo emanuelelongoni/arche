@@ -25,7 +25,7 @@ function Names({ at, names, p, on, pairs, flat }: { at: [number, number][]; name
   const go = (i: number, to: number) => to !== p[i] && on(exchange(p, i, to));
   const byPlace = P.map((_, i) => i).sort((i, j) => P[i][0] - P[j][0]);
   return (
-    <svg ref={svg} viewBox={`0 0 ${W} ${h}`} className="art art--square" role="img" aria-label={names.map((n, i) => (p[i] === i ? `${n} stays` : `${n} goes to ${names[p[i]]}`)).join(", ")}>
+    <svg ref={svg} viewBox={`0 0 ${W} ${h}`} className="art art--square" role="group" aria-label={names.map((n, i) => (p[i] === i ? `${n} stays` : `${n} goes to ${names[p[i]]}`)).join(", ")}>
       <path className="axis" d={flat ? `M14 ${h / 2}H${W - 14}` : `M20 ${h / 2}H${W - 20}M${W / 2} 14V${h - 14}`} />
       {pairs?.map(([i, j]) => <path key={i} className="gap" d={`M${P[p[i]].join(" ")}L${P[p[j]].join(" ")}`} />)}
       {flat && <circle cx={W / 2} cy={h / 2} r={3} fill="var(--ink-3)" />}

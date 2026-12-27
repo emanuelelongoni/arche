@@ -24,7 +24,7 @@ const two = (p: number, q: number, x: string) => {
 
 function Plane({ letter, dots, children, label, svg }: { letter: string; dots: { x: number; y: number; kind: "a" | "b" }[]; children?: React.ReactNode; label: string; svg?: React.RefObject<SVGSVGElement | null> }) {
   return (
-    <svg ref={svg} viewBox={`0 0 ${2 * C} ${2 * C}`} className="art art--square" role="img" aria-label={label}>
+    <svg ref={svg} viewBox={`0 0 ${2 * C} ${2 * C}`} className="art art--square" role={children ? "group" : "img"} aria-label={label}>
       <path className="axis" d={`M8 ${C}H${2 * C - 8}M${C} 8V${2 * C - 8}`} />
       <text x={C + S} y={C + 26}>
         1

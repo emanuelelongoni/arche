@@ -4,8 +4,8 @@ piles:
   title: Rank and distance
   show: 2
   place: before "Nearly without an inverse"
-  note: '*Count one further.* The distance to the matrices of rank at most $k$ is the singular value with the number $k
-    + 1$. The one with the number $k$ is still in use.'
+  note: '*Count one further.* Keep the first $k$ terms, or all if there are not so many. The next singular value is
+    the distance to the matrices of rank at most $k$. It is $0$ if the list has ended.'
   items:
   - id: dev.lin.svd.compress.fifty-terms/read-the-distances
     marks: {purpose: distance-to-small-rank, capability: apply, about: [lin.svd.low-rank], needs: [], world: approximation
@@ -92,8 +92,8 @@ piles:
     - 2
     explanation: 'The distance is $\sigma_n$. If a vector $x$ has an image of length at most $\frac1{100}\|x\|$, then $\sigma_n
       \le \frac1{100}$. If $\|A^{-1}y\| = 200\|y\|$, take $x = A^{-1}y$: its image $y$ has the length $\frac1{200}\|x\|$.
-      A small determinant does not show it, for example not for the diagonal matrix of size $101$ with one entry $1$ and all others
-      $\frac12$. One small entry does not show it either, as the identity has entries $0$.'
+      A small determinant does not show it, for example not for the matrix of size $101$ with one $1$ and a hundred times
+      $\frac12$ on the diagonal, and $0$ everywhere else. One small entry does not show it either, as the identity has entries $0$.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms2/Signs.lean

@@ -10,28 +10,28 @@ assumes: []
 
 A photograph in grey, a thousand points wide and a thousand points high, is a table of a million numbers. Suppose that the table happens to be a product of one column and one row: the entry in row $i$ and column $j$ is $a_ib_j$. Then two thousand numbers are enough.
 
-If it is a sum of fifty such products, a hundred thousand numbers are enough. The table of a real photograph is not such a sum. But perhaps it is *near* to one.
+If it is a sum of fifty such products, a hundred thousand numbers are enough. The table of a real photograph need not be such a sum. But perhaps it is *near* to one.
 
 :::write guess line | Write your guess
 A sum of $k$ products $a_ib_j$ has [at most rank $k$][^rank]. How would you look for the one that is nearest to a given table?
 :::
 
-[^rank]: Every matrix of rank at most $k$ is a sum of $k$ products of a column and a row, and conversely: [When can one map be computed from another?](/read/dev.lin.rank.factor.from-what-you-know)
+[^rank]: Every matrix of rank at most $k$ is a sum of $k$ products of a column and a row, and conversely. Here zero products may be added, and the number $0$ of products gives the table of zeros. The theorem on factorisations is in [Why is the row rank the column rank?](/read/dev.lin.rank.rows.thousand-rows).
 
 ## Terms in order of size
 
-Every real matrix $A$ has [two orthonormal bases with $Av_i = \sigma_iu_i$][^svd] and $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$. The product $u_iv_i^{\mathsf T}$ of a column and a row is the matrix that sends $v_i$ to $u_i$ and all the other $v_j$ to $0$. So
+Let $A$ be a real matrix with $m \ge 1$ rows and $n \ge 1$ columns, and let $p = \min(m, n)$. There are [two orthonormal bases with $Av_i = \sigma_iu_i$][^svd] for $i \le p$, where $\sigma_1 \ge \cdots \ge \sigma_p \ge 0$, and $Av_i = 0$ for $i > p$. The product $u_iv_i^{\mathsf T}$ of a column and a row is the matrix that sends $v_i$ to $u_i$ and all the other $v_j$ to $0$. So
 
-$$A = \sigma_1u_1v_1^{\mathsf T} + \sigma_2u_2v_2^{\mathsf T} + \cdots$$
+$$A = \sigma_1u_1v_1^{\mathsf T} + \cdots + \sigma_pu_pv_p^{\mathsf T} .$$
 
-[^svd]: The singular value decomposition. The number $\sigma_1$ is the greatest length of $Av$ for vectors of length $1$: [Which axes does a map prefer?](/read/dev.lin.svd.axes.cross-on-rubber)
+[^svd]: The singular value decomposition. For complex matrices take the conjugate transpose in place of the transpose, and $|c|^2$ in place of $c^2$. Then everything here stays true. The number $\sigma_1$ is the greatest length of $Av$ for vectors of length $1$: [Which axes does a map prefer?](/read/dev.lin.svd.axes.cross-on-rubber)
 
-*This is a sum of products, and it is ordered by size.* What is more natural than to keep the first $k$ terms and leave out the rest? Call this sum $A_k$. Its rank is at most $k$.
+*This is a sum of products, and it is ordered by size.* What is more natural than to keep the first $k$ terms and leave out the rest? Call this sum $A_k$. Its rank is at most $k$. For $k \ge p$ nothing is left out, and we put $A_k = A$. We also put $\sigma_i = 0$ for $i > p$.
 
 :::pause
 How large is the error? Measure a matrix $M$ by its norm $\|M\|$, the greatest length of $Mv$ for vectors $v$ of length $1$. What is $\|A - A_k\|$?
 +++
-$A - A_k = \sigma_{k+1}u_{k+1}v_{k+1}^{\mathsf T} + \cdots$ is the singular value decomposition of the error, only with other numbers of the terms. So its norm is its largest singular value, $\sigma_{k+1}$.
+For $k < p$ the error is $A - A_k = \sigma_{k+1}u_{k+1}v_{k+1}^{\mathsf T} + \cdots + \sigma_pu_pv_p^{\mathsf T}$. This is its singular value decomposition, only with other numbers of the terms. So its norm is its largest singular value, $\sigma_{k+1}$. For $k \ge p$ the error is $0$, and so is $\sigma_{k+1}$.
 :::
 
 [So one reads the error from the list of singular values.][^bars] If they fall quickly, a few terms are enough.
@@ -43,10 +43,10 @@ $A - A_k = \sigma_{k+1}u_{k+1}v_{k+1}^{\mathsf T} + \cdots$ is the singular valu
 
 There are very many matrices of rank at most $k$. We have looked at one, and it was chosen because it was easy to write down. Perhaps another choice of rows and columns comes nearer?
 
-Let $B$ be any matrix of rank at most $k$. To see that $A - B$ is large, we need one vector on which $A$ and $B$ differ a lot. On which vectors does $B$ do the least? On its kernel. *If $Bw = 0$, then $(A - B)w = Aw$.* So look for a vector $w$ in the kernel of $B$ that $A$ stretches strongly.
+Let $k < p$, and let $B$ be any matrix of the same shape and of rank at most $k$. (For $k \ge p$ there is nothing to show, because the error is already $0$.) To see that $A - B$ is large, we need one vector on which $A$ and $B$ differ a lot. On which vectors does $B$ do the least? On its kernel. *If $Bw = 0$, then $(A - B)w = Aw$.* So look for a vector $w$ in the kernel of $B$ that $A$ stretches strongly.
 
 :::pause
-$A$ stretches all vectors in the span of $v_1, \dots, v_{k+1}$ at least by the factor $\sigma_{k+1}$. Let $n$ be the number of columns, and $k < n$. Why must the kernel of $B$ contain one of these vectors besides $0$?
+$A$ stretches all vectors in the span of $v_1, \dots, v_{k+1}$ at least by the factor $\sigma_{k+1}$. Why must the kernel of $B$ contain one of these vectors besides $0$?
 +++
 The kernel of $B$ has at least the dimension $n - k$. The span has the dimension $k + 1$. Together this is more than $n$, so [the two subspaces share a line](/read/dev.lin.dimension.meeting.forced-to-share). Take $w$ of length $1$ on it. Then $\|(A - B)w\| = \|Aw\| \ge \sigma_{k+1}$.
 :::
@@ -69,12 +69,12 @@ For a photograph one would rather measure the error by the squares of the differ
 
 ## Nearly without an inverse
 
-Let $A$ be a square matrix of size $n$ with an inverse. How far is the nearest matrix that has none? These are the matrices of rank at most $n - 1$. So the distance is $\sigma_n$, the smallest singular value.
+Let $A$ be a square matrix of size $n \ge 1$ with an inverse. How far is the nearest matrix that has none? These are the matrices of rank at most $n - 1$. So the distance is $\sigma_n$, the smallest singular value.
 
 A tempting idea is to look at the determinant instead. It is $0$ exactly if there is no inverse. So a small determinant should mean that such a matrix is near.
 
 :::pause
-Test this with $\frac1{10}I$ of size $100$, and with the triangular matrix $T$ that has $1$ on the diagonal, $-1$ everywhere above it and $0$ below it. What are the determinants? For $T$ of size $n$, calculate $Tx$ for $x = (2^{n-2}, \dots, 4, 2, 1, 1)$.
+Test this with $\frac1{10}I$ of size $100$, and with the triangular matrix $T$ that has $1$ on the diagonal, $-1$ everywhere above it and $0$ below it. What are the determinants? For $T$ of size $n \ge 2$, calculate $Tx$ for $x = (2^{n-2}, \dots, 4, 2, 1, 1)$.
 +++
 $\frac1{10}I$ has the determinant $10^{-100}$. But all its singular values are $\frac1{10}$, as large as its norm. Every matrix without an inverse differs from it by at least as much as the matrix $0$ does.
 
@@ -108,14 +108,14 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Every matrix is a sum of products of a column and a row, ordered by size. The sizes are the singular values.
 - The first $k$ terms are a best approximation by a matrix of rank at most $k$. In the norm the error is $\sigma_{k+1}$.
-- The proof looks at the kernel of the other matrix. It is so large that it must meet the directions that $A$ stretches strongly.
-- The smallest singular value of a square matrix is the distance to the matrices without inverse. The determinant does not show this distance.
+- The proof looks at the kernel of the other matrix. If $k$ is smaller than the numbers of rows and columns, this kernel is so large that it contains a vector $\ne 0$ from the span of $v_1, \dots, v_{k+1}$, which $A$ stretches at least by $\sigma_{k+1}$.
+- The smallest singular value of a square matrix of size at least $1$ is the distance to the matrices without inverse. The determinant does not show this distance.
 :::
 
 ## Problems
 
 :::write squares proof | All points of the photograph
-For a real matrix $M$ let $|M|^2$ be the sum of the squares of its entries. It is also the sum of the squares of its singular values, since both are the trace of $M^{\mathsf T}M$. Let $A$ have the singular values $\sigma_1 \ge \sigma_2 \ge \cdots$, continued by zeros.
+For a real matrix $M$ let $|M|^2$ be the sum of the squares of its entries. It is also the sum of the squares of its singular values, since both are the trace of $M^{\mathsf T}M$. Let $A$ have the singular values $\sigma_1 \ge \sigma_2 \ge \cdots$, continued by zeros, and let $M_j = M$ if $j$ is at least the number of rows or of columns.
 
 (a) Calculate $|A - A_k|^2$.
 
@@ -151,5 +151,5 @@ Let $x_1, \dots, x_n$ and $y_1, \dots, y_n$ be numbers from $0$ to $1$, and let 
 
 (c) By (a) and (b) the error is at most $\frac{1000e}{k!}$. This is at most $10^{-6}$ if $k! \ge 2.8 \cdot 10^9$, and $13! \approx 6.2 \cdot 10^9$. So $13$ products are enough, and one stores $26000$ numbers.
 
-(d) No. All its singular values are $1$. So its distance to every matrix of rank $500$ is at least $1$, as large as its distance to $0$. *Tables of smooth functions can be compressed. A table with a sharp line across it is much harder.*
+(d) No. All its singular values are $1$. So its distance to every matrix of rank $500$ is at least $1$, as large as its distance to $0$. *For the table of $e^{xy}$ a few terms give a small error, so the singular values fall quickly. For the identity they do not fall at all, and even $999$ terms leave the error $1$.*
 :::

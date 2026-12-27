@@ -1,4 +1,4 @@
-import Arche.Lessons.Astra.AnaSpreadHeatWave3.Shared
+import Arche.Lessons.Astra.AnaSpreadHeatWave3.Peaks
 import Arche.Lessons.Pde.HeatKernel
 
 open Real Set Filter Topology
@@ -110,7 +110,13 @@ private lemma approx : ratio 25 = exp (-1/100) ∧ 0.990 < ratio 25 ∧ ratio 25
     linarith [add_one_le_exp ((1:ℝ)/100)]
 
 private lemma cooling {t : ℝ} (ht : 0 < t) : deriv (u 0) t < 0 ↔ 1/2 < t := by
-  rw [(dt ht).deriv,← zero_mul (u 0 t),mul_lt_mul_iff_left₀ (midPos ht)]
+  rw [(dt ht).deriv]
+  have e (a : ℝ) : a * u 0 t < 0 ↔ a < 0 := by
+    constructor
+    · intro ha
+      exact neg_of_mul_neg_left ha (midPos ht).le
+    · exact fun ha => mul_neg_of_neg_of_pos ha (midPos ht)
+  rw [e]
   field_simp
   constructor <;> intro <;> linarith
 
@@ -122,3 +128,22 @@ private lemma level {t : ℝ} (ht : 0 < t) : deriv (u 0) t = 0 ↔ t = 1/2 := by
   · intro h
     exact le_antisymm (le_of_not_gt fun p => ((warming ht).mp p).ne h)
       (le_of_not_gt fun p => ((cooling ht).mp p).ne' h)
+
+theorem certificate :
+    (∀ t : ℝ, 0 < t → t ≠ 1/2 → u 0 t < u 0 (1/2)) ∧ Peaks.Result ∧
+    (∀ t : ℝ, 0 < t →
+      HasDerivAt (fun s => log (u 0 s)) (-1/(2*t)+1/(4*t^2)) t ∧
+      deriv (fun x => u x t) 0 = 0 ∧
+      deriv (deriv (fun x => u x t)) 0 = deriv (u 0) t ∧
+      (IsLocalMin (fun x => u x t) 0 ↔ 0 < deriv (u 0) t) ∧
+      (0 < deriv (u 0) t ↔ t < 1/2) ∧
+      (deriv (u 0) t = 0 ↔ t = 1/2) ∧
+      (deriv (u 0) t < 0 ↔ 1/2 < t) ∧
+      ratio t = exp (-1/(4*t))) ∧
+    ratio 25 = exp (-1/100) ∧ 0.990 < ratio 25 ∧ ratio 25 < 0.9901 := by
+  refine ⟨warmest, Peaks.result, ?_, approx⟩
+  intro t ht
+  exact ⟨logTime ht,(bend ht).1,(bend ht).2,(Peaks.valley ht).trans (warming ht).symm,
+    warming ht,level ht,cooling ht,compare ht⟩
+
+end Arche.Lessons.Astra.AnaSpreadHeatWave3.Lumps

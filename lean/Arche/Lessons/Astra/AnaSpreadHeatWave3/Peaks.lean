@@ -119,7 +119,7 @@ lemma rise (ht : 0 < t) {a : ℝ} (hp : Peak t a) {x y : ℝ}
     (by positivity : 0 < 2*t)
   rw [e] at p
   exact (log_lt_log_iff (pos ht _) (pos ht _)).mp
-    (sub_pos.mp (pos_of_div_pos_right p (sub_pos.mpr h).le))
+    (sub_pos.mp (by simpa using (lt_div_iff₀ (sub_pos.mpr h)).mp p))
 
 lemma fall (ht : 0 < t) {a : ℝ} (hp : Peak t a) {x y : ℝ}
     (hx : a ≤ x) (h : x < y) : u y t < u x t := by
@@ -127,7 +127,7 @@ lemma fall (ht : 0 < t) {a : ℝ} (hp : Peak t a) {x y : ℝ}
   have p := div_neg_of_neg_of_pos (hp.2 z (hx.trans_lt hz.1)) (by positivity : 0 < 2*t)
   rw [e] at p
   exact (log_lt_log_iff (pos ht _) (pos ht _)).mp
-    (sub_neg.mp (neg_of_div_neg_right p (sub_pos.mpr h).le))
+    (sub_neg.mp (by simpa using (div_lt_iff₀ (sub_pos.mpr h)).mp p))
 
 lemma symm (t x : ℝ) : u |x| t = u x t := by
   rcases le_total 0 x with h|h

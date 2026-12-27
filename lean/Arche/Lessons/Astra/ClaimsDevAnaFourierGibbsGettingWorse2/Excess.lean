@@ -80,6 +80,7 @@ theorem excess_of_a_jump (hf : Function.Periodic f 1) (hc : ContDiffOn ℝ 1 f (
       S (F f) N x = S u N x + 4 * (s N x : ℂ) := by
     rw [S_split per hfg hg,partialSum,ea,eb,sub_zero]
     norm_num [u,F]
+    rfl
   have localU (x : ℝ) (hx : x ∈ Icc 0 δ) : u x = ((5 + 4*x : ℝ) : ℂ) := by
     have gx : g f x = 7 := by
       rcases hx.1.eq_or_lt with rfl|h0

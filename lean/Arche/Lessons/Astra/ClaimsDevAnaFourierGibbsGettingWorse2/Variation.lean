@@ -115,7 +115,6 @@ private lemma unbounded : ¬ BoundedVariationOn swing seg := by
   have hd : Summable (fun k => swing (x k) - swing (x (k+1))) := by
     refine ((drops v hv).sub (drops w hw)).congr ?_
     intro k
-    dsimp
     rw [he, he]
     ring
   apply Real.not_summable_one_div_natCast
@@ -159,10 +158,12 @@ theorem which_have_bounded_variation :
     (BoundedVariationOn.id_Icc _ _), fun h => unbounded ((BoundedVariationOn.id_Icc _ _).mul h)⟩
   have l : AntitoneOn (fun t => √|t|) (Icc (-1/2 : ℝ) 0) := by
     intro a ha b hb h
+    dsimp
     rw [abs_of_nonpos ha.2, abs_of_nonpos hb.2]
     exact Real.sqrt_le_sqrt (neg_le_neg h)
   have r : MonotoneOn (fun t => √|t|) (Icc (0 : ℝ) (1/2)) := by
     intro a ha b hb h
+    dsimp
     rw [abs_of_nonneg ha.1, abs_of_nonneg hb.1]
     exact Real.sqrt_le_sqrt h
   rw [BoundedVariationOn, cut _ (b := 0) (by norm_num) (by norm_num),

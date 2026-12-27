@@ -25,7 +25,7 @@ The number $0.007$ is the chance that the largest of the four tickets is at most
 How different can they be? Suppose that somebody tests a thousand hypotheses, and that $990$ of them are true. The method rejects a true hypothesis with the chance $0.05$ and a false one with the chance $0.8$.
 
 :::pause
-How many hypotheses will be rejected on average? What part of these is true?
+How many hypotheses will be rejected on average? And if one of the thousand is picked at random, and it is rejected, how likely is it to be true?
 +++
 | | rejected | not rejected | together |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Here is a second trap. The draw $1, 2, 3, 30$ has the chance $\frac{1}{3921225}$
 :::pause no
 Is there any draw of four tickets that would *not* be so rare?
 +++
-No. All sets of four tickets have the same chance $\frac{1}{3921225}$, and one of them must come. That something very rare has happened is no evidence. It happens each time.
+No. All sets of four tickets have the same chance $\frac{1}{3921225}$, and one of them must come. That something very rare has happened is no evidence by itself. Here it happens at every draw.
 :::
 
 So one has to ask how likely the same draw is *if something else is true*. If the box holds only $40$ tickets, then the chance of the draw $1, 2, 3, 30$ is $\frac{1}{91390}$. This is about $43$ times as large. A draw counts against a hypothesis if a rival explains it much better.
@@ -60,12 +60,12 @@ A device gives one of five readings. For a healthy person and for a sick one the
 | healthy, $p_0$ | $1$ | $4$ | $5$ | $20$ | $70$ |
 | sick, $p_1$ | $10$ | $20$ | $20$ | $30$ | $20$ |
 
-We may frighten at most $5$ of a hundred healthy people. For which readings do we say "sick"?
+A healthy person may be frightened with a chance of at most $5$ per cent. For which readings do we say "sick"?
 
 Think of it [as shopping][^purse]. Each reading has a price, namely its chance under $p_0$, and a worth, its chance under $p_1$. The purse holds $5$. What do you buy? You buy first what gives the most worth *for its price*. The quotients are $10$, $5$, $4$, $1.5$ and $\frac27$. So take $a$ and $b$. They cost $5$ and have the worth $30$. The reading $c$ alone also costs $5$, and is worth only $20$.
 
 [^purse]: ![purse]
-  Each step to the right is a price, each step up a worth. The steepest pieces come first. No other order lies higher at any place.
+  Each step to the right is a price, each step up a worth. The steepest pieces come first. No other order lies higher at any place. To stop inside a piece, one lets a coin decide whether to say "sick" there.
 
 :::pause
 Prove that this is the best way: let $A$ be a set of readings, and $k \ge 0$ a number such that $p_1 \ge k\,p_0$ on $A$ and $p_1 \le k\,p_0$ outside. Let $B$ be another set that costs at most as much. Then $B$ is worth at most as much.
@@ -75,10 +75,10 @@ $$\text{worth}(A) - \text{worth}(B) \ge k\left(\text{price}(A) - \text{price}(B)
 :::
 
 :::atom prob.statistics.neyman-pearson | The best test between two laws
-Let $p_0$ and $p_1$ be the densities, or the chances, of two laws. Let a test reject $p_0$ where $p_1 > k\,p_0$, and not reject it where $p_1 < k\,p_0$, with a number $k \ge 0$. Then no test of the same or a smaller size has more power.
+Let $p_0$ and $p_1$ be the chances of two laws, or their densities with respect to the same measure. Let a (measurable) test reject $p_0$ where $p_1 > k\,p_0$, and not reject it where $p_1 < k\,p_0$, with a number $k \ge 0$. Then no test of the same or a smaller size has more power.
 :::
 
-The points with $p_1 = k\,p_0$ may be treated in any way. One can even let a coin decide there, so that the size is exactly the one that is allowed.
+The points with $p_1 = k\,p_0$ may be treated in any way. One can even let a coin decide there. This makes the size exactly the one that is allowed, if $k$ is chosen well: the points with $p_1 > k\,p_0$ must not cost too much, and together with the points on the border they must cost enough.
 
 Now go back to the box, and test $100$ tickets against $40$. If the largest ticket is above $40$, the rival is impossible. Otherwise the quotient is always the same, about $43$. So reject if [the largest ticket is at most $40$][^forty].
 
@@ -95,7 +95,7 @@ $$p(x) = P\left(T(X) \ge T(x)\right) .$$
 In the opening "extreme" meant a small largest ticket, and the p-value was $0.007$. In what sense is a small p-value rare?
 
 :::atom prob.evidence.p-value | How a p-value is made
-Let $X$ have the law $P$, and let $T$ be a real function of the observation. For the number $p(x) = P(T(X) \ge T(x))$ and all $u$ from $0$ to $1$
+Let $X$ have the law $P$, and let $T$ be a real (measurable) function of the observation. For the number $p(x) = P(T(X) \ge T(x))$ and all $u$ from $0$ to $1$
 $$P\left(p(X) \le u\right) \le u .$$
 Equality holds for all $u$ if the distribution function of $T(X)$ is continuous.
 :::
@@ -106,11 +106,11 @@ Prove the inequality in the case that $T$ takes only finitely many values.
 If there is no value $t$ of $T$ with $P(T(X) \ge t) \le u$, then the chance on the left is $0$. Otherwise let $c$ be the smallest such value. A larger value has a tail that is not larger. So $p(x) \le u$ holds exactly if $T(x) \ge c$. The chance of this is $P(T(X) \ge c)$, and this is at most $u$ by the choice of $c$.
 :::
 
-So if one rejects whenever the p-value is at most $0.05$, one rejects a true hypothesis with at most this chance. That is all that a p-value promises. It does not say that the hypothesis is false with the chance $0.95$. It does not say that the difference is large or important: with very many data a tiny difference gives a tiny p-value. And it does not say how likely the same result is to come again. The number $0.05$ itself is a habit, and not a law of nature.
+So if one rejects whenever the p-value is at most $0.05$, one rejects a true hypothesis with at most this chance. That is all that a p-value promises. It does not say that the hypothesis is false with the chance $0.95$. It does not say that the difference is large or important: with very many data a tiny difference can give a tiny p-value. And it does not say how likely the same result is to come again. The number $0.05$ itself is a habit, and not a law of nature.
 
 ## May one look again?
 
-You test whether a coin is fair. After $100$ tosses the p-value is $0.08$. You toss a hundred times more, look again, and go on until the p-value is below $0.05$. Then you stop and publish.
+You test whether a coin is fair. The tosses are independent, and "extreme" means that the number of heads is far from one half of the tosses. After $100$ tosses there are $59$ heads, and the p-value is about $0.089$. You toss a hundred times more, calculate the p-value of all $200$ tosses, and go on in this way until it is below $0.05$. Then you stop and publish.
 
 :::write peeking line | A patient researcher
 The coin is fair. How likely is it that this researcher will publish some day, if nothing limits the number of tosses?
@@ -119,31 +119,33 @@ The coin is fair. How likely is it that this researcher will publish some day, i
 It is certain, up to the chance $0$. Suppose that one adds up independent errors, all with the same law, the mean $0$ and the variance $1$. For a single large $n$ the sum $S_n$ is beyond $\pm1.96\sqrt n$ with a chance of about $0.05$. But [the sum gets new chances again and again][^walk], and with the chance $1$ it is beyond these borders infinitely often. For standard normal errors that are looked at after each step, one can calculate the chance that it has crossed them at least once. A computer gives about $0.19$ for $10$ steps, and about $0.37$ for $100$ steps.
 
 [^walk]: ![walk]
-  A sum of random errors, and the borders $\pm1.96\sqrt n$. The sum wanders on the scale $\sqrt n$, just like the borders. So it meets them sooner or later.
+  A sum of random errors, and the borders $\pm1.96\sqrt n$. The sum wanders on the scale $\sqrt n$, just like the borders. With the chance $1$ it goes beyond them again and again.
 
-This follows from two theorems that we only quote. By the central limit theorem the chance to be beyond the border does not go to $0$. And by a law of zero or one, which Edwin Hewitt and Leonard Savage found for independent variables with the same law, "infinitely often" has either the chance $0$ or the chance $1$.
+This follows from two theorems that we only quote, for borders $\pm c\sqrt n$ with any number $c > 0$. By the central limit theorem the chance to be beyond the border at the step $n$ goes to a positive number $q$. So for each $m$ the chance to be beyond it at some step after $m$ is at least $q$, and therefore "infinitely often" has at least the chance $q$ too. And by a law of zero or one, which Edwin Hewitt and Leonard Savage found for independent variables with the same law, it has either the chance $0$ or the chance $1$. So it is $1$.
 
-*A p-value keeps its promise only for a plan that was fixed before.*
+Now the coin. Write $1$ for heads and $-1$ for tails, add up each hundred tosses, and divide by $10$. These are independent errors with the mean $0$ and the variance $1$. Take $c = 3$. Then infinitely often the sum is beyond $\pm 3\sqrt n$, and for large $n$ such a sum has a p-value of about $0.003$ or less. This has the chance $1$, so it remains true for those who began with $59$ heads.
 
-There is a kind of evidence for which looking does no harm. Bet against the hypothesis. Start with $1$, and after each observation $x$ multiply your fortune by $\frac{p_1(x)}{p_0(x)}$, where $p_1$ is a rival that you have chosen. After $n$ independent observations the fortune is
+*A p-value keeps its promise only if its calculation takes into account when you look and when you stop.*
+
+There is a kind of evidence for which looking does no harm. Bet against the hypothesis. Start with $1$, and after each observation $x$ multiply your fortune by $\frac{p_1(x)}{p_0(x)}$, where $p_1$ is a rival that you have chosen before the first observation. (A result with $p_0(x) = 0$ does not come if the hypothesis is true. There let the factor be $0$.) After $n$ independent observations the fortune is
 
 $$R_n = \frac{p_1(x_1) \cdots p_1(x_n)}{p_0(x_1) \cdots p_0(x_n)} .$$
 
 *If the hypothesis is true, the chance that $R_n$ ever reaches $20$ is at most $\frac{1}{20}$*, however long one plays and whenever one looks.
 
 :::pause
-Let $E_n$ be the set of the lists $(x_1, \dots, x_n)$ for which $R_n \ge 20$ happens for the first time at the step $n$. Compare the chances of $E_n$ under the two laws. Then add over all $n$.
+Let $E_n$ be the set of the lists $(x_1, \dots, x_n)$ for which $R_n \ge 20$ happens for the first time at the step $n$. Compare the chances of $E_n$ under the two laws, if there are finitely many results. Then add over all $n$.
 +++
-On $E_n$ the chance of each list under $p_0$ is at most $\frac{1}{20}$ of its chance under $p_1$. So the same is true for the whole set $E_n$. For different $n$ the events exclude each other, because "for the first time" happens only once. So the chances under $p_1$ add up to at most $1$, and those under $p_0$ to at most $\frac{1}{20}$.
+On $E_n$ the chance of each list under $p_0$ is at most $\frac{1}{20}$ of its chance under $p_1$. So the same is true for the whole set $E_n$. For different $n$ the events exclude each other, because "for the first time" happens only once. So the chances under $p_1$ add up to at most $1$, and those under $p_0$ to at most $\frac{1}{20}$. (With densities one integrates over $E_n$ instead of adding over its lists.)
 :::
 
 :::atom prob.evidence.looking | Looking again and again
 (a) Let $X_1, X_2, \dots$ be independent with the same law, the mean $0$ and the variance $1$, and let $S_n = X_1 + \dots + X_n$. Then for every $c > 0$, with the chance $1$, $|S_n| \ge c\sqrt n$ for infinitely many $n$.
 
-(b) Let $X_1, X_2, \dots$ be independent with the law $p_0$, and let $0 < \alpha \le 1$. The chance that $R_n \ge \frac1\alpha$ for some $n$ is at most $\alpha$.
+(b) Let the rival $p_1$ be fixed, let $X_1, X_2, \dots$ be independent with the law $p_0$, and let $0 < \alpha \le 1$. The chance that $R_n \ge \frac1\alpha$ for some $n$ is at most $\alpha$.
 :::
 
-The proof did not use where the rival comes from. A bad rival makes you poor, but it never makes the promise false. Under the hypothesis the bet is fair: the mean of $\frac{p_1(X)}{p_0(X)}$ is at most $1$. It is hard to become rich in a fair game, and so *a fortune is evidence that the game was not as they said*.
+The proof did not use that the rival is true. It has only to be fixed before the first observation. A bad rival can make you poor, but it does not make the promise false. Under the hypothesis the bet is fair at best: the mean of $\frac{p_1(X)}{p_0(X)}$ is at most $1$. It is hard to become rich in such a game, and so *a fortune is evidence that the game was not as they said*.
 
 ::drills promises
 
@@ -175,9 +177,9 @@ This was your answer at the beginning:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The chance of the data under a hypothesis is not the chance of the hypothesis given the data.
-- Something rare happens each time. It is evidence only if a rival makes it less rare.
-- The best test buys the results with the largest quotient $\frac{p_1}{p_0}$ first.
-- A p-value promises how rarely a true hypothesis is rejected, for a plan that was fixed before. A quotient of chances may be watched at any time.
+- That something rare has happened is not yet evidence. It counts against a hypothesis if a rival explains it much better.
+- The best test buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide.
+- A p-value promises how rarely a true hypothesis is rejected, if its calculation took into account when you look and stop. The quotient of chances for a rival that was fixed before may be watched at any time.
 :::
 
 ## Problems
@@ -197,11 +199,11 @@ Somebody asks $k$ questions about the same data and gets a p-value $p_1, \dots, 
 
 (b) For each $i$ the chance is at most $\frac{0.05}{k}$. The sum of the $k$ chances is at most $0.05$.
 
-(c) How many questions were asked? If there were twenty, then by (b) one compares the smallest p-value with $\frac{0.05}{20} = 0.0025$, and $0.01$ is not small.
+(c) How many questions were asked? If there were twenty, then by (b) one compares the smallest p-value with $\frac{0.05}{20} = 0.0025$, and $0.01$ does not pass.
 :::
 
 :::write bet-on-a-coin proof | Bet on the coin
-The hypothesis is that a coin is fair. The rival says that heads has the chance $\frac35$.
+The tosses of a coin are independent. The hypothesis is that the coin is fair. The rival says that heads has the chance $\frac35$.
 
 (a) By which factor does the fortune $R_n$ change after heads, and after tails?
 
@@ -219,7 +221,7 @@ The logarithm turns the product into a sum of independent numbers. Calculate the
 
 (c) The mean of the logarithm of the factor is $\frac35\ln\frac65 + \frac25\ln\frac45 \approx 0.1094 - 0.0893 = 0.0201$. It is positive. By the law of large numbers $\frac1n\ln R_n$ converges to it with the chance $1$, so $R_n$ grows beyond every bound.
 
-(d) With the rival $q$ the mean of the logarithm is $\frac45\ln 2q + \frac15\ln 2(1-q)$. Its derivative $\frac{4}{5q} - \frac{1}{5(1-q)}$ is $0$ for $q = \frac45$, and there is the maximum, since the function is concave. So the best rival is the truth. The promise holds for each rival, but the fortune grows fastest if the rival is right.
+(d) With the rival $q$ the mean of the logarithm is $\frac45\ln 2q + \frac15\ln 2(1-q)$. Its derivative $\frac{4}{5q} - \frac{1}{5(1-q)}$ is $0$ for $q = \frac45$, and there is the maximum, since the function is concave. So the best rival is the truth. The promise holds for each rival, but in the long run, with the chance $1$, the logarithm of the fortune grows fastest if the rival is right.
 :::
 
 :::write polygon-of-tests proof | The polygon of all tests
@@ -237,9 +239,9 @@ $K$ is the set of all sums $\sum \varphi(x)v_x$ with $0 \le \varphi(x) \le 1$.
 +++
 (a) If $\varphi$ and $\psi$ are tests and $0 \le s \le 1$, then $s\varphi + (1-s)\psi$ is a test too, and its point divides the segment in the same way. With $\varphi$ also $1 - \varphi$ is a test. Its point is $(1, 1)$ minus the point of $\varphi$, which is the reflection at $\left(\frac12, \frac12\right)$.
 
-(b) $K = \left\{\sum \varphi(x)v_x : 0 \le \varphi(x) \le 1\right\}$, the sum of the segments from $0$ to $v_x$. It is a polygon whose sides are parallel to the vectors $v_x$. For the device it has ten corners, since the five vectors have different directions, and each direction occurs twice.
+(b) $K = \left\{\sum \varphi(x)v_x : 0 \le \varphi(x) \le 1\right\}$, the sum of the segments from $0$ to $v_x$. It is a polygon whose sides are parallel to the vectors $v_x$, or only a segment if all of them are parallel. For the device it has ten corners, since the five vectors have different directions, and each direction occurs twice.
 
-(c) The upper border starts at $(0, 0)$ and puts the vectors one after the other, the steepest first, until it arrives at $(1, 1)$. The slope of $v_x$ is $\frac{p_1(x)}{p_0(x)}$, and it is vertical if $p_0(x) = 0$. The corners are the tests that reject for the results with the largest quotients, and on a side a coin is used for one result, or for several with the same quotient.
+(c) Leave out the results with $p_0(x) = p_1(x) = 0$. The upper border starts at $(0, 0)$ and puts the vectors one after the other, the steepest first, until it arrives at $(1, 1)$. The slope of $v_x$ is $\frac{p_1(x)}{p_0(x)}$. If $p_0(x) = 0$, then $v_x$ is vertical, and the best test of the size $0$ is at the top of this first piece. The corners belong to the tests that reject for the results with the largest quotients. One gets the points of a side if a coin decides for the results with one and the same quotient.
 
 (d) Exactly if all vectors $v_x$ are parallel. As both kinds of coordinates have the sum $1$, this means $p_0 = p_1$. Then no test has more power than size. *Two laws are easy to tell apart if the polygon is fat.*
 :::

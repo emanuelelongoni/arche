@@ -1,4 +1,6 @@
 import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Shared
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Ends
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Examples
 import Mathlib
 namespace Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Jug
 
@@ -69,6 +71,15 @@ lemma necessary (L : ℝ) (a : Possible L) :
   refine Or.inr (Or.inr ⟨d,?_⟩)
   rw [level,←e,odds]
   field_simp
-  <;> ring
+  ring
+
+theorem certificate :
+    (∀ L, Possible L ↔ L = 0 ∨ L = 1 ∨ ∃ d : ℤ, L = level d) ∧
+    ∃ m n, Valid m n ∧ ¬ ∃ L, Tendsto (share m n) atTop (𝓝 L) := by
+  refine ⟨fun L => ⟨necessary L, ?_⟩, Examples.oscillate⟩
+  rintro (rfl|rfl|⟨d,rfl⟩)
+  · exact Ends.endpoints.1
+  · exact Ends.endpoints.2
+  · exact Examples.interior d
 
 end Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Jug

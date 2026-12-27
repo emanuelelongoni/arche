@@ -29,7 +29,7 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 | Squares and shuffles | `nt.reciprocity.zolotarev`, `nt.mutual.shuffle` | none |
 | The sign of $-1$ and of $2$ | `nt.reciprocity.minus-one`, `nt.reciprocity.two`, `nt.mutual.perfect-shuffle` | here for every odd $n$ at once; the same count $\frac{n^2-1}8$ |
 | The law of reciprocity | `nt.reciprocity.reciprocity` with `proof-dealing-cards`, `nt.reciprocity.jacobi` | the same three layouts; the second has the formula for odd numbers without a common factor, as here |
-| Signs for numbers that are not primes | `nt.reciprocity.jacobi-symbol`, `nt.reciprocity.false-jacobi-square` | there defined by the prime factors, here by the shuffle; the task `product` shows that it is the same |
+| Signs for numbers that are not primes | `nt.reciprocity.jacobi-symbol`, `nt.reciprocity.false-jacobi-square` | there defined by the prime factors, here by the shuffle; the task `blocks` shows that it is the same |
 | The columns | `nt.mutual.euler-form` | there also: opposite remainders for $4a$ give the same answer |
 | A test with a coin | none found by a search | |
 | Every prime can be deceived by a product | `nt.reciprocity.false-root-modulo-every-prime` | same idea |

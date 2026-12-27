@@ -755,7 +755,7 @@ So this group and $Z_3 \times Z_3 \times Z_3$ cannot be told apart by the orders
 :::
 
 :::ours
-It depends on how the number is made of primes, and hardly on its size. If the primes in it are all different and none of them divides another one minus $1$, there is one group, the clock, and there is always a move that passes through everything. If one prime divides another one minus $1$, a clock with the hours of the one can look at the clock of the other and see it differently. That gives further kinds, two in all for $21$ and eight for $510$. The richest source is a prime that occurs many times. Then almost nothing forces the parts to fit together in one way only: what is carried from one to the next can be decided almost freely, and there are as many groups as decisions, after one has taken away the names.
+**Our answer.** It depends on how the number is made of primes, and hardly on its size. If the primes in it are all different and none of them divides another one minus $1$, there is one group, the clock, and there is always a move that passes through everything. If one prime divides another one minus $1$, a clock with the hours of the one can look at the clock of the other and see it differently. That gives further kinds, two in all for $21$ and eight for $510$. The richest source is a prime that occurs many times. Then almost nothing forces the parts to fit together in one way only: what is carried from one to the next can be decided almost freely, and there are as many groups as decisions, after one has taken away the names.
 
 So $15$ has one group, $16$ has fourteen, $1023$ has two, and $1024$ has more than forty-nine billion. No table of the numbers alone shows a rule. One has to look at how the number is composed.
 :::

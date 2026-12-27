@@ -2,7 +2,8 @@
 
 What is held back keeps the version that is online, or stays away if it was never there:
 - a text without a yes, with its bank of cases;
-- the stories, which share one list and one look: all of them go together, or none does;
+- the stories, which share one list and one look: those that are online change together, or none does. One that was never online can wait by
+  itself: its day keeps its page, which leads to a reading until the story comes;
 - an atom that claims something, is new or changed, and has no Lean certificate.
 Everything else comes from the target, and what points to a text or an atom that is not there is left out.
 """
@@ -72,9 +73,9 @@ def compose(old, new, yes):
         both = [p for t, there in ((old, was), (new, now)) if unit in there for p in t.parts(unit)]
         back([*both, *([f"library/drills/banks/{name}.json"] if kind == "family" else [])])
     stories = {u for u in changed if u.startswith("story:")}
-    if stories & set(held):
+    if stories & set(held) & was.keys():
         if stories & yes.keys():
-            faults.append("stories go together: no yes for " + ", ".join(sorted(stories & set(held))))
+            faults.append("stories that are online change together: no yes for " + ", ".join(sorted(stories & set(held) & was.keys())))
         back([p for p in {*before, *files} if p.startswith(STORIES)])
     atoms = held_atoms(old, new)
     back([p for n in atoms for p in {new.atoms[n], old.atoms.get(n, new.atoms[n])}])
@@ -85,6 +86,19 @@ def compose(old, new, yes):
 
 
 # ---- what points to texts ----
+
+def untold(files, read, stories):
+    """{path: new text} without the lines that name one of these stories, which wait. Each such line stands by itself:
+    where the page fetches the story, and where the test of all stories expects it."""
+    name = re.compile(r"\bstories/(?:" + "|".join(re.escape(s.removeprefix("story:")) for s in stories) + r")\b")
+    out = {}
+    for path in (p for p in files if stories and p.startswith(STORIES)):
+        text = read(path)
+        kept = "".join(line for line in text.splitlines(keepends=True) if not name.search(line))
+        if kept != text:
+            out[path] = kept
+    return out
+
 
 DESIGNS, UNITS, DEVELOPMENTS = "docs/proposals/levels/designs/", "docs/proposals/levels/units/", "library/developments/"
 

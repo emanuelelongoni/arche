@@ -5,6 +5,7 @@ status: draft
 commission: the reading "where-surjectivity-lost" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.exact.around-the-lamp/checks/
 mathematics: dev.top.sheaves.exact.around-the-lamp/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.stalks, capability: apply}
@@ -32,6 +33,13 @@ What is each friend allowed to do? The direction of a place fixes its number onl
 
 Let $c_{01}$ be what the second friend wrote minus what the first wrote, counted in turns, at the places which they share. In the same way let $c_{12}$ be the third minus the second, and $c_{02}$ the third minus the first. At the beginning
 $$c_{01} = 0, \qquad c_{12} = 0, \qquad c_{02} = 1 .$$
+
+:::aloud
+$c_{01}$ | c zero one
+$\pi \colon G \to H$ | pi from G to H
+$0 \to F \to G \to H \to 0$ | zero to F to G to H to zero
+$\check H^1(\mathcal U, F)$ | H one check of the cover U with values in F
+:::
 
 :::pause
 By how much do $c_{01}$, $c_{12}$ and $c_{02}$ change if the friends add $n_0$, $n_1$ and $n_2$ turns? Can they all become $0$?
@@ -148,6 +156,8 @@ So $c \mapsto c_{01} + c_{12} - c_{02}$ is a homomorphism to $\mathbb{Z}$ that s
 :::
 
 On a sector every continuous function of directions has a lift, as in the case of the friends. So for each such function on $X$ the obstruction is a single whole number. Up to the sign, which comes from our way of counting, it says how often the direction turns around while one walks once around the lamp against the clock; turns with the clock count as negative. For a function of directions that makes two turns on the way it would be $-2$, and for one that turns forward and then back again it would be $0$.
+
+::live top-sheaves/own-friends
 
 ::drills directions
 

@@ -286,3 +286,59 @@ test("further terms move the sum as far as one likes, unless p is greater than 1
   await plate.getByRole("slider", { name: "The exponent p, in tenths" }).press("ArrowRight");
   await expect(plate).toContainText("So the finite sums settle down");
 });
+
+test("three friends and other directions: one number stays, and only 0 lets them agree", async ({ page }) => {
+  const plate = await plates(page, "dev.top.sheaves.exact.around-the-lamp", "The direction");
+  await expect(plate).toContainText("they differ by 0, 0 and 1 turns.");
+  await plate.getByRole("slider", { name: "The numbers of the third friend" }).press("ArrowDown");
+  await expect(plate).toContainText("they differ by 0, −1 and 0 turns.");
+  await expect(plate).toContainText("= −1, whatever turns you add.");
+  await press(plate, "forward and back");
+  await expect(plate).toContainText("So nothing prevents them from agreeing.");
+  await plate.getByRole("slider", { name: "The numbers of the third friend" }).press("ArrowUp");
+  await expect(plate).toContainText("All three agree.");
+});
+
+test("a pattern of overlaps: a filled triangle forces a sum, an edge opens a way around", async ({ page }) => {
+  await open(page, "/read/dev.top.sheaves.nerve.impossible-triangle");
+  const plate = page.locator(".plate");
+  await expect(plate).toContainText("So 6 − 4 − 1 = 1 is left.");
+  await press(plate, "1 2 3");
+  await expect(plate).toContainText("So 6 − 4 = 2 are left.");
+  await press(plate, "1 2 3");
+  await plate.getByRole("button", { name: "Sets 4 and 5 meet" }).press("Enter");
+  await expect(plate).toContainText("The group is 0. Nothing obstructs.");
+});
+
+test("averages of whole numbers show a direction, and its turns decide", async ({ page }) => {
+  await open(page, "/read/dev.top.sheaves.partition.everybody-gives-way");
+  const plate = page.locator(".plate");
+  await expect(plate).toContainText("This direction turns once on the way around.");
+  await plate.getByRole("slider", { name: "The number f 0 1" }).press("ArrowRight");
+  await expect(plate).toContainText("This direction does not turn around on the way.");
+  await plate.getByRole("slider", { name: "The end of arc 0" }).press("ArrowRight");
+  await expect(plate).toContainText("whole numbers are enough to correct your table away.");
+});
+
+test("two functions: the same value at a is less than the same germ", async ({ page }) => {
+  await open(page, "/read/dev.top.sheaves.sheaf.near-each-point");
+  const plate = page.locator(".plate");
+  await expect(plate).toContainText("the same value, but not the same germ.");
+  await plate.getByRole("slider", { name: "The place a" }).press("ArrowLeft");
+  await expect(plate).toContainText("At a they have the same germ.");
+  await plate.getByRole("slider", { name: "The point number 5" }).press("ArrowUp");
+  await expect(plate).toContainText("At a they have different values");
+});
+
+test("a paper ring: turning strips keeps an odd number odd", async ({ page }) => {
+  const plate = await plates(page, "dev.top.choices.classes.paper-rings", "How many strips");
+  await expect(plate).toContainText("The marks do not fit at two of the three joints.");
+  await press(plate, "Turn strips, one after the other");
+  await expect(plate).toContainText("The marks fit at all joints.");
+  await plate.getByRole("button", { name: "Glue strips 0 and 1 the other way" }).press("Enter");
+  await plate.getByRole("button", { name: "Turn over strip 1" }).press("Enter");
+  await expect(plate).toContainText("one of the three joints");
+  await expect(plate).toContainText("This is a Möbius strip.");
+  await press(plate, "5");
+  await expect(plate).toContainText("There are 32 ways to glue five strips.");
+});

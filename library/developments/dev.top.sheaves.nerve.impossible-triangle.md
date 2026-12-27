@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-pattern-of-overlaps-know" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.nerve.impossible-triangle/checks/
 mathematics: dev.top.sheaves.nerve.impossible-triangle/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}
@@ -60,6 +61,11 @@ Then a [cocycle][^cocycle] is nothing but a table: an element $d(i, j)$ of $A$ f
 
 So draw a *pattern*. Draw a point for each set $U_i$ and an edge between $i$ and $j$ if $U_i$ and $U_j$ meet. Fill the triangle between $i$, $j$ and $k$ if all three have a common point.
 
+:::aloud
+$d(i, j)$ | d of i j
+$A^{e - n + 1}$ | A to the e minus n plus one
+:::
+
 :::atom top.sheaves.nerve | The pattern decides
 Let every set of the cover be non-empty and connected, and let each intersection of several of them be connected or empty. Let $A$ be the whole numbers, the real numbers or another commutative ring, with its addition. Then $\check H^1(\mathcal U, A)$ can be computed from the pattern alone. It is the group of all $d$ that give each directed edge an element of $A$, with
 
@@ -104,6 +110,10 @@ There is only one such table in each class. If two of them differ by the differe
 :::
 
 So when we said that the friends around [the lamp](/read/dev.top.sheaves.exact.around-the-lamp) are like the corners of a tower, it was more than a likeness. Both are the same calculation for the same pattern, a triangle that is not filled.
+
+Filled triangles belong to other covers, and each of them can only make the group smaller.
+
+::live top-sheaves/own-pattern
 
 ## What the pattern does not see
 

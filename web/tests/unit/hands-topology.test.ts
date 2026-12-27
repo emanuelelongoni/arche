@@ -19,6 +19,11 @@ import { far, rim, room, type Traveller } from "../../components/study/hands/top
 import { preimage, value, type Curve } from "../../components/study/hands/top-limits/preimage.ts";
 import { TURN, above, halve, length } from "../../components/study/hands/top-net/polygon.ts";
 import { left, next as further } from "../../components/study/hands/top-separation/cover.ts";
+import { agree, at as valueAt, onlyValue, sameGerm } from "../../components/study/hands/top-sheaves/germs.ts";
+import { FIELDS, SECTORS, differences, written } from "../../components/study/hands/top-sheaves/lamp.ts";
+import { flip, repair, wrong } from "../../components/study/hands/top-sheaves/marks.ts";
+import { EDGES, TRIANGLES, group, sides } from "../../components/study/hands/top-sheaves/pattern.ts";
+import { average, depth, table, turns, weights, type Ends } from "../../components/study/hands/top-sheaves/weights.ts";
 import { SIGHTS, broken, core } from "../../components/study/hands/top-nearness/strip.ts";
 
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -332,4 +337,90 @@ test("sums without an order: the reach of further terms, and its bound for p > 1
         if (p > 1) assert.ok(up - down < m ** (1 - p) / (p - 1));
         else assert.ok(reach(p, signs, m, 100000).up > up + 1);
       }
+});
+
+test("the friends at the lamp: added turns do not change c01 + c12 - c02", () => {
+  FIELDS.forEach((field, which) => {
+    assert.ok(Math.abs(field.lift(300) - field.lift(-60) - 360 * field.turns) < 1e-9);
+    const all = [-2, -1, 0, 1, 2];
+    let fits = 0;
+    for (const n0 of all) for (const n1 of all) for (const n2 of all) {
+      const [p, q, r] = differences(which, [n0, n1, n2]);
+      assert.equal(p + q - r + field.turns, 0);
+      if (!p && !q && !r) fits++;
+    }
+    assert.equal(fits > 0, field.turns === 0);
+    // On a whole joint, and not only at its middle, the difference is the same number of turns.
+    for (const t of [46, 60, 74]) assert.ok(Math.abs(written(which, [1, 0, 0], 1, t) - written(which, [1, 0, 0], 0, t) + 360) < 1e-9);
+  });
+  assert.deepEqual(differences(0, [0, 0, 0]), [0, 0, 1]);
+  assert.deepEqual(SECTORS.map(([a, b]) => b - a), [150, 150, 150]);
+});
+
+test("patterns: the group of a graph, of filled triangles, and of the tetrahedron", () => {
+  const on = (list: number[][]) => EDGES.map((e) => list.some((l) => l.join() === e.join()));
+  const three = on([[0, 1], [1, 2], [0, 2]]);
+  assert.equal(group(three, []).left, 1);
+  assert.equal(group(three, [[0, 1, 2]]).left, 0);
+  const four = on(EDGES.filter(([, j]) => j < 4));
+  assert.equal(group(four, []).left, 3);
+  assert.deepEqual(group(four, TRIANGLES.filter(([, , k]) => k < 4)), { edges: 6, zero: 3, bound: 3, left: 0 });
+  assert.deepEqual(group(EDGES.map(() => true), TRIANGLES), { edges: 10, zero: 4, bound: 6, left: 0 });
+  // Compared with a count over the field with two elements, which gives the same numbers for patterns on five points.
+  for (let m = 0; m < 1024; m += 7) {
+    const now = EDGES.map((_, e) => Boolean(m & (1 << e)));
+    const can = TRIANGLES.filter((t) => sides(t).every((e) => now[e])).filter((_, i) => i % 3 !== 1);
+    let [cocycles, corrections] = [0, new Set<number>()];
+    for (let d = 0; d < 1024; d++) if (!(d & ~m) && can.every((t) => sides(t).reduce((s, e) => s ^ ((d >> e) & 1), 0) === 0)) cocycles++;
+    for (let h = 0; h < 32; h++) corrections.add(EDGES.reduce((s, [i, j], e) => s | (now[e] && ((h >> i) ^ (h >> j)) & 1 ? 1 << e : 0), 0));
+    assert.equal(2 ** group(now, can).left, cocycles / corrections.size);
+  }
+});
+
+test("averages over arcs: weights vanish near the ends, and the differences are the table", () => {
+  for (const ends of [[45, 75, 165, 195, 285, 315], [12, 100, 112, 300, 312, 330]] as Ends[])
+    for (const c of [[0, 0, 1], [2, -1, 0], [1, 1, 2]]) {
+      for (let x = 0; x <= 360; x++) {
+        const [a, w] = [depth(ends, x), weights(ends, x)];
+        const inside = [0, 1, 2].filter((i) => a[i] > 0);
+        assert.ok(inside.length === 1 || inside.length === 2);
+        assert.ok(Math.abs(w.reduce((s, v) => s + v, 0) - 1) < 1e-12);
+        a.forEach((v, i) => v < 1e-9 && assert.equal(w[i], 0));
+        if (inside.length === 2) assert.ok(Math.abs(average(ends, c, inside[1], x) - average(ends, c, inside[0], x) - table(c)[inside[0]][inside[1]]) < 1e-9);
+      }
+      // Follow one angle around the ring: along arc 0, then 1, then 2, and back to arc 0.
+      const g = (i: number, x: number) => average(ends, c, i, x);
+      const j = [(ends[0] + ends[1]) / 2, (ends[2] + ends[3]) / 2, (ends[4] + ends[5]) / 2];
+      const way = g(0, j[0]) - g(0, 0) + (g(1, j[1]) - g(1, j[0])) + (g(2, j[2]) - g(2, j[1])) + (g(0, 360) - g(0, j[2]));
+      assert.ok(Math.abs(way - turns(c)) < 1e-9);
+    }
+});
+
+test("germs: the same on open intervals, and the value alone at their ends and at crossings", () => {
+  const f = [1, 1, 3, 2, 2, 3, 1, 1, 2];
+  const g = [3, 2, 3, 2, 2, 1, 2, 1, 3];
+  assert.deepEqual(agree(f, g), [[2, 4]]);
+  const points = onlyValue(f, g);
+  assert.deepEqual(points.filter(Number.isInteger), [2, 4, 7]);
+  points.forEach((p) => assert.ok(Math.abs(valueAt(f, p) - valueAt(g, p)) < 1e-9 && !sameGerm(f, g, p)));
+  for (let x = 0.5; x < 8; x += 0.5) {
+    const near = [-1e-4, 0, 1e-4].every((h) => Math.abs(valueAt(f, x + h) - valueAt(g, x + h)) < 1e-9);
+    assert.equal(sameGerm(f, g, x), near);
+    assert.equal(sameGerm(f, g, x), agree(f, g).some(([p, q]) => p < x && x < q));
+  }
+  assert.deepEqual([agree(f, f), onlyValue(f, f)], [[[0, 8]], []]);
+});
+
+test("a ring of strips: turning keeps even and odd, and leaves two ways", () => {
+  for (const n of [3, 4, 5, 6]) {
+    const all = upTo(2 ** n).map((m) => upTo(n).map((i) => Boolean(m & (1 << i))));
+    for (const fits of all) {
+      upTo(n).forEach((i) => assert.equal(wrong(flip(fits, i)) % 2, wrong(fits) % 2));
+      const { turned, now } = repair(fits);
+      assert.equal(wrong(now), wrong(fits) % 2);
+      assert.deepEqual(turned.reduce(flip, fits), now);
+      assert.ok(now.slice(0, -1).every(Boolean));
+    }
+    assert.equal(all.filter((s) => wrong(s) % 2).length, 2 ** (n - 1));
+  }
 });

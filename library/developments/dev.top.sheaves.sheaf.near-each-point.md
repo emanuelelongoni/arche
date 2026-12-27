@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-sheaf" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.sheaf.near-each-point/checks/
 mathematics: dev.top.sheaves.sheaf.near-each-point/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: top.built.patching, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -91,6 +92,13 @@ It is a *sheaf* if the following holds whenever open sets $U_i$ with the union $
 The elements of $F(U)$ are called the *sections* of $F$ over $U$.
 :::
 
+
+:::aloud
+$F(U)$ | F of U, the sections over U
+$U_i \cap U_j$ | U i intersected with U j
+$s_a$ | s at a, the germ of s at a
+$F_a$ | F at a, the stalk at a
+:::
 :::note
 *Over nothing.* The empty set is the union of no open sets at all. So the condition says that exactly one section over $\varnothing$ exists. For a sheaf, $F(\varnothing)$ is the group with one element.
 :::
@@ -107,6 +115,8 @@ For a function we can speak of its value at a point. Has a section of a sheaf so
   These two functions have the same germ at $a$, although they part on both sides, farther away. At $b$ they have the same value, but not the same germ.
 
 For continuous functions the germ knows more than the value. The functions $x$ and $0$ have the same value at $0$, but they agree on no open set around $0$. The germ does not know everything either. It does not say how the function goes on.
+
+::live top-sheaves/own-germs
 
 ::drills germs
 

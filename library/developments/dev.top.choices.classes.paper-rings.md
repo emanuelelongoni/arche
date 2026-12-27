@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-local-choices-make" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.choices.classes.paper-rings/checks/
 mathematics: dev.top.choices.classes.paper-rings/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.cech, capability: apply}
@@ -34,6 +35,8 @@ Number the strips $0$, $1$, $2$. Turn strip $1$ if it does not fit to strip $0$.
 
 The even ways give the plain ring: one can choose an upper side for the whole ring. The odd ways give the [*Möbius strip*][^mobius]. Each part of it has an upper side, if one takes only a short part. But no choice of an upper side fits everywhere.
 
+::live top-sheaves/own-ring
+
 [^mobius]: ![mobius]
   A strip whose two ends are to be glued so that the arrows fit. One end needs a half turn. If one walks along the strip once around, one comes back on the other side of the paper.
 
@@ -60,6 +63,12 @@ Let $F$ be a sheaf of abelian groups on a space $X$. An *$F$-torsor* is a sheaf 
 - near each point of $X$ there is a solution, that is, $X$ is a union of open sets $U$ for which $T(U)$ is not empty.
 :::
 
+
+:::aloud
+$t + a$ | t plus a, or t moved by a
+$t - s$ | t minus s, what leads from s to t
+$c(T)$ | c of T, the class of T
+:::
 :::note
 *Without a space.* A non-empty set on which a group acts in this way is a [torsor](/read/dev.grp.actions.torsor.points-without-origin): the points of a plane under shifts, or the hours of the day. There one point is as good as any other, but there is always one. Here there is one near each point, and perhaps none for the whole space.
 :::

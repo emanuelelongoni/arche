@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Everybody gives way
+  ask: 'Continuous real functions $f_{ij}$ obey the rule for three sets. How does an average turn them into differences $g_j - g_i$?'
+  say: 'To follow one $k$, put $g_i = f_{ki}$. This is right, but only where $k$ has written something. So take weights $\chi_k$ with the sum $1$, which are $0$ where $k$ has written nothing, and let $g_i$ be the sum of all $\chi_k f_{ki}$. By the rule for three sets each term contributes $\chi_k f_{ij}$ to $g_j - g_i$, and together they give $f_{ij}$.'
+- part: Weights
+  ask: 'Why must a weight be $0$ near each point outside of its set, and not only there? How does one get such weights in a metric space?'
+  say: 'The function to be weighted may grow without bound at the border, as $\frac 1x$ does at $0$. If the weight is already $0$ near the border, nothing can happen. Let $a_k$ be the distance from the outside of $U_k$, at most $1$, and $a$ the greatest of them. Cut off: take $a_k - \frac12 a$ where it is positive, and else $0$. Then divide by the sum.'
+- part: Where an average is forbidden
+  ask: 'Whole numbers cannot be averaged. What does one get if one does it all the same, on a metric space with a finite open cover?'
+  say: 'The averages $g_i$ are real functions, and where two sets meet they differ by a whole number. So up to whole numbers they are one function, a direction at each point. The table is the obstruction to a continuous angle for this direction. So every table of whole numbers comes from such a problem.'
+- part: The same proof with fractions
+  ask: 'What do fractions with the denominators $6$, $10$ and $15$ have to do with weights on a space?'
+  say: 'The three numbers have no common prime factor, so $1$ is a combination of them, such as $6 + 10 - 15$. The terms are the weights. A weight that is a multiple of $15$ makes the denominator $15$ harmless, as a weight that is $0$ near the border makes a growing function harmless. The calculation is the same.'

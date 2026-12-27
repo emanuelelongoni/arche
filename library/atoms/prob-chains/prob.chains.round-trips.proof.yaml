@@ -23,6 +23,9 @@ source:
 references: []
 proves: prob.chains.round-trips
 requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: What differences on a graph are, and when they come from heights.
 - atom: comb.heights.loops
   capability: apply
   reason: Differences come from heights exactly if they add up to zero along every cycle.

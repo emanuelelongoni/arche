@@ -20,6 +20,12 @@ requires:
 - atom: prob.chains.hitting
   capability: read
   reason: It gives equations for mean times.
+- atom: prob.chains.commute
+  capability: read
+  reason: The time there and back is given by a resistance.
+- atom: comb.spectra.rayleigh
+  capability: read
+  reason: A resistance does not grow when edges are added.
 parts:
 - id: the-false-claim
   title: The false claim

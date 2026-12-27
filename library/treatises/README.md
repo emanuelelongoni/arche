@@ -55,3 +55,11 @@ This is about the first five. The state of the others is in the pull request tha
 - **A simulated beginner** read the pages on a screen. The pictures now follow the sentences where it was lost.
 - **The scenes** were tried in Chromium at 1280 and 390 pixels. Nobody has heard the sound.
 - **No independent review** has taken place.
+
+### `cubes` and `undo`, 28 December 2026
+
+- **Lean.** No claim has a certificate yet. The entries in `certificates/` say what is to be proved.
+- **Two readings** by fresh Opus 5.6 subagents found about seventy points, four of them false or overclaiming sentences of weight. They are mended. A third subagent read the mended sentences and found eight more, which are mended too but not read again.
+- **The scenes' own code** was used to test the counting: MacMahon's product, the determinants and the exchange on small rooms, the trees of a small net, the closure of the animals.
+- **On trust**: the circle in a large hexagon (Cohn, Larsen, Propp).
+- **No independent review** has taken place.

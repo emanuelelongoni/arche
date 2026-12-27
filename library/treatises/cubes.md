@@ -26,7 +26,7 @@ Piles of cubes can be counted like this, and walks beside an abyss, and trees. D
 
 [[#walks]]Now forget the cubes, and go through the hexagon from left to right, only over lozenges that have two upright sides. One comes in over the left one of these and goes out over the right one, and there the next lozenge begins. The left border consists of $c$ upright pieces. So there are $c$ walks. Each step leads half a cube down or half a cube up.
 
-A walk stops only at the right border, for nowhere else has the border an upright piece. And every lozenge with upright sides lies on one of the walks, for one can follow it back to the left. If two of them crossed the same upright piece, they would be one walk, all the way back to the left border, because on each side of a piece lies only one lozenge. *So they do not meet.* They keep their order, and the lowest one also ends lowest, the next one next. The right border lies as much higher or lower as $a$ steps down and $b$ steps up lead, so each walk has $a$ steps down and $b$ steps up.
+A walk stops only at the right border, for nowhere else has the border an upright piece. And every lozenge with upright sides lies on one of the walks, for one can follow it back to the left. If two of them crossed the same upright piece, they would be one walk, all the way back to the left border, because on each side of a piece lies only one lozenge. *So they do not meet.* They keep their order, and the lowest one also ends lowest, the next one next. Each walk has $a+b$ steps, for the hexagon is as many columns wide. And the right border lies as much higher or lower as $a$ steps down and $b$ steps up lead. So each walk has $a$ steps down and $b$ steps up.
 
 These walks know everything. For each small triangle of the hexagon has exactly one upright side. If a walk crosses this side, the triangle belongs to a lozenge of the walk. If no walk does, the side does not lie on the border, for there the walks use up all the pieces. Then the triangle makes a lozenge with its neighbour across that side, and this is one of the light ones. So every way to lead $c$ walks through the hexagon, none meeting another, belongs to exactly one covering with lozenges.
 
@@ -67,7 +67,7 @@ For $n=4$ this is $70-56=14$. [Brackets, trees and polygons](R:dev.comb.paths.ob
 ## All at once
 @ And if there are many walks?
 
-With two walks there was one wrong order of the goals. With three there are five, and with $c$ walks $c!-1$. Walks can meet whether the order of the goals is right or wrong, and so it is no longer enough to take one number from another. Signs have to help.
+With two walks there was one wrong order of the goals. With three there are five, and with $c$ walks $c!-1$. With two walks an exchange always led from the right order to the wrong one, or back. Now it can also lead from one wrong order to another. So it is no longer enough to take one number from another. Signs have to help.
 
 [[others|Another family]] [[exchange|Exchange]]
 
@@ -97,7 +97,7 @@ $$\det A\,\det I=\det A_{11}\det A_{cc}-\det A_{1c}\det A_{c1}.$$ {jacobi}
 
 Now take our table, and call its determinant $D(a,b,c)$. If one strikes out the first row and the first column, or the last ones, one has the table of the room that is one cube lower. If one strikes out the first row and the last column, all $i$ have become larger by one, and it is the table for $a+1$, $b-1$ and $c-1$. In the last case it is the one for $a-1$, $b+1$ and $c-1$. So
 $$\begin{aligned}&D(a,b,c)\,D(a,b,c-2)\\&\quad=D(a,b,c-1)^2\\&\qquad-D(a+1,b-1,c-1)\\&\qquad\quad\cdot D(a-1,b+1,c-1).\end{aligned}$$
-For $c=2$ this is the formula for two walks. And it determines all numbers from those for $c=0$ and $c=1$, because $D(a,b,c-2)$ is not zero: the empty pile is always there. (If $a$ or $b$ becomes $0$, the room has no floor. The table has ones on the diagonal then, and only zeros on one side of it, so its determinant is $1$.) So a formula is right as soon as it obeys the rule, is right for $c=0$ and $c=1$, and gives $1$ if $a$ or $b$ is $0$. Percy MacMahon found one more than a hundred years ago:
+For $c=2$ this is the formula for two walks. And it determines all numbers from those for $c=0$ and $c=1$, because $D(a,b,c-2)$ is not zero: the empty pile is always there. (The rule is meant for $a,b\ge1$ and $c\ge2$. If $a-1$ or $b-1$ is $0$, that room has no floor. The table has ones on the diagonal then, and only zeros on one side of it, so its determinant is $1$.) So a formula is right as soon as it obeys the rule, is right for $c=0$ and $c=1$, and gives $1$ if $a$ or $b$ is $0$. Percy MacMahon found one more than a hundred years ago:
 $$\boxed{\;\prod_{i=1}^a\prod_{j=1}^b\frac{i+j+c-1}{i+j-1}\;}$$ {macmahon}
 If $a$ or $b$ is $0$, there is no factor, and the product counts as $1$. For $c=0$ every factor is $1$. For $c=1$ and a fixed $j$ the factors with $i=1,\dots,a$ cancel up to $\frac{a+j}j$, and the product of these is $\binom{a+b}b$.
 
@@ -126,7 +126,7 @@ And every pile can be taken away cube by cube. As long as there are cubes, take 
 
 For $2\times2\times2$ the table has $12$ rows. For $3\times3\times3$ it has $27$, and it gives $980$ like the small table with three rows. In the large one every term that is not zero is a pile. In the small one a term counts many families of walks at once, and most of these cancel.
 
-If one covers a chessboard with dominoes, such luck fails. Two dominoes that lie side by side can be turned, and then only two squares exchange their partners. So the sign does change. But one can help. Let the rows of the table be the black squares and the columns the white ones, and write the number $i$ with $i^2=-1$ in place of $1$ for each pair of squares that stand one above the other. If two dominoes are turned upright, this gives a factor $i\cdot i=-1$, and the sign is repaired. On a board without holes [such turns lead from every covering to every other](/atom/comb.tilings.flips), and so [the absolute value of the determinant is the number of coverings](/atom/comb.tilings.determinant). For the chessboard it is $12\,988\,816$.
+If one covers a chessboard with dominoes, such luck fails. Two dominoes that lie side by side can be turned, and then only two squares exchange their partners. So the sign does change. But one can help. Let the rows of the table be the black squares and the columns the white ones, and write the number $i$ with $i^2=-1$ in place of $1$ for each pair of squares that stand one above the other. If two dominoes are turned upright, this gives a factor $i\cdot i=-1$, and the sign is repaired. On a board without holes that has as many black squares as white ones [such turns lead from every covering to every other](/atom/comb.tilings.flips), and so [the absolute value of the determinant is the number of coverings](/atom/comb.tilings.determinant). For the chessboard it is $12\,988\,816$.
 
 ## Trees
 @ What else can one choose too freely?

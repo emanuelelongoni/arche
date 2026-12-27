@@ -7,11 +7,11 @@ needs: >-
   Sets, subsets and maps between sets, and what it means that a map can be undone.
 ---
 
-A board of cells, with at least one row, and some of them are painted. *Paint others, or wipe them out.*
+A board of cells, with at least two rows, and some of the cells are painted. *Paint others, or wipe them out.*
 
 [[house|This figure]] [[any|Another one]]
 
-From a choice of columns one easily gets a figure: paint the chosen columns from top to bottom. This step loses nothing, for the columns can be read off again. But most figures did not arise like that. A house does not consist of full columns. For such a figure there is no way back. So which columns belong to it?
+From a choice of columns one easily gets a figure: paint the chosen columns from top to bottom. This step loses nothing, for the columns can be read off again. But not every figure arises like that. A house does not consist of full columns. For such a figure there is no way back. So which columns belong to it?
 
 There is no right answer. But there are two best ones.
 
@@ -19,7 +19,7 @@ There is no right answer. But there are two best ones.
 
 One can cover the figure with as few full columns as possible. For this one needs every column in which *some* cell is painted. Or one can look for the most full columns that fit into the figure. Those are the columns in which *every* cell is painted.
 
-So two of the most common words of our language are the two best ways back over a step that has no way back. What they have in common with round numbers, with the animals that lay eggs, with a rubber band, with words, and with the rule $(a+a')\cdot b=a\cdot b+a'\cdot b$, can be said in one sentence. **A step that cannot be undone may have a best answer from above and a best answer from below. If it has one, the word "best" already says that there is only one, that it respects the order, and how it deals with "and" and "or".**
+So two of the most common words of our language are the two best ways back over a step that has no way back. What they have in common with round numbers, with the animals that lay eggs, with a rubber band, with words, and with the rule $(a+a')\cdot b=a\cdot b+a'\cdot b$, can be said in a few words. **A step that cannot be undone may have a best answer from above and a best answer from below. If it has one, the word "best" already says that there is only one, that it respects the order, and how it deals with "and" and "or".**
 
 ## One sentence
 @ What does "best" mean?
@@ -63,7 +63,7 @@ Here are eight animals and six properties. *Choose some animals.* The duck and t
 $$B\subseteq A'\iff A\subseteq B' ,$$
 for both say the same: every animal in $A$ has every property in $B$. That is our sentence again. Only here more on one side means less on the other, for the more animals one takes, the less they have in common. So let us read the order of the sets of properties backwards, and let $B\le C$ mean that $B$ contains $C$. Now the sentence says $A'\le B\iff A\subseteq B'$. So $A\mapsto A'$ is the best answer from above to the step $B\mapsto B'$.
 
-Everything we know holds here at once. The return brings back at least the ones that set out, $A\subseteq A''$. And what two groups $A$ and $C$ have in common when they are together is what both the one and the other have in common, $(A\cup C)'=A'\cap C'$.
+Everything we know holds here at once. The return brings back at least the ones that set out, $A\subseteq A''$. And what two groups $A_1$ and $A_2$ of animals have in common when they are together is what both the one and the other have in common, $(A_1\cup A_2)'=A_1'\cap A_2'$.
 
 [[#thrice]]*Go, come back, and go again: the third way brings nothing new.* This too holds for all best answers from above. From $p\le G(F(p))$ follows $F(p)\le F(G(F(p)))$. The other way round, $G(q)\le G(q)$ gives $F(G(q))\le q$ for each $q$, and so also for $q=F(p)$. So
 $$F(G(F(p)))=F(p).$$ {thrice}
@@ -148,7 +148,7 @@ A board with the columns $A$ and the rows $B$, and each cell has a colour from $
 
 [[#apart]]Or take hold of the columns. Each of them is a strip with a colour for each row, so it is a map from $B$ to $C$. The board is a list of such strips, a map from $A$ to $C^B$. Nothing has changed but the grip:
 $$\text{maps }A\times B\to C\;\longleftrightarrow\;\text{maps }A\to C^B .$$ {curry}
-So $A\mapsto A\times B$ is left adjoint to $C\mapsto C^B$. For finite sets one can count both sides, and there is an old rule for powers: $c^{ab}=(c^b)^a$.
+If one changes the colours by a map, or lets the columns come from another set, both sides change in the same way. So $A\mapsto A\times B$ is left adjoint to $C\mapsto C^B$. For finite sets one can count both sides, and there is an old rule for powers: $c^{ab}=(c^b)^a$.
 
 In a language in which functions may be values one can always do this. A function of two things is a function of the first, which gives a function of the second. And the board at the very beginning was one of these. With the two colours *painted* and *not painted*, $C^B$ is the set of all subsets of $B$, and a figure is a list of such subsets, one for each column.
 

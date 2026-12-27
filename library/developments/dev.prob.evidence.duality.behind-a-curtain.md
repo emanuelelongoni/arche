@@ -7,7 +7,7 @@ checks: dev.prob.evidence.duality.behind-a-curtain/checks/
 mathematics: dev.prob.evidence.duality.behind-a-curtain/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Somebody thinks of a number and does not tell you which. Behind a curtain two fair coins are tossed, independently. For each coin you are told a result: the number plus $1$ if the coin shows heads, and the number minus $1$ if it shows tails.
@@ -81,10 +81,12 @@ The whole proof is that $\theta \in C(x)$ and $x \in A_\theta$ are two ways to s
 :::pause no
 The largest ticket was $30$, and the list goes from $30$ to $61$. Does this mean that $N$ now lies between $30$ and $61$ with the chance $0.95$?
 +++
-It does not follow. It is the same mistake as saying "three quarters" after $7$ and $9$. The number $N$ is not random in this model. It lies in the list or not, and the model gives no chance for it. The promise of at least $0.95$ belongs to the method: if one draws again and again, independently and from whatever boxes, and makes the list each time, then in the long run at least about $95$ of $100$ lists contain the number of their box.
+It does not follow. It is the same mistake as saying "three quarters" after $7$ and $9$. The number $N$ is not random in this model. It lies in the list or not, and the model gives no chance for it. The promise of at least $0.95$ belongs to the method: if one draws again and again, independently and from whatever boxes, and makes the list each time, then the share of the lists that contain the number of their box [does not stay below $0.95$ by more than one likes][^share].
 :::
 
-The sentence about $N$ is not nonsense. One can make a model in which it has a meaning: somebody chooses the box at random, and one knows with which chances. Then there is a chance for $N$, given the draw. But it depends on how the box was chosen, and in general it is not $0.95$.
+[^share]: Name any number below $0.95$. With the chance $1$ the share lies above it from some draw on. For let each list fail with a chance of at most $0.05$. Spoil some of the good lists by an additional independent accident, so that each fails with the chance $0.05$ exactly. Now the law of large numbers holds, and the share of the unspoilt lists tends to $0.95$. The true share is never smaller.
+
+The sentence about $N$ is not nonsense. One can make a model in which it has a meaning: somebody chooses the box at random, and one knows with which chances. If this gives some positive chance to the boxes with at least $30$ tickets, then there is a chance for $N$, given the draw. But it depends on how the box was chosen, and in general it is not $0.95$.
 
 How far the promise can be from the data is shown by a method that nobody would use.
 
@@ -127,9 +129,9 @@ How likely is it that $m$ lies between the smallest and the largest of six obser
 :::
 
 [^six]: ![six]
-  Each observation tosses a fair coin: left or right of the median. Only if all coins agree does the interval miss it.
+  Each observation tosses a fair coin: left or right of the median. Only if all coins agree does the interval miss it. That an observation is equal to $m$ has the chance $0$, and we leave this case out.
 
-*From the smallest to the largest of six observations* is a confidence interval for the median with a level above $0.95$, for every continuous law. Here the level is exact, and one did not have to say which continuous law it is. That the observations are independent was needed: six copies of one observation would never have $m$ between them. The trick is the one that is behind most exact intervals: find something whose chance is the same for all parameters. Here it is the number of the observations below $m$.
+*From the smallest to the largest of six observations* is a confidence interval for the median with a level above $0.95$, for every continuous law. Here the level is exact, and one did not have to say which continuous law it is. That the observations are independent was needed: six copies of one observation have $m$ between them with the chance $0$. The trick is the one that is behind most exact intervals: find something whose chance is the same for all parameters. Here it is the number of the observations below $m$.
 
 ::drills intervals
 
@@ -148,7 +150,7 @@ For each parameter $\theta$ let $p_\theta$ be a random variable, a measurable fu
 
 (b) If $p_\theta(x) > \beta$, then $p_\theta(x) > \alpha$. Who promises more, and uses the same $p_\theta$, gives a longer list, or at least not a shorter one.
 
-(c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. If $\theta$ is the true parameter, an empty list can occur only if $p_\theta(X) \le \alpha$, and this has at most the chance $\alpha$, whichever $\theta$ it is. If $\alpha$ is small, then either something rare has happened, or the model is wrong.
+(c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. Whichever $\theta$ is the true parameter, an empty list means in particular that $p_\theta(X) \le \alpha$ has happened, and this event has at most the chance $\alpha$. If $\alpha$ is small, then either something rare has happened, or the model is wrong.
 :::
 
 :::recall guess
@@ -199,7 +201,7 @@ Let $K$ be the number of observations below $m$. Which law does it have, and whi
 +++
 (a) With the chance $1$ no observation is equal to $m$ and no two are equal. Let $K$ be the number of the observations below $m$. It is distributed like the number of heads in $n$ tosses of a fair coin. The condition says $2 \le K \le n - 2$. So the chance is $1 - 2 \cdot \frac{1 + n}{2^n}$.
 
-(b) One needs $\frac{1+n}{2^{n-1}} \le 0.05$. For $n = 8$ it is $\frac{9}{128} \approx 0.07$, and for $n = 9$ it is $\frac{10}{256} \approx 0.04$. For larger $n$ it becomes smaller. So $n = 9$.
+(b) One needs $\frac{1+n}{2^{n-1}} \le 0.05$. For $n = 8$ it is $\frac{9}{128} \approx 0.07$, and for $n = 9$ it is $\frac{10}{256} \approx 0.04$. From $n$ to $n + 1$ the number $\frac{1+n}{2^{n-1}}$ is multiplied by $\frac{n+2}{2(n+1)} < 1$, so it becomes smaller at each step. So $n = 9$.
 
 (c) The interval never becomes shorter with a new observation, and it becomes longer whenever a new extreme appears. With a thousand observations it reaches from one extreme to the other. One can cut off very many observations at both ends and still keep the level $0.95$. This gives a shorter interval for the same data. Suppose that the median is unique, and that the share of the data that remains on each side of the middle goes to $0$. Then the ends converge to the median with the chance $1$: for each $\varepsilon > 0$ less than one half of the law lies below $m - \varepsilon$, and less than one half above $m + \varepsilon$, and by the law of large numbers the same holds for the data from some $n$ on, with a fixed margin.
 :::

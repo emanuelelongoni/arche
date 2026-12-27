@@ -7,7 +7,7 @@
   say: 'Take all parameters that the observation does not reject. In the table with a row for each parameter and a column for each observation, the tests are the rows and the lists are the columns. The list contains the true $\theta$ exactly if the observation lies in the marked part of the row $\theta$. If each row has at least the chance $1 - \alpha$ for its own parameter, this holds for the true one too.'
 - part: 'What the list does not say'
   ask: 'The list for the largest ticket $30$ goes from $30$ to $61$. Why is it wrong to conclude that $N$ lies in it with the chance $0.95$?'
-  say: 'In this model $N$ is fixed and not random, so the model gives no chance for it. The level is a promise of the method: whatever box is the true one, the lists contain its number with at least the chance $0.95$. A chance for $N$ after the draw needs one more assumption, namely how the box was chosen.'
+  say: 'In this model $N$ is fixed and not random, so the model gives no chance for it. The level is a promise of the method: whatever box is the true one, the lists contain its number with at least the chance $0.95$. A chance for $N$ after the draw needs one more assumption, namely with which chances the box was chosen, and boxes with at least $30$ tickets must have some chance.'
 - part: 'It never happened'
   ask: 'In $n$ independent trials with the same chance $\theta$ of a failure nothing has failed. What can one say about $\theta$, and what not?'
   say: 'All $\theta \ge \frac3n$ are excluded at the level $0.95$, because $(1-\theta)^n \le e^{-n\theta} \le e^{-3} < 0.05$. That $\theta$ is $0$ does not follow. A small positive chance often lets $n$ trials pass without a failure.'

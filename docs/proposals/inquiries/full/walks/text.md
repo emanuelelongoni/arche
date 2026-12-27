@@ -211,7 +211,7 @@ What do you see? Then try to say why it is strange.
 +++ Ours
 All bars tend to the same height, $1$. The house on the opposite side is visited as often as the one next door.
 
-It is strange because in half of all cases a round never sees the opposite half of the ring. The neighbours are reached far more often. So those rare rounds that reach the far house must visit it many times.
+It is strange because in at least half of all cases a round never sees the opposite half of the ring. The neighbours are reached far more often. So those rare rounds that reach the far house must visit it many times.
 :::
 
 ## Read the way backwards

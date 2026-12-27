@@ -13,6 +13,7 @@
 | Nothing between 0 and 1 | How does one prove that a number is not a fraction? | `irrational` | about 9,500 | 39 | 7 |
 | The sum of its parts | When is a thing as large as its parts together? | `measure` | about 11,000 | 35 | 8 |
 | The crossing | Can a list be complete? | `one-argument` | about 11,000 | 33 | 7 |
+| The price of a turn | Which turns can live together? | `rotations` | about 11,800 | 32 | 10 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 
 A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.

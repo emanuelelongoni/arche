@@ -5,6 +5,7 @@ import { Scrub } from "../kit";
 import { Up } from "../grp-permutations/draw";
 import { gcd, round, upTo } from "../grp-permutations/perm";
 import { modulo } from "./orders";
+import { Raised } from "./raised";
 import { counted, nameOf, turned } from "./small";
 import "./classification.css";
 
@@ -80,7 +81,7 @@ export default function Outside() {
                 )}
               </p>
               <p>
-                With this rule for a, b<Up>2</Up> can be {(r * r) % n === 1 ? upTo(n).filter((k) => (r * k) % n === k).map((k) => (k > 1 ? `a${[...String(k)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]).join("")}` : k ? "a" : "e")).join(" or ") : "nothing at all"}.
+                With this rule for a, b<Up>2</Up> can be <Raised>{(r * r) % n === 1 ? upTo(n).filter((k) => (r * k) % n === k).map((k) => (k > 1 ? `a^${k}` : k ? "a" : "e")).join(" or ") : "nothing at all"}</Raised>.
               </p>
             </>
           )}

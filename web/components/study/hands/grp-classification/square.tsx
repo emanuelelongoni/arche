@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Choose } from "../kit";
 import { Tap } from "../grp-permutations/draw";
 import { round, upTo } from "../grp-permutations/perm";
+import { Raised } from "./raised";
 import { around, generator, orderOf, powerOf } from "./orders";
 import "./classification.css";
 
@@ -57,7 +58,7 @@ export default function Square() {
                 b² inverts a. This is F<sub>{4 * l}</sub>. For t = {back} one runs round the same square the other way, and gets the same group.
               </>
             )}
-            {!good && `b⁴ = e must leave a alone. But to multiply four times by t is to multiply by ${powerOf(t, 4, l)}. So no b of order 4 does this.`}
+            {!good && <Raised>{`b^4 = e must leave a alone. But to multiply four times by t is to multiply by ${powerOf(t, 4, l)}. So no b of order 4 does this.`}</Raised>}
           </p>
           <p>
             Among the {l - 1} points on the circle there is {four ? "a square" : "no square"}, since 4 {four ? "divides" : "does not divide"} {l - 1}. So for groups with {4 * l} elements and a cyclic subgroup of order 4 there are {four ? "three" : "two"} possibilities.

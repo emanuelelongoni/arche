@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Choose } from "../kit";
 import { list } from "../grp-permutations/draw";
+import { Raised } from "./raised";
 import { SMALL, counted } from "./small";
 import "./classification.css";
 
@@ -57,7 +58,7 @@ export default function Compare() {
           {two.map((i) => SMALL[n][i][2] && (
             <p key={i}>
               {SMALL[n][i][0]} is {SMALL[n][i].at(2)?.toString().startsWith("the") ? "the group of " : ""}
-              {SMALL[n][i][2]}.
+              <Raised>{`${SMALL[n][i][2]}.`}</Raised>
             </p>
           ))}
           <p>{n === 16 ? "Among the fourteen groups there are seven pairs in which all orders agree. No two groups agree in everything in the table." : `The orders alone tell the ${WORDS[SMALL[n].length]} groups with ${n} elements apart.`}</p>

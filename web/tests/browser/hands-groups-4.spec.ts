@@ -21,7 +21,7 @@ test("two groups are compared, and an order is pressed in the sieve", async ({ p
   const sieve = page.locator(".plate", { has: page.locator(".sieve") });
   const box = (await sieve.locator(".sieve").boundingBox())!;
   await sieve.locator(".sieve").click({ position: { x: (box.width * 19.5) / 20, y: (box.height * 2.5) / 10 } });
-  await expect(sieve).toContainText("60 = 2² · 3 · 5: no test says no.");
+  await expect(sieve).toContainText("60 = 22 · 3 · 5: no test says no.");
   await sieve.getByRole("slider", { name: "The order" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(sieve).toContainText("61: test 1 says no.");

@@ -4,12 +4,13 @@ import { useRef, useState } from "react";
 import { Scrub, place } from "../kit";
 import { upTo } from "../grp-permutations/perm";
 import { factors, tested } from "./orders";
+import { Raised } from "./raised";
 import "./classification.css";
 
 const TO = 200;
 const ALL = upTo(TO + 1).map((n) => (n > 1 ? tested(n) : null));
 const KEY = [1, 2, 3, 4, 0].map((t) => [t, ALL.filter((v) => v?.test === t).length] as const);
-const times = (n: number) => factors(n).map(([p, a]) => `${p}${a > 1 ? [...String(a)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]).join("") : ""}`).join(" · ");
+const times = (n: number) => factors(n).map(([p, a]) => `${p}${a > 1 ? `^${a}` : ""}`).join(" · ");
 const half = (k: number) => upTo(k).reduce((x, i) => x * (i + 1), 1) / 2;
 
 /** The numbers up to two hundred, each with the first test that it does not pass. */
@@ -50,7 +51,7 @@ export default function Sieve() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.5em" } as React.CSSProperties}>
         <p className="big">
           {n}
-          {times(n) !== String(n) && ` = ${times(n)}`}: {v.test ? `test ${v.test} says no.` : "no test says no."}
+          {times(n) !== String(n) && <Raised>{` = ${times(n)}`}</Raised>}: {v.test ? `test ${v.test} says no.` : "no test says no."}
         </p>
         <p>
           {v.test === 0 && "This does not mean that there is a simple group. It means that one has to look more closely."}

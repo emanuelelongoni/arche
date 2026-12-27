@@ -148,7 +148,7 @@ $\mu_T$ divides $\chi_T$: this is [the theorem of Cayley and Hamilton](/read/dev
 
 A dictionary proves nothing. But often one proof works on both sides, because in both rings [one can divide with remainder](/read/dev.lin.annihilate.equation.one-more-than-itself). *Then one proves one theorem about modules, and reads it twice.*
 
-At the beginning of this inquiry [two proofs stood side by side](/read/dev.lin.annihilate.equation.one-more-than-itself), one about an element of a group and one about an operator. Now they have one trunk. Let $R$ be $\mathbb{Z}$ or $K[t]$, and let $x$ be an element of a module over $R$ with $r\,x = 0$ for some $r \ne 0$. In a finite group there is always such an $r$, because the multiples $x, 2x, 3x, \dots$ cannot all be different. In finite dimension there is one, because the vectors $v, Tv, T^2v, \dots$ cannot all be independent.
+Earlier [two proofs stood side by side](/read/dev.lin.annihilate.equation.one-more-than-itself), one about an element of a group and one about an operator. Now they have one trunk. Let $R$ be $\mathbb{Z}$ or $K[t]$, and let $x$ be an element of a module over $R$ with $r\,x = 0$ for some $r \ne 0$. In a finite group there is always such an $r$, because the multiples $x, 2x, 3x, \dots$ cannot all be different. In finite dimension there is one, because the vectors $v, Tv, T^2v, \dots$ cannot all be independent.
 
 ::proofs one-trunk
 

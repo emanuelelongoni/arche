@@ -85,7 +85,8 @@ theorem conditions {r : ℕ} (c : Circuit n r) (a : Cube n) (k : ℕ) (hk : k + 
       refine ⟨fun h i hi => ?_, fun h => ⟨fun i hi => h i (by omega), h _ (by simp)⟩⟩
       rcases Nat.lt_or_ge i (k + 2) with h' | h'
       · exact h.1 i h'
-      · obtain rfl : i = ⟨k + 2, by omega⟩ := Fin.ext (by simp; omega)
+      · have e : i = ⟨k + 2, by omega⟩ := Fin.ext (by simp; omega)
+        rw [e]
         exact h.2
 
 /-- Step 2. One change costs at most `n` gates: `n - 1` for the function that is `1` only at `a`,
@@ -129,5 +130,4 @@ theorem staircase (n : ℕ) (hn : 5 ≤ n) (s : ℕ) (h1 : 1 ≤ s) (hs : (s : �
   have := Nat.find_spec ex
   rwa [hj] at this
 
-#print axioms staircase
 end Arche.Lessons.Next.N13LowerB.Staircase

@@ -85,13 +85,14 @@ theorem number_eq_iff (x y : Cube (k + 2 ^ k)) :
   constructor
   · intro h j
     have h1 := congrArg (fun a : Fin (2 ^ k) => (a : ℕ).testBit j.rev) h
-    simpa [number, Nat.testBit_ofBits_lt] using h1
+    simp only [number, Nat.testBit_ofBits_lt _ _ j.rev.2, Fin.eta, Fin.rev_rev] at h1
+    exact h1
   · intro h
     simp only [number, h]
 
 /-- Read the first `k` bits and then the bit `y_a`. -/
 theorem few_questions (k : ℕ) : D (address k) ≤ k + 1 := by
-  let t : Tree (k + 2 ^ k) := ask ((List.finRange k).map (Fin.castAdd (2 ^ k)))
+  let t : Query.Tree (k + 2 ^ k) := ask ((List.finRange k).map (Fin.castAdd (2 ^ k)))
     (fun a => .node (Fin.natAdd k (number a)) (.leaf false) (.leaf true)) fun _ => false
   have ht : t.Computes (address k) := fun x => by
     simp only [t, ask_eval, Tree.eval]
@@ -132,7 +133,7 @@ theorem every_bit (k : ℕ) (i : Fin (k + 2 ^ k)) : Matters (address k) i := by
     simp [change]
 
 /-- Fewer questions are not enough. -/
-theorem lower (k : ℕ) (hk : 1 ≤ k) : k + 1 ≤ D (address k) := by
+theorem lower (k : ℕ) : k + 1 ≤ D (address k) := by
   by_contra h
   have h1 := all_matter (address k) (every_bit k)
   have h2 : 2 ^ D (address k) ≤ 2 ^ k := Nat.pow_le_pow_right two_pos (by omega)
@@ -145,8 +146,8 @@ theorem address_example :
     (∀ k : ℕ, 1 ≤ k → (∀ i, Matters (address k) i) ∧ D (address k) = k + 1) ∧
     (6 + 2 ^ 6 = 70 ∧ D (address 6) = 7) ∧
     ∀ (n : ℕ) (f : Cube n → Bool), (∀ i, Matters f i) → Real.logb 2 (n + 1) ≤ D f := by
-  have h : ∀ k : ℕ, 1 ≤ k → D (address k) = k + 1 := fun k hk =>
-    le_antisymm (few_questions k) (lower k hk)
+  have h : ∀ k : ℕ, 1 ≤ k → D (address k) = k + 1 := fun k _ =>
+    le_antisymm (few_questions k) (lower k)
   refine ⟨fun k hk => ⟨every_bit k, h k hk⟩, ⟨by norm_num, h 6 (by norm_num)⟩, fun n f hf => ?_⟩
   rw [Real.logb_le_iff_le_rpow (by norm_num) (by positivity), Real.rpow_natCast]
   exact_mod_cast all_matter f hf

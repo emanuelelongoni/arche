@@ -81,14 +81,15 @@ theorem card_gates (c : Wide n m) : (univ.filter (IsGate c)).card = c.size := by
     have h : ((univ.map Fin.castSuccEmb).filter (IsGate (c.snoc e))).card = c.size := by
       rw [← ih, Finset.filter_map, Finset.card_map]
       congr 1
-      ext i; simp
+      ext i
+      exact Finset.mem_filter.trans (by simp)
     rw [Wide.size]
     split_ifs with hg
     · rw [Finset.card_cons, h, (isGate_last c e).1 hg]
     · have : e.gates = 0 := by
         rw [isGate_last] at hg
         cases e <;> simp_all [Entry.gates]
-      rw [h, this]
+      rw [h, this, Nat.add_zero]
 
 /-- Up to negations each entry is a constant or a variable, or a gate of the same depth. -/
 theorem up_to_neg (c : Wide n m) (i : Fin m) :
@@ -135,20 +136,20 @@ theorem gate (c : Wide n m) (j : Fin m) (hj : IsGate c j) :
         refine ⟨by simp [Entry.depth], U.map Fin.castSuccEmb, ?_, .inl fun x => by
           simp [Entry.val]⟩
         intro u hu
-        obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hu
-        simpa [Entry.depth] using Finset.le_sup (f := c.depths) hu
+        obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hu
+        simpa [Entry.depth] using Finset.le_sup (f := c.depths) hw
       | disj U =>
         refine ⟨by simp [Entry.depth], U.map Fin.castSuccEmb, ?_, .inr fun x => by
           simp [Entry.val]⟩
         intro u hu
-        obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hu
-        simpa [Entry.depth] using Finset.le_sup (f := c.depths) hu
+        obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hu
+        simpa [Entry.depth] using Finset.le_sup (f := c.depths) hw
     · intro hj
       obtain ⟨h1, U, h2, h3⟩ := ih j (by simpa using hj)
       refine ⟨by simpa using h1, U.map Fin.castSuccEmb, ?_, by simpa using h3⟩
       intro u hu
-      obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hu
-      simpa using h2 u hu
+      obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hu
+      simpa using h2 w hw
 
 theorem simple_of_depth_zero (c : Wide n m) (i : Fin m) (hi : c.depths i = 0) :
     Simple fun x => c.val x i := by
@@ -243,7 +244,8 @@ theorem conjunction {h : Cube n → Bool} (ha : Alternating h) {ι : Type}
   have h1 := (hv x).1 hx u hu
   have h2 := (hv y).1 hy u hu
   rw [hb] at h1 h2
-  exact (Bool.xor_left_inj (x := b)).1 (h1.trans h2.symm)
+  revert h1 h2
+  cases x i <;> cases y i <;> cases b <;> simp
 
 theorem step2 (hn : 2 ≤ n) {h : Cube n → Bool} (ha : Alternating h) (c : Wide n m) (b : Bool)
     (u : Fin m) (hu : c.depths u ≤ 1) (hvh : ∀ x, part c b u x = true → h x = true) :
@@ -255,8 +257,10 @@ theorem step2 (hn : 2 ≤ n) {h : Cube n → Bool} (ha : Alternating h) (c : Wid
     left
     refine no_disjunction hn ha {()} (fun _ => part c b u) (fun _ _ => ?_) (by simp) hvh
     cases b
-    · simpa [part] using hs
-    · simpa [part] using hs.not
+    · rw [show part c false u = fun x => c.val x u from funext fun x => by simp [part]]
+      exact hs
+    · rw [show part c true u = fun x => !c.val x u from funext fun x => by simp [part]]
+      exact hs.not
   · have hp : ∀ x, part c b u x = xor (c.val x j) (xor b₀ b) := fun x => by
       rw [part, hv x, Bool.xor_assoc]
     obtain ⟨-, U, hU, hg⟩ := gate c j hj

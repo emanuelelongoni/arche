@@ -74,14 +74,14 @@ theorem reach_change (t : Tree n) (l : Leaf t) (i : Fin n) (hi : i ∉ onPath t 
     rcases l with l | l
     · simp only [onPath, Sum.elim_inl, Finset.mem_insert, not_or] at hi
       cases hj : x j
-      · simp only [reach, hj, change_other x (Ne.symm hi.1), Bool.false_eq_true, ite_false] at hx ⊢
-        exact congrArg _ (h₀ l hi.2 (Sum.inl_injective hx))
+      · simp only [reach, hj, change_other x (Ne.symm hi.1), Bool.false_eq_true] at hx ⊢
+        exact congrArg Sum.inl (h₀ l hi.2 (Sum.inl_injective hx))
       · simp [reach, hj] at hx
     · simp only [onPath, Sum.elim_inr, Finset.mem_insert, not_or] at hi
       cases hj : x j
       · simp [reach, hj] at hx
-      · simp only [reach, hj, change_other x (Ne.symm hi.1), ite_true] at hx ⊢
-        exact congrArg _ (h₁ l hi.2 (Sum.inr_injective hx))
+      · simp only [reach, hj, change_other x (Ne.symm hi.1)] at hx ⊢
+        exact congrArg Sum.inr (h₁ l hi.2 (Sum.inr_injective hx))
 
 /-- Step 1. The two terms of a pair are `1` and `-1`. -/
 theorem sign_change (x : Cube n) (i : Fin n) :
@@ -143,8 +143,14 @@ theorem step2 (f : Cube n → Bool) (h : e f ≠ 0) : D f = n := by
 /-- Step 3. A sum of an odd number of terms `1` and `-1` is odd. -/
 theorem step3 (f : Cube n → Bool) (h : Odd (univ.filter fun x => f x = true).card) : e f ≠ 0 := by
   have h1 : ∀ s : Finset (Cube n), Odd (∑ x ∈ s, (-1 : ℤ) ^ ones x) ↔ Odd s.card := fun s => by
-    rw [Finset.odd_sum_iff_odd_card_odd, Finset.filter_true_of_mem]
-    exact fun x _ => Odd.pow (by decide)
+    have h2 : ∀ x : Cube n, Odd ((-1 : ℤ) ^ ones x) := fun x => Odd.pow (by decide)
+    induction s using Finset.cons_induction with
+    | empty => simp
+    | cons a s ha ih =>
+      have h3 := ih
+      rw [Finset.sum_cons, Finset.card_cons, Int.odd_add, Nat.odd_add_one, ← Int.not_odd_iff_even]
+      have h4 := h2 a
+      tauto
   intro h0
   have h2 := (h1 _).2 h
   rw [e] at h0

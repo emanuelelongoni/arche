@@ -57,10 +57,6 @@ $g - 1$ has degree $d$, so it has at most [$d$ zeros][^zeros]. The same holds fo
 
 Now let $f = gh$ have degree $n$, where neither factor is $\pm1$. Where $\lvert f(m) \rvert$ is a prime number, $g(m)$ or $h(m)$ is $\pm1$. If a factor is constant, it never has the value $\pm1$. So this happens for at most $2 \deg g + 2 \deg h = 2n$ integers $m$.
 
-:::aloud
-$\lvert f(m) \rvert$ | the absolute value of f at m
-:::
-
 :::atom ring.factoring.prime-values | More than $2n$ prime values
 Let $f$ be a polynomial with integer coefficients of degree $n \ge 1$. If $\lvert f(m) \rvert$ is a prime number for more than $2n$ integers $m$, then $f$ is irreducible.
 :::

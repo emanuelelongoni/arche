@@ -80,10 +80,6 @@ Let $R$ be a ring. If $k1 = 0$ for some whole number $k \ge 1$, the least such $
 
 On the clock with $n$ hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$. This ring, $\mathbb{Z}/n$, has characteristic $n$, and the integers have characteristic $0$. Take the pairs of an hour from the clock with four hours and an hour from the clock with six, with sums and products place by place. They have characteristic $12$, since $k(1, 1) = 0$ asks for $4 \mid k$ and $6 \mid k$. If the characteristic $c$ is not $0$, it is the [order of the element $1$ in the group of the addition](/read/dev.grp.foundations.order-of-power.come-back), and so the numbers $k$ with $k1 = 0$ are its multiples:
 
-:::aloud
-$4 \mid k$ | four divides k
-:::
-
 :::atom ring.characteristic.divisibility | Which multiples of one are zero?
 Let $R$ be a ring of characteristic $c$ and $n$ an integer. Then $n1 = 0$ if and only if $c$ divides $n$. If $c = 0$, this means $n = 0$.
 :::

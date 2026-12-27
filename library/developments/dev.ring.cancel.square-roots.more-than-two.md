@@ -82,11 +82,6 @@ It is best to look at $a$ as something that acts. It moves every element $x$ of 
 Let $a$ be an element of a ring $R$. The map $x \mapsto ax$ from $R$ to $R$ is injective if and only if there is no $x \ne 0$ with $ax = 0$.
 :::
 
-:::aloud
-$x \mapsto ax$ | x goes to a x
-$\mathbb{Z}/8$ | Z mod eight
-:::
-
 The same holds for $x \mapsto xa$, with the products in the other order. And to divide by $a$? One asks for a $b$ with $ab = 1$ and $ba = 1$. Such a $b$ is the *inverse* of $a$, and an element that has one is called a *unit*. Whoever has $b$ can cancel: from $ax = ay$ one gets $bax = bay$, which is $x = y$. The converse is false. [Here are three elements:][^three]
 
 | | can be cancelled | can be inverted |

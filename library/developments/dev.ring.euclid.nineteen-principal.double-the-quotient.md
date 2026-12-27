@@ -11,11 +11,6 @@ assumes: []
 
 Let $\theta = \tfrac12(1 + \sqrt{-19})$. It satisfies [$\theta^2 = \theta - 5$][^half]. Let $R$ be the ring of all numbers $a + b\theta$ with integers $a$ and $b$.
 
-:::aloud
-$\theta$ | theta
-$\sqrt{-19}$ | the square root of minus nineteen
-:::
-
 [^half]: That is why the half is allowed: $\theta$ is a zero of a polynomial with integer coefficients and leading coefficient $1$. [Which numbers deserve to be called whole?](/read/dev.nt.whole.powers.which-numbers-are-whole)
 
 Try to divide $\theta$ by $2$ with a remainder in $R$. Every remainder $\theta - 2q$ has an absolute value greater than $2$. So no remainder is smaller than the divisor.

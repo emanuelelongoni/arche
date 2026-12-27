@@ -104,11 +104,6 @@ What does a prime factor do to the direction?
 - Multiplication by $i$ is a quarter of a turn, and every unit is a power of $i$. And $1 + i$ gives an eighth. As $(1 + i)^2 = 2i$, the units have the directions of powers of $1 + i$, so [there are eight directions][^rays] here in all.
 - For a prime number $p$ with the remainder $1$ modulo $4$ we choose one of its two factors and call it $\pi_p$. Let $\pi_5 = 2 + i$, $\pi_{13} = 3 + 2i$, $\pi_{17} = 4 + i$, and for the others any choice will do. The other factor is the mirror image $\overline{\pi_p}$. It has the same angle with the other sign, since $\pi_p \overline{\pi_p} = p$ is positive. So it has the direction of $\pi_p^{-1}$.
 
-:::aloud
-$\pi_p$ | pi sub p
-$\overline{\pi_p}$ | pi sub p, bar
-:::
-
 [^rays]: ![rays]
   On the left the directions of the powers of $1 + i$. On the right those of the first forty powers of $2 + i$. No two of these are equal.
 

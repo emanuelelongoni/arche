@@ -33,11 +33,6 @@ $$\begin{aligned} \cos t &= \tfrac12(u + u^{-1}) , \\ \sin t &= \tfrac1{2i}(u - 
 
 So every function in $T$ is a finite sum of terms $c_ku^k$ with complex numbers $c_k$, where $k$ may be negative. As the function is real, [$c_{-k}$ is the complex conjugate of $c_k$][^real]. The largest $k$ with $c_k \ne 0$ is called the *degree* of the function. For example, $\sin t$ has degree $1$, and $\sin 2t = \tfrac1{2i}(u^2 - u^{-2})$ has degree $2$. A constant other than $0$ has degree $0$. The function $0$ has no degree.
 
-:::aloud
-$c_{-k}$ | c minus k
-$\sum c_ku^k$ | the sum of all c k times u to the k
-:::
-
 [^real]: The conjugate of $\sum c_ku^k$ is $\sum \overline{c_k}u^{-k}$. If the function is real, both are equal, and then the coefficients are equal, as we shall see in a moment. Conversely, every such sum is in $T$, since it is a sum of terms $a \cos kt + b \sin kt$, and $\cos kt$ and $\sin kt$ can be written with $\cos t$ and $\sin t$: multiply out $(\cos t + i \sin t)^k$.
 
 :::pause

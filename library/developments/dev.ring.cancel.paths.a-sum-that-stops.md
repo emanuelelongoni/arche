@@ -66,11 +66,6 @@ Check it: $f' = 3x^2 + 6x + 6$. No integral was needed.
 
 Back to the arrows. What is $A^2$? Write $A_{ij}$ for the entry of $A$ in row $i$ and column $j$. The entry of $A^2$ in row $i$ and column $j$ is the sum of the products $A_{iv}A_{vj}$ over all points $v$. Such a product is $1$ if there is an arrow from $i$ to $v$ and one from $v$ to $j$, and otherwise it is $0$. So the sum counts the points through which one can go from $i$ to $j$ in two steps.
 
-:::aloud
-$A_{ij}$ | A i j
-$(1 - A)^{-1}$ | the inverse of one minus A
-:::
-
 :::pause
 What does $A^k$ count? How does one get from $k$ to $k + 1$?
 +++
@@ -128,10 +123,6 @@ But one sees what the inverse ought to be: $1 + x + x^2 + x^3 + \cdots$. What is
 Let $R$ be a commutative ring. A *power series* over $R$ is a sequence $a_0, a_1, a_2, \dots$ of elements of $R$, written $a_0 + a_1x + a_2x^2 + \cdots$. Sums are taken place by place, and the product with $b_0 + b_1x + b_2x^2 + \cdots$ has at the place $x^n$ the coefficient
 
 $$a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0 .$$
-:::
-
-:::aloud
-$a_0 + a_1x + a_2x^2 + \cdots$ | a zero plus a one x plus a two x squared, and so on
 :::
 
 Each coefficient of a product is a finite sum. Nobody puts a number in place of $x$, and nobody asks whether anything converges. The power series form [a commutative ring](/atom/ring.seq.series.ring), and in it

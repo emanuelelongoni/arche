@@ -11,10 +11,6 @@ assumes: []
 
 Let $\mathbb{Z}[X]$ be the ring of all polynomials with integer coefficients. In it $2$ and $X$ have nothing in common: only $1$ and $-1$ divide both of them.
 
-:::aloud
-$\mathbb{Z}[X]$ | Z X
-:::
-
 For two integers without a common divisor other than $\pm1$, such as $5$ and $7$, one can always write $1$ as a combination, $1 = 3 \cdot 5 - 2 \cdot 7$. Here this is impossible. In $2f + Xg$, with $f$ and $g$ in $\mathbb{Z}[X]$, the constant coefficient is $2f(0)$, an even number. It is never $1$.
 
 But the combination that gives $1$ was the heart of [the proof that integers factor in only one way][^pid]. So this proof fails for polynomials with integer coefficients.
@@ -50,10 +46,6 @@ In $\mathbb{Z}[X]$ the ideal of all $2f + Xg$ consists of the polynomials with e
 A generator would divide $2$ and $X$, so it would be $\pm1$. But $1$ is not in this ideal.
 
 So in $\mathbb{Z}[X]$ one cannot divide with remainder by every polynomial. And the polynomials with rational coefficients, which we call $\mathbb{Q}[X]$, forget the prime numbers. We shall need both rings.
-
-:::aloud
-$\mathbb{Q}[X]$ | Q X
-:::
 
 ## Two kinds of irreducible elements
 
@@ -99,10 +91,6 @@ The first kind is Gauss's lemma. A prime number $p$ divides a polynomial exactly
 
 :::atom ring.content.prime-constant | Prime numbers stay prime
 Let $R$ be an integral domain and $r$ a prime element of $R$. Then the constant $r$ is prime in $R[X]$.
-:::
-
-:::aloud
-$R[X]$ | R X
 :::
 
 For the second kind let $f$ be primitive and irreducible in $\mathbb{Q}[X]$. Let $f$ divide $gh$, where $g$ and $h$ have integer coefficients.

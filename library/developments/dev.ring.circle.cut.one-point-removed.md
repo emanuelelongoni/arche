@@ -31,10 +31,6 @@ Why does the number $2$ help here? Neither $2$ nor $\tfrac12$ has anything to do
 
 If $f \ne 0$ is an element of an integral domain $R$, let $R[\tfrac1f]$ be the ring of all fractions $\tfrac a{f^k}$ with $a$ in $R$ and $k \ge 0$. In it $f$ is a unit.
 
-:::aloud
-$R[\tfrac1f]$ | R with one over f
-:::
-
 If one admits *all* denominators other than $0$, every element other than $0$ becomes a unit. Then nothing is left to factor. So we want to admit as few as possible.
 
 We need to know the ideals of $R[\tfrac1f]$. Let $J$ be one of them, and let $I$ be the set of all elements of $R$ that lie in $J$.

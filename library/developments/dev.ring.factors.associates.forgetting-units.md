@@ -76,10 +76,6 @@ So how many different factorisations of $7$ have you seen in the opening? Whethe
 
 There may be another way to say that two elements $a$ and $b$ of a ring are the same up to units. An element $a$ *divides* $b$, written $a \mid b$, if $b = ac$ for some $c$ in the ring. If $b = ua$ with a unit $u$, then $a$ divides $b$, and $b$ divides $a = u^{-1}b$.
 
-:::aloud
-$a \mid b$ | a divides b
-:::
-
 :::atom ring.factors.associates | Associates
 Two elements $a$ and $b$ of a commutative ring are **associates** if each divides the other, $a \mid b$ and $b \mid a$.
 :::
@@ -119,10 +115,6 @@ In an integral domain it is troublesome to write "up to units" again and again. 
 
 :::atom ring.ideals.divides | To divide is to contain
 Let $a$ and $b$ be elements of a commutative ring. Then $a \mid b$ if and only if $(b) \subseteq (a)$. So $a$ and $b$ are associates if and only if $(a) = (b)$.
-:::
-
-:::aloud
-$(b) \subseteq (a)$ | the ideal of b is contained in the ideal of a
 :::
 
 If $a$ divides $b$, then every multiple of $b$ is one of $a$. And if $(b)$ lies in $(a)$, then $b$ itself is a multiple of $a$.

@@ -44,10 +44,6 @@ So the zeros can be many, but they lie on something thin. In a square grid of po
 Let $K$ be a field, $S$ a finite nonempty set of elements of $K$, and $f \ne 0$ a polynomial in $n \ge 1$ letters with coefficients in $K$ and of total degree $d$. Then at most $d \cdot \lvert S \rvert^{n - 1}$ of the $\lvert S \rvert^n$ points with all coordinates in $S$ are zeros of $f$.
 :::
 
-:::aloud
-$\lvert S \rvert$ | the number of elements of S
-:::
-
 So a random point of the grid is a zero with a probability of at most $\tfrac d{\lvert S \rvert}$. In the opening this is $\tfrac{100}{10000}$.
 
 ::live ring-grid/own-rare

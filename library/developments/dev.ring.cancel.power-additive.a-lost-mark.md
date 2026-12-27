@@ -59,10 +59,6 @@ $$\begin{aligned} (a + b)^n = a^n &+ \binom n1 a^{n - 1}b + \cdots \\ &+ \binom 
 
 where [$\binom nk$ is the number of ways][^choose] to choose $k$ things among $n$. Here one chooses the brackets $(a + b)$ from which $b$ is taken. For the formula to be a law in characteristic $m$, it is enough that $m$ divides all the numbers in the middle, those with $0 < k < n$. It is also necessary: put $a = X$ and $b = 1$ in the polynomials over $\mathbb{Z}/m$. The coefficients of $(X + 1)^n$ are exactly these numbers. If the formula holds, those in the middle are $0$ on the clock with $m$ hours, and $m$ divides them.
 
-:::aloud
-$\binom nk$ | n choose k
-:::
-
 [^choose]: [In how many ways can one choose?](/read/dev.comb.tally.multinomial.how-many-choices) These numbers stand in the $n$-th row of Pascal's triangle.
 
 So we have a question about whole numbers. When does $m$ divide $\binom n1, \binom n2, \dots, \binom n{n - 1}$?
@@ -85,10 +81,6 @@ and so on.
 
 :::atom ring.characteristic.prime-power | Powers of the prime
 Let $R$ be a commutative ring of prime characteristic $p$. Then $(a + b)^{p^k} = a^{p^k} + b^{p^k}$ for all $a, b \in R$ and all $k \ge 0$.
-:::
-
-:::aloud
-$a^{p^k}$ | a to the power p to the k
 :::
 
 This says something about Pascal's triangle too. For $n = 3, 9, 27, \dots$ all numbers in the middle of the $n$-th row are divisible by $3$. [In the picture the rows $3$ and $9$ are empty except for their ends][^pascal].

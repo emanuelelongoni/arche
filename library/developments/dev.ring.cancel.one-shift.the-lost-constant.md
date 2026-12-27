@@ -88,11 +88,6 @@ $$f \mapsto \int_0^x f + \ell(f) ,$$
 
 where $\ell$ is any [linear map from the polynomials to the numbers](/atom/ring.cancel.eg-calculus). To integrate from $1$ instead of from $0$ is one of them. The rule $J + eD^n$ takes $f^{(n)}(0)$ for the constant.
 
-:::aloud
-$\int_0^x f$ | the integral of f from 0 to x
-$f^{(n)}(0)$ | the n-th derivative of f, at 0
-:::
-
 :::recall guess
 This was your guess. Now you know the least number.
 :::
@@ -154,11 +149,6 @@ In this way every coefficient can be read off, whatever $a$ and $b$ are. So a su
 Let $K$ be a field, and let $ab = 1$ and $ba \ne 1$ in a $K$-algebra. Then the elements $b^ia^j$ with $i, j \ge 0$ are linearly independent, and their linear combinations form a ring $T(a, b)$.
 
 If $a', b'$ is another such pair, in the same or in another $K$-algebra, then there is exactly one linear ring homomorphism from $T(a, b)$ to $T(a', b')$ that sends $a$ to $a'$ and $b$ to $b'$, and it is an isomorphism.
-:::
-
-:::aloud
-$b^ia^j$ | b to the i times a to the j
-$T(a, b)$ | T of a and b
 :::
 
 The [homomorphism][^hom] sends $b^ia^j$ to $b'^ia'^j$. There is no other choice. It exists because the $b^ia^j$ are a basis of $T(a, b)$, and [on a basis one may choose the values](/read/dev.lin.bases.maps.any-values). It respects products because the rule for products is the same on both sides. It is an isomorphism because the images are a basis too.

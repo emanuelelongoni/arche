@@ -117,10 +117,6 @@ Let $f$ be a polynomial over $\mathbb{F}_p$ of degree $n \ge 1$ that is not divi
 - Let the remainder of a polynomial $h$ be in $B$. If $f$ has the leading coefficient $1$, then $f$ is the product of the $p$ polynomials $\gcd(f, h - c)$, one for each $c$ in $\mathbb{F}_p$. If $1 \le \deg h < n$, none of them is $f$, so $f$ is split.
 :::
 
-:::aloud
-$a \mapsto a^p$ | a goes to a to the p
-:::
-
 With several factors one element $h$ need not separate them all. Then one takes other elements of $B$ and splits further. If $B$ consists only of the constants, $f$ is irreducible.
 
 ::live ring-factoring/own-count show=equations

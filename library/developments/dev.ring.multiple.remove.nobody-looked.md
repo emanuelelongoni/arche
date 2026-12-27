@@ -34,11 +34,6 @@ $$\begin{aligned} f &= a_nX^n + \cdots + a_1X + a_0 , \\ f' &= na_nX^{n - 1} + \
 
 Here $n a_n$ means $a_n + \cdots + a_n$ with $n$ terms. No limit is needed. The product rule is still true.
 
-:::aloud
-$f'$ | f prime
-$na_n$ | n times a n
-:::
-
 :::atom ring.multiple.product | The product rule
 For polynomials $g$ and $h$ over a field, $(gh)' = g'h + gh'$. The derivative does not change if one takes the coefficients as elements of a larger field.
 :::

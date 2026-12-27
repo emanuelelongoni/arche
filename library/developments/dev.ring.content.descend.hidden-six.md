@@ -43,10 +43,6 @@ The *content* of a polynomial with whole coefficients that is not $0$ is the gre
 Let $R$ be an [integral domain][^domain]. A polynomial with coefficients in $R$ is **primitive** if only units of $R$ divide all its coefficients. A polynomial over $\mathbb{Z}$ is primitive exactly if it is not $0$ and has the content $1$.
 :::
 
-:::aloud
-$\mathbb{Z}$ | Z, the ring of the integers
-:::
-
 [^domain]: A commutative ring with $1 \ne 0$ in which a product is $0$ only if a factor is. A *unit* is an element with an inverse in the ring.
 
 The content can be taken out, and what remains is primitive: $20X^2 - 30X + 50 = 10(2X^2 - 3X + 5)$. With fractions one can do the same.

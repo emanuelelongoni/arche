@@ -96,10 +96,6 @@ $$X^4 + c = (X^2 + uX + v)(X^2 + u'X + w)$$
 
 with $u, u', v, w$ in $K$.
 
-:::aloud
-$\mathbb{F}_7$ | F seven
-:::
-
 [^fp]: For a prime $p$ the remainders $0, 1, \dots, p - 1$ on division by $p$ form a field $\mathbb{F}_p$. [Why?](/read/dev.fld.extensions.finite-domain.room-to-divide)
 
 :::pause

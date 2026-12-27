@@ -66,10 +66,6 @@ If a ring consists of two sheets, $X$ is a product. Is this the only way? Suppos
 
 Two sheets can be recognised by an element that is $1$ on one of them and $0$ on the other. Such an element is equal to its own square. [An element $e$ with $e^2 = e$][^idem] is called *idempotent*. The elements $0$ and $1$ are always idempotent, and if $e$ is, so is $1 - e$.
 
-:::aloud
-$e^2 = e$ | e squared equals e
-:::
-
 [^idem]: [What inside a ring shows that it is a product?](/read/dev.ring.splitting.idempotent.one-element) If $e$ is idempotent, $R$ splits into the multiples of $e$ and the multiples of $1 - e$.
 
 :::pause

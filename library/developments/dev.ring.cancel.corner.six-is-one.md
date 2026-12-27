@@ -67,11 +67,6 @@ Let $R$ be a ring, commutative or not.
 (c) If $R$ is an integral domain (commutative, with $1 \ne 0$ and without zero divisors), then in (b) either $S = \{0\}$ or $e = 1$.
 :::
 
-:::aloud
-$eRe$ | e R e
-$\{ere : r \in R\}$ | the set of all e r e, with r in R
-:::
-
 The last claim is the wrong proof from above, repaired. If there are no zero divisors, $e(e - 1) = 0$ gives $e = 0$ or $e = 1$. If $e = 0$, then every $s = es$ in $S$ is $0$.
 
 Where does the name come from that some give to $eRe$? They call it a *corner*. Take the real matrices with four rows and columns, and let $e$ have the entries $1, 1, 0, 0$ on the diagonal and $0$ elsewhere. Then $er$ keeps the first two rows of $r$ and replaces the others by zeros, and $re$ does the same with the columns. [What is left of $r$ in $ere$ is a corner][^corner]. These matrices are multiplied as if there were only the corner. They form a copy of the ring of matrices with two rows and columns.

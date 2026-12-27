@@ -124,10 +124,6 @@ For odd exponents nothing like this happens. Let $q$ be an odd prime number, let
 
 Multiplication by an element $\gamma$ of $L$ is a linear map from $L$ to $L$. Let $N(\gamma)$ be its determinant. It is in $K$, and [$N(\gamma\delta) = N(\gamma)N(\delta)$][^det].
 
-:::aloud
-$N(\gamma)$ | N of gamma
-:::
-
 [^det]: Multiplying by $\gamma\delta$ means multiplying by $\delta$ and then by $\gamma$. [What does a linear map do to every volume?](/read/dev.lin.det.maps.same-factor)
 
 :::pause

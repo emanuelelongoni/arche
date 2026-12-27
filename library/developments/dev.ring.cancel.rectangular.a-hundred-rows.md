@@ -41,10 +41,6 @@ If you did not know better, what would you write for the sum in the brackets?
 It is a geometric series with the ratio $-100$. The formula $\tfrac1{1 - q}$ would give $\tfrac1{1 + 100} = \tfrac1{101}$. For real numbers the formula holds only for $\lvert q \rvert < 1$. As a statement about sums this is wrong.
 :::
 
-:::aloud
-$\lvert q \rvert < 1$ | the absolute value of q is less than one
-:::
-
 But look what comes out: $1 - \tfrac1{101}J$. This is the inverse from the beginning. And whoever has it does not need the series any more. As $J^2 = 100J$,
 
 $$\begin{aligned} &(1 + J)\bigl(1 - \tfrac1{101}J\bigr) \\ &\quad = 1 + \bigl(1 - \tfrac1{101} - \tfrac{100}{101}\bigr)J = 1 . \end{aligned}$$
@@ -123,10 +119,6 @@ The number $0$ is an exception. It is the only one. Let $a$ and $b$ be elements 
 $$\lambda - ab = \lambda\bigl(1 - (\lambda^{-1}a)\,b\bigr) ,$$
 
 and we may exchange $\lambda^{-1}a$ and $b$. So $\lambda - ab$ is a unit if and only if $\lambda - ba$ is one. For square matrices with entries in a field this says that $ab$ and $ba$ have the same [eigenvalues][^eigen] other than $0$. For square matrices of one size $0$ is no exception either: if $ab$ is invertible, then $a$ reaches everything and $b$ kills only $0$. For square matrices each of these is enough for an inverse, so $ba$ is invertible too. The exception needs different sizes, or something like infinite dimension. The last problem looks at the eigenvectors themselves.
-
-:::aloud
-$\lambda$ | lambda
-:::
 
 [^eigen]: The numbers $\lambda$ such that $Ax = \lambda x$ for some $x \ne 0$. For a square matrix this means that $\lambda - A$ is not invertible. [Which lines does a map keep?](/read/dev.lin.invariant.lines.ten-times)
 

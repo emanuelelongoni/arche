@@ -82,17 +82,20 @@ lemma constant (c : ℂ) (hc : c ≠ 0) : HasTurns (fun _ => c) 0 :=
 
 def z (t : unitInterval) := exp ((t:ℝ) * (2*π*I))
 
-@[fun_prop] lemma cz : Continuous z := by unfold z; fun_prop
+lemma ca : Continuous (fun t : unitInterval => (t:ℝ) * (2*π*I)) :=
+  (Complex.continuous_ofReal.comp continuous_subtype_val).mul continuous_const
+
+@[fun_prop] lemma cz : Continuous z := Complex.continuous_exp.comp ca
 
 lemma ez : z 1 = z 0 := by simp [z,exp_two_pi_mul_I]
 lemma nz (t : unitInterval) : ‖z t‖ = 1 := by simp [z,norm_exp]
 
 lemma orbit (k : ℕ) : HasTurns (fun t => z t ^ k) k := by
-  refine ⟨fun t => k * ((t:ℝ) * (2*π*I)), by fun_prop,fun t => exp_natCast_mul _ _,?_⟩
+  refine ⟨fun t => k * ((t:ℝ) * (2*π*I)), continuous_const.mul ca,fun t => exp_natCast_mul k _,?_⟩
   simp
 
 lemma reverse : HasTurns (fun t => (conj (z t))^2) (-2) := by
-  refine ⟨fun t => (2:ℂ) * conj ((t:ℝ) * (2*π*I)),by fun_prop,?_,?_⟩
+  refine ⟨fun t => (2:ℂ) * conj ((t:ℝ) * (2*π*I)),continuous_const.mul (continuous_star.comp ca),?_,?_⟩
   · intro t
     unfold z
     rw [← exp_conj,← exp_natCast_mul]; norm_num

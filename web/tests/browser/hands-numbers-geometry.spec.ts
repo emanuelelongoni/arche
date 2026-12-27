@@ -58,3 +58,31 @@ test("two coefficients: the places where the equation fails, and the last place 
   await press(board, "both negative");
   await expect(board).toContainText(/It fails at (two|four) of the places\./);
 });
+
+test("a triangle and its lines: three points on the sides, met again by their areas, and a waterline", async ({ page }) => {
+  await open(page, "/read/dev.geo.affine.ceva.masses-and-water");
+  const [round, gap, water] = [0, 1, 2].map((i) => page.locator(".plate").nth(i));
+  await expect(round).toContainText("The three lines miss each other.");
+  await key(round, "The point F", "ArrowLeft");
+  await expect(round.getByRole("button", { name: "a quarter, a third, a half" })).toHaveAttribute("aria-pressed", "false");
+  await expect(gap).toContainText("of the whole.");
+  await press(water, "level with B and C");
+  await expect(water).toContainText("have the same height.");
+});
+
+test("the dog and the river: the same places are counted, and then enclose a point", async ({ page }) => {
+  await open(page, "/read/dev.geo.between.hull.the-dog-is-home");
+  const [walk, hull] = [0, 1].map((i) => page.locator(".plate").nth(i));
+  await expect(walk).toContainText("The dog swims four times.");
+  await press(walk, "on one bank");
+  await expect(walk).toContainText("The dog swims not once.");
+  await expect(hull.getByRole("button", { name: "on one bank" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("two rails: a common point on the ground, and one at infinity", async ({ page }) => {
+  await open(page, "/read/dev.geo.infinity.height.two-rails");
+  const lines = page.locator(".plate").nth(0);
+  await expect(lines).toContainText("The common point is [0 : 1 : 2].");
+  await press(lines, "crossing");
+  await expect(lines).toContainText("Its height is not 0,");
+});

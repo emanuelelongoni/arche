@@ -6,6 +6,7 @@ commission: the reading "have-we-found-all" of the inquiry "whole-numbers" in do
 checks: dev.nt.whole.discriminant.have-we-found-all/checks/
 mathematics: dev.nt.whole.discriminant.have-we-found-all/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.whole.norm-integral, capability: apply}
   - {atom: nt.whole.conjugates, capability: apply}
@@ -63,12 +64,6 @@ $$\operatorname{disc}(b_1, \dots, b_n) = \det\big(\operatorname{Tr}(b_ib_j)\big)
 :::
 
 For $1, \sqrt5$ the products are $1, \sqrt5, \sqrt5, 5$. As $\operatorname{Tr}(x + y\sqrt5) = 2x$, the discriminant is $\det\begin{pmatrix} 2 & 0\\ 0 & 10 \end{pmatrix} = 20$. This is the square of the first area.
-
-:::aloud
-$\operatorname{disc}(b_1, \dots, b_n)$ | the discriminant of b one, and so on up to b n
-$\det(S)^2$ | the determinant of S, squared
-$S^{\mathsf T}$ | S transpose
-:::
 
 :::atom nt.whole.trace-form | What the discriminant shows
 Let $K$ be a number field of degree $n$ with the embeddings $\sigma_1, \dots, \sigma_n$, and let $b_1, \dots, b_n$ be in $K$.

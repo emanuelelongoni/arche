@@ -6,6 +6,7 @@ commission: the reading "what-all-places-together-know" of the inquiry "hasse" i
 checks: dev.nt.quadratic.product.never-alone/checks/
 mathematics: dev.nt.quadratic.product.never-alone/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.symbol, capability: apply}
   - {atom: nt.quadratic.formulas, capability: apply}
@@ -61,10 +62,6 @@ So the number of places at which $z^2 = ax^2 + by^2$ fails is finite and even.
 :::
 
 What happens at $3$ seems to know nothing of what happens at $7$. The fields $\mathbb{Q}_3$ and $\mathbb{Q}_7$ are built from the same fractions, but with two sizes that know nothing of each other. And still the answer at the last place follows from the answers at all the others.
-
-:::aloud
-$\prod_v (a, b)_v$ | the product over all v of the symbols of a and b at v
-:::
 
 :::note
 *A likeness.* The [sizes of a fraction](/read/dev.nt.places.approximation.who-pays) at all places also have the product $1$. There the proof was one line, since each prime pays for itself. Here different primes have to agree with each other, and that lies deeper.

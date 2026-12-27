@@ -1,0 +1,47 @@
+.geo-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 7px;
+}
+.geo-tables button {
+  display: flex;
+  justify-content: space-evenly;
+  min-height: 46px;
+  align-items: center;
+  padding: 0 6px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.geo-tables button[aria-pressed="true"] {
+  outline: 2.5px solid var(--canopy);
+  outline-offset: 1px;
+}
+.geo-tables [data-gone] {
+  color: var(--ink-4);
+  text-decoration: line-through;
+}
+.geo-evenings {
+  display: grid;
+  gap: 5px;
+  margin: 4px 0 14px;
+}
+.geo-evenings > div {
+  display: grid;
+  grid-template-columns: 5.6em repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+}
+.geo-evenings span {
+  color: var(--ink-3);
+}
+.geo-evenings b {
+  padding: 5px 2px;
+  font-weight: 400;
+  text-align: center;
+  background: var(--moss-soft);
+  border-radius: var(--r-md);
+}

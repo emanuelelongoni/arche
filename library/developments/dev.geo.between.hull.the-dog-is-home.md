@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-lies-between" of the inquiry "positive-weights" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.between.hull.the-dog-is-home/checks/
 mathematics: dev.geo.between.hull.the-dog-is-home/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -94,6 +96,8 @@ With $n = 3$ this is a famous sentence about triangles. *A line in the plane of 
 
 ::drills crossing
 
+::live geo-between/walk
+
 ## Between many
 
 Three trees $A$, $B$ and $C$, not on one line, stand on the land. Forget the night. The dog begins a new day, and at first it knows only these three trees. It runs only from a place that it knows straight to another such place. It can stop on the way as often as it likes, and then it knows the place where it stopped, too.
@@ -141,6 +145,8 @@ Suppose that $\lambda_n$ is neither $0$ nor $1$. Average the first $n - 1$ point
 
 ::drills hull
 
+::live geo-between/walk show=hull
+
 The shadow of the hull is the hull of the shadows, if the rays are parallel. For then the shadow is made by an affine map, and an affine map does not change the weights of an average.
 
 :::atom geo.between.images | Shadows of convex sets
@@ -177,6 +183,8 @@ So the $n + 1$ hyperplanes through $n$ of the points divide the rest of the spac
 :::
 
 ::drills signs
+
+::live geo-between/countries
 
 :::recall guess
 This was your guess about the collar. Would you say it in the same way now?

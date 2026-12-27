@@ -5,6 +5,8 @@ status: draft
 commission: the reading "lines-that-meet" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.ceva.masses-and-water/checks/
 mathematics: dev.geo.affine.ceva.masses-and-water/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -85,6 +87,8 @@ One half is proved: if the product is $1$, there are masses, and they give a poi
 
 ::drills round
 
+::live geo-affine/cevians show=round
+
 ## How large is the triangle in the middle?
 
 Back to the first picture. The three corners of the small triangle can now be written down. The point $P$, where $AD$ and $BE$ meet, has $b = 2c$ and $c = 2a$. So its masses in $A$, $B$, $C$ are $1$, $4$, $2$, and they add up to $7$. Let $Q$ be the common point of $BE$ and $CF$, and $T$ that of $CF$ and $AD$. By symmetry [all three have the masses $1$, $2$, $4$][^sevenths], in different orders:
@@ -116,6 +120,8 @@ For $\lambda = \mu = \nu = \tfrac12$ this is $\tfrac17$. It is $0$ exactly when 
 
 ::drills areas
 
+::live geo-affine/cevians show=gap
+
 ## Dip the triangle into water
 
 Now for the counterpart. When do the three points $D$, $E$, $F$ themselves lie on one line?
@@ -146,6 +152,8 @@ No. Suppose first that no corner is in the surface. Then a side is cut between i
 :::
 
 ::drills water
+
+::live geo-affine/waterline
 
 ## Points and lines change places
 

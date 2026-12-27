@@ -2,11 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { books, euclid, gcd, mod, pay, solutions, solve, splittings, squares, upTo, whole } from "../../components/study/hands/nt-division/whole.ts";
 import { divide, period, roots, second, square, start, table } from "../../components/study/hands/nt-digits/digits.ts";
-import { NUMBERS, ONE, between, convergents, digits, near, sqrt } from "../../components/study/hands/nt-approx/number.ts";
+import { NUMBERS, ONE as UNIT, between, convergents, digits, near, sqrt } from "../../components/study/hands/nt-approx/number.ts";
 import { exponents, lever, times } from "../../components/study/hands/nt-places/sizes.ts";
-import { clear, cube, cubic, isWhole, missing, moves, num, powers, thirdWhole } from "../../components/study/hands/nt-whole/field.ts";
+import { clear, cube, cubic, isWhole, missing, moves, powers, thirdWhole } from "../../components/study/hands/nt-whole/field.ts";
 import { choose, factor, ideal, isPrime, modulo, primes, size, smallPair, times as product, values, ways, type Z } from "../../components/study/hands/nt-whole/prime.ts";
 import { classes, climb, descend, fails, four, halfFails, isSquareMod, quartic, reach, reason, represent, squareAt, symbol } from "../../components/study/hands/nt-quadratic/symbol.ts";
+import { NONE, ONE, add, apply, bent, ceva, fixed, lowest, mul, num, prism, q, reaches, slope, strings, sub, through, water, zero, type Pt } from "../../components/study/hands/geo-affine/exact.ts";
+import { EVENINGS, PLAYERS, goes, meets, together, voyages } from "../../components/study/hands/geo-affine/flats.ts";
+import { between as inHull, cross, differences, hull, inPolygon, nearest, runs, weights } from "../../components/study/hands/geo-between/convex.ts";
+import { TABLES, common, without } from "../../components/study/hands/geo-infinity/lines.ts";
 
 const pairs = (n: number) => upTo(n).flatMap((a) => upTo(n).map((b) => [a + 1, b + 1]));
 /** a/b in lowest terms. */
@@ -133,9 +137,9 @@ test("numbers with names: the digits, the errors, and the records are the conver
   assert.deepEqual(digits(NUMBERS[3].v, 7), [0, 1, 1, 2, 2, 3, 1]);
   const free = upTo(100).filter((n) => !Number.isInteger(Math.sqrt(n)));
   for (const v of [...NUMBERS.map((x) => x.v), ...free.map(sqrt)]) {
-    const [c, d, x] = [convergents(v, 11), digits(v, 11), Number(v) / Number(ONE)];
+    const [c, d, x] = [convergents(v, 11), digits(v, 11), Number(v) / Number(UNIT)];
     c.slice(0, 9).forEach(({ p, q }, k) => {
-      const error = Number(BigInt(q) * v - BigInt(p) * ONE) / Number(ONE) / q;
+      const error = Number(BigInt(q) * v - BigInt(p) * UNIT) / Number(UNIT) / q;
       assert.equal(error > 0, k % 2 === 0);
       assert.ok(Math.abs(error) < 1 / (d[k + 1] * q * q) && Math.abs(error) > 1 / ((d[k + 1] + 2) * q * q));
     });
@@ -319,4 +323,183 @@ test("the equation 2y² = x⁴ - 17z⁴ at one place", () => {
     else if (r.why === "fourth") assert.equal(mod(r.x ** 4 - 17, p), 0);
     else assert.equal(mod(2 * r.sol!.y ** 2 - r.sol!.x ** 4 + 17, p), 0);
   }
+});
+
+const span = (a: number, b: number) => upTo(b - a + 1).map((i) => a + i);
+
+test("three points on the sides of a triangle: the lines, their common points and the areas", () => {
+  const T: Pt[] = [[0, 0], [1, 0], [0, 1]];
+  const at = (m: readonly number[]) => {
+    const s = m[0] + m[1] + m[2];
+    return s ? ([m[1] / s, m[2] / s] as Pt) : null;
+  };
+  const on = (from: Pt, to: Pt, t: number): Pt => [from[0] + t * (to[0] - from[0]), from[1] + t * (to[1] - from[1])];
+  const line = (a: Pt, b: Pt) => [b[1] - a[1], a[0] - b[0], a[0] * b[1] - a[1] * b[0]];
+  for (const i of span(-4, 10)) for (const j of span(-4, 10)) for (const k of span(-4, 10)) {
+    const t = [i, j, k].map((x) => q(x, 6)) as [typeof ONE, typeof ONE, typeof ONE];
+    const c = ceva(t);
+    assert.equal(c === null, [i, j, k].some((x) => x === 0 || x === 6));
+    if (!c) continue;
+    const [D, E, F] = [on(T[1], T[2], i / 6), on(T[2], T[0], j / 6), on(T[0], T[1], k / 6)];
+    const L = [line(T[0], D), line(T[1], E), line(T[2], F)];
+    const det = L[0][0] * (L[1][1] * L[2][2] - L[1][2] * L[2][1]) - L[0][1] * (L[1][0] * L[2][2] - L[1][2] * L[2][0]) + L[0][2] * (L[1][0] * L[2][1] - L[1][1] * L[2][0]);
+    const side = (a: number[], b: number[]) => a[0] * b[1] - a[1] * b[0];
+    assert.equal(c.does === "miss", Math.abs(det) > 1e-9);
+    if (c.does === "parallel") assert.ok(Math.abs(side(L[0], L[1])) < 1e-9 && Math.abs(side(L[1], L[2])) < 1e-9);
+    const meet = [[0, 1], [1, 2], [2, 0]].map(([a, b], n) => {
+      const p = at(c.corners[n]);
+      assert.equal(p === null, Math.abs(side(L[a], L[b])) < 1e-9);
+      if (p) for (const l of [L[a], L[b]]) assert.ok(Math.abs(l[0] * p[0] + l[1] * p[1] - l[2]) < 1e-9);
+      return p;
+    });
+    if (c.fits) assert.equal(ceva([t[0], t[1], c.fits])?.does ?? "corner", c.sum ? "meet" : "parallel");
+    if (c.inside) assert.ok(Math.abs(num(c.area!) - Math.abs(cross(meet[0]!, meet[1]!, meet[2]!))) < 1e-9);
+  }
+});
+
+test("a waterline: heights, places on the sides, and the product -1", () => {
+  const T: [Pt, Pt, Pt] = [[0, 4], [-3, -2], [4, -1]];
+  for (const u of [[-4, 0], [-4, -2], [0, 4], [-1, 3]] as Pt[]) for (const x of span(-5, 5)) for (const y of span(-5, 5)) {
+    if (x === u[0] && y === u[1]) continue;
+    const w = water(T, u, [x, y]);
+    const on = (i: number, t: { n: bigint; d: bigint }) => [0, 1].map((k) => T[(i + 1) % 3][k] + num(t) * (T[(i + 2) % 3][k] - T[(i + 1) % 3][k])) as Pt;
+    w.at.forEach((t, i) => t && assert.ok(Math.abs(cross(u, [x, y], on(i, t))) < 1e-9));
+    if (w.corner < 0) {
+      assert.ok(w.crossed === 0 || w.crossed === 2);
+      if (w.at.every(Boolean)) assert.ok(Math.abs(w.at.reduce((p, t) => p * (num(t!) / (1 - num(t!))), 1) + 1) < 1e-9);
+    }
+  }
+});
+
+test("affine maps: the three images, and the fixed points", () => {
+  const L = [-2, 0, 1, 2, 4];
+  for (const a of [[0, 0], [1, 2], [-2, 0]] as Pt[]) for (const x of L) for (const y of L) for (const z of L) for (const w of L) {
+    const f = through(a, [x, y], [z, w], 2, 2);
+    assert.deepEqual([[0, 0], [2, 0], [0, 2]].map(([u, v]) => apply(f, q(u), q(v)).map(num)), [a, [x, y], [z, w]]);
+    const r = fixed(f);
+    const stays = (u: typeof ONE, v: typeof ONE) => apply(f, u, v).every((s, i) => zero(sub(s, [u, v][i])));
+    const found = span(-6, 6).flatMap((u) => span(-6, 6).filter((v) => stays(q(u, 2), q(v, 2))));
+    if (r.kind === "one") assert.ok(stays(...r.p) && found.length <= 1);
+    if (r.kind === "none") assert.equal(found.length, 0);
+    if (r.kind === "all") assert.equal(found.length, 169);
+    if (r.kind === "line") for (const s of [0, 1, -3]) assert.ok(stays(add(r.p[0], mul(q(s), r.v[0])), add(r.p[1], mul(q(s), r.v[1]))) && (!zero(r.v[0]) || !zero(r.v[1])));
+  }
+});
+
+test("two fences: if two of the three strings are parallel, all are", () => {
+  const P = pairs(4) as Pt[];
+  for (const t of [q(-1), q(1, 2), q(2)]) for (const b of P.filter((p) => p[0] !== 1 || p[1] !== 1)) for (const a2 of P) for (const b2 of P) {
+    const r = strings([1, 1], b, a2, b2, t);
+    const dep = (i: number, j: number) => zero(sub(mul(r.strings[i][0], r.strings[j][1]), mul(r.strings[i][1], r.strings[j][0])));
+    assert.deepEqual([dep(0, 1), dep(1, 2), dep(0, 2)], [r.parallel, r.parallel, r.parallel]);
+  }
+});
+
+test("bent lines: slopes, parallels, and when the figure closes", () => {
+  const P = span(-3, 3).flatMap((x) => span(-2, 2).map((y): Pt => [x, y]));
+  for (const a of P) for (const b of P) if (a[1] !== b[1]) {
+    const [A, B] = [a, b].map((p) => p.map((x) => q(x)) as [typeof ONE, typeof ONE]);
+    const m = slope(A, B);
+    assert.deepEqual(m, slope(B, A));
+    assert.deepEqual(reaches(A, m, B[1]), B[0]);
+    if (m) {
+      const [l, o, r] = bent(A, m, 6);
+      for (const [x, y] of [a, b]) assert.ok(Math.abs(cross(...((x <= 0 ? [l, o] : [o, r]) as [Pt, Pt]), [x, y])) < 1e-9);
+    }
+  }
+  const page = prism([-4, 0], [-2, 1], [-3, 2], 1);
+  assert.deepEqual([page.images.map((p) => num(p[0])), num(page.sides[2]!), num(page.back!), page.closes], [[1, 3, 2], -1, -0.5, false]);
+  for (const to of [-7, -4, -3]) assert.ok(prism([-4, 0], [-2, 1], [-3, 2], to).closes);
+});
+
+test("two ships and two flats", () => {
+  const S = [-1, 0, 1, 2];
+  for (const x of [-2, 0, 3]) for (const y of [0, 2]) for (const v of S.flatMap((a) => S.map((b): Pt => [a, b]))) for (const w of S.flatMap((a) => S.map((b): Pt => [a, b]))) {
+    const r = voyages([0, 0], v, [x, y], w);
+    const at = (t: number) => Math.hypot(x + t * (w[0] - v[0]), y + t * (w[1] - v[1]));
+    const met = span(-36, 36).filter((t) => at(t / 6) < 1e-9);
+    assert.equal(met.length > 0, r.does === "together" || r.does === "meet");
+    if (r.does === "meet") assert.ok(at(num(r.time)) < 1e-9);
+    if (r.does === "skew" && r.tracks === "cross") {
+      assert.deepEqual(r.at.map((c) => Math.round(num(c) * 1e6) + 0), [0, 1].map((i) => Math.round(num(r.first) * v[i] * 1e6) + 0));
+      assert.deepEqual(r.at.map((c) => Math.round(num(c) * 1e6) + 0), [0, 1].map((i) => Math.round(([x, y][i] + num(r.second) * w[i]) * 1e6) + 0));
+    }
+  }
+  // over the field with two elements every pair of flats in dimension 3, by lists
+  const all = upTo(8);
+  const subspaces = [...new Set(all.flatMap((a) => all.flatMap((b) => all.map((c) => [...new Set(all.map((m) => (m & 1 ? a : 0) ^ (m & 2 ? b : 0) ^ (m & 4 ? c : 0)))].sort().join()))))].map((s) => s.split(",").map(Number));
+  assert.equal(subspaces.length, 16);
+  const seen = new Set<string>();
+  for (const U of subspaces) for (const W of subspaces) for (const p of all) {
+    const [k, s] = [U.filter((x) => W.includes(x)), new Set(U.flatMap((x) => W.map((y) => x ^ y)))];
+    const meet = s.has(p);
+    const join = Math.log2(meet ? s.size : 2 * s.size);
+    seen.add([Math.log2(U.length), Math.log2(W.length), Math.log2(k.length), meet, join].join());
+  }
+  const said = new Set(span(0, 3).flatMap((d) => span(0, 3).flatMap((e) => together(3, d, e).flatMap((r) => [[d, e, r.k, true, r.meet].join(), ...(r.miss === null ? [] : [[d, e, r.k, false, r.miss].join()])]))));
+  assert.deepEqual([...seen].sort(), [...said].sort());
+});
+
+test("nine players: a shift keeps every evening, and the parallelograms agree with it", () => {
+  for (const a of PLAYERS) for (const b of PLAYERS) if (a !== b) {
+    const to = Object.fromEntries(PLAYERS.map((r) => [r, goes(a, b, r).to]));
+    assert.equal(new Set(Object.values(to)).size, 9);
+    assert.ok(PLAYERS.every((r) => to[r] !== r && to[to[to[r]]] === r && meets(r, to[r]) === meets(a, b)));
+    for (const e of EVENINGS) for (const t of e.tables) assert.ok(e.tables.includes([...t].map((r) => to[r]).sort().join("")));
+  }
+  assert.equal(TABLES.length, 13);
+  const people = [...new Set(TABLES.join(""))];
+  for (const [x, y] of people.flatMap((x) => people.map((y) => [x, y]))) if (x !== y) assert.equal(TABLES.filter((t) => t.includes(x) && t.includes(y)).length, 1);
+  for (const t of TABLES) for (const e of without(t)) assert.deepEqual([e.tables.map((s) => s.length), new Set(e.tables.join("")).size], [[3, 3, 3], 9]);
+});
+
+test("convex: hulls, weights, crossings, and the nearest difference", () => {
+  const G = span(-2, 2).flatMap((x) => span(-2, 2).map((y): Pt => [x, y]));
+  const sets: Pt[][] = [[[0, 0]], [[-1, 0], [1, 0]], [[-1, -1], [0, 0], [2, 2]], [[-2, 0], [1, -2], [2, 1], [0, 0], [1, 0]], [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1]]];
+  const inside = (s: Pt[], x: Pt) => s.some((a) => s.some((b) => s.some((c) => {
+    const o = cross(a, b, c);
+    if (!o) return [[a, b], [b, c], [a, c]].some(([u, v]) => !cross(u, v, x) && (x[0] - u[0]) * (x[0] - v[0]) <= 0 && (x[1] - u[1]) * (x[1] - v[1]) <= 0);
+    return [cross(a, b, x), cross(b, c, x), cross(c, a, x)].every((v) => v * o >= 0);
+  })));
+  for (const s of sets) for (const x of G) {
+    const r = inHull(s, x);
+    assert.equal(!!r && "from" in r, inside(s, x));
+    if (r && "from" in r) {
+      assert.ok(r.weights.every((w) => w > 0) && r.weights.reduce((a, b) => a + b) === r.of && r.from.length <= 3);
+      assert.deepEqual([0, 1].map((i) => r.weights.reduce((t, w, k) => t + w * r.from[k][i], 0)), x.map((v) => v * r.of + 0));
+    }
+    if (r && "edge" in r) assert.ok(s.every((p) => cross(...r.edge, p) >= 0) && cross(...r.edge, x) < 0);
+    if (hull(s).length > 2) assert.equal(inPolygon(hull(s), x), inside(s, x));
+    for (const o of sets) {
+      const moved = o.map((p): Pt => [p[0] + x[0], p[1] + x[1]]);
+      const n = nearest(hull(differences(s, moved)));
+      const m = differences(s, moved);
+      if (n.zero === "outside") assert.ok(m.every((d) => d[0] * n.p[0] + d[1] * n.p[1] >= n.p[0] ** 2 + n.p[1] ** 2 - 1e-9));
+      else assert.ok(inside(hull(m), [0, 0]));
+    }
+  }
+  for (const [a, b] of pairs(5) as Pt[]) for (const [c, d] of pairs(5) as Pt[]) {
+    const r = runs([[a, b], [c, d], [1, 5], [b, c]], ([x, y]) => 2 * x + 2 * y - 7);
+    assert.equal(r.crossed.filter(Boolean).length % 2, 0);
+  }
+  for (const p of G) {
+    const T: Pt[] = [[0, 2], [-1, -1], [2, 0]];
+    const { w, of } = weights(T, p);
+    assert.ok(of > 0 && w[0] + w[1] + w[2] === of);
+    assert.deepEqual([0, 1].map((i) => w.reduce((t, x, k) => t + x * T[k][i], 0)), p.map((v) => v * of + 0));
+  }
+});
+
+test("two lines have one common point, on the ground or at infinity", () => {
+  const S = span(-2, 2);
+  for (const a of S) for (const b of S) for (const c of S) for (const two of [[1, 1, 1], [2, -1, 0], [0, 0, 1], [0, 0, 0]] as [number, number, number][]) {
+    const r = common([a, b, c], two);
+    if (r.kind === "no line") assert.ok([[a, b, c], two].some((l) => l.every((x) => !x)));
+    else if (r.kind === "same") assert.ok([a * two[1] - b * two[0], a * two[2] - c * two[0], b * two[2] - c * two[1]].every((x) => !x));
+    else {
+      const [h, x, y] = r.at;
+      assert.ok(a * x + b * y === c * h && two[0] * x + two[1] * y === two[2] * h && (h !== 0) === (r.kind === "ground"));
+    }
+  }
+  assert.deepEqual(lowest([q(-1, 2), NONE, q(3, 4)]), [2, 0, -3]);
 });

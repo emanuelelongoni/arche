@@ -6,6 +6,7 @@ commission: the reading "when-approximate-root-become-root" of the inquiry "hass
 checks: dev.nt.padic.hensel.what-will-last/checks/
 mathematics: dev.nt.padic.hensel.what-will-last/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: nt.padic.ultrametric, capability: apply}
   - {atom: nt.padic.expansion, capability: apply}
@@ -54,7 +55,6 @@ It is not. Take $x^2 = 3$ and $p = 3$. Here $0$ is a root modulo $3$. But a $3$-
 
 :::aloud
 $|f(a)|_p$ | the size of f of a at p
-$f'(a)$ | f prime of a, or: the slope at a
 :::
 
 What is the reason in both cases? Look at the first steps of the expansion that [we know from Newton's method](/read/dev.ana.deriv.newton.what-was-dropped):

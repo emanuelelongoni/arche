@@ -6,6 +6,7 @@ commission: the reading "what-euclid-writes-down" of the inquiry "approximations
 checks: dev.nt.digits.euclid.what-euclid-writes-down/checks/
 mathematics: dev.nt.digits.euclid.what-euclid-writes-down/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -48,7 +49,6 @@ So $[a_0; a_1, \dots, a_n] = a_0 + \frac{1}{[a_1; a_2, \dots, a_n]}$ if $n \ge 1
 
 :::aloud
 $[2; 3, 7]$ | the continued fraction two, three, seven
-$[a_0; a_1, \dots, a_n]$ | the continued fraction a nought, a one, and so on up to a n
 :::
 
 ::live nt-digits/own-sheet

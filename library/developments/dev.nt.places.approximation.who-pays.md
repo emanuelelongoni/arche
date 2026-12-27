@@ -6,6 +6,7 @@ commission: the reading "what-p-adic-number" of the inquiry "hasse" in docs/prop
 checks: dev.nt.places.approximation.who-pays/checks/
 mathematics: dev.nt.places.approximation.who-pays/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.digits.units, capability: apply}
   - {atom: nt.padic.ultrametric, capability: apply}

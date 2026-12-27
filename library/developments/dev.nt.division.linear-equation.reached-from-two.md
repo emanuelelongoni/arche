@@ -6,6 +6,7 @@ commission: the reading "reached-from-two" of the inquiry "division" in docs/pro
 checks: dev.nt.division.linear-equation.reached-from-two/checks/
 mathematics: dev.nt.division.linear-equation.reached-from-two/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -73,10 +74,6 @@ Let $a \ge 0$ and $b \ge 1$ be integers. Divide $a$ by $b$, then $b$ by the rema
 - the common divisors of $a$ and $b$ are exactly the divisors of $d$.
 
 So $d$ is the greatest common divisor of $a$ and $b$, written $\gcd(a, b)$, and there are integers $x$ and $y$ with $ax + by = \gcd(a, b)$.
-:::
-
-:::aloud
-$\gcd(a, b)$ | the greatest common divisor of a and b, or: g c d of a and b
 :::
 
 The divisions must come to an end, because the remainders are whole numbers that become smaller each time and never fall below $0$. Changing the sign of $a$ or of $b$, or exchanging the two, changes neither of the two sets. So for all integers $a$ and $b$, not both $0$, there is such a number $d$. For $a = b = 0$ every integer is a common divisor, and there is no greatest. But the two statements hold with $d = 0$, and so one puts $\gcd(0, 0) = 0$.

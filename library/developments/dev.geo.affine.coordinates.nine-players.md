@@ -5,6 +5,8 @@ status: draft
 commission: the reading "numbers-from-parallels" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.coordinates.nine-players/checks/
 mathematics: dev.geo.affine.coordinates.nine-players/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -88,6 +90,10 @@ If the figure with three parallel lines always closes, then from any point $P$ t
 So the points of such a plane are [a set that the group of shifts moves](/read/dev.grp.actions.torsor.points-without-origin), with exactly one way from each to each. We used to *begin* with this. Now it is a result, and it came out of points and lines.
 
 ::drills shifts
+
+::live geo-affine/friends
+
+::live geo-affine/bent-figure
 
 ## What is a number?
 

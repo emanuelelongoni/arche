@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-does-wall-fit" of the inquiry "positive-weights" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.between.wall.sea-and-garden/checks/
 mathematics: dev.geo.between.wall.sea-and-garden/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -137,6 +139,8 @@ There is a wall between them: an affine function $f$, not constant, with $f \le 
 In the second case $M$ is closed. For let $b_k - a_k$ converge to $z$. As $B$ is closed and bounded, some of the $b_k$ converge to a point $b$ of $B$. The $a_k$ with the same numbers converge to $b - z$, and this is in $A$. So the first idea works at once: $u \cdot b - u \cdot a \ge |p|^2$ for all $a$ and $b$, and the wall can stand in the middle of this gap.
 
 ::drills nearest
+
+::live geo-between/fence
 
 ## Take one thing away
 

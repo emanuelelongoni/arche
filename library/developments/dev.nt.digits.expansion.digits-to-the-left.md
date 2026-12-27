@@ -6,6 +6,7 @@ commission: the reading "digits-to-the-left" of the inquiry "approximations" in 
 checks: dev.nt.digits.expansion.digits-to-the-left/checks/
 mathematics: dev.nt.digits.expansion.digits-to-the-left/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -55,11 +56,6 @@ We call $r_n$ the remainder of $x$ modulo $g^n$. Sums and products are formed re
 :::
 
 The second condition says that the remainders fit together: whoever knows the last $n + 1$ digits knows the last $n$. The usual laws for sums and products hold because they hold for remainders. Sums and products fit together again, because numbers that are congruent modulo $g^{n+1}$ are congruent modulo $g^n$. And every integer $c$ is among these numbers, as the system of its own remainders. Different integers give different systems, because their difference is not divisible by every $g^n$.
-
-:::aloud
-$\ldots 66667$ | six repeating to the left, and seven at the end
-$r_{n+1} \equiv r_n \pmod{g^n}$ | r n plus one is congruent to r n modulo g to the n
-:::
 
 :::atom nt.digits.expansion | Digits without an end on the left
 Let $g \ge 2$. Every $g$-adic integer has exactly one sequence of digits $a_0, a_1, a_2, \dots$ from $0$ to $g - 1$ with

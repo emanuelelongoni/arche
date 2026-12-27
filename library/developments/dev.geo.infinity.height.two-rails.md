@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-point-at-infinity" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.infinity.height.two-rails/checks/
 mathematics: dev.geo.infinity.height.two-rails/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -47,6 +49,11 @@ We now take the lines through zero themselves as the points of a new space. A po
 
 :::atom geo.infinity.space | Projective spaces
 Let $W$ be a vector space over a field $K$. The *projective space* $\mathbb P(W)$ is the set of all subspaces of $W$ of dimension $1$. They are called its *points*. If $W$ has the dimension $n + 1$, then $\mathbb P(W)$ has the *dimension* $n$. For a subspace $U$ of $W$ the points that lie in $U$ form a *flat* $\mathbb P(U)$. It is a *line* if $\dim U = 2$.
+:::
+
+:::aloud
+$\mathbb P(W)$ | P of W: the projective space of W
+$[h : x : y]$ | h to x to y
 :::
 
 A point is given by a vector $w \neq 0$, and $w$ and $\lambda w$ with $\lambda \neq 0$ give the same point. So the projective space is a [quotient][^quotient]: the vectors different from zero, up to a factor. For $W = K^3$ one writes $[h : x : y]$ for the point of the vector $(h, x, y)$. Over the real numbers, for example, $[2 : 6 : 4] = [1 : 3 : 2]$, and this is the point of the ground with $x = 3$ and $y = 2$.
@@ -96,6 +103,8 @@ $$3x + 2y = 7h , \qquad 3x + 2y = h .$$
 It follows that $h = 0$. Two equations that contradicted each other have a solution now, and it is their common direction.
 
 ::drills coordinates
+
+::live geo-infinity/common-point
 
 ## A formula without exceptions
 
@@ -152,6 +161,8 @@ Nine people. The table of the four is empty, and every other table has lost exac
 So every table can be the table of the hosts. In a projective plane infinity is not a place. It is a line that somebody has chosen. On the glass the horizon is a line like any other. There other points are missing: those of the line on the ground that runs below your feet from left to right. It is parallel to the glass, and the lines from the eye to its points never reach the glass.
 
 ::drills thirteen
+
+::live geo-infinity/thirteen
 
 :::recall guess
 This was your guess about the two ends. What would you say now to somebody who guessed the other answer?

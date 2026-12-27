@@ -5,6 +5,8 @@ status: draft
 commission: the reading "ratios" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.thales.without-a-ruler/checks/
 mathematics: dev.geo.affine.thales.without-a-ruler/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -43,6 +45,8 @@ The ratio is kept because [the linear part $L$][^linear] sends $tv$ to $tL(v)$. 
 [^linear]: An affine map $f$ moves shifts by a linear map: $f(P + v) = f(P) + L(v)$. In a plane, [three points that are not on one line](/read/dev.geo.affine.determined.three-points), and their images, decide which map it is.
 
 ::drills compare
+
+::live geo-affine/rubber
 
 ## Sunlight forgets one direction
 
@@ -133,6 +137,8 @@ So if the first two strings are multiples of one shift, the third is a multiple 
 And how could we do without it when the lines had a common point? There, $O$ is a post of both fences. The string from $O$ to $O$ is the shift $0$, and this is a multiple of every shift. The common point was the missing condition.
 
 ::drills backwards
+
+::live geo-affine/strings
 
 ## Among lengths, none is one
 

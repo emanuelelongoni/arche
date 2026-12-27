@@ -6,6 +6,7 @@ commission: the reading "which-numbers-are-whole" of the inquiry "whole-numbers"
 checks: dev.nt.whole.powers.which-numbers-are-whole/checks/
 mathematics: dev.nt.whole.powers.which-numbers-are-whole/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.minimal-polynomial, capability: read}
@@ -22,11 +23,6 @@ Without a calculator one sees a difference, too. We have $\varphi^2 = \varphi + 
 $$\varphi^4 = 3\varphi + 2, \qquad \varphi^5 = 5\varphi + 3, \qquad \varphi^6 = 8\varphi + 5, \quad \dots$$
 
 However long we go on, [no fraction appears][^powers]. For the second number $\beta^2 = \beta + \frac12$, and
-
-:::aloud
-$\varphi^{10}$ | phi to the ten
-$\sqrt[3]{10}$ | the third root of ten
-:::
 
 $$\begin{aligned} \beta^3 &= \tfrac32\beta + \tfrac12, & \beta^4 &= 2\beta + \tfrac34,\\ \beta^5 &= \tfrac{11}4\beta + 1, & \beta^6 &= \tfrac{15}4\beta + \tfrac{11}8, \quad \dots \end{aligned}$$
 

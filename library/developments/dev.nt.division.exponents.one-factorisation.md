@@ -6,6 +6,7 @@ commission: the reading "why-one-factorisation" of the inquiry "division" in doc
 checks: dev.nt.division.exponents.one-factorisation/checks/
 mathematics: dev.nt.division.exponents.one-factorisation/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -147,7 +148,6 @@ For positive $n$ this is the number of times that $p$ occurs among the primes of
 
 :::aloud
 $v_p(n)$ | v p of n, or: the exponent of p in n
-$p^e$ | p to the e
 :::
 
 So $360 = 2^3 \cdot 3^2 \cdot 5$ has $v_2 = 3$, $v_3 = 2$, $v_5 = 1$, and all other exponents are $0$. The list of its exponents says everything about a positive number, and questions about multiplying become questions about adding and comparing.

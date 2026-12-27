@@ -5,6 +5,8 @@ status: draft
 commission: the reading "flats" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.meet.when-flats-meet/checks/
 mathematics: dev.geo.affine.meet.when-flats-meet/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -139,6 +141,8 @@ It is the size of $U + W$. *If $U + W$ is the whole space $V$, the flats have a 
 
 ::drills decide
 
+::live geo-affine/voyages
+
 ## How much room do two flats need?
 
 Put $F$ and $G$ into one flat that is as small as possible. It needs the shifts in $U$, those in $W$, and the shift $Q - P$ that leads from one to the other. This is enough: the *join* of $F$ and $G$ is the flat through $P$ whose direction is spanned by $U$, $W$ and $Q - P$.
@@ -158,6 +162,8 @@ The join has the dimension $5 - \dim(U \cap W)$, which is at most $3$. So $U \ca
 :::
 
 ::drills room
+
+::live geo-affine/flat-table
 
 ### Where does the extra one come from?
 

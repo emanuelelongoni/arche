@@ -6,6 +6,7 @@ commission: the reading "what-changes-with-four" of the inquiry "hasse" in docs/
 checks: dev.nt.quadratic.hasse-minkowski.one-new-prime/checks/
 mathematics: dev.nt.quadratic.hasse-minkowski.one-new-prime/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.product, capability: apply}
   - {atom: nt.quadratic.ternary, capability: apply}
@@ -90,11 +91,6 @@ No. At $2$ the prime $2$ has to occur an odd number of times. At $3$ the prime $
 ## One new prime
 
 So we need a new prime $\ell$. Put $t = 2\ell$. The demands become demands on the remainders of $\ell$:
-
-:::aloud
-$\ell$ | ell
-$2\ell$ | two ell
-:::
 
 - At $2$: $\ell$ leaves the remainder $1$ modulo $4$.
 - At $3$: $2\ell$ is a square modulo $3$. So $\ell$ leaves the remainder $2$.

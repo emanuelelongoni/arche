@@ -6,6 +6,7 @@ commission: the reading "when-such-equation-fail-at-prime" of the inquiry "hasse
 checks: dev.nt.quadratic.formulas.every-second-number/checks/
 mathematics: dev.nt.quadratic.formulas.every-second-number/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.padic.squares, capability: apply}
   - {atom: nt.padic.hensel, capability: apply}
@@ -61,7 +62,6 @@ Some things can be seen at once. The order of $a$ and $b$ does not matter. If on
 
 :::aloud
 $(a, b)_v$ | the symbol of a and b at v
-$\mathbb{Q}_\infty$ | Q infinity, the real numbers
 :::
 
 So $a$ and $b$ matter [only up to squares][^classes]. Then there are few cases. For an odd prime there are four classes, namely $1$, $e$, $p$ and $ep$, where $e$ is a unit that is not a square. For $p = 2$ there are eight, the products of some of the numbers $-1$, $2$ and $5$. In principle one could make a table for each prime. [Here are two of them][^tables].

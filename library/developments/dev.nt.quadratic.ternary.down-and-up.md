@@ -6,6 +6,7 @@ commission: the reading "local-solutions-fit-together" of the inquiry "hasse" in
 checks: dev.nt.quadratic.ternary.down-and-up/checks/
 mathematics: dev.nt.quadratic.ternary.down-and-up/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.formulas, capability: apply}
   - {atom: nt.quadratic.product, capability: apply}
@@ -50,12 +51,6 @@ Modulo $p$ we have $z^2 = ax^2$. If $p$ does not divide $x$, then $a$ is the squ
 So $a$ is a square modulo every prime factor of $b$. These primes are all different. So by the Chinese remainder theorem $a$ is a square modulo $b$. If we add a multiple of $b$ to the square root, we get an integer $t$ with
 $$t^2 - a = b\,b' , \qquad |t| \le \tfrac{|b|}2 .$$
 For the first twin this is $20^2 - 46 = 354 = 59 \cdot 6$. Now everything depends on one look: *the left side is a number of the form $z^2 - ax^2$.* If $a$ is not a square, the numbers of this form other than $0$ [form a group](/read/dev.nt.quadratic.formulas.every-second-number). We know this at a place, and the calculation is the same over the fractions. Then $b' \ne 0$, and $b$ lies in this group exactly if $b'$ does. If $a$ is a square at some place, both equations have solutions there anyway. So $59$ may be replaced by $6$.
-
-:::aloud
-$b'$ | b prime
-$b''$ | b double prime
-$|b|$ | the absolute value of b
-:::
 
 :::pause
 Let $|b| \ge 2$. Show that $|b'| < |b|$.

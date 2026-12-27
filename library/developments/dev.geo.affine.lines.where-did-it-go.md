@@ -5,6 +5,8 @@ status: draft
 commission: the reading "maps-that-keep-lines" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.lines.where-did-it-go/checks/
 mathematics: dev.geo.affine.lines.where-did-it-go/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -119,6 +121,8 @@ for all $P \in X$, $v, w \in V$ and $x \in K$. If $K = K'$ and the identity is t
 The two fields must even be the same up to a new naming of the numbers. A plane over one field cannot be passed off as a plane over another, for [the lines know the numbers](/read/dev.geo.affine.coordinates.nine-players).
 
 ::drills moving
+
+::live geo-affine/two-faces
 
 ## Why more than two numbers?
 

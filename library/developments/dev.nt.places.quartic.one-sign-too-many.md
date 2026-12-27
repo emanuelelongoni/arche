@@ -6,6 +6,7 @@ commission: the reading "where-principle-fail" of the inquiry "hasse" in docs/pr
 checks: dev.nt.places.quartic.one-sign-too-many/checks/
 mathematics: dev.nt.places.quartic.one-sign-too-many/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.product, capability: apply}
   - {atom: nt.quadratic.formulas, capability: apply}

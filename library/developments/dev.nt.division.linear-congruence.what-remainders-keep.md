@@ -6,6 +6,7 @@ commission: the reading "what-remainders-keep" of the inquiry "division" in docs
 checks: dev.nt.division.linear-congruence.what-remainders-keep/checks/
 mathematics: dev.nt.division.linear-congruence.what-remainders-keep/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

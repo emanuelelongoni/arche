@@ -6,6 +6,7 @@ commission: the reading "what-becomes-of-a-prime" of the inquiry "whole-numbers"
 checks: dev.nt.whole.gaussian-table.when-i-is-admitted/checks/
 mathematics: dev.nt.whole.gaussian-table.when-i-is-admitted/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: nt.division.coprime-divisor, capability: apply}
   - {atom: grp.foundations.wilson-theorem, capability: apply}
@@ -52,11 +53,6 @@ This is [the norm that we know][^norm]. So a product of two sums of two squares 
 [^norm]: *From an earlier page.* The norm of $z = a + bi$ is the product of $z$ and its mirror image $\bar z = a - bi$. So it is $|z|^2$, the square of the distance from $0$. A Gaussian integer has a Gaussian integer as its inverse exactly if its norm is $1$. So the *units* are $1, -1, i, -i$. [What do ordinary integers know about a larger number?](/read/dev.nt.whole.norm.what-ordinary-integers-know)
 
 But why are there *no more* than two ways? Perhaps $65$, or already $5$, splits in yet another manner.
-
-:::aloud
-$\bar z$ | z bar, or: the conjugate of z
-$a + bi$ | a plus b i
-:::
 
 :::pause
 We also have $5 = (1 + 2i)(1 - 2i)$. Is this really another splitting than $5 = (2 + i)(2 - i)$? Compare $1 + 2i$ with $2 - i$.

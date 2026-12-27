@@ -6,6 +6,7 @@ commission: the reading "name-for-every-number" of the inquiry "approximations" 
 checks: dev.nt.approx.convergents.name-for-every-number/checks/
 mathematics: dev.nt.approx.convergents.name-for-every-number/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -55,11 +56,6 @@ Let $\dfrac{p_k}{q_k} = [a_0; a_1, \dots, a_k]$ in lowest terms, with $q_k \ge 1
 :::
 
 The numbers $p_k$ and $q_k$ come from the digits by [the rule that we know][^rule]. The number $\alpha_k$ is what remains to be treated after $k$ steps. We call it the *rest*. If $\alpha$ has the digits $a_0, a_1, a_2, \dots$, we write $\alpha = [a_0; a_1, a_2, \dots]$.
-
-:::aloud
-$\alpha_{k+1}$ | alpha k plus one, or: the rest after k plus one steps
-$\frac{p_k}{q_k}$ | p k over q k, or: the convergent number k
-:::
 
 [^newton]: Whoever [looks for the side of a square of area $2$](/read/dev.ana.deriv.newton.what-was-dropped) by correcting a guess goes from $1$ to $\frac32$, $\frac{17}{12}$ and $\frac{577}{408}$. The last one is a convergent as well, namely $\frac{p_7}{q_7}$.
 

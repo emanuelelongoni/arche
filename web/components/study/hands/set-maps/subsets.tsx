@@ -84,7 +84,9 @@ function Round() {
   return (
     <>
       <p>{below ? "Press points below to choose B." : "Press points above to choose A."} Pull a point above to change where it goes.</p>
-      <Choose names={["begin above, with A", "begin below, with B"]} at={below} on={turn} label="Where to begin" />
+      <div>
+        <Choose names={["begin above, with A", "begin below, with B"]} at={below} on={turn} label="Where to begin" />
+      </div>
       <Given f={f} />
       <div className="duo">
         <Layers

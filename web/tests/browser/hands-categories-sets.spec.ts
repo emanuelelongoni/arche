@@ -229,3 +229,85 @@ test("shuffles, stamps, sweets, pairs, lists and two orders answer for the examp
   await key(page, two.getByRole("slider"), "ArrowRight", "ArrowRight", "ArrowRight", "ArrowUp");
   await expect(two).toContainText("It is the square of 1 + √2.");
 });
+
+test("islands, calendars, sly rules and ways back answer for the choice of the reader", async ({ page }) => {
+  await open(page, "cat.adjunction.equivalence.what-a-computer-misses");
+  const islands = plate(page, "six sets, with all maps between them");
+  await press(islands, "one of each kind");
+  await expect(islands).toContainText("Equivalent to the whole, and a skeleton.");
+  await press(islands, "all six");
+  await expect(islands).toContainText("864 ways");
+  await press(islands, "without the empty one");
+  await expect(islands).toContainText("Not equivalent to the whole.");
+
+  await open(page, "cat.families.regroup.brackets");
+  const days = plate(page, "Ask both calendars");
+  await press(days, "What is your first entry?");
+  await expect(days).toContainText("Different answers.");
+
+  await open(page, "cat.natural.power-maps.a-rule-for-everyone");
+  const rule = plate(page, "a rule that looks before it answers");
+  await press(rule, "slyer");
+  await expect(rule).toContainText("Caught.");
+  await press(rule, "backwards");
+  await expect(rule).toContainText("for everyone.");
+  await key(page, rule.getByRole("slider").last(), "ArrowRight");
+  await expect(rule).toContainText("Caught.");
+
+  await open(page, "cat.natural.preserves.through-and-back");
+  const way = plate(page, "What do you take along?");
+  await press(way, "through the symmetries of a square");
+  await press(way, "the centre");
+  await expect(way).toContainText("This way does not forbid it.");
+  await press(way, "the largest commutative quotient");
+  await expect(way).toContainText("It comes along.");
+});
+
+test("codes, products of graphs and systems with a rule are worked out for the example of the reader", async ({ page }) => {
+  await open(page, "cat.pairing.cantor.one-number-two-answers");
+  const word = plate(page, "Four letters");
+  await press(word, "nothing");
+  await expect(word).toContainText("The number 0 is a word too");
+  await expect(word.getByRole("button", { name: "One less" })).toBeDisabled();
+  await press(word, "One more");
+  await expect(word.getByRole("button", { name: "One less" })).toBeEnabled();
+
+  await open(page, "cat.product-examples.slice.twelve-places");
+  const graphs = plate(page, "Two graphs, each with the points");
+  await press(graphs, "with a loop at each point");
+  await expect(graphs).toContainText("5 edges of G, 5 of H, and 25 in the product.");
+  await press(graphs, "G: an edge from 0 to 0");
+  await expect(graphs).toContainText("4 edges of G, 5 of H, and 20 in the product.");
+
+  await open(page, "cat.quotients.initial-iso.counting-through-everything");
+  const systems = plate(page, "the rule goes to the next one");
+  await press(systems, "a week to the numbers");
+  await expect(systems).toContainText("No arrow from X to Y.");
+  await press(systems, "twelve hours to four");
+  await expect(systems).toContainText("Exactly one arrow from X to Y.");
+});
+
+test("clocks, a word in a proof, two elements and a payment show when there is a best one", async ({ page }) => {
+  await open(page, "cat.universal.best-quotient.no-best-clock");
+  const clocks = plate(page, "Press the clocks");
+  await press(clocks, "Add the clock with 5 hours");
+  await press(clocks, "Add the clock with 7 hours");
+  await expect(clocks).toContainText("Together: a clock with 420 hours.");
+
+  await open(page, "cat.universal.initial.write-it-once");
+  const hole = plate(page, "Put a word into the hole");
+  await press(hole, "moves something");
+  await expect(hole).toContainText("Now the proof breaks");
+
+  await open(page, "cat.universal.represented.ask-one-group");
+  const pair = plate(page, "Choose two elements of a group");
+  await press(pair, "the symmetries of a square");
+  await expect(pair).toContainText("They commute, and here is the homomorphism.");
+
+  await open(page, "cat.universal.unique.whole-euros");
+  const pay = plate(page, "The numbers that divide 60");
+  await press(pay, "with 2 as well");
+  await expect(pay).toContainText("The best payment for 2 is 2.");
+  await press(pay, "4 and 12");
+  await expect(pay).toContainText("5 cannot be paid at all.");
+});

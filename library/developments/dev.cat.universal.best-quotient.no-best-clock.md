@@ -5,6 +5,7 @@ status: draft
 commission: the reading "no-best" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.best-quotient.no-best-clock/checks/
 mathematics: dev.cat.universal.best-quotient.no-best-clock/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -45,6 +46,11 @@ To understand what went wrong, let us look at how it is done when it goes well. 
 
 Let $G$ be any group. Look at *all* quotients $G/M$ of $G$ that lie in $\mathcal P$. Each of them remembers a part of $G$, some more and some less. Now put them side by side. Send $x$ to the family of all its classes $xM$, one in each of these quotients. This is a homomorphism from $G$ to the product of all these $G/M$. Its kernel is the intersection $N$ of all the $M$. So [the image is $G/N$](/read/dev.grp.homs.first-isomorphism.dividing-out-the-kernel), up to an isomorphism.
 
+:::aloud
+$G/M$ | G modulo M
+$xM$ | the class of x modulo M
+:::
+
 :::pause
 $G/N$ remembers as much as all these quotients together. What is it enough to know of $\mathcal P$, so that $G/N$ lies in it?
 +++
@@ -64,6 +70,8 @@ For the first point only one thing is still missing. Let $f : G \to B$ be a homo
 The second point is a problem at the end, for subgroups. For products it goes in the same way. For the third point let $u : G \to X$ be universal, and let $Y$ be its image. $Y$ lies in $\mathcal P$. So $u$, as a homomorphism to $Y$, is $h \circ u$ for some $h : X \to Y$. Let $i : Y \to X$ be the inclusion. Then $i \circ h$ is a homomorphism from $X$ to $X$ that keeps $u$, and the only one of this kind is the identity. So $i$ is surjective, and $Y = X$.
 
 Now look at the finite groups again. Subgroups of finite groups are finite, and so are products of two, or of a hundred. But *an infinite product* of groups with at least two elements is infinite. By the second and the third point, then, some group has no best finite quotient. For $\mathbb{Z}$ the $M$ are the $n\mathbb{Z}$ with $n \ge 1$, and their intersection contains only $0$. All clocks together forget nothing of an integer. The image of $\mathbb{Z}$ in the product of all clocks is $\mathbb{Z}$ itself, and this is no clock.
+
+::live cat-universal/clocks
 
 ::drills conditions
 

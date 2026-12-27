@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-natural" of the inquiry "same-everywhere" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.natural.power-maps.a-rule-for-everyone/checks/
 mathematics: dev.cat.natural.power-maps.a-rule-for-everyone/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -48,6 +49,8 @@ So there are infinitely many, but they stand in a single row, one for each integ
 
 ::drills rules
 
+::live cat-natural/own-rule
+
 :::pause
 Now the rule gets *two* elements $x$ and $y$ of the same group, and answers with one. Again it has to agree with all homomorphisms. Which rules can you think of?
 +++
@@ -70,12 +73,21 @@ Let $F, G : \mathcal C \to \mathcal D$ be functors. A *natural transformation* $
 $$G(f) \circ \alpha_X = \alpha_Y \circ F(f) .$$
 :::
 
+:::aloud
+$\alpha_X$ | alpha X
+$F(f)$ | F of f
+:::
+
 The arrow $\alpha_X$ is called the *component* at $X$. The equation says that [two ways round a square][^square] are the same: first $\alpha$ and then $f$, or first $f$ and then $\alpha$.
 
 [^square]: ![square]
   From the upper left corner to the lower right one. Along the top and down, or down and along the bottom, the result is the same.
 
 Many old friends pass this test. For each group $A$ there is the projection $A \to A^{\mathrm{ab}}$ onto its largest commutative quotient. A homomorphism $f : A \to B$ sends the class of $x$ to [the class of $f(x)$](/atom/cat.natural.abelianisation), and this is just what the square says.
+
+:::aloud
+$A^{\mathrm{ab}}$ | A ab
+:::
 
 The determinant is another one. It goes, for a fixed $n$, from the matrices with $n$ rows and $n$ columns over a commutative ring to the elements of the ring. Let $f$ be a homomorphism between two such rings with $f(1) = 1$. Whether one first computes the determinant of a matrix and then applies $f$, or first applies $f$ to all entries and then computes the determinant, the result is the same. For the determinant is made of sums, differences and products of the entries, and $f$ keeps these. So for a matrix of integers one may reduce modulo $7$ before or after computing the determinant.
 

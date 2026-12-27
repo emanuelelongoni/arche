@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-product-look-like-twelve" of the inquiry "uniqueness" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.product-examples.slice.twelve-places/checks/
 mathematics: dev.cat.product-examples.slice.twelve-places/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -74,6 +75,8 @@ So $I \times I$ has four points and [one single edge, along the diagonal][^squar
   The product of $0 \to 1$ with itself. Two of the four points are on no edge.
 
 ::drills structure
+
+::live cat-product-examples/own-graphs
 
 ## Where both must agree on something
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "category-of-solutions" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.initial.write-it-once/checks/
 mathematics: dev.cat.universal.initial.write-it-once/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -24,6 +25,8 @@ What must one know about the word in the hole, so that the proof is correct? Loo
 
 What goes into the hole leads from one thing to another. Two of them, one after the other, are again one, and brackets do not matter. And the identity is one, and changes nothing. We have a name for this: the things are the objects of a category, and in the hole stands the word *arrow*.
 
+::live cat-universal/hole
+
 And what does "best" mean? From $X$ there is exactly one arrow to every object. This is what we call an [initial object][^initial]. (For products the arrows run the other way. We come to this at the end.)
 
 [^initial]: An object is *initial* if exactly one arrow leads from it to each object. It is *terminal* if exactly one arrow leads from each object to it. [More about them](/read/dev.cat.quotients.initial-iso.counting-through-everything).
@@ -39,6 +42,11 @@ Let $F : \mathcal D \to \mathcal C$ be a functor and $A$ an object of $\mathcal 
 
 [^cloud]: ![cloud]
   Each dot is a solution. If the full one is the best, exactly one arrow leads from it to each of the others, drawn in red. The other arrows drawn here lead from one solution to another.
+
+:::aloud
+$A \downarrow F$ | the category of solutions of A to F
+$F(h) \circ f = f'$ | F of h, after f, is f prime
+:::
 
 :::pause
 Let $h : (B, f) \to (B', f')$ and $h' : (B', f') \to (B'', f'')$ be arrows of this kind. Why is $h' \circ h$ one too?

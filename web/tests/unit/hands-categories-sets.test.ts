@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { SETS, twins, waysBack } from "../../components/study/hands/cat-adjunction/kept.ts";
+import { inOne, outOf } from "../../components/study/hands/cat-families/calendars.ts";
+import { BUILD, WAYS, generated, sizes, stays } from "../../components/study/hands/cat-natural/along.ts";
+import { answers, caught, exponent, mod } from "../../components/study/hands/cat-natural/sly.ts";
+import { find, hide, numbers, pack, spelled, unpack } from "../../components/study/hands/cat-pairing/code.ts";
+import { product, upright } from "../../components/study/hands/cat-product-examples/graphs.ts";
+import { after as place, clash as clashing } from "../../components/study/hands/cat-quotients/systems.ts";
+import * as B from "../../components/study/hands/cat-universal/best.ts";
 import { F, decided, parts, type Point } from "../../components/study/hands/cat-cancel/fractions.ts";
 import { broken, divisors, isomorphism, pairs, primes, spot } from "../../components/study/hands/cat-iso/orders.ts";
 import { ASK16, ASK8, EIGHT, SIXTEEN, looks, type Group } from "../../components/study/hands/cat-maps/groups.ts";
@@ -212,4 +220,94 @@ test("a + b√2: signs and roots agree with a search", () => {
       if (r) assert.deepEqual([r[0] ** 2 + 2 * r[1] ** 2, 2 * r[0] * r[1]], [a, b]);
       if (r && (a || b)) assert.ok(N.side(a, b) > 0 && N.side(a, -b) > 0);
     }
+});
+
+test("a rule that looks at the order is caught exactly if its three answers are not all the same", () => {
+  const some = [-6, -1, 0, 1, 2, 3, 5, 12];
+  for (const never of some)
+    for (const even of some)
+      for (const odd of some) {
+        const c = caught({ never, even, odd });
+        assert.equal(c === null, never === even && even === odd, `${never} ${even} ${odd}`);
+        if (c) assert.ok(c.k % c.j === 0 && mod(exponent({ never, even, odd }, c.j), c.j) === c.says && mod(exponent({ never, even, odd }, c.k), c.j) === c.should);
+      }
+  for (const { n, all } of answers({ never: 3, even: 1, odd: 3 }))
+    all.forEach((y, x) => {
+      const order = upTo(n + 1).find((k) => k && (k * x) % n === 0)!;
+      assert.equal(y, (x * (order % 2 ? 3 : 1)) % n);
+    });
+});
+
+test("ways through a group and back: the sizes, and what the centre does", () => {
+  assert.deepEqual([0, 1, 2].map((w) => BUILD.map((_, b) => sizes(w, b)[1])), [[6, 1, 2, 4], [8, 2, 4, 6], [4, 4, 4, 4]]);
+  assert.deepEqual([0, 1, 2].map(stays), [false, false, true]);
+  // On each way there is a homomorphism back to C that undoes the first step.
+  for (const { n, by, out } of WAYS) {
+    const G = generated(n, by);
+    const signs = lists(by.length, 2).some((v) => {
+      const at = new Map([[upTo(n).join(), 0]]);
+      for (let round = 0; round < G.length; round++) for (const p of G) if (at.has(p.join())) by.forEach((g, i) => at.set(N.then(p, g).join(), at.get(N.then(p, g).join()) ?? (at.get(p.join())! + v[i]) % 2));
+      return at.get(out.join()) === 1 && G.every((p) => G.every((q) => at.get(N.then(p, q).join()) === (at.get(p.join())! + at.get(q.join())!) % 2));
+    });
+    assert.ok(signs);
+  }
+});
+
+test("codes of pairs: every number hides one pair, and four letters come back", () => {
+  const seen = new Set<string>();
+  for (let c = 0n; c < 2000n; c++) {
+    const [m, n] = unpack(c);
+    assert.ok(m >= 0n && n >= 0n && pack(m, n) === c && 2n * c === (m + n) ** 2n + 3n * m + n);
+    seen.add(`${m},${n}`);
+    assert.equal(hide(find(c, 4)), c);
+  }
+  assert.equal(seen.size, 2000);
+  for (const w of ["rain", "love", "zzzz", "    "]) assert.equal(spelled(find(hide(numbers(w)), 4)), w);
+});
+
+test("a day in one number, a product of graphs, and arrows between systems", () => {
+  for (let n = 0; n < 800; n++) assert.equal(inOne(outOf(n)), n);
+  const loops = [0, 4, 8];
+  assert.equal(product([1, 5], [1, 5]).filter(upright).length, 0);
+  assert.equal(product([1, 5], loops).filter(upright).length, 6);
+  assert.deepEqual(product([1], [5]), [{ from: [0, 1], to: [1, 2] }]);
+  for (let i = 0; i < 6 * 13 * 6 * 13; i++) {
+    const [t, c, u, d] = [i % 6, Math.floor(i / 6) % 13, Math.floor(i / 78) % 6, Math.floor(i / 468)];
+    const [X, Y] = [{ t: c ? t : 0, c }, { t: d ? u : 0, c: d }];
+    const ok = upTo(50).every((k) => upTo(k).every((l) => place(X, k) !== place(X, l) || place(Y, k) === place(Y, l)));
+    assert.equal(clashing(X, Y) === null, ok, JSON.stringify([X, Y]));
+  }
+});
+
+test("kept sets, clocks side by side, commuting pairs, best payments", () => {
+  for (let s = 0; s < 64; s++) {
+    const kept = upTo(6).filter((i) => (s >> i) & 1);
+    assert.equal(waysBack(kept).every(Boolean), [0, 1, 2].every((n) => kept.some((k) => SETS[k].n === n)));
+    assert.equal(twins(kept) === null, new Set(kept.map((k) => SETS[k].n)).size === kept.length);
+  }
+  assert.deepEqual(waysBack([0, 1, 3]), [1, 1, 1, 2, 2, 2]);
+  for (const o of [[], [4, 6], [2, 3, 5], upTo(11).map((i) => i + 2)]) {
+    const L = B.together(o);
+    assert.equal(L, upTo(30000).find((k) => k > 0 && o.every((n) => k % n === 0)));
+    assert.ok(L % B.missed(L) !== 0 && upTo(B.missed(L)).every((n) => n < 1 || L % n === 0));
+  }
+  for (const { all } of B.GROUPS) {
+    const one = B.at(all, "e");
+    for (const x of upTo(all.length)) {
+      assert.equal(B.mul(all, x, one), x);
+      assert.equal(B.mul(all, B.power(all, x, -1), x), one);
+      assert.equal(B.power(all, x, 3), B.mul(all, x, B.mul(all, x, x)));
+    }
+  }
+  const [three, square] = B.GROUPS.map(({ all }) => all);
+  assert.equal(three[B.mul(three, B.at(three, "r"), B.at(three, "s"))].name, "rs");
+  // The number in the text, and that of the square.
+  assert.deepEqual([three, square].map((all) => upTo(all.length ** 2).filter((i) => ((x, y) => B.mul(all, x, y) === B.mul(all, y, x))(i % all.length, Math.floor(i / all.length))).length), [18, 40]);
+  for (let s = 0; s < 4096; s++) {
+    const allowed = divisors(60).filter((_, i) => (s >> i) & 1);
+    const all = B.solutions(2, allowed);
+    const best = all.filter((x) => all.every((y) => y % x === 0));
+    assert.equal(B.lowest(all).length === 1, best.length === 1);
+    if (best.length) assert.deepEqual(B.lowest(all), best);
+  }
 });

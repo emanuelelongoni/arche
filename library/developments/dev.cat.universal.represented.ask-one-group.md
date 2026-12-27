@@ -5,6 +5,7 @@ status: draft
 commission: the reading "one-object-answers" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.represented.ask-one-group/checks/
 mathematics: dev.cat.universal.represented.ask-one-group/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,8 @@ So [the commuting pairs in $B$ are the homomorphisms][^copy] from $\mathbb{Z} \t
 
 [^eighteen]: The neutral element commutes with all $6$ elements. Each of the three exchanges commutes with $2$, itself and the neutral element. Each of the two rotations commutes with the $3$ rotations, the neutral element among them. Together $6 + 6 + 6$.
 
+::live cat-universal/pair
+
 ## What is a question?
 
 Let us say precisely what we do. A question gives for every group $B$ a set $F(B)$, its answers. And homomorphisms have to carry answers to answers. If $b$ and $c$ commute in $B$ and $f : B \to B'$ is a homomorphism, then $f(b)$ and $f(c)$ commute in $B'$. So a question is a [functor][^functor] $F$ from the groups to the sets.
@@ -47,6 +50,10 @@ Let us say precisely what we do. A question gives for every group $B$ a set $F(B
 
 :::atom cat.universal.element | Universal elements
 Let $F$ be a functor from a category $\mathcal D$ to the sets. A *universal element* of $F$ is an object $X$ of $\mathcal D$ with an element $x$ of $F(X)$, such that for every object $B$ and every $b$ in $F(B)$ there is exactly one arrow $h : X \to B$ with $F(h)(x) = b$.
+:::
+
+:::aloud
+$F(h)(x)$ | F of h, applied to x
 :::
 
 This is [a best solution](/read/dev.cat.universal.unique.whole-euros), a universal arrow that begins at a set with one element, and sends it to $x$. For a question we also say *universal answer*. So if there are two universal elements of $F$, there is exactly one isomorphism that carries the one to the other.
@@ -87,6 +94,10 @@ If $X$ with $x$ is a universal element, the answers in $B$ are the same as the a
 For an object $X$ let $\mathcal D(X, B)$ be [the set of the arrows][^small] from $X$ to $B$. This is a functor too, written $\mathcal D(X, -)$: an arrow $k : B \to B'$ sends $h : X \to B$ to $k \circ h$.
 
 [^small]: We suppose that the arrows between any two objects of $\mathcal D$ form a set. This is so for groups, rings and sets.
+
+:::aloud
+$\mathcal D(X, B)$ | the arrows in D from X to B
+:::
 
 :::atom cat.universal.represented | One element decides
 Let $F$ be a functor from $\mathcal D$ to the sets, and $X$ an object of $\mathcal D$. For each $x$ in $F(X)$ the maps

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "best-approximation" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.unique.whole-euros/checks/
 mathematics: dev.cat.universal.unique.whole-euros/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,8 @@ But a best solution does not always exist.
 
 ::drills smallest
 
+::live cat-universal/payment
+
 ## Then with groups
 
 A homomorphism $f : H \to B$ is not larger or smaller than another one. What takes the place of "lies above"?
@@ -44,6 +47,10 @@ A homomorphism $f : H \to B$ is not larger or smaller than another one. What tak
 Look at the coins once more. A hundred coins come from four by adding some. A solution $f' : H \to B'$ *comes from* $f : H \to B$ if one gets it by going on: there is a homomorphism $h : B \to B'$ with $f' = h \circ f$.
 
 Now one sees what is wrong, for most groups, with the group with one element. From there one can only go on to the homomorphism that sends everything to the neutral element. If $H$ has any other homomorphism to a commutative group, too much has been forgotten. The best solution must forget nothing without need. And we know it. Let $H^{\mathrm{ab}}$ be the quotient of $H$ by the subgroup that all $xyx^{-1}y^{-1}$ generate. It is commutative, and [every homomorphism from $H$ to a commutative group](/read/dev.cat.natural.preserves.through-and-back) is the projection $\pi : H \to H^{\mathrm{ab}}$, followed by exactly one homomorphism from $H^{\mathrm{ab}}$.
+
+:::aloud
+$H^{\mathrm{ab}}$ | H ab
+:::
 
 Why "exactly one"? In an order there is no question *how* one comes from $c$ to $x$. Between groups there is.
 
@@ -75,6 +82,10 @@ One says that $X$, with $u$, has a *universal property*.
 
 [^fan]: ![fan]
   Every arrow $f_k$ from $A$ to an $F(B_k)$ is $u$, followed by $F(h_k)$ for exactly one $h_k$. The arrows $F(h_k)$ are dashed. The arrow $f_2$ is not drawn.
+
+:::aloud
+$F(h) \circ u$ | F of h, after u
+:::
 
 - **Coins.** An order is a category with one arrow $x \to y$ if $x \le y$, and none otherwise. $F$ is the inclusion of the whole numbers in the real numbers, $A$ is $3.40$, and $X$ is $4$.
 - **Commutative groups.** $F$ is the inclusion of the commutative groups in all groups, $A$ is $H$, and $X$ is $H^{\mathrm{ab}}$ with the projection.

@@ -108,7 +108,7 @@ So [five of our grids][^five] have no holes.
 
 For the other rings we have shown only that the absolute value is no good measure. Perhaps another one does it. A *size* can be any rule that gives to each number of the ring other than $0$ one of the values $0, 1, 2, \dots$ One can divide if for all $b$ and all $a \ne 0$ there is a $q$ such that $b - qa$ is $0$ or has a smaller size than $a$. Nothing is said about distances. How can one exclude *all* such rules?
 
-There is [one element][^smallest] that every rule must have. Suppose that a ring has such a size and is not a field. Among its numbers that are neither $0$ nor units take one of smallest size, $z$. Divide anything by $z$. The remainder is $0$ or smaller than $z$, so it is $0$ or a unit.
+There is [one element][^smallest] that every rule must have. Suppose that a ring with $1 \ne 0$ has such a size and is not a field. Among its numbers that are neither $0$ nor units take one of smallest size, $z$. Divide anything by $z$. The remainder is $0$ or smaller than $z$, so it is $0$ or a unit.
 
 [^smallest]: There is a smallest size because the sizes are among $0, 1, 2, \dots$ If all positive real numbers were allowed, there might be smaller and smaller ones. The same element was used in [Must one be able to divide in order to have one generator?](/read/dev.ring.euclid.nineteen-principal.double-the-quotient)
 

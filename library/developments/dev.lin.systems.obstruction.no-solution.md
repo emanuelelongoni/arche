@@ -118,6 +118,8 @@ In the small system $U$ consists of all $b$ with $b_3 = 2b_1 + b_2$, a plane. Th
 
 ## What does each proof give?
 
+::proofs two-proofs
+
 The first proof is a procedure. It produces the combinations that must be tested, once and for all right sides. But it needs a matrix, with finitely many rows to work through.
 
 The second proof starts from one $b$ and does not say how to find $y$. In return it shows what is behind the theorem: a point outside of a subspace can be separated from it by a linear function. In this form the idea comes back in spaces of infinite dimension, where there is no elimination.

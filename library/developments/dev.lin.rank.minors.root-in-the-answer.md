@@ -103,6 +103,8 @@ The second row is twice the first. So the determinant is $0$, and the rank is at
 
 Now look at the theorem about larger fields again. The determinants of the parts are calculated from the entries. They are the same elements, whether one thinks of them in $K$ or in $L$, and $0$ is $0$. So the rank is the same. *This is the whole second proof.*
 
+::proofs two-proofs
+
 ::drills parts
 
 ## Rank as equations

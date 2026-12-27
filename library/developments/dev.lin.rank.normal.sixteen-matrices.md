@@ -77,6 +77,8 @@ where $J_r$ is the $m$ by $n$ matrix whose entries at the positions $(1,1), \dot
 
 The matrix $P$ collects the row operations and $Q$ the column operations. (To find $P$, do the row operations on an identity matrix too. In the same way one finds $Q$.) This is the same theorem as before, for the map $v \mapsto Av$. But the two proofs give different things. The proof with operations is a procedure: one can follow it with a pencil and finds $P$ and $Q$. The proof with bases *explains* the result: the last $n - r$ columns of $Q$ are a basis of the kernel, and this is why the last $n - r$ columns of $J_r$ are $0$.
 
+::proofs two-proofs
+
 ## A list without gaps
 
 :::atom lin.rank.equivalence | Rank decides equivalence of matrices

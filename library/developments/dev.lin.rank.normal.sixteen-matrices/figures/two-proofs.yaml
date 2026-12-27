@@ -1,0 +1,47 @@
+# The two proofs that every matrix can be brought to an identity block. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that meet at the top, with one room between them that both use: to multiply by invertible P and Q is to change the bases, and the rank stays as it is. Left stem, by bases: a basis of the kernel is completed to a basis of the source,
+  and the images of the added vectors are independent; completed to a basis of the target, they give bases in which the matrix is J r, and the change to them gives P and Q. Right stem, by operations: row operations lead to the reduced form; column
+  operations then clear what remains beside the pivots, and the number of ones is the rank. At the top: PAQ is the matrix J r.
+caption: 'The left proof explains the result, and the right one finds $P$ and $Q$. Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 580, narrow: 680}
+ground: {wide: 412, narrow: 512}
+rooms:
+  goal:
+    text: '$PAQ = J_r$, where $r$ is the rank'
+    wide: [50, 44, 48, 68]
+    narrow: [50, 42, 84, 68]
+    tone: goal
+  simple:
+    text: 'In good bases<br>the matrix is $J_r$;<br>they give $P$ and $Q$'
+    wide: [21, 186, 38, 100]
+    narrow: [25, 180, 47, 120]
+  clear:
+    text: 'Column operations<br>clear the rest: as many<br>ones as the rank'
+    wide: [79, 186, 38, 100]
+    narrow: [75, 180, 47, 120]
+  change:
+    text: 'To multiply by $P$ and $Q$<br>changes the bases,<br>not the rank'
+    wide: [50, 330, 42, 100]
+    narrow: [50, 344, 66, 100]
+    tone: shared
+  kernel:
+    text: 'Complete a basis<br>of the kernel: the new<br>vectors have<br>independent images'
+    wide: [22, 494, 40, 118]
+    narrow: [25, 590, 47, 140]
+    tone: ground
+  reduced:
+    text: 'Row operations lead to<br>the reduced form'
+    wide: [78, 498, 40, 84]
+    narrow: [75, 590, 47, 110]
+    tone: ground
+struts:
+  - [simple, goal, 15, -30]
+  - [clear, goal, 15, 30]
+  - [change, simple, 13, 10]
+  - [change, clear, 13, -10]
+  - [kernel, simple, 14, [-60, -50]]
+  - [reduced, clear, 14, [46, 50]]
+routes:
+  - {text: with<br> bases, wide: [9, 340], narrow: [37, 456]}
+  - {text: with<br> operations, wide: [91, 340], narrow: [62, 456]}

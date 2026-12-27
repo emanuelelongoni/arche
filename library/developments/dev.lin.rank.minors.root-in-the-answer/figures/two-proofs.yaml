@@ -1,0 +1,43 @@
+# The two proofs that the rank does not change in a larger field. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: elements of K are calculated with in L as in K, and 0 is 0. Left stem, by elimination: the same steps lead to the same final matrix; the number of its rows that are not 0 is the rank over both fields. Right stem, by square parts: each square part of A has the same determinant in both fields; the largest one with a determinant other than 0 is the same, and its size is the rank. At the top: the rank over K is the rank over L.
+caption: 'The entries of $A$ lie in $K$, and $L$ is a larger field. Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'The rank of $A$ over $K$<br>is its rank over $L$'
+    wide: [50, 46, 50, 72]
+    narrow: [50, 44, 84, 76]
+    tone: goal
+  lefttop:
+    text: 'As many rows<br>are not $0$: their<br>number is the rank'
+    wide: [23, 196, 42, 88]
+    narrow: [25, 196, 47, 134]
+  righttop:
+    text: 'The largest part with<br>determinant $\neq 0$ has<br>the rank as its size'
+    wide: [77, 196, 42, 88]
+    narrow: [75, 196, 47, 134]
+  leftlow:
+    text: 'The same steps lead to<br>the same final matrix'
+    wide: [23, 344, 42, 84]
+    narrow: [25, 378, 47, 120]
+  rightlow:
+    text: 'Each square part has<br>the same determinant'
+    wide: [77, 344, 42, 84]
+    narrow: [75, 378, 47, 120]
+  ground:
+    text: 'One calculates in $L$ with elements<br>of $K$ as in $K$, and $0$ is $0$'
+    wide: [50, 506, 54, 84]
+    narrow: [50, 578, 88, 92]
+    tone: ground
+struts:
+  - [lefttop, goal, 15, -30]
+  - [righttop, goal, 15, 30]
+  - [leftlow, lefttop, 14, 0]
+  - [rightlow, righttop, 14, 0]
+  - [ground, leftlow, 17, -60]
+  - [ground, rightlow, 17, 60]
+routes:
+  - {text: by<br> elimination, wide: [9, 432], narrow: [13, 460]}
+  - {text: by<br> determinants, wide: [90, 432], narrow: [86, 474]}

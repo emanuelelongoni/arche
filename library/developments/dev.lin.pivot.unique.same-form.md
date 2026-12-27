@@ -119,6 +119,8 @@ If the column has no pivot in $R$, look at a row $S_i$. It is a combination of t
 So there is no first difference.
 :::
 
+::proofs two-proofs
+
 The first proof answers the question what the reduced matrix *is*. The second does not. But its method, to look at the first place where two things differ, needs no idea of what they are. It is a good tool when you suspect that something is unique and cannot yet describe it.
 
 ## One matrix for the whole road

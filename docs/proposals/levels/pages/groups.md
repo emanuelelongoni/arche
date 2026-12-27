@@ -64,9 +64,10 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Afterwards the reader can* explain how a group operation on a larger set lets one choose
    - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): What a monoid and a group are.
    - *Needs* [In how many forms does choice appear?](logic.md#choice): The axiom of choice, and that it lets every set be well ordered.
-   - *Needs* [How are two injections turned into a bijection?](logic.md#sizes): An infinite set has as many finite subsets as elements, and two injections give a bijection.
+   - *Needs* [How are two injections turned into a bijection?](logic.md#sizes): Two injections, one each way, give a bijection.
+   - *Needs* [Are two copies of an infinite set more than one?](logic.md#sizes): With the axiom of choice an infinite set has as many finite subsets as elements.
    - *Needs* [Is there a line that is too long for every list, or for any given set?](logic.md#ordinals): For every set there is a well-ordered one that does not fit into it.
-   - *For the writer:* Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first proof, `set.size.hartogs`, part (a), the second. The second may not use choice, so it may use no other part of that theorem.
+   - *For the writer:* Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first proof, `set.size.hartogs`, part (a), the second. The second may not use choice. It needs only part (a) of that theorem. Part (b) has the assumption that any two sets can be compared in size, which would already give choice.
 
 <a id="order-of-element"></a>
 

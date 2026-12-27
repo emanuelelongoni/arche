@@ -61,7 +61,7 @@ const STANDS = {
   approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
   rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
 };
-const KIND = { reading: "Reading", design: "Inquiry", page: "Full page", treatise: "Treatise", subject: "Subject", arc: "Arc", atlas: "Atlas", story: "Story", guide: "Guide" };
+const KIND = { reading: "Reading", inquiry: "Inquiry", design: "Plan of an inquiry", page: "Full page", treatise: "Treatise", subject: "Subject", arc: "Arc", atlas: "Atlas", story: "Story", guide: "Guide" };
 const those = (stand) => S.texts.filter(STANDS[stand][1]);
 
 

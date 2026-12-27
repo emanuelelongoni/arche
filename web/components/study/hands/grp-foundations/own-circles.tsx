@@ -5,16 +5,17 @@ import { S3, gcd, order, residues, size, units, upTo } from "./groups";
 import { Arrow, Disc } from "./parts";
 import { count } from "./said";
 import { laid, parts } from "./walks";
+import "./own-circles.css";
 
-/** What the reader multiplies: `kind` is adding modulo n, multiplying units modulo n, or permutations. `g` is a name. */
-const own = kept<{ kind: number; n: number; g: string }>({ kind: 1, n: 15, g: "2" });
-const KINDS = ["multiplying units", "adding", "permutations of 1, 2, 3"];
+/** What the reader multiplies: `kind` is multiplying modulo n, adding modulo n, or permutations. `g` is a name. */
+const own = kept<{ kind: number; n: number; g: string }>({ kind: 0, n: 15, g: "2" });
+const KINDS = ["multiplying", "adding", "permutations of 1, 2, 3"];
 const START = [
   { kind: 0, n: 15, g: "2" },
   { kind: 1, n: 12, g: "8" },
   { kind: 2, n: 15, g: "(1 2 3)" },
 ];
-const [GAP, W] = [44, 470];
+const [GAP, W, HIGH] = [56, 470, 380];
 
 /** Arrows x ↦ f(x) on named things, each circle by itself, in rows. The one that holds `from` is dark. */
 function Arrows({ f, names, now, pick }: { f: number[]; names: string[]; now: number; pick: (i: number) => void }) {
@@ -35,7 +36,7 @@ function Arrows({ f, names, now, pick }: { f: number[]; names: string[]; now: nu
   const home = parts(f).find((p) => p.circle.includes(now) || p.tail.includes(now));
   const mine = new Set([...(home?.circle ?? []), ...(home?.tail ?? [])]);
   return (
-    <svg viewBox={`${(wide - most) / 2} 0 ${most} ${y + row}`} className="art art--square elements" style={{ maxWidth: 520, maxHeight: 480 }} role="group" aria-label={names.map((n, i) => `${n} goes to ${names[f[i]]}`).join(", ")}>
+    <svg viewBox={`${(wide - most) / 2} ${Math.min(0, (y + row - HIGH) / 2)} ${most} ${Math.max(HIGH, y + row)}`} className="art art--square elements circles" role="group" aria-label={names.map((n, i) => `${n} goes to ${names[f[i]]}`).join(", ")}>
       {f.map((v, i) => (v === i ? null : <Arrow key={i} from={at.get(i)!} to={at.get(v)!} look={mine.has(i) ? "on" : undefined} head={f[v] !== i} />))}
       {names.map((n, i) => (
         <Disc key={i} x={at.get(i)![0]} y={at.get(i)![1]} name={n} look={i === 0 && names[0] !== "0" ? "soft" : mine.has(i) ? "on" : undefined} now={i === now} label={n} pick={() => pick(i)} />
@@ -58,13 +59,9 @@ export default function OwnCircles({ show = "group" }: { show?: "group" | "all" 
     <>
       <Choose names={KINDS} at={kind} on={(i) => own.set(START[i])} label="Which group" />
       <p>
-        {kind === 2 ? "The six permutations" : kind ? "The residues" : "The units"}
-        {kind < 2 && (
-          <>
-            {" "}
-            modulo <Scrub value={n} min={1} max={24} label="The modulus" on={(v) => own.set({ n: v })} />
-          </>
-        )}
+        {kind === 2 ? "The six permutations" : "The residues modulo "}
+        {kind < 2 && <Scrub value={n} min={1} max={24} label="The modulus" on={(v) => own.set({ n: v })} />}
+        {kind === 0 && ", only those that have no common divisor with it except 1"}
         . Touch the one {kind === 1 ? "that is to be added" : "by which all are to be multiplied from the left"}.
       </p>
       <div className="duo">

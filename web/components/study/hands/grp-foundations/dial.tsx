@@ -42,7 +42,7 @@ function Why({ n, k }: { n: number; k: number }) {
         {n / d > 1 && ", and no smaller number of steps gives one"}.
       </p>
       <p>
-        {others.length ? `Steps of ${and(others.length > 8 ? [...others.slice(0, 7), "more"] : others)} ${others.length > 1 ? "visit" : "visits"} the same hours${d === n || d === mod(k, n) ? "" : `, the multiples of ${d}`}.` : n === 1 ? "There is nowhere else to go." : "No other step visits exactly these hours."}{" "}
+        {others.length ? `Steps of ${and(others.length > 8 ? [...others.slice(0, 7), "more"] : others)} visit the same hours${d === n || d === mod(k, n) ? "" : d === 1 ? ", all of them" : `, the multiples of ${d}`}.` : n === 1 ? "There is nowhere else to go." : "No other step visits exactly these hours."}{" "}
         {n > 2 && others.includes(mod(-k, n)) && `Steps of ${mod(-k, n)} run the same way backwards.`}
       </p>
     </>
@@ -60,7 +60,7 @@ function Roots({ n, m }: { n: number; m: number }) {
       <p>
         {d === 1 ? "Only 0, " : `They are ${short(all)}, `}since gcd({n}, {m}) = {d}.
       </p>
-      <p>{m === 0 ? "The equation 0x = 0 asks for nothing, and every hour satisfies it." : d === m ? `As ${m} divides ${n}, there are just as many as the number ${m} says.` : `The equation ${d}x = 0 has the same solutions.`}</p>
+      <p>{m === 0 ? "The equation 0x = 0 asks for nothing, and every hour satisfies it." : d === m ? `As ${m} divides ${n}, there are just as many as the number ${m} says.` : `The equation ${d === 1 ? "" : d}x = 0 has the same solutions.`}</p>
     </>
   );
 }

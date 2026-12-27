@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Choose } from "../kit";
 import { S3, V4, generated, inverse, leaves, residues, size, upTo, type Group } from "./groups";
 import { Chips } from "./parts";
+import { beside } from "./said";
 
 const CLOCK = residues(12);
 /** What the group writes for a product and for an inverse. */
@@ -18,7 +19,7 @@ export default function OwnSet() {
   const [{ which, set, came }, put] = useState({ which: 0, set: WAYS[0].start, came: -1 });
   const { g, sum } = WAYS[which];
   const n = (i: number) => g.names[i];
-  const times = (a: number, b: number) => (sum ? `${n(a)} + ${n(b)}` : `${n(a)}${n(a).length + n(b).length > 2 ? " " : ""}${n(b)}`);
+  const times = (a: number, b: number) => (sum ? `${n(a)} + ${n(b)}` : beside(n(a), n(b)));
   const inv = (a: number) => (sum ? `the negative of ${n(a)}` : `the inverse of ${n(a)}`);
   const products = leaves(g, set, "ab");
   const single = leaves(g, set, "ab⁻¹");
@@ -43,10 +44,10 @@ export default function OwnSet() {
         </div>
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "9.5em" } as React.CSSProperties}>
-            <p className="lab">the single condition, with a and b in H</p>
+            <p className="lab">the single condition: {sum ? "a − b" : "ab⁻¹"} in H for all a, b in H</p>
             <p>
               {single
-                ? `Take a = ${n(single.a)} and b = ${n(single.b)}. Then ${sum ? `a − b = ${n(single.a)} − ${n(single.b)}` : "ab⁻¹"} is ${n(single.out)}, and this is missing.`
+                ? `The first element ${n(single.a)}, and as the second ${n(single.b)}: ${sum ? `${n(single.a)} − ${n(single.b)}` : `the first times the inverse of the second`} is ${n(single.out)}, and this is missing.`
                 : set.length
                   ? `${sum ? "a − b" : "ab⁻¹"} is always in H. So H passes, and it passes the three tests on the left too.`
                   : `No a and b can break it. But H is empty, and this is why the condition alone is not enough.`}

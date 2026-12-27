@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Choose, Scrub, kept } from "../kit";
 import { upTo } from "./groups";
 import { bracketsMatter, cannotCancel, halves, isGroup, type Table } from "./tables";
+import "./parts.css";
 import "./own-table.css";
 
 const LETTERS = "pqr";

@@ -36,7 +36,7 @@ export default function Inverses() {
                   : `Its multiples are ${multiples.length > 1 ? "only " : ""}${and(multiples)}. All are divisible by ${d}, because ${d} divides both ${a} and ${n}. So 1 is not among them.`}
           </p>
           <p>
-            Modulo {n}, {count(units.length, "residue has", "residues have")} an inverse{n > 2 && units.length === n - 1 ? ": all but 0. So the residues other than 0 form a group" : ""}.
+            {count(units.length, "residue")} modulo {n} {units.length === 1 ? "has" : "have"} an inverse{n > 2 && units.length === n - 1 ? ": all but 0. So the residues other than 0 form a group" : ""}.
           </p>
         </div>
       </div>

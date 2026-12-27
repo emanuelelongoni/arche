@@ -32,10 +32,10 @@ export default function PowerOfProduct({ n: first = 2, group = 0 }: { n?: number
         label="Which group"
       />
       <p>
-        Is (<i>ab</i>)<sup>n</sup> = <i>a</i>
-        <sup>n</sup>
+        Is (<i>ab</i>)<sup><i>n</i></sup> = <i>a</i>
+        <sup><i>n</i></sup>
         <i>b</i>
-        <sup>n</sup> for the exponent <i>n</i> = <Scrub value={n} min={-6} max={13} label="The exponent" on={setN} />? Touch a pair.
+        <sup><i>n</i></sup> for the exponent <i>n</i> = <Scrub value={n} min={-6} max={13} label="The exponent" on={setN} />? Touch a pair.
       </p>
       <div className="duo">
         <div className="powers" style={{ "--n": all.length } as React.CSSProperties}>

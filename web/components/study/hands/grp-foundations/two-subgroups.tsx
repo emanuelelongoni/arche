@@ -4,14 +4,14 @@ import { useState } from "react";
 import { Choose } from "../kit";
 import { D4, S3, V4, residues, size, upTo } from "./groups";
 import { drawn, inside, join, meet, products, union } from "./lattice";
-import { count } from "./said";
+import { beside, count } from "./said";
 import "./two-subgroups.css";
 
 const GROUPS = [
-  { g: S3, name: "the permutations of 1, 2, 3", h: 1, k: 2 },
-  { g: residues(12), name: "the clock with 12 hours", h: 2, k: 3 },
-  { g: V4, name: "four elements e, a, b, c", h: 1, k: 2 },
-  { g: D4, name: "the symmetries of a square", h: 2, k: 3 },
+  { g: S3, name: "permutations of 1, 2, 3", h: 1, k: 2 },
+  { g: residues(12), name: "clock with 12 hours", h: 2, k: 3 },
+  { g: V4, name: "e, a, b, c", h: 1, k: 2 },
+  { g: D4, name: "symmetries of a square", h: 2, k: 3 },
 ].map((x) => ({ ...x, d: drawn(x.g) }));
 const [W, STEP] = [420, 92];
 
@@ -30,7 +30,7 @@ export default function TwoSubgroups({ show = "union" }: { show?: "union" | "joi
   const out = one ? -1 : g.times(x!, y!);
   const HK = products(g, H, K);
   const sum = which === 1;
-  const times = (a: number, b: number) => (sum ? `${n(a)} + ${n(b)}` : `${n(a)} ${n(b)}`);
+  const times = (a: number, b: number) => (sum ? `${n(a)} + ${n(b)}` : beside(n(a), n(b)));
   const longer = both.find((a) => !HK.includes(a));
   return (
     <>

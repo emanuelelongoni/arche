@@ -64,7 +64,7 @@ function Back({ f, g }: { f: Step; g: Step }) {
   return (
     <>
       <p className="big">
-        Undo a first, then b: {list(upTo(f.length))} go back to {list(right)}.
+        Undo a first, then b: {list(upTo(f.length))} {f.length === 1 ? "goes" : "go"} back to {list(right)}.
       </p>
       <p>
         {at < 0

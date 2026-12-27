@@ -7,7 +7,7 @@ import { and, count, short } from "./said";
 
 /** The reader's group: `kind` is adding modulo n, multiplying the units modulo n, or one of three groups that are not abelian. */
 const own = kept({ kind: 0, n: 8, m: 7 });
-const KINDS = ["adding modulo n", "multiplying units modulo n", "permutations of 1, 2, 3", "symmetries of a square", "quaternions"];
+const KINDS = ["adding modulo n", "multiplying modulo n", "permutations of 1, 2, 3", "symmetries of a square", "quaternions"];
 
 /** Each element beside its inverse: how many stay alone (`count`), what all of them give together (`product`), and the same for 1 · 2 · … · (n − 1) (`factorial`). */
 export default function Partners({ show = "count" }: { show?: "count" | "product" | "factorial" }) {
@@ -28,7 +28,7 @@ export default function Partners({ show = "count" }: { show?: "count" | "product
       <p>
         {at < 2 ? (
           <>
-            {show === "count" ? "The modulus is" : "Your modulus is"} <Scrub value={n} min={1} max={24} label="The modulus n" on={(v) => own.set({ n: v })} />. {at ? "The residues that have an inverse are joined to it." : "Each residue is joined to its negative."}
+            {show === "count" ? "The modulus is" : "Your modulus is"} <Scrub value={n} min={1} max={24} label="The modulus n" on={(v) => own.set({ n: v })} />. {at ? "Only the residues that have an inverse are here, and each is joined to it." : "Each residue is joined to its negative."}
           </>
         ) : (
           "Each element is joined to its inverse."
@@ -100,10 +100,10 @@ function Factorial({ n }: { n: number }) {
           </p>
           <p>
             {n === 2
-              ? "Modulo 2 the numbers 1 and −1 are the same."
+              ? "Modulo 2 the numbers 1 and −1 are the same, so this is −1 too."
               : d === undefined
-                ? `Every number has an inverse. The pairs give 1, and ${alone.join(" and ")} are left. So ${n} is a prime, and the product is −1.`
-                : `Without an inverse: ${short(without)}. The divisor ${d} of ${n} is one of the factors. So ${n - 1}! is a multiple of ${d}, and −1 is not one modulo ${n}. So ${n} is not a prime.`}
+                ? `${n} is a prime, and so every number has an inverse. ${n > 3 ? "The pairs give 1, and " : "There is no pair, and "}${alone.join(" and ")} are left. So the product is −1.`
+                : `Without an inverse: ${short(without)}. The divisor ${d} of ${n} is one of the factors. So ${n - 1}! is a multiple of ${d}, and ${n - 1}! + 1 is not. So it is no multiple of ${n} either.`}
           </p>
           {d !== undefined && gcd(value, n) === n && <p>Here the factors even give a multiple of {n} together.</p>}
         </div>

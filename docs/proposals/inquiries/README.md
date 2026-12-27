@@ -1,5 +1,29 @@
 # Inquiries: what they are, and forms for them
 
+## Third round: two inquiries at full length
+
+27 December 2026, Opus 5.6. The owner's main criticism of the experiments was that they are too brief. They asked for pilots several times as long, up to ten times, in style and substance between a treatise and a reading. There are two in `pilots/`. No other inquiry is changed until the owner has judged them.
+
+| Pilot | Question | Design | Words | Tasks | Pieces |
+|---|---|---|---|---|---|
+| One is left over | When does a number prove that a thing is there? | `fixed-points` | about 10,600 | 31 | 7 |
+| Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
+
+A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.
+
+**What they take from each side.** From a treatise: one question carried from the first page to the last, theorems with full proofs, and matter from several subjects. From a reading: small steps, a task before almost every proof, and hints that open one after the other. What is their own: the reader answers the question of the inquiry four times, and each time sees what they wrote before.
+
+- Each has seven chapters, each a sitting. The last has four problems, what is still open, and our answer beside the reader's.
+- They stand on their own. A reading is linked where a reader may need more, with the reason to open it.
+- They go beyond the designs. The first also holds the two squares theorem with its windmills, Sperner, Brouwer and Smith. The second also holds Kepler's equation, the slow walk of the sine and the first doubling. The atoms for these would have to be written or found.
+- `*On trust:*` marks what is said without a proof.
+
+**Checked.** `pilots/check.mjs` tests the links, the text and, by numbers, what the pieces and many sentences say: for example that recutting keeps the outline of every windmill below 120, that the walk first misses some windmills at 229, and the numbers of presses. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script.
+
+**Not checked.** No proof is certified in Lean. Nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried. The history of the windmills was checked against [Chan's paper](https://arxiv.org/abs/2112.02556), and Sperner's aim against [an account of the lemma](https://arxiv.org/abs/1909.00940). The other names and years (McKay, Wielandt, Erdős, Thomason, Hutchinson, Cayley, Bessaga) and the statements on trust are from memory and need a source.
+
+Build with `node docs/proposals/inquiries/pilots/build.mjs <folder>`.
+
 ## Second round: what is a level-2 unit?
 
 26 December 2026, Opus 5.6. After the four forms below the owner asked for the idea itself: what exactly an inquiry is, whether it comes before or after its readings, and what a good order towards a goal is. The answer is in `units/`, as a page with five playable experiments. Nothing there is decided.

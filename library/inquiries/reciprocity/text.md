@@ -399,7 +399,7 @@ In the second case take $a = 1 + \frac np$. What is $a^2$, as a remainder of $n$
 :::
 
 :::law A test with a coin
-Let $n$ be odd and not a prime. If one chooses $a$ at random among the remainders that have no common factor with $n$, then with a probability of at least $\frac12$ the sign $s_n(a)$ and the power $a^{(n-1)/2}$ leave different remainders.
+Let $n > 1$ be odd and not a prime. If one chooses $a$ at random among the remainders that have no common factor with $n$, then with a probability of at least $\frac12$ the sign $s_n(a)$ and the power $a^{(n-1)/2}$ leave different remainders.
 :::
 
 Twenty choices let a number that is not a prime pass less than once in a million times. (If one happens to choose an $a$ with a common factor, $n$ is found out at once.) Robert Solovay and Volker Strassen published this test in 1977. For $n = 1729$ exactly half of the choices find it out, so the theorem cannot promise more.

@@ -189,7 +189,7 @@ $$w_j = \frac{z_{j+1} - \omega^k z_j}{1 - \omega^k}$$
 removes the figure $k$ and leaves $c_0$ alone. Its geometry is as before: $w_j$ is the point about which a turn by $k$ steps of $\frac{360°}n$ takes $z_j$ to $z_{j+1}$. One puts an isosceles triangle on each side, and takes its tip.
 
 :::law Everything but one
-Begin with a ring of $n \ge 3$ points. Put isosceles triangles on its sides with the angle $k\cdot\frac{360°}n$ at the tip, and pass to the ring of the tips. Do this once for each $k = 2, 3, \dots, n-1$, *in any order*. Then the ring is a regular $n$-gon.
+Begin with a ring of $n \ge 3$ points. Put isosceles triangles on its sides with the angle $k\cdot\frac{360°}n$ at the tip, and pass to the ring of the tips. Do this once for each $k = 2, 3, \dots, n-1$, *in any order*. Then the ring is a regular $n$-gon, or all its points lie on one spot.
 :::
 
 (An angle above $180°$ means that the triangle stands on the other side, and for $180°$ the tip is the midpoint. If $c_1 = 0$, all points end on one spot.) Karel Petr published this in 1905. Jesse Douglas and Bernhard Neumann found it again around 1940.

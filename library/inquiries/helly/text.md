@@ -220,7 +220,7 @@ So a coin for a thousand crumbs is held by three. That is good to know, but it d
 To prove this we need a fact that will serve us again.
 
 :::law The nearest point
-Let $K$ be a closed convex set and $c$ a point that is not in it. Let $q$ be the point of $K$ that is nearest to $c$. Then $K$ lies entirely on the far side of the line through $q$ that is perpendicular to the segment $cq$. In a formula,
+Let $K$ be a closed convex set, not empty, and $c$ a point that is not in it. Let $q$ be the point of $K$ that is nearest to $c$. Then $K$ lies entirely on the far side of the line through $q$ that is perpendicular to the segment $cq$. In a formula,
 $$\langle s - q,\; q - c \rangle \ge 0 \quad \text{for all } s \text{ in } K .$$
 :::
 

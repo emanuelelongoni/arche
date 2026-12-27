@@ -1,0 +1,47 @@
+id: x.prob.martingales.double-or-less.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: It cannot settle at a positive value
+gist: Near a positive limit two successive values would have a quotient near one, and here the quotient is always
+  one half or three halves.
+body: |-
+  *The answer*
+
+  (c) No. The limit is $0$, and $M_n$ is positive.
+
+  *The argument*
+
+  *Step 1.* Part (a). Given the first $n$ tosses, the mean of $M_{n+1}$ is $\frac12\cdot\frac32M_n+\frac12\cdot\frac12M_n=M_n$. So $(M_n)$ is a martingale, and $E(M_n)=E(M_0)=1$.
+
+  *Step 2.* Part (b). All $M_n$ are positive, so by [[prob.martingales.no-debts]] $M_n$ almost surely has a finite limit $M\ge0$. If $M$ were positive, the quotient $\frac{M_{n+1}}{M_n}$ would tend to $\frac MM=1$. But it is always $\frac32$ or $\frac12$. So $M=0$ almost surely.
+
+  *Step 3.* Part (c). The mean of the limit is $0$ in each case that can be known after $n$ rounds. But $M_n\ge2^{-n}>0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.martingales.double-or-less
+requires:
+- atom: prob.martingales.no-debts
+  capability: apply
+  reason: A fair game without debts has a finite limit.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The game is fair
+- id: s2
+  output: Part (b).
+  title: The limit is zero
+  after:
+  - s1
+- id: s3
+  output: Part (c).
+  title: The mean is lost
+  after:
+  - s2

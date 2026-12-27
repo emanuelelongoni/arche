@@ -1,0 +1,41 @@
+id: x.prob.martingales.never-behind.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: Give A one vote before the count begins
+gist: With one more vote for A at the beginning, never behind becomes always ahead.
+body: |-
+  *The answer*
+
+  The chance is $\frac{a+1-b}{a+1}$.
+
+  *The argument*
+
+  An order is given by the places of the votes for B. So there are $\binom{a+b}b$ orders of the $a+b$ votes.
+
+  *Step 1.* The orders of $a$ votes for A and $b$ for B in which A is never behind correspond to the orders of $a+1$ votes for A and $b$ for B in which A is ahead after every vote. For put one vote for A before the first vote. Then the lead is larger by one at each moment, so A is always ahead. Conversely an order in which A is always ahead begins with a vote for A. Leave it out.
+
+  *Step 2.* By [[comb.count.ballot]] the number of the orders of the second kind is $\frac{a+1-b}{a+1+b}\binom{a+b+1}b$, since $b<a+1$. And $\binom{a+b+1}b=\frac{a+b+1}{a+1}\binom{a+b}b$. So it is $\frac{a+1-b}{a+1}\binom{a+b}b$. Divide by the number $\binom{a+b}b$ of all orders. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.martingales.never-behind
+requires:
+- atom: comb.count.ballot
+  capability: apply
+  reason: The chance to be ahead after every vote.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The orders of $a$ votes for A and $b$ for B in which A is never behind correspond to the orders of $a+1$
+    votes for A and $b$ for B in which A is ahead after every vote.
+  title: One more vote
+- id: s2
+  output: By [[comb.count.ballot]] the number of the orders of the second kind is $\frac{a+1-b}{a+1+b}\binom{a+b+1}b$,
+    since $b<a+1$.
+  title: Count

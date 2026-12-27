@@ -53,30 +53,57 @@ readings:
     able:
       - bound the chance of a gain by the credit
       - decide whether the mean at a random moment is the mean at the beginning
-      - let a walker play with a function on squared paper that is never negative and is everywhere the mean of its neighbours, and see that it is constant
+      - find the mean time to a goal from a fair game
     needs:
       fair-games/what-martingale: Fair games, stakes and rules for stopping.
       chance-means/can-fair-bets-be-unfair: The player who doubles the stake.
       walks/does-it-return: A fair walk on the line almost surely comes back, and so again and again.
-      walks/depend-on-dimension: In the plane the walker comes back again and again. This is for the last part of the page, on squared paper.
+      independence/when-may-gambler-stop: 'The game with single coins between two goals: the chances and the mean time.'
     helps:
       limit-integral/what-three-theorems: When the mean of a limit is the limit of the means.
-    atoms: [prob.martingales.credit, prob.martingales.stopping, prob.martingales.lattice-liouville]
+    atoms: [prob.martingales.credit, prob.martingales.stopping]
     shows:
-      proofs: [prob.martingales.credit.proof, prob.martingales.stopping.proof, prob.martingales.lattice-liouville.proof]
+      proofs: [prob.martingales.credit.proof, prob.martingales.stopping.proof]
       examples: [prob.martingales.false-stopping.witness]
       refutes: [prob.martingales.false-stopping]
-    leaves:
-      prob.martingales.doob: The same bound for games that need not be fair but do not lose, and a bound for the mean square of the largest value. The first part is quoted on the last page, the second is needed for Brownian motion.
     leads:
       statistics/when-evidence-count-against-hypothesis: Toss a coin that is said to be fair, and multiply for each toss by $2p$ or by $2(1-p)$, where $p$ is another chance for heads. If the coin is fair, this is a fair game that begins at $1$ and is never negative. So it ever reaches $20$ with a chance of at most $\frac1{20}$, however long one looks. The theorem on credit carries this, with $c=1$ and $g=19$.
-      heat-wave/what-boundary-know-about-inside: The theorem on squared paper has a sister for continuous functions on the plane that are bounded from below and whose value at the centre of every circle is the mean on this circle, by [[ana.pde.liouville]]. They are constant too. The two are alike, and neither is used for the other.
+      fair-games/must-heights-be-equal: A function on squared paper that is everywhere the mean of its four neighbours gives a fair game under a walker. If it is never negative, there are no debts.
     note: >-
-      The wrong turn: doubling needs a loan because the stakes grow, so stake one coin each time. The lead of heads almost surely reaches one, by the last inquiry, so this wins for certain and without risk. It breaks at the credit. With
-      the credit $c$ the chance is only $\frac c{c+1}$, and the mean time is $c$. Without a limit for the credit the mean time is infinite, and neither condition of the theorem on stopping holds. The proof that teaches most is step 1 of
-      prob.martingales.credit.proof: lay the credit on the table, stop at the goal, and compare two means. The picture has paths between a floor at $-c$ and a line at $g$, and a beam with weights at both ends that balances at $0$. In
-      prob.martingales.stopping prove the two cases (a) and (b) directly and fold the general condition, which the page on guesses explains. The theorem on squared paper is the reward: a statement without chance, proved by a game. Close
-      with x.prob.martingales.drift.
+      The wrong turn: doubling needs a loan because the stakes grow, so stake one coin each time. The lead of heads almost surely reaches one, by the page walks/does-it-return, so this wins for certain and without risk. It breaks at the
+      credit. With the credit $c$ the chance is only $\frac c{c+1}$, and the mean time is $c$. Without a limit for the credit the mean time is infinite, and neither condition of the theorem on stopping holds. The proof that teaches most
+      is step 1 of prob.martingales.credit.proof: lay the credit on the table, stop at the goal, and compare two means. The picture has paths between a floor at $-c$ and a line at $g$, and a beam with weights at both ends that balances
+      at $0$. Say at the beginning what a game without a last round is: its first $n$ rounds are a fair game in the old sense, for every $n$. In prob.martingales.stopping prove the two cases directly and fold the general condition,
+      which the page on guesses explains. The stopped game has the mean of the beginning at each time $n$. If it stays between $-c$ and $c$, it differs from the final value on average by at most $2c\,P(\tau>n)$. If the steps are at most
+      $c$, the difference is at most $c$ times the mean of $\tau$ over the cases with $\tau>n$. Both tend to $0$. Do not show part (b) of the theorem on credit. Prepare step 1 of the closing problem, x.prob.martingales.drift: in each
+      block of rounds there is a fixed chance to be finished.
+
+  - id: must-heights-be-equal
+    question: Can heights on squared paper all be means of their neighbours?
+    role: tangent
+    answer: >-
+      Yes, a slope is of this kind. But if no height is below zero, all heights are equal. For let a walker wander about and note the heights. This is a fair game without debts, and the walker almost surely comes to every corner. So no
+      corner can be higher than another.
+    opening: >-
+      On an endless sheet of squared paper write a number at every corner, so that each is the mean of its four neighbours. That is easy: number the columns, and write this number at each corner of the column. Now do it without negative
+      numbers. You may write the same number everywhere. Is there anything else?
+    able:
+      - let a walker play with a function to learn something about the function
+      - show that two values are equal by comparing them in both directions
+      - say where the argument fails for a slope
+    needs:
+      fair-games/what-certain-win-cost: What a player without debts can win at most, and the stopped game.
+      walks/depend-on-dimension: In the plane the walker comes back again and again.
+    atoms: [prob.martingales.lattice-liouville]
+    shows:
+      proofs: [prob.martingales.lattice-liouville.proof]
+    leads:
+      heat-wave/what-boundary-know-about-inside: The theorem on squared paper has a sister for continuous functions on the plane that are bounded from below and whose value at the centre of every circle is the mean on this circle, by [[ana.pde.mean-value]] and [[ana.pde.liouville]]. They are constant too. The two are alike, and neither is used for the other.
+    note: >-
+      The wrong turn: a mountain might rise slowly enough, falling off to zero in the distance. At its top a corner would have to be the mean of four lower ones, so there is no top. And a surface that rises for ever in one direction and
+      falls to zero in the other looks possible. On a line it is not, since there these functions are straight. In the plane it breaks when the walker comes. The proof that teaches most is step 3 of
+      prob.martingales.lattice-liouville.proof: the present height is at least the other height times the chance to get there, and this chance tends to one. The picture is the sheet with one walk from $x$ to $y$, and beside it the
+      heights met on the way, as the fortune of a player. Nothing in the statement speaks of chance. Say that in space the argument fails, because there the walker may never arrive, and do not claim more about space.
 
   - id: which-word-first
     question: Which word comes first?
@@ -129,7 +156,7 @@ readings:
       proofs: [prob.martingales.no-debts.proof, prob.limits.martingale.proof, prob.limits.random-signs.proof-by-martingales]
       examples: [prob.martingales.urn]
     leaves:
-      prob.martingales.square: Fair games with bounded mean squares, which also converge in the mean square. Quoted on the page on families.
+      prob.martingales.square: Fair games with bounded mean squares, which also converge in the mean square. The proof of part (d) of prob.martingales.families uses them, and the page on families only states this part.
     leads:
       statistics/what-should-one-believe-after: The colours drawn from the urn have the same law as the tosses of a coin whose chance for heads was drawn uniformly from the numbers between $0$ and $1$, by [[x.prob.statistics.growing-urn.solution]]. So the limit of the urn plays the part of this unknown chance, and it has the same uniform law.
       fair-games/when-family-die-out: The size of a family with one child per person on average is a fair game in whole numbers without debts. What becomes of it?
@@ -138,7 +165,8 @@ readings:
       have at most $2^{-k}$. That is step 2 of prob.martingales.no-debts.proof and teaches most: convergence comes out of the fact that the game cannot be beaten. The certain ruin follows in two lines, since a sequence of whole steps
       can only settle by standing still. A reader may find another way: from $100$ one reaches $N$ with a chance of at most $\frac{100}N$, and below $N$ a row of $N$ losses is certain to come. Praise it, and then show the urn, for which
       it says nothing. The picture is one path between two lines, bought low and sold high, and beside it ten paths of the urn that become flat at different heights. Fold the proof of prob.limits.martingale, and say that it is the same
-      idea with one share in place of the whole fortune. Then the series with random signs, seen for the second time, now as a fair game. For the numbers $\pm\frac1n$ its debts are not bounded, so it needs the folded theorem.
+      idea with one share in place of the whole fortune. Quote [[ana.measure.fatou]] for the mean of the limit. Then the series with random signs, seen for the second time, now as a fair game. For the numbers $\pm\frac1n$ its debts are
+      not bounded, so it needs the folded theorem. Close with x.prob.martingales.double-or-less.
 
   - id: when-family-die-out
     question: When does a family die out?
@@ -180,14 +208,14 @@ readings:
       that is known. Then this may happen, but only in one of $18$ cases at most. What else can one tell of an honest forecast, without knowing how it was made?
     able:
       - calculate the successive guesses of a number while more and more becomes known
-      - test whether a series of forecasts can be honest
+      - test whether a tree of forecasts is honest, and bound how often a confident one fails
       - decide whether the limit of a fair game keeps the mean
     needs:
       fair-games/when-must-converge: A fair game without debts settles, and the player who must stake is ruined.
       fair-games/what-certain-win-cost: The player who doubles the stake, and the bound for the chance of a gain.
       independence/what-new-information-chance: The chance of an event, given what has been seen.
-      nearest/how-shadow-vector-computed: The nearest point of a subspace.
     helps:
+      nearest/how-shadow-vector-computed: The nearest point of a subspace. Only the look beyond the page uses it.
       limit-integral/what-three-theorems: Convergence of means under a common bound.
     atoms: [prob.martingales.forecast, prob.martingales.conditional, prob.martingales.closed]
     shows:
@@ -199,8 +227,9 @@ readings:
       The bound of the opening is $\frac{1-r}r\,p$ with $r=0.9$ and $p=0.5$. So a forecast is a fair game, and the question of the page is whether every fair game is a forecast. The wrong turn: it converges, so the limit is what was
       being guessed all the time. It breaks for the player who doubles, with the limit $1$ and the beginning $0$, and for the player who must stake, with the limit $0$ and the beginning $100$. The missing part of the mean sits on rare
       branches with large numbers. Show it for doubling: after $n$ rounds the value is $1$ with the chance $1-2^{-n}$, and $-(2^n-1)$ with the chance $2^{-n}$. The proof that teaches most is step 2 of prob.martingales.closed.proof: the
-      mean over what is known at the time $n$ never changes later, so it is the mean of the limit. The picture is a tree with numbers only at the ends, and all others are filled in as means. Beside it stands the tree of doubling, where
-      filling in from the ends gives $1$ everywhere and the root says $0$. On the page define the guess only for finitely many cases, as the mean on each case, and quote the general theorem.
+      mean over each case that is known at the time $n$ never changes later. If the values converge in the mean, it is therefore also the mean of the limit. For doubling the first sentence holds and the second fails. The picture is a
+      tree with numbers only at the ends, and all others are filled in as means. Beside it stands the tree of doubling, where filling in from the ends gives $1$ everywhere and the root says $0$. On the page define the guess only for
+      finitely many cases, as the mean on each case, and quote the general theorem prob.martingales.conditional. Of the forecast show step 2 only. Quote the part of Lévy. Close with x.prob.martingales.two-forecasts.
 
   - id: what-if-read-backwards
     question: What happens if one reads the game from its end?
@@ -221,17 +250,17 @@ readings:
       averages-settle/why-average-coins-converge: The strong law for coins.
     helps:
       count-first/what-words-never-go-below: The ballot theorem by turning a circle.
-    atoms: [comb.count.ballot, prob.martingales.reverse, prob.martingales.strong-law]
+    atoms: [comb.count.ballot, prob.martingales.doob, prob.martingales.reverse, prob.martingales.strong-law]
     shows:
       proofs: [comb.count.ballot.proof-by-a-fair-game, prob.martingales.reverse.proof, prob.martingales.strong-law.proof-by-losing-information]
       refutes: [comb.paths.false-ballot]
     leads:
-      count-first/what-words-never-go-below: The same number, found there by counting the good orders on every single circle. That proof also counts rows of brackets. The one of this page explains why only the shares of the votes matter.
+      count-first/what-words-never-go-below: The same number, found there by counting the good starting places on every single circle. That proof also counts rows of brackets. The one of this page explains why only the shares of the votes matter.
       averages-settle/why-average-coins-converge: There the strong law for coins was proved by estimates. Here the only estimate sits in the general theorem on guesses from less and less, and a finite mean is enough.
     note: >-
       The wrong turn: with more votes the lead is safer, so the chance should tend to one. The late lead is indeed safe. But the first votes are as shaky as before, and A gets the first one only with the chance $\frac35$. The proof that
       teaches most is comb.count.ballot.proof-by-a-fair-game. It is the pack of cards from the first page: the average of the votes that are still hidden, when one uncovers them from the end. The picture is the count as a path, seen
-      from its right end. The slope of the line from the origin to the path is the fair game, and one stops where it is zero or at the first vote. Then the general statement: a sequence of guesses from less and less knowledge converges.
-      Fold the proof of prob.martingales.reverse and tell its idea. Read back from any late member to an early one, the distances to the limit are the values of a fair game with a last round. Its largest value is bounded by the last
-      one, by prob.martingales.doob, which is quoted here. For the strong law one still has to show that the limit is a constant, and this is the page on events of the far future. The refuted claim is that "never behind" has the same
-      chance: here it is $\frac{21}{61}$.
+      from its right end. The slope of the line from the origin to the path is the fair game, and one stops where it is zero or at the first vote. Then the strong law for coins, with a finite game. Uncover the average of $N$ tosses,
+      then of $N-1$, down to $m$. By prob.martingales.doob (a), quoted here, the chance that one of them differs from $\frac12$ by at least $r$ is at most $\frac1r$ times the mean distance of the last one from $\frac12$, so at most
+      $\frac1{2r\sqrt m}$. This does not depend on $N$. State the general theorem prob.martingales.reverse and the strong law, and fold their proofs. The refuted claim is that "never behind" has the same chance: here it is
+      $\frac{21}{61}$. Close with x.prob.martingales.never-behind, which finds this number from the ballot theorem.

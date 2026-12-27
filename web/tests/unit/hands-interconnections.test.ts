@@ -138,6 +138,33 @@ test("the handle beside a line and its name: inside the drawing, and never on P,
   }
 });
 
+test("the names in the tool one-triangle: clear of the corners in a narrow triangle, and inside the drawing", () => {
+  const box: Point = [460, 380];
+  const xs = [30, 60, 130, 230, 330, 400, 430];
+  const ys = [40, 70, 120, 190, 260, 310, 340];
+  const all = xs.flatMap((x) => ys.map((y): Point => [x, y]));
+  for (const a of all) {
+    for (const b of all) {
+      for (const c of all) {
+        const t = [a, b, c];
+        if (Math.abs(twice(t)) < 12000) continue;
+        const lines = t.flatMap((p, i) => {
+          const [q, r] = [t[(i + 1) % 3], t[(i + 2) % 3]];
+          return [across(p, [(q[0] + r[0]) / 2 - p[0], (q[1] + r[1]) / 2 - p[1]], box), across(p, [r[1] - q[1], q[0] - r[0]], box)];
+        });
+        for (const [i, [u, y]] of names(t, box, 0, lines).entries()) {
+          const v = y - 6;
+          assert.ok(Math.min(u, 460 - u, v, 380 - v) > 12.99, t.join(" "));
+          for (const [j, e] of t.entries()) {
+            assert.ok(Math.hypot(Math.max(0, Math.abs(e[0] - u) - 11), Math.max(0, Math.abs(e[1] - v) - 9)) >= 10.5, t.join(" "));
+            assert.ok(j === i || far([u, v], e) > 26.5 ** 2, t.join(" "));
+          }
+        }
+      }
+    }
+  }
+});
+
 test("the names around a triangle, however thin it is: each at its own corner, and none on another corner or name", () => {
   const all = Array.from({ length: 99 }, (_, i): Point => [((i % 11) + 0.5) * 40, (8.5 - Math.floor(i / 11)) * 40]);
   for (const a of all.filter((_, i) => i % 9 === 0)) {

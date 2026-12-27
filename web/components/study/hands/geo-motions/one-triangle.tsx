@@ -2,8 +2,8 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { Choose, Grip } from "../kit";
-import { clamp } from "../numbers";
-import { across, heightIsMedian, twice, type Point } from "./figures";
+import { clamp, dec } from "../numbers";
+import { across, heightIsMedian, names, twice, type Point } from "./figures";
 import "./carry.css";
 
 const BOX: Point = [460, 380];
@@ -21,20 +21,17 @@ const height = (t: Point[], i: number): Point => [t[(i + 2) % 3][1] - t[(i + 1) 
 const path = (p: Point, v: Point) => `M${across(p, v, BOX).map((q) => q.join(" ")).join("L")}`;
 const R1 = (v: number) => Math.round(v * 10) / 10;
 
-const Corners = ({ t }: { t: Point[] }) => (
-  <>
-    {t.map((p, i) => {      const [a, b] = median(t, i);
-      const n = Math.hypot(a, b);
-      // Away from the triangle, and beside the lines through the corner.
-      const [u, v] = [(-0.55 * a + 0.83 * b) / n, (-0.83 * a - 0.55 * b) / n];
-      return (
-        <text key={i} className="cap" x={R1(p[0] + 26 * u)} y={R1(p[1] + 26 * v + 7)}>
-          {NAMES[i]}
-        </text>
-      );
-    })}
-  </>
-);
+/** A coordinate in words. That of the upper corner of a triangle with three equal sides is not whole. */
+const told = (v: number) => (Number.isInteger(v) ? v : `about ${dec(v)}`);
+
+const Corners = ({ t, heights }: { t: Point[]; heights: boolean }) => {
+  const lines = t.flatMap((p, i) => [across(p, median(t, i), BOX), ...(heights ? [across(p, height(t, i), BOX)] : [])]);
+  return names(t, BOX, 0, lines).map(([x, y], i) => (
+    <text key={i} className="cap" x={R1(x)} y={R1(y)}>
+      {NAMES[i]}
+    </text>
+  ));
+};
 
 /** A triangle with three equal sides, the reader's triangle, and what an affine map makes of medians and heights. */
 export default function OneTriangle() {
@@ -58,7 +55,7 @@ export default function OneTriangle() {
           {EVEN.map((p, i) => (
             <path key={i} className="hop hop-a" d={path(p, median(EVEN, i))} />
           ))}
-          <Corners t={EVEN} />
+          <Corners t={EVEN} heights={false} />
         </svg>
         <svg ref={svg} viewBox="0 0 460 380" className="art art--square" role="group" aria-label={`Your triangle, the images of the ${what}, and its own ${what}`}>
           <path className="sheet-shape" d={`M${t.map((p) => p.map(R1).join(" ")).join("L")}Z`} />
@@ -66,9 +63,9 @@ export default function OneTriangle() {
             <path key={i} className="hop hop-a" d={path(p, median(t, i))} />
           ))}
           {heights === 1 && t.map((p, i) => <path key={i} className="hop hop-b" strokeDasharray="8 7" d={path(p, height(t, i))} />)}
-          <Corners t={t} />
+          <Corners t={t} heights={heights === 1} />
           {t.map((p, i) => (
-            <Grip key={i} svg={svg} x={R1(p[0])} y={R1(p[1])} now={Math.round(p[0])} min={30} max={430} says={`${Math.round(p[0])}, ${Math.round(p[1])}`} kind="a" label={`Corner ${NAMES[i]}`} move={(x, y) => put(i, x, y)} nudge={(d, up) => (up ? put(i, p[0], p[1] - d * 10) : put(i, p[0] + d * 10, p[1]))} />
+            <Grip key={i} svg={svg} x={R1(p[0])} y={R1(p[1])} now={Math.round(p[0])} min={30} max={430} says={`${told(p[0])}, ${told(p[1])}`} kind="a" label={`Corner ${NAMES[i]}`} move={(x, y) => put(i, x, y)} nudge={(d, up) => (up ? put(i, p[0], p[1] - d * 10) : put(i, p[0] + d * 10, p[1]))} />
           ))}
         </svg>
       </div>

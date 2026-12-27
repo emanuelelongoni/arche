@@ -53,8 +53,9 @@ function toSegment(c: Point, p: Point, q: Point) {
   const t = Math.min(1, Math.max(0, ((c[0] - p[0]) * (q[0] - p[0]) + (c[1] - p[1]) * (q[1] - p[1])) / far(p, q)));
   return Math.sqrt(far(c, [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]));
 }
-/** Where the names of the corners of a triangle are written, in a drawing with room around it. Each goes outwards, if no other corner, no side and no other name is in its way, and else where there is most room. */
-export function names(t: Point[], [w, h]: Point, pad: number): Point[] {
+/** Where the names of the corners of a triangle are written, in a drawing with room around it. Each goes outwards, if no other corner, no side, none of the `lines` and no other name is in its way, and else where there is most room. */
+export function names(t: Point[], [w, h]: Point, pad: number, lines: Point[][] = []): Point[] {
+  const strokes = [...t.map((e, j) => [e, t[(j + 1) % 3]]), ...lines];
   const put: Point[] = [];
   t.forEach((p, i) => {
     const others = t.filter((_, k) => k !== i);
@@ -69,7 +70,7 @@ export function names(t: Point[], [w, h]: Point, pad: number): Point[] {
       const dots = Math.min(14, ...others.map((e) => clear(n, e)));
       const own = Math.min(8, ...others.map((e) => Math.sqrt(far(c, e)) - 26));
       const apart = Math.min(4, ...put.map((m) => Math.max(Math.abs(m[0] - n[0]) - 22, Math.abs(m[1] - n[1]) - 18)));
-      const sides = Math.min(14, ...t.map((e, j) => toSegment(c, e, t[(j + 1) % 3])));
+      const sides = Math.min(14, ...strokes.map(([e, f]) => toSegment(c, e, f)));
       const good = (inside ? 0 : -1000) + 4 * (dots + own + apart) + sides - Math.abs(turn);
       if (good > most + 1e-9) [best, most] = [n, good];
     }

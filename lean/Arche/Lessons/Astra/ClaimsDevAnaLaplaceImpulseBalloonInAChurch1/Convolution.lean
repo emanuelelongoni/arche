@@ -49,7 +49,7 @@ lemma primitive {k d g : ℝ → K} (hk : Continuous k) (hd : Continuous d) (hg 
 def extend (k : ℝ → K) (x : ℝ) := k (max x 0)
 
 lemma ext_cont {k : ℝ → K} (hk : ContinuousOn k (Ici 0)) : Continuous (extend k) :=
-  hk.comp_continuous (by fun_prop : Continuous (fun x : ℝ => max x 0)) (fun _ => le_max_right _ _)
+  hk.comp_continuous (by fun_prop : Continuous (fun x : ℝ => max x 0)) (fun x => show 0 ≤ max x (0:ℝ) from le_max_right _ _)
 
 lemma agrees (k g : ℝ → K) (t : ℝ) (ht : 0 ≤ t) : conv (extend k) (extend g) t = conv k g t := by
   unfold conv
@@ -79,9 +79,44 @@ lemma deriv_conv {k d g : ℝ → K} (hg : ContinuousOn g (Ici 0)) (hd : Continu
         k 0 * (∫ u in (0:ℝ)..s, extend g u) := by
     rw [primitive ck cd cg de s hs,agrees _ _ s hs,show extend k 0 = k 0 by simp [extend], sub_add_cancel]
   have deriv := (intervalIntegral.integral_hasDerivAt_right (ce.intervalIntegrable 0 t)
-    ce.stronglyMeasurableAtFilter ce.continuousAt).add
+    (ce.stronglyMeasurableAtFilter _ _) ce.continuousAt).add
     ((intervalIntegral.integral_hasDerivAt_right (cg.intervalIntegrable 0 t)
-      cg.stronglyMeasurableAtFilter cg.continuousAt).const_mul (k 0))
+      (cg.stronglyMeasurableAtFilter _ _) cg.continuousAt).const_mul (k 0))
   rw [agrees _ _ t ht,show extend g t = g t by simp [extend,max_eq_left ht]] at deriv
   exact deriv.hasDerivWithinAt.congr (fun y hy => e y hy) (e t ht)
+
+theorem certificate (c : ℝ) (k k' g : ℝ → K)
+    (hg : ContinuousOn g (Ici 0))
+    (dk : ∀ t ∈ Ici (0:ℝ), HasDerivWithinAt k (k' t) (Ici 0) t)
+    (ddk : ∀ t ∈ Ici (0:ℝ),
+      HasDerivWithinAt k' (-(2*(c:K)*k' t) - k t) (Ici 0) t)
+    (h0 : k 0 = 0) (h1 : k' 0 = 1) :
+    conv k g 0 = 0 ∧ conv k' g 0 = 0 ∧
+    ∀ t ∈ Ici (0:ℝ), HasDerivWithinAt (conv k g) (conv k' g t) (Ici 0) t ∧
+      HasDerivWithinAt (conv k' g) (g t - 2*(c:K)*conv k' g t - conv k g t) (Ici 0) t := by
+  have ck : ContinuousOn k (Ici 0) := fun x hx => (dk x hx).continuousWithinAt
+  have cd : ContinuousOn k' (Ici 0) := fun x hx => (ddk x hx).continuousWithinAt
+  let d := fun t => -(2*(c:K)*k' t) - k t
+  have ce : ContinuousOn d (Ici 0) := by unfold d; fun_prop
+  refine ⟨by simp [conv],by simp [conv],fun t ht => ⟨?_,?_⟩⟩
+  · simpa [h0] using deriv_conv hg cd dk t ht
+  have H := deriv_conv hg ce ddk t ht
+  suffices conv d g t + k' 0 * g t = g t - 2*(c:K)*conv k' g t - conv k g t by rwa [this] at H
+  have int {a : ℝ → K} (ha : ContinuousOn a (Ici 0)) :
+      IntervalIntegrable (fun s => a (t-s)*g s) volume 0 t := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le ht]
+    exact (ha.comp (by fun_prop : ContinuousOn (fun s => t-s) (Icc 0 t))
+      (fun _ hs => sub_nonneg.mpr hs.2)).mul (hg.mono (fun _ hs => hs.1))
+  have i1 : IntervalIntegrable (fun s => -(2*(c:K))*(k' (t-s)*g s)) volume 0 t :=
+    (int cd).const_mul _
+  have eq (s : ℝ) : d (t-s)*g s = -(2*(c:K))*(k' (t-s)*g s) - k (t-s)*g s := by
+    unfold d; ring
+  unfold conv
+  simp_rw [eq]
+  rw [intervalIntegral.integral_sub i1 (int ck),intervalIntegral.integral_const_mul,h1]
+  ring
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch1.Convolution
 

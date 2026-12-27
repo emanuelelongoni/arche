@@ -92,7 +92,8 @@ theorem certificate :
       ∀ z : ℂ, ∀ f : E, T f = z • f → f = 0) := by
   refine ⟨fun z u v s => ?_,fun f c => ⟨solves c, fun u v h => ?_⟩,?_⟩
   · apply unique z 0 u v 0 0 (by simpa using s)
-    simp [Sol,hasDerivWithinAt_const]
+    simp [Sol]
+    exact fun x _ _ => hasDerivWithinAt_const x I (0:ℂ)
   · exact unique 0 f u v (ans f) (-prim f) (by simpa using h) (by simpa using solves c)
   obtain ⟨J,hs,hv⟩ := existsJ
   have hp (f : E) : J f =ᵐ[m] prim f := by
@@ -103,7 +104,8 @@ theorem certificate :
     have i : IntervalIntegrable (fun t => f t) volume 0 1 :=
       (intervalIntegrable_iff_integrableOn_Icc_of_le zero_le_one).mpr (int f)
     have cp : ContinuousOn (prim f) I := by
-      simpa [I,uIcc_of_le zero_le_one,prim] using intervalIntegral.continuousOn_primitive_interval' i left_mem_uIcc
+      unfold prim
+      simpa only [I,uIcc_of_le zero_le_one] using intervalIntegral.continuousOn_primitive_interval' i left_mem_uIcc
     have zh : prim f =ᵐ[m] fun _ => 0 := by
       have eq := hp f
       rw [z] at eq
@@ -111,7 +113,8 @@ theorem certificate :
     have eq := Measure.eqOn_of_ae_eq (μ := volume) (s:=I) zh cp continuousOn_const (by simp [I,closure_Ioo])
     apply Lp.ext
     refine EventuallyEq.trans ?_ (Lp.coeFn_zero ℂ 2 m).symm
-    rw [m,← Measure.restrict_congr_set Ioo_ae_eq_Icc]
+    change (fun t => f t) =ᵐ[volume.restrict (Icc (0:ℝ) 1)] fun _ => 0
+    rw [← Measure.restrict_congr_set Ioo_ae_eq_Icc]
     filter_upwards [ae_restrict_mem measurableSet_Ioo, ae_restrict_of_ae i.ae_hasDerivAt_integral] with x hx hd
     have d : HasDerivAt (prim f) (f x) x := hd (by rw [uIcc_of_le zero_le_one];exact Ioo_subset_Icc_self hx) 0 left_mem_uIcc
     have d0 : HasDerivAt (fun _ : ℝ => (0:ℂ)) (f x) x := by

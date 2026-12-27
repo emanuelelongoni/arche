@@ -4,8 +4,8 @@ cluster: ana-rates
 status: draft
 title: What a linear rate remembers
 gist: A linear equation of first order has a solution by a formula. If the rate is a fixed positive multiple of the
-  gap to the surroundings, the state is an average of its beginning and of the past, in which recent times count
-  more.
+  gap to the surroundings, then from the initial time onward the state is an average of its beginning and of the
+  surroundings since then, in which recent times count more.
 body: |-
   Let $I$ be an interval, $t_0\in I$ and $x_0\in\mathbb R$, and let $a,g:I\to\mathbb R$ be continuous. Put $A(t)=\int_{t_0}^ta(s)\,ds$.
 
@@ -31,4 +31,4 @@ requires:
 relations:
 - relation: illuminates
   target: ana.ode.variation
-  reason: The same formula with a matrix in the place of the number a.
+  reason: For a constant a this is the formula with the matrix A = −a. Here a may also change with the time, and there the state may have several numbers.

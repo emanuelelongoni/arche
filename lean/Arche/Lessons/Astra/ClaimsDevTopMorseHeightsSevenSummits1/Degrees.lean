@@ -6,7 +6,7 @@ open Finset Arche.Lessons.Morse HeightsSurface TorusHeights Paths
 open Arche.Lessons.Simplicial.Chains (Complex Face)
 open Arche.Lessons.Simplicial.Components (Vertex)
 open scoped Classical
-variable {V : Type} [Finite V] [LinearOrder V] {K : Complex V}
+variable {V : Type} [Finite V] {K : Complex V}
 
 def fs (K : Complex V) (n : ℕ) : Finset (Finset V) :=
   (Set.toFinite {s | s ∈ K.faces ∧ s.card = n}).toFinset
@@ -36,6 +36,7 @@ lemma incidences {α β : Type} (A : Finset α) (B : Finset β) (r : α → β �
   simp only [card_filter]
   rw [sum_comm]
 
+variable [LinearOrder V]
 lemma counts (hK : IsSurface K) :
     2 * Nat.card (Face K 2) = 3 * Nat.card (Face K 3) ∧
     ∑ᶠ v : Vertex K, {w | Adj K v.val w}.ncard = 2 * Nat.card (Face K 2) := by
@@ -72,7 +73,7 @@ lemma counts (hK : IsSurface K) :
     have eq : (↑((fs K 2).filter (v ∈ ·)) : Set (Finset V)) =
         (fun w => ({v,w} : Finset V)) '' {w | Adj K v w} := by
       ext e
-      simp only [mem_coe,mem_filter,mem_fs,Set.mem_image,Set.mem_setOf_eq,Adj]
+      simp only [mem_coe,mem_filter,mem_fs,Set.mem_image,Set.mem_ofPred_eq,Adj]
       constructor
       · rintro ⟨⟨h,k⟩,m⟩
         obtain ⟨i,j,ne,rfl⟩ := card_eq_two.mp k
@@ -83,8 +84,9 @@ lemma counts (hK : IsSurface K) :
           exact ⟨i,⟨ne.symm,h⟩,rfl⟩
       · rintro ⟨w,⟨ne,h⟩,rfl⟩
         exact ⟨⟨h,card_pair ne⟩,by simp⟩
-    rw [eq, Set.ncard_image_of_injOn]
+    rw [eq, Set.InjOn.ncard_image]
     intro i hi j hj h
+    change ({v,i} : Finset V) = {v,j} at h
     have m : i ∈ ({v,j} : Finset V) := h ▸ by simp
     simpa [hi.1.symm] using m
   rw [finsum_eq_sum_of_fintype,← sum_subtype (pts K) (fun v => mem_pts v)

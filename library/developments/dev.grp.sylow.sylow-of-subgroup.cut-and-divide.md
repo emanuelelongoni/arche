@@ -185,6 +185,8 @@ Let $G$ be a finite group and $p^n$ the full power of the prime $p$ in its order
 
 Another proof lets $G$ act on all its subsets with $p^n$ elements. Both proofs find an orbit whose size $p$ does not divide, and look at a stabiliser. The difference lies in what is acted on. The subsets are always there, but one has to compute their number modulo $p$. The cosets need a larger group, and there one has to count the matrices once. After that $p$ does not divide their number, because it is the index of a subgroup of full order.
 
+::proofs two-proofs
+
 ::drills matrices
 
 ## What all of them share

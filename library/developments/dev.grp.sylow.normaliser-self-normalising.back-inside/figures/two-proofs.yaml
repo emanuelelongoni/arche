@@ -1,0 +1,30 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that a subgroup H which contains the normaliser of a Sylow subgroup S is its own normaliser, drawn as two stems on one ground. The left one takes an element g that keeps H and comes back by an element of H. The right one uses the Frattini argument for H as a normal subgroup of its normaliser. Both stand on the theorem that two Sylow subgroups of H for the same prime are conjugate in H.
+caption: 'The Frattini argument has the way back inside it. So the right proof does not have to go it again.'
+height: {wide: 472, narrow: 512}
+ground: {wide: 330, narrow: 350}
+rooms:
+  goal:
+    text: 'If $H$ contains $N_G(S)$,<br>then $N_G(H) = H$'
+    wide: [50, 52, 50, 84]
+    narrow: [50, 52, 84, 88]
+    tone: goal
+  left:
+    text: '**By hand**<br>if $g$ keeps $H$, some<br>$h$ in $H$ carries $S$<br>to $gSg^{-1}$'
+    wide: [24, 224, 36, 132]
+    narrow: [23, 235, 43, 150]
+  right:
+    text: '**By Frattini**<br>$H$ is normal in<br>$N_G(H)$, and $S$ is a<br>Sylow subgroup of $H$'
+    wide: [76, 224, 36, 132]
+    narrow: [77, 235, 43, 150]
+  ground:
+    text: 'Two Sylow $p$-subgroups of $H$<br>are conjugate by an element of $H$'
+    wide: [50, 402, 56, 92]
+    narrow: [50, 432, 86, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

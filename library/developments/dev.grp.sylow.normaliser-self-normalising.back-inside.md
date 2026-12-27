@@ -109,6 +109,8 @@ $H$ is normal in $N_G(H)$, and $S$ is a Sylow subgroup of $H$. So take $N_G(H)$ 
 
 Both proofs do the same: *go away with $g$, and come back inside the subgroup*. This is worth remembering as a technique. It works whenever a subgroup can already carry an object to every place to which the whole group can carry it.
 
+::proofs two-proofs
+
 ::drills it-stops
 
 ::live grp-sylow/climb show=one

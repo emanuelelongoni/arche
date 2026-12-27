@@ -174,6 +174,8 @@ One can go back too. Let $G$ act on the left cosets of any subgroup $H$ by $g \c
 
 So we have two proofs of one fact. The first counts elements of subgroups and uses that $e$ is common to all. The second takes an average and uses that $e$ fixes too much. In both, the identity uses up more than its share: it is counted once for every conjugate, or for every point.
 
+::proofs two-proofs
+
 ::drills moves-everything
 
 ## Why the ball is different

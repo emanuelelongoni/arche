@@ -43,6 +43,8 @@ in number. This is less than $pq$, since $pq - (p + q - 1) = (p - 1)(q - 1)$. So
 
 There is a second way to see this. Let $a$ generate the only subgroup of order $q$, and $b$ the only one of order $p$. Both subgroups are normal. So $aba^{-1}b^{-1}$ lies in both, as the brackets $a(ba^{-1}b^{-1})$ and $(aba^{-1})b^{-1}$ show. The orders $p$ and $q$ have no common factor, so the two subgroups have only $e$ in common, and $aba^{-1}b^{-1} = e$. So $a$ and $b$ commute. Since their orders have no common factor, $ab$ has order $pq$. The count shows that there must be a generator, and [this argument][^two-ways] names one.
 
+::proofs two-proofs
+
 [^two-ways]: The first way is to [count elements by their orders](/atom/tech.count-elements-by-order). The second asks what [two normal subgroups](/atom/grp.cosets.disjoint-normals-commute) do to each other. It also works for normal subgroups that are not cyclic: if they have only $e$ in common, every element of the one commutes with every element of the other.
 
 ::drills left-over

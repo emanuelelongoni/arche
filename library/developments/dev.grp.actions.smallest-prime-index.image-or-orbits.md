@@ -89,6 +89,8 @@ We know that $[H : N]$ divides $(p - 1)!$, because $H/N$ is isomorphic to a subg
 
 So $[H : N] = 1$. This proves the theorem a second time.
 
+::proofs two-proofs
+
 :::atom grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison | Two measurements
 Both proofs let $H$ move its own cosets. Both show that if $H$ were not normal, there would be a number greater than $1$ that divides $|G|$ and has a prime factor smaller than $p$.
 

@@ -44,8 +44,8 @@ annotations:
 requires:
 - atom: grp.series.subnormal-subgroup
   capability: interpret
-  reason: Read the two chains as adjacent normal inclusions and test whether every resulting term is normal
-    in the whole group.
+  reason: Read the two chains as adjacent normal inclusions and test whether every resulting term is normal in the
+    whole group.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Match each term above N with its quotient and recover it as the inverse image of that quotient subgroup.
@@ -57,8 +57,13 @@ requires:
   reason: Identify each factor above N with the corresponding factor in the quotient series.
 - atom: grp.homs.kernel-normal
   capability: apply
-  reason: Deduce normality of lifted terms from their presentation as kernels, both locally and in the whole
-    group.
+  reason: Deduce normality of lifted terms from their presentation as kernels, both locally and in the whole group.
 - atom: grp.homs.image-of-normal-subgroup
   capability: apply
   reason: Carry normality to the images under the restricted projection when reversing the construction.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesSeriesAndRefinements1/Splice.lean
+  declaration: Arche.Lessons.Astra.SeriesSeriesAndRefinements1.Splice.certificate
+  scope: All three parts for arbitrary groups, including both lists of factors in order, uniqueness at each specified
+    position, both cuts of the repeated term in Z/4 and the ambient normality criterion. Uses the library series
+    and splice definitions, restricted projections, kernels and the first isomorphism theorem.

@@ -1,0 +1,27 @@
+id: logic.lower-bounds.balance
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: When every bit must be read
+gist: If the number of inputs with the value 1 is odd, then no method that asks for single bits can save even one
+  question.
+body: |-
+  Let $n\ge1$ and $f:\{0,1\}^n\to\{0,1\}$. For $x\in\{0,1\}^n$ let $|x|$ be the number of ones in $x$, and let
+  $$e(f)=\sum_{f(x)=1}(-1)^{|x|}.$$
+
+  If $e(f)\ne0$, then $D(f)=n$. In particular $D(f)=n$ if the number of the inputs $x$ with $f(x)=1$ is odd.
+
+  The converse is false. Let $f$ have the value $1$ on $\{0,1\}^3$ exactly at $(0,0,0)$ and $(1,1,1)$. Then $e(f)=0$, and still $D(f)=3$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: Decision trees and the number $D(f)$ of questions that are needed in the worst case.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.decision
+  reason: The number $e(f)$ is up to its sign the coefficient of $x_1\cdots x_n$. So this is the case of part (b)
+    there in which the degree is $n$, with a proof that does not use polynomials.

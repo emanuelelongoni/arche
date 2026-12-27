@@ -1,0 +1,31 @@
+id: ana.quantum.no-promise
+kind: statement
+cluster: ana-quantum
+status: draft
+title: For yes or no without a promise the gain is at most a power
+gist: If all tables are allowed and the answer is one bit, T quantum questions without errors can be replaced by
+  at most 4T^4+2T^3 ordinary ones.
+body: |-
+  Let $n\ge1$ and $f:\{0,1\}^n\to\{0,1\}$. Suppose that a method with $T\ge1$ questions always gives $f(x)$, for all $x\in\{0,1\}^n$. Then
+
+  (a) if $B_1,\ldots,B_k$ are disjoint sets of places and $z$ is an input such that for each $l$ the value of $f$ changes when all bits of $z$ in $B_l$ are changed, then $k\le2T^2$,
+
+  (b) some decision tree of depth at most $4T^4+2T^3$ computes $f$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Methods that always give $f(x)$.
+- atom: logic.lower-bounds.query
+  capability: read
+  reason: The depth $D(f)$ and the degree of $f$.
+relations:
+- relation: contrasts-with
+  target: ana.quantum.deutsch-jozsa
+  reason: There one question replaces $\frac N2+1$, but only for tables that are constant or balanced.
+- relation: illuminates
+  target: logic.lower-bounds.decision
+  reason: Part (c) there bounds the number of questions by a power of another measure, and by a similar method.

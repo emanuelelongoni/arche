@@ -222,7 +222,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Leads to* [If I undo as well as possible, and then undo this as well as possible, am I back?](categories.md#adjoint-order): A function carries topologies forward and back. The topology carried back from $\sigma$ lies in $\tau$ exactly if $\sigma$ lies in the one carried forward from $\tau$. Such a pair is an adjunction between ordered sets, and its two sides are not alike.
    - *Leads to* [What does it mean for a family of maps to vary continuously?](#function-spaces): A set of maps gets its topology from the wish that families of maps can be tested.
    - *Leads to* [When is there a smallest closed set around every set?](algebra.md#two-orders): The operation that generates a topology from a family of sets is a closure, as generating a subgroup is. The topologies are the families that it does not change.
-   - *Leads to* [Which lattices have a dimension?](algebra.md#lattices): The topologies on a set form a lattice, and so do the subspaces of a vector space. In dimension $n$ every maximal chain of subspaces has $n$ steps. For topologies this fails: on three points some maximal chains have $4$ steps and others $5$.
+   - *Leads to* [When can one count what a lattice is made of?](algebra.md#lattices): The topologies on a set form a lattice, and so do the subspaces of a vector space. In dimension $n$ every maximal chain of subspaces has $n$ steps. For topologies this fails: on three points some maximal chains have $4$ steps and others $5$.
    - *For the writer:* The page has the form of a table with two columns, maps in and maps out, coarsest and finest. The proofs stand side by side, and the steps on uniqueness mirror each other. But the two are not dual in every respect. The final topology is given directly and the initial one has to be generated, because the final topology is an intersection of topologies, one for each map, and the initial one has to contain a union of topologies, which need not be a topology. Say this. It is the place to name duality. The older statements [[top.choice.map-in]] and [[top.choice.map-out]] are the cases of two maps. The page does not have to show them.
 6. **How do gluing and matching work with spaces?** **Exists:** `dev.top.limits.pushout.factor.two-climbers`. 4 atoms.
    - *Answer:* Two spaces are glued along a third by a disjoint union followed by a quotient. Two maps into one space are matched by a product followed by a part. So all four constructions are used, and each of the two results has the property one expects, that maps which agree where they must are one map.
@@ -878,7 +878,7 @@ A point outside countably many thin closed sets, in every ball of a complete spa
 ### What is the dimension of a space?
 
 1. **Why is a cube not a square?** 4 atoms.
-   - *Needs, traced:* [What does compactness mean for a distance?](#compact) · [Do all definitions agree?](#dimension-top) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
+   - *Needs, traced:* [What does compactness mean for a distance?](#compact) · [Do all definitions agree?](#dimension-top) · [Must some point stay where it is?](#homology)
 2. **Do all definitions agree?** 5 atoms.
    - *Needs, traced:* [How is a function made from open sets only?](#functions-enough) · [What do countable lists buy?](#opens)
 3. **How does dimension add?** 4 atoms.
@@ -964,7 +964,7 @@ How often it went round, if there is one hole to go round. This whole number can
    - *Needs* [How are points glued?](#gluing-spaces): The topology of a glued space.
    - *Helped by* [What can a functor prove about spaces?](categories.md#same-everywhere): Retractions, and that an inclusion need not be injective on loops.
    - *Helped by* [What do all local solutions together make?](#sheaves): The Möbius band as a ring of paper strips, with the question of an upper side.
-   - *Leads to* [Why does the count not depend on the triangles?](#homology): The number of holes is not changed by a deformation either. The next page shows that a sphere has no more loops than a point. What tells the two apart is a hole of dimension two.
+   - *Leads to* [Do the holes belong to the space or to its triangles?](#homology): The number of holes is not changed by a deformation either. The next page shows that a sphere has no more loops than a point. What tells the two apart is a hole of dimension two.
    - *Leads to* [Does a loop remember anything on a sphere?](#loops-first): The plane without a point can be pulled together to a circle. And space without a point?
    - *For the writer:* The wrong turn has two steps. Both strips have the group $\mathbb Z$. So the loops do not see the twist. The first sentence is true, and the second does not follow. The question should not only be which loops there are, but also where a given loop lies among them. If somebody marks the rim, it counts as $1$ or $-1$ in the ring and as $2$ or $-2$ in the band. In the band one gets this by running along the rim, for only after two rounds is one back. The proof that teaches most is the one that the rim is no retract, and it needs no groups. If the band could be pulled back to its rim, $1$ would be an even number. For the invariance show the square. The loop before and after are two sides, and the way of the base point is on the other two. Part (b) needs care, because the homotopies may move the base point. This is why a homomorphism that belongs to a path has to be put in, and three homomorphisms in a row give the result. Retracts and deformation retracts differ, and the refuted claim with two points is the shortest example. The answer to the opening is that the group alone tells nothing, and that the place of the rim decides between the two strips. It generates the group in the ring and not in the band. For this one need not know which direction counts as positive. A strip with three half twists would give the same answer as the band, so not everything is told. Picture, a rectangle with two arrows, the band made of it, and its rim as a double line around the middle. The problem x.top.turns.torus-curves closes the page. It needs the group of a product, top.loops.product, and the page shows this in three lines.
 6. **Does a loop remember anything on a sphere?** 3 atoms.
@@ -1205,13 +1205,98 @@ Algebra from pieces.
 
 ### How can algebra count holes?
 
-1. **Why has a boundary no boundary?** 6 atoms.
-2. **How are holes computed from two halves?** 4 atoms.
-   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology)
-3. **What follows from the bare fact that a sphere cannot be shrunk to a point?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How often does a map cover a sphere?](#degree)
-4. **Why does the count not depend on the triangles?** 4 atoms.
-   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
+Cut the space into triangles and let every piece have a border with signs. The signs can be chosen so that a border never has a border. So there are two kinds of things without a border: those that are the border of something, and the others. Each hole shows itself as one of the others, and homology is the group of the things without a border, where two of them count as the same if they differ by a border. This group is computed by solving linear equations, or from two halves and what they have in common. It does not change if the net is made finer, and it does not change if the space is deformed. It belongs to the space.
+
+*What belongs here.* A reading belongs if it says what a hole is, how holes are computed, or why they do not depend on the net. Alternating sums of numbers belong to *What does an alternating sum know about a space?*. Multiplying classes and integrating over them belong to cohomology. Loops with a base point, where the order counts, belong to *What does a loop remember after it is deformed?*
+
+1. **Why has a boundary no boundary?** 2 atoms.
+   - *Answer:* Because each corner of the border is met twice, once arriving and once leaving. If the border of a piece is written as a sum of its faces with signs, the signs can be chosen so that everything met twice cancels, and up to one choice for all there is only one way to do this. The other direction is not always true. In a cone everything without a border is a border. In the empty shell of a simplex one thing is not, and that is a hole.
+   - *Opening:* The rim of a sheet of paper is a closed line and has no ends. The skin of an apple is the border of the apple, and it has no rim. Cut the apple in any way you like, and the skin of a piece still has no rim. Is this a law? Try to write it down. The border of a triangle is the sum of its three sides, the border of a side the sum of its two ends. So the border of the border is every corner twice. That is six corners, and it should be nothing.
+   - *Afterwards the reader can* write down the border of a chain of simplices and check that its border is zero
+   - *Afterwards the reader can* fill a cycle in a cone
+   - *Afterwards the reader can* say how many independent cycles the complex of all small subsets of a finite set has
+   - *Afterwards the reader can* explain where the signs come from
+   - *Needs* [What is left over if a sequence is not exact?](algebra.md#sequences): Complexes, their homology, and the currents in a network, which are the case of dimension one.
+   - *Helped by* [Why must an area have a sign?](linear.md#determinant): A sign changes if two corners are exchanged. There it is an area, here an order of corners.
+   - *Helped by* [What is the sign of a permutation?](groups.md#cycles): The sign of a permutation, for orders of more than three corners.
+   - *Leads to* [What does the pattern of the overlaps know?](#sheaves): On three overlapping pieces the differences of the choices must satisfy one equation, $d(i,j) + d(j,k) = d(i,k)$. It says that the table gives $0$ on the border of every filled triangle. So the same signs return, read in the other direction.
+   - *Leads to* [Does it matter in which direction one differentiates first?](analysis.md#best-linear): A table of prescribed slopes can come from a function only if the two mixed derivatives agree. For differential forms, too, taking the derivative twice gives $0$, because two orders of doing the same cancel. The two are alike, and a theorem on integrals joins them later.
+   - *For the writer:* The wrong turn is the sum without signs. It is not useless. Modulo $2$ it is right, and the page says so. Then the signs are found and not given. Ask what the border of a cone must be. It consists of the base and of the cone over the border of the base, and only a minus sign between them makes the border of the border zero. If one starts with the rule that the border of an edge is its end minus its beginning, this gives the usual formula by building up a simplex corner by corner. The proof to show in full is the cancelling in pairs, leaving out two corners in two orders. Then ask the converse. In a cone the apex fills everything, by the same formula read backwards. Of a complex say in the margin that a simplex is a set of corners, so that no pictures in space are needed. Two triangles with the same three corners are not allowed. Do the reduced complex by hand, as the rule that the border of a corner is $1$. The closing problem is x.top.simplicial.skeleton, for five corners and triangles first. The five shells of tetrahedra on five corners look independent, and they are not.
+2. **Which round trips go around a hole?** 2 atoms.
+   - *Answer:* Those that cannot be written as a sum of borders of triangles. On a net the question is finite, because it asks which combinations of edges are combinations of borders. On the torus with seven corners one can read off the answer. Unroll the net into the plane and write down how far a round trip has moved in the plane. It is a border exactly if it has not moved at all. The possible displacements form a lattice, so there are two independent directions.
+   - *Opening:* Seven towns lie on a planet that has the shape of a tyre. Each two of them are joined by a road, twenty-one roads in all, and no two roads cross. On a map in the plane this fails already for five towns. There are $35$ round trips through three towns. On $14$ of them one travels round an empty field. On the other $21$ one does not. How many essentially different ones are among these $21$?
+   - *Afterwards the reader can* compute the homology of a small complex by eliminating edges
+   - *Afterwards the reader can* decide on the torus with seven corners whether two round trips differ by borders
+   - *Afterwards the reader can* predict what happens to the homology if one triangle is taken out, and prove it
+   - *Afterwards the reader can* give two complexes with the same homology that do not have the same shape
+   - *Needs* [Why has a boundary no boundary?](#homology): The border with signs, chains and cycles.
+   - *Needs* [How are points glued?](#gluing-spaces): The torus is a square, or another parallelogram, whose opposite sides are glued.
+   - *Needs* [What is left over if a sequence is not exact?](algebra.md#sequences): Pieces and independent loops of a network.
+   - *Helped by* [How do the cosets form a group?](groups.md#quotient-group): Two round trips count as the same if they differ by an element of the subgroup of the borders.
+   - *Helped by* [Which measurements read off the coordinates?](linear.md#dual): The two numbers of the displacement are measurements on chains.
+   - *Leads to* [Can one unfold a space until no loop is left?](#coverings): The plane with its triangles is a covering of the torus, and it has no loops left. The displacement of a round trip is the shift that carries one end of its lifted path to the other.
+   - *Leads to* [How does a matrix describe an abelian group?](groups.md#fg-abelian): The edges generate, the triangles are the relations. What the border map leaves over is an abelian group that is described by a matrix.
+   - *For the writer:* The wrong turn is that a hole cut into the surface must give a new round trip that is not a border. Cut out one triangle of the torus. Its rim is still the border of the other thirteen together, so nothing new appears, and what disappears is the class of the whole surface. With two holes that do not touch along an edge there is one more. The proof that teaches most is the unrolling. Give the step from $i$ to $i+1$ the displacement $(1,0)$, the step to $i+2$ the displacement $(0,1)$ and the step to $i+3$ the displacement $(1,1)$. Around each triangle the sum is $0$. In a round trip steps may be exchanged, because the two ways round a small parallelogram differ by the borders of its two triangles, so only the total counts. The displacements $(a,b)$ that occur are those with $a+2b$ divisible by $7$. The three kinds of non-trivial round trips through three towns have the displacements $(2,-1)$, $(1,3)$ and $(3,2)$, and the third is the sum of the other two. So the answer to the opening is three, up to direction, and two of them give the third. Draw the plane with the numbers $a+2b$ modulo $7$. The elimination of edges is the method for any complex and stands beside it. Say in the margin that such a tyre can be built with flat triangles, by a theorem of Császár of 1949 that is quoted and not used. The refuted claim that homology determines the shape can be shown at the end in the first of its two versions, with components only.
+3. **Can one count the holes of a whole from two halves?** 3 atoms.
+   - *Answer:* Yes, if one knows also what the halves have in common and how it lies in each of them. A cycle of the whole is cut into two parts. The two cuts have the same border, and it lies in the common part. This border is a class one dimension lower, and it is zero exactly if the cycle is a sum of a cycle of one half and one of the other. This gives a long exact sequence. The groups of the halves alone are not enough. A torus and a Klein bottle can be cut into the same halves.
+   - *Opening:* Cut a tyre across at two places. You get two tubes. Each tube has one round trip that is no border, the one around it. The tubes meet in two rings, and each ring has one too. If one adds what the halves have and takes away what was counted twice, the result is $1 + 1 - 2 = 0$. But the tyre has two independent round trips. Which one did we lose, and why did nobody in the two halves notice it?
+   - *Afterwards the reader can* cut a cycle along a subcomplex and find the class of the cut
+   - *Afterwards the reader can* compute the homology of a space from two parts and the maps between them
+   - *Afterwards the reader can* compute the homology of the projective plane, and find the round trip that must be made twice
+   - *Afterwards the reader can* explain why the groups of the halves do not determine the group of the whole
+   - *Needs* [Which round trips go around a hole?](#homology): The torus, and what a class of cycles is.
+   - *Needs* [Why has a boundary no boundary?](#homology): Cones have no holes, so a disc made of triangles around one corner has none.
+   - *Needs* [What does it mean that an arrow kills exactly what arrives?](algebra.md#sequences): Exact sequences.
+   - *Needs* [How much do the two ends of a short sequence tell about the middle?](algebra.md#sequences): The ends of a short exact sequence do not determine the middle.
+   - *Helped by* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact): The same bent line for two networks, for a compass and for a logarithm.
+   - *Helped by* [Where does what is lost go?](algebra.md#exact): The snake lemma, which proves the whole sequence at once.
+   - *Leads to* [What is the group of a union?](#van-kampen): The same question for loops with a base point. There the group of the whole is made by gluing groups. If all loops are allowed to commute, the two answers agree in dimension one.
+   - *Leads to* [What do you get if you add to the integers a new number $x$ with $6x=2$?](algebra.md#extensions-modules): For the Klein bottle the sequence gives a group with $\mathbb Z/2$ inside and $\mathbb Z$ as quotient. Here $\mathbb Z$ can be lifted back, so the group is a direct sum. In general one has to ask.
+   - *Leads to* [What do all local solutions together make?](#sheaves): A solution on each of two pieces, and a difference on the overlap. There one goes from the overlap up to the whole, here from the whole down to the overlap.
+   - *For the writer:* The wrong turn is the count $1 + 1 - 2$. It breaks at the round trip along the tyre. It passes through both tubes, and in neither of them is it closed. Its part in one tube is a way from one ring to the other, and the border of this part is one point minus another. In the common part these two points lie in different pieces, so the border is not a border there. Prove by hand that the class of the cut does not depend on how one cuts, and that the sequence is exact at the whole. The other two places are the same kind of argument, and one of them is a pause. The atom's proof uses the theorem on long sequences. Say so, with a link. Do the opening on the seven-cornered torus too. The triangles $\{i,i+1,i+3\}$ for $i = 0,1,2,3$ with $\{i,i+2,i+3\}$ for $i = 0,1,2$ form one band, and the other seven the second. They meet in the ring $0,1,2$ and in the ring $3,5,4,6$. Second act, the projective plane with six corners. A disc and a Möbius band meet in one ring, and the ring runs twice around the middle of the band. Then the round trip along the middle is no border, but twice this trip is one. With rational coefficients it is not seen. Third act, the Klein bottle in a problem, x.top.simplicial.two-tubes, where only one sign differs from the torus.
+4. **Does a finer net catch more holes?** 2 atoms.
+   - *Answer:* No. Cutting every triangle into six gives a map from the old chains to the new ones, and pushing every new corner to an old corner nearby gives a map back. One way round they give the identity. The other way round they do not, but the difference can be filled, simplex after simplex, because each piece in which one works has no holes. Two maps whose difference can be filled in this way agree on classes.
+   - *Opening:* The net on the tyre has $7$ corners, $21$ edges and $14$ triangles. Cut each triangle into six by its three middle lines. Now there are $42$, $126$ and $84$. In the old net $15$ round trips are independent, in the new one $85$. If one does this once more, there are $505$. So a finer net catches many more round trips. Are there more holes?
+   - *Afterwards the reader can* subdivide a chain and push it back
+   - *Afterwards the reader can* build a chain homotopy step by step, and say what each step needs
+   - *Afterwards the reader can* prove that two maps give the same on homology without computing them
+   - *Afterwards the reader can* say why it is not enough to compare the numbers of simplices
+   - *Needs* [Why has a boundary no boundary?](#homology): The border of a cone, and that a cone has no holes.
+   - *Needs* [Which round trips go around a hole?](#homology): Classes of cycles, and the torus with seven corners.
+   - *Leads to* [Why does the clock with $8$ hours lose as much under sixfold as the clock with $6$ hours under eightfold?](algebra.md#extensions-modules): Two resolutions of the same module are compared by the same argument. One chooses a map degree after degree, and exactness says that the choice is possible. There too two choices differ by a homotopy.
+   - *Leads to* [What does "equally close everywhere" mean without a distance?](#convergence): Ever finer nets are used there to say what "equally close everywhere" means. Here it does not matter how fine the net is.
+   - *For the writer:* The wrong turn is that cutting and pushing back undo each other. In one order they do. In the other order take the half of an edge that lies at the corner to which its middle is pushed. This half becomes a point. So the two maps are different on chains, and what one needs is weaker. The heart of the page is the filling. For a corner $v$ find an edge from the one image to the other. For an edge the two images and the two chosen edges form a closed loop, and it lies in a cone, so it can be filled. And so on. Write the equation $\partial h + h\partial = \varphi - \psi$ only after the first two steps, as what has been done. The numbers of the opening are $15 = 21-7+1$, $85 = 126-42+1$, $505 = 756-252+1$, and the triangles give $13$, $83$ and $503$ relations. So $2$ is left each time. A chain map from the chains of one simplex with its faces to itself that keeps every corner and maps each face into itself is the identity. Prove it here by induction, as the reason why pushing back after cutting gives the identity. The next page uses it again.
+5. **Must some point stay where it is?** 3 atoms.
+   - *Answer:* In a ball yes, on a tyre no. Colour each corner of a fine net on a triangle by a direction in which it does not move away. The colours give a map of the net to the triangle that keeps every side in place, so it covers the triangle once, counted with signs. So somewhere all colours meet, however fine the net is, and where they meet in the limit nothing moves. All that is used is that the shell of a simplex is not the border of something in the shell.
+   - *Opening:* Take two sheets of paper of the same size, one flat on the table. Crumple the other one without tearing it, and drop it on the first, so that it does not stick out. Then some point of the crumpled sheet lies exactly above the place where it was when both sheets were flat on each other. No force and no law of motion has been mentioned. On the tyre with seven corners move each corner $i$ to $i+1$. Every triangle goes to a triangle, and no point stays.
+   - *Afterwards the reader can* turn a map of a triangle into a colouring, and a colouring into a point that hardly moves
+   - *Afterwards the reader can* prove Sperner's lemma by comparing borders
+   - *Afterwards the reader can* show that a ball cannot be pulled back onto its border while the border stays in place
+   - *Afterwards the reader can* say which step of the proof fails for the tyre
+   - *Needs* [Does a finer net catch more holes?](#homology): Cutting a chain into smaller pieces, and that a map that keeps every face in place is the identity on chains.
+   - *Needs* [Why has a boundary no boundary?](#homology): The border of a simplex is not zero.
+   - *Needs* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): A bounded sequence has a convergent subsequence.
+   - *Helped by* [When does repeating a step lead to a solution?](analysis.md#contraction): If a map brings any two points closer by a fixed factor, repeating it leads to the only fixed point.
+   - *Leads to* [When must a map have a fixed point?](#euler): Which other spaces force a fixed point? A number, computed from the map on homology, answers this for spaces made of simplices.
+   - *Leads to* [What has Hex to do with fixed points?](#fixed-hex): The same lemma by counting doors, and a game that cannot end in a draw.
+   - *Leads to* [What can be shared without envy?](#fixed-hex): The colours can stand for preferences. Then the point where all colours meet is a fair division.
+   - *For the writer:* The wrong turn is to repeat the map and to wait. This works if the map brings all points closer together. For a quarter turn of a disc no point except the centre ever comes to rest. So the proof must be of another kind, and it finds no point but shows that there is one. The proof of the lemma by chains fits here, because the page before has just shown that a map of chains that keeps every face in place is the identity. Say what the label of a corner is. It is a coordinate that is positive and does not grow. There is one, since the coordinates have the sum $1$ before and after. A corner on a side does not get the label of the opposite corner, since that coordinate is zero there. In the limit the coordinates do not grow, all of them, and so none changes. For the passage from a simplex to a disc or a sheet say in the text that the two are homeomorphic, and link the atom for convex sets. Dimension one is the theorem that no value is skipped. Say this in the margin. At the end ask which step fails for the tyre. The labels come from the sum of the coordinates, and a tyre has no such coordinates. And since the tyre has a map without fixed points, no proof can work.
+6. **Do the holes belong to the space or to its triangles?** 3 atoms.
+   - *Answer:* To the space. Allow all continuous triangles in a space, of any shape and as many as there are. This needs no net, so what comes out belongs to the space. It looks impossible to compute, but a deformation of maps changes no class, and small triangles are enough. So for a space made of finitely many simplices the huge complex gives the same groups as the small one. Then two nets on one space agree, although they need not have a common refinement that one can draw.
+   - *Opening:* A real tyre has no corners. You draw a net with seven corners on it, somebody else a net with a thousand crooked triangles. Both of you count holes. Why should you agree? The first idea is to lay the two nets on top of each other and to cut along all lines. But one of your roads may cross one of the others infinitely often, like the graph of $x \sin\frac1x$ and the axis. Then the pieces are infinitely many.
+   - *Afterwards the reader can* say what a singular chain is and why homeomorphic spaces have the same singular homology
+   - *Afterwards the reader can* cut a prism into simplices and prove that homotopic maps agree on homology
+   - *Afterwards the reader can* prove that $\mathbb R^m$ and $\mathbb R^n$ are not homeomorphic for $m \ne n$
+   - *Afterwards the reader can* compute the homology of a space by deforming it and choosing a good net
+   - *Needs* [Why has a boundary no boundary?](#homology): The border formula and the homology of the shell of a simplex.
+   - *Needs* [Does a finer net catch more holes?](#homology): Subdivision, and maps that agree up to a filling.
+   - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The product of a space with an interval.
+   - *Helped by* [How many maps are there, if a map may be deformed?](#function-spaces): Homotopies between maps.
+   - *Helped by* [Does a loop remember anything on a sphere?](#loops-first): Loops cannot tell a sphere from a point. The hole of dimension two can.
+   - *Leads to* [What can a functor prove about spaces?](categories.md#same-everywhere): Homology is a functor. A continuous map gives a homomorphism, and composition is kept. This is all that the proof about $\mathbb R^m$ and $\mathbb R^n$ uses, besides the computed groups.
+   - *Leads to* [What can be multiplied?](#cohomology): The torus has the same homology as a sphere with two circles attached at a point. A product of classes in the other direction tells them apart.
+   - *Leads to* [What do all the homotopy groups together know about a space?](#fibrations): Maps of spheres into a space are another count of holes, finer and much harder to compute.
+   - *For the writer:* The wrong turn is the common refinement. It breaks because a line of one net may meet a line of the other infinitely often. Say in the margin that for a long time one hoped to find a common refinement of some other two nets on the same space, and that Milnor found in 1961 two complexes with homeomorphic spaces that have no isomorphic subdivisions. The page therefore changes the question. Do not count what lies in the net. Allow everything. For a single point compute the complex, since it shows that the degenerate triangles do no harm. The proof to show in full is the prism, first for an interval, a square cut into two triangles, and then in general. The theorem that both counts agree is stated, and the page says what its proof needs. It adds one simplex at a time, by the long sequence and by cutting triangles until they are small. Then the harvest. The shell of a simplex of dimension $n$ is homeomorphic to the sphere $S^{n-1}$, and $\mathbb R^n$ without a point can be deformed to $S^{n-1}$. A homeomorphism from $\mathbb R^m$ to $\mathbb R^n$ would give one between the spaces without a point, and the groups are different. For $n = 0$ and $n = 1$ look separately. Homotopy is defined on the page, since the readings on it are not written. Close with the torus and the sphere with two circles.
 
 <a id="euler"></a>
 
@@ -1220,7 +1305,7 @@ Algebra from pieces.
 1. **Why does the count not depend on the cutting?** 4 atoms.
    - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [Everybody reports a total. How does one get the single numbers back?](combinatorics.md#orders-first) · [What is a face?](geometry.md#polytopes)
 2. **When must a map have a fixed point?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Why does the count not depend on the cutting?](#euler) · [What do few points decide?](geometry.md#helly) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Why does the count not depend on the cutting?](#euler) · [What do few points decide?](geometry.md#helly) · [Must some point stay where it is?](#homology)
 3. **Why does a trace count fixed points?** *(bridge)* 6 atoms.
    - Joins: [How does one count things that a group confuses?](groups.md#orbit-counting) · [What do the eigenvalues of a graph know?](combinatorics.md#spectra) · [What must happen when a map stretches and folds?](dynamics.md#hyperbolic-dyn) · [Why does the trace remember the whole representation?](groups.md#characters) · [What do remainders know about an equation?](numbers.md#remainders)
 
@@ -1229,9 +1314,9 @@ Algebra from pieces.
 ### What is gained by measuring cycles instead of counting them?
 
 1. **What can be multiplied?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](#coverings) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
+   - *Needs, traced:* [What can be lifted?](#coverings) · [Does a finer net catch more holes?](#homology) · [Can one count the holes of a whole from two halves?](#homology) · [Which round trips go around a hole?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
 2. **Why does a closed manifold look the same from both ends of its dimensions?** 3 atoms.
-   - *Needs, traced:* [What can be multiplied?](#cohomology) · [Where does what is lost go?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why does the count not depend on the triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder) · [Why are there only even dimensions?](linear.md#symplectic)
+   - *Needs, traced:* [What can be multiplied?](#cohomology) · [Where does what is lost go?](algebra.md#exact) · [Does a finer net catch more holes?](#homology) · [Do the holes belong to the space or to its triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder) · [Why are there only even dimensions?](linear.md#symplectic)
 3. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
 
 <a id="sheaves"></a>
@@ -1299,7 +1384,7 @@ Near each point there are solutions, and two of them differ by a section of a sh
    - *Needs* [When is there nothing to obstruct?](#sheaves): Which corrections are allowed decides whether there is an obstruction.
    - *Needs* [When do differences come from heights?](combinatorics.md#graph-means): Differences on a graph and heights.
    - *Leads to* [When do differences come from heights?](combinatorics.md#graph-means): Differences on a graph are the cocycles for the cover by the stars of the vertices. For a connected graph with $n$ vertices and $e$ edges the group consists of lists of $e-n+1$ elements.
-   - *Leads to* [Why does the count not depend on the triangles?](#homology): The pattern of a cover with connected intersections still depends on the cover. When the homology of the pattern depends only on the space is a theorem of that inquiry.
+   - *Leads to* [Do the holes belong to the space or to its triangles?](#homology): The pattern of a cover with connected intersections still depends on the cover. When the homology of the pattern depends only on the space is a theorem of that inquiry.
    - *For the writer:* The wrong turn: the group belongs to the space, so any cover will do. Cover the circle by one set: the group is $0$. Cover it by two arcs: they overlap in two places. Count the overlap once, and the pattern is one edge and the group $0$, as for two overlapping intervals. But a locally constant function on two separate arcs is two numbers, and the group is $\mathbb Z$. It breaks where the overlap falls into two parts. One set sees nothing for another reason: it allows only problems that already have a solution on the whole circle. Problems: x.top.choices.impossible-figure and x.top.sheaves.twisted. The impossible triangle is due to Penrose, and so is this use of cohomology (Structural Topology 17, 1991, 11–16). The distances from the eye are positive numbers with multiplication, so the reader has to translate sums into products. Draw your own triangle. The proof that finer covers forget nothing is one sentence with torsors and a page without them. State the theorem at the end and fold its proof. The main line is triangle, pattern, graph. For the drawing take three pieces with the factors $d_{12}=d_{23}=d_{31}=2$, whose product is $8$ and not $1$. If the reader answers that the bars need not be straight, they are right, and the previous reading says so: with continuous corrections nothing is wrong. Of the theorem on the nerve only degree one is needed; the simplicial complex is then a graph with filled triangles. Do not presuppose simplicial cohomology.
 6. **Does a choice without jumps respect products?** *(tangent)* 1 atoms.
    - *Answer:* Yes, if the kernel is discrete, the quotient is connected and the choice begins at the identity. The error of a product is a continuous function with values in a discrete set, so it never changes, and at the identity it is trivial. So an algebraic obstacle forbids a continuous choice.
@@ -1332,7 +1417,7 @@ Near each point there are solutions, and two of them differ by a section of a sh
 1. **What has Hex to do with fixed points?** 5 atoms.
 2. **What does a closed curve do to the plane?** 6 atoms.
 3. **What can be shared without envy?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
+   - *Needs, traced:* [Must some point stay where it is?](#homology)
 
 ## Shapes
 
@@ -1353,7 +1438,7 @@ Surfaces, manifolds, knots and bundles.
 1. **What does a pass look like?** 4 atoms.
    - *Needs, traced:* [Is there one margin for all points?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
-   - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Which round trips go around a hole?](#homology)
 3. **What happens to the shape when a critical height is passed?** 1 atoms.
    - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [When do local choices give one choice for the whole space?](#functions-enough) · [How does a vector field move points?](#manifolds) · [What does a pass look like?](#morse)
 
@@ -1377,7 +1462,7 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [Where do all bundles come from?](#bundles) · [Is a limit of solvable problems solvable?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often does a map cover a sphere?](#degree)
 2. **Where do all bundles come from?** 5 atoms.
 3. **How is a twist measured?** 4 atoms.
-   - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [Where does what is lost go?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
+   - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [Where does what is lost go?](algebra.md#exact) · [Do the holes belong to the space or to its triangles?](#homology)
 
 <a id="fibrations"></a>
 
@@ -1390,7 +1475,7 @@ Surfaces, manifolds, knots and bundles.
 3. **What do maps between spheres count?** 2 atoms.
    - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [How much must two subspaces share?](linear.md#dimension)
 4. **What do all the homotopy groups together know about a space?** 4 atoms.
-   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder)
+   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [Do the holes belong to the space or to its triangles?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder)
 
 <a id="knots"></a>
 
@@ -1412,7 +1497,7 @@ Three subjects of a master's course that begin with homology.
 ### Which holes in a cloud of points are real?
 
 1. **What does it mean that a hole lasts?** 2 atoms.
-   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
+   - *Needs, traced:* [Can one count the holes of a whole from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
    - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
    - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
 
@@ -1431,8 +1516,8 @@ Three subjects of a master's course that begin with homology.
 ### What remains after suspending for ever?
 
 1. **When do homotopy groups stop changing?** 1 atoms.
-   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [Why does the count not depend on the triangles?](#homology)
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [Do the holes belong to the space or to its triangles?](#homology)
    - *Missing, statement:* Freudenthal's suspension theorem. It makes the stable groups possible.
 2. **What does cohomology know beyond its product?** 1 atoms.
-   - *Needs, traced:* [How are holes computed from two halves?](#homology)
+   - *Needs, traced:* [Does a finer net catch more holes?](#homology)
    - *Missing, statement:* The Steenrod squares: existence and the rules that determine them. They show that some maps of spheres are essential after every suspension.

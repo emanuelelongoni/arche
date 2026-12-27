@@ -2,7 +2,7 @@ title: Distances
 question: What can be done to the plane without changing any distance?
 answer: >-
   Only shifts, turns, reflections and glides. A map that keeps distances is affine, although nothing was asked about lines, and three mirrors are enough for each of them. Each
-  finite group of such maps consists of the turns by the parts of a full turn around one point, alone or together with mirrors through this point. In space there are five regular solids, and they add only three groups of rotations.
+  finite group of such maps consists of the turns by the parts of a full turn around one point, alone or together with mirrors through this point. In space there are, up to size, five convex regular solids, and they add only three groups of rotations.
 belongs: >-
   A reading belongs if its statements use lengths and right angles, and follow from the inner product.
 readings:
@@ -11,15 +11,15 @@ readings:
     role: spine
     exists: dev.geo.motions.isometry.seven-trees
     answer: >-
-      Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two lists of finitely many points with the same distances can be laid on each other, with
+      Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Take two finite lists of points, and let each pair in one list have the same distance as the pair with the same places in the other. Then one list can be laid on the other, with
       at most one mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
     opening: >-
-      Two friends have the same list of all distances between seven trees, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
+      Seven trees have the numbers $1$ to $7$. Two friends have the same table, which gives the distance for each pair of numbers, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
     able:
       - prove that a map that keeps distances is affine, in two ways
-      - find the reflection that exchanges two points
+      - find the reflection that exchanges two different points
       - lay a figure on a congruent one with the help of mirrors
-      - decide from the distances whether two figures are congruent, and say why the sides of a quadrilateral are not enough
+      - decide from the distances of corresponding points whether two figures are congruent, and say why the sides of a quadrilateral are not enough
     needs:
       affine/averages-need-no-origin: Affine maps respect averages, and conversely.
       affine/three-points: An affine map is known from its values at a frame.
@@ -32,9 +32,9 @@ readings:
       refutes: [geo.motions.false-any-length, geo.motions.false-sides]
       compares: [geo.motions.isometry.comparison]
     leads:
-      plane-motions/which-figures-have-which-groups: The maps that keep one figure form a group.
+      plane-motions/which-figures-have-which-groups: The isometries of the plane that map one figure onto itself form a group.
       form-symmetries/how-many-mirrors-symmetry-need: 'Every isometry of a Euclidean space of dimension $n$ is made of at most $n+1$ reflections. If it is linear, the least number is known exactly: it is $n$ minus the dimension of the space of vectors that stay where they are.'
-      contraction/why-has-contraction-fixed-point: A map that keeps all distances may leave no point in its place, as a shift shows. If a map shrinks all distances at least by one common factor $q<1$, and the space is complete and not empty, exactly one point stays.
+      contraction/why-has-contraction-fixed-point: A map that keeps all distances may leave no point in its place, as a shift shows. Let a map take a complete nonempty space to itself, and let there be one $q$ with $0\le q<1$ such that the distance of two images is at most $q$ times the distance of the points. Then exactly one point stays.
     note: >-
       Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other
       asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it
@@ -46,14 +46,13 @@ readings:
     role: spine
     exists: dev.geo.motions.centre.impossible-brooch
     answer: >-
-      Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup, and what is left after they are forgotten is
-      the part that fixes a point. If a figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
+      Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup of the group of all these maps, and the quotient by it is the group of linear parts. If one chooses an origin, these are the maps that fix the origin. If a nonempty figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
     opening: >-
-      A figure in the plane can be turned into itself by a third of a full turn around one point and by a half turn around another point. Then it is not bounded. Why?
+      A nonempty figure in the plane can be turned into itself by a third of a full turn around one point and by a half turn around another point. Then it is not bounded. Why?
     able:
       - find the kind of a map from its fixed points and from whether it turns the plane over
       - find the common fixed point of a finite group as a centre
-      - list the possible groups of a bounded figure with finitely many symmetries
+      - list the possible groups of a nonempty bounded figure with finitely many symmetries
     needs:
       plane-motions/which-maps-keep-distances: Isometries are affine, and three mirrors are enough.
       complements/twist: Every isometry of the plane is a turn or reflection $A$ that fixes $0$, followed by a shift. Conjugation by $A$ makes the shift by $v$ into the shift by $Av$. This is the twist of a semidirect product.
@@ -65,7 +64,7 @@ readings:
       refutes: [grp.linear.false-euclidean-group-is-a-direct-product]
     leads:
       plane-motions/which-regular-solids-there-why: The same question in space.
-      rotations/how-many-patterns-fill-plane: No symmetry of a bounded figure is a shift, except the one that moves nothing. The symmetries of a wallpaper contain shifts in two directions, none of them arbitrarily short. Up to isomorphism there are seventeen groups of this kind.
+      rotations/how-many-patterns-fill-plane: No symmetry of a nonempty bounded figure is a shift, except the one that moves nothing. The symmetries of a wallpaper contain shifts by two linearly independent vectors, and there is a positive length such that no shift among them is shorter, except the one that moves nothing. Up to isomorphism there are seventeen groups of this kind.
     note: >-
       Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an
       affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a
@@ -76,11 +75,9 @@ readings:
     role: spine
     exists: dev.geo.motions.right-angle.squared-paper
     answer: >-
-      That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has its corners
-      on squared paper.
+      That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has all its corners at crossings of the lines of squared paper.
     opening: >-
-      Try to draw a triangle with three equal sides on squared paper with all corners at crossings of the lines. With larger and larger triangles one comes as close as one
-      likes, and one never succeeds.
+      Try to draw a triangle with three equal sides on squared paper with all corners at crossings of the lines. With larger and larger triangles the ratio of the sides comes as close to $1$ as one likes, and one never succeeds.
     able:
       - prove the theorem of Pythagoras by moving four triangles and by similar triangles, and say what each proof assumes
       - find all points from which a segment is seen at a right angle
@@ -104,11 +101,11 @@ readings:
     role: bridge
     exists: dev.geo.motions.solids.three-pentagons
     joins: [rotations, inside-surface, euler]
-    atoms: [grp.reflections.platonic, grp.reflections.rotations, geo.surfaces.polyhedra, comb.graphs.genus]
+    atoms: [grp.reflections.platonic, grp.reflections.rotations, geo.polytopes.euler, geo.surfaces.polyhedra, comb.graphs.genus]
     answer: >-
-      Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces leaves the same five without angles. The five solids exist, and their rotations form only three groups, which appear again in the list of all finite groups of rotations.
+      Up to size five, if a solid is called regular when it is convex, its faces are equal regular polygons and the same number of them meet at each corner. Around each corner there must be room for at least three faces, which leaves five cases. With the formula of Euler a count of corners, edges and faces leaves the same five without angles. That a solid exists in each case needs a construction, and that there is only one up to size is a further theorem, which is quoted. Cube and octahedron have the same rotations, and so have dodecahedron and icosahedron, since the middles of the faces of one are the corners of the other. So there are only three groups of rotations, with $12$, $24$ and $60$ elements. They appear again in the list of all finite groups of rotations.
     opening: >-
-      Six equal triangles around a point lie flat, and so do four squares and three hexagons. Three regular pentagons leave a gap. What can be folded up from such corners?
+      Six equilateral triangles around a point lie flat, and so do four squares and three regular hexagons. Three regular pentagons leave a gap. What can be folded up from such corners?
     able:
       - find the five cases by a count of corners, edges and faces
       - match the solids with the groups of rotations
@@ -123,19 +120,19 @@ readings:
     role: bridge
     joins: [affine, projective, two-orders, sentences]
     answer: >-
-      Exactly the quantities that are constant on its orbits. So a map that carries one figure to another proves that nothing distinguishes them, and if all figures are in one orbit, a kept statement needs to be tested on one of them only. A larger group keeps less. Conversely, on a finite set one relation with enough places tells the whole group. On an infinite set relations with finitely many places see a map only on finite lists.
+      Exactly the quantities that are constant on its orbits. So if an element of the group carries one figure to another, no quantity that the group keeps distinguishes them, and if all figures are in one orbit, a kept statement needs to be tested on one of them only. A larger group keeps the same or less, and it keeps less exactly if some orbits become one. Conversely, on a finite set one relation with enough places tells the whole group. On an infinite set a permutation keeps all relations with finitely many places that the group keeps exactly if on each finite list it agrees with some element of the group.
     opening: >-
-      A triangle is drawn on a rubber sheet, and the sheet is stretched. Lengths and right angles are lost. How can one be certain that no clever construction finds a number for two points that is the same before and after?
+      A triangle is drawn on a rubber sheet, and the sheet is stretched. Lengths and right angles are lost. Is there a number for two different points that every stretching of this kind keeps, and that is not the same for all pairs? How can one be certain that no clever construction finds one?
     able:
       - prove that something cannot be measured by carrying one figure to another
       - find all kept quantities from the orbits
       - say which maps keep a statement, and test it on the best figure of an orbit
-      - write down a relation that only the elements of a given finite permutation group keep
+      - write down a relation that only the elements of a given group of permutations of a finite set keep
     needs:
       plane-motions/which-maps-keep-distances: The maps that keep distances, the first group of the list.
-      affine/three-points: An affine map is decided by three points, whose images may be chosen.
+      affine/three-points: In the plane an affine map is decided by the images of three points that are not on one line, and these images may be chosen. It is a bijection exactly if the images are not on one line either.
     helps:
-      projective/what-photograph-keeps: Photographs, and the cross ratio of four points.
+      projective/what-photograph-keeps: Photographs, and the cross ratio of four different points on one line.
       orbit-counting/commuting: Orbits of a group on pairs of elements.
       cycles/what-sign: Even and odd permutations, for a group that relations with few places cannot see.
     atoms: [geo.affine.determined]
@@ -143,8 +140,8 @@ readings:
       terms: [geo.affine.map, grp.actions.orbit]
     leads:
       two-orders/operations-and-relations: Operations with several inputs take the place of bijections. On a finite set relations tell again what can be built.
-      sentences/what-is-seen: What can be said is kept by all symmetries. But something may be kept by all of them, and no sentence says it.
-      dual/what-subspace-become-among-measurements: Vectors and equations are the two sides, and the closed sets are the subspaces.
+      sentences/what-is-seen: A set that a formula without parameters defines is kept by all symmetries. The converse fails. The natural numbers with their order have only one symmetry, which keeps every set of numbers, but there are only countably many formulas.
+      dual/what-subspace-become-among-measurements: Vectors and equations are the two sides. In finite dimension the closed sets are exactly the subspaces, on both sides.
       galois/why-nothing-lost-either-direction: For a finite Galois extension the two sides are automorphisms and elements of the field, and again every subgroup is closed.
     note: >-
-      The statements on kept quantities, on the relation that knows the group, on even permutations and on infinite sets are proved in the page and need certificates. Do not say that the statement on heights is not kept. It is true for every triangle, so it is constant. One only cannot see this in advance.
+      The statements on kept quantities, on the relation that knows the group, on even permutations and on infinite sets are proved in the page. The certificates are listed with its claims (m3 and m6 to m8). Do not say that the statement on heights is not kept. It is true for every triangle, so it is constant. One only cannot see this in advance.

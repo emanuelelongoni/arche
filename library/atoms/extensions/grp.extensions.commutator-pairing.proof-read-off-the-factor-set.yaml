@@ -59,8 +59,7 @@ annotations:
 requires:
 - atom: grp.extensions.central-extension
   capability: interpret
-  reason: Use the central kernel for the cases where prescribed lifts cannot both be values of one normalised
-    section.
+  reason: Use the central kernel for the cases where prescribed lifts cannot both be values of one normalised section.
 - atom: grp.extensions.factor-set
   capability: apply
   reason: Compute the commutator of section values, compare factor sets under changing sections and use invariance
@@ -70,5 +69,9 @@ requires:
   reason: Read the permitted choices of a normalised section in the distinct fibres.
 - atom: grp.extensions.two-cocycle
   capability: interpret
-  reason: Expand the cocycle identity at three triples to obtain bilinearity and recognise the symmetry of
-    coboundaries.
+  reason: Expand the cocycle identity at three triples to obtain bilinearity and recognise the symmetry of coboundaries.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsCentralExtensions1/Pairing.lean
+  declaration: Arche.Lessons.Astra.ExtensionsCentralExtensions1.Pairing.by_factor
+  scope: All six assertions. Applies the cocycle identity to three triples, descends modulo symmetric coboundaries
+    and chooses a section through prescribed lifts, handling identity and equal fibres separately.

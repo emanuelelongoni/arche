@@ -41,11 +41,15 @@ annotations:
 requires:
 - atom: grp.permutations.an-simple
   capability: apply
-  reason: Simplicity forces every normal subgroup of the alternating group in degree
-    at least five to be trivial or the whole group.
+  reason: Simplicity forces every normal subgroup of the alternating group in degree at least five to be trivial
+    or the whole group.
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Solvability passes to the alternating subgroup.
 - atom: grp.solvable.solvable-simple-is-prime-order
   capability: apply
   reason: A nonabelian simple group cannot be solvable.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/Symmetric.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Symmetric.simple
+  scope: Nonsolvability of both groups from degree five via the simple nonabelian alternating subgroup

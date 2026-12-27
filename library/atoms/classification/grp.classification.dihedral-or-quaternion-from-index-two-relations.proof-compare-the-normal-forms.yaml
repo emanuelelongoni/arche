@@ -32,8 +32,13 @@ requires:
   reason: Extend inversion of a generator to its powers when multiplying the normal forms.
 - atom: grp.zoo.d4
   capability: apply
-  reason: Compare the normal forms with those of the square symmetries when the outside generator squares to
-    the identity.
+  reason: Compare the normal forms with those of the square symmetries when the outside generator squares to the
+    identity.
 - atom: grp.zoo.q8
   capability: apply
   reason: Compare the normal forms with the quaternion group when that square is the central involution.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrder1/Forms.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrder1.Forms.certificate
+  scope: Compares the eight distinct normal forms and their product rules with both concrete groups, for either
+    prescribed square.

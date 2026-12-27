@@ -1,0 +1,24 @@
+id: ana.ends.problem
+kind: definition
+cluster: ana-ends
+status: draft
+title: A problem with two ends
+gist: An equation of second order on an interval, with one condition at each end instead of two at the start.
+body: |-
+  Let $a<b$. Let $p:[a,b]\to\mathbb R$ have a continuous derivative and only positive values. Let $q:[a,b]\to\mathbb R$ be continuous, and let $w:[a,b]\to\mathbb R$ be continuous with only positive values. For a function $u:[a,b]\to\mathbb C$ with a continuous second derivative let
+  $$Lu=-(pu')'+qu.$$
+
+  A *condition at the end* $a$ is an equation $\alpha u(a)+\beta u'(a)=0$ with real numbers $\alpha,\beta$ that are not both $0$. A condition at $b$ has the same form, with numbers of its own. The end is *held* if the condition is $u(a)=0$, and *free* if it is $u'(a)=0$. Choose one condition at each end. A function $u$ with a continuous second derivative is *admissible* if it satisfies both.
+
+  The *problem with two ends* asks, for a continuous function $f$ on $[a,b]$, for the admissible $u$ with $Lu=f$.
+
+  A number $\lambda\in\mathbb C$ is an *eigenvalue*, or a *tone*, if there is an admissible $u\ne0$ with $Lu=\lambda wu$. Such a $u$ is an *eigenfunction* for $\lambda$.
+
+  *A rope.* A rope is held at both ends, and $x$ runs along it. Let $p(x)$ be the pull in the rope at $x$ and $w(x)$ its mass per length. For small sideways displacements $u$ the force per length that the rope feels is $(pu')'$. So $-(pu')'=f$ describes the shape at rest under a sideways load $f$. If the rope swings as $u(x)\cos\omega t$, the equation is $-(pu')'=\omega^2wu$. So the tones are the squares of the possible angular speeds.
+
+  *Every equation has this form.* Let $P,Q,g$ be continuous and $u''+Pu'+Qu=g$. Multiply by $p(x)=\exp\int_a^xP$. As $p'=Pp$, the equation becomes $-(pu')'-pQu=-pg$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires: []

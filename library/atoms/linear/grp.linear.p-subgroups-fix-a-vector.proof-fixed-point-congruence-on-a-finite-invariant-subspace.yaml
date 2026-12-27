@@ -22,17 +22,17 @@ source:
   last: 466
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.permutations.cayley]]; quotient spaces and bases.'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.permutations.cayley]];
+    quotient spaces and bases.'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.permutations.cayley]]; quotient spaces and bases.'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.permutations.cayley]];
+    quotient spaces and bases.'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.permutations.cayley]]; quotient spaces and bases.'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.permutations.cayley]];
+    quotient spaces and bases.'
 - atom: grp.permutations.cayley
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.permutations.cayley]]; quotient spaces and bases.'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.permutations.cayley]];
+    quotient spaces and bases.'
 proves: grp.linear.p-subgroups-fix-a-vector
 scope_review: reconciled
 references:
@@ -42,15 +42,15 @@ references:
 - grp.permutations.cayley
 annotations:
   uses_note:
-  - '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.permutations.cayley]]; quotient spaces and bases.'
+  - '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.permutations.cayley]];
+    quotient spaces and bases.'
   packaging:
   - Part 1 direct (a count modulo $p$); part 2 by induction on $n$.
 requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: Force a nonzero common fixed vector by counting fixed points in the finite invariant span over the
-    prime field.
+  reason: Force a nonzero common fixed vector by counting fixed points in the finite invariant span over the prime
+    field.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Show the image on the quotient by the fixed line has prime-power order.
@@ -66,3 +66,8 @@ requires:
 - atom: grp.permutations.cayley
   capability: apply
   reason: Embed an arbitrary finite group of prime-power order into a permutation group.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearUnitriangularAndHeisenberg1/Fixed.lean
+  declaration: Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Fixed.fixed_point_congruence
+  scope: Counts fixed points on a finite prime-field orbit span and lifts the quotient flag before choosing an adapted
+    basis. Covers arbitrary fields in characteristic p, Cayley embedding and all three counterexamples.

@@ -39,20 +39,20 @@ source:
   last: 240
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]],
-    [[grp.series.refinement]], [[grp.series.perspective-factors]].'
+  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]], [[grp.series.refinement]],
+    [[grp.series.perspective-factors]].'
 - atom: grp.cosets.product-is-subgroup
-  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]],
-    [[grp.series.refinement]], [[grp.series.perspective-factors]].'
+  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]], [[grp.series.refinement]],
+    [[grp.series.perspective-factors]].'
 - atom: grp.homs.butterfly
-  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]],
-    [[grp.series.refinement]], [[grp.series.perspective-factors]].'
+  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]], [[grp.series.refinement]],
+    [[grp.series.perspective-factors]].'
 - atom: grp.series.perspective-factors
-  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]],
-    [[grp.series.refinement]], [[grp.series.perspective-factors]].'
+  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]], [[grp.series.refinement]],
+    [[grp.series.perspective-factors]].'
 - atom: grp.series.refinement
-  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]],
-    [[grp.series.refinement]], [[grp.series.perspective-factors]].'
+  citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]], [[grp.series.refinement]],
+    [[grp.series.perspective-factors]].'
 proves: grp.series.butterfly-grid
 scope_review: reconciled
 references:
@@ -70,8 +70,8 @@ annotations:
 requires:
 - atom: grp.series.subnormal-subgroup
   capability: interpret
-  reason: Read the two adjacent normal inclusions in each cell as the two given normal inclusions required
-    by the butterfly.
+  reason: Read the two adjacent normal inclusions in each cell as the two given normal inclusions required by the
+    butterfly.
 - atom: grp.homs.butterfly-normality
   capability: apply
   reason: Identify all the products in each cell as subgroups and certify the normality of each denominator.
@@ -88,3 +88,9 @@ requires:
 - atom: grp.series.refinement
   capability: apply
   reason: Verify the positions of the original terms in the two listed grids.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesSchreierRefinement1/Grid.lean
+  declaration: Arche.Lessons.Astra.SeriesSchreierRefinement1.Grid.certificate
+  scope: Both subnormal grids with literal products, bounds, endpoints, lengths, positions and refinements. Both
+    wings are perspective to the common quotient, hence projective and isomorphic. Includes the length-one formula
+    and D₄ failure of ambient normality.

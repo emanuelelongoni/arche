@@ -73,16 +73,19 @@ requires:
   reason: Use insertions, cancellations and relation substitutions to rewrite all words in the two generators.
 - atom: grp.free.normal-forms-bound-order
   capability: apply
-  reason: Use the resulting normal forms to bound the number of elements and see when the form must be
-    unique.
+  reason: Use the resulting normal forms to bound the number of elements and see when the form must be unique.
 - atom: grp.products.commutation-rule-powers
   capability: apply
-  reason: Move iterated conjugation through powers and obtain the necessary congruence and multiplication
-    law.
+  reason: Move iterated conjugation through powers and obtain the necessary congruence and multiplication law.
 - atom: grp.permutations.symmetric-group
   capability: apply
   reason: Build an associative group inside the permutations of the residue pairs.
 - atom: grp.free.model-gives-lower-bound
   capability: apply
-  reason: Use the distinct concrete normal forms to identify the group given by the relations and prove
-    uniqueness.
+  reason: Use the distinct concrete normal forms to identify the group given by the relations and prove uniqueness.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeWordsAndRelations1/Models.lean
+  declaration: Arche.Lessons.Astra.FreeWordsAndRelations1.Models.maps
+  scope: All three numbered assertions via the permutation model, including necessity, exponent periodicity, the
+    template isomorphism and universal property. Collect signed letters by closure induction, using the same reduced
+    product in all targets.

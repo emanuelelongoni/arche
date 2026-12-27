@@ -96,6 +96,14 @@ import Arche.Lessons.Next.N9Lost.Solutions
 import Arche.Lessons.Next.N9Lost.Systems
 import Arche.Lessons.Next.N9Lost.TwoNetworks
 import Arche.Lessons.Next.N9Lost.Vanish
+import Arche.Lessons.Next.N9Points.Counts
+import Arche.Lessons.Next.N9Points.HalfOpen
+import Arche.Lessons.Next.N9Points.Measure
+import Arche.Lessons.Next.N9Points.Pictures
+import Arche.Lessons.Next.N9Points.Rings
+import Arche.Lessons.Next.N9Points.Sentences
+import Arche.Lessons.Next.N9Points.Sorting
+import Arche.Lessons.Next.N9Points.Stone
 import Arche.Lessons.Next.N9Scalars.Blame
 import Arche.Lessons.Next.N9Scalars.Change
 import Arche.Lessons.Next.N9Scalars.DoubleCommutant

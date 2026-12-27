@@ -4,6 +4,8 @@ title: How large is a set of measure zero?
 status: draft
 commission: the reading "how-large-set-measure-zero" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.fractals.measure.two-copies/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -149,6 +151,8 @@ For example, [this curve][^koch] consists of four copies of itself with the rati
 The condition with $V$ is needed. If two copies lie on top of each other, they are counted twice, and the equation gives a number that is too large. For the finite decimals of the beginning another thing fails: the set is not closed. The closed set for the same ten maps is $[0, 1]$, and for it the dimension $1$ is right.
 
 ::drills copies
+
+::live ana-fractals/own-copies
 
 ## Is it a measure?
 

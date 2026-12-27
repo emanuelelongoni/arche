@@ -704,6 +704,10 @@
   .trick__say {
     min-height: 0;
   }
+  /* A tool may give a height for its words on a phone too, where they need more lines. */
+  .duo__say {
+    min-height: var(--say-narrow, 0);
+  }
   .world dl > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

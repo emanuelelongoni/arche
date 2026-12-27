@@ -4,6 +4,8 @@ title: How close is almost everywhere to everywhere?
 status: draft
 commission: the reading "how-close-almost-everywhere-everywhere" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.measure.egorov.stay-dry/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -56,6 +58,8 @@ They shrink. A point in all of them would have errors larger than $\frac1{10}$ a
 :::
 
 [^finite]: If sets shrink and the first one has finite size, the size of what they have in common is the limit of the sizes. [Limits of sets](/atom/ana.measure.continuity)
+
+::live ana-measure/slow
 
 So for one accuracy almost all points are good from some time on, and only a small set is late. But we need *all* accuracies, and so infinitely many late sets. This is the place for the umbrellas once more. We have a budget $\varepsilon$. For the accuracy $1$ give away $\frac\varepsilon2$, for the accuracy $\frac12$ give away $\frac\varepsilon4$, for $\frac13$ give $\frac\varepsilon8$, and so on.
 

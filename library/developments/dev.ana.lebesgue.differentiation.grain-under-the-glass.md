@@ -4,6 +4,8 @@ title: What do small averages say?
 status: draft
 commission: the reading "what-small-averages-say" of the inquiry "averages" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.lebesgue.differentiation.grain-under-the-glass/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -144,6 +146,8 @@ On the line [averages are slopes][^slope]. If $F(x) = \int_0^xf(y)\,dy$, then th
 [^slope]: [Why are area and slope inverse to each other?](/read/dev.ana.integral.fundamental-one.broken-milometer) An interval with $x$ at its end is half of one with $x$ in the middle. So the average of $|f(y) - f(x)|$ over it is at most twice as large, and it tends to $0$ too.
 
 ::drills limits
+
+::live ana-lebesgue/glass
 
 ## What one can do with it
 

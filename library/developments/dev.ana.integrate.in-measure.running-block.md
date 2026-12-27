@@ -4,6 +4,8 @@ title: What fills the gaps between functions?
 status: draft
 commission: the reading "what-fills-gaps-between-functions" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.integrate.in-measure.running-block/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,6 +51,8 @@ On a space of finite size, functions that tend to $f$ at almost every point [ten
 [^late]: The points that are not yet good at the time $n$ form shrinking sets whose sizes tend to $0$. [How close is almost everywhere to everywhere?](/read/dev.ana.measure.egorov.stay-dry)
 
 ::drills senses
+
+::live ana-integrate/own-block show=senses
 
 ## Jump from round to round
 
@@ -205,6 +209,8 @@ One integrable roof over all $|f_n|$ [is enough to keep the large values small][
 [^roof]: If $|f_n| \le g$, the part above $M$ lies over the points with $g > M$, and there $g$ has little area if $M$ is large. [Functions without a common roof](/atom/ana.integrate.exactly-when.proof) whose large values nevertheless carry little together stand at the end of the proof.
 
 ::drills caps
+
+::live ana-integrate/own-block show=caps
 
 ## What to take with you
 

@@ -4,6 +4,8 @@ title: When is a function the integral of its derivative?
 status: draft
 commission: the reading "when-function-integral-derivative" of the inquiry "averages" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.lebesgue.absolutely-continuous.climb-without-slope/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -76,6 +78,8 @@ $f(y) - f(x) > C(y - x)$ says $g(y) > g(x)$. So the steep points lie in the shad
 So steep points are rare. In particular the points at which the slopes to the right are unbounded have length $0$, because $C$ is as large as you like.
 
 ::drills shade
+
+::live ana-lebesgue/own-hills show=sun
 
 ## Two suns
 
@@ -156,6 +160,8 @@ $V$ never goes down. And $V - f$ never goes down either, for between two times t
 :::atom ana.density.variation | Functions that travel a finite way
 (Jordan) A function on $[a, b]$ has a finite *variation* $V(b)$ exactly if it is the difference of two functions that never go down. If it is also continuous, it has a finite derivative at almost every point, and $\int_a^b|f'(x)|\,dx \le V(b)$.
 :::
+
+::live ana-lebesgue/own-hills show=way
 
 An absolutely continuous function has finite variation, and $V$ is absolutely continuous too. So the theorem above for functions that go up and down follows from the case of growth.
 

@@ -4,6 +4,8 @@ title: How few sets decide a measure?
 status: draft
 commission: the reading "how-few-sets-decide-a-measure" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.measure.generator.four-boxes/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,6 +51,8 @@ So the plan breaks at one place only. It is a different story [from groups][^gro
 [^groups]: [What does a set of elements generate?](/read/dev.grp.foundations.generated-subgroup.what-you-can-reach) The smallest system of sets that contains some given ones and is closed under some steps is found as there: it is what all such systems have in common.
 
 ::drills boxes
+
+::live ana-measure/weigh
 
 ## Ask it only of the simple sets
 

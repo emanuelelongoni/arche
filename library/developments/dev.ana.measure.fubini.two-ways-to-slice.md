@@ -4,6 +4,8 @@ title: May one integrate in either order?
 status: draft
 commission: the reading "may-one-integrate-either-order" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.measure.fubini.two-ways-to-slice/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -45,6 +47,8 @@ The area of the slice is $\frac x{x^2 + x^2} = \frac1{2x}$. And $\int_0^1\frac{d
 So we have a heap of infinite volume and a hole of infinite volume, and we ask how much more earth is in the heap than in the hole. This question has no answer. *Infinity minus infinity can be made to come out as one likes.* Within each slice heap and hole nearly cancel, but in one direction they do it differently from the other.
 
 One sees it clearly if one takes the corner away. Leave out the points with $x^2 + y^2 < r^2$, for some small $r > 0$. Then nothing is infinite, and both orders give the same number. This number must be $0$, for an exchange of $x$ and $y$ changes the sign. So for each $r > 0$ the answer is $0$. It is $0$ for every $r$, as small as one likes, and $\frac\pi4$ and $-\frac\pi4$ if the corner is not cut out.
+
+::live ana-measure/own-corner
 
 We have seen this with an [endless table of coins and debts][^table], which gave two sums, by rows and by columns.
 

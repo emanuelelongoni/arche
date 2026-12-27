@@ -4,6 +4,8 @@ title: Which sets have no length?
 status: draft
 commission: the reading "which-sets-have-no-length" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.length.no-length-inside.numbered-pieces/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -149,6 +151,8 @@ What about sets of length $0$? They may contain all small distances too. The Can
 [^cantor]: Its points are the sums $\frac{a_1}3 + \frac{a_2}9 + \frac{a_3}{27} + \cdots$ in which each $a_k$ is $0$ or $2$. [Why all distances occur](/atom/x.ana.length.two-dusts)
 
 ::drills distances
+
+::live ana-length/own-strips
 
 ## They are everywhere
 

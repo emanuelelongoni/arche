@@ -4,6 +4,8 @@ title: What does a determinant do to volume?
 status: draft
 commission: the reading "what-determinant-volume" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.lebesgue.linear.slanted-cat/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -75,6 +77,8 @@ A push keeps the area of the square, so its factor is $1$. The factor is the sam
 
 ::drills factor
 
+::live ana-lebesgue/own-cat show=factor
+
 ## It is the determinant
 
 We could now test one matrix after the other on the unit cube. But the factor respects products, so it is enough to know it for matrices from which all others can be made. Each invertible matrix is [a product of simple ones][^simple], and there are three kinds of them.
@@ -136,6 +140,8 @@ Now one can *see* the determinant. The unit ball goes to [an ellipsoid with the 
 
 [^ellipse]: ![ellipse]
   The unit disc and its image under a linear map. The area is multiplied by the product of the half axes.
+
+::live ana-lebesgue/own-cat show=ball
 
 The two proofs begin in the same way and then [ask different sets][^compare]. The first one asks the cube and needs only elimination. The second one asks the ball and shows what the number means.
 

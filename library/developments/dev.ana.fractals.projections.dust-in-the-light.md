@@ -4,6 +4,8 @@ title: Can one see how large a dust is from its shadows?
 status: draft
 commission: the reading "how-is-dimension-seen-from-below" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.fractals.projections.dust-in-the-light/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -23,6 +25,8 @@ All numbers in $[0, 2]$. The digits of $\frac t2$ are $0$, $1$ or $2$. So the di
 :::
 
 So a dust can throw the shadow of a solid segment. $E$ has the dimension $\frac{\ln4}{\ln3} \approx 1.26$, more than a line. From above the shadow has only the dimension $\frac{\ln2}{\ln3} \approx 0.63$. Along the diagonal it has the dimension $1$, and more is not possible on a line.
+
+::live ana-fractals/turn-light
 
 :::write guess line
 A closed and bounded set $E$ in the plane has the dimension $d$. What do you expect for the dimension of its shadow in most directions?

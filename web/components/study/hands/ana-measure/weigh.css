@@ -1,0 +1,58 @@
+.weigh {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.weigh > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.weigh > div:nth-child(2) {
+  max-width: 250px;
+}
+.weigh button {
+  display: grid;
+  grid-template-columns: repeat(4, 11px);
+  gap: 4px;
+  align-content: center;
+  justify-content: center;
+  min-width: 74px;
+  height: 44px;
+  background: var(--air-2);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.weigh i {
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--ink-5);
+}
+.weigh i[data-in] {
+  background: var(--ink-4);
+  box-shadow: none;
+}
+.weigh [aria-pressed="true"] {
+  background: var(--canopy);
+}
+.weigh [aria-pressed="true"] i {
+  box-shadow: inset 0 0 0 1px var(--moss);
+}
+.weigh [aria-pressed="true"] i[data-in] {
+  background: var(--air);
+}
+.weigh [aria-pressed="false"][data-known] {
+  background: var(--moss-soft);
+}
+.weigh [aria-pressed="false"][data-known] i[data-in] {
+  background: var(--canopy);
+}
+.art .sand {
+  fill: var(--other);
+}
+.art .crate {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 2;
+}

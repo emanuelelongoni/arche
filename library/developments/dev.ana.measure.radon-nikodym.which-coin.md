@@ -4,6 +4,8 @@ title: When has one measure a density for another?
 status: draft
 commission: the reading "when-has-one-measure-a-density" of the inquiry "averages" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.measure.radon-nikodym.which-coin/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -164,6 +166,8 @@ If $\frac kn$ tends to $\frac12$, then $\frac1n\ln L_n$ tends to $\frac12\ln\fra
 :::
 
 ::drills splitting
+
+::live ana-measure/own-throws
 
 ## Small balls find the density
 

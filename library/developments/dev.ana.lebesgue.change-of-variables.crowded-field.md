@@ -4,6 +4,8 @@ title: How does a bent map move volume?
 status: draft
 commission: the reading "how-does-a-bent-map-move-volume" of the inquiry "averages" in docs/proposals/levels, written in the lane "c2" of issue 1645
 mathematics: dev.ana.lebesgue.change-of-variables.crowded-field/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -141,6 +143,8 @@ For an even field the density must be $\frac1\pi$. A ring between $r$ and $r + \
 
 [^even2]: ![even]
   $700$ grains with the distance $\sqrt s$. ([The problem on its own](/atom/x.ana.density.disc))
+
+::live ana-lebesgue/own-field
 
 In a space of any dimension there is a formula for rings too. It needs no angles, only the parts of the sphere.
 

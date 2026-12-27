@@ -75,7 +75,7 @@ python3 tools/release.py prepare --target <commit> --yes <file with what the des
 `--target` is a commit with `main` and the working branch merged, whose checks have passed. The release takes its site and its library, but
 
 - each text without a yes stays as it is online, or away if it was never there;
-- the stories go together or not at all, because they share one list of days;
+- the stories that are online change together or not at all, because they share one list of days. A new one can wait by itself, and its day leads to a reading until then;
 - an atom that claims something, is new or changed, and has no certificate stays as it is online, or away;
 - a new reading is named in the plan although the design of its inquiry waits, and `/next` asks only about what is there.
 

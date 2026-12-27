@@ -50,6 +50,8 @@ There is a second way to see it. Take any basis in which $T$ is triangular, and 
 
 [^gram]: With the procedure of Gram and Schmidt. See [What does the procedure of Gram and Schmidt give?](/read/dev.lin.nearest.steps.parabola-and-lines)
 
+::proofs two-ways
+
 :::pause
 The matrix $A = \begin{pmatrix} 3 & -1 \\ 1 & 1 \end{pmatrix}$ has only the eigenvalue $2$, and its eigenvectors are the multiples of $(1, 1)$ other than $0$. Find its matrix in the orthonormal basis $\frac{1}{\sqrt2}(1, 1), \frac{1}{\sqrt2}(1, -1)$.
 +++

@@ -152,6 +152,8 @@ Since $N^m = 0$, only the $m$ conditions with $j < m$ count. They are linear, so
 
 Then go on with $W$, which is smaller. This proves the theorem on chains a second time. The first proof is a recipe for finding the chains. The second explains why a longest chain can be taken away and a short one perhaps not.
 
+::proofs two-ends
+
 ::drills complement
 
 :::write whole-proof proof | A basis of chains

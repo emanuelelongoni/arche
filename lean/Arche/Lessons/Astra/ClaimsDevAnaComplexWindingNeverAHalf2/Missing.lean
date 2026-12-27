@@ -128,7 +128,7 @@ lemma product_range : LinearMap.range product.toLinearMap = LinearMap.ker (ev mi
     ring
   intro hx
   have b : ‖(1/2:ℂ) • star shift‖ < 1 := by
-    rw [norm_smul,norm_star]
+    rw [norm_smul,show ‖star shift‖ = ‖shift‖ from ContinuousLinearMap.adjoint.norm_map shift]
     norm_num
     linarith [small]
   obtain ⟨y,hy⟩ := onto_of_unit _ (isUnit_one_sub_of_norm_lt_one b) ((1/2:ℂ) • star shift x)

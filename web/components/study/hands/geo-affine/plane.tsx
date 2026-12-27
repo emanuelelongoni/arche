@@ -69,14 +69,15 @@ export const Name = ({ view, p, dx = 16, dy = -13, children }: { view: View; p: 
     {children}
   </text>
 );
-/** A point to pull, in steps, inside the drawing. `on` gets the nearest place that is allowed. */
-export function Pull({ svg, view, p, step = 1, label, says, kind = "a", edge = 0.4, on }: { svg: RefObject<SVGSVGElement | null>; view: View; p: Pt; step?: number; label: string; says?: string; kind?: "a" | "b"; edge?: number; on: (p: Pt) => void }) {
+/** A point to pull, in steps, inside the drawing. `on` gets the nearest place that is allowed; `min` and `max` bound the first coordinate if `on` allows less than the drawing. */
+export function Pull({ svg, view, p, step = 1, label, says, kind = "a", edge = 0.4, min, max, on }: { svg: RefObject<SVGSVGElement | null>; view: View; p: Pt; step?: number; label: string; says?: string; kind?: "a" | "b"; edge?: number; min?: number; max?: number; on: (p: Pt) => void }) {
   const lim = (v: number, lo: number, n: number) => clamp(Math.round(v / step) * step, Math.ceil((lo + edge) / step) * step, Math.floor((lo + n - edge) / step) * step);
+  const [first, last] = [lim(-Infinity, view.x0, view.w), lim(Infinity, view.x0, view.w)];
   const put = (x: number, y: number) => {
     const n: Pt = [lim(x, view.x0, view.w), lim(y, view.y0, view.h)];
     if (n[0] !== p[0] || n[1] !== p[1]) on(n);
   };
-  return <Grip svg={svg} x={X(view, p[0])} y={Y(view, p[1])} now={p[0]} says={says ?? `${p[0]}, ${p[1]}`} kind={kind} label={label} move={(x, y) => put(view.x0 + x / view.u, view.y0 + view.h - y / view.u)} nudge={(d, upright) => (upright ? put(p[0], p[1] + d * step) : put(p[0] + d * step, p[1]))} />;
+  return <Grip svg={svg} x={X(view, p[0])} y={Y(view, p[1])} now={p[0]} min={min ?? first} max={max ?? last} says={says ?? `${p[0]}, ${p[1]}`} kind={kind} label={label} move={(x, y) => put(view.x0 + x / view.u, view.y0 + view.h - y / view.u)} nudge={(d, upright) => (upright ? put(p[0], p[1] + d * step) : put(p[0] + d * step, p[1]))} />;
 }
 
 /** A fraction with its sign; very long ones as a decimal number. */

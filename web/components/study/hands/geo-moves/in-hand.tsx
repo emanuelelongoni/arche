@@ -83,7 +83,7 @@ export default function InHand({ show = "dual" }: { show?: "dual" | "turns" }) {
               <circle className="geo-tip" data-is="other" cx={two(S + R * b[0])} cy={two(S - R * b[1])} r={8} />
             </>
           )}
-          <Grip svg={svg} x={two(S + (R + 8) * hand[0])} y={two(S + (R + 8) * hand[1])} now={yaw} says={`${yaw} degrees to the side, ${-pitch} upwards`} kind="b" label="Turn the solid in the hand" move={(x, y) => put(deg(x - S), -deg(y - S))} nudge={(n, up) => (up ? put(yaw, pitch + 5 * n) : put(yaw + 5 * n, pitch))} />
+          <Grip svg={svg} x={two(S + (R + 8) * hand[0])} y={two(S + (R + 8) * hand[1])} now={yaw} min={-75} max={75} says={`${yaw} degrees to the side, ${-pitch} upwards`} kind="b" label="Turn the solid in the hand" move={(x, y) => put(deg(x - S), -deg(y - S))} nudge={(n, up) => (up ? put(yaw, pitch + 5 * n) : put(yaw + 5 * n, pitch))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
           {show === "dual" ? (

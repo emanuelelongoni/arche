@@ -70,7 +70,7 @@ export default function Sides({ show = "sides" }: { show?: "sides" | "factor" })
                 return <circle key={k} cx={230 + x * U} cy={230 - y * U} r={6} className="nt-dot" data-on />;
               })}
             </g>
-            <Grip svg={svg} x={230 + z[0] * U} y={230 - z[1] * U} now={z[0]} says={plus(z[0], z[1], "i")} kind="b" label="The number" move={(x, y) => put((x - 230) / U, (230 - y) / U)} nudge={(k, upright) => (upright ? put(z[0], z[1] + k) : put(z[0] + k, z[1]))} />
+            <Grip svg={svg} x={230 + z[0] * U} y={230 - z[1] * U} now={z[0]} min={-11} max={11} says={plus(z[0], z[1], "i")} kind="b" label="The number" move={(x, y) => put((x - 230) / U, (230 - y) / U)} nudge={(k, upright) => (upright ? put(z[0], z[1] + k) : put(z[0] + k, z[1]))} />
           </svg>
           <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
             <p className="big">

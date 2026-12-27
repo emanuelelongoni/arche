@@ -49,8 +49,8 @@ export default function Road({ show = "posts" }: { show?: "posts" | "ruler" }) {
         label="The photograph of the road, with its posts, the car and the horizon"
         over={(svg) => (
           <>
-            <Pull svg={svg} view={VIEW} p={[one, 0]} label="The post 1" says={`${one} millimetres`} on={([x]) => own.set({ one: clamp(x, 4, two - 1) })} />
-            <Pull svg={svg} view={VIEW} p={[two, 0]} label="The post 2" says={`${two} millimetres`} on={([x]) => own.set({ two: clamp(x, one + 1, 90) })} />
+            <Pull svg={svg} view={VIEW} p={[one, 0]} min={4} max={two - 1} label="The post 1" says={`${one} millimetres`} on={([x]) => own.set({ one: clamp(x, 4, two - 1) })} />
+            <Pull svg={svg} view={VIEW} p={[two, 0]} min={one + 1} max={90} label="The post 2" says={`${two} millimetres`} on={([x]) => own.set({ two: clamp(x, one + 1, 90) })} />
             <Pull svg={svg} view={VIEW} p={[car, -5]} kind="b" label="The car" says={`${car} millimetres`} on={([x]) => own.set({ car: x })} />
           </>
         )}

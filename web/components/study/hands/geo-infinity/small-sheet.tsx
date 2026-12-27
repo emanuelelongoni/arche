@@ -23,7 +23,7 @@ function Slide({ svg, view, at, t, step, lo, hi, label, on }: { svg: RefObject<S
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   const put = (v: number) => on(clamp(Math.round(v / step) * step, lo, hi));
   const p = at(t);
-  return <Grip svg={svg} x={X(view, p[0])} y={Y(view, p[1])} now={t} kind="a" label={label} move={(x, y) => put(((view.x0 + x / view.u - a[0]) * dx + (view.y0 + view.h - y / view.u - a[1]) * dy) / (dx * dx + dy * dy))} nudge={(d) => put(t + d * step)} />;
+  return <Grip svg={svg} x={X(view, p[0])} y={Y(view, p[1])} now={t} min={lo} max={hi} kind="a" label={label} move={(x, y) => put(((view.x0 + x / view.u - a[0]) * dx + (view.y0 + view.h - y / view.u - a[1]) * dy) / (dx * dx + dy * dy))} nudge={(d) => put(t + d * step)} />;
 }
 
 const SAY = [
@@ -63,7 +63,7 @@ export default function SmallSheet() {
         label="Two lines l and m that meet beside the sheet, the point X, and the drawing"
         over={(svg) => (
           <>
-            <Pull svg={svg} view={SHEET === view ? view : { ...view }} p={s.x} kind="b" label="The point X" on={(x) => own.set({ x: [clamp(x[0], 1, 13), clamp(x[1], 1, 9)] })} />
+            <Pull svg={svg} view={SHEET === view ? view : { ...view }} p={s.x} min={1} max={13} kind="b" label="The point X" on={(x) => own.set({ x: [clamp(x[0], 1, 13), clamp(x[1], 1, 9)] })} />
             <Slide svg={svg} view={view} at={l} t={s.b} step={0.5} lo={0.5} hi={13.5} label="The point of b on l" on={(b) => own.set({ b })} />
             <Slide svg={svg} view={view} at={m} t={s.c} step={0.5} lo={0.5} hi={13.5} label="The point of c on m" on={(c) => own.set({ c })} />
             {n(3) && <Slide svg={svg} view={view} at={l} t={s.b2} step={0.5} lo={0.5} hi={13.5} label="The second point on l" on={(b2) => own.set({ b2 })} />}

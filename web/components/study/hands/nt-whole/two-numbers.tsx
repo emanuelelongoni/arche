@@ -35,6 +35,8 @@ export default function TwoNumbers() {
         x={x}
         y={y}
         now={a}
+        min={Math.min(...all.map((c) => c[0]))}
+        max={Math.max(...all.map((c) => c[0]))}
         says={plus(a, b, F.w)}
         kind={kind}
         label={k === "one" ? "The first number" : "The second number"}

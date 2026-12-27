@@ -43,7 +43,7 @@ export default function BentFigure() {
             {(["a", "b", "c"] as const).map((k, i) => (
               <Pull key={k} svg={svg} view={VIEW} p={pts[i]} label={`The point ${NAMES[i]}`} on={(p) => own.set({ [k]: p })} />
             ))}
-            <Pull svg={svg} view={VIEW} p={[to, a[1]]} kind="b" label="The point A′" on={(p) => own.set({ to: clamp(p[0], -6, 6) })} />
+            <Pull svg={svg} view={VIEW} p={[to, a[1]]} min={-6} max={6} kind="b" label="The point A′" on={(p) => own.set({ to: clamp(p[0], -6, 6) })} />
           </>
         )}
       >

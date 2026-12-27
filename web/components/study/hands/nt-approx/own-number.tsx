@@ -104,7 +104,7 @@ export default function OwnNumber({ show = "stop" }: { show?: "stop" | "best" })
               {i + 1}
             </text>
           ))}
-          <Grip svg={svg} x={Number(x(q).toFixed(1))} y={H - 6} now={q} kind="b" label="The denominator" move={(px) => put(1 + ((px - LEFT) * (LAST - 1)) / (W - 2 * LEFT))} nudge={(s) => put(q + s)} />
+          <Grip svg={svg} x={Number(x(q).toFixed(1))} y={H - 6} now={q} min={1} max={LAST} kind="b" label="The denominator" move={(px) => put(1 + ((px - LEFT) * (LAST - 1)) / (W - 2 * LEFT))} nudge={(s) => put(q + s)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15.7em" } as React.CSSProperties}>
           <p className="big">

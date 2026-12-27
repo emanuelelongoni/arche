@@ -39,7 +39,7 @@ export default function MovedGrid() {
           <path className="nt-cell nt-cell--small" d={`M${at(0, 0)}L${at(1, 0)}L${at(1, 1)}L${at(0, 1)}Z`} />
           <path clipPath="url(#nt-moved)" className="nt-cell" d={`M${at(0, 0)}L${at(a, b)}L${at(a + d * b, a + b)}L${at(d * b, a)}Z`} />
           <Dots sx={U} w={W} h={W} on={reached} r={3.6} />
-          <Grip svg={svg} x={230 + a * U} y={230 - b * U} now={a} says={plus(a, b, r)} kind="a" label="The factor" move={(x, y) => put((x - 230) / U, (230 - y) / U)} nudge={(k, upright) => (upright ? put(a, b + k) : put(a + k, b))} />
+          <Grip svg={svg} x={230 + a * U} y={230 - b * U} now={a} min={-4} max={4} says={plus(a, b, r)} kind="a" label="The factor" move={(x, y) => put((x - 230) / U, (230 - y) / U)} nudge={(k, upright) => (upright ? put(a, b + k) : put(a + k, b))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p className="big">

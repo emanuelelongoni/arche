@@ -93,7 +93,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
           <text x={(a * S) / 2} y={b * S + 28} className="cap">
             {a}
           </text>
-          <Grip svg={svg} x={a * S} y={b * S} now={a} says={`${a} by ${b}`} kind="a" label="The corner of the rectangle" move={(x, y) => put(x / S, y / S)} nudge={(k, upright) => (upright ? put(a, b - k) : put(a + k, b))} />
+          <Grip svg={svg} x={a * S} y={b * S} now={a} min={1} max={A} says={`${a} by ${b}`} kind="a" label="The corner of the rectangle" move={(x, y) => put(x / S, y / S)} nudge={(k, upright) => (upright ? put(a, b - k) : put(a + k, b))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
           <p className="big">{b ? `Reached: ${d === 1 ? "every integer" : `the multiples of ${d}`}.` : `Reached: the multiples of ${a}.`}</p>

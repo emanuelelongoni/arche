@@ -17,6 +17,8 @@ const [UX, UY, W, H] = [50, 15, 230, 230];
 const N = 12;
 const all = Array.from({ length: 2 * N + 1 }, (_, i) => i - N);
 const POINTS = all.flatMap((a) => all.map((b) => ({ a, b, p: pair(a, b) }))).filter(({ p }) => Math.abs(p[0]) <= 4.5 && Math.abs(p[1]) <= 15);
+/** The least and the greatest number that can be reached. */
+const ENDS = [Math.min, Math.max].map((f) => Number(f(...POINTS.map((o) => o.p[0])).toFixed(3)));
 const X = (x: number) => Math.round((W + x * UX) * 10) / 10;
 const Y = (y: number) => Math.round((H - y * UY) * 10) / 10;
 export const write = (a: number, b: number) => (!b ? signed(a) : `${a ? `${signed(a)} ${b < 0 ? "−" : "+"} ` : b < 0 ? "−" : ""}${Math.abs(b) === 1 ? "" : Math.abs(b)}√2`);
@@ -54,6 +56,8 @@ export default function TwoFaces() {
             x={X(x)}
             y={Y(s)}
             now={Number(x.toFixed(3))}
+            min={ENDS[0]}
+            max={ENDS[1]}
             says={write(a, b)}
             kind="b"
             label="The number"

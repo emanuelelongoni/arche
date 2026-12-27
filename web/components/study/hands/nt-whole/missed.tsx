@@ -43,7 +43,7 @@ export default function Missed() {
           <text x={230 - 34} y={230 - 6 * U + 6} className="num--goal nt-name">
             {root(d)}
           </text>
-          <Grip svg={svg} x={230 + x * U} y={230 - y * U} now={x} says={`${x} sixths and ${y} sixths of ${root(d)}`} kind="b" label="The point" move={(u, v) => put((u - 230) / U, (230 - v) / U)} nudge={(k, upright) => (upright ? put(x, y + k) : put(x + k, y))} />
+          <Grip svg={svg} x={230 + x * U} y={230 - y * U} now={x} min={-W} max={W} says={`${x} sixths and ${y} sixths of ${root(d)}`} kind="b" label="The point" move={(u, v) => put((u - 230) / U, (230 - v) / U)} nudge={(k, upright) => (upright ? put(x, y + k) : put(x + k, y))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
           <p className="big">

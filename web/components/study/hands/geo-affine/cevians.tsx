@@ -8,6 +8,7 @@ import { Dot, Line, Name, Path, Plane, Rat, X, Y, type View } from "./plane";
 
 type Three = [Q, Q, Q];
 const f = (n: number, d: number) => q(n, d);
+const part = (x: Q) => Math.round(num(x) * 1000) / 1000;
 const own = kept<{ t: Three }>({ t: [f(1, 4), f(1, 3), f(1, 2)] });
 const GIVEN: { name: string; t: Three }[] = [
   { name: "a quarter, a third, a half", t: [f(1, 4), f(1, 3), f(1, 2)] },
@@ -61,7 +62,9 @@ export default function Cevians({ show = "round" }: { show?: "round" | "gap" }) 
                   svg={svg}
                   x={X(VIEW, p[0])}
                   y={Y(VIEW, p[1])}
-                  now={Math.round(num(t[i]) * 1000) / 1000}
+                  now={part(t[i])}
+                  min={part(steps[i][0])}
+                  max={part(steps[i].at(-1)!)}
                   says={`${t[i].n}/${t[i].d} of the way`}
                   kind={i === 2 ? "b" : "a"}
                   label={`The point ${letters[i]}`}

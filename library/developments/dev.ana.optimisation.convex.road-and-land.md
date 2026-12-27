@@ -190,10 +190,8 @@ $$L(x) \ge |q - p| + |r - p| = L(p) .$$
 If all angles are less than $120$ degrees, there is a point inside from which one sees each side under this angle. We only mention this.
 
 :::note
-*Where this is used.* The [sum of the squares of the errors][^errors] of a line through measured points is a convex function of the coefficients. So the equations for the best line have no false solutions. With conditions that are convex as well, [prices](/read/dev.ana.contract.lagrange.price-of-a-fence) prove that a point is the best one.
+*Where this is used.* The [sum of the squares of the errors](/read/dev.lin.nearest.best.three-points) of a line through measured points is a convex function of the coefficients. So the equations for the best line have no false solutions. With conditions that are convex as well, [prices](/read/dev.ana.contract.lagrange.price-of-a-fence) prove that a point is the best one.
 :::
-
-[^errors]: [Which solution is best when none exists?](/read/dev.lin.nearest.best.three-points)
 
 ::drills build
 

@@ -64,6 +64,29 @@ It refuses to write if any text changed without a yes for exactly that version. 
 
 The repository is public: no line, note or batch quotes the owner's comments.
 
+## Making a release
+
+The site is one, but the owner approves single texts. So a release is a commit of its own on top of `online`:
+
+```sh
+python3 tools/release.py prepare --target <commit> --yes <file with what the desk copied>
+```
+
+`--target` is a commit with `main` and the working branch merged, whose checks have passed. The release takes its site and its library, but
+
+- each text without a yes stays as it is online, or away if it was never there;
+- the stories go together or not at all, because they share one list of days;
+- an atom that claims something, is new or changed, and has no certificate stays as it is online, or away;
+- a new reading is named in the plan although the design of its inquiry waits, and `/next` asks only about what is there.
+
+The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. Then, before `online` moves:
+
+1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
+2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
+3. Move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
+
+What changed in the site itself, its look and its tools, has no route of its own. Say it in one sentence when you ask for the yes.
+
 ## When the owner raises something
 
 1. Name the kind of problem. If [house-style.md](house-style.md) has it, the process failed: say there how, and sharpen the rule or its check.

@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import astra  # noqa: E402
 import astra_work  # noqa: E402
 
-STORIES = ("web/components/days/", "web/lib/days/", "web/app/days.css")
+STORIES = ("web/components/days/", "web/lib/days/", "web/app/days.css", "web/tests/unit/days.test.ts", "web/tests/browser/day.spec.ts")
 KEPT = ("library/drills/figures/", "library/pages/figures/")  # a text that is held back may still show an older drawing
 CLAIMS = ("statement", "refuted-claim", "proof", "solution", "witness", "example")
 

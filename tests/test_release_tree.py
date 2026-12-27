@@ -1,0 +1,121 @@
+"""The tree of a release: approved texts as they were approved, everything else as it is online."""
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import release_tree  # noqa: E402
+
+DESIGN, UNIT = "docs/proposals/levels/designs/loops.yaml", "docs/proposals/levels/units/01-top.yaml"
+READING, DRILLS, ATOM = "library/developments/{}.md", "library/drills/{}.yaml", "library/atoms/top/{}.yaml"
+
+
+class Commit:
+    """A commit whose files are given as {path: text}; the text stands for its own object."""
+
+    def __init__(self, sha, files):
+        self.sha, self.files = sha, files
+        self.atoms = {Path(p).stem: p for p in files if p.startswith("library/atoms/")}
+        self.beside = {Path(p).stem: [p] for p in files if p.startswith("library/developments/")}
+
+    def read(self, path):
+        return self.files[path]
+
+    def units(self):
+        kinds = {"library/developments": "reading", "library/drills": "drills", "docs/proposals/levels/designs": "design", "web/components/days/stories": "story"}
+        return [f"{kinds[str(Path(p).parent)]}:{Path(p).stem}" for p in self.files if str(Path(p).parent) in kinds]
+
+    def parts(self, unit):
+        kind, name = unit.split(":")
+        return [{"reading": READING, "drills": DRILLS, "design": "docs/proposals/levels/designs/{}.yaml", "story": "web/components/days/stories/{}.tsx"}[kind].format(name)]
+
+    def fingerprint(self, unit):
+        return self.files[self.parts(unit)[0]]
+
+
+@pytest.fixture(autouse=True)
+def plain(monkeypatch):
+    commits = {}
+    monkeypatch.setattr(release_tree, "listing", lambda sha: {p: ("100644", t) for p, t in commits[sha].files.items()})
+    monkeypatch.setattr(Commit, "__init__", lambda self, sha, files, make=Commit.__init__: (make(self, sha, files), commits.__setitem__(sha, self))[0])
+
+
+def words(files):
+    return {p: t for p, (_, t) in files.items()}
+
+
+def test_only_what_was_approved_changes():
+    old = Commit("old", {READING.format("a"): "a1", READING.format("b"): "b1", "web/page.tsx": "1"})
+    new = Commit("new", {READING.format("a"): "a2", READING.format("b"): "b2", READING.format("c"): "c1", "web/page.tsx": "2"})
+    files, held, _, faults = release_tree.compose(old, new, {"reading:a": "a2"})
+    assert words(files) == {READING.format("a"): "a2", READING.format("b"): "b1", "web/page.tsx": "2"}
+    assert held == ["reading:b", "reading:c"] and not faults
+    assert release_tree.compose(old, new, {"reading:a": "a3"})[3]  # approved in another version
+
+
+def test_a_text_that_was_withdrawn_stays_without_a_yes():
+    old, new = Commit("old", {READING.format("a"): "a1"}), Commit("new", {})
+    assert words(release_tree.compose(old, new, {})[0]) == old.files
+
+
+def test_atoms_without_a_certificate_stay_as_they_are():
+    old = Commit("old", {ATOM.format("s"): "kind: statement\nold"})
+    new = Commit("new", {ATOM.format("s"): "kind: statement\nnew", ATOM.format("t"): "kind: statement", ATOM.format("t.proof"): "kind: proof\nproves: t\nlean:\n",
+                         ATOM.format("u"): "kind: statement", ATOM.format("u.proof"): "kind: proof\nproves: u", ATOM.format("d"): "kind: definition"})
+    files, _, atoms, _ = release_tree.compose(old, new, {})
+    assert sorted(atoms) == ["s", "u", "u.proof"]
+    assert words(files)[ATOM.format("s")].endswith("old") and {Path(p).stem for p in files} == {"s", "t", "t.proof", "d"}
+
+
+def test_stories_go_together():
+    story = "web/components/days/stories/{}.tsx"
+    old = Commit("old", {story.format("A"): "1", "web/lib/days/days.ts": "1"})
+    new = Commit("new", {story.format("A"): "2", story.format("B"): "1", "web/lib/days/days.ts": "2"})
+    assert release_tree.compose(old, new, {"story:A": "2"})[3]
+    assert words(release_tree.compose(old, new, {})[0]) == old.files
+    assert words(release_tree.compose(old, new, {"story:A": "2", "story:B": "1"})[0]) == new.files
+
+
+def plan(design=None, outline=()):
+    out = {UNIT: yaml.safe_dump({"treatises": [{"inquiries": [{"id": "loops", "question": "Q", "readings": list(outline)}]}]})}
+    return out | ({DESIGN: yaml.safe_dump({"question": "Q", "readings": design})} if design else {})
+
+
+def link(old, target, files):
+    here = {p: ("100644", t) for p, t in files.items()}
+    made, lost = release_tree.link(here, lambda p: files[p], target.files.__getitem__, target.files, old)
+    return {p: yaml.safe_load(t) for p, t in made.items()}, lost
+
+
+def test_a_reading_finds_its_place_although_the_design_is_held_back():
+    reading = {READING.format("dev.x"): ""}
+    target = Commit("new", plan([{"id": "r", "question": "New?", "exists": "dev.x"}, {"id": "s", "question": "?", "exists": "dev.y"}]) | reading)
+    old = Commit("old", plan([{"id": "r", "question": "Old?"}]))
+    made, lost = link(old, target, old.files | reading)
+    assert made[DESIGN]["readings"] == [{"id": "r", "question": "Old?", "exists": "dev.x"}] and not lost
+    assert release_tree.without_links(made[DESIGN]) == release_tree.without_links(yaml.safe_load(old.files[DESIGN]))
+    bare = Commit("bare", plan())
+    made, lost = link(bare, target, bare.files | reading)
+    assert made[UNIT]["treatises"][0]["inquiries"][0]["readings"] == [{"id": "r", "question": "New?", "exists": "dev.x"}] and not lost
+
+
+def test_next_asks_only_what_is_there():
+    asked, steps, paths = "library/placement/top.yaml", "library/placement/steps/top.yaml", "library/paths/ideas.yaml"
+    files = plan([{"id": "r"}, {"id": "s"}]) | {
+        DRILLS.format("dev.x"): yaml.safe_dump({"piles": [{"items": [{"id": "dev.x/one"}]}]}), ATOM.format("top.a"): "",
+        asked: yaml.safe_dump({"readings": {"loops/r": [{"drill": "dev.x/one"}, {"drill": "dev.x/two"}], "loops/s": [{"check": "dev.y.check-01"}], "loops/t": [{"drill": "dev.x/one"}]}}),
+        steps: yaml.safe_dump({"deepen": {"loops/r": [{"to": "top.a"}, {"to": "top.b"}, {"to": "top.a", "after": ["loops/s"]}], "loops/s": [{"to": "top.a"}]}}),
+        paths: yaml.safe_dump({"paths": [{"id": "whole", "stations": [{"read": ["loops/r", "loops/s"]}]}, {"id": "hole", "stations": [{"read": ["loops/r"]}, {"read": ["loops/s"]}]}]})}
+    made = {p: yaml.safe_load(t) for p, t in release_tree.trim(files, files.__getitem__).items()}
+    assert made[asked]["readings"] == {"loops/r": [{"drill": "dev.x/one"}]}
+    assert made[steps] == {"deepen": {"loops/r": [{"to": "top.a"}]}}
+    assert made[paths]["paths"] == [{"id": "whole", "stations": [{"read": ["loops/r"]}]}]
+
+
+def test_an_approved_text_that_needs_what_is_held_back_is_named():
+    target = Commit("new", {READING.format("dev.x"): "See [this](/read/dev.y) and `top.a`.", READING.format("dev.y"): "", ATOM.format("top.a"): ""})
+    made = Commit("made", {READING.format("dev.x"): target.files[READING.format("dev.x")]})
+    assert release_tree.wants(made, target, {"reading:dev.x": ""}) == ["reading:dev.x: dev.y, top.a"]

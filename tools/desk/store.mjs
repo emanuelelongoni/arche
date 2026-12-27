@@ -108,6 +108,12 @@ export function decide(store, text, verdict, { sure = false, how = "listed", now
   store.put("verdicts", text.id, { verdict, how: how === "read" ? "read" : "listed", mark: text.mark, title: text.title, at: now.toISOString() });
 }
 
+/** The text as this editor meets it: one that they judged or commented on before comes back to them, whatever its route. */
+export const again = (text, kept) => (kept.verdicts[text.id] || comments(text.id, kept).length ? { ...text, asked: true, again: true } : text);
+
+/** Whether nothing is missing but the reading for the house style. */
+const settled = (text) => !text.draft && !text.rests && !checks({ ...text, house: true }).lacks.length;
+
 /**
  * How a finished text may go online, or null if it may not yet: "read" on its page or "listed" by the editor's approval,
  * "batch" when every drawn text of its batch is approved and no comment on the batch is open, "automatic" by its route.
@@ -115,9 +121,11 @@ export function decide(store, text, verdict, { sure = false, how = "listed", now
  */
 export function passes(text, kept, texts) {
   const stands = standing(text, kept), talked = (t) => comments(t.id, kept).some((c) => c.open);
-  if (!text.ready || talked(text)) return null;
+  if (talked(text)) return null;
+  // The editor's own approval stands in for the reading for the house style, and for nothing else that is missing.
   // An approval from before the desk kept how it was given counts as the weaker one.
-  if (stands === "approved") return kept.verdicts[text.id].how ?? "listed";
+  if (stands === "approved" && (text.ready || settled(text))) return kept.verdicts[text.id].how ?? "listed";
+  if (!text.ready) return null;
   if (stands !== "open" || text.asked) return null;
   if (text.route === "automatic") return "automatic";
   if (!text.batch) return null;

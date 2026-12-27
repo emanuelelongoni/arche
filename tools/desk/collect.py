@@ -115,7 +115,7 @@ latest = {u: c for c in claims if c["kind"] == "review" for u in c["units"]}
 present = {u: here.fingerprint(u) for u in here.units()}
 before = {u: online.fingerprint(u) for u in online.units()}
 pulls = {}
-for p in json.loads(subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], capture_output=True, text=True, check=True).stdout):
+for p in astra_work.pulls_open():
     if not p["head"]["ref"].startswith("codex/"):
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}

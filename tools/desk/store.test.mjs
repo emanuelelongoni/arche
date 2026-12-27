@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
-import { Refused, Store, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
+import { Refused, Store, again, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
 const at = "2026-12-26T20:00:00Z";
@@ -90,6 +90,22 @@ test("what Claude gets holds everything once", (t) => {
 });
 
 const finished = (id, more) => ({ ...text, id, title: id, ready: true, route: "lot", why: "Batch “b”.", batch: "b", asked: false, ...more });
+
+test("the editor's approval stands in for the reading for the house style, and for nothing else", (t) => {
+  const s = desk(t), unread = { ...text, ready: false, house: false, route: "yours", why: "It stands on the front page.", asked: true };
+  assert.equal(passes(unread, s.read(), [unread]), null);
+  decide(s, unread, "approve", { sure: true, how: "read" });
+  assert.equal(passes(unread, s.read(), [unread]), "read");
+  for (const lack of [{ review: "talk" }, { draft: true }, { rests: "It is reworked." }, { lean: { claims: 1, open: 1, used: 0, bare: [] } }]) assert.equal(passes({ ...unread, ...lack }, s.read(), [unread]), null);
+});
+
+test("a text that the editor sent back comes back to them, although its route would not ask", (t) => {
+  const s = desk(t), page = finished("page:a", { batch: null });
+  assert.equal(again(page, s.read()).asked, false);
+  s.put("notes", "n1", { ...note, text: page.id });
+  s.put("replies", "n1", { words: "Changed.", settles: true, at });
+  assert.equal(again({ ...page, mark: "m2" }, s.read()).asked, true);
+});
 
 test("a batch passes when its drawn texts are approved, and stops at a comment on any of them", (t) => {
   const s = desk(t), drawn = finished("reading:a", { asked: true }), mate = finished("reading:b"), late = finished("reading:c", { ready: false }), all = [drawn, mate, late];

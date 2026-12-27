@@ -107,6 +107,8 @@ The two signs are opposite, so [everything cancels in pairs][^flat].
 [^flat]: ![flat]
   The shell of a tetrahedron, laid out flat. The three outer corners are the same point. On each edge two triangles meet, and they pass it in opposite directions.
 
+::proofs two-proofs
+
 *Two things done in two orders, with opposite signs.* That is the whole reason, and you will meet it again wherever a sequence of maps has the property that two in a row give zero.
 
 ::drills signs

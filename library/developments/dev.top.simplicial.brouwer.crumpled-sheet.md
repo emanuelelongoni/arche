@@ -98,6 +98,8 @@ Look at what was used: $\partial s \ne 0$. The shell of a simplex is not zero, a
 *Another way.* One can also walk through the net like through a house. Each side with the labels $0$ and $1$ is a door. One comes in from outside, and at the end one stands in a room that has only one door. This is [the proof by counting doors](/atom/top.simplicial.sperner.proof-by-counting-doors). It shows how to find the room, and the proof above shows why there must be one.
 :::
 
+::proofs two-proofs
+
 ::drills labels
 
 ::live top-simplicial/labels

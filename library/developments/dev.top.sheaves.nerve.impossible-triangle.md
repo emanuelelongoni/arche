@@ -6,6 +6,7 @@ commission: the reading "what-pattern-of-overlaps-know" of the inquiry "sheaves"
 checks: dev.top.sheaves.nerve.impossible-triangle/checks/
 mathematics: dev.top.sheaves.nerve.impossible-triangle/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}
@@ -60,11 +61,6 @@ Then a [cocycle][^cocycle] is nothing but a table: an element $d(i, j)$ of $A$ f
 [^cocycle]: *Recall.* A cocycle is a family of sections $f_{ij}$ over $U_i \cap U_j$ with $f_{ij} + f_{jk} = f_{ik}$ where three sets meet. The families $b_j - b_i$ are the corrections, and $\check H^1(\mathcal U, F)$ is the group of the cocycles modulo the corrections. [What do all local solutions together make?](/read/dev.top.choices.classes.paper-rings)
 
 So draw a *pattern*. Draw a point for each set $U_i$ and an edge between $i$ and $j$ if $U_i$ and $U_j$ meet. Fill the triangle between $i$, $j$ and $k$ if all three have a common point.
-
-:::aloud
-$d(i, j)$ | d of i j
-$A^{e - n + 1}$ | A to the e minus n plus one
-:::
 
 :::atom top.sheaves.nerve | The pattern decides
 Let every set of the cover be non-empty and connected, and let each intersection of several of them be connected or empty. Let $A$ be the whole numbers, the real numbers or another commutative ring, with its addition. Then $\check H^1(\mathcal U, A)$ can be computed from the pattern alone. It is the group of all $d$ that give each directed edge an element of $A$, with

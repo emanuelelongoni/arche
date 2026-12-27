@@ -6,6 +6,7 @@ commission: the reading "when-there-nothing-obstruct" of the inquiry "sheaves" i
 checks: dev.top.sheaves.partition.everybody-gives-way/checks/
 mathematics: dev.top.sheaves.partition.everybody-gives-way/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}
@@ -57,12 +58,6 @@ $$\begin{aligned} g_j - g_i &= \sum_k \chi_k \, (f_{kj} - f_{ki}) \\ &= \sum_k \
 Only those $k$ occur for which the point lies in $U_k$, and for them the rule for three sets holds.
 :::
 
-
-:::aloud
-$\chi_k$ | chi sub k, or simply chi k
-$\sum_k \chi_k \, f_{ki}$ | the sum over k of chi k times f k i
-$\mathbb{R}/\mathbb{Z}$ | R modulo Z
-:::
 So everything depends on the weights. What do they have to satisfy so that $g_i$ has no jumps?
 
 ## Weights

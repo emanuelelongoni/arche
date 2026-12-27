@@ -6,6 +6,7 @@ commission: the reading "what-a-filter-remembers" of the inquiry "convergence" i
 checks: dev.top.filters.filters-suffice.close-enough/checks/
 mathematics: dev.top.filters.filters-suffice.close-enough/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -79,9 +80,7 @@ Let $f : X \to Y$ be a function and $\mathcal F$ a filter on $X$. The *image* $f
 :::
 
 :::aloud
-$f_* \mathcal F$ | the image of the filter F under f
-$f^{-1}(V)$ | f inverse of V
-$\mathcal N(x)$ | N of x, the neighbourhoods of x
+$f_* \mathcal F$ | f lower star F
 :::
 
 :::atom top.net.limits | Convergence

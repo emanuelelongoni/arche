@@ -6,6 +6,7 @@ commission: the reading "how-few-sets-suffice" of the inquiry "without-distance"
 checks: dev.top.nearness.base-criterion.a-few-sets/checks/
 mathematics: dev.top.nearness.base-criterion.a-few-sets/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -28,11 +29,6 @@ $$P(a, d) = \lbrace \dots, a - 2d, a - d, a, a + d, a + 2d, \dots \rbrace .$$
   Each progression is drawn as a comb with a tooth at each element: $P(1, 2)$, $P(1, 3)$, and below them the teeth that they have in common. These form $P(1, 6)$. Some progressions do not meet at all, such as $P(0, 2)$ and $P(1, 4)$. [When do two remainders occur together?](/read/dev.ring.crt.pair.which-remainders-occur)
 
 It goes on for ever in both directions. Let us call a set of integers *open* if with each of its elements $a$ it contains a whole progression $P(a, d)$, for some $d \ge 1$.
-
-:::aloud
-$P(a, d)$ | P of a and d
-$n!$ | n factorial
-:::
 
 This [is a topology][^space]. Only the intersection of two open sets needs a thought. If $a$ lies in both, one contains some $P(a, m)$ and the other some $P(a, n)$. Then both contain $P(a, mn)$. And each progression is itself open: if $b$ lies in $P(a, d)$, then $P(b, d) = P(a, d)$.
 
@@ -138,11 +134,6 @@ On the line one may begin with the rays: all $x > a$, and all $x < b$. The inter
 :::
 
 And now the reason why one likes to have few sets. To see that a map $f$ from a space $Y$ to $X$ is [continuous][^continuous], one does not have to look at all open sets. We write $f^{-1}(U)$ for the set of the points that $f$ sends into $U$.
-
-:::aloud
-$f^{-1}(U)$ | f inverse of U
-$S \cap T$ | S intersected with T
-:::
 
 [^continuous]: A map $f : Y \to X$ is *continuous* if $f^{-1}(U)$ is open in $Y$ for every open set $U$ of $X$.
 

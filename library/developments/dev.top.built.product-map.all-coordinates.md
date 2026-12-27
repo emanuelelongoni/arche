@@ -6,6 +6,7 @@ commission: the reading "how-many-coordinates-at-once" of the inquiry "gluing-sp
 checks: dev.top.built.product-map.all-coordinates/checks/
 mathematics: dev.top.built.product-map.all-coordinates/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -44,12 +45,6 @@ If $f_1$ and $f_2$ are continuous, this is the intersection of two open sets, so
 Let us try the same with a family of spaces $X_i$, one for each $i$ in some set $I$ of names, finite or infinite. A point $x$ of the product is a family of points: for each $i$ it has a *coordinate* $x_i$ in $X_i$. In our example all $X_i$ are lines, the names are $1, 2, 3, \dots$, and the points are endless lists of numbers.
 
 Which sets shall be open? Let $f$ be a map from a space $W$ into the product whose coordinates $f_i$ are all continuous. For open sets $U_i$, one in each $X_i$, we write $\prod_i U_i$ for the set of all $x$ with $x_i$ in $U_i$ for every $i$. We find as before
-
-:::aloud
-$U \times V$ | U times V
-$\prod_i U_i$ | the product over i of the U i
-$\bigcap_i f_i^{-1}(U_i)$ | the intersection over i of f i inverse of U i
-:::
 
 $$f^{-1}\Bigl(\prod_i U_i\Bigr) = \bigcap_i f_i^{-1}(U_i) .$$
 

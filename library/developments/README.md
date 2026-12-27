@@ -70,7 +70,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 
 ## What the reader takes in hand
 
-**Every reading, old and new, gets this form** (the owner, 27 December 2026). A reading that has it says so in its front matter, `raised: 2026-12-27`, with the day on which it was finished. Without that line it is not shown to the owner as waiting for them. How to raise one: [docs/agents/raising-readings.md](../../docs/agents/raising-readings.md).
+**Every reading, old and new, gets this form** (the owner, 27 December 2026). A reading that has it says so in its front matter, `raised: 2026-12-27`, with the day on which it was finished. Without that line it is not shown to the owner as waiting for them. A second line, `mathematics-changed: yes` or `no`, says whether Astra has to read it again. How to raise one: [docs/agents/raising-readings.md](../../docs/agents/raising-readings.md).
 
 The rule behind all the parts: the reader moves something and the text answers. Nothing plays by itself. The first examples are `dev.ana.contract.banach.repeating-a-step` and `dev.cat.products.comparison.known-by-arrows`, and smaller ones `dev.set.maps.composite.the-way-back`, `dev.lin.svd.axes.cross-on-rubber` and `dev.grp.actions.cauchy.rotating-tuples`. The owner ruled on each part on 26 December 2026.
 
@@ -81,7 +81,7 @@ The rule behind all the parts: the reader moves something and the text answers. 
 | `:::figure <name>` caption `:::` | A picture across text and margin | Where the picture carries the thought. Small pictures in the margin remain, and most pictures are small. |
 | `::bench <atom>`, or `::bench <atom> carry` | The proof on the bench, described in [library/pages](../pages/README.md). With `carry` its lines can also say what they mean for the reader's own step. | First of all on the page of the theorem. In a reading only where the story needs it. |
 | `::worlds statement`, `::worlds proof` | One statement, and one proof, told in several settings, from `<id>/worlds.yaml`. The setting that the reader chooses for one is kept for the other. | Only where the settings are truly cases of one thing, and each telling is exact by itself |
-| `:::aloud`, rows `$sign$ \| words`, `:::` | A note in the margin, "Read it as": how one says the sign out loud. Words only, no sound, and no explanation of what the sign means. | Where a sign first appears that a reader may not know how to say |
+| `:::aloud`, rows `$sign$ \| words`, `:::` | A note in the margin, "Read it as": how one says the sign out loud. Words only, no sound, and no explanation of what the sign means. | Rarely: where a really new sign is introduced, or one whose reading cannot be guessed. Never for signs like $q^n c$ or $f : X \to Y$; at most three rows in a reading |
 | `<id>/again.yaml` | A choice under the title, "Come back to it": each part folds to one question, with something to compare with, and opens on demand | Every reading that is worth coming back to. A question asks for the idea of its part, not for a detail. |
 
 `again.yaml` is a list of `part` (a heading, exactly), `ask` and `say`. `worlds.yaml` has `steps`, the names of the steps of the proof, and `worlds`, each with `name`, `says`, perhaps `so`, and `proof`, one text for each step; what changes from world to world stands in bold.

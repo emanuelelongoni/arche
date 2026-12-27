@@ -6,6 +6,7 @@ commission: the reading "which-axes-map-prefer" of the inquiry "svd" in docs/pro
 checks: dev.lin.svd.axes.cross-on-rubber/checks/
 mathematics: dev.lin.svd.axes.cross-on-rubber/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -35,12 +36,6 @@ Which vector of the cross could one describe without speaking of angles? Look at
 In dimension three there is no single angle to turn, and the proof breaks down. Look at the ellipse again. One arm of the cross goes to its longest half axis. So let us begin there.
 
 Let $A$ be a real matrix with $n$ columns and $m$ rows, not $0$. Among all vectors of length $1$ choose one, $v_1$, for which $Av_1$ is [as long as possible][^exists]. Let $\sigma_1$ be this greatest length.
-
-:::aloud
-$\sigma_1$ | sigma one
-$\langle v, w \rangle$ | the inner product of v and w
-$\lVert Av \rVert$ | the length of A v, or: the norm of A v
-:::
 
 [^exists]: Such a vector exists, because the length of $Av$ is a continuous function on the unit sphere, and the sphere is closed and bounded.
 
@@ -95,12 +90,6 @@ This number is called the *operator norm* $\|A\|$. Moreover, for $1 \le k \le p 
 To look for the longest image is a good proof and a poor recipe. How can one calculate the $\sigma_i$?
 
 The inner products $\langle Ax, Ay \rangle$ of the images determine the lengths of the images and, for real vectors, the angle between any two images that are not $0$. Move one $A$ to the other side: $\langle Ax, Ay \rangle = \langle A^*Ax, y \rangle$, where $A^*$ is [the transposed matrix, with conjugate entries][^star]. *So the square matrix $A^*A$ knows all lengths after the map, and for real vectors all angles between images that are not $0$.*
-
-:::aloud
-$A^*$ | A star, or: the adjoint of A
-$A^{\mathsf T}$ | A transposed
-$U\Sigma V^*$ | U sigma V star
-:::
 
 [^star]: For real matrices it is the transpose: [What is the adjoint of an operator?](/read/dev.lin.spectral.adjoint.tests-for-an-equation)
 

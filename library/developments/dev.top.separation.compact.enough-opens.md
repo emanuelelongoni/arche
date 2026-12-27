@@ -6,6 +6,7 @@ commission: the reading "when-there-enough-opens-tell" of the inquiry "opens" in
 checks: dev.top.separation.compact.enough-opens/checks/
 mathematics: dev.top.separation.compact.enough-opens/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,12 +50,6 @@ Let $X$ be a space. The conditions are about every pair of different points $x$ 
 - $X$ is $T_0$ if some open set contains exactly one of the two points.
 - $X$ is $T_1$ if some open set contains $x$ and not $y$, and some open set contains $y$ and not $x$.
 - $X$ is *Hausdorff*, or $T_2$, if there are open sets $U$ and $V$ with $x \in U$, $y \in V$ and $U \cap V = \varnothing$.
-:::
-
-:::aloud
-$T_0,\ T_1,\ T_2$ | T zero, T one, T two
-$U \cap V = \varnothing$ | the intersection of U and V is empty
-$U_y$ | U sub y, or simply U y
 :::
 
 Each condition implies the one before, like the steps of a ladder. And the examples show that they are really three: $S$ is $T_0$ and not $T_1$. In $P$ the set of all points except one is always open, so $P$ is $T_1$, but it is not Hausdorff. Every space whose open sets come from a distance is Hausdorff: around two points at the distance $r > 0$, the balls of radius $\tfrac r2$ have no common point, by the triangle inequality.

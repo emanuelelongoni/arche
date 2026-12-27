@@ -6,6 +6,7 @@ commission: the reading "when-spaces-are-the-same" of the inquiry "without-dista
 checks: dev.top.nearness.homeomorphism-tests.the-same-space/checks/
 mathematics: dev.top.nearness.homeomorphism-tests.the-same-space/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -14,11 +15,6 @@ Move every real number $x$ to a new place, namely to
 $$h(x) = \frac{x}{1 + |x|} .$$
 
 So $1$ goes to $\tfrac12$, $2$ to $\tfrac23$, $3$ to $\tfrac34$, and a million to a place just below $1$. The numbers below zero go to the other side in the same way. No two numbers meet, their order stays as it was, and [the whole endless line has found room][^squeeze] between $-1$ and $1$.
-
-:::aloud
-$h(x)$ | h of x
-$\lvert x \rvert$ | the absolute value of x
-:::
 
 [^squeeze]: ![squeeze]
   The line above, and below it the interval from $-1$ to $1$. The numbers $0, 1, 2, 3$ and their negatives are joined to their new places.
@@ -32,11 +28,6 @@ So we need to know what "the same" means here, and how one can ever be sure that
 ## Nothing torn, in both directions
 
 What makes $h$ so good? First, one can go back. If $y = h(x)$, then $1 - |y| = \frac{1}{1 + |x|}$, and therefore $x = \frac{y}{1 - |y|}$. This formula also shows that each $y$ with $|y| < 1$ is reached, for $h$ sends this $x$ to $y$. So $h$ is a [bijection][^bijection] from the line to the open interval $(-1, 1)$. Second, $h$ is continuous. Third, the way back is continuous too. Both are quotients of continuous functions, and the denominators are never $0$.
-
-:::aloud
-$(-1, 1)$ | the open interval from minus one to one
-$[0, 1)$ | the interval from zero to one, with zero and without one
-:::
 
 [^bijection]: A map is a *bijection* if every point of the target is the image of exactly one point. Then there is an inverse map. Here $|h(x)| < 1$ for every $x$.
 

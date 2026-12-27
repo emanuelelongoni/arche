@@ -6,6 +6,7 @@ commission: the reading "how-points-are-glued" of the inquiry "gluing-spaces" in
 checks: dev.top.built.quotient-map.the-superfluous-point/checks/
 mathematics: dev.top.built.quotient-map.the-superfluous-point/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -35,12 +36,6 @@ This wish will tell us which sets of the clock are open. Let us write it down fo
 ## The open sets of a glued space
 
 Let $X$ be a space, and let $\sim$ be [an equivalence relation][^relation] on it. It says which points are to be glued. The points of the glued space $X / {\sim}$ are the classes. Let $q$ be the map that sends each point to its class.
-
-:::aloud
-$x \sim y$ | x is equivalent to y
-$X / {\sim}$ | X modulo the relation
-$q^{-1}(V)$ | q inverse of V
-:::
 
 [^relation]: Each point is equivalent to itself; if $x \sim y$, then $y \sim x$; and if $x \sim y$ and $y \sim z$, then $x \sim z$. The *class* of $x$ consists of all points equivalent to $x$. Different classes have no common point.
 

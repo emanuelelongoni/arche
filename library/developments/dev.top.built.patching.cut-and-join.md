@@ -6,6 +6,7 @@ commission: the reading "what-a-part-inherits" of the inquiry "gluing-spaces" in
 checks: dev.top.built.patching.cut-and-join/checks/
 mathematics: dev.top.built.patching.cut-and-join/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -30,12 +31,6 @@ Let $A$ be a subset of a space $X$. A set $V \subseteq A$ is *open in $A$* if th
 :::
 
 We call $U \cap A$ the *trace* of $U$ in $A$. Traces of unions are unions of traces, and the same holds for intersections. So the traces of the open sets [are a topology][^space] on $A$.
-
-:::aloud
-$U \cap A$ | the intersection of U and A
-$V \subseteq A$ | V is contained in A
-$[0, 1)$ | the interval from zero to one, with zero and without one
-:::
 
 [^space]: The empty set and the whole are open, and with them all unions of open sets and the intersection of any two. $\varnothing$ and $A$ are the traces of $\varnothing$ and $X$. [Which sets lie all around a point?](/read/dev.top.nearness.axioms.all-around)
 

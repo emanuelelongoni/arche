@@ -6,6 +6,7 @@ commission: the tangent "what-is-a-finite-space" of the inquiry "without-distanc
 checks: dev.top.nearness.preorders.arrows-between-points/checks/
 mathematics: dev.top.nearness.preorders.arrows-between-points/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -36,11 +37,6 @@ So there is a condition. If $y$ is in $U_x$, then $U_y \subseteq U_x$. Let us wr
 - If $x \le y$ and $y \le z$, then $x \le z$.
 
 For the second, let an open set contain $x$. Then it contains $y$, and therefore $z$.
-
-:::aloud
-$x \le y$ | x is less than or equal to y
-$U_x$ | U x
-:::
 
 :::atom cat.examples.monotone-maps | Preorders
 A relation with these two laws is called a *preorder*.

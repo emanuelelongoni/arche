@@ -6,6 +6,7 @@ commission: the reading "what-local-choices-make" of the inquiry "sheaves" in do
 checks: dev.top.choices.classes.paper-rings/checks/
 mathematics: dev.top.choices.classes.paper-rings/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.cech, capability: apply}
@@ -63,12 +64,6 @@ Let $F$ be a sheaf of abelian groups on a space $X$. An *$F$-torsor* is a sheaf 
 - near each point of $X$ there is a solution, that is, $X$ is a union of open sets $U$ for which $T(U)$ is not empty.
 :::
 
-
-:::aloud
-$t + a$ | t plus a, or t moved by a
-$t - s$ | t minus s, what leads from s to t
-$c(T)$ | c of T, the class of T
-:::
 :::note
 *Without a space.* A non-empty set on which a group acts in this way is a [torsor](/read/dev.grp.actions.torsor.points-without-origin): the points of a plane under shifts, or the hours of the day. There one point is as good as any other, but there is always one. Here there is one near each point, and perhaps none for the whole space.
 :::

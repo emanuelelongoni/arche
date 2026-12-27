@@ -6,6 +6,7 @@ commission: the reading "how-does-one-converge-without-counting" of the inquiry 
 checks: dev.top.filters.nets-suffice.many-early-stages/checks/
 mathematics: dev.top.filters.nets-suffice.many-early-stages/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -102,12 +103,6 @@ For a sequence there is a way out if $x$ has a list $V_1 \supseteq V_2 \supseteq
   Twelve stages of a sequence, and four open sets around $x$, the smaller ones above. A full dot says that $x_i$ is in $U$. The full dots are the new stages.
 
 The new stages are the pairs $(i, U)$ of a stage $i$ and an open set $U$ around $x$ with $x_i \in U$. Let $(j, V)$ be later than $(i, U)$ if $j \ge i$ and $V \subseteq U$: farther to the right *and* higher up. At the stage $(i, U)$ the new net has the value $x_i$.
-
-:::aloud
-$(x_i)$ | the net x i
-$j \ge i$ | j is later than i
-$V_1 \supseteq V_2$ | V one contains V two
-:::
 
 *Do two such stages have a common later one?* Let $(i, U)$ and $(j, V)$ be given. Take a stage $k$ later than $i$ and than $j$. Perhaps $x_k$ is not in $U \cap V$. But $x$ is a cluster point, so there is $l \ge k$ with $x_l$ in $U \cap V$. The pair $(l, U \cap V)$ is later than both. So here we need that $x$ is a cluster point.
 

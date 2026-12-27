@@ -6,6 +6,7 @@ commission: the reading "what-is-a-sum-without-order" of the inquiry "convergenc
 checks: dev.top.filters.unordered-sums.no-first-term/checks/
 mathematics: dev.top.filters.unordered-sums.no-first-term/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -40,12 +41,6 @@ A number $s$ is the *unordered sum* of the family $(a_i)$ if for every $\varepsi
 :::
 
 There is at most one such number, since a net of real numbers has at most one limit. We write $s = \sum_{i \in I} a_i$.
-
-:::aloud
-$\sum_{i \in I} a_i$ | the sum of the a i over all i in I
-$s_E$ | s sub E, or simply s E
-$E \subseteq F$ | E is contained in F
-:::
 
 In words: for each $\varepsilon$, finitely many terms bring the sum nearer than $\varepsilon$ to $s$. After them you may add whatever other terms you like, few or many, and it stays there. A series asks for less. It lets you go on [in one way only][^paths], by the next term.
 

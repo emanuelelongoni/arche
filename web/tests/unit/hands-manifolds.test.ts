@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { STEPS, mod7, places, town, type Field } from "../../components/study/hands/top-simplicial/net.ts";
 import { running } from "../../components/study/hands/ana-forms/wires.ts";
+import { layers, strip } from "../../components/study/hands/top-degree/cloth.ts";
 import { curve, distance, turns, type Point } from "../../components/study/hands/top-singular/turns.ts";
 import { changed, met, onRoad, product, stepsOf, sum, total, type Table } from "../../components/study/hands/top-cohomology/table.ts";
 import { closed, course, drift, heights, paid, tolls, ways } from "../../components/study/hands/top-cohomology/river.ts";
@@ -93,5 +94,17 @@ test("what tongs around two wires add up is the sum of the turns times the curre
     if (wires.some((w) => distance(line, w.at) < 1)) continue;
     const end = running(line, wires).at(-1)!;
     assert.ok(Math.abs(end - wires.reduce((s, w) => s + w.current * turns(line, w.at), 0)) < 1e-9);
+  }
+});
+
+test("the signs of the layers alternate, and their sum depends only on the ends", () => {
+  for (let n = 0; n < 300; n++) {
+    const line = strip(Array.from({ length: 6 }, (): [number, number] => [20 + rand(460), 30 + rand(270)]));
+    const p = 20.5 + rand(460);
+    const signs = layers(line, p).map((l) => l.sign);
+    signs.slice(1).forEach((s, i) => assert.equal(s, -signs[i]));
+    const [a, b] = [line[0][0], line.at(-1)![0]];
+    const want = a < p && b > p ? 1 : a > p && b < p ? -1 : 0;
+    assert.ok(sum(signs) === want);
   }
 });

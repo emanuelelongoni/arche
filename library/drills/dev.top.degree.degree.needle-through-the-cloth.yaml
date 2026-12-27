@@ -1,0 +1,111 @@
+owner: dev.top.degree.degree.needle-through-the-cloth
+piles:
+- name: layers
+  title: Count with signs
+  show: 3
+  place: before "Equations that must have a solution"
+  note: '*Two countings.* The number of solutions can change. The sum of their signs is fixed as soon as the border is known.
+    Ask each time which of the two is meant.'
+  items:
+  - id: dev.top.degree.degree.needle-through-the-cloth/how-many-up
+    marks: {purpose: signs-on-the-line, capability: apply, about: [top.degree.degree], needs: [], world: line, load: 1}
+    form: numbers
+    question: A differentiable function $f$ on $[0, 1]$ has $f(0) = -2$ and $f(1) = 3$. The equation $f(x) = 1$ has exactly $9$
+      solutions, and at none of them the derivative is $0$. At how many of them is it positive?
+    rows:
+    - number of solutions with $f'(x) > 0$
+    answer:
+    - 5
+    explanation: $f(0) < 1 < f(1)$, so there is one more crossing upwards than downwards. Of $9$ solutions $5$ go up and $4$ go down.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.degree.degree.needle-through-the-cloth/fold-map
+    marks: {purpose: signs-of-determinants, capability: apply, about: [top.degree.degree], needs: [], world: plane, load: 2}
+    form: numbers
+    question: On the open disc of radius $3$ around $0$ let $f(x, y) = (x^2 - 1, \, y)$, and let $p = (0, 1)$. How many points of the
+      disc are sent to $p$, and what is the degree of $f$ at $p$?
+    rows:
+    - number of points
+    - degree
+    answer:
+    - 2
+    - 0
+    explanation: The points are $(1, 1)$ and $(-1, 1)$. The determinant of the derivative is $2x$, so their signs are $+$ and $-$, and the degree is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.degree.degree.needle-through-the-cloth/same-border
+    marks: {purpose: border-decides, capability: recognise, about: [top.degree.degree], needs: [], world: abstract, load: 2,
+      belief: Two maps with the same values at the border cover the same points.}
+    form: choice
+    many: true
+    question: Two smooth maps from the closed unit ball in $\mathbb{R}^n$ to $\mathbb{R}^n$ have the same values on the border. The point
+      $p$ is not among these values, and for both maps the derivative is invertible at all points of the ball that are sent to $p$. What must be the
+      same for both? Mark all.
+    options:
+    - the degree at $p$
+    - the number of points that are sent to $p$
+    - whether the number of points that are sent to $p$ is even or odd
+    - the set of all points that are covered
+    answer:
+    - 0
+    - 2
+    explanation: The degree depends only on $p$ and the values on the border. It is a sum of as many numbers $1$ and $-1$ as there are points, so it
+      decides whether this number is even or odd. A fold can add two points, and it can cover points that the other map does not cover.
+    lean:
+      status: open
+      scope: To be written.
+- name: sphere
+  title: What the degree finds
+  show: 3
+  place: before "What to take with you"
+  note: '*Zero says nothing.* If the degree is not zero, there is a solution. If it is zero, there may be one all the same.'
+  items:
+  - id: dev.top.degree.degree.needle-through-the-cloth/zero-degree
+    marks: {purpose: only-one-direction, capability: recognise, about: [top.degree.degree], needs: [], world: abstract, load: 1,
+      belief: If the degree is zero there is no solution.}
+    form: yesno
+    question: A continuous map $f$ from a closed ball in $\mathbb{R}^n$ to $\mathbb{R}^n$ does not have the value $p$ on the border, and its degree at $p$ is $0$.
+      Does it follow that $f(x) \ne p$ for all $x$ in the ball?
+    answer: false
+    explanation: On a disc the map $(x, y) \mapsto (x^2, y)$ sends two points to $(\varepsilon, 0)$, for small $\varepsilon > 0$, with opposite signs. The degree is $0$, and the
+      point is covered.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.degree.degree.needle-through-the-cloth/two-polynomials
+    marks: {purpose: degree-from-the-border, capability: apply, about: [top.degree.degree], needs: [], world: plane, load: 2}
+    form: numbers
+    question: On the disc $|z| < 2$ in the complex plane, what is the degree at $0$ of $z \mapsto z^3 - z$, and what is it for $z \mapsto \bar z^2$? *Here* $\bar z$
+      *is the complex conjugate of* $z$.
+    rows:
+    - $z^3 - z$
+    - $\bar z^2$
+    answer:
+    - 3
+    - -2
+    explanation: The first map has the zeros $0, 1, -1$, all with the sign $+$, since the derivative is multiplication by a complex number that is not $0$. The
+      second one is $z \mapsto z^2$ after a reflection. Near $0$ move the point to $1$. The two solutions of $\bar z^2 = 1$ have the sign $-$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.degree.degree.needle-through-the-cloth/which-can-be-combed
+    marks: {purpose: parity-of-spheres, capability: recognise, about: [top.degree.hairy-ball], needs: [], world: abstract, load: 1}
+    form: choice
+    many: true
+    question: Let $S^m$ be the unit sphere in $\mathbb{R}^{m + 1}$. On which of these is there a continuous tangent field without a zero? Mark all.
+    options:
+    - $S^1$
+    - $S^2$
+    - $S^3$
+    - $S^4$
+    - $S^7$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: There is one exactly for odd $m$. Then $m + 1$ is even, and one can turn the coordinates in pairs by a right angle.
+    lean:
+      status: open
+      scope: To be written.

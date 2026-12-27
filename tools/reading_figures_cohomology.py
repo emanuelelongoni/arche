@@ -311,3 +311,46 @@ with Fig("unroll", 168) as f:
             f.arrow(x + u * i + 8, r, x + u * (i + 1) - 8, r, cut=(0, 0), k="l" if r == 74 else "h")
     for i, s in enumerate(("0", "1")): label(f, (x + u * (i + 1), 132), s, 0, 14)
     label(f, (x + u * 2.5, 132), "_θ_", 0, 14); label(f, (244, 40), "_ϱ_")
+
+
+# ---------------------------------------------------------------- How often is a point covered?
+reading("dev.top.degree.degree.needle-through-the-cloth")
+
+with Fig("side", 168) as f:
+    d = "M24 138C70 138 176 128 176 100C176 74 84 88 84 62C84 34 190 60 232 138"
+    f.line(14, 140, 242, 140, "h")
+    f.path(d, "l", THICK)
+    f.arrow(130, 14, 130, 158, cut=(0, 0), k="h", head=5)
+    ends = lambda t, a, b, c, e: (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e
+    got = []
+    for A, B, C, D in (((24, 138), (70, 138), (176, 128), (176, 100)), ((176, 100), (176, 74), (84, 88), (84, 62)), ((84, 62), (84, 34), (190, 60), (232, 138))):
+        lo, hi = 0, 1
+        for _ in range(40):
+            m = (lo + hi) / 2
+            if (ends(m, A[0], B[0], C[0], D[0]) - 130) * (ends(0, A[0], B[0], C[0], D[0]) - 130) > 0: lo = m
+            else: hi = m
+        got.append(ends(lo, A[1], B[1], C[1], D[1]))
+    for y, s in zip(got, ("+", "−", "+")):
+        f.dot(130, y); label(f, (130, y), s, 13, -9)
+    f.dot(24, 138, "b"); f.dot(232, 138, "b")
+    label(f, (130, 10), "_p_", 12, 4)
+
+with Fig("over", 158) as f:
+    f.path("M30 122L150 122Q196 122 196 98Q196 76 150 76L62 76L30 122Z", "wash")
+    f.path("M30 122L150 122Q196 122 196 98Q196 76 150 76L62 76", "l", THICK)
+    for x, y, s in ((96, 122, 1), (118, 76, -1)):
+        f.arrow(x, y, x, y - 30 * s, cut=(3, 0))
+    label(f, (96, 122), "+", 12, -14); label(f, (118, 76), "−", 12, 16)
+    label(f, (196, 98), "fold", 22, 0, 12)
+
+with Fig("way", 172) as f:
+    c = (128, 88)
+    f.raw(f'<circle class="wash" cx="{c[0]}" cy="{c[1]}" r="62"/>'); f.raw(f'<circle class="h" cx="{c[0]}" cy="{c[1]}" r="62"/>')
+    a = 200
+    e = lambda t: (c[0] + 62 * math.cos(math.radians(a)) * math.cos(t) + 26 * math.cos(math.radians(a - 90)) * math.sin(t), c[1] - 62 * math.sin(math.radians(a)) * math.cos(t) - 26 * math.sin(math.radians(a - 90)) * math.sin(t))
+    p, q = e(0), e(math.pi)
+    through(f, [e(math.pi * i / 24) for i in range(25)], "l", THICK)
+    d = (e(.02)[0] - p[0], e(.02)[1] - p[1]); n = math.hypot(*d)
+    f.arrow(*p, p[0] + d[0] / n * 40, p[1] + d[1] / n * 40, cut=(4, 0), head=5)
+    f.dot(*p); f.dot(*q, "b")
+    label(f, p, "_x_", -13, -4); label(f, q, "−_x_", 17, -4); label(f, (p[0] + d[0] / n * 40, p[1] + d[1] / n * 40), "_v_(_x_)", -22, 4)

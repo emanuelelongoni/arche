@@ -1,0 +1,149 @@
+owner: dev.ana.grid.fronts.nothing-left-to-average
+piles:
+- name: stairs
+  title: Read it from the front
+  show: 2
+  place: after the pause on order
+  note: '*One weight for each step down.* Go from left to right through the new front and write down by how much it falls.
+    Where it rises, the weight is negative.'
+  items:
+  - id: dev.ana.grid.fronts.nothing-left-to-average/read-weights
+    marks: {purpose: weights-from-a-front, capability: apply, about: [ana.grid.no-order], needs: [], world: a front, load: 1,
+      belief: The value at a place is itself the weight.}
+    form: numbers
+    question: The values are $1$ at all places up to $0$, and $0$ to the right of it. After one step of a rule they are
+      $1$ up to the place $-1$, then $1.1$ at the place $0$, $0.6$ at the place $1$, and $0$ from the place $2$ on.
+    rows:
+    - $a_{-1}$
+    - $a_0$
+    - $a_1$
+    - By how many columns does the rule move a straight line, $\sum a_m m$?
+    answer:
+    - -0.1
+    - 0.5
+    - 0.6
+    - 0.7
+    explanation: From $-1$ to $0$ the front rises by $0.1$, so $a_{-1} = -0.1$. Then it falls by $a_0 = 0.5$ and by $a_1
+      = 0.6$. The mean jump is $0.6 \cdot 1 + (-0.1)(-1) = 0.7$ columns.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.fronts.nothing-left-to-average/which-orderly
+    marks: {purpose: orderly-by-signs, capability: recognise, about: [ana.grid.no-order], needs: [], world: a front, load: 1,
+      belief: A sum of one is enough for an average.}
+    form: choice
+    many: true
+    question: Which of these rules never make a falling front rise somewhere?
+    options:
+    - $\frac14\,\text{old}(j-1) + \frac12\,\text{old}(j) + \frac14\,\text{old}(j+1)$
+    - $\frac32\,\text{old}(j-1) - \frac12\,\text{old}(j)$
+    - $\frac12\,\text{old}(j-1) + \frac12\,\text{old}(j+1)$
+    - $\frac14\,\text{old}(j-1) + \text{old}(j) - \frac14\,\text{old}(j+1)$
+    notes:
+    - ''
+    - Try the front on it.
+    - ''
+    - Look for a minus sign.
+    answer:
+    - 0
+    - 2
+    explanation: The weights are $\frac14, \frac12, \frac14$ in the first rule and $\frac12, 0, \frac12$ in the third one,
+      and none is negative. The second rule has the weight $-\frac12$ at the place itself. The last one has $-\frac14$ at
+      the right neighbour. That the sum is $1$ does not help.
+    lean:
+      status: open
+      scope: To be written.
+- name: spread
+  title: How far do they jump?
+  show: 2
+  place: after the theorem
+  note: '*Mean and spread.* The mean of the jumps says where the front goes, and the spread says how blurred it is. In several
+    steps the spreads add up, not their roots.'
+  items:
+  - id: dev.ana.grid.fronts.nothing-left-to-average/mean-and-spread
+    marks: {purpose: spread-of-weights, capability: apply, about: [ana.grid.no-order], needs: [], world: a jump, load: 1,
+      belief: A symmetric rule has no spread.}
+    form: numbers
+    question: A rule has the weights $a_0 = \frac14$, $a_1 = \frac12$ and $a_2 = \frac14$.
+    rows:
+    - The mean $r = \sum a_m m$
+    - The spread $\sum a_m(m - r)^2$
+    - By how much is the new value of the table $j^2$ at the place $0$ greater than $r^2$?
+    answer:
+    - 1
+    - 0.5
+    - 0.5
+    explanation: The mean is $\frac12 + \frac24 = 1$. The spread is $\frac14 \cdot 1 + 0 + \frac14 \cdot 1 = \frac12$. For
+      $j^2$ at the place $0$ the rule gives $\sum a_m m^2 = \frac12 + 1 = \frac32$, and right would be $1$. The excess is
+      the spread.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.fronts.nothing-left-to-average/width
+    marks: {purpose: width-of-the-blur, capability: apply, about: [ana.grid.no-order], needs: [], world: a front, load: 2,
+      belief: A grid that is four times finer has a front that is four times sharper.}
+    form: numbers
+    question: Read between two points with $r = \frac12$. As the width of the slope take the root of $n\,r(1 - r)$, measured
+      in columns.
+    rows:
+    - Width after $16$ steps
+    - Width after $64$ steps
+    - All columns are made four times narrower, with the same $r$. By which number is the width in metres divided, at the
+      same time?
+    answer:
+    - 2
+    - 4
+    - 2
+    explanation: $16 \cdot \frac14 = 4$ and $64 \cdot \frac14 = 16$. With columns that are four times narrower one needs
+      four times as many steps for the same time. The slope is twice as many columns wide, and in metres it is half as wide.
+    lean:
+      status: open
+      scope: To be written.
+- name: look
+  title: Choose the slope
+  show: 2
+  place: after the second tool
+  note: '*The gentler one, or none.* Compare the differences to both neighbours. Different signs or a zero give the slope
+    $0$.'
+  items:
+  - id: dev.ana.grid.fronts.nothing-left-to-average/slopes
+    marks: {purpose: choose-a-slope, capability: apply, about: [], needs: [], world: cells, load: 1, belief: The mean of
+        the two differences is the slope.}
+    form: numbers
+    question: The values at the places $0$ to $4$ are $1$, $1$, $0.6$, $0.5$, $0$.
+    rows:
+    - Slope at the place $1$
+    - Slope at the place $2$
+    - Slope at the place $3$
+    answer:
+    - 0
+    - -0.1
+    - -0.1
+    explanation: At $1$ the differences are $0$ and $-0.4$, so the slope is $0$. At $2$ they are $-0.4$ and $-0.1$, and
+      at $3$ they are $-0.1$ and $-0.5$. The gentler one is $-0.1$ both times.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.fronts.nothing-left-to-average/which-door
+    marks: {purpose: where-the-theorem-ends, capability: recognise, about: [ana.grid.no-order], needs: [], world: a theorem,
+      load: 2, belief: The theorem only holds for few neighbours.}
+    form: choice
+    question: The rule that looks first keeps every falling front falling. Why does the theorem of Godunov not forbid that
+      it is also more exact than the straight line?
+    options:
+    - It asks more neighbours than the theorem allows.
+    - It works only for whole numbers $r$.
+    - Its weights are not fixed.
+    - It has a negative weight that one does not see.
+    notes:
+    - How many neighbours does the theorem allow?
+    - Look at the table with $r = \frac12$.
+    - ''
+    - What would one step make of a front?
+    answer: 2
+    explanation: The theorem speaks about weights that are the same for all tables. Here the slopes are chosen after a look
+      at the table. The rule asks only two places to the left and one to the right, so the number of neighbours is not the
+      reason, and the theorem holds for any number of them. The value of $r$ is not a whole number either.
+    lean:
+      status: open
+      scope: To be written.

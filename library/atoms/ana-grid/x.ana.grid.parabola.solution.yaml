@@ -14,7 +14,7 @@ body: |-
   *Step 1.* The weights in (a) are right. Seen from $x$ in units of $h$, the parabola has given values at $-1,0,1$, and we want its value at $-r$. By Lagrange's formula the weights are $\frac{(-r)(-r-1)}2=\frac{r(1+r)}2$, then $\frac{(-r+1)(-r-1)}{-1}=1-r^2$, and $\frac{(-r+1)(-r)}2=-\frac{r(1-r)}2$.
 
   *Step 2.* The factor in (b) is right, and $|g|\le1$. Collect the terms in $\frac{r(1+r)}2e^{-\mathrm i\theta}+(1-r^2)-\frac{r(1-r)}2e^{\mathrm i\theta}$. The part with $r$ gives $-\mathrm ir\sin\theta$ and the part with $r^2$ gives $r^2(\cos\theta-1)$. With $c=\cos\theta$
-  $$|g|^2=\bigl(1-r^2(1-c)\bigr)^2+r^2(1-c^2)=1-r^2(1-r^2)(1-c)^2\le1.$$
+  $$\begin{aligned}|g|^2&=\bigl(1-r^2(1-c)\bigr)^2+r^2(1-c^2)\\&=1-r^2(1-r^2)(1-c)^2\le1.\end{aligned}$$
 
   *Step 3.* In (c) the value is $\frac98$. At $0$ the three values are $1,1,0$, so the result is $\frac{r(1+r)}2+1-r^2=1+\frac{r(1-r)}2$. By [[ana.grid.no-order]] a rule that is exact for $1$, $x$ and $x^2$ and has no negative weight only shifts by whole grid points, and $r=\frac12$ is not whole. So one weight is negative. If the weight at the place $x-ih$ is negative, give $v$ the value $0$ there and $1$ elsewhere. As the weights add up to $1$, the result is greater than $1$. $\blacksquare$
 source:

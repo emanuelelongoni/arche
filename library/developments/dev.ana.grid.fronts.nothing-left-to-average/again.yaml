@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "What a front writes into the table"
+  ask: >-
+    How can one read the weights of a rule from what one step makes of a front?
+  say: >-
+    From place to place the new front falls by one weight after the other. So it falls everywhere exactly if no weight is negative.
+- part: "A jump at random"
+  ask: >-
+    Why can a rule with weights $a_m \ge 0$ not be right for all parabolas, if $r$ is no whole number?
+  say: >-
+    The weights are the chances of a jump with the mean $r$. To be right for $x^2$ means that the jump has no spread. Then it is always the same
+    jump, by a whole number of columns.
+- part: "Everything between the two"
+  ask: >-
+    Which orderly rule with fixed weights blurs a front least?
+  say: >-
+    For $0 \le r \le 1$ the straight line between two neighbours, with the spread $r(1 - r)$ in each step.
+- part: "Look first"
+  ask: >-
+    How does a rule get around the theorem of Godunov?
+  say: >-
+    It looks at the table before it chooses its weights. Each cell gets a slope, the gentler one of the two differences to its neighbours, and slope
+    $0$ at tops, at valleys and at the edges of plains. Such a rule is not linear, so the theorem does not speak about it.

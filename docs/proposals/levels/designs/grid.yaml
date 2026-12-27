@@ -124,6 +124,7 @@ readings:
   - id: why-front-blurs-or-ripples
     question: Why does a sharp front blur or ripple?
     role: tangent
+    exists: dev.ana.grid.fronts.nothing-left-to-average
     answer: >-
       A rule that never makes a higher shape lower than a lower one is an average with weights that are not negative. If it is exact for parabolas, the spread of these weights is zero, and then the rule only shifts by whole grid points. So every rule that is more exact has a negative weight, and with it some front overshoots. The way out is a rule that looks at the shape first, and such a rule is not linear.
     opening: >-

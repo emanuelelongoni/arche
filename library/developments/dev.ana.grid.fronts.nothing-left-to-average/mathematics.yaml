@@ -1,0 +1,55 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening table
+  claim: Start with 1 at all integers <= 0 and 0 at all integers > 0, and make eight steps with r = 1/2. The rule with weights
+    1/2, 1/2 for the place itself and its left neighbour gives at the places 0 to 7 the values 1, 1, .96, .86, .64, .36,
+    .14, .04. The rule with weights 3/8, 3/4, -1/8 for the left neighbour, the place and the right neighbour gives .95,
+    1.06, 1.17, .99, .56, .21, .05, .01. All rounded to two places.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"The front writes the weights into the table" and its pause'
+  claim: Let a be a finitely supported real function on the integers and (Sv)(j) the sum of a(m)v(j-m). For v = 1 on j <=
+    0 and v = 0 on j > 0 one has (Sv)(j) - (Sv)(j+1) = a(j) for all j. So Sv is nonincreasing if and only if all a(m) >=
+    0, and then S maps every nonincreasing v to a nonincreasing one.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: Note "The value at the place j is the probability"
+  claim: For 0 <= r <= 1 and the rule (1-r)v(j) + r v(j-1), started with v = 1 on j <= 0 and 0 on j > 0, the value at j
+    after n steps is the probability that a binomial variable with n trials and chance r is at least j.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: Section "Look first", pause
+  claim: For a real sequence v let sigma(j) be 0 if (v(j)-v(j-1))(v(j+1)-v(j)) <= 0, and otherwise the one of these two
+    differences with the smaller absolute value. For 0 <= r <= 1 let w(j) = (1-r)v(j) + r v(j-1) - r(1-r)/2 (sigma(j) -
+    sigma(j-1)). Then w(j) is the mean over [j-1/2, j+1/2] of the function x -> P(x-r), where P(x) = v(j) + sigma(j)(x-j)
+    on [j-1/2, j+1/2). If v is nonincreasing, so is w. If v lies between two bounds, so does w.
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: Table after forty steps
+  claim: 'With r = 1/2 and the start 1 on j <= 0, 0 on j > 0, after forty steps: the first rule has greatest value 1 and
+    eight values strictly between 0.1 and 0.9. The parabola rule has greatest value 1.20 (rounded) and four such values.
+    The rule of the section "Look first" has greatest value 1 and four such values.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"it is not linear"'
+  claim: The rule of the section "Look first" with 0 < r < 1 is not additive on the real sequences.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "The least spread"
+  claim: Let a be a finitely supported probability on the integers with mean r in [0,1]. Its variance is at least r(1-r),
+    with equality if and only if a is supported in {0, 1}.
+  lean:
+    scope: To be written.
+    status: open

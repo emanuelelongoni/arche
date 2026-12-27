@@ -10,7 +10,7 @@ assumes: []
 
 Here are three small sets of data. The numbers are invented, and the observations are independent.
 
-A coin shows heads $7$ times in $10$ tosses. The chance $\theta$ of heads is unknown.
+A coin shows heads $7$ times in $10$ tosses. The chance $\theta$ of heads is unknown, with $0 < \theta < 1$.
 
 A telephone rings $3$, $0$, $4$ and $1$ times in four hours. In each hour $x$ calls have the chance $e^{-\lambda}\frac{\lambda^x}{x!}$, with an unknown $\lambda > 0$.
 
@@ -30,7 +30,7 @@ Take logarithms, since a sum is easier to differentiate than a product. For the 
 
 Now $0.7$ is the share of heads, $2$ is the average number of calls, and $4$ is the average burning time. And $\theta$, $\lambda$ and $m$ are the *means* of the three laws. So each time the advice is: *choose the law whose mean is what you have seen.*
 
-This is not true for every law. If a number is spread evenly from $0$ to $\theta$, its mean is $\frac\theta2$. But for the observations $1$ and $5$ the product $\frac1\theta \cdot \frac1\theta$ is largest for the smallest possible $\theta$, and this is $5$. The mean of this law is $2.5$, and the average of the data is $3$.
+This is not true for every law. If a number is spread evenly from $0$ to $\theta$, with the density $\frac1\theta$ on $[0, \theta]$ and $0$ elsewhere, its mean is $\frac\theta2$. But for the observations $1$ and $5$ the product $\frac1\theta \cdot \frac1\theta$ is largest for the smallest possible $\theta$, and this is $5$. The mean of this law is $2.5$, and the average of the data is $3$.
 
 So what have the coin, the telephone and the lamps in common?
 
@@ -59,7 +59,7 @@ with a new parameter $\eta$ and a function $A$. A family of laws of this form is
 | burning time | $-\frac1m$ | $-\ln(-\eta)$ |
 | normal with the variance $1$ | the mean | $\frac{\eta^2}{2}$ |
 
-The function $A$ is not free. The chances have the sum $1$. So $e^{A(\eta)}$ must be the sum of all $w(x)e^{\eta x}$. *It is there only to make the total equal to one.*
+The function $A$ is not free. The chances have the sum $1$. So $e^{A(\eta)}$ must be the sum of all $w(x)e^{\eta x}$, or their integral if $w(x)e^{\eta x - A(\eta)}$ is a density. *It is there only to make the total equal to one.*
 
 ## The slope is the mean
 
@@ -77,7 +77,7 @@ $$A'' = \frac{Z''}{Z} - \left(\frac{Z'}{Z}\right)^2$$
 is the mean of $x^2$ minus the square of the mean. This is the variance.
 :::
 
-*The slope of $A$ is the mean, and its curvature is the variance.* For the telephone $A = e^\eta$ is its own derivative. So the mean and the variance of the calls are the same number $e^\eta = \lambda$. No sum has to be calculated.
+*The slope of $A$ is the mean, and its second derivative is the variance.* For the telephone $A = e^\eta$ is its own derivative. So the mean and the variance of the calls are the same number $e^\eta = \lambda$. No sum has to be calculated.
 
 :::atom prob.families.derivatives | One function knows all means and variances
 Take an exponential family with the density $e^{\eta \cdot T(x) - A(\eta)}$ for a fixed measure, where $T$ has $d$ entries, and let $H$ be the set of all $\eta$ for which such a law exists.
@@ -91,7 +91,7 @@ Take an exponential family with the density $e^{\eta \cdot T(x) - A(\eta)}$ for 
 
 For infinitely many $x$, or for densities, one has to justify that one may differentiate term by term. In the interior of $H$ this is always allowed.
 
-Part (c) is what we have seen three times. The logarithm of the product for $n$ observations with the average $\bar x$ is, up to a number that does not depend on $\eta$,
+Part (c) is what we have seen three times. In the three examples $T(x)$ is $x$ itself. The logarithm of the product for $n$ observations with the average $\bar x$ is, up to a number that does not depend on $\eta$,
 
 $$n\left(\eta\bar x - A(\eta)\right) .$$
 
@@ -100,7 +100,7 @@ It is a straight line [minus a convex function][^tangent]. Its derivative is $0$
 [^tangent]: ![tangent]
   $A(\eta) = \ln(1 + e^\eta)$ for the coin. The best $\eta$ is where the slope of the tangent is the observed share, here $0.7$.
 
-Two more things can be read off. First, the data enter only through $\bar x$ and $n$. Who has kept these two numbers has lost nothing. Second, the function to be maximised is concave, so it has *one hill at most*. A walker who always goes uphill cannot end at a wrong summit.
+Two more things can be read off. First, the data enter only through $\bar x$ and $n$. Who has kept these two numbers can still compare any two parameters: the quotient of the two products depends on nothing else. Second, the function to be maximised is concave, so it has *one hill at most*. A walker who always goes uphill cannot end at a wrong summit.
 
 ::drills form
 
@@ -156,8 +156,8 @@ This was your observation about the three results:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In an exponential family observation and parameter meet only in a product in the exponent.
-- The logarithm of the normalising sum knows the law: its slope is the mean and its curvature the variance.
-- The best parameter is the one whose mean is the observed average, unless the hill has its top at the edge of the allowed parameters or no top at all.
+- The logarithm $A$ of the normalising sum or integral knows the means: inside the allowed parameters its first derivatives are the means of the summaries, and the second ones their variances and covariances.
+- Inside the allowed parameters a best parameter is one for which the mean of each summary is its average over the data. The hill may also have its top at the edge, or no top at all.
 - There is one hill at most. For a coin that showed only heads, or a telephone that never rang, it has no top.
 :::
 
@@ -204,19 +204,21 @@ Give each permutation $g$ of $n$ things the weight $w^{c(g)}$, where $w > 0$ and
 :::
 
 :::write least-assumption proof | The law that assumes the least
-Let $x$ run through finitely many real numbers. The *entropy* of a law $q$ with all $q(x) > 0$ is $-\sum q(x)\ln q(x)$. Let $p(x) = e^{\eta x - A}$ be a law of an exponential family with all weights $w(x) = 1$.
+Let $x$ run through finitely many real numbers. The *entropy* of a law $q$ is $-\sum q(x)\ln q(x)$, where $0 \ln 0$ counts as $0$. Let $p(x) = e^{\eta x - A}$ be a law of an exponential family with all weights $w(x) = 1$.
 
 (a) Show that $\sum q(x)\ln\frac{q(x)}{p(x)} \ge 0$ for each law $q$ with positive chances, and that equality holds only for $q = p$.
 
-(b) Let $q$ have the same mean as $p$. Conclude that the entropy of $q$ is at most that of $p$.
+(b) Let $q$ have positive chances and the same mean as $p$. Conclude that the entropy of $q$ is at most that of $p$.
 
-(c) A die has been thrown very often, and the average was $4.5$. Which law would you suppose, if you know nothing else? What does $\eta = 0$ mean?
+(c) Show that (b) holds also if some of the chances $q(x)$ are $0$. A die has been thrown very often, and the average was $4.5$. Which law would you suppose, if you know nothing else? What does $\eta = 0$ mean?
 +++ hint
-(a) $\ln t \le t - 1$, with equality only for $t = 1$. Use it for $t = \frac{p(x)}{q(x)}$.
+(a) $\ln t \le t - 1$, with equality only for $t = 1$. Use it for $t = \frac{p(x)}{q(x)}$. (c) Mix a little of $p$ into $q$.
 +++
 (a) $\sum q\ln\frac pq \le \sum q\left(\frac pq - 1\right) = \sum p - \sum q = 0$. Equality holds only if $\frac{p(x)}{q(x)} = 1$ for all $x$.
 
 (b) By (a) $-\sum q\ln q \le -\sum q\ln p = -\sum q(x)(\eta x - A) = A - \eta \cdot (\text{mean of } q)$. For $q = p$ there is equality in the first step, so the entropy of $p$ is $A - \eta \cdot (\text{mean of } p)$. Both means are the same.
 
-(c) The law $e^{\eta x - A}$ on $1, \dots, 6$ with the mean $4.5$. There is exactly one, since the mean is a strictly increasing function of $\eta$ with all values between $1$ and $6$. It has $\eta > 0$. For $\eta = 0$ all faces are equally likely, and the mean is $3.5$. *Among all laws with this mean it has the greatest entropy, so in this sense it adds nothing to what is known.* In physics $x$ is an energy, and $-\eta$ is the inverse of a temperature.
+(c) For $0 < \varepsilon < 1$ the law $(1-\varepsilon)q + \varepsilon p$ has positive chances and the same mean, so by (b) its entropy is at most that of $p$. Let $\varepsilon$ go to $0$. Since $t\ln t$ is continuous, also at $0$, the same holds for $q$.
+
+For the die take the law $e^{\eta x - A}$ on $1, \dots, 6$ with the mean $4.5$. There is exactly one, since the mean is a strictly increasing function of $\eta$ with all values between $1$ and $6$. It has $\eta > 0$. *Among all laws on the six faces with the mean $4.5$ it has the greatest entropy, so in this sense it adds nothing to what is known.* For $\eta = 0$ all faces are equally likely. This is the law with the greatest entropy for the mean $3.5$, and even among all laws on the six faces. In physics $x$ is the energy of a state, and $-\eta$ is the inverse of the temperature, if the temperature is measured in units of energy.
 :::

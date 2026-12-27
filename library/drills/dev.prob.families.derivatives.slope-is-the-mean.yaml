@@ -35,7 +35,7 @@ piles:
         for heads, load: 1, belief: The natural parameter of a coin is always the logarithm of the odds.}
     form: choice
     question: One tosses a coin until heads comes for the first time. The number $x$ of tails before it has the chance $(1-\theta)^x\theta$,
-      with $0 < \theta < 1$. What is the natural parameter for the summary $x$?
+      with $0 < \theta < 1$. Write this as $e^{\eta x - A}$, without a further factor. What is the natural parameter $\eta$?
     options:
     - $\ln\theta$
     - $\ln(1 - \theta)$
@@ -59,7 +59,7 @@ piles:
   show: 3
   place: before the write "The likelihood equation for finitely many values"
   note: '*Compare means.* Calculate the average of the summary over the data, and ask whether some law of the family has
-    this number as its mean. In these families, if none has, the hill has no top.'
+    this number as its mean. For coins, calls, lamps and normal laws with the parameter ranges of the reading the hill has no top if none has. For other families look at the product itself.'
   items:
   - id: dev.prob.families.derivatives.slope-is-the-mean/solve-the-equation
     marks: {purpose: solve-likelihood-equation, capability: apply, about: [prob.families.derivatives], needs: [], world: four
@@ -134,7 +134,7 @@ piles:
     - 2
     explanation: The number of heads in five tosses has the chance $\binom5x e^{x\ln\frac{\theta}{1-\theta} + 5\ln(1-\theta)}$.
       The normal laws with the mean $0$ have the summary $x^2$ and $\eta = -\frac{1}{2s}$ for the variance $s$. The tickets
-      from $1$ to $N$ allow different observations for different $N$. In the last case take the density for $\theta = 0$ and compare the others with it. The logarithms of the quotients are $|x| - |x - \theta|$. In a family with $d$ summaries these functions would lie in a space of dimension at most $d + 1$. But for different $\theta \ne 0$ they are linearly independent, since only the function that belongs to $\theta$ has a corner at $x = \theta$.
+      from $1$ to $N$ allow different observations for different $N$. In the last case take the density for $\theta = 0$ and compare the others with it. The logarithms of the quotients are $|x| - |x - \theta|$. In a family with $d$ summaries these functions, up to equality almost everywhere, would lie in a space of dimension at most $d + 1$. A combination of them is continuous, so if it is $0$ almost everywhere, it is $0$ everywhere. But for different $\theta \ne 0$ they are linearly independent, since only the function that belongs to $\theta$ has a corner at $x = \theta$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2/Belong.lean

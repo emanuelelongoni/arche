@@ -42,7 +42,7 @@ export default function Places({ show = "places" }: { show?: "places" | "symmetr
           <text x={at(0)[0] + 26} y={H / 2 - 14} className="cap">
             r
           </text>
-          <Grip svg={svg} x={px} y={py} now={k} says={k ? `turned by ${k} of ${n} parts of a circle` : "at its own place"} kind="b" label="Where r goes" move={(x, y) => put(Math.round((Math.atan2(H / 2 - y, x - W / 2) * n) / (2 * Math.PI)))} nudge={(d) => put(k + d)} />
+          <Grip svg={svg} x={px} y={py} now={k} min={0} max={n - 1} says={k ? `turned by ${k} of ${n} parts of a circle` : "at its own place"} kind="b" label="Where r goes" move={(x, y) => put(Math.round((Math.atan2(H / 2 - y, x - W / 2) * n) / (2 * Math.PI)))} nudge={(d) => put(k + d)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": show === "places" ? "13em" : "14.5em" } as React.CSSProperties}>
           {show === "places" ? (

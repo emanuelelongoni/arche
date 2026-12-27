@@ -1,0 +1,32 @@
+alt: >-
+  Two proofs that an algebraic element a other than 0 has an inverse in K[a]. On one ground: the minimal polynomial m of a. On the left, by the space: K[a] has finite dimension, so multiplication by a loses nothing and reaches everything, also 1. On the right, by the equation: the constant term of m is not 0, so bring it to the other side and divide.
+caption: 'Two ways to an inverse of $a$. The left one serves every element of $K[a]$ except $0$. The right one writes the inverse down.'
+height: {wide: 540, narrow: 580}
+ground: {wide: 404, narrow: 444}
+rooms:
+  goal:
+    text: '$a \ne 0$ has an inverse in $K[a]$'
+    wide: [50, 54, 52, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  left:
+    text: 'Finite dimension:<br>multiplying by $a$<br>reaches $1$ too'
+    wide: [24, 240, 38, 112]
+    narrow: [23, 246, 42, 112]
+  right:
+    text: '$c_0 \ne 0$, so what<br>stands beside $a$<br>does the work'
+    wide: [76, 240, 38, 112]
+    narrow: [77, 246, 42, 112]
+  ground:
+    text: '$m$, the shortest equation of $a$,<br>of degree $n$'
+    wide: [50, 460, 54, 96]
+    narrow: [50, 504, 82, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]
+routes:
+  - {text: by the space, wide: [17, 136], narrow: [16, 140]}
+  - {text: by the equation, wide: [83, 136], narrow: [84, 140]}

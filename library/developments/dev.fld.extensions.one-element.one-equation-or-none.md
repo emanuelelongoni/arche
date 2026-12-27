@@ -100,6 +100,8 @@ The equation even shows us the inverse of $a$. From $a^3=2$ we get $a\cdot a^2=2
 *Two ways to an inverse.* The first argument looks at a whole space, and gives an inverse to every element of $K[a]$ except $0$. The second looks at one equation. It speaks only of $a$, but it writes the inverse down. It is the same as for $a\cdot a^2=2$: whatever stands beside $a$ does the work.
 :::
 
+::proofs two-inverses
+
 There is another way to look at $K[a]$. Two polynomials have the same value at $a$ exactly when they differ by a multiple of $m$. So $K[a]$ is a copy of the quotient ring $K[X]/(m)$. That was the ring in which one [adjoins a root](/read/dev.ring.quotient.kill.adjoin-root) when there is none yet. Here the root was there from the beginning, and what it generates is the same thing.
 
 ::drills fold

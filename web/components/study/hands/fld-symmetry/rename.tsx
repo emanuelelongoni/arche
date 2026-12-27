@@ -42,6 +42,8 @@ function Names({ at, names, p, on, pairs, flat }: { at: [number, number][]; name
               x={x}
               y={y}
               now={p[i] + 1}
+              min={1}
+              max={p.length}
               says={p[i] === i ? "in its own place" : `in the place of ${names[p[i]]}`}
               kind={p[i] === i ? "a" : "b"}
               label={`Where ${n} goes`}

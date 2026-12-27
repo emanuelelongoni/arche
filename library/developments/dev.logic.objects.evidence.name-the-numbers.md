@@ -194,6 +194,8 @@ Now we can say what the proof at the beginning has given us. It has *not* given 
 
 And $b$ is irrational: it is positive, and if $b = \frac{m}{n}$ with natural numbers $m, n \ge 1$, then $2^m = 2^{b n} = 3^{2n}$. But $2^m$ is even and $3^{2n}$ is odd.
 
+::proofs two-hands
+
 (In fact $\sqrt{2}^{\sqrt{2}}$ is irrational too. But this follows from a theorem of Gelfond and Schneider of 1934, which is far deeper than everything here.)
 
 :::recall guess

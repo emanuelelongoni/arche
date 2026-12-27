@@ -147,6 +147,8 @@ Take three numbers $a$, $b$, $c$, and suppose that the two sides of our equation
 
 For the whole numbers one can name enough windows. Take a prime number $p$ and an exponent $k \ge 1$, and ask: does $p^k$ divide the number? It divides a greatest common divisor if it divides both numbers, and a least common multiple if it divides at least one of them. And two different numbers differ in the answer to at least one of these questions.
 
+::proofs two-supplies
+
 ::live alg-structures/windows show=windows
 
 :::pause

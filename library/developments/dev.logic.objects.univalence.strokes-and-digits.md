@@ -95,6 +95,8 @@ Compare this with what we did by hand. There we translated, step by step, and ea
 
 The proof is the same line again: look at $\operatorname{refl}_A$. This is the theorem that we asked for at the start. *All* the translating has moved into one place, into the assumption that $\mathsf{U}$ is univalent.
 
+::proofs by-hand-once
+
 :::pause
 And your friend? They do not add by translating into strokes and back. They add in columns. What is left for them to prove?
 +++

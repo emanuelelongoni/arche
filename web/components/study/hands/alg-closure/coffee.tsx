@@ -49,7 +49,7 @@ export default function Coffee() {
             </text>
           </g>
         ))}
-        <Grip svg={svg} x={x(y)} y={60} now={y} says={`${y} euros`} kind="b" label="Your money" move={(px) => setY(clamp(Math.round((px - 26) / 24), 0, 20))} nudge={(d) => setY(clamp(y + d, 0, 20))} />
+        <Grip svg={svg} x={x(y)} y={60} now={y} min={0} max={20} says={`${y} euros`} kind="b" label="Your money" move={(px) => setY(clamp(Math.round((px - 26) / 24), 0, 20))} nudge={(d) => setY(clamp(y + d, 0, 20))} />
       </svg>
       <div aria-live="polite" style={{ minHeight: "5.4em" }}>
         <p className="big">{n === null ? "No answer." : `For ${y} ${y === 1 ? "euro" : "euros"} the best answer is ${n}.`}</p>

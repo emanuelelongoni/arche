@@ -69,7 +69,7 @@ export default function FriendsNumbers() {
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.f.b === f.b && g.f.c === f.c)} on={(i) => put(GIVEN[i].f)} label="An agreement to begin with" />
       <div className="duo duo--even">
         <Plane letter="x" dots={[]} svg={svg} label={`Your numbers, and in them ${two(p, q, "x")}`}>
-          <Grip svg={svg} x={C + p * S} y={C - q * S} now={p} says={two(p, q, "x")} kind="a" label="Your number" move={(a, b) => to((a - C) / S, (C - b) / S)} nudge={(d, upright) => (upright ? to(p, q + d) : to(p + d, q))} />
+          <Grip svg={svg} x={C + p * S} y={C - q * S} now={p} min={-3} max={3} says={two(p, q, "x")} kind="a" label="Your number" move={(a, b) => to((a - C) / S, (C - b) / S)} nudge={(d, upright) => (upright ? to(p, q + d) : to(p + d, q))} />
         </Plane>
         <Plane letter="y" dots={x ? [{ ...minus!, kind: "b" }, { ...plus!, kind: "a" }] : []} label={x ? `Your friend's numbers, with the two images ${two(plus!.x, plus!.y, "y")} and ${two(minus!.x, minus!.y, "y")}` : "Your friend's numbers. Your number has no image."} />
       </div>

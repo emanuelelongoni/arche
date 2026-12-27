@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-114 atoms that the proposed readings need and the library does not hold: 99 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
+109 atoms that the proposed readings need and the library does not hold: 94 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -36,7 +36,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-109 atoms.
+104 atoms.
 
 ### Groups
 
@@ -83,7 +83,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
 | statement | The deformations of the first order of an associative algebra, up to equivalence, are the second Hochschild cohomology group | What must the first step of a deformation satisfy? | The same pattern as extensions of groups, one subject further. |
 | statement | The loop algebra of a simple complex Lie algebra has, up to equivalence and scale, one nontrivial central extension by a line | Why does a term appear that commutes with everything? | The beginning of affine Lie algebras. |
 
@@ -125,9 +124,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |
 | statement | Let $f$ be a real function on an open convex set $U$ of $n$-space, twice differentiable at every point. Then $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h$ | When is a lowest point nearby the lowest of all? | The test in one variable is here; the test in several is used by the pages on descent. |
 | refuted-claim | If a differentiable function on the plane has exactly one critical point, and this is a strict local minimum, then it is the least value on the plane | When is a lowest point nearby the lowest of all? | The function $x^2+y^2(1-x)^3$ refutes it. In one variable the claim is true. |
-| statement | A regular linear boundary problem of second order whose homogeneous problem has only the zero solution is solved, for every continuous right-hand side, by integration against one continuous kernel | What does a push at one place do everywhere? | Green's function is here for a loaded string only. |
-| statement | The eigenfunctions of a regular Sturm–Liouville problem form an orthogonal basis of the weighted space of square integrable functions, and the eigenvalues are simple and tend to infinity | Which tones does an uneven string have? | It carries the spectral theorem for compact operators to all separated equations. |
-| statement | At a regular singular point a linear equation of second order has a solution that is a power times a convergent power series, and the second one may need a logarithm | What do solutions do near a point where the equation breaks down? | Frobenius's method; Bessel's and the hypergeometric equation are its examples. |
 | statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
 | statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
 | statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |
@@ -179,11 +175,10 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
-| statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
+| statement | The theorem on proofs that are checked by reading a few places (Arora, Lund, Motwani, Sudan and Szegedy, with Safra), and with it that no fixed share of the largest clique can be guaranteed quickly unless P is equal to NP | Whoever always finds half, can they find 99 per cent? | It explains in general where gaps come from. This page quotes it. |
 | statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says that the square root cannot be improved by a method that knows nothing special about the group. That nothing special helps for the curves that are used is a hope and not a theorem. |
 | statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. For the other direction the best chance of a prover has to be calculated in polynomial space, by a recursion over all conversations. |
-| statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
+| statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The outline asks for it. This lane has left it out, and it can become a page of its own after this one. |
 | statement | Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence | What must be proved besides exactness? | The principle of uniform boundedness at work. |
 | statement | An explicit scheme for the transport equation can converge for all smooth initial values only if its domain of dependence contains that of the equation in the limit | How fast must a grid pass on the news? | The condition of Courant, Friedrichs and Lewy. |
 | statement | Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace | Why is the calculated answer nearly the best one? | It turns an equation into a question of approximation. |

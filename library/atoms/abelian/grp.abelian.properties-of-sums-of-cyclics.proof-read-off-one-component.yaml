@@ -87,19 +87,22 @@ annotations:
 requires:
 - atom: grp.abelian.sum-of-cyclic-groups
   capability: apply
-  reason: The cyclic basis gives finitely supported coordinates on which torsion and divisibility can
-    be tested.
+  reason: The cyclic basis gives finitely supported coordinates on which torsion and divisibility can be tested.
 - atom: grp.abelian.free-abelian-group
   capability: apply
   reason: The infinite-order coordinates give a free basis of the torsion-free summand.
 - atom: grp.abelian.divisible-closure
   capability: apply
-  reason: Any image of a divisible group is divisible, so every such image in a sum of cyclic groups must
-    vanish.
+  reason: Any image of a divisible group is divisible, so every such image in a sum of cyclic groups must vanish.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: A subgroup of an infinite cyclic group cannot split as two nontrivial subgroups with trivial
-    intersection.
+  reason: A subgroup of an infinite cyclic group cannot split as two nontrivial subgroups with trivial intersection.
 - atom: grp.products.crt
   capability: apply
   reason: A finite cyclic group with at least two distinct prime divisors splits into coprime factors.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics1/Properties.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics1.Properties.certificate
+  scope: All four numbered claims for an internal sum indexed by nonzero generators. Splits off the infinite-order
+    basis, uses a single coordinate for divisibility, and applies the finite cyclic classification to the remaining
+    indecomposable case.

@@ -40,11 +40,16 @@ references:
 - tech.detect-in-a-concrete-model
 annotations:
   uses_note:
-  - 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]].
-    Techniques: [[tech.detect-in-a-concrete-model]].'
+  - 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]]. Techniques:
+    [[tech.detect-in-a-concrete-model]].'
   packaging:
   - Direct construction.
 requires:
 - atom: grp.foundations.finite-subgroup-test
   capability: apply
   reason: The two finite matrix families form a subgroup after checking closure.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDicyclicGroups1/Matrices.lean
+  declaration: Arche.Lessons.Astra.ZooDicyclicGroups1.Matrices.certificate
+  scope: Both generator pairs give dicyclic groups in SL2 with the stated diagonal and zero-diagonal enumeration.
+    Uses the matrix checks and collection of arbitrary words for closure in place of the finite subgroup test.

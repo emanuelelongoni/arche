@@ -1,0 +1,28 @@
+id: logic.lower-bounds.first-hard
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: A hard function that one can define in a line
+gist: Take for each length the first function that needs many gates. A program can find it, and small circuits cannot
+  compute it.
+body: |-
+  Write each function $\{0,1\}^n\to\{0,1\}$ as the word of its $2^n$ values, with the inputs in the order of the binary numbers, and order the functions like these words. For $n\ge5$ let $f_n$ be the first function in this order that is not computed by a circuit with at most $\frac{2^n}{4n}$ gates. Let $L$ be the set of the words $w$ over $\{0,1\}$ with a length $n\ge5$ and $f_n(w)=1$.
+
+  (a) There is a procedure that decides for each word whether it belongs to $L$.
+
+  (b) The language $L$ does not have polynomial circuits. So it is not in $\mathbf P$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.circuit
+  capability: apply
+  reason: Circuits and their number of gates.
+- atom: logic.complexity.p-circuits
+  capability: read
+  reason: What it means that a language has polynomial circuits, and why each problem in $\mathbf P$ has them.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.shannon
+  reason: Counting names no hard function. This one is named, but only by its hardness.

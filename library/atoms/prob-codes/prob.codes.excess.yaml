@@ -1,0 +1,29 @@
+id: prob.codes.excess
+kind: statement
+cluster: prob-codes
+status: draft
+title: What a code costs beyond the entropy
+gist: The average length of a code exceeds the entropy by the relative entropy of the weights and the rooms, and
+  a code made for wrong chances pays for the error.
+body: |-
+  Let $X$ take the values $1,\ldots,n$ with the chances $p_1,\ldots,p_n>0$. For numbers $q_1,\ldots,q_n>0$ with $q_1+\cdots+q_n\le1$ let
+  $$D_2(p\,\|\,q)=\sum_ip_i\log_2\frac{p_i}{q_i}.$$
+  This is the relative entropy $D(p\,\|\,q)$, divided by $\ln2$.
+
+  (a) If a prefix code has the word lengths $l_1,\ldots,l_n$ and the average length $L=\sum p_il_i$, let $q_i=2^{-l_i}$. Then
+  $$L-H(X)=D_2(p\,\|\,q)\ge0,$$
+  with equality exactly if $p_i=2^{-l_i}$ for all $i$.
+
+  (b) Let $r_1,\ldots,r_n>0$ have the sum $1$, and let $l_i$ be the least integer with $l_i\ge\log_2\frac1{r_i}$. There is a prefix code with the word lengths $l_1,\ldots,l_n$, and its average length satisfies
+  $$H(X)+D_2(p\,\|\,r)\le L<H(X)+D_2(p\,\|\,r)+1.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Prefix codes and the average length.
+- atom: prob.codes.divergence
+  capability: read
+  reason: Relative entropy.

@@ -1,0 +1,56 @@
+id: ana.quantum.polynomials.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: A question multiplies by a factor of degree one
+gist: The maps between the questions only mix the amplitudes, and a question multiplies each one by 1 or by 1-2x.
+body: |-
+  *The idea*
+
+  On bits $(-1)^{x_i}=1-2x_i$. So a question raises the degree by at most one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. At the beginning the coordinates of $U_0\varphi$ do not depend on $x$. A question multiplies the coordinate with the index $(i,j)$ by $1-2x_i$ if $i\ge1$, and by $1$ if $i=0$. An operator $U_t$ replaces the coordinates by linear combinations of them with fixed coefficients, and this does not raise the degree. So after $T$ questions the degree is at most $T$. Replace powers $x_i^k$ with $k\ge2$ by $x_i$. This does not change the values.
+
+  *Step 2.* Part (b) holds. The probability $\langle\psi_x,E_a\psi_x\rangle$ is a sum of products of a complex conjugate of one coordinate and another coordinate, with fixed coefficients. As the $x_i$ are real, its degree is at most $2T$. Its values are real. So the polynomial without squares of variables and its complex conjugate give the same function on $\{0,1\}^n$, and since there is only one such polynomial, its coefficients are real.
+
+  *Step 3.* Part (c) holds. If the method always gives $f(x)$, the probability of the outcome $1$ is $f(x)$. By part (b) and because the polynomial of $f$ is the only one, $\deg f\le2T$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.polynomials
+requires:
+- atom: ana.quantum.questions
+  capability: apply
+  reason: The operator $O_x$ multiplies $e_{i,j}$ by $(-1)^{x_i}$.
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: A function on $\{0,1\}^n$ has only one polynomial without squares of variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The amplitudes
+- id: s2
+  output: Part (b) holds.
+  title: The probabilities
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Methods that are always right
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/Polynomials.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.Polynomials.polynomials
+  scope: 'Parts (a), (b) and (c); in (c) the method may have other outcomes beside the bits. The polynomials in
+    (a) and (b) are given without squares of variables, as in step 1 of the prose, and the degree of f is the one
+    of logic.lower-bounds.query. The proof follows the prose: the factor 1-2x_i at each question, linear combinations,
+    and real coefficients because the polynomial is the only one.'

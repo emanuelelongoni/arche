@@ -1,0 +1,88 @@
+id: ana.ends.power-series.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: A recursion with a growing divisor
+gist: Each coefficient is found from the earlier ones after a division by a number that grows like the square of
+  the index. The second solution comes from the constant that two solutions exchange.
+body: |-
+  *The idea*
+
+  Insert $u=x^r\sum a_nx^n$. The lowest power gives $I(r)a_0=0$, so $r$ must be a root of $I$. Each further power gives one equation, which determines $a_n$ from the earlier coefficients, as long as $I(r+n)\ne0$.
+
+  *The argument*
+
+  *Step 1.* Let $I(r)=0$ and $I(r+n)\ne0$ for all $n\ge1$. Then exactly one sequence $(a_n)$ with $a_0=1$ satisfies the equation coefficient by coefficient. The coefficient of $x^{r+n}$ on the left side is
+  $$I(r+n)\,a_n+\sum_{k=0}^{n-1}\bigl((r+k)b_{n-k}+c_{n-k}\bigr)a_k.$$
+  It has to be $0$. For $n=0$ it is $I(r)=0$. For $n\ge1$ it determines $a_n$.
+
+  *Step 2.* Let numbers $a_n$ satisfy $I(r+n)a_n+\sum_{k<n}((r+k)b_{n-k}+c_{n-k})a_k=e_n$ for all large $n$, where $\sum e_nx^n$ converges for $|x|<R$. Then $\sum a_nx^n$ converges for $|x|<R$. Let $0<\varrho<R$. There is $M$ with $|b_n|\varrho^n,|c_n|\varrho^n,|e_n|\varrho^n\le M$ for all $n$. For large $n$ we have $|I(r+n)|\ge\frac{n^2}2$. Let $A_n=|a_n|\varrho^n$ and $S_n=\sum_{k\le n}A_k$. Then
+  $$A_n\le\frac{2M}{n^2}\bigl(1+(|r|+n+1)S_{n-1}\bigr),\qquad\text{so}\qquad1+S_n\le\Bigl(1+\frac Bn\Bigr)(1+S_{n-1})$$
+  for all large $n$, with a constant $B$. As $1+\frac Bn\le e^{B/n}$, and $\sum_{k\le n}\frac1k\le1+\ln n$, the numbers $1+S_n$ grow at most like $n^B$. So $\sum a_nx^n$ converges for $|x|<\varrho$, and $\varrho<R$ was arbitrary.
+
+  *Step 3.* Parts (a) and (b) hold. Let $m=r_1-r_2$. Then $I(r_1+n)=n(n+m)\ne0$ for $n\ge1$, since $\operatorname{Re}m\ge0$. So steps 1 and 2 with $e_n=0$ give $u_1$. A power series may be differentiated term by term, so $u_1$ is a solution. If $m$ is not an integer, $I(r_2+n)=n(n-m)\ne0$, and the same holds for $r_2$. The quotient of $u_1$ and $u_2$ behaves like $x^m$ for $x\to0$ and is not constant, since $m\ne0$.
+
+  *Step 4.* There is a solution as in (c) near $0$. Let $m\ge0$ be an integer. Let $u_1=x^{r_1}s(x)$ with $s(0)=1$, and choose $\delta\in(0,R)$ such that $s\ne0$ for $|x|<\delta$. For $u=u_1v$ the equation becomes $(v')'=-\bigl(\frac{2u_1'}{u_1}+\frac bx\bigr)v'$. It is satisfied by
+  $$v'(x)=\frac{x^{-b_0}e^{-\beta(x)}}{u_1(x)^2}=x^{-b_0-2r_1}h(x),\qquad\beta(x)=\sum_{n\ge1}\frac{b_nx^n}n,\quad h=\frac{e^{-\beta}}{s^2}.$$
+  Here $h$ is a power series that converges near $0$, with $h(0)=1$. We have $r_1+r_2=1-b_0$, so $-b_0-2r_1=-m-1$. With $h=\sum h_nx^n$ we may take
+  $$v(x)=h_m\ln x+\sum_{n\ne m}\frac{h_n}{n-m}\,x^{n-m}.$$
+  So $u_2=u_1v=h_mu_1\ln x+x^{r_1-m}s(x)\sum_{n\ne m}\frac{h_n}{n-m}x^n$ has the required form near $0$, with $K=h_m$. As $v$ is not constant, $u_1$ and $u_2$ are independent. If $m=0$, then $K=h_0=1$.
+
+  *Step 5.* The series in (c) converges for $|x|<R$. Write $u_2=Ku_1\ln x+y$ with $y=x^{r_2}\sum d_nx^n$ near $0$. If one inserts $u_1\ln x$ into the left side of the equation, the terms with the logarithm cancel, and $2xu_1'+(b-1)u_1$ remains. This is $x^{r_1}$ times a power series that converges for $|x|<R$. So the $d_n$ satisfy a recursion as in the second step, with $r=r_2$. By that step $\sum d_nx^n$ converges for $|x|<R$, and the equation, which holds near $0$, holds coefficient by coefficient and so on $(0,R)$.
+
+  *Step 6.* $K$ can be $0$ for $r_1\ne r_2$. The equation $x^2u''+2xu'+x^2u=0$ has $I(r)=r(r+1)$ with the roots $0$ and $-1$, and the solutions $\frac{\sin x}x$ and $\frac{\cos x}x$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.power-series
+requires:
+- atom: ana.ends.power-series
+  capability: read
+  reason: Know the claim.
+- atom: ana.series.radius
+  capability: apply
+  reason: Compare a power series with a geometric one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $I(r)=0$ and $I(r+n)\ne0$ for all $n\ge1$.
+  title: The recursion
+- id: s2
+  output: Let numbers $a_n$ satisfy $I(r+n)a_n+\sum_{k<n}((r+k)b_{n-k}+c_{n-k})a_k=e_n$ for all large $n$, where
+    $\sum e_nx^n$ converges for $|x|<R$.
+  title: The series converges
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: One series for each root
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is a solution as in (c) near $0$.
+  title: The second solution near the point
+  after:
+  - s3
+- id: s5
+  output: The series in (c) converges for $|x|<R$.
+  title: As far as the coefficients reach
+  after:
+  - s2
+  - s4
+- id: s6
+  output: $K$ can be $0$ for $r_1\ne r_2$.
+  title: Without a logarithm
+hypotheses:
+- hypothesis: The series $b$ and $c$ converge for $|x|<R$
+  used_in:
+  - s2
+  - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaEndsTwoEnds2/Power.lean
+  declaration: Arche.Lessons.Astra.AnaEndsTwoEnds2.Power.certificate
+  scope: Both Frobenius solutions on the full radius, repeated roots and the log-free trigonometric example. Formal
+    reduction of order, weighted recurrence estimates, differentiation and Wronskian independence.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the data sheet of $F_{20}$.**
 
-  *Idea.* A map outside the translations fixes exactly one point of $\mathbb{F}_5$ and is a multiplication centred at that point. Its order is the order of its multiplier, and the subgroups it generates are the stabilisers of points.
+  *Idea.* A map outside the translations fixes exactly one point of $\mathbb{F}_5$ and is a multiplication centred at that point. Its order is the order of its multiplier. It generates a subgroup of the stabiliser of its fixed point, and the whole stabiliser exactly when its multiplier has order $4$.
 
   $F_{20}$ is $\mathrm{Aff}(\mathbb{F}_5)$ of [[grp.zoo.affine-group-of-fp]], with multiplier map $\lambda$ onto $\mathbb{F}_5^\times = \lbrace 1, 2, 3, 4 \rbrace$. In $\mathbb{F}_5^\times$ the powers of $2$ are $2, 4, 3, 1$, so $2$ and $3$ have order $4$ and $4$ has order $2$ ($4^2 = 16 \equiv 1$). By (F1), $t^k m^j = t_k m_{2^j} = f_{2^j, k}$.
 
@@ -36,17 +36,17 @@ cited_uses:
   citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
     [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.normal-union-of-classes
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.zoo.affine-group-of-fp
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 proves: grp.zoo.f20-data-sheet
 scope_review: reconciled
 references:
@@ -58,8 +58,8 @@ references:
 - grp.zoo.eg-dihedral-inside-affine-group
 annotations:
   uses_note:
-  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; the subgroups are sorted by order.
 techniques:
@@ -72,3 +72,9 @@ requires:
 - atom: grp.zoo.affine-group-of-fp
   capability: apply
   reason: Fixed points and multipliers control the orders and conjugates of all nontranslations.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSmallNonabelianSemidirectProducts1/F20Subgroups.lean
+  declaration: Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.F20Subgroups.certificate
+  scope: Complete sheet in faithful affine coordinates including all fourteen subgroups, four normal ones, dihedral
+    isomorphism and corrected stabilizer criterion. Counts stabilizers by multipliers, uses Lagrange on multipliers
+    at orders five and ten, and conjugation by translation for nonnormality.

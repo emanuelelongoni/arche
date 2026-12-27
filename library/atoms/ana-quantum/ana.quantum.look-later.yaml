@@ -1,0 +1,35 @@
+id: ana.quantum.look-later
+kind: statement
+cluster: ana-quantum
+status: draft
+title: One may look later
+gist: A measurement in the middle of a method can be put off to the end, if its result is first noted in a fresh
+  register.
+body: |-
+  Let $H$ be a complex inner product space of finite dimension, $\psi\in H$ a unit vector, and $(P_j)_{j\in J}$ projections with $\sum_jP_j=1$, where $J$ is finite and not empty. For each $j$ let $V_j$ be a unitary operator on $H$ and $(E^j_a)_{a\in A}$ a measurement with a finite set $A$ of outcomes.
+
+  *Looking at once.* Measure $(P_j)$ in the state $\psi$. After the outcome $j$ apply $V_j$ and then measure $(E^j_a)$.
+
+  *Looking later.* Let $K$ have the orthonormal basis $e_j$, $j\in J$, and choose $o\in J$. There is a unitary operator $C$ on $H\otimes K$, which depends only on the $P_j$ and on $o$, with
+  $$C(v\otimes e_o)=\sum_jP_jv\otimes e_j\qquad(v\in H).$$
+  Apply $C$ to $\psi\otimes e_o$, then the unitary operator $V=\sum_jV_j\otimes e_je_j^*$, and at the end measure with the operators $E^j_a\otimes e_je_j^*$, $(j,a)\in J\times A$.
+
+  Both ways give each pair $(j,a)$ with the same probability, namely $\langle V_jP_j\psi,E^j_aV_jP_j\psi\rangle$.
+
+  If $V_j=B_{r,j}QB_{r-1,j}Q\cdots QB_{0,j}$ with unitary operators $B_{i,j}$ and with a unitary operator $Q$ that does not depend on $j$, then $V$ needs only $r$ uses of $Q\otimes1$. So looking in between saves no questions.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: The state after a measurement, and systems of two parts.
+- atom: ana.quantum.questions
+  capability: read
+  reason: Methods in which all measurements stand at the end.
+relations:
+- relation: illuminates
+  target: ana.quantum.no-cloning
+  reason: An unknown state cannot be copied. The result of a measurement can, because the possible results belong
+    to orthogonal parts of the space.

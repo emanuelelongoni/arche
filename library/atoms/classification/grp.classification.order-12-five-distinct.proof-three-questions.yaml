@@ -49,8 +49,7 @@ annotations:
 relations:
 - relation: uses
   target: grp.classification.eg-a4-not-d6
-  reason: The last question, whether there is a subgroup of order 6, is answered for A_4 and D_6 by that
-    example.
+  reason: The last question, whether there is a subgroup of order 6, is answered for A_4 and D_6 by that example.
 requires:
 - atom: grp.classification.standard-invariants
   capability: apply
@@ -75,3 +74,8 @@ requires:
 - atom: grp.permutations.a4-no-subgroup-of-order-6
   capability: apply
   reason: Separate A_4 from D_6 using the absence of an order-six subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationFiveGroupsOfOrder1/Questions.lean
+  declaration: Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Questions.distinct
+  scope: All ten nonisomorphisms by commutativity, existence of an element of order four, and existence of a subgroup
+    of order six. Dic₃ is QuaternionGroup 3.

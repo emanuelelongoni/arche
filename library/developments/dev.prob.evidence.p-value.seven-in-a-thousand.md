@@ -121,15 +121,17 @@ It is certain, up to the chance $0$. Suppose that one adds up independent errors
 [^walk]: ![walk]
   A sum of random errors, and the borders $\pm1.96\sqrt n$. The sum wanders on the scale $\sqrt n$, just like the borders. With the chance $1$ it goes beyond them again and again.
 
-This follows from two theorems that we only quote, for borders $\pm c\sqrt n$ with any number $c > 0$. By the central limit theorem the chance to be beyond the border at the step $n$ goes to a positive number $q$. So for each $m$ the chance to be beyond it at some step after $m$ is at least $q$, and therefore "infinitely often" has at least the chance $q$ too. And by a law of zero or one, which Edwin Hewitt and Leonard Savage found for independent variables with the same law, it has either the chance $0$ or the chance $1$. So it is $1$.
+This follows from two theorems that we only quote, for borders $\pm c\sqrt n$ with any number $c > 0$. By the central limit theorem the chance to be beyond the border at the step $n$ goes to a positive number $q$. So for each $m$ the chance to be beyond it at some step after $m$ is at least $q$, and therefore "infinitely often" has at least the chance $q$ too. Now exchange finitely many of the errors. All sums from some step on stay the same, so "infinitely often" stays true or false. For such events there is a law of zero or one, which Edwin Hewitt and Leonard Savage found: if the variables are independent and have the same law, the event has either the chance $0$ or the chance $1$. So here it is $1$.
 
 Now the coin. Write $1$ for heads and $-1$ for tails, add up each hundred tosses, and divide by $10$. These are independent errors with the mean $0$ and the variance $1$. Take $c = 3$. Then infinitely often the sum is beyond $\pm 3\sqrt n$, and for large $n$ such a sum has a p-value of about $0.003$ or less. This has the chance $1$, so it remains true for those who began with $59$ heads.
 
-*A p-value keeps its promise only if its calculation takes into account when you look and when you stop.*
+*A p-value keeps its promise only if its calculation takes into account how you choose what to report, when you look, and when you stop.*
 
-There is a kind of evidence for which looking does no harm. Bet against the hypothesis. Start with $1$, and after each observation $x$ multiply your fortune by $\frac{p_1(x)}{p_0(x)}$, where $p_1$ is a rival that you have chosen before the first observation. (A result with $p_0(x) = 0$ does not come if the hypothesis is true. There let the factor be $0$.) After $n$ independent observations the fortune is
+There is a kind of evidence for which looking does no harm. Bet against the hypothesis. Start with $1$, and after each observation $x$ multiply your fortune by $\frac{p_1(x)}{p_0(x)}$, where $p_1$ is a rival that you have chosen before the first observation. After $n$ independent observations the fortune is
 
 $$R_n = \frac{p_1(x_1) \cdots p_1(x_n)}{p_0(x_1) \cdots p_0(x_n)} .$$
+
+This fraction is meant if the denominator is positive. Otherwise let $R_n = 0$. If the hypothesis is true, this happens with the chance $0$.
 
 *If the hypothesis is true, the chance that $R_n$ ever reaches $20$ is at most $\frac{1}{20}$*, however long one plays and whenever one looks.
 
@@ -178,8 +180,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The chance of the data under a hypothesis is not the chance of the hypothesis given the data.
 - That something rare has happened is not yet evidence. It counts against a hypothesis if a rival explains it much better.
-- The best test buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide.
-- A p-value promises how rarely a true hypothesis is rejected, if its calculation took into account when you look and stop. The quotient of chances for a rival that was fixed before may be watched at any time.
+- The best test first takes what costs nothing. Then it buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide.
+- A p-value promises how rarely a true hypothesis is rejected, if its calculation took into account how you choose what to report, when you look, and when you stop. The quotient of chances for a rival that was fixed before may be watched at any time.
 :::
 
 ## Problems
@@ -241,7 +243,7 @@ $K$ is the set of all sums $\sum \varphi(x)v_x$ with $0 \le \varphi(x) \le 1$.
 
 (b) $K = \left\{\sum \varphi(x)v_x : 0 \le \varphi(x) \le 1\right\}$, the sum of the segments from $0$ to $v_x$. It is a polygon whose sides are parallel to the vectors $v_x$, or only a segment if all of them are parallel. For the device it has ten corners, since the five vectors have different directions, and each direction occurs twice.
 
-(c) Leave out the results with $p_0(x) = p_1(x) = 0$. The upper border starts at $(0, 0)$ and puts the vectors one after the other, the steepest first, until it arrives at $(1, 1)$. The slope of $v_x$ is $\frac{p_1(x)}{p_0(x)}$. If $p_0(x) = 0$, then $v_x$ is vertical, and the best test of the size $0$ is at the top of this first piece. The corners belong to the tests that reject for the results with the largest quotients. One gets the points of a side if a coin decides for the results with one and the same quotient.
+(c) Leave out the results with $p_0(x) = p_1(x) = 0$. The upper border starts at $(0, 0)$ and puts the vectors one after the other, the steepest first, until it arrives at $(1, 1)$. If $p_0(x) > 0$, the slope of $v_x$ is $\frac{p_1(x)}{p_0(x)}$. If $p_0(x) = 0$, then $v_x$ is vertical and comes first, and the best test of the size $0$ is at the top of this first piece. The corners belong to the tests that reject for the results with the largest quotients. One gets the points of a side if a coin decides for the results with one and the same quotient.
 
 (d) Exactly if all vectors $v_x$ are parallel. As both kinds of coordinates have the sum $1$, this means $p_0 = p_1$. Then no test has more power than size. *Two laws are easy to tell apart if the polygon is fat.*
 :::

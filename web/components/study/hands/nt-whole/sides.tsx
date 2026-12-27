@@ -18,12 +18,12 @@ const GIVEN = [
   { name: "5 · 5", list: [5, 5, 0] },
 ];
 /** The circle with the norm n, all Gaussian integers on it, and the one that is meant. */
-function Circle({ n, z, svg, children }: { n: number; z: Z; svg?: React.RefObject<SVGSVGElement | null>; children?: React.ReactNode }) {
+function Circle({ n, z }: { n: number; z: Z }) {
   const R = 190;
   const u = R / Math.sqrt(n || 1);
   const on = ways(n).flatMap(([x, y]) => [[x, y], [y, x]].flatMap(([a, b]) => [1, -1].flatMap((s) => [1, -1].map((t) => [s * a, t * b]))));
   return (
-    <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The Gaussian integers with the norm ${n} on their circle`}>
+    <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The Gaussian integers with the norm ${n} on their circle`}>
       <Axes />
       {n > 0 && <circle cx="230" cy="230" r={R} className="nt-ring" />}
       <path className="nt-side" d={`M230 230L${to(230 + z[0] * u)} ${to(230 - z[1] * u)}`} />
@@ -32,7 +32,6 @@ function Circle({ n, z, svg, children }: { n: number; z: Z; svg?: React.RefObjec
         return <circle key={k} cx={to(230 + x * u)} cy={to(230 - y * u)} r={6} className="nt-dot" data-on={(x === z[0] && y === z[1]) || undefined} />;
       })}
       <circle cx={to(230 + z[0] * u)} cy={to(230 - z[1] * u)} r={10} className="dot-a" />
-      {children}
     </svg>
   );
 }

@@ -196,6 +196,8 @@ So this is the first proof once more. The polynomial does the counting: it keeps
 
 The table shows something strange. The first proof uses an order of the things, and the result does not depend on it. The second proof explains why: cycles do not know any order.
 
+::proofs sign-three
+
 :::write from-memory proof | From memory
 Choose the proof that you like best and write it down without looking back. Begin with what is counted, and say what one exchange does to it.
 +++

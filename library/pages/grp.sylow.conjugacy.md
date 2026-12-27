@@ -184,6 +184,8 @@ Then we let $T$ move $X$. So it fixes some $R$ in $X$. By the same fact, now for
 | Where is it used that $T$ is as large as $S$? | only in the last step | in the fact about $R$ and $T$ |
 | What else does one learn? | every subgroup with $p^k$ elements lies in a conjugate of $S$ | the number of Sylow $p$-subgroups is $1$ modulo $p$ |
 
+::proofs conjugate-two
+
 The first proof is shorter. The second one proves two theorems at once. For when it is finished, one knows that $X$ consists of *all* Sylow $p$-subgroups, and $|X|$ has already been found modulo $p$.
 
 :::write from-memory proof | From memory

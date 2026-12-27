@@ -120,7 +120,7 @@ Yes. Replace $X$ by $X - p$ and $\theta$ by $\theta - p$, use the rule, and add 
 
 This is the strangest side of the theorem. The rule wins for each point $p$. It is not the point $0$ that is special, but the plain vector $X$ that wastes something.
 
-And why three? Take a random walk on the points with whole coordinates that goes at each step to one of the neighbours, all equally likely. In one and two dimensions it returns to its starting point with the chance $1$, and in three dimensions it may never return. Lawrence Brown has shown that this is more than a resemblance. He connected the question whether a rule can be improved everywhere with the question whether a certain random motion always comes back. For the rule $X$ this is Brownian motion. We only mention it here.
+And why three? Take a random walk on the points with whole coordinates that goes at each step to one of the neighbours, all equally likely. In one and two dimensions it returns to its starting point with the chance $1$, and in three dimensions it may never return. Lawrence Brown has shown that this is more than a resemblance. He connected the question whether a rule can be improved everywhere with the question whether a certain random motion comes back near its start again and again. For the rule $X$ this is Brownian motion. In the plane it visits every disc around its starting point at arbitrarily late times, with the chance $1$, although it does not hit the exact point again. In space it goes away for ever. We only mention it here.
 
 ::drills together
 

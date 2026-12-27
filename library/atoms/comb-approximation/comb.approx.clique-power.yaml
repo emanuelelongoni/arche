@@ -1,0 +1,26 @@
+id: comb.approx.clique-power
+kind: statement
+cluster: comb-approximation
+status: draft
+title: For cliques, near once is near always
+gist: In a power of a graph the largest clique is a power too. So a fast method that guarantees any fixed share
+  of the largest clique can be improved to 99 percent.
+body: |-
+  A *clique* in a graph is a set of vertices of which any two different ones are joined. Let $\omega(G)$ be the largest number of elements of a clique in $G$. Let $G$ be a finite graph with a nonempty vertex set $V$, and let $k\ge1$. The graph $G^k$ has the vertex set $V^k$. Two different lists $(x_1,\ldots,x_k)$ and $(y_1,\ldots,y_k)$ are joined if for each $i$ the vertices $x_i$ and $y_i$ are equal or joined in $G$.
+
+  (a) $\omega(G^k)=\omega(G)^k$. If a clique with $N$ elements in $G^k$ is given, one of the $k$ sets of the entries at a fixed place is a clique in $G$ with at least $N^{1/k}$ elements.
+
+  (b) Suppose that for one number $\beta$ with $0<\beta\le1$ there is a $\beta$-approximation for the largest clique. Then there is a $\beta'$-approximation for every $\beta'$ with $0<\beta'<1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.algorithm
+  capability: read
+  reason: A β-approximation for a problem in which the largest value is wanted.
+relations:
+- relation: contrasts-with
+  target: comb.approx.vertex-cover
+  reason: For vertex covers a guarantee with the factor $2$ is easy. Here any guarantee with a fixed share would
+    already give every share below $1$.

@@ -1,0 +1,38 @@
+id: comb.approx.colour-gap.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Between three and four there is nothing
+gist: Fewer than four colours are at most three.
+body: |-
+  *Step 1.* The algorithm uses at most $3$ colours exactly if $\chi(G)\le3$. If $\chi(G)\le3$, it uses at most $3c<4$ colours. The number of colours is an integer, so it is at most $3$. If $\chi(G)\ge4$, no colouring has fewer than $4$ colours.
+
+  *Step 2.* We have $\mathbf P=\mathbf{NP}$. By the first step the algorithm decides 3-COL in polynomial time. For a graph without vertices the answer is yes. By part (b) of [[logic.complexity.graphs]] this problem is NP-complete. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.colour-gap
+requires:
+- atom: logic.complexity.graphs
+  capability: apply
+  reason: 3-COL is NP-complete.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: If an NP-complete problem is in $\mathbf P$, then $\mathbf P=\mathbf{NP}$.
+steps:
+- id: s1
+  output: The algorithm uses at most $3$ colours exactly if $\chi(G)\le3$.
+  title: The gap
+- id: s2
+  output: We have $\mathbf P=\mathbf{NP}$.
+  title: The decision
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/Gaps.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.Gaps.colour_gap
+  scope: 'The full statement for every real c with 1 ≤ c < 4/3: if a function computed by a finite stack machine
+    in polynomial time gives, for every graph with at least one vertex (as adjacency matrix), a colouring by natural
+    numbers with at most c·χ(G) colours, then P = NP. The machine for 3-COL counts the different colours and compares
+    with 3, as in the prose; a graph without vertices is answered separately.'

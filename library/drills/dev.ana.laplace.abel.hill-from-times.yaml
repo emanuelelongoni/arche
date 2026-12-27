@@ -23,10 +23,10 @@ piles:
     - 1/2
     explanation: The time is proportional to $\sqrt h$. So it is $2$, $3$ and $\frac12$ seconds.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceHill.lean
-      declaration: Arche.Drills.Items.LaplaceHill.straight_slope
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes2/Path.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes2.Path.straight
+      scope: "Straight slope integral normalized at height one, and all three times."
   - id: dev.ana.laplace.abel.hill-from-times/find-the-cause
     marks: {purpose: undo-half-an-integral, capability: apply, about: [ana.laplace.abel], needs: [], world: formulas, load: 2,
       belief: The sum of a function with these weights is a multiple of the function.}
@@ -46,10 +46,10 @@ piles:
     explanation: By the theorem $\int_0^y\varphi = \frac1\pi\int_0^y\frac h{\sqrt{y - h}}\,dh = \frac1\pi\cdot\frac43y^{3/2}$.
       The derivative is $\frac2\pi\sqrt y$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceHill.lean
-      declaration: Arche.Drills.Items.LaplaceHill.find_the_cause
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes2/Cause.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes2.Cause.certificate
+      scope: "All four candidates tested and the inversion integral and derivative checked."
 - name: hill
   title: Lengths and shapes
   show: 2
@@ -72,10 +72,10 @@ piles:
     - '4'
     explanation: For equal times the length is proportional to the root of the height, $s(y) = 8\sqrt y$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceHill.lean
-      declaration: Arche.Drills.Items.LaplaceHill.equal_times
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes2/Path.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes2.Path.equal
+      scope: "Abel inversion gives the full length function and three lengths when the track reaches the stated heights."
   - id: dev.ana.laplace.abel.hill-from-times/what-is-the-same
     marks: {purpose: what-times-do-not-tell, capability: recognise, about: [ana.laplace.abel], needs: [], world: hill, load: 2,
       belief: The times determine the shape.}
@@ -100,7 +100,7 @@ piles:
       of the slope. One track may wind like a spiral staircase while the other stays in a plane. Then the shapes are different,
       and so are the distances on the ground from the foot to the top.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LaplaceHill.lean
-      declaration: Arche.Drills.Items.LaplaceHill.what_is_the_same
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes2/Path.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes2.Path.certificate
+      scope: "Equal lengths and inclination angles in the height parametrization of the reading, plus straight and helical tracks with distinct ground and spatial displacements."

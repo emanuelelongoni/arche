@@ -1,0 +1,24 @@
+id: x.prob.mixing.swap-any-two
+kind: problem
+cluster: prob-mixing
+status: draft
+title: Shuffle by exchanging two cards
+gist: Two decks are shuffled at once, and one instruction for both makes them more and more alike.
+body: |-
+  A deck has $n\ge2$ cards that lie in a row at the places $1,\ldots,n$. In each step two places $i$ and $j$ are chosen, uniformly and independently, and the cards there are exchanged. For $i=j$ nothing happens.
+
+  (a) Show that the following instruction gives the same chain: choose a card $c$ and a place $p$, uniformly and independently, and exchange the card $c$ with the card at the place $p$.
+
+  (b) Two decks in different orders follow the same instructions $(c,p)$. Let $D$ be the number of places at which they have different cards. Show that $D$ never increases, and that it decreases with a chance of at least $\left(\frac Dn\right)^2$ in the next step.
+
+  (c) Show that the decks agree after less than $\frac23n^2$ steps on average, and that for every $t\ge\frac83n^2$ the order after $t$ steps lies in any given set of orders with a chance that differs from the uniform one by less than $\frac14$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.mixing.coupling
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

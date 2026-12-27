@@ -1,0 +1,32 @@
+id: ana.quantum.uncompute
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Calculate, copy, and calculate back
+gist: A circuit with s gates becomes 2s+1 reversible steps on at most three bits each, and all working bits are
+  blank again at the end.
+body: |-
+  (Bennett) Let a circuit with $s\ge1$ gates compute $f:\{0,1\}^n\to\{0,1\}$, where $n\ge1$. There is a list of $2s+1$ maps from $\{0,1\}^n\times\{0,1\}^s\times\{0,1\}$ to itself such that
+
+  (a) each map changes at most one bit, and the change depends on at most two other bits,
+
+  (b) each map is its own inverse,
+
+  (c) carried out one after the other, the maps take $(x,0,b)$ to $(x,0,b+f(x))$ for all $x$ and $b$, where $b+f(x)$ is calculated modulo $2$.
+
+  Each such map permutes the basis vectors $e_{x,z,b}$ and so defines a unitary operator. Together these operators take $\sum_{x,b}a_{x,b}e_{x,0,b}$ to $\sum_{x,b}a_{x,b}e_{x,0,b+f(x)}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.circuit
+  capability: read
+  reason: Circuits, their gates and the function that they compute.
+relations:
+- relation: illuminates
+  target: ana.quantum.slip
+  reason: It shows how to calculate a table without leaving notes behind.
+- relation: contrasts-with
+  target: ana.quantum.no-cloning
+  reason: Here only bits are copied, and that is a permutation of the basis vectors.

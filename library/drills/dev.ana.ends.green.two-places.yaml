@@ -26,10 +26,10 @@ piles:
     explanation: The formula is $x(1 - s)$ for $x \le s$ and $s(1 - x)$ for $x \ge s$. So the values are $\frac12 \cdot
       \frac12$, then $\frac14 \cdot \frac12$ twice, and $\frac14 \cdot \frac14$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.even_string
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Push.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Push.even_string
+      scope: "For an interior unit push, verifies the unique triangular profile from the unit flux drop and the two held endpoints, then evaluates all four displacements."
   - id: dev.ana.ends.green.two-places/where-most
     marks: {purpose: shape-of-the-answer, capability: apply, about: [ana.ends.green], needs: [], world: several, load: 2,
       belief: The rope moves most where its pull is smallest.}
@@ -41,10 +41,10 @@ piles:
       for $p$ is positive. The rope moves away steadily from the first end to the push, and back steadily from there to
       the other end. That the rope may be softer elsewhere changes nothing.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.where_most
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Push.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Push.where_most
+      scope: "For continuous positive tension and a nonzero signed force at any interior point, proves existence and uniqueness and that absolute displacement has its strict maximum there. The unloaded equation on each segment is in constant-flux form."
 - name: exchange
   title: What stays the same
   show: 1
@@ -67,10 +67,10 @@ piles:
     explanation: The number $p\,(uv' - u'v)$ is the same everywhere. At $0$ it is $1 \cdot 1 = 1$. So $uv' - u'v = \frac1{1
       + x}$, whatever $q$ is.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.no_solving
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Solutions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Solutions.no_solving
+      scope: "For real solutions on the closed interval, differentiating the flux determinant yields W = 1/(1+x) and in particular 1/2 and 1/4. Continuity of q is unnecessary."
 - name: load
   title: Add the pushes
   show: 2
@@ -95,10 +95,10 @@ piles:
       is $\frac1{16}$. The third load is the first one minus twice the second one, so the middle moves by $\frac18 - \frac2{16}
       = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.middle_of_the_string
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Solutions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Solutions.middle_of_the_string
+      scope: "Exhibits the three exact solutions, proves uniqueness for the real boundary problem and obtains all three midpoint displacements."
   - id: dev.ana.ends.green.two-places/one-end-free
     marks: {purpose: answer-to-a-push, capability: apply, about: [ana.ends.green], needs: [], world: even string, load: 2,
       belief: The answer to a push does not depend on the conditions at the ends.}
@@ -120,10 +120,10 @@ piles:
       = 1$, and $G$ is $x$ for $x \le s$ and $s$ for $x \ge s$. Beyond the push the string is level, for nothing pulls it
       back.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.one_end_free
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Push.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Push.free_kernel
+      scope: "The two branches from the solutions x and 1 give the minimum throughout the closed square. For an interior unit push it is the unique profile satisfying the held and free boundary conditions and flux drop. Rejects all three alternatives."
 - name: alone
   title: Which loads, which speeds?
   show: 2
@@ -158,10 +158,10 @@ piles:
       there. So their integrals are $0$. For the first load the integral is $\frac12$, and for the last one it is positive,
       since $x^2\sin\pi x > 0$ inside.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.which_loads
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Resonance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Resonance.which_loads
+      scope: "Proves solvability for the three antisymmetric loads and impossibility for the two others using an integral obstruction and explicit solutions. The real and complex criteria agree for real loads."
   - id: dev.ana.ends.green.two-places/which-speeds
     marks: {purpose: when-a-shape-stands-alone, capability: apply, about: [ana.ends.alternative, ana.ends.false-always],
       needs: [], world: turned string, load: 2, belief: Above the first critical speed no load has an answer any more.}
@@ -188,7 +188,7 @@ piles:
       fits the right end exactly if $\sin\omega = 0$. Among these numbers this holds for $\pi$ and for $2\pi$. For each
       other speed every load has exactly one answer, also for those above $\pi$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
-      declaration: Arche.Drills.Items.EndsTwoPlaces.which_speeds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces2/Resonance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces2.Resonance.which_speeds
+      scope: "Proves exactly the five stated choices by constructing an answer for any continuous load when sine of the speed is nonzero and giving explicit unsolvable sine loads at pi and twice pi. Uses complex-valued solutions, with equivalence for real data."

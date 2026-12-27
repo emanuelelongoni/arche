@@ -1,0 +1,58 @@
+id: ana.quantum.little-memory.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: One path after the other on the same paper
+gist: The paths are counted and not stored, and the numbers that occur are never larger than their total number.
+body: |-
+  *The idea*
+
+  A sum with many terms needs much time, but not much memory. One keeps only the sum so far and the number of the next term.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. After the last $w$ we have $D=a_z-b_z$. So at the end $S=\sum_{z\in Z}(a_z-b_z)^2$, and part (c) of [[ana.quantum.paths]] gives the probability.
+
+  *Step 2.* Part (b) holds. The number $D$ is a sum of at most $2^h$ terms $1$ or $-1$. At each moment $S$ is a sum of some of the squares $(a_z-b_z)^2$ for different $z$, and all these squares together have the sum $2^h$.
+
+  *Step 3.* Part (c) holds. There are at most $2^n$ words $z$ in $Z$ and $2^h$ words $w$. $\blacksquare$
+
+  *Remarks*
+
+  Suppose that each step of the list and the test $z\in Z$ are given by circuits. Then the whole memory is bounded by a polynomial in the size of the description. Nothing is said about the time, except that it is very long.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.little-memory
+requires:
+- atom: ana.quantum.paths
+  capability: apply
+  reason: The probability of $Z$ is $2^{-h}\sum_{z\in Z}(a_z-b_z)^2$, the squares have the sum $2^h$ over all $z$,
+    and there are $2^h$ paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two numbers
+- id: s2
+  output: Part (b) holds.
+  title: Their size
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The number of rounds
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/LittleMemory.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.LittleMemory.little_memory
+  scope: Parts (a), (b) and (c). The calculation is a loop on the registers z, w, D, S, given as a list of single
+    actions (take z and put D = 0, follow a path, add D²), for any order of the words without repetition; the bounds
+    hold after each action. The closing sentence on the number of bits, the space for a single path and the remark
+    on circuits are not formalised.

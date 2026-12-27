@@ -4,6 +4,7 @@ title: What may be checked near each point?
 status: draft
 commission: the reading "which-properties-can-checked-at" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.checking.bring-a-solution/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,6 +32,12 @@ Let $M$ be a module over a commutative ring $R$, and let $S$ be a set of element
 If $S$ consists of the elements outside a prime ideal $P$, one writes $M_P$.
 :::
 
+:::aloud
+$S^{-1}M$ | S inverse M
+$M_P$ | M localised at P, or M near P
+$\frac xs$ | x over s
+:::
+
 So an element $x$ of $M$ becomes $0$ near $P$ exactly if $ux = 0$ for some $u$ outside $P$. This is the whole difference between $M$ and what one sees of it: *near $P$ an element disappears if something outside $P$ kills it.*
 
 :::pause
@@ -53,6 +60,8 @@ So $M$ is not isomorphic to $\mathbb{Z}$. It is not even made from finitely many
 :::
 
 ::drills hours
+
+::live ring-near/near-clock
 
 ## Who does the work?
 
@@ -81,6 +90,8 @@ An element of $M$ is $0$ if and only if it is $0$ near every maximal ideal. Two 
 
 A linear map $f : M \to N$ is injective if and only if it is so near every maximal ideal. The same is true of "surjective".
 :::
+
+::live ring-near/who-works
 
 In each case somebody gives us *the things that are to be compared*. An element, two submodules, a map. For each maximal ideal $P$ a number outside $P$ does the work, and the numbers can be collected.
 

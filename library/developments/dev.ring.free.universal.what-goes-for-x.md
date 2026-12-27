@@ -4,6 +4,7 @@ title: What can be put in place of X?
 status: draft
 commission: the reading "what-can-replace-x" of the inquiry "polynomial-choices" in docs/proposals/levels/designs/polynomial-choices.yaml (issue 1293)
 mathematics: dev.ring.free.universal.what-goes-for-x/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -55,6 +56,12 @@ We met a way to get rings with every law already in place: calculate with things
 
 Take a row of boxes, numbered $0, 1, 2, \dots$ Each holds an element of a ring $R$, and all but finitely many hold $0$. Such rows can be added, box by box. Let $\sigma$ be the *shift*, which [moves everything one box to the right][^shift] and puts $0$ into the first box. For $a$ in $R$ let $\lambda_a$ multiply every box by $a$ from the left. These maps are additive.
 
+:::aloud
+$\sigma$ | sigma, a Greek s
+$\lambda_a$ | lambda a, with a Greek l
+$\sigma\lambda_a$ | sigma after lambda a
+:::
+
 [^shift]: ![shift]
   A row, and the same row after $\sigma$ and after $\sigma^2$. Empty boxes hold $0$.
 
@@ -87,6 +94,12 @@ The usual way is to [begin with the rows of coefficients](/read/dev.ring.quotien
 
 ## Putting something in
 
+:::aloud
+$\varphi : R \to S$ | phi from R to S
+$R[X]$ | the polynomials in X over R, or R adjoin X
+$p(s)$ | p of s, or p at s
+:::
+
 Now let $S$ be another ring, and let the coefficients be sent there by a [ring homomorphism][^hom] $\varphi : R \to S$. We want to send $X$ to some $s$ in $S$, in such a way that sums and products are respected. There is no choice about the rest. The polynomial $a_0 + a_1X + \cdots + a_nX^n$ must go to
 
 $$\varphi(a_0) + \varphi(a_1)s + \cdots + \varphi(a_n)s^n .$$
@@ -115,6 +128,8 @@ $$s^n = F_ns + F_{n - 1} \qquad\text{for all } n \ge 1 .$$
 
 For $n = 1$ this says $s = s$, and if it holds for $n$, multiply by $s$ and replace $s^2$ by $s + 1$.
 
+::live ring-free/one-rule
+
 What may $s$ be? A number, an hour, a matrix. It may also be something one can do. Let $V$ be the set of all sequences $a_0, a_1, a_2, \dots$ of integers in which each term from the third on is the sum of the two before it. You may choose $a_0$ and $a_1$. Let $D$ drop the first term, so that $a_0, a_1, a_2, \dots$ becomes $a_1, a_2, a_3, \dots$ This is an additive map from $V$ to $V$. The rule of the sequence says $D^2 = D + 1$, where $1$ is the map that does nothing.
 
 :::pause
@@ -122,6 +137,8 @@ Put $D$ into the formula, and look at the first term of both sides. What do you 
 +++
 If $D^n$ acts on the sequence, the first term becomes $a_n$. If $F_nD + F_{n - 1}$ acts on it, the first term becomes $F_na_1 + F_{n - 1}a_0$. So $a_n = F_na_1 + F_{n - 1}a_0$ for all $n \ge 1$. For the sequence that begins with $2, 1$, which is $2, 1, 3, 4, 7, 11, 18, \dots$, this says for example $a_6 = 8 \cdot 1 + 5 \cdot 2 = 18$.
 :::
+
+::live ring-free/two-terms
 
 More generally, let $R$ act on an abelian group $A$, and let $J$ be an additive map from $A$ to $A$ that commutes with all scalars. In short, let $J$ be linear. An [action is a homomorphism](/read/dev.mod.first.action.what-a-ring-does) from $R$ to the ring of additive maps. So by the statement above we can let $X$ act as $J$, and the action of $R$ becomes an action of $R[X]$. Conversely, if $R[X]$ acts, then $X$ acts as an additive map that commutes with the scalars from $R$, because $Xa = aX$. *A module over $R[X]$ is a module over $R$ together with one linear map from it to itself.* This is why polynomials are the right tool for [a vector space with one linear map](/atom/mod.operator.structure), when $R$ is a field.
 
@@ -147,6 +164,8 @@ Compare with your guess. With integer coefficients, the thing only had to live i
 :::
 
 ::drills not-free
+
+::live ring-free/pass
 
 ## Nothing else to say about $X$
 

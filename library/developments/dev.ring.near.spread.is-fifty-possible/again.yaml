@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Two vectors'
+  ask: 'Why can the rank of a matrix of whole numbers not be larger modulo a prime number than over the real numbers, and why can it be smaller?'
+  say: 'A minor that is not $0$ modulo $p$ is not $0$. So the real rank is at least as large. But a minor that is not $0$ may be a multiple of $p$. This happens for only finitely many $p$, since one minor of the largest size with a value other than $0$ has only finitely many prime divisors.'
+- part: 'Around a point'
+  ask: 'Let $A$ be a matrix over a commutative ring. Why do the prime ideals at which its rank is at least $r$, with $r \ge 1$, form an open set?'
+  say: 'The rank at $P$ is at least $r$ exactly if some minor $d$ of size $r$ does not lie in $P$. The prime ideals that do not contain $d$ form the open set $D(d)$. So the set is a union of open sets.'
+- part: 'Modules without a matrix'
+  ask: 'Let $M$ be a finitely generated module over a commutative ring, and let some elements generate $M_P$ for a prime ideal $P$. Why do they generate $M_f$ for one $f$ outside $P$, and where does one need that $M$ is finitely generated?'
+  say: 'For each generator $y_j$ of $M$ some $s_j$ outside $P$ brings $s_jy_j$ into the submodule $N$ of the given elements. The product $f$ of the $s_j$ does this for all, and it lies outside $P$. Infinitely many denominators would have no product.'
+- part: 'Two theorems, one picture'
+  ask: 'Let $M$ be the quotient of $R^m$ by the columns of a matrix $A$, for a commutative ring $R$. Why does the number of generators at a point rise exactly where the rank of $A$ drops?'
+  say: 'At the point $P$ one gets the space of columns with $m$ entries over the field of $P$, divided by the span of the columns of $A$. So its dimension is $m$ minus the rank of $A$ at $P$.'

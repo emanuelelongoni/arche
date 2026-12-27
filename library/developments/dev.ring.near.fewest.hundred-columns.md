@@ -4,6 +4,7 @@ title: When do generators at one point generate?
 status: draft
 commission: the reading "when-generators-at-one-point" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.fewest.hundred-columns/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,12 @@ Look at the table [modulo $2$][^mod]. Then nothing is left but ones on the diago
 
 Let $R$ be the ring of all fractions with an odd denominator. It has [only one maximal ideal][^local], the set $\mathfrak{m} = 2R$ of the fractions with an even numerator, and $R/\mathfrak{m}$ is the field with the two elements $0$ and $1$. What we have seen is this. *If the columns are a basis modulo $\mathfrak{m}$, then they are a basis of $R^{100}$.*
 
+:::aloud
+$\mathfrak{m}$ | m, written as an old German letter
+$R/\mathfrak{m}$ | R modulo m
+$R^{100}$ | R to the hundred, the columns with a hundred entries from R
+:::
+
 [^local]: A fraction with odd numerator and odd denominator has an inverse in $R$. So $R$ is what is left of the integers [near the prime number 2](/read/dev.ring.points.near.around-a-prime).
 
 :::recall guess
@@ -41,6 +48,8 @@ This is fine for tables. But a table needs a basis, here the unit vectors of $R^
 [^nobasis]: In the $R$-module $\mathbb{Z}/8$, for instance, $8$ kills every element. [Which modules have a basis?](/read/dev.mod.free.basis.exactly-one-way)
 
 ::drills table
+
+::live ring-near/own-table
 
 ## The shadow of a module
 
@@ -119,6 +128,8 @@ A linear map from any $R$-module to $M$ is surjective if and only if it is surje
 :::
 
 So over a local ring generators behave almost as in a vector space. [Take a basis of the shadow, lift it in any way, and you have a smallest set of generators][^lift]. Compare this with the integers. The number $1$ generates $\mathbb{Z}$. But $2$ and $3$ generate it too, since $3 - 2 = 1$, and neither of them can be left out. Over a local ring there is no such thing. If two elements generate a local ring as a module, then one of them has an inverse, and it is enough alone.
+
+::live ring-near/two-numbers
 
 [^lift]: ![lift]
   Below the shadow, with a basis. Here several elements of $M$ lie above each basis vector. In general they form a coset of $\mathfrak{m}M$. Any choice will do.

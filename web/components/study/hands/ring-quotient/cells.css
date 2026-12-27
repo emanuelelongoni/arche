@@ -7,6 +7,7 @@
 .places > :is(button, span) {
   display: grid;
   place-items: center;
+  text-align: center;
   min-height: 42px;
   padding: 2px;
   font: inherit;
@@ -53,4 +54,15 @@
   .places > :is(button, span) {
     font-size: 16px;
   }
+}
+/* Words between two grids. */
+.places + :is(p, .choose) {
+  margin-top: 12px;
+}
+/* Two lines in one place: what it is, and the number it holds. */
+.places small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.8;
 }

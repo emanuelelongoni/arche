@@ -5,6 +5,7 @@ status: draft
 commission: reading 7 in docs/vision/maps/iteration-1.md
 checks: dev.ring.splitting.idempotent.one-element/checks/
 mathematics: dev.ring.splitting.idempotent.one-element/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: ring.divisors.ring, capability: state}
   - {atom: ring.split.ideals, capability: apply}
@@ -56,6 +57,12 @@ $$(1, 0)(a, b) = (a, 0) = (a, b)(1, 0) .$$
 It commutes with every element, even if $A$ and $B$ are not commutative. Such an element is called [*central*](/atom/ring.split.central).
 
 The two factors are there as well. Let $R = A \times B$. The pairs $(a, 0)$ form an ideal $I$, and the pairs $(0, b)$ form an ideal $J$. Every element is the sum of one element of $I$ and one of $J$, in only one way. We write $R = I \oplus J$ for this. An element $x$ of both ideals would be $x + 0$ and also $0 + x$. So only $0$ lies in both. And if $R$ is finite, then $|R| = |I| \cdot |J|$.
+
+:::aloud
+$A \times B$ | A times B
+$R = I \oplus J$ | R is the direct sum of I and J
+$|R|$ | the number of elements of R
+:::
 
 So a product leaves two traces: a pair of ideals, and a single element. Is one of them enough to get everything back?
 
@@ -133,6 +140,8 @@ In a commutative ring one has only to solve $x^2 = x$. Often the solutions come 
 
 ::drills two-parts
 
+::live ring-splitting/own-e
+
 ## How much choice is left?
 
 Suppose that you have found one part $I$ of a ring. Does it determine the other?
@@ -186,6 +195,8 @@ In general, let $e$ be idempotent and $f = 1 - e$, and suppose that $r \mapsto (
 ::drills central
 
 Could another idempotent split $M_2(\mathbb{Z})$? It would have to be central. Let $X$ have the rows $(a, b)$ and $(c, d)$. If $XP = PX$, then $b = c = 0$. If also $XN = NX$, then $a = d$. So $X = a \cdot 1$, and $X^2 = X$ says that $a^2 = a$. Hence $a$ is $0$ or $1$. The ring has [many idempotents][^many], but no central ones besides $0$ and $1$. It is not a product of two nonzero rings.
+
+::live ring-splitting/not-central
 
 [^many]: For every integer $c$ the matrix $\begin{pmatrix} 1 & 0 \\ c & 0 \end{pmatrix}$ is its own square.
 

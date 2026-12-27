@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A letter that stands for nothing'
+  ask: 'How can one make a ring with a letter $X$ that satisfies no equation it need not satisfy, without checking the laws of a ring again?'
+  say: 'Take $X$ as something one can do: the shift that moves a row of boxes one place to the right. Sums and composites of additive maps obey the laws already. Applied to the row $1, 0, 0, \dots$ the map $a_0 + a_1X + \cdots + a_nX^n$ gives the row of its coefficients. So different coefficients give different maps.'
+- part: 'Putting something in'
+  ask: 'A ring homomorphism is given on $R$, with values in $S$. Where may $X$ go, if it is to be extended to $R[X]$, and why is the rest forced?'
+  say: 'To any element $s$ of $S$ that commutes with the images of all elements of $R$. Sums and products must be respected, so $\sum a_iX^i$ has to go to $\sum \varphi(a_i)s^i$. If $S$ is commutative, or if the coefficients are integers, there is no condition on $s$.'
+- part: 'When the letter is not free'
+  ask: 'What goes wrong if one puts a matrix $s$ into $(X + c)^2 = X^2 + 2cX + c^2$, where $c$ is a matrix that does not commute with $s$?'
+  say: 'The equation holds because $X$ commutes with the coefficient $c$. The square of $s + c$ contains $sc + cs$, and this is not $2cs$. So sending each polynomial to its value at $s$ does not respect products.'
+- part: 'Nothing else to say about $X$'
+  ask: 'Two people make a ring over $R$ with a letter, in different ways. Each letter commutes with the coefficients and can be sent to every element that does so, by exactly one homomorphism. Why are the two rings the same up to names?'
+  say: 'Send each letter to the other. There and back is a homomorphism that leaves the letter and the coefficients in place. There is only one such, and the identity is one. So there and back is the identity, on both sides.'

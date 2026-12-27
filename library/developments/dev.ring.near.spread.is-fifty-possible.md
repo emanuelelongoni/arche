@@ -4,6 +4,7 @@ title: What can a calculation modulo $2$ say about real numbers?
 status: draft
 commission: the reading "how-far-does-a-point-see" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.spread.is-fifty-possible/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -45,9 +46,13 @@ So every number below $42$ is excluded. What about $50$? The converse of our con
 $50$ is possible. Take a diagonal matrix with $50$ zeros on the diagonal, and with $39$ times the number $1$, once $5$, twice $10$ and $8$ times $30$. There are $40$ odd numbers among these, $42$ that $3$ does not divide, and $39$ that $5$ does not divide.
 :::
 
+::live ring-near/own-ranks show=told
+
 And if one had the rank modulo *all* prime numbers? Let $r$ be the rank over $\mathbb{Q}$, with $r \ge 1$, and let $d \ne 0$ be a minor of size $r$. Only finitely many prime numbers divide $d$. Modulo all others the rank is at least $r$. And it is never greater. *So the rank over the real numbers is the largest rank that occurs modulo a prime number, and it occurs for all but finitely many of them.*
 
 ::drills ranks
+
+::live ring-near/own-ranks
 
 ## Around a point
 
@@ -86,6 +91,11 @@ First we must say what "around" means. Let $M$ be an $R$-module.
 [^fractions]: In a module of fractions an element of $M$ becomes $0$ if one of the denominators kills it. [What may be checked near each point?](/read/dev.ring.near.checking.bring-a-solution)
 
 The second is more. On a neighbourhood a single $f$ has to be enough.
+
+:::aloud
+$M_P$ | M localised at P, or M near P
+$M_f$ | M with f inverted
+:::
 
 :::pause
 Let $M_P = 0$. Must there be an $f$ outside $P$ with $M_f = 0$? Each element of $M$ is killed by something outside $P$. Try $R = \mathbb{Z}$ and $P = \lbrace 0 \rbrace$. Then every whole number other than $0$ is outside $P$.

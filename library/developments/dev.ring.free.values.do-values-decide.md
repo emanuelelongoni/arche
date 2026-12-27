@@ -4,6 +4,7 @@ title: Do its values determine a polynomial?
 status: draft
 commission: the reading "when-do-values-decide" of the inquiry "polynomial-choices" in docs/proposals/levels/designs/polynomial-choices.yaml (issue 1293)
 mathematics: dev.ring.free.values.do-values-decide/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -12,6 +13,8 @@ Think of a polynomial whose coefficients are whole numbers, none of them negativ
 First tell me the value at $1$. You say $9$. Then tell me the value at $10$. You say $3024$. So your polynomial is $3X^3 + 2X + 4$.
 
 There is no magic in it. The value at $1$ is the sum of the coefficients. As it is $9$, no coefficient is larger than $9$. So in the value at $10$ they stand side by side, [as the digits of a number][^digits].
+
+::live ring-free/name-it
 
 [^digits]: ![digits]
   $3 \cdot 1000 + 0 \cdot 100 + 2 \cdot 10 + 4$.
@@ -37,6 +40,11 @@ Two polynomials $f$ and $g$ have the same value at $a$ if $f - g$ has the value 
 Look first at powers. By multiplying out one checks that
 
 $$X^i - a^i = (X - a)(X^{i - 1} + aX^{i - 2} + \cdots + a^{i - 1}) .$$
+
+:::aloud
+$p(a)$ | p of a, or p at a
+$X^i - a^i$ | X to the i minus a to the i
+:::
 
 Take such an equation for each power that occurs in $p$, multiply it by the coefficient, and add. This gives $p - p(a) = (X - a)g$ with some polynomial $g$. If $a$ is a root, then $p = (X - a)g$.
 
@@ -91,6 +99,8 @@ What do two of them know about $s$, if they put their values together?
 +++
 Nothing. Take any hour $t$ on that clock. There is exactly one polynomial $t + bX + cX^2$ that has their two values. So for every $t$ there is one choice of $b$ and $c$ that fits what they know. As $b$ and $c$ were drawn by lot, no $t$ has become more likely than another. Secret keys can be shared in this way, with a much larger field in place of this clock.
 :::
+
+::live ring-free/safe
 
 :::note
 *Values as remainders.* As $p - p(a)$ is a multiple of $X - a$, the value $p(a)$ is the remainder of $p$ on division by $X - a$. To prescribe values means to prescribe remainders. [For integers there is the same theorem](/read/dev.ring.interpolation.crt.three-theorems), and it is much older.
@@ -165,6 +175,8 @@ Compare with your guess. A clock with $n \ge 2$ hours is a field if and only if 
 It is worth looking back. In a finite field every function has a polynomial, but it does not know which one, for there are many. In an infinite field a function has at most one, but some functions have none. No field is good at both.
 
 ::drills which-functions
+
+::live ring-free/wild
 
 :::write whole-proof proof | One function decides
 Write the last proof down from memory, with all its steps. Let $R$ be a commutative ring with $1 \ne 0$, and suppose that there is a polynomial $p$ with coefficients in $R$ that has the value $1$ at $0$ and the value $0$ at every other element. Prove that $R$ is a field, and that it is finite.

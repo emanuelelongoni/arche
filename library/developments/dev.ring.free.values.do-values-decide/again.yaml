@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A root splits off a factor'
+  ask: 'Why can a polynomial $p \ne 0$ of degree $n$ have at most $n$ roots, and what must be true in the ring for this?'
+  say: 'For a root $a$ one has $p = (X - a)g$ over every commutative ring. If $b$ is another root, then $(b - a)g(b) = 0$. Where a product is $0$ only if a factor is, $b$ is a root of $g$, and the degree has gone down by one. With $2 \cdot 4 = 0$ this fails: $X^2 - 1$ has four roots modulo $8$.'
+- part: 'Any values at all'
+  ask: 'How do you find a polynomial over a field with prescribed values at $n$ different places, and why is there only one of degree less than $n$?'
+  say: 'For each place make a polynomial that is $1$ there and $0$ at the others: multiply the factors for the zeros, and divide by the value at the place. Then add up with the prescribed values. The difference of two solutions of degree less than $n$ would have $n$ roots, so it is $0$.'
+- part: 'All the values, on a clock with a prime number of hours'
+  ask: 'Over a field with $q$ elements, when do two polynomials have the same value at every element, and why?'
+  say: 'Exactly when their difference is a multiple of $X^q - X$. This polynomial is the product of all $X - a$, so its multiples are $0$ everywhere. Conversely, from a polynomial that is $0$ everywhere one can split off the factors $X - a$ one after the other.'
+- part: 'Where every function has a polynomial'
+  ask: 'Let $R$ be a commutative ring with $1 \ne 0$. Why does it have to be a field, if some polynomial has the value $1$ at $0$ and $0$ at every other element?'
+  say: 'The difference $p(a) - p(0)$ is a multiple of $a$. If $p(0) = 1$ and $p(a) = 0$, then $-1$ is a multiple of $a$, so $a$ has an inverse. This holds for every $a \ne 0$. As $p$ has only finitely many roots in a field, $R$ is also finite.'

@@ -4,6 +4,7 @@ title: What can take the place of the exponents?
 status: draft
 commission: the reading "which-exponents" of the inquiry "polynomial-choices" in docs/proposals/levels/designs/polynomial-choices.yaml (issue 1293)
 mathematics: dev.ring.free.monoid.instead-of-exponents/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,6 +32,11 @@ A [*monoid*][^monoid] is a set $M$ in which any two elements $m$ and $n$ have a 
 [^monoid]: A [group](/read/dev.grp.foundations.one-sided-axioms.how-little) is a monoid in which every element has an inverse. The even integers under multiplication are no monoid, for want of a neutral element.
 
 Take coefficients from a ring $R$. We form finite sums $a_1m_1 + \cdots + a_km_k$, with $a_i$ in $R$ and $m_i$ in $M$, and multiply them as we did with the dice: every term with every term, by $am \cdot bn = ab\,mn$, and then we collect. Two sums are equal only if each element of $M$ has the same coefficient in both. The result is called $R[M]$.
+
+:::aloud
+$R[M]$ | the ring of M over R
+$a_1m_1 + \cdots + a_km_k$ | a one times m one, and so on up to a k times m k
+:::
 
 :::pause
 For polynomials one has to show that the product does not depend on brackets. Why is this so in $R[M]$?
@@ -91,6 +97,8 @@ Let $u$ and $v$ be polynomials other than $0$. Let $aX^i$ be the term of $u$ wit
 
 So you can find the numbers on my die. It is even easy: the largest sum minus $6$ is the largest number on my die, and the number of cases with the largest sum tells you on how many faces it stands. Take away all sums that these faces give, and go on with the rest.
 
+::live ring-free/dice
+
 What did the argument use? That $ab \ne 0$ for coefficients other than $0$, that results can be compared, and that a larger one combined with a third is larger than a smaller one combined with it. Pairs of numbers can be compared too, for instance [in the order of a dictionary][^lex]: first by the first place, and if this is equal, by the second.
 
 [^lex]: ![lex]
@@ -132,6 +140,8 @@ The same calculation works in every group with an element $g \ne 1$ for which so
 [^domain]: So $R[M]$ [need not inherit](/atom/ring.free.false-domain) from $R$ that $ab = 0$ only if $a = 0$ or $b = 0$. Between this case and the ordered ones there is a gap. Let $K$ be a field and $G$ a group in which $g^n = 1$ with $n \ge 1$ only for $g = 1$. Can $K[G]$ have $uv = 0$ with $u, v \ne 0$? This is a question of Kaplansky. For a long time no example was known. In the autumn of 2026 [examples were announced](https://arxiv.org/abs/2610.17662) for every field in which some prime number is $0$. For the other fields, such as the rational numbers, the question was still called open there.
 
 ::drills hidden
+
+::live ring-free/dice show=parity
 
 :::write whole-proof proof | Two variables, from memory
 Let $u$ and $v$ be polynomials in $X$ and $Y$ with integer coefficients, both not $0$. Prove that $uv \ne 0$, without quoting a statement about ordered exponents. Use the order of a dictionary for the exponents, and say what you need to know about it.

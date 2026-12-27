@@ -3,6 +3,7 @@ id: dev.ring.splitting.finite.local-pieces
 title: What does a finite commutative ring fall into?
 status: draft
 commission: finite-rings in docs/proposals/levels/designs/split-ring.yaml
+raised: 2026-12-27
 purpose: >-
   For a reader who knows how a central idempotent splits a ring: how to find the last pieces of a finite commutative
   ring, why every element of such a piece is a unit or nilpotent, why every way of splitting comes to the same end, and
@@ -77,6 +78,8 @@ So in a finite ring every element has an idempotent among its powers $a^n$ with 
 
 ::drills powers-that-stop
 
+::live ring-splitting/circle
+
 ## What the pieces are called
 
 In $\mathbb{Z}/8$ the units are $1, 3, 5, 7$, and the even numbers are nilpotent. The even numbers form an ideal. It contains every other ideal except the whole ring, because an ideal with a unit in it contains $1$.
@@ -136,6 +139,8 @@ So four idempotents mean two pieces, and the eight idempotents modulo $30$ [tell
 
 One may split $\mathbb{Z}/30$ first with $21$, or first with $15$. Does one come to the same pieces in the end?
 
+::live ring-splitting/any-way
+
 :::atom ring.split.finite-unique | The same pieces, whatever the way
 Let $R$ be a commutative ring, and let $R = I_1 \oplus \dots \oplus I_m$ and $R = J_1 \oplus \dots \oplus J_n$ with ideals that are local rings. Then $m = n$, and the ideals $J_1, \dots, J_n$ are the ideals $I_1, \dots, I_m$, perhaps in another order.
 :::
@@ -170,6 +175,12 @@ Let $R$ be a finite commutative ring, and let $M_1, \dots, M_n$ be its maximal i
 $$\begin{aligned} R &\to R/M_1^s \times \dots \times R/M_n^s , \\ r &\mapsto (r + M_1^s, \dots, r + M_n^s) \end{aligned}$$
 
 is an isomorphism of rings, and each $R/M_i^s$ is local.
+:::
+
+:::aloud
+$M_1^s$ | M one to the s
+$R/M_1^s$ | R modulo M one to the s
+$\cong$ | is isomorphic to
 :::
 
 We only quote this. It says that the number of pieces is the number of maximal ideals.

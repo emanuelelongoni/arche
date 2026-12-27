@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
+import { open as see } from "./plates";
 
 const plates = (page: Page, slider: string) => page.locator(".plate", { has: page.getByRole("slider", { name: slider }) });
-/** The tools come each with its own piece of code, so wait until all have arrived. */
-const open = (page: Page, id: string) => page.goto(`/read/${id}`, { waitUntil: "networkidle" });
+const open = (page: Page, id: string) => see(page, `/read/${id}`);
 const step = async (page: Page, plate: ReturnType<typeof plates>, slider: string, keys: string[]) => {
   await plate.getByRole("slider", { name: slider }).focus();
   for (const k of keys) await page.keyboard.press(k);

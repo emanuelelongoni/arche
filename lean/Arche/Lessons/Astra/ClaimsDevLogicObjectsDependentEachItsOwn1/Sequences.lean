@@ -2,7 +2,7 @@ import Mathlib
 
 namespace Arche.Lessons.Astra.ClaimsDevLogicObjectsDependentEachItsOwn1.Sequences
 
-def firstFive (s : ℕ → Bool) : Bool := decide (∃ i < 5, s i = true)
+def firstFive (s : ℕ → Bool) : Bool := decide (∃ i : Fin 5, s i = true)
 
 def FinitelyDetermined (h : (ℕ → Bool) → Bool) : Prop :=
   ∀ s, ∃ I : Finset ℕ, ∀ t, (∀ i ∈ I, t i = s i) → h t = h s
@@ -13,10 +13,16 @@ theorem certificate :
     (∃ s t : ℕ → Bool, (∀ i < 4, s i = t i) ∧ firstFive s ≠ firstFive t) ∧
     (¬ ∃ h : (ℕ → Bool) → Bool, FinitelyDetermined h ∧
       ∀ s, h s = true ↔ ∀ k : ℕ, ∃ i, k ≤ i ∧ s i = true) := by
-  refine ⟨fun s => decide_eq_true_iff, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro s
+    rw [firstFive, decide_eq_true_iff]
+    exact ⟨fun ⟨i, hi⟩ => ⟨i, i.isLt, hi⟩, fun ⟨i, hi, h⟩ => ⟨⟨i, hi⟩, h⟩⟩
   · intro s t ht
-    exact decide_eq_decide.2 (exists_congr fun n => and_congr_right fun hn => by rw [ht n hn])
-  · refine ⟨fun _ => false, fun i => decide (i = 4), ?_, ?_⟩ <;> decide
+    exact decide_eq_decide.2 (exists_congr fun n => by rw [ht n n.isLt])
+  · refine ⟨fun _ => false, fun i => decide (i = 4), ?_, ?_⟩
+    · intro i hi
+      exact (decide_eq_false (Nat.ne_of_lt hi)).symm
+    · decide
   · rintro ⟨h, hh, correct⟩
     obtain ⟨I, hI⟩ := hh (fun _ => false)
     let t : ℕ → Bool := fun i => decide (i ∉ I)

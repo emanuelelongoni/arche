@@ -118,7 +118,7 @@ $$5 = 1 + 4,\quad 13 = 4 + 9,\quad 17 = 1 + 16,\quad 29 = 4 + 25,\quad 41 = 16 +
 
 With $3$, $7$, $11$, $19$ and $23$ it cannot be done, and the reason is short. The square of an even number leaves $0$ on division by $4$, and the square of an odd number leaves $1$. So a sum of two squares leaves $0$, $1$ or $2$, and never $3$.
 
-That excludes half of the primes. It says nothing in favour of the others. And yet, as far as one searches, *every* prime that leaves $1$ on division by $4$ is a sum of two squares. Even $1000033$ is one of them, and it is $408^2 + 913^2$. Pierre de Fermat claimed it in the seventeenth century. The first proof we know of is Leonhard Euler's, a hundred years later. In 1990 Don Zagier published a proof in a single sentence. It shortens a proof by Roger Heath-Brown, and it is the law of pairs, used twice.
+That excludes half of the primes. It says nothing in favour of the others. And yet, as far as one searches, *every* prime that leaves $1$ on division by $4$ is a sum of two squares. Even $1000033$ is one of them, and it is $408^2 + 913^2$. Pierre de Fermat claimed it in a letter to Marin Mersenne, in the seventeenth century. The first proof we know of is Leonhard Euler's, a hundred years later. In 1990 Don Zagier published a proof in a single sentence. It shortens a proof by Roger Heath-Brown, and it is the law of pairs, used twice.
 
 The sentence is famous for being impossible to guess. We shall take it slowly, and with a picture that Alexander Spivak found later, so that you can guess it after all.
 
@@ -542,7 +542,7 @@ Not all lots can have sizes that are divisible by $p$.
 There is a lot whose size is not divisible by $p$. (Otherwise $X$ would be a sum of multiples of $p$.) Take a point of it, with the stabiliser $S$. Then (size of the lot) $\cdot\, |S| = p^k m$, and $p$ does not divide the first factor. So $p^k$ divides $|S|$. The stabiliser is at least large enough.
 :::
 
-Now we need an $X$ with a stabiliser that is not *too* large. Helmut Wielandt had the idea in 1959 to take not elements but *sets* of elements. Let $X$ consist of all subsets $A$ of $G$ that have exactly $p^k$ elements. $G$ acts on them: $gA$ is the set of all $ga$.
+Now we need an $X$ with a stabiliser that is not *too* large. In a proof that Helmut Wielandt published in 1959, one takes not elements but *sets* of elements. Let $X$ consist of all subsets $A$ of $G$ that have exactly $p^k$ elements. $G$ acts on them: $gA$ is the set of all $ga$.
 
 :::try sylowbound
 Let $S$ be the stabiliser of such a set $A$. So $sA = A$ for all $s$ in $S$. Show that $|S| \le p^k$.
@@ -593,7 +593,7 @@ A method is understood only when one knows where it ends.
 
 Is the remainder the only number that can prove that a thing is there? No. You know another one. If ten letters are put into nine boxes, some box holds two. If the average age in a room is above thirty, somebody is older than thirty. *Something is always at least as large as the average, and something is at most as large.*
 
-It sounds too simple to be of use. Here is something that Paul Erdős proved with it in 1947.
+It sounds too simple to be of use. Here is something that Paul Erdős proved in this way in 1947. He counted arrangements. We toss coins, and it comes to the same.
 
 There are $100$ people. Any two of them either know each other or do not. We would like it to be a well-mixed company: no ten of them should all know each other, and no ten should all be strangers. Can that be? One may try to arrange it by hand and will find it hard. Each arrangement has $4950$ pairs, and there are more than seventeen trillion groups of ten to look at.
 

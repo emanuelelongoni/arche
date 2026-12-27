@@ -2,7 +2,7 @@
 
 ## Third round: two inquiries at full length
 
-27 December 2026, Opus 5.6. The owner's main criticism of the experiments was that they are too brief. They asked for pilots several times as long, up to ten times, in style and substance between a treatise and a reading. There are two in `pilots/`. No other inquiry is changed until the owner has judged them.
+27 December 2026, Opus 5.6. The owner's main criticism of the experiments was that they are too brief. They asked for pilots several times as long, up to ten times, in style and substance between a treatise and a reading. There are two in `pilots/`. The owner's judgment, the same day: "Now, *this* is world-class." So they are the model for inquiries. How many to write next, and what goes online, is not decided.
 
 | Pilot | Question | Design | Words | Tasks | Pieces |
 |---|---|---|---|---|---|
@@ -15,12 +15,51 @@ A formula counts as one word. For comparison, the median reading has about 3,000
 
 - Each has seven chapters, each a sitting. The last has four problems, what is still open, and our answer beside the reader's.
 - They stand on their own. A reading is linked where a reader may need more, with the reason to open it.
-- They go beyond the designs. The first also holds the two squares theorem with its windmills, Sperner, Brouwer and Smith. The second also holds Kepler's equation, the slow walk of the sine and the first doubling. The atoms for these would have to be written or found.
+- They go beyond the designs. The first also holds the two squares theorem with its windmills, Sperner, Brouwer and Smith. The second also holds Kepler's equation, the slow walk of the sine and the first doubling. The library has atoms with a certificate for many of these already.
 - `*On trust:*` marks what is said without a proof.
 
 **Checked.** `pilots/check.mjs` tests the links, the text and, by numbers, what the pieces and many sentences say: for example that recutting keeps the outline of every windmill below 120, that the walk first misses some windmills at 229, and the numbers of presses. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script.
 
-**Not checked.** No proof is certified in Lean. Nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried. The history of the windmills was checked against [Chan's paper](https://arxiv.org/abs/2112.02556), and Sperner's aim against [an account of the lemma](https://arxiv.org/abs/1909.00940). The other names and years (McKay, Wielandt, Erdős, Thomason, Hutchinson, Cayley, Bessaga) and the statements on trust are from memory and need a source.
+**Not checked.** No sentence of the pilots has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
+
+**What makes the form.** For whoever writes the next one:
+
+1. One question, which a reader can begin to answer on the first page and cannot finish there. It is asked four times, and the earlier answers stand beside the new one.
+2. About seven chapters, 8,000 to 11,000 words. Each chapter has its own question, which the one before has made necessary.
+3. It begins with something in the hand that needs no knowledge: thirteen points, a key on a calculator.
+4. The reader tries before nearly every proof. The hints go up in steps, and our answer is complete. A failed attempt is kept when it teaches (the pairing that says nothing, the step that runs away).
+5. The same idea returns in subjects that seem to have nothing to do with each other, and each return adds something.
+6. A piece to work with stands where it is the mathematics, and its text answers what the reader does. Seven in each pilot.
+7. A chapter on where the idea ends: what fails, what stays silent, what is slow.
+8. At the end four problems in which the reader has to choose the set or the step, what is still open, and our answer to the question.
+9. Readings are linked with the reason to open them. The inquiry must be understood without them.
+
+**Before the two can go online**
+
+- *A place on the site.* The page `/inquiry/<name>` shows a list of readings today. It needs the chapters, the tasks and the pieces, and the answers have to be kept with the account like others.
+- *Links to certificates.* Among others these have an atom with a certificate in the library: Banach's theorem and its forms for powers and for a compact space, Picard's theorem, Newton's method, Kepler's equation, period doubling, self-similar sets, Sperner's lemma, Brouwer's theorem, Cauchy's theorem, the congruence for fixed points, the centre of a $p$-group, Wilson's and Fermat's congruences, Chevalley and Warning. Each has to be compared with the sentence of the pilot.
+- *Without an atom, as far as a search by name shows.* The two squares theorem by windmills with its walk and the case of numbers that are not prime, Smith's theorem, the rate of the repeated sine, the estimate for collages, the doubled angle in Newton's method for $x^2 + 1$.
+- *Astra's review* of both texts, and the owner's word.
+
+**Sources for names and years.** Looked up on 27 December 2026. The originals were not opened.
+
+| Sentence | Source |
+|---|---|
+| Fermat's letter to Mersenne (1640), Euler's proof (letters of 1747 and 1749) | [Euler, Goldbach and "Fermat's Theorem"](https://arxiv.org/abs/1310.6605) |
+| Zagier 1990 after Heath-Brown, Spivak's windmills | [Chan](https://arxiv.org/abs/2112.02556), [Dubach and Mühlböck](https://arxiv.org/abs/2103.11389) |
+| Sperner 1928, his aim, and the later use | [The lemmas of Alexander and Sperner](https://arxiv.org/abs/1909.00940) |
+| Smith's theorem, Thomason 1978, long walks | [Zhong, on Thomason's algorithm](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2D6025D2237FD5C298CA04F961B3D09C/S0004972718000242a.pdf/the-complexity-of-thomasons-algorithm-for-finding-a-second-hamiltonian-cycle.pdf) |
+| McKay 1959 | [nLab](https://ncatlab.org/nlab/show/Cauchy+group+theorem) |
+| Wielandt 1959 | [Kayll, CMS Notes](https://notes.math.ca/en/?p=15905) |
+| 49,487,367,289 groups of order 1024 | [Burrell](https://www.tandfonline.com/doi/full/10.1080/00927872.2021.2006680) |
+| Erdős 1947, by counting | [Alon's notes](https://www.tau.ac.il/~nogaa/PDFS/notices.pdf) |
+| Hutchinson 1981 | [Hutchinson operator](https://en.wikipedia.org/wiki/Hutchinson_operator) |
+| Cayley 1879, and the common border | [Jacobsen and others](https://ejde.math.txstate.edu/conf-proc/15/j1/jacobsen-tex) |
+| Bessaga 1959 | [A converse to Banach's theorem](https://arxiv.org/abs/1702.07339) |
+| $3n+1$ tested up to $2^{71}$ | [Barina 2025](https://link.springer.com/article/10.1007/s11227-025-07337-0) |
+| Eccentricity of Mars and of Halley's comet | [NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html), [Wikipedia](https://en.wikipedia.org/wiki/Halley%27s_Comet) |
+
+Still without a source: the class of problems of the kind "find another end", the first ranking of web pages, and that the walk of chance comes near every point.
 
 Build with `node docs/proposals/inquiries/pilots/build.mjs <folder>`.
 

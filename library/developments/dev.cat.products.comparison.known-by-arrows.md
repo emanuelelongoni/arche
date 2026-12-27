@@ -5,6 +5,7 @@ status: draft
 commission: the reading "product-by-its-arrows" of the inquiry "uniqueness" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.cat.products.comparison.known-by-arrows/checks/
 mathematics: dev.cat.products.comparison.known-by-arrows/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -12,7 +13,7 @@ Think of a number from $0$ to $5$, and tell me only its remainders on division b
 
 Now a number from $0$ to $11$, and its remainders on division by $2$ and by $6$. There are $2 \cdot 6 = 12$ pairs of remainders for $12$ numbers. But if you say "$0$ and $0$", I cannot tell $0$ from $6$. And nobody will ever say "$0$ and $1$".
 
-::live remainders
+::live cat-products/remainders
 
 So a number from $0$ to $5$ is as good as a pair, though it is not a pair of anything. And counting does not show whether twelve things are as good as twelve pairs. What does it depend on?
 
@@ -83,7 +84,7 @@ For sets nothing has changed. If $P$ answers every pair of elements exactly once
 
 Let us carry the definition into [the category of divisibility][^gcd]. There is at most one arrow from $S$ to $P$, so "exactly one" says only that there is one. A product of $12$ and $18$ is then a number $P$ that divides $12$ and $18$, and such that every number $S$ that divides both divides $P$ too. We have met this number before. It is $6$, the greatest common divisor.
 
-::live refute
+::live cat-products/refute
 
 [^gcd]: ![gcd]
   The numbers that divide $12$ or $18$. An upward line means "divides". Everything below both goes through $6$.
@@ -125,7 +126,7 @@ $P$ has arrows to $X$ and to $Y$. Since $Q$ is a product, there is an arrow $f :
 
 $$\begin{aligned} p \circ (g \circ f) &= p' \circ f = p , \\ q \circ (g \circ f) &= q' \circ f = q . \end{aligned}$$
 
-::live there-and-back
+::live cat-products/there-and-back
 
 So $g \circ f$ is an arrow from $P$ to $P$ that keeps both projections. But $1_P$ is another. Since $P$ is a product, there is only one such arrow, and $g \circ f = 1_P$. With the roles exchanged, $f \circ g = 1_Q$. So $f$ is an isomorphism, with $g$ as the way back.
 

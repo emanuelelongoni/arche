@@ -54,5 +54,17 @@ def test_the_page_of_an_atom_may_ask_for_its_statement(tmp_path):
     assert len(hands.check(page, tmp_path)) == 1
 
 
+def test_a_raised_reading(tmp_path):
+    text = tmp_path / "x.md"
+    text.write_text("---\nid: x\nraised: today\n---\n\n::live a-b/clock n=12\n")
+    assert [f.split()[0] for f in hands.check(text, tmp_path)] == ["no", "`raised`", "a"]
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x/again.yaml").write_text("[]\n")
+    (tmp_path / "web/components/study/hands/a-b").mkdir(parents=True)
+    (tmp_path / "web/components/study/hands/a-b/clock.tsx").write_text("")
+    text.write_text("---\nid: x\nraised: 2026-12-27\n---\n\n::live a-b/clock n=12\n")
+    assert hands.check(text, tmp_path) == []
+
+
 def test_the_library():
     assert hands.main() == 0

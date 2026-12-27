@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { divides, from1, isProduct, upTo, who, type Asked } from "./arrows";
-import { Choose, Scrub } from "./kit";
+import { Choose, Scrub } from "../kit";
 
 const GAMES: Asked[] = [
   { n: 6, a: 2, b: 3 },

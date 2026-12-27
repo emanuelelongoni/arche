@@ -5,6 +5,7 @@ status: draft
 commission: the reading "undo" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.composite.the-way-back/checks/
 mathematics: dev.set.maps.composite.the-way-back/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -59,6 +60,13 @@ $$f \circ h = \mathrm{id}_Y ,$$
 
 a *right inverse* of $f$. Doubling, as a map from $\mathbb{N}$ to $\mathbb{N}$, has many left inverses and no right inverse.
 
+:::aloud
+$f : X \to Y$ | f, from X to Y
+$x \mapsto f(x)$ | x goes to f of x
+$g \circ f$ | g after f
+$\mathrm{id}_X$ | the identity of X
+:::
+
 ## Count the solutions
 
 Let us draw the source above and the target below, with an arrow from each $x$ to $f(x)$. Then everything depends on [how many arrows arrive at a point][^columns] of the target. In other words: how many solutions $x$ has the equation $f(x) = y$? The solutions form a set, the *fibre* of $f$ over $y$.
@@ -73,6 +81,8 @@ A map $f : X \to Y$ is
 - *surjective* if for every $y \in Y$ it has **at least one** solution;
 - *bijective*, or a *bijection*, if for every $y \in Y$ it has **exactly one** solution.
 :::
+
+::live set-maps/own-map
 
 A bijection matches the elements of $X$ with those of $Y$, and nothing is left over on either side. This is what one does [when one counts](/read/dev.comb.tally.rules.same-number).
 
@@ -90,6 +100,8 @@ Is this enough? Let $f$ be injective. We need $g(f(x)) = x$, and this tells us w
   Two arrows are forced. The two points that are not values may go to either element, so this map has four left inverses.
 
 This is the freedom that we had with the odd numbers.
+
+::live set-maps/own-map show=after
 
 :::pause
 "Send them anywhere": there is one case in which this cannot be done. Which one?
@@ -113,6 +125,8 @@ Now we look for $h$ with $f(h(y)) = y$. So $h$ has to answer a question for each
 :::
 
 Doubling is one way to undo halving beforehand. Always taking the odd number, $n \mapsto 2n + 1$, is another. One may also take the even one for some $n$ and the odd one for the others.
+
+::live set-maps/own-map show=before
 
 The two directions have changed roles. Afterwards, a value leaves no choice, and where nothing arrives any element of $X$ will do. Beforehand, one may choose where much arrives, and is lost where nothing does.
 
@@ -139,6 +153,10 @@ Let $f : X \to Y$ be a map.
 :::
 
 In the last case $f^{-1}(y)$ is the only solution of $f(x) = y$, and nothing has to be chosen. It works for the empty set too.
+
+:::aloud
+$f^{-1}(y)$ | f inverse of y
+:::
 
 ::drills both
 
@@ -172,6 +190,10 @@ Doubling, as a map from $\mathbb{N}$ to itself, is injective and not surjective.
 Let $X$ and $Y$ be finite, with $n$ elements each, and let $f : X \to Y$ be a map. For $y \in Y$ let $k_y$ be the number of elements in the fibre over $y$. Every $x$ lies in one fibre only, the one over $f(x)$. So if we [add the numbers $k_y$][^sum], one for each $y$, we have counted every $x$ once:
 
 $$\sum_{y \in Y} k_y = n .$$
+
+:::aloud
+$\sum_{y \in Y} k_y$ | the sum of k y, over all y in Y
+:::
 
 [^sum]: The sign $\sum$ stands for a sum. The line below it says: one term for each element $y$ of $Y$. If $Y = \lbrace a, b, c \rbrace$, then $\sum_{y \in Y} k_y = k_a + k_b + k_c$. In the same way $\prod_{y \in Y} k_y = k_a \cdot k_b \cdot k_c$ stands for a product.
 

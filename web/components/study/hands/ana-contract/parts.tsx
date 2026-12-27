@@ -1,8 +1,9 @@
 "use client";
 
 import { Fragment, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Choose, Grip, Mixed, Scrub, place, signed } from "./kit";
-import { GIVEN, N, above, at, clamp, dec, drawn, fixed, onOwn, ownNow, setOwn, steepest, verdict, walk } from "./own";
+import { Choose, Grip, Mixed, Scrub, place, signed } from "../kit";
+import { clamp, dec } from "../numbers";
+import { GIVEN, N, above, at, drawn, fixed, onOwn, ownNow, setOwn, steepest, verdict, walk } from "./own";
 
 const STEPS = [
   { name: "Halve and add 1", f: (x: number) => x / 2 + 1 },

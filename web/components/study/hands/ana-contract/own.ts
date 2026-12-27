@@ -1,5 +1,6 @@
 // The step that a reader draws: a map of the numbers from 0 to 1 into themselves, made of short straight pieces.
 // It is kept while the page is open, so that the proof further down can speak of it.
+import { clamp, dec } from "../numbers.ts";
 
 /** The number of pieces. */
 export const N = 240;
@@ -14,7 +15,6 @@ export interface Own {
   steps: number;
 }
 
-export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const sample = (f: (x: number) => number): Curve => Array.from({ length: N + 1 }, (_, i) => clamp(f(i / N), 0, 1));
 export const GIVEN: Curve[] = [sample((x) => x / 2 + 0.25), sample(Math.cos), sample((x) => 4 * x * (1 - x))];
 
@@ -83,12 +83,6 @@ export function drawn(points: [number, number][]): Curve | null {
     });
   return c;
 }
-
-/** With so many decimals and a true minus sign. */
-export const dec = (v: number, n = 2) => {
-  const t = v.toFixed(n);
-  return Number(t) === 0 ? (0).toFixed(n) : t.replace("-", "−");
-};
 
 /** The proof of the fixed point theorem for the reader's step: what each of its lines says there, "" where it says nothing new. */
 export function ownInProof(o: Own): string[] {

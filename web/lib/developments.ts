@@ -59,7 +59,7 @@ export type Block =
 const DIR = "library/developments";
 const DIRECTIVE = /^::(atom|problem|check|proofs|drills)\s+(\S+)\s*$/;
 /** `::live pairs group=z12 h=0 k=1`; a list is written `set=0,4,8`. */
-const LIVE = /^::live\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/;
+const LIVE = /^::live\s+([\w-]+(?:\/[\w-]+)?)((?:\s+[\w-]+=\S+)*)\s*$/;
 const value = (v: string): unknown => (v.includes(",") ? v.split(",").map(value) : /^-?\d+$/.test(v) ? Number(v) : v);
 /** `::bench <atom>`, with `carry` where the reader has drawn a step; `::worlds statement` and `::worlds proof`. */
 const BENCH = /^::bench\s+(\S+)(\s+carry)?\s*$/;

@@ -4,7 +4,9 @@ const WALK = "/read/dev.ana.contract.banach.repeating-a-step";
 const PRODUCT = "/read/dev.cat.products.comparison.known-by-arrows";
 const press = (at: { getByRole: Page["getByRole"] }, name: string | RegExp) => at.getByRole("button", { name, exact: true }).click();
 
-for (const at of [WALK, PRODUCT])
+/** Any reading can be looked at in this way: READINGS=dev.a,dev.b npx playwright test --trace off hands.spec -g "every width" */
+const FORMS = [WALK, PRODUCT, "/read/dev.grp.actions.cauchy.rotating-tuples", "/read/dev.lin.svd.axes.cross-on-rubber", "/read/dev.set.maps.composite.the-way-back"];
+for (const at of process.env.READINGS?.split(",").map((id) => `/read/${id}`) ?? FORMS)
   test(`${at}: fits every width, and nothing that is taken in hand lies over the text`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));

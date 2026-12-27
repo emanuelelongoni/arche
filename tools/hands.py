@@ -86,6 +86,13 @@ def check(path, root=ROOT):
             bad.append(f"::bench knows `carry`, not `{how}`")
         if not (root / f"library/pages/{atom}.bench.yaml").is_file():
             bad.append(f"no proof of {atom} on the bench")
+    bad += [f"no tool web/components/study/hands/{name}.tsx" for name in re.findall(r"^:::?live\s+(\S+/\S+)", body, re.M)
+            if not (root / f"web/components/study/hands/{name}.tsx").is_file()]
+    if raised := re.search(r"\A---\n(?:.*\n)*?raised:(.*)\n", body.split("\n---\n")[0] + "\n"):
+        if not re.fullmatch(r"20\d\d-\d\d-\d\d", raised[1].strip()):
+            bad.append("`raised` is the day on which the reading was finished, as 2026-12-27")
+        if not (here / "again.yaml").is_file():
+            bad.append("a raised reading has an again.yaml")
     shown = re.findall(r"^::worlds\s+(\S+)", body, re.M)
     if bool(shown) != (here / "worlds.yaml").is_file() or set(shown) - {"statement", "proof"}:
         bad.append("::worlds statement or ::worlds proof belongs to a worlds.yaml, and the other way round")

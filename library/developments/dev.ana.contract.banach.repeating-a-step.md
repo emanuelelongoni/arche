@@ -5,12 +5,13 @@ status: draft
 commission: the reading "why-has-contraction-fixed-point" of the inquiry "contraction" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.ana.contract.banach.repeating-a-step/checks/
 mathematics: dev.ana.contract.banach.repeating-a-step/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
 Think of a number. Halve it and add $1$. Do the same to the result, and again.
 
-:::live walk-said
+:::live ana-contract/walk-said
 From $10$ you get $6$, then $4$, $3$, $2\tfrac12$, $2\tfrac14$. From $0$ you get $1$, then $1\tfrac12$, $1\tfrac34$. Wherever you begin, you are drawn to $2$.
 :::
 
@@ -18,11 +19,11 @@ There is a reason to expect $2$: it is the number that the step leaves alone, be
 
 Now double a number and subtract $2$. Again $2$ is left alone.
 
-:::live walk-away-said
+:::live ana-contract/walk-away-said
 But start at $3$, right beside it, and you get $4$, $6$, $10$, $18$. The solution is there, and the walk runs away from it.
 :::
 
-::live walks
+::live ana-contract/walks
 
 So here is a way of solving equations of the form $x = T(x)$: begin anywhere and repeat $T$. Sometimes it works. We would like to know when, and to know it *before* we have the solution, for otherwise we would not need the walk.
 
@@ -46,7 +47,7 @@ $$\left|\left(\tfrac12x + 1\right) - \left(\tfrac12y + 1\right)\right| = \tfrac1
 
 Any two walkers come closer, and to say so we need no solution. For "double and subtract $2$" the distance doubles.
 
-::live two-walkers
+::live ana-contract/two-walkers
 
 Of numbers we have used only that two of them have a distance. Let us ask for no more than that, since the things we want to find may not be numbers at all.
 
@@ -89,7 +90,7 @@ Notice the word *one*. A single $q$ must do for all pairs of points. For the mom
 
 A step from the numbers between $0$ and $1$ to themselves is a curve in a square. Draw one.
 
-::live own-step
+::live ana-contract/own-step
 
 ::drills factor
 
@@ -119,7 +120,7 @@ Each step of the walk is at most $q$ times as long as the step before.
 
 How far can such a walk go in all? At most $c + qc + q^2c + \cdots$. Call the sum of the first $m$ of these terms $s$. Then $s - qs = c - q^mc \le c$, and so $s \le \frac{c}{1-q}$, no matter how many terms we take. Endlessly many steps, and yet the walker stays within a fixed distance from the start.
 
-::live steps-laid
+::live ana-contract/steps-laid
 
 The same holds from any later point. After $n$ steps the next step is at most $q^nc$ long, so all that is still to come is at most
 
@@ -153,7 +154,7 @@ All of these are fractions. Suppose we lived in a world with no other numbers. T
 
 With all real numbers there is something in the hole: $\frac{1 + \sqrt5}2 = 1.618\dots$ The walk was as good in the one world as in the other. The difference is in the world.
 
-::live hole
+::live ana-contract/hole
 
 A metric space is *complete* if every Cauchy sequence in it *converges* to a point of it: the distances to that point tend to $0$. The line, the plane and ordinary space are complete, and so is [every closed part of them][^closed]: the numbers from $\tfrac32$ to $2$, for example, both ends included.
 

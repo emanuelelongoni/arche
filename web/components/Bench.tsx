@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { firstLost, rests, uses, type BenchView } from "../lib/bench";
 import { Html } from "./Html";
-import { onOwn, ownInProof, ownNow } from "./study/hands/own";
+import { onOwn, ownInProof, ownNow } from "./study/hands/ana-contract/own";
 
 const COUNT = ["no condition", "one condition", "two of the conditions", "three of the conditions", "four of the conditions", "five of the conditions", "six of the conditions"];
 

@@ -3,8 +3,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
-import { isProduct, who } from "../../components/study/hands/arrows.ts";
-import { GIVEN, N, above, at, drawn, fixed, ownInProof, steepest, verdict, walk } from "../../components/study/hands/own.ts";
+import { isProduct, who } from "../../components/study/hands/cat-products/arrows.ts";
+import { GIVEN, N, above, at, drawn, fixed, ownInProof, steepest, verdict, walk } from "../../components/study/hands/ana-contract/own.ts";
 import { firstLost, rests, type BenchView } from "../../lib/bench.ts";
 
 const PAGES = path.join(import.meta.dirname, "../../../library/pages");

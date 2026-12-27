@@ -1,40 +1,32 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useState, type ComponentType } from "react";
+import { Suspense, lazy, useEffect, useState, type ComponentType } from "react";
 import { Html } from "../Html";
 import { OBJECTS } from "./objects";
 
-const walks = (name: "Walks" | "TwoWalkers" | "OwnStep" | "StepsLaid" | "Hole") => dynamic(() => import("./hands/Walks").then((m) => m[name]));
-const pairings = (name: "Remainders" | "Refute" | "ThereAndBack") => dynamic(() => import("./hands/Pairings").then((m) => m[name]));
-
-/** Large things in a reading that the reader takes in hand. Each is made for one text, so none is offered for a whiteboard. */
-const HANDS: Record<string, ComponentType> = {
-  walks: walks("Walks"),
-  "two-walkers": walks("TwoWalkers"),
-  "own-step": walks("OwnStep"),
-  "steps-laid": walks("StepsLaid"),
-  hole: walks("Hole"),
-  remainders: pairings("Remainders"),
-  refute: pairings("Refute"),
-  "there-and-back": pairings("ThereAndBack"),
-};
-/** Sentences with numbers that the reader may change. */
-const WalkSaid = dynamic(() => import("./hands/Walks").then((m) => m.WalkSaid));
-const SAID: Record<string, ComponentType> = {
-  "walk-said": () => <WalkSaid step={0} />,
-  "walk-away-said": () => <WalkSaid step={1} />,
-};
+type Hand = ComponentType<Record<string, unknown>>;
+const loaded = new Map<string, Hand>();
+/**
+ * What the reader takes in hand under the name `ana-contract/walks`: the default export of hands/ana-contract/walks.tsx.
+ * There is no list of them, so that many can be made side by side. Each comes with its own piece of code.
+ */
+function hand(name: string): Hand {
+  if (!loaded.has(name)) loaded.set(name, lazy(() => import(`./hands/${name}.tsx`)));
+  return loaded.get(name)!;
+}
 
 /** A live object in a reading. What the reader does with it there is not kept. */
 export function Live({ name, state }: { name: string; state: Record<string, unknown> }) {
-  const Hand = HANDS[name];
-  if (Hand)
+  if (name.includes("/")) {
+    const Hand = hand(name);
     return (
       <div className="plate" data-study="">
-        <Hand />
+        <Suspense>
+          <Hand {...state} />
+        </Suspense>
       </div>
     );
+  }
   const o = OBJECTS[name];
   return <div className="live">{o.show({ ...(o.first as object), ...state }, () => {})}</div>;
 }
@@ -43,12 +35,14 @@ export function Live({ name, state }: { name: string; state: Record<string, unkn
 export function LiveText({ name, html }: { name: string; html: string }) {
   const [alive, set] = useState(false);
   useEffect(() => set(true), []);
-  const Said = SAID[name];
-  return alive && Said ? (
-    <div className="prose" data-study="">
-      <Said />
-    </div>
-  ) : (
-    <Html className="prose" html={html} />
+  const written = <Html className="prose" html={html} />;
+  if (!alive) return written;
+  const Said = hand(name);
+  return (
+    <Suspense fallback={written}>
+      <div className="prose" data-study="">
+        <Said />
+      </div>
+    </Suspense>
   );
 }

@@ -1,15 +1,15 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
-import { clamp } from "./own";
+import { useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
+import { clamp } from "./numbers";
 
 const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
-/** Arrow keys as steps up and down. */
-const arrows = (step: (d: number) => void) => (e: KeyboardEvent) => {
+/** Arrow keys as steps up and down, and whether it was one of the two upright ones. */
+const arrows = (step: (d: number, upright: boolean) => void) => (e: KeyboardEvent) => {
   const d = ARROWS[e.key];
   if (!d) return;
   e.preventDefault();
-  step(d);
+  step(d, e.key === "ArrowUp" || e.key === "ArrowDown");
 };
 
 /** A number in a sentence that can be taken in hand: dragged sideways, or changed with the arrow keys. */
@@ -48,8 +48,8 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
 /** Where an event is, in the measures of the drawing. */
 export const place = (svg: SVGSVGElement, e: { clientX: number; clientY: number }) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
 
-/** A point of a drawing that can be dragged, or moved with the arrow keys. */
-export function Grip({ svg, x, y, now, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; kind: "a" | "b"; label: string; move: (x: number) => void; nudge: (d: number) => void }) {
+/** A point of a drawing that can be dragged, or moved with the arrow keys. `says` tells in words where it is, if one number does not. */
+export function Grip({ svg, x, y, now, says, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; says?: string; kind: "a" | "b"; label: string; move: (x: number, y: number) => void; nudge: (d: number, upright: boolean) => void }) {
   const held = useRef(false);
   const end = () => (held.current = false);
   return (
@@ -60,12 +60,17 @@ export function Grip({ svg, x, y, now, kind, label, move, nudge }: { svg: RefObj
       tabIndex={0}
       aria-label={label}
       aria-valuenow={now}
+      aria-valuetext={says}
       onPointerDown={(e: PointerEvent<SVGGElement>) => {
         held.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
         e.preventDefault();
       }}
-      onPointerMove={(e) => held.current && move(place(svg.current!, e).x)}
+      onPointerMove={(e) => {
+        if (!held.current) return;
+        const p = place(svg.current!, e);
+        move(p.x, p.y);
+      }}
       onPointerUp={end}
       onPointerCancel={end}
       onKeyDown={arrows(nudge)}
@@ -108,4 +113,27 @@ export function Mixed({ v }: { v: number }) {
       )}
     </>
   );
+}
+
+/** What the reader has chosen, kept while the page is open, so that several parts of a reading can speak of the same example. */
+export function kept<T extends object>(first: T) {
+  let now = first;
+  const listeners = new Set<() => void>();
+  const on = (l: () => void) => {
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  };
+  return {
+    now: () => now,
+    set: (change: Partial<T>) => {
+      now = { ...now, ...change };
+      listeners.forEach((l) => l());
+    },
+    use: () =>
+      useSyncExternalStore(
+        on,
+        () => now,
+        () => first,
+      ),
+  };
 }

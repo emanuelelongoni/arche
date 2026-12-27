@@ -293,6 +293,20 @@
   accent-color: var(--canopy);
 }
 
+/* A picture and its words, side by side. The words keep their height while they change: --say is how tall they may become. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+.duo--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.duo__say {
+  min-height: var(--say, 9em);
+}
+
 /* ── The reader's own step ───────────────────────────────────────────────────────────────── */
 .ownstep {
   display: grid;
@@ -669,6 +683,7 @@
 }
 
 @media (max-width: 720px) {
+  .duo,
   .ownstep,
   .bench__mid,
   .trick {
@@ -677,6 +692,7 @@
   .conds {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .duo__say,
   .ownstep__said,
   .bench__say,
   .trick__say {

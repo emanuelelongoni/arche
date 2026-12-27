@@ -70,7 +70,7 @@ Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K
 $$\frac{\operatorname{rank}p(T)^{e-1} - \operatorname{rank}p(T)^e}{\deg p} .$$
 :::
 
-If the polynomials divide each other, the ones that $p^e$ divides are the last ones in the list. So these numbers determine the exponent of $p$ in $f_k$, in $f_{k-1}$, and so on. This holds for every $p$. *So the ranks determine the list, and the list determines the operator up to the choice of a basis.*
+Now take a list in which every piece is different from $0$ and each polynomial divides the next. Then the ones that $p^e$ divides are the last ones in the list. So these numbers determine the exponent of $p$ in $f_k$, in $f_{k-1}$, and so on. This holds for every $p$. *So the ranks determine the list, and the list determines the operator up to the choice of a basis.*
 
 :::atom lin.canonical.same-ranks | Ranks decide whether two matrices are similar
 Let $A$ and $B$ be $n$ by $n$ matrices over a field $K$, with $n \ge 1$. The following are equivalent.
@@ -82,7 +82,7 @@ Let $A$ and $B$ be $n$ by $n$ matrices over a field $K$, with $n \ge 1$. The fol
 (c) $\operatorname{rank}p(A)^e = \operatorname{rank}p(B)^e$ for every irreducible factor $p \in K[t]$ of $\chi_A$ and $1 \le e \le n$.
 :::
 
-Condition (c) is a test with finitely many ranks. Condition (b) is better for proofs, because it does not mention factors. A polynomial may be irreducible over $K$ and have factors over $L$. But a polynomial over $K$ is also a polynomial over $L$.
+Condition (c) is a test with finitely many ranks. Why are the factors of $\chi_A$ enough? The ranks give for each of them the exponents in the list of $A$ and in the list of $B$, and these are the same. For $A$ the degrees of all these powers together are $n$. So they are $n$ for $B$ too, and there is no place left for another factor. Condition (b) is better for proofs, because it does not mention factors. A polynomial may be irreducible over $K$ and have factors over $L$. But a polynomial over $K$ is also a polynomial over $L$.
 
 :::pause
 Let $A$ and $B$ have entries in $K$, and let them be similar over the larger field $L$. Show that they are similar over $K$. (What do you know about the rank of a matrix with entries in $K$, calculated in $L$?)
@@ -153,7 +153,7 @@ $\det Q$ and $\det Q^{-1}$ are integers with the product $1$, so $\det Q = \pm 1
 With $A$ the vector $(1, 0)$ gives the area $1$. But $2x^2 + 2xy + 3y^2 = x^2 + (x + y)^2 + 2y^2$ is never $1$ and never $-1$ for integers: for $y \ne 0$ it is at least $2$, and for $y = 0$ it is $2x^2$.
 :::
 
-*A field has room for every change of basis that a larger field offers. The integers do not.*
+*If a change of basis over a larger field makes two matrices the same, there is also one over the smaller field. From the rational numbers to the integers this is false.*
 
 ::drills integers
 
@@ -205,5 +205,5 @@ Let $A$ be a $2$ by $2$ matrix with integer entries and $A^2 = -I$. We want to s
 
 (c) So the matrix $P$ with the columns $v$ and $Av$ reaches all integer vectors, and $P^{-1}$ has integer entries. In this basis $v$ goes to $Av$, and $Av$ goes to $-v$. So $P^{-1}AP = J$.
 
-For $A^2 = -5I$ we get $q(xv + yAv) = (x^2 + 5y^2)q(v)$. What is left can now have the size $\frac14 + \frac54 = \frac32$, and this is not smaller than $1$. *The square has no point far from all its corners. The long rectangle has one, and there is room for another lattice. In the numbers $a + bi$ one can divide with remainder for the same reason, and in the numbers $a + b\sqrt{-5}$ one cannot.*
+For $A^2 = -5I$ we get $q(xv + yAv) = (x^2 + 5y^2)q(v)$. What is left can now have the size $\frac14 + \frac54 = \frac32$, and this is not smaller than $1$. *The square has no point far from all its corners. The long rectangle has one, and there is room for another lattice.* The same difference shows when one divides. Let $a$ and $b$ be integers. In the numbers $a + bi$ one can always divide so that the remainder has a smaller absolute value than the divisor. In the numbers $a + b\sqrt{-5}$ one cannot: the square of the distance of $\frac{1 + \sqrt{-5}}2$ from each of them is at least $\frac32$, so $1 + \sqrt{-5}$ cannot be divided by $2$ in this way.
 :::

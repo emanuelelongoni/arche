@@ -5,6 +5,8 @@ status: draft
 commission: the bridge "when-one-to-one-means-onto" of the inquiry "dimension" in docs/proposals/levels, a join between linear algebra, sets, groups, rings and compact spaces
 checks: dev.lin.dimension.chains.the-trail/checks/
 mathematics: dev.lin.dimension.chains.the-trail/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -58,6 +60,8 @@ But the pairs of fractions have room for infinitely many points. Something else 
 
 ::drills images
 
+::live lin-dimension/own-rule
+
 ## Different in what sense?
 
 For the pairs of fractions we have not used that $f$ is linear. Let $V$ be a vector space, let $f : V \to V$ be linear and one-to-one, and let $y$ be missed. The points of the trail are different. In a vector space there is a stronger way to be different.
@@ -83,6 +87,8 @@ The whole numbers have the same rule, and $y = (1, 0)$ is missed. Which step of 
 +++
 "Divide by $c_k$". The trail is $(1,0)$, $(1,1)$, $(2,0)$, and $2y - f^2(y) = 0$. So $2y$ is reached, and $y$ is not. The trail is not independent, and nothing forbids it.
 :::
+
+::live lin-dimension/own-rule show=fractions
 
 Now a third kind of room. Let $X$ be a [compact][^compact] metric space, for example a closed disc or the surface of a ball, and let $f : X \to X$ keep all distances. Then $f$ is one-to-one. Must it be onto? Again let $y$ be missed. The image $f(X)$ is compact, and so it is closed. So $y$ is not only outside of it: [there is a gap][^clear]. All points of $f(X)$ are at a distance of at least some $\delta > 0$ from $y$.
 

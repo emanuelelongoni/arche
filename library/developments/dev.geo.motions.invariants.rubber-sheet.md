@@ -5,6 +5,8 @@ status: draft
 commission: the bridge "what-does-a-group-leave-alone" of the inquiry "plane-motions" in docs/proposals/levels, a join between plane geometry, projective geometry, languages and gates
 checks: dev.geo.motions.invariants.rubber-sheet/checks/
 mathematics: dev.geo.motions.invariants.rubber-sheet/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -72,6 +74,8 @@ In the first row, is every kept quantity for two points decided by the distance?
 Yes. If $|PQ| = |P'Q'|$, shift the plane so that $P$ goes to $P'$. Then turn it about $P'$ until $Q$ arrives at $Q'$. So two pairs with the same distance are in one orbit.
 :::
 
+::live geo-motions/carry
+
 ::drills measured
 
 ## One triangle is enough
@@ -97,6 +101,8 @@ The three *heights* of a triangle have a common point, too. In a triangle with e
 +++
 A height stands at a right angle on a side, and affine maps do not keep right angles. They need not send a height to a height. Only the maps that keep shapes send the heights of *every* triangle to heights. For let an invertible affine map $x \mapsto Ax + b$ do this. In a triangle with a right angle the two short sides lie on heights, so the map keeps all right angles. A step $u$ from one point to another becomes the step $Au$. Let $u$ and $v$ be perpendicular and of length $1$. Then $u + v$ and $u - v$ are perpendicular too. So $Au$ and $Av$ are perpendicular, and $Au + Av$ and $Au - Av$ as well. The product of the last two is $|Au|^2 - |Av|^2 = 0$, so $Au$ and $Av$ are equally long. So $A$ multiplies all lengths by one factor. For the smaller group of these maps not all triangles are in one orbit. With these maps alone, the argument needs one triangle of each shape.
 :::
+
+::live geo-motions/one-triangle
 
 ::drills enough
 

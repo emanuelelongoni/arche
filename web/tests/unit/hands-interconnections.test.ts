@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { GROUPS, distinct, rename, sums, total, type Shares } from "../../components/study/hands/geo-affine/shares.ts";
+import { across, heightIsMedian, onLines, pairs, triangles, twice, type Point } from "../../components/study/hands/geo-motions/figures.ts";
+import { before, det, lost, origin, returns, same, send, steps, trail, type Pair, type Rule } from "../../components/study/hands/lin-dimension/rules.ts";
+import { gcd } from "../../components/study/hands/numbers.ts";
+
+const span = (n: number) => Array.from({ length: 2 * n + 1 }, (_, i) => i - n);
+const box = (n: number) => span(n).flatMap((x) => span(n).map((y): Pair => [x, y]));
+const rules = (n: number) => span(n).flatMap((a) => span(n).flatMap((b) => span(n).flatMap((c) => span(n).map((d): Rule => ({ a, b, c, d })))));
+
+test("a rule on pairs: what is missed, compared with a list of what is reached", () => {
+  // A pair that reaches a point of the small box in one step has entries of at most 2 · 3 · 2 = 12 if the determinant is not 0.
+  for (const r of rules(3)) {
+    const n = det(r);
+    const reached = new Set(box(n ? 12 : 9).map((z) => send(r, z).join()));
+    for (const y of box(2)) {
+      assert.equal(steps(r, y) > 0, reached.has(y.join()), `${JSON.stringify(r)} ${y}`);
+      assert.ok(same(send(r, send(r, y)), [(r.a + r.d) * send(r, y)[0] - n * y[0], (r.a + r.d) * send(r, y)[1] - n * y[1]]));
+    }
+    if (!n) {
+      assert.ok(same(send(r, lost(r)), [0, 0]) && !same(lost(r), [0, 0]));
+      continue;
+    }
+    for (const y of box(3)) {
+      const { steps: k, start } = origin(r, y);
+      if (start) {
+        assert.equal(before(r, start), null);
+        assert.ok(same(trail(r, start, k + 1)[k], y));
+      } else {
+        // One can go back for ever: thirty times is tried.
+        let z: Pair | null = y;
+        for (let i = 0; i < 30; i++) z = z && before(r, z);
+        assert.ok(z);
+      }
+    }
+  }
+});
+
+test("a rule with the determinant 0: how many steps, and whether the trail comes back", () => {
+  for (const r of rules(2).filter((q) => !det(q)))
+    for (const y of box(4)) {
+      // In more than one step only multiples of an image can be reached, so a small box is enough.
+      let now = box(9);
+      let n = 0;
+      while (n < 3 && (now = now.map((z) => send(r, z))).some((z) => same(z, y))) n++;
+      assert.equal(Math.min(3, steps(r, y)), n, `${JSON.stringify(r)} ${y}`);
+      const t = trail(r, y, 8).map(String);
+      assert.equal(new Set(t).size < t.length, returns(r, y));
+    }
+});
+
+test("the loaf: the renamings are a group, and the average is what it leaves alone", () => {
+  for (const { all } of GROUPS)
+    for (let x = -2; x < 15; x++)
+      for (let y = -2; x + y <= 14; y++) {
+        const s: Shares = [x, y, 12 - x - y];
+        const c = total(all, s);
+        assert.equal(c[0] + c[1] + c[2], 12 * all.length);
+        const images = new Set(all.map((g) => rename(g, s).join()));
+        assert.equal(images.size, distinct(all, s));
+        for (const g of all) {
+          assert.deepEqual(rename(g, c), c);
+          for (const i of images) assert.ok(images.has(rename(g, i.split(",").map(Number) as Shares).join()));
+        }
+        if (all.length > 2) assert.equal(new Set(c).size, 1);
+      }
+});
+
+test("the clock: the sums of equal shares", () => {
+  for (let N = 1; N <= 12; N++)
+    for (let M = 2; M <= 12; M++) {
+      const all = Array.from({ length: M }, (_, s) => (N * s) % M);
+      assert.deepEqual([...new Set(all)].sort((a, b) => a - b), sums(N, M));
+      assert.equal(all.filter((e) => e === 1).length, gcd(N, M) === 1 ? 1 : 0);
+    }
+});
+
+test("figures: which maps carry one to the other", () => {
+  const t: Point[] = [[2, 2], [6, 2], [2, 5]];
+  assert.deepEqual(triangles(t, [[0, 0], [0, 4], [3, 0]]), { distances: true, shapes: true, affine: true });
+  assert.deepEqual(triangles(t, [[0, 0], [8, 0], [0, 6]]), { distances: false, shapes: true, affine: true });
+  assert.deepEqual(triangles(t, [[0, 0], [3, 0], [0, 4]]), { distances: false, shapes: false, affine: true });
+  assert.deepEqual(triangles(t, [[0, 0], [1, 1], [3, 3]]), { distances: false, shapes: false, affine: false });
+  assert.deepEqual(pairs([[0, 0], [5, 0]], [[1, 1], [4, 5]]), { distances: true, shapes: true, affine: true });
+  assert.deepEqual(onLines([[0, 0], [5, 0]], 0.5, [[1, 1], [4, 5]], 0.75), { distances: false, shapes: false, affine: false });
+});
+
+test("a height runs through the middle of a side exactly if the two sides beside it are equal", () => {
+  const some = box(2).map(([x, y]): Point => [x, y]);
+  for (const a of some) for (const b of some) for (const c of some) {
+    const t = [a, b, c];
+    if (!twice(t)) continue;
+    for (let i = 0; i < 3; i++) {
+      const [q, r] = [t[(i + 1) % 3], t[(i + 2) % 3]];
+      const upright = (q[0] + r[0] - 2 * t[i][0]) * (r[0] - q[0]) + (q[1] + r[1] - 2 * t[i][1]) * (r[1] - q[1]) === 0;
+      assert.equal(heightIsMedian(t, i), upright);
+    }
+  }
+  assert.deepEqual(across([10, 10], [1, 1], [100, 50]), [[0, 0], [50, 50]]);
+  assert.deepEqual(across([10, 10], [0, -3], [100, 50]).map((p) => p[1]).sort((x, y) => x - y), [0, 50]);
+});

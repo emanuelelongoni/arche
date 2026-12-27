@@ -5,6 +5,8 @@ status: draft
 commission: the bridge "what-average-proves" of the inquiry "affine" in docs/proposals/levels, a join between points without an origin, symmetries of figures, linear algebra and complements in groups
 checks: dev.geo.affine.average.ask-everybody/checks/
 mathematics: dev.geo.affine.average.ask-everybody/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -36,6 +38,8 @@ $$\begin{aligned} &\tfrac16\bigl(2\,(1,0,0) + 2\,(0,1,0) + 2\,(0,0,1)\bigr) \\ &
 
 [^loaf]: ![loaf]
   All answers form a plane. Those without a negative share form this triangle, and at each corner one person gets everything. Positive weights that add up to $1$ never lead out of it. Every exchange of two people is a reflection of the picture. Only the point in the middle is left alone by all of them.
+
+::live geo-affine/loaf
 
 For three people one would hardly go this way. But it works for questions where nobody can guess a symmetric answer. Let us say what we need.
 
@@ -162,6 +166,8 @@ Let $G$ be finite, and let the numbers of elements of $A$ and of $G/A$ have no c
 | cosets of a complement $K$ | elements of $A$ | for $K'$, a coset $aK$, and then $K'$ lies in $aKa^{-1}$ |
 
 ::drills shifts
+
+::live geo-affine/clock-loaf
 
 ## The question behind all questions
 

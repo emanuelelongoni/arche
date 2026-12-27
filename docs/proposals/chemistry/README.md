@@ -1,6 +1,6 @@
 # A whole degree in chemistry, and how Archē could hold it
 
-**Status: 26 December 2026. Written by Opus 5.6 on the owner's request of 26 December for a map of an honours Bachelor's and a Master's degree in chemistry, and for a course of action across the levels. The choice of inquiries, their order and the method are Opus 5.6's. It checked the map against the syllabuses itself; nobody else has reviewed it, and the owner has not ruled on it. The virtual labs were added later the same evening, on the owner's word that a world-class platform can build them. That night the owner chose `count-isomers` as the first inquiry, and Opus 5.6 wrote it: 25 atoms, five readings and one lab. None of it is certified or independently reviewed.**
+**Status: 26 December 2026. Written by Opus 5.6 on the owner's request of 26 December for a map of an honours Bachelor's and a Master's degree in chemistry, and for a course of action across the levels. The choice of inquiries, their order and the method are Opus 5.6's. It checked the map against the syllabuses itself; nobody else has reviewed it, and the owner has not ruled on it. The virtual labs were added later the same evening, on the owner's word that a world-class platform can build them. That night the owner chose `count-isomers` as the first inquiry, and Opus 5.6 wrote it: 25 atoms, five readings and one lab. Its mathematics (proofs, solutions, drills and the claims in the prose) has had Lean certificates by GPT-6.3 Astra since 27 December, each for the scope it states. The texts and their statements about chemistry have not been independently reviewed.**
 
 ## The answer
 
@@ -133,7 +133,7 @@ Two were considered. *A course in the order of a university* would be quick to c
 
 | Step | What | Readings | Waits for |
 |---|---|---:|---|
-| 1 | `count-isomers`, complete, with its lab: written on 26 December 2026 | 5 | certificates, review, and the owner's judgement |
+| 1 | `count-isomers`, complete, with its lab: written on 26 December 2026, its mathematics certified in Lean on 27 December | 5 | review of the texts, and the owner's judgement |
 | 2 | The other inquiries that need no physics: `proportions`, `drawings`, `handed`, `turning`, `weighing`, `rate-laws`, `steps`, `all-molecules` | 32 | the owner's judgement of step 1 |
 | 3 | The core of a first year: `escaping`, `how-far`, `sour`, `cells`, `periodic`, `clamped`, `bond`, `hueckel`, `arrows`, `carbonyl`, `leaving`, `rich-carbon` | 47 | `engines`, `shapes-of-atoms`, `spin`, `same-things`, `nearly`, `wave-in-box` in physics |
 | 4 | The rest of the Bachelor's degree, treatise by treatise | 225 | light and crowds in physics |

@@ -23,7 +23,8 @@ requires:
   reason: Pairs of handed forms are forms minus forms up to mirror images, and a plane has none.
 - atom: grp.actions.free-action
   capability: read
-  reason: If only the identity leaves a labelling unchanged, every form consists of as many labellings as there are turns.
+  reason: If only the identity leaves a labelling unchanged, every form consists of as many labellings as there
+    are turns.
 parts:
 - id: argument
   title: The argument
@@ -37,3 +38,8 @@ steps:
 - id: s3
   output: It has two forms with two equal labels, and three with four different ones.
   title: The square
+lean:
+  path: lean/Arche/Lessons/Astra/ChemShapes1/OneForm.lean
+  declaration: Arche.Lessons.Astra.ChemShapes1.OneForm.certificate
+  scope: Pair transitivity forces equal distances. Reflections and determinant parity give tetrahedral actions,
+    and centered squares of any radius give dihedral actions. Counts and handedness via cosets.

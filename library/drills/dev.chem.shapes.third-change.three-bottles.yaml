@@ -29,9 +29,10 @@ piles:
     explanation: 'The fold that exchanges $1$ with $2$ exchanges $3$ with $6$ and $4$ with $5$. So $3$ and $6$ give the same
       molecule. The products at $3$ and at $4$ are different: at $3$ three bromines follow one another, at $4$ they do not.'
     lean:
-      status: open
-      scope: In the ring of six places, among the triples {1,2,k}, exactly k = 6 gives the class of {1,2,3} under the twelve
-        symmetries.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesThirdChangeThreeBottles2/Six.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesThirdChangeThreeBottles2.Six.certificate
+      scope: "Checks the stated reflection and all twelve symmetries on triples. Only place six among the alternatives gives the same class as three."
   - id: dev.chem.shapes.third-change.three-bottles/ring-of-eight
     marks:
       purpose: sort-the-places-left
@@ -61,9 +62,10 @@ piles:
       two pairs. That makes four. For opposite places there are two folds and a half turn. The two places in the middle between
       them are one kind, the four others the second kind.
     lean:
-      status: open
-      scope: All four numbers, as numbers of orbits of the stabiliser of the pair in the dihedral group of order 16 on the
-        six remaining places.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesThirdChangeThreeBottles2/Eight.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesThirdChangeThreeBottles2.Eight.certificate
+      scope: "All starting vertices and gaps 1 to 4. The order-16 dihedral action gives unique orbit representatives for the six free places in counts 3, 4, 3, 2."
 - name: findings
   title: Is it settled?
   show: 1
@@ -99,6 +101,7 @@ piles:
       one place between. Then two products mean the neighbours, and the last bottle is left. With $2,2,1$ the first two names
       can be exchanged, and with $3,1,1$ the last two. With $2,1,1$ even the bottle with two products has not been named.
     lean:
-      status: open
-      scope: 'For each of the five triples: the number of assignments of the three pairs with at least the given number of
-        products is one exactly for the options 1 and 4.'
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesThirdChangeThreeBottles2/Bottles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesThirdChangeThreeBottles2.Bottles.certificate
+      scope: "All six assignments are tested against each lower-bound report. Counts are 2, 1, 2, 4, 1 with the unique assignments specified."

@@ -3,7 +3,8 @@ kind: solution
 cluster: chem-shapes
 status: draft
 title: Divide by the number of turns
-gist: Only the identity leaves six different labels unchanged, so every form has as many labellings as there are turns.
+gist: Only the identity leaves six different labels unchanged, so every form has as many labellings as there are
+  turns.
 body: |-
   *Answer*
 
@@ -52,3 +53,9 @@ techniques:
   citation: The 720 labellings are sorted by their form, and over every form lie as many as there are turns.
   distance: 1
   span: whole
+lean:
+  path: lean/Arche/Lessons/Astra/ChemShapes3/Distinct.lean
+  declaration: Arche.Lessons.Astra.ChemShapes3.Distinct.six_different
+  scope: Bijective labellings have trivial stabilizers and cosets of equal size. Explicit actions on three pairs
+    of vertices give turn and full counts 60/60, 120/60, 30/15 and differences 0,60,15. Uses the stated geometric
+    action and orientation conventions and the cited mirror subtraction rule.

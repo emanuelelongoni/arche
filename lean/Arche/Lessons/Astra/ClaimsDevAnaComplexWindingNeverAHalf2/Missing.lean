@@ -50,10 +50,10 @@ lemma conv (x : Seq) {z : ℂ} (hz : ‖z‖ < 1) :
 def ev (z : ℂ) (hz : ‖z‖ < 1) : Seq →ₗ[ℂ] ℂ where
   toFun x := ∑' n : ℕ, x n * z ^ n
   map_add' x y := by
-    simp only [lp.coeFn_add, Pi.add_apply,add_mul]
+    simp only [FunLike.coe_add, Pi.add_apply,add_mul]
     exact (conv x hz).tsum_add (conv y hz)
   map_smul' c x := by
-    simp only [lp.coeFn_smul, Pi.smul_apply,smul_eq_mul, RingHom.id_apply,mul_assoc]
+    simp only [FunLike.coe_smul, Pi.smul_apply,smul_eq_mul, RingHom.id_apply,mul_assoc]
     exact tsum_mul_left
 
 lemma ev_shift (x : Seq) {z : ℂ} (hz : ‖z‖ < 1) :
@@ -102,3 +102,94 @@ lemma outer_onto : Function.Surjective outer := by
   refine ⟨y,?_⟩
   change shift y - (3:ℂ) • y = x
   linear_combination (norm := module) (-3:ℂ) • hy
+
+lemma mul_inner (x : Seq) {z : ℂ} (hz : ‖z‖ < 1) :
+    ev z hz (innerFactor x) = (2*z-1)*ev z hz x := by
+  change ev z hz ((2:ℂ) • shift x - x) = _
+  rw [map_sub,map_smul,ev_shift,smul_eq_mul]
+  ring
+
+lemma mul_product (x : Seq) {z : ℂ} (hz : ‖z‖ < 1) :
+    ev z hz (product x) = (2*z-1)*(z-3)*ev z hz x := by
+  change ev z hz (innerFactor (outer x)) = _
+  rw [mul_inner]
+  change (2*z-1)*ev z hz (shift x - (3:ℂ) • x) = _
+  rw [map_sub,map_smul,ev_shift,smul_eq_mul]
+  ring
+
+lemma product_range : LinearMap.range product.toLinearMap = LinearMap.ker (ev mid mid_small) := by
+  ext x
+  rw [LinearMap.mem_ker]
+  constructor
+  · rintro ⟨y,rfl⟩
+    change ev mid mid_small (product y) = 0
+    rw [mul_product]
+    unfold mid
+    ring
+  intro hx
+  have b : ‖(1/2:ℂ) • star shift‖ < 1 := by
+    rw [norm_smul,norm_star]
+    norm_num
+    linarith [small]
+  obtain ⟨y,hy⟩ := onto_of_unit _ (isUnit_one_sub_of_norm_lt_one b) ((1/2:ℂ) • star shift x)
+  change y - (1/2:ℂ) • star shift y = _ at hy
+  have e : star shift (innerFactor y - x) = 0 := by
+    change star shift ((2:ℂ) • shift y - y - x) = 0
+    rw [map_sub,map_sub,map_smul,show star shift (shift y) = y by
+      ext i
+      rw [star_shift_apply,shift_succ]]
+    linear_combination (norm := module) (2:ℂ) • hy
+  let r := innerFactor y - x
+  have rc : r = r 0 • Arche.Lessons.CStarAlgebras.Coburn.e 0 := by
+    ext i
+    change r i = r 0 * Arche.Lessons.CStarAlgebras.Coburn.e 0 i
+    cases i with
+    | zero => simp [e_apply]
+    | succ i =>
+      have hr : r (i+1) = 0 := by
+        rw [← star_shift_apply]
+        change star shift (innerFactor y - x) i = 0
+        rw [e]
+        rfl
+      simp [hr,e_apply]
+  have rz : ev mid mid_small r = 0 := by
+    unfold r
+    rw [map_sub,mul_inner,hx]
+    unfold mid
+    ring
+  rw [rc,map_smul,ev_basis,smul_eq_mul,mul_one] at rz
+  rw [rz,zero_smul] at rc
+  obtain ⟨v,hv⟩ := outer_onto y
+  refine ⟨v,?_⟩
+  change innerFactor (outer v) = x
+  rw [hv]
+  exact sub_eq_zero.mp rc
+
+theorem certificate :
+    (∀ (z : ℂ) (hz : ‖z‖ < 1) (x : Seq),
+      HasSum (fun n : ℕ => x n * z^n) (ev z hz x) ∧
+      ev z hz (square x) = z^2 * ev z hz x ∧
+      ev z hz (product x) = (2*z-1)*(z-3)*ev z hz x) ∧
+    Function.Surjective outer ∧
+    (∀ x : Seq, x ∈ LinearMap.range square.toLinearMap ↔ x 0 = 0 ∧ x 1 = 0) ∧
+    (∀ x : Seq, x ∈ LinearMap.range product.toLinearMap ↔ ev mid mid_small x = 0) ∧
+    finrank ℂ (Seq ⧸ LinearMap.range square.toLinearMap) = 2 ∧
+    finrank ℂ (Seq ⧸ LinearMap.range product.toLinearMap) = 1 := by
+  refine ⟨fun z hz x => ⟨(conv x hz).hasSum,?_,mul_product x hz⟩,outer_onto,?_,?_,?_,?_⟩
+  · change ev z hz (shift (shift x)) = _
+    rw [ev_shift,ev_shift,sq,mul_assoc]
+  · intro x
+    rw [square_range,LinearMap.mem_ker]
+    refine ⟨fun h => ⟨congrFun h 0,congrFun h 1⟩,fun h => ?_⟩
+    ext i
+    fin_cases i
+    · exact h.1
+    · exact h.2
+  · intro x
+    rw [product_range,LinearMap.mem_ker]
+  · rw [square_range,(headPair.quotKerEquivOfSurjective head_onto).finrank_eq,
+      Module.finrank_fin_fun]
+  · rw [product_range,((ev mid mid_small).quotKerEquivOfSurjective ev_onto).finrank_eq,
+      Module.finrank_self]
+end
+end Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Missing

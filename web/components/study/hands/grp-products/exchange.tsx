@@ -17,7 +17,7 @@ const GIVEN: { g: Group; name: string }[] = [
   { g: clock(6), name: "modulo 6" },
   { g: S3, name: "S₃" },
 ];
-const many = GIVEN.map(({ g }) => automorphisms(g).length);
+const every = GIVEN.map(({ g }) => automorphisms(g).length === factorial(size(g) - 1));
 const own = kept({ which: 3, s: [0, 1, 2, 4, 3] });
 
 /** A small group whose elements other than the identity change their places: is the rearrangement an automorphism? */
@@ -66,7 +66,7 @@ export default function Exchange() {
               : "It respects every product, or sum."}
         </p>
         <p>
-          {total === many[which] ? `All ${total} rearrangements that keep ${n(0)} are automorphisms.` : `Of the ${total} rearrangements that keep ${n(0)}, only ${many[which]} are automorphisms.`}
+          {every[which] ? `All ${total} rearrangements that keep ${n(0)} are automorphisms.` : `There are ${total} rearrangements that keep ${n(0)}. Not all of them are automorphisms.`}
         </p>
       </div>
     </>

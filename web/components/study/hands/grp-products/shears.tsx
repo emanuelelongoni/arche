@@ -13,7 +13,7 @@ const PAIRS: { n: number; m: number; name: string }[] = [
   { n: 2, m: 2, name: "C₂ × C₂" },
   { n: 2, m: 3, name: "C₂ × C₃" },
   { n: 4, m: 2, name: "C₄ × C₂" },
-  { n: 3, m: 3, name: "C₃ × C₃" },
+  { n: 4, m: 4, name: "C₄ × C₄" },
 ];
 const given: { p: Group; homs: number; autos: number[][] }[] = PAIRS.map(({ n, m }) => {
   const p = direct(C(n), C(m));

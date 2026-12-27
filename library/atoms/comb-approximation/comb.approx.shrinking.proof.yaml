@@ -1,0 +1,76 @@
+id: comb.approx.shrinking.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: A height that falls by one in each step
+gist: Measure what is left by a concave function that is linear at the beginning and a logarithm afterwards. Each
+  step lowers it by at least one.
+body: |-
+  *The idea*
+
+  While much is open, a step reduces it by a fixed share, so the logarithm falls by a fixed amount. When at most $a$ elements are left, one can only count on one element for each step. Join both measures into one.
+
+  *The argument*
+
+  *Step 1.* Let $\Phi(r)=r$ for $0\le r\le a$ and $\Phi(r)=a\bigl(1+\ln\frac ra\bigr)$ for $r\ge a$. This function is differentiable for $r>0$, and $\Phi'(r)=\min\bigl(1,\frac ar\bigr)$. At $r=a$ both formulas have the value $a$ and the derivative $1$. As $\Phi'$ does not increase, $\Phi$ is concave. So $\Phi(r')\le\Phi(r)-(r-r')\Phi'(r)$ for $0\le r'\le r$ and $r>0$.
+
+  *Step 2.* A step from $r>0$ open elements to $r'$ lowers $\Phi$ by at least $1$. We have $r-r'\ge\max\bigl(1,\frac ra\bigr)$. So by the first step
+  $$\Phi(r)-\Phi(r')\ge(r-r')\Phi'(r)\ge\max\Bigl(1,\frac ra\Bigr)\min\Bigl(1,\frac ar\Bigr)=1.$$
+
+  *Step 3.* Part (a) holds. At the beginning $\Phi(n)=a\bigl(1+\ln\frac na\bigr)$, and at the end $\Phi(0)=0$. So there are at most $\Phi(n)$ steps.
+
+  *Step 4.* Part (b) holds. The $k$ sets of a best cover contain all $r$ open elements, so one of them contains at least $\frac rk$ of them. The set that the rule chooses contains at least as many, and at least one if $r>0$. In a smallest cover each set contains an element that is in no other one, so $k\le n$. Apply part (a) with $a=k$.
+
+  *Step 5.* Part (c) holds. Call a vertex open if it is neither chosen nor joined to a chosen one, and let there be $r>0$ open vertices. For a vertex $v$ let $N[v]$ consist of $v$ and its neighbours. Each open vertex lies in $N[v]$ for at least $\delta+1$ vertices $v$. So the sets $N[v]$ contain together at least $r(\delta+1)$ open vertices, counted with repetitions, and one of them contains at least $\frac{r(\delta+1)}n$. The rule covers at least as many, and at least one. Apply part (a) with $a=\frac n{\delta+1}$. This is at least $1$, because a vertex and its neighbours are at least $\delta+1$ of the $n$ vertices. And $\ln\frac na=\ln(\delta+1)$. $\blacksquare$
+
+  *Remarks*
+
+  For $1000$ people of whom each knows at least $19$ others, part (c) gives $1000\cdot\frac{1+\ln20}{20}<200$. So the rule finds at most $199$ people such that everybody else knows one of them.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.shrinking
+requires:
+- atom: comb.approx.set-cover
+  capability: read
+  reason: The greedy rule chooses a set that contains the most elements not yet covered.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\Phi(r)=r$ for $0\le r\le a$ and $\Phi(r)=a\bigl(1+\ln\frac ra\bigr)$ for $r\ge a$.
+  title: The function
+- id: s2
+  output: A step from $r>0$ open elements to $r'$ lowers $\Phi$ by at least $1$.
+  title: One step
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: All steps
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Sets
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Dominating sets
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/Shrinking.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.Shrinking.shrinking
+  scope: All three parts. (a) is stated for the sets C(0) = ∅, C(1), … of the covered elements and a real a with
+    1 ≤ a ≤ n; (b) for every finished run of the greedy rule of comb.approx.set-cover; (c) for every finished run
+    of the rule for dominating sets, which is that greedy rule for the sets N[v], and such a run exists. The proof
+    uses the height Φ, its derivative min(1, a/r), the tangent inequality (from the mean value theorem) and the
+    counts of the prose. The remark with 1000 people (at most 199 chosen) is included.

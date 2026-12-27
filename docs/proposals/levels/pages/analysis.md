@@ -1300,7 +1300,7 @@ Think of a function that repeats after every full round of a circle. Among such 
    - *Helped by* [What does a circle know about its inside?](#holomorphic): The values on a circle determine those inside.
    - *Leads to* [How does heat spread?](#heat-wave): Heat on a line, and why it is felt everywhere at once.
    - *Leads to* [What does the boundary know about the inside?](#heat-wave): Functions whose value is the average of the values around, in other regions than the disc.
-   - *Leads to* [How long does it take?](probability.md#chains): A walk on a ring of finitely many places, on which one sometimes stays where one is, forgets its start, wave by wave, each at its own rate.
+   - *Leads to* [What does it forget last?](probability.md#chains): A walk on a ring of finitely many places, on which one sometimes stays where one is, forgets its start, wave by wave, each at its own rate.
    - *For the writer:* Derive the factors before the theorem: put a single wave with a changing height into the equation. The wrong turn: let $t\to0$ in each term. The bound that allowed it is lost at $t=0$, and the series of $f$ itself need not converge. The repair is a general one: show a bound that holds for all $f$ (here from the maximum principle), and approximate $f$ by sums of finitely many waves. Problem: [[x.ana.waves.hottest-point]]. The disc is the second half and shorter; its weight is positive, like that of the averages. Pictures: the bars of the shares beside the profile at three times; the weight of Poisson for three radii.
 
 <a id="fourier-converge"></a>

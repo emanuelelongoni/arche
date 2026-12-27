@@ -128,6 +128,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Circles
 import Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Corners
 import Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Limits
 import Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Radii
+import Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints3.Remainder
 import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Area
 import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Estimate
 import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Flow
@@ -137,6 +138,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Steps
 import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Holes
 import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Triangles
 import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Ways
+import Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip3.Closed
 import Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime1.Cancel
 import Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime1.Discs
 import Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime1.Entire
@@ -155,6 +157,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Lowest
 import Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Pins
 import Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Schwarz
 import Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Ways
+import Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable3.Even
 import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Circle
 import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Coins
 import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Poles
@@ -163,6 +166,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Sine
 import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Holes
 import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Residues
 import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Trig
+import Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare3.Rays
 import Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Beta
 import Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Cosine
 import Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Cot
@@ -220,6 +224,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Averages
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Choice
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Hits
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Measure
+import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals3.Lengths
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.Block
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.KernelNorm
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.Pointwise

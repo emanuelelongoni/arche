@@ -49,7 +49,7 @@ test("a drawn function: averages, jumps, heat, the far half, and the saw", async
 test("a closed way: the prices, the turns and the regions, also through 0", async ({ page }) => {
   await open(page, "/read/dev.ana.complex.goursat.round-trip");
   await plates(page).getByRole("button", { name: "a figure of eight" }).click();
-  await expect(plates(page)).toContainText("the two parts cancel");
+  await expect(plates(page)).toContainText("The area with signs is 0 here");
   await expect(plates(page)).toContainText("The hole costs one full turn.");
 
   await open(page, "/read/dev.ana.complex.winding.never-a-half");
@@ -77,10 +77,21 @@ test("zeros and the leash, the way back, pins, corners and the way into a hole",
   await open(page, "/read/dev.ana.complex.open-mapping.pins-on-a-table");
   await plates(page).getByRole("button", { name: "Divide the edge evenly" }).click();
   await expect(plates(page)).toContainText("The largest product on the edge is 2.000.");
+  await slide(page, "Pin 1", "ArrowUp", 3);
+  await expect(page.getByRole("slider", { name: "Pin 1" })).toHaveAttribute("aria-valuetext", "10 degrees");
+  await expect(plates(page)).not.toContainText("The largest product on the edge is 2.000.");
 
   await open(page, "/read/dev.ana.complex.cauchy-formula.four-points");
   await slide(page, "Exponent", "ArrowRight", 2);
   await expect(plates(page)).toContainText("So they give the value of z0.");
+  await expect(plates(page)).toContainText("The corners are wrong.");
+  await slide(page, "Exponent", "ArrowRight", 1);
+  await slide(page, "The point z", "ArrowLeft", 12);
+  await slide(page, "The point z", "ArrowDown", 10);
+  await expect(plates(page)).toContainText("Right here, because both powers are 0 at 0.");
+  await slide(page, "The point z", "ArrowRight", 1);
+  await slide(page, "Exponent", "ArrowRight", 2);
+  await expect(plates(page)).toContainText("Wrong, but by too little to show");
 
   await open(page, "/read/dev.ana.complex.removable.mended-by-a-square");
   await slide(page, "Direction in degrees", "ArrowRight", 6);

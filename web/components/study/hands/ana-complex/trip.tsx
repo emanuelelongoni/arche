@@ -36,16 +36,16 @@ export default function Trip() {
             <dd>0</dd>
             <dt>for z̄</dt>
             <dd>
-              {S === 0 ? "0" : `2i · ${S < 0 ? `(${dec(S, 2)})` : dec(S, 2)}`}
+              {S === 0 ? "0" : `2i · ${S < 0 ? `(${dec(S, 3)})` : dec(S, 3)}`}
             </dd>
             <dt>
               for <sup>1</sup>⁄<sub>z</sub>
             </dt>
-            <dd>{n === null ? "nothing, the way runs through 0" : times(n, "2πi")}</dd>
+            <dd>{n === null ? "undefined: the way runs through 0" : times(n, "2πi")}</dd>
           </dl>
           <p className="big">{n === null ? "At 0 the function 1/z has no value." : n === 0 ? "The hole costs nothing here." : `The hole costs ${Math.abs(n) === 1 ? "one full turn" : `${Math.abs(n)} full turns`}${n < 0 ? ", clockwise" : ""}.`}</p>
           <p>
-            {S === 0 ? "The conjugate costs nothing either: the area has a sign, and here the two parts cancel. That does not give it an antiderivative." : S < 0 ? "The area counts as negative where one goes round it clockwise." : "Pull a corner a little. The price for the conjugate changes with the area. The price for 1/z does not, until the way runs over 0."}
+            {S === 0 ? "The area with signs is 0 here, so the conjugate costs nothing on this way. That does not give it an antiderivative." : S < 0 ? "The area counts as negative where one goes round it clockwise." : "Pull a corner a little. The price for the conjugate changes with the area. The price for 1/z does not, until the way runs over 0."}
           </p>
         </Said>
       </div>

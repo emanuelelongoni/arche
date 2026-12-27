@@ -51,11 +51,11 @@ export default function WayIn() {
               <path className="pl-way" d={through([polar(2.6, way / 360), polar(2.6 / d, way / 360)])} />
               <circle className="hole" cx={CX} cy={CY} r={6} />
               <circle className="pl-tip" cx={+at(polar(2.6 / d, way / 360)).split(" ")[0]} cy={+at(polar(2.6 / d, way / 360)).split(" ")[1]} r={5} />
-              <Hold svg={svg} p={polar(2.6, way / 360)} step={1e-4} kind="b" keep={(p) => polar(2.6, Math.round((Math.atan2(p[1], p[0]) * 36) / Math.PI) / 72)} set={(p) => own.set({ way: (Math.round((Math.atan2(p[1], p[0]) * 36) / Math.PI) * 5 + 360) % 360 })} label="Direction of the way in" />
+              <Hold svg={svg} p={polar(2.6, way / 360)} step={1e-4} turn={5} kind="b" keep={(p) => polar(2.6, Math.round((Math.atan2(p[1], p[0]) * 36) / Math.PI) / 72)} set={(p) => own.set({ way: (Math.round((Math.atan2(p[1], p[0]) * 36) / Math.PI) * 5 + 360) % 360 })} label="Direction of the way in" />
             </>
           )}
         </Plane>
-        <Plane label="The values on this way, in a disc whose rim is infinity">
+        <Plane label="The values on this way, in a disc whose rim is infinity" still>
           {() => (
             <>
               <circle className="pl-fill" cx={CX} cy={CY} r={R * 54} />

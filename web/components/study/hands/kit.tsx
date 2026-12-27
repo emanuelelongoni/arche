@@ -49,7 +49,7 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
 export const place = (svg: SVGSVGElement, e: { clientX: number; clientY: number }) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
 
 /** A point of a drawing that can be dragged, or moved with the arrow keys. `says` tells in words where it is, if one number does not. */
-export function Grip({ svg, x, y, now, says, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; says?: string; kind: "a" | "b"; label: string; move: (x: number, y: number) => void; nudge: (d: number, upright: boolean) => void }) {
+export function Grip({ svg, x, y, now, bounds, says, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; bounds?: [number, number]; says?: string; kind: "a" | "b"; label: string; move: (x: number, y: number) => void; nudge: (d: number, upright: boolean) => void }) {
   const held = useRef(false);
   const end = () => (held.current = false);
   return (
@@ -60,6 +60,8 @@ export function Grip({ svg, x, y, now, says, kind, label, move, nudge }: { svg: 
       tabIndex={0}
       aria-label={label}
       aria-valuenow={now}
+      aria-valuemin={bounds?.[0]}
+      aria-valuemax={bounds?.[1]}
       aria-valuetext={says}
       onPointerDown={(e: PointerEvent<SVGGElement>) => {
         held.current = true;

@@ -28,12 +28,12 @@ export default function Jump({ show = "sums" }: { show?: "sums" | "averages" }) 
         <i>N</i> = <Scrub value={N} min={1} max={100} px={6} label="N" on={(n) => own.set({ N: n })} />, and a point <i>x</i> that you keep: pull the ring.
       </p>
       <div className="duo duo--even">
-        <svg ref={svg} viewBox={`0 0 ${W} 260`} className="art art--square" role="img" aria-label="The saw to the right of its jump, and the sum">
+        <svg ref={svg} viewBox={`0 0 ${W} 260`} className="art art--square" role="group" aria-label="The saw to the right of its jump, and the sum">
           <path className="axis" d={`M14 236H${W - 14}`} />
           <path className="wv-old" d={`M${X(0)} ${Y(0.5)}L${X(0.25)} ${Y(0.25)}`} />
           <path className="wv-s" d={line((u) => sawSum(N, u, averages), X, 0.25)} />
           <path className="guide" d={`M${X(x)} 236V${Y(at)}`} />
-          <Grip svg={svg} x={X(x)} y={Y(at)} now={x} says={dec(x, 3)} kind="b" label="The point x" move={(p) => put((p - 14) / 1728)} nudge={(d) => put(x + d / 200)} />
+          <Grip svg={svg} x={X(x)} y={Y(at)} now={x} bounds={[0, 0.25]} says={dec(x, 3)} kind="b" label="The point x" move={(p) => put((p - 14) / 1728)} nudge={(d) => put(x + d / 200)} />
           <text x={X(0.125)} y={256}>
             0 ≤ x ≤ 0.25
           </text>

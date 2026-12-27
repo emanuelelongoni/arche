@@ -159,7 +159,7 @@ Let $F(z)$ be the integral of $f$ along the segment from $a$ to $z$. What does t
 The way from $a$ to $z$, to $z + h$ and straight back to $a$ costs nothing. (If the three points lie on a line, all steps cancel.) So $F(z + h) - F(z)$ is the integral along the short segment from $z$ to $z + h$. If $f$ had the constant value $f(z)$ there, this would be $f(z)\,h$. The absolute value of the error is at most $|h|$ times the largest value of $|f(w) - f(z)|$ on the segment. Divide by $h$: the error tends to $0$, because $f$ is continuous.
 :::
 
-It is the milometer once more. On the line there is one way from $a$ to $z$. In the plane there are many, and the triangles say that it does not matter.
+It is the milometer once more. On the line, whoever makes a detour from $a$ to $z$ goes back over the same ground, and the detour cancels. In the plane there are many ways, and the triangles say that it does not matter which one we take.
 
 :::atom ana.complex.primitive | An antiderivative on a disc
 Let $D$ be an open disc, and let $f$ be continuous on $D$, with the integral $0$ round every triangle in $D$. Then there is a holomorphic function $F$ on $D$ with $F' = f$. So the integral of $f$ along *every* closed path in $D$ is $0$.
@@ -198,9 +198,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - An integral along a path adds up steps, each multiplied by the value of the function at its place. Its absolute value is at most the largest value of $|f|$ times the length.
 - If there is an antiderivative, only the ends count.
-- $\bar z$ measures area. Near a point $f$ is almost $c + ah + b\bar h$, if it has a derivative as a map of the plane. A triangle is charged only for the part with $\bar h$, and a complex derivative forbids this part.
+- $\bar z$ measures area. Near a point $f$ is almost $c + ah + b\bar h$, if it has a derivative as a map of the plane. Of these three terms only $b\bar h$ costs anything on a triangle. A complex derivative makes $b = 0$, and then only the small remainder is left to estimate.
 - To show that a triangle costs nothing if the function is holomorphic on it and inside, follow the worst of its parts. Then a derivative at every single point is enough, and nothing about its continuity is needed.
-- If all triangles in a disc cost nothing, there is an antiderivative, and all closed paths in the disc cost nothing.
+- If all triangles in a disc cost nothing for a continuous function, it has an antiderivative there, and all closed paths in the disc cost nothing.
 - $\frac1z$ costs $2\pi i$ once round $0$, counterclockwise, however small the circle is.
 :::
 

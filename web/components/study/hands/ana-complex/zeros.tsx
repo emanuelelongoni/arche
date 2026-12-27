@@ -2,7 +2,7 @@
 
 import { Choose, kept, Scrub } from "../kit";
 import { dec } from "../numbers";
-import { least, moved, polar, product, size, turns, type Point } from "./loops";
+import { least, moved, polar, product, size, type Point } from "./loops";
 import { at, CX, CY, Hold, ONE, Plane, Said, through } from "./plane";
 
 const FIRST: Point[] = [[0.7, 0.6], [-0.9, 0.3], [0.2, -0.9], [1.9, 0.9]];
@@ -26,10 +26,13 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
     const s = r ? (2.75 * r ** (1 / k)) / most / r : 0;
     return [w[0] * s, w[1] * s];
   };
-  const [min, minDog] = [least(zeros, R), least(zeros, R, c)];
+  const min = least(zeros, R);
   const after = moved(zeros, c);
   const n = inside(zeros);
-  const m = Math.abs(turns(dog, [0, 0]) ?? 0);
+  // Both numbers are computed with rounding, so neither verdict is given too near its border.
+  const safe = size(c) < min - 1e-6;
+  const near = after.some((a) => Math.abs(size(a) - R) < 5e-3);
+  const m = inside(after);
   return (
     <>
       <p>{leash ? "Your zeros again. Now a constant c is added to the function: this is the dog, and c is the leash. Pull the ring to change it." : "Place the zeros of a polynomial f yourself, and make the disc larger or smaller. The point z goes once round the edge."}</p>
@@ -53,7 +56,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             </>
           )}
         </Plane>
-        <Plane label="The way of the values round 0">
+        <Plane label="The way of the values round 0" still>
           {() => (
             <>
               <path className="pl-way" d={`${through(values.map(short))}Z`} />
@@ -75,18 +78,18 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             <p className="big">
               {count(n)[0].toUpperCase() + count(n).slice(1)} inside, and f(z) goes {n ? (n === 1 ? "once" : `${n} times`) : "0 times"} round 0.
             </p>
-            <p>{n === 0 ? "The values may still run a long way. But they never go round 0." : n === k ? "All zeros are inside. A larger disc changes nothing any more." : "A zero outside makes f(z) swing to and fro, and adds no turn. Widen the disc until the edge passes over it."}</p>
+            <p>{n === 0 ? "The values may run round 0 for a while. But they turn back, and in the end no turn is left." : n === k ? "All zeros are inside. A larger disc changes nothing any more." : "A zero outside makes f(z) swing to and fro, and adds nothing in the end. Widen the disc until the edge passes over it."}</p>
           </>
         ) : (
           <>
             <p className="big">
-              |c| = {dec(size(c), 2)}, and |f| is at least {dec(min, 2)} at the edge. {size(c) < min ? `The leash is short enough: ${count(n)} before and after.` : "The leash is too long at some place."}
+              |c| = {dec(size(c), 2)}, and the smallest value of |f| at the edge is about {dec(min, 2)}. {safe ? `The leash is short enough: ${count(n)} before and after.` : size(c) > min + 1e-6 ? "The leash is too long at some place." : "So the leash just reaches the post."}
             </p>
             <p>
-              {size(c) < min
+              {safe
                 ? "The zeros have moved to the small rings, but none has passed the edge."
-                : minDog < 1e-3
-                  ? "And the dog runs into the post: a zero of f + c lies on the edge."
+                : near
+                  ? "Nothing is promised now. A zero of f + c is so near the edge that this calculation does not decide on which side."
                   : m === n
                     ? `Nothing is promised now. The count is still ${m}, but the theorem does not say so.`
                     : `Nothing is promised now. In fact the disc had ${count(n)}, and with c it has ${m}.`}

@@ -33,9 +33,9 @@ export default function Pins() {
               <path className="pl-dog" d={EDGE.map((t) => `M${at(polar(1, t), ONE)}L${at(polar(1 + (f(polar(1, t)) * long) / ONE, t), ONE)}`).join("")} />
               <path className="pl-ray" d={`M${at(polar(1, top), ONE)}L${at(polar(1 + (most * long) / ONE, top), ONE)}`} strokeWidth={4} />
               {all.map((p, i) => (
-                <Hold key={i} svg={svg} p={p} one={ONE} step={1e-4} keep={onEdge} set={([x, y]) => put(i, Math.atan2(y, x) / (2 * Math.PI))} label={`Pin ${i + 1}`} />
+                <Hold key={i} svg={svg} p={p} one={ONE} turn={1} step={1e-4} keep={onEdge} set={([x, y]) => put(i, Math.atan2(y, x) / (2 * Math.PI))} label={`Pin ${i + 1}`} />
               ))}
-              <Hold svg={svg} p={z} one={ONE} step={0.05} kind="b" keep={(p) => (size(p) > 0.95 ? polar(0.95, Math.atan2(p[1], p[0]) / (2 * Math.PI)) : p)} set={(p) => own.set({ z: p })} label="A point of the table" />
+              <Hold svg={svg} p={z} one={ONE} reach={0.95} step={0.05} kind="b" keep={(p) => (size(p) > 0.95 ? polar(0.95, Math.atan2(p[1], p[0]) / (2 * Math.PI)) : p)} set={(p) => own.set({ z: p })} label="A point of the table" />
             </>
           )}
         </Plane>
@@ -43,9 +43,9 @@ export default function Pins() {
           <p className="big">The largest product on the edge is {dec(most, 3)}.</p>
           <p>
             In the centre the product is 1, wherever the pins are. At your point it is {dec(f(z), 3)}
-            {f(z) > 1 ? ", more than in the centre, but less than somewhere on the edge" : ""}.
+            {Number(f(z).toFixed(3)) > 1 ? ", more than in the centre, but less than somewhere on the edge" : ""}.
           </p>
-          <p>{even ? "It is 2, and with this number of pins nobody can do better." : most < 2.05 ? "Very close to 2. Can you still get lower?" : "Can you get it below 2?"}</p>
+          <p>{even ? "The largest product on the edge is 2, and with this number of pins nobody can do better." : most < 2.05 ? "Very close to 2. Can you still get lower?" : "Can you get it below 2?"}</p>
           <p className="hands__acts">
             <button type="button" className="drill__link" onClick={() => own.set({ pins: pins.map((o, i) => (i < n ? now[0] + i / n : o)) })}>
               Divide the edge evenly

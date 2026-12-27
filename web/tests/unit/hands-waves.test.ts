@@ -127,3 +127,12 @@ test("bells: each transform is the integral of the one before, and the sums at t
     }
   for (const w of [0.3, 0.6, 1, 2]) for (const x of [0, 0.25, 0.5, 1]) near(wound(w, x) - w, error(w, x), 1e-9);
 });
+
+test("zeros on the border: the leash that just reaches, and moved zeros too near the edge", () => {
+  // f = z - (1.5 + 2i) and |c| = 1/2: the zero of f + c lies on the circle with the radius 3.
+  const [a, c]: Point[] = [[1.5, 2], [-0.3, -0.4]];
+  assert.ok(!(size(c) < least([a], 3) - 1e-6));
+  assert.ok(Math.abs(size(moved([a], c)[0]) - 3) < 5e-3);
+  // Both zeros of z² + 0.2 + 0.3i lie just outside the radius 0.6.
+  for (const z of moved([[0, 0], [0, 0]], [0.2, 0.3])) assert.ok(size(z) > 0.6 && size(z) - 0.6 < 5e-3);
+});

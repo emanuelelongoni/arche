@@ -12,7 +12,8 @@ body: |-
   By [[prob.codes.divergence]] (a) this is at least $0$, and it is $0$ only for $p=q$. For $p=q$ it is clearly $0$.
 
   *Step 2.* Part (b). We have $r_i\le1$, so $l_i\ge0$, and $2^{-l_i}\le r_i$. So the sum of the $2^{-l_i}$ is at most $1$, and there is a prefix code with these lengths. By the choice of $l_i$ we have $\log_2\frac1{r_i}\le l_i<\log_2\frac1{r_i}+1$. Multiply by $p_i$ and add. In the middle stands $L$, and
-  $$\sum_ip_i\log_2\frac1{r_i}=\sum_ip_i\log_2\frac1{p_i}+\sum_ip_i\log_2\frac{p_i}{r_i}=H(X)+D_2(p\,\|\,r).\ \blacksquare$$
+  $$\sum_ip_i\log_2\frac1{r_i}=\sum_ip_i\log_2\frac1{p_i}+\sum_ip_i\log_2\frac{p_i}{r_i}=H(X)+D_2(p\,\|\,r).$$
+  This gives both inequalities. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true

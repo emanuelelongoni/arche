@@ -66,5 +66,14 @@ def test_a_raised_reading(tmp_path):
     assert hands.check(text, tmp_path) == []
 
 
+def test_whether_the_mathematics_changed(tmp_path):
+    text = tmp_path / "x.md"
+    said = lambda word: text.write_text(f"---\nid: x\nmathematics-changed: {word}\n---\n") and hands.check(text, tmp_path)  # noqa: E731
+    assert [len(said(w)) for w in ("yes", "no", "perhaps")] == [0, 0, 1]
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x/mathematics.yaml").write_text("- id: m1\n  lean:\n    status: open\n")
+    assert [len(said(w)) for w in ("yes", "no")] == [0, 1]
+
+
 def test_the_library():
     assert hands.main() == 0

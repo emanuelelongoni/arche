@@ -6,6 +6,7 @@ commission: the reading "which-axes-map-prefer" of the inquiry "svd" in docs/pro
 checks: dev.lin.svd.axes.cross-on-rubber/checks/
 mathematics: dev.lin.svd.axes.cross-on-rubber/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -38,8 +38,7 @@ lemma mirror (a : V) (r : ℝ) (hr : 0 < r) (ha : a ⬝ᵥ a = r) :
     Fᵀ * F = 1 ∧ F.det = -1 ∧ ∀ x, F *ᵥ x = x - ((2/r)*(a ⬝ᵥ x)) • a := by
   have z : 2 / r * r = 2 := div_mul_cancel₀ _ hr.ne'
   refine ⟨?_,?_,?_⟩
-  · dsimp only
-    rw [transpose_sub,transpose_one,transpose_smul,transpose_vecMulVec,
+  · rw [transpose_sub,transpose_one,transpose_smul,transpose_vecMulVec,
       sub_mul,mul_sub,mul_sub,one_mul,one_mul,mul_one,smul_mul_assoc,mul_smul_comm,
       vecMulVec_mul_vecMulVec,ha,vecMulVec_smul,smul_smul (2/r) r,z]
     module
@@ -49,7 +48,9 @@ lemma mirror (a : V) (r : ℝ) (hr : 0 < r) (ha : a ⬝ᵥ a = r) :
     simp [det_fin_three,vecMulVec_apply,dotProduct,Fin.sum_univ_three]
     ring
   · intro x
-    rw [sub_mulVec,one_mulVec,smul_mulVec,vecMulVec_mulVec,smul_smul]
+    rw [sub_mulVec,one_mulVec,smul_mulVec,vecMulVec_mulVec]
+    ext i
+    simp [mul_assoc]
 
 lemma exchange {P : I → V} (reg : Regular P) (i j : I) (h : i ≠ j) :
     ∃ A u, Moves P (swap i j) A u ∧ A.det = -1 := by
@@ -81,3 +82,53 @@ lemma exchange {P : I → V} (reg : Regular P) (i j : I) (h : i ≠ j) :
   rw [swap_apply_of_ne_of_ne x y,s,show 2/r*(-r/2) = -1 by field_simp]
   unfold a
   module
+
+def edges (P : I → V) : M := Matrix.of (fun i j => (P j.succ - P 0) i)
+
+lemma full {P : I → V} (reg : Regular P) : (edges P).det ≠ 0 := by
+  obtain ⟨r,hr,w⟩ := reg
+  have e : (edges P)ᵀ * edges P = Matrix.of (fun i j : Fin 3 => if i = j then r else r/2) := by
+    ext i j
+    change (P i.succ - P 0) ⬝ᵥ (P j.succ - P 0) = if i = j then r else r/2
+    by_cases eq : i = j
+    · subst i; rw [ite_eq_left rfl]; exact w _ _ (Fin.succ_ne_zero j)
+    rw [ite_eq_right eq]
+    have a := w i.succ 0 (Fin.succ_ne_zero _)
+    have b := w j.succ 0 (Fin.succ_ne_zero _)
+    have c := w i.succ j.succ (by simpa using eq)
+    unfold d at *
+    rw [show P i.succ - P j.succ = P i.succ - P 0 - (P j.succ - P 0) by abel,
+      sub_dotProduct,dotProduct_sub,dotProduct_sub,a,b,dotProduct_comm (P j.succ-P 0)] at c
+    linarith
+  have k := congrArg Matrix.det e
+  rw [det_mul,det_transpose] at k
+  intro u
+  rw [u,zero_mul] at k
+  norm_num [det_fin_three] at k
+  nlinarith [pow_pos hr 3]
+
+lemma unique {P : I → V} (reg : Regular P) {σ : S} {A B : M} {u w : V}
+    (h : Moves P σ A u) (g : Moves P σ B w) : A = B := by
+  have e : A * edges P = B * edges P := by
+    ext i j
+    have eq := congrArg₂ (· - ·) ((h.2 j.succ).trans (g.2 j.succ).symm)
+      ((h.2 0).trans (g.2 0).symm)
+    simp only [add_sub_add_right_eq_sub,← mulVec_sub] at eq
+    exact congrFun eq i
+  simpa only [Matrix.mul_assoc,mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr (full reg)),mul_one]
+    using congrArg (· * (edges P)⁻¹) e
+
+lemma signed {P : I → V} (reg : Regular P) (σ : S) :
+    ∃ A u, Moves P σ A u ∧ A.det = ((sign σ : ℤˣ) : ℤ) := by
+  induction σ using swap_induction_on with
+  | one => exact ⟨1,0,by simp [Moves],by simp⟩
+  | swap_mul σ i j h ih =>
+    obtain ⟨A,u,a,d⟩ := exchange reg i j h
+    obtain ⟨B,w,b,f⟩ := ih
+    refine ⟨A*B,A *ᵥ w + u,⟨?_,?_⟩,?_⟩
+    · rw [transpose_mul,Matrix.mul_assoc,← Matrix.mul_assoc Aᵀ,a.1,one_mul,b.1]
+    · intro k
+      rw [← mulVec_mulVec, ← add_assoc, ← mulVec_add,b.2,a.2]
+      rfl
+    · rw [det_mul,d,f,map_mul,sign_swap h]
+      simp

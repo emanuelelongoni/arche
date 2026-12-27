@@ -4,6 +4,7 @@ title: Can one see that a factor occurs twice without finding it?
 status: draft
 commission: the reading "how-repeated-factors-removed" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.multiple.remove.nobody-looked/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,6 +32,11 @@ We want to use this over every field, also where there is no graph. So we define
 $$\begin{aligned} f &= a_nX^n + \cdots + a_1X + a_0 , \\ f' &= na_nX^{n - 1} + \cdots + 2a_2X + a_1 . \end{aligned}$$
 
 Here $n a_n$ means $a_n + \cdots + a_n$ with $n$ terms. No limit is needed. The product rule is still true.
+
+:::aloud
+$f'$ | f prime
+$na_n$ | n times a n
+:::
 
 :::atom ring.multiple.product | The product rule
 For polynomials $g$ and $h$ over a field, $(gh)' = g'h + gh'$. The derivative does not change if one takes the coefficients as elements of a larger field.
@@ -82,6 +88,8 @@ Do it for $f = X^3 - X^2$. Which polynomial remains?
 $f' = 3X^2 - 2X = X(3X - 2)$. The common divisor is $X$, and $f/X = X^2 - X = X(X - 1)$. The roots $0$ and $1$ remain, each once.
 :::
 
+::live ring-common/own-remove
+
 For whole numbers this is different. The coefficients of a polynomial give its derivative at once, before one knows any factor. One can also define a derivative of a whole number that satisfies the product rule. But the usual definition begins with the prime factors, so it does not help to find them.
 
 :::recall guess
@@ -116,6 +124,8 @@ For $X^2 + pX + q$ it is $p^2 - 4q$, and for $X^3 + pX + q$ it is $-4p^3 - 27q^2
 
 For $p = -3$ the last formula gives $108 - 27q^2$, which is $0$ for $q = \pm2$, as we found.
 
+::live ring-common/own-touch
+
 ## What goes wrong modulo a prime
 
 In characteristic $0$ only constants have the derivative $0$. In characteristic $p$ this is false.
@@ -134,6 +144,8 @@ Let $K$ be a finite field of characteristic $p$.
 - For a polynomial $f$ over $K$ we have $f' = 0$ if and only if $f = g^p$ for some polynomial $g$ over $K$.
 - Let $f' \ne 0$, and let $D$ be a greatest common divisor of $f$ and $f'$. Then $f/D$ is, up to a constant, the product of those irreducible factors of $f$, each once, that occur in $f$ with an exponent not divisible by $p$.
 :::
+
+::live ring-common/own-remove over=prime
 
 :::pause
 Prove the first statement. *Hint:* in characteristic $p$ [the $p$-th power of a sum is the sum of the $p$-th powers][^sum]. Why is every element of a finite field a $p$-th power?

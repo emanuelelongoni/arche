@@ -56,6 +56,10 @@ $g - 1$ has degree $d$, so it has at most [$d$ zeros][^zeros]. The same holds fo
 
 Now let $f = gh$ have degree $n$, where neither factor is $\pm1$. Where $\lvert f(m) \rvert$ is a prime number, $g(m)$ or $h(m)$ is $\pm1$. If a factor is constant, it never has the value $\pm1$. So this happens for at most $2 \deg g + 2 \deg h = 2n$ integers $m$.
 
+:::aloud
+$\lvert f(m) \rvert$ | the absolute value of f at m
+:::
+
 :::atom ring.factoring.prime-values | More than $2n$ prime values
 Let $f$ be a polynomial with integer coefficients of degree $n \ge 1$. If $\lvert f(m) \rvert$ is a prime number for more than $2n$ integers $m$, then $f$ is irreducible.
 :::
@@ -112,10 +116,6 @@ So a factor of positive degree is not $\pm1$ at $10$. A constant factor other th
 
 :::atom ring.factoring.prime-digits | The digits of a prime number
 Let $r$ be a prime number with at least two digits in base $10$, and let $a_n, \dots, a_1, a_0$ be its digits, so that $r = a_n \cdot 10^n + \cdots + a_1 \cdot 10 + a_0$ and $a_n \ne 0$. Then $a_nX^n + \cdots + a_1X + a_0$ is irreducible in $\mathbb{Z}[X]$, the ring of polynomials with integer coefficients.
-:::
-
-:::aloud
-$\mathbb{Z}[X]$ | Z X
 :::
 
 The converse is false. $X^2 + 2$ is irreducible, since no number except $\pm1$ can be taken out and there is no real zero. But $102$ is even.

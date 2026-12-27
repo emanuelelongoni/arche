@@ -4,6 +4,7 @@ title: Do two polynomials share a root, if nobody can find the roots?
 status: draft
 commission: the reading "when-two-polynomials-share-root" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.roots.resultant.nobody-finds-them/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,8 @@ Let $K$ be a field, and let $f$ and $g$ be polynomials with coefficients in $K$,
 :::
 
 So the common roots of $f$ and $g$ are the roots of $d$.
+
+::live ring-common/own-meet
 
 ## A larger field changes nothing
 
@@ -129,6 +132,10 @@ Let $f$ and $g$ be polynomials over a field $K$ of the degrees $m, n \ge 1$. The
 It is $0$ if and only if $f$ and $g$ have a common factor of positive degree.
 :::
 
+:::aloud
+$\deg u < n$ | the degree of u is less than n
+:::
+
 If $f$ and $g$ have integer coefficients, the matrix has integer entries, and the resultant is an integer $\rho$. Now take everything modulo $p$. If $p$ does not divide the leading coefficients, [the degrees remain, and the matrix modulo $p$ is the matrix for the polynomials modulo $p$][^lead]. So the resultant modulo $p$ is the remainder of $\rho$.
 
 [^lead]: If $p$ divides a leading coefficient, a degree falls, or a polynomial becomes $0$ altogether. Then the matrix modulo $p$ need not belong to the polynomials modulo $p$, and one has to look at these directly. A prime that divides $\rho$ may still be no meeting prime. For $2X + 1$ and $2X + 3$ the resultant is $4$, and modulo $2$ both are the constant $1$.
@@ -140,6 +147,8 @@ Let $f$ and $g$ have integer coefficients and positive degrees, and let $\rho$ b
 - If $p$ divides neither of the leading coefficients, the converse is true as well.
 - $\rho = 0$ if and only if $f$ and $g$ have a common complex root.
 :::
+
+::live ring-common/own-meet show=primes
 
 :::pause
 Why are there $u$ and $v$ with *integer* coefficients and $uf + vg = \rho$? *Hint:* for every square matrix $M$ with integer entries there is [a matrix $M'$ with integer entries][^adj] and $MM' = (\det M) \cdot E$, where $E$ is the unit matrix.

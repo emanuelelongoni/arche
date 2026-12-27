@@ -34,10 +34,6 @@ Let $R$ be an integral domain. For all polynomials $f, g \ne 0$ with coefficient
 
 So over an integral domain $X$ is no product of two nonunits. For the same reason [the units of $R[X]$ are the units of $R$][^units].
 
-:::aloud
-$R[X]$ | R X
-:::
-
 [^units]: If $fg = 1$, both degrees are $0$. Here $R[X]$ is the ring of the polynomials with coefficients in $R$.
 
 Modulo $6$ we have to look more carefully. Is $3X + 4$ perhaps a unit?
@@ -68,6 +64,10 @@ Compare with your guess.
 If a ring consists of two sheets, $X$ is a product. Is this the only way? Suppose that $X = fg$ over some commutative ring $R$ with $1 \ne 0$. We look for the sheets in the coefficients.
 
 Two sheets can be recognised by an element that is $1$ on one of them and $0$ on the other. Such an element is equal to its own square. [An element $e$ with $e^2 = e$][^idem] is called *idempotent*. The elements $0$ and $1$ are always idempotent, and if $e$ is, so is $1 - e$.
+
+:::aloud
+$e^2 = e$ | e squared equals e
+:::
 
 [^idem]: [What inside a ring shows that it is a product?](/read/dev.ring.splitting.idempotent.one-element) If $e$ is idempotent, $R$ splits into the multiples of $e$ and the multiples of $1 - e$.
 

@@ -4,6 +4,7 @@ title: Can fractions help to factor an integer polynomial?
 status: draft
 commission: the reading "what-content-polynomial-carry" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.content.descend.hidden-six/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -41,6 +42,10 @@ The *content* of a polynomial with whole coefficients that is not $0$ is the gre
 Let $R$ be an [integral domain][^domain]. A polynomial with coefficients in $R$ is **primitive** if only units of $R$ divide all its coefficients. A polynomial over $\mathbb{Z}$ is primitive exactly if it is not $0$ and has the content $1$.
 :::
 
+:::aloud
+$\mathbb{Z}$ | Z, the ring of the integers
+:::
+
 [^domain]: A commutative ring with $1 \ne 0$ in which a product is $0$ only if a factor is. A *unit* is an element with an inverse in the ring.
 
 The content can be taken out, and what remains is primitive: $20X^2 - 30X + 50 = 10(2X^2 - 3X + 5)$. With fractions one can do the same.
@@ -71,6 +76,8 @@ The same works for every prime $p$, and one can say it without a sum. Replace al
 
 In particular, if a whole number other than $\pm1$ divides all coefficients of a product, so does one of its prime factors $p$, and then $p$ divides all coefficients of one factor.
 
+::live ring-content/own-table
+
 [^mod]: The numbers $0, 1, \dots, p - 1$ are added and multiplied like hours on a clock with $p$ hours. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 :::atom ring.content.gauss | Gauss's lemma
@@ -90,6 +97,8 @@ Let $f$ and $g$ be polynomials with whole coefficients, and let $g$ be primitive
 :::
 
 This explains the opening. $3X + 2$ is primitive. If $\tfrac16h \cdot (3X + 2)$ has whole coefficients, then so has $\tfrac16h$. So all coefficients of $h$ are whole multiples of $6$.
+
+::live ring-content/own-hidden
 
 ## What this says about factors
 

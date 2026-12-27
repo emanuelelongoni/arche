@@ -4,10 +4,15 @@ title: Why does unique factorisation survive one more variable?
 status: draft
 commission: the reading "why-unique-factorisation-pass-polynomials" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.content.inheritance.two-kinds/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
 Let $\mathbb{Z}[X]$ be the ring of all polynomials with integer coefficients. In it $2$ and $X$ have nothing in common: only $1$ and $-1$ divide both of them.
+
+:::aloud
+$\mathbb{Z}[X]$ | Z X
+:::
 
 For two integers without a common divisor other than $\pm1$, such as $5$ and $7$, one can always write $1$ as a combination, $1 = 3 \cdot 5 - 2 \cdot 7$. Here this is impossible. In $2f + Xg$, with $f$ and $g$ in $\mathbb{Z}[X]$, the constant coefficient is $2f(0)$, an even number. It is never $1$.
 
@@ -45,6 +50,10 @@ A generator would divide $2$ and $X$, so it would be $\pm1$. But $1$ is not in t
 
 So in $\mathbb{Z}[X]$ one cannot divide with remainder by every polynomial. And the polynomials with rational coefficients, which we call $\mathbb{Q}[X]$, forget the prime numbers. We shall need both rings.
 
+:::aloud
+$\mathbb{Q}[X]$ | Q X
+:::
+
 ## Two kinds of irreducible elements
 
 Recall that a polynomial with integer coefficients is *primitive* if no prime number divides all its coefficients. We need [two facts][^gauss] about such polynomials.
@@ -75,6 +84,8 @@ So there are two kinds of irreducible elements: up to sign they are the prime nu
 
 Our example $6X^2 + 30X + 36$ consists of the lines $2$ and $3$ and the curves $X + 2$ and $X + 3$.
 
+::live ring-content/own-lines
+
 ::drills kinds
 
 ## Both kinds are prime
@@ -87,6 +98,10 @@ The first kind is Gauss's lemma. A prime number $p$ divides a polynomial exactly
 
 :::atom ring.content.prime-constant | Prime numbers stay prime
 Let $R$ be an integral domain and $r$ a prime element of $R$. Then the constant $r$ is prime in $R[X]$.
+:::
+
+:::aloud
+$R[X]$ | R X
 :::
 
 For the second kind let $f$ be primitive and irreducible in $\mathbb{Q}[X]$. Let $f$ divide $gh$, where $g$ and $h$ have integer coefficients.

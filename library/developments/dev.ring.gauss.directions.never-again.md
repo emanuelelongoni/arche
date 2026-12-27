@@ -4,6 +4,7 @@ title: If one turns again and again by the angle of $a+bi$, does one ever look i
 status: draft
 commission: the reading "which-angles-never-close" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.directions.never-again/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -102,6 +103,11 @@ What does a prime factor do to the direction?
 - Multiplication by $i$ is a quarter of a turn, and every unit is a power of $i$. And $1 + i$ gives an eighth. As $(1 + i)^2 = 2i$, the units have the directions of powers of $1 + i$, so [there are eight directions][^rays] here in all.
 - For a prime number $p$ with the remainder $1$ modulo $4$ we choose one of its two factors and call it $\pi_p$. Let $\pi_5 = 2 + i$, $\pi_{13} = 3 + 2i$, $\pi_{17} = 4 + i$, and for the others any choice will do. The other factor is the mirror image $\overline{\pi_p}$. It has the same angle with the other sign, since $\pi_p \overline{\pi_p} = p$ is positive. So it has the direction of $\pi_p^{-1}$.
 
+:::aloud
+$\pi_p$ | pi sub p
+$\overline{\pi_p}$ | pi sub p, bar
+:::
+
 [^rays]: ![rays]
   On the left the directions of the powers of $1 + i$. On the right those of the first forty powers of $2 + i$. No two of these are equal.
 
@@ -131,11 +137,15 @@ So no prime occurs in $w$, and all $n_p$ are $0$. Then $(1 + i)^e$ is positive, 
 
 So each prime number has said what it can say about directions. [The number $3$ says nothing. The number $2$ gives an eighth of a turn. The number $5$ gives an angle that never closes, and so does $13$, and no combination of the two closes either.][^table]
 
+::live ring-turns/own-both
+
 [^table]: *Three kinds of prime numbers, three effects.* They are those that stay prime, the number $2$ with its two associated factors, and those with two factors that are not associated.
 
 And the first question can be answered for the angle of every grid point other than $0$. The $n$-th power of a direction has the exponents $n \cdot n_p$. It is the first direction for some $n \ge 1$ only if all $n_p$ are $0$. Then it is one of the eight directions of the powers of $1 + i$, and these come back after at most eight turns.
 
 *If one turns again and again by the angle of $a + bi$, one looks in the first direction again exactly if $a + bi$ lies on an axis or on a diagonal.*
+
+::live ring-turns/own-turns
 
 :::recall guess
 It never happens. And now the same is known for three steps forward and two to the left, or for $1000$ steps and one.

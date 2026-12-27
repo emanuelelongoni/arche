@@ -4,6 +4,7 @@ title: How does one check a factorisation in many variables without multiplying 
 status: draft
 commission: the reading "which-values-determine-polynomial" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.poly.grid.put-in-numbers/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,7 +43,13 @@ So the zeros can be many, but they lie on something thin. In a square grid of po
 Let $K$ be a field, $S$ a finite nonempty set of elements of $K$, and $f \ne 0$ a polynomial in $n \ge 1$ letters with coefficients in $K$ and of total degree $d$. Then at most $d \cdot \lvert S \rvert^{n - 1}$ of the $\lvert S \rvert^n$ points with all coordinates in $S$ are zeros of $f$.
 :::
 
+:::aloud
+$\lvert S \rvert$ | the number of elements of S
+:::
+
 So a random point of the grid is a zero with a probability of at most $\tfrac d{\lvert S \rvert}$. In the opening this is $\tfrac{100}{10000}$.
+
+::live ring-grid/own-rare
 
 :::pause
 You repeat the test with new random numbers, independent of the first. How large is the probability that a false claim passes both tests? What have you proved if the claim passes ten tests? What if it fails one?

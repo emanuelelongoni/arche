@@ -4,10 +4,16 @@ title: Must one be able to divide in order to have one generator?
 status: draft
 commission: the reading "how-division-with-remainder-make" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.euclid.nineteen-principal.double-the-quotient/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
 Let $\theta = \tfrac12(1 + \sqrt{-19})$. It satisfies [$\theta^2 = \theta - 5$][^half]. Let $R$ be the ring of all numbers $a + b\theta$ with integers $a$ and $b$.
+
+:::aloud
+$\theta$ | theta
+$\sqrt{-19}$ | the square root of minus nineteen
+:::
 
 [^half]: That is why the half is allowed: $\theta$ is a zero of a polynomial with integer coefficients and leading coefficient $1$. [Which numbers deserve to be called whole?](/read/dev.nt.whole.powers.which-numbers-are-whole)
 
@@ -125,6 +131,8 @@ In this row the points of $R$ have the distance $1$ from each other. So there is
 $$\begin{aligned} \lvert 2z - \delta \rvert^2 &< \tfrac14 + \tfrac{19}4 \cdot 0.22^2 \\ &< 0.48 . \end{aligned}$$
 
 We take $z = \tfrac ba$ and a $\delta$ that fits to it. Then $2b - \delta a = (2z - \delta)a$ has a smaller norm than $a$. This is a combination of $a$ and $b$, with the factor $2$ at $b$.
+
+::live ring-near/own-quotient ring=nineteen
 
 :::pause
 Are we finished? What if $2b - \delta a = 0$? Look at the example $a = 2$ and $b = \theta$.

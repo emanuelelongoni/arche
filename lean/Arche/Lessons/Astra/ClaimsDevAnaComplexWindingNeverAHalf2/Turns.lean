@@ -24,15 +24,17 @@ lemma unit (t) : ‖circle t‖ = 1 := by simp [circle,P,norm_exp]
 lemma sm : ContDiff ℝ ∞ circle := (ofRealCLM.contDiff.mul contDiff_const).cexp
 lemma ends : circle 1 = circle 0 := by simp [circle,P,exp_two_pi_mul_I]
 
+def f : ℝ → ℂ := fun t => 1 + 1 / (2 * circle t ^ 3)
+lemma hf (t) : f t ∈ slitPlane := mem_slitPlane_of_norm_lt_one (z := 1 / (2 * circle t ^ 3)) (by norm_num [unit])
+lemma cf : Continuous f := by
+  unfold f
+  have c := sm.continuous
+  have hn : ∀ t : ℝ, circle t ≠ 0 := fun t => exp_ne_zero _
+  fun_prop (disch := intro t; exact mul_ne_zero two_ne_zero (pow_ne_zero 3 (hn t)))
 lemma first : turns (fun t => circle t ^ 3 + 1/2) 3 := by
-  let f := fun t => 1 + 1 / (2 * circle t ^ 3)
-  have hf (t) : f t ∈ slitPlane := mem_slitPlane_of_norm_lt_one (z := 1 / (2 * circle t ^ 3)) (by norm_num [unit])
-  have cf : Continuous f := continuous_const.add
-    (continuous_const.div (continuous_const.mul (sm.continuous.pow 3)) (fun t =>
-      mul_ne_zero two_ne_zero (pow_ne_zero 3 (show circle t ≠ 0 from exp_ne_zero _))))
   refine compute (fun t => circle t ^ 3 + 1/2) ((sm.pow 3).add contDiff_const)
     (fun t => 3 * ((t:ℂ) * P) + log (f t)) ?_ ?_ (by simp [ends]) 3 ?_
-  · exact Continuous.add (by fun_prop) (cf.clog hf)
+  · exact Continuous.add ((continuous_const.mul (continuous_ofReal.mul continuous_const))) (cf.clog hf)
   · intro t
     rw [exp_add,exp_log (slitPlane_ne_zero (hf t)),
       show exp (3 * ((t:ℂ) * P)) = circle t ^ 3 by
@@ -41,13 +43,12 @@ lemma first : turns (fun t => circle t ^ 3 + 1/2) 3 := by
     unfold f
     have hn : circle t ≠ 0 := exp_ne_zero _
     field_simp
-    ring
   · simp [f,ends]
 lemma second : turns (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) (-1) := by
   refine compute (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) ((sm.pow 2).mul ((conjCLE.contDiff.comp sm).pow 3))
-      (fun t => -((t:ℂ) * P)) (by fun_prop) ?_ (by simp [ends]) (-1) ?_
+      (fun t => -((t:ℂ) * P)) ((continuous_ofReal.mul continuous_const).neg) ?_ (by simp [ends]) (-1) ?_
   · intro t
-    have c : conj ((↑(t:ℝ):ℂ) * P) = -((t:ℂ) * P) := by simp [P]
+    have c : conj ((↑(t:ℝ):ℂ) * P) = -((t:ℂ) * P) := by simp [P,map_ofNat]
     simp only [circle,← exp_conj,c,exp_neg]
     field_simp
   · simp

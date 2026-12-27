@@ -44,7 +44,7 @@ export default function OwnFunction() {
         <path className="axis" d={`M${X(0)} 230H${X(1)}`} />
         <path className="graph" d={`M${at.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />
         {at.map((v, i) => (
-          <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} kind={bad?.includes(i) ? "b" : "a"} label={`The value at ${FRACTION[i]}`} move={(_, py) => set(i, (230 - py) / UP)} nudge={(d) => set(i, v + d / 2)} />
+          <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={4} kind={bad?.includes(i) ? "b" : "a"} label={`The value at ${FRACTION[i]}`} move={(_, py) => set(i, (230 - py) / UP)} nudge={(d) => set(i, v + d / 2)} />
         ))}
         {FRACTION.map((n, i) => (
           <text key={n} x={X(i / 4)} y={284}>

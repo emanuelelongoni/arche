@@ -48,7 +48,7 @@ export default function OwnClimb() {
           ))}
           {inner.map((h, i) => {
             const who = i < 2 ? 0 : 1;
-            return <Grip key={i} svg={svg} x={X(who, (i % 2) + 1)} y={Y(h)} now={h} kind="b" label={`Height of the ${who ? "second" : "first"} way at ${(i % 2) + 1}`} move={(_, y) => pull(i, (FOOT - y) / UP)} nudge={(d) => step(i, d)} />;
+            return <Grip key={i} svg={svg} x={X(who, (i % 2) + 1)} y={Y(h)} now={h} min={0.25} max={2.75} kind="b" label={`Height of the ${who ? "second" : "first"} way at ${(i % 2) + 1}`} move={(_, y) => pull(i, (FOOT - y) / UP)} nudge={(d) => step(i, d)} />;
           })}
           {([0, 1] as const).map((who) => (
             <circle key={who} className="climb__who" cx={X(who, now[who])} cy={Y(at(ways[who], now[who])) - 9} r={9} />

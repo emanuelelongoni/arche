@@ -36,9 +36,9 @@ export default function OwnReturn() {
           if (Math.abs(v) > 2.6) return null;
           return <circle key={n} className={lo < v && v < hi ? "term" : "far-off"} opacity={n < i ? 0.3 : 1} cx={X(n)} cy={Y(v)} r={n === back ? 8 : 4.5} />;
         })}
-        <Grip svg={svg} x={22} y={Y(x)} now={x} says={dec(x)} kind="a" label="The point x" move={(_, py) => to({ x: (MID - py) / S })} nudge={(d) => to({ x: x + d / 20 })} />
-        <Grip svg={svg} x={W - 14} y={Y(hi)} now={e} says={`${dec(e)} on both sides`} kind="b" label="The edge of U" move={(_, py) => to({ e: (MID - py) / S - x })} nudge={(d) => to({ e: e + d / 50 })} />
-        <Grip svg={svg} x={X(i) - 7} y={334} now={i} kind="b" label="The stage i" move={(px) => to({ i: (px - 33) / 14.5 })} nudge={(d) => to({ i: i + d })} />
+        <Grip svg={svg} x={22} y={Y(x)} now={x} min={-2} max={2} says={dec(x)} kind="a" label="The point x" move={(_, py) => to({ x: (MID - py) / S })} nudge={(d) => to({ x: x + d / 20 })} />
+        <Grip svg={svg} x={W - 14} y={Y(hi)} now={e} min={0.02} max={1} says={`${dec(e)} on both sides`} kind="b" label="The edge of U" move={(_, py) => to({ e: (MID - py) / S - x })} nudge={(d) => to({ e: e + d / 50 })} />
+        <Grip svg={svg} x={X(i) - 7} y={334} now={i} min={1} max={COUNT} kind="b" label="The stage i" move={(px) => to({ i: (px - 33) / 14.5 })} nudge={(d) => to({ i: i + d })} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
         <p className="big">{back === null ? `After the stage ${i} it never comes back into U.` : away === null ? `From the stage ${i} on it is always in U.` : back === i ? `At the stage ${i} it is in U, but it will leave again.` : `After the stage ${i} it comes back into U, at the stage ${back}.`}</p>

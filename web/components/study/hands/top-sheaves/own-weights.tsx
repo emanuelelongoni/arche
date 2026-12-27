@@ -58,7 +58,7 @@ export default function OwnWeights() {
           <path key={i} className={`hand hand--${i}`} d={curve(i, () => ROW[i])} />
         ))}
         {ends.map((e, j) => (
-          <Grip key={j} svg={svg} x={X(e)} y={ROW[ARC[j]]} now={e} says={`${e} degrees`} kind={j % 2 ? "a" : "b"} label={NAMES[j]} move={(x) => to(j, (x / W) * 360)} nudge={(d) => to(j, e + 2 * d)} />
+          <Grip key={j} svg={svg} x={X(e)} y={ROW[ARC[j]]} now={e} min={(j ? ends[j - 1] : 0) + 12} max={(j < 5 ? ends[j + 1] : 360) - 12} says={`${e} degrees`} kind={j % 2 ? "a" : "b"} label={NAMES[j]} move={(x) => to(j, (x / W) * 360)} nudge={(d) => to(j, e + 2 * d)} />
         ))}
       </svg>
       <p>From above: the three averages g, their common direction, the weights, and the arcs. The ends of the picture are the same place.</p>

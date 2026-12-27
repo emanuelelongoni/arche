@@ -30,7 +30,7 @@ export default function OwnJoint() {
         <path className="graph" d={`M0 ${Y(at[0])}L${line(0)}`} />
         <path className="graph" d={`M${line(3)}L${W} ${Y(at[5])}`} />
         {at.map((v, i) => (
-          <Grip key={i} svg={svg} x={X(place(i))} y={Y(v)} now={v} kind={i === 2 || i === 3 ? (has[i - 2] ? "a" : "b") : "a"} label={i === 2 ? "Where the left curve comes to 2" : i === 3 ? "Where the right curve comes to 2" : `The value at ${place(i)}`} move={(_, py) => set(i, (270 - py) / 60)} nudge={(d) => set(i, v + d / 4)} />
+          <Grip key={i} svg={svg} x={X(place(i))} y={Y(v)} now={v} min={0} max={4} kind={i === 2 || i === 3 ? (has[i - 2] ? "a" : "b") : "a"} label={i === 2 ? "Where the left curve comes to 2" : i === 3 ? "Where the right curve comes to 2" : `The value at ${place(i)}`} move={(_, py) => set(i, (270 - py) / 60)} nudge={(d) => set(i, v + d / 4)} />
         ))}
         {[0, 1, 2, 3, 4].map((x) => (
           <text key={x} x={X(x)} y={314}>

@@ -45,7 +45,7 @@ export default function OwnFriends() {
         <path className="hand hand--0" opacity={0.45} d={line(0, 360)} />
         {SECTORS.map(([a, b], k) => {
           const m = (a + b) / 2;
-          return <Grip key={k} svg={svg} x={X(m)} y={Y(written(which, n, k, m))} now={n[k]} says={`${signed(n[k])} turns added`} kind="a" label={`The numbers of the ${WHO[k]} friend`} move={(_, y) => put(k, (212 - y) / TURN - FIELDS[which].lift(m) / 360)} nudge={(d) => put(k, n[k] + d)} />;
+          return <Grip key={k} svg={svg} x={X(m)} y={Y(written(which, n, k, m))} now={n[k]} min={-2} max={2} says={`${signed(n[k])} turns added`} kind="a" label={`The numbers of the ${WHO[k]} friend`} move={(_, y) => put(k, (212 - y) / TURN - FIELDS[which].lift(m) / 360)} nudge={(d) => put(k, n[k] + d)} />;
         })}
         {[0, 90, 180, 270].map((t) => (
           <text key={t} x={X(t)} y={390}>

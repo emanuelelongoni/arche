@@ -33,7 +33,7 @@ export default function TwoTasks() {
           <text x={CX + u * S + 20} y={CY - v * S - 10} className="cap">
             a
           </text>
-          <Grip svg={svg} x={CX + u * S} y={CY - v * S} now={u} says={`${dec(d)} ε away from x`} kind="a" label="The point a" move={(px, py) => go((px - CX) / S, (CY - py) / S)} nudge={(k, up) => (up ? go(u, v + k / 50) : go(u + k / 50, v))} />
+          <Grip svg={svg} x={CX + u * S} y={CY - v * S} now={u} min={-1.1} max={1.1} says={`${dec(d)} ε away from x`} kind="a" label="The point a" move={(px, py) => go((px - CX) / S, (CY - py) / S)} nudge={(k, up) => (up ? go(u, v + k / 50) : go(u + k / 50, v))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p className="big">{reaches && stays ? "It does both." : reaches ? "It reaches back to x, but it leaves the large ball." : stays ? "It stays inside, but it does not reach back to x." : "It does neither."}</p>

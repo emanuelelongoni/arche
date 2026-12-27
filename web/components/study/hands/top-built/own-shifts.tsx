@@ -44,8 +44,8 @@ export default function OwnShifts() {
           </text>
         ))}
         <path className="axis" d={`M${X(x)} 34V62M${X(y)} 34V62`} />
-        <Grip svg={svg} x={X(x)} y={26} now={x / UNIT} says={dec(x / UNIT)} kind="a" label="The number x" move={(p) => pull(0, ((p - W / 2) / S) * UNIT)} nudge={(d) => pull(0, x + (d * UNIT) / 100)} />
-        <Grip svg={svg} x={X(y)} y={26} now={y / UNIT} says={dec(y / UNIT)} kind="b" label="The number y" move={(p) => pull(1, ((p - W / 2) / S) * UNIT)} nudge={(d) => pull(1, y + (d * UNIT) / 100)} />
+        <Grip svg={svg} x={X(x)} y={26} now={x / UNIT} min={-1.1} max={1.1} says={dec(x / UNIT)} kind="a" label="The number x" move={(p) => pull(0, ((p - W / 2) / S) * UNIT)} nudge={(d) => pull(0, x + (d * UNIT) / 100)} />
+        <Grip svg={svg} x={X(y)} y={26} now={y / UNIT} min={-1.1} max={1.1} says={dec(y / UNIT)} kind="b" label="The number y" move={(p) => pull(1, ((p - W / 2) / S) * UNIT)} nudge={(d) => pull(1, y + (d * UNIT) / 100)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p className="big">{gap < 1e-6 ? "One orbit. The two numbers are glued." : `Two orbits. The room for each is ${dec(gap / 2 / UNIT, 3)}.`}</p>

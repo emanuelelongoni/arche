@@ -54,12 +54,12 @@ export default function OwnCurve() {
             );
           })}
           {[lo, hi].map((v, i) => (
-            <Grip key={i} svg={svg} x={24} y={Y(v)} now={v} kind="b" label={i ? "The upper edge of V" : "The lower edge of V"} move={(_, py) => edge(i as 0 | 1, (BASE - py) / 76)} nudge={(d) => edge(i as 0 | 1, v + d / 10)} />
+            <Grip key={i} svg={svg} x={24} y={Y(v)} now={v} min={i ? half(lo + 0.2) : 0} max={i ? 4 : half(hi - 0.2)} kind="b" label={i ? "The upper edge of V" : "The lower edge of V"} move={(_, py) => edge(i as 0 | 1, (BASE - py) / 76)} nudge={(d) => edge(i as 0 | 1, v + d / 10)} />
           ))}
           {c.at.map((v, i) => (
-            <Grip key={i} svg={svg} x={X(i)} y={Y(v)} now={v} kind="a" label={`The value at ${i}`} move={(_, py) => height(i)(py)} nudge={(d) => height(i)(BASE - (v + d / 10) * 76)} />
+            <Grip key={i} svg={svg} x={X(i)} y={Y(v)} now={v} min={0} max={4} kind="a" label={`The value at ${i}`} move={(_, py) => height(i)(py)} nudge={(d) => height(i)(BASE - (v + d / 10) * 76)} />
           ))}
-          {c.torn && <Grip svg={svg} x={X(2)} y={Y(c.after)} now={c.after} kind="b" label="The height just after 2" move={(_, py) => put({ ...c, after: half((BASE - py) / 76) })} nudge={(d) => put({ ...c, after: half(c.after + d / 10) })} />}
+          {c.torn && <Grip svg={svg} x={X(2)} y={Y(c.after)} now={c.after} min={0} max={4} kind="b" label="The height just after 2" move={(_, py) => put({ ...c, after: half((BASE - py) / 76) })} nudge={(d) => put({ ...c, after: half(c.after + d / 10) })} />}
           <text x={W - 26} y={(Y(lo) + Y(hi)) / 2 + 7} className="cap">
             V
           </text>

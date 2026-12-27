@@ -38,7 +38,7 @@ export default function BallInBall() {
           <text x={CX + x * S + 14} y={CY - y * S - 10} className="cap">
             q
           </text>
-          <Grip svg={svg} x={CX + x * S} y={CY - y * S} now={x} says={`${dec(x)} to the right, ${dec(y)} up`} kind="a" label="The point q" move={(px, py) => go((px - CX) / S, (CY - py) / S)} nudge={(d, up) => (up ? go(x, y + d / 20) : go(x + d / 20, y))} />
+          <Grip svg={svg} x={CX + x * S} y={CY - y * S} now={x} min={-1.1} max={1.1} says={`${dec(x)} to the right, ${dec(y)} up`} kind="a" label="The point q" move={(px, py) => go((px - CX) / S, (CY - py) / S)} nudge={(d, up) => (up ? go(x, y + d / 20) : go(x + d / 20, y))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p className="big">{fits ? `There is room for the radius ${s < 0.01 ? "0.00…" : dec(Math.floor(s * 100 + 1e-9) / 100)}.` : onRim ? "Now q lies on the rim, and there is no room at all." : "Now q lies outside."}</p>

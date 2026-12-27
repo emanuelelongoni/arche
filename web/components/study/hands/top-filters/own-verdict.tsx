@@ -41,7 +41,7 @@ export default function OwnVerdict() {
           );
         })}
         {six.map((h, i) => (
-          <Grip key={i} svg={svg} x={X(i + 1)} y={Y(h)} now={h} kind={left.includes(i + 1) ? "a" : "b"} label={`The value at the place ${i + 1}`} move={(_, y) => set(i, (180 - y) / 40)} nudge={(d) => set(i, h + d / 2)} />
+          <Grip key={i} svg={svg} x={X(i + 1)} y={Y(h)} now={h} min={0} max={4} kind={left.includes(i + 1) ? "a" : "b"} label={`The value at the place ${i + 1}`} move={(_, y) => set(i, (180 - y) / 40)} nudge={(d) => set(i, h + d / 2)} />
         ))}
         <text x={614} y={150} className="cap">
           …

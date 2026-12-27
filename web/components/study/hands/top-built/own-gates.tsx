@@ -42,7 +42,7 @@ export default function OwnGates() {
             <circle className={`listed${n <= k && Math.abs(c(n) * t) >= w(n) ? " listed--out" : ""}`} cx={X(n)} cy={Y(c(n) * t)} r={6} />
           </g>
         ))}
-        <Grip svg={svg} x={24} y={Y(t)} now={t} says={dec(t)} kind="b" label="The number t" move={(_, py) => go((MID - py) / S)} nudge={(d) => go(t + d / 50)} />
+        <Grip svg={svg} x={24} y={Y(t)} now={t} min={-1.3} max={1.3} says={dec(t)} kind="b" label="The number t" move={(_, py) => go((MID - py) / S)} nudge={(d) => go(t + d / 50)} />
         <text x={24} y={Y(t) - 20} className="cap">
           t
         </text>

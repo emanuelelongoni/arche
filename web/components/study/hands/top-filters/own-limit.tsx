@@ -41,9 +41,9 @@ export default function OwnLimit() {
         <path className={bad === null ? "part-in" : "part-out"} d={floor} />
         <circle className={which === 3 ? (Math.abs(f(0) - y) < e ? "dot-a" : "far-off") : "dot-a"} opacity={which === 3 ? 1 : 0.4} cx={X(0)} cy={Y(f(0))} r={5} />
         {bad !== null && <circle className="far-off" cx={clamp(X(bad), 0, W - 8)} cy={Y(f(bad))} r={7} />}
-        <Grip svg={svg} x={24} y={Y(y)} now={y} says={dec(y)} kind="a" label="The number y" move={(_, py) => to({ y: (FLOOR - 20 - py) / 90 })} nudge={(d) => to({ y: y + d / 20 })} />
-        <Grip svg={svg} x={64} y={Y(y + e)} now={e} says={`${dec(e)} on both sides`} kind="b" label="The edge of V" move={(_, py) => to({ e: (FLOOR - 20 - py) / 90 - y })} nudge={(d) => to({ e: e + d / 50 })} />
-        <Grip svg={svg} x={X(r)} y={FLOOR} now={r} says={dec(r)} kind="b" label="The number r" move={(px) => to({ r: px / S + LEFT })} nudge={(d) => to({ r: r + d / 20 })} />
+        <Grip svg={svg} x={24} y={Y(y)} now={y} min={0} max={2.4} says={dec(y)} kind="a" label="The number y" move={(_, py) => to({ y: (FLOOR - 20 - py) / 90 })} nudge={(d) => to({ y: y + d / 20 })} />
+        <Grip svg={svg} x={64} y={Y(y + e)} now={e} min={0.02} max={1} says={`${dec(e)} on both sides`} kind="b" label="The edge of V" move={(_, py) => to({ e: (FLOOR - 20 - py) / 90 - y })} nudge={(d) => to({ e: e + d / 50 })} />
+        <Grip svg={svg} x={X(r)} y={FLOOR} now={r} min={0.05} max={6} says={dec(r)} kind="b" label="The number r" move={(px) => to({ r: px / S + LEFT })} nudge={(d) => to({ r: r + d / 20 })} />
         <text x={X(0)} y={292}>
           0
         </text>

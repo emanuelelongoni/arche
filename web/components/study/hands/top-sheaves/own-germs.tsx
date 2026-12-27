@@ -37,9 +37,9 @@ export default function OwnGerms() {
           <circle key={p} className="only-value" cx={X(p)} cy={FLOOR} r={6} />
         ))}
         {g.map((v, i) => (
-          <Grip key={i} svg={svg} x={X(i)} y={Y(v)} now={v} kind="a" label={`The point number ${i + 1}`} move={(_, y) => set(i, (212 - y) / 48)} nudge={(d) => set(i, v + d)} />
+          <Grip key={i} svg={svg} x={X(i)} y={Y(v)} now={v} min={0} max={4} kind="a" label={`The point number ${i + 1}`} move={(_, y) => set(i, (212 - y) / 48)} nudge={(d) => set(i, v + d)} />
         ))}
-        <Grip svg={svg} x={X(a)} y={290} now={a} kind="b" label="The place a" move={(x) => to((x - 24) / 74)} nudge={(d) => to(a + d / 2)} />
+        <Grip svg={svg} x={X(a)} y={290} now={a} min={0.5} max={7.5} kind="b" label="The place a" move={(x) => to((x - 24) / 74)} nudge={(d) => to(a + d / 2)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8.5em" } as React.CSSProperties}>
         <p className="big">{germ ? "At a they have the same germ." : value ? "At a they have the same value, but not the same germ." : "At a they have different values, so also different germs."}</p>

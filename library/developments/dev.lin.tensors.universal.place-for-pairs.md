@@ -90,11 +90,6 @@ $$\begin{aligned} (au + bu') \otimes v &= a\,(u \otimes v) + b\,(u' \otimes v) ,
 
 So $(u, v) \mapsto u \otimes v$ is bilinear. *With these rules one can transform one expression into another.* To show that two tensors are different one needs something else, and it comes in the next section.
 
-:::aloud
-$U \otimes V$ | U tensor V
-$\mathcal F / S$ | F modulo S, or: F mod S
-:::
-
 :::pause
 What is $0 \otimes v$? And multiply out $(u + u') \otimes (v + v')$.
 +++

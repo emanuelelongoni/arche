@@ -16,10 +16,6 @@ $$20! = 2\,432\,902\,008\,176\,640\,000$$
 
 of them. A computer that adds a thousand million terms in each second needs about $77$ years.
 
-:::aloud
-$20!$ | twenty factorial
-:::
-
 [^sum]: The sum was found in [Why are all volumes multiples of one?](/read/dev.lin.det.unique.twenty-seven-terms)
 
 And yet every computer finds such determinants, in much less time than you need to read this sentence.
@@ -84,11 +80,6 @@ $$\det V = \prod_{i<j} (x_j - x_i) .$$
 :::
 
 The same steps prove it for every $n$. You will write them down below. This is the *determinant of Vandermonde*. Over a field it is $0$ only if two of the $x_i$ are equal. So for $n$ different points the matrix can be inverted, and this means:
-
-:::aloud
-$\prod_{i<j}$ | the product over all i less than j
-$x_i^{\,j-1}$ | x i, to the power j minus one
-:::
 
 *Over a field, for $n$ different points and any $n$ values, there is [exactly one polynomial][^curve] of degree less than $n$ that has these values at these points.* (The polynomial $0$ is counted among them.)
 

@@ -12,10 +12,6 @@ assumes: []
 
 Three vectors $u, v, w$ in space span a slanted box. Its volume $\omega(u, v, w)$, with a sign, shall follow the rules that [we found for areas](/read/dev.lin.det.sign.two-squares): it is linear in each of the three vectors, and it is $0$ if two of them are equal.
 
-:::aloud
-$\omega(u, v, w)$ | omega of u, v and w
-:::
-
 Let $b_1, b_2, b_3$ be a basis, and write each of the three vectors as a combination of it. Now multiply out. From each vector one picks one of three parts. So there are $3 \cdot 3 \cdot 3 = 27$ terms, and each contains a value such as $\omega(b_2, b_1, b_2)$.
 
 :::write guess line
@@ -86,12 +82,6 @@ with
 $$s = \sum_\sigma \operatorname{sgn}(\sigma)\, a_{\sigma(1)1} \cdots a_{\sigma(n)n} ,$$
 
 where $\sigma$ runs through all permutations of $\lbrace 1, \dots, n \rbrace$. The sum $s$ does not contain $\omega$. It deserves a name.
-
-:::aloud
-$\sum_\sigma$ | the sum over all sigma
-$\operatorname{sgn}(\sigma)$ | the sign of sigma
-$a_{\sigma(1)1}$ | a, sigma of one, one
-:::
 
 :::atom lin.exterior.determinant | Determinant
 The *determinant* of an $n$ by $n$ matrix $A = (a_{ij})$ over $R$ is

@@ -53,12 +53,6 @@ Let $V$ and $W$ be vector spaces over a field $K$.
 
 [^hom]: Maps are added and multiplied by numbers value by value: $(S + T)(v) = S(v) + T(v)$ and $(cT)(v) = c\,T(v)$.
 
-:::aloud
-$V^*$ | V star, or: the dual of V
-$f \otimes w$ | f tensor w
-$\operatorname{Hom}(V, W)$ | hom V W, or: the linear maps from V to W
-:::
-
 :::pause
 Let $T : V \to W$ have an image of finite dimension, with the basis $w_1, \dots, w_r$. Write $T$ as a sum of $r$ maps of the form $v \mapsto f(v)w$.
 +++

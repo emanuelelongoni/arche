@@ -126,11 +126,6 @@ In terms of maps, multiplication by $b$ is $(a \mapsto ba) \otimes 1$, and $T_L$
 
 The sign $\otimes_K$ names the field whose numbers [may cross it][^cross]: $ca \otimes v = a \otimes cv$ for $c \in K$. The numbers of $L$ that do not lie in $K$ stay on their side.
 
-:::aloud
-$L \otimes_K V$ | L tensor V over K
-$V_L$ | V sub L, or: V over L
-:::
-
 [^cross]: In $\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}$ the elements $i \otimes i$ and $-1 \otimes 1$ are different: $1 \otimes 1$ and $i \otimes i$ belong to a basis. In $\mathbb{C} \otimes_{\mathbb{C}} \mathbb{C}$ they are equal.
 
 :::pause

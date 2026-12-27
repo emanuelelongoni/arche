@@ -44,7 +44,6 @@ A *Hilbert space* is a vector space over $K = \mathbb{R}$ or $\mathbb{C}$ with a
 
 :::aloud
 $\ell^2$ | little l two
-$L^2$ | L two
 :::
 
 [^cauchy]: A sequence whose members come as near to each other as one likes, if one goes far enough. See [What can be said with distances alone?](/read/dev.ana.near.limits.distances-alone)

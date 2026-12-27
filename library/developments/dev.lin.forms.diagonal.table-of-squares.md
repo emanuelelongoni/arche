@@ -39,12 +39,6 @@ $$q(v) = b(v, v) .$$
 
 Such a map $q \colon V \to K$ is called a *quadratic form*. If $V$ has finite dimension, it is in coordinates a polynomial in which every term has the degree two, like $x^2 + 6xy + y^2$. For the standard form of $\mathbb{R}^n$ it is the square of the length.
 
-:::aloud
-$q(v)$ | q of v
-$b(v, w)$ | b of v and w
-$x^{\mathsf T}Gy$ | x transposed, G, y
-:::
-
 [^bilinear]: Linear in each place, and $b(v, w) = b(w, v)$. In finite dimension it is given in a basis by a symmetric matrix $G$, with $b(v, w) = x^{\mathsf T}Gy$. [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)
 
 Going from $b$ to $q$, do we lose something? It looks so. We have asked $b$ only about pairs of equal vectors.

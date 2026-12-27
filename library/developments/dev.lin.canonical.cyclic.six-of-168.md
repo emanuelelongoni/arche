@@ -83,11 +83,6 @@ Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K
 $$f_1 \mid f_2 \mid \cdots \mid f_k = \mu_T, \qquad f_1 \ne 1 .$$
 :::
 
-:::aloud
-$C(f)$ | C of f, or: the companion matrix of f
-$f_1 \mid f_2$ | f one divides f two
-:::
-
 :::pause
 How does (b) follow from (a), and why does each polynomial divide the next?
 +++

@@ -127,11 +127,6 @@ $$T = \lambda_1P_1 + \dots + \lambda_rP_r .$$
 (c) This is the only way to write $T$ like this. Let $Q_1, \dots, Q_s$ be orthogonal projections different from $0$ with $Q_1 + \dots + Q_s = 1$ and $Q_iQ_j = 0$ for $i \ne j$, and let $T = \mu_1Q_1 + \dots + \mu_sQ_s$ with different numbers $\mu_j \in K$. Then $s = r$, and after renumbering $\mu_i = \lambda_i$ and $Q_i = P_i$ for all $i$.
 :::
 
-:::aloud
-$T = \lambda_1P_1 + \dots + \lambda_rP_r$ | T is lambda one P one plus and so on, plus lambda r P r
-$p(T)$ | p of T
-:::
-
 For a real self-adjoint operator (a) can be checked on an orthonormal basis of eigenvectors: each of them is kept by one $P_i$ and sent to $0$ by the others. From this the formula in (b) follows. [Each $P_i$ is a polynomial in $T$][^interpolate]. For (c) look at the image of $Q_j$: there $T$ multiplies by $\mu_j$. (A complex operator with $T^*T = TT^*$ is called *normal*. Why it too has an orthonormal basis of eigenvectors, in finite dimension, is a question of its own.)
 
 [^interpolate]: Take a polynomial with the value $1$ at $\lambda_i$ and $0$ at the other eigenvalues, for example $\prod_{j \ne i} \frac{t - \lambda_j}{\lambda_i - \lambda_j}$.

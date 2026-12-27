@@ -96,11 +96,6 @@ $$\begin{aligned} AXA &= A, & XAX &= X, \\ (AX)^* &= AX, & (XA)^* &= XA . \end{a
 It is written $A^+$. If $A$ is invertible, $A^+ = A^{-1}$. For every column $b$, $x = A^+b$ is the shortest of all $x$ for which $\|Ax - b\|$ is least.
 :::
 
-:::aloud
-$A^+$ | A plus
-$(AX)^*$ | A X, star
-:::
-
 What do the four equations say? Let $W$ be the image of $A$ and $N$ its kernel. By the first two, $AX$ and $XA$ do not change if they are applied twice. By the last two [they are orthogonal projections][^shadows]. The image of $AX$ lies in $W$, and it is all of $W$, because $A = (AX)A$. And $XA$ has the kernel $N$, because $XAv = 0$ gives $Av = AXAv = 0$. So $AX$ is the projection onto $W$, and $XA$ is the one onto $N^\perp$, the space of all vectors perpendicular to $N$.
 
 [^shadows]: An operator with $P^2 = P$ and $\langle Pv, w \rangle = \langle v, Pw \rangle$ sends each vector to the nearest point of its image. For a matrix the last condition says $P^* = P$.

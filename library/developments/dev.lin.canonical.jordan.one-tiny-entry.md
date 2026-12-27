@@ -16,10 +16,6 @@ $$S_\varepsilon = \begin{pmatrix} 1 & \varepsilon \\ 0 & 1 \end{pmatrix}$$
 
 Take $\varepsilon = 1$, then $\varepsilon = \frac{1}{10}$, then $\varepsilon = 10^{-100}$, and at last $\varepsilon = 0$. Two matrices are [similar][^similar] if they describe the same operator in two bases.
 
-:::aloud
-$S_\varepsilon$ | S epsilon
-:::
-
 [^similar]: $A$ and $B$ are similar if $B = P^{-1}AP$ for an invertible matrix $P$. The columns of $P$ are the new basis: [What does a matrix know about a map?](/read/dev.lin.bases.matrix.two-tables)
 
 :::write guess line | Write your guess

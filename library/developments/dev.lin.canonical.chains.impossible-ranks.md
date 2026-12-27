@@ -111,11 +111,6 @@ So the lengths do not depend on the choice of the basis.
 
 So the lengths are written into $N$. The chains themselves need not be. For example, take the operator $E = \partial_x + \partial_y$ on our polynomials: it adds the two derivatives. It looks more complicated than $D$, since $E(xy) = x + y$.
 
-:::aloud
-$N^jv_i$ | N to the j, applied to v i
-$\partial_x$ | partial x, or: the derivative with respect to x
-:::
-
 :::pause
 Find the ranks of $E$ and $E^2$ on the polynomials of degree at most $2$. (It helps that $E(y - x) = 0$ and $E(x) = 1$.)
 +++

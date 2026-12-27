@@ -104,12 +104,6 @@ $$E\bigl(\|A - PA\|_F^2\bigr) \le \Bigl(1 + \frac k{q - 1}\Bigr)\sum_{i>k}\sigma
 Here $\|M\|_F^2$ is the sum of the squares of the entries of $M$. For $q = k + 1$ the factor is $2$.
 :::
 
-:::aloud
-$\|M\|_F$ | the Frobenius norm of M
-$E(X)$ | the expected value of X, or: the mean of X
-$\Omega$ | capital omega
-:::
-
 The size of the matrix does not occur in the factor. *For a table with a million columns one needs no more questions than for a table with a hundred, if the singular values that are left out have the same sum of squares.*
 
 But we have asked $q$ questions more than $k$, and the random space can have up to $k + q$ dimensions. And the theorem speaks about an average. It does not say that every single choice is good.

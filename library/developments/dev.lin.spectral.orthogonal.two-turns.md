@@ -50,11 +50,6 @@ Over $\mathbb{C}$ the pause gives equal real parts, and $iw$ in the place of $w$
 
 Over $\mathbb{R}$ such an operator is called [*orthogonal*][^unitary]. For a real matrix $A$ the condition is $A^{\mathsf T}A = I$: *the columns have length $1$, and any two of them are perpendicular.* The orthogonal $n$ by $n$ matrices form [a group][^group], $O(n)$. Those with the determinant $1$ form the smaller group $SO(n)$.
 
-:::aloud
-$O(n)$ | O of n, or: the orthogonal group of size n
-$SO(n)$ | S O of n, or: the special orthogonal group of size n
-:::
-
 [^unitary]: Over $\mathbb{C}$ it is called unitary. A matrix whose columns are only perpendicular to each other is not called orthogonal.
 
 [^group]: Products and inverses of such matrices are again such matrices. A map of $\mathbb{R}^n$ that keeps all distances need not be linear, since it may move the origin. But that is all: it is an orthogonal map followed by a translation. See [Which maps keep distances?](/read/dev.geo.motions.isometry.seven-trees)

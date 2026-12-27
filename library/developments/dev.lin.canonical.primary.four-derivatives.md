@@ -26,11 +26,6 @@ $p^{\prime\prime} = \frac12(y^{\prime\prime} + y^{(4)}) = \frac12(y^{\prime\prim
 
 Nobody has solved anything, and already the problem has fallen into two smaller ones.
 
-:::aloud
-$y^{\prime\prime}$ | y double prime, or: the second derivative of y
-$y^{(4)}$ | the fourth derivative of y
-:::
-
 :::write guess line | Write your guess
 Where do the two halves come from? And would the same trick take $y^{\prime\prime} = 2y^\prime - y$ apart, which says $(D - 1)(D - 1)y = 0$ for the derivative $D$?
 :::
@@ -74,10 +69,6 @@ $T$ maps each of the three subspaces into itself. The space $V$ may have infinit
 :::
 
 For the last sentence about $T$: if $f(T)x = 0$, then $f(T)Tx = Tf(T)x = 0$.
-
-:::aloud
-$U \oplus W$ | U plus W, or: the direct sum of U and W
-:::
 
 *One equation for $1$ has done everything.* It made the parts, it showed that they add up, and it showed that there is no other choice.
 

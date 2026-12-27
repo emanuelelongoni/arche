@@ -51,10 +51,6 @@ Let $r_1, \dots, r_n$ and $c_1, \dots, c_n$ be points, and let $a_{ij}$ be the n
 
 Such a drawing, with two kinds of points and with lines only between points of different kinds, is called a *bipartite graph*. The proof for the table works here too: when $\sigma$ is chosen, there are $a_{\sigma(j)j}$ lines to choose from for each $j$.
 
-:::aloud
-$\operatorname{per} A$ | the permanent of A
-:::
-
 ::live lin-det/own-table show=count
 
 ::drills count

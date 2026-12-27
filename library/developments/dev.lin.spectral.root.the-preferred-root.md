@@ -87,10 +87,6 @@ Let $T$ be a positive operator on an inner product space of finite dimension ove
 
 One writes $\sqrt T$ for it. *The other roots of $T$ change signs on some eigenvectors, or are not self-adjoint. Only one has no negative eigenvalue and is self-adjoint.* [A second proof][^second] compares the eigenspaces.
 
-:::aloud
-$\sqrt T$ | the root of T, or: the positive root of T
-:::
-
 [^second]: If $Rv = \rho v$, then $Tv = \rho^2v$. Different numbers $\rho \ge 0$ have different squares. And the eigenspaces of $R$ together span the space, because $R$ is self-adjoint. So the eigenspace of $T$ for $\rho^2$ is not larger than that of $R$ for $\rho$. So $R$ is known on each eigenspace of $T$.
 
 ::proofs one-polynomial
@@ -118,10 +114,6 @@ $ST = \begin{pmatrix} 2 & 0 \\ 1 & 0 \end{pmatrix}$ is not symmetric, so it is n
 :::
 
 For self-adjoint operators write $A \le B$ if $B - A$ is positive. This is an order, but [some pairs cannot be compared][^compare]. Is $A^2 \le B^2$ then true for $0 \le A \le B$, as for numbers? And $\sqrt A \le \sqrt B$?
-
-:::aloud
-$A \le B$ | A is at most B
-:::
 
 [^compare]: For $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ neither $B - A$ nor $A - B$ is positive.
 

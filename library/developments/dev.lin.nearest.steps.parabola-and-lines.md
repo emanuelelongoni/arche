@@ -24,10 +24,6 @@ For real polynomials put
 
 $$\langle f, g \rangle = \int_{-1}^{1} f(x)\,g(x)\,dx .$$
 
-:::aloud
-$\int_{-1}^{1} f(x)\,g(x)\,dx$ | the integral from minus one to one of f of x, g of x, d x
-:::
-
 This is an [inner product][^inner]. The number $\|f - g\|^2$ is the integral of the square of the difference, and half of it is the average over the interval of length $2$. So the question is: which point of the space of all $a + bx$ is [nearest][^nearest] to $x^2$?
 
 [^inner]: It is linear in both places and symmetric. If $\langle f, f \rangle = 0$, the integral of $f(x)^2$ is $0$. This function is continuous and never negative. So $f$ is $0$ on the whole interval, and a polynomial with infinitely many roots is $0$.

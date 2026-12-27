@@ -30,11 +30,6 @@ $$A = \sigma_1u_1v_1^{\mathsf T} + \cdots + \sigma_pu_pv_p^{\mathsf T} .$$
 
 *This is a sum of products, and it is ordered by size.* What is more natural than to keep the first $k$ terms and leave out the rest? Call this sum $A_k$. Its rank is at most $k$. For $k \ge p$ nothing is left out, and we put $A_k = A$. We also put $\sigma_i = 0$ for $i > p$.
 
-:::aloud
-$A_k$ | A k
-$u_1v_1^{\mathsf T}$ | u one, v one transposed
-:::
-
 :::pause
 How large is the error? Measure a matrix $M$ by its norm $\|M\|$, the greatest length of $Mv$ for vectors $v$ of length $1$. What is $\|A - A_k\|$?
 +++

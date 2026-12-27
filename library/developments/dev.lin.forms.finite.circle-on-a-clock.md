@@ -35,10 +35,6 @@ How many points has this circle on the clock with $101$ hours, $102$ or $100$? W
 
 Let $K$ be a finite field with an odd number $s$ of elements, for example [the clock][^clock] with $s$ hours for an odd prime $s$. Then $1 + 1 \ne 0$, and [every quadratic form is a sum of squares with coefficients](/read/dev.lin.forms.diagonal.table-of-squares). We write $\langle a_1, \dots, a_n\rangle$ for $a_1x_1^2 + \cdots + a_nx_n^2$, and look only at forms with all $a_i \ne 0$. These are the nondegenerate ones.
 
-:::aloud
-$\langle a_1, \dots, a_n\rangle$ | the diagonal form a one up to a n
-:::
-
 [^clock]: The remainders after division by a prime $s$. One can add, multiply, and divide by everything except $0$.
 
 What are the values of such a form? One variable is not enough for all values: $x^2$ takes on the clock with seven hours only $0, 1, 2, 4$.

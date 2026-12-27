@@ -50,12 +50,6 @@ The *standard example* on $K^n$ is $\langle x, y \rangle = x_1\overline{y_1} + \
 Let $V$ be an inner product space over $\mathbb{R}$ or $\mathbb{C}$. The *length*, or *norm*, of a vector $v \in V$ is $\|v\| = \sqrt{\langle v, v \rangle}$. For a number $a$ we have $\|av\| = |a|\,\|v\|$. A vector of length $1$ is called a *unit vector*.
 :::
 
-:::aloud
-$\langle x, y \rangle$ | the inner product of x and y
-$\overline{y}$ | y bar
-$\|v\|$ | the norm of v
-:::
-
 :::atom lin.rail.right | Orthogonal vectors
 Let $V$ be an inner product space. Vectors $v, w \in V$ are *orthogonal*, or *perpendicular*, if $\langle v, w \rangle = 0$. Then also $\langle w, v \rangle = 0$. The vector $0$ is orthogonal to every vector, and it is the only vector that is orthogonal to itself.
 :::

@@ -39,12 +39,6 @@ Let us forget the addition for a moment, and ask what else we know about areas. 
 
 $$D(v, w + cv) = D(v, w) .$$
 
-:::aloud
-$D(v, w)$ | D of v and w
-$w'$ | w prime
-$D : V \times V \to K$ | D, from V cross V to K
-:::
-
 [^slides]: ![slides]
   First the upper side slides along its own line, parallel to $v$, until $w$ is upright. Then the right side slides along its own line, until $v$ lies flat. All three areas are equal.
 

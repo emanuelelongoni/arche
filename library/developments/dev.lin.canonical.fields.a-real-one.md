@@ -44,10 +44,6 @@ Does this work for every field $K$ and a larger field $L$? The proof needs a num
 
 Take [the field with four elements][^four] $L = \{0, 1, \omega, \omega + 1\}$ with $\omega^2 = \omega + 1$. It contains the field $K = \{0, 1\}$. Let $P$ have $1, \omega, \omega^2$ on the diagonal and zeros elsewhere. It is invertible.
 
-:::aloud
-$\omega$ | omega
-:::
-
 [^four]: Here $1 + 1 = 0$. So $\omega^3 = \omega^2 + \omega = 1$. The number $\omega$ satisfies $t^2 + t + 1 = 0$, which has no solution in $K$.
 
 :::pause

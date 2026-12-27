@@ -40,8 +40,6 @@ This is a subspace. The form is *nondegenerate* if $V^\perp = \{0\}$, that is, i
 
 :::aloud
 $U^\perp$ | U perp
-$V \times V$ | V cross V
-$U \cap U^\perp$ | the intersection of U and U perp
 :::
 
 (In an alternating form $b(w, v) = -b(v, w)$. This follows from $b(v + w, v + w) = 0$.)
@@ -116,10 +114,6 @@ Let $b$ be a symmetric or alternating bilinear form on a vector space $V$ of fin
 :::
 
 ($V = U \oplus W$ means: each vector of $V$ is $u + w$ with $u \in U$ and $w \in W$, in exactly one way.)
-
-:::aloud
-$V = U \oplus W$ | V is the direct sum of U and W
-:::
 
 ::proofs one-table
 

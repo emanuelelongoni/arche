@@ -2,8 +2,12 @@ id: grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points
 kind: proof
 cluster: products
 status: draft
-body: |-
-  Regularity makes $k\mapsto k(x_0)$ a bijection, and for $h\in G_{x_0}$ one has $(hkh^{-1})(x_0)=h(k(x_0))$. Normality ensures this is an action on $K$. Transitivity on the other points makes the nonidentity elements of $K$ conjugate under $G_{x_0}$, so they have a common order. Cauchy’s theorem forces that order to be a prime $p$ and rules out any other prime dividing $|K|$. A nontrivial finite $p$-group has a nontrivial centre. Since the centre is characteristic, the same transitivity puts all nonidentity elements in the centre. Thus $K$ is elementary abelian.
+body: Regularity makes $k\mapsto k(x_0)$ a bijection, and for $h\in G_{x_0}$ one has $(hkh^{-1})(x_0)=h(k(x_0))$.
+  Normality ensures this is an action on $K$. Transitivity on the other points makes the nonidentity elements of
+  $K$ conjugate under $G_{x_0}$, so they have a common order. Cauchy’s theorem forces that order to be a prime $p$
+  and rules out any other prime dividing $|K|$. A nontrivial finite $p$-group has a nontrivial centre. Since the
+  centre is characteristic, the same transitivity puts all nonidentity elements in the centre. Thus $K$ is elementary
+  abelian.
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 1273
@@ -27,3 +31,8 @@ requires:
   reason: Keep all stabiliser conjugates of the chosen member in the centre.
 proves: grp.products.regular-normal-subgroup-stabiliser-action
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectFamilies1/Regular.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectFamilies1.Regular.action
+  scope: Equivariant evaluation in every degree, plus elementary abelian structure and prime-power order under finite
+    stabilizer transitivity on the remaining points.

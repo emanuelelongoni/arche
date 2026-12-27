@@ -14,17 +14,17 @@ source:
   last: 319
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
-    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting
+    is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
 - atom: grp.homs.correspondence
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
-    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting
+    is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
 - atom: grp.pgroups.centre-nontrivial
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
-    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting
+    is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
 - atom: grp.solvable.supersolvable-closure
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
-    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting
+    is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
 proves: grp.solvable.p-groups-supersolvable
 scope_review: reconciled
 references:
@@ -34,8 +34,8 @@ references:
 - grp.solvable.supersolvable-closure
 annotations:
   uses_note:
-  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting
-    is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting is part
+    4 of [[grp.solvable.supersolvable-closure]] made explicit.'
   packaging:
   - Induction on $n$.
 requires:
@@ -51,3 +51,8 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: Lift the inductively found normal chain and preserve normality in the original group.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSupersolvableGroups1/PGroups.lean
+  declaration: Arche.Lessons.Astra.SolvableSupersolvableGroups1.PGroups.throughCentre
+  scope: For every group of order p^n with p prime, proves supersolvability and constructs a strict normal series
+    of length n with factors of order p by lifting through a central subgroup of order p.

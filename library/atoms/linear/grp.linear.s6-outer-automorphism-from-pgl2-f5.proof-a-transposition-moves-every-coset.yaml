@@ -16,11 +16,11 @@ source:
   last: 606
 cited_uses:
 - atom: grp.linear.fixed-points-of-mobius-maps
-  citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and
-    statements 1 and 2.'
+  citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and statements
+    1 and 2.'
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and
-    statements 1 and 2.'
+  citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and statements
+    1 and 2.'
 proves: grp.linear.s6-transpositions-move-all-pgl2-f5-cosets
 scope_review: reconciled
 references:
@@ -29,8 +29,8 @@ references:
 - tech.interpret-the-fixed-points
 annotations:
   uses_note:
-  - '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and statements
-    1 and 2.'
+  - '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and statements 1 and
+    2.'
   packaging:
   - Direct, then contraposition for the last line.
 requires:
@@ -42,8 +42,14 @@ requires:
   reason: Test a fixed coset of a transposition by whether its conjugate belongs to the subgroup.
 - atom: grp.linear.mobius-fixed-points-in-coordinates
   capability: apply
-  reason: Exclude transpositions from the subgroup because a nonidentity fractional linear map fixes at most
-    two points.
+  reason: Exclude transpositions from the subgroup because a nonidentity fractional linear map fixes at most two
+    points.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Show the change from one transposition to three cannot be induced by inner conjugation.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms2/Swaps.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms2.Swaps.certificate
+  scope: For any numbering of the projective line, each swap moves every one of the six cosets and has cycle type
+    2,2,2 there. If the action is bijective, every coset numbering gives an outer automorphism with that cycle-type
+    change.

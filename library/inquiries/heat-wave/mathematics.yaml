@@ -1,0 +1,72 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+# In the claims on the string, F is a real function with F(-s) = -F(s) and F(s+2) = F(s), and u(x,t) = (F(x+t)+F(x-t))/2.
+- id: one-speed
+  place: 'Try flat'
+  claim: 'Let $0 < a < 1$ and let $F$ be odd with period $2$, $F(x) = \frac xa$ on $[0,a]$ and $F(x) = \frac{1-x}{1-a}$ on $[a,1]$. Where $u(x,t) = \frac{F(x+t)+F(x-t)}2$ is differentiable in $t$ and $F$ is differentiable at $x+t$ and $x-t$, $|u_t|$ is $0$ or $\frac1{2a(1-a)}$.'
+  lean:
+    status: open
+- id: finger-silence
+  place: 'Try silence'
+  claim: 'Let $F$ be as in one-speed and $m \ge 2$. Then $\sum_{k=0}^{m-1}F\left(s + \frac{2k}m\right) = 0$ for all $s$ if and only if $ma$ is a whole number.'
+  lean:
+    status: open
+- id: one-place
+  place: 'The law "One place that knows everything", try irrational'
+  claim: 'Let $x_0 \in (0,1)$. If $x_0$ is irrational, the only continuous odd $F$ with period $2$ and $F(x_0+t) + F(x_0-t) = 0$ for all $t$ is $F = 0$. If $x_0 = \frac pq$ in lowest terms, these $F$ are exactly the continuous odd functions with period $\frac2q$.'
+  lean:
+    status: open
+- id: arch
+  place: 'Try ball'
+  claim: 'For $d > 1$ and $t > 0$ let $A$ be the part of the area of the sphere of radius $t$ around a point at the distance $d$ from $0$ in $\mathbb R^3$ that lies in the unit ball around $0$, divided by the area of the sphere. Then $tA = \frac{1-(t-d)^2}{4d}$ for $|t - d| \le 1$, and $A = 0$ otherwise.'
+  lean:
+    status: open
+- id: age
+  place: 'The law "The age of a warm spot", try moments'
+  claim: 'Let $f \ge 0$ be continuous on $\mathbb R$ with bounded support and $M = \int f > 0$, $u(x,t) = \int K_t(x-y)f(y)\,dy$ with $K_t(x) = \frac1{\sqrt{4\pi t}}e^{-x^2/(4t)}$, $c = \frac1M\int xf$. Then for all $t > 0$ one has $\int u = M$, $\frac1M\int xu = c$ and $\frac1M\int(x-c)^2u = \frac1M\int(x-c)^2f + 2t$. In particular the left side is at least $2t$.'
+  lean:
+    status: open
+- id: what-is-forgotten
+  place: 'The law "What a warm spot forgets", try taylor'
+  claim: 'With $f, M, c, u, K_t$ as in age and $V = \frac1M\int(y-c)^2f(y)\,dy$ one has $|u(x,t) - MK_t(x-c)| \le \frac V{4t}\,MK_t(0)$ for all $x$ and all $t > 0$.'
+  lean:
+    status: open
+- id: yesterday
+  place: 'The law "Between yesterday and today", try convex, try chord'
+  claim: 'Let $u$ be continuous on $[0,1]\times[0,T]$, smooth for $t > 0$ up to the ends, with $u_t = u_{xx}$ and $u(0,t) = u(1,t) = 0$, and $E(t) = \int_0^1u(x,t)^2dx$. Then $E(t) \le E(0)^{1-t/T}E(T)^{t/T}$ for $0 < t < T$, and if $E(t) = 0$ for one $t \in (0,T]$, then $E = 0$ on $[0,T]$.'
+  lean:
+    status: open
+- id: points-do-not-count
+  place: 'Try needle'
+  claim: 'Let $U$ be a bounded open set in the plane and $P$ a finite set of points of its border. Let $v$ be bounded on $\overline U\setminus P$, continuous there, harmonic in $U$, and $0$ on $\partial U\setminus P$. Then $v = 0$.'
+  lean:
+    status: open
+- id: shadow
+  place: 'The law "The shadow of the hot arc", try chords'
+  claim: 'Let $a \ne b$ lie on the unit circle, let $z$ lie inside, and let $a'', b''$ be the second points of the circle on the lines through $a, z$ and through $b, z$. The length of the arc from $a''$ to $b''$, divided by $2\pi$, is $\frac1{2\pi}\int\frac{1-|z|^2}{|z-w|^2}|dw|$ over the arc from $a$ to $b$, both arcs in the positive direction.'
+  lean:
+    status: open
+- id: rule
+  place: 'Try rule'
+  claim: 'Let $f$ be continuous on the unit circle, and for $|z| < 1$ and $|w| = 1$ let $w_z$ be the second point of the circle on the line through $w$ and $z$. Then $u(z) = \frac1{2\pi}\int f(w_z)\,|dw|$ is harmonic in the disc and extends continuously to the circle by $f$.'
+  lean:
+    status: open
+- id: only-the-total
+  place: 'The law "Only the total is left", try total'
+  claim: 'Let $f : [0,1] \to [0,1]$ be non-increasing, $M = \int_0^1f$, and $S(y) = y$ for $y \le 0$, $S(y) = \int_0^yf$ on $[0,1]$, $S(y) = M$ for $y \ge 1$. Let $t \ge 2$ and $H(y) = \frac{(x-y)^2}{2t} + S(y)$. If $x < M + \frac t2$, then $H$ has its least value only at $y = x - t$, and if $x > M + \frac t2$, only at $y = x$.'
+  lean:
+    status: open
+- id: never-the-same
+  place: 'Try still'
+  claim: 'Let $\varepsilon > 0$, let $S_1 \ne S_2$ be continuous on $\mathbb R$ with $S_1 = S_2$ outside of $[0,1]$, $S_i(y) = y$ for $y \le 0$ and $S_i$ constant on $[1,\infty)$, and $\varphi_i(x,t) = \int e^{-(x-y)^2/(4\varepsilon t)}e^{-S_i(y)/(2\varepsilon)}dy$. Then for no $t > 0$ is $\frac{\varphi_1(x,t)}{\varphi_2(x,t)}$ constant in $x$.'
+  lean:
+    status: open
+- id: five
+  place: 'Try five'
+  claim: 'If $m(r,t)$ is three times continuously differentiable for $r > 0$ with $m_{tt} = m_{rr} + \frac4rm_r$, then $w = r^2m_r + 3rm$ satisfies $w_{tt} = w_{rr}$.'
+  lean:
+    status: open
+- id: last-trace
+  place: 'Try trace'
+  claim: 'Let $(b_n)_{n\ge0}$ be bounded with $b_1 > 0$ and $u(x,t) = \sum_nb_ne^{-n^2\pi^2t}\cos n\pi x$. There is a $t_0$ such that for each $t > t_0$ the function $u(\cdot,t)$ is strictly decreasing on $[0,1]$.'
+  lean:
+    status: open

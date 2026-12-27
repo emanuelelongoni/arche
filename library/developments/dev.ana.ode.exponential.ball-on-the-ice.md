@@ -119,9 +119,9 @@ Let $T$ be an operator on a complex vector space of finite dimension, and let $T
 (c) For $\mu \ne 0$ and $m \ge 1$ the number of Jordan blocks of $e^T$ of size $m$ for $\mu$ is the number of all Jordan blocks of $T$ of size $m$ for eigenvalues $\lambda$ with $e^\lambda = \mu$.
 :::
 
-The reason is one line: $e^N - 1 = N\bigl(1 + \frac N2 + \frac{N^2}6 + \cdots\bigr)$, and the second factor is $1$ plus something nilpotent, so it is [invertible](/read/dev.lin.annihilate.nilpotent.hundredth-power). So $e^N - 1$ is as nilpotent as $N$, and it is $0$ only if $N$ is.
+The reason is one line: $e^N - 1 = N\bigl(1 + \frac N2 + \frac{N^2}6 + \cdots\bigr)$, and the second factor is $1$ plus something nilpotent, so it is [invertible](/read/dev.lin.annihilate.nilpotent.hundredth-power). So $e^N - 1$ is $0$ only if $N$ is. More is true. On the part of $\lambda$ the operator $e^T - e^\lambda$ is $N$ times an invertible operator that commutes with $N$. So $(e^T - e^\lambda)^k$ has the same kernel there as $N^k$, for every $k$, and [the dimensions of these kernels count the blocks of each size](/read/dev.lin.canonical.jordan.one-tiny-entry).
 
-So whoever sees only the state after one unit of time, that is $e^T$, still knows the pieces of the law. What they do not know is how often everything has turned in between, because $e^{\lambda + 2\pi i} = e^\lambda$. This becomes a question of its own: [Can every movement be stopped half way?](/read/dev.ana.ode.logarithm.wheels-that-turn-back)
+So whoever knows the whole map $e^T$, that is where every start has gone after one unit of time, still knows the sizes of the blocks. What they do not know is how often everything has turned in between, because $e^{\lambda + 2\pi i} = e^\lambda$. Two different eigenvalues of $T$ can even become one for $e^T$, and then their parts can no longer be told apart. This becomes a question of its own: [Can every movement be stopped half way?](/read/dev.ana.ode.logarithm.wheels-that-turn-back)
 
 ## A cloud of balls
 
@@ -153,7 +153,7 @@ What is $d(t + h)$?
 $e^{(t + h)A} = e^{tA}e^{hA}$, so $d(t + h) = d(t)\,d(h)$. So the slope at $t$ is $d'(t) = d(t)\operatorname{tr}A$. This is the law of the bank. With $d(0) = 1$ it gives $d(t) = e^{t\operatorname{tr}A}$.
 :::
 
-*The trace of a law is the rate at which volume grows*, everywhere and at all times. (With eigenvalues there is a second proof: the determinant is the product of all $e^{\lambda_i}$, and the trace is the sum of all $\lambda_i$, both counted with multiplicity.)
+For a real matrix $A$ the number $e^{t\operatorname{tr}A}$ is the factor by which $e^{tA}$ changes volumes. *The trace of a real law is the relative rate at which volume grows*, everywhere and at all times: in a short time $h$ about the part $h\operatorname{tr}A$ is added. (With eigenvalues there is a second proof: the determinant is the product of all $e^{\lambda_i}$, and the trace is the sum of all $\lambda_i$, both counted with multiplicity.)
 
 ::drills volume
 
@@ -177,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - $e^{tA}x_0$ is the solution. To see it, split $x_0$ into parts that are killed by powers of $A - \lambda$. On such a part the series stops, up to the factor $e^{\lambda t}$.
 - In finite dimension only functions $t^ke^{\lambda t}$ and their sums occur. The ball on the ice is the case $\lambda = 0$, $k \le 1$.
 - For size two: $e^{\lambda t}(1 + t(A - \lambda))$ for one eigenvalue, and $e^{\lambda t}P + e^{\mu t}(1 - P)$ for two.
-- $\det e^{tA} = e^{t\operatorname{tr}A}$. The trace is the rate at which volume grows, and one knows it without solving anything.
+- $\det e^{tA} = e^{t\operatorname{tr}A}$. For real $A$ this is the factor for volumes, and one knows it without solving anything.
 :::
 
 ## Problems
@@ -201,7 +201,7 @@ Three boxes hold together one litre of water. In every moment water flows from b
 
 (c) The column $j$ is $e^{tA}e_j$, the distribution at the time $t$ if all the water was in box $j$ at the beginning. By (a) and (b) its entries are at least $0$ and have the sum $1$. One can also read them as chances for a single drop.
 
-(d) $(1, 1, 1)A = 0$ says that $A^{\mathsf T}$ has the eigenvalue $0$. So $\det A = 0$, and there is $w \ne 0$ with $Aw = 0$. The content $w$ does not change. One can show that $w$ can be chosen without negative entries. *So there is a distribution of the water that looks the same for ever, although everything flows.*
+(d) $(1, 1, 1)A = 0$ says that $A^{\mathsf T}$ has the eigenvalue $0$. So $\det A = 0$, and there is $w \ne 0$ with $Aw = 0$. As $A$ is real, we can take $w$ real. It may have negative entries, but then we replace each entry by its absolute value and call the result $|w|$. With $B$ and $c$ from (b) we have $Bw = cw$, so in every entry $B|w|$ is at least $|Bw| = c|w|$. But all columns of $B$ have the sum $c$, so $B|w|$ and $c|w|$ have the same total. So they are equal, and $A|w| = 0$. Divide $|w|$ by its total: this content of one litre does not change. *So there is a distribution of the water that looks the same for ever, although everything flows.*
 :::
 
 :::write periods proof | When does everything come back?
@@ -219,5 +219,5 @@ Let $A$ be a complex $n$ by $n$ matrix.
 
 (b) In a basis of eigenvectors $e^{TA}$ is diagonal with the entries $e^{2\pi ik} = 1$.
 
-(c) No. The four numbers $x, x', y, y'$ obey a linear law with the eigenvalues $\pm i$ and $\pm\sqrt2\,i$. If everything came back after the time $T > 0$, then $T = 2\pi k$ and $\sqrt2\,T = 2\pi l$ with integers $k, l$, and $k \ne 0$. Then $\sqrt2 = \frac lk$, which is impossible. *Each swing comes back, and both together never do.*
+(c) No. The four numbers $x, x', y, y'$ obey a linear law with the eigenvalues $\pm i$ and $\pm\sqrt2\,i$. If everything came back after the time $T > 0$, then $T = 2\pi k$ and $\sqrt2\,T = 2\pi l$ with integers $k, l$, and $k \ne 0$. Then $\sqrt2 = \frac lk$, which is impossible. *Each of the two swings has a period, but no time is a period for both.*
 :::

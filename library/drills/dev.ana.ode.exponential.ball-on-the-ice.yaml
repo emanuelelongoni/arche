@@ -4,7 +4,8 @@ piles:
   title: Following a law
   show: 2
   place: before "What the exponential keeps"
-  note: '*First the eigenvalues.* If there is only one, $\lambda$, then $A - \lambda$ is nilpotent, and the series stops.
+  note: '*First the eigenvalues.* If there is only one complex
+    eigenvalue $\lambda$, take out the factor $e^{\lambda t}$. Then $A - \lambda$ is nilpotent, and its series stops.
     If there are enough eigenvectors, split the start into them, and let each part move by itself.'
   items:
   - id: dev.ana.ode.exponential.ball-on-the-ice/one-eigenvalue
@@ -47,7 +48,7 @@ piles:
     - 4
     explanation: The components are sums of $t^ke^{\alpha t}\cos\beta t$ and $t^ke^{\alpha t}\sin\beta t$. The first is
       such a function with $\alpha = \beta = 0$. The third is one with $k = 1$, $\alpha = 0$ and $\beta = 3$. And $\cos^2t
-      = \frac12 + \frac12\cos2t$. The other two are no such sums. A sum of this kind is given on the whole line by one convergent
+      = \frac12 + \frac12\cos2t$. Each of the three really occurs, because the functions $1, t, t^2$, or $\cos3t, \sin3t, t\cos3t, t\sin3t$, or $1, \cos^2t, \sin2t$ have derivatives that are fixed sums of multiples of the same functions. The other two are no such sums. A sum of this kind is given on the whole line by one convergent
       power series. So if $(1 + t)y(t) = 1$ held for all $t \ge 0$, it would hold for all $t$, but at $t = -1$ it says $0
       = 1$. And in absolute value every such sum stays below some $Ce^{ct}$ for $t \ge 0$, while $e^{t^2}$ outgrows each of these.
     lean:
@@ -59,8 +60,8 @@ piles:
   title: Volume from the trace
   show: 2
   place: before the last proof
-  note: '*Add the diagonal.* The sum of the entries on the diagonal says how fast areas and volumes grow. It says nothing
-    about single directions: one may grow while another one shrinks faster.'
+  note: '*Add the diagonal.* For a real matrix the sum $s$ of the entries on the diagonal gives the factor $e^{st}$ for areas
+    and volumes. It says nothing about single directions: one may grow while another one shrinks faster.'
   items:
   - id: dev.ana.ode.exponential.ball-on-the-ice/triple
     marks: {purpose: volume-from-trace, capability: apply, about: [ana.ode.determinant], needs: [], world: linear laws,

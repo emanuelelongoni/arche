@@ -1,0 +1,154 @@
+owner: dev.ana.grid.lax.wave-nobody-put-in
+piles:
+- name: factor
+  title: One number for a wave
+  show: 2
+  place: after "the factor 1.118 stays"
+  note: '*Put the wave in.* For a wave with few columns to a period write down its values and make one step. The factor
+    can be read off.'
+  items:
+  - id: dev.ana.grid.lax.wave-nobody-put-in/four-columns
+    marks: {purpose: step-by-hand, capability: apply, about: [ana.grid.eg-four-rules], needs: [], world: a ring of four
+        places, load: 1, belief: The rule moves the wave and nothing else.}
+    form: numbers
+    question: A ring has four places with the values $1, 0, -1, 0$. Make one step of the rule that asks both neighbours,
+      with $r = 1$.
+    rows:
+    - New value at the first place
+    - New value at the second place
+    - New value at the third place
+    - Sum of the squares of the new values
+    answer:
+    - 1
+    - 1
+    - -1
+    - 4
+    explanation: The new values are $1, 1, -1, -1$. At the place $1$ it is $0 - \frac12(-1 - 1) = 1$. The sum of the squares
+      was $2$ and is now $4$, in agreement with $|g|^2 = 1 + r^2 = 2$. The wave should only have moved by one place.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.lax.wave-nobody-put-in/up-and-down
+    marks: {purpose: factor-of-a-wave, capability: apply, about: [ana.grid.waves-test, ana.grid.eg-four-rules], needs: [],
+      world: a row of values, load: 1, belief: A rule treats all waves in the same way.}
+    form: numbers
+    question: The values $1, -1, 1, -1, \dots$ alternate. The rule $(1 - r)\,\text{old}(x) + r\,\text{old}(x - h)$ multiplies
+      them by a number.
+    rows:
+    - The number for $r = \frac12$
+    - The number for $r = 1$
+    - The number for $r = \frac32$
+    answer:
+    - 0
+    - -1
+    - -2
+    explanation: The left neighbour is always minus the value itself. So the factor is $1 - r - r = 1 - 2r$. For $r = \frac12$
+      the wave is gone after one step, for $r = 1$ it moves by one column as it should, and for $r = \frac32$ it doubles
+      in each step.
+    lean:
+      status: open
+      scope: To be written.
+- name: stable
+  title: How much more than one?
+  show: 2
+  place: after the reader's own wave
+  note: '*Count the steps too.* Up to a fixed time there are about $\frac1k$ steps. A factor is harmless if its power with
+    this exponent stays below a fixed number.'
+  items:
+  - id: dev.ana.grid.lax.wave-nobody-put-in/which-factors
+    marks: {purpose: which-growth-is-allowed, capability: recognise, about: [ana.grid.waves-test], needs: [], world: rules
+        on a grid, load: 2, belief: A factor that tends to 1 is always harmless.}
+    form: choice
+    many: true
+    question: The largest factor of a rule depends on the length $k$ of a step. Which of these are stable up to the time
+      $1$?
+    options:
+    - $1$
+    - $1 + 3k$
+    - $1.001$
+    - $1 + \sqrt k$
+    - $1 - k$
+    notes:
+    - ''
+    - ''
+    - It does not depend on $k$, but the number of steps does.
+    - Compare $\sqrt k$ with $Ck$ for small $k$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Take the power with the exponent $\frac1k$. $(1 + 3k)^{1/k}$ stays below $e^3$. $1.001^{1/k}$ grows without
+      bound for $k \to 0$, and $(1 + \sqrt k)^{1/k}$ is about $e^{1/\sqrt k}$. A factor of $1 - k$ enlarges nothing, though
+      in time it makes everything smaller.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.lax.wave-nobody-put-in/do-nothing
+    marks: {purpose: two-separate-demands, capability: recognise, about: [ana.grid.lax], needs: [], world: a river, load: 1,
+      belief: A stable rule converges to the truth.}
+    form: choice
+    question: For the river with the speed $1$ somebody uses the rule $\text{new}(x) = \text{old}(x)$. What is true?
+    options:
+    - It is stable and consistent.
+    - It is stable and not consistent.
+    - It is consistent and not stable.
+    - It is neither.
+    notes:
+    - How large is the error of one step, compared with $k$?
+    - ''
+    - What happens to a wave in one step?
+    - What happens to a wave in one step?
+    answer: 1
+    explanation: All factors are $1$, so nothing is enlarged. One step is wrong by about $k$ times the slope. Divided by
+      $k$ this does not go to $0$. So the rule is stable and not consistent, and it converges to a river that stands still.
+    lean:
+      status: open
+      scope: To be written.
+- name: lax
+  title: Add up, and look for the bad start
+  show: 2
+  place: after the comparison with steps that remember
+  note: '*Which half?* One half of the theorem gives a bound that one can calculate. The other one only says that somewhere
+    there is a start that goes wrong.'
+  items:
+  - id: dev.ana.grid.lax.wave-nobody-put-in/add-up
+    marks: {purpose: bound-of-all-steps, capability: apply, about: [ana.grid.lax], needs: [], world: a linear law, load: 2,
+      belief: The factor three applies once for each step.}
+    form: numbers
+    question: A rule makes steps of the length $k = 0.01$. Along the true path each step is wrong by at most $0.00001$.
+      No power of the rule enlarges anything by more than the factor $3$.
+    rows:
+    - Number of steps up to the time $2$
+    - Bound for the error at the time $2$
+    - The same bound if $k$ is halved and each step is then four times as exact
+    answer:
+    - 200
+    - 0.006
+    - 0.003
+    explanation: 'Up to the time $2$ there are $200$ steps, and each error is at most tripled: $200 \cdot 3 \cdot 0.00001
+      = 0.006$. With half the step there are $400$ steps, each with an error of at most $0.0000025$. This gives $0.003$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.lax.wave-nobody-put-in/what-is-known
+    marks: {purpose: what-instability-says, capability: recognise, about: [ana.grid.lax], needs: [], world: a linear law,
+      load: 2, belief: An unstable rule fails for each start.}
+    form: choice
+    question: Consistent rules for a linear law on a Banach space are not stable. What follows?
+    options:
+    - They converge for no start.
+    - They converge for every start if one calculates without rounding.
+    - There is a start for which they do not converge, even without rounding.
+    - They converge for all smooth starts.
+    notes:
+    - What becomes of the start $0$?
+    - The theorem does not speak of rounding at all.
+    - ''
+    - Remember the smooth start that contains a trace of all waves.
+    answer: 2
+    explanation: By the theorem the rules do not converge for every start. So there is one for which they fail, even if
+      one calculates without rounding. For some starts, such as $0$, they converge all the same.
+    lean:
+      status: open
+      scope: To be written.

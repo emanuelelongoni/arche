@@ -52,9 +52,8 @@ readings:
     needs:
       entropy/can-every-message-be-shortened: Word lengths are possible exactly if the rooms fit into one unit.
       chance-means/whose-average: The mean of a number that depends on chance.
-    atoms: [prob.codes.divergence, prob.codes.excess]
+    atoms: [prob.finite.entropy, prob.codes.divergence, prob.codes.excess]
     shows:
-      terms: [prob.finite.entropy]
       proofs: [prob.codes.divergence.proof, prob.codes.excess.proof]
       refutes: [prob.codes.false-rounding]
     leads:
@@ -147,7 +146,6 @@ readings:
       refutes: [prob.entropy.false-each-news]
     leaves:
       prob.entropy.submodular: The rule that more knowledge leaves less to learn, for groups of variables. It is part (c) of the theorem on entropy, written in another way.
-      prob.entropy.false-condition: 'What two variables tell about each other can grow if a third one becomes known: two coins and the parity of their sum.'
     leads:
       fibres/equal-cosets: The map from a list to its seven bits is a homomorphism. So all sets of lists with the same seven bits have the same size $2^{120}$. The sender only names the coset, and the receiver knows one element near the right one.
       noisy/what-limits-code: Now the lists for which the seven bits are all zero. Any two of them differ in at least three places, by [[prob.codes.hamming]]. So a single damaged place can be repaired.
@@ -155,8 +153,9 @@ readings:
       The wrong turn: I must first find out where we differ, so I have to read out all $127$ boxes. It breaks with one sum. Write the numbers of my ticked boxes in binary and add them without carrying. You do the same, and add your
       result to mine. What comes out is the number of the box where we differ, or $0$. Begin with three boxes and two bits. Fewer than seven bits do not do for $127$ boxes, since for each of your lists $128$ lists of mine are possible.
       The proof that teaches most is step 2 of prob.entropy.known-to-receiver.proof. For the theory show step 4 of prob.finite.entropy.proof: what is left to tell is the mean of the uncertainties in the single cases. Prove here that the
-      uncertainties add up if one learns several things one after the other. The picture is the rectangle of two variables, with each column enlarged to one unit. The refuted claim is a positive test, after which one is less certain
-      than before. Close with x.prob.entropy.three-cards, which guards against a wrong general rule. There the sender does have to pay for not knowing.
+      uncertainties add up if one learns several things one after the other. The picture is the rectangle of two variables, with each column enlarged to one unit. A second refuted claim, prob.entropy.false-condition, may be named: two
+      coins say nothing about each other, but they do once the parity of their sum is known. The refuted claim to show is a positive test, after which one is less certain than before. Close with x.prob.entropy.three-cards, which guards
+      against a wrong general rule. There the sender does have to pay for not knowing.
 
   - id: what-does-wrong-belief-cost
     question: What does it cost to believe in the wrong chances?

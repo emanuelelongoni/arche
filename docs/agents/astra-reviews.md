@@ -98,7 +98,13 @@ That a proof has a certificate and that a text was reviewed are two things. Say 
 
 ## For writers
 
-- A proof without a `lean:` block, and a reading, treatise, subject, arc, atlas, page, inquiry, design, story of the day or file of drills that is new or changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
+- A proof without a `lean:` block, and a reading, treatise, subject, arc, atlas, page, inquiry, design, story of the day or file of drills that is new or whose mathematics changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
+- Astra reviews a change if and only if it changes the mathematics; what counts is in `AGENTS.md`, "Astra works in batches only". `tools/astra.py` keeps this as a record on issue 1242 that a text keeps the mathematics of an earlier one. If the earlier text was read, the new one counts as read. If it never was, the pull request does not go first for it, and the text keeps its ordinary place in the queue. There are three ways to such a record:
+  - A reading whose pull request adds `mathematics-changed: no` to its front matter gets it by itself, the next time a session asks for work. A line that was there before the pull request speaks of an earlier change and does not count.
+  - A text that was read, and in which only `lean:` blocks differ, gets it by itself while it is in an open pull request.
+  - For everything else, once the pull request is finished: `python3 tools/astra.py same --pr <number> <kind>:<id> … --why "<what changed, who compared>"`. With `--since <commit>` the earlier text is the one at that commit. Without units it only does what the first two points describe.
+
+  A record holds for the exact text, so a later change needs its own. New texts, and texts with new claims, drills or open certificates, are refused.
 - A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`.
 - Hints for a proof or a review go into a note `docs/agents/astra-batch/<lane>.md`. Name each atom or page by its full ID: whoever gets that piece is pointed to the note.
 

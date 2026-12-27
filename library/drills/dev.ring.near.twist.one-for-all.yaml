@@ -25,10 +25,10 @@ piles:
     explanation: The determinant must be $0$, so $bc = a(1 - a)$. This gives $2b = -12$, $3b = -6$, $4b = -20$ and $-6b
       = -42$. As the trace is $1$, the matrix is then equal to its square.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneForAll.lean
-      declaration: Arche.Drills.Items.OneForAll.complete_the_matrix
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearTwistOneForAll2/Integers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.Integers.complete
+      scope: "Trace, determinant and idempotence criterion over the integers, with a necessary and sufficient value of b for each of the four rows."
   - id: dev.ring.near.twist.one-for-all/where-is-it-enough
     marks: {purpose: generator-on-a-piece, capability: apply, about: [ring.near.trace-one], needs: [], world: quadratic
         integers, load: 2, belief: 'If one may divide by one of the generators, each of them is enough.'}
@@ -51,10 +51,10 @@ piles:
       since it lies in the prime ideal of $2$ and $1 + \sqrt{-5}$, which does not contain $3$. This prime ideal does not
       contain $5$ either, so dividing by $5$ does not help.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneForAll.lean
-      declaration: Arche.Drills.Items.OneForAll.where_is_it_enough
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearTwistOneForAll2/Where.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.Where.where_is_it_enough
+      scope: "Equality after inverting two with the explicit multiplier, failure globally and after inverting three or five via the indicated prime ideal, and the unit and divisibility checks."
 - name: untwist
   title: No twist
   show: 2
@@ -81,10 +81,10 @@ piles:
     explanation: 'It is the greatest common divisor of $a$ and $b$. The missing entries exist: $c$ is $-3$, $-2$, $-3$ and
       $-6$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneForAll.lean
-      declaration: Arche.Drills.Items.OneForAll.generator_over_the_integers
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearTwistOneForAll2/Integers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.Integers.generators
+      scope: "For each given pair proves the stated completion has trace one and is idempotent, and the ideal consists exactly of multiples of the given positive gcd."
   - id: dev.ring.near.twist.one-for-all/no-matrix
     marks: {purpose: generator-from-gcd, capability: explain, about: [ring.near.factorial-untwists], needs: [], world: polynomials,
       load: 2, belief: With unique factorisation every ideal has one generator.}
@@ -106,7 +106,7 @@ piles:
       it directly too: $X + d = 1$ gives $d = 1 - X$, and $Y$ does not divide $X(1 - X)$. The theorem says nothing against
       ideals that need two generators. It says that they are not of this kind.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneForAll.lean
-      declaration: Arche.Drills.Items.OneForAll.no_matrix
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearTwistOneForAll2/NoMatrix.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.NoMatrix.no_matrix
+      scope: "The polynomial UFD, relative primality, nonprincipal ideal, conditional generator theorem, direct nondivisibility and impossibility of the equations and matrix."

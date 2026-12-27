@@ -65,7 +65,7 @@ $$2 \cdot \tfrac58 M - 1 = \tfrac54 M - 1 .$$
 For the largest ticket $30$ it says $36.5$. This [can be seen][^gaps] without any calculation.
 
 [^gaps]: ![gaps]
-  Below $30$ there are $26$ numbers that were not drawn. They lie in four gaps, one before each ticket. The mean gap is $\frac{26}{4} = 6.5$. Beyond the last ticket one expects a gap of the same kind: $30 + 6.5 = 36.5$.
+  Below $30$ there are $26$ numbers that were not drawn. They lie in four gaps, one before each ticket. A fifth gap lies beyond the last ticket, and we do not see it. Before the draw all five have the same law, since each way to split the $N - 4$ other tickets into five gaps in order belongs to exactly one draw. So estimate the fifth gap by the average of the four others, $\frac{26}{4} = 6.5$. This gives $30 + 6.5 = 36.5$.
 
 What have we gained? The new rule is still right on average, because a mean may be taken in two steps. And in no column has the squared error become larger on average, for a simple reason. If numbers $s_1, \dots, s_k$ have the average $\bar s$, then for any $N$ the average of the $(s_i - N)^2$ is $(\bar s - N)^2$ *plus* the average of the $(s_i - \bar s)^2$. So nothing is lost for any $N$, although we do not know $N$.
 
@@ -79,7 +79,7 @@ Let the observation $X$ take at most countably many values, let its law depend o
 (b) The mean of $(S - g(\theta))^2$ is the mean of $(\bar S - g(\theta))^2$ plus the mean of $(S - \bar S)^2$.
 :::
 
-Here one sees why the word "sufficient" is needed. If the law of the rest depended on $\theta$, then the average over it would contain $\theta$, and we could not calculate it.
+Here one sees why the word "sufficient" is needed. If the law of the rest depended on $\theta$, then the average over it could contain $\theta$, and then we could not calculate it. A sufficient $T$ gives an average that we can use, for every rule $S$.
 
 ::drills average
 
@@ -111,7 +111,7 @@ $$1 \le \operatorname{Var}(S) \cdot I(\theta) .$$
 
 *So no unbiased rule has a variance below $\frac{1}{I(\theta)}$.* For independent observations the chances are multiplied, so the scores are added. They have the mean $0$ and are independent, so the products have the mean $0$, and [the information is added][^add]. For $n$ tosses it is $\frac{n}{\theta(1-\theta)}$. The share of heads has exactly the smallest variance that an unbiased rule can have, and the search is over.
 
-[^add]: The word fits: twice as many independent observations contain twice as much information.
+[^add]: The word fits: $n$ independent observations of the same kind contain $n$ times the information of one.
 
 :::atom prob.statistics.cramer-rao | A lower bound for the variance
 Let the chances or densities $p_\theta(x)$ be differentiable in $\theta$ on an open interval, let the set of the $x$ with $p_\theta(x) > 0$ be the same for all $\theta$, and suppose that the two sums above, or the integrals in their place, may be differentiated term by term. If $0 < I(\theta) < \infty$, then every unbiased estimator $S$ for $\theta$ whose square always has a finite mean satisfies $\operatorname{Var}_\theta(S) \ge \frac{1}{I(\theta)}$.
@@ -121,12 +121,12 @@ Let the chances or densities $p_\theta(x)$ be differentiable in $\theta$ on an o
 
 ## The tickets do not obey
 
-With $n$ tosses the smallest variance falls like $\frac1n$. Now go back to the box, and draw $n$ tickets. The variance of the good rule is $\frac{(N+1)(N-n)}{n(n+2)}$. If $n$ is large, and $N$ is much larger still, this is nearly $\frac{N^2}{n^2}$. For a fixed large box it falls like $\frac{1}{n^2}$, as long as $n$ is small beside $N$. How can this be?
+With $n$ tosses the smallest variance of an unbiased rule falls like $\frac1n$. Now go back to the box, and draw $n$ tickets. For $n$ tickets the unbiased rule made from the largest ticket $M$ is $\frac{n+1}{n}M - 1$. Its variance is $\frac{(N+1)(N-n)}{n(n+2)}$. If $n$ is large, and $N$ is much larger still, this is nearly $\frac{N^2}{n^2}$. For a fixed large box it falls like $\frac{1}{n^2}$, as long as $n$ is small beside $N$. How can this be?
 
 :::pause
 Which assumption of the theorem does a box with an unknown last number violate? Think of the continuous version too: numbers that are spread evenly from $0$ to an unknown $\theta$.
 +++
-[The set of the possible observations depends on the parameter.][^edge] If a number $x$ has been observed, then all $\theta < x$ are excluded with certainty. No small change of chances could do that. When the sum over all $x$ is differentiated, one forgets what happens at the edge.
+[The set of the possible observations depends on the parameter.][^edge] If a number $x$ has been observed, then all $\theta < x$ are excluded with certainty. No small change of chances could do that. In the continuous version the integral of the density over $[0, \theta]$ is always $1$. But the integral of its derivative $-\frac{1}{\theta^2}$ over this interval is $-\frac1\theta$ and not $0$: one has forgotten that the edge moves too. For the box one cannot even differentiate, since $N$ is a whole number.
 :::
 
 [^edge]: ![edge]
@@ -146,7 +146,7 @@ It is absurd. If the telephone rang three times, it says that the chance is $-1$
 
 So "unbiased" is a property, and not a virtue. With the tickets too a small bias pays. The rule $\frac65 M - 1$ is a little too small on average. But its mean squared error is smaller than that of $\frac54 M - 1$, [for every $N \ge 9$][^sixfive].
 
-[^sixfive]: For $N = 40$ it is about $59.4$ against $61.5$. For $N$ from $4$ to $8$ the unbiased rule is better. No rule is the best one for all $N$.
+[^sixfive]: For $N = 40$ it is about $59.4$ against $61.5$. For $N$ from $4$ to $8$ the unbiased rule is better. And no rule at all is the best one for all $N$: the constant rule $4$ makes no error for $N = 4$, and the constant rule $5$ makes none for $N = 5$. A rule that is as good as both would have to answer $4$ and also $5$ to the draw $1, 2, 3, 4$, which is possible in both boxes.
 
 *What one should fear is the error, and the error has two parts.*
 
@@ -179,8 +179,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A rule is judged before the data are seen, for each possible value of the parameter. Its mean squared error is the variance plus the square of the bias.
 - What does not depend on the parameter, given the rest, is noise that one can produce oneself. Average over it.
-- If the chances change smoothly with the parameter, the information sets a limit: $\frac{1}{I(\theta)}$ for unbiased rules. For $n$ independent observations it is $\frac{1}{nI(\theta)}$.
-- An edge that moves with the parameter can be found much faster.
+- If the possible observations are the same for all parameters, the two sums may be differentiated term by term and $0 < I(\theta) < \infty$, the information sets a limit for the variance of unbiased rules: $\frac{1}{I(\theta)}$. For $n$ independent observations of the same kind it is $\frac{1}{nI(\theta)}$.
+- An edge that moves with the parameter can often be found much faster, as with the tickets.
 :::
 
 ## Problems

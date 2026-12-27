@@ -166,9 +166,7 @@ piles:
     answer:
     - 0
     explanation: 'By the theorem no unbiased estimator to which it applies has a smaller variance. A rule with a bias may have a smaller mean
-      squared error: the constant rule $5$ makes no error if $\theta = 5$, and it does not even look at the data. A second
-      independent observation doubles the information, so for two observations the limit is smaller. And the theorem compares
-      means of squares. It says nothing about a single draw.'
+      squared error: the constant rule $5$ makes no error if $\theta = 5$, and it does not even look at the data. With a second independent observation of the same kind one can use the estimator twice and take the average. This is unbiased and has half of the variance. And the theorem compares means of squares, and not single draws. Take two tosses with $\theta = \frac18$, first tails and then heads. The share of heads says $\frac12$. The rule that looks only at the first toss is unbiased too and says $0$, and this is nearer to $\frac18$.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Risk.lean

@@ -131,6 +131,14 @@ import Arche.Lessons.Astra.ClaimsDevAnaContractConverseWhatFixedPointsKnow1.Swap
 import Arche.Lessons.Astra.ClaimsDevAnaContractPicardOneFuture1.Comparison
 import Arche.Lessons.Astra.ClaimsDevAnaDerivMeanValueTwoCameras1.Corner
 import Arche.Lessons.Astra.ClaimsDevAnaDerivMeanValueTwoCameras1.Slope
+import Arche.Lessons.Astra.ClaimsDevAnaDerivNewtonWhatWasDropped1.Iteration
+import Arche.Lessons.Astra.ClaimsDevAnaDerivSignUnderYourFeet1.Slopes
+import Arche.Lessons.Astra.ClaimsDevAnaDerivSignUnderYourFeet1.Velocity
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeDerivativeStairsAndDiagonal1.Waves
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeDerivativeStairsAndDiagonal1.Way
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeDoubleSumCoinsAndDebts1.Game
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Jug
+import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Tent
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer
@@ -140,6 +148,9 @@ import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Free
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Gap
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Intervals
+import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick3.Cover
+import Arche.Lessons.Astra.ClaimsDevAnaLineEquivalentFormsSixPromises1.Creep
+import Arche.Lessons.Astra.ClaimsDevAnaLineEquivalentFormsSixPromises1.Sequences
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Blocks
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Gamma
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Roofs
@@ -200,6 +211,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Both
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes
+import Arche.Lessons.Astra.ClaimsDevAnaSeriesAbelFadingWeights1.Rhythm
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds

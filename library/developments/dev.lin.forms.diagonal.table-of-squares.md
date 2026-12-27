@@ -35,9 +35,9 @@ Let $V$ be a vector space over a field $K$, and $b$ [a symmetric bilinear form][
 
 $$q(v) = b(v, v) .$$
 
-Such a map $q \colon V \to K$ is called a *quadratic form*. In coordinates it is a polynomial in which every term has the degree two, like $x^2 + 6xy + y^2$. For the standard form of $\mathbb{R}^n$ it is the square of the length.
+Such a map $q \colon V \to K$ is called a *quadratic form*. If $V$ has finite dimension, it is in coordinates a polynomial in which every term has the degree two, like $x^2 + 6xy + y^2$. For the standard form of $\mathbb{R}^n$ it is the square of the length.
 
-[^bilinear]: Linear in each place, and $b(v, w) = b(w, v)$. In a basis it is a symmetric matrix $G$, with $b(v, w) = x^{\mathsf T}Gy$. [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)
+[^bilinear]: Linear in each place, and $b(v, w) = b(w, v)$. In finite dimension it is given in a basis by a symmetric matrix $G$, with $b(v, w) = x^{\mathsf T}Gy$. [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)
 
 Going from $b$ to $q$, do we lose something? It looks so. We have asked $b$ only about pairs of equal vectors.
 
@@ -85,7 +85,7 @@ The same argument shows more. Over this field $xy$ is no sum of squares with coe
 
 ## One good vector is enough
 
-A form is *diagonal* in a basis if there are no mixed terms, that is, if any two different vectors of the basis are perpendicular for $b$. We look for such a basis.
+A form is *diagonal* in a basis if there are no mixed terms, that is, if any two different vectors of the basis are perpendicular for $b$. From here on $V$ has finite dimension, and we look for such a basis.
 
 Suppose that we have one vector $e$ with $q(e) \ne 0$. Then every vector $v$ can be made perpendicular to $e$, by taking away the right multiple of $e$:
 
@@ -131,7 +131,7 @@ In terms of matrices: for every symmetric matrix $A$ over $K$ there is an invert
 
 ## What the coefficients do not say
 
-We began with $e = (1, 0)$. Somebody else begins with $(1, 1)$, whose value is $8$, and finds
+We began with $e = (1, 0)$. Somebody else begins with $(1, 1)$, whose value is $8$. The vector $(1, -1)$ is perpendicular to it and has the value $-4$. They take half of each vector. Then the values are $2$ and $-1$, the coordinates are $x + y$ and $x - y$, and
 
 $$x^2 + 6xy + y^2 = 2(x + y)^2 - (x - y)^2 .$$
 
@@ -190,5 +190,5 @@ Consider forms in two variables over the rational numbers.
 
 (b) The products are $1$ and $9 = 3^2$.
 
-(c) A change of coordinates does not change which values occur. The second form has the value $3$, at $(1, 0)$. Suppose that $3 = r^2 + s^2$ with rational $r, s$. With a common denominator $c$ this is $3c^2 = a^2 + b^2$ with integers $a, b, c$ and $c \ne 0$, and we may assume that no integer greater than $1$ divides all three. A square leaves the remainder $0$ or $1$ after division by $3$. So $a^2 + b^2$ is divisible by $3$ only if $a$ and $b$ are. Then $9$ divides $3c^2$, so $3$ divides $c$, a contradiction. *So over the rational numbers one more thing must agree than the dimension and the product. What it is one sees [one prime at a time](/read/dev.nt.quadratic.formulas.every-second-number).*
+(c) A change of coordinates does not change which values occur. The second form has the value $3$, at $(1, 0)$. Suppose that $3 = r^2 + s^2$ with rational $r, s$. With a common denominator $c$ this is $3c^2 = a^2 + b^2$ with integers $a, b, c$ and $c \ne 0$, and we may assume that no integer greater than $1$ divides all three. A square leaves the remainder $0$ or $1$ after division by $3$. So $a^2 + b^2$ is divisible by $3$ only if $a$ and $b$ are. Then $9$ divides $3c^2$, so $3$ divides $c$, a contradiction. *So over the rational numbers it is not enough that the dimensions agree, and the products up to squares.* The two forms must also have the same values, and here the remainders for the prime $3$ show a difference. Such questions are studied [one prime at a time](/read/dev.nt.quadratic.formulas.every-second-number).
 :::

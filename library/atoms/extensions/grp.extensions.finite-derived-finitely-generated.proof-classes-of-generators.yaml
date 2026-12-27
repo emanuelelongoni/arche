@@ -20,17 +20,13 @@ source:
   last: 272
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-index
-  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.centraliser]],
-    [[grp.cosets.poincare]].'
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.centraliser]], [[grp.cosets.poincare]].'
 - atom: grp.cosets.centraliser
-  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]],
-    [[grp.cosets.poincare]].'
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]], [[grp.cosets.poincare]].'
 - atom: grp.cosets.poincare
-  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]],
-    [[grp.cosets.poincare]].'
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]], [[grp.cosets.poincare]].'
 - atom: grp.solvable.commutator
-  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]],
-    [[grp.cosets.poincare]].'
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]], [[grp.cosets.poincare]].'
 proves: grp.extensions.finite-derived-finitely-generated
 scope_review: reconciled
 references:
@@ -40,8 +36,7 @@ references:
 - grp.solvable.commutator
 annotations:
   uses_note:
-  - '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.centraliser]],
-    [[grp.cosets.poincare]].'
+  - '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.centraliser]], [[grp.cosets.poincare]].'
   packaging:
   - Direct.
 requires:
@@ -50,11 +45,15 @@ requires:
   reason: Write each conjugate of a generator as its product with an element of the derived subgroup.
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
-  reason: Convert the bound on the orbit of a generator under conjugation into a bound on the index of its
-    stabiliser.
+  reason: Convert the bound on the orbit of a generator under conjugation into a bound on the index of its stabiliser.
 - atom: grp.cosets.centraliser-is-subgroup
   capability: apply
   reason: Conclude that an element commuting with every generator commutes with the subgroup they generate.
 - atom: grp.cosets.poincare
   capability: apply
   reason: Bound the index of the centre by the indices of its finitely many centraliser factors.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsSchurCentreFiniteIndex1/Converse.lean
+  declaration: Arche.Lessons.Astra.ExtensionsSchurCentreFiniteIndex1.Converse.certificate
+  scope: Class size bounds give indices for the centralizers of the k generators. Intersecting gives the stated
+    bound, and the reverse implication of the equivalence uses Schur.

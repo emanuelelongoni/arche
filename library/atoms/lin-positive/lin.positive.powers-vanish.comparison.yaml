@@ -5,9 +5,9 @@ status: draft
 title: Change the measure of size or follow the powers
 gist: One proof finds a norm in which every step shrinks, and the other computes the powers explicitly.
 body: |-
-  The proof by scaling [[lin.positive.powers-vanish.proof-by-scaling]] shows that for every $\rho$ larger than all $|\lambda|$ there is a norm of vectors in which $A$ shrinks lengths by the factor $\rho$. In the usual norm the powers may grow for a long time before they shrink. The new norm removes this effect. The idea is also used near a fixed point of a map that is not linear.
+  The proof by scaling [[lin.positive.powers-vanish.proof-by-scaling]] shows that for every $\rho$ larger than all $|\lambda|$ there is a norm of vectors in which $A$ makes no vector more than $\rho$ times as long. If all $|\lambda|$ are smaller than $1$, one can take $\rho<1$, and then every step shrinks. In the usual norm the powers may grow for a long time before they shrink. The new norm removes this effect. The idea is also used near a fixed point of a map that is not linear.
 
-  The proof by nilpotent parts [[lin.positive.powers-vanish.proof-by-nilpotent-parts]] shows the exact speed. The entries of $A^k$ behave like $k^j|\lambda|^k$, where $\lambda$ is an eigenvalue of largest modulus and $j$ is smaller than the size of its largest block. The factor $k^j$ is the reason for the initial growth.
+  The proof by nilpotent parts [[lin.positive.powers-vanish.proof-by-nilpotent-parts]] shows a speed. Let $r>0$ be the largest $|\lambda|$, and $m$ the size of the largest Jordan block that belongs to an eigenvalue with $|\lambda|=r$. Then for $k\ge1$ every entry of $A^k$ is at most a constant times $k^{m-1}r^k$ in absolute value. Single entries can become small faster. The factor $k^{m-1}$ is one reason why the powers may grow at first. Eigenvectors that are not perpendicular are another.
 source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true

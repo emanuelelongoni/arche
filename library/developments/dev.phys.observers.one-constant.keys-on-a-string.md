@@ -5,6 +5,7 @@ status: draft
 commission: the reading "units" of the inquiry "before-forces" in docs/proposals/levels, written on issue 1636
 checks: dev.phys.observers.one-constant.keys-on-a-string/checks/
 mathematics: dev.phys.observers.one-constant.keys-on-a-string/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -34,6 +35,13 @@ What could decide the time? The length $l$ of the thread. Perhaps the mass $m$ o
 [^g]: *Measured.* Near the ground, and if the air does not matter, each second of falling adds a speed of about $9.8$ metres per second. It is the same for a stone and a bunch of keys. So $g$ is about $9.8$ metres per second, per second.
 
 Each of these is a number *together with a unit*. Take a metre that is $\lambda$ times smaller, and all lengths get $\lambda$ times larger numbers. Take a second that is $\mu$ times smaller, and the numbers of all times are multiplied by $\mu$. A speed is a length for each time, so its number is multiplied by $\lambda\mu^{-1}$, and $g$, a speed for each time, by $\lambda\mu^{-2}$.
+
+:::aloud
+$\lambda,\ \mu,\ \nu$ | lambda, mu, nu
+$\lambda\mu^{-2}$ | lambda times mu to the minus two
+$\sqrt{l/g}$ | the square root of l over g
+$C(\alpha)$ | C of alpha
+:::
 
 :::atom phys.observers.units | What a quantity does when the units change
 A positive quantity has the *dimension* $(a, b, c)$ if its number is multiplied by $\lambda^a\mu^b\nu^c$ when the metre, the second and the kilogram are replaced by units that are $\lambda$, $\mu$ and $\nu$ times smaller. If $a = b = c = 0$, it is a *pure number*. A relation between quantities is *independent of units* if, whenever it holds for their numbers in one system of units, it holds for their numbers in every other.
@@ -86,6 +94,8 @@ This was your guess about the weight and the length.
 :::
 
 ::drills swings
+
+::live phys-observers/own-units
 
 ## The same formula for something else
 
@@ -170,6 +180,8 @@ Then take twice the weight. And at last pull the thread aside until it is nearly
 A formula like this can be tested in the head. Let $g$ become smaller and smaller, as it would far from the Earth. Then $\sqrt{l/g}$ grows beyond all bounds: without a pull the keys never come back. Let the thread become very short, and the swings become very fast. Both are as they should be. If someone had offered $T = C\sqrt{g/l}$, this would have been enough to refuse it.
 
 ::drills lists
+
+::live phys-observers/own-product
 
 :::write whole-proof proof | Two quantities, with nothing in front of you
 Let a positive quantity $q$ be determined by a length $l > 0$ and a time $t > 0$ through a law $q = f(l, t)$ that is independent of units, and let $q$ have the dimension of a speed. Prove that $q = C\,\frac lt$ with one constant $C$ for all $l$ and $t$. Where does the proof fail if $q$ is determined by *two* lengths and a time?

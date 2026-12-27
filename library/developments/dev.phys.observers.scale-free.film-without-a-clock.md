@@ -5,6 +5,7 @@ status: draft
 commission: the reading "film" of the inquiry "before-forces" in docs/proposals/levels, written on issue 1636
 checks: dev.phys.observers.scale-free.film-without-a-clock/checks/
 mathematics: dev.phys.observers.scale-free.film-without-a-clock/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,6 +43,12 @@ His principle is an assumption about nature, and a bold one. It says that *the f
 ## Which progressions pass the test?
 
 Let $d_1, d_2, d_3, \dots$ be the distances in the successive rounds, and $S(n) = d_1 + \cdots + d_n$ the whole way after $n$ rounds. If we join $k$ rounds to one, the first new round is $S(k)$ long, and the first $n$ new rounds together $S(nk)$. The principle says that the new numbers are to each other like the old ones:
+
+:::aloud
+$d_1, d_2$ | d one, d two
+$S(nk)$ | S of n times k
+$t^p$ | t to the p
+:::
 
 $$\frac{S(nk)}{S(k)} = \frac{S(n)}{S(1)} \qquad\text{for all } n \text{ and } k.$$
 
@@ -83,6 +90,8 @@ Try the distances for which the whole way after $n$ rounds is $n^3$. Do they fai
 +++
 They pass. The whole ways are $1, 8, 27, 64$, so the distances are $1, 7, 19, 37$. Joined in pairs they are $8$ and $56$, and $1$ is to $7$ as $8$ is to $56$. In general $\frac{(nk)^3}{k^3} = n^3$. So the cubes have the property as well, and the claim in the box is false.
 :::
+
+::live phys-observers/own-film
 
 The same calculation works for $S(n) = n^p$ with any number $p > 0$. What he believed went further than what he had shown: the odd numbers are the only answer *among those that grow by equal amounts*. But now a new question can be asked. Are these all?
 
@@ -149,6 +158,8 @@ Now take a paper case for a small cake, or a coffee filter, and let it fall. It 
 A law without a preferred time is a power. Read backwards, the same sentence helps just as much: *if a motion does not follow a power, look for the time that hides in it.*
 
 ::drills hidden
+
+::live phys-observers/two-cameras
 
 :::write whole-proof proof | The odd numbers, with nothing in front of you
 A body passes the distances $a, a + x, a + 2x, a + 3x$ in four successive equal intervals of time, with $a > 0$ and $x > 0$. Suppose that the distances for intervals of twice the length are to each other as those for the simple intervals. Prove that the four distances are to each other as $1, 3, 5, 7$. Where did you use that $x$ is not $0$?

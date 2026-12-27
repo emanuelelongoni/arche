@@ -10,6 +10,9 @@ import { areas, block, limit, over, roof, roofed } from "../../components/study/
 import { GROWING, layers, mixed, sorted, total, under } from "../../components/study/hands/ana-measure/coins.ts";
 import { MACHINE, border, doorAt, future, kept as keptBy, kinds, nearly, pushed, ruler, slowest } from "../../components/study/hands/ana-ode/laws.ts";
 import { law, looks } from "../../components/study/hands/ana-ode/logs.ts";
+import { loss, missing, stacked, type End } from "../../components/study/hands/phys-observers/collisions.ts";
+import { FALLS, G, MOTIONS, ROUNDS, fromLift, joined } from "../../components/study/hands/phys-observers/falls.ts";
+import { OTHER, digits, dimension, inUnits, product } from "../../components/study/hands/phys-observers/units.ts";
 
 const near = (x: number, y: number, e = 1e-8, what = "") => assert.ok(Math.abs(x - y) <= e, `${x} and ${y} ${what}`);
 const all = (x: number[], y: number[], e = 1e-8) => x.forEach((v, i) => near(v, y[i], e, `${x} | ${y}`));
@@ -314,4 +317,65 @@ test("a better ruler, and a law that is nearly linear", () => {
       assert.equal(nearly(c, g, [x + 0.01, y], { time: 60 }).escapes, true);
     }
   }
+});
+
+test("a collision that somebody invents: its loss for every boat, and what is missing", () => {
+  for (const m of [1, 2, 3, 4]) for (const a of FEW) for (const b of FEW) {
+    const end: End = { m, v: [a, b] };
+    const { momentum, mass } = missing(end);
+    for (const u of FEW) near(loss(end, u), loss(end, 0) - u * momentum + (u * u * mass) / 2);
+  }
+  near(loss({ m: 3, v: [0, 2] }, 1.7), 0);
+  near(loss({ m: 3, v: [-1, 1] }, 0), 0);
+  assert.equal(missing({ m: 3, v: [-1, 1] }).momentum, 4);
+});
+
+test("two balls that fall together keep momentum, and the text's numbers come out", () => {
+  for (let k = 3; k <= 100; k++) for (const a of [0.5, 0.75, 1]) for (const e of [0, 0.4, 0.8, 1]) {
+    const { up, low } = stacked(k, a, e);
+    near(k * low + up, k * a - 1);
+    near(up - low, e * (a + 1));
+    assert.ok(up > 0 && up * up < 9);
+    if (a === 1 && e === 1) near(k * low * low + up * up, k + 1);
+  }
+  near(stacked(3, 1, 1).low, 0);
+  near(stacked(3, 1, 1).up ** 2, 4);
+  near(stacked(600 / 58, 1, 1).up ** 2, 7, 0.01);
+  near(stacked(600 / 58, 0.75, 0.8).up ** 2, 3.5, 0.01);
+});
+
+test("falls: the velocity is the slope of the way, and only the stone begins again", () => {
+  for (const f of FALLS) for (const t of [0.1, 0.5, 1.5]) near(f.v(t), (f.s(t + 1e-5) - f.s(t - 1e-5)) / 2e-5, 1e-5);
+  for (const t of [0, 0.4, 1.5]) for (const h of [0.2, 1]) {
+    near(fromLift(FALLS[0], t, h), FALLS[0].s(h));
+    near(fromLift(FALLS[1], t, h), FALLS[0].s(h));
+    near(fromLift(FALLS[2], t, h), (G / 2) * (3 * t * h * h + h ** 3));
+  }
+  assert.ok(fromLift(FALLS[3], 0.5, 1) < 0.01);
+});
+
+test("films: which of them a slower camera changes", () => {
+  const same = (i: number, x: number, k: number) => joined((n) => ROUNDS[i].whole(n, x), k).every((d, j) => Math.abs(d - joined((n) => ROUNDS[i].whole(n, x), 1)[j]) < 1e-9 * d);
+  for (const k of [2, 3, 4, 5, 6]) {
+    for (let x = 0; x <= 4; x += 0.5) assert.equal(same(0, x, k), x === 0 || x === 2);
+    assert.deepEqual([1, 2, 3].map((i) => same(i, 1, k)), [false, true, false]);
+    for (const p of [0.25, 1, 4]) for (const [i, m] of MOTIONS.entries()) {
+      const spread = Math.abs(m.s(2 * k, p) / m.s(k, p) - m.s(2, p) / m.s(1, p));
+      assert.ok(i ? spread > 1e-4 : spread < 1e-9, `${m.name} ${p} ${k}`);
+    }
+  }
+  assert.deepEqual(joined((n) => ROUNDS[1].whole(n, 0), 1), [1, 2, 4, 8]);
+  assert.deepEqual(joined((n) => ROUNDS[0].whole(n, 1), 2)[1], 7 / 3);
+});
+
+test("units: a product is a pure number exactly if feet and minutes do not change it", () => {
+  const some = [-2, -1, 0, 1, 2];
+  for (const a of some) for (const b of some) for (const c of some) for (const e of [-1, 0, 1]) for (const f of [-1, 0, 2]) {
+    const p = [a, b, c, e, f];
+    const pure = dimension(p).every((x) => x === 0);
+    assert.equal(pure, e === 0 && a === 2 * c && b === -(c + f));
+    assert.equal(pure, Math.abs(product(p, OTHER) / product(p, [1, 1, 1]) - 1) < 1e-9);
+  }
+  near(inUnits(9.8, [1, -2, 0], [2, Math.sqrt(2 / 9.8), 1]), 1);
+  assert.deepEqual([39.478, 0.05, 0, 12000, 2, 1e-7, 3.0e8, 100].map(digits), ["39.5", "0.05", "0", "12000", "2", "1.0 · 10⁻⁷", "3.0 · 10⁸", "100"]);
 });

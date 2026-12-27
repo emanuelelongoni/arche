@@ -5,6 +5,7 @@ status: draft
 commission: the reading "ship" of the inquiry "before-forces" in docs/proposals/levels, written on issue 1636
 checks: dev.phys.observers.free-fall.below-decks/checks/
 mathematics: dev.phys.observers.free-fall.below-decks/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -26,6 +27,11 @@ It lands at your feet. Anyone who has dropped a key in a train knows this, and s
 ## Two descriptions
 
 What happens at one place at one moment we call an *event*. You describe it by a time $t$ and a place $x$, which is a shift from your seat. Somebody beside the track gives the same event the same time, and another place. If the train moves with the constant velocity $w$, and you passed the other person at the time $0$, the place is $x + tw$.
+
+:::aloud
+$(t, x)$ | the pair t, x
+$x + tw$ | x plus t times w
+:::
 
 They may also begin to count the time earlier, and measure from another point. So altogether
 
@@ -74,6 +80,11 @@ What can one do with such a principle? One might think that it says only what *c
 
 We let a stone fall. Let $s(t)$ be the way it has fallen after the time $t$, and $v(t)$ its velocity at that moment. A [film without a clock](/read/dev.phys.observers.scale-free.film-without-a-clock) has told us that $s(t)$ should be a power of $t$, but not which one. Now stop the time in thought, at the moment $t$.
 
+:::aloud
+$s(t + h)$ | s of t plus h
+$h\,v(t)$ | h times v of t
+:::
+
 Just then a lift goes down past the stone. It does not get faster. It goes at a constant speed all the time, and this speed is exactly $v(t)$. What does a passenger in the lift see? For one moment the stone hangs still in front of the window. And then it begins to fall.
 
 [*It is let go once more*][^lift]. If the principle holds, and the pull is the same here as above, then after the further time $h$ the passenger sees that the stone has fallen by $s(h)$. It is the same fall, from the beginning.
@@ -111,11 +122,15 @@ What one still has to measure is the number $c$. The stone gets faster by $g$, a
 
 ::drills again
 
+::live phys-observers/lift
+
 :::recall guess
 This was your guess about the ball in the train.
 :::
 
 And the path as seen from beside the track? In the train the ball falls by $c\,t^2$. To this the observer outside adds the uniform motion $tw$ to the side. So it goes $tw$ sideways and $c\,t^2$ down. This is a parabola, unless $w$ is $0$. Every throw is a fall, seen by somebody who moves.
+
+::live phys-observers/throw
 
 ## What we have asked of nature
 

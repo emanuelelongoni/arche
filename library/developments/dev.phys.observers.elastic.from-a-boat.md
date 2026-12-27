@@ -5,6 +5,7 @@ status: draft
 commission: the reading "collisions" of the inquiry "before-forces" in docs/proposals/levels, written on issue 1636
 checks: dev.phys.observers.elastic.from-a-boat/checks/
 mathematics: dev.phys.observers.elastic.from-a-boat/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,8 @@ Two equal balls have the velocities $7$ and $1$. What are they after the collisi
 Take the boat from which both have the same speed. It has the velocity $4$, the mean of the two. From there one sees $3$ and $-3$, and afterwards $-3$ and $3$. Back on the bank these are $1$ and $7$. The balls have exchanged their velocities.
 :::
 
+::live phys-observers/mirror
+
 So for equal balls that lose nothing the collisions with equal and opposite speeds, together with the [principle of the ship](/read/dev.phys.observers.free-fall.below-decks), decide all others on a line: the balls exchange their velocities. This boat is not our invention. Huygens imagined a man in a boat who holds two balls on threads, and another man on the bank of the river who [takes hold of the same threads][^huygens].
 
 [^huygens]: *Read in the original.* [*De motu corporum ex percussione*](https://dbnl.org/tekst/huyg003oeuv16_01/huyg003oeuv16_01_0002.php), printed in 1703 after his death. The third hypothesis is the principle of the ship. Proposition I is the collision with a ball at rest.
@@ -84,6 +87,11 @@ That something is not lost in a collision is a statement about nature, and for r
 
 Let any number of bodies meet. Before, they have the masses $m_i$ and the velocities $v_i$. Afterwards there may be other bodies, with the masses $m'_j$ and the velocities $v'_j$: they may have stuck together or broken. The kinetic energy that is lost has gone into warmth and noise. We assume only that all steady observers *find the same loss*. A cup of tea gets warmer by the same number of degrees, whoever is sailing past.
 
+:::aloud
+$m'_j$ | m prime j
+$\sum_im_iv_i$ | the sum over i of m i times v i
+:::
+
 Someone in another boat adds the same velocity $u$ to all velocities. This gives the energy
 
 $$\begin{aligned}\sum_i \tfrac12 m_i(v_i + u)^2 ={}& \sum_i\tfrac12m_iv_i^2\\ &+ u\sum_im_iv_i + \tfrac12u^2\sum_im_i .\end{aligned}$$
@@ -105,6 +113,8 @@ Bodies meet, and afterwards there may be others. The loss of kinetic energy is t
 This is a way of thinking that carries through the whole of physics: *what is the same for all observers forces something else to be kept.* Here it was a square that one had to multiply out.
 
 ::drills kept
+
+::live phys-observers/own-end
 
 ## Everything turns round in the right boat
 
@@ -165,6 +175,8 @@ It is never quite nine, because $c$ is always a little less than $v$. A tennis b
 [^loss]: *Estimated.* If the speed after the bounce on the floor is $0.75$ of the speed before, and the relative velocity between the balls is multiplied by $0.8$, the factor comes out as about $3.5$. The two numbers vary from ball to ball. You can measure the first: drop the basketball alone, and take the square root of the ratio of the heights. The second you can then find from the flight of the tennis ball.
 
 ::drills towers
+
+::live phys-observers/tower
 
 ## Where this ends
 

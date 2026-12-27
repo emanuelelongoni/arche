@@ -1,0 +1,113 @@
+owner: grp.actions.cauchy
+piles:
+- name: apply
+  title: What does the number tell you?
+  show: 2
+  note: '*Two theorems, two directions.* One says which orders can occur at all, the other which ones must. Ask for each
+    question which of the two you are using, or whether neither helps.'
+  items:
+  - id: grp.actions.cauchy/all-of-order-three
+    marks: {purpose: from-primes-to-elements, capability: apply, about: [grp.actions.cauchy], needs: [], world: any, load: 2,
+      belief: Any multiple of $3$ will do.}
+    form: choice
+    many: true
+    question: In a finite group every element other than $e$ has order $3$. Which of these can be the number of its elements?
+    options:
+    - $9$
+    - $12$
+    - $21$
+    - $27$
+    answer:
+    - 0
+    - 3
+    explanation: If another prime divided the number, there would be an element of that order. So the number is a power
+      of $3$. The pairs of remainders modulo $3$, with addition, form such a group with $9$ elements, and the triples one
+      with $27$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.actions.cauchy/cubes
+    marks: {purpose: from-primes-to-elements, capability: apply, about: [grp.actions.cauchy], needs: [], world: any, load: 2,
+      belief: A map between finite sets has nothing to do with divisors of their size.}
+    form: yesno
+    question: In a finite group different elements always have different third powers. Can the group have $12$ elements?
+    answer: false
+    explanation: If $3$ divides the number of elements, there is an $a \ne e$ with $a^3 = e$. Then $a$ and $e$ have the
+      same third power.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-proof
+  title: Inside the proofs
+  show: 2
+  note: '*Watch the numbers.* Each proof counts something and finds a part that cannot be a multiple of $p$ or must be one.
+    Here you do the counting yourself, for a small group.'
+  items:
+  - id: grp.actions.cauchy/subsets-of-four
+    marks: {purpose: what-each-proof-counts, capability: reconstruct, about: [grp.actions.cauchy], needs: [], world: any,
+      load: 3, belief: An orbit of odd size may consist of a single subset.}
+    form: numbers
+    question: A group $G$ has $12$ elements and moves its subsets with $4$ elements by multiplication from the left. There
+      are $495$ such subsets. An orbit consists of an odd number of subsets. How many are in it?
+    rows:
+    - $\square$ subsets
+    answer:
+    - 3
+    explanation: Let $S$ be in the orbit and $K$ the subgroup of all $g$ with $gS = S$. The size of the orbit times $|K|$
+      is $12$. As the size is odd, $4$ divides $|K|$. And $S$ consists of whole cosets of $K$, so $|K|$ divides $4$. So
+      $|K| = 4$, and the orbit has $3$ subsets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.actions.cauchy/odd-number
+    marks: {purpose: what-each-proof-counts, capability: select, about: [grp.actions.cauchy], needs: [], world: any, load: 2,
+      belief: Whoever proves existence has also counted.}
+    form: choice
+    question: The number of elements of order $2$ in a finite group with an even number of elements is always odd. Which
+      of the three proofs shows this as well?
+    options:
+    - the one that turns lists with product $e$
+    - the one that looks for an element of order $p$ in the centre or in a smaller subgroup
+    - the one that moves subsets with $p^k$ elements
+    - none of them
+    answer: 0
+    explanation: For $p = 2$ the rings are the pairs $(x, y)$ with $xy = e$. The pairs $(a, a)$ are even in number, and
+      one of them is $(e, e)$. The other two proofs show that there is an element of order $2$ and give no count.
+    lean:
+      status: open
+      scope: To be written.
+- name: careful
+  title: Not too much
+  show: 2
+  note: '*A strong theorem invites one to say more than it says.* It speaks of primes, of finite groups, and of some element.
+    It does not speak of the element you happen to have in hand.'
+  items:
+  - id: grp.actions.cauchy/from-the-quotient
+    marks: {purpose: where-the-prime-is-used, capability: explain, about: [grp.actions.cauchy], needs: [], world: any, load: 2,
+      belief: An element has the same order as its coset.}
+    form: fault
+    question: Let $N$ be a normal subgroup of a finite group $G$, and let the prime $p$ divide the number of elements of
+      $G/N$. Somebody argues as follows. Find the first line that does not follow.
+    lines:
+    - By Cauchy’s theorem, $G/N$ has an element $xN$ of order $p$.
+    - If $x$ has order $m$, then $(xN)^m = N$.
+    - So $p$ divides $m$.
+    - So $x$ has order $p$.
+    answer: 3
+    explanation: The order of $x$ is a multiple of $p$, but it can be larger than $p$. If $x$ has order $pr$, then $x^r$
+      has order $p$. For example, let $G$ be the remainders modulo $4$ with addition, $N = \lbrace 0, 2 \rbrace$ and $x
+      = 1$. Here $x + N$ has order $2$, and $x$ has order $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.actions.cauchy/six
+    marks: {purpose: where-the-prime-is-used, capability: apply, about: [grp.actions.cauchy], needs: [], world: any, load: 1,
+      belief: What holds for two primes holds for their product.}
+    form: yesno
+    question: The number of elements of a finite group is a multiple of $6$. Must there be an element of order $6$?
+    answer: false
+    explanation: There is an element of order $2$ and one of order $3$, but they need not commute. Among the six symmetries
+      of an equilateral triangle there are three reflections, of order $2$, two rotations of order $3$, and the identity.
+    lean:
+      status: open
+      scope: To be written.

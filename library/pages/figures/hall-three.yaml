@@ -1,0 +1,54 @@
+# How the three proofs on the page of Hall's theorem hang together (web/lib/proofmap.ts). A strut from below says that the
+# statement above uses the one below.
+alt: >-
+  Three proofs that everybody can be served, drawn as three stems that rise from the condition that no group is too large.
+  Each also rests on something of its own: a plan that serves as many as possible, an induction on the number of people, and
+  an inequality for the numbers of things of two groups.
+caption: 'The condition is the common ground. What each proof adds to it stands in the light rooms between.'
+height: {wide: 640, narrow: 900}
+ground: {wide: 492, narrow: 746}
+rooms:
+  goal:
+    text: 'Everybody can get a thing<br>of their own'
+    wide: [50, 52, 42, 82]
+    narrow: [50, 48, 78, 78]
+    tone: goal
+  path:
+    text: '**Moving along a path**<br>whoever is left over can<br>be served as well'
+    wide: [17, 212, 32, 112]
+    narrow: [27, 206, 50, 142]
+  tight:
+    text: '**Where it is tight**<br>two smaller problems,<br>or a free choice'
+    wide: [50, 212, 30, 112]
+    narrow: [50, 388, 62, 112]
+  cross:
+    text: '**Crossing out**<br>one wish is left<br>for each'
+    wide: [84, 212, 28, 112]
+    narrow: [79, 206, 40, 130]
+  most:
+    text: 'A plan for as many<br>as possible'
+    wide: [12, 392, 23, 80]
+    narrow: [17, 580, 31, 128]
+  less:
+    text: 'The theorem for<br>fewer people'
+    wide: [46, 392, 23, 80]
+    narrow: [50, 580, 30, 110]
+  two:
+    text: 'What two groups have, together and in common'
+    wide: [87, 392, 24, 96]
+    narrow: [84, 580, 30, 140]
+  condition:
+    text: 'No group is too large for its wishes'
+    wide: [54, 576, 50, 80]
+    narrow: [50, 830, 80, 84]
+    tone: ground
+struts:
+  - [path, goal, 14, -36]
+  - [tight, goal, 14, 0]
+  - [cross, goal, 14, 36]
+  - [most, path, 12, 0]
+  - [less, tight, 12, 0]
+  - [two, cross, 12, 0]
+  - [condition, path, 13, [-10, 20]]
+  - [condition, tight, 13, [44, 60]]
+  - [condition, cross, 13, [-30, -34]]

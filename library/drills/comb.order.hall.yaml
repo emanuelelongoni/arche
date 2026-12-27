@@ -1,0 +1,134 @@
+owner: comb.order.hall
+piles:
+- name: apply
+  title: Can everybody be served?
+  show: 2
+  note: '*Look for the group that cannot.* Trying out plans shows that it works, if you find one. It never shows that it
+    does not. For this you look for people who have too few things between them.'
+  items:
+  - id: comb.order.hall/four-lists
+    marks: {purpose: is-there-a-matching, capability: apply, about: [comb.order.hall], needs: [], world: sets, load: 2,
+      belief: It is enough that all sets together have enough elements.}
+    form: choice
+    many: true
+    question: In which of these cases can one choose one number from each set so that the chosen numbers are all different?
+    options:
+    - $\lbrace 1, 2 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 1, 3 \rbrace$
+    - $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4, 5 \rbrace$
+    - $\lbrace 1 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2, 3 \rbrace$, $\lbrace 1, 2, 3, 4 \rbrace$
+    - $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 1, 3 \rbrace$, $\lbrace 2, 4 \rbrace$, $\lbrace 1, 4 \rbrace$
+    answer:
+    - 0
+    - 2
+    explanation: For the first take $1, 2, 3$, for the third $1, 2, 3, 4$. In the second, three sets have only the numbers
+      $1$ and $2$ between them. In the last, five sets have only four numbers.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.order.hall/four-and-three
+    marks: {purpose: is-there-a-matching, capability: apply, about: [comb.order.hall], needs: [], world: any, load: 2, belief: One
+        has to know who has read what.}
+    form: yesno
+    question: Each of finitely many pupils has read exactly four of the books on a list, and each book on the list has been
+      read by at most three of the pupils. Can every pupil present a book that they have read, so that no book is presented
+      twice?
+    answer: true
+    explanation: From a group $S$ of pupils go $4|S|$ lines to books, and at most three of them end at the same book. So
+      the group has read at least $\tfrac43|S|$ books, and this is at least $|S|$.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-proof
+  title: Follow the questions
+  show: 2
+  note: '*Nobody has to give up their place for nothing.* Whoever is asked gives a thing away only when another one is waiting.
+    Write down who has what before and after.'
+  items:
+  - id: comb.order.hall/chain
+    marks: {purpose: improve-a-matching, capability: reconstruct, about: [comb.order.hall], needs: [], world: sets, load: 1,
+      belief: One exchange is enough.}
+    form: numbers
+    question: The person $P$ wants only the thing $1$, $Q$ wants $1$ or $2$, $R$ wants $2$ or $3$, and $S$ wants $3$ or
+      $4$. At present $Q$ has $1$, $R$ has $2$, $S$ has $3$, and $P$ has nothing. How many of $Q$, $R$ and $S$ must change
+      to another thing, if everybody shall be served?
+    rows:
+    - $\square$ people
+    answer:
+    - 3
+    explanation: $P$ needs $1$, so $Q$ takes $2$, so $R$ takes $3$, so $S$ takes $4$, which was free. There is no other
+      plan.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.order.hall/no-plan
+    marks: {purpose: improve-a-matching, capability: select, about: [comb.order.hall], needs: [], world: any, load: 2, belief: 'If
+        a proof shows that something exists, it also shows what to do when it does not.'}
+    form: choice
+    question: You have a list of $500$ people with their wishes, and there is no plan that serves all. Which of the three
+      proofs, followed as a method, leads you to a group that is too large for its wishes?
+    options:
+    - the one that looks for a tight group
+    - the one that moves people along a path
+    - the one that crosses out wishes
+    - none of them
+    answer: 1
+    explanation: Begin with any plan and ask along chains. As long as this leads to free things, one more person is served
+      each time. When it leads to none, all who were asked, together with the person left over, have too few things. The
+      other two proofs begin with the assumption that no group is too large.
+    lean:
+      status: open
+      scope: To be written.
+- name: careful
+  title: Where does it go wrong?
+  show: 2
+  note: '*The condition can be destroyed.* It holds at the beginning. After the first choice there is a new problem, and
+    nobody has promised that the condition holds there too.'
+  items:
+  - id: comb.order.hall/greedy
+    marks: {purpose: the-condition-in-use, capability: explain, about: [comb.order.hall], needs: [], world: any, load: 2,
+      belief: The first choice does not matter as long as each group had enough.}
+    form: fault
+    question: Finitely many people have wishes, and no group is too large for its wishes. Somebody shows by induction that
+      everybody can be served. Find the first line that does not follow.
+    lines:
+    - Choose any person $a$. By the condition for the group that consists of $a$ alone, some thing $b$ suits $a$.
+    - Give $b$ to $a$, and cross out $b$ in the wishes of all others.
+    - Every group $S$ of the others has lost at most one thing.
+    - So every group $S$ of the others still has at least $|S|$ things.
+    - By induction the others can be served from what is left.
+    answer: 3
+    explanation: A group $S$ that had exactly $|S|$ things may now have one less. If Ada wants Monday or Tuesday and Bruno
+      only Monday, one must not give Monday to Ada. The proof has to treat such tight groups first.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.order.hall/one-with-all-wishes
+    marks: {purpose: the-condition-in-use, capability: apply, about: [comb.order.hall], needs: [infinite-sets], world: any,
+      load: 2, belief: More wishes can only make it easier.}
+    form: yesno
+    question: Infinitely many people have wishes, and each finite group $S$ has at least $|S|$ things that suit somebody
+      in it. One of them has infinitely many wishes. Must there be a plan that serves everybody?
+    answer: false
+    explanation: Let the person $0$ accept every thing $1, 2, 3, \dots$, and for each $n \ge 1$ let the person $n$ want
+      only the thing $n$. Every finite group has enough. But the persons $1, 2, 3, \dots$ take everything.
+    lean:
+      status: open
+      scope: To be written.
+- name: sizes
+  title: Tight groups
+  show: 1
+  note: '*At the limit.* A group with exactly as many things as people decides something for all the others too, although
+    nobody has asked it about them. Follow where its things go.'
+  items:
+  - id: comb.order.hall/others-tight
+    marks: {purpose: the-condition-in-use, capability: apply, about: [comb.order.hall], needs: [], world: any, load: 1,
+      belief: A plan may give the things of a tight group to somebody else.}
+    form: yesno
+    question: In a plan for finitely many people everybody has a suitable thing. The group $S$ has exactly $|S|$ things
+      that suit somebody in it. Can a person outside $S$ have one of these things in this plan?
+    answer: false
+    explanation: The people in $S$ have $|S|$ different things, all from $N(S)$. So they have all of them, and nothing of
+      $N(S)$ is left for others.
+    lean:
+      status: open
+      scope: To be written.

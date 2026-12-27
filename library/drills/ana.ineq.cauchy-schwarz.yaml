@@ -1,0 +1,152 @@
+owner: ana.ineq.cauchy-schwarz
+piles:
+- name: apply
+  title: How large can it be?
+  show: 2
+  note: '*First name the two lists.* Often one of them is not mentioned, because its entries look like mere coefficients.
+    Then ask whether the bound is reached, and by which lists.'
+  items:
+  - id: ana.ineq.cauchy-schwarz/on-the-sphere
+    marks: {purpose: bound-a-sum-of-products, capability: apply, about: [ana.ineq.cauchy-schwarz], needs: [], world: R,
+      load: 1, belief: The largest value occurs where all variables are equal.}
+    form: numbers
+    question: The real numbers $x, y, z$ satisfy $x^2 + y^2 + z^2 = 1$. What is the largest value that $x + 4y + 8z$ can
+      have?
+    rows:
+    - at most $\square$
+    answer:
+    - 9
+    explanation: With the lists $(x, y, z)$ and $(1, 4, 8)$ the square is at most $1 \cdot 81$. The value $9$ is reached
+      for $\left(\tfrac19, \tfrac49, \tfrac89\right)$, which is proportional to $(1, 4, 8)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.ineq.cauchy-schwarz/least-squares-sum
+    marks: {purpose: bound-a-sum-of-products, capability: apply, about: [ana.ineq.cauchy-schwarz], needs: [], world: R,
+      load: 1, belief: One must know the numbers to know something about their squares.}
+    form: numbers
+    question: Four real numbers have the sum $10$. What is the smallest value that the sum of their squares can have?
+    rows:
+    - at least $\square$
+    answer:
+    - 25
+    explanation: With the list $(1, 1, 1, 1)$ we get $10^2 \le 4 \cdot \sum x_i^2$. The value $25$ is reached when all four
+      numbers are $\tfrac52$.
+    lean:
+      status: open
+      scope: To be written.
+- name: split
+  title: Which two lists?
+  show: 2
+  note: '*Work backwards from the squares.* You know one sum, or you want to see it. Choose the lists so that this sum and
+    the other one appear as sums of squares, and then look at what the products are.'
+  items:
+  - id: ana.ineq.cauchy-schwarz/choose-lists
+    marks: {purpose: split-the-terms, capability: select, about: [ana.ineq.cauchy-schwarz], needs: [], world: R, load: 2,
+      belief: The two lists are always those that the problem names.}
+    form: choice
+    question: Let $b_1, \dots, b_n$ be positive numbers with $\sum b_i = 1$, and $a_1, \dots, a_n$ real numbers. You want
+      to show that $\sum \frac{a_i^2}{b_i} \ge \left(\sum a_i\right)^2$. For which two lists does the Cauchy–Schwarz inequality
+      say just this?
+    options:
+    - $a_i$ and $b_i$
+    - $a_i$ and $\frac1{b_i}$
+    - $\frac{a_i}{\sqrt{b_i}}$ and $\sqrt{b_i}$
+    - $\frac{a_i^2}{b_i}$ and $1$
+    answer: 2
+    explanation: The sums of squares are $\sum \frac{a_i^2}{b_i}$ and $\sum b_i = 1$, and the products are $\frac{a_i}{\sqrt{b_i}}
+      \cdot \sqrt{b_i} = a_i$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.ineq.cauchy-schwarz/two-denominators
+    marks: {purpose: split-the-terms, capability: apply, about: [ana.ineq.cauchy-schwarz], needs: [], world: R, load: 2,
+      belief: The smallest value is at $x = y$.}
+    form: numbers
+    question: Let $x$ and $y$ be positive with $x + y = 1$. What is the smallest value of $\frac4x + \frac{25}y$?
+    rows:
+    - at least $\square$
+    answer:
+    - 49
+    explanation: Take the lists $\left(\sqrt x, \sqrt y\right)$ and $\left(\frac2{\sqrt x}, \frac5{\sqrt y}\right)$. The
+      products are $2$ and $5$, so the sum is at least $7^2$. For $x = \tfrac27$ and $y = \tfrac57$ it is $14 + 35 = 49$.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-proof
+  title: What is left over?
+  show: 2
+  note: '*The gap is worth a look.* An inequality forgets how far apart its two sides are. One of the proofs has written
+    it down exactly, and another one has given it a meaning.'
+  items:
+  - id: ana.ineq.cauchy-schwarz/the-gap
+    marks: {purpose: where-each-proof-reaches, capability: apply, about: [ana.ineq.cauchy-schwarz], needs: [], world: R,
+      load: 1, belief: One can only say that the gap is not negative.}
+    form: numbers
+    question: Let $a = (1, 2, 3)$ and $b = (1, 1, 1)$. By how much is $\sum a_i^2 \cdot \sum b_i^2$ larger than $\left(\sum
+      a_i b_i\right)^2$? Use the squares $(a_i b_j - a_j b_i)^2$ for $i < j$.
+    rows:
+    - by $\square$
+    answer:
+    - 6
+    explanation: The three squares are $(1 - 2)^2$, $(1 - 3)^2$ and $(2 - 3)^2$, together $6$. And $14 \cdot 3 - 6^2 = 6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.ineq.cauchy-schwarz/modulo-seven
+    marks: {purpose: where-each-proof-reaches, capability: explain, about: [ana.ineq.cauchy-schwarz], needs: [remainders],
+      world: Z/n, load: 2, belief: Without an order nothing of the theorem is left.}
+    form: choice
+    question: The numbers $a_i$ and $b_i$ are now remainders modulo $7$. Which statement is still true?
+    options:
+    - $\left(\sum a_i b_i\right)^2$ is at most $\sum a_i^2 \cdot \sum b_i^2$.
+    - The difference of $\sum a_i^2 \cdot \sum b_i^2$ and $\left(\sum a_i b_i\right)^2$ is the sum of all $(a_i b_j - a_j
+      b_i)^2$ with $i < j$.
+    - If a sum of squares is $0$, every term is $0$.
+    - None of the others.
+    answer: 1
+    explanation: 'The equation comes from multiplying out, and this is allowed for remainders. For remainders there is no
+      order that fits addition and multiplication. And a sum of squares can be $0$ without all of them being $0$: modulo
+      $7$ we have $1 + 4 + 9 = 0$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: words
+  title: When are they equal?
+  show: 2
+  note: '*Equality is half of the theorem.* It tells you which lists reach the bound, and so whether the bound can be improved.
+    Signs and zeros need some care here.'
+  items:
+  - id: ana.ineq.cauchy-schwarz/equal-or-not
+    marks: {purpose: the-case-of-equality, capability: recognise, about: [ana.ineq.cauchy-schwarz], needs: [], world: R,
+      load: 2, belief: Equality needs a positive factor.}
+    form: choice
+    many: true
+    question: For which of these pairs of lists are the two sides of the inequality equal?
+    options:
+    - $(1, 2, 3)$ and $(-2, -4, -6)$
+    - $(1, 2, 3)$ and $(0, 0, 0)$
+    - $(1, 2, 3)$ and $(3, 2, 1)$
+    - $(5)$ and $(7)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The lists must be proportional. The second list of the first pair is $-2$ times the first one, and a negative
+      factor is allowed, since both sides are squares. A list of zeros is proportional to every list. For $(1, 2, 3)$ and
+      $(3, 2, 1)$ we have $a_1 b_3 = 1$ and $a_3 b_1 = 9$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.ineq.cauchy-schwarz/sum-is-the-product
+    marks: {purpose: the-case-of-equality, capability: apply, about: [ana.ineq.cauchy-schwarz], needs: [], world: R, load: 2,
+      belief: Three numbers cannot determine a whole list.}
+    form: yesno
+    question: Two lists $a$ and $b$ of real numbers satisfy $\sum a_i^2 = 4$, $\sum b_i^2 = 9$ and $\sum a_i b_i = 6$. Do
+      you know the list $b$ as soon as you know $a$?
+    answer: true
+    explanation: There is equality, and $a$ is not all zero, so $b = ta$ for some $t$. From $\sum a_i b_i = 4t = 6$ we get
+      $t = \tfrac32$.
+    lean:
+      status: open
+      scope: To be written.

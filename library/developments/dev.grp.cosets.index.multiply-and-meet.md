@@ -8,6 +8,7 @@ purpose: >-
   a chain and across several subgroups, why coprime indices leave no room for loss, and where finitely many and infinitely
   many subgroups part.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.index, capability: apply}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
@@ -67,12 +68,6 @@ We have equality exactly when every pair of answers occurs, and this is the case
 ## Coprime indices
 
 Let $m = [G : H]$ and $n = [G : K]$ be finite. Then $[G : H \cap K]$ is finite too, and so are the indices of $H \cap K$ in $H$ and in $K$, for there are not more cosets in a part of $G$ than in $G$. From $G$ to $H \cap K$ there are [two chains][^diamond], one through $H$ and one through $K$. Along the first one the index of $H \cap K$ is a multiple of $m$, and along the second a multiple of $n$.
-
-:::aloud
-$[G : H]$ | the index of H in G
-$H \cap K$ | the intersection of H and K
-$HK = G$ | H times K is all of G
-:::
 
 [^diamond]: ![diamond]
   The index from top to bottom is $m$ times something, and also $n$ times something.

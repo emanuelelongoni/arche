@@ -9,6 +9,7 @@ purpose: >-
   the condition that the attempt itself produces, which is normality, and the theorem that no other partition of a
   group has blocks that multiply.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.coset, capability: apply}
@@ -74,7 +75,6 @@ One writes $H \trianglelefteq G$.
 
 :::aloud
 $H \trianglelefteq G$ | H is normal in G
-$ghg^{-1}$ | g h g inverse
 :::
 
 Met without its history, this looks like one condition among many that one might put on a subgroup. We did not choose it. We wanted to multiply cosets, and the computation told us what we need for that.

@@ -9,6 +9,7 @@ purpose: >-
   For a reader who has counted the ways to write an element of HK: the same count with a fixed element between the two
   factors, why the answer now depends on that element, and how the group is a sum of pieces that need not be equal.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.product-fibres, capability: apply}
   - {atom: grp.actions.orbits-partition, capability: apply}
@@ -41,10 +42,6 @@ Let $H$ and $K$ be subgroups of a group $G$, and let $g$ be an element of $G$. T
 $$HgK = \lbrace hgk : h \in H,\ k \in K \rbrace .$$
 
 If $K = \lbrace e \rbrace$, it is the coset $Hg$. If $H = \lbrace e \rbrace$, it is the coset $gK$. If $g = e$, it is the product $HK$.
-:::
-
-:::aloud
-$HgK$ | H g K
 :::
 
 ::drills what-it-contains
@@ -81,11 +78,6 @@ $$|HgK| = \frac{|H| \cdot |K|}{|H \cap gKg^{-1}|} .$$
 :::
 
 Let us call $H \cap gKg^{-1}$ the overlap at $g$. If $H$ and $K$ are finite, a piece is small when the overlap is large. In the opening example $K$ is $H$. At $e$ the overlap is $H$ itself, with two elements. At $(1\,3)$ the conjugate is $\lbrace e, (2\,3) \rbrace$, and the overlap is $\lbrace e \rbrace$. The sizes are $4/2$ and $4/1$.
-
-:::aloud
-$gKg^{-1}$ | g K g inverse
-$H \cap gKg^{-1}$ | the intersection of H with g K g inverse
-:::
 
 Any element $agb$ of $HgK$, with $a$ in $H$ and $b$ in $K$, can take the place of $g$. It gives the same double coset, since $Ha = H$ and $bK = K$. So if $H$ and $K$ are finite, the number of elements in the overlap must stay the same. What about the overlap itself?
 

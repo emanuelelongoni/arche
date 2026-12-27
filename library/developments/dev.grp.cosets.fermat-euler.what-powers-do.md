@@ -6,6 +6,7 @@ commission: the reading "what-powers-do" of the inquiry "division" in docs/propo
 checks: dev.grp.cosets.fermat-euler.what-powers-do/checks/
 mathematics: dev.grp.cosets.fermat-euler.what-powers-do/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -42,10 +43,6 @@ Suppose that $a^k \equiv 1$ with $k \ge 1$. Then $a \cdot a^{k-1} \equiv 1$. So 
 
 The least $k \ge 1$ with $a^k \equiv 1 \pmod m$ is called the *order* of $a$ modulo $m$. The order of $2$ modulo $51$ is $8$. That it is $52$ modulo $53$ we shall see soon.
 
-:::aloud
-$a \equiv b \pmod m$ | a is congruent to b modulo m
-:::
-
 ::live grp-cosets/rounds
 
 ::drills returns
@@ -60,11 +57,6 @@ For an integer $m \ge 1$ let $\varphi(m)$ be the number of integers from $1$ to 
 
 :::atom grp.foundations.units-mod-n-form-a-group | The classes with an inverse
 Let $m \ge 1$. The class of $a$ modulo $m$ has an inverse if and only if $a$ and $m$ are coprime. So there are $\varphi(m)$ classes with an inverse. Products and inverses of such classes are again such classes.
-:::
-
-:::aloud
-$\varphi(m)$ | phi of m
-$(p - 1)!$ | p minus one, factorial
 :::
 
 The last sentence holds because $a a'$ has the inverse $b b'$, if $a$ has the inverse $b$ and $a'$ the inverse $b'$. And the inverse of $b$ is $a$.

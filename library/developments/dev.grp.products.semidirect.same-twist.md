@@ -7,6 +7,7 @@ purpose: >-
   For a reader who can multiply in a semidirect product: when two actions give isomorphic products, why for a finite
   cyclic acting group only the image of the action counts, and when the action can be recovered from the group.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.semidirect-product, capability: apply}
   - {atom: grp.products.semidirect-structure, capability: apply}
@@ -32,12 +33,6 @@ How many different groups do these five actions give, if isomorphic groups are c
 ## Two that are the same
 
 Modulo $7$ we have $2 \cdot 4 = 1$. So multiplying by $4$ undoes doubling, and $4^{-j} = 2^j$. The two actions do the same things, only in the opposite order. This suggests that we rename the elements of $C_3$: send $(x, j)$ to $(x, -j)$.
-
-:::aloud
-$C_7 \rtimes_2 C_3$ | the semidirect product of C seven and C three, with the twist two
-$\theta(x, j) = (x, -j)$ | theta sends x, j to x, minus j
-$4^{-j} = 2^j$ | four to the minus j is two to the j
-:::
 
 :::pause
 Check that $\theta(x, j) = (x, -j)$ is a homomorphism from $C_7 \rtimes_2 C_3$ to $C_7 \rtimes_4 C_3$.

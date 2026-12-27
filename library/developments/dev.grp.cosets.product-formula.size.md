@@ -10,6 +10,7 @@ purpose: >-
   trying and proved by cutting it into cosets of one factor, the exact condition for it to be a subgroup, and what
   a count can and cannot tell about this.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.foundations.intersection-of-subgroups, capability: apply}
@@ -33,11 +34,6 @@ For subsets $S$ and $T$ of a group,
 $$ST = \lbrace st : s \in S,\ t \in T \rbrace .$$
 
 A coset $gK$ is the case in which the first set has one element.
-:::
-
-:::aloud
-$ST$ | S T
-$s \in S$ | s in S
 :::
 
 :::atom grp.cosets.false-product-is-subgroup | A tempting mistake

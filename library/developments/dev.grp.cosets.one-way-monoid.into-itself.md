@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows how normality is tested on generators: a subgroup that is conjugated properly into itself,
   what the elements that do this have in common, and why it can only happen when everything in sight is infinite.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normal-subgroup, capability: apply}
   - {atom: grp.cosets.normality-on-generators, capability: apply}
@@ -42,11 +43,6 @@ What makes this possible? Could it happen in a finite group? Suppose that you ha
 
 :::atom grp.cosets.one-way-test | Passing the test
 Let $H$ be a subgroup of a group $G$, and let $x$ be in $G$. We say that $x$ *passes* for $H$ if $xHx^{-1} \subseteq H$. The set of all $x$ that pass is $M(H)$.
-:::
-
-:::aloud
-$xHx^{-1} \subseteq H$ | x H x inverse is contained in H
-$M(H)$ | M of H
 :::
 
 So $d$ passes, and $d^{-1}$ does not.

@@ -8,6 +8,7 @@ purpose: >-
   group two coordinates, how such choices multiply along a chain of subgroups, and what keeps the coordinates from
   multiplying as the elements do.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.left-cosets-partition, capability: apply}
@@ -43,11 +44,6 @@ If two points of one coset were marked, an element would get two names. If none 
 
 :::atom grp.cosets.transversal | Transversal
 Let $H$ be a subgroup of $G$. A *left transversal* of $H$ in $G$ is a set $T \subseteq G$ that contains exactly one element of each left coset $gH$. A *right transversal* contains exactly one element of each right coset $Hg$.
-:::
-
-:::aloud
-$g = th$ | g is t times h
-$T \subseteq G$ | T is a subset of G
 :::
 
 :::atom grp.cosets.transversal-unique-factorisation | Every element in one way

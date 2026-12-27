@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows what a complement is: the same choice of representatives written as a map from the quotient,
   how this turns the search for a complement into equations for a few elements, and a quick reason why there may be none.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -37,11 +38,6 @@ Let $N$ be a normal subgroup of $G$ and $\pi \colon G \to G/N$ the projection, w
 A *section* of $\pi$ is a map $s \colon G/N \to G$ with $\pi(s(x)) = x$ for every coset $x$. In other words, it chooses from each coset $x$ an element $s(x)$.
 
 It is a *homomorphic section* if moreover $s(xy) = s(x)\,s(y)$ for all cosets $x$ and $y$.
-:::
-
-:::aloud
-$s \colon G/N \to G$ | s from G modulo N to G
-$\pi(s(x)) = x$ | pi of s of x is x
 :::
 
 A section always exists, since one can choose as one likes. (If there are infinitely many cosets and no rule to choose by, this is the axiom of choice.) The question is whether one can choose so that $s$ is a homomorphism.

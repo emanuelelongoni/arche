@@ -72,7 +72,7 @@ export default function HomCounts() {
           {differ.length
             ? `${count(differ.length, "row")} ${differ.length === 1 ? "tells" : "tell"} the two groups apart: ${and(differ)}.`
             : `No row tells them apart, and none ever will. The two groups with ${size(a)} elements are isomorphic.`}
-          {pair === 3 ? " The cyclic groups do not see any difference." : ""}
+          {pair === 3 ? " The cyclic groups in the table do not see any difference." : ""}
         </p>
       </div>
     </>

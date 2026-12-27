@@ -8,6 +8,7 @@ purpose: >-
   elements that the subgroup does not notice, what the quotient of the two does, and how to calculate both from
   generators.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normal-subgroup-equivalences, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -47,11 +48,6 @@ $$N_G(H) = \lbrace g \in G : gHg^{-1} = H \rbrace .$$
 Here $gHg^{-1}$ is the set of all $ghg^{-1}$ with $h$ in $H$. One says that $K$ *normalises* $H$ if $K \le N_G(H)$.
 :::
 
-:::aloud
-$N_G(H)$ | the normaliser of H in G
-$gHg^{-1} = H$ | g H g inverse is H
-:::
-
 :::pause
 Why is this a subgroup?
 +++
@@ -75,11 +71,6 @@ For $h$ in $H$ we have $hHh^{-1} = H$. So $H$ lies in its normaliser. The rest i
 The elements of the normaliser carry $H$ to itself. But they may move the elements of $H$. Some elements do not even do that.
 
 The *centraliser* of $H$ in $G$ is the set $C_G(H)$ of all $g$ in $G$ with $gh = hg$ for each $h$ in $H$. It is also a subgroup. It lies in $N_G(H)$, for if $g$ commutes with each $h$, then $ghg^{-1} = h$. For a single element $x$ one writes $C_G(x)$ for the set of all $g$ with $gx = xg$. And $C_G(G)$ is the *centre* $Z(G)$.
-
-:::aloud
-$C_G(H)$ | the centraliser of H in G
-$Z(G)$ | the centre of G
-:::
 
 An example in $S_4$: let $c = (1\,2\,3)$ and $H = \lbrace e, c, c^2 \rbrace$. The permutation $gcg^{-1}$ sends $g(1)$ to $g(2)$, $g(2)$ to $g(3)$ and $g(3)$ to $g(1)$. So $gcg^{-1} = (g(1)\,g(2)\,g(3))$.
 

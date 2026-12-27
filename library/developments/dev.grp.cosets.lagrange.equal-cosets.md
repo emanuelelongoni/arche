@@ -7,6 +7,7 @@ checks: dev.grp.cosets.lagrange.equal-cosets/checks/
 mathematics: dev.grp.cosets.lagrange.equal-cosets/mathematics.yaml
 proof_structure: dev.grp.cosets.lagrange.equal-cosets/proof-structure.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.order.equivalence-and-partition, capability: apply}
@@ -34,12 +35,6 @@ Let $H$ be a subgroup of a group $G$, and let $g \in G$. The [left coset][^right
 $$gH = \lbrace gh : h \in H \rbrace .$$
 
 It contains $g$ itself, because $H$ contains $e$.
-:::
-
-:::aloud
-$S_3$ | S three
-$gH$ | g H
-$\lbrace gh : h \in H \rbrace$ | the set of all g h, with h in H
 :::
 
 [^right]: ![sides]
@@ -165,7 +160,6 @@ where $G/H$ is the set of all left cosets. Now forget groups for a moment. *Any*
 
 :::aloud
 $G/H$ | G modulo H, or G over H
-$a \sim b$ | a is related to b
 :::
 
 [^fibres]: ![fibres]
@@ -256,7 +250,6 @@ For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. T
 
 :::aloud
 $[G:H]$ | the index of H in G
-$|G|$ | the order of G
 :::
 
 :::atom grp.cosets.lagrange | Lagrange’s theorem

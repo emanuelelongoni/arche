@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows quotient groups: when the quotient by a normal subgroup can be found again inside the group,
   how this wish leads to the two conditions that define a complement, how to test them, and what a complement gives.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -68,7 +69,6 @@ If there is one, one says that $G$ *splits* over $N$. For a complement $H$ one w
 
 :::aloud
 $G = N \rtimes H$ | G is the semidirect product of N and H
-$\pi \colon G \to G/N$ | pi from G to G modulo N
 :::
 
 :::atom grp.products.complement-is-transversal-subgroup | What the two conditions say

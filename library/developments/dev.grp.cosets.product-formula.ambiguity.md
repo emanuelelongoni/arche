@@ -11,6 +11,7 @@ purpose: >-
   what the division by |H ∩ K| counts, where each hypothesis is spent, the same count in three
   coordinate systems, and the first place the count goes wrong.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.foundations.intersection-of-subgroups, capability: apply}
@@ -39,11 +40,6 @@ The words beside the table compare how often an element is written with the size
 Whenever $H$ and $K$ are subgroups, it seems: every element is then written equally often, and as often as there are elements in $H \cap K$.
 
 With $\lbrace 0, 1, 2 \rbrace$ taken twice, the sums $0, 1, 2, 3, 4$ are written once, twice, three times, twice and once. There is no evenness, so there is no single number to compare with the size of the intersection.
-:::
-
-:::aloud
-$|H \cap K|$ | the order of the intersection of H and K
-$\mathbb{Z}/12$ | Z modulo twelve
 :::
 
 So there are two things to explain: why the count is even, and what $H \cap K$ has to do with it.

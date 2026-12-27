@@ -7,6 +7,7 @@ purpose: >-
   For a reader who can multiply in a semidirect product: how the centre, the orders of elements, the conjugacy classes
   and the subgroups above the normal factor are read from the action.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.semidirect-product, capability: apply}
   - {atom: grp.products.semidirect-structure, capability: apply}
@@ -46,12 +47,6 @@ The element $(n, h)$ of $N \rtimes_\varphi H$ commutes with every element exactl
 3. $h$ acts on $N$ as conjugation by $n^{-1}$, that is, by $m \mapsto n^{-1}mn$.
 
 If $N$ is abelian, the last condition says that $h$ acts trivially.
-:::
-
-:::aloud
-$N \rtimes_\varphi H$ | the semidirect product of N and H along phi
-$\varphi_h(m)$ | phi h of m
-$t^j y$ | t to the j, times y
 :::
 
 For the first group with $20$ elements this means that $-x = x$ modulo $5$, so $x = 0$, and that $(-1)^j = 1$, so $j$ is $0$ or $2$. The centre has two elements. In the second group $2x = x$ gives $x = 0$, and $2^j = 1$ gives $j = 0$. [The centre is trivial][^twenty].

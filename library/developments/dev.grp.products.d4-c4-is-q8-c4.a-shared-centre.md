@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows direct products, quotient groups, the group of the square and the quaternion group: how two
   groups are joined along a common central subgroup, and why the result does not remember its factors.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.homs-out-of-product, capability: apply}
   - {atom: grp.homs.first-isomorphism, capability: apply}
@@ -54,9 +55,7 @@ is called the *central product* of $G$ and $H$ along $\theta$. It contains a cop
 :::
 
 :::aloud
-$G \circ H$ | the central product of G and H
 $G \circ_\theta H$ | the central product of G and H along theta
-$(a, \theta(a)^{-1})$ | the pair a, theta of a inverse
 :::
 
 :::pause

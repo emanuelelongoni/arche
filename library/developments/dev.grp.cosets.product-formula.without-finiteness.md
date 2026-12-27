@@ -10,6 +10,7 @@ purpose: >-
   indices, and the two steps that can fail when sets are infinite: to divide sizes, and to conclude from equal sizes that an
   injective map misses nothing.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.index, capability: state}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
@@ -49,11 +50,6 @@ Let $H$ and $K$ be subgroups of a group $G$. The rule
 $$h\,(H \cap K) \longmapsto hK$$
 
 sends different cosets of $H \cap K$ in $H$ to different cosets of $K$ in $G$. The cosets that it reaches are those that lie in $HK$.
-:::
-
-:::aloud
-$6\mathbb{Z}$ | six Z
-$h(H \cap K) \mapsto hK$ | the coset of h goes to the coset h K
 :::
 
 This explains the table: $6\mathbb{Z}$ is made of five cosets of $30\mathbb{Z}$, and so $2\mathbb{Z}$ is made of five cosets of $10\mathbb{Z}$. It is still worth trying where $HK$ is not a subgroup.

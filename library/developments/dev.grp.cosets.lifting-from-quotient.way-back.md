@@ -8,6 +8,7 @@ purpose: >-
   quotient by the centre is never cyclic unless it is trivial, and when a coset of order $k$ contains an element of
   order $k$.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.cosets.order-in-quotient, capability: apply}
@@ -55,12 +56,6 @@ since $n$ and $m$ commute with everything.
 :::
 
 So $G/Z(G)$ is cyclic only if $G$ is abelian, and then it has one element. This is a statement about all groups, and it excludes many numbers.
-
-:::aloud
-$Z(G)$ | the centre of G
-$G/Z(G)$ | G modulo its centre
-$g^iN$ | g to the i, times N
-:::
 
 :::atom grp.cosets.central-quotient-not-prime | The index of the centre
 1. The index $[G : Z(G)]$ is never a prime.

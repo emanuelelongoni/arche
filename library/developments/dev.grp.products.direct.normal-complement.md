@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows direct products as groups of pairs: which conditions on two subgroups make a group the direct
   product of them, why normality can take the place of commuting, and how a second factor is found from a map.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.cosets.normal-subgroup, capability: apply}
@@ -39,12 +40,6 @@ Let $H$ and $K$ be subgroups of $G$. From them we can form the direct product $H
 $$(h, k)(h', k') = (hh', kk') .$$
 
 Write $HK$ for the set of all products $hk$ with $h$ in $H$ and $k$ in $K$. We wish that $(h, k) \mapsto hk$ is an isomorphism from $H \times K$ to $G$. This is three wishes at once: the map should respect multiplication, reach every element of $G$, and reach none twice. Let us take them one by one.
-
-:::aloud
-$H \times K$ | H times K, or the direct product of H and K
-$(h, k) \mapsto hk$ | the pair h, k goes to h k
-$H \cap K = \lbrace e \rbrace$ | H and K meet only in e
-:::
 
 :::pause
 What does it mean for $H$ and $K$ that the map respects multiplication?

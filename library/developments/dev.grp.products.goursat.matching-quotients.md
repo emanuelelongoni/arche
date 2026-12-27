@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows direct products and quotient groups: how every subgroup of a product of two groups is given
   by a quotient on each side and an isomorphism between them, and how one lists, counts and builds with it.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -64,12 +65,6 @@ $$\theta : A/A_0 \to B/B_0 \quad\text{with}\quad \theta(aA_0) = bB_0 \text{ for 
 and $L$ consists of all $(a, b)$ in $A \times B$ with $\theta(aA_0) = bB_0$.
 
 Conversely, whenever such subgroups and an isomorphism $\theta$ are given, these pairs form a subgroup. In this way the subgroups of $G \times H$ correspond to the choices of $A_0 \trianglelefteq A \le G$, of $B_0 \trianglelefteq B \le H$, and of $\theta$.
-:::
-
-:::aloud
-$A/A_0$ | A modulo A zero
-$A_0 \trianglelefteq A \le G$ | A zero is normal in A, a subgroup of G
-$\theta(aA_0) = bB_0$ | theta of a A zero is b B zero
 :::
 
 :::atom grp.products.goursat.proof-graph-of-an-isomorphism | Read the isomorphism off the pairs

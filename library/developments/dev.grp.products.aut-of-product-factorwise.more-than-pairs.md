@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows how homomorphisms into and out of a product are made: which automorphisms a product has beside
   those of its factors, when there are no others, and how to write and count them as matrices.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.homs-out-of-product, capability: apply}
   - {atom: grp.products.product-universal-property, capability: apply}
@@ -33,12 +34,6 @@ If $\alpha$ is an automorphism of $G$ and $\beta$ one of $H$, then $(g, h) \maps
 
 :::atom grp.products.aut-of-product-factorwise | Automorphisms that keep both factors
 The automorphisms $(g, h) \mapsto (\alpha(g), \beta(h))$ form a subgroup of $\operatorname{Aut}(G \times H)$ that is isomorphic to $\operatorname{Aut}(G) \times \operatorname{Aut}(H)$. It consists of those automorphisms that carry $G$ into $G$ and $H$ into $H$.
-:::
-
-:::aloud
-$\operatorname{Aut}(G)$ | the automorphisms of G, or Aut G
-$(\alpha(g), \beta(h))$ | the pair alpha of g, beta of h
-$Z(G)$ | the centre of G
 :::
 
 To see this, let $\varphi$ carry $G$ into $G$ and $H$ into $H$. Then $\varphi(g, e) = (\alpha(g), e)$ and $\varphi(e, h) = (e, \beta(h))$ with homomorphisms $\alpha$ and $\beta$, and $\varphi(g, h) = (\alpha(g), \beta(h))$. As $\varphi$ is bijective, $\alpha$ and $\beta$ are bijective too.

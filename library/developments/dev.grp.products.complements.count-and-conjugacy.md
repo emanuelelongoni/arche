@@ -8,6 +8,7 @@ purpose: >-
   For a reader who can multiply in a semidirect product: how the complements of a normal subgroup are found by
   comparing them with one of them, which of them are conjugate, and which subgroups and quotients inherit a complement.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
@@ -64,12 +65,6 @@ for all $h$ and $k$ in $H$ is called a *crossed homomorphism*. If every element 
 
 :::atom grp.products.complements-and-crossed-homomorphisms | Every complement once
 Let $H$ be a complement of $N$ in $G$. For a crossed homomorphism $d \colon H \to N$ let $H_d$ be the set of all $d(h)\,h$. Then $d \mapsto H_d$ is a bijection from the crossed homomorphisms to the complements of $N$.
-:::
-
-:::aloud
-$d \colon H \to N$ | d from H to N
-$\varphi_h(n)$ | phi h of n
-$H_d$ | H d, the complement that belongs to d
 :::
 
 Different functions $d$ give different subgroups, since $H_d$ has only one element in the coset $Nh$, and this is $d(h)\,h$.

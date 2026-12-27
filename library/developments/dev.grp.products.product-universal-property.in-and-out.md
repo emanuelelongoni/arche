@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows direct products and homomorphisms: how homomorphisms into and out of a product are made from
   homomorphisms of the factors, where a condition is needed, and why the projections determine the product.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.homs.homomorphism, capability: apply}
@@ -43,11 +44,6 @@ A map into $G \times H$ gives for each element a pair. So it consists of two map
 Let $p_1(g, h) = g$ and $p_2(g, h) = h$ be the projections of $G \times H$ to $G$ and to $H$. For every group $K$ and all homomorphisms $\alpha : K \to G$ and $\beta : K \to H$ there is exactly one homomorphism $\varphi : K \to G \times H$ with $p_1 \circ \varphi = \alpha$ and $p_2 \circ \varphi = \beta$. It is $\varphi(k) = (\alpha(k), \beta(k))$.
 
 This property determines the group $G \times H$ together with its projections, up to an isomorphism that respects the projections.
-:::
-
-:::aloud
-$p_1 \circ \varphi = \alpha$ | p one after phi is alpha
-$\varphi : K \to G \times H$ | phi from K to G times H
 :::
 
 So to count homomorphisms into a product, multiply.

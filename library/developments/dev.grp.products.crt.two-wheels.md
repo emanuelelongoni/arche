@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows cyclic groups and direct products: why the greatest common divisor decides whether a product
   of finite cyclic groups is cyclic, how a cyclic group splits at the primes, and how two congruences are solved.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.foundations.subgroups-of-cyclic, capability: apply}
@@ -49,12 +50,6 @@ Let $m, n \ge 1$. The group $C_m \times C_n$ is cyclic exactly when $m$ and $n$ 
 $$x \bmod mn \ \longmapsto\ (x \bmod m,\ x \bmod n)$$
 
 is an isomorphism from the residues modulo $mn$ to the pairs of residues. In other words, for all integers $a$ and $b$ there is an $x$ with $x \equiv a \pmod m$ and $x \equiv b \pmod n$, and it is unique modulo $mn$.
-:::
-
-:::aloud
-$x \bmod n$ | x modulo n
-$x \equiv a \pmod m$ | x is congruent to a modulo m
-$\operatorname{lcm}(m, n)$ | the least common multiple of m and n
 :::
 
 :::atom grp.products.crt.proof-order-of-one-one | Compare the order of $(1, 1)$ with $mn$

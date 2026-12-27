@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows complements and conjugation in symmetric groups: why the Klein group in S_4 has no counterpart
   for five or more points, shown by an automorphism that cannot exist.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.products.semidirect-structure, capability: read}
@@ -69,12 +70,6 @@ This holds in general. Let $k$ in $K$ have the name $i$, so $k(n) = i$, and let 
 $$(\sigma k \sigma^{-1})(n) = \sigma(k(n)) = \sigma(i) .$$
 
 So [conjugation by $\sigma$ moves the elements of $K$ as $\sigma$ moves their names][^names]. The identity has the name $n$ and stays. The other elements have the names $1, \ldots, n - 1$, and $\sigma$ may be any permutation of these.
-
-:::aloud
-$K \cap P = \lbrace e \rbrace$ | K and P meet only in e
-$\sigma k \sigma^{-1}$ | sigma k sigma inverse
-$S_4 = V \rtimes P$ | S four is the semidirect product of V and P
-:::
 
 [^names]: ![names]
   The case $n = 4$, with $a = (1\,4)(2\,3)$ and $b = (2\,4)(1\,3)$. Above are the elements of $K$, below the places to which they send $4$. Here $\sigma = (1\,2)$ exchanges two places, and conjugation by $\sigma$ exchanges the two elements above them.

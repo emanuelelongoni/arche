@@ -6,6 +6,7 @@ commission: the reading "what-section-fail-by" of the inquiry "cocycle" in docs/
 checks: dev.grp.sections.cocycle.square-roots/checks/
 mathematics: dev.grp.sections.cocycle.square-roots/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.extensions.section, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -60,12 +61,6 @@ Both $s(x)\,s(y)$ and $s(xy)$ lie in the coset $xy$. So they differ by an elemen
 $$f(x, y) = s(x)\,s(y)\,s(xy)^{-1} .$$
 
 In other words, $s(x)\,s(y) = f(x, y)\,s(xy)$.
-
-:::aloud
-$s(x)\,s(y)\,s(xy)^{-1}$ | s of x times s of y times the inverse of s of x y
-$f(x, y)$ | f of x, y, the error at x and y
-$Q = G/A$ | Q is G modulo A
-:::
 
 We always choose $s(e) = e$. Then $f(e, y) = f(x, e) = e$. All errors together form a table with a row and a column for each element of $Q$. From now on let $A$ be *abelian*, and let us write $+$ in $A$ and $0$ for its neutral element. In $G$ we go on writing products.
 

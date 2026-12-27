@@ -9,6 +9,7 @@ purpose: >-
   they form, how one computes in it, the order of a coset, what passes from a group to its quotients, and why a normal
   subgroup and its quotient do not determine the group.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.coset-multiplication-well-defined, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
@@ -71,12 +72,6 @@ $$(aN)(bN) = abN .$$
 :::
 
 The word *coset* now has two meanings that one has to hold together. In $G$ it is a set, usually with many members. In $G/N$ it is one element. To compute with it one picks a member and works in $G$, and [at the end one asks only][^end] whether something lies in $N$.
-
-:::aloud
-$G/N$ | G modulo N
-$(aN)(bN) = abN$ | a N times b N is a b N
-$\cong$ | is isomorphic to
-:::
 
 [^end]: So one can think of $G/N$ as the group $G$ in which every element of $N$ has been set equal to $e$.
 

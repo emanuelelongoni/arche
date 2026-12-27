@@ -42,11 +42,6 @@ Let $T : V \to Y$ and $S : V \to Z$ be linear maps between vector spaces over a 
 The map $R$ is determined by $S$ and $T$ on $\operatorname{im} T$, and on a complement of $\operatorname{im} T$ it can be chosen freely.
 :::
 
-:::aloud
-$\ker T \subseteq \ker S$ | the kernel of T is contained in the kernel of S
-$S = R \circ T$ | S is R after T
-:::
-
 Let $\ker T \subseteq \ker S$. We have to answer: what is $R(y)$?
 
 *First let $y$ be a value of $T$*, say $y = T(v)$. Then we want $R(y) = S(v)$. But perhaps $y = T(v')$ as well, for another $v'$. Which of the two shall we take? It does not matter. The difference $v - v'$ is in $\ker T$, so it is in $\ker S$, and $S(v) = S(v')$. So $R$ is well defined on $\operatorname{im} T$. It is linear there, because $T(v) + rT(v') = T(v + rv')$ is sent to $S(v + rv') = S(v) + rS(v')$.
@@ -107,10 +102,6 @@ Let $T : V \to Y$ be a linear map between vector spaces over a field, of any dim
 - $T$ is injective if and only if there is a linear map $R : Y \to V$ with $R \circ T = \mathrm{id}_V$.
 - $T$ is surjective if and only if there is a linear map $R : Y \to V$ with $T \circ R = \mathrm{id}_Y$.
 - If $V$ and $Y$ have the same finite dimension, then each of the equations $R \circ T = \mathrm{id}_V$ and $T \circ R = \mathrm{id}_Y$ implies the other.
-:::
-
-:::aloud
-$\mathrm{id}_V$ | the identity of V
 :::
 
 For the first take $S = \mathrm{id}_V$ in the first theorem: $\ker T \subseteq \{0\}$. For the second take $S = \mathrm{id}_Y$ in the second: $Y \subseteq \operatorname{im} T$. In the third part $T$ is injective or surjective by the first two, so [it is both](/read/dev.lin.dimension.equal.two-for-one). Then compose the equation with $T^{-1}$: this gives $R = T^{-1}$. Here is how the first two parts stand on the two theorems of this page.

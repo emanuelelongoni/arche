@@ -55,11 +55,6 @@ For all sequences there is no finite list to go through. So let us ask what we a
 Let $J$ be independent, and let $v$ be a vector that is not in $J$. Then $J \cup \{v\}$ is independent if and only if $v$ cannot be reached from $J$.
 :::
 
-:::aloud
-$J \cup \{v\}$ | J together with v
-$J_0 \subseteq J_1$ | J nought is contained in J one
-:::
-
 For suppose there is a relation in $J \cup \{v\}$. If $v$ did not occur in it, it would be a relation in $J$. So $v$ occurs with a number $c \neq 0$. Divide by $c$, and $v$ is reached from $J$. Conversely, if $v$ is reached from $J$, then $J \cup \{v\}$ contains a vector that is a combination of others, and so it is dependent.
 
 So as long as something is missing, one may go on. And an independent set that *cannot* be enlarged misses nothing.

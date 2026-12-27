@@ -53,10 +53,6 @@ If a space has a basis of eigenvectors, the operator has [a diagonal matrix][^di
 
 For an eigenvalue $\lambda$ the solutions of $Tv = \lambda v$ form a subspace, the *eigenspace* $E_\lambda$. It consists of the eigenvectors for $\lambda$ and $0$. Take a basis of each eigenspace. All these vectors together are independent. For in a relation collect the terms of each eigenspace. Each of these sums is $0$ or an eigenvector, and [eigenvectors for different eigenvalues are independent](/read/dev.lin.invariant.lines.ten-times). So all of the sums are $0$. So the question is whether there are enough of them.
 
-:::aloud
-$E_\lambda$ | E lambda
-:::
-
 :::pause
 Let $V$ have finite dimension, let $\lambda$ be an eigenvalue of $T$, and let its eigenspace have the dimension $d$. Why is the characteristic polynomial $\chi_T$ divisible by $(t - \lambda)^d$?
 +++
@@ -98,10 +94,6 @@ Find a polynomial $L_\lambda$ of degree $2$ with $L_\lambda(\lambda) = 1$ and $L
 $$L_\lambda(t) = \frac{(t - \mu)(t - \nu)}{(\lambda - \mu)(\lambda - \nu)} .$$
 
 $(T - \lambda)L_\lambda(T)$ is a multiple of $(T - \lambda)(T - \mu)(T - \nu) = 0$. So $T$ multiplies $L_\lambda(T)v$ by $\lambda$.
-:::
-
-:::aloud
-$L_\lambda(T)v$ | L lambda of T, applied to v
 :::
 
 Make $L_\mu$ and $L_\nu$ in the same way. The sum $L_\lambda + L_\mu + L_\nu$ has the value $1$ at three places, and its degree is at most $2$. So [it is the constant $1$][^agree]. Put $T$ for $t$ and apply it to $v$:

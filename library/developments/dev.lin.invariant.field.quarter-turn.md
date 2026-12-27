@@ -158,10 +158,6 @@ For $\lambda = 0$ use determinants: $\det(AB) = \det(BA)$, so if one of the prod
 Let $A$ and $B$ be $n$ by $n$ matrices over a commutative ring $R$. Then $\chi_{AB} = \chi_{BA}$ in $R[t]$. In particular $AB$ and $BA$ have the same trace and the same determinant.
 :::
 
-:::aloud
-$\chi_{AB}$ | chi A B
-:::
-
 The rows can be handled in the same way if the entries are polynomials. So for the proof put both products into one matrix of twice the size, $M = \begin{pmatrix} tI & A \\ B & I \end{pmatrix}$. Subtract from the upper rows $A$ times the lower rows:
 
 $$\begin{pmatrix} tI - AB & 0 \\ B & I \end{pmatrix}.$$

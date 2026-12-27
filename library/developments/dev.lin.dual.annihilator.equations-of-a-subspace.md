@@ -32,11 +32,6 @@ Let $V$ be a vector space over a field $K$, let $V^*$ be its space of linear fun
 $$X^0 = \{ k \in V^* : k(x) = 0 \text{ for all } x \in X \} .$$
 :::
 
-:::aloud
-$X^0$ | X nought, or: the annihilator of X
-$k \in V^*$ | k in V star
-:::
-
 The equations of a set of vectors can be added and scaled. So $X^0$ is always a *subspace* of $V^*$, even if $X$ is only a set. And it does not notice whether $X$ or [its span](/read/dev.lin.spaces.span.what-is-reached) is given: what vanishes at $u$ and at $w$ vanishes at every $au + bw$.
 
 In the opening, two vectors span a plane $U$ in the space $\mathbb{R}^3$, and $U^0$ is a line in the dual space.
@@ -130,11 +125,6 @@ Let $V$ be a vector space of finite dimension over a field, and let $U$ and $W$ 
 - $\dim U^0 = \dim V - \dim U$ and $\dim F_0 = \dim V - \dim F$.
 - $(U^0)_0 = U$ and $(F_0)^0 = F$. So $U \mapsto U^0$ is a bijection from the subspaces of $V$ to the subspaces of $V^*$, and [it reverses inclusions][^ladders].
 - $(U + W)^0 = U^0 \cap W^0$ and $(U \cap W)^0 = U^0 + W^0$.
-:::
-
-:::aloud
-$F_0$ | F, lower nought
-$(U^0)_0 = U$ | U nought, lower nought, is U
 :::
 
 [^ladders]: ![ladders]

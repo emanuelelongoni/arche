@@ -132,10 +132,6 @@ To check, you only multiply and compare: $Av$ with $b$, or $yA$ and $yb$ with $0
 
 Sometimes one only wants to know whether there is a solution. Then it is enough to compare two numbers. Write $(A \mid b)$ for the matrix that has $b$ as one more column.
 
-:::aloud
-$(A \mid b)$ | A with b beside it
-:::
-
 :::atom lin.systems.rank-criterion | One more column
 The rank of $(A \mid b)$ is the rank of $A$ or one more. The system $Av = b$ has a solution exactly when the two ranks are the same.
 :::

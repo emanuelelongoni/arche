@@ -51,10 +51,6 @@ Let $S$ be a set of vectors in a vector space over $K$. A *combination* of vecto
 
 The sum with no terms counts too, and it is $0$. So the empty set has the span $\{0\}$.
 
-:::aloud
-$\langle S \rangle$ | the span of S
-:::
-
 With dials, $\tfrac12(a + c - b) = (1, 0, 0)$. By symmetry one can light each lamp alone, and from these three one can make any state. The span is everything. With switches $a + b = (1, 2, 1) = (1, 0, 1) = c$. The third switch does only what the other two do together. The combinations are $0, a, b, c$, which are [four of the eight states][^cube].
 
 [^cube]: ![cube]
@@ -136,12 +132,6 @@ Suppose that somebody shows you only the vector $u + w$. Can you tell which $u$ 
 $$u - u' = w' - w .$$
 
 The left side lies in $U$ and the right side in $W$. So this vector lies in both.
-
-:::aloud
-$U \cap W$ | U intersected with W
-$U \oplus W$ | the direct sum of U and W
-$u'$ | u prime
-:::
 
 :::atom lin.spaces.sum | When the parts can be told
 Every vector of $U + W$ is $u + w$ in only one way, with $u$ in $U$ and $w$ in $W$, if and only if $U \cap W = \{0\}$. Then the sum is called *direct*, and one writes $U \oplus W$.

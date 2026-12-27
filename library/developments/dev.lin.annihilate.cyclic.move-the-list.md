@@ -92,11 +92,6 @@ Let $T$ be an operator on a vector space $V$ of finite dimension $n$ over a fiel
 (d) There is a vector $v$ for which $v, Tv, \dots, T^{n-1}v$ is a basis of $V$ if and only if $\mu_T = \chi_T$.
 :::
 
-:::aloud
-$\mu_v$ | mu v
-$T^{n-1}v$ | T to the n minus one, applied to v
-:::
-
 The heart is (b). Think of an operator with the eigenvalues $1$ and $2$ on the plane, and eigenvectors $v$ and $w$. Alone each of them stays on its line. But $v + w$ goes to $v + 2w$, and these two span the plane. *If the equations of two vectors have no common factor, their sum knows both.* The map shows how (c) follows. Read it from the ground upwards. You will write out both proofs below.
 
 ::proofs sum-of-witnesses

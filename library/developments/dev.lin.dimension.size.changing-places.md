@@ -76,11 +76,6 @@ Let $w_1, \dots, w_n$ span the space $V$, and let $u_1, \dots, u_m$ be independe
 So any two finite bases of $V$ have the same number of vectors. And a space that is spanned by $n$ vectors has no independent family with more than $n$ members.
 :::
 
-:::aloud
-$w_1, \dots, w_n$ | w one up to w n
-$m \le n$ | m is at most n
-:::
-
 For any two finite bases this theorem can be used twice. The first is independent and the second spans, so the first is not longer. Then change the roles.
 
 And the fourth polynomial? Three polynomials span the space, so four are never independent. It is not you. One could have searched for ever, and *one sentence* takes care of all the cases that nobody tried.
@@ -125,11 +120,6 @@ Now a word is possible that was not possible before.
 
 :::atom lin.systems.rank | Dimension
 Let $V$ be a vector space over a field $K$, and let $V$ have a finite basis. Every basis of $V$ then has the same number of vectors. This number is the *dimension* of $V$, written $\dim V$. The space $\{0\}$ has the empty basis, so its dimension is $0$. The space $K^n$ of the lists of $n$ scalars has dimension $n$.
-:::
-
-:::aloud
-$\dim V$ | the dimension of V
-$K^n$ | K n, or: K to the n
 :::
 
 [A space without a finite basis][^infinite] is said to have infinite dimension. The dimension is found from *any* basis. The polynomials of degree at most $d$ have the basis $1, x, \dots, x^d$, so they have dimension $d + 1$. The sequences of rational numbers with $a_{n+2} = a_{n+1} + a_n$ are decided by $a_0$ and $a_1$, which can be anything. So they have dimension $2$, although each of them is infinitely long.

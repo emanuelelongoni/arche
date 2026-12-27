@@ -75,10 +75,6 @@ $$PAQ = J_r ,$$
 where $J_r$ is the $m$ by $n$ matrix whose entries at the positions $(1,1), \dots, (r,r)$ are $1$ and whose other entries are $0$.
 :::
 
-:::aloud
-$PAQ = J_r$ | P A Q is J r
-:::
-
 The matrix $P$ collects the row operations and $Q$ the column operations. (To find $P$, do the row operations on an identity matrix too. In the same way one finds $Q$.) This is the same theorem as before, for the map $v \mapsto Av$. But the two proofs give different things. The proof with operations is a procedure: one can follow it with a pencil and finds $P$ and $Q$. The proof with bases *explains* the result: the last $n - r$ columns of $Q$ are a basis of the kernel, and this is why the last $n - r$ columns of $J_r$ are $0$.
 
 ## A list without gaps
@@ -87,10 +83,6 @@ The matrix $P$ collects the row operations and $Q$ the column operations. (To fi
 Let $B$ and $C$ be $m$ by $n$ matrices over a field $K$. There are invertible matrices $P$ and $Q$ with $C = PBQ$ if and only if $B$ and $C$ have the same rank.
 
 So the $m$ by $n$ matrices fall into exactly $\min(m, n) + 1$ classes, one for each rank from $0$ to $\min(m, n)$.
-:::
-
-:::aloud
-$\min(m, n)$ | the smaller of m and n
 :::
 
 A theorem of this kind is called a *classification*. It gives a complete list of what there is, and a way to find the place of each thing in the list. Here the list goes from $J_0$ to $J_{\min(m,n)}$, and to find the place one calculates the rank.

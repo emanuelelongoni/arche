@@ -84,11 +84,6 @@ $$\dim V = \dim \ker T + \dim \operatorname{im} T .$$
 
 The dimension of the image is called the *rank* of $T$.
 
-:::aloud
-$\ker T$ | the kernel of T
-$\operatorname{im} T$ | the image of T
-:::
-
 ::live lin-dimension/own-balance
 
 So the dimension of $V$ is divided into two parts: what is lost, and what arrives. The space $Y$ does not occur in the formula: it may be as large as you like.

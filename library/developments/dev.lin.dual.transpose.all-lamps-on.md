@@ -37,12 +37,6 @@ $$T^*(g) = g \circ T \qquad \text{for } g \in Y^* .$$
 It is linear, and it goes in the opposite direction.
 :::
 
-:::aloud
-$T^*$ | T star, or: the dual of T
-$g \circ T$ | g after T
-$A^{\mathsf T}$ | A transposed
-:::
-
 It is linear because $(g + h) \circ T = g \circ T + h \circ T$, and in the same way for multiples.
 
 What does it look like in coordinates? Let $b_1, \dots, b_n$ be a basis of $V$ and $c_1, \dots, c_m$ one of $Y$, and let $A = (a_{ij})$ be [the matrix of $T$](/read/dev.lin.bases.matrix.two-tables), so $T(b_j) = \sum_i a_{ij}\,c_i$. In $V^*$ and $Y^*$ take the dual bases, $b_1^*, \dots, b_n^*$ and $c_1^*, \dots, c_m^*$. The coefficient of a functional at $b_j^*$ is its value at $b_j$. So the coefficient of $T^*(c_i^*)$ at $b_j^*$ is

@@ -46,11 +46,6 @@ And how does this answer the question? Let both subspaces lie in a space $V$ of 
 
 $$\dim (U \cap W) \ge \dim U + \dim W - \dim V .$$
 
-:::aloud
-$U \cap W$ | U intersected with W
-$U \times W$ | U times W
-:::
-
 In ten dimensions two subspaces of dimension $7$ share at least dimension $4$. There is no room for them to share less. And $4$ occurs: if $e_1, \dots, e_{10}$ is a basis, then the span of the first seven vectors and the span of the last seven share the span of $e_4, \dots, e_7$. In space two planes share at least $2 + 2 - 3 = 1$. In four dimensions this gives $2 + 2 - 4 = 0$, and we have seen that $0$ occurs.
 
 ::live lin-dimension/room
@@ -127,10 +122,6 @@ Let $V$ be a vector space over a field. A *chain* of length $k$ consists of subs
 
 - If $V$ has finite dimension $n$, then every chain has length at most $n$, and [there is one of length $n$][^chain]. A chain that is shorter can be made longer by adding a subspace, at an end or in between.
 - If $V$ has no finite basis, there are chains of every finite length.
-:::
-
-:::aloud
-$U_0 \subsetneq U_1$ | U nought is contained in U one, and not equal to it
 :::
 
 [^chain]: ![chain]

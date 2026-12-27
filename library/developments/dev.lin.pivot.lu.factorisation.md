@@ -85,11 +85,6 @@ Let $A$ be an invertible $n$ by $n$ matrix over a field, and let $\Delta_k$ be t
 - In this case $L$ and $U$ are determined by $A$, and the diagonal entries of $U$ are $\Delta_k / \Delta_{k-1}$.
 :::
 
-:::aloud
-$\Delta_k$ | delta k
-$u_{11}$ | u one one
-:::
-
 :::atom lin.pivot.lu-minors.proof | Why the test works
 Suppose that $A = LU$. The upper left block of $A$ is the product of the blocks of $L$ and $U$, so $\Delta_k = u_{11} \cdots u_{kk}$. Since $A$ is invertible, $\Delta_n \neq 0$. So no $u_{ii}$ is $0$, and no $\Delta_k$ either.
 

@@ -51,10 +51,6 @@ $$Tv = \lambda v .$$
 This $\lambda$ is called an *eigenvalue* of $T$.
 :::
 
-:::aloud
-$Tv = \lambda v$ | T v is lambda v
-:::
-
 If $v$ is an eigenvector, all its multiples are sent to multiples of $v$. So $T$ maps the line through $0$ and $v$ into itself. We say that the line is *invariant*. No point leaves the line, but [the points may move along it][^zero].
 
 [^zero]: The vector $0$ is never called an eigenvector, because $T0 = \lambda 0$ holds for every $\lambda$. But the *number* $0$ may be an eigenvalue. Then a whole line is sent to $0$.
@@ -83,12 +79,6 @@ Let $A$ be an $n$ by $n$ matrix over a commutative ring $R$. Its *characteristic
 $$\chi_A(t) = \det(tI - A) \in R[t] .$$
 
 Its highest term is $t^n$. Its coefficient at $t^{n-1}$ is $-\operatorname{tr} A$ for $n \ge 1$, and its constant term is $(-1)^n \det A$.
-:::
-
-:::aloud
-$\chi_A(t)$ | chi A of t
-$\operatorname{tr} A$ | the trace of A
-$R[t]$ | R t, or: the polynomials in t over R
 :::
 
 (In the sum for the determinant only the product of the diagonal contributes to $t^n$ and to $t^{n-1}$. For the constant term put $t = 0$. The entries of $tI - A$ are polynomials, and polynomials form a commutative ring. So [the rules for determinants over rings][^rules] hold.)

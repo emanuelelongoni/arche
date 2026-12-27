@@ -56,10 +56,6 @@ What the determinant has, and the trace has not, is the [adjugate][^adjugate]. F
 
 [^adjugate]: Its entries are, up to the sign, determinants of the parts that remain when one row and one column are removed. See [What does a determinant say where one cannot divide?](/read/dev.lin.det.division.one-in-five)
 
-:::aloud
-$\operatorname{adj}(M)$ | the adjugate of M
-:::
-
 Take $M = tI - A$. Its entries are polynomials in $t$, and polynomials form a commutative ring. So there is a matrix $B(t)$ of polynomials with
 
 $$(tI - A)\,B(t) = \chi_A(t)\,I .$$

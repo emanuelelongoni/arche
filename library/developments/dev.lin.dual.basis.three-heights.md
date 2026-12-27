@@ -41,12 +41,6 @@ Now comes a small step with large consequences. Measurements can themselves be a
 Let $V$ be a vector space over a field $K$. The *dual space* $V^*$ is the set of all linear functionals $f : V \to K$, with $(f + g)(v) = f(v) + g(v)$ and $(af)(v) = a\,f(v)$ for $f, g \in V^*$, $a \in K$ and $v \in V$. It is again a vector space over $K$.
 :::
 
-:::aloud
-$V^*$ | V star, or: the dual of V
-$f : V \to K$ | f, from V to K
-$\int_0^1 p(x)\,dx$ | the integral of p of x d x, from zero to one
-:::
-
 Now we can say what Simpson's rule is. It is an equation between vectors of $P^*$: the area is a *combination* of three heights. So we should ask for a basis of $P^*$.
 
 ::drills measure
@@ -61,10 +55,6 @@ Let $(b_i)_{i \in I}$ be a basis of a vector space $V$ over a field $K$. For $j 
 $$b_j^*(b_j) = 1, \qquad b_j^*(b_i) = 0 \text{ for } i \ne j .$$
 
 It sends each vector to its coordinate at $b_j$.
-:::
-
-:::aloud
-$b_j^*$ | b j star
 :::
 
 There is exactly one such functional, since [on a basis one may choose the values, and they decide the map](/read/dev.lin.bases.maps.any-values). For the basis $1, x, x^2$ of $P$ the dual vectors are "the coefficient of $1$", "the coefficient of $x$" and "the coefficient of $x^2$".

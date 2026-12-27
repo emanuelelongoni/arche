@@ -81,10 +81,6 @@ Let $R$ be reduced, with the pivot columns $p_1 < \cdots < p_r$. Which vectors o
 Only the first row $R_1$. The entry of $c_1R_1 + \cdots + c_rR_r$ in column $p_k$ is $c_k$, so $c_1 = 1$ and all other $c_k$ are $0$.
 :::
 
-:::aloud
-$p_1 < \cdots < p_r$ | p one less than p two, and so on, up to p r
-:::
-
 ::live lin-pivot/own-road show=combine
 
 This is what we were looking for. For $i \le r$, the $i$-th row of $R$ is the only vector of the row space that has a $1$ in the $i$-th pivot column and a $0$ in the other pivot columns. The other rows are zero. So the space and the shape describe the matrix, and there is no word in this about steps.

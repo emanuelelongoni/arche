@@ -76,11 +76,6 @@ Let $T$ be an operator on a vector space $V$ over a field $K$, of any dimension.
 (d) The following are equivalent: $T$ is injective; $T$ is surjective; $\mu_T(0) \ne 0$.
 :::
 
-:::aloud
-$\mu_T$ | mu T, or: the minimal polynomial of T
-$f(T)$ | f of T
-:::
-
 In (a) only one direction holds: a root of $f$ need not be an eigenvalue. The identity satisfies $(t - 1)(t - 2)$, but $2$ is not an eigenvalue. For the *smallest* equation both directions hold.
 
 :::pause

@@ -46,7 +46,6 @@ Its zero is the coset $0 + W = W$.
 :::
 
 :::aloud
-$v + W$ | v plus W, or: the coset of v
 $V/W$ | V modulo W, or: V mod W
 :::
 
@@ -80,11 +79,6 @@ A linear map makes sense on the quotient exactly when it does not notice $W$, th
 Let $T : V \to Y$ be a linear map with $T(w) = 0$ for all $w$ in $W$. Then [there is exactly one linear map $\bar T : V/W \to Y$ with $\bar T \circ \pi = T$][^factor]. It is given by $\bar T(v + W) = T(v)$. It has the same image as $T$, and its kernel consists of the cosets $v + W$ with $v$ in $\ker T$.
 :::
 
-:::aloud
-$\bar T$ | T bar
-$\bar T \circ \pi$ | T bar after pi
-:::
-
 [^factor]: ![factor]
   Both ways from $V$ to $Y$ give the same result.
 
@@ -107,10 +101,6 @@ Let $T : V \to Y$ be linear. Then $v + \ker T \mapsto T(v)$ is an *isomorphism*,
 :::
 
 If there is an isomorphism between two spaces, we call one a *copy* of the other, and write $V \cong Y$.
-
-:::aloud
-$V \cong Y$ | V is isomorphic to Y
-:::
 
 You have seen these cosets. They are the sets of solutions: $v_0 + \ker T$ is the set of all solutions of $T(v) = b$, if $v_0$ is one of them. So the statement says that the right sides $b$ that have solutions, and their sets of solutions, are [two names for the same thing][^fibres]. They can even be added in the same way.
 

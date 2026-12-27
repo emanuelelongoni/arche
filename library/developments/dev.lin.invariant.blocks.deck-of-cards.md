@@ -46,11 +46,6 @@ Let $T$ be an operator on a vector space $V$, that is, a linear map $V \to V$. A
 If $U$ is invariant, $T$ gives two more operators. The *restriction* $T|_U : U \to U$ sends $u$ to $Tu$. The *induced operator* $\overline{T}$ on the quotient space $V/U$ sends the class $v + U$ to the class $Tv + U$.
 :::
 
-:::aloud
-$T|_U$ | T restricted to U
-$\overline{T}$ | T bar
-:::
-
 :::pause
 A class $v + U$ can be written with other vectors $v'$ too. Why does $Tv' + U$ give the same class?
 +++

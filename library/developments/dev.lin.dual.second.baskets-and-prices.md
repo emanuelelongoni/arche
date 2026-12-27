@@ -48,11 +48,6 @@ $$E_V(v)(f) = f(v) \qquad \text{for } f \in V^* .$$
 Let $V$ be a vector space over a field $K$, of any dimension. For every $v \in V$ the map $E_V(v)$ is linear, so it is in the *second dual* $V^{**} = (V^*)^*$. And the map $E_V : V \to V^{**}$ is linear.
 :::
 
-:::aloud
-$V^{**}$ | V star star, or: the second dual of V
-$E_V(v)(f)$ | E V of v, taken at f
-:::
-
 :::pause
 Two things are claimed here. Which equation shows that $E_V(v)$ is linear, and which that $E_V$ is linear? Which of the two uses that the elements of $V^*$ are linear?
 +++
@@ -105,11 +100,6 @@ Now test the first dual in the same way. Suppose that for each real space $V$ of
 
 :::atom cat.bidual.detour | Can all spaces be matched with their duals at once?
 For every finite-dimensional real vector space $V$ one can choose an isomorphism $\varphi_V : V \to V^*$ in such a way that $f^* \circ \varphi_W \circ f = \varphi_V$ for every linear map $f : V \to W$ between such spaces.
-:::
-
-:::aloud
-$\varphi_V$ | phi V
-$f^* \circ \varphi_W \circ f$ | first f, then phi W, then f star
 :::
 
 :::pause

@@ -33,11 +33,6 @@ Let $V$ and $Y$ have finite [bases](/read/dev.lin.bases.basis.one-name), $b_1, \
 The *matrix* of $T$ with respect to the bases $b$ and $c$ has in its $j$-th column the coordinates of $T(b_j)$ in the basis $c$. It has $m$ rows and $n$ columns. We write $[T]_{c,b}$ for it, with the basis of the target first, and $[v]_b$ for the column of the coordinates of $v$ in the basis $b$.
 :::
 
-:::aloud
-$[T]_{c,b}$ | the matrix of T, from b to c
-$[v]_b$ | v in the basis b, or: the coordinates of v in b
-:::
-
 So for the reflection, with $E$ for the standard basis $(1, 0), (0, 1)$ and $B$ for the basis $u, w$, taken on both sides (a number in front of a table multiplies every entry):
 
 $$\begin{aligned} [T]_{E,E} &= \tfrac15 \begin{pmatrix} -3 & 4 \\ 4 & 3 \end{pmatrix} , \\[4pt] [T]_{B,B} &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} . \end{aligned}$$
@@ -99,11 +94,6 @@ We call $u, w$ the new basis and the standard basis the old one. For the way bet
 $$P = \begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pmatrix} .$$
 
 What does $P$ do to a column of coordinates? If $v = a\,u + a'\,w$, then $P$ makes of $(a, a')$ the column $a\,(1, 2) + a'\,(2, -1)$, and this is $v$ in old coordinates. So $P$ turns *new names into old names*. That may be surprising, since its columns are the new vectors. But so it must be, for the new name of $u$ is $(1, 0)$, and $P$ sends it to the old name $(1, 2)$. The way back has a matrix too, the inverse $P^{-1}$. It turns old names into new ones.
-
-:::aloud
-$P^{-1}$ | P inverse
-$P^{-1}AP$ | P inverse A P
-:::
 
 :::atom lin.bases.change | Changing the bases
 Let $b$ and $b'$ be finite bases of $V$, and let the columns of $P$ be the coordinates of the $b'_j$ in the basis $b$. In the same way let the columns of $Q$ be the coordinates of the $c'_i$ in $c$, for two finite bases $c$ and $c'$ of $Y$.

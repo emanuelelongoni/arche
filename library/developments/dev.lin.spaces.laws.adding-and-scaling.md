@@ -32,11 +32,6 @@ $$\begin{array}{rrrrrr} 1 & 1 & 2 & 3 & 5 & \cdots \\ 2 & 1 & 3 & 4 & 7 & \cdots
 
 The sum is good again. This is no luck. If $a_{n+2} = a_{n+1} + a_n$ and $b_{n+2} = b_{n+1} + b_n$, add the two equations. In the same way three times a good list is a good list, and so is any multiple. We say for short that the rule *goes along* with adding and with multiplying.
 
-:::aloud
-$a_{n+1}$ | a n plus one
-$a_{n+2} = a_{n+1} + a_n$ | a n plus two is a n plus one, plus a n
-:::
-
 So from a few good lists we can make many. Here are two that begin as simply as possible:
 
 $$\begin{aligned} E &= 1, 0, 1, 1, 2, 3, 5, 8, 13, 21, \dots \\ F &= 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \dots \end{aligned}$$
@@ -99,11 +94,6 @@ Let $X$ be any set and $V$ a vector space over $K$. Add and scale functions $X \
 :::
 
 With this one sentence we have most of the examples. A column with $n$ entries is a function on $\{1, \dots, n\}$. These columns form the space $K^n$. An endless list is a function on the places $1, 2, 3, \dots$. The temperature of a day is a function on the hours. To read off the value at one place is a linear map.
-
-:::aloud
-$K^n$ | K n, or: K to the n
-$f : X \to V$ | f, from X to V
-:::
 
 :::pause
 What if $X$ is empty?

@@ -50,11 +50,6 @@ Let $V$ be a vector space over a field $K$.
 3. These two ways are inverse to each other.
 :::
 
-:::aloud
-$K[t]$ | K t, or: the polynomials in t over K
-$V_T$ | V T
-:::
-
 *A space with an operator is one object: a module over $K[t]$.* The polynomials leave one place open, [the value of $t$](/read/dev.ring.free.universal.what-goes-for-x), and any operator may go there. (The operators on $V$ form a *$K$-algebra*: a ring whose elements can also be multiplied by numbers of $K$, in a way that fits with its product. A homomorphism of $K$-algebras out of $K[t]$ is fixed by the image of $t$, and every image is possible.)
 
 ::drills scalars
@@ -116,11 +111,6 @@ Let $T$ be a linear operator on a vector space $V$ over a field $K$, of any dime
 $$\begin{aligned} K[t]/\operatorname{ann}(v) &\to \langle v \rangle_T, \\ p + \operatorname{ann}(v) &\mapsto p(T)v, \end{aligned}$$
 
 onto the cyclic subspace $\langle v \rangle_T = \{p(T)v : p \in K[t]\}$ is well defined, and it is an isomorphism of $K[t]$-modules. Multiplication by $t$ on the left corresponds to $T$ on the right.
-:::
-
-:::aloud
-$\operatorname{ann}(v)$ | the annihilator of v
-$\langle v \rangle_T$ | the span of v under T
 :::
 
 (An *ideal* is a submodule of the ring itself. In finite dimension $\operatorname{ann}(v)$ consists of the multiples of $\mu_v$. One writes $(f)$ for the ideal of all multiples of $f$.)

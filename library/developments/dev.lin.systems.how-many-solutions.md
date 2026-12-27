@@ -95,10 +95,6 @@ Here the solutions are a line, and over $\mathbb{F}_p$ [a line has only $p$ poin
 [^line]: ![line]
   All pairs $(x, y)$ over $\mathbb{F}_5$. The five filled ones solve $x + 2y = 1$.
 
-:::aloud
-$\mathbb{F}_p$ | F p, or: the field with p elements
-:::
-
 So exactly two is possible after all. It happens when the solutions form a line, and the line has only two points.
 
 ## Making the equations simple

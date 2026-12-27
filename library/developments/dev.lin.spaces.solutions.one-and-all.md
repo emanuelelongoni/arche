@@ -47,11 +47,6 @@ The *kernel* of $T$ is the set $\ker T$ of all $v$ in $V$ with $T(v) = 0$. The *
 
 They are subspaces because $T$ respects sums and multiples: from $T(v) = 0$ and $T(w) = 0$ follows $T(v + w) = 0$, and $T(v) + T(w)$ is again a value, that of $v + w$.
 
-:::aloud
-$\ker T$ | the kernel of T
-$v_0 + k$ | v nought plus k
-:::
-
 :::atom lin.spaces.solutions | One solution gives all
 Let $T(v_0) = b$. Then the solutions of $T(v) = b$ are exactly the vectors $v_0 + k$ with $k$ in $\ker T$.
 :::
@@ -131,10 +126,6 @@ Let $V$, $Y$ and $Z$ be vector spaces over a field $K$.
 - Sums and multiples of linear maps $V \to Y$ are linear. So these maps form a vector space themselves.
 - If $T : V \to Y$ and $S : Y \to Z$ are linear, then so is $S \circ T$, first $T$ and then $S$.
 - If a linear map is bijective, then the map backwards is linear.
-:::
-
-:::aloud
-$S \circ T$ | S after T
 :::
 
 The first two are checked in one line each, for example $S(T(v + v')) = S(T(v) + T(v')) = S(T(v)) + S(T(v'))$. *Bijective* means that every $y$ in $Y$ is the value of exactly one $v$. For the last statement let $T(v) = y$ and $T(v') = y'$. Then $T(v + v') = y + y'$, and this says that the way back sends $y + y'$ to $v + v'$. Multiples go in the same way.

@@ -99,7 +99,7 @@ lemma rest (hL : 0 < L) (m : Motion L c 0 0 u X T A B) (x : ℝ) (hx : x ∈ Icc
     have ae := (integral_eq_zero_iff_of_nonneg (f := e)
       (fun y => by unfold e; positivity) ce.integrableOn_Icc).mp ie
     have ex : T x b ^ 2 + c^2*X x b ^ 2 = 0 :=
-      eqOn_Icc_of_ae_eq hL.ne ae ce continuousOn_const hx
+      Measure.eqOn_Icc_of_ae_eq volume hL.ne ae ce (continuousOn_const (c := (0:ℝ))) hx
     nlinarith [mul_nonneg (sq_nonneg c) (sq_nonneg (X x b))]
   have q := ftc ht (m.p.cu.time hx t) (d := fun _ => (0:ℝ)) continuousOn_const (by
     intro s hs

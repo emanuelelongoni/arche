@@ -31,7 +31,7 @@ private lemma reflectCont {s : ℝ} (h : 0 < L)
       funext z
       rw [show k-z = -z+k by ring,p]
       exact par z
-    have u := ((c _ hx).comp (f := fun z => k-z) x
+    have u := ((c _ hx).comp (f := fun z => k-z)
       (continuous_const.sub continuous_id).continuousWithinAt m).const_mul s
     nth_rw 1 [e]
     exact u
@@ -41,7 +41,7 @@ private lemma reflectCont {s : ℝ} (h : 0 < L)
     rcases hx.1.eq_or_lt with e|l
     · subst x
       have t : ContinuousWithinAt F (Icc (-L) 0) 0 :=
-        comp (k := 0) (by simpa) (by rintro y ⟨a,b⟩; exact ⟨by dsimp;linarith,by dsimp;linarith⟩)
+        comp (k := 0) (by simpa using h.le) (by rintro y ⟨a,b⟩; exact ⟨by dsimp;linarith,by dsimp;linarith⟩)
           (fun y => by simp)
       apply (t.union (c _ hx)).continuousAt
       exact mem_of_superset (Icc_mem_nhds (neg_lt_zero.mpr h) h)
@@ -61,7 +61,7 @@ private lemma reflectCont {s : ℝ} (h : 0 < L)
   · rintro x _ n rfl u
     have eq : (fun y => F (y-n • (2*L))) = F := funext (per.zsmul n).sub_eq
     rw [← eq]
-    exact u.comp (continuousAt_id.sub continuousAt_const)
+    exact u.comp (f := fun z => z - n • (2*L)) (continuousAt_id.sub continuousAt_const)
 
 private lemma reflectDeriv {s : ℝ} (h : 0 < L)
     (per : Function.Periodic F (2*L)) (par : ∀ x, F x = s*F (-x))

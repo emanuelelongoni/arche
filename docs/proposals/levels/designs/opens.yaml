@@ -59,7 +59,7 @@ readings:
       without-distance/what-a-set-touches: Closed sets, here the zeros of a map, described by the points that touch them.
     leaves:
       top.sierpinski.record: Half of the bijection, shown already.
-      top.sierpinski.empty: The case of the empty space, a line in the text.
+      top.sierpinski.empty: Clear from the bijection. The empty space has one map to the two points, and one open set.
 
   - id: what-countable-lists-buy
     question: What do countable lists buy?
@@ -90,13 +90,17 @@ readings:
     leaves:
       top.base.scale: That $\frac1n$ becomes arbitrarily small, known from numbers.
       top.base.selection: The countable choice that the proofs use. The text names it where it happens.
+    note: >-
+      The problem on endless words uses the distance $\frac1k$, where $k$ is the place of the first difference and the places are
+      counted from $1$. The atom `top.base.prefix` uses $2^{-k}$ and counts from $0$. Both distances give the same open sets. That these are
+      the open sets of the product topology is left to the inquiry on products.
 
   - id: what-replaces-sequences-when-sequences
     question: What replaces sequences when sequences are not enough?
     role: spine
     exists: dev.top.net.recover.stages
     answer: >-
-      Families indexed by a nonempty set of stages in which any two have a common upper bound. Such a net remembers which sets it finally
+      Families indexed by a nonempty preordered set of stages in which any two have a common upper bound. In a preorder every stage is $\le$ itself, and $i \le j$ and $j \le k$ give $i \le k$. Such a net remembers which sets it finally
       stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
     opening: >-
       Partial sums of a sum over an uncountable set begin with the empty sum, but no stage is the next one, and no sequence of stages gets beyond every other. Still any two finite parts lie in a
@@ -108,7 +112,7 @@ readings:
     needs:
       opens/what-open-sets-keep: Convergence said with open sets only.
       opens/what-countable-lists-buy: When sequences do suffice, so that one knows what is being repaired.
-    atoms: [top.net.directed, top.net.proper, top.net.inward, top.net.recover, top.net.agree, top.compact.ultrafilter]
+    atoms: [top.net.directed, top.net.proper, top.net.inward, top.net.recover, top.net.agree]
     shows:
       terms: [top.net.stages, top.net.filter, top.net.record, top.net.limits, top.net.subnet]
       proofs: [top.net.recover.proof, top.net.agree.proof]
@@ -118,6 +122,7 @@ readings:
       subgroups/test: That any two stages have a common upper bound is just what two subgroups may lack. If neither contains the other, their union is no subgroup. In a nonempty family of subgroups where any two lie in a third, the union is one again.
     leaves:
       top.net.outward: The other half of the recovery, which holds without properness.
+      top.compact.ultrafilter: That filters extend to ultrafilters, and that these decide compactness, belongs with compactness.
 
   - id: when-there-enough-opens-tell
     question: When are there enough opens to tell points apart?
@@ -136,7 +141,7 @@ readings:
       opens/what-open-sets-keep: Spaces that no distance describes.
     helps:
       opens/what-replaces-sequences-when-sequences: In a Hausdorff space a net, or a proper filter, has at most one limit.
-    atoms: [top.sep.forget, top.sep.silence, top.sep.singletons, top.sep.finite, top.sep.compact, top.sep.closed, top.sep.zones-result, top.sep.point, top.sep.points]
+    atoms: [top.sep.forget, top.sep.silence, top.sep.singletons, top.sep.finite, top.sep.compact, top.sep.closed, top.sep.zones-result]
     shows:
       terms: [top.sep.pairs, top.sep.regions, top.sep.closed-set]
       proofs: [top.sep.compact.proof, top.sep.zones-result.proof]
@@ -147,8 +152,10 @@ readings:
       top.sep.alarms-facts: Facts on finite sets, used without a word.
       top.sep.cut: Belongs with compactness.
       top.sep.teams: A step towards the separation of closed sets.
-      top.sep.normal: The same shrinking, for closed sets in place of points.
-      top.sep.reduce: One more step of the ladder, a line in the text.
+      top.sep.normal: The same shrinking, for closed sets in place of points. The text shows only the first half of `top.sep.zones-result`, that disjoint closed sets have disjoint open sets around them. The half on shrinking is not in the text yet.
+      top.sep.reduce: Not in the text yet. In a normal space in which single points are closed, separate $\{x\}$ from a closed set that does not contain $x$.
+      top.sep.point: Regularity as shrinking around a point is not in the text yet.
+      top.sep.points: Not in the text yet. If single points are closed, separate one point from the closed set that consists of the other.
       top.sep.sensor-regular: Local compactness is met later.
       top.baire.puncture: Belongs with dense open sets.
       top.family.shrink: Local compactness is met later.

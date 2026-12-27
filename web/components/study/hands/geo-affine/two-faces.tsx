@@ -36,7 +36,7 @@ export default function TwoFaces() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.a === a && g.b === b)} on={(i) => own.set({ a: GIVEN[i].a, b: GIVEN[i].b })} label="A number to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label="Numbers a + b√2 across, and their images upwards">
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label="Numbers a + b√2 across, and their images upwards">
           <rect x={X(0)} y={2} width={UX} height={456} className="geo-fill" />
           <path className="axis" d="M4 230H456M230 4V456" />
           <path className="geo-line" data-is="dash" d={`M${X(-4.5)} ${Y(-4.5)}L${X(4.5)} ${Y(4.5)}`} />

@@ -85,7 +85,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
       <p>Pull the corner of the rectangle. Its sides are your two numbers.</p>
       {pick}
       <div className="duo">
-        <svg ref={svg} viewBox={`-14 -14 ${A * S + 60} ${B * S + 50}`} className="art" role="img" aria-label={b ? `A rectangle of ${a} by ${b}, cut into squares; the smallest has the side ${d}` : `A line of length ${a}`}>
+        <svg ref={svg} viewBox={`-14 -14 ${A * S + 60} ${B * S + 50}`} className="art" role="group" aria-label={b ? `A rectangle of ${a} by ${b}, cut into squares; the smallest has the side ${d}` : `A line of length ${a}`}>
           {b > 0 ? <Cut a={a} b={b} width={a * S} height={b * S} /> : <path className="goal" d={`M0 0H${a * S}`} />}
           <text x={a * S + 34} y={Math.max(6, (b * S) / 2 + 6)} className="cap">
             {b}

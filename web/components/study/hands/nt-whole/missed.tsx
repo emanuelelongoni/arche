@@ -34,7 +34,7 @@ export default function Missed() {
       </p>
       <Choose names={FIELDS.map((f) => root(f))} at={FIELDS.indexOf(d)} on={(i) => own.set({ d: FIELDS[i] })} label="The root in the field" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The numbers x + y${root(d)} with x and y in sixths; the whole ones are marked`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The numbers x + y${root(d)} with x and y in sixths; the whole ones are marked`}>
           <Axes />
           <Dots sx={U} w={W} h={W} r={4} on={(x, y) => isWhole(x, y, 6, d) && (x % 6 || y % 6 ? "more" : true)} />
           <text x={230 + 6 * U + 12} y={254} className="num--goal nt-name">

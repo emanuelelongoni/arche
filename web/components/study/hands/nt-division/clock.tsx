@@ -30,7 +30,7 @@ export default function Clock() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.m === m && g.c === c)} on={(i) => own.set(GIVEN[i])} label="A clock to begin with" />
       <div className="duo">
-        <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`Arrows from x to ${c} x on a clock with ${m} points`}>
+        <svg viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`Arrows from x to ${c} x on a clock with ${m} points`}>
           <circle cx={C} cy={C} r={R} className="guide" />
           {upTo(m).map((k) => {
             const y = mod(c * k, m);

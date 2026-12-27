@@ -29,7 +29,7 @@ export default function MovedGrid() {
       </p>
       <Choose names={FIELDS.map((f) => root(f))} at={FIELDS.indexOf(d)} on={(i) => own.set({ d: FIELDS[i] })} label="The root in the field" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The unit square multiplied by ${plus(a, b, r)}; the points that are reached are dark`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The unit square multiplied by ${plus(a, b, r)}; the points that are reached are dark`}>
           <defs>
             <clipPath id="nt-moved">
               <rect x="4" y="4" width="452" height="452" />

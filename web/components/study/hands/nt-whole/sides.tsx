@@ -56,7 +56,7 @@ export default function Sides({ show = "sides" }: { show?: "sides" | "factor" })
         <p>Pull the number. The circle holds all Gaussian integers with the same norm.</p>
         <Choose names={["7 + 4i", "9 + 7i", "11", "5 + 5i"]} at={["7,4", "9,7", "11,0", "5,5"].indexOf(String(z))} on={(i) => own.set({ z: ([[7, 4], [9, 7], [11, 0], [5, 5]] as Z[])[i] })} label="A number to begin with" />
         <div className="duo">
-          <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`${plus(z[0], z[1], "i")} and the other Gaussian integers with the norm ${N}`}>
+          <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`${plus(z[0], z[1], "i")} and the other Gaussian integers with the norm ${N}`}>
             <defs>
               <clipPath id="nt-circle">
                 <rect x="2" y="2" width="456" height="456" />

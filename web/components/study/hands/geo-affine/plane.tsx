@@ -22,7 +22,7 @@ export function Plane({ view, label, grid = true, axes, children, over, square =
   const [w, h] = [view.w * view.u, view.h * view.u];
   const from = (a: number, n: number) => Array.from({ length: Math.floor(a + n) - Math.ceil(a) + 1 }, (_, i) => Math.ceil(a) + i);
   return (
-    <svg ref={svg} viewBox={`0 0 ${w} ${h}`} className={square ? "art art--square" : "art"} role="img" aria-label={label}>
+    <svg ref={svg} viewBox={`0 0 ${w} ${h}`} className={square ? "art art--square" : "art"} role={over ? "group" : "img"} aria-label={label}>
       <defs>
         <clipPath id={id}>
           <rect width={w} height={h} />

@@ -56,7 +56,7 @@ export default function TwoNumbers() {
       </p>
       <Choose names={FIELDS.map((f) => `the field of ${f.name}`)} at={f} on={(i) => own.set({ f: i, one: FIELDS[i].disc === 5 ? [1, 1] : [2, 1], two: [-1, 1] })} label="The field" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The cell of ${plus(one[0], one[1], F.w)} and ${plus(two[0], two[1], F.w)}`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The cell of ${plus(one[0], one[1], F.w)} and ${plus(two[0], two[1], F.w)}`}>
           <defs>
             <clipPath id="nt-two">
               <rect x="4" y="4" width="452" height="452" />

@@ -72,7 +72,7 @@ export default function InHand({ show = "dual" }: { show?: "dual" | "turns" }) {
       <Choose names={SOLIDS.map((x) => x.name)} at={at} on={(at) => own.set({ at, quarter: 0 })} label="The solid" />
       {show === "turns" && <Choose names={PLACE} at={over} on={(over) => own.set({ over, quarter: 0 })} label="The end of the axis" />}
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 420 420" className="art art--square" role="img" aria-label={`${lower(s.name)}, seen from outside`}>
+        <svg ref={svg} viewBox="0 0 420 420" className="art art--square" role="group" aria-label={`${lower(s.name)}, seen from outside`}>
           <circle className="geo-round" strokeDasharray="2 8" cx={S} cy={S} r={R + 8} />
           {show === "dual" && draw(DUALS[at], "over")}
           {draw(s.solid, "")}

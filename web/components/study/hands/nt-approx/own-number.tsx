@@ -94,7 +94,7 @@ export default function OwnNumber({ show = "stop" }: { show?: "stop" | "best" })
     <>
       {top}
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H + 10}`} className="art" role="img" aria-label={`For each denominator q from 1 to ${LAST}, how far q times the number is from an integer`}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H + 10}`} className="art" role="group" aria-label={`For each denominator q from 1 to ${LAST}, how far q times the number is from an integer`}>
           <path className="axis" d={`M${LEFT} 30H${W - LEFT}`} />
           {all.map((e, i) => (
             <path key={i} className="nt-stem" data-on={record(i) || undefined} data-now={i + 1 === q || undefined} d={`M${x(i + 1).toFixed(1)} ${Number(y(e).toFixed(1))}V30`} />

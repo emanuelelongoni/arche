@@ -1,0 +1,77 @@
+.art .geo-glass {
+  fill: color-mix(in srgb, var(--moss) 26%, transparent);
+}
+.geo-orders,
+.geo-latin {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+}
+.geo-orders button,
+.geo-decks button {
+  min-height: 44px;
+  padding: 0 2px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.geo-orders > span {
+  align-self: center;
+  font-style: italic;
+}
+.geo-orders button[data-on],
+.geo-decks button[data-is="field"] {
+  background: var(--moss-soft);
+}
+.geo-decks button[data-is="excluded"],
+.geo-decks button[data-is="computer"] {
+  background: color-mix(in srgb, var(--other) 24%, transparent);
+}
+.geo-orders button[aria-pressed="true"],
+.geo-decks button[aria-pressed="true"] {
+  outline: 2.5px solid var(--canopy);
+  outline-offset: 1px;
+}
+.geo-latin > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35em;
+  aspect-ratio: 1;
+  background: var(--air-2);
+  border-radius: 4px;
+}
+.geo-latin i {
+  font-style: normal;
+  color: var(--other);
+}
+.geo-latin > [data-on] {
+  background: color-mix(in srgb, var(--moss) 45%, transparent);
+}
+.geo-decks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 5px;
+  font-feature-settings: "tnum", "lnum";
+}
+.geo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+.geo-cards > * {
+  padding: 7px 4px;
+  text-align: center;
+  background: var(--air-2);
+  border-radius: var(--r-md);
+}
+.geo-cards b {
+  display: block;
+  font-size: 1.3em;
+  font-weight: 400;
+}

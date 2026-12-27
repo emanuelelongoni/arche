@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-right-angle-prove" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.right-angle.squared-paper/checks/
 mathematics: dev.geo.motions.right-angle.squared-paper/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -115,6 +117,8 @@ Take whole numbers $a$ and $b$, both not $0$, and the points $0$, $(a, b)$, $(a 
 
 ::drills area
 
+::live geo-moves/almost
+
 ## A corner between two nails
 
 Two nails $A$ and $B$ stick in a board. Push the corner of a sheet of paper between them, so that one edge touches $A$ and the other touches $B$. [Now turn the sheet][^nails], always touching both nails. Where does the corner go?
@@ -132,6 +136,8 @@ The second part contains a square root. If $|AF| = 1$ and $|FB| = 3$, then the h
   A segment of the length $1 + 3$, the circle that has it as diameter, and the height at the point $F$ where the two pieces meet. Its length is $\sqrt 3$.
 
 ::drills circle
+
+::live geo-moves/nails
 
 ## Four points
 

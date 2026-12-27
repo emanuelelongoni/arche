@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-maps-keep-distances" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.isometry.seven-trees/checks/
 mathematics: dev.geo.motions.isometry.seven-trees/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -117,6 +119,8 @@ From $(-1, 1)$ to $(1, 1)$ the king can go by way of $(0, 0)$, of $(0, 1)$ or of
 
 ::drills keep
 
+::live geo-moves/king
+
 ## One mirror for each tree
 
 Now back to the seven trees. There a map is given only at seven points, and we have to find the rest. We lay Ben's plan on Anna's. First we push it so that tree $1$ is on tree $1$. Then we turn it until tree $2$ is right, and so on. But how do we know that the later trees do not spoil the earlier ones?
@@ -175,6 +179,8 @@ If all trees are on one line, two mirrors are enough. Put two different trees in
 So Ben's plan can be laid on Anna's. And *may* one have to turn a sheet over? Yes. Suppose that the trees $1$, $2$ and $3$ are not on a line, and that Ben drew the mirror image of Anna's plan. The list cannot tell him that it is one. If the corners $1, 2, 3$ go round clockwise on her plan, they go the other way round on his. As long as he pushes and turns his sheet on the table, this does not change.
 
 ::drills count
+
+::live geo-moves/own-mirrors
 
 ## A list with a hole
 

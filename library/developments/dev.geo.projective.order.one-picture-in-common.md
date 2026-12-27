@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-plane-made-only-points" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.projective.order.one-picture-in-common/checks/
 mathematics: dev.geo.projective.order.one-picture-in-common/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -98,6 +100,8 @@ But perhaps there are five other squares of order $6$, which come from no calcul
 
 ::drills tables
 
+::live geo-projective/two-tables
+
 ## Forty-three sums
 
 Suppose that there is a deck with $43$ cards and $43$ pictures, $7$ on each card. We give a rational number to every picture, $x_1, \dots, x_{43}$. Each card gets the sum of the numbers on it, $L_1, \dots, L_{43}$. Let $w$ be the sum of all $43$ numbers.
@@ -111,6 +115,8 @@ Multiply out on both sides. How often does $x_1^2$ occur on the left, and how of
 +++
 On the left $x_j^2$ occurs once for each card with the picture $j$, so $7$ times. On the right it occurs $6$ times, and once more in $w^2$. For two different pictures $j$ and $k$ there is exactly one card with both, and its square contains $2x_jx_k$. So this occurs once on the left, and on the right it occurs once in $w^2$.
 :::
+
+::live geo-projective/add-squares
 
 This is all that we shall use of the deck. On one side there are $43$ squares, on the other $43$ squares with a factor $6$, and one more. Next we get rid of the factor. We have $6 = 2^2 + 1^2 + 1^2 + 0^2$, and with these numbers one finds
 
@@ -158,6 +164,8 @@ The same way leads from the plane to $nr^2 = s^2 + t^2$ with $t \ne 0$. That $n$
 So there is no plane of the order $22$ either. The first number that is no power of a prime and passes the test is $10 = 3^2 + 1^2$. Here one had to go through cases again. A computer search that had taken years [came to its end in January 1989](https://doi.org/10.4153/CJM-1989-049-4): there is no deck with $111$ cards. For $12$ nobody knows.
 
 ::drills exclude
+
+::live geo-projective/which-decks
 
 ## Which decks have numbers?
 

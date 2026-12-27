@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-if-points-and-equations" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.infinity.duality.off-the-paper/checks/
 mathematics: dev.geo.infinity.duality.off-the-paper/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -49,6 +51,8 @@ For the second question one has to solve $x + 2z = 0$ and $y + 3z = 0$. These ar
 
 ::drills calculate
 
+::live geo-infinity/two-sheets
+
 ## The plane of lines
 
 What are the three numbers $a, b, c$? The left side of the equation is a linear function on $W = K^3$. So it is a vector of [the dual space][^dual] $W^*$, and since only its multiples by numbers different from $0$ have the same zeros, a line of $\mathbb P(W)$ is a *point* of the projective plane $\mathbb P(W^*)$.
@@ -65,6 +69,11 @@ Let $W$ be a vector space of dimension $n + 1$ over a field $K$. For a flat $F =
 - The map $F \mapsto F^\perp$ is a bijection from the flats of $\mathbb P(W)$ to those of $\mathbb P(W^*)$, and $F \subseteq G$ if and only if $G^\perp \subseteq F^\perp$.
 - If $F$ has the dimension $d$, then $F^\perp$ has the dimension $n - 1 - d$. So points and flats of dimension $n - 1$, the *hyperplanes*, change places. The empty flat has the dimension $-1$, and its partner is the whole space.
 - The join of $F$ and $G$ goes to the intersection of $F^\perp$ and $G^\perp$, and the intersection goes to the join.
+:::
+
+:::aloud
+$W^*$ | W star, the dual of W
+$F^\perp$ | F perp
 :::
 
 Now take a theorem on points, lines and "lies on" that holds in *every* projective plane over $K$. Then it holds in $\mathbb P(W^*)$. There the points are the lines of our own plane. So it says something about our plane, too, and this is the *partner* of the theorem: point and line are exchanged, and "lies on" becomes "goes through". The partner needs no new proof. This is called *duality*.
@@ -148,6 +157,8 @@ Two triangles are given, with the sides $a, b, c$ and $a', b', c'$. Suppose that
 
 This is *the converse* of the theorem of Desargues in a plane. For most theorems the converse is a new question. Here it is the same theorem, read in the plane of lines. (As in the theorem itself we assume a little more: corresponding sides are different, the three common points are different, and $o$ is none of the six sides.)
 :::
+
+::live geo-infinity/small-sheet
 
 :::recall guess
 This was your guess about the two tasks. Compare it with the table.

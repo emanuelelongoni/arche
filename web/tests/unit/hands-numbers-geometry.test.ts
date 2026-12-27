@@ -11,6 +11,11 @@ import { NONE, ONE, add, apply, bent, ceva, fixed, lowest, mul, num, prism, q, r
 import { EVENINGS, PLAYERS, goes, meets, together, voyages } from "../../components/study/hands/geo-affine/flats.ts";
 import { between as inHull, cross, differences, hull, inPolygon, nearest, runs, weights } from "../../components/study/hands/geo-between/convex.ts";
 import { TABLES, common, without } from "../../components/study/hands/geo-infinity/lines.ts";
+import * as photos from "../../components/study/hands/geo-infinity/picture.ts";
+import * as plane from "../../components/study/hands/geo-moves/moves.ts";
+import { SOLIDS, kept as keeps, middles, poles, room } from "../../components/study/hands/geo-moves/solids.ts";
+import * as glass from "../../components/study/hands/geo-projective/glass.ts";
+import { CARDS, order, overlay, sums } from "../../components/study/hands/geo-projective/decks.ts";
 
 const pairs = (n: number) => upTo(n).flatMap((a) => upTo(n).map((b) => [a + 1, b + 1]));
 /** a/b in lowest terms. */
@@ -502,4 +507,156 @@ test("two lines have one common point, on the ground or at infinity", () => {
     }
   }
   assert.deepEqual(lowest([q(-1, 2), NONE, q(3, 4)]), [2, 0, -3]);
+});
+
+test("a photograph of a road: every post is where it is seen, and its number is the product of two ratios", () => {
+  for (const [one, two] of [[10, 18], [15, 25], [12, 24], [10, 22]]) {
+    const f = photos.photo(one, two);
+    assert.deepEqual([0, 1, 2].map((s) => photos.seen(f, s)), [0, one, two]);
+    const end = photos.horizon(f);
+    assert.equal(end === null, two === 2 * one);
+    for (let x = 1; x < 60; x++) {
+      const s = photos.post(f, x);
+      if (s === "end") assert.equal(num(end!), x);
+      if (s === null || s === "end") continue;
+      assert.ok(Math.abs(photos.seen(f, num(s))! - x) < 1e-9);
+      if (x === one) continue;
+      // A the end of the road, B the post 0, C the post 1, D the car
+      const [k, l] = photos.factors(end, q(0), q(one), q(x));
+      assert.ok(zero(sub(mul(k, l), s)));
+    }
+  }
+});
+
+test("a painting in a photograph: there and back, on halves too, and the point beside the sheet", () => {
+  const four: photos.Four = [[0, 0], [12, 2], [10, 9], [1, 7]];
+  const f = photos.factorsOf(four)!;
+  assert.ok(photos.whole(f.exact));
+  [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([u, v], i) => {
+    const p = photos.forth(four, f.exact, u, v)!;
+    assert.ok(plane.near(p, four[i]));
+    assert.deepEqual(photos.back(four, f.exact, four[i])!.map(num), [u, v]);
+  });
+  for (const p of [[4.5, 3], [6, 5.5], [2.5, 2.5]] as Pt[]) {
+    const [u, v] = photos.back(four, f.exact, p)!.map(num);
+    assert.ok(plane.near(photos.forth(four, f.exact, u, v)!, p));
+  }
+  assert.equal(photos.factorsOf([[0, 0], [1, 1], [2, 2], [0, 3]]), null);
+  const [l, m] = [(x: number): Pt => [x, 1 + x / 4], (x: number): Pt => [x, 9 - x / 4]];
+  for (const [b, c, b2, c2, o] of [[1, 10, 5, 7, 0.3], [2, 9, 8, 3, 0.5], [10, 3, 1, 8, 0.7]]) {
+    const X: Pt = [5, 7];
+    const O: Pt = [X[0] + o * (l(b)[0] - X[0]), X[1] + o * (l(b)[1] - X[1])];
+    const r = photos.beyond([l(0), l(1)], [m(0), m(1)], X, l(b), m(c), l(b2), m(c2), O)!;
+    assert.ok(plane.near(r.goal!, [16, 5]) && photos.off(photos.join(X, r.Y!), r.goal!) < 1e-9);
+  }
+});
+
+test("motions: their kinds, two turns taken back, mirrors for the trees, and squared paper", () => {
+  for (const turn of [0, 30, 90, 180, 255])
+    for (const over of [false, true])
+      for (const by of [[0, 0], [3, 1], [-2, 5]] as Pt[]) {
+        const f = { turn, over, by };
+        const k = plane.kindOf(f);
+        if (k.kind === "turn") assert.ok(plane.near(plane.act(f, k.centre), k.centre));
+        if (k.kind === "reflection" || k.kind === "glide") {
+          assert.ok(over && plane.near(plane.act(f, k.at), [k.at[0] + k.along[0], k.at[1] + k.along[1]]));
+          assert.equal(k.kind === "reflection", Math.hypot(...k.along) < 1e-7);
+        }
+      }
+  const [P, R] = [[1, 2], [4, 6]] as Pt[];
+  for (const [a, b] of [[90, 90], [60, 90], [40, 130]]) {
+    const last = plane.kindOf(plane.rounds(P, a, R, b)[4]);
+    assert.ok(last.kind === "shift" && Math.abs(Math.hypot(...last.by) - 4 * plane.sin(a / 2) * plane.sin(b / 2) * 5) < 1e-9);
+  }
+  const trees: Pt[] = [[0, 0], [3, 1], [1, 3], [4, 4], [-1, 2]];
+  for (const over of [false, true])
+    for (const turn of [0, 45, 110]) {
+      const goal = trees.map((p) => plane.act({ turn, over, by: [2, -3] }, p));
+      const steps = plane.mirrors(trees, goal);
+      const used = steps.filter((s) => s.mirror).length;
+      assert.ok(used <= 3 && used % 2 === (over ? 1 : 0) && steps.slice(3).every((s) => !s.mirror));
+      assert.ok(trees.every((p, i) => plane.near(plane.act(steps.at(-1)!.after, p), goal[i])));
+    }
+  for (let a = -4; a <= 4; a++)
+    for (let b = -4; b <= 4; b++) {
+      const { far, box, one } = plane.halfway([a, b]);
+      const king = (x: number, y: number) => Math.max(Math.abs(x), Math.abs(y));
+      assert.equal(one, box[0][0] === box[1][0] && box[0][1] === box[1][1]);
+      for (const x of [box[0][0], box[1][0]]) for (const y of [box[0][1], box[1][1]]) assert.ok(king(x, y) === far / 2 && king(a - x, b - y) === far / 2);
+      for (let c = -4; c <= 4; c++)
+        for (let d = -4; d <= 4; d++) {
+          const t = plane.triangle([a, b], [c, d]);
+          assert.equal(Number.isInteger(t.area), true);
+          if (a || b) assert.ok(new Set(t.squares).size > 1);
+          const k = plane.corner([a, b], [-5, 0], [5, 0]);
+          assert.equal(k.inner, a * a + b * b - 25);
+        }
+    }
+});
+
+test("a brooch has the turns and mirrors that were ordered, unless its arrow lies on a mirror", () => {
+  const free: plane.Arrow = [[1, 0.5], [2.5, 0]];
+  for (let m = 1; m <= 8; m++) {
+    assert.deepEqual([plane.brooch(free, m, false).length, plane.symmetries(plane.brooch(free, m, false)).turns, plane.symmetries(plane.brooch(free, m, false)).mirrors.length], [m, m, m === 1 ? 1 : 0]); // a single arrow has the mirror along itself
+    const both = plane.symmetries(plane.brooch(free, m, true));
+    assert.deepEqual([both.turns, both.mirrors.length], [m, m]);
+    // an arrow that points away from the middle brings mirrors with it
+    assert.equal(plane.symmetries(plane.brooch([[0, 1], [0, 2]], m, false)).mirrors.length, m);
+  }
+});
+
+test("five solids: their numbers, what sits inside, and all their turns", () => {
+  const turns = [12, 24, 24, 60, 60];
+  SOLIDS.forEach(({ p, q: k, solid }, i) => {
+    const r = room(p, k);
+    assert.deepEqual([solid.corners.length, solid.edges.length, solid.faces.length], [r.corners, r.edges, r.faces]);
+    assert.equal(r.corners - r.edges + r.faces, 2);
+    assert.ok(Math.abs(r.gap * r.corners - 720) < 1e-9 && solid.faces.every((f) => f.length === p));
+    assert.equal(middles(solid).length, r.faces);
+    let count = 1;
+    for (const over of ["corner", "edge", "face"] as const) {
+      const e = poles(i, over);
+      assert.equal(e.many * e.order, turns[i]);
+      count += (e.many * (e.order - 1)) / 2;
+      for (let d = 6; d < 360; d += 6) assert.equal(keeps(solid, e.axis, d), d % (360 / e.order) === 0);
+    }
+    assert.equal(count, turns[i]);
+  });
+  assert.deepEqual([room(6, 3).kind, room(7, 3).kind, room(3, 6).kind, room(4, 4).kind], ["floor", "too much", "floor", "floor"]);
+});
+
+test("half of glass: one line through two points, one common point, and a figure that need not close", () => {
+  const dots: glass.Point[] = [[-3, 1], [-1, -2], [0, 2], [2, 1], [3, -3], [2, 4]].map(([x, y]) => [q(x), q(y)]);
+  for (const p of dots)
+    for (const r of dots) {
+      if (p === r) continue;
+      const l = glass.line(p, r);
+      assert.ok(glass.on(l, p) && glass.on(l, r));
+      for (const s of dots) {
+        if (glass.on(l, s)) continue;
+        const x = glass.meet(l, glass.line(p, s))!;
+        assert.ok(zero(sub(x[0], p[0])) && zero(sub(x[1], p[1])));
+      }
+    }
+  assert.equal(glass.desargues(40).closes, true);
+  assert.equal(glass.desargues(-40).closes, true);
+  assert.ok(upTo(15).map((i) => glass.desargues(i)).some((d) => d.closes === false));
+  const [i, j, k]: glass.H[] = [[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+  assert.ok(glass.equal(glass.times(i, j), k) && glass.equal(glass.times(j, i), [0, 0, 0, -1]));
+  assert.equal(glass.spell([1, -1, 0, 2]), "1 − i + 2k");
+});
+
+test("two tables on each other, the sums of squares, and which decks are excluded", () => {
+  for (let n = 2; n <= 12; n++)
+    for (let m = 0; m < n; m++)
+      for (let k = 0; k < n; k++) {
+        const o = overlay(n, m, k);
+        assert.equal(o.all, gcd(m - k, n) === 1);
+        assert.equal(o.pairs, (n * n) / gcd(m - k, n));
+        assert.deepEqual(o.latin, [o.a, o.b].map((t) => t.every((r, x) => new Set(r).size === n && new Set(t.map((s) => s[x])).size === n)));
+      }
+  for (const x of [[1, 2, 3, 4, 5, 6, 7], [0, -3, 2, 9, 0, 1, -8]]) assert.equal(sums(x).left, sums(x).right);
+  for (let a = 0; a < 7; a++) for (let b = 0; b < a; b++) assert.equal(CARDS.filter((c) => c.includes(a) && c.includes(b)).length, 1);
+  assert.deepEqual([6, 14, 21, 22].map((n) => order(n).verdict), Array(4).fill("excluded"));
+  assert.deepEqual([7, 8, 9, 10, 12].map((n) => order(n).verdict), ["field", "field", "field", "computer", "open"]);
 });

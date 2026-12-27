@@ -86,3 +86,19 @@ test("two rails: a common point on the ground, and one at infinity", async ({ pa
   await press(lines, "crossing");
   await expect(lines).toContainText("Its height is not 0,");
 });
+
+test("a brooch: the flag is moved by a turn, and by a glide once it is turned over", async ({ page }) => {
+  await open(page, "/read/dev.geo.motions.centre.impossible-brooch");
+  const flag = page.locator(".plate").nth(1);
+  await expect(flag).toContainText("It is a turn");
+  await press(flag, "turned over first");
+  await expect(flag).toContainText("It is a glide.");
+});
+
+test("two tables laid on each other, and a deck that cannot exist", async ({ page }) => {
+  await open(page, "/read/dev.geo.projective.order.one-picture-in-common");
+  const decks = page.locator(".plate").nth(2);
+  const before = await decks.innerText();
+  await decks.getByRole("button").last().click();
+  await expect.poll(() => decks.innerText()).not.toBe(before);
+});

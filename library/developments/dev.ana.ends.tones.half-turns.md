@@ -153,6 +153,8 @@ It says $(\lambda - \mu)\int wuv\,dx = 0$. For two different tones the integral 
 No and no, as long as each end has a condition of its own. There is one shape for each tone, and each number of bellies occurs exactly once. For a held rope with $n$ bellies the angle makes exactly $n$ half turns.
 :::
 
+::live ana-ends/own-rope show=angle
+
 ## What high tones know
 
 The rope has the ratios $1 : 2.019 : 3.034 : 4.048$. Is there a rule for high tones? On a short piece, where $p$ and $w$ hardly change, a shot looks like the sine with the angle $\sqrt{\frac{\lambda w}p}\,x$. So on a piece of length $dx$ it gains about $\sqrt\lambda\,\sqrt{\frac wp}\,dx$. Together this should be $n\pi$ for the $n$-th tone.
@@ -174,6 +176,8 @@ Calculate $\tau$ for the rope, with $p = \frac17 + x$ and $w = 1$, and compare $
 +++
 $\tau = \int_0^1\frac{dx}{\sqrt{1/7 + x}} = 2\left(\sqrt{\tfrac87} - \sqrt{\tfrac17}\right) \approx 1.3822$, and $\frac\pi\tau \approx 2.2730$. Even the lowest tone is off by less than two in a hundred.
 :::
+
+::live ana-ends/own-rope show=tones
 
 So far up the scale, every string sounds nearly like an even one. Two quite different ropes with the same time $\tau$ have nearly the same ratio $\frac{\sqrt{\lambda_n}}n$ for large $n$.
 

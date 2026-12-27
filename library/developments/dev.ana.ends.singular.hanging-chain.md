@@ -44,6 +44,8 @@ $1 - \frac{\ln10001}{\ln1000001} = 1 - \frac{9.2104}{13.8155} \approx \frac13$. 
 [^nail]: ![nail]
   The rope at rest when the nail at the bottom, on the left, is moved by $1$: for $\varepsilon = 10^{-1}$, $10^{-3}$ and $10^{-6}$.
 
+::live ana-ends/nail
+
 ## Looking for two series
 
 Try a power series, $u = a_0 + a_1x + a_2x^2 + \cdots$ There should be two free numbers, as in every equation of second order.

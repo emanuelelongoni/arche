@@ -156,6 +156,8 @@ One function of two places knows the answer to every load, and the push at $s$ i
 
 ::drills load
 
+::live ana-ends/own-rope show=push
+
 ## When a shape can stand by itself
 
 There is an *if* in the theorem. Is it needed? An equation of second order leaves two constants free, and we have two conditions. So one might think this:

@@ -172,6 +172,8 @@ This is not only pretty. All tones of the rope are positive, so $\frac1{\lambda_
 
 ::drills diagonal
 
+::live ana-ends/own-rope show=diagonal
+
 ## Can there be no tone at all?
 
 Everything rested on $G(x, s) = G(s, x)$. Is this needed? Take the even string and put both conditions at the *same* end: $u(0) = 0$ and $u'(0) = 0$.

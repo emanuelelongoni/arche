@@ -9,14 +9,15 @@
   ask: '$z$ walks once round the edge of a disc. Why does $\frac{f''}f$ count the zeros of $f$ inside?'
   say: '$\frac{f''}f$ turns products into sums. Near a zero of order $m$ it is $\frac m{z - a}$ plus something holomorphic,
     so its residue there is $m$. At the same time $\int\frac{f''}f\,dz$ is $2\pi i$ times the number of turns that
-    $f(z)$ makes round $0$. Here $f$ is holomorphic on the closed disc and has no zero at the edge.'
+    $f(z)$ makes round $0$. Here $z$ goes counterclockwise, and
+    $f$ is holomorphic on an open set that contains the closed disc and has no zero at the edge. Zeros count with their orders.'
 - part: 'The dog is a theorem'
   ask: 'When may one leave out a part $g$ of a function $f + g$, if one only wants to count zeros in a disc?'
-  say: 'When $|g| < |f|$ at every point of the edge. Then $f$ is the walker, $g$ the leash, and $f + g$ the dog. Both have
-    the same number of zeros inside. What $g$ does inside the disc does not matter. The other proof lets the leash
-    grow slowly: a whole number that changes continuously does not change.'
+  say: 'When $f$ and $g$ are holomorphic on an open set that contains the closed disc, and $|g| < |f|$ at every point of the edge. Then $f$ is the walker, $g$ the leash, and $f + g$ the dog. Both have
+    the same number of zeros inside, counted with their orders. How large $g$ is inside does not matter. The other proof
+    lets the leash grow from $0$ to $g$: a whole number that depends continuously on a parameter in an interval is constant.'
 - part: 'Zeros do not vanish'
   ask: '$x^2 + \frac1n$ has no real zero, but its limit $x^2$ has one. Why does this not happen in the plane?'
   say: 'Take a small circle about a zero $a$ of $f$ on which $f$ is not $0$. If $f_n \to f$ uniformly there, the difference
-    $f_n - f$ is soon a leash that is too short. So $f_n$ has as many zeros inside as $f$. This needs that $f$ is not
-    constantly $0$ and that the $f_n$ are holomorphic.'
+    $f_n - f$ is soon a leash that is too short. So $f_n$ has as many zeros inside as $f$. This needs that the $f_n$ are
+    holomorphic near the closed disc and that $f$ is not constantly $0$: the constants $\frac1n$ tend to $0$ and have no zero.'

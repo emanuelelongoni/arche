@@ -71,7 +71,7 @@ $$\frac{f'(z)}{f(z)} = \frac m{z - a} + \frac{g'(z)}{g(z)} ,$$
 and the last term is holomorphic near $a$. So the quotient has [a pole of order $1$][^residue] at $a$, and the residue is the order $m$ of the zero.
 :::
 
-[^residue]: A round trip about a pole costs $2\pi i$ times the residue, the coefficient of $\frac1{z - a}$. [What happens near a hole?](/read/dev.ana.complex.removable.mended-by-a-square)
+[^residue]: A small round trip about a pole, once counterclockwise and with no other pole inside, costs $2\pi i$ times the residue, the coefficient of $\frac1{z - a}$. [What happens near a hole?](/read/dev.ana.complex.removable.mended-by-a-square)
 
 :::atom ana.complex.argument | Counting without going in
 Let $f$ be holomorphic on an open set that contains a closed disc, without zeros at the edge. Then $f$ has only finitely many zeros in the disc. Let $N$ be their number, where a zero of order $m$ counts $m$ times. Then
@@ -120,7 +120,7 @@ How does one use the theorem? One needs a part of the function that is larger th
 :::pause
 Is it enough that $g$ is much smaller than $f$ inside the disc, say at the centre? Try $f(z) = 1$ and $g(z) = -4z^2$ on $|z| \le 1$.
 +++
-At the centre $g$ is $0$ and $f$ is $1$. But at the edge $|g| = 4$. There $g$ wins, and the sum $1 - 4z^2$ has the two zeros $\frac12$ and $-\frac12$, like $-4z^2$, while $f$ has none. Only the edge decides, and all of it.
+At the centre $g$ is $0$ and $f$ is $1$. But at the edge $|g| = 4$. There $g$ wins. So the sum $1 - 4z^2$ has two zeros in the disc, like $-4z^2$, whose zero $0$ counts twice. They are $\frac12$ and $-\frac12$. But $f$ has none. Only the edge decides, and all of it.
 :::
 
 :::write five short | The five roots
@@ -131,7 +131,9 @@ Which term is the largest on $|z| = 1$? Which on $|z| = 2$?
 On $|z| = 1$ we have $|3z| = 3$, and the rest is at most $1 + 1 = 2$. So $p$ has as many zeros in the disc as $3z$, that is one, and none on the circle. On $|z| = 2$ we have $|z^5| = 32$, and the rest is at most $6 + 1 = 7$. So all five roots lie in $|z| < 2$, like the five of $z^5$. Hence there are four in the ring.
 :::
 
-On a very large circle the highest power wins against all others. So a polynomial of degree $n \ge 1$ has as many zeros as $z^n$, counted with their orders: exactly $n$. This is the fundamental theorem of algebra, and the walker is $z^n$.
+On a very large circle the highest power wins against all others. Take a polynomial of degree $n \ge 1$, and divide it by its leading coefficient. This changes neither the zeros nor their orders. Let $C$ be the sum of the absolute values of the other coefficients. For $|z| \ge 1$ the lower terms together are at most $C|z|^{n - 1}$, and for $|z| > C$ this is less than $|z^n|$. So on every circle with a radius larger than $1$ and $C$ the walker $z^n$ wins. There are $n$ zeros inside, counted with their orders, and none farther out.
+
+This is the fundamental theorem of algebra. We have not used it on the way: that $\frac{f'}f$ counts the zeros was shown without factoring $f$ completely.
 
 ::drills rouche
 
@@ -157,9 +159,9 @@ Let $U$ be an open connected set in the plane. Let the holomorphic functions $f_
 :::write hurwitz proof | The dog follows closely
 Prove the first part.
 +++ hint
-[The zeros of $f$ do not crowd at $a$.](/read/dev.ana.complex.identity.halving-each-time) So there is a small circle around $a$ on which $f$ is not $0$. Who is the walker, who is the dog?
+The limit $f$ is [holomorphic, too](/atom/ana.complex.morera), because the convergence is uniform on every closed disc in $U$. So [the zeros of $f$ do not crowd at $a$.](/read/dev.ana.complex.identity.halving-each-time) So there is a small circle around $a$ on which $f$ is not $0$. Who is the walker, who is the dog?
 +++
-Choose a circle around $a$ with a radius less than $\varepsilon$, such that it lies in $U$ with its inside, and $f$ has no zero on it. Then $|f|$ has a positive least value $q$ on the circle. For large $n$ we have $|f_n - f| < q$ there. So $f_n = f + (f_n - f)$ has as many zeros inside as $f$, and that is at least one.
+As a uniform limit on every closed disc in $U$, $f$ is holomorphic. So its zeros do not crowd at $a$. Choose a circle around $a$ with a radius less than $\varepsilon$, such that it lies in $U$ with its inside, and $f$ has no zero on it. Then $|f|$ has a positive least value $q$ on the circle. For large $n$ we have $|f_n - f| < q$ there. So $f_n = f + (f_n - f)$ has as many zeros inside as $f$, and that is at least one.
 :::
 
 For the second part suppose that $f(a) = f(b)$ with $a \ne b$, and that $f$ is not constant. The functions $f_n - f_n(a)$ tend to $f - f(a)$, which is $0$ at $b$. So for large $n$ the function $f_n - f_n(a)$ has a zero near $b$, away from $a$. Then $f_n$ takes the value $f_n(a)$ twice.
@@ -177,11 +179,11 @@ They run away to infinity. Take a disc $|z| \le R$. At its edge $|e^z| \ge e^{-R
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The values on the edge of a disc go round $0$ as often as there are zeros inside.
+- Let $f$ be holomorphic on an open set that contains a closed disc, and not $0$ at the edge. While $z$ goes once round the edge, counterclockwise, $f(z)$ goes round $0$ as often as there are zeros inside, counted with their orders.
 - The quotient $\frac{f'}f$ turns products into sums, and orders of zeros into residues.
-- Look for the term that wins along the whole edge. The rest is a leash that is too short to change anything.
-- A whole number that depends continuously on something does not change. So deform the problem to an easy one.
-- In the plane zeros do not vanish under small changes. They move.
+- Look for the holomorphic term that wins along the whole edge. The rest, holomorphic too, is a leash that is too short to change the number of zeros.
+- A whole number that depends continuously on a parameter in an interval does not change. So deform the problem to an easy one.
+- If a holomorphic function is not the constant $0$ near a zero, this zero does not vanish under small holomorphic changes. It moves, and it may split into several.
 :::
 
 Counting is one use of residues. The other one is to find areas. [Which definite integrals fall to residues?](/read/dev.ana.complex.residue-paths.beside-the-line)
@@ -191,7 +193,7 @@ Counting is one use of residues. The other one is to find areas. [Which definite
 :::write exponential proof | Exactly $n$ solutions
 Let $n \ge 1$ be a whole number, and let $c$ be a real number with $c > e$. Show that the equation $e^z = cz^n$ has exactly $n$ different solutions in the disc $|z| < 1$, and that one of them is real and positive.
 +++ hint
-How large is $|e^z|$ at most for $|z| = 1$? To see that the solutions are different, look at a zero of order $2$ of $cz^n - e^z$.
+How large is $|e^z|$ at most for $|z| = 1$? To see that the solutions are different, look at a zero of order at least $2$ of $cz^n - e^z$.
 +++
 For $|z| = 1$ we have $|e^z| \le e^{|z|} = e < c = |cz^n|$. So $cz^n - e^z$ has as many zeros in the disc as $cz^n$, that is $n$, counted with their orders. At a zero of order at least $2$ also the derivative is $0$, so $cz^n = e^z$ and $cnz^{n - 1} = e^z$. Then $z^n = nz^{n - 1}$. As $z = 0$ is no solution, $z = n$. But $|n| \ge 1$. So all orders are $1$, and there are $n$ different solutions.
 

@@ -174,4 +174,59 @@ theorem byLargest : Conclusion G := by
   obtain ⟨I,d⟩ := coordinates r H f e N nn
   exact ⟨_,d⟩
 
+lemma socleSplits (h : Socle.soc G = ⊤) : Splits G := by
+  intro N nn
+  obtain ⟨K,⟨nk,dis⟩,mx⟩ := largest (fun K : Subgroup G => K.Normal ∧ N ⊓ K = ⊥)
+    ⟨⊥,inferInstance,inf_bot_eq _⟩ (fun L => Nat.card L)
+  refine ⟨K,nn,nk,top_unique (h.ge.trans (iSup₂_le fun M hm => ?_)),dis⟩
+  by_contra outside
+  have nm := hm.1
+  have big := enlarge nn nk dis hm outside
+  have e := eq_of_le_of_card_ge (show K ≤ K ⊔ M from le_sup_left)
+    (mx _ ⟨inferInstance,big⟩)
+  exact outside (le_sup_right.trans (e.ge.trans le_sup_right))
+
+omit [Finite G] in
+/-- Induct inside the original group. Every direct factor inherits splitting:
+normal subgroups lift by conjugation and complements restrict by Dedekind. -/
+lemma inheritSplit (h : Splits G) (d : IsDirectProduct A B)
+    (le : N ≤ A) (hn : (N.subgroupOf A).Normal) :
+    ∃ K : Subgroup G, K.Normal ∧ K ≤ A ∧ N ⊔ K = A ∧ N ⊓ K = ⊥ := by
+  have na := d.1
+  have nb := d.2.1
+  have lift := normalInFactorLiftsByConjugation A B d.2.2.2
+    (by rw [← mul_normal,d.2.2.1,coe_top]) (N.subgroupOf A)
+  rw [subgroupOf_map_subtype,inf_eq_left.mpr le] at lift
+  obtain ⟨C,dc⟩ := h N lift
+  have nc := dc.2.1
+  refine ⟨A ⊓ C,inferInstance,inf_le_left,?_,?_⟩
+  · rw [← Arche.Lessons.GroupSeries.InducedSeries.dedekind le,dc.2.2.1,inf_top_eq]
+  · exact bot_unique ((inf_le_inf_left N inf_le_right).trans_eq dc.2.2.2)
+
+lemma byOrder (h : Splits G) (A : Subgroup G) (na : A.Normal) : ProductAt A := by
+  by_cases ha : A = ⊥
+  · rw [ha]; exact unitProduct
+  obtain ⟨M,hm,le⟩ := Find.least A na ha
+  obtain ⟨B,db⟩ := h A na
+  obtain ⟨C,dc⟩ := h M hm.1
+  obtain ⟨K,nk,inc,full,meet⟩ := inheritSplit h db le (hm.1.subgroupOf _)
+  have lt : Nat.card K < Nat.card A := by
+    by_contra! hge
+    have e := eq_of_le_of_card_ge inc hge
+    rw [e, inf_eq_left.mpr le] at meet
+    exact hm.2.1 meet
+  have p := byOrder h K nk
+  rw [← full,sup_comm]
+  exact extend p hm.1 (simple hm dc) ((inf_comm _ _).trans meet)
+termination_by Nat.card A
+
+theorem bySplitting : Conclusion G := by
+  have back (h : Splits G) := byOrder h ⊤ inferInstance
+  exact ⟨⟨fun p => socleSplits (generates p),back⟩,
+    ⟨generates,fun h => back (socleSplits h)⟩,coordinates⟩
+
+example [Subsingleton G] : ProductAt (⊤ : Subgroup G) := by
+  rw [Subsingleton.elim (⊤ : Subgroup G) ⊥]
+  exact unitProduct
+
 end Arche.Lessons.Astra.SeriesMixedSheet1.Reducible

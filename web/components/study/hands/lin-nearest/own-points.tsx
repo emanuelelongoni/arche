@@ -27,7 +27,7 @@ const Rule = ({ line: { c, d } }: { line: Line }) => (
   </>
 );
 const Paper = ({ svg, label, children }: { svg: React.RefObject<SVGSVGElement | null>; label: string; children: React.ReactNode }) => (
-  <svg ref={svg} viewBox="0 0 480 420" className="art art--square" role="img" aria-label={label}>
+  <svg ref={svg} viewBox="0 0 480 420" className="art art--square" role="group" aria-label={label}>
     <svg x={0} y={0} width={480} height={420} viewBox="0 0 480 420" overflow="hidden">
       <path className="axis" d={`M0 ${OY}H480M${OX} 0V420`} />
       {[1, 2, 3, 4].map((n) => (

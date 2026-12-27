@@ -40,7 +40,7 @@ export default function OwnMix() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => JSON.stringify([g.X, g.Y]) === JSON.stringify([X, Y]))} on={(i) => own.set({ X: GIVEN[i].X, Y: GIVEN[i].Y })} label="Two matrices to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 480 300" className="art" role="img" aria-label="The determinant of X + rY for the real numbers r from −4 to 4">
+        <svg ref={svg} viewBox="0 0 480 300" className="art" role="group" aria-label="The determinant of X + rY for the real numbers r from −4 to 4">
           <path className="axis" d={`M${L} ${MID}H${R}M${at(0)} 10V290`} />
           {[-4, -2, 2, 4].map((x) => (
             <text key={x} className="mix__at" x={at(x)} y={f(x) > 0 ? MID + 22 : MID - 9}>

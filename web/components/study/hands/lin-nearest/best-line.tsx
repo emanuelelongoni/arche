@@ -37,7 +37,7 @@ export default function BestLine() {
       <p>Pull the two ends of the line. Can you find the best one with the two products alone? Or begin with</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.l === l && g.r === r)} on={(i) => own.set({ l: GIVEN[i].l, r: GIVEN[i].r })} label="A line to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 480 440" className="art art--square" role="img" aria-label={`The parabola and the line with the height ${dec(a)} at 0 and the slope ${dec(b)}`}>
+        <svg ref={svg} viewBox="0 0 480 440" className="art art--square" role="group" aria-label={`The parabola and the line with the height ${dec(a)} at 0 and the slope ${dec(b)}`}>
           <path className="axis" d={`M0 ${CY}H480M${CX} 0V440`} />
           {xs.map((x) => (
             <path key={x} className={x * x < a + b * x ? "miss" : "miss miss-up"} d={`M${at(x, x * x)}L${at(x, a + b * x)}`} />

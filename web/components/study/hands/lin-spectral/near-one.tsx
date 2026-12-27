@@ -42,7 +42,7 @@ export default function NearOne({ show = "largest" }: { show?: "largest" | "almo
         .
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 480 380" className="art art--square" role="img" aria-label={`A function around ${p}, and the same function multiplied by t`}>
+        <svg ref={svg} viewBox="0 0 480 380" className="art art--square" role="group" aria-label={`A function around ${p}, and the same function multiplied by t`}>
           <path className="axis" d={`M10 ${BASE}H470M${X0} 30V${BASE}M${X0 + W} 30V${BASE}`} />
           <path className="bump" d={curve(f)} />
           <path className="bump bump-t" d={curve((t) => t * f(t))} />

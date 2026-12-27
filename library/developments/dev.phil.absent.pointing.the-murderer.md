@@ -75,7 +75,7 @@ So is it part of the meaning of the words that they can be used to point? Donnel
 
 Those who answer in this way point to other cases. [Paul Grice][^grice] imagines a letter that recommends a student. It says only that the student is punctual and has excellent handwriting. The reader understands that the student is weak. Yet nobody would look up "excellent handwriting" in a dictionary and add a new meaning.
 
-[^kripke]: *Read through* the same section of the *Encyclopedia*, which reports Kripke's article "Speaker's Reference and Semantic Reference" (1977). The article says also that Kripke took another difficulty more seriously. It is the one with the table, further down. That Donnellan is not clear about it is said there and by Bach, page 35.
+[^kripke]: *Read through* the same section of the *Encyclopedia*, 5.2, which reports Kripke's article "Speaker's Reference and Semantic Reference" (1977). The article says also that Kripke took another difficulty more seriously. It is the one with the table, further down, and the article speaks of it in [section 5.3](https://plato.stanford.edu/entries/descriptions/#ArgInc). That Donnellan is not clear about it is said in section 5.2 and by Bach, page 35.
 
 [^grice]: *Read through* the same section. That a dictionary would not be changed is our way to say it.
 
@@ -187,13 +187,13 @@ Now you know four ways to answer the question whether this is true. Say for each
 3. The one with a stand-in.
 4. The one in which "the" can point.
 +++ hint
-Only the fourth takes notice of the man in the corner. For the first three it does not matter that he is there. But some of them can say something about him in another way.
+Only the fourth is about the man in the corner because he is meant. The first two leave him out when they say what is true. For the third it matters only what was agreed on. But some of them can say something about him in another way.
 +++
 1. *False*, since France has no king. That we understood something true has to be explained in another way: it was meant and not said. The price is that what we say and what we mean come apart very often.
 
 2. *Neither true nor false*, since there is no king whom the words could be about. "Neither" is a value of its own, and one has to say what it does in longer sentences. That we understood something true has to be explained here as well.
 
-3. *That depends on the agreement.* If the crown stands in, it has no hair either. Every sentence has a value, and where the words do not fit, this value tells us nothing about any king. It was made for calculating, and not as an account of what people whisper.
+3. *That depends on the agreement.* If the crown stands in, the answer is "true" if it is enough to have no hair, and "false" if only people can be bald. If somebody had agreed on the man in the corner, it would be about him. Every sentence has a value, and where the words do not fit, this value tells us nothing about any king. It was made for calculating, and not as an account of what people whisper.
 
 4. *True, if one can point with words that do not fit*, as Donnellan's scenes suggest. Then the sentence is about the man in the corner, and he is bald. But this is disputed even among those who think that pointing belongs to the meaning. If the word after "the" is a part of what is said, for instance "that one is king of France, and he is bald", the sentence is false. The price is that "the" has two meanings, and one has to say when which of them is in play.
 :::
@@ -230,7 +230,7 @@ What does $S_G$ need, before $G$ comes in at all?
 
 2. $S_G$ is false again for every $G$, since it says that exactly one element is $F$. The same two combinations occur.
 
-3. By (a) the truth values are equal. Both are true if $G$ is being $a$, and both are false if no element is $G$. So again there are two, but two others.
+3. By (a) the truth values are equal. Both are true if $G$ is being $a$, and both are false if no element is $G$. So again there are two. Both false is still possible, and both true takes the place of the case in which only $G(a)$ is true.
 
 4. Only if exactly one element is $F$ and it is not $a$. This is the case in which Jones is innocent and sane, and the true murderer is insane. Something true is said, and something false is meant.
 :::
@@ -238,13 +238,13 @@ What does $S_G$ need, before $G$ comes in at all?
 :::write everyone proof | Everyone
 Here Jones and Smith are other people, both alive and well. Jones gives a seminar, and everybody knows that Smith is the only one who takes it. Jones throws a party, and nobody comes but Smith. The next morning somebody asks Jones how it was. "Well," says Jones, "everyone taking my seminar turned up."
 
-1. What does Jones say, and what does Jones want the other to understand?
+1. What does Jones say, and what might Jones be hinting at?
 2. Stephen Neale gives this example. Nobody, he says, would conclude that "every" has a second meaning with which it points at Smith. How does an argument about "the" come from this?
 3. What would Devitt answer? Do you find the answer convincing? Give your reason, and one observation that would make you change your mind.
 +++ hint
 For the third part ask how often we use "everyone" to speak of a certain person.
 +++
-1. Jones *says* that all who take the seminar came, and this is true. Jones wants the other to understand that only Smith came.
+1. Jones *says* that all who take the seminar came, and this is true. On the reading that the story intends, Jones hints that nobody came but Smith. The words leave open whether there were other guests.
 
 2. The argument goes like this. In both cases a phrase is used to speak of a certain person, whom everybody can identify. For "every" we explain this without a second meaning, by what is reasonable in a conversation. If this explains the use of "the" as well, a second meaning is superfluous there too.
 

@@ -68,11 +68,6 @@ $$f(gH) = g \cdot y .$$
 There are no other equivariant maps. So they correspond to the points in $Y^H$.
 :::
 
-:::aloud
-$Y^H$ | the points of Y that H fixes
-$f \colon G/H \to Y$ | f from G mod H to Y
-:::
-
 The name $Y^H$ stands for a set of points, and we have found that it is also a set of maps. To look for maps out of $G/H$, look for points that $H$ does not move.
 
 :::pause
@@ -145,11 +140,6 @@ $$\alpha_n(gH) = gn^{-1}H .$$
 Then $\alpha_n$ is an automorphism of the action on $G/H$, and every automorphism is of this form. The map $n \mapsto \alpha_n$ is a homomorphism with kernel $H$. So
 
 $$\operatorname{Aut}_G(G/H) \cong N_G(H)/H .$$
-:::
-
-:::aloud
-$\operatorname{Aut}_G(G/H)$ | the automorphisms of G mod H, as an action of G
-$N_G(H)/H$ | the normaliser of H, mod H
 :::
 
 :::atom grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser | What is left to check

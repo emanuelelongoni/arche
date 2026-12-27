@@ -44,11 +44,6 @@ Let a group $G$ act on a finite set $X$, and let $X^G$ be the set of its fixed p
 $$|X| = |X^G| + \sum_x \, [G : G_x] .$$
 :::
 
-:::aloud
-$|X^G|$ | the number of points that G fixes
-$[G : G_x]$ | the index of the stabiliser of x in G
-:::
-
 This rests on two facts: the orbits cut up the set, and the size of an orbit is the index of a stabiliser. The sum becomes interesting when we ask what its terms have in common. Take the ones away:
 
 - for the square, $14 = 2 + 4 + 4 + 4$;
@@ -71,10 +66,6 @@ The orders that behave well are the powers of a prime. If $|G| = p^n$, then an o
 Let $p$ be a prime, and let a group $G$ of order $p^n$ act on a finite set $X$. Then
 
 $$|X^G| \equiv |X| \pmod p .$$
-:::
-
-:::aloud
-$a \equiv b \pmod p$ | a is congruent to b modulo p
 :::
 
 Whatever the group does to the other points, the prime does not see it. It sees only how many points stay, and this only modulo $p$.

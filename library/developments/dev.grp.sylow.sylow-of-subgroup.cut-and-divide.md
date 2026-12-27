@@ -55,12 +55,6 @@ Let $N$ be a normal subgroup of a finite group $G$, and $S$ a Sylow $p$-subgroup
 
 Here $n_p(G)$ is the number of Sylow $p$-subgroups of $G$. For the second sentence let $Q$ be a Sylow $p$-subgroup of $N$. It lies in some Sylow $p$-subgroup $R$ of $G$. Then $Q \subseteq R \cap N$, and both have the same order.
 
-:::aloud
-$[N : S \cap N]$ | the index of S intersected with N in N
-$n_p(G)$ | n p of G
-$G/N$ | G modulo N
-:::
-
 :::pause
 Send each Sylow $p$-subgroup $R$ of $G$ to $R \cap N$. Why does this show that $n_p(N)$ divides $n_p(G)$? Let $G$ act on both sides by conjugation.
 +++

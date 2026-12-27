@@ -85,11 +85,6 @@ There is another way to measure how much $H$ moves its cosets. Let $H$ have inde
 
 We know that $[H : N]$ divides $(p - 1)!$, because $H/N$ is isomorphic to a subgroup of $S_{p-1}$: the elements of $H$ permute only the $p - 1$ other cosets.
 
-:::aloud
-$[H : N]$ | the index of N in H
-$(p - 1)!$ | p minus one, factorial
-:::
-
 ::drills two-facts
 
 So $[H : N] = 1$. This proves the theorem a second time.

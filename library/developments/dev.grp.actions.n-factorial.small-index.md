@@ -58,12 +58,6 @@ Let $H$ be a subgroup of finite index $n$ in $G$, and let $N$ be its core. Then 
 The group $G$ may be infinite.
 :::
 
-:::aloud
-$[G : N]$ | the index of N in G
-$n!$ | n factorial
-$S_n$ | S n, the symmetric group on n things
-:::
-
 Why may $G$ be infinite, if we used Lagrange's theorem? Because we used it in $S_n$, which is always finite.
 
 ::drills from-both-sides

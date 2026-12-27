@@ -81,11 +81,6 @@ does not depend on the name $x$. It is a transitive action of $G$ on the set $G/
 The stabiliser of the coset $xH$ is $xHx^{-1}$. In particular, the stabiliser of the coset $H$ is $H$.
 :::
 
-:::aloud
-$G/H$ | G mod H, the set of the left cosets of H
-$g \cdot xH = gxH$ | g carries the coset x H to the coset g x H
-:::
-
 The elements of $H$ leave the coset $H$ in its place. That $x$ stands on both sides of $H$ in the other stabilisers has a simple reason: from $xH$ go back to $H$ by $x^{-1}$, apply an element of $H$, and return by $x$.
 
 ::drills stabilisers

@@ -59,12 +59,6 @@ $$\lambda(g)(x) = gx, \qquad \rho(g)(x) = xg^{-1} .$$
 
 They are the *left translation* and the *right translation* by $g$. The first sends the group into $\operatorname{Sym}(G)$ without losing anything; this is Cayley's theorem.
 
-:::aloud
-$\lambda(g)(x) = gx$ | lambda of g, at x, is g x
-$\rho(g)(x) = xg^{-1}$ | rho of g, at x, is x g inverse
-$\operatorname{Sym}(G)$ | the symmetric group of the set G
-:::
-
 :::pause
 Why is there an inverse in $\rho(g)$? Compute $\rho(g)(\rho(h)(x))$.
 +++

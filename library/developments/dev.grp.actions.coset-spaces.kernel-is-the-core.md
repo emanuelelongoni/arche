@@ -92,11 +92,6 @@ The kernel of the action of $G$ on the cosets of $H$ is the core of $H$.
 
 So we know the kernel of every transitive action. Such an action is isomorphic to the action on the cosets of a stabiliser $H = G_x$, and an isomorphism does not change which elements move nothing. So its kernel is the core of $G_x$, for any one point $x$.
 
-:::aloud
-$xHx^{-1}$ | x H x inverse, a conjugate of H
-$n!$ | n factorial
-:::
-
 Why look at the core at all, and not only at the kernel? The kernel is found by watching points. The core is found inside the group, and no point is needed. That the two agree lets us use whichever is easier.
 
 The core has two descriptions, and they work from two sides. Each conjugate that you intersect with $H$ can only make the result smaller or leave it as it is, and the core is contained in it. Each normal subgroup that you see inside $H$ is contained in the core. When the two meet, you have found it.

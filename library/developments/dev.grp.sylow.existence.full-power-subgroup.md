@@ -84,11 +84,6 @@ So everything hangs on one number,
 
 $$\binom{p^n m}{p^n} .$$
 
-:::aloud
-$\binom{p^n m}{p^n}$ | p to the n times m, choose p to the n
-$a \equiv b \pmod p$ | a is congruent to b modulo p
-:::
-
 For $12 = 4 \cdot 3$ it is $\binom{12}{4} = 495$, which is odd, and we would be done. In general?
 
 One can take the binomial coefficient apart and look for factors $p$. But notice that this is not a question about $G$ any more. It is the number of ways to choose $p^n$ things from $p^n m$, and it is the same for every group of that order. So we may compute it in the group that suits us best. Take a cyclic one, the integers modulo $p^n m$, and let *it* translate its subsets. There we know all the subgroups. The first row below shows a set $S$, and the others its different translates.

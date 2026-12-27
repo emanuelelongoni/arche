@@ -45,10 +45,6 @@ Let $G$ act on a set, let $x$ be a point with stabiliser $G_x$, and let $g$ be a
 $$G_{g \cdot x} = g\,G_x\,g^{-1} .$$
 :::
 
-:::aloud
-$gHg^{-1}$ | g H g inverse, the conjugate of H by g
-:::
-
 [^detour]: ![detour]
   From $y$ back to $x$ by $g^{-1}$, then $a$, then by $g$ to $y$.
 
@@ -143,10 +139,6 @@ The action on the cosets of $H$ could have been found from any conjugate of $H$.
 
 :::atom grp.actions.conjugation-on-subgroups | A group moves its subgroups
 Let $a$ in $G$ carry the subgroup $H$ to $aHa^{-1}$. This is an action of $G$ on the set of its subgroups. The orbit of $H$ consists of its conjugates. The stabiliser of $H$ consists of all $a$ with $aHa^{-1} = H$. It is called the *normaliser* of $H$ and written $N_G(H)$. It contains $H$, since $hHh^{-1} = H$ for $h$ in $H$.
-:::
-
-:::aloud
-$N_G(H)$ | the normaliser of H in G
 :::
 
 The points of an orbit are counted by the index of a stabiliser.

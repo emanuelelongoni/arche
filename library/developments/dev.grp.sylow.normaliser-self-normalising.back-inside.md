@@ -52,10 +52,6 @@ That is, every element of $G$ is a product of one in $N$ and one that carries $P
 
 For the last sentence let $G$ act on the Sylow $p$-subgroups of $N$ by conjugation. They are a single orbit, already for $N$, and the stabiliser of $P$ is $N_G(P)$.
 
-:::aloud
-$G = N\,N_G(P)$ | G is N times the normaliser of P in G
-:::
-
 What is it good for? Every coset of $N$ in $G$ contains an element of $N_G(P)$. So the map from $N_G(P)$ to $G/N$ that sends $y$ to $yN$ is onto. A question about $G/N$ can be asked in the normaliser of $P$, which may be much smaller than $G$.
 
 :::pause no
@@ -120,10 +116,6 @@ Both proofs do the same: *go away with $g$, and come back inside the subgroup*. 
 ## How large is it?
 
 The number $n_p$ of Sylow $p$-subgroups is $[G : N_G(S)]$. So if one knows the order of $G$ and this number, one knows the order of the normaliser, and the other way round.
-
-:::aloud
-$[G : N_G(S)]$ | the index in G of the normaliser of S
-:::
 
 :::atom grp.sylow.self-normalising-sylow | As many as possible
 Let $S$ be a Sylow $p$-subgroup of a finite group $G$. Then $N_G(S) = S$ if and only if $n_p = [G : S]$.

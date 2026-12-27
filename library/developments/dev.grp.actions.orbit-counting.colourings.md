@@ -56,10 +56,6 @@ Let a finite group $G$ act on a finite set $X$, and let there be $k$ colours.
 $$\frac{1}{|G|} \sum_{g \in G} k^{c(g)} .$$
 :::
 
-:::aloud
-$k^{c(g)}$ | k to the c of g
-:::
-
 :::atom grp.actions.colouring-count.proof-fixed-means-constant-on-cycles | Follow the cycle
 The colouring is unchanged exactly when $g \cdot x$ has the same colour as $x$, for each point $x$. Then also $g^2 \cdot x$ has this colour, and so on through the whole cycle. Conversely, if each cycle has a single colour, then $x$ and $g \cdot x$ have the same one, since they lie in the same cycle.
 
@@ -93,11 +89,6 @@ The number of necklaces with $n$ beads in $k$ colours is
 $$N(n, k) = \frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d},$$
 
 where $d$ runs through the positive divisors of $n$. If $n = p$ is a prime, this is $\frac{k^p - k}{p} + k$.
-:::
-
-:::aloud
-$\sum_{d \mid n}$ | the sum over all d that divide n
-$\varphi(d)$ | phi of d
 :::
 
 :::atom grp.actions.necklace-count.proof-cycles-of-a-rotation | Sort the turns by their order

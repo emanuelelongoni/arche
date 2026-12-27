@@ -60,10 +60,6 @@ Suppose that a finite group $G$ has $k$ Sylow $p$-subgroups, with $k > 1$. Then 
 
 The same three things dispose of $24$ and $48$, for which $n_2$ can only be $1$ or $3$. For $36$ take the prime $3$: the number is $1$ or $4$, and $S_4$ has only $24$ elements.
 
-:::aloud
-$k!$ | k factorial
-:::
-
 ::drills few
 
 ## Too many to fit

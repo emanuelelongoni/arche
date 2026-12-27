@@ -61,12 +61,6 @@ $$x \mapsto cx + d, \qquad c \in \lbrace 1, 2, 4 \rbrace, \quad d \in \mathbb{Z}
 
 There are $3 \cdot 7 = 21$. Doing one after another multiplies the numbers $c$, and $1, 2, 4$ multiply among themselves, so these maps form a group. It is not abelian: doubling and then adding $1$ is not the same as adding $1$ and then doubling.
 
-:::aloud
-$\mathbb{Z}/7$ | Z modulo seven
-$x \mapsto cx + d$ | x goes to c x plus d
-$c \in \lbrace 1, 2, 4 \rbrace$ | c is one, two or four
-:::
-
 [^doubling]: ![doubling]
   Doubling modulo $7$. The point $0$ stays, and the other six go round in two triangles, one of filled dots and one of open dots.
 
@@ -182,10 +176,6 @@ Let $n > 1$. Every group with $n$ elements is cyclic exactly when $n$ is a produ
 :::
 
 Here $\varphi(n)$ is the number of residues modulo $n$ that have no common factor with $n$. If the prime factors of $n$ are different, it is the product of the numbers $q - 1$. And if $p^2$ divides $n$, then $p$ divides $\varphi(n)$.
-
-:::aloud
-$\gcd(n, \varphi(n)) = 1$ | the greatest common divisor of n and phi of n is one
-:::
 
 So three primes cannot conspire. The reason is once more a count, and a very short one. Let $n$ satisfy the condition, and suppose that $G$ is a group with $n$ elements that is not cyclic, with $n$ as small as possible. Every proper subgroup of $G$ then satisfies the condition too, and is smaller, so it is cyclic. One can check that $G$ [has no normal subgroup][^normal] apart from the trivial two.
 

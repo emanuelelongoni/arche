@@ -57,12 +57,6 @@ Let $G$ be a finite group, and choose one element $a$ from each conjugacy class 
 $$|G| = |Z(G)| + \sum_a \, [G : C_G(a)] .$$
 :::
 
-:::aloud
-$gxg^{-1}$ | g x g inverse
-$C_G(x)$ | the centraliser of x in G
-$Z(G)$ | the centre of G
-:::
-
 In a finite group, the more an element commutes with, the fewer conjugates it has. In $A_4$ the element $(1\,2\,3)$ commutes only with its own three powers, so it has $12/3 = 4$ conjugates. There are eight cycles of length three in $A_4$, and [they fall into two classes][^split].
 
 [^split]: In $S_4$ they are one class. The permutations that would carry $(1\,2\,3)$ to $(1\,3\,2)$ are all odd, and $A_4$ does not have them.

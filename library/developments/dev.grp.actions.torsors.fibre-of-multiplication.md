@@ -84,10 +84,6 @@ $$\delta(z, y)\,\delta(y, x) = \delta(z, x) .$$
 Go back: $\delta(x, y) = \delta(y, x)^{-1}$.
 :::
 
-:::aloud
-$\delta(y, x)$ | delta of y and x, what carries x to y
-:::
-
 ::drills differences
 
 To give each moment a number one must first say which is zero. In the same way, choose a point $x_0$ of a torsor $X$. Then every point is $g \cdot x_0$ for exactly one $g$. Call this $g$ the *coordinate* of the point. The [chosen point is the origin][^origin], and it has the coordinate $e$. What becomes of the coordinates if someone else chooses another origin?

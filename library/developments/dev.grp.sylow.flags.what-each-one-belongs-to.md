@@ -30,11 +30,6 @@ It leaves the points with $y = 0$ where they are. The other two horizontal lines
 
 How large is the group it lives in? An invertible matrix is a choice of two columns: any of the $8$ vectors other than $0$, and then any of the $6$ vectors off the line of the first. So $GL_2(\mathbb{F}_3)$ has $48 = 3 \cdot 16$ elements, and $3$ is the highest power of $3$ that divides the order. So the powers of $s$ are a Sylow $3$-subgroup. We did not look for it. It was there as soon as we looked at the plane.
 
-:::aloud
-$GL_2(\mathbb{F}_3)$ | G L two of F three
-$gP_Lg^{-1} = P_{gL}$ | g P L g inverse is P of g L
-:::
-
 [^shear]: ![shear]
   The points of the horizontal line through $0$ stay. The others slide in its direction.
 

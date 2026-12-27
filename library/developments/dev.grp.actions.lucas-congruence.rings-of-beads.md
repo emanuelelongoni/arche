@@ -46,10 +46,6 @@ If $p$ is a prime and $a$ is a whole number, then
 $$a^p \equiv a \pmod p .$$
 :::
 
-:::aloud
-$a^p \equiv a \pmod p$ | a to the p is congruent to a modulo p
-:::
-
 One usually meets this theorem as a fact about multiplication modulo $p$. Here it says that $a^p - a$ things can be sorted into heaps of $p$. (We counted colours, so $a$ was not negative. But if a multiple of $p$ is added to $a$, neither side changes modulo $p$. So the congruence holds for negative $a$ too.)
 
 ::drills count-rings
@@ -66,11 +62,6 @@ With four beads [half a turn can bring a ring back][^four].
 ## Turning the columns of a table
 
 The method asks for a set whose size is the number we care about, a group of order $p$ that acts on it, and a clear view of what does not change. Let us see what it says about the binomial coefficient $\binom{pa}{pb}$ with $a \ge b \ge 0$, the number of ways to choose $pb$ things from $pa$.
-
-:::aloud
-$\binom{pa}{pb}$ | p a choose p b
-$(p-1)!$ | p minus one, factorial
-:::
 
 Put the $pa$ things into a table with $p$ rows and $a$ columns, and [turn every column at once][^columns]: each thing moves down one place, and the one at the bottom goes to the top. A choice of $pb$ things is carried to a choice of $pb$ things again.
 

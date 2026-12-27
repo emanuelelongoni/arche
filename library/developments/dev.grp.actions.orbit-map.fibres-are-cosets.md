@@ -45,12 +45,6 @@ $$G_x = \lbrace k \in G : k \cdot x = x \rbrace .$$
 It is [a subgroup][^sub] of $G$.
 :::
 
-:::aloud
-$g \cdot x$ | g acting on x
-$G_x$ | G sub x, or the stabiliser of x
-$\lbrace k \in G : k \cdot x = x \rbrace$ | the set of all k in G such that k acting on x is x
-:::
-
 [^sub]: Do nothing, or make two such moves one after the other, or undo one of them: $x$ is still where it was.
 
 So put $k = h^{-1}g$. Then $g = hk$ with $k$ in $G_x$: [first make a move that leaves $x$ alone, then go by $h$][^detour]. This can be done with every $k$ in $G_x$, for $k$ does not move $x$, and $h$ then takes it to $y$. We have found all the solutions.

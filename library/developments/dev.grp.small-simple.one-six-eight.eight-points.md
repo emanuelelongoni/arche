@@ -17,10 +17,6 @@ assumes:
 
 Let $G$ be a simple group with $168 = 2^3 \cdot 3 \cdot 7$ elements. Nothing else is known. We know one such group. It is $PSL_2(\mathbb{F}_7)$, and it consists of the maps
 
-:::aloud
-$PSL_2(\mathbb{F}_7)$ | P S L two of F seven
-:::
-
 $$z \mapsto \frac{az + b}{cz + d}, \qquad ad - bc = 1,$$
 
 on the eight points $0, 1, \ldots, 6, \infty$, where one computes modulo $7$.

@@ -58,11 +58,6 @@ Again the orbits differ in size. Now make [a grid][^empty]. It has a row for eac
 
 The marks in the row of $g$ show the points that $g$ leaves alone, or *fixes*. We write $\mathrm{Fix}(g)$ for the set of [these points](/atom/grp.actions.fixed-points). The marks in the column of $x$ show the stabiliser $G_x$.
 
-:::aloud
-$\mathrm{Fix}(g)$ | fix of g, the points that g fixes
-$\sum_{g \in G}$ | the sum over all g in G
-:::
-
 ::drills the-grid
 
 The rows give $5 + 3 + 3 + 1 = 12$ marks, and the columns give $2 + 2 + 2 + 2 + 4 = 12$. They have to agree. The same marks were counted twice.

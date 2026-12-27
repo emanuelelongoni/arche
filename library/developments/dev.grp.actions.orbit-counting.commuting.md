@@ -34,11 +34,6 @@ What do you expect: do the possible chances come as near to $1$ as one likes, or
 
 Let $G$ be a finite group. In the row of $x$ the marks stand at the elements that commute with $x$. They form the centraliser $C_G(x)$. So the number of commuting pairs is the sum of the orders of all centralisers.
 
-:::aloud
-$C_G(x)$ | the centraliser of x in G
-$k|G|$ | k times the order of G
-:::
-
 :::pause
 How do the elements of one conjugacy class contribute to this sum? Let the class of $x$ have $m$ elements.
 +++

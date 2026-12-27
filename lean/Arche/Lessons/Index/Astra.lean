@@ -390,6 +390,7 @@ import Arche.Lessons.Astra.ClassificationOrdersUpTo1.SixLargest
 import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.Filters
 import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.OneEighty
 import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.OneTwenty
+import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.Sieve
 import Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Cyclic
 import Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Invariants
 import Arche.Lessons.Astra.ExtensionsBurnsideNormalComplement1.Aut
@@ -612,6 +613,7 @@ import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Cyclic
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Inner
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Prime
 import Arche.Lessons.Astra.ProductsSemidirectProduct1.Centre
+import Arche.Lessons.Astra.SeriesFittingLemma1.Binomial
 import Arche.Lessons.Astra.SeriesFittingLemma1.Chains
 import Arche.Lessons.Astra.SeriesFittingLemma1.Fitting
 import Arche.Lessons.Astra.SeriesFittingLemma1.Linear
@@ -706,6 +708,7 @@ import Arche.Lessons.Astra.ZooDihedralSubgroupsAndCentre1.Normal
 import Arche.Lessons.Astra.ZooDihedralSubgroupsAndCentre1.Shared
 import Arche.Lessons.Astra.ZooDihedralSubgroupsAndCentre1.Subgroups
 import Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.Cyclic
+import Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.General
 import Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.Index
 import Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.Lines
 import Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.Quotient
@@ -725,9 +728,11 @@ import Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.CircleGroup
 import Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.Classification
 import Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.Denominator
 import Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.Invariants
+import Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.PolynomialRoots
 import Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.Torsion
 import Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Affine
 import Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Dicyclic
+import Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.F20Subgroups
 import Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Heisenberg
 import Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Order21
 import Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Powers

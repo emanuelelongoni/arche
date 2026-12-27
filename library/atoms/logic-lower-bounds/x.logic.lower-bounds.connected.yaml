@@ -1,0 +1,20 @@
+id: x.logic.lower-bounds.connected
+kind: problem
+cluster: logic-lower-bounds
+status: draft
+title: Are all towns joined?
+gist: To know whether a net of roads joins all towns, one must in the worst case ask about every pair of towns.
+body: |-
+  There are $n\ge2$ towns. Between two towns there may be a direct road or not. You want to know whether one can get from every town to every other by roads. You may only ask questions of the kind "is there a direct road between $a$ and $b$?", one after another.
+
+  Show that every method that always finds the right answer needs all $\frac{n(n-1)}2$ questions in the worst case.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.lower-bounds.query
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

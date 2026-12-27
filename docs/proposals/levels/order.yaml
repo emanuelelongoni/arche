@@ -1854,27 +1854,10 @@ rare/how-fast-chances-coin-decay:
   limit-integral/what-three-theorems: prob.deviations.cramer uses ana.measure.dominated, and 1 more
 rare/what-rare-event-look-like:
   entropy/how-uncertainty-measured: prob.deviations.projection uses prob.codes.divergence
-  entropy/what-typical-message: prob.entropy.sanov uses prob.entropy.types
+  entropy/what-does-wrong-belief-cost: prob.entropy.sanov uses prob.entropy.types
 rare/how-rate-move-through-map:
   derivative-first/what-sign-say: prob.deviations.gaertner uses ana.deriv.convex
   rare/how-fast-chances-coin-decay: prob.deviations.gaertner uses prob.deviations.legendre
-chains/what-look-like-backwards:
-  chains/what-chain: prob.chains.harmonic uses prob.chains.hitting-finite, and 1 more
-  spectral/why-has-symmetric-matrix-orthonormal: prob.chains.reversible uses lin.spectral.real-spectral
-chains/how-long-take:
-  chains/what-look-like-backwards: prob.mixing.conductance uses prob.chains.reversible, and 1 more
-chains/how-can-one-sample-from:
-  chains/how-long-take: prob.mixing.hypercube uses prob.mixing.distance, and 1 more
-  chains/what-look-like-backwards: prob.mixing.colourings uses lin.positive.detailed-balance, and 1 more
-fair-games/what-martingale:
-  banach/there-enough-continuous-linear-measurements: prob.martingales.conditional uses ana.measure.projection
-  limit-integral/may-one-integrate-either-order: prob.martingales.doob uses ana.measure.fubini
-fair-games/when-must-converge:
-  fair-games/what-martingale: prob.martingales.square uses prob.martingales.doob, and 1 more
-  limit-integral/what-if-one-cuts-the-values: prob.limits.martingale uses ana.measure.monotone
-  limit-integral/what-three-theorems: prob.limits.martingale uses ana.measure.dominated
-fair-games/when-family-die-out:
-  fair-games/when-must-converge: prob.martingales.families uses prob.martingales.square
 brownian/such-motion-exist:
   limit-integral/how-close-almost-everywhere-everywhere: prob.brownian.construction uses ana.measure.borel-cantelli, and 1 more
 brownian/what-happens-when-starts-again:
@@ -1888,7 +1871,7 @@ brownian/what-know-about-harmonic-functions:
   limit-integral/what-three-theorems: prob.brownian.dirichlet uses ana.measure.dominated
 brownian/what-integral-along:
   brownian/such-motion-exist: prob.processes.girsanov uses prob.brownian.scaling
-  fair-games/what-martingale: prob.processes.ito uses prob.martingales.doob
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
   limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated, and 1 more
 jumps/what-independent-increments:
@@ -1914,7 +1897,7 @@ gaussian-vectors/what-moments-count:
   series-memory/what-last-step-tells: prob.gaussian.isserlis-graph uses comb.count.catalan
 concentration/how-single-changes-bounded:
   averages-settle/what-variance-promise: prob.finite.azuma uses prob.finite.markov-chebyshev, and 1 more
-  fair-games/what-martingale: prob.concentration.variance uses prob.martingales.conditional
+  fair-games/is-every-game-a-guess: prob.concentration.variance uses prob.martingales.conditional
   independence/why-may-expectations-always-added: prob.finite.hoeffding uses prob.finite.expectation
   limit-integral/may-one-integrate-either-order: prob.concentration.differences uses ana.measure.fubini, and 1 more
 concentration/what-special-about-gaussian-case:
@@ -1932,7 +1915,7 @@ thresholds/how-critical-point-found:
   measure/how-few-sets-decide-a-measure: prob.percolation.harris uses ana.measure.generator
 thresholds/how-regular-random-graph:
   averages-settle/what-variance-promise: prob.graphs.clique uses prob.finite.second-moment
-  concentration/how-single-changes-bounded: prob.graphs.chromatic uses prob.finite.azuma
+  fair-games/what-martingale: prob.graphs.chromatic uses prob.finite.azuma
 spins/what-spin-model-describe:
   continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
   invariant/which-triangles-can-reached: prob.ising.one-dimension uses lin.charpoly.trace-sum
@@ -1943,9 +1926,6 @@ spins/what-spin-model-describe:
 spins/why-there-transition-plane:
   spins/which-inequalities-order-spins: prob.ising.phase-transition uses prob.ising.griffiths, and 1 more
   thresholds/when-water-get-through: prob.ising.duality uses prob.percolation.contours, and 1 more
-entropy/how-entropy-count:
-  entropy/how-uncertainty-measured: prob.finite.shearer uses prob.finite.entropy
-  noisy/what-shannon-promise: prob.entropy.permanent uses prob.codes.information
 noisy/what-shannon-promise:
   averages-settle/what-variance-promise: prob.codes.noisy-channel uses prob.finite.markov-chebyshev
   entropy/how-uncertainty-measured: prob.codes.information uses prob.finite.entropy
@@ -1993,12 +1973,12 @@ fair-price/no-free-lunch:
 fair-price/price-of-option:
   brownian/such-motion-exist: prob.processes.girsanov uses prob.brownian.scaling
 driven-by-noise/how-to-add-up-noise:
-  fair-games/what-martingale: prob.processes.ito uses prob.martingales.doob
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
   limit-integral/how-close-almost-everywhere-everywhere: prob.brownian.quadratic uses ana.measure.borel-cantelli
   limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated, and 1 more
 driven-by-noise/one-future-despite-noise:
-  fair-games/what-martingale: prob.processes.ito uses prob.martingales.doob
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
   limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated
 driven-by-noise/heat-as-average:
@@ -2040,12 +2020,6 @@ fractals/what-self-similarity-give:
   measure/how-few-sets-decide-a-measure: ana.fractals.frostman uses ana.measure.generator
 lattices-flow/what-space-lattices:
   hyperbolic/what-angles-determine: geo.hyperbolic.modular uses geo.hyperbolic.area
-lower/why-can-few-layers-not:
-  dimension/how-two-subspaces-meet: logic.lower-bounds.cube uses lin.dimension.grassmann
-lower/what-almost-all-functions-need:
-  lower/why-can-few-layers-not: logic.lower-bounds.sensitivity uses logic.lower-bounds.cube
-nearly-best/when-simple-rule-come-close:
-  independence/why-may-expectations-always-added: comb.probabilistic.alteration uses prob.finite.expectation, and 1 more
 grid/how-fast-may-grid-hear:
   riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
 finite-pieces/best-up-to-factor:
@@ -2089,7 +2063,7 @@ entangled/what-entanglement:
 spin/what-quaternions-know-about-rotation:
   clifford/how-sign-rule-make-rotations: ring.clifford.exceptional uses ring.clifford.graded, and 1 more
 heat/why-everything-come-back-yet:
-  chains/what-look-like-backwards: prob.chains.kac uses prob.chains.harmonic
+  chains/which-goal-comes-first: prob.chains.kac uses prob.chains.harmonic
   entropy/how-uncertainty-measured: prob.entropy.second-law uses prob.codes.divergence
   limit-integral/how-close-almost-everywhere-everywhere: ana.measure.recurrence uses ana.measure.borel-cantelli
   positive-matrices/when-chain-settle: prob.chains.kac uses lin.positive.stationary

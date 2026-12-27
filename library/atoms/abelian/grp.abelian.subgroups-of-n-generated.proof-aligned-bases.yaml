@@ -19,9 +19,11 @@ source:
   last: 573
 cited_uses:
 - atom: grp.abelian.aligned-bases
-  citation: '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (the largest-image proof only).'
+  citation: '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (the largest-image
+    proof only).'
 - atom: grp.abelian.product-of-cyclics-covers
-  citation: '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (the largest-image proof only).'
+  citation: '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (the largest-image
+    proof only).'
 proves: grp.abelian.subgroups-of-n-generated
 scope_review: reconciled
 references:
@@ -30,19 +32,24 @@ references:
 - grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
 annotations:
   uses_note:
-  - '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (the largest-image proof only).'
+  - '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (the largest-image proof
+    only).'
   packaging:
   - A reduction to $\mathbb{Z}^n$, then the theorem on aligned bases.
 requires:
 - atom: grp.abelian.product-of-cyclics-covers
   capability: apply
-  reason: The chosen generators define a surjection from the integer coordinate group onto the abelian
-    group.
+  reason: The chosen generators define a surjection from the integer coordinate group onto the abelian group.
 - atom: grp.homs.preimage-of-subgroup
   capability: apply
-  reason: Pulling the given subgroup back along that surjection gives a subgroup of the integer coordinate
-    group.
+  reason: Pulling the given subgroup back along that surjection gives a subgroup of the integer coordinate group.
 - atom: grp.abelian.aligned-bases
   capability: apply
-  reason: The extremal-homomorphism proof provides at most n generators for the pulled-back subgroup without
-    assuming it finitely generated.
+  reason: The extremal-homomorphism proof provides at most n generators for the pulled-back subgroup without assuming
+    it finitely generated.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm1/Aligned.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm1.Aligned.generated
+  scope: For any n including zero, pull H back along the integer linear combination map, take an adapted basis,
+    map it onto generators and pad by zeros. The minimum size for H is bounded by every generating size for G. The
+    imported adaptation lemma uses PID freeness for an auxiliary kernel.

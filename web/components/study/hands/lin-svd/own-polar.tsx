@@ -65,7 +65,7 @@ function Steps() {
       const next = { ...m, [p]: clamp(Math.round(u * 2) / 2, -2, 2), [q]: clamp(Math.round(v * 2) / 2, -2, 2) };
       if (KEYS.some((k) => next[k] !== m[k])) own.set({ m: next });
     };
-    return { x: CX + m[p] * S, y: CY - m[q] * S, now: m[p], says: `${m[p]} and ${m[q]}`, move: (px: number, py: number) => set((px - CX) / S, (CY - py) / S), nudge: (d: number, up: boolean) => (up ? set(m[p], m[q] + d / 2) : set(m[p] + d / 2, m[q])) };
+    return { x: CX + m[p] * S, y: CY - m[q] * S, now: m[p], min: -2, max: 2, says: `${m[p]} and ${m[q]}`, move: (px: number, py: number) => set((px - CX) / S, (CY - py) / S), nudge: (d: number, up: boolean) => (up ? set(m[p], m[q] + d / 2) : set(m[p] + d / 2, m[q])) };
   };
   return (
     <>

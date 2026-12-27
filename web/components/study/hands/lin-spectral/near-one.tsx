@@ -53,7 +53,7 @@ export default function NearOne({ show = "largest" }: { show?: "largest" | "almo
           <text x={X0 + W} y={BASE + 32} className="cap">
             1
           </text>
-          <Grip svg={svg} x={X0 + p * W} y={BASE - (f(p) / 7.2) * H} now={m} says={`peak at ${p}`} kind="a" label="The peak of f" move={(px) => set(((px - X0) / W) * 100, h)} nudge={(d) => set(m + d, h)} />
+          <Grip svg={svg} x={X0 + p * W} y={BASE - (f(p) / 7.2) * H} now={m} min={h} max={100 - h} says={`peak at ${p}`} kind="a" label="The peak of f" move={(px) => set(((px - X0) / W) * 100, h)} nudge={(d) => set(m + d, h)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           {show === "largest" ? (

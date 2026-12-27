@@ -30,7 +30,7 @@ export default function BestLine() {
   const grip = (side: "l" | "r") => {
     const n = side === "l" ? l : r;
     const put = (k: number) => clamp(k, -8, 16) !== n && own.set({ [side]: clamp(k, -8, 16) });
-    return { x: CX + (side === "l" ? -X : X), y: CY - (n / 12) * Y, now: n, says: dec(n / 12), move: (_: number, y: number) => put(Math.round(((CY - y) / Y) * 12)), nudge: (d: number) => put(n + d) };
+    return { x: CX + (side === "l" ? -X : X), y: CY - (n / 12) * Y, now: n, min: -8, max: 16, says: dec(n / 12), move: (_: number, y: number) => put(Math.round(((CY - y) / Y) * 12)), nudge: (d: number) => put(n + d) };
   };
   return (
     <>

@@ -51,7 +51,7 @@ export default function OwnMix() {
             <path className="mix__curve" d={`M${xs.map((x) => `${at(x).toFixed(1)} ${up(f(x), 40).toFixed(1)}`).join("L")}`} />
           </svg>
           <path className="mix__down" d={`M${at(r).toFixed(1)} ${MID}V${up(f(r)).toFixed(1)}`} />
-          <Grip svg={svg} x={+at(r).toFixed(1)} y={+up(f(r)).toFixed(1)} now={r} kind={zero ? "b" : "a"} label="The number r" move={(x) => put(((x - L) / (R - L)) * 8 - 4)} nudge={(d) => put(r + d / 20)} />
+          <Grip svg={svg} x={+at(r).toFixed(1)} y={+up(f(r)).toFixed(1)} now={r} min={-4} max={4} kind={zero ? "b" : "a"} label="The number r" move={(x) => put(((x - L) / (R - L)) * 8 - 4)} nudge={(d) => put(r + d / 20)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p>{say(`For *r* = ${short(r)} the determinant of *X* + *rY* is ${short(f(r), 4)}.`)}</p>

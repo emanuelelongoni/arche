@@ -29,7 +29,7 @@ export default function TwoMirrors() {
     const at = which === "m" ? m : n;
     const [x, y] = unit(at);
     const set = (t: number) => own.set({ [which]: ((Math.round(t) % 360) + 360) % 360 });
-    return { x: CX + x * 4 * S, y: CY - y * 4 * S, now: at, says: `${at} degrees`, move: (px: number, py: number) => set((Math.atan2(CY - py, px - CX) * 180) / Math.PI), nudge: (d: number) => set(at + d) };
+    return { x: CX + x * 4 * S, y: CY - y * 4 * S, now: at, min: 0, max: 359, says: `${at} degrees`, move: (px: number, py: number) => set((Math.atan2(CY - py, px - CX) * 180) / Math.PI), nudge: (d: number) => set(at + d) };
   };
   return (
     <>

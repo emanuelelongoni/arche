@@ -54,7 +54,7 @@ export default function TurnBasis() {
           <Name v={f} s={S}>
             e₂
           </Name>
-          <Grip svg={svg} x={CX + two[0] * S} y={CY - two[1] * S} now={Math.round(at)} kind="a" label="Turn the basis" move={(x, y) => turn((Math.atan2(CY - y, x - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(at) + d * 2)} />
+          <Grip svg={svg} x={CX + two[0] * S} y={CY - two[1] * S} now={Math.round(at)} min={0} max={360} kind="a" label="Turn the basis" move={(x, y) => turn((Math.atan2(CY - y, x - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(at) + d * 2)} />
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p>

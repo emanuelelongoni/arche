@@ -58,7 +58,7 @@ function OneLine() {
       const n: P2 = [clamp(Math.round(a), 0, 4), clamp(Math.round(b), 0, 4)];
       if (n.join() !== pts[i].join()) own.set({ pts: pts.map((p, j) => (j === i ? n : p)) });
     };
-    return { x: OX + x * U, y: OY - y * U, now: x, says: `${x} and ${y}`, move: (a: number, b: number) => put((a - OX) / U, (OY - b) / U), nudge: (d: number, up: boolean) => (up ? put(x, y + d) : put(x + d, y)) };
+    return { x: OX + x * U, y: OY - y * U, now: x, min: 0, max: 4, says: `${x} and ${y}`, move: (a: number, b: number) => put((a - OX) / U, (OY - b) / U), nudge: (d: number, up: boolean) => (up ? put(x, y + d) : put(x + d, y)) };
   };
   // The line is held at x = 0 and at x = 4, in quarter steps.
   const [l, r] = [line.c, QQ.add(line.c, QQ.mul(line.d, q(4)))];
@@ -70,7 +70,7 @@ function OneLine() {
       const [a, b] = which === "l" ? [k, r] : [l, k];
       own.set({ line: { c: a, d: QQ.mul(minus(b, a), q(1, 4)) } });
     };
-    return { x: which === "l" ? OX : OX + 4 * U, y: OY - num(h) * U, now: num(h), says: `height ${h[0]}/${h[1]}`, move: (_: number, y: number) => put(Math.round(((OY - y) / U) * 4)), nudge: (d: number) => put(d > 0 ? Math.floor(num(h) * 4 + 1e-9) + 1 : Math.ceil(num(h) * 4 - 1e-9) - 1) };
+    return { x: which === "l" ? OX : OX + 4 * U, y: OY - num(h) * U, now: num(h), min: -0.5, max: 4.5, says: `height ${h[0]}/${h[1]}`, move: (_: number, y: number) => put(Math.round(((OY - y) / U) * 4)), nudge: (d: number) => put(d > 0 ? Math.floor(num(h) * 4 + 1e-9) + 1 : Math.ceil(num(h) * 4 - 1e-9) - 1) };
   };
   return (
     <>
@@ -126,7 +126,7 @@ function Many() {
   const point = (which: "a" | "b") => {
     const y = which === "a" ? a : b;
     const put = (n: number) => clamp(Math.round(n), 0, 4) !== y && pair.set({ [which]: clamp(Math.round(n), 0, 4) });
-    return { x: OX + x * U, y: OY - y * U, now: y, move: (_: number, v: number) => put((OY - v) / U), nudge: (d: number) => put(y + d) };
+    return { x: OX + x * U, y: OY - y * U, now: y, min: 0, max: 4, move: (_: number, v: number) => put((OY - v) / U), nudge: (d: number) => put(y + d) };
   };
   return (
     <>

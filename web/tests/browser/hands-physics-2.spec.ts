@@ -24,7 +24,7 @@ test("a week of the reader's, and a cellar that is late", async ({ page }) => {
   await week.getByRole("button", { name: "always 10 degrees" }).click();
   await press(page, week.getByRole("slider", { name: "The halving time in days" }), "ArrowRight", 9);
   await expect(week).toContainText("never colder than 10 and never warmer than 26");
-  await expect(week).toContainText("Most weight lies on the beginning.");
+  await expect(week).toContainText("The largest single weight is that of the beginning.");
 
   const cellar = plate(page, "The warmest day of the cellar");
   await expect(cellar).toContainText("halves a gap in about 150 days");
@@ -48,7 +48,7 @@ test("puffs in the wrong rhythm undo themselves, and a push finds the peak", asy
   const push = plate(page, "The rhythm of the push");
   await push.getByRole("button", { name: "in its own rhythm" }).click();
   await expect(push).toContainText("late by exactly a quarter of a turn");
-  await expect(push.locator(".big")).toContainText("The swing is 5.00 times");
+  await expect(push.locator(".big")).toContainText("The swing goes 5.00 times as far");
   await press(page, push.getByRole("slider", { name: "The friction c in units of ω₀" }), "ArrowRight", 14);
   await expect(push).toContainText("there is no peak");
 });
@@ -137,9 +137,9 @@ test("squares are coloured, and the wheel goes round a lake", async ({ page }) =
 test("down a shaft, and in the hollow", async ({ page }) => {
   await open(page, "/read/dev.ana.flux.shell.apple-and-earth");
   const earth = plate(page, "Where you are");
-  await expect(earth).toContainText("one step down the pull grows");
+  await expect(earth).toContainText("So the pull grows at first on the way down.");
   await earth.getByRole("button", { name: "even" }).click();
-  await expect(earth).toContainText("one step down the pull gets weaker");
+  await expect(earth).toContainText("So the pull gets weaker at first on the way down.");
   await earth.getByRole("button", { name: "hollow" }).click();
   await press(page, earth.getByRole("slider", { name: "Where you are" }), "ArrowLeft", 50);
   await expect(earth).toContainText("there is no pull anywhere in it");

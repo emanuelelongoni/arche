@@ -16,7 +16,7 @@ readings:
     answer: >-
       Of parts that can be used. From a pair one takes its members, from a proof of an alternative the side and its
       proof, and a function is applied. With this reading the rules of proof become rules for making and using terms.
-      One classical rule has no term: nobody can hand over a proof of "p or not p" without knowing p. An order with a
+      One classical rule has no term: there is no term that proves "p or not p" for every statement p without assumptions. An order with a
       third value between false and true shows this.
     opening: >-
       There are irrational numbers $a$ and $b$ for which $a^b$ is rational. Look at $c=\sqrt2^{\sqrt2}$. If $c$ is
@@ -34,8 +34,7 @@ readings:
       proofs: [logic.typed.proofs.proof, logic.typed.heyting-complete.proof]
     leads:
       cut/what-intuitionistic-proof-give: >-
-        There the values are replaced by states of knowledge that grow, and it is proved that every proof of an
-        alternative decides it.
+        There the values are replaced by states of knowledge that grow, and it is proved that if there is an intuitionistic proof of an alternative without assumptions, there is one of one of its two sides.
       proofs-programs/when-must-computation-end: >-
         If a proof is a program, does it stop? For simple types it always does.
       opens/what-open-sets-keep: The open sets of any space can serve as values of statements. "And" is the intersection, "or" is the union, and "if $U$, then $V$" is the largest open set whose intersection with $U$ lies in $V$. It is a union of open sets.
@@ -43,7 +42,7 @@ readings:
       The proof in the opening is correct and names no numbers. This is the use of the excluded middle that the reading
       is about. Return to it after the theorem, whose text has two numbers that do the same. Put the table of rules beside the rules of `logic.sentences.rules`. The definition of
       Heyting algebras is for one purpose here: to show that something has no proof. The three values are enough for
-      two of the formulas, and the open sets are needed for the third. The words partial order, greatest lower bound
+      two of the formulas, but the third is true in them, so the open sets of the real line are used for it. A finite order with more values would do as well. The words partial order, greatest lower bound
       and least upper bound are explained in one line each; lane w2 defines them in general. Of the proof of
       completeness show the first step in full and of the second only the line about "if". The tempting claim is that a formula which is
       true for all truth values has a proof by these rules. It is refuted by the third value; `logic.lambda.false-classical`
@@ -76,7 +75,7 @@ readings:
       proofs: [logic.typed.quantifiers.proof]
     leads:
       proofs-programs/what-proof-checker-checks: These rules, with a few more, are what the program checks that has checked the proofs of this library.
-      cut/what-intuitionistic-proof-give: A theorem there says that a proof of existence without assumptions always contains an example.
+      cut/can-every-detour-removed: Let a closed sentence "there is an $x$ with $A(x)$" have an intuitionistic proof without assumptions. A theorem there says that then there is a closed term $t$ for which $A(t)$ has such a proof.
       gluing-spaces/how-many-coordinates-at-once: The machine that must answer after finitely many members can only sort sequences by sets that are open in the product. The set "a $1$ somewhere" is open, and "noughts only" is not. So no such machine tells them apart.
     note: >-
       The definition answers the opening: each answer lies in its own set, and the pairs of a number and its list form one
@@ -90,7 +89,7 @@ readings:
     answer: >-
       There is one rule for equations: what holds for x, x and the trivial proof holds for all x and y and all proofs
       that they are equal. From it follow symmetry, transitivity and the replacement of equals by equals. It does not
-      follow that two proofs of the same equation are equal. The proofs may form any group.
+      follow that two proofs of the same equation are equal. In the reading by groupoids the proofs of $x = x$ can form any group.
     opening: >-
       Put a finger on one corner of a square sheet of paper. Turn the sheet by a quarter: it lies where it lay before.
       Leave it alone: it lies where it lay before. Is this the same fact both times? Your finger says no.
@@ -142,7 +141,7 @@ readings:
       examples: [logic.typed.eg-lists]
       refutes: [logic.typed.false-constructors]
     leads:
-      strength/which-orders-have-no-infinite: Induction over trees with infinitely many branches is much stronger than induction over numbers.
+      strength/which-orders-have-no-infinite: Make a tree from a label and a finite list of smaller trees, with finitely many labels in all. In every infinite sequence of such trees an earlier one can be embedded in a later one.
       series-memory/what-last-step-tells: Each tree is a leaf, or a fork with two trees, in one way only. Read as a count this is an equation, $C = 1 + X C^2$, where $X$ marks a fork. Its solution counts the trees with $n$ forks.
     note: >-
       Answer the opening with the reading in which every type is empty or a point. All rules hold there, and zero and
@@ -213,7 +212,5 @@ readings:
       uniqueness/why-products-unique-what-sense: Between two products of the same factors there is exactly one isomorphism that respects the projections. For types in a univalent universe it gives an equation between the two products, and along this equation the projections of one are carried to those of the other.
     note: >-
       Say clearly what is a definition, what is an axiom and what is a theorem. The definition of univalence costs
-      nothing, the axiom is an addition to the rules, and that it does not lead to a contradiction is a theorem of
-      Voevodsky that is quoted. The witness ends with a small universe in which the axiom holds: sets of numbers with
-      the bijections as equalities. It continues the groupoids of the reading on equality. The proof assistant that
+      nothing, the axiom is an addition to the rules, and it is a theorem of Voevodsky, which is quoted, that it can be added without a contradiction, if set theory with large enough sets has none. The witness ends with a groupoid that illustrates the axiom: sets of numbers with the bijections as equalities. This collection is too small to be closed under function types, so it is no universe in the sense of the rules. Say so. It continues the groupoids of the reading on equality. The proof assistant that
       checked this library does not have the axiom, and in it any two proofs of an equation are equal.

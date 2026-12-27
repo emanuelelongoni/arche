@@ -23,21 +23,21 @@ Before the draw each size $N$ has [the same weight][^before] $\frac{1}{71}$. Now
 [^before]: ![before]
   Above each size its weight: before the draw as a line, and after the draw as bars. The sum is $1$ both times.
 
-The chance that the size is $N$ *and* these four tickets come is the product
+We have been told only the largest ticket. There are $\binom{29}{3} = 3654$ sets of four with the largest ticket $30$, and so the chance of this report is $3654 : \binom N4$. The factor $3654$ is the same for each $N$. So the chance that the size is $N$ *and* the largest ticket is $30$ is $3654$ times
 
 $$\frac{1}{71} \cdot \frac{1}{\binom N4} .$$
 
 The draw has happened. So we keep these products and forget all the other things that might have happened. Their sum is not $1$, so we divide by it.
 
 :::pause
-Let $w(N)$ be the product above. Write down the chance that $N \le 61$, given the draw. Does the factor $\frac{1}{71}$ matter?
+Let $w(N)$ be the product above. Write down the chance that $N \le 61$, given the draw. Do the factors $\frac{1}{71}$ and $3654$ matter?
 +++
-It is $\frac{w(30) + \dots + w(61)}{w(30) + \dots + w(100)}$. The factor $\frac{1}{71}$ is in every term and cancels. A computer, or a patient person, finds $0.919$. The mean of $N$ with the new weights is $41.0$.
+It is $\frac{w(30) + \dots + w(61)}{w(30) + \dots + w(100)}$. Both factors are in every term and cancel. A computer, or a patient person, finds $0.919$. The mean of $N$ with the new weights is $41.0$.
 :::
 
 *New weight = old weight times the chance of the data, and then divide so that the sum is $1$.* This is the rule of Bayes. The old weights are called the *prior*, and the new ones the *posterior*.
 
-So the chance is $0.92$. The list from $30$ to $61$ is also what [a certain test][^list] with the level $0.95$ would give. But $0.95$ is a promise of that method for each fixed box, and $0.92$ is a chance for the box, given this draw and this printer. There is no reason why the two should agree.
+So the chance is $0.92$. The same list from $30$ to $61$ appears if one [tests each size][^list] and rejects it when so small a largest ticket has a chance of at most $0.05$. As a confidence set it has at least the level $0.95$. But this is a promise of that method for each fixed box, and $0.92$ is a chance for the box, given this draw and this printer. There is no reason why the two should agree.
 
 [^list]: See [What does ninety-five per cent refer to?](/read/dev.prob.evidence.duality.behind-a-curtain)
 
@@ -53,13 +53,15 @@ A square is cut from paper. All that you know is that its side is between $0$ an
 No. For you the side is at most $\frac12$ with the chance $\frac12$. For your friend a side of at most $\frac12$ is an area of at most $\frac14$, and this has the chance $\frac14$. Not knowing the side is the same as not knowing the area. So "even weights" cannot be the picture of not knowing.
 :::
 
-With the box one has to say how large it may be at most. If the printer makes the sizes from $30$ to $1000$ equally often, then the mean after the draw is $43.5$ in place of $41.0$. The difference is not large, because the draw makes the large boxes very light. But it is there. *The data say how the weights change, and never where they begin.*
+If all sizes from $30$ on are to have equal weights, one has to say how large the box may be at most, since infinitely many equal weights cannot have the sum $1$. If the printer makes the sizes from $30$ to $1000$ equally often, then the mean after the draw is $43.5$ in place of $41.0$. The difference is not large, because the draw makes the large boxes very light. But it is there. *The data say how the weights change, and never where they begin.*
 
 ## A coin
 
-For a coin the calculation is so simple that one can do it in the head. Let $\theta$ be the unknown chance of heads, and spread its weight evenly from $0$ to $1$. A sequence of tosses with $k$ heads and $n - k$ tails has the chance $\theta^k(1-\theta)^{n-k}$. So [the new density][^beta] is a multiple of
+For a coin the calculation is so simple that one can do it in the head. Here and later, when the parameter has weights, the observations are supposed to be [independent for each given value of the parameter][^given]. Let $\theta$ be the unknown chance of heads, and spread its weight evenly from $0$ to $1$. Given $\theta$, a sequence of tosses with $k$ heads and $n - k$ tails has the chance $\theta^k(1-\theta)^{n-k}$. So [the new density][^beta] is a multiple of
 
 $$\theta^k(1-\theta)^{n-k} .$$
+
+[^given]: Without this condition they are in general not independent. With even weights two heads have the chance $\int_0^1 \theta^2\,d\theta = \frac13$, and not $\frac12 \cdot \frac12$. The first head makes large $\theta$ more likely.
 
 [^beta]: ![beta]
   The weights of $\theta$ after $3$ heads in $4$ tosses, and after $30$ heads in $40$ tosses. More data make a narrower hill.
@@ -74,26 +76,28 @@ The even weights are the case $a = b = 1$. The mean is then $\frac{k+1}{n+2}$. S
 [^before2]: One can count the even prior as two tosses, with one head and one tail. Then the mean is the share of heads in all tosses together.
 
 :::pause
-A bridge has carried a hundred lorries without damage. Suppose that they are independent with the same chance $\theta$ of damage, and take even weights for $\theta$. What is the mean of $\theta$ afterwards? What is the chance of damage under the next lorry?
+A bridge has carried a hundred lorries without damage. Suppose that, given $\theta$, these lorries and the next one are independent with the same chance $\theta$ of damage, and take even weights for $\theta$. What is the mean of $\theta$ afterwards? What is the chance of damage under the next lorry?
 +++
 With $k = 0$ and $n = 100$ the mean is $\frac{1}{102}$. And this is also the chance for the next lorry: given $\theta$ it is $\theta$, so one takes the mean over the weights of $\theta$. The answer is not $0$, although nothing ever happened.
 :::
 
-A remarkable thing is what the posterior does *not* contain. Somebody tosses until the third tail comes, and has nine heads. Somebody else wanted twelve tosses from the start, and has nine heads too. For the same tosses in the same order the chance is $\theta^9(1-\theta)^3$ both times. So the posterior is the same. The plan does not matter, only what was observed. A test that adds up the chances of more extreme results gives two different answers here.
+A remarkable thing is what the posterior does *not* contain. Somebody tosses until the third tail comes, and has nine heads. Somebody else wanted twelve tosses from the start, and has nine heads too. For the same tosses in the same order the chance is $\theta^9(1-\theta)^3$ both times. So with the same prior the posterior is the same. For these two plans it does not matter which one it was, since what was observed has the same chance for each $\theta$. A test of the fair coin that adds up the chances of nine or more heads gives [two different answers][^plans] here.
+
+[^plans]: With twelve tosses planned the chance is $\frac{299}{4096} \approx 0.073$, and with the third tail as the end it is $\frac{67}{2048} \approx 0.033$. See [Nine heads and three tails](/atom/x.prob.evidence.two-plans).
 
 ::drills weigh
 
 ## Does the beginning matter in the end?
 
-Two people begin with different weights. Will they ever agree? Suppose that there are finitely many different laws, that one of them, with the parameter $\theta_0$, is the true one, and that the observations are independent.
+Two people begin with different weights. Will they ever agree? Suppose that there are finitely many different laws, that one of them, with the parameter $\theta_0$, is the true one, and that the observations are independent and all have this law. Let $p_\theta(x)$ be the chance of $x$ under the law $\theta$, or its density with respect to a common measure. Both people give $\theta_0$ a positive weight.
 
 :::pause
 Let $\theta$ be a wrong parameter. By which factor does the quotient of the weights of $\theta$ and $\theta_0$ change after $n$ observations? What happens to this factor in the long run?
 +++
-By the factor $R_n = \frac{p_\theta(X_1) \cdots p_\theta(X_n)}{p_{\theta_0}(X_1) \cdots p_{\theta_0}(X_n)}$. The sum by which one divides cancels. If the laws differ, then [$R_n$ tends to $0$][^root] with the chance $1$.
+By the factor $R_n = \frac{p_\theta(X_1) \cdots p_\theta(X_n)}{p_{\theta_0}(X_1) \cdots p_{\theta_0}(X_n)}$. The sum by which one divides cancels. The denominator is positive with the chance $1$, since $\theta_0$ is the true parameter. If the laws differ, then [$R_n$ tends to $0$][^root] with the chance $1$.
 :::
 
-[^root]: The mean of $\sqrt{R_n}$ is $\rho^n$ with a number $\rho < 1$. See [What do very many observations tell?](/read/dev.prob.statistics.glivenko.staircase)
+[^root]: The mean of $\sqrt{R_n}$ is $\rho^n$, where $\rho < 1$ is the sum, or the integral, of $\sqrt{p_\theta(x)\,p_{\theta_0}(x)}$. So $P(R_n \ge \varepsilon) \le \frac{\rho^n}{\sqrt\varepsilon}$ for each $\varepsilon > 0$. The sum of these bounds over all $n$ is finite, so by the lemma of Borel and Cantelli $R_n \ge \varepsilon$ happens only finitely often, with the chance $1$. Take $\varepsilon = 1, \frac12, \frac13, \dots$ See [What do very many observations tell?](/read/dev.prob.statistics.glivenko.staircase)
 
 So each wrong law loses its duel with the true one, whatever positive weights they had at the beginning. There are only finitely many duels.
 
@@ -101,7 +105,7 @@ So each wrong law loses its duel with the true one, whatever positive weights th
 Let finitely many laws be given. One of them is the true one, and all the others differ from it. If the true law has a positive weight at the beginning, then its weight after $n$ independent observations tends to $1$, with the chance $1$.
 :::
 
-There is one beginning that cannot be repaired. If the true law has the weight $0$, it keeps the weight $0$ as long as the new weights are defined, since $0$ times something is $0$. *Whoever excludes a possibility at the start will not learn from any data that it is true.*
+There is one beginning that cannot be repaired. If the true law has the weight $0$, it keeps the weight $0$ as long as the new weights are defined, since $0$ times something is $0$. *Whoever gives one of finitely many laws the weight $0$ at the start will not learn from any data that it is true.*
 
 ## Somebody who does not believe in parameters
 
@@ -115,7 +119,7 @@ Let $M_n$ be the share of ones among the first $n$ results. Let $a$ be the mean 
 $M_1 - M_2 = \frac{X_1 - X_2}{2}$. As $X_i^2 = X_i$, the mean of $(X_1 - X_2)^2$ is $2a - 2b$. So we get $\frac{a - b}{2}$. In general it is $(a - b)\left(\frac1m - \frac1n\right)$, and one finds it in the same way, by multiplying out.
 :::
 
-These numbers become small. So the shares $M_n$ [come closer and closer to each other][^cauchy], and they have a limit $Y$. Nobody has assumed a hidden chance, and here it is: *the limit of the shares*. It is a random number, and its law $\nu$ plays the role of the prior.
+These numbers become small. So the shares $M_n$ [come closer and closer to each other][^cauchy], and they have a limit $Y$. Nobody has assumed a hidden chance, and here it is: *the limit of the shares*. It is a random number, and its law $\nu$ plays the role of the prior. The next theorem says how. (There $0^0 = 1$.)
 
 [^cauchy]: In the space of random numbers with the distance "root of the mean of the squared difference", they form a Cauchy sequence, and this space is complete.
 
@@ -123,6 +127,10 @@ These numbers become small. So the shares $M_n$ [come closer and closer to each 
 Let $X_1, X_2, \dots$ be an *infinite* exchangeable sequence with the values $0$ and $1$. Then there is exactly one law $\nu$ on $[0, 1]$ such that for all $n$ and all lists $e_1, \dots, e_n$ of zeros and ones with the sum $k$
 $$P(X_1 = e_1, \dots, X_n = e_n) = \int_{[0,1]} p^k(1-p)^{n-k}\,d\nu(p) .$$
 :::
+
+The theorem also says that the shares tend to a limit [with the chance $1$][^sure].
+
+[^sure]: By the formula the sequence has the same law as one that is made like this: choose $p$ with the law $\nu$, and then toss a coin with the chance $p$ independently. For each $p$ the shares tend to $p$ with the chance $1$, by the strong law of large numbers. So they have a limit with the chance $1$, and its law is $\nu$. It is the same limit $Y$, up to the chance $0$.
 
 So the strict person thinks exactly like somebody who believes in a coin with an unknown chance, and has weights for it. This is a theorem of Bruno de Finetti.
 
@@ -133,7 +141,7 @@ The word "infinite" is needed. [An urn holds two balls][^urn], one with $1$ and 
 ::drills belief
 
 :::write whole-proof proof | The true law wins
-Let $p_0, \dots, p_r$ be different laws on a finite set. Let $\pi_0, \dots, \pi_r$ be weights with the sum $1$ and $\pi_0 > 0$. The observations $X_1, X_2, \dots$ are independent with the law $p_0$. Prove without looking back:
+Let $r \ge 1$, and let $p_0, \dots, p_r$ be different laws on a finite set. Let $\pi_0, \dots, \pi_r$ be weights with the sum $1$ and $\pi_0 > 0$. The observations $X_1, X_2, \dots$ are independent with the law $p_0$. Prove without looking back:
 
 (a) If $\rho = \sum_x \sqrt{p_0(x)p_1(x)}$, then $\rho < 1$.
 
@@ -161,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - New weight is old weight times the chance of the data, divided by the sum.
 - Then the unknown law has chances, but only because it had chances before. No prior says nothing.
-- If the true law had a positive weight and there are finitely many different laws, its weight tends to $1$.
+- If the true law had a positive weight, there are finitely many different laws, and the observations are independent with the true law, its weight tends to $1$ with the chance $1$.
 - If only the order of an endless row of results tells nothing, then one thinks as if there were a hidden coin.
 :::
 
@@ -186,15 +194,15 @@ An urn holds one red and one white ball. One draws a ball at random, puts it bac
 
 (c) The chance depends only on $n$ and $k$, so every rearrangement has the same chance. By the hint it is $\int_0^1 p^k(1-p)^{n-k}\,dp$, so $\nu$ is the even law on $[0, 1]$. *The urn behaves like a coin whose chance was chosen evenly at the beginning, though nobody has chosen anything.*
 
-(d) There are $\binom nk$ such lists, so the chance is $\frac{1}{n+1}$ for every $k$. The share has a limit with the chance $1$, and this limit is spread evenly from $0$ to $1$. Which number it is, is decided by the first draws, more and more firmly.
+(d) There are $\binom nk$ such lists, so the chance is $\frac{1}{n+1}$ for every $k$. As for every such sequence, the share has a limit with the chance $1$, and the law of the limit is $\nu$. So it is spread evenly from $0$ to $1$. The first draws give information about it, but they do not fix it. After $n$ draws with $k$ times red it has the Beta law with the parameters $k + 1$ and $n - k + 1$, and its variance is at most $\frac{1}{4(n+3)}$.
 :::
 
 :::write belief-is-a-torsor proof | Learning is a group action
-Let $\Theta$ be a finite set with $m$ elements, and let $B$ be the set of all laws on $\Theta$ with only positive weights. Let $G$ be the group of all functions $L$ from $\Theta$ to the positive numbers, with the multiplication of values.
+Let $\Theta$ be a finite set with $m \ge 1$ elements, and let $B$ be the set of all laws on $\Theta$ with only positive weights. Let $G$ be the group of all functions $L$ from $\Theta$ to the positive numbers, with the multiplication of values.
 
 (a) For $\pi \in B$ and $L \in G$ let $L * \pi$ be the law with weights proportional to $L(\theta)\pi(\theta)$. Show that this is an action of $G$ on $B$.
 
-(b) What does (a) say about two independent observations, one after the other, and about their order?
+(b) What does (a) say about two observations, one after the other, and about their order? They are independent for each given parameter, and their chances are positive for each parameter.
 
 (c) Which $L$ leave a law fixed? Show that $G/C$, with the group $C$ of the constant functions, acts on $B$ so that for any two laws there is exactly one element that carries the first one to the second.
 
@@ -204,7 +212,7 @@ For (c) compare the quotients $\frac{\pi'(\theta)}{\pi(\theta)}$.
 +++
 (a) The weights $L(\theta)\pi(\theta)$ are positive, so one can divide by their sum. The function $1$ changes nothing. For $K, L \in G$ the weights of $K * (L * \pi)$ and of $(KL) * \pi$ are both proportional to $K(\theta)L(\theta)\pi(\theta)$, and both have the sum $1$. So they are equal.
 
-(b) If $L(\theta)$ and $K(\theta)$ are the chances of the two observations, both positive for all $\theta$, then one may use them one after the other, or their product at once. As $G$ is commutative, the order does not matter.
+(b) Let $L(\theta)$ and $K(\theta)$ be the chances of the two observations, both positive for all $\theta$. Given $\theta$ they are independent, so both together have the chance $K(\theta)L(\theta)$. So one may use them one after the other, or their product at once. As $G$ is commutative, the order does not matter.
 
 (c) $L * \pi = \pi$ means that $L(\theta)\pi(\theta)$ is a constant multiple of $\pi(\theta)$, so $L$ is constant. This holds for each $\pi$. For $\pi, \pi' \in B$ the function $\frac{\pi'}{\pi}$ carries $\pi$ to $\pi'$. If $K$ and $L$ both do, then $L^{-1}K$ fixes $\pi$, so it is constant.
 

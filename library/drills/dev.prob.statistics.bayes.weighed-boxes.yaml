@@ -12,7 +12,7 @@ piles:
       belief: After two heads the coin that always shows heads is certain.}
     form: numbers
     question: One of three coins is picked at random, each with the chance $\frac13$. They show heads with the chances $0$,
-      $\frac12$ and $1$. The coin is tossed twice, independently, and shows heads twice. What are the new weights of the
+      $\frac12$ and $1$. The chosen coin is tossed twice, independently for each given coin, and shows heads twice. What are the new weights of the
       three coins?
     rows:
     - the coin with the chance $0$
@@ -32,8 +32,7 @@ piles:
     marks: {purpose: posterior-mean-of-a-coin, capability: apply, about: [prob.statistics.bayes], needs: [], world: some
         tosses, load: 2, belief: The mean after the data is the share of heads.}
     form: numbers
-    question: The chance $\theta$ of heads has a prior with even weights on $(0, 1)$. Find the mean of $\theta$ after these
-      independent tosses.
+    question: The chance $\theta$ of heads has a prior with even weights on $(0, 1)$. Find the mean of $\theta$ after these tosses, which are independent for each given $\theta$.
     rows:
     - three tosses, all heads
     - these three, and then five more with four heads
@@ -54,8 +53,7 @@ piles:
       world: pairs of reports, load: 2, belief: The posterior depends only on the share of heads.}
     form: choice
     many: true
-    question: Somebody knows the prior and wants to calculate the posterior for the chance $\theta$ of heads, with $0 <
-      \theta < 1$, after independent tosses. In which cases do two reports lead to the same posterior, whatever the prior
+    question: Somebody knows the prior and wants to calculate the posterior for the chance $\theta$ of heads, with $0 < \theta < 1$, after tosses that are independent for each given $\theta$. In which cases do two reports lead to the same posterior, whatever the prior
       is?
     options:
     - 'Heads, tails, heads. And: tails, heads, heads.'
@@ -71,7 +69,7 @@ piles:
     answer:
     - 0
     - 1
-    explanation: The posterior depends only on the chance of the report as a function of $\theta$, up to a factor without $\theta$. For given results with $k$ heads in $n$ tosses this is $\theta^k(1-\theta)^{n-k}$, whatever the order and the plan were. For $2$ heads in $4$ tosses the function is $\theta^2(1-\theta)^2$, and for $4$ in $8$ it is the square of this. That at least one toss was heads has the chance $1 - (1-\theta)^2$, and that the first was heads has the chance $\theta$. For a prior with the weights $\frac12$ and $\frac12$ for $\theta = \frac12$ and $\theta = \frac14$ the posteriors differ in both cases.
+    explanation: The posterior depends only on the chance of the report as a function of $\theta$, up to a factor without $\theta$. For given results with $k$ heads in $n$ tosses in a given order this is $\theta^k(1-\theta)^{n-k}$, whatever the order is, and for both plans of the second pair. For $2$ heads in $4$ tosses the function is $\theta^2(1-\theta)^2$, and for $4$ in $8$ it is the square of this. That at least one toss was heads has the chance $1 - (1-\theta)^2$, and that the first was heads has the chance $\theta$. For a prior with the weights $\frac12$ and $\frac12$ for $\theta = \frac12$ and $\theta = \frac14$ the posteriors differ in both cases.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Reports.lean
@@ -81,7 +79,7 @@ piles:
   title: Beginnings and orders
   show: 3
   place: before the write "The true law wins"
-  note: '*Use the quotient of two weights.* When data arrive, it is multiplied by the quotient of the two chances. The common
+  note: '*Use the quotient of two weights.* Let the weight and the chance in the denominator be positive. When data arrive, it is multiplied by the quotient of the two chances. The common
     sum by which one divides plays no role.'
   items:
   - id: dev.prob.statistics.bayes.weighed-boxes/odds
@@ -89,8 +87,7 @@ piles:
       world: two laws, load: 2, belief: The weight of a law is multiplied by the quotient of the chances.}
     form: numbers
     question: Two laws $A$ and $B$ are possible. An observation has the chance $\frac35$ by $A$ and $\frac15$ by $B$. At
-      the beginning $A$ has the weight $\frac{1}{10}$ and $B$ the weight $\frac{9}{10}$. The same result is observed again
-      and again, independently. What is the weight of $A$?
+      the beginning $A$ has the weight $\frac{1}{10}$ and $B$ the weight $\frac{9}{10}$. The same result is observed again and again, and the observations are independent under each of the two laws. What is the weight of $A$?
     rows:
     - after one observation
     - after two observations
@@ -146,7 +143,7 @@ piles:
     - One tosses a fair coin once and writes $1, 0, 1, 0, \dots$ or $0, 1, 0, 1, \dots$
     - One tosses a fair coin once and writes $1, 1, 1, \dots$ or $0, 0, 0, \dots$
     - The first result is $1$, and all others are independent tosses of a fair coin.
-    - One chooses one of two different coins at random and tosses it independently for ever.
+    - One chooses one of two different coins at random and tosses it for ever, independently for each given coin.
     notes:
     - Compare $1, 0, 1$ with $1, 1, 0$.
     - ''

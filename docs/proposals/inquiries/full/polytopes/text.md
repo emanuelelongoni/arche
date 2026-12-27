@@ -279,6 +279,7 @@ First those without a domino on $n$ and $1$. Then the others.
 +++ Ours
 If no domino lies on $n$ and $1$, we have a row with two dominoes and $n - 4$ free squares, that is, $n - 2$ things in a row, two of which are dominoes. There are $\binom{n-2}2$ ways. If one lies on $n$ and $1$, the other lies in a row of $n - 2$ squares, and there are $n - 3$ ways. Together
 $$\frac{(n-2)(n-3)}2 + (n - 3) = \frac{n(n-3)}2 .$$
+Different ways cover different squares, for a block without a gap that leaves a square of the ring free can be covered with dominoes in only one way. So these are the corners.
 :::
 
 So the bound is reached. *A hundred walls make $4850$ corners in dimension four.* And we can say directly why any two walls meet: the function $(t - t_i)^2(t - t_j)^2$, divided by the sum of its values, touches the walls $i$ and $j$ and no other. A square is a curve that comes down to the axis and goes up again without crossing it.
@@ -302,8 +303,8 @@ For $d = 3$ we have $m = 1$ and get $2(n - 2) = 2n - 4$, as many as every simple
 :::
 
 :::law The solid of curves
-Let $n > d \ge 2$. The solid of the polynomials of degree at most $d$ on $n$ points has $n$ walls, dimension $d$, and
-$$\binom{n-m}m + \binom{n-m-1}{m-1} \text{ corners if } d = 2m, \qquad 2\binom{n-m-1}m \text{ if } d = 2m + 1 .$$
+Let $n > d \ge 2$. The solid of the polynomials of degree at most $d$ on $n$ points has $n$ walls, dimension $d$, and this number of corners:
+$$\begin{aligned} &\binom{n-m}m + \binom{n-m-1}{m-1} \text{ if } d = 2m, \\ &2\binom{n-m-1}m \text{ if } d = 2m + 1 . \end{aligned}$$
 :::
 
 Ten walls make $10$ corners in the plane, $16$ in space, then $35$, $42$, $50$, $40$, $25$, and in dimension $9$ again $10$. With twenty walls in dimension $10$ one gets $4004$. A cube of dimension $10$ also has twenty walls, one for each end of each of its ten directions, and $2^{10} = 1024$ corners.
@@ -395,7 +396,7 @@ So a map of countries in space can need any number of colours, even if all count
 # The first wall
 @ Can anybody do better than the curves?
 
-In dimension four we counted pairs of walls. In dimension five this is still enough. There the numbers are $1, n - 5, h_2, h_2, n - 5, 1$, and $h_3 = h_2$ follows from the pairs of walls.
+In dimension four we counted pairs of walls. In dimension five this is still enough. There the numbers are $1, n - 5, h_2, h_2, n - 5, 1$. A face of dimension $3$ lies on two walls, so $h_3 + 4(n-5) + 10$ is at most the number of pairs of walls, and $h_2 = h_3$ is bounded.
 
 In dimension six the numbers are $1, n-6, h_2, h_3, h_2, n-6, 1$, and one would like to go on with triples. A face of dimension $3$ lies on three walls, so
 $$f_3 = h_3 + 4h_2 + 10(n - 6) + 20 \le \binom n3 .$$
@@ -476,16 +477,23 @@ No solid of dimension $d$ with $n$ walls has more corners than the solid of the 
 
 Theodore Motzkin had conjectured it in 1957, and Peter McMullen proved it in 1970. For twenty walls in dimension ten the truth is $4004$. That is far more than the cube has, and far less than the $184\,756$ ways to choose ten of twenty walls.
 
-Look at what has carried the proof. Nobody had to see a solid of dimension ten. The numbers were free of the height, and this freedom was used three times: once upside down, once with each wall first, and once with the same height for all.
+Nobody had to see a solid of dimension ten. The numbers were free of the height, and this freedom was used three times: once upside down, once with each wall first, and once with the same height for all.
 
 # What the water does not show
 @ Where does the counting end?
 
-**Tips.** For solids that are not simple the numbers can depend on how the solid hangs. Let a pyramid over a square sink with its tip up. At the corners of the square $0, 1, 1, 2$ edges arrive, and at the tip $4$. With the tip down the numbers are $0, 1, 2, 2, 3$. At the tip four edges meet, and two opposite ones do not span a face. There the count of the faces breaks.
+## A tip
+
+The numbers $h_i$ belong to simple solids. For others they can depend on how the solid hangs.
+
+:::piece tip
+:::
+
+*Let the pyramid sink with its tip up, and then with its tip down.* At the tip four edges meet, and two opposite ones do not span a wall. So at the tip an arriving pair of edges no longer means a wall that ends there, and the count breaks.
 
 ## The long way up
 
-From every corner that is not the highest an edge goes up. So here is a method for finding the best among all points of a solid: go to a corner, take any edge that goes up, and repeat. You cannot get stuck, and at the end you are at the top. This is how George Dantzig's simplex method of 1947 works. With it firms plan what to produce, and airlines their flights. But how long is the way?
+From every corner that is not the highest an edge goes up. So here is a method for finding the best among all points of a solid: go to a corner, take any edge that goes up, and repeat. You cannot get stuck, and at the end you are at the top. This is how George Dantzig's simplex method of 1947 works. But how long is the way?
 
 :::piece climb
 :::
@@ -494,7 +502,7 @@ From every corner that is not the highest an edge goes up. So here is a method f
 
 :::try squeezed
 Let $0 < q < \frac12$, and let $x_1, \dots, x_d$ satisfy
-$$0 \le x_1 \le 1, \qquad q\,x_{k-1} \le x_k \le 1 - q\,x_{k-1} \quad\text{for } k = 2, \dots, d .$$
+$$0 \le x_1 \le 1, \qquad q\,x_{k-1} \le x_k \le 1 - q\,x_{k-1}\ \text{ for } k = 2, \dots, d .$$
 This is a cube that has been squeezed a little. Show that it has $2^d$ corners, and that there is a way along edges through all of them on which the last coordinate $x_d$ always grows.
 +++ A hint
 A corner is found by choosing for each $k$ one of the two limits. Try $d = 2$ first.
@@ -506,7 +514,7 @@ All $x_k$ lie between $0$ and $1$, so the lower limit $q\,x_{k-1}$ is less than 
 For $d = 1$ the way goes from $0$ to $1$. Suppose there is one for $d - 1$, on which $x_{d-1}$ always grows. Walk it on the floor, where $x_d = q\,x_{d-1}$. Then $x_d$ grows too. At its end go up to the ceiling $x_d = 1 - q\,x_{d-1}$. There walk the same way *backwards*. Now $x_{d-1}$ falls, so $x_d$ grows again. In the end one has been at all corners of the floor and of the ceiling.
 :::
 
-So with $50$ unknowns and $100$ demands, "any edge that goes up" can lead through $2^{50}$ corners, more than a million times a billion. Victor Klee and George Minty found such cubes about 1972, for the rule with which Dantzig had chosen the edge. In practice the method is surprisingly fast. The top is not hidden here either: from the lowest corner of the squeezed cube one edge leads directly to it. Going up does not mean getting near.
+So with $50$ unknowns and $100$ demands, “any edge that goes up” can lead through $2^{50}$ corners, more than a million times a billion. Victor Klee and George Minty found such cubes about 1972, for the rule with which Dantzig had chosen the edge. In practice the method is surprisingly fast. The top is not hidden here either: from the lowest corner of the squeezed cube one edge leads directly to it. Going up does not mean getting near.
 
 :::try direct
 Check this last claim.
@@ -622,7 +630,7 @@ Write $x(A)$ for the sum of the coordinates at the places in $A$, and $g(k) = 1 
 
 *Corners.* Let $x(A) = g(|A|)$ and $x(B) = g(|B|)$. Then
 $$g(|A|) + g(|B|) = x(A \cup B) + x(A \cap B) \ge g(|A \cup B|) + g(|A \cap B|) .$$
-The two numbers $|A|$ and $|B|$ have the same sum as $|A \cup B|$ and $|A \cap B|$, but the latter are farther apart, unless one set contains the other. And $g$ grows faster and faster, so the right side would be larger. So the sets with nothing to spare form a chain, each contained in the next, and there are at most $n - 1$ of them. At a corner there must be $n - 1$, as we are in dimension $n - 1$. So $A_1 \subset A_2 \subset \dots \subset A_{n-1}$ with $|A_k| = k$. The place in $A_1$ has the number $1$, the next one has $g(2) - g(1) = 2$, and so on. That is an order. Conversely, each order meets all demands, and exactly these $n - 1$ with nothing to spare. So the solid is simple. (It is bounded, as each coordinate is at least $1$ and the sum is fixed. The point with all coordinates equal has something to spare everywhere. And each demand has corners on its wall that lie on no other common wall, so none is superfluous.)
+The two numbers $|A|$ and $|B|$ have the same sum as $|A \cup B|$ and $|A \cap B|$, but the latter are farther apart, unless one set contains the other. And $g$ grows faster and faster, so the right side would be larger. So the sets with nothing to spare form a chain, each contained in the next, and there are at most $n - 1$ of them. At a corner there must be $n - 1$, as we are in dimension $n - 1$. So $A_1 \subset A_2 \subset \dots \subset A_{n-1}$ with $|A_k| = k$. The place in $A_1$ has the number $1$, the next one has $g(2) - g(1) = 2$, and so on. That is an order. Conversely, each order meets all demands, and exactly these $n - 1$ with nothing to spare. So the solid is simple. (It is bounded, as each coordinate is at least $1$ and the sum is fixed. The point with all coordinates equal has something to spare everywhere. And none of the demands is superfluous: the mean of all orders that lie on one wall has something to spare in every other demand.)
 
 *Edges.* Leave out the set $A_k$ of the places of $1, \dots, k$. Then the numbers $k$ and $k + 1$ may be exchanged, and nothing else. So the $n - 1$ edges lead to the orders in which two consecutive numbers have changed places.
 
@@ -651,7 +659,7 @@ So the solid with $1024$ walls is the shadow of one with $21$, in a space with t
 
 ## Still open
 
-How far apart can two corners be? We have seen a long way up, but there was a short one next to it. Is there always a short way along the edges, up or down as one likes? Warren Hirsch asked in 1957 whether $n - d$ steps suffice for $n$ walls in dimension $d$. In 2010 Francisco Santos found a solid of dimension $43$ with $86$ walls for which they do not. One could still hope for a bound such as $n^2$ or $n^3$, that is, for some fixed power of $n$. A preprint of November 2026 gives solids for which no fixed power is enough. The best known upper bounds are far above what these solids need, so the true growth is not known.
+How far apart can two corners be? We have seen a long way up, but there was a short one next to it. Is there always a short way along the edges, up or down as one likes? Warren Hirsch asked in 1957 whether $n - d$ steps suffice for $n$ walls in dimension $d$. In 2010 Francisco Santos found a solid of dimension $43$ with $86$ walls for which they do not. One could still hope for a bound such as $n^2$ or $n^3$, that is, for some fixed power of $n$. A preprint of November 2026 gives solids for which no fixed power is enough. How fast the longest of the short ways really grows is not known.
 
 Which numbers of corners, edges and faces are possible at all? For space Ernst Steinitz gave the answer in 1906. Besides Euler's equation it takes only the two conditions that there are at most $2n - 4$ corners for $n$ walls, and at most $2V - 4$ walls for $V$ corners. For simple solids of any dimension the possible lists of $h_i$ are known since 1979, by work of Louis Billera, Carl Lee and Richard Stanley. For all solids of dimension four nobody knows them.
 
@@ -664,7 +672,7 @@ Which numbers of corners, edges and faces are possible at all? For space Ernst S
 
 One knows it by letting the solid sink. Each thing is counted at its last moment, when its highest corner goes under. So at each corner a few arriving edges tell everything. The solid may hang as one likes, and the counts stay the same. Turn it upside down, and the second half of the list is the first half. Let one wall go first, and the numbers of the wall are at most those of the whole. These two together leave no room.
 
-That the bound is reached one sees in a solid whose points are curves and whose walls are zeros. There a corner is a curve that touches the axis in pairs of neighbours, and to count corners is to lay dominoes on a ring.
+That the bound is reached one sees in a solid whose points are curves and whose walls are zeros. There a corner is a curve that meets the axis in pairs of neighbours, and to count corners is to lay dominoes on a ring.
 
 And it is not idle to ask it about solids that nobody can see. A map of stars is the lower side of one of them.
 :::

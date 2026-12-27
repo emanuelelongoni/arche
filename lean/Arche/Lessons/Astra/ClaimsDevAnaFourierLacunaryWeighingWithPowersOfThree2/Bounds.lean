@@ -40,7 +40,7 @@ theorem certificate :
   have p : Function.Periodic f 1 := fun t => by simp only [f,period _ t]
   obtain ⟨t,_,h⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr (zero_le_one : (0:ℝ) ≤ 1)) c.norm.continuousOn
   have m (x : ℝ) : ‖f x‖ ≤ ‖f t‖ := by
-    have b : f (Int.fract x) = f x := by simpa [Int.fract] using (p.zsmul ⌊x⌋).sub_eq x
+    have b : f (Int.fract x) = f x := by simpa only [Int.fract,mul_one] using (p.int_mul ⌊x⌋).sub_eq x
     rw [← b]
     exact h ⟨Int.fract_nonneg x,(Int.fract_lt_one x).le⟩
   exact ⟨t,m,lower.trans (m _),upper t,by norm_num,fun M hM => by linarith⟩

@@ -34,3 +34,27 @@ test("a sheet: its digits forwards and backwards, and the roots at a prime", asy
   await press(start, "x² = 5, start 1");
   await expect(start).toContainText("2 is not more than 2 · 1. The theorem says nothing.");
 });
+
+test("whole numbers: a number of one's own, its powers, a moved grid, and a prime that splits", async ({ page }) => {
+  await open(page, "/read/dev.nt.whole.norm.what-ordinary-integers-know");
+  const grid = page.locator(".plate").nth(0);
+  await key(grid, "The factor", "ArrowLeft");
+  await expect(grid).toContainText("Times 2 + √3: area 1.");
+  await expect(grid).toContainText("Every point is reached, also the number 1.");
+  await open(page, "/read/dev.nt.whole.powers.which-numbers-are-whole");
+  const missed = page.locator(".plate").nth(2);
+  await press(missed, "√3");
+  await expect(missed).toContainText("is not whole.");
+  await press(missed, "√13");
+  await key(missed, "The point", "ArrowUp");
+  await expect(missed).toContainText("is whole.");
+});
+
+test("two coefficients: the places where the equation fails, and the last place from the others", async ({ page }) => {
+  await open(page, "/read/dev.nt.quadratic.product.never-alone");
+  const board = page.locator(".plate").nth(0);
+  await press(board, "one is a square");
+  await expect(board).toContainText("It fails nowhere.");
+  await press(board, "both negative");
+  await expect(board).toContainText(/It fails at (two|four) of the places\./);
+});

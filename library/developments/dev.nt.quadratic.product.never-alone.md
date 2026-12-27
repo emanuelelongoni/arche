@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-all-places-together-know" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.quadratic.product.never-alone/checks/
 mathematics: dev.nt.quadratic.product.never-alone/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.quadratic.symbol, capability: apply}
   - {atom: nt.quadratic.formulas, capability: apply}
@@ -49,6 +50,8 @@ What do you notice about the *number* of the places?
 In all these examples it is even. It can be $0$ or $2$, and with more primes also larger. For example $z^2 = -x^2 + 4389y^2$ with $4389 = 3 \cdot 7 \cdot 11 \cdot 19$ fails at exactly these four primes. But we have not met the number $1$. Is this always so?
 :::
 
+::live nt-quadratic/board
+
 ## The law
 
 :::atom nt.quadratic.product | Hilbert's product formula
@@ -58,6 +61,10 @@ So the number of places at which $z^2 = ax^2 + by^2$ fails is finite and even.
 :::
 
 What happens at $3$ seems to know nothing of what happens at $7$. The fields $\mathbb{Q}_3$ and $\mathbb{Q}_7$ are built from the same fractions, but with two sizes that know nothing of each other. And still the answer at the last place follows from the answers at all the others.
+
+:::aloud
+$\prod_v (a, b)_v$ | the product over all v of the symbols of a and b at v
+:::
 
 :::note
 *A likeness.* The [sizes of a fraction](/read/dev.nt.places.approximation.who-pays) at all places also have the product $1$. There the proof was one line, since each prime pays for itself. Here different primes have to agree with each other, and that lies deeper.
@@ -112,6 +119,8 @@ It can only fail at $2$, $3$ and $101$. At $2$ it does not fail, since $101$ lea
 We did not compute a single square modulo $101$.
 
 ::drills use
+
+::live nt-quadratic/board show=last
 
 ## Every even set
 

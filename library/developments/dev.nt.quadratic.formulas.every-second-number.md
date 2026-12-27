@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-such-equation-fail-at-prime" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.quadratic.formulas.every-second-number/checks/
 mathematics: dev.nt.quadratic.formulas.every-second-number/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.padic.squares, capability: apply}
   - {atom: nt.padic.hensel, capability: apply}
@@ -57,6 +58,11 @@ Let $v$ be a place, and let $a$ and $b$ be numbers in $\mathbb{Q}_v$ other than 
 :::
 
 Some things can be seen at once. The order of $a$ and $b$ does not matter. If one multiplies $a$ or $b$ by a square other than $0$, nothing changes, because the square can be put into $x$ or $y$. If $a$ or $b$ is a square, the symbol is $1$. We have $(a, -a)_v = 1$, for one can take $x = y = 1$ and $z = 0$. And at $\infty$ the symbol is $-1$ exactly if $a$ and $b$ are both negative.
+
+:::aloud
+$(a, b)_v$ | the symbol of a and b at v
+$\mathbb{Q}_\infty$ | Q infinity, the real numbers
+:::
 
 So $a$ and $b$ matter [only up to squares][^classes]. Then there are few cases. For an odd prime there are four classes, namely $1$, $e$, $p$ and $ep$, where $e$ is a unit that is not a square. For $p = 2$ there are eight, the products of some of the numbers $-1$, $2$ and $5$. In principle one could make a table for each prime. [Here are two of them][^tables].
 
@@ -115,6 +121,8 @@ So $N_e$ consists of the classes of $1$ and $e$, and the symbols of $e$ with $p$
 For $p = 2$ one does the same with eight classes. Take $a = -1$. Then $N_a$ consists of the sums of two squares. It contains $2 = 1 + 1$ and $5 = 4 + 1$, and so the classes of $1$, $2$, $5$ and $10$. It does not contain $-1$. Otherwise $x^2 + y^2 + z^2 = 0$ would have a solution in $2$-adic integers that are not all even, but squares leave the remainder $0$ or $1$ modulo $4$. For the other six rows we refer to [the full proof](/atom/nt.quadratic.formulas.proof-subgroups-of-index-two). It names two more classes in each $N_a$. That a class is missing follows there from two symbols, $(-1, -1)_2 = -1$ and $(2, 5)_2 = -1$.
 
 ::drills halves
+
+::live nt-quadratic/reached
 
 ## Only a few values
 

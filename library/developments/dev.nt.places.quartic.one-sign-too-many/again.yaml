@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A cheap trick
+  ask: 'Why does $(x^2 - 2)(x^2 - 17)(x^2 - 34) = 0$ have a solution at every place and none in fractions, and why does this teach little?'
+  say: 'At a prime that divides none of the numbers, if $2$ and $17$ are not squares, their product is one. At $2$ the number $17$ is a square,
+    and at $17$ the number $2$. But the equation says "or", and at each place another of three equations helps.'
+- part: One equation of degree four
+  ask: 'Two equations with four unknowns become one of degree four. Which step uses that $2$ is not the square of a fraction?'
+  say: 'If $w = 0$ in a solution of the pair, then $x = 0$ and $2y^2 = u^2$. This has only the solution zero, because $2$ is not the square of
+    a fraction. So $w$ is not $0$, and one may divide by it. Then $\frac uw$ is the square of $\frac xw$.'
+- part: Every place says yes
+  ask: 'There are infinitely many places. Why are a few cases enough to find a solution of $2y^2 = x^4 - 17z^4$ at each of them?'
+  say: 'Only this matters: is $2$ a square there, is $-1$ one, is $17$ one? If $2$ is a square, a solution is seen at once. At $2$ the number
+    $17$ is a fourth power. In the other cases one uses that the product of two units that are not squares modulo an odd prime is a square.'
+- part: One sign too many
+  ask: 'Every place has solutions. How can one nevertheless prove that there is none in fractions other than zero?'
+  say: 'For every solution with $y \ne 0$ at a place the sign $(y, 17)_v$ is $1$, except at $17$, where it is $-1$. A solution in fractions other
+    than zero has $y \ne 0$ and is a solution at every place. So its signs would have the product $-1$. But for two fractions other than $0$ the
+    product of all signs is $1$.'
+- part: What was different for one equation?
+  ask: 'For $z^2 = ax^2 + by^2$ a minus sign is itself an obstacle. What is it for the equation of degree four?'
+  say: 'It is no obstacle at its place, since there are solutions at $17$. It is something that all solutions at this place have in common. Only
+    when one looks at all places at once does it forbid a common solution in fractions.'
+- part: Degree three
+  ask: 'Why does $3x^3 + 4y^3 + 5z^3 = 0$ have a solution at a prime $p$ that leaves the remainder $1$ modulo $3$?'
+  say: 'Modulo such a prime the third powers have the index three among the remainders other than $0$. So one of $3$, $5$, $\frac53$ and $15$
+    is a third power, and for each of the four a solution is known. By Hensel''s lemma it is a true one. That there is none in fractions but zero
+    was proved by Selmer.'

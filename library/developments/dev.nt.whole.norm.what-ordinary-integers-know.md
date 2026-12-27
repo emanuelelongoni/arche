@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-norm-and-trace-tell" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.norm.what-ordinary-integers-know/checks/
 mathematics: dev.nt.whole.norm.what-ordinary-integers-know/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.whole.number-field, capability: apply}
   - {atom: nt.whole.minimal, capability: apply}
@@ -58,6 +59,13 @@ They lie in $K$. The characteristic polynomial $\chi_\alpha = \det(XI - M_\alpha
 :::
 
 Another basis gives [the same determinant and the same trace][^basis]. So norm and trace belong to the number and the two fields, and not to our coordinates.
+
+:::aloud
+$N(\alpha)$ | the norm of alpha
+$\operatorname{Tr}(\alpha)$ | the trace of alpha
+$M_\alpha$ | M alpha
+$\chi_\alpha$ | chi alpha, or: the characteristic polynomial of alpha
+:::
 
 [^basis]: In another basis the matrix is $S^{-1}M_\alpha S$ with an invertible matrix $S$. The *trace* is the sum of the entries on the diagonal. Determinant, trace and characteristic polynomial do not change when $M$ is replaced by $S^{-1}MS$.
 
@@ -133,6 +141,8 @@ The norm helps with other divisions too. If $\alpha$ divides $\beta$, that is, i
 
 ::drills units
 
+::live nt-whole/moved-grid
+
 ## Where the others are
 
 At school one multiplies by $1 - \sqrt2$. What is this number? It is what becomes of $1 + \sqrt2$ if we exchange $\sqrt2$ with $-\sqrt2$. No equation with rational coefficients can tell the two apart. The cube root $\theta$ has two such partners. They are [the other complex roots][^three] of $X^3 - 2$, namely $\omega\theta$ and $\omega^2\theta$ with
@@ -183,6 +193,8 @@ Is this what you proposed for $1 + \theta$?
 :::
 
 ::drills images
+
+::live nt-whole/cube-root
 
 ## One integer with three faces
 

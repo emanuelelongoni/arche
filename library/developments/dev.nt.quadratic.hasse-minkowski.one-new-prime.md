@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-changes-with-four" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.quadratic.hasse-minkowski.one-new-prime/checks/
 mathematics: dev.nt.quadratic.hasse-minkowski.one-new-prime/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.quadratic.product, capability: apply}
   - {atom: nt.quadratic.ternary, capability: apply}
@@ -90,6 +91,11 @@ No. At $2$ the prime $2$ has to occur an odd number of times. At $3$ the prime $
 
 So we need a new prime $\ell$. Put $t = 2\ell$. The demands become demands on the remainders of $\ell$:
 
+:::aloud
+$\ell$ | ell
+$2\ell$ | two ell
+:::
+
 - At $2$: $\ell$ leaves the remainder $1$ modulo $4$.
 - At $3$: $2\ell$ is a square modulo $3$. So $\ell$ leaves the remainder $2$.
 - At $7$: $2\ell$ is $3$ times a square modulo $7$. As $2 = 3^2 - 7$ is a square there and $3$ is not, $\ell$ is not a square. So $\ell$ leaves the remainder $3$, $5$ or $6$.
@@ -111,6 +117,8 @@ The law of even numbers is false for the whole equation. But it holds for its ha
 $$3^2 + 1^2 = 10 = 3 \cdot 1^2 + 7 \cdot 1^2 .$$
 
 ::drills meeting-point
+
+::live nt-quadratic/meet
 
 ## The theorem
 

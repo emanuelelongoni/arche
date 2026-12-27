@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-numbers-are-whole" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.powers.which-numbers-are-whole/checks/
 mathematics: dev.nt.whole.powers.which-numbers-are-whole/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.minimal-polynomial, capability: read}
@@ -21,6 +22,11 @@ Without a calculator one sees a difference, too. We have $\varphi^2 = \varphi + 
 $$\varphi^4 = 3\varphi + 2, \qquad \varphi^5 = 5\varphi + 3, \qquad \varphi^6 = 8\varphi + 5, \quad \dots$$
 
 However long we go on, [no fraction appears][^powers]. For the second number $\beta^2 = \beta + \frac12$, and
+
+:::aloud
+$\varphi^{10}$ | phi to the ten
+$\sqrt[3]{10}$ | the third root of ten
+:::
 
 $$\begin{aligned} \beta^3 &= \tfrac32\beta + \tfrac12, & \beta^4 &= 2\beta + \tfrac34,\\ \beta^5 &= \tfrac{11}4\beta + 1, & \beta^6 &= \tfrac{15}4\beta + \tfrac{11}8, \quad \dots \end{aligned}$$
 
@@ -110,11 +116,18 @@ The number $\psi$ is the other root of $X^2 - X - 1$, so it is whole. Then $s = 
 But $\psi^{20}$ is tiny, about $0.00007$. So $\varphi^{20}$ is almost the integer $s = 15127$. In the same way $\varphi^k$ differs from the integer $\varphi^k + \psi^k$ only by $\psi^k$, and this tends to $0$.
 :::
 
+::live nt-whole/own-powers show=near
+
 :::atom nt.whole.number-field | Number fields and their whole numbers
 A *number field* is a field $K$ with $\mathbb Q \subseteq K \subseteq \mathbb C$ that has finite dimension over $\mathbb Q$. The algebraic integers in $K$ form a ring. It is called the *ring of integers* of $K$ and is written $\mathcal O_K$.
 :::
 
 That they form a *ring* means that sums, differences and products of whole numbers in $K$ are again whole numbers in $K$, and that $0$ and $1$ are among them. This is what we have just shown, since $-1$ is whole. And what we know about fractions says $\mathcal O_K \cap \mathbb Q = \mathbb Z$.
+
+:::aloud
+$\mathcal O_K$ | O K, or: the ring of integers of K
+$\mathbb Q(\sqrt d)$ | Q adjoin the root of d
+:::
 
 ## One polynomial decides
 
@@ -186,6 +199,8 @@ Did your condition look at one equation, or at the powers, or at something else?
 
 ::drills powers
 
+::live nt-whole/own-powers show=denominators
+
 ## What one does not see
 
 If $\theta$ is whole, then so are all integer combinations of its powers. These are the numbers one can see. Are there others in the field $\mathbb Q(\theta)$, the smallest field that contains $\theta$? For $\theta = \sqrt d$ it consists of all $x + y\sqrt d$ with rational $x$ and $y$.
@@ -227,6 +242,8 @@ Squares have [the remainders $0$ and $1$ modulo $4$][^squares], for even and for
 So here two numbers, $1$ and one more, generate everything. For larger fields it is harder to be sure that nothing is missing, and in some fields [the powers of one number are never enough](/atom/nt.frobenius.false-monogenic), however one chooses it.
 
 ::drills missed
+
+::live nt-whole/missed
 
 ## What carried the proofs
 

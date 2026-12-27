@@ -5,6 +5,7 @@ status: draft
 commission: the reading "where-principle-fail" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.places.quartic.one-sign-too-many/checks/
 mathematics: dev.nt.places.quartic.one-sign-too-many/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.quadratic.product, capability: apply}
   - {atom: nt.quadratic.formulas, capability: apply}
@@ -38,6 +39,8 @@ For every other prime $p$ the numbers $2$ and $17$ are units. If neither is a sq
 :::
 
 ::drills which-root
+
+::live nt-quadratic/quartic-place show=roots
 
 But this is a cheap trick. The equation says *or*: it hides three equations behind one, and at each place another one of them helps. Our two equations say *and*. Let us put them together honestly.
 
@@ -134,6 +137,8 @@ If $17$ divided $x$, it would divide $2y^2$, and so $y$. Then $17^2$ would divid
 
 Modulo $17$ this says $(6y)^2 = (x^2)^2$, so $6y = x^2$ or $6y = -x^2$. The number $-1 = 4^2 - 17$ is a square modulo $17$. So in both cases $6y$ is a square. The squares other than $0$ are $1, 2, 4, 8, 9, 13, 15, 16$, and $6$ is not among them. So $y$ is not a square modulo $17$, and $(y, 17)_{17} = -1$.
 :::
+
+::live nt-quadratic/quartic-place show=signs
 
 ## What was different for one equation?
 

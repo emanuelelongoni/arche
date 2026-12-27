@@ -85,7 +85,6 @@ theorem certificate {H : ℝ} (hH : 0 < H) (φ : ℝ → ℝ) (hc : ContinuousOn
     have z : (∫ h in Ioo 0 y, (∫ v in Ioo 0 h, φ v / √(h-v)) / √(y-h)) = 0 := by
       apply setIntegral_eq_zero_of_forall_eq_zero
       intro h hh
-      dsimp only
       rw [setIntegral_congr_set Ioo_ae_eq_Icc,zero h ⟨hh.1,(hh.2.trans hy.2).le⟩,zero_div]
     rw [intervalIntegral.integral_of_le hy.1.le, ← setIntegral_congr_set Ioo_ae_eq_Ioc]
     exact (mul_eq_zero.mp (e.symm.trans z)).resolve_right Real.pi_ne_zero

@@ -2,7 +2,7 @@ title: Does it factor?
 question: How does one tell whether a polynomial factors?
 answer: >-
   One rarely has to find the factors. A factor is a choice of roots that belong together, and it leaves traces in every place where the polynomial can be looked at. One can look at it modulo a prime, by the powers of a prime in its coefficients, by its values at whole numbers, or beside a second polynomial.
-  Remainders modulo primes are not enough for all polynomials, since $X^4+1$ factors modulo every prime and does not factor over the rational numbers. The values at whole numbers always decide in the end, but by a long search. Over a finite field linear algebra counts the factors exactly, and over any field one can say when $X^n-a$ factors.
+  Remainders modulo primes are not enough for all polynomials, since $X^4+1$ factors modulo every prime and does not factor over the rational numbers. For a polynomial with rational coefficients one first clears the denominators. Then the values at whole numbers always decide in the end, but by a long search. Over a finite field linear algebra counts the factors exactly, and over any field one can say when $X^n-a$ factors.
 belongs: >-
   A reading belongs if it asks what can be known about the factors of a polynomial from its coefficients. How to make a field with a root belongs with quotients and field extensions, where real roots lie belongs with real roots, and the symmetries of the roots belong with Galois theory.
 readings:
@@ -105,7 +105,7 @@ readings:
     question: Can the values at a few whole numbers decide?
     role: spine
     answer: >-
-      Yes. The value of a factor divides the value of the polynomial, and few values determine a factor, so a finite search decides. Often much less is enough. More than $2n$ prime values prove that a polynomial of degree $n$ is irreducible, and one prime value does it if all roots are far away from the place.
+      Yes. Let the coefficients be whole numbers, and look for factors of the same kind. The value of a factor divides the value of the polynomial, and few values determine a factor, so a finite search decides. Often much less is enough. If a polynomial of degree $n \ge 1$ has a value $\pm p$ with $p$ prime at more than $2n$ whole numbers, it is irreducible over the integers. One such value, at $m$, is enough if every complex root has a distance greater than $1$ from $m$.
     opening: >-
       Take any prime number with at least two digits, say $2027$, and read the digits as coefficients, $2X^3+2X+7$. It does not factor over the integers, whichever prime you took.
     able:
@@ -170,13 +170,13 @@ readings:
     question: What if a prime divides almost all coefficients?
     role: spine
     answer: >-
-      Then the remainder modulo the prime says little, but the powers of the prime in the coefficients still speak. Draw them as heights over the places $0,\dots,n$. Let the constant term not be $0$. If no height lies below the line from the first to the last, and the line meets no whole point between its ends, the polynomial does not factor over the rational numbers.
+      Then the remainder modulo the prime says little, but the powers of the prime in the coefficients still speak. Draw them as heights over the places $0,\dots,n$. Let the constant term not be $0$. Let the degree $n$ be at least $1$. If no height lies below the line from the first to the last, and the line meets no whole point between its ends, the polynomial does not factor over the rational numbers.
     opening: >-
       $X^4+4$ factors, but $X^3+4$, $X^5+4$ and $X^7+4$ do not. The prime $2$ knows it, although modulo $2$ all of them are only powers of $X$. What does it know?
     able:
       - find a prime for which the drawing proves that a polynomial does not factor
-      - write down irreducible polynomials of every degree
-      - prove that the polynomial $X^n-Y^m$ is irreducible over a field exactly if $m$ and $n$ are coprime
+      - write down irreducible polynomials of every positive degree
+      - prove that for $m, n \ge 1$ the polynomial $X^n-Y^m$ is irreducible over a field exactly if $m$ and $n$ are coprime
     needs:
       polynomials/what-content-polynomial-carry: Gauss's lemma for one prime, which this page tilts.
       polynomials/what-reduction-modulo-prime-prove: What a prime says if it does not divide the leading coefficient.
@@ -188,25 +188,25 @@ readings:
     leaves:
       ring.reduction.eisenstein: The criterion for a prime ideal of any commutative ring.
       ring.reduction.binomial-prime: $X^n-p$. It is a case of the page.
-      ring.reduction.shift: Replacing $X$ by $X+1$ changes the drawing and does not change whether the polynomial factors. A line.
+      ring.reduction.shift: Replacing $X$ by $X+1$ can change the drawing and does not change whether the polynomial factors. A line.
       ring.reduction.reverse-irreducible: The coefficients read backwards. The drawing in a mirror.
       ring.reduction.two-variable: A polynomial in two letters, a problem.
     leads:
       polynomials/power-minus-number: For which $n$ and $a$ does $X^n-a$ factor?
       padic-analysis/where-zeros: The slopes with the opposite sign say how often the prime divides the roots, in a larger field. Each edge speaks of as many roots as it is long from left to right.
     note: >-
-      The wrong turn is "a whole point on the line means a factor". $X^6-4$ and $X^6+4$ have the same drawing, and only the first factors. A whole point only leaves room. $X^6+4$ is irreducible, since the drawing leaves only two cubics, and a real cubic has a root. Prove Eisenstein's criterion for whole numbers first, by reduction, where $gh=aX^n$ forces both constant terms to be divisible by $p$. It says nothing about $X^3+4$. Then let the reader draw the heights and push a line up from below until it touches. Draw also the two factors of $X^4+4$. Each takes half of the line. Write the table of the products $b_ic_j$, first for a flat line, and then tilt it. Call the exponent of $p$ a height and speak of $\mathbb Q$. The general field stays behind a link, and only the exponent of $Y$ is used once more. The sum $1+X+\dots+X^{p-1}$ comes last, as a drawing that says nothing until one moves it. The problem x.ring.factoring.exponential belongs here.
+      The wrong turn is "a whole point on the line means a factor". $X^6-4$ and $X^6+4$ have the same drawing, and only the first factors. A whole point only leaves room. $X^6+4$ is irreducible, since the drawing leaves only two cubics, and a real cubic has a root. Prove Eisenstein's criterion for whole numbers first, by reduction, where $g$ and $h$ keep their positive degrees modulo $p$, since $p$ does not divide the leading coefficient. Then $gh=aX^n$ forces both constant terms to be divisible by $p$. It says nothing about $X^3+4$. Then let the reader draw the heights and push a line up from below until it touches. Draw also the two factors of $X^4+4$. Each takes half of the line. Write the table of the products $b_ic_j$, first for a flat line, and then tilt it. Call the exponent of $p$ a height and speak of $\mathbb Q$. The general field stays behind a link, and only the exponent of $Y$ is used once more. The sum $1+X+\dots+X^{p-1}$ comes last, as a drawing that says nothing until one moves it. The problem x.ring.factoring.exponential belongs here.
 
   - id: power-minus-number
     exists: dev.ring.factoring.capelli.minus-four
     question: When does a power minus a number factor?
     role: tangent
     answer: >-
-      For two reasons that one can see, and for no other. Either $a$ is a $q$th power for a prime $q$ that divides $n$, or $4$ divides $n$ and $a$ is $-4$ times a fourth power. This holds over every field.
+      Let $n \ge 1$. It factors for two reasons that one can see, and for no other. Either $a$ is a $q$th power for a prime $q$ that divides $n$, or $4$ divides $n$ and $a$ is $-4$ times a fourth power. This holds over every field.
     opening: >-
       Among the polynomials $X+4$, $X^2+4$, $X^3+4$ and so on, exactly each fourth one factors over the rational numbers. The identity that splits $X^4+4$ splits them all.
     able:
-      - decide for which $n$ the polynomials $X^n-64$ and $X^n+64$ factor
+      - decide for which $n \ge 1$ the polynomials $X^n-64$ and $X^n+64$ factor
       - say where the number $-4$ comes from
       - prove for an odd prime $q$ that a root of $X^q-a$ is no $q$th power in the field that it generates, if $a$ is none in the given field
     needs:
@@ -342,7 +342,7 @@ readings:
       completion/when-factorisation-lift: From a factorisation into coprime factors modulo $p$ one gets one modulo every power of $p$. This is how factors over the integers are found in practice.
       dimension-subgroups/how-code-correct-error: Modulo $2$, the multiples of $X^3+X+1$ among the remainders modulo $X^7-1$ form a code that corrects one error.
     note: >-
-      The wrong turn is "$a^p=a$ holds for all $a$, by Fermat". It holds for the remainders modulo $p$. In a larger field the equation still has only $p$ solutions, and this is what counts. Write the page for $\mathbb F_p$ and leave larger finite fields to the atom. Say that modulo $2$, for degree five and without a root, one trial division would do, since $X^2+X+1$ is the only irreducible quadratic, and that trials grow fast with the degree. Draw the ring as boxes of different sizes with the same small line in each. Work through both polynomials of the opening, and look at the derivative first, since $X^2$ modulo $2$ would be counted as one factor. For $X^7-1$ modulo $2$ let the reader follow $1,2,4$ and $3,6,5$ with a finger before the theorem is stated. The problem x.ring.factoring.one-piece belongs here, and it ends at an open question.
+      The wrong turn is "$a^p=a$ holds for all $a$, by Fermat". It holds for the remainders modulo $p$. In a larger field the equation still has only $p$ solutions, and this is what counts. Write the page for $\mathbb F_p$ and leave larger finite fields to the atom. Say that modulo $2$, for degree five and without a root, one trial division would do, since $X^2+X+1$ is the only irreducible quadratic, and that trials grow fast with the degree. Draw the ring as boxes of different sizes with the same small line in each. Work through both polynomials of the opening, and look at the derivative first, since $X^2$ modulo $2$ would be counted as one factor. For $X^7-1$ modulo $2$ let the reader follow $1,2,4$ and $3,6,5$ with a finger before the theorem is stated. Prove the number of factors by counting the cycles. That the lengths of the cycles are the degrees is quoted, with a link to `ring.factoring.roots-of-unity`, where the rest of the proof stands. The problem x.ring.factoring.one-piece belongs here, and it ends at an open question.
 
   - id: which-values-determine-polynomial
     exists: dev.ring.poly.grid.put-in-numbers

@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "One step, and then all of them"
+  ask: >-
+    One step errs by at most $Ch^{p+1}$. Why is the whole error of the size of $h^p$, and why does the growth of old errors not spoil this?
+  say: >-
+    There are $\frac Th$ steps, and they use up one power of $h$. An old error is enlarged by at most $1 + hL$ in each step, and after all
+    steps by at most $e^{LT}$. This number does not know $h$.
+- part: "Ask in the middle"
+  ask: >-
+    Why is the speed in the middle of the step so much better than the speed at its beginning?
+  say: >-
+    If the speed grows, the speed at the beginning is too small for the whole step. The speed in the middle is too large for one half and
+    too small for the other, and the two errors nearly cancel. One can reach the middle with a poor half step, since one only asks for the
+    direction there.
+- part: "Ask more often"
+  ask: >-
+    Why can a method that asks $s$ times, each time using only earlier answers, not have an order larger than $s$?
+  say: >-
+    For $y' = y$ each question raises the degree in $h$ by one at most. So a step multiplies by a polynomial of degree at most $s$. For the
+    order $p$ it must agree with $e^h$ up to the term with $h^p$, and this term is not $0$.
+- part: "Too many steps"
+  ask: >-
+    When do smaller steps make a calculation worse?
+  say: >-
+    When rounding takes over. Each step adds a rounding error of up to $\rho$, and more steps add more of them. The bound contains $Ch^p +
+    \frac{\rho}{h}$. The first part falls with $h$ and the second one grows.

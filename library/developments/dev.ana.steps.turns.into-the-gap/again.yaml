@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "At the same time, or in turn"
+  ask: >-
+    Two linear laws take turns, each for a short time $h$. What measures the error of one round, and what remains of it up to the time $1$?
+  say: >-
+    The commutator $[A, B] = AB - BA$. One round is wrong by about $\frac{h^2}{2}[A, B]$. There are $\frac1h$ rounds, so an error of the
+    size of $h$ remains. If nothing is lost for all small $h > 0$, then $AB = BA$.
+- part: "A rotation out of two shears"
+  ask: >-
+    What kind of law is made for taking turns?
+  say: >-
+    One that can be cut into parts which one can solve exactly, although nobody can solve the whole. For the swing the two parts are shears,
+    and their exponentials break off after the second term.
+- part: "Read it from behind"
+  ask: >-
+    What does one gain by doing half of $A$, then $B$, then the other half of $A$, and what does it cost?
+  say: >-
+    The error term with the commutator cancels, so the order becomes $2$. It costs almost nothing: when rounds follow each other, the two
+    halves of $A$ that meet are done as one.
+- part: "Sideways"
+  ask: >-
+    The robot can only drive and turn. How does it get to the side, and why is that slow?
+  say: >-
+    It drives, turns, drives back and turns back. The terms with $h$ cancel, and $h^2[D, T]$ is left, up to terms of size $h^3$: a motion to
+    the side. Four moves of size $h$ bring only about $h^2$, so half the size needs four times as many rounds.

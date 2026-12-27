@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "The numbers a machine has"
+  ask: >-
+    What is always small when a machine rounds a number, and what can be large?
+  say: >-
+    The relative error is small: at most $u = \frac12\beta^{1-t}$ with $t$ digits to the base $\beta$. The absolute error can be large,
+    since the numbers of the machine lie farther apart the larger they are.
+- part: "Move the errors into the question"
+  ask: >-
+    An answer was calculated with many roundings. How can one still say something about it that is exactly true?
+  say: >-
+    Read each line backwards. A factor $1 + \delta$ on the result can be moved to a coefficient. Then the calculated numbers solve *exactly*
+    a system whose coefficients differ a little from the given ones. For a triangular system each coefficient changes only by a tiny part of
+    itself.
+- part: "Where the second equation went"
+  ask: >-
+    What does a small pivot destroy, and how?
+  say: >-
+    It makes a huge multiplier. The first equation is then added to the second one with such a weight that the numbers of the second one are
+    rounded away beside it. The calculated factors belong to another matrix. Their error is small compared with $|L|\,|U|$, and this can be
+    much larger than $A$.
+- part: "Is that enough?"
+  ask: >-
+    If the largest entry of the column is always taken as the pivot, no multiplier exceeds $1$. Why is this no proof that all goes well?
+  say: >-
+    Small multipliers can still let the entries grow. There is a matrix with $n$ rows and entries $0$, $1$ and $-1$ whose last column
+    doubles in every step, up to $2^{n-1}$. With $60$ rows its ones are lost beside this number, in double precision too. In practice such
+    growth is hardly ever met.

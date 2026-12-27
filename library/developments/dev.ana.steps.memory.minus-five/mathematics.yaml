@@ -60,3 +60,13 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive1/Recurrences.lean
     declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive1.Recurrences.almost
     scope: "For every positive step count N, the given recurrence has value 1 at step N. The rule including the derivative difference is exact on both tests for every starting time and step size."
+- id: m8
+  place: >-
+    What the tool "own-rule" says about the reader's own rule, under "The rule has a will of its own"
+  claim: >-
+    Let a, b, c, d be real numbers. The rule z_(k+2) = a z_(k+1) + b z_k + h(c f_(k+1) + d f_k) is exact for y = 1, y = t and y = t^2, for every time and every h, if and only if b = 1 - a, c = 2 - a/2 and d = -a/2. For such a rule and y = t^3 the exact value minus the calculated one is (2 + a/2) h^3 after one step from exact values. The zeros of x^2 - a x - (1 - a) are 1 and a - 1. The solution of e_(k+2) = a e_(k+1) + (1 - a) e_k with e_0 = 0, e_1 = 1 is bounded if and only if 0 <= a < 2, and if a < 0 or a > 2 the quotient e_(k+1)/e_k tends to a - 1.
+  lean:
+    status: open
+    path: lean/Arche/Developments/MinusFive/Claim8.lean
+    declaration: Arche.Developments.MinusFive.Claim8.certificate
+    scope: To be written.

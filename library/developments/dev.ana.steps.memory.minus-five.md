@@ -42,6 +42,12 @@ $$z_{k+2} = \alpha z_{k+1} + \beta z_k + h\,(\gamma f_{k+1} + \delta f_k)$$
 
 with four numbers. It costs one new question in each step. Which numbers are best?
 
+:::aloud
+$z_{k+2}$ | z k plus two
+$\alpha z_{k+1} + \beta z_k$ | alpha times z k plus one, plus beta times z k
+$f_{k+1}$ | f k plus one
+:::
+
 :::pause
 Suppose that the rule is to be exact, from exact old values, for $y = 1$, $y = t$, $y = t^2$ and $y = t^3$. How many equations are these for the four numbers? Write down the first one.
 +++
@@ -110,6 +116,8 @@ One half we have seen. For the other half there is a fine idea. Write the whole 
 [^fractions]: For the sharp rule with the start $0, 1$ the series is $\frac{s}{1 + 4s - 5s^2} = \frac16\Bigl(\frac{1}{1 - s} - \frac{1}{1 + 5s}\Bigr)$. So $z_k = \frac{1 - (-5)^k}{6}$.
 
 [The zeros of the two rules][^circle] show at a glance which one is mad.
+
+::live ana-steps/own-rule
 
 [^circle]: ![circle]
   The zeros of the sharp rule are $1$ and $-5$, those of the plain rule $1$ and $0$. The disc is the unit disc. Every sensible rule has the zero $1$.

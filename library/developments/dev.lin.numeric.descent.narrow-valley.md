@@ -39,6 +39,12 @@ Put $b = Ax_*$. The right side is $f(x_*) + \frac12\langle x, Ax \rangle - \lang
 
 So solving the system means finding the lowest point of a bowl. [Its axes are the eigenvectors][^axes], and it is narrow where the eigenvalue is large. The direction of steepest descent at $x$ is $b - Ax$, the residual.
 
+:::aloud
+$\langle x, Ax \rangle$ | the inner product of x and A x
+$x_*$ | x star
+$f(x_*)$ | f of x star
+:::
+
 [^axes]: A symmetric matrix has an orthonormal basis of eigenvectors, by [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](/read/dev.lin.spectral.symmetric.tilted-ellipse) In this basis $f$ is a sum of parabolas.
 
 An old method appears in a new light. In the method of Gauss and Seidel one goes through the equations and solves each for the unknown on its diagonal.
@@ -74,7 +80,13 @@ $$\langle p, q \rangle_A = \langle p, Aq \rangle .$$
 
 Steepest descent does something else. Its next direction is perpendicular to the last one in the *usual* sense. That is the wrong right angle.
 
+:::aloud
+$\langle p, q \rangle_A$ | the inner product of p and q for A, or: the A inner product of p and q
+:::
+
 With conjugate directions $p_0, p_1, \dots$ each walk is made once and never repaired. In $n$ dimensions there is no direction left after $n$ walks, so you have arrived.
+
+::live lin-numeric/second-walk
 
 But where do such directions come from? One could take any basis and make it perpendicular for $\langle\ ,\ \rangle_A$ step by step. For this one would have to keep all earlier directions, and correct each new one by all of them. Here is the small miracle: if each new vector is the residual, one correction is enough.
 
@@ -114,6 +126,12 @@ $$|x_k - x_*|_A \le \max_\lambda|Q(\lambda)| \cdot |x_*|_A$$
 
 for *every* such $Q$, where $\lambda$ runs through the eigenvalues. So we ask for a polynomial that is $1$ at $0$ and [small at all eigenvalues][^poly].
 
+:::aloud
+$Q(A)\,x_*$ | Q of A, applied to x star
+$|z|_A$ | the length of z for A, or: the A norm of z
+$\max_\lambda|Q(\lambda)|$ | the largest absolute value of Q of lambda, over all lambda
+:::
+
 [^poly]: ![poly]
   The value at $0$ is $1$. The eigenvalues are the marks on the line. A polynomial of degree $3$ can vanish at three of them. For steepest descent one has no such choice.
 
@@ -124,6 +142,8 @@ Let $A$ be a symmetric real matrix whose eigenvalues are all positive, and let $
 :::
 
 The size of the matrix does not occur. A million equations with three different eigenvalues need three steps.
+
+::live lin-numeric/three-zeros
 
 And if one knows nothing but the smallest eigenvalue $m$ and the largest $L$? Then one wants a polynomial that is small on the whole interval from $m$ to $L$. [The best ones are Chebyshev's][^cheb]. With $\kappa = \frac Lm$ they give
 

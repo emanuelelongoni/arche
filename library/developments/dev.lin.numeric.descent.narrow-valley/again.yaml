@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "A system is a valley"
+  ask: >-
+    Which matrices turn a system into a search for the lowest point, and what is gained by that?
+  say: >-
+    The real symmetric ones with positive eigenvalues. Then the solution of $Ax = b$ is the only lowest point of $f(x) = \frac12\langle x,
+    Ax \rangle - \langle b, x \rangle$. "A better point" has a meaning, and one can prove convergence by going down.
+- part: "The second direction"
+  ask: >-
+    You stand at the lowest point in the direction $p$. Which directions $q$ do not spoil this, and what does one correction buy?
+  say: >-
+    Those with $\langle p, Aq \rangle = 0$: perpendicular for the inner product that belongs to the bowl. If each new direction is made from
+    the residual, only the last direction has to be corrected for, because $A$ is symmetric. In exact calculation one arrives after at most
+    $n$ walks.
+- part: "A question about polynomials"
+  ask: >-
+    What have polynomials to do with the error after $k$ steps?
+  say: >-
+    From the start $0$ the error is $Q(A)x_*$ with a polynomial $Q$ of degree at most $k$ and $Q(0) = 1$, and the method finds the best of
+    them, in the length that belongs to $A$. So the question is how small such a polynomial can be at all eigenvalues. If there are only $d$
+    different ones, $d$ steps are enough in exact calculation.
+- part: "What rounding does to it"
+  ask: >-
+    The promise "at most $n$ steps" is broken by rounding. Why is the method used all the same?
+  say: >-
+    It comes near long before it ends, and each step needs only one product of the matrix with a vector. For a large matrix with few entries
+    that is cheap. The estimate for $k$ steps matters more than the theorem about $n$.

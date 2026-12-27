@@ -51,6 +51,12 @@ The numbers of $F$ are $10$ apart there, so the nearest one is at most $5$ away.
 
 With three decimal digits $u = 0.005$. In the usual arithmetic of computers, with $53$ binary digits, $u$ is about $1.1 \cdot 10^{-16}$. We use only one fact about the machine: every addition, subtraction, multiplication, division and square root gives [the exact result times some $1 + \delta$][^range] with $|\delta| \le u$.
 
+:::aloud
+$\hat{x}$ | x hat
+$x(1 + \delta)$ | x times one plus delta
+$\frac12\beta^{1-t}$ | one half times beta to the one minus t
+:::
+
 [^range]: This is a promise about single steps. It holds as long as no result is so large or so close to $0$ that the machine has no power of the base for it. We leave this out.
 
 This is very little. The laws of arithmetic are gone: with three digits
@@ -98,6 +104,11 @@ Here $\gamma_n = \frac{nu}{1 - nu}$.
 
 This is as good as one could wish. Each entry was changed by a tiny part *of itself*. So the last part of the work, solving the triangle, was not what spoiled our example.
 
+:::aloud
+$\gamma_n$ | gamma n
+$|e_{ij}|$ | the absolute value of e i j
+:::
+
 ::drills backward
 
 ## Where the second equation went
@@ -125,6 +136,8 @@ The coefficient $1$ of $y$ in the second equation. It has become $0$. It was rou
 :::
 
 So the culprit is the *small pivot*. To remove $1$ with the help of $0.0001$, one needs the multiplier $10\,000$, and it carries the first equation over the second one like a flood. The cure is to exchange rows so that the pivot is the largest number in its column. Then no multiplier is larger than $1$.
+
+::live lin-numeric/few-digits
 
 ::drills pivots
 

@@ -1,0 +1,44 @@
+id: comb.approx.clique-power.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: A clique in the power lies in a box of cliques
+gist: The entries at one place of a clique are pairwise equal or joined, so they form a clique, and the whole clique
+  lies in the product of these.
+body: |-
+  *Step 1.* We have $\omega(G^k)\ge\omega(G)^k$. Let $K$ be a clique in $G$ with $\omega(G)$ elements. Two different lists in $K^k$ have at each place entries that are equal or joined. So $K^k$ is a clique in $G^k$.
+
+  *Step 2.* Let $M$ be a clique with $N$ elements in $G^k$, and let $M_i$ be the set of the $i$-th entries of its elements. Then each $M_i$ is a clique in $G$, and $|M_i|\ge N^{1/k}$ for some $i$. Two different elements of $M_i$ are the $i$-th entries of two different lists in $M$. These are joined, so their $i$-th entries are joined, as they are different. As $M\subseteq M_1\times\cdots\times M_k$, we have $N\le|M_1|\cdots|M_k|$, and the largest factor is at least $N^{1/k}$. In particular $N\le\omega(G)^k$, and this completes part (a). If $M$ is empty, there is nothing to show.
+
+  *Step 3.* Part (b) holds. Choose $k$ with $\beta^{1/k}\ge\beta'$. This is possible, since $\beta^{1/k}$ tends to $1$. The graph $G^k$ has $|V|^k$ vertices. As $k$ is fixed, it is constructed in polynomial time. The given method finds in $G^k$ a clique with $N\ge\beta\,\omega(G)^k$ elements. By the second step one gets from it a clique in $G$ with at least $N^{1/k}\ge\beta^{1/k}\omega(G)\ge\beta'\omega(G)$ elements. $\blacksquare$
+
+  *Remarks*
+
+  For $\beta=\frac12$ one can take $k=7$ to get $\beta'=0.9$, and $k=69$ to get $\beta'=0.99$. The method is polynomial for each fixed $k$, but for $1000$ vertices and $k=7$ the power has already $10^{21}$ vertices.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.clique-power
+requires:
+- atom: comb.approx.algorithm
+  capability: apply
+  reason: The method must work in polynomial time and for every input.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\omega(G^k)\ge\omega(G)^k$.
+  title: Lists from one clique
+- id: s2
+  output: Let $M$ be a clique with $N$ elements in $G^k$, and let $M_i$ be the set of the $i$-th entries of its
+    elements.
+  title: The box
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The improvement
+  after:
+  - s2

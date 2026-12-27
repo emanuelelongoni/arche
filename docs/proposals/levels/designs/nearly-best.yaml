@@ -1,0 +1,196 @@
+title: Nearly best answers
+question: How near can one come to a best answer that is too hard to find?
+answer: >-
+  To know that an answer is good one does not need the best one. It is enough to have a number that no answer can beat. Finding this number is the real idea each time. It may be a set of streets without a common crossing, a shortest tree, or the value of a larger problem that is easier. So for some hard problems a simple rule is never off by more than a factor two, or a logarithm, or as little as one likes. For others no factor at all can be guaranteed quickly, unless P is equal to NP. Problems that are equally hard to solve exactly are very different nearby.
+belongs: >-
+  A reading belongs if it compares the answer of a fast method with a best answer that nobody has calculated, or shows that such a comparison is impossible. Exact fast methods belong to the inquiry on good methods. Why the exact problems are hard belongs to the inquiry on hard problems. Rules with coins, whose average is good, begin in the inquiry on coins.
+readings:
+  - id: when-simple-rule-come-close
+    question: How can one know that an answer is nearly best without knowing the best?
+    role: spine
+    answer: >-
+      One compares it with a number that no answer can beat. Streets without a common crossing need guards of their own. So if a rule finds many such streets, every solution needs many guards, and the rule uses at most two for each of these streets. The best number stays unknown, and still one knows that the rule needs at most twice as many.
+    opening: >-
+      Every street of a town must have a guard at one of its ends. Rule A always takes a crossing with the most streets that are not guarded yet. Rule B takes any unguarded street and puts a guard at both of its ends. Rule B looks stupid. Try both on a town that is a single row of five streets. For one of the two rules one can promise that it never needs more than twice the least number of guards, in any town. For which one?
+    able:
+      - bound an unknown best number from below by something that one can see
+      - refute a guarantee by one bad example
+      - say why a guarantee is not a statement on the average
+    needs:
+      hard/is-finding-harder-than-checking: Methods that take polynomial time.
+      hard/what-mean-reduce-one-problem: Why some problems are as hard as all others in NP.
+      algorithms/when-is-rule-right: Rules that always take what looks best, and how they are compared with a best answer.
+    helps:
+      chance-means/when-equally-likely: Averages, for comparison.
+    atoms: [comb.approx.vertex-cover]
+    shows:
+      terms: [comb.approx.algorithm]
+      proofs: [comb.approx.vertex-cover.proof]
+      refutes: [comb.approx.false-largest-degree]
+    leads:
+      nearly-best/how-bad-can-greed-get: Rule A has no fixed factor. How bad can it get?
+      nearly-best/does-nearness-survive-translation: The crossings without a guard are a set without streets. Is a nearly best answer for the one also one for the other?
+      matching-c/what-proves-largest: In a graph with two sides the largest set of separate edges has as many elements as the smallest cover.
+    note: >-
+      On the row of five streets, with six crossings, three guards are necessary, and rule B may need four or six. Rule A always needs exactly three. So the small example speaks for rule A, and this is the wrong turn. It breaks in a town with sixteen crossings on one side. On the other side there are groups. For $i=2,\ldots,16$ the group $i$ has $\lfloor\frac{16}i\rfloor$ crossings, each joined to $i$ of the sixteen, and different ones of the same group to different ones. Rule A may take the whole other side, $34$ guards, where sixteen are enough. Let the reader check the first two groups. With larger numbers in place of $16$ the factor grows without a bound. Now rule B. Its streets have no common crossing. So every solution needs at least one guard for each of them, and the rule takes two. Write this as two inequalities around the unknown number, $|M|\le\tau\le2|M|$. This is the pattern of the whole inquiry. The second wrong turn is to think that one must first calculate the best number in order to prove a factor. For this problem that is NP-complete. Closing task: in a triangle and in a graph with two sides compare the largest number of separate streets with the least number of guards. The key: $1$ and $2$ in the triangle. In a graph with two sides the numbers are equal by the theorem of König, so there the lower bound is exact.
+
+  - id: how-bad-can-greed-get
+    question: How bad can it be to take the largest piece each time?
+    role: spine
+    answer: >-
+      For covering it can be worse than any fixed factor, but only by a logarithm. Let the elements that are newly covered share the price of the set that covers them. Then no set of a best solution has to pay more than $1+\frac12+\cdots+\frac1d$, where $d$ is the size of the largest set. A second proof looks only at how much is still open and shows that it shrinks by a fixed share.
+    opening: >-
+      A table has two rows and fifteen columns, so thirty places. The two rows together cover it. On offer are also blocks of $8$, $4$, $2$ and $1$ whole columns that lie side by side. You want few pieces, and you always take the one that covers the most open places. What do you take, and how many pieces do you need?
+    able:
+      - share out a cost and bound what one part has to pay
+      - build a family of examples in which a rule loses more and more
+      - find how long something lasts that shrinks by a fixed share in each step
+    needs:
+      nearly-best/when-simple-rule-come-close: A guarantee, and a lower bound for the unknown best number.
+      algorithms/when-is-rule-right: Rules that always take what looks best.
+    helps:
+      positive-weights/what-lies-between: Means with weights, and curves that lie below their tangents.
+    atoms: [comb.approx.set-cover, comb.approx.shrinking]
+    shows:
+      proofs: [comb.approx.set-cover.proof, comb.approx.shrinking.proof]
+      examples: [comb.approx.eg-two-rows]
+    leads:
+      nearly-best/can-one-come-as-near-as-one-likes: Here the loss is a logarithm. Are there problems with a loss as small as one likes?
+      chance-exists/what-average-guarantee: There chance shows that few people can know all the others between them. The rule of this page finds such people, with the same bound.
+    note: >-
+      The largest block has $16$ places and a row has $15$. After it seven places are open in each row, and the next block has eight. So the rule takes all four blocks. The wrong turn is the thought that each choice was only a little wrong, so the whole must be. The same small mistake comes back at every size, and with $2^q-1$ columns the rule takes $q$ pieces in place of two. Then the proof by prices. Write the price $\frac1{16}$ in each place of the first block, $\frac18$ in the second, and so on. The prices in a row add up to $\frac8{16}+\frac48+\frac24+\frac12=2$. Prove the bound by looking at one set of the best cover, in the order in which its elements are covered. When $j$ of them are still open, the rule covers at least $j$ places, so the price is at most $\frac1j$. The second proof is a lemma about shrinking. If each step covers at least the $a$-th part of what is open, then $a(1+\ln\frac na)$ steps are enough. Show the function, a straight line and then a logarithm, joined without a corner. The lemma pays twice. For $1000$ people of whom each knows at least $19$ others, the greedy rule finds at most $199$ people such that everybody else knows one of them. Say what is quoted. Unless P is equal to NP, no fast method has a guarantee better than about $\ln n$, for the number $n$ of the elements. Closing task: only $k$ pieces are allowed, and one wants to cover as much as possible. Show that the greedy rule covers more than $63$ per cent of what the best choice of $k$ pieces covers (x.comb.approx.few-sets).
+
+  - id: how-much-longer-is-simple-tour
+    question: How long is a round trip that one finds quickly?
+    role: spine
+    answer: >-
+      At most twice as long as the shortest, if the direct way is never longer than a detour. Leave out one step of a round trip, and a tree remains. So the shortest tree is a lower bound for all round trips. Walk around it and skip the places that you have seen. If one uses the tree only once and joins the places with an odd number of its lines in pairs, the factor falls to $\frac32$.
+    opening: >-
+      Six places in a town with square blocks lie at $(0,3)$, $(1,2)$, $(3,2)$, $(0,0)$, $(5,0)$ and $(6,5)$. The way between two places is the number of blocks to the side plus the number of blocks up or down. Find a round trip through all of them. How do you convince a friend that yours is at most twice as long as the best one, if neither of you knows the best one?
+    able:
+      - bound an unknown round trip from below by a tree
+      - turn a drawing in which every point has an even number of lines into one closed walk
+      - say at which steps the triangle inequality is used
+    needs:
+      nearly-best/when-simple-rule-come-close: A lower bound in place of the unknown best value.
+      graph-means/what-holds-together: Trees, and why $n$ points need $n-1$ lines.
+      graph-means/when-every-line-once: A closed walk along every line exists if every point has an even number of lines.
+    helps:
+      algorithms/when-is-rule-right: Exchanging one choice for another. This also shows that always adding the shortest harmless line gives a shortest tree.
+    atoms: [comb.approx.metric-tour]
+    shows:
+      terms: [comb.approx.tour]
+      proofs: [comb.approx.metric-tour.proof]
+    leads:
+      nearly-best/can-bad-answer-be-too-hard: What if a detour may be cheaper than the direct way, as with tickets?
+    note: >-
+      The best round trip has $24$ blocks, but the page does not begin with this. The first idea is to go always to the nearest place not yet visited. From $(0,3)$ this gives $(1,2)$, $(3,2)$, $(5,0)$, $(0,0)$, $(6,5)$ and home, in all $2+2+4+5+11+8=32$. The last ways are long, because the rule leaves far places over. On a straight road with towns at $0$, $2$, $8$, $-3$ and $-15$ the rule goes $56$ from $0$, and there and back is $46$. The rule zigzags, and nothing limits the last long ways. That its factor grows with the number of towns is known and is quoted. Now the tree. The shortest one has $2+2+3+4+6=17$ blocks. So the best round trip has at least $17$, and the walk around the tree has $34$. The second wrong turn is to double all lines. Only the places with an odd number of lines need another one. For the tree with the ways $2,2,3,4,6$ from $(0,3)$ to $(1,2)$, on to $(3,2)$, from $(0,3)$ to $(0,0)$, and from $(3,2)$ to $(5,0)$ and to $(6,5)$ these are four places, and the cheapest pairs have $11$ blocks together. So $28$ blocks are enough. The step to teach is why the pairs cost at most half of the best trip. Look at the best trip only at these places. It falls into two ways to form pairs, like the two colours of a ring, and the cheaper one is at most half. That the cheapest pairs can be found quickly for large numbers is a theorem of Edmonds and is quoted. Closing task: find in the proof the places where the triangle inequality is used, and give prices for four towns for which the first method is much worse than twice the best. The key: when places are skipped and when the best trip is seen only at the odd places. For the prices take the four towns of the atom, with $5$ replaced by a large number $M$, and the tree with the lines $12$, $23$, $34$. A walk around it that begins in town $2$ and goes first to $1$ sees the towns in the order $2,1,3,4$. This trip costs $2+2M$, and the best one costs $4$.
+
+  - id: can-bad-answer-be-too-hard
+    question: Can even a bad answer be too hard to find?
+    role: spine
+    answer: >-
+      Yes, unless P is equal to NP. If the prices may be anything, a fast method that never pays more than a thousand times the least price would solve every problem in NP. For one can make a single wrong step so expensive that an answer within a factor of a thousand is already the best one. A question with yes and no has become a gap between two prices.
+    opening: >-
+      A shop sells a program for round trips by air. "Never more than $1000$ times the cheapest price", says the label, and the program is fast. You smile at so modest a promise. Then you take a map with a hundred towns and some roads, and you invent prices. Between towns with a road the ticket costs $1$. Which price would you choose for the others, so that the modest program must tell you something that is very hard to find out?
+    able:
+      - turn a question with yes and no into a gap
+      - say which factors a given gap excludes and which it does not
+      - explain why one may not repair the prices by adding the same amount to all
+    needs:
+      nearly-best/how-much-longer-is-simple-tour: Round trips, and the guarantee with the triangle inequality.
+      hard/how-near-are-easy-and-hard: To decide whether a graph has a round trip through all vertices is NP-complete.
+      hard/what-mean-reduce-one-problem: The same for colourings with three colours.
+    helps:
+      colouring/what-is-gained-by-changing: For edges one colour too many is always enough.
+    atoms: [comb.approx.tour-hardness, comb.approx.colour-gap]
+    shows:
+      proofs: [comb.approx.tour-hardness.proof, comb.approx.colour-gap.proof]
+    leads:
+      nearly-best/does-nearness-survive-translation: The prices of this page show that a translation can create a gap. Can it also destroy a guarantee?
+    note: >-
+      With $100\,001$ for the other pairs a round trip along roads costs $100$, and every other one costs more than $100\,000$. So the program finds a round trip along roads if there is one. Draw a line of prices with a mark at $100$, an empty stretch, and everything else beyond it. The gap is the idea of the page. The wrong turn is a repair. Add the same large number to every price. Then the triangle inequality holds, the best trip stays the best, and the last page gives the factor $\frac32$. Has one now got a guarantee for all prices? No. Every trip has become dearer by the same amount, and three halves of the new best price says nothing about the old one. The order of the answers has been kept, but not their ratios. Then the second example, with colours. A method that never uses four thirds of the least number of colours or more would tell three from four. Compare with the edges of a graph. There one colour more than the largest degree is always enough, though it is NP-complete to decide whether one can save it. The first of these is a theorem of the library, and the second is quoted. Say on this page each time "unless P is equal to NP". Closing task: distances are only $1$ and $2$. Why does every round trip have at most twice the least length, and why does the gap argument give nothing here for a fixed factor above $1$ (x.comb.approx.one-two)?
+
+  - id: can-one-come-as-near-as-one-likes
+    question: When can one come as near to the best as one likes?
+    role: spine
+    answer: >-
+      When the difficulty lies only in long numbers. For a bag with a weight limit one forgets the last digits of the values. Then a table of moderate size finds the best bag for the rounded values. The loss is under control, because the bag is worth at least its most valuable single thing. Where the answer is a small whole number, this cannot work for every accuracy, unless P is equal to NP.
+    opening: >-
+      Ten things, the most valuable one worth $1\,000\,000$, and a bag that carries $100$ kilograms. Each thing alone fits. The values have seven digits, and you do not want to calculate with so many. How many digits may you erase, if you want to be sure of nine tenths of the best value? And may you do the same with the weights?
+    able:
+      - choose the unit of rounding from the accuracy that is wanted
+      - say why values may be rounded and a limit may not
+      - use a small whole number to exclude every accuracy at once
+    needs:
+      nearly-best/when-simple-rule-come-close: What a guarantee is, and vertex covers.
+      hard/can-adding-be-hard: The problem of the exact sum, and the table that solves it for small numbers.
+    helps:
+      algorithms/when-is-rule-right: Taking things by their value for each kilogram.
+    atoms: [comb.approx.knapsack, comb.approx.no-scheme]
+    shows:
+      proofs: [comb.approx.knapsack.proof, comb.approx.no-scheme.proof]
+    leads:
+      nearly-best/what-directions-know-about-a-cut: Here one makes the numbers coarser. Another way is to allow more answers than there are.
+    note: >-
+      Round every value down to full ten thousands. Each thing loses less than $10\,000$, so a bag loses less than $100\,000$, a tenth of the most valuable thing. So four digits may go. The table now has rows for at most $10\cdot100$ rounded values in place of ten million. The first wrong turn is greed, by value for each kilogram. A thing of $1$ kilogram that is worth $2$ keeps out one of $100$ kilograms that is worth $100$. The second is to round the weights. Two things of $50$ kilograms fill the bag exactly. If each is rounded up to $60$, only one fits, and half of the value is lost. If weights are rounded down, the bag may tear. A limit does not forgive small errors, and a value does. Then the four inequalities of the proof, written one below the other, with the reason for each. Do not hide that the best bag for the rounded values is not the best bag. Count additions and comparisons, and say that the numbers have moderate length. Then the other side. If there were such a method for guards in a town, time polynomial also in $\frac1\varepsilon$, one would ask for an error of less than one guard. Closing task: greed with a second look (x.comb.approx.half-bag). Pack by value for each kilogram until something does not fit. Then compare the bag with this one thing. The better one is worth at least half of the best.
+
+  - id: does-nearness-survive-translation
+    question: If two problems are equally hard, are they equally hard to solve nearly?
+    role: spine
+    answer: >-
+      No. The crossings without a guard form a set without streets, so the smallest cover and the largest such set are one problem. But twice the smallest cover may leave nothing at all. For groups in which everybody knows everybody, nearness is all or nothing. Whoever can always find a fixed share of the largest group can find $99$ per cent of it, by taking powers of the graph.
+    opening: >-
+      Of a hundred guests some quarrel. There are $49$ quarrelling pairs without a common person, and two guests get on with everybody. How many can you invite, if no two of them quarrel? Now use the rule of the first page to decide whom you turn away, "at most twice as many as necessary". Who sits at your table?
+    able:
+      - test whether a translation keeps ratios
+      - improve a guarantee by taking powers
+      - say what "polynomial for each fixed power" costs
+    needs:
+      nearly-best/when-simple-rule-come-close: The cover from separate edges, and the factor two.
+      nearly-best/can-bad-answer-be-too-hard: A gap excludes a factor.
+    helps:
+      hard/what-mean-reduce-one-problem: Translations between problems.
+      nearly-best/can-one-come-as-near-as-one-likes: The other way to improve an accuracy.
+    atoms: [comb.approx.cover-and-independent, comb.approx.clique-power]
+    shows:
+      proofs: [comb.approx.cover-and-independent.proof, comb.approx.clique-power.proof]
+      examples: [comb.approx.eg-pentagon-power]
+    missing:
+      - kind: statement
+        what: The theorem on proofs that are checked by reading a few places, and with it that no fixed share of the largest clique can be guaranteed quickly unless P is equal to NP
+        why: It explains in general where gaps come from. The page on translations quotes it. A proof with exponentially long proofs, from the test for linear functions, would be within reach.
+    leads:
+      nearly-best/what-directions-know-about-a-cut: The pentagon will come back there, with five directions.
+      convince/what-interactive-proof-add: The theorem that is quoted here speaks of proofs that one checks by reading a few places. There a proof is a conversation.
+    note: >-
+      One must turn away $49$ guests, and $51$ can come. The rule turns away $98$, and two sit at the table. The wrong turn is the sentence "all NP-complete problems are translations of each other, so one good approximation gives all of them". It breaks at the subtraction $100-x$. A factor for $x$ is no factor for $100-x$. For cliques take lists of $k$ guests. Two lists are joined if at each place the guests are the same or get on. The largest clique is then a $k$-th power. If a method always finds half of the largest clique, use it on lists of length $7$, and one place of its answer gives more than nine tenths, since $\sqrt[7]{\frac12}>0.9$. Count the price honestly. For a thousand guests there are $10^{21}$ lists. This is polynomial for the fixed number $7$, and useless in practice. The step to teach is the box. The guests at one place of a clique of lists form a clique, and all lists lie in the product of these. Then ask whether the same works for sets in which nobody gets on. It does not, and the pentagon shows it. The square of the pentagon has five places without a join, $(i,2i)$, and not four. Draw them on a board of five by five whose opposite edges are glued. In other words, if neighbouring letters of five on a ring can be mistaken for each other, one has two safe letters but five safe words of two letters. What is best for long words is a theorem of Lovász, whose proof uses unit vectors, and it is quoted. Also quoted: unless P is equal to NP no fast method finds a fixed share of the largest clique. This rests on the theorem on proofs that are checked by reading a few places. Closing task: does the translation of a set with $51$ guests into its cover keep nearness in the other direction? Suppose that somebody finds nine tenths of the largest quarrel-free set. What does it say about the cover? The key: if $\alpha=90$ and $\tau=10$, then $81$ guests are found and $19$ turned away, almost twice as many as necessary. If $\tau$ is small compared with $\alpha$, the factor for the cover has no bound.
+
+  - id: what-directions-know-about-a-cut
+    question: What is gained if one may choose directions in place of two sides?
+    role: spine
+    answer: >-
+      A problem that can be calculated. Two sides are two opposite directions. If all directions are allowed, the best value can only grow, and up to a small error it can be found quickly. A random plane through the origin makes two sides again, and on average at least $0.878$ of the value is left. The value of the directions also limits every cut, and so does an eigenvalue that one can calculate by hand in small cases.
+    opening: >-
+      Five people sit in a ring, and nobody gets on with the two neighbours. Two rooms are free. How many of the five quarrels can you separate? Now give each person a direction in the plane instead of a room, and count a quarrel between two directions with the angle $\theta$ as separated to the degree $\frac{1-\cos\theta}2$. Which degree belongs to equal and to opposite directions? How much can you reach in all?
+    able:
+      - enlarge a set of answers and say in which direction the best value moves
+      - calculate the chance that a random plane separates two directions
+      - use an eigenvalue to prove that no cut is larger than a given number
+    needs:
+      nearly-best/when-simple-rule-come-close: The factor of a guarantee, here for a largest value.
+      coins-help/what-if-average-is-known: Tossing a coin for each vertex separates half of the edges on average.
+      independence/why-may-expectations-always-added: The mean number of separated edges is the sum of the chances.
+      spectral/why-has-symmetric-matrix-orthonormal: A symmetric matrix has an orthonormal basis of eigenvectors.
+    helps:
+      nearly-best/does-nearness-survive-translation: The pentagon.
+    atoms: [comb.approx.goemans-williamson, comb.approx.cut-eigenvalue]
+    shows:
+      proofs: [comb.approx.goemans-williamson.proof, comb.approx.cut-eigenvalue.proof]
+      examples: [comb.approx.eg-pentagon]
+    leads:
+      convince/what-interactive-proof-add: How does one prove that a factor cannot be improved? The known ways begin with proofs that are checked by reading a few places.
+    leaves:
+      ana.quantum.tsirelson: Signs in place of unit vectors give the bound $2$ for the sum there, and unit vectors give $2\sqrt2$. The step from signs to vectors is the same as here, but the theorem belongs to measurements.
+    note: >-
+      Going once round the ring one changes the room an even number of times, so at most four quarrels are separated. With directions that differ by $144$ degrees from one neighbour to the next each quarrel is separated to the degree $0.905$, together $4.52$. No two rooms do this. What is an answer good for that is too good? It is an upper bound, and it is a start. Cut the five directions by any line through the centre that hits none of them, and four neighbours are separated each time. The first wrong turn is to compare with the number of all edges, as with the coins. Among a hundred people who all quarrel there are $4950$ quarrels, and no two rooms separate more than $2500$. So with this comparison one can never prove much more than one half. The method was not at fault, the upper bound was. The second wrong turn is to put each direction into the room of the nearer one of two fixed poles. Then neighbours with a large angle may both lie near the same pole. The poles must be chosen by chance, after the directions. The chance that the plane separates two directions is $\frac\theta\pi$. Show this in the plane of the two directions, where the random plane becomes a random line. That such a line has a uniform direction follows from the normal distribution, and the atom shows it. The two curves $\frac\theta\pi$ and $\frac{1-\cos\theta}2$ are drawn in one picture. Their ratio is smallest near $134$ degrees, about $0.8786$. The proof of the number is folded in. Then the eigenvalue. For the ring it is $\frac{5+\sqrt5}2$ and gives $4.52$ again, and for a hundred people it is $100$ and gives $2500$. That the best directions can be found quickly up to a small error is quoted. About the constant say only what is secure. Under an assumption, the Unique Games Conjecture, no fast method has a better factor unless P is equal to NP. A proof of this assumption was announced in the autumn of 2026. The writer looks up whether it has been accepted, and gives the date. Closing task: use the eigenvalue to show that in the graph of the ordinary cube all twelve edges can be allowed by the bound, and find a cut that separates them. The key: the largest eigenvalue is $6$ and $\frac{8\cdot6}4=12$. The even and the odd corners separate all edges.

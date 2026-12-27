@@ -1,0 +1,27 @@
+id: comb.approx.knapsack
+kind: statement
+cluster: comb-approximation
+status: draft
+title: Forget the last digits of the values
+gist: The best bag is hard to find, but for every fixed small loss there is a fast method, because one may round
+  the values.
+body: |-
+  There are $n\ge1$ things. The $i$-th has the *weight* $w_i$ and the *value* $v_i$. A bag can carry the weight $W$. All these numbers are positive integers, written in binary form, and $w_i\le W$ for all $i$. For $I\subseteq\{1,\ldots,n\}$ let $w(I)=\sum_{i\in I}w_i$ and $v(I)=\sum_{i\in I}v_i$. Let $\operatorname{opt}$ be the largest value $v(I)$ of a set $I$ with $w(I)\le W$.
+
+  (a) If some algorithm calculates $\operatorname{opt}$ in polynomial time for all inputs, then $\mathbf P=\mathbf{NP}$.
+
+  (b) There is a constant $C$ and a method that finds, for every such input and every rational $\varepsilon$ with $0<\varepsilon<1$, a set $I$ with $w(I)\le W$ and
+  $$v(I)\ge(1-\varepsilon)\operatorname{opt}.$$
+  It needs at most $C\,\frac{n^3}\varepsilon$ additions, comparisons and roundings, all with numbers whose length is bounded by a polynomial in the length of the input.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.algorithm
+  capability: read
+  reason: An approximation for a problem in which the largest value is wanted.
+relations:
+- relation: contrasts-with
+  target: comb.approx.tour-hardness
+  reason: There no factor at all can be guaranteed, and here every factor below $1$.

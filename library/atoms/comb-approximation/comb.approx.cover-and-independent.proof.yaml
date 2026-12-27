@@ -1,0 +1,28 @@
+id: comb.approx.cover-and-independent.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Read the condition from the other side
+gist: An edge without an end in C is an edge with both ends outside C.
+body: |-
+  *Step 1.* Part (a) holds. A set $C$ is not a vertex cover exactly if some edge has no end in $C$, that is, both ends in $V\setminus C$. This means that $V\setminus C$ is not independent. So the complements of the covers are the independent sets, and a cover is smallest exactly if its complement is largest.
+
+  *Step 2.* Part (b) holds. An independent set contains at most one end of each of the $r$ edges, and one can choose one end of each. So $\alpha(G)=r$, and $\tau(G)=2r-r$. The only matching to which no edge can be added consists of all $r$ edges, and their ends are all $2r$ vertices. The empty set has fewer than $\beta r$ elements for each $\beta>0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.cover-and-independent
+requires:
+- atom: comb.approx.vertex-cover
+  capability: apply
+  reason: The set $C$ consists of the ends of a matching to which no edge can be added.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The complement
+- id: s2
+  output: Part (b) holds.
+  title: The disjoint edges
+  after:
+  - s1

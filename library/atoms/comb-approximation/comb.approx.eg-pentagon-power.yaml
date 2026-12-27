@@ -1,0 +1,43 @@
+id: comb.approx.eg-pentagon-power
+kind: example
+cluster: comb-approximation
+status: draft
+title: Five safe words from five letters
+gist: For sets without edges the power of a graph can do better than the power of the number. The pentagon gives
+  5 in place of 4.
+body: |-
+  *The graph*
+
+  Let $G$ be the pentagon with the vertices $0,1,2,3,4$, where $i$ and $j$ are joined if $i-j$ is $1$ or $-1$ modulo $5$. Then $\alpha(G)=2$: among three vertices two are neighbours.
+
+  *Five in the square*
+
+  In $G^2$ the five pairs $(i,2i)$, calculated modulo $5$, form an independent set. Two different ones differ by $(d,2d)$ with $d\ne0$ modulo $5$. If $d$ is $1$ or $-1$, then $2d$ is $2$ or $-2$, so the second entries are neither equal nor joined. If $d$ is $2$ or $-2$, the first entries are neither equal nor joined.
+
+  *Not six*
+
+  We have $\alpha(G^2)=5$. Let $I$ be an independent set in $G^2$. Let $I_i$ consist of its elements with the first entry $i$ or $i+1$. The first entries of two elements of $I_i$ are equal or joined. So their second entries are neither equal nor joined, and $I_i$ has at most $\alpha(G)=2$ elements. Each element of $I$ lies in exactly two of the five sets $I_i$. So $2|I|\le5\cdot2$.
+
+  *What it shows*
+
+  For cliques $\omega(G^2)=\omega(G)^2$. For independent sets only $\alpha(G^2)\ge\alpha(G)^2$ holds in general. Two lists are not joined if this can be seen at one place, and the place may be a different one for each pair. If neighbouring letters of a circle of five can be mistaken for each other, there are only $2$ safe letters, but $5$ safe words with two letters.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.clique-power
+  capability: read
+  reason: The graph $G^2$, and what holds for cliques in it.
+- atom: comb.approx.cover-and-independent
+  capability: read
+  reason: Independent sets and the number $\alpha(G)$.
+parts:
+- id: the-graph
+  title: The graph
+- id: five-in-the-square
+  title: Five in the square
+- id: not-six
+  title: Not six
+- id: what-it-shows
+  title: What it shows

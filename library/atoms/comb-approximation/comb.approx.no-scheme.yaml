@@ -1,0 +1,22 @@
+id: comb.approx.no-scheme
+kind: statement
+cluster: comb-approximation
+status: draft
+title: Small whole numbers do not allow every accuracy
+gist: If a smallest vertex cover could be found up to every small factor, in time that is also polynomial in the
+  accuracy, then P would be NP.
+body: Suppose that some algorithm finds, for each finite graph $G$ and each rational number $\varepsilon$ with $0<\varepsilon\le1$,
+  a vertex cover of $G$ with at most $(1+\varepsilon)\,\tau(G)$ elements, and that its time is bounded by a polynomial
+  in the size of $G$ and in $\frac1\varepsilon$. Then $\mathbf P=\mathbf{NP}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.vertex-cover
+  capability: read
+  reason: Vertex covers, and the number $\tau(G)$.
+relations:
+- relation: contrasts-with
+  target: comb.approx.knapsack
+  reason: There the time grows only like $\frac1\varepsilon$. This is possible because the values may be large numbers.

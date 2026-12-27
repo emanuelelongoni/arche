@@ -128,4 +128,42 @@ theorem held {p w L : ℝ} (hp : 0 < p) (hw : 0 < w) (hL : 0 < L) :
     ring
   · norm_num [tone]; ring
 
+noncomputable def mixed (p w : ℝ) (n : ℕ) := speed p w * ((2*n+1)*π/2)
+
+theorem free {p w : ℝ} (hp : 0 < p) (hw : 0 < w) :
+    (∀ ω, Mode true p w 1 ω ↔ ∃ n : ℕ, ω = mixed p w n) ∧
+    StrictMono (mixed p w) ∧ mixed p w 1 = 3*mixed p w 0 ∧
+    mixed p w 2 = 5*mixed p w 0 ∧
+    ∀ n : ℕ, mixed 1 1 n = (2*n+1)*π/2 := by
+  have hs : 0 < speed p w := by unfold speed; positivity
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro ω
+    constructor
+    · intro hm
+      have ho := hm.1
+      obtain ⟨j,hj⟩ := cos_eq_zero_iff.mp ((boundary hp hw zero_lt_one ho true).mp hm)
+      rw [mul_one] at hj
+      have hpos : (0:ℝ) < 2*j+1 := by
+        by_contra! bad
+        have hbad := mul_nonpos_of_nonpos_of_nonneg bad pi_pos.le
+        linarith [div_pos ho hs]
+      have jpos : (0:ℤ) < 2*j+1 := by exact_mod_cast hpos
+      refine ⟨j.toNat, ?_⟩
+      unfold mixed
+      rw [show (j.toNat : ℝ) = j by exact_mod_cast Int.toNat_of_nonneg (show 0 ≤ j by omega), ← hj]
+      field_simp
+    · rintro ⟨n,rfl⟩
+      unfold mixed
+      apply (boundary hp hw zero_lt_one (by positivity) true).mpr
+      apply cos_eq_zero_iff.mpr
+      refine ⟨n, ?_⟩
+      push_cast
+      field_simp
+  · intro m n h
+    unfold mixed
+    gcongr
+  · norm_num [mixed]; ring
+  · norm_num [mixed]; ring
+  · intro n; simp [mixed,speed]
+
 end Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.StringModes

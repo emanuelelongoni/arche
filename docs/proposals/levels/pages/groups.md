@@ -270,7 +270,7 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [What does the pattern of subgroups remember of the group?](#subgroups): Meets and joins of subgroups.
    - *Needs* [How is normality tested without testing everything?](#quotient-group): Products and intersections of normal subgroups.
    - *Needs* [Which subgroups does a quotient have?](#homs): Images and preimages of subgroups.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A subgroup of finite index contains a normal one of finite index.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A subgroup of finite index contains a normal one of finite index.
    - *Needs* [How do indices multiply and intersect?](#index): The index of an intersection is at most the product of the indices.
    - *Leads to* [How few open sets does one have to name?](topology.md#without-distance): Open sets allow only finitely many intersections as well. The cosets of the subgroups of finite index are a base of a topology on the group.
    - *Leads to* [When can a map be undone as well as possible?](algebra.md#two-orders): The sentence $f(A) \subseteq B$ if and only if $A \subseteq f^{-1}(B)$ was enough to show that images respect joins. There the same argument covers rounding down and "if, then", and one learns when a map that respects joins must have such a partner.
@@ -397,7 +397,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Needs* [Is every transitive action an action on cosets?](#coset-actions): The stabiliser of $aH$ is $aHa^{-1}$.
    - *Needs* [How do the cosets form a group?](#quotient-group): The group modulo the kernel acts, and nothing in it but the identity acts trivially.
    - *Helped by* [What does dividing out the kernel leave?](#homs): It says what $G$ modulo the core is.
-   - *Leads to* [When does a subgroup of small index force a normal one?](#index): The image lies in a group of order $n!$, and arithmetic begins.
+   - *Leads to* [When does a subgroup of small index force a nontrivial normal one?](#index): The image lies in a group of order $n!$, and arithmetic begins.
    - *Leads to* [When does a field have only one place in every larger one?](fields.md#places-for-a-field): In a finite Galois extension of $K$ let $M$ be the field of the elements that a subgroup $H$ fixes. The smallest normal extension of $K$ that contains $M$ is fixed by the core of $H$, the largest normal subgroup inside $H$.
 3. **When do two subgroups give the same action?** **Exists:** `dev.grp.actions.coset-spaces.conjugate-subgroups`. 5 atoms.
    - *Answer:* Exactly when they are conjugate. Moving to another point of an orbit conjugates the stabiliser, and that is the only freedom there is.
@@ -498,7 +498,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
 
 ### What does the index of a subgroup control?
 
-How far $H$ can be from normal, and how far apart two subgroups can lie. The index is the number of points on which $G$ acts, so a small index leaves the group little room: at index two there is no room at all, at the smallest prime that divides a finite $|G|$ still none, and at index $n$ a normal subgroup must exist whose index divides $n!$.
+How far $H$ can be from normal, and how far apart two subgroups can lie. The index is the number of points on which $G$ acts, so a small index leaves the group little room: at index two there is no room at all, at the smallest prime that divides a finite $|G|$ still none, and at finite index $n$ the subgroup $H$ contains a subgroup that is normal in $G$ and whose index in $G$ divides $n!$.
 
 *What belongs here.* A reading belongs if it draws a conclusion from the number $[G:H]$ alone, or from two such numbers. Why the cosets are equal belongs to the fibres, and what the action on them is belongs to coset actions.
 
@@ -518,24 +518,24 @@ How far $H$ can be from normal, and how far apart two subgroups can lie. The ind
    - *Afterwards the reader can* show that a subgroup of index two cuts every other subgroup in half or not at all
    - *Needs* [Why do all the cosets of a subgroup have the same size?](#fibres): Two cosets, left and right.
    - *Helped by* [When do blocks multiply?](#quotient-group): It says what normality is good for.
-   - *Leads to* [What does a linear map do to every volume?](linear.md#determinant): The invertible real matrices of one size, at least $1$, with positive determinant form a subgroup of index two. The matrices in the other coset change the sign of every volume.
+   - *Leads to* [What does a linear map do to every volume?](linear.md#determinant): The invertible real matrices of one size, at least $1$, with positive determinant form a subgroup of index two. The matrices in the other coset change the sign of every signed volume that is not zero.
    - *Leads to* [What does a subspace become among the measurements?](linear.md#dual): Every subgroup of index two contains all squares. Divide by the subgroup that they generate. This leaves a vector space over the field with two elements, and the subgroups become its hyperplanes. In dimension $d$ there are $2^d - 1$.
-3. **When does a subgroup of small index force a normal one?** **Exists:** `dev.grp.actions.n-factorial.small-index`. 4 atoms.
-   - *Answer:* As soon as $G$ does not embed in $S_n$, for instance when $|G|$ is finite and does not divide $n!$, where $n > 1$ is the index of $H$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of $H$ has an index that is a multiple of $n$ and divides $n!$.
+3. **When does a subgroup of small index force a nontrivial normal one?** **Exists:** `dev.grp.actions.n-factorial.small-index`. 4 atoms.
+   - *Answer:* Let $H$ have the finite index $n > 1$ in $G$. If $G$ does not embed in $S_n$, for instance if $|G|$ is finite and does not divide $n!$, then $H$ contains a nontrivial normal subgroup of $G$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of $H$ has an index that is a multiple of $n$ and divides $n!$.
    - *Opening:* Suppose a group of order $36$ has a subgroup of order $9$. The group moves its four cosets, and four things can be moved in only $24$ ways. What does that force?
    - *Afterwards the reader can* bound the index of the core from above and below
    - *Afterwards the reader can* show that a group of given order is not simple by finding a subgroup of small index
    - *Afterwards the reader can* explain what the theorem leaves open at a given index
    - *Needs* [What does the action on cosets forget?](#coset-actions): The kernel of the action is the core of $H$.
    - *Leads to* [What does a number forbid?](#no-simple-order): With Sylow's theorem supplying the subgroups, whole lists of orders fall.
-   - *Leads to* [Which permutations of the roots are symmetries?](fields.md#symmetric-extension): Let an irreducible polynomial have $n$ different roots. In the group of its symmetries the elements that fix one root form a subgroup of index $n$, and only the identity fixes all roots. So the group lies in $S_n$.
+   - *Leads to* [Which permutations of the roots are symmetries?](fields.md#symmetric-extension): Let an irreducible polynomial have $n$ different roots. Choose one of them. In the group of the symmetries of all roots the elements that fix the chosen root form a subgroup of index $n$, and only the identity fixes all roots. So the group lies in $S_n$.
 4. **Why is a subgroup of smallest prime index normal?** **Exists:** `dev.grp.actions.smallest-prime-index.image-or-orbits`. 4 atoms.
    - *Answer:* Let $p$ be the smallest prime that divides the order of a finite group $G$, and let $H$ have index $p$. Let $H$ act on its $p$ cosets. It fixes one and has $p - 1$ left, and no orbit can have a size between $1$ and $p$, because every orbit size divides $|H|$. So $H$ fixes them all, and that is normality.
    - *Opening:* Index two forces normality, index three does not: look at $S_3$. Yet in a group of order $15$ or $45$ index three does force it. What has changed?
    - *Afterwards the reader can* prove the theorem by the size of an image and again by the sizes of orbits, and say why the smallest prime means the smallest that divides the order of the group
    - *Afterwards the reader can* find the exact step at which each proof fails when a smaller prime divides $|G|$
    - *Afterwards the reader can* use the first proof at an index that is not prime
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): The first proof is that bound with $p$ in place of $n$.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): The first proof is that bound with $p$ in place of $n$.
    - *Needs* [Which maps respect the action?](#coset-actions): The second reads normality from fixed cosets.
    - *Helped by* [Why is a subgroup of index two normal?](#index): The case $p = 2$, seen without any theory.
    - *Leads to* [When does a field have only one place in every larger one?](fields.md#places-for-a-field): An extension of degree two contains, with one root of an irreducible quadratic polynomial, the other root too. This is the case of index two for fields, and with $\sqrt[3]{2}$ one sees that degree three does not suffice.
@@ -544,13 +544,13 @@ How far $H$ can be from normal, and how far apart two subgroups can lie. The ind
    - *Opening:* Take $H = K = \lbrace e, (1\,2) \rbrace$ in $S_3$. The sets $HgK$ cut the six elements into a piece of two and a piece of four. Four does not divide six. What decides how large a piece is?
    - *Afterwards the reader can* compute the size of a double coset from an overlap with a conjugate
    - *Afterwards the reader can* write $|G|$ or $[G:K]$ as a sum over double cosets
-   - *Afterwards the reader can* see a double coset as an orbit in two ways
+   - *Afterwards the reader can* see $HgK$ as an orbit of $H\times K$ in $G$, and as the union of the cosets of $K$ in one orbit of $H$ on $G/K$
    - *Needs* [How many ways can an element of $HK$ be written?](#fibres): The same argument with $g = e$.
    - *Needs* [When do two subgroups give the same action?](#coset-actions): The subgroup that does the counting is an intersection with a conjugate.
    - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): How many double cosets are there? Dividing no longer answers, and an average is one way that does.
    - *Leads to* [How many double cosets do the triangular matrices have?](#flags): For the invertible matrices and the triangular ones, the double cosets are numbered by permutations.
    - *Leads to* [When is elimination a factorisation?](linear.md#elimination): For the invertible upper triangular matrices over a field, each double coset contains exactly one permutation matrix. Elimination with exchanges of rows also writes a matrix with a permutation and two triangular factors. But one factor is lower triangular, and several permutations may serve.
-   - *Leads to* [What is left when both bases are free?](linear.md#rank): Pairs $(P, Q)$ of invertible matrices move matrices by $A \mapsto PAQ^{-1}$, as $(h, k)$ carries $x$ to $hxk^{-1}$. The orbits are the matrices of equal rank, and their sizes differ. Modulo $2$, for two rows and columns, $16 = 1 + 9 + 6$.
+   - *Leads to* [What is left when both bases are free?](linear.md#rank): Pairs $(P, Q)$ of invertible matrices move matrices by $A \mapsto PAQ^{-1}$, as $(h, k)$ carries $x$ to $hxk^{-1}$. The matrices of each rank form one orbit, and the sizes of the orbits can differ. Modulo $2$, for two rows and columns, $16 = 1 + 9 + 6$.
 
 <a id="fixed-points"></a>
 
@@ -821,7 +821,7 @@ They are the ways of renaming its elements that respect all products. A group ma
    - *Needs* [Where do the other symmetries come from?](#aut): The pentagon with its $20$ symmetries, as permutations of the corners.
    - *Needs* [What do centralisers and normalisers hold?](#quotient-group): Two normal subgroups that have only the identity in common commute with each other.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): The group $A_5$ has only the two obvious normal subgroups.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): What a simple group is.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): What a simple group is.
    - *Helped by* [What can be made of a single permutation if one may rename the points?](#alternating): All alternating groups from five points on are simple, so the last theorem applies to each of them.
    - *Leads to* [What if no two elements can be told apart?](#aut): In these groups conjugation is almost everything. In the next ones it is nothing, and all elements except the identity are alike.
    - *Leads to* [How do six points give six other points?](#outer-six): The group of symmetries of $A_6$ is complete, by the theorem of this page. The group $S_6$ is not, so there must be more symmetries of $A_6$ than permutations of six points.
@@ -1945,7 +1945,7 @@ Because one even permutation, used again under other names, gives all of them. I
    - *Needs* [Which few permutations give all of them?](#cycles): The cycles of length three generate the even permutations.
    - *Needs* [When are two permutations conjugate?](#cycles): A conjugate is the same permutation with renamed points.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A normal subgroup is a union of classes, and $A_5$ as an example.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): What a simple group is.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): What a simple group is.
    - *Leads to* [When can a cycle be turned round by an even renaming?](#alternating): Here all renamings had to be even, and two spare points made this possible. What happens without spare points?
    - *Leads to* [What can one note about a permutation if the notes are to be multiplied?](#alternating): A normal subgroup is what one forgets of a group. Now one knows how little there is to choose.
    - *Leads to* [What do the roots do when a coefficient goes round a loop?](fields.md#radicals): With five points one can write each cycle of three points as a commutator of two others, and so on without end. No formula with roots can follow this.
@@ -1986,7 +1986,7 @@ Because one even permutation, used again under other names, gives all of them. I
    - *Afterwards the reader can* exclude small indices with the kernel of an action
    - *Needs* [What can one note about a permutation if the notes are to be multiplied?](#alternating): The kernel of a homomorphism from $S_n$ is one of three subgroups for $n\ge5$.
    - *Needs* [Is every transitive action an action on cosets?](#coset-actions): A subgroup of index $m$ gives an action on $m$ things.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A subgroup of small index contains a normal subgroup that is not small. The page also shows that $S_5$ has no subgroup of index three.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A subgroup of small index contains a normal subgroup that is not small. The page also shows that $S_5$ has no subgroup of index three.
    - *Leads to* [What becomes of even and odd when there are infinitely many points?](#alternating): With more unknowns the sign stays the only short note. Does it stay when their number has no end?
    - *Leads to* [Why does the fifth degree fail?](fields.md#radicals): A helping equation whose roots are the values of a formula in the five roots has degree $1$, $2$ or at least $5$. If one first solves the equation of degree two, only even permutations are left, and among them the number of values is $1$ or at least $5$. So the way that works for degree four stops here.
    - *Leads to* [When is an automorphism conjugation by a permutation?](#outer-six): Six pentagons with their pentagrams are permuted by the permutations of five points. How do five points give six things?
@@ -2463,7 +2463,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Afterwards the reader can* prove that no non-abelian simple group has fewer than sixty elements
    - *Afterwards the reader can* run four tests in a fixed order (prime power, twice an odd number, a forced Sylow subgroup, the factorial) and find the orders up to two hundred that pass them, $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$
    - *Needs* [Why are they all conjugate?](#sylow): The possible numbers.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A subgroup of index $k$ puts a simple group into $S_k$.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A subgroup of index $k$ puts a simple group into $S_k$.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A group of prime power order has a centre, so it is simple only if its order is prime.
    - *Helped by* [What are the groups of order $p^2q$?](#small-groups): The first orders in which elements are counted.
    - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): A simple group of order $30$ would need $44$ elements of orders $3$ and $5$, and there is no room. There you find the simplest such count. With more objects than boxes, some box holds at least two, because one box is at least average.
@@ -2476,7 +2476,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Afterwards the reader can* construct the subgroup of index five in both cases
    - *Afterwards the reader can* settle the open Sylow number once the group is known
    - *Needs* [What does a number forbid?](#no-simple-order): The tests narrow the numbers down.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): There is no subgroup of index two, three or four.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): There is no subgroup of index two, three or four.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Groups of order four are abelian, and sums of class sizes show that $A_5$ is simple.
    - *Leads to* [Which numbers of elements allow only solvable groups?](#solvable): No non-abelian simple group has fewer than sixty elements, so all smaller groups are solvable.
    - *Leads to* [Which regular solids are there, and why no others?](geometry.md#plane-motions): The sixty rotations of the icosahedron form a simple group, so by this page they permute five things. Its fifteen axes of half turns fall into five triples at right angles, and these are the five. There you meet the solid.
@@ -2538,7 +2538,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Opening:* In $A_5$ the centraliser of an involution has four elements. How large can a simple group be if its involutions commute with so little?
    - *Afterwards the reader can* show that the order of the centraliser of one involution bounds the order of a finite simple group
    - *Afterwards the reader can* explain why the search for simple groups began with involutions
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A proper subgroup of bounded index bounds the order of a simple group.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A proper subgroup of bounded index bounds the order of a simple group.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Classes are counted through centralisers.
    - *Leads to* [Which maps keep distances?](geometry.md#plane-motions): Two mirrors through one point make a rotation. There one sees how far mirrors reach. Every map of the plane that keeps all distances is made of at most three reflections.
    - Joins: [What does a prime see of conjugacy in the whole group?](#fusion) · [How does one show that no normal subgroup is hidden?](#simplicity)

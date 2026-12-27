@@ -3,7 +3,7 @@ question: What does the index of a subgroup control?
 answer: >-
   How far $H$ can be from normal, and how far apart two subgroups can lie. The index is the number of points on which
   $G$ acts, so a small index leaves the group little room: at index two there is no room at all, at the smallest prime
-  that divides a finite $|G|$ still none, and at index $n$ a normal subgroup must exist whose index divides $n!$.
+  that divides a finite $|G|$ still none, and at finite index $n$ the subgroup $H$ contains a subgroup that is normal in $G$ and whose index in $G$ divides $n!$.
 belongs: >-
   A reading belongs if it draws a conclusion from the number $[G:H]$ alone, or from two such numbers. Why the cosets
   are equal belongs to the fibres, and what the action on them is belongs to coset actions.
@@ -36,7 +36,7 @@ readings:
       grp.cosets.index-splits-across-finite-subgroups: The same for finite subgroups.
       grp.cosets.poincare-cardinal: The bound for infinite indices.
       grp.cosets.finite-intersection-index-bound: The bound for several subgroups, by induction.
-      grp.cosets.index-left-right-cardinal: Left and right cosets are equally many. Said in a note.
+      grp.cosets.index-left-right-cardinal: Left and right cosets are equally many, since inversion sends $gH$ to $Hg^{-1}$. Not needed on the page.
     leads:
       split-ring/which-remainders-occur: Modulo $4$ and $6$ only $12$ of the $24$ pairs of remainders occur. There one finds which ones, also for two ideals $I$ and $J$ of a ring. The remainders $r$ and $s$ occur together exactly when $r - s$ lies in $I + J$.
 
@@ -70,16 +70,15 @@ readings:
       grp.cosets.index-two-meets-finite-subgroup-product: The finite case, by the product formula.
       grp.zoo.index-two-subgroup-contains-squares: Repeated from the statement on squares.
     leads:
-      determinant/what-map-do-to-volume: The invertible real matrices of one size, at least $1$, with positive determinant form a subgroup of index two. The matrices in the other coset change the sign of every volume.
+      determinant/what-map-do-to-volume: The invertible real matrices of one size, at least $1$, with positive determinant form a subgroup of index two. The matrices in the other coset change the sign of every signed volume that is not zero.
       dual/what-subspace-become-among-measurements: Every subgroup of index two contains all squares. Divide by the subgroup that they generate. This leaves a vector space over the field with two elements, and the subgroups become its hyperplanes. In dimension $d$ there are $2^d - 1$.
 
   - id: small-index
-    question: When does a subgroup of small index force a normal one?
+    question: When does a subgroup of small index force a nontrivial normal one?
     role: spine
     exists: dev.grp.actions.n-factorial.small-index
     answer: >-
-      As soon as $G$ does not embed in $S_n$, for instance when $|G|$ is finite and does not divide $n!$, where $n >
-      1$ is the index of $H$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of
+      Let $H$ have the finite index $n > 1$ in $G$. If $G$ does not embed in $S_n$, for instance if $|G|$ is finite and does not divide $n!$, then $H$ contains a nontrivial normal subgroup of $G$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of
       $H$ has an index that is a multiple of $n$ and divides $n!$.
     opening: >-
       Suppose a group of order $36$ has a subgroup of order $9$. The group moves its four cosets, and four things can
@@ -99,7 +98,7 @@ readings:
       grp.order.finite-index-core-factorial-bound: The same bound, stated in the lattice of subgroups.
     leads:
       no-simple-order/what-a-number-forbids: With Sylow's theorem supplying the subgroups, whole lists of orders fall.
-      symmetric-extension/what-may-roots-do: Let an irreducible polynomial have $n$ different roots. In the group of its symmetries the elements that fix one root form a subgroup of index $n$, and only the identity fixes all roots. So the group lies in $S_n$.
+      symmetric-extension/what-may-roots-do: Let an irreducible polynomial have $n$ different roots. Choose one of them. In the group of the symmetries of all roots the elements that fix the chosen root form a subgroup of index $n$, and only the identity fixes all roots. So the group lies in $S_n$.
 
   - id: smallest-prime
     question: Why is a subgroup of smallest prime index normal?
@@ -143,7 +142,7 @@ readings:
     able:
       - compute the size of a double coset from an overlap with a conjugate
       - write $|G|$ or $[G:K]$ as a sum over double cosets
-      - see a double coset as an orbit in two ways
+      - see $HgK$ as an orbit of $H\times K$ in $G$, and as the union of the cosets of $K$ in one orbit of $H$ on $G/K$
     needs:
       fibres/ambiguity: The same argument with $g = e$.
       coset-actions/conjugate-subgroups: The subgroup that does the counting is an intersection with a conjugate.
@@ -160,4 +159,4 @@ readings:
       orbit-counting/average: How many double cosets are there? Dividing no longer answers, and an average is one way that does.
       flags/how-many-double-cosets-triangular: For the invertible matrices and the triangular ones, the double cosets are numbered by permutations.
       elimination/factorisation: For the invertible upper triangular matrices over a field, each double coset contains exactly one permutation matrix. Elimination with exchanges of rows also writes a matrix with a permutation and two triangular factors. But one factor is lower triangular, and several permutations may serve.
-      rank/what-two-free-bases-leave: Pairs $(P, Q)$ of invertible matrices move matrices by $A \mapsto PAQ^{-1}$, as $(h, k)$ carries $x$ to $hxk^{-1}$. The orbits are the matrices of equal rank, and their sizes differ. Modulo $2$, for two rows and columns, $16 = 1 + 9 + 6$.
+      rank/what-two-free-bases-leave: Pairs $(P, Q)$ of invertible matrices move matrices by $A \mapsto PAQ^{-1}$, as $(h, k)$ carries $x$ to $hxk^{-1}$. The matrices of each rank form one orbit, and the sizes of the orbits can differ. Modulo $2$, for two rows and columns, $16 = 1 + 9 + 6$.

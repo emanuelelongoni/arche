@@ -127,3 +127,38 @@ theorem m7 (he : 0 < e) (s : ℝ) :
   linarith
 
 
+theorem m8 (he : 0 < e) :
+    e * (∫ y : ℝ, (deriv (w e) y)^2) = 1/12 := by
+  have eq (x : ℝ) : e * deriv (w e) x = (w e x)^2/2 - w e x/2 := by
+    rw [(dw he x).deriv]
+    field_simp
+    ring
+  let D := fun x => e * (deriv (w e) x)^2
+  let P := energy (w e)
+  have h (x : ℝ) : HasDerivAt P (D x) x :=
+    d_energy (fun y => (dw he y).differentiableAt) eq x
+  have pos (x : ℝ) : 0 ≤ D x := mul_nonneg he.le (sq_nonneg _)
+  have dr (x : ℝ) : HasDerivAt (fun y => -P (-y)) (D (-x)) x := by
+    simpa [Function.comp_def] using ((h (-x)).comp x (h := fun t => -t)
+      (hasDerivAt_id' x).neg).neg
+  have l : Tendsto (fun y => -P (-y)) atTop (𝓝 (1/12)) := by
+    simpa [Function.comp_def, P] using ((e1 (up he)).comp tendsto_neg_atTop_atBot).neg
+  have i : IntegrableOn D (Ioi 0) :=
+    integrableOn_Ioi_deriv_of_nonneg' (fun x _ => h x) (fun x _ => pos x) (e0 (down he))
+  have li : (∫ x in Ioi (0:ℝ), D (-x)) = 1/12 - -P (-0) :=
+    integral_Ioi_of_hasDerivAt_of_nonneg' (fun x _ => dr x) (fun x _ => pos (-x)) l
+  rw [integral_comp_neg_Ioi,neg_zero] at li
+  have j : IntegrableOn D (Iic 0) := by
+    apply Integrable.of_integral_ne_zero
+    rw [li]
+    norm_num [P,energy,w]
+  have all : Integrable D := by
+    have c := j.union i
+    rwa [Iic_union_Ioi,integrableOn_univ] at c
+  rw [← integral_const_mul]
+  change (∫ y, D y) = _
+  rw [integral_of_hasDerivAt_of_tendsto h all (e1 (up he)) (e0 (down he))]
+  ring
+end
+end Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Viscous
+

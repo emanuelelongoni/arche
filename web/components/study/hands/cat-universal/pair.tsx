@@ -9,9 +9,8 @@ import "./pair.css";
 const R = 3;
 /** b and c with small numbers written above them. */
 const word = (m: number, n: number) => {
-  const up = (v: number) => (v < 0 ? "⁻" : "") + "⁰¹²³"[Math.abs(v)];
-  const one = (x: string, k: number) => (k === 0 ? "" : k === 1 ? x : x + up(k));
-  return one("b", m) + one("c", n) || "e";
+  const one = (x: string, k: number) => k !== 0 && <>{x}{k !== 1 && <sup>{signed(k)}</sup>}</>;
+  return m || n ? <>{one("b", m)}{one("c", n)}</> : "e";
 };
 
 /** Two elements of a group of the reader's choice, and the only homomorphism from ℤ × ℤ that can carry the first pair to them. */
@@ -55,11 +54,19 @@ export default function CopiedPair() {
           <div className="duo__say" style={{ "--say": "11em" } as CSSProperties} aria-live="polite">
             <p className="big">{ok ? "They commute, and here is the homomorphism." : "They do not commute, and there is none."}</p>
             <p>
-              {ok
-                ? near
-                  ? `The place (m, n) goes to bᵐcⁿ. For your pair more is true than it has to be: ${word(near[0], near[1])} = e, since (${signed(near[0])}, ${signed(near[1])}) goes to e. Of the first pair this is not true.`
-                  : "The place (m, n) goes to bᵐcⁿ."
-                : `Here bc = ${names[bc]} and cb = ${names[cb]}. But (1, 0) + (0, 1) and (0, 1) + (1, 0) are the same place, (1, 1), and it cannot go to both.`}
+              {ok && (
+                <>
+                  The place (m, n) goes to b<sup>m</sup>c<sup>n</sup>.
+                </>
+              )}
+              {ok && near && (
+                <>
+                  {" "}
+                  For your pair more is true than it has to be: {word(near[0], near[1])} = e, since ({signed(near[0])}, {signed(near[1])}) goes to e. Of the first pair this is not true.
+                </>
+              )}
+              {!ok &&
+                `Here bc = ${names[bc]} and cb = ${names[cb]}. But (1, 0) + (0, 1) and (0, 1) + (1, 0) are the same place, (1, 1), and it cannot go to both.`}
             </p>
           </div>
         </div>

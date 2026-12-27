@@ -14,7 +14,7 @@ export default function Leftover() {
   return (
     <>
       <p>You say that something is left over. What shall it be?</p>
-      <Choose names={["a fraction", "smaller than every 1⁄10ⁿ", "nothing"]} at={kind} on={(i) => put({ kind: i, k: 0 })} label="What is left over" />
+      <Choose names={["a fraction", <>smaller than every 1⁄10<sup>n</sup></>, "nothing"]} at={kind} on={(i) => put({ kind: i, k: 0 })} label="What is left over" />
       <p style={{ minHeight: "3.2em" }}>
         {kind === 0 ? (
           <>
@@ -32,7 +32,7 @@ export default function Leftover() {
           {kind === 0
             ? `For from this member to 1 there is only 1⁄${(10 ** digits).toLocaleString("en").replaceAll(",", " ")}, and your d is larger, since ${D.toLocaleString("en").replaceAll(",", " ")} is less than ${(10 ** digits).toLocaleString("en").replaceAll(",", " ")}. So 1 − d is not even an upper bound. Take a smaller d, and it will happen later.`
             : kind === 1
-              ? `So it is an upper bound. But it is not the least one, for 1 − ${times(k + 1)} is an upper bound too: ${times(k + 1)} is still smaller than every 1⁄10ⁿ. Your 0.999… has no place to stay.`
+              ? <>So it is an upper bound. But it is not the least one, for 1 − {times(k + 1)} is an upper bound too: {times(k + 1)} is still smaller than every 1⁄10<sup>n</sup>. Your 0.999… has no place to stay.</>
               : "Is there a smaller upper bound? Not among the real numbers, for there each smaller number is 1 − d with some d > 0, and some member of the list is above it. So 0.999… is 1. But in the field with the tiny d there are smaller ones, and none of them is the least."}
         </p>
       </div>

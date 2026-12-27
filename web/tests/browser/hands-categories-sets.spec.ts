@@ -219,7 +219,7 @@ test("shuffles, stamps, sweets, pairs, lists and two orders answer for the examp
   await expect(plate(page, "you may name a place")).toContainText("No place is late enough.");
   const rest = plate(page, "something is left over");
   await expect(rest).toContainText("0.999 is already above 1 − d.");
-  await press(rest, "smaller than every 1⁄10ⁿ");
+  await press(rest, /^smaller than every/);
   await press(rest, "Take the smaller one");
   await expect(rest).toContainText("1 − 10d is above every member of the list, and it is smaller than before.");
 

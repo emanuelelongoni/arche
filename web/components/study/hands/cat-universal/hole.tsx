@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Choose } from "../kit";
 import "./hole.css";
 
 /** `bad`: the sentences of the proof that become false. 0: the composite, 1: the identity. */
-const WORDS: { name: string; word: string; bad: number[]; says: string }[] = [
+const WORDS: { name: string; word: string; bad: number[]; says: ReactNode }[] = [
   {
     name: "respects the mark",
     word: "homomorphism that respects the mark",
@@ -22,7 +22,11 @@ const WORDS: { name: string; word: string; bad: number[]; says: string }[] = [
     name: "degree at most 2",
     word: "map ℝ → ℝ given by a polynomial of degree at most 2",
     bad: [0],
-    says: "The identity x is one. But if k and l both are x², then l ∘ k is x⁴. Two of them, one after the other, need not be one again.",
+    says: (
+      <>
+        The identity x is one. But if k and l both are x<sup>2</sup>, then l ∘ k is x<sup>4</sup>. Two of them, one after the other, need not be one again.
+      </>
+    ),
   },
   {
     name: "moves something",

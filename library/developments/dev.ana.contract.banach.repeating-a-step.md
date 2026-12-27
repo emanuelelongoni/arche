@@ -6,6 +6,7 @@ commission: the reading "why-has-contraction-fixed-point" of the inquiry "contra
 checks: dev.ana.contract.banach.repeating-a-step/checks/
 mathematics: dev.ana.contract.banach.repeating-a-step/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -64,11 +65,6 @@ A set with a metric is a *metric space*.
 [^detour]: ![detour]
   This is the *triangle inequality*. Almost every line below rests on it.
 
-:::aloud
-$d(x, y)$ | the distance from x to y
-$d(x, y) \ge 0$ | the distance from x to y is at least zero
-:::
-
 The points of a line, of the plane or of ordinary space, with the usual distance, are metric spaces. So is any subset of them.
 
 :::atom ana.contract.contraction | Contractions
@@ -77,13 +73,6 @@ Let $X$ be a metric space, and write $Tx$ for $T(x)$. A map $T : X \to X$ is a *
 $$d(Tx, Ty) \le q\,d(x, y).$$
 
 A *fixed point* of $T$ is a point $p$ with $Tp = p$.
-:::
-
-:::aloud
-$T : X \to X$ | T, from X to X
-$d(Tx, Ty)$ | the distance from T x to T y
-$q\,d(x, y)$ | q times the distance from x to y
-$Tp = p$ | T of p is p
 :::
 
 Notice the word *one*. A single $q$ must do for all pairs of points. For the moment this looks like a detail.
@@ -105,12 +94,6 @@ A number that is at most $q$ times itself, with $q < 1$, is not positive. So $d(
 ## Will the walk arrive?
 
 Let one walker start at $x$, and write $x_n$ or $T^n x$ for the place after $n$ steps. Let $c = d(x, Tx)$ be the length of the first step.
-
-:::aloud
-$x_n$ | x n
-$T^n x$ | T to the n of x: the step T, n times, beginning at x
-$q^n c$ | q to the n, times c
-:::
 
 Here is a small trick. The walker who is one step ahead is also a walker. The two begin at $x$ and $Tx$, at the distance $c$. So after one step their distance is at most $qc$, after two at most $q^2c$, and
 
@@ -252,11 +235,6 @@ We asked for nothing but a distance. Here is what that buys.
 Let the points be the continuous functions $f$ for $0 \le t \le \tfrac12$, and let the distance of two of them be [the largest gap between their graphs][^gap]. This space is complete. Consider the step
 
 $$(Tf)(t) = 1 + \int_0^t f(s)\,ds .$$
-
-:::aloud
-$\int_0^t f(s)\,ds$ | the integral from zero to t of f of s, d s
-$f'$ | f prime
-:::
 
 [^gap]: ![gap]
   That this space is complete is [a theorem of its own](/atom/ana.contract.sup-norm). In its proof one takes any Cauchy sequence of functions. It converges at each $t$, at the same speed everywhere, and so the limit is again continuous.

@@ -93,6 +93,12 @@ def check(path, root=ROOT):
             bad.append("`raised` is the day on which the reading was finished, as 2026-12-27")
         if not (here / "again.yaml").is_file():
             bad.append("a raised reading has an again.yaml")
+    if said := re.search(r"^mathematics-changed:(.*)$", body.split("\n---\n")[0], re.M):
+        claims = here / "mathematics.yaml"
+        if said[1].strip() not in ("yes", "no"):
+            bad.append("`mathematics-changed` is yes or no")
+        elif said[1].strip() == "no" and claims.is_file() and re.search(r"^ *status: open$", claims.read_text(encoding="utf-8"), re.M):
+            bad.append("`mathematics-changed: no`, and there is a claim without a certificate")
     shown = re.findall(r"^::worlds\s+(\S+)", body, re.M)
     if bool(shown) != (here / "worlds.yaml").is_file() or set(shown) - {"statement", "proof"}:
         bad.append("::worlds statement or ::worlds proof belongs to a worlds.yaml, and the other way round")
@@ -102,6 +108,9 @@ def check(path, root=ROOT):
         bad += [f"again: {f}" for f in again(load(here / "again.yaml"), body)]
     if (own := path.with_suffix(".again.yaml")).is_file():
         bad += [f"again: {f}" for f in again(load(own), body, page=True)]
+    rows = [r for b in re.findall(r"^:::aloud\s*\n(.*?)^:::\s*$", body, re.M | re.S) for r in b.split("\n") if r.strip()]
+    if len(rows) > 3:
+        bad.append(f"aloud: {len(rows)} rows, and at most three signs of a text need one")
     for block in re.findall(r"^:::aloud\s*\n(.*?)^:::\s*$", body, re.M | re.S):
         bad += [f"aloud: needs `$sign$ | words`, the words without signs: {row}" for row in block.split("\n")
                 if row.strip() and not ROW.fullmatch(row.strip())]

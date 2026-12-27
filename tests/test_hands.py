@@ -43,6 +43,9 @@ def test_a_text(tmp_path):
     (tmp_path / "x/again.yaml").write_text("- {part: Two, ask: a, say: b}\n")
     text.write_text("## One\n\n::bench y\n\n::worlds proof\n\n:::aloud\n$x_n$ | $x$ n\n:::\n")
     assert [f.split(":")[0] for f in hands.check(text, tmp_path)] == ["no proof of y on the bench", "", "again", "aloud"]
+    (tmp_path / "x/again.yaml").write_text("- {part: One, ask: a, say: b}\n")
+    text.write_text("## One\n\n:::aloud\n" + "$x$ | x\n" * 4 + ":::\n")
+    assert len(hands.check(text, tmp_path)) == 1
 
 
 def test_the_page_of_an_atom_may_ask_for_its_statement(tmp_path):
@@ -64,6 +67,15 @@ def test_a_raised_reading(tmp_path):
     (tmp_path / "web/components/study/hands/a-b/clock.tsx").write_text("")
     text.write_text("---\nid: x\nraised: 2026-12-27\n---\n\n::live a-b/clock n=12\n")
     assert hands.check(text, tmp_path) == []
+
+
+def test_whether_the_mathematics_changed(tmp_path):
+    text = tmp_path / "x.md"
+    said = lambda word: text.write_text(f"---\nid: x\nmathematics-changed: {word}\n---\n") and hands.check(text, tmp_path)  # noqa: E731
+    assert [len(said(w)) for w in ("yes", "no", "perhaps")] == [0, 0, 1]
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x/mathematics.yaml").write_text("- id: m1\n  lean:\n    status: open\n")
+    assert [len(said(w)) for w in ("yes", "no")] == [0, 1]
 
 
 def test_the_library():

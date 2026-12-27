@@ -128,6 +128,8 @@ Both $S$ and $SA$ are symmetric. So $SA = (SA)^{\mathsf T} = A^{\mathsf T}S$, an
 (b) $A = S_1S_2$ with symmetric matrices $S_1, S_2$ over $K$, of which $S_1$ is invertible.
 :::
 
+::proofs transpose
+
 Part (a) says that every operator is [self-adjoint][^self-adjoint] for some symmetric form, although this form may give the value $0$ to a vector that is not $0$.
 
 [^self-adjoint]: For the form $b(x, y) = x^{\mathsf T}Sy$ we have $b(Ax, y) = b(x, Ay)$. On such forms: [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)

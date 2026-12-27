@@ -1,0 +1,40 @@
+id: prob.martingales.urn
+kind: example
+cluster: prob-martingales
+status: draft
+title: A fair game that settles anywhere
+gist: In an urn where each colour drawn becomes more frequent, the share of red settles, and all values of its limit
+  are equally likely.
+body: |-
+  An urn holds one red and one blue ball. A ball is drawn by chance and put back together with one more ball of the same colour, and so on. After $n$ draws the urn holds $n+2$ balls. Let $R_n$ be the number of red ones.
+
+  *All numbers are equally likely*
+
+  For each $n$ the number $R_n$ has each of the values $1,\ldots,n+1$ with the chance $\frac1{n+1}$. This is true for $n=0$. If it is true for $n$, then for $1\le k\le n+2$
+  $$P(R_{n+1}=k)=\frac1{n+1}\cdot\frac{k-1}{n+2}+\frac1{n+1}\cdot\frac{n+2-k}{n+2}=\frac1{n+2}.$$
+  The first term belongs to $R_n=k-1$ and a red ball, the second to $R_n=k$ and a blue one. For $k=1$ the first term is $0$ and for $k=n+2$ the second.
+
+  *The share is a fair game*
+
+  If $R_n=r$, the next draw is red with the chance $\frac r{n+2}$. So the mean of the next share is $\frac1{n+3}\left(r+\frac r{n+2}\right)=\frac r{n+2}$, the present share.
+
+  *The limit*
+
+  By [[prob.martingales.no-debts]] the share almost surely has a limit $M$. For $0\le x\le1$ we have $P(M\le x)=x$. For $y<x<z$ the chance that the share after $n$ draws is at most $y$ tends to $y$, and at most $z$ to $z$, for $y\ge0$ and $z\le1$, by the first part. If $M\le x$, the share is finally at most $z$, and if $M>x$, it is finally more than $y$. So $y\le P(M\le x)\le z$. For $x=0$ use only $z$, and for $x=1$ only $y$.
+
+  So every single urn settles, and nothing is known in advance about the place where it does.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.no-debts
+  capability: apply
+  reason: A fair game that is never negative has a limit.
+parts:
+- id: all-numbers-are-equally-likely
+  title: All numbers are equally likely
+- id: the-share-is-a-fair-game
+  title: The share is a fair game
+- id: the-limit
+  title: The limit

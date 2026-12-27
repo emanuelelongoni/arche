@@ -1,0 +1,47 @@
+id: x.prob.martingales.dying-out.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: The mean stays, and the limit is zero or one
+gist: A bounded fair game keeps its mean to the end, and here the end says whether the family has died out.
+body: |-
+  *The answer*
+
+  (a) $s=\frac13$. (b) $\frac13$. (c) Only $s=1$, and it says nothing.
+
+  *The argument*
+
+  *Step 1.* Part (a). If $Z_n=k$, then $Z_{n+1}$ is a sum of $k$ independent numbers, each $0$ or $2$. So the mean of $s^{Z_{n+1}}$, given the past, is $\left(\frac14+\frac34s^2\right)^k$. For a fair game this has to be $s^k$ for every $k$ that occurs, and $k=1$ occurs at the beginning. So $s=\frac14+\frac34s^2$, that is, $(3s-1)(s-1)=0$. The solution with $0<s<1$ is $\frac13$.
+
+  *Step 2.* Part (b). The numbers $s^{Z_n}$ lie between $0$ and $1$. They tend to $1$ if the family dies out, and to $0$ if $Z_n\to\infty$. By [[ana.measure.dominated]] their means tend to the chance of dying out. All these means are $s^{Z_0}=\frac13$.
+
+  *Step 3.* Part (c). Now $s=\frac12+\frac12s^2$, that is, $(s-1)^2=0$. So $s=1$. The game $1,1,1,\ldots$ is fair and does not know anything about the family. Here the size $Z_n$ itself is a fair game that is never negative. By [[prob.martingales.families]] (c) the family almost surely dies out.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.martingales.dying-out
+requires:
+- atom: prob.martingales.families
+  capability: read
+  reason: The size of a family tends to zero or to infinity.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Bounded variables that converge have means that converge.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The number
+- id: s2
+  output: Part (b).
+  title: The end
+  after:
+  - s1
+- id: s3
+  output: Part (c).
+  title: The case of mean one

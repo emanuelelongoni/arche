@@ -1,0 +1,53 @@
+id: prob.martingales.no-debts.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: To swing for ever would be a way to win
+gist: Each rise from a low to a high value has a chance of at most a over b, whatever happened before, so infinitely
+  many rises have the chance zero.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $s\ge0$, and let $A$ be an event that is known at the time $s$ and on which $X_s\le a$. Then
+  $$P(A\text{ and }X_n\ge b\text{ for some }n\ge s)\le\tfrac ab\,P(A).$$
+  Let $\rho$ be the first $n\ge s$ with $X_n\ge b$. From the time $s$ on, on the event $A$, the stopped game is fair. So for $N\ge s$ the mean of $X_{\min(N,\rho)}1_A$ is the mean of $X_s1_A$, and this is at most $a\,P(A)$. On the other hand it is at least $b\,P(A\text{ and }\rho\le N)$, since $X\ge0$. Let $N$ grow.
+
+  *Step 2.* Part (a). Let $\sigma_1$ be the first time with a value $\le a$, $\tau_1$ the first later time with a value $\ge b$, $\sigma_2$ the first time after $\tau_1$ with a value $\le a$, and so on. The event $\sigma_k=s$ is known at the time $s$. By Step 1, added over all $s$, $P(\tau_k<\infty)\le\frac ab\,P(\sigma_k<\infty)$. For $k\ge2$ we have $P(\sigma_k<\infty)\le P(\tau_{k-1}<\infty)$. So by induction $P(\tau_k<\infty)\le\left(\frac ab\right)^k$. This is the event in question.
+
+  *Step 3.* Part (b). By (a) almost surely only finitely many rises occur, for all rational $0<a<b$ at once. A sequence in $[0,\infty)$ whose lower limit is smaller than its upper limit rises infinitely often between two rational numbers in between. So $X_n$ almost surely has a limit $X$ in $[0,\infty]$. By [[ana.measure.fatou]] $E(X)\le E(X_0)$, since all $X_n$ have the mean $E(X_0)$. So $X$ is finite almost surely.
+
+  *Step 4.* Part (c). Almost surely $X_n$ converges to a finite number. So $|X_{n+1}-X_n|<1$ from some $n$ on, and then $X_n=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.martingales.no-debts
+requires:
+- atom: prob.limits.martingale
+  capability: read
+  reason: The definition of a martingale.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: The mean of a limit is at most the lower limit of the means.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $s\ge0$, and let $A$ be an event that is known at the time $s$ and on which $X_s\le a$.
+  title: One rise
+- id: s2
+  output: Part (a).
+  title: Many rises
+  after:
+  - s1
+- id: s3
+  output: Part (b).
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: Part (c).
+  title: Whoever must stake is ruined
+  after:
+  - s3

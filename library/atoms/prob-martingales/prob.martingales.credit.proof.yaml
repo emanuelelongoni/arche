@@ -1,0 +1,45 @@
+id: prob.martingales.credit.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Lay the credit on the table
+gist: With the credit laid on the table the fortune is never negative, and a fortune that is never negative cannot
+  often be large.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). Let $\tau$ be the first $n$ with $M_n\ge g$, and $\tau=\infty$ if there is none. The stopped game $M_{\min(n,\tau)}$ is a martingale, since the player only stakes nothing after $\tau$. So $N_n=c+M_{\min(n,\tau)}$ has the mean $c$. It is never negative, and it is at least $c+g$ if $\tau\le n$. So $(c+g)P(\tau\le n)\le c$. Let $n$ grow.
+
+  *Step 2.* Part (b). In the same way $c+M_{\min(n,\tau)}$ is never negative and has the mean $c$, for any stopping time $\tau$. For $n\to\infty$ it tends almost surely to $c+M_\tau$. By [[ana.measure.fatou]] $E(c+M_\tau)\le c$. So $c+M_\tau$ is integrable, and $E(M_\tau)\le0$.
+
+  *Step 3.* Part (c). With single coins this is [[prob.finite.ruin]] (b) for a player who has $c$ coins and wants $c+g$: the chance is $\frac c{c+g}$ and the mean time $c\,g$. With doubled stakes the player fails only if the first $k$ tosses are all lost. This has the chance $2^{-k}$, and the loss is $1+2+\cdots+2^{k-1}=c$. If the first win comes at the toss $j\le k$, the gain is $2^{j-1}-(1+\cdots+2^{j-2})=1$. So the chance is $1-2^{-k}=\frac c{c+1}$. The $j$th toss takes place if the first $j-1$ are lost. So the mean number of tosses is $1+\frac12+\cdots+\frac1{2^{k-1}}=2-2^{1-k}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.martingales.credit
+requires:
+- atom: prob.limits.martingale
+  capability: read
+  reason: The definition of a martingale.
+- atom: prob.finite.ruin
+  capability: apply
+  reason: The game with single coins.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: The mean of a limit is at most the lower limit of the means.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: Stop at the goal
+- id: s2
+  output: Part (b).
+  title: Any moment
+  after:
+  - s1
+- id: s3
+  output: Part (c).
+  title: Two systems that reach the bound

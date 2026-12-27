@@ -1,0 +1,49 @@
+id: prob.martingales.two-words.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Two queues of gamblers
+gist: One queue of players bets on the first word and one on the second, and both have paid the same when one of
+  the words appears.
+body: |-
+  *The argument*
+
+  Let $T$ be the number of draws until one of the two words appears. By [[prob.martingales.patterns]] even the waiting time for $u$ alone has a finite mean, so $E(T)<\infty$. Let $P_u$ and $P_v$ be the chances that $u$ or $v$ is the first to appear. They cannot appear at the same draw, since then one would be the end of the other. So $P_u+P_v=1$. Both are positive, because the first letters can form $u$, and then $v$ has not appeared, and the other way round.
+
+  *Step 1.* As in the proof of [[prob.martingales.patterns]], before each draw a new player comes with one coin and bets on the word $v$: all that this player has is staked on the first letter, then on the second, and so on. The stakes are fair. A player for whom the first $k$ letters were right has $\frac1{p(v_1)\cdots p(v_k)}$ coins. At the time $T$ these are the players for whom the last $k$ letters drawn are the first $k$ letters of $v$. If $v$ has just appeared, they have together $(v,v)$ coins. If $u$ has just appeared, they have $(u,v)$ coins. A number $k$ larger than the length of $u$ does not occur here, since then $u$ would be a block of $v$. The players have paid $T$ coins together. The stakes in one round are bounded and $E(T)$ is finite, so by [[prob.martingales.stopping]] (b)
+  $$E(T)=P_u\,(u,v)+P_v\,(v,v).$$
+
+  *Step 2.* If the players bet on $u$, one gets $E(T)=P_u\,(u,u)+P_v\,(v,u)$. Subtract the two equations. This gives $P_u\,a=P_v\,b$.
+
+  *Step 3.* Suppose that $u$ has just appeared, and go on until $v$ appears. At the beginning the players who bet on $v$ have $(u,v)$ coins together, and at the end $(v,v)$. So the mean number of further draws is $(v,v)-(u,v)$. It is positive, since $v$ has not yet appeared. In the same way $(u,u)-(v,u)>0$. The sum of the two is $a+b$. So $a+b>0$. Since $P_u,P_v>0$ and $P_u\,a=P_v\,b$, the numbers $a$ and $b$ have the same sign, so both are positive. From $P_u+P_v=1$ one gets $P_u=\frac b{a+b}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.martingales.two-words
+requires:
+- atom: prob.martingales.patterns
+  capability: apply
+  reason: The queue of players for one word, and the mean waiting time is finite.
+- atom: prob.martingales.stopping
+  capability: apply
+  reason: Income and payment are equal on average at the moment when a word appears.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'As in the proof of [[prob.martingales.patterns]], before each draw a new player comes with one coin and
+    bets on the word $v$: all that this player has is staked on the first letter, then on the second, and so on.'
+  title: The players who bet on v
+- id: s2
+  output: If the players bet on $u$, one gets $E(T)=P_u\,(u,u)+P_v\,(v,u)$.
+  title: Two equations
+  after:
+  - s1
+- id: s3
+  output: Suppose that $u$ has just appeared, and go on until $v$ appears.
+  title: The differences are positive
+  after:
+  - s1
+  - s2

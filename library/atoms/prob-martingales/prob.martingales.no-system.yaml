@@ -1,0 +1,24 @@
+id: prob.martingales.no-system
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Fair means that no system wins
+gist: For a game with a last round, to be fair in every round, to resist every system of stakes and to resist every
+  rule for stopping are the same.
+body: |-
+  Let $X_1,\ldots,X_n$ be random variables on a finite probability space. For $0\le t\le n$ let $M_t$ be a real function of $X_1,\ldots,X_t$, so that $M_0$ is a constant. The following statements are equivalent.
+
+  (a) $M_0,\ldots,M_n$ is a martingale with respect to $X_1,\ldots,X_n$.
+
+  (b) For all stakes $H_1,\ldots,H_n$, where $H_t$ is a function of $X_1,\ldots,X_{t-1}$, the total gain has the mean zero:
+  $$E\Bigl(\sum_{t=1}^nH_t(M_t-M_{t-1})\Bigr)=0.$$
+
+  (c) $E(M_\tau)=E(M_0)$ for every stopping time $\tau$ with values in $\{0,\ldots,n\}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.martingale
+  capability: read
+  reason: Fair games and stopping times with finitely many rounds.

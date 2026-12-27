@@ -1,0 +1,45 @@
+id: comb.count.ballot.proof-by-a-fair-game
+kind: proof
+cluster: comb-counting
+status: draft
+title: Read the count from its end
+gist: Read backwards, the average of the votes counted so far is a fair game, and one stops it at the first tie.
+body: |-
+  *The idea*
+
+  Of the votes that are not yet known, each is as good as any other. So their average is a guess that no further knowledge changes on average.
+
+  *The argument*
+
+  Let $n=a+b$, and let all orders of the votes be equally likely. Let $x_i=1$ if the $i$th vote is for $A$, and $x_i=-1$ if it is for $B$. Let $S_k=x_1+\cdots+x_k$. So $S_n=a-b>0$.
+
+  *Step 1.* The numbers $\frac{S_n}n,\frac{S_{n-1}}{n-1},\ldots,\frac{S_1}1$ form a martingale, if one observes the votes in the order $x_n,x_{n-1},\ldots,x_2$. Suppose that $x_n,\ldots,x_{k+1}$ are known, with $k\ge2$. Then one knows how many of the first $k$ votes are for $A$, and all their orders are equally likely. So the mean of $x_k$ is $\frac{S_k}k$, and the mean of $S_{k-1}=S_k-x_k$ is $\frac{k-1}kS_k$. So the mean of $\frac{S_{k-1}}{k-1}$ is $\frac{S_k}k$.
+
+  *Step 2.* Stop at the first $k$, counted from $n$ downwards, with $S_k=0$, and at $k=1$ if there is none. If $A$ is not always strictly ahead, some $S_k$ is $\le0$. As $S_n>0$ and the values change by $1$, some $S_k$ is $0$. So one stops with the value $0$. If $A$ is always strictly ahead, no $S_k$ is $0$, and one stops with $\frac{S_1}1=1$. So the mean of the value at the end is the chance that $A$ is always strictly ahead. By [[prob.finite.optional-stopping]] it is the value at the beginning, $\frac{S_n}n=\frac{a-b}{a+b}$. Multiply by the number $\binom{a+b}a$ of orders. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.count.ballot
+requires:
+- atom: prob.finite.martingale
+  capability: apply
+  reason: What a fair game is.
+- atom: prob.finite.optional-stopping
+  capability: apply
+  reason: A rule for stopping does not change the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $\frac{S_n}n,\frac{S_{n-1}}{n-1},\ldots,\frac{S_1}1$ form a martingale, if one observes the
+    votes in the order $x_n,x_{n-1},\ldots,x_2$.
+  title: A fair game
+- id: s2
+  output: Stop at the first $k$, counted from $n$ downwards, with $S_k=0$, and at $k=1$ if there is none.
+  title: Stop at a tie
+  after:
+  - s1

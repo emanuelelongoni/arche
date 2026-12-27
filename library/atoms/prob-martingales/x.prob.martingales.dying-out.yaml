@@ -1,0 +1,27 @@
+id: x.prob.martingales.dying-out
+kind: problem
+cluster: prob-martingales
+status: draft
+title: A fair game made from a family
+gist: Find a number whose powers turn the size of a family into a fair game, and read from it how likely the family
+  is to die out.
+body: |-
+  In a family each person has no child with the chance $\frac14$ and two children with the chance $\frac34$, independently of all others. Let $Z_n$ be the number of persons in the generation $n$, with $Z_0=1$.
+
+  (a) Find a number $s$ with $0<s<1$ such that $s^{Z_0},s^{Z_1},s^{Z_2},\ldots$ is a fair game.
+
+  (b) Almost surely $Z_n$ tends to $0$ or to $\infty$. How likely is it that the family dies out?
+
+  (c) Now let both chances be $\frac12$. Which $s$ with $0<s\le1$ give a fair game, and what does it say about the chance of dying out?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.martingales.no-debts
+  capability: recognise
+- atom: prob.martingales.closed
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,36 @@
+id: prob.martingales.forecast.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Look at the first moment
+gist: At the first moment when the forecast is high, the event is still likely, so among these cases it fails rarely.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). Let $B$ be an event of the form $X_1=x_1,\ldots,X_t=x_t$ with $P(B)>0$. On $B$ the forecast $M_t$ has the value $\frac{P(A\cap B)}{P(B)}$. So the sum of $M_t$ over $B$, weighted with the chances, is $P(A\cap B)$. The event $B$ is a disjoint union of events that fix $X_{t+1}$ too. For each of them the same holds with $M_{t+1}$. So the weighted sum of $M_{t+1}$ over $B$ is also $P(A\cap B)$.
+
+  *Step 2.* Part (b). Let $C$ be the event that $M_t\ge r$ for some $t$. It is a disjoint union of events $B$ of the form $X_1=x_1,\ldots,X_t=x_t$, where $t$ is the first time with $M_t\ge r$. On each of them $P(A\cap B)\ge r\,P(B)$. Add these: $P(A\cap C)\ge r\,P(C)$. So $P(C)\le\frac1rP(A\cap C)\le\frac pr$, and the chance of $C$ without $A$ is at most $(1-r)P(C)\le\frac{1-r}r\,p$.
+
+  *Step 3.* Part (c). Let $A$ happen with the chance $r$ if $M_1=r$, and never otherwise. Then $P(A)=\frac pr\cdot r=p$, and the forecast is honest. The chance of $M_1=r$ without $A$ is $\frac pr(1-r)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.martingales.forecast
+requires:
+- atom: prob.finite.martingale
+  capability: apply
+  reason: The condition for a fair game.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The forecast is a fair game
+- id: s2
+  output: Part (b).
+  title: The first high forecast
+- id: s3
+  output: Part (c).
+  title: The bound is reached

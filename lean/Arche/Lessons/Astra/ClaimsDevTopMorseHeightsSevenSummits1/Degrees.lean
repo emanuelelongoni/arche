@@ -92,3 +92,26 @@ lemma counts (hK : IsSurface K) :
   simp_rw [deg]
   rw [incidences (pts K) (fs K 2) (fun v e => v ∈ e),sum_congr rfl ends]
   simp [card_fs,mul_comm]
+
+theorem certificate (hK : IsSurface K) :
+    2 * Nat.card (Face K 2) = 3 * Nat.card (Face K 3) ∧
+    chi K = Nat.card (Face K 1) - Nat.card (Face K 2) + Nat.card (Face K 3) ∧
+    ∑ᶠ v : Vertex K, (6 - ({w | Adj K v.val w}.ncard : ℤ)) = 6 * chi K ∧
+    (chi K = 2 → ∃ v : Vertex K, {w | Adj K v.val w}.ncard ≤ 5) := by
+  classical
+  let := Fintype.ofFinite (Vertex K)
+  obtain ⟨a,b⟩ := counts hK
+  have e := SurfaceMatching.chiThree (dim hK)
+  have s : ∑ᶠ v : Vertex K, (6 - ({w | Adj K v.val w}.ncard : ℤ)) = 6 * chi K := by
+    rw [finsum_eq_sum_of_fintype,sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul,
+      ← Nat.card_eq_fintype_card,vertices,← Nat.cast_sum,e]
+    rw [finsum_eq_sum_of_fintype] at b
+    omega
+  refine ⟨a,e,s,fun h => ?_⟩
+  by_contra! bad
+  rw [h,finsum_eq_sum_of_fintype] at s
+  have neg : ∑ v : Vertex K, (6 - ({w | Adj K v.val w}.ncard : ℤ)) ≤ 0 :=
+    sum_nonpos fun v _ => by have := bad v; omega
+  omega
+
+end Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Degrees

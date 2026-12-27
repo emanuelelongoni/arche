@@ -61,7 +61,7 @@ theorem ellipses :
           change (x 0/2)^2 + (x 1/3)^2 ≤ 1
           linarith
         · ext i
-          fin_cases i <;> simp [M, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_two] <;> ring
+          fin_cases i <;> simp [M, Matrix.toLpLin_apply]
       · rintro ⟨y,hy,rfl⟩
         simp [M, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_two]
         linarith [ (mem _).mp hy ]
@@ -71,7 +71,7 @@ theorem ellipses :
     have h : (fun x : Q => !₂[2*x 0 + x 1 + x 2, 2*x 1 + x 2, 2*x 2]) = M.toLpLin 2 2 := by
       funext x
       ext i
-      fin_cases i <;> simp [M, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three] <;> ring
+      fin_cases i <;> simp [M, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three]
     rw [h, measureReal_def, Measure.addHaar_image_linearMap, LinearMap.det_toLpLin,
       EuclideanSpace.volume_closedBall_fin_three, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (abs_nonneg _)]
@@ -84,7 +84,7 @@ theorem ellipses :
       · intro hx
         refine ⟨!₂[x 0/3, x 0+x 1], (mem _).mpr hx, ?_⟩
         ext i
-        fin_cases i <;> simp [M, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_two] <;> ring
+        fin_cases i <;> simp [M, Matrix.toLpLin_apply]
       · rintro ⟨y,hy,rfl⟩
         simp [M, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_two]
         linarith [(mem _).mp hy]

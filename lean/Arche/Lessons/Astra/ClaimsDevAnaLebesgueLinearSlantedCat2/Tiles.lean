@@ -23,7 +23,8 @@ theorem corners :
   refine ⟨?_, ?_, ?_⟩
   all_goals
     rw [(simplex _ _).2]
-    norm_num [Matrix.det_fin_two, Matrix.det_fin_three, edges, Nat.factorial,
-      ENNReal.div_eq_iff]
+    norm_num [Matrix.det_fin_two, Matrix.det_fin_three, edges, Nat.factorial]
+    apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)).mp
+    norm_num [ENNReal.toReal_div]
 
 end Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Tiles

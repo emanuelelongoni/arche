@@ -59,7 +59,7 @@ export default function Spacing() {
         ) : (
           <>
             <p className="big">
-              1 = {dec(sum)} {t === 20 ? "=" : "≥"} {dec(1 / D)}
+              1 = 1 {t === 20 ? "= 1" : `> ${dec(1 / D)}`}
             </p>
             <p>
               {t === 20

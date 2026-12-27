@@ -31,7 +31,7 @@ $$f_\pm(x) = 4\sin^2\left(\frac{\pi s}2\right)\int_0^\infty \Phi_\pm(it)\,e^{-\p
 
 The square is nowhere negative, and neither is the exponential function. So the sign is decided by the weights, and these are
 
-$$\Phi_+(it) = -t^2\,\varphi\left(\frac it\right), \qquad \Phi_-(it) = t^2\,\psi\left(\frac it\right).$$
+$$\Phi_+(it) = -t^2\varphi\left(\frac it\right), \quad \Phi_-(it) = t^2\psi\left(\frac it\right).$$
 
 [Both $\varphi$ and $\psi$ are positive on the imaginary axis][^positive]. So for $g$ there is nothing to do. Its weight $\Phi_+ - c\,\Phi_-$ is negative for every $c \ge 0$, and $g(x) \le 0$ for $|x| > \sqrt2$, and by continuity for $|x| = \sqrt2$ as well.
 
@@ -82,7 +82,7 @@ But look at the picture. The quotient seems to do the simplest thing possible: i
 
 Dividing both functions by the same thing does not change the quotient. [Without the common factor][^common] we have
 
-$$\frac\varphi\psi = \frac{2F}G, \qquad F = A^2, \quad A = E_2E_4 - E_6, \qquad G = U^3(2U^2 + 5UW + 5W^2) .$$
+$$\begin{aligned} \frac\varphi\psi &= \frac{2F}G, \qquad F = A^2, \\ A &= E_2E_4 - E_6, \\ G &= U^3(2U^2 + 5UW + 5W^2) . \end{aligned}$$
 
 [^common]: $\varphi = \frac F\Delta$, and $\psi = \frac{128\,G}{(UVW)^2} = \frac G{2\Delta}$, because $256\Delta = (UVW)^2$.
 
@@ -93,17 +93,16 @@ $$DF \cdot G - F \cdot DG > 0 .$$
 The derivative of a modular form is not quite one. But one knows exactly what it is.
 
 :::atom nt.modforms.derivatives | Derivatives that stay in the family
-$$DE_4 = \frac{E_2E_4 - E_6}3, \qquad DE_6 = \frac{E_2E_6 - E_4^2}2, \qquad DE_2 = \frac{E_2^2 - E_4}{12} ,$$
-$$DU = \frac{E_2U}6 + \frac{U(U + 2W)}6, \qquad DW = \frac{E_2W}6 - \frac{W(2U + W)}6 .$$
+$$\begin{aligned} DE_2 &= \tfrac1{12}(E_2^2 - E_4) \\ DE_4 &= \tfrac13(E_2E_4 - E_6) \\ DE_6 &= \tfrac12(E_2E_6 - E_4^2) \\ DU &= \tfrac16E_2U + \tfrac16U(U + 2W) \\ DW &= \tfrac16E_2W - \tfrac16W(2U + W) \end{aligned}$$
 :::
 
 So the derivatives of $F$ and of $G$ are again made of the same few letters. Write $J = U + 2W$. One finds
 
-$$DF = \tfrac56E_2F + \tfrac56A\,(E_4^2 - E_2E_6), \qquad DG = \tfrac56E_2G + \tfrac53U^3JE_4 .$$
+$$\begin{aligned} DF &= \tfrac56E_2F + \tfrac56A\,(E_4^2 - E_2E_6), \\ DG &= \tfrac56E_2G + \tfrac53U^3JE_4 . \end{aligned}$$
 
-Both begin in the same way, and in $DF \cdot G - F \cdot DG$ these first terms cancel. That is no accident: $F$ and $G$ have the same weight. The rest is
+Both begin with $\tfrac56E_2$, and so these first terms cancel in $DF \cdot G - F \cdot DG$. The rest is
 
-$$\tfrac56\,A\,U^3\,\Bigl((E_4^2 - E_2E_6)(E_4 + J^2) - 2AE_4J\Bigr) ,$$
+$$\tfrac56AU^3\Bigl((E_4^2 - E_2E_6)(E_4 + J^2) - 2AE_4J\Bigr) ,$$
 
 because $G = U^3(E_4 + J^2)$. Large brackets rarely have a sign that one can see. This one falls apart into factors.
 
@@ -119,7 +118,7 @@ Together the bracket is $9m^2\left(E_4 - \frac12E_2J\right)$.
 
 So
 
-$$DF \cdot G - F \cdot DG = \frac{15}2\,A\,U^3V^2W^2\left(E_4 - \tfrac12E_2J\right) .$$
+$$\begin{aligned} &DF \cdot G - F \cdot DG \\ &\quad = \tfrac{15}2AU^3V^2W^2\left(E_4 - \tfrac12E_2J\right) . \end{aligned}$$
 
 On the imaginary axis $A$, $U$, $V$ and $W$ are positive. Only the last bracket is left, and because $4E_4 = J^2 + 3U^2$ it is
 

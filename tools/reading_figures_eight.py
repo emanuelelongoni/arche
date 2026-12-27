@@ -250,7 +250,7 @@ if reading("dev.geo.eight.perfect.nothing-lost"):
         Y = lambda v: 160 - 0.19 * v
         f.path("M30 160H750", "h")
         for k, name in ((-1, "l"), (1, "x")):
-            pts = [(X(s), Y(a + k * CONSTANT * b)) for s, a, b in TABLE if Y(a + k * CONSTANT * b) > 8]
+            pts = [(X(s), Y(a + k * CONSTANT * b)) for s, a, b in TABLE if 8 < Y(a + k * CONSTANT * b) < 292]
             f.path(polyline(pts), name, ' fill="none"' + (' style="stroke-width:2.2"'))
         for m in range(1, 5):
             f.dot(X(2 * m), 160, "a", 4.4)

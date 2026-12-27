@@ -67,7 +67,7 @@ And the signs say still more. Beyond $\sqrt2$ the function $f$ is nowhere positi
 This is what the witnesses can tell. Here is the function that was found in 2016, together with its transform.
 
 :::figure magic
-The horizontal line carries $|x|^2$. All heights are multiplied by $e^{2|x|^2}$, because otherwise one would see nothing beyond $\sqrt2$. This changes no sign and no zero.
+The horizontal line carries $|x|^2$. All heights are multiplied by $e^{2|x|^2}$, because otherwise one would see nothing beyond the first zero. This changes no sign and no zero.
 :::
 
 ::drills portrait

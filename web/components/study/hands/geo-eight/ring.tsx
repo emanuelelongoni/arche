@@ -31,7 +31,7 @@ export default function Ring() {
   const extra = sum - n;
   const flat = (n * n) / RING;
   const free = extra < 1e-9;
-  const bar = (v: number) => Math.min(250, v * 26);
+  const bar = (v: number) => Number((v * 17).toFixed(1));
   return (
     <>
       <p>Move the cars along the road. How many shall there be?</p>
@@ -65,7 +65,7 @@ export default function Ring() {
             each car 1
           </text>
         </svg>
-        <svg viewBox="0 0 440 400" className="art art--square" role="img" aria-label="The same sum, wave by wave">
+        <svg viewBox="0 40 440 360" className="art art--square" role="img" aria-label="The same sum, wave by wave">
           <path d="M20 330H430" className="axis" />
           {Array.from({ length: WAVES }, (_, k) => {
             const v = share(at, k);
@@ -101,7 +101,7 @@ export default function Ring() {
               ? n === 6
                 ? "No car overlaps another, and no wave but the constant one has anything left."
                 : "No car overlaps another."
-              : `The constant wave needs no more than ${dec(flat)}, so ${n} cars could stand free.`}
+              : `Since ${dec(flat)} is not more than ${n}, the count leaves room for ${n} cars that do not overlap.`}
         </p>
       </div>
       <p className="hands__acts">

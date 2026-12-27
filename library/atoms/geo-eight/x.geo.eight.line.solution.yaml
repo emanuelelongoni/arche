@@ -14,7 +14,7 @@ body: |-
   *The argument*
 
   *Step 1.* The transform is as claimed. The function $f$ is even, so for $\xi\ne0$ an integration by parts gives
-  $$\hat f(\xi)=2\int_0^1(1-x)\cos(2\pi x\xi)\,dx=\frac{2}{2\pi\xi}\int_0^1\sin(2\pi x\xi)\,dx=\frac{1-\cos2\pi\xi}{2\pi^2\xi^2}=\frac{\sin^2\pi\xi}{\pi^2\xi^2}.$$
+  $$\begin{aligned} \hat f(\xi)&=2\int_0^1(1-x)\cos(2\pi x\xi)\,dx \\ &=\frac{1}{\pi\xi}\int_0^1\sin(2\pi x\xi)\,dx \\ &=\frac{1-\cos2\pi\xi}{2\pi^2\xi^2}=\frac{\sin^2\pi\xi}{\pi^2\xi^2}.\end{aligned}$$
   And $\hat f(0)=\int f=1$.
 
   *Step 2.* The bound is $1$. The function $f$ is continuous and it is $0$ for $|x|\ge1$. We have $0\le\hat f(\xi)\le1$ and $\hat f(\xi)\le\frac1{\pi^2\xi^2}$, so $\hat f(\xi)\le4(1+|\xi|)^{-2}$, and the same bound holds for $f$. So the conditions hold with $n=1$ and $r=1$. The bound is $V_1\cdot\frac12\cdot\frac{f(0)}{\hat f(0)}=2\cdot\frac12\cdot1=1$.

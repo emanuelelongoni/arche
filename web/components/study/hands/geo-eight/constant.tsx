@@ -30,13 +30,14 @@ export default function Constant() {
         {[2, 4, 6, 8].map((s) => (
           <g key={s}>
             <circle cx={X(s)} cy={200} r={5} className="dot-a" />
-            <text x={X(s) + 14} y={222} data-start="">
+            <path d={`M${X(s)} 200V376`} className="guide" />
+            <text x={X(s)} y={394}>
               {s}
             </text>
           </g>
         ))}
-        <text x={930} y={186}>
-          |x|²
+        <text x={40} y={394} data-start="">
+          |x|² =
         </text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>

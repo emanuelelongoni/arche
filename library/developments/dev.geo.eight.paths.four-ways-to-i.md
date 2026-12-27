@@ -107,9 +107,11 @@ If $|\Phi(z)|$ is at most $C(1 + |z|^2)e^{2\pi\operatorname{Im}z}$ high up, then
 
 ## The defect of $E_2$
 
-So we look for a function $\varrho$ with two rules, one for $z \mapsto z + 1$ and one for $z \mapsto -\frac1z$. This is the home of the [modular forms][^modular]. But the second rule is an odd one. It contains a second difference. A polynomial $z^2$ has the second difference $2$, and $z$ and $1$ have $0$. So this would do:
+So we look for a function $\varrho$ with two rules, one for $z \mapsto z + 1$ and one for $z \mapsto -\frac1z$. This is the home of the [modular forms][^modular]. But the second rule is an odd one. It contains a second difference. A polynomial $z^2$ has the second difference $2$, and $z$ and $1$ have $0$. So this would do,
 
-$$\Phi(z) = z^2\varrho(z) + z\,B(z) + C(z) \quad\text{with } \varrho, B, C \text{ of the period } 1 .$$
+$$\Phi(z) = z^2\varrho(z) + z\,B(z) + C(z) ,$$
+
+if $\varrho$, $B$ and $C$ have the period $1$.
 
 [^modular]: With $q = e^{2\pi iz}$ let $\sigma_k(n)$ be the sum of the $k$th powers of the divisors of $n$, and
   $E_2 = 1 - 24\sum\sigma_1(n)q^n$, $\ E_4 = 1 + 240\sum\sigma_3(n)q^n$, $\ E_6 = 1 - 504\sum\sigma_5(n)q^n$, $\ \Delta = q\prod(1 - q^n)^{24}$.
@@ -123,9 +125,9 @@ Usually the second term is a nuisance. Here it is what we need. For a term with 
 
 $$\varphi = \frac{(E_2E_4 - E_6)^2}{\Delta} .$$
 
-The bracket goes under $z \mapsto -\frac1z$ to $z^6(E_2E_4 - E_6) + \frac{6z^5}{\pi i}E_4$. Square this, divide by $z^{12}\Delta$ and multiply by $z^2$, and you have
+The bracket $A = E_2E_4 - E_6$ goes under $z \mapsto -\frac1z$ to $z^6A + \frac{6z^5}{\pi i}E_4$. Square this, divide by $z^{12}\Delta$ and multiply by $z^2$, and you have
 
-$$\Phi_+ = z^2\varphi - \frac{12i}\pi\,z\,\frac{(E_2E_4 - E_6)E_4}\Delta - \frac{36}{\pi^2}\,\frac{E_4^2}\Delta ,$$
+$$\Phi_+ = z^2\varphi - \frac{12i}\pi\,z\,\frac{AE_4}\Delta - \frac{36}{\pi^2}\,\frac{E_4^2}\Delta ,$$
 
 a polynomial of the kind that we wanted, with $\varrho = \varphi$. It satisfies all the rules for $\varepsilon = 1$. And [it is small high up][^small], since the series of $E_2E_4 - E_6$ begins with $720q$.
 
@@ -138,7 +140,7 @@ For $\varepsilon = -1$ we need $\varrho(z + 1) = -\varrho(z)$. A series in $q$ c
 :::atom nt.modforms.level-two | Three functions that change places
 Let $r_4(n)$ be the number of ways to write $n$ as a sum of four squares of whole numbers, and let
 
-$$U = 16\sum_{n\text{ odd}} \sigma_1(n)p^n, \qquad V = 1 + \sum_{n \ge 1} r_4(n)p^n, \qquad W = 1 + \sum_{n \ge 1} (-1)^nr_4(n)p^n .$$
+$$\begin{aligned} U &= 16\sum_{n\text{ odd}} \sigma_1(n)p^n, \\ V &= 1 + \sum_{n \ge 1} r_4(n)p^n, \\ W &= 1 + \sum_{n \ge 1} (-1)^nr_4(n)p^n . \end{aligned}$$
 
 Then $V = U + W$. The map $z \mapsto z + 1$ takes $U, V, W$ to $-U, W, V$. The map $z \mapsto -\frac1z$ takes them to $-z^2W$, $-z^2V$, $-z^2U$. None of the three has a zero in the upper half-plane.
 :::
@@ -152,7 +154,7 @@ $$\psi = 128\left(\frac{U + V}{W^2} + \frac{U - W}{V^2}\right) .$$
 
 Under $z \mapsto z + 1$ the two fractions change places, and each changes its sign. So $\psi(z + 1) = -\psi(z)$. The other map gives
 
-$$\Phi_-(z) = -z^2\psi\left(-\frac1z\right) = 128\left(\frac{V + W}{U^2} + \frac{W - U}{V^2}\right) .$$
+$$\begin{aligned} \Phi_-(z) &= -z^2\psi\left(-\frac1z\right) \\ &= 128\left(\frac{V + W}{U^2} + \frac{W - U}{V^2}\right) . \end{aligned}$$
 
 :::pause
 And the second difference? Calculate $\Phi_-(z + 1) - \Phi_-(z)$.

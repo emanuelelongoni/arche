@@ -55,7 +55,7 @@ $$f(x) = \frac16\sum_{k} \left(\frac{\sin(\pi k/6)}{\pi k/6}\right)^2 e^{2\pi ik
 
 where the bracket is $1$ for $k = 0$. Now let us ask of a single wave what it contributes to the sum over all pairs. Let the cars stand at $p_1, \dots, p_N$, and write $y$ for $\frac k6$. Then
 
-$$\sum_{j,\,l} e^{2\pi iy(p_j - p_l)} = \sum_j e^{2\pi iyp_j} \cdot \sum_l e^{-2\pi iyp_l} = \Bigl|\sum_j e^{2\pi iyp_j}\Bigr|^2 .$$
+$$\begin{aligned} \sum_{j,\,l} e^{2\pi iy(p_j - p_l)} &= \sum_j e^{2\pi iyp_j} \cdot \sum_l e^{-2\pi iyp_l} \\ &= \Bigl|\sum_j e^{2\pi iyp_j}\Bigr|^2 . \end{aligned}$$
 
 [A square, and so never negative.][^arrows] The wave with $k = 0$ is constant. All its arrows point the same way, and its square is $N^2$, wherever the cars stand.
 
@@ -102,7 +102,7 @@ $$\frac1D \sum_{y \in \Lambda^*} \hat f(y)\,\Bigl|\sum_j e^{2\pi i\langle y, v_j
 So $\frac ND \le \frac{f(0)}{\hat f(0)}$. On the left is the number of centres for each unit of volume. A packing with the smallest distance $2$ becomes one with the smallest distance $r$ if we multiply everything by $\frac r2$, and one ball then has the volume $V_n\left(\frac r2\right)^n$, where $V_n$ is the volume of the unit ball.
 
 :::atom geo.eight.linear-bound | One function for all packings (Cohn and Elkies)
-Let $f : \mathbb R^n \to \mathbb R$ be continuous, with $|f(x)|$ and $|\hat f(x)|$ at most $C(1 + |x|)^{-n-1}$. Let $r > 0$. Suppose that $f(x) \le 0$ for all $x$ with $|x| \ge r$, that $\hat f$ is real and nowhere negative, and that $\hat f(0) > 0$. Then every packing of balls in $\mathbb R^n$ has at most the density
+Let $f : \mathbb R^n \to \mathbb R$ be continuous, with $|f(x)|$ and $|\hat f(x)|$ at most $C(1 + |x|)^{-n-1}$. Let $r > 0$. Suppose that $f(x) \le 0$ for all $x$ with $|x| \ge r$, that $\hat f$ is real and nowhere negative, and that $\hat f(0) > 0$. Then every packing of equal balls in $\mathbb R^n$ has at most the density
 
 $$V_n\left(\frac r2\right)^n \frac{f(0)}{\hat f(0)} .$$
 :::

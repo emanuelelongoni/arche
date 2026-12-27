@@ -111,6 +111,8 @@ class Tree:
             own = self.beside.get(name, [])
         elif kind == "treatise":
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
+        elif kind == "story":
+            own = [p for p in (f"{base}.tsx", f"{posixpath.dirname(KINDS[kind])}/pictures/{name}.tsx") if p in self.files]
         elif kind in ("page", "guide"):
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:

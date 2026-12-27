@@ -21,7 +21,10 @@ piles:
     explanation: 'The labels change three times: up, down, up. So the difference is $2 - 1 = 1$. As the ends have the labels
       $0$ and $1$, it is always $1$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet2/Segment.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet2.Segment.certificate
+      scope: "Three changes with two up and one down, plus telescoping for any binary labeling with endpoints zero and one."
   - id: dev.top.simplicial.brouwer.crumpled-sheet/five-rooms
     marks: {purpose: count-with-signs, capability: apply, about: [top.simplicial.sperner], needs: [], world: triangle, load: 2}
     form: numbers
@@ -36,7 +39,10 @@ piles:
     - 2
     explanation: Counted with signs the number is $1$. So $s + t = 5$ and $s - t = 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet2/Rooms.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet2.Rooms.certificate
+      scope: "Signed Sperner on repeated subdivisions gives three positive and two negative fully labeled rooms."
   - id: dev.top.simplicial.brouwer.crumpled-sheet/label-on-a-side
     marks: {purpose: which-labels-are-allowed, capability: recognise, about: [top.simplicial.sperner], needs: [], world: triangle,
       load: 1}
@@ -54,7 +60,10 @@ piles:
     - 2
     explanation: The side with $x_1 = 0$ joins the corners $0$ and $2$. Only these two are corners of this face.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet2/Labels.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet2.Labels.side
+      scope: "The least coordinate face has precisely corners zero and two, both with positive weight."
 - name: limit
   title: What the theorem needs
   show: 3
@@ -81,7 +90,10 @@ piles:
       be turned, and the line can be shifted. The disc without its border is homeomorphic to the plane, and the plane can
       be shifted.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet2/Spaces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet2.Spaces.certificate
+      scope: "All five fixed point properties, using Brouwer and explicit translations or rotation for the negative answers."
   - id: dev.top.simplicial.brouwer.crumpled-sheet/allowed-labels
     marks: {purpose: find-a-label, capability: apply, about: [top.simplicial.brouwer], needs: [], world: triangle, load: 1,
       belief: The coordinate must get smaller.}
@@ -99,7 +111,10 @@ piles:
     - 2
     explanation: The coordinate $x_0$ gets smaller, $x_1$ grows, and $x_2$ stays the same. "Does not grow" allows equality.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet2/Labels.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet2.Labels.allowed
+      scope: "Coordinate comparisons including equality in the third position give exactly labels zero and two."
   - id: dev.top.simplicial.brouwer.crumpled-sheet/turn-and-wait
     marks: {purpose: repeating-need-not-help, capability: explain, about: [top.simplicial.brouwer], needs: [], world: disc,
       load: 1, belief: Repeating a map always leads to a fixed point.}
@@ -115,4 +130,7 @@ piles:
     explanation: The centre is the only fixed point. The sequence goes through four points of a circle again and again.
       The fixed point theorem says that there is a fixed point, and not that repeating leads to it.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet2/Turn.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet2.Turn.certificate
+      scope: "The center alone is fixed. Every other orbit has constant radius and exact period four and fails to converge."

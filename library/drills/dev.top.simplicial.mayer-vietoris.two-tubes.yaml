@@ -23,7 +23,10 @@ piles:
     explanation: The part $a$ goes from $p$ to $q$, so $\partial a = [q] - [p]$. The two points are different pieces of
       $A \cap B$, so this class is not $0$ there.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Ring.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Ring.certificate
+      scope: "Telescopes an arbitrary edge path and checks the connecting class q minus p against all alternatives in the isolated intersection."
   - id: dev.top.simplicial.mayer-vietoris.two-tubes/zero-at-the-cut
     marks: {purpose: kernel-of-the-connecting-map, capability: explain, about: [top.simplicial.mayer-vietoris], needs: [],
       world: finite complex, load: 1, belief: 'If the cut is zero, the class is zero.'}
@@ -39,7 +42,10 @@ piles:
     explanation: The sequence is exact at $H_n(K)$. So $z$ is, up to borders, a cycle of $A$ plus a cycle of $B$. Such a
       sum need not be a border, and neither part need be $0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Cut.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Cut.zero_at_the_cut
+      scope: "Exactness characterizes zero cut. A figure eight refutes every stronger option."
   - id: dev.top.simplicial.mayer-vietoris.two-tubes/two-caps
     marks: {purpose: class-of-the-cut, capability: apply, about: [top.simplicial.mayer-vietoris], needs: [], world: sphere,
       load: 1}
@@ -55,7 +61,10 @@ piles:
     explanation: On both sides of this map stand the groups $H_2$ and $H_1$ of the caps, and they are $0$. By exactness
       the map is injective and surjective. So $H_2$ of the sphere is $\mathbb{Z}$, like $H_1$ of the ring.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Cones.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Cones.two_caps
+      scope: "For two cones with ring H1 the exact connecting map is a nonzero isomorphism, giving integral H2 of rank one."
 - name: count-again
   title: What do the halves share?
   show: 3
@@ -82,7 +91,10 @@ piles:
     explanation: The cones have $H_1 = 0$. So $H_1(K)$ is isomorphic to the part of $H_0(A \cap B)$ that dies in both cones,
       that is, the combinations of pieces with the sum $0$. For $k$ pieces this gives $\mathbb{Z}^{k-1}$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Cones.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Cones.glue_two_discs
+      scope: "For any positive number k of common components the stated free rank is k minus one, covering all rows."
   - id: dev.top.simplicial.mayer-vietoris.two-tubes/one-sign
     marks: {purpose: what-survives, capability: apply, about: [top.simplicial.mayer-vietoris], needs: [], world: integers,
       load: 2}
@@ -96,7 +108,10 @@ piles:
       and $2g = 0$. The map $(s, t) \mapsto s + t$ modulo $2$ is well defined on the quotient, so $g$ is not $0$. For two
       tubes glued with one ring reversed, this is what is left of the halves.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Sign.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Sign.certificate
+      scope: "Identifies the quotient by both generators with the two residues via parity of the sum."
   - id: dev.top.simplicial.mayer-vietoris.two-tubes/where-from
     marks: {purpose: ways-made-by-gluing, capability: explain, about: [top.simplicial.mayer-vietoris], needs: [], world: finite
         complex, load: 2}
@@ -112,7 +127,10 @@ piles:
       of corners of $A \cap B$ that is a border in $A$. If $A \cap B$ were in one piece, it would be a border there too.
       So $A \cap B$ has at least two pieces.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Cut.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Cut.where_from
+      scope: "Injective connecting map forces at least two common components. Two arcs of a triangle refute the alternatives."
 - name: twice
   title: How often around?
   show: 3
@@ -124,8 +142,9 @@ piles:
     marks: {purpose: rim-runs-around, capability: apply, about: [top.simplicial.projective-plane], needs: [], world: gluing
         a disc, load: 1}
     form: numbers
-    question: A disc is glued to a ring so that its rim runs $k$ times around the ring, always in the same direction. How
-      many elements has $H_1$ of the result?
+    question: A ring is one edge $w$ that begins and ends in the same corner. A disc is glued to it as one single piece,
+      so that its rim runs $k$ times along $w$, always in the same direction. Compute with these three pieces, the corner,
+      the edge and the disc. How many elements has $H_1$?
     rows:
     - $k = 1$
     - $k = 2$
@@ -137,7 +156,10 @@ piles:
     explanation: The ring has $H_1 \cong \mathbb{Z}$, generated by one way around, $w$. The disc makes $k w$ a border, and
       nothing else is added. So $H_1 \cong \mathbb{Z}/k$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Disc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Disc.certificate
+      scope: "Cellular homology with one loop and one two-cell attached by k positive traversals gives ZMod k and all three counts."
   - id: dev.top.simplicial.mayer-vietoris.two-tubes/seven-times
     marks: {purpose: calculate-with-torsion, capability: apply, about: [top.simplicial.projective-plane], needs: [], world: projective
         plane, load: 1}
@@ -152,7 +174,10 @@ piles:
     answer: 1
     explanation: $2w$ is a border, so $7w = w + 3 \cdot 2w$ has the class of $w$. This class is not $0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Torsion.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Torsion.seven
+      scope: "In any group isomorphic to ZMod 2 a generator is nonzero, twice it vanishes and seven times it is itself."
   - id: dev.top.simplicial.mayer-vietoris.two-tubes/halves-allowed
     marks: {purpose: calculate-with-torsion, capability: explain, about: [top.simplicial.projective-plane], needs: [], world: finite
         complex, load: 1, belief: A class that is not zero stays so with more coefficients.}
@@ -168,4 +193,7 @@ piles:
     explanation: $\partial (\frac 12 c) = \frac 12 \cdot 2 w = w$. So the class of $w$ is $0$ in the homology with rational
       coefficients.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialMayerVietorisTwoTubes2/Torsion.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialMayerVietorisTwoTubes2.Torsion.half
+      scope: "Under coefficient extension commuting with boundaries the image of half the chain bounds the image of w, which remains a cycle."

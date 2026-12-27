@@ -52,7 +52,7 @@ $$\partial (p \cdot c) = c \pm p \cdot \partial c.$$
 :::pause
 Which sign does the law demand? Take the border of both sides. Use the same formula for the cone $p \cdot \partial c$, and use that $\partial \partial c = 0$ is already known for the base.
 +++
-The border of $p \cdot \partial c$ is $\partial c \pm p \cdot \partial \partial c = \partial c$. So
+The border of $p \cdot \partial c$ is $\partial c \pm p \cdot \partial \partial c = \partial c$. (If $c$ is an edge $[a, b]$, then $\partial c$ consists of two corners, and $p \cdot \partial c = [p, b] - [p, a]$. Its border is $[b] - [a]$, since $[p]$ cancels.) So
 $$\partial \partial (p \cdot c) = \partial c \pm \partial c.$$
 This is $0$ with the minus sign. With the plus sign it is $2 \, \partial c$. So
 $$\partial (p \cdot c) = c - p \cdot \partial c.$$
@@ -159,7 +159,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Write the border as a sum of faces with alternating signs. The signs are there so that the border of a border is zero.
 - The proof is always the same: leave out two corners in two orders, and compare the signs.
 - A border is a cycle. Whether a cycle is a border depends on what else is in the complex.
-- If you want to show that a cycle is a border, look for one corner to which everything can be joined.
+- If you want to show that a cycle is a border, look for one corner that can be added to every simplex without leaving the complex.
 - The shell of a simplex has one hole, and the missing simplex shows it.
 :::
 

@@ -24,7 +24,10 @@ piles:
     explanation: The corners are the three old ones, three centres of sides and one centre of the triangle. Each side is
       halved, which gives $6$ edges, and $6$ more go to the centre.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologySubdivisionFinerNet2/Triangle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Triangle.cut_one_triangle
+      scope: "Counts the actual barycentric subdivision of the full triangle on three vertices, including six central and six remaining edges."
   - id: dev.top.cohomology.subdivision.finer-net/push-the-other-way
     marks: {purpose: push-back-after-cutting, capability: apply, about: [top.cohomology.subdivision], needs: [], world: an
         edge, load: 1, belief: The result depends on the choice.}
@@ -39,7 +42,10 @@ piles:
     answer: 0
     explanation: $[a, m]$ becomes $[a, a] = 0$, and $[m, b]$ becomes $[a, b]$. It does not matter to which end one pushes.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologySubdivisionFinerNet2/Chains.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Chains.pushLeft
+      scope: "The oriented sum maps to the original edge when the midpoint goes to either endpoint, including the specified left push."
   - id: dev.top.cohomology.subdivision.finer-net/swap-the-ends
     marks: {purpose: border-decides, capability: apply, about: [top.cohomology.subdivision], needs: [], world: an edge,
       load: 1}
@@ -53,7 +59,10 @@ piles:
     explanation: $\partial f([a, b]) = f([b] - [a]) = [a] - [b] = -\partial [a, b]$. So $k = -1$. What happens at the border
       decides what happens to the edge.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologySubdivisionFinerNet2/Chains.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Chains.swap
+      scope: "In the vertex pair and oriented edge coordinates, commuting with the boundary and swapping vertices forces the coefficient to be minus one."
 - name: filling
   title: What is needed to fill?
   show: 3
@@ -75,7 +84,10 @@ piles:
     answer: 2
     explanation: As $\partial z = 0$, the second term vanishes, and $\varphi(z) - \psi(z) = \partial h(z)$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologySubdivisionFinerNet2/Chains.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Chains.cycle
+      scope: "For any chain homotopy the image of a cycle under h has the specified boundary in every degree, including zero."
   - id: dev.top.cohomology.subdivision.finer-net/what-the-piece-needs
     marks: {purpose: why-it-can-be-filled, capability: explain, about: [top.cohomology.carriers], needs: [], world: finite
         complex, load: 1, belief: It is enough that one can walk from each corner to each other.}
@@ -92,7 +104,10 @@ piles:
     explanation: In a cone with the apex $p$ each cycle $c$ of dimension at least $1$ is the border of $p \cdot c$. A ring
       is in one piece, is finite and has as many edges as corners, and its round trip is not a border.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologySubdivisionFinerNet2/Filling.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Filling.certificate
+      scope: "Coning with the apex fills every positive-dimensional cycle in the same complex. The three-vertex ring joins every pair by an edge, has three vertices and three edges and has a nonbounding cycle."
   - id: dev.top.cohomology.subdivision.finer-net/reflect-a-ring
     marks: {purpose: why-it-can-be-filled, capability: explain, about: [top.cohomology.carriers], needs: [], world: circle,
       load: 2}
@@ -110,4 +125,7 @@ piles:
       over $c$. In the first case the piece for the edge $bc$ contains also $bc$ and its image $ac$. In the second case
       the piece for the edge $ab$ contains also $ab$. In both cases this is the whole ring, and that is not a cone.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologySubdivisionFinerNet2/Ring.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Ring.reflect_a_ring
+      scope: "The reflection commutes with the boundary, reverses a nonzero integral class and forces an edge piece to contain all three edges if the piece for b is a cone. No common acyclic carrier works."

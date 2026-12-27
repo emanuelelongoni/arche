@@ -22,7 +22,10 @@ piles:
     - 5
     explanation: There is one for each $i$ from $0$ to $n$, so $n + 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners2/Prism.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Prism.prismCounts
+      scope: "Counts distinct vertex sets in the specified prism cut by recovering the last lower vertex. There are n+1 pieces and specifically 2,3,5."
   - id: dev.top.singular.simplicial.no-corners/simplices-in-a-point
     marks: {purpose: border-in-a-point, capability: apply, about: [top.singular.homology], needs: [], world: one point,
       load: 1}
@@ -40,7 +43,10 @@ piles:
     explanation: $\partial c_n$ is the sum of $n + 1$ terms with alternating signs, beginning with a plus. So $k = 1$ for
       even $n$ and $k = 0$ for odd $n$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners2/Point.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Point.answers
+      scope: "Computes the boundary on the singular generator in a point by summing signed faces. Uses corner indexing with augmentation at degree zero, proves parity and values 1,0,1 in dimensions 2,3,4."
   - id: dev.top.singular.simplicial.no-corners/what-a-film-says
     marks: {purpose: what-a-deformation-keeps, capability: explain, about: [top.singular.homotopy], needs: [], world: any
         space, load: 1, belief: Homotopic maps agree on cycles.}
@@ -56,7 +62,10 @@ piles:
     explanation: The chain that $z$ sweeps over during the homotopy has the border $g_\# z - f_\# z$, since the walls cancel
       for a cycle. The images themselves may be different chains, and they need not be borders.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners2/Film.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Film.what_a_film_says
+      scope: "Proves the boundary identity for arbitrary ordinary singular cycles including degree zero. Homotopic constant maps on the real line refute the other three choices by augmentation."
 - name: harvest
   title: Deform and count
   show: 3
@@ -83,7 +92,10 @@ piles:
       joined at a point. $\mathbb{R}^3$ without a line can be moved along the line and away from it to a circle around the
       line. $\mathbb{R}^3$ without a point can be deformed to a sphere, and there $H_1 = 0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Holes.take_something_out
+      scope: "Computes the four integral first homology ranks for arbitrary distinct planar points and any affine line or point in three-space. Uses Mayer–Vietoris for three points instead of constructing a bouquet deformation."
   - id: dev.top.singular.simplicial.no-corners/which-dimension
     marks: {purpose: hole-and-dimension, capability: apply, about: [top.singular.simplicial], needs: [], world: Euclidean
         space, load: 1, belief: The hole has the dimension of the space.}
@@ -97,7 +109,10 @@ piles:
       in a dimension above $0$ is $H_{n-1}$, for $n \ge 2$. So $n - 1 = 4$. For $n \le 1$ the space is empty or can be deformed
       to two points, and $H_4 = 0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Holes.which_dimension
+      scope: "Proves the integral fourth homology of punctured Euclidean n-space is isomorphic to the integers exactly at n=5 and trivial otherwise for every natural n including 0 and 1."
   - id: dev.top.singular.simplicial.no-corners/band-and-ring
     marks: {purpose: what-a-deformation-keeps, capability: explain, about: [top.singular.simplicial], needs: [], world: surfaces,
       load: 1, belief: Homotopy equivalent spaces are homeomorphic.}
@@ -112,4 +127,7 @@ piles:
     explanation: 'Both are homotopy equivalent to a circle, so they have the homology of a circle. This does not make them
       homeomorphic. (In fact they are not: the border of the ring has two pieces, and the border of the band has one.)'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners2/Film.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners2.Film.band_and_ring
+      scope: "Given the two equivalences to a circle proves isomorphism of all ordinary integral homology groups and nonbounding cycles. Companion lemmas separate homotopy type from homeomorphism and count components in the standard boundary models without constructing the surfaces."

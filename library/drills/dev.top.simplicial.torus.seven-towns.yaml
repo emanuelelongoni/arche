@@ -22,7 +22,10 @@ piles:
     explanation: The steps are $+1$, $+3$ and again $+3$, since $4 + 3 = 7$. So the sum is $(1, 0) + (1, 1) + (1, 1) = (3,
       2)$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialTorusSevenTowns2/Trips.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Trips.sumTrip
+      scope: "Adds the three directed differences in Fin 7 using the six signed step weights and gets (3,2)."
   - id: dev.top.simplicial.torus.seven-towns/which-trip-bounds
     marks: {purpose: does-it-bound, capability: recognise, about: [top.simplicial.torus], needs: [], world: torus, load: 2,
       belief: A short round trip bounds.}
@@ -39,7 +42,10 @@ piles:
     explanation: For $0 \to 1 \to 3 \to 2 \to 0$ the steps are $+1, +2, -1, -2$, with the sum $(0, 0)$. The other sums are
       $(2, -1)$, $(1, 3)$ and $(3, 2)$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialTorusSevenTowns2/Trips.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Trips.whichBounds
+      scope: "Constructs oriented edge chains from all four vertex lists. Tests membership in the integral image of the triangle boundary map via Torus.eliminate and computes the four diary sums."
   - id: dev.top.simplicial.torus.seven-towns/possible-sums
     marks: {purpose: which-sums-occur, capability: recognise, about: [top.simplicial.torus], needs: [], world: torus, load: 1,
       belief: Every pair of whole numbers occurs.}
@@ -62,7 +68,10 @@ piles:
       with $7$, for $(7, 0)$ with $7$ and for $(4, -2)$ with $0$. For $(1, 1)$ and $(2, 2)$ one gets $3$ and $6$. Each pair
       with this property occurs: go first $a$ steps by $+1$ and then $b$ steps by $+2$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialTorusSevenTowns2/Trips.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Trips.possible
+      scope: "Proves the criterion 7 divides a+2b for existence of a closed list of nonzero steps, constructs signed runs for arbitrary integers, and decides all five options."
 - name: cut
   title: Take something out
   show: 3
@@ -74,8 +83,9 @@ piles:
     marks: {purpose: cut-and-count, capability: apply, about: [top.simplicial.torus], needs: [], world: torus, load: 2,
       belief: Three cuts make three new holes.}
     form: numbers
-    question: A torus is covered by a net with $7$ corners, $21$ edges and $14$ triangles. Three triangles are taken out,
-      but all corners and edges stay. Then $H_1 \cong \mathbb{Z}^r$ and $H_2 \cong \mathbb{Z}^s$. What are $r$ and $s$?
+    question: A net on the torus has the corners $0, \dots, 6$, read modulo $7$, and the $14$ triangles $\lbrace i, i+1,
+      i+3 \rbrace$ and $\lbrace i, i+2, i+3 \rbrace$, with all $21$ edges. Three triangles are taken out, but all corners
+      and edges stay. Then $H_1 \cong \mathbb{Z}^r$ and $H_2 \cong \mathbb{Z}^s$. What are $r$ and $s$?
     rows:
     - $r$
     - $s$
@@ -86,7 +96,10 @@ piles:
       to factors, one relation, in which every triangle occurs. So the borders of the $11$ remaining triangles are independent.
       Hence $s = 0$, and $r = 15 - 11 = 4$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialTorusSevenTowns2/Cut.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Cut.three_triangles_out
+      scope: "For any three distinct deleted triangles of the seven-town torus model with the edges kept proves the integral cycle quotient is two copies of ℤ² and the second kernel vanishes, with ranks 4 and 0. Uses the full oriented relation and a section of the original homology quotient."
   - id: dev.top.simplicial.torus.seven-towns/one-face-of-a-shell
     marks: {purpose: the-rim-bounds-elsewhere, capability: explain, about: [top.simplicial.cone], needs: [], world: sphere,
       load: 1, belief: Each hole that one cuts is a hole for $H_1$.}
@@ -101,7 +114,10 @@ piles:
     explanation: The rim of the missing triangle is also the border of the sum of the other three, with suitable signs.
       The rest is a cone over the rim.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialTorusSevenTowns2/Shell.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Shell.missing
+      scope: "Checks the remaining faces on four vertices exactly, proves the apex property at the opposite vertex, and obtains trivial ordinary integral H₁ by contraction (chain index 2)."
   - id: dev.top.simplicial.torus.seven-towns/same-groups
     marks: {purpose: what-groups-tell, capability: explain, about: [top.simplicial.false-homology], needs: [], world: finite
         complex, load: 1, belief: Homology determines the shape.}
@@ -116,4 +132,7 @@ piles:
     explanation: $H_0 \cong \mathbb{Z}^k$, where $k$ is the number of pieces. The numbers of corners and triangles depend
       on the net, and spaces of different shapes can have the same groups.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialTorusSevenTowns2/Pieces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Pieces.same_groups
+      scope: "For arbitrary finite complexes recovers the component count from integral H₀ and rules out all other answers via the point and full triangle with equal homology, unequal face counts and nonhomeomorphic realizations."

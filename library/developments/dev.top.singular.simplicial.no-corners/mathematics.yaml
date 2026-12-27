@@ -3,33 +3,51 @@
   place: '"Two lines that meet too often"'
   claim: The function that is x sin(1/x) for x > 0 and 0 at 0 is continuous on [0,1] and has infinitely many zeros.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners1/Zeros.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Zeros.certificate
+    scope: "Continuous on the closed interval including zero, with an infinite sequence of distinct zeros there."
 - id: m2
   place: '"Move a triangle and look at its way"'
   claim: With p = [v0,w0,w1] - [v0,v1,w1] we have dp = [w0,w1] - [v0,v1] - ([v1,w1] - [v0,w0]).
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners1/Prism.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Prism.certificate
+    scope: "The difference of the two ordered triangles has precisely the four stated boundary terms for arbitrary oriented edge values in an additive commutative group."
 - id: m3
   place: '"The harvest"'
   claim: For n >= 1, R^n without 0 is homotopy equivalent to the unit sphere by the homotopy (1-s)x + s x/|x|, and R^m and R^n are not homeomorphic for
     m different from n.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners1/Dimension.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Dimension.certificate
+    scope: "The specified forward radial homotopy and inequivalence under homeomorphisms in all distinct dimensions, via integer homology relative to the punctured space."
 - id: m4
   place: '"What it does not see"'
   claim: The union of a 2-sphere and two circles with one common point is not homeomorphic to the torus. Both have homology Z, Z^2, Z in the dimensions
     0, 1, 2 and 0 above. They are not homotopy equivalent.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners1/Wedge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Wedge.certificate
+    scope: "Integral singular homology in all degrees for the two geometric realizations. Rational cup products exclude homotopy equivalence and hence homeomorphism."
 - id: m5
   place: The problem "Two bodies that must not collide"
   claim: For n >= 2 the space of pairs (x,y) of different points of R^n is homotopy equivalent to the sphere S^(n-1). For n = 2 the closed path in which
     the two points turn around each other once generates H_1 = Z.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners1/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Pairs.certificate
+    scope: "Direction and section give the equivalence. A real lift computes winding one for the planar loop and proves generation of integral H1 in place of the triangle comparison. Also H1 vanishes in dimension three."
 - id: m6
   place: The problem "The invertible matrices of size two"
   claim: GL_2(R) is homotopy equivalent to O_2(R), which is homeomorphic to two disjoint circles. So its homology is Z^2 in the dimensions 0 and 1 and 0
     above.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSingularSimplicialNoCorners1/Matrices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Matrices.certificate
+    scope: "In column coordinates Gram–Schmidt gives a strong deformation retraction onto orthogonal frames, two circles by orientation. Computes all integral singular homology groups."

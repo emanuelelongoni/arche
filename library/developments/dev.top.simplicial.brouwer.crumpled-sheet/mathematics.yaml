@@ -4,26 +4,41 @@
   claim: Let x and y be vectors with n+1 non-negative real coordinates with the sum 1. There is an i with x_i > 0 and y_i <= x_i. If y_i <= x_i for all
     i, then y = x.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet1/Labels.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet1.Labels.certificate
+    scope: "Both label and equality statements for all simplex dimensions by comparing coordinate sums."
 - id: m2
   place: '"In the limit nothing moves"'
   claim: The map x -> x^2 from the open interval (0,1) to itself has no fixed point.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet1/Square.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet1.Square.certificate
+    scope: "Squaring is continuous and maps the open unit interval into itself, strictly decreasing each input."
 - id: m3
   place: '"And on the tyre?"'
   claim: The map (z,w) -> (uz,w) of the product of two circles, u of absolute value 1 and u not 1, has no fixed point. Neither has x -> -x on a sphere.
     Every continuous map from the letter Y (three segments with one common end) to itself has a fixed point.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet1/Tyre.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet1.Tyre.certificate
+    scope: "Nontrivial circle rotation on the first factor and the antipodal map on positive-radius spheres have no fixed points. Every continuous self-map of three segments meeting only at the junction has one."
 - id: m4
   place: The problem "An equation solved by its border"
   claim: 'Let B be the closed unit ball in R^n, n >= 1, and g : B -> R^n continuous with g(x) = x for |x| = 1. For each y with |y| < 1 there is x in B with
     g(x) = y.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet1/Border.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet1.Border.certificate
+    scope: "Every interior target is hit in every positive dimension by the continuous ray construction and no-retraction theorem."
 - id: m5
   place: The problem "A mixture that keeps its proportions"
   claim: A real n x n matrix with positive entries, n >= 1, has an eigenvector with positive entries and a positive eigenvalue.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSimplicialBrouwerCrumpledSheet1/Mixture.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSimplicialBrouwerCrumpledSheet1.Mixture.certificate
+    scope: "A positive square matrix of any positive size has a positive eigenvector of sum one with positive eigenvalue, by normalizing and applying Brouwer."

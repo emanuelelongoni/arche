@@ -7,7 +7,7 @@ checks: dev.prob.line.nested.five-points/checks/
 mathematics: dev.prob.line.nested.five-points/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 At the places $-2, -1, 0, 1, 2$ somebody has measured the heights $1, 3, 2, 5, 4$. (The numbers are invented.) The best horizontal line misses the points by a sum of squares of $10$. The best sloping line, $y = 3 + 0.8x$, misses them by $3.6$. And there is a curve

@@ -7,7 +7,7 @@ checks: dev.prob.line.residual.three-angles/checks/
 mathematics: dev.prob.line.residual.three-angles/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Somebody measures the three angles of a triangle in the plane, each once, and finds $61$, $52$ and $70$ degrees. Together they are $183$ degrees. The true angles are not known, and nothing was measured twice. Suppose that the three errors have the mean $0$, the same [variance $\sigma^2$][^variance], and are uncorrelated.

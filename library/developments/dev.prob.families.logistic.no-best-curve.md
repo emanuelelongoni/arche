@@ -7,7 +7,7 @@ checks: dev.prob.families.logistic.no-best-curve/checks/
 mathematics: dev.prob.families.logistic.no-best-curve/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Four pupils have learnt for $1$, $2$, $3$ and $4$ hours. The first two failed an examination, and the last two passed. (The numbers are invented.) How does the chance to pass depend on the hours?

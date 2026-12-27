@@ -7,7 +7,7 @@ checks: dev.prob.line.gauss-markov.two-stones/checks/
 mathematics: dev.prob.line.gauss-markov.two-stones/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 You have two stones and a balance with two pans. The balance shows [by how much the left pan is heavier][^balance], but each time with an error. The error does not depend on what lies in the pans. It has the [mean $0$ and the variance $\sigma^2 > 0$][^variance], and the errors of two weighings are uncorrelated.

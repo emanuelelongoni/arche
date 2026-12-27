@@ -59,4 +59,13 @@ theorem addOne :
     exact (inc n).ne (hn _ n.le_succ).symm
   exact ⟨⟨all,stabilize⟩, fun h => Group.fg_def.mpr (all h ⊤)⟩
 
+theorem maximal (h : MaxOn G (fun _ => True)) (H : Subgroup G) : H.FG := by
+  let F := {K : Subgroup G | K.FG ∧ K ≤ H}
+  obtain ⟨K,hk,hmax⟩ := exists_maximal_member h (F := F) (fun _ _ => trivial)
+    ⟨⊥,Subgroup.FG.bot,bot_le⟩
+  by_cases e : K = H
+  · exact e ▸ hk.1
+  obtain ⟨L,hl,le,lt⟩ := extend hk.1 (lt_of_le_of_ne hk.2 e)
+  exact (hmax L ⟨hl,le⟩ lt).elim
+
 end Arche.Lessons.Astra.SeriesChainConditions1.Generators

@@ -44,7 +44,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 | `:::note` text `:::` | A note in the margin that hangs on no phrase. It stands beside what comes next. Words in italics at its beginning are its heading. |
 | `:::write <name> <size> \| <title>` question `+++ hint` … `+++` one good answer `:::` | A question to answer in writing. The size is `line`, `short` or `proof`; hints and answer may be left out. The name never changes, for the reader's answer is kept under it. |
 | `:::recall <name>` words `:::` | What the reader wrote under that name, shown again |
-| `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
+| `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml`. Every reading that gives more than one proof of a statement has one (the owner, 27 December 2026) |
 | `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about), `counts` (the numbers of Sylow subgroups that an order allows) |
 
 **What an adapted atom may do.** Leave out, reorder, rename, and choose the case the reading needs. It may not say more than its atom proves; if it has to, the library is missing an atom, so ask for it.

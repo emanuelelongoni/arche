@@ -16,8 +16,7 @@ Looked up on 27 December 2026. The originals were not opened.
 | Wielandt 1959 | [Kayll, CMS Notes](https://notes.math.ca/en/?p=15905) |
 | 49,487,367,289 groups of order 1024 | [Burrell](https://www.tandfonline.com/doi/full/10.1080/00927872.2021.2006680) |
 | Erdős 1947, by counting | [Alon's notes](https://www.tau.ac.il/~nogaa/PDFS/notices.pdf) |
-
-Without a source: the class of problems of the kind "find another end".
+| The classes of problems "find another end", undirected and directed, 1994 | [PPA](https://en.wikipedia.org/wiki/PPA_(complexity)), [PPAD](https://en.wikipedia.org/wiki/PPAD_(complexity)), after [Papadimitriou 1994](https://doi.org/10.1016/S0022-0000(05)80063-7) |
 
 ## Theorems
 
@@ -29,8 +28,8 @@ The atoms are on `claude/inquiry-uniform-fibres`, each with a certificate. Their
 | Two squares | `nt.q-series.two-squares` | follows from the number of ways that is given there; the proof by windmills is not in it |
 | Sperner's lemma | `top.simplicial.sperner` | the atom has repeated subdivision at the centres, in all dimensions; ours has any division of a triangle |
 | Brouwer's theorem | `top.loops.brouwer`, `top.simplicial.brouwer` | the second contains the triangle |
-| Fermat's congruence | `grp.actions.fermat-congruence-by-rotating-words` | same |
-| Cauchy's theorem | `grp.actions.cauchy` | that there is such an element. That their number is divisible by $p$ is not in the statement |
+| Fermat's congruence | `grp.actions.fermat-congruence-by-rotating-words` | here only for whole numbers that are not negative |
+| Cauchy's theorem | `grp.actions.cauchy`, `grp.actions.solutions-of-x-to-the-p` | the first says that there is such an element, the second that their number is divisible by $p$, and that the number of subgroups with $p$ elements leaves $1$ |
 | Lots and stabilisers | `grp.actions.orbit-stabiliser-finite-count` | same |
 | The law of $p$, the law of prime powers | `grp.actions.p-group-fixed-point-count-congruence` | the second is the same, the first is its case of a group with $p$ elements or one |
 | Sylow's theorem, the first part | `grp.sylow.existence` | same |
@@ -43,4 +42,4 @@ Without an atom, as far as a search shows: the law of pairs, the windmills with 
 
 ## Checked, and not
 
-`check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script. No sentence has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
+`check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script. No sentence has been compared with a certificate, and the corrected text waits for its second independent reading. GPT-6.3 Astra reviewed the mathematics at 636960948 (round 1), and its fourteen findings were worked in. Safari, Firefox and a real phone were not tried.

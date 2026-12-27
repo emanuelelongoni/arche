@@ -30,7 +30,7 @@ These stand in the texts with a proof, and a search found no atom for them, or n
 
 | Inquiry | Claims |
 |---|---|
-| fixed-points | The two squares theorem by windmills, with its walk, and which numbers besides primes it covers; Smith's theorem as the text states it; Sperner's lemma for any division of a triangle (`top.simplicial.sperner` has repeated subdivision at the centres); that the number of solutions of x^p = e is divisible by p |
+| fixed-points | The two squares theorem by windmills, with its walk, and which numbers besides primes it covers; Smith's theorem as the text states it; Sperner's lemma for any division of a triangle (`top.simplicial.sperner` has repeated subdivision at the centres) |
 | contraction | What the slope at a fixed point decides, both parts; on a bounded closed interval every walk converges (`ana.contract.compact-weak` has only the fixed point); the same for a map with a power that is a contraction; one future on the whole of [0, b]; the walk of sets converges to Hutchinson's set; the rate of the repeated sine; the estimate for collages; the doubled angle in Newton's method for x² + 1 |
 | matching-c | The sheet with pins; the timetable; one side with two candidates each; at most one matching in a tree; the closing problems on the tournament, the trick and the subsets |
 | entropy | The line (a word inside the own part); the races; the list that learns, (k+1)/(m+2); thirteen coins; the infinite average; sorting; few heads; the single element in a union |

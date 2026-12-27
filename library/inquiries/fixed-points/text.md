@@ -120,7 +120,7 @@ $$5 = 1 + 4,\quad 13 = 4 + 9,\quad 17 = 1 + 16,\quad 29 = 4 + 25,\quad 41 = 16 +
 
 With $3$, $7$, $11$, $19$ and $23$ it cannot be done, and the reason is short. The square of an even number leaves $0$ on division by $4$, and the square of an odd number leaves $1$. So a sum of two squares leaves $0$, $1$ or $2$, and never $3$.
 
-That excludes half of the primes. It says nothing in favour of the others. And yet, as far as one searches, *every* prime that leaves $1$ on division by $4$ is a sum of two squares. Even $1000033$ is one of them, and it is $408^2 + 913^2$. Pierre de Fermat claimed it in a letter to Marin Mersenne, in the seventeenth century. The first proof we know of is Leonhard Euler's, a hundred years later. In 1990 Don Zagier published a proof in a single sentence. It shortens a proof by Roger Heath-Brown, and it is the law of pairs, used twice.
+That excludes every prime that leaves $3$. It says nothing in favour of the others. And yet, as far as one searches, *every* prime that leaves $1$ on division by $4$ is a sum of two squares. Even $1000033$ is one of them, and it is $408^2 + 913^2$. Pierre de Fermat claimed it in a letter to Marin Mersenne, in the seventeenth century. The first proof we know of is Leonhard Euler's, a hundred years later. In 1990 Don Zagier published a proof in a single sentence. It shortens a proof by Roger Heath-Brown, and it is the law of pairs, used twice.
 
 The sentence is famous for being impossible to guess. We shall take it slowly, and with a picture that Alexander Spivak found later, so that you can guess it after all.
 
@@ -159,14 +159,14 @@ A triple is three numbers, and one can stare at three numbers for a long time. S
 :::piece windmill
 :::
 
-*Go through the windmills of a few primes, and look at the outline.* Swapping $y$ and $z$ changes it. Is there something that one can do to a windmill that does not change its outline?
+*Go through the windmills of a few primes, and look at the outline.* Swapping $y$ and $z$ can change it. Is there something that one can do to a windmill that does not change its outline?
 
 :::try outline
 Rub out the lines inside, so that only the outline is left. How much of the windmill can you recover from it?
 +++ A hint
 Look at the four inner corners of the outline, those where the shape has a notch. At each of them two edges end. Each of the two edges could be continued into the shape.
 +++ Ours
-The outline can be cut into a square and four sails in *two* ways. At each notch two edges of the outline meet, and one can lengthen either the one or the other. By lengthening one of them at all four notches, one gets the windmill that one had. By lengthening the other ones, one gets another square with the same centre and four other sails. The outline is the same, so the area is still $p$. (Sometimes the new sails go round in the other direction. The three numbers do not notice that.)
+The outline can be cut into a square and four sails in *two* ways, though for some windmills the two are the same. At each notch two edges of the outline meet, and one can lengthen either the one or the other. By lengthening one of them at all four notches, one gets the windmill that one had. By lengthening the other ones, one gets another square with the same centre and four other sails. The outline is the same, so the area is still $p$. (Sometimes the new sails go round in the other direction. The three numbers do not notice that.)
 
 And if one does it again, one is back at the first way. *Recutting is an involution.*
 :::
@@ -185,7 +185,7 @@ So there is an odd number of windmills. So somebody is alone under "swap". So $p
 
 ## The proof without the picture
 
-A picture can deceive, and here there are different cases: the sails may be narrower than the square, or a little wider, or much wider. So let us write down what recutting does to the numbers, and check it. Take the notch between a sail and the square. Its distance from the centre line of the windmill gives half the side of the new square. One finds:
+A picture can deceive, and here there are different cases: the sails may be narrower than the square, or a little wider, or much wider. So let us write down what recutting does to the numbers, and check it. Each notch lies on the line of one side of the old square. Measure along this line, from the middle of the side to the notch. That is half the side of the new square. One finds:
 $$\text{recut}: \quad (x, y, z) \mapsto \begin{cases} (x + 2z,\; z,\; y - x - z) & \text{if } x < y - z,\\ (2y - x,\; y,\; x - y + z) & \text{if } y - z < x < 2y,\\ (x - 2y,\; x - y + z,\; y) & \text{if } x > 2y. \end{cases}$$
 
 This is Zagier's formula, which looks as if it had fallen from the sky. You have seen where it comes from. The first case is the one with long sails, and there the new square is larger. The third is the one with narrow sails, and there it is smaller.
@@ -205,7 +205,7 @@ The number of windmills is never found. It is only shown to be odd, and nobody n
 
 ## The number leads the way
 
-So far this is a proof that shows nothing. It says that a prime of a hundred digits is a sum of two squares, and it seems to give no idea of which. But the two involutions together do more than that.
+So far this is a proof that shows nothing. It says that a prime of a hundred digits is a sum of two squares, if it leaves $1$ on division by $4$, and it seems to give no idea of which. But the two involutions together do more than that.
 
 *Start at the thin cross, and take turns: swap, recut, swap, recut.* Press "Walk" to see it done.
 
@@ -254,27 +254,29 @@ You have now seen a number prove that two squares exist. **When does a number pr
 
 From windmill to windmill you walked as if from room to room, and the walk had to end where you wanted. Let us take the rooms seriously.
 
-Imagine a house in which every room has at most two doors. Some doors lead to another room and some lead outside. Go in from outside, and always leave a room by the door through which you did not come. You cannot walk in a circle, for the reason you found with the windmills. So one of two things happens. You come out of the house again by another door, or you end in a room that has only one door.
+Imagine a house with finitely many rooms, in which every room has at most two doors. Some doors lead to another room and some lead outside. Go in from outside, and always leave a room by the door through which you did not come. You cannot walk in a circle, for the reason you found with the windmills, and there are only finitely many rooms. So one of two things happens. You come out of the house again by another door, or you end in a room that has only one door.
 
 :::try house
 A house has seven doors to the outside, and no room has more than two doors. What can you say?
 +++ Ours
-There is a room with exactly one door. Each walk that begins outside ends outside or in such a room. The walks that end outside pair the outer doors with each other. Seven is odd, so some outer door is not paired, and the walk from it ends in a room with one door. More exactly: the number of rooms with one door is odd whenever the number of outer doors is.
+There is a room with exactly one door. Each walk that begins outside ends outside or in such a room. The walks that end outside pair the outer doors with each other. Seven is odd, so some outer door is not paired, and the walk from it ends in a room with one door.
+
+More exactly, *the number of rooms with one door is odd whenever the number of outer doors is*. For let every room count its doors, and add up. An inner door is counted twice, from its two sides, and an outer door once. So the sum is odd. The rooms with two doors or none add an even number to it, so the rooms with one door are odd in number.
 :::
 
 It is a law of pairs with a map in the hand. The number says that the room exists, and the corridor leads to it.
 
 ## Three labels
 
-Now for a house. Take a large triangle and cut it into small ones, so that they meet edge to edge. Label the corners of the large triangle $1$, $2$ and $3$. Label all other points where small triangles meet, with two rules for the border only:
+Now for a house. Take a large triangle and cut it into finitely many small ones, so that they meet edge to edge. Label the corners of the large triangle $1$, $2$ and $3$. Give each other corner of a small triangle one of the labels $1$, $2$ and $3$ too, with a rule for the border only:
 
 - On the side between the corners $1$ and $2$ there are only the labels $1$ and $2$. On the side between $2$ and $3$ only $2$ and $3$, and on the third side only $1$ and $3$.
-- Inside the large triangle, anything is allowed.
+- Inside the large triangle, each of the three labels is allowed.
 
 :::piece sperner
 :::
 
-*Try to label the points so that no small triangle has all three labels.* Inside you may do what you want.
+*Try to label the points so that no small triangle has all three labels.* Inside you may choose freely among the three labels.
 
 :::try sperner
 You will not succeed. Show that some small triangle has all three labels. Make a house out of the picture: the small triangles are the rooms. Which edges should be doors?
@@ -285,7 +287,7 @@ Now count the outer doors. On which side of the large triangle can they be? Walk
 +++ Ours
 A small triangle with the labels $1,2,3$ has one door. One with $1,1,2$ or $1,2,2$ has two doors. Any other has no edge with $1$ and $2$ at its ends, so it has none. So no room has more than two doors, and a room with exactly one door is what we want.
 
-Doors to the outside can lie only on the side between $1$ and $2$, because on each of the others one of these labels is missing. Along that side one starts at $1$ and ends at $2$. So the label changes an odd number of times. So the number of outer doors is odd, and there is a room with one door.
+Doors to the outside can lie only on the side between $1$ and $2$, because on each of the others one of these labels is missing. Along that side one starts at $1$ and ends at $2$. So the label changes an odd number of times. So the number of outer doors is odd, and then the number of rooms with one door is odd too.
 :::
 
 :::law Sperner's lemma
@@ -304,26 +306,28 @@ Let $D$ be a triangle, with its inside and its border. Let $f$ be a continuous m
 
 What could a parity have to do with that? There are infinitely many points here, and we saw with the whole numbers that the law of pairs fails for infinite sets. But we may use it for finite pictures, one after the other, and let them become finer.
 
-First we need a label for each point, one that knows about $f$. Describe a point $a$ of the triangle by three numbers $a_1, a_2, a_3$ that are not negative and have the sum $1$. Here $a_1$ says how near it is to the first corner: it is $1$ at this corner and $0$ on the opposite side. Now compare $a$ with $b = f(a)$.
+First we need a label for each point, one that knows about $f$. Describe a point $a$ of the triangle by three numbers $a_1, a_2, a_3$. Let $a_1$ be its distance from the side opposite the first corner, divided by the height of the triangle over that side. So $a_1$ is $1$ at the first corner and $0$ on the opposite side. In the same way $a_2$ and $a_3$ belong to the other two corners.
+
+The three numbers are never negative, and they change continuously with $a$. Their sum is $1$: join $a$ to the three corners, and the triangle falls into three parts, whose shares of the area are $a_1$, $a_2$ and $a_3$. And they determine the point. For $a_1$ says on which parallel to one side it lies, $a_2$ does the same for another side, and two such lines meet only once. Now compare $a$ with $b = f(a)$.
 
 :::try label
 If $f(a) \ne a$, then for at least one $i$ the number has become smaller: $a_i > b_i$. Why? Give $a$ the smallest such $i$ as its label. Check that the rules for the border hold.
 +++ Ours
-The three numbers have the sum $1$ before and after. If none became smaller, then none could have become larger, and $a = b$.
+The three numbers have the sum $1$ before and after. If none became smaller, then none could have become larger, so all three stayed the same, and $a = b$.
 
 At the first corner $a = (1, 0, 0)$. Here $a_2$ and $a_3$ are $0$ and cannot become smaller, so the label is $1$. The other corners are similar. On the side between the corners $1$ and $2$ we have $a_3 = 0$, which cannot become smaller. So the label is $1$ or $2$. The same holds for the other sides. These are precisely Sperner's rules.
 :::
 
-The label says in which direction $f$ pushes the point: *away from corner $i$*. A small triangle with all three labels is a place where $f$ pushes away from all three corners almost at once. One cannot be pushed far in this way.
+The label says in which direction $f$ pushes the point: *closer to the side opposite corner $i$*. A small triangle with all three labels is a place where $f$ pushes towards all three sides almost at once. One cannot be pushed far in this way.
 
 *Proof of the theorem.* Suppose that $f(a) \ne a$ for all $a$. Then every point has a label. Cut the triangle into small triangles whose sides are all shorter than $\frac1n$. By Sperner's lemma one of them has all three labels. Let $u_n$, $v_n$ and $w_n$ be its corners with the labels $1$, $2$ and $3$.
 
-Do this for $n = 1, 2, 3, \dots$ The points $u_n$ all lie in the triangle, which is bounded and contains its border. So a part of the sequence converges to some point $a$ of the triangle. Along the same part, $v_n$ and $w_n$ converge to $a$ too, because they are at a distance of less than $\frac1n$ from $u_n$.
+Do this for $n = 1, 2, 3, \dots$ The points $u_n$ all lie in the triangle, which is bounded and contains its border. So a part of the sequence converges to some point $a$ of the triangle: choose a part along which the first coordinate converges, and from it a part along which the second does too. Along the same part, $v_n$ and $w_n$ converge to $a$ too, because they are at a distance of less than $\frac1n$ from $u_n$.
 
 Now look at the first number. For each $u_n$ it became smaller. As $f$ is continuous, this passes to the limit in the form $a_1 \ge f(a)_1$. From the $v_n$ one gets $a_2 \ge f(a)_2$, and from the $w_n$ one gets $a_3 \ge f(a)_3$. Both triples have the sum $1$, so all three are equalities, and $f(a) = a$. This is a contradiction, so some point does not move. $\square$
 
-:::read R:dev.top.separation.compact.enough-opens | What compactness gives
-We used that a sequence in the triangle has a part that converges. Open this if you want to know which sets have such a property, and why.
+:::read R:dev.ana.line.equivalent-forms.six-promises | In how many ways can one say that the line has no gaps?
+We used that a bounded sequence of numbers has a part that converges. Open this if you want to see why, and what else amounts to the same.
 :::
 
 :::try hypotheses
@@ -336,13 +340,13 @@ Without the border, push everything towards a corner. With a hole, turn.
 - *With a hole:* take a ring and turn it by some angle that is not a full turn. Every point moves.
 :::
 
-So the theorem holds because of the shape of the triangle as a whole. It holds just as well for a disc. The disc can be mapped to the triangle continuously, with a continuous map back. Call it $h$. If $f$ maps the disc to itself, then $h \circ f \circ h^{-1}$ maps the triangle to itself, and a fixed point $a$ of the one gives the fixed point $h^{-1}(a)$ of the other.
+So the theorem holds because of the shape of the triangle as a whole. It holds just as well for a disc. Lay the triangle over the disc so that they share an inner point, and stretch or shrink each ray from this point until the border of the disc comes to the border of the triangle. This is a continuous map $h$ from the disc to the triangle, with a continuous map back. If $f$ is a continuous map from the disc to itself, then $h \circ f \circ h^{-1}$ is a continuous map from the triangle to itself, and a fixed point $a$ of the one gives the fixed point $h^{-1}(a)$ of the other.
 
-The proof is also a method, up to a point. Walk through the doors in a fine picture, and you find a small triangle where $f$ moves the corners very little. But be careful with what that means. It is a place that is *nearly* fixed. There is no promise that a true fixed point is near it.
+The proof is also a method, up to a point. Walk through the doors in a fine picture, and you find a small triangle where $f$ moves the corners very little. But be careful with what that means. It is a place that is *nearly* fixed. How far away a true fixed point may be, one cannot tell from the small movement alone. A map that moves every point by a thousandth of its way towards one corner moves all points very little, and only that corner is fixed.
 
 ## A second round trip
 
-One more house, of a different kind. Take a net of towns and roads in which exactly three roads meet in every town, with no two roads between the same two towns. A *round trip* goes through each town once and returns to where it began.
+One more house, of a different kind. Take a finite net of towns and roads in which exactly three roads meet in every town. Each road joins two different towns, and no two roads join the same two. A *round trip* goes through each town once and returns to where it began. Where it begins and in which direction it goes does not count: two round trips are the same if they use the same roads.
 
 :::piece lollipop
 :::
@@ -367,12 +371,12 @@ The path has two unused roads at its end $w$. Each of them is a door, unless it 
 There is no outside here. So the corridors pair the rooms with one door with each other, and their number is even.
 :::
 
-*On trust:* although one gets to the second round trip by just following doors, the corridor can be extremely long. As far as we know, nobody has found a method that always gets there in a reasonable time, even though everybody knows that there is something to be found. "It is there" and "here it is" are different statements, and parity can put a great distance between them.
+*On trust:* although one gets to the second round trip by just following doors, the corridor can be extremely long. As far as we know, nobody has found a method that is fast for every net, even though everybody knows that there is something to be found. "It is there" and "here it is" are different statements, and parity can put a great distance between them.
 
 # Three at a time
 @ What replaces a pair?
 
-Until now everything came in twos. A number that is not odd told us nothing. But thirteen is also a number that leaves $1$ on division by $3$, and by $4$. Could one use that?
+Until now everything came in twos. An even number alone told us nothing. But thirteen is also a number that leaves $1$ on division by $3$, and by $4$. Could one use that?
 
 :::piece beads
 :::
@@ -388,7 +392,7 @@ It happens when the length is a prime.
 
 Let $d$ be the smallest positive number of turns after which the word $w$ looks the same. The lot of $w$ then has $d$ words. Write $n = qd + r$ with $0 \le r < d$. After $n$ turns the word looks the same, and after $qd$ turns too, so also after $r$ turns. As $r < d$ and $d$ was the smallest, $r = 0$. So $d$ divides $n$.
 
-If $n$ is a prime, then $d$ is $1$ or $n$. For $d = 1$ all letters are equal. For the length $4$ there is also $d = 2$, and there you see the word that alternates between two colours.
+If $n$ is a prime, then $d$ is $1$ or $n$. For $d = 1$ all letters are equal. For the length $4$ there is also $d = 2$, and there you see the word that alternates between two colours. For the length $6$ there are $d = 2$ and $d = 3$.
 :::
 
 So for a prime length $p$ and $a$ colours, there are $a^p$ words. Exactly $a$ of them have one colour. The others lie in lots of $p$. So $p$ divides $a^p - a$.
@@ -397,7 +401,7 @@ So for a prime length $p$ and $a$ colours, there are $a^p$ words. Exactly $a$ of
 If $p$ is a prime and $a$ is a whole number that is not negative, then $a^p - a$ is divisible by $p$.
 :::
 
-Here one sees *why*: the quotient is the number of lots. That is more than the usual calculation tells. The converse fails, by the way. The number $341 = 11 \cdot 31$ divides $2^{341} - 2$ and is not a prime. A number can come out right for another reason.
+Here one sees *why*: the quotient is the number of lots of $p$ words. That is more than the usual calculation tells. The converse fails, by the way. The number $341 = 11 \cdot 31$ divides $2^{341} - 2$ and is not a prime. A number can come out right for another reason.
 
 Now forget the beads and keep the argument. What did we use? A rule $r$ that sends a finite set to itself and is the identity after $p$ steps.
 
@@ -447,7 +451,7 @@ Such an $x \neq e$ has *order* $p$: its powers $e, x, x^2, \dots, x^{p-1}$ are d
 +++ A hint
 Two different subgroups of this kind have only $e$ in common. Why? How many elements of order $p$ does each of them contain?
 +++ Ours
-Let there be $s$ of them. Each element of such a subgroup, except $e$, has powers that fill the whole subgroup, because $p$ is a prime. So two of them that share an element other than $e$ are equal. So the elements of order $p$ are shared out among them, $p - 1$ to each, and there are $s(p-1)$. With $e$ there are $1 + s(p - 1)$ solutions of $x^p = e$. This is a multiple of $p$, and it leaves $1 - s$. So *$s$ leaves $1$ on division by $p$.*
+Let there be $s$ of them. Each element of such a subgroup, except $e$, has powers that fill the whole subgroup, because $p$ is a prime. So two of them that share an element other than $e$ are equal. So the elements of order $p$ are shared out among them, $p - 1$ to each, and there are $s(p-1)$. With $e$ there are $1 + s(p - 1)$ solutions of $x^p = e$. This is a multiple of $p$, and it is $sp - (s - 1)$. So $s - 1$ is a multiple of $p$ too: *$s$ leaves $1$ on division by $p$.*
 
 The group of the six symmetries of a triangle has three subgroups with two elements, and $3$ leaves $1$ on division by $2$. The twelve rotations of a tetrahedron have four subgroups with three elements, and $4$ leaves $1$ on division by $3$.
 :::
@@ -455,7 +459,7 @@ The group of the six symmetries of a triangle has three subgroups with two eleme
 :::try four
 And if the number is not a prime? The four symmetries of a rectangle that is not a square form a group. Each of them, done twice, is the identity. So there is no element of order four. Where does the proof break if one puts $4$ in the place of $p$?
 +++ Ours
-In the law of $p$. The rings $(x, y, x, y)$ with $xyxy = e$ come back after *two* turns. So there are lots of two, and the number of those who are alone need no longer be divisible by $4$. All that remains is that it is even, because all lots of more than one have an even size.
+In the law of $p$. The rings $(x, y, x, y)$ with $xyxy = e$ come back after *two* turns. So there are lots of two, and the sizes of the lots tell us only that the number of those who are alone is even. And even if there are others than $e$ among them, $x^4 = e$ does not say that $x$ has order four. Here all four elements solve $x^4 = e$, and the three that are not $e$ have order two.
 :::
 
 :::answer 2
@@ -505,7 +509,7 @@ Which sizes can a lot have? Which sums of these sizes give the number, if you do
 +++ Ours
 With $6$ elements lots can have $1$, $2$, $3$ or $6$ points, and $5 = 2 + 3$. So perhaps nobody stays. And it does happen: take a turning of three points together with an exchange of two others.
 
-With $15$ elements lots can have $1$, $3$, $5$ or $15$ points. From $3$ and $5$ alone one cannot make $7$. So on $7$ points *somebody stays*, though $15$ is not a power of a prime. But $8 = 3 + 5$, and on $8$ points nobody has to.
+With $15$ elements lots can have $1$, $3$, $5$ or $15$ points. From $3$ and $5$ alone one cannot make $7$. So on $7$ points *somebody stays*, though $15$ is not a power of a prime. But $8 = 3 + 5$, and on $8$ points nobody has to. Turn three of the points by one place and at the same time the other five by one place. Repeating this gives a group with $15$ elements, and it moves every point.
 
 So the remainder modulo $p$ is not the only way a number can speak. The question behind it is always the same: *can the size be made of the lots that we do not want?* For the powers of a prime the answer can be read from one remainder, for all sizes at once. That is their advantage.
 :::
@@ -572,7 +576,7 @@ Let $G$ be a finite group with $p^k m$ elements, where $p$ is a prime that does 
 
 *Proof.* The number of subsets of $G$ with $p^k$ elements leaves the remainder of $m$, so it is not divisible by $p$. So some lot has a size that is not divisible by $p$. The stabiliser $S$ of a set in it has a size that is divisible by $p^k$, and at most $p^k$. $\square$
 
-Look at how often the law was used: once to find that the number of subsets is not divisible by $p$, and once to conclude from it. In the first use we knew who stays and learned the size. In the second we knew the size and learned who, nearly, stays. It is the same step as with the windmills. *One set, two ways to divide it into lots, and only the size passes from one to the other.*
+Look at how often the subsets were divided into lots. The first time a group with $p^k$ elements moved them. We knew who stays, and learned the size. The second time $G$ itself moved them, and its size need not be a power of a prime. So the law of prime powers was no help, but the law of lots and stabilisers was: we knew the size, and learned that some lot is not divisible by $p$. It is the same step as with the windmills. *One set, two ways to divide it into lots, and only the size passes from one to the other.*
 
 :::read R:dev.grp.sylow.existence.full-power-subgroup | A subgroup of the full power of $p$
 Other proofs of the same theorem, and what one can do with it. After it, [how many such subgroups there are](R:dev.grp.sylow.conjugacy.conjugate-and-counted) is again a count of what stays.
@@ -585,9 +589,9 @@ A method is understood only when one knows where it ends.
 
 **Zero is silent.** Turn five beads round a circle, and look at the beads themselves, not at the words. A group with five elements acts on five points, and none of them stays. The size is divisible by $5$, and so is the number of those who stay, namely $0$. The law holds, and proves nothing. If the number that you find is $0$ modulo $p$, you need something more: one that you already know, or another set, as with the square root of $-1$.
 
-**It does not say which.** In the closed room somebody is alone, and that is all. When there is a corridor, one can follow it, but it may be long. Whoever wants the two squares of a prime with a hundred digits must take another way. (There are fast ones.)
+**It does not say which.** In the closed room somebody is alone, and that is all. When there is a corridor, one can follow it, but it may be long. Take a prime with a hundred digits that leaves $1$ on division by $4$. Whoever wants its two squares must take another way. (There are fast ones.)
 
-**It does not say how many.** The number of windmills with $y = z$ is odd. *On trust:* it is exactly one, for a prime is a sum of two squares in only one way. Parity does not see the difference between one and three.
+**It does not say how many.** The number of windmills with $y = z$ is odd. *On trust:* it is exactly one, for a prime that leaves $1$ on division by $4$ is the sum of the squares of two positive whole numbers in only one way, apart from their order. Parity does not see the difference between one and three.
 
 **It must be finite.** Or it must be made finite, and then one needs a second idea to come back, as we needed limits for Brouwer's theorem.
 
@@ -616,24 +620,24 @@ That is worth writing down, because it is general. Suppose that the thing is not
 # Your turn
 @ Can you choose the set?
 
-Each time there is a set to choose, and a rule or a group that acts on it. The hints lead a little further each time. Do not open them too early: one of these solved alone is worth more than all that was shown to you.
+In the first three problems there is a set to choose, and a rule or a group that acts on it. The last one counts in another way. The hints lead a little further each time. Do not open them too early: one of these solved alone is worth more than all that was shown to you.
 
 ## Four problems
 
 :::try wilson
-**A product.** For a prime $p$, the product $1 \cdot 2 \cdot 3 \cdots (p-1)$ leaves $-1$ on division by $p$. For $p = 5$ it is $24 = 25 - 1$. Prove it. There is a proof with partners. If you find it, look for a second one with the law of $p$, in which $(p-1)!$ is the size of a set.
+**A product.** For a prime $p$, the product $1 \cdot 2 \cdot 3 \cdots (p-1)$ is one less than a multiple of $p$. For $p = 5$ it is $24 = 25 - 1$. Prove it. There is a proof with partners. If you find it, look for a second one with the law of $p$, in which $(p-1)!$ is the size of a set.
 +++ A hint
 For the first proof: which factors cancel each other in the product? For the second: in how many ways can $p$ people sit at a round table, if only the order around the table counts?
 +++ Another hint
 Give the people the numbers $0, 1, \dots, p-1$, and ask everybody to change their number from $x$ to $x + 1$, modulo $p$. Which seatings look the same afterwards?
 +++ Ours
-*With partners.* Each remainder $x$ from $1$ to $p-1$ has its inverse as a partner, and the two have the product $1$. Alone are those with $x^2 = 1$, which are $1$ and $-1$. So the whole product is $1 \cdot (-1) = -1$. (For $p = 2$ the two are the same, and $1 = -1$.)
+*With partners.* Each remainder $x$ from $1$ to $p-1$ has its inverse as a partner, and the two have the product $1$. Alone are those with $x^2 = 1$, which are $1$ and $-1$. So in the remainders of $p$ the whole product is $1 \cdot (-1) = -1$. (For $p = 2$ the two are the same, and $1 = -1$.)
 
-*With a table.* There are $(p-1)!$ seatings of $p$ people round a table: fix the place of $0$, and the others can sit in any order. Renaming $x$ to $x + 1$ is the identity after $p$ steps. Let a seating be described by who sits to the left of whom, $x \mapsto \ell(x)$. It stays the same if $\ell(x + 1) = \ell(x) + 1$ for all $x$, so if $\ell(x) = x + c$ with a constant $c$. Here $c$ can be anything except $0$, and as $p$ is a prime, each such $c$ leads through all $p$ people. So $p - 1$ seatings stay, and $(p-1)!$ leaves the same remainder as $p - 1$, which is $-1$.
+*With a table.* There are $(p-1)!$ seatings of $p$ people round a table: fix the place of $0$, and the others can sit in any order. Renaming $x$ to $x + 1$ is the identity after $p$ steps. Let a seating be described by who sits to the left of whom, $x \mapsto \ell(x)$. It stays the same if $\ell(x + 1) = \ell(x) + 1$ for all $x$, so if $\ell(x) = x + c$ with a constant $c$. Here $c$ can be anything except $0$, and as $p$ is a prime, each such $c$ leads through all $p$ people. So $p - 1$ seatings stay, and $(p-1)!$ leaves the same remainder as $p - 1$. So it is one less than a multiple of $p$.
 :::
 
 :::try normal
-**Where the centre is met.** Let $G$ have $p^n$ elements, and let $N$ be a *normal* subgroup: if $x$ is in $N$, then $gxg^{-1}$ is in $N$ for all $g$. Suppose that $N$ is more than $\{e\}$. Show that $N$ contains an element other than $e$ that commutes with all of $G$.
+**Where the centre is met.** Let $p$ be a prime, let $G$ have $p^n$ elements, and let $N$ be a *normal* subgroup: if $x$ is in $N$, then $gxg^{-1}$ is in $N$ for all $g$. Suppose that $N$ is more than $\{e\}$. Show that $N$ contains an element other than $e$ that commutes with all of $G$.
 +++ A hint
 You have shown this for $N = G$. What allows $G$ to act on $N$ instead?
 +++ Ours
@@ -641,13 +645,13 @@ Because $N$ is normal, $G$ acts on $N$ by $x \mapsto gxg^{-1}$. The size of $N$ 
 :::
 
 :::try binom
-**A binomial number.** The number of ways to choose $p$ things out of $2p$ leaves $2$ on division by $p$. For $p = 3$ it is $20$, for $p = 5$ it is $252$. Show it. Then show that it leaves $2$ even on division by $p^2$.
+**A binomial number.** Let $p$ be a prime. The number of ways to choose $p$ things out of $2p$ is $2$ plus a multiple of $p$. For $p = 3$ it is $20$, for $p = 5$ it is $252$. Show it. Then show that it is even $2$ plus a multiple of $p^2$.
 +++ A hint
 Take two circles with $p$ things each. For the second part, do not turn them together.
 +++ Ours
-Put the $2p$ things on two circles of $p$. Turn both at once: the subsets with $p$ elements that stay are the two circles. So the number leaves $2$ on division by $p$.
+Put the $2p$ things on two circles of $p$. Turn both at once: the subsets with $p$ elements that stay are the two circles. So the number is $2$ plus a multiple of $p$.
 
-For the second part let each circle turn by itself. This is a group with $p^2$ elements. Take a subset with $p$ elements that is not one of the two circles. It has some elements on each circle, and on neither of them all $p$. A turn of the first circle by less than a full turn does not leave its part there the same: a set that such a turn does not change is empty or the whole circle, because $p$ is a prime. So only the identity leaves the subset the same, and its lot has $p^2$ elements. So the number is $2$ and a multiple of $p^2$. For $p = 3$: $20 = 18 + 2$. For $p = 5$: $252 = 250 + 2$.
+For the second part let each circle turn by itself. This is a group with $p^2$ elements. Take a subset with $p$ elements that is not one of the two circles. It has some elements on each circle, and on neither of them all $p$. A turn of the first circle by less than a full turn does not leave its part there the same: a set that such a turn does not change is empty or the whole circle, because $p$ is a prime. So only the identity leaves the subset the same, and its lot has $p^2$ elements. So the number is $2$ plus a multiple of $p^2$. For $p = 3$: $20 = 18 + 2$. For $p = 5$: $252 = 250 + 2$.
 :::
 
 :::try chevalley
@@ -659,14 +663,16 @@ So the number of solutions is, modulo $p$, the sum of $1 - f(x)^{p-1}$ over all 
 +++ Ours
 Modulo $p$, the number of solutions is the sum over all $x$ of $1 - f(x)^{p-1}$. This is a polynomial of degree at most $d(p-1)$, which is less than $n(p-1)$. So in each of its terms $x_1^{e_1} \cdots x_n^{e_n}$ some exponent $e = e_i$ is less than $p - 1$. The sum of this term over all $x$ is a product of $n$ sums, one for each variable, and one of the factors is the sum of $t^e$ over all remainders $t$.
 
-This factor is $0$. For $e = 0$ it is $1 + 1 + \dots + 1$, with $p$ terms. For $0 < e < p - 1$ there is a $c \neq 0$ with $c^e \ne 1$, because the polynomial $t^e - 1$ has at most $e$ zeros. When $t$ runs through all remainders, so does $ct$. So the sum $s$ satisfies $s = c^e s$, and $s = 0$.
+This factor is $0$. For $e = 0$ it is $1 + 1 + \dots + 1$, with $p$ terms. For $0 < e < p - 1$ there is a $c \neq 0$ with $c^e \ne 1$, because the polynomial $t^e - 1$ has at most $e$ zeros. (Each zero $a$ splits off a factor $t - a$, as with ordinary numbers, and in the remainders of a prime a product is $0$ only if one of its factors is.) When $t$ runs through all remainders, so does $ct$. So the sum $s$ satisfies $s = c^e s$, and $s = 0$.
 
 So the number of solutions is divisible by $p$. As $f$ has no constant term, $(0, \dots, 0)$ is a solution. So there are at least $p$. This is a theorem of Claude Chevalley and Ewald Warning. In the example $d = 2$ and $n = 3$.
 :::
 
 ## Still open
 
-Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. There is a whole class of them, and finding the point that stays in Brouwer's theorem belongs near it. *On trust:* nobody knows whether all of these problems can be solved quickly. Many believe that they cannot. It would mean that there are things of which we can always prove that they are there, and that we can never find in a reasonable time.
+Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. Christos Papadimitriou described the class of these problems in 1994. If the corridors are one-way streets as well, one gets a smaller class inside it. To that one belongs the search for a point that Brouwer's map moves by less than a given amount. (The point that stays may have coordinates that no finite list of digits writes down, so one asks for a point that nearly stays.)
+
+*On trust:* nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
 
 :::answer 3
 **When does a number prove that a thing is there?** Give your answer for the last time. A good one says what has to be chosen, what has to be counted twice, and when the method is silent.
@@ -675,7 +681,7 @@ Smith's theorem says that a second round trip exists. Is there a fast way to fin
 :::ours
 **Our answer.** Suppose the things that we do *not* want can be sorted into lots whose sizes are all multiples of $p$. Then only the things that we want count modulo $p$. Now find the size of the whole set in another way. If it is not a multiple of $p$, the thing is there. If it is, and one such thing is known already, there are others.
 
-The work is in the choice. One has to find a set in which the thing sought is what stays, and a group of prime power order that moves everything else. Often the set is larger than one would have thought: triples in place of pairs of squares, rings in place of elements, subsets in place of subgroups. And often its size is found by the same law, with another group.
+The work is in the choice. One has to find a set in which the thing sought is what stays, and a group of prime power order that moves everything else. Or one lets any finite group act, finds a lot whose size is not divisible by $p$, and looks at the stabiliser of a point in it. That is how the subgroup with $p^k$ elements came. Often the set is larger than one would have thought: triples in place of pairs of squares, rings in place of elements, subsets in place of subgroups. And often its size is found by the same law, with another group.
 
 The method is silent when the remainder is $0$ and nothing is known. It does not say which, nor how many. Behind it stands something more general: a number that could not be what it is if the thing were missing.
 :::

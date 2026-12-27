@@ -1,8 +1,8 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
+import { Scrub, kept } from "../kit";
 import { dec } from "../numbers";
-import { Say, count } from "../ring-shared/parts";
+import { Choose, Say, Up, count } from "../ring-shared/parts";
 import { angle, closes, direction, type G } from "./directions";
 import { Pulled, product, said } from "./number";
 import "../ring-circle/circle.css";
@@ -30,7 +30,7 @@ export default function OwnTurns() {
   const met = back && n % back === 0;
   const [p, k] = d?.n.size ? [...d.n][0] : [0, 0];
   return (
-    <>
+    <Up>
       <p>
         Turn by the angle of <Pulled z={z} name="your number" on={(to) => own.set({ z: to })} />, <Scrub value={n} min={0} max={60} px={9} label="How many times" on={(v) => own.set({ n: v })} /> times.
       </p>
@@ -60,6 +60,6 @@ export default function OwnTurns() {
           )}
         </Say>
       </div>
-    </>
+    </Up>
   );
 }

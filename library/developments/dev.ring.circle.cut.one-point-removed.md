@@ -96,13 +96,13 @@ $$\begin{aligned} \sin t &= 1 - \frac2{1 + s^2} = \frac{s^2 - 1}{s^2 + 1} , \\ \
 
 So $T[\tfrac1f]$ consists of all fractions $\tfrac{p(s)}{(1 + s^2)^k}$ with a real polynomial $p$ and $k \ge 0$. *If one cuts the circle at one point, one gets a line.* And the polynomials on a line factor in only one way. On the circle no function of $T$ has exactly one zero, if one counts zeros as often as they occur. On the line $s - c$ has only the zero $c$.
 
-::live ring-circle/own-cut
-
 :::recall guess
 Compare with your guess.
 :::
 
 ::drills circle
+
+::live ring-circle/own-cut
 
 ## The same for numbers
 

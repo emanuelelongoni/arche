@@ -166,9 +166,9 @@ The [homomorphism][^hom] sends $b^ia^j$ to $b'^ia'^j$. There is no other choice.
 
 So whoever has understood differentiation and integration of real polynomials has understood every pair with $ab = 1$ and $ba \ne 1$ in an algebra over the real numbers, as far as sums of products of $a$ and $b$ are concerned. What is lost need not be a single constant: $J^2D^2$ loses the constant and the linear term. But the pair $D^2, J^2$ still follows the rules of $D$ and $J$.
 
-::live ring-cancel/own-word show=rule
-
 ::drills coefficients
+
+::live ring-cancel/own-word show=rule
 
 :::write whole-proof proof | One too many, with nothing in front of you
 Let $a$ be an element of a ring that has a right inverse $b$, but is not a unit. Prove that $a$ has infinitely many right inverses. Do not assume that $1 + 1 \ne 0$.

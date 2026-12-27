@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Scrub, kept, signed } from "../kit";
-import { Say, raised } from "../ring-shared/parts";
+import { Scrub, kept, signed } from "../kit";
+import { Choose, Say, Up, raised } from "../ring-shared/parts";
 import { reason } from "./polynomials";
 
 const own = kept({ n: 6, a: -4 });
@@ -20,7 +20,7 @@ export default function OwnPower() {
   const primes = Array.from({ length: n + 1 }, (_, q) => q).filter((q) => q > 1 && n % q === 0 && !Array.from({ length: q }, (_, d) => d).some((d) => d > 1 && q % d === 0));
   const x = (k: number) => `X${k > 1 ? raised(k) : ""}`;
   return (
-    <>
+    <Up>
       <p>
         <i>X</i>ⁿ − <i>a</i> with <i>n</i> = <Scrub value={n} min={1} max={24} px={14} label="The exponent n" on={(v) => own.set({ n: v })} /> and <i>a</i> = <Scrub value={a} min={-330} max={130} px={5} label="The number a" on={(v) => own.set({ a: v })} />, over the rational numbers.
       </p>
@@ -51,6 +51,6 @@ export default function OwnPower() {
         )}
         {!why && a < 0 && <p>{reason(4, a) ? "Pull n to the next multiple of 4. There it factors." : "The second reason needs a multiple of 4 for n, and −4, −64 or −324 for a."}</p>}
       </Say>
-    </>
+    </Up>
   );
 }

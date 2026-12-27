@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
-import { Chips, Say, raised } from "../ring-shared/parts";
+import { Scrub, kept } from "../kit";
+import { Chips, Choose, Say, Up, raised } from "../ring-shared/parts";
 import { failure, power, row } from "./residues";
 
 const own = kept({ m: 6, k: 3 });
@@ -20,7 +20,7 @@ export default function OwnFormula() {
   const left = r.slice(1, -1).findIndex(Boolean) + 1;
   const e = raised(k);
   return (
-    <>
+    <Up>
       <p>
         A clock with <Scrub value={m} min={2} max={12} px={22} label="Hours of the clock" on={(to) => own.set({ m: to })} /> hours, and the exponent <Scrub value={k} min={2} max={12} px={22} label="The exponent" on={(to) => own.set({ k: to })} />.
       </p>
@@ -40,6 +40,6 @@ export default function OwnFormula() {
           {!law && !bad && "Each hour of this clock is its own power, so nothing happens to it. This is not so for a letter."}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }

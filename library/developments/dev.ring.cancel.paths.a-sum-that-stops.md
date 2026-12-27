@@ -93,9 +93,9 @@ Why did the powers end? A path with four steps visits five points, counted with 
 Let finitely many points be given, and from each point to each other at most one arrow, such that no path with at least one step returns to its start. Let $A$ have the entry $1$ in row $i$ and column $j$ if there is an arrow from $i$ to $j$, and $0$ otherwise. If there are $n$ points, then $A^n = 0$. The matrix $1 - A$ has an inverse with integer entries, and its entry in row $i$ and column $j$ is the number of all paths from $i$ to $j$.
 :::
 
-::live ring-cancel/own-net show=count
-
 ::drills paths
+
+::live ring-cancel/own-net show=count
 
 ## When the powers do not end
 

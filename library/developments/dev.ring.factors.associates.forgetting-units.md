@@ -58,8 +58,6 @@ With $e = 3 + 2\sqrt2$ we have $5 + 3\sqrt2 = (3 - \sqrt2)e$, and in the same wa
 
 Since $e > 1$, the units $e, e^2, e^3, \dots$ are all different. And $7 = (3 + \sqrt2)e^n \cdot (3 - \sqrt2)e^{-n}$ for every integer $n$. [There are infinitely many ways to write the same factorisation][^hyper]. With positive integers one can agree to take the positive factors. Here it is less clear what to agree on. So we have to say what we mean by "the same".
 
-::live ring-factors/own-pair-of-numbers show=unit
-
 [^hyper]: ![hyper]
   Each number $x = a + b\sqrt2$ is drawn at the point $(x, x')$, with $x' = a - b\sqrt2$. On the upper curve $xx' = 7$, and the four factors are marked. The outer two are $5 - 3\sqrt2$ and $5 + 3\sqrt2$, from left to right. The small circles are other numbers of the ring. On the lower curve $xx' = 1$, and there lie the units $e^{-1}$, $1$ and $e$, from left to right.
 
@@ -70,6 +68,8 @@ So how many different factorisations of $7$ have you seen in the opening? Whethe
 :::
 
 ::drills units
+
+::live ring-factors/own-pair-of-numbers show=unit
 
 ## Each divides the other
 

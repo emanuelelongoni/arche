@@ -1,9 +1,9 @@
 "use client";
 
 import { Fragment } from "react";
-import { Choose, Scrub, kept } from "../kit";
+import { Scrub, kept } from "../kit";
 import { derivative, inBrackets, reduce, text } from "../ring-factoring/polynomials";
-import { Say, and, raised } from "../ring-shared/parts";
+import { Choose, Say, Up, and, raised } from "../ring-shared/parts";
 import { FACTORS, lost } from "./divisor";
 
 /** How often each of the three factors is taken. */
@@ -29,7 +29,7 @@ export default function OwnRemove({ over = "zero" }: { over?: "zero" | "prime" }
   const gone = missed.flatMap((k, i) => (k ? [NAMES[i]] : []));
   const none = !e.some(Boolean);
   return (
-    <>
+    <Up>
       <p>
         {p > 0 && (
           <>
@@ -74,6 +74,6 @@ export default function OwnRemove({ over = "zero" }: { over?: "zero" | "prime" }
         </p>
         <p>Only f was used for D: its derivative, and divisions with remainder.</p>
       </Say>
-    </>
+    </Up>
   );
 }

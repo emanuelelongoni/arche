@@ -1,9 +1,9 @@
 "use client";
 
 import { Fragment } from "react";
-import { Choose, Scrub, kept, signed } from "../kit";
+import { Scrub, kept, signed } from "../kit";
 import { dec } from "../numbers";
-import { Say, count } from "../ring-shared/parts";
+import { Choose, Say, Up, count } from "../ring-shared/parts";
 import { below, next, text, total, value, zerosOn } from "./conics";
 
 const own = kept({ f: [1, 0, -1, -5, 5, 0], s: 6, seed: 2027, tests: 0, silent: 0 });
@@ -35,7 +35,7 @@ export default function OwnRare() {
     own.set({ seed: now, tests: tests + k, silent: quiet });
   };
   return (
-    <>
+    <Up>
       <p className="ownpoly" style={{ lineHeight: 2.1 }}>
         <i>f</i> ={" "}
         {f.map((c, i) => (
@@ -78,6 +78,6 @@ export default function OwnRare() {
           <p>{!tests ? "" : tests === 1 ? `At (${x}, ${y}) the value is ${signed(hit)}. ${hit ? "So f is not the polynomial 0. This is certain." : "This test notices nothing."}` : `Of ${tests} tests ${silent} noticed nothing. The last one was (${x}, ${y}) with the value ${signed(hit)}.`}</p>
         </Say>
       </div>
-    </>
+    </Up>
   );
 }

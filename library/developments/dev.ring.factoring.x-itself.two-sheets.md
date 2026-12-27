@@ -142,9 +142,9 @@ Exactly if $n$ is a power of a prime number. If $n = km$ with coprime $k, m > 1$
 Let $n = p^r$ and $e^2 = e$ modulo $n$. Then $p^r$ divides $e(e - 1)$. Only one of the two neighbours $e$ and $e - 1$ can be divisible by $p$. So $p^r$ divides this one, and $e$ is $0$ or $1$ modulo $n$.
 :::
 
-::live ring-factoring/own-sheets
-
 ::drills idempotents
+
+::live ring-factoring/own-sheets
 
 :::write whole-proof proof | The hidden idempotent, from memory
 Let $R$ be a commutative ring with $1 \ne 0$, and suppose that $0$ and $1$ are the only elements $e$ of $R$ with $e^2 = e$. Prove that $X$ is not a product of two nonunits in $R[X]$.

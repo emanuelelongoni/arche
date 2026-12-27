@@ -42,9 +42,9 @@ Let $K$ be a field, $a$ in $K$ and $n \ge 1$. The polynomial $X^n - a$ is irredu
 
 It is surprising that there is no third reason, for no exponent and *over no field*. We want to see why, and where the strange number $-4$ comes from.
 
-::live ring-factoring/own-power
-
 ::drills reasons
+
+::live ring-factoring/own-power
 
 ## One prime number
 

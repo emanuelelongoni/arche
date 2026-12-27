@@ -1,10 +1,10 @@
 "use client";
 
 import { Fragment } from "react";
-import { Choose, Scrub, kept } from "../kit";
+import { Scrub, kept } from "../kit";
 import { Coefficients } from "../ring-factoring/coefficients";
 import { inBrackets, text, times } from "../ring-factoring/polynomials";
-import { Chips, Say, and, raised } from "../ring-shared/parts";
+import { Chips, Choose, Say, Up, and, raised } from "../ring-shared/parts";
 import { content, ratio } from "./products";
 
 /** The given factor f : n, and the reader's h, counted in halves. */
@@ -27,7 +27,7 @@ export default function OwnHidden() {
   const k = h.map((c) => (c * g) / (2 * n));
   const step = ratio(n, g);
   return (
-    <>
+    <Up>
       <p>
         Your own <i>h</i> ={" "}
         {[2, 1, 0].map((i) => (
@@ -52,6 +52,6 @@ export default function OwnHidden() {
           {g % n === 0 && g > n && " So here h may have fractions: the factor is not primitive, and the theorem does not speak of it."}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }

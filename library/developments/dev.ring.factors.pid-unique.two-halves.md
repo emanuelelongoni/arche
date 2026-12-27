@@ -110,8 +110,6 @@ As $p$ is irreducible and $d$ divides it, $d$ is a unit or $p$ times a unit. In 
 
 Multiply by $b$: we get $b = pbx + aby$. Now $p$ divides both terms on the right. So $p$ divides $b$.
 
-::live ring-factors/own-combination
-
 :::atom ring.factors.pid-prime | Irreducible is the same as prime
 In a principal ideal domain an element is irreducible if and only if it is prime.
 :::
@@ -133,6 +131,8 @@ Compare with your guess. What do the complex functions have?
 This is the theorem behind [the one factorisation of whole numbers](/read/dev.nt.division.exponents.one-factorisation). There one uses that $px + ay = 1$ can be solved, and here this comes from the generator.
 
 ::drills generator
+
+::live ring-factors/own-combination
 
 ## Which are the primes on the circle?
 

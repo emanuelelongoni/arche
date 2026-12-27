@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, kept, signed } from "../kit";
-import { Chips, Say, count } from "../ring-shared/parts";
+import { kept, signed } from "../kit";
+import { Chips, Choose, Say, Up, count } from "../ring-shared/parts";
 import { Coefficients } from "./coefficients";
 import { at, divide, factor, inBrackets, isPrime, text, type Poly } from "./polynomials";
 import "./factoring.css";
@@ -21,7 +21,7 @@ export default function OwnValues() {
   const n = PLACES.filter(good).length;
   const g = factor(f);
   return (
-    <>
+    <Up>
       <p>
         Your own polynomial of degree 2: <Coefficients f={f} min={-20} max={41} px={9} on={(to) => own.set({ f: to })} />. Below stand its values at {signed(PLACES[0])}, {signed(PLACES[1])}, … up to {PLACES.at(-1)}.
       </p>
@@ -40,6 +40,6 @@ export default function OwnValues() {
               : "It is irreducible all the same. Perhaps there are more prime values farther away, and perhaps there are none."}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }

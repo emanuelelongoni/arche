@@ -5,20 +5,20 @@ import { Grip } from "../kit";
 import { edge } from "./polynomials";
 import "../ring-circle/circle.css";
 
-const [X0, STEP, FLOOR, UP] = [46, 62, 250, 42];
+const [X0, WIDE, FLOOR, UP] = [46, 340, 250, 42];
 /** The highest height that can be drawn. Above it there is a place for "no coefficient". */
 export const TOP = 4;
-const x = (i: number) => X0 + i * STEP;
 const y = (h: number | null) => FLOOR - (h ?? TOP + 1) * UP;
 
 /** Heights over the places 0 to n, and the line from the first to the last. With `on` the points can be pulled; null is the coefficient 0. */
 export function Heights({ h, on }: { h: (number | null)[]; on?: (i: number, to: number | null) => void }) {
   const svg = useRef<SVGSVGElement>(null);
   const n = h.length - 1;
+  const x = (i: number) => X0 + (i * WIDE) / n;
   const { below, whole } = edge(h);
   const put = (i: number, v: number) => on!(i, v > TOP && i > 0 && i < n ? null : Math.max(0, Math.min(TOP, v)));
   return (
-    <svg ref={svg} viewBox={`0 0 ${2 * X0 + (n > 4 ? 7 : 4) * STEP} 290`} className="art art--square" role="img" aria-label={`Heights: ${h.map((v, i) => `${v === null ? "none" : v} over ${i}`).join(", ")}`}>
+    <svg ref={svg} viewBox={`0 0 ${2 * X0 + WIDE} 290`} className="art art--square" role="img" aria-label={`Heights: ${h.map((v, i) => `${v === null ? "none" : v} over ${i}`).join(", ")}`}>
       {Array.from({ length: TOP + 1 }, (_, v) => (
         <g key={v}>
           <path d={`M${X0 - 14} ${y(v)}H${x(n) + 14}`} className="axis" style={{ opacity: 0.45 }} />

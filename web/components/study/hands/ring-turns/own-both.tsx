@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, kept } from "../kit";
-import { Say, and, count } from "../ring-shared/parts";
+import { kept } from "../kit";
+import { Choose, Say, Up, and, count } from "../ring-shared/parts";
 import { closes, direction, relation, type G } from "./directions";
 import { Pulled, product, said } from "./number";
 
@@ -23,7 +23,7 @@ export default function OwnBoth() {
   const primes = d && f ? [...new Set([...d.n.keys(), ...f.n.keys()])] : [];
   const turns = (n: number, x: G) => `${count(Math.abs(n), "turn")} by the angle of ${said(x)}`;
   return (
-    <>
+    <Up>
       <p>
         Two numbers of your own: <Pulled z={z} name="first number" on={(to) => own.set({ z: to })} /> and <Pulled z={w} name="second number" on={(to) => own.set({ w: to })} />.
       </p>
@@ -51,6 +51,6 @@ export default function OwnBoth() {
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

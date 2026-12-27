@@ -1,8 +1,8 @@
 "use client";
 
-import { Choose, Scrub, kept, signed } from "../kit";
+import { Scrub, kept, signed } from "../kit";
 import { dec } from "../numbers";
-import { Say } from "../ring-shared/parts";
+import { Choose, Say, Up } from "../ring-shared/parts";
 import { isPrime, root } from "./polynomials";
 import "../ring-circle/circle.css";
 
@@ -76,7 +76,7 @@ function Complex({ c, way }: { c: number; way: number }) {
   // Which of the three pairings is rational?
   const good = (c > 0 && c % 4 === 0 && root(c / 4, 4)) || (c < 0 && root(-c, 2));
   return (
-    <>
+    <Up>
       <p className="big">
         ({first}) · ({second})
       </p>
@@ -85,7 +85,7 @@ function Complex({ c, way }: { c: number; way: number }) {
         {rounded && " The numbers are rounded."}
       </p>
       <p>{good ? "One of the three ways is rational." : `None of the three ways is rational, and no root is. So ${poly(c)} is irreducible over the rational numbers.`}</p>
-    </>
+    </Up>
   );
 }
 
@@ -97,7 +97,7 @@ function Fields({ c, p }: { c: number; p: number }) {
   const f = `X⁴${r ? ` + ${r}` : ""}`;
   const plus = (v: number, x = "") => (v % p ? ` + ${v % p === 1 && x ? "" : v % p}${x}` : "");
   return (
-    <>
+    <Up>
       <p className="big">{!r ? `Modulo ${p} it is X⁴.` : s === undefined && b === undefined ? `Modulo ${p} it is irreducible.` : `Modulo ${p} it splits.`}</p>
       <p>
         {!r && "So it splits, as X² · X²."}
@@ -106,7 +106,7 @@ function Fields({ c, p }: { c: number; p: number }) {
         {s !== undefined && b !== undefined && r > 0 && ` Case (b) holds as well, with b = ${b}. So there are different ways to write it as a product of two factors of degree 2.`}
         {s === undefined && b === undefined && `Neither −${r} nor ${r} fits: the one is no square, and the other is not 4b⁴.`}
       </p>
-    </>
+    </Up>
   );
 }
 
@@ -114,7 +114,7 @@ function Fields({ c, p }: { c: number; p: number }) {
 export default function OwnPairs({ show = "roots" }: { show?: "roots" | "fields" }) {
   const { c, way, p } = own.use();
   return (
-    <>
+    <Up>
       <p>
         {show === "roots" ? "Your own number c in " : "Your polynomial "}
         <i>X</i>⁴ + <Scrub value={c} min={-25} max={70} px={9} label="The number c" on={(v) => own.set({ c: v })} />
@@ -141,6 +141,6 @@ export default function OwnPairs({ show = "roots" }: { show?: "roots" | "fields"
           <Fields c={c} p={p} />
         </Say>
       )}
-    </>
+    </Up>
   );
 }

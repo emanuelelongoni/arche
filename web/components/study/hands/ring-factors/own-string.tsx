@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, kept } from "../kit";
-import { Say, count } from "../ring-shared/parts";
+import { kept } from "../kit";
+import { Choose, Say, Up, count } from "../ring-shared/parts";
 import { COLOURS, divide, total, type String_ } from "./colours";
 import "./own-string.css";
 
@@ -43,7 +43,7 @@ export default function OwnString() {
   const few = cut?.few.length ?? 0;
   const many = cut?.many.length ?? 0;
   return (
-    <>
+    <Up>
       <p>A string of your own. All beads of one colour stand for the same prime ideal. Touch a bead to take it away.</p>
       <Choose names={COLOURS.map((c) => c.name)} at={g} on={(i) => own.set({ g: i, s: FIRST[i] })} label="The group of the colours" />
       <div className="beads" role="group" aria-label="The string">
@@ -89,6 +89,6 @@ export default function OwnString() {
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

@@ -104,13 +104,13 @@ Let $n \ge 1$ and let $d \ge 1$ be a divisor of $n$. The multiples of $d$ on the
 
 For ten and two, $\gcd(2, 5) = 1$, and $6$ is even and leaves $1$ on division by $5$. For eight and two, $\gcd(2, 4) = 2$. There is no such number, since an even number does not leave $1$ on division by $4$.
 
-::live ring-cancel/own-one
-
 :::recall guess
 You wrote what may be the difference between $8$ and $10$. Compare.
 :::
 
 ::drills ones
+
+::live ring-cancel/own-one
 
 ## Testing a candidate
 

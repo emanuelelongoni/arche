@@ -24,7 +24,7 @@ test("a word in D and J is made shorter, and does the same", async ({ page }) =>
   await open(page, "/read/dev.ring.cancel.one-shift.the-lost-constant");
   const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Take DJ away" }) });
   await plate.getByRole("button", { name: "Take DJ away" }).click();
-  await expect(plate).toContainText("JD²");
+  await expect(plate).toContainText("JD2");
   await expect(page.locator(".plate").first()).toContainText("Your word loses the rungs 1 and x.");
 });
 

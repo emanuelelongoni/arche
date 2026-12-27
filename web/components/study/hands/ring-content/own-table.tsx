@@ -1,9 +1,9 @@
 "use client";
 
-import { Choose, Scrub, kept, signed } from "../kit";
+import { Scrub, kept, signed } from "../kit";
 import { Coefficients } from "../ring-factoring/coefficients";
 import { text, times } from "../ring-factoring/polynomials";
-import { Say, raised } from "../ring-shared/parts";
+import { Choose, Say, Up, raised } from "../ring-shared/parts";
 import { highest, isPrime } from "./products";
 import "./content.css";
 
@@ -26,7 +26,7 @@ export default function OwnTable() {
   const down = [2, 1, 0];
   const lost = all.every((c) => c % m === 0);
   return (
-    <>
+    <Up>
       <p>
         <i>g</i> = <Coefficients f={g} min={-9} max={9} lead on={(to) => own.set({ g: to })} /> and <i>h</i> = <Coefficients f={h} min={-9} max={9} lead on={(to) => own.set({ h: to })} />. Which coefficients does <Scrub value={m} min={2} max={9} px={22} label="The divisor" on={(v) => own.set({ m: v })} /> divide?
       </p>
@@ -69,6 +69,6 @@ export default function OwnTable() {
               : `But ${m} is not a prime number. It can divide a product without dividing a factor, so the argument says nothing.`)}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }

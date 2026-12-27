@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, kept } from "../kit";
-import { Say, and, raised } from "../ring-shared/parts";
+import { kept } from "../kit";
+import { Choose, Say, Up, and, raised } from "../ring-shared/parts";
 import { climb, reduce, shorten, type Letter } from "./words";
 import "./own-word.css";
 
@@ -20,7 +20,7 @@ function Ladder({ w }: { w: Letter[] }) {
   const { i, j } = reduce(w);
   const lost = RUNGS.filter((k) => climb(w, k) === null);
   return (
-    <>
+    <Up>
       <svg viewBox="0 0 640 210" className="art" role="img" aria-label={RUNGS.map((k) => `rung ${k} goes to ${climb(w, k) ?? "0"}`).join(", ")}>
         {RUNGS.map((k) => {
           const to = climb(w, k);
@@ -54,7 +54,7 @@ function Ladder({ w }: { w: Letter[] }) {
           {i > 0 && ` Nothing arrives at ${i === 1 ? "the lowest rung" : `the ${i} lowest rungs`}.`}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }
 
@@ -83,7 +83,7 @@ export default function OwnWord({ show = "ladder" }: { show?: "ladder" | "rule" 
   const gone = show === "rule" ? w.findIndex((l, k) => l === "D" && w[k + 1] === "J") : -2;
   const add = (l: Letter) => own.set({ w: [l, ...w] });
   return (
-    <>
+    <Up>
       <p>{show === "ladder" ? "Make a word of D and J, and see what it does on the ladder. The letter on the right acts first." : "Your word again. Now nothing is used but DJ = 1."}</p>
       <Choose names={GIVEN.map((g) => <i key={g.join("")}>{g.join("")}</i>)} at={GIVEN.findIndex((g) => g.join() === w.join())} on={(i) => own.set({ w: GIVEN[i] })} label="A word to begin with" />
       <div className="word">
@@ -109,6 +109,6 @@ export default function OwnWord({ show = "ladder" }: { show?: "ladder" | "rule" 
         </button>
       </div>
       {show === "ladder" ? <Ladder w={w} /> : <Rule w={w} />}
-    </>
+    </Up>
   );
 }

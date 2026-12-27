@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
-import { Say, and } from "../ring-shared/parts";
+import { Scrub, kept } from "../kit";
+import { Choose, Say, Up, and } from "../ring-shared/parts";
 import { Heights } from "./heights";
 import { divide, edge, factor, inBrackets, text } from "./polynomials";
 
@@ -24,7 +24,7 @@ export default function OwnEdge() {
   const g = n <= 5 && !below.length ? factor(f) : null;
   const between = whole.filter((k) => k > 0 && k < n);
   return (
-    <>
+    <Up>
       <p>
         The heights of a polynomial of degree <Scrub value={n} min={1} max={7} px={26} label="The degree" on={size} />. Pull the points up and down. For <i>p</i> = 2 one such polynomial is {text(f)}.
       </p>
@@ -54,6 +54,6 @@ export default function OwnEdge() {
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

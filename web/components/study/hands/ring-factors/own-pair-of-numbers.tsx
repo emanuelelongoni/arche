@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
-import { Say } from "../ring-shared/parts";
+import { Scrub, kept } from "../kit";
+import { Choose, Say, Up } from "../ring-shared/parts";
 import { norm, quotient, text, times, type Two } from "./numbers-root-two";
 
 const own = kept<{ x: Two; y: Two }>({ x: [3, -1], y: [5, 3] });
@@ -30,7 +30,7 @@ export default function OwnPairOfNumbers({ show = "unit" }: { show?: "unit" | "i
   };
   const wrap = (t: string) => (/ /.test(t) ? `(${t})` : t);
   return (
-    <>
+    <Up>
       <p>
         {show === "unit" ? "Two numbers of your own" : "Your two numbers again"}: <i>x</i> = {pull("x", 0)} + {pull("x", 1)} √2 and <i>y</i> = {pull("y", 0)} + {pull("y", 1)} √2.
       </p>
@@ -80,6 +80,6 @@ export default function OwnPairOfNumbers({ show = "unit" }: { show?: "unit" | "i
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

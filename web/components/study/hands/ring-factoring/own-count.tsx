@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
-import { Chips, Say, count, raised } from "../ring-shared/parts";
+import { Scrub, kept } from "../kit";
+import { Chips, Choose, Say, Up, count, raised } from "../ring-shared/parts";
 import { common, cycles, degree, derivative, factorsModulo, fixed, gcdOf, inBrackets, text, type Poly } from "./count";
 import "./factoring.css";
 
@@ -25,7 +25,7 @@ function Equations() {
   const parts = h ? gcdOf(f, h, p) : [];
   const all = repeated ? [] : factorsModulo(f, p);
   return (
-    <>
+    <Up>
       <p>
         Modulo <Scrub value={PRIMES.indexOf(p)} min={0} max={2} px={30} label="The prime" show={(i) => PRIMES[i]} on={(i) => own.set({ p: PRIMES[i], f: f.map((c, k) => (k === n ? 1 : c % PRIMES[i])) })} />, a polynomial of degree{" "}
         <Scrub value={n} min={2} max={8} px={24} label="The degree" on={(to) => own.set({ f: Array.from({ length: to + 1 }, (_, i) => (i === to ? 1 : i < n ? f[i] : 0)) })} />. Touch its coefficients, from the constant term on.
@@ -52,7 +52,7 @@ function Equations() {
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }
 
@@ -62,7 +62,7 @@ function Cycles() {
   const all = ok ? cycles(n, p) : [];
   const sizes = all.map((c) => c.length).sort((a, b) => a - b);
   return (
-    <>
+    <Up>
       <p>
         <i>X</i>ⁿ − 1 with <i>n</i> = <Scrub value={n} min={1} max={40} px={12} label="The exponent n" on={(v) => turning.set({ n: v })} />, modulo <Scrub value={PRIMES.indexOf(p)} min={0} max={2} px={30} label="The prime" show={(i) => PRIMES[i]} on={(i) => turning.set({ p: PRIMES[i] })} />.
       </p>
@@ -82,7 +82,7 @@ function Cycles() {
             : `Multiplying by ${p} does not even permute the remainders. And X${n > 1 ? raised(n) : ""} − 1 = (X${n / p > 1 ? raised(n / p) : ""} − 1)${raised(p)}, so factors are repeated.`}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }
 

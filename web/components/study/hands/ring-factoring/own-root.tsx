@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Mixed, Scrub, kept, signed } from "../kit";
-import { Say } from "../ring-shared/parts";
+import { Mixed, Scrub, kept, signed } from "../kit";
+import { Choose, Say, Up } from "../ring-shared/parts";
 
 const own = kept({ a: -4, x: 1, y: 1 });
 const GIVEN = [
@@ -19,7 +19,7 @@ export default function OwnRoot() {
   const b = a < 0 ? (-a / 4) ** 0.25 : NaN;
   const can = Number.isInteger(b);
   return (
-    <>
+    <Up>
       <p>
         Let <i>β</i>² = <Scrub value={a} min={-70} max={10} px={9} label="The number a" on={(v) => own.set({ a: v })} />, and take the square of <Scrub value={x} min={-4} max={4} step={0.25} px={9} label="x" show={(v) => <Mixed v={v} />} on={(v) => own.set({ x: v })} /> + <Scrub value={y} min={-4} max={4} step={0.25} px={9} label="y" show={(v) => <Mixed v={v} />} on={(v) => own.set({ y: v })} /> <i>β</i>. It should become <i>β</i>, that is 0 + 1<i>β</i>.
       </p>
@@ -45,6 +45,6 @@ export default function OwnRoot() {
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

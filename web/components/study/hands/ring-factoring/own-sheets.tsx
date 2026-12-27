@@ -1,8 +1,8 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
+import { Scrub, kept } from "../kit";
 import { gcd, hours } from "../ring-cancel/residues";
-import { Chips, Say } from "../ring-shared/parts";
+import { Chips, Choose, Say, Up } from "../ring-shared/parts";
 import { inBrackets } from "./polynomials";
 
 const own = kept({ n: 6, e: 4 });
@@ -19,7 +19,7 @@ export default function OwnSheets() {
   const [k, m] = [gcd(f, n), gcd(e, n)];
   const real = e > 1;
   return (
-    <>
+    <Up>
       <p>
         Coefficients modulo <Scrub value={n} min={2} max={60} px={9} label="The modulus" on={clock} />. Choose an element that is equal to its square.
       </p>
@@ -37,6 +37,6 @@ export default function OwnSheets() {
         {!real && <p>{idem.length > 2 ? "Choose another element." : `And there is no other choice, since ${n} is ${hours(n).some((d) => d > 1 && n % d === 0) ? "a power of a prime number" : "a prime number"}. So X is irreducible.`}</p>}
         {real && idem.length > 4 && <p>There are {idem.length} such elements. Each except 0 and 1 cuts the ring into two parts in another way.</p>}
       </Say>
-    </>
+    </Up>
   );
 }

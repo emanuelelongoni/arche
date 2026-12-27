@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, kept } from "../kit";
-import { Say, and } from "../ring-shared/parts";
+import { kept } from "../kit";
+import { Choose, Say, Up, and } from "../ring-shared/parts";
 import { Coefficients } from "./coefficients";
 import { degree, divide, factor, factorsModulo, inBrackets, isPrime, sums, text, type Poly } from "./polynomials";
 import "./factoring.css";
@@ -37,7 +37,7 @@ export default function OwnDegrees({ show = "few" }: { show?: "few" | "many" }) 
   const g = proved ? null : factor(f);
   const between = left.filter((d) => d > 0 && d < 4);
   return (
-    <>
+    <Up>
       <p>
         {many ? "Your polynomial again" : "Your own polynomial"}: <Coefficients f={f} min={-12} max={16} on={(to) => own.set({ f: to })} />
       </p>
@@ -96,6 +96,6 @@ export default function OwnDegrees({ show = "few" }: { show?: "few" | "many" }) 
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

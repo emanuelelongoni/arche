@@ -1,9 +1,9 @@
 "use client";
 
-import { Choose, kept, signed } from "../kit";
+import { kept, signed } from "../kit";
 import { Coefficients } from "../ring-factoring/coefficients";
 import { degree, inBrackets, text } from "../ring-factoring/polynomials";
-import { Say } from "../ring-shared/parts";
+import { Choose, Say, Up } from "../ring-shared/parts";
 import { chain, meet, primesIn, resultant } from "./divisor";
 
 const own = kept({ f: [-1, -1, 0, 1], g: [1, 0, 1] });
@@ -17,12 +17,12 @@ const GIVEN = [
 const Pair = ({ names }: { names: number[] }) => {
   const { f, g } = own.use();
   return (
-    <>
+    <Up>
       <p>
         <i>f</i> = <Coefficients f={f} min={-9} max={9} px={14} on={(to) => own.set({ f: to })} /> and <i>g</i> = <Coefficients f={g} min={-9} max={9} px={14} on={(to) => own.set({ g: to })} />
       </p>
       <Choose names={names.map((i) => GIVEN[i].name)} at={names.findIndex((i) => GIVEN[i].f.join() === f.join() && GIVEN[i].g.join() === g.join())} on={(i) => own.set({ f: GIVEN[names[i]].f, g: GIVEN[names[i]].g })} label="Two polynomials to begin with" />
-    </>
+    </Up>
   );
 };
 
@@ -32,7 +32,7 @@ function Divisions() {
   const d = all.at(-1)!;
   const n = degree(d);
   return (
-    <>
+    <Up>
       <Pair names={[0, 1]} />
       <ol className="ringsteps">
         {all.map((r, i) => (
@@ -51,7 +51,7 @@ function Divisions() {
           Each remainder is written up to a rational factor. {n ? `The last one that is not 0 is the greatest common divisor${n === degree(g) ? `. Here it is g, so g divides f` : ""}.` : "The last one that is not 0 is a constant."}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }
 
@@ -61,7 +61,7 @@ function Primes() {
   const primes = rho ? primesIn(rho) : [];
   const d = chain(f, g).at(-1)!;
   return (
-    <>
+    <Up>
       <Pair names={[0, 2, 3, 1]} />
       <Say high="13em">
         <p className="big">
@@ -79,7 +79,7 @@ function Primes() {
           );
         })}
       </Say>
-    </>
+    </Up>
   );
 }
 

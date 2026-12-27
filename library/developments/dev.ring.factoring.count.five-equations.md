@@ -155,9 +155,9 @@ How many factors has $X^9 - 1$ over $\mathbb{F}_2$, and of which degrees?
 Doubling modulo $9$ gives $\{0\}$, $\{1, 2, 4, 8, 7, 5\}$ and $\{3, 6\}$. So there are three factors, of the degrees $1$, $6$ and $2$. They are $X + 1$, $X^6 + X^3 + 1$ and $X^2 + X + 1$.
 :::
 
-::live ring-factoring/own-count show=cycles
-
 ::drills cycles
+
+::live ring-factoring/own-count show=cycles
 
 :::write whole-proof proof | The dimension is the number of factors, from memory
 Let $f$ be a polynomial over $\mathbb{F}_p$ with exactly $r \ge 1$ different irreducible factors, none repeated. Let $A$ be the ring of the remainders modulo $f$. Prove that the $a$ in $A$ with $a^p = a$ form a vector space of dimension $r$.

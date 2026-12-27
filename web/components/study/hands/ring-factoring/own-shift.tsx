@@ -1,7 +1,7 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
-import { Say } from "../ring-shared/parts";
+import { Scrub, kept } from "../kit";
+import { Choose, Say, Up } from "../ring-shared/parts";
 import { Heights } from "./heights";
 import { divide, edge, height, inBrackets, isPrime, shift, text } from "./polynomials";
 
@@ -28,7 +28,7 @@ export default function OwnShift() {
   const a = Array.from({ length: n }, (_, i) => i).find((d) => d > 1 && n % d === 0);
   const inner = a ? Array<number>(a).fill(1) : [];
   return (
-    <>
+    <Up>
       <p>
         The sum 1 + <i>X</i> + ⋯ with <Scrub value={n} min={2} max={8} px={24} label="Number of terms" on={(v) => own.set({ n: v })} /> terms, with <i>X</i> + <Scrub value={t} min={-6} max={6} px={18} label="The number that is added to X" on={(v) => own.set({ t: v })} /> in the place of <i>X</i>, and the prime number{" "}
         <Scrub value={PRIMES.indexOf(p)} min={0} max={3} px={26} label="The prime" show={(i) => PRIMES[i]} on={(i) => own.set({ p: PRIMES[i] })} />.
@@ -48,6 +48,6 @@ export default function OwnShift() {
             : `Here no moving and no prime can help: ${text(f)} = ${inBrackets(inner)} · ${inBrackets(divide(f, inner)!)}.`}
         </p>
       </Say>
-    </>
+    </Up>
   );
 }

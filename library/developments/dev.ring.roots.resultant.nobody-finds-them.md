@@ -148,8 +148,6 @@ Let $f$ and $g$ have integer coefficients and positive degrees, and let $\rho$ b
 - $\rho = 0$ if and only if $f$ and $g$ have a common complex root.
 :::
 
-::live ring-common/own-meet show=primes
-
 :::pause
 Why are there $u$ and $v$ with *integer* coefficients and $uf + vg = \rho$? *Hint:* for every square matrix $M$ with integer entries there is [a matrix $M'$ with integer entries][^adj] and $MM' = (\det M) \cdot E$, where $E$ is the unit matrix.
 +++
@@ -159,6 +157,8 @@ The column of $M'$ that belongs to the constant polynomial $1$ is a pair $(u, v)
 [^adj]: The adjugate matrix. [What does a determinant say where one cannot divide?](/read/dev.lin.det.division.one-in-five)
 
 ::drills primes
+
+::live ring-common/own-meet show=primes
 
 :::write whole-proof proof | All roots or none, from memory
 Let $K$ be contained in a field $L$, let $f$ be irreducible over $K$, and let $g$ have coefficients in $K$. Let $a$ in $L$ be a root of both. Prove that every root of $f$ in $L$ is a root of $g$. You may use that two polynomials over $K$ without a common divisor of positive degree over $K$ have a combination $uf + vg = 1$ with $u$, $v$ over $K$.

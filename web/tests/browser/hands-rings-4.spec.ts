@@ -6,22 +6,22 @@ const plate = (page: Page, button: string) => page.locator(".plate", { has: page
 test("contents: a product with whole coefficients, and the one coefficient that stays", async ({ page }) => {
   await open(page, "/read/dev.ring.content.descend.hidden-six");
   const hidden = plate(page, "all divisible by 6");
-  await expect(hidden).toContainText("The product is not whole at X².");
+  await expect(hidden).toContainText("The product is not whole at X2.");
   await hidden.getByRole("slider", { name: "Coefficient of h at X to the power 1" }).focus();
   for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowLeft");
-  await expect(hidden).toContainText("The product is whole, and h = 6 · (X² + 1).");
+  await expect(hidden).toContainText("The product is whole, and h = 6 · (X2 + 1).");
   const table = plate(page, "4 is not prime");
-  await expect(table).toContainText("2 does not divide the coefficient of gh at X².");
+  await expect(table).toContainText("2 does not divide the coefficient of gh at X2.");
   await table.getByRole("button", { name: "4 is not prime" }).click();
   await expect(table).toContainText("4 divides all coefficients of gh, but not all of g and not all of h.");
 });
 
 test("two kinds of factors, and a quotient that is doubled", async ({ page }) => {
   await open(page, "/read/dev.ring.content.inheritance.two-kinds");
-  const lines = plate(page, "X³ − 8");
+  const lines = plate(page, "X3 − 8");
   await expect(lines).toContainText("2 · 3 · (X + 2) · (X + 3)");
-  await lines.getByRole("button", { name: "X³ − 8" }).click();
-  await expect(lines).toContainText("On the line 2 both X − 2 and X² + 2X + 4 are 0 at 0.");
+  await lines.getByRole("button", { name: "X3 − 8" }).click();
+  await expect(lines).toContainText("On the line 2 both X − 2 and X2 + 2X + 4 are 0 at 0.");
   await open(page, "/read/dev.ring.euclid.nineteen-principal.double-the-quotient");
   const quotient = plate(page, "another gap");
   await expect(quotient).toContainText("So 2b − δa is 0, and of no use.");
@@ -52,12 +52,12 @@ test("a largest ideal that avoids a set", async ({ page }) => {
 test("repeated factors, over the rational numbers and modulo a prime", async ({ page }) => {
   await open(page, "/read/dev.ring.multiple.remove.nobody-looked");
   const plates = page.locator(".plate", { has: page.getByRole("slider", { name: "Exponent of X", exact: true }) });
-  await expect(plates.nth(0)).toContainText("f/D = (X + 1) · (X² − X − 1)");
+  await expect(plates.nth(0)).toContainText("f/D = (X + 1) · (X2 − X − 1)");
   await expect(plates.nth(1)).toContainText("f/D = X + 1");
   await plates.nth(1).getByRole("slider", { name: "The prime" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(plates.nth(1)).toContainText("No exponent is divisible by 3.");
-  const touch = plate(page, "X³ − 3X + 2");
+  const touch = plate(page, "X3 − 3X + 2");
   await touch.getByRole("slider", { name: "The constant q" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(touch).toContainText("1 is a double root.");
@@ -67,7 +67,7 @@ test("zeros on a grid, and the primes at which two polynomials meet", async ({ p
   await open(page, "/read/dev.ring.poly.grid.put-in-numbers");
   const grid = plate(page, "a circle");
   await expect(grid).toContainText("12 zeros of 36 points. The bound is 2 · 6 = 12.");
-  await grid.getByRole("button", { name: "X² − X, side 2" }).click();
+  await grid.getByRole("button", { name: "X2 − X, side 2" }).click();
   await grid.getByRole("button", { name: "Take a hundred" }).click();
   await expect(grid).toContainText("Of 100 tests 100 noticed nothing.");
   await open(page, "/read/dev.ring.roots.resultant.nobody-finds-them");

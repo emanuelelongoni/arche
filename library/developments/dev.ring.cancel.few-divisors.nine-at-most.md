@@ -63,8 +63,6 @@ For right zero divisors one reads all products in the other order.
 
 With $n = 2$ these are the nine elements of the beginning. (We were not told on which side the two elements are zero divisors. But if $ab = 0$ with $a, b \ne 0$, then $a$ is a left one. So one or both of the two are left zero divisors, and nine is enough in each case.) And there is a ring with nine. On the clock with nine hours, where one adds and multiplies the numbers $0$ to $8$ and keeps the remainder on division by $9$, the zero divisors are $3$ and $6$, and no others. In the same way, for each prime $p$ the clock with $p^2$ hours, the ring $\mathbb{Z}/p^2$, has $p^2$ elements, and its zero divisors are the $p - 1$ hours $p, 2p, \dots, (p - 1)p$. So the bound cannot be improved for $n = p - 1$.
 
-::live ring-cancel/own-columns show=columns
-
 :::recall guess
 This was your attempt. Which of its elements spread the accident?
 :::
@@ -72,6 +70,8 @@ This was your attempt. Which of its elements spread the accident?
 The condition $n \ge 1$ was used when we took an $a$. Without a first accident nothing can spread, and there is no bound: the integers are an example.
 
 ::drills few
+
+::live ring-cancel/own-columns show=columns
 
 ## One element at a time
 
@@ -121,9 +121,9 @@ If $n$ is a prime, there is no such $a$. If $n = kl$ with $1 < k, l < n$, then $
 For $n \ge 1$ the ring $\mathbb{Z}/n$ is a field if and only if $n$ is a prime number.
 :::
 
-::live ring-cancel/own-columns show=kinds
-
 ::drills kinds
+
+::live ring-cancel/own-columns show=kinds
 
 ## What did finiteness do?
 

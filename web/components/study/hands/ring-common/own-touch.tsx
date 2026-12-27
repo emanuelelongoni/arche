@@ -1,8 +1,8 @@
 "use client";
 
-import { Choose, Scrub, kept, signed } from "../kit";
+import { Scrub, kept, signed } from "../kit";
 import { text } from "../ring-factoring/polynomials";
-import { Say } from "../ring-shared/parts";
+import { Choose, Say, Up } from "../ring-shared/parts";
 import { discriminant } from "./divisor";
 import "../ring-circle/circle.css";
 
@@ -26,9 +26,9 @@ export default function OwnTouch() {
   const twice = d === 0 && p ? (-3 * q) / (2 * p) : 0;
   const f = [q, p, 0, 1];
   return (
-    <>
+    <Up>
       <p>
-        <i>X</i>³ + <Scrub value={p} min={-12} max={6} px={18} label="The coefficient p" on={(v) => own.set({ p: v })} /> <i>X</i> + <Scrub value={q} min={-20} max={20} px={12} label="The constant q" on={(v) => own.set({ q: v })} />
+        <i>X</i>³ + <Scrub value={p} min={-9} max={6} px={18} label="The coefficient p" on={(v) => own.set({ p: v })} /> <i>X</i> + <Scrub value={q} min={-20} max={20} px={12} label="The constant q" on={(v) => own.set({ q: v })} />
       </p>
       <Choose names={GIVEN.map((x) => x.name)} at={GIVEN.findIndex((x) => x.p === p && x.q === q)} on={(i) => own.set({ p: GIVEN[i].p, q: GIVEN[i].q })} label="A polynomial to begin with" />
       <div className="duo">
@@ -53,6 +53,6 @@ export default function OwnTouch() {
           </p>
         </Say>
       </div>
-    </>
+    </Up>
   );
 }

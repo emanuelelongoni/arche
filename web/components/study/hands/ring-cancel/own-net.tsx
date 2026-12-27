@@ -1,8 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { Choose, Scrub, kept } from "../kit";
-import { Say, count } from "../ring-shared/parts";
+import { Scrub, kept } from "../kit";
+import { Choose, Say, Up, count } from "../ring-shared/parts";
 import { fraction, inverse, minus, paths, roundTrip, times, unit, type Table } from "./tables";
 import "./own-net.css";
 
@@ -75,7 +75,7 @@ export default function OwnNet({ show = "count" }: { show?: "count" | "endless" 
   const grid = { "--n": n } as CSSProperties;
   const shown = inv && (show === "endless" || !trip);
   return (
-    <>
+    <Up>
       <p>
         {show === "count" ? "Your own net, with" : "Your net, with"} <Scrub value={n} min={2} max={5} px={26} label="Number of points" on={size} /> points. {show === "count" ? "Touch a place of the left table to draw an arrow from the point of its row to the point of its column, or to take it away." : trip ? "It has a round trip." : "It has no round trip yet. Draw an arrow back, or take the third example."}
       </p>
@@ -137,6 +137,6 @@ export default function OwnNet({ show = "count" }: { show?: "count" | "endless" 
           </>
         )}
       </Say>
-    </>
+    </Up>
   );
 }

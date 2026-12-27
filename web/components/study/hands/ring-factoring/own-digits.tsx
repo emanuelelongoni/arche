@@ -1,8 +1,8 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
+import { Scrub, kept } from "../kit";
 import { dec } from "../numbers";
-import { Say } from "../ring-shared/parts";
+import { Choose, Say, Up } from "../ring-shared/parts";
 import { at, content, degree, divide, factor, inBrackets, isPrime, text, zeros, type Poly } from "./polynomials";
 import "../ring-circle/circle.css";
 import "./factoring.css";
@@ -25,7 +25,7 @@ export default function OwnDigits() {
   const near = Math.min(...all.map(([x, y]) => Math.hypot(x - 10, y)));
   const small = Array.from({ length: number }, (_, d) => d).find((d) => d > 1 && number % d === 0);
   return (
-    <>
+    <Up>
       <p>
         Your own number. Pull its digits:{" "}
         <span className="ownpoly">
@@ -74,6 +74,6 @@ export default function OwnDigits() {
           )}
         </Say>
       </div>
-    </>
+    </Up>
   );
 }

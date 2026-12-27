@@ -144,13 +144,13 @@ Common divisors belong to the parts of the common list in which $a$ and $1/\bar 
 
 In the first case one can take the whole common list. In the second one leaves out one copy of the only point there is. Every other allowed part is contained in what remains.
 
-::live ring-circle/own-zeros
-
 :::recall guess
 Compare with your guess. Is there a third candidate that you did not think of?
 :::
 
 ::drills zeros
+
+::live ring-circle/own-zeros
 
 ## Greatest common divisor or combination?
 

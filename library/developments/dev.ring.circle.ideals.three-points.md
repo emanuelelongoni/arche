@@ -93,9 +93,9 @@ Compare with your guess.
 
 The complex zeros must not be forgotten. Take $f = g = 2 - \cos t$. This function has no zero on the circle. So one might think that $(f, g)$ is the whole ring. But it contains only the multiples of $2 - \cos t$, and $1$ is not among them. The list consists of the two points $2 \pm \sqrt3$, which one does not see on the circle.
 
-::live ring-circle/own-lists show=lists
-
 ::drills lists
+
+::live ring-circle/own-lists show=lists
 
 ## Factors again
 

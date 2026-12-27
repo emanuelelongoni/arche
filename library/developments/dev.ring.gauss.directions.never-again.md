@@ -137,21 +137,21 @@ So no prime occurs in $w$, and all $n_p$ are $0$. Then $(1 + i)^e$ is positive, 
 
 So each prime number has said what it can say about directions. [The number $3$ says nothing. The number $2$ gives an eighth of a turn. The number $5$ gives an angle that never closes, and so does $13$, and no combination of the two closes either.][^table]
 
-::live ring-turns/own-both
-
 [^table]: *Three kinds of prime numbers, three effects.* They are those that stay prime, the number $2$ with its two associated factors, and those with two factors that are not associated.
 
 And the first question can be answered for the angle of every grid point other than $0$. The $n$-th power of a direction has the exponents $n \cdot n_p$. It is the first direction for some $n \ge 1$ only if all $n_p$ are $0$. Then it is one of the eight directions of the powers of $1 + i$, and these come back after at most eight turns.
 
 *If one turns again and again by the angle of $a + bi$, one looks in the first direction again exactly if $a + bi$ lies on an axis or on a diagonal.*
 
-::live ring-turns/own-turns
-
 :::recall guess
 It never happens. And now the same is known for three steps forward and two to the left, or for $1000$ steps and one.
 :::
 
 ::drills exponents
+
+::live ring-turns/own-turns
+
+::live ring-turns/own-both
 
 ## Triangles that can be multiplied
 

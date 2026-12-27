@@ -84,9 +84,9 @@ So there are two kinds of irreducible elements: up to sign they are the prime nu
 
 Our example $6X^2 + 30X + 36$ consists of the lines $2$ and $3$ and the curves $X + 2$ and $X + 3$.
 
-::live ring-content/own-lines
-
 ::drills kinds
+
+::live ring-content/own-lines
 
 ## Both kinds are prime
 

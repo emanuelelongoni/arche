@@ -171,9 +171,9 @@ $X^6 - 4 = (X^3 - 2)(X^3 + 2)$ has factors of degree $3$. A factor of $X^6 + 4$ 
 
 So a whole point does not prove that there is a factor. It only leaves room for one.
 
-::live ring-factoring/own-edge
-
 ::drills edge
+
+::live ring-factoring/own-edge
 
 ## When the picture says nothing
 

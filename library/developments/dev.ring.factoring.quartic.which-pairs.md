@@ -79,13 +79,13 @@ $$\begin{aligned} X^4 + 1 = {}&(X^2 - \sqrt2X + 1) \\ &\cdot (X^2 + \sqrt2X + 1)
 
 The first needs $\sqrt2$, the second $\sqrt2\,i$, which is a square root of $-2$, and the third a square root of $-1$. None of these is a rational number. And no root is rational, which excludes groups of one and of three roots. So $X^4 + 1$ is irreducible over the rational numbers.
 
-::live ring-factoring/own-pairs show=roots
-
 :::recall guess
 Compare with your guess. In $X^4 + 4$ the roots are $\sqrt2$ times larger, and the sum of the first pair is $\sqrt2 \cdot \sqrt2 = 2$.
 :::
 
 ::drills roots
+
+::live ring-factoring/own-pairs show=roots
 
 ## Over any field
 
@@ -139,9 +139,9 @@ The squares other than $0$ are $1$ modulo $3$, then $1, 4$ modulo $5$, and $1, 2
 
 It splits each time, though it does not over the rational numbers.
 
-::live ring-factoring/own-pairs show=fields
-
 ::drills fields
+
+::live ring-factoring/own-pairs show=fields
 
 :::write whole-proof proof | One polynomial, two fields, from memory
 Prove that $X^4 + 1$ is not a product of two polynomials of positive degree with rational coefficients. Then find all ways to write it as a product of two such polynomials with real coefficients and leading coefficient $1$.

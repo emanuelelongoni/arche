@@ -1,9 +1,9 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
+import { Scrub, kept } from "../kit";
 import { Coefficients } from "../ring-factoring/coefficients";
 import { inBrackets, text } from "../ring-factoring/polynomials";
-import { Say, and, count } from "../ring-shared/parts";
+import { Choose, Say, Up, and, count } from "../ring-shared/parts";
 import { degree, split, zerosModulo } from "./products";
 import "../ring-circle/circle.css";
 import "./content.css";
@@ -30,7 +30,7 @@ export default function OwnLines() {
   const meet = PRIMES.flatMap((p) => kinds.flatMap((g, i) => kinds.slice(i + 1).flatMap((h) => zerosModulo(g, p).filter((x) => zerosModulo(h, p).includes(x)).map((x) => ({ p, x, g, h })))))[0];
   const single = all.length === 1;
   return (
-    <>
+    <Up>
       <p>
         Your own polynomial of degree <Scrub value={n} min={1} max={3} px={34} label="The degree" on={(to) => own.set({ f: Array.from({ length: to + 1 }, (_, i) => (i === to ? Math.max(1, f[Math.min(n, to)]) : i < n ? f[i] : 0)) })} />: <Coefficients f={f} min={-40} max={40} px={9} lead on={(to) => own.set({ f: to })} />
       </p>
@@ -71,6 +71,6 @@ export default function OwnLines() {
           )}
         </Say>
       </div>
-    </>
+    </Up>
   );
 }

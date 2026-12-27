@@ -44,11 +44,11 @@ With coefficients from the clock with three hours, $(X + 1)^3 = X^3 + 1$ is righ
 
 Recall that the [*characteristic*][^char] of a ring is the least $m \ge 1$ such that the sum of $m$ ones is $0$, and it is $0$ if there is none. The clock with $m$ hours has characteristic $m$, and so have the polynomials with coefficients from it. Now the question is: for which $m \ge 2$ and $n \ge 2$ does the formula hold in *all* commutative rings of characteristic $m$? Then we call it a *law*.
 
-::live ring-cancel/own-formula
-
 [^char]: In a ring of characteristic $m$ we have $mr = 0$ for every $r$. [What does the number one know about addition?](/read/dev.ring.cancel.divisible.the-half-turn)
 
 ::drills clocks
+
+::live ring-cancel/own-formula
 
 ## The numbers in the middle
 

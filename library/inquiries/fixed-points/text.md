@@ -49,7 +49,7 @@ There is a fourth case, and it is worth as much as the others. *The size is even
 
 ## Three small uses
 
-**Divisors.** How many divisors has $360$? And is that number even? One can list them. But a divisor $d$ of $n$ has a natural partner, the number $\frac nd$, and the partner of $\frac nd$ is $d$ again. Who is alone? A divisor with $d = \frac nd$, that is, $d^2 = n$. So *a number has an odd number of divisors exactly when it is a square*. This is the third way: we knew who is alone, and learned about the size.
+**Divisors.** How many divisors has $360$? And is that number even? We count the positive divisors of positive whole numbers. One can list them. But a divisor $d$ of $n$ has a natural partner, the number $\frac nd$, and the partner of $\frac nd$ is $d$ again. Who is alone? A divisor with $d = \frac nd$, that is, $d^2 = n$. So *a positive whole number has an odd number of divisors exactly when it is a square*. This is the third way: we knew who is alone, and learned about the size.
 
 **Hands.** Nine people meet, and some of them shake hands.
 
@@ -178,7 +178,7 @@ Play with the button "Recut" until you find windmills that it does not change. W
 +++ A hint
 What is special about the picture when the two edges that meet at a notch, lengthened, give the same square?
 +++ Ours
-It happens when the sails are exactly as wide as the square, $x = y$. Then the outline is a cross. The area is $x^2 + 4xz = x(x + 4z)$. A prime is a product of two whole numbers in one way only, and $x$ is the smaller factor, so $x = 1$ and $1 + 4z = p$. So exactly one windmill is alone, the thin cross $(1, 1, \frac{p-1}4)$. And it exists because $p$ leaves $1$ on division by $4$.
+It happens when the sails are exactly as wide as the square, $x = y$. Then the outline is a cross. The area is $x^2 + 4xz = x(x + 4z)$. A prime is a product of two positive whole numbers in one way only, and $x$ is the smaller factor, so $x = 1$ and $1 + 4z = p$. So exactly one windmill is alone, the thin cross $(1, 1, \frac{p-1}4)$. And it exists because $p$ leaves $1$ on division by $4$.
 :::
 
 So there is an odd number of windmills. So somebody is alone under "swap". So $p = x^2 + 4y^2$. That is the proof.
@@ -228,13 +228,13 @@ Where did we use that $p$ is a prime? Look at $21$, $45$ and $65$, which all lea
 +++ A hint
 Alone means $n = x(x + 4z)$. In how many ways can one write $21$ as a product of two different factors? Does the larger one always differ from the smaller one by a multiple of $4$?
 +++ Ours
-In step 1 we needed only that $n$ leaves $1$ on division by $4$ and is not a square. In step 4 we used that $p$ has only one factorisation. For any such $n$, write $n = ab$ with $a < b$. Both are odd, and as $ab$ leaves $1$, both leave the same on division by $4$. So $b = a + 4z$, and each factorisation gives a windmill that is alone. Their number is half the number of divisors of $n$.
+In step 1 we needed only that $n$ leaves $1$ on division by $4$ and is not a square. In step 4 we used that $p$ has only one factorisation. For any such positive $n$, write $n = ab$ with whole numbers $0 < a < b$. Both are odd, and as $ab$ leaves $1$, both leave the same on division by $4$. So $b = a + 4z$, and each factorisation gives a windmill that is alone. Their number is half the number of divisors of $n$.
 
 - $21 = 1 \cdot 21 = 3 \cdot 7$: two are alone, so the number of windmills is even, and the law says nothing. In fact $21$ is not a sum of two squares.
 - $45 = 1 \cdot 45 = 3 \cdot 15 = 5 \cdot 9$: three are alone, an odd number. So $45$ *is* a sum of two squares: $36 + 9$.
 - $65 = 1 \cdot 65 = 5 \cdot 13$: two are alone, and the law says nothing. But $65 = 64 + 1 = 49 + 16$, and even in two ways.
 
-So: *if $n$ leaves $1$ on division by $4$, is not a square, and half the number of its divisors is odd, then $n$ is a sum of two squares.* The proof is the same. And if the half is even, both things can happen.
+So: *if a positive whole number $n$ leaves $1$ on division by $4$, is not a square, and half the number of its divisors is odd, then $n$ is a sum of two squares.* The proof is the same. And if the half is even, both things can happen.
 :::
 
 This last point deserves a moment. For $21$ and for $65$ the count gives the same answer, "even". One of them is a sum of two squares and the other is not. An even number does not say that nothing is there. It says nothing.
@@ -298,7 +298,7 @@ Emanuel Sperner proved it in 1928. He wanted something else with it, a statement
 
 ## A point that does not move
 
-Lay a triangular sheet of rubber on a table and draw its outline. Pick it up, crumple it, fold it, stretch it, without tearing, and put it down anywhere *within the outline*. Then some point of the sheet lies exactly where it lay before.
+Lay a triangular sheet of rubber on a table and draw its outline. Pick it up, crumple it, fold it, stretch it, without tearing, and put it down anywhere *within the outline*. Then look at it from directly above. Some point of the sheet is seen exactly where it was before. (It may have been lifted from the table. We follow only its place in the picture from above.)
 
 :::law Brouwer's fixed point theorem, for a triangle
 Let $D$ be a triangle, with its inside and its border. Let $f$ be a continuous map from $D$ to $D$. Then there is a point $a$ in $D$ with $f(a) = a$.
@@ -670,11 +670,11 @@ So the number of solutions is divisible by $p$. As $f$ has no constant term, $(0
 
 ## Still open
 
-Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. If somebody gives you a list of all the rooms, that is easy: you walk. But here nobody does. The rooms have short names, and a short rule computes from the name of a room the names of its neighbours. With names of $100$ binary digits there can be $2^{100}$ rooms, and the corridor may go through most of them.
+Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. If somebody gives you a list of all the rooms, that is easy: you walk. But here nobody does. The rooms have short names, written with the digits $0$ and $1$. With the question comes a list of simple steps, each of which makes a new digit from one or two digits that are already there. If one begins with the name of a room, the last digits are the names of its neighbours, at most two. With names of $100$ binary digits there can be $2^{100}$ rooms, and the corridor may go through most of them.
 
-*On trust:* Christos Papadimitriou described the class of these problems in 1994. If the corridors are one-way streets as well, one gets a class inside it, and nobody knows whether it is really smaller. To that one belongs the search for a point that Brouwer's map nearly leaves in its place. For this the map must be given by finitely many signs: as a list of steps, each of which adds two numbers, multiplies a number by a given fraction, or takes the larger or the smaller of two numbers. One also gives a fraction greater than $0$, and asks for a point that the map moves by less than that. (The point that stays may have coordinates that no finite list of digits writes down.)
+*On trust:* Christos Papadimitriou described the class of these problems in 1994. If the corridors are one-way streets as well, so that each room has at most one entrance and at most one exit, one gets a class inside it, and nobody knows whether it is really smaller. To that one belongs the search for a point that Brouwer's map nearly leaves in its place. For this the map must be given by finitely many signs: as a list of steps, each of which adds two numbers, multiplies a number by a given fraction, or takes the larger or the smaller of two numbers. One also gives a fraction greater than $0$, and asks for a point that the map moves by less than that. (The point that stays may have coordinates that no finite list of digits writes down.)
 
-*On trust:* nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question, that is, of the number of signs with which the rule and the fractions are written down. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
+*On trust:* nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question, that is, of the number of signs with which the steps and the fractions are written down. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
 
 :::answer 3
 **When does a number prove that a thing is there?** Give your answer for the last time. A good one says what has to be chosen, what has to be counted twice, and when the method is silent.

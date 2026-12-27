@@ -1,0 +1,71 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: gaps
+  place: 'Try gaps'
+  claim: 'Let $1 \le k \le N$, and let $M$ be the largest element of a random $k$-element subset of $\{1, \dots, N\}$, all subsets equally likely. The mean of $M$ is $\frac{k(N+1)}{k+1}$.'
+  lean:
+    status: open
+- id: only-rule
+  place: 'Try unique'
+  claim: 'Let $M$ be the largest of four tickets drawn from $\{1, \dots, N\}$, and let $h$ be a real function on the whole numbers from $4$ on. If the mean of $h(M)$ is $N$ for every $N \ge 4$, then $h(m) = \frac54m - 1$ for all $m \ge 4$.'
+  lean:
+    status: open
+- id: best-unbiased
+  place: 'The sentence after try unique'
+  claim: 'Let $g$ be a real function on the four-element sets of positive whole numbers, whose mean over the four-element subsets of $\{1, \dots, N\}$ is $N$ for every $N \ge 4$. Then for every $N \ge 4$ the mean of $(g - N)^2$ over these subsets is at least the mean of $\left(\frac54M - 1 - N\right)^2$, where $M$ is the largest element.'
+  lean:
+    status: open
+- id: smaller-is-better
+  place: 'Try shrink'
+  claim: 'For $N \ge 4$ the mean square error of $\frac54M - 1$ as an estimate of $N$ from four tickets is $\frac{(N-4)(N+1)}{24}$. The mean square error of $\frac65M - 1$ is smaller than this if and only if $N \ge 9$.'
+  lean:
+    status: open
+- id: telephone
+  place: 'Try absurd'
+  claim: 'Let $g$ be a real function on the numbers $0, 1, 2, \dots$ such that $\sum_k g(k)\,e^{-a}\frac{a^k}{k!}$ converges with the sum $e^{-2a}$ for every $a > 0$. Then $g(k) = (-1)^k$ for all $k$.'
+  lean:
+    status: open
+- id: quarter
+  place: 'Try quarter'
+  claim: 'Let $S$ be the sum of $m \ge 1$ independent signs $\pm1$, both equally likely. Then $P\left(S \ge \frac12\sqrt m\right) \ge \frac3{32}$.'
+  lean:
+    status: open
+- id: fair-fortune
+  place: 'The law "The fortune in a fair game", try ville'
+  claim: 'Let $F_0 = 1, F_1, F_2, \dots$ be a nonnegative martingale, or a nonnegative supermartingale, and $a \ge 1$. The chance that $F_n \ge a$ for some $n$ is at most $\frac1a$.'
+  lean:
+    status: open
+- id: learner
+  place: 'Try learner'
+  claim: 'For $0 \le k \le n$ and each order of $k$ heads and $n - k$ tails the product of twice the shares $\frac{j+1}{m+2}$ (for a head after $m$ tosses with $j$ heads) and $\frac{m-j+1}{m+2}$ (for a tail) is $\frac{2^n}{(n+1)\binom nk}$. If the tosses are independent with the chance $c \ne \frac12$ for heads, $0 \le c \le 1$, this product surely tends to infinity.'
+  lean:
+    status: open
+- id: curtain
+  place: 'Try curtain'
+  claim: 'Let $\theta$ be a whole number, and $X = \theta + \varepsilon$, $Y = \theta + \varepsilon''$ with two independent signs, each $\pm1$ with the chance $\frac12$. Let $T = \frac{X+Y}2$ if $X \ne Y$, and $T = X - 1$ if $X = Y$. Then $P(T = \theta) = \frac34$, the chance of $T = \theta$ given $X \ne Y$ is $1$, and given $X = Y$ it is $\frac12$.'
+  lean:
+    status: open
+- id: urn-and-secret
+  place: 'Try polya, try billiard'
+  claim: 'An urn begins with one white and one black ball; each drawn ball is put back with a new one of its colour. For each row of length $n$ with $k$ white its chance is $\frac1{(n+1)\binom nk} = \int_0^1 c^k(1-c)^{n-k}\,dc$.'
+  lean:
+    status: open
+- id: staircase-with-a-bound
+  place: 'The law "The whole staircase at once"'
+  claim: 'Let $X_1, \dots, X_n$ be independent real random variables with the same law, $F$ its distribution function, $F_n$ that of the sample, and $K \ge 2$ a whole number. Then $P\left(\sup_t|F_n(t) - F(t)| \ge \frac2K\right) \le \frac{K^3}{2n}$.'
+  lean:
+    status: open
+- id: no-bound-for-the-mean
+  place: 'The law "No bound for the mean", try hopeless'
+  claim: 'Let $U$ be a measurable function of $n \ge 1$ nonnegative numbers with values in the extended real numbers, such that for every law on $[0, \infty)$ with a finite mean $\mu$, and independent $X_1, \dots, X_n$ with this law, $P(U(X_1, \dots, X_n) \ge \mu) \ge 0.95$. Then for each such law and each real $B$, $P(U(X_1, \dots, X_n) \ge B) \ge 0.95$.'
+  lean:
+    status: open
+- id: fish
+  place: 'Try fish'
+  claim: 'For $N \ge 145$ let $L(N) = \binom{100}{15}\binom{N-100}{45}/\binom N{60}$. Then $L(399) = L(400)$, and $L(N) < L(400)$ for all other $N \ge 145$.'
+  lean:
+    status: open
+- id: bet-on-a-mean
+  place: 'Try betmean'
+  claim: 'Let $X_1, X_2, \dots$ be independent, nonnegative, each with a mean of at most $1$. The chance that $\prod_{i \le n}\frac{1 + X_i}2 \ge 20$ for some $n$ is at most $\frac1{20}$.'
+  lean:
+    status: open

@@ -1,6 +1,6 @@
 # How to write an inquiry
 
-For the writer of the next one. The models are the two in `full/`: [One is left over](full/one-left-over/text.md) and [Again and again](full/again-and-again/text.md). The owner said of them, on 27 December 2026: "Now, *this* is world-class." Read both to the end before you begin, once as a reader on the built page, with the pieces, and once as text.
+For the writer of the next one. The models are the two in `full/`: [One is left over](full/one-left-over/text.md) and [Again and again](full/again-and-again/text.md). The owner said of them, on 27 December 2026: "Now, *this* is world-class." Read both to the end before you begin, once as a reader on the built page, with the pieces, and once as text. Search the other inquiries for your main example before you write, not only before the pull request.
 
 ## What it is
 

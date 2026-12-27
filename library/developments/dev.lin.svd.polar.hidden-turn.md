@@ -12,7 +12,7 @@ A shear moves every point of the plane along a horizontal line:
 
 $$S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad (x, y) \mapsto (x + y, y) .$$
 
-The $x$-axis does not move at all. Nobody would say that $S$ turns the plane. And yet it does. A shear is a stretch along two perpendicular axes, followed by a turn through about $26.6$ degrees.
+The $x$-axis does not move at all. Nobody would say that $S$ turns the plane. And yet it does. This shear is a stretch along two perpendicular axes, followed by a turn through about $26.6$ degrees.
 
 :::write guess line | Write your guess
 How could one find out how much a linear map turns, if different vectors are turned by different angles?
@@ -34,18 +34,18 @@ $A^*A = P^*U^*UP = P^2$. So $P$ is a positive root of $A^*A$, and there is only 
 
 If $A$ is invertible, then $P$ is invertible too, and $U = AP^{-1}$. So there is at most one such pair, and one can calculate it.
 
-But does it exist? [We know the axes that $A$ prefers][^axes]: there are orthonormal bases with $Av_i = \sigma_iu_i$. Two things happen here, and one can do them one after the other. First stretch, $v_i \mapsto \sigma_iv_i$. This is $P$. [Then turn][^two-steps], $v_i \mapsto u_i$. This is $U$.
+But does it exist? [We know the axes that $A$ prefers][^axes]: there are orthonormal bases with $Av_i = \sigma_iu_i$. Two things happen here, and one can do them one after the other. First stretch, $v_i \mapsto \sigma_iv_i$. This is $P$. [Then carry one basis to the other][^two-steps], $v_i \mapsto u_i$. This is $U$. It keeps all lengths. In the real plane it is a turn or a reflection, and we shall see when it is a turn.
 
 [^axes]: The singular value decomposition: [Which axes does a map prefer?](/read/dev.lin.svd.axes.cross-on-rubber)
 
 [^two-steps]: ![steps]
-  A square on the axes $v_1$ and $v_2$ is stretched to a rectangle, and then the rectangle is turned.
+  A square on the axes $v_1$ and $v_2$ is stretched to a rectangle, and then the rectangle is turned. Here $U$ is a turn.
 
 :::atom lin.svd.polar | The polar decomposition
 Let $A$ be a square matrix over $\mathbb{R}$ or $\mathbb{C}$. There are a positive matrix $P$ and a matrix $U$ with $U^*U = I$ such that $A = UP$. The matrix $P$ is determined by $A$: it is the positive square root of $A^*A$. If $A$ is invertible, $U$ is determined too.
 :::
 
-If $A$ is not invertible, some axis is pressed to $0$, and nobody can see how it was turned afterwards. As for the number $0$, the angle is not determined.
+If $A$ is not invertible, some axis is pressed to $0$, and nobody can see where $U$ sends it. $U$ is determined on the image of $P$, and on the kernel of $P$ there are several possibilities. For example $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ is its own $P$, and $U$ can be $I$ or the reflection $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$. For numbers it is the same: $0 = e^{i\varphi} \cdot 0$ for every angle.
 
 ## The turn in the shear
 
@@ -57,17 +57,17 @@ $S^{\mathsf T}S = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, and $P^2 = \fra
 $$\begin{aligned} P^{-1} &= \frac1{\sqrt5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}, \\ U &= \frac1{\sqrt5}\begin{pmatrix} 2 & 1 \\ -1 & 2 \end{pmatrix} . \end{aligned}$$
 :::
 
-$U$ sends $(1, 0)$ to $\frac1{\sqrt5}(2, -1)$. This is a turn clockwise, by the angle whose tangent is $\frac12$, and this is about $26.6$ degrees.
+$U$ keeps lengths and has the determinant $1$, so it is a turn and not a reflection. It sends $(1, 0)$ to $\frac1{\sqrt5}(2, -1)$. So it turns clockwise, by the angle whose tangent is $\frac12$, and this is about $26.6$ degrees.
 
-But $S$ does not move $(1, 0)$. Is this a contradiction? No. $P$ first moves $(1, 0)$ to $\frac1{\sqrt5}(2, 1)$, up by $26.6$ degrees, and $U$ takes it back. *One vector does not show the turn. One needs a vector that $P$ does not turn*, and these are the ones on the axes $v_1$ and $v_2$.
+But $S$ does not move $(1, 0)$. Is this a contradiction? No. $P$ first moves $(1, 0)$ to $\frac1{\sqrt5}(2, 1)$, up by $26.6$ degrees, and $U$ takes it back. *The change of direction from $v$ to $Sv$ can come in part from $P$. One needs a vector that $P$ does not turn*, and these are the ones on the axes $v_1$ and $v_2$. For them $Sv$ has the direction of $Uv$, and this shows the angle.
 
 ::drills factors
 
 ## The nearest map without stretching
 
-Suppose that a camera has measured how a stiff body was turned. The result is a matrix $A$. The true one keeps all lengths, but $A$ does not quite do so, because of small errors. Which matrix $Q$ with $Q^{\mathsf T}Q = 1$ should one take in its place?
+In this section all matrices are real. Suppose that a camera has measured how a stiff body was turned. The result is a matrix $A$. The true one keeps all lengths, but $A$ does not quite do so, because of small errors. Which matrix $Q$ with $Q^{\mathsf T}Q = 1$ should one take in its place? We allow reflections too.
 
-A natural answer is the one that is nearest. Let us measure the distance of two matrices by the sum of the squares of the differences of their entries.
+A natural answer is the one that is nearest. Let us measure the error by the sum of the squares of the differences of the entries. This is the square of a distance, and it is smallest where the distance is smallest.
 
 This sum can be calculated in [any orthonormal basis][^any]: for a matrix $M$ it is $\|Mv_1\|^2 + \cdots + \|Mv_n\|^2$. So take the basis that $A$ prefers.
 
@@ -80,7 +80,7 @@ If $\sigma_i > 0$, then among all vectors of length $1$ the vector $u_i$ is near
 
 $$\sum_{i=1}^n\|(A - Q)v_i\|^2 \ge \sum_{i=1}^n(\sigma_i - 1)^2 .$$
 
-Equality holds exactly if $Qv_i = u_i$ for all $i$ with $\sigma_i > 0$. So it holds for the $Q$ with $Qv_i = u_i$ for all $i$, that is, for $Q = U$. If all $\sigma_i > 0$, it holds only then.
+When does equality hold? Multiplying out gives $\|\sigma_iu_i - Qv_i\|^2 = (\sigma_i - 1)^2 + \sigma_i\|Qv_i - u_i\|^2$. So it holds exactly if $Qv_i = u_i$ for all $i$ with $\sigma_i > 0$. So it holds for the $Q$ with $Qv_i = u_i$ for all $i$, that is, for $Q = U$. If all $\sigma_i > 0$, it holds only then.
 :::
 
 So the best $Q$ can be chosen for all $n$ directions at once. *The factor $U$ is a nearest map that keeps lengths, and the only one if $A$ is invertible.* As for a number $z \ne 0$: the point of the unit circle that is nearest to $z$ is $z/|z|$.
@@ -108,8 +108,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Every square matrix over $\mathbb{R}$ or $\mathbb{C}$ is a stretch along perpendicular axes, followed by a map that keeps lengths, as $z = e^{i\varphi}r$ for numbers.
 - The stretch is the positive root of $A^*A$. If $A$ is invertible, both factors are determined.
-- One cannot see the turn from one vector, unless this vector lies on a preferred axis.
-- The factor that keeps lengths is a nearest one to $A$ among all maps that keep lengths. If $A$ is invertible, it is the only nearest one.
+- If $U$ is a turn of the plane, one reads its angle from a vector on a preferred axis that is not pressed to $0$. For other vectors a part of the change of direction can come from the stretch.
+- For a real matrix $A$, measured by the sum of the squares of the differences of the entries, the factor that keeps lengths is a nearest one to $A$ among all real matrices that keep lengths. If $A$ is invertible, it is the only nearest one.
 :::
 
 ## Problems

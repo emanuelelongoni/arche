@@ -147,6 +147,8 @@ The two proofs begin in the same way and then [ask different sets][^compare]. Th
 
 [^compare]: [A comparison of the two proofs](/atom/ana.lebesgue.linear.comparison)
 
+::proofs two-proofs
+
 :::pause
 An ellipse has the half axes $a$ and $b$. What is its area, if you know that the unit disc has the area $\pi$? Is it possible to find the *length* of the curve in the same way?
 +++

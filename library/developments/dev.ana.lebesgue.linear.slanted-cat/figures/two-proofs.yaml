@@ -1,0 +1,40 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that a linear map A multiplies all volumes by the absolute value of its determinant, drawn as two stems. The left one makes A from
+  exchanges, stretches and pushes, and asks the cube. The right one makes A from two orthogonal maps and stretches, and asks the ball about the
+  orthogonal ones. Both use that factors multiply and that stretching one coordinate by a has the factor |a|. Both stand on one sentence: there
+  is one factor for all sets, because there is only one volume.
+caption: 'Both proofs take $A$ apart and ask a convenient set about each part. They stretch along the axes in the same way. On the left there remain exchanges and pushes, and on the right maps that keep the ball.'
+height: {wide: 690, narrow: 800}
+ground: {wide: 544, narrow: 640}
+rooms:
+  goal:
+    text: '$\lambda(AE) = |\det A|\,\lambda(E)$,<br>if $A$ is invertible'
+    wide: [50, 50, 44, 86]
+    narrow: [50, 50, 78, 86]
+    tone: goal
+  cube:
+    text: '**Ask the cube**<br>$A$ is made of<br>exchanges, pushes<br>and stretches'
+    wide: [23, 218, 36, 126]
+    narrow: [23, 214, 43, 158]
+  ball:
+    text: '**Ask the ball**<br>$A = UDV$,<br>$U$ and $V$ keep<br>the ball'
+    wide: [77, 218, 36, 126]
+    narrow: [77, 214, 43, 158]
+  parts:
+    text: 'Factors multiply, as determinants do.<br>One coordinate times $a$: the cube<br>becomes a box, so $c = |a|$'
+    wide: [50, 412, 54, 112]
+    narrow: [50, 460, 84, 130]
+    tone: shared
+  ground:
+    text: 'There is only one volume. So $A$ has<br>one factor $c(A)$ for all sets'
+    wide: [50, 616, 56, 90]
+    narrow: [50, 720, 86, 104]
+    tone: ground
+struts:
+  - [cube, goal, 14, -20]
+  - [ball, goal, 14, 20]
+  - [parts, cube, 14, -16]
+  - [parts, ball, 14, 16]
+  - [ground, parts, 18, 0]

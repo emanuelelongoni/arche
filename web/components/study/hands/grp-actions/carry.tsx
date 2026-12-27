@@ -53,7 +53,7 @@ export default function Carry({ show = "one" }: { show?: "one" | "all" }) {
       <p>{show === "one" ? "Pull x and y to any two points." : "Your x once more. Now every element of the group has its pile, over the place to which it carries x."}</p>
       <Choose names={ACTIONS.map((z) => z.name)} at={a} on={(i) => own.set({ a: i, x: ACTIONS[i].x, y: ACTIONS[i].y })} label="Which group, on which points" />
       <div className="duo">
-        <svg ref={svg} viewBox="40 0 440 325" className="art art--square" role="img" aria-label={`x is the point ${x + 1}, y is the point ${y + 1}`}>
+        <svg ref={svg} viewBox="40 0 440 325" className="art art--square" role="group" aria-label={`x is the point ${x + 1}, y is the point ${y + 1}`}>
           <path d={lines} className="axis" />
           {at.map(([px, py], i) => (
             <g key={i}>

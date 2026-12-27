@@ -90,6 +90,8 @@ So the dimension of $V$ is divided into two parts: what is lost, and what arrive
 
 The first statement follows from this one. If $\dim V = \dim W$ is finite, then the kernel is $0$ exactly if the image has the full dimension, that is, if it is all of $W$.
 
+::proofs two-proofs
+
 :::pause
 Let $V$ have dimension $n \ge 1$, and let $T : V \to K$ be a linear map to the scalars that is not $0$ everywhere. What is the dimension of the kernel? What does this say about *one* equation $a_1x_1 + \dots + a_nx_n = 0$ in which not all coefficients are $0$?
 +++

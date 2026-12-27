@@ -1,0 +1,47 @@
+# The two proofs that injective means surjective between spaces of the same finite dimension. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that meet at the top, with one room between them that both use: in dimension n, any n vectors that are independent, or that span, are a basis. Left stem, by a basis: if T is injective, the images of a basis are independent, and if T is
+  surjective, they span; in both cases they are a basis, so T is both. Right stem, by counting: the dimensions of kernel and image add up to n; so the kernel is 0 exactly if the image has dimension n, and then the image is all of W.
+  At the top: T is injective exactly if it is surjective.
+caption: 'Here $T : V \to W$ is linear, and $V$ and $W$ have the same finite dimension $n$. Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 580, narrow: 680}
+ground: {wide: 412, narrow: 512}
+rooms:
+  goal:
+    text: '$T$ is injective exactly<br>if it is surjective'
+    wide: [50, 46, 48, 72]
+    narrow: [50, 44, 84, 72]
+    tone: goal
+  basis:
+    text: 'In both cases<br>the images are a basis,<br>and $T$ is both'
+    wide: [21, 190, 38, 100]
+    narrow: [25, 184, 47, 120]
+  count:
+    text: 'Kernel $0$ exactly if<br>the image has dimension<br>$n$ and is all of $W$'
+    wide: [79, 190, 38, 100]
+    narrow: [75, 184, 47, 120]
+  size:
+    text: 'In dimension $n$, any $n$<br>vectors that are independent,<br>or that span, are a basis'
+    wide: [50, 334, 42, 100]
+    narrow: [50, 346, 66, 100]
+    tone: shared
+  images:
+    text: 'Injective: images of a<br>basis are independent.<br>Surjective: they span'
+    wide: [22, 496, 40, 104]
+    narrow: [25, 590, 47, 126]
+    tone: ground
+  balance:
+    text: 'The dimensions<br>of kernel and image<br>add up to $n$'
+    wide: [78, 496, 40, 104]
+    narrow: [75, 590, 47, 126]
+    tone: ground
+struts:
+  - [basis, goal, 15, -30]
+  - [count, goal, 15, 30]
+  - [size, basis, 13, 10]
+  - [size, count, 13, -10]
+  - [images, basis, 14, [-60, -50]]
+  - [balance, count, 14, [46, 50]]
+routes:
+  - {text: with<br> a basis, wide: [9, 344], narrow: [37, 456]}
+  - {text: by<br> counting, wide: [91, 344], narrow: [62, 456]}

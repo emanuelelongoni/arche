@@ -56,7 +56,7 @@ export default function OwnPoints() {
             </text>
           ))}
           {v.map((y, i) => (
-            <Grip key={i} svg={svg} x={X(i)} y={Y(y)} now={y} kind={i === 5 && !fits ? "b" : "a"} label={`The value at ${i}`} move={(_, py) => put(i, (290 - py) / 21)} nudge={(d) => put(i, y + d)} />
+            <Grip key={i} svg={svg} x={X(i)} y={Y(y)} now={y} min={LOW} max={HIGH} kind={i === 5 && !fits ? "b" : "a"} label={`The value at ${i}`} move={(_, py) => put(i, (290 - py) / 21)} nudge={(d) => put(i, y + d)} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>

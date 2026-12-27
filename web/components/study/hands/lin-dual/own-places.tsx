@@ -75,7 +75,7 @@ export default function OwnPlaces() {
             </text>
           ))}
           {t.map((p, i) => (
-            <Grip key={i} svg={svg} x={X(p)} y={Y(h[i])} now={h[i]} says={`height ${h[i]} at ${p} twelfths`} kind="a" label={`Height number ${i + 1}`} move={(x, y) => put(i, (x - 45) / 32.5, (262 - y) / 44)} nudge={(d, upright) => (upright ? put(i, p, h[i] + d) : put(i, p + d, h[i]))} />
+            <Grip key={i} svg={svg} x={X(p)} y={Y(h[i])} now={h[i]} min={LOW} max={HIGH} says={`height ${h[i]} at ${p} twelfths`} kind="a" label={`Height number ${i + 1}`} move={(x, y) => put(i, (x - 45) / 32.5, (262 - y) / 44)} nudge={(d, upright) => (upright ? put(i, p, h[i] + d) : put(i, p + d, h[i]))} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>

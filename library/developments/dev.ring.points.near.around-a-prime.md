@@ -4,6 +4,7 @@ title: What is left if one looks only near a prime ideal?
 status: draft
 commission: the reading "what-is-seen-near-a-point" of the inquiry "ideal-points" in docs/proposals/levels/designs/ideal-points.yaml (issue 1293)
 mathematics: dev.ring.points.near.around-a-prime/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -32,6 +33,12 @@ It is the definition of a prime ideal, read from the other side. If $s$ and $t$ 
 :::
 
 The ring of fractions $\frac as$ with $a$ in $R$ and $s$ outside $P$ is written $R_P$. As always, $\frac as = \frac bt$ means that $u(at - bs) = 0$ for some allowed denominator $u$.
+
+:::aloud
+$R_P$ | R localised at P, or R near P
+$\mathbb{Z}_{(5)}$ | Z localised at five
+$\mathfrak{m}$ | m, written as an old German letter
+:::
 
 For $R = \mathbb{Z}$ and $P = (5)$ this is the ring $\mathbb{Z}_{(5)}$. For $P = \lbrace 0 \rbrace$ all $s \ne 0$ are allowed, and we get $\mathbb{Q}$. For the polynomials $\mathbb{R}[X]$ and the ideal of those with $f(0) = 0$ we get the fractions $\frac fg$ with $g(0) \ne 0$. Such a fraction is a function that is defined [near $0$][^near], though perhaps not everywhere.
 
@@ -63,6 +70,8 @@ In $\mathbb{Z}_{(5)}$ the numbers $2$ and $7$ have inverses, but $5$ and $10$ ha
 
 ::drills near
 
+::live ring-points/near-fraction
+
 ## What is still in view?
 
 The ring $R_P$ has its own points. Which are they? A ring of fractions keeps the places at which no denominator is zero. For ideals this becomes a statement that we quote:
@@ -86,6 +95,8 @@ Inside $P$, and not around $P$? This looks strange until one sees it in the plan
 There is also the opposite view, the quotient $R/P$. Its prime ideals correspond to the prime ideals of $R$ that *contain* $P$: take all elements whose class lies in the given ideal. The ring $R_P$ looks at what goes through the figure that belongs to $P$, and $R/P$ at what lies on it.
 
 ::drills view
+
+::live ring-points/in-view
 
 ## Back from all points
 
@@ -130,6 +141,8 @@ Compare with your guess. That a given integer $a$ divides a given integer $b$ ca
 :::
 
 ::drills glue
+
+::live ring-points/divides-near
 
 :::write whole-proof proof | Divisible near every point
 Let $a$ and $b$ be elements of a commutative ring $R$. Suppose that for every maximal ideal $P$ the element $\frac b1$ is a multiple of $\frac a1$ in $R_P$. Prove that $b$ is a multiple of $a$ in $R$. What does this say if $a = 0$?

@@ -4,6 +4,7 @@ title: What is the value of a ring element at a point?
 status: draft
 commission: the reading "what-is-a-value" of the inquiry "ideal-points" in docs/proposals/levels/designs/ideal-points.yaml (issue 1293)
 mathematics: dev.ring.points.first.what-is-a-value/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -24,6 +25,8 @@ Guess. Somebody has an integer in mind and tells you its values at infinitely ma
 
 If two integers $a$ and $b$ have the same value at $p$, then $p$ divides $a - b$. If this happens at infinitely many primes, then $a - b = 0$, because an integer other than $0$ has only finitely many divisors. So the values at infinitely many primes determine the integer. For polynomials over a field it was the same: [if two of them agree at infinitely many elements, they are equal](/read/dev.ring.free.values.do-values-decide).
 
+::live ring-points/number
+
 The zeros alone tell less. One learns which primes divide the integer, but not how often, and not the sign: $30$, $60$ and $-60$ are zero at the same primes. Only $0$ is zero at infinitely many.
 
 Is this only a way of speaking? Or is a number a function in the same sense as a polynomial?
@@ -33,6 +36,11 @@ Is this only a way of speaking? Or is a number a function in the same sense as a
 Let us look at what we used. At $p$ there is a map from $\mathbb{Z}$ to [the ring $\mathbb{Z}/p$][^fields], which is a field, and it respects sums, products and $1$. For a polynomial $f$ with real coefficients and a real number $c$, the map $f \mapsto f(c)$ is of the same kind, with the field $\mathbb{R}$. So we say:
 
 *To read values of the elements of a commutative ring $R$ is to have a ring homomorphism $\varphi : R \to K$ to a field $K$. The value of $a$ is $\varphi(a)$.* We call such a homomorphism a *place*.
+
+:::aloud
+$\varphi : R \to K$ | phi from R to K
+$\mathbb{Z}/p$ | Z modulo p
+:::
 
 [^fields]: A *field* is a commutative ring with $1 \ne 0$ in which every element other than $0$ has an inverse. That $\mathbb{Z}/p$ is one was [shown before](/read/dev.mod.first.cyclic.one-element). In a field $xy = 0$ only if $x = 0$ or $y = 0$. *Ring* means a ring with $1$, and a homomorphism sends $1$ to $1$.
 
@@ -154,6 +162,8 @@ For the last part, if the kernels are equal, then $f(a) = f(b)$ holds exactly wh
 
 ::drills same-point
 
+::live ring-points/two-places
+
 ## Why not only the maximal ideals?
 
 At the maximal ideals the values need no fractions. Why do we not call only these points?
@@ -175,6 +185,8 @@ Compare with your guess. An integer is known from its values at infinitely many 
 :::
 
 ::drills unseen
+
+::live ring-points/same-values
 
 :::write whole-proof proof | A prime ideal and a field, from memory
 Let $R$ be a commutative ring and $P$ an ideal of $R$. Prove that $P$ is prime if and only if there are a field $K$ and a ring homomorphism $\varphi : R \to K$ such that $P$ consists of the elements $a$ with $\varphi(a) = 0$. You may use that every domain lies in a field.

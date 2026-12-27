@@ -4,6 +4,7 @@ title: When does the space of primes fall into two pieces?
 status: draft
 commission: the reading "when-does-it-fall-in-two" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.pieces.two-islands/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -104,6 +105,8 @@ For the second island take $1 - 9 = -8 = 64$, and this is the number that was as
 
 ::drills repair
 
+::live ring-spec/cut
+
 ## Would squaring have been enough?
 
 In $\mathbb{Z}/72$ we needed no expansion. We squared $3$ once, and the result was idempotent. Will it always do to take a power?
@@ -127,6 +130,8 @@ $$e - e^2 = 3u^2 + 4u^3 .$$
 
 So the new error is a multiple of the square of the old one. One can apply the recipe again and again, and if $u$ is nilpotent, then after a few steps the error is $0$.
 
+::live ring-spec/soft
+
 ## No choice is left
 
 The equation $a + b = 1$ can be chosen in many ways. Does the idempotent depend on the choice?
@@ -143,6 +148,11 @@ So $d = d^3 = d^9 = d^{27}$ and so on. These are arbitrarily high powers of $d$,
 
 :::atom ring.primary.spectrum-topology | Idempotents and islands
 Let $R$ be a commutative ring. To each $e$ in $R$ with $e^2 = e$ belongs the set $D(e)$ of the points at which $e$ is not zero. This is a bijection from the idempotents of $R$ to the sets of points that are both open and closed.
+:::
+
+:::aloud
+$D(e)$ | D of e, the points at which e is not zero
+$S \times T$ | S times T
 :::
 
 The set $D(e)$ is open, and it is closed too, because it is the set where $1 - e$ is zero. That every such set occurs, we have seen before, and that it occurs only once, just now.
@@ -165,6 +175,8 @@ What the space looks like, and what kind of ring one has, are here [the same que
 It can be easier in the one language or in the other. In a domain $e(1 - e) = 0$ gives $e = 0$ or $e = 1$. So the space of a domain is in one piece, which would be hard to guess for $\mathbb{Z}$ with its infinitely many closed points. In the other direction, let $R$ have exactly one maximal ideal $M$. Every point is contained in $M$, so $M$ touches the set of any one point. A closed set that is not empty then contains $M$, and two of them always meet. So such a ring has no idempotents other than $0$ and $1$, and not a single product had to be calculated.
 
 ::drills pieces
+
+::live ring-spec/islands
 
 :::write whole-proof proof | From two islands to an idempotent
 Let $R$ be a commutative ring whose points are the union of two closed sets $A$ and $B$ without a common point. Prove, without looking back, that there is an $e$ with $e^2 = e$ that has the value $0$ on $A$ and $1$ on $B$. You may use that elements without a common zero have a combination equal to $1$, and that an element that is zero at every point is nilpotent.

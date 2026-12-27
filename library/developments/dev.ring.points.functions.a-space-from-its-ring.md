@@ -4,6 +4,7 @@ title: Can a space be found again in its ring of functions?
 status: draft
 commission: the reading "when-are-ideals-points" of the inquiry "ideal-points" in docs/proposals/levels/designs/ideal-points.yaml (issue 1293)
 mathematics: dev.ring.points.functions.a-space-from-its-ring/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,11 @@ Those without a zero. If $fg = 1$, then $f(t)g(t) = 1$ at each $t$, so $f(t)$ is
 ## What a point leaves behind
 
 Take a point $x$ of $I$. It is a place at which every function has a value, and $f \mapsto f(x)$ is a [ring homomorphism][^one] from $C(I)$ onto $\mathbb{R}$. Let $M_x$ be the set of all $f$ with $f(x) = 0$. As the kernel of a surjective homomorphism to a field it is [a maximal ideal][^maximal].
+
+:::aloud
+$C(I)$ | the continuous functions on I, or C of I
+$M_x$ | M x, the functions that are zero at x
+:::
 
 [^one]: It respects sums and products and sends $1$ to $1$. All homomorphisms on this page do.
 
@@ -91,6 +97,8 @@ The function $h = f_1^2 + f_2^2 + f_3^2$ lies in $J$. A sum of squares of real n
 
 Written out, this is the equation $1 = \tfrac{f_1}{h} f_1 + \tfrac{f_2}{h} f_2 + \tfrac{f_3}{h} f_3$. *"No common zero" has become [an equation in the ring][^squares].*
 
+::live ring-points/tents
+
 [^squares]: ![squares]
   The function $h$, the sum of the three squares. At each point one of the three functions keeps it away from $0$.
 
@@ -148,6 +156,8 @@ Maps between intervals can be found too. Let $I$ and $L$ be two intervals with b
 *Every ring homomorphism from $C(L)$ to $C(I)$ comes from exactly one continuous map $u : I \to L$ in this way.*
 
 The idea is short. Let $\varphi$ be the homomorphism, and take a point $x$ of $I$. Reading the values of $\varphi(g)$ at $x$ is a homomorphism from $C(L)$ to $\mathbb{R}$. It turns out that it leaves the constants in place. So it is surjective, its kernel is a maximal ideal, and this belongs to a point of $L$. This point is $u(x)$. The details are in the problem "Homomorphisms are maps".
+
+::live ring-points/pull-back
 
 *Points go one way, and functions go the other.* A question about spaces and continuous maps can be translated into a question about rings and homomorphisms, and nothing is lost if the spaces are intervals with both ends. One speaks of a *duality*. Mathematics has many of them, and one can start from the other side: given a commutative ring, look for a space at whose points its elements have values. This is what we do when we call a [prime ideal a point](/read/dev.ring.points.first.what-is-a-value). For $C(I)$ this gives [more than the points of $I$][^primes].
 

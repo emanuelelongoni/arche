@@ -4,6 +4,7 @@ title: What may stand in a denominator?
 status: draft
 commission: the reading "what-does-a-fraction-need" of the inquiry "ideal-points" in docs/proposals/levels/designs/ideal-points.yaml (issue 1293)
 mathematics: dev.ring.points.fractions.in-a-denominator/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -53,6 +54,11 @@ $$u(at - bs) = 0 \quad \text{for some } u \text{ in } S .$$
 Then the fractions $\frac as$ with $a$ in $R$ and $s$ in $S$ form a commutative ring $S^{-1}R$ with the usual rules.
 :::
 
+:::aloud
+$S^{-1}R$ | S inverse R
+$\frac as$ | a over s
+:::
+
 In $S^{-1}R$ [every $s$ in $S$ has an inverse](/atom/ring.localisation.units), for $\frac s1 \cdot \frac1s = \frac ss = \frac11$. Here are some of these rings.
 
 | $R$ | $S$ | the ring $S^{-1}R$ |
@@ -90,6 +96,8 @@ There is a way to [see the price][^six]. We have read the elements of a ring as 
 
 ::drills lost
 
+::live ring-points/insist
+
 ## Maps out
 
 Let $f : R \to T$ be a homomorphism of commutative rings. When does it extend to the fractions? In $S^{-1}R$ every $s$ has an inverse, and a homomorphism sends inverses to inverses. So $f(s)$ must have an inverse for every $s$ in $S$. If this is so, we can send $\frac as$ to $f(a)f(s)^{-1}$, and we have no other choice. That this does not depend on how the fraction is written has to be checked. You will do it below.
@@ -120,6 +128,8 @@ Now take a field for $T$. A place $\varphi$ of $R$ extends to the fractions exac
   Above each prime $p$ stand the elements of $\mathbb{Z}/p$, with $0$ at the bottom. Dark: the value of $\frac12$. It is $2$ at $3$, then $3$ at $5$, $4$ at $7$ and so on. At $2$ there is none.
 
 ::drills maps
+
+::live ring-points/fraction
 
 ## One denominator, one equation
 

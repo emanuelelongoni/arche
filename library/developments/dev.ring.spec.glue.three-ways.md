@@ -4,6 +4,7 @@ title: Can an element be put together from fractions?
 status: draft
 commission: the reading "what-can-be-glued" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.glue.three-ways/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -41,6 +42,11 @@ The odd primes [touch][^touch] the prime $2$, and what they say decides what hap
 
 But what does it mean that an element is given on an open set? Let $f$ be an element of $R$, and let $D(f)$ be the set of the points at which $f$ is not zero. There one can divide by $f$. So on $D(f)$ we do not only have the elements of $R$, but also the [fractions][^fractions] $\frac a{f^k}$. They form the ring $R_f$. These are the functions that we admit on $D(f)$.
 
+:::aloud
+$D(f)$ | D of f, the points at which f is not zero
+$R_f$ | R with f inverted
+:::
+
 [^fractions]: Two fractions $\frac a{f^k}$ and $\frac b{f^l}$ are equal if $f^m(af^l - bf^k) = 0$ for some $m \ge 0$. The factor $f^m$ can be left out if $f$ is neither $0$ nor a zero divisor. Otherwise it is needed. [What may stand in a denominator?](/read/dev.ring.points.fractions.in-a-denominator)
 
 So the three ways of writing $r$ say that $r$ is given on $D(36)$, on $D(100)$ and on $D(225)$. [Each of these sets has holes][^holes], but no hole is common to all three. They cover the space of all points.
@@ -77,6 +83,8 @@ A power $f^K$ is zero at the same points as $f$, since a prime ideal that contai
 :::
 
 ::drills whole
+
+::live ring-spec/three-ways
 
 ## When the pieces are not known to be one thing
 
@@ -158,6 +166,8 @@ So $s = \frac{b_j}{g_j} = s_j$ in $R_{f_j}$. This is [the element][^picture] tha
 *There is no other.* Let $s$ and $s'$ both do it, and let $t = s - s'$. Then $\frac t1 = 0$ in each $R_{f_i}$, so some power of $f_i$ kills $t$. One exponent $K \ge 1$ is good for all $i$. And $1$ is a combination of the $f_i^K$, so $1 \cdot t = 0$.
 
 ::drills glue
+
+::live ring-spec/repair
 
 ## Infinitely many pieces
 

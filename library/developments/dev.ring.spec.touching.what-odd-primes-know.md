@@ -4,6 +4,7 @@ title: Which primes touch a given set of primes?
 status: draft
 commission: the reading "what-open-sets-mean" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.touching.what-odd-primes-know/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -45,6 +46,8 @@ In the other direction, $(0)$ touches $A$ if only $0$ is zero at all points of $
 In the same way we find everything that a set of points of $\mathbb{Z}$ knows. If it contains $(0)$ or is infinite, then every point touches it. If it consists of finitely many points $(p_1), \dots, (p_k)$, then the number $p_1 \cdots p_k$ is zero at these points and at no others. So only the points of the set touch it.
 
 ::drills know
+
+::live ring-spec/touch
 
 ## Is this a space?
 
@@ -89,6 +92,11 @@ Let $R$ be a commutative ring. For a set $A$ of prime ideals of $R$ let $c(A)$ b
 :::
 
 This space is called the [*spectrum*](/atom/ring.spec.prime) of $R$ and is written $\operatorname{Spec} R$.
+
+:::aloud
+$\operatorname{Spec} R$ | spec R, the space of the primes of R
+$c(A)$ | c of A, the closure of A
+:::
 
 :::recall guess
 For prime ideals one of the two parts knows it already. If all odd primes are cut into two parts, one part is infinite, and it knows as much as the whole.
@@ -138,6 +146,11 @@ Every closed set arises in this way. If $c(A) = A$, let $E$ consist of all eleme
 
 For a single element $a$ one writes $V(a)$ for the set of the points at which $a$ is zero, and $D(a)$ for the set of the points at which it is not. So [$D(a)$ is open](/atom/ring.spec.open). If a set is the complement of the common zeros of $E$, it is the union of the sets $D(a)$ with $a$ in $E$. So every open set is a union of such sets.
 
+:::aloud
+$V(a)$ | V of a, where a is zero
+$D(a)$ | D of a, where a is not zero
+:::
+
 :::pause
 What is $D(a) \cap D(b)$?
 +++
@@ -178,6 +191,8 @@ So either there is a point, or there is an equation that shows why there is none
 [^compact]: In terms of open sets: if the sets $D(f_i)$ cover the space, then finitely many of them do. For the continuous functions on an interval with both its ends, and the numbers of the interval as points, [the same is a theorem about the line](/read/dev.ring.points.functions.a-space-from-its-ring). Here it holds because there is an equation, and a sum has finitely many terms.
 
 ::drills equations
+
+::live ring-spec/equation
 
 :::write whole-proof proof | The rule for two sets, from memory
 Let $R$ be a commutative ring, and let $A$ and $B$ be sets of prime ideals of $R$. Prove that a prime ideal $P$ touches $A \cup B$ if and only if it touches $A$ or touches $B$. Show by an example in $\mathbb{Z}$ that one direction can fail if of $P$ one knows only that it is an ideal other than the whole ring.

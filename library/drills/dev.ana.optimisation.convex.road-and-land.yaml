@@ -1,0 +1,157 @@
+owner: dev.ana.optimisation.convex.road-and-land
+piles:
+- name: country
+  title: Road or country?
+  show: 2
+  place: after the way out
+  note: '*Where could the summit hide?* On a road there is one between two depths. In a country ask whether the ground becomes
+    high far away, or whether something could escape there.'
+  items:
+  - id: dev.ana.optimisation.convex.road-and-land/as-low-as-the-hollow
+    marks: {purpose: escape-from-a-hollow, capability: apply, about: [ana.optimisation.false-only-critical], needs: [],
+      world: landscapes, load: 2, belief: A hollow at the only level place is the lowest place.}
+    form: numbers
+    question: Let $f(x, y) = x^2 + y^2(1 - x)^3$, as on this page. What is the height at $(1, 100)$? Go along the line $x
+      = 2$ from $(2, 0)$ upwards. At which $y > 0$ is the ground as low as in the hollow at $(0, 0)$? And on the line $x
+      = 5$?
+    rows:
+    - height at $(1, 100)$
+    - $y$ on the line $x = 2$
+    - $y$ on the line $x = 5$
+    answer:
+    - 1
+    - 2
+    - 5/8
+    explanation: At $x = 1$ the second term is $0$. On $x = 2$ the height is $4 - y^2$, and on $x = 5$ it is $25 - 64y^2$.
+      The hollow has the height $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Hollow.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Hollow.certificate
+      scope: "Values and unique positive solutions at height zero on both specified lines."
+  - id: dev.ana.optimisation.convex.road-and-land/when-is-it-the-lowest
+    marks: {purpose: conditions-for-a-global-minimum, capability: recognise, about: [ana.optimisation.false-only-critical],
+      needs: [], world: landscapes, load: 3, belief: One level place is always enough.}
+    form: choice
+    many: true
+    question: Let $f$ be continuously differentiable, with a strict local minimum at $a$. Which further conditions, each
+      taken alone, imply that $f(a)$ is the least value of $f$ altogether?
+    options:
+    - $f$ is a function on the line, and $a$ is its only level place.
+    - $f$ is a function on the plane, and $a$ is its only level place.
+    - $f$ is a convex function on the plane.
+    - $f$ is a function on the plane, $a$ is its only level place, and for every number $c$ there is a disc outside of which
+      $f > c$.
+    notes:
+    - ''
+    - Think of the country on this page.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: On the line a lower place would give a summit in between. For a convex function see the proof on this page.
+      In the last case $f$ has a least value on a large disc that is also least on the whole plane, and it is taken at a
+      level place, which can only be $a$. The second condition is refuted by $x^2 + y^2(1 - x)^3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Lowest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Lowest.certificate
+      scope: "All four alternatives including the polynomial counterexample and the coercive case in the equivalent product norm."
+- name: recognise
+  title: Is it convex?
+  show: 2
+  place: after the function $xy$
+  note: '*All points and all directions.* Calculate the form of the second derivatives at a general point, not only at $0$.
+    One negative value anywhere destroys convexity.'
+  items:
+  - id: dev.ana.optimisation.convex.road-and-land/which-are-convex
+    marks: {purpose: convex-by-second-derivative, capability: recognise, about: [ana.optimisation.convex-second], needs: [],
+      world: functions of two variables, load: 2, belief: 'If a function is convex in each variable, it is convex.'}
+    form: choice
+    many: true
+    question: Which of these functions are convex on the whole plane?
+    options:
+    - $x^2 + xy + y^2$
+    - $x^2 + 3xy + y^2$
+    - $e^{x+y}$
+    - $x^2y^2$
+    notes:
+    - ''
+    - Go along $y = -x$.
+    - ''
+    - Look at $(1, 1)$.
+    answer:
+    - 0
+    - 2
+    explanation: For the first, $AC - B^2 = 4 - 1 > 0$ and $A = 2$. For the second it is $4 - 9 < 0$. In the third the form
+      is $e^{x+y}(s + t)^2$, which is never negative. For $x^2y^2$ at $(1, 1)$ we have $A = C = 2$ and $B = 4$, so the form
+      takes both signs.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Plane.certificate
+      scope: "All four classifications and second derivative calculations, with direct convexity inequalities and midpoint counterexamples."
+  - id: dev.ana.optimisation.convex.road-and-land/convex-half-planes
+    marks: {purpose: where-is-it-convex, capability: apply, about: [ana.optimisation.convex-second], needs: [], world: functions
+        of two variables, load: 2, belief: It is enough to look at one point.}
+    form: numbers
+    question: 'For each of the two functions find the least number $b \ge 0$ such that the function is convex on the half-plane
+      of all $(x, y)$ with $x > b$: first $x^4 - 6x^2 + y^2$, then $x^3 + 3xy + 3y^2$.'
+    rows:
+    - $x^4 - 6x^2 + y^2$
+    - $x^3 + 3xy + 3y^2$
+    answer:
+    - 1
+    - 1/4
+    explanation: First $A = 12x^2 - 12$, $B = 0$ and $C = 2$, so we need $x^2 \ge 1$. In the second case $A = 6x$, $B =
+      3$ and $C = 6$, so we need $36x - 9 \ge 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Half.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Half.certificate
+      scope: "Sharp thresholds for the two open half planes by directional second derivatives."
+- name: build
+  title: Built from convex parts
+  show: 2
+  place: after the wells
+  note: '*Take it to pieces.* Sums of convex functions, and the largest of several, are convex. Look which place serves
+    each part, or a pair of parts, best.'
+  items:
+  - id: dev.ana.optimisation.convex.road-and-land/villages-on-a-road
+    marks: {purpose: least-sum-of-distances, capability: apply, about: [ana.optimisation.convex-second], needs: [], world: real
+        line, load: 2, belief: The best place is the mean of the villages.}
+    form: numbers
+    question: Three villages lie on a straight road, at the kilometres $0$, $1$ and $10$. At which kilometre should the
+      well be, so that the sum of the three distances is as small as possible? How large is this sum? Now a fourth village
+      is built at kilometre $10$. How large is the least sum now?
+    rows:
+    - kilometre
+    - least sum
+    - least sum with four
+    answer:
+    - 1
+    - 10
+    - 19
+    explanation: The distances to the outer villages have at least the sum $10$, everywhere on the road, and the village
+      in the middle can be brought to $0$. With four villages pair $0$ with $10$ and $1$ with $10$. The least sum is $10
+      + 9$, and every place between $1$ and $10$ is equally good.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Village.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Village.certificate
+      scope: "Both least sums and all well locations attaining each."
+  - id: dev.ana.optimisation.convex.road-and-land/product-of-convex
+    marks: {purpose: products-need-not-be-convex, capability: recognise, about: [ana.optimisation.convex-second], needs: [],
+      world: real line, load: 2, belief: What holds for sums holds for products.}
+    form: yesno
+    question: Let $f$ and $g$ be convex functions on the line that are never negative. Is their product always convex?
+    answer: false
+    explanation: Take $f(x) = x^2$ and $g(x) = (x - 1)^2$. The product is $0$ at $0$ and at $1$, but $\tfrac1{16}$ in the
+      middle. So it lies above the straight line there.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Product.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Product.certificate
+      scope: "Two nonnegative convex squares whose product violates the midpoint inequality."

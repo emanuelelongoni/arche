@@ -1,0 +1,73 @@
+id: ana.linearise.second-order.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Bound the derivative of the error
+gist: The error has a derivative that is small compared with the step, so the error itself is small compared with
+  its square.
+body: |-
+  *The idea*
+
+  Differentiate the error $r$. Its derivative at $h$ is what remains of $Df(a+h)$ after its own linear approximation is taken away. This is small in comparison with $\|h\|$. A map that starts at $0$ and has a derivative of at most $\varepsilon\|h\|$ on the way to $h$ gets no farther than $\varepsilon\|h\|^2$.
+
+  *The argument*
+
+  Write $B(h,k)=D^2f(a)(h,k)$. This is a bounded bilinear map, and by [[ana.linearise.symmetric]] it is symmetric.
+
+  *Step 1.* The map $r$ is differentiable at every $h$ with $a+h\in U$, and $Dr(h)k=Df(a+h)k-Df(a)k-B(h,k)$ for all $k\in V$. The first three terms of $r(h)=f(a+h)-f(a)-Df(a)h-\frac12B(h,h)$ have the derivatives $Df(a+h)$, $0$ and $Df(a)$. By [[ana.linearise.product]] the derivative of $h\mapsto\frac12B(h,h)$ takes $k$ to $\frac12\bigl(B(k,h)+B(h,k)\bigr)$, and by the symmetry this is $B(h,k)$.
+
+  *Step 2.* For every $\varepsilon>0$ there is $\delta>0$ such that for $\|h\|<\delta$ we have $a+h\in U$ and $\|Dr(h)\|\le\varepsilon\|h\|$. This is the definition of the derivative of $Df$ at $a$, since $Dr(h)=Df(a+h)-Df(a)-D(Df)(a)h$.
+
+  *Step 3.* If $\|h\|<\delta$, then $\|r(h)\|\le\varepsilon\|h\|^2$. The segment from $0$ to $h$ lies in the ball of radius $\delta$. At each of its points $th$ the norm of $Dr(th)$ is at most $\varepsilon\|th\|\le\varepsilon\|h\|$. Since $r(0)=0$, [[ana.linearise.growth]] (a) gives $\|r(h)\|\le\varepsilon\|h\|\cdot\|h\|$. As $\varepsilon$ was arbitrary, this is the claim. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+proves: ana.linearise.second-order
+requires:
+- atom: ana.linearise.symmetric
+  capability: apply
+  reason: Differentiate the quadratic term.
+- atom: ana.linearise.product
+  capability: apply
+  reason: Differentiate a bilinear map on the diagonal.
+- atom: ana.linearise.growth
+  capability: apply
+  reason: Turn a bound for the derivative of the error into one for the error.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The derivative of the error
+  output: The map $r$ is differentiable at every $h$ with $a+h\in U$, and $Dr(h)k=Df(a+h)k-Df(a)k-B(h,k)$ for all
+    $k\in V$.
+- id: s2
+  title: It is small
+  output: For every $\varepsilon>0$ there is $\delta>0$ such that for $\|h\|<\delta$ we have $a+h\in U$ and $\|Dr(h)\|\le\varepsilon\|h\|$.
+  after:
+  - s1
+- id: s3
+  title: So the error is smaller still
+  output: If $\|h\|<\delta$, then $\|r(h)\|\le\varepsilon\|h\|^2$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is differentiable at every point of $U$.
+  used_in:
+  - s1
+- hypothesis: $Df$ is differentiable at $a$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The scalars are real.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLineariseSecondOrder1/Second.lean
+  declaration: Arche.Lessons.Astra.AnaLineariseSecondOrder1.Second.certificate
+  scope: Full normed-space approximation by differentiating the error and applying the growth estimate on a closed
+    ball.

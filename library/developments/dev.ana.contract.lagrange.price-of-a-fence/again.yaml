@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Touching
+  ask: 'At a highest point of a path, why are the derivatives of the height $f$ and of the condition $g$ linearly dependent?'
+  say: 'Suppose that they were independent at the point $a$, with $f$ and $g$ continuously differentiable. Then the map $(f,
+    g)$ from the plane to the plane has an invertible derivative at $a$, and takes all pairs of values near $(f(a),
+    0)$. So also $(f(a) + \varepsilon, 0)$ for small $\varepsilon > 0$. That is a point of the path that is higher
+    than $a$.'
+- part: Three ways to go wrong
+  ask: 'The equations with the multipliers have been solved. What may still be wrong?'
+  say: 'The solutions are only candidates. A solution may be a lowest point, or neither highest nor lowest. Perhaps there is
+    no best point at all, for example because the permitted set is not bounded. And a best point may be missing among
+    the solutions, if the derivatives of the conditions are linearly dependent there, as at the tip of $y^2 = x^3$.'
+- part: The price
+  ask: 'Why is the multiplier $\lambda$ more than a helper that one may throw away?'
+  say: 'Let the condition be $g = c$, and suppose that there is a best point for each $c$ nearby which depends differentiably
+    on $c$. Then the slope of the best value as a function of $c$ is $\lambda$. So $\lambda$ says, to first order,
+    what it is worth to relax the condition a little.'
+- part: Fences
+  ask: 'Why must the numbers $\lambda_i$ not be negative if the conditions are $g_i(x) \le 0$ and $f$ should be small? And
+    what do they prove if all functions are convex?'
+  say: 'A fence can push but not pull, and a fence that one does not touch does neither: its $\lambda_i$ is $0$. If all
+    functions are convex and differentiable, take $F = f + \sum\lambda_ig_i$. As no $\lambda_i$ is negative, $F$ is
+    convex, and it is level at $x_*$. So $f(x) \ge F(x) \ge F(x_*) = f(x_*)$ for every permitted $x$, and $x_*$ is
+    best.'

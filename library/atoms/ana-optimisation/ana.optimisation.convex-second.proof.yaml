@@ -1,0 +1,64 @@
+id: ana.optimisation.convex-second.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: Look along each line
+gist: Convexity speaks only about segments, and on a segment the function has one variable.
+body: |-
+  *The idea*
+
+  Whether $f$ is convex can be seen on the segments in $U$ one by one. On each of them $f$ is a function of one variable, and its second derivative is a value of the form $D^2f$.
+
+  *The argument*
+
+  For $x\in U$ and $h\in\mathbb R^n$ let $I$ be the set of all real $t$ with $x+th\in U$, and let $\varphi(t)=f(x+th)$ for $t\in I$. Since $U$ is open and convex, $I$ is an open interval, and it contains $0$.
+
+  *Step 1.* The function $\varphi$ is twice differentiable on $I$, and $\varphi''(t)=D^2f(x+th)(h,h)$. By [[ana.linearise.chain]] $\varphi'(t)=Df(x+th)h$. The map $T\mapsto Th$ from linear maps to numbers is linear and bounded, so by the chain rule again $\varphi''(t)=\bigl(D(Df)(x+th)h\bigr)h$.
+
+  *Step 2.* The function $f$ is convex if and only if every such $\varphi$ is convex. Let $f$ be convex, and let $s,s'\in I$. The point $x+((1-t)s+ts')h$ divides the segment from $x+sh$ to $x+s'h$ in the ratio given by $t$, so the inequality for $f$ is the one for $\varphi$. Conversely let $x,y\in U$ and take $h=y-x$. Then $0,1\in I$, and the inequality for $\varphi$ at $0$ and $1$ is the one for $f$ at $x$ and $y$.
+
+  *Step 3.* The conditions (a) and (b) are equivalent. By [[ana.deriv.convex]] $\varphi$ is convex exactly if $\varphi''(t)\ge0$ for all $t\in I$. If (b) holds, this is so for every $\varphi$ by the first step, and $f$ is convex by the second. If $f$ is convex, then every $\varphi$ is, and $D^2f(x)(h,h)=\varphi''(0)\ge0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+proves: ana.optimisation.convex-second
+requires:
+- atom: ana.deriv.convex
+  capability: apply
+  reason: Decide convexity in one variable.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: Differentiate twice along a line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The second derivative along a line
+  output: The function $\varphi$ is twice differentiable on $I$, and $\varphi''(t)=D^2f(x+th)(h,h)$.
+- id: s2
+  title: Convexity along lines is enough
+  output: The function $f$ is convex if and only if every such $\varphi$ is convex.
+- id: s3
+  title: One variable decides
+  output: The conditions (a) and (b) are equivalent.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $U$ is open and convex.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f$ and $Df$ are differentiable at every point of $U$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaOptimisationSecondOrder1/Line.lean
+  declaration: Arche.Lessons.Astra.AnaOptimisationSecondOrder1.Line.criterion
+  scope: Full equivalence on any real normed space. Differentiate twice along each line, prove convexity iff all
+    line restrictions are convex, and use the cited one-dimensional criterion. No continuity of the second derivative
+    required.

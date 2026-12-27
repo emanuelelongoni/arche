@@ -1,0 +1,25 @@
+id: ana.linearise.critical
+kind: statement
+cluster: ana-linearise
+status: draft
+title: What the second derivative decides at a critical point
+gist: Where the derivative vanishes, the signs of the second derivative tell a lowest point, a highest point and a pass
+  apart, unless it vanishes in some direction.
+body: |-
+  Let $n\ge1$, let $U\subseteq\mathbb R^n$ be open, let $f:U\to\mathbb R$ be differentiable at every point of $U$, and let $Df$ be differentiable at $a\in U$. Suppose that $Df(a)=0$, and write $Q(h)=D^2f(a)(h,h)$.
+
+  (a) If $Q(h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$: there is $\delta>0$ with $f(x)>f(a)$ for all $x\in U$ with $0<|x-a|<\delta$.
+
+  (b) If $Q(h)<0$ for all $h\ne0$, then $f$ has a strict local maximum at $a$.
+
+  (c) If $Q$ takes a positive and a negative value, then $f$ has neither a local minimum nor a local maximum at $a$: every neighbourhood of $a$ contains points at which $f$ is larger than $f(a)$ and points at which it is smaller.
+
+  (d) If $f$ has a local minimum at $a$, then $Q(h)\ge0$ for all $h$. If it has a local maximum, then $Q(h)\le0$ for all $h$.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+requires:
+- atom: ana.linearise.symmetric
+  capability: read
+  reason: The second derivative as a bilinear map.

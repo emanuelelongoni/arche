@@ -1,0 +1,30 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two angles and a place
+  ask: 'How does one bring the hand to a place nearby without solving an equation for the angles? What is lazy about it?'
+  say: 'The derivative $A$ at the beginning tells how a small change of the angles moves the hand. So apply $A^{-1}$ to the
+    error of the hand, and change the angles by the result. Then do it again with the new error. It is lazy, because
+    $A^{-1}$ stays the matrix of the beginning, although the arm has moved on.'
+- part: Why the corrections come to rest
+  ask: 'Two things must hold in a ball around $a$ so that the corrections lead to a solution. Which are they, and where does
+    each come from?'
+  say: 'The step $S(x) = x + A^{-1}(y - f(x))$ must bring any two guesses closer by a fixed factor. This holds near $a$,
+    because $DS(a) = 0$ and $Df$ is continuous. And no guess may leave the ball. For this $y$ must be close enough to
+    $f(a)$. Then the closed ball is complete, and the guesses approach the only solution in it.'
+- part: The way back
+  ask: 'Nobody has a formula for the inverse $g$. How do we know its derivative all the same, and why must $Df(a)$ have an
+    inverse?'
+  say: 'Near a point where the continuously differentiable map $f$ has an invertible derivative, the inverse is
+    differentiable, and $Dg(f(x)) = Df(x)^{-1}$. If $g$ undoes $f$ near $a$ and is differentiable at $f(a)$, the chain
+    rule gives $Dg(f(a)) \circ Df(a) = 1$. So $Df(a)$ then has an inverse. The function $x^3$ has an inverse, but one
+    without a slope at $0$.'
+- part: Near the point, and no farther
+  ask: 'The derivative of a map of the plane has an inverse at every point. Why can the map still take a value twice?'
+  say: 'The theorem gives an inverse near each point, and says nothing about points far apart. The map $(e^x\cos y,\ e^x\sin
+    y)$ has the determinant $e^{2x}$, which is never $0$, and it winds every vertical line around a circle again and
+    again. On the line this cannot happen: a continuous slope without a zero keeps its sign.'
+- part: The stretched arm
+  ask: 'What goes wrong when the stretched arm should pull the hand back a little?'
+  say: 'There the determinant $\sin\beta$ is $0$, and at first order no angle moves the hand along the arm. For a small way
+    $\varepsilon$ towards the shoulder the elbow must turn by about $2\sqrt\varepsilon$, with both parts of the arm of
+    length $1$. For small $\varepsilon$ this is much more than $\varepsilon$, and no fixed factor bounds it. Outwards
+    there is no solution at all.'

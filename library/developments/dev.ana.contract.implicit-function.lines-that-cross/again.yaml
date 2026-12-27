@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Solved for what?
+  ask: 'Why is it not enough to ask whether the equation of a circle makes $y$ a function of $x$?'
+  say: 'One must say near which solution, and for which unknown. Near $(0, 1)$ the circle $x^2 + y^2 = 1$ gives $y$ as a
+    function of $x$. Near $(1, 0)$ it does not, but there it gives $x$ as a function of $y$.'
+- part: A small rectangle
+  ask: 'Let $F$ have continuous partial derivatives, with $F(a, b) = 0$ and $F_y(a, b) > 0$. Why is there exactly one
+    solution $y$ near $b$ for each $x$ near $a$?'
+  say: 'In a small rectangle around $(a, b)$ the derivative $F_y$ is positive, so $F$ goes strictly up on each vertical line.
+    If the rectangle is narrow enough, $F$ is negative on its lower side and positive on its upper side. A continuous
+    function skips no value, so there is a zero on each vertical line. It goes strictly up, so there is only one.'
+- part: Where the line crosses
+  ask: 'Where can a contour line of $F$ cross itself, if $F$ has continuous partial derivatives? Must it cross itself there?'
+  say: 'Only where $F_x$ and $F_y$ are both $0$. At every other point the line is, nearby, the graph of a differentiable
+    function over one of the axes, and such a graph does not cross itself. But it need not cross itself at a level
+    place. Near it the line may also be a single point, or go straight on, as for $y^3 - x^3 = 0$.'
+- part: Several unknowns
+  ask: 'There are $n$ equations for $n$ unknowns, and besides them $m$ parameters. How does the theorem on inverses help,
+    although there are too few equations?'
+  say: 'One adds equations that ask for nothing new: the map $\Phi(x, y) = (x, F(x, y))$ remembers the parameters. If $F$ is
+    continuously differentiable and $D_yF$ has an inverse at the known solution, then $D\Phi$ has one there too. So
+    $\Phi$ can be undone nearby, and its inverse takes $(x, 0)$ to $(x, g(x))$, where $g(x)$ is the solution.'
+- part: Roots that move
+  ask: 'Which real roots of a polynomial move fast if a coefficient changes a little, and what does the theorem say when two
+    roots meet?'
+  say: 'A root $r$ with $P''(r) \ne 0$ is, for coefficients close to the given ones, a differentiable function of them. It
+    moves with the last coefficient at the speed $-\frac1{P''(r)}$, so it is fast where the slope of $P$ is small.
+    Where two roots meet, $P''(r) = 0$, and the theorem says nothing.'

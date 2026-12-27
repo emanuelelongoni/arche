@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two parabolas
+  ask: 'From a point the ground goes up along every straight line, on both sides. Why can there still be lower places as near
+    as one likes?'
+  say: 'On each line the ground goes up for a stretch, but the stretch depends on the line and may have no common lower bound
+    greater than $0$. For $(y - x^2)(y - 2x^2)$ the stretches become shorter and shorter as the line turns towards the
+    $x$-axis. On the curve $y = \frac32x^2$ the ground goes down at once.'
+- part: A formula of second order
+  ask: 'The ground is level at $a$. Why is the first derivative not enough to compare heights near $a$, and what takes its
+    place?'
+  say: 'With $Df(a) = 0$ it says only that $f(a + h) - f(a)$ is small in comparison with $h$. If $f$ is differentiable near
+    $a$ and $Df$ is differentiable at $a$, one term more is known: $\frac12D^2f(a)(h, h)$, with an error that is small
+    even in comparison with $|h|^2$.'
+- part: A common stretch
+  ask: 'Let $Df(a) = 0$ and let $Q(h) = D^2f(a)(h, h)$ be positive for every $h \ne 0$ in $\mathbb R^n$. Why is it too quick
+    to say that the error is smaller than $Q(h)$, and what repairs it?'
+  say: 'The error is small in comparison with $|h|^2$, and $Q(h)$ might be much smaller than $|h|^2$ in some directions. But
+    the unit sphere of $\mathbb R^n$ is closed and bounded, so the continuous function $Q$ has a least value $m$ on
+    it, and $m > 0$. So $Q(h) \ge m|h|^2$ in all directions at once, and $a$ is a strict local minimum.'
+- part: How to see the signs
+  ask: 'Why do two positive entries $A$ and $C$ not make the form $As^2 + 2Bst + Ct^2$ positive? What must one look at?'
+  say: 'They only say that the form is positive on the two axes. Between the axes the mixed term can win, as in $s^2 + 4st +
+    t^2$ at $(1, -1)$. Completing the square shows that the form is positive for all $(s, t) \ne (0, 0)$ exactly if $A
+    > 0$ and $AC - B^2 > 0$.'
+- part: What the sphere has done
+  ask: 'Where does the test for a minimum use that there are only finitely many coordinates?'
+  say: 'For the least value of $Q$ on the unit sphere. With infinitely many coordinates $Q$ can be positive for each $h \ne
+    0$ and yet come as close to $0$ as one likes on unit vectors, as $\sum\frac{2h_n^2}n$ does. Then the point need
+    not be a minimum. There one must demand $Q(h) \ge m|h|^2$ with one number $m > 0$.'

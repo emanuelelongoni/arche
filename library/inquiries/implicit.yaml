@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: linkage
+  title: A machine that gets stuck
+  question: |-
+    Fix two points on a sheet of cardboard. Join them by three strips, one after the other, with pins that can turn. You have a chain of three bars between two fixed ends. A motor turns the first bar.
+
+    1. Choose the lengths. Write down the equations between the angles. How many unknowns are there, and how many equations? When does the angle of the first bar determine the positions of the others, for a small stretch of time?
+    2. In which positions does your answer fail? Describe them in words, as something that one can see on the machine. What happens there if the motor goes on, or if it turns back?
+    3. For which lengths can the first bar go round completely? Make a conjecture from drawings or from a model, and prove it.
+    4. Build it, from cardboard or on a screen, and follow one point of the middle bar. Where is its path smooth? Explain one place at which you were surprised.
+  good:
+    - "The condition of the theorem is calculated for this machine and then said in words, for example which bars lie on one line."
+    - "It is clear which positions are near each other, and which would need the machine to be taken apart."
+    - "The conjecture in the third part is about lengths alone, and it is tested with a chain for which it is just true and one for which it is just false."
+    - "It says what the theorem does not decide in the bad positions, and finds it out in another way."
+  note: |-
+    With one bar turned to a given angle, the end of the first bar and the second fixed point have a definite distance. The two other bars must bridge it. How many triangles have three given sides?
+  why: |-
+    *Geometry and analysis in one machine.* A position in which a derivative loses its inverse is a position in which a real machine jams, or may choose.
+- id: largest-box
+  title: The largest box from given edges
+  question: |-
+    You have $n$ rods of given lengths and lay them from one point in $n$-dimensional space. They span a box, in general a slanted one. When is its volume largest?
+
+    1. Do it for $n = 2$, with a picture and with a multiplier. Compare the two ways.
+    2. Let the rods be the columns of a matrix, and let all lengths be $1$. Find the derivative of the determinant with respect to one column. What do the multipliers tell you about the angles of the best box? Show that there is a best box, and look after the points at which the theorem says nothing.
+    3. Deduce an inequality between the determinant of a matrix and the lengths of its columns. When are both sides equal?
+    4. How large can the determinant of a matrix with $n$ rows be, if all entries are $1$ or $-1$? Find the best matrices for small $n$. For which $n$ can your bound be reached? Go as far as you can, and look for a pattern in the sizes.
+  good:
+    - "The existence of a best box is proved before anything is calculated."
+    - "The multipliers are found and also used: something is read off from their values."
+    - "The inequality is stated with its case of equality, and it is checked at a matrix with determinant $0$."
+    - "In the last part it is clear which answers come from a proof and which from a search."
+  note: |-
+    The determinant is linear in each column. So its derivative with respect to a column is a row of smaller determinants, and you have met it when you inverted a matrix.
+  why: |-
+    *Linear algebra through a best point.* That the best box has right angles is no surprise. That this gives an inequality for every matrix is one. Jacques Hadamard published it in 1893.
+- id: moving-curve
+  title: A curve that changes its shape
+  question: |-
+    Look at the curves $y^2 = x^3 - 3x + c$, one for each number $c$.
+
+    1. Draw them for a few values of $c$. For which $c$ is the whole curve smooth, in the sense that near each of its points it is the graph of a differentiable function over one of the axes?
+    2. At certain values of $c$ the shape changes. What happens there? Explain it once with the curve, once with the roots of a polynomial, and once as contour lines of a landscape.
+    3. Between two such values the curve moves, but its shape seems to remain the same. Say what this could mean exactly. Can you prove a part of it?
+    4. Invent another family of curves with a change that does not occur here, and find out where and how it happens.
+  good:
+    - "The three explanations in the second part are led back to one calculation."
+    - "In the third part there is a definition, and it is tested with two curves that should count as different."
+    - "The example in the last part is really new, and it is shown in what way."
+  note: |-
+    Every curve of the family is a contour line of one and the same function of $x$ and $y$.
+  why: |-
+    *Things change their shape only at special moments.* Between them the theorem of this inquiry carries every point along.

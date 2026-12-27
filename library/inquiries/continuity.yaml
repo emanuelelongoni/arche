@@ -1,0 +1,53 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: two-opinions
+  title: Half for me, half for you
+  question: |-
+    A long cake lies on the table, with cherries here and almonds there. Anna and Ben value its parts differently. Each of them has a function that says how much of the whole value lies to the left of a place $x$, and the two functions are continuous.
+
+    1. With one cut at the right place, Anna finds both pieces equally good. Ben then takes the piece that he likes better. Say exactly what each of them has got, and which theorem has been used.
+    2. Now both want *exactly* half, each in their own opinion. Show that one cut is not always enough. Then show that two cuts are enough, if one of them gets the piece in the middle and the other gets the two outer pieces. Look for a window that slides.
+    3. Replace the cake by a necklace that lies open on the table, with white and black beads, an even number of each. Two thieves want half of each colour. No bead is cut. Can one always do it with two cuts? There is no continuity here. What takes its place?
+    4. Go on as you like: three colours, three people, or a cake for which one of the functions jumps. Say what you can prove, and what you only believe.
+  good:
+    - "The function that must change its sign is written down, and its values at the two ends are calculated."
+    - "The case with beads has its own proof, with steps of a definite size, and does not appeal to the cake."
+    - "For the jump there is an example, and it says which sentence of the proof fails."
+    - "Proved and believed are kept apart."
+  note: |-
+    For the second part let the window begin at $x$ and hold half of the value for Anna. What does it hold for Ben if it begins at the left end, and what if it ends at the right end?
+  why: |-
+    *Analysis helps with counting.* The same idea, that a quantity cannot pass from below to above without meeting the value in between, works for whole numbers if they change in small enough steps.
+- id: bad-points
+  title: Order a set of bad points
+  question: |-
+    A customer names a set of points on the line and orders a function that is continuous at all other points and at none of these.
+
+    1. Deliver functions for these orders: a single point; all whole numbers; all points of $[0, 1]$; all fractions.
+    2. Do the same with an *increasing* function. Which of the four orders must you refuse? Say why.
+    3. Find an order that must be refused for every function, increasing or not, and prove that it must.
+    4. Write a price list: a rule that tells the customer beforehand which sets can be delivered. Prove as much of it as you can.
+  good:
+    - "Each function is given so exactly that one can decide at every point whether it is continuous there."
+    - "The refusals have proofs, and each of them says which property of the line it uses."
+    - "The rule in the last part is one sentence about the set alone, in which no function appears."
+  note: |-
+    Measure how bad a point is by a number, and ask what one can say about the set of all points at which this number is at least $\frac1n$.
+  why: |-
+    *From examples to a rule.* Any one function is easy to test. The question here is what all functions together can do.
+- id: same-temperature
+  title: The same on the other side
+  question: |-
+    On a circle around the earth there are always two opposite places with the same temperature.
+
+    1. Say what is assumed about the temperature, and prove it.
+    2. Are there always two places a *quarter* of the circle apart that have the same temperature? A tenth? For which parts of the circle is it true? Compare with the runner and her kilometres.
+    3. Replace the circle by another figure: a circle with one more road across it, a figure eight, a tree of roads, a sphere. Decide in each case what "opposite" could mean, and whether there must be two opposite places with the same temperature.
+    4. What did you need to know about these figures? Try to say it in one sentence that holds for all your positive cases.
+  good:
+    - "In the second part there is either a proof or a function for each fraction of the circle that is treated."
+    - "The meaning of *opposite* is chosen so that the question is neither trivial nor meaningless."
+    - "The last sentence speaks of the figure and of the map that leads to the opposite place, and not of temperatures."
+  note: |-
+    In the second part, integrate the difference of the temperatures at $x$ and at $x + s$ once around the circle.
+  why: |-
+    *Analysis and topology meet.* What stands between two values is the shape of the space on which the function lives.

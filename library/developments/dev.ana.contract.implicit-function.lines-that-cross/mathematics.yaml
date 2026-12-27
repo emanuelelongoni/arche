@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The solution has a slope
+  claim: >-
+    Let F be a real function on an open set of the plane, differentiable at (a,b) with partial derivatives p, q there and q /= 0. Let g be a real function defined
+    near a, continuous at a, with g(a) = b and F(x,g(x)) = 0 for all x near a. Then g is differentiable at a with slope -p/q.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Slope.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Slope.certificate
+    scope: "Differentiability of the continuous local solution and the partial derivative ratio using the two-stage remainder estimate."
+- id: m2
+  place: Where the line crosses
+  claim: >-
+    Let F(x,y) = x^3 + y^3 - 3xy. Both partial derivatives of F vanish exactly at (0,0) and (1,1), where F is 0 and -1. F(t,t) = 2t^3 - 3t^2 and F(t,-t) = 3t^2. Among
+    the points with F(x,y) = 0, x >= 0 and y >= 0 the largest y is the cube root of 4, taken only at x = cube root of 2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Folium.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Folium.certificate
+    scope: "Both stationary points and heights, the two diagonal sections and the uniquely attained maximum by compactness and the implicit function theorem."
+- id: m3
+  place: Several unknowns
+  claim: >-
+    Let F be a continuously differentiable map from an open subset of R^m x R^n to R^n, and let the part D_yF of its derivative at (a,b) be invertible. Then the derivative
+    of Phi(x,y) = (x,F(x,y)) at (a,b) is invertible with inverse (s,u) -> (s, D_yF^{-1}(u - D_xF s)).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Block.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Block.certificate
+    scope: "Block derivative and explicit continuous linear inverse in arbitrary real normed spaces, needing differentiability only at the point."
+- id: m4
+  place: Roots that move
+  claim: >-
+    For c = 6 the roots of t^3 - 7t + c are 1, 2, -3. There are differentiable functions r1, r2, r3 near 6 with these values at 6, giving roots of t^3 - 7t + c, with
+    derivatives 1/4, -1/5, -1/20 at 6. For c = 6.1 the roots lie within 0.0001 of 1.0255, 1.9795, -3.0050.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Cubic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Cubic.certificate
+    scope: "All three real roots and local differentiable branches at six, their derivatives, and exhaustive root enclosures at 6.1 within the stated tolerance."
+- id: m5
+  place: Roots that move (in general)
+  claim: >-
+    Let n >= 1, let P(t) = t^n + c_{n-1}t^{n-1} + ... + c_0 have real coefficients, P(r) = 0 and P'(r) /= 0. Then there is a differentiable real function of the coefficients,
+    near the given ones, that is r at the given ones and always a root; its partial derivative with respect to c_k at the given coefficients is -r^k / P'(r).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Polynomial.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Polynomial.certificate
+    scope: "A differentiable local real root for every simple real root of a monic polynomial, with its derivative in each coefficient direction."
+- id: m6
+  place: Roots that move (the meeting)
+  claim: >-
+    Let t0 = sqrt(7/3) and c0 = 7 t0 - t0^3 = (14/3) t0. For t = t0 + u the number e = c0 - (7t - t^3) is 3 t0 u^2 + u^3. For c > c0 the polynomial t^3 - 7t + c has
+    exactly one real root. If u(e) > 0 is the solution near 0 for small e > 0, then u(e)/sqrt(e/(3 t0)) tends to 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Meeting.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Meeting.certificate
+    scope: "Exact critical parameter, shifted cubic identity, one real root above the threshold, and positive branch existence, uniqueness and square-root asymptotics."
+- id: m7
+  place: Three fractions that do not cancel
+  claim: >-
+    Let F be continuously differentiable near a point of R^3 at which F = 0 and no partial derivative vanishes. Let x(y,z), y(x,z), z(x,y) be the implicit functions
+    near this point. Then at the point the product of dx/dy, dy/dz and dz/dx is -1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Fractions.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Fractions.certificate
+    scope: "Three partial derivative ratios and their product for any continuous local implicit branches at a differentiability point, including the xy=z test."
+- id: m8
+  place: Eigenvalues that move
+  claim: >-
+    There is no real function l defined near (0,0) in the plane, differentiable at (0,0), such that l(s,t) is an eigenvalue of the matrix with rows (s,t), (t,-s)
+    for all (s,t) near (0,0).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross1/Eigen.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Eigen.certificate
+    scope: "No local differentiable eigenvalue selection at the origin, from the matrix determinant and a nonzero direction in the derivative kernel."

@@ -1,0 +1,22 @@
+id: ana.contract.lagrange-several
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Lagrange multipliers for several conditions
+gist: At a best point under several conditions the derivative of the function is a combination of the derivatives of
+  the conditions.
+body: |-
+  Let $m,n\ge1$, let $U\subseteq\mathbb R^n$ be open, and let $f,g_1,\ldots,g_m:U\to\mathbb R$ be continuously differentiable. Let $a\in U$ be a point with $g_1(a)=\cdots=g_m(a)=0$ at which the linear maps $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent. Suppose that $f(a)$ is the largest or the least value of $f$ on the set of all $x\in U$ with $g_1(x)=\cdots=g_m(x)=0$. Then there are unique real numbers $\lambda_1,\ldots,\lambda_m$ with
+  $$Df(a)=\lambda_1\,Dg_1(a)+\cdots+\lambda_m\,Dg_m(a).$$
+source:
+  path: docs/proposals/levels/designs/implicit.yaml
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the derivative as a linear map.
+relations:
+- relation: generalises
+  target: ana.contract.lagrange
+  reason: There one condition is given, and independence of one derivative means that it is not zero.

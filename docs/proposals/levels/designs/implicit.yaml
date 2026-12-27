@@ -9,6 +9,7 @@ readings:
   - id: what-invertible-derivative-give
     question: What does an invertible derivative give?
     role: spine
+    exists: dev.ana.contract.inverse-function.arm-and-elbow
     answer: >-
       An inverse of the map near the point, and it is differentiable as well. To solve $f(x)=y$ for $y$ near $f(a)$ begin with a guess $x$, look at the error $y-f(x)$, and correct the guess by $Df(a)^{-1}$ of the error. The derivative at the one point $a$ is good enough for all corrections nearby, since the derivative changes little there. So the correction is a contraction, and it has exactly one fixed point. The inverse has the inverse derivative.
       All this holds near the point only. A map of the plane can have an invertible derivative everywhere and still take the same value again and again.
@@ -46,6 +47,7 @@ readings:
   - id: when-equation-solvable
     question: When does an equation make one unknown a function of the others?
     role: spine
+    exists: dev.ana.contract.implicit-function.lines-that-cross
     answer: >-
       Near a solution, if the derivative in that unknown is not zero, and for several unknowns if the derivative in them can be inverted. In the plane one sees it: just above the solution the function is positive, just below it is negative, and this remains so a little to the side. In general one adds the parameters to the values and inverts the larger map. The solution is a differentiable function of the parameters, and one finds its derivative by differentiating the equation. So the simple roots of a polynomial move smoothly
       with its coefficients, and the contour lines of a landscape are smooth curves except at the heights of peaks, pits, passes and other points where the ground is level.
@@ -79,6 +81,7 @@ readings:
   - id: what-best-point-on-surface
     question: What is a best point on a surface?
     role: spine
+    exists: dev.ana.contract.lagrange.price-of-a-fence
     answer: >-
       A point at which the derivative of what one wants to make large is a multiple of the derivative of the condition. Otherwise one could prescribe the two values near the point independently, keep the condition, and do better. The factor is Lagrange's multiplier, and it is a price: it says how much more one would gain if the condition were relaxed a little. This test finds candidates only. That there is a best point must come from elsewhere, and points where the derivative of the condition vanishes must be looked at separately.
       If the conditions are inequalities, each price is at least zero, and it is zero for a condition that is not used up. For convex functions the test then also suffices.
@@ -96,14 +99,10 @@ readings:
       implicit/when-equation-solvable: The points that satisfy the condition form a smooth curve or surface where the derivative of the condition is not zero.
       continuity/what-closed-interval-give: Why a largest value exists; for more variables the same is true on closed bounded sets.
       positive-weights/when-does-wall-fit: A wall between two convex sets gives the prices when the conditions are inequalities.
-    atoms: [ana.contract.lagrange, ana.optimisation.kkt]
-    missing:
-      - kind: statement
-        what: Let $f$ and $g_1,\ldots,g_m$ be continuously differentiable on an open set of $n$-space, and let $f(a)$ be the largest or the least value of $f$ on the set where all $g_i$ vanish. If the derivatives $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $Df(a)$ is a linear combination of them
-        why: The library has one condition only. With several, one sees what the linear dependence means, and the proof is the same with a map to a space of dimension $m+1$.
+    atoms: [ana.contract.lagrange-several, ana.optimisation.kkt, ana.contract.lagrange]
     shows:
       terms: [ana.contract.total-derivative]
-      proofs: [ana.contract.lagrange.proof, ana.optimisation.kkt.proof]
+      proofs: [ana.contract.lagrange-several.proof, ana.contract.lagrange.proof, ana.optimisation.kkt.proof]
       examples: [ana.contract.eg-lagrange]
     leads:
       spectral/why-has-symmetric-matrix-orthonormal: On the sphere the condition for the largest value of $\langle Ax,x\rangle$ is $Ax=\lambda x$. The multiplier is an eigenvalue.

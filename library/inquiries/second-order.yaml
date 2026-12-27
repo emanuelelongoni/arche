@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: two-hollows
+  title: Two hollows and no pass
+  question: |-
+    On a road there is always a summit between two hollows. In a country one expects at least a pass. Look at
+    $$f(x, y) = (x^2 - 1)^2 + (x^2y - x - 1)^2 .$$
+
+    1. Find all level places. What sort of places are they?
+    2. Let the water rise in one of the hollows. Up to which height does it stay there? Find ways from the one hollow to the other whose highest point is as low as you can make it. Is there a best way?
+    3. Which property of a landscape would guarantee that there is a third level place? Make a conjecture, and look for the point at which a proof has to be careful.
+    4. Somebody says that this contradicts the count of pits, passes and peaks. Answer them.
+  good:
+    - "It is proved, and not only seen in a picture, that there are no other level places."
+    - "The ways between the hollows are given by formulas, or the bound for their heights has a proof."
+    - "The condition in the third part excludes this landscape, and it is said how."
+    - "The answer to the last part names the assumption that does not hold here."
+  note: |-
+    Where the derivative with respect to $y$ is $0$, one of two simple things must be true.
+  why: |-
+    *What is missing is at infinity.* On a closed and bounded set a best point cannot escape. In the open country the best way over the hill can.
+- id: meeting-place
+  title: Where shall we meet?
+  question: |-
+    Friends live at $n$ points of the plane. They look for a meeting place for which the sum of all ways is as short as possible.
+
+    1. Show that the sum of the distances is a convex function. When is there exactly one best place? Treat the case in which all live on one road separately.
+    2. Characterise the best place, first if nobody lives there, then if somebody does. Say it also with strings and weights.
+    3. Somebody proposes this method. Take any place, and calculate the mean of the points of the friends, but give a friend who is near a larger weight, namely one divided by the distance. Go to this mean, and repeat. Try it. Why could it work? Does the sum become smaller in each step? What can go wrong?
+    4. Now the friends want something else: that the *longest* way is as short as possible, or the sum of the squares. How do the best places differ, and which wish would you call fair? Invent a map on which the three places are far apart.
+  good:
+    - "Existence, uniqueness and the description of the best place are three separate statements with three proofs."
+    - "The balance at a place where somebody lives is an inequality and not an equation."
+    - "The method is tested with a start for which it fails or becomes slow."
+    - "In the last part a reason is given for each opinion about what is fair, and it is kept apart from what is proved."
+  note: |-
+    For the third part: compare each distance $d$ with $\frac{d^2}{2d_0} + \frac{d_0}2$, where $d_0$ is the old distance of the same friend. When are the two equal?
+  why: |-
+    *A question of geometry, answered by a shape.* No formula gives the best place in general. That there are no false solutions is what makes a simple method possible.
+- id: count-elsewhere
+  title: Counting on other surfaces
+  question: |-
+    Pits minus passes plus peaks is the same for all landscapes on one surface made of triangles.
+
+    1. Build a surface with two holes from triangles, on paper or in clay, and find its number in two ways: by counting corners, edges and triangles, and by letting water rise. What number do you expect for $g$ holes? How many passes must every landscape have there?
+    2. Take a surface with a border, for example a disc or a strip of paper whose ends are glued together with a half turn. What must be changed in the proof at the corners of the border? Find a correct count.
+    3. An archipelago has several islands, and some of them have lakes with islands in them. Find a law for its summits, passes and hollows.
+    4. Take a real map with contour lines, of a region that you know. Count. Does it come out? Explain what is missing at the border of the map and at the level stretches.
+  good:
+    - "The two ways in the first part are carried out independently of each other."
+    - "For the border there is a rule for each kind of corner, and the rule is proved with the ring of its neighbours."
+    - "The law for the archipelago is tested with a small example that is not covered by the case of one island."
+    - "The real map is treated honestly: what does not fit is reported and not argued away."
+  note: |-
+    At a corner of the border the neighbours do not form a ring but a path. Count again what comes in when the water arrives.
+  why: |-
+    *Topology that one can check with a map.* The surface decides what the sum must be. The country decides only how it is shared out.

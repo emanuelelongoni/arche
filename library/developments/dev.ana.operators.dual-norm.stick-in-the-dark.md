@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-measurements-see" of the inquiry "operators" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.operators.dual-norm.stick-in-the-dark/checks/
 mathematics: dev.ana.operators.dual-norm.stick-in-the-dark/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -12,6 +13,8 @@ Somewhere in a dark room there is a stick. You cannot see it, but you may ask fo
 
 [^shadow]: ![shadow]
   One stick and, in red, its shadows on three rails.
+
+::live ana-operators/dark
 
 You turn the rail and take the longest shadow. When the rail is parallel to the stick, the shadow shows the full length.
 
@@ -36,6 +39,8 @@ In the second case $\|x\| = 7$, and $f(a, b) = a - b$ shows $7$. It is honest, b
 :::
 
 In the plane one can see such a measurement. If $f \ne 0$, all places where $f$ shows $1$ form a line. Honest means: this line does not cut into the inside of [the ball of all vectors of length at most $1$][^touch]. And an honest $f$ shows the full length of $x$ if the line meets the ball at the point in the direction of $x$.
+
+::live ana-operators/touch
 
 [^touch]: ![touch]
   The ball for the largest size of an entry is a square. The red line, on which $f$ shows $1$, runs along a side. The point in the direction of $x$ lies on it. At a corner there are many such lines.
@@ -77,6 +82,8 @@ For the first part look at $u + ty$ with $t > 0$ and with $t < 0$, and divide by
 
 The heart is the second part, and it is nothing but the triangle inequality. The way from $u$ to $-v$ does not become shorter by a detour over $y$.
 
+::live ana-operators/touch show=extend
+
 In a space without a finite basis finitely many steps from the line of $x$ never reach every vector, and in general not even an infinite sequence of steps is enough. For such spaces there is a theorem which we take over without a proof. It takes our step, and repeats it with [the axiom of choice][^choice] until no direction is left.
 
 [^choice]: It also gives [every vector space a basis](/read/dev.lin.bases.existence.always-a-basis). In general nobody can write the extension down.
@@ -104,6 +111,12 @@ No honest measurement shows more than $\|x\|$, so the second point follows from 
 There are two sentences here that look like mirror images. For a vector $x$ we look for the measurement that shows the most. For a measurement $f$ we look for the vector on which it shows the most:
 
 $$\|x\| = \max_{\|f\| \le 1}|f(x)|, \qquad \|f\| = \sup_{\|x\| \le 1}|f(x)| .$$
+
+:::aloud
+$\sup_{\|x\| \le 1}|f(x)|$ | the supremum of the absolute value of f of x, over all x of norm at most one
+$V^*$ | V star
+$V^{**}$ | V double star
+:::
 
 On the left stands a maximum. The best measurement exists.
 

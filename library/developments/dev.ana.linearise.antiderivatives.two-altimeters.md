@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-same-derivative-means" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.antiderivatives.two-altimeters/checks/
 mathematics: dev.ana.linearise.antiderivatives.two-altimeters/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,6 +43,11 @@ Let $U$ be an open part of a normed space $V$, and let $f$ be a map from $U$ to 
 - Let the segment from $a$ to $b$ lie in $U$, and let $\|Df(x)\| \le M$ for all $x$ on it. Then $\|f(b) - f(a)\| \le M\,\|b - a\|$.
 - If $\|Df(x) - A\| \le M$ on this segment for one bounded linear map $A$, then $\|f(b) - f(a) - A(b - a)\| \le M\,\|b - a\|$.
 - If $U$ is [connected][^connected] and $Df(x) = 0$ for all $x$ in $U$, then $f$ is constant.
+:::
+
+:::aloud
+$\|Df(x) - A\| \le M$ | the norm of D f of x minus A is at most M
+$\|f(b) - f(a)\|$ | the norm of f of b minus f of a
 :::
 
 [^connected]: One piece: $U$ is not made of two non-empty open parts without a common point.
@@ -91,6 +97,8 @@ So two maps with the same derivative differ by a constant [*on each piece*][^pie
 
 [^pieces]: A *piece* of an open $U$ is an open and connected part of $U$, not empty, that is not contained in a larger one of this kind. Each point of $U$ lies in exactly one piece.
 
+::live ana-linearise/two-pieces
+
 ::drills pieces
 
 ## One value is enough
@@ -116,6 +124,11 @@ And what everybody agrees on, whichever origin they have chosen, are the climbs 
 
 $$\int_x^yg(t)\,dt = f(y) - f(x) .$$
 
+:::aloud
+$\int_x^yg(t)\,dt$ | the integral from x to y of g of t, d t
+$\ln|x|$ | the natural logarithm of the absolute value of x
+:::
+
 [^number]: On the line the linear map $g(t)$ multiplies by a number, and this number is again called $g(t)$. If $g$ is not continuous, the integral need not exist.
 
 The left side does not know about any choice. On the right each choice gives the same.
@@ -140,6 +153,8 @@ Both cannot be true. There is no such function. Its hills would be like [the sta
 
 [^stairs]: M. C. Escher drew them, after an idea of L. S. and R. Penrose. Second derivatives will give a first test for whether a prescribed rule can be a derivative.
 
+
+::live ana-linearise/roads
 
 So before one looks for an antiderivative in the plane, one should ask whether different routes give the same difference.
 

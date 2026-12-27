@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-linear-maps-continuous" of the inquiry "operators" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.operators.bounded.hairs-breadth/checks/
 mathematics: dev.ana.operators.bounded.hairs-breadth/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -17,6 +18,8 @@ By how much can each of the three numbers change? Answer in one line for each in
 :::
 
 The height changes by a hair's breadth at most, and so does the area, because the interval has the length $1$. But [the slope can be anything][^hair]. Whoever adds $\tfrac{x^n}{n}$ to a curve raises it nowhere by more than $\tfrac1n$, and yet the slope at $x = 1$ grows by $1$. Add a thousand times as much with a very large $n$, and the slope grows by $1000$, still within a hair's breadth.
+
+::live ana-operators/instruments
 
 [^hair]: ![hair]
   Two curves that are close to each other everywhere. At the right end the light one is flat, and the dark one is steep.
@@ -36,6 +39,11 @@ A linear map cannot treat them in another way. A long vector is a multiple of a 
 
 :::atom ana.operators.bounded | A factor for all vectors
 A linear map $T : V \to W$ between normed spaces is *bounded* if there is a number $C \ge 0$ with $\|Tx\| \le C\,\|x\|$ for all $x$ in $V$. The least such number is its *norm* $\|T\|$. It is the least upper bound of the lengths $\|Tx\|$ of the images of all $x$ with $\|x\| \le 1$.
+:::
+
+:::aloud
+$T : V \to W$ | T, from V to W
+$\|Tx\| \le C\,\|x\|$ | the norm of T x is at most C times the norm of x
 :::
 
 The two descriptions agree, because $\frac x{\|x\|}$ has the length $1$ if $x \ne 0$. A number that bounds the images of the vectors of length $1$ is a factor for all.
@@ -88,6 +96,8 @@ So every row wants its own signs, and the row with the largest sum of absolute v
 
 ::drills matrix
 
+::live ana-operators/stretch
+
 ## It depends on what you call near
 
 Now look at the three instruments again, and measure the distance of two curves in another way: by the area between them. [Curves with a small area][^spikes] can be high at one place.
@@ -108,6 +118,8 @@ Give the reason for "no factor" at the height, if the area is the length.
 +++
 The curves $x^n$, for growing $n$. Their length is $\tfrac1{n + 1}$, and the instrument shows $1$ for all of them. A factor $C$ would have to satisfy $1 \le \tfrac C{n + 1}$ for all $n$.
 :::
+
+::live ana-operators/instruments show=near
 
 This has a consequence that one feels before one can say it. Think of [the evenings with a dimmer][^dimmer], where the area between two curves was the distance. We added the switch and everything else that was missing. What light has such a new point *at one moment*? There is no way to say it with limits. Evenings with the same limit may show quite different lights at this moment, for the height at a moment is not continuous for this distance. The area can be continued to the new points.
 
@@ -164,6 +176,8 @@ In general, if $f$ has no factor, there are vectors $y_n$ with $\|y_n\| < \tfrac
 $$f\bigl(x - f(x)\,y_n\bigr) = f(x) - f(x) \cdot 1 = 0 ,$$
 and $x - f(x)\,y_n$ is closer to $x$ than $\frac{|f(x)|}n$, if $f(x) \ne 0$. (If $f(x) = 0$, there is nothing to do.)
 :::
+
+::live ana-operators/instruments show=flat
 
 So the solutions of this one equation lie close to *every* point of the space. No ball, however small, is free of them. And yet they are not everything. One cannot draw such a "plane".
 

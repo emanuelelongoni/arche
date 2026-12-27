@@ -5,6 +5,7 @@ status: draft
 commission: the reading "enough-to-check-axes" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.partials.fog-on-the-mountain/checks/
 mathematics: dev.ana.linearise.partials.fog-on-the-mountain/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -27,6 +28,11 @@ The walks have measured two slopes. For a map $f$ from an open part of the plane
 $$\begin{aligned}\partial_xf(a, b) &= \lim_{t \to 0}\frac{f(a + t, b) - f(a, b)}t ,\\ \partial_yf(a, b) &= \lim_{t \to 0}\frac{f(a, b + t) - f(a, b)}t ,\end{aligned}$$
 
 if these limits exist. They are called the *partial derivatives*. To find $\partial_xf$ one treats $y$ as a fixed number. Then only one variable is left.
+
+:::aloud
+$\partial_xf(a, b)$ | the partial derivative of f with respect to x, at a, b
+$Df(a, b)(h, k)$ | D f at a, b, applied to h, k
+:::
 
 If $f$ [is differentiable][^derivative] at $(a, b)$, the two walks tell everything about the derivative. For the derivative is a linear map, and [a linear map is known by what it does to a basis][^basis]:
 
@@ -112,6 +118,8 @@ $\frac{f(t, y) - f(0, y)}t = \frac{y}{t^2 + y^2} \to \frac1y$. So $\partial_xf(0
 :::
 
 The test is enough, but [it is not necessary][^sine]. If the partial derivatives exist at the point, but the test fails, it decides nothing, and one may have to go back to the definition.
+
+::live ana-linearise/fog
 
 [^sine]: Already on the line: $x^2\sin\frac1x$, with the value $0$ at $0$, has the slope $0$ at $0$ and the slope $2x\sin\frac1x - \cos\frac1x$ at every $x \ne 0$. This has no limit for $x \to 0$.
 

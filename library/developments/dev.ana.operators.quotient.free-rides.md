@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-if-subspace-counts-as-zero" of the inquiry "operators" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.operators.quotient.free-rides/checks/
 mathematics: dev.ana.operators.quotient.free-rides/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,11 +32,19 @@ $$\|x + U\| = \inf_{u \in U}\ \|x - u\| .$$
 
 [^norm]: [A norm](/read/dev.ana.near.unit-ball.no-dents) $\|x\|$, and the distance $\|x - y\|$.
 
+:::aloud
+$x + U$ | x plus U
+$\inf_{u \in U}\ \|x - u\|$ | the infimum, over all u in U, of the norm of x minus u
+$V/U$ | V modulo U
+:::
+
 This is the distance of $x$ from $U$. We write *inf*, the greatest lower bound, because we do not know whether there is a shortest vector. That will matter.
 
 For the house at $(1, 3)$ it depends on how one walks. Straight across, the shortest walk is $\sqrt5$. Along the grid the length of $(a, b)$ is $|a| + |b|$, and here it is best to get off at $(1, \tfrac12)$ and to go straight north, by $\tfrac52$. If one could walk in both directions at the same time, with the larger of $|a|$ and $|b|$ as length, $\tfrac53$ would be enough. (You can check all three in *One equation* below.)
 
 ::drills tram
+
+::live ana-operators/tram
 
 Is this a length for the classes? Let us look at the three laws.
 
@@ -78,6 +87,8 @@ In the space of all bounded lists, with the least upper bound of the $|x_n|$ as 
 :::
 
 So let now $U$ be the space of all lists with $x_n \to 0$. What is the length of a class? The first million entries say nothing, for they can be changed for nothing. A single large entry says nothing. What remains is [the greatest height][^fade] to which the sizes $|x_n|$ come back again and again, as closely as one likes. (It is called the *upper limit* of the $|x_n|$. You can prove this in the problem *What remains of a list*.)
+
+::live ana-operators/tail
 
 [^fade]: ![fade]
   A list with a wild beginning. The strip reaches equally far up and down from $0$, and this is the length of the class. The dots come back to its edges again and again.

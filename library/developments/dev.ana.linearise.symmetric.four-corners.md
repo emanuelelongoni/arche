@@ -5,6 +5,7 @@ status: draft
 commission: the reading "first-this-then-that" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.symmetric.four-corners/checks/
 mathematics: dev.ana.linearise.symmetric.four-corners/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -20,6 +21,8 @@ An adult pays more than a child: $1$ more on the short trip, and $4$ more on the
 Now read the table the other way. A long trip costs more than a short one: $3$ more for a child, and $6$ more for an adult. So for an adult the surcharge for the long trip is higher by $3$.
 
 Both times $3$. Try it with other prices.
+
+::live ana-linearise/prices
 
 :::write guess line
 Do the two ways always give the same? Now let the steps from child to adult and from short to long become smaller and smaller, and ask for slopes instead of surcharges. Will the two ways still give the same?
@@ -37,6 +40,12 @@ $$\Delta(h, k) = f(a + h + k) - f(a + h) - f(a + k) + f(a) .$$
 
 [^corners]: ![corners]
   The same four numbers with the same signs. In red the sides along which one subtracts first: on the left the sides $h$, on the right the sides $k$.
+
+:::aloud
+$\Delta(h, k)$ | delta of h and k
+$\partial_y\partial_xf$ | the partial derivative with respect to y of the partial derivative of f with respect to x
+$D^2f(a)(h, k)$ | D two f at a, applied to h and k
+:::
 
 If $h$ and $k$ are exchanged, only the two middle terms change places. So for finite steps the order never matters.
 
@@ -67,6 +76,8 @@ Where did the equality get lost? Take the corner $a = (0, 0)$ and the steps $(h,
 $$\frac{\Delta}{hk} = \frac{h^2 - k^2}{h^2 + k^2} .$$
 
 For $\partial_y\partial_xf$ one lets $h$ go to $0$ first. This gives $-1$. For $\partial_x\partial_yf$ one lets $k$ go first, and this gives $1$. The four corners do not mind the order. But [two limits do][^syrup].
+
+::live ana-linearise/order
 
 [^syrup]: [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water) There, too, a quotient of this kind gave one value in one order and another in the other.
 
@@ -166,6 +177,8 @@ For the second part calculate the velocity of $u(t) = f(\cos t, \sin t)$ with th
 2. The velocity of the point is $(-\sin t, \cos t)$, so $u'(t) = \sin^2t + \cos^2t = 1$. So $f$ would grow by $2\pi$ on the way round.
 3. But the way ends where it began, and there $f$ has only one value. So there is no such $f$, although $g$ passes the test. On the plane without $(0, 0)$ and without the negative half of the $x$-axis the angle between $-\pi$ and $\pi$ has the derivative $g$. For $x > 0$ it is $\arctan\frac yx$, and one can calculate the derivative from this. For $y > 0$ use $\frac\pi2 - \arctan\frac xy$, and for $y < 0$ use $-\frac\pi2 - \arctan\frac xy$. The test sees each point and its neighbourhood. [It does not see the hole.](/atom/ana.forms.false-exact.witness)
 :::
+
+::live ana-linearise/roads show=hole
 
 :::write diagonal proof | The diagonal knows everything
 For vectors $h$ and $k$ of a real vector space let $B(h, k)$ be a vector of a second one, linear in $h$ and in $k$.

@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Honest measurements
+  ask: What is an honest measurement, and what does one that shows the full length of $x$ look like in the plane?
+  say: It is a linear map $f$ to the numbers with $\|f\| \le 1$, so it never shows more than the length. In the plane, for $f \ne 0$,
+    the places where $f$ shows $1$ form a line that does not cut into the inside of the ball of radius $1$. It shows the full length
+    of $x$ if the line meets the ball at the point in the direction of $x$.
+- part: One direction at a time
+  ask: Why can an honest measurement always be extended by one more direction?
+  say: The value for the new vector must lie above some numbers and below others. By the triangle inequality none of the first is larger
+    than any of the second, because a detour is never shorter. Since the real numbers have no holes, there is a number between them.
+- part: The other way round
+  ask: For a vector there is always a best measurement. Is there always a best vector for a measurement?
+  say: No, not even in a complete space. On the sequences that go to $0$, with the largest size of an entry as length, $f(x) = \frac{x_1}2
+    + \frac{x_2}4 + \cdots$ has the norm $1$. To show $1$ all entries would have to be $1$, or all $-1$, and such a sequence does not
+    go to $0$.
+- part: Measuring the measurements
+  ask: How does a normed space sit inside the space of measurements of its measurements, and what does one gain?
+  say: The vector $x$ becomes the rule that shows $f(x)$ for each $f$. This rule has the norm $\|x\|$, because the best measurement
+    of $x$ exists. So lengths are kept. $V^{**}$ is always complete, so the limits of the copy of $V$ in it form a completion of $V$.
+- part: Backwards
+  ask: Why does $T^*$ have the same norm as $T$? Which half is not obvious?
+  say: '$g(Tx)$ is one number with two readings: $g$ measures $Tx$, and $T^*g$ measures $x$. This gives $\|T^*\| \le \|T\|$ at once.
+    For the other half one needs an honest $g$ that shows the full length of $Tx$.'

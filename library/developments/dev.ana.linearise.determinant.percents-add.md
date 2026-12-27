@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-volume-begins-to-change" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.determinant.percents-add/checks/
 mathematics: dev.ana.linearise.determinant.percents-add/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,6 +32,8 @@ The entries $b$ and $c$ do not appear at the first power. Each of them alone mak
 :::
 
 [Two thin strips][^strips] are added at the sides, and a tiny piece at the corner. The sum $a + d$ of the entries on the diagonal is the *trace* of $H$.
+
+::live ana-linearise/stream
 
 [^strips]: ![strips]
   The unit square and its image under $1 + tH$. In red the two strips that count. For small $t$ neither the corner nor the leaning counts.
@@ -85,6 +88,12 @@ Let $V$ be a vector space of finite dimension $n \ge 1$ over the real or the com
 - For every linear map $A : V \to V$ we have $\det(e^A) = e^{\operatorname{tr}A}$.
 :::
 
+:::aloud
+$\operatorname{tr}H$ | the trace of H
+$D\det(A)H$ | D det of A, applied to H
+$\det(e^A)$ | the determinant of e to the A
+:::
+
 The third point is about the drop of ink, after ten minutes. We prove it now.
 
 ## The drop in the stream
@@ -112,6 +121,8 @@ For the second part use the second point of the statement. The inverse of $e^{tA
 [^constant]: [How far apart can two maps with the same derivative be?](/read/dev.ana.linearise.antiderivatives.two-altimeters)
 
 So one number, the trace, decides about the volume. For the drop of ink $A = \begin{pmatrix}0.01 & k\\0 & -0.01\end{pmatrix}$, where $k$ says how strong the push is. The trace is $0.01 - 0.01 = 0$ [per second][^drop]. So its area does not only begin with the rate $0$. It is the same after ten minutes, and after an hour, however long and thin the thread has become.
+
+::live ana-linearise/stream show=stream
 
 [^drop]: ![drop]
   The drop at three times, from left to right. It is stretched, squeezed and slanted, and its area stays the same. (Here the stretching is much stronger than $1$ percent.)

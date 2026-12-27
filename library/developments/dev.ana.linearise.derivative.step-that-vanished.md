@@ -5,6 +5,7 @@ status: draft
 commission: the reading "slope-becomes-map" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.derivative.step-that-vanished/checks/
 mathematics: dev.ana.linearise.derivative.step-that-vanished/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -38,6 +39,8 @@ $SH = \begin{pmatrix}p & q\\-r & -s\end{pmatrix}$ and $HS = \begin{pmatrix}p & -
 
 So no single number tells us what happens at $S$, and [no single matrix][^left] by which one could multiply $H$ on the left. The answer is a *rule* that takes each step to a step: $H \mapsto AH + HA$. This rule is linear in $H$. That is what takes the place of the slope.
 
+::live ana-linearise/own-step
+
 [^left]: Suppose that $MH = SH + HS$ for all $H$. For $H = 1$ this gives $M = 2S$. But then no step except $0$ would vanish, for $2S$ is invertible.
 
 :::atom ana.linearise.derivative | The derivative is a linear map
@@ -46,6 +49,13 @@ Let $V$ and $W$ be normed spaces, both real or both complex. Let $f$ be a map to
 $$f(a + h) = f(a) + Ah + r(h) ,$$
 
 where the error $r(h)$ is small even in comparison with the step: $\frac{\|r(h)\|}{\|h\|} \to 0$ as $h \to 0$. The map $A$ is called the *derivative* of $f$ at $a$, and one writes $Df(a)$ for it.
+:::
+
+:::aloud
+$H \mapsto AH + HA$ | H goes to A H plus H A
+$\|h\|$ | the norm of h
+$Df(a)$ | D f of a
+$Df(a)h$ | D f of a, applied to h
 :::
 
 For the square of a matrix [this is satisfied][^matrixnorm]: $H \mapsto AH + HA$ is linear, and the error $H^2$ has at most the length $\|H\|^2$.
@@ -93,6 +103,8 @@ But the points of the wall come as close to $0$ as one likes, and there the heig
   Seen from above: in red the foot of the wall, with a gap at $0$, and some lines through $0$. The flatter the line, the sooner it meets the wall. The two axes never do.
 
 For each direction there is a safe distance. But it becomes smaller and smaller as the line turns towards the horizontal axis. The definition of the derivative asks, for each bound on the error, for *one* safe distance that serves all directions of length $1$. It is [the promise that we know][^pace], again.
+
+::live ana-linearise/wall
 
 [^pace]: The quotients must settle at one pace for all directions of length $1$. [May one differentiate a limit?](/read/dev.ana.exchange.derivative.stairs-and-diagonal)
 
@@ -165,6 +177,8 @@ That it *is* differentiable [must be checked][^inverse], for we have only calcul
 [^inverse]: For small $H$ the matrix $A + H$ is invertible, too, and [the inverse is continuous](/atom/ana.contract.perturbation). Moreover $(A + H)^{-1} - A^{-1} + A^{-1}HA^{-1} = \bigl(A^{-1} - (A + H)^{-1}\bigr)HA^{-1}$, as one sees by multiplying with $A + H$ on the left. The bracket goes to $0$ with $H$. So the error is small in comparison with $\|H\|$. The same holds for [bounded linear maps](/atom/ana.linearise.eg-inverse) of a complete normed space to itself that have a bounded inverse.
 
 ::drills rules
+
+::live ana-linearise/own-step show=inverse
 
 :::recall guess
 The slope of squaring at $S$ is the linear map $H \mapsto SH + HS$. It takes some steps to $0$ and doubles the size of others.

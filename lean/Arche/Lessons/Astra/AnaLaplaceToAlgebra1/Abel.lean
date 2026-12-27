@@ -195,12 +195,184 @@ theorem s2 (hf : Admissible H f) :
       IntegrableOn (fun h => A f h * q (y-h)) (Ioc 0 y) ∧
       (∫ v in Ioc 0 y, f v) = (1/π) * A (A f) y) ∧
     ∀ g, Admissible H g → EqOn (A f) (A g) (Ioc 0 H) → EqOn f g (Ioc 0 H) :=
-  ⟨fun y hy => ⟨exists_integral hf hy, (twice (hf.2.mono_set (Ioc_subset_Ioc_right hy.2))).1,
+  ⟨fun _ hy => ⟨exists_integral hf hy, (twice (hf.2.mono_set (Ioc_subset_Ioc_right hy.2))).1,
     undo hf hy⟩, fun _ hg he => unique hf hg he⟩
 
-#check HasDerivWithinAt.continuousWithinAt
-#check AccPt
-#check accPt_principal_iff
-#check HasDerivAt.nonneg_of_monotoneOn
-#check derivWithin_of_mem_nhds
 
+/-- Scaling to a fixed interval isolates the integrable singularity. -/
+private theorem scaled (f : ℝ → ℝ) {h : ℝ} (hh : 0 ≤ h) :
+    A f h = √h * ∫ r in Ioc (0 : ℝ) 1, f (h*r) * q (1-r) := by
+  rcases hh.eq_or_lt with h0 | hp
+  · subst h; simp [A]
+  have he := integral_Icc_deriv_smul_of_deriv_nonneg (f := fun r => h*r)
+    (f' := fun _ => h) (g := fun v => f v * q (h-v)) (a := 0) (b := 1)
+    (by fun_prop) (fun r _ => by simpa using (hasDerivAt_id' r).const_mul h)
+    (fun _ _ => hh) zero_le_one
+  rw [mul_zero, mul_one, integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc] at he
+  unfold A
+  rw [← he, ← integral_const_mul]
+  apply setIntegral_congr_fun measurableSet_Ioc
+  intro r _
+  dsimp only
+  rw [smul_eq_mul]
+  rw [show h - h*r = h*(1-r) by ring]
+  simp only [q,sqrt_mul hh, mul_inv]
+  have hrt := sqrt_pos_of_pos hp
+  field_simp
+  simp [sq_sqrt hh, mul_comm]
+
+theorem A_continuous (hf : ContinuousOn f (Icc 0 H)) : ContinuousOn (A f) (Icc 0 H) := by
+  obtain ⟨M,hM⟩ := isCompact_Icc.exists_bound_of_continuousOn hf
+  have hm (h : ℝ) (hh : h ∈ Icc 0 H) (r : ℝ) (hr : r ∈ Ioc (0 : ℝ) 1) :
+      h*r ∈ Icc 0 H :=
+    ⟨mul_nonneg hh.1 hr.1.le, (mul_le_of_le_one_right hh.1 hr.2).trans hh.2⟩
+  have hc : ContinuousOn (fun h => ∫ r in Ioc (0 : ℝ) 1, f (h*r) * q (1-r)) (Icc 0 H) := by
+    refine continuousOn_of_dominated (bound := fun r => M * q (1-r)) ?_ ?_
+      ((q_rev zero_lt_one).1.const_mul M) ?_
+    · intro h hh
+      have hfr : ContinuousOn (fun r => f (h*r)) (Ioc (0 : ℝ) 1) :=
+        hf.comp (by fun_prop : ContinuousOn (fun r => h*r) _) (hm h hh)
+      exact (hfr.aestronglyMeasurable measurableSet_Ioc).mul
+        (q_meas.comp (measurable_const.sub measurable_id)).aestronglyMeasurable
+    · intro h hh
+      filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
+      rw [norm_mul, Real.norm_of_nonneg (q_nonneg _)]
+      exact mul_le_mul_of_nonneg_right (hM _ (hm h hh r hr)) (q_nonneg _)
+    · filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
+      exact (hf.comp (by fun_prop : ContinuousOn (fun h => h*r) _)
+        (fun h hh => hm h hh r hr)).mul continuousOn_const
+  exact (continuous_sqrt.continuousOn.mul hc).congr fun h hh => scaled f hh.1
+
+private theorem fundamental {T D : ℝ → ℝ} (ht : ContinuousOn T (Icc 0 H))
+    (hd : ∀ x ∈ Ioo 0 H, HasDerivAt T (D x) x) (hi : IntegrableOn D (Ioc 0 H))
+    {y : ℝ} (hy : y ∈ Ioc 0 H) : (∫ x in Ioc 0 y, D x) = T y - T 0 := by
+  rw [← intervalIntegral.integral_of_le hy.1.le]
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hy.1.le
+    (ht.mono (Icc_subset_Icc_right hy.2)) (fun x hx => hd x ⟨hx.1,hx.2.trans_le hy.2⟩)
+    ((intervalIntegrable_iff_integrableOn_Ioc_of_le hy.1.le).mpr
+      (hi.mono_set (Ioc_subset_Ioc_right hy.2)))
+
+def inverse (T D : ℝ → ℝ) (y : ℝ) := (1/π) * (T 0 * q y + A D y)
+
+theorem s3 {T D : ℝ → ℝ} (hH : 0 < H) (ht : ContinuousOn T (Icc 0 H))
+    (hd : ∀ x ∈ Ioo 0 H, HasDerivAt T (D x) x) (hc : ContinuousOn D (Icc 0 H)) :
+    Admissible H (inverse T D) ∧ EqOn (A (inverse T D)) T (Ioc 0 H) ∧
+    ∀ f, Admissible H f → EqOn (A f) T (Ioc 0 H) → EqOn f (inverse T D) (Ioc 0 H) := by
+  have hi : IntegrableOn D (Ioc 0 H) := hc.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  have ha := A_continuous hc
+  have hq : ContinuousOn q (Ioc 0 H) :=
+    continuous_sqrt.continuousOn.inv₀ fun _ hy => (sqrt_pos_of_pos hy.1).ne'
+  have had : Admissible H (inverse T D) :=
+    ⟨continuousOn_const.mul ((continuousOn_const.mul hq).add (ha.mono Ioc_subset_Icc_self)),
+      (((q_integrable hH.le).1.const_mul (T 0)).add
+        (ha.integrableOn_Icc.mono_set Ioc_subset_Icc_self)).const_mul _⟩
+  have he : EqOn (A (inverse T D)) T (Ioc 0 H) := by
+    intro y hy
+    have hq2 := exists_integral (show Admissible H q from ⟨hq,(q_integrable hH.le).1⟩) hy
+    have hw := twice (hi.mono_set (Ioc_subset_Ioc_right hy.2))
+    have hw' : (∫ h in Ioc 0 y, A D h * q (y-h)) = π * (T y - T 0) :=
+      hw.2.trans (congrArg (π * ·) (fundamental ht hd hi hy))
+    have hs : (∫ h in Ioc 0 y, q h * q (y-h)) = π := s1 hy.1
+    change (∫ h in Ioc 0 y, inverse T D h * q (y-h)) = _
+    simp only [inverse, mul_assoc, add_mul]
+    rw [integral_const_mul,integral_add (hq2.const_mul _) hw.1, integral_const_mul,hs,hw']
+    field_simp [pi_pos.ne']
+    ring
+  exact ⟨had,he,fun _ hf h => unique hf had (h.trans he.symm)⟩
+
+/-- A length function with the stated regularity, measured from the bottom. -/
+structure Path (H : ℝ) (s D : ℝ → ℝ) : Prop where
+  bottom : s 0 = 0
+  rising : MonotoneOn s (Icc 0 H)
+  continuous : ContinuousOn s (Icc 0 H)
+  derivative : ∀ y ∈ Ioo 0 H, HasDerivAt s (D y) y
+  regular : ContinuousOn D (Ioc 0 H)
+
+variable {s D : ℝ → ℝ}
+
+theorem Path.admissible (hs : Path H s D) : Admissible H D := by
+  refine ⟨hs.regular, intervalIntegral.integrableOn_deriv_of_nonneg hs.continuous hs.derivative ?_⟩
+  intro y hy
+  have h : Icc 0 H ∈ 𝓝 y := mem_of_superset (isOpen_Ioo.mem_nhds hy) Ioo_subset_Icc_self
+  rw [← (hs.derivative y hy).deriv, ← derivWithin_of_mem_nhds h]
+  exact hs.rising.derivWithin_nonneg
+
+/-- Speed at height y for release from h. Mechanical energy is per unit mass. -/
+def Energy (H g : ℝ) (V : ℝ → ℝ → ℝ) :=
+  ∀ h ∈ Ioc 0 H, ∀ y ∈ Ioo 0 h, 0 ≤ V h y ∧ (V h y)^2/2 + g*y = g*h
+
+def time (D : ℝ → ℝ) (V : ℝ → ℝ → ℝ) (h : ℝ) :=
+  ∫ y in Ioc 0 h, D y / V h y
+
+variable {g₀ : ℝ} {V : ℝ → ℝ → ℝ}
+
+theorem travel (hs : Path H s D) (hg : 0 < g₀) (hv : Energy H g₀ V)
+    {h : ℝ} (hh : h ∈ Ioc 0 H) :
+    IntegrableOn (fun y => D y / V h y) (Ioc 0 h) ∧
+    time D V h = (1 / √(2*g₀)) * A D h := by
+  have he : (fun y => D y / V h y) =ᵐ[volume.restrict (Ioc 0 h)]
+      fun y => (1 / √(2*g₀)) * (D y * q (h-y)) := by
+    rw [← Measure.restrict_congr_set Ioo_ae_eq_Ioc]
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with y hy
+    obtain ⟨hn,ha⟩ := hv h hh y hy
+    have hval : V h y = √(2*g₀) * √(h-y) := by
+      rw [← sqrt_mul (by positivity), show 2*g₀*(h-y) = (V h y)^2 by linarith, sqrt_sq hn]
+    rw [hval]
+    simp only [q,div_eq_mul_inv,mul_inv]
+    ring
+  refine ⟨((exists_integral hs.admissible hh).const_mul _).congr he.symm,?_⟩
+  unfold time A
+  rw [integral_congr_ae he, integral_const_mul]
+
+theorem cycloid (hs : Path H s D) (hg : 0 < g₀) {τ : ℝ}
+    (he : ∀ h ∈ Ioc 0 H, (1 / √(2*g₀)) * A D h = τ) :
+    ∀ y ∈ Icc 0 H, s y ^ 2 = 8 * (g₀ * τ^2 / π^2) * y := by
+  have hrt : 0 < √(2*g₀) := by positivity
+  have hA : EqOn (A D) (fun _ => √(2*g₀) * τ) (Ioc 0 H) := by
+    intro h hh
+    change A D h = √(2*g₀) * τ
+    rw [← he h hh]
+    field_simp
+  intro y hy
+  rcases hy.1.eq_or_lt with h|h
+  · subst y; simp [hs.bottom]
+  have hy' : y ∈ Ioc 0 H := ⟨h,hy.2⟩
+  have hi := fundamental hs.continuous hs.derivative hs.admissible.2 hy'
+  rw [hs.bottom,sub_zero,undo hs.admissible hy',A_congr hA hy.2] at hi
+  unfold A at hi
+  rw [integral_const_mul, (q_rev h).2] at hi
+  rw [← hi]
+  simp only [mul_pow, div_pow, sq_sqrt h.le, sq_sqrt (show 0 ≤ 2*g₀ by positivity)]
+  ring
+
+theorem s4 (hs : Path H s D) (hg : 0 < g₀) (hv : Energy H g₀ V) :
+    Admissible H D ∧
+    (∀ h ∈ Ioc 0 H, IntegrableOn (fun y => D y / V h y) (Ioc 0 h) ∧
+      time D V h = (1 / √(2*g₀)) * A D h) ∧
+    ∀ τ, (∀ h ∈ Ioc 0 H, time D V h = τ) →
+      ∀ y ∈ Icc 0 H, s y ^ 2 = 8 * (g₀ * τ^2 / π^2) * y :=
+  ⟨hs.admissible, fun _ hh => travel hs hg hv hh, fun _ he =>
+    cycloid hs hg fun h hh => (travel hs hg hv hh).2.symm.trans (he h hh)⟩
+
+theorem certificate (hH : 0 < H) :
+    (∀ t > 0, A q t = π) ∧
+    (∀ f, Admissible H f →
+      (∀ y ∈ Ioc 0 H, IntegrableOn (fun v => f v * q (y-v)) (Ioc 0 y) ∧
+        IntegrableOn (fun h => A f h * q (y-h)) (Ioc 0 y) ∧
+        (∫ v in Ioc 0 y, f v) = (1/π) * A (A f) y) ∧
+      ∀ g, Admissible H g → EqOn (A f) (A g) (Ioc 0 H) → EqOn f g (Ioc 0 H)) ∧
+    (∀ T D : ℝ → ℝ, ContinuousOn T (Icc 0 H) →
+      (∀ x ∈ Ioo 0 H, HasDerivAt T (D x) x) → ContinuousOn D (Icc 0 H) →
+      Admissible H (inverse T D) ∧ EqOn (A (inverse T D)) T (Ioc 0 H) ∧
+      ∀ f, Admissible H f → EqOn (A f) T (Ioc 0 H) → EqOn f (inverse T D) (Ioc 0 H)) ∧
+    (∀ s D g V, Path H s D → 0 < g → Energy H g V →
+      Admissible H D ∧
+      (∀ h ∈ Ioc 0 H, IntegrableOn (fun y => D y / V h y) (Ioc 0 h) ∧
+        time D V h = (1 / √(2*g)) * A D h) ∧
+      ∀ τ, (∀ h ∈ Ioc 0 H, time D V h = τ) →
+        ∀ y ∈ Icc 0 H, s y ^ 2 = 8 * (g * τ^2 / π^2) * y) :=
+  ⟨fun _ ht => s1 ht, fun _ hf => s2 hf, fun _ _ => s3 hH, fun _ _ _ _ => s4⟩
+
+end
+
+end Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Abel

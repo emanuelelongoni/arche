@@ -185,15 +185,73 @@ theorem response (h : Kernel P k) (hg : ContinuousOn g (Ici 0)) :
     · simp_rw [← mul_assoc,← Finset.sum_mul,← add_mul]
       exact congrArg (fun c : ℂ => c*g s) (applied h (t-s)) |>.trans (zero_mul _)
 
-#check Finset.prod_multiset_map_count
-#check Finset.prod_coe_sort
-#check Fintype.equivFin
-#check Commute.aeval_right
-#check Commute.aeval_left
-#check Real.pow_div_factorial_le_exp
-#check Real.pow_mul_exp_neg_le
-#check Submodule.span_induction
-#check IsAlgClosed.splits
-#check Finset.exists_max_image
-#check Finset.exists_max_image
-#check Polynomial.mem_roots
+
+def Growth (b : ℝ) (x : smooth) := ∃ C : ℝ, 0 ≤ C ∧ ∀ t ≥ 0, ‖x.val t‖ ≤ C * Real.exp (b*t)
+
+lemma mode_bound (z : ℂ) {b : ℝ} (hb : z.re < b) (j : ℕ) :
+    Growth b (Arche.Lessons.LinearOde.ConstantCoefficients.weight z (mon j)) := by
+  have hd := sub_pos.mpr hb
+  refine ⟨j.factorial / (b-z.re)^j, by positivity, fun t ht => ?_⟩
+  change ‖Complex.exp (z*t)*(t : ℂ)^j‖ ≤ _
+  rw [norm_mul,norm_pow,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg ht,
+    Complex.norm_exp,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,sub_zero]
+  have e := Real.pow_div_factorial_le_exp ((b-z.re)*t) (by positivity) j
+  rw [mul_pow,div_le_iff₀ (by positivity)] at e
+  rw [div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
+  convert mul_le_mul_of_nonneg_left e (Real.exp_pos (z.re*t)).le using 1
+  · ring
+  · rw [← mul_assoc, ← Real.exp_add,show z.re*t+(b-z.re)*t=b*t by ring,mul_comm]
+
+theorem growth (h : Kernel P k) {b : ℝ} (hb : ∀ z : ℂ, P.IsRoot z → z.re < b) (i : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t ≥ 0, ‖((D^i) k).val t‖ ≤ C * Real.exp (b*t) := by
+  classical
+  let s := P.roots.toFinset
+  let φ := (Fintype.equivFin s).symm
+  let z := fun j => (φ j).val
+  let m := fun j => P.roots.count (z j)
+  have ep : P = poly z m := by
+    refine ((IsAlgClosed.splits P).eq_prod_roots_of_monic h.monic).trans ?_
+    rw [Finset.prod_multiset_map_count, ← Finset.prod_coe_sort]
+    exact (Equiv.prod_comp φ (fun a => (X - C a.val)^P.roots.count a.val)).symm
+  have hk : ((D^i) k) ∈ LinearMap.ker (aeval D (poly z m)) := by
+    rw [← ep,LinearMap.mem_ker]
+    have ec : aeval D P * D^i = D^i * aeval D P := by
+      simpa using congrArg (aeval D) (mul_comm P (X^i))
+    rw [← mul_apply_eq_comp,ec,mul_apply_eq_comp,h.eq,map_zero]
+  rw [← (functions z (Subtype.val_injective.comp φ.injective) m).2] at hk
+  apply Submodule.span_induction (p := fun x _ => Growth b x) _ _ _ _ hk
+  · rintro _ ⟨j,rfl⟩
+    exact mode_bound _ (hb _ ((mem_roots h.monic.ne_zero).mp
+      (Multiset.mem_toFinset.mp (φ j.1).property))) _
+  · exact ⟨0,le_rfl,fun t _ => by change ‖(0:ℂ)‖ ≤ _; simp⟩
+  · rintro x y _ _ ⟨C,hC,e⟩ ⟨A,hA,f⟩
+    refine ⟨C+A,add_nonneg hC hA,fun t ht => ?_⟩
+    rw [add_mul]
+    exact (norm_add_le _ _).trans (add_le_add (e t ht) (f t ht))
+  · rintro a x _ ⟨C,hC,e⟩
+    refine ⟨‖a‖*C,by positivity,fun t ht => ?_⟩
+    change ‖a*x.val t‖ ≤ _
+    rw [norm_mul,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (e t ht) (norm_nonneg _)
+
+lemma betweenRoots (h : Kernel P k) {a : ℝ} (ha : ∀ z : ℂ, P.IsRoot z → z.re < a) :
+    ∃ b : ℝ, b < a ∧ ∀ z : ℂ, P.IsRoot z → z.re < b := by
+  classical
+  have hd : P.degree ≠ 0 := by
+    rw [Polynomial.degree_eq_natDegree h.monic.ne_zero]
+    exact_mod_cast h.pos.ne'
+  obtain ⟨x,hx⟩ := (IsAlgClosed.splits P).exists_eval_eq_zero hd
+  have hm (z) : z ∈ P.roots.toFinset ↔ P.IsRoot z := by
+    rw [Multiset.mem_toFinset,mem_roots h.monic.ne_zero]
+  obtain ⟨y,hy,maximal⟩ := Finset.exists_max_image P.roots.toFinset Complex.re ⟨x,(hm _).mpr hx⟩
+  obtain ⟨b,hb,bl⟩ := exists_between (ha y ((hm _).mp hy))
+  exact ⟨b,bl,fun z hz => (maximal z ((hm z).mpr hz)).trans_lt hb⟩
+
+#check Metric.tendstoUniformlyOn_iff
+#check Metric.uniformContinuousOn_iff
+#check norm_integral_le_of_norm_le
+#check integral_Ioc_eq_integral_Ioo
+#check setIntegral_eq_integral_of_forall_compl_eq_zero
+#check setIntegral_eq_setIntegral_of_forall_of_notMem_eq_zero
+#check setIntegral_eq_setIntegral_of_support_subset
+#check Complex.ofReal_integral

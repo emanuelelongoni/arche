@@ -109,13 +109,139 @@ private lemma parts {r : ℝ} (hr : 0 < r) {g d : Signal} (cg : Continuous g)
   simp only [hz,u',mul_assoc, integral_const_mul,sub_zero,zero_sub,zero_eq_neg] at h
   exact (mul_eq_zero.mp h).resolve_left (by exact neg_ne_zero.mpr (by exact_mod_cast hr.ne'))
 
-#check continuousWithinAt_update_same
-#check Real.tendsto_log_nhdsGT_zero
-#check Real.exp_nat_mul
-#check MeasureTheory.integral_image_eq_integral_deriv_smul_of_antitoneOn
-#check intervalIntegral.integral_of_le
-#check integral_Icc_eq_integral_Ioc
-#check RCLike.im_eq_complex_im
-#check Real.log_nonpos
-#check ContinuousOn.integrableOn_Icc
+
+private lemma moments {G : Signal} (hG : ContinuousOn G (Icc 0 1))
+    (hm : ∀ n : ℕ, (∫ x in Ioc (0:ℝ) 1, (x : ℂ)^n * G x) = 0) :
+    ∀ x ∈ Icc (0:ℝ) 1, G x = 0 := by
+  have hi (n : ℕ) : IntegrableOn (fun x : ℝ => (x : ℂ)^n * G x) (Ioc 0 1) :=
+    ((show ContinuousOn (fun x : ℝ => (x : ℂ)^n) (Icc 0 1) from (Complex.continuous_ofReal.pow n).continuousOn).mul hG
+      |>.integrableOn_Icc).mono_set Ioc_subset_Icc_self
+  intro x hx
+  apply Complex.ext
+  · apply Arche.Lessons.RiemannIntegral.Moments.vanishes (Complex.continuous_re.comp_continuousOn hG) _ x hx
+    intro n
+    rw [intervalIntegral.integral_of_le zero_le_one]
+    have e := integral_re (hi n)
+    rw [hm] at e
+    simpa [← Complex.ofReal_pow,Function.comp_def] using e
+  · apply Arche.Lessons.RiemannIntegral.Moments.vanishes (Complex.continuous_im.comp_continuousOn hG) _ x hx
+    intro n
+    rw [intervalIntegral.integral_of_le zero_le_one]
+    have e := integral_im (hi n)
+    rw [hm] at e
+    simpa [← Complex.ofReal_pow,Function.comp_def] using e
+
+private lemma recover {g : Signal} (cg : Continuous g) {L : ℂ} (gl : Tendsto g atTop (𝓝 L))
+    (hh : 0 < h) (hz : ∀ n : ℕ, lap g (((n:ℝ)+1)*h : ℝ) = 0) :
+    ∀ t > 0, g t = 0 := by
+  let X := fun t : ℝ => Real.exp (-h*t)
+  let T := fun x : ℝ => -Real.log x / h
+  let G := Function.update (g ∘ T) 0 L
+  have inv (t : ℝ) : G (X t) = g t := by
+    unfold G
+    rw [Function.update_of_ne (Real.exp_pos _).ne']
+    simp [T,hh.ne']
+  have C : ContinuousOn G (Icc 0 1) := by
+    intro x hx
+    by_cases e : x = 0
+    · subst x
+      apply continuousWithinAt_update_same.mpr
+      have ht : Tendsto T (𝓝[>] 0) atTop :=
+        (tendsto_neg_atBot_atTop.comp Real.tendsto_log_nhdsGT_zero).atTop_div_const hh
+      exact (gl.comp ht).mono_left (nhdsWithin_mono _ fun y hy =>
+        lt_of_le_of_ne hy.1.1 (Ne.symm hy.2))
+    · have ct : ContinuousAt T x := by unfold T; fun_prop
+      have eq : G =ᶠ[𝓝 x] g ∘ T := by
+        filter_upwards [eventually_ne_nhds e] with y hy using Function.update_of_ne hy _ _
+      exact ((cg.continuousAt.comp ct).congr eq.symm).continuousWithinAt
+  have img : X '' Ioi 0 = Ioo 0 1 := by
+    ext x
+    constructor
+    · rintro ⟨t,ht,rfl⟩
+      exact ⟨Real.exp_pos _, Real.exp_lt_one_iff.mpr (mul_neg_of_neg_of_pos (neg_lt_zero.mpr hh) ht)⟩
+    · intro hx
+      refine ⟨T x,div_pos (neg_pos.mpr (Real.log_neg hx.1 hx.2)) hh,?_⟩
+      unfold X T
+      rw [show -h * (-Real.log x / h) = Real.log x by field_simp,Real.exp_log hx.1]
+  have dx (t : ℝ) (_ : t ∈ Ioi (0:ℝ)) : HasDerivWithinAt X (X t * (-h)) (Ioi 0) t := by
+    simpa [X] using (((hasDerivAt_id' t).const_mul (-h)).exp.hasDerivWithinAt (s := Ioi 0))
+  have dec : AntitoneOn X (Ioi 0) :=
+    fun _ _ _ _ e => Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left e (neg_nonpos.mpr hh.le))
+  have zero (n : ℕ) : (∫ x in Ioc (0:ℝ) 1, (x : ℂ)^n * G x) = 0 := by
+    rw [integral_Ioc_eq_integral_Ioo, ← img,
+      integral_image_eq_integral_deriv_smul_of_antitoneOn measurableSet_Ioi dx dec]
+    have eq (t : ℝ) : -(X t * -h) • ((X t : ℂ)^n * G (X t)) =
+        (h:ℂ) * (weight (((n:ℝ)+1)*h : ℝ) t * g t) := by
+      rw [inv,realWeight,show -(((n:ℝ)+1)*h)*t = (n:ℝ)*(-h*t)+(-h*t) by ring,
+        Real.exp_add,Real.exp_natCast_mul,Complex.real_smul]
+      unfold X
+      push_cast
+      ring
+    simp_rw [eq, integral_const_mul]
+    exact mul_eq_zero_of_right _ (hz n)
+  intro t ht
+  rw [← inv]
+  exact moments C zero _ (Ioo_subset_Icc_self (img ▸ mem_image_of_mem X ht))
+
+theorem vanishing (hf : Moderate a f) (hq : a < q) (hh : 0 < h)
+    (hz : ∀ n : ℕ, lap f (q+((n:ℝ)+1)*h : ℝ) = 0) : ∀ t > 0, f t = 0 := by
+  let d : Signal := fun t => weight q t * f t
+  have id' : IntegrableOn d (Ioi 0) := weighted hf (p := q) (by simpa)
+  have cd : ContinuousOn d (Ioi 0) :=
+    (show Continuous (weight q) by unfold weight; fun_prop).continuousOn.mul hf.2.1
+  obtain ⟨g,cg,gz,gl,dg,mg⟩ := primitive id' cd
+  have hg : ∀ t > 0, g t = 0 := by
+    refine recover cg gl hh fun n => ?_
+    let r : ℝ := ((n:ℝ)+1)*h
+    have hr : 0 < r := by unfold r; positivity
+    have eq : (fun t => weight r t * d t) = fun t => weight (q+r : ℝ) t * f t := by
+      ext t : 1
+      unfold d weight
+      rw [← mul_assoc, ← Complex.exp_add]
+      push_cast
+      ring_nf
+    refine parts hr cg gz gl dg mg ?_ ?_
+    · rw [eq]
+      exact weighted hf (by simp; linarith)
+    · rw [eq]
+      exact hz n
+  intro t ht
+  have e : g =ᶠ[𝓝 t] (fun _ => (0:ℂ)) := by
+    filter_upwards [Ioi_mem_nhds ht] with x hx using hg x hx
+  have z := ((dg t ht).congr_of_eventuallyEq e.symm).unique (hasDerivAt_const t (0:ℂ))
+  exact (mul_eq_zero.mp z).resolve_left (Complex.exp_ne_zero _)
+
+theorem certificate :
+    (∀ (a q h : ℝ) (f : Signal), Moderate a f → a < q → 0 < h →
+      (∀ n : ℕ, lap f (q+((n:ℝ)+1)*h : ℝ) = 0) → ∀ t > 0, f t = 0) ∧
+    (∀ (a q h : ℝ) (f g : Signal), Moderate a f → Moderate a g → a < q → 0 < h →
+      (∀ n : ℕ, lap f (q+((n:ℝ)+1)*h : ℝ) = lap g (q+((n:ℝ)+1)*h : ℝ)) →
+      EqOn f g (Ioi 0)) ∧
+    (∀ a : ℝ, 0 ≤ a → ∀ (m : ℕ) (p : Fin m → ℂ), (∀ i, a < (p i).re) →
+      ∃ v : Signal, Moderate a v ∧ (∃ t > 0, v t ≠ 0) ∧ ∀ i, lap v (p i) = 0) := by
+  refine ⟨fun _ _ _ _ => vanishing,?_,fun _ => finite_failure⟩
+  intro a q h f g hf hg hq hh eq t ht
+  have md : Moderate a (f-g) := by
+    obtain ⟨C,hC,bC⟩ := hf.2.2.2
+    obtain ⟨D,hD,bD⟩ := hg.2.2.2
+    refine ⟨hf.1,hf.2.1.sub hg.2.1,hf.2.2.1.sub hg.2.2.1,C+D,add_nonneg hC hD,?_⟩
+    intro x hx
+    rw [Pi.sub_apply, add_mul]
+    exact (norm_sub_le _ _).trans (add_le_add (bC x hx) (bD x hx))
+  apply sub_eq_zero.mp
+  change (f-g) t = 0
+  refine vanishing md hq hh ?_ t ht
+  intro n
+  let p : ℂ := (q+((n:ℝ)+1)*h : ℝ)
+  have hp : a < p.re := by
+    unfold p; rw [Complex.ofReal_re]
+    exact hq.trans (lt_add_of_pos_right _ (by positivity))
+  change lap (f-g) p = 0
+  unfold lap
+  simp_rw [Pi.sub_apply, mul_sub]
+  rw [integral_sub (weighted hf hp) (weighted hg hp)]
+  exact sub_eq_zero.mpr (eq n)
+
+end
+end Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Unique
 

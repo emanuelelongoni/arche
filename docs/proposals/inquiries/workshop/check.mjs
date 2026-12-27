@@ -1,9 +1,11 @@
 // Tests the inquiries: node check.mjs [name ...]. The links, the parts and the words of each text, then the inquiry's own check.mjs.
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { parse } from "../../../../web/inquiry/parse.js";
 const here = import.meta.dirname, root = path.join(here, "../../../.."), full = path.join(root, "library/inquiries");
+const { parse: parseYaml } = createRequire(path.join(root, "web/package.json"))("yaml");
 const only = process.argv.slice(2);
 const kinds = ["piece", "try", "answer", "law", "read", "ours", "found"];
 // A page does not speak about itself.
@@ -39,6 +41,17 @@ for (const id of fs.readdirSync(full).filter((f) => fs.existsSync(path.join(full
   no(!t.includes("`"), "a name between backticks");
   no((t.replace(/\$\$[\s\S]*?\$\$/g, "").match(/\$/g) ?? []).length % 2 === 0, "an open $");
   t.split("\n").forEach((l, i) => !/^\w+: /.test(l) && [...l.matchAll(itself)].forEach((m) => no(false, `line ${i + 1} speaks about the page: "${m[0]}"`)));
+  if (no(fs.existsSync(at("mathematics.yaml")), "no mathematics.yaml") === true) {
+    const claims = parseYaml(fs.readFileSync(at("mathematics.yaml"), "utf8")) ?? [], laws = [...t.matchAll(/^:::law (.+)$/gm)].map((m) => m[1]);
+    no(new Set(claims.map((c) => c.id)).size === claims.length, "two claims with one id");
+    for (const { id: name, place, claim, lean } of claims) {
+      no(name && place && claim && ["open", "certified"].includes(lean?.status), `the claim ${name} needs id, place, claim and lean with a status`);
+      no(lean?.status !== "certified" || (lean.path && lean.declaration && lean.scope), `the certificate of ${name} needs path, declaration and scope`);
+      no((String(claim).match(/\$/g) ?? []).length % 2 === 0, `an open $ in the claim ${name}`);
+      for (const [, k] of String(place).matchAll(/\btry (\w+)/gi)) no(tasks.includes(k), `the claim ${name} stands in no task ${k}`);
+      for (const [, k] of String(place).matchAll(/\blaw "([^"]+)"/gi)) no(laws.includes(k), `the claim ${name} stands in no law "${k}"`);
+    }
+  }
   const words = t.replace(/^:::.*$/gm, " ").replace(/\$\$?[^$]*\$\$?/g, " x ").split(/\s+/).filter((w) => /\w/.test(w)).length;
   if (no(fs.existsSync(at("check.mjs")), "no check.mjs of its own") === true) await import(at("check.mjs")).catch((e) => no(false, e.message));
   console.log(`${id}: ${words} words, a formula counted as one, ${p.chapters.length} chapters, ${tasks.length} tasks, ${used.length} pieces, ${(t.match(/\*On trust/g) ?? []).length} on trust`);

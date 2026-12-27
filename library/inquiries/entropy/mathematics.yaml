@@ -1,0 +1,46 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: line
+  place: 'The law "The line"'
+  claim: 'Let finitely many messages have the chances $w_1, \dots, w_n > 0$ with the sum $1$. There is a clear list, in which no word begins another, where the word of each message stands for an interval inside the message''s own part of the line, and the word of the message with the chance $w$ has fewer than $\log_2\frac1w + 2$ bits. So the average length is less than $H + 2$.'
+  lean:
+    status: open
+- id: horses
+  place: 'Try allin, try kelly, try odds'
+  claim: 'Horse $i$ wins with the chance $p_i > 0$ in independent races and is paid $\frac1{r_i}$ for one, with $r_i > 0$ and $\sum r_i = 1$. Whoever always divides the whole money by shares $q_i > 0$ with the sum $1$ has a mean growth of the logarithm of the money, for each race, of $\sum p_i\log_2\frac{q_i}{r_i} = D(p, r) - D(p, q)$. It is largest exactly for $q = p$. For $r_i = \frac14$, four horses, it is $2 - H - D(p, q)$.'
+  lean:
+    status: open
+- id: learning-list
+  place: 'Try laplace, try next'
+  claim: 'Give a row of $n$ tosses with $k$ heads the room $\frac1{(n+1)\binom nk}$. These rooms have the sum $1$. For each $c$ between $0$ and $1$ the chance $c^k(1-c)^{n-k}$ of the row is at most $n + 1$ times its room. The rooms of the two continuations of a row of $m$ tosses with $k$ heads add up to its own room, and they have the shares $\frac{k+1}{m+2}$ for a head and $\frac{m-k+1}{m+2}$ for a tail.'
+  lean:
+    status: open
+- id: thirteen-coins
+  place: 'Try thirteen'
+  claim: 'Among $13$ coins one is false, lighter or heavier. No plan of three weighings with a balance, with equal numbers of coins on the two sides, always finds the coin and says whether it is lighter or heavier.'
+  lean:
+    status: open
+- id: no-bound
+  place: 'Try endless'
+  claim: 'There are infinitely many positive numbers $p_i$ with the sum $1$ for which $\sum p_i\log_2\frac1{p_i}$ is infinite: for each $k \ge 1$ take $2^{2^k}$ numbers equal to $2^{-k-2^k}$.'
+  lean:
+    status: open
+- id: sorting
+  place: 'Try sort'
+  claim: 'If all orders of $n$ cards are equally likely, every plan that finds the order by comparing two cards at a time needs at least $\log_2 n!$ comparisons on average. For five cards the smallest number of comparisons that is enough in every case is $7$.'
+  lean:
+    status: open
+- id: few-heads
+  place: 'Try few'
+  claim: 'For $1 \le k \le \frac n2$ we have $\binom n0 + \binom n1 + \dots + \binom nk \le 2^{n\,h(k/n)}$, where $h(x) = x\log_2\frac1x + (1-x)\log_2\frac1{1-x}$.'
+  lean:
+    status: open
+- id: union-element
+  place: 'Try unite'
+  claim: 'Two independent sets each contain an element with the chance $p$, $0 < p < 1$. Then $h(1 - (1-p)^2) > h(p)$ exactly if $p < \frac{3 - \sqrt5}2$.'
+  lean:
+    status: open
+- id: bits-lost
+  place: 'The tasks price and other, and the law "One number, three times"'
+  claim: 'For positive chances $p_i$ and $q_i$, each with the sum $1$, a list whose words have the lengths $\log_2\frac1{q_i}$ needs on average $H(p) + D(p, q)$ bits. $D(p, q)$ is also the mean, for one letter, of the logarithm of the factor by which the chance of a row under $p$ exceeds its chance under $q$.'
+  lean:
+    status: open

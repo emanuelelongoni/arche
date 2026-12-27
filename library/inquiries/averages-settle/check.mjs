@@ -157,5 +157,5 @@ near("too long", (2 / Math.E) ** 100 / 5e-14, 1, 0.1);
   ok(`longest run ${best}`, best > 14 && best < 32);
   ok("different numbers", new Set(draws(100000, X.wait)).size < 2000);
 }
-console.log(bad ? `${bad} of ${done} wrong` : `${done} checks, all right`);
-process.exit(bad ? 1 : 0);
+if (bad) throw new Error(`${bad} of ${done} checks wrong`);
+console.log(`averages-settle: ${done} checks, all right`);

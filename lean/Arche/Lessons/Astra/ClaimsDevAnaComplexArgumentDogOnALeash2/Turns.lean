@@ -83,7 +83,7 @@ lemma constant (c : ℂ) (hc : c ≠ 0) : HasTurns (fun _ => c) 0 :=
 def z (t : unitInterval) := exp ((t:ℝ) * (2*π*I))
 
 lemma ca : Continuous (fun t : unitInterval => (t:ℝ) * (2*π*I)) :=
-  (Complex.continuous_ofReal.comp continuous_subtype_val).mul continuous_const
+  (Complex.continuous_ofReal.comp continuous_subtypeVal).mul continuous_const
 
 @[fun_prop] lemma cz : Continuous z := Complex.continuous_exp.comp ca
 
@@ -97,9 +97,9 @@ lemma orbit (k : ℕ) : HasTurns (fun t => z t ^ k) k := by
 lemma reverse : HasTurns (fun t => (conj (z t))^2) (-2) := by
   refine ⟨fun t => (2:ℂ) * conj ((t:ℝ) * (2*π*I)),continuous_const.mul (continuous_star.comp ca),?_,?_⟩
   · intro t
-    unfold z
+    dsimp only [z]
     rw [← exp_conj,← exp_natCast_mul]; norm_num
-  · simp; ring
+  · norm_num [map_ofNat]; ring
 
 theorem how_often_round :
     HasTurns (fun t => z t ^ 3 * (z t - 2)) 3 ∧

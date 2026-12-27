@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  By [[prob.codes.excess]] the first number, in bits, is what one pays for each toss if the coin is fair and the code is made for the loaded one.
+  Suppose that the coin is fair and that rows of $n$ tosses are written with the code of [[prob.codes.excess]] (b) that is made for the loaded coin. Then one pays for each toss at least the first number, in bits, and less than $\frac1n$ more. For the row the relative entropy is $n$ times that of one toss, because the chances are products.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -24,3 +24,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/Symmetric.lean
+  declaration: Arche.Lessons.Next.N12Entropy.Symmetric.false_symmetric
+  scope: 'Both relative entropies exactly, their four decimal values with an error below 0.0005, and the refutation
+    of the claim. The remark on the cost is formalised for codes of rows of n tosses made for the loaded coin with
+    rounded lengths: for the fair coin they cost between n d and n d + 1 bits beyond the entropy, where d is the
+    first number in bits.'

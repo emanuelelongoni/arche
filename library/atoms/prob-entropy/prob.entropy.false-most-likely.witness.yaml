@@ -6,7 +6,7 @@ title: A thousand heads
 gist: For a coin that shows heads nine times out of ten the row without tails is the most likely one, but it is
   far more likely than a typical row.
 body: |-
-  Let a coin show heads with the chance $\frac9{10}$. The most likely row of $n$ tosses consists of heads only, because each change to tails divides the chance by $9$. Its chance is $\left(\frac9{10}\right)^n=2^{-cn}$ with $c=\log_2\frac{10}9$. Here $H=c+\frac1{10}\log_29>c+\frac3{10}$, since $\log_29>3$. For $\varepsilon=\frac1{10}$ the chance is larger than $2^{-n(H-\varepsilon)}$ for every $n$.
+  Let a coin show heads with the chance $\frac9{10}$. The most likely row of $n$ tosses consists of heads only, because each change to tails divides the chance by $9$. Its chance is $\left(\frac9{10}\right)^n=2^{-cn}$ with $c=\log_2\frac{10}9$. Here $H=c+\frac1{10}\log_29>c+\frac3{10}$, since $\log_29>3$. For $\varepsilon=\frac1{10}$ the chance is larger than $2^{-n(H-\varepsilon)}$ for every $n\ge1$.
 
   *What is true*
 
@@ -23,3 +23,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/FalseMostLikely.lean
+  declaration: Arche.Lessons.Next.N12Entropy.FalseMostLikely.witness
+  scope: 'The negation of the claim, with every step of the prose: the row of heads is the only most likely row,
+    its chance is 2^(-cn), H = c + (1/10)log₂9 > c + 3/10, and for ε = 1/10 the chance is too large for every n
+    ≥ 1 (for n = 0 there would be equality). "What is true" is included: a row that is typical for ε has n/10 tails
+    up to εn/3, it is less likely than the row of heads by the factor 2^(-n(3/10-ε)) at least, and the weight of
+    the typical rows tends to 1. That there are many typical rows is not stated separately.'

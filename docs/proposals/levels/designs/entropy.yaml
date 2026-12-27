@@ -11,11 +11,11 @@ readings:
     question: Can every message be made shorter?
     role: spine
     answer: >-
-      No. There are too few short words. A word of length $l$ uses up $2^{-l}$ of one unit of room, in every code that can be read in only one way. So a code can make some messages shorter only by making others longer. Everything
-      depends on which messages are likely.
+      No. There are too few short words. A word of length $l$ uses up $2^{-l}$ of one unit of room, in every code that can be read in only one way. So if a code fills the whole unit, no other one can make some messages shorter without
+      making others longer. Everything depends on which messages are likely.
     opening: >-
-      A program is said to make every file shorter by at least one bit, without loss. Run it on its own result, again and again, and every film becomes a single bit. So it cannot exist. But more is true. No program that can be undone
-      shortens even one in a thousand of the files with a million bits by eleven bits or more. Yet such programs help us every day. How is this possible?
+      A program is said to make every file shorter by at least one bit, without loss. Run it on its own result, again and again, and in the end nothing is left of any film. So it cannot exist. But more is true. No program that can be
+      undone shortens even one in a thousand of the files with a million bits by eleven bits or more. Yet such programs help us every day. How is this possible?
     able:
       - decide whether word lengths are possible and build a code with these lengths
       - show that a promised way of shortening cannot exist
@@ -31,22 +31,22 @@ readings:
       entropy/how-uncertainty-measured: Which messages should get the short words, and how short is best?
     note: >-
       The wrong turn: there are four signals, so call them $0,1,00,01$, with the average length $\frac32$ in place of $2$. It breaks at the second signal, since $0100$ can be read in several ways. Then a reader asks for more cunning
-      codes, and the words $0,01,011$ of prob.codes.eg-comma-first are the answer. The proof that teaches most is the inequality for prefix codes, told with a coin that is tossed for ever. The row of tosses begins with the word $w$ with
-      the chance $2^{-l}$, and for different code words these events exclude each other. For the converse serve the shortest words first. Of prob.finite.source-coding only part (a) belongs here. Fold the high power of
-      prob.codes.mcmillan.proof, and say what it brings: no cunning code needs less room. The picture is the interval from $0$ to $1$, cut into the pieces that belong to the words. The lengths $1,2,3,3$ fill it, and $1,2,2,3$ need
-      $\frac98$. Close with x.prob.codes.telephone.
+      codes, and the words $0,01,011$ of prob.codes.eg-comma-first are the answer. After the opening say what changes: from now on several words are written one after the other, without gaps, and the row must be readable. The proof that
+      teaches most is the inequality for prefix codes, told with a coin that is tossed for ever. The row of tosses begins with the word $w$ with the chance $2^{-l}$, and for different code words these events exclude each other. For the
+      converse serve the shortest words first. Of prob.finite.source-coding only part (a) belongs here. Fold the high power of prob.codes.mcmillan.proof, and say what it brings: no cunning code needs less room. The picture is the
+      interval from $0$ to $1$, cut into the pieces that belong to the words. The lengths $1,2,3,3$ fill it, and $1,2,2,3$ need $\frac98$. Close with x.prob.codes.telephone.
 
   - id: how-uncertainty-measured
     question: How is uncertainty measured?
     role: spine
     answer: >-
-      By the average number of bits that tell the result, if each result could have as much room as it has weight. A result with the chance $p$ would get a word of length $\log_2\frac1p$, and the average is the entropy. No code is
-      better on average, and the best code needs less than one bit more.
+      By the average number of bits that tell the result, if each result could have as much room as it has weight. A result with the chance $p$ would get a word of length $\log_2\frac1p$, and the average is the entropy. No code whose
+      rows can be read in only one way is better on average, and the best one needs less than one bit more.
     opening: >-
-      Eight horses run every day, and each day you send the name of the winner. Three bits do it. Now it turns out that their chances are $\frac12,\frac14,\frac18,\frac1{16}$, and $\frac1{64}$ for each of the other four. Give each of
-      the last four a word of six bits, twice as long as before. The average falls to exactly two bits. Can it fall further?
+      Eight horses run every day, and each day you send the name of the winner. Three bits do it. Now it turns out that their chances are $\frac12,\frac14,\frac18,\frac1{16}$, and $\frac1{64}$ for each of the other four. Give the first
+      four horses words of one, two, three and four bits, and each of the last four a word of six bits, twice as long as before. The average falls to exactly two bits. Can it fall further?
     able:
-      - calculate an entropy
+      - calculate an entropy, and bound it by the number of results
       - say when a code reaches the entropy exactly
       - bound from below the average number of questions of every possible plan
     needs:
@@ -62,8 +62,10 @@ readings:
     note: >-
       The wrong turn: uncertainty is the number of possible results, so eight horses need three bits and long words are waste. It breaks when one multiplies lengths by weights, $\frac12+\frac24+\frac38+\frac4{16}+\frac{4\cdot6}{64}=2$.
       The proof that teaches most is that of prob.codes.divergence (a): a tangent to the logarithm, used once. Then prob.codes.excess (a) is one line, with each length written as the logarithm of its room. The picture has two copies of
-      the unit interval, one cut by weight and one cut by room, with bands between them. For the horses the bands are upright. Of prob.codes.excess only part (a) is needed here, and part (b) for $r=p$ gives the bound with one bit more.
-      The refuted claim shows that rounding up can leave room empty: for the chances $\frac9{10}$ and $\frac1{10}$ the average is $1.3$ in place of $1$. Close with x.prob.entropy.coins, where a question has three answers.
+      the unit interval, one cut by weight and one cut by room, with bands between them. For the horses the bands are upright. With all $q_i=\frac1m$ the same inequality shows that the entropy of $m$ results is at most $\log_2m$, and
+      equal to it only for equal chances. This is part (a) of prob.finite.entropy, and two later pages need it. Of prob.codes.excess part (a) is needed here, and part (b) for $r=p$ gives the bound with one bit more. The refuted claim
+      shows that rounding up can leave room empty: for the chances $\frac9{10}$ and $\frac1{10}$ the average is $1.3$ in place of $1$. Close with x.prob.entropy.coins, where a question has three answers, and x.prob.codes.squeezed-twice
+      for those who want more: what a perfectly fitting code writes looks like a fair coin.
 
   - id: which-question-first
     question: Which question should one ask first?
@@ -90,20 +92,20 @@ readings:
       The wrong turn is the opening itself: halve the weight as exactly as possible each time. After the cut into five and five the rest is $4:1$ or $3:2$, and no good question is left. After "ace?" the rest is $3:2:1$, and "king?" cuts
       it into halves. The first question wins less, and the later ones win more. Say first that a prefix code and a plan of questions are the same tree. The proof that teaches most is prob.codes.huffman.proof: among the longest words
       there are two that differ only in the last letter, so the two rarest results may be put there. The picture shows the two trees for the ten cards side by side. At each fork stands the weight that reaches it, and the average is the
-      sum of these numbers, $1+0.5+0.5$ against $1+0.6+0.3$. Close with x.prob.codes.huffman, and ask there for a second best code with other lengths, for example $1,2,3,4,4$ in place of $2,2,2,3,3$.
+      sum of these numbers, $1+0.5+0.5$ against $1+0.6+0.3$. Close with x.prob.codes.huffman, and ask there for another best code, with other lengths, for example $1,2,3,4,4$ in place of $2,2,2,3,3$.
 
   - id: what-typical-message
     question: What is a typical message?
     role: spine
     answer: >-
-      One whose chance is about $2^{-nH}$, where $n$ is its length and $H$ the entropy of one letter. For long messages with independent letters nearly all weight lies on such messages, and there are about $2^{nH}$ of them. So $nH$ bits
-      are nearly enough for a message of length $n$, and clearly fewer are not.
+      One whose chance is about $2^{-nH}$, where $n$ is its length and $H$ the entropy of one letter. For long messages with independent letters nearly all weight lies on such messages, and there are about $2^{nH}$ of them, if one only
+      looks at the exponent for each letter. So with a little more than $H$ bits for each letter one can write nearly all long messages, and with fewer hardly any.
     opening: >-
       A coin shows heads with the chance $\frac9{10}$ and is tossed a thousand times. Which row of results is the most likely one? A thousand heads. Would you bet that it comes? Its chance is about $2\cdot10^{-46}$. What do the rows
       look like that do come? And how many bits does it take to write one down?
     able:
       - estimate how many bits a long message from a given source needs
-      - explain why the most likely message never comes
+      - explain why the most likely one of all long messages hardly ever comes
       - decide whether a source can be squeezed at all
     needs:
       entropy/how-uncertainty-measured: Entropy, and that the best code needs less than one bit more.
@@ -114,78 +116,113 @@ readings:
       examples: [prob.entropy.eg-nine-tenths]
       refutes: [prob.entropy.false-most-likely]
     leads:
-      entropy-dyn/how-fast-orbits-separate: Watch a motion that keeps a measure through a rough instrument, and count how much one learns at each step. For independent letters this number is the entropy of one letter, by part (c) of [[ana.ergodic.entropy]].
-      entropy/what-is-already-known: The letters were independent. What if the receiver already knows something about the message?
+      entropy-dyn/how-fast-orbits-separate: Watch a motion that keeps a measure through an instrument with finitely many readings, and count how much one learns for each step in the long run. The best instrument gives the entropy of the motion. For rows of independent letters, moved by one place at each step, it is the entropy of one letter, by part (c) of [[ana.ergodic.entropy]].
+      entropy/what-does-wrong-belief-cost: A code has to be made before the message comes. What if the chances were not those that one believed?
     note: >-
       The wrong turn: a typical message is a most likely one. A row with $900$ heads is $2^{317}$ times less likely than the row of heads, but there are about $2^{464}$ such rows. Typical is what the weight does, and not what a single
-      row does. Defuse a trap: a smallest set that has almost the whole weight does contain the row of heads, and it is still about as large as the set of typical rows, on the scale of exponents. The proof that teaches most is
-      prob.entropy.typical.proof: the logarithm turns the chance of a row into a sum, and the average of this sum settles. Part (b) is the sharp half. For the thousand tosses, $460$ bits can name rows with a weight of at most $0.46$,
-      $500$ bits $0.89$, and $550$ bits $0.9986$ (calculated by computer). Then the coin in groups, with $1$, $0.645$, $0.533$ bits for each toss, against $H\approx0.469$. The picture shows the weight over $\frac1n\log_2\frac1{p(x)}$
-      for $n=10,100,1000$. It gathers at $H$, and the row of heads stands far to the left. Close with x.prob.codes.squeezed-twice: what has been squeezed perfectly looks like a fair coin.
+      row does. Defuse a trap: collect the most likely rows first until they have almost the whole weight. This set contains the row of heads, and it is still about as large as the set of typical rows, on the scale of exponents. For by
+      part (b) no much smaller set would do. The proof that teaches most is prob.entropy.typical.proof: the logarithm turns the chance of a row into a sum, and the average of this sum settles. Part (b) is the sharp half. For the
+      thousand tosses, words of exactly $460$ bits can name rows with a weight of at most $0.46$, $500$ bits $0.89$, and $550$ bits $0.9986$ (calculated by computer, and not a consequence of the theorem, which speaks of the limit). Here
+      the number of bits is fixed, and a few messages are lost. Say clearly when you change the question: now no message may be lost, and the number of bits is an average. This is prob.entropy.blocks, with the coin in groups: $1$,
+      $0.645$, $0.533$ bits for each toss, against $H\approx0.469$. Do not say that these numbers fall steadily, since for longer groups they do not. That the entropy of a row is $nH$ is seen directly: the logarithm of a product is a
+      sum, and its mean is $nH$. The picture shows the weight over $\frac1n\log_2\frac1{p(x)}$ for $n=10,100,1000$. It gathers at $H$, and the row of heads stands far to the left. Close with x.prob.entropy.written-three-times, where the
+      letters are not independent.
+
+  - id: what-does-wrong-belief-cost
+    question: What does it cost to believe in the wrong chances?
+    role: spine
+    answer: >-
+      If long rows of letters with the chances $p$ are written with a code made for $q$, the price for each letter is close to the relative entropy $D$ of $p$ and $q$, in bits. The same number tells how fast the belief is refuted: under
+      $q$ a row of $n$ letters has the frequencies $p$ with a chance of about $2^{-nD}$, if one only looks at the exponent. It is never negative, and it depends on the direction.
+    opening: >-
+      You have a perfect code for long rows of a coin that shows heads with the chance $\frac9{10}$. It needs about $0.469$ bits for each toss. One day somebody exchanges the coin for a fair one. Now your code needs $1.737$ bits for
+      each toss. Writing down the tosses as they are would need one. Suppose you only know that it is one of these two coins. Is there a code that is good for both?
+    able:
+      - calculate the price of a code that was made for other chances
+      - calculate how unlikely the observed frequencies are under a belief
+      - make one code for two possible worlds
+    needs:
+      entropy/what-typical-message: Rows of independent letters and their chances.
+      entropy/how-uncertainty-measured: Weights and rooms, and the excess of a code over the entropy.
+    atoms: [prob.codes.excess, prob.entropy.types]
+    shows:
+      proofs: [prob.codes.excess.proof, prob.entropy.types.proof]
+      refutes: [prob.codes.false-symmetric]
+    leaves:
+      prob.codes.pinsker: If the relative entropy is small, every event has nearly the same chance under both distributions.
+    leads:
+      rare/what-rare-event-look-like: How unlikely an event about the frequencies is, is decided by the frequencies in it that are cheapest. This is [[prob.entropy.sanov]], and the upper bound there adds up the chances of this page over all possible frequencies.
+      entropy/what-is-already-known: Here the sender believed something wrong. What if the receiver already knows something true?
+      statistics/when-evidence-count-against-hypothesis: For each letter $x$ note $\ln\frac{p(x)}{q(x)}$. If $p$ is true, the sum over $n$ letters has the mean $nD(p\,\|\,q)$. So on average the evidence for $p$ against $q$ grows by the same amount with each letter.
+    note: >-
+      On the page $D$ is always in bits. Say once in the margin that three of the atoms use natural logarithms and that one divides by $\ln2$. The wrong turn: a mistake should cost the same in both directions. If the coin is fair and
+      the code is for $\frac9{10}$, it costs $0.737$ bits for each toss in long rows, and the other way round $0.531$. For a single toss this is false, since rounding hides it. If a result was believed impossible, the code has no word
+      for it, and one calls the price infinite. The proof that teaches most is step 3 of prob.entropy.types.proof: each row with the frequencies $p$ has under $q$ exactly $e^{-nD}$ times the chance that it has under $p$. So the loss of
+      the coder and the evidence of the statistician are one number, read twice. This gives "at most". Fold step 2 there, which gives "not much less", and say that the word "about" ignores a factor that is a power of $n+1$. The picture
+      has the two cut intervals of the page on uncertainty, now with slanted bands. The answer to the opening is the closing problem x.prob.codes.two-beliefs: a code for the mean of the two beliefs pays less than two bits for the whole
+      row beyond the entropy.
 
   - id: what-is-already-known
     question: Must I know what you know, to tell you only the rest?
     role: spine
     answer: >-
-      What is left to tell is the entropy of the message, given what the receiver knows. In the example of this page the sender reaches it without knowing what the receiver knows. On average knowledge never increases uncertainty, though
-      a single piece of news can.
+      What is left to tell is the entropy of the message, given what the receiver knows. In the example of this page the sender reaches it without knowing what the receiver knows. This is luck of a special kind, and it does not always
+      happen.
     opening: >-
       We each have a list of the same $127$ boxes, and some of them are ticked. We know that the two lists differ in at most one box, but not in which. On the telephone I may send you seven bits, and you say nothing. After that you know
       my whole list. How?
     able:
-      - calculate from a table how much is left to tell
+      - calculate how much is left to tell, as a mean over what the receiver may know
       - send a list to somebody who has nearly the same one
-      - tell a statement about the average from a statement about each case
+      - decide by counting how many different messages are needed
     needs:
-      entropy/how-uncertainty-measured: Entropy, and that it is largest for equal chances.
-      independence/what-new-information-chance: Chances after a piece of news.
+      entropy/how-uncertainty-measured: Entropy, and that it is $\log_2m$ for $m$ equally likely results.
       independence/when-does-one-say-nothing: Independence.
-    atoms: [prob.finite.entropy, prob.entropy.known-to-receiver]
+    atoms: [prob.entropy.known-to-receiver]
     shows:
-      proofs: [prob.finite.entropy.proof, prob.entropy.known-to-receiver.proof]
-      refutes: [prob.entropy.false-each-news]
-    leaves:
-      prob.entropy.submodular: The rule that more knowledge leaves less to learn, for groups of variables. It is part (c) of the theorem on entropy, written in another way.
+      proofs: [prob.entropy.known-to-receiver.proof]
     leads:
       fibres/equal-cosets: The map from a list to its seven bits is a homomorphism. So all sets of lists with the same seven bits have the same size $2^{120}$. The sender only names the coset, and the receiver knows one element near the right one.
       noisy/what-limits-code: Now the lists for which the seven bits are all zero. Any two of them differ in at least three places, by [[prob.codes.hamming]]. So a single damaged place can be repaired.
     note: >-
       The wrong turn: I must first find out where we differ, so I have to read out all $127$ boxes. It breaks with one sum. Write the numbers of my ticked boxes in binary and add them without carrying. You do the same, and add your
       result to mine. What comes out is the number of the box where we differ, or $0$. Begin with three boxes and two bits. Fewer than seven bits do not do for $127$ boxes, since for each of your lists $128$ lists of mine are possible.
-      The proof that teaches most is step 2 of prob.entropy.known-to-receiver.proof. For the theory show step 4 of prob.finite.entropy.proof: what is left to tell is the mean of the uncertainties in the single cases. Prove here that the
-      uncertainties add up if one learns several things one after the other. The picture is the rectangle of two variables, with each column enlarged to one unit. A second refuted claim, prob.entropy.false-condition, may be named: two
-      coins say nothing about each other, but they do once the parity of their sum is known. The refuted claim to show is a positive test, after which one is less certain than before. Close with x.prob.entropy.three-cards, which guards
-      against a wrong general rule. There the sender does have to pay for not knowing.
+      The proof that teaches most is step 2 of prob.entropy.known-to-receiver.proof. The trick needs no chances. Say where they enter: if your list is any list with the same chance, and the $128$ possible differences are equally likely
+      too, then in each case I hesitate between $128$ equally likely lists, and seven bits is the entropy that is left. So define what is left to tell as the mean of the uncertainties in the single cases. Close with
+      x.prob.entropy.three-cards. There the sender does have to pay for not knowing, if nobody may ever err and there is only one round. Name as a question what happens for long rows with a small chance of an error, and do not answer
+      it.
 
-  - id: what-does-wrong-belief-cost
-    question: What does it cost to believe in the wrong chances?
+  - id: how-uncertainties-add
+    question: Does more knowledge always leave less to learn?
     role: spine
     answer: >-
-      If the letters have the chances $p$ and the code is made for $q$, the price is the relative entropy of $p$ and $q$, in bits for each letter. The same number tells how fast the belief is refuted: $q$ produces rows with the
-      frequencies $p$ with a chance of about $2^{-nD}$. It is never negative, and it depends on the direction.
+      On average it does. The uncertainty of a pair is the uncertainty of the first part and what is then left of the second, and what is left is at most what there was before. It is the same exactly if the two are independent. But a
+      single piece of news can make one less certain than before.
     opening: >-
-      You have a perfect code for long rows of a coin that shows heads with the chance $\frac9{10}$. It needs about $0.469$ bits for each toss. One day somebody exchanges the coin for a fair one. Now your code needs $1.737$ bits for
-      each toss. Writing down the tosses as they are would need one. Is there a way to be safe against such a surprise?
+      One of ten persons has a certain disease. A test finds every ill person, but it also reports one of nine healthy ones as ill. Before the test you would bet at nine to one that you are healthy. The test is positive. Now the chances
+      are even, and you know less than before, although you have learned something. Can a test do this on average?
     able:
-      - calculate the price of a code that was made for other chances
-      - estimate how soon a wrong belief is found out
-      - show that two distributions with a small relative entropy give every event nearly the same chance
+      - calculate from a table how much is left to learn
+      - split an uncertainty into steps, in any order
+      - tell a statement about the average from a statement about each case
     needs:
-      entropy/what-typical-message: Rows of independent letters and their chances.
-      entropy/how-uncertainty-measured: Weights and rooms, and the excess of a code over the entropy.
-    atoms: [prob.codes.excess, prob.entropy.types, prob.codes.pinsker]
+      entropy/what-is-already-known: What is left to tell, as a mean over the single cases.
+      entropy/how-uncertainty-measured: Uncertainty measured with wrong chances is never too small.
+      independence/what-new-information-chance: Chances after a piece of news.
+      independence/when-does-one-say-nothing: Independence.
+    atoms: [prob.finite.entropy, prob.entropy.submodular]
     shows:
-      proofs: [prob.codes.excess.proof, prob.entropy.types.proof, prob.codes.pinsker.proof]
-      refutes: [prob.codes.false-symmetric]
+      proofs: [prob.finite.entropy.proof, prob.entropy.submodular.proof]
+      refutes: [prob.entropy.false-each-news, prob.entropy.false-condition]
     leads:
-      rare/what-rare-event-look-like: If something very unlikely has happened to the frequencies, it has most likely happened in the cheapest way. This is [[prob.entropy.sanov]], and its proof adds up the chances of this page over all possible frequencies.
-      statistics/when-evidence-count-against-hypothesis: For each letter $x$ note $\ln\frac{p(x)}{q(x)}$. If $p$ is true, the sum over $n$ letters has the mean $nD(p\,\|\,q)$. So on average the evidence for $p$ against $q$ grows by the same amount with each letter.
+      entropy/how-entropy-count: Reveal an object part by part. Then what each part costs bounds the number of objects.
+      averages-settle/what-variance-promise: 'For independent variables the uncertainties add up, as variances do. Is this more than a likeness? For variances it is enough that the variables are independent in pairs, and for uncertainties of three variables it is not: take two coins and the parity of their sum.'
     note: >-
-      Say once that relative entropy is given with natural logarithms in three of the atoms, and that one divides by $\ln2$ to get bits. The wrong turn: a mistake should cost the same in both directions. If the coin is fair and the code
-      is for $\frac9{10}$, it costs $0.737$ bits for each toss, and the other way round $0.531$. If a result was believed impossible, no code word is left for it. The proof that teaches most is step 3 of prob.entropy.types.proof: each
-      row with the frequencies $p$ has under $q$ exactly $e^{-nD}$ times the chance that it has under $p$. So the loss of the coder and the evidence of the statistician are one number, read twice. Fold step 2 there. Of
-      prob.codes.pinsker.proof show how one passes to a single event, and quote the inequality in one variable. The picture has the two cut intervals of the page on uncertainty, now with slanted bands. The answer to the opening is the
-      closing problem x.prob.codes.two-beliefs: a code for the mean of the two beliefs pays less than two bits for the whole row beyond the entropy.
+      The wrong turn: news removes possibilities, so it always makes one more certain. It breaks in the opening. The uncertainty is $0.469$ bits before the test and one bit after a positive result. But four of five results are negative,
+      and then nothing is left to learn. So on average it falls to $\frac15$. The proof that teaches most is step 4 of prob.finite.entropy.proof with the rule that uncertainties add up: the logarithm of a product of chances is a sum. In
+      step 1 use the inequality with the tangent from prob.codes.divergence in place of Jensen's. In step 3 the wrong chances are those that the pair would have if its parts were independent. The picture is the rectangle of two
+      variables with weights in its cells, and beside it each column enlarged to one unit. Show prob.entropy.submodular in one line as part (c), written for groups of variables. The second refuted claim is short: two coins say nothing
+      about each other, but they do once the parity of their sum is known. Close with the table of the opening, turned round: how much does the state of health leave open about the test?
 
   - id: how-entropy-count
     question: How can entropy count things that are not random?
@@ -194,14 +231,14 @@ readings:
       Draw one element of a finite set, each with the same chance. The entropy of the result is $\log_2$ of the number of elements. So whatever bounds the entropy bounds the size. One may reveal the parts of the element one after the
       other, and what each part costs is bounded by the shadows of the set.
     opening: >-
-      Small cubes of the same size are piled up in the corner of a room, and they may even float. The shadows on the floor and on the two walls consist of $6$, $8$ and $12$ squares. How many cubes can there be? You know neither the form
-      nor the height of the pile. But there are at most $24$, and $24$ is possible.
+      Some cells of a grid of small cubes are filled, anywhere in a room. Seen straight from above, from the front and from the side, the filled cells cast shadows of $6$, $8$ and $12$ squares. How many cubes can there be? You know
+      nothing about their arrangement. But there are at most $24$, and $24$ is possible.
     able:
       - bound the size of a set by the sizes of its shadows
       - bound the number of triangles by the number of edges
-      - say when such a bound is reached
+      - give cases in which such a bound is reached
     needs:
-      entropy/what-is-already-known: Uncertainties add up, and more knowledge leaves less to learn.
+      entropy/how-uncertainties-add: Uncertainties add up, and more knowledge leaves less to learn.
       entropy/how-uncertainty-measured: Among $m$ results the entropy is at most $\log_2m$.
     atoms: [prob.finite.shearer, prob.entropy.cube]
     shows:
@@ -222,15 +259,16 @@ readings:
       Not for the entropy, since every order gives the same sum. But it matters for what can be seen of the sum. If the rows of a table are revealed in a random order, the number of choices that remain for one row is equally likely to
       be each of $1,\ldots,d$. This gives an exact bound for the number of ways to assign people to jobs.
     opening: >-
-      Thirty people and thirty jobs, and each person can do exactly three of the jobs. In how many ways can all the jobs be given out, one to each person? Each has three choices, so there are at most $3^{30}$ ways, more than
-      $2\cdot10^{14}$. In truth there are never more than $6^{10}=60\,466\,176$, and this number is possible.
+      Thirty people and thirty jobs, and each person can do exactly three of the jobs. Some jobs may be popular and others not. In how many ways can all the jobs be given out, one to each person? Each has three choices, so there are at
+      most $3^{30}$ ways, more than $2\cdot10^{14}$. In truth there are never more than $6^{10}=60\,466\,176$, and this number is possible.
     able:
       - bound the number of assignments from the numbers of choices
       - average a bound over an order that one may choose freely
-      - say when the bound is reached
+      - give cases in which the bound is reached
     needs:
       entropy/how-entropy-count: The number of elements of a set from the entropy of a random element.
-      entropy/what-is-already-known: Uncertainties add up, in any order.
+      entropy/how-uncertainties-add: Uncertainties add up, in any order.
+      chance-means/whose-average: The mean of a number that depends on chance.
     atoms: [prob.entropy.permanent]
     shows:
       proofs: [prob.entropy.permanent.proof]

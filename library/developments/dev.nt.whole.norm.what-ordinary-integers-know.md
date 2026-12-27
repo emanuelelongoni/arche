@@ -26,7 +26,7 @@ There is a rule. For $a + b\theta + c\theta^2$ with integers $a, b, c$ calculate
 
 $$a^3 + 2b^3 + 4c^3 - 6abc .$$
 
-For the first number it is $1 + 2 + 4 - 6 = 1$, and for the second $1 + 2 = 3$. This page is about where such an integer comes from, and what it knows.
+For the first number it is $1 + 2 + 4 - 6 = 1$, and for the second $1 + 2 = 3$. Where does such an integer come from, and what does it know?
 
 :::write guess line
 For $1 + \sqrt2$ one multiplies by $1 - \sqrt2$. What should one multiply $1 + \theta$ by, and how would you find it?

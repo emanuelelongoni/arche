@@ -183,7 +183,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 What happens in dimension $1$? Let $f \colon \mathbb R \to \mathbb R$ be a bijection. The space $\mathbb R$ has only one line, and $f$ sends it to itself.
 
 1. Give such an $f$ that is not affine.
-2. At which place does the proof on this page break down?
+2. At which place does the proof above break down?
 3. Suppose now that $f$ also respects midpoints, $f(\frac{x + y}{2}) = \frac{f(x) + f(y)}{2}$, and that $f(x) < f(y)$ for $x < y$. Show that $f$ is affine.
 +++ hint
 For the third part, first make $f(0) = 0$ and $f(1) = 1$ by an affine change. Which numbers does $f$ then leave in their places?

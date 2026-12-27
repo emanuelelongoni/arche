@@ -226,7 +226,7 @@ Let $p$ be a prime number. For a fraction $x = p^v \frac ab \ne 0$, with integer
 The field $\mathbb Q_p$ of *$p$-adic numbers* consists of the Cauchy sequences of fractions, where two sequences are regarded as equal if their difference tends to $0$. Sums and products are formed term by term, and $|x|_p$ is the limit of the sizes of the terms.
 :::
 
-A *field* is a ring in which every element except $0$ has an inverse, and $0 \ne 1$. The elements of $\mathbb Q_p$ with $|x|_p \le 1$ are [exactly the $p$-adic integers](/atom/nt.padic.inverse-limit) of this page. For each of them is given by a Cauchy sequence of integers. From some place on the last $n$ digits of these integers do not change any more, and so the sequence tells us all remainders. The other elements of $\mathbb Q_p$ are $p$-adic integers divided by a power of $p$. They have finitely many digits to the right of the point.
+A *field* is a ring in which every element except $0$ has an inverse, and $0 \ne 1$. The elements of $\mathbb Q_p$ with $|x|_p \le 1$ are [exactly the $p$-adic integers](/atom/nt.padic.inverse-limit) from above. For each of them is given by a Cauchy sequence of integers. From some place on the last $n$ digits of these integers do not change any more, and so the sequence tells us all remainders. The other elements of $\mathbb Q_p$ are $p$-adic integers divided by a power of $p$. They have finitely many digits to the right of the point.
 
 So there is one field of fractions, and there are many ways to be close. Each prime number gives one, and the usual distance is another.
 

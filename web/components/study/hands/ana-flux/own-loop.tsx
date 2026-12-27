@@ -46,7 +46,7 @@ export default function OwnLoop({ show = "plain" }: { show?: "plain" | "hole" })
   const many = Math.abs(round);
   return (
     <>
-      <p>Pull the corners of the walk. It goes round once, from the first corner back to it. Green pieces have the arrows with you, the others have them against you.</p>
+      <p>Pull the corners of the walk. It goes from corner to corner and back to the first. Green pieces have the arrows with you, the others have them against you.</p>
       <Choose names={names.map((n) => FIELDS[n].name)} at={names.indexOf(field)} on={(i) => put({ field: names[i], p })} label="A field of arrows" />
       <Choose names={walks.map((w) => w.name)} at={walks.findIndex((w) => w.p === p)} on={(i) => put({ field, p: walks[i].p })} label="A walk to begin with" />
       <div className="duo">
@@ -86,7 +86,7 @@ export default function OwnLoop({ show = "plain" }: { show?: "plain" | "hole" })
             <>
               <p className="big">The work round the walk is {field === "hole" && round ? `${dec(total)}, that is ${many === 1 ? "" : `${many} times `}2π${round < 0 ? " with a minus sign" : ""}` : dec(total)}.</p>
               <p>
-                {Math.abs(along) < 0.005 && Math.abs(against) < 0.005 ? "The arrows are across all the way." : `With you ${dec(along)}, against you ${dec(-against)}.`} {f.words}
+                {Math.abs(along) < 0.005 && Math.abs(against) < 0.005 ? (p.every(([x, y]) => x === p[0][0] && y === p[0][1]) ? "You stay where you are, so there is no work." : "The arrows are across all the way.") : `With you ${dec(along)}, against you ${dec(-against)}.`} {f.words}
               </p>
               <p>
                 {field === "hole"

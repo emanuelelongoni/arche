@@ -76,7 +76,7 @@ export default function OwnWeather() {
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
           <p className="big">At the end the room has {dec(end, 1)} degrees.</p>
           <p>
-            In this average the beginning weighs {percent(w[0])} percent, and the last day {percent(w[N])}. Most weight lies on {most}.
+            In this average the beginning weighs {percent(w[0])} percent, and the last day {percent(w[N])}. The largest single weight is that of {most}.
           </p>
           <p>{low === high ? `Everything was ${low} degrees, so nothing happens.` : `The room was never colder than ${low} and never warmer than ${high} degrees, whatever the halving time.`}</p>
         </div>

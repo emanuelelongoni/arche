@@ -88,7 +88,7 @@ export default function OwnPlanimeter() {
                       : ""
                     : i < n
                       ? "Lead the pin on, until it is back."
-                      : "The two agree. Now move the pole: the wheel rolls in another way, and ends at the same number."}
+                      : `The two agree${dec(all, 1) === dec(size, 1) ? "" : " up to rounding"}. Now move the pole, but leave it outside the lake: the wheel rolls in another way, and ends at the same number.`}
                 </p>
               </>
             )}

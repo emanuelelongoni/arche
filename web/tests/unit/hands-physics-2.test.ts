@@ -106,6 +106,12 @@ test("hills: smooth, and the ends and times are right", () => {
   const [l, r] = [reach(slope, 2, 1, -1), reach(slope, 2, 1, 1)];
   assert.deepEqual([l.kind, r.kind], ["out", "turn"]);
   near(time(slope, 2, 0, 2), 2, 1e-3);
+  // A level place that is no summit, exactly at the line, is never reached. A narrow summit above the line is not jumped over.
+  const step = hill([2, 3, 2.25, 2, 1.75, 1, 2]);
+  assert.deepEqual([reach(step, 2, 4, -1).kind, reach(step, 2, 4, 1).kind], ["level", "turn"]);
+  near(reach(step, 2, 4, -1).at, 3, 1e-3);
+  const narrow = hill([0.25, 1, 3.5, 1.25, 1.5, 2.25, 1.75]);
+  assert.ok(narrow.v(reach(narrow, 3.5, 3.1, -1).at) > 3.49 && reach(narrow, 3.5, 3.1, -1).kind === "turn");
   // However one draws, there is an answer, and the hill lies below the line in between.
   const roll = dice(11);
   for (let k = 0; k < 150; k++) {
@@ -145,8 +151,8 @@ test("loops: with and against add up to the work that is named", () => {
       near(along + against, work(f, p), 1e-9);
     }
     if (clear(p) > 0.3) {
-      const { along, against } = walked("hole", p, 4000);
-      near(along + against, 2 * Math.PI * turns(p), 1e-4);
+      const { along, against } = walked("hole", p);
+      near(along + against, 2 * Math.PI * turns(p), 1e-9);
     }
   }
   assert.equal(turns([[2.5, 0], [-1.5, 2], [-1.5, -2], [2, 2], [-2.5, 0.5], [0.5, -2]]), 2);

@@ -32,6 +32,7 @@ export default function OwnPuffs() {
   const at = ([x, y]: [number, number]) => `${(CX + (x - mx) * s).toFixed(1)} ${(CY - (y - my) * s).toFixed(1)}`;
   const round = closes(every);
   const nothing = wide < 1e-9;
+  const facing = every % 100 === 50;
   const largest = round === null ? null : 1 / Math.sin(Math.PI * (Math.abs(every % 100) / 100));
   return (
     <>
@@ -58,13 +59,19 @@ export default function OwnPuffs() {
               {nothing ? `After ${n} puffs the hammer is at rest again.` : `After ${n} ${n === 1 ? "puff" : "puffs"} the swing is ${dec(wide)} times as wide as after one.`}
             </p>
             <p>
-              {loses
+              {n === 1
+                ? "One puff, one arrow. The next puffs show what the rhythm does."
+                : loses
                 ? round === null
                   ? "All arrows lie in one line, and the older ones have shrunk. However many you blow, the width stays below 20."
-                  : "The older arrows have shrunk, so the chain winds up."
+                  : facing
+                    ? "The arrows point to and fro on one line, and the older ones have shrunk."
+                    : "The older arrows have shrunk, so the chain winds up."
                 : round === null
                   ? "All arrows lie in one line. Each puff adds one more."
-                  : `The chain bends round. It is closed after ${round} puffs, and the swing never gets wider than ${dec(largest!)} times one puff.`}
+                  : facing
+                    ? "Each puff undoes the one before. The swing never gets wider than after one puff."
+                    : `The chain bends round. It is closed after ${round} puffs, and the swing never gets wider than ${dec(largest!)} times one puff.`}
             </p>
           </div>
         </div>

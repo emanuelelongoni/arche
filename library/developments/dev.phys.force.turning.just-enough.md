@@ -60,7 +60,7 @@ There may be several valleys below the same line. The energy does not tell in wh
 
 What happens at the place where the hill meets the line? If the hill is not level there, the force pushes the body back. It is at rest for a moment only, and then runs downhill the way it came. It must be [the same way with the same speeds][^film], since the energy gives one speed for each place. If this happens on both sides, the body runs to and fro for ever.
 
-[^film]: One can also say it with a film. If the force depends on the place alone, a film shown backwards [obeys the same law](/read/dev.phys.force.two-pictures.ball-in-the-air). At a place of rest the film forwards and the film backwards have the same state. So they are the same film.
+[^film]: One can also say it with a film. If the force depends on the place alone, a film shown backwards [obeys the same law](/read/dev.phys.force.two-pictures.ball-in-the-air). At a place of rest the film forwards and the film backwards have the same state. On a smooth hill a state has only one future, so they are the same film.
 
 ::drills line
 
@@ -166,10 +166,10 @@ The constant function $b$ obeys the law too, because $V'(b) = 0$. At the time $t
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Multiply a law of force on a line by the velocity, and the energy falls out.
+- If the force on a line depends on the place alone, multiply the law by the velocity, and the energy falls out.
 - Draw the hill and a horizontal line. Where the hill is above the line, the body never is.
-- An area can be infinitely high and still finite. At a steep wall it is, at a level summit it is not.
-- To rest is a motion as well. What is at rest at a place where nothing pulls has always been there.
+- An area can be infinitely high and still finite. At a steep wall it is, at the level summit of a smooth hill it is not.
+- To rest is a motion as well. On a smooth hill, what is at rest at a level place has always been there.
 :::
 
 ## Problems

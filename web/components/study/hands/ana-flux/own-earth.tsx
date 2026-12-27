@@ -44,8 +44,8 @@ export default function OwnEarth() {
   else if (r === 0) more = "All directions are alike here, so the pull can have none.";
   else if (r > 1) more = "Out here only the whole mass counts, as if it sat at the centre.";
   else if (inside(rho, r) === 0) more = "Nothing lies deeper than you. You are in the hollow, and there is no pull anywhere in it.";
-  else if (Math.abs(here - two) < 0.005) more = "Just below you the rock has nearly two thirds of the mean density of what lies deeper. One step down changes the pull hardly at all.";
-  else more = `Just below you the density is ${dec(here, 1)}, and two thirds of the mean density of all that lies deeper are ${dec(two)}. So one step down the pull ${here < two ? "grows" : "gets weaker"}.`;
+  else if (Math.abs(here - two) < 0.005) more = "Just below you the rock has nearly two thirds of the mean density of what lies deeper. At first the pull hardly changes on the way down.";
+  else more = `Just below you the density is ${dec(here, 1)}, and two thirds of the mean density of all that lies deeper are ${dec(two)}. So the pull ${here < two ? "grows" : "gets weaker"} at first on the way down.`;
   return (
     <>
       <p>Pull the green points to give each of the four shells its density. Then pull the other point to where you are, down a shaft or up into the sky.</p>
@@ -82,7 +82,7 @@ export default function OwnEarth() {
           <p className="big">
             {where} the pull is {dec(g)} metres per second in each second.
           </p>
-          <p>{all === 0 ? "" : r > 0 && r < 1 ? `${part < 0.05 ? "Hardly any" : `${part < 10 ? dec(part, 1) : Math.round(part)} percent`} of the mass lies deeper than you. The rest does nothing.` : r >= 1 ? "The whole ball pulls." : ""}</p>
+          <p>{all === 0 || part === 0 ? "" : r > 0 && r < 1 ? `${part < 0.05 ? "Hardly any" : `${part < 10 ? dec(part, 1) : Math.round(part)} percent`} of the mass lies deeper than you. The rest does nothing.` : r >= 1 ? "The whole ball pulls." : ""}</p>
           <p>{more}</p>
         </div>
       </div>

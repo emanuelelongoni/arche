@@ -33,9 +33,11 @@ The two others [go round a loop](/read/dev.ana.flux.green.the-wheel-knows) that 
 3. The work of $E$ round a loop is the rate at which the flux of $B$ through it decreases.
 4. The work of $B$ round a loop is $\mu_0$ times the current through it, plus $\varepsilon_0\mu_0$ times the rate at which the flux of $E$ through it increases.
 
+What passes through a loop is counted towards the side from which the walk round it looks counterclockwise.
+
 [^charges]: The first of them is again a law with the square of the distance. The difference is that charges can have either sign.
 
-The third law is at work in every power station: a magnet that turns beside a coil drives a current. The fourth says that a current has a magnetic field round it, and then it says something more.
+The third law is at work in most power stations: a magnet that turns beside a coil drives a current. The fourth says that a current has a magnetic field round it, and then it says something more.
 
 :::atom ana.flux.edges | At each place, or round each edge
 For fields with continuous first derivatives and continuous densities of charge and current, the four laws for all balls and all flat discs at rest say the same as four equations that hold at each place and at each time:
@@ -101,7 +103,7 @@ None. The fourth law would say $k' = 0$, so $k = 0$, and then $h' = 0$ by the th
 :::pause
 Tables give $\varepsilon_0 = 8.854\cdot10^{-12}$ and $\mu_0 = 1.2566\cdot10^{-6}$ in the units of metre, kilogram, second and ampere. Calculate the speed.
 +++
-The product is about $1.1126\cdot10^{-17}$, its root $3.3355\cdot10^{-9}$, and one over it is $2.998\cdot10^8$ metres in a second.
+The product is about $1.1126\cdot10^{-17}$, its root $3.3355\cdot10^{-9}$, and one over it is $2.998\cdot10^8$ metres in a second. Today's tables calculate $\varepsilon_0$ from the speed of light, so this only checks the arithmetic. The real test was the measurement of 1857.
 :::
 
 This was one direction and one kind of arrow. The same follows for every solution without charges and currents. Take the curl of the third equation, and put the fourth one in.
@@ -146,7 +148,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Two of the laws count through closed surfaces, two go round loops at rest.
 - All surfaces with the same edge must give the same. This is why a changing electric field has to count like a current.
 - Where there are neither charges nor currents, an uneven $E$ makes $B$ change, and an uneven $B$ makes $E$ change.
-- For a bump that travels, one law asks for $B = \frac Ev$ and the other for $B = \frac{vE}{c^2}$. They agree only at the speed $c$.
+- For a bump that travels along the one direction in which the fields change, one law asks for $B = \frac Ev$ and the other for $B = \frac{vE}{c^2}$. They agree only at the speed $c$.
 - The speed $c = \frac1{\sqrt{\varepsilon_0\mu_0}}$ can be found without light. That light is such a wave had to be tested.
 :::
 
@@ -165,7 +167,7 @@ Let $B$ and $E$ have continuous second derivatives, and let the first and the fo
 +++ hint
 The divergence of a curl is $0$.
 +++
-Take the divergence of the fourth law: $0 = \mu_0\operatorname{div}j + \varepsilon_0\mu_0\frac\partial{\partial t}\operatorname{div}E = \mu_0\left(\operatorname{div}j + \frac{\partial\varrho}{\partial t}\right)$. If more current flows out of a small region than into it, the charge there decreases by just as much. Without the added term we would get $\operatorname{div}j = 0$, so charge could never be heaped up anywhere, not even on a plate.
+Take the divergence of the fourth law: $0 = \mu_0\operatorname{div}j + \varepsilon_0\mu_0\frac\partial{\partial t}\operatorname{div}E = \mu_0\left(\operatorname{div}j + \frac{\partial\varrho}{\partial t}\right)$. If more current flows out of a small region than into it, the charge there decreases by just as much. Without the added term we would get $\operatorname{div}j = 0$, so, if no charge gets lost, charge could never be heaped up anywhere, not even on a plate.
 :::
 
 :::write water short | Water

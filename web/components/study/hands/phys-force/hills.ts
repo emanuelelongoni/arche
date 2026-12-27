@@ -51,11 +51,16 @@ export function summits(h: Hill) {
   return out;
 }
 
-export type End = { at: number; kind: "turn" | "summit" | "out" };
+export type End = { at: number; kind: "turn" | "summit" | "level" | "out" };
 const NEAR = 1e-9;
-/** How far a body with the energy E gets from x to one side: to a place where it turns, to a level summit of just this height, or out of the picture. */
+/** How far a body with the energy E gets from x to one side: to a place where it turns, to a level summit or another level place of just this height, or out of the picture. */
 export function reach(h: Hill, E: number, x: number, side: 1 | -1): End {
-  const tops = summits(h).filter((s) => Math.abs(h.v(s) - E) < NEAR);
+  const all = summits(h);
+  const tops = all.filter((s) => Math.abs(h.v(s) - E) < NEAR);
+  const wall = (a: number, b: number): End => {
+    const w = root((s) => (h.v(s) - E) * side, Math.min(a, b), Math.max(a, b));
+    return { at: w, kind: Math.abs(h.slope(w)) < 1e-6 ? "level" : "turn" };
+  };
   const step = h.end / GRID;
   let at = x;
   for (;;) {
@@ -64,9 +69,12 @@ export function reach(h: Hill, E: number, x: number, side: 1 | -1): End {
     if (top !== undefined) return { at: top, kind: "summit" };
     if (next < 0 || next > h.end) {
       const edge = side > 0 ? h.end : 0;
-      return h.v(edge) >= E && at !== edge ? { at: root((s) => (h.v(s) - E) * side, Math.min(at, edge), Math.max(at, edge)), kind: "turn" } : { at: edge, kind: "out" };
+      return h.v(edge) >= E && at !== edge ? wall(at, edge) : { at: edge, kind: "out" };
     }
-    if (h.v(next) >= E) return { at: root((s) => (h.v(s) - E) * side, Math.min(at, next), Math.max(at, next)), kind: "turn" };
+    // A summit between two steps can be higher than both.
+    const hidden = all.find((s) => (s - at) * side > 0 && (next - s) * side > 0 && h.v(s) > E);
+    if (hidden !== undefined) return wall(at, hidden);
+    if (h.v(next) >= E) return wall(at, next);
     at = next;
   }
 }

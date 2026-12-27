@@ -40,7 +40,7 @@ It helps most when the arrow already points in the direction of the addition. Th
 
 So let the first puff hit the hammer at rest, and let each further one come exactly one full turn later. All the additions lie in one line, and after $n$ puffs the width is $n\,r$. In a minute there are thirty puffs, and from one millimetre come thirty.
 
-And if one blows in another rhythm? To see this, turn your head with the arrow. Then the old arrows stand still, and each new addition is turned against the one before it [by the same angle][^polygon]. The additions form a chain. If the angle is a full turn, or $0$, the chain is straight. For every other angle it bends round, and all its links stay on one circle, however long one goes on blowing.
+And if one blows in another rhythm? To see this, turn your head with the arrow. Then the old arrows stand still, and each new addition is turned against the one before it [by the same angle][^polygon]. The additions form a chain. If the angle is a full turn, or $0$, the chain is straight. For every other angle it bends round, and the ends of all its links lie on one circle, however long one goes on blowing.
 
 [^polygon]: ![polygon]
   Twelve puffs, each a tenth of a turn too late. After ten of them the chain is closed, and the hammer is at rest again.
@@ -106,7 +106,7 @@ Two unknown numbers, and one trick to find both. Replace the shadow by the arrow
 
 $$\left(-\omega^2 + 2ic\,\omega + \omega_0^2\right)A = 1 .$$
 
-The equation for motions has become a division. The length $R$ of $A$ is the width, and its angle is the delay.
+The equation for motions has become a division. The length $R$ of $A$ is the width. Its angle is $-\delta$, the delay with a minus sign.
 
 :::atom ana.rates.push-damped | What friction leaves of a push
 Let $c, \omega_0, \omega > 0$, and let
@@ -140,7 +140,7 @@ $$r\,(1 + q + \cdots + q^{n-1}) = r\,\frac{1 - q^n}{1 - q} .$$
 
 [^turn]: With friction a full turn takes a little longer than without, $\frac{2\pi}{\sqrt{\omega_0^2 - c^2}}$ with $c < \omega_0$. The widths are here the lengths of the arrow just after the last puff, whose second part is now the velocity at $x = 0$ divided by $\sqrt{\omega_0^2 - c^2}$.
 
-Suppose that the hammer, left alone, loses half of its width in two minutes. With two seconds for a full turn that is sixty turns, so $q = 2^{-1/60}$. After a minute, with thirty puffs, the sum is about $25$ instead of $30$. In the long run it approaches $\frac r{1 - q}$, about $87$ times one puff. Then each puff only brings back what has been lost since the one before.
+Suppose that the hammer, left alone, loses half of its width in two minutes. With two seconds for a full turn that is sixty turns, so $q = 2^{-1/60}$. After a minute, with thirty puffs, the sum is about $25.5$ instead of $30$. In the long run it approaches $\frac r{1 - q}$, about $87$ times one puff. Then each puff only brings back what has been lost since the one before.
 
 :::note
 *Try it.* First blow once at the hammer at rest, and measure how far it goes. Then blow thirty times, each time as it passes the middle away from you, and measure again. Count how many swings it takes, left alone, until it goes half as far. From these numbers you can calculate your thirty puffs. No two puffs are alike, so expect only a rough agreement. This has not been tried here, and no width is promised.
@@ -178,7 +178,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Think of each push as an arrow. In the wrong rhythm the arrows run round in a circle.
 - Near its own rhythm a thing swells and fades. The nearer, the longer and the higher.
 - For a push in one wave replace the shadow by the arrow. To differentiate is then to multiply, and a law of motion is a division.
-- In its own rhythm only friction limits the swing, so the width tells the friction.
+- In its own rhythm only friction limits the swing, so the width tells the friction, if one knows the strength of the push and the rhythm.
 :::
 
 ## Problems

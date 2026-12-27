@@ -68,7 +68,7 @@ A planet and its star pull at each other. So there is no fixed centre round whic
 
 Jupiter has about a thousandth of the mass of the Sun, more exactly the part $\frac1{1047}$, and is $778$ million kilometres away. So it makes the Sun run round a point that is $742\,000$ kilometres from the Sun's centre, a little more than the Sun's own radius. This takes nearly twelve years, with $12$ metres per second, about as fast as the fastest sprinters run.
 
-This is how the first planet of another star like the Sun was found. In 1995 Mayor and Queloz [reported][^peg] that the star 51 Pegasi comes towards us and goes away from us in turn, with up to $59$ metres per second, once in $4.23$ days. Nothing could be seen beside it.
+This is how the first planet of another star like the Sun was found. In 1995 Mayor and Queloz [reported][^peg] that the velocity of the star 51 Pegasi along our line of sight swings to and fro about its mean, by up to $59$ metres per second to either side, once in $4.23$ days. Nothing could be seen beside it.
 
 [^peg]: *Reported.* M. Mayor and D. Queloz, [IAU Circular 6251](https://tamkin3.eps.harvard.edu/iauc/06200/06251.html), October 1995: the period is $4.2293 \pm 0.0011$ days, the speed $0.059 \pm 0.003$ kilometres per second, the orbit is taken as a circle, and the mass of the companion is at least $0.47 \pm 0.02$ of the mass of Jupiter.
 
@@ -198,7 +198,7 @@ Where they meet, there is the centre of mass. It is $6\cdot\frac{70}{120} = 3.5$
 :::write braking short | There and back
 A rocket is to reach the speed $2u$ in free space and then to stop again. Which part of the mass at the start may be left at the end? What would it be for the speed $2u$ alone?
 +++
-For $2u$ the quotient must be $e^2$, so the part $e^{-2}$ is left, about $\frac17$. To stop again takes the same quotient once more, for the velocity has to change by $2u$ again. So $e^{-4}$ is left, about $\frac1{55}$. To brake costs as much as to accelerate, and the fuel for it has to be made faster first.
+For $2u$ the quotient must be $e^2$, so the part $e^{-2}$ is left, about $\frac17$. To stop again takes the same quotient once more, for the velocity has to change by $2u$ again. So $e^{-4}$ is left, about $\frac1{55}$. To brake takes the same quotient as to accelerate, and the fuel for it has to be made faster first.
 :::
 
 :::write springs short | Two balls and a spring

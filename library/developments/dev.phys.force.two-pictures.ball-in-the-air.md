@@ -67,7 +67,7 @@ Let the force $F$ be a function of the place that is nowhere too steep: near eac
 
 There is a consequence that one can see. Let two paths in the plane go through the same point, perhaps one of them today and the other tomorrow. The law does not ask for the date. So the one motion, begun a day later, is the other. The two paths are pieces of *one* path. [Different paths never cross][^cross].
 
-[^cross]: Two things are used here. The law must not change with the time. And it must not be too steep. For $x'' = t$ the paths do cross: from the state $(0, 0)$ one motion goes to the right if it begins at the time $1$, and another one to the left if it begins at the time $-1$. There the time belongs to the state.
+[^cross]: Two things are used here. The law must not change with the time. And it must not be too steep. For $x'' = t$ different paths do go through one point: from the state $(0, 0)$ one motion goes to the right if it begins at the time $1$, and another one to the left if it begins at the time $-1$. There the time belongs to the state.
 
 ::live phys-force/own-state
 
@@ -114,7 +114,7 @@ A good answer is: one picture and one velocity. If you have only a camera, take 
 
 ## What if the law is too steep?
 
-There is one condition left that one gladly overlooks. Here is a force that is $0$ in the middle and pushes outwards everywhere else,
+There is one condition left that one gladly overlooks. Here is a force that is $0$ in the middle and pushes to the right everywhere else,
 
 $$x'' = 12\,\sqrt{|x|} .$$
 

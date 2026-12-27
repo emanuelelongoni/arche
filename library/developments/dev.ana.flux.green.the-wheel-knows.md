@@ -86,7 +86,7 @@ Now back to the instrument. An arm of the length $a$ turns about a fixed point, 
 
 While the pin runs along the shore, the rod sweeps over the paper. A rod that is moved sideways by $w$ sweeps the area $b\,w$. If it is moved back, the area is counted negatively. If it turns by a small angle $d\theta$ about the elbow, it sweeps the thin sector $\frac{b^2}2\,d\theta$.
 
-What does the rod sweep in all, when the pin has run once round the lake and everything is back in its place? The lower end of the rod, the elbow, only runs to and fro on a piece of its circle. Every bit of paper between the elbow's arc and the lake is swept as often in one direction as in the other. The lake remains, swept once.
+What does the rod sweep in all, when the pin has run once round the lake and everything is back in its place? The other end of the rod, the elbow, only runs to and fro on a piece of its circle. Every bit of paper between the elbow's arc and the lake is swept as often in one direction as in the other. The lake remains, swept once.
 
 And what does the wheel tell? Let its travel be $W$. If it sits at the elbow, $W$ is the sum of all sideways movements. If it sits further along the rod, it also turns when the rod turns, but [the rod comes back to its first direction][^turning]. All the turning together is $0$, so it adds nothing, neither for the wheel nor for the swept area. What remains is
 
@@ -111,7 +111,7 @@ The slope of $\langle J, n\rangle$ is $\langle J', n\rangle - \langle J, e\rangl
 :::pause
 What if the pole lies in the lake? Then arm and rod make one full turn. For which circle does the wheel not turn at all?
 +++
-One gets $b\,W + \pi\,(a^2 + b^2 - 2bc)$, where $c$ is the distance of the wheel from the elbow, measured along the rod towards the pin. For the circle round the pole with the radius $\sqrt{a^2 + b^2 - 2bc}$ this is its whole area, so $W = 0$. When the pin is on this circle, the line from the pole to the wheel is at a right angle to the rod. So the wheel moves along its own axis and only slides.
+One gets $b\,W + \pi\,(a^2 + b^2 - 2bc)$, where $c$ is the distance of the wheel from the elbow, measured along the rod towards the pin. If the wheel is nearer to the elbow than the pole is, $c < a$, the pin can run on the circle round the pole with the radius $\sqrt{a^2 + b^2 - 2bc}$. There the second term is the whole area, so $W = 0$. When the pin is on this circle, the line from the pole to the wheel is at a right angle to the rod. So the wheel moves along its own axis and only slides. If $c \ge a$, there is no such circle.
 :::
 
 :::recall guess
@@ -121,7 +121,7 @@ This was your guess about the wheel.
 It may turn forwards on one stretch of the shore and back on another. Only what is left at the end counts, and that is the lake.
 
 :::note
-*Try it without an instrument.* Draw a lake on squared paper. Choose about thirty points on its shore, read off their coordinates, and add up $\frac12(x_iy_{i+1} - x_{i+1}y_i)$ round the shore. This is the exact area of the polygon through the points. Then count the squares, and compare.
+*Try it without an instrument.* Draw a lake on squared paper. Choose about thirty points on its shore, read off their coordinates, and add up $\frac12(x_iy_{i+1} - x_{i+1}y_i)$ round the shore, with the lake on your left. This is the exact area of the polygon through the points, if it does not cross itself. Then count the squares, and compare.
 :::
 
 ::drills wheel
@@ -167,7 +167,7 @@ Somebody walks a figure of eight. The left loop has the area $5$ and is run thro
 +++ hint
 Take the two loops one by one.
 +++
-At the crossing cut the walk into two closed walks. The first gives $5$, the second, with the inside on the right, $-3$. Together $2$. So somebody who leads the pin across its own way gets a difference of areas. In a walk that runs round a region twice, the region counts twice.
+At the crossing cut the walk into two closed walks. The first gives $5$, the second, with the inside on the right, $-3$. Together $2$. So for somebody who leads the pin across its own way, each region counts as often as the walk goes round it, with a minus sign if it is on the right. Here this makes a difference of areas. A region that is run round twice in the same direction counts twice.
 :::
 
 ::problem x.ana.forms.polygon

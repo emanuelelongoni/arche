@@ -35,6 +35,8 @@ const gain = (from: number, to: number) => {
   return d - 2 * Math.PI * Math.round(d / (2 * Math.PI));
 };
 
+/** Each straight piece of the shore is run through in so many steps. */
+const FINE = 8;
 /** The pin runs along the shore: how far a wheel at the distance c from the elbow has rolled after each step, or null if the arms do not reach every place. */
 export function roll(pole: P, line: readonly P[], a: number, b: number, c: number) {
   const joints = [...line, line[0]].map((p) => elbow(pole, p, a, b));
@@ -44,11 +46,20 @@ export function roll(pole: P, line: readonly P[], a: number, b: number, c: numbe
   let turned = 0;
   for (let i = 0; i < line.length; i++) {
     const [p, q] = [line[i], line[(i + 1) % line.length]];
-    const [from, to] = [angle(J[i], p), angle(J[i + 1], q)];
-    const d = gain(from, to);
-    turned += d;
-    const m = from + d / 2;
-    way.push(way[i] - Math.sin(m) * (J[i + 1][0] - J[i][0]) + Math.cos(m) * (J[i + 1][1] - J[i][1]) + c * d);
+    let far = way[i];
+    let [was, joint] = [p, J[i]];
+    for (let k = 1; k <= FINE; k++) {
+      const now: P = [p[0] + ((q[0] - p[0]) * k) / FINE, p[1] + ((q[1] - p[1]) * k) / FINE];
+      const next = elbow(pole, now, a, b);
+      if (!next) return null;
+      const from = angle(joint, was);
+      const d = gain(from, angle(next, now));
+      turned += d;
+      const m = from + d / 2;
+      far += -Math.sin(m) * (next[0] - joint[0]) + Math.cos(m) * (next[1] - joint[1]) + c * d;
+      [was, joint] = [now, next];
+    }
+    way.push(far);
   }
   return { way, joints: J, round: Math.round(turned / (2 * Math.PI)) || 0 };
 }

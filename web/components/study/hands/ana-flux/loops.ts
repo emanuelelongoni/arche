@@ -49,7 +49,8 @@ export function pieces(field: FieldName, p: readonly P[], n = 60) {
       const from: P = [x + ((u - x) * k) / n, y + ((v - y) * k) / n];
       const to: P = [x + ((u - x) * (k + 1)) / n, y + ((v - y) * (k + 1)) / n];
       const [a, b] = f([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]);
-      return { from, to, work: a * (to[0] - from[0]) + b * (to[1] - from[1]) };
+      // Round the island the work is the angle, and for the other fields the arrow in the middle of a piece is their mean.
+      return { from, to, work: field === "hole" ? Math.atan2(from[0] * to[1] - from[1] * to[0], from[0] * to[0] + from[1] * to[1]) : a * (to[0] - from[0]) + b * (to[1] - from[1]) };
     });
   });
   return { parts, along: parts.reduce((s, q) => s + Math.max(0, q.work), 0), against: parts.reduce((s, q) => s + Math.min(0, q.work), 0) };

@@ -57,7 +57,7 @@ export default function OwnPush() {
           <p className="lab">dashed: the push, line: the swing (its height by the root)</p>
           <div className="duo__say" aria-live="polite" style={{ "--say": "12.5em" } as React.CSSProperties}>
             <p className="big">
-              The swing is {dec(wide)} times as wide as under an equally strong constant push.
+              The swing goes {dec(wide)} times as far to each side as an equally strong constant push would hold the thing.
             </p>
             <p>{says}</p>
             <p>{top === null ? "With so much friction there is no peak. The faster the push, the narrower the swing." : `The peak lies at ${dec(top)} times its own rhythm, with a width of ${dec(answer(top, c).wide)}.`}</p>

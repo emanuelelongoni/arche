@@ -64,6 +64,8 @@ where $M(r)$ is the mass that is nearer to the centre than $r$. This is the pull
 Let the density $\varrho(r)$ be a continuous function of the distance from the centre. There is exactly one field with continuous first derivatives that has the sources $4\pi\varrho$ and points along the line through the centre, equally strongly in all directions. At the distance $r > 0$ it is $\frac{M(r)}{r^2}$, where $M(r)$ is the mass inside. With the factor $G$ and directed inwards this is the pull.
 :::
 
+Where the density jumps, as at the surface or at the wall of a hollow, the calculation above still gives the pull, from the counting and the symmetry. Only the slope of the pull jumps there.
+
 Outside $M(r)$ is the whole mass. This is Newton's right. It rests on two things: on the square, and on the even shells.
 
 :::pause
@@ -92,7 +94,7 @@ This is hard to believe. Is the wall not much nearer on one side? Newton had [an
 :::pause
 Imagine that the pull fell with the distance itself, and not with its square. Would the hollow still be free of pull?
 +++
-No. In front there is an area in proportion to $r_1^2$, and it pulls with $\frac1{r_1}$ for each unit of area, together in proportion to $r_1$. Behind it is $r_2$. So on every line that is cut unequally the farther piece would win. Away from the centre you would be pulled towards the centre and beyond it, to the far wall. For the square the two agree at every place.
+No. In front there is an area in proportion to $r_1^2$, and it pulls with $\frac1{r_1}$ for each unit of area, together in proportion to $r_1$. Behind it is $r_2$. So on every line that is cut unequally the farther piece would win. Away from the centre you would be pulled towards the centre, and only at the centre itself there would be no pull. For the square the two agree at every place.
 :::
 
 :::recall guess
@@ -115,7 +117,7 @@ $$g'(r) = 4\pi G\,\varrho(r) - \frac{2\,G\,M(r)}{r^3} = 4\pi G\left(\varrho(r) -
 since $M(r) = \frac{4\pi}3r^3\bar\varrho(r)$. Going down, the pull grows exactly where $g'(r) < 0$, that is, where the density is less than two thirds of the mean density of all that lies deeper.
 :::
 
-The mean density of the Earth is about $5.51$ grams in a cubic centimetre, and two thirds of it are $3.68$. The rocks of the crust have between $2.6$ and $2.9$. So in every mine the pull [grows with the depth][^depth]. It is not enough that the Earth is denser inside than outside. It must be so by enough.
+The mean density of the Earth is about $5.51$ grams in a cubic centimetre, and two thirds of it are $3.67$. The rocks of the crust have between $2.6$ and $2.9$. So in a mine through such rock the pull [grows with the depth][^depth]. It is not enough that the Earth is denser inside than outside. It must be so by enough.
 
 [^depth]: ![depth]
   The pull in a model of the Earth (red), calculated from densities that were found with the waves of earthquakes, and in an even ball (line). In the model it is $9.82$ at the surface and $10.69$ at the edge of the core, $2891$ kilometres down. After that it falls to $0$. The densities are those of the Preliminary Reference Earth Model by Dziewonski and Anderson, 1981. The Earth is not exactly made of even shells. It turns, and it is slightly flattened.

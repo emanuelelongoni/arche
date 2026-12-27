@@ -65,7 +65,7 @@ If this is so, the work from $p$ to $q$ is $f(q) - f(p)$, and $f$ is determined 
 :::pause
 Why do the closed paths and the pairs of paths say the same?
 +++
-Take two ways from $p$ to $q$. Go along the one and come back along the other. This is a closed path, and its work is the difference of the two. So all closed paths have the work $0$ exactly if two ways with the same ends always have the same work.
+Take two ways from $p$ to $q$. Go along the one and come back along the other. This is a closed path, and its work is the difference of the two. Conversely, cut a closed path at one of its places. It consists of a way there and a way back, and the way back, reversed, is a second way there. So all closed paths have the work $0$ exactly if two ways with the same ends always have the same work.
 :::
 
 ::live ana-flux/own-loop
@@ -101,7 +101,7 @@ If the curl is $0$, this function [has the slope $F$](/atom/ana.forms.poincare).
 :::pause no
 The curl of a field with continuous derivatives is $0$ at every place at which there is water, all round a lake with an island. The field is defined on the water only. Must it be the slope of a hill?
 +++
-On the water there is no point from which one can see all the others. The formula fails, and with it the conclusion, as we shall see.
+On the water there is no point from which one can see all the others. So the formula fails. That alone decides nothing, for there might be a hill all the same. But here the conclusion can fail too, as we shall see.
 :::
 
 Let the island be the origin alone, and let the arrows run round it again, but shorter and shorter towards the outside, in the ratio of one over the distance:
@@ -123,7 +123,7 @@ Each small piece is in order, and the whole is not. How can that be? Look for th
 Let $F$ be a smooth field on an open region of the plane, and let its curl be $0$ everywhere. Then $F$ is the slope of a function on the region.
 :::
 
-This is wrong, and the ramp shows it. The work of this field round a closed path tells how often the path runs round the origin, $2\pi$ for each turn. It does not depend on anything else. So the way does matter here, but only as far as it goes round the hole.
+This is wrong, and the ramp shows it. The work of this field round a closed path tells how often the path runs round the origin, $2\pi$ for each turn against the clock and $-2\pi$ for each turn with it. It does not depend on anything else. So the way does matter here, but only as far as it goes round the hole.
 
 ::live ana-flux/own-loop show=hole
 

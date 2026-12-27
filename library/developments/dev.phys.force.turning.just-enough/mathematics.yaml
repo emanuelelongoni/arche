@@ -19,14 +19,15 @@
     status: open
 - id: m4
   place: '"Exactly right", the bound'
-  claim: Let V have a continuous second derivative with |V''| ≤ K on [s, b], K > 0, and V'(b) = 0. Then V(b) - V(s) ≤ (K/2)(b - s)². A body of mass m with
-    the energy V(b) and V < V(b) on [b - u₀, b) needs at least the time √(m/K) log(u₀/u₁) to come from the distance u₀ to the distance u₁ < u₀ from b.
+  claim: Let V have a continuous second derivative with |V''| ≤ K on [b - u₀, b], K > 0, u₀ > 0, and V'(b) = 0. Then V(b) - V(s) ≤ (K/2)(b - s)² for s in
+    this interval. If moreover m > 0, 0 < u₁ < u₀ and V < V(b) on [b - u₀, b), a body of mass m with the energy V(b) needs at least the time √(m/K) log(u₀/u₁)
+    to come from the distance u₀ to the distance u₁ from b.
   lean:
     scope: To be written.
     status: open
 - id: m5
   place: The roof with a sharp edge
-  claim: For V = -|x| and E = 0, m > 0, the improper integral of √(m/(2(E - V))) over [-h, 0] is √(2mh), so it is finite.
+  claim: For V = -|x| and E = 0, m > 0, h > 0, the improper integral of √(m/(2(E - V))) over [-h, 0] is √(2mh), so it is finite.
   lean:
     scope: To be written.
     status: open
@@ -46,8 +47,9 @@
     status: open
 - id: m8
   place: Problem "A hill that never ends"
-  claim: Let g, R > 0 and r'' = -gR²/r² with r(0) = R, r'(0) = v > 0. If v² < 2gR, r is bounded and r' becomes 0 at a finite time. If v² ≥ 2gR, r' stays
-    positive and r is unbounded, and for v² = 2gR r' tends to 0. For g = 9.8 and R = 6371000 the number √(2gR) lies between 11100 and 11200.
+  claim: Let g, R > 0, and let r > 0 be the solution of r'' = -gR²/r² with r(0) = R, r'(0) = v > 0 on its maximal interval [0, T). If v² < 2gR, r is bounded
+    and r' becomes 0 at a finite time. If v² ≥ 2gR, T is infinite, r' stays positive and r is unbounded, and for v² = 2gR r' tends to 0 as t tends to infinity.
+    For g = 9.8 and R = 6371000 the number √(2gR) lies between 11100 and 11200.
   lean:
     scope: To be written.
     status: open

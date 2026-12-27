@@ -67,7 +67,7 @@ The integral of $a\,e^{-a(t - s)}$ over $s$ from $0$ to $t$ is $1 - e^{-at}$, an
 Without calculating: suppose that it has always been exactly $1$ degree outside, and that the cellar began with $1$ degree. Then nothing ever happens, and $x = 1$. The formula says that $1$ is the sum of all the weights.
 :::
 
-Weights that are not negative and add up to $1$ make an average. So the cellar is an average of its own past, in which recent times count more.
+Weights that are not negative and add up to $1$ make an average. So the temperature of the cellar is an average of its beginning and of all that has been outside since, in which recent times count more.
 
 :::atom ana.rates.memory | What a linear rate remembers
 Let $a > 0$, and let $b$ be continuous. The one solution of $x' = a\,(b(t) - x)$ with $x(0) = x_0$ is
@@ -115,7 +115,7 @@ Its height is $\cos\delta$ times the height of the wave outside, and it is late 
 If the thing is quick compared with the wave, so that $a$ is much larger than $\omega$, the angle is small. Then the state follows with nearly full height, and late by nearly $\frac1a$. If the thing is slow, the angle is nearly a right one. Then hardly anything is left of the wave, and it comes late by nearly a quarter of a period. But never by a full quarter.
 
 :::pause no
-Can a cellar with this law be warmest at Christmas, if the hottest day outside is in the middle of July and the year is one wave?
+Can a cellar with this law be warmest at Christmas, long after its beginning, if the hottest day outside is in the middle of July and the year is one wave?
 +++
 From the middle of July a quarter of a year leads to the middle of October, and the delay is always less. A cellar that is warmest at Christmas has another law.
 :::
@@ -136,7 +136,7 @@ Now the date tells us something about the walls. Say that the cellar is warmest 
 
 All this rested on the idea that *one* temperature describes the cellar. For a glass that is stirred this is nearly true. Around a cellar there are metres of earth, and between the summer above and the wall below lies a whole column of soil, in which each depth has a temperature of its own. Heat has to wander through it. There each depth follows the one above it, smaller and later, and the delays add up. So deep in the ground the lag can be longer than a quarter of a year, and some metres down it may well be warmest around Christmas.
 
-That is how one could catch the simple law at a mistake: a lag of more than a quarter of a period refutes it, for a surrounding that is one wave.
+That is how one could catch the simple law at a mistake: a lag of more than a quarter of a period refutes it, if the surroundings are one wave and the beginning is long past.
 
 :::write whole-proof proof | The past as an average, with nothing in front of you
 Let $a > 0$ and let $b$ be continuous. Find all solutions of $x' = a\,(b(t) - x)$ with $x(0) = x_0$. Then show: if $b(t)$ is never larger than $M$ and $x_0 \le M$, then $x(t) \le M$ for all $t \ge 0$.
@@ -164,11 +164,11 @@ For $t \ge 0$ the factors $e^{-at}$ and $a\,e^{-a(t - s)}$ are positive. So repl
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A thing that is pulled towards its surroundings in proportion to the gap is an average of its own past.
+- A thing that is pulled towards its surroundings in proportion to the gap is an average of its beginning and of what its surroundings have been since.
 - To see it, multiply by what undoes the forgetting. Then the left side is one slope.
 - An average can be bounded without calculating it.
 - Smaller and later come from one and the same angle.
-- One knows how fast a thing forgets if one knows a halving time, or how late it follows a wave.
+- One knows how fast a thing forgets if one knows a halving time, or how late it follows a wave of a known period.
 :::
 
 ## Problems

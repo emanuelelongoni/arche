@@ -44,7 +44,7 @@ export default function OwnHill() {
     more = "The hill is higher than the line at this place. Raise the line, or begin somewhere else.";
   } else {
     const ends = [left, right];
-    const summit = ends.filter((e) => e.kind === "summit").length;
+    const summit = ends.filter((e) => e.kind === "summit" || e.kind === "level").length;
     const turn = ends.filter((e) => e.kind === "turn").length;
     if (turn === 2) {
       const once = time(h, E, left.at, right.at);
@@ -55,12 +55,11 @@ export default function OwnHill() {
       if (near !== undefined) more += " It passes a summit with hardly anything to spare, and there it lingers.";
       else if (under) more += " It turns just below a summit, and there it lingers.";
     } else if (summit === 2) {
-      big = "It approaches one of two summits and never arrives.";
+      big = "It approaches one of two level places and never arrives.";
       more = "Which one depends on the direction in which it starts.";
     } else if (summit === 1) {
-      const s = left.kind === "summit" ? left : right;
-      const o = left.kind === "summit" ? right : left;
-      big = `It comes nearer and nearer to the summit at ${dec(s.at)} and never arrives.`;
+      const [s, o] = left.kind === "summit" || left.kind === "level" ? [left, right] : [right, left];
+      big = `It comes nearer and nearer to the ${s.kind === "summit" ? "summit" : "level place"} at ${dec(s.at)} and never arrives.`;
       more = o.kind === "turn" ? `If it starts the other way, it first turns at ${dec(o.at)}.` : "If it starts the other way, it leaves the picture.";
     } else if (turn === 1) {
       const s = left.kind === "turn" ? left : right;
@@ -81,7 +80,7 @@ export default function OwnHill() {
           <path className="axis" d={`M${L} ${FLOOR + 32}H${X(6)}`} />
           <path className="law" d={`M${ground}`} />
           <path className="beside" d={`M${L - 24} ${Y(E).toFixed(1)}H${X(6) + 24}`} />
-          {left && [left, right!].map((e, i) => e.kind !== "out" && <circle key={i} cx={X(e.at).toFixed(1)} cy={Y(E).toFixed(1)} r={6} className={e.kind === "summit" ? "found" : "weight"} />)}
+          {left && [left, right!].map((e, i) => e.kind !== "out" && <circle key={i} cx={X(e.at).toFixed(1)} cy={Y(E).toFixed(1)} r={6} className={e.kind === "turn" ? "weight" : "found"} />)}
           {y.map((v, i) => (
             <Grip key={i} svg={svg} x={X(i)} y={Y(v)} now={v} min={0} max={3.75} kind="a" label={`The height of the hill at ${i}`} move={(_, b) => lift(i, (FLOOR - b) / T)} nudge={(d) => lift(i, v + d / 4)} />
           ))}

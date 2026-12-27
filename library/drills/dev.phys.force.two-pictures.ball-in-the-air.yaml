@@ -26,11 +26,11 @@ piles:
       status: open
   - id: dev.phys.force.two-pictures.ball-in-the-air/crossing
     marks: {purpose: when-paths-cross, capability: recognise, about: [ana.contract.picard], needs: [], world: four laws,
-      load: 3, belief: 'Paths of motions never cross, whatever the law.'}
+      load: 3, belief: 'The same place and velocity always lead to the same motion, whatever the law.'}
     form: choice
     many: true
-    question: Two paths in the plane of place and velocity cross at a point, and they are not pieces of one path. Both belong
-      to motions under one law $x'' = f(\dots)$. For which laws is this possible?
+    question: Two motions under one law $x'' = f(\dots)$ have the same place and the same velocity, perhaps at different
+      times. Yet neither is the other one begun earlier or later. For which laws is this possible?
     options:
     - $x'' = -x$
     - $x'' = t$
@@ -39,9 +39,10 @@ piles:
     answer:
     - 1
     - 3
-    explanation: If the law depends on place and velocity alone and is nowhere too steep, a state has one path. For $x''
-      = t$ the time belongs to the state, and paths cross. For $x'' = 12\sqrt{|x|}$ the state $(0, 0)$ has both the rest
-      and $x = t^4$. The laws $x'' = -x$ and $x'' = -g - x'$ allow no crossing.
+    explanation: If the law depends on place and velocity alone and is nowhere too steep, a state has one future and one
+      past, whenever it occurs. For $x'' = t$ the time belongs to the state, and the same place and velocity at another
+      time go on in another way. For $x'' = 12\sqrt{|x|}$ the state $(0, 0)$ has both the rest and $x = t^4$. The laws $x''
+      = -x$ and $x'' = -g - x'$ do not allow it.
     lean:
       scope: To be written.
       status: open

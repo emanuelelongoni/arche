@@ -40,6 +40,8 @@ export default function OwnTwoPictures() {
   const drawn = fit.kind === "one" ? [fit.q] : FAN;
   const halves = gap / 50;
   const must = halves % 2 ? -x1 : x1;
+  /** So near to a multiple of half a turn that errors in the second picture grow. */
+  const shaky = Math.abs(Math.sin((2 * Math.PI * gap) / 100)) < 0.35;
   const width = fit.kind === "one" ? Math.hypot(x1, fit.q) : 0;
   return (
     <>
@@ -71,7 +73,7 @@ export default function OwnTwoPictures() {
             {fit.kind === "one"
               ? width < 1e-9
                 ? "The body rests in the middle all the time."
-                : `It swings as far as ${dec(width)} to each side.${width > 4 ? " A small error in one picture would change it very much." : ""}`
+                : `It swings as far as ${dec(width)} to each side.${shaky ? " So near to a multiple of half a turn, a small error in the second picture changes the swing about three times as much." : ""}`
               : `After ${gap === 50 ? "half a turn" : gap === 100 ? "one turn" : "one and a half turns"} every motion is ${halves % 2 ? "at the opposite place" : "back at its place"}, whatever its velocity was. So the second picture must show ${dec(must)}${fit.kind === "all" ? ", and it does. Five of the motions are drawn." : `, and not ${dec(x2)}.`}`}
           </p>
         </div>

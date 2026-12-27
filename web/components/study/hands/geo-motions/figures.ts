@@ -30,3 +30,21 @@ export function across([x, y]: Point, [a, b]: Point, [w, h]: Point): Point[] {
   for (const [p, v, m] of [[x, a, w], [y, b, h]]) if (Math.abs(v) > 1e-9) [lo, hi] = [Math.max(lo, Math.min(-p / v, (m - p) / v)), Math.min(hi, Math.max(-p / v, (m - p) / v))];
   return [lo, hi].map((k) => [Math.round((x + k * a) * 10) / 10, Math.round((y + k * b) * 10) / 10]);
 }
+
+/** How far a letter with its prime, written at a point, stays away from another point. */
+const clear = ([x, y]: Point, [a, b]: Point) => Math.hypot(Math.max(0, Math.abs(a - x) - 11), Math.max(0, Math.abs(b - y + 6) - 9));
+/** The handle of a point r of the line pq in a drawing. It stands beside the line, so that it never covers p or q: below the line if there is room. The names of p and q stand on the other side, `off` away from them. */
+export function beside(p: Point, q: Point, r: Point, [w, h]: Point, pad: number) {
+  const k = 44 / Math.sqrt(far(p, q));
+  const [u, v] = [(p[1] - q[1]) * k, (q[0] - p[0]) * k];
+  const room = ([a, b]: Point, edge: number) => Math.min(a, w - a, b, h - b) >= edge - pad;
+  const [one, two] = [1, -1].map((m): Point => [r[0] + m * u, r[1] + m * v]).sort((a, b) => b[1] - a[1]);
+  const [x, y] = room(one, 10) ? one : two;
+  const out = x < r[0] - 1 ? -1 : 1;
+  // The name goes outwards, or else where nothing is in its way.
+  const names: Point[] = [[x + 34 * out, y + 6], [x, y - 24], [x, y + 36], [x - 34 * out, y + 6]];
+  const off: Point = [((r[0] - x) * 26) / 44, ((r[1] - y) * 26) / 44];
+  const others = [p, q].flatMap((e): Point[] => [e, [e[0] + off[0], e[1] + off[1]]]);
+  const good = (n: Point) => (room([n[0], n[1] - 6], 13) ? 0 : -100) + Math.min(14, ...others.map((e) => clear(n, e)));
+  return { x, y, off, name: names.reduce((m, n) => (good(n) > good(m) ? n : m)) };
+}

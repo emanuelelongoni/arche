@@ -3,7 +3,7 @@
 import { Fragment, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Choose, Grip, Mixed, signed } from "../kit";
 import { clamp, dec } from "../numbers";
-import { far, onLines, pairs, triangles, twice, type Kinds, type Point } from "./figures";
+import { beside, far, onLines, pairs, triangles, twice, type Kinds, type Point } from "./figures";
 import "./carry.css";
 
 const [W, H, S] = [11, 9, 40]; // points 0 … 10 and 0 … 8
@@ -18,30 +18,19 @@ const LEFT: Point[][] = [[[2, 2], [6, 5]], [[2, 1], [6, 4]], [[2, 2], [6, 2], [2
 const T = 0.5;
 const FIRST: Point[][] = [[[2, 6], [8, 3]], [[1, 6], [7, 4]], [[2, 1], [8, 2], [4, 7]]];
 
-/** Where the name of a point stands: above it, or at a triangle on the outer side. */
+/** Where the names of the corners of a triangle stand: on the outer side. */
 function away(pts: Point[], i: number): Point {
-  if (pts.length < 3 || !twice(pts)) return [0, -18];
   const [x, y] = [0, 1].map((k) => 3 * pts[i][k] - pts[0][k] - pts[1][k] - pts[2][k]);
   const n = Math.hypot(x, y);
-  return [Math.round((26 * x) / n), Math.round((-26 * y) / n) + 7];
+  return [(26 * x) / n, (-26 * y) / n];
 }
 
+const R1 = (v: number) => Math.round(v * 10) / 10;
 const PAD = 24; // room around the paper, for the handle of R′
 const VIEW = `${-PAD} ${-PAD} ${W * S + 2 * PAD} ${H * S + 2 * PAD}`;
-/** The handle of a point of the line PQ stands beside the line, so that it never covers P or Q: below it if there is room. */
-function beside(p: Point, q: Point, r: Point) {
-  const [x, y] = px(r);
-  const k = 44 / Math.sqrt(far(p, q));
-  const [u, v] = [(q[1] - p[1]) * k, (q[0] - p[0]) * k];
-  const room = ([a, b]: number[]) => Math.min(a, W * S - a, b, H * S - b) >= 10 - PAD;
-  const [a, b] = [1, -1].map((m) => [x + m * u, y + m * v]).sort((m, n) => n[1] - m[1]);
-  const [hx, hy] = room(a) ? a : b;
-  const side = hx < x - 1 ? -1 : 1;
-  const free = hx + 34 * side > -10 && hx + 34 * side < W * S + 10;
-  return { x: hx, y: hy, under: hy < y - 1, name: hx + 34 * (free ? side : -side) };
-}
+const hold = (p: Point, q: Point, r: Point) => beside(px(p) as Point, px(q) as Point, px(r) as Point, [W * S, H * S], PAD);
 
-const Paper = ({ pts, labels, mine, under }: { pts: Point[]; labels: string[]; mine?: boolean; under?: boolean }) => (
+const Paper = ({ pts, labels, mine, off }: { pts: Point[]; labels: string[]; mine?: boolean; off?: Point }) => (
   <>
     <g className="gridpts">
       {Array.from({ length: W * H }, (_, i) => (
@@ -52,7 +41,7 @@ const Paper = ({ pts, labels, mine, under }: { pts: Point[]; labels: string[]; m
     {pts.map((p, i) => (
       <g key={i}>
         {!mine && <circle cx={px(p)[0]} cy={px(p)[1]} r={7} className="dot-a" />}
-        <text className="cap" x={px(p)[0] + away(pts, i)[0]} y={px(p)[1] + (under ? 32 : away(pts, i)[1])}>
+        <text className="cap" x={R1(px(p)[0] + (off ?? away(pts, i))[0])} y={R1(px(p)[1] + (off ?? away(pts, i))[1] + 7)}>
           {labels[i]}
         </text>
       </g>
@@ -84,7 +73,7 @@ export default function Carry() {
   const [d, e] = [Math.sqrt(far(f[0], f[1])), Math.sqrt(far(g[0], g[1]))];
   const lengths = far(f[0], f[1]) === far(g[0], g[1]) ? `Both distances are ${about(d)}.` : `The distance of P and Q is ${about(d)}, and that of P′ and Q′ is ${about(e)}.`;
   const r = on(g[0], g[1], t);
-  const hold = beside(g[0], g[1], r);
+  const held = hold(g[0], g[1], r);
   const stops = line ? Array.from({ length: 8 * W + 1 }, (_, i) => i / 4 - W).filter((u) => inside(on(g[0], g[1], u))) : [0];
   const flat = sort === 2 && !twice(g);
   const ts = (
@@ -113,14 +102,14 @@ export default function Carry() {
       <Choose names={NAMES} at={sort} on={choose} label="The sort of figure" />
       <div className="duo duo--even">
         <svg viewBox={VIEW} className="art art--square" role="img" aria-label="The given figure">
-          <Paper pts={full(f, T)} labels={["P", "Q", "R"].slice(0, sort ? 3 : 2)} />
+          <Paper pts={full(f, T)} labels={["P", "Q", "R"].slice(0, sort ? 3 : 2)} off={sort < 2 ? hold(f[0], f[1], f[0]).off : undefined} />
         </svg>
         <svg ref={svg} viewBox={VIEW} className="art art--square" role="group" aria-label="Your figure">
-          <Paper pts={full(g, t)} labels={line ? ["P′", "Q′", ""] : ["P′", "Q′", "R′"].slice(0, sort ? 3 : 2)} mine under={line && hold.under} />
+          <Paper pts={full(g, t)} labels={line ? ["P′", "Q′", ""] : ["P′", "Q′", "R′"].slice(0, sort ? 3 : 2)} mine off={sort < 2 ? held.off : flat ? hold(g[0], g[1], g[0]).off : undefined} />
           {line && (
             <>
-              <path className="guide" d={`M${px(r).join(" ")}L${hold.x} ${hold.y}`} />
-              <text className="cap" x={hold.name} y={hold.y + 6}>
+              <path className="guide" d={`M${px(r).join(" ")}L${held.x} ${held.y}`} />
+              <text className="cap" x={held.name[0]} y={held.name[1]}>
                 R′
               </text>
             </>
@@ -132,8 +121,8 @@ export default function Carry() {
           {line && (
             <Grip
               svg={svg}
-              x={hold.x}
-              y={hold.y}
+              x={held.x}
+              y={held.y}
               now={t}
               says={`t = ${signed(t)}`}
               min={Math.min(...stops)}

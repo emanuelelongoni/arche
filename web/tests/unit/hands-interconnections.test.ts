@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { GROUPS, distinct, rename, sums, total, type Shares } from "../../components/study/hands/geo-affine/shares.ts";
-import { across, heightIsMedian, onLines, pairs, triangles, twice, type Point } from "../../components/study/hands/geo-motions/figures.ts";
+import { across, beside, heightIsMedian, onLines, pairs, triangles, twice, type Point } from "../../components/study/hands/geo-motions/figures.ts";
 import { before, det, lost, origin, returns, same, send, steps, trail, type Pair, type Rule } from "../../components/study/hands/lin-dimension/rules.ts";
 import { gcd } from "../../components/study/hands/numbers.ts";
 
@@ -99,4 +99,27 @@ test("a height runs through the middle of a side exactly if the two sides beside
   }
   assert.deepEqual(across([10, 10], [1, 1], [100, 50]), [[0, 0], [50, 50]]);
   assert.deepEqual(across([10, 10], [0, -3], [100, 50]).map((p) => p[1]).sort((x, y) => x - y), [0, 50]);
+});
+
+test("the handle beside a line and its name: inside the drawing, and never on P, on Q or on their names", () => {
+  const spot = (x: number, y: number): Point => [(x + 0.5) * 40, (8.5 - y) * 40];
+  const all = Array.from({ length: 99 }, (_, i): Point => [i % 11, Math.floor(i / 11)]);
+  for (const a of all) {
+    for (const b of all.filter((e) => e !== a)) {
+      for (let i = -40; i <= 40; i++) {
+        const [x, y] = [0, 1].map((k) => a[k] + (i / 4) * (b[k] - a[k]));
+        if (x < 0 || x > 10 || y < 0 || y > 8) continue;
+        const [p, q] = [spot(...a), spot(...b)];
+        const h = beside(p, q, spot(x, y), [440, 360], 24);
+        const [u, v] = [h.name[0], h.name[1] - 6];
+        const said = `${a} ${b} ${i / 4}`;
+        assert.ok(Math.min(h.x, 440 - h.x, h.y, 360 - h.y) >= -14 && Math.min(u, 440 - u) >= -13 && Math.min(v, 360 - v) >= -15, said);
+        for (const e of [p, q]) {
+          assert.ok(Math.hypot(e[0] - h.x, e[1] - h.y) > 43.9, said);
+          assert.ok(Math.hypot(Math.max(0, Math.abs(e[0] - u) - 11), Math.max(0, Math.abs(e[1] - v) - 9)) >= 10.5, said);
+          assert.ok(Math.abs(e[0] + h.off[0] - u) >= 20 || Math.abs(e[1] + h.off[1] - v) >= 15, said);
+        }
+      }
+    }
+  }
 });

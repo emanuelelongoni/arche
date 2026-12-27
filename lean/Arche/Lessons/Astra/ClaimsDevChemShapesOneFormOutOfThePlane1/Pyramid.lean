@@ -1,8 +1,8 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsDevChemShapesOneFormOutOfThePlane1.Counting
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevChemShapesOneFormOutOfThePlane1.Pyramid
 abbrev E := EuclideanSpace ℝ (Fin 3)
-abbrev I := Fin 4
+open Counting
 abbrev L := E ≃ₗᵢ[ℝ] E
 
 def p (r : ℝ) : I → E :=
@@ -54,7 +54,6 @@ def rot : ℕ → L
   | 0 => LinearIsometryEquiv.refl ℝ E
   | k+1 => (rot k).trans R
 def motion (k : I) (m : Bool) : L := if m then M.trans (rot k.val) else rot k.val
-def act (k : I) (m : Bool) (i : I) := k + if m then -i else i
 
 lemma rot_spec (r h : ℝ) (n : ℕ) :
     det (rot n) = 1 ∧ rot n (tip h) = tip h ∧ ∀ i, rot n (p r i) = p r ((1 + ·)^[n] i) := by
@@ -151,4 +150,61 @@ lemma motion_inj {r : ℝ} (hr : 0 < r) (k j : I) (m n : Bool)
   rw [(spec r 1 k m).2.2,(spec r 1 j n).2.2] at a
   constructor
   · simpa [act] using points hr a
-  · cases m <;> cases n <;> norm_num at t ⊢
+  · cases m <;> cases n <;> first | rfl | norm_num at t
+
+lemma sym_motion (r h : ℝ) (k : I) (m : Bool) : Sym r h (motion k m).toIsometryEquiv :=
+  ⟨(spec r h k m).2.1,perm k m,(spec r h k m).2.2⟩
+
+def matches (r h d : ℝ) (x y : P) :=
+  ∃ F : E ≃ᵢ E, F (tip h) = tip h ∧ direction F = d ∧
+    ∀ i, F (p r i) = p r (y.symm (x i))
+
+lemma labels {r h : ℝ} (hr : 0 < r) (hh : 0 < h) (x y : P) (m : Bool) :
+    matches r h (if m then -1 else 1) x y ↔ ∃ k, ∀ i, x i = y (act k m i) := by
+  constructor
+  · rintro ⟨F,t,d,e⟩
+    obtain ⟨k,n,rfl⟩ := classify hr hh (F := F) ⟨t,x.trans y.symm,e⟩
+    rw [direction_motion] at d
+    have eq : n = m := by cases n <;> cases m <;> first | rfl | norm_num at d
+    subst n
+    refine ⟨k,fun i => ?_⟩
+    have g := points hr ((e i).symm.trans ((spec r h k m).2.2 i))
+    exact (y.symm_apply_eq).mp g
+  · rintro ⟨k,e⟩
+    refine ⟨(motion k m).toIsometryEquiv,(spec r h k m).2.1,direction_motion k m,fun i => ?_⟩
+    rw [e,y.symm_apply_apply]
+    exact (spec r h k m).2.2 i
+
+/-- The origin is the square's centre, its diagonals lie on the first
+two axes and the apex is at height h. Labels are assigned to positions. -/
+theorem certificate (r h : ℝ) (hr : 0 < r) (hh : 0 < h) :
+    Nat.card {F : E ≃ᵢ E // Sym r h F} = 8 ∧
+    Nat.card {F : E ≃ᵢ E // Sym r h F ∧ direction F = 1} = 4 ∧
+    (∀ x y : P, matches r h 1 x y ↔ proper x y) ∧
+    (∀ x y : P, matches r h (-1) x y ↔ mirrored x y) ∧ Counting.Claim := by
+  let f : I × Bool → {F : E ≃ᵢ E // Sym r h F} :=
+    fun a => ⟨_,sym_motion r h a.1 a.2⟩
+  have bf : Function.Bijective f := by
+    constructor
+    · rintro ⟨k,m⟩ ⟨j,n⟩ e
+      obtain ⟨rfl,rfl⟩ := motion_inj hr k j m n (congrArg Subtype.val e)
+      rfl
+    · rintro ⟨F,t⟩
+      obtain ⟨k,m,rfl⟩ := classify hr hh t
+      exact ⟨(k,m),rfl⟩
+  let g : I → {F : E ≃ᵢ E // Sym r h F ∧ direction F = 1} :=
+    fun k => ⟨_,sym_motion r h k false,direction_motion k false⟩
+  have bg : Function.Bijective g := by
+    constructor
+    · exact fun k j e => (motion_inj hr k j false false (congrArg Subtype.val e)).1
+    · rintro ⟨F,t,d⟩
+      obtain ⟨k,m,rfl⟩ := classify hr hh t
+      cases m
+      · exact ⟨k,rfl⟩
+      · rw [direction_motion] at d
+        norm_num at d
+  rw [← Nat.card_congr (Equiv.ofBijective f bf),← Nat.card_congr (Equiv.ofBijective g bg)]
+  exact ⟨by simp [I],by simp [I],fun x y => labels hr hh x y false,
+    fun x y => labels hr hh x y true,Counting.count⟩
+
+end Arche.Lessons.Astra.ClaimsDevChemShapesOneFormOutOfThePlane1.Pyramid

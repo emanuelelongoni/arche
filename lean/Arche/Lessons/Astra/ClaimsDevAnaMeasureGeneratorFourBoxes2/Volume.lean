@@ -74,7 +74,7 @@ private theorem rational (μ : Measure ℝ) (h : ∀ q : ℚ, Fixed μ q)
     · rw [h q _ measurableSet_Ico, hu]; norm_num
   have le (a : ℝ) (s : Set ℝ) (hs : MeasurableSet s) :
       μ ((fun x => a + x) ⁻¹' s) ≤ μ s := by
-    rw [(hs.preimage (measurable_const.add measurable_id)).measure_eq_iSup_isCompact μ,
+    rw [(hs.preimage (show Measurable (fun x : ℝ => a + x) by fun_prop)).measure_eq_iSup_isCompact μ,
       s.measure_eq_iInf_isOpen μ]
     refine iSup_le fun K => iSup_le fun hk => iSup_le fun hK =>
       le_iInf fun U => le_iInf fun hu' => le_iInf fun hU => ?_
@@ -88,13 +88,45 @@ private theorem rational (μ : Measure ℝ) (h : ∀ q : ℚ, Fixed μ q)
     constructor
     intro a
     ext s hs
-    rw [Measure.map_apply (measurable_const.add measurable_id) hs]
+    rw [Measure.map_apply (show Measurable (fun x : ℝ => a + x) by fun_prop) hs]
     refine le_antisymm (le a s hs) ?_
     simpa [preimage_preimage, Function.comp_def] using le (-a)
-      ((fun x => a + x) ⁻¹' s) (hs.preimage (measurable_const.add measurable_id))
+      ((fun x => a + x) ⁻¹' s) (hs.preimage (show Measurable (fun x : ℝ => a + x) by fun_prop))
   obtain ⟨c,hc⟩ : ∃ c : ℝ≥0∞, μ = c • volume :=
     ⟨↑(μ.addHaarScalarFactor volume), isAddLeftInvariant_eq_smul μ volume⟩
   rw [hc, smul_apply, smul_eq_mul] at hu
   norm_num [Real.volume_Ico] at hu
   rw [hc, hu]
 
+theorem which_must_be_length :
+    (∀ μ : Measure ℝ, (∀ x : ℝ, Fixed μ x) → μ (Ico 0 1) = 5 → μ = (5 : ℝ≥0∞) • volume) ∧
+    (∃ μ : Measure ℝ, (∀ n : ℤ, Fixed μ n) ∧ μ (Ico 0 1) = 5 ∧ μ ≠ (5 : ℝ≥0∞) • volume) ∧
+    (∀ μ : Measure ℝ, (∀ q : ℚ, Fixed μ q) → μ (Ico 0 1) = 5 → μ = (5 : ℝ≥0∞) • volume) ∧
+    (∃ μ : Measure ℝ, (∀ x : ℝ, Fixed μ x) ∧ ∀ c : ℝ≥0∞, μ ≠ c • volume) := by
+  refine ⟨fun μ h => rational μ (fun _ => h _), ?_, rational, count,
+    fun x s _ => measure_preimage_add count x s, ?_⟩
+  · let f := fun k : ℤ => (k : ℝ)
+    have hf : Measurable f := measurable_of_countable f
+    refine ⟨(5 : ℝ≥0∞) • Measure.map f count, ?_, ?_, ?_⟩
+    · intro n s hs
+      have hm : Measurable (fun x : ℝ => (n:ℝ) + x) := by fun_prop
+      rw [smul_apply, smul_apply, Measure.map_apply hf (hs.preimage hm), Measure.map_apply hf hs,
+        ← measure_preimage_add count n (f ⁻¹' s)]
+      simp [preimage_preimage, f]
+    · have he : f ⁻¹' Ico 0 1 = {0} := by
+        ext k
+        simp [f, mem_Ico]
+        omega
+      rw [smul_apply, Measure.map_apply hf measurableSet_Ico, he, count_singleton, smul_eq_mul,
+        mul_one]
+    · intro e
+      have he : f ⁻¹' {0} = {0} := by ext k; simp [f]
+      have h := congrArg (fun μ : Measure ℝ => μ {0}) e
+      simp only [smul_apply, smul_eq_mul, Measure.map_apply hf (measurableSet_singleton 0),
+        he, count_singleton, measure_singleton] at h
+      norm_num at h
+  · intro c e
+    have h := congrArg (fun μ : Measure ℝ => μ {0}) e
+    simp [smul_apply] at h
+
+end Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Volume

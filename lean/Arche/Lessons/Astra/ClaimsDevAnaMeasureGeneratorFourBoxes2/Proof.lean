@@ -61,8 +61,8 @@ private lemma generates : MeasurableSpace.generateFrom {A,B} = (inferInstance : 
       rw [show ({(3:X)} : Set X) = (A ∪ B)ᶜ by ext j; simp [A, B]; fin_cases j <;> decide]
       exact (ha.union hb).compl
   refine MeasurableSpace.ext fun s => ⟨fun _ => hall s, fun _ => ?_⟩
-  letI : MeasurableSpace X := m
-  letI : MeasurableSingletonClass X := ⟨h⟩
+  let : MeasurableSpace X := m
+  let : MeasurableSingletonClass X := ⟨h⟩
   exact (Set.to_countable s).measurableSet
 
 def agree {Y : Type*} [MeasurableSpace Y] (μ ν : Measure Y) (s : Set Y) : Prop :=
@@ -79,7 +79,9 @@ theorem tooShortAProof :
     even (A ∪ B) = ENNReal.ofReal (3/4) ∧ alternate (A ∪ B) = ENNReal.ofReal (1/2) ∧
     ¬ agree even alternate (A ∪ B) := by
   have e : even (A ∪ B) = ENNReal.ofReal (3/4) := by
-    norm_num [even, A, B, dirac_apply, Set.indicator, ← ENNReal.ofReal_mul]
+    norm_num [even, A, B, dirac_apply, Set.indicator]
+    repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    norm_num
   have a : alternate (A ∪ B) = ENNReal.ofReal (1/2) := by
     norm_num [alternate, A, B, dirac_apply, Set.indicator]
   refine ⟨?_, ?_, generates, ?_, ?_, ⟨(to_countable _).measurableSet, ?_⟩,
@@ -91,10 +93,18 @@ theorem tooShortAProof :
     refine ⟨MeasurableSet.iUnion fun n => (h n).1, ?_⟩
     rw [hm.measure_iUnion, hm.measure_iUnion]
     exact iSup_congr fun n => (h n).2
-  · norm_num [even, ← ENNReal.ofReal_mul]
-  · norm_num [alternate, ← ENNReal.ofReal_mul]
-  · norm_num [even, alternate, A, dirac_apply, Set.indicator, ← ENNReal.ofReal_mul]
-  · norm_num [even, alternate, B, dirac_apply, Set.indicator, ← ENNReal.ofReal_mul]
+  · norm_num [even]
+    repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    norm_num
+  · norm_num [alternate]
+    repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    norm_num
+  · norm_num [even, alternate, A, dirac_apply, Set.indicator]
+    repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    norm_num
+  · norm_num [even, alternate, B, dirac_apply, Set.indicator]
+    repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    norm_num
   · intro h
     have he := h.2
     rw [e, a] at he

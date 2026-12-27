@@ -1434,15 +1434,15 @@ The delta: differential equations and best functions.
 
 ### How does one read the future from a rule for the rate?
 
-Often without a formula. If the rate depends on the state alone, one asks *when* a place is reached, and not where the thing is at a given time, and the answer is an area. If the state is pulled towards something that changes, it is an average of the past in which recent times count more. And near a lowest point nearly every pull is in proportion to the distance, so nearly everything swings in the same way. In each case one finds more than one motion. One finds what the beginning decides, and what is forgotten.
+Often without a formula. If the rate depends on the state alone, one asks *when* a place is reached, and not where the thing is at a given time, and as long as the rate is not 0 the answer is an area. If the state is pulled towards something that changes, it is an average of its beginning and of the past, in which recent times count more. And near a lowest point of a smooth energy with a positive second derivative the pull is nearly in proportion to the distance, so small swings of very different things are nearly alike. In each case one finds more than one motion. One finds what the beginning decides, and what is forgotten.
 
-*What belongs here.* A reading belongs if one number, or a number and its rate, change by a rule, and if one can say what happens with first-year calculus. Systems with many numbers stand in *How is a linear law of change solved?* That a rule has exactly one future is proved in *Repeating a step*. Heat and waves have a rule for each point of a line and stand in *How does heat forget, and how does a wave remember?*
+*What belongs here.* A reading belongs if one number, or a number and its rate, change by a rule, and if one can say what happens with first-year calculus. Systems with many numbers stand in *How is a linear law of change solved?* When a rule has exactly one future is settled in *Repeating a step*. Heat and waves have a rule for each point of a line and stand in *How does heat forget, and how does a wave remember?*
 
 1. **What happens if the rate depends on the state alone?** **Exists:** `dev.ana.rates.travel-time.the-last-friday`. 2 atoms.
-   - *Answer:* On a line there is no turning back: the state rests, or it moves in one direction for ever. The time from one place to another is the area under 1/f. If this area is finite up to infinity, the future ends on a date.
-   - *Opening:* In 1960 three researchers at the University of Illinois published in *Science* the day on which the number of people on Earth would be infinite: Friday, 13 November 2026. The day has passed. They had made no slip in the calculation. What had they calculated, and how does a law come to have a last day?
+   - *Answer:* If the rate is not too steep a function of the state, there is no turning back on a line: the state rests, or it moves in one direction as long as the motion lasts. Where the rate is continuous and not 0, the time from one place to another is the integral of 1/f. If this is finite up to infinity, the future ends on a date.
+   - *Opening:* In 1960 three researchers at the University of Illinois published in *Science* a day on which the number of people on Earth would approach infinity, if it went on growing as before: Friday, 13 November 2026. The day has passed, and we are finitely many. How can a law of growth have a last day at all?
    - *Afterwards the reader can* find the time between two states as an area, and tell whether it is finite
-   - *Afterwards the reader can* read the whole future of a state from the signs of its rate
+   - *Afterwards the reader can* read the direction of a motion from the signs of its rate, and ask the area how long it lasts
    - *Afterwards the reader can* tell exponential growth from growth that ends on a date, by looking at the reciprocal
    - *Afterwards the reader can* test such a law with data, and say where it stopped
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): An area with a moving end has the height as its slope.
@@ -1451,9 +1451,9 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
    - *Leads to* [How much of the past does a thing remember?](#first-equations): The rate may also depend on the time.
    - *Leads to* [How does a body know that it must turn back?](physics.md#law-of-force): The energy turns a law of force into a rule for the rate.
    - *Leads to* [How does a differential equation show at a resting point whether the motion dies out?](dynamics.md#fixed): Places of rest in more than one dimension.
-   - *For the writer:* Data - von Foerster, Mora and Amiot, Science 132 (1960), 1291 to 1295, only reported from its abstract and title; population from Our World in Data. The product of the population and the time that is left was nearly 200 billion years for about three centuries. The paper does not explain why, and neither may the page. The bucket of the witness is the one of the reading "one future", so point there and do not open with it.
+   - *For the writer:* Data - von Foerster, Mora and Amiot, Science 132 (1960), 1291 to 1295, only reported from its title; population from Our World in Data. In that series the product of the population and the time that is left was between about 190 and 230 billion years from 1700 to 1990. We know no reason for it, and the page must give none. The quadratic law is our example. We have not read the paper and must not say what its formula is. The bucket of the witness is the one of the reading "one future", so point there and do not open with it.
 2. **How much of the past does a thing remember?** 2 atoms.
-   - *Answer:* If a thing is pulled towards its surroundings in proportion to the gap, its state is an average of what the surroundings have been, and the weight halves in equal times. So it follows a slow change closely, and a quick one little and late, but never by more than a quarter of a period.
+   - *Answer:* If a thing is pulled towards its surroundings in proportion to the gap, its state is an average of its beginning and of what the surroundings have been since. The weight of the beginning, and of each past time, halves in equal times. So it follows a slow change closely, and a quick one little and late. If the surroundings go up and down in one wave and the beginning is forgotten, the lag is always less than a quarter of a period.
    - *Opening:* Go down into an old cellar in July, and it is cold. Go down in October, and it is warmer than in July, though outside the summer is long over. When is the cellar warmest, and what does it know of the hottest day of the year?
    - *Afterwards the reader can* solve a linear equation of first order by turning one side into one slope
    - *Afterwards the reader can* read the solution as an average with weights, and bound it without calculating it
@@ -1465,8 +1465,8 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
    - *Leads to* [How does heat spread?](#heat-wave): The ground above a cellar is not one number. There every depth has its own lag.
    - *For the writer:* Experiment - a thermometer in a glass of water that is carried from a warm room to a cold one, and the times at which the gap has halved. A real cellar lies under soil, in which heat spreads, and then the lag can be more than a quarter of a year. Say so on the page. The problem on doses (x.ana.rates.doses) belongs here, and no advice on medicines may be read from them.
 3. **Why does nearly everything swing in the same way?** **Exists:** `dev.ana.rates.swing.the-shadow-of-a-wheel`. 2 atoms.
-   - *Answer:* Near a lowest point only the second derivative of the energy counts, and then the pull is in proportion to the distance. Such a motion is the shadow of a point that goes round on a circle. So its period does not depend on the width, and the number 2π comes from the circle.
-   - *Opening:* A car on its springs, a ship, a wine glass, keys on a thread. Push any of them a little, and it goes to and fro, twice as wide if you push twice as hard, but not more slowly. What do they have in common? And where does the 2π in the time of a swing come from, although nothing goes round?
+   - *Answer:* Near a lowest point of a smooth energy with a positive second derivative the pull is nearly in proportion to the distance. If it is exactly so, the motion is the shadow of a point that goes round on a circle, the period does not depend on the width, and the number 2π comes from the circle. The true period approaches this one when the swings get smaller and smaller.
+   - *Opening:* A car on its springs, a ship, a wine glass, keys on a thread. Push any of them a little, and it goes to and fro. As long as the swings are small, twice the push makes them about twice as wide, but hardly slower. What do they have in common? And where does the 2π in the time of a swing come from, although nothing goes round?
    - *Afterwards the reader can* see a swing as the shadow of a rotation, and read width and beginning as an arrow
    - *Afterwards the reader can* prove with a sum of squares that place and velocity fix the motion
    - *Afterwards the reader can* find the period of small swings from a second derivative
@@ -1479,17 +1479,17 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
    - *Leads to* [Which tones does an uneven string have?](#two-ends): Comparing the zeros of two equations is Sturm's idea.
    - *For the writer:* Experiment - a spoon or a ruler with a coin at the edge of a table, or keys on an elastic band, whose period one predicts from how far the band is stretched at rest. The rubber band is not exactly linear, which must be said. Problems x.ana.rates.taps and x.phys.force.tunnel.
 4. **How can a breath move a hammer?** 2 atoms.
-   - *Answer:* Because small pushes add up if they come in the rhythm of the thing itself. Without friction the width grows in proportion to the time, and in any other rhythm it stays bounded. With friction the beginning is forgotten, and what remains is a swing in the rhythm of the push, whose width shows how little friction there is.
-   - *Opening:* Hang a heavy hammer on a string and blow at it. It hardly moves. Go on blowing, always when it swings away from you, and after a minute it swings as far as your hand is wide. You have not blown harder. What did you do that a storm in the wrong rhythm does not?
+   - *Answer:* Because small pushes add up if they come in the rhythm of the thing itself. Take a push that goes up and down in one wave. Without friction the width grows in proportion to the time if the wave has the rhythm of the thing, and stays bounded if it has another. With friction the beginning is forgotten, and what remains is a swing in the rhythm of the push, and near the rhythm of the thing its width shows how little friction there is.
+   - *Opening:* Hang a heavy hammer on a string and blow at it. It hardly moves. Go on blowing, always when it swings away from you, and it swings further and further. You have not blown harder. How far can you bring it in a minute, only by choosing the moments?
    - *Afterwards the reader can* add taps as arrows, and find when they cancel
    - *Afterwards the reader can* solve the pushed swing in its own rhythm and in another
    - *Afterwards the reader can* use one complex number for the width and the delay of an answer
-   - *Afterwards the reader can* find the friction from the width of a resonance
+   - *Afterwards the reader can* find the friction from the width of the swing that remains, if the strength and the rhythm of the push and the rhythm of the thing are known
    - *Needs* [Why does nearly everything swing in the same way?](#first-equations): The motion that is pushed.
    - *Needs* [How much of the past does a thing remember?](#first-equations): Friction makes a thing forget its beginning.
-   - *Leads to* [What happens if each wave fades at its own rate?](#fourier-series): Any push is a sum of waves, and each has its own answer.
+   - *Leads to* [What happens if each wave fades at its own rate?](#fourier-series): If a push is a sum of finitely many waves, one adds the answers to each. For infinitely many one has to show that the sum converges.
    - *Leads to* [How does a system answer a sudden push?](#to-algebra): The answer to one tap knows the answer to everything.
-   - *For the writer:* Galileo speaks in the *Two New Sciences* of setting a heavy pendulum in motion by breath. Read the passage before it is quoted. Do not tell the collapse of the bridge at Tacoma as an example of resonance - the usual story is disputed by engineers. The experiment has not been done by us. Problem x.ana.rates.taps.
+   - *For the writer:* Galileo speaks in the *Two New Sciences* of setting a heavy pendulum in motion by breath. Read the passage before it is quoted. Do not tell the collapse of the bridge at Tacoma as an example of resonance - the usual story is disputed by engineers. The experiment has not been done by us, so the page promises no width. A resonance has a peak only if the friction is small enough, so do not speak of the width of a peak without saying so. Problem x.ana.rates.taps.
 
 <a id="flux"></a>
 

@@ -708,7 +708,7 @@ For $n = 4$ it can be done: $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$ and $(1,-1
 :::
 
 :::ours
-**Our answer.** Give a number to every $n$ arrows, linear in each, and such that twice the same is nothing. Up to one factor there is only one way to do it. That is why the same number appears in so many places: whoever measures something that obeys these two rules measures the determinant.
+**Our answer.** In a space of dimension $n$ give a number to every $n$ arrows, linear in each, and such that twice the same is nothing. Up to one factor there is only one way to do it. That is why the same number appears in so many places: whoever measures something that obeys these two rules measures the determinant.
 
 It is the volume of the box, with a sign that says on which side things lie. It is the factor by which a machine changes all volumes, whoever chooses the axes. For whole numbers it counts the kinds of dots, and it is the only thing that may be in the way if one wants to undo a table.
 

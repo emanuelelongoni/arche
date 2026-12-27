@@ -791,7 +791,7 @@ If there is no common point, the same few sets are to blame, and they can be sho
 
 The word "point" was the widest door. A moment, a place for a coin, a straight line, the best place in a gallery, a proposal, a line between sheep and goats: whenever a few numbers describe what we look for, and every condition on them is convex, a few conditions at a time decide.
 
-Where the shape closes into a circle, no number is enough. Where the sets go on without end, they must be closed and bounded. And where only whole points count, parity takes the place of dimension, and three becomes four.
+Where the shape closes into a circle, no number is enough. If there are infinitely many sets, this is no longer enough. If they are closed and bounded, it is. And where only whole points count, parity takes the place of dimension, and three becomes four.
 :::
 
 :::found

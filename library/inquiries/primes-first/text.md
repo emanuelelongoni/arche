@@ -673,7 +673,7 @@ A few numbers with unusually many prime factors are so rich in divisors that the
 :::ours
 The numbers do.
 
-One knows how many numbers there are and how large they are, and each of them must be built from primes. That is a bill. A small prime helps with many numbers and can pay for each only little. A large prime pays much, but only for itself. When the numbers grow by a factor $e$, each costs $1$ more, and new primes have to bring it in. So in the long run about one number in $\ln x$ near $x$ must be a prime. If there were far fewer, some numbers could not be built. If there were far more, some number could be built in two ways.
+One knows how many numbers there are and how large they are, and each of them must be built from primes. That is a bill. A small prime helps with many numbers and can pay for each only little. A large prime pays much, but only for itself. When the numbers grow by a factor $e$, each costs $1$ more, and new primes have to bring it in. So the number of primes up to $x$ always stays between two fixed multiples of $\frac x{\ln x}$, and if it comes closer and closer to one multiple, it is $\frac x{\ln x}$ itself. If there were far fewer, some numbers could not be built. If there were far more, some number could be built in two ways.
 
 The same bill is written wherever things are built from parts in one way only. Without carrying it comes out exactly, and about every $n$-th number of length $n$ is prime. For shuffles every length pays the same. So a pack of cards knows how often a number has a large prime factor, and the multiplication table has fewer numbers in it than one thinks.
 

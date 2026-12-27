@@ -715,7 +715,7 @@ The chance tends to $\frac6{\pi^2} = 0.6079\dots$ Two exchanges, and the lake ha
 :::ours
 **Our answer.** Two limits, one behind the other, make a table, and each order is a walk along one of its edges to the corner. If the rows and the columns settle, then the corner has a value exactly if one of the limits is reached at one pace, by all rows or all columns together. Then one may exchange. One late row stands for all later ones, and one can take the other limit in this single row.
 
-Where does the pace come from? In a sum it comes from caps, one for each term, with a finite sum. For slopes it must be asked of the slopes, not of the heights. On a closed rectangle a continuous function brings it along, and so do functions that go downwards to a continuous limit. And if there are no debts, one may add in any order without asking for a pace at all.
+Where does the pace come from? In a sum it comes from caps, one for each term, with a finite sum. For slopes it must be asked of the slopes, not of the heights. On a closed rectangle a continuous function brings it along, and so do continuous functions on a closed interval that go downwards to a continuous limit. And if there are no debts, one may add in any order without asking for a pace at all.
 
 If nobody prevents it, something can slip away: balls with ever higher numbers, a debt that ever fewer people have to bear, a wave that becomes ever lower and steeper. Where nothing is negative, the limit can only lose, and never gain.
 

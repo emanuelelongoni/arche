@@ -624,7 +624,7 @@ One does not have to ask what has happened, and not even what one knows about it
 
 What one *does* with the finite memory hardly matters. One may guess, read backwards, walk to and fro, or cut the word into pieces and hand them out. The descriptions become shorter or longer, but the limit stays where it is. Inside it the great questions have answers that one can find: whether it ever says yes, whether two of them agree, and whether a sentence about sums is true. For a finite memory must repeat itself, and so finitely many steps are enough for each of these questions.
 
-And when one is allowed to forget letters, every set comes inside this limit, even one that nobody can describe. Only the machine is then not always one that we can find.
+And if one adds to a set all words that arise from its words by forgetting letters, every set comes inside this limit, even one that nobody can describe. Only the machine is then not always one that we can find.
 :::
 
 :::found

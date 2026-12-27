@@ -591,7 +591,7 @@ Write $s_1, s_2, s_3, \dots$ one behind the other, and strike out each element t
 :::ours
 **Our answer.** Nothing, if there are finitely many choices, or if a rule makes them. A rule may use every mark that the things carry: the smallest, the first on a list, the left shoe, the votes from a coin that has already been tossed. It may not use a name that nobody has given. Whether there is a mark is worth a long look, for it is often well hidden.
 
-That there is none, one sees by a symmetry that moves everything and changes nothing.
+That there is none, one can often see by a symmetry that moves the things and leaves every mark as it was.
 
 Endless choices without a rule cost an axiom. It is paid once, and then it lasts for ever: with one map that chooses from every part, one climbs through any set, past all endless lists, until nothing is left. There are smaller coins, for choices from pairs and for choices one after the other, and they buy less.
 

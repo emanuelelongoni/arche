@@ -617,9 +617,9 @@ The shape made of numbers was studied by Anders Björner. Its alternating sum is
 :::ours
 **Our answer.** A hole is a round that is not a rim. One cannot point at it, but one can go round it, and two rounds go about the same if together they are the rim of something. So a hole is no thing, and no place either. It is what is left when from all that closes one takes away all that is filled.
 
-For this reason it can be counted without being seen. Put in one piece after another. Each closes something or fills something. A list of neighbours is enough for it, and a map is not needed.
+For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a triangle, changes exactly one entry of the account, by one. A list of neighbours is enough for it, and a map is not needed.
 
-One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. Both ways give the same number.
+One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. Both ways give the same number, if one counts with the same kind of numbers.
 
 It depends on what one counts with. There are holes that vanish if one goes round twice, and whoever admits fractions does not see them. That is no defect. Because a band leaves something over for one kind of numbers and not for the other, it has no room above a table. And what the count forgets, the order of the steps and the size of the hole, can be kept if one does not add, or if one watches the holes come and go.
 :::

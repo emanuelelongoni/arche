@@ -675,5 +675,5 @@ This determinant is where the subject began. Richard Dedekind had found the fact
 
 But take all moves of a kind together. Their sum does not know the moves apart, and in a space that cannot be divided it is nothing but a number. There are as many such spaces as kinds of moves. So everything that is asked about whole kinds can be calculated with a few numbers at a time, one for each of these spaces: the ways back, the forgetting of a shuffle, the fate of the numbers on a die, the pitches of a molecule.
 
-What makes this possible is the trace. It is one number for each kind, and it forgets almost everything about a single matrix. But the average over all moves counts what nobody changes, and with this the list of the traces determines the whole action. What it does not determine is the group. The square and the quaternions have the same table.
+What makes this possible is the trace. It is one number for each kind, and it forgets almost everything about a single matrix. But the average over all moves counts what nobody changes, and with this the list of the traces determines the whole action, up to the choice of the axes. What it does not determine is the group. The square and the quaternions have the same table.
 :::

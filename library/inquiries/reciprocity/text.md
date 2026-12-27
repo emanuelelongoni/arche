@@ -672,7 +672,7 @@ We have $1 < n < p$. Let $kn$ be the first multiple beyond $p$. As $p$ is a prim
 :::ours
 **Our answer.** Because they do not meet in the question, but in a thing that belongs to both.
 
-Whether $a$ is a square for $p$ is a sign, and there is only one sign for $p$ that multiplies. So it may be calculated wherever such signs turn up. One place is a pack of $p$ cards that is shuffled by $a$. If one lays $p \cdot q$ cards on a table with $p$ rows and $q$ columns, then $q$ shuffles in each column and $p$ shuffles in each row. Both shuffles lead to the same layout, and so they can differ only by the way from the rows to the columns. This way is a count of crossings, and it is odd only if both primes leave $3$ on division by $4$.
+Whether $a$ is a square for $p$ is a sign, and for each odd prime $p$ there is only one sign that multiplies and is not always $1$. So it may be calculated wherever such signs turn up. One place is a pack of $p$ cards that is shuffled by $a$. If one lays $p \cdot q$ cards on a table with $p$ rows and $q$ columns, then $q$ shuffles in each column and $p$ shuffles in each row. Both shuffles lead to the same layout, and so they can differ only by the way from the rows to the columns. This way is a count of crossings, and it is odd only if both primes leave $3$ on division by $4$.
 
 Another place is the polygon with $p$ corners. The root of $p^*$ is made of its corners. The prime $q$ moves the corners, by the same shuffle. It keeps the root or turns it over. If it keeps it, then the root can already be found among the remainders of $q$. So $p$ brings the root, and $q$ brings the motion.
 

@@ -556,9 +556,9 @@ Otto Toeplitz asked in 1911 whether every closed curve that does not cross itsel
 :::ours
 **Our answer.** One gives names to places. A list with conditions is one way: all pairs, all frames, all triples of gaps. There one knows at once what it means to move *in* the space, since each member of the list moves. The other way is glue: one says which names mean the same place. There one knows at once which maps go *out of* the space, since they are the maps that give the same value to names of the same place. Both say completely what the new space is, though nobody has seen it.
 
-Most spaces need both. The chords of two notes are lists in which the order does not count, and so they make a twisted band. The shapes of a frame are lists that satisfy conditions, and one learns what they look like by cutting them into sheets and sewing these together. For surfaces the sewing has only few results: handles, or twists.
+Most spaces need both. The chords of two notes are lists in which the order does not count, and so they make a twisted band. The shapes of a frame are lists that satisfy conditions, and one learns what they look like by cutting them into sheets and sewing these together. For surfaces the sewing has only few results: a ball, handles, or twists.
 
-What comes out may be something that has no room in space, and this can be used. If the pairs of points on a curve formed no rectangle, a twisted band would lie where none can lie. But the glue can also be too strong. If each place has names nearly everywhere, no function sees anything any more.
+What comes out may be something that has no room in space, and this can be used. If the pairs of points on a curve formed no rectangle, a twisted band would lie where none can lie. But the glue can also be too strong. If each place has names nearly everywhere, no continuous function sees anything any more.
 :::
 
 :::found

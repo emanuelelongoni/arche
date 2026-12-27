@@ -731,7 +731,7 @@ So in a net where one surely comes home, one surely comes to every place. And in
 
 If streets go in both directions and are all alike, one can decide it without knowing a single chance. The number of streets at home times the chance to be lost is a least area. If there are heights that fall from home to far away and cost as little area as one likes, the walker surely comes home. If there are ways to infinity that share their streets rarely enough, they can be lost. Closing streets only makes the area smaller, so nobody who surely comes home can be lost by it.
 
-"Surely" says nothing about the time. On average each place is visited once before one is home again. If there are infinitely many places, the wait has no mean.
+"Surely" says nothing about the time. If the walker surely comes home, and every place has the same number of streets, each other place is visited once on average before one is home again. If there are infinitely many places, the wait has no mean.
 :::
 
 :::found

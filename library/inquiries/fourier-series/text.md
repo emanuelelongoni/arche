@@ -635,11 +635,11 @@ For $k = 0$ and $k = 1$ the term is $0$, and for $k = 2, \dots, n-1$ both sines 
 :::ours
 **Our answer.** If the rule only multiplies and adds, it can do very little, and one can say exactly what. There are pure patterns, those that a step round the ring multiplies by a number. The rule multiplies each of them by a factor of its own, and that is all. It mixes nothing and creates nothing new. Two such rules may be carried out in any order.
 
-On a ring of $n$ places there are $n$ pure figures, and every ring of points is a sum of them. So the rule is a list of $n$ numbers. If it is repeated, the figures with the largest factors are the last that one sees. For the midpoints of five points these are two pentagons that run against each other, and together they lie on an oval. If a factor is $0$, a figure is gone, and what is left may be more regular than what was there before.
+On a ring of $n$ places there are $n$ pure figures, and every ring of points is a sum of them. So the rule is a list of $n$ numbers. If it is repeated, those with the largest factors among the figures that were there are the last that one sees. For the midpoints of five points these are two pentagons that run against each other, and together, if both were there, they lie on an oval or on one line. If a factor is $0$, a figure is gone, and what is left may be more regular than what was there before.
 
 On a ring without corners there is a pure pattern for each whole number. That they are enough is not a matter of counting. It has to be proved, with rules that do nearly nothing. Then a blurred picture determines the true one if and only if no factor is $0$. To find it is another matter, because small factors turn grain into storms.
 
-And if one knows that the result of a rule is flat, then in every pure pattern something must have been silent. So a question about strokes and beats, dice or rectangles becomes a question about when a few turns add up to zero.
+And if one knows that the result of a rule is flat, then in every pure pattern but the constant one something must have been silent. So a question about strokes and beats, dice or rectangles becomes a question about when a few turns add up to zero.
 :::
 
 :::found

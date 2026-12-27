@@ -855,9 +855,9 @@ For $n = 1000$ and $k = 100$ this is $2^{469}$, the number that we know from the
 :::ours
 **Our answer.** A single message has no such limit. What can be squeezed is a choice among messages that could come, and one needs somebody who expects some of them more than others. There is one unit of room, and a word of length $l$ takes $2^{-l}$ of it. The messages have weights. It is best to give each as much room as it has weight, and then the average length is the entropy. No trick gets below it, and one comes as near as one likes, if one tells many things in one breath.
 
-Whoever lays out the room for wrong weights pays for it with every message, and by the same number the error comes to light. One need not know the weights beforehand. Who divides the room fairly among all beliefs learns the right one on the way, and pays for this only once and little. And what the other one already knows need not be told, sometimes even if one does not know what it is.
+Whoever lays out the room for wrong weights pays for it with every message, and by the same number the error comes to light. One need not know the weights beforehand. Whoever divides the room fairly among several beliefs, one of which is right, learns it on the way, and pays little for this. For a coin with an unknown weight the price of $n$ tosses is at most $\log_2(n+1)$ bits. And what the other one already knows need not be told, sometimes even if one does not know what it is.
 
-So a message can be squeezed down to its surprise, for somebody who expects the right things. And because nobody has to send anything in earnest for this, one can count with it: draw from a set, and what is left open about the drawn element says how large the set can be.
+So on average messages can be squeezed down to their surprise, for somebody who expects the right things. And because nobody has to send anything in earnest for this, one can count with it: draw from a set, and what is left open about the drawn element says how large the set can be.
 :::
 
 :::found

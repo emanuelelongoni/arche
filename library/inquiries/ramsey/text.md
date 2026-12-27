@@ -722,13 +722,13 @@ Let $M$ be enough for $c - 1$ colours. Take a red row $a, a + d, \dots, a + (k-1
 :::
 
 :::ours
-**Our answer.** If a large enough whole is divided into finitely many kinds, some part of it is of one kind and has a shape that one may choose beforehand. For pairs the shape is a group of any size, and in an endless whole even an endless group. For numbers it can be a sum, or a row of any length. For points it is any finite figure, enlarged and shifted.
+**Our answer.** If a large enough whole is divided into finitely many kinds, some part of it is of one kind and has a shape that one may demand beforehand. But not every shape may be demanded. For pairs the shape is a group of any size, and in an endless whole even an endless group. For numbers it can be a sum, or a row of any length. For points it is any finite figure, enlarged and shifted.
 
 There are two ways to force it. One chooses a thing, keeps the many that behave alike towards it, and goes on among them. Or one takes whole patterns as colours, finds equal ones, and lets lines of all colours aim at one place.
 
-Not every shape is certain. For one equation there is an exact test: a solution of one colour is certain when some of the coefficients have the sum $0$, so that a part of the solution can be shifted freely. If not, the last digits in some base avoid it.
+For one equation there is an exact test: a solution of one colour is certain when some of the coefficients have the sum $0$, so that a part of the solution can be shifted freely. If not, the last digits in some base avoid it.
 
-And the promise is small. It does not name the colour or the place. For rows it stops before the endless. The whole must be enormous, and what is certain in it is little: in a million people twelve of a kind, and no forty.
+And the promise is small. It does not name the colour or the place. For rows it stops before the endless. The whole must be enormous, and what is certain in it is little: among a million people twelve of a kind are certain, and forty are not.
 :::
 
 :::found

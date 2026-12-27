@@ -723,13 +723,13 @@ So $u$, $v$, $p$ are the sides of a right triangle. Its area is $\frac{uv}2 = \f
 :::
 
 :::ours
-**Our answer.** When you have found one, or when you have a reason that speaks about *all* numbers. The search itself never gives this reason, however long it takes. For $x^2 - 991y^2 = 1$ nothing is found among all numbers with up to $28$ digits, and then there is a solution.
+**Our answer.** When you have found one, or when you have a reason that speaks about *all* numbers. The search itself never gives this reason, however long it takes. For $x^2 - 991y^2 = 1$ nothing is found among all positive $y$ with up to $28$ digits, and then there is a solution.
 
 The reasons that we found have one thing in common. Each brings something infinite down to something that can be surveyed. Remainders put all numbers into a few boxes. Two neighbouring squares lock in all large ones. The lines through one point bring all solutions to one list, that of the fractions. The staircase leads from each solution to a smaller one, and so one has to search only at the foot. There one finds nothing, or a single root, or two islands. And if one admits more numbers, the equation comes apart, and one compares finitely many factors.
 
 Sometimes counting shows the opposite, that one may *not* stop, because a solution must come.
 
-But there is no rule that says for every equation how far one has to look. This is a theorem. Every reason fits some equations and breaks at others, and for each set of rules there are equations without a solution about which it is silent. So one may stop when one has understood *this* equation.
+But there is no rule that says for every equation how far one has to look. This is a theorem. Every reason fits some equations and breaks at others, and for each set of rules that a machine can apply, and that never excludes a solution which exists, there are equations without a solution about which it is silent. So one may stop when one has understood *this* equation.
 :::
 
 :::found
@@ -742,5 +742,5 @@ But there is no rule that says for every equation how far one has to look. This 
 - All squares that become cubes if one adds $2$ or $11$, and how a proof can lose a solution
 - Equations that say "composite", "not a square" and "prime"
 - That there is no stopping rule for all equations
-- An equation without a solution for every set of rules, about which the rules are silent
+- An equation without a solution for every honest set of rules, about which the rules are silent
 :::

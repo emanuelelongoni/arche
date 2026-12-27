@@ -664,7 +664,7 @@ And it is the best. Let $W$ be any world of this kind. As $3 = 0$ in it, there i
 
 From this follows that there is only one, up to a dictionary that is itself unique. One need not know what it is made of. It can be reached from below, by doing only what the rules force, and then the order of the steps does not matter. Or it can be reached from the side of all solutions, by taking them together and keeping what is needed. A single example can show that something does not follow from the rules, and a single calculation in the best solution shows something for all.
 
-It exists when solutions can be put together and cut down to a new solution. Equations and rules with "if" and "then" allow this. Words like "or", "finite" and "different" do not, and then there may be several answers of which none comes from the other, or an endless row of better ones. And best is always meant for a task. The plan that is best for all students is the worst for all hospitals.
+It exists when solutions can be put together and cut down to a new solution. Equations and rules with "if" and "then" allow this. With words like "or", "finite" and "different" it can fail, and then there may be several answers of which none comes from the other, or an endless row of better ones. And best is always meant for a task. The plan that is best for all students is the worst for all hospitals.
 :::
 
 :::found

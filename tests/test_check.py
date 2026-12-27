@@ -29,17 +29,20 @@ def example(tmp_path):
 
 def test_a_module_brings_those_that_import_it_but_not_the_lists(tmp_path):
     assert check.lean_scope({"lean/Arche/Lessons/A.lean"}, example(tmp_path)) == (
-        ["Arche.Lessons.A", "Arche.Lessons.B"], ["Arche.a", "Arche.b"], [])
+        ["Arche.Lessons.A", "Arche.Lessons.B"],
+        {"Arche.Lessons.A": ["Arche.a"], "Arche.Lessons.B": ["Arche.b"]}, [])
 
 
 def test_a_changed_atom_or_drill_brings_the_module_that_it_names(tmp_path):
     root = example(tmp_path)
-    assert check.lean_scope({"library/atoms/x/x.b.yaml"}, root)[:2] == (["Arche.Lessons.B"], ["Arche.b"])
-    assert check.lean_scope({"library/drills/x.yaml"}, root)[:2] == (["Arche.Lessons.C"], ["Arche.c"])
+    assert check.lean_scope({"library/atoms/x/x.b.yaml"}, root)[:2] == (
+        ["Arche.Lessons.B"], {"Arche.Lessons.B": ["Arche.b"]})
+    assert check.lean_scope({"library/drills/x.yaml"}, root)[:2] == (
+        ["Arche.Lessons.C"], {"Arche.Lessons.C": ["Arche.c"]})
 
 
 def test_a_list_or_a_text_brings_nothing(tmp_path):
-    assert check.lean_scope({"lean/Arche/Lessons.lean", "docs/x.md"}, example(tmp_path)) == ([], [], [])
+    assert check.lean_scope({"lean/Arche/Lessons.lean", "docs/x.md"}, example(tmp_path)) == ([], {}, [])
 
 
 def test_an_import_of_a_deleted_module_is_reported(tmp_path):

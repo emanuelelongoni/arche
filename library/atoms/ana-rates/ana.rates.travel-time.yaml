@@ -3,8 +3,8 @@ kind: statement
 cluster: ana-rates
 status: draft
 title: Ask when, not where
-gist: If the speed depends on the place alone and is never 0, the time of arrival is an integral, and the motion is its
-  inverse.
+gist: If the velocity is a continuous function of the place alone and nowhere 0 on an interval, the time of arrival is
+  the integral of 1 divided by it, and the motion is the inverse function.
 body: |-
   Let $J$ be an open interval, let $f:J\to\mathbb R$ be continuous and nowhere $0$, and let $x_0\in J$. Put
   $$G(y)=\int_{x_0}^y\frac{ds}{f(s)}\qquad(y\in J).$$
@@ -13,7 +13,7 @@ body: |-
 
   (b) Let $I'$ be an interval that contains $0$, and let $y:I'\to J$ be differentiable with $y'=f(y)$ and $y(0)=x_0$. Then $I'\subseteq I$, and $y=x$ on $I'$.
 
-  (c) For $x_1\in J$ the function $t\mapsto x(t+G(x_1))$ solves the same equation and has the value $x_1$ at $0$. So all motions in $J$ are one motion with different beginnings.
+  (c) For $x_1\in J$ the function $t\mapsto x(t+G(x_1))$, defined for all $t$ with $t+G(x_1)\in I$, solves the same equation and has the value $x_1$ at $0$. So all motions in $J$ are one motion with different beginnings, each perhaps on a shorter interval of time.
 source:
   path: docs/proposals/physics/README.md
   original: true
@@ -28,4 +28,4 @@ requires:
 relations:
 - relation: illuminates
   target: ana.ode.false-forever
-  reason: The motion ends after a finite time exactly if the integral up to the end of the line is finite.
+  reason: The longest motion that stays in J ends after a finite time exactly if the integral up to the end of J towards which it moves is finite.

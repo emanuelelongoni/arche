@@ -7,13 +7,13 @@ gist: The oldest tablets count least, and the sum has a limit.
 body: |-
   *Answer*
 
-  Let $q=e^{-a\tau}$. (a) $d\,\frac{1-q^n}{1-q}$, which tends to $\frac d{1-q}$. (b) $\frac d{1-q}$. (c) After the $n$-th tablet there is $2d\,(1-2^{-n})$, which tends to $2d$. The first dose should be two tablets.
+  Let $q=e^{-a\tau}$. (a) $d\,\frac{1-q^n}{1-q}$, which tends to $\frac d{1-q}$. (b) $D=\frac d{1-q}$. (c) After the $n$-th tablet there is $2d\,(1-2^{-n})$, which tends to $2d$. The first dose should be $D=2d$, as much as two tablets.
 
   *The argument*
 
   *Step 1.* Between two tablets $x'=-ax$, so after the time $\tau$ the factor $q$ is left, by [[ana.rates.memory]]. If $x_n$ is the amount after the $n$-th tablet, then $x_1=d$ and $x_{n+1}=qx_n+d$. So $x_n=d(1+q+\cdots+q^{n-1})=d\,\frac{1-q^n}{1-q}$. Since $0<q<1$, this tends to $\frac d{1-q}$.
 
-  *Step 2.* The number $L=\frac d{1-q}$ satisfies $qL+d=L$. So if the first dose is $L$ and all the others are $d$, the amount after each tablet is $L$. No other first dose does this, because the amount after the first tablet is the first dose.
+  *Step 2.* The number $L=\frac d{1-q}$ satisfies $qL+d=L$. So if the first dose is $D=L$ and all the others are $d$, the amount after each dose is $L$. No other $D$ does this, because the amount after the first dose is $D$.
 
   *Step 3.* In (c) $q=\frac12$. $\blacksquare$
 source:

@@ -111,13 +111,13 @@ $$T = \frac{a_0^{\mathsf T}\varepsilon}{s\,\|a_0\|} = \frac{Z}{s/\sigma} .$$
 
 What is the law of this number? Multiply all errors by $10$. Then $Z$ is the same as before, and $s$ and $\sigma$ are both ten times as large. *So the law of $T$ does not depend on $\sigma$.* It depends only on the number $k = n - r$ of degrees of freedom: $Z$ is standard normal, $\frac{ks^2}{\sigma^2}$ is the sum of the squares of $k$ standard normal variables, and by the last theorem all of them are independent. One can put this law in a table, once and for all.
 
-It is called the *$t$ law* with $k$ degrees of freedom. William Gosset found it in 1908, when he worked for a brewery, and published it under the name Student. In this table stands a number $c$ for which $T$ lies between $-c$ and $c$ with the chance $0.95$, up to an error of less than $0.001$:
+It is called the *$t$ law* with $k$ degrees of freedom. William Gosset found it in 1908, when he worked for a brewery, and published it under the name Student. In this table stands a number $c$ for which $T$ lies between $-c$ and $c$ with the chance $0.95$, up to an error of less than $0.001$. The last column is for the case that one knows $\sigma$ and divides by it, so there $Z$ stands in place of $T$:
 
 | $k$ | $1$ | $2$ | $3$ | $4$ | $10$ | $30$ | $\sigma$ known |
 |---|---|---|---|---|---|---|---|
 | $c$ | $12.71$ | $4.30$ | $3.18$ | $2.78$ | $2.23$ | $2.04$ | $1.96$ |
 
-For the slope we have $k = 3$. With the chance $0.95$, up to this small error, the error of the slope is at most $3.18 \cdot s\|a_0\| \approx 3.18 \cdot 0.35 \approx 1.1$. So we answer with an interval of the level $0.95$, up to rounding: *from $-0.3$ to $1.9$*. The method, used with the exact number $c$, is right with the chance $0.95$, [whatever the true line and the true $\sigma$ are][^level].
+For the slope we have $k = 3$. Before the measurement the chance is $0.95$, up to this small error, that the absolute value of the error of the slope is at most $3.18 \cdot s\|a_0\|$. For our data this bound is about $3.18 \cdot 0.35 \approx 1.1$. So we answer with an interval of the level $0.95$, up to rounding: *from $-0.3$ to $1.9$*. The method, used with the exact number $c$, is right with the chance $0.95$, [whatever the true line and the true $\sigma$ are][^level].
 
 [^level]: The chance belongs to the method, before the data are there. The true slope is a fixed number in this model and has no law. So the one interval from $-0.3$ to $1.9$ either contains it or not.
 
@@ -187,7 +187,7 @@ This is what you said about the instrument:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- What is perpendicular to the model is noise, whatever the truth is.
+- If the true values belong to the model, what is perpendicular to the model is noise, whichever point of the model they are.
 - The estimate takes over the noise in the space of the model. So divide by the number of dimensions that are left.
 - Uncorrelated is a right angle. Independent is more, and for the two parts it comes from the round density of normal errors.
 - Look for a quotient in which the unknown cancels. Its law can be written into a table.

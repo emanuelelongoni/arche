@@ -299,3 +299,76 @@ theorem price (h : Kernel P k) {p : ℂ} (hp : ∀ z : ℂ, P.IsRoot z → z.re 
     lap k.val p = 1 / P.eval p := by
   have e := (priceIdentity h hp).2
   exact (eq_div_iff (left_ne_zero_of_mul_eq_one e)).mpr ((mul_comm _ _).trans e)
+
+def Pulse (g : ℝ → ℝ → ℝ) := ∀ e > 0, ContinuousOn (g e) (Ici 0) ∧
+  (∀ s ≥ 0, 0 ≤ g e s) ∧ (∀ s ≥ e, g e s = 0) ∧ (∫ s in (0:ℝ)..e, g e s) = 1
+
+lemma push (h : Kernel P k) (g : ℝ → ℝ → ℝ) (hg : Pulse g)
+    (x : ℝ → Signal) (hx : ∀ e > 0, Answer P (fun s => g e s) (x e))
+    (δ T : ℝ) (hδ : 0 < δ) (_ht : δ < T) :
+    TendstoUniformlyOn x k.val (𝓝[>] 0) (Icc δ T) := by
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε he
+  obtain ⟨d,hd,close⟩ := Metric.uniformContinuousOn_iff.mp
+    ((isCompact_Icc (a := 0) (b := T)).uniformContinuousOn_of_continuous
+      (diff k).continuous.continuousOn) (ε/2) (half_pos he)
+  filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hd),
+    mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hδ)] with e he0 hed hle
+  change 0 < e at he0
+  change e < d at hed
+  change e < δ at hle
+  obtain ⟨cg,pos,off,mass⟩ := hg e he0
+  intro t ht
+  have ht0 := hδ.le.trans ht.1
+  have het := hle.le.trans ht.1
+  let G : Signal := fun s => g e s
+  have cG : ContinuousOn G (Ici 0) := cg.ofReal
+  let F := fun s => k.val (t-s)*G s
+  have cF : ContinuousOn F (Ici 0) := (((diff k).continuous.comp
+    (continuous_const.sub continuous_id)).continuousOn.mul cG)
+  have xe : x e t = ∫ s in Ioo (0:ℝ) e, F s := by
+    rw [(response h cG).2 _ (hx e he0) ht0,conv, ← integral_Ioc_eq_integral_Ioo,
+      ← integral_Ioc_eq_integral_Ioo]
+    change (∫ s in Ioc (0:ℝ) t, F s) = _
+    rw [← intervalIntegral.integral_of_le ht0,← intervalIntegral.integral_of_le he0.le]
+    have i1 : IntervalIntegrable F volume 0 e := (cF.mono (show Icc 0 e ⊆ Ici 0 from Icc_subset_Ici_self)).intervalIntegrable_of_Icc he0.le
+    have i2 : IntervalIntegrable F volume e t := (cF.mono (show Icc e t ⊆ Ici 0 from fun _ hs => he0.le.trans hs.1)).intervalIntegrable_of_Icc het
+    rw [← intervalIntegral.integral_add_adjacent_intervals i1 i2]
+    have ez : (∫ s in e..t, F s) = 0 := by
+      rw [intervalIntegral.integral_of_le het]
+      exact setIntegral_eq_zero_of_forall_eq_zero (fun s hs => by simp [F,G,off s hs.1.le])
+    rw [ez,add_zero]
+  rw [intervalIntegral.integral_of_le he0.le,integral_Ioc_eq_integral_Ioo] at mass
+  have mg : (∫ s in Ioo (0:ℝ) e, G s) = 1 := by
+    unfold G
+    rw [integral_complex_ofReal,mass,Complex.ofReal_one]
+  have hi : IntegrableOn (g e) (Ioo 0 e) :=
+    ((cg.mono Icc_subset_Ici_self).integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
+  have ic : IntegrableOn G (Ioo 0 e) :=
+    ((cG.mono Icc_subset_Ici_self).integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
+  have iF : IntegrableOn F (Ioo 0 e) :=
+    ((cF.mono Icc_subset_Ici_self).integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
+  have eq : k.val t = ∫ s in Ioo (0:ℝ) e, k.val t * G s := by rw [integral_const_mul,mg,mul_one]
+  rw [dist_eq_norm,xe,eq,← integral_sub (ic.const_mul _) iF]
+  apply lt_of_le_of_lt (norm_integral_le_of_norm_le (hi.const_mul (ε/2)) _)
+  · rw [integral_const_mul,mass,mul_one]; exact half_lt_self he
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    have q := close t ⟨ht0,ht.2⟩ (t-s) ⟨by linarith [hs.2],by linarith [ht.2,hs.1]⟩
+      (by rw [Real.dist_eq,sub_sub_cancel,abs_of_pos hs.1]; exact hs.2.trans hed)
+    rw [dist_eq_norm] at q
+    dsimp only [F,G]
+    rw [← sub_mul,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (pos s hs.1.le)]
+    exact mul_le_mul_of_nonneg_right q.le (pos s hs.1.le)
+
+theorem firstThree (h : Kernel P k) :
+    (∀ g : Signal, ContinuousOn g (Ici 0) →
+      Answer P g (conv k.val g) ∧ ∀ x, Answer P g x → EqOn x (conv k.val g) (Ici 0)) ∧
+    (∀ g : ℝ → ℝ → ℝ, Pulse g → ∀ x : ℝ → Signal,
+      (∀ e > 0, Answer P (fun s => g e s) (x e)) →
+      ∀ δ T : ℝ, 0 < δ → δ < T → TendstoUniformlyOn x k.val (𝓝[>] 0) (Icc δ T)) ∧
+    (∀ p : ℂ, (∀ z : ℂ, P.IsRoot z → z.re < p.re) →
+      IntegrableOn (fun t => Shared.weight p t * k.val t) (Ioi 0) ∧ lap k.val p = 1 / P.eval p) :=
+  ⟨fun _ => response h,push h,fun _ hp => ⟨(priceIdentity h hp).1,price h hp⟩⟩
+
+end
+end Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Impulse

@@ -58,8 +58,7 @@ techniques:
 requires:
 - atom: grp.permutations.alternating-group
   capability: apply
-  reason: Use the kernel and index of the sign to determine normality and the size of the alternating
-    factor.
+  reason: Use the kernel and index of the sign to determine normality and the size of the alternating factor.
 - atom: grp.products.finite-product-set-two-of-three
   capability: apply
   reason: Combine trivial intersection with the order identity to obtain the decomposition.
@@ -71,5 +70,10 @@ requires:
   reason: Rule out normality of a complement and abstract splitting as a direct product using centrelessness.
 - atom: grp.cosets.centre
   capability: apply
-  reason: Observe that the proposed direct product has a nonidentity central element and centre is invariant
-    under isomorphism.
+  reason: Observe that the proposed direct product has a nonidentity central element and centre is invariant under
+    isomorphism.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectFamilies1/Symmetric.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectFamilies1.Symmetric.split
+  scope: Every odd involution supplies a complement. The center obstruction excludes normal complements and abstract
+    direct products from degree three.

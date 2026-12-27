@@ -88,9 +88,15 @@ requires:
   reason: Use cyclicity of the unit group modulo q to compare and choose actions of order p.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: Use uniqueness of the order-p subgroup of the units to normalise the conjugation action by changing
-    the complement generator.
+  reason: Use uniqueness of the order-p subgroup of the units to normalise the conjugation action by changing the
+    complement generator.
 - atom: grp.products.semidirect-product
   capability: apply
-  reason: Construct the nonabelian group with the chosen action and read its factors from the distinguished
-    subgroup and quotient.
+  reason: Construct the nonabelian group with the chosen action and read its factors from the distinguished subgroup
+    and quotient.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionFactorsInPractice1/Bottom.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionFactorsInPractice1.Bottom.byAction
+  scope: Two records the intermediate normal subgroup and its two prime cyclic factors in either order. Conjugation
+    on the smaller bottom subgroup is trivial. In the other case a power of a lift gives a complement, and nontrivial
+    actions are compared in the cyclic automorphism group, equivalently in the units.

@@ -354,3 +354,62 @@ with Fig("way", 172) as f:
     f.arrow(*p, p[0] + d[0] / n * 40, p[1] + d[1] / n * 40, cut=(4, 0), head=5)
     f.dot(*p); f.dot(*q, "b")
     label(f, p, "_x_", -13, -4); label(f, q, "−_x_", 17, -4); label(f, (p[0] + d[0] / n * 40, p[1] + d[1] / n * 40), "_v_(_x_)", -22, 4)
+
+
+# ---------------------------------------------------------------- What do the zeros of a field add up to?
+reading("dev.top.intersections.poincare-hopf.calm-places")
+
+with Fig("kinds", 276) as f:
+    fields = (("1", (68, 62), lambda t: t), ("1", (196, 62), lambda t: t + 90), ("−1", (68, 200), lambda t: -t), ("2", (196, 200), lambda t: 2 * t))
+    for n, c, way in fields:
+        for r, k in ((24, 8), (46, 12)):
+            for i in range(k):
+                t = 360 / k * i + (15 if r > 30 else 0)
+                hand(f, turn(c, r, t), way(t), 8)
+        f.dot(*c)
+        label(f, c, n, 0, 64, 14)
+
+with Fig("cut", 156) as f:
+    x, y, w, h = 40, 18, 90, 118
+    for i in range(2):
+        a = x + w * i
+        f.raw(f'<rect class="wash" x="{a}" y="{y}" width="{w}" height="{h}"/><rect class="h" x="{a}" y="{y}" width="{w}" height="{h}"/>')
+        l, r, t, b = a + 9, a + w - 9, y + 9, y + h - 9
+        f.path(f"M{l} {t}L{l} {b}L{r} {b}L{r} {t}L{l} {t}", "l")
+        for p, q in (((l, y + 50), (l, y + 66)), ((a + 38, b), (a + 54, b)), ((r, y + 66), (r, y + 50)), ((a + 54, t), (a + 38, t))):
+            f.arrow(*p, *q, cut=(0, 0), head=5)
+    f.dot(x + 42, y + 58); f.dot(x + w + 48, y + 62)
+
+with Fig("middles", 214) as f:
+    A, B, C = (20, 184), (236, 184), (104, 20)
+    mid = lambda *p: (sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p))
+    G = mid(A, B, C)
+    poly(f, (A, B, C))
+    along = lambda p, q, s: (p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s)
+    for p, q in ((A, B), (B, C), (C, A)):
+        m = mid(p, q)
+        f.line(*p, *q, "l")
+        for e in (p, q): f.arrow(*along(e, m, .4), *along(e, m, .62), cut=(0, 0), head=6)
+        f.arrow(*m, *G, cut=(7, 8), head=6)
+    for p in (A, B, C): f.arrow(*p, *G, cut=(9, 9), k="h", head=5)
+    for p in (A, B, C): f.dot(*p, "a", 5)
+    for p in (mid(A, B), mid(B, C), mid(C, A)): f.dot(*p, "b", 4)
+    f.dot(*G, "a", 4)
+
+with Fig("cornered", 206) as f:
+    P = [(20, 182), (238, 182), (110, 18)]
+    poly(f, P, "h")
+    way = []
+    for i, p in enumerate(P):
+        q, o = P[(i + 1) % 3], P[(i - 1) % 3]
+        a = math.degrees(math.atan2(p[1] - o[1], o[0] - p[0])); b = math.degrees(math.atan2(p[1] - q[1], q[0] - p[0]))
+        if a < b: a += 360
+        if a - b > 180: a -= 360
+        arc = [turn(p, 36, a + (b - a) * k / 12) for k in range(13)]
+        way += arc
+        m = turn(p, 20, (a + b) / 2); label(f, m, "_α_" + "₁₂₃"[i], 0, 4, 12)
+    poly(f, way); through(f, way + way[:1], "l", THICK)
+    for i in range(3):
+        p, q = way[13 * i + 12], way[(13 * i + 13) % 39]
+        s = lambda t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+        f.arrow(*s(.5), *s(.56), cut=(0, 0), head=7)

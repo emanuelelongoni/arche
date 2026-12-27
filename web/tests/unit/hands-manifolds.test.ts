@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { STEPS, mod7, places, town, type Field } from "../../components/study/hands/top-simplicial/net.ts";
 import { running } from "../../components/study/hands/ana-forms/wires.ts";
+import { inside, turned, type Zero } from "../../components/study/hands/top-intersections/field.ts";
 import { layers, strip } from "../../components/study/hands/top-degree/cloth.ts";
 import { curve, distance, turns, type Point } from "../../components/study/hands/top-singular/turns.ts";
 import { changed, met, onRoad, product, stepsOf, sum, total, type Table } from "../../components/study/hands/top-cohomology/table.ts";
@@ -106,5 +107,15 @@ test("the signs of the layers alternate, and their sum depends only on the ends"
     const [a, b] = [line[0][0], line.at(-1)![0]];
     const want = a < p && b > p ? 1 : a > p && b < p ? -1 : 0;
     assert.ok(sum(signs) === want);
+  }
+});
+
+test("along a circle the arrow turns as often as the zeros inside say", () => {
+  for (let n = 0; n < 200; n++) {
+    const zeros: Zero[] = Array.from({ length: 4 }, () => ({ at: [rand(470), rand(400)], sign: rand(2) ? 1 : -1 }));
+    const ring = { at: [100.5 + rand(270), 100 + rand(200)] as [number, number], r: 30.3 + rand(120) };
+    const gap = Math.min(...zeros.map((z) => Math.abs(Math.hypot(z.at[0] - ring.at[0], z.at[1] - ring.at[1]) - ring.r)));
+    if (gap < 7) continue;
+    assert.ok(Math.abs(turned(zeros, ring).at(-1)! - inside(zeros, ring).reduce((s, z) => s + z.sign, 0)) < 1e-6);
   }
 });

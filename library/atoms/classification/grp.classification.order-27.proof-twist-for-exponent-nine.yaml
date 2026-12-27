@@ -37,11 +37,16 @@ annotations:
 requires:
 - atom: grp.pgroups.non-abelian-order-p-cubed-shape
   capability: apply
-  reason: Put the cube of the order-nine element in the central subgroup of order three and make its cyclic
-    subgroup normal.
+  reason: Put the cube of the order-nine element in the central subgroup of order three and make its cyclic subgroup
+    normal.
 - atom: grp.classification.twist-congruence
   capability: apply
   reason: Compute the successive conjugate powers that correct the cube of an element outside the cyclic subgroup.
 - atom: grp.classification.twist-determines-the-group
   capability: apply
   reason: Match the corrected complement of order three and its twist to the named semidirect product.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersToAndCounting1/Order27.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersToAndCounting1.Order27.twist
+  scope: Identifies every nonabelian group of order 27 having an element of order nine with the semidirect product
+    by multiplication by four, normalizing the twist and correcting the cube by shifting the second generator.

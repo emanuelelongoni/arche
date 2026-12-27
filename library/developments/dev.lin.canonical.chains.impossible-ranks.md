@@ -38,7 +38,7 @@ That was quick. But it only says what is impossible. Which losses do occur, and 
 
 ## Rows that are pushed
 
-Take the polynomials in $x$ and $y$ of degree at most $2$. The derivative $D$ with respect to $x$ is nilpotent on them. Follow it:
+Take the real polynomials in $x$ and $y$ of total degree at most $2$. The derivative $D$ with respect to $x$ is nilpotent on them. Follow it:
 
 $$\begin{aligned} x^2 &\to 2x \to 2 \to 0 \\ xy &\to y \to 0 \\ y^2 &\to 0 \end{aligned}$$
 
@@ -103,7 +103,7 @@ $$r_{k-1} - 2r_k + r_{k+1} .$$
 So the lengths do not depend on the choice of the basis.
 :::
 
-So the lengths are written into $N$, although no single chain is. For example, take the operator $E = \partial_x + \partial_y$ on our polynomials: it adds the two derivatives. It looks more complicated than $D$, since $E(xy) = x + y$.
+So the lengths are written into $N$. The chains themselves need not be. For example, take the operator $E = \partial_x + \partial_y$ on our polynomials: it adds the two derivatives. It looks more complicated than $D$, since $E(xy) = x + y$.
 
 :::pause
 Find the ranks of $E$ and $E^2$ on the polynomials of degree at most $2$. (It helps that $E(y - x) = 0$ and $E(x) = 1$.)
@@ -158,6 +158,8 @@ The chains of the $v_i$ and the $u_j$ are independent: apply $N$ to a relation. 
 This was your guess about the two ranks:
 :::
 
+If $N$ has rank $5$ in dimension $7$, there are two rows with seven dots together. At the second push one row or both still lose a dot, because not both rows can have the length one. So $N^2$ has the rank $4$ or $3$. Rows of the lengths $6$ and $1$ give $4$, and rows of the lengths $5$ and $2$ give $3$.
+
 ## What to take with you
 
 :::pause
@@ -165,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In finite dimension a nilpotent operator has a basis of rows, and it pushes every row one place on.
 - The rank of $N^{k-1}$ minus the rank of $N^k$ is the number of rows with at least $k$ members. So these losses never grow, and they determine the lengths.
-- The vectors in the rows can be chosen in many ways. The lengths cannot.
+- The operator determines the lengths of the rows, but in general not the vectors in them.
 - To find the rows, begin with the image and not with the kernel.
 - A longest row has a complement that $N$ keeps. A linear function that sees its end gives one.
 :::
@@ -191,7 +193,7 @@ Let $N$ be a nilpotent operator on a space $V$ of dimension $n \ge 1$, with a ba
 
 (c) $\min(m_i, m_j)$ is the number of $k \ge 1$ with $k \le m_i$ and $k \le m_j$. So the sum counts all triples $(i, j, k)$ of this kind. For a fixed $k$ there are $c_k$ choices for $i$ and $c_k$ choices for $j$.
 
-(d) $c_k^2 \ge c_k$ for whole numbers, with equality only for $0$ and $1$. So $\dim C \ge c_1 + c_2 + \cdots = n$. Equality means that all $c_k \le 1$, so $c_1 = 1$: there is only one chain. *Then only the polynomials in $N$ commute with $N$, and they form a space of dimension $n$.*
+(d) $c_k^2 \ge c_k$ for whole numbers, with equality only for $0$ and $1$. So $\dim C \ge c_1 + c_2 + \cdots = n$. Equality means that all $c_k \le 1$, so $c_1 = 1$: there is only one chain, beginning with $v$. Its vectors are a basis, so $Sv = p(N)v$ for some polynomial $p$. The operators $S$ and $p(N)$ both commute with $N$ and agree on $v$. By (a) they are equal. *Then only the polynomials in $N$ commute with $N$, and they form a space of dimension $n$.*
 :::
 
 :::write doubling proof | Doubling instead of pushing

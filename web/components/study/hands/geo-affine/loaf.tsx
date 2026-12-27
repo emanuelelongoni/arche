@@ -43,11 +43,11 @@ export default function Loaf() {
           <path className="loaf-field" d={`M${C.map((c) => c.join(" ")).join("L")}Z`} />
           <path className="axis" d={`M${C.map((c) => c.join(" ")).join("L")}Z`} />
           {["x gets all", "y gets all", "z gets all"].map((t, i) => (
-            <text key={t} className="cap" x={C[i][0]} y={i === 2 ? 82 : 438}>
+            <text key={t} className="cap" x={C[i][0] + (i === 2 ? 88 : 0)} y={i === 2 ? 112 : 438}>
               {t}
             </text>
           ))}
-          {at === 1 && <path className="goal" strokeDasharray="7 6" d="M280 94V450" />}
+          {at === 1 && <path className="goal" strokeDasharray="7 6" d="M280 2V458" />}
           {all.map((g, i) => {
             const [px, py] = spot(rename(g, s));
             return (
@@ -69,7 +69,7 @@ export default function Loaf() {
               : own
                 ? "None of these renamings moves your answer. It was symmetric already."
                 : at === 1
-                  ? "The exchange leaves this point alone, but also every other point of the broken line. Another answer can lead to another average."
+                  ? "The exchange leaves this point alone, but also every other point of the broken line, however far one draws it. Another answer can lead to another average."
                   : at === 2
                     ? "Three images are enough. The turns leave only the middle alone, so every answer leads there."
                     : `Your answer has ${distinct(all, s)} different images. The renamings leave only the middle alone, so every answer leads there.`}{" "}

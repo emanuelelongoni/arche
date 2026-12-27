@@ -33,12 +33,13 @@ test("an unfair answer is averaged, and equal shares are looked for on a clock",
 
 test("one figure is carried to another, and heights do not arrive as heights", async ({ page }) => {
   await open(page, "/read/dev.geo.motions.invariants.rubber-sheet");
-  const [carry, one] = [page.locator(".plate").nth(0), page.locator(".plate").nth(1)];
+  const [carry, one] = [page.locator(".plate").nth(0), page.locator(".plate").nth(1)];  await expect(carry).toContainText("multiply by about 1.34");
   await carry.getByRole("button", { name: "three on a line" }).click();
   await expect(carry).toContainText("A map that keeps shapes does it");
   await carry.getByRole("slider", { name: "R′ on the line" }).focus();
+  await page.keyboard.press("ArrowRight");  await expect(carry).toContainText("None of them does it");
   await page.keyboard.press("ArrowRight");
-  await expect(carry).toContainText("None of them does it");
+  await expect(carry.getByText("Q′ = R′")).toBeVisible();
   await expect(one).toContainText("None of the heights arrives as a height.");
   await one.getByRole("button", { name: "two equal sides" }).click();
   await expect(one).toContainText("Only the height from C arrives as a height.");

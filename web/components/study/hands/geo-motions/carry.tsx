@@ -10,6 +10,8 @@ const [W, H, S] = [11, 9, 40]; // points 0 … 10 and 0 … 8
 const px = ([x, y]: Point) => [(x + 0.5) * S, (H - 0.5 - y) * S];
 const on = (p: Point, q: Point, t: number): Point => [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
 const inside = ([x, y]: Point) => x >= 0 && x <= W - 1 && y >= 0 && y <= H - 1;
+/** A length or a factor in words, with "about" if two decimals do not give it exactly. */
+const about = (v: number) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? dec(v) : `about ${dec(v)}`);
 const NAMES = ["two points", "three on a line", "a triangle"];
 /** The figure on the left, for each of the three sorts, and where the reader's begins. */
 const LEFT: Point[][] = [[[2, 2], [6, 5]], [[2, 1], [6, 4]], [[2, 2], [6, 2], [2, 5]]];
@@ -22,6 +24,15 @@ function away(pts: Point[], i: number): Point {
   const [x, y] = [0, 1].map((k) => 3 * pts[i][k] - pts[0][k] - pts[1][k] - pts[2][k]);
   const n = Math.hypot(x, y);
   return [Math.round((26 * x) / n), Math.round((-26 * y) / n) + 7];
+}
+
+/** Where one takes hold of R′ if it lies on P′ or Q′: beside the point, inside the paper and away from the other point. */
+function beside(p: Point, other: Point): Point {
+  const [x, y] = px(p);
+  const [a, b] = px(other);
+  const room = ([u, v]: Point) => Math.min(20, u, W * S - u, v, H * S - v, Math.hypot(u - a, v - b) - 14);
+  const tries: Point[] = [[0, 30], [30, 0], [-30, 0], [21, 21], [-21, 21]].map(([u, v]) => [x + u, y + v]);
+  return tries.reduce((m, q) => (room(q) > room(m) ? q : m));
 }
 
 const Paper = ({ pts, labels, mine }: { pts: Point[]; labels: string[]; mine?: boolean }) => (
@@ -65,7 +76,11 @@ export default function Carry() {
   const free = (x: number, y: number): Point => [x / S - 0.5, H - 0.5 - y / S];
   const kinds: Kinds = sort === 0 ? pairs(f, g) : line ? onLines(f, T, g, t) : triangles(f, g);
   const [d, e] = [Math.sqrt(far(f[0], f[1])), Math.sqrt(far(g[0], g[1]))];
-  const lengths = far(f[0], f[1]) === far(g[0], g[1]) ? `Both distances are ${dec(d)}.` : `The distance of P and Q is ${dec(d)}, and that of P′ and Q′ is ${dec(e)}.`;
+  const lengths = far(f[0], f[1]) === far(g[0], g[1]) ? `Both distances are ${about(d)}.` : `The distance of P and Q is ${about(d)}, and that of P′ and Q′ is ${about(e)}.`;
+  // R′ may lie on P′ or on Q′. Then the two have one name, and R′ is held beside the point.
+  const met = line ? [0, 1].indexOf(t) : -1;
+  const names = met < 0 ? ["P′", "Q′", "R′"] : ["P′", "Q′"].map((n, i) => (i === met ? `${n} = R′` : n)).concat("");
+  const hold = met < 0 ? px(on(g[0], g[1], t)) : beside(g[met], g[1 - met]);
   const flat = sort === 2 && !twice(g);
   const ts = (
     <>
@@ -82,7 +97,7 @@ export default function Carry() {
     [
       "keep shapes",
       kinds.shapes,
-      flat ? "" : sort === 2 ? (kinds.shapes ? `Every side is ${dec(e / d)} times as long.` : "The sides have not all changed by the same factor.") : line && t !== T ? ts : `Shift, turn, and multiply by ${dec(e / d)}.`,
+      flat ? "" : sort === 2 ? (kinds.shapes ? `Every side is ${about(e / d)} times as long.` : "The sides have not all changed by the same factor.") : line && t !== T ? ts : `Shift, turn, and multiply by ${about(e / d)}.`,
     ],
     ["affine", kinds.affine, flat ? "" : sort === 2 ? "Three points decide: there is exactly one such map." : line && t !== T ? ts : line ? "P goes to P′ and Q to Q′, and then R has no choice." : "Every pair goes to every pair."],
   ];
@@ -96,15 +111,15 @@ export default function Carry() {
           <Paper pts={full(f, T)} labels={["P", "Q", "R"].slice(0, sort ? 3 : 2)} />
         </svg>
         <svg ref={svg} viewBox={`0 0 ${W * S} ${H * S}`} className="art art--square" role="img" aria-label="Your figure">
-          <Paper pts={full(g, t)} labels={["P′", "Q′", "R′"].slice(0, sort ? 3 : 2)} mine />
+          <Paper pts={full(g, t)} labels={names.slice(0, sort ? 3 : 2)} mine />
+          {met >= 0 && <path className="guide" d={`M${px(g[met]).join(" ")}L${hold.join(" ")}`} />}
           {g.map((p, i) => (
             <Grip key={i} svg={svg} x={px(p)[0]} y={px(p)[1]} now={p[0]} says={`${p[0]}, ${p[1]}`} kind="b" label={["P′", "Q′", "R′"][i]} move={(x, y) => put(i, ...free(x, y))} nudge={(k, up) => (up ? put(i, p[0], p[1] + k) : put(i, p[0] + k, p[1]))} />
           ))}
           {line && (
             <Grip
-              svg={svg}
-              x={px(on(g[0], g[1], t))[0]}
-              y={px(on(g[0], g[1], t))[1]}
+              svg={svg}              x={hold[0]}
+              y={hold[1]}
               now={t}
               kind="a"
               label="R′ on the line"

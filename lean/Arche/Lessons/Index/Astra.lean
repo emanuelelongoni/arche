@@ -216,6 +216,8 @@ import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Conjugate
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Fault
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Functions
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane
+import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody3.Clock
+import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody3.Loaf
 import Arche.Lessons.Astra.ClaimsDevGeoAffineLinesWhereDidItGo1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane
@@ -228,6 +230,8 @@ import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Heights
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Relations
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Square
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet3.Heights
+import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Carry
+import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Median
 import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads1.Beads
 import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting
 import Arche.Lessons.Astra.ClaimsDevGrpCosetsIndexTwoOneOtherCoset1.Squares
@@ -303,6 +307,7 @@ import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Onto
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Prufer
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Trail
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail3.Trail
+import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail4.Classification
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Determinant
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Forms
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.QuarterSquares

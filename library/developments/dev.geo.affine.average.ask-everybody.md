@@ -77,7 +77,7 @@ A point of $X$ can be anything of which one can take averages. This is where the
 
 Here is a question from linear algebra. Let a group $G$ act on a vector space $V$ by linear maps, and let $W$ be a subspace that every element of $G$ carries into itself. Is there a second subspace $U$ of this kind, so that every vector is in exactly one way a sum of a vector in $W$ and one in $U$?
 
-Without the group this is easy. Complete a basis of $W$ to a basis of $V$. But the group may move [the subspace that one gets][^lines]. We would like to average, and one cannot add up subspaces. What *can* one average?
+Without the group this is easy. Complete a basis of $W$ to a basis of $V$. But the group may move [the subspace that one gets][^lines]. We would like to average. One can add subspaces, but the sum may be too large: in the picture two different lines together give the whole plane. What *can* one average?
 
 [^lines]: ![lines]
   The group consists of the identity and the reflection in the line $W$. It moves the first choice $U_0$. The line $U$ belongs to the average.
@@ -193,7 +193,7 @@ So if the loaf can be shared fairly among the elements of $G$, then *every* flat
 
 This is worth looking for in other places. Instead of testing a claim on all objects, find one object that maps to all others in a suitable way, and test it there.
 
-It also shows where to go if $G$ is infinite. Then only finitely many elements may get a share other than $0$, and no constant function has the sum $1$. The theorem can fail as well. The whole numbers act on the line by shifts, and the shift by $1$ leaves no point alone. But one can ask for shares that are *almost* fair. [For some infinite groups][^mean] there are such shares, and for others there are none.
+It also shows where to go if $G$ is infinite. We take averages of finitely many points only. So only finitely many elements may get a share other than $0$, and no constant function has the sum $1$. The theorem can fail as well. The whole numbers act on the line by shifts, and the shift by $1$ leaves no point alone. But one can ask for shares that are *almost* fair. [For some infinite groups][^mean] there are such shares, and for others there are none.
 
 [^mean]: *A look ahead.* Give each of the whole numbers $1, \dots, n$ the share $\frac1n$. If one moves all shares by one place, only the two ends change, by $\frac2n$ together. A shift by $k$ places changes at most $|k|$ times as much. So the whole numbers have almost fair shares. In general one asks this for more than one element at once: for any finite list of elements of the group and any $\varepsilon > 0$, there should be a finite, non-empty set in the group whose equal shares change by less than $\varepsilon$ in all under *each* element of the list. Groups that allow this are called [amenable](/atom/grp.amenable.means).
 

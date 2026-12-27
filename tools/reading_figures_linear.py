@@ -1647,3 +1647,18 @@ if reading("dev.lin.several.size.five-of-size-four"):
     with Fig("delete", 130) as f:
         cells(f, 18, 14, 4, 24, lambda i, j: i == 0); cells(f, 140, 14, 4, 24, lambda i, j: j == 3, "b")
         f.text(66, 126, "in _R_", size=12); f.text(188, 126, "in _C_", size=12)
+
+if reading("dev.lin.inequalities.none.zero-below-minus-two"):
+    # A cone with three generators, a vector outside and a line through 0 between them.
+    with Fig("cone", 168) as f:
+        o, u = (92, 128), 30
+        at = lambda x, y: (o[0] + u * x, o[1] - u * y)
+        gens, b, w = ((4.2, 1.0), (3.2, 2.0), (1.8, 3.4)), (-0.9, 2.9), (0.5, 3.7)
+        side = lambda v: w[1] * v[0] - w[0] * v[1]
+        assert all(side(g) > 0 for g in gens) and side(b) < 0
+        P = [at(0, 0), at(4.7, 4.7 / 4.2), at(4.2, 3.6), at(1.95, 1.95 * 3.4 / 1.8)]
+        f.raw('<path class="wash" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in P) + 'Z"/>')
+        for g in gens: f.arrow(*o, *at(*g), cut=(0, 0))
+        f.line(*at(-0.18 * w[0], -0.18 * w[1]), *at(*w), "h")
+        f.arrow(*o, *at(*b), cut=(0, 0), k="l"); f.dot(*at(*b), "b", 4)
+        x, y = at(*b); f.text(x - 12, y + 2, "_b_")

@@ -1,0 +1,43 @@
+# How the two proofs of the lemma of Farkas hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs of the lemma of Farkas, drawn as two stems. The left one calculates: it removes one unknown after the other and uses only
+  addition, multiplication and comparison. The right one looks for a wall between a point and a convex set, and needs that the cone is
+  closed. Both use that there are finitely many columns.
+caption: 'The left stem holds over the rational numbers too. The right one shows what the theorem says. Finitely many columns are needed on both sides.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 490, narrow: 584}
+rooms:
+  goal:
+    text: '$b$ lies in the cone,<br>or a plane separates it'
+    wide: [50, 50, 46, 84]
+    narrow: [50, 48, 74, 84]
+    tone: goal
+  weights:
+    text: '**Calculate**<br>impossible systems<br>have weights'
+    wide: [22, 200, 34, 112]
+    narrow: [21, 206, 39, 126]
+  wall:
+    text: '**Look**<br>a wall between<br>point and cone'
+    wide: [78, 200, 34, 112]
+    narrow: [79, 206, 39, 126]
+  remove:
+    text: 'remove one<br>unknown after<br>the other'
+    wide: [22, 376, 34, 112]
+    narrow: [21, 420, 39, 126]
+  closed:
+    text: 'the cone is<br>convex and closed'
+    wide: [78, 376, 34, 90]
+    narrow: [79, 420, 39, 126]
+  ground:
+    text: 'finitely many columns'
+    wide: [50, 564, 46, 70]
+    narrow: [50, 664, 74, 70]
+    tone: ground
+struts:
+  - [weights, goal, 14, -20]
+  - [wall, goal, 14, 20]
+  - [remove, weights, 14, 0]
+  - [closed, wall, 14, 0]
+  - [ground, remove, 14, -16]
+  - [ground, closed, 14, 16]

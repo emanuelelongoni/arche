@@ -23,7 +23,7 @@ Now let the triangles become smaller and smaller. What happens to the sum of the
 | $20$ | $6.44$ | $31.4$ | $616$ |
 | $40$ | $6.32$ | $31.6$ | $1240$ |
 
-In every column the corners lie on the can, and the triangles come as close to it as one likes. But only in the first one do we find its surface. In the second one the area goes to about $31.6$, five times too much, and in the third one to infinity.
+In every column the corners lie on the can, and the triangles come as close to it as one likes. But only in the first one do we find its surface. In the second one the area goes to about $31.6$, five times as much as it should be, and in the third one to infinity.
 
 :::write guess line
 Every triangle of the last column is tiny, and its three corners lie on a perfectly smooth surface. What can be wrong with it?

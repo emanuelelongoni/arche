@@ -1,4 +1,4 @@
-import { weights } from "./schemes";
+import { weights } from "./schemes.ts";
 
 /** The weights (left, own, right) of the rule with three places that moves a line by r and whose jump has the given spread. */
 export const spreadWeights = (r: number, spread: number): [number, number, number] => {

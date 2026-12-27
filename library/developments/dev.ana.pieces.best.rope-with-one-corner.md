@@ -131,7 +131,7 @@ This is a strange and strong statement. It turns a question about equations into
 
 ## What the factor hides
 
-Up to a factor. For the string the factor is $1$. For the river with $\varepsilon = \frac1{100}$, measured by the slopes, the constants are $c = \varepsilon$ and $C = 1 + \varepsilon$, so $\frac Cc = 101$. Is this only a weakness of the proof?
+Up to a factor. For the string the factor is $1$. For the river with $\varepsilon = \frac1{100}$, measured by the slopes, one can take $c = \varepsilon$ and $C = 1 + \varepsilon$, so $\frac Cc = 101$. Is this only a weakness of the proof?
 
 The true solution rises evenly, nearly like $u = x$, and close to the right end it [falls to $0$ in a thin layer][^layer]. Its thickness is about $\varepsilon$. Here is what one gets with ten equal pieces, near the right end:
 

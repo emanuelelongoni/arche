@@ -29,7 +29,7 @@ lemma along {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     have h := abs_sub (p*(x-a)+q*(g x-g a)) (p*(x-a))
     rw [add_sub_cancel_left, abs_mul, abs_mul] at h
     apply le_of_mul_le_mul_left _ qpos
-    rw [show |q| *(M*|x-a|) = (2*|p|+|q|)*|x-a| by unfold M; field_simp; ring]
+    rw [show |q| *(M*|x-a|) = (2*|p|+|q|)*|x-a| by unfold M; field_simp]
     linarith
   rw [hasDerivAt_iff_isLittleO, Asymptotics.isLittleO_iff]
   intro ε hε
@@ -45,7 +45,7 @@ lemma along {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   refine hx.trans ?_
   calc
     _ ≤ ε*|q|/(1+M) * (|x-a| + M*|x-a|) := by gcongr
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp
 
 theorem certificate {F : ℝ × ℝ → ℝ} {D : ℝ × ℝ →L[ℝ] ℝ} {g : ℝ → ℝ} {a b : ℝ}
     (d : HasFDerivAt F D (a,b)) (hne : D (0,1) ≠ 0)

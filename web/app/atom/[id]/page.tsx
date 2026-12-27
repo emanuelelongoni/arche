@@ -196,6 +196,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
     requires.length + uses.length && { id: "place", html: "Before and after it" },
   ].filter((p) => !!p);
 
+  // What stands under the statement would tell somebody who comes back a part of it, so it folds with it.
   const statement = (
     <>
       <Html className="atom__body folio__says" html={page?.says || bodyUnderTitle(id)} />
@@ -206,17 +207,6 @@ export default async function AtomPage({ params, searchParams }: Props) {
         </details>
       )}
       <Lean lean={a.lean} />
-    </>
-  );
-  const taught = (
-    <>
-      {recall ? (
-        <Part heading="" ask={recall.ask} say={recall.say}>
-          {statement}
-        </Part>
-      ) : (
-        statement
-      )}
       {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
       {page && page.readings.length > 0 && (
         <div className="around">
@@ -229,6 +219,17 @@ export default async function AtomPage({ params, searchParams }: Props) {
             ))}
           </ul>
         </div>
+      )}
+    </>
+  );
+  const taught = (
+    <>
+      {recall ? (
+        <Part heading="" ask={recall.ask} say={recall.say}>
+          {statement}
+        </Part>
+      ) : (
+        statement
       )}
       {page && <Reading blocks={page.blocks} id={id} page={page} again={again} sections={page.sections} />}
     </>

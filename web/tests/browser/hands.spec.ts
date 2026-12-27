@@ -137,6 +137,7 @@ test("coming back to a theorem: its statement folds too, and what is for practic
   await press(page, "Come back to it");
   await expect(page.locator(".part[data-back]")).toHaveCount(7);
   await expect(statement).toBeHidden();
+  await expect(page.locator(".around")).toBeHidden();
   await expect(page.locator(".bench")).toBeHidden();
   await expect(page.getByText("A walk with small mistakes")).toBeVisible();
   const first = page.locator(".part[data-back]").first();

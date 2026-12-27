@@ -1,0 +1,244 @@
+title: Lower bounds
+question: How can one prove that a thing is hard to compute?
+answer: >-
+  A lower bound speaks about all methods at once, also about those that nobody has thought of. So one looks for something that every cheap method must have and the task has not. Whoever stops asking early sorts the inputs into heaps that are evenly mixed. A short conversation cuts a table into few rectangles. A small circuit with few layers is nearly a polynomial of low degree. For each of these weak machines there are tasks that do not fit. For general circuits one can count, and for many bits nearly every function turns out to be hard. But the count names none. For the problems in NP that one wants to understand, all bounds for general circuits that we know of in December 2026, also those that are only announced, are far below $n^2$.
+belongs: >-
+  A reading belongs if it proves that a kind of machine cannot do a task cheaply, whatever the method. Fast methods belong to the inquiry on good methods. Comparing problems by translations, and the question whether P is equal to NP, belong to the inquiry on hard problems. Tasks that no machine can do at any price belong to the inquiry on questions without a procedure. Limits for machines with a finite memory have their own inquiry.
+readings:
+  - id: must-one-look-everywhere
+    question: Can one know the answer without having looked at everything?
+    role: spine
+    answer: >-
+      Sometimes a few looks are enough, and sometimes not even one can be saved. If the number of the inputs with the answer yes is odd, every bit must be read in the worst case. For a method that stops early sorts the inputs into heaps, and each heap contains as many inputs with an even number of ones as with an odd number.
+    opening: >-
+      Nine switches stand in three rows of three. Is some row completely on? A friend who sees all switches can prove the answer to you by showing three of them, whatever it is. How? Now you are alone and may look at one switch after another. Find an order of looking that never needs all nine, or show that there is none.
+    able:
+      - prove by counting odd and even inputs that no look can be saved
+      - give certificates for the answer yes and for the answer no
+      - play an opponent who keeps a question open as long as possible
+    needs:
+      algorithms/can-one-sort-faster: A method that asks one question after another is a tree, and one can argue about all such trees.
+      hard/is-finding-harder-than-checking: A certificate is a proof that is easily checked.
+    atoms: [logic.lower-bounds.balance, logic.lower-bounds.decision]
+    shows:
+      terms: [logic.lower-bounds.query]
+      proofs: [logic.lower-bounds.balance.proof, logic.lower-bounds.decision.proof]
+      examples: [logic.lower-bounds.eg-rows, logic.lower-bounds.eg-address]
+    leads:
+      lower/what-does-one-changed-bit-know: The answer can depend on one bit very strongly or hardly at all. What does this say about the number of looks?
+      lower/what-conversation-cost: What if the input is divided between two people, and only their messages cost something?
+    note: >-
+      The friend shows a full row, or one switch that is off in each row. The first wrong turn is to conclude that a clever order needs perhaps five or six looks. The three switches depend on the answer, and the seeker does not know it. Now count. There are $7^3=343$ positions without a full row, so $512-343=169$ with one. This is odd, and the case is closed. Show the reason with a picture. A tree cuts the cube into smaller cubes, and each of them with more than one corner has as many even corners as odd ones. So a heap with the answer yes that is reached early adds $0$ to the signed count, but the whole count is not $0$. In the margin stands that the signed count is a relative of the Euler characteristic (top.simplicial.evasive). Say that the test works in one direction only. For "all three switches are equal" the count is $0$, and still all three must be looked at. Then the contrast. With $6$ address switches and $64$ others, seven looks are always enough, although each of the $70$ switches matters. The theorem $D\le C^2$ says that $C^2$ looks are enough if every answer, yes or no, has a proof with at most $C$ switches. Short proofs for yes alone do not help. For "is some switch on?" one switch proves yes, and still all must be looked at. Let the reader see why two certificates for different answers must contradict each other somewhere. Closing task: ten towns and $45$ possible roads, one asks "is there a road between these two?", and wants to know whether all towns are joined. All $45$ questions are needed. The first try is to count. For four towns $38$ of the $64$ nets are connected, an even number, so the odd count says nothing. The signed count does decide it, since it is $-6$, but for ten towns one must first find such a sum. An opponent is easier. Let him answer "no" as long as the towns could still be joined (x.logic.lower-bounds.connected).
+
+  - id: what-does-one-changed-bit-know
+    question: What if more than half of the corners of a cube are chosen?
+    role: tangent
+    answer: >-
+      One can choose half of the corners so that no two of them are neighbours. With one corner more, some chosen corner has at least $\sqrt n$ chosen neighbours, where $n$ is the number of directions. It follows that a function whose polynomial has a high degree has an input at which many single changes alter the value.
+    opening: >-
+      The positions of three switches are the corners of a cube, and an edge changes one switch. On this cube mark four corners so that no two marked corners are joined by an edge. Now mark five. Can you place them so that every marked corner has at most one marked neighbour? For ten switches there are $1024$ such corners, and $512$ can be marked without neighbours. What is unavoidable if $513$ are marked?
+    able:
+      - put signs on the edges of a cube so that around each square an odd number of them is negative
+      - find a common vector of two large spaces and read a statement on corners from its largest entry
+      - translate the sensitivity of a function into marked neighbours
+    needs:
+      lower/must-one-look-everywhere: Decision trees, certificates, and the four measures of a function.
+      dimension/how-two-subspaces-meet: Two subspaces whose dimensions add up to more than the whole share a nonzero vector.
+      invariant/which-lines-map-keep: Eigenvectors and eigenvalues.
+    atoms: [logic.lower-bounds.cube, logic.lower-bounds.sensitivity]
+    shows:
+      proofs: [logic.lower-bounds.cube.proof, logic.lower-bounds.sensitivity.proof]
+      examples: [logic.lower-bounds.eg-two-pairs]
+    leads:
+      coins-help/what-one-mistake-changes: There one asks how often a changed vote matters on average, here how many changes matter at the worst input.
+    note: >-
+      On the ordinary cube five marked corners always contain one with two marked neighbours. Let the reader try before the theorem is stated. With $513$ corners the theorem gives at least $\sqrt{10}$ neighbours, so at least four. The first wrong turn is an average. Counting the edges between marked corners shows only that there are some, and they might be spread thinly. The second is to use the matrix of the cube without signs. Its square is not a multiple of the identity, and the eigenvalue $n$ has only a line of eigenvectors, which need not meet the space that belongs to the marked corners. With signs the square is $n$ times the identity, and half of the whole space belongs to $\sqrt n$. Do the square with four corners completely. Three signs are plus and one is minus, and the product round the square is $-1$. That is why the two ways to the opposite corner cancel. The rest is the choice of the largest entry. Then the second half of the page. Mark the inputs at which the function agrees with the parity. Two marked neighbours have different values of the function, so many marked neighbours mean many sensitive places. If the polynomial contains the product of all variables, the marked and the unmarked corners cannot be equally many, and this is the signed count of the last page. That $\sqrt n$ cannot be improved in general is known and is quoted with its source, as is the comparison with the number of questions. Closing task: put signs on the twelve edges of the ordinary cube so that each of its six squares has an odd number of minus signs, and say which rule of the proof you have used. The key takes the signed square for the bottom, the same with all signs changed for the top, and plus on the four vertical edges.
+
+  - id: what-conversation-cost
+    question: What does a conversation cost?
+    role: spine
+    answer: >-
+      Alice and Bob each know one half of the input and pay for each bit that they send. The pairs that lead to the same conversation form a rectangle, because one may exchange the partners without either of them noticing. So a cheap conversation cuts the table of all answers into few rectangles. For the question whether two files are equal, every rectangle with the answer yes holds only one pair of equal files. Therefore one must send as much as the whole file.
+    opening: >-
+      You and a friend on the moon each have a file with a gigabyte, which is $8\,000\,000\,000$ bits. Are the files equal? You may talk to and fro as cleverly as you like. At the end both must know the answer, and the message that tells it counts too. Begin with files of two bits. There are $16$ pairs. Find a conversation with three bits. Is there one with two? What should count as a proof that there is none?
+    able:
+      - draw the rectangles of a conversation in the table of the answers
+      - find pairs of inputs that must not share a rectangle
+      - use the rank of the table when no such pairs are in sight
+    needs:
+      lower/must-one-look-everywhere: A method as a tree, and what arrives at one leaf.
+      rank/how-rank-behave-under-sums: The rank of a sum is at most the sum of the ranks.
+    helps:
+      finite-memory/when-automaton-smallest: Words that must lead to different states are found there in the same way, pair by pair.
+    atoms: [logic.lower-bounds.fooling, logic.lower-bounds.disjointness]
+    shows:
+      terms: [logic.lower-bounds.protocol]
+      proofs: [logic.lower-bounds.fooling.proof, logic.lower-bounds.disjointness.proof-by-fooling-sets, logic.lower-bounds.disjointness.proof-by-rank]
+      compares: [logic.lower-bounds.disjointness.comparison]
+    leads:
+      lower/can-coins-shorten-conversation: Certainty is expensive. What does it cost to be almost certain?
+      lower/how-is-formula-a-conversation: Two people look for a place where their words differ. Their conversations are formulas in disguise.
+    note: >-
+      Three bits are enough for two-bit files. One sends both bits, and the other answers. Two bits give at most four conversations. Each of the four pairs of equal files needs its own one, and then none is left for the answer "different". The wrong turn is a plan with sums of blocks. Compare the sums, and go on only where they differ. This finds many differences quickly, but if all sums agree, one has not proved that the files are equal. The deeper form is the heart of the page. Suppose that the pairs $(x,x)$ and $(y,y)$ with $x\ne y$ lead to the same conversation. Then so does $(x,y)$, because at each step the speaker sees only the own file and what has been said. Let the reader exchange the partners in a written conversation of six bits. Then the rectangle is a word for what one has seen. For the gigabyte this gives $8\,000\,000\,001$ bits in the worst case, one more than the length, and sending everything and answering needs just as many. Now a second question, whether two sets have no common element. Here one can again find pairs, a set and its complement. The second proof uses no idea about pairs. It computes the rank of the table, which is built from three copies of the smaller table and a block of zeros. Do this for two elements with a table of four rows. Say what the cost does not measure, the calculations that each of them does alone. Closing task: an automaton with $q$ states reads a word from left to right. Alice has the first part and Bob the second, and they want to know whether the automaton accepts. How many bits are enough, and what follows for an automaton that recognises exactly the words $ww$ with $w$ of length $n$? The key: $\lceil\log_2q\rceil+1$ bits, since Alice sends the state. As equality needs $n+1$ bits, $\lceil\log_2q\rceil\ge n$, so $q>2^{n-1}$. The method of the inquiry on finite memory gives the better number $2^n$. The first part of x.logic.lower-bounds.greater-than is another good task.
+
+  - id: how-is-formula-a-conversation
+    question: What has the length of a formula to do with a conversation?
+    role: spine
+    answer: >-
+      Alice has an input at which a formula is true, and Bob has one at which it is false. At an "or" Alice names a part that is true for her, and at an "and" Bob names a part that is false for him. At the end they stand at a place where their inputs differ. So a formula is a conversation, and one can also go back. A literal can separate neighbours in one direction only. For the parity of $n$ bits this gives at least $n^2$ literals, and for powers of two exactly so many are enough.
+    opening: >-
+      Alice has a word of $1024$ bits with an odd number of ones, and Bob has one with an even number. So somewhere the two words differ. They want to agree on one such place. To name a place takes ten bits. How many bits do they need to find one? Begin with words of two bits. Then write a formula with "and", "or" and "not" for "$x$ and $y$ are different" that contains only four letters, and lay it beside your conversation.
+    able:
+      - turn a formula into a conversation, and a conversation into a formula
+      - bound the length of a formula by counting neighbours
+      - say why a circuit that uses a result twice escapes this argument
+    needs:
+      lower/what-conversation-cost: Conversations and their rectangles.
+      lower/must-one-look-everywhere: Inputs that differ in one bit.
+      inequalities-ana/how-product-sums-bounded: The Cauchy-Schwarz inequality.
+    helps:
+      games/when-has-game-winner-before: A formula as a game in which one player moves at each "or" and the other at each "and".
+    atoms: [logic.lower-bounds.monotone, logic.lower-bounds.formula]
+    shows:
+      terms: [logic.lower-bounds.de-morgan]
+      proofs: [logic.lower-bounds.monotone.proof, logic.lower-bounds.formula.proof-by-rectangles, logic.lower-bounds.formula.proof]
+      compares: [logic.lower-bounds.formula.comparison]
+    leads:
+      lower/can-coins-shorten-conversation: Until now nobody has tossed a coin. The sum over rectangles of this page will be used once more there.
+      lower/what-is-third-layer-worth: A formula uses each result once, and its gates have two entries. What if a gate may have a million entries, but there are only a few layers?
+      solvable/what-can-five-objects-compute: Formulas of small depth can also be read as lists of permutations of five objects.
+    note: >-
+      The wrong turn is that Alice sends the parity of her first half and thereby halves the block with one bit. She does not know in which half the difference is. Bob has to send his parity too, so each halving costs two bits, and twenty bits are enough for $1024$ places. Is there something cleverer? Counting the places gives only that ten bits are necessary. The page closes the gap with formulas. Say aloud that a negation can be moved to the variables, because it turns "and" into "or". Then comes the dictionary, at the formula $(x\wedge\neg y)\vee(\neg x\wedge y)$. Alice has $x\ne y$ and says which part is true. Bob names in this part a literal that is false for him. Then the way back from a conversation to a formula. Where Alice speaks, write an "or", and where Bob speaks, an "and". Then the counting. Send every pair of neighbours through the formula. At one literal all pairs that arrive differ in the same place, so among them everybody has at most one neighbour. So a literal can take only as many pairs of neighbours as the side of a square with the area of its rectangle. With all odd words against all even words this gives $n^2$ literals, for $1024$ bits $1\,048\,576$. Now go back. A conversation with $c$ bits gives a formula of depth $c$, which has at most $2^c$ literals. So $2^c\ge2^{20}$, and the conversation needs twenty bits (x.logic.lower-bounds.parity-game). The second proof is an induction, and the page tells it in three lines and compares. Say what the method cannot do. The bound is never more than $n^2$, because each input has at most $n$ neighbours. And if a result may be used twice, $3(n-1)$ gates "and" and "or" are enough for the parity, with free negations. For $x+y$ is $(x\vee y)\wedge\neg(x\wedge y)$, and each partial sum is calculated once and used twice. At such a gate the pairs that arrive need not form one rectangle. The part of the first theorem on monotone formulas is folded in. Closing task: bound the length of a formula for "at least two of three bits are ones" by choosing suitable sets of neighbours, and compare with $(x\wedge y)\vee(z\wedge(x\vee y))$. The key: take the three inputs with two ones and the three with one. There are six pairs of neighbours, so at least $\frac{36}9=4$ literals. The formula has five. The method does not decide between four and five, and the page says so.
+
+  - id: can-coins-shorten-conversation
+    question: What if one may be wrong once in a million million cases?
+    role: spine
+    answer: >-
+      Then equality is nearly free. With a high probability a few sums over random places tell two different files apart, whatever the files are. But coins do not help everywhere. To find out whether two sets have an odd number of common elements, one must exchange nearly everything, even if for each pair the answer may be wrong with probability $\frac13$.
+    opening: >-
+      The two gigabytes again. This time both of you see the same tosses of a coin, which cost nothing, and you may be wrong with a probability of one in a million million, for every pair of files. Somebody proposes to compare forty places that are chosen at random. Why is this bad? Find something better that also costs about forty bits.
+    able:
+      - build a test that errs only in one direction, and make its error as small as one likes
+      - say over what the probability is taken
+      - show that a table of signs is nearly balanced on every large rectangle
+    needs:
+      lower/what-conversation-cost: Conversations as trees, and their rectangles.
+      coins-help/how-can-one-test-with: A test with coins, its error at each input, and repetition.
+      chance-means/when-equally-likely: Choosing uniformly among finitely many cases.
+      independence/why-may-expectations-always-added: The mean number of right answers is the sum of the probabilities, and some case reaches the mean.
+      inequalities-ana/how-product-sums-bounded: The Cauchy-Schwarz inequality.
+    helps:
+      designs/what-matrices-signs-give: Square tables of signs with orthogonal columns.
+      polynomial-choices/when-do-values-decide: A polynomial has at most as many roots as its degree. This is used if each of the two tosses alone.
+    atoms: [logic.lower-bounds.equality, logic.lower-bounds.inner-product]
+    shows:
+      terms: [logic.lower-bounds.randomised]
+      proofs: [logic.lower-bounds.equality.proof, logic.lower-bounds.inner-product.proof]
+    leads:
+      lower/what-is-third-layer-worth: From conversations back to gates. Few layers are the next weak machine.
+      lower/is-a-light-on-anywhere: The random sum that notices a single difference is used again there, for a gate with a million entries.
+      coins-help/what-function-with-yes-no: The rows of the table of signs are the parities, and there they are the building stones of all functions with yes and no.
+    note: >-
+      Forty random places fail if the files differ in one place only, since one hardly ever hits it. A random sum sees this place in half of all cases. Toss a coin for each of the places, add the bits at the chosen places modulo $2$, and compare. With forty such sums and one bit for the answer the cost is $41$, and the error is at most $2^{-40}$, less than one in a million million. Here the common tosses are free, and a reader may feel cheated. So tell in a fold that one can do without them. If each tosses alone, the library has a protocol with $73$ bits for this length and an error of less than $\frac13$. Say clearly that the probability is taken over the coins, for every single pair of files, and that no file is assumed to be random. After this success the wrong turn is to believe that coins make every conversation cheap. Let the reader look for a trick for the parity of the number of common elements. A random sample does not help, because each term needs a bit of Alice and a bit of Bob together. Draw the table for three elements, eight by eight, with black for odd and white for even, and look for a rectangle of one colour. There are some with eight fields, and none has more. The reason is the pairing from the first half of the page. Two different columns agree in exactly half of the rows. So the table that makes equality cheap makes this question expensive, and this is the idea of the page. In general the numbers of the two colours in a rectangle with $m$ fields differ by at most $\sqrt{2^nm}$, so in a rectangle with many more than $2^n$ fields they nearly cancel. A leaf gives one answer on its whole rectangle, so it is right on hardly more than half of a large one. Fix the coins first. Some outcome of the coins is right for two thirds of all pairs, because this is so on average. Then take leaves of equal size, and only afterwards the inequality for the general case. This gives $2^c\ge\frac{2^n}9$, and so at least $n-3$ bits, where $n+1$ are always enough. For disjoint sets coins do not help much either. The bound, a constant times $n$, is a harder theorem and is quoted with its source. Closing task: two numbers with $1024$ binary digits, free common tosses, and one wants to know whether the first is at least as large as the second, with an error below one in a hundred. Look for the first digit in which they differ, by halving, with the test for equality. The key: with $k=10$ the solution of x.logic.lower-bounds.greater-than gives a cost of at most $10\cdot11+2=112$ bits and an error of at most $\frac{10}{1024}$, since the probabilities of ten possible mistakes add up. A second task asks which property of the table the proof has used, and for a class of other tables with this property. The key: different columns are orthogonal, so the proof works for every square table of signs with orthogonal columns.
+
+  - id: what-is-third-layer-worth
+    question: What is a third layer worth?
+    role: spine
+    answer: >-
+      A gate may have as many entries as you like, but it can only say "all" or "at least one". With two layers of such gates the parity of $n\ge2$ bits needs $2^{n-1}+1$ gates, and not one fewer is enough. With a third layer an exponent of about $\sqrt n$ is enough. For a hundred bits this is the step from a number with thirty digits to ten thousand.
+    opening: >-
+      Gates say "all" or "at least one", with as many entries as you like, and negations are free and do not count as a layer. Build a circuit with two layers for "the number of ones among four bits is odd". Nine gates are enough. Can you save one? Now you may use a third layer, and there are nine bits. Two layers would need $257$ gates. How far down do you get?
+    able:
+      - prove for $n\ge2$ that two layers need exactly $2^{n-1}+1$ gates
+      - build the circuit with three layers from blocks
+      - say why every function has a circuit with two layers
+    needs:
+      lower/how-is-formula-a-conversation: Formulas with "and", "or" and "not", and the rule that a negation can be moved to the variables.
+      counting-means/how-many-choices: Half of all words have an odd number of ones.
+    atoms: [logic.lower-bounds.two-layers]
+    shows:
+      terms: [logic.lower-bounds.wide-circuit]
+      proofs: [logic.lower-bounds.two-layers.proof]
+    leads:
+      lower/is-a-light-on-anywhere: Is some fixed number of layers enough to make the number of gates polynomial? For this one must understand a single wide gate first.
+    note: >-
+      For two layers take one gate for each of the eight odd words and one "or". No gate can be saved. A part of the last "or" that leaves one switch open would be true for an even and for an odd word. So each part fixes all bits and holds for at most one word. If the last gate is an "and", negate everything, and the same argument holds for the even words. For nine bits in three blocks of three there are $24$ clauses, one for each block and each word of three bits, then $4$ gates for the ways in which an odd number of blocks can be odd, and one "or", in all $29$. For a hundred bits and ten blocks of ten this is $10\,753$ in place of $2^{99}+1$. The first wrong turn is to combine the blocks naively. "Block one is odd" is an "or" of "and"s, and joining three of them costs two more layers. The way out is to write each block as an "and" of clauses, which say what the block is not. Then the "and" of the blocks is the same layer. The second wrong turn comes at the end and is left standing. After this success one expects that with five or ten layers the number will surely be polynomial. The next two pages answer this. Closing task: how many gates does the same construction need for $16$ bits in four blocks of four, and what is the reader's own bound for two layers? The key: $4\cdot16+8+1=73$ against $2^{15}+1=32\,769$.
+
+  - id: is-a-light-on-anywhere
+    question: Can one find out with ten sums whether any of a million lamps is on?
+    role: spine
+    answer: >-
+      Nearly. As an exact polynomial the "or" of a million bits has the degree one million. But a few random sums modulo $3$ give the right value with a high probability, and they have a small degree that does not depend on the number of lamps. If one puts such polynomials together, layer by layer, a circuit with few layers and not too many gates agrees with a polynomial of low degree at nearly all inputs, however many entries its gates have.
+    opening: >-
+      A gate that says "at least one" may have a million entries. How complicated is such a gate? Think of a tower with a million lamps. You cannot see them, but there is a counter. You give it a list of lamps, and it shows how many lamps in this list are on, but only the remainder after division by $3$. Ask for all lamps. What do you know if it shows $0$? How do you find out with ten questions, almost certainly, whether any lamp is on?
+    able:
+      - write "and", "or" and "not" as polynomials, exactly and approximately
+      - pass from "right for every input with a high probability" to "one choice that is right for most inputs"
+      - add up the errors of all gates of a circuit
+    needs:
+      lower/can-coins-shorten-conversation: A random sum notices a single difference in half of all cases.
+      lower/what-is-third-layer-worth: Circuits with few layers and wide gates.
+      independence/why-may-expectations-always-added: The mean number of errors is the sum of the probabilities, and some choice is at least as good as the mean.
+      finite-fields/why-there-one-field-for: Calculating with the remainders modulo a prime as in a field. Here only the prime $3$ is needed.
+    helps:
+      chance-exists/what-average-guarantee: If the mean is small, some case is at most as large.
+    atoms: [logic.lower-bounds.approximation]
+    shows:
+      proofs: [logic.lower-bounds.approximation.proof]
+    leads:
+      lower/why-can-few-layers-not: A polynomial of low degree cannot be near to the parity. What follows for circuits?
+      coins-help/can-coins-be-replaced: There too one choice of the coins is used for many inputs. With enough repetitions it serves for all inputs of a length at once, and here only for most.
+    note: >-
+      If the counter shows $0$ for all lamps, there may be none, or three, or $999\,999$. Now toss a coin for each lamp and ask for the chosen ones, ten times with new coins. If some lamp is on, wherever and however many, each question shows $0$ with a probability of at most $\frac12$. The reason is the pair of lists that differ only in one burning lamp. So all ten show $0$ with a probability of at most $\frac1{1024}$. Then the translation into polynomials. In the field with three elements the square of $1$ and of $-1$ is $1$, so the square of a sum is the answer "not $0$". With ten questions the degree is $20$ instead of a million. The first wrong turn is a cheaper trick. For random inputs the "or" of many bits is almost always $1$, so take the constant $1$. For the first layer this is even better. But the entries of the next layer are not random bits. In a circuit for "some row of ten switches is full", with $710$ rows, the last gate is $1$ for almost exactly half of the inputs, and no constant is near. So the test must be good for every pattern, and only then may one average over the inputs. The second wrong turn is to choose new coins for each input. A polynomial is one fixed formula, so one choice must serve for most inputs together. Show how the mean gives it. In each layer the degree is multiplied by $2t$, and each gate spoils at most a share of $2^{-t}$ of the inputs. Closing task: a circuit of depth $3$ has $1000$ gates. Which $t$ makes the share of wrong inputs less than one in a hundred, and what is then the bound for the degree? The key: $2^t>100\,000$, so $t=17$, and the degree is at most $34^3=39\,304$. The bound says something only if there are many more variables than this.
+
+  - id: why-can-few-layers-not
+    question: Why can few layers not count?
+    role: spine
+    answer: >-
+      A small circuit with few layers is near to a polynomial of low degree over the field with three elements. The parity is far from all of them. If the product of all signs could be replaced by a short expression on a large set, then every product could be replaced there by one of little more than half the length, and there would be more functions on this set than such expressions. So for each fixed number of layers the number of gates for the parity grows faster than every polynomial in the number of bits, and so does the number for the majority.
+    opening: >-
+      With two layers the parity of a hundred bits needs $2^{99}+1$ gates, and with three layers $10\,753$ are enough. Will ten layers do it with a few hundred? The last page says that such a circuit is nearly a polynomial of low degree modulo $3$. So try small polynomials. At how many of the eight words of three bits can a polynomial of degree one modulo $3$ give the right parity?
+    able:
+      - weigh the degree against the number of wrong inputs, and choose the accuracy so that both stay small
+      - explain with signs why one short expression for the parity would shorten all long products to about half
+      - carry the result over from the parity to the majority
+    needs:
+      lower/is-a-light-on-anywhere: Polynomials that agree with a small circuit with few layers at nearly all inputs.
+      lower/what-is-third-layer-worth: What two and three layers can do.
+      counting-means/how-many-choices: The numbers $\binom ni$.
+    atoms: [logic.lower-bounds.parity-degree, logic.lower-bounds.parity-polynomials]
+    shows:
+      proofs: [logic.lower-bounds.parity-degree.proof, logic.lower-bounds.parity-polynomials.proof]
+      refutes: [logic.lower-bounds.false-majority]
+    leads:
+      lower/what-almost-all-functions-need: What is known if the number of layers is not bounded?
+      coins-help/which-coordinates-matter: The products of signs are the same as there. Their coefficients are real numbers there and remainders modulo $3$ here.
+    note: >-
+      The key to the small case is six of the eight words. The polynomial $2+2x+2y+2z$ is right at the words with one or two ones, and going through all $81$ polynomials shows that none does better. For ten layers and a hundred bits the theorem forbids nothing, and the page says so. But for each fixed number of layers the number of gates grows faster than every polynomial. In the proof write the bits as signs. Then the parity is the product of all of them, and each long product is this product times a short one. If the parity had a low degree on a set $G$, every function on $G$ would have a degree of little more than $\frac n2$, and there are not enough such expressions for a large $G$. Show the row of the binomial numbers for $100$ as a hill, coloured up to the middle and a little further. This is all the room for $G$. The middle numbers are the largest, and $\binom n{\lfloor n/2\rfloor}\le\frac{2^n}{\sqrt n}$. The proof of this stands in the atom and is folded in. Then join the two theorems. Choose the number $t$ of random sums as large as possible with $(2t)^d\le\frac{\sqrt n}8$. A smaller $t$ would allow too many wrong inputs, and a larger one too high a degree. The second wrong turn is to work modulo $2$. There the parity is $x_1+\cdots+x_n$, of degree one, and everything breaks down. That is why the counter of the last page shows remainders modulo $3$. A polynomial of degree one modulo $3$ agrees with the parity of a hundred bits at less than $62$ per cent of the inputs. Be honest about the size. The theorem is about growth. For a million bits its bound is about six gates with two layers, and less than one with three. For two layers the count of the page before last is far better. What circuits with gates for remainders modulo $6$ can do is quoted at most, with a date. Closing task: somebody has gates that can tell whether at least half of their entries are ones. Show how to get the parity of $n$ bits from them with two more layers, and say what follows. The key is the witness: fill up with ones and zeros to get every threshold, and join the exact numbers that are odd. So the majority has no small circuits with few layers of "and" and "or" either.
+
+  - id: what-almost-all-functions-need
+    question: Nearly everything is hard. Can one show a single hard thing?
+    role: spine
+    answer: >-
+      There are far more functions of $n$ bits than small circuits, so nearly every function needs an enormous circuit. The count names none of them. One can define a hard function by its hardness, and a procedure can even find it, in an enormous time. But this is not a problem that anybody had asked before. For the problems in NP that we want to understand, the count says nothing.
+    opening: >-
+      Ten switches and one lamp. A rule says for each position of the switches whether the lamp is on. How many rules are there? A circuit is built from gates with two entries, and each gate may be any of the $16$ functions of two bits. Estimate how many rules one can build with at most $25$ gates. Then draw a rule by lot. What do you expect? And now give me one rule that needs more than $25$ gates. Which way of giving a rule would satisfy you?
+    able:
+      - estimate the number of circuits with a given number of gates
+      - explain why a proof by counting names nothing
+      - go from "there are very hard functions" to "below them there is no gap larger than $n$"
+    needs:
+      lower/why-can-few-layers-not: Lower bounds for circuits with few layers.
+      coins-help/can-coins-be-replaced: Fast methods give small circuits.
+      counting-means/how-many-choices: Counting lists of independent choices.
+    helps:
+      no-procedure/can-one-know-in-advance: Procedures that decide a question for every input.
+    atoms: [logic.lower-bounds.shannon, logic.lower-bounds.staircase, logic.lower-bounds.first-hard]
+    shows:
+      terms: [logic.lower-bounds.circuit]
+      proofs: [logic.lower-bounds.shannon.proof, logic.lower-bounds.staircase.proof, logic.lower-bounds.first-hard.proof]
+    leads:
+      hard/why-question-p-np-difficult: If some problem in NP had no polynomial circuits, P would not be NP. Why do the known kinds of proof not reach this?
+      chance-exists/what-average-guarantee: The same kind of proof. It shows that something exists, and it shows no example.
+    note: >-
+      There are $2^{1024}$ rules, and at most $2^{512}$ of them can be built with $25$ gates. So a rule drawn by lot escapes with a probability of at least $1-2^{-512}$. The last question of the opening has no single answer, and this is the point of the page. The wrong turn is the thought that a rule which can be described in one line must have a small circuit. Take the first rule, in the order of the tables, that needs more than $25$ gates. This is one line, a program can find it, and it is hard by definition. A short text is not a small circuit. With all lengths together this gives a question that can be decided, but not in polynomial time. Then the staircase. Go from the rule "always off" to a hard rule by changing one row of the table at a time. Each change costs at most $n$ gates. So no height is left out by more than $n$, up to the bound of the count. Draw it as a staircase. Prove the count itself on the page, at most $16(n+s)^2$ choices for each gate, and leave the estimate for $n\ge5$ to the atom. This is the end of the inquiry, and the end is open. For decades the best bounds for a problem in NP and gates with two entries were small multiples of $n$. In November 2026 a preprint of OpenAI announced a bound that grows faster, of the order $n(\log n)^\alpha$ with some $\alpha>0$, for the question whether all numbers in a list are different. We know it from a note of Ryan Williams of 13 December 2026, which gives a simpler argument for another function. The note itself says that its author does not claim to understand every step. The writer looks up both sources, what $n$ counts there, and what has been checked since, and says what is still open. As far as we know in December 2026, nobody has a bound for a problem in NP that is larger than every polynomial, and this is what one needs for P and NP. Say how the earlier pages fit in. For weak machines one finds a property that all cheap ones have. For general circuits nobody, as far as we know in December 2026, has found one that gives such a bound for a problem in NP. Closing task: show that some function of $20$ bits is computed by a circuit with at most $1020$ gates but by none with at most $1000$. The key: $\frac{2^{20}}{80}=13\,107.2$, so $s=1000$ is allowed in the theorem on the staircase, and $n=20$.

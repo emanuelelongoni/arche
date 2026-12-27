@@ -23,10 +23,10 @@ piles:
     explanation: The coefficient of $x^n$ in $(xu')'$ is $(n + 1)^2a_{n + 1}$. So $a_{n + 1} = \frac{a_n}{(n + 1)^2}$, and
       $a_n = \frac1{(n!)^2}$. This is the function of the chain with $\lambda = -1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHangingChain.lean
-      declaration: Arche.Drills.Items.EndsHangingChain.next_coefficients
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain2/Coeff.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Coeff.certificate
+      scope: "Formal power series recurrence, closed form and first three coefficients in characteristic zero."
   - id: dev.ana.ends.singular.hanging-chain/bounded-near-zero
     marks: {purpose: bounded-as-a-condition, capability: apply, about: [ana.ends.chain], needs: [], world: chain, load: 2,
       belief: Without a condition at the lower end there are always two free constants.}
@@ -38,10 +38,10 @@ piles:
       $0$, for only the multiples of $B(5x)$ are bounded. So both are multiples of $B(5x)$, and one is a multiple of the
       other.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHangingChain.lean
-      declaration: Arche.Drills.Items.EndsHangingChain.bounded_near_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain2/Bounded.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Bounded.certificate
+      scope: "Vanishing weighted Wronskian and proportionality for bounded complex solutions on (0,1], including either zero solution."
 - name: chain
   title: Swing the chain
   show: 2
@@ -67,10 +67,10 @@ piles:
       $\omega_1$. The thread has the length $\frac\ell{\mu_1}$. The ratio $\frac{\omega_2}{\omega_1} = \sqrt{\frac{\mu_2}{\mu_1}}$
       does not depend on the length.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHangingChain.lean
-      declaration: Arche.Drills.Items.EndsHangingChain.longer_chain
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain2/Chain.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Chain.certificate
+      scope: "All three ratios and the formula for relative speed using the given tone and equivalent thread laws."
   - id: dev.ana.ends.singular.hanging-chain/threads-left
     marks: {purpose: sum-over-all-tones, capability: apply, about: [ana.ends.chain], needs: [], world: chain, load: 3, belief: What
         is left of a sum belongs to the next term.}
@@ -89,14 +89,13 @@ piles:
     - ''
     - Can a remaining thread be longer than all remaining threads together?
     answer: 2
-    explanation: The four threads have together about $0.9052$. So $\frac1{\mu_5}$ is one term of a sum of positive numbers
-      that is about $0.0948$, and $\mu_5 > 10.5$. That is true but weak, for $\mu_5 > \mu_4 \approx 34.8$ is known already.
+    explanation: The four threads have together about $0.9052$. All the others share about $0.0948$. The fifth thread is only one of them, and it is shorter than the fourth, so shorter than $0.03$. Hence $\mu_5 > \frac1{0.0948}$ for certain, although the numbers are rounded. That is true but weak, for $\mu_5 > \mu_4 \approx 34.8$ is known already.
       The sum gives a bound from below and none from above.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHangingChain.lean
-      declaration: Arche.Drills.Items.EndsHangingChain.threads_left
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain2/Threads.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Threads.certificate
+      scope: "Increasing positive zeros, sum one and given four-decimal data imply the exact strict comparison. Positive decreasing tails of fixed sum alone give no upper bound on the reciprocal of the next term."
 - name: powers
   title: Which powers?
   show: 2
@@ -122,10 +121,10 @@ piles:
     explanation: 'For the first equation $I(r) = r(r - 1) - 2 = (r - 2)(r + 1)$. For the second one multiply by $\frac x2$:
       $x^2u'''' + \frac12xu'' + \frac x2u = 0$, so $I(r) = r(r - 1) + \frac r2 = r\left(r - \frac12\right)$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHangingChain.lean
-      declaration: Arche.Drills.Items.EndsHangingChain.starting_powers
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Powers.certificate
+      scope: "Normalization and all complex roots of the two indicial polynomials, ordered as requested."
   - id: dev.ana.ends.singular.hanging-chain/mild-or-violent
     marks: {purpose: mild-or-violent, capability: recognise, about: [ana.ends.power-series, ana.ends.false-formal], needs: [],
       world: several, load: 2, belief: Every point where the factor of the second derivative is 0 can be treated by the
@@ -150,7 +149,7 @@ piles:
       by $x$, $b = 1 - x$ and $c = 3x$. In the second one $c = \frac1x$, and in the fourth one $b = \frac1x$, and these
       are not power series.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHangingChain.lean
-      declaration: Arche.Drills.Items.EndsHangingChain.mild_or_violent
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain2/Mild.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain2.Mild.certificate
+      scope: "All four analytic extension tests after normalization, including impossibility at both poles."

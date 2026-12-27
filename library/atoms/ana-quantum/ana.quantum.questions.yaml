@@ -1,0 +1,52 @@
+id: ana.quantum.questions
+kind: definition
+cluster: ana-quantum
+status: draft
+title: Methods that ask questions about a table
+gist: A quantum method with T questions applies the signs of the table T times, with fixed unitary maps in between,
+  and then measures once.
+body: |-
+  Let $n\ge1$. An input is a table $x=(x_1,\ldots,x_n)\in\{0,1\}^n$. Put $x_0=0$. The place $0$ is the *idle place*.
+
+  *The question*
+
+  Let $J$ be a finite non-empty set, and let $H$ be a complex inner product space with an orthonormal basis $e_{i,j}$, where $0\le i\le n$ and $j\in J$. For an input $x$ let $O_x$ be the unitary operator on $H$ with
+  $$O_xe_{i,j}=(-1)^{x_i}e_{i,j}.$$
+  The index $j$ stands for everything that the machine keeps beside the place $i$.
+
+  *The method*
+
+  Let $T\ge0$ and let $A$ be a finite set. A *method with $T$ questions* and outcomes in $A$ consists of such a space $H$, a unit vector $\varphi\in H$, unitary operators $U_0,\ldots,U_T$ on $H$ and a measurement $(E_a)_{a\in A}$. None of them depends on $x$. For the input $x$ the state at the end is
+  $$\psi_x=U_TO_xU_{T-1}O_x\cdots U_1O_xU_0\varphi,$$
+  where $O_x$ occurs $T$ times. The outcome $a$ has the probability $\langle\psi_x,E_a\psi_x\rangle$. The method *always gives* $f(x)$ if for each input $x$ the outcome $f(x)$ has the probability $1$.
+
+  *Answers as bits*
+
+  One may also think of a question that adds the answer to a spare bit, $e_i\otimes e_b\mapsto e_i\otimes e_{b+x_i}$, with $b+x_i$ calculated modulo $2$. This is the same. Put $h_+=\frac1{\sqrt2}(e_0+e_1)$ and $h_-=\frac1{\sqrt2}(e_0-e_1)$ in the spare bit. Then $e_i\otimes h_+$ does not change, and $e_i\otimes h_-$ goes to $(-1)^{x_i}e_i\otimes h_-$. So with $h_-$ in the spare bit the added answer becomes a sign. In the other direction, one use of $O_x$ is enough for the added answer: ask at the place $i$ if the spare bit is in the state $h_-$, and at the idle place if it is in the state $h_+$.
+
+  *Ordinary methods*
+
+  An *ordinary method* with at most $q$ questions is a decision tree of depth at most $q$ whose leaves carry elements of $A$. An ordinary method *with coins* chooses one of finitely many such trees by chance, with probabilities that do not depend on $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Pure states, measurements and the probabilities of their outcomes.
+- atom: lin.spectral.unitary
+  capability: read
+  reason: Unitary operators.
+- atom: logic.lower-bounds.query
+  capability: read
+  reason: Decision trees, which are the ordinary methods.
+parts:
+- id: the-question
+  title: The question
+- id: the-method
+  title: The method
+- id: answers-as-bits
+  title: Answers as bits
+- id: ordinary-methods
+  title: Ordinary methods

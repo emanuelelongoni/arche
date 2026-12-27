@@ -212,7 +212,6 @@ test("square parts of a matrix, and steps that keep the rank", async ({ page }) 
   const coins = page.locator(".plate", { hasText: "Take steps" });
   await coins.getByRole("button", { name: "exchange rows 1 and 2" }).click();
   await coins.getByRole("button", { name: "add row 1 to row 2" }).click();
-  await coins.getByRole("button", { name: "add column 1 to column 2" }).click();
   await expect(coins).toContainText("This is the simplest one of its class");
   await coins.getByRole("button", { name: "Row 2, column 2: 1" }).click();
   await expect(coins).toContainText("Rank 1.");

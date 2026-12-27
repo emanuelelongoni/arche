@@ -1,16 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { open } from "./plates";
 
-/** Open a reading and wait until its tools are alive. What one presses before that is lost: React has not yet taken hold of the buttons. */
-const open = async (page: Page, id: string) => {
-  await page.goto(`/read/${id}`);
-  await page.waitForFunction(() => {
-    const all = [...document.querySelectorAll(".plate button, .plate [role=slider]")];
-    return all.length > 0 && all.every((e) => Object.keys(e).some((k) => k.startsWith("__reactProps")));
-  });
-};
 /** The plates of a reading in which this group stands. */
 const plates = async (page: Page, id: string, label: string) => {
-  await open(page, id);
+  await open(page, `/read/${id}`);
   return page.locator(".plate", { has: page.getByRole("group", { name: label }) });
 };
 const press = (at: Locator, name: string) => at.getByRole("button", { name, exact: true }).click();
@@ -148,7 +141,7 @@ test("the lost list: what is missing, and what the other key makes of it", async
 });
 
 test("finitely many pairs are enough for a set that keeps away from 0", async ({ page }) => {
-  await open(page, "dev.top.separation.compact.enough-opens");
+  await open(page, "/read/dev.top.separation.compact.enough-opens");
   const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Take one more pair" }) });
   const more = plate.getByRole("button", { name: "Take one more pair" });
   for (let i = 0; i < 4; i++) await more.click();
@@ -170,7 +163,7 @@ test("with half of the radius a ball that reaches x stays inside", async ({ page
 });
 
 test("polygons: points above only do not reach the length of the circle", async ({ page }) => {
-  await open(page, "dev.top.net.recover.stages");
+  await open(page, "/read/dev.top.net.recover.stages");
   const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Only above" }) });
   for (let i = 0; i < 4; i++) await press(plate, "Only above");
   await expect(plate).toContainText("It is the points below that are missing.");

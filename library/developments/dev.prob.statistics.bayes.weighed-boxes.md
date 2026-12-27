@@ -37,7 +37,7 @@ It is $\frac{w(30) + \dots + w(61)}{w(30) + \dots + w(100)}$. Both factors are i
 
 *New weight = old weight times the chance of the data, and then divide so that the sum is $1$.* This is the rule of Bayes. The old weights are called the *prior*, and the new ones the *posterior*.
 
-So the chance is $0.92$. The same list from $30$ to $61$ appears if one [tests each size][^list] and rejects it when so small a largest ticket has a chance of at most $0.05$. As a confidence set it has at least the level $0.95$. But this is a promise of that method for each fixed box, and $0.92$ is a chance for the box, given this draw and this printer. There is no reason why the two should agree.
+So the chance is $0.92$. The same list from $30$ to $61$ appears if one [tests each size][^list] and rejects $N$ if, for a box with $N$ tickets, a largest ticket of *at most* $30$ has a chance of at most $0.05$. As a confidence set it has at least the level $0.95$. But this is a promise of that method for each fixed box, and $0.92$ is a chance for the box, given this draw and this printer. There is no reason why the two should agree.
 
 [^list]: See [What does ninety-five per cent refer to?](/read/dev.prob.evidence.duality.behind-a-curtain)
 
@@ -61,10 +61,10 @@ For a coin the calculation is so simple that one can do it in the head. Here and
 
 $$\theta^k(1-\theta)^{n-k} .$$
 
-[^given]: Without this condition they are in general not independent. With even weights two heads have the chance $\int_0^1 \theta^2\,d\theta = \frac13$, and not $\frac12 \cdot \frac12$. The first head makes large $\theta$ more likely.
+[^given]: This does not make them independent once one takes the mean over the weights of $\theta$. With even weights for $\theta$ two heads have the chance $\int_0^1 \theta^2\,d\theta = \frac13$, and not $\frac12 \cdot \frac12$. The first head makes large $\theta$ more likely.
 
 [^beta]: ![beta]
-  The weights of $\theta$ after $3$ heads in $4$ tosses, and after $30$ heads in $40$ tosses. More data make a narrower hill.
+  The weights of $\theta$ after $3$ heads in $4$ tosses, and after $30$ heads in $40$ tosses. The share of heads is the same, and ten times as many tosses give a narrower hill here.
 
 :::atom prob.statistics.bayes | Learning the chance of a coin
 For $a, b > 0$ the *Beta law* with the parameters $a, b$ has a density on $(0, 1)$ that is a multiple of $\theta^{a-1}(1-\theta)^{b-1}$. Its mean is $\frac{a}{a+b}$. If this is the prior for the chance $\theta$ of heads, and $n$ independent tosses show $k$ heads, then the posterior is the Beta law with the parameters $a + k$ and $b + n - k$. Its mean is
@@ -128,7 +128,7 @@ Let $X_1, X_2, \dots$ be an *infinite* exchangeable sequence with the values $0$
 $$P(X_1 = e_1, \dots, X_n = e_n) = \int_{[0,1]} p^k(1-p)^{n-k}\,d\nu(p) .$$
 :::
 
-The theorem also says that the shares tend to a limit [with the chance $1$][^sure].
+It follows that the shares tend to a limit [with the chance $1$][^sure].
 
 [^sure]: By the formula the sequence has the same law as one that is made like this: choose $p$ with the law $\nu$, and then toss a coin with the chance $p$ independently. For each $p$ the shares tend to $p$ with the chance $1$, by the strong law of large numbers. So they have a limit with the chance $1$, and its law is $\nu$. It is the same limit $Y$, up to the chance $0$.
 

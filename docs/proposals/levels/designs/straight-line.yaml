@@ -43,7 +43,7 @@ readings:
     role: spine
     exists: dev.prob.line.residual.three-angles
     answer: >-
-      Look at the part of the data that is perpendicular to the model. If the model is right, the unknown means do not reach it, so it contains only noise. Let the errors have the mean $0$ and the same variance and be uncorrelated, and let the perpendicular part have at least one dimension. Then its squared length divided by its number of dimensions is right on average for this variance. If the errors are also independent and normal, a rotation shows that this part is independent of the fitted values. Take a quantity that can be estimated without bias by weights that are not all $0$. The error of its least squares estimate, divided by the measured size of this error, has a law without any unknown. One can put it in a table.
+      Look at the part of the data that is perpendicular to the model. If the model is right, the unknown means do not reach it, so it contains only noise. Let the errors have the mean $0$ and the same variance and be uncorrelated, and let the perpendicular part have at least one dimension. Then its squared length divided by its number of dimensions is right on average for this variance. If the errors are also independent and normal, a rotation shows that this part is independent of the fitted values. Take a quantity that has linear unbiased estimates, and let its shortest list of weights $a_0$ not be $0$. The error of its least squares estimate, divided by $s\|a_0\|$, has a law without any unknown. Here $s^2$ is the measured variance. One can put it in a table.
     opening: >-
       Somebody measures the three angles of a triangle and finds $61$, $52$ and $70$ degrees. Together they are $183$. Nobody knows the true angles, and nothing was measured twice. And yet these three numbers say something about how good the instrument is.
     able:
@@ -81,7 +81,7 @@ readings:
       Through five points with different first coordinates there is always a curve $y=c_0+c_1x+c_2x^2+c_3x^3+c_4x^4$ that meets all of them. Nothing is left over between the curve and the points. Why would anybody prefer a straight line that misses all five?
     able:
       - split a sum of squares into perpendicular parts, and count the dimensions of each part
-      - compare two nested models, and see that for one further dimension, if some dimensions are left for the noise, this is the test with the interval once more
+      - compare two nested models, and see for one further dimension that $F = T^2$, if some dimensions are left for the noise and the residual is not $0$, so that for normal errors this is the test with the interval once more
       - compare several groups by the scatter between them and within them
       - calculate how much larger the error on new data is than on the old ones, and decide when a true term should be left out
     needs:

@@ -58,20 +58,26 @@ annotations:
   - '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
     [[grp.permutations.generators-of-sn]]; statement 3, proved in the coset-counting proof.'
   packaging:
-  - Two nested inductions (on the level, and inside $Q_m$ on the number of occurrences of the top generator);
-    then a model.
+  - Two nested inductions (on the level, and inside $Q_m$ on the number of occurrences of the top generator); then
+    a model.
 requires:
 - atom: grp.free.symmetric-presentation-by-coset-count
   capability: apply
-  reason: Use the power, braid and distant-commutation equivalences for the word moves and the independent
-    identification of the model.
+  reason: Use the power, braid and distant-commutation equivalences for the word moves and the independent identification
+    of the model.
 - atom: grp.free.normal-form-set
   capability: apply
-  reason: Rewrite words by bringing repeated occurrences of the largest generator together and collecting
-    descending runs.
+  reason: Rewrite words by bringing repeated occurrences of the largest generator together and collecting descending
+    runs.
 - atom: grp.free.normal-forms-bound-order
   capability: apply
   reason: Exhaust the presented group using the n-factorial descending words.
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: Use the exact order of the model to make the normal forms unique.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentationsOfStandardGroups2/Forms.lean
+  declaration: Arche.Lessons.Astra.FreePresentationsOfStandardGroups2.Forms.certificate
+  scope: Adjacent transposition isomorphism, exact size and unique tuple of descending runs for n generators on
+    n+1 points, including zero generators. Merges consecutive occurrences of the highest letter by commuting, cancelling
+    or braiding, then extracts descending suffixes. Moves are equalities of word values.

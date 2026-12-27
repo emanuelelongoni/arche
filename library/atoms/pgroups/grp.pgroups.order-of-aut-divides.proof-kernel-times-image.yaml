@@ -14,14 +14,11 @@ source:
   last: 316
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.aut-acts-on-frattini-quotient
-  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.elementary-abelian-automorphisms
-  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
 proves: grp.pgroups.automorphism-order-divisibility
 scope_review: reconciled
 references:
@@ -31,18 +28,21 @@ references:
 - grp.pgroups.elementary-abelian-automorphisms
 annotations:
   uses_note:
-  - '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct. It proves the divisibility only, not parts 1 and 3.
 requires:
 - atom: grp.pgroups.aut-acts-on-frattini-quotient
   capability: apply
-  reason: The kernel order divides the specified power of p and the image is a subgroup of the general
-    linear group.
+  reason: The kernel order divides the specified power of p and the image is a subgroup of the general linear group.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The image order divides the order of the general linear group.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The automorphism group order is the product of the quotient action kernel and image orders.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsAutomorphisms1/Kernel.lean
+  declaration: Arche.Lessons.Astra.PgroupsAutomorphisms1.Kernel.certificate
+  scope: Kernel and image divisibilities via the Frattini quotient give the stated multiple, including the GL order
+    product. Also covers rank zero.

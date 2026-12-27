@@ -152,11 +152,18 @@ requires:
   reason: Combine the coprime cyclic factors in the product from the trivial action of the Klein four group.
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
-  reason: Produce a rotation of order twice p by multiplying commuting elements from the normal factor and
-    the kernel of the action.
+  reason: Produce a rotation of order twice p by multiplying commuting elements from the normal factor and the kernel
+    of the action.
 - atom: grp.classification.dihedral-from-inverting-involution
   capability: apply
   reason: Recognise the nontrivial Klein four action as a dihedral group of order four p.
 - atom: grp.classification.order-4p-distinct
   capability: apply
   reason: Distinguish the named models to turn the exhaustive list into the stated counts.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders4pAndPSquaredQ2/Semidirect.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ2.Semidirect.certificate
+  scope: Splits off the order-four complement and treats cyclic twists and Klein characters separately. Proves the
+    conjugation semidirect model, unique normal subgroup, exhaustive pairwise distinct list and class count for
+    p at least five. Klein.count and Klein.sameClass also verify the action enumeration. The p = 3 remark lies outside
+    the theorem.

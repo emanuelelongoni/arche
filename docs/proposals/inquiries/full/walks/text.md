@@ -352,7 +352,7 @@ Each coin comes back without end. Each pair does. The three together do not. Not
 
 Three coins are a walker in space who moves along three directions at the same time, from the middle of a cube to one of its eight corners. A walker in a tower of streets, who goes north, south, east, west, up or down, is a different one. There the trick with the coins does not work, since six is not $2 \cdot 2 \cdot 2$. We must leave this walker waiting. We shall come back for them with a better tool.
 
-:::read R:dev.ana.series.blocks.over-the-edge | Sums that are infinite, and sums that are not
+:::read R:dev.ana.series.blocks.over-the-edge | How can one see whether an infinite sum has a value?
 Why the sum of $\frac1n$ is infinite, and what it can do for a pile of books. Open it if the border between $\frac1n$ and $\frac1{n^{3/2}}$ is new to you.
 :::
 
@@ -526,7 +526,7 @@ Can you make $e$ larger than in the open town? Can you make it smaller?
 +++ A hint
 To make it larger, look at the streets at home. What does a walker do who goes into a blind alley?
 +++ Ours
-Both is possible. If you close streets further out, $e$ becomes smaller. If you close a street at home that leads into a poor region, $e$ can become larger again.
+Both are possible. If you close streets that do not end at home, $e$ never becomes larger, and mostly it becomes smaller. If you close a street at home that leads into a poor region, $e$ can become larger again.
 
 With a border two streets away one can calculate it by hand. In the open town $e = \frac34$. Close the three outer streets at the eastern neighbour of home, so that it is a blind alley, and $e = \frac9{16}$. Now close the street from home to it as well. Then the walker does not lose time there any more, and $e = \frac34$ again.
 :::
@@ -641,7 +641,7 @@ A walker who goes in each step to one of the six neighbouring corners in space d
 *Proof.* The least area is at least $1$ for every $N$. It is $6 e_N$. So $e_N \ge \frac16$ for all $N$, and so is the limit, the chance never to come home. $\square$
 
 :::read R:dev.lin.nearest.length.at-most-three | What does positivity add?
-There is a one-line proof of the inequality of Cauchy and Schwarz in it, and what it has to do with angles.
+It proves the inequality of Cauchy and Schwarz in a few lines, and says when the two sides are equal.
 :::
 
 :::try mirror
@@ -664,7 +664,7 @@ The proof has used only the streets of the fan. So close all others. At home thr
 
 It has carried us far. It needs three things, and without any of them it breaks.
 
-**Streets must go in both directions.** The bent coin is a walk on the line, the smallest net there is. Its streets are the same, but one direction is preferred, and the walker is lost. No area helps, because the proof began with a sum over streets in which both ends counted alike.
+**Streets must go in both directions.** The bent coin is a walk on the line, the simplest endless net there is. Its streets are the same, but one direction is preferred, and the walker is lost. No area helps, because the proof began with a sum over streets in which both ends counted alike.
 
 **The streets must be closed beforehand.** A mayor who may act while the walker is under way waits until the walker has left home, and then closes the streets at home.
 

@@ -46,7 +46,7 @@ for (const w of [1280, 390]) {
       for (let i = 0; i < Math.min(total * 2, MOST); i++) {
         const now = await piece.locator(USE).count();
         const it = piece.locator(USE).nth(now <= MOST / 2 ? i % now : any(now));
-        const what = await it.evaluate((e) => ({ tag: e.tagName, kind: e.type, off: e.disabled || !e.getClientRects().length, grip: e.classList.contains("grip"), name: e.getAttribute("aria-label") || e.closest("label")?.textContent || e.textContent }));
+        const what = await it.evaluate((e) => ({ tag: e.tagName, kind: e.type, off: e.disabled || e.ariaDisabled === "true" || !e.getClientRects().length, grip: e.classList.contains("grip"), name: e.getAttribute("aria-label") || e.closest("label")?.textContent || e.textContent }));
         if (what.off) continue;
         try {
           if (what.kind === "range") await it.evaluate((e, t) => ((e.value = +e.min + t * (e.max - e.min)), e.dispatchEvent(new Event("input", { bubbles: true }))), any(100) / 99);

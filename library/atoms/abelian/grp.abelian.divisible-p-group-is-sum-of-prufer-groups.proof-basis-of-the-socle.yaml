@@ -22,24 +22,20 @@ source:
 cited_uses:
 - atom: grp.abelian.divisible-closure
   citation: '[[grp.order.basis-exists]], which is proved by Zorn''s lemma, in a cluster outside the dependencies
-    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]];
-    [[grp.abelian.divisible-closure]]. Choosing a chain of roots for every $b \in B$ at once is a further
-    appeal to the axiom of choice.'
+    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]]; [[grp.abelian.divisible-closure]].
+    Choosing a chain of roots for every $b \in B$ at once is a further appeal to the axiom of choice.'
 - atom: grp.abelian.prufer-group-from-a-chain-of-roots
   citation: '[[grp.order.basis-exists]], which is proved by Zorn''s lemma, in a cluster outside the dependencies
-    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]];
-    [[grp.abelian.divisible-closure]]. Choosing a chain of roots for every $b \in B$ at once is a further
-    appeal to the axiom of choice.'
+    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]]; [[grp.abelian.divisible-closure]].
+    Choosing a chain of roots for every $b \in B$ at once is a further appeal to the axiom of choice.'
 - atom: grp.abelian.subgroups-of-prufer
   citation: '[[grp.order.basis-exists]], which is proved by Zorn''s lemma, in a cluster outside the dependencies
-    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]];
-    [[grp.abelian.divisible-closure]]. Choosing a chain of roots for every $b \in B$ at once is a further
-    appeal to the axiom of choice.'
+    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]]; [[grp.abelian.divisible-closure]].
+    Choosing a chain of roots for every $b \in B$ at once is a further appeal to the axiom of choice.'
 - atom: grp.order.basis-exists
   citation: '[[grp.order.basis-exists]], which is proved by Zorn''s lemma, in a cluster outside the dependencies
-    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]];
-    [[grp.abelian.divisible-closure]]. Choosing a chain of roots for every $b \in B$ at once is a further
-    appeal to the axiom of choice.'
+    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]]; [[grp.abelian.divisible-closure]].
+    Choosing a chain of roots for every $b \in B$ at once is a further appeal to the axiom of choice.'
 proves: grp.abelian.divisible-p-group-is-sum-of-prufer-groups
 scope_review: reconciled
 references:
@@ -51,13 +47,11 @@ references:
 - tech.do-linear-algebra-over-fp
 annotations:
   uses_note:
-  - '[[grp.order.basis-exists]], which is proved by Zorn''s lemma, in a cluster outside the dependencies
-    of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]];
-    [[grp.abelian.divisible-closure]]. Choosing a chain of roots for every $b \in B$ at once is a further
-    appeal to the axiom of choice.'
+  - '[[grp.order.basis-exists]], which is proved by Zorn''s lemma, in a cluster outside the dependencies of this
+    one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]]; [[grp.abelian.divisible-closure]].
+    Choosing a chain of roots for every $b \in B$ at once is a further appeal to the axiom of choice.'
   packaging:
-  - Directness by contradiction; "everything" by induction on the exponent of the order. The technique
-    is [[tech.do-linear-algebra-over-fp]].
+  - Directness by contradiction; "everything" by induction on the exponent of the order. The technique is [[tech.do-linear-algebra-over-fp]].
 requires:
 - atom: grp.abelian.divisible-group
   capability: apply
@@ -74,3 +68,9 @@ requires:
 - atom: grp.abelian.divisible-closure
   capability: apply
   reason: The sum of the Prüfer subgroups is divisible, so the corrections can be made inside the sum.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianDivisible2/Socle.lean
+  declaration: Arche.Lessons.Astra.AbelianDivisible2.Socle.recognition
+  scope: For every basis of the subgroup killed by p and any chains over it, proves the scalar rule, existence of
+    chains, the first layers, independence, generation by order induction and an isomorphism from finitely supported
+    Prüfer coordinates that sends each standard fraction to its chain element.

@@ -55,8 +55,7 @@ annotations:
 requires:
 - atom: grp.solvable.supersolvable-chief-factors
   capability: apply
-  reason: Ensure each chief-series factor has prime order and recognise the reordered prime-order series as
-    chief.
+  reason: Ensure each chief-series factor has prime order and recognise the reordered prime-order series as chief.
 - atom: grp.series.order-from-factors
   capability: apply
   reason: Count occurrences of each prime and compute the orders of the terms of the sorted series.
@@ -68,8 +67,14 @@ requires:
   reason: Make that subgroup normal because its index is the smaller prime.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
-  reason: Get uniqueness of the larger-prime Sylow subgroup within the section and of the normal largest-prime
-    Sylow subgroup in G.
+  reason: Get uniqueness of the larger-prime Sylow subgroup within the section and of the normal largest-prime Sylow
+    subgroup in G.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Lift the subgroup fixed under conjugation in the section to a normal term of the original series.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSupersolvableGroups1/Tower.lean
+  declaration: Arche.Lessons.Astra.SolvableSupersolvableGroups1.Tower.exchange
+  scope: Minimizes inversions among normal chains with prime factors and uses the characteristic subgroup in a section
+    of order pq to exchange neighbors. Proves the sorted chief series with multiplicities, all normal suffix orders,
+    largest-prime Sylow normality and uniqueness, and normal index equal to the smallest prime.

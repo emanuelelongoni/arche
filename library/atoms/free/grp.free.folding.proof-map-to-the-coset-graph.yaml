@@ -56,22 +56,28 @@ annotations:
 requires:
 - atom: grp.free.labelled-graph
   capability: apply
-  reason: Factor the labelled graph morphism through each fold and keep track of the images of the original
-    generator walks.
+  reason: Factor the labelled graph morphism through each fold and keep track of the images of the original generator
+    walks.
 - atom: grp.free.coset-graph-properties
   capability: apply
-  reason: Map each generator walk into the coset graph and read membership for every intermediate based
-    graph.
+  reason: Map each generator walk into the coset graph and read membership for every intermediate based graph.
 - atom: grp.free.core-graph
   capability: apply
   reason: Recognise the final folded graph as the unique core and read off its index criterion.
 - atom: grp.free.walks-in-folded-graphs
   capability: apply
-  reason: Use the original generator labels to show the image walks are reduced and test membership in
-    the final graph.
+  reason: Use the original generator labels to show the image walks are reduced and test membership in the final
+    graph.
 - atom: grp.free.basis-from-spanning-tree
   capability: apply
   reason: Compute the free basis and rank of the final graph subgroup.
 - atom: grp.free.rank
   capability: apply
   reason: Use invariance of rank to rule out the list as a free basis of smaller rank.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula2/Algorithm.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula2.Algorithm.certificate
+  scope: For any given wedge of a nonempty finite list of nonempty reduced words, described by prefixes and edge
+    occurrences, bounds every fold sequence, proves subgroup preservation via coset maps, and gives the unique core
+    isomorphism, membership, tree bases, rank, index and dependence at termination. Graphs may be renamed within
+    their universes.

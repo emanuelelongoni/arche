@@ -5,6 +5,8 @@ status: draft
 commission: the reading "does-finer-net-find-more" of the inquiry "homology" in docs/proposals/levels, lane c6 of issue 1645
 checks: dev.top.cohomology.subdivision.finer-net/checks/
 mathematics: dev.top.cohomology.subdivision.finer-net/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -129,6 +131,8 @@ For the second line use the equation for edges, for each edge of $\partial s$. T
 And so on, from dimension to dimension. What we have built is a map $h$ that raises the dimension by one, with
 $$\partial h + h \partial = \varphi - \mathrm{id}.$$
 Such an $h$ is called a *chain homotopy*. If $z$ is a cycle, then $h(\partial z) = 0$, so $\varphi(z) - z = \partial h(z)$ is a border. That was the aim.
+
+::live top-cohomology/own-walk
 
 ## What was used
 

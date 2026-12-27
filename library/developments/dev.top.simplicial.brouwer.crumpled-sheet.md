@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-follows-from-bare-fact" of the inquiry "homology" in docs/proposals/levels, lane c6 of issue 1645
 checks: dev.top.simplicial.brouwer.crumpled-sheet/checks/
 mathematics: dev.top.simplicial.brouwer.crumpled-sheet/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -97,6 +99,8 @@ Look at what was used: $\partial s \ne 0$. The shell of a simplex is not zero, a
 :::
 
 ::drills labels
+
+::live top-simplicial/labels
 
 ## In the limit nothing moves
 

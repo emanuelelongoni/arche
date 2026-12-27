@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-loops-go-round-a-hole" of the inquiry "homology" in docs/proposals/levels, lane c6 of issue 1645
 checks: dev.top.simplicial.torus.seven-towns/checks/
 mathematics: dev.top.simplicial.torus.seven-towns/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -91,6 +93,8 @@ So the order of the steps does not matter. *Up to borders only the total counts.
 
 ::drills steps
 
+::live top-simplicial/own-trip
+
 ## Three kinds of round trips
 
 Back to the question. A round trip through three towns that is not a field has [one of these three forms][^kinds], for some $i$:
@@ -125,6 +129,8 @@ Give each field the sense of going round that a watch lying on the planet has. T
 :::
 
 Something has disappeared. On the whole tyre the sum of all $14$ fields is a cycle of dimension two, and there is nothing of dimension three whose border it could be. After the cut the sum of the remaining fields has a rim. So $H_2$ was $\mathbb{Z}$, and now it is $0$. *The first cut opens the tyre and makes no new way around. The second cut makes one.*
+
+::live top-simplicial/cut-fields
 
 ::drills cut
 

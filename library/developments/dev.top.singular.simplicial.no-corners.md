@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-count-ignores-triangles" of the inquiry "homology" in docs/proposals/levels, lane c6 of issue 1645
 checks: dev.top.singular.simplicial.no-corners/checks/
 mathematics: dev.top.singular.simplicial.no-corners/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -172,6 +174,8 @@ For the small cases look separately. $\mathbb{R}^0$ is a point, and the others a
 The calculation used a triangulated sphere. But what it says is about all homeomorphisms, however wild.
 
 ::drills harvest
+
+::live top-singular/own-loop
 
 ## What it does not see
 

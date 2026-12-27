@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-holes-computed-from-two" of the inquiry "homology" in docs/proposals/levels, lane c6 of issue 1645
 checks: dev.top.simplicial.mayer-vietoris.two-tubes/checks/
 mathematics: dev.top.simplicial.mayer-vietoris.two-tubes/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -84,6 +86,8 @@ At $H_{n-1}(A \cap B)$ one argues in the same way. In fact all three are one the
 
 ::drills cut-cycles
 
+::live top-simplicial/own-trip show=cut
+
 ## Count again
 
 Now for the tyre. The rings have $H_1(A \cap B) \cong \mathbb{Z}^2$ and $H_0(A \cap B) \cong \mathbb{Z}^2$, for there are two of them. Let $r$ and $r'$ be the two rings, both run through in the same direction. In a tube one can push one ring to the other over the triangles. So in $H_1(A)$ and in $H_1(B)$ both have the same class, and it generates the group.
@@ -146,6 +150,8 @@ There is a round trip on this surface that is not a border. But if one makes it 
 :::
 
 ::drills twice
+
+::live top-simplicial/senses on=projective
 
 :::recall guess
 It is the way along the tyre. It is closed in neither half. Its trace is a difference of two points in the common part, and this is a border in each half but not in the common part.

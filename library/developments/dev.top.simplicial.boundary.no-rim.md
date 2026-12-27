@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-has-boundary-no-boundary" of the inquiry "homology" in docs/proposals/levels, lane c6 of issue 1645
 checks: dev.top.simplicial.boundary.no-rim/checks/
 mathematics: dev.top.simplicial.boundary.no-rim/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -108,6 +110,8 @@ The two signs are opposite, so [everything cancels in pairs][^flat].
 *Two things done in two orders, with opposite signs.* That is the whole reason, and you will meet it again wherever a sequence of maps has the property that two in a row give zero.
 
 ::drills signs
+
+::live top-simplicial/senses
 
 ## And the other way round?
 

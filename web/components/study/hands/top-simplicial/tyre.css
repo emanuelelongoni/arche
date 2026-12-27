@@ -1,0 +1,103 @@
+.art.tyre {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.tyre .road {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.tyre .land {
+  fill: var(--moss-soft);
+  opacity: 0.75;
+}
+.tyre .full {
+  fill: var(--moss);
+  opacity: 0.6;
+}
+.tyre .full[data-more] {
+  opacity: 0.95;
+}
+.tyre .out {
+  fill: var(--air-2);
+  stroke: var(--other);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.tyre .home {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+}
+.tyre .under {
+  fill: var(--field);
+}
+.tyre text {
+  font-size: 20px;
+  pointer-events: none;
+}
+.tyre .step {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.tyre .step[data-part="b"] {
+  stroke: var(--other);
+  stroke-dasharray: 7 6;
+}
+.tyre .here {
+  fill: var(--canopy);
+}
+.tyre .here + text {
+  fill: var(--air);
+}
+.tyre [role="button"] {
+  cursor: pointer;
+}
+.tyre [role="button"]:focus {
+  outline: none;
+}
+.tyre [role="button"]:focus-visible :is(.spot, .touch) {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.tyre .spot {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 1.2;
+}
+.tyre .touch {
+  fill: transparent;
+}
+.tyre [role="button"]:hover .touch {
+  fill: var(--canopy);
+  opacity: 0.16;
+}
+/* The six steps, as buttons in two rows. */
+.sixsteps {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.page .plate .sixsteps button {
+  min-height: 44px;
+  font: inherit;
+  font-feature-settings: "lnum", "tnum";
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.page .plate .sixsteps button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.page .plate .sixsteps button:disabled {
+  color: var(--ink-4);
+  background: none;
+  box-shadow: none;
+  cursor: default;
+}

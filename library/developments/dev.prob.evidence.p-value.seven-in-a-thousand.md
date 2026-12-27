@@ -186,7 +186,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The chance of the data under a hypothesis is not the chance of the hypothesis given the data.
 - That something rare has happened is not yet evidence. It counts against a hypothesis if a rival explains it much better, or if it belongs to the results that were called extreme beforehand, and these together are rare.
-- With finitely many results the best test first takes what costs nothing. Then it buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide. With densities one takes the results whose quotient lies above a border, and on the border a coin may decide.
+- With finitely many results the best test first takes what costs nothing. Then it buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide. With densities, and a size strictly between $0$ and $1$, one chooses $k$ so that one rejects wherever $p_1 > k\,p_0$, and where $p_1 = k\,p_0$ a coin may decide.
 - A p-value promises how rarely a true hypothesis is rejected, if its calculation took into account how you choose what to report, when you look, and when you stop. The quotient of chances for a rival that was fixed before may be watched at any time.
 :::
 

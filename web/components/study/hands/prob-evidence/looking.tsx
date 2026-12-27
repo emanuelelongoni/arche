@@ -12,6 +12,7 @@ const COINS = [
   { name: "heads with 0.4", p: 0.4 },
 ];
 const LOOKS = 30;
+/** The first hundred tosses are those of the text. They are given and not random, so the promise for the fortune says nothing about this game. */
 const START = [59];
 const X = (i: number) => 40 + (i * 540) / LOOKS;
 /** Both scales are logarithms to the base 20: the p-value 1/20 and the fortune 20 are one step. */
@@ -22,7 +23,12 @@ const fortune = (l: number) => (Math.abs(l) < 1e-9 ? "1" : l > Math.log(1e4) ? "
 export default function Looking() {
   const [coin, choose] = useState(0);
   const [rival, bet] = useState(0.6);
-  const [heads, toss] = useState(START);
+  const [heads, put] = useState(START);
+  const [given, give] = useState(true);
+  const toss = (all: number[]) => {
+    put(all);
+    if (!all.length) give(false);
+  };
   const totals = heads.map((_, i) => heads.slice(0, i + 1).reduce((a, b) => a + b, 0));
   const p = totals.map((k, i) => pValue(100 * (i + 1), k));
   const l = totals.map((k, i) => logFortune(100 * (i + 1), k, rival));
@@ -85,7 +91,7 @@ export default function Looking() {
                 </p>
                 <p>
                   {stop < 0 ? "The patient researcher has not seen a p-value below 0.05 yet, and goes on." : `The patient researcher stopped after ${100 * (stop + 1)} tosses and published${coin ? "" : ", although the coin is fair"}.`}{" "}
-                  {rival === 0.5 ? "The rival says the same as the hypothesis, so your fortune never changes." : rich < 0 ? "The fortune has not reached 20." : `The fortune reached 20 after ${100 * (rich + 1)} tosses${coin ? "" : ". For a fair coin this happens in at most one of twenty such games"}.`}
+                  {rival === 0.5 ? "The rival says the same as the hypothesis, so your fortune never changes." : rich < 0 ? "The fortune has not reached 20." : `The fortune reached 20 after ${100 * (rich + 1)} tosses${coin ? "" : given ? ". The promise does not speak of this game, since its first hundred tosses were given" : ". Before the first toss the chance of this was at most 1/20"}.`}
                 </p>
               </>
             ) : (

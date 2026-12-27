@@ -69,7 +69,7 @@ test("the purse, and a coin that is looked at again and again", async ({ page })
   await open(page, read("evidence.p-value.seven-in-a-thousand"));
   const shop = page.locator(".plate", { has: page.locator(".pb-shop") });
   for (const name of [/^a/, /^e/]) await shop.locator(".pb-shop").getByRole("button", { name }).click();
-  await expect(shop).toContainText("No test of the size 5 or less has more power.");
+  await expect(shop).toContainText("Without a coin, no test of the size 5 or less has more power.");
   for (const name of [/^a/, /^b/]) await shop.locator(".pb-shop").getByRole("button", { name }).click();
   await expect(shop).toContainText("You frighten nobody, and you find nobody.");
   const looks = page.locator(".plate", { has: page.getByRole("button", { name: "Up to 3000" }) });

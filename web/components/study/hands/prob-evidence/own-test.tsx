@@ -30,7 +30,7 @@ export default function OwnTest() {
           rows={[
             { name: "size, the price", parts: [0, 0, p], says: `${p}` },
             { name: "power, the worth", parts: [w], says: `${w}` },
-            { name: "best for this price", parts: [0, more], says: `${more}` },
+            { name: "best without a coin", parts: [0, more], says: `${more}` },
           ]}
         />
         <Say tall={12.2} narrow={15.5}>
@@ -56,9 +56,9 @@ export default function OwnTest() {
           ) : (
             <>
               <p className="big">
-                No test of the size {p} or less has more power.
+                Without a coin, no test of the size {p} or less has more power.
               </p>
-              <p>{steepest(b) ? "You have taken the largest quotients first, without leaving one out." : "And yet you have left out a reading with a larger quotient than one that you took. With it you would pay more. Only with the help of a coin could the same price buy more."}</p>
+              <p>{steepest(b) ? "You have taken the largest quotients first, without leaving one out. Here a coin would not help either." : "And yet you have left out a reading with a larger quotient than one that you took. With it you would pay more. Only with the help of a coin could the same price buy more."}</p>
             </>
           )}
         </Say>

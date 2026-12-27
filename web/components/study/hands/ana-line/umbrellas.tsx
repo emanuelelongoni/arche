@@ -31,7 +31,7 @@ export default function Umbrellas() {
     <>
       <p>Pull the ends of the open intervals. The page creeps from 0 to the right as far as they carry it.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.all.join() === all.join())} on={(i) => setAll(GIVEN[i].all)} label="Intervals to begin with" />
-      <svg ref={svg} viewBox={`0 0 960 ${high + 40}`} className="art" role="img" aria-label={stop === null ? "Everything from 0 to 1 is covered" : `The point ${stop / N} is not covered`}>
+      <svg ref={svg} viewBox={`0 0 960 ${high + 40}`} className="art" role="group" aria-label={stop === null ? "Everything from 0 to 1 is covered" : `The point ${stop / N} is not covered`}>
         <path className="axis" d={`M${X(0)} ${high - 20}H${X(N)}`} />
         <path className="dry" d={`M${X(0)} ${high - 20}H${X(stop ?? N)}`} />
         <text x={X(0)} y={high + 14}>

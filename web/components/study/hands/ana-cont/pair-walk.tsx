@@ -34,7 +34,7 @@ export default function PairWalk() {
       <p>Pull the five points, and make a continuous function without a repeated value. Then let the pair walk.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.k.join() === k.join())} on={(i) => (setK(GIVEN[i].k), setT(0))} label="A function to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 390" className="art art--square" role="img" aria-label={`A function with the values ${k.map((v) => dec(v, 2)).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 600 390" className="art art--square" role="group" aria-label={`A function with the values ${k.map((v) => dec(v, 2)).join(", ")}`}>
           <path className="axis" d={`M${X(0)} ${B + 14}H${X(1)}`} />
           <path className="hop hop-a tale" d={`M${k.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />
           {[x, y].map((v, i) => (

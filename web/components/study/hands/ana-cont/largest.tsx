@@ -37,7 +37,7 @@ export default function Largest() {
         ))}
       </div>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 370" className="art art--square" role="img" aria-label={`A function with the values ${k.map((v) => dec(v, 2)).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 600 370" className="art art--square" role="group" aria-label={`A function with the values ${k.map((v) => dec(v, 2)).join(", ")}`}>
           <path className="axis" d={`M${X(0)} ${B + 14}H${X(1)}`} />
           <path className="guide" d={`M${X(0)} ${Y(sup)}H${X(1)}`} />
           <path className="hop hop-a tale" d={`M${k.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />

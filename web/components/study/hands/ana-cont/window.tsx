@@ -58,7 +58,7 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
           <Choose names={["2½ kilometres", "3 kilometres"]} at={halves - 5} on={(i) => own.set({ halves: i + 5 })} label="Length of the run" />
         </>
       )}
-      <svg ref={svg} viewBox="0 0 960 420" className="art" role="img" aria-label={`The time of each half kilometre: ${r.pace.map(clock).join(", ")}`}>
+      <svg ref={svg} viewBox="0 0 960 420" className="art" role="group" aria-label={`The time of each half kilometre: ${r.pace.map(clock).join(", ")}`}>
         <rect className="window-km" x={X(start)} y={22} width={2 * STEP} height={BASE - 22} />
         {r.pace.map((p, i) => (
           <g key={i}>

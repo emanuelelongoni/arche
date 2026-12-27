@@ -46,7 +46,7 @@ export default function Balls() {
       <p>
         Two balls: {ball(0)} and {ball(1)}. Pull a centre to another number, or change a radius. Can you make the two overlap only in part?
       </p>
-      <svg ref={svg} viewBox={`0 0 ${W} 392`} className="art" role="img" aria-label="The numbers from 0 to 15 at the ends of a tree, and the branches of the two balls">
+      <svg ref={svg} viewBox={`0 0 ${W} 392`} className="art" role="group" aria-label="The numbers from 0 to 15 at the ends of a tree, and the branches of the two balls">
         {edges.map(({ depth, i }) => {
           const [x0, x1] = [middle(i, depth - 1), middle(i, depth)];
           const [y0, y1] = [TOP + (depth - 1) * GAP, TOP + depth * GAP];

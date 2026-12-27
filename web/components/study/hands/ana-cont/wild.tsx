@@ -38,7 +38,7 @@ export default function Wild() {
       <p>Pull the point to an amount and a price that you would like. How close shall the shop come?</p>
       <Choose names={["to a tenth", "to a hundredth", "to a thousandth"]} at={fine} on={setFine} label="How close" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label="Amounts to the right, prices upwards, with some points of the graph">
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label="Amounts to the right, prices upwards, with some points of the graph">
           <path className="axis" d={`M20 ${C}H440M${C} 20V440`} />
           <path className="dust" d={DUST} />
           <path className="goal" d={`M${C - 2 * U} ${C + 2 * U}L${C + 2 * U} ${C - 2 * U}`} />

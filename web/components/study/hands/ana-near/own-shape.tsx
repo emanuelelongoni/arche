@@ -148,7 +148,7 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.s.join() === s.join())} on={(i) => own.set({ s: GIVEN[i].s })} label="Steps to begin with" />
       <div className="duo duo--even">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={star.length ? `Tips at ${star.slice(0, star.length / 2).map(name).join(", ")} and opposite` : "No tips"}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={star.length ? `Tips at ${star.slice(0, star.length / 2).map(name).join(", ")} and opposite` : "No tips"}>
           <path className="squares" d={Array.from({ length: 9 }, (_, i) => `M${X(i - 4)} ${Y(4)}V${Y(-4)}M${X(-4)} ${Y(i - 4)}H${X(4)}`).join("")} />
           {show === "compare" && !flat && (
             <>

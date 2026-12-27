@@ -45,7 +45,7 @@ export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.r.s === s && g.r.t === t)} on={(i) => own.set(GIVEN[i].r)} label="An evening to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} 310`} className="art" role="img" aria-label={`Your evening: the light begins ${when(s)} and is full ${when(t)}`}>
+        <svg ref={svg} viewBox={`0 0 ${W} 310`} className="art" role="group" aria-label={`Your evening: the light begins ${when(s)} and is full ${when(t)}`}>
           {show === "area" ? <path className="between" d={strips.map(([m, p, q]) => `M${X(m).toFixed(1)} ${Y(p).toFixed(1)}V${Y(q).toFixed(1)}`).join("")} /> : <path className="widest" d={`M${X(worst[0])} ${Y(worst[1])}V${Y(worst[2])}`} />}
           <path className="axis" d={`M${L} ${LOW + 14}H${R}M${X(0)} ${LOW + 9}v10`} />
           <text x={X(0)} y={LOW + 42}>

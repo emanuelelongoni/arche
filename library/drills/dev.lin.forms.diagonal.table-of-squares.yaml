@@ -21,10 +21,10 @@ piles:
     - 4
     explanation: $12 = 5 + 2b(v, w) + 3$, so $b(v, w) = 2$. Then $q(v - w) = 5 - 2 \cdot 2 + 3 = 4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TableOfSquares.lean
-      declaration: Arche.Drills.Items.TableOfSquares.product_from_squares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares2/Squares.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Squares.product
+      scope: "An arbitrary real symmetric bilinear form with the given diagonal values yields product two and difference value four"
   - id: dev.lin.forms.diagonal.table-of-squares/which-are-forms
     marks: {purpose: which-maps-are-forms, capability: explain, about: [lin.forms.polarisation], needs: [], world: quadratic
         forms, load: 2, belief: A map with q(cv) = c^2 q(v) is a quadratic form.}
@@ -46,10 +46,10 @@ piles:
       But at $(1, 0)$ and $(0, 1)$ it is $0$, and at $(1, 1)$ and $(1, -1)$ it is $1$. So $b((1, 0), (0, 1))$ would have
       to be $\frac12$ and $-\frac12$. For the last one $q(0) = 1$, but $b(0, 0) = 0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TableOfSquares.lean
-      declaration: Arche.Drills.Items.TableOfSquares.which_are_forms
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares2/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Maps.which_are_forms
+      scope: "All five choices by symmetric bilinear representations and obstructions, including homogeneity of absolute product"
 - name: squares
   title: Completing squares
   show: 2
@@ -72,10 +72,10 @@ piles:
       2 & -1 \end{pmatrix}$ has the determinant $-6 = 2 \cdot (-3)$. Here the two agree exactly, because the change of coordinates
       has the determinant $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TableOfSquares.lean
-      declaration: Arche.Drills.Items.TableOfSquares.complete_two
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares2/Squares.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Squares.complete
+      scope: "Unique coefficients two and negative three and both determinant checks over any field"
   - id: dev.lin.forms.diagonal.table-of-squares/which-coefficients
     marks: {purpose: which-coefficients-occur, capability: explain, about: [lin.forms.diagonal], needs: [], world: quadratic
         forms, load: 2, belief: The coefficients of a form are determined.}
@@ -95,7 +95,7 @@ piles:
       $1$ and $2, 3$ with the product $6 = 2 \cdot 3$. For $3, 6$ take the vector $(1, 1)$ with the value $3$. Perpendicular
       to it is $(2, -1)$, with the value $4 + 2 = 6$. For $4, 2$ take $(2, 0)$ and $(0, 1)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TableOfSquares.lean
-      declaration: Arche.Drills.Items.TableOfSquares.which_coefficients
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares2/Rational.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Rational.which_coefficients
+      scope: "All four options via invertible rational coordinate maps or the determinant square obstruction"

@@ -23,10 +23,10 @@ piles:
     explanation: Neighbouring spokes have the angle $30$ degrees. $29 - 30 = -1$, and $50 - 60 = -10$, while $50 - 30 =
       20$ is a longer way.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WheelsThatTurnBack.lean
-      declaration: Arche.Drills.Items.WheelsThatTurnBack.twelve_spokes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2/Spokes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2.Spokes.certificate
+      scope: "The unique shortest signed turns are minus one and minus ten degrees among all integer shifts by a twelfth of a full turn."
 - name: real
   title: Real laws
   show: 2
@@ -49,10 +49,10 @@ piles:
     explanation: The matrix is $4(1 + N)$ with $N = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$ and $N^2 = 0$. So $B =
       \ln4 + N$ and $e^{B/2} = 2\bigl(1 + \frac N2\bigr)$. As a check, $2ab = 8$ and $a^2 = 4$, with $a > 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WheelsThatTurnBack.lean
-      declaration: Arche.Drills.Items.WheelsThatTurnBack.half_way
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2/Half.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2.Half.certificate
+      scope: "Square-zero decomposition and exact characterization of the unique real logarithm, with both requested half-time entries equal to two."
   - id: dev.ana.ode.logarithm.wheels-that-turn-back/which-are-real-exponentials
     marks: {purpose: which-are-real-exponentials, capability: explain, about: [ana.ode.logarithm], needs: [], world: logarithms
         of matrices, load: 2, belief: A positive determinant is enough for a real logarithm.}
@@ -74,10 +74,10 @@ piles:
       eigenvalue and are not a multiple of $1$. The fourth has a negative determinant. The last has the trace $3$ and the
       determinant $1$, so its eigenvalues are two different positive numbers.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WheelsThatTurnBack.lean
-      declaration: Arche.Drills.Items.WheelsThatTurnBack.which_are_real_exponentials
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2/RealLaws.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2.RealLaws.certificate
+      scope: "Exactly options 0, 1 and 5 are real exponentials. Includes the rotations, the three exclusions and positive diagonalization of the last matrix."
 - name: periods
   title: Laws with a period
   show: 1
@@ -90,7 +90,7 @@ piles:
       needs: [], world: logarithms of matrices, load: 3, belief: The constant law that belongs to a periodic one is determined.}
     form: choice
     many: true
-    question: Let $x^\prime = A(t)x$ with $A(t)$ continuous and complex and $A(t + T) = A(t)$, and let $X(t)$ be the matrix
+    question: Let $x^\prime = A(t)x$ with $A(t)$ continuous and complex and $A(t + T) = A(t)$ for some $T > 0$, and let $X(t)$ be the matrix
       with $X^\prime = A(t)X$ and $X(0) = 1$. The matrix $X(T)$ of size two has the eigenvalues $\frac12$ and $-\frac13$.
       Which conclusions are right?
     options:
@@ -107,7 +107,7 @@ piles:
       logarithm is never the only one, because one can add $\frac{2\pi i}T$. If $A(t)$ were real, the determinant of $X(t)$
       would be real, never $0$, and $1$ at the beginning. So it would be positive. But it is $-\frac16$ at the time $T$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WheelsThatTurnBack.lean
-      declaration: Arche.Drills.Items.WheelsThatTurnBack.one_period
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2/Period.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack2.Period.certificate
+      scope: "For a positive period as in the reading, proves all natural multiples, decay of every solution, two distinct logarithms and a nonreal coefficient."

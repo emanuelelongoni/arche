@@ -27,10 +27,10 @@ piles:
       is $\frac12$, and $\frac9{10}, -\frac9{10}$ for the fourth. The third has the eigenvalue $1$ with the eigenvector
       $(1, 1)$, although all entries are small. The last is a rotation, and all its powers are rotations.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WorseBeforeBetter.lean
-      declaration: Arche.Drills.Items.WorseBeforeBetter.which_vanish
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers.which_vanish
+      scope: "Entrywise limits for all five matrices over the complex numbers with the given real entries, including spectra for 1, 2, 4, the square of 2, a fixed vector for 3 and orthogonality and determinant one for every power of 5."
 - name: ruler
   title: Finding a ruler
   show: 2
@@ -53,10 +53,10 @@ piles:
     explanation: The slope is $2x(-x + 2y) + p(-x + 2y)y - pxy - 2ry^2 = -2x^2 + (4 - 2p)xy + (2p - 2r)y^2$. So $p = 2$
       and $2p - 2r = -2$, which gives $r = 3$. The form is $(x + y)^2 + 2y^2$, which is positive.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WorseBeforeBetter.lean
-      declaration: Arche.Drills.Items.WorseBeforeBetter.find_the_form
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Slopes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes.find
+      scope: "Derivative along every solution, coefficient identity exactly at p=2 and r=3, completed square and strict positivity away from zero."
   - id: dev.ana.ode.stability.worse-before-better/never-rises
     marks: {purpose: what-a-form-that-does-not-rise-says, capability: explain, about: [ana.ode.stability], needs: [], world: long
         run of linear laws, load: 2, belief: A form that does not rise forces everything to zero.}
@@ -77,10 +77,10 @@ piles:
       is constant, and no solution but $0$ tends to $0$. And the usual length can rise, as for the machine at the beginning
       of the page.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WorseBeforeBetter.lean
-      declaration: Arche.Drills.Items.WorseBeforeBetter.never_rises
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Both.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Both.classify
+      scope: "All positive matrix quadratic forms in every positive dimension with forward solutions on the closed half-line give boundedness and nonpositive real parts. Planar component examples refute decay and monotone length via squared length."
 - name: nearly
   title: Nearly linear laws
   show: 1
@@ -109,7 +109,7 @@ piles:
       $\pm i$. For $x^\prime = -x^3$ the derivative is $0$. There the solutions do tend to $0$, but the theorem does not
       say so. For the last one the eigenvalues are $-1$ and $-2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WorseBeforeBetter.lean
-      declaration: Arche.Drills.Items.WorseBeforeBetter.where_it_applies
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Linear.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear.where_it_applies
+      scope: "Checks rest, regularity and strict spectral negativity for each field, with supporting Jacobian and eigenvalue calculations and cubic convergence. Tests applicability without reproving the general theorem."

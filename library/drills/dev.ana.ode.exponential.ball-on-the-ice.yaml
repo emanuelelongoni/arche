@@ -24,10 +24,10 @@ piles:
     explanation: The characteristic polynomial is $X^2 - 4X + 4 = (X - 2)^2$, so $\lambda = 2$. Then $(A - 2)(1, 0) = (1,
       -1)$ and $(A - 2)^2 = 0$. So the solution is $e^{2t}\bigl((1, 0) + t(1, -1)\bigr)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BallOnTheIce.lean
-      declaration: Arche.Drills.Items.BallOnTheIce.one_eigenvalue
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/One.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.One.one_eigenvalue
+      scope: "Characteristic polynomial, nilpotent part and action, unique solution and unique real parameters in the given form."
   - id: dev.ana.ode.exponential.ball-on-the-ice/which-can-occur
     marks: {purpose: functions-in-solutions, capability: explain, about: [ana.ode.exponential], needs: [], world: linear
         laws, load: 2, belief: Solutions of linear laws are sums of exponentials without powers of t.}
@@ -47,13 +47,14 @@ piles:
     - 4
     explanation: The components are sums of $t^ke^{\alpha t}\cos\beta t$ and $t^ke^{\alpha t}\sin\beta t$. The first is
       such a function with $\alpha = \beta = 0$. The third is one with $k = 1$, $\alpha = 0$ and $\beta = 3$. And $\cos^2t
-      = \frac12 + \frac12\cos2t$. The function $\frac1{1 + t}$ satisfies $y^\prime = -y^2$, which is not linear. And $e^{t^2}$
-      satisfies $y^\prime = 2ty$, a law that changes with $t$. Neither of the two is a sum of the allowed functions.
+      = \frac12 + \frac12\cos2t$. The other two are no such sums. A sum of this kind is given on the whole line by one convergent
+      power series. So if $(1 + t)y(t) = 1$ held for all $t \ge 0$, it would hold for all $t$, but at $t = -1$ it says $0
+      = 1$. And in absolute value every such sum stays below some $Ce^{ct}$ for $t \ge 0$, while $e^{t^2}$ outgrows each of these.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BallOnTheIce.lean
-      declaration: Arche.Drills.Items.BallOnTheIce.which_can_occur
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/Which.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.Which.certificate
+      scope: "All five answer choices for components of real constant matrix solutions. Tests equality to the reciprocal only on the nonnegative half-line. Uses analytic continuation and a growth bound for the exclusions."
 - name: volume
   title: Volume from the trace
   show: 2
@@ -73,10 +74,10 @@ piles:
     - -2
     explanation: $c$ is the trace, $1 - 4 + 1 = -2$. So the volume becomes smaller. The other entries do not matter.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BallOnTheIce.lean
-      declaration: Arche.Drills.Items.BallOnTheIce.triple
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/Triple.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.Triple.triple
+      scope: "Unique real flow, determinant, volume scaling for arbitrary sets, and factor below one for positive time."
   - id: dev.ana.ode.exponential.ball-on-the-ice/negative-trace
     marks: {purpose: what-negative-trace-says, capability: explain, about: [ana.ode.determinant, ana.ode.exponential], needs: [],
       world: linear laws, load: 2, belief: 'If all areas shrink, every solution tends to zero.'}
@@ -97,7 +98,7 @@ piles:
       to $0$. If they are not real, both have the real part $-1$, and all solutions tend to $0$. The diagonal matrix with
       the entries $1$ and $-3$ shows that not every solution must tend to $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BallOnTheIce.lean
-      declaration: Arche.Drills.Items.BallOnTheIce.negative_trace
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/Negative.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.Negative.negative_trace
+      scope: "All four options. Triangle means positive area and reflection is excluded by determinant. Explicit growing counterexample and existence of a nonzero decaying real solution."

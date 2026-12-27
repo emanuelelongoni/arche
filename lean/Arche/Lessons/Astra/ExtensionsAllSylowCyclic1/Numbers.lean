@@ -83,15 +83,31 @@ lemma counter {N : ℕ} (hn : 0 < N) (h : ¬ N.Coprime N.totient) :
     obtain ⟨p,hp,d⟩ := sq
     let C (m : ℕ) := Multiplicative (ZMod m)
     have card (m : ℕ) : Nat.card (C m) = m := Nat.card_zmod m
-    refine ⟨C p × C p × C (N / (p*p)), inferInstance, ?_, ?_⟩
-    · rw [Nat.card_prod,Nat.card_prod,card,card,← mul_assoc,Nat.mul_div_cancel' d]
+    refine ⟨(C p × C p) × C (N / (p*p)), inferInstance, ?_, ?_⟩
+    · rw [Nat.card_prod,Nat.card_prod,card,card,Nat.mul_div_cancel' d]
     · intro cyc
-      have cy : IsCyclic (C p × C p) :=
-        isCyclic_of_injective
-          ((MonoidHom.fst _ _).prod ((MonoidHom.snd _ _).prod (1 : C p × C p →* C (N / (p*p)))))
-          (by intro x y e; exact Prod.ext
-            (congrArg (fun a : C p × C p × C (N / (p*p)) => a.1) e)
-            (congrArg (fun a : C p × C p × C (N / (p*p)) => a.2.1) e))
+      have cy : IsCyclic (C p × C p) := (Group.isCyclic_prod_iff.mp cyc).1
       have cp := (Group.isCyclic_prod_iff.mp cy).2.2
       rw [card] at cp
       exact hp.ne_one (by simpa [Nat.Coprime] using cp)
+
+theorem assembled
+    (structureTheorem : ∀ G : Type, ∀ [Group G] [Finite G] [IsZGroup G], Classified G)
+    (N : ℕ) (hn : 1 ≤ N) :
+    (Squarefree N → ∀ G : Type, ∀ [Group G], Nat.card G = N → IsZGroup G) ∧
+    ((∀ G : Type, ∀ [Group G], Nat.card G = N → IsCyclic G) ↔ N.Coprime N.totient) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro sf G _ eq
+    have : Finite G := Nat.finite_of_card_ne_zero (by omega)
+    exact squarefree G (eq.symm ▸ sf)
+  · intro all
+    by_contra h
+    obtain ⟨G,_,eq,ng⟩ := counter hn h
+    exact ng (all G eq)
+  · intro cop G _ eq
+    have : Finite G := Nat.finite_of_card_ne_zero (by omega)
+    subst N
+    have := squarefree G (sf cop)
+    exact readOff G (structureTheorem G) cop
+
+end Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Numbers

@@ -44,11 +44,6 @@ The set of ordered pairs $(x, y)$ is a product, with $p(x,y) = x$ and $q(x,y) = 
 
 We could stop here if everything in mathematics were a set. But for a group or a space the elements are not everything. A product of two groups ought to be a group, and a product of two spaces a space. Which group, and which space? The definition is silent.
 
-:::aloud
-$p : P \to X$ | p, from P to X
-$p(e) = x$ | p of e is x
-:::
-
 So let us say it without elements. [Think of a fly on a window pane][^fly], and of its two shadows, one on the sill below and one on the frame beside it. Whoever knows how both shadows move knows how the fly moves. This is more than knowing a place by two numbers. It is a statement about whole motions.
 
 [^fly]: ![fly]
@@ -70,12 +65,6 @@ One writes $u = \langle a, b \rangle$.
 
 [^cone]: ![cone]
   Any $S$ with arrows to both factors has its arrow to $P$, and only one.
-
-:::aloud
-$p \circ u = a$ | p after u is a: first u, then p
-$1_P$ | the identity of P
-$\langle a, b \rangle$ | the pair a, b
-:::
 
 For sets nothing has changed. If $P$ answers every pair of elements exactly once, then it answers every pair of maps exactly once, as we saw. Conversely, take for $S$ a set with one element. A map from it is just the choice of an element, and we are back at the first definition.
 
@@ -115,11 +104,6 @@ Exactly one topology meets both demands. In it a set is open exactly when around
 ## Nothing is left to choose
 
 Has it? There were several products of a set with two elements and a set with three: ordered pairs, and the numbers from $0$ to $5$. The definition cannot tell which is *the* product. Let us see how far apart two products can be.
-
-:::aloud
-$p'$ | p prime
-$g \circ f$ | g after f
-:::
 
 Let $P$ with $p, q$ and $Q$ with $p', q'$ both be products of $X$ and $Y$. We know nothing about $P$ and $Q$ except what they do. So let them do it to each other.
 

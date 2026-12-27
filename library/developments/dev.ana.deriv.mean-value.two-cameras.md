@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-rules" of the inquiry "derivative-first" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.mean-value.two-cameras/checks/
 mathematics: dev.ana.deriv.mean-value.two-cameras/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,10 @@ A small error is nothing special. If $f$ is continuous, *every* $c$ gives an err
 A function $f$ on an interval with more than one point has the *slope*, or *derivative*, $c$ at the point $x$ if $f(x + h) = f(x) + c\,h + r(h)$ with an error $r(h)$ that is small compared with $h$. (All $h \ne 0$ are meant for which $x + h$ lies in the interval.) One writes $f'(x) = c$. If $f$ has a slope at every point, then $f'$ is a function as well.
 :::
 
+:::aloud
+$f'(x)$ | f prime of x
+:::
+
 There cannot be two such numbers. If $c$ and $d$ both do it, then $(c - d)\,h$ is the difference of two errors, so it is small compared with $h$. This leaves only $c - d = 0$.
 
 If there is a slope at $x$, the function is continuous there, for $c\,h + r(h)$ goes to $0$.
@@ -54,6 +59,8 @@ Divided by $h$ it is $\frac h{x^2(x + h)}$, and this goes to $0$. So the slope i
 :::
 
 Not every function has a slope everywhere. $|x|$ goes up by $|h|$ on both sides of $0$. No line $c\,h$ follows both, however much one magnifies.
+
+::live ana-deriv/magnify
 
 ## Calculating with errors
 
@@ -113,6 +120,10 @@ Let $f$ be continuous for $a \le x \le b$ and take no value twice. Let $x$ be a 
 
 That $f^{-1}$ *has* a slope there needs [a short proof of its own](/atom/ana.deriv.inverse.proof). For example, for numbers that are not negative the square takes no value twice, and its slope is $2x$. So for $x > 0$ the root has at $x^2$ the slope $\frac1{2x}$.
 
+:::aloud
+$f^{-1}$ | f inverse, or: the inverse of f
+:::
+
 These are the rules. They ask for no idea, and a computer can apply them. For polynomials there is a formula, $x^n$ has the slope $nx^{n - 1}$ for $n = 1, 2, 3, \dots$, and it makes sense even where no number is small. [In every field](/read/dev.fld.embeddings.perfect.roots-coincide), that is, wherever one can calculate with the four operations, the rules still hold for it, and it tells which zeros of a polynomial are zeros more than once.
 
 ::drills rules
@@ -171,6 +182,8 @@ The proof is the story of the two cars. Subtract from $f$ the straight line that
 And if the needle really jumps from $140$ to $160$? Then at the moment of the jump the car has no speed. Its way has a kink there, like $|x|$, and our theorem says nothing. But a car with a speed at every moment cannot do this. Note that we never asked that the speed is continuous. Still, [it skips no value][^darboux]. That is a theorem of its own.
 
 [^darboux]: [Darboux's theorem](/atom/ana.deriv.darboux).
+
+::live ana-deriv/drive
 
 :::recall guess
 Yes, if the car has a speed at every moment between the cameras, as real cars do. Nobody has to have looked.

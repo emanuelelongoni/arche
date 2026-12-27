@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-newton-s-method-find" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.newton.what-was-dropped/checks/
 mathematics: dev.ana.deriv.newton.what-was-dropped/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -87,6 +88,8 @@ There is no whole number whose square is $2$. But there are whole numbers whose 
 
 ::drills seven
 
+::live ana-deriv/two-senses
+
 ## Follow the tangent
 
 Was $x^2 = 2$ special? Take any polynomial $f$ and look for a zero. Put $x + h$ in the place of $x$ and expand. There are terms without $h$, terms with $h$ to the first power, and all others contain $h^2$:
@@ -118,6 +121,8 @@ Let $f(x) = x^3 - 2x + 2$. Start at $0$ and make two steps.
 $f(0) = 2$ and $f'(0) = -2$, so $0$ goes to $1$. And $f(1) = 1$ and $f'(1) = 1$, so $1$ goes to $0$. The walk goes to and fro for ever. There is a zero, near $-1.77$, and the walk never hears of it.
 :::
 
+::live ana-deriv/tangents
+
 ## Near enough
 
 So among the real numbers one must start near enough. How near? Suppose that $f'(z) \ne 0$. Then close to $z$ the slope $f'(x)$ stays away from $0$ and $r$ stays bounded. So there are a distance $\delta > 0$ and a number $K > 0$ such that, whenever $|x - z| \le \delta$,
@@ -141,6 +146,10 @@ And modulo powers of a prime $p$? Let the coefficients of $f$ be whole numbers, 
 Let $u$ be a whole number with $u\,f'(c) \equiv 1 \pmod{p^{2n}}$, and take $h = -u\,f(c)$. This is divisible by $p^n$, and
 
 $$f(c) + f'(c)\,h = f(c)\,\bigl(1 - u\,f'(c)\bigr)$$
+
+:::aloud
+$u\,f'(c) \equiv 1 \pmod{p^{2n}}$ | u times f prime of c is congruent to one, modulo p to the two n
+:::
 
 is divisible by $p^{2n}$. So $f(c + h)$ is, too. Since $p$ divides $h$, the slopes $f'(c + h)$ and $f'(c)$ leave the same remainder modulo $p$. So the next step can be made as well.
 
@@ -187,6 +196,10 @@ No order of the numbers was used, only their size. So it is true [for complex nu
 Let $a \ne b$ be complex numbers, and make the steps of Newton's method for $(z - a)(z - b)$. If the start is nearer to $a$ than to $b$, the walk goes to $a$. If it is nearer to $b$, it goes to $b$. If it is equally far from both, the walk stays on the line in the middle and has no limit, or it reaches the point halfway between $a$ and $b$, where the slope is $0$ and no step can be made.
 :::
 
+:::aloud
+$w \mapsto w^2$ | w goes to w squared
+:::
+
 On the line in the middle $|w| = 1$, and squaring $w$ doubles its angle. Such a walk has no limit. For the step would leave a limit alone, and only the angle $0$ is its own double, but $w = 1$ belongs to no point. You see this if you look for a zero of $x^2 + 1$ among the real numbers. The walk $x' = \tfrac12\left(x - \tfrac1x\right)$ wanders about among the real numbers, unless it comes to $0$ and breaks off. And the real line is just the line in the middle between $i$ and $-i$.
 
 :::note
@@ -195,6 +208,8 @@ On the line in the middle $|w| = 1$, and squaring $w$ doubles its angle. Such a 
 :::
 
 ::drills which
+
+::live ana-deriv/nearer
 
 ## Three proofs from one line
 

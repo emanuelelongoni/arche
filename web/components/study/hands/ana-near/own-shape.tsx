@@ -114,11 +114,19 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
     return (
       <>
         <p className="big">
-          <Exact v={c} /> · (|<i>x</i>| + |<i>y</i>|) ≤ your length ≤ <Exact v={most} /> · (|<i>x</i>| + |<i>y</i>|)
+          {Math.abs(c - most) < 1e-9 ? (
+            <>
+              your length = <Exact v={c} /> · (|<i>x</i>| + |<i>y</i>|)
+            </>
+          ) : (
+            <>
+              <Exact v={c} /> · (|<i>x</i>| + |<i>y</i>|) ≤ your length ≤ <Exact v={most} /> · (|<i>x</i>| + |<i>y</i>|)
+            </>
+          )}
         </p>
         <p>
           {filled && "The dents of your star are filled. "}
-          {Math.abs(c - most) < 1e-9 ? "Your shape is a diamond itself, so the two numbers are equal." : "One diamond fits into your shape, and another one goes round it. So your length and |x| + |y| agree about all limits."}
+          {Math.abs(c - most) < 1e-9 ? "Your shape is a diamond itself. So your length and |x| + |y| agree about all limits." : "One diamond fits into your shape, and another one goes round it. So your length and |x| + |y| agree about all limits."}
         </p>
       </>
     );

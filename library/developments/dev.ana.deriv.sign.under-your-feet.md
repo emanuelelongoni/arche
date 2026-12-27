@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-sign-say" of the inquiry "derivative-first" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.sign.under-your-feet/checks/
 mathematics: dev.ana.deriv.sign.under-your-feet/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -122,6 +123,8 @@ It says that $f(h) = f(0) + h + r(h)$ with an error that is small compared with 
 [^wobble]: ![wobble]
   The graph runs between two parabolas that touch each other at $0$. In between it goes up and down without end.
 
+::live ana-deriv/falls
+
 This function has a slope everywhere, and the slope is not continuous at $0$. Near $0$ it goes to and fro between about $-1$ and about $3$. So could a slope be *any* function? Could it, for example, jump from $0$ to $1$ and leave out everything between?
 
 :::atom ana.deriv.darboux | A slope skips no value
@@ -142,6 +145,8 @@ In the second proof, what must be continuous, and why is it? Did we use that $f'
 +++
 The slope of the chord, as a function of its moving end. For $x \ne a$ it is $\frac{f(x) - f(a)}{x - a}$, and $f$ is continuous. For $x \to a$ it goes to $f'(a)$, because this is what a slope is. For the chords to $b$ it is the same. The two motions meet in the chord from $a$ to $b$. We did not use that $f'$ is continuous. A continuous function skips no value on an interval, and here this is used for the chords.
 :::
+
+::live ana-deriv/turn
 
 [The two proofs compared](/atom/ana.deriv.darboux.comparison): the first needs a lowest point. The second explains why the theorem is true although $f'$ may be wild. The slopes of the chords change without a jump, and they are slopes of $f$.
 
@@ -166,6 +171,12 @@ $$\|f(b) - f(a)\| \le M\,(b - a) .$$
 :::
 
 [^norm]: Here $\|v\|$ is [the length of a vector](/read/dev.ana.near.unit-ball.no-dents).
+
+::live ana-deriv/arrows
+
+:::aloud
+$\|f(b) - f(a)\|$ | the length of f of b minus f of a
+:::
 
 How can one prove this without the mean value theorem? Go along with the walker and check. Allow them a little more, the speed $M + \varepsilon$, and a head start $\varepsilon$. Say that the time $t$ is *good* if up to $t$ everything was in order: for all $s$ from $a$ to $t$
 

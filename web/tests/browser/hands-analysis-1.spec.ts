@@ -41,7 +41,7 @@ test("nowhere to meet: no proposed evening is the last one", async ({ page }) =>
   await pull(p.nth(1), "The light begins", "ArrowRight", 3);
   await expect(p.nth(0)).toContainText("Yours is not bright until 3 minutes after eight. And it jumps.");
   await p.nth(1).getByRole("button", { name: "bright at eight" }).click();
-  await expect(p.nth(1)).toContainText("Less than ½ cannot be had.");
+  await expect(p.nth(1)).toContainText("Whatever evening you propose, this limit is at least ½.");
 });
 
 test("the horizon: two wishes for one point, and a light that fits or does not", async ({ page }) => {

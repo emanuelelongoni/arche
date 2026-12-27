@@ -84,7 +84,7 @@ export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {
                   ? s === 0
                     ? "Just after eight the switch is bright already, and each evening is still nearly dark. So the gap comes as close to 1 as you like, each time."
                     : `Yours jumps ${when(s)}. There it is 0 on one side and 1 on the other, and the late evenings do not follow.`
-                  : `At eight yours has the height ${dec(light(r, 0), 2)}. A late evening is dark there and bright a moment later, so it is far from yours before or after. Less than ½ cannot be had.`}
+                  : `At eight yours has the height ${dec(light(r, 0), 2)}. A late evening is dark there and bright a moment later, so it is far from yours before or after. Whatever evening you propose, this limit is at least ½.`}
               </p>
             </>
           )}

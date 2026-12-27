@@ -560,36 +560,36 @@ When a remainder separates none from some. A finite set on which a group acts is
 *What belongs here.* A reading belongs if a sum of orbit sizes is read modulo a prime and the remainder says that something exists or how many there are. Counting orbits is another question. The subgroups that the count produces have their own inquiry, on what is seen at one prime.
 
 1. **What does a prime see of a group action?** **Exists:** `dev.grp.actions.fixed-point-congruence.modulo-p`. 6 atoms.
-   - *Answer:* Only the fixed points. The orbits of a group of order $p^n$ have sizes $1, p, p^2, \dots$, so $|X^G| \equiv |X| \pmod p$. Whichever side is known, the other follows modulo $p$. When both are $0$ this alone does not show a fixed point, but if one is known, there are at least $p$.
+   - *Answer:* Only the fixed points. Let a group $G$ of order $p^n$ act on a finite set $X$. The orbits have sizes $1, p, p^2, \dots$, so $|X^G| \equiv |X| \pmod p$. Whichever side is known, the other follows modulo $p$. When both remainders are $0$ this alone does not show a fixed point, but if one is known, there are at least $p$.
    - *Opening:* A group of order $9$ acts on a set of $20$ points. Nothing more is said, and yet at least two of the points do not move.
    - *Afterwards the reader can* write the size of a set as a sum of orbit sizes, and strike out what a prime does not see
    - *Afterwards the reader can* use the congruence in each of its three directions, and say which one a problem calls for
-   - *Afterwards the reader can* find an orbit of size prime to $p$, and so a large stabiliser, when the group is not a $p$-group
+   - *Afterwards the reader can* for any finite group acting on a finite set whose size is prime to $p$, find an orbit of size prime to $p$, and conclude that the order of its stabilisers is divisible by the full power of $p$ in the order of the group
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit divides the order of the group.
    - *Leads to* [Why is there a subgroup of the full power of $p$?](#sylow): The orbit of size prime to $p$ is the key step in a proof that Sylow subgroups exist.
 2. **How does turning a word round prove Cauchy's theorem?** **Exists:** `dev.grp.actions.cauchy.rotating-tuples`. 4 atoms.
-   - *Answer:* Let $G$ be finite and let the prime $p$ divide $|G|$. Write $p$ elements in a ring so that their product is $e$. The ring may be turned, and it stays such a ring. The fixed rings are the constant ones, which are the solutions of $x^p = e$. Their number is a multiple of $p$. One of them is $e$ itself, so there are others.
+   - *Answer:* Let $G$ be finite and let the prime $p$ divide $|G|$. Write $p$ elements in a ring with numbered places so that their product is $e$. Rings that differ by a turn count as different. There are $|G|^{p-1}$ of them, since the last element is forced by the others. If the first element is moved to the end, the product is conjugated, so it stays $e$. The fixed rings are the constant ones, which are the solutions of $x^p = e$. Their number is a multiple of $p$. One of them is $e$ itself, so there are others.
    - *Opening:* In a group of even order pair each element with its inverse. The identity is its own partner, so some other element is too, and it has order two. What replaces the pairing for the prime three?
    - *Afterwards the reader can* build the set and the group for which the fixed points are the elements sought
    - *Afterwards the reader can* prove Cauchy's theorem, and count the elements of order $p$ modulo $p$
    - *Afterwards the reader can* say what a ring of composite length still shows, and why it does not give an element of exactly that order, as four does not in $V_4$
    - *Needs* [What does a prime see of a group action?](#fixed-points): The count of fixed rings.
-   - *Leads to* [In how many ways can one choose?](combinatorics.md#counting-means): How many rings are there? The first $p - 1$ elements are free, and the last one is forced. There one learns to count words by asking which letters are free.
+   - *Leads to* [In how many ways can one choose?](combinatorics.md#counting-means): How many rings with numbered places are there? The first $p - 1$ elements are free, and the last one is forced. There one learns to count words by asking which letters are free.
 3. **What does a group learn by conjugating itself?** **Exists:** `dev.grp.actions.class-equation.conjugating-itself`. 7 atoms.
-   - *Answer:* Its order is the size of its centre plus a sum of indices. The sizes alone can rule out normal subgroups, but a divisor of the order that is such a sum, with the identity counted in, need not be the order of a normal subgroup. In a nontrivial group of prime power order they force a centre with at least $p$ elements.
+   - *Answer:* Its order is the size of its centre plus a sum of indices. The sizes alone can rule out normal subgroups, but a divisor of the order that is such a sum, with the identity counted in, need not be the order of a normal subgroup. In $S_3\times C_2$ the classes have the sizes $1,1,2,2,3,3$, and $4=1+3$ divides $12$, but there is no normal subgroup of order $4$. Its image in $S_3$ would be normal of order $2$ or $4$. In a nontrivial group of prime power order they force a centre with at least $p$ elements.
    - *Opening:* The class equation of $A_4$ is $12 = 1 + 3 + 4 + 4$. Could $A_4$ have a subgroup of order six? It would have index two, so it would be normal, so it would be a union of classes.
    - *Afterwards the reader can* write the class equation of a small group
-   - *Afterwards the reader can* use class sizes to list the only orders that normal subgroups can have
+   - *Afterwards the reader can* use class sizes to list the orders that remain possible for normal subgroups
    - *Afterwards the reader can* prove that a nontrivial finite $p$-group has a nontrivial centre, and that every nontrivial normal subgroup meets it in more than the identity
    - *Needs* [What does a prime see of a group action?](#fixed-points): The class equation is the orbit equation, and the centre is the set of fixed points.
    - *Needs* [Why is a subgroup of index two normal?](#index): A subgroup of index two is normal.
    - *Needs* [How do the cosets form a group?](#quotient-group): The chain of central steps is built by dividing by the centre.
    - *Needs* [When may an argument pass from the quotient to the group?](#quotient-group): A group that is cyclic modulo a central subgroup is abelian. This settles order $p^2$.
-   - *Leads to* [How many commutators can one nest before nothing is left?](#nilpotent): Divide by the centre and begin again. The group is climbed in central steps.
+   - *Leads to* [How many commutators can one nest before nothing is left?](#nilpotent): Divide a finite $p$-group by its centre and begin again with the quotient, until the quotient is trivial. So the group is climbed in central steps. If each time one divides only by a central subgroup of order $p$, every step has order $p$.
    - *Leads to* [Can there be finite quaternions?](fields.md#finite-fields): In a finite ring with $1 \neq 0$ in which every element but $0$ has an inverse, the nonzero elements form a group. Its class equation, with an argument about divisors, proves that the multiplication is commutative.
 4. **What do rings of beads know about prime numbers?** *(tangent)* **Exists:** `dev.grp.actions.lucas-congruence.rings-of-beads`. 4 atoms.
-   - *Answer:* Fermat's congruence, Lucas's congruence and more. Turn a ring of $p$ beads, or the columns of an array with $p$ rows, and the arrangements that do not change are few and easily counted. For Lucas's congruence in full one leaves a few further places unturned.
-   - *Opening:* Make all rings of five beads in three colours. Of the $243$ words, three have one colour only. The other $240$ fall into groups of five.
+   - *Answer:* Fermat's congruence, Lucas's congruence and more. Number the places of a ring of $p$ beads and count the words before turned ones are put together. Turn such a ring, or the columns of an array with $p$ rows, and the arrangements that do not change are few and easily counted. For Lucas's congruence in full take $pa+r$ places with $0\le r<p$ and leave $r$ of them unturned. A choice of $pb+s$ places with $0\le s<p$ that does not change consists of $b$ whole columns and $s$ of the $r$ places. So modulo $p$ the number is $\binom ab\binom rs$, and one goes on with $a$ and $b$.
+   - *Opening:* Put beads of three colours on five numbered places of a ring, in every way. Of the $243$ words, three have one colour only. The other $240$ fall into groups of five.
    - *Afterwards the reader can* prove $a^p \equiv a$ by turning words
    - *Afterwards the reader can* reduce a binomial coefficient modulo a prime, one digit at a time
    - *Afterwards the reader can* recognise a congruence modulo $p$ as a count of what does not move

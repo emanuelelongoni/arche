@@ -22,7 +22,9 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 - A comment is settled by a reply of Claude's that says so. When all are settled, the text comes back to be read.
 - An approval holds for the text as it was read (`mark`). If the text changes, it has to be read again. If it changed while its page was open, the desk refuses the approval and offers the new version.
 - A text on a draft pull request can be commented on, not approved.
-- A reading waits for the editor only once it has the new design, which its front matter says with `raised: <day>` (the owner, 27 December 2026). Until then it can be read and commented on, not approved, and assignments leave it out.
+- A text that is being reworked does not wait for the editor (the owner, 27 December 2026). It can be read and commented on, not approved, and assignments leave it out. These are the readings whose front matter has no `raised: <day>` yet, and what [`resting.yaml`](resting.yaml) names, each with its reason. Whoever finishes a rework takes its line out there; once that is on an open pull request, the desk shows the text again.
+- Each text shows what is certified in Lean and where Astra's review stands: `checks` in `store.mjs`. If a claim has no certificate, a theorem it takes from the library has none, or the review is not settled, the desk says so and asks before it takes an approval, for one text or for many.
+- Many texts can be chosen in Review, approved together and taken back together.
 - A text may go online when Astra has settled it and the editor has approved it as it stands.
 
 ## For Claude
@@ -39,7 +41,7 @@ The editor pastes what "Hand to Claude" copies. To give something back, write a 
 }
 ```
 
-`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all readings without the new design rests until one of them has it; one with `after`, a list of readings, rests until all of those have it. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
+`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all being reworked rests until one of them is finished; one with `after`, a list of texts, rests until none of those is being reworked. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
 
 ## Safety
 

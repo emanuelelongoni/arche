@@ -27,11 +27,11 @@ const many = (x, one, more = `${one}s`) => `${n(x)} ${x === 1 ? one : more}`;
 const upper = (s) => s[0].toUpperCase() + s.slice(1);
 const web = (url) => (/^(https:\/\/|\/(?!\/))/.test(url) ? url : undefined);
 
-function say(words) {
-  $("said").textContent = words;
+function say(words, act) {
+  $("said").replaceChildren(words, ...(act ? [act] : []));
   $("said").dataset.on = "";
   clearTimeout(say.t);
-  say.t = setTimeout(() => delete $("said").dataset.on, 3200);
+  say.t = setTimeout(() => delete $("said").dataset.on, act ? 9000 : 3200);
 }
 async function send(deed, what = {}) {
   const res = await fetch(`/_desk/api/${deed}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(what) }).catch(() => null);
@@ -53,9 +53,9 @@ function twice(label, sure, act, kind = "button") {
 
 const STANDS = {
   ready: ["To read", (t) => t.ready && t.standing === "open", "Finished, and read by Astra. They wait for you alone."],
-  waiting: ["Before Astra", (t) => !t.ready && !t.draft && !t.unraised && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
-  raising: ["New design first", (t) => t.unraised && t.standing === "open", "Readings that do not have the new design yet. Nothing is asked of you here. Each comes back to you by itself when it has the design and Astra has read it."],
-  writing: ["In progress", (t) => t.draft && !t.unraised && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
+  waiting: ["Before Astra", (t) => !t.ready && !t.draft && !t.rests && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
+  rework: ["Being reworked", (t) => t.rests && t.standing === "open", "Claude is changing these: readings without the new design, inquiries in the old form, and pages that your comments are changing. Nothing is asked of you here. Each comes back to you when it is ready."],
+  writing: ["In progress", (t) => t.draft && !t.rests && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
   back: ["Sent back", (t) => t.standing === "back", "Your comments are with Claude. A text comes back to you when each has an answer."],
   approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
   rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
@@ -69,10 +69,10 @@ const those = (stand) => S.texts.filter(STANDS[stand][1]);
 const drafts = {}; // what is typed for an assignment and not saved yet
 let opened; // the assignment that is unfolded
 
-/** Readings without the new design are not asked for, so an assignment of nothing else rests, as does one that names them in `after`. */
-const unraised = (id) => S.unraised?.includes(id) ?? false;
-const rests = (t) => (t.after ?? []).some(unraised) || (t.texts?.length > 0 && t.texts.every(unraised));
-const minutesOf = (t) => (t.minutes && t.texts?.some(unraised) ? Math.max(5, Math.round((t.minutes * t.texts.filter((id) => !unraised(id)).length) / t.texts.length)) : t.minutes);
+/** Texts that are being reworked are not asked for, so an assignment of nothing else rests, as does one that names one in `after`. */
+const resting = (id) => id in (S.rests ?? {});
+const rests = (t) => (t.after ?? []).some(resting) || (t.texts?.length > 0 && t.texts.every(resting));
+const minutesOf = (t) => (t.minutes && t.texts?.some(resting) ? Math.max(5, Math.round((t.minutes * t.texts.filter((id) => !resting(id)).length) / t.texts.length)) : t.minutes);
 
 function today() {
   const tasks = Object.entries(S.tasks).map(([id, t]) => ({ id, ...t, answer: S.answers[id] ?? {} })).sort((a, b) => a.order - b.order);
@@ -85,7 +85,7 @@ function today() {
     h("h1", {}, new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })),
     h("p.lead", {}, left.length ? `${many(left.length, "assignment")}, the most useful first. All of them together take about ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}.` : later.length ? "Nothing is asked of you now." : Object.keys(S.tasks).length ? "Everything Claude asked of you is done." : "No assignments yet. When Claude gives you a file with some, drop it anywhere on this page."),
     h("div.today", {},
-      h("div", {}, h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the readings have their new design: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
+      h("div", {}, h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the texts have been reworked: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
       h("aside.aside", {},
         first && h("section.next", {}, tree(), h("p", {}, `${many(read.length, "text")} to read. Next:`), h("h2", {}, rich(first.title)), h("a.button", { href: first.path }, "Begin")),
         S.board.dates?.length > 0 && facts("Coming up", S.board.dates.map((d) => [d.day, d.what])))),
@@ -97,7 +97,7 @@ function task(t) {
   const open = opened === t.id, draft = drafts[t.id] ??= { words: t.answer.words ?? "", choice: t.answer.choice ?? null };
   const verb = { read: "Read", decide: "Decide", check: "Check", do: "Do" }[t.kind] ?? "Do";
   const keep = (done) => send("answer", { id: t.id, words: draft.words.trim(), choice: draft.choice, done });
-  const texts = (t.texts ?? []).filter((id) => !unraised(id)).map((id) => S.texts.find((x) => x.id === id)).filter(Boolean);
+  const texts = (t.texts ?? []).filter((id) => !resting(id)).map((id) => S.texts.find((x) => x.id === id)).filter(Boolean);
   const texted = texts.filter((x) => x.standing !== "open").length;
   return h("li.task", { "data-open": open }, 
     h("button", { "aria-expanded": String(open), onclick() { opened = open ? null : t.id; draw(); } }, h("span", {}, t.title), h("span.small", {}, [t.answer.done ? "Done" : verb, t.due ? `by ${t.due}` : minutesOf(t) && `${minutesOf(t)} min`].filter(Boolean).join(" · "))),
@@ -115,12 +115,12 @@ function task(t) {
 
 function stand(t) {
   const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
-  if (t.standing === "approved") return t.unraised ? "Approved, gets the new design first" : t.ready ? "Approved" : "Approved, Astra is reading";
+  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.ready ? "Approved" : "Approved, Astra is reading";
   if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
   if (t.standing === "rejected") return "Rejected";
   if (open) return `${many(open, "comment")}, not sent back yet`;
   if (settled) return "Changed after your comments";
-  if (t.unraised) return "Gets the new design first";
+  if (t.rests) return "Being reworked";
   if (t.draft) return "Still being written";
   return t.ready ? "" : { unread: "Not read by Astra", reading: "Astra is reading it", talk: "Astra and Claude discuss it", changed: "Changed since Astra read it" }[t.review] ?? `${many(t.left, "claim")} without a certificate`;
 }
@@ -129,41 +129,82 @@ function stand(t) {
 // ---- review ----
 
 let picked = "ready";
+const chosen = new Set(); // the texts that are ticked, by name
+let asking = false; // whether the bar asks what to do with the unfinished ones among them
+
+const free = (t) => t.standing === "open" && !t.draft && !t.rests && !t.comments.some((c) => c.open);
+
+/** Two small signs: what Lean has certified, and where Astra's review stands. The words are in the tip. */
+const signs = (t) => h("span.signs", {}, [["Lean", t.checks.lean.state, t.checks.lean.says.join(" ")], ["Astra", t.checks.astra.state, t.checks.astra.says]].map(([name, state, says]) => h(`span.sign.sign--${state}`, { title: says, "aria-label": `${name}: ${says}` }, name)));
+
+const tick = (some, words) => {
+  const all = some.every((t) => chosen.has(t.id));
+  return h("input.tick", { type: "checkbox", checked: all, indeterminate: !all && some.some((t) => chosen.has(t.id)), "aria-label": words, onchange() { for (const t of some) all ? chosen.delete(t.id) : chosen.add(t.id); asking = false; draw(); } });
+};
 
 function review() {
   const some = those(picked), groups = Map.groupBy(some, (t) => t.subject);
+  for (const id of chosen) if (!some.some((t) => t.id === id)) chosen.delete(id);
   return [
     h("h1", {}, "Review"),
     h("p.lead", {}, STANDS[picked][2]),
     S.job.out?.length > 0 && h("p.small", { style: "margin-top:14px" }, `Left out for now, because the site does not build with it: ${S.job.out.map((p) => p.title).join("; ")}.`),
-    h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; draw(); } }, name, h("i", {}, n(those(key).length))))),
+    h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; chosen.clear(); asking = false; draw(); } }, name, h("i", {}, n(those(key).length))))),
+    some.length > 1 && h("label.all", {}, tick(some, "Choose all"), `Choose all ${n(some.length)}`),
     some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
-      h("header", {}, h("h2", {}, subject), h("p.small", {}, many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
-      h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, stand(t) || KIND[t.kind])))])))))
-      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", raising: "Every reading has the new design.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+      h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(texts, `Choose all in ${subject}`), many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
+      h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", { title: t.rests }, stand(t) || KIND[t.kind]), signs(t)))])))))
+      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+    chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
   ];
+}
+
+/** What can be done with all chosen texts at once. */
+function together(some) {
+  const can = some.filter(free), done = some.filter((t) => t.standing !== "open"), unfinished = can.filter((t) => t.checks.lacks.length), rest = some.length - can.length - done.length;
+  const undo = async (texts) => { if (await send("undo", { ids: texts.map((t) => t.id) })) { chosen.clear(); say(`${many(texts.length, "decision")} taken back.`); } };
+  const approve = async (texts) => {
+    if (!(await send("verdict", { texts: texts.map(({ id, mark }) => ({ id, mark })), verdict: "approve", sure: true }))) return;
+    chosen.clear();
+    asking = false;
+    draw();
+    say(`${many(texts.length, "text")} approved.`, h("button", { onclick: () => undo(texts) }, "Undo"));
+  };
+  const finished = can.filter((t) => !unfinished.includes(t));
+  return h("div.together", { role: "region", "aria-label": "The chosen texts" }, asking && unfinished.length ? [
+    h("p", {}, h("b", {}, `${n(unfinished.length)} of these ${unfinished.length === 1 ? "is" : "are"} not finished.`), " Lean certificates are missing, or Astra's review is not settled."),
+    finished.length > 0 && h("button.button", { onclick: () => approve(finished) }, `Approve the ${n(finished.length)} finished`),
+    h("button.button.button--sure", { onclick: () => approve(can) }, finished.length ? `Approve all ${n(can.length)}` : `Approve ${can.length === 1 ? "it" : `all ${n(can.length)}`} anyway`),
+    h("button.plain", { onclick() { asking = false; draw(); } }, "Back"),
+  ] : [
+    h("p", {}, `${n(some.length)} chosen`, rest > 0 && h("span", {}, `, ${n(rest)} cannot be approved now`)),
+    can.length > 0 && h("button.button.button--light", { onclick() { if (!unfinished.length) return approve(can); asking = true; draw(); } }, `Approve ${n(can.length)}`),
+    done.length > 0 && h("button.button.button--light", { onclick: () => undo(done) }, `Undo ${n(done.length)}`),
+    h("button.plain", { onclick() { chosen.clear(); draw(); } }, "Clear"),
+  ]);
 }
 
 const paragraph = (p) => h("p.change", {}, p.map(([how, words]) => (how === "=" ? h("span", {}, rich(words)) : h(how === "+" ? "ins" : "del", {}, rich(words)))));
 
-/** Corrections to what is online already. They are short, so they can be judged here, one by one or a subject at once. */
+/** Corrections to what is online already. They are short, so they can be judged here, one by one or many at once. */
 function fixes(title, texts) {
   return [...Map.groupBy(texts, (t) => t.group)].map(([subject, own]) => h("section.group", {},
-    h("header", {}, h("h2", {}, subject), h("p.small", {}, `${many(own.length, "correction")} to what is online`),
-      picked === "ready" && own.length > 1 && own.every((t) => !t.comments.some((c) => c.open)) && twice(`Approve all ${own.length}`, "Sure? All of them", async () => { if (await send("verdict", { texts: own.map(({ id, mark }) => ({ id, mark })), verdict: "approve" })) say(`${many(own.length, "correction")} approved.`); })),
+    h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(own, `Choose all in ${subject}`), `${many(own.length, "correction")} to what is online`)),
     h("div", {}, own.map((t) => h("article.fix", {},
-      h("a.text__title", { href: t.path }, rich(t.title)),
+      h("div.fix__head", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), signs(t)),
       t.changes.length ? t.changes.slice(0, 6).map(paragraph) : h("p.small", {}, "Only links or marks changed, no words."),
       t.changes.length > 6 && h("details", {}, h("summary.plain", { style: "margin-top:10px" }, many(t.changes.length - 6, "more change")), t.changes.slice(6).map(paragraph)),
       h("div.fix__acts", {},
-        t.standing === "open" && !t.unraised && !t.comments.some((c) => c.open) && h("button.button", { async onclick() { if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved."); } }, "Approve"),
+        free(t) && h("button.button", { onclick() { chosen.clear(); chosen.add(t.id); asking = true; t.checks.lacks.length ? draw() : one(t); } }, "Approve"),
+        t.standing !== "open" && h("button.button", { onclick: () => send("undo", { ids: [t.id] }) }, "Undo"),
         h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
 }
+const one = async (t) => { chosen.clear(); asking = false; if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved.", h("button", { onclick: () => send("undo", { ids: [t.id] }) }, "Undo")); };
 
 
 // ---- project ----
 
-const STATES = [["online", "Online"], ["ready", "Waits for you"], ["waiting", "Waits for Astra"], ["raising", "Gets the new design"], ["planned", "Planned"]];
+const STATES = [["online", "Online"], ["ready", "Waits for you"], ["waiting", "Waits for Astra"], ["rework", "Being reworked"], ["planned", "Planned"]];
 const LEAF = "M0 -1C.75 -.55 .75 .45 0 1C-.75 .45 -.75 -.55 0 -1Z";
 let subject = "";
 const svg = (tag, props, ...children) => {
@@ -197,7 +238,7 @@ const mine = (units) => (subject ? units.filter((u) => u.subject === subject) : 
 
 function sum(units, what = "online") {
   const t = tally(units), written = units.length - t.planned;
-  return h("div.sum", {}, h("div", {}, h("b", {}, n(t.online)), ` ${what}`), t.ready > 0 && h("div", {}, `${n(t.ready)} ${t.ready === 1 ? "waits" : "wait"} for you`), t.waiting > 0 && h("div", {}, `${n(t.waiting)} ${t.waiting === 1 ? "waits" : "wait"} for Astra`), t.raising > 0 && h("div", {}, `${n(t.raising)} ${t.raising === 1 ? "gets" : "get"} the new design`), t.planned > 0 && h("div", {}, `${n(t.planned)} planned`), !written && !t.planned && "none");
+  return h("div.sum", {}, h("div", {}, h("b", {}, n(t.online)), ` ${what}`), t.ready > 0 && h("div", {}, `${n(t.ready)} ${t.ready === 1 ? "waits" : "wait"} for you`), t.waiting > 0 && h("div", {}, `${n(t.waiting)} ${t.waiting === 1 ? "waits" : "wait"} for Astra`), t.rework > 0 && h("div", {}, `${n(t.rework)} being reworked`), t.planned > 0 && h("div", {}, `${n(t.planned)} planned`), !written && !t.planned && "none");
 }
 const share = (a, b, of) => h("div.bar", {}, h("i", { style: `width:${(a / of) * 100}%` }), h("i", { style: `width:${(b / of) * 100}%` }));
 
@@ -249,7 +290,7 @@ function tip(e) {
 // ---- going online ----
 
 function online() {
-  const yes = those("approved"), go = yes.filter((t) => t.ready), held = yes.filter((t) => !t.ready && !t.unraised), old = yes.filter((t) => t.unraised);
+  const yes = those("approved"), go = yes.filter((t) => t.ready), held = yes.filter((t) => !t.ready && !t.rests), old = yes.filter((t) => t.rests);
   const rows = (some) => some.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, t.changes ? "Correction" : KIND[t.kind])));
   const at = S.online && new Date(S.online.at).toLocaleString("en-GB", { weekday: "long", hour: "2-digit", minute: "2-digit" });
   return [
@@ -259,7 +300,7 @@ function online() {
     at && h("p.small", {}, `The site online is as of ${at}.`),
     go.length > 0 && h("section.group", { style: "margin-top:48px" }, h("header", {}, h("h2", {}, "May go now"), h("button.button.button--main", { onclick: () => copy(`Please put these online:\n${go.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`)`).join("\n")}`) }, "Copy the request")), h("div", {}, rows(go))),
     held.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Held for Astra")), h("div", {}, rows(held))),
-    old.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Get the new design first"), h("p.small", {}, "You read them again after that")), h("div", {}, rows(old))),
+    old.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Being reworked"), h("p.small", {}, "You read them again after that")), h("div", {}, rows(old))),
     !yes.length && h("p.nothing", { style: "margin-top:48px" }, "What you approve appears here."),
   ];
 }

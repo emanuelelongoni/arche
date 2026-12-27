@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { blamed, joined, onceEach } from "./prepare.mjs";
-import { Refused, Store, decide, handing, sane, standing } from "./store.mjs";
+import { Refused, Store, checks, decide, handing, sane, standing } from "./store.mjs";
 
-const text = { id: "reading:dev.a.b", mark: "m1", title: "A" };
+const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
 const at = "2026-12-26T20:00:00Z";
 const note = { text: text.id, words: "Say why.", title: "A", at, spot: { kind: "Figure", quote: "The stick", heading: "Dust" } };
 function desk(t) {
@@ -56,12 +56,26 @@ test("names cannot lead out of the folder", () => {
   assert.equal(sane("verdicts", text.id), true);
 });
 
-test("a reading without the new design can be commented on, not approved", (t) => {
-  const s = desk(t), old = { ...text, unraised: true };
+test("a text that is being reworked can be commented on, not approved", (t) => {
+  const s = desk(t), old = { ...text, rests: "It gets the new design first." };
   assert.throws(() => decide(s, old, "approve"), Refused);
   s.put("notes", "n1", note);
   decide(s, old, "back");
   assert.equal(standing(old, s.read()), "back");
+});
+
+test("a text that is not finished is approved only by an editor who was told", (t) => {
+  const s = desk(t);
+  assert.deepEqual(checks(text).lacks, []);
+  assert.equal(checks(text).lean.state, "done");
+  for (const half of [{ ...text, review: "talk" }, { ...text, lean: { claims: 2, open: 1, used: 0, bare: [] } }, { ...text, lean: { claims: 0, open: 0, used: 2, bare: [{ id: "a.b", title: "Zorn" }] } }]) {
+    assert.equal(checks(half).lacks.length, 1);
+    assert.throws(() => decide(s, half, "approve"), Refused);
+    decide(s, half, "approve", { sure: true });
+    assert.equal(standing(half, s.read()), "approved");
+    s.drop("verdicts", text.id);
+  }
+  assert.equal(checks({ ...text, lean: { claims: 0, open: 0, used: 0, bare: [] } }).lean.state, "none");
 });
 
 test("what Claude gets holds everything once", (t) => {

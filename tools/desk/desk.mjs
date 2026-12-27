@@ -9,7 +9,7 @@ import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blamed, build, count, gather, made, open as pullRequests, ready } from "./prepare.mjs";
-import { Refused, Store, comments, decide, handing, sane, standing } from "./store.mjs";
+import { checks, Refused, Store, comments, decide, handing, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
 const own = Number(process.env.DESK_PORT ?? 4600);
@@ -47,11 +47,11 @@ function page(path) {
   const text = list.texts.find((t) => t.path === here) ?? null;
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
   if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
-  const line = list.texts.filter((t) => t.ready === text.ready && !t.draft === !text.draft && !t.unraised === !text.unraised), at = line.indexOf(text);
+  const line = list.texts.filter((t) => t.ready === text.ready && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {
-    made: live.made, text: { ...text, standing: standing(text, kept) }, comments: comments(text.id, kept),
+    made: live.made, text: { ...text, standing: standing(text, kept), checks: checks(text) }, comments: comments(text.id, kept),
     next: short([...line.slice(at + 1), ...line.slice(0, at)].find(open)), before: short(line.slice(0, at).findLast(open)),
     left: line.filter((t) => t === text || open(t)).length,
   };
@@ -211,10 +211,10 @@ const deeds = {
   refresh: () => void refresh(),
   auto({ on }) { on ? rmSync(BY_HAND, { force: true }) : writeFileSync(BY_HAND, ""); tell("job"); if (on) look(); },
   /** `texts` holds the id and the mark of each text as it was read. The desk may have fetched a newer one meanwhile. */
-  verdict({ texts, verdict }) {
+  verdict({ texts, verdict, sure = false }) {
     const now = texts.map(({ id, mark }) => ({ ...text(id), read: mark }));
     if (now.some((t) => t.read !== t.mark)) throw new Refused("This text has changed while you read it. Load the page again.");
-    now.forEach((t) => decide(store, t, verdict));
+    now.forEach((t) => decide(store, t, verdict, { sure }));
   },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
   comment({ name, words, text: id = null, mark = null, path, title, spot }) {
@@ -250,7 +250,7 @@ async function api(req, res, url) {
   const name = url.pathname.slice("/_desk/api/".length);
   if (req.method === "GET") {
     const kept = name === "events" ? null : store.read();
-    if (name === "state") return json(res, { ...list, texts: list.texts.map((t) => ({ ...t, standing: standing(t, kept), comments: comments(t.id, kept) })), tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+    if (name === "state") return json(res, { ...list, texts: list.texts.map((t) => ({ ...t, checks: checks(t), standing: standing(t, kept), comments: comments(t.id, kept) })), tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
     if (name === "page") return json(res, page(url.searchParams.get("path") ?? "/"));
     if (name === "events") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });

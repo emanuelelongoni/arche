@@ -108,10 +108,13 @@ for p in json.loads(subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?sta
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}
 held = {}
+refs = {p[end]["ref"] for p in pulls.values() for end in ("head", "base")}
+if refs:
+    git("fetch", "-q", "origin", *[f"+refs/heads/{r}:refs/remotes/origin/{r}" for r in sorted(refs)])
 for n, p in pulls.items():
-    git("fetch", "-q", "origin", p["head"]["ref"])
-    base = git("merge-base", "FETCH_HEAD", f"origin/{p['base']['ref']}").strip()
-    for f in git("diff", "--name-only", "--diff-filter=A", base, "FETCH_HEAD").split("\n"):
+    head = f"origin/{p['head']['ref']}"
+    base = git("merge-base", head, f"origin/{p['base']['ref']}").strip()
+    for f in git("diff", "--name-only", "--diff-filter=A", base, head).split("\n"):
         held.setdefault(f, n)
 
 
@@ -126,12 +129,49 @@ def review(unit):
     return "read" if fresh else "changed"
 
 
-def unproved(files):
-    return sum(len(re.findall(r"^\s+status: open\b", here.read(f), re.M)) for f in files if f.endswith((".yaml", ".json")))
+# ---- what Lean has checked ----
+
+certified, proofs_of = set(), collections.defaultdict(list)  # atoms with a certificate of their own; statement: its proofs
+kind_of = {}
+for name, path in here.atoms.items():
+    body = here.read(path)
+    kind_of[name] = astra_work.field("kind", body)
+    if re.search(r"^lean:", body, re.M):
+        certified.add(name)
+    if aim := astra_work.target_of(body):
+        proofs_of[aim].append(name)
 
 
-# The owner reads a reading only once it has the new design; whoever gives it that writes `raised: <day>` in its front matter.
+def lean(files):
+    """What the text itself claims and what it takes from the library, each with and without a certificate."""
+    own = [here.read(f) for f in files if f.endswith((".yaml", ".json"))]
+    claims = sum(len(re.findall(r"^\s+status: certified\b", t, re.M)) for t in own)
+    claims += sum(len(json.loads(here.read(f))) for f in files if "/certificates/" in f)
+    names = {w for f in files if not f.endswith(".svg") for w in re.findall(r"[a-z][\w-]*(?:\.[\w-]+)+", here.read(f))}
+    used = {n for n in names if kind_of.get(n) in ("statement", "refuted", "proof")}
+    sure = {n for n in used if n in certified or any(p in certified for p in proofs_of[n])}
+    return {"claims": claims, "open": sum(len(re.findall(r"^\s+status: open\b", t, re.M)) for t in own),
+            "used": len(used), "bare": [{"id": n, "title": title_of(None, n)} for n in sorted(used - sure)]}
+
+
+# ---- what rests while it is reworked ----
+
 unraised = {u for u in present if u.startswith("reading:") and not re.search(r"^raised: *\S", here.read(here.parts(u)[0]).split("\n---", 1)[0], re.M)}
+rests = dict.fromkeys(unraised, "This reading gets the new design first.")
+listed = Path("tools/desk/resting.yaml")
+for entry in yaml.safe_load(listed.read_text()) or [] if listed.exists() else []:
+    for name in entry["texts"]:
+        rests |= {u: entry["why"] for u in present if (u.startswith(name[:-1]) if name.endswith("*") else u == name)}
+
+
+def files_of(units):
+    """The files of a text, with the list of certificates that a page above the inquiries keeps beside it."""
+    files = [f for u in units for f in here.parts(u)]
+    beside = [f"{astra.KINDS[k]}/certificates/{n}.json" for k, n in (u.split(":") for u in units)]
+    return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
+
+
+
 texts = []
 for unit in present:
     kind, name = unit.split(":")
@@ -144,14 +184,15 @@ for unit in present:
     parts = here.parts(unit)
     states = [review(u) for u in [unit, *also]]
     state = next(s for s in ("unread", "reading", "talk", "changed", "read") if s in states)
-    left = unproved(parts + [f for u in also for f in here.parts(u)])
+    proved = lean(files_of([unit, *also]))
+    left = proved["open"]
     claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(parts[0], name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
-        "review": state, "left": left, "unraised": unit in unraised,
-        "ready": state == "read" and not left and held.get(parts[0]) not in drafts and unit not in unraised,
+        "review": state, "lean": proved, "rests": rests.get(unit),
+        "ready": state == "read" and not left and held.get(parts[0]) not in drafts and unit not in rests,
         "said": claim.get("said") if claim else None, "pull": held.get(parts[0]), "draft": held.get(parts[0]) in drafts,
     })
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
@@ -187,16 +228,17 @@ for unit in present:
     if here.files[path] == online.files.get(online.parts(unit)[0]):
         continue
     subject, _, address = place(kind, name)
-    state = review(unit)
+    also = [f"drills:{name}"] if f"drills:{name}" in present else []
+    state, proved = review(unit), lean(files_of([unit, *also]))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
-                  "mark": present[unit][:10], "review": state, "left": 0, "unraised": unit in unraised,
-                  "ready": state == "read" and unit not in unraised, "said": (latest.get(unit) or {}).get("said"),
+                  "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
+                  "ready": state == "read" and not proved["open"] and unit not in rests, "said": (latest.get(unit) or {}).get("said"),
                   "pull": None, "changes": changes(path)})
 
 
 # ---- every unit of the plan, on its level ----
 
-waits = {t["id"]: "ready" if t["ready"] else "raising" if t["unraised"] else "waiting" for t in texts if "changes" not in t}
+waits = {t["id"]: "ready" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
 
 
 def level(kind, planned):
@@ -251,7 +293,7 @@ out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({
     "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
     "texts": texts,
-    "unraised": sorted(unraised),
+    "rests": rests,
     "levels": by_level,
     "atoms": {"online": atoms_of(online), "written": atoms_of(here)},
     "online": {"sha": git("rev-parse", "--short", ONLINE).strip(), "at": git("log", "-1", "--format=%cI", ONLINE).strip()},
@@ -262,6 +304,6 @@ out.write_text(json.dumps({
     "pulls": [{"n": n, "title": re.sub(r"\s*\((?:waits?|open|sample|do not)[^)]*\)", "", p["title"]), "url": p["html_url"],
                "texts": sum(t["pull"] == n for t in texts), "ready": sum(t["pull"] == n and t["ready"] for t in texts)} for n, p in sorted(pulls.items(), reverse=True)],
 }))
-print(collections.Counter((t["kind"], t["review"], bool(t["left"])) for t in texts))
+print(collections.Counter((t["kind"], t["review"], bool(t["lean"]["open"])) for t in texts))
 for one in by_level:
     print(one["n"], one["name"], dict(collections.Counter(u["state"] for u in one["units"])))

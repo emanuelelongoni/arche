@@ -111,7 +111,7 @@ There is only one such table in each class. If two of them differ by the differe
 
 So when we said that the friends around [the lamp](/read/dev.top.sheaves.exact.around-the-lamp) are like the corners of a tower, it was more than a likeness. Both are the same calculation for the same pattern, a triangle that is not filled.
 
-Filled triangles belong to other covers, and each of them can only make the group smaller.
+In other covers some triangles are filled. A filled triangle can make the group smaller, and never larger.
 
 ::live top-sheaves/own-pattern
 

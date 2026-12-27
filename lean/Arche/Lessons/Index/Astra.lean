@@ -271,6 +271,7 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Choices
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Perp
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Squares
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Universal
+import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber3.Plane
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms1.Residual
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms1.Smooth
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms1.Triangular

@@ -580,7 +580,7 @@ export function NextLine() {
       const d = await data().catch(() => null);
       if (!d || gone) return;
       const log = answers();
-      const b = beliefOf(d, log, s, Date.now(), QUICK);
+      const b = beliefOf(d, log, s);
       const [i] = choose(d, b, log, s, Date.now());
       set({ r: i === undefined ? null : d.readings[i], back: due(d, b, log, Date.now(), i).length });
     };

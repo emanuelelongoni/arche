@@ -6,6 +6,7 @@ commission: the reading "why-there-only-one-alternating" of the inquiry "determi
 checks: dev.lin.det.unique.twenty-seven-terms/checks/
 mathematics: dev.lin.det.unique.twenty-seven-terms/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

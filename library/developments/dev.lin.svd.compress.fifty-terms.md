@@ -6,6 +6,7 @@ commission: the reading "how-well-can-matrix-compressed" of the inquiry "svd" in
 checks: dev.lin.svd.compress.fifty-terms/checks/
 mathematics: dev.lin.svd.compress.fifty-terms/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

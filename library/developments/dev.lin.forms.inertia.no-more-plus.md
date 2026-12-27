@@ -6,6 +6,7 @@ commission: the reading "what-signs-real-form-mean" of the inquiry "quadratic" i
 checks: dev.lin.forms.inertia.no-more-plus/checks/
 mathematics: dev.lin.forms.inertia.no-more-plus/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

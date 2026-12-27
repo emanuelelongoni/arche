@@ -12,6 +12,9 @@ import { after, axes, axisOf, below, flip as flipped, normal as normalMatrix, pu
 import { system } from "../../components/study/hands/lin-spectral/tests3.ts";
 import { eigen, send as sendBy, singular, unit } from "../../components/study/hands/lin-svd/plane.ts";
 import { apart, guess, keep, normal as normalNumbers, polar, terms } from "../../components/study/hands/lin-svd/table.ts";
+import { fromLosses, left, losses, oddTwice, pairs } from "../../components/study/hands/lin-canonical/chains.ts";
+import { area as wholeArea, blocks, jordan, least, parts as fourParts } from "../../components/study/hands/lin-canonical/forms.ts";
+import { SIX, complement, many, minimal, name as nameOf, own as ownPolynomial } from "../../components/study/hands/lin-canonical/two.ts";
 import { angles, characteristic, common, companion, cut, inBasis, roots, shortest, side, sum as sideSum, type P } from "../../components/study/hands/lin-tensors/tables.ts";
 import { LONG, along, apply, best, by, cost, det, dot, mean, num, perp, split, tests, type Gram } from "../../components/study/hands/lin-nearest/right.ts";
 
@@ -378,5 +381,44 @@ test("two whole numbers have a common divisor, and a cut keeps the angles", () =
     for (const p of pieces) close(angles(p.map((x) => x.at)).reduce((a, b) => a + b, 0), (p.length - 2) * 180);
     const size = (p: P[]) => Math.abs(p.reduce((s, x, i) => s + x[0] * p[(i + 1) % p.length][1] - x[1] * p[(i + 1) % p.length][0], 0)) / 2;
     close(pieces.reduce((s, p) => s + size(p.map((x) => x.at)), 0), size(t));
+  }
+});
+
+test("ranks count chains, and the two tests for a square root agree", () => {
+  for (const l of all(5, upTo(6)) as number[][]) {
+    if (l.some((x, i) => i && x > l[i - 1])) continue;
+    const c = losses(upTo(8).map((k) => left(l, k)));
+    assert.deepEqual(fromLosses(c), l.filter(Boolean));
+    assert.equal(pairs(l).every((p) => p.fits), oddTwice(c) === 0);
+    // The square of the joined chains has the chains from which they were made.
+    if (oddTwice(c) === 0) assert.deepEqual(upTo(7).map((k) => left(pairs(l).map((p) => p.long + p.short), 2 * k)), upTo(7).map((k) => left(l, k)));
+  }
+});
+
+test("the six names are found, with 168 matrices, and a largest piece has a complement", () => {
+  assert.deepEqual(SIX.map(many), [24, 24, 56, 42, 21, 1]);
+  for (const l of all(9, [0, 1]) as number[][]) {
+    const T = [0, 3, 6].map((i) => l.slice(i, i + 3));
+    const names = nameOf(T);
+    assert.equal(names.reduce((s, c) => s + c.length - 1, 0), 3);
+    assert.deepEqual(names.at(-1), minimal(T));
+    for (const v of [[1, 0, 0], [0, 1, 1], [1, 1, 1]]) if (ownPolynomial(T, v).length === minimal(T).length) assert.ok(complement(T, v));
+  }
+  const T = [[0, 0, 0], [1, 0, 0], [0, 0, 0]];
+  assert.equal(complement(T, [0, 1, 0]), null);
+  assert.ok(complement(T, [0, 0, 1]));
+});
+
+test("a triangular matrix has its blocks, whole areas a least size, and a solution its four values", () => {
+  assert.deepEqual(blocks([[2, 1, 1], [0, 2, 0], [0, 0, 2]]), [{ value: 2, ranks: [3, 1, 0, 0], sizes: [2, 1] }]);
+  assert.deepEqual(jordan(blocks([[1, 5, -7], [0, 1, 4], [0, 0, 3]])), [[1, 0, 0], [1, 1, 0], [0, 0, 3]]);
+  assert.deepEqual(jordan(blocks([[1, 0, 0], [0, 1, 0], [0, 0, 1]])), [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
+  assert.deepEqual([[[0, -5], [1, 0]], [[-1, -3], [2, 1]], [[1, -2], [3, -1]]].map(least), [{ value: 1, sure: true }, { value: 2, sure: true }, { value: 2, sure: true }]);
+  assert.deepEqual(least([[1, 2], [2, 1]]), { value: 0, sure: true });
+  assert.deepEqual(least([[0, 5], [2, 0]]), { value: 2, sure: false });
+  for (const [a, b, c, d, x, y] of some(all(6, [-2, 0, 1, 3]), 97) as number[][]) assert.equal(wholeArea([[a, b], [c, d]], x, y), x * (c * x + d * y) - y * (a * x + b * y) || 0);
+  for (const y of some(all(4, [-3, 0, 1, 2]), 5) as number[][]) {
+    const [a, b, c, d] = fourParts(y);
+    [a + b + c, a - b + d, a + b - c, a - b - d].forEach((v, i) => close(v, y[i]));
   }
 });

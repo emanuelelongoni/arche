@@ -6,6 +6,7 @@ commission: the reading "how-many-products-tensor-need" of the inquiry "tensors"
 checks: dev.lin.tensors.rank.tables-for-adding/checks/
 mathematics: dev.lin.tensors.rank.tables-for-adding/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One of infinitely many
+  ask: 'Two real matrices are similar over $\mathbb{C}$. How does one get a real change of basis from a complex one?'
+  say: 'Write $P = X + iY$. Every $X + rY$ with real $r$ also satisfies the equation $AP = PB$. The polynomial $\det(X + zY)$ is not $0$ at $z = i$, so
+    it has only finitely many roots. Any other real $r$ gives an invertible matrix.'
+- part: Not enough numbers
+  ask: 'What goes wrong with this proof over a small field?'
+  say: 'It needs a number of the field that is not a root of a certain polynomial. Over a finite field all numbers may be roots, although the polynomial
+    is not the zero polynomial. The theorem is still true, but it needs another proof.'
+- part: Ranks do not see the field
+  ask: 'Why are two matrices over $K$ that are similar over a larger field $L$ also similar over $K$?'
+  say: 'The ranks of $h(A)$ for all polynomials $h$ over $K$ decide whether two matrices of the same size are similar over $K$, because they determine the
+    list of the cyclic pieces. And a matrix has the same rank in both fields.'
+- part: 'A gift: the transpose'
+  ask: 'Why is every square matrix over a field similar to its transpose?'
+  say: 'For every polynomial $h$ the matrix $h(A^{\mathsf T})$ is the transpose of $h(A)$, and so has the same rank. These ranks decide. There is even an
+    invertible symmetric matrix $S$ with $SA = A^{\mathsf T}S$.'
+- part: Fewer numbers than a field
+  ask: 'How can one see that two whole matrices that are similar over $\mathbb{Q}$ are not similar over the integers?'
+  say: 'If $Q$ and $Q^{-1}$ have whole entries, then $\det Q = \pm 1$. So the areas $\det(v, Av)$ for whole vectors $v$ are the same numbers up to sign
+    for both matrices. If one matrix gives the area $1$ and the other gives neither $1$ nor $-1$, there is no such $Q$.'

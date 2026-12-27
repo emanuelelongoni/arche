@@ -6,6 +6,7 @@ commission: the reading "why-has-area-sign" of the inquiry "determinant" in docs
 checks: dev.lin.det.sign.two-squares/checks/
 mathematics: dev.lin.det.sign.two-squares/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

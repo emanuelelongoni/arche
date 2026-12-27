@@ -6,6 +6,7 @@ commission: the reading "what-form-say-without-lengths" of the inquiry "nearest"
 checks: dev.lin.nearest.form.perpendicular-to-itself/checks/
 mathematics: dev.lin.nearest.form.perpendicular-to-itself/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-tensor-product-do-to-maps" of the inquiry "tensors
 checks: dev.lin.tensors.side.roots-that-add/checks/
 mathematics: dev.lin.tensors.side.roots-that-add/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-changes-over-ring" of the inquiry "tensors" in doc
 checks: dev.lin.tensors.rings.cube-and-tetrahedron/checks/
 mathematics: dev.lin.tensors.rings.cube-and-tetrahedron/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

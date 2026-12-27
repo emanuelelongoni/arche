@@ -6,6 +6,7 @@ commission: the reading "what-gram-schmidt-s-procedure" of the inquiry "nearest"
 checks: dev.lin.nearest.steps.parabola-and-lines/checks/
 mathematics: dev.lin.nearest.steps.parabola-and-lines/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

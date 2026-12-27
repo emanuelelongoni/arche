@@ -6,6 +6,7 @@ commission: the reading "what-does-positivity-add" of the inquiry "nearest" in d
 checks: dev.lin.nearest.length.at-most-three/checks/
 mathematics: dev.lin.nearest.length.at-most-three/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

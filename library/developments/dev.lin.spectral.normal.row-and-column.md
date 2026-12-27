@@ -6,6 +6,7 @@ commission: the reading "which-complex-operators-have-orthonormal" of the inquir
 checks: dev.lin.spectral.normal.row-and-column/checks/
 mathematics: dev.lin.spectral.normal.row-and-column/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

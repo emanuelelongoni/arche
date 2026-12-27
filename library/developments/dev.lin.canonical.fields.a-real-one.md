@@ -5,6 +5,8 @@ status: draft
 commission: the reading "can-larger-field-make-similar" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.fields.a-real-one/checks/
 mathematics: dev.lin.canonical.fields.a-real-one/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -32,11 +34,19 @@ The determinant is made from the entries by adding and multiplying. So $f$ is a 
 
 So two real matrices that are similar over $\mathbb{C}$ are similar over $\mathbb{R}$. We have not found $r$, but nearly every real number will do.
 
+Choose $X$ and $Y$ yourself, and look for bad numbers $r$.
+
+::live lin-canonical/own-mix
+
 ## Not enough numbers
 
 Does this work for every field $K$ and a larger field $L$? The proof needs a number in $K$ that is not one of finitely many roots. If $K$ is finite, there may be none.
 
 Take [the field with four elements][^four] $L = \{0, 1, \omega, \omega + 1\}$ with $\omega^2 = \omega + 1$. It contains the field $K = \{0, 1\}$. Let $P$ have $1, \omega, \omega^2$ on the diagonal and zeros elsewhere. It is invertible.
+
+:::aloud
+$\omega$ | omega
+:::
 
 [^four]: Here $1 + 1 = 0$. So $\omega^3 = \omega^2 + \omega = 1$. The number $\omega$ satisfies $t^2 + t + 1 = 0$, which has no solution in $K$.
 
@@ -156,6 +166,10 @@ With $A$ the vector $(1, 0)$ gives the area $1$. But $2x^2 + 2xy + 3y^2 = x^2 + 
 *If a change of basis over a larger field makes two matrices the same, there is also one over the smaller field. From the rational numbers to the integers this is false.*
 
 ::drills integers
+
+Test whole matrices of your own.
+
+::live lin-canonical/own-areas
 
 :::write whole-proof proof | A real one
 Let $A$ and $B$ be real $n$ by $n$ matrices, and let $AP = PB$ with an invertible complex matrix $P$. Prove without looking back that $AR = RB$ for an invertible real matrix $R$.

@@ -6,6 +6,7 @@ commission: the reading "what-orthogonal-map-look-like" of the inquiry "spectral
 checks: dev.lin.spectral.orthogonal.two-turns/checks/
 mathematics: dev.lin.spectral.orthogonal.two-turns/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

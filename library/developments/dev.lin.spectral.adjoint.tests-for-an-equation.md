@@ -6,6 +6,7 @@ commission: the reading "what-adjoint-operator" of the inquiry "spectral" in doc
 checks: dev.lin.spectral.adjoint.tests-for-an-equation/checks/
 mathematics: dev.lin.spectral.adjoint.tests-for-an-equation/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

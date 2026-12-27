@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-numbers-name-operator" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.jordan.one-tiny-entry/checks/
 mathematics: dev.lin.canonical.jordan.one-tiny-entry/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -13,6 +15,10 @@ Here is a matrix for each real number $\varepsilon$:
 $$S_\varepsilon = \begin{pmatrix} 1 & \varepsilon \\ 0 & 1 \end{pmatrix}$$
 
 Take $\varepsilon = 1$, then $\varepsilon = \frac{1}{10}$, then $\varepsilon = 10^{-100}$, and at last $\varepsilon = 0$. Two matrices are [similar][^similar] if they describe the same operator in two bases.
+
+:::aloud
+$S_\varepsilon$ | S epsilon
+:::
 
 [^similar]: $A$ and $B$ are similar if $B = P^{-1}AP$ for an invertible matrix $P$. The columns of $P$ are the new basis: [What does a matrix know about a map?](/read/dev.lin.bases.matrix.two-tables)
 
@@ -79,6 +85,10 @@ So the blocks are determined by $T$ up to their order.
 
 ::drills blocks
 
+Take a matrix of your own, and see when its form jumps.
+
+::live lin-canonical/own-form
+
 ## Are two polynomials enough?
 
 Ranks of powers are many numbers. Perhaps one can do with less. The characteristic polynomial $\chi$ knows how often each eigenvalue occurs. The minimal polynomial $\mu$ knows the size of the largest block, because $(T - \lambda)^k$ is $0$ on the piece of $\lambda$ exactly if no block there is larger than $k$. The two matrices $S_0$ and $S_1$ have the same $\chi$, but $\mu$ tells them apart.
@@ -124,6 +134,10 @@ The numbers on the diagonal are the eigenvalues. Change them a little so that th
 :::
 
 [Every complex matrix is similar to one with $0$ below the diagonal.](/read/dev.lin.invariant.flag.point-line-plane) The change of basis stays fixed, and if one goes back with it, a small change remains a small one. So near every matrix there are matrices that have only blocks of size one. A block of size two can disappear when the last digit is rounded. The Jordan form answers an exact question about an exact matrix. It is a tool for proofs more than for calculations with rounded numbers.
+
+Watch how a block of size two arises, and how it disappears.
+
+::live lin-canonical/own-merge
 
 :::write whole-proof proof | Ranks decide
 Let $A$ and $B$ be complex matrices of the same size, and suppose that $\operatorname{rank}(A - \lambda)^k = \operatorname{rank}(B - \lambda)^k$ for every complex number $\lambda$ and every $k \ge 1$. Prove without looking back that $A$ and $B$ are similar. You may use that a nilpotent operator has a basis made of chains, and that the space splits into one piece for each eigenvalue.

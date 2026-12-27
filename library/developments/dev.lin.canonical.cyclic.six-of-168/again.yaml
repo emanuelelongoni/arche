@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A piece with one vector
+  ask: 'How does one name a piece of an operator without any eigenvalue?'
+  say: 'Move one vector $v \ne 0$ until $T^dv$ is a combination of the vectors before it. The coefficients give a monic polynomial $f$ with $f(T)v = 0$.
+    The vectors $v, Tv, \dots, T^{d-1}v$ span a kept subspace, and there the matrix of $T$ is known from $f$ alone.'
+- part: A tempting cut
+  ask: 'The minimal polynomial is a power of one irreducible $p$. Why is the kernel of $p(T)$ the wrong place to begin?'
+  say: 'It may have no complement that $T$ keeps. For one cyclic vector with the polynomial $(t^2 + 1)^2$ over $\mathbb{R}$, every kept plane is the kernel
+    of $T^2 + 1$ itself. So one has to begin with a largest piece.'
+- part: The longest first
+  ask: 'Which cyclic piece can always be split off, and how does one find its complement?'
+  say: 'The piece of a vector $v$ that needs the whole minimal polynomial, of degree $d$. A linear function that sees only $T^{d-1}v$ among the vectors
+    $v, \dots, T^{d-1}v$ gives the complement: all vectors whose whole path it does not see. Only $d$ conditions count, because the higher powers of $T$
+    are combinations of $1, \dots, T^{d-1}$.'
+- part: A name for every operator
+  ask: 'What is the name of an operator on a space of finite dimension that is not $0$, over any field?'
+  say: 'The list of monic polynomials $f_1, \dots, f_k$ of its cyclic pieces, of positive degree, each a divisor of the next. There is exactly one such
+    list, and the ranks of powers $p(T)^e$ determine it. The last polynomial is the minimal one, and the product is the characteristic one. Two matrices
+    are similar exactly if their lists agree.'
+- part: The six
+  ask: 'Why do the $168$ invertible matrices of size three with entries modulo $2$ fall into six classes?'
+  say: 'The degrees of the list add up to $3$, each polynomial divides the next, and $0$ is not a root. There are four lists with one polynomial, one list
+    with two and one with three. No matrix has to be looked at.'

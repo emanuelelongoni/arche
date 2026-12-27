@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A number that jumps
+  ask: 'The entry $\varepsilon$ above the diagonal of $\begin{pmatrix} 1 & \varepsilon \\ 0 & 1 \end{pmatrix}$ becomes smaller and smaller. When does the
+    operator become another one?'
+  say: 'Only at $\varepsilon = 0$. For all other $\varepsilon$ a longer or shorter first basis vector turns the entry into $1$, so these matrices are similar.
+    The rank of $S_\varepsilon - 1$ is $1$ for them and $0$ for the identity. A rank jumps.'
+- part: Taking an operator apart
+  ask: 'From which two facts does one get the Jordan form, and what determines the blocks?'
+  say: 'If the characteristic polynomial splits into factors of degree one, the space splits into one piece for each eigenvalue $\lambda$. On each piece
+    $T - \lambda$ is nilpotent and has a basis of chains, and each chain gives a block. The ranks of the powers of $T - \lambda$ for all $\lambda$ determine
+    the sizes.'
+- part: Are two polynomials enough?
+  ask: 'For which sizes do the characteristic and the minimal polynomial decide whether two matrices are similar?'
+  say: 'Up to size three, over every field. For size four they do not: with the one eigenvalue $0$ the sizes $2, 2$ and $2, 1, 1$ give the same two polynomials
+    $t^4$ and $t^2$, but the ranks are $2$ and $1$. The minimal polynomial sees only the largest block.'
+- part: A form that no computer can round
+  ask: 'Why can one not find the Jordan form of a complex matrix whose entries are known only up to a small error?'
+  say: 'As near as one likes to every complex matrix there are matrices with a basis of eigenvectors. One makes the matrix triangular and changes the diagonal
+    a little, so that all eigenvalues are different. So a block of size two can disappear with the last digit.'

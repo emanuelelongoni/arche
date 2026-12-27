@@ -6,6 +6,7 @@ commission: the reading "how-form-made-diagonal" of the inquiry "quadratic" in d
 checks: dev.lin.forms.diagonal.table-of-squares/checks/
 mathematics: dev.lin.forms.diagonal.table-of-squares/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

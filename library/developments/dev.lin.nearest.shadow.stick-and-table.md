@@ -6,6 +6,7 @@ commission: the reading "how-shadow-vector-computed" of the inquiry "nearest" in
 checks: dev.lin.nearest.shadow.stick-and-table/checks/
 mathematics: dev.lin.nearest.shadow.stick-and-table/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

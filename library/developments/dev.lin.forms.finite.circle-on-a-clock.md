@@ -6,6 +6,7 @@ commission: the reading "what-forms-over-finite-field" of the inquiry "quadratic
 checks: dev.lin.forms.finite.circle-on-a-clock/checks/
 mathematics: dev.lin.forms.finite.circle-on-a-clock/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

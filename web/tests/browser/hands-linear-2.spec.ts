@@ -112,3 +112,39 @@ test("a map is taken apart in two steps, and the nearest cross is found", async 
   for (let i = 0; i < 13; i++) await slider(p, "Turn the cross Q").press("ArrowLeft");
   await expect(p.locator(".big")).toContainText("nothing is nearer");
 });
+
+test("a rule for tensors is tested, and a table falls into products", async ({ page }) => {
+  await open(page, at("tensors.universal.place-for-pairs"));
+  const p = plate(page, 1);
+  await expect(p.locator(".big")).toContainText("One tensor, two values");
+  await take(p, "area with a sign");
+  await expect(p.locator(".big")).toContainText("always");
+  await open(page, at("tensors.rank.tables-for-adding"));
+  await expect(plate(page).locator(".big")).toContainText("Two products");
+  await slider(plate(page), "Row 1, column 1").press("ArrowRight");
+  await expect(plate(page).locator(".big")).toContainText("Three products");
+});
+
+test("ranks are judged, and the six matrices are collected", async ({ page }) => {
+  await open(page, at("canonical.chains.impossible-ranks"));
+  const p = plate(page, 1);
+  await expect(p.locator(".big")).toContainText("lengths 4 and 3");
+  await take(p, "7, 5, 2, 0, 0");
+  await expect(p.locator(".big")).toHaveText("No.");
+  await open(page, at("canonical.cyclic.six-of-168"));
+  const q = plate(page, 1);
+  await take(q, "a shear");
+  await take(q, "the identity");
+  await expect(q).toContainText("You have met 3 of the six");
+});
+
+test("four derivatives bring a function back", async ({ page }) => {
+  await open(page, at("canonical.primary.four-derivatives"));
+  const p = plate(page, 1);
+  const first = await p.locator(".big").innerText();
+  const press = p.getByRole("button", { name: "Take the derivative" });
+  await press.click();
+  await expect(p.locator(".big")).not.toHaveText(first);
+  for (let i = 0; i < 3; i++) await press.click();
+  expect(await p.locator(".big").innerText()).toBe(first);
+});

@@ -6,6 +6,7 @@ commission: the reading "how-map-become-tensor" of the inquiry "tensors" in docs
 checks: dev.lin.tensors.maps.in-and-out/checks/
 mathematics: dev.lin.tensors.maps.in-and-out/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

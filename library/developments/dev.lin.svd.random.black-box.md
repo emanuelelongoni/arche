@@ -6,6 +6,7 @@ commission: the reading "can-few-products-show-matrix" of the inquiry "svd" in d
 checks: dev.lin.svd.random.black-box/checks/
 mathematics: dev.lin.svd.random.black-box/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

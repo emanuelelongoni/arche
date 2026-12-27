@@ -6,6 +6,7 @@ commission: the reading "what-remains-when-dimension-infinite" of the inquiry "s
 checks: dev.lin.spectral.infinite.one-entry-for-each-number/checks/
 mathematics: dev.lin.spectral.infinite.one-entry-for-each-number/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

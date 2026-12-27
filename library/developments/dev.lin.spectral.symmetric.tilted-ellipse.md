@@ -6,6 +6,7 @@ commission: the reading "why-has-symmetric-matrix-orthonormal" of the inquiry "s
 checks: dev.lin.spectral.symmetric.tilted-ellipse/checks/
 mathematics: dev.lin.spectral.symmetric.tilted-ellipse/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

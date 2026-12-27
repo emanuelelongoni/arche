@@ -6,6 +6,7 @@ commission: the reading "what-map-do-to-volume" of the inquiry "determinant" in 
 checks: dev.lin.det.maps.same-factor/checks/
 mathematics: dev.lin.det.maps.same-factor/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

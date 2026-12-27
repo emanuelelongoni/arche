@@ -6,6 +6,7 @@ commission: the reading "how-turning-stretching-told-apart" of the inquiry "svd"
 checks: dev.lin.svd.polar.hidden-turn/checks/
 mathematics: dev.lin.svd.polar.hidden-turn/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

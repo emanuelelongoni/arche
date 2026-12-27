@@ -6,6 +6,7 @@ commission: the reading "which-solution-best-when-none" of the inquiry "nearest"
 checks: dev.lin.nearest.best.three-points/checks/
 mathematics: dev.lin.nearest.best.three-points/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-operators-have-square-roots" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.squares.a-few-zeros/checks/
 mathematics: dev.lin.canonical.squares.a-few-zeros/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -65,6 +67,10 @@ But is it allowed to argue like this? If $S^2 = T$, then the chains of $S$ fall 
 
 ::drills pairs
 
+Join some chains of your own. How far does the trick with the zeros go?
+
+::live lin-canonical/own-halves show=pairs
+
 ## A test without chains
 
 To use this test, one needs the lengths of the chains. One can put them in order and try to pair neighbours. Can one also see directly from the ranks whether there is a root? Let $T$ be an operator on a space of finite dimension, and let
@@ -90,6 +96,10 @@ Now the other direction, for a nilpotent $T$. Let its falls be $c_1 \ge c_2 \ge 
 A list of falls that do not grow and end in $0$ belongs to a nilpotent operator $R$: for each $j$ take $a_j - a_{j+1}$ chains of length exactly $j$. Then there are $a_j$ chains of length at least $j$, and the dimension is the sum of all $a_j$, which is the sum of all $c_j$. This is also the dimension of the space of $T$, because the ranks of the powers of $T$ end at $0$. The falls of $R^2$ are the $c_j$. So for nilpotent $T$ the operators $R^2$ and $T$ have chains of the same lengths. Then $T = PR^2P^{-1} = (PRP^{-1})^2$ is a square.
 
 ::drills falls
+
+Look at the same chains once more, now only through their ranks.
+
+::live lin-canonical/own-halves show=falls
 
 ## Where one may divide
 

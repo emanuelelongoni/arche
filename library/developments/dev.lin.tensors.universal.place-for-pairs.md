@@ -6,6 +6,7 @@ commission: the reading "what-tensor" of the inquiry "tensors" in docs/proposals
 checks: dev.lin.tensors.universal.place-for-pairs/checks/
 mathematics: dev.lin.tensors.universal.place-for-pairs/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

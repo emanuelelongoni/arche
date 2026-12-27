@@ -5,6 +5,8 @@ status: draft
 commission: the reading "there-normal-form-over-every" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.cyclic.six-of-168/checks/
 mathematics: dev.lin.canonical.cyclic.six-of-168/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -81,6 +83,11 @@ Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K
 $$f_1 \mid f_2 \mid \cdots \mid f_k = \mu_T, \qquad f_1 \ne 1 .$$
 :::
 
+:::aloud
+$C(f)$ | C of f, or: the companion matrix of f
+$f_1 \mid f_2$ | f one divides f two
+:::
+
 :::pause
 How does (b) follow from (a), and why does each polynomial divide the next?
 +++
@@ -88,6 +95,10 @@ Split off $U$ with the polynomial $\mu_T$, and go on with $T$ on $W$. The minima
 :::
 
 ::drills pieces
+
+Take a matrix and a vector of your own, modulo $2$. When does the piece of the vector have a complement that is kept?
+
+::live lin-canonical/own-class show=path
 
 ## A name for every operator
 
@@ -128,6 +139,10 @@ These are six. And they are really different: the characteristic polynomials are
 *Two of the six have no eigenvalue in the field.* And $t^3 + 1 = (t + 1)(t^2 + t + 1)$ has only one root there, because $t^2 + t + 1$ has none. So three of the six have no Jordan form over this field.
 
 ::drills classes
+
+Find all six yourself.
+
+::live lin-canonical/own-class show=six
 
 :::write whole-proof proof | A complement for the largest piece
 Let $T$ be an operator on a space $V$ of finite dimension over a field, with the minimal polynomial $\mu$ of degree $d \ge 1$. Let $v$ be a vector for which $v, Tv, \dots, T^{d-1}v$ are independent, and let $U$ be their span. Prove without looking back that there is a subspace $W$ with $V = U \oplus W$ and $T(W) \subseteq W$.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-chains-nilpotent-operator" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.chains.impossible-ranks/checks/
 mathematics: dev.lin.canonical.chains.impossible-ranks/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -57,6 +59,10 @@ A list $v, Nv, \dots, N^{m-1}v$ with $N^mv = 0$ is called a *chain* of length $m
 
 ::drills rows
 
+Push some rows of your own.
+
+::live lin-canonical/own-chains show=push
+
 ## From which end?
 
 A chain ends in the kernel. So one could begin there: choose a basis of $\ker N$, and then look for vectors that $N$ sends to its members, and so on backwards.
@@ -105,6 +111,11 @@ So the lengths do not depend on the choice of the basis.
 
 So the lengths are written into $N$. The chains themselves need not be. For example, take the operator $E = \partial_x + \partial_y$ on our polynomials: it adds the two derivatives. It looks more complicated than $D$, since $E(xy) = x + y$.
 
+:::aloud
+$N^jv_i$ | N to the j, applied to v i
+$\partial_x$ | partial x, or: the derivative with respect to x
+:::
+
 :::pause
 Find the ranks of $E$ and $E^2$ on the polynomials of degree at most $2$. (It helps that $E(y - x) = 0$ and $E(x) = 1$.)
 +++
@@ -114,6 +125,10 @@ Write each polynomial in $x$ and $z = y - x$. The degrees stay the same. $E$ tre
 If two nilpotent operators have chains of the same lengths, send the chains of the one to those of the other. This gives an invertible map $P$ with $E = PDP^{-1}$. *The two operators do the same, only in other coordinates.*
 
 ::drills lengths
+
+Now you can judge every claim of the kind with which we began.
+
+::live lin-canonical/own-chains show=ranks
 
 ## Which chain has a complement?
 

@@ -6,6 +6,7 @@ commission: the reading "what-square-root-positive-operator" of the inquiry "spe
 checks: dev.lin.spectral.root.the-preferred-root/checks/
 mathematics: dev.lin.spectral.root.the-preferred-root/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

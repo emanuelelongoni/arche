@@ -6,6 +6,7 @@ commission: the reading "what-if-all-signs-plus" of the inquiry "determinant" in
 checks: dev.lin.det.permanent.all-signs-plus/checks/
 mathematics: dev.lin.det.permanent.all-signs-plus/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

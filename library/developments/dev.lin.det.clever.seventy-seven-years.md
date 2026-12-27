@@ -6,6 +6,7 @@ commission: the reading "how-determinant-computed-cleverly" of the inquiry "dete
 checks: dev.lin.det.clever.seventy-seven-years/checks/
 mathematics: dev.lin.det.clever.seventy-seven-years/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

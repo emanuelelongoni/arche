@@ -1,0 +1,289 @@
+title: Two walkers
+question: When does a random walk forget where it began?
+answer: >-
+  Let two walkers start at two places and follow the same rule of chance. If from any two starts they can be at one place at the same time, let them go on together from there. Then the chances of the two differ at most by the chance
+  that they have not met. On finitely many places this chance falls at least geometrically, so the start is forgotten, and one distribution remains. It gives each place one divided by the mean time of return, if every place can be
+  reached from every other. If two walkers cannot meet from every two starts, something is never forgotten.
+belongs: >-
+  A reading belongs if it asks what a walk on finitely many places still knows of its start after a long time, what remains when it knows nothing, or how long this takes. Walks on infinite networks, which may never come back, belong
+  to returning walks. The powers of a positive matrix without the walker belong to positive matrices.
+readings:
+  - id: what-chain
+    question: When does a random walk forget where it began?
+    role: spine
+    answer: >-
+      A walk whose next step depends only on the present place is called a chain. It forgets its start if the chances of being at a place, from any two starts, become equal in the long run. On finitely many places this happens exactly
+      if two walkers from any two starts can be at one place at the same time. Then the chance of any event at the time $t$ depends on the start by at most $c\,\theta^t$ with some $\theta<1$.
+    opening: >-
+      Throw $100$ dice and lay them in a row as they fall. Choose secretly one of the first six, read it, go on by as many dice as it shows, read that die, and so on, until the next step would lead out of the row. The dice are thrown
+      only once and lie still. Six people choose the six different starts. With a chance of more than $98\%$ all six end on the same die. How can the end of the row know nothing of the choice?
+    able:
+      - decide from the arrows of a chain whether it forgets its start
+      - say what a chain remembers for ever if it does not forget
+      - bound the time until two walkers meet
+    needs:
+      independence/when-does-one-say-nothing: Independent dice, and that chances are multiplied.
+      basis/matrix-two-bases: The product of matrices. The chances after two steps are the entries of a square.
+    helps:
+      graph-means/how-few-colours: Two colours suffice for a graph exactly if it has no cycle of odd length. The closing problem meets the same condition.
+    atoms: [prob.mixing.dice-row, prob.chains.steps, prob.mixing.forgets, prob.chains.hitting-finite]
+    shows:
+      terms: [lin.positive.markov, prob.chains.chain]
+      proofs: [prob.mixing.dice-row.proof, prob.mixing.forgets.proof]
+      refutes: [prob.mixing.false-periodic]
+    leaves:
+      prob.chains.aperiodic: 'The same condition for chains in which every state can be reached from every state, in the usual words: some power of the matrix has only positive entries. Named in a line, since two walkers decide the question without divisors.'
+    leads:
+      contraction/why-has-contraction-fixed-point: If some power of the matrix has only positive entries, this power brings any two distributions closer by a fixed factor. So the theorem on contractions gives the one distribution that remains, by [[lin.positive.convergence.proof-by-contraction]].
+      chains/how-often-is-it-there: The start is forgotten. What is left?
+      chains/how-long-take: Some start is forgotten after a hundred dice, another after thousands of steps. What decides this?
+    note: >-
+      Say what is random: the row is thrown first and lies still, and then the walkers only read. Show it with six coloured paths that run into one. The proof of the opening is one idea: the walker who is behind moves, and exactly one
+      of the six numbers leads to the other. Then define a chain. Tell the refuted claim without the word distance, as a chain that can get everywhere and does not forget. In the row the number of the die is the clock, and the state is
+      how many places ahead the next die lies that is read. Two walkers who have not met never read the same die, so they move independently until they meet and together from then on. This is the pair in the proof. A small example with
+      numbers: from the first room stay or change by a fair coin, from the second always change. Two walkers who are apart meet in each step with the chance $\frac12$, and the difference of the chances is exactly $2^{-t}$ in absolute
+      value. The wrong turn: it is enough that each place can be reached from each place. Two knights, one on a white square and one on a black one, can reach all squares and are never on one square at the same time. It breaks at the
+      word "when". If two starts can never lead to one place at the same time, someone who knows the time can tell them apart for ever. Nor is it necessary that each place can be reached from each: a trap that can be reached from
+      everywhere is enough. Say here, once for the whole inquiry, that this even and odd is the usual obstacle. It comes back with the fleas and on the ring. The proof that teaches most is step 4 of prob.mixing.forgets.proof, where a
+      statement about powers of a matrix becomes a meeting. Step 5, the equilibrium, uses an atom of the next page, so only announce it here. Close with x.prob.mixing.odd-circle.
+
+  - id: how-often-is-it-there
+    question: Where is the walker in the long run?
+    role: spine
+    answer: >-
+      If every place can be reached from every other, the walker spends a fixed share of the time at each place, on average, and this share is one divided by the mean time of return to it. This is also true for a walk that never
+      settles, like the knight's. On a graph the share is proportional to the number of neighbours.
+    opening: >-
+      A knight begins in a corner of an empty chessboard and moves at random, each possible move with the same chance. How many moves does it take on average until he is back in the corner? There are $64$ squares, so $64$ would be a
+      fair guess. The answer is exactly $168$. For a square in the middle it is $42$. What have these waiting times to do with the time that he spends on each square?
+    able:
+      - find the long-run shares of a walk on a graph without solving equations
+      - find the mean time of return from the shares, and the shares from the times
+      - tell apart that a walk settles and that its averages settle
+    needs:
+      chains/what-chain: Chains, and that a set which can be reached from everywhere is reached after a finite time on average.
+      chance-means/can-fair-bets-be-unfair: The mean of a waiting time as the sum of the chances of waiting longer.
+      rank/why-row-rank-column-rank: A matrix and its transpose have the same rank, for one step in each of two proofs.
+    helps:
+      chance-means/when-equally-likely: If symmetries of the walk carry every place to every other, all shares are equal. There chances were equal for the same reason.
+    atoms: [lin.positive.stationary, prob.chains.kac, prob.chains.share, lin.positive.graph-walk]
+    shows:
+      proofs: [lin.positive.stationary.proof-by-return-times, prob.chains.kac.proof, prob.chains.share.proof, lin.positive.graph-walk.proof]
+      refutes: [prob.chains.false-unique]
+    leads:
+      return/how-long: For a step that keeps a measure of total size one, the mean time of return to a region is one divided by its size, if almost every point visits the region. The formula of this page is that theorem for the shift on the paths of the chain. A theorem carries it.
+      fibres/orbit-map: Let symmetries of the walk carry every place to every other. The stationary distribution is the only one, so each symmetry keeps it, and all places have the same share. For $m$ places the mean time of return is $m$.
+      chains/what-look-like-backwards: The heaps stay as they are. Does this mean that nothing flows?
+    note: >-
+      Announce the link at once: whoever is somewhere for one part in $168$ of the time comes back after $168$ steps on average. Say too that the knight never settles, since the colour alternates, and that his averages do. The wrong
+      turn: each move is chosen fairly, so all squares are alike. It breaks when one counts arrivals. Into a corner lead $2$ moves, into a square in the middle $8$, and there are $336$ in all. The proof that teaches most is
+      lin.positive.stationary.proof-by-return-times. The picture is a long path, cut at each return to the corner into loops. One step later each loop has lost its first corner and won its last, so the numbers of visits have not
+      changed. Only then the walk on a graph, where the answer is seen at once. Two proofs use that a function with $Pf=f$ is constant. Prove it here in a line: where $f$ is largest, all possible next values are as large, and every
+      place can be reached. Step 2 of prob.chains.share.proof may be folded. Close with x.prob.mixing.die-is-read, which goes back to the row of dice.
+
+  - id: what-look-like-backwards
+    question: Can one see whether the film runs backwards?
+    role: spine
+    answer: >-
+      Watch a chain in equilibrium. It looks the same in both directions exactly if between every two states as much goes one way as the other. One need not know the equilibrium to test this. Suppose that every step can also be made in
+      the other direction, and that every state can be reached. Then the test is that for each round trip the product of the chances is the same in both directions.
+    opening: >-
+      A hundred fleas sit on one of two dogs. Each second one flea, chosen by chance, jumps to the other dog. After a hundred jumps about $43$ of them are on the second dog on average. Now run the film backwards. Fleas from two dogs
+      gather on one of them, and nobody would believe it. But let the film begin differently: let each flea choose its dog by a fair coin before the first jump. Then no test at all can tell the film from its reversal. The rule of the
+      jumps is the same in both films. Where was the direction of time?
+    able:
+      - decide from the matrix alone whether a chain in equilibrium looks the same backwards
+      - find an equilibrium by going along a tree
+      - give a chain whose heaps stay equal although something flows in a circle
+    needs:
+      chains/how-often-is-it-there: The one distribution that stays, for a chain that can get everywhere, and its mean times of return.
+      graph-means/when-differences-come-from-heights: Differences on a graph come from heights exactly if they add up to zero along every cycle. Here products take the place of sums.
+    atoms: [lin.positive.detailed-balance, prob.chains.backwards, prob.chains.round-trips]
+    shows:
+      proofs: [lin.positive.detailed-balance.proof, prob.chains.backwards.proof, prob.chains.round-trips.proof]
+      examples: [prob.chains.eg-ehrenfest, prob.chains.eg-round-dance]
+    leads:
+      graph-means/when-differences-come-from-heights: For neighbours take the quotient $p_{xy}/p_{yx}$. If these quotients come from heights, with products in place of sums, the heights are the equilibrium up to a common factor. This is a theorem and not only a likeness.
+      heat/why-everything-come-back-yet: All fleas are on the first dog again after $2^{100}$ jumps on average, more than $10^{30}$. So everything comes back, and nobody will see it. The direction of the film comes from its unusual beginning.
+      chains/how-can-one-sample-from: 'The test can be used the other way round: choose the equilibrium first, and build a chain that is in balance with it.'
+    note: >-
+      Recall that the equilibrium is the one distribution that stays, and say what it means to begin in it: the start is drawn from it. For the fleas a long wait is not enough, since after an even number of jumps an even number of fleas
+      has changed dogs. The wrong turn: in equilibrium nothing changes, so there is no direction of time. The round dance on three places breaks it. Its heaps stay equal, and a round one way is $27$ times as frequent as a round the
+      other way. Draw arrows of the width $\pi_xp_{xy}$, in equal pairs for the fleas and as a whirl for the dance. The proof that teaches most is that of prob.chains.round-trips: a chain without a whirl has heights. The numbers of
+      fleas lie in a row, and a row has no cycle, so nothing has to be tested. Going along the row one finds the binomial weights.
+
+  - id: which-goal-comes-first
+    question: Where does the walker arrive first?
+    role: tangent
+    answer: >-
+      Look at the chance to arrive at a certain goal before the others as a function of the start. At every place that is not a goal its value is the mean of its values one step later. If the goals can be reached from everywhere, there
+      is only one such function with the given values at the goals. So one may guess it.
+    opening: >-
+      A walker begins at the twelve of a clock and goes at each step to one of the two neighbouring hours, forwards or backwards by the toss of a fair coin. The walk ends when all twelve hours have been visited. Which hour is most
+      probably the last? Many people say six, because it is farthest away. But all eleven hours have the same chance, $\frac1{11}$.
+    able:
+      - set up the equations for a chance or a mean time by looking one step ahead
+      - prove that such equations have only one solution by looking at a largest value
+      - use a symmetry of the task in place of equations
+    needs:
+      chains/what-chain: The walk begins afresh at the place where it is, and goals that can be reached from everywhere are reached.
+      independence/when-may-gambler-stop: 'The gambler''s ruin with a fair coin: from one coin the chance to reach $N$ coins before none is $\frac1N$.'
+    atoms: [prob.chains.harmonic, prob.chains.last-on-circle, prob.chains.hitting, prob.chains.commute]
+    shows:
+      proofs: [prob.chains.harmonic.proof, prob.chains.last-on-circle.proof, prob.chains.hitting.proof]
+      refutes: [prob.chains.false-shortcut]
+      examples: [prob.chains.false-shortcut.witness]
+    leads:
+      spectra/what-electricity-know-about-spanning: Let every street be a wire of resistance one. The mean time from $a$ to $b$ and back is twice the number of streets times the resistance between $a$ and $b$, by [[prob.chains.commute]]. This resistance is a quotient of two counts of forests, by [[comb.spectra.resistance]]. So a mean time can be found by counting trees.
+      walks/can-closed-streets-lose-him: On an infinite network the goal can be to get away for ever. There too the function that is the mean of its values at the neighbours decides, and it makes a sum of squares smallest.
+      brownian/what-know-about-harmonic-functions: In the plane and in space the mean over the neighbours becomes the mean over a sphere. A motion without steps gives the function there, from its values on the border.
+    note: >-
+      The clock takes a few lines: stand beside the hour, cut the clock open there, and it is the gambler with one coin who wants eleven. The wrong turn is that the farthest hour comes last. It breaks because each hour must first be
+      approached, and from then on the start plays no role. Then ask what the page is for: what if there is no symmetry? Look one step ahead. The proof that teaches most is the first step of prob.chains.harmonic.proof, which some
+      readers have met on the page on the long run. Give it in full: where the function is largest, all possible next values are as large, so the largest value travels to a goal. This gives uniqueness, and with it the right to guess.
+      The second surprise is the refuted claim, a new street that makes the way from $a$ to $b$ longer. The way there and back takes $4$ steps before and after. That the two are equal is an accident of this small map. What cannot grow
+      is this time divided by the number of streets. State prob.chains.commute and fold its proof. Close with x.prob.chains.patterns.
+
+  - id: how-many-shuffles
+    question: How many shuffles are enough?
+    role: spine
+    answer: >-
+      If the top card is put back at a random place each time, about $n\log n$ times for $n$ cards, when $n$ is large. A little less is far from enough, and a little more is nearly perfect. The first is shown by one event that is still
+      too probable, and the second by a moment at which the order is exactly random.
+    opening: >-
+      Take the top card of a deck and put it back anywhere, and do this $52$ times. That is one move for each card and a fair amount of work. But with a chance of $36\%$ nothing has been put below the card that was lowest at the
+      beginning, so it is still the lowest. In a random deck this has a chance of less than $2\%$. When is the deck shuffled?
+    able:
+      - say what it means that a deck is nearly random, as a statement about all events at once
+      - bound the distance from the equilibrium from above by waiting for a suitable moment
+      - bound it from below with a single event
+    needs:
+      chains/what-chain: That a chain can forget its start. A deck of cards moves through its orders as a walker moves through places, and here the question is how soon it forgets.
+      chance-means/when-equally-likely: What it means that all orders of the cards are equally likely.
+    helps:
+      cycles/what-generates-symmetric-group: With the moves top card to any place one can reach every order. This says that the start is forgotten in the end, but not when.
+    atoms: [prob.mixing.distance, prob.chains.shuffle, prob.mixing.top-to-random]
+    shows:
+      proofs: [prob.mixing.distance.proof, prob.chains.shuffle.proof, prob.mixing.top-to-random.proof]
+    leaves:
+      prob.mixing.hypercube: A second walk that is far from random up to a certain time and nearly random soon after. Named in the margin, since its proof uses all eigenvalues.
+    leads:
+      alternating/how-one-three-cycle-bring: A shuffle is a random product of permutations. Which orders can come up at all is a question about the subgroup that the moves generate, and no chance occurs in it. How long it takes is a question that the group alone does not answer.
+      chains/how-long-take: Here one waited for a special moment. What if none can be found?
+      chains/when-may-one-stop: The order was exactly random at a moment that depended on chance. When is this allowed?
+    note: >-
+      Begin with the opening as a comparison: one event, $36\%$ against less than $2\%$. The distance of two distributions is the largest such difference over all events. Draw two heaps on one board and shade what they do not share. Say
+      too, for the page on large sets, that this is the least chance with which two walkers with these two laws are at different places. The proof that teaches most is step 1 of prob.chains.shuffle.proof. Mark the lowest card in red.
+      Below it the order is perfectly random, above it lies history, and the red card rises. The wrong turn: stop when it has come to the top. It breaks because one then knows the top card, and one more move repairs it. Point out that
+      the order at this moment is uniform whatever the moment is. For $52$ cards $n\log n$ is about $205$, and the theorem gives at most $1\%$ after $445$ moves. Do not call $205$ enough, since the bound says nothing there. For the
+      bound from below take the eight lowest cards.
+
+  - id: how-long-take
+    question: What does it forget last?
+    role: spine
+    answer: >-
+      If one step multiplies a function by a number $\lambda$, the mean value of this function after $t$ steps still shows the start, by the factor $\lambda^t$. A chain that looks the same backwards has a basis of such functions. Apart
+      from the constant function, the one with the largest $|\lambda|$ is forgotten last and decides the time in the long run.
+    opening: >-
+      What does a walker remember longest? On a ring of $5$ places he goes to one of the two neighbours by the toss of a fair coin. After $4$ steps he is at his start with the chance $\frac6{16}$, and at each neighbour of it only with
+      $\frac1{16}$. So he still knows something. On a ring of $101$ places it takes about $8600$ steps until no event has a chance that is wrong by more than $1\%$, and on a ring of $201$ places about $34000$, four times as many. Which
+      question about the start can still be answered so late?
+    able:
+      - bound the time from below by one function that a step multiplies by a number
+      - read the time, up to a logarithm, from the largest absolute value of the eigenvalues other than the first
+      - say what a chain with the eigenvalue $-1$ remembers
+    needs:
+      chains/what-look-like-backwards: Balance between every two states.
+      chains/how-many-shuffles: The distance from the equilibrium, the largest difference of the chances of an event.
+      spectral/why-has-symmetric-matrix-orthonormal: An operator that can be moved to the other side of an inner product has an orthonormal basis of eigenvectors.
+      averages-settle/what-is-never-paid-back: After $t$ steps a fair walk is typically about $\sqrt t$ away.
+    helps:
+      fourier-series/how-much-of-each-wave: On a ring the functions are waves, and the calculation is the one with sums in place of integrals.
+    atoms: [prob.chains.reversible, ana.finfourier.random-walk, prob.mixing.spectral]
+    shows:
+      proofs: [prob.chains.reversible.proof, ana.finfourier.random-walk.proof, prob.mixing.spectral.proof]
+      examples: [lin.positive.eg-two-states]
+    leaves:
+      prob.mixing.time: That the distance never grows and that a time for one quarter gives a time for every smaller number. Said in a line.
+      prob.mixing.conductance: A narrow door between two rooms makes the time long, for chains in balance. If there is no narrow door, the second eigenvalue stays away from $1$. The proof is long, and the page on how well a graph is connected has the same theorem for graphs in which all vertices have the same number of neighbours.
+    leads:
+      fourier-series/what-can-built-from-waves: A wave on a circle fades under the flow of heat at a rate that grows with the square of its frequency. On the ring each wave is multiplied by a number at each step, and the slowest one decides. The two are alike, and neither is used for the other here.
+      spectra/how-well-graph-connected: The second eigenvalue also says how well a network holds together. If a set of places has a narrow border, the walker leaves it late, and the start on one side is remembered.
+      chains/how-can-one-sample-from: For a large set no eigenvalue can be calculated. Can the time still be bounded?
+    note: >-
+      Begin with the ring of $5$ places, where all can be computed by hand. The wrong turn: after as many steps as there are places the walker has been everywhere. It breaks at the square root, since after $101$ steps he is typically
+      ten places away. This explains the square, but it does not say what is remembered. The proof that teaches most is one line: if $Pf=\lambda f$, the mean of $f$ after $t$ steps from $x$ is $\lambda^tf(x)$. One such function gives a
+      bound from below, and all of them together one from above. The picture has a few waves on the ring, each shrinking at its own rate. For odd $n$ the one that lasts longest changes its sign from place to place, except at one spot.
+      So what is forgotten last is nearly even or odd. The smooth waves, which say on which side of the ring one began, fade at least four times as fast for $n\ge5$. The numbers of the opening and those for knight and king come from a
+      computer. The knight's colour has $\lambda=-1$ and never fades. Apart from this one and the constant, all his functions have $|\lambda|\le0.72$, and the king has one with $0.93$. Close with part (a) of x.prob.mixing.lazy. Part (b)
+      needs the theorem on narrow doors. The page on drawing from a large set does not need this one.
+
+  - id: how-can-one-sample-from
+    question: How can one draw from a set that one cannot list?
+    role: spine
+    answer: >-
+      Walk about in it. Build a chain whose equilibrium is the wanted distribution, and wait until the start is forgotten. That this takes a short time can be shown by looking only at pairs of neighbouring states: if from every pair of
+      neighbouring states two walkers come closer on average in one step, then from every pair of states they do.
+    opening: >-
+      Colour the $100$ cells of a square grid with $9$ colours, so that cells with a common side have different colours. There are more than $7^{100}$ ways, a number with $85$ digits. Draw one of them, all with the same chance. If all
+      cells are coloured at random, this succeeds less than once in $100\,000$ trials. Instead begin with any colouring and go on in small steps: choose a cell and a colour by chance, and give the cell this colour unless a neighbour has
+      it. After $8290$ steps the result differs from a fair draw by at most $1\%$, whatever event one asks for. How can one know this, if one cannot even count the set?
+    able:
+      - build a chain with a given equilibrium when only quotients of the weights are known
+      - bound the time of a chain by letting two neighbouring states come closer
+      - choose the instructions of two walkers so that they meet soon, although each alone moves as before
+    needs:
+      chains/what-look-like-backwards: A distribution in balance with a chain stays.
+      chains/how-many-shuffles: The distance of two distributions.
+      chains/what-chain: Two walkers, and that the chance not to have met bounds what is remembered.
+      chance-means/can-fair-bets-be-unfair: The mean of a waiting time as the sum of the chances of waiting longer, for the closing problem.
+    helps:
+      graph-means/how-few-colours: If each point has at most $\Delta$ neighbours, $\Delta+1$ colours suffice. So there is something to draw.
+    atoms: [prob.chains.metropolis, prob.mixing.coupling, prob.mixing.path-coupling, prob.mixing.colourings]
+    shows:
+      proofs: [prob.chains.metropolis.proof, prob.mixing.coupling.proof, prob.mixing.path-coupling.proof, prob.mixing.colourings.proof]
+    leaves:
+      prob.mixing.hastings: The same construction when the proposals are not symmetric, and in which sense it rejects as few of them as possible. One more quotient and no new idea.
+    leads:
+      contraction/why-has-contraction-fixed-point: 'With a suitable distance between distributions the step of the chain is a contraction, and the equilibrium is its fixed point. The distance comes from the distance of the states: it is the smallest mean distance of two walkers with the two distributions. Bounding it for neighbours is enough, as a slope bounds a function.'
+      graph-means/how-few-colours: 'For a graph with at most $\Delta$ neighbours at each point a colouring exists from $\Delta+1$ colours on. The proof of this page needs more than $2\Delta$. With exactly $\Delta+1$ colours the walk can be stuck for ever: on a single street with two colours, properly coloured, it never moves. For the numbers between, this page says nothing.'
+      chains/when-may-one-stop: The result is only nearly fair. Can one get it exactly?
+    note: >-
+      The first wrong turn is the reader's own: colour cell by cell, each time with one of the allowed colours. All ways occur, but not equally often, because the numbers of allowed colours differ from way to way. Test it on a path of
+      three points with the middle one last. Then the rule of prob.chains.metropolis: propose, and refuse just often enough. The unknown sum cancels. Try it on three places in a row with the weights $1$, $2$, $3$. For the time the chain
+      is defined on all colourings, proper or not, and step 1 of prob.mixing.colourings.proof shows that the equilibrium stays. The equilibrium is a mean over all starts, so the distance to it is at most the largest distance of two
+      starts. Say this in a line. The second wrong turn: give both walkers the same cell and the same colour. At the cell $v$ where they differ at least $5$ of the $9$ colours repair it. At each of its $4$ neighbours $2$ colours do
+      harm, so the mean number of differences is at most $1+\frac{8-5}{900}$. Exchange these two colours for the second walker at the neighbours of $v$. Then one does harm, and the bound is $1-\frac1{900}$. This exchange is step 2 of
+      prob.mixing.colourings.proof and teaches most. The mean number of differences is at least the chance that there is one, and $100\left(1-\frac1{900}\right)^{8290}<\frac1{100}$. The neighbouring pairs must include improper
+      colourings. Two proper colourings that differ in $k$ cells need not be joined by $k$ single changes through proper ones: exchange the colours of two neighbouring cells. The picture has two grids that differ in one cell, with the
+      nine colours sorted. Close with x.prob.mixing.swap-any-two.
+
+  - id: when-may-one-stop
+    question: When may one stop?
+    role: tangent
+    answer: >-
+      Not at the moment when walkers from all states have met, since this moment may know where they are. But let the random instructions be put in the other order, each new one before all the old ones. Then the common value does not
+      change any more once it is reached, and it has exactly the equilibrium distribution. This works if some finite number of instructions brings all walkers together with a positive chance.
+    opening: >-
+      There are two rooms. For heads go to the first room, for tails change the room. In the long run the walker is in the first room for two thirds of the time. Put a walker into each room, let both obey the same coin, and stop as soon
+      as they have met. In two thirds of all trials one would expect them in the first room. They are there every time.
+    able:
+      - calculate the result of both orders for a small set of random maps
+      - say why a rule that is right at every fixed time can be wrong at a random time
+      - draw exactly from an equilibrium that one has not calculated
+    needs:
+      chains/how-can-one-sample-from: Two walkers who obey the same instructions, and the wish to draw from an equilibrium.
+      chains/how-many-shuffles: An order that was exactly random at a random moment, because it did not depend on the moment.
+    atoms: [prob.mixing.from-the-past]
+    shows:
+      proofs: [prob.mixing.from-the-past.proof]
+      examples: [prob.mixing.false-forward.witness]
+      refutes: [prob.mixing.false-forward]
+    leads:
+      contraction/how-many-theorems-one-contraction: Let every instruction be a contraction with one common factor. If new instructions are put before the old ones, the points converge, by [[top.dynamics.hutchinson]]. If they are put after them, the points in general go on moving for ever. The two pages meet in the order of the maps, and no theorem of one is used for the other.
+      fair-games/what-certain-win-cost: At a fixed time a fair game is fair. At a random time it need not be. There one asks which moments are allowed.
+    note: >-
+      The wrong turn is the opening. When all have met, the start is forgotten, so why is the result wrong? They can only meet when heads comes, and heads leads to the first room, so the moment knows the place. At a fixed time there is
+      no such trouble. Say in the opening section that there is a cure. The proof that teaches most is part (b) of prob.mixing.from-the-past: from the moment $K$ on the value does not change, and for large $k$ it nearly has the
+      equilibrium distribution. The picture has two diagrams of arrows, one that grows to the right and one that grows to the left. For the two rooms the result is now the first room if the first heads comes at an odd toss, and
+      $\frac12+\frac18+\frac1{32}+\cdots=\frac23$. Say that old instructions must be kept when one goes farther back. Close with x.prob.mixing.row-without-beginning.

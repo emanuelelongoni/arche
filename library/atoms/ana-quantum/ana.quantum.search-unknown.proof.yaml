@@ -1,0 +1,58 @@
+id: ana.quantum.search-unknown.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: The mean of a turning arrow
+gist: The mean of the squares of the sine is one half, up to a sum of cosines that stays bounded.
+body: |-
+  *The idea*
+
+  If one stops at a random time, the arrow points in all directions about equally often.
+
+  *The argument*
+
+  *Step 1.* For $\sin\alpha\ne0$ we have $\sum_{r=0}^{m-1}\cos((2r+1)\alpha)=\frac{\sin2m\alpha}{2\sin\alpha}$. Indeed $2\sin\alpha\cos((2r+1)\alpha)=\sin((2r+2)\alpha)-\sin(2r\alpha)$, and the sum of these differences is $\sin2m\alpha$.
+
+  *Step 2.* The formula and the bound hold. We have $\sin^2((2r+1)\theta)=\frac12-\frac12\cos((2r+1)2\theta)$. Take the mean over $r$ and use the first step with $\alpha=2\theta$. This is possible, since $0<\theta<\frac\pi2$ and so $\sin2\theta>0$. For $m\sin2\theta\ge1$ the subtracted term is at most $\frac14$.
+
+  *Step 3.* The number $m=\bigl\lceil\frac N{2\sqrt{N-1}}\bigr\rceil$ is large enough for every $M$. Let $k=|M|$. Then $\sin2\theta=2\sin\theta\cos\theta=\frac{2\sqrt{k(N-k)}}N$. For $1\le k\le N-1$ we have $k(N-k)-(N-1)=(k-1)(N-1-k)\ge0$. So $\frac1{\sin2\theta}\le\frac N{2\sqrt{N-1}}\le m$. $\blacksquare$
+
+  *Remarks*
+
+  For $N=10^6$ one gets $m=501$. So a trial uses the table at most $500$ times. One more question shows whether the place that was found is marked. The probability that twenty independent trials all fail is at most $\bigl(\frac34\bigr)^{20}<0.0032$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.search-unknown
+requires:
+- atom: ana.quantum.grover
+  capability: apply
+  reason: After $r$ turns the probability is $\sin^2((2r+1)\theta)$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $\sin\alpha\ne0$ we have $\sum_{r=0}^{m-1}\cos((2r+1)\alpha)=\frac{\sin2m\alpha}{2\sin\alpha}$.
+  title: A sum of cosines
+- id: s2
+  output: The formula and the bound hold.
+  title: The mean
+  after:
+  - s1
+- id: s3
+  output: The number $m=\bigl\lceil\frac N{2\sqrt{N-1}}\bigr\rceil$ is large enough for every $M$.
+  title: One number for all sets
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/SearchUnknown.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.SearchUnknown.search_unknown
+  scope: The formula for each m ≥ 1, the bound 1/4 for m ≥ 1/sin 2θ, and that m = ⌈N/(2√(N-1))⌉ has this property
+    for every M with 0 < |M| < N. The operators and the probability sin²((2r+1)θ) are taken from the certificate
+    of ana.quantum.grover. The remarks (m = 501 for a million, twenty trials) are not formalised.

@@ -28,10 +28,10 @@ piles:
       = 9\lambda_1$ and $\omega_3 = 3\omega_1$. With four times the pull $\lambda_1$ is four times as large, and with twice
       the length a quarter of it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
-      declaration: Arche.Drills.Items.EndsHalfTurns.how_many_times
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsTonesHalfTurns2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.StringModes.held
+      scope: "Enumerates all positive frequencies for the constant string with two held ends via nonzero initial slope, with monotonicity and all four requested factors for frequency and its square."
   - id: dev.ana.ends.tones.half-turns/one-end-free
     marks: {purpose: tones-of-a-string, capability: apply, about: [ana.ends.tones], needs: [], world: even string, load: 2,
       belief: The frequencies of an even string are always as 1 to 2 to 3.}
@@ -49,13 +49,12 @@ piles:
     - Frequency or its square, and which condition holds at the free end?
     - Frequency, or its square?
     answer: 1
-    explanation: The shot from the left is a multiple of $\sin\omega x$, and its slope at $1$ is a multiple of $\cos\omega$.
-      So $\omega$ is $\frac\pi2, \frac{3\pi}2, \frac{5\pi}2, \dots$
+    explanation: Take $p = w = 1$. Then the shot from the left is a multiple of $\sin\omega x$, and its slope at $1$ is a multiple of $\cos\omega$. So $\omega$ is $\frac\pi2, \frac{3\pi}2, \frac{5\pi}2, \dots$ With another even $p$ and $w$ all of them are multiplied by the same number $\sqrt{p/w}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
-      declaration: Arche.Drills.Items.EndsHalfTurns.one_end_free
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsTonesHalfTurns2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.StringModes.free
+      scope: "All positive frequencies for arbitrary constant pull and density on the unit interval with a free right end, strictly ordered with first three in ratio 1 to 3 to 5. Absolute values in the explanation use unit wave speed."
 - name: angle
   title: Read the angle
   show: 2
@@ -84,10 +83,10 @@ piles:
       For $\theta = \pi$ no multiple lies strictly between, and the chosen $\lambda$ is itself the first tone. For $\theta
       = 1.9\,\pi$ only the first tone is lower.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
-      declaration: Arche.Drills.Items.EndsHalfTurns.what_the_angle_says
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsTonesHalfTurns2/Angle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.Angle.what_the_angle_says
+      scope: "Counts interior zeros and lower tones via the angle properties from the reading, including upward crossing and continuous strictly increasing terminal angle with lower limit zero. Does not reprove those general facts."
   - id: dev.ana.ends.tones.half-turns/never-back
     marks: {purpose: count-with-the-angle, capability: recognise, about: [ana.ends.tones], needs: [], world: any, load: 2,
       belief: 'The angle always grows, because it counts zeros.'}
@@ -99,10 +98,10 @@ piles:
       and this is negative if $q$ is large there. For example, let $p = w = q = 1$ and $\lambda = 0$, so $u'' = u$. For
       $u = \cosh x$ the angle is $\frac\pi2$ at $0$ and less than $\frac\pi2$ for $x > 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
-      declaration: Arche.Drills.Items.EndsHalfTurns.never_back
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsTonesHalfTurns2/Angle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.Angle.never_back
+      scope: "Evaluates the angular speed at multiples and halfway points, exhibits the cosh solution with continuous polar angle and proves failure of monotonicity."
 - name: far
   title: Far up, and elsewhere
   show: 2
@@ -127,10 +126,10 @@ piles:
     explanation: The functions under the integral are $\frac12$, $1 + x$ and $\frac1x$. Their integrals are $\frac12$, $1
       + \frac12$ and $\ln e - \ln1 = 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
-      declaration: Arche.Drills.Items.EndsHalfTurns.travel_times
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsTonesHalfTurns2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.StringModes.travel
+      scope: "All three actual interval integrals of the square root of the mass-to-pull ratio with the given endpoints."
   - id: dev.ana.ends.tones.half-turns/two-shapes
     marks: {purpose: one-shape-for-each-tone, capability: recognise, about: [ana.ends.tones], needs: [], world: several,
       load: 2, belief: Uneven strings can have two shapes for one tone.}
@@ -156,7 +155,7 @@ piles:
       for each tone, for every $p$, $q$ and $w$ as in the theorem. On the ring $\sin2\pi x$ and $\cos2\pi x$ have the same
       tone, and on the square drum $\sin x\sin2y$ and $\sin2x\sin y$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
-      declaration: Arche.Drills.Items.EndsHalfTurns.two_shapes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsTonesHalfTurns2/Shapes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.Shapes.two_shapes
+      scope: "Simplicity for continuous coefficients with positive pull from the held left boundary alone, and explicit independent modes on the unit ring and the square of side π."

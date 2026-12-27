@@ -1,0 +1,37 @@
+id: prob.codes.false-halving.witness
+kind: witness
+cluster: prob-codes
+status: draft
+title: Four aces, three kings, two queens, one jack
+gist: The question that divides ten cards into five and five leads to two questions on average, and another one
+  to one question and nine tenths.
+body: |-
+  Let the chances be $\frac4{10},\frac3{10},\frac2{10},\frac1{10}$. The only way to divide them into two sets of the chance $\frac12$ is to put $4$ with $1$ and $3$ with $2$. After this question two results are left in each case, and one more question is needed. So one always needs $2$ questions.
+
+  Ask first whether it is the first result, then, if it is not, whether it is the second, and then, if it is neither, which of the last two it is. The numbers of questions are $1,2,3,3$. The average is
+  $$\frac{4\cdot1+3\cdot2+2\cdot3+1\cdot3}{10}=\frac{19}{10}.$$
+
+  *What is true*
+
+  This second plan is the best one, by [[prob.codes.huffman]]: join $1$ and $2$, then $3$ and $3$, then $6$ and $4$, which gives $\frac{3+6+10}{10}$. One must begin with the last question, not with the first.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.codes.false-halving
+requires:
+- atom: prob.codes.huffman
+  capability: apply
+  reason: It gives the best plan.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/Halving.lean
+  declaration: Arche.Lessons.Next.N12Entropy.Halving.false_halving
+  scope: Plans are finite trees of yes-no questions about sets of results. A halving plan names the result as soon
+    as one is left, and otherwise its question makes the difference of the two chances as small as possible. For
+    the chances 4/10, 3/10, 2/10, 1/10 the only division into halves is that of the prose, every halving plan needs
+    exactly 2 questions for each result, and one exists. The second plan needs 1, 2, 3, 3 questions, 19/10 on average,
+    and no plan does better, by the three joins with the certificate of prob.codes.huffman. The closing advice to
+    begin with the last question is not formalised.

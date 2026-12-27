@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "A finger on a string"
+  ask: >-
+    Which function asks a string for its height at the place $y$, and what follows if $y$ is a corner of the calculated polygon?
+  say: >-
+    The shape $z$ under one push at $y$: two straight pieces with a corner there. If $y$ is a corner of the polygon, $z$ lies in the space. The error
+    is not seen by the space, so it is $0$ at $y$.
+- part: "Every question has its shape"
+  ask: >-
+    Why is the answer to one question usually better than the solution from which it is calculated?
+  say: >-
+    With the function $z$ of the question the error is $a(u - u_V, z - w)$ for every $w$ in the space. So it is a product of two small numbers: how badly
+    the space imitates the solution, and how badly it imitates the question.
+- part: "The load asks about itself"
+  ask: >-
+    Why is the calculated volume below an evenly loaded membrane always too small?
+  say: >-
+    The question is the load itself, and for a symmetric form its function is $u$. So the error is $a(u - u_V, u - u_V)$, a square. The membrane has
+    fewer shapes to choose from, and it gives way less.
+- part: "All heights at once"
+  ask: >-
+    How does one estimate the error of all heights together with a linear question?
+  say: >-
+    Let the error $e$ be the load. The question $\int ev$ has the answer $\|e\|^2$ for $v = e$. If every load gives a shape with square integrable
+    second derivatives, both factors are at most a constant times $h$, and one $\|e\|$ can be divided out.

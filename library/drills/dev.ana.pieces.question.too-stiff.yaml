@@ -1,0 +1,124 @@
+owner: dev.ana.pieces.question.too-stiff
+piles:
+- name: push
+  title: Who asks?
+  show: 2
+  place: after "imitate the question"
+  note: '*Find the shape of the question.* For a height at one place it is the string under one finger. Look where it has
+    its corners.'
+  items:
+  - id: dev.ana.pieces.question.too-stiff/one-finger
+    marks: {purpose: shape-of-a-question, capability: apply, about: [ana.pieces.question], needs: [], world: a string, load: 1,
+      belief: The push gives a smooth curve.}
+    form: numbers
+    question: Let $z$ be the function with $\int_0^1u'z'\,dx = u(\frac14)$ for all $u$ that are $0$ at both ends.
+    rows:
+    - Slope of $z$ to the left of $\frac14$
+    - Slope of $z$ to the right of $\frac14$
+    - Height of $z$ at $\frac14$
+    answer:
+    - 0.75
+    - -0.25
+    - 0.1875
+    explanation: The slope is $1 - y$ on the left and $-y$ on the right, with $y = \frac14$. The height at $y$ is $y(1 -
+      y) = \frac3{16}$. This is also $\int z'^2$, since $z$ may be asked about itself.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.question.too-stiff/which-exact
+    marks: {purpose: which-questions-are-exact, capability: recognise, about: [ana.pieces.question, ana.pieces.string-exact],
+      needs: [], world: a string, load: 2, belief: Only the heights at the corners are exact.}
+    form: choice
+    many: true
+    question: A string is calculated with corners at $\frac14$, $\frac12$ and $\frac34$. Which numbers are exactly right
+      for every continuous load?
+    options:
+    - $u(\frac12)$
+    - $u(\frac13)$
+    - $u(\frac14) + u(\frac34)$
+    - $\int_{1/4}^{1/2}u'\,dx$
+    - $\int_0^1u\,dx$
+    notes:
+    - ''
+    - Is there a corner?
+    - ''
+    - Integrate.
+    - Which shape has the string under an even load?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first number is the height at a corner. The third one is a sum of two such heights, and the fourth
+      one is a difference of two of them, $u(\frac12) - u(\frac14)$. At $\frac13$ there is no corner. For the mean height
+      the question has a smooth curve as its function, which is not made of straight pieces.
+    lean:
+      status: open
+      scope: To be written.
+- name: load
+  title: A product of two errors
+  show: 3
+  place: after the remark on bridges
+  note: '*Which two factors?* One is always the error of the solution. The other one belongs to the question, and for the
+    load itself both are the same.'
+  items:
+  - id: dev.ana.pieces.question.too-stiff/from-below
+    marks: {purpose: error-as-a-square, capability: apply, about: [ana.pieces.question], needs: [], world: a loaded thing,
+      load: 1, belief: Half the error of the solution gives half the error of the number.}
+    form: numbers
+    question: For a symmetric form a calculation gives $f(u_V) = 0.34$. One knows that $a(u - u_V, u - u_V) = 0.01$. The
+      next calculation has half the error, measured by the root of $a(e, e)$.
+    rows:
+    - $f(u)$
+    - $f(u) - f(u_V)$ in the next calculation
+    - $f(u_V)$ in the next calculation
+    answer:
+    - 0.35
+    - 0.0025
+    - 0.3475
+    explanation: The difference $f(u) - f(u_V)$ is $a(e, e) = 0.01$, so $f(u) = 0.35$. Half the error means a quarter of
+      $a(e, e)$, which is $0.0025$. The new value is $0.35 - 0.0025$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.question.too-stiff/product
+    marks: {purpose: bound-a-question, capability: apply, about: [ana.pieces.question], needs: [], world: a Hilbert space,
+      load: 1, belief: The two errors are added.}
+    form: numbers
+    question: For a form one knows $C = 2$. The solution is calculated with $\|u - u_V\| \le 0.01$. In the space there is
+      a $w$ with $\|z - w\| \le 0.03$, where $z$ belongs to the question $\ell$.
+    rows:
+    - Bound for $|\ell(u) - \ell(u_V)|$
+    - By what is it divided if both distances are halved?
+    answer:
+    - 0.0006
+    - 4
+    explanation: The error of the answer is at most $2 \cdot 0.01 \cdot 0.03 = 0.0006$. If both distances are halved, the
+      bound is divided by $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.question.too-stiff/finer-space
+    marks: {purpose: too-stiff, capability: recognise, about: [ana.pieces.question, ana.pieces.cea], needs: [], world: a
+        loaded thing, load: 2, belief: Every answer comes nearer from below.}
+    form: choice
+    many: true
+    question: A symmetric form, a load $f$, and spaces $V \subseteq W$ of finite dimension. What is always true?
+    options:
+    - $f(u_V) \le f(u)$
+    - $f(u_V) \le f(u_W)$
+    - $\ell(u_V) \le \ell(u)$ for every question $\ell$
+    - $f(u_V) < f(u_W)$ if $V \ne W$
+    notes:
+    - ''
+    - ''
+    - Replace $\ell$ by $-\ell$.
+    - What if $u$ already lies in $V$?
+    answer:
+    - 0
+    - 1
+    explanation: $f(u_V)$ is too small by $a(u - u_V, u - u_V)$, and in the larger space this can only become smaller or
+      stay the same. So $f(u_V) \le f(u_W) \le f(u)$. Other questions have no fixed sign. The larger space need not help
+      at all, if it only contains more of what is not needed.
+    lean:
+      status: open
+      scope: To be written.

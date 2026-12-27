@@ -49,3 +49,20 @@ export function riverPieces(e: number, m: number) {
   const q = (2 * e + h) / (2 * e - h);
   return Array.from({ length: m + 1 }, (_, j) => j * h - (q ** (j - m) - q ** -m) / (1 - q ** -m));
 }
+
+/** The shape of the unloaded string under one push at y. */
+export const finger = (y: number) => (x: number) => (x <= y ? (1 - y) * x : y * (1 - x));
+
+/** The root of the integral of (g′ − p′)², where p is the polygon through (at[i], v[i]) and slopes are taken over short pieces. If `straight`, g is straight between the corners too. */
+export function slopeDistance(g: (x: number) => number, at: number[], v: number[], straight = false) {
+  let s = 0;
+  const K = straight ? 1 : 80;
+  for (let i = 1; i < at.length; i++) {
+    const [a, b] = [at[i - 1], at[i]];
+    if (b - a < 1e-12) continue;
+    const p = (v[i] - v[i - 1]) / (b - a);
+    const d = (b - a) / K;
+    for (let k = 0; k < K; k++) s += ((g(a + (k + 1) * d) - g(a + k * d)) / d - p) ** 2 * d;
+  }
+  return Math.sqrt(s);
+}

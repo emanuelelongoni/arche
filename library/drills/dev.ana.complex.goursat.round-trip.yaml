@@ -114,7 +114,7 @@ piles:
     question: The corners of a triangle do not lie on one line. A function is continuous on the triangle with its inside, and its absolute value there is at most $5$. The circumference
       of the triangle is $16$. Round every smaller triangle inside it that does not contain a certain corner $p$ of the
       large one, the integral is $0$. Cut $n$ times into four through the midpoints of the sides, and use the bound "largest
-      value times length" for the small triangles that contain $p$. Which bound for the integral round the large triangle
+      value times length" for the small triangles that contain $p$. Which bound for the absolute value of the integral round the large triangle
       does one get for $n = 2$, and which for $n = 4$?
     rows:
     - $n = 2$
@@ -123,7 +123,7 @@ piles:
     - 20
     - 5
     explanation: The corner $p$ lies in one of the small triangles only. After $n$ steps its circumference is $16 \cdot
-      2^{-n}$. So the integral round the large triangle is at most $5 \cdot 16 \cdot 2^{-n}$. This is $20$ for $n = 2$ and
+      2^{-n}$. So the absolute value of the integral round the large triangle is at most $5 \cdot 16 \cdot 2^{-n}$. This is $20$ for $n = 2$ and
       $5$ for $n = 4$. As $n$ grows, it tends to $0$.
     lean:
       status: certified

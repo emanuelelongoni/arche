@@ -32,12 +32,12 @@ Think of $|p(z)|$ as the height of a landscape above the plane. What do we know 
 [^average]: If the closed disc lies in the open set where the function is holomorphic. [What does a circle know about its inside?](/read/dev.ana.complex.cauchy-formula.four-points)
 
 :::pause
-Let $f$ be holomorphic on an open set, and let $|f(z)| \le |f(a)|$ for all $z$ on a small disc around $a$. The average over a circle in this disc is $f(a)$. What must the values on the circle be?
+Let $f$ be holomorphic on a connected open set, and let $|f(z)| \le |f(a)|$ for all $z$ on a small disc around $a$. The average over a circle in this disc with the centre $a$ is $f(a)$. What must the values on the circle be?
 +++
 All equal to $f(a)$. If $f(a) = 0$, this is clear. If not, multiply $f$ by a number of absolute value $1$ such that $f(a) = M$ is positive. On the circle $|f| \le M$, so the real part of $f$ is at most $M$. The average of the real part is $M$. As $f$ is continuous, the real part cannot be smaller than $M$ anywhere on the circle. So it is $M$, and with $|f| \le M$ there is no room for an imaginary part.
 :::
 
-This holds for every small circle. So $f$ is constant on a disc around $a$, and then [it is constant on the whole connected open set][^spread]. A peak, or even a flat hilltop, is possible only if there is no landscape at all.
+This holds for every small circle with the centre $a$. So $f$ is constant on a disc around $a$, and then [it is constant on the whole connected open set][^spread]. A peak, or even a flat hilltop, is possible only if there is no landscape at all.
 
 [^spread]: Holomorphic functions that agree on a disc agree on the whole connected open set. [How much of such a function decides all of it?](/read/dev.ana.complex.identity.halving-each-time)
 
@@ -77,14 +77,14 @@ On the line this is quite different. The function $x^2$ takes no negative value,
 An average is not smaller than all its numbers, either. So by the same argument there should be no hollow. Is that right?
 
 :::pause no
-Can $|f|$ have no least value on an open set, unless $f$ is constant? Look at $f(z) = z$.
+Let $f$ be holomorphic on a connected open set and not constant. Is it impossible that $|f|$ has a least value there? Look at $f(z) = z$.
 +++
-The height is $|z|$, and at $0$ it is $0$. This is a hollow, and no lower one is possible. The argument fails, because it is about $f$ and not about $|f|$: the numbers on a small circle around $0$ have the average $0$, but each of them has the absolute value $r > 0$. Large numbers can have a small average, if they point in different directions. Small numbers cannot have a large one.
+No, it is possible. The height is $|z|$, and at $0$ it is $0$. This is a hollow, and no lower one is possible. The argument fails, because it is about $f$ and not about $|f|$: the numbers on a small circle around $0$ have the average $0$, but each of them has the absolute value $r > 0$. Large numbers can have a small average, if they point in different directions. Small numbers cannot have a large one.
 :::
 
-But we may turn the landscape upside down. *If $f$ is not $0$ near $a$*, then $\frac1f$ is holomorphic there, and a hollow of $|f|$ is a peak of $|\frac1f|$. This is impossible, unless $f$ is constant. So hollows exist, but only one kind: *every hollow is a zero.*
+But we may turn the landscape upside down. Let $f$ be holomorphic on a connected open set and not constant. *If $f$ is not $0$ near $a$*, then $\frac1f$ is holomorphic there, and a hollow of $|f|$ is a peak of $|\frac1f|$. This is impossible. So hollows exist, but only one kind: *every hollow is a zero.*
 
-This is worth more than it seems. For [a polynomial][^landscape] the landscape rises on all sides, if one goes far away: the term with the highest power outweighs all others.
+This is worth more than it seems. For [a polynomial][^landscape] that is not constant the landscape rises on all sides, if one goes far away: the term with the highest power outweighs all others.
 
 [^landscape]: ![landscape]
   Lines of equal height for $|p|$, with a polynomial $p$ of degree $3$. The three pits are the roots. At the two small rings there are passes, where $p' = 0$ and $p \ne 0$. One sees no peak.
@@ -126,7 +126,7 @@ $|f| < 1$ everywhere. On the circle one divides by $r$.
 +++
 1. $f$ has a zero at $0$, so one can take out the factor $z$ (if $f = 0$, take $g = 0$). As $\frac{f(z)}z \to f'(0)$, we have $g(0) = f'(0)$.
 2. On the circle $|g(z)| = \frac{|f(z)|}r < \frac1r$. On the closed disc $|g|$ has a largest value. If $g$ is not constant, it is taken on the circle only. If $g$ is constant, it is taken there as well. So $|g| < \frac1r$ in the whole closed disc.
-3. A fixed $z$ lies in the closed disc of radius $r$ for all $r$ close to $1$. So $|g(z)| \le \frac1r$ for all these $r$, and hence $|g(z)| \le 1$, which is $|f(z)| \le |z|$. If $|f(z)| = |z|$ for one $z \ne 0$, then $|g|$ has at this point its largest possible value $1$. So $g$ is a constant $c$ with $|c| = 1$.
+3. A fixed $z$ lies in the closed disc of radius $r$ for all $r$ close to $1$. So $|g(z)| \le \frac1r$ for all these $r$, and hence $|g(z)| \le 1$, which is $|f(z)| \le |z|$. If $|f(z)| = |z|$ for one $z \ne 0$, then $|g|$ has at this point its largest possible value $1$. So $g$ is a constant $c$ with $|c| = 1$. The same follows if $|f'(0)| = 1$, for this is $|g(0)|$.
 :::
 
 :::atom ana.complex.schwarz | Schwarz's lemma
@@ -137,10 +137,10 @@ $$|f(z)| \le |z| \ \text{ for all } z \text{ in } D, \quad |f'(0)| \le 1 .$$
 If $|f(z)| = |z|$ for some $z \ne 0$, or if $|f'(0)| = 1$, then $f(z) = cz$ for all $z$, with a number $c$ of absolute value $1$. So $f$ is a turn.
 :::
 
-[No point can move outwards.][^inside] And if a single point keeps its distance, all do. A map in one real variable knows nothing of the kind: $\sin\frac{\pi x}2$ maps the numbers between $-1$ and $1$ to such numbers and leaves $0$ fixed, but it pushes all others outwards.
+[No point can move outwards.][^inside] And if a single point other than the centre keeps its distance, all do. A map in one real variable knows nothing of the kind: $\sin\frac{\pi x}2$ maps the numbers between $-1$ and $1$ to such numbers and leaves $0$ fixed, but it pushes all others outwards.
 
 [^inside]: ![inside]
-  The point $z$ may go to every point of the green disc, but not to the part outside.
+  The point $z \ne 0$ may go to every point $w$ of the green disc, for example by the map that multiplies all points by $\frac wz$. It cannot go to the part outside.
 
 What are the *symmetries* of $D$, that is, the holomorphic maps from $D$ to $D$ that have a holomorphic inverse? If one leaves $0$ fixed, neither it nor its inverse moves a point outwards. So all distances from the centre stay, and it is a turn. But there are also symmetries that move the centre.
 
@@ -181,7 +181,7 @@ These points are the corners of a regular polygon on the unit circle. The powers
 For the pins $c_0$ is, up to the sign, the product of all $\zeta_j$, so $|c_0| = 1$. We have found a point of the edge where the product is at least $2$.
 
 :::recall guess
-For one pin the farthest point of the edge is the opposite one, at the distance $2$. For two pins at $1$ and $-1$ the product is $|z^2 - 1|$, and it is largest at $i$ and $-i$, again $2$. If $n$ pins divide the edge evenly, the largest product is exactly $2$, for $|z^n - 1| \le 2$. No arrangement is better.
+For one pin the farthest point of the edge is the opposite one, at the distance $2$. For two pins at $1$ and $-1$ the product is $|z^2 - 1|$, and it is largest at $i$ and $-i$, again $2$. If $n$ pins divide the edge evenly, turn the table until one of them stands at $1$. Then the largest product is exactly $2$, for $|z^n - 1| \le 2$. No arrangement is better.
 :::
 
 ## What to take with you
@@ -190,7 +190,7 @@ For one pin the farthest point of the edge is the opposite one, at the distance 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The absolute value of a holomorphic function has no peak inside a connected open set, unless the function is constant. For the value at a point is an average.
-- If it is not constant, it takes with one value all values close by.
+- A holomorphic function on a connected open set that is not constant takes with one value all values close by.
 - If it is not constant, its only hollows are zeros. If a function is not $0$, look at its reciprocal.
 - So a polynomial that is not constant has a root: its landscape rises on all sides, and the lowest point is a zero.
 - A holomorphic map of the disc into itself that keeps the centre moves no point outwards. For another point, move it to the centre first.

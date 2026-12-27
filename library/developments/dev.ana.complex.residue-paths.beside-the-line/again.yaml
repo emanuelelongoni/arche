@@ -2,8 +2,8 @@
 - part: 'Close the line'
   ask: 'A residue tells what a round trip costs. How does one get an integral over the line from it?'
   say: 'One goes back on a large half circle. If the function falls fast enough, as $\frac pq$ does if the degree of $q$ is
-    larger by at least $2$, this way back costs nothing in the limit. If moreover no pole lies on the line, the
-    integral is $2\pi i$ times the sum of the residues above it.'
+    larger by at least $2$, this way back costs nothing in the limit. If moreover there are only finitely many poles
+    and none lies on the line, the integral is $2\pi i$ times the sum of the residues above it.'
 - part: 'The wrong function'
   ask: 'For $\int\frac{\cos x}{1 + x^2}\,dx$ one must not take $\frac{\cos z}{1 + z^2}$ on the half circle. Why, and what
     does one take?'
@@ -17,5 +17,6 @@
 - part: 'Sums as round trips'
   ask: 'How does a sum $\sum f(n)$ over all whole numbers become a round trip?'
   say: 'The function $\pi\cot\pi z$ has a pole with the residue $1$ at each whole number. So $f(n)$ is the residue of
-    $f(z)\pi\cot\pi z$ at $n$, if $f$ has no pole there. If the very large circles cost nothing in the limit, the sum
-    of all residues is $0$, and $\sum f(n)$ is minus the sum of the residues at the poles of $f$.'
+    $f(z)\pi\cot\pi z$ at $n$, if $f$ is holomorphic near $n$. Let $f$ have only finitely many poles, none of them at
+    a whole number. If the very large circles cost nothing in the limit, the sum of all residues is $0$, and $\sum
+    f(n)$ is minus the sum of the residues at the poles of $f$.'

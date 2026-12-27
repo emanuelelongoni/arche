@@ -8,7 +8,7 @@ mathematics: dev.ana.complex.goursat.round-trip/mathematics.yaml
 assumes: []
 ---
 
-Walk round the triangle with the corners $0$, $4$ and $3i$, in this order and back to $0$. Every step is a small complex number. Multiply each step by the place where you are, and add everything up. The smaller the steps are, the nearer the sum comes to $0$.
+Walk round the triangle with the corners $0$, $4$ and $3i$, in this order and back to $0$. Every step is a small complex number. Multiply each step by the place where you are, and add everything up. If the length of the longest step tends to $0$, the sum tends to $0$.
 
 Now go round once more, but multiply each step by the mirror image $\bar z$ of the place $z$ instead. Now the sums tend to $12i$.
 
@@ -28,7 +28,7 @@ $$\int_\gamma f(z)\,dz = \int_a^b f(\gamma(t))\,\gamma'(t)\,dt .$$
 
 The multiplication is one of complex numbers. So a step upwards counts as $i$ times as much as a step to the right.
 
-How large can the result be? If $|f| \le M$ on the path, each product is at most $M$ times the length of the step. So the absolute value of the integral is [at most $M$ times the length of the path][^length].
+How large can the result be? If $|f| \le M$ on the path, each product has at most the absolute value $M$ times the length of the step. So the absolute value of the integral is [at most $M$ times the length of the path][^length].
 
 [^length]: The length is the integral of the speed $|\gamma'(t)|$. On the way back every small step has the opposite sign. So in the limit the integral along the way back is minus the integral.
 
@@ -96,7 +96,7 @@ Here is a plan. Cut $\Delta$ into four parts through the midpoints of the sides.
 :::pause
 How small is a single error? Near $z_0$ let $f(z) = f(z_0) + f'(z_0)(z - z_0) + \rho(z)$ with $|\rho(z)| \le \varepsilon\,|z - z_0|$. Take a small triangle that contains $z_0$, with the circumference $\ell'$ and the diameter $d'$. How large can its integral be? How many such errors are added after cutting $n$ times?
 +++
-The first two terms cost nothing. The rest is at most $\varepsilon d'$ on the triangle, so the integral is at most $\varepsilon d'\ell'$. After $n$ cuts we have $d' = 2^{-n}d$ and $\ell' = 2^{-n}\ell$, so one error is at most $4^{-n}\varepsilon d\ell$. There are $4^n$ triangles. Together this gives $\varepsilon d\ell$, as small as one likes.
+The first two terms cost nothing. On the triangle $|\rho(z)| \le \varepsilon d'$, so the absolute value of the integral is at most $\varepsilon d'\ell'$. After $n$ cuts we have $d' = 2^{-n}d$ and $\ell' = 2^{-n}\ell$, so one error has at most the absolute value $4^{-n}\varepsilon d\ell$. There are $4^n$ triangles. So together they have at most the absolute value $\varepsilon d\ell$, as small as one likes.
 :::
 
 This looks like a proof. But it has a gap. How small a triangle must be, so that $|\rho(z)| \le \varepsilon|z - z_0|$ holds on it, depends on the point $z_0$. We know that it is small enough *some time*, at each point. We do not know that there is one size which is small enough for all points at once. If the derivative $f'$ were continuous, one could show it. We have not assumed that.
@@ -135,7 +135,7 @@ The many triangles needed one size for all points. The worst one needs only what
 :::pause
 Let $f$ be continuous on $U$, and let it have a complex derivative at every point of $U$ except one point $p$, about which we know nothing. Is $I(\Delta) = 0$ still true if $p$ lies in $\Delta$?
 +++
-Yes. If the corners of $\Delta$ lie on one line, all steps cancel. Otherwise cut $\Delta$ into $4^n$ small triangles. A small triangle without $p$ has the integral $0$. [At most six][^six] of them contain $p$. Let $|f| \le M$ on $\Delta$. Then each of these has an integral of at most $M\,2^{-n}\ell$. So $|I(\Delta)| \le 6M\,2^{-n}\ell$ for every $n$, and this tends to $0$.
+Yes. If the corners of $\Delta$ lie on one line, all steps cancel. Otherwise cut $\Delta$ into $4^n$ small triangles. A small triangle without $p$ has the integral $0$. [At most six][^six] of them contain $p$. Let $|f| \le M$ on $\Delta$. Then the integral round each of these has at most the absolute value $M\,2^{-n}\ell$. So $|I(\Delta)| \le 6M\,2^{-n}\ell$ for every $n$, and this tends to $0$.
 :::
 
 [^six]: Six, if $p$ is a corner of the small triangles in the inside of $\Delta$. We shall need this case soon.
@@ -154,7 +154,7 @@ Let $D$ be an open disc with the centre $a$, and let $f$ be continuous on $D$, w
 :::pause
 Let $F(z)$ be the integral of $f$ along the segment from $a$ to $z$. What does the triangle with the corners $a$, $z$ and $z + h$ say about $F(z + h) - F(z)$? Why is $F'(z) = f(z)$?
 +++
-The way from $a$ to $z$, to $z + h$ and straight back to $a$ costs nothing. (If the three points lie on a line, all steps cancel.) So $F(z + h) - F(z)$ is the integral along the short segment from $z$ to $z + h$. If $f$ had the constant value $f(z)$ there, this would be $f(z)\,h$. The error is at most $|h|$ times the largest value of $|f(w) - f(z)|$ on the segment. Divide by $h$: the error tends to $0$, because $f$ is continuous.
+The way from $a$ to $z$, to $z + h$ and straight back to $a$ costs nothing. (If the three points lie on a line, all steps cancel.) So $F(z + h) - F(z)$ is the integral along the short segment from $z$ to $z + h$. If $f$ had the constant value $f(z)$ there, this would be $f(z)\,h$. The absolute value of the error is at most $|h|$ times the largest value of $|f(w) - f(z)|$ on the segment. Divide by $h$: the error tends to $0$, because $f$ is continuous.
 :::
 
 It is the milometer once more. On the line there is one way from $a$ to $z$. In the plane there are many, and the triangles say that it does not matter.

@@ -127,7 +127,7 @@ piles:
     - 2
     - 4
     explanation: By Schwarz's lemma $|f(\frac12)| \le \frac12$, and $f(z) = z$ reaches it. If the order is at least $2$,
-      then $g(z) = \frac{f(z)}z$ is also $0$ at $0$. And $|g| \le 1$. If $g$ is not constant, it maps the disc into itself,
+      then $g(z) = \frac{f(z)}z$ with $g(0) = f'(0) = 0$ is also $0$ at $0$. And $|g| \le 1$. If $g$ is not constant, it maps the disc into itself,
       so $|g(\frac12)| \le \frac12$. If it is constant, it is $0$. So $|f(\frac12)| \le \frac14$, and $z^2$ reaches it.
     lean:
       status: certified
@@ -149,7 +149,7 @@ piles:
     - What is $f$ altogether?
     - ''
     - What is $f$ altogether?
-    - What does Schwarz's lemma say if one point keeps its distance from $0$?
+    - What does Schwarz's lemma say if one point other than $0$ keeps its distance from $0$?
     answer: 1
     explanation: The point $\frac12$ keeps its distance from $0$. So $f(z) = cz$ with $|c| = 1$, and $c = i$. Hence $f(\frac
       i3) = i \cdot \frac i3 = -\frac13$.

@@ -32,9 +32,9 @@ Go from $-R$ to $R$ on the line, and then back on a [large half circle][^half] a
   The way for $\frac1{1 + z^4}$. There are four poles. Two of them lie inside.
 
 :::pause
-How much can the half circle contribute at most? (An integral is at most the length of the way times the greatest size of the function on it.) What happens for $R \to \infty$?
+How much can the half circle contribute at most? (The absolute value of an integral is at most the length of the way times the greatest absolute value of the function on it.) What happens for $R \to \infty$?
 +++
-The half circle has the length $\pi R$. On it $|1 + z^4| \ge R^4 - 1$. So its part is at most $\frac{\pi R}{R^4 - 1}$, and this tends to $0$. The way back is long, but it is almost free.
+The half circle has the length $\pi R$. On it $|1 + z^4| \ge R^4 - 1$. So its part has at most the absolute value $\frac{\pi R}{R^4 - 1}$, and this tends to $0$. The way back is long, but it is almost free.
 :::
 
 So the area is $2\pi i$ times the sum of the residues above the line. At a zero $a$ of $1 + z^4$ the residue is [one divided by the slope][^slope], $\frac1{4a^3}$.
@@ -96,7 +96,7 @@ Find $\displaystyle\int_{-\infty}^\infty\frac{e^{ix}}{1 + x^2}\,dx$, and with it
 +++ hint
 What is the residue of $\frac{e^{iz}}{1 + z^2}$ at $i$? And what does the half circle cost at most?
 +++
-On the half circle the function has at most the size $\frac1{R^2 - 1}$, so its part is at most $\frac{\pi R}{R^2 - 1}$, which tends to $0$. The residue at $i$ is $\frac{e^{i \cdot i}}{2i} = \frac{e^{-1}}{2i}$. So the integral is $\frac\pi e \approx 1.16$. The cosine is the real part of $e^{ix}$, and the result is real, so the integral with the cosine is $\frac\pi e$, too.
+On the half circle the function has at most the size $\frac1{R^2 - 1}$, so its part has at most the absolute value $\frac{\pi R}{R^2 - 1}$, which tends to $0$. The residue at $i$ is $\frac{e^{i \cdot i}}{2i} = \frac{e^{-1}}{2i}$. So the integral is $\frac\pi e \approx 1.16$. The cosine is the real part of $e^{ix}$, and the result is real, so the integral with the cosine is $\frac\pi e$, too.
 :::
 
 In the same way one gets $\pi e^{-t}$ for $\frac{\cos tx}{1 + x^2}$, if $t \ge 0$. The faster the wave, the smaller the integral, and it falls like an exponential function. The $1$ in the exponent $-1 \cdot t$ is the distance of the pole from the line. So the poles beside the line decide [how much of a fast wave there is in a function on the line](/read/dev.ana.transform.inversion.four-times-back).
@@ -154,7 +154,7 @@ First say roughly how large it is. Then find the residues of $\frac{\pi\cot\pi z
 +++
 The term for $n = 0$ is $1$, those for $n = \pm1$ are $\frac12$, those for $n = \pm2$ are $\frac15$. So the sum is more than $2.4$.
 
-On the circle with the radius $r = N + \frac12$ the integral is at most $2\pi r \cdot \frac{\pi M}{r^2 - 1}$, which tends to $0$. So the sum over all $n$ plus the residues at $\pm i$ is $0$. The residue at $i$ is $\frac{\pi\cot\pi i}{2i}$, and
+On the circle with the radius $r = N + \frac12$ the absolute value of the integral is at most $2\pi r \cdot \frac{\pi M}{r^2 - 1}$, which tends to $0$. So the sum over all $n$ plus the residues at $\pm i$ is $0$. The residue at $i$ is $\frac{\pi\cot\pi i}{2i}$, and
 
 $$\cot\pi i = i\,\frac{e^{-\pi} + e^\pi}{e^{-\pi} - e^\pi} = -i\,\frac{e^\pi + e^{-\pi}}{e^\pi - e^{-\pi}} .$$
 

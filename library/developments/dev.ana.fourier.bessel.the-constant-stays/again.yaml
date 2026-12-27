@@ -1,15 +1,17 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: 'Perpendicular'
-  ask: 'The best constant for $x^4$ stays when $\cos\pi x$ joins, and moves when $x^2$ joins. Why?'
-  say: '$\cos\pi x$ is perpendicular to the constant $1$: the average of the product is $0$. So it cannot change the average
-    of the approximation. $x^2$ has an average of its own, and the constant must make up for it.'
+  ask: 'On the interval from $-1$ to $1$ the best constant for $x^4$ stays when $\cos\pi x$ joins, and moves when $x^2$
+    joins. Why?'
+  say: '$\cos\pi x$ is perpendicular to the constant $1$: on this interval the average of the product is $0$. So it cannot
+    change the average of the approximation. $x^2$ has an average of its own, and the constant must make up for it.'
 - part: 'The waves'
   ask: 'How does one find the share of the wave $e_n$ in $f$, and why can one find it without the other waves?'
   say: '$\hat f(n)$ is the average of $f(x)e^{-2\pi inx}$ over a full round. The waves are perpendicular to each other and
     have the length $1$. So the shadow of $f$ in the direction of $e_n$ is $\hat f(n)e_n$, whatever other waves are
     used.'
 - part: 'The best approximation'
-  ask: 'What is best about the partial sum $S_Nf$? And why do the squares of all shares have a finite sum?'
+  ask: '$f$ is continuous with the period $1$. What is best about the partial sum $S_Nf$? And why do the squares of all
+    shares have a finite sum?'
   say: 'Among all sums of the waves $e_{-N}, \dots, e_N$ it has the least distance from $f$ in the mean square, not at each
     point. What is left over is perpendicular to it, so $\|f\|^2 = \|f - S_Nf\|^2 + \sum_{|n| \le N}|\hat f(n)|^2$. So
     these sums never exceed $\|f\|^2$.'

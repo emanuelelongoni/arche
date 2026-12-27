@@ -1,13 +1,16 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: 'No peak'
-  ask: 'Why can the absolute value of a holomorphic function not have a peak?'
-  say: 'The value in the centre is the average over each small circle. If no value on the circle is larger in absolute value
-    than the average, all are equal to it. So the function is constant on a disc, and then on the whole connected open
-    set.'
+  ask: 'Why can the absolute value of a holomorphic function on a connected open set not have a peak, unless the function is
+    constant?'
+  say: 'The value at a point is the average over each small circle around it. If no value on the circle is larger in absolute
+    value than the average, all are equal to it. So the function is constant on a disc, and then on the whole
+    connected open set.'
 - part: 'All values nearby'
-  ask: 'A holomorphic function, not constant, takes the value $c$. How does one show that it takes all values near $c$?'
-  say: 'Suppose that $w$, very close to $c = f(a)$, is left out. Then $\frac1{f - w}$ is holomorphic. At $a$ it is very
-    large, and on some small circle around $a$ it is not. But the value at $a$ is an average over the circle.'
+  ask: 'A holomorphic function on a connected open set, not constant, takes the value $c$ at $a$. How does one show that it
+    takes all values near $c$?'
+  say: 'The zeros of $f - c$ stand apart. So there is a small circle around $a$ on which $|f - c|$ stays above some $m > 0$.
+    Suppose that $w$, very close to $c$, is left out. Then $\frac1{f - w}$ is holomorphic. At $a$ it is very large,
+    and on the circle it is not. But the value at $a$ is an average over the circle.'
 - part: 'And no hollow?'
   ask: 'What do the hollows of $|f|$ look like, and what follows for polynomials?'
   say: 'If $f$ is not constant and the open set is connected, each hollow is a zero. For where $f \ne 0$, a hollow of $|f|$
@@ -16,8 +19,8 @@
 - part: 'A disc into itself'
   ask: 'A holomorphic map of the open disc into itself keeps the centre. Why does it move no point outwards? And what does
     one do if another point is kept?'
-  say: 'Divide by $z$: the function $g(z) = \frac{f(z)}z$ is holomorphic, and on the circle $|z| = r$ it is at most
-    $\frac1r$. So it is at most this inside, too. Let $r$ go to $1$. For another point one first moves it to the
+  say: 'Divide by $z$: the function $g(z) = \frac{f(z)}z$ with $g(0) = f''(0)$ is holomorphic, and on the circle $|z| = r$ we
+    have $|g| \le \frac1r$. So this holds inside, too. Let $r$ go to $1$. For another point one first moves it to the
     centre by a symmetry of the disc.'
 - part: 'The pins once more'
   ask: 'How does one find a point on the edge where the product of the distances is at least $2$?'

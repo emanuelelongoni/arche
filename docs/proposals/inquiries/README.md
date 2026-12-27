@@ -1,8 +1,8 @@
 # Inquiries: what they are, and forms for them
 
-## Third round: two inquiries at full length
+## Inquiries at full length
 
-27 December 2026, Opus 5.6. The owner's main criticism of the experiments was that they are too brief. They asked for pilots several times as long, up to ten times, in style and substance between a treatise and a reading. They are the first two in `full/`. The owner's judgment, the same day: "Now, *this* is world-class." So they are the model for inquiries, and the owner chose to have many more written before the site gets a place for them.
+27 December 2026, Opus 5.6. The owner's main criticism of the experiments was that they are too brief. They asked for pilots several times as long, up to ten times, in style and substance between a treatise and a reading. They are "One is left over" and "Again and again". The owner's judgment, the same day: "Now, *this* is world-class." So they are the model for inquiries, and the owner chose to have many more written before the site gets a place for them.
 
 | Inquiry | Question | Design | Words | Tasks | Pieces |
 |---|---|---|---|---|---|
@@ -14,20 +14,21 @@
 | The sum of its parts | When is a thing as large as its parts together? | `measure` | about 11,000 | 35 | 8 |
 | The crossing | Can a list be complete? | `one-argument` | about 11,000 | 33 | 7 |
 | The price of a turn | Which turns can live together? | `rotations` | about 11,800 | 32 | 10 |
+| Weight and room | How far can a message be squeezed? | `entropy` | about 11,700 | 49 | 10 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 
 A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.
 
 **What they take from each side.** From a treatise: one question carried from the first page to the last, theorems with full proofs, and matter from several subjects. From a reading: small steps, a task before almost every proof, and hints that open one after the other. What is their own: the reader answers the question of the inquiry four times, and each time sees what they wrote before.
 
-- Each has seven chapters, each a sitting. The last has four problems, what is still open, and our answer beside the reader's.
+- Each has seven or eight chapters, each a sitting. The last has four problems, what is still open, and our answer beside the reader's.
 - They stand on their own. A reading is linked where a reader may need more, with the reason to open it.
-- They go beyond the designs. The first also holds the two squares theorem with its windmills, Sperner, Brouwer and Smith. The second also holds Kepler's equation, the slow walk of the sine and the first doubling. The library has atoms with a certificate for many of these already.
+- They go beyond the designs. "One is left over" also holds the two squares theorem with its windmills, Sperner, Brouwer and Smith. "Again and again" also holds Kepler's equation, the slow walk of the sine and the first doubling. The library has atoms with a certificate for many of these already.
 - `*On trust:*` marks what is said without a proof.
 
 **Checked.** `workshop/check.mjs` and the check of each folder test the links, the text and, by numbers, what the pieces and many sentences say: for example that recutting keeps the outline of every windmill below 120, that the walk first misses some windmills at 229, and the numbers of presses. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script.
 
-**Not checked.** No sentence of the pilots has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
+**Not checked.** No sentence has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
 
 **How to write the next one:** [GUIDE.md](GUIDE.md). Each inquiry has a folder of its own in `full/`, with its text, its pieces, its tests, and in `notes.md` its sources and what is not yet checked. `workshop/` holds what they share.
 

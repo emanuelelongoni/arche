@@ -1,39 +1,10 @@
 // The things the reader works with. Each gets an empty <figure> and fills it.
-import { inline, el, S, picture, line, buttons, press, num, group } from "../draw.js";
+import { inline, el, S, picture, line, buttons, press, grip, num, group } from "../draw.js";
 import * as X from "./math.js";
 
 const list = (pts) => pts.map((p) => p.join()).join(" ");
 const short = (x) => num(x, 2).replace(/\.?0+$/, "").replace(/^−0$/, "0");
 const signed = (x) => (x < 0 ? short(x) : `+${short(x)}`);
-/** A point that can be pulled, or moved with the arrow keys. `to` gets its new place in the units of the picture and may refuse it. */
-function grip(svg, { label, cls, step, at, to }) {
-  const g = S("g", { role: "group", tabindex: 0, class: `grip ${cls}` }, svg);
-  S("circle", { r: 34, class: "grip__far" }, g);
-  S("circle", { r: 13, class: "grip__dot" }, g);
-  g.draw = () => {
-    const [x, y] = at();
-    g.setAttribute("transform", `translate(${x} ${y})`);
-    g.setAttribute("aria-label", label());
-  };
-  const place = (e) => {
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-    return [p.x, p.y];
-  };
-  g.addEventListener("pointerdown", (e) => {
-    g.setPointerCapture(e.pointerId);
-    g.classList.add("held");
-  });
-  g.addEventListener("pointermove", (e) => g.classList.contains("held") && to(place(e)));
-  for (const end of ["pointerup", "pointercancel"]) g.addEventListener(end, () => g.classList.remove("held"));
-  g.addEventListener("keydown", (e) => {
-    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    const [x, y] = at();
-    to([x + d[0] * step, y + d[1] * step]);
-  });
-  return g;
-}
 const interactive = (box, view, label) => {
   const svg = picture(box, view, label);
   svg.setAttribute("role", "group");

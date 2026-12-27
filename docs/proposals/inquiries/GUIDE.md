@@ -89,11 +89,13 @@ What the reader has in hand at the end of a chapter.
 
 **Colour.** One dark colour for each inquiry, readable as text on white (contrast at least 4.5), not yet taken by another. In your pieces use `var(--you)` for what the reader moves, `var(--ink)`, `var(--quiet)`, and `var(--gold)` for what is found.
 
-**Pieces.** Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its height does not change while one uses it, or the text under it jumps: keep room for the longest line, and measure the height in your script. The text may speak of a piece ("the piece finds no four of a kind"), because the reader has it in the hand. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
+**What the format does not have.** Tables in Markdown: use an `array` in a formula. A long formula with `\qquad` between two parts breaks badly on a phone: put the parts under each other in `aligned`.
+
+**Pieces.** A piece is drawn once before it is on the page. So give colours by classes or `var(…)`, and do not read computed styles or sizes in the first drawing. Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `grip` (a point that can be pulled, or moved with the arrow keys), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its height does not change while one uses it, or the text under it jumps: keep room for the longest line, and measure the height in your script. The text may speak of a piece ("the piece finds no four of a kind"), because the reader has it in the hand. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
 
 ## The way to work
 
-1. Read the design and its readings, the neighbouring treatises in `library/treatises/`, and the inquiries in `full/`. Do not tell again what they tell.
+1. Read the design and its readings, the neighbouring treatises in `library/treatises/`, and the inquiries in `full/`. Do not tell again what they tell. Neither the same puzzle nor the same example should open two doors: look through the tasks of the finished inquiries (`grep -A3 ":::try"`).
 2. Write down the seven questions and the four answers that a good reader would give, before any prose. Ask of each chapter what it adds to the answer.
 3. Write the text whole, then the pieces, then read it again as somebody who does not know the answer. Work every task yourself without looking at "Ours".
 4. Read each sentence as a statement and try to break it: the trivial case, the empty set, equal things, the infinite case. Most errors found in this library stood in the prose round correct theorems.
@@ -103,9 +105,10 @@ What the reader has in hand at the end of a chapter.
 node docs/proposals/inquiries/workshop/check.mjs <name>
 node docs/proposals/inquiries/workshop/build.mjs /tmp/inq <name>
 node docs/proposals/inquiries/workshop/look.mjs /tmp/inq <name> /tmp/look
+node docs/proposals/inquiries/workshop/use.mjs /tmp/inq <name>
 ```
 
-`build` needs `web/node_modules` (`npm ci` in `web/`). Look at the pictures, all pieces included, and use each piece by a script or by hand at both sizes.
+`build` needs `web/node_modules` (`npm ci` in `web/`). `look` opens every chapter and leaves pictures: look at them, all pieces included. `use` presses and moves everything in each piece at both sizes, and reports errors, things that lie under others, and changes of height. A thin line whose middle is crossed by another may be reported and be all right. Neither knows whether a piece says the truth: `check.mjs` in your folder tests that.
 
 6. Write `notes.md`: a table of sources for names, years and quoted facts; for each theorem the atom of the library that states it, compared word by word, with its conditions, or "no atom"; each `On trust`; what was checked, and what was not. This is the list from which Astra works later.
 

@@ -68,8 +68,8 @@ theorem village (p q r : P) (hq : q ≠ p) (hr : r ≠ p)
 private lemma nonstrict (p : P) : ¬ StrictConvexOn ℝ univ (fun x => dist x p) := by
   intro h
   obtain ⟨x,hx⟩ := exists_ne p
-  have hs := h.2 (mem_univ x) (mem_univ p) hx (a := (1:ℝ)/2) (b := (1:ℝ)/2)
-    (by norm_num) (by norm_num) (by norm_num)
+  have hs := h.2 (mem_univ x) (mem_univ p) hx
+    (by norm_num : (0:ℝ) < 1/2) (by norm_num : (0:ℝ) < 1/2) (by norm_num)
   simp only [dist_eq_norm, sub_self, norm_zero, smul_eq_mul, mul_zero, add_zero] at hs
   rw [show (1/2:ℝ) • x + (1/2:ℝ) • p - p = (1/2:ℝ) • (x-p) by module,
     norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)] at hs
@@ -85,7 +85,7 @@ private lemma strict (p : P) : StrictConvexOn ℝ univ (fun x => dist x p ^ 2) :
     simp only [dist_eq_norm, e]
     rw [norm_add_sq_real, norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
       abs_of_pos ha, abs_of_pos hb, real_inner_smul_left, real_inner_smul_right,
-      show x-y = (x-p)-(y-p) by abel, norm_sub_sq_real]
+      show x-y = (x-p)-(y-p) by abel, norm_sub_sq_real (x-p) (y-p)]
     linear_combination -(a*‖x-p‖^2 + b*‖y-p‖^2)*hab
   have hp := dist_pos.mpr hxy
   simp only [smul_eq_mul]

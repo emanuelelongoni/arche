@@ -306,7 +306,7 @@ Let $D$ be a triangle, with its inside and its border. Let $f$ be a continuous m
 
 What could a parity have to do with that? There are infinitely many points here, and we saw with the whole numbers that the law of pairs fails for infinite sets. But we may use it for finite pictures, one after the other, and let them become finer.
 
-First we need a label for each point, one that knows about $f$. Describe a point $a$ of the triangle by three numbers $a_1, a_2, a_3$. Let $a_1$ be its distance from the side opposite the first corner, divided by the height of the triangle over that side. So $a_1$ is $1$ at the first corner and $0$ on the opposite side. In the same way $a_2$ and $a_3$ belong to the other two corners.
+First we need a label for each point, one that knows about $f$. Describe a point $a$ of the triangle by three numbers $a_1, a_2, a_3$. Let $a_1$ be its perpendicular distance from the line through the other two corners, divided by the distance of the first corner from this line. So $a_1$ is $1$ at the first corner and $0$ on the opposite side. In the same way $a_2$ and $a_3$ belong to the other two corners.
 
 The three numbers are never negative, and they change continuously with $a$. Their sum is $1$: join $a$ to the three corners, and the triangle falls into three parts, whose shares of the area are $a_1$, $a_2$ and $a_3$. And they determine the point. For $a_1$ says on which parallel to one side it lies, $a_2$ does the same for another side, and two such lines meet only once. Now compare $a$ with $b = f(a)$.
 
@@ -318,7 +318,7 @@ The three numbers have the sum $1$ before and after. If none became smaller, the
 At the first corner $a = (1, 0, 0)$. Here $a_2$ and $a_3$ are $0$ and cannot become smaller, so the label is $1$. The other corners are similar. On the side between the corners $1$ and $2$ we have $a_3 = 0$, which cannot become smaller. So the label is $1$ or $2$. The same holds for the other sides. These are precisely Sperner's rules.
 :::
 
-The label says in which direction $f$ pushes the point: *closer to the side opposite corner $i$*. A small triangle with all three labels is a place where $f$ pushes towards all three sides almost at once. One cannot be pushed far in this way.
+The label says in which direction $f$ pushes the point: *closer to the line through the two corners other than $i$*. A small triangle with all three labels is a place where $f$ pushes towards all three lines almost at once. One cannot be pushed far in this way.
 
 *Proof of the theorem.* Suppose that $f(a) \ne a$ for all $a$. Then every point has a label. Cut the triangle into small triangles whose sides are all shorter than $\frac1n$. By Sperner's lemma one of them has all three labels. Let $u_n$, $v_n$ and $w_n$ be its corners with the labels $1$, $2$ and $3$.
 
@@ -342,7 +342,7 @@ Without the border, push everything towards a corner. With a hole, turn.
 
 So the theorem holds because of the shape of the triangle as a whole. It holds just as well for a disc. Lay the triangle over the disc so that they share an inner point, and stretch or shrink each ray from this point until the border of the disc comes to the border of the triangle. This is a continuous map $h$ from the disc to the triangle, with a continuous map back. If $f$ is a continuous map from the disc to itself, then $h \circ f \circ h^{-1}$ is a continuous map from the triangle to itself, and a fixed point $a$ of the one gives the fixed point $h^{-1}(a)$ of the other.
 
-The proof is also a method, up to a point. Walk through the doors in a fine picture, and you find a small triangle where $f$ moves the corners very little. But be careful with what that means. It is a place that is *nearly* fixed. How far away a true fixed point may be, one cannot tell from the small movement alone. A map that moves every point by a thousandth of its way towards one corner moves all points very little, and only that corner is fixed.
+The proof is also a method, up to a point. Take a fine picture. If one of its corners does not move, you have found a fixed point, and you stop. Otherwise all of them have labels. Go in through a door on the outside and walk on through the doors. The walk may lead out again. Then try an outer door that you have not used. Their number is odd, so at last a walk ends inside, in a small triangle with all three labels. There $f$ moves the corners very little. But be careful with what that means. It is a place that is *nearly* fixed. How far away a true fixed point may be, one cannot tell from the small movement alone. A map that moves every point by a thousandth of its way towards one corner moves all points very little, and only that corner is fixed.
 
 ## A second round trip
 
@@ -670,9 +670,11 @@ So the number of solutions is divisible by $p$. As $f$ has no constant term, $(0
 
 ## Still open
 
-Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. Christos Papadimitriou described the class of these problems in 1994. If the corridors are one-way streets as well, one gets a smaller class inside it. To that one belongs the search for a point that Brouwer's map moves by less than a given amount. (The point that stays may have coordinates that no finite list of digits writes down, so one asks for a point that nearly stays.)
+Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. If somebody gives you a list of all the rooms, that is easy: you walk. But here nobody does. The rooms have short names, and a short rule computes from the name of a room the names of its neighbours. With names of $100$ binary digits there can be $2^{100}$ rooms, and the corridor may go through most of them.
 
-*On trust:* nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
+*On trust:* Christos Papadimitriou described the class of these problems in 1994. If the corridors are one-way streets as well, one gets a class inside it, and nobody knows whether it is really smaller. To that one belongs the search for a point that Brouwer's map nearly leaves in its place. For this the map must be given by finitely many signs: as a list of steps, each of which adds two numbers, multiplies a number by a given fraction, or takes the larger or the smaller of two numbers. One also gives a fraction greater than $0$, and asks for a point that the map moves by less than that. (The point that stays may have coordinates that no finite list of digits writes down.)
+
+*On trust:* nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question, that is, of the number of signs with which the rule and the fractions are written down. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
 
 :::answer 3
 **When does a number prove that a thing is there?** Give your answer for the last time. A good one says what has to be chosen, what has to be counted twice, and when the method is silent.

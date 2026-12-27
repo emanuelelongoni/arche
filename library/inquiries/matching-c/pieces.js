@@ -263,12 +263,12 @@ export const pieces = {
           press(k, `${word} ${i + 1}`, () => toggle(set, i));
         }
       }
-      if (numbers) numbers.forEach((r, i) => r.forEach((x, j) => x && (S("text", { x: j + 0.5, y: i + 0.62, class: "entry" }, svg).textContent = x)));
+      if (numbers) numbers.forEach((r, i) => r.forEach((x, j) => g[i].includes(j) && (S("text", { x: j + 0.5, y: i + 0.62, class: "entry" }, svg).textContent = x)));
       for (const [r, c] of rooks) S("path", { d: `M${c + 0.22} ${r + 0.8}h.56v-.12h-.08v-.26h.08v-.24h-.12v.08h-.1v-.08h-.12v.08h-.1v-.08h-.12v.24h.08v.26h-.08z`, class: "rook" }, svg);
       const bare = g.some((l, r) => l.some((c) => !rows.has(r) && !cols.has(c))), k = rooks.length, l = rows.size + cols.size;
       const can = g.some((m, r) => m.some((c) => !rooks.some((q) => q[0] === r || q[1] === c)));
       says.textContent = `${many(k, "rook")}${can ? "" : ", and no other can be added"}. ${l ? `${many(l, "line")}, ${bare ? "and some good squares lie on none" : "and all good squares lie on them"}. ` : ""}${l && !bare ? (k === l ? "So nobody can place more." : `So nobody can place more than ${l}.`) : ""}`;
-      thrown.textContent = numbers ? `Determinant modulo 101: ${det}. ${det ? `So ${n} rooks can stand.` : `So probably ${n} rooks cannot stand, but it could be chance.`}` : "";
+      thrown.textContent = numbers ? `Determinant modulo 101: ${det}. ${det ? `So ${n} rooks can stand.` : `This decides nothing. If ${n} rooks can stand, 0 comes with a chance of at most ${n} in 101. Throw again.`}` : "";
     };
     box.append(
       el("<div class='side'></div>"),
@@ -281,7 +281,7 @@ export const pieces = {
       buttons([
         ["Throw numbers", () => {
           const good = X.goodLists(n, burnt);
-          numbers = good.map((l) => Array.from({ length: n }, (_, c) => (l.includes(c) ? 1 + Math.floor(Math.random() * 100) : 0)));
+          numbers = good.map((l) => Array.from({ length: n }, (_, c) => (l.includes(c) ? Math.floor(Math.random() * 101) : 0)));
           det = X.det(numbers, 101);
           draw();
         }],
@@ -363,13 +363,14 @@ export const pieces = {
 
   overlay(box) {
     const at = [[70, 60], [190, 45], [320, 70], [450, 50], [560, 85], [60, 180], [180, 170], [300, 190], [430, 170], [555, 200], [130, 280], [255, 290], [385, 285], [500, 295]];
-    let one, two;
+    let one, two, goal;
     const svg = picture(box, "0 0 620 340", "Two matchings of the same points");
     svg.removeAttribute("role");
     const says = line();
     const size = (m) => m.filter((v) => v >= 0).length / 2;
     const load = () => {
       [one, two] = X.twoAnswers(at, 165);
+      goal = size(two);
       draw("");
     };
     const draw = (text) => {
@@ -391,9 +392,9 @@ export const pieces = {
         });
       }
       const a = size(one), b = size(two);
-      says.textContent = `${text ? `${text} ` : ""}Black ${a}, red ${b}.`;
+      says.textContent = `${text ? `${text} ` : ""}Black ${a}, red ${b}. ${a >= goal ? `Black has the ${goal} lines that red had at the beginning.` : `Red had ${goal} at the beginning.`}`;
     };
-    box.append(caption("Press a connected piece to exchange the two colours on it. Bring black to the number of red."), says, buttons([["Two others", load]]));
+    box.append(caption("Press a connected piece to exchange the two colours on it. Bring black to the number of lines that red has at the beginning. A line in both colours side by side is one line that both have."), says, buttons([["Two others", load]]));
     load();
   },
 

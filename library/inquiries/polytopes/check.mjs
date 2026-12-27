@@ -179,4 +179,10 @@ for (let n = 2; n < 8; n++) {
   assert.deepEqual(h, [...h].reverse());
   if (n === 4) assert.deepEqual(h, [1, 11, 11, 1]);
 }
+// deep cuts, again and again at the same place: the piece stops before the numbers become wrong
+{
+  let s = X.cube(), k = 0;
+  for (let next; k < 60 && X.sound((next = X.cut(s, X.knife(s, 0, 0.8)))); k++) (s = next), assert.equal(s.corners.length, 2 * s.walls.length - 4);
+  assert(k > 2 && k < 60);
+}
 console.log("polytopes: all numbers agree");

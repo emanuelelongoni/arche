@@ -44,6 +44,9 @@ export function knife({ corners, demands }, i, deep) {
   const hs = corners.map((x) => dot(u, x)), top = dot(u, v), low = Math.min(...hs);
   return [u, top - deep * (top - low)];
 }
+/** Can one trust the numbers? A solid that is too small or has corners too close together for the tolerances above gives wrong ones. */
+export const sound = ({ corners, walls, edges }) =>
+  corners.length > 3 && corners.length - edges.length + walls.length === 2 && edges.every((e) => e.walls.length === 2) && [0, 1, 2].some((m) => Math.max(...corners.map((c) => c[m])) - Math.min(...corners.map((c) => c[m])) > 0.2);
 export const goes = ({ corners }, [u, l]) => corners.map((x, i) => i).filter((i) => dot(u, corners[i]) > l + 1e-7);
 export const cut = ({ demands }, d) => solid([...demands, d]);
 export const cutWords = (before, after) => {
@@ -100,7 +103,7 @@ export function borders(shops) {
       else if (s > 0) hi = Math.min(hi, c / s);
       else lo = Math.max(lo, c / s);
     });
-    if (hi - lo > 1e-6) out.push({ i: j, j: i, m, d, lo, hi });
+    if ((hi - lo) * Math.hypot(...d) > 0.01) out.push({ i: j, j: i, m, d, lo, hi });
   }));
   return out;
 }

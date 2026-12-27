@@ -6,7 +6,7 @@ export const pieces = {
   bench(box) {
     let step = X.steps.half, walk = [step.from];
     const svg = picture(box, "0 0 500 500", "The curve of the step, the diagonal and the walk");
-    const side = el("<div></div>"), list = el('<ol class="digits"></ol>'), from = el('<label class="slider"><span>Begin at</span><input type="range" step="0.01"></label>');
+    const side = el("<div></div>"), list = el('<ol class="digits"></ol>'), from = el('<label class="slider"><span>Begin at</span><input type="range" step="0.01"></label>'), far = line();
     const input = from.querySelector("input");
     const draw = () => {
       const [a, b] = step.box, sx = (x) => ((x - a) / (b - a)) * 500, sy = (y) => 500 - sx(y);
@@ -30,13 +30,18 @@ export const pieces = {
       const last = pts[pts.length - 1];
       S("circle", { cx: cut(last[0]), cy: cut(last[1]), r: 7, class: "now" }, svg);
       const show = Math.max(0, walk.length - 9);
+      far.textContent = "";
       list.start = show;
       list.replaceChildren(...walk.slice(show).map((x, i) => el(`<li value="${show + i}">${num(x)}</li>`)));
     };
     const go = (n) => {
       for (let i = 0; i < n; i++) {
         const x = step.f(walk[walk.length - 1]);
-        if (!(Math.abs(x) < 1e12)) break;
+        if (!(Math.abs(x) < 1e12)) {
+          draw();
+          far.textContent = "The next place is more than 10¹² away from 0, or not defined. The walk stops here.";
+          return;
+        }
         walk.push(x);
       }
       draw();
@@ -51,7 +56,7 @@ export const pieces = {
       draw();
     };
     input.addEventListener("input", () => ((walk = [+input.value]), draw()));
-    side.append(choice(Object.entries(X.steps).map(([k, s]) => [k, s.name]), "half", load), from, buttons([["Press", () => go(1)], ["Press ten times", () => go(10)], ["Begin again", () => ((walk = [+input.value]), draw())]]), list);
+    side.append(choice(Object.entries(X.steps).map(([k, s]) => [k, s.name]), "half", load), from, buttons([["Press", () => go(1)], ["Press ten times", () => go(10)], ["Begin again", () => ((walk = [+input.value]), draw())]]), far, list);
     box.append(side);
     load("half");
   },
@@ -113,6 +118,7 @@ export const pieces = {
     const svg = picture(box, "0 0 640 300", "The first eighty places of the walk");
     const says = line();
     const cv = el('<canvas width="1280" height="600" hidden aria-label="The places visited in the long run, for each r"></canvas>');
+    const key = el(`<p class="quiet" hidden>${inline("A sample: $1280$ values of $r$, from left to right. For each one the walk begins at $0.3$, and the places from step $401$ to step $560$ are drawn, one above the other.")}</p>`);
     const settle = () => {
       let x = 0.2;
       for (let i = 0; i < 3000; i++) x = r * x * (1 - x);
@@ -132,7 +138,7 @@ export const pieces = {
       S("polyline", { points: pts.map((p) => p.join()).join(" "), class: "thin" }, svg);
       for (const [a, b] of pts) S("circle", { cx: a, cy: b, r: 3.4, class: "now" }, svg);
       const n = settle();
-      says.innerHTML = inline(`$r = ${r.toFixed(3)}$. ${n === 1 ? "After $3000$ steps the next place is less than $0.00001$ away." : n ? `After $3000$ steps the walk is back within $0.00001$ after ${n} more.` : "After $3000$ steps the walk does not come back within $0.00001$ in $64$ more."}`);
+      says.innerHTML = inline(`$r = ${r.toFixed(3)}$. ${n === 1 ? "In this calculation, after $3000$ steps the next place is less than $0.00001$ away." : n ? `In this calculation, after $3000$ steps the walk is back within $0.00001$ after ${n} more.` : "In this calculation, after $3000$ steps the walk does not come back within $0.00001$ in $64$ more."}`);
       if (all) chart();
     };
     const chart = () => {
@@ -150,8 +156,8 @@ export const pieces = {
       c.fillStyle = "#c8321c";
       if (r >= 2.6) c.fillRect(((r - 2.6) / 1.4) * 1280 - 1.5, 0, 3, 600);
     };
-    const row = buttons([["Show all r from 2.6 to 4 at once", () => ((all = !all), (cv.hidden = !all), row.firstChild.setAttribute("aria-pressed", all), draw())]]);
-    box.append(el(`<figcaption>${inline("The first eighty places of the walk with $r\\,x(1-x)$, from $x = 0.2$.")}</figcaption>`), slider("$r$", 1, 4, 0.005, r, (v) => ((r = v), draw())), says, row, cv);
+    const row = buttons([["Show all r from 2.6 to 4 at once", () => ((all = !all), (cv.hidden = key.hidden = !all), row.firstChild.setAttribute("aria-pressed", all), draw())]]);
+    box.append(el(`<figcaption>${inline("The first eighty places of the walk with $r\\,x(1-x)$, from $x = 0.2$. Every place is rounded to about sixteen digits. For some $r$ this changes the later places completely.")}</figcaption>`), slider("$r$", 1, 4, 0.005, r, (v) => ((r = v), draw())), says, row, cv, key);
     draw();
   },
 
@@ -184,7 +190,7 @@ export const pieces = {
       says.textContent = n ? `After ${n} ${n === 1 ? "step" : "steps"}. The largest difference found between the last two guesses is about ${Math.max(...walk[n].map((v, i) => Math.abs(v - walk[n - 1][i]))).toPrecision(3)}.` : "The first guess.";
     };
     box.append(
-      el(`<figcaption>${inline("The time runs from $0$ to $4$. The dark curve is the present guess, the pale ones are those before it. Each integral is a sum of $300$ narrow strips. A curve that leaves the frame goes on outside it.")}</figcaption>`),
+      el(`<figcaption>${inline("The time runs from $0$ to $4$. The dark curve is the present guess, the pale ones are those before it. The time is divided into $300$ strips, and each integral up to a time is the sum of the strips before it, each taken as a trapezoid. A curve that leaves the frame goes on outside it.")}</figcaption>`),
       choice(Object.entries(laws).map(([k, v]) => [k, v[0]]), law, (k) => ((law = k), reset())),
       choice(Object.entries(starts).map(([k, v]) => [k, v[0]]), start, (k) => ((start = k), reset())),
       buttons([["Again", () => go(1)], ["Ten times", () => go(10)], ["Begin again", reset]]),
@@ -293,7 +299,7 @@ export const pieces = {
       el('<p class="quiet">Other machines, with other copies:</p>'),
       choice(Object.keys(X.machines).map((k) => [k, k]), "Three halves", (k) => ((maps = X.machines[k]), wipe(cat))),
     );
-    side.append(el('<p class="quiet">The sheet has 512 dots in each direction, and places are rounded to them. What a machine puts outside the sheet is lost.</p>'));
+    side.append(el('<p class="quiet">The sheet has 512 dots in each direction, and places are rounded to them. What Copy puts outside the sheet is lost. The point of Dust leaves no mark there, but it may come back.</p>'));
     box.append(cv, side);
     wipe(cat);
   },
@@ -324,7 +330,7 @@ export const pieces = {
       into((e.clientX - q.left) / q.width, (e.clientY - q.top) / q.height);
     });
     const side = el("<div></div>");
-    side.append(says, buttons([["Enlarge the middle", () => into(0.5, 0.5)], ["Back to the whole", () => ((view = first), draw())]]), el('<p class="quiet">The paler a point, the longer its walk.</p>'));
+    side.append(says, buttons([["Enlarge the middle", () => into(0.5, 0.5)], ["Back to the whole", () => ((view = first), draw())]]), el('<p class="quiet">The paler a point, the longer its walk. Black: not arrived after 60 steps, or no step possible.</p>'));
     box.append(cv, side);
     draw();
   },

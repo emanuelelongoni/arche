@@ -54,7 +54,7 @@ Two burnt squares cut the round trip into two pieces, or into one if they are ne
 +++ Ours
 Yes, always. Go down the first column. Then come back up through the other seven, row by row, from left to right and from right to left. The last of the eight rows ends beside the first column again, and the trip closes. It visits all squares, and the colours alternate.
 
-Burn a white square and a black one. The trip falls into two pieces (one of them may be empty). Each piece begins next to one burnt square and ends next to the other. If the burnt square before it is white, it begins with black, and as the square after it is black, it ends with white. So it has as many white squares as black ones, and one covers it with dominoes from one end to the other.
+Burn a white square and a black one. The trip falls into two pieces (one of them may be empty, and then nothing is to be done there). A piece that is not empty begins next to one burnt square and ends next to the other. If the burnt square before it is white, it begins with black, and as the square after it is black, it ends with white. So it has as many white squares as black ones, and one covers it with dominoes from one end to the other.
 :::
 
 This proof is by Ralph Gomory. It hands you the covering. So we have met two kinds of things that end all discussion: a covering, and a group with too few candidates. One says "it can be done", the other "it cannot".
@@ -115,7 +115,7 @@ This is the surprise. One was not looking for a reason. One was trying to help $
 Let finitely many people each have a list of candidates. All can choose at once, each a different candidate, exactly if no group has fewer candidates than members: $|N(S)| \ge |S|$ for each set $S$ of people.
 :::
 
-*Proof.* If all can choose, the members of $S$ have chosen $|S|$ different candidates from $N(S)$. For the other direction let no group be too large for its candidates. Take a choice for as many people as possible, and suppose that $a_0$ has nobody. Let $a_0$ ask. If the asking arrives at a free candidate, everybody on the way moves on by one, and one more person is served, which was impossible. As there are finitely many people, the asking ends. So it ends in a group $S$ with $|N(S)| = |S| - 1$, and there is no such group. $\square$
+*Proof.* If all can choose, the members of $S$ have chosen $|S|$ different candidates from $N(S)$. For the other direction let no group be too large for its candidates. Take a choice for as many people as possible, and suppose that $a_0$ has nobody. Let $a_0$ ask. If the asking arrives at a free candidate, everybody on the way moves on by one, and one more person is served, which was impossible. (Nobody is asked twice. So each person who is asked remembers one person whose question led to them, and going back in this way one finds a chain in which nobody occurs twice.) The candidates who are held are finitely many. So if somebody with an endless list is asked, there is a free candidate at once. Otherwise there are finitely many people with finite lists, and the asking ends. So it ends in a group $S$ with $|N(S)| = |S| - 1$, and there is no such group. $\square$
 
 Philip Hall published the theorem in 1935. Now go back to the third board.
 
@@ -127,10 +127,10 @@ One could test all groups, or one could let people ask. Estimate the work for $3
 +++ Ours
 There are $2^{30}$ groups, a little more than a thousand million.
 
-The asking goes along the lines between people and candidates, and no line has to be used twice in one round, because a person who has been asked is not asked again. There are $300$ lines and $30$ people to be served. So at most $9000$ steps settle the matter, and at the end one holds either a matching or a group that prevents it.
+The asking goes along the lines between people and candidates, and no line has to be used twice in one round, because a person who has been asked is not asked again. There are $300$ lines and $30$ people to be served. So one reads at most $9000$ entries in the lists, besides the little work of moving people on. This settles the matter, and at the end one holds either a matching or a group that prevents it.
 :::
 
-Notice what kind of theorem this is. To *find* the answer takes some work. To *check* it takes none. Whoever says "it can be done" shows a matching. Whoever says "it cannot be done" shows a group. The theorem says that one of the two always has something to show.
+Notice what kind of theorem this is. To *find* the answer takes some work. To *check* it takes much less. Whoever says "it can be done" shows a matching, and one looks once at each pair. Whoever says "it cannot be done" shows a group, and one reads the lists of its members and counts. The theorem says that one of the two always has something to show.
 
 :::try friends
 Each of $n$ people has a list of candidates, and the lists are ordered by length: the first person knows at least one candidate, the second at least two, the $k$-th at least $k$. Can all choose?
@@ -237,7 +237,7 @@ A timetable, with the machines of Ada, Ben and Cem:
 - four hours $M_2, M_1, M_3$
 - one hour $M_2, M_3, M_1$
 
-*In general.* Let all rows and columns have the sum $h > 0$. A person knows a machine if the number is not $0$. The numbers in $k$ rows have the sum $kh$, and they stand in the columns of the machines that these $k$ people know. Each column holds only $h$. So the people know at least $k$ machines, and all can be placed at once. Leave them there for $t$ hours, where $t$ is the smallest of the chosen numbers. Then all rows and columns have the sum $h - t$, no number is below $0$, and at least one more number has become $0$. So after finitely many steps all numbers are $0$, and by then exactly $h$ hours have passed.
+*In general.* Let all rows and columns have the sum $h$. If $h = 0$, there is nothing to do. So let $h > 0$. With $r$ rows and $c$ columns all hours together are $rh = ch$, so $r = c$, and as soon as every person is at a machine, every machine is in use. A person knows a machine if the number is not $0$. The numbers in $k$ rows have the sum $kh$, and they stand in the columns of the machines that these $k$ people know. Each column holds only $h$. So the people know at least $k$ machines, and all can be placed at once. Leave them there for $t$ hours, where $t$ is the smallest of the chosen numbers. Then all rows and columns have the sum $h - t$, no number is below $0$, and at least one more number has become $0$. With the new table one begins again. So after finitely many steps all numbers are $0$, and by then exactly $h$ hours have passed.
 :::
 
 The hours need not be whole. Divide the table by $8$. Then all rows and columns have the sum $1$, and the timetable says: *each table of numbers that are not negative, with the sum $1$ in each row and column, is a mixture of tables with a single $1$ in each row and column*. This is the theorem of Birkhoff. A question about work in a factory, a pack of cards, and cosets have turned out to be one count.
@@ -311,12 +311,12 @@ Exactly if there is a burnt block with $r + s = n + 1$.
 
 If $n$ rooks cannot stand, then $n - 1$ lines contain all good squares, say $p$ rows and $q$ columns with $p + q = n - 1$. (If fewer are enough, add some.) The other $n - p$ rows and $n - q$ columns meet only in burnt squares, and $(n - p) + (n - q) = n + 1$.
 
-If there is such a block, its $r$ rows know only $n - s = r - 1$ columns. That is a group with too few candidates.
+If there is such a block, its $r$ rows know at most the $n - s = r - 1$ other columns. That is a group with too few candidates.
 :::
 
 ## A row of numbers that must be zero
 
-Write numbers on the good squares and $0$ on the burnt ones. This gives a table with $n$ rows and $n$ columns, and it has a determinant. The determinant is a sum. Each term is a product of $n$ numbers, one from each row and one from each column, with a sign. In other words, *each term belongs to $n$ squares on which rooks could stand*.
+Write numbers on the good squares and $0$ on the burnt ones. This gives a table with $n$ rows and $n$ columns, and it has a determinant. The determinant is a sum. Each term is a product of $n$ numbers, one from each row and one from each column, with a sign. If a term is not $0$, all its numbers stand on good squares. In other words, *each term that is not $0$ belongs to $n$ squares on which rooks can stand*.
 
 :::try det
 What do you know of the determinant of a table with a block of zeros of $r$ rows and $s$ columns, if $r + s > n$?
@@ -331,7 +331,7 @@ Where the sum over all these products comes from.
 This can be turned round, and then it becomes strange. Throw random numbers on the good squares and calculate the determinant. *If it is not $0$, then $n$ rooks can stand.* For at least one term is not $0$, and it stands on good squares. A determinant is calculated quickly, also for a thousand rows, by adding multiples of rows to others. So one learns that everybody can be matched, *and nobody has seen a single pair*. Try it with the rooks.
 
 :::try blind
-And if the determinant is $0$? Calculate with remainders modulo a prime $p$, and throw each number by chance, all $p$ remainders being equally likely. Show: if $n$ rooks can stand, the determinant is $0$ with a chance of at most $\frac np$.
+And if the determinant is $0$? Calculate with remainders modulo a prime $p$, and throw the number for each good square by chance, all $p$ remainders being equally likely, $0$ too, and each throw independent of the others. Show: if $n$ rooks can stand, the determinant is $0$ with a chance of at most $\frac np$.
 +++ A hint
 Put a variable $x_{ij}$ on each good square. Why is the determinant then not the polynomial $0$? What is its degree?
 +++ Another hint
@@ -339,12 +339,12 @@ Show by induction on the number of variables: a polynomial of degree $d$, not th
 +++ Ours
 Let $n$ rooks stand somewhere. Put $1$ on their squares and $0$ on all others. The determinant is then $1$ or $-1$. So the polynomial is not $0$. All its terms have degree $n$.
 
-Now let $f$ be any polynomial that is not $0$, of degree at most $d$. With no variable at all, $f$ is a number other than $0$. Otherwise write $f = x^k g + (\text{lower powers of } x)$, where $g \ne 0$ does not contain $x$. Its degree is at most $d - k$. Throw the other variables first. With a chance of at most $\frac{d-k}p$ the value of $g$ is $0$. If it is not, then $f$ has become a polynomial in $x$ of degree $k$, which has at most $k$ zeros among the $p$ remainders. So the last throw makes it $0$ with a chance of at most $\frac kp$. Together this is at most $\frac dp$.
+Now let $f$ be any polynomial that is not $0$, of degree at most $d$. With no variable at all, $f$ is a number other than $0$. Otherwise write $f = x^k g + (\text{lower powers of } x)$, where $g \ne 0$ does not contain $x$. Its degree is at most $d - k$. Throw the other variables first. With a chance of at most $\frac{d-k}p$ the value of $g$ is $0$. If it is not, then $f$ has become a polynomial in $x$ of degree $k$, which has at most $k$ zeros among the $p$ remainders. (Each zero $a$ splits off a factor $x - a$, as with ordinary numbers, and in the remainders of a prime a product is $0$ only if one of its factors is.) So the last throw makes it $0$ with a chance of at most $\frac kp$. Together this is at most $\frac dp$.
 
-With $n = 1000$ and a prime near a thousand million, a wrong $0$ comes less often than once in a hundred thousand times. If one gets $0$ twice, one can go home.
+With $n = 1000$ and a prime near a thousand million, a wrong $0$ comes less often than once in a hundred thousand times. And if $n$ rooks can stand, two independent throws both give $0$ less often than once in a hundred thousand million times.
 :::
 
-A throw can err only in one direction. A number other than $0$ is a proof. A $0$ is only a strong suspicion.
+A throw can err only in one direction. A number other than $0$ is a proof. A $0$ proves nothing. It says only this: if $n$ rooks can stand after all, something has happened that is rare when $p$ is much larger than $n$. Then one throws again.
 
 ## Chains
 
@@ -405,7 +405,7 @@ On nine squares four dominoes leave one square bare. Begin there. Wherever I go,
 It looks as if the number of squares decides, even for me and odd for you. But a chessboard without two opposite corners has $62$ squares, and there you can win.
 
 :::law The game with the coin
-Let any finite set of points be given, some of them joined by lines. You put the coin on a point, and I make the first move. I can always win if the points can be matched completely along the lines. If they cannot, you can win.
+Let any finite set of points be given, at least one, and let some of them be joined by lines. You put the coin on a point, and I make the first move. I can always win if the points can be matched completely along the lines. If they cannot, you can win.
 :::
 
 The first half has been shown: I move to the partner. In the second half *you* need a plan, although no complete matching exists.
@@ -422,7 +422,7 @@ No. Suppose that I reach another point without a partner. The way of the coin be
 So wherever I go, there is a partner. And it has not been visited, because apart from the beginning the coin has visited whole pairs only. You always have an answer.
 :::
 
-A way that begins and ends at points without partners, and on which the lines are by turns outside and inside of the matching, is called an *improving path*. It is the same thing as the chain of people who move on by one. But now nobody has asked whether there are two sides.
+A way that leads from a point without a partner to *another* point without a partner, visits no point twice, and has lines that are by turns outside and inside of the matching, is called an *improving path*. It is the same thing as the chain of people who move on by one. But now nobody has asked whether there are two sides.
 
 ## Two answers on top of each other
 
@@ -432,7 +432,7 @@ When a matching has an improving path, it is not the largest. Is the opposite tr
 :::
 
 :::try pieces
-Colour the lines of my matching black and those of the other one red. Lines that both have in common are drawn once and left alone. What can a connected piece of this picture look like?
+Colour the lines of my matching black and those of the other one red. A line that both have is one line, and it is left alone, though you see it in both colours side by side. What can a connected piece of this picture look like?
 +++ A hint
 How many lines can meet in one point?
 +++ Ours
@@ -452,11 +452,11 @@ A matching in a finite set of points with lines is a largest one exactly if it h
 A comparison of two whole things has given a step at one place. That is worth remembering: *if you want to know how to get from what you have to something better, lay the better one over it, even if you do not know it.*
 
 :::try unique
-Between two finite sides all are matched. Each person knows at least two candidates. Show that there is a second way to match everybody.
+Between two finite sides, with at least one person, all are matched. Each person knows at least two candidates. Show that there is a second way to match everybody.
 +++ A hint
 Start with a person and go to a candidate that is not their own. Go on to the holder. When does this end?
 +++ Ours
-From a person go to a candidate other than their own, then to the holder of this candidate, then again to a candidate other than the holder's own, and so on. Everybody knows two, so one never has to stop, and as there are finitely many, one comes back to a person who has been there. From this person round to the same person there is a loop, on which every second line belongs to the matching. Exchange the lines along the loop. Everybody is still matched, and differently.
+From a person go to a candidate other than their own, then to the holder of this candidate, then again to a candidate other than the holder's own, and so on. Everybody knows two, so one never has to stop, and as there are finitely many, one comes to a person who has been there before. Stop at the first one. From this person round to the same person there is a loop that meets nobody else twice, on which every second line belongs to the matching. Exchange the lines along the loop. Everybody is still matched, and those on the loop differently.
 
 So if there is *only one* way to match everybody, somebody had no choice at all.
 :::
@@ -485,7 +485,7 @@ Let everybody in a crowd appear twice, once on the left as somebody who chooses 
 +++ A hint
 If Ann chooses Bo, Bo may choose somebody else.
 +++ Ours
-It gives different choices for all. So each person chooses an acquaintance, and each is chosen once. That is a permutation of the crowd that moves everybody to an acquaintance. It falls into rounds: Ann chooses Bo, Bo chooses Cem, and so on back to Ann. A round of two is a pair. A round with an even number of people can be cut into pairs, first with second, third with fourth. Only a round with an odd number resists. *The trouble with one crowd is odd rounds, and nothing else.* Between two sides all rounds are even.
+It gives different choices for all. So each person chooses an acquaintance, and each is chosen once. That is a permutation of the crowd that moves everybody to an acquaintance. It falls into rounds: Ann chooses Bo, Bo chooses Cem, and so on back to Ann. A round of two is a pair. A round with an even number of people can be cut into pairs, first with second, third with fourth. Only a round with an odd number resists. That does not yet mean that the crowd cannot be paired, for another permutation may do better: two rounds of three can perhaps be replaced by three pairs. *A crowd can be paired exactly if some permutation of this kind has only even rounds*, since pairs are such rounds themselves. Between two sides all rounds are even.
 :::
 
 :::read R:dev.grp.permutations.cycle-decomposition.eight-shuffles | How is a permutation cut into cycles?
@@ -551,7 +551,7 @@ So the crowd could be paired without any new acquaintance, and that was excluded
 
 ## Pairs of triangles
 
-The condition of Tutte speaks about all sets $S$. Nobody can test them all. But sometimes one count does it at a stroke, as with the cards. A *bridge* is a line without which its two ends can no longer reach each other. In the crowd of $16$ the three lines in the middle are bridges.
+The condition of Tutte speaks about all sets $S$. With $n$ points there are $2^n$ of them, and soon nobody can test them all. But sometimes one count does it at a stroke, as with the cards. A *bridge* is a line without which its two ends can no longer reach each other. In the crowd of $16$ the three lines in the middle are bridges.
 
 :::try petersen
 Everybody in a crowd knows exactly three others, and there is no bridge. Show that all can be paired.
@@ -609,7 +609,7 @@ For each $n$ let $f_n$ be a choice for the people $0$ to $n$. It exists by Hall'
 Let person $i$ take $c_i$. Two people $i$ and $j$ never get the same, because there is an $f_n$ in which both take exactly these, and there they are different.
 :::
 
-So for endlessly many people with finite lists the reason is still there, and it is even a finite one. If they cannot all choose, some finite group shows it.
+So for people $0, 1, 2, \dots$ with finite lists the reason is still there, and it is even a finite one. If they cannot all choose, some finite group shows it. But the asking need not find it, and it need not end. Let each person $i \ge 1$ know $i$ and $i + 1$ and hold $i$, and let person $0$ know only $1$. If person $0$ asks, then $1$ is asked, then $2$, and so on for ever, and no free candidate appears. Still all can choose: each takes $i + 1$.
 
 :::try dancers
 Two endless rows of dancers, $a_0, a_1, a_2, \dots$ and $b_0, b_1, b_2, \dots$ In the first dance $a_n$ dances with $b_{n+1}$, so $b_0$ sits. In the second $b_n$ dances with $a_{n+1}$, so $a_0$ sits. In the third only those may dance together who have done so before. Can everybody dance?
@@ -631,9 +631,9 @@ Read the lines as maps. The first matching sends each element of $A$ to an eleme
 
 Now let each group consist of a pilot, a plane and a route, and let a list say which triples are possible. Can all pilots, all planes and all routes be used, each exactly once?
 
-One can write down necessary conditions as before. But the three ways to cut four points into pairs have already shown that even the most even distribution is no guarantee. *On trust:* Richard Karp showed in 1972 that this question belongs to a large family of problems of which none has a quick procedure, or all have. No quick one is known. And nobody knows a kind of obstacle that is always there when it fails, and that could always be checked quickly. If a friend says "there is no such plan", they may be right, and still have nothing to show you.
+One can write down necessary conditions as before. But the three ways to cut four points into pairs have already shown that even the most even distribution is no guarantee. *On trust:* Richard Karp showed in 1972 that this question belongs to a large family of problems of which none has a quick procedure, or all have. No quick one is known. Of course one can try all plans, but their number grows enormously with the length of the list. Sometimes a *no* is easy to show, for example if some pilot stands in no triple. But nobody knows a kind of obstacle that is there whenever it fails, that is not much longer than the list, and that can be checked quickly. ("Quickly" means that the work stays below a fixed power of the length of the list.) If a friend says "there is no such plan", they may be right, and still have nothing to show you that you could check in your lifetime.
 
-The step from two to three looks small. Between two sides, and in one crowd, both answers have a witness. For three sides we know only how a *yes* can be shown.
+The step from two to three looks small. Between two sides, and in one crowd, both answers have a witness that is quickly checked. For three sides we know this only of a *yes*.
 
 ## Four problems
 
@@ -676,7 +676,7 @@ Build the chains from size to size. Let each set with $k$ elements choose a set 
 +++ Ours
 A set with $k$ elements lies in $n - k$ sets with $k + 1$ elements. A set with $k + 1$ elements contains $k + 1$ sets with $k$ elements. If $k + 1 \le n - k$, that is, if $2k + 1 \le n$, all sets with $k$ elements can choose different sets above them. If $2k + 1 \ge n$, the count works downwards: all sets with $k + 1$ elements can choose different sets with $k$ elements inside them.
 
-Join each set to the one that it has chosen. Below the middle all lines go up without two meeting, above the middle all go down. So all subsets fall into chains, and each chain passes through the size $m = \lceil \frac n2 \rceil$. There are as many chains as subsets of this size, and that is the same number as for $\lfloor \frac n2 \rfloor$. A family without containment has at most one set from each chain.
+Let $m = \lceil \frac n2 \rceil$. For $k < m$ we have $2k + 1 \le n$. So let each set with $k < m$ elements choose one with $k + 1$ elements above it, and join the two. For $k \ge m$ we have $2k + 1 \ge n$. So let each set with $k + 1 > m$ elements choose one with $k$ elements inside it, and join the two. Between any two neighbouring sizes only one of the two rules is used, and no two sets choose the same one. So all subsets fall into chains. In each chain one comes to the size $m$, from below going up and from above going down. There are as many chains as subsets of this size, and that is the same number as for $\lfloor \frac n2 \rfloor$. A family without containment has at most one set from each chain.
 :::
 
 :::try trees
@@ -690,13 +690,13 @@ Let all be matched, and remove $v$. The piece with its partner lacks a partner f
 
 Now let each removal leave exactly one odd piece. Then the total number of points is even, the point itself together with one odd number and some even ones. Let $w$ be the neighbour of $v$ in the odd piece. Cut only the line $vw$. The tree falls into two sides. The side of $w$ is the odd piece, so the side of $v$ is odd too, as the total is even. If one removes $w$, the side of $v$ is one of the pieces, and it is odd. So $w$ names $v$. All points name each other in pairs, and that is the matching.
 
-In Tutte's theorem one has to test all sets $S$. For a tree single points are enough.
+In Tutte's theorem one has to test all sets $S$. For a tree single points are enough, if one asks for *exactly* one odd piece. (A tree with a single point leaves none, and it cannot be matched.)
 :::
 
 ## Still open
 
 - In a Latin square the cells are cut in three ways, by rows, by columns and by symbols. Can one choose $n$ cells with one from each row, one from each column and one of each symbol? For $n = 2$ this is impossible. Herbert Ryser conjectured in 1967 that it is always possible if $n$ is odd. We know of no proof.
-- Petersen's theorem gives one complete matching, if everybody knows three others and there is no bridge. Claude Berge and Ray Fulkerson conjectured that there are always six complete matchings that together use each line exactly twice. We know of no proof and no counterexample.
+- Petersen's theorem gives one complete matching, if everybody knows three others and there is no bridge. Claude Berge and Ray Fulkerson conjectured that there are always six complete matchings that together use each line exactly twice, where the same matching may be taken more than once. We know of no proof and no counterexample.
 
 :::found
 - Hall's theorem, and the asking that finds a matching or the obstacle
@@ -704,7 +704,7 @@ In Tutte's theorem one has to test all sets $S$. For a tree single points are en
 - König's theorem on rooks and lines, with determinants, and Dilworth's theorem on chains
 - the game with the coin, improving paths, and two matchings laid over each other
 - Tutte's theorem for one crowd, and pairs of triangles on every closed surface
-- what fails with endless lists and with three sides
+- what fails with endless lists, and what nobody knows for three sides
 :::
 
 :::answer 3
@@ -712,9 +712,9 @@ In Tutte's theorem one has to test all sets $S$. For a tree single points are en
 :::
 
 :::ours
-Between two sides, exactly when no group has fewer candidates than members. In one crowd, exactly when no set of $s$ people leaves more than $s$ odd pieces behind. So whenever it is impossible, somebody can show why, in a moment and without a search. This holds for finitely many people, and for endlessly many with finite lists.
+Between two sides, exactly when no group has fewer candidates than members. In one crowd, exactly when no set of $s$ people leaves more than $s$ odd pieces behind. So whenever it is impossible, there is a reason, and once it is found, anybody can check it quickly. This holds for finitely many people. If endlessly many people $0, 1, 2, \dots$ choose, and each has a finite list, a finite group with too few candidates is still the only thing that can prevent it.
 
-One finds out by trying to help the one who is left over. Either everybody on the way moves on by one, or those who were asked are the obstacle. And if somebody else has done better, one lays their answer over one's own, and sees where to improve.
+Among finitely many people between two sides, one finds out by trying to help the one who is left over. Either everybody on the way moves on by one, or those who were asked are the obstacle. And if somebody else has done better, one lays their answer over one's own, and sees where to improve.
 
-With endless lists the asking may never end, and with three sides we know of no such reason at all.
+With endlessly many people the asking may never end, and an endless list can prevent everything without a reason of this kind. With three sides nobody knows a reason that is always there and quickly checked.
 :::

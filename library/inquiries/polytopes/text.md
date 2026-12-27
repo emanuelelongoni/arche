@@ -10,7 +10,7 @@ form: chapters
 
 On the table lies a cube of cheese. It has $6$ walls and $8$ corners. With a straight cut you take off one corner. Now there is a new wall, a small triangle. One corner has gone, and three have come.
 
-Cut again, and again. Each cut adds one wall. *How many corners can a piece of cheese have that has a hundred walls?*
+Cut again, and again. A small cut like this one adds one wall. A deep one brings a new wall too, but it may take old walls away. *How many corners can a piece of cheese have that has a hundred walls?*
 
 :::piece cheese
 :::
@@ -69,18 +69,18 @@ Whenever a corner reaches the water, stop. Some of its edges are already under w
 
 *Let the solid sink.* Then turn it, and let it sink again. Which numbers change, and which do not?
 
-At the first corner no edge arrives, and at the last one all do. In between there are corners with one and corners with two. How many of each there are seems not to depend on how the solid hangs. That is strange. Turn the cheese a little, and other corners come first, and at most corners something else is counted. But the totals stay.
+At the first corner no edge arrives, and at the last one all do. In between there are corners with one and corners with two. How many of each there are seems not to depend on how the solid hangs. That is strange. Turn the cheese a little, and other corners come first, and at most corners something else is counted. But for the solids in this picture the totals stay.
 
 We call a solid **simple** if exactly three edges and three walls meet at each corner. The cube is simple, and it stays simple under cuts that go through no corner. A pyramid over a square is not, because of its tip.
 
 :::try up
 Show that from a corner of a simple solid that is not the highest at least one edge goes up.
 +++ A hint
-At the corner three walls meet. For a point of the solid let $y_1$, $y_2$, $y_3$ be its distances from these three walls. How does the height depend on them?
+At the corner three walls meet. Each lies in a plane. For a point of the solid let $y_1$, $y_2$, $y_3$ be its distances from these three planes. How does the height depend on them?
 +++ Another hint
 What are $y_1, y_2, y_3$ along an edge?
 +++ Ours
-The three distances can serve as coordinates, since the three walls have only the corner in common. The height is a linear function, so there are numbers $c_1, c_2, c_3$ with
+On the side of the solid each distance is a linear function of the point. The three can serve as coordinates, since the three planes have only the corner in common. The height is a linear function, so there are numbers $c_1, c_2, c_3$ with
 $$\text{height} = \text{height of the corner} + c_1y_1 + c_2y_2 + c_3y_3 .$$
 On each of the three edges two of the distances are $0$ and the third one grows. If all three edges went down, $c_1, c_2, c_3$ would be negative. But in the whole solid $y_1, y_2, y_3$ are at least $0$. So each other point would be lower than the corner, and it would be the highest.
 :::
@@ -117,7 +117,7 @@ So the totals do not depend on how the solid hangs, because they are fixed by th
 Each simple solid with $n$ walls has $2n - 4$ corners and $3n - 6$ edges.
 :::
 
-No cut is cleverer than another, as long as it avoids the corners. And if it does not avoid them?
+No cut is cleverer than another, as long as it avoids the corners. Only the number of walls counts that are there in the end. And if it does not avoid them?
 
 :::try blunt
 Show that for every solid in space, simple or not,
@@ -239,7 +239,7 @@ $$f(t) = a + bt + ct^2 + dt^3 + et^4 .$$
 Fix some numbers $t_1 < t_2 < \dots < t_n$, at least five of them, for instance $1, 2, \dots, n$. We take all these functions that satisfy
 $$f(t_1) \ge 0, \quad f(t_2) \ge 0, \quad \dots, \quad f(t_n) \ge 0 \quad\text{and}\quad f(t_1) + \dots + f(t_n) = 1 .$$
 
-That is a solid. The unknowns are the five coefficients, and the last equation fixes one of them by the others, so there are four free numbers. Each demand is linear, as the $t_i$ are fixed and only $a, \dots, e$ vary. The solid is bounded, because all the values $f(t_i)$ lie between $0$ and $1$, and five values determine a polynomial of degree at most $4$. In the middle lies the constant function $\frac1n$, which meets all demands with something to spare.
+That is a solid. The unknowns are the five coefficients, and the last equation fixes one of them by the others, so there are four free numbers. Each demand is linear, as the $t_i$ are fixed and only $a, \dots, e$ vary. The solid is bounded, because all the values $f(t_i)$ lie between $0$ and $1$, and five of them determine a polynomial of degree at most $4$ by fixed linear formulas, so that the coefficients are bounded too. In the middle lies the constant function $\frac1n$, which meets all demands with something to spare. And no demand is superfluous. Take $(t - t_i)^2$ and subtract a very small number. This is negative at $t_i$ and positive at all other $t_j$. Divided by the sum of its values, it violates the demand $i$ and no other.
 
 The wall number $i$ consists of the functions with $f(t_i) = 0$. *To touch a wall means to have a zero there.* And what are the corners?
 
@@ -258,7 +258,7 @@ So one gets a corner by choosing four of the $t_i$. The curve goes through the a
 :::piece curve
 :::
 
-*Choose four of the seven points.* When does the curve stay out of the red? There are $35$ choices. Find all that make a corner.
+*Choose four of the seven points.* When is the curve above the axis at all three others? In between it may go below. There are $35$ choices. Find all that make a corner.
 
 :::try neighbours
 Which choices of four are corners? Write the numbers $1, \dots, n$ round a ring, so that $n$ and $1$ become neighbours.
@@ -286,7 +286,7 @@ So the bound is reached. *A hundred walls make $4850$ corners in dimension four.
 
 ## Any degree
 
-Nothing here depends on the four. Polynomials of degree at most $d$ make a solid of dimension $d$ in the same way, if $n > d$. For $d = 2$ it is a polygon. For $d = 3$ it is a solid that one could build of wood.
+Nothing here depends on the four. Polynomials of degree at most $d$ make a solid of dimension $d$ in the same way, if $n > d \ge 2$. (For $d = 1$ the demands at $t_1$ and $t_n$ contain all the others.) For $d = 2$ it is a polygon. For $d = 3$ it is a solid that one could build of wood.
 
 :::try degree
 How many corners has the solid of the polynomials of degree at most $3$? How many for any $d$? Treat even $d = 2m$ and odd $d = 2m + 1$ separately.
@@ -312,7 +312,7 @@ Ten walls make $10$ corners in the plane, $16$ in space, then $35$, $42$, $50$, 
 # Every country a neighbour
 @ Does this matter to anybody who lives in space?
 
-A town has some bakeries, and everybody goes to the nearest one. So each bakery has its country, the places that are nearer to it than to any other. The border between two countries lies on the line of points that are equally far from both.
+A town has some bakeries, and everybody goes to the nearest one. So each bakery has its country, the places from which no other bakery is nearer. No two bakeries are at the same place. If two countries meet, they do so on the line of points that are equally far from both bakeries. We speak of a *border* only if they have a whole piece of this line in common, and not just one point.
 
 :::piece shops
 :::
@@ -326,10 +326,10 @@ For a bakery at the point $p$ consider the plane $z = 2\langle p, x\rangle - |p|
 +++ A hint
 What is $|x|^2 - |x - p|^2$?
 +++ Ours
-We have $|x|^2 - |x - p|^2 = 2\langle p, x\rangle - |p|^2$. So the plane of $p$ is over $x$ at the height $|x|^2 - |x - p|^2$. The nearer $p$ is, the higher it is. The highest plane belongs to the nearest bakery.
+We have $|x|^2 - |x - p|^2 = 2\langle p, x\rangle - |p|^2$. So the plane of $p$ is over $x$ at the height $|x|^2 - |x - p|^2$. The nearer $p$ is, the higher it is. The highest plane belongs to the nearest bakery, and if several bakeries are equally near, their planes are equally high.
 :::
 
-So take everything that lies above all these planes. It is a bowl with flat walls, one wall for each bakery, and the map is what one sees of it from above. The borders are its edges. Put a lid on it, and it is a solid with one more wall.
+So take everything that lies on or above all these planes. It is a bowl with flat walls, one wall for each bakery, and the map is what one sees of it from above. The borders are its edges. It may be open on some sides. But if the bakeries do not all lie on one line, one can put a lid on it, as we shall see, and then it is a solid with one more wall.
 
 :::try borders
 Let there be $n \ge 3$ bakeries, not all on one line. Show that the map has at most $3n - 6$ borders. So at most how many neighbours does a country have on the average?
@@ -338,7 +338,7 @@ How many edges can a solid with $n + 1$ walls have? How many of them does the li
 +++ Another hint
 For the lid one needs that the bowl rises on all sides. Choose the place $0$ well.
 +++ Ours
-In moving the whole town we change nothing on the map. So let $0$ lie inside a triangle of three of the bakeries. Then for each direction $x$ one of the three has $\langle p, x\rangle > 0$. So the bowl rises in all directions, and a horizontal lid closes it. Put the lid so high that all corners of the bowl are below it.
+In moving the whole town we change nothing on the map. So let $0$ lie inside a triangle of three of the bakeries. Then for each direction $x$ one of the three has $\langle p, x\rangle > 0$. The largest of the three products is continuous on the circle of all directions of length $1$, and positive everywhere, so it is never less than some $\mu > 0$. So at the distance $r$ from $0$ the bowl is at least $2\mu r$ high, less a fixed number. A horizontal lid closes it. Put the lid so high that all corners of the bowl are below it. Then a piece of each border is still there.
 
 This solid has $n + 1$ walls. If it has $V$ corners and $E$ edges, then $3V \le 2E$, and with Euler's equation $E = V + n - 1 \le \frac23E + n - 1$. So $E \le 3n - 3$. At least three of the edges belong to the lid. The others are the borders, and so there are at most $3n - 6$.
 
@@ -351,7 +351,7 @@ With five bakeries there are at most $9$ borders, and $10$ pairs. So two of them
 
 Now take points in space instead, for instance stars. Each has its country, a region with flat walls. Here a border between two countries is a piece of a plane. How many borders can there be?
 
-By the same trick the map in space is a bowl in dimension *four*, seen from above. And there any two walls can meet.
+By the same trick the map in space is a bowl in dimension *four*, seen from above, and it can be closed with a lid if the stars do not all lie in one plane. And there any two walls can meet.
 
 :::law All neighbours
 There are arbitrarily many points in space such that every two of their countries have a common border. For instance, one can take any finitely many points of the curve
@@ -361,26 +361,26 @@ $$p(t) = (t,\, t^2,\, t^3) .$$
 :::piece ball
 :::
 
-*Choose two of the points.* The ball goes through both, and all other points are outside. So its centre is a place on the border of the two countries, and it is nearer to them than to anybody else.
+*Choose two of the points.* The ball goes through both, and all other marked points are outside. (Between them the curve may enter it.) So its centre is a place on the border of the two countries, and it is nearer to them than to anybody else.
 
 :::try sphere
-Prove the law. Let $s \ne u$ be two values of $t$. Look for a centre $c$ and a radius $r$ such that
-$$|p(t) - c|^2 - r^2 = (t - s)^2 (t - u)^2\, q(t)$$
+Prove the law. Let $s \ne u$ be two values of $t$. Look for a centre $c$ and a number $R$ such that
+$$|p(t) - c|^2 - R = (t - s)^2 (t - u)^2\, q(t)$$
 with a polynomial $q$ that is positive everywhere.
 +++ A hint
-What does one know about the left side as a polynomial in $t$? Which of its coefficients can one choose with $c$ and $r$?
+What does one know about the left side as a polynomial in $t$? Which of its coefficients can one choose with $c$ and $R$? For the moment $R$ may be any number. At the end one needs a radius $r$ with $r^2 = R$.
 +++ Another hint
 The left side has the degree $6$. Its coefficients at $t^6$, $t^5$, $t^4$ are $1$, $0$, $1$, and the four others can be chosen at will. So try $q(t) = t^2 + at + b$, and find $a$ and $b$.
 +++ Ours
 With $c = (c_1, c_2, c_3)$ the left side is
-$$t^6 + t^4 + t^2 - 2c_3t^3 - 2c_2t^2 - 2c_1t + |c|^2 - r^2 .$$
-By choosing $c_3$, $c_2$, $c_1$ and then $r^2$ one can give any values to the coefficients at $t^3$, $t^2$, $t$ and to the constant one.
+$$t^6 + t^4 + t^2 - 2c_3t^3 - 2c_2t^2 - 2c_1t + |c|^2 - R .$$
+By choosing $c_3$, $c_2$, $c_1$ and then $R$ one can give any values to the coefficients at $t^3$, $t^2$, $t$ and to the constant one.
 
 Let $e = s + u$ and $m = su$. Then $(t-s)^2(t-u)^2 = (t^2 - et + m)^2 = t^4 - 2et^3 + (e^2 + 2m)t^2 - \dots$ In the product with $t^2 + at + b$ the coefficient at $t^5$ is $a - 2e$. It must be $0$, so $a = 2e$. The coefficient at $t^4$ is $b - 2ea + e^2 + 2m$. It must be $1$, so $b = 1 + 3e^2 - 2m$.
 
 Is $q$ positive? Its least value is
 $$b - \frac{a^2}4 = 1 + 2e^2 - 2m = 1 + 2(s^2 + su + u^2) \ge 1 ,$$
-for $s^2 + su + u^2 = \bigl(s + \frac u2\bigr)^2 + \frac34u^2$. So the right side is $0$ at $s$ and $u$ and positive everywhere else. For $t = s$ we read $r^2 = |p(s) - c|^2 > 0$. (It is not $0$, or $p(u)$ would be the same point.)
+for $s^2 + su + u^2 = \bigl(s + \frac u2\bigr)^2 + \frac34u^2$. So the right side is $0$ at $s$ and $u$ and positive everywhere else. For $t = s$ and $t = u$ we read $R = |p(s) - c|^2 = |p(u) - c|^2$. This is not negative, and it is not $0$, or $p(s)$ and $p(u)$ would be the same point. So $R > 0$, and $r = \sqrt R$ is the radius of a ball.
 
 So $c$ is equally far from $p(s)$ and $p(u)$, and farther from all other points. This remains true for all places near $c$ in the plane between the two. So their countries have a border there.
 :::
@@ -411,7 +411,7 @@ Let $h_i(G)$ be the numbers of the wall, and $h_i$ those of the whole solid. Sho
 +++ A hint
 At a corner of $G$ there are $d$ edges. How many of them lie in $G$, and where does the other one go?
 +++ Ours
-Let the height be the distance from the wall $G$, and add a very small multiple of another linear function, so that all corners get different heights. If the multiple is small enough, the corners of $G$ still come before the others.
+Let the height be what a point has to spare in the demand of $G$, and add a very small multiple of another linear function, so that all corners get different heights. If the multiple is small enough, the corners of $G$ still come before the others.
 
 At a corner of $G$ exactly one edge does not lie in $G$. It leads to a corner outside $G$, so it goes up. So at this corner as many edges arrive in $G$ as in the whole solid. The corners of $G$ with $i$ arriving edges are among the corners of the solid with $i$ arriving edges.
 
@@ -466,7 +466,7 @@ Each corner is the only highest point of the solid for a suitable height. Where 
 +++ Ours
 Let $P$ be the solid, given by demands with the limits $b_1, \dots, b_n$. Replace $b_i$ by $b_i + \delta_i$ with small $\delta_i > 0$. We choose them such that no point meets more than $d$ demands with nothing to spare. That is possible. For whenever $d + 1$ demands can be met so at one point, their sums satisfy a linear equation, and it gives an equation for the $\delta_i$ that a choice at random avoids. So at each corner of the new solid $P'$ exactly $d$ walls meet, and $P'$ is simple.
 
-Let $v$ be a corner of $P$. The sum of all demands that are met at $v$ with nothing to spare is largest at $v$ and only there, since any point where it is as large meets them all in this way. Take this sum as the height. If the $\delta_i$ tend to $0$, then the highest points of $P'$ tend to $v$, the only highest point of $P$. And one of the highest points of $P'$ is a corner. So if the $\delta_i$ are small enough, $P'$ has a corner near each corner of $P$, and for different corners of $P$ they are different.
+Let $v$ be a corner of $P$. The sum of all demands that are met at $v$ with nothing to spare is largest at $v$ and only there, since any point where it is as large meets them all in this way. Take this sum as the height. We show that for small $\delta_i$ all highest points of $P'$ are near $v$. Let $0$ be a point inside $P$. Then all $b_i$ are positive, and $v$ has a height $H \ge 0$. If $\delta_i \le \varepsilon b_i$ for all $i$, then each point $x$ of $P'$, divided by $1 + \varepsilon$, is a point of $P$. And as $P'$ contains $v$, a highest point $x$ of $P'$ has at least the height $H$, so $\frac x{1+\varepsilon}$ has at least the height $\frac H{1 + \varepsilon}$. But the points of $P$ outside a small ball round $v$ have heights below some fixed number less than $H$. So for small $\varepsilon$ the point $\frac x{1+\varepsilon}$ lies in this ball, and $x$ is close to it. And one of the highest points of $P'$ is a corner, by the same walk along lines as before. So if the $\delta_i$ are small enough, $P'$ has a corner near each corner of $P$, and for different corners of $P$ they are different.
 
 So $P'$ has at least as many corners as $P$. It has at most $n$ walls, for some demand may have become superfluous. As the bound grows with $n$, it holds for $P$.
 :::
@@ -493,7 +493,9 @@ The numbers $h_i$ belong to simple solids. For others they can depend on how the
 
 ## The long way up
 
-From every corner that is not the highest an edge goes up. So here is a method for finding the best among all points of a solid: go to a corner, take any edge that goes up, and repeat. You cannot get stuck, and at the end you are at the top. This is how George Dantzig's simplex method of 1947 works. But how long is the way?
+From every corner $v$ that is not the highest an edge goes up. For simple solids we have seen it. For the others make a flat cut so close to $v$ that all other corners are on the far side. The new wall is a solid of one dimension less, and its corners lie on the edges at $v$. If a point $x$ of the solid is higher than $v$, the ray from $v$ through $x$ meets the new wall, and there it is higher than $v$. So a highest corner of the new wall is higher than $v$ too, and the edge on which it lies goes up.
+
+So here is a method for finding the best among all points of a solid: go to a corner, take any edge that goes up, and repeat. You cannot get stuck, and at the end you are at the top. This is how George Dantzig's simplex method of 1947 works. But how long is the way?
 
 :::piece climb
 :::
@@ -539,10 +541,12 @@ A mean is as large as the largest value only if all points with a positive weigh
 
 *Two corners of the same triangle.* On its plane there is a linear function that is $1$ on the line through the two. As $0$ is inside the triangle, the third corner lies on the same side of the line as $0$, so the value there is less than $1$. Let the function not depend on the other two coordinates. Then it is $0$ at the corners of the other triangle.
 
-*Corners $a$ and $b$ of different triangles.* For each triangle there is a linear function on its plane that is $1$ at the chosen corner and less than $1$ at the two others: take the mean of the functions for the two sides that meet there. Add the two functions, each of them on its own coordinates.
+*Corners $a$ and $b$ of different triangles.* For each triangle there is a linear function on its plane that is $1$ at the chosen corner and less than $1$ at the two others: take the mean of the functions for the two sides that meet there. Add the two functions, each of them on its own coordinates. Each of the two is $0$ on the other triangle, so the sum is $1$ at $a$ and $b$ and less than $1$ at the four others.
+
+This makes each of the segments an edge. By a theorem of Hermann Minkowski and Hermann Weyl the mixes of finitely many points can also be given by a finite list of demands. And here they contain a small ball round $0$, so they are a solid of dimension $4$. Let $m$ be the middle of a segment, and take all walls on which $m$ lies. The segment lies on them, for a demand with something to spare at one end would have something to spare at $m$. Conversely let $x$ be on all these walls. Then one can go from $m$ a little away from $x$ and stays in the solid. So $m$ lies between $x$ and another point of the solid. As our function is largest at $m$, it is as large at $x$, and $x$ is on the segment.
 :::
 
-But if one is told that the solid is simple, *the net knows everything*. The key is once more the water, now without a solid. Put an arrow on each edge of the net, in any way, but so that nobody who follows the arrows ever comes back to the same place. Let $i(v)$ be the number of arrows that arrive at the corner $v$, and add up
+But if one is told that the solid is simple, *the net knows all faces*: which corners lie together on a wall, or on any smaller face. (It does not know the lengths. A cube and a long box have the same net.) The key is once more the water, now without a solid. Put an arrow on each edge of the net, in any way, but so that nobody who follows the arrows ever comes back to the same place. Let $i(v)$ be the number of arrows that arrive at the corner $v$, and add up
 $$\sum_v 2^{i(v)} .$$
 
 :::piece net
@@ -606,17 +610,17 @@ All other numbers occur. A pyramid over a polygon with $k$ sides has $2k$ edges.
 :::
 
 :::try lines
-**Cutting the plane.** Draw $n$ straight lines in the plane, no two of them parallel and no three through one point. Into how many regions do they divide the plane? And $n$ planes in space, if any three meet in exactly one point and no four do?
+**Cutting the plane.** Draw $n$ straight lines in the plane, no two of them parallel and no three through one point. Into how many regions do they divide the plane? And $n$ planes in space, if any two meet in a line, any three in exactly one point, and no four in one point?
 +++ A hint
-Count each region at its lowest point.
+Count each region, together with its border, at its lowest point.
 +++ Another hint
 Some regions have no lowest point. Look at them on a line that lies very deep.
 +++ Ours
-Turn the plane so that no line is horizontal and no two crossings are equally high. A region that has a lowest point has it at a crossing. And at each crossing four regions meet, of which exactly one lies above it. So as many regions have a lowest point as there are crossings, $\binom n2$.
+Turn the plane so that no line is horizontal and no two crossings are equally high. We take each region together with its border. A region that has a lowest point has it at a crossing, for from every other point one can go down, inside the region or along a line. And at each crossing four regions meet, of which exactly one lies above it. So as many regions have a lowest point as there are crossings, $\binom n2$.
 
-The others go down without end. Draw a horizontal line below all crossings. It meets just these, each in one piece, and the $n$ lines cut it into $n + 1$ pieces. Together $\binom n2 + n + 1$.
+The others go down without end. For begin at any point of such a region and go down until a line stops you, and then along this line, downwards, to the next crossing. It is not the lowest point of the region, so one of the two sides of the region goes down from there. Follow it, and so on. As one meets each crossing once at most, one goes down for ever at last. Draw a horizontal line below all crossings. It meets just these regions, each in one piece, since they have no dents, and the $n$ lines cut it into $n + 1$ pieces. Together $\binom n2 + n + 1$.
 
-In space it is the same. At each of the $\binom n3$ points where three planes meet there are eight regions, and exactly one of them has its lowest point there: the height is a combination of what one can have to spare at the three planes, and just one choice of the three sides makes all three go up. The regions without a lowest point are seen on a deep horizontal plane, where $n$ lines form $\binom n2 + n + 1$ regions. Together $\binom n3 + \binom n2 + n + 1$. So the pattern goes on in each dimension.
+In space it is the same. Turn it so that no plane is horizontal and no line in which two planes meet, and so that no two of the points where three planes meet are equally high. At each of the $\binom n3$ points where three planes meet there are eight regions, and exactly one of them has its lowest point there: the height is a combination of what one can have to spare at the three planes, and just one choice of the three sides makes all three go up. In the other regions one can go down without end, along planes and then along lines, as before. They are seen on a horizontal plane that lies below all these points, where $n$ lines, no two parallel and no three through one point, form $\binom n2 + n + 1$ regions. Together $\binom n3 + \binom n2 + n + 1$. So the pattern goes on in each dimension.
 :::
 
 :::try orders
@@ -661,20 +665,20 @@ So the solid with $1024$ walls is the shadow of one with $21$, in a space with t
 
 How far apart can two corners be? We have seen a long way up, but there was a short one next to it. Is there always a short way along the edges, up or down as one likes? Warren Hirsch asked in 1957 whether $n - d$ steps suffice for $n$ walls in dimension $d$. In 2010 Francisco Santos found a solid of dimension $43$ with $86$ walls for which they do not. One could still hope for a bound such as $n^2$ or $n^3$, that is, for some fixed power of $n$. A preprint of November 2026 gives solids for which no fixed power is enough. How fast the longest of the short ways really grows is not known.
 
-Which numbers of corners, edges and faces are possible at all? For space Ernst Steinitz gave the answer in 1906. Besides Euler's equation it takes only the two conditions that there are at most $2n - 4$ corners for $n$ walls, and at most $2V - 4$ walls for $V$ corners. For simple solids of any dimension the possible lists of $h_i$ are known since 1979, by work of Louis Billera, Carl Lee and Richard Stanley. For all solids of dimension four nobody knows them.
+Which numbers of corners, edges and faces are possible at all? For space Ernst Steinitz gave the answer in 1906. Besides Euler's equation it takes only the two conditions that there are at most $2n - 4$ corners for $n$ walls, and at most $2V - 4$ walls for $V$ corners. For simple solids of any dimension the possible lists of $h_i$ are known since 1979, by work of Louis Billera, Carl Lee and Richard Stanley. But take all solids of dimension four, simple or not. Which four numbers can be their numbers of corners, edges, faces of dimension $2$ and walls? Nobody knows.
 
 :::answer 3
 **How many corners can the walls make?** Answer for the last time. How many, why not more, and by what do you know it for solids that nobody can see?
 :::
 
 :::ours
-**Our answer.** In the plane $n$ walls make $n$ corners, in space at most $2n - 4$, in dimension four at most $\frac{n(n-3)}2$. In dimension $d$ the number grows like the power $n^{m}$, where $m$ is half of $d$, rounded down. It is far less than the number of ways in which $d$ walls could meet, because most of these meetings are cut off by other walls.
+**Our answer.** In the plane $n$ walls make $n$ corners, in space at most $2n - 4$, in dimension four at most $\frac{n(n-3)}2$. For a fixed dimension $d$ the largest number grows like the power $n^{m}$, where $m$ is half of $d$, rounded down. It is far less than the number of ways in which $d$ walls could meet, because most of these meetings are cut off by other walls.
 
-One knows it by letting the solid sink. Each thing is counted at its last moment, when its highest corner goes under. So at each corner a few arriving edges tell everything. The solid may hang as one likes, and the counts stay the same. Turn it upside down, and the second half of the list is the first half. Let one wall go first, and the numbers of the wall are at most those of the whole. These two together leave no room.
+One knows it by letting a simple solid sink. Each thing is counted at its last moment, when its highest corner goes under. So at each corner a few arriving edges tell everything. The solid may hang as one likes, if only no two corners are equally high, and the counts stay the same. Turn it upside down, and the second half of the list is the first half. Let one wall go first, and the numbers of the wall are at most those of the whole. These two together leave no room. And if a solid is not simple, one moves its walls a little. Then it is simple, and it has lost no corner.
 
-That the bound is reached one sees in a solid whose points are curves and whose walls are zeros. There a corner is a curve that meets the axis in pairs of neighbours, and to count corners is to lay dominoes on a ring.
+That the bound is reached one sees in a solid whose points are curves and whose walls are zeros. There a corner is a curve that meets the axis in pairs of neighbours, and to count corners is to lay dominoes on a ring. (In odd dimensions one end of the row is taken alone, and the dominoes lie on the rest.)
 
-And it is not idle to ask it about solids that nobody can see. A map of stars is the lower side of one of them.
+And it is not idle to ask it about solids that nobody can see. A map of stars that do not all lie in one plane is the lower side of one of them.
 :::
 
 :::found
@@ -684,5 +688,5 @@ And it is not idle to ask it about solids that nobody can see. A map of stars is
 - A solid of polynomials in which each two walls meet
 - Points in space of which each two are neighbours
 - The most corners that $n$ walls can make, with a proof
-- A way up through all corners of a cube, and a net that knows its solid
+- A way up through all corners of a squeezed cube, and a net that knows the faces of its solid
 :::

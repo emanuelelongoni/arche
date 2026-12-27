@@ -40,7 +40,7 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | The bound and that it is reached | `geo.walls.upper-bound`, `geo.walls.upper-bound-reached`, `geo.polytopes.cyclic` |
 | The net of a simple solid; two solids with one net | `geo.polytopes.kalai`, `geo.polytopes.false-graph` |
 | Problems: seven edges, orders of the cards, two yards | `x.geo.walls.seven-edges`, `x.geo.walls.orders`, `x.geo.walls.two-polygons` |
-| Many demands and few corners | `geo.walls.cross`, `geo.polytopes.two-descriptions` |
+| Many demands and few corners; the mixes of finitely many points are a solid (in the task on two triangles) | `geo.walls.cross`, `geo.polytopes.two-descriptions` |
 
 No atom was found, by a search through names and words, for these: the solid of polynomials with its corners counted as dominoes; countries of nearest points and their borders; the points $(t, t^2, t^3)$; the squeezed cube; regions counted at their lowest point.
 

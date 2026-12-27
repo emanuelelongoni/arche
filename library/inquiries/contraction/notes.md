@@ -33,7 +33,7 @@ The atoms are on `claude/inquiry-uniform-fibres`, each with a certificate. Their
 | Hutchinson's theorem | `top.dynamics.hutchinson` | that there is exactly one such set. That the walk of sets converges to it is not in the atom |
 | Each start goes to the nearer zero | `ana.complex-dynamics.newton` | same |
 
-Without an atom, as far as a search shows: where a walk can settle, what the slope says, the estimate from the last step, the mistakes that do not add up, the change of the fixed point with the step, the rate of the repeated sine, the pair that is born at $r = 3$ (calculated in an example of the library), the estimate for collages, the doubled angle in Newton's method for $x^2 + 1$, and the four problems at the end. Kepler's equation is an exercise in the library.
+Without an atom, as far as a search shows: where a walk can settle, what the slope says, the estimate from the last step, the bound on the sum of all mistakes, the change of the fixed point with the step, the rate of the repeated sine, the pair that is born at $r = 3$ (calculated in an example of the library), the estimate for collages, the doubled angle in Newton's method for $x^2 + 1$, and the four problems at the end. Kepler's equation is an exercise in the library.
 
 ## Checked, and not
 

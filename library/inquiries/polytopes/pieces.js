@@ -98,8 +98,9 @@ export const pieces = {
         press(dot(svg, p, 14, "cheese__far"), `Corner ${i + 1}`, () => ((now = i), (note = ""), keep(svg, draw)));
       });
       sums.innerHTML = `<span><b>${solid.walls.length}</b>walls</span><span><b>${solid.corners.length}</b>corners</span>`;
-      says.textContent = note || `The knife would take off ${X.many(off.length, "corner")}.`;
-      act.children[0].disabled = solid.walls.length >= 24;
+      const fine = X.sound(after);
+      says.textContent = `${note ? `${note} ` : ""}${fine ? (note ? "" : `The knife would take off ${X.many(off.length, "corner")}.`) : "The next cut would leave a piece too small to be counted exactly here. Choose another corner or another depth, or take a cut back."}`;
+      act.children[0].disabled = solid.walls.length >= 24 || !fine;
       act.children[1].disabled = !past.length;
     };
     const cut = () => {
@@ -184,7 +185,7 @@ export const pieces = {
       says.textContent = !full ? `${X.many(4 - on.length, "more zero")} to choose.` : sign ? "At the other three points the curve is above the axis. This is a corner." : "The curve is above the axis at some points and below it at others. This is no corner.";
       list.textContent = got.size ? `${got.size} found: ${[...got].sort().map((g) => g.replaceAll(" ", "\u202f")).join(", ")}` : "None found yet.";
     };
-    box.append(side(says, buttons([["Clear the points", () => ((on = []), draw())]]), list));
+    box.append(side(says, buttons([["Clear the points", () => ((on = []), draw())]]), list, el('<p class="quiet">The zeros and the signs are right. The heights are not: they are drawn as square roots, so that small ones can be seen, and every curve is stretched to fill the picture.</p>')));
     draw();
   },
 
@@ -203,10 +204,13 @@ export const pieces = {
       n = k;
       shops = all.slice(0, n).map((p) => [...p]);
       grips.replaceChildren();
-      shops.forEach((_, i) => grips.append(grip(svg, { label: () => `Bakery ${i + 1}`, cls: "shops__shop", step: 12, at: () => shops[i], to: ([x, y]) => ((shops[i] = [Math.min(W - 14, Math.max(14, x)), Math.min(H - 14, Math.max(14, y))]), draw()) })));
+      shops.forEach((_, i) => grips.append(grip(svg, { label: () => `Bakery ${i + 1}`, cls: "shops__shop", step: 12, at: () => shops[i], to: ([x, y]) => {
+        const p = [Math.min(W - 14, Math.max(14, x)), Math.min(H - 14, Math.max(14, y))];
+        if (shops.every((q, k) => k === i || Math.hypot(p[0] - q[0], p[1] - q[1]) > 10)) (shops[i] = p), draw();
+      } })));
       draw();
     };
-    box.append(side(says, choice([[4, "Four bakeries"], [5, "Five"], [6, "Six"]], n, load)));
+    box.append(side(says, choice([[4, "Four bakeries"], [5, "Five"], [6, "Six"]], n, load), el('<p class="quiet">Two bakeries cannot stand on one spot. Borders too short to be seen are not counted.</p>')));
     load(n);
   },
 

@@ -246,12 +246,12 @@ has exactly the zeros of $f$ as fixed points. One corrects $x$ by a part of the 
 :::try best
 Find by trial the $m$ for which the walk needs the fewest presses. Then calculate the slope of $T_m$ at $p$, and explain what you have found.
 +++ Ours
-$T_m'(p) = 1 - \frac{f'(p)}m$. For positive $m$ this lies between $-1$ and $1$ exactly when $m > \frac{f'(p)}2$. Here $f'(p) = 3p^2 + 1 = 2.397$, and half of it is $1.198$. If $m$ is smaller, the solution pushes the walk away. If $m$ is larger, it draws in every walk that begins near enough, but slowly when $m$ is large. *Near the solution the best $m$ is $f'(p)$ itself*, for then the slope is $0$.
+$T_m'(p) = 1 - \frac{f'(p)}m$. For positive $m$ this lies between $-1$ and $1$ exactly when $m > \frac{f'(p)}2$. On the slider $m = 2.40$ wins, with six presses. And $f'(p) = 3p^2 + 1$ is about $2.39671$. If $m$ is smaller than half of this, which is about $1.19836$, the solution pushes the walk away. If $m$ is larger than half of it, the solution draws in every walk that begins near enough, but slowly when $m$ is large. *Near the solution the best $m$ is $f'(p)$ itself*, for then the slope is $0$.
 
 For one single start another $m$ can be quicker by luck. With $m = \frac1{1-p}$ the walk from $1$ arrives in one step.
 :::
 
-So the best step is $x - \frac{f(x)}{f'(p)}$. It is a nice discovery, with one flaw. To know $f'(p)$ one would have to know $p$, and then one would not need a walk.
+So near the solution the best step of this kind is $x - \frac{f(x)}{f'(p)}$. It is a nice discovery, with one flaw. To know $f'(p)$ one would have to know $p$, and then one would not need a walk.
 
 :::try newton
 What would you do?
@@ -275,8 +275,8 @@ $$|N(x) - p| \le C\,|x - p|^2 .$$
 $$N(x) - p = \frac{f''(t)}{2 f'(x)}\,(x - p)^2 .$$
 Near $p$ the fraction is bounded by some $C$. $\square$
 
-An error of $0.001$ becomes one of about $0.000001$, and then of $0.000000000001$. *Near the solution, each step gives about twice as many correct digits, or more.* From $x = 1$ the walk for $x^3 + x = 1$ goes
-$$1,\quad 0.75,\quad 0.6860,\quad 0.682340,\quad 0.68232780395,\quad 0.6823278038280194,$$
+If the fraction is about $1$, an error of $0.001$ becomes one of about $0.000001$, and then of $0.000000000001$. Another fraction costs or gives a few digits, but it is nearly the same in every step, while the number of digits doubles. *Near such a solution, each step gives about twice as many correct digits, or more.* From $x = 1$ the walk for $x^3 + x = 1$ goes
+$$1,\quad 0.75,\quad 0.6860,\quad 0.682340,\quad 0.68232780395,\quad 0.682327803828019,$$
 and $\frac1{1+x^2}$ would need about eighty steps for this. For the square root of $2$, with $f(x) = x^2 - 2$, Newton's step is $\frac12\left(x + \frac2x\right)$, the quick one on our bench.
 
 :::try exact
@@ -345,7 +345,7 @@ $$x_n \sqrt n \to \sqrt3, \qquad x_n \approx \sqrt{\tfrac3n} .$$
 For $n = 1000$ this is $0.0548$, and we had $0.0546$. The limit does not depend on where one begins, as long as $\sin x_0$ is not $0$. (If $\sin x_0$ is negative, the sign is reversed.)
 :::
 
-For ten digits one would have to press $\sin$ more than $10^{20}$ times. With the cosine it was $55$. *A factor below $1$ is worth more than any theorem of mere existence.*
+From $x = 1$ one would have to press $\sin$ more than $10^{20}$ times to come within $10^{-10}$ of $0$. For between $0$ and $1$ we have $\sin x \ge x\left(1 - \frac{x^2}6\right)$, and so $\frac1{\sin^2x} - \frac1{x^2} \le \frac13 \cdot \left(\frac65\right)^2 < \frac12$. Each press adds less than $\frac12$ to $\frac1{x_n^2}$, which must grow from $1$ to $10^{20}$. With the cosine it was $55$. *A factor below $1$ is worth more than any theorem of mere existence.*
 
 ## Beyond the edge
 
@@ -441,9 +441,9 @@ A detour is not shorter than the direct way, because this is so at each single $
 With this distance, the space of continuous functions on $[0, b]$ is complete.
 :::
 
-*Proof.* Let $y_1, y_2, \dots$ crowd together. Then at each single $t$ the numbers $y_n(t)$ crowd together, and they have a limit $y(t)$. Given $\varepsilon > 0$, there is an $N$ such that $|y_n(t) - y_m(t)| \le \varepsilon$ for all $n, m \ge N$ and *all* $t$. Let $m$ grow: $|y_N(t) - y(t)| \le \varepsilon$ for all $t$. So $y$ is near $y_N$ everywhere at once.
+*Proof.* Let $y_1, y_2, \dots$ crowd together. Then at each single $t$ the numbers $y_n(t)$ crowd together, and they have a limit $y(t)$. Given $\varepsilon > 0$, there is an $N$ such that $|y_n(t) - y_m(t)| \le \varepsilon$ for all $n, m \ge N$ and *all* $t$. Let $m$ grow: $|y_n(t) - y(t)| \le \varepsilon$ for all $n \ge N$ and all $t$. So from $N$ on every $y_n$ is near $y$ everywhere at once. If $y$ is continuous, this says that the distance of $y_n$ from $y$ tends to $0$.
 
-It remains to see that $y$ is continuous. Let $s$ be near $t$. Then $|y(s) - y(t)| \le |y(s) - y_N(s)| + |y_N(s) - y_N(t)| + |y_N(t) - y(t)|$. The first and the last part are at most $\varepsilon$. The middle one is at most $\varepsilon$ if $s$ is near enough to $t$, because $y_N$ is continuous. $\square$
+It remains to see that $y$ is continuous. For this we use $y_N$ alone. Let $s$ be near $t$. Then $|y(s) - y(t)| \le |y(s) - y_N(s)| + |y_N(s) - y_N(t)| + |y_N(t) - y(t)|$. The first and the last part are at most $\varepsilon$. The middle one is at most $\varepsilon$ if $s$ is near enough to $t$, because $y_N$ is continuous. $\square$
 
 ## One future
 
@@ -474,7 +474,7 @@ If $b$ is large, $\frac{(Lb)^m}{m!}$ may grow at first. But the factorial wins i
 By the exercise "two steps at a time" this is all that we need.
 
 :::law One future
-Let $F(t, y)$ be continuous for $0 \le t \le b$ and all $y$, with $|F(t, y) - F(t, z)| \le L\,|y - z|$ for some $L$. Then for each $a$ there is exactly one function $y$ on $[0, b]$ with $y'(t) = F(t, y(t))$ and $y(0) = a$. The walk $y, Ty, T^2y, \dots$ leads to it from every continuous function.
+Let $b > 0$, and let $F(t, y)$ be continuous for $0 \le t \le b$ and all $y$, with $|F(t, y) - F(t, z)| \le L\,|y - z|$ for some $L$. Then for each $a$ there is exactly one function $y$ on $[0, b]$ with $y'(t) = F(t, y(t))$ and $y(0) = a$. The walk $y, Ty, T^2y, \dots$ leads to it from every continuous function.
 :::
 
 This is the theorem of Émile Picard and Ernst Lindelöf. The function $y$ may also have several numbers as its values, for example the places and the speeds of several bodies. The proof stays the same, with the length of a vector in place of $|\cdot|$. So the laws of mechanics, wherever such an $L$ exists, fix the future, once all places and speeds are known at one moment.
@@ -558,7 +558,7 @@ Why does the dust fall on the picture $K$, though the point began anywhere?
 +++ A hint
 How far is $f_i(x)$ from $K$, if $x$ is at the distance $s$ from it?
 +++ Ours
-Let $y$ be a point of $K$ at the distance $s$ from $x$. Then $f_i(y)$ belongs to $f_i(K)$, so to $K$, and it is within $qs$ of $f_i(x)$. *Whichever* map is chosen, the distance from $K$ is multiplied by at most $q$. After ten steps it is less than a thousandth of what it was, for $q = \frac12$. If the point began on the sheet, the eye now sees it on $K$.
+Let $y$ be a point of $K$ at the distance $s$ from $x$. Then $f_i(y)$ belongs to $f_i(K)$, so to $K$, and it is within $qs$ of $f_i(x)$. *Whichever* map is chosen, the distance from $K$ is multiplied by at most $q$. After ten steps it is at most $\frac1{1024}$ of what it was, for $q = \frac12$. If the point began on the sheet, the eye now sees it on $K$.
 
 Whether the dust comes near *every* point of $K$ depends on the order of the choices. If one takes the same map for ever, the point only runs to one place. *On trust:* if the choices are independent, and each map has a positive chance that is the same in every step, the dust comes near every point of $K$ with probability $1$.
 :::
@@ -610,14 +610,14 @@ The condition depends on the distance. If the sizes $|a_{ij}|$ add up to at most
 
 :::try pages
 **Which page is important?** On a network of $n$ pages, a page is important if important pages link to it. That sounds like a circle. Give page $j$ the importance $v_j \ge 0$, with the sum $1$. Each page shares its importance equally among the pages that it links to (let each link to at least one). To this one adds a small basic amount for all:
-$$(Tv)_i = 0.85 \cdot \sum_{j \text{ links to } i} \frac{v_j}{\text{number of links from } j} + \frac{0.15}n .$$
+$$(Tv)_i = 0.85 \cdot \sum_{j \text{ links to } i} \frac{v_j}{\text{number of pages that } j \text{ links to}} + \frac{0.15}n .$$
 Show that there is exactly one solution of $v = Tv$, and that one can find it by repeating.
 +++ A hint
 The condition here is about columns: what page $j$ gives away is, in all, $v_j$ and not more.
 +++ Ours
 The space is the set of all $v$ with $v_j \ge 0$ and the sum $1$. It is closed, so it is complete, and $T$ maps it to itself: the shares add up to $0.85$, and the basic amounts to $0.15$. As the distance take $d(v, w) = \sum_j |v_j - w_j|$. For $u = v - w$, page $j$ hands out $u_j$ in equal parts, and the sum of the sizes of what arrives is at most $\sum_j |u_j|$. So $d(Tv, Tw) \le 0.85\,d(v, w)$.
 
-The circle, "important is what the important link to", is a definition after all, because the equation has exactly one solution. Google's first ranking of web pages was of this kind. As $0.85^{50}$ is about $0.0003$, fifty rounds are enough for three digits, however large the network is.
+The circle, "important is what the important link to", is a definition after all, because the equation has exactly one solution. Google's first ranking of web pages was of this kind. Two lists of shares are never further apart than $2$. So after fifty rounds the distance from the solution is at most $2 \cdot 0.85^{50}$, which is less than $0.001$, however large the network is.
 :::
 
 :::try implicit
@@ -637,7 +637,7 @@ Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ onl
 :::piece basins
 :::
 
-*Press on a place where colours meet, to enlarge it.* *On trust:* wherever two of the colours meet, the third is there as well. So the border is not a line, and it looks like parts of itself. It is a relative of the fern, though made in another way.
+*Press on a place where colours meet, to enlarge it.* Black are the starts that had not arrived after $60$ steps, and $0$, where the step is not defined. *On trust:* if one could draw with infinitely fine points, then wherever two of the colours meet, the third would be there as well. So the border is not a line, and it looks like parts of itself. It is a relative of the fern, though made in another way.
 
 **A step that nobody understands.** Take a positive whole number. If it is even, halve it. If it is odd, take three times the number and add $1$. From $6$ one goes to $3, 10, 5, 16, 8, 4, 2, 1$, and then $4, 2, 1$ for ever. Do all numbers lead to $1$? It has been tested for all numbers up to more than $10^{20}$, and nobody can prove it. *Why does nothing that we have help?* You can now say it exactly. With the usual distance the numbers do not come closer to one another. So one would need another distance, one for which the step is a contraction, if one agrees to stay at $1$ after arriving there. Nobody can name one. *On trust:* Czesław Bessaga proved in 1959 that there is such a distance, with a complete space, as soon as there is no other loop than $4, 2, 1$. But that is a part of what we do not know, and even then a number could come nearer to $1$ for ever and not arrive.
 
@@ -648,11 +648,11 @@ Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ onl
 :::ours
 **Our answer.** If a walk settles on a place where the step is defined and continuous, that place is a solution. It is sure to settle if the step brings any two points closer by one common factor below $1$, and if nothing is missing from the space. Then there is exactly one solution, every start leads to it, and the length of the last step says how far one still is. A single mistake on the way is forgotten, and small ones in every step do only limited harm.
 
-One seldom has such a step from the beginning, and one makes it. One can choose another form of the equation, correct with a better slope, make several steps at a time, stay in a smaller part of the space, or measure the distance in another way. With Newton's method, near a zero where the slope is not $0$, each step gives about twice as many correct digits.
+One seldom has such a step from the beginning, and one makes it. One can choose another form of the equation, correct with a better slope, make several steps at a time, stay in a smaller part of the space, or measure the distance in another way. With Newton's method, for a function with a continuous second derivative and near a zero where its slope is not $0$, each step gives about twice as many correct digits, or more.
 
 If any two points come closer, but without a common factor, the walk still arrives on a bounded closed interval. How fast, this alone does not say. Where the step does not bring points closer, a walk may jump between several places, or never come to rest.
 
-And a point need not be a number. If it is a function, the theorem says that a law has one future. If it is a picture, it says that there is exactly one picture made of these copies of itself.
+And a point need not be a number. If it is a function, the theorem says that a law has one future from each beginning, provided that the speeds which it gives at two places differ by at most a fixed multiple of the distance. If it is a picture, it says that there is exactly one picture made of these copies of itself.
 :::
 
 :::found
@@ -663,6 +663,6 @@ And a point need not be a number. If it is a function, the theorem says that a l
 - Newton's method, found as the flattest step, and why the digits double
 - Walks without a common factor: the theorem for an interval, and the slowness of the sine
 - How a fixed point lets go and a pair is born
-- One law and one beginning have one future
+- When one law and one beginning have one future
 - Exactly one picture consists of given smaller copies of itself
 :::

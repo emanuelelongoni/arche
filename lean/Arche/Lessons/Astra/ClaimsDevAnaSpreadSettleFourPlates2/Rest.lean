@@ -44,10 +44,10 @@ theorem which_at_rest :
     dsimp only
     have dx : deriv (fun t : ℝ => 5-t*y) = fun _ => -y := by
       funext t
-      simpa using! (((hasDerivAt_id' t).mul_const y).const_sub 5).deriv
+      simp
     have dy : deriv (fun t : ℝ => 5-x*t) = fun _ => -x := by
       funext t
-      simpa using! (((hasDerivAt_id' t).const_mul x).const_sub 5).deriv
+      simp
     rw [dx,dy]
     simp
 

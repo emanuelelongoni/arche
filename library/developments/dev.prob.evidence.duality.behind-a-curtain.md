@@ -197,7 +197,7 @@ Let $K$ be the number of observations below $m$. Which law does it have, and whi
 
 (b) One needs $\frac{1+n}{2^{n-1}} \le 0.05$. For $n = 8$ it is $\frac{9}{128} \approx 0.07$, and for $n = 9$ it is $\frac{10}{256} \approx 0.04$. For larger $n$ it becomes smaller. So $n = 9$.
 
-(c) The interval never becomes shorter with a new observation, and it becomes longer whenever a new extreme appears. With a thousand observations it reaches from one extreme to the other. One can cut off very many observations at both ends and still keep the level $0.95$. This gives a shorter interval for the same data. If the median is unique, and the parts that remain on both sides of the middle become a smaller and smaller share of the data, then the ends come together at the median.
+(c) The interval never becomes shorter with a new observation, and it becomes longer whenever a new extreme appears. With a thousand observations it reaches from one extreme to the other. One can cut off very many observations at both ends and still keep the level $0.95$. This gives a shorter interval for the same data. Suppose that the median is unique, and that the share of the data that remains on each side of the middle goes to $0$. Then the ends converge to the median with the chance $1$: for each $\varepsilon > 0$ less than one half of the law lies below $m - \varepsilon$, and less than one half above $m + \varepsilon$, and by the law of large numbers the same holds for the data from some $n$ on, with a fixed margin.
 :::
 
 :::write rows-and-columns proof | Rows and columns without chances

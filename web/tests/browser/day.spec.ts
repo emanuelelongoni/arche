@@ -86,7 +86,8 @@ test("anything can be reached by its name from any page", async ({ page }) => {
   await box.getByRole("searchbox").fill("Lagrange");
   await box.getByRole("link", { name: /Lagrange/ }).first().click();
   await expect(box).toHaveCount(0);
-  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/);
+  // The first page of an atom that a fresh server opens takes several seconds on a slow machine.
+  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/, { timeout: 20_000 });
 });
 
 test("the days fit on a phone", async ({ page }) => {

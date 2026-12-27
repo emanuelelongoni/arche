@@ -3,7 +3,7 @@
 // ever pushed.
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
@@ -34,6 +34,18 @@ export function onceEach(text) {
     const key = line.match(/^  [^ -][^:]*(?=: )/)?.[0];
     return !key || (!seen.has(key) && seen.add(key));
   }).join("\n");
+}
+
+/** The head of a text says each thing once; two branches that add the same line at different places leave it there twice. */
+export function oneHead(text) {
+  if (!text.startsWith("---\n")) return text;
+  const end = text.indexOf("\n---", 4), seen = new Set();
+  let keep = true;
+  return text.slice(0, end).split("\n").filter((line) => {
+    const key = line.match(/^([\w-]+):/)?.[1];
+    if (key) keep = !seen.has(key) && !!seen.add(key);
+    return keep;
+  }).join("\n") + text.slice(end);
 }
 
 /**
@@ -121,6 +133,11 @@ export async function gather(repo, site, pulls, tell) {
   }
   const order = join(site, "docs/proposals/levels/order.yaml");
   writeFileSync(order, onceEach(readFileSync(order, "utf8")));
+  const readings = join(site, "library/developments");
+  for (const name of readdirSync(readings)) if (name.endsWith(".md")) {
+    const file = join(readings, name), text = readFileSync(file, "utf8"), whole = oneHead(text);
+    if (whole !== text) writeFileSync(file, whole);
+  }
 }
 
 /** The site, built in the checkout, after everything else the computer has to do (`nice`). The packages are installed again only when their list has changed. */
@@ -153,5 +170,7 @@ export async function count(tools, site, file, tell) {
   }
   if (!python) throw new Error("The desk needs Python 3.10 or later. On a Mac: brew install python");
   mkdirSync(join(file, ".."), { recursive: true });
-  await long("nice", [python, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+  const collect = () => long("nice", [python, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+  // A branch may be merged and deleted while its texts are being counted. The second time it is no longer asked for.
+  await collect().catch(collect);
 }

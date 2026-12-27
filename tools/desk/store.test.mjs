@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { blamed, joined, onceEach } from "./prepare.mjs";
+import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
 import { Refused, Store, checks, decide, handing, sane, standing } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
@@ -90,6 +90,7 @@ test("what Claude gets holds everything once", (t) => {
 });
 
 test("a link that two branches add stands once", () => {
+  assert.equal(oneHead("---\nid: x\nraised: 1\nassumes:\n  - a\nraised: 1\n---\nraised: 2\n"), "---\nid: x\nraised: 1\nassumes:\n  - a\n---\nraised: 2\n");
   assert.equal(onceEach("a:\n  x: 1\n  x: 2\nb:\n  x: 3\n"), "a:\n  x: 1\nb:\n  x: 3\n");
 });
 

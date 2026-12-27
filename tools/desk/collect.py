@@ -44,6 +44,15 @@ def plain(text):
     return re.sub(r"(?<![\w*])\*{1,2}([^*$]+)\*{1,2}(?![\w*])", r"\1", text)
 
 
+def prose(text):
+    """What a reader sees of a story, which is written as a component: no imports, tags or addresses."""
+    text = re.sub(r"^(import .*|export .*|\s*of=.*|\s*(return \(|\);?|\}))$", "", text, flags=re.M)
+    text = re.sub(r"^\s*(?:title|lead|trust)=\"(.*)\"$", r"\1", text, flags=re.M)
+    text = re.sub(r"\{\" \"\}|&nbsp;", " ", re.sub(r"\{/\*.*?\*/\}", "", text, flags=re.S))
+    text = re.sub(r"</?[A-Za-z][^<>]*>|</?>", "", text)
+    return "\n".join(line.strip() for line in text.split("\n") if re.search(r"\w{2}", line) and not re.fullmatch(r"\s*\w+=\{", line))
+
+
 def slug(text):
     return re.sub(r"\W+", "-", text.lower()).strip("-")
 
@@ -92,8 +101,8 @@ def place(kind, name):
 def title_of(path, name):
     """The title of a text. A full page has that of its atom."""
     path = here.atoms.get(name, path)
-    found = re.search(r"^(?:title|question|name): *(.+)$", here.read(path), re.M)
-    return found[1].strip("\"'") if found else name
+    found = re.search(r"^(?:title|question|name): *(.+)$|^\s*title=(\".+\")$", here.read(path), re.M)
+    return (found[1] or found[2]).strip("\"'") if found else name
 
 
 here, online = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE)
@@ -171,6 +180,11 @@ def files_of(units):
     return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
 
 
+def mark(tree, units):
+    """The state of a text that an approval holds for. The drawings of a story belong to it."""
+    drawn = [f"web/components/days/pictures/{u[6:]}.tsx" for u in units if u.startswith("story:")]
+    return "-".join([tree.fingerprint(u)[:10] for u in units] + [tree.files[f][:10] for f in drawn if f in tree.files])
+
 
 texts = []
 for unit in present:
@@ -190,7 +204,7 @@ for unit in present:
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(parts[0], name),
-        "mark": "-".join(present[u][:10] for u in [unit, *also]),
+        "mark": mark(here, [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
         "ready": state == "read" and not left and held.get(parts[0]) not in drafts and unit not in rests,
         "said": claim.get("said") if claim else None, "pull": held.get(parts[0]), "draft": held.get(parts[0]) in drafts,
@@ -204,8 +218,9 @@ def changes(path):
     """What changed since it went online: paragraphs, each a list of [how, words], how being "=", "+" or "-"."""
     with tempfile.TemporaryDirectory() as folder:
         old, new = Path(folder, "old"), Path(folder, "new")
-        old.write_text(plain(git("show", f"{ONLINE}:{path}")))
-        new.write_text(plain(here.read(path)))
+        read = prose if path.endswith(".tsx") else plain
+        old.write_text(read(git("show", f"{ONLINE}:{path}")))
+        new.write_text(read(here.read(path)))
         # Leaves with 1 when the files differ, so git() would take it for a failure.
         body = subprocess.run(["git", "diff", "--no-index", "--word-diff=porcelain", r"--word-diff-regex=(\$[^$]+\$|[^[:space:]$])+", "-U0", old, new], capture_output=True, text=True).stdout
     out, line = [], []
@@ -222,16 +237,16 @@ def changes(path):
 
 for unit in present:
     kind, name = unit.split(":")
-    if kind not in ("reading", "page") or unit not in before:
+    if kind not in KINDS or kind == "design" or unit not in before:
         continue
     path = here.parts(unit)[0]
-    if here.files[path] == online.files.get(online.parts(unit)[0]):
+    if here.files[path] == online.files.get(online.parts(unit)[0]) and mark(here, [unit]) == mark(online, [unit]):
         continue
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
     state, proved = review(unit), lean(files_of([unit, *also]))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
-                  "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
+                  "mark": mark(here, [unit]), "review": state, "lean": proved, "rests": rests.get(unit),
                   "ready": state == "read" and not proved["open"] and unit not in rests, "said": (latest.get(unit) or {}).get("said"),
                   "pull": None, "changes": changes(path)})
 

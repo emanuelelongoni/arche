@@ -139,7 +139,7 @@ async function refresh() {
         break;
       }
       // Work that is half done may not build. It waits outside, so that it does not hold up the rest.
-      const guilty = await blamed(REPO, pulls, failed.message);
+      const guilty = building.status === "rejected" ? await blamed(REPO, pulls, failed.message) : [];
       if (!guilty.length || round === 3) throw failed;
       console.error(`Left out, because the site does not build with it: ${guilty.map((p) => p.n).join(", ")}\n${failed.message}`);
       out = [...out, ...guilty.map(({ n, sha, title }) => ({ n, sha, title }))];

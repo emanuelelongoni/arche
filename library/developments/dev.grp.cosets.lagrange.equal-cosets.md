@@ -6,6 +6,7 @@ commission: the entry "lagrange" in docs/vision/level-2-map.md (level-2 unit "un
 checks: dev.grp.cosets.lagrange.equal-cosets/checks/
 mathematics: dev.grp.cosets.lagrange.equal-cosets/mathematics.yaml
 proof_structure: dev.grp.cosets.lagrange.equal-cosets/proof-structure.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.order.equivalence-and-partition, capability: apply}
@@ -33,6 +34,12 @@ Let $H$ be a subgroup of a group $G$, and let $g \in G$. The [left coset][^right
 $$gH = \lbrace gh : h \in H \rbrace .$$
 
 It contains $g$ itself, because $H$ contains $e$.
+:::
+
+:::aloud
+$S_3$ | S three
+$gH$ | g H
+$\lbrace gh : h \in H \rbrace$ | the set of all g h, with h in H
 :::
 
 [^right]: ![sides]
@@ -79,7 +86,7 @@ About $H$ we used nothing at all: the same line works for the translates $gS$ of
 
 Choose a set of your own, and see where it goes when it is moved.
 
-::live translates n=12 set=0,4,8
+::live grp-cosets/own-set
 
 ::drills tiles
 
@@ -117,6 +124,8 @@ Until now all we had asked of $H$ was that it contain $e$. Here, for the first t
 
 ::drills criterion
 
+::live grp-cosets/own-set show=names
+
 :::note
 ![circles]
 *See, do not only compare.* A test for two given cosets is useful. Whoever knows the subject sees more in it: at once, what all the cosets are.
@@ -153,6 +162,11 @@ Send each element to its coset:
 $$\pi : G \to G/H, \qquad \pi(g) = gH,$$
 
 where $G/H$ is the set of all left cosets. Now forget groups for a moment. *Any* map cuts the set it starts from into pieces, by [collecting the points that go to the same place][^fibres]. Every point goes somewhere, so none is left out; no point goes to two places, so none is in two pieces. The pieces are called the *fibres* of the map: one for each value that it takes.
+
+:::aloud
+$G/H$ | G modulo H, or G over H
+$a \sim b$ | a is related to b
+:::
 
 [^fibres]: ![fibres]
   Three fibres of $\pi$, each above the point it is sent to.
@@ -239,6 +253,11 @@ It counts the points that are reached. About the others it says nothing.
 ::drills fibres
 
 For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. The number of cosets is called the *index* of $H$ in $G$ and written $[G:H]$. So $G$ has $[G:H] \cdot |H|$ elements, and we have proved a theorem that has a name.
+
+:::aloud
+$[G:H]$ | the index of H in G
+$|G|$ | the order of G
+:::
 
 :::atom grp.cosets.lagrange | Lagrange’s theorem
 Let $H$ be a subgroup of a finite group $G$. Then

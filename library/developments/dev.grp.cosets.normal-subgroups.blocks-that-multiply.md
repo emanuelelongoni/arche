@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows the partition of a group into cosets: the attempt to multiply cosets through their members,
   the condition that the attempt itself produces, which is normality, and the theorem that no other partition of a
   group has blocks that multiply.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.coset, capability: apply}
@@ -71,6 +72,11 @@ $$ghg^{-1} \in H \quad\text{for all } g \in G \text{ and } h \in H .$$
 One writes $H \trianglelefteq G$.
 :::
 
+:::aloud
+$H \trianglelefteq G$ | H is normal in G
+$ghg^{-1}$ | g h g inverse
+:::
+
 Met without its history, this looks like one condition among many that one might put on a subgroup. We did not choose it. We wanted to multiply cosets, and the computation told us what we need for that.
 
 :::atom grp.cosets.coset-multiplication-well-defined | When cosets multiply
@@ -84,6 +90,8 @@ In fact $H$ is already normal if $ab$ and $a'b$ lie in the same block whenever $
 :::
 
 The last sentence is worth a look. The products $eb$ and $hb$ lie in one block exactly when $b^{-1}hb$ lies in $H$. So these few cases already contain the whole condition.
+
+::live grp-cosets/own-blocks
 
 In an abelian group $ghg^{-1} = h$, so there every subgroup is normal. This is why nobody has to think about it with odd and even.
 
@@ -175,6 +183,8 @@ We looked for a condition on subgroups. Then we allowed any cut at all, and foun
 :::
 
 ::drills cuts
+
+::live grp-cosets/own-blocks show=any
 
 Where did we use that we are in a group? We multiplied by $x^{-1}$, by $g^{-1}$ and by $a^{-1}$. Let us see what happens where one cannot do that.
 

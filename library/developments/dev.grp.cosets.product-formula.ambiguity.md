@@ -10,6 +10,7 @@ purpose: >-
   For a reader who has met the product formula and one proof of it, and wants command of it:
   what the division by |H ∩ K| counts, where each hypothesis is spent, the same count in three
   coordinate systems, and the first place the count goes wrong.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.foundations.intersection-of-subgroups, capability: apply}
@@ -25,19 +26,24 @@ There are $|H| \cdot |K|$ products to form, and some of them may agree. Let us c
 
 ::drills pairs-and-products
 
-It is no surprise that some products agree. The surprise is [how evenly they do it][^even]: for $H = K = A_3$ each of the three elements comes up three times, and none is favoured. Is that always so? Here is a place to try other groups. Point at an element to see where it occurs.
+It is no surprise that some products agree. The surprise is [how evenly they do it][^even]: for $H = K = A_3$ each of the three elements comes up three times, and none is favoured. Is that always so? Here is a place to try other groups and other sets. Touch a product to see where else it occurs.
 
-::live pairs group=z12 h=0 k=1
+::live grp-cosets/own-pair show=ways begin=1
 
 [^even]: ![even]
   The nine products of elements of $A_3$. Each element stands in the table three times.
 
 :::pause
-The line under the table compares how often an element is written with the size of $H \cap K$. When do they agree? In $\mathbb{Z}/12$ one of the choices is not a subgroup: what changes when you take it for both $H$ and $K$?
+The words beside the table compare how often an element is written with the size of $H \cap K$. When do they agree? Take $\lbrace 0, 1, 2 \rbrace$ in $\mathbb{Z}/12$ for both $H$ and $K$, which is not a subgroup. What changes?
 +++
 Whenever $H$ and $K$ are subgroups, it seems: every element is then written equally often, and as often as there are elements in $H \cap K$.
 
 With $\lbrace 0, 1, 2 \rbrace$ taken twice, the sums $0, 1, 2, 3, 4$ are written once, twice, three times, twice and once. There is no evenness, so there is no single number to compare with the size of the intersection.
+:::
+
+:::aloud
+$|H \cap K|$ | the order of the intersection of H and K
+$\mathbb{Z}/12$ | Z modulo twelve
 :::
 
 So there are two things to explain: why the count is even, and what $H \cap K$ has to do with it.
@@ -82,6 +88,8 @@ So each element of the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ can be 
 [^start]: To match the ways with the elements of $H \cap K$, first choose one way to start from; it is matched with $e$. Start from another and the matching changes. None of the ways is the first by right.
 
 ::drills all-from-one
+
+::live grp-cosets/own-pair show=pass begin=1
 
 This settles both questions. We did use that $H$ and $K$ are subgroups, but only in passing. For $\lbrace 0, 1, 2 \rbrace$ the conclusion was false, so some step must break there. Here is the argument again, cut into its steps.
 
@@ -211,6 +219,8 @@ $$|HgK| = \frac{|H| \cdot |K|}{|H \cap gKg^{-1}|} .$$
 :::atom tech.count-two-ways.false-double-coset-size.witness | Two double cosets of different sizes
 In $S_3$ let $H = K = \lbrace e, (1\,2) \rbrace$. With $g = e$ we have $HgK = H$, which has two elements. With $g = (1\,3)$ we have $gKg^{-1} = \lbrace e, (2\,3) \rbrace$, which meets $H$ only in $e$, and $HgK$ has $2 \cdot 2 / 1 = 4$ elements.
 :::
+
+::live grp-cosets/own-pair show=middle begin=0
 
 In the language of the action: $HgK$ is the orbit of $g$, and the stabiliser of $g$ need not be as large as the stabiliser of $e$. Within one orbit the count is always even. Between two orbits nothing promises it.
 

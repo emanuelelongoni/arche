@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows that the cosets of a normal subgroup can be multiplied through their members: the group that
   they form, how one computes in it, the order of a coset, what passes from a group to its quotients, and why a normal
   subgroup and its quotient do not determine the group.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.coset-multiplication-well-defined, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
@@ -29,6 +30,8 @@ The permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ leave al
 [^v]: Each of the last three has the square $e$, and the product of two different ones is the third. So $V$ is a subgroup. And $a\,(1\,2)(3\,4)\,a^{-1}$ exchanges $a(1)$ with $a(2)$ and $a(3)$ with $a(4)$. So conjugation only gives new names to the pairs, and $V$ is normal.
 
 Three splittings can be rearranged in six ways, and [each of the six occurs][^six]. So different cosets do different things. For instance, everything in $(1\,2)V$ exchanges the last two splittings, and everything in $(1\,2\,3)V$ moves all three round. We no longer tell the four elements of $V$ apart, and what is left is six cosets, one for each rearrangement of three things.
+
+::live grp-cosets/splittings
 
 [^six]: The permutations $(1\,2)$ and $(2\,3)$ exchange two splittings each, and not the same two. From two different swaps of three things one can make all six rearrangements.
 
@@ -69,7 +72,15 @@ $$(aN)(bN) = abN .$$
 
 The word *coset* now has two meanings that one has to hold together. In $G$ it is a set, usually with many members. In $G/N$ it is one element. To compute with it one picks a member and works in $G$, and [at the end one asks only][^end] whether something lies in $N$.
 
+:::aloud
+$G/N$ | G modulo N
+$(aN)(bN) = abN$ | a N times b N is a b N
+$\cong$ | is isomorphic to
+:::
+
 [^end]: So one can think of $G/N$ as the group $G$ in which every element of $N$ has been set equal to $e$.
+
+::live grp-cosets/splittings show=two
 
 ::drills compute
 
@@ -104,6 +115,8 @@ Let $N$ be a normal subgroup of $G$ and let $g$ be in $G$. The order of $gN$ is 
 
 [^falls]: ![falls]
   The powers of an element $g$ of order twelve. The dark ones lie in $N$. The first of them after $e$ is $g^3$, so $gN$ has order three.
+
+::live grp-cosets/falls
 
 :::pause yes
 Can $gN$ have finite order when $g$ has infinite order?

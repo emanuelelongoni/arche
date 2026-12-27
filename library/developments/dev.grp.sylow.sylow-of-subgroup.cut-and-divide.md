@@ -8,6 +8,7 @@ purpose: >-
   normal subgroup, a quotient, a direct product and an arbitrary subgroup from those of the whole group, what this says
   about their numbers, and a second proof of their existence inside a group of matrices.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.conjugacy, capability: apply}
   - {atom: grp.sylow.containment, capability: apply}

@@ -11,6 +11,7 @@ purpose: >-
   order, so it can be found in a cyclic group, and it then counts the subgroups too.
 mathematics: dev.grp.sylow.existence.full-power-subgroup/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-of-size-prime-to-p, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}

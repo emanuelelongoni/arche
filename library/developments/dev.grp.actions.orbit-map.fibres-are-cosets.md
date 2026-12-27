@@ -6,6 +6,7 @@ commission: reading 3 in docs/vision/maps/iteration-1.md
 checks: dev.grp.actions.orbit-map.fibres-are-cosets/checks/
 mathematics: dev.grp.actions.orbit-map.fibres-are-cosets/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.action, capability: read}
   - {atom: grp.cosets.coset-equality, capability: apply}

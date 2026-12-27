@@ -9,6 +9,7 @@ purpose: >-
   smallest prime dividing the order has in common with two, proved once by the orbits of the subgroup on its own cosets
   and once by the size of its core, and what each proof shows.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}

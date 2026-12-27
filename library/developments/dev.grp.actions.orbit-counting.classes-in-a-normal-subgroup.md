@@ -8,6 +8,7 @@ purpose: >-
   only by a normal subgroup, how the centraliser tells the number of pieces, and what this says about small normal
   subgroups and about elements that are conjugate to their inverses.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.class-size-is-index, capability: apply}
   - {atom: grp.cosets.normal-subgroup, capability: apply}

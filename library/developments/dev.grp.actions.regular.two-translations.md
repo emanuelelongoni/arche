@@ -8,6 +8,7 @@ purpose: >-
   recognise a regular action, and why the left and the right translations are exactly what commutes with each other.
 mathematics: dev.grp.actions.regular.two-translations/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.permutations.cayley, capability: apply}
   - {atom: grp.actions.stabiliser, capability: apply}

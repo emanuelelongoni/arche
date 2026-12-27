@@ -9,6 +9,7 @@ purpose: >-
   largest normal subgroup inside the given one, and what this says at the two ends, where the subgroup is normal and
   where it is trivial (Cayley's theorem).
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}
   - {atom: grp.actions.transitive-is-coset-action, capability: apply}

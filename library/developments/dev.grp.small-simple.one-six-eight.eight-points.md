@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows Sylow's theorems and the group of fractional linear maps modulo seven: how the word simple
   and the number 168 alone put coordinates on eight subgroups and so leave only one possible group.
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.sylow-count-factorial, capability: apply}

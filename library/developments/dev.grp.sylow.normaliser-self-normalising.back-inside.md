@@ -8,6 +8,7 @@ purpose: >-
   the normaliser of a Sylow subgroup contains no new p-elements and is its own normaliser, how large it is, and what the
   orbits of one Sylow subgroup on the others say about their number.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normaliser, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}

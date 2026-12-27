@@ -6,6 +6,7 @@ commission: the reading "averages-need-no-origin" of the inquiry "affine" in doc
 checks: dev.grp.actions.torsor.points-without-origin/checks/
 mathematics: dev.grp.actions.torsor.points-without-origin/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

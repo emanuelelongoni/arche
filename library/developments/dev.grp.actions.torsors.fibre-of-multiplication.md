@@ -9,6 +9,7 @@ purpose: >-
   chosen, and was left uneasy by the choice: the set without a chosen point, what one can and cannot do in it, where
   such sets have appeared before, and what it means to choose a point in every fibre at once.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.product-fibre-inverse, capability: apply}
   - {atom: grp.actions.transporter-is-coset, capability: apply}

@@ -10,6 +10,7 @@ purpose: >-
   conjugate a Sylow subgroup away, and bring it back from inside. The same move gives subgroups that are
   their own normalisers, the description of finite nilpotent groups, and the Frattini argument.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.conjugacy, capability: apply}
   - {atom: grp.sylow.normal-iff-unique, capability: apply}

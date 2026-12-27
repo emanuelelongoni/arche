@@ -9,6 +9,7 @@ purpose: >-
   to recognise an action.
 mathematics: dev.grp.actions.decomposition-into-orbits.pieces/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.actions.transitive-is-coset-action, capability: apply}

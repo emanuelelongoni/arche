@@ -10,6 +10,7 @@ purpose: >-
   remain. That can be read in three directions, and there is a fourth reading for groups of any
   finite order. What the congruence does not say is shown as well.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}

@@ -9,6 +9,7 @@ purpose: >-
   finitely many finite groups have a given number of classes.
 mathematics: dev.grp.actions.orbit-counting.commuting/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.cosets.class-size-is-index, capability: apply}

@@ -11,6 +11,7 @@ purpose: >-
   ends with the numbers for which there is only one group.
 mathematics: dev.grp.sylow.order-pq.how-many-groups/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}

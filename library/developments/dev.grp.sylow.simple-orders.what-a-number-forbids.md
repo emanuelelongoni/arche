@@ -10,6 +10,7 @@ purpose: >-
   settled by letting the group move its Sylow subgroups or by counting elements. At sixty every such
   argument falls silent, and the reader learns what that silence means.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.normal-iff-unique, capability: apply}

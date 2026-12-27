@@ -10,6 +10,7 @@ purpose: >-
   the Sylow counts come out as the numbers of axes, and among the Sylow subgroups there are five things to
   permute. A second proof starts from six things and pays with the simplicity of a larger group.
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.sylow-count-factorial, capability: apply}

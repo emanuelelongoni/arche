@@ -7,6 +7,7 @@ checks: dev.grp.actions.burnside.counting-orbits/checks/
 proof_structure: dev.grp.actions.burnside.counting-orbits/proof-structure.yaml
 mathematics: dev.grp.actions.burnside.counting-orbits/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
   - {atom: grp.actions.orbits-partition, capability: apply}

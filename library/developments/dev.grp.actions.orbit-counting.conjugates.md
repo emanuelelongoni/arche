@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows orbits and stabilisers: why an element has as many conjugates as its centraliser has cosets,
   why the conjugates of a proper subgroup never fill a finite group, and why a finite group that can carry every point to every other, where there are at least two points, has an element that moves them all.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbit-stabiliser-bijection, capability: apply}
   - {atom: grp.actions.orbit-counting, capability: apply}

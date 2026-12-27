@@ -9,6 +9,7 @@ purpose: >-
   and so lies in a conjugate of P. So all Sylow p-subgroups are conjugate, and their number is the index
   of a normaliser. Then P alone acts on them all and fixes only itself, which gives the number modulo p.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.existence, capability: state}
   - {atom: grp.actions.fixed-point-congruence, capability: apply}

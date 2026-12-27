@@ -8,6 +8,7 @@ purpose: >-
   it leaves unchanged, and how one counts necklaces, bracelets and coloured cubes from this without drawing them.
 mathematics: dev.grp.actions.orbit-counting.colourings/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.actions.free-action, capability: read}

@@ -11,6 +11,7 @@ purpose: >-
   coefficients, and Wilson's.
 mathematics: dev.grp.actions.lucas-congruence.rings-of-beads/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.fixed-point-congruence, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: state}

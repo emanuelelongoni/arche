@@ -10,6 +10,7 @@ purpose: >-
   in this sense, an action on cosets.
 mathematics: dev.grp.actions.coset-action.every-transitive-action/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.actions.transporter-is-coset, capability: apply}

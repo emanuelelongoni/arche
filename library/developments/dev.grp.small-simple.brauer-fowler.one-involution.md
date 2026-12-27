@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows class sizes and actions on cosets: why the order of a finite simple group is bounded as soon
   as one knows how many elements commute with one involution, and why this suggested a way to find all of them.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.class-size-is-centraliser-index, capability: apply}
   - {atom: grp.actions.coset-action, capability: apply}

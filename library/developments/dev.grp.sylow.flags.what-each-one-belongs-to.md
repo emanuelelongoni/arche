@@ -11,6 +11,7 @@ purpose: >-
   Sylow subgroups by counting things. Then every finite group borrows a Sylow subgroup from a group of
   matrices, which is a proof that they exist.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.sylow-subgroup, capability: read}
   - {atom: grp.sylow.conjugacy, capability: apply}

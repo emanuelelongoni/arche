@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows that transitive actions are actions on cosets: how all equivariant maps out of a coset space
   are found by looking for fixed points, and what the symmetries of an action are.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.coset-action, capability: apply}
   - {atom: grp.actions.equivariant-map, capability: apply}

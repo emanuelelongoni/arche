@@ -10,6 +10,7 @@ purpose: >-
   transitive actions of a group.
 mathematics: dev.grp.actions.coset-spaces.conjugate-subgroups/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.transitive-is-coset-action, capability: apply}
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}

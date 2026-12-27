@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows that the action on the cosets of a subgroup forgets its core: how the number of cosets alone
   bounds the core from both sides, when this produces a normal subgroup, and what it leaves undecided.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.kernel-of-left-coset-action, capability: apply}
   - {atom: grp.cosets.core, capability: apply}

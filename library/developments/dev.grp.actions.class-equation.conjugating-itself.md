@@ -10,6 +10,7 @@ purpose: >-
   that A_5 is simple. When the order is a power of a prime, they show that some element other than the
   identity commutes with everything.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbit-equation, capability: apply}
   - {atom: grp.actions.fixed-point-exists, capability: apply}

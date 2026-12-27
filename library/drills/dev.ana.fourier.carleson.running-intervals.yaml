@@ -92,13 +92,10 @@ piles:
       Fejér and Lebesgue. For the partial sums this is false: Kolmogorov found an integrable function for which they diverge
       at almost every point. The theorems of Carleson and Kolmogorov are quoted here, not proved.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RunningIntervals.lean
-      declaration: Arche.Drills.Items.RunningIntervals.which_convergence
-      scope: >-
-        No certificate. The key rests on two cited theorems that Mathlib does not have, Carleson's for option 1 and Kolmogorov's
-        for option 3. ana.fourier-mean.carleson quotes both. A certificate would
-        have to take the two theorems as hypotheses and say so here.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals2/Choice.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Choice.certificate
+      scope: "All four truth values for complex period-one functions. Assumes Carleson for continuous functions and Kolmogorov existence of an integrable function with partial sums divergent almost everywhere. Options 0 and 2 are settled independently of both hypotheses."
   - id: dev.ana.fourier.carleson.running-intervals/who-is-hit
     marks: {purpose: follow-running-intervals, capability: apply, about: [ana.fourier-mean.maximal], needs: [], world: the
         circle, load: 2, belief: 'If the lengths tend to 0, a point is no longer hit in the end.'}

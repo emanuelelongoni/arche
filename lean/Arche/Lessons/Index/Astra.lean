@@ -195,6 +195,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Hurry
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Intervals
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Sums
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Averages
+import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Choice
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Hits
 import Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Measure
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.Block
@@ -212,6 +213,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Series
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Values
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Variation
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Excess
+import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Height
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Limits
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Saw
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Variation

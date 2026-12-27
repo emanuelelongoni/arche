@@ -100,10 +100,10 @@ piles:
       The two heights
       are $0.5845$ and $0.5889$, up to $0.0001$. They tend to a limit $G \approx 0.5895$ and do not go down to $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.where_is_the_top
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Height.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Height.certificate
+      scope: "First and global maxima, exact horizontal factor 801/101, both four-place estimates and all requested rounding bounds by Taylor inequalities and polynomial power sums."
 - name: every
   title: Every jump
   show: 1
@@ -125,7 +125,9 @@ piles:
     answer:
     - 4
     - 5
-    explanation: Subtract $4$ times the saw. The rest is continuous, and its partial sums tend to it uniformly. So the excess
+    explanation: Subtract $4$ times the saw. The rest tends to $5$ from both sides of $0$. Give it the value $5$ there, which
+      changes no Fourier coefficient. Then it is continuous, and continuously differentiable but for finitely many points
+      in a period, so its partial sums tend to it uniformly. So the excess
       is $4$ times the excess $G - \frac12$ of the saw. That is about $0.36$. At $0$ the sums tend to the middle.
     lean:
       status: certified

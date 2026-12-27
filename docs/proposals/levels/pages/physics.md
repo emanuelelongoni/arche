@@ -70,7 +70,7 @@ More than one would think. A law that is right in all units has no free choice l
 
 ### What does a law of force decide, and what does it leave to the beginning?
 
-A law of force says how velocities change, and nothing about places or velocities themselves. So the beginning is free, and it consists of a place and a velocity. After that everything is decided. On a line one number, the energy, tells how far a body gets, where it turns and how long it takes. If there is air, the energy goes down, and instead the body forgets how it began.
+A law of force says how velocities change, and nothing about places or velocities themselves. So the beginning is free, and it consists of a place and a velocity. After that everything is decided. On a line one number, the energy, tells how far a body gets, where it turns and how long it takes. If there is air, the energy goes down, and instead the body forgets its first speed.
 
 *What belongs here.* A reading belongs if a law of force is given and one asks what the bodies then do, with one or two bodies. What needs no force at all stands in *What is settled about a motion before any force is named?* Planets, symmetries and many swings stand in *What stays constant while everything moves?*
 

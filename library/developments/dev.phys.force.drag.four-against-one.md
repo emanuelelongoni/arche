@@ -53,7 +53,7 @@ So this is what the strange heights are for. If the push goes with the square, t
 
 ## What happens at the beginning
 
-On the bench the single case arrives a little earlier than the four, although the push goes with the square. You may have seen the same on your floor. Has the law failed? Before we say so, we have to take the beginning into account. In the first moment all cases fall alike, and the four take longer to reach their final speed. How much does that matter?
+On the bench the single case arrives a little earlier than the four, although the push goes with the square. You may have seen the same on your floor. Has the law failed? Before we say so, we have to take the beginning into account. In the first moment all cases fall alike, and the four take longer to come near their final speed. How much does that matter?
 
 The weight $mg$ pulls down, the air pushes up with $kv^2$, and together they change the velocity:
 
@@ -64,7 +64,7 @@ The rate of $v$ depends on $v$ alone. So we can [draw the line of states](/read/
 :::pause
 What does this say about a case that is let go? About one that is thrown down faster than $W$? When do they reach the speed $W$?
 +++
-The first gets faster all the time and approaches $W$. The second gets slower all the time and approaches $W$ as well. Neither ever has exactly the speed $W$. In the end they can't be told apart. The air makes a body forget how its fall began.
+The first gets faster all the time and approaches $W$. The second gets slower all the time and approaches $W$ as well. Neither ever has exactly the speed $W$. So their speeds can hardly be told apart after a while. The air makes a body forget its first speed. It does not take away the head start: the thrown one stays in front, and the distance between the two keeps growing towards a fixed length.
 :::
 
 And how long does it take? Back to the case that is let go. Its speed goes from $0$ up towards $W$. Ask when, not where. With $\tau = \frac Wg$ the equation says $v' = \frac1\tau\cdot\frac{W^2 - v^2}W$, and for $0 \le v < W$ the time until the speed $v$ is an area:
@@ -111,7 +111,7 @@ The single case falls from the height $h$, the four from $2h$, and $h$ is large 
 The single one arrives when $Wt$ is nearly $h + \ell\log2$. The four arrive when $2Wt$ is nearly $2h + 4\ell\log2$, so $Wt$ is nearly $h + 2\ell\log2$. The four are later by nearly $\frac{\ell\log2}W = \tau\log2$. In this limit the height drops out. The larger $h$ is, the closer the delay comes to $\tau\log2$.
 :::
 
-With $\ell = 20$ centimetres $\tau$ is a seventh of a second, and from a height of $1$ metre or more the four come in *a tenth of a second late*. From $20$ centimetres it would be $0.07$ seconds. This is the head start that the single case gets because it needs less time to reach its final speed. If you want both to arrive nearly together, and $h$ is large compared with $\ell$, lower the four by about $2\ell\log2$, here by about $28$ centimetres.
+With $\ell = 20$ centimetres $\tau$ is a seventh of a second, and from a height of $1$ metre or more the four come in *a tenth of a second late*. From $20$ centimetres it would be $0.07$ seconds. This is the head start that the single case gets because it needs less time to reach the same part of its final speed, for example $93$ percent. If you want both to arrive nearly together, and $h$ is large compared with $\ell$, lower the four by about $2\ell\log2$, here by about $28$ centimetres.
 
 :::note
 *An honest test.* The delay should be nearly the same from all heights that are large compared with $\ell$. So make the race from $1$ and $2$ metres, and again in a stairwell from $3$ and $6$. By the square the four come in a tenth of a second late both times. If the push were in proportion to $v$, and the single case sank as fast as ours in the end, the four would come in first, by less than a tenth of a second in the low race and by about two thirds of a second in the high one. So the high race decides much better than the low one.
@@ -162,7 +162,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To test a power, change one quantity by a known factor and look for the factor by which another must change.
 - Find the length that is hidden in the law. Much shorter, and the air does not matter. Much longer, and only the final speed is left.
 - If a law seems to fail a little, first ask what happens at the beginning.
-- The air makes a body forget how it began.
+- The air makes a body forget its first speed, but not its head start.
 :::
 
 ## Problems
@@ -172,7 +172,7 @@ A drop of rain two millimetres thick has a mass of about $4.2$ milligrams. With 
 +++ hint
 Calculate $\ell$ first.
 +++
-$\ell = \frac mk$ is about $4$ metres, much less than $1000$. So the drop has its final speed $\sqrt{g\ell}$, about $6.3$ metres per second. From $2000$ metres it would arrive with the same speed, as far as one could measure. Without air it would be $\sqrt{2gs} = \sqrt{2\cdot9.8\cdot1000} = 140$ metres per second, and from twice the height $\sqrt2$ times as much, about $198$.
+$\ell = \frac mk$ is about $4$ metres, much less than $1000$. So the speed of the drop is as near to its final speed $\sqrt{g\ell}$ as one can measure, about $6.3$ metres per second. From $2000$ metres it would arrive with the same speed, as far as one could measure. Without air it would be $\sqrt{2gs} = \sqrt{2\cdot9.8\cdot1000} = 140$ metres per second, and from twice the height $\sqrt2$ times as much, about $198$.
 :::
 
 :::write up-and-down proof | Longer up or longer down?
@@ -194,5 +194,5 @@ Look at the difference of $v$ and the final speed.
 +++
 The final speed is $W = \frac{mg}b$. The difference $w = v - W$ satisfies $w' = -\frac bm\,w$, so $w = -W\,e^{-bt/m}$ and $v = W\left(1 - e^{-bt/m}\right)$.
 
-The way is $W\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$ with $\tau = \frac mb = \frac Wg$, so nearly $W(t - \tau)$ after some time. The four have $4W$ and $4\tau$. The single one arrives at about $\frac hW + \tau$, the four at about $\frac{2h}{4W} + 4\tau$. So for large $h$ the four are earlier by about $\frac h{2W} - 3\tau$. They win, and their lead grows beyond every bound, by about $\frac1{2W}$ for each unit of $h$. By the law with the square the delay approaches the fixed value $\tau\log2$ instead. So one race from low heights decides little, and two races from different heights decide.
+The way is $W\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$ with $\tau = \frac mb = \frac Wg$, so nearly $W(t - \tau)$ after some time. The four have $4W$ and $4\tau$. The single one arrives at about $\frac hW + \tau$, the four at about $\frac{2h}{4W} + 4\tau$. So for large $h$ the four are earlier by about $\frac h{2W} - 3\tau$. They win, and their lead grows beyond every bound, by about $\frac1{2W}$ for each unit of $h$. By the law with the square the delay approaches the fixed value $\tau\log2$ instead. So a race from low heights decides little. Compare two races from very different heights, and take the second so high that the two laws predict times which differ by more than your errors.
 :::

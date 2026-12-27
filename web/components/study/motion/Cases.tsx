@@ -64,7 +64,7 @@ export function Cases({ state, onChange }: { state?: Partial<CasesState>; onChan
     ));
   };
   const gap = times[0] - times[1];
-  const words = Math.abs(gap) < 0.005 ? "Both arrive together." : `${gap > 0 ? "The single one" : n === 1 ? "The left one" : `The ${n}`} arrives first, by ${say(Math.abs(gap), 2)} seconds.`.replace(/^The (\d) arrives/, "The $1 arrive");
+  const words = gap === 0 ? "Both arrive together." : Math.abs(gap) < 0.005 ? "Less than 0.005 seconds lie between them." : `${gap > 0 ? "The single one" : n === 1 ? "The left one" : `The ${n}`} arrives first, by ${say(Math.abs(gap), 2)} seconds.`.replace(/^The (\d) arrives/, "The $1 arrive");
   const height = (k: "high" | "low", name: string) => (
     <label>
       {name}

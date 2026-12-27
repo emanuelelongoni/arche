@@ -157,7 +157,15 @@ private theorem family_inj {n : ℕ} {a b : Fin n → ℝ}
     simp only [P,eval_sub, eval_finsetSum,eval_monomial]
     exact sub_eq_zero.mpr (he ht)
   have hc (c : Fin n → ℝ) (i : Fin n) : (P c).coeff i = c i := by
-    simp [P, finsetSum_coeff, coeff_monomial, Fin.val_inj]
+    unfold P
+    rw [finsetSum_coeff, Finset.sum_eq_single i]
+    · simp only [coeff_monomial]
+      simp
+    · intro j _ h
+      have h' : j.val ≠ i.val := fun e => h (Fin.ext e)
+      simp only [coeff_monomial]
+      simp [Ne.symm h']
+    · simp
   funext i
   rw [← hc a i, sub_eq_zero.mp hp, hc]
 
@@ -184,9 +192,9 @@ private noncomputable def cost {n : ℕ} (p : ℝ) (hp : 0 < p) :
 private noncomputable def year {n : ℕ} : (Fin n → ℝ) →ₗ[ℝ] ℝ :=
   value ((Iic 1).indicator (fun _ : ℝ => (1 : ℝ))) fun a => by
     simp only [← indicator_mul_left _ _ (family a), one_mul]
-    rw [integrableOn_indicator_iff measurableSet_Iic]
-    exact (show Continuous (family a) by unfold family; fun_prop).continuousOn.integrableOn_Icc.mono_set
-      (fun _ h => ⟨le_of_lt h.1, h.2⟩)
+    rw [integrableOn_indicator_iff (measurableSet_Iic.nullMeasurableSet)]
+    exact (show Continuous (family a) by unfold family; fun_prop).continuousOn.integrableOn_Icc (a := 0) (b := 1) |>.mono_set
+      (fun _ h => ⟨le_of_lt (show 0 < _ from h.2), h.1⟩)
 
 private theorem year_eq {n : ℕ} (a : Fin n → ℝ) :
     year a = ∫ t in Ioc (0 : ℝ) 1, family a t := by

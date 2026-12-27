@@ -167,8 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
-:::problem x.lin.canonical.late-roots
-:::
+::problem x.lin.canonical.late-roots
 
 :::write shuffles proof | Which shuffles are done twice?
 A permutation $\tau$ of a finite set is a *square* if $\tau = \sigma^2$ for a permutation $\sigma$ of the same set.

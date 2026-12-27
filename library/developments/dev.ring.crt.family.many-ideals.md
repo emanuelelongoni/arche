@@ -3,6 +3,8 @@ id: dev.ring.crt.family.many-ideals
 title: What do many coprime ideals give?
 status: draft
 commission: many-ideals in docs/proposals/levels/designs/split-ring.yaml
+mathematics: dev.ring.crt.family.many-ideals/mathematics.yaml
+raised: 2026-12-27
 purpose: >-
   For a reader who knows which pairs of remainders occur for two ideals: when the remainders for several ideals can be
   chosen freely, how to write down an element that has them, and what changes when the ideals are not coprime in pairs,
@@ -34,6 +36,8 @@ And still one can get $1$ from the three together, for $6 + 10 - 15 = 1$. With t
 :::write guess short | A guess
 Which condition on three numbers could make sure that all triples of remainders occur?
 :::
+
+::live ring-crt/three
 
 ::drills how-many-lists
 
@@ -108,6 +112,10 @@ One can also take the ideals one at a time. Let any two of $I$, $J$ and $K$ be c
 Let $I$, $J$ and $K$ be ideals of a commutative ring $R$ with $I + K = R$ and $J + K = R$. Then $IJ + K = R$.
 :::
 
+:::aloud
+$IJ + K = R$ | I J plus K is R
+:::
+
 Here $IJ$ is the ideal of all sums of products $ij$ with $i \in I$ and $j \in J$. It is contained in $I \cap J$, so if $IJ$ is coprime to $K$, then $I \cap J$ is too. For the proof write $1 = i + c$ and $1 = j + d$ with $i \in I$, $j \in J$ and $c, d \in K$, and multiply:
 
 $$1 = (i + c)(j + d) = ij + (id + cj + cd) .$$
@@ -139,6 +147,8 @@ and all the integers that differ from it by a multiple of $m$.
 :::
 
 Here $M_k$ is the product of the other moduli, so it is $0$ modulo each of them. It is coprime to $m_k$, and so some multiple of it is $1$ modulo $m_k$. Two solutions differ by a number that every $m_k$ divides, and then the product $m$ divides it as well. For $3$, $5$, $7$ the numbers $M_k$ are $35$, $21$, $15$. Of these $21$ and $15$ are right at once. But $35$ leaves $2$ when divided by $3$, and its double $70$ leaves $1$.
+
+::live ring-crt/three show=weights
 
 ::drills work-it-out
 
@@ -186,6 +196,8 @@ For the primes up to any bound [there is such a number][^stairs], for example th
 
 [^stairs]: ![stairs]
   The remainders of $3$, $15$, $105$ and $1155$ modulo the first six primes. Dark dots mark the places where the remainder is the one we want, $1$ for the prime $2$ and $0$ for the others. In the other places stands the remainder itself. The band shows how far a number is right. Each goes one step further than the one before, and each fails at some later prime.
+
+::live ring-crt/every-prime
 
 And the missing list is no exception. It is known that the lists cannot be counted off one by one, while the integers can. So all lists are missing except those in a sequence.
 

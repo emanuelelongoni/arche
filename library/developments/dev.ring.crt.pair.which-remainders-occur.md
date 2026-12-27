@@ -5,6 +5,7 @@ status: draft
 commission: reading 6 in docs/vision/maps/iteration-1.md
 checks: dev.ring.crt.pair.which-remainders-occur/checks/
 mathematics: dev.ring.crt.pair.which-remainders-occur/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: ring.divisors.ring, capability: state}
   - {atom: ring.split.ideals, capability: apply}
@@ -46,6 +47,8 @@ Count the pairs that occur. Two integers have the same pair of remainders exactl
 The condition is that $4$ divides $r - s$, and $24$ pairs satisfy it.
 :::
 
+::live ring-crt/pair
+
 ::drills test
 
 The count is short, but it does not find the number. And it says nothing where there are infinitely many remainders. So let us look for a reason.
@@ -62,6 +65,12 @@ The map
 $$\varphi : R \to R/I \times R/J, \qquad \varphi(x) = (x + I,\ x + J)$$
 
 is a ring homomorphism, and its kernel is $I \cap J$.
+:::
+
+:::aloud
+$R/I \times R/J$ | R mod I times R mod J
+$I \cap J$ | I intersected with J
+$x + I$ | x plus I, or the class of x modulo I
 :::
 
 Pairs are added and multiplied one coordinate at a time, so $\varphi$ respects sums and products, and $\varphi(1) = (1, 1)$. And $\varphi(x)$ is zero exactly when $x$ is in $I$ and in $J$.
@@ -91,6 +100,8 @@ If $r - s = i + j$ with $i \in I$ and $j \in J$, then $x = r - i = s + j$ is one
 We have seen that the condition is necessary. It is enough, because $r - i$ differs from $r$ by an element of $I$, and it is also $s + j$, which differs from $s$ by an element of $J$. The last sentence holds because two elements have the same two remainders exactly when they differ by an element of $I \cap J$.
 
 This finds the numbers as well. For the remainders $3$ and $7$ write $3 - 7 = -4 = 8 - 12$. So $i = 8$, and [$x = 3 - 8 = -5$][^steps]. All solutions are the numbers $-5 + 24k$, and one of them is $19$.
+
+::live ring-crt/pair show=steps
 
 [^steps]: ![steps]
   The light dots are the given remainders, the dark ones are solutions. From $3$ one step of $8$ leads to $-5$, and from $7$ one step of $12$ leads there too. A step of $24$ leads to the next solution, $19$.
@@ -132,6 +143,8 @@ The last sentence holds because $\varphi$ is now onto, and its kernel is $I \cap
 
 Take the moduli $8$ and $15$. Here $1 = 16 - 15$, so $a = 16$ and $b = -15$, and the formula is $x = -15r + 16s$. For the remainders $3$ and $7$ it gives $-45 + 112 = 67$, and indeed $67 = 8 \cdot 8 + 3 = 4 \cdot 15 + 7$. The equation $1 = 16 - 15$ was found once, and it serves for all $120$ pairs.
 
+::live ring-crt/pair show=formula
+
 ::drills one-line
 
 For integers one can also put the whole question into one equation. A number with the remainder $r$ modulo $m$ is $r + mu$ for some integer $u$. If it also has the remainder $s$ modulo $n$, it is $s + nv$ for some integer $v$.
@@ -172,6 +185,8 @@ The map $f \mapsto (f(1), f(-1))$ from $\mathbb{Z}[x]$ to $\mathbb{Z} \times \ma
 Why this kernel? If $f(1) = 0$, then $f = (x - 1)g$ for some $g$, and $f(-1) = -2g(-1)$. If this is $0$ too, then $g$ is a multiple of $x + 1$, and $f$ is a multiple of $(x - 1)(x + 1) = x^2 - 1$.
 
 If $r - s = 2k$, then $f = r + k(x - 1)$ has the two values. For $8$ and $4$ this is $2x + 6$.
+
+::live ring-crt/two-values
 
 Now allow rational coefficients. Then one can divide by $2$, and $1 = \tfrac12 (1 - x) + \tfrac12 (1 + x)$. Every pair of rational numbers occurs, and the formula $rb + sa$ gives
 

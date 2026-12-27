@@ -3,6 +3,7 @@ id: dev.ring.quotient.kill.polynomial-ring
 title: What is a polynomial ring for?
 status: draft
 commission: polynomial-ring in docs/proposals/levels/designs/kill.yaml
+raised: 2026-12-27
 purpose: >-
   For a reader who knows ring maps and has computed with polynomials: why a polynomial is more than a function, what
   the ring maps out of a polynomial ring are, how one changes coefficients, and how polynomials describe the subring
@@ -38,10 +39,17 @@ Take $(X - r_1)(X - r_2) \cdots (X - r_n)$. At $r_i$ one factor is $0$. But the 
 So over such a ring there are always different formulas for the same function. For $\mathbb{Z}/2$ this is $X(X - 1)$, and that is $X^2 + X$, since $-1 = 1$.
 :::
 
+::live ring-quotient/formula
+
 We choose the second way. Two polynomials are equal if they have the same coefficients, where those that are not written count as $0$. The sum adds coefficients, and the product is found by multiplying out and collecting: if $p$ has the coefficients $p_i$ and $q$ the coefficients $q_j$, the coefficient of $X^n$ in $pq$ is the sum of all $p_iq_j$ with $i + j = n$. All rings on this page are commutative, unless we say something else.
 
 :::atom ring.seq.variables | The polynomial ring
 Let $R$ be a commutative ring. The polynomials in $X$ with coefficients in $R$ form a commutative ring $R[X]$. The same is true of the polynomials $R[X_1, \dots, X_n]$ in several variables, or in infinitely many, where each polynomial uses only finitely many of them.
+:::
+
+:::aloud
+$R[X]$ | the polynomials in X over R, or R adjoin X
+$p(a)$ | p of a, or p at a
 :::
 
 With this choice we have lost something: a polynomial is not a function. We can get it back. Write $p(a)$ for the element that one gets if $a$ is put in the place of $X$.
@@ -70,6 +78,8 @@ In $pq$ it is the sum of the $p_iq_j$ with $i + j = n$. Since $\sigma$ respects 
 
 To change the coefficients is already useful. Has $X^2 + X + 1$ an integer root? Modulo $2$ its values are $0 + 0 + 1 = 1$ and $1 + 1 + 1 = 1$. If $n$ were an integer root, one could compute modulo $2$ in the equation $n^2 + n + 1 = 0$, and the class of $n$ would be a root there. So [there is none][^odd].
 
+::live ring-quotient/modulo
+
 [^odd]: ![odd]
   Above some integers $n$, below the values of $n^2 + n + 1$. They are all odd, so none is $0$.
 
@@ -87,6 +97,11 @@ No. It respects products, so it sends $X^i$ to $s^i$ and $r_iX^i$ to $\sigma(r_i
 
 [^choice]: ![choice]
   Upright: each element of $R$ is a constant polynomial. Given are $\sigma$ and an element $s$ of $S$. The slanted map does the same as $\sigma$ on constants and sends $X$ to $s$.
+
+:::aloud
+$\sigma$ | sigma, a Greek s
+$\sum r_i X^i$ | the sum of the r i times X to the i
+:::
 
 *So a ring map from $R[X]$ to $S$ is the same as two things that can be chosen independently: a ring map from $R$ to $S$, and an element of $S$.*
 

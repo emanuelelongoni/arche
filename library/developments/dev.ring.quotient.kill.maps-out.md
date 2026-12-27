@@ -4,6 +4,8 @@ title: Which maps leave a quotient, and which ideals does it have?
 status: draft
 commission: maps-out in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.maps-out/checks/
+mathematics: dev.ring.quotient.kill.maps-out/mathematics.yaml
+raised: 2026-12-27
 purpose: >-
   For a reader who knows how a quotient ring is made: how to define a ring map on a quotient by looking only at
   generators, how to recognise a quotient through a map, in which direction ideals travel along a ring map, and what
@@ -21,6 +23,8 @@ Is there a [ring map][^map] from $\mathbb{Z}/4$ to $\mathbb{Z}/6$? It would have
 [^map]: Our rings have an identity, and a ring map sends $1$ to $1$. The multiplication need not commute, and *ideal* means two-sided ideal.
 
 From $\mathbb{Z}/4$ to $\mathbb{Z}/2$ there is no such obstacle, since $4$ is zero on both sides. Send even to $0$ and odd to $1$, and [you have a ring map][^fold].
+
+::live ring-quotient/clocks
 
 [^fold]: ![fold]
   Above $\mathbb{Z}/4$, and below $\mathbb{Z}/2$. The dark elements go to $0$.
@@ -90,6 +94,11 @@ $$R/\ker f \;\cong\; f(R) ,$$
 where $f(R)$ is the ring of all values of $f$.
 :::
 
+:::aloud
+$\ker f$ | the kernel of f
+$R/\ker f \cong f(R)$ | R modulo the kernel of f is isomorphic to the image of f
+:::
+
 This is how one recognises a quotient ring. Do not look at its cosets. Look for a map from $R$ onto a ring that you know, with the right kernel.
 
 :::pause
@@ -110,6 +119,10 @@ A ring map connects the ideals of two rings. Let us first go against the arrow. 
 
 :::atom ring.maps.preimage-ideal | Backwards, always
 Let $f \colon R \to S$ be a ring map and $J$ an ideal of $S$. The elements $a$ of $R$ with $f(a)$ in $J$ form an ideal $f^{-1}(J)$ of $R$.
+:::
+
+:::aloud
+$f^{-1}(J)$ | f inverse of J, or the preimage of J
 :::
 
 For $J = \lbrace 0 \rbrace$ this is the kernel. So every $f^{-1}(J)$ contains the kernel, because $0$ lies in $J$.
@@ -150,6 +163,8 @@ If you start with an ideal of $R/I$, take all elements of its cosets, and go dow
 :::
 
 So the ideals of $R/I$ are the $J/I$, one for each ideal $J$ of $R$ that contains $I$. For the ideals of $\mathbb{Z}/12$ look at [the ideals of $\mathbb{Z}$ that contain $12$][^twelve]. An ideal of $\mathbb{Z}$ is a subgroup, so it is some $d\mathbb{Z}$ with $d \ge 0$. It contains $12$ exactly when $d$ is a positive divisor of $12$, and there are six.
+
+::live ring-quotient/down-up
 
 [^twelve]: ![twelve]
   Some ideals of $\mathbb{Z}$. The dark ones contain $12$, and they give the ideals of $\mathbb{Z}/12$.

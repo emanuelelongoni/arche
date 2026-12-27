@@ -4,6 +4,7 @@ title: What can a ring map do to units and identities?
 status: draft
 commission: units in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.units/checks/
+raised: 2026-12-27
 purpose: >-
   For a reader who knows ring maps, ideals and kernels: what a ring map must do to elements with an inverse, why a map
   out of a field loses nothing unless it loses everything, and why a map can be cancelled without being onto.
@@ -33,6 +34,10 @@ An element $u$ of a ring is a *unit* if there is a $v$ with $uv = vu = 1$. There
 Let $f \colon R \to S$ be a ring map and $u$ a unit of $R$. Then $f(u)$ is a unit of $S$, and its inverse is $f(u^{-1})$.
 :::
 
+:::aloud
+$u^{-1}$ | u inverse
+:::
+
 For $f(u)f(u^{-1}) = f(uu^{-1}) = f(1) = 1$, and the same in the other order.
 
 So $f(\frac12)$ is the inverse of $f(2)$. We can find it.
@@ -52,6 +57,8 @@ Whether $2$ is a unit, one sees from [the products with $2$][^twice].
 
 The other way round nothing is forced. An element that has no inverse may [get one on the way][^units].
 
+::live ring-quotient/on-the-way
+
 [^units]: ![units]
   From $\mathbb{Z}/12$ to $\mathbb{Z}/4$. The dark elements are units. Each column goes to the element below it. All dark ones go to dark ones. But $3$ and $9$ become units only below.
 
@@ -64,6 +71,8 @@ In a group, $f(e)f(e) = f(e)$, and one cancels $f(e)$. In a ring we get $f(1)f(1
 
 The map $x \mapsto 3x$ respects sums. It respects products too, since $3x \cdot 3y = 9xy$ and $9 = 3$ modulo $6$. But it sends $1$ to $3$. So $f(1) = 1$ must be asked for.
 :::
+
+::live ring-quotient/almost
 
 ::drills is-there-one
 
@@ -103,6 +112,10 @@ Back to the rational numbers. We know $f$ on the integers, and so we know $f(\fr
 
 :::atom ring.maps.epic | Agreeing on the integers is enough
 Let $j \colon \mathbb{Z} \to \mathbb{Q}$ send each integer to itself. If $f$ and $g$ are ring maps [from $\mathbb{Q}$ to the same ring $T$][^cancel] with $f \circ j = g \circ j$, then $f = g$. But $j$ does not reach every element of $\mathbb{Q}$.
+:::
+
+:::aloud
+$f \circ j = g \circ j$ | f after j is g after j
 :::
 
 :::recall guess

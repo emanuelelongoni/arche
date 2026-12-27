@@ -3,6 +3,7 @@ id: dev.ring.quotient.kill.adjoin-root
 title: How does one adjoin a root?
 status: draft
 commission: adjoin-root in docs/proposals/levels/designs/kill.yaml
+raised: 2026-12-27
 purpose: >-
   For a reader who knows quotient rings and polynomial rings: how a root of a polynomial is made where there was none,
   how one computes with it, when the result is a field, and why two roots of the same irreducible polynomial cannot be
@@ -131,6 +132,8 @@ Over $\mathbb{Z}/2$ divide by $X^2 + X + 1$. The quotient has the four elements 
 
 Here $x(x + 1) = x^2 + x = 1$. So [each element except $0$ has an inverse][^table].
 
+::live ring-quotient/own-root
+
 [^table]: ![four]
   Products of the elements other than $0$. In the shaded places the product is $1$.
 
@@ -190,12 +193,18 @@ Let $w = i\sqrt5$, so that $w^2 = -5$. The number $1 + w$ is a root of $X^2 - 2X
 
 Here $\mathbb{Q}(1 + w)$ is the same as $\mathbb{Q}(w)$, since $1$ is rational. And the polynomial is irreducible because it is $(X - 1)^2 + 5$. It has no rational root, and a product of two rational factors of degree one would have at least one.
 
+:::aloud
+$F(a)$ | F adjoin a
+:::
+
 If $b$ is another root of the same $f$, the field $F(b)$ is isomorphic to [the same quotient][^roots]. So $F(a)$ and $F(b)$ are isomorphic, by a map that sends $a$ to $b$ and leaves $F$ as it is. Every equation with coefficients in $F$ that holds for $a$ holds for $b$ too.
 
 [^roots]: ![roots]
   Go up from $F(a)$, against the arrow, and then down to $F(b)$. This sends $a$ to $b$, and it is the pale arrow.
 
 So there is no answer to the question about $i$ and $-i$. Exchange them everywhere, that is, send $s + ti$ to $s - ti$ for all real $s$ and $t$. All sums and products are respected, and the real numbers stay where they are. No equation with real coefficients notices the difference.
+
+::live ring-quotient/own-root show=roots
 
 This can be surprising. The polynomial $X^3 - 2$ has [three complex roots][^cube]. One is the real number $\sqrt[3]{2}$, and the others are not real. Still, if $a$ is the real root and $b$ another one, the fields $\mathbb{Q}(a)$ and $\mathbb{Q}(b)$ have the same arithmetic.
 

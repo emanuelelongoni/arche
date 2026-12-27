@@ -111,7 +111,7 @@ How many primitive roots are there modulo $11$? Find them all from the one that 
 There are $\varphi(10) = 4$. They are the powers $2^k$ for which $k$ has no common divisor with $10$ except $1$: $2^1 = 2$, $2^3 = 8$, $2^7 = 7$ and $2^9 = 6$.
 :::
 
-::live grp-foundations/own-generator
+::live grp-foundations/own-generator first=19 others=4
 
 ::drills one-generates
 

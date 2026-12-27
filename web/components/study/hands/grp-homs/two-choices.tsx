@@ -7,15 +7,15 @@ import { Chips } from "../grp-foundations/parts";
 import { beside, count } from "../grp-foundations/said";
 
 const GROUPS = [
-  { h: S3, name: "permutations of 1, 2, 3", x: 3, y: 4 },
+  { h: D4, name: "symmetries of a square", x: 4, y: 5 },
   { h: Q8, name: "quaternions", x: 4, y: 1 },
-  { h: D4, name: "symmetries of a square", x: 4, y: 6 },
+  { h: S3, name: "permutations of 1, 2, 3", x: 3, y: 4 },
   { h: residues(12), name: "clock with 12 hours", x: 6, y: 3 },
 ];
 
 /** Where shall the two generators a and b of V go? Three equations have to hold. */
 export default function TwoChoices() {
-  const [{ which, x, y }, put] = useState({ which: 0, x: 3, y: 4 });
+  const [{ which, x, y }, put] = useState({ which: 0, x: GROUPS[0].x, y: GROUPS[0].y });
   const { h } = GROUPS[which];
   const n = (i: number) => h.names[i];
   const sum = which === 3;

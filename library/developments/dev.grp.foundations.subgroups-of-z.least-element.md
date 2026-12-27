@@ -30,11 +30,11 @@ For instance $1 = 6 + 10 - 15$. So every amount can be paid. But with any two of
 
 The amounts that can be paid form a subgroup of the integers $\mathbb{Z}$ under addition. If two amounts can be paid, so can their sum and their difference; a negative amount is one that the seller pays to the buyer. Both times it consisted of all multiples of one number, $2$ in the first country and $1$ in the second. Is there a subgroup of another kind?
 
-::live grp-foundations/own-coins
-
 :::write guess short | A guess
 Can a subgroup of $\mathbb{Z}$ be anything else than the set of all multiples of one number? If you think so, describe one. If not: somebody gives you a subgroup about which you know nothing. How would you find that number?
 :::
+
+::live grp-foundations/own-coins
 
 ## The least positive element
 

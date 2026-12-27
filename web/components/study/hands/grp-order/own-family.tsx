@@ -7,7 +7,7 @@ import { and, count } from "../grp-foundations/said";
 import { FULL, closure, completed, rules } from "./sets";
 
 /** Which subsets of a set with three elements the reader calls closed. */
-const own = kept({ closed: [0, 3, 6, 7] });
+const own = kept({ closed: [0, 1, 3, 4, 6, 7] });
 const PLACE: [number, number][] = [[150, 290], [50, 200], [150, 200], [50, 110], [250, 200], [150, 110], [250, 110], [150, 20]];
 
 /** A family of closed sets of the reader's own: is there a smallest one around every set (`family`)? What does closing do to a union (`union`)? Which rules, or keys, make it (`keys`)? */

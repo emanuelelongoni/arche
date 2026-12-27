@@ -5,7 +5,7 @@ import { gcd, upTo } from "../grp-foundations/groups";
 import { cell, lcm } from "../grp-foundations/integers";
 import { Places } from "../grp-foundations/rows";
 
-const own = kept({ m: 4, n: 6, k: 1 });
+const own = kept({ m: 6, n: 8, k: 1 });
 
 /** The cosets of H ∩ K sorted by the cosets of H and of K, for H the multiples of m and K those of n. */
 export default function OwnIndex() {

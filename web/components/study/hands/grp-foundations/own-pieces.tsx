@@ -9,7 +9,7 @@ import { raised } from "./parts";
 import "./own-pieces.css";
 
 const own = kept({ n: 30 });
-const table = kept({ m: 3, n: 5, k: 1 });
+const table = kept({ m: 3, n: 4, k: 5 });
 const point = (t: number, r: number) => `${(210 + r * Math.sin(2 * Math.PI * t)).toFixed(2)} ${(210 - r * Math.cos(2 * Math.PI * t)).toFixed(2)}`;
 
 const g = (e: number) => (e === 0 ? "e" : e === 1 ? "g" : `g${sup(e)}`);

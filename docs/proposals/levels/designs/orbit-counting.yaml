@@ -1,7 +1,7 @@
 title: Counting orbits
 question: How does one count things that a group confuses?
 answer: >-
-  By an average. Dividing by $|G|$ is right only if every orbit is as large as the group. In general one counts the
+  By an average. Let a finite group $G$ act on a finite set $X$. Then $|X|/|G|$ is the number of orbits only if every orbit is as large as the group. In general one counts the
   pairs of an element and a point it fixes, once by elements and once by points, and finds that the number of orbits
   is the mean number of fixed points.
 belongs: >-
@@ -34,7 +34,7 @@ readings:
       grp.actions.fixing-pairs-over-an-orbit: The pairs over one orbit, with coordinates.
       grp.actions.stabiliser-fraction: The weight of a point, read on the diagonal of a projection.
     leads:
-      complete-reducibility/what-averaging-buy: The averaging operator is a projection onto what is fixed, and the formula is its trace.
+      complete-reducibility/what-averaging-buy: On the real functions on $X$ the average of the operators of all group elements is a projection onto the functions that are constant on orbits. Its trace is the number of orbits, and also the mean number of fixed points.
 
   - id: colourings
     question: How many necklaces, bracelets and coloured cubes are there?
@@ -44,15 +44,16 @@ readings:
       A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its
       cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
     opening: >-
-      How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A
-      rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube
-      unchanged. So only the first count is a plain division.
+      In how many ways can one write the numbers one to six on the faces of a cube, each once and in any arrangement, if turned cubes count as the same? In how many ways can one paint each face black or white? A
+      rotation other than the identity never leaves a numbered cube as it was, but it may leave a painted cube unchanged. So only the first count is a plain division.
     able:
       - find the cycles of each symmetry of a figure, and from them the number of colourings
       - count necklaces of any length with Euler's function
       - count bracelets, and say where the parity of the length enters
     needs:
       orbit-counting/average: The formula is applied, not proved.
+      order-of-element/come-back: The rotation by $j$ beads out of $n$ has order $n/\gcd(n, j)$, and this is the length of its cycles.
+      cyclic/counts: For each divisor $d$ of $n$ exactly $\varphi(d)$ rotations have order $d$.
     atoms: [grp.actions.colouring-count, grp.actions.necklace-count, grp.actions.bracelet-count, grp.actions.cube-colourings, grp.actions.distinct-colourings, grp.actions.polya-enumeration]
     shows:
       proofs: [grp.actions.colouring-count.proof-fixed-means-constant-on-cycles, grp.actions.necklace-count.proof-cycles-of-a-rotation, grp.actions.cube-colourings.proof-sort-the-rotations-by-axis]
@@ -70,7 +71,7 @@ readings:
       Hence the conjugates of a proper subgroup are too few to fill a finite group.
     opening: >-
       A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them?
-      For the rotations of space, those about one axis do.
+      In the group of the rotations of space that fix a given point, the rotations about one axis through this point and their conjugates do.
     able:
       - compute the size of a conjugacy class from a centraliser
       - prove that the conjugates of a proper subgroup do not cover a finite group, and name the infinite group that breaks this
@@ -90,7 +91,7 @@ readings:
       grp.cosets.conjugacy-equivalence: Conjugacy sorts the elements. Known from orbits.
       grp.cosets.conjugate-subgroup: The basic facts on conjugates.
     leads:
-      frobenius/how-often-each-symmetry: Let an irreducible polynomial with integer coefficients have degree at least $2$. Some element of its Galois group moves every root. By a theorem of Chebotarev there are then infinitely many primes modulo which the polynomial has no root.
+      frobenius/what-galois-group-know-modulo-p: Let an irreducible polynomial with integer coefficients have degree at least $2$. Some element of its Galois group moves every root. By a theorem of Chebotarev it belongs, up to conjugation, to infinitely many primes. Apart from finitely many primes, a root modulo $p$ would be a root that this element leaves in place. So there are infinitely many primes modulo which the polynomial has no root.
       spectral/what-orthogonal-map-look-like: That every rotation of a ball has an axis was only quoted here, and it is why the conjugates of one subgroup fill the whole group. There it is proved in a few lines, with a sign that depends on the dimension three being odd.
 
   - id: commuting
@@ -98,15 +99,14 @@ readings:
     role: tangent
     exists: dev.grp.actions.orbit-counting.commuting
     answer: >-
-      The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most
-      five eighths, and a given number of classes is possible for finitely many finite groups only.
+      Draw two elements of a finite group independently, each with the same chance. They commute with a probability that is the number of classes divided by the order of the group. If the group is not abelian it is at most five eighths. Up to isomorphism only finitely many finite groups have a given number of classes.
     opening: >-
       Pick two symmetries of a square at random, independently and each with the same chance. They commute with
       probability exactly $5/8$. No finite group comes closer to being abelian without being so.
     able:
       - count commuting pairs through conjugacy classes
       - prove the bound of five eighths, and say when it is reached
-      - find all finite groups with at most three classes
+      - find, up to isomorphism, all finite groups with at most three classes
     needs:
       orbit-counting/average: It is the count of orbits for conjugation.
       orbit-counting/conjugates: Class sizes are indices of centralisers.
@@ -119,8 +119,8 @@ readings:
       grp.actions.commuting-probability-bound: The same bound with the centre in it.
       grp.actions.two-conjugacy-classes: A case of the list of groups with few classes.
     leads:
-      counting-means/what-counting-twice-gives: The table of commuting pairs is the same by rows and by columns. In other tables they differ, and one learns from both. If $m$ rows have at least $a$ marks each and $n$ columns at most $b$ each, then $am \le bn$.
-      nearest/what-form-say-without-lengths: If the centre has index $4$, two elements commute exactly when $x_1y_2 - x_2y_1 = 0$ for their classes modulo the centre, read as pairs of zeros and ones. There every vector is perpendicular to itself, as every element commutes with itself.
+      counting-means/what-counting-twice-gives: The table of commuting pairs is the same by rows and by columns. In other tables the rows and the columns may be filled differently, but the total is the same, and one learns from both. If a table has $m$ rows with at least $a$ marks each and $n$ columns with at most $b$ each, then $am \le bn$.
+      nearest/what-form-say-without-lengths: If the centre has index $4$, two elements commute exactly when $x_1y_2 - x_2y_1 = 0$ in the field with two elements. Here $(x_1, x_2)$ and $(y_1, y_2)$ are their classes modulo the centre, under an isomorphism of the quotient with the pairs of zeros and ones. For this form every vector is perpendicular to itself, as every element commutes with itself.
 
   - id: classes-in-a-normal-subgroup
     question: What becomes of a conjugacy class that lies in a normal subgroup?
@@ -155,4 +155,4 @@ readings:
       grp.actions.normal-subgroup-orbit-sizes: The common size written as an index.
       grp.actions.odd-element-orders-no-nontrivial-self-inverse-class: A corollary on groups of odd order.
     leads:
-      symmetric-extension/what-remains: An irreducible polynomial with different roots may fall apart over a larger normal extension. All factors then have the same degree, because the roots are an orbit of a group and the roots of one factor are an orbit of a normal subgroup.
+      symmetric-extension/what-remains: An irreducible polynomial with different roots may fall apart over a larger normal extension. All its irreducible factors there have the same degree, because the roots are an orbit of a group and the roots of one irreducible factor are an orbit of a normal subgroup.

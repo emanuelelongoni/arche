@@ -441,7 +441,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
 
 ### How does one count things that a group confuses?
 
-By an average. Dividing by $|G|$ is right only if every orbit is as large as the group. In general one counts the pairs of an element and a point it fixes, once by elements and once by points, and finds that the number of orbits is the mean number of fixed points.
+By an average. Let a finite group $G$ act on a finite set $X$. Then $|X|/|G|$ is the number of orbits only if every orbit is as large as the group. In general one counts the pairs of an element and a point it fixes, once by elements and once by points, and finds that the number of orbits is the mean number of fixed points.
 
 *What belongs here.* A reading belongs if it counts orbits, or reads something from the number of them. Sizes of single orbits belong to the fibres. What the sizes say modulo a prime belongs to fixed points.
 
@@ -452,36 +452,38 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Afterwards the reader can* count orbits in a small case, with a check by listing
    - *Afterwards the reader can* say why $|X|/|G|$ is never too large, and when it is exact
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit is the index of a stabiliser.
-   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): The averaging operator is a projection onto what is fixed, and the formula is its trace.
+   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): On the real functions on $X$ the average of the operators of all group elements is a projection onto the functions that are constant on orbits. Its trace is the number of orbits, and also the mean number of fixed points.
 2. **How many necklaces, bracelets and coloured cubes are there?** **Exists:** `dev.grp.actions.orbit-counting.colourings`. 6 atoms.
    - *Answer:* A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
-   - *Opening:* How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube unchanged. So only the first count is a plain division.
+   - *Opening:* In how many ways can one write the numbers one to six on the faces of a cube, each once and in any arrangement, if turned cubes count as the same? In how many ways can one paint each face black or white? A rotation other than the identity never leaves a numbered cube as it was, but it may leave a painted cube unchanged. So only the first count is a plain division.
    - *Afterwards the reader can* find the cycles of each symmetry of a figure, and from them the number of colourings
    - *Afterwards the reader can* count necklaces of any length with Euler's function
    - *Afterwards the reader can* count bracelets, and say where the parity of the length enters
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The formula is applied, not proved.
+   - *Needs* [When do the powers of an element come back?](#order-of-element): The rotation by $j$ beads out of $n$ has order $n/\gcd(n, j)$, and this is the length of its cycles.
+   - *Needs* [Which counts betray a cyclic group?](#cyclic): For each divisor $d$ of $n$ exactly $\varphi(d)$ rotations have order $d$.
    - *Leads to* [How many shapes are left when the names are taken away?](combinatorics.md#generating): On ten named points there are $100\,000\,000$ trees, and without names only $106$ shapes are left. Dividing by $10!$ does not give this number. What does it count, and how does one find the shapes?
 3. **How many conjugates has a subgroup or an element?** **Exists:** `dev.grp.actions.orbit-counting.conjugates`. 5 atoms.
    - *Answer:* As many as the cosets of what leaves it alone: the centraliser for an element, the normaliser for a subgroup. Hence the conjugates of a proper subgroup are too few to fill a finite group.
-   - *Opening:* A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them? For the rotations of space, those about one axis do.
+   - *Opening:* A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them? In the group of the rotations of space that fix a given point, the rotations about one axis through this point and their conjugates do.
    - *Afterwards the reader can* compute the size of a conjugacy class from a centraliser
    - *Afterwards the reader can* prove that the conjugates of a proper subgroup do not cover a finite group, and name the infinite group that breaks this
    - *Afterwards the reader can* find, in any transitive action of a finite group on two points or more, an element that moves every point
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): Conjugation is an action, and the stabiliser gets a name.
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The mean number of fixed points is one, and the identity fixes more. So some element fixes none.
-   - *Leads to* [How often does each symmetry occur as a Frobenius element?](numbers.md#frobenius): Let an irreducible polynomial with integer coefficients have degree at least $2$. Some element of its Galois group moves every root. By a theorem of Chebotarev there are then infinitely many primes modulo which the polynomial has no root.
+   - *Leads to* [What does the group of an equation know about its factors modulo a prime?](numbers.md#frobenius): Let an irreducible polynomial with integer coefficients have degree at least $2$. Some element of its Galois group moves every root. By a theorem of Chebotarev it belongs, up to conjugation, to infinitely many primes. Apart from finitely many primes, a root modulo $p$ would be a root that this element leaves in place. So there are infinitely many primes modulo which the polynomial has no root.
    - *Leads to* [What does an orthogonal map look like?](linear.md#spectral): That every rotation of a ball has an axis was only quoted here, and it is why the conjugates of one subgroup fill the whole group. There it is proved in a few lines, with a sign that depends on the dimension three being odd.
 4. **How likely is it that two elements commute?** *(tangent)* **Exists:** `dev.grp.actions.orbit-counting.commuting`. 5 atoms.
-   - *Answer:* The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most five eighths, and a given number of classes is possible for finitely many finite groups only.
+   - *Answer:* Draw two elements of a finite group independently, each with the same chance. They commute with a probability that is the number of classes divided by the order of the group. If the group is not abelian it is at most five eighths. Up to isomorphism only finitely many finite groups have a given number of classes.
    - *Opening:* Pick two symmetries of a square at random, independently and each with the same chance. They commute with probability exactly $5/8$. No finite group comes closer to being abelian without being so.
    - *Afterwards the reader can* count commuting pairs through conjugacy classes
    - *Afterwards the reader can* prove the bound of five eighths, and say when it is reached
-   - *Afterwards the reader can* find all finite groups with at most three classes
+   - *Afterwards the reader can* find, up to isomorphism, all finite groups with at most three classes
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): It is the count of orbits for conjugation.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Class sizes are indices of centralisers.
    - *Needs* [When may an argument pass from the quotient to the group?](#quotient-group): The centre of a non-abelian group has index at least four.
-   - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): The table of commuting pairs is the same by rows and by columns. In other tables they differ, and one learns from both. If $m$ rows have at least $a$ marks each and $n$ columns at most $b$ each, then $am \le bn$.
-   - *Leads to* [What does a form say without lengths?](linear.md#nearest): If the centre has index $4$, two elements commute exactly when $x_1y_2 - x_2y_1 = 0$ for their classes modulo the centre, read as pairs of zeros and ones. There every vector is perpendicular to itself, as every element commutes with itself.
+   - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): The table of commuting pairs is the same by rows and by columns. In other tables the rows and the columns may be filled differently, but the total is the same, and one learns from both. If a table has $m$ rows with at least $a$ marks each and $n$ columns with at most $b$ each, then $am \le bn$.
+   - *Leads to* [What does a form say without lengths?](linear.md#nearest): If the centre has index $4$, two elements commute exactly when $x_1y_2 - x_2y_1 = 0$ in the field with two elements. Here $(x_1, x_2)$ and $(y_1, y_2)$ are their classes modulo the centre, under an isomorphism of the quotient with the pairs of zeros and ones. For this form every vector is perpendicular to itself, as every element commutes with itself.
 5. **What becomes of a conjugacy class that lies in a normal subgroup?** *(tangent)* **Exists:** `dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup`. 5 atoms.
    - *Answer:* Let $x$ lie in $N \trianglelefteq G$. Its class in $G$ lies in $N$ and falls into classes of $N$, all of one size, which $G$ permutes transitively. Their number is $[G : N\,C_G(x)]$. If $N$ has prime index $p$, there are only two cases: the class stays whole, or it falls into $p$ pieces.
    - *Opening:* The eight three-cycles of $S_4$ are one class. In $A_4$ they are two classes of four, and a three-cycle is no longer conjugate to its inverse.
@@ -492,7 +494,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Needs* [What do centralisers and normalisers hold?](#quotient-group): The product of a subgroup and a normal one is a subgroup.
    - *Needs* [What does the diamond of subgroups say?](#homs): The index of $N$ in $N\,C_G(x)$, seen inside the centraliser.
    - *Helped by* [When do blocks multiply?](#quotient-group): A normal subgroup is a union of classes.
-   - *Leads to* [What remains of the symmetry when the base grows?](fields.md#symmetric-extension): An irreducible polynomial with different roots may fall apart over a larger normal extension. All factors then have the same degree, because the roots are an orbit of a group and the roots of one factor are an orbit of a normal subgroup.
+   - *Leads to* [What remains of the symmetry when the base grows?](fields.md#symmetric-extension): An irreducible polynomial with different roots may fall apart over a larger normal extension. All its irreducible factors there have the same degree, because the roots are an orbit of a group and the roots of one irreducible factor are an orbit of a normal subgroup.
 
 <a id="index"></a>
 

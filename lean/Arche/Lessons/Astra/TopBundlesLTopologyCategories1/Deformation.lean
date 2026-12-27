@@ -165,3 +165,4 @@ theorem sumLaw {R : Type} [CommRing R] {d k l : ℕ}
   let D₂ : Deform (π (E.sum F)) aG (π F) aF (zone (snd E F)) :=
     ⟨right E F,ContinuousMap.ext fun _ => rfl,l₂,retract (snd E F),path (snd E F) (inr E F) (fun _ _ => rfl) (fun _ _ _ h => congrArg Prod.snd h)⟩
   exact whitney (opened (fst E F)) (opened (snd E F)) cover D D₂ hd hc he hf fr
+end Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Deformation

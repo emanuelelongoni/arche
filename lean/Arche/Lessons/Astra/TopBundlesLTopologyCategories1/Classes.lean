@@ -301,7 +301,7 @@ lemma inject {π : C(P,X)} {a : HC R P ∅ d} (fr : Free π a (k+1)) (n : ℕ) :
   have hh := (fr n (pul π n x)).unique (good x) ⟨(good y).1,h.trans (good y).2⟩
   have e := congrFun hh 0
   unfold b at e
-  simp only [Fin.val_zero,dite_eq_left rfl] at e
+  simp only [Fin.val_zero] at e
   exact (shift_symm (show n-d*↑(0 : Fin (k+1)) = n by simp) x).symm.trans
     ((congrArg (shift (show n-d*↑(0 : Fin (k+1)) = n by simp)) e).trans (shift_symm _ _))
 

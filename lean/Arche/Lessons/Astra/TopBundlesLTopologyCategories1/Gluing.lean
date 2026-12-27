@@ -7,7 +7,7 @@ open Arche.Lessons.Singular.Chains
 open Arche.Lessons.CharacteristicClasses.Relative
 open Arche.Lessons.CharacteristicClasses.ProductPS
 open Arche.Lessons.CharacteristicClasses.Power
-open Function Classes
+open Function Classes Splitting
 variable {R K X Y ι : Type} [CommRing R] [RCLike K] [TopologicalSpace X] [TopologicalSpace Y]
   {d n : ℕ}
 

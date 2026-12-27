@@ -3,7 +3,7 @@ import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Splitting
 
 noncomputable section
 namespace Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Regrade
-open Function Classes
+open Function Classes Splitting
 open Finset hiding convolution
 open Arche.Lessons.VectorBundles.Shared Arche.Lessons.VectorBundles.Shared.VBundle
 open Arche.Lessons.CharacteristicClasses.Power Arche.Lessons.CharacteristicClasses.Relative

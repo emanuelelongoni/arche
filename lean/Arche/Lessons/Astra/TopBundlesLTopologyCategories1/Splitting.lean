@@ -1,7 +1,8 @@
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Classes
 import Arche.Lessons.VectorBundles.Complement
 noncomputable section
-namespace Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Classes
+namespace Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Splitting
+open Classes
 open Arche.Lessons.VectorBundles.Shared Arche.Lessons.VectorBundles.Shared.VBundle
 open Arche.Lessons.VectorBundles.Projections Arche.Lessons.VectorBundles.Complement
 open Arche.Lessons.VectorBundles.Cocycles Matrix Function
@@ -124,3 +125,4 @@ theorem determine [CompactSpace X] [T2Space X] (data : Lines K R d)
     have e : pullCoeff π (c.apply E) = pullCoeff π (c'.apply E) := by
       rw [← c.natural,← c'.natural,c.iso eq,c'.iso eq,c.sum,c'.sum,hl L hL,ih Q hQ]
     exact funext fun n => inject fr _ (congrFun e n)
+end Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Splitting

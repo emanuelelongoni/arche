@@ -233,6 +233,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.All
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Cantor
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Finite
 import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Norms
+import Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum3.Cuts
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Bounds
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Edge
 import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Profile
@@ -290,6 +291,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Alternating
 import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Choices
 import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Derivative
 import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Fall
+import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved3.Panels
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers1.Egg
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers1.Fourth
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers1.Kernel

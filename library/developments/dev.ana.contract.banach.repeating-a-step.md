@@ -6,6 +6,7 @@ commission: the reading "why-has-contraction-fixed-point" of the inquiry "contra
 checks: dev.ana.contract.banach.repeating-a-step/checks/
 mathematics: dev.ana.contract.banach.repeating-a-step/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

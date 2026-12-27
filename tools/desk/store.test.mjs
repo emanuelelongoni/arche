@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { onceEach } from "./prepare.mjs";
+import { joined, onceEach } from "./prepare.mjs";
 import { Refused, Store, decide, handing, sane, standing } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A" };
@@ -44,6 +44,11 @@ test("an approval holds only for the text that was read", (t) => {
   assert.equal(standing(text, s.read()), "open");
 });
 
+test("what is still being written can be commented on, not approved", (t) => {
+  const s = desk(t);
+  assert.throws(() => decide(s, { ...text, draft: true }, "approve"), Refused);
+});
+
 test("names cannot lead out of the folder", () => {
   for (const id of ["../x", "a/b", "", ".hidden", "a\0", 3]) assert.equal(sane("notes", id), false);
   assert.equal(sane("else", "a"), false);
@@ -63,4 +68,13 @@ test("what Claude gets holds everything once", (t) => {
 
 test("a link that two branches add stands once", () => {
   assert.equal(onceEach("a:\n  x: 1\n  x: 2\nb:\n  x: 3\n"), "a:\n  x: 1\nb:\n  x: 3\n");
+});
+
+test("what two branches add to the list of things that compute is kept from both", () => {
+  const with_ = (name) => `"use client";\nimport { ${name}, type ${name}State } from "./${name}";\nimport "./x.css";\nexport const OBJECTS = {\n  old: {\n    show: 1,\n  },\n  ${name.toLowerCase()}: {\n    show: (s) => <${name} s={s} />,\n  },\n};\nconst x = {\n};\n`;
+  const both = joined(with_("Swing"), with_("Boat"));
+  assert.equal(both.match(/^  \w+: \{$/gm).join(), "  old: {,  swing: {,  boat: {");
+  assert.equal(both.match(/^import .* from/gm).length, 2);
+  assert.ok(both.startsWith('"use client";'));
+  assert.equal(joined(both, with_("Boat")), both);
 });

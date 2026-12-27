@@ -104,8 +104,9 @@ present = {u: here.fingerprint(u) for u in here.units()}
 before = {u: online.fingerprint(u) for u in online.units()}
 pulls = {}
 for p in json.loads(subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], capture_output=True, text=True, check=True).stdout):
-    if not p["head"]["ref"].startswith("codex/") and not p["draft"]:
+    if not p["head"]["ref"].startswith("codex/"):
         pulls[p["number"]] = p
+drafts = {n for n, p in pulls.items() if p["draft"]}
 held = {}
 for n, p in pulls.items():
     git("fetch", "-q", "origin", p["head"]["ref"])
@@ -147,8 +148,8 @@ for unit in present:
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(parts[0], name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
-        "review": state, "left": left, "ready": state == "read" and not left,
-        "said": claim.get("said") if claim else None, "pull": held.get(parts[0]),
+        "review": state, "left": left, "ready": state == "read" and not left and held.get(parts[0]) not in drafts,
+        "said": claim.get("said") if claim else None, "pull": held.get(parts[0]), "draft": held.get(parts[0]) in drafts,
     })
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
 

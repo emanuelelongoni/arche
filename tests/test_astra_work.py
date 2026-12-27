@@ -320,3 +320,39 @@ def test_a_claim_added_to_a_finished_file_is_new_work(desk, github, tmp_path, mo
     with pytest.raises(SystemExit, match="grp.x.mathematics.yaml#three$"):
         report.write_text(f"## {astra.NAME} certificates: ClaimsGrpX2\n")
         w.main(["finish", "ClaimsGrpX2", "--report", str(report)])
+
+
+def test_a_claim_that_a_pull_request_adds_to_a_certified_file_is_new_work(desk, github, capsys):
+    name = "library/pages/grp.x.mathematics.yaml"
+    page = desk / name
+    page.parent.mkdir()
+
+    def write(branch, **statuses):
+        page.write_text("".join(f"- id: {i}\n  lean:\n    status: {s}\n" for i, s in statuses.items()))
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", "claims")
+        git(desk, "push", "-q", "origin", *(f"HEAD:{b}" for b in branch))
+    write(["main", astra.AHEAD.removeprefix("origin/")], one="certified", two="certified")
+    write(["claude/page"], one="certified", two="open", three="open")  # two was certified in the base branch since
+    github["pulls"] = [{"number": 7, "draft": False, "head": {"ref": "claude/page", "repo": {"full_name": astra.REPO}},
+                        "base": {"ref": "main"}}]
+    w.main(["next", "certify"])
+    said = capsys.readouterr().out
+    assert "ClaimsGrpX1: certify" in said and f"these entries of {name}: three.\n" in said
+
+
+def test_a_session_that_may_not_push_gets_reviews_only(desk, github, monkeypatch, capsys):
+    monkeypatch.setattr(w, "may_push", lambda: "remote: Permission denied")
+    assert w.main(["next", "certify"]) == 1
+    assert not github.get(w.BOARD)
+    w.main(["next"])
+    said = capsys.readouterr().out
+    assert "Permission denied" in said and "ReadDevA1: review" in said
+
+
+def test_the_push_is_tried_without_pushing(desk, monkeypatch):
+    monkeypatch.setattr(astra, "PAUSES", ())
+    assert w.may_push() == ""
+    assert "cert-try" not in git(desk, "ls-remote", "origin")
+    git(desk, "remote", "set-url", "origin", "/nowhere")
+    assert "nowhere" in w.may_push()

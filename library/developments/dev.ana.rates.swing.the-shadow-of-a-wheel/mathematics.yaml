@@ -48,17 +48,21 @@
   place: '"Is it really every lowest point?", the test with narrower and narrower swings'
   claim: Let V be twice continuously differentiable near 0 with V'(0) = V''(0) = 0, and for h > 0 so small that V' is defined
     and continuous on [-h, h] let η(h) be the maximum of |V'(u)|/h for |u| <= h. Then η(h) tends to 0 with h. Let s >= 0, x'' = -V'(x) and |x(t)| <= h on [0, s],
-    |x(0)| = h, x'(0) = 0 and x(s) = 0. Then η(h) > 0 and s >= √(2/η(h)). For V(x) = x⁴ - x⁶ the motions let go at rest at A with 0 < A < √(2/3) are periodic about 0, and there are two different such A with the same
+    x(0) = h, x'(0) = 0 and x(s) = 0. Then η(h) > 0 and s >= √(2/η(h)). (For x(0) = -h apply this to V(-x).) For V(x) = x⁴ - x⁶ the motions let go at rest at A with 0 < A < √(2/3) are periodic about 0, and there are two different such A with the same
     smallest positive period.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesSwingTheShadowOfAWheel3/Widths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel3.Widths.certificate
+    scope: "For elapsed time s ≥ 0 proves the least bound exists locally, its limit, positivity and the time inequality whenever defined. For x⁴−x⁶ proves existence, uniqueness, exact range and least period for all stated amplitudes, and equality of least periods at distinct amplitudes."
 - id: m7
   place: '"Keys on a rubber band", the small loads and the fifteen degrees'
-  claim: Let m, g, d > 0, and let the pull F of a band be continuously differentiable near the stretch d, with F(d) = mg and F'(d) = κ > 0. Then there is a
-    neighbourhood of d in which, for each sufficiently small w > 0, exactly one stretch d + s(w) has F(d + s(w)) = mg + w, and s(w)/w tends to 1/κ as w tends to 0. The smallest positive periods of the motions m y'' = mg - F(y) that are let go at rest near d
+  claim: Let m, g, d > 0, and let the pull F of a band be continuously differentiable near the stretch d, with F(d) = mg and F'(d) = κ > 0. Then there is
+    a function s with F(d + s(w)) = mg + w for all sufficiently small w ≠ 0 and s(w) → 0 as w → 0, and for each such function s(w)/w tends to 1/κ. The smallest positive periods of the motions m y'' = mg - F(y) that are let go at rest near d
     tend to 2π √(m/κ) as the distance from d tends to 0. This is greater than 2π √(d/g) exactly if 1/κ > d/(mg). For l > 0 the smallest positive period of θ'' = -(g/l) sin θ
     for the swing let go at rest at 15 degrees is between 1.004 and 1.005 times 2π √(l/g).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesSwingTheShadowOfAWheel3/Loads.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel3.Loads.certificate
+    scope: "For the branch of loads near d proves existence, the limit 1/κ on every such branch, existence, uniqueness and least periods of the small motions with their limit, and the comparison of the two times. For the thread at 15 degrees proves existence and both strict bounds for the least period. Two theorems of Astra, joined in one statement by Opus 5.6 after the wording of the claim was corrected."

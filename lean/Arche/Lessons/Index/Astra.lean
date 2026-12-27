@@ -154,6 +154,8 @@ import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel1.PendulumPeri
 import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel1.Scaling
 import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel2.Arrow
 import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel2.Clock
+import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel3.Loads
+import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel3.Widths
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Flow
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Integrals
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Logistic
@@ -164,6 +166,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday2.Arrows
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday2.Film
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday2.Tables
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday2.Travel
+import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday3.Blowup
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Carry
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Classes
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Nine
@@ -195,6 +198,7 @@ import Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne1.Sticky
 import Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne2.Balance
 import Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne2.Early
 import Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne2.Length
+import Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne3.Launch
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Cut
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Five
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Fractions

@@ -118,9 +118,9 @@ Let the plate $U$ lie in a ball of radius $R$. Let $u_t = \Delta u$ in $U$, and 
 $$\begin{aligned} &|u(x, t) - h(x)| \\ &\quad\le \frac{e^{-t/R^2}}{\cos1}\,\max|u(\cdot, 0) - h| . \end{aligned}$$
 :::
 
-So the start is forgotten, and [exponentially fast][^fast]. On the endless rod the total amount of heat was left. Here nothing is left. After some time the temperatures are what the border says, whatever happened before.
+So the start is forgotten, and [exponentially fast][^fast]. On the endless rod the total amount of heat was left. Here nothing is left. The temperatures tend to what the border says, whatever happened before.
 
-[^fast]: The true speed is higher. A square of side $a$ forgets like $e^{-2\pi^2t/a^2}$. For an iron plate with sides of $10$ centimetres this means a factor of $e$ in about $22$ seconds, while our bound promises it only in less than four minutes.
+[^fast]: The true speed is higher. A square of side $a$ forgets like $e^{-2\pi^2t/a^2}$. For an iron plate with sides of $10$ centimetres this means a factor of $e$ in about $22$ seconds, while the factor $e^{-t/R^2}$ in our bound takes about $217$ seconds for it.
 
 ::drills settle
 

@@ -38,14 +38,14 @@ source:
   last: 416
 cited_uses:
 - atom: grp.series.indecomposable-normal-endomorphisms
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 - atom: grp.series.normal-endomorphism-properties
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 - atom: grp.series.sum-of-endomorphisms
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 proves: grp.series.sum-of-nilpotent-normal-endomorphisms
 scope_review: reconciled
 references:
@@ -59,10 +59,10 @@ annotations:
   - '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
     part 1.'
   packaging:
-  - 'Contradiction. The expansion is the binomial theorem without its coefficients: the number of sequences
-    in $W_m$ with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i}
-    a^i b^{m-i}$", but the proof needs only that every term vanishes, and so never has to ask whether
-    a repeated term such as $a \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].'
+  - 'Contradiction. The expansion is the binomial theorem without its coefficients: the number of sequences in $W_m$
+    with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i} a^i b^{m-i}$",
+    but the proof needs only that every term vanishes, and so never has to ask whether a repeated term such as $a
+    \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].'
 requires:
 - atom: grp.series.sum-of-endomorphisms
   capability: apply
@@ -77,3 +77,8 @@ requires:
 - atom: grp.series.normal-endomorphism
   capability: interpret
   reason: Use vanishing of a sufficiently high power of a nilpotent summand in every term of the expansion.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesFittingLemma1/Binomial.lean
+  declaration: Arche.Lessons.Astra.SeriesFittingLemma1.Binomial.certificate
+  scope: Both formulations by the dichotomy and ordered expansion. The binary tree keeps every word, collecting
+    the two commuting maps at each prefix. Every leaf vanishes at depth r+t−1.

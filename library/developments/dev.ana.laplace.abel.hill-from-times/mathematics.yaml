@@ -3,61 +3,61 @@
   place: '''The time is a sum over heights'', the pause'
   claim: For h > 0 the integral of (h-y)^(-1/2) over y in [0,h] is 2 sqrt(h).
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim1.lean
-    declaration: Arche.Developments.LaplaceHill.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Kernel.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Kernel.certificate
+    scope: "The reflected inverse square root integral for every positive height, with endpoints immaterial."
 - id: m2
   place: '''What undoes the sum?'', the pause'
   claim: For t > 0 the integral of (s(t-s))^(-1/2) over s in (0,t) is pi.
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim2.lean
-    declaration: Arche.Developments.LaplaceHill.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Beta.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Beta.certificate
+    scope: "The integral on the open interval by sine squared substitution."
 - id: m3
   place: '''The hill with equal times'', the pauses on the curve'
   claim: Let r > 0. For 0 < a <= pi put y = r(1 - cos a) and x = r(a + sin a). Then dx/da = sqrt(2r/y - 1) dy/da, 0 < y
     <= 2r, and for the length s(y) = sqrt(8ry) we have s'(y) = sqrt(2r/y), which is at least 1 exactly for y <= 2r.
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim3.lean
-    declaration: Arche.Developments.LaplaceHill.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Curve.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Curve.certificate
+    scope: "Cycloid height and derivative identity including pi, and length derivative and slope test at every positive height."
 - id: m4
   place: The number at the end of 'The hill with equal times'
   claim: 2 * 9.8/pi^2 lies between 1.9 and 2.1.
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim4.lean
-    declaration: Arche.Developments.LaplaceHill.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Height.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Height.certificate
+    scope: "Both strict height bounds by rational bounds on pi."
 - id: m5
   place: '''What the times do not tell'', the end'
-  claim: 'Let s: [0,H] -> R be continuous with s(0) = 0, with a continuous derivative on (0,H] and s'' >= 1. Then the integral
+  claim: 'Let H > 0. Let s: [0,H] -> R be continuous with s(0) = 0, with a continuous derivative on (0,H] and s'' >= 1. Then the integral
     of s''(y)/sqrt(h-y) over y in (0,h), divided by sqrt(2g), is at least sqrt(2h/g) for 0 < h <= H, g > 0. So there is
     no c > 0 for which it is equal to c h for all h in (0,H].'
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim5.lean
-    declaration: Arche.Developments.LaplaceHill.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Time.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Time.certificate
+    scope: "Weighted integrability, free fall lower bound and exclusion of a linear time law for H positive as in the Abel theorem."
 - id: m6
   place: '''What to take with you'', From memory'
-  claim: Let phi be continuous on [0,H] with integral of phi(y)/sqrt(h-y) over [0,h] equal to 0 for all h in (0,H]. Then
+  claim: Let H > 0 and let phi be continuous on [0,H] with integral of phi(y)/sqrt(h-y) over [0,h] equal to 0 for all h in (0,H]. Then
     phi = 0.
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim6.lean
-    declaration: Arche.Developments.LaplaceHill.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Unique.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Unique.certificate
+    scope: "Abel uniqueness on the whole closed interval for positive H via Fubini, differentiation and continuity at both ends."
 - id: m7
   place: Problem 'A valley with two sides'
-  claim: Let r, r1, r2 > 0 with sqrt(r1) + sqrt(r2) = 2 sqrt(r), s_i(y) = sqrt(8 r_i y). Then s_1(y) + s_2(y) = 2 sqrt(8
+  claim: Let g, r, r1, r2 > 0 with sqrt(r1) + sqrt(r2) = 2 sqrt(r), s_i(y) = sqrt(8 r_i y). Then s_1(y) + s_2(y) = 2 sqrt(8
     r y), and for h > 0 the number (2/sqrt(2g)) times the integral of (s_1'(y)+s_2'(y))/sqrt(h-y) over y in (0,h) is 4 pi
     sqrt(r/g).
   lean:
-    path: lean/Arche/Developments/LaplaceHill/Claim7.lean
-    declaration: Arche.Developments.LaplaceHill.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceAbelHillFromTimes1/Beta.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Beta.valley
+    scope: "Length sum and the full period for all positive heights and positive gravitational acceleration."

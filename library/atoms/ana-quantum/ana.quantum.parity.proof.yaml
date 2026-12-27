@@ -1,0 +1,79 @@
+id: ana.quantum.parity.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Two bits at once, and a sum that is zero
+gist: One question compares two bits. A polynomial that misses a variable takes the same value on two inputs of
+  different parity.
+body: |-
+  *The idea*
+
+  Let the sign $(-1)^{x_1}$ stand before one half of the state and $(-1)^{x_2}$ before the other. Only their quotient can be seen, and it says whether the two bits are equal.
+
+  *The argument*
+
+  *Step 1.* One question gives $x_i+x_k$ modulo $2$ for two different places $i,k\in\{0,\ldots,n\}$. Let $J$ have one element, and write $e_i$ for $e_{i,j}$. Then
+  $$O_x\frac{e_i+e_k}{\sqrt2}=(-1)^{x_i}\,\frac{e_i+(-1)^{x_i+x_k}e_k}{\sqrt2}.$$
+  The vectors $\frac{e_i+e_k}{\sqrt2}$ and $\frac{e_i-e_k}{\sqrt2}$ are orthogonal, so a measurement tells with certainty which one it is, up to the sign in front.
+
+  *Step 2.* Part (a) holds. Divide the places $1,\ldots,n$ into pairs. For odd $n$ the last place forms a pair with the idle place $0$, where $x_0=0$. The first step gives with $\lceil\frac n2\rceil$ questions the sums of all pairs, and their sum is $\pi(x)$. By [[ana.quantum.look-later]] the measurements can be put off to the end.
+
+  *Step 3.* If a polynomial $p$ in $x_1,\ldots,x_n$ has a degree less than $n$, then $\sum_{x\in\{0,1\}^n}(-1)^{\pi(x)}p(x)=0$. It is enough to show this for a product of variables with fewer than $n$ factors. Some $x_i$ does not occur in it. The inputs form pairs that differ only at the place $i$. In such a pair the product has the same value twice, and the signs are different.
+
+  *Step 4.* Part (b) holds. Let $p_0(x)$ and $p_1(x)$ be the probabilities of the two outcomes, with $p_0+p_1=1$. The outcome is $\pi(x)$ with the probability $\frac12+\frac12(-1)^{\pi(x)}(p_0(x)-p_1(x))$. By [[ana.quantum.polynomials]] the degree of $p_0-p_1$ is at most $2T<n$. By the third step the mean of the second term is $0$.
+
+  *Step 5.* Part (c) holds. Let first the coins be fixed. The method is a decision tree. At each leaf some place $i$ has not been asked for on the path. So the inputs that reach this leaf form pairs that differ only at the place $i$. In each pair the leaf gives the right answer exactly once. So the method is right for exactly half of all inputs. With coins one takes the mean. $\blacksquare$
+
+  *Remarks*
+
+  For $100$ bits fifty questions are enough for certainty. With $49$ questions the method is right with a mean probability of exactly $\frac12$, like a coin toss.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.parity
+requires:
+- atom: ana.quantum.questions
+  capability: apply
+  reason: The operator $O_x$, the idle place, and decision trees.
+- atom: ana.quantum.look-later
+  capability: apply
+  reason: Measurements in between can be put off to the end.
+- atom: ana.quantum.polynomials
+  capability: apply
+  reason: The probability of an outcome has a degree of at most $2T$ in the bits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: One question gives $x_i+x_k$ modulo $2$ for two different places $i,k\in\{0,\ldots,n\}$.
+  title: Two bits
+- id: s2
+  output: Part (a) holds.
+  title: All bits
+  after:
+  - s1
+- id: s3
+  output: If a polynomial $p$ in $x_1,\ldots,x_n$ has a degree less than $n$, then $\sum_{x\in\{0,1\}^n}(-1)^{\pi(x)}p(x)=0$.
+  title: Low degree does not see the parity
+- id: s4
+  output: Part (b) holds.
+  title: Quantum methods with too few questions
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Ordinary methods with too few questions
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/Parity.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.Parity.parity
+  scope: 'Parts (a), (b) and (c); in (c) the method without coins and the method with coins. In (a) a single method
+    with ⌈n/2⌉ questions is constructed: each question gives the sum of one pair of places, a unitary operator notes
+    it in a register and prepares the next pair, and the register is measured at the end. The prose gets the step
+    to one measurement at the end from ana.quantum.look-later; here this operator is constructed directly for the
+    pairs and the theorem is not cited. (b) and (c) follow steps 3 to 5.'

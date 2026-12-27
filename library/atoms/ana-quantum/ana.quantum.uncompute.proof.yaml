@@ -1,0 +1,68 @@
+id: ana.quantum.uncompute.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: The way back in the reverse order
+gist: Add the value of each gate to a blank bit, copy the last one, and repeat the first part backwards.
+body: |-
+  *The idea*
+
+  A gate forgets its inputs. If one adds its value to a blank bit and keeps the inputs, nothing is forgotten, and the step can be undone.
+
+  *The argument*
+
+  *Step 1.* Each gate becomes a map that is its own inverse. Let $g_i$ be the gate with the function $\beta$ and the entries $u$ and $v$. Let $R_i$ replace the working bit $z_i$ by $z_i+\beta(u,v)$ modulo $2$, where a gate $g_j$ among the entries is read as $z_j$. As $j<i$, the map $R_i$ does not change the bits that it reads. So $R_i$ applied twice changes nothing.
+
+  *Step 2.* The maps $R_1,\ldots,R_s$, one after the other, take $(x,0,b)$ to $(x,z,b)$, where $z_i$ is the value of the gate $g_i$ at $x$. By induction the bits $z_j$ with $j<i$ have the right values when $R_i$ is carried out, and $z_i$ was $0$ before.
+
+  *Step 3.* The whole list does what is stated. Let $R$ replace $b$ by $b+z_s$. After $R_1,\ldots,R_s,R$ the bits are $(x,z,b+f(x))$. The map $R$ does not change the bit $z_s$ that it reads, so it is its own inverse too. The maps $R_i$ do not read or change the last bit. So $R_s,\ldots,R_1$, in this order, undo the first $s$ maps and give $(x,0,b+f(x))$. These are $2s+1$ maps.
+
+  *Step 4.* The maps define unitary operators. By the first and the third step they are bijective, so they permute an orthonormal basis. The last formula follows from part (c), because the operators are linear. $\blacksquare$
+
+  *Remarks*
+
+  It would not be enough to erase the working bits. A map that sends $(x,z)$ to $(x,0)$ for all $z$ is not injective, so no unitary operator does this.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.uncompute
+requires:
+- atom: logic.lower-bounds.circuit
+  capability: apply
+  reason: Each gate reads only variables and earlier gates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each gate becomes a map that is its own inverse.
+  title: One gate
+- id: s2
+  output: The maps $R_1,\ldots,R_s$, one after the other, take $(x,0,b)$ to $(x,z,b)$, where $z_i$ is the value
+    of the gate $g_i$ at $x$.
+  title: All gates
+  after:
+  - s1
+- id: s3
+  output: The whole list does what is stated.
+  title: Copy and go back
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The maps define unitary operators.
+  title: Unitary operators
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/Uncompute.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.Uncompute.uncompute
+  scope: 'The full statement, with the circuits of the certificates of logic.lower-bounds: a list of 2s+1 maps with
+    (a), (b), (c), their unitary operators, and the formula for sums of basis vectors. The list is that of the prose,
+    R_1, ..., R_s, R, R_s, ..., R_1. The remark on erasing is not formalised.'

@@ -1,0 +1,34 @@
+id: prob.codes.few-shorter.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Count the short words
+gist: The short words of all lengths together are fewer than twice the words of the largest length among them.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). The images in question have a length of at most $n-k$. There are $2^j$ words of length $j$. So there are $1+2+\cdots+2^{n-k}=2^{n-k+1}-1$ words of length at most $n-k$. Since $f$ is injective, different $x$ have different images. So there are at most as many such $x$. Divide by $2^n$: the share is less than $2^{1-k}$.
+
+  *Step 2.* Part (b). For $k=1$ at most $2^n-1$ words become shorter, and there are $2^n$ words of length $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.codes.few-shorter
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: Count the possible images
+- id: s2
+  output: Part (b).
+  title: One word is not shortened
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/FewShorter.lean
+  declaration: Arche.Lessons.Next.N12Entropy.FewShorter.few_shorter
+  scope: Both parts with the count 1+2+...+2^(n-k) of the short words, the injective map into them, and the share
+    below 2^(1-k). Part (b) is the case k=1 of the count, as in the prose.

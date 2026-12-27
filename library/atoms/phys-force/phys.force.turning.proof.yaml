@@ -13,9 +13,11 @@ body: |-
 
   *Step 1.* The integral is finite. Near $a$ we have $E-V(s)\ge\kappa(s-a)$ with some $\kappa>0$, because $V'(a)<0$, and $\frac1{\sqrt{s-a}}$ has a finite integral up to $a$. The same holds at $b$. Let $H$ be the value of $\int_a^b\sqrt{\frac m{2(E-V)}}\,ds$.
 
-  *Step 2.* A motion with these data has the energy $E$. As long as it exists, it stays in $[a,b]$. For it begins at $a$, and just outside of $[a,b]$ we have $V>E$. So its velocity stays bounded, and $V'$ satisfies a Lipschitz condition on $[a,b]$ and a little beyond. By [[ana.contract.picard]] there is exactly one motion, for all times. If $x'(s)=0$, then $x(s+t)=x(s-t)$ for all $t$, since both are motions with the same beginning.
+  *Step 2.* A motion with these data has the energy $E$. As long as it exists, it stays in $[a,b]$. For it begins at $a$, and just outside of $[a,b]$ we have $V>E$. By the energy its velocity stays in some interval $[-K,K]$. So the state $(x,x')$ stays in the rectangle $[a,b]\times[-K,K]$. Choose $r>0$ so small that all closed balls of radius $r$ around points of the rectangle lie in $J\times\mathbb R$. On these balls together the rule $(x,v)\mapsto\bigl(v,-\frac1mV'(x)\bigr)$ is bounded and satisfies a Lipschitz condition. So [[ana.contract.picard]] continues the motion from every state in the rectangle, in exactly one way, by a step of time that is the same everywhere. Hence there is exactly one motion for all $t\ge0$. With $x(t)$ also $x(-t)$ solves the equation, so the same holds for $t\le0$. If $x'(s)=0$, then $x(s+t)=x(s-t)$ for all $t$, since both are motions with the same beginning.
 
-  *Step 3.* We have $x''(0)=-\frac{V'(a)}m>0$, so $x(t)>a$ and $x'(t)>0$ for small $t>0$. As long as $a<x<b$, $x'$ is not $0$ and keeps its sign. So $x'=\sqrt{\frac2m(E-V(x))}$, and by [[ana.rates.travel-time]] the time between two places $y<z$ in $(a,b)$ is $\int_y^z\sqrt{\frac m{2(E-V)}}\,ds\le H$. So $x$ comes as near to $b$ as one likes before the time $H$. By continuity $x(H)=b$, and then $x'(H)=0$.
+  *Step 3.* We have $x''(0)=-\frac{V'(a)}m>0$, so $x(t)>a$ and $x'(t)>0$ for small $t>0$. Let $(0,\sigma)$ be the longest interval after $0$ on which $a<x<b$, where $\sigma=\infty$ is not yet excluded. On it $x'$ is not $0$ and keeps its sign, so $x'=\sqrt{\frac2m(E-V(x))}>0$. By [[ana.rates.travel-time]] the time between two places $y<z$ that $x$ takes there is $\int_y^z\sqrt{\frac m{2(E-V)}}\,ds$. For $y\to a$ this gives
+  $$t=\int_a^{x(t)}\sqrt{\frac m{2(E-V(s))}}\,ds\le H\qquad(0<t<\sigma).$$
+  So $\sigma\le H$ is finite. The place $x(\sigma)$ is $a$ or $b$, and since $x$ grows on $(0,\sigma)$, it is $b$. For $t\to\sigma$ the formula gives $\sigma=H$. So $x$ is at $b$ for the first time at the time $H$, and $x'(H)=0$ by the energy.
 
   *Step 4.* The motion is symmetric about the times $0$ and $H$. So $x(t+2H)=x(-t)=x(t)$. In $[0,2H)$ the value $a$ occurs only at $0$. So no smaller positive number is a period, and $T=2H$. $\blacksquare$
 source:
@@ -46,13 +48,13 @@ steps:
   output: The motion exists for all times in $[a,b]$, and is symmetric about each time of rest.
   title: It stays and is symmetric
 - id: s3
-  output: After the time $H$ it is at $b$.
+  output: At the time $H$ it is at $b$ for the first time.
   title: To the other wall
   after:
   - s1
   - s2
 - id: s4
-  output: $2H$ is the smallest period.
+  output: $2H$ is the smallest positive period.
   title: And back
   after:
   - s2

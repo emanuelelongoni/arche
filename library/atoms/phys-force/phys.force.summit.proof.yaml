@@ -7,9 +7,9 @@ gist: If the body arrived it would be at rest there, and then it would always ha
 body: |-
   *The argument*
 
-  *Step 1.* The constant function $b$ solves the equation, since $V'(b)=0$. Suppose that $x(t_1)=b$ for some $t_1$. The energy of $x$ is $E=V(b)$, so $x'(t_1)=0$. Then $x$ and the constant $b$ have the same place and velocity at the time $t_1$. By [[ana.contract.picard]] they agree near $t_1$, and the set of the times at which they agree in place and velocity is open and closed in the interval on which $x$ is defined. So $x=b$, against $x(0)=x_0$.
+  *Step 1.* The constant function $b$ solves the equation, since $V'(b)=0$. Suppose that $x(t_1)=b$ for some $t_1$. The energy of $x$ is $E=V(b)$, so $x'(t_1)=0$. Then $x$ and the constant $b$ have the same place and velocity at the time $t_1$. By [[ana.contract.picard]] they agree for a while after $t_1$, and before $t_1$ as well, since with $x(t)$ also $x(-t)$ solves the equation. So the set of the times at which they agree in place and velocity is open and closed in the interval on which $x$ is defined. So $x=b$, against $x(0)=x_0$.
 
-  *Step 2.* So $x$ stays below $b$. As long as $x\ge x_0$, the energy gives $x'\ne0$, and since $x'(0)>0$ it stays positive. So $x$ grows and lies in $[x_0,b)$. Its velocity is bounded, and it exists for all $t\ge0$.
+  *Step 2.* So $x$ stays below $b$. As long as $x\ge x_0$, the energy gives $x'\ne0$, and since $x'(0)>0$ it stays positive. So $x$ grows and lies in $[x_0,b)$, and by the energy its velocity lies in some interval $[0,K]$. So the state $(x,x')$ stays in the rectangle $[x_0,b]\times[0,K]$. Choose $r>0$ so small that all closed balls of radius $r$ around points of the rectangle lie in $J\times\mathbb R$. On these balls together the rule $(x,v)\mapsto\bigl(v,-\frac1mV'(x)\bigr)$ is bounded and satisfies a Lipschitz condition. So [[ana.contract.picard]] continues the motion from every state in the rectangle by a step of time that is the same everywhere, and $x$ exists for all $t\ge0$.
 
   *Step 3.* So $x(t)$ tends to some $c\le b$. If $c<b$, then $x'(t)\to\sqrt{\frac2m(E-V(c))}>0$, and $x$ would grow beyond every bound. So $c=b$. $\blacksquare$
 source:

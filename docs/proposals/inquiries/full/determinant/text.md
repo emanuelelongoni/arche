@@ -643,18 +643,16 @@ In each of these problems there is a determinant that nobody mentions. One has t
 
 ## Four problems
 
-:::try missing
-**The square that is missing.** Cut a square of $8$ by $8$ along straight lines into two triangles with the short sides $3$ and $8$, and two pieces with a slanted side, with the parallel sides $3$ and $5$ and the height $5$. The four pieces can be put together as a rectangle of $5$ by $13$, or so it seems. But $8 \cdot 8 = 64$ and $5 \cdot 13 = 65$. Where does the extra square come from? Then show that it is no accident. In the sequence $1, 1, 2, 3, 5, 8, 13, 21, \dots$ each number is the sum of the two before it. Take any three neighbours, make a square from the middle one and a rectangle from the two others. Their areas always differ by exactly one.
+:::try neighbours
+**Three neighbours.** In the sequence $1, 1, 2, 3, 5, 8, 13, 21, \dots$ each number is the sum of the two before it. Take any three neighbours, for example $5, 8, 13$. The product of the outer ones is $65$, and the square of the middle one is $64$. Show that the two always differ by exactly one. Then change the rule: each number is $a$ times the last one and $b$ times the one before it, with whole numbers $a$ and $b$. When does something like this remain true?
 +++ A hint
-In the rectangle look at the slanted line from corner to corner. The triangle rises by $3$ over a length of $8$, and the other piece by $2$ over a length of $5$.
+Look at the machine that makes $(x, y)$ into $(y, x + y)$. What is its determinant?
 +++ Another hint
-For the second part look at the machine that makes $(a, b)$ into $(b, a + b)$. What is its determinant?
+The difference is the volume of two arrows that stand one after the other in the sequence.
 +++ Ours
-The arrows $(8, 3)$ and $(5, 2)$ do not have the same direction. So the "diagonal" of the rectangle is no line. There remains a very thin gap between the pieces, a parallelogram with the sides $(8, 3)$ and $(5, 2)$. Its area is $|8 \cdot 2 - 3 \cdot 5| = 1$. That is the extra square, drawn out over the length of the whole rectangle.
+Write $F_1 = F_2 = 1$ and $F_{k+1} = F_k + F_{k-1}$. The number $F_{k-1}F_{k+1} - F_k^2$ is the determinant of the arrows $(F_{k-1}, F_k)$ and $(F_k, F_{k+1})$. The machine has the columns $(0, 1)$ and $(1, 1)$, so its determinant is $-1$. It moves both arrows one place further. For $k = 2$ the determinant is $1 \cdot 2 - 1 \cdot 1 = 1$, and in each step only its sign changes. So it is $1$ or $-1$ for ever. This also says that every dot of squared paper can be reached with two such arrows, however long and thin the parallelogram has become.
 
-Write $F_1 = F_2 = 1$ and $F_{k+1} = F_k + F_{k-1}$. The machine that makes $(b, a + b)$ from $(a, b)$ has the columns $(0, 1)$ and $(1, 1)$, so its determinant is $-1$. It moves the arrows $(F_{k-1}, F_k)$ and $(F_k, F_{k+1})$ one place further. For $k = 2$ their determinant is $1 \cdot 2 - 1 \cdot 1 = 1$. In each step it changes only its sign. So
-$$F_{k-1}F_{k+1} - F_k^2 = \pm1$$
-for ever. A square with the side $F_k$ and a rectangle with the sides $F_{k-1}$ and $F_{k+1}$ always differ by exactly one unit, and the larger the numbers, the thinner the gap.
+With the other rule the machine makes $(y, bx + ay)$ from $(x, y)$. Its columns are $(0, b)$ and $(1, a)$, and its determinant is $-b$. So the difference is multiplied by $-b$ in each step, whatever $a$ is. Its size remains the same for ever if $b$ is $1$ or $-1$, or if it is $0$ at the beginning.
 :::
 
 :::try points

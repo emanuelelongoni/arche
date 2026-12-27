@@ -11,11 +11,11 @@ lemma ripple (k p : ℝ) (hp : 0 < p) :
   let z : ℂ := ⟨-p,k⟩
   have h : z.re < 0 := neg_lt_zero.mpr hp
   have he (t : ℝ) : exp (-p*t) * sin (k*t) = RCLike.im (Complex.exp (z*t)) := by
-    simp [RCLike.im_eq_complex_im, Complex.exp_im, z]
+    simp [Complex.exp_im, z]
   unfold price
   simp_rw [he]
   rw [integral_im (integrableOn_exp_mul_complex_Ioi h 0), integral_exp_mul_complex_Ioi h]
-  simp [RCLike.im_eq_complex_im, Complex.div_im, Complex.normSq_apply,z, pow_two]
+  simp [Complex.normSq_apply,z, pow_two, neg_div]
 
 theorem one_moment :
     ∃ f g : ℝ → ℝ, Continuous f ∧ Continuous g ∧ (∀ t, |f t| ≤ 1) ∧ (∀ t, |g t| ≤ 1) ∧
@@ -31,7 +31,8 @@ theorem one_moment :
   have hk0 : 0 < k := by linarith
   refine ⟨fun _ => 0,fun t => sin (k*t),continuous_const,by fun_prop,by simp,
     fun t => abs_sin_le_one _,rfl,?_,fun p hp => ?_⟩
-  · unfold k
+  · change sin (k*1) = 1
+    unfold k
     rw [mul_one,sin_add_nat_mul_two_pi,sin_pi_div_two]
   · have pos : 0 < price (fun t => sin (k*t)) p := by rw [ripple k p hp]; positivity
     refine ⟨by simp, Integrable.of_integral_ne_zero pos.ne', ?_⟩

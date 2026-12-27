@@ -46,9 +46,8 @@ annotations:
   - '[[grp.series.socle]] (part 4); [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
     [[grp.products.internal-product-of-many]].'
   packaging:
-  - 'The same extremal choice twice: something as large as possible subject to a product staying direct.
-    This is how the structure of a minimal normal subgroup and of a characteristically simple group was
-    found ([[grp.series.characteristically-simple-group]]).'
+  - 'The same extremal choice twice: something as large as possible subject to a product staying direct. This is
+    how the structure of a minimal normal subgroup and of a characteristically simple group was found ([[grp.series.characteristically-simple-group]]).'
 requires:
 - atom: grp.series.socle
   capability: apply
@@ -56,8 +55,8 @@ requires:
     groups.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: Join the chosen coordinate subproduct and the normal subgroup once their product is the whole group
-    and they meet trivially.
+  reason: Join the chosen coordinate subproduct and the normal subgroup once their product is the whole group and
+    they meet trivially.
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: Extend the direct product by a simple normal factor disjoint from it.
@@ -67,3 +66,9 @@ requires:
 - atom: grp.series.direct-factors-and-normality
   capability: apply
   reason: Show the minimal normal subgroup is simple because it is a direct factor by hypothesis.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMixedSheet1/Reducible.lean
+  declaration: Arche.Lessons.Astra.SeriesMixedSheet1.Reducible.byLargest
+  scope: All three equivalent finite-group conditions and the coordinate complement. Uses the independent minimal
+    factors of the socle when it is the whole group, maximizes the disjoint coordinate set, and maximizes product
+    order for the converse.

@@ -61,13 +61,13 @@ Yes: $3$ with $3$, then $3$ with $2$, and $1$ alone. The root has chains of the 
 In the second case one of the chains of length three has no partner, because it would need a $2$, a $3$ or a $4$. So there is no root.
 :::
 
-But is it allowed to argue like this? If $S^2 = T$, then the chains of $S$ fall into chains of $T$. [The lengths do not depend on the choice of the chains](/read/dev.lin.canonical.chains.impossible-ranks). So the lengths for $T$ must be a list that can be paired. And if they can be paired, one makes $S$ by jumping to and fro between the two chains of a pair.
+But is it allowed to argue like this? If $S^2 = T$, then the chains of $S$ fall into chains of $T$. [The lengths do not depend on the choice of the chains](/read/dev.lin.canonical.chains.impossible-ranks). So the lengths for $T$ must be a list that can be paired. And if they can be paired, one makes $S$ by jumping to and fro between the two chains of a pair. One starts at the first vector of the longer chain (of either one, if they are equally long) and goes along both chains in their order. The last vector goes to $0$, and so does a chain of length one that stays alone.
 
 ::drills pairs
 
 ## A test without chains
 
-To use this test, one has to try all ways of making pairs. There is a better way, which uses only ranks. Let $T$ be an operator on a space of finite dimension, and let
+To use this test, one needs the lengths of the chains. One can put them in order and try to pair neighbours. Can one also see directly from the ranks whether there is a root? Let $T$ be an operator on a space of finite dimension, and let
 
 $$c_j = \operatorname{rank}T^{j-1} - \operatorname{rank}T^j .$$
 
@@ -87,24 +87,24 @@ Now the other direction. Let falls $c_1 \ge c_2 \ge \cdots$ be given in which no
 
 [^half]: For example $5 > 4$ gives $3, 2, 2, 2$, and $4 > 3$ gives $2, 2, 2, 1$. In general let $c \ge d + 1$. The smaller half of $c$ is at least the smaller half of $d + 1$, and this is the larger half of $d$.
 
-A list of falls that do not grow and end in $0$ belongs to a nilpotent operator $R$: take $a_j$ chains of length at least $j$. The falls of $R^2$ are the $c_j$. So for nilpotent $T$ the operators $R^2$ and $T$ have chains of the same lengths. Then $T = PR^2P^{-1} = (PRP^{-1})^2$ is a square.
+A list of falls that do not grow and end in $0$ belongs to a nilpotent operator $R$: for each $j$ take $a_j - a_{j+1}$ chains of length exactly $j$. Then there are $a_j$ chains of length at least $j$, and the dimension is the sum of all $a_j$, which is the sum of all $c_j$, as it is for $T$. The falls of $R^2$ are the $c_j$. So for nilpotent $T$ the operators $R^2$ and $T$ have chains of the same lengths. Then $T = PR^2P^{-1} = (PRP^{-1})^2$ is a square.
 
 ::drills falls
 
 ## Where one may divide
 
-What about eigenvalues that are not $0$? Let $T = \lambda(1 + M)$ with $\lambda \ne 0$ and $M$ nilpotent, for example one Jordan block. For a small number $x$ one knows the series
+What about eigenvalues that are not $0$? Here we work over $\mathbb{C}$. Let $T = \lambda + B$ with $B$ nilpotent, for example one Jordan block. If $\lambda \ne 0$, one may divide by it: $T = \lambda(1 + M)$ with the nilpotent $M = \frac1\lambda B$. For a small number $x$ one knows the series
 
 $$\sqrt{1 + x} = 1 + \tfrac12x - \tfrac18x^2 + \tfrac1{16}x^3 - \cdots$$
 
 If one squares the series and collects equal powers of $x$, then only $1 + x$ is left. This is an equation between coefficients. So it stays true if one puts $M$ in place of $x$. And here the series ends, because a power of $M$ is $0$.
 
 :::pause
-Let $M^2 = 0$. Find a root of $\lambda(1 + M)$ over $\mathbb{C}$. Why does the same recipe say nothing for the eigenvalue $0$?
+Let $M^2 = 0$. Find a root of $\lambda(1 + M)$ for $\lambda \ne 0$. Why does the same recipe say nothing about $\lambda + B$ for $\lambda = 0$?
 +++
 Let $\kappa^2 = \lambda$. Then $\kappa(1 + \frac12M)$ is a root, because $(1 + \frac12M)^2 = 1 + M + \frac14M^2 = 1 + M$.
 
-If the eigenvalue is $0$, the operator is $M$ itself, and it cannot be written as a number that is not $0$ times $1$ plus something nilpotent. One would have to divide by the eigenvalue.
+For $\lambda = 0$ the operator is $B$ itself. To write it as $\lambda(1 + M)$ one would need $M = \frac1\lambda B$, and one cannot divide by $0$.
 :::
 
 So over $\mathbb{C}$ every block with $\lambda \ne 0$ has a root. [Another proof uses ranks.][^ranks]
@@ -160,7 +160,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Squaring a push cuts each chain into two halves, which are equal or differ by one.
 - A nilpotent operator in finite dimension is a square exactly if its chains can be put together in such pairs, where chains of length one may stay alone.
-- In ranks: among the falls of the ranks of $1, T, T^2, \dots$ no odd number occurs twice in a row, except $0$, which is even.
+- In ranks, for a nilpotent operator $T$: it is a square exactly if, among the falls of the ranks of $1, T, T^2, \dots$, every number that occurs twice in a row is even. The zeros at the end are allowed, since $0$ is even.
 - Over $\mathbb{C}$ every invertible operator in finite dimension is a square. So for a complex operator only its nilpotent piece matters.
 - Zeros can help. They are room for the steps in between.
 :::

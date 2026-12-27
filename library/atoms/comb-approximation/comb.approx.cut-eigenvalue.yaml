@@ -6,7 +6,7 @@ title: An eigenvalue limits every cut
 gist: The largest eigenvalue of the Laplace matrix bounds not only every cut but also the value that arbitrary unit
   vectors reach.
 body: |-
-  Let $G$ be a graph with $n\ge1$ vertices and weights $w_{xy}\ge0$ on its edges. Let $L$ be the symmetric matrix with rows and columns for the vertices whose entry at $(x,x)$ is the sum of the weights of all edges at $x$, whose entry at $(x,y)$ is $-w_{xy}$ if $xy$ is an edge, and $0$ for all other pairs $x\ne y$. Let $\lambda$ be the largest eigenvalue of $L$. Then
+  Let $G$ be a graph with $n\ge1$ vertices and weights $w_{xy}\ge0$ on its edges. Let $L$ be the symmetric matrix with rows and columns for the vertices whose entry at $(x,x)$ is the sum of the weights of all edges at $x$, whose entry at $(x,y)$ is $-w_{xy}$ if $xy$ is an edge, and $0$ for all other pairs $x\ne y$. Let $\lambda$ be the largest eigenvalue of $L$. Let $\operatorname{mc}(G)$ be the largest weight of a cut and $\sigma(G)$ the largest value for unit vectors, as in [[comb.approx.goemans-williamson]]. Then
   $$\operatorname{mc}(G)\le\sigma(G)\le\frac{n\lambda}4.$$
 
   *Two examples*

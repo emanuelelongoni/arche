@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Let $V$ be the largest of the $v_i$, let $K=\frac{\varepsilon V}n$ and $v'_i=\bigl\lfloor\frac{v_i}K\bigr\rfloor$. Then $Kv'_i\le v_i<K(v'_i+1)$ and $v'_i\le\frac n\varepsilon$. The last claim holds because $\frac{v_i}K=\frac{nv_i}{\varepsilon V}\le\frac n\varepsilon$.
 
-  *Step 3.* A set $I$ with $w(I)\le W$ for which $v'(I)=\sum_{i\in I}v'_i$ is as large as possible is found with at most $C\frac{n^3}\varepsilon$ operations. Let $S=n\lfloor\frac n\varepsilon\rfloor$. Then $v'(I)\le S$ for all $I$. For $0\le j\le n$ and $0\le s\le S$ let $T(j,s)$ be the least weight of a set $I\subseteq\{1,\ldots,j\}$ with $v'(I)=s$, and $\infty$ if there is none. We have $T(0,0)=0$ and $T(0,s)=\infty$ for $s>0$. For $j\ge1$ the number $T(j,s)$ is the smaller one of $T(j-1,s)$ and $T(j-1,s-v'_j)+w_j$, where the second one is left out if $s<v'_j$. So each of the $(n+1)(S+1)$ entries needs a bounded number of operations. The largest $s$ with $T(n,s)\le W$ is the value wanted. Go back through the table to find the set.
+  *Step 3.* A set $I$ with $w(I)\le W$ for which $v'(I)=\sum_{i\in I}v'_i$ is as large as possible is found with at most $C\frac{n^3}\varepsilon$ operations. Let $S=n\lfloor\frac n\varepsilon\rfloor$. Then $v'(I)\le S$ for all $I$. For $0\le j\le n$ and $0\le s\le S$ let $T(j,s)$ be the least weight of a set $I\subseteq\{1,\ldots,j\}$ with $v'(I)=s$, and $\infty$ if there is none. We have $T(0,0)=0$ and $T(0,s)=\infty$ for $s>0$. For $j\ge1$ the number $T(j,s)$ is the smaller one of $T(j-1,s)$ and $T(j-1,s-v'_j)+w_j$, where the second one is left out if $s<v'_j$. So each of the $(n+1)(S+1)$ entries needs a bounded number of operations. A finite entry is at most the sum of all weights, and $s\le S\le\frac{n^2}\varepsilon$, so the numbers do not become long. The largest $s$ with $T(n,s)\le W$ is the value wanted. Go back through the table to find the set.
 
   *Step 4.* This set $I$ satisfies $v(I)\ge(1-\varepsilon)\operatorname{opt}$. Let $O$ be a set that fits with $v(O)=\operatorname{opt}$. By the second and the third step
   $$v(I)\ge Kv'(I)\ge Kv'(O)\ge v(O)-nK=\operatorname{opt}-\varepsilon V.$$
@@ -57,3 +57,12 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/Knapsack.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.Knapsack.knapsack
+  scope: '(a) If a finite stack machine computes opt in polynomial time for all inputs in binary form, then P =
+    NP, by the reduction from SUBSET-SUM of the prose. (b) An explicit procedure with the table T(j,s), the way
+    back through it and the four inequalities, for every rational ε with 0 < ε < 1; it makes at most 22·n³/ε additions,
+    subtractions, comparisons and roundings of a quotient of rationals, where the steps and tests of the loop counters
+    of the table are counted too. Not formalised: that all numbers have a length bounded by a polynomial in the
+    length of the input; reading and storing table entries is not counted.'

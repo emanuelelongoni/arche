@@ -126,7 +126,7 @@ $$\bigl|(1-a)(1-d)-bc\bigr|$$
 $$Bx=m-p(x) .$$
 If the determinant of $B$ is not $0$, one can solve for the first $x$. So we look for a point with $x=B^{-1}\bigl(m-p(x)\bigr)$. The right side never leaves a certain disc, wherever $x$ is. So on this disc Brouwer's theorem holds, and *there is a solution for every $m$*. When do two of them belong to the same place on the ring? If one passes from $x$ to $x+k$, then $m$ becomes $m+Bk$. So solutions for $m$ and $m'$ can only be the same place if $m'-m$ is one of the pairs $Bk$. And by these the pairs of whole numbers fall into [as many classes as the determinant of $B$ says](/atom/grp.abelian.index-is-determinant), without its sign. This is the number above. $\square$
 
-If the number is $0$, one can always pull the map so that no point lies on itself. {none} So here four numbers say everything, and [Nielsen's theorem](https://eudml.org/doc/158836) is the first of its kind.
+If the number is $0$, one can always pull the map so that no point lies on itself. {none} So here four numbers say everything, and with [Nielsen's theorem](https://eudml.org/doc/158836) begins a theory that counts the points that a map must leave where they are.
 
 So a ring can keep hold of a point, because it has a hole. And all this time nobody has asked what is in the hole.
 

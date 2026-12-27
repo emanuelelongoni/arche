@@ -193,7 +193,7 @@ const strands = (g, c, from, to, x, y0, y1, bend, seed, wide) => {
     const t = k / M;
     const e = Math.sin(Math.PI * t) ** 2;
     // Even a straight thread leans a little to one side, so that never three go through one point.
-    return mix(x(a), x(to[i]), ease(t)) + gap * e * (i % 2 ? 0.26 : -0.2 + 0.03 * i) + bend * gap * e * (1.1 * Math.sin(TAU * (1.5 * t) + i * 2.4 + seed) + 0.6 * Math.sin(TAU * 2.5 * t + i * 1.3 + seed));
+    return mix(x(a), x(to[i]), ease(t)) + gap * e * 0.24 * Math.sin(i * i * 1.3 + i) + bend * gap * e * (1.1 * Math.sin(TAU * (1.5 * t) + i * 2.4 + seed) + 0.6 * Math.sin(TAU * 2.5 * t + i * 1.3 + seed));
   }));
   const y = (k) => mix(y0, y1, k / M);
   ways.forEach((w) => line(g, w.map((v, k) => [v, y(k)]), c.ink, wide));

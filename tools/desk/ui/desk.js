@@ -53,7 +53,8 @@ function twice(label, sure, act, kind = "button") {
 
 const STANDS = {
   ready: ["To read", (t) => t.ready && t.standing === "open", "Finished, and read by Astra. They wait for you alone."],
-  waiting: ["Before Astra", (t) => !t.ready && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
+  waiting: ["Before Astra", (t) => !t.ready && !t.draft && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
+  writing: ["In progress", (t) => t.draft && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
   back: ["Sent back", (t) => t.standing === "back", "Your comments are with Claude. A text comes back to you when each has an answer."],
   approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
   rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
@@ -112,6 +113,7 @@ function stand(t) {
   if (t.standing === "rejected") return "Rejected";
   if (open) return `${many(open, "comment")}, not sent back yet`;
   if (settled) return "Changed after your comments";
+  if (t.draft) return "Still being written";
   return t.ready ? "" : { unread: "Not read by Astra", reading: "Astra is reading it", talk: "Astra and Claude discuss it", changed: "Changed since Astra read it" }[t.review] ?? `${many(t.left, "claim")} without a certificate`;
 }
 
@@ -125,11 +127,12 @@ function review() {
   return [
     h("h1", {}, "Review"),
     h("p.lead", {}, STANDS[picked][2]),
+    S.job.out?.length > 0 && h("p.small", { style: "margin-top:14px" }, `Left out for now, because the site does not build with it: ${S.job.out.map((p) => p.title).join("; ")}.`),
     h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; draw(); } }, name, h("i", {}, n(those(key).length))))),
     some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
       h("header", {}, h("h2", {}, subject), h("p.small", {}, many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
       h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, stand(t) || KIND[t.kind])))])))))
-      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
   ];
 }
 
@@ -139,13 +142,13 @@ const paragraph = (p) => h("p.change", {}, p.map(([how, words]) => (how === "=" 
 function fixes(title, texts) {
   return [...Map.groupBy(texts, (t) => t.group)].map(([subject, own]) => h("section.group", {},
     h("header", {}, h("h2", {}, subject), h("p.small", {}, `${many(own.length, "correction")} to what is online`),
-      picked === "ready" && own.length > 1 && own.every((t) => !t.comments.some((c) => c.open)) && twice(`Approve all ${own.length}`, "Sure? All of them", async () => { if (await send("verdict", { ids: own.map((t) => t.id), verdict: "approve" })) say(`${many(own.length, "correction")} approved.`); })),
+      picked === "ready" && own.length > 1 && own.every((t) => !t.comments.some((c) => c.open)) && twice(`Approve all ${own.length}`, "Sure? All of them", async () => { if (await send("verdict", { texts: own.map(({ id, mark }) => ({ id, mark })), verdict: "approve" })) say(`${many(own.length, "correction")} approved.`); })),
     h("div", {}, own.map((t) => h("article.fix", {},
       h("a.text__title", { href: t.path }, rich(t.title)),
       t.changes.length ? t.changes.slice(0, 6).map(paragraph) : h("p.small", {}, "Only links or marks changed, no words."),
       t.changes.length > 6 && h("details", {}, h("summary.plain", { style: "margin-top:10px" }, many(t.changes.length - 6, "more change")), t.changes.slice(6).map(paragraph)),
       h("div.fix__acts", {},
-        t.standing === "open" && !t.comments.some((c) => c.open) && h("button.button", { async onclick() { if (await send("verdict", { ids: [t.id], verdict: "approve" })) say("Approved."); } }, "Approve"),
+        t.standing === "open" && !t.comments.some((c) => c.open) && h("button.button", { async onclick() { if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved."); } }, "Approve"),
         h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
 }
 
@@ -283,6 +286,21 @@ addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.class
 addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dropping"); bring(e.dataTransfer.files[0]); });
 
 
+/** What the desk fetches, and when. */
+function fetching() {
+  const box = $("hand"), { job } = S;
+  box.replaceChildren(
+    h("h2", {}, "What is new"),
+    h("p", { style: "margin-top:12px" }, job.auto ? "While the desk is open, it looks every ten minutes for what the threads have pushed, and builds the site again in the background. You can go on reading." : "The desk fetches only when you ask it to."),
+    job.step && h("p.small", { style: "margin-top:12px" }, `Now: ${job.step}. ${job.detail ?? ""}`),
+    h("div.row", { style: "margin-top:22px" },
+      h("button.button.button--main", { disabled: !!job.step, onclick() { send("refresh"); box.close(); } }, "Fetch now"),
+      h("button.plain", { onclick() { send("auto", { on: !job.auto }); box.close(); } }, job.auto ? "Only when I ask" : "Do it by itself"),
+      h("button.plain", { onclick: () => box.close(), style: "margin-left:auto" }, "Close")));
+  box.showModal();
+}
+
+
 // ---- drawing ----
 
 const VIEWS = { today, review, project, online };
@@ -302,21 +320,26 @@ function draw() {
   if (typing) { const box = $("view").querySelector("textarea"); box?.focus(); box?.setSelectionRange(...typing); }
   const waiting = Object.values(S.hand.names).reduce((sum, x) => sum + x.length, 0);
   $("end").replaceChildren(
-    ...(S.job.step ? [] : [h("button.small", { title: "Fetch what was written since, and build the site again. About three minutes.", onclick: () => send("refresh") }, S.at ? `Fetched ${ago(S.at)}` : "Fetch everything")]),
+    h("button.small", { onclick: fetching }, S.job.step ? "Fetching" : S.job.at || S.at ? `Fetched ${ago(S.job.at ?? S.at)}` : "Fetch everything"),
     h("button.button", { onclick: hand }, waiting ? `Hand to Claude (${waiting})` : "Hand to Claude"));
   working(S.job);
 }
 function working(job) {
   const line = $("job");
-  line.hidden = !job.step && !job.failed;
-  if (job.step) line.replaceChildren(`${job.step} `, h("b", {}, job.detail ?? ""), S?.at ? " You can go on here; the pages come back when it is done." : " The first time takes some minutes.");
+  // A site that can be read needs no announcement that the next one is being built.
+  const first = job.step && !job.up;
+  line.hidden = !first && !job.failed;
+  if (first) line.replaceChildren(`${job.step} `, h("b", {}, job.detail ?? ""), " The first time takes some minutes.");
   else if (job.failed) line.replaceChildren(h("details", {}, h("summary", {}, "Fetching what is new did not work. You see the last site that did. Why?"), h("pre", {}, job.failed)));
 }
 async function load() {
   const res = await fetch("/_desk/api/state").catch(() => null);
   if (!res?.ok) return;
+  const before = S && new Map(S.texts.map((t) => [t.id, t.mark]));
   S = await res.json();
   draw();
+  const fresh = before?.size ? S.texts.filter((t) => !before.has(t.id)).length : 0, changed = before ? S.texts.filter((t) => before.has(t.id) && before.get(t.id) !== t.mark).length : 0;
+  if (fresh || changed) say(`Fetched: ${[fresh && many(fresh, "new text"), changed && `${changed} changed`].filter(Boolean).join(", ")}`);
 }
 
 addEventListener("hashchange", () => { draw(); scrollTo(0, 0); $("view").focus({ preventScroll: true }); });
@@ -327,7 +350,7 @@ events.addEventListener("job", (e) => {
   if (!S) return;
   S.job = job;
   working(job);
-  if (!!was !== !!job.step) draw();
+  if (!!was !== !!job.step || S.job.at !== job.at) draw();
 });
 events.onerror = () => say("The desk is closed. Start it again to go on.");
 addEventListener("pageshow", (e) => { if (e.persisted) load(); });

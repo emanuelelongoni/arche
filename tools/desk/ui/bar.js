@@ -2,6 +2,7 @@
 // and the next one. It lives outside <body>, in a shadow root, so that neither the page nor the bar disturbs the other.
 (() => {
   if (window.top !== window || customElements.get("arche-desk")) return;
+  const MADE = document.currentScript.dataset.made; // which site this page came from
   const CSS = `
     :host { all: initial; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; font: 400 16px/1.45 DeskSerif, Georgia, serif; color: #15241B; -webkit-font-smoothing: antialiased; }
     * { box-sizing: border-box; margin: 0; }
@@ -141,6 +142,7 @@
       this.panel = null; // "comments", "changes" or null
       this.draft = null; // the comment that is being written: {spot, words, name?}
       this.path = here();
+      this.mark = null;
       this.small = localStorage.getItem("desk:small") === "1";
       const last = sessionStorage.getItem("desk:last");
       sessionStorage.removeItem("desk:last");
@@ -163,6 +165,10 @@
       const page = await fetch(`/_desk/api/page?path=${encodeURIComponent(path)}`).then((r) => r.json()).catch(() => null);
       if (!page || path !== this.path) return;
       this.page = page;
+      // The site was exchanged between this page and its bar: what is on the screen may be older than what the desk says.
+      if (this.mark === null && page.made !== MADE && !this.asked) { this.asked = true; if (sessionStorage.getItem("desk:again") !== page.made) { sessionStorage.setItem("desk:again", page.made); return location.reload(); } }
+      this.asked = true;
+      this.mark ??= page.text?.mark ?? null; // the version that is on the screen
       // Words that were not kept, because the page was left or loaded again, come back.
       const kept = !this.draft && localStorage.getItem(`desk:draft:${path}`);
       if (kept) this.draft = JSON.parse(kept);
@@ -172,6 +178,7 @@
     moved() {
       if (here() !== this.path) {
         this.path = here();
+        this.mark = null;
         // Only a page that is loaded afresh gets the clock of the stories to come.
         if (this.path.startsWith("/day/") && !window.__later) return location.reload();
         this.panel = null;
@@ -200,7 +207,7 @@
 
     async verdict(what) {
       const { text, next } = this.page;
-      if (!(await this.send("verdict", { ids: [text.id], verdict: what }))) return;
+      if (!(await this.send("verdict", { texts: [{ id: text.id, mark: this.mark }], verdict: what }))) return;
       const words = { approve: "Approved", back: "Sent back", reject: "Rejected" }[what] + `: ${clip(text.title, 60)}`;
       if (!next) return this.undoable({ id: text.id, words: `${words}. That was the last one.` });
       sessionStorage.setItem("desk:last", JSON.stringify({ id: text.id, words }));
@@ -218,16 +225,17 @@
       const go = (to, sign, name, key) => h("button.icon", { disabled: !to, title: to ? `${name}: ${to.title} (${key})` : `No ${name.toLowerCase()} text`, "aria-label": `${name} text`, onclick: () => { location.href = to.path; } }, sign);
       let judge = [];
       if (text) {
-        const decided = text.standing !== "open";
+        const decided = text.standing !== "open", old = text.mark !== this.mark;
         judge = [
           h("span.line"),
           decided && h("button.word", { onclick: () => this.send("undo", { ids: [text.id] }) }, "Undo"),
           !decided && open > 0 && h("button.word.back", { title: "⌥B", onclick: () => this.verdict("back") }, "Send back", h("span.long", {}, ` with ${many(open, "comment")}`)),
-          !decided && h("button.word.main", { disabled: open > 0, title: open ? "A comment asks for a change, so this text cannot be approved now. Send it back, or delete the comment." : "⌥A", onclick: () => this.verdict("approve") }, "Approve"),
+          !decided && old && h("button.word.main", { title: "This text changed after you opened it", onclick: () => location.reload() }, "Load the new version"),
+          !decided && !old && !text.draft && h("button.word.main", { disabled: open > 0, title: open ? "A comment asks for a change, so this text cannot be approved now. Send it back, or delete the comment." : "⌥A", onclick: () => this.verdict("approve") }, "Approve"),
         ];
       }
       const stands = text && ({ approved: "Approved", back: `Sent back with ${many(open, "comment")}`, rejected: "Rejected" }[text.standing]
-        ?? `${text.changes ? "Correction to what is online" : text.ready ? "Read by Astra" : "Not settled by Astra yet"} · ${left} left`);
+        ?? `${text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.ready ? "Read by Astra" : "Not settled by Astra yet"} · ${left} left`);
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
         text?.changes && h("button.word", { "aria-expanded": String(this.panel === "changes"), onclick: () => this.show("changes") }, "Changes"),
@@ -275,7 +283,7 @@
       const ok = h("button.go", { disabled: !box.value.trim(), title: "⌘ Enter", onclick: async () => {
         ok.disabled = true;
         const name = d.name ?? `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-        if (!(await this.send("comment", { name, words: box.value, text: this.page.text?.id ?? null, path: this.path, title: this.page.text?.title ?? document.title, spot: d.spot }))) { ok.disabled = false; return; }
+        if (!(await this.send("comment", { name, words: box.value, text: this.page.text?.id ?? null, mark: this.mark, path: this.path, title: this.page.text?.title ?? document.title, spot: d.spot }))) { ok.disabled = false; return; }
         localStorage.removeItem(`desk:draft:${this.path}`);
         this.draft = null;
         this.panel = "comments";
@@ -365,7 +373,7 @@
       const at = document.activeElement;
       if (this.draft || at?.matches?.("textarea, input, select, math-field, [contenteditable=true]")) return;
       const { text, next, before } = this.page, open = this.open.length, free = text?.standing === "open";
-      const act = { KeyC: () => this.point(), KeyA: free && !open && (() => this.verdict("approve")), KeyB: free && open && (() => this.verdict("back")), ArrowRight: next && (() => { location.href = next.path; }), ArrowLeft: before && (() => { location.href = before.path; }) }[e.code];
+      const act = { KeyC: () => this.point(), KeyA: free && !open && !text.draft && (() => this.verdict("approve")), KeyB: free && open && (() => this.verdict("back")), ArrowRight: next && (() => { location.href = next.path; }), ArrowLeft: before && (() => { location.href = before.path; }) }[e.code];
       if (!act) return;
       e.preventDefault();
       e.stopPropagation();

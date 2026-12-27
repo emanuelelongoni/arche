@@ -5,12 +5,18 @@ status: draft
 commission: the reading "when-family-give-every-vector" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.basis.one-name/checks/
 mathematics: dev.lin.bases.basis.one-name/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
 What is $0^2 + 1^2 + 2^2 + \dots + 99^2$? There are a hundred numbers to add, and no shortcut is in sight.
 
 Now look at Pascal's triangle instead. There such sums are easy: [the numbers of a column, added from the top, give the number one step down and to the right of the last one][^pascal]. For example $\binom02 + \binom12 + \dots + \binom{99}2 = \binom{100}3$.
+
+:::aloud
+$\binom nk$ | n choose k
+$\binom{100}3$ | a hundred choose three
+:::
 
 [^pascal]: ![pascal]
   Pascal's triangle, with $\binom nk$ in the row $n$ and the column $k$. The shaded numbers add up to the one in the circle, $1 + 3 + 6 + 10 = 20$. Each number is the sum of the one above it and the left neighbour of that one, so in the next column the column before is added up, step by step.
@@ -54,6 +60,8 @@ We have shown one direction. For the other, if each vector has exactly one name,
 
 The empty family is allowed too. Its only combination is the empty sum, which is $0$. So it is a basis of the space $\{0\}$.
 
+::live lin-bases/own-names
+
 ::drills names
 
 ## What makes a name ambiguous?
@@ -74,11 +82,18 @@ In a dependent family, is every vector a combination of the others?
 In $(1, 0), (0, 1), (0, 2)$ the last vector is twice the second, so the family is dependent. But $(1, 0)$ is not a combination of the other two. The relation is $0 \cdot (1, 0) + 2 \cdot (0, 1) - 1 \cdot (0, 2) = 0$. Only the vectors that really occur in a relation can be reached from the others.
 :::
 
+::live lin-bases/own-names show=needed
+
 ## Names can be added
 
 Let $K$ be the field of scalars. The names themselves form a vector space. It consists of all choices of numbers $c = (c_i)$ in $K$ with only finitely many $c_i \neq 0$, and we write $K^{(I)}$ for it. If the family has $n$ members, this is $K^n$. To each name belongs the vector that it names:
 
 $$S(c) = \sum c_i b_i .$$
+
+:::aloud
+$\sum c_i b_i$ | the sum of the c i b i
+$K^{(I)}$ | K to the I, in brackets
+:::
 
 :::atom lin.bases.coordinate-map | A basis makes a space a copy of a space of coordinates
 The map $S : K^{(I)} \to V$ is linear. It is injective if and only if the family is independent, and surjective if and only if the family spans $V$. So the family is a basis if and only if $S$ is an isomorphism. Then the way back sends each vector to its coordinates.
@@ -120,6 +135,12 @@ How does one find the coordinates in the new basis? Write the values $p(0), p(1)
   The squares and their differences. On the left edge stand $0$, $1$, $2$, and $x^2 = 0 \cdot \binom x0 + 1 \cdot \binom x1 + 2 \cdot \binom x2$.
 
 Why? Let $p = c_0\binom x0 + c_1\binom x1 + c_2\binom x2 + \dots$. At $x = 0$ all of these are $0$ except the first, so $p(0) = c_0$. Now $\Delta$ is linear, and it sends constants to $0$. So $\Delta p = c_1\binom x0 + c_2\binom x1 + \dots$, and so $(\Delta p)(0) = c_1$. And so on.
+
+:::aloud
+$\Delta p$ | delta p
+:::
+
+::live lin-bases/difference-table
 
 :::pause
 Another map, another good basis. For the derivative, find polynomials $q_0, q_1, q_2, \dots$ over the rational numbers, one of each degree, with $q_0 = 1$, $q_k' = q_{k-1}$, and $q_k(0) = 0$ for $k \ge 1$. What are the coordinates of $p$ in this basis?

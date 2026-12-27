@@ -5,6 +5,7 @@ status: draft
 commission: the reading "make-it-zero" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.quotient.make-it-zero/checks/
 mathematics: dev.lin.spaces.quotient.make-it-zero/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -16,6 +17,8 @@ A cube has eight corners. You see seven: [six in a hexagon, and one in the middl
   The cube, seen along its diagonal. A corner is named by its three coordinates. Two corners have the same place in the middle.
 
 What has become of space? Every line in the direction of sight has shrunk to one point. The whole line through $(0, 0, 0)$ and $(1, 1, 1)$ is now the point in the middle, and we call it zero.
+
+::live lin-spaces/sight
 
 :::write guess line
 Somebody shows you two points of the picture, but not from which points of space they come. Can you still add them? Guess in one line.
@@ -39,6 +42,11 @@ Let $W$ be a subspace of a vector space $V$. The *coset* of $v$ is the set $v + 
 $$\begin{aligned} (v + W) + (v' + W) &= (v + v') + W, \\ r(v + W) &= rv + W . \end{aligned}$$
 
 Its zero is the coset $0 + W = W$.
+:::
+
+:::aloud
+$v + W$ | v plus W, or: the coset of v
+$V/W$ | V modulo W, or: V mod W
 :::
 
 :::atom lin.spaces.quotient-operations | Cosets can be added and scaled
@@ -71,6 +79,11 @@ A linear map makes sense on the quotient exactly when it does not notice $W$, th
 Let $T : V \to Y$ be a linear map with $T(w) = 0$ for all $w$ in $W$. Then [there is exactly one linear map $\bar T : V/W \to Y$ with $\bar T \circ \pi = T$][^factor]. It is given by $\bar T(v + W) = T(v)$. It has the same image as $T$, and its kernel consists of the cosets $v + W$ with $v$ in $\ker T$.
 :::
 
+:::aloud
+$\bar T$ | T bar
+$\bar T \circ \pi$ | T bar after pi
+:::
+
 [^factor]: ![factor]
   Both ways from $V$ to $Y$ give the same result.
 
@@ -82,6 +95,8 @@ Read the statement from the right to the left too. If $S$ is any linear map on $
 
 *For the hikers.* A linear expression $ax + by + cz$ changes by $(a + b + c)\,t$ if the level moves by $t$. So it makes sense for them exactly when $a + b + c = 0$.
 
+::live lin-spaces/sight show=measure
+
 ## Making the kernel zero
 
 Now take for $W$ the whole kernel of $T$. What does $\bar T$ send to zero? The cosets of the vectors in $\ker T$, and there is only one such coset, zero itself. A linear map that sends only zero to zero is [injective](/read/dev.lin.spaces.solutions.one-and-all).
@@ -91,6 +106,10 @@ Let $T : V \to Y$ be linear. Then $v + \ker T \mapsto T(v)$ is an *isomorphism*,
 :::
 
 If there is an isomorphism between two spaces, we call one a *copy* of the other, and write $V \cong Y$.
+
+:::aloud
+$V \cong Y$ | V is isomorphic to Y
+:::
 
 You have seen these cosets. They are the sets of solutions: $v_0 + \ker T$ is the set of all solutions of $T(v) = b$, if $v_0$ is one of them. So the statement says that the right sides $b$ that have solutions, and their sets of solutions, are [two names for the same thing][^fibres]. They can even be added in the same way.
 

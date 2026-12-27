@@ -1,0 +1,48 @@
+# One statement, and its proof by one subtraction, said in five settings. What changes stands in bold.
+steps:
+- Subtract
+- Add
+worlds:
+- name: For a linear map
+  says: 'Let $T : V \to Y$ be **a linear map**, and let $T(v_0) = b$.
+
+
+    > The solutions of **$T(v) = b$** are exactly **$v_0 + k$ with $T(k) = 0$**.'
+  proof:
+  - 'If $v$ is a solution, let $k = v - v_0$. Then **$T(k) = T(v) - T(v_0) = b - b = 0$**.'
+  - 'If $T(k) = 0$, then **$T(v_0 + k) = b + 0 = b$**.'
+- name: Lists with a rule
+  says: 'Consider lists of numbers with the rule **$a_{n+1} = 2a_n - 100$**, and let $u$ be one of them.
+
+
+    > The lists with this rule are exactly **$u + k$, where $k$ is a list that doubles, $k_{n+1} = 2k_n$**.'
+  so: 'For $u$ one can take $100, 100, 100, \dots$'
+  proof:
+  - 'If $a$ has the rule, let $k = a - u$. Then **$k_{n+1} = (2a_n - 100) - (2u_n - 100) = 2k_n$**.'
+  - 'If $k$ doubles, then **$u_{n+1} + k_{n+1} = (2u_n - 100) + 2k_n = 2(u_n + k_n) - 100$**.'
+- name: Systems of equations
+  says: 'Let $A$ be **a table of coefficients**, and let $x_0$ be a solution of $Ax = b$.
+
+
+    > The solutions of **$Ax = b$** are exactly **$x_0 + k$, where $k$ solves the system with zeros on the right**.'
+  proof:
+  - 'If $x$ is a solution, let $k = x - x_0$. In every equation **the left sides are subtracted, and so are the right sides, and $0$ is left**.'
+  - 'If $k$ solves the system with zeros, then in every equation **the left side for $x_0 + k$ is the one for $x_0$ plus $0$**.'
+- name: Functions with a given derivative
+  says: 'Let $g$ be a function on the line, and let $f_0$ be **a function with the derivative $g$**.
+
+
+    > The functions with **the derivative $g$** are exactly **$f_0 + k$ with $k'' = 0$**.'
+  so: 'On the whole line the functions $k$ are the constants. This is the famous $+\,C$.'
+  proof:
+  - 'If $f'' = g$, let $k = f - f_0$. Then **$k'' = g - g = 0$**.'
+  - 'If $k'' = 0$, then **$(f_0 + k)'' = g + 0 = g$**.'
+- name: Hours of a clock
+  says: 'Let $a$ be a whole number, and let $x_0$ be **an hour with $a \cdot x_0 = b$ on a clock with $n$ hours**.
+
+
+    > The hours with **$a \cdot x = b$** are exactly **$x_0 + k$ with $a \cdot k = 0$**.'
+  so: 'Only sums and differences are used. So the same holds for every map between commutative groups that respects sums.'
+  proof:
+  - 'If $a \cdot x = b$, let $k = x - x_0$. Then **$a \cdot k = b - b = 0$**.'
+  - 'If $a \cdot k = 0$, then **$a \cdot (x_0 + k) = b + 0 = b$**.'

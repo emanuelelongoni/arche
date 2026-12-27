@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-there-always-basis" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.existence.always-a-basis/checks/
 mathematics: dev.lin.bases.existence.always-a-basis/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -25,6 +26,8 @@ If all sequences together have a basis, could somebody write it down? Guess, and
 Begin with something easy. Somebody gives you finitely many vectors $v_1, \dots, v_n$ that [span a space](/read/dev.lin.spaces.span.what-is-reached), and perhaps there are too many of them. Go through the list from the left. If a vector can already be reached from the ones before it, that is, if it is a combination of them, leave it out. If it is new, keep it. (From no vectors at all one reaches only $0$.)
 
 For example, in the space of all triples of rational numbers take the list $(1, 0, 1)$, $(2, 0, 2)$, $(0, 1, 1)$, $(1, 1, 2)$, $(0, 0, 1)$. The second vector is twice the first. The fourth is the sum of the first and the third. So [the first, the third and the fifth are kept][^kept].
+
+::live lin-bases/keep-new
 
 [^kept]: ![kept]
   Read from the left. Dark: new, and kept. Hollow: reached already, and left out.
@@ -49,6 +52,11 @@ For all sequences there is no finite list to go through. So let us ask what we a
 
 :::atom lin.coords.adjoin | Adding a vector to an independent set
 Let $J$ be independent, and let $v$ be a vector that is not in $J$. Then $J \cup \{v\}$ is independent if and only if $v$ cannot be reached from $J$.
+:::
+
+:::aloud
+$J \cup \{v\}$ | J together with v
+$J_0 \subseteq J_1$ | J nought is contained in J one
 :::
 
 For suppose there is a relation in $J \cup \{v\}$. If $v$ did not occur in it, it would be a relation in $J$. So $v$ occurs with a number $c \neq 0$. Divide by $c$, and $v$ is reached from $J$. Conversely, if $v$ is reached from $J$, then $J \cup \{v\}$ contains a vector that is a combination of others, and so it is dependent.

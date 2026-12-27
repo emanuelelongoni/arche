@@ -5,6 +5,7 @@ status: draft
 commission: the reading "one-solution-gives-all" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.solutions.one-and-all/checks/
 mathematics: dev.lin.spaces.solutions.one-and-all/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,6 +32,8 @@ The catch has disappeared. The difference from $100$ just doubles. If it is $c$ 
 
 $$a_n = 100 + c \cdot 2^n .$$
 
+::live lin-spaces/pond
+
 We found one list by luck, and this gave us all the others. What did we use about the rule? Let us write it so that everything that depends on the list stands on the left: $a_{n+1} - 2a_n = -100$. To a list $a$ belongs a new list $T(a)$, with $a_{n+1} - 2a_n$ at the place $n$. This $T$ is a [linear map][^linear] from the space of all lists to itself. (Negative numbers are allowed in a list, even if a pond has no use for them.) We ask for all $a$ with $T(a) = b$, where $b$ is the list $-100, -100, \dots$.
 
 [^linear]: It respects sums and multiples, $T(v + w) = T(v) + T(w)$ and $T(rv) = rT(v)$. Lists of numbers form a [vector space](/read/dev.lin.spaces.laws.adding-and-scaling).
@@ -42,6 +45,11 @@ The *kernel* of $T$ is the set $\ker T$ of all $v$ in $V$ with $T(v) = 0$. The *
 :::
 
 They are subspaces because $T$ respects sums and multiples: from $T(v) = 0$ and $T(w) = 0$ follows $T(v + w) = 0$, and $T(v) + T(w)$ is again a value, that of $v + w$.
+
+:::aloud
+$\ker T$ | the kernel of T
+$v_0 + k$ | v nought plus k
+:::
 
 :::atom lin.spaces.solutions | One solution gives all
 Let $T(v_0) = b$. Then the solutions of $T(v) = b$ are exactly the vectors $v_0 + k$ with $k$ in $\ker T$.
@@ -78,11 +86,21 @@ The kernel consists of the functions with derivative $0$ on this set. Such a fun
 [^clock]: ![clock]
   Light: the hours with $4x = 0$. Dark: those with $4x = 8$. Hollow: neither. Turn by two hours, and the first become the second.
 
+::live lin-spaces/clock
+
+Each time it is one statement, with one proof.
+
+::worlds statement
+
+::worlds proof
+
 ::drills elsewhere
 
 ## Every solution can be the first
 
 The list $100, 100, \dots$ helped us because it was easy to find. It has no other privilege. If you start from $101, 102, 104, \dots$, you find the same solutions, for the kernel is the same.
+
+::live lin-spaces/pond show=first
 
 If $b \neq 0$, the solutions do not form a subspace. They do not contain $0$. But adding is still useful, across equations: from $T(v) = b$ and $T(v') = b'$ follows $T(v + v') = b + b'$. If a right side is a sum, one may look for a solution for each part, and add what one has found.
 
@@ -112,6 +130,10 @@ Let $V$, $Y$ and $Z$ be vector spaces over a field $K$.
 - Sums and multiples of linear maps $V \to Y$ are linear. So these maps form a vector space themselves.
 - If $T : V \to Y$ and $S : Y \to Z$ are linear, then so is $S \circ T$, first $T$ and then $S$.
 - If a linear map is bijective, then the map backwards is linear.
+:::
+
+:::aloud
+$S \circ T$ | S after T
 :::
 
 The first two are checked in one line each, for example $S(T(v + v')) = S(T(v) + T(v')) = S(T(v)) + S(T(v'))$. *Bijective* means that every $y$ in $Y$ is the value of exactly one $v$. For the last statement let $T(v) = y$ and $T(v') = y'$. Then $T(v + v') = y + y'$, and this says that the way back sends $y + y'$ to $v + v'$. Multiples go in the same way.

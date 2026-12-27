@@ -5,6 +5,7 @@ status: draft
 commission: the reading "matrix-two-bases" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.matrix.two-tables/checks/
 mathematics: dev.lin.bases.matrix.two-tables/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -29,6 +30,11 @@ Let $V$ and $Y$ have finite [bases](/read/dev.lin.bases.basis.one-name), $b_1, \
 
 :::atom lin.bases.matrix | The matrix of a linear map
 The *matrix* of $T$ with respect to the bases $b$ and $c$ has in its $j$-th column the coordinates of $T(b_j)$ in the basis $c$. It has $m$ rows and $n$ columns. We write $[T]_{c,b}$ for it, with the basis of the target first, and $[v]_b$ for the column of the coordinates of $v$ in the basis $b$.
+:::
+
+:::aloud
+$[T]_{c,b}$ | the matrix of T, from b to c
+$[v]_b$ | v in the basis b, or: the coordinates of v in b
 :::
 
 So for the reflection, with $E$ for the standard basis $(1, 0), (0, 1)$ and $B$ for the basis $u, w$, taken on both sides (a number in front of a table multiplies every entry):
@@ -93,6 +99,11 @@ $$P = \begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pmatrix} .$$
 
 What does $P$ do to a column of coordinates? If $v = a\,u + a'\,w$, then $P$ makes of $(a, a')$ the column $a\,(1, 2) + a'\,(2, -1)$, and this is $v$ in old coordinates. So $P$ turns *new names into old names*. That may be surprising, since its columns are the new vectors. But so it must be, for the new name of $u$ is $(1, 0)$, and $P$ sends it to the old name $(1, 2)$. The way back has a matrix too, the inverse $P^{-1}$. It turns old names into new ones.
 
+:::aloud
+$P^{-1}$ | P inverse
+$P^{-1}AP$ | P inverse A P
+:::
+
 :::atom lin.bases.change | Changing the bases
 Let $b$ and $b'$ be finite bases of $V$, and let the columns of $P$ be the coordinates of the $b'_j$ in the basis $b$. In the same way let the columns of $Q$ be the coordinates of the $c'_i$ in $c$, for two finite bases $c$ and $c'$ of $Y$.
 
@@ -107,6 +118,8 @@ $$\begin{aligned} [T]_{E,E} &= \tfrac15 \begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pma
 
 There are the four strange numbers. Nobody had to guess them.
 
+::live lin-bases/own-basis
+
 ::drills change
 
 ## What belongs to the map?
@@ -116,6 +129,8 @@ From now on let the map go from a space to itself, and let us use the same basis
 That there are zeros off the diagonal belongs to the basis: the mirror has such a table and one without zeros. But who reflects twice is back at the beginning: $T \circ T = 1$, where $1$ is the map that changes nothing. So in *every* basis the square of the matrix must be the identity matrix. Calculate it for the strange numbers, and it is.
 
 In general, let $A' = P^{-1}AP$. Then $A'A' = P^{-1}A\,PP^{-1}\,AP = P^{-1}A^2P$. So if $A^2 = 0$, then $A'^2 = 0$, and if $A^2 = A$, then $A'^2 = A'$. *What can be said with the map alone holds in every basis.*
+
+::live lin-bases/own-basis show=square
 
 We can choose the basis. How simple can the matrix become? For the mirror we found a table with zeros off the diagonal. Perhaps one can always do as well, or better, with only $0$ and $1$ on the diagonal.
 

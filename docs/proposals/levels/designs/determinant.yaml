@@ -144,7 +144,7 @@ readings:
     able:
       - compute a determinant by slides, and count the exchanges
       - use the determinant of Vandermonde to prove that a polynomial of degree less than $n$ over a field is known by its values at $n$ different points
-      - pass from a determinant of size $m$ to one of size $n$ when a product is taken in the other order
+      - replace $\det(I_m+AB)$ by $\det(I_n+BA)$
     needs:
       determinant/why-there-only-one-alternating: Slides, and blocks of zeros.
       determinant/what-map-do-to-volume: Products, and comparing two volumes at one basis.
@@ -159,7 +159,7 @@ readings:
       lin.exterior.odd-alternating: Belongs with symplectic, where alternating matrices pair off the vectors.
     leads:
       spectra/what-electricity-know-about-spanning: Let $B$ have a column with $1$ and $-1$ for the ends of each edge of a finite graph, and leave out one row. By Cauchy and Binet $\det(BB^{\mathsf T})$ is a sum with $1$ for each spanning tree and $0$ for other sets of edges.
-      invariant/which-triangles-can-reached: A block of zeros below a square block on the diagonal is an invariant subspace, seen in a matrix.
+      invariant/which-triangles-can-reached: If in a square matrix the whole block below the leading $k$ by $k$ block is zero, the first $k$ basis vectors span an invariant subspace.
     note: >-
       The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. One proof of the determinant of Vandermonde by division uses unique factorisation of polynomials with integer coefficients. The page takes the proof that puts monic polynomials in place of the powers.
       Interpolation is proved on the page: the matrix that sends coefficients to values is the matrix of Vandermonde.
@@ -188,7 +188,7 @@ readings:
     leaves:
       prob.entropy.permanent: A bound for permanents, proved with entropy. It belongs with entropy.
     leads:
-      spectra/what-electricity-know-about-spanning: Spanning trees are easier to count than perfect matchings. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
+      spectra/what-electricity-know-about-spanning: A determinant counts spanning trees in polynomial time. For the exact number of perfect matchings in every graph no polynomial time method is known. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
       counting-means/how-count-overlaps: Put $0$ on the diagonal of a table and $1$ everywhere else. Its permanent counts the ways to hand out $n$ hats so that nobody gets their own. Its determinant is $\pm(n-1)$. So that number of ways is odd exactly if $n$ is even.
     note: >-
       The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way is known to compute exactly the permanent of every matrix of zeros and ones over the integers. It quotes this and proves nothing about it.

@@ -418,12 +418,12 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Opening:* A matrix of size 20 has more than two million million million permutations. A computer that adds a thousand million terms in a second would need about 77 years. Elimination needs less than three thousand multiplications and divisions.
    - *Afterwards the reader can* compute a determinant by slides, and count the exchanges
    - *Afterwards the reader can* use the determinant of Vandermonde to prove that a polynomial of degree less than $n$ over a field is known by its values at $n$ different points
-   - *Afterwards the reader can* pass from a determinant of size $m$ to one of size $n$ when a product is taken in the other order
+   - *Afterwards the reader can* replace $\det(I_m+AB)$ by $\det(I_n+BA)$
    - *Needs* [Why are all volumes multiples of one?](#determinant): Slides, and blocks of zeros.
    - *Needs* [What does a linear map do to every volume?](#determinant): Products, and comparing two volumes at one basis.
    - *Needs* [What does a determinant say where one cannot divide?](#determinant): The adjugate matrix, for changing one column.
    - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Let $B$ have a column with $1$ and $-1$ for the ends of each edge of a finite graph, and leave out one row. By Cauchy and Binet $\det(BB^{\mathsf T})$ is a sum with $1$ for each spanning tree and $0$ for other sets of edges.
-   - *Leads to* [Which triangles can be reached?](#invariant): A block of zeros below a square block on the diagonal is an invariant subspace, seen in a matrix.
+   - *Leads to* [Which triangles can be reached?](#invariant): If in a square matrix the whole block below the leading $k$ by $k$ block is zero, the first $k$ basis vectors span an invariant subspace.
    - *For the writer:* The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. One proof of the determinant of Vandermonde by division uses unique factorisation of polynomials with integer coefficients. The page takes the proof that puts monic polynomials in place of the powers. Interpolation is proved on the page: the matrix that sends coefficients to values is the matrix of Vandermonde.
 6. **What if all the signs are plus?** *(tangent)* **Exists:** `dev.lin.det.permanent.all-signs-plus`. 2 atoms.
    - *Answer:* The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it is still linear in each column, but two equal columns need not make it zero. Over the integers the rule for products can fail, and a slide can change the permanent. For some patterns one can put factors such as $1$ and $i$ on the entries, so that the absolute value of a determinant counts all the same.
@@ -432,7 +432,7 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Afterwards the reader can* say which step of the proofs about determinants fails when the signs are gone
    - *Needs* [Why are all volumes multiples of one?](#determinant): The sum over permutations.
    - *Helped by* [What does a linear map do to every volume?](#determinant): The rule for products, which fails here.
-   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Spanning trees are easier to count than perfect matchings. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): A determinant counts spanning trees in polynomial time. For the exact number of perfect matchings in every graph no polynomial time method is known. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
    - *Leads to* [How does one count what overlaps?](combinatorics.md#counting-means): Put $0$ on the diagonal of a table and $1$ everywhere else. Its permanent counts the ways to hand out $n$ hats so that nobody gets their own. Its determinant is $\pm(n-1)$. So that number of ways is odd exactly if $n$ is even.
    - *For the writer:* The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way is known to compute exactly the permanent of every matrix of zeros and ones over the integers. It quotes this and proves nothing about it.
 

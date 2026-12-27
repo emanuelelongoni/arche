@@ -5,6 +5,7 @@ status: draft
 commission: the reading "arrives-and-dies" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.ends.twice-on-four-hours/checks/
 mathematics: dev.mod.sequences.ends.twice-on-four-hours/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -35,6 +36,12 @@ Two linear maps $A \xrightarrow{f} B \xrightarrow{g} C$ in a row are *exact at $
 A longer sequence of maps is *exact* if it is exact at every place that has an arrow to it and an arrow from it.
 :::
 
+:::aloud
+$\ker f$ | the kernel of f
+$A \xrightarrow{f} B \xrightarrow{g} C$ | f from A to B, then g from B to C
+$f(A) \subseteq \ker g$ | f of A is contained in the kernel of g
+:::
+
 The equation has two halves. "$f(A) \subseteq \ker g$" says that everything that arrives dies. In other words, $g(f(a)) = 0$ for all $a$. "$f(A) \supseteq \ker g$" says that nothing dies except what has arrived.
 
 :::pause
@@ -48,6 +55,8 @@ On the clock with twelve hours $0, 3, 6, 9$ arrive. Multiplication by $4$ kills 
 :::
 
 ::drills middle
+
+::live mod-seq/passes
 
 ## A zero at the end
 
@@ -100,6 +109,8 @@ $$0 \to \mathbb{R} \to S \xrightarrow{\ \frac{d}{dx}\ } S \to 0$$
 is exact. Here a number goes to the constant function with this value.
 
 ::drills ends
+
+::live mod-seq/shadows
 
 ## What exactness is good for
 

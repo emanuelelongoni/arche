@@ -5,6 +5,7 @@ status: draft
 commission: the reading "two-ends-and-a-middle" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.short.lock-and-counter/checks/
 mathematics: dev.mod.sequences.short.lock-and-counter/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -36,6 +37,11 @@ This says that $f$ is injective, that $g$ is surjective, and that $f(A) = \ker g
 [^exact]: A sequence of linear maps is *exact* at a place if what arrives there is exactly what the next map sends to $0$. The modules here may be commutative groups. [More about exactness](/read/dev.mod.sequences.ends.twice-on-four-hours).
 
 For both machines $A = \mathbb{Z}/10$ and $C = \mathbb{Z}/10$. The map $f$ sends $a$ to the position with left digit $a$ and right digit $0$, and $g$ reads the right digit.
+
+:::aloud
+$f(A) = \ker g$ | the image of f is the kernel of g
+$B/N$ | B modulo N
+:::
 
 This is not only an example. Whoever has a submodule $N$ of $B$ has a short exact sequence $0 \to N \to B \to B/N \to 0$. And up to the names of the elements there are no others.
 
@@ -78,6 +84,8 @@ It is false already for four elements. $\mathbb{Z}/4$ and $\mathbb{Z}/2 \oplus \
 Here $A \oplus C$ is the module of all pairs $(a, c)$, added in each component. The lock is $\mathbb{Z}/10 \oplus \mathbb{Z}/10$.
 
 What exactly do the ends not tell? Every position of the counter is known from its two digits. In general choose one element of $B$ over each $c$, that is, one that $g$ sends to $c$. Then every element of $B$ is a chosen one plus some $f(a)$, and in only one way. So as a *set* the middle is always the set of the pairs. The secret is in the addition. Take the positions $07$ and $05$, one over $7$ and one over $5$. The sum of the right digits is $2$. The counter could answer $02$, but it answers $12$. The difference is $10$, which comes from $A$. At school this was called *the carry*.
+
+::live mod-seq/machines
 
 :::pause
 Find the same for $\mathbb{Z}/4$, with $A = \{0, 2\}$ and the remainders modulo $2$ as classes. Choose $0$ over the class of the even numbers and $1$ over the class of the odd ones. When is there a carry?
@@ -122,6 +130,8 @@ Conversely one can join two short sequences if the right end of the first is the
 For vector spaces the same is true with dimensions, and with sums in place of products. For the sequence $0 \to \ker f \to V \to W \to W/f(V) \to 0$ of a linear map between spaces of finite dimension it gives a formula that you may know: $\dim V - \dim W = \dim \ker f - \dim W/f(V)$. *Each of the two numbers on the right may change with $f$, but their difference does not.*
 
 ::drills cut
+
+::live mod-seq/between
 
 ## What to take with you
 

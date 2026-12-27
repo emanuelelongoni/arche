@@ -4,12 +4,15 @@ title: What does it mean that a ring acts?
 status: draft
 commission: the reading "what-is-a-ring" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
 mathematics: dev.mod.first.action.what-a-ring-does/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
 Think of a point with whole coordinates. Mine is $(3, 1)$. Turn it to the left by a quarter about $(0,0)$, which takes $(x, y)$ to $(-y, x)$, and add the result to the point you had: $(3, 1) + (-1, 3) = (2, 4)$. Do the same with $(2, 4)$, and you get $(-2, 6)$.
 
 I do not know which point you took. But I know that after two steps you have twice its quarter turn. And if you go on, then after eight steps [you have your own point again][^spiral], sixteen times as far out.
+
+::live mod-first/spiral
 
 [^spiral]: ![spiral]
   Eight steps from the point $(1, 0)$. The last one ends at $(16, 0)$.
@@ -65,6 +68,11 @@ Let $A$ be an abelian group. The additive maps from $A$ to $A$, with $f + g$ and
 $$f(g + h) = fg + fh , \qquad (f + g)h = fh + gh .$$
 
 This system is written $\operatorname{End}(A)$. In it a whole number $n$ stands for $1 + \cdots + 1$ with $n$ terms, the map $a \mapsto na$, and $-n$ for its negative.
+:::
+
+:::aloud
+$fg$ | f after g
+$\operatorname{End}(A)$ | the endomorphisms of A
 :::
 
 These rules are all that one needs to multiply out brackets. So whatever we derive from them holds wherever they hold, whether or not we see any maps, and the list deserves a name.
@@ -185,6 +193,8 @@ is another square root of $-1$, except that $k = 0$ gives $T$ again. For smaller
 
 ::drills ways
 
+::live mod-first/turns
+
 :::recall guess
 This was your guess. Which ring surprised you?
 :::
@@ -210,6 +220,8 @@ For the integers a submodule is just a *subgroup*, a part that contains $0$ and 
 A map between two $R$-modules should respect what one can do there. It is called *linear* if $f(a + b) = f(a) + f(b)$ and $f(ra) = rf(a)$. The second condition says that it makes no difference whether the ring acts before $f$ or after it. For $\mathbb{Z}$-modules it follows from the first: every additive map is $\mathbb{Z}$-linear. For additive maps from $\mathbb{Z}^2$ to itself, with $i$ acting as $T$, it says that $fT = Tf$.
 
 ::drills sees
+
+::live mod-first/generates
 
 ## On which side do the scalars stand?
 

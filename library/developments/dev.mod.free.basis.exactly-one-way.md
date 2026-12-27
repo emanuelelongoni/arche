@@ -4,6 +4,7 @@ title: When does a module have a basis?
 status: draft
 commission: the reading "what-ring-has-a-basis" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
 mathematics: dev.mod.free.basis.exactly-one-way/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,6 +45,8 @@ A basis is a choice. The points of the plane with whole coordinates have the bas
   The combinations of two elements are the corners of a mesh. On the left every point is a corner. On the right the hollow points are not. The arrows are the two elements.
 
 ::drills which-bases
+
+::live mod-free/mesh
 
 ## The step that divides
 
@@ -110,6 +113,11 @@ A name is a pair $(a, b)$ of coefficients, and it belongs to the number $2a + 3b
 
 This works for every module $M$ and every family $(x_i)$ that generates it. Write $R^{(I)}$ for the direct sum of copies of $R$, one for each $i$ in $I$. It is free, with a basis of elements $e_i$. As a basis can be sent anywhere, there is a linear map from it to $M$ that sends each $e_i$ to $x_i$, and its kernel $K$ consists of the coefficients of all combinations that are $0$. They are called the *relations* between the $x_i$.
 
+:::aloud
+$R^{(I)}$ | the direct sum of copies of R, one for each i in I
+$\sum c_ix_i$ | the sum of the c i times x i
+:::
+
 :::atom mod.first.presented | Generators and relations
 Let $(x_i)$ be a family that generates $M$, and let $K$ be the submodule of its relations in $R^{(I)}$.
 
@@ -133,6 +141,8 @@ By (b) there is a linear map to $\mathbb{Z}$ with $x \mapsto 3$ and $y \mapsto 2
 :::
 
 ::drills relations
+
+::live mod-free/relation
 
 ## Which rings give every module a basis?
 

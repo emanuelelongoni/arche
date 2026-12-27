@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Write it as a map'
+  ask: 'How does the rule "at a junction nothing piles up" become a question about a linear map?'
+  say: 'Give each wire a direction. Send a current $1$ in a wire to its end minus its beginning, and extend this linearly. The result says how much piles up at each junction. The currents that obey the rule are those that this map sends to $0$, its kernel.'
+- part: 'Arrives and dies, but not exactly'
+  ask: 'In a complex two arrows in a row give $0$. What does the homology at a place measure?'
+  say: 'What arrives dies in the next step, but more may die. The homology is what dies, modulo what arrives. It has only the element $0$ exactly if the sequence is exact there. Otherwise it does not only say that something is left, but what.'
+- part: 'Count'
+  ask: 'A network has $V$ junctions, $E$ wires and $c$ pieces, all finite in number. How many currents can one choose freely, and why?'
+  say: 'The junctions modulo what arrives have the dimension $c$, for two junctions count as the same if one can go from one to the other. So what arrives has the dimension $V - c$. The space of all currents has the dimension $E$, so $E - (V - c)$ is left for the currents that pile up nowhere.'
+- part: 'Which wires may one choose?'
+  ask: 'In which wires of a network in one piece may one choose the currents freely, so that all others are decided?'
+  say: 'Remove wires as long as the network stays in one piece. In the end a tree is left, and in the removed wires one may choose. Two currents that agree there differ by a current in the tree alone. A tree has no loop, so this difference is $0$.'

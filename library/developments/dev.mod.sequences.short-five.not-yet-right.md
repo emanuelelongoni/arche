@@ -5,6 +5,7 @@ status: draft
 commission: the reading "first-chase" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.short-five.not-yet-right/checks/
 mathematics: dev.mod.sequences.short-five.not-yet-right/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -38,6 +39,11 @@ A diagram of maps *commutes* if any two ways along the arrows from one module to
 :::
 
 There are two squares. That the left one commutes says $\beta(f(a)) = f'(\alpha(a))$: whether one goes first right and then down, or first down and then right, one arrives at the same element. The right one says $\gamma(g(b)) = g'(\beta(b))$.
+
+:::aloud
+$f'(\alpha(a))$ | f prime of alpha of a
+$\gamma(g(b))$ | gamma of g of b
+:::
 
 :::pause
 Fill in the opening: which are $A$, $B$, $C$, and which are $\alpha$, $\beta$, $\gamma$? Take real numbers. What do the two squares say?
@@ -101,6 +107,8 @@ So $\beta$ must be bijective, whatever the "$5$" of the map may be. The map of t
 
 ::drills chase
 
+::live mod-seq/repair
+
 ## What the ends do not say
 
 It is tempting to say: "The middle map is determined by the outer ones." It is not.
@@ -119,6 +127,8 @@ By the theorem it would be an isomorphism. But [the two groups are not isomorphi
 So the theorem speaks of a $\beta$ that is given. It says: if $\alpha$ and $\gamma$ are both injective, then so is $\beta$, and in the same way for surjective and bijective. The converse is false, as you will see in the first problem.
 
 ::drills ladder
+
+::live mod-seq/middle
 
 ## What to take with you
 

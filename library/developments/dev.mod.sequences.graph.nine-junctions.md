@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-is-left-over" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.graph.nine-junctions/checks/
 mathematics: dev.mod.sequences.graph.nine-junctions/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -54,6 +55,11 @@ The *homology* at $C_n$ is the quotient $H_n = \ker d_n / d_{n+1}(C_{n+1})$.
 
 [^module]: Here one may think of vector spaces. A module is the same with coefficients from a ring. [More about modules](/read/dev.mod.first.action.what-a-ring-does)
 
+:::aloud
+$\ker d_n / d_{n+1}(C_{n+1})$ | what d n kills, modulo what arrives by d n plus one
+$H_1$ | H one
+:::
+
 The homology has only the element $0$ exactly if the sequence is exact at this place. Otherwise it is a module of its own, and one can ask which. *Homology is what dies, where two elements count as the same if they differ by something that has arrived.*
 
 For a network there are two of them. At the currents nothing arrives, so $H_1$ is the kernel of $d$: the currents without piling up. At the junctions everything dies, so $H_0$ consists of the classes of $\{\text{junctions}\}$ modulo what $d$ brings.
@@ -94,12 +100,16 @@ For the window $12 - 9 + 1 = 4$. One can choose four currents.
 
 Four, and there are four panes. This is no accident. For each pane let a current $1$ [go round it][^round], for all four in the same sense. These four currents are independent, for each contains a wire at the border that belongs to no other pane. So they form a basis: *every current that piles up nowhere is a combination of four whirls.* And the walk round the whole window? It is the sum of all four. In each wire inside, two whirls flow against each other and cancel.
 
+::live mod-seq/whirls
+
 [^round]: ![round]
   The four whirls. The red arrows show the sense, the same for all. In the four wires inside, neighbours flow against each other.
 
 But no pane is needed for the formula. It holds for networks that cannot be drawn in the plane.
 
 ::drills count
+
+::live mod-seq/network
 
 ## Which wires may one choose?
 
@@ -116,6 +126,8 @@ The difference also piles up nowhere, and it is $0$ in the removed wires. So it 
 Kirchhoff [calculated electric networks in this way](https://doi.org/10.1002/andp.18471481202) in 1847. That nothing piles up is one of his two rules. The other one, on voltages, then determines the free currents, if one knows the batteries and the resistances of the wires, and no resistance is $0$. He counted independent loops long before topologists spoke of homology.
 
 ::drills tree
+
+::live mod-seq/choose-wires
 
 ## What to take with you
 

@@ -44,4 +44,37 @@ theorem certificate {t : ℝ} (ht : 0 < t) :
       rw [← integral_Ioc_eq_integral_Ioo, ← integral_of_le hp.le,intervalIntegral.integral_const]
       simp
 
+def s (r y : ℝ) := √(8*r*y)
+
+private lemma split (r y : ℝ) (hr : 0 < r) : s r y = 2 * √2 * √r * √y := by
+  unfold s
+  rw [sqrt_mul (by positivity : 0 ≤ 8*r),sqrt_mul (by norm_num : (0:ℝ) ≤ 8),
+    show (8:ℝ) = 2^2 * 2 by norm_num,sqrt_mul (by norm_num : (0:ℝ) ≤ 2^2),sqrt_sq (by norm_num : (0:ℝ) ≤ 2)]
+
+private lemma ds {r y : ℝ} (hr : 0 < r) (hy : 0 < y) :
+    deriv (s r) y = √2 * √r / √y := by
+  rw [show s r = fun z => 2*√2*√r*√z from funext fun z => split r z hr,
+    ((hasDerivAt_sqrt hy.ne').const_mul (2*√2*√r)).deriv]
+  ring
+
+theorem valley {r a b g h : ℝ} (hr : 0 < r) (ha : 0 < a) (hb : 0 < b)
+    (e : √a + √b = 2*√r) (hg : 0 < g) (hh : 0 < h) :
+    (∀ y, s a y + s b y = 2*s r y) ∧
+    2/√(2*g) * (∫ y in Ioo 0 h, (deriv (s a) y + deriv (s b) y)/√(h-y)) =
+      4*π*√(r/g) := by
+  constructor
+  · intro y
+    rw [split _ _ ha,split _ _ hb,split _ _ hr]
+    linear_combination 2 * √2 * √y * e
+  have eq : (∫ y in Ioo 0 h, (deriv (s a) y + deriv (s b) y)/√(h-y)) =
+      ∫ y in Ioo 0 h, (2*√2*√r)*(1 / √(y*(h-y))) := by
+    apply setIntegral_congr_fun measurableSet_Ioo
+    intro y hy
+    dsimp only
+    rw [ds ha hy.1,ds hb hy.1,sqrt_mul hy.1.le, ← add_div, ← mul_add,e]
+    ring
+  rw [eq, MeasureTheory.integral_const_mul,certificate hh, sqrt_mul (by norm_num : (0:ℝ) ≤ 2),
+    sqrt_div hr.le]
+  field_simp <;> ring
+
 end Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Beta

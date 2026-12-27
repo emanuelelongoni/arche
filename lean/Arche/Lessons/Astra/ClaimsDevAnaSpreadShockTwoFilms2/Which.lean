@@ -112,16 +112,16 @@ lemma entropy : IsEntropySolution burgers (fun x => if x < 0 then -1 else 1) spr
           (fun _ => Piece.fan) (c 1)
           (fun t ht => .inr (by simp [fan, (show 0 < t from ht).ne']))
           (fun t ht => by simp [fan,(show 0 < t from ht).ne']) k (hψ.mono inter_subset_left) hpos
-        · exact (if_neg hp.1.2.not_ge).trans (if_pos hp.2.le)
-        · exact (if_neg hp.1.2.not_ge).trans (if_neg hp.2.not_ge)
+        · exact (ite_eq_right hp.1.2.not_ge).trans (ite_eq_left hp.2.le)
+        · exact (ite_eq_right hp.1.2.not_ge).trans (ite_eq_right hp.2.not_ge)
       · refine curve (I := Ioi 0) (s := fun t => -t) (g₁ := fun _ => -1) (g₂ := fan) oA
           (fun _ h => h.1) isOpen_Ioi contDiffOn_id.neg (fun p hp => hp.1)
           (fun t ht => ⟨ht,neg_lt_self ht⟩) (fun p hp => ?_) (fun p hp => ?_)
           (c (-1)) (fun _ => Piece.fan)
-          (fun t ht => .inr (by simp [fan,neg_div,(show 0 < t from ht).ne']))
-          (fun t ht => by simp [fan,neg_div,(show 0 < t from ht).ne']) k (hψ.mono inter_subset_left) hpos
-        · exact if_pos hp.2.le
-        · exact (if_neg hp.2.not_ge).trans (if_pos hp.1.2.le)
+          (fun t ht => .inr (by simp [fan,(show 0 < t from ht).ne']))
+          (fun t ht => by simp [fan,(show 0 < t from ht).ne']) k (hψ.mono inter_subset_left) hpos
+        · exact ite_eq_left hp.2.le
+        · exact (ite_eq_right hp.2.not_ge).trans (ite_eq_left hp.1.2.le)
   · refine initial_mean (B := 1+1) (c := 2)
       (fun t ht x => (abs_sub _ _).trans (add_le_add (spread_abs _ ht) (by split <;> simp)))
       fun t ht => ⟨Icc (-t) t,measurableSet_Icc,?_,fun x hx => ?_⟩
@@ -134,3 +134,24 @@ lemma not_zero : ¬ burst =ᵐ[volume.restrict Upper] fun _ => 0 := by
     (FalseUnique.o_pos.inter FalseUnique.o_high)) (fun p hp => hp.1)
     ⟨(1/4, 1),by norm_num, by norm_num, by norm_num⟩ fun p hp => ?_
   simp [burst,hp.2.1.not_gt,hp.2.1,hp.2.2]
+
+lemma burst_weak : IsWeakSolution burgers (fun _ => 0) burst := by
+  have h : burst =ᵐ[volume.restrict Upper] FalseUnique.three := by
+    have xne : ∀ᵐ p : ℝ × ℝ, p.1 ≠ 0 := by
+      rw [Measure.volume_eq_prod]
+      exact Measure.quasiMeasurePreserving_fst.ae (show ∀ᵐ x : ℝ, x ≠ 0 by simp [ae_iff])
+    filter_upwards [ae_restrict_of_ae xne,ae_restrict_mem isOpen_Upper.measurableSet] with p hn hp
+    have ht : 0 < p.2 := hp
+    unfold burst FalseUnique.three
+    split_ifs <;> grind
+  refine ⟨?_,⟨1,fun p _ => by unfold burst; split_ifs <;> norm_num⟩,fun φ hφ => ?_⟩
+  · exact Measurable.ite (FalseUnique.o_low.inter
+      (isOpen_lt continuous_fst continuous_const)).measurableSet measurable_const
+      (Measurable.ite (FalseUnique.o_pos.inter FalseUnique.o_high).measurableSet
+        measurable_const measurable_const)
+  · have e := FalseUnique.three_weak.weak φ hφ
+    refine Eq.trans ?_ e
+    congr 1
+    apply integral_congr_ae
+    filter_upwards [h] with p hp
+    simp only [hp]

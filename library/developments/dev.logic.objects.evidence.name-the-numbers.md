@@ -40,7 +40,6 @@ So let us take a statement as the set of its proofs, or, as one says here, as a 
 
 :::aloud
 $a : A$ | a of type A, or: a proves A
-$\lambda x.\, t$ | lambda x, t
 :::
 
 :::atom logic.typed.types | Making and using

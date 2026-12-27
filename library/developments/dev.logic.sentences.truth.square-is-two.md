@@ -151,10 +151,6 @@ If $\forall x \, \varphi$ is true in $M$ for every assignment, then $\varphi[t /
 
 It seems to be nothing but common sense. If something holds for all elements, it holds for the element that $t$ names. But let $M$ have the two elements $0$ and $1$, and let $\varphi$ be $\exists y \; \neg \, y = x$, "there is something other than $x$". Then $\forall x \, \varphi$ is true. Now insert the term $y$.
 
-:::aloud
-$\varphi[t/x]$ | phi, with t for x
-:::
-
 :::pause
 What is $\varphi[y / x]$, and is it true?
 +++

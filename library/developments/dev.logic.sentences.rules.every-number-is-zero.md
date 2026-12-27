@@ -34,7 +34,6 @@ for "from the assumptions $\Gamma$ one gets $\varphi$". Here $\Gamma$ is a finit
 
 :::aloud
 $\Gamma\vdash\varphi$ | gamma proves phi
-$\bot$ | bottom
 :::
 
 For each sign there are rules of two kinds. How does one *prove* a statement with this sign? And how does one *use* it, once one has it? You know all the answers, for they are what one says in a proof.

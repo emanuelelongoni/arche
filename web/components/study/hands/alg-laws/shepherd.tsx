@@ -66,7 +66,7 @@ export default function Shepherd() {
                   : `Afterwards both are “${say(x + z)}”, and before both were “${say(x)}”. That ${x} is not ${y} he has never seen.`
                 : `Afterwards the flocks are “${say(x + z)}” and “${say(y + z)}” for him. The rule begins with “if they are equal”, and they are not.`}
           </p>
-          {wrong && <p>{k < 2 ? "One more word may help him here. But if z is large enough, he is wrong again." : "Whatever the number of his words, if z is large enough, the last one covers both."}</p>}
+          {wrong && <p>{k < 2 ? "One more word may help him here. But if enough sheep join, he is wrong again." : "Whatever the number of his words: if enough sheep join, the last one covers both."}</p>}
         </div>
       </div>
     </>

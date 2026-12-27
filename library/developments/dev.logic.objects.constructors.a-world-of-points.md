@@ -88,11 +88,6 @@ Let $\mathsf{U}$ be a universe that contains $\mathbf{0}$ and $\mathbf{1}$. Then
 4. $(s(m) = s(n)) \to (m = n)$, for all numbers $m$ and $n$.
 :::
 
-:::aloud
-$\operatorname{inl}a$ | in left of a
-$\operatorname{inr}b$ | in right of b
-:::
-
 For the first three the same proof works, with a family that is $\mathbf{1}$ over the first thing and $\mathbf{0}$ over the second.
 
 :::pause

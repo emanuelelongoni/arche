@@ -978,6 +978,126 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* The pictures in the stories (components/days/pictures/): few kinds of line and surface, in the colours of the day. */
+.plate {
+  margin: 40px 0 46px;
+}
+.plate svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.plate figcaption {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.plate text {
+  fill: var(--ink);
+  font-size: 16px;
+}
+.plate .big {
+  font-size: 23px;
+}
+@media (max-width: 700px) {
+  .plate text {
+    font-size: 18.5px;
+  }
+  .plate .big {
+    font-size: 25px;
+  }
+}
+.plate .tq {
+  fill: var(--quiet);
+}
+.plate .ta {
+  fill: var(--accent);
+}
+.plate .on {
+  fill: var(--on-accent);
+}
+.plate :is(.l, .q, .a) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.plate .q {
+  stroke: var(--line);
+  stroke-width: 1.1;
+}
+.plate .q:is(.dash, .firm) {
+  stroke: var(--quiet);
+}
+.plate .a {
+  stroke: var(--accent);
+}
+.plate .wide {
+  stroke-width: 2.2;
+}
+.plate .dash {
+  stroke-dasharray: 2 5;
+}
+.plate .fa {
+  fill: var(--accent);
+}
+.plate .fi {
+  fill: var(--ink);
+}
+.plate .fq {
+  fill: var(--line);
+}
+.plate .g,
+.plate .hollow {
+  fill: var(--ground);
+}
+.plate .ring {
+  stroke: var(--line);
+  stroke-width: 1.6;
+}
+.plate .soft {
+  fill: var(--accent);
+  fill-opacity: 0.17;
+}
+.plate :is(.edge, .ringed, .frame) {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.plate .faint {
+  opacity: 0.45;
+}
+.plate .face {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.plate .edged {
+  stroke: var(--ink);
+  stroke-linejoin: round;
+}
+.plate .thick {
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+.plate .water {
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.2;
+}
+.plate .glow {
+  fill: var(--accent);
+  fill-opacity: 0.25;
+}
+.plate .cut {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 0.9;
+  stroke-opacity: 0.7;
+}
 .tryit {
   margin: 34px 0 40px;
   padding: 26px clamp(18px, 4vw, 34px) 24px;
@@ -991,6 +1111,23 @@
 }
 .target label b {
   font-variant-numeric: tabular-nums;
+}
+.target__way {
+  display: block;
+  width: 100%;
+}
+.target__way path {
+  fill: none;
+  stroke: var(--line);
+}
+.target__way .target__aim {
+  stroke-dasharray: 3 5;
+  stroke: var(--ink);
+}
+.target__way .target__purse {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 .target input {
   display: block;

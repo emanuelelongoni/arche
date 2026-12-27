@@ -1,3 +1,4 @@
+import { BallsAndCubes, Books, Salt, TwoPurses } from "../pictures/Wager";
 import { Source, Story, To } from "../Story";
 import { Target } from "../Target";
 
@@ -17,8 +18,13 @@ export default function WagerStory() {
       <p>You are given a euro. You give back half a euro. You are given a third, and give back a quarter, and so on for ever. The amounts get as small as you like, and your purse settles down at a little more than 69 cents.</p>
       <p>Your friend is given and gives back exactly the same amounts. Only, the friend is always given two before giving back one: a euro and a third, then back a half, then a fifth and a seventh, then back a quarter. Nothing is left out. Choose any payment you like, and you can say when each of you will have had it. And yet the friend ends up with almost 1.04 euros, one and a half times as much as you.</p>
 
+      <TwoPurses />
+
       <h3>Where the money comes from</h3>
       <p>Stop the clock when your friend has given back ten times, and look at both books. To compare them fairly, let you too have given back ten times. All that the friend has given away, you have given away as well. But the friend has received twenty payments, and you only ten. The friend is ahead by the next ten.</p>
+
+      <Books />
+
       <p>You will get these ten, of course. By then, though, the friend will have had another advance. The later one looks, the smaller are the payments in it, and the more of them there are. After ten rounds the advance has ten payments, and each is more than a fortieth. After a thousand rounds it has a thousand, and each is more than a four-thousandth. So the advance is always worth more than a quarter of a euro. If one calculates it exactly, it comes closer and closer to half of what you end up with, about 34.66 cents. That is the difference.</p>
       <p>Each single debt is paid. The debt as a whole never is. It is handed on for ever, like the head start of somebody who is always the same distance in front.</p>
 
@@ -35,8 +41,15 @@ export default function WagerStory() {
 
       <h3>A pinch of salt</h3>
       <p>This is not only a game with purses. In a crystal of kitchen salt, sodium and chlorine take turns in all three directions, like the fields of a chessboard with one more dimension. Each has an electric charge, the one kind plus, the other minus. Imagine the crystal without end, and every charge as a point that stays in its place. How much work would it take to pull one of them out and carry it far away, while all the others stay where they are? The six nearest are of the other kind and add to the work. The twelve behind them are of its own kind and take away from it. The next eight add again, and so on through the crystal. The farther away they are, the weaker is each, but on the whole there are more of them.</p>
+
+      <Salt />
+
       <p>It is a sum of the bad kind, and somebody has to choose an order. Nothing seems more natural than to begin at the middle and take in everything up to a certain distance, in larger and larger balls. In textbooks one can find it done like that. But in 1951 Otto Emersleben showed that these sums never settle. All charges at the same distance are of the same kind. However large the ball has become, there are still layers to come that push the sum up or down by an amount that doesn’t become small.</p>
-      <p>If one lets cubes grow in the place of balls, with the chosen charge in the middle and with edges along the rows of the crystal, the sum does settle. If one counts what a single nearest neighbour contributes as 1, it comes to about 1.7476. This number goes into the calculation of the electric part of the energy that holds the salt together. The salt has not done any sum. It is we who have to ask in the right order.</p>
+      <p>If one lets cubes grow in the place of balls, with the chosen charge in the middle and with edges along the rows of the crystal, the sum does settle. If one counts what a single nearest neighbour contributes as 1, it comes to about 1.7476. This number goes into the calculation of the electric part of the energy that holds the salt together.</p>
+
+      <BallsAndCubes />
+
+      <p>The salt has not done any sum. It is we who have to ask in the right order.</p>
       <p>So back to the account book. Before you accept the same payments as your friend, ask one more question. Not how much, and not how many: in what order?</p>
     </Story>
   );

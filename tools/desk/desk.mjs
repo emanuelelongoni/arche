@@ -8,8 +8,8 @@ import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, 
 import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { blamed, build, count, gather, made, open as pullRequests, ready } from "./prepare.mjs";
-import { Refused, Store, comments, decide, handing, sane, standing } from "./store.mjs";
+import { blamed, build, count, gather, made, open as pullRequests, ready, run } from "./prepare.mjs";
+import { checks, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
 const own = Number(process.env.DESK_PORT ?? 4600);
@@ -36,7 +36,7 @@ const store = new Store(join(FOLDER, "data"));
 // ---- the texts ----
 
 let list = null;
-const empty = { at: null, texts: [], levels: [], atoms: null, online: null, astra: null, pulls: [] };
+const empty = { at: null, texts: [], beside: [], batches: [], names: {}, levels: [], atoms: null, online: null, astra: null, pulls: [] };
 const load = () => { list = existsSync(LIST) ? JSON.parse(readFileSync(LIST, "utf8")) : empty; };
 load();
 const trim = (path) => decodeURIComponent(path).replace(/(.)\/$/, "$1");
@@ -47,16 +47,16 @@ function page(path) {
   const text = list.texts.find((t) => t.path === here) ?? null;
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
   if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
-  const line = list.texts.filter((t) => t.ready === text.ready && !t.draft === !text.draft), at = line.indexOf(text);
+  const line = list.texts.filter((t) => t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {
-    made: live.made, text: { ...text, standing: standing(text, kept) }, comments: comments(text.id, kept),
+    made: live.made, text: { ...text, standing: standing(text, kept), checks: checks(text) }, comments: comments(text.id, kept),
     next: short([...line.slice(at + 1), ...line.slice(0, at)].find(open)), before: short(line.slice(0, at).findLast(open)),
     left: line.filter((t) => t === text || open(t)).length,
   };
 }
-const first = (kept) => { const t = list.texts.find((x) => x.ready && standing(x, kept) === "open"); return t && { path: t.path, title: t.title }; };
+const first = (kept) => { const t = list.texts.find((x) => x.ready && x.asked && standing(x, kept) === "open"); return t && { path: t.path, title: t.title }; };
 
 
 // ---- the site ----
@@ -114,8 +114,9 @@ async function refresh() {
     say("Looking for what is new");
     await ready();
     let { pulls, sign } = await pullRequests(REPO);
-    // What did not build last time and was not touched since will not build now.
-    let out = live.out.filter((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha));
+    // What did not build last time will not build now, unless one of those left out was touched since, which may mend the others too.
+    // A desk that has just been started tries them all: it may be a newer one that knows better whom to blame.
+    let out = tried !== null && live.out.every((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha)) ? live.out : [];
     pulls = pulls.filter((p) => !out.some((o) => o.n === p.n));
     tried = sign;
     await stop(copy);
@@ -138,7 +139,7 @@ async function refresh() {
         break;
       }
       // Work that is half done may not build. It waits outside, so that it does not hold up the rest.
-      const guilty = await blamed(REPO, pulls, failed.message);
+      const guilty = building.status === "rejected" ? await blamed(REPO, pulls, failed.message) : [];
       if (!guilty.length || round === 3) throw failed;
       console.error(`Left out, because the site does not build with it: ${guilty.map((p) => p.n).join(", ")}\n${failed.message}`);
       out = [...out, ...guilty.map(({ n, sha, title }) => ({ n, sha, title }))];
@@ -210,11 +211,14 @@ const deeds = {
   refresh: () => void refresh(),
   auto({ on }) { on ? rmSync(BY_HAND, { force: true }) : writeFileSync(BY_HAND, ""); tell("job"); if (on) look(); },
   /** `texts` holds the id and the mark of each text as it was read. The desk may have fetched a newer one meanwhile. */
-  verdict({ texts, verdict }) {
+  verdict({ texts, verdict, sure = false, how }) {
     const now = texts.map(({ id, mark }) => ({ ...text(id), read: mark }));
     if (now.some((t) => t.read !== t.mark)) throw new Refused("This text has changed while you read it. Load the page again.");
-    now.forEach((t) => decide(store, t, verdict));
+    now.forEach((t) => decide(store, t, verdict, { sure, how }));
   },
+  /** The editor's yes to a release. `texts` is the list that was on the screen. */
+  release({ texts }) { letGo(store, texts, list.texts, list.beside); },
+  hold() { for (const [id, r] of Object.entries(store.all("releases"))) if (!r.handed) store.drop("releases", id); },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
   comment({ name, words, text: id = null, mark = null, path, title, spot }) {
     if (typeof words !== "string" || !words.trim()) throw new Refused("There is nothing in this comment.");
@@ -230,7 +234,7 @@ const deeds = {
   },
   handed({ names }) {
     const at = stamp();
-    for (const kind of ["notes", "verdicts", "answers"]) {
+    for (const kind of ["notes", "verdicts", "answers", "releases"]) {
       const kept = store.all(kind);
       for (const id of names[kind] ?? []) if (kept[id]) store.put(kind, id, { ...kept[id], handed: at });
     }
@@ -245,12 +249,28 @@ const deeds = {
   },
 };
 
+/** Everything that was ever published, from docs/releases/log.jsonl of the gathered site. */
+function published() {
+  const file = join(COPIES[live.copy], "docs", "releases", "log.jsonl");
+  return existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [];
+}
+const HOMES = { reading: "library/developments/*.md", page: "library/pages/*.md", treatise: "library/treatises/*.md", subject: "library/subjects/*.md", arc: "library/arcs/*.md", atlas: "library/atlas/*.md", guide: "library/guides/*.md", story: "web/components/days/stories/*.tsx", drills: "library/drills/*.yaml", family: "library/drills/families/*.yaml", design: "docs/proposals/levels/designs/*.yaml", inquiry: "library/inquiries/*.yaml" };
+/** What a release changed in a text, as git has it. The names come from the log, never from the address alone. */
+async function changed(text, sha) {
+  const log = published(), at = log.filter((e) => e.at).map((e) => e.release), before = at[at.indexOf(sha) - 1];
+  if (!before || !log.some((e) => e.text === text && e.release === sha)) return { diff: null };
+  const [kind, name] = text.split(":");
+  return { diff: await run("git", ["-C", REPO, "diff", "-U1", "--word-diff=plain", before, sha, "--", HOMES[kind].replace("*", name)]).catch(() => null) };
+}
+
 async function api(req, res, url) {
   const name = url.pathname.slice("/_desk/api/".length);
   if (req.method === "GET") {
     const kept = name === "events" ? null : store.read();
-    if (name === "state") return json(res, { ...list, texts: list.texts.map((t) => ({ ...t, standing: standing(t, kept), comments: comments(t.id, kept) })), tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+    if (name === "state") return json(res, { ...list, texts: list.texts.map((t) => ({ ...t, checks: checks(t), standing: standing(t, kept), passes: passes(t, kept, list.texts), comments: comments(t.id, kept) })), release: release(kept, list.texts, list.beside), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
     if (name === "page") return json(res, page(url.searchParams.get("path") ?? "/"));
+    if (name === "log") return json(res, published());
+    if (name === "changed") return json(res, await changed(url.searchParams.get("text") ?? "", url.searchParams.get("release") ?? ""));
     if (name === "events") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });
       res.write(`event: job\ndata: ${JSON.stringify(shown())}\n\n`);

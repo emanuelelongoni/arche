@@ -3,7 +3,7 @@
 // ever pushed.
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
@@ -36,6 +36,18 @@ export function onceEach(text) {
   }).join("\n");
 }
 
+/** The head of a text says each thing once; two branches that add the same line at different places leave it there twice. */
+export function oneHead(text) {
+  if (!text.startsWith("---\n")) return text;
+  const end = text.indexOf("\n---", 4), seen = new Set();
+  let keep = true;
+  return text.slice(0, end).split("\n").filter((line) => {
+    const key = line.match(/^([\w-]+):/)?.[1];
+    if (key) keep = !seen.has(key) && !!seen.add(key);
+    return keep;
+  }).join("\n") + text.slice(end);
+}
+
 /**
  * `objects.tsx` lists the things that compute, and every thread adds its own at the same place. Of two versions that
  * git could not join, `other` gives the entries and imports that `text` has lost.
@@ -59,7 +71,7 @@ export async function ready() {
 export async function open(repo) {
   const all = JSON.parse(await run("gh", ["api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], { cwd: repo }));
   const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
-    .map((p) => ({ n: p.number, branch: p.head.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
+    .map((p) => ({ n: p.number, branch: p.head.ref, base: p.base.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
     // Where two touch the same lines the later one counts, so drafts come first and the newest work last.
     .sort((a, b) => b.draft - a.draft || a.n - b.n);
   const heads = await run("git", ["-C", repo, "ls-remote", "origin", ...[BASE, "main", "online"].map((b) => `refs/heads/${b}`)]);
@@ -67,14 +79,16 @@ export async function open(repo) {
   return { pulls, sign };
 }
 
-/** Of these pull requests, those that hold a file which this error names. */
+/** Of these pull requests, those that hold a file which this error names. The type checker names files from inside `web`. */
 export async function blamed(repo, pulls, error) {
-  // Behind the error stand the files that only lead to it.
-  error = error.split(/^(Import traces?:| +at .*node_modules)/m)[0];
+  // Files that only lead to the error say nothing. The message may begin in the middle of a list of them.
+  error = error.replace(/^.*\[(Client Component \w+|Server Component)\]$/gm, "").split(/^(Import traces?:| +at .*node_modules)/m)[0];
   const found = [];
   for (const p of pulls) {
-    const files = (await run("git", ["-C", repo, "diff", "--name-only", `origin/${BASE}...origin/${p.branch}`])).split("\n");
-    if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
+    // A pull request on top of another answers only for what it adds itself.
+    const own = (base) => run("git", ["-C", repo, "diff", "--name-only", `origin/${base}...origin/${p.branch}`]);
+    const files = (await own(p.base).catch(() => own(BASE))).split("\n");
+    if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f.replace(/^web\//, "")) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
   }
   return found;
 }
@@ -119,6 +133,11 @@ export async function gather(repo, site, pulls, tell) {
   }
   const order = join(site, "docs/proposals/levels/order.yaml");
   writeFileSync(order, onceEach(readFileSync(order, "utf8")));
+  const readings = join(site, "library/developments");
+  for (const name of readdirSync(readings)) if (name.endsWith(".md")) {
+    const file = join(readings, name), text = readFileSync(file, "utf8"), whole = oneHead(text);
+    if (whole !== text) writeFileSync(file, whole);
+  }
 }
 
 /** The site, built in the checkout, after everything else the computer has to do (`nice`). The packages are installed again only when their list has changed. */
@@ -151,5 +170,7 @@ export async function count(tools, site, file, tell) {
   }
   if (!python) throw new Error("The desk needs Python 3.10 or later. On a Mac: brew install python");
   mkdirSync(join(file, ".."), { recursive: true });
-  await long("nice", [python, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+  const collect = () => long("nice", [python, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+  // A branch may be merged and deleted while its texts are being counted. The second time it is no longer asked for.
+  await collect().catch(collect);
 }

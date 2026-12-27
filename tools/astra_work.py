@@ -140,9 +140,11 @@ class Library:
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
         self.base = astra.Tree(ahead) if ahead else self.main
         self.pulls = []  # (number, branch, tree, changed units)
+        self.bases = {}  # number: the branch into which it goes
         self.changed = {}  # branch: the paths that its pull request changes
         for pull in waiting(skip):
             tree = astra.Tree(f"origin/{pull['head']['ref']}")
+            self.bases[pull["number"]] = f"origin/{pull['base']['ref']}"
             self.changed[pull["head"]["ref"]] = set(astra.git(
                 "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
@@ -277,15 +279,32 @@ def to_certify(library, claims):
     return piece
 
 
+def unread(tree, units, records):
+    """(units whose mathematics changed, units that keep the mathematics of a text that nobody read either).
+
+    The owner: Astra reviews a change if and only if the mathematics changed. So a text that keeps the mathematics of one
+    that was read counts as read, and `records` say so. A text that was never read needs its first reading. Atoms that
+    keep their mathematics stay out, because there are over 30,000 and they are read only if someone asks.
+    """
+    read, _, same = records
+    done, same = ({(r["unit"], r["text"]) for r in some} for some in (read, same))
+    left = [u for u in units if (u, tree.fingerprint(u)) not in done]
+    kept = [u for u in left if (u, tree.fingerprint(u)) in same]
+    return [u for u in left if u not in set(kept)], [u for u in kept if not u.startswith("atom:")]
+
+
 def to_review(library, claims, records, only=None):
     """The next text to read; with `only`, the first of these units that Astra has not read, in their order."""
     busy = {u for c in claims if holds(c, claims) for u in c["units"]}
-    done = {(r["unit"], r["text"]) for r in records[0]}
-    todo = []  # (unit, tree), the most important first
+    read, wanted, _ = records
+    changed, kept = [], []  # (unit, tree), the most important first
     for _, _, tree, units in library.pulls:
         units = sorted(units, key=lambda u: astra.ORDER.index(u.split(":")[0]))
-        todo += [(u, tree) for u in units if (u, tree.fingerprint(u)) not in done]
-    rest = astra.queue(*astra.present("origin/main", astra.AHEAD), *records)
+        new, old = unread(tree, units, records)
+        changed += [(u, tree) for u in new]
+        kept += [(u, tree) for u in old]
+    todo = changed + kept
+    rest = astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted)
     todo += [(u, t) for u, t, _ in rest if t.sha == library.base.sha] + [(u, t) for u, t, _ in rest if t.sha != library.base.sha]
     first = {}
     for u, t in todo:
@@ -462,6 +481,17 @@ def may_push():
     return r.stderr.strip()[-600:] if r.returncode else ""
 
 
+def note_same(library, read, _, same):
+    """Record which texts of open pull requests keep the mathematics of their earlier ones; how many there were."""
+    count = 0
+    for number, _, tree, units in library.pulls:
+        found = astra.unchanged(tree, library.bases[number], units, read, same)
+        if found:
+            astra.note_same(number, tree, found)
+        count += len(found)
+    return count
+
+
 def next_piece(kind, wait):
     refresh()
     refused = may_push() if kind != "review" else ""
@@ -477,7 +507,10 @@ def next_piece(kind, wait):
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
-        return choose(kind, claims, library, todo, astra.records())
+        records = astra.ledger()
+        if note_same(library, *records):
+            records = astra.ledger()
+        return choose(kind, claims, library, todo, records)
 
     for _ in range(6):
         claim = pick()
@@ -502,9 +535,12 @@ def next_piece(kind, wait):
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
               f"Read the whole discussion there: gh api 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
     if claim["kind"] == "review":
+        last = {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
             tree = astra.Tree(claim["shas"][unit])
             print(f"{unit}\n  commit {tree.sha}\n  " + "\n  ".join(tree.parts(unit)))
+            if unit in last and astra.git("cat-file", "-t", last[unit], fails=True).strip() == "commit":
+                print(f"  read before at {last[unit]}: begin with what changed since, git diff {last[unit][:12]} {tree.sha[:12]} -- <file>")
             print("  rests on:\n    " + "\n    ".join(tree.context(unit)))
     else:
         mathlib, begun = prepare(claim)
@@ -609,7 +645,8 @@ def post(claim, path, settled):
 
 def show_board():
     refresh()
-    claims, records = board(), astra.records()
+    claims, records = board(), astra.ledger()
+    read, wanted, _ = records
     library = Library(plan()["skip"])
     for c in claims:
         state = c["state"]
@@ -619,13 +656,27 @@ def show_board():
             state = "handed back" if followed(c, claims) else c.get("turn", OPUS)
         print(f"{state:15}{c['kind']:9}{c['name']:34}round {c.get('round', 1)}, {len(c['units'])} units, "
               f"{len(c.get('left', []))} left  {c.get('said', c['url'])}")
-    counts = defaultdict(int)
+    counts, proofs = defaultdict(int), defaultdict(int)
     for (place, _, kind), *_ in uncertified(library, *taken(claims)):
         waits = place < len(library.pulls)
+        proofs[place] += waits and kind >= 0
         counts["in pull requests" if waits else "files of claims" if kind < 0 else f"of kind {PROVED[kind]}"] += 1
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
-    print(f"to review: {len(astra.queue(*astra.present('origin/main', astra.AHEAD), *records))} units, "
-          f"and {sum(len(p[3]) for p in library.pulls)} that pull requests change")
+    lines, total = [], 0
+    for place, (number, branch, tree, units) in enumerate(library.pulls):
+        new, old = unread(tree, units, records)
+        total += len(new) + len(old)
+        claimed = sum(len(entries(tree.read(p), "open")) for p in open_files(tree, library.changed[branch]))
+        talks = sum(c["state"] != "back" and c.get("turn") != CLOSED and not followed(c, claims)
+                    and (c["state"] == "done" or holds(c, claims))
+                    and (c["place"] == number if c["kind"] == "review" else c.get("start") == branch) for c in claims)
+        left = [f"{n} {what}" for n, what in ((len(new), "texts to read"), (len(old), "with the mathematics of a text not read yet"),
+                                              (claimed, "open claims"), (proofs[place], "proofs without certificate"),
+                                              (talks, "pieces not settled")) if n]
+        lines.append(f"  #{number}: {', '.join(left) or 'nothing left'}")
+    print(f"to review: {len(astra.queue(*astra.present('origin/main', astra.AHEAD), read, wanted))} units, "
+          f"and {total} that pull requests change")
+    print("what each open pull request waits for:", *lines, sep="\n")
 
 
 def main(argv=None):

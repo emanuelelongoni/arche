@@ -119,7 +119,7 @@ lemma square_inside : (interior (closure square)).Nonempty := by
   let f := fun p : ℝ × ℝ => (⟨p.1,p.2⟩ : ℂ)
   have fc : Continuous f := by
     have eq : f = fun p => (p.1:ℂ) + p.2 * Complex.I := by
-      funext p; ext <;> simp [f]
+      funext p; apply Complex.ext <;> simp [f]
     rw [eq]; fun_prop
   have contain : f '' (Q ×ˢ Q) ⊆ square := by
     rintro _ ⟨p,hp,rfl⟩
@@ -144,7 +144,9 @@ lemma square_box : HasBox square 2 := by
       rw [← closure_iUnion_of_finite]
       exact closure_mono hU
     rw [Real.dimH_of_nonempty_interior square_inside,(box_closure square).1] at lower
-    simpa using lower
+    rw [Complex.finrank_real_complex,Nat.cast_ofNat,← ENNReal.ofReal_ofNat 2,
+      EReal.coe_ennreal_ofReal,max_eq_left (by norm_num)] at lower
+    exact lower
   · refine upper_le (K := 9) (by norm_num) ?_ (positive ne fin)
     filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds (Iio_mem_nhds one_pos)] with δ hp hu
     have hp : 0 < δ := hp
@@ -157,6 +159,17 @@ lemma square_box : HasBox square 2 := by
     refine (pow_le_pow_left₀ (by positivity) c 2).trans_eq ?_
     rw [Real.rpow_neg hp.le,Real.rpow_two]
     ring
+
+theorem box_dimensions :
+    (∀ {X : Type*} [MetricSpace X] (E : Finset X), E.card = 10 → HasBox (E : Set X) 0) ∧
+    HasBox Q 1 ∧ HasBox square 2 ∧
+    HasBox cantorSet (Real.log 2 / Real.log 3) ∧
+    (Real.log 2 / Real.log 3) * (Real.log 3 / Real.log 2) = 1 := by
+  refine ⟨@ten,?_,square_box,cantor_box,?_⟩
+  · simpa [HasBox,Q] using Box.rationals.2
+  · have a := Real.log_pos (by norm_num : (1:ℝ) < 2)
+    have b := Real.log_pos (by norm_num : (1:ℝ) < 3)
+    field_simp
 
 end Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight2.Boxes
 end

@@ -33,6 +33,8 @@ export default function OwnNet({ show = "free" }: { show?: "free" | "tells" }) {
   const g = ((a: number, b: number) => { while (b) [a, b] = [b, a % b]; return Math.abs(a); })(lost[0], lost[1]) * (lost[0] < 0 ? -1 : 1);
   const back: P2 = [lost[0] / g || 0, lost[1] / g || 0];
   const e = ["(1, 0)", "(0, 1)"];
+  // The letter F lies between the two images, so their names stand on the outside.
+  const away = (v: P2, u: P2): P2 => (det ? [v[0] - 0.8 * u[0], v[1] - 0.8 * u[1]] : v);
   return (
     <>
       <p>
@@ -44,11 +46,11 @@ export default function OwnNet({ show = "free" }: { show?: "free" | "tells" }) {
           <path d={`M${LETTER.map((p) => to(send(p), S)).join("L")}Z`} className="letter" />
           <Arrow v={w[0]} s={S} kind="a" />
           <Arrow v={w[1]} s={S} kind="b" />
-          <Name v={w[0]} s={S} off={42}>
+          <Name v={w[0]} s={S} off={42} side={away(w[0], w[1])}>
             T(1, 0)
           </Name>
           {!(zero || w[0].join() === w[1].join()) && (
-            <Name v={w[1]} s={S} off={42}>
+            <Name v={w[1]} s={S} off={42} side={away(w[1], w[0])}>
               T(0, 1)
             </Name>
           )}

@@ -62,6 +62,7 @@ for (const w of [1280, 390]) {
         await page.waitForTimeout(30);
         seen.push(await height());
       }
+      if (/class="|<span|\$[^$]+\$/.test(await piece.innerText())) say("signs of HTML or of a formula stand in its words");
       const [low, high] = [Math.min(...seen), Math.max(...seen)];
       if (high - low > 4) say(`its height goes from ${low} to ${high} pixels`);
     }

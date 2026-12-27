@@ -26,7 +26,7 @@ Without a source: the well-known names (Dirichlet's theorem, Legendre's polynomi
 
 ## Theorems and atoms
 
-Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside its certificate, unless the last column says that it is still to be done.
+Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside its certificate.
 
 | Here | Atom | Difference |
 |---|---|---|
@@ -34,19 +34,20 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 | Small gaps for every irrational number | `nt.approx.dirichlet` | there $\frac1{N+1}$, here less than $\frac1N$ |
 | Roots of an equation that begins with 1 | `nt.approx.rational-root` | there also: the root divides $c_0$ |
 | $a e^2 + b e + c = 0$ only for zeros | `nt.transc.e`, `nt.approx.e-squared` | special case of the first, contains the second |
-| $e^r$ and $\ln r$ | `nt.irrational.exponential` | to be compared |
+| $e^r$ and $\ln r$ | `nt.irrational.exponential` | none |
 | $\pi^2$ | `nt.irrational.pi-squared` | none |
 | Liouville's theorem | `nt.approx.liouville` | there $f$ has no rational root; here $\alpha$ is irrational and $f$ may have some |
 | The number $L$ | `nt.approx.liouville-number` | none |
-| $\sqrt2$ as a sum of two transcendental numbers | `nt.irrational.two-liouville` | to be compared |
+| $\sqrt2$ as a sum of two transcendental numbers | `nt.irrational.two-liouville` | there every real number is a sum of two Liouville numbers; here only an example, $\sqrt2$, with transcendental ones |
 | Hermite's theorem | `nt.transc.e` | none |
 | Lindemann's theorem | `nt.transc.lindemann-weierstrass`, `nt.transc.values` | quoted, not proved here |
-| Product of primes, least common multiple | `nt.elementary-primes.chebyshev`, `nt.elementary-primes.eg-lcm`, `nt.irrational.lcm-upper` | to be compared; the constants here are weaker |
+| Least common multiple, from below | `nt.elementary-primes.chebyshev` (b), `nt.elementary-primes.eg-lcm` | for odd numbers the same bound; the atom also treats even ones |
+| Least common multiple, from above | `nt.irrational.lcm-upper` | there $3.1^n$ for large $n$; here only $4^n n^{\sqrt n}$, for all $n$ |
 | $\ln 2$ by Legendre's polynomials | `nt.irrational.log-two` | same bound $(3-2\sqrt2)^n$ |
 | $\zeta(3)$ | `nt.approx.zeta-three`, `nt.approx.zeta-three-integrals`, `nt.irrational.beukers-bound` | quoted, not proved here |
-| $e+\pi$ or $e\pi$ | `x.nt.transc.e-plus-pi` | to be compared |
+| $e+\pi$ or $e\pi$ | `x.nt.transc.e-plus-pi` | there one of the two is transcendental; here one is irrational |
 | The only fast fraction | `nt.irrational.unit-fractions` | there an equivalence, here only the harder direction |
-| The matrix $C$ | `lin.charpoly.companion` | to be compared |
+| The matrix $C$ | `lin.charpoly.companion` | the same matrix; the atom has any field, and also the minimal polynomial |
 
 No atom found by a search by name: polygons in lattices of any dimension (`grp.linear.crystallographic-restriction` is related), the simple angles with simple cosines, the tetrahedra round an edge, primes from $\pi^2$, the table that dies out.
 

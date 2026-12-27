@@ -284,4 +284,81 @@ def S : Sylow 2 J := Sylow.ofCard base (by
     omega]
   rfl)
 
+def Represents (k : F) (P : Sylow 2 J) : Prop :=
+  ∀ w, w ∈ V k ↔ ∃ g : J, g ∈ P ∧ f g = w
+
+lemma origin : Represents 0 S := by
+  intro w
+  constructor
+  · intro hw
+    obtain ⟨g,rfl⟩ := atZero w hw
+    exact ⟨g,hw,rfl⟩
+  rintro ⟨g,hg,rfl⟩
+  exact hg
+
+lemma transport (a : J) : Represents (action a.val 0) (a • S) := by
+  intro w
+  have e : move (moeb F a.val) 0 = V (action a.val 0) := (allActs a.val).choose_spec 0
+  rw [← e,move,Finset.mem_map]
+  constructor
+  · rintro ⟨v,hv,rfl⟩
+    obtain ⟨g,hg,rfl⟩ := (origin v).mp hv
+    refine ⟨a*g*a⁻¹,⟨g,hg,rfl⟩,?_⟩
+    rw [map_mul,map_mul,map_inv]
+    rfl
+  rintro ⟨_,⟨g,hg,rfl⟩,rfl⟩
+  refine ⟨f g,(origin _).mpr ⟨g,hg,rfl⟩,?_⟩
+  change f a * f g * (f a)⁻¹ = f (a*g*a⁻¹)
+  rw [map_mul,map_mul,map_inv]
+
+lemma labels (k : F) : ∃! P : Sylow 2 J, Represents k P := by
+  have tr (n : ℕ) : (X'^n) 0 = (n : F) := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [pow_succ',Perm.mul_apply,ih,Nat.cast_succ]; rfl
+  have e : action (X^k.val) 0 = k := by rw [map_pow,values.1,tr,ZMod.natCast_zmod_val]
+  let a : J := ⟨X^k.val,pow_mem (translation_mem _) _⟩
+  have b := transport a
+  change Represents (action (X^k.val) 0) _ at b
+  rw [e] at b
+  refine ⟨_,b,?_⟩
+  intro P h
+  apply Sylow.ext
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨g,hg,eg⟩ := (b _).mp ((h _).mpr ⟨y,hy,rfl⟩)
+    exact f_inj eg ▸ hg
+  intro hy
+  obtain ⟨g,hg,eg⟩ := (h _).mp ((b _).mpr ⟨y,hy,rfl⟩)
+  exact f_inj eg ▸ hg
+
+lemma exhaustive (P : Sylow 2 J) : ∃! k, Represents k P := by
+  have : Finite J := Nat.finite_of_card_ne_zero (by rw [psl.1]; decide)
+  obtain ⟨g,rfl⟩ := MulAction.exists_smul_eq J S P
+  refine ⟨_,transport g,?_⟩
+  intro l h
+  exact tables.2.1 _ _ (Finset.ext fun w => (h w).trans ((transport g w).symm))
+
+def numbering : F ≃ Sylow 2 J where
+  toFun k := (labels k).choose
+  invFun P := (exhaustive P).choose
+  left_inv k := (exhaustive _).unique (exhaustive _).choose_spec.1 (labels k).choose_spec.1
+  right_inv P := (labels _).unique (labels _).choose_spec.1 (exhaustive P).choose_spec.1
+
+def iso : G ≃* Perm F := MulEquiv.ofBijective action bijective
+
+theorem certificate :
+    Nonempty (PSL(2,F) ≃* J) ∧ Nat.card J = 60 ∧ Nat.card G = 120 ∧
+    Nat.card (Sylow 2 J) = 5 ∧
+    (∀ k, (V k).card = 4 ∧ ∀ z, (r k * s k : Perm L) z = u k (-1) z) ∧
+    (∃ e : F ≃ Sylow 2 J, ∀ k, Represents k (e k)) ∧
+    moeb F X = x ∧ moeb F T = t ∧ moeb F D = d ∧
+    ∃ φ : G ≃* Perm F, (∀ g, Acts g (φ g)) ∧ J.map φ.toMonoidHom = alternatingGroup F ∧
+      φ X = X' ∧ φ T = T' ∧ φ D = D' := by
+  exact ⟨psl_equiv,psl.1,(Nat.card_congr iso.toEquiv).trans sym,
+    (Nat.card_congr numbering.symm).trans (Nat.card_zmod 5),tables.1,
+    ⟨numbering,fun k => (labels k).choose_spec.1⟩,xAct,tAct,dAct,iso,
+    fun g => (allActs g).choose_spec,even,values⟩
+
 end Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Five

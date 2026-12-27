@@ -4,6 +4,7 @@ title: Why does one generator for every ideal make factorisation unique?
 status: draft
 commission: the reading "why-principal-ideal-domains-factorial" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.factors.pid-unique.two-halves/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -109,6 +110,8 @@ As $p$ is irreducible and $d$ divides it, $d$ is a unit or $p$ times a unit. In 
 
 Multiply by $b$: we get $b = pbx + aby$. Now $p$ divides both terms on the right. So $p$ divides $b$.
 
+::live ring-factors/own-combination
+
 :::atom ring.factors.pid-prime | Irreducible is the same as prime
 In a principal ideal domain an element is irreducible if and only if it is prime.
 :::
@@ -142,6 +145,8 @@ Let $K$ be a field. The ring of all sums $\sum_{k = -n}^n c_kX^k$ with $c_k \in 
 :::
 
 So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. The first part holds for every field with the same proof. In the next pages we use this to see what the real functions lack.
+
+::live ring-circle/own-four show=pieces
 
 :::write whole-proof proof | Irreducible elements are prime, from memory
 Let $R$ be a principal ideal domain, and let $p$ be an irreducible element of $R$. Prove that $p$ is prime.

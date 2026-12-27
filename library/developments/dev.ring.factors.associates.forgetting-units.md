@@ -4,6 +4,7 @@ title: When are two factorisations the same?
 status: draft
 commission: the reading "what-mean-one-element-divides" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.factors.associates.forgetting-units/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -57,6 +58,8 @@ With $e = 3 + 2\sqrt2$ we have $5 + 3\sqrt2 = (3 - \sqrt2)e$, and in the same wa
 
 Since $e > 1$, the units $e, e^2, e^3, \dots$ are all different. And $7 = (3 + \sqrt2)e^n \cdot (3 - \sqrt2)e^{-n}$ for every integer $n$. [There are infinitely many ways to write the same factorisation][^hyper]. With positive integers one can agree to take the positive factors. Here it is less clear what to agree on. So we have to say what we mean by "the same".
 
+::live ring-factors/own-pair-of-numbers show=unit
+
 [^hyper]: ![hyper]
   Each number $x = a + b\sqrt2$ is drawn at the point $(x, x')$, with $x' = a - b\sqrt2$. On the upper curve $xx' = 7$, and the four factors are marked. The outer two are $5 - 3\sqrt2$ and $5 + 3\sqrt2$, from left to right. The small circles are other numbers of the ring. On the lower curve $xx' = 1$, and there lie the units $e^{-1}$, $1$ and $e$, from left to right.
 
@@ -71,6 +74,10 @@ So how many different factorisations of $7$ have you seen in the opening? Whethe
 ## Each divides the other
 
 There may be another way to say that two elements $a$ and $b$ of a ring are the same up to units. An element $a$ *divides* $b$, written $a \mid b$, if $b = ac$ for some $c$ in the ring. If $b = ua$ with a unit $u$, then $a$ divides $b$, and $b$ divides $a = u^{-1}b$.
+
+:::aloud
+$a \mid b$ | a divides b
+:::
 
 :::atom ring.factors.associates | Associates
 Two elements $a$ and $b$ of a commutative ring are **associates** if each divides the other, $a \mid b$ and $b \mid a$.
@@ -113,6 +120,10 @@ In an integral domain it is troublesome to write "up to units" again and again. 
 Let $a$ and $b$ be elements of a commutative ring. Then $a \mid b$ if and only if $(b) \subseteq (a)$. So $a$ and $b$ are associates if and only if $(a) = (b)$.
 :::
 
+:::aloud
+$(b) \subseteq (a)$ | the ideal of b is contained in the ideal of a
+:::
+
 If $a$ divides $b$, then every multiple of $b$ is one of $a$. And if $(b)$ lies in $(a)$, then $b$ itself is a multiple of $a$.
 
 :::pause
@@ -122,6 +133,8 @@ $(3)$ is larger: every multiple of $12$ is one of $3$, but $3$ is not a multiple
 :::
 
 This turns things around, and one has to get used to it: *what divides, contains*. In an integral domain a divisor of $b$ that is not a unit times $b$ shows itself by a strictly larger ideal.
+
+::live ring-factors/own-pair-of-numbers show=ideals
 
 :::atom ring.factors.proper | Strictly larger ideals
 Let $a$ divide $b$ in an integral domain. Then $a$ and $b$ do not differ by a unit if and only if $(b)$ lies in $(a)$ and is not equal to $(a)$.

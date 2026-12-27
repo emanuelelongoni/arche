@@ -4,6 +4,7 @@ title: If the factors can differ, is at least their number the same?
 status: draft
 commission: the reading "how-many-factors" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.factors.carlitz.black-beads/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -131,6 +132,8 @@ The product $ab$ is a third colour. It is not white, since $b$ is the inverse of
 
 So $PQR$ belongs to an irreducible element $\alpha$, and $P^2$, $Q^2$ and $R^2$ belong to irreducible elements $\beta_1$, $\beta_2$, $\beta_3$. And $\alpha^2$ is a unit times $\beta_1\beta_2\beta_3$.
 :::
+
+::live ring-factors/own-string
 
 :::atom ring.factors.carlitz | When every factorisation has the same length
 Let $R$ be a Dedekind domain, and let $G$ be the group of its classes of ideals.

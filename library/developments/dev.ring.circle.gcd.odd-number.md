@@ -4,6 +4,7 @@ title: When does a greatest common divisor exist?
 status: draft
 commission: the reading "when-greatest-common-divisor-exist" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.gcd.odd-number/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -59,6 +60,10 @@ Factorisation is unique. So a divisor of $90$ has only the primes $2$, $3$ and $
 Let $R$ be an integral domain with unique factorisation. Let $p_1, \dots, p_n$ be irreducible elements, no two of which differ by a unit, and let $a = u\prod p_i^{e_i}$ and $b = v\prod p_i^{f_i}$ with units $u$ and $v$ and exponents $\ge 0$. Then $\prod p_i^{\min(e_i, f_i)}$ is a greatest common divisor of $a$ and $b$.
 :::
 
+:::aloud
+$\prod p_i^{\min(e_i, f_i)}$ | the product of all p i to the smaller one of e i and f i
+:::
+
 So in $T$ unique factorisation must fail. Indeed we saw two different factorisations of $\sin t\cos t$ at the beginning. All four factors have degree $1$, so they are irreducible. But if one allows complex coefficients, every ideal has one generator, and [factorisation becomes unique][^complex]. Let us go there and look back.
 
 [^complex]: [Why does one generator for every ideal make factorisation unique?](/read/dev.ring.factors.pid-unique.two-halves)
@@ -79,6 +84,11 @@ $$(u - a)^* = u^{-1} - \bar a = -\bar a\,u^{-1}\bigl(u - 1/\bar a\bigr) .$$
 Let $h^* = h$, and let $a$ be a zero of $h$. Which other zero must $h$ have? For which $a$ is it $a$ itself?
 +++
 If $u - a$ is a factor of $h$, then $(u - a)^*$ is a factor of $h^* = h$. Up to a unit this is $u - 1/\bar a$. So $1/\bar a$ is a zero too. The same holds for powers of $u - a$, and forming $h^*$ twice gives $h$ back. So both occur equally often. We have $1/\bar a = a$ exactly if $a\bar a = 1$, so if $a$ lies on the circle.
+:::
+
+:::aloud
+$h^*$ | h star
+$1/\bar a$ | one over a bar
 :::
 
 So the zeros of a function in $T$ that do not lie on the circle come in pairs. For example, $2 - \cos t$ is never $0$ for real $t$. With $\cos t = \tfrac12(u + u^{-1})$ it is $-\tfrac12u^{-1}(u^2 - 4u + 1)$, and its zeros are $2 + \sqrt3$ and $2 - \sqrt3$. Their product is $1$.
@@ -133,6 +143,8 @@ Common divisors belong to the parts of the common list in which $a$ and $1/\bar 
 :::
 
 In the first case one can take the whole common list. In the second one leaves out one copy of the only point there is. Every other allowed part is contained in what remains.
+
+::live ring-circle/own-zeros
 
 :::recall guess
 Compare with your guess. Is there a third candidate that you did not think of?

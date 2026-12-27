@@ -4,6 +4,7 @@ title: Why is factorisation unique on the sphere and not on the circle?
 status: draft
 commission: the reading "circle-and-sphere" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.sphere.one-minus-height/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -59,6 +60,8 @@ On the circle we get $x^2 = 0$, and $x$ is not $0$. So $1 - y$ is not prime, ove
 :::
 
 One can see the difference between the two fields. Over the complex numbers $1 - z$ vanishes not at one point of the sphere but on [two lines][^lines], $x = iy$ and $x = -iy$ at the height $z = 1$. On the real sphere there are no lines. Only the point is left where the two lines meet.
+
+::live ring-circle/own-height
 
 [^lines]: These lines lie completely on the complex sphere, because $x^2 + y^2 = 0$ and $z = 1$ give $x^2 + y^2 + z^2 = 1$.
 

@@ -55,7 +55,7 @@ lemma differences : Tendsto (fun n : ℕ => f (n+1) - f n) atTop (𝓝 0) := by
   · filter_upwards [eventually_gt_atTop 0] with n hn
     rw [Real.logb_div (by positivity) (by positivity), mul_sub]
     unfold f
-    rw [Function.comp_apply, Nat.cast_add, Nat.cast_one, ← sub_div, add_sub_add_left_eq_sub, abs_div, abs_of_pos two_pos]
+    rw [Function.comp_apply, Nat.cast_add, Nat.cast_one, ← sub_div, add_sub_add_left_eq_sub, abs_div, abs_of_pos (two_pos : (0:ℝ) < 2)]
     exact div_le_div_of_nonneg_right (Real.abs_cos_sub_cos_le _ _) (by norm_num)
   · simpa using angle.abs.div_const 2
 

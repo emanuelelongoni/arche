@@ -112,7 +112,7 @@ private lemma elbow {b c : ℝ} (hb : b ∈ turn) (hc : c ∈ Icc 0 π)
 
 private lemma needed {p : P} {x : ℝ × ℝ} (h : sol p x) :
     len p ^ 2 = 2 + 2*cos x.2 := by rw [← h.2.2, lenSq]
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 300000 in
 
 theorem reach :
     (∀ p : P, 0 < len p → len p < 2 →
@@ -153,7 +153,9 @@ theorem reach :
     obtain ⟨a,ha,ua⟩ := shoulder (p := p) (b := 0) (by linarith) (by rw [hp,cos_zero]; norm_num)
     refine ⟨(a,0), ⟨ha.1,⟨le_rfl, by positivity⟩,ha.2⟩, ?_⟩
     rintro ⟨x,y⟩ h
-    have hh : len p ^ 2 = 2 + 2*cos y := needed h
+    have hzero : (0:ℝ) ∈ turn := ⟨le_rfl, mul_pos two_pos pi_pos⟩
+    have hsol : sol p (a,0) := ⟨ha.1, hzero, ha.2⟩
+    refine ⟨(a,0), hsol, ?_⟩
     rw [hp] at hh
     have hy : y = 0 := by
       rcases elbow h.2.1 ⟨le_rfl,pi_pos.le⟩ (by rw [cos_zero]; linarith) with e | e

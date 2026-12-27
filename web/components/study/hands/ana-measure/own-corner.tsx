@@ -30,7 +30,7 @@ export default function OwnCorner() {
       <p>Pull the point. It cuts a rectangle out of the bad corner. On the rest of the square nothing is infinite, and both orders give the same number.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.a === a && g.b === b)} on={(i) => cut(GIVEN[i].a, GIVEN[i].b)} label="A rectangle to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 400 420" className="art art--square" role="img" aria-label={`The square without a rectangle of width ${dec(a)} and height ${dec(b)}`}>
+        <svg ref={svg} viewBox="0 0 400 420" className="art art--square" role="group" aria-label={`The square without a rectangle of width ${dec(a)} and height ${dec(b)}`}>
           <path className="up" d={`M20 380H380V20Z`} />
           <path className="down" d={`M20 380V20H380Z`} />
           <rect className="cutout" x={20} y={y} width={a * S} height={b * S} />

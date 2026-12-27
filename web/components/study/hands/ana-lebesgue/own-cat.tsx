@@ -69,7 +69,7 @@ export default function OwnCat({ show = "factor" }: { show?: "factor" | "ball" }
             before
           </text>
         </svg>
-        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="img" aria-label="After">
+        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="group" aria-label="After">
           <path className="guide" d={`M20 ${CY}H440M${CX} 20V370`} />
           {drawing((v) => send(m, v))}
           {show === "ball" && axes.map((v, i) => <path key={i} className="goal" d={`M${CX} ${CY}L${P(send(m, v))}`} />)}

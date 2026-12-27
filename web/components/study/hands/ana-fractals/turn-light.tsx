@@ -41,7 +41,7 @@ export default function TurnLight() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.deg === deg)} on={(i) => setDeg(GIVEN[i].deg)} label="A direction to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 520 440" className="art art--square" role="img" aria-label={`The shadow has ${pieces.length} ${whole ? "piece" : "pieces"}`}>
+        <svg ref={svg} viewBox="0 0 520 440" className="art art--square" role="group" aria-label={`The shadow has ${pieces.length} ${whole ? "piece" : "pieces"}`}>
           {pieces.flat().length <= 128 &&
             pieces.flat().map((v, i) => {
               const [x, y] = on(v);

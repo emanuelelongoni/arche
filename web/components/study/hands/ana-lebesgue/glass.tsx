@@ -31,7 +31,7 @@ export default function Glass() {
       </p>
       <Choose names={DUSTS.map((u) => u.name)} at={at} on={setAt} label="The dust" />
       <Choose names={["the left end", "the edge of the largest gap", "a grain inside"]} at={spot === "end" ? 0 : spot === "edge" ? 1 : 2} on={(i) => setSpot(i === 0 ? "end" : i === 1 ? "edge" : 0.4)} label="A grain to begin with" />
-      <svg ref={svg} viewBox={`0 0 ${W} 214`} className="art" role="img" aria-label={`The dust, and the neighbourhood of the grain ${dec(x, 3)}`}>
+      <svg ref={svg} viewBox={`0 0 ${W} 214`} className="art" role="group" aria-label={`The dust, and the neighbourhood of the grain ${dec(x, 3)}`}>
         <rect className="grains" x={X(0)} y={34} width={L} height={22} />
         {gaps(d, 0, 1, 1 / L).map(([a, b]) => (
           <rect key={a} className="cut-out" x={X(a).toFixed(2)} y={33} width={((b - a) * L).toFixed(2)} height={24} />

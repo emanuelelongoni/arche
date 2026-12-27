@@ -35,7 +35,7 @@ export default function OwnHills({ show = "sun" }: { show?: "sun" | "way" }) {
     <>
       <p>{show === "sun" ? "Pull the corners up and down. The sun rises on the right, and the dark parts lie in the shade." : "These are still your hills. Now they are the height of a hiker at the times 0 to 8. Above them, the broken line is the way travelled up and down so far, and the dotted one is this way minus the height gained."}</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.h.join() === h.join())} on={(i) => own.set({ h: GIVEN[i].h })} label="Hills to begin with" />
-      <svg ref={svg} viewBox="0 0 720 290" className="art" role="img" aria-label={show === "sun" ? `Hills with ${dark.length} intervals of shade` : `The height, and the way ${way[8]}`}>
+      <svg ref={svg} viewBox="0 0 720 290" className="art" role="group" aria-label={show === "sun" ? `Hills with ${dark.length} intervals of shade` : `The height, and the way ${way[8]}`}>
         <path className="axis" d={`M30 ${BASE}H670${show === "way" ? "M30 150H670" : ""}`} />
         {show === "sun" && (
           <>

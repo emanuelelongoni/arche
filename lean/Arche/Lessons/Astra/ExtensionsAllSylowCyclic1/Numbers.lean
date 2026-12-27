@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Structure
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Shared
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Derived
 import Arche.Lessons.Foundations.MixedSheet
@@ -91,8 +92,7 @@ lemma counter {N : ℕ} (hn : 0 < N) (h : ¬ N.Coprime N.totient) :
       rw [card] at cp
       exact hp.ne_one (by simpa [Nat.Coprime] using cp)
 
-theorem assembled
-    (structureTheorem : ∀ G : Type, ∀ [Group G] [Finite G] [IsZGroup G], Classified G)
+theorem certificate
     (N : ℕ) (hn : 1 ≤ N) :
     (Squarefree N → ∀ G : Type, ∀ [Group G], Nat.card G = N → IsZGroup G) ∧
     ((∀ G : Type, ∀ [Group G], Nat.card G = N → IsCyclic G) ↔ N.Coprime N.totient) := by
@@ -108,6 +108,6 @@ theorem assembled
     have : Finite G := Nat.finite_of_card_ne_zero (by omega)
     subst N
     have := squarefree G (sf cop)
-    exact readOff G (structureTheorem G) cop
+    exact readOff G (Structure.classify G) cop
 
 end Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Numbers

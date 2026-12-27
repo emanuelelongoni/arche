@@ -1,0 +1,26 @@
+id: prob.entropy.known-to-receiver
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Send only what is new, without knowing what is new
+gist: If two lists differ in at most one place, a few bits are enough to tell one to the owner of the other, and
+  the sender need not know the other list.
+body: |-
+  Let $r\ge1$ and $n=2^r-1$. Let $Y$ be a uniformly chosen element of $\mathbb F_2^n$. Let $E$ be independent of $Y$ and uniformly chosen among the $n+1$ elements of $\mathbb F_2^n$ with at most one entry $1$. Let $X=Y+E$.
+
+  (a) $H(X)=n$ and $H(X\mid Y)=r$.
+
+  (b) There are maps $s:\mathbb F_2^n\to\mathbb F_2^r$ and $g:\mathbb F_2^r\times\mathbb F_2^n\to\mathbb F_2^n$ with $g(s(X),Y)=X$ in every case.
+
+  (c) If a map $t$ from $\mathbb F_2^n\times\mathbb F_2^n$ to a finite set $M$ and a map $g:M\times\mathbb F_2^n\to\mathbb F_2^n$ satisfy $g(t(X,Y),Y)=X$ in every case, then $|M|\ge2^r$. So the sender could not save anything by knowing $Y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: The entropy of a variable, given another one.
+- atom: prob.independence.definition
+  capability: read
+  reason: Independent random variables.

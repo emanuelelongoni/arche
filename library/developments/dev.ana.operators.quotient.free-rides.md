@@ -21,7 +21,7 @@ On the map it is $\sqrt{10}$. But nobody walks this way. You take the tram to $(
 And now suppose that the town has not two dimensions but infinitely many, and that very many rides are free. Can it happen that no ride leads from one place to another, and that still you get there with as little walking as you like? Guess in one line.
 :::
 
-Two places that are joined by a tram are the same place, if one counts only the walking. So we do what [the quotient of a vector space][^quotient] does: we count a subspace $U$, here the line of the tram, as zero. The town becomes a set of parallel lines, and these can be added and stretched. New is only the question of this page. *How long is such a line?*
+Two places that are joined by a tram are the same place, if one counts only the walking. So we do what [the quotient of a vector space][^quotient] does: we count a subspace $U$, here the line of the tram, as zero. The town becomes a set of parallel lines, and these can be added and stretched. Only one question is new. *How long is such a line?*
 
 [^quotient]: [The quotient](/read/dev.lin.spaces.quotient.make-it-zero) $V/U$. Its elements are the sets $x + U$ of all $x + u$ with $u$ in $U$, called *cosets* or *classes*. One calculates with representatives.
 

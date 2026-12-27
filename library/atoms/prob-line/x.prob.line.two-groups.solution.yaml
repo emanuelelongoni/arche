@@ -7,7 +7,7 @@ gist: The total sum of squares splits into a part between the groups and a part 
 body: |-
   *The answer*
 
-  (a) $PY=(5,5,5,10,10,10)$, the residual sum of squares is $16$, and $s^2=4$. (b) From $0.47$ to $9.53$. (c) $F=9.375$, and this is the square of the quotient that belongs to (b). (d) The scatter of the group averages, and the scatter within the groups.
+  (a) $PY=(5,5,5,10,10,10)$, the residual sum of squares is $16$, and $s^2=4$. (b) The interval from $0.47$ to $9.53$. (c) $F=9.375$, and this is the square of the quotient that belongs to (b). (d) The scatter of the group averages, and the scatter within the groups, if the latter is not $0$.
 
   *The argument*
 
@@ -17,8 +17,8 @@ body: |-
 
   *Step 3.* $F=9.375$.  The average of all six numbers is $7.5$. So $PY-P_0Y$ has the entries $\pm2.5$ and the squared length $37.5$. Hence $F=\frac{37.5/1}{16/4}=9.375$. The quotient for the assumption $m_1=m_2$ is $T=\frac5{2\sqrt{2/3}}$, and $T^2=\frac{25}{4\cdot2/3}=9.375$, as (d) of [[prob.line.nested]] says. The value is larger than $7.71$, and in the same way the interval in (b) does not contain $0$. With the exact numbers of the two laws both are the same condition, since the second is the square of the first. The rounded ones agree with this: $2.776^2\approx7.706$.
 
-  *Step 4.* For $q$ groups with the averages $\bar Y_g$ and the total average $\bar Y$ one calculates
-  $$F=\frac{\frac1{q-1}\sum_gn_g(\bar Y_g-\bar Y)^2}{\frac1{n-q}\sum_g\sum_{i\text{ in }g}(Y_i-\bar Y_g)^2}.$$  Here $W$ consists of the vectors that are constant on each group, and $W_0$ of the constant ones. The dimensions are $q$ and $1$. The numerator measures how far the averages of the groups differ, and the denominator how far the numbers within a group differ. If all means are equal, both have the expectation $\sigma^2$ by (b) of [[prob.line.nested]]. $\blacksquare$
+  *Step 4.* For $q$ groups with the averages $\bar Y_g$ and the total average $\bar Y$ one calculates, if the numbers within the groups are not all equal to their averages,
+  $$F=\frac{\frac1{q-1}\sum_gn_g(\bar Y_g-\bar Y)^2}{\frac1{n-q}\sum_g\sum_{i\text{ in }g}(Y_i-\bar Y_g)^2}.$$  The condition says that the denominator is positive. It holds with the chance $1$, since $n>q$ and $\sigma^2>0$. Here $W$ consists of the vectors that are constant on each group, and $W_0$ of the constant ones. The dimensions are $q$ and $1$. The numerator measures how far the averages of the groups differ, and the denominator how far the numbers within a group differ. If all means are equal, both have the expectation $\sigma^2$ by (b) of [[prob.line.nested]]. $\blacksquare$
 
   *Remarks*
 
@@ -57,7 +57,7 @@ steps:
   after:
   - s1
 - id: s4
-  output: For $q$ groups with the averages $\bar Y_g$ and the total average $\bar Y$ one calculates $$F=\frac{\frac1{q-1}\sum_gn_g(\bar
+  output: For $q$ groups with the averages $\bar Y_g$ and the total average $\bar Y$ one calculates, if the numbers within the groups are not all equal to their averages, $$F=\frac{\frac1{q-1}\sum_gn_g(\bar
     Y_g-\bar Y)^2}{\frac1{n-q}\sum_g\sum_{i\text{ in }g}(Y_i-\bar Y_g)^2}.$$
   title: More than two groups
 lean:

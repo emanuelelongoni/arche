@@ -3,7 +3,7 @@ kind: solution
 cluster: prob-line
 status: draft
 title: Divide each equation by its uncertainty
-gist: After each result has been divided by its standard deviation, all errors are equal and the known theorem applies.
+gist: Divide each equation by the standard deviation of its error. The errors then have the variance 1 and are still uncorrelated, so the theorem of Gauss and Markov applies.
 body: |-
   *The answer*
 
@@ -28,7 +28,7 @@ solves: x.prob.line.unequal-instruments
 requires:
 - atom: prob.line.gauss-markov
   capability: apply
-  reason: The theorem for equal errors.
+  reason: The theorem for uncorrelated errors with equal variances.
 parts:
 - id: answer
   title: The answer
@@ -39,7 +39,7 @@ parts:
 steps:
 - id: s1
   output: Part (c) holds.
-  title: Make the errors equal
+  title: Make the variances of the errors equal
 - id: s2
   output: Part (b) holds.
   title: One unknown number

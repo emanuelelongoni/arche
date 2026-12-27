@@ -124,7 +124,7 @@ From the middle of July a quarter of a year leads to the middle of October, and 
 This was your day.
 :::
 
-Now October tells us something about the walls. Say that the cellar is warmest on the first of October, two and a half months after the hottest day. Of the twelve months of a full turn these are $\frac{2.5}{12}$, so $\delta = 75°$. Then $a = \frac\omega{\tan75°}$ is about $0.0046$ for each day, and the halving time $\frac{\log2}a$ is about $150$ days. The height is $\cos75°$, about a quarter. If the months outside go from $1$ to $21$ degrees, the cellar goes from about $8.4$ to $13.6$. [One date in the calendar has told us how much the cellar forgets in a month][^month], and how far it will ever get from the mean of the year.
+Now the date tells us something about the walls. Say that the cellar is warmest on 29 September, $76$ days after the hottest day. Of the $365$ days of a full turn these are nearly $\frac5{24}$, so $\delta$ is $75°$. Then $a = \frac\omega{\tan75°}$ is about $0.0046$ for each day, and the halving time $\frac{\log2}a$ is about $150$ days. The height is $\cos75°$, about a quarter. If the months outside go from $1$ to $21$ degrees, the cellar goes from about $8.4$ to $13.6$. [This one date has told us how much the cellar forgets in a month][^month], and how far it will ever get from the mean of the year.
 
 [^month]: In $30$ days the factor is $e^{-0.0046 \cdot 30}$, about $0.87$. So the cellar has forgotten about an eighth of what it knew a month ago.
 

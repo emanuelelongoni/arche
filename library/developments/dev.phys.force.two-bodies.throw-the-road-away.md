@@ -66,7 +66,7 @@ A planet and its star pull at each other. So there is no fixed centre round whic
 [^wobble]: ![wobble]
   A star and its planet, far too close and the planet far too heavy, so that one can see both circles. They are always on opposite sides of the cross.
 
-Jupiter has about a thousandth of the mass of the Sun, more exactly the part $\frac1{1047}$, and is $778$ million kilometres away. So it makes the Sun run round a point that is $743\,000$ kilometres from the Sun's centre, a little more than the Sun's own radius. This takes nearly twelve years, with $12$ metres per second, about as fast as the fastest sprinters run.
+Jupiter has about a thousandth of the mass of the Sun, more exactly the part $\frac1{1047}$, and is $778$ million kilometres away. So it makes the Sun run round a point that is $742\,000$ kilometres from the Sun's centre, a little more than the Sun's own radius. This takes nearly twelve years, with $12$ metres per second, about as fast as the fastest sprinters run.
 
 This is how the first planet of another star like the Sun was found. In 1995 Mayor and Queloz [reported][^peg] that the star 51 Pegasi comes towards us and goes away from us in turn, with up to $59$ metres per second, once in $4.23$ days. Nothing could be seen beside it.
 
@@ -147,6 +147,8 @@ It is the same fuel and the same metal, and yet the gain is half as large again.
 
 [^stages]: ![stages]
   The mass that is left, on the left for one rocket, on the right for two. The fuel is dark, the metal light. To let go of an empty stage makes the next quotient better.
+
+::live phys-force/own-rocket show=stages
 
 ::drills rocket
 

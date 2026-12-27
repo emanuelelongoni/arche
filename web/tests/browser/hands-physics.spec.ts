@@ -85,6 +85,7 @@ test("a longer arrow swings further and not longer, and the reader's valley goes
   const out = valleys.nth(1).getByRole("slider", { name: "How far out the thing is let go" });
   await press(page, out, "ArrowLeft", 18);
   await expect(valleys.nth(1).locator("svg text", { hasText: "74.16" })).toBeVisible();
+  await expect(valleys.nth(0)).toContainText("There is no spring at the bottom of this one.");
   await press(page, out, "ArrowRight", 18);
   await expect(valleys.nth(1)).toContainText("Half as far out it would take 14.83, twice as long.");
   await pull(page, valleys.nth(1).getByRole("slider", { name: "The height of the valley on the left" }), 0, -60);

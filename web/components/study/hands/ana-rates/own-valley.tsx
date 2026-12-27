@@ -24,6 +24,12 @@ const GIVEN: { name: string; valley?: Valley; shape: Shape; late?: true }[] = [
 const short = (v: number) => dec(v, 2).replace(/\.?0+$/, "");
 /** A place in words, with "about" if two decimals do not give it exactly. */
 const near = (v: number) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? short(v) : `about ${dec(v)}`);
+/** A time with two decimals, or with as many more as it takes to tell it from the upper limit of the picture. */
+function timed(t: number) {
+  let digits = 2;
+  while (digits < 6 && Math.abs(Number(t.toFixed(digits)) - LONG) < 1e-9) digits++;
+  return dec(t, digits);
+}
 const own = kept<Shape & { given: number; h: number }>({ ...GIVEN[1].shape, given: 1, h: 1 });
 
 const [CX, U, FLOOR, TALL] = [230, 105, 268, 120];
@@ -76,23 +82,27 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
     <>
       <p>
         {show === "spring"
-          ? "Shape a valley with the two green points, and choose with the other one how far out the thing is let go. The dashed line is the spring at the bottom."
-          : "This is still your valley. The second picture shows the time of a swing for distances up to 1.8, calculated at sixty of them and joined. The narrow swings stand on the left. At a dotted upright line the time grows beyond every bound. Where the curve is missing, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
+          ? `Shape a valley with the two green points, and choose with the other one how far out the thing is let go. ${valley.bend ? "The dashed line is the spring at the bottom." : "There is no spring at the bottom of this one."}`
+          : "This is still your valley. The second picture shows the time of a swing for distances from 0.03 to 1.8, calculated at sixty of them and joined. The narrow swings stand on the left. At a dotted upright line the time grows beyond every bound. Where the curve is missing, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
       </p>
       <Choose names={offered.map((g) => g.name)} at={offered.findIndex((g) => g.i === given)} on={(k) => own.set({ ...offered[k].shape, given: offered[k].i })} label="A valley to begin with" />
       <div className={show === "times" ? "duo duo--even" : "duo"}>
         <svg ref={svg} viewBox="0 0 460 320" className="art art--square" role="group" aria-label="A valley with a local minimum at 0, and the place where the thing is let go">
-          {valley.bend ? <path className="beside beside--broken" d={line(ground.map(([x]) => [X(x), Y((valley.bend! * x * x) / 2)] as const), inside)} /> : null}
-          <path className="law" d={line(ground.map(([x, v]) => [X(x), Y(v)] as const), inside)} />
-          {b !== null && <path className="guide" d={`M${X(Math.max(b, -2.1)).toFixed(1)} ${Y(valley.v(h)).toFixed(1)}H${X(h).toFixed(1)}`} />}
-          {b !== null && b > -2 && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
-          <path className="guide" d={`M${X(h).toFixed(1)} ${clamp(Y(valley.v(h)), 8, 300).toFixed(1)}V300`} />
+          {/* High up the marks would lie over what stands above the drawing. */}
+          <svg x={0} y={0} width={460} height={320} viewBox="0 0 460 320" overflow="hidden">
+            {valley.bend ? <path className="beside beside--broken" d={line(ground.map(([x]) => [X(x), Y((valley.bend! * x * x) / 2)] as const), inside)} /> : null}
+            <path className="law" d={line(ground.map(([x, v]) => [X(x), Y(v)] as const), inside)} />
+            {b !== null && <path className="guide" d={`M${X(Math.max(b, -2.1)).toFixed(1)} ${Y(valley.v(h)).toFixed(1)}H${X(h).toFixed(1)}`} />}
+            {b !== null && b > -2 && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
+            <path className="guide" d={`M${X(h).toFixed(1)} ${clamp(Y(valley.v(h)), 8, 300).toFixed(1)}V300`} />
+            {Y(valley.v(h)) < 8 && <path className="hop hop-b" d={`M${X(h).toFixed(1)} 36V10m-7 9l7 -9l7 9`} />}
+          </svg>
           <Grip svg={svg} x={X(-1)} y={Y(valley.v(-1))} now={left} min={0.1} max={1.8} kind="a" label="The height of the valley on the left" move={(_, y) => side("left", (FLOOR - y) / TALL)} nudge={(d) => side("left", valley.v(-1) + d / 20)} />
           <Grip svg={svg} x={X(1)} y={Y(valley.v(1))} now={right} min={0.1} max={1.8} kind="a" label="The height of the valley on the right" move={(_, y) => side("right", (FLOOR - y) / TALL)} nudge={(d) => side("right", valley.v(1) + d / 20)} />
           <Grip svg={svg} x={X(h)} y={300} now={h} min={0.05} max={FAR} kind="b" label="How far out the thing is let go" move={(x) => far((x - CX) / U)} nudge={(d) => far(h + d / 20)} />
         </svg>
         {show === "times" && (
-          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for sixty distances at which the thing is let go. ${t === null ? `At ${short(h)} there is no swing about 0.` : t > LONG ? `At ${short(h)} the time ${dec(t)} lies above the picture.` : ""}`}>
+          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for sixty distances at which the thing is let go. ${t === null ? `At ${short(h)} there is no swing about 0.` : t > LONG ? `At ${short(h)} the time, ${timed(t)}, lies above the picture.` : ""}`}>
             <path className="axis" d={`M${H(0)} 20V${BOTTOM}H436`} />
             {[0, 5, 10].map((s) => (
               <text key={s} x={24} y={S(s) + 6}>
@@ -120,7 +130,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
               <>
                 <path className="hop hop-b" d={`M${H(h).toFixed(1)} 62V34m-7 9l7 -9l7 9`} />
                 <text x={clamp(H(h), 70, 420)} y={86}>
-                  {dec(t)}
+                  {timed(t)}
                 </text>
               </>
             )}
@@ -133,7 +143,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
               The second derivative at the bottom is <Scrub value={bend} min={0.2} max={3} step={0.1} label="The second derivative at the bottom" show={(v) => dec(v, 1)} on={(v) => shape({ bend: Math.round(v * 10) / 10 })} />.
             </p>
           )}
-          <p className="big">{t === null ? `Let go at ${short(h)}, ${goes.kind === "stays" ? "it stays there. The valley is level at this place." : goes.kind === "nears" ? `it comes nearer and nearer to ${near(goes.place)}, and never arrives.` : "it does not swing to and fro about 0."}` : `Let go at ${short(h)}, it takes the time ${dec(t)} for one swing.`}</p>
+          <p className="big">{t === null ? `Let go at ${short(h)}, ${goes.kind === "stays" ? "it stays there. The valley is level at this place." : goes.kind === "nears" ? `it comes nearer and nearer to ${near(goes.place)}, and never arrives.` : "it does not swing to and fro about 0."}` : `Let go at ${short(h)}, it takes the time ${timed(t)} for one swing.`}</p>
           {T ? (
             <p>
               {t !== null && `That is ${compare}, which takes ${dec(T)}. `}

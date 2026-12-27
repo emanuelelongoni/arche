@@ -95,12 +95,12 @@ lemma no_limit (g : ℝ → ℝ) (hg : ContinuousOn g U) :
       with x hx hx'
     exact hx.symm.trans (indicator_of_notMem (not_lt.mpr hx'.2) _)
   have b : g =ᵐ[volume.restrict (Icc (1/2:ℝ) 1)] fun _ => 1 := by
-    rw [← Measure.restrict_Ioc_eq_restrict_Icc]
+    rw [← restrict_Ioc_eq_restrict_Icc]
     filter_upwards [ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Icc_self.trans r) eq,
       ae_restrict_mem measurableSet_Ioc] with x hx hx'
     exact hx.symm.trans (indicator_of_mem hx'.1 _)
-  have aa := Measure.eqOn_Icc_of_ae_eq (by norm_num) a (hg.mono l) continuousOn_const
-  have bb := Measure.eqOn_Icc_of_ae_eq (by norm_num) b (hg.mono r) continuousOn_const
+  have aa := Measure.eqOn_Icc_of_ae_eq volume (by norm_num) a (hg.mono l) continuousOn_const
+  have bb := Measure.eqOn_Icc_of_ae_eq volume (by norm_num) b (hg.mono r) continuousOn_const
   exact zero_ne_one ((aa (show (1/2:ℝ) ∈ Icc 0 (1/2) by norm_num)).symm.trans
     (bb (show (1/2:ℝ) ∈ Icc (1/2) 1 by norm_num)))
 

@@ -1,0 +1,26 @@
+id: chem.shapes.false-shape.witness
+kind: witness
+cluster: chem-shapes
+status: draft
+title: A prism and two planes
+gist: They have the same counts for all labels, but in one each place has two farthest partners, and in the other
+  only one.
+body: |-
+  Take the corners of an upright prism over an equilateral triangle, and six places by turns over and under the corners of a regular hexagon, at the height $t$, with $2t^2\ne r^2$. By [[chem.shapes.six-alike]] the turns of both move the numbered places in the same six ways. So the number of forms is the same for every choice of labels, and so is the number up to mirror images.
+
+  But the shapes are different. In the prism the greatest distance is that of the diagonals of the side faces, and each corner is the end of two of them. In the two planes the greatest distance is that of opposite places, and each place has only one opposite. No motion and no change of scale can alter this.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+refutes: chem.shapes.false-shape
+requires:
+- atom: chem.shapes.six-alike
+  capability: apply
+  reason: Take the equality of all counts from there.
+lean:
+  path: lean/Arche/Lessons/Astra/ChemShapes2/Prism.lean
+  declaration: Arche.Lessons.Astra.ChemShapes2.Prism.witness
+  scope: A concrete prism and alternating hexagon with radius 2 and heights ±1 have identical form sets and cardinalities
+    for every label selection, with or without reflections, yet no scaled distance-preserving bijection. Uses squared
+    distances and orientation on a spanning tetrahedron to test motions, without a separate ambient extension theorem.

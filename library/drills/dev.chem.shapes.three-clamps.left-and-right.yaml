@@ -1,0 +1,77 @@
+owner: dev.chem.shapes.three-clamps.left-and-right
+piles:
+- name: clamps
+  title: The violet salt again
+  show: 1
+  place: after the three clamps
+  note: '*Two clamps are enough.* Take the octahedron and place the two single groups first. Then see in how many ways the
+    clamps can fill the rest, and look for a mirror. One of the two colours holds more than its bottle shows.'
+  items:
+  - id: dev.chem.shapes.three-clamps.left-and-right/two-chlorines
+    marks:
+      purpose: clamps-on-an-octahedron
+      capability: apply
+      about:
+      - chem.shapes.octahedron
+      - chem.shapes.mirror
+      needs: []
+      world: molecules
+      load: 3
+      belief: With two equal single groups there is always a mirror.
+    form: numbers
+    question: Two chlorines and two equal clamps fill the six corners of a regular octahedron. No clamp joins opposite corners.
+      How many forms are there, if left and right are counted separately?
+    rows:
+    - with the chlorines opposite each other
+    - with the chlorines at neighbouring corners
+    answer:
+    - 1
+    - 2
+    explanation: If the chlorines are opposite, the four other corners form a square, and the clamps lie on two opposite sides
+      of it. The two ways to do this are taken to each other by a quarter turn, and there are mirrors. So there is one form.
+      If the chlorines are neighbours, call the corners opposite to them $P$ and $Q$, and the last two $R$ and $S$, which
+      are opposite to each other. The clamps cannot join $R$ with $S$, so they join $P$ with $R$ and $Q$ with $S$, or $P$
+      with $S$ and $Q$ with $R$. A half turn that exchanges the chlorines leaves each of these unchanged, and the mirror through
+      the chlorines takes one to the other. They are a left and a right form. So the violet salts should be separable, and
+      the green ones should not.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesThreeClampsLeftAndRight2/Octahedron.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesThreeClampsLeftAndRight2.Octahedron.certificate
+      scope: "Under the 24 spatial rotations, unordered chlorines and two equal nonopposite clamps give one orbit with opposite chlorines and two with adjacent chlorines."
+- name: angles
+  title: Not quite pure
+  show: 1
+  place: after the table of angles
+  note: '*Left takes away from right.* Each form turns the light by its share, in opposite directions. A sample that turns
+    it less than the pure substance does need not be a new substance. It may be a mixture.'
+  items:
+  - id: dev.chem.shapes.three-clamps.left-and-right/half-the-angle
+    marks:
+      purpose: read-a-rotation
+      capability: apply
+      about:
+      - chem.shapes.mirror
+      needs: []
+      world: molecules
+      load: 2
+      belief: Half the angle means half of the right form.
+    form: numbers
+    question: The pure right form of a salt turns the light by $+152°$ and the pure left form by $-152°$, under fixed conditions.
+      In a mixture the angles add up in proportion to the shares. A sample consists of these two forms and nothing else, and it
+      turns the light by $+76°$ under the same conditions.
+      How many parts in a hundred of it are
+    rows:
+    - the right form
+    - the left form
+    answer:
+    - 75
+    - 25
+    explanation: 'Let the share of the right form be $p$. Then $152p - 152(1-p) = 76$, so $2p - 1 = \frac12$ and $p = \frac34$.
+      One can also say it so: a quarter of the left form cancels a quarter of the right one, and one half of the right form
+      is left over.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesThreeClampsLeftAndRight2/Angle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesThreeClampsLeftAndRight2.Angle.certificate
+      scope: "In a mixture consisting of the two forms, the sum and rotation equations hold exactly for right share 75 percent and left share 25 percent."

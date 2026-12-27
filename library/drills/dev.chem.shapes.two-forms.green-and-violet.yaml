@@ -1,0 +1,79 @@
+owner: dev.chem.shapes.two-forms.green-and-violet
+piles:
+- name: counts
+  title: Two shapes, two numbers
+  show: 1
+  place: after the book of 1911
+  note: '*Three axes.* On the octahedron it helps to forget the corners and think of the axes: each corner has one opposite
+    and four neighbours. Then compare with the ring of six, where the distance round the ring counts.'
+  items:
+  - id: dev.chem.shapes.two-forms.green-and-violet/two-and-one
+    marks:
+      purpose: count-on-the-octahedron
+      capability: apply
+      about:
+      - chem.shapes.octahedron
+      - chem.shapes.six-alike
+      needs: []
+      world: molecules
+      load: 3
+      belief: The octahedron always has one form fewer.
+    form: numbers
+    question: Of six equal places round a metal two get the group $X$ and one gets the group $Y$. The three others stay as
+      they were. How many forms are possible? Mirror images are counted as the same.
+    rows:
+    - on a regular octahedron
+    - on a flat regular hexagon
+    answer:
+    - 3
+    - 6
+    explanation: 'On the octahedron the two $X$ are opposite, and then every other corner is equal: one form. Or they are
+      neighbours, and then $Y$ is opposite to one of them or to neither: two more. In the hexagon the third change gives two
+      products from the neighbours, three from the pair with one place between, and one from the opposite pair, together six.
+      They are all different, because the two $X$ can be recognised.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesTwoFormsGreenAndViolet2/Labels.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesTwoFormsGreenAndViolet2.Labels.counts
+      scope: "All labellings with two X sites and one Y site have unique representatives among three octahedral and six hexagonal forms. Uses the full signed-axis and dihedral actions respectively."
+- name: forced
+  title: At least and exactly
+  show: 1
+  place: after the theorem on two forms
+  note: '*Two readings of one number.* "Two forms have been found" and "there are exactly two forms" sound alike. Go through
+    the shapes with six equal places and ask what each of the two sentences allows.'
+  items:
+  - id: dev.chem.shapes.two-forms.green-and-violet/which-conclusions
+    marks:
+      purpose: at-least-or-exactly
+      capability: apply
+      about:
+      - chem.shapes.two-forms
+      - chem.shapes.six-alike
+      needs: []
+      world: molecules
+      load: 3
+      belief: Two found forms prove the octahedron.
+    form: choice
+    many: true
+    question: Six equal places in space surround a metal, and any of them can be taken to any other by a symmetry. All forms
+      here have two equal changes, and mirror images are counted as the same. Which conclusions are right?
+    options:
+    - Three forms have been found. So the places are not the corners of a regular octahedron.
+    - In twelve cases two forms have been found and never a third. So the places are the corners of a regular octahedron.
+    - Only one form has been found. So at least one more is possible.
+    - There are exactly two forms. So the places are the corners of a regular octahedron.
+    - Two forms have been found. So the places are not the corners of a prism.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The regular octahedron allows only two forms, so three found ones exclude it. One form alone is impossible
+      for six places, because then all fifteen distances would be equal, and in space there are at most four points with equal
+      distances. Exactly two forms force the regular octahedron. But two found forms do not exclude the shapes that allow
+      three, such as the hexagon and the prism, however often two were found.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesTwoFormsGreenAndViolet2/Conclusions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesTwoFormsGreenAndViolet2.Conclusions.conclusions
+      scope: "All five choices for six distinct points in Euclidean three-space. Proves the two-orbit implication under transitivity, with explicit hexagon and prism counterexamples. Uses distance-preserving permutations and the regular octahedron distance matrix, without separately extending isometries to ambient space."

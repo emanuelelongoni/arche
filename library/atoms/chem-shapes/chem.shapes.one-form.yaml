@@ -1,0 +1,26 @@
+id: chem.shapes.one-form
+kind: statement
+cluster: chem-shapes
+status: draft
+title: One form alone makes a tetrahedron
+gist: If four places allow only one form with two equal changes, all six distances between them are equal.
+body: |-
+  Let $P$ be a set of four places in space.
+
+  (a) Suppose that there is only one form with two equal changes, up to mirror images. In other words, any two of the four places can be taken to any other two by a symmetry of $P$. Then $P$ is the set of corners of a regular tetrahedron.
+
+  (b) Conversely, the corners of a regular tetrahedron have only one form with two equal changes. With four different labels they have exactly two forms, which are handed and mirror images of each other.
+
+  (c) The corners of a square have two forms with two equal changes. With four different labels they have three forms, and none of them is handed.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Compare labellings by symmetries and by turns.
+relations:
+- relation: contrasts-with
+  target: chem.shapes.six-alike
+  reason: For six places with three forms the counts leave several shapes open.

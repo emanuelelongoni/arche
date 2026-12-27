@@ -132,3 +132,31 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* The three bottles: a notebook in which a line can be struck out and never deleted. */
+.page .motion .bottles__book {
+  margin: 16px 0;
+  padding-left: 1.6em;
+}
+.bottles__book li {
+  margin: 4px 0;
+}
+.bottles__book [data-struck] {
+  text-decoration: line-through;
+}
+.motion .bottles__strike {
+  min-height: 24px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--canopy);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bottles .motion__do + .motion__set,
+.bottles__book + .motion__set {
+  margin-top: 16px;
+}

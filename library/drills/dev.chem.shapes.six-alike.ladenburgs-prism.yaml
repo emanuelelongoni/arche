@@ -1,0 +1,80 @@
+owner: dev.chem.shapes.six-alike.ladenburgs-prism
+piles:
+- name: ring
+  title: The same count
+  show: 1
+  place: after the three shapes
+  note: '*Do not count twice.* Before you begin with the second shape, ask whether its symmetries move the numbered places
+    in the same way as those of the first. And look at what is left unchanged, if that is less.'
+  items:
+  - id: dev.chem.shapes.six-alike.ladenburgs-prism/four-equal-changes
+    marks:
+      purpose: transfer-a-count
+      capability: apply
+      about:
+      - chem.shapes.six-alike
+      - chem.shapes.octahedron
+      needs: []
+      world: molecules
+      load: 2
+      belief: The prism allows more forms, because it is not flat.
+    form: numbers
+    question: Four of six equal places get the same new group. Mirror images are counted as the same. How many forms are there,
+      if the places are the corners of
+    rows:
+    - a regular hexagon
+    - an upright prism over an equilateral triangle
+    - a regular octahedron
+    answer:
+    - 3
+    - 3
+    - 2
+    explanation: If four places are changed, two are not. So one can sort by the two places that have stayed as they were.
+      The hexagon has three kinds of pairs. The prism moves its places in the same twelve ways, so it has three as well. In
+      the octahedron two corners are neighbours or opposite, which gives two.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesSixAlikeLadenburgsPrism2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesSixAlikeLadenburgsPrism2.Counts.counts
+      scope: "The four-site subsets fall into exactly three, three and two orbits. The proof transfers to complements for the common hexagon and prism action of chem.shapes.six-alike and for the signed coordinate permutations of the octahedron. Uses those standard actions directly."
+- name: hands
+  title: Handed or not?
+  show: 1
+  place: after the diagonal of the prism
+  note: '*Look for one mirror.* A single reflection that leaves all labels as they are is enough to say no. To say yes you
+    have to know all symmetries that leave the labels unchanged. Equal labels may change places.'
+  items:
+  - id: dev.chem.shapes.six-alike.ladenburgs-prism/which-are-handed
+    marks:
+      purpose: find-a-mirror
+      capability: apply
+      about:
+      - chem.shapes.mirror
+      needs: []
+      world: molecules
+      load: 3
+      belief: Different labels always make a form handed.
+    form: choice
+    many: true
+    question: The places that are not named all carry hydrogen. Which of these forms cannot be turned so that they cover their
+      mirror image?
+    options:
+    - a flat regular hexagon with six different labels
+    - an upright prism over an equilateral triangle, with $A$ and $B$ at the ends of an upright edge
+    - the same prism, with $A$ and $B$ at two corners of the upper triangle
+    - a regular octahedron with $A$ and $B$ at neighbouring corners
+    - the same prism, with $A$ at two corners of the upper triangle and $B$ at the corner under one of them
+    answer:
+    - 2
+    - 4
+    explanation: Nothing in a plane is handed, also with six different labels. The upright edge is left unchanged by the reflection
+      in the plane through this edge and the axis. On the octahedron the plane through the two labelled corners and the middle
+      is a mirror that moves neither of them. On the prism two different labels in one triangle fix its corners, so only the
+      identity leaves them unchanged. In the last form the corner with $B$ stands under one of the two corners with $A$. A
+      symmetry that leaves the labels unchanged must fix this edge, and then the other $A$ too. So again only the identity
+      is left.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevChemShapesSixAlikeLadenburgsPrism2/Hands.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevChemShapesSixAlikeLadenburgsPrism2.Hands.hands
+      scope: "All five options. A plane reflection fixes all six distinct labels, and an octahedral reflection fixes any adjacent pair. In the full prism action and rotation subgroup of chem.shapes.six-alike, precisely the two upper labels and the two upper A labels with B below one are handed."

@@ -7,6 +7,7 @@ import { SWINGS, Swings, type SwingsState } from "./motion/Swings";
 import { CLICKS, Clicks, type ClicksState } from "./motion/Clicks";
 import { DECKS, Decks, type DecksState } from "./motion/Decks";
 import { BOAT, Boat, type BoatState } from "./motion/Boat";
+import { BOTTLES, Bottles, type BottlesState } from "./motion/Bottles";
 import "./motion/motion.css";
 
 /** Things that compute, to be set in a reading, on a page or on a whiteboard. Each keeps its own state. */
@@ -52,6 +53,13 @@ export const OBJECTS: Record<string, { title: string; about: string; width: numb
     width: 460,
     first: DECKS,
     show: (s, set) => <Decks state={s as DecksState} onChange={set} />,
+  },
+  bottles: {
+    title: "The three bottles",
+    about: "Three bottles, a budget and a notebook: which bottle holds which molecule?",
+    width: 640,
+    first: BOTTLES,
+    show: (s, set) => <Bottles state={s as BottlesState} onChange={set} />,
   },
   boat: {
     title: "A collision from a boat",

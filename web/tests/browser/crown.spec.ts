@@ -1,4 +1,9 @@
+import { readdirSync } from "node:fs";
+import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+
+/** The plan has one file for each subject. */
+const SUBJECTS = readdirSync(path.resolve("../docs/proposals/levels/units")).filter((f) => f.endsWith(".yaml")).length;
 
 type Crown = { anchors(): { key: string; x: number; y: number }[]; told: { text: string; x: number; y: number; alpha: number }[]; middle: number | null; raf: number };
 const crown = <T>(page: Page, f: (c: Crown) => T) => page.evaluate(`(${f.toString()})(window.crown)`) as Promise<T>;
@@ -16,7 +21,7 @@ test("every subject has its name on the first page, on a screen and on a phone",
     await page.goto("/map");
     await still(page);
     const names = await crown(page, (c) => c.told.filter((t) => t.alpha > 0.9).map((t) => t.text));
-    expect(names).toHaveLength(16);
+    expect(names).toHaveLength(SUBJECTS);
     // The scale of levels fits, so that all of them can be reached.
     const bar = page.getByRole("navigation", { name: "How near" });
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(1);

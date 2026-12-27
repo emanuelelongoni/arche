@@ -47,6 +47,14 @@ import Arche.Lessons.Next.N13Memory.TwoWayEnds
 import Arche.Lessons.Next.N13Memory.WhichRegular
 import Arche.Lessons.Next.N13Memory.WordProblem
 import Arche.Lessons.Next.N13Multiplication.LongMultiplication
+import Arche.Lessons.Next.N13NearlyBest.CliqueMachine
+import Arche.Lessons.Next.N13NearlyBest.CliquePower
+import Arche.Lessons.Next.N13NearlyBest.CoverIndependent
+import Arche.Lessons.Next.N13NearlyBest.CutEigenvalue
+import Arche.Lessons.Next.N13NearlyBest.Gaps
+import Arche.Lessons.Next.N13NearlyBest.HalfBag
+import Arche.Lessons.Next.N13NearlyBest.Knapsack
+import Arche.Lessons.Next.N13NearlyBest.Shrinking
 import Arche.Lessons.Next.N13Procedures.Compose
 import Arche.Lessons.Next.N13Procedures.Exceptions
 import Arche.Lessons.Next.N13Procedures.FourQuestions

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Choose, kept } from "../kit";
 import { dec } from "../numbers";
 import { OwnSquare, Square } from "../ana-plane/parts";
@@ -14,7 +15,7 @@ const GIVEN: { name: string; A: Four; H: Four }[] = [
 ];
 /** The reader's own matrix and the step from it. The step counts in hundredths. */
 const own = kept({ A: GIVEN[0].A, H: GIVEN[0].H });
-const Named = ({ name, of, digits }: { name: string; of: Four; digits: number }) => (
+const Named = ({ name, of, digits }: { name: ReactNode; of: Four; digits: number }) => (
   <span>
     <Square of={of} show={(v) => dec(v, digits)} />
     <small>{name}</small>
@@ -88,9 +89,9 @@ export default function OwnStep({ show = "square" }: { show?: "square" | "invers
         ) : (
           <>
             <div className="pl-sum">
-              <Named name="(A + H)⁻¹ − A⁻¹" of={v.change} digits={4} />
+              <Named name={<>(A + H)<sup>−1</sup> − A<sup>−1</sup></>} of={v.change} digits={4} />
               <span>≈</span>
-              <Named name="−A⁻¹HA⁻¹" of={v.rule} digits={4} />
+              <Named name={<>−A<sup>−1</sup>HA<sup>−1</sup></>} of={v.rule} digits={4} />
             </div>
             <p className="big">{still ? "No step, no change." : `The rule is wrong by ${dec(v.error, 4)} at most, in any entry.`}</p>
             <p>
@@ -100,7 +101,7 @@ export default function OwnStep({ show = "square" }: { show?: "square" | "invers
                 "For this step it does not matter on which side the two inverses stand. Try another step, or another A."
               ) : (
                 <>
-                  Whoever forgets the order and takes −A⁻²H gets <Square of={v.left} show={(x) => dec(x, 4)} />.
+                  Whoever forgets the order and takes −A<sup>−2</sup>H gets <Square of={v.left} show={(x) => dec(x, 4)} />.
                 </>
               )}
             </p>

@@ -9,6 +9,12 @@ import { FNS, at, degrees, long, seen } from "./steps";
 
 const STEPS: Pair[] = [[1, 0], [0, 1], at(45)];
 const KINDS = ["a", "b", "c"] as const;
+const NAMES = [
+  <>z²</>,
+  <>e<sup>z</sup></>,
+  <>z² z̄</>,
+  <>z<sup>5</sup>⁄|z|<sup>4</sup></>,
+].map((n, i) => <span key={i}>{n}</span>);
 /** The number p + iq in the usual spelling. */
 const z2 = ([p, q]: Pair) => {
   const [x, y] = [num(p), num(q)];
@@ -44,7 +50,7 @@ export default function Near() {
   return (
     <>
       <p>Choose a function, and pull the point. On the right you see what becomes of the small steps from it, enlarged as much as they are small.</p>
-      <Choose names={FNS.map((o) => o.name)} at={f} on={(i) => set((s) => ({ ...s, f: i }))} label="The function" />
+      <Choose names={NAMES} at={f} on={(i) => set((s) => ({ ...s, f: i }))} label="The function" />
       <div className="duo duo--even">
         <Board box={left} label={`The point ${z2(z)} with small steps`} over={<Grip svg={left} x={x} y={y} now={z[0]} says={z2(z)} kind="a" label="The point z" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(z[0], z[1] + d / 4) : go(z[0] + d / 4, z[1]))} />}>
           <Axes p={p} />

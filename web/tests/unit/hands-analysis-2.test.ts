@@ -377,5 +377,5 @@ test("units: a product is a pure number exactly if feet and minutes do not chang
     assert.equal(pure, Math.abs(product(p, OTHER) / product(p, [1, 1, 1]) - 1) < 1e-9);
   }
   near(inUnits(9.8, [1, -2, 0], [2, Math.sqrt(2 / 9.8), 1]), 1);
-  assert.deepEqual([39.478, 0.05, 0, 12000, 2, 1e-7, 3.0e8, 100].map(digits), ["39.5", "0.05", "0", "12000", "2", "1.0 · 10⁻⁷", "3.0 · 10⁸", "100"]);
+  assert.deepEqual([39.478, 0.05, 0, 12000, 2, 1e-7, 3.0e8, 100].map(digits), ["39.5", "0.05", "0", "12000", "2", "1.0 · 10^−7", "3.0 · 10^8", "100"]);
 });

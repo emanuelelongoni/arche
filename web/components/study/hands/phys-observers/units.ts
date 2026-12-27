@@ -17,12 +17,10 @@ export const OTHER: Dimension = [0.3048, 60, 0.001];
 /** The time of a small swing in seconds, from the law of motion. */
 export const swing = (l: number, g: number) => 2 * Math.PI * Math.sqrt(l / g);
 
-const UP: Record<string, string> = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
-export const up = (n: number) => (n === 1 ? "" : [...String(n)].map((c) => UP[c]).join(""));
-/** A number with so many digits that it says something, whatever its size. */
+/** A number with so many digits that it says something, whatever its size. A power of ten has its exponent after a ^. */
 export function digits(v: number) {
   if (v === 0) return "0";
   const e = Math.floor(Math.log10(Math.abs(v)) + 1e-9);
-  if (e > 5 || e < -4) return `${(v / 10 ** e).toFixed(1)} · 10${up(e) || ""}`;
+  if (e > 5 || e < -4) return `${(v / 10 ** e).toFixed(1)} · 10^${String(e).replace("-", "−")}`;
   return Number(v.toPrecision(3)).toFixed(Math.max(0, Math.min(6, 2 - e))).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
 }

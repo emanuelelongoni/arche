@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-every-line-once" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.eulerian.every-line-once/checks/
 mathematics: dev.comb.graphs.eulerian.every-line-once/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -14,6 +15,8 @@ Draw [the house of Santa Claus][^house]: a square with both diagonals, and a roo
   Eight lines and five corners. The numbers say how many lines end at each corner.
 
 If you begin at the lower left corner, there are $44$ ways to do it. At the lower right corner there are $44$ as well. But whoever begins at the tip of the roof has never succeeded, and nobody ever will.
+
+::live comb-graphs/house
 
 :::write guess line
 What is wrong with the tip of the roof? And if you begin at the lower left corner, where does the drawing end? Guess in one line.
@@ -94,6 +97,8 @@ Let $G$ be a finite connected graph in which exactly $2k$ vertices have odd degr
 :::
 
 For $k = 1$ this answers the question of the house. If exactly two degrees are odd, one stroke is enough, and it leads from one of the two odd points to the other. And if there are $k$ strokes, they have $2k$ ends, and each of the $2k$ odd points needs one of them. So nothing is left over.
+
+::live comb-graphs/own show=strokes
 
 ::drills strokes
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-holds-together" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.trees.hold-together/checks/
 mathematics: dev.comb.graphs.trees.hold-together/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -57,6 +58,8 @@ At the end there are $m$ edges and, say, $c$ pieces. The number of pieces has go
 $$\text{closing edges} = m - (n - c) = m - n + c .$$
 
 Look at this once more. *Which* edges close a cycle can depend on the order in which one draws. *How many* there are does not, for the right side knows nothing about an order. We call this number the number of *holes* of the graph.
+
+::live comb-graphs/own show=tree
 
 :::atom comb.graphs.tree | What makes a graph a tree?
 Let $G$ be a graph with $n \ge 1$ vertices and $m$ edges.
@@ -114,6 +117,10 @@ This was your guess about the bottle. What do you say now?
 :::
 
 In the bottle there are $18$ atoms. The bonds have $4 \cdot 6 + 12 = 36$ ends, so there are $18$ bonds. A tree would have $17$. So $m - n + 1 = 1$, and exactly one edge closes a cycle. Without this edge $uv$ there is a tree, and in a tree exactly one path leads from $u$ to $v$. So there is exactly one ring. We do not know how long it is. But without having seen the molecule we know that *it has a hole, and only one*.
+
+Build it. The hydrogen atoms take every bond that the carbon atoms leave free.
+
+::live comb-graphs/own show=bottle
 
 :::write whole-proof proof | One less than the points
 Write the count of the pieces out in full. Prove: a connected graph with $n \ge 1$ vertices has at least $n - 1$ edges, and it has exactly $n - 1$ if and only if it has no cycle.

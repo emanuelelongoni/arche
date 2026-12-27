@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-last-step-tells" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.paths.objects.same-cut/checks/
 mathematics: dev.comb.paths.objects.same-cut/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,6 +45,8 @@ Draw a convex polygon with $n + 3$ corners so that one side lies at the bottom. 
 
 Now one sees more than equal numbers. The letters are the sides, except the one at the bottom. The bottom side is the finished product. Every triangle is a multiplication: it takes two sides and returns the third. So [each way to cut the polygon *is* a way to compute the product][^same].
 
+::live comb-paths/product
+
 [^same]: ![same]
   Brackets, trees and cut pentagons, the same thing in every row. In each pentagon the letters $a, b, c, d$ stand at the four upper sides as in the first one. The trees show only the multiplications.
 
@@ -76,6 +79,8 @@ This was your guess. Were the letters and the multiplications where you had put 
 :::
 
 If the pentagon is turned, another side comes to lie at the bottom. The finished product takes the place of a letter, and one of the letters becomes the product. In a product one does not see that the four letters and the result all play the same part. In the polygon one does. The five ways to compute have a hidden symmetry.
+
+::live comb-paths/product show=turn
 
 ::drills cut
 
@@ -143,6 +148,8 @@ because $\binom{2n}{n+1} = \frac n{n+1}\binom{2n}n$. For $n = 3$ this is $20 - 1
   An opening bracket is a step up, a closing one a step down. The path of $())(()$ reaches the height $-1$ after three steps. Up to there it is reflected in the line at this height (thin). The new path begins at $-2$.
 
 ::drills mistake
+
+::live comb-paths/mistake
 
 ::proofs two-ways
 

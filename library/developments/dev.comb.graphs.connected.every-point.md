@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-can-one-go" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.connected.every-point/checks/
 mathematics: dev.comb.graphs.connected.every-point/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -20,6 +21,10 @@ For the first aim all four knights have to leave their places. For the second, t
 :::write guess line
 Which one is impossible? Guess in one line. How could one ever be sure that something is impossible, with so many ways to move?
 :::
+
+The board is yours. Try it before you guess, and try it again afterwards.
+
+::live comb-graphs/knights
 
 ## Pull the lines straight
 
@@ -37,6 +42,8 @@ Nobody ever reaches the cell $5$. So the board is [a ring with eight places][^ri
 Now the first aim is easy. Around the ring, beginning at $1$, stand white, black, black, white, on the places $1, 7, 9, 3$. Let all four go forward by one place, one after another, and do this four times. Then each stands on the opposite side of the ring. White is on $9$ and $7$, and black is on $3$ and $1$. This takes $16$ moves.
 
 And the second aim? The corners follow each other around the ring in the order $1, 7, 9, 3$. If equal colours stand in opposite corners, $1$ and $9$ have one colour and $7$ and $3$ the other. So around the ring the colours *alternate*. At the beginning they do not, and the beads cannot pass each other.
+
+::live comb-graphs/knights show=ring
 
 That was convincing. But what kind of proof is it? It speaks of beads and passing. There is one sentence behind it, and it has nothing to do with beads.
 
@@ -79,6 +86,8 @@ Let $G$ be a graph with the vertex set $V \ne \varnothing$. The following statem
 :::
 
 Each has its own use. To prove that something *can* be reached, one shows a walk. To prove that something *cannot* be reached, one would have to look at all paths, and there may be very many. But a function helps. If it never changes along an edge, and has different values at $x$ and at $y$, then no walk leads from $x$ to $y$. *One* such function replaces all the paths. And as soon as it is not constant, the graph is not connected.
+
+::live comb-graphs/own show=pieces
 
 :::write whole-proof proof | Around the circle
 Prove that the three statements are equivalent. You need only three implications, if you choose them well.

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-differences-come-from-heights" of the inquiry "graph-means" in docs/proposals/levels, asked for in issue 1582
 checks: dev.comb.heights.loops.which-sign-is-wrong/checks/
 mathematics: dev.comb.heights.loops.which-sign-is-wrong/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -41,6 +42,8 @@ If only one sign is wrong, it lies on each of the two bad triangles. They share 
 So this mistake did have a place, because the round trips overlap. One round trip can only say *that* something is wrong. Several can say *where*, if one knows that there is only one mistake.
 
 ::drills signs
+
+::live comb-heights/tower
 
 Two questions remain. Do round trips find every contradiction? And how many of them must one test?
 
@@ -166,6 +169,8 @@ Let a rectangle be divided into squares by a grid, and let $d$ be differences on
 :::
 
 The second part has one idea. Let everybody who crosses the line upwards climb $s$, and descend $s$ if they cross it downwards. [Nobody climbs anywhere else.][^line] These are differences too. Around the missing square their sum is $s$, because one crosses the line once. Around another square that the line meets, one crosses it once upwards and once downwards, so the sum is $0$. So our differences and these have the same sum around every square. Subtract them, and all sums are $0$. By the first part the rest comes from heights, so it adds nothing along a closed walk. Along such a walk our differences have the same sum as those of the line, and that is $w \cdot s$. *After one has subtracted what comes from heights, all that was wrong stands on this line.*
+
+::live comb-heights/yard
 
 [^line]: ![line]
   The dark square is missing. An arrow is a step up by $s$, and all other edges are level.

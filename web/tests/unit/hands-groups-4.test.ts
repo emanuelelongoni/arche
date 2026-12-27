@@ -3,8 +3,12 @@ import test from "node:test";
 import { after, cycles, exchanged, factorial, gcd, inverse, inversions, laid, mixed, on, order, pieces, power, reached, renamed, same, shape, shuffle, upTo, written, type Perm } from "../../components/study/hands/grp-permutations/perm.ts";
 import { ASKED, HOME, ROUND, away, dark, free, moved } from "../../components/study/hands/grp-permutations/board.ts";
 import { EIGHT, GROUPS, SEVEN, affine, classOf, leak, stays } from "../../components/study/hands/grp-zoo/few.ts";
-import { holds, named, orders, pairs, times } from "../../components/study/hands/grp-extensions/pairs.ts";
+import { holds, named, orders, pairs as groupPairs, times } from "../../components/study/hands/grp-extensions/pairs.ts";
 import { lengths, mean } from "../../components/study/hands/grp-extensions/roots.ts";
+import { type Graph, closing, colours, degrees, greedy, kept as laysOn, line, match, missing, pairs, ring, strokes, symmetries, width } from "../../components/study/hands/comb-graphs/graph.ts";
+import { FIRST, ROUND as CELLS, SECOND, START, colours as order4, moved as jumped, near, onwards } from "../../components/study/hands/comb-graphs/beads.ts";
+import { COLS, HOLE, ROWS, steps, towards } from "../../components/study/hands/comb-heights/walk.ts";
+import { ahead, catalan, fan, flipped, period, product, reflected, same as same2, sign, triangles, turned } from "../../components/study/hands/comb-paths/cuts.ts";
 
 const all = (n: number): Perm[] => (n ? all(n - 1).flatMap((p) => upTo(n).map((i) => [...p.slice(0, i), n - 1, ...p.slice(i)])) : [[]]);
 
@@ -131,7 +135,7 @@ test("tables of pairs: a group exactly if the equation holds, and its name", () 
     for (const sign of [true, false])
       for (let m = 0; m < n; m++) {
         const r = { n, sign, m };
-        const g = pairs(n);
+        const g = groupPairs(n);
         const good = g.every((x) => g.every((y) => g.every((z) => times(r, times(r, x, y), z).join() === times(r, x, times(r, y, z)).join())));
         assert.equal(holds(r), good);
         if (good) assert.equal([...orders(r).values()].reduce((a, b) => a + b), 2 * n);
@@ -152,4 +156,90 @@ test("averages of roots of unity: the product of the lengths is below 1 unless a
           if (a === c) assert.ok(Math.abs(product - 1) < 1e-9);
           else if (Math.hypot(x, y) > 1e-9) assert.ok(product < 0.999);
         }
+});
+
+const every = (n: number): Graph[] => {
+  const all = pairs(n);
+  return upTo(2 ** all.length).map((k) => ({ n, l: all.filter((_, i) => (k >> i) & 1) }));
+};
+
+test("graphs: symmetries count the copies, and only 4 and 5 points have a graph like its complement", () => {
+  // Eleven graphs with four points, as in the problem of the reading.
+  const kinds = every(4).reduce<Graph[]>((o, g) => (o.some((h) => match(g, h)) ? o : [...o, g]), []);
+  assert.equal(kinds.length, 11);
+  assert.equal(kinds.reduce((s, g) => s + 24 / symmetries(g), 0), 64);
+  assert.equal(symmetries(ring(5)), 10);
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => every(n).some((g) => match(g, missing(g)))), [true, false, false, true, true]);
+  for (const g of every(4)) for (const f of [match(g, g)!]) assert.ok(laysOn(g, g, f).every(Boolean));
+});
+
+test("graphs: pieces, cycles, strokes and colours agree with each other", () => {
+  for (const g of every(5)) {
+    const [c, d] = [pieces(g.n, g.l).length, degrees(g)];
+    assert.equal(closing(g).filter(Boolean).length, g.l.length - g.n + c);
+    assert.equal(closing({ n: g.n, l: [...g.l].reverse() }).filter(Boolean).length, g.l.length - g.n + c);
+    // The strokes draw every line exactly once, and there are as few as the theorem says.
+    const ss = strokes(g);
+    const used = ss.flatMap((s) => s.slice(1).map((y, i) => line(s[i], y).join()));
+    assert.deepEqual([...used].sort(), g.l.map((e) => e.join()).sort());
+    assert.equal(ss.length, pieces(g.n, g.l).filter((p) => p.length > 1).reduce((s, p) => s + Math.max(1, p.filter((x) => d[x] % 2).length / 2), 0));
+    const q = colours(g);
+    const k = greedy(g, [4, 2, 0, 1, 3]);
+    assert.ok(g.l.every(([a, b]) => k[a] !== k[b]) && Math.max(...k) >= q && Math.max(...k) <= Math.max(...d) + 1);
+    assert.ok(all(5).some((o) => Math.max(...greedy(g, o)) === q));
+  }
+  assert.equal(width(ring(8)), 4);
+});
+
+test("knights: no move changes the order of the colours, and all other positions with this order are reached", () => {
+  const key = (b: string[]) => b.map((x) => x || ".").join("");
+  const seen = new Map([[key(START), START]]);
+  for (const b of seen.values()) for (const c of CELLS) if (b[c]) for (const to of near(c)) if (!b[to]) {
+    const next = jumped(b, c, to);
+    if (!seen.has(key(next))) seen.set(key(next), next);
+  }
+  assert.equal(seen.size, 280);
+  assert.ok([...seen.values()].every((b) => order4(b) === "wwbb"));
+  assert.ok([...seen.values()].some(FIRST) && ![...seen.values()].some(SECOND));
+  let b = START;
+  for (let i = 0; i < 4; i++) b = onwards(b).at(-1)!;
+  assert.ok(FIRST(b));
+});
+
+test("the yard: around every stone nothing is climbed, around the hole once", () => {
+  for (let a = 0; a < COLS; a++)
+    for (let b = 0; b < ROWS; b++) {
+      const w = steps([[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1], [a, b]]).reduce((x, y) => x + y, 0);
+      assert.equal(w, a === HOLE[0] && b === HOLE[1] ? 1 : 0);
+    }
+  assert.deepEqual(towards([[0, 0]], [2, 1]), [[0, 0], [1, 0], [2, 0], [2, 1]]);
+});
+
+test("products: every way to cut is reached by exchanging diagonals, and turning keeps the triangles", () => {
+  for (const n of [3, 4, 5, 6, 7]) {
+    const ways = new Map([[fan(n).join(" "), fan(n)]]);
+    for (const c of ways.values()) for (const d of c) {
+      const e = flipped(c, n, d);
+      assert.ok(same2(flipped(e, n, e.find((x) => !c.some((y) => y.join() === x.join()))!), c));
+      if (!ways.has(e.join(" "))) ways.set(e.join(" "), e);
+    }
+    assert.equal(ways.size, catalan(n - 1));
+    assert.equal(new Set([...ways.values()].map((c) => product(c, n))).size, ways.size);
+    // The rounds have the lengths of the periods.
+    const rounds = [...ways.values()].reduce((s, c) => s + 1 / period(c, n), 0);
+    assert.equal(Math.round(rounds * 1e6) / 1e6, { 3: 1, 4: 1, 5: 4, 6: 6, 7: 19 }[n]);
+    for (const c of ways.values()) assert.equal(triangles(turned(c, n), n).length, n - 1);
+  }
+  assert.equal(product([[0, 2], [2, 4]], 4), "(ab)(cd)");
+});
+
+test("brackets: reflecting the beginning matches the unbalanced sequences with those that have one more pair of opening ones", () => {
+  const bs = upTo(256).map((k) => upTo(8).map((i) => ((k >> i) & 1 ? 1 : -1)));
+  const total = (b: number[]) => b.reduce((x, y) => x + y, 0);
+  const wrong = bs.filter((b) => total(b) === 0 && ahead(b, -1));
+  const image = wrong.map((b) => reflected(b, ahead(b, -1)));
+  assert.equal(wrong.length, 56);
+  assert.equal(new Set(image.map(sign)).size, bs.filter((b) => total(b) === 2).length);
+  image.forEach((c, i) => assert.deepEqual(reflected(c, ahead(c, 1)), wrong[i]));
+  assert.equal(bs.filter((b) => total(b) === 0).length - wrong.length, catalan(4));
 });

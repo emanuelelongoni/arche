@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-same-graph" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.maps.same-graph/checks/
 mathematics: dev.comb.graphs.maps.same-graph/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -36,6 +37,11 @@ If one reverses all answers, one gets the *complement* of the graph. It has the 
 
 Some graphs have names. In the *complete graph* $K_n$ there are $n$ vertices, and any two of them are neighbours. The *path* $P_n$ has the vertices $1, \dots, n$ and the edges $12, 23, \dots$ up to $n$. For $n \ge 3$ the *cycle* $C_n$ has the edge $n1$ in addition. A set of vertices is a *clique* if any two of them are neighbours, and it is *independent* if no two are.
 
+:::aloud
+$K_n$ | K n
+$d(x)$ | d of x: the degree of x
+:::
+
 ::drills answers
 
 ## A matching that respects the answers
@@ -63,6 +69,10 @@ It is [false](/atom/comb.walks.false-bijective). Take two points without a line,
 :::note
 *If you know groups.* There a bijective map that respects the products [is enough](/read/dev.grp.homs.isomorphism.what-is-kept). A product is a *value*: if it goes to the right place, nothing is left open. To be neighbours is a *condition*, and it may hold in $H$ and fail in $G$. For continuous maps the situation is [similar](/read/dev.top.nearness.homeomorphism-tests.the-same-space).
 :::
+
+Such a map need not be guessed. One can lay the points of one graph on those of the other, and exchange them until the lines fit.
+
+::live comb-graphs/overlay
 
 ::drills matching
 
@@ -113,6 +123,8 @@ where the copies are the graphs on $1, \dots, n$ that are isomorphic to $G$. Amo
 
 ::drills names
 
+::live comb-graphs/own show=copies
+
 ## Back to the missing lines
 
 :::recall guess
@@ -129,6 +141,10 @@ How does one find such graphs for $n = 8$, $12$, $100$? By [blowing up the zigza
 
 [^blow]: ![blow]
   Eight points. The two inner sets are cliques, the two outer ones are independent. Neighbouring sets are joined completely.
+
+Draw a graph of your own, and look at the lines that are missing.
+
+::live comb-graphs/own show=missing
 
 :::write whole-proof proof | A figure and its missing lines
 Prove the theorem: a graph with $n \ge 1$ vertices that is isomorphic to its complement exists exactly if $n$ or $n - 1$ is divisible by $4$.

@@ -12,7 +12,7 @@ private lemma slice {Y : Type*} [MeasureSpace Y] [SFinite (volume : Measure Y)]
     (outside : ∀ z ∉ Icc a b, Prod.mk z ⁻¹' E = ∅) :
     volume E = ENNReal.ofReal (∫ z in a..b, A z) := by
   rw [Measure.volume_eq_prod, Measure.prod_apply hE, intervalIntegral.integral_of_le ab,
-    integral_Ioc_eq_integral_Icc,
+    Measure.restrict_congr_set Ioc_ae_eq_Icc,
     ofReal_integral_eq_lintegral_ofReal c.integrableOn_Icc
       ((ae_restrict_iff' measurableSet_Icc).mpr (ae_of_all _ pos)),
     ← lintegral_indicator measurableSet_Icc]
@@ -30,7 +30,7 @@ lemma square (u v s : ℝ) (hs : 0 ≤ s) :
 private lemma base :
     (∫ z in (-3:ℝ)..3, 9-z^2) = 36 := by
   rw [intervalIntegral.integral_sub intervalIntegrable_const
-    ((continuous_id'.pow 2).intervalIntegrable _ _), intervalIntegral.integral_const, integral_pow]
+    ((show Continuous (fun x : ℝ => x^2) by fun_prop).intervalIntegrable _ _), intervalIntegral.integral_const, integral_pow]
   norm_num
 
 private lemma pos {z : ℝ} (h : z ∈ Icc (-3:ℝ) 3) : 0 ≤ 9-z^2 := by
@@ -61,18 +61,21 @@ theorem certificate :
     · intro z hz
       have eq : Prod.mk z ⁻¹' ball = Metric.closedBall (0:ℂ) (sqrt (9-z^2)) := by
         ext w
-        simp only [mem_preimage, ball, mem_setOf_eq, Metric.mem_closedBall, dist_zero_right,
+        simp only [mem_preimage, ball, mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right,
           Real.le_sqrt (norm_nonneg _) (pos hz)]
-        linarith
+        exact le_sub_iff_add_le.symm
       rw [eq, Complex.volume_closedBall, ← ENNReal.ofReal_pow (sqrt_nonneg _), sq_sqrt (pos hz),
         ENNReal.ofReal_mul (pos hz)]
-      simp [ENNReal.ofReal, NNReal.pi]
+      congr 1
+      apply congrArg (fun x : NNReal => (x : ℝ≥0∞))
+      apply NNReal.eq
+      exact (Real.coe_toNNReal π pi_pos.le).symm
     · intro z hz
       exact eq_empty_of_forall_notMem fun w h => hz (within (r := ‖w‖) h)
   · have m : MeasurableSet cylinders := by
       unfold cylinders
-      exact ((isClosed_le (by fun_prop) continuous_const).inter
-        (isClosed_le (by fun_prop) continuous_const)).measurableSet
+      exact ((isClosed_le (show Continuous (fun p : ℝ × ℝ × ℝ => p.2.1^2 + p.1^2) by fun_prop) (continuous_const (y := 9))).inter
+        (isClosed_le (show Continuous (fun p : ℝ × ℝ × ℝ => p.2.2^2 + p.1^2) by fun_prop) (continuous_const (y := 9)))).measurableSet
     rw [slice m (by norm_num : (-3:ℝ) ≤ 3) (fun z => 4*(9-z^2)) (by fun_prop)
       (fun z hz => mul_nonneg (by norm_num) (pos hz)) ?_ ?_,
       intervalIntegral.integral_const_mul, base]

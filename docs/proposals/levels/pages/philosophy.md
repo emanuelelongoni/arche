@@ -17,7 +17,7 @@ There is no agreed answer, and it can be said exactly where the answers part. "T
 *What belongs here.* A reading belongs if it follows one answer to the end, in the words of those who gave it, and shows its price. The king of France is carried from the first page to the last. What proper names mean, and whether there are objects that do not exist, are inquiries of their own. The pages show the positions and do not decide between them.
 
 1. **Is it false that the king of France is bald?** **Exists:** `dev.phil.absent.denial.two-ways-not-bald`. 1 atoms.
-   - *Answer:* Russell said yes. He took "the" apart into three claims: there is one, there is no other, and it has the property. Then "the king of France is not bald" is two sentences. One says that there is exactly one king and that he has hair, and it is false too. The other denies the whole, and it is true. The two agree exactly if there is one king and no other.
+   - *Answer:* Russell said yes. He took "the" apart into three claims: there is one, there is no other, and it has the property. Then "the king of France is not bald" is two sentences. One says that there is exactly one king and that he is not bald, and it is false too. The other denies the whole, and it is true. The two agree exactly if there is one king and no other.
    - *Opening:* France has no king. Is the sentence "the present king of France is bald" true, false, or neither? And "the present king of France is not bald"? Write down both answers before you read on.
    - *Afterwards the reader can* write a sentence with "the" as three claims, and say of each situation whether it is true
    - *Afterwards the reader can* tell the two denials of such a sentence apart, in words and with quantifiers

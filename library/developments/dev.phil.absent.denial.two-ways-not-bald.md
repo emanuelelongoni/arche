@@ -35,7 +35,7 @@ Go through the first list, of everything that is bald. He is not there, so the f
 :::pause
 Something in this argument has to go. What would you give up? The law? The lists? Or something that nobody has said aloud?
 +++
-All three have been tried. We shall meet Frege and Strawson, for whom some sentences are neither true nor false. We shall meet Meinong, who can put the king on a list, because for him one may speak truly of what does not exist. Russell gave up something that was not said aloud: that the second sentence is *the* denial of the first.
+All three have been tried. We shall meet Frege and Strawson, for whom some sentences are neither true nor false. We shall meet Meinong, who lets us speak truly of the king as an object, though he does not exist. Whether that settles on which list to put him is a further question. Russell gave up something that was not said aloud: that the second sentence is *the* denial of the first.
 :::
 
 To see what he means, listen to another king. In *Through the Looking-Glass* Alice is asked to look along the road for two messengers.
@@ -89,7 +89,7 @@ Now the second sentence, *the present king of France is not bald*. Here are thre
 [^signs]: ![scopes]
   How far does "not" reach? In the narrow denial it reaches the last claim only, and in the wide one all three.
 
-There are only a few kinds of worlds that matter. Let us look at [four of them][^worlds]: a France without a king, with one bald king, with one king who has hair, and with two kings who are both bald.
+There are only a few kinds of worlds that matter. Let us look at [four of them][^worlds]: a France without a king, with one bald king, with one king who is not bald, and with two kings who are both bald.
 
 [^worlds]: ![worlds]
   Four worlds. Ours is the first.
@@ -101,7 +101,7 @@ Take the four worlds in turn. In which is "the king is bald" true? In which is t
 |:--|:-:|:-:|:-:|
 | no king | false | false | **true** |
 | one, bald | **true** | false | false |
-| one, with hair | false | **true** | **true** |
+| one, not bald | false | **true** | **true** |
 | two, both bald | false | false | **true** |
 
 In the last world everybody who is king is bald. Still "the king is bald" is false, because it claims that there is only one.
@@ -162,9 +162,9 @@ The place of "not" is one example of something more common. A phrase with "the" 
 :::pause
 What did the guest mean, and what does the owner pretend to have heard? Say both with "the size of the yacht", and look where it stands: inside the thought, or outside of it.
 +++
-The guest compares two sizes. There is the size of the yacht, and there is the size that the guest expected, and the second is larger. The real size stands *outside* the thought: *there is a size, the real one, and the guest thought that the yacht was larger than that*.
+Suppose that the guest had a particular size in mind. Then two sizes are compared. There is the size of the yacht, and there is the size that the guest expected, and the second is larger. The real size stands *outside* the thought: *there is a size, the real one, and the size that the guest expected is larger than that*.
 
-The owner puts it *inside*: *the guest thought that the size of the yacht is larger than the size of the yacht*. Nobody thinks this.
+The owner puts it *inside*: *the guest thought that the size of the yacht is larger than the size of the yacht*. On this reading the guest would have taken a size to be larger than itself.
 :::
 
 It works with time as well. "The president has always been a woman" can speak of the woman who is president now, or of whoever was president at each time. Whoever writes a proof or a law should know which they mean, and signs make them choose. Russell adds, about language, that this ambiguity ["is hard to avoid"][^avoid].
@@ -177,13 +177,13 @@ It works with time as well. "The president has always been a woman" can speak of
 
 Two others had given answers, and Russell's article argues against both. Alexius Meinong held that we can speak truly of what does not exist. [He writes][^meinong]:
 
-> "Not only is the much-cited golden mountain made of gold, but the round square too is as surely round as it is square."
+> "Not only is the much-cited golden mountain made of gold, but the round quadrilateral too is as surely round as it is four-sided."
 
-[^meinong]: *Read, and translated here.* Meinong, "Über Gegenstandstheorie", in *Untersuchungen zur Gegenstandstheorie und Psychologie* (1904), page 8, [open here](https://archive.org/details/untersuchungenzu00mein). "Nicht nur der vielberufene goldene Berg ist von Gold, sondern auch das runde Viereck ist so gewiß rund als es viereckig ist."
+[^meinong]: *Read, and translated here.* Meinong, "Über Gegenstandstheorie", in *Untersuchungen zur Gegenstandstheorie und Psychologie* (1904), page 8, [open here](https://archive.org/details/untersuchungenzu00mein). "Nicht nur der vielberufene goldene Berg ist von Gold, sondern auch das runde Viereck ist so gewiß rund als es viereckig ist." In English one usually says "the round square", as Russell does. Meinong's word *Viereck* means any figure with four corners.
 
-The mountain and the square are objects for him, though they do not exist, and Russell reports that the king of France is one too. He objects that such objects "are apt to infringe the law of contradiction", for what is square is not round, so the round square would be round and also not round, and he calls this "intolerable". In his own reading "the round square is round" is simply false.
+The mountain and the quadrilateral are objects for him, though they do not exist, and Russell reports that the king of France is one too. He objects that such objects "are apt to infringe the law of contradiction", for what is square is not round, so the round square would be round and also not round, and he calls this "intolerable". In his own reading "the round square is round" is simply false.
 
-[Meinong answered in 1907][^reply]. He admits the consequence and does not find it intolerable. The law of contradiction, he says, "has after all been applied by nobody to anything but the real and the possible". So nothing changes for what is real or possible. Whether the law holds for the impossible too would have to be examined separately. And whoever admits a round square, he says, must not hesitate at something that is round and not round.
+[Meinong answered in 1907][^reply]. He admits the consequence and does not find it intolerable. The law of contradiction, he says, "has after all been applied by nobody to anything but the real and the possible". So nothing changes for what is real or possible. Whether the law holds for the impossible too would have to be examined separately. And whoever admits a round quadrilateral, he says, must not hesitate at something that is round and not round.
 
 [^reply]: *Read, and translated here.* For the objection he cites a review that Russell wrote in 1905. Meinong, *Über die Stellung der Gegenstandstheorie im System der Wissenschaften* (1907), page 16, [open here](https://archive.org/details/berdiestellungd00meingoog). "Natürlich kann ich dieser Konsequenz in keiner Weise ausweichen", and "der Satz des Widerspruches ist ja von niemandem auf anderes als auf Wirkliches und Mögliches bezogen worden".
 
@@ -223,7 +223,7 @@ If you wrote "false" and "false", or "false" and "true": which denial did you he
 +++
 "False" and "false" fits the narrow denial, and "false" and "true" the wide one. Russell's reading has room for both.
 
-"Neither" is not on his list. You are in the company of Frege, and of Strawson, who defended an answer of this kind in 1950. [Russell replied in 1957][^shifty] with a story: in some country nobody may hold a public office who thinks it false that the Ruler of the Universe is wise. An atheist who took advantage of Strawson's doctrine, and said that they did not think it *false*, would be "regarded as a somewhat shifty character". Is that a good reply? Which sentences people in fact call false has been tested, and this is [a question for another page](/inquiry/absent).
+"Neither" is not on his list. You are in the company of Frege, and of Strawson, who defended an answer of this kind in 1950. [Russell replied in 1957][^shifty] with a story: in some country nobody may hold a public office who thinks it false that the Ruler of the Universe is wise. An atheist who took advantage of Strawson's doctrine, and said that they did not think it *false*, would be "regarded as a somewhat shifty character". Is that a good reply? Which of the two people choose, "false" or "neither", has been tested, and [another page](/read/dev.phil.absent.gap.thirty-three-people) reports an experiment.
 
 [^shifty]: *Read through* the same article, [section 5.1](https://plato.stanford.edu/entries/descriptions/#ChaRusTruCon), which quotes the passage. It says of Strawson that he wavered between two views: that the sentence has no truth value, and that it does not even express a definite statement.
 :::
@@ -258,20 +258,20 @@ Together: the sentence is true for no $a$, the narrow denial only for $a = 0$, a
 "The $F$ is $F$" sounds as if nothing could be safer.
 
 1. For which properties $F$ is it true in Russell's reading?
-2. Is "the king of France is the king of France" true in our world? Is it true in the world with two kings?
+2. "The king of France is the king of France" has the description twice. Read it as: exactly one is king, exactly one is king, and the two are the same. Is it true in our world? Is it true in the world with two kings?
 3. Would Meinong agree?
 +++ hint
 Put $F$ in the place of $G$. Which of the three claims has now nothing left to say?
 +++
 1. The sentence says that exactly one element is $F$, and that this one is $F$. The last claim follows from the first. So it is true exactly if one element and no other is $F$.
 
-2. It is false in both. For our world Russell says so himself. In a book of 1919 he writes that "it is false that the present King of France is the present King of France, or that the round square is the round square" ([*Introduction to Mathematical Philosophy*](https://archive.org/details/introductiontoma00russ), chapter 16).
+2. It is false in both. Each of the two descriptions requires that there is exactly one king. If there is exactly one, both pick out that same person, and the sentence is true. So "the $F$ is the $F$" is true for the same $F$ as "the $F$ is $F$", though it says something else: it is about sameness, and not about a property. For our world Russell says so himself. In a book of 1919 he writes that "it is false that the present King of France is the present King of France, or that the round square is the round square" ([*Introduction to Mathematical Philosophy*](https://archive.org/details/introductiontoma00russ), chapter 16).
 
-3. Probably not. In 1904 he says that the round square is round and that it is square. If one goes on in the same way, the king of France is king of France, and the round square is a round square. He does not say this about the king in the passage quoted. Whether one finds it worse to deny that the round square is the round square, or to say that something is round and not round, shows well what separates the two.
+3. Probably not. In 1904 he says that the round quadrilateral is round and that it is four-sided. If one goes on in the same way, the king of France is king of France. He does not say this about the king in the passage quoted. And it is an answer about "the $F$ is $F$" only. That an object has the properties in its description does not yet say when "the $F$ is the $F$" is true, and the passage does not tell us. What would you find worse: to deny that the round square is round, or to say that something is round and not round?
 :::
 
 :::write exist proof | He does not exist
-Most people would call "the present king of France does not exist" true. But the sentence is also built with "the".
+Would you call "the present king of France does not exist" true? The sentence is also built with "the".
 
 1. Read it as a denial of "the present king of France exists". Write down the narrow and the wide denial, with "exists" in the place of "is bald". Let $M$ be a set of existing things that contains all people.
 2. Which of the two is true in our world? Is there any world in which the other one is true?

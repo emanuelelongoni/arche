@@ -13,7 +13,7 @@ const SRC={
 const CLAIMS=[
  ['c1','Every sentence is either true or false.','A law of logic, or so it is usually taught.'],
  ['c2','“The king of France is not bald” is the denial of “The king of France is bald”.','When the one is false, the other is true. What else would the word “not” be for?'],
- ['c3','For either sentence to be true, there has to be a king of France.','Somebody has to be there, to be bald or to have hair.'],
+ ['c3','For either sentence to be true, there has to be a king of France.','Somebody has to be there, to be bald or not to be.'],
  ['c4','There is no king of France.','You can look it up.']];
 const DOORS={
 c1:{name:'Some sentences are neither true nor false',who:'Gottlob Frege, for our everyday language, and Peter Strawson.',
@@ -41,7 +41,7 @@ c3:{name:'A sentence can be true without a king',who:'Three people who agree on 
  ['Frege, in a language made for proofs: put something in his place.','There every name has to stand for something, so one agrees on a thing that it stands for when nothing fits. Say that “the king of France” then stands for the Eiffel Tower. Now each sentence about the king is true or false, by agreement. A program that checks proofs works in this way when it answers that 1 divided by 0 is 0.',
   'In this we have a substitute for the definite article of language.','grund','In German: “Hierin haben wir einen Ersatz für den bestimmten Artikel der Sprache.” Frege’s own agreement is not a tower. He takes, roughly, everything that fits the description together as one object. For the king of France that is an object with nothing in it.'],
  ['Alexius Meinong: one can speak truly of what does not exist.','For him the golden mountain and the round square are things one can speak about, though there are none.',
-  'Not only is the much-cited golden mountain made of gold, but the round square too is as surely round as it is square.','meinong','In German: “Nicht nur der vielberufene goldene Berg ist von Gold, sondern auch das runde Viereck ist so gewiß rund als es viereckig ist.” What he would have said of this king’s hair we have not found.']],
+  'Not only is the much-cited golden mountain made of gold, but the round quadrilateral too is as surely round as it is four-sided.','meinong','In German: “Nicht nur der vielberufene goldene Berg ist von Gold, sondern auch das runde Viereck ist so gewiß rund als es viereckig ist.” In English one usually says “the round square”. What he would have said of this king’s hair we have not found.']],
  keep:'One can calculate and argue about things before one knows that there are any.',
  cost:'It depends on whom you follow. With Meinong you accept a thing that is round and square. With something in his place, an agreement decides what is true of the king, and not a king.',
  reply:'Russell objects to both. Meinong’s objects “are apt to infringe the law of contradiction”, since what is square is not round. And Frege’s agreement “is plainly artificial, and does not give an exact analysis of the matter”.',

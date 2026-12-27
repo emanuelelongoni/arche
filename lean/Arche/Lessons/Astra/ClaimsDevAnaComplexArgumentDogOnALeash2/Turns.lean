@@ -99,7 +99,7 @@ lemma reverse : HasTurns (fun t => (conj (z t))^2) (-2) := by
   · intro t
     dsimp only [z]
     rw [← exp_conj,← exp_natCast_mul]; norm_num
-  · norm_num [map_ofNat]; ring
+  · norm_num [map_ofNat]
 
 theorem how_often_round :
     HasTurns (fun t => z t ^ 3 * (z t - 2)) 3 ∧

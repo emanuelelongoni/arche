@@ -3,7 +3,7 @@
 import { Fragment, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Choose, Grip, Mixed, signed } from "../kit";
 import { clamp, dec } from "../numbers";
-import { beside, far, onLines, pairs, triangles, twice, type Kinds, type Point } from "./figures";
+import { beside, far, names, onLines, pairs, triangles, twice, type Kinds, type Point } from "./figures";
 import "./carry.css";
 
 const [W, H, S] = [11, 9, 40]; // points 0 … 10 and 0 … 8
@@ -18,19 +18,15 @@ const LEFT: Point[][] = [[[2, 2], [6, 5]], [[2, 1], [6, 4]], [[2, 2], [6, 2], [2
 const T = 0.5;
 const FIRST: Point[][] = [[[2, 6], [8, 3]], [[1, 6], [7, 4]], [[2, 1], [8, 2], [4, 7]]];
 
-/** Where the names of the corners of a triangle stand: on the outer side. */
-function away(pts: Point[], i: number): Point {
-  const [x, y] = [0, 1].map((k) => 3 * pts[i][k] - pts[0][k] - pts[1][k] - pts[2][k]);
-  const n = Math.hypot(x, y);
-  return [(26 * x) / n, (-26 * y) / n];
-}
-
 const R1 = (v: number) => Math.round(v * 10) / 10;
 const PAD = 24; // room around the paper, for the handle of R′
 const VIEW = `${-PAD} ${-PAD} ${W * S + 2 * PAD} ${H * S + 2 * PAD}`;
 const hold = (p: Point, q: Point, r: Point) => beside(px(p) as Point, px(q) as Point, px(r) as Point, [W * S, H * S], PAD);
 
-const Paper = ({ pts, labels, mine, off }: { pts: Point[]; labels: string[]; mine?: boolean; off?: Point }) => (
+/** Where the names stand: beside a line, all on one side of it, or around a triangle. */
+const written = (h: Point[], off?: Point) => (off ? h.map((p): Point => [px(p)[0] + off[0], px(p)[1] + off[1] + 7]) : names(h.map((p) => px(p) as Point), [W * S, H * S], PAD));
+
+const Paper = ({ pts, labels, mine, text }: { pts: Point[]; labels: string[]; mine?: boolean; text: Point[] }) => (
   <>
     <g className="gridpts">
       {Array.from({ length: W * H }, (_, i) => (
@@ -41,7 +37,7 @@ const Paper = ({ pts, labels, mine, off }: { pts: Point[]; labels: string[]; min
     {pts.map((p, i) => (
       <g key={i}>
         {!mine && <circle cx={px(p)[0]} cy={px(p)[1]} r={7} className="dot-a" />}
-        <text className="cap" x={R1(px(p)[0] + (off ?? away(pts, i))[0])} y={R1(px(p)[1] + (off ?? away(pts, i))[1] + 7)}>
+        <text className="cap" x={R1(text[i][0])} y={R1(text[i][1])}>
           {labels[i]}
         </text>
       </g>
@@ -102,10 +98,10 @@ export default function Carry() {
       <Choose names={NAMES} at={sort} on={choose} label="The sort of figure" />
       <div className="duo duo--even">
         <svg viewBox={VIEW} className="art art--square" role="img" aria-label="The given figure">
-          <Paper pts={full(f, T)} labels={["P", "Q", "R"].slice(0, sort ? 3 : 2)} off={sort < 2 ? hold(f[0], f[1], f[0]).off : undefined} />
+          <Paper pts={full(f, T)} labels={["P", "Q", "R"].slice(0, sort ? 3 : 2)} text={written(full(f, T), sort < 2 ? hold(f[0], f[1], f[0]).off : undefined)} />
         </svg>
         <svg ref={svg} viewBox={VIEW} className="art art--square" role="group" aria-label="Your figure">
-          <Paper pts={full(g, t)} labels={line ? ["P′", "Q′", ""] : ["P′", "Q′", "R′"].slice(0, sort ? 3 : 2)} mine off={sort < 2 ? held.off : flat ? hold(g[0], g[1], g[0]).off : undefined} />
+          <Paper pts={full(g, t)} labels={line ? ["P′", "Q′", ""] : ["P′", "Q′", "R′"].slice(0, sort ? 3 : 2)} mine text={written(full(g, t), sort < 2 ? held.off : undefined)} />
           {line && (
             <>
               <path className="guide" d={`M${px(r).join(" ")}L${held.x} ${held.y}`} />

@@ -48,3 +48,32 @@ export function beside(p: Point, q: Point, r: Point, [w, h]: Point, pad: number)
   const good = (n: Point) => (room([n[0], n[1] - 6], 13) ? 0 : -100) + Math.min(14, ...others.map((e) => clear(n, e)));
   return { x, y, off, name: names.reduce((m, n) => (good(n) > good(m) ? n : m)) };
 }
+/** How far a point is from a segment. */
+function toSegment(c: Point, p: Point, q: Point) {
+  const t = Math.min(1, Math.max(0, ((c[0] - p[0]) * (q[0] - p[0]) + (c[1] - p[1]) * (q[1] - p[1])) / far(p, q)));
+  return Math.sqrt(far(c, [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]));
+}
+/** Where the names of the corners of a triangle are written, in a drawing with room around it. Each goes outwards, if no other corner, no side and no other name is in its way, and else where there is most room. */
+export function names(t: Point[], [w, h]: Point, pad: number): Point[] {
+  const put: Point[] = [];
+  t.forEach((p, i) => {
+    const others = t.filter((_, k) => k !== i);
+    const [a, b] = [2 * p[0] - others[0][0] - others[1][0], 2 * p[1] - others[0][1] - others[1][1]];
+    const out = Math.atan2(b, a);
+    let [best, most] = [p, -Infinity];
+    for (let k = 0; k < 24; k++) {
+      const turn = Math.ceil(k / 2) * (k % 2 ? 1 : -1) * (Math.PI / 12);
+      const c: Point = [p[0] + 26 * Math.cos(out + turn), p[1] + 26 * Math.sin(out + turn)];
+      const n: Point = [c[0], c[1] + 6];
+      const inside = Math.min(c[0], w - c[0], c[1], h - c[1]) >= 13 - pad;
+      const dots = Math.min(14, ...others.map((e) => clear(n, e)));
+      const own = Math.min(8, ...others.map((e) => Math.sqrt(far(c, e)) - 26));
+      const apart = Math.min(4, ...put.map((m) => Math.max(Math.abs(m[0] - n[0]) - 22, Math.abs(m[1] - n[1]) - 18)));
+      const sides = Math.min(14, ...t.map((e, j) => toSegment(c, e, t[(j + 1) % 3])));
+      const good = (inside ? 0 : -1000) + 4 * (dots + own + apart) + sides - Math.abs(turn);
+      if (good > most + 1e-9) [best, most] = [n, good];
+    }
+    put.push(best);
+  });
+  return put;
+}

@@ -59,8 +59,8 @@ export function Grip({ svg, x, y, now, min, max, says, kind, label, move, nudge 
       role="slider"
       tabIndex={0}
       aria-label={label}
-      aria-valuemin={min}
-      aria-valuemax={max}
+      aria-valuemin={min ?? Math.min(0, now)}
+      aria-valuemax={max ?? Math.max(100, now)}
       aria-valuenow={now}
       aria-valuetext={says}
       onPointerDown={(e: PointerEvent<SVGGElement>) => {

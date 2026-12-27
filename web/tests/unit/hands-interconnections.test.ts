@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { GROUPS, distinct, rename, sums, total, type Shares } from "../../components/study/hands/geo-affine/shares.ts";
-import { across, beside, heightIsMedian, onLines, pairs, triangles, twice, type Point } from "../../components/study/hands/geo-motions/figures.ts";
+import { across, beside, far, heightIsMedian, names, onLines, pairs, triangles, twice, type Point } from "../../components/study/hands/geo-motions/figures.ts";
 import { before, det, lost, origin, returns, same, send, steps, trail, visible, type Pair, type Rule } from "../../components/study/hands/lin-dimension/rules.ts";
 import { gcd } from "../../components/study/hands/numbers.ts";
 
@@ -132,6 +132,27 @@ test("the handle beside a line and its name: inside the drawing, and never on P,
           assert.ok(Math.hypot(e[0] - h.x, e[1] - h.y) > 43.9, said);
           assert.ok(Math.hypot(Math.max(0, Math.abs(e[0] - u) - 11), Math.max(0, Math.abs(e[1] - v) - 9)) >= 10.5, said);
           assert.ok(Math.abs(e[0] + h.off[0] - u) >= 20 || Math.abs(e[1] + h.off[1] - v) >= 15, said);
+        }
+      }
+    }
+  }
+});
+
+test("the names around a triangle, however thin it is: each at its own corner, and none on another corner or name", () => {
+  const all = Array.from({ length: 99 }, (_, i): Point => [((i % 11) + 0.5) * 40, (8.5 - Math.floor(i / 11)) * 40]);
+  for (const a of all.filter((_, i) => i % 9 === 0)) {
+    for (const b of all.filter((e) => e !== a)) {
+      for (const c of all.filter((e) => e !== a && e !== b)) {
+        const t = [a, b, c];
+        const m = names(t, [440, 360], 24).map(([x, y]): Point => [x, y - 6]);
+        const said = t.join(" ");
+        for (const [i, [u, v]] of m.entries()) {
+          assert.ok(Math.min(u, 440 - u, v, 360 - v) > -13.01, said);
+          for (const [j, e] of t.entries()) {
+            assert.ok(Math.hypot(Math.max(0, Math.abs(e[0] - u) - 11), Math.max(0, Math.abs(e[1] - v) - 9)) >= 10.5, said);
+            assert.ok(j === i || far([u, v], e) > 26.5 ** 2, said);
+            assert.ok(j <= i || Math.abs(m[j][0] - u) >= 22 || Math.abs(m[j][1] - v) >= 18, said);
+          }
         }
       }
     }

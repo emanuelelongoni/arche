@@ -1410,7 +1410,7 @@ if reading("dev.lin.canonical.jordan.one-tiny-entry"):
             curve([at(sign * math.sqrt(1 + t * t), t) for t in span])
             curve([at(x, sign * math.sqrt(1 + x * x)) for x in span])
         f.dot(*O, "b", 5)
-        f.text(224, 91, "_c_ > 0"); f.text(128, 22, "_c_ < 0"); f.text(216, 26, "_c_ = 0")
+        f.text(224, 91, "_c_ > 0"); f.text(128, 22, "_c_ &lt; 0"); f.text(216, 26, "_c_ = 0")
 
 if reading("dev.lin.canonical.cyclic.six-of-168"):
     with Fig("path", 78) as f:

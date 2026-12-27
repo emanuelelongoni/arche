@@ -35,7 +35,7 @@ So all the matrices with $\varepsilon \ne 0$ are similar, for $\varepsilon = 1$ 
 Which number sees the difference? The determinant is $1$ for all of them. The characteristic polynomial is $(t - 1)^2$ for all of them. But look at the rank of $S_\varepsilon - 1$: it is $1$ for $\varepsilon \ne 0$, and $0$ for $\varepsilon = 0$. [A rank does not become small slowly.][^surface] It is a whole number, and it jumps.
 
 [^surface]: ![cone]
-  The matrices with rows $x, y$ and $z, -x$ are points of a space with three coordinates. The square of such a matrix is $c = x^2 + yz$ times the identity. The picture is a section. For each $c \ne 0$ the surface is one class of similar matrices. For $c = 0$ it is a cone, and it consists of two classes: the tip, and all the rest.
+  The matrices with rows $x, y$ and $z, -x$ are points of a space with three coordinates. The square of such a matrix is $c = x^2 + yz$ times the identity. The picture is the section with $z = -y$, where $c = x^2 - y^2$. For each $c \ne 0$ the surface is one class of similar matrices. For $c = 0$ it is a cone, and it consists of two classes: the tip, and all the rest.
 
 ## Taking an operator apart
 
@@ -75,7 +75,7 @@ $$\operatorname{rank}(T - \lambda)^{k-1} - \operatorname{rank}(T - \lambda)^k .$
 So the blocks are determined by $T$ up to their order.
 :::
 
-*Now the question is answered, if all eigenvalues lie in the field.* Similar matrices have the same ranks. And two matrices with the same ranks have the same blocks, so both are similar to one block matrix. The numbers that decide are the ranks of $(A - \lambda)^k$, for the eigenvalues $\lambda$. You need not find a single vector of the basis.
+*Now the question is answered, if all eigenvalues lie in the field.* The numbers that decide are the ranks of $(A - \lambda)^k$ for all $\lambda$ in the field and all $k \ge 1$. Similar matrices have the same ones. And let $A$ and $B$ have the same size, let all their eigenvalues lie in the field, and let $(A - \lambda)^k$ and $(B - \lambda)^k$ have the same rank for all these $\lambda$ and $k$. Then they have the same blocks, so both are similar to one block matrix. You need not find a single vector of the basis.
 
 ::drills blocks
 
@@ -123,7 +123,7 @@ Let $J$ be any complex matrix with $0$ below the diagonal. How can you change it
 The numbers on the diagonal are the eigenvalues. Change them a little so that they become different. A matrix of size $n$ with $n$ different eigenvalues has [a basis of eigenvectors](/read/dev.lin.invariant.diagonal.twice-is-nothing).
 :::
 
-[Every complex matrix is similar to one with $0$ below the diagonal.](/read/dev.lin.invariant.flag.point-line-plane) So near every matrix there are matrices that have only blocks of size one. A block of size two can disappear when the last digit is rounded. The Jordan form answers an exact question about an exact matrix. It is a tool for proofs more than for calculations with rounded numbers.
+[Every complex matrix is similar to one with $0$ below the diagonal.](/read/dev.lin.invariant.flag.point-line-plane) The change of basis stays fixed, and if one goes back with it, a small change remains a small one. So near every matrix there are matrices that have only blocks of size one. A block of size two can disappear when the last digit is rounded. The Jordan form answers an exact question about an exact matrix. It is a tool for proofs more than for calculations with rounded numbers.
 
 :::write whole-proof proof | Ranks decide
 Let $A$ and $B$ be complex matrices of the same size, and suppose that $\operatorname{rank}(A - \lambda)^k = \operatorname{rank}(B - \lambda)^k$ for every complex number $\lambda$ and every $k \ge 1$. Prove without looking back that $A$ and $B$ are similar. You may use that a nilpotent operator has a basis made of chains, and that the space splits into one piece for each eigenvalue.
@@ -147,9 +147,9 @@ This was your guess about the matrices $S_\varepsilon$:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If all eigenvalues lie in the field, an operator is a sum of blocks: a number plus a chain.
-- The rank of $(T - \lambda)^{k-1}$ minus the rank of $(T - \lambda)^k$ counts the blocks for $\lambda$ of size at least $k$. These numbers decide whether two matrices are similar.
+- The rank of $(T - \lambda)^{k-1}$ minus the rank of $(T - \lambda)^k$ counts the blocks for $\lambda$ of size at least $k$. For two matrices of the same size with all eigenvalues in the field, these numbers, compared for the same $\lambda$ and $k$, decide whether they are similar.
 - The characteristic polynomial knows how often an eigenvalue occurs, and the minimal polynomial knows its largest block. Up to size three this is enough. From size four on it is not.
-- An entry can go to $0$ slowly. A rank jumps. So the blocks cannot be read from rounded numbers.
+- An entry can go to $0$ slowly. A rank jumps. So rounded entries alone cannot in general tell the sizes of the blocks.
 :::
 
 ## Problems
@@ -173,7 +173,7 @@ $J^2 - \lambda^2 = (J - \lambda)(J + \lambda)$.
 
 (c) Now $J + 1 = J - 1$, so $J^2 - 1 = (J - 1)^2$. By (b), used for $J - 1$, there are two blocks for $1$, of the sizes found there.
 
-(d) Let $A$ be invertible, and let $\mu \ne 0$ be the number of one of its blocks. Choose $\lambda$ with $\lambda^2 = \mu$. The block for $\mu$ of size $m$ is similar to $J^2$ with the block $J$ for $\lambda$, by (a) for $m \ge 2$ and clearly for $m = 1$. If $B = P^{-1}J^2P$, then $B = (P^{-1}JP)^2$. So every block is a square, and so is $A$. *For the eigenvalue $0$ this argument fails, and the result fails too.*
+(d) Let $A$ be invertible, and let $\mu \ne 0$ be the number of one of its blocks. Choose $\lambda$ with $\lambda^2 = \mu$. The block for $\mu$ of size $m$ is similar to $J^2$ with the block $J$ for $\lambda$, by (a) for $m \ge 2$ and clearly for $m = 1$. If $B = P^{-1}J^2P$, then $B = (P^{-1}JP)^2$. So every block is a square, and so is $A$. *For the eigenvalue $0$ this argument fails, and some matrices with this eigenvalue have no square root.* The block $J$ of size two for $0$ has none: if $R^2 = J$, then $R^4 = J^2 = 0$. So $R$ is nilpotent, and in dimension two already $R^2 = 0$.
 :::
 
 :::write shuffles proof | What a matrix knows about a shuffle

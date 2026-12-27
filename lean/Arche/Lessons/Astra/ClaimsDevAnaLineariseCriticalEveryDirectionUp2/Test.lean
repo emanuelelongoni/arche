@@ -120,13 +120,13 @@ private lemma forms (v : P) : Q first 0 v = 2*v.1^2 ∧ Q second 0 v = 2*v.1^2 �
   have b (x : P) := hasFDerivAt_snd (𝕜 := ℝ) (p := x)
   have h1 (x : P) : fderiv ℝ first x v = 2*x.1*v.1 + 6*x.2^5*v.2 := by
     rw [show fderiv ℝ first x = _ from (((a x).pow 2).add ((b x).pow 6)).fderiv]
-    simp; ring
+    simp
   have h2 (x : P) : fderiv ℝ second x v = 2*x.1*v.1 - 5*x.2^4*v.2 := by
     rw [show fderiv ℝ second x = _ from (((a x).pow 2).sub ((b x).pow 5)).fderiv]
-    simp; ring
+    simp
   have h3 (x : P) : fderiv ℝ third x v = 2*(x.1-x.2^2)*(v.1-2*x.2*v.2) := by
     rw [show fderiv ℝ third x = _ from (((a x).sub ((b x).pow 2)).pow 2).fderiv]
-    simp; ring
+    simp
   have h4 (x : P) : fderiv ℝ fourth x v =
       2*x.1*v.1 + x.2^2*v.1 + 2*v.2*(x.1*x.2) + ((4/5)*v.2)*x.2^3 := by
     rw [show fderiv ℝ fourth x = _ from ((((a x).pow 2).add

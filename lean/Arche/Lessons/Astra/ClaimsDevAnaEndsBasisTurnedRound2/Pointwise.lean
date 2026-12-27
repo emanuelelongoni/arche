@@ -109,3 +109,78 @@ private theorem majorant (f g h : ℝ → ℝ)
   field_simp
   nlinarith
 
+private theorem expansion (f g h : ℝ → ℝ)
+    (hf : ∀ x, HasDerivAt f (g x) x) (hg : ∀ x, HasDerivAt g (h x) x)
+    (hc : Continuous h) (h0 : f 0 = 0) (h1 : f 1 = 0) : Everywhere f := by
+  have hs := majorant f g h hf hg hc h0 h1
+  let F := fun (n : ℕ) x => 2 * coef f n * mode n x
+  let G := fun x => ∑' n, F n x
+  have hb (n : ℕ) (x : ℝ) : ‖F n x‖ ≤ |2 * coef f n| := by
+    unfold F
+    rw [norm_mul]
+    exact mul_le_of_le_one_right (norm_nonneg _) (abs_sin_le_one _)
+  have ha (x : ℝ) : HasSum (fun n => F n x) (G x) :=
+    (Summable.of_norm_bounded hs (fun n => hb n x)).hasSum
+  have cF (n : ℕ) : Continuous (F n) := by unfold F mode; fun_prop
+  have cG : Continuous G := continuous_tsum cF hs hb
+  have cf : Continuous f := continuous_iff_continuousAt.mpr fun x => (hf x).continuousAt
+  have eq (k : ℕ) (hk : 1 ≤ k) : coef G k = coef f k := by
+    have hi : HasSum (fun n => ∫ x in (0:ℝ)..1, F n x * mode k x) (coef G k) := by
+      refine intervalIntegral.hasSum_integral_of_dominated_convergence
+        (F := fun n x => F n x * mode k x) (f := fun x => G x * mode k x)
+        (fun n _ => |2 * coef f n|) ?_ ?_ ?_ ?_ ?_
+      · intro n; exact ((cF n).mul (by unfold mode; fun_prop)).aestronglyMeasurable
+      · intro n; exact ae_of_all _ fun x _ => by
+          rw [norm_mul]
+          exact (mul_le_of_le_one_right (norm_nonneg _) (abs_sin_le_one _)).trans (hb n x)
+      · exact ae_of_all _ fun x _ => hs
+      · exact intervalIntegrable_const
+      · exact ae_of_all _ fun x _ => (ha x).mul_right _
+    refine hi.unique ?_
+    convert! hasSum_ite_eq k (coef f k) using 1
+    ext n
+    unfold F
+    simp_rw [mul_assoc (2*coef f n),intervalIntegral.integral_const_mul]
+    change 2 * coef f n * coef (mode n) k = _
+    rw [ortho n k hk]
+    split
+    · rename_i hnk; rw [hnk]; ring
+    · ring
+  have he : ∀ x ∈ Icc (0:ℝ) 1, (G-f) x = 0 := by
+    apply Arche.Lessons.Pde.Sines.oneVar zero_lt_one (cG.sub cf)
+    · simp [G,F,mode,h0]
+    · simp [G,F,mode,h1]
+    · intro k hk
+      have ck : Continuous (mode k) := by unfold mode; fun_prop
+      simp only [Pi.sub_apply,div_one, sub_mul]
+      erw [intervalIntegral.integral_sub ((cG.mul ck).intervalIntegrable _ _)
+        ((cf.mul ck).intervalIntegrable _ _)]
+      exact sub_eq_zero.mpr (eq k hk)
+  intro x hx
+  rw [← sub_eq_zero.mp (show G x - f x = 0 from he x hx)]
+  exact ha x
+
+private theorem smooth {f : ℝ → ℝ} (h : ContDiff ℝ 2 f)
+    (h0 : f 0 = 0) (h1 : f 1 = 0) : Everywhere f := by
+  have h' : ContDiff ℝ 1 (deriv f) := (contDiff_succ_iff_deriv.mp h).2.2
+  exact expansion f (deriv f) (deriv (deriv f))
+    (fun x => (h.differentiable (by norm_num) x).hasDerivAt)
+    (fun x => (h'.differentiable one_ne_zero x).hasDerivAt) (h'.continuous_deriv le_rfl) h0 h1
+
+private theorem ends {f : ℝ → ℝ} (h : Everywhere f) : f 0 = 0 ∧ f 1 = 0 := by
+  constructor
+  · simpa [mode] using (h 0 ⟨le_rfl,zero_le_one⟩).tsum_eq.symm
+  · simpa [mode] using (h 1 ⟨zero_le_one,le_rfl⟩).tsum_eq.symm
+
+theorem at_every_point :
+    ¬ Everywhere (fun _ => 1) ∧ Everywhere (fun x => x*(1-x)) ∧
+    ¬ Everywhere (fun x => x) ∧ Everywhere (fun x => sin (π*x)^2) ∧
+    ¬ Everywhere (fun x => cos (π*x)) := by
+  refine ⟨fun h => ?_,smooth (by fun_prop) (by norm_num) (by norm_num),
+    fun h => ?_,smooth (by fun_prop) (by simp) (by simp),fun h => ?_⟩
+  · exact one_ne_zero (ends h).1
+  · exact one_ne_zero (ends h).2
+  · simpa using (ends h).1
+
+end Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound2.Pointwise
+end

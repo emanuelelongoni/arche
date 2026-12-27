@@ -290,7 +290,7 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
 1. **Why do all the cosets of a subgroup have the same size?** **Exists:** `dev.grp.cosets.lagrange.equal-cosets`. 7 atoms.
    - *Answer:* Multiplication by $g$ carries $H$ onto $gH$ and can be undone, so every coset is a copy of $H$. This half is true for any subset. That two copies are equal or do not meet is the other half, and there one uses that $H$ is a subgroup.
    - *Opening:* The multiples of three slide along the number line and only three sets ever appear. In $S_3$, a far less orderly group, the same happens with $\lbrace e, (1\,2) \rbrace$.
-   - *Afterwards the reader can* prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup. The shifts of $\{0,1\}$ in $\mathbb Z$ overlap, those of the set of odd integers do not
+   - *Afterwards the reader can* prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup. The shifts of $\{0,1\}$ in $\mathbb Z$ by $0$ and by $1$ meet without being equal, while any two shifts of the set of odd integers are equal or do not meet
    - *Afterwards the reader can* decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
    - *Afterwards the reader can* explain why a divisor of $|G|$ need not be the order of a subgroup
    - *Needs* [How does one recognise a subgroup?](#subgroups): What a subgroup is, and how one is recognised.

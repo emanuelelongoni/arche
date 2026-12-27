@@ -6,6 +6,7 @@ commission: the reading "product-by-its-arrows" of the inquiry "uniqueness" in d
 checks: dev.cat.products.comparison.known-by-arrows/checks/
 mathematics: dev.cat.products.comparison.known-by-arrows/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

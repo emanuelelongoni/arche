@@ -1,0 +1,32 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Differences without a source'
+  ask: 'A net has a number on each road. How do you find out whether the numbers are the differences of numbers at the towns?'
+  say: 'They are if and only if the sum along every round trip is $0$. In one direction everything cancels. In the other, let one town
+    of each piece of the net show $0$ and every other town the sum along any way that leads to it. Two ways give the same, because they
+    form a round trip.'
+- part: 'Around a single field'
+  ask: 'Why can the sun''s time not be given at every town of a round earth, with a town at each pole, so that no field disagrees?'
+  say: 'If a table never disagrees around a field, its sum on a round trip depends only on the class of the trip. On the sphere every
+    round trip is a combination of borders of fields, so the sum along the equator would be $0$. But it is $24$ hours.'
+- part: 'A planet without trouble'
+  ask: 'Which two tables on the roads do we regard as the same measurement, and what do cocycle and coboundary mean?'
+  say: 'Two tables without disagreement are the same measurement if they differ by clocks. In general a cochain $f$ is a linear function
+    on chains, and $\delta f = f \circ \partial$. It is a cocycle if $\delta f = 0$ and a coboundary if $f = \delta g$. The cocycles modulo
+    the coboundaries are $H^n(K; R)$.'
+- part: 'Every choice of values'
+  ask: 'The numbers come from a field. Why can one prescribe the values of a cocycle on the classes of cycles, and why do they determine
+    it up to a coboundary?'
+  say: 'Both times one extends a linear function from a subspace, which is possible over a field. The prescribed values are a function on
+    the cycles that vanishes on the borders, and its extension is a cocycle. If a cocycle vanishes on all cycles, its value on a chain
+    depends only on the border of the chain, and this function on the borders is extended to all chains.'
+- part: 'Only whole numbers'
+  ask: 'A round trip is no border, but twice it is one. Why can no table of whole numbers measure it, and where does it show itself?'
+  say: 'If $f$ is a cocycle, $2 f(w) = f(2w) = 0$, so $f(w) = 0$ for whole numbers. On the projective plane it shows itself on the fields.
+    The total of $\delta f$ over all fields is even, so the table with $1$ on a single field is no coboundary, but twice this table is
+    one.'
+- part: 'A hand on a dial'
+  ask: 'What does a continuous map from a space to the circle have to do with tables of whole numbers? And why has the sun''s time no
+    continuation to the poles?'
+  say: 'Count how often the hand turns along each road, after choosing a number for its direction at each town. This is a cocycle, and
+    another choice changes it by a coboundary. Up to deformation the maps to the circle correspond to the classes in $H^1(K; \mathbb{Z})$.
+    For the sphere this group is $0$, so a dial on the whole sphere does not turn along the equator. The time of the sun turns once.'

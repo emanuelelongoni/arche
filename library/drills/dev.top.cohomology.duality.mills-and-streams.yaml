@@ -1,0 +1,118 @@
+owner: dev.top.cohomology.duality.mills-and-streams
+piles:
+- name: cross
+  title: The other map
+  show: 3
+  place: before "Nothing is lost"
+  note: '*Change the ends.* A field becomes a point, a town becomes a region, and a road is replaced by the stream across it.
+    A closed river pays back at every field what it took.'
+  items:
+  - id: dev.top.cohomology.duality.mills-and-streams/count-the-other-map
+    marks: {purpose: dual-counts, capability: apply, about: [top.cohomology.duality], needs: [], world: polyhedra, load: 1}
+    form: numbers
+    question: The surface of an icosahedron has $12$ corners, $30$ edges and $20$ triangles, and five triangles meet at each
+      corner. Put a point into each triangle and join two points if their triangles have a common edge. Into how many regions
+      do these lines divide the surface, and how many sides does each region have?
+    rows:
+    - regions
+    - sides of a region
+    answer:
+    - 12
+    - 5
+    explanation: There is one region around each corner, and its sides cross the five edges at this corner. It is the dodecahedron,
+      with $20$ corners, $30$ edges and $12$ pentagons.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.cohomology.duality.mills-and-streams/no-toll
+    marks: {purpose: toll-zero-is-border, capability: recognise, about: [top.cohomology.duality, top.cohomology.universal], needs: [], world: surfaces, load: 2}
+    form: yesno
+    question: On a closed connected surface made of coherently oriented triangles a closed curve runs from triangle to triangle across the
+      edges. Each closed walk along the edges is crossed by it as often from left to right as from right to left. Is the curve,
+      as a cycle, a border?
+    answer: true
+    explanation: Count the crossings on each edge with their signs. This is a cocycle, and its sum along each closed walk is
+      $0$. So it consists of the differences of whole numbers $g(v)$ at the corners, and the curve is the border of the regions around the
+      corners, the one at $v$ taken $g(v)$ times.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.cohomology.duality.mills-and-streams/signed-crossings
+    marks: {purpose: crossings-are-products, capability: apply, about: [top.cohomology.duality, top.cohomology.cup], needs: [], world: torus, load: 2}
+    form: numbers
+    question: On a torus let $p$ and $q$ be two closed curves that cross once, and count this crossing of $p$ with $q$ as $+1$. The curve
+      $r$ runs in the class $2p + 3q$, and $s$ in the class $p - q$. How often does $r$ cross $s$, counted with signs?
+    rows:
+    - crossings of $r$ with $s$
+    answer:
+    - -5
+    explanation: The number is linear in both classes, $p$ with $p$ and $q$ with $q$ give $0$, and $q$ with $p$ gives $-1$. So
+      it is $2 \cdot (-1) \cdot 1 + 3 \cdot 1 \cdot (-1) = -5$.
+    lean:
+      status: open
+      scope: To be written.
+- name: even
+  title: What the partners force
+  show: 3
+  place: before "In every dimension"
+  note: '*Count in pairs.* The partner of a class of degree one on a surface has degree one again. In other dimensions first
+    find out which degree the partner has.'
+  items:
+  - id: dev.top.cohomology.duality.mills-and-streams/which-numbers
+    marks: {purpose: euler-of-surfaces, capability: recognise, about: [top.cohomology.duality, x.top.cohomology.even], needs: [], world: surfaces, load: 1,
+      belief: Every whole number is the Euler characteristic of a surface.}
+    form: choice
+    many: true
+    question: A connected closed surface is made of triangles with orientations that cancel at each edge. Which numbers $V
+      - E + F$ are not excluded by this? Mark all.
+    options:
+    - $4$
+    - $2$
+    - $1$
+    - $0$
+    - $-2$
+    - $-3$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The number is $2 - \dim H_1$ with rational coefficients, and this dimension is even. So it is even and at most
+      $2$. The sphere has $2$, the torus $0$, and a surface with two tunnels has $-2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.cohomology.duality.mills-and-streams/dimension-from-count
+    marks: {purpose: euler-to-betti, capability: apply, about: [top.cohomology.duality], needs: [], world: surfaces, load: 2}
+    form: numbers
+    question: A connected closed surface is made of triangles with orientations that cancel at each edge. It has $12$ corners
+      and $40$ triangles. How many edges does it have, and what is the dimension of $H_1$ over the rational numbers?
+    rows:
+    - edges
+    - dimension of $H_1$
+    answer:
+    - 60
+    - 10
+    explanation: Each triangle has three edges and each edge lies in two triangles, so there are $\frac{3 \cdot 40}{2} = 60$.
+      Then $12 - 60 + 40 = -8 = 2 - \dim H_1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.cohomology.duality.mills-and-streams/dimension-three
+    marks: {purpose: partners-by-degree, capability: apply, about: [top.cohomology.duality-all-dimensions], needs: [], world: abstract, load: 2}
+    form: numbers
+    question: Let $K$ be a connected finite simplicial complex in which each point has a neighbourhood homeomorphic to $\mathbb{R}^3$,
+      with signs for which the borders of the tetrahedra cancel. Over the rational numbers $\dim H_1 = 3$. What are $\dim H_2$, $\dim H_3$ and the
+      alternating sum of the numbers of simplices?
+    rows:
+    - $\dim H_2$
+    - $\dim H_3$
+    - alternating sum
+    answer:
+    - 3
+    - 1
+    - 0
+    explanation: The partners are $H_1$ and $H_2$, and $H_0$ and $H_3$. So the dimensions are $1, 3, 3, 1$, and $1 - 3 + 3 - 1
+      = 0$.
+    lean:
+      status: open
+      scope: To be written.

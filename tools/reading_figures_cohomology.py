@@ -1,0 +1,257 @@
+"""Draw the figures of the readings on cohomology, degree and manifolds. Every position that states something is computed.
+
+    python3 tools/reading_figures_cohomology.py
+"""
+import math
+
+import drill_figures as df
+from reading_figures_topology import reading
+
+Fig, n1 = df.Fig, df.n1
+S = math.sqrt(3) / 2
+
+
+def poly(f, pts, k="wash"):
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", k)
+
+
+def label(f, p, s, dx=0, dy=0, size=13):
+    f.text(p[0] + dx, p[1] + 4.5 + dy, s, size=size)
+
+
+def turn(c, r, degrees):
+    """The point at this angle from the right, against the clock."""
+    return c[0] + r * math.cos(math.radians(degrees)), c[1] - r * math.sin(math.radians(degrees))
+
+
+def hand(f, p, degrees, r=10, k="l"):
+    """A short arrow with its middle at p."""
+    f.arrow(*turn(p, r, degrees + 180), *turn(p, r, degrees), cut=(0, 0), k=k, head=3.6)
+
+
+# ---------------------------------------------------------------- What can one measure on a round trip?
+reading("dev.top.cohomology.universal.a-day-ahead")
+
+with Fig("clocks", 168) as f:
+    P, shows = [(40, 34), (216, 34), (216, 134), (40, 134)], (2, 7, 4, 9)
+    for i in range(4):
+        p, q = P[i], P[(i + 1) % 4]
+        d = shows[(i + 1) % 4] - shows[i]
+        f.arrow(*p, *q, cut=(17, 17))
+        label(f, ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), f"{'+' if d > 0 else '−'}{abs(d)}", (0, -18, 0, 18)[i], (12, 0, -12, 0)[i])
+    for p, s in zip(P, shows):
+        f.raw(f'<circle class="l" cx="{p[0]}" cy="{p[1]}" r="14"/>')
+        label(f, p, str(s))
+
+with Fig("north", 212) as f:
+    c, r = (128, 106), 78
+    names, hours = ("London", "Bombay", "Yokohama", "San Francisco"), (5, 4, 7, 8)
+    at = [turn(c, r, 270 + 90 * i) for i in range(4)]
+    for i in range(4):
+        poly(f, (at[i], at[(i + 1) % 4], c))
+    for i in range(4):
+        p, q = at[i], at[(i + 1) % 4]
+        f.line(*p, *c, "h"); f.arrow(*p, *q, cut=(7, 7))
+        m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+        label(f, m, f"+{hours[i]}", (m[0] - c[0]) * .32, (m[1] - c[1]) * .32)
+        f.dot(*p)
+    f.dot(*c, "b")
+    for p, s, dx, dy in ((at[0], names[0], 0, 17), (at[1], names[1], 18, -15), (at[2], names[2], 0, -15), (at[3], "San Fr.", -20, -15)):
+        label(f, p, s, dx, dy, 12)
+
+with Fig("net", 176) as f:
+    u, o = 62, (34, 150)
+    at = lambda a, b: (o[0] + u * (a - b / 2), o[1] - u * S * b)
+    ok = lambda p: 8 < p[0] < 250 and 8 < p[1] < 172
+    P = [(a, b) for b in range(0, 3) for a in range(-1, 6) if ok(at(a, b))]
+    for a, b in P:
+        for (da, db), v in (((1, 0), 1), ((0, 1), 0), ((1, 1), 1)):
+            if (a + da, b + db) in P:
+                p, q = at(a, b), at(a + da, b + db)
+                m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+                part = lambda t: (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
+                f.line(*part(.18), *part(.37), "h"); f.arrow(*part(.63), *part(.82), cut=(0, 0), k="h", head=3.4)
+                label(f, m, str(v), size=12)
+    for a, b in P:
+        label(f, at(a, b), str((a + 2 * b) % 7), size=14)
+
+with Fig("ladder", 132) as f:
+    for x, s, t, up in ((74, "ℤ", "∂", False), (186, "ℤ", "_δ_", True)):
+        label(f, (x, 26), s, size=16); label(f, (x, 106), s, size=16)
+        f.arrow(*((x, 106, x, 26) if up else (x, 26, x, 106)), cut=(15, 15))
+        label(f, (x, 66), "· 2", 18); label(f, (x, 66), t, -16)
+    label(f, (74, 106), "ℤ/2 left", -44, 0, 12); label(f, (186, 26), "ℤ/2 left", 44, 0, 12)
+    label(f, (130, 26), "dim 2", 0, 0, 12); label(f, (130, 106), "dim 1", 0, 0, 12)
+
+with Fig("hands", 176) as f:
+    c = (128, 88)
+    for r, n in ((34, 6), (66, 12)):
+        f.raw(f'<circle class="h" cx="{c[0]}" cy="{c[1]}" r="{r}"/>')
+        for i in range(n):
+            t = 360 / n * i
+            hand(f, turn(c, r, t), t + 35, 9)
+    f.dot(*c, "b", 3.6)
+
+
+def ellipse(f, x, y, a, b, k="l", more=""):
+    f.raw(f'<ellipse class="{k}" cx="{n1(x)}" cy="{n1(y)}" rx="{n1(a)}" ry="{n1(b)}"{more}/>')
+
+
+def tyre(f, x, y, a, b):
+    """A tyre seen from the side and a little from above."""
+    ellipse(f, x, y, a, b, "wash")
+    ellipse(f, x, y, a, b, "l", ' fill="none"')
+    f.path(f"M{n1(x - .48 * a)} {n1(y - .1 * b)}Q{n1(x)} {n1(y + .5 * b)} {n1(x + .48 * a)} {n1(y - .1 * b)}")
+    f.path(f"M{n1(x - .38 * a)} {n1(y + .06 * b)}Q{n1(x)} {n1(y - .4 * b)} {n1(x + .38 * a)} {n1(y + .06 * b)}")
+
+
+# ---------------------------------------------------------------- What can be multiplied?
+reading("dev.top.cohomology.cup.width-and-height")
+
+with Fig("two", 124) as f:
+    tyre(f, 60, 62, 54, 28)
+    q = (192, 62)
+    f.raw(f'<circle class="wash" cx="{q[0]}" cy="{q[1] + 24}" r="24"/>'); f.raw(f'<circle class="l" cx="{q[0]}" cy="{q[1] + 24}" r="24"/>')
+    f.path(f"M{q[0] - 24} {q[1] + 24}Q{q[0]} {q[1] + 38} {q[0] + 24} {q[1] + 24}", "h")
+    for s in (1, -1):
+        f.path(f"M{q[0]} {q[1]}C{q[0] + s * 8} {q[1] - 52} {q[0] + s * 62} {q[1] - 40} {q[0] + s * 46} {q[1] - 14}C{q[0] + s * 38} {q[1]} {q[0] + s * 16} {q[1] - 6} {q[0]} {q[1]}")
+    f.dot(*q)
+
+with Fig("cross", 176) as f:
+    x, y, a, c, b, d = 52, 144, 100, 62, 54, 62
+    for u, v, w, h, k, s in ((0, 0, a, b, "wash", "_ab_"), (a, b, c, d, "wash", "_a_′_b_′"), (a, 0, c, b, None, "_a_′_b_"), (0, b, a, d, None, "_ab_′")):
+        if k: f.raw(f'<rect class="{k}" x="{x + u}" y="{y - v - h}" width="{w}" height="{h}"/>')
+        label(f, (x + u + w / 2, y - v - h / 2), s)
+    f.raw(f'<rect class="l" fill="none" x="{x}" y="{y - b - d}" width="{a + c}" height="{b + d}"/>')
+    f.line(x + a, y, x + a, y - b - d, "h"); f.line(x, y - b, x + a + c, y - b, "h")
+    for p, s in (((x + a / 2, y + 14), "_a_"), ((x + a + c / 2, y + 14), "_a_′"), ((x - 14, y - b / 2), "_b_"), ((x - 14, y - b - d / 2), "_b_′")): label(f, p, s)
+
+with Fig("span", 150) as f:
+    p, q, r = (56, 124), (196, 124), (196, 30)
+    f.raw(f'<rect class="wash" x="{p[0]}" y="{r[1]}" width="{q[0] - p[0]}" height="{p[1] - r[1]}"/>')
+    f.arrow(*p, *q, cut=(6, 6)); f.arrow(*q, *r, cut=(6, 6)); f.arrow(*p, *r, cut=(6, 6), k="h")
+    for t in (p, q, r): f.dot(*t)
+    label(f, p, "_v_₀", -14, 8); label(f, q, "_v_₁", 15, 8); label(f, r, "_v_₂", 15, -6)
+    label(f, ((p[0] + q[0]) / 2, p[1]), "_a_", 0, 14); label(f, (q[0], (q[1] + r[1]) / 2), "_b_′", 14)
+
+with Fig("kinds", 170) as f:
+    u, o = 74, (66, 144)
+    at = lambda a, b: (o[0] + u * (a - b / 2), o[1] - u * S * b)
+    for a, b in ((0, 0), (1, 0), (1, 1), (2, 1)):
+        A, B, C, D = at(a, b), at(a + 1, b), at(a + 1, b + 1), at(a, b + 1)
+        poly(f, (A, B, C))
+        for p, q in ((A, B), (B, C), (C, D), (D, A), (A, C)): f.line(*p, *q, "h")
+        m = lambda *P: (sum(p[0] for p in P) / 3, sum(p[1] for p in P) / 3)
+        label(f, m(A, B, C), "1", size=15); label(f, m(A, C, D), "0", size=15)
+    A, B, C = at(0, 0), at(1, 0), at(1, 1)
+    f.arrow(*A, *B, cut=(4, 5)); f.arrow(*B, *C, cut=(4, 5))
+    label(f, A, "_i_", -8, 10); label(f, B, "_i_ + 1", 0, 14); label(f, C, "_i_ + 3", -26, 2)
+
+with Fig("five", 244) as f:
+    c = (128, 116)
+    inner = [turn(c, 52, 90 - 72 * i) for i in range(5)]
+    outer = [turn(c, 102, 54 - 72 * i) for i in range(5)]
+    one = {frozenset(e) for e in ((0, 1), (1, 3), (3, 4), (4, "c"), (0, "c"))}
+    tris = [({"c": c, i: inner[i], (i + 1) % 5: inner[(i + 1) % 5]}) for i in range(5)] + [({i: inner[i], (i + 1) % 5: inner[(i + 1) % 5], (i + 3) % 5: outer[i]}) for i in range(5)]
+    order = [0, 1, 2, 3, 4, "c"]
+    count = 0
+    for t in tris:
+        v = sorted(t, key=order.index)
+        assert sum(frozenset(e) in one for e in ((v[0], v[1]), (v[1], v[2]), (v[0], v[2]))) in (0, 2)
+        if frozenset(v[:2]) in one and frozenset(v[1:]) in one:
+            poly(f, t.values()); count += 1
+    assert count == 3
+    for t in tris:
+        v = list(t)
+        for p, q in ((0, 1), (1, 2), (0, 2)):
+            thick = frozenset((v[p], v[q])) in one
+            (x, y), (z, w) = t[v[p]], t[v[q]]
+            f.path(f"M{n1(x)} {n1(y)}L{n1(z)} {n1(w)}", "l" if thick else "h", ' style="stroke-width:3"' if thick else "")
+    for t in tris:
+        for v, p in t.items(): f.dot(*p, "a", 3)
+    for i in range(5):
+        x, y = inner[i]
+        label(f, (c[0] + (x - c[0]) * 1.24, c[1] + (y - c[1]) * 1.24), str(i), size=12)
+        x, y = outer[i]
+        label(f, (c[0] + (x - c[0]) * 1.12, c[1] + (y - c[1]) * 1.12), str((i + 3) % 5), size=12)
+    label(f, c, "_c_", 9, -9, 12)
+
+
+# ---------------------------------------------------------------- Why does a closed manifold look the same from both ends?
+reading("dev.top.cohomology.duality.mills-and-streams")
+
+
+def unrolled(u, o):
+    """Places of the unrolled tyre, and the middles of its two kinds of fields."""
+    at = lambda a, b: (o[0] + u * (a - b / 2), o[1] - u * S * b)
+    up = lambda a, b: tuple((p + q + r) / 3 for p, q, r in zip(at(a, b), at(a + 1, b), at(a + 1, b + 1)))
+    down = lambda a, b: tuple((p + q + r) / 3 for p, q, r in zip(at(a, b), at(a + 1, b + 1), at(a, b + 1)))
+    return at, up, down
+
+
+with Fig("dual", 178) as f:
+    at, up, down = unrolled(64, (92, 146))
+    c = at(1, 1)
+    ring6 = [up(0, 0), down(1, 0), up(1, 1), down(1, 1), up(0, 1), down(0, 0)]
+    poly(f, ring6)
+    P = [(0, 0), (1, 0), (2, 1), (2, 2), (1, 2), (0, 1), (1, 1)]
+    for i, p in enumerate(P):
+        for q in P[i + 1:]:
+            if (q[0] - p[0], q[1] - p[1]) in ((1, 0), (0, 1), (1, 1), (-1, 0), (0, -1), (-1, -1)): f.line(*at(*p), *at(*q), "h")
+    for i, m in enumerate(ring6):
+        f.line(*m, *ring6[(i + 1) % 6])
+        d = (m[0] - c[0], m[1] - c[1])
+        f.line(*m, m[0] + d[0] * .62, m[1] + d[1] * .62)
+    for m in ring6: f.dot(*m, "b", 4)
+    for p in P: f.dot(*at(*p), "a", 4.6)
+
+with Fig("up", 188) as f:
+    at, up, down = unrolled(66, (84, 168))
+    for b in range(3):
+        for a in (0, 1, 2):
+            x, y = a + b // 2, b
+            if a < 2: f.line(*at(x, y), *at(x + 1, y), "h")
+            if b < 2:
+                for q in ((x, y + 1), (x + 1, y + 1)):
+                    if 20 < at(*q)[0] < 236: f.line(*at(x, y), *at(*q), "h")
+            f.dot(*at(x, y), "a", 3.6)
+    way = [up(1, 0), down(1, 0), up(1, 1), down(1, 1)]
+    way = [((way[0][0] + 8), 180)] + way + [(way[-1][0] - 8, 10)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in way), "l", ' style="stroke-width:3;stroke-linejoin:round"')
+    f.arrow(*way[-2], *way[-1], cut=(0, 0), head=6)
+
+with Fig("push", 150) as f:
+    c = (128, 78)
+    P = [turn(c, 62, 60 * i) for i in range(6)]
+    M = [turn(c, 36, 30 + 60 * i) for i in range(6)]
+    for p in P: f.line(*c, *p, "h")
+    poly(f, M, "wash"); poly(f, M, "h")
+    f.arrow(*P[3], *c, cut=(6, 6)); f.arrow(*c, *P[0], cut=(6, 6))
+    A, B = ((c[0] - 31, c[1]), (c[0] + 31, c[1]))
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in [A, M[2], M[1], M[0], B]), "l", ' style="stroke-width:3;stroke-linejoin:round"')
+    f.dot(*c)
+    for p in P: f.dot(*p, "a", 3.6)
+
+with Fig("bridge", 176) as f:
+    v = [(42, 146), (214, 146), (128, 22)]
+    m = (128, 102)
+    mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    poly(f, v)
+    f.line(*v[0], *v[1], "h"); f.line(*v[0], *v[2], "h"); f.arrow(*v[1], *v[2], cut=(7, 7), head=5)
+    f.path(f"M{v[1][0]} {v[1][1]}L{v[2][0]} {v[2][1]}", "l", ' style="stroke-width:2.6"')
+    for p, q in ((0, 2), (1, 2)): f.line(*mid(v[p], v[q]), *m, "h")
+    f.path(f"M128 146L128 102", "l", ' style="stroke-width:2.6"')
+    for p, q in ((0, 1), (0, 2), (1, 2)): f.dot(*mid(v[p], v[q]), "c", 4)
+    f.dot(*m, "b")
+    for p, s, dx, dy in zip(v, ("_v_₀", "_v_₁", "_v_₂"), (-14, 15, 0), (6, 6, -13)): f.dot(*p); label(f, p, s, dx, dy)
+    label(f, m, "mill", 24, 6, 12); label(f, (128, 146), "bridge", 0, 15, 12)
+
+with Fig("wall", 168) as f:
+    c = (128, 84)
+    P = [turn(c, 70, 90 + 72 * i) for i in range(5)]
+    M = [tuple((c[k] + P[i][k] + P[(i + 1) % 5][k]) / 3 for k in (0, 1)) for i in range(5)]
+    poly(f, M)
+    for i in range(5): f.line(*c, *P[i], "h"); f.line(*P[i], *P[(i + 1) % 5], "h")
+    for i in range(5): f.line(*M[i], *M[(i + 1) % 5])
+    for p in M: f.dot(*p, "b", 4)
+    f.dot(*c)

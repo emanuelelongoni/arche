@@ -1,0 +1,82 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { STEPS, mod7, places, town, type Field } from "../../components/study/hands/top-simplicial/net.ts";
+import { changed, met, onRoad, product, stepsOf, sum, total, type Table } from "../../components/study/hands/top-cohomology/table.ts";
+import { closed, course, drift, heights, paid, tolls, ways } from "../../components/study/hands/top-cohomology/river.ts";
+
+let seed = 7;
+const rand = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+const table = (): Table => ({ x: rand(7) - 3, y: rand(7) - 3, clocks: Array.from({ length: 7 }, () => rand(4)) });
+/** A round trip on the roads: some steps, and then home. */
+function trip(start: number) {
+  const steps = Array.from({ length: rand(8) }, () => rand(6));
+  const end = town(start, places(steps).at(-1)!);
+  const missing = mod7(start - end);
+  return missing ? [...steps, missing < 4 ? missing - 1 : 9 - missing] : steps;
+}
+
+test("a table has no disagreement around a field, and the clocks do not change a round trip", () => {
+  for (let n = 0; n < 200; n++) {
+    const t = table();
+    for (let i = 0; i < 7; i++) {
+      assert.ok(onRoad(t, i, 0) + onRoad(t, mod7(i + 1), 1) === onRoad(t, i, 2));
+      assert.ok(onRoad(t, i, 1) + onRoad(t, mod7(i + 2), 0) === onRoad(t, i, 2));
+      assert.ok(onRoad(t, i, 0) === -onRoad(t, mod7(i + 1), 3));
+    }
+    const start = rand(7);
+    const steps = trip(start);
+    const [a, b] = stepsOf(steps);
+    assert.ok(mod7(a + 2 * b) === 0);
+    assert.ok(sum(met(t, start, steps)) === t.x * a + t.y * b);
+  }
+  assert.equal(changed({ x: 1, y: 0, clocks: [0, 0, 0, 0, 0, 0, 0] }), 0);
+  assert.equal(changed({ x: 1, y: 0, clocks: [0, 0, 1, 0, 0, 0, 0] }), 6);
+});
+
+test("the total of a product is seven times the area, whatever the clocks show", () => {
+  for (let n = 0; n < 300; n++) {
+    const [f, g] = [table(), table()];
+    assert.ok(total(product(f, g)) === 7 * (f.x * g.y - f.y * g.x));
+  }
+});
+
+test("a way from field to field crosses one road, and the way back crosses it with the other toll", () => {
+  for (const kind of [0, 1] as const)
+    for (const w of ways([2, -1, kind])) {
+      const back = ways(w.to).filter((v) => v.to.join() === [2, -1, kind].join());
+      assert.equal(back.length, 1);
+      assert.deepEqual([back[0].road, back[0].step, back[0].toll], [w.road, w.step, -w.toll]);
+    }
+});
+
+test("a closed river takes toll without disagreement, and a round trip pays the area over seven", () => {
+  let seen = 0;
+  let borders = 0;
+  while (seen < 300) {
+    const from: Field = [0, 0, rand(2) as 0 | 1];
+    const start = rand(7);
+    const steps: number[] = [];
+    do steps.push(rand(3));
+    while (!closed(start, from, steps) && steps.length < 60);
+    if (!closed(start, from, steps)) continue;
+    seen++;
+    const t = tolls(start, from, steps);
+    for (let i = 0; i < 7; i++) {
+      assert.ok(t[i][0] + t[mod7(i + 1)][1] === t[i][2]);
+      assert.ok(t[i][1] + t[mod7(i + 2)][0] === t[i][2]);
+    }
+    const [c, d] = drift(from, steps);
+    assert.equal(course(from, steps).length, steps.length + 1);
+    for (let k = 0; k < 5; k++) {
+      const begin = rand(7);
+      const s = trip(begin);
+      const [a, b] = places(s).at(-1)!;
+      assert.ok(sum(paid(t, begin, s)) * 7 === a * d - b * c);
+    }
+    const h = heights(t);
+    assert.equal(h !== null, c === 0 && d === 0);
+    if (h) borders++;
+  }
+  assert.ok(borders > 20);
+  assert.equal(STEPS.length, 6);
+});

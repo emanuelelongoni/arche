@@ -185,8 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
-:::problem x.lin.canonical.real-similar
-:::
+::problem x.lin.canonical.real-similar
 
 :::write square-lattice proof | Only one quarter turn
 Let $A$ be a $2$ by $2$ matrix with integer entries and $A^2 = -I$. We want to show that $A$ is similar over the integers to $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. For $v \in \mathbb{R}^2$ let $q(v) = \det(v, Av)$.

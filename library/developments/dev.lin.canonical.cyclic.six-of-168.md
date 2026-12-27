@@ -12,7 +12,7 @@ Take the numbers $0$ and $1$, and [calculate modulo $2$][^field]. There are exac
 
 The answer is six. And one can name the six without looking at a single matrix.
 
-[^field]: So $1 + 1 = 0$. With this rule $0$ and $1$ form a field with two elements. A matrix is invertible if its columns are independent. For the first there are $7$ choices, for the second $6$, and for the third $4$, because it must not be a sum of the first two. And $7 \cdot 6 \cdot 4 = 168$.
+[^field]: So $1 + 1 = 0$. With this rule $0$ and $1$ form a field with two elements. A matrix is invertible if its columns are independent. For the first there are $7$ choices, for the second $6$, and for the third $4$, because it must not be one of the four combinations $0, u, v, u + v$ of the first two columns $u, v$. And $7 \cdot 6 \cdot 4 = 168$.
 
 :::write guess line | Write your guess
 An invertible matrix over this field may have no eigenvalue at all. By what could one name it then?
@@ -37,12 +37,14 @@ Such a piece is called [cyclic][^cyclic]. No eigenvalue was needed, only the coe
 With eigenvalues we first cut the space by the factors of the minimal polynomial. Then only one irreducible polynomial $p$ is left, and some power of $p(T)$ is $0$. In place of an eigenvector one could now begin with the kernel of $p(T)$, and look for a complement that $T$ keeps.
 
 :::pause
-Let $T$ be an operator on a real space of dimension $4$ with one cyclic vector and the polynomial $f = (t^2 + 1)^2$. Then $\ker(T^2 + 1)$ is a plane. Suppose that $T$ keeps a plane $W$ besides. What can the minimal polynomial of $T$ on $W$ be?
+Let $T$ be an operator on a real space of dimension $4$ with one cyclic vector and the polynomial $f = (t^2 + 1)^2$. Then $\ker(T^2 + 1)$ is [a plane][^plane]. Suppose that $T$ keeps a plane $W$ besides. What can the minimal polynomial of $T$ on $W$ be?
 +++
 It divides $(t^2 + 1)^2$, and its degree is at most $2$. As $t^2 + 1$ is irreducible over $\mathbb{R}$, it is $t^2 + 1$. So $W$ lies in $\ker(T^2 + 1)$. Both are planes, so $W$ is this kernel.
 :::
 
-So the kernel has no complement that $T$ keeps. It was the wrong place to begin. The same happened with a nilpotent operator: *one must take away the longest chain first.*
+[^plane]: Let $v$ be the cyclic vector and $N = T^2 + 1$, so $N^2 = 0$. The vectors $Nv$ and $NTv$ are independent, because $v, Tv, T^2v, T^3v$ are. So the image of $N$ has at least the dimension $2$, and it lies in the kernel. Together the two dimensions are $4$, so both are $2$.
+
+So the kernel has no complement that $T$ keeps. It was the wrong place to begin. The same happened with a nilpotent operator: *a longest chain always has a complement, and a shorter one may have none.*
 
 ## The longest first
 
@@ -67,7 +69,7 @@ Let $x = c_0v + \cdots + c_iT^iv$ with $c_i \ne 0$ and $i < d$. Move it on by $d
 As $\mu_T(T) = 0$ and $\mu_T$ has the degree $d$, every power $T^j$ with $j \ge d$ is a combination of $1, T, \dots, T^{d-1}$. So only the $d$ conditions with $j < d$ count.
 :::
 
-So $V = U \oplus W$. *Where did we use that $v$ needs the whole minimal polynomial?* In the last step: for another vector there would be more than $d$ conditions, and $W$ could be too small.
+So $V = U \oplus W$. *Where did we use that $v$ needs the whole minimal polynomial?* In the last step. For a vector with a smaller polynomial the first $d$ conditions may not be enough. Let $Ta = b$, $Tb = 0$ and take $v = b$, so $d = 1$. Then $\varphi(b) = 1$, and the second condition $\varphi(Tx) = 0$ excludes $a$. On the plane with the basis $a, b$ this leaves only $W = \{0\}$.
 
 :::atom lin.canonical.split-cyclic | A largest cyclic piece can be split off
 Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$. For $v \in V$ let $\mu_v$ be the monic polynomial of least degree with $\mu_v(T)v = 0$.
@@ -89,9 +91,9 @@ Split off $U$ with the polynomial $\mu_T$, and go on with $T$ on $W$. The minima
 
 ## A name for every operator
 
-So every operator has a list of polynomials, each of which divides the next. Could it have two lists? For different irreducible factors one can look at the pieces separately. So let all members be powers of one irreducible $p$. On a cyclic piece with the polynomial $p^a$ the rank falls by $\deg p$ when one goes from $p(T)^{e-1}$ to $p(T)^e$, as long as $e \le a$, and then it stays $0$. [So the ranks count the pieces][^count], as they counted chains. They do not know which pieces we chose.
+So every operator has a list of polynomials, each of which divides the next. Could it have two lists? For different irreducible factors one can look at the pieces separately. So let all members be powers of one irreducible $p$. On a cyclic piece with the polynomial $p^a$ the operator $p(T)^e$ has the image spanned by the $p(T)^eT^jv$, and its dimension is $(a - e)\deg p$ for $e \le a$. So the rank falls by $\deg p$ when one goes from $p(T)^{e-1}$ to $p(T)^e$, as long as $e \le a$, and then it stays $0$. [So the ranks count the pieces][^count], as they counted chains. They do not know which pieces we chose.
 
-[^count]: For $p = t$ this is the count of chains, where each step loses $1$. The general count, for a list with several irreducible factors, belongs to the question [whether a larger field can make two matrices similar](/read/dev.lin.canonical.fields.a-real-one).
+[^count]: For $p = t$ this is the count of chains, where each step loses $1$. With several irreducible factors one finds the exponents of each factor in this way. As each polynomial divides the next, the exponents of a factor never fall along the list. So they are known if one writes them in order at its end and $0$ before them. The proof belongs to the question [whether a larger field can make two matrices similar](/read/dev.lin.canonical.fields.a-real-one).
 
 :::atom mod.pid.rational-form | A normal form over every field
 Let $K$ be a field, $V$ a vector space over $K$ of finite dimension $n \ge 1$, and $T : V \to V$ linear. For a polynomial $f = x^d + c_{d-1}x^{d-1} + \cdots + c_0$ with $d \ge 1$ let $C(f)$ be the $d \times d$ matrix of the map that sends $e_i$ to $e_{i+1}$ for $i < d$ and $e_d$ to $-c_0e_1 - \cdots - c_{d-1}e_d$.
@@ -123,7 +125,7 @@ With two members, $f_1$ has degree one and $0$ is not a root, so $f_1 = t + 1$. 
 
 These are six. And they are really different: the characteristic polynomials are $t^3 + t + 1$, $t^3 + t^2 + 1$, $t^3 + 1$, and three times $(t + 1)^3$. In the last three cases $A - 1$ has the ranks $2$, $1$ and $0$.
 
-*Two of the six have no eigenvalue in the field.* The Jordan form could not have named them.
+*Two of the six have no eigenvalue in the field.* And $t^3 + 1 = (t + 1)(t^2 + t + 1)$ has only one root there, because $t^2 + t + 1$ has none. So three of the six have no Jordan form over this field.
 
 ::drills classes
 
@@ -150,7 +152,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - One vector and its path give a cyclic piece. It is named by one polynomial, and no eigenvalue is needed.
 - A cyclic piece that needs the whole minimal polynomial has a complement that the operator keeps. A linear function that sees only the end of the path gives one. For a smaller piece there may be none.
-- So every operator in finite dimension is a sum of cyclic pieces whose polynomials divide each other. There is only one such list, and two matrices are similar exactly if they have the same list.
+- So every operator in finite dimension is a direct sum of cyclic pieces, and in the list of their polynomials each divides the next. There is only one such list, and two matrices are similar exactly if they have the same list.
 - The matrices of a given size over a finite field can be sorted into classes by writing down lists.
 :::
 
@@ -189,5 +191,5 @@ Let $G$ be the group of the $168$ invertible matrices of size three over the fie
 
 (c) $1$ is not a root of $t^3 + t + 1$, so $A$ fixes no vector but $0$. The length of the circle of $x \ne 0$ divides $7$, and it is not $1$. So it is $7$, and all seven vectors lie in one circle.
 
-*Repeating one matrix runs through all vectors that are not zero. Machines use this to produce long sequences of zeros and ones that look random.*
+*Repeating one matrix runs through all vectors that are not zero. Machines use this to produce long sequences of zeros and ones that look random:* they write down one coordinate after each step. Here the sequence repeats after seven steps. For size $n$ and a well chosen polynomial of degree $n$ it repeats only after $2^n - 1$ steps.
 :::

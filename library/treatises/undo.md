@@ -140,7 +140,7 @@ So one can find the monoids again by looking only at the round trip. Do the same
 ## Two hands
 @ How does one get rid of a second variable?
 
-Not only forgetting is a step of this kind. Let $B$ be a fixed set. To each set $C$ belongs the set of all maps from $B$ to $C$. We write $C^B$ for it. What is its best answer?
+Forgetting is not the only step of this kind. Let $B$ be a fixed set. To each set $C$ belongs the set of all maps from $B$ to $C$. We write $C^B$ for it. What is its best answer?
 
 [[paint|Paint anew]]
 

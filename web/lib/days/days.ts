@@ -162,7 +162,7 @@ export const POSTS: Record<PostId, Post> = {
     family: "world",
     title: "Nobody agrees what today is called. Everybody agrees how long ago your birthday was.",
     say: "Choose a day, then change the calendar. All names change. The number between the two days does not.",
-    read: { href: "#story", text: "Read the story" },
+    read: { href: "/read/dev.grp.actions.torsor.points-without-origin", text: "Read about points without a zero" },
     ways: [
       way(ON, "dev.grp.actions.torsors.fibre-of-multiplication", "line", "What is left of a group if we keep only how it moves itself?", "The steps from day to day are a group. The days are what they move."),
       way(UNDER, "dev.set.numbers.pairs.minus-times-minus", "lines", "What is a negative number, and what is a fraction?", "Differences come first. The numbers are made out of them."),

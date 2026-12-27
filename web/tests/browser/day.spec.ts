@@ -210,7 +210,6 @@ test("every day has its story, with its sources, and it fits on a phone", async 
     ["2026-12-30", "“I see it, but I don’t believe it”"],
     ["2026-12-31", "Two full turns"],
     ["2027-01-01", "Half on"],
-    ["2027-01-02", "The thirtieth of February"],
   ]) {
     await page.clock.setFixedTime(new Date(`${date}T12:00:00+01:00`));
     await page.goto("/");

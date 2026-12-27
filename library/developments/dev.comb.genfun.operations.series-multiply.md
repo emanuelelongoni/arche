@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-series-multiply" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.genfun.operations.series-multiply/checks/
 mathematics: dev.comb.genfun.operations.series-multiply/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,8 @@ So let us write a die as the sum of $X^z$ over the numbers $z$ on its faces. The
 What is $X$? Not an unknown number that we want to find. Its powers are pegs, and on each of them hangs a coefficient. Nobody has to put anything in the place of $X$.
 
 ::drills read-a-product
+
+::live comb-genfun/dice
 
 ## An endless polynomial
 
@@ -131,6 +134,8 @@ $$a_n - a_{n-1} - a_{n-2} = 0 .$$
 
 The pegs $1$ and $X$ say $a_0 = 1$ and $a_1 - a_0 = 0$. From then on each number is the sum of the two before it: $1, 1, 2, 3, 5, 8, 13, \dots$. One could have seen this directly, by asking for the last coin in the row. But here the rule did not have to be discovered. *The rule stands in the denominator.*
 
+::live comb-genfun/coins
+
 ::drills inverses
 
 ## Back to the dice
@@ -146,6 +151,8 @@ $$\begin{aligned} & X + X^2 + \cdots + X^6 \\ & \quad = X\,(1 + X)\,(1 + X + X^2
 The four factors are irreducible. For $X$ and $1 + X$ this is clear. The first and the last coefficient of $1 \pm X + X^2$ are $1$, so a proper factor would be $X - z$ or $z - X$ with a whole number $z$, and then $1 \pm z + z^2 = 0$. But $z + z^2$ and $z^2 - z$ are always even.
 
 In the square each of the four occurs twice, and they are to be shared out between $A$ and $B$. Not every way is allowed. A die has six faces, so the coefficients of $A$ add up to $6$, that is, $A(1) = 6$. *Now* we put a number for $X$, which one may do with polynomials. At $1$ the four factors have the values $1, 2, 3, 1$, so there is no minus sign in front, and $A$ needs $1 + X$ exactly once and $1 + X + X^2$ exactly once, and so does $B$. All numbers are to be at least $1$, so each die has at least one factor $X$, and hence exactly one. Only the last factor is still free. It costs nothing, since its value at $1$ is $1$. Either each die gets one of them, and both are ordinary. Or one die gets both:
+
+::live comb-genfun/share
 
 $$\begin{aligned} X(1 + X)(1 + X + X^2) &= X + 2X^2 + 2X^3 + X^4 , \\ X(1 + X)(1 + X + X^2)&(1 - X + X^2)^2 \\ = X + X^3 + X^4 &+ X^5 + X^6 + X^8 . \end{aligned}$$
 

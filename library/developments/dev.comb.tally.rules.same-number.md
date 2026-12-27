@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-same-number" of the inquiry "counting-means" in docs/proposals/levels
 checks: dev.comb.tally.rules.same-number/checks/
 mathematics: dev.comb.tally.rules.same-number/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -76,6 +77,11 @@ The first sentence is what we have just seen. For the second, let every place be
 
 Now we may speak of *the* number of elements of a finite set $X$. We write it $|X|$. And two finite sets have the same number of elements exactly when they can be matched: a matching carries a count of one to a count of the other, and two counts up to the same $n$ give a matching.
 
+:::aloud
+$|X|$ | the number of elements of X
+$A \cup B$ | A union B
+:::
+
 :::recall guess
 This is what you answered before the proof. Does it say why, or does it only say that it is so?
 :::
@@ -123,6 +129,8 @@ The third rule does most of the work in counting, and it has a [name](/atom/tech
 
 ::drills by-fibres
 
+::live comb-tally/fibres
+
 ## One half gives the other
 
 To match two sets one has to check two things: nothing is hit twice, and nothing is left out. If we know beforehand that the sets have the same number of elements, one half of the work can be saved.
@@ -132,6 +140,8 @@ Let $A$ and $B$ be finite sets with $|A| = |B|$. A map $f : A \to B$ is injectiv
 :::
 
 If $f$ is injective, then it has as many values as $A$ has elements, and so as many as $B$ has. The values form a part of $B$, and by the second rule this part is everything. Now let $f$ be surjective. Then none of the $|B|$ fibres is empty. Their sizes add up to $|A| = |B|$, so none of them has room for a second element.
+
+::live comb-tally/fibres show=half
 
 This looks like a small convenience. But of the two halves one is often easy and the other hard. Is there a number that leaves the remainder $3$ on division by $4$, and $5$ on division by $9$? Is there one for the remainders $2$ and $8$? For every pair of remainders? We could search, $36$ times.
 
@@ -147,6 +157,8 @@ So the numbers from $0$ to $35$ can stand for pairs, just as the numbers from $0
 :::
 
 ::drills one-half
+
+::live comb-tally/remainders
 
 ## A part as large as the whole
 

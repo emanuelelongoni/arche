@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-counting-twice-gives" of the inquiry "counting-means" in docs/proposals/levels
 checks: dev.comb.tally.double-count.two-ways/checks/
 mathematics: dev.comb.tally.double-count.two-ways/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,8 @@ Imagine a table with a row for each leader and a column for each follower. Where
 So with $100$ on both sides, the averages are both $\frac1{100}$ of the number of marks, and they are equal. It does not matter who danced with whom, nor who was popular. With $m$ leaders, $n$ followers and $M$ marks the averages are $\frac Mm$ and $\frac Mn$. If anybody dances at all, then the average of the leaders divided by that of the followers is $\frac nm$. *This number is fixed before the music starts.*
 
 For $100$ and $175$ it is $\frac{175}{100} = \frac74$, and this time the answers fit. Such an evening is possible: let four leaders and seven followers form a group, in which every leader dances with every follower. There are $25$ groups.
+
+::live comb-tally/marks
 
 :::recall guess
 This was your guess. Which facts about the evening turned out not to matter?
@@ -79,6 +82,8 @@ One might try to say how far to turn it. There is no hope, since we do not know 
 [^average]: In a finite list of numbers, not empty, one of them is at least as large as the average, and one is at most as large. Otherwise the sum would be too small, or too large.
 
 Somebody has to be at least average. We have proved that a good position is there, and we have not said which.
+
+::live comb-tally/round
 
 :::atom comb.ramsey.pigeonhole | More things than places
 **(Finite.)** Put more than $m \cdot n$ objects into $n \ge 1$ boxes, where $m \ge 0$ is a whole number. Then some box contains more than $m$ of them.

@@ -9,6 +9,8 @@ import { type Graph, closing, colours, degrees, greedy, kept as laysOn, line, ma
 import { FIRST, ROUND as CELLS, SECOND, START, colours as order4, moved as jumped, near, onwards } from "../../components/study/hands/comb-graphs/beads.ts";
 import { COLS, HOLE, ROWS, steps, towards } from "../../components/study/hands/comb-heights/walk.ts";
 import { ahead, catalan, fan, flipped, period, product, reflected, same as same2, sign, triangles, turned } from "../../components/study/hands/comb-paths/cuts.ts";
+import { binom, fits, selections, weight, words, wrong } from "../../components/study/hands/comb-tally/count.ts";
+import { PHI, PSI, WANTED, bell, built, die, fibonacci, glass, parts, pushed, rows, shown, times as multiplied } from "../../components/study/hands/comb-genfun/series.ts";
 
 const all = (n: number): Perm[] => (n ? all(n - 1).flatMap((p) => upTo(n).map((i) => [...p.slice(0, i), n - 1, ...p.slice(i)])) : [[]]);
 
@@ -242,4 +244,43 @@ test("brackets: reflecting the beginning matches the unbalanced sequences with t
   assert.equal(new Set(image.map(sign)).size, bs.filter((b) => total(b) === 2).length);
   image.forEach((c, i) => assert.deepEqual(reflected(c, ahead(c, 1)), wrong[i]));
   assert.equal(bs.filter((b) => total(b) === 0).length - wrong.length, catalan(4));
+});
+
+test("counting: selections, words, weights, round tables and hats", () => {
+  for (const n of [1, 2, 3, 4])
+    for (const k of [1, 2, 3]) {
+      assert.equal(selections(n, k, true).length, binom(n + k - 1, k));
+      assert.equal(selections(n, k, true).flat().length, n ** k);
+      assert.equal(selections(n, k, false).length, binom(n, k));
+      for (const s of selections(n, k, true)) assert.equal(s.length, words([..."abcd"].map((x) => [...s[0]].filter((y) => x === y).length)));
+    }
+  // Stopped after S_r, an element of d ≥ 1 sets is counted (−1)^r · C(d − 1, r) times, and an element outside once.
+  for (const r of [0, 1, 2, 3]) {
+    assert.equal(weight(0, r), 1);
+    for (const d of [1, 2, 3, 4]) assert.equal(weight(d, r), (r % 2 ? -1 : 1) * binom(d - 1, r) + 0);
+  }
+  for (const at of all(5)) {
+    const f = fits(at).map((x) => x.length);
+    assert.equal(f.reduce((a, b) => a + b), 5);
+    if (!f[0]) assert.ok(Math.max(...f) > 1);
+  }
+  for (const n of [1, 2, 3, 4, 5, 6]) assert.equal(wrong(n), all(n).filter((p) => p.every((x, i) => x !== i)).length);
+});
+
+test("series: dice, coins, recurrences and tables", () => {
+  assert.deepEqual(multiplied(die([1, 2, 2, 3, 3, 4]), die([1, 3, 4, 5, 6, 8])), WANTED);
+  // Of all ways to share out the eight factors three give two dice: the ordinary ones, and the strange ones in either order.
+  const good = upTo(81).map((k) => [0, 1, 2, 3].map((i) => Math.floor(k / 3 ** i) % 3)).filter((k) => [k, k.map((x) => 2 - x)].map(built).every((p) => p.every((c) => c >= 0) && !p[0] && p.reduce((a, b) => a + b) === 6));
+  assert.deepEqual(good, [[1, 1, 1, 0], [1, 1, 1, 1], [1, 1, 1, 2]]);
+  assert.deepEqual(rows([1, 2], 6), [1, 1, 2, 3, 5, 8, 13]);
+  const A = rows([1, 3], 12);
+  assert.deepEqual(multiplied([1, -1, 0, -1], A).slice(0, 13), [1, ...Array(12).fill(0)]);
+  for (const [a, b] of [[0, 1], [3, -1], [-5, 4]]) {
+    const [u, v] = parts(a, b);
+    fibonacci(a, b, 12).forEach((x, n) => assert.ok(Math.abs(u * PHI ** n + v * PSI ** n - x) < 1e-9));
+  }
+  assert.deepEqual(pushed(0, 2, 1, 4), [0, 1, 3, 7, 15]);
+  assert.ok(Math.abs(glass(0.5, 8) - (1.5 ** 8 - 1) / 0.5) < 1e-9 && glass(0, 8) === 8);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(bell), [1, 1, 2, 5, 15, 52]);
+  assert.equal(shown([0, -1, 2, 0, 1]), "−X + 2X² + X⁴");
 });

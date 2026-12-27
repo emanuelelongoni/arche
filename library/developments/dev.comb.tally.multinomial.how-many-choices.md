@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-choices" of the inquiry "counting-means" in docs/proposals/levels
 checks: dev.comb.tally.multinomial.how-many-choices/checks/
 mathematics: dev.comb.tally.multinomial.how-many-choices/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -58,6 +59,11 @@ $X$ has $2^n$ subsets.
 
 If $k > n$, one of the factors is $0$, and indeed there is no arrangement. The subsets are words in disguise. Go through the elements of $X$ one after another, and write $1$ if the element belongs to the subset and $0$ if it does not. So a subset is a [word of length $n$][^bits] written with the letters $0$ and $1$.
 
+:::aloud
+$n!$ | n factorial
+$n^k$ | n to the k
+:::
+
 [^bits]: ![bits]
   The eight subsets of a set with three elements, as words. A full dot is an element of the subset. One can also [calculate with them](/atom/x.grp.order.sets-families-multisets.17), as with vectors whose entries are $0$ and $1$, where $1 + 1 = 0$.
 
@@ -86,6 +92,8 @@ and for $k \le n$ this is $\dfrac{n!}{k!\,(n-k)!}$. One reads "$n$ choose $k$".
 The fraction is a whole number, because it counts something. So among other things we have learned that the product of any $k$ whole numbers in a row can be divided by $k!$. (If one of them is $0$, or if all are negative, this is clear or follows at once.) It is not so easy to see this without counting.
 
 Now back to the words $aa$, $ab$, $ba$, $bb$. Nothing is wrong with the map that forgets the order. But its fibres have the sizes $1, 2, 1$. The word $aa$ has two places that one can exchange, and the result is the same word again. But if two *different* people change places in an arrangement, one sees that something has happened. Suppose that with every word one also counts all its other orders. Then division by $k!$ is right when all these words have $k$ *different* letters, and [not otherwise](/atom/comb.tally.false-divide).
+
+::live comb-tally/cups
 
 :::recall guess
 This was your guess. Would you change it?
@@ -123,6 +131,8 @@ And one may take both steps at once. From the arrangements to the sets of places
 :::
 
 ::drills letters
+
+::live comb-tally/letters
 
 :::write whole-proof proof | Words with prescribed letters, from memory
 Let $k_1, \dots, k_r \ge 0$ be whole numbers with the sum $n$, and $r \ge 1$. Prove that there are $\dfrac{n!}{k_1! \cdots k_r!}$ words of length $n$ in which the letter $i$ occurs exactly $k_i$ times, for each $i$. Say where you use that all fibres have the same size.

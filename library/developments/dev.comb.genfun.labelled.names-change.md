@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-names-change" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.genfun.labelled.names-change/checks/
 mathematics: dev.comb.genfun.labelled.names-change/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -62,6 +63,11 @@ Let $F$ and $G$ be the exponential series of two kinds of structures.
 
 The first part we have just calculated. For the second, the derivative of $f_n\frac{X^n}{n!}$ is $f_n\frac{X^{n-1}}{(n-1)!}$ for $n \ge 1$. The factorial swallows the exponent, and the numbers $f_n$ move one place down.
 
+:::aloud
+$F'$ | F prime
+$\exp(X)$ | the exponential of X
+:::
+
 The two rooms now read $\exp(X) \cdot \exp(X) = \exp(2X)$, where $\exp(cX)$ is the series $\sum c^n\frac{X^n}{n!}$ for every number $c$. With $a$ green and $b$ white rooms one gets $\exp(aX) \cdot \exp(bX) = \exp((a + b)X)$. For whole numbers the law of the exponential function says no more than this: each person chooses a room.
 
 ::drills share
@@ -100,6 +106,8 @@ The exponential series $B$ of the Bell numbers is $\exp\bigl(\exp(X) - 1\bigr)$.
 :::
 
 The first formula we have just seen for $n = 3$, and nothing in the argument depends on the $3$. Read it as a statement about the series $B = \sum B_n\frac{X^n}{n!}$. On the left stand the Bell numbers for one more guest, so this is the derivative $B'$. On the right the guests are divided into those who sit with the new one, where nothing is left to choose, and the others. So
+
+::live comb-genfun/tables
 
 $$B' = \exp(X) \cdot B .$$
 

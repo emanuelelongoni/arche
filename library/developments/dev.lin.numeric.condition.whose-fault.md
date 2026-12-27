@@ -6,6 +6,8 @@ commission: the reading "how-errors-enlarged" of the inquiry "numerics" in docs/
 checks: dev.lin.numeric.condition.whose-fault/checks/
 mathematics: dev.lin.numeric.condition.whose-fault/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Here are two equations.
@@ -59,12 +61,6 @@ and for each $A$ there are $b \ne 0$ and $e \ne 0$ for which the two sides are e
 :::
 
 The quotients are *relative* errors: how large is the error, compared with the thing itself? For the proof, [look at the two ends][^norms] of the ellipse. As $b = Ax$, it is at most $\sigma_{\max}$ times as long as $x$. And $e = A(y - x)$ is at least $\sigma_{\min}$ times as long as $y - x$. So
-
-:::aloud
-$\sigma_{\max}$ | sigma max
-$\kappa(A)$ | kappa of A
-$\frac{\lVert y - x\rVert}{\lVert x\rVert}$ | the length of y minus x, divided by the length of x
-:::
 
 $$\|b\| \le \sigma_{\max}\|x\|, \qquad \|y - x\| \le \frac{\|e\|}{\sigma_{\min}} .$$
 
@@ -127,11 +123,6 @@ $$\varepsilon = \frac{\|r\|}{\|A\|\,\|y\| + \|b\|} .$$
 :::
 
 That it cannot be smaller is quickly seen. From $(A + E)y = b + e$ we get $r = Ey - e$, so $\|r\| \le \varepsilon\,(\|A\|\,\|y\| + \|b\|)$. The other half says that no waste is needed. One splits $r$ between the two sides in proportion to their sizes, and [a matrix with only one direction][^rankone] produces its part.
-
-:::aloud
-$\varepsilon$ | epsilon
-$\lVert E\rVert \le \varepsilon\lVert A\rVert$ | the norm of E is at most epsilon times the norm of A
-:::
 
 [^rankone]: Take $E$ to be the matrix that sends $y$ to the part of $r$ that it has to produce, and every vector perpendicular to $y$ to $0$. Its norm is the length of this part, divided by $\|y\|$.
 

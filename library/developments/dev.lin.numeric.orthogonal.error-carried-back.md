@@ -6,6 +6,8 @@ commission: the reading "where-digits-go" of the inquiry "numerics" in docs/prop
 checks: dev.lin.numeric.orthogonal.error-carried-back/checks/
 mathematics: dev.lin.numeric.orthogonal.error-carried-back/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Take the matrix
@@ -49,12 +51,6 @@ $$\|\hat{w} - Gv\| \le \eta\,\|v\|, \quad \eta = \sqrt2\,\frac{5u}{1 - 5u} .$$
 
 The constant is not important, and it is not the best possible. What counts is that there is one, for all vectors and all angles.
 
-:::aloud
-$\hat{w}$ | w hat
-$\eta$ | eta
-$\lVert \hat{w} - Gv\rVert$ | the length of w hat minus G v
-:::
-
 ::drills turn
 
 ## The error goes home
@@ -77,11 +73,6 @@ $$\|G_1^{-1}G_2^{-1}F_2\| = \|F_2\| .$$
   A small disc of possible errors, sent back. By a rotation it comes back as the same disc. By a matrix such as $\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$, a step of elimination, it comes back long and thin.
 
 The errors come home with the size they were born with. So they can only add up, and they cannot grow. We measure a matrix by [the square root of the sum of the squares of its entries][^frob]. A rotation of two rows does not change this number.
-
-:::aloud
-$G_1^{-1}F_1$ | G one inverse, times F one
-$\lVert A\rVert_F$ | the F norm of A, or: the Frobenius norm of A
-:::
 
 ::live lin-numeric/sent-home
 
@@ -146,11 +137,6 @@ This is a correct theorem, and for calculation it can be a trap. The greatest an
 $$\kappa(A^{\mathsf T}A) = \kappa(A)^2 .$$
 
 Our matrix goes from $199$ to $39\,601$. A matrix with the condition number $10^8$, harmless in double precision, becomes hopeless.
-
-:::aloud
-$A^{\mathsf T}A$ | A transposed, times A
-$\kappa(A)^2$ | kappa of A, squared
-:::
 
 Rotations avoid the detour. Turn $A$ and $b$ until $A$ has a triangle in its upper rows and zeros below. Lengths have not changed, so the $x$ that is best for the turned system is best for the old one. And there one can read it off: the upper rows can be satisfied, if the columns of $A$ are independent, and [the lower rows of the right side][^rest] are what remains.
 

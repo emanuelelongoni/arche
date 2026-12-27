@@ -6,6 +6,8 @@ commission: the reading "do-small-errors-stay-small" of the inquiry "small-steps
 checks: dev.ana.steps.order.two-and-a-half/checks/
 mathematics: dev.ana.steps.order.two-and-a-half/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Money grows at the rate of one hundred percent a year, and it grows all the time. If you add the interest only once, at the end of the year, one euro becomes $2$. If you add it twice, you get $1.5 \cdot 1.5 = 2.25$. With ten times it is $1.1^{10} \approx 2.594$. The true value is $e \approx 2.71828$.
@@ -26,11 +28,6 @@ The law of growth is $y' = y$. More generally, a law $y' = f(y)$ says for each v
 $$z_{k+1} = z_k + h\,f(z_k) .$$
 
 Let us count errors for $y' = y$ from $1$, at the time $1$. The third column belongs to a second method, which we shall find in a moment.
-
-:::aloud
-$y' = f(y)$ | y prime is f of y
-$z_{k+1} = z_k + h\,f(z_k)$ | z k plus one is z k, plus h times f of z k
-:::
 
 | steps | Euler | the other one |
 |---|---|---|
@@ -81,11 +78,6 @@ $$C\,\frac{e^{LT} - 1}{L}\,h^p .$$
 :::
 
 If the second condition holds with one $C$ for all $h$, one says that the method has the *order* $p$ for this curve. Euler's method has the order $1$.
-
-:::aloud
-$e^{LT}$ | e to the L T
-$Ch^{p+1}$ | C times h to the p plus one
-:::
 
 :::pause
 Let $E_k$ be the error after $k$ steps. Which inequality leads from $E_k$ to $E_{k+1}$? And what does $E_0 = 0$ give for $E_3$?

@@ -6,6 +6,8 @@ commission: the reading "what-must-step-keep" of the inquiry "small-steps" in do
 checks: dev.ana.steps.kept.two-planets/checks/
 mathematics: dev.ana.steps.kept.two-planets/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Two programs calculate the same planet on a long ellipse around the sun. Both ask for the force four hundred times in each turn. The first program uses a method of order $4$, the second one a method of order $2$.
@@ -98,12 +100,6 @@ is a bijection of $\mathbb{R}^{2n}$. If $a$ and $b$ are continuously differentia
 
 For such $a$ and $b$ the true motion keeps volumes too, as long as it goes on. In Euler's step for the swing areas grow by the factor $1 + h^2$. So for $h \ne 0$ no closed curve around a region can be carried onto itself: the region inside would have to become larger and yet be the same.
 
-:::aloud
-$q' = a(p)$ | q prime is a of p
-$p_1 = p + h\,b(q)$ | p one is p plus h times b of q
-$\mathbb{R}^{2n}$ | R to the two n, or: R two n
-:::
-
 :::note
 *More than volume.* Suppose that the whole law comes from an energy, $a = \nabla K$ and $b = -\nabla U$ with twice continuously differentiable $K$ and $U$. Then the true motion keeps something finer than volume, a sum of areas. The step made of shears [keeps this too](/atom/ana.steps.shears).
 :::
@@ -144,10 +140,6 @@ $$\begin{gathered} \tilde p = p + \tfrac h2b(q), \qquad q_1 = q + h\,a(\tilde p)
 
 It is made of shears, so all we have said is true of it. And there is something new: the step with $-h$ [undoes the step with $h$][^palindrome]. The true motion has this property too. It has a surprising consequence for the error.
 
-:::aloud
-$\tilde p$ | p tilde
-:::
-
 [^palindrome]: Read the three lines from the bottom to the top. Subtracting is adding with $-h$. In the push followed by a drift the order would be reversed.
 
 :::atom ana.steps.symmetric | A symmetric step has an even order
@@ -161,11 +153,6 @@ After the true motion one stands $c\,h^{p+1}$ away from the point where the meth
 :::
 
 So a symmetric step that has the order $1$ at all has at least the order $2$. Leapfrog gets this without asking for the force more than once in each step, since the force at the end of a step is used again at the beginning of the next one.
-
-:::aloud
-$\Phi_h(x)$ | phi h of x
-$\Phi_{-h}(\Phi_h(x)) = x$ | phi minus h of phi h of x is x
-:::
 
 ## What the planet keeps
 

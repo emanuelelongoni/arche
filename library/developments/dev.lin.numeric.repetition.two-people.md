@@ -6,6 +6,8 @@ commission: the reading "without-touching-matrix" of the inquiry "numerics" in d
 checks: dev.lin.numeric.repetition.two-people/checks/
 mathematics: dev.lin.numeric.repetition.two-people/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Two people want to find two numbers $x$ and $y$. Each of them knows one equation and has never seen the other one.
@@ -62,12 +64,6 @@ Go through the people in order. Let $d$ be the largest old error. The errors of 
 
 There is even no need to assume that a solution exists. One round brings any two points closer together, by the factor $q$ at least, and a step of this kind [has a point that it leaves alone][^banach].
 
-:::aloud
-$\max_i$ | the maximum over i
-$\sum_{j \ne i}|a_{ij}|$ | the sum over all j different from i of the absolute value of a i j
-$q^k$ | q to the k
-:::
-
 [^banach]: This is the theorem of Banach, from [When does repeating a step lead to a solution?](/read/dev.ana.contract.banach.repeating-a-step) A point stays where it is exactly if it satisfies all equations.
 
 ::drills rounds
@@ -100,12 +96,6 @@ One round is a step $x \mapsto Gx + c$ with a fixed matrix $G$ and a fixed vecto
 $$x_k - x = G^k(x_0 - x) .$$
 
 So the question is whether the powers of $G$ go to zero. If $v$ is an eigenvector for $\lambda$, then $G^k v = \lambda^k v$. So every $\lambda$ must have $|\lambda| < 1$. This is also enough, for [every matrix, with a basis of eigenvectors or without][^powers].
-
-:::aloud
-$x \mapsto Gx + c$ | x goes to G x plus c
-$G^k(x_0 - x)$ | G to the k, applied to x zero minus x
-$|\lambda| < 1$ | the absolute value of lambda is less than one
-:::
 
 [^powers]: The theorem is [here](/atom/lin.positive.powers-vanish). In a basis of eigenvectors it is clear at once. Complex eigenvalues must be counted too, even if $G$ is real.
 

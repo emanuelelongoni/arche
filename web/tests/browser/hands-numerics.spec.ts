@@ -38,3 +38,11 @@ test("the reader's two lines go on through the text", async ({ page }) => {
   await page.getByRole("button", { name: "Next round" }).click();
   await expect(page.locator(".plate", { has: page.getByRole("button", { name: "Next round" }) })).toContainText("Whatever you did to it before is on its way out.");
 });
+
+test("the second thermometer begins where the text is, with ten steps of the trapezium rule", async ({ page }) => {
+  await open(page, "/read/dev.ana.steps.stiff.hasty-thermometer");
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Trapezium" }) });
+  await expect(plate).toContainText("the error is about 0.67.");
+  await plate.getByRole("button", { name: "Implicit" }).click();
+  await expect(plate).toContainText("It stays on its side and becomes smaller.");
+});

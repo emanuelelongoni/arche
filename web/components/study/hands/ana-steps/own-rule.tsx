@@ -36,7 +36,7 @@ export default function OwnRule() {
   return (
     <>
       <p>
-        Take any number α for the last value. If the rule is to be exact for 1, <i>t</i> and <i>t</i>², the other three numbers follow. So here is your rule, with α = <Scrub value={a} min={-5} max={3} step={0.25} px={14} show={number} label="The number alpha" on={setA} />:
+        Take any number α for the last value. If the rule is to be exact for 1, <i>t</i> and <i>t</i>², the other three numbers follow. So here is your rule, with α = <Scrub value={a} min={-5} max={2.5} step={0.25} px={14} show={number} label="The number alpha" on={setA} />:
       </p>
       <p className="big own-rule">
         z<sub>k+2</sub> = {number(a)} z<sub>k+1</sub> {by(1 - a)} z<sub>k</sub> + h ({number(2 - a / 2)} f<sub>k+1</sub> {by(-a / 2)} f<sub>k</sub>)

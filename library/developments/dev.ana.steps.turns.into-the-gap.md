@@ -6,6 +6,8 @@ commission: the reading "when-motions-take-turns" of the inquiry "small-steps" i
 checks: dev.ana.steps.turns.into-the-gap/checks/
 mathematics: dev.ana.steps.turns.into-the-gap/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A small robot can do two things. It can drive straight on, forwards or backwards, and it can turn on the spot. It stands beside a gap between two boxes, and it should get into the gap. But it cannot move sideways.
@@ -32,11 +34,6 @@ Let a point $x$ in $\mathbb{R}^d$ move by a linear law $x' = Ax$. After the time
 
 For numbers the two agree. For matrices expand both up to $h^2$.
 
-:::aloud
-$e^{h(A + B)}x$ | e to the h times A plus B, applied to x
-$e^{hA}e^{hB}x$ | e to the h A, times e to the h B, applied to x
-:::
-
 :::pause
 What are the terms with $h^2$ in $e^{hA}e^{hB}$ and in $e^{h(A + B)}$? What is their difference?
 +++
@@ -46,10 +43,6 @@ In the first, $\frac{A^2}{2} + AB + \frac{B^2}{2}$. In the second, $\frac12(A + 
 So everything depends on the *commutator* $[A, B] = AB - BA$. If it is $0$, the order does not matter. If not, one round of taking turns is wrong by about $\frac{h^2}{2}[A, B]$.
 
 And the whole way? As in every calculation in steps, there are $\frac1h$ rounds up to the time $1$. They use up one power of $h$, and what remains is an error of the size of $h$. So with more and shorter turns the two motions become one.
-
-:::aloud
-$[A, B]$ | the commutator of A and B
-:::
 
 :::atom ana.steps.two-motions | The price of taking turns
 Let $A$ and $B$ be real matrices with $d$ rows and $d$ columns, and let $\|\cdot\|$ be the norm of linear maps. For $n \ge 1$

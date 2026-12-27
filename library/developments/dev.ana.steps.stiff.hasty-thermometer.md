@@ -6,6 +6,8 @@ commission: the reading "when-steps-must-be-tiny" of the inquiry "small-steps" i
 checks: dev.ana.steps.stiff.hasty-thermometer/checks/
 mathematics: dev.ana.steps.stiff.hasty-thermometer/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A thermometer is so small that it takes the temperature of the air at once, or nearly. The air itself becomes warmer and colder slowly, as $\cos t$. If $y$ is what the thermometer shows, then
@@ -98,11 +100,6 @@ $$\langle f(t, x) - f(t, w),\ x - w\rangle \le 0$$
 
 for all $t$, $x$ and $w$.
 
-:::aloud
-$f(t, x)$ | f of t and x
-$\langle f(t, x) - f(t, w),\ x - w\rangle$ | the inner product of the difference of the two values of f with x minus w
-:::
-
 The difference of the two speeds [never points away][^apart].
 
 [^apart]: For two solutions $x$ and $w$ the derivative of $\|x - w\|^2$ is twice this inner product. So the distance does not grow.
@@ -142,11 +139,6 @@ For each $h > 0$ and each complex $\lambda$ with $h\lambda \ne 2$ the values cal
 :::
 
 The proof is a picture. Let $z = h\lambda$. The factor has the absolute value $\frac{|2 + z|}{|2 - z|}$, which compares two distances: [is $z$ nearer to $-2$ or to $2$?][^halfplane]
-
-:::aloud
-$\operatorname{Re}\lambda$ | the real part of lambda
-$\frac{|2 + z|}{|2 - z|}$ | the absolute value of two plus z, divided by the absolute value of two minus z
-:::
 
 [^halfplane]: ![halfplane]
   Where one step does not enlarge: for Euler's method in the disc on the left, for the trapezium rule in the whole left half of the plane.

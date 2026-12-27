@@ -6,6 +6,8 @@ commission: the reading "why-more-memory-can-hurt" of the inquiry "small-steps" 
 checks: dev.ana.steps.memory.minus-five/checks/
 mathematics: dev.ana.steps.memory.minus-five/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Money grows by the law $y' = y$ from $1$ to $e$ in a year. Two rules calculate this in $n$ steps. Each of them finds the next value from the last two.
@@ -41,12 +43,6 @@ So keep the last values $z_k$ and $z_{k+1}$, and the answers $f_k = f(z_k)$ and 
 $$z_{k+2} = \alpha z_{k+1} + \beta z_k + h\,(\gamma f_{k+1} + \delta f_k)$$
 
 with four numbers. It costs one new question in each step. Which numbers are best?
-
-:::aloud
-$z_{k+2}$ | z k plus two
-$\alpha z_{k+1} + \beta z_k$ | alpha times z k plus one, plus beta times z k
-$f_{k+1}$ | f k plus one
-:::
 
 :::pause
 Suppose that the rule is to be exact, from exact old values, for $y = 1$, $y = t$, $y = t^2$ and $y = t^3$. How many equations are these for the four numbers? Write down the first one.

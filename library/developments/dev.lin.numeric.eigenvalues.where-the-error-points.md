@@ -6,6 +6,8 @@ commission: the reading "how-can-eigenvalues-found-at" of the inquiry "numerics"
 checks: dev.lin.numeric.eigenvalues.where-the-error-points/checks/
 mathematics: dev.lin.numeric.eigenvalues.where-the-error-points/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Here is a matrix that ruins the solution of a system, because it can enlarge an error very much:
@@ -35,11 +37,6 @@ $$A^kx = c_1\lambda_1^k\,v_1 + \dots + c_n\lambda_n^k\,v_n .$$
 
 If $\lambda_1$ is larger than the others in absolute value, the first term outgrows all the rest. The *line* through $A^kx$ turns into the line of $v_1$.
 
-:::aloud
-$\lambda_1^k\,v_1$ | lambda one to the k, times v one
-$A^kx$ | A to the k, applied to x
-:::
-
 :::atom ana.approx.power-iteration | Multiplying again and again
 Let $\lambda$ be a simple zero of the characteristic polynomial of the complex matrix $A$, and $|\lambda| > |\mu|$ for all other eigenvalues $\mu$. If $A$ has only one row, let $\lambda \ne 0$. Then for every $x$ outside the image of $A - \lambda I$ the lines through $A^kx$ converge to the line of the eigenvectors for $\lambda$.
 :::
@@ -67,11 +64,6 @@ If $x_0$ is not in the image of $A - \lambda I$, the lines through $x_k$ converg
 :::
 
 That is what happened at the beginning, with $\mu = 0$. The wrong part shrinks by $\frac{0.01}{1.99} = \frac{1}{199}$ in each step.
-
-:::aloud
-$(A - \mu I)^{-1}$ | A minus mu I, inverse
-$x_{k+1}$ | x k plus one
-:::
 
 ::live lin-numeric/own-guess
 
@@ -165,11 +157,6 @@ If $A$ is real symmetric, one can take $\kappa(X) = 1$.
 :::
 
 The proof looks at $A - \mu I$ in the basis of eigenvectors. There it multiplies the coordinates by $\lambda_i - \mu$. If $(A + E)y = \mu y$, then $(A - \mu I)y = -Ey$ is at most $\|E\|$ times as long as $y$. So not all of the numbers $|\lambda_i - \mu|$ can be large. The factor $\kappa(X)$ is the price for changing to the basis and back.
-
-:::aloud
-$X\Lambda X^{-1}$ | X capital lambda X inverse
-$\kappa(X)\,\lVert E\rVert$ | kappa of X, times the norm of E
-:::
 
 For a symmetric matrix the eigenvectors can be chosen perpendicular, and there is no price. Even our first matrix, so bad for equations, has two perfectly safe eigenvalues. For others one can be badly surprised.
 

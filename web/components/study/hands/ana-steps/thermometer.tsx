@@ -1,12 +1,11 @@
 "use client";
 
-import { Choose, Scrub, kept } from "../kit";
+import { useState } from "react";
+import { Choose, Scrub } from "../kit";
 import { clamp, dec } from "../numbers";
 import { FACTOR, shown, thermometer } from "./steps";
 
 const COUNTS = [2, 5, 10, 20, 50, 100, 200, 400, 480, 490, 499, 500, 501, 510, 550, 600, 800, 1000, 1500, 2000];
-/** How many steps the reader takes, and with which method. */
-const own = kept({ i: 12, method: 0 });
 const NAMES = ["Euler", "Implicit", "Trapezium"];
 const X = (t: number) => 20 + t * 680;
 const Y = (v: number) => 210 - clamp(v, -4, 5) * 130;
@@ -23,19 +22,19 @@ function Size({ e }: { e: number }) {
 
 /** The hasty thermometer: the number of steps is the reader's, and with `show=three` the method too. */
 export default function Thermometer({ show = "one" }: { show?: "one" | "three" }) {
-  const { i, ...kind } = own.use();
-  const method = show === "one" ? 0 : kind.method;
+  const [i, setI] = useState(COUNTS.indexOf(show === "one" ? 501 : 10));
+  const [method, setMethod] = useState(show === "one" ? 0 : 2);
   const n = COUNTS[i];
   const z = thermometer(method, n);
   const f = FACTOR[method](-1000 / n);
   const g = Math.abs(f);
   const error = Math.abs(z[n] - shown(1));
-  const factor = dec(f, g < 1.1 && g > 0.9 ? 3 : g < 10 ? 2 : 0);
+  const factor = dec(f, g < 1.1 && g > 0.9 ? 3 : g < 0.1 ? 4 : g < 10 ? 2 : 0);
   return (
     <>
-      {show === "three" && <Choose names={NAMES} at={method} on={(m) => own.set({ method: m })} label="Method" />}
+      {show === "three" && <Choose names={NAMES} at={method} on={setMethod} label="Method" />}
       <p>
-        Take <Scrub value={i} min={0} max={COUNTS.length - 1} px={22} show={(v) => COUNTS[v]} label="Number of steps" on={(v) => own.set({ i: v })} /> steps from 0 to 1.
+        Take <Scrub value={i} min={0} max={COUNTS.length - 1} px={22} show={(v) => COUNTS[v]} label="Number of steps" on={setI} /> steps from 0 to 1.
       </p>
       <svg viewBox="0 0 720 340" className="art" role="img" aria-label="The temperature of the air, and the calculated values">
         <defs>

@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What one point knows'
+  ask: >-
+    A polynomial of degree at most $n$ shall have the same value and the same first $n$ derivatives at $a$ as $f$.
+    Why is there no choice, and where do the factorials come from?
+  say: >-
+    Differentiate $c_k(x - a)^k$ just $k$ times, and at $a$ the number $k!\,c_k$ remains. All other terms give $0$ there.
+    So $c_k = \frac{f^{(k)}(a)}{k!}$ for each $k$ from $0$ to $n$.
+- part: 'The centre goes for a walk'
+  ask: >-
+    Why does one move the centre, and not $x$? What becomes simple?
+  say: >-
+    Let $f$ have $n + 1$ derivatives on an open interval that contains $a$ and $x$. For the centre $t$ the error at $x$ has the slope
+    $-\frac{f^{(n + 1)}(t)}{n!}(x - t)^n$, because all other terms cancel. For $t = x$ the error is $0$. So one knows how it changes and
+    where it ends, and therefore what it was at $a$.
+- part: 'When the polynomials never arrive'
+  ask: >-
+    Why does the sine at $0$ know the sine everywhere, while $e^{-1/x^2}$, with the value $0$ at $0$, is not known by its derivatives there?
+  say: >-
+    All derivatives of the sine stay between $-1$ and $1$, and $n!$ wins against every power of $x$, so the error goes to $0$ for every $x$.
+    The other function is flatter at $0$ than every power of $x$. All its derivatives there are $0$, all its Taylor polynomials at $0$ are $0$, and it is
+    positive everywhere else.
+- part: 'Signs are enough'
+  ask: >-
+    No derivative of $f$ is negative anywhere between $a$ and $b$, nor is $f$. Let $c < x < y < b$, with $c$ between $a$ and $b$. How do
+    the signs force the error at $x$ to go to $0$?
+  say: >-
+    The error at $y$ is not negative and at most $f(y)$, for every $n$. The error at $x$ is at most the part
+    $\left(\frac{x - c}{y - c}\right)^{n + 1}$ of it, since $f^{(n + 1)}$ never falls. This part goes to $0$ when $n$ grows.

@@ -169,3 +169,31 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre1/Remainder.lean
     declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder.certificate
     scope: "For every real polynomial, real centre and natural n, division by the stated monic power leaves exactly the Taylor sum through degree n. Includes the constant remainder at n = 0."
+- id: m11
+  place: '''The centre goes for a walk'', the tool'
+  claim: >
+    Let f have n + 1 derivatives on an open interval that contains a and x, x not a, and let E(t) = f(x) - sum over k <= n of f^(k)(t)/k! (x - t)^k.
+    (1) If f^(n+1) is nowhere negative, or nowhere positive, strictly between a and x, then |E(t)| never grows while t goes from a to x.
+    (2) If t0 lies strictly between a and x, and f^(n+1) is positive on one side of t0 near t0 and negative on the other, then E has at t0 a
+    strict local maximum or minimum. (3) If f^(n+1) is 0 everywhere strictly between a and x, then E is 0 from a to x.
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: '''When the polynomials never arrive'', the tool, the sine and e^x'
+  claim: >
+    Let T_n be the Taylor polynomial of degree at most n at 0. For all real x and n >= 0: |sin x - T_n(x)| <= |x|^(n+1)/(n+1)!, and for odd n even
+    <= |x|^(n+2)/(n+2)!. |e^x - T_n(x)| <= max(1, e^x) |x|^(n+1)/(n+1)!. Let b_n be one of these two bounds (for the sine the better one for odd n).
+    For fixed x it goes to 0, and if b_(n+1) <= b_n and b_(n+2) <= b_n, then b_(m+1) <= b_m for all m >= n.
+  lean:
+    scope: To be written.
+    status: open
+- id: m13
+  place: '''When the polynomials never arrive'', the tool, 1/(1 + x^2)'
+  claim: >
+    The function f(x) = 1/(1 + x^2) has derivatives of all orders on the whole line. Its Taylor polynomials at 0 of the degrees 2m and 2m + 1 are both
+    1 - x^2 + x^4 - ... + (-1)^m x^(2m), and their error at x is (-1)^(m+1) x^(2m+2)/(1 + x^2). So T_n(x) goes to f(x) for |x| < 1. For |x| = 1 the error
+    has the size 1/2 for every n. For |x| > 1 its size grows beyond every bound.
+  lean:
+    scope: To be written.
+    status: open

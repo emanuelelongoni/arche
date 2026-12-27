@@ -16,19 +16,19 @@ rooms:
   halving:
     text: '**Halving**<br>shorter and shorter intervals<br>close in on one point'
     wide: [17, 206, 31, 112]
-    narrow: [27, 196, 50, 136]
+    narrow: [15.5, 226, 30, 180]
   last:
     text: '**The last point**<br>where $f \le c$: neither<br>above $c$ nor below'
     wide: [51, 206, 29, 112]
-    narrow: [50, 366, 60, 112]
+    narrow: [50, 226, 28, 180]
   parts:
     text: '**Two open parts**<br>would tear<br>the interval'
     wide: [84, 206, 27, 112]
-    narrow: [80, 196, 38, 124]
+    narrow: [85, 226, 28, 170]
   near:
     text: 'What is above or below $c$<br>stays so nearby'
     wide: [68, 388, 34, 84]
-    narrow: [66, 560, 62, 86]
+    narrow: [70, 470, 54, 96]
     tone: shared
   gaps:
     text: 'The line has no gaps'
@@ -41,11 +41,11 @@ rooms:
     narrow: [77, 826, 42, 84]
     tone: ground
 struts:
-  - [halving, goal, 14, -36]
+  - [halving, goal, 14, [-36, -10]]
   - [last, goal, 14, 0]
-  - [parts, goal, 14, 36]
-  - [near, last, 13, 0]
-  - [near, parts, 13, [14, 44]]
+  - [parts, goal, 14, [36, 10]]
+  - [near, last, 13, [0, 0]]
+  - [near, parts, 13, [14, 6]]
   - [jumps, near, 16, 0]
   - [jumps, halving, 12, [-20, -30]]
   - [gaps, halving, 15, [-20, -40]]

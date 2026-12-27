@@ -24,7 +24,7 @@ neighbours:
         says: 'If $p^k$ is the highest power of $p$ that divides $|G|$, there is a subgroup with $p^k$ elements. If $k \ge 1$, some power of any of its elements other than $e$ has order $p$.'
       - atom: grp.actions.solutions-of-x-to-the-p
         name: How many there are
-        says: 'The number of solutions of $x^p = e$ is a multiple of $p$. The number of subgroups with $p$ elements is one more than a multiple of $p$.'
+        says: 'Let $p$ divide $|G|$. The number of solutions of $x^p = e$ is a multiple of $p$. The number of subgroups with $p$ elements is one more than a multiple of $p$.'
   weaker:
     items:
       - atom: grp.actions.cauchy-abelian
@@ -48,10 +48,10 @@ neighbours:
     items:
       - atom: grp.actions.prime-power-order-by-elements
         name: Groups with $p^n$ elements are known by their elements
-        says: 'The number of elements of a finite group is a power of $p$ exactly when the order of each element is one.'
+        says: 'The number of elements of a finite group is a power of $p$ exactly when the order of each element is a power of $p$.'
       - atom: grp.classification.order-2p
         name: The groups with $2p$ elements
-        says: 'An element of order $p$ and one of order $2$ are enough to build the whole group.'
+        says: 'For an odd prime $p$ an element of order $p$ and one of order $2$ are enough to build the whole group.'
 ---
 
 ## A puzzle that comes home

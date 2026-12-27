@@ -72,13 +72,13 @@ Of course nobody measures it like this. One takes the height of the pass, $1430$
 On a real road the slope changes from metre to metre. Let $F(x)$ be the height at the distance $x$. Then $F'(x)$ is the slope, and the sum over the kilometres becomes an integral. The theorem says that both ways to the height agree:
 $$\int_a^b F'(x)\,dx = F(b) - F(a) .$$
 
-With mountains the right side is the easy one. In mathematics one mostly needs it the other way round. There a slope is given, and one wants the sum. The sum has infinitely many small terms. But if you find *some* mountain with this slope, you only have to subtract two heights.
+With mountains the right side is the easy one. In mathematics one mostly needs it the other way round. There a slope is given, and one wants the total. No finite sum gives it exactly. But if you find *some* mountain with this slope, you only have to subtract two heights.
 
 | What is measured | its rate of change | the theorem says |
 | --- | --- | --- |
 | the height of a road | the slope | all gains together are the difference in height |
 | the volume $\frac43\pi r^3$ of a ball | the surface $4\pi r^2$ | the volume is made of thin shells |
-| the water in a barrel | the inflow minus the outflow | what has come in and not gone out is there |
+| the water in a barrel | the inflow minus the outflow | what has come in and not gone out has been added |
 | $-\frac1x$ for $x > 0$ | $\frac1{x^2}$ | the area under $\frac1{x^2}$ from $1$ to $b$ is $1 - \frac1b$ |
 
 ::drills apply
@@ -162,7 +162,7 @@ $$\int_0^1 F(x)^2\,dx \le \frac12\int_0^1 F'(x)^2\,dx .$$
 Write $F(x)$ as an integral. Then use the inequality of Cauchy and Schwarz for integrals, $\left(\int uv\right)^2 \le \int u^2 \int v^2$.
 +++
 For $0 \le x \le 1$ we have $F(x) = F(x) - F(0) = \int_0^x F'(t)\,dt$. By the inequality with $u = 1$ and $v = F'$
-$$F(x)^2 \le \int_0^x 1\,dt \cdot \int_0^x F'(t)^2\,dt \le x\int_0^1 F'(t)^2\,dt .$$
+$$\begin{aligned} F(x)^2 &\le \int_0^x 1\,dt \cdot \int_0^x F'(t)^2\,dt \\ &\le x\int_0^1 F'(t)^2\,dt . \end{aligned}$$
 Integrate over $x$ from $0$ to $1$. Since $\int_0^1 x\,dx = \frac12$, this is the claim.
 :::
 

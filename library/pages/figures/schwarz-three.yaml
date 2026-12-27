@@ -5,8 +5,8 @@ alt: >-
   The first squares the error of the best multiple, the second a number for each pair of positions, the third a number for
   each position. The third also rests on scaling both lists to size one.
 caption: 'One fact carries everything. The proofs differ in what they square.'
-height: {wide: 600, narrow: 860}
-ground: {wide: 452, narrow: 710}
+height: {wide: 600, narrow: 770}
+ground: {wide: 452, narrow: 596}
 rooms:
   goal:
     text: '$\left(\sum a_i b_i\right)^2 \le \sum a_i^2 \cdot \sum b_i^2$'
@@ -16,29 +16,29 @@ rooms:
   best:
     text: '**The best multiple**<br>its error<br>is not negative'
     wide: [17, 216, 29, 112]
-    narrow: [26, 206, 48, 118]
+    narrow: [15, 230, 28, 170]
   pairs:
     text: '**All pairs**<br>the gap is a sum<br>of squares'
     wide: [50, 216, 28, 112]
-    narrow: [50, 372, 54, 112]
+    narrow: [50, 230, 28, 170]
   one:
     text: '**Size one**<br>position by position'
     wide: [83, 216, 29, 100]
-    narrow: [77, 206, 42, 118]
+    narrow: [85, 230, 28, 170]
   scale:
     text: 'Both sides change<br>by the same factor'
     wide: [82, 384, 28, 80]
-    narrow: [76, 560, 42, 100]
+    narrow: [83, 450, 32, 130]
   square:
     text: 'A square is never negative'
     wide: [42, 536, 44, 76]
-    narrow: [44, 794, 72, 80]
+    narrow: [44, 680, 72, 80]
     tone: ground
 struts:
-  - [best, goal, 14, -30]
+  - [best, goal, 14, [-30, -10]]
   - [pairs, goal, 14, 0]
-  - [one, goal, 14, 30]
+  - [one, goal, 14, [30, 10]]
   - [scale, one, 12, 0]
-  - [square, best, 15, [-16, -56]]
+  - [square, best, 15, [-16, -10]]
   - [square, pairs, 15, 0]
-  - [square, one, 13, [24, 70]]
+  - [square, one, 13, [24, -120]]

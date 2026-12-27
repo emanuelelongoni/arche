@@ -26,7 +26,7 @@ neighbours:
         says: '$|\langle v, w \rangle| \le \lVert v \rVert \, \lVert w \rVert$ for every inner product, real or complex, of any dimension. Integrals of products of continuous functions on a closed bounded interval are a case.'
       - atom: ana.ineq.holder
         name: Hölder’s inequality
-        says: 'For lists without negative numbers. In place of two squares there are two powers $p$ and $q$ with $\frac1p + \frac1q = 1$. For $p = q = 2$ it is ours.'
+        says: 'For lists without negative numbers. In place of two squares there are two powers $p, q > 1$ with $\frac1p + \frac1q = 1$. For $p = q = 2$ it is ours.'
   weaker:
     items:
       - atom: ana.ineq.amgm-two
@@ -40,13 +40,13 @@ neighbours:
         says: 'For two vectors this determinant is $\lVert v \rVert^2 \lVert w \rVert^2 - |\langle v, w \rangle|^2$. For three or more vectors one gets new inequalities.'
       - atom: ana.hilbert.uncertainty
         name: Heisenberg’s inequality
-        how: this is a case of it
+        how: carried over to integrals
         says: 'A function and its derivative cannot both be concentrated. The heart of the proof is our inequality, for integrals.'
   confused:
     items:
       - atom: ana.ineq.chebyshev-sum
         name: Chebyshev’s sum inequality
-        says: 'It bounds $\sum a_i b_i$ from *below*, and only if both lists are arranged from small to large. Ours bounds it from above, and the order of the positions plays no part.'
+        says: 'It bounds $\sum a_i b_i$ from *below*, if both lists are arranged from small to large. Ours bounds it from above, and the order of the positions plays no part.'
       - atom: ana.ineq.rearrangement
         name: The rearrangement inequality
         says: 'It compares the sums that one gets from the *same* two lists in different orders. It does not compare them with the sizes of the lists.'

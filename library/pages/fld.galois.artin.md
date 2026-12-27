@@ -59,7 +59,7 @@ The odd part is $x$ times an even function. So every quotient of polynomials wit
 In the language of vector spaces: let $L$ be the field $\mathbb R(x)$ of all quotients of polynomials, and $K$ the field of the even ones. Then $1$ and $x$ are a basis of $L$ over $K$, and $[L : K] = 2$. There are also two symmetries, to do nothing and to replace $x$ by $-x$. Is this a coincidence?
 
 Take another symmetry of the same functions, a less obvious one. Replacing $x$ by $1 - x$ and replacing $x$ by $\frac1x$ can be mixed. This gives [six substitutions](/atom/x.fld.galois.six-functions), not more:
-$$x, \quad 1 - x, \quad \frac1x, \quad \frac1{1 - x}, \quad \frac{x - 1}x, \quad \frac x{x - 1} .$$
+$$x, \;\; 1 - x, \;\; \frac1x, \;\; \frac1{1 - x}, \;\; \frac{x - 1}x, \;\; \frac x{x - 1} .$$
 Which functions stay the same under all six? One can search and find $\frac{(x^2 - x + 1)^3}{x^2(x - 1)^2}$. How large is $L$, compared with the field of all these functions? One would have to know them all, and then find a basis. The theorem gives the answer without any of this: the dimension is $6$.
 
 | The field $L$ | the group | $K$, and $[L : K]$ |
@@ -139,7 +139,7 @@ This is the heart of the first proof, that $[L : K]$ is at most $n = |G|$. Take 
 
 :::write symmetric-functions proof | All symmetric functions
 Let $L = \mathbb Q(x_1, \dots, x_n)$ with $n \ge 1$, and let $e_1, \dots, e_n$ be the coefficients, up to the sign, of
-$$(t - x_1)\cdots(t - x_n) = t^n - e_1t^{n-1} + \dots \pm e_n .$$
+$$\begin{aligned} (t &- x_1)\cdots(t - x_n) \\ &= t^n - e_1t^{n-1} + \dots \pm e_n . \end{aligned}$$
 Show that every rational function that stays the same under all permutations of the variables is a rational function of $e_1, \dots, e_n$.
 +++ hint
 Let $M = \mathbb Q(e_1, \dots, e_n)$. How large can $[L : M]$ be, if one adjoins the $x_i$ one after the other?

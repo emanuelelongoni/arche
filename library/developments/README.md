@@ -70,7 +70,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 
 ## What the reader takes in hand
 
-**Every reading, old and new, gets this form** (the owner, 27 December 2026). A reading that has it says so in its front matter, `raised: 2026-12-27`, with the day on which it was finished. Without that line it is not shown to the owner as waiting for them. How to raise one: [docs/agents/raising-readings.md](../../docs/agents/raising-readings.md).
+**Every reading, old and new, gets this form** (the owner, 27 December 2026). A reading that has it says so in its front matter, `raised: 2026-12-27`, with the day on which it was finished. Without that line it is not shown to the owner as waiting for them. A second line, `mathematics-changed: yes` or `no`, says whether Astra has to read it again. How to raise one: [docs/agents/raising-readings.md](../../docs/agents/raising-readings.md).
 
 The rule behind all the parts: the reader moves something and the text answers. Nothing plays by itself. The first examples are `dev.ana.contract.banach.repeating-a-step` and `dev.cat.products.comparison.known-by-arrows`, and smaller ones `dev.set.maps.composite.the-way-back`, `dev.lin.svd.axes.cross-on-rubber` and `dev.grp.actions.cauchy.rotating-tuples`. The owner ruled on each part on 26 December 2026.
 

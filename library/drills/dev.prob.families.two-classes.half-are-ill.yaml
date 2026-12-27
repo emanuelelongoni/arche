@@ -87,8 +87,7 @@ piles:
         sample, load: 2, belief: Nothing from a study with wrong proportions is true for everybody.}
     form: choice
     many: true
-    question: In a study the ill were chosen a thousand times more often than the healthy, but only by class. In the study
-      the chance to be ill given $x$ is $\sigma(a' + bx)$. What is also true for everybody?
+    question: In a study the ill were chosen a thousand times more often than the healthy, but only by class. The observation $x$ can be any real number, and in the study the chance to be ill given $x$ is $\sigma(a' + bx)$. What is also true for everybody?
     options:
     - A person with the value $x$ is ill with the chance $\sigma(a' + bx)$.
     - If $x$ grows by $1$, the odds are multiplied by $e^b$.
@@ -103,8 +102,7 @@ piles:
     - 1
     - 3
     explanation: The choice multiplies all odds by $1000$, and it adds $\ln 1000$ to $a$. So $b$ is the same for everybody,
-      and with it the factor $e^b$ by which the odds grow if $x$ grows by $1$. The place where the chance is $\frac12$ is
-      $-\frac{a}{b}$, and it moves. A chance itself changes with the odds.
+      and with it the factor $e^b$ by which the odds grow if $x$ grows by $1$. For $b \ne 0$ the place where the chance is $\frac12$ is $-\frac{a}{b}$, and it moves. A chance itself changes with the odds.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesTwoClassesHalfAreIll2/Shift.lean

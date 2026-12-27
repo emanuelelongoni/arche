@@ -147,8 +147,8 @@ export function Bridge() {
   return (
     <Plate
       height={366}
-      says="Three bridges from two banks. Without a correction the halves miss each other by 27 centimetres, with the right one they meet, and with the wrong sign they miss by 54."
-      caption="The gap between the halves, much exaggerated: 27 centimetres, none, and 54."
+      says="Three bridges from two banks. Without a correction the halves would miss each other by 27 centimetres, with the right one they meet, and with the wrong sign they would miss by 54."
+      caption="How far the halves would miss each other, much exaggerated: by 27 centimetres, not at all, and by 54."
     >
       {rows.map(([label, gap], n) => {
         const y = [54, 160, 292][n];

@@ -9,7 +9,7 @@ export default function NamesStory() {
       lead="Days have had many names, and some names have had no day. In Sweden there was once a date that never came again. What stays the same, whatever one calls a day, is a number that belongs to two of them."
       sources={
         <p>
-          Sweden: <Source href="https://en.wikipedia.org/wiki/February_30">30 February</Source>. Rome: <Source href="https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar">the adoption of the Gregorian calendar</Source>. London, and the riots that weren’t: <Source href="https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750">the Act of 1750</Source>. Scaliger, the astronomers and Sputnik: <Source href="https://en.wikipedia.org/wiki/Julian_day">Julian day</Source>. The day in the spreadsheet: <Source href="https://en.wikipedia.org/wiki/Leap_year_problem">Leap year problem</Source>. The bridge: <Source href="https://en.wikipedia.org/wiki/Laufenburg,_Germany">Laufenburg</Source>.
+          Sweden: <Source href="https://en.wikipedia.org/wiki/February_30">30 February</Source>. Rome: <Source href="https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar">the adoption of the Gregorian calendar</Source>. London, and the story of the riots: <Source href="https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750">the Act of 1750</Source>. Scaliger, the astronomers and Sputnik: <Source href="https://en.wikipedia.org/wiki/Julian_day">Julian day</Source>. The day in the spreadsheet: <Source href="https://en.wikipedia.org/wiki/Leap_year_problem">Leap year problem</Source>. The bridge: <Source href="https://en.wikipedia.org/wiki/Laufenburg,_Germany">Laufenburg</Source> and <Source href="https://de.wikipedia.org/wiki/Hochrheinbr%C3%BCcke">its Hochrheinbrücke</Source>, in German.
         </p>
       }
     >
@@ -44,7 +44,7 @@ export default function NamesStory() {
       <FalseDay />
 
       <h3>Twice is worse than not at all</h3>
-      <p>Unless one takes it off in the wrong direction. At Laufenburg on the Rhine, Germans and Swiss built a bridge, each from their own bank. Heights are like days. There is a difference between two heights, but where zero is, somebody has to say, and the Germans measure from the North Sea, the Swiss from the Mediterranean. The two zeros are 27 centimetres apart. The engineers knew that, and corrected it, with the wrong sign. The two halves came towards each other with 54 centimetres between them. The bridge was opened in December 2004, after one side had been put right.</p>
+      <p>Unless one takes it off in the wrong direction. At Laufenburg on the Rhine, Germans and Swiss built a bridge, each from their own bank. Heights are like days. There is a difference between two heights, but where zero is, somebody has to say, and the Germans measure from the North Sea, the Swiss from the Mediterranean. The two zeros are 27 centimetres apart. The engineers knew that, and corrected it, with the wrong sign. The two halves would have missed each other by 54 centimetres. In December 2003, while the bridge was still being built, somebody noticed on an inspection. The heights were put right, and a year later the bridge was opened.</p>
 
       <Bridge />
 

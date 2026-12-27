@@ -1,0 +1,51 @@
+id: ana.grid.solve-by-waves.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: Divide each coefficient
+gist: Two derivatives multiply a wave by a number that is never minus one.
+body: |-
+  *The idea*
+
+  The function $e^{\mathrm ijx}$ is multiplied by $1+j^2$ on the left side of the equation. This is never $0$.
+
+  *The argument*
+
+  *Step 1.* The given $u$ is a solution. The series for $u$, $u'$ and $u''$ have coefficients of absolute value at most $|c_j|$, since $\frac{j^2}{1+j^2}\le1$. So they converge uniformly, and one may differentiate term by term.
+
+  *Step 2.* There is no other one. The difference $d$ of two solutions satisfies $d''=d$, so $d=\alpha e^x+\beta e^{-x}$. It has a period, so it is bounded, and $\alpha=\beta=0$.
+
+  *Step 3.* The bound holds. We have
+  $$|u(x)-U(x)|\le\sum_{|j|>n}\frac{|c_j|}{1+j^2}+\sum_{|j|\le n}\frac{|c_j-\gamma_j|}{1+j^2}.$$
+  Both sums are at most $\sum_{|j|>n}|c_j|$, the second one by the formula $\gamma_j-c_j=\sum_{m\ne0}c_{j+mN}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.solve-by-waves
+requires:
+- atom: ana.grid.aliasing
+  capability: apply
+  reason: The formula for γ.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The given $u$ is a solution.
+  title: A solution
+- id: s2
+  output: There is no other one.
+  title: The only one
+- id: s3
+  output: The bound holds.
+  title: The error
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients have a finite sum of absolute values
+  used_in:
+  - s1
+  - s3

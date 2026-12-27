@@ -1,0 +1,61 @@
+id: ana.grid.heat-steps.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: An average, and Taylor twice
+gist: Averages do not enlarge errors, so the errors of the steps add up.
+body: |-
+  *The idea*
+
+  The second derivative is nearly $\frac{u(x+h)-2u(x)+u(x-h)}{h^2}$, and the derivative in time is nearly $\frac{u(t+k)-u(t)}k$. If both are put into the equation, the rule comes out.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $s\le\frac12$ all three weights are at least $0$, and they add up to $1$.
+
+  *Step 2.* Along the solution one step is wrong by at most $kM\bigl(\frac k2+\frac{h^2}{12}\bigr)$. By Taylor's theorem $u(x,t+k)=u+ku_t+\varrho_1$ with $|\varrho_1|\le\frac M2k^2$, and $u(x+h,t)+u(x-h,t)-2u=h^2u_{xx}+\varrho_2$ with $|\varrho_2|\le\frac M{12}h^4$. So the value of the rule is $u+ku_{xx}+s\varrho_2$. As $u_t=u_{xx}$, the difference is at most $|\varrho_1|+s|\varrho_2|\le\frac M2k^2+\frac M{12}kh^2$.
+
+  *Step 3.* Part (b) holds. Let $e_n$ be the error after $n$ steps, as a function of $x$. It is $S e_{n-1}$ plus the error of one step along the solution. By (a) the first part is at most the supremum of $|e_{n-1}|$. So the bounds add up, beginning with $e_0=0$.
+
+  *Step 4.* Part (c) holds. As $f(x\pm h)=-f(x)$, we have $Sf=(1-2s-2s)f$. $\blacksquare$
+
+  *Remarks*
+
+  If $u$ has continuous derivatives of still higher order, then $u_{tt}=u_{xxxx}$. The two main parts of the error of one step are $-\frac{k^2}2u_{tt}$ and $\frac{kh^2}{12}u_{xxxx}$. They cancel for $s=\frac16$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.heat-steps
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An average
+- id: s2
+  output: Along the solution one step is wrong by at most $kM\bigl(\frac k2+\frac{h^2}{12}\bigr)$.
+  title: One step
+- id: s3
+  output: Part (b) holds.
+  title: Many steps
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Too long a step
+hypotheses:
+- hypothesis: $s\le\frac12$
+  used_in:
+  - s1
+  - s3
+- hypothesis: The bounds for the two derivatives
+  used_in:
+  - s2

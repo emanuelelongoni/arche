@@ -1,0 +1,50 @@
+id: ana.grid.heat-reach.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: A fire that is too far away
+gist: Light a fire outside the stretch that the calculation uses. In truth one feels it at once.
+body: |-
+  *The idea*
+
+  It is the argument of Courant, Friedrichs and Lewy in [[ana.grid.reach]]. The true value now depends on the start at every place, however far away.
+
+  *The argument*
+
+  *Step 1.* The value $(S_k^nf)(x)$ depends only on $f$ in the interval with the middle $x$ and the half length $nph=pt\,\frac{h(k)}k$. Each step reaches at most $ph$ further on both sides, and $n=\frac tk$.
+
+  *Step 2.* If $\frac k{h(k)}$ does not tend to $0$, there are $\delta>0$ and infinitely many $n$ with $\frac{k}{h(k)}\ge\delta$ for $k=\frac tn$. For these $n$ the interval of the first step lies in $\bigl[x-\frac{pt}\delta,x+\frac{pt}\delta\bigr]$. Let $f\ge0$ be a continuous function that is $0$ in this interval and outside a bounded one, but not $0$ everywhere. For these $n$ the calculated values are $0$. But $u(x,t)>0$ by [[ana.pde.heat-kernel]]. So the values do not converge to $u(x,t)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.heat-reach
+requires:
+- atom: ana.grid.reach
+  capability: read
+  reason: The same argument for a motion with a fixed speed.
+- atom: ana.pde.heat-kernel
+  capability: apply
+  reason: The solution is positive everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The value $(S_k^nf)(x)$ depends only on $f$ in the interval with the middle $x$ and the half length $nph=pt\,\frac{h(k)}k$.
+  title: What the calculation uses
+- id: s2
+  output: If $\frac k{h(k)}$ does not tend to $0$, there are $\delta>0$ and infinitely many $n$ with $\frac{k}{h(k)}\ge\delta$
+    for $k=\frac tn$.
+  title: The fire
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each step uses at most p neighbours on each side
+  used_in:
+  - s1
+- hypothesis: The values converge for every such start
+  used_in:
+  - s2

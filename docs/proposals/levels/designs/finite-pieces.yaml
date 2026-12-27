@@ -1,0 +1,87 @@
+title: Answers made of simple pieces
+question: How good is the best answer made of simple pieces?
+answer: >-
+  Better than one may expect, and one can say so without knowing the true answer. One no longer asks that an equation holds at every place. One asks that it passes certain tests, and one tests only with functions made of the same simple pieces. The answer that one finds is then the nearest one among all functions of this kind, or up to a factor nearly the nearest. So the question about an equation becomes a question about shapes: how well can a smooth surface be covered with flat triangles? The slopes are wrong by about the length of the triangles, as long as none of them is nearly flat. The heights and many other single numbers are far better, since their error is a product of two small errors.
+belongs: >-
+  A reading belongs if a solution is sought in a space that one has chosen oneself, and if one asks how near one can come. Values on a grid without anything between them belong to *When may a grid replace the space?* The nearest point of a subspace belongs to *How is the best answer found if there is none?* That there is a solution at all in the weak sense belongs to *What can it mean to solve an equation without differentiating?*
+readings:
+  - id: best-up-to-factor
+    question: Why is the calculated answer nearly the best one?
+    role: spine
+    answer: >-
+      Because the error is invisible to the chosen pieces. The true answer and the calculated one give the same result in every test with these pieces. If the energy belongs to an inner product, this means that the calculated answer is the foot of the perpendicular, so nothing made of the same pieces is nearer. Without such an inner product a factor appears. If something is carried along much more than it spreads, this factor is large, and the calculated answer zigzags.
+    opening: >-
+      A rope is held at both ends and carries an even load. Allow only a shape made of two straight pieces with the corner in the middle, and determine the height of the corner from a single equation. One expects a rough answer. The corner lies exactly on the true curve.
+    able:
+      - turn an equation into tests, and tests into a system of linear equations
+      - find by hand a calculated solution with one or two corners
+      - prove that the calculated answer is the nearest one
+      - say when the factor becomes large and what is then seen
+    needs:
+      nearest/how-shadow-vector-computed: The foot of the perpendicular, and why it is nearest.
+      riemann-integral/what-can-calculated: Integration by parts.
+    helps:
+      two-ends/what-one-push-does: The shape of a rope under a push.
+      grid/what-heat-asks-of-grid: Heat that has come to rest.
+    atoms: [ana.pieces.string-exact, ana.pieces.cea, ana.pieces.layer, ana.hilbert.lax-milgram]
+    shows:
+      terms: [ana.pieces.galerkin]
+      proofs: [ana.pieces.string-exact.proof, ana.pieces.cea.proof, ana.pieces.layer.proof]
+    leads:
+      finite-pieces/how-error-falls-with-mesh: How near is the nearest function made of pieces?
+      finite-pieces/what-one-question-costs: Why were the corners exact?
+      numerics/how-large-system-solved-by: The energy is a valley, and the nearest point is its bottom.
+    note: >-
+      The space is that of the functions with the value 0 at both ends that are integrals of square integrable functions. Say it in one sentence, and give the inner product. The first example has the height 1/8. With uneven corners too all are exact. The layer with 0.01 and ten pieces has values up to 1.6 where the truth stays below 1. The wrong turn is that exact corners are the reason for everything: in the second example they are no longer exact, and what remains is that the error is perpendicular.
+  - id: how-error-falls-with-mesh
+    question: How does the error fall when the pieces shrink?
+    role: spine
+    answer: >-
+      If the triangles are half as large, the slopes are wrong by half, provided that no triangle is nearly flat. It suffices to compare the solution with the surface through its own points over the corners. Along each side the difference of the two is zero at both ends, so its slope stands still somewhere. Two sides that meet at a good angle control all directions. If one angle comes near to 180 degrees, the heights are still right, but the slope of the triangle may be anything.
+    opening: >-
+      Cover a smooth hill with flat triangles whose corners lie on the hill. They become smaller and smaller, and the heights become right. One would think that the triangles then lie flat against the hill. Yet they can stand up more and more steeply, like the folds of a paper lantern.
+    able:
+      - find the plane through three points of a surface and its slope
+      - bound the slopes on a triangle, and say which triangles are dangerous
+      - estimate the error of a calculated solution from the size of the triangles
+      - set up the equations on a square with few triangles
+    needs:
+      finite-pieces/best-up-to-factor: The calculated answer is the nearest one in the energy.
+      best-linear/slope-becomes-map: The derivative in several variables.
+      derivative-first/what-rules: Rolle's theorem.
+    atoms: [ana.pieces.triangle, ana.pieces.mesh]
+    shows:
+      proofs: [ana.pieces.triangle.proof, ana.pieces.mesh.proof]
+      examples: [ana.pieces.eg-squares]
+      refutes: [ana.pieces.false-small]
+    leads:
+      finite-pieces/what-one-question-costs: Heights are far better known than slopes.
+      grid/waves-instead-of-points: On a ring waves are better, if the function is smooth.
+      distributions/why-some-solutions-smoother-than: How smooth is the solution, up to the border?
+    note: >-
+      The lantern is due to Schwarz. The triangle with the corners (-h, 0), (h, 0), (0, d) on the surface z = x² has the slope h²/d, and d = h² gives 1. Do the bound for functions with a bounded second derivative with the full proof, and tell the general case, because for the even load on a square the second derivatives are not continuous at the corners. The theorem on convex regions is quoted from Grisvard's book, and the page says so. Numbers for the square with diagonals: energy errors 0.140, 0.080, 0.042, 0.021, 0.0105 for 2, 4, 8, 16, 32 squares on a side. The wrong turn is that thin triangles are harmful. A thin triangle with a right angle is harmless.
+  - id: what-one-question-costs
+    question: Why is one number better known than the whole shape?
+    role: spine
+    answer: >-
+      Because a linear question can be asked with the form itself, by a second function that belongs to the question. The error of the answer is then a product of the error of the solution and the distance of this second function from the pieces. For the value of a rope at one of the corners the second function is itself made of pieces, and the error is zero. For the total volume under a membrane it is the solution itself, so the error is a square, and always on the same side. For the heights as a whole one asks with the error itself.
+    opening: >-
+      A membrane over a square is calculated with finer and finer triangles. With each halving of the triangles the slopes become better by the factor two. The volume under the membrane becomes better by the factor four, and it is always too small. Who told the volume to be better than the shape from which it is calculated?
+    able:
+      - find the function that asks a given question
+      - prove that the error is a product, and that the volume is too small
+      - explain the exact corners of the rope
+      - bound a number from both sides
+    needs:
+      finite-pieces/best-up-to-factor: The error is perpendicular to the pieces.
+      finite-pieces/how-error-falls-with-mesh: How the slopes become better.
+      dual/which-basis-measures-basis: A linear question about a vector.
+    helps:
+      two-ends/what-one-push-does: The function that asks for a value at one place.
+    atoms: [ana.pieces.question, ana.pieces.heights, ana.ode.boundary]
+    shows:
+      proofs: [ana.pieces.question.proof, ana.pieces.heights.proof]
+    leads:
+      spectral/what-adjoint-operator: The function that asks the question solves the turned round equation.
+    note: >-
+      Volume 0.0351443, calculated 0.01563, 0.02881, 0.03342, 0.03470, 0.03503 for 2, 4, 8, 16, 32 squares on a side. The errors are the squares of the energy errors of the page before, not only about. A building that is calculated in this way appears too stiff. x.ana.pieces.one-tent encloses the volume between 1/36 and 1/24 without a machine. The function z for the value at a corner is the shape under one push.

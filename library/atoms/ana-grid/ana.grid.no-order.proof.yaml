@@ -1,0 +1,50 @@
+id: ana.grid.no-order.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: A spread of zero
+gist: The weights are the chances of a random number with mean r. Exactness for the square says that its spread is zero.
+body: |-
+  *The idea*
+
+  Weights that are not negative and add up to $1$ are probabilities.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If all $a_m\ge0$ and $v\le w$, then $Sw-Sv=S(w-v)\ge0$. If some $a_i<0$, let $v=0$ and let $w$ be $1$ at the one place $-ih$ and $0$ elsewhere. Then $v\le w$, but $(Sw)(0)=a_i<0=(Sv)(0)$.
+
+  *Step 2.* In (b) we have $\sum a_m=1$, $\sum ma_m=r$ and $\sum m^2a_m=r^2$. Put $x=0$ into the three equations. They say $\sum a_m=1$, $-h\sum ma_m=-rh$ and $h^2\sum m^2a_m=r^2h^2$.
+
+  *Step 3.* Part (b) holds. By the second step
+  $$\sum_m(m-r)^2a_m=r^2-2r\cdot r+r^2=0.$$
+  No term is negative, so $a_m=0$ whenever $m\ne r$. As the $a_m$ add up to $1$, one of them is not $0$. So $r$ is an integer and $a_r=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.no-order
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Order and signs
+- id: s2
+  output: In (b) we have $\sum a_m=1$, $\sum ma_m=r$ and $\sum m^2a_m=r^2$.
+  title: Three equations for the weights
+- id: s3
+  output: Part (b) holds.
+  title: The spread
+  after:
+  - s2
+hypotheses:
+- hypothesis: All $a_m\ge0$
+  used_in:
+  - s3
+- hypothesis: The rule is exact for 1, x and x²
+  used_in:
+  - s2

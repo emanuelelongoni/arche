@@ -1,0 +1,24 @@
+id: ana.grid.false-reach.witness
+kind: witness
+cluster: ana-grid
+status: draft
+title: A smooth start with a trace of every wave
+gist: Waves with four grid points to a period are enlarged in each step by a fixed factor. Take a smooth function that contains
+  a little of all of them.
+body: |-
+  Let $f(x)=\sum_{i\ge0}\varepsilon_i\cos(2^ix)$ with $\varepsilon_i=e^{-2^{i/2}}$. For each $m$ the sum $\sum_i\varepsilon_i2^{im}$ is finite. So $f$ is infinitely differentiable.
+
+  For $N=2^{i+2}$ we have $h=\frac{2\pi}N$. For a whole number $j$ the rule multiplies $e^{\mathrm ijx}$ by $1-\mathrm ir\sin(jh)$, a number with absolute value at least $1$. For $j=\pm2^i$ we have $jh=\pm\frac\pi2$, and the absolute value is $\sqrt{1+r^2}$. Let $n$ be the greatest whole number with $nk\le2\pi$, that is, with $n\le\frac Nr$. As $r\le1$, we have $n\ge N$.
+
+  By [[ana.fourier.parseval]] the mean of $|S^nf|^2$ over a period is the sum of the squares of the absolute values of its coefficients. Those of $e^{\mathrm ijx}$ with $j=\pm2^i$ are, in absolute value, $\frac{\varepsilon_i}2(1+r^2)^{n/2}$. So the maximum of $|S^nf|$ is at least
+  $$\frac{\varepsilon_i}2(1+r^2)^{N/2}=\tfrac12\exp\Bigl(\tfrac N2\ln(1+r^2)-\tfrac12\sqrt N\Bigr),$$
+  since $2^{i/2}=\frac12\sqrt N$. This tends to $\infty$ for $N=2^{i+2}\to\infty$, while $|f(x-nk)|\le\sum_i\varepsilon_i$. So the largest error tends to $\infty$ along these $N$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: ana.grid.false-reach
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Compare the size of a function with its coefficients.

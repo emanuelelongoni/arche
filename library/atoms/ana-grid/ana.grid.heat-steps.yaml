@@ -1,0 +1,22 @@
+id: ana.grid.heat-steps
+kind: statement
+cluster: ana-grid
+status: draft
+title: Heat on a grid, by averages
+gist: Each place takes a share of its two neighbours. As long as its own share is not negative, nothing becomes hotter than
+  before.
+body: |-
+  Let $h,k>0$ and $s=\frac k{h^2}$. For $v:\mathbb R\to\mathbb R$ let
+  $$(Sv)(x)=s\,v(x-h)+(1-2s)\,v(x)+s\,v(x+h).$$
+
+  (a) Let $s\le\frac12$. If $m\le v\le M$ everywhere, then $m\le Sv\le M$.
+
+  (b) Let $s\le\frac12$, and let $u(x,t)$ for $x\in\mathbb R$, $0\le t\le T$ satisfy $u_t=u_{xx}$, with continuous partial derivatives $u_{tt}$ and $u_{xxxx}$ that are at most $M$ in absolute value. Let $f(x)=u(x,0)$. Then for $nk\le T$ and all $x$
+  $$|(S^nf)(x)-u(x,nk)|\le nk\,M\Bigl(\frac k2+\frac{h^2}{12}\Bigr).$$
+
+  (c) Let $s>\frac12$. For $f(x)=\cos\frac{\pi x}h$ we have $S^nf=(1-4s)^nf$, and $1-4s<-1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []

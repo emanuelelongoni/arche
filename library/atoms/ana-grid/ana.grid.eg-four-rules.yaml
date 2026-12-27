@@ -1,0 +1,28 @@
+id: ana.grid.eg-four-rules
+kind: example
+cluster: ana-grid
+status: draft
+title: Four rules for one river
+gist: Four ways to calculate a shape that moves to the right, with the factor of each pure wave.
+body: |-
+  Let $u_t+u_x=0$, $h>0$, $0<r\le1$ and $k=rh$. For a wave whose phase changes by $\theta$ from one grid point to the next, one step multiplies by $g$.
+
+  (a) *From the left neighbour*, $(1-r)v(x)+rv(x-h)$. Here $g=1-r+re^{-\mathrm i\theta}$ and
+  $$|g|^2=1-2r(1-r)(1-\cos\theta)\le1.$$
+
+  (b) *From both neighbours*, $v(x)-\frac r2(v(x+h)-v(x-h))$. Here $g=1-\mathrm ir\sin\theta$ and $|g|^2=1+r^2\sin^2\theta$. This is greater than $1$ if $\theta$ is not a multiple of $\pi$.
+
+  (c) *From both neighbours and their mean* (Lax, Friedrichs), $\frac{1+r}2v(x-h)+\frac{1-r}2v(x+h)$. Here $g=\cos\theta-\mathrm ir\sin\theta$ and $|g|^2=1-(1-r^2)\sin^2\theta\le1$.
+
+  (d) *From a parabola through three points* (Lax, Wendroff), $v(x)-\frac r2(v(x+h)-v(x-h))+\frac{r^2}2(v(x+h)-2v(x)+v(x-h))$. Here $g=1-\mathrm ir\sin\theta-r^2(1-\cos\theta)$ and
+  $$|g|^2=1-r^2(1-r^2)(1-\cos\theta)^2\le1.$$
+
+  So for a fixed $r$ and $h=\frac kr$ the rules (a), (c) and (d) are stable on each interval of time by [[ana.grid.waves-test]]. The rule (b) is not: for each small $k$ there is an integer $j$ for which $jh$ is as near to $\frac\pi2$ as $\frac h2$, and there $|g|$ is near $\sqrt{1+r^2}$. If one takes $k=\kappa h^2$ with a fixed $\kappa>0$ instead, then $r=\kappa h$ and $|g|\le\sqrt{1+r^2}\le1+\frac{r^2}2=1+\frac\kappa2k$. So with such short steps even the rule (b) is stable.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.waves-test
+  capability: apply
+  reason: Decide from the factors.

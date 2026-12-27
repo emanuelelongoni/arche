@@ -1,0 +1,59 @@
+id: ana.grid.reach.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: A start that the grid does not notice
+gist: Change the start only where the calculation never looks.
+body: |-
+  *The idea*
+
+  The interval in (a) does not become larger if the grid becomes finer. What happens outside is never noticed.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. One step at the place $x$ uses the places $x-mh$ with $-p\le m\le q$. By induction $n$ steps use only places $x-jh$ with integers $-np\le j\le nq$. Here $nh=\frac t\lambda$.
+
+  *Step 2.* The true value uses the place $x-ct=x-\frac r\lambda t$. It lies in the interval of (a) if and only if $-p\le r\le q$.
+
+  *Step 3.* Part (b) holds. If $x-ct$ is not in the closed interval of (a), there is an infinitely differentiable $f$ with $f(x-ct)=1$ that is $0$ outside a small neighbourhood of this point, which does not meet the interval. Then all calculated values are $0$ and the true one is $1$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing was used about the numbers $a_m(h)$. The same argument works for every equation whose solution at a point depends on the start at places that the calculation does not reach. For the string $u_{tt}=c^2u_{xx}$ with $g=0$ the value is $\frac12(f(x+ct)+f(x-ct))$, by [[ana.pde.wave]]. So a rule that uses in each step only the place itself and its two neighbours can converge for all such $f$ only if $\frac{|c|k}h\le1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.reach
+requires:
+- atom: ana.pde.wave
+  capability: read
+  reason: 'For the last remark: the solution for a string.'
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: What the calculation uses
+- id: s2
+  output: The true value uses the place $x-ct=x-\frac r\lambda t$.
+  title: What the truth uses
+- id: s3
+  output: Part (b) holds.
+  title: A start in between
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The quotient of the two steps is fixed
+  used_in:
+  - s1
+  - s3
+- hypothesis: The values converge for every smooth start
+  used_in:
+  - s3

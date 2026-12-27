@@ -1,0 +1,29 @@
+id: ana.grid.scheme
+kind: definition
+cluster: ana-grid
+status: draft
+title: Schemes, and three words about them
+gist: A true motion is replaced by a step that is repeated. The words say that one step is right, that the steps do not
+  enlarge, and that the results come near.
+body: |-
+  Let $X$ be a real or complex Banach space and $T>0$. A *linear law of change* on $X$ is given by its solutions: for each $t\in[0,T]$ a continuous linear map $E(t):X\to X$ with $E(0)=1$ and $E(s+t)=E(s)E(t)$ for $s+t\le T$, such that $t\mapsto E(t)x$ is continuous for each $x\in X$. Here $E(t)x$ is the state at the time $t$ if $x$ is the state at the time $0$.
+
+  A *scheme* is a family of continuous linear maps $S_k:X\to X$, one for each step $k$ with $0<k\le k_0$. The value that it calculates for the time $nk$ is $S_k^nx$.
+
+  (a) The scheme is *consistent* if there is a dense subset $D$ of $X$ such that for each $x\in D$
+  $$\frac1k\,\sup_{0\le t\le T-k}\|S_kE(t)x-E(k)E(t)x\|\to0\qquad(k\to0).$$
+
+  (b) It is *stable* if there are numbers $K$ and $k_1>0$ such that $\|S_k^n\|\le K$ whenever $0<k\le k_1$ and $nk\le T$.
+
+  (c) It is *convergent* if for each $x\in X$
+  $$\max_{nk\le T}\|S_k^nx-E(nk)x\|\to0\qquad(k\to0).$$
+
+  A rule on a grid gives such a scheme if it is used at every place at once. For functions of a real variable let $h=h(k)>0$ be the distance of the grid points that belongs to the step $k$, and let $(S_kv)(x)=\sum_ma_mv(x-mh)$ with finitely many numbers $a_m$, which may depend on $k$. The values at the points $x+jh$ with integers $j$ are then calculated from each other alone, as on a grid through $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.fourier.uniform-boundedness
+  capability: read
+  reason: Know the norm of a continuous linear map.

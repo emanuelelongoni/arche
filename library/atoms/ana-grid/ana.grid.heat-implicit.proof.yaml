@@ -1,0 +1,56 @@
+id: ana.grid.heat-implicit.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: Look at the hottest place
+gist: At a hottest place the neighbours can only take heat away. So it was at least as hot before.
+body: |-
+  *The idea*
+
+  One does not solve the equations. One looks at the place where the new values are largest.
+
+  *The argument*
+
+  *Step 1.* Each solution satisfies the bounds in (a). Let $w_j$ be the largest of the new values. Then $w_{j+1}-2w_j+w_{j-1}\le0$, so $w_j\le v_j\le\max_iv_i$. At a smallest value one argues in the same way.
+
+  *Step 2.* There is exactly one solution. The left sides are a linear map from $\mathbb R^N$ to itself. If all $v_j=0$, then $w=0$ by the first step. So the map is injective, and hence bijective.
+
+  *Step 3.* The true values satisfy the equations of a step up to an error of at most $kM\bigl(\frac k2+\frac{h^2}{12}\bigr)$. Let $u^+=u(jh,t+k)$, and take all derivatives at $(jh,t+k)$. By Taylor's theorem $u(jh,t)=u^+-ku_t+\varrho_1$ with $|\varrho_1|\le\frac M2k^2$, and the difference with the neighbours at the time $t+k$ is $h^2u_{xx}+\varrho_2$ with $|\varrho_2|\le\frac M{12}h^4$. So $u^+-s(h^2u_{xx}+\varrho_2)=u(jh,t)+\varrho$ with $\varrho=-\varrho_1-s\varrho_2$, because $u_t=u_{xx}$.
+
+  *Step 4.* Part (b) holds. Subtract the equations for $w^{n+1}$ from those for the true values. The differences $e^{n+1}_j$ solve the equations with the right side $e^n_j+\varrho_j$. By the first step $\max_j|e^{n+1}_j|\le\max_j|e^n_j|+kM\bigl(\frac k2+\frac{h^2}{12}\bigr)$, and $e^0=0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.heat-implicit
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each solution satisfies the bounds in (a).
+  title: The bounds
+- id: s2
+  output: There is exactly one solution.
+  title: One solution
+  after:
+  - s1
+- id: s3
+  output: The true values satisfy the equations of a step up to an error of at most $kM\bigl(\frac k2+\frac{h^2}{12}\bigr)$.
+  title: One step
+- id: s4
+  output: Part (b) holds.
+  title: Many steps
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $s>0$
+  used_in:
+  - s1
+- hypothesis: The bounds for the two derivatives
+  used_in:
+  - s3

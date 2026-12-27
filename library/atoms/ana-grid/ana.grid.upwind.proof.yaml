@@ -1,0 +1,58 @@
+id: ana.grid.upwind.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: The error of a chord, added up
+gist: One step replaces the function by a chord, and the error of a chord is known. Averages do not enlarge the errors that
+  are already there.
+body: |-
+  *The idea*
+
+  The true value is the old one at the place $x-ck=x-rh$. For $0\le r\le1$ this place lies between $x-h$ and $x$, and the rule reads the value from the straight line through the two known ones.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $0\le r\le1$ the value $(Sv)(x)$ is an average of $v(x)$ and $v(x-h)$ with the weights $1-r$ and $r$. For $r=1$ it is $v(x-h)$, and $h=ck$.
+
+  *Step 2.* Let $g$ be twice differentiable with $|g''|\le M$. Then one step is wrong by at most $\frac M2r(1-r)h^2$, that is, $|(Sg)(x)-g(x-rh)|\le\frac M2r(1-r)h^2$. Let $y=x-rh$. By Taylor's theorem $g(x)=g(y)+rh\,g'(y)+\varrho_1$ and $g(x-h)=g(y)-(1-r)h\,g'(y)+\varrho_2$ with $|\varrho_1|\le\frac M2r^2h^2$ and $|\varrho_2|\le\frac M2(1-r)^2h^2$. In $(1-r)g(x)+rg(x-h)$ the terms with $g'(y)$ cancel, and the rest is at most $\frac M2h^2\bigl((1-r)r^2+r(1-r)^2\bigr)=\frac M2r(1-r)h^2$.
+
+  *Step 3.* Part (b) holds. Let $u_n(x)=f(x-nck)$ and $e_n=S^nf-u_n$. Then $e_{n+1}=Se_n+(Su_n-u_{n+1})$. By part (a) the supremum of $|Se_n|$ is at most that of $|e_n|$, and by the second step the bracket is at most $\frac M2r(1-r)h^2$. As $e_0=0$, we get $|e_n|\le n\frac M2r(1-r)h^2$, and $nrh=ct$.
+
+  *Step 4.* Part (c) holds. We have $f(x-h)=-f(x)$, so $Sf=(1-r)f-rf=(1-2r)f$. For $r>1$ this number is less than $-1$, and for $r<0$ it is greater than $1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.upwind
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An average
+- id: s2
+  output: Let $g$ be twice differentiable with $|g''|\le M$.
+  title: One step
+- id: s3
+  output: Part (b) holds.
+  title: Many steps
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Outside
+hypotheses:
+- hypothesis: $0\le r\le1$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The second derivative is bounded
+  used_in:
+  - s2
+  - s3

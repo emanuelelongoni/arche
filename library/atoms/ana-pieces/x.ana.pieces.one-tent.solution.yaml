@@ -1,0 +1,44 @@
+id: x.ana.pieces.one-tent.solution
+kind: solution
+cluster: ana-pieces
+status: draft
+title: One tent below, one field above
+gist: The volume lies between one thirty-sixth and one twenty-fourth.
+body: |-
+  *The answer*
+
+  (a) The tent has the height $\frac1{12}$ in the middle, and $J_1=\frac1{36}\approx0.028$. (c) With $q=-\frac12(x-\frac12,\,y-\frac12)$ one gets $J\le\frac1{24}\approx0.042$. The true value is about $0.0351$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\varphi$ be the tent with the height $1$ in the middle. On each triangle it falls from $1$ to $0$ over the distance $\frac12$, so $|\nabla\varphi|=2$ and $\int|\nabla\varphi|^2=4$. Its volume is that of a pyramid, $\frac13$. So $4U=\frac13$ and $U=\frac1{12}$. The volume under $U\varphi$ is $\frac1{36}$.
+
+  *Step 2.* Part (b) holds. The form $\int\nabla v\cdot\nabla w$ is symmetric, and the load is $f(v)=\int v$. By [[ana.pieces.question]] $J-J_1=\|\nabla(u-u_1)\|^2\ge0$, where $u_1$ is the calculated solution.
+
+  *Step 3.* Part (c) holds. For $v\in H^1_0(\Omega)$ integration by parts gives $\int q\cdot\nabla v=-\int v\,\bigl(\tfrac{\partial q_1}{\partial x}+\tfrac{\partial q_2}{\partial y}\bigr)=\int v$. It holds for smooth $v$ that vanish near the border, and by limits for all $v\in H^1_0(\Omega)$. For $v=u$ we get $J=\int q\cdot\nabla u\le\|q\|\,\|\nabla u\|$. But $\|\nabla u\|^2=\int u=J$, if one tests the equation with $u$ itself. So $J\le\|q\|\sqrt J$, and $J\le\|q\|^2$. The given field satisfies the condition, and $\int|q|^2=\frac14\bigl(\frac1{12}+\frac1{12}\bigr)=\frac1{24}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.pieces.one-tent
+requires:
+- atom: ana.pieces.question
+  capability: apply
+  reason: The volume is the question that the load itself asks.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One tent
+- id: s2
+  output: Part (b) holds.
+  title: From below
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: From above

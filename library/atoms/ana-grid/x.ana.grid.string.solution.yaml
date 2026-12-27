@@ -1,0 +1,46 @@
+id: x.ana.grid.string.solution
+kind: solution
+cluster: ana-grid
+status: draft
+title: Diagonal neighbours
+gist: With the right step the rule says that opposite corners of a diamond have equal sums, and the two running shapes satisfy
+  this.
+body: |-
+  *The answer*
+
+  (a) For $r=1$ the rule is $v^{n+1}_j+v^{n-1}_j=v^n_{j+1}+v^n_{j-1}$, and running shapes satisfy it. (b) The calculation does not reach the places from which the truth comes. (c) The two values of $z$ are conjugate to each other with the product $1$, or equal to $1$ or $-1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h=ck$. For $F(x-ct)$ both sides are $F((j-n-1)h)+F((j-n+1)h)$. For $G(x+ct)$ both are $G((j+n+1)h)+G((j+n-1)h)$. The rule is linear, so the sum satisfies it.
+
+  *Step 2.* Part (b) holds. After $n$ steps the value at $x$ depends on the start only within the distance $nh=\frac{nck}r=\frac{ct}r<ct$. The true value is $\frac12(f(x+ct)+f(x-ct))$. Take a smooth $f\ge0$ with $f(x-ct)=1$ that is $0$ within this distance. The first row $v^1$ must be found in some way from the start, and as long as this uses only neighbours, the calculated values are $0$ and the true one is at least $\frac12$. This is the argument of [[ana.grid.reach]].
+
+  *Step 3.* Part (c) holds. The rule gives $z^2-2\beta z+1=0$ with $\beta=1-r^2(1-\cos\theta)$. For $0<r\le1$ we have $-1\le\beta\le1$. If $|\beta|<1$, the two zeros are conjugate and their product is $1$, so $|z|=1$. If $\beta=\pm1$, both are equal to $\beta$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.grid.string
+requires:
+- atom: ana.grid.reach
+  capability: apply
+  reason: A start in places that the calculation does not reach.
+- atom: ana.pde.wave
+  capability: read
+  reason: The solution for a start without speed.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Exact for the right step
+- id: s2
+  output: Part (b) holds.
+  title: Too long a step
+- id: s3
+  output: Part (c) holds.
+  title: Waves

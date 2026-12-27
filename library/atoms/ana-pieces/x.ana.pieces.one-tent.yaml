@@ -1,0 +1,27 @@
+id: x.ana.pieces.one-tent
+kind: problem
+cluster: ana-pieces
+status: draft
+title: A membrane between two numbers
+gist: One tent gives a bound from below for the volume under a loaded membrane. A guess for the slopes gives one from above.
+body: |-
+  A membrane over the unit square $\Omega$ is held at the border and carries an even load. Its height $u$ is the weak solution of $-\Delta u=1$. Let $J=\int_\Omega u$.
+
+  (a) Divide the square by its two diagonals into four triangles. Find the calculated solution for this division, and the volume $J_1$ under it.
+
+  (b) Show that $J_1\le J$.
+
+  (c) Let $q:\Omega\to\mathbb R^2$ be a continuously differentiable vector field on the closed square with $\frac{\partial q_1}{\partial x}+\frac{\partial q_2}{\partial y}=-1$. Show that $J\le\int_\Omega|q|^2$. Find such a field and a bound for $J$ from above.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []
+exercises:
+- atom: ana.pieces.question
+  capability: apply
+- atom: ana.pieces.cea
+  capability: apply
+cue: hinted
+difficulty:
+- idea

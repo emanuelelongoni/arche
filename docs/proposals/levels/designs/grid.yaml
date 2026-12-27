@@ -1,0 +1,142 @@
+title: Space as a table of numbers
+question: When may a grid replace the space?
+answer: >-
+  If three things are looked at apart. The calculated value must hear from the places on which the true one depends. One step must be nearly right. And the steps together must not enlarge what they are given, for else a wave that nobody put in takes over. For linear laws the last two are all: a rule that is right in one step gives the right result for every start exactly if it is stable. Each law makes its own demands. What moves at a fixed speed allows a step in time as long as the distance of the grid points divided by the speed. Heat is felt everywhere at once, and so a rule that asks only near neighbours needs steps that are far shorter. On a ring one can also give up the neighbours and calculate with waves. Then a few points are enough for a smooth function, and the only error is that the grid mistakes one wave for another.
+belongs: >-
+  A reading belongs if a function of the place is replaced by its values at the points of a grid, and if one asks when the result is still right. Steps in time alone belong to *How can a motion be calculated in steps?* Functions put together from pieces, which know something between the grid points too, belong to *How good is the best answer made of simple pieces?* What the true motions do is asked in *How does heat forget, and how does a wave remember?*
+readings:
+  - id: how-fast-may-grid-hear
+    question: How fast must a grid pass on the news?
+    role: spine
+    answer: >-
+      At least as fast as the truth travels. Each step hands a value on to the next few grid points and no further. If the true motion is faster, the calculated value cannot know what it should know, and a finer grid changes nothing. For a shape that moves with a fixed speed the simplest rule reads the new value between two old ones. As long as the place lies between them, the rule is an average, and its error shrinks with the grid. The condition is necessary and not sufficient: a rule may hear enough and still explode.
+    opening: >-
+      A hump travels down a river at one metre a second. Every new value in the table is calculated from two old ones, at the same place and one metre upstream, and each line of the table is two seconds later than the one before. After ten seconds the hump is ten metres further, and the table has zeros there. With a finer table the zeros stay.
+    able:
+      - find from which part of the start a calculated value comes
+      - decide for which steps a rule cannot converge
+      - derive the rule that reads between two points, and its error
+      - tell which neighbour must be asked if the river flows the other way
+    needs:
+      small-steps/do-small-errors-stay-small: The errors of many steps are added up.
+      derivative-first/how-well-polynomial-follow-function: Taylor's formula, for the error of a chord.
+    helps:
+      best-linear/enough-to-check-axes: Partial derivatives, to read the equation of the river.
+    atoms: [ana.grid.reach, ana.grid.upwind]
+    shows:
+      proofs: [ana.grid.reach.proof, ana.grid.upwind.proof]
+      refutes: [ana.grid.false-reach]
+    leads:
+      grid/stability-is-all: A rule that hears enough and explodes. What else must be proved?
+      grid/what-heat-asks-of-grid: Heat has no greatest speed. What does this mean for a grid?
+      heat-wave/how-string-sound: The same argument for a string, whose value comes from two places.
+    note: >-
+      Table with r = 2 and the hump, zeros at the true place for each refinement. With r = 1 the table is exact, with r = 0.8 the hump is lower: 0.77, 0.87, 0.93, 0.96 for 80, 160, 320, 640 points on a ring of length 1, hump of width 0.2, up to the time 0.5 (script). The wrong turn is that a finer grid heals everything. The second one, at the end, is that the condition suffices. Take the rule with both neighbours and let the reader see it explode, without the reason. The paper of 1928 by Courant, Friedrichs and Lewy asked for the existence of solutions, and not for calculations. Problems: x.ana.grid.string.
+  - id: stability-is-all
+    question: What must be proved besides exactness?
+    role: spine
+    answer: >-
+      That the steps do not enlarge what they are given. A single step may be as exact as one likes: if some wave is enlarged in each step by a fixed factor, a trace of it is enough to destroy the result, and rounding always leaves a trace. A rule that is the same everywhere only multiplies each wave by a number, so one can see it at once. For all linear laws, a rule that is nearly right in one step gives the right result for every start exactly if it is stable.
+    opening: >-
+      Two people calculate how a sine wave travels, with the same rule on the same grid. One keeps seven digits and the other sixteen. With 100 points both are wrong by 0.05. With 200 points the first one has an error of more than 100, and the other one has 0.025. With 400 points the second one fails too. And yet the rule sends the sine wave itself to the right place, more and more exactly.
+    able:
+      - find the factor by which a rule multiplies a wave, and decide with it whether the rule is stable
+      - explain where a wave comes from that nobody put in
+      - prove convergence from one step and stability
+      - say why an unstable rule fails for some start even without rounding
+    needs:
+      grid/how-fast-may-grid-hear: The rules, and the one that explodes.
+      small-steps/why-more-memory-can-hurt: The same discovery for steps in time.
+      operators/which-linear-maps-continuous: The norm of a linear map.
+    helps:
+      baire/when-one-bound-serves-somewhere: The principle of uniform boundedness.
+    atoms: [ana.grid.lax, ana.grid.waves-test, ana.fourier.uniform-boundedness]
+    shows:
+      terms: [ana.grid.scheme]
+      proofs: [ana.grid.lax.proof, ana.grid.waves-test.proof]
+      examples: [ana.grid.eg-four-rules]
+      refutes: [ana.grid.false-reach]
+    leads:
+      grid/why-front-blurs-or-ripples: Among the stable rules, why is none both sharp and orderly?
+      grid/what-heat-asks-of-grid: The same test for heat.
+      baire/when-one-bound-serves-somewhere: Why a scheme that is unstable must fail for some start.
+      numerics/without-touching-matrix: There too powers of a map decide whether errors die out.
+    note: >-
+      Numbers for r = 1/2 after as many steps as points: 100 points 0.0506 and with single precision 0.052, 200 points 0.0250 and 167, 400 points 0.0124 and with double precision 1350. The factor for the wave with four points to a period is the root of 1.25, about 1.118, and 1.118 to the power 200 is about 5 billion. Say: the corner function fails without any rounding. The circle picture: the factors of a rule as a curve in the plane, against the unit circle. The heart is the telescoping sum. For the converse tell the principle of uniform boundedness and use it.
+  - id: what-heat-asks-of-grid
+    question: Why does a finer picture of heat take so much longer?
+    role: spine
+    answer: >-
+      Because heat has no greatest speed. A rule that asks only near neighbours must take steps in time that become short much faster than the grid becomes fine. For the simplest rule the step may be at most half the square of the distance, for otherwise a place gives away more than it has. If one lets the places exchange heat according to their new temperatures, one has to solve equations in each step, but then no step is too long, and nothing ever becomes hotter than the hottest place before.
+    opening: >-
+      A rod is calculated at ten places, and 20 steps are enough. For a picture that is ten times as fine one needs 2000 steps, each with ten times as many places, so a thousand times the work. If one saves and takes only 1700 steps, the numbers are nonsense: a rod that was never warmer than 1 has places with a temperature of 10 to the power 200 and more.
+    able:
+      - carry out steps for heat on a grid, and see them as averages
+      - find the longest step that is allowed
+      - prove with the hottest place that the implicit step is safe
+      - explain why no rule with near neighbours can take steps as long as for a river
+    needs:
+      grid/how-fast-may-grid-hear: The stretch from which a calculated value comes.
+      small-steps/when-steps-must-be-tiny: The implicit method, and fast motions that are not seen.
+    helps:
+      grid/stability-is-all: The factor of a wave.
+    atoms: [ana.grid.heat-steps, ana.grid.heat-reach, ana.grid.heat-implicit]
+    shows:
+      proofs: [ana.grid.heat-steps.proof, ana.grid.heat-reach.proof, ana.grid.heat-implicit.proof]
+    leads:
+      numerics/how-large-system-solved-by: In the plane and in space each implicit step is a large system of equations.
+      walks/does-it-return: With the longest step allowed the rule is the law of a walker who tosses a coin.
+      heat-wave/how-heat-spread: The law that the rule follows, and the bell that the walker finds.
+      finite-pieces/best-up-to-factor: What remains when the heat has come to rest.
+    note: >-
+      Rod from 0 to 1 with cold ends. The hot point 100 with s = 0.6 gives 60, -20, 60 and then 76 in the middle. Give the walker. The law with s = 1/2 is the mean of the two neighbours. The proof with the hottest place is the page's treasure, for it works without any formula. The wrong turn is a cleverer rule with near neighbours. The rule of Crank and Nicolson is more exact and can turn a hot point into a cold one: x.ana.grid.hot-point.
+  - id: waves-instead-of-points
+    question: What if one calculates with waves instead of points?
+    role: spine
+    answer: >-
+      Then a derivative is a multiplication, and it is exact for all waves that the grid can tell apart. The only error is that a fast wave has the same values on the grid as a slow one and is taken for it. So everything depends on how much of the function lies in fast waves. For a function that can be continued into the complex plane this falls with each point by a fixed factor, and 33 points give all the digits that a machine has. For a function with a corner one gains hardly anything. The fast Fourier transform makes the change between points and waves cheap.
+    opening: >-
+      In a film the wheels of a coach turn backwards. A camera that takes 24 pictures a second cannot tell a wheel that makes 23 turns a second from one that makes one turn backwards. The same happens on every grid. Is this only a nuisance, or can one say exactly what it does?
+    able:
+      - find the slow wave that a fast one is taken for
+      - calculate coefficients and values on a small grid
+      - bound the error by the waves that are left out
+      - decide from the smoothness of a function whether waves pay
+    needs:
+      invariant/when-there-basis-eigenvectors: A basis in which a map only multiplies.
+      exchange/limit-and-slope: When a series may be differentiated term by term.
+    helps:
+      fourier-series/how-much-of-each-wave: The share of a wave in a function.
+      holomorphic/what-circle-know-about-inside: A path of integration may be moved.
+    atoms: [ana.grid.aliasing, ana.grid.fast-fall, ana.grid.solve-by-waves, ana.finfourier.fast]
+    shows:
+      proofs: [ana.grid.aliasing.proof, ana.grid.fast-fall.proof, ana.grid.solve-by-waves.proof]
+    leads:
+      algorithms/which-form-polynomial-easiest-multiply: The fast transform, and what else it is good for.
+      finite-pieces/how-error-falls-with-mesh: If the function has corners, or the region is not a ring, pieces are better.
+      fourier-series/what-smoothness-coefficients: How smoothness shows in the coefficients.
+    note: >-
+      Derivative of exp(sin x): with 9, 17, 33 points the waves are wrong by 0.005, 0.0000002 and 5e-15, and the differences of neighbours by 0.28, 0.09, 0.024. For the hat |x - pi| the values between the points are wrong by 0.26, 0.13, 0.064, 0.032 for 9, 17, 33, 65 points. Say that N is odd in the theorem. A real wheel has spokes, so the camera confuses more: one spoke is marked.
+  - id: why-front-blurs-or-ripples
+    question: Why does a sharp front blur or ripple?
+    role: tangent
+    answer: >-
+      A rule that never makes a higher shape lower than a lower one is an average with weights that are not negative. If it is exact for parabolas, the spread of these weights is zero, and then the rule only shifts by whole grid points. So every rule that is more exact has a negative weight, and with it some front overshoots. The way out is a rule that looks at the shape first, and such a rule is not linear.
+    opening: >-
+      A front moves through a table. Read between two points, it becomes a gentle slope. Read from a parabola through three points, it stays steep, but in front of it and behind it there are waves, and some values are higher than any that was ever there. Is there a better parabola?
+    able:
+      - read weights as probabilities, and find their mean and their spread
+      - prove that no linear rule is both exact for parabolas and orderly
+      - find a front that overshoots, for a given rule
+    needs:
+      grid/how-fast-may-grid-hear: The rule that reads between two points.
+      grid/stability-is-all: Several rules, and which are stable.
+    atoms: [ana.grid.no-order]
+    shows:
+      proofs: [ana.grid.no-order.proof]
+      examples: [ana.grid.eg-four-rules]
+    leads:
+      averages-settle/what-variance-promise: What the spread of a random number says. Here it is zero, and nothing is left to chance.
+      heat-wave/when-smooth-solution-stop-being: Where fronts come from.
+    note: >-
+      The proof is three lines and a surprise: a random number whose spread is zero. Show both pictures at the same time. x.ana.grid.parabola is the example to calculate by hand, 9/8.

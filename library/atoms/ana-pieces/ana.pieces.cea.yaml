@@ -1,0 +1,23 @@
+id: ana.pieces.cea
+kind: statement
+cluster: ana-pieces
+status: draft
+title: Céa's lemma
+gist: The calculated solution is, up to a fixed factor, as near to the true one as anything in the chosen space. Without
+  a direction in the equation it is the nearest one.
+body: |-
+  Let $H$, $a$, $f$, $u$, $V$ and $0<c\le C$ be as in [[ana.pieces.galerkin]].
+
+  (a) There is exactly one Galerkin solution $u_V$, and $a(u-u_V,v)=0$ for all $v\in V$.
+
+  (b) $\|u-u_V\|\le\frac Cc\,\|u-v\|$ for each $v\in V$.
+
+  (c) If $a$ is symmetric, then $\|u-u_V\|_a\le\|u-v\|_a$ for each $v\in V$, with equality only for $v=u_V$. So $\|u-u_V\|\le\sqrt{\frac Cc}\,\|u-v\|$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pieces.galerkin
+  capability: read
+  reason: Know the Galerkin solution.

@@ -1,0 +1,47 @@
+id: x.ana.grid.parabola.solution
+kind: solution
+cluster: ana-grid
+status: draft
+title: Three weights, one of them negative
+gist: The parabola gives weights of which one is negative, and that lets a front overshoot.
+body: |-
+  *The answer*
+
+  (a) $\frac{r(1+r)}2v(x-h)+(1-r^2)v(x)-\frac{r(1-r)}2v(x+h)$. (b) $g=1-\mathrm ir\sin\theta-r^2(1-\cos\theta)$. (c) The value is $\frac98$, more than was ever there.
+
+  *The argument*
+
+  *Step 1.* The weights in (a) are right. Seen from $x$ in units of $h$, the parabola has given values at $-1,0,1$, and we want its value at $-r$. By Lagrange's formula the weights are $\frac{(-r)(-r-1)}2=\frac{r(1+r)}2$, then $\frac{(-r+1)(-r-1)}{-1}=1-r^2$, and $\frac{(-r+1)(-r)}2=-\frac{r(1-r)}2$.
+
+  *Step 2.* The factor in (b) is right, and $|g|\le1$. Collect the terms in $\frac{r(1+r)}2e^{-\mathrm i\theta}+(1-r^2)-\frac{r(1-r)}2e^{\mathrm i\theta}$. The part with $r$ gives $-\mathrm ir\sin\theta$ and the part with $r^2$ gives $r^2(\cos\theta-1)$. With $c=\cos\theta$
+  $$|g|^2=\bigl(1-r^2(1-c)\bigr)^2+r^2(1-c^2)=1-r^2(1-r^2)(1-c)^2\le1.$$
+
+  *Step 3.* In (c) the value is $\frac98$. At $0$ the three values are $1,1,0$, so the result is $\frac{r(1+r)}2+1-r^2=1+\frac{r(1-r)}2$. By [[ana.grid.no-order]] a rule that is exact for $1$, $x$ and $x^2$ and has no negative weight only shifts by whole grid points, and $r=\frac12$ is not whole. So one weight is negative. If the weight at the place $x-ih$ is negative, give $v$ the value $0$ there and $1$ elsewhere. As the weights add up to $1$, the result is greater than $1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.grid.parabola
+requires:
+- atom: ana.grid.no-order
+  capability: apply
+  reason: Weights without a sign change cannot be exact for parabolas.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The weights in (a) are right.
+  title: The weights
+- id: s2
+  output: The factor in (b) is right, and $|g|\le1$.
+  title: The factor
+  after:
+  - s1
+- id: s3
+  output: In (c) the value is $\frac98$.
+  title: The front
+  after:
+  - s1

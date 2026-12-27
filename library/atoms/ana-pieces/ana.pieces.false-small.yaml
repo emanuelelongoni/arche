@@ -1,0 +1,17 @@
+id: ana.pieces.false-small
+kind: refuted-claim
+cluster: ana-pieces
+status: draft
+title: Small triangles give the right slopes
+gist: The plane through three nearby points of a smooth surface ought to be nearly the tangent plane.
+body: Let $u$ be an infinitely differentiable function on the plane, let $T_1,T_2,\dots$ be triangles that contain the point
+  $0$ and whose diameters tend to $0$, and let $\ell_i$ be the function of the form $\alpha+\beta\cdot x$ that agrees with
+  $u$ at the corners of $T_i$. Then $\nabla\ell_i\to\nabla u(0)$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pieces.triangle
+  capability: read
+  reason: Know the bound with the sine of the angle.

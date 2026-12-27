@@ -1423,20 +1423,129 @@ One follows the direction for a short time, asks again, and goes on. This leads 
 
 ### When may a grid replace the space?
 
-1. **What must be proved besides exactness?** 1 atoms.
-   - *Missing, statement:* Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence. The principle of uniform boundedness at work.
-2. **How fast must a grid pass on the news?** 1 atoms.
-   - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
-   - *Missing, statement:* An explicit scheme for the transport equation can converge for all smooth initial values only if its domain of dependence contains that of the equation in the limit. The condition of Courant, Friedrichs and Lewy.
-3. **What if one calculates with waves instead of points?** 2 atoms.
+If three things are looked at apart. The calculated value must hear from the places on which the true one depends. One step must be nearly right. And the steps together must not enlarge what they are given, for else a wave that nobody put in takes over. For linear laws the last two are all: a rule that is right in one step gives the right result for every start exactly if it is stable. Each law makes its own demands. What moves at a fixed speed allows a step in time as long as the distance of the grid points divided by the speed. Heat is felt everywhere at once, and so a rule that asks only near neighbours needs steps that are far shorter. On a ring one can also give up the neighbours and calculate with waves. Then a few points are enough for a smooth function, and the only error is that the grid mistakes one wave for another.
+
+*What belongs here.* A reading belongs if a function of the place is replaced by its values at the points of a grid, and if one asks when the result is still right. Steps in time alone belong to *How can a motion be calculated in steps?* Functions put together from pieces, which know something between the grid points too, belong to *How good is the best answer made of simple pieces?* What the true motions do is asked in *How does heat forget, and how does a wave remember?*
+
+1. **How fast must a grid pass on the news?** 2 atoms.
+   - *Answer:* At least as fast as the truth travels. Each step hands a value on to the next few grid points and no further. If the true motion is faster, the calculated value cannot know what it should know, and a finer grid changes nothing. For a shape that moves with a fixed speed the simplest rule reads the new value between two old ones. As long as the place lies between them, the rule is an average, and its error shrinks with the grid. The condition is necessary and not sufficient: a rule may hear enough and still explode.
+   - *Opening:* A hump travels down a river at one metre a second. Every new value in the table is calculated from two old ones, at the same place and one metre upstream, and each line of the table is two seconds later than the one before. After ten seconds the hump is ten metres further, and the table has zeros there. With a finer table the zeros stay.
+   - *Afterwards the reader can* find from which part of the start a calculated value comes
+   - *Afterwards the reader can* decide for which steps a rule cannot converge
+   - *Afterwards the reader can* derive the rule that reads between two points, and its error
+   - *Afterwards the reader can* tell which neighbour must be asked if the river flows the other way
+   - *Needs* [Do many small errors stay small?](#small-steps): The errors of many steps are added up.
+   - *Needs* [How well does a polynomial follow a function?](analysis.md#derivative-first): Taylor's formula, for the error of a chord.
+   - *Helped by* [Is it enough to know how a map changes along the axes?](analysis.md#best-linear): Partial derivatives, to read the equation of the river.
+   - *Leads to* [What must be proved besides exactness?](#grid): A rule that hears enough and explodes. What else must be proved?
+   - *Leads to* [Why does a finer picture of heat take so much longer?](#grid): Heat has no greatest speed. What does this mean for a grid?
+   - *Leads to* [How does a string sound?](analysis.md#heat-wave): The same argument for a string, whose value comes from two places.
+   - *For the writer:* Table with r = 2 and the hump, zeros at the true place for each refinement. With r = 1 the table is exact, with r = 0.8 the hump is lower: 0.77, 0.87, 0.93, 0.96 for 80, 160, 320, 640 points on a ring of length 1, hump of width 0.2, up to the time 0.5 (script). The wrong turn is that a finer grid heals everything. The second one, at the end, is that the condition suffices. Take the rule with both neighbours and let the reader see it explode, without the reason. The paper of 1928 by Courant, Friedrichs and Lewy asked for the existence of solutions, and not for calculations. Problems: x.ana.grid.string.
+2. **What must be proved besides exactness?** 3 atoms.
+   - *Answer:* That the steps do not enlarge what they are given. A single step may be as exact as one likes: if some wave is enlarged in each step by a fixed factor, a trace of it is enough to destroy the result, and rounding always leaves a trace. A rule that is the same everywhere only multiplies each wave by a number, so one can see it at once. For all linear laws, a rule that is nearly right in one step gives the right result for every start exactly if it is stable.
+   - *Opening:* Two people calculate how a sine wave travels, with the same rule on the same grid. One keeps seven digits and the other sixteen. With 100 points both are wrong by 0.05. With 200 points the first one has an error of more than 100, and the other one has 0.025. With 400 points the second one fails too. And yet the rule sends the sine wave itself to the right place, more and more exactly.
+   - *Afterwards the reader can* find the factor by which a rule multiplies a wave, and decide with it whether the rule is stable
+   - *Afterwards the reader can* explain where a wave comes from that nobody put in
+   - *Afterwards the reader can* prove convergence from one step and stability
+   - *Afterwards the reader can* say why an unstable rule fails for some start even without rounding
+   - *Needs* [How fast must a grid pass on the news?](#grid): The rules, and the one that explodes.
+   - *Needs* [Why can a more exact rule give nonsense?](#small-steps): The same discovery for steps in time.
+   - *Needs* [When is a linear map continuous?](analysis.md#operators): The norm of a linear map.
+   - *Helped by* [If each point has its own bound, is there a common one?](topology.md#baire): The principle of uniform boundedness.
+   - *Leads to* [Why does a sharp front blur or ripple?](#grid): Among the stable rules, why is none both sharp and orderly?
+   - *Leads to* [Why does a finer picture of heat take so much longer?](#grid): The same test for heat.
+   - *Leads to* [If each point has its own bound, is there a common one?](topology.md#baire): Why a scheme that is unstable must fail for some start.
+   - *Leads to* [Can a poor guess repair itself?](#numerics): There too powers of a map decide whether errors die out.
+   - *For the writer:* Numbers for r = 1/2 after as many steps as points: 100 points 0.0506 and with single precision 0.052, 200 points 0.0250 and 167, 400 points 0.0124 and with double precision 1350. The factor for the wave with four points to a period is the root of 1.25, about 1.118, and 1.118 to the power 200 is about 5 billion. Say: the corner function fails without any rounding. The circle picture: the factors of a rule as a curve in the plane, against the unit circle. The heart is the telescoping sum. For the converse tell the principle of uniform boundedness and use it.
+3. **Why does a finer picture of heat take so much longer?** 3 atoms.
+   - *Answer:* Because heat has no greatest speed. A rule that asks only near neighbours must take steps in time that become short much faster than the grid becomes fine. For the simplest rule the step may be at most half the square of the distance, for otherwise a place gives away more than it has. If one lets the places exchange heat according to their new temperatures, one has to solve equations in each step, but then no step is too long, and nothing ever becomes hotter than the hottest place before.
+   - *Opening:* A rod is calculated at ten places, and 20 steps are enough. For a picture that is ten times as fine one needs 2000 steps, each with ten times as many places, so a thousand times the work. If one saves and takes only 1700 steps, the numbers are nonsense: a rod that was never warmer than 1 has places with a temperature of 10 to the power 200 and more.
+   - *Afterwards the reader can* carry out steps for heat on a grid, and see them as averages
+   - *Afterwards the reader can* find the longest step that is allowed
+   - *Afterwards the reader can* prove with the hottest place that the implicit step is safe
+   - *Afterwards the reader can* explain why no rule with near neighbours can take steps as long as for a river
+   - *Needs* [How fast must a grid pass on the news?](#grid): The stretch from which a calculated value comes.
+   - *Needs* [Why must some steps be tiny although nothing happens?](#small-steps): The implicit method, and fast motions that are not seen.
+   - *Helped by* [What must be proved besides exactness?](#grid): The factor of a wave.
+   - *Leads to* [How does one walk downhill without zigzagging?](#numerics): In the plane and in space each implicit step is a large system of equations.
+   - *Leads to* [Does the walker on the line come home?](probability.md#walks): With the longest step allowed the rule is the law of a walker who tosses a coin.
+   - *Leads to* [How does heat spread?](analysis.md#heat-wave): The law that the rule follows, and the bell that the walker finds.
+   - *Leads to* [Why is the calculated answer nearly the best one?](#finite-pieces): What remains when the heat has come to rest.
+   - *For the writer:* Rod from 0 to 1 with cold ends. The hot point 100 with s = 0.6 gives 60, -20, 60 and then 76 in the middle. Give the walker. The law with s = 1/2 is the mean of the two neighbours. The proof with the hottest place is the page's treasure, for it works without any formula. The wrong turn is a cleverer rule with near neighbours. The rule of Crank and Nicolson is more exact and can turn a hot point into a cold one: x.ana.grid.hot-point.
+4. **What if one calculates with waves instead of points?** 4 atoms.
+   - *Answer:* Then a derivative is a multiplication, and it is exact for all waves that the grid can tell apart. The only error is that a fast wave has the same values on the grid as a slow one and is taken for it. So everything depends on how much of the function lies in fast waves. For a function that can be continued into the complex plane this falls with each point by a fixed factor, and 33 points give all the digits that a machine has. For a function with a corner one gains hardly anything. The fast Fourier transform makes the change between points and waves cheap.
+   - *Opening:* In a film the wheels of a coach turn backwards. A camera that takes 24 pictures a second cannot tell a wheel that makes 23 turns a second from one that makes one turn backwards. The same happens on every grid. Is this only a nuisance, or can one say exactly what it does?
+   - *Afterwards the reader can* find the slow wave that a fast one is taken for
+   - *Afterwards the reader can* calculate coefficients and values on a small grid
+   - *Afterwards the reader can* bound the error by the waves that are left out
+   - *Afterwards the reader can* decide from the smoothness of a function whether waves pay
+   - *Needs* [When is there a basis of eigenvectors?](linear.md#invariant): A basis in which a map only multiplies.
+   - *Needs* [May one differentiate a limit?](analysis.md#exchange): When a series may be differentiated term by term.
+   - *Helped by* [How much of each wave is in a function?](analysis.md#fourier-series): The share of a wave in a function.
+   - *Helped by* [What does a circle know about its inside?](analysis.md#holomorphic): A path of integration may be moved.
+   - *Leads to* [In which form is a polynomial easiest to multiply?](#algorithms): The fast transform, and what else it is good for.
+   - *Leads to* [How does the error fall when the pieces shrink?](#finite-pieces): If the function has corners, or the region is not a ring, pieces are better.
+   - *Leads to* [What do the shares know about smoothness?](analysis.md#fourier-series): How smoothness shows in the coefficients.
+   - *For the writer:* Derivative of exp(sin x): with 9, 17, 33 points the waves are wrong by 0.005, 0.0000002 and 5e-15, and the differences of neighbours by 0.28, 0.09, 0.024. For the hat |x - pi| the values between the points are wrong by 0.26, 0.13, 0.064, 0.032 for 9, 17, 33, 65 points. Say that N is odd in the theorem. A real wheel has spokes, so the camera confuses more: one spoke is marked.
+5. **Why does a sharp front blur or ripple?** *(tangent)* 1 atoms.
+   - *Answer:* A rule that never makes a higher shape lower than a lower one is an average with weights that are not negative. If it is exact for parabolas, the spread of these weights is zero, and then the rule only shifts by whole grid points. So every rule that is more exact has a negative weight, and with it some front overshoots. The way out is a rule that looks at the shape first, and such a rule is not linear.
+   - *Opening:* A front moves through a table. Read between two points, it becomes a gentle slope. Read from a parabola through three points, it stays steep, but in front of it and behind it there are waves, and some values are higher than any that was ever there. Is there a better parabola?
+   - *Afterwards the reader can* read weights as probabilities, and find their mean and their spread
+   - *Afterwards the reader can* prove that no linear rule is both exact for parabolas and orderly
+   - *Afterwards the reader can* find a front that overshoots, for a given rule
+   - *Needs* [How fast must a grid pass on the news?](#grid): The rule that reads between two points.
+   - *Needs* [What must be proved besides exactness?](#grid): Several rules, and which are stable.
+   - *Leads to* [What does a variance promise?](probability.md#averages-settle): What the spread of a random number says. Here it is zero, and nothing is left to chance.
+   - *Leads to* [When does a smooth solution stop being smooth?](analysis.md#heat-wave): Where fronts come from.
+   - *For the writer:* The proof is three lines and a surprise: a random number whose spread is zero. Show both pictures at the same time. x.ana.grid.parabola is the example to calculate by hand, 9/8.
 
 <a id="finite-pieces"></a>
 
 ### How good is the best answer made of simple pieces?
 
-1. **Why is the calculated answer nearly the best one?** 1 atoms.
-   - *Needs, traced:* [When has one measure a density for another?](analysis.md#averages) · [When does repeating a step lead to a solution?](analysis.md#contraction)
-   - *Missing, statement:* Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace. It turns an equation into a question of approximation.
-2. **How does the error fall when the pieces shrink?** 1 atoms.
-   - *Needs, traced:* [What is a distribution?](analysis.md#distributions)
-   - *Missing, statement:* For piecewise linear functions on triangulations of a convex polygon without thin angles, the energy error for Poisson's equation is at most a constant times the mesh width. The first error estimate of the finite element method.
+Better than one may expect, and one can say so without knowing the true answer. One no longer asks that an equation holds at every place. One asks that it passes certain tests, and one tests only with functions made of the same simple pieces. The answer that one finds is then the nearest one among all functions of this kind, or up to a factor nearly the nearest. So the question about an equation becomes a question about shapes: how well can a smooth surface be covered with flat triangles? The slopes are wrong by about the length of the triangles, as long as none of them is nearly flat. The heights and many other single numbers are far better, since their error is a product of two small errors.
+
+*What belongs here.* A reading belongs if a solution is sought in a space that one has chosen oneself, and if one asks how near one can come. Values on a grid without anything between them belong to *When may a grid replace the space?* The nearest point of a subspace belongs to *How is the best answer found if there is none?* That there is a solution at all in the weak sense belongs to *What can it mean to solve an equation without differentiating?*
+
+1. **Why is the calculated answer nearly the best one?** 4 atoms.
+   - *Answer:* Because the error is invisible to the chosen pieces. The true answer and the calculated one give the same result in every test with these pieces. If the energy belongs to an inner product, this means that the calculated answer is the foot of the perpendicular, so nothing made of the same pieces is nearer. Without such an inner product a factor appears. If something is carried along much more than it spreads, this factor is large, and the calculated answer zigzags.
+   - *Opening:* A rope is held at both ends and carries an even load. Allow only a shape made of two straight pieces with the corner in the middle, and determine the height of the corner from a single equation. One expects a rough answer. The corner lies exactly on the true curve.
+   - *Afterwards the reader can* turn an equation into tests, and tests into a system of linear equations
+   - *Afterwards the reader can* find by hand a calculated solution with one or two corners
+   - *Afterwards the reader can* prove that the calculated answer is the nearest one
+   - *Afterwards the reader can* say when the factor becomes large and what is then seen
+   - *Needs* [How is the shadow of a vector computed?](linear.md#nearest): The foot of the perpendicular, and why it is nearest.
+   - *Needs* [Which areas can be calculated?](analysis.md#riemann-integral): Integration by parts.
+   - *Helped by* [What does a push at one place do everywhere?](analysis.md#two-ends): The shape of a rope under a push.
+   - *Helped by* [Why does a finer picture of heat take so much longer?](#grid): Heat that has come to rest.
+   - *Leads to* [How does the error fall when the pieces shrink?](#finite-pieces): How near is the nearest function made of pieces?
+   - *Leads to* [Why is one number better known than the whole shape?](#finite-pieces): Why were the corners exact?
+   - *Leads to* [How does one walk downhill without zigzagging?](#numerics): The energy is a valley, and the nearest point is its bottom.
+   - *For the writer:* The space is that of the functions with the value 0 at both ends that are integrals of square integrable functions. Say it in one sentence, and give the inner product. The first example has the height 1/8. With uneven corners too all are exact. The layer with 0.01 and ten pieces has values up to 1.6 where the truth stays below 1. The wrong turn is that exact corners are the reason for everything: in the second example they are no longer exact, and what remains is that the error is perpendicular.
+2. **How does the error fall when the pieces shrink?** 2 atoms.
+   - *Answer:* If the triangles are half as large, the slopes are wrong by half, provided that no triangle is nearly flat. It suffices to compare the solution with the surface through its own points over the corners. Along each side the difference of the two is zero at both ends, so its slope stands still somewhere. Two sides that meet at a good angle control all directions. If one angle comes near to 180 degrees, the heights are still right, but the slope of the triangle may be anything.
+   - *Opening:* Cover a smooth hill with flat triangles whose corners lie on the hill. They become smaller and smaller, and the heights become right. One would think that the triangles then lie flat against the hill. Yet they can stand up more and more steeply, like the folds of a paper lantern.
+   - *Afterwards the reader can* find the plane through three points of a surface and its slope
+   - *Afterwards the reader can* bound the slopes on a triangle, and say which triangles are dangerous
+   - *Afterwards the reader can* estimate the error of a calculated solution from the size of the triangles
+   - *Afterwards the reader can* set up the equations on a square with few triangles
+   - *Needs* [Why is the calculated answer nearly the best one?](#finite-pieces): The calculated answer is the nearest one in the energy.
+   - *Needs* [What takes the place of the slope?](analysis.md#best-linear): The derivative in several variables.
+   - *Needs* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first): Rolle's theorem.
+   - *Leads to* [Why is one number better known than the whole shape?](#finite-pieces): Heights are far better known than slopes.
+   - *Leads to* [What if one calculates with waves instead of points?](#grid): On a ring waves are better, if the function is smooth.
+   - *Leads to* [Why are some solutions smoother than anyone asked?](analysis.md#distributions): How smooth is the solution, up to the border?
+   - *For the writer:* The lantern is due to Schwarz. The triangle with the corners (-h, 0), (h, 0), (0, d) on the surface z = x² has the slope h²/d, and d = h² gives 1. Do the bound for functions with a bounded second derivative with the full proof, and tell the general case, because for the even load on a square the second derivatives are not continuous at the corners. The theorem on convex regions is quoted from Grisvard's book, and the page says so. Numbers for the square with diagonals: energy errors 0.140, 0.080, 0.042, 0.021, 0.0105 for 2, 4, 8, 16, 32 squares on a side. The wrong turn is that thin triangles are harmful. A thin triangle with a right angle is harmless.
+3. **Why is one number better known than the whole shape?** 3 atoms.
+   - *Answer:* Because a linear question can be asked with the form itself, by a second function that belongs to the question. The error of the answer is then a product of the error of the solution and the distance of this second function from the pieces. For the value of a rope at one of the corners the second function is itself made of pieces, and the error is zero. For the total volume under a membrane it is the solution itself, so the error is a square, and always on the same side. For the heights as a whole one asks with the error itself.
+   - *Opening:* A membrane over a square is calculated with finer and finer triangles. With each halving of the triangles the slopes become better by the factor two. The volume under the membrane becomes better by the factor four, and it is always too small. Who told the volume to be better than the shape from which it is calculated?
+   - *Afterwards the reader can* find the function that asks a given question
+   - *Afterwards the reader can* prove that the error is a product, and that the volume is too small
+   - *Afterwards the reader can* explain the exact corners of the rope
+   - *Afterwards the reader can* bound a number from both sides
+   - *Needs* [Why is the calculated answer nearly the best one?](#finite-pieces): The error is perpendicular to the pieces.
+   - *Needs* [How does the error fall when the pieces shrink?](#finite-pieces): How the slopes become better.
+   - *Needs* [Which measurements read off the coordinates?](linear.md#dual): A linear question about a vector.
+   - *Helped by* [What does a push at one place do everywhere?](analysis.md#two-ends): The function that asks for a value at one place.
+   - *Leads to* [What is the adjoint of an operator?](linear.md#spectral): The function that asks the question solves the turned round equation.
+   - *For the writer:* Volume 0.0351443, calculated 0.01563, 0.02881, 0.03342, 0.03470, 0.03503 for 2, 4, 8, 16, 32 squares on a side. The errors are the squares of the energy errors of the page before, not only about. A building that is calculated in this way appears too stiff. x.ana.pieces.one-tent encloses the volume between 1/36 and 1/24 without a machine. The function z for the value at a corner is the shape under one push.

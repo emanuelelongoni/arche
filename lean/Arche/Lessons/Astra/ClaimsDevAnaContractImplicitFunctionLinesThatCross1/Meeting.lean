@@ -85,8 +85,9 @@ theorem certificate :
       (hu.mono fun _ h => h.1.le) ?_
     filter_upwards [hu] with e he
     apply le_sqrt_of_sq_le
-    rw [le_div_iff₀ (by positivity), ← he.2]
-    unfold gap
+    rw [le_div_iff₀ (by positivity)]
+    have e0 := he.2
+    unfold gap at e0
     nlinarith [pow_pos he.1 3]
   refine ⟨lim,?_⟩
   have q : Tendsto (fun e => sqrt (3*t₀/(3*t₀+u e))) (𝓝[>] 0) (𝓝 1) := by
@@ -97,7 +98,7 @@ theorem certificate :
   obtain ⟨up,eq⟩ := he
   have ef : e = (u e)^2 * (3*t₀+u e) := by unfold gap at eq; linarith
   have ep : 0 < e := by linarith [show 0 < (u e)^2 * (3*t₀+u e) by positivity]
-  apply (pow_left_inj₀ (by positivity) (by positivity) (by decide : (2:ℕ) ≠ 0)).mp
+  refine (pow_left_inj₀ ?_ ?_ (by decide : (2:ℕ) ≠ 0)).mp ?_ <;> try positivity
   rw [sq_sqrt (by positivity), div_pow, sq_sqrt (by positivity)]
   field_simp
   nlinarith

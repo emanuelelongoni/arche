@@ -6,6 +6,7 @@ commission: the reading "univalence" of the inquiry "proof-objects" in docs/prop
 checks: dev.logic.objects.univalence.strokes-and-digits/checks/
 mathematics: dev.logic.objects.univalence.strokes-and-digits/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

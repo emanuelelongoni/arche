@@ -6,6 +6,7 @@ commission: the reading "what-do-we-choose" of the inquiry "places-for-a-field" 
 checks: dev.fld.embeddings.splitting-unique.no-preferred-root/checks/
 mathematics: dev.fld.embeddings.splitting-unique.no-preferred-root/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.product-basis, capability: apply}

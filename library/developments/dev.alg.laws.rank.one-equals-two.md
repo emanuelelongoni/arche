@@ -6,6 +6,7 @@ commission: the reading "count-the-generators" of the inquiry "laws" in docs/pro
 checks: dev.alg.laws.rank.one-equals-two/checks/
 mathematics: dev.alg.laws.rank.one-equals-two/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

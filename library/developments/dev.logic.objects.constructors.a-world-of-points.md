@@ -6,6 +6,7 @@ commission: the reading "constructors" of the inquiry "proof-objects" in docs/pr
 checks: dev.logic.objects.constructors.a-world-of-points/checks/
 mathematics: dev.logic.objects.constructors.a-world-of-points/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

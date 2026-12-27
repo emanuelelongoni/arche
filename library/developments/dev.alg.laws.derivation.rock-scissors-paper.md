@@ -6,6 +6,7 @@ commission: the reading "what-follows" of the inquiry "laws" in docs/proposals/l
 checks: dev.alg.laws.derivation.rock-scissors-paper/checks/
 mathematics: dev.alg.laws.derivation.rock-scissors-paper/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

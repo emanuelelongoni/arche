@@ -6,6 +6,7 @@ commission: the reading "laws-and-models" of the inquiry "two-orders" in docs/pr
 checks: dev.alg.closure.models-laws.two-lists/checks/
 mathematics: dev.alg.closure.models-laws.two-lists/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

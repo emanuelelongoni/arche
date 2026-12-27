@@ -6,6 +6,7 @@ commission: the reading "why-sums-stay-algebraic" of the inquiry "seen-from-belo
 checks: dev.fld.extensions.algebraic-elements.sum-of-two-roots/checks/
 mathematics: dev.fld.extensions.algebraic-elements.sum-of-two-roots/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.minimal-polynomial, capability: apply}

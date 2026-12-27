@@ -6,6 +6,7 @@ commission: the reading "fits-all-of-these" of the inquiry "two-orders" in docs/
 checks: dev.alg.closure.from-relation.who-speaks-what/checks/
 mathematics: dev.alg.closure.from-relation.who-speaks-what/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

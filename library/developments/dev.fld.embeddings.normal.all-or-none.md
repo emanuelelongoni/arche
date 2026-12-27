@@ -6,6 +6,7 @@ commission: the reading "every-or-none" of the inquiry "places-for-a-field" in d
 checks: dev.fld.embeddings.normal.all-or-none/checks/
 mathematics: dev.fld.embeddings.normal.all-or-none/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.one-root, capability: apply}
   - {atom: fld.embeddings.extend, capability: apply}

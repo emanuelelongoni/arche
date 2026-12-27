@@ -6,6 +6,7 @@ commission: the reading "quantifiers" of the inquiry "sentences" in docs/proposa
 checks: dev.logic.sentences.quantifiers.always-awake/checks/
 mathematics: dev.logic.sentences.quantifiers.always-awake/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

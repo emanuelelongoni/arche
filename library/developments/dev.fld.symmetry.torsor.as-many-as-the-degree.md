@@ -6,6 +6,7 @@ commission: the reading "when-many-enough" of the inquiry "symmetric-extension" 
 checks: dev.fld.symmetry.torsor.as-many-as-the-degree/checks/
 mathematics: dev.fld.symmetry.torsor.as-many-as-the-degree/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.normal, capability: apply}
   - {atom: fld.embeddings.separable, capability: apply}

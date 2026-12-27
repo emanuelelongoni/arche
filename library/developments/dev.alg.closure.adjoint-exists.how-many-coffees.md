@@ -6,6 +6,7 @@ commission: the reading "best-answer" of the inquiry "two-orders" in docs/propos
 checks: dev.alg.closure.adjoint-exists.how-many-coffees/checks/
 mathematics: dev.alg.closure.adjoint-exists.how-many-coffees/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "words-with-values" of the inquiry "laws" in docs/propos
 checks: dev.alg.laws.unique-reading.open-places/checks/
 mathematics: dev.alg.laws.unique-reading.open-places/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

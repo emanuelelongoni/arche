@@ -6,6 +6,7 @@ commission: the reading "seen-from-itself" of the inquiry "symmetric-extension" 
 checks: dev.fld.symmetry.tensor.one-coordinate-each/checks/
 mathematics: dev.fld.symmetry.tensor.one-coordinate-each/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: lin.tensor.universal, capability: apply}
   - {atom: fld.symmetry.torsor, capability: apply}

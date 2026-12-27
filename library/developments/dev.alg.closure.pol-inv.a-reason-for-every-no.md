@@ -6,6 +6,7 @@ commission: the reading "operations-and-relations" of the inquiry "two-orders" i
 checks: dev.alg.closure.pol-inv.a-reason-for-every-no/checks/
 mathematics: dev.alg.closure.pol-inv.a-reason-for-every-no/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

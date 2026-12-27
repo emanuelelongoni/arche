@@ -6,6 +6,7 @@ commission: the reading "smallest-pieces" of the inquiry "structures" in docs/pr
 checks: dev.alg.structures.distributive.eight-cases/checks/
 mathematics: dev.alg.structures.distributive.eight-cases/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

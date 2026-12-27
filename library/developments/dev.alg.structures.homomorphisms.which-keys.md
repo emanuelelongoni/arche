@@ -6,6 +6,7 @@ commission: the reading "named-operations" of the inquiry "structures" in docs/p
 checks: dev.alg.structures.homomorphisms.which-keys/checks/
 mathematics: dev.alg.structures.homomorphisms.which-keys/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "evidence" of the inquiry "proof-objects" in docs/propos
 checks: dev.logic.objects.evidence.name-the-numbers/checks/
 mathematics: dev.logic.objects.evidence.name-the-numbers/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "nothing-equal-without-reason" of the inquiry "laws" in 
 checks: dev.alg.laws.free-unique.nothing-equal-without-reason/checks/
 mathematics: dev.alg.laws.free-unique.nothing-equal-without-reason/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

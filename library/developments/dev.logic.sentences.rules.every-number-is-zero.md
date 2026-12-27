@@ -6,6 +6,7 @@ commission: the reading "rules" of the inquiry "sentences" in docs/proposals/lev
 checks: dev.logic.sentences.rules.every-number-is-zero/checks/
 mathematics: dev.logic.sentences.rules.every-number-is-zero/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

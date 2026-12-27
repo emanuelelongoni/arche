@@ -6,6 +6,7 @@ commission: the reading "how-many-places" of the inquiry "places-for-a-field" in
 checks: dev.fld.embeddings.count.consistent-choices/checks/
 mathematics: dev.fld.embeddings.count.consistent-choices/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.one-root, capability: apply}
   - {atom: fld.embeddings.extend, capability: apply}

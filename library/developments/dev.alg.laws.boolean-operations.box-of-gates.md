@@ -6,6 +6,7 @@ commission: the reading "compose-from-few" of the inquiry "laws" in docs/proposa
 checks: dev.alg.laws.boolean-operations.box-of-gates/checks/
 mathematics: dev.alg.laws.boolean-operations.box-of-gates/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

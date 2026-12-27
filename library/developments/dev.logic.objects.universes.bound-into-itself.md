@@ -6,6 +6,7 @@ commission: the reading "universes" of the inquiry "proof-objects" in docs/propo
 checks: dev.logic.objects.universes.bound-into-itself/checks/
 mathematics: dev.logic.objects.universes.bound-into-itself/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

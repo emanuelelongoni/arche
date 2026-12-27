@@ -6,6 +6,7 @@ commission: the reading "once-for-all" of the inquiry "structures" in docs/propo
 checks: dev.alg.structures.first.once-for-all/checks/
 mathematics: dev.alg.structures.first.once-for-all/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

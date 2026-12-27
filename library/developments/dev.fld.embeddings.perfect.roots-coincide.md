@@ -6,6 +6,7 @@ commission: the reading "when-do-roots-coincide" of the inquiry "places-for-a-fi
 checks: dev.fld.embeddings.perfect.roots-coincide/checks/
 mathematics: dev.fld.embeddings.perfect.roots-coincide/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: fld.embeddings.count, capability: apply}
   - {atom: fld.embeddings.separable, capability: apply}

@@ -6,6 +6,7 @@ commission: the reading "language" of the inquiry "sentences" in docs/proposals/
 checks: dev.logic.sentences.truth.square-is-two/checks/
 mathematics: dev.logic.sentences.truth.square-is-two/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

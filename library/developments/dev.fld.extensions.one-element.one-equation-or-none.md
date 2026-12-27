@@ -6,6 +6,7 @@ commission: the reading "one-equation-or-none" of the inquiry "seen-from-below" 
 checks: dev.fld.extensions.one-element.one-equation-or-none/checks/
 mathematics: dev.fld.extensions.one-element.one-equation-or-none/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: fld.extensions.finite-domain, capability: apply}
   - {atom: fld.extensions.product-basis, capability: apply}

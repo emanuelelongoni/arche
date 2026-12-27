@@ -6,6 +6,7 @@ commission: the reading "classes-that-calculate" of the inquiry "structures" in 
 checks: dev.alg.structures.quotient.what-one-may-forget/checks/
 mathematics: dev.alg.structures.quotient.what-one-may-forget/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

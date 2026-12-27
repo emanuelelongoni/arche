@@ -6,6 +6,7 @@ commission: the reading "what-remains" of the inquiry "symmetric-extension" in d
 checks: dev.fld.symmetry.larger-base.what-is-left/checks/
 mathematics: dev.fld.symmetry.larger-base.what-is-left/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.galois.group, capability: apply}
   - {atom: fld.symmetry.torsor, capability: apply}

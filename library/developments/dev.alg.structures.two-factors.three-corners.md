@@ -6,6 +6,7 @@ commission: the reading "two-quotients" of the inquiry "structures" in docs/prop
 checks: dev.alg.structures.two-factors.three-corners/checks/
 mathematics: dev.alg.structures.two-factors.three-corners/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

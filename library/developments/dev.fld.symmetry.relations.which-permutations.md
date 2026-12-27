@@ -6,6 +6,7 @@ commission: the reading "what-may-roots-do" of the inquiry "symmetric-extension"
 checks: dev.fld.symmetry.relations.which-permutations/checks/
 mathematics: dev.fld.symmetry.relations.which-permutations/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.normal, capability: apply}
   - {atom: fld.embeddings.count, capability: apply}

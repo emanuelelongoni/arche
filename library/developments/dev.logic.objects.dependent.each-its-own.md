@@ -6,6 +6,7 @@ commission: the reading "dependent" of the inquiry "proof-objects" in docs/propo
 checks: dev.logic.objects.dependent.each-its-own/checks/
 mathematics: dev.logic.objects.dependent.each-its-own/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

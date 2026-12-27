@@ -6,6 +6,7 @@ commission: the reading "what-is-seen" of the inquiry "sentences" in docs/propos
 checks: dev.logic.sentences.symmetry.which-hand/checks/
 mathematics: dev.logic.sentences.symmetry.which-hand/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

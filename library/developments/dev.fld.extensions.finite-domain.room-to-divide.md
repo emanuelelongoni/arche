@@ -6,6 +6,7 @@ commission: the reading "a-space-with-a-product" of the inquiry "seen-from-below
 checks: dev.fld.extensions.finite-domain.room-to-divide/checks/
 mathematics: dev.fld.extensions.finite-domain.room-to-divide/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: lin.coords.basis, capability: apply}
   - {atom: lin.dimension.injective-iff-surjective, capability: state}

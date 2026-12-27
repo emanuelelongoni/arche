@@ -6,6 +6,7 @@ commission: the reading "true-or-false" of the inquiry "sentences" in docs/propo
 checks: dev.logic.sentences.values.four-cards/checks/
 mathematics: dev.logic.sentences.values.four-cards/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

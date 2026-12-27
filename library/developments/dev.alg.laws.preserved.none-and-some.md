@@ -6,6 +6,7 @@ commission: the reading "what-a-law-survives" of the inquiry "laws" in docs/prop
 checks: dev.alg.laws.preserved.none-and-some/checks/
 mathematics: dev.alg.laws.preserved.none-and-some/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

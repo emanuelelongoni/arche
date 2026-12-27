@@ -6,6 +6,7 @@ commission: the reading "identity" of the inquiry "proof-objects" in docs/propos
 checks: dev.logic.objects.identity.finger-on-the-corner/checks/
 mathematics: dev.logic.objects.identity.finger-on-the-corner/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

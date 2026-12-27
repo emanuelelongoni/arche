@@ -147,12 +147,15 @@ import Arche.Lessons.Astra.ClaimsDevAnaDerivMeanValueTwoCameras1.Slope
 import Arche.Lessons.Astra.ClaimsDevAnaDerivNewtonWhatWasDropped1.Iteration
 import Arche.Lessons.Astra.ClaimsDevAnaDerivSignUnderYourFeet1.Slopes
 import Arche.Lessons.Astra.ClaimsDevAnaDerivSignUnderYourFeet1.Velocity
+import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder
+import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Bounds
+import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Moving
+import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Rational
 import Arche.Lessons.Astra.ClaimsDevAnaExchangeDerivativeStairsAndDiagonal1.Waves
 import Arche.Lessons.Astra.ClaimsDevAnaExchangeDerivativeStairsAndDiagonal1.Way
 import Arche.Lessons.Astra.ClaimsDevAnaExchangeDoubleSumCoinsAndDebts1.Game
 import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Jug
 import Arche.Lessons.Astra.ClaimsDevAnaExchangeLimitsSyrupAndWater1.Tent
-import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer

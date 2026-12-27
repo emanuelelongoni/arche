@@ -177,8 +177,10 @@
     (2) If t0 lies strictly between a and x, and f^(n+1) is positive on one side of t0 near t0 and negative on the other, then E has at t0 a
     strict local maximum or minimum. (3) If f^(n+1) is 0 everywhere strictly between a and x, then E is 0 from a to x.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre2/Moving.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Moving.certificate
+    scope: "All three conclusions on any open interval in either direction. A fixed weak sign gives nonincreasing absolute error toward x, opposite strict signs near an interior centre give a strict local extremum, and vanishing gives zero error on the closed segment."
 - id: m12
   place: '''When the polynomials never arrive'', the tool, the sine and e^x'
   claim: >
@@ -186,8 +188,10 @@
     <= |x|^(n+2)/(n+2)!. |e^x - T_n(x)| <= max(1, e^x) |x|^(n+1)/(n+1)!. Let b_n be one of these two bounds (for the sine the better one for odd n).
     For fixed x it goes to 0, and if b_(n+1) <= b_n and b_(n+2) <= b_n, then b_(m+1) <= b_m for all m >= n.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre2/Bounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Bounds.certificate
+    scope: "Both Taylor error bounds at every real x and natural degree, including the sharper sine estimate for odd degrees. Proves convergence to zero and the stated two-comparison test for both bound sequences. The sine index is n + 1 + n % 2."
 - id: m13
   place: '''When the polynomials never arrive'', the tool, 1/(1 + x^2)'
   claim: >
@@ -195,5 +199,7 @@
     1 - x^2 + x^4 - ... + (-1)^m x^(2m), and their error at x is (-1)^(m+1) x^(2m+2)/(1 + x^2). So T_n(x) goes to f(x) for |x| < 1. For |x| = 1 the error
     has the size 1/2 for every n. For |x| > 1 its size grows beyond every bound.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre2/Rational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Rational.certificate
+    scope: "Smoothness on the real line, both Taylor polynomials and signed errors for every m and x, convergence for absolute x below one, constant absolute error one half at the endpoints and divergence of absolute error to infinity beyond them through all degrees."

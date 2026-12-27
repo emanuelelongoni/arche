@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.SolvableSupersolvableGroups1.Largest
 import Mathlib
 import Arche.Lessons.Solvable.SupersolvableChiefFactors
 import Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Find
@@ -104,5 +105,52 @@ private lemma piece (h : IsSupersolvable G) {p a b : ℕ} (hp : p.Prime)
     rw [e,pow_succ] at eq
     obtain ⟨Q,n,q,c⟩ := ih (j+1) (Nat.eq_of_mul_eq_mul_right hp.pos eq) (by omega)
     exact ⟨Q,n,q.trans down,c⟩
+
+theorem byTower
+    (G : Type u) [Group G] [Finite G] (h : IsSupersolvable G)
+    (d : ℕ) (hd : d ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = d := by
+  induction eq : Nat.card G using Nat.strong_induction_on generalizing G d with
+  | _ n ih =>
+    subst n
+    by_cases ht : Nat.card G = 1
+    · rw [ht,Nat.dvd_one] at hd
+      exact ⟨⊥,by rw [card_bot,hd]⟩
+    obtain ⟨r,hr,dr⟩ := Nat.exists_prime_and_dvd ht
+    let M := (Nat.card G).primeFactors
+    have hM : M.Nonempty := ⟨r,Nat.mem_primeFactors.mpr ⟨hr,dr,Nat.card_pos.ne'⟩⟩
+    let p := M.max' hM
+    obtain ⟨hp,dp,_⟩ := Nat.mem_primeFactors.mp (M.max'_mem hM)
+    have : Fact p.Prime := ⟨hp⟩
+    let P : Sylow p G := default
+    have normal : P.Normal := Largest.normal G h p dp (fun q hq dq =>
+      M.le_max' q (Nat.mem_primeFactors.mpr ⟨hq,dq,Nat.card_pos.ne'⟩)) P
+    let N := (P : Subgroup G)
+    obtain ⟨a,ha⟩ := P.isPGroup.exists_card_eq
+    have split := (Nat.gcd_mul_gcd_eq_iff_dvd_mul_of_coprime (x := d)
+      P.card_coprime_index).mpr (N.card_mul_index.symm ▸ hd)
+    obtain ⟨b,hb,part⟩ := (Nat.dvd_prime_pow hp).mp
+      ((Nat.gcd_dvd_right d (Nat.card N)).trans ha.dvd)
+    let e := Nat.gcd d N.index
+    have de : e ∣ Nat.card (G ⧸ N) := Nat.gcd_dvd_right _ _
+    have cop : Nat.Coprime (Nat.card N) e :=
+      P.card_coprime_index.coprime_dvd_right (Nat.gcd_dvd_right _ _)
+    have prod : p^b * e = d := by rw [← part]; exact split
+    obtain ⟨H,hH⟩ := ih _ (smaller N (P.ne_bot_of_dvd_card dp)) (G ⧸ N)
+      (isSupersolvable_of_surjective h _ (mk'_surjective N)) e de rfl
+    obtain ⟨K,_,hK,card,idx⟩ := liftOrder N H hH
+    obtain ⟨L,hL⟩ := exists_right_complement'_of_coprime (N := N.subgroupOf K)
+      (by rwa [card,idx])
+    have cl : Nat.card L = e := by
+      have ce := hL.card_mul_card
+      rw [card,hK] at ce
+      exact Nat.eq_of_mul_eq_mul_left Nat.card_pos ce
+    obtain ⟨Q,n,q,c⟩ := piece (isSupersolvable_subgroup h K) hp (N.subgroupOf K)
+      (card.trans ha) hb
+    have co : Nat.Coprime (Nat.card L) (Nat.card Q) := by
+      rw [cl]
+      exact cop.symm.coprime_dvd_right ((card_dvd_of_le q).trans card.dvd)
+    refine ⟨(L ⊔ Q).map K.subtype,?_⟩
+    rw [card_map_of_injective K.subtype_injective,
+      card_sup_of_inf_eq_bot (inf_eq_bot_of_coprime_card co),cl,c,mul_comm,prod]
 
 end Arche.Lessons.Astra.SolvableSupersolvableGroups1.Orders

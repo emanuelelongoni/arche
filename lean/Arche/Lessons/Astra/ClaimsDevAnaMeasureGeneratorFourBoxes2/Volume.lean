@@ -6,7 +6,7 @@ namespace Arche.Lessons.Astra.ClaimsDevAnaMeasureGeneratorFourBoxes2.Volume
 
 private theorem diag : volume {p : ℝ × ℝ | p.2 = p.1} = 0 := by
   rw [volume_eq_prod, prod_apply (measurableSet_eq_fun measurable_snd measurable_fst)]
-  simp [preimage, Set.setOf_eq_eq_singleton]
+  simp [preimage]
 
 private theorem tri : volume {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ p.1 ∧ p.1 ≤ 1} * 2 = 1 := by
   let S := {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ p.1 ∧ p.1 ≤ 1}
@@ -22,7 +22,7 @@ private theorem tri : volume {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ p.1 ∧ p.1
     simp [S, mem_Icc]
     grind
   change volume S * 2 = _
-  rw [mul_two, ← hs, ← measure_union₀ hd (hm.preimage measurable_swap).nullMeasurableSet, hu,
+  rw [mul_two, ← congrArg (volume S + ·) hs, ← measure_union₀' hm.nullMeasurableSet hd, hu,
     volume_eq_prod, prod_prod]
   norm_num [Real.volume_Icc]
 
@@ -32,7 +32,7 @@ theorem find_the_factor (μ : Measure (ℝ × ℝ)) [μ.IsAddLeftInvariant]
     μ {p | 0 ≤ p.2 ∧ p.2 ≤ p.1 ∧ p.1 ≤ 1} = 1 ∧
     μ {p | p.2 = p.1} = 0 ∧
     9 * μ (Ico 0 (1/3) ×ˢ Ico 0 (1/3)) = 2 := by
-  haveI : IsLocallyFiniteMeasure μ := by
+  have : IsLocallyFiniteMeasure μ := by
     constructor
     intro p
     let a : ℝ × ℝ := (1,1) - p
@@ -43,20 +43,58 @@ theorem find_the_factor (μ : Measure (ℝ × ℝ)) [μ.IsAddLeftInvariant]
       exact prod_mem_nhds (Ico_mem_nhds (by norm_num) (by norm_num))
         (Ico_mem_nhds (by norm_num) (by norm_num))
     · rw [measure_preimage_add, h]; norm_num
-  have hs := isAddLeftInvariant_eq_smul μ volume
-  conv_lhs at h => rw [hs, Measure.smul_apply, ENNReal.smul_def, volume_eq_prod, prod_prod]
+  obtain ⟨c,hc⟩ : ∃ c : ℝ≥0∞, μ = c • volume :=
+    ⟨↑(μ.addHaarScalarFactor volume), isAddLeftInvariant_eq_smul μ volume⟩
+  rw [hc, smul_apply, smul_eq_mul, volume_eq_prod, prod_prod] at h
   norm_num [Real.volume_Ico] at h
-  rw [hs]
-  simp only [Measure.smul_apply, ENNReal.smul_def]
-  trace_state
+  have hc' : c = 2 := by
+    apply (ENNReal.mul_left_inj (c := 6) (by norm_num) (by norm_num)).mp
+    rw [h]; norm_num
+  rw [hc, hc']
+  simp only [smul_apply, smul_eq_mul, diag, mul_zero]
+  refine ⟨?_, (mul_comm _ _).trans tri, trivial, ?_⟩
+  · rw [volume_eq_prod, prod_prod]
+    norm_num [Real.volume_Ico]
+  · rw [volume_eq_prod, prod_prod, Real.volume_Ico, sub_zero]
+    apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)).mp
+    norm_num
 
-#check generalized_tube_lemma
-#check exists_rat_near
-#check Rat.denseRange_cast
-#check Measure.ext_of_isOpen
-#check Measure.ext_of_isOpen_eq
-#check Measure.map_count_apply
-#check Measure.count_preimage
-#check Measure.map_map
-#check Measure.count_singleton
+def Fixed (μ : Measure ℝ) (a : ℝ) :=
+  ∀ s : Set ℝ, MeasurableSet s → μ ((fun x => a + x) ⁻¹' s) = μ s
+
+private theorem rational (μ : Measure ℝ) (h : ∀ q : ℚ, Fixed μ q)
+    (hu : μ (Ico 0 1) = 5) : μ = (5 : ℝ≥0∞) • volume := by
+  have : IsLocallyFiniteMeasure μ := by
+    constructor
+    intro x
+    obtain ⟨q,hq,hq'⟩ := exists_rat_btwn (show -x < 1-x by linarith)
+    refine ⟨(fun t => (q:ℝ) + t) ⁻¹' Ico 0 1, ?_, ?_⟩
+    · apply (continuous_const.add continuous_id).continuousAt.preimage_mem_nhds
+      exact Ico_mem_nhds (show 0 < (q:ℝ) + x by linarith) (by change (q:ℝ) + x < 1; linarith)
+    · rw [h q _ measurableSet_Ico, hu]; norm_num
+  have le (a : ℝ) (s : Set ℝ) (hs : MeasurableSet s) :
+      μ ((fun x => a + x) ⁻¹' s) ≤ μ s := by
+    rw [(hs.preimage (measurable_const.add measurable_id)).measure_eq_iSup_isCompact μ,
+      s.measure_eq_iInf_isOpen μ]
+    refine iSup_le fun K => iSup_le fun hk => iSup_le fun hK =>
+      le_iInf fun U => le_iInf fun hu' => le_iInf fun hU => ?_
+    obtain ⟨V,W,hV,_,ha,hW,hVW⟩ := generalized_tube_lemma
+      (isCompact_singleton (x := a)) hK (hU.preimage (continuous_fst.add continuous_snd))
+      (by rintro ⟨b,x⟩ ⟨hb,hx⟩; obtain rfl : b = a := hb; exact hu' (hk hx))
+    obtain ⟨q,hq⟩ := Rat.denseRange_cast.exists_mem_open hV ⟨a,ha rfl⟩
+    rw [← h q U hU.measurableSet]
+    exact measure_mono fun x hx => hVW (show ((q:ℝ),x) ∈ V ×ˢ W from ⟨hq,hW hx⟩)
+  have : μ.IsAddLeftInvariant := by
+    constructor
+    intro a
+    ext s hs
+    rw [Measure.map_apply (measurable_const.add measurable_id) hs]
+    refine le_antisymm (le a s hs) ?_
+    simpa [preimage_preimage, Function.comp_def] using le (-a)
+      ((fun x => a + x) ⁻¹' s) (hs.preimage (measurable_const.add measurable_id))
+  obtain ⟨c,hc⟩ : ∃ c : ℝ≥0∞, μ = c • volume :=
+    ⟨↑(μ.addHaarScalarFactor volume), isAddLeftInvariant_eq_smul μ volume⟩
+  rw [hc, smul_apply, smul_eq_mul] at hu
+  norm_num [Real.volume_Ico] at hu
+  rw [hc, hu]
 

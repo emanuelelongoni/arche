@@ -11,7 +11,6 @@ Opened on 27 December 2026. Mostly surveys and encyclopedias. Of the originals o
 | Cantor 1891, the letters m and w | [Cantor's diagonal argument](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument) |
 | Cantor 1874, algebraic numbers, Liouville before him | [Cantor's first article](https://en.wikipedia.org/wiki/Cantor%27s_first_set_theory_article) |
 | Russell about 1901, the letter to Frege of June 1902 | [Stanford Encyclopedia](https://plato.stanford.edu/entries/russell-paradox/) |
-| du Bois-Reymond 1875 | [Wikipedia](https://en.wikipedia.org/wiki/Paul_du_Bois-Reymond). A handout seen only as a search result says 1873 |
 | Turing 1936, the diagonal that is stuck at its own number | [Stanford Encyclopedia](https://plato.stanford.edu/entries/turing-machine/) |
 | Machines with one to four states, 745 states, Antihydra | [Busy beaver](https://en.wikipedia.org/wiki/Busy_beaver), [tables of the machines](https://wiki.bbchallenge.org/wiki/Champions), [Antihydra](https://wiki.bbchallenge.org/wiki/Antihydra) |
 | Five states, 47176870 steps | [The bbchallenge collaboration](https://arxiv.org/abs/2509.12337) |
@@ -21,7 +20,7 @@ Opened on 27 December 2026. Mostly surveys and encyclopedias. Of the originals o
 | Gödel 1931, Rosser 1936, Matiyasevich 1970, Tarski's complete theory | [Stanford Encyclopedia](https://plato.stanford.edu/entries/goedel-incompleteness/) |
 | Henkin 1952, Löb three years later, the three laws | [Stanford Encyclopedia](https://plato.stanford.edu/entries/logic-provability/) |
 | Players that read each other, 2014 | [Barasz, Christiano and others](https://arxiv.org/abs/1401.5577), Theorem 3.1. "Lenient" is ours |
-| No space names all maps to the bar | [McCallum](https://arxiv.org/abs/2005.01563). Only the abstract was opened |
+| No space names all maps to the bar | [McCallum](https://arxiv.org/abs/2005.01563). Abstract and introduction were read, not the proof |
 | Hypergame, Zwicker | [Hypergame](https://en.wikipedia.org/wiki/Hypergame) |
 | Berry and Chaitin | [Berry paradox](https://en.wikipedia.org/wiki/Berry_paradox) |
 
@@ -45,7 +44,7 @@ These have an atom in the library. Each has still to be compared with the senten
 
 The text does not ask that a theory contain arithmetic. It asks that the theory prove of each finished run how it ended, and that it did not end otherwise. Rosser's theorem is then proved with the program that would fill the gaps with 0 and 1, not with Rosser's sentence.
 
-Without an atom, as far as a search shows: a number that solves no equation, by the diagonal, the staircase that overtakes a list, the set of safe elements, the players Fair and Lenient, the players that nobody beats, the dial and the bar.
+Without an atom, as far as a search shows: a number that solves no equation, by the diagonal, the set of safe elements, the players Fair and Lenient, the players that nobody beats, the dial and the bar.
 
 ## On trust
 

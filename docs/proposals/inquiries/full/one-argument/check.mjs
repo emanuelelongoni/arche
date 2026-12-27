@@ -42,13 +42,6 @@ for (let list of Object.values(X.lists))
     assert.equal(list(0, 7), d(7));
   }
 
-// the staircase
-{
-  const f = [(n) => n * n, (n) => 2 ** n, (n) => n ** n, (n) => 100 * n];
-  const F = (k, n) => f[(k - 1) % 4](n) + k, g = (n) => Math.max(...Array.from({ length: n }, (_, i) => F(i + 1, n))) + 1;
-  for (let k = 1; k < 12; k++) for (let n = k; n < 14; n++) assert(g(n) > F(k, n));
-}
-
 // the eight programs
 const table = X.programs.map((p, e) => Array.from({ length: 8 }, (_, n) => X.run(e, n, 1e6)));
 X.programs.forEach((p, e) => table[e].forEach((c, n) => assert.equal(!c, !!(p.unknown || p.never?.(n)), `program ${e} on ${n}`)));

@@ -31,7 +31,7 @@ The other twenty-four cells have nothing to do with it. Only the crossing counts
 
 ## One line
 
-The square may have five rows or five thousand, or endlessly many. In place of digits there may be anything at all. We need only that the rows and the columns have the same names, so that there is a diagonal.
+The square may have endlessly many rows, and in place of digits there may be anything at all. We need only that the rows and the columns have the same names, so that there is a diagonal.
 
 :::law The crossing
 Let $T$ and $K$ be sets. Let a table have a row and a column for each $t$ in $T$, with the entry $r(a, b)$ from $K$ in the row $a$ and the column $b$. Let $j$ be a map from $K$ to $K$. The *changed diagonal* is the row $d$ with
@@ -42,21 +42,7 @@ $$d(b) = j(r(b, b)) \quad \text{for all } b .$$
 
 *Proof.* Let $d$ be the row $a$. Then $r(a, b) = j(r(b, b))$ for all $b$, and for $b = a$ this says $r(a, a) = j(r(a, a))$. That is the first part, and the second says the same thing. $\square$
 
-There is hardly a shorter proof in mathematics. Read in one direction, it finds something that is *missing*. Read in the other, it finds something that *stays as it is*. With $9 - x$ a row was missing. With $2x + 3$ a digit was found that nobody had shown.
-
-:::try digits
-Somebody uses the last digit of $ax + b$, with two digits $a$ and $b$ of their choice. For which $a$ and $b$ can you name the digit at the crossing? For which is there no such square at all?
-+++ A hint
-The digit $x$ at the crossing satisfies $x = ax + b$ up to a multiple of $10$. So $(a - 1)x + b$ ends in $0$.
-+++ Another hint
-When $x$ runs through $0, 1, \dots, 9$, does $(a-1)x$ end in ten different digits? For $a - 1 = 3$ it does. For $a - 1 = 2$ it ends only in even digits.
-+++ Ours
-You can name the digit if exactly one $x$ fits. That is so if the numbers $(a-1)x$ end in ten different digits, which happens when $a - 1$ is $-1$, $1$, $3$ or $7$. So $a$ is $0$, $2$, $4$ or $8$, and $b$ is anything.
-
-For $a = 1$ the change is $x + b$. Every digit fits if $b = 0$, and otherwise none does. For $a = 3, 5, 7, 9$ the number $a - 1$ is even, and no digit fits if $b$ is odd. For $a = 6$ the number $5x$ ends in $0$ or $5$, so no digit fits unless $b$ is $0$ or $5$. In these cases there is no square.
-
-In the remaining cases several digits fit, and one cannot say which of them it is. If some digit $s$ fits, there is always a square: write $s$ in every cell.
-:::
+Read in one direction, it finds something that is *missing*. Read in the other, it finds something that *stays as it is*. With $9 - x$ a row was missing. With $2x + 3$ a digit was found that nobody had shown.
 
 :::try enough
 The second part of the law says when the new row must be missing. Does the converse hold? If $j$ leaves some entry as it is, must the new row be in the table?
@@ -66,7 +52,7 @@ No. Take the square in which every digit is $0$, and let $j$ leave the $2$ as it
 
 ## What a full list would need
 
-A square is a small thing. But a table is a *list of rows*, and people make lists in order to have everything of some kind in one place: all words, all species, all prime numbers. Suppose that somebody has made a list on which there is *every* row that can be formed with entries from $K$. Then the changed diagonal is on it too, whatever $j$ is. So every map from $K$ to $K$ would have to leave something as it is.
+A table is a *list of rows*, and people make lists in order to have everything of some kind in one place: all words, all species, all prime numbers. Suppose that somebody has made a list on which there is *every* row that can be formed with entries from $K$. Then the changed diagonal is on it too, whatever $j$ is. So every map from $K$ to $K$ would have to leave something as it is.
 
 As soon as $K$ has two different elements $c$ and $c'$, some map does not: send $c$ to $c'$, and everything else to $c$. So a table that has a row for each name can never contain all rows.
 
@@ -81,10 +67,10 @@ A first answer, however rough. **Can a list be complete?**
 
 Let the list be endless. It has a first entry, a second one, a third one, and so on, and it is complete if each thing of the kind comes at *some* place, even if it is a late one.
 
-Such lists can do more than one expects. The fractions between $0$ and $1$ lie so close together that between any two there is another one, and yet they can be listed, by the size of the denominator:
+The fractions between $0$ and $1$ lie so close together that between any two there is another one, and yet they can be listed, by the size of the denominator:
 $$\tfrac12,\ \tfrac13,\ \tfrac23,\ \tfrac14,\ \tfrac34,\ \tfrac15,\ \tfrac25,\ \tfrac35,\ \tfrac45,\ \tfrac16,\ \dots$$
 
-One can go much further. Take an alphabet with finitely many signs: letters, digits, the space, whatever a keyboard has. There are finitely many texts with one sign, finitely many with two signs, and so on. List them by their length, and those of the same length by the alphabet. *On this list is every text*: every book, every letter, every proof, every program, also those that nobody has written yet. If something can be written down, it has a number.
+One can go much further. Take an alphabet with finitely many signs: letters, digits, the space, whatever a keyboard has. There are finitely many texts with one sign, finitely many with two signs, and so on. List them by their length, and those of the same length by the alphabet. *On this list is every text*: every book, every letter, every proof, every program, also those that nobody has written yet.
 
 Can there be anything that is on no list?
 
@@ -106,7 +92,7 @@ With the new row at the top it is another list, with another diagonal. The theor
 
 Let $d_1$ be missing from the list $L$, let $d_2$ be missing from the list with $d_1$ on top, and so on. All of them together can again be written on one list: first $d_1$, then the first row of $L$, then $d_2$, then the second row of $L$, and so on. It is a list. So a row is missing from it.
 
-The missing row is not a mistake that somebody has made and that could be repaired. It is made from the list itself, whatever the list is.
+The missing row is not a mistake that could be repaired. It is made from the list itself, whatever the list is.
 :::
 
 Georg Cantor published this argument in 1891, with the letters $m$ and $w$ in place of $0$ and $1$.
@@ -120,7 +106,7 @@ Why $0.999\dots$ is $1$, and what a number with endless digits is in the first p
 :::
 
 :::try fractions
-Something seems to be wrong here. Go down the diagonal of the list of all *fractions*, written as decimals, and change it by this rule. The new number is not on the list. So the fractions cannot be listed. But we have listed them! Where is the mistake?
+Go down the diagonal of the list of all *fractions*, written as decimals, and change it by this rule. The new number is not on the list. So the fractions cannot be listed. But we have listed them! Where is the mistake?
 +++ A hint
 Which sentence of this argument is true, and which one does not follow from it?
 +++ Ours
@@ -147,11 +133,11 @@ An equation of this kind is a text with finitely many signs, so the equations ca
 For a single equation, one can calculate how many solutions there are and as many digits of them as one wants. So for the $n$th digit of the new number one has to do a finite amount of work.
 :::
 
-Cantor published this conclusion in 1874, long before his diagonal. He used intervals that become smaller and smaller. Joseph Liouville had found such numbers before him, by another way. Here one obtains them without knowing anything about them. Nearly every number is of this kind, in the sense that the others fit on a list.
+Cantor published this conclusion in 1874, long before his diagonal. Joseph Liouville had found such numbers before him, by another way. Nearly every number is of this kind, in the sense that the others fit on a list.
 
 ## Sets that nobody has
 
-In the proof the names of the rows were $1, 2, 3, \dots$, but the crossing does not ask for that. Let $A$ be any set, and let each $a$ in $A$ be given a subset $S_a$ of $A$. For example, let $A$ be the people of a town, and let $S_a$ be the set of those whom $a$ knows by name. Is every set of people $S_a$ for some $a$?
+In the proof the names of the rows were $1, 2, 3, \dots$, but the crossing does not ask for that. Let $A$ be any set, and let each $a$ in $A$ be given a subset $S_a$ of $A$. Is every subset of $A$ among them?
 
 :::law Cantor's theorem for sets
 Let a subset $S_a$ of $A$ be given for every $a$ in $A$. Then some subset of $A$ is none of the $S_a$, namely the set of all $b$ in $A$ that do not belong to $S_b$.
@@ -166,26 +152,10 @@ Now let the elements of $A$ be sets themselves. Take for $S_a$ those elements of
 +++ Ours
 The missing set is $R$, the set of all $b$ in $A$ that are not elements of themselves. It is none of the sets of the form $S_a$. If $R$ were an element of $A$, then $S_R$ would be the set of those elements of $A$ that belong to $R$, and that is $R$ itself. So $R$ is *not in $A$*.
 
-So for every set $A$ there is a set that is not an element of $A$, and *no set contains all sets*. One can also see it directly. If $R$ were in $A$, then $R$ would belong to $R$ exactly if it did not.
+So for every set $A$ there is a set that is not an element of $A$, and *no set contains all sets*.
 :::
 
-Bertrand Russell came upon this in about 1901, when he examined Cantor's proof. What would happen, he asked, if one applied it to the set of everything? In June 1902 he wrote about it to Gottlob Frege, whose logic allowed one to form a set for each property. One had taken it for granted that a list, or a set, can be as large as one likes to imagine.
-
-## Overtaking
-
-The changed diagonal avoids every row, but only just. It differs from the tenth row at the tenth place, and perhaps nowhere else. Sometimes one wants more.
-
-:::try overtake
-Let $f_1, f_2, f_3, \dots$ be a list of functions, each of which gives a whole number for each of $1, 2, 3, \dots$ They may grow as fast as you like, for example $n^2$, $2^n$, $n^n$, and so on. Find a function $g$ that is larger than *each* of them, at all places from some place on.
-+++ A hint
-The diagonal $f_n(n) + 1$ takes care of the $n$th function at the $n$th place only. At the place $n$, which functions can you take care of at once?
-+++ Ours
-Let $g(n)$ be the largest of the finitely many numbers $f_1(n), f_2(n), \dots, f_n(n)$, plus $1$. Then $g(n) > f_k(n)$ for all $n \ge k$. The diagonal has become a staircase. At the place $n$ it looks at the first $n$ rows and not only at the row $n$.
-
-So there is no list of functions such that each function is overtaken by one that is on the list. Whatever scale of speeds one writes down, something is faster than the whole scale.
-:::
-
-Paul du Bois-Reymond made a theory of such orders of growth. A paper of his from 1875 already contains an argument of the diagonal kind.
+Bertrand Russell came upon this in about 1901, when he examined Cantor's proof. What would happen, he asked, if one applied it to the set of everything? In June 1902 he wrote about it to Gottlob Frege, whose logic allowed one to form a set for each property.
 
 :::answer 1
 Some things can be listed: fractions, texts, equations and their solutions. Others cannot. **Can a list be complete?** What would you say now, and what does it depend on?
@@ -211,8 +181,6 @@ $$d(v) = p_v(v) + 1 = d(v) + 1 .$$
 No number is equal to itself plus $1$. *But the list really is complete.* What is wrong?
 +++ A hint
 Follow the program by hand. What does the program $v$ do first, if it is given the number $v$?
-+++ Another hint
-One is added. To what?
 +++ Ours
 The program $v$ is given $v$. It begins by running the program $v$ on $v$. That one begins by running the program $v$ on $v$. And so on. It never comes to the adding. *It gives no answer.*
 
@@ -228,7 +196,7 @@ We have not put the silence into the programs. It was forced on us. Whoever want
 
 *Proof.* The first part has just been shown. For the second, let $q_0, q_1, q_2, \dots$ be the programs on the list. To calculate $q_n(n) + 1$, wait until the $n$th program is printed, run it on $n$, and add $1$. It always answers, since $q_n$ does. And it differs from $q_n$ at $n$. $\square$
 
-So one can have a complete list or a list without silence, and not both. Alan Turing saw this in 1936, in the paper in which he invented his machines. They print endless rows of $0$ and $1$. Suppose, he said, that some machine picks out those that never get stuck, and calculates the diagonal of their rows. He followed it to the place where it meets its own number, and there it is stuck itself.
+So one can have a complete list or a list without silence, and not both. Alan Turing saw this in 1936, in the paper in which he invented his machines. He supposed that a machine picks out those that never get stuck, and calculates the diagonal of their rows. At its own number it is stuck itself.
 
 ## Waiting
 
@@ -240,7 +208,7 @@ Here are eight programs, each of which is given the numbers from $0$ to $7$. *Mo
 :::try cells
 Press on some of the empty cells, and read what the program is doing there. Which will certainly remain empty? How do you know? Is there a cell about which you cannot say anything?
 +++ Ours
-Program $4$ looks for a number whose square is $5$, and it will never find one. Program $1$ goes down from $5$ in steps of $2$ and misses $0$. Program $2$ halves $0$ for ever. Program $5$, given $4$, looks for a square of the form $4x^2 + 1$. But $4x^2$ is a square itself, and two squares above $0$ never differ by $1$. In all these cases a small proof tells us that there will be no answer. The clock alone would never have told us. A cell that is empty after a million steps may be filled after a million and one.
+Program $4$ looks for a number whose square is $5$, and it will never find one. Program $1$ goes down from $5$ in steps of $2$ and misses $0$. Program $2$ halves $0$ for ever. Program $5$, given $4$, looks for a square of the form $4x^2 + 1$. But $4x^2$ is a square itself, and two squares above $0$ never differ by $1$. In all these cases a small proof tells us that there will be no answer. A cell that is empty after a million steps may be filled after a million and one.
 
 Program $6$ looks for an odd number that is the sum of its smaller divisors. Nobody knows whether there is such a number. So nobody knows whether this row will remain empty for ever.
 :::
@@ -265,34 +233,30 @@ Perhaps that was still too much. Do not ask *which* cells are empty. Ask only fo
 Neither exists. Let $F$ be a program of the first kind. It has a number $v$, and it answers $v$. So $p_v(v)$ is a number, and then $F(v) = p_v(v) + 1 = F(v) + 1$.
 
 The second is no better. If $F = p_v$ always answers $0$ or $1$, then $p_v(v)$ is $0$ or $1$, and $F(v)$ is the other one. But $F(v)$ is $p_v(v)$.
-
-So the gaps are not a flaw of a hasty programmer that somebody else could smooth over.
 :::
 
-This last remark looks like a trifle. It will settle a question about proofs.
+So nobody can fill the gaps. This looks like a trifle, and it will settle a question about proofs.
 
 ## How long must one wait?
 
-One would like to say: if a short program has not answered after a year, it never will. Let $W(n)$ be the largest number of steps that one of the programs $p_0, \dots, p_n$ makes on its own number before it answers. Those that never answer are not counted. So whoever knows $W(n)$, or any larger number, knows when to stop waiting.
+One would like to say: if a short program has not answered after a year, it never will. Let $W(n)$ be the largest number of steps that one of the programs $p_0, \dots, p_n$ makes on its own number before it answers. Those that never answer are not counted.
 
 :::try bound
-Show that no program that always answers calculates a number $b(n) \ge W(n)$ for every $n$. Then show more. For every function $b$ that such a program calculates, $W(n) > b(n)$ holds not once but for infinitely many $n$.
+Show that no program that always answers calculates a number $b(n) \ge W(n)$ for every $n$.
 +++ A hint
-What could one decide if one knew such a $b$? For the second part, a function can be changed at finitely many places.
+What could one decide if one knew such a $b$?
 +++ Ours
 If $b(n) \ge W(n)$ for all $n$, run $p_n$ on $n$ for $b(n)$ steps. If it has not answered by then, it never will. So we could decide for each $n$ whether $p_n(n)$ gives an answer. No program can do that.
-
-If $W(n) > b(n)$ held only for finitely many $n$, let $c$ be the largest of these $W(n)$. The function $b(n) + c$ is calculated by a program too, and it is at least $W(n)$ for all $n$. This is impossible by the first part.
 :::
 
-So $W$ is not overtaken by anything that a program can calculate. Whatever bound somebody programs, $W$ is ahead of it again and again. No computer will ever tell us in general when to stop waiting.
+No computer will ever tell us in general when to stop waiting.
 
-One can see how it begins. Turing's machines are programs that are so small that one can hold them in one's hand. An endless tape is full of zeros. The machine stands on one cell and is in one of a few *states* A, B, C … A table says for each state and each sign what to write, whether to go right or left, and which state comes next, or whether to stop.
+One can see how such numbers begin. Turing's machines are programs that are so small that one can hold them in one's hand. An endless tape is full of zeros. The machine stands on one cell and is in one of a few *states* A, B, C … A table says for each state and each sign what to write, whether to go right or left, and which state comes next, or whether to stop.
 
 :::piece beaver
 :::
 
-*Try to build a machine with two states that works for a while and then stops.* The best that is possible with one, two, three and four states is $1$, $6$, $21$ and $107$ steps. For five states it is $47176870$. That was settled only in the last few years, by a group of people who worked together on the internet. They had to prove of every other machine with five states that it stops earlier or never. For six states nobody knows the answer.
+*Try to build a machine with two states that works for a while and then stops.* The best that is possible with one, two, three and four states is $1$, $6$, $21$ and $107$ steps. For five states it is $47176870$. That was settled only in the last few years, by a group of people who worked together on the internet. For six states nobody knows the answer.
 
 # Its own text
 @ Can a program know itself?
@@ -324,13 +288,13 @@ In ordinary words: *Write the following twice, the second time in quotation mark
 
 How has the difficulty disappeared? The program does not contain itself. It contains *half* of itself, and it uses this half two times: once as an order that is carried out, and once as material that is copied.
 
-John von Neumann saw this in the 1940s, when he asked how a machine could build a machine of its own kind. It would have to carry a description of itself, and the description would have to be used in two ways, once read and once copied without being read. This was before James Watson and Francis Crick found the structure of DNA. A living cell does the same with it. It reads it in order to build, and it copies it in order to pass it on.
+John von Neumann saw this in the 1940s, when he asked how a machine could build a machine of its own kind. It would have to carry a description of itself, and the description would have to be used in two ways, once read and once copied without being read. A living cell does the same with its DNA. It reads it in order to build, and it copies it in order to pass it on.
 
 ## The crossing again
 
-You have met this argument before. Make a table whose rows and columns are named by commands, or strings of commands. In the row *a* and the column *b* write the program *a "b"*. On the diagonal there are the programs *b "b"*, and that is what **twice** makes from *b*. Change the diagonal by some command *j*. The entry for *b* is now what *j* makes of *b "b"*, and this is what the program **j twice "b"** prints. So the changed diagonal *is* a row, the row of **j twice**. Now go to the crossing, to the column with the same name. There stands **j twice "j twice"**.
+Make a table whose rows and columns are named by commands, or strings of commands. In the row *a* and the column *b* write the program *a "b"*. On the diagonal there are the programs *b "b"*, and that is what **twice** makes from *b*. Change the diagonal by some command *j*. The entry for *b* is now what *j* makes of *b "b"*, and this is what the program **j twice "b"** prints. So the changed diagonal *is* a row, the row of **j twice**. Now go to the crossing, to the column with the same name. There stands **j twice "j twice"**.
 
-This time the row is not missing. So the crossing must hold something that agrees with its own change, and it does. The program at the crossing prints what *j* makes of this very program.
+This time the row is not missing, and the crossing holds something that agrees with its own change. The program at the crossing prints what *j* makes of this very program.
 
 :::law Every program may know its own number
 1. Let $f$ be a function that a program calculates and that has a value for every number. Then there is a number $e$ such that the programs $p_e$ and $p_{f(e)}$ do the same: they give the same answers and are silent on the same numbers.
@@ -346,7 +310,7 @@ For the second part let $f(a)$ be the number of the program that answers $y$ wit
 Stephen Kleene proved this in 1938. The second part is what one uses in practice. It says that the first line of a program may be "let $e$ be my own number", in every language, even if its inventor has not provided for it. The first part is stranger.
 
 :::try neighbours
-In the list of all programs there are infinitely many places where two neighbours $p_e$ and $p_{e+1}$ do the same. Prove it. Nobody has arranged the list with this in mind. The texts were ordered by length and alphabet only.
+In the list of all programs there are infinitely many places where two neighbours $p_e$ and $p_{e+1}$ do the same. Prove it. The texts were ordered by length and alphabet only.
 +++ A hint
 For one such place, choose the right $f$.
 +++ Another hint
@@ -375,7 +339,7 @@ If the verdict is "good", this program does the same as $p_b$, which is bad, so 
 Let a property of programs depend only on what they do, and let some programs have it and others not. Then no program that always answers can tell from $e$ whether $p_e$ has the property.
 :::
 
-One can find out whether a text has fewer than a hundred signs or contains a certain word. One cannot find out in this way whether the program does what is written in its description. In a single case one may very well succeed, with an idea or a proof. There is no procedure for all cases.
+One can find out whether a text contains a certain word. Whether the program does what is written in its description can be found out in a single case, with an idea or a proof. There is no procedure for all cases.
 
 :::answer 2
 You have seen a list that is complete, and the price of it. And the same line that finds what is missing has now found something that is there. **Can a list be complete?** What happens on a list that is?
@@ -398,14 +362,14 @@ Which text does **unprinted twice "unprinted twice"** speak about? Carry out the
 +++ Ours
 The sentence **unprinted twice "unprinted twice"** speaks about the text that **twice** makes of *unprinted twice*, and that is this sentence itself. It says: *I am not printed.* If it is printed, it is false. If it is not printed, it is true. So a printer that never prints anything false leaves out this true sentence.
 
-The last line says of *that* sentence that it is not printed. This is another text. A printer may well print it, and then it says something true. So the truth can be told, but not by this one sentence. This does not save the printer. It cannot print *every* true sentence.
+The last line says of *that* sentence that it is not printed. This is another text. A printer may well print it, and then it says something true. So the truth can be told, but not by this one sentence.
 :::
 
-This printer is adapted from a puzzle by Raymond Smullyan. It is a toy, and somebody might say that its sentences are silly, for they speak only of themselves. So let us take sentences about something that people do want to know.
+This printer is adapted from a puzzle by Raymond Smullyan. Its sentences speak only of themselves. So let us take sentences about something that people do want to know.
 
 ## A tester
 
-Say that the number $e$ is *silent* if $p_e(e)$ gives no answer. We know that waiting never confirms this. But there may be a program that prints sentences of the form "$e$ is silent", one after another, for some numbers $e$ about which it has found out the truth in a clever way. Nobody asks it to print all of them. It is only to print nothing false.
+Say that the number $e$ is *silent* if $p_e(e)$ gives no answer. We know that waiting never confirms this. But there may be a program that prints sentences of the form "$e$ is silent", one after another, for some numbers $e$ about which it has found out the truth in a clever way. It need not print all of them. It is only to print nothing false.
 
 :::law The blind spot
 Let a program print sentences, and let each sentence of the form "$e$ is silent" that it prints be true. Then one can calculate from it a number $e$ that is silent, and for which it never prints "$e$ is silent".
@@ -439,7 +403,7 @@ There is one kind of printer that mathematicians have been building for more tha
 Here is what the steps of a proof are, and why one can check them without understanding what they are about.
 :::
 
-So take the list of *all texts*, the shortest first. Go through it, test each text, and whenever it is a proof, print its last line. In this way a program prints everything that follows from the axioms. *A theory is a printer.* It leaves out nothing that can be proved. The question is only whether it leaves out something that is true.
+So take the list of *all texts*, the shortest first. Go through it, test each text, and whenever it is a proof, print its last line. In this way a program prints everything that follows from the axioms. *A theory is a printer.* Does it leave out something that is true?
 
 Can a theory of whole numbers speak about programs at all? A program at work is a row of signs that changes step by step, and one can number the rows of signs. Then "after $t$ steps $p_e(x)$ has given no answer" becomes a statement about whole numbers, and "$e$ is silent" says that it is true for all $t$. *On trust:* addition, multiplication, "and", "not" and "for all" are enough to write these sentences down. Kurt Gödel found this in 1931. Since Yuri Matiyasevich in 1970 added the last piece to the work of others, one knows that they can take the simplest form one could wish for: a certain equation between polynomials has no solution in whole numbers.
 
@@ -451,7 +415,7 @@ No program prints all true sentences about whole numbers and no false one.
 
 ## What if the theory is not to be trusted?
 
-We have used that the theory proves nothing false. How does one know that? It is a strong assumption. One would like to manage with less: only that the theory *does not contradict itself*, so that it never proves both a sentence and its opposite. We need something in return, but it is modest. If a run of a program has come to its end, one can write down all its steps. This is a finite calculation, and a theory that can add and multiply can check it. So let us assume that *the theory proves of each finished run how it ended, and that it did not end otherwise.*
+We have used that the theory proves nothing false. That is a strong assumption. One would like to manage with less: only that the theory *does not contradict itself*, so that it never proves both a sentence and its opposite. We need something modest in return. All steps of a finished run can be written down, and a theory that can add and multiply can check them. So let us assume that *the theory proves of each finished run how it ended, and that it did not end otherwise.*
 
 :::try consistent
 Let $T$ be such a theory, and let $e$ be the number that watches $T$ as above. Show that $T$ does not prove "$e$ is silent", and that $e$ is silent.
@@ -570,7 +534,7 @@ By the third law $\vdash \Box G \to \Box\Box G$. Both together give $\vdash \Box
 But that is $G$. So $\vdash G$. By the first law $\vdash \Box G$. And with $\vdash \Box G \to A$ we have $\vdash A$.
 :::
 
-Compare the two proofs line by line. In the joke the step from "true" to the thing itself was free of charge, and so one could prove everything. Here one has to pay for it. The step from $\Box A$ to $A$ must be proved beforehand, and one gets only this one $A$.
+In the joke the step from "true" to the thing itself was free of charge, and so one could prove everything. Here one has to pay for it. The step from $\Box A$ to $A$ must be proved beforehand, and one gets only this one $A$.
 
 Now the sentence of Henkin. It says of itself "I have a proof", so $\vdash H \leftrightarrow \Box H$. In particular $\vdash \Box H \to H$. By Löb's theorem $T$ proves $H$. *So it is true, and it has a proof.*
 
@@ -590,7 +554,7 @@ Here $\Box A \to A$ says that if $0 = 1$ has a proof, then $0 = 1$. For a theory
 Let $T$ be as in Löb's theorem, and let it refute $0 = 1$. If $T$ does not contradict itself, then $T$ does not prove that it does not contradict itself.
 :::
 
-That need not make anybody doubt the theory. Even if it did give the guarantee, what would it be worth? Those who lie also say that they are honest. The guarantee has to come from outside, from a stronger theory or from insight, and there the same question can be asked again.
+That need not make anybody doubt the theory. Those who lie also say that they are honest. The guarantee has to come from outside, from a stronger theory or from insight, and there the same question can be asked again.
 
 ## Two programs meet
 
@@ -616,16 +580,12 @@ Two players of the kind Fair meet. Each waits, as it were, for a proof about the
 Let $A$ be the sentence "both cooperate". What does $T$ know about $\Box A$?
 +++ Ours
 Suppose that $A$ has a proof. Then there is also a proof that the first cooperates, and one that the second cooperates. So each of them finds what it needs, and both cooperate. This little argument can be carried out in $T$. So $T$ proves $\Box A \to A$. By Löb's theorem $T$ proves $A$. *They cooperate.*
-
-They have made no agreement, and they need not have the same text. It is enough that each can read the other.
 :::
 
 :::try lenient
 Lenient gives the other one the benefit of the doubt. That sounds kinder than Fair. What do two of this kind do to each other? And what happens when Fair meets Lenient?
 +++ A hint
 Try the sentence "both refuse". For the second question remember that a theory cannot prove of anything that it has *no* proof. Why not?
-+++ Another hint
-If $T$ contradicted itself, it would prove everything. So "$X$ has no proof" implies that $T$ does not contradict itself.
 +++ Ours
 Let $A$ be "both refuse". If $A$ has a proof, then each finds a proof that the other one refuses, and refuses. So $T$ proves $\Box A \to A$, and by Löb's theorem $A$. *Two lenient players refuse.*
 
@@ -634,12 +594,12 @@ When Fair meets Lenient, a proof that Lenient cooperates would be a proof that s
 And Lenient? A proof that Fair refuses would again be a proof that something has no proof, namely that Lenient cooperates. There is none. So Lenient *cooperates*, and is left with the worst result. It is kind, but it cannot prove it.
 :::
 
-Mihaly Barasz, Paul Christiano and others described such players in 2014. Two programs that can read each other may trust each other without a promise, by a theorem that began with a sentence that praises itself.
+Mihaly Barasz, Paul Christiano and others described such players in 2014. Two programs that can read each other may trust each other without a promise.
 
 # When the crossing is silent
 @ What does the diagonal not tell?
 
-The argument is so short that one is tempted to use it everywhere. Not everything that looks like a diagonal proves something.
+Not everything that looks like a diagonal proves something.
 
 :::try false
 Here are three arguments. Which of them are wrong, and at which step?
@@ -647,8 +607,6 @@ Here are three arguments. Which of them are wrong, and at which step?
 1. *Whole numbers.* Write each whole number with endlessly many zeros in front, and list them: $\dots 0001$, $\dots 0002$, $\dots 0003$ and so on. Change the last digit of the first, the last but one of the second, and so on. The new number is not on the list. So the whole numbers cannot be listed.
 2. *Decimals.* On the diagonal write $4$ under a $5$, $8$ under a $9$, and $9$ under every other digit. The new number is not on the list. So no list contains all numbers between $0$ and $1$.
 3. *Programs that always answer.* Suppose that they were listed, $q_0, q_1, q_2, \dots$ Then $q_n(n) + 1$ always has a value and belongs to none of them. So the programs that always answer cannot be listed.
-+++ A hint
-In each case ask two things. Is the new row really not on the list? And is it a thing of the kind that was to be listed?
 +++ Ours
 All three are wrong as they stand.
 
@@ -658,8 +616,6 @@ All three are wrong as they stand.
 
 *The third.* The programs that always answer *can* be listed. They are texts. One goes through all texts and leaves out the wrong ones. The new function always has a value, but it is not calculated by any program, because nobody can calculate which texts are to be left out. What is true is what we have proved: no *program* prints this list.
 :::
-
-So there is the question whether it is of the kind, and the question what counts as the same. In the decimals two rows counted as the same number. In the list of programs two texts counted as the same if they do the same. Among the sentences it was enough that each can be proved from the other. In every case one has to check that the change $j$ respects this.
 
 ## A dial, and a bar
 
@@ -675,11 +631,11 @@ Turn the pointer on the diagonal by half a circle: $d(b)$ is the position opposi
 On the bar let $j$ be a map without jumps from the numbers between $0$ and $1$ to themselves. The function $j(x) - x$ is at least $0$ for $x = 0$, and at most $0$ for $x = 1$. As it does not jump, it is $0$ somewhere. *Every* such $j$ leaves some number as it is. So there is no change without jumps that could be used. The crossing is silent.
 :::
 
-Does the bar then have a complete table? One would like to say: the obstacle is gone, so there is one. *On trust:* there is none. Rupert McCallum showed that no space can name in this way all functions without jumps from itself to the bar, if one uses the natural notion of when two functions are near each other. The crossing said nothing, and the answer was no all the same. Its silence is not a yes.
+The obstacle is gone. Does the bar then have a complete table? *On trust:* there is none. Rupert McCallum showed that no space can name in this way all functions without jumps from itself to the bar, if one uses the natural notion of when two functions are near each other. The silence of the crossing is not a yes.
 
 ## Lists that are complete
 
-But there are also theories that leave no question open. Take the sentences about *all real numbers* that one can form with addition, multiplication, "smaller than", "and", "not" and "for all". *On trust:* Alfred Tarski gave axioms that a program can recognise, and that prove each such sentence or its opposite, always correctly. So there is a complete list of these truths, and for each sentence one can find out by a procedure whether it is true.
+There are theories that leave no question open. Take the sentences about *all real numbers* that one can form with addition, multiplication, "smaller than", "and", "not" and "for all". *On trust:* Alfred Tarski gave axioms that a program can recognise, and that prove each such sentence or its opposite, always correctly. So there is a complete list of these truths, and for each sentence one can find out by a procedure whether it is true.
 
 How is that possible, when the real numbers contain the whole numbers?
 
@@ -693,7 +649,7 @@ One had to be able to write "$e$ is silent". If one could express in this langua
 The theory is complete because it cannot count. It knows much about curves, and it cannot say "and so on".
 :::
 
-So the crossing does not say that everything is out of reach. A language that is poor enough can be mastered completely. As soon as it can speak about its own texts, whether its inventor wanted it to or not, the diagonal can be written down, and then the list has a gap.
+A language that is poor enough can be mastered completely. As soon as it can speak about its own texts, whether its inventor wanted it to or not, the diagonal can be written down, and then the list has a gap.
 
 # Your turn
 @ Can you find the table?
@@ -709,23 +665,21 @@ Suppose that $E = S_a$. Is $a$ safe?
 +++ Ours
 Suppose that $E = S_a$. A walk from $a$ goes first to an element of $E$, if it goes anywhere, and from there every walk comes to an end. So $a$ is safe, that is, $a$ belongs to $E = S_a$. So from $a$ one may go to $a$, and again to $a$, and so on for ever. So $a$ is not safe, a contradiction.
 
-Cantor's set contains all $b$ that do not belong to $S_b$. A safe $b$ does not belong to $S_b$, for otherwise one could stay there for ever. So $E$ is contained in Cantor's set. But it may be smaller. Let $A = \{1, 2\}$, $S_1 = \{2\}$ and $S_2 = \{1\}$. Then neither $1$ nor $2$ belongs to its own set, and Cantor's set is $\{1, 2\}$. But one can walk to and fro for ever, so $E$ is empty.
+Cantor's set contains all $b$ that do not belong to $S_b$. A safe $b$ does not belong to $S_b$, for otherwise one could stay there for ever. So $E$ is contained in Cantor's set. It may be smaller. For $A = \{1, 2\}$, $S_1 = \{2\}$ and $S_2 = \{1\}$, Cantor's set is $\{1, 2\}$. But one can walk to and fro for ever, so $E$ is empty.
 
-William Zwicker found this with a game. In *Hypergame* the first player chooses any game that is certain to come to an end, and then the two play that game. Is Hypergame certain to come to an end? If it is, one may choose Hypergame, and in it Hypergame again, and so on for ever.
+William Zwicker made a game of this. In *Hypergame* the first player chooses any game that is certain to come to an end, and then the two play that game. Is Hypergame certain to come to an end? If it is, one may choose Hypergame, and in it Hypergame again, and so on for ever.
 :::
 
 :::try unbeatable
 **Rock, paper, scissors.** Two programs play against each other. Each is given the number of the other one, and answers with $0$, $1$ or $2$ for rock, paper and scissors. Show that for every program that always answers there is another one that always answers and that beats it. Then find a program that beats *every* program that always answers. Why do the two not contradict each other?
 +++ A hint
 You know the text of your opponent. What will they do against you? For that you have to know who you are.
-+++ Another hint
-And what does the second program do when it meets itself?
 +++ Ours
 Let $P$ always answer. Consider the program: *Let $e$ be my own number. Calculate what $P$ plays against $e$, and play what beats it.* It always answers, whomever it meets, because $P$ answers $e$. Against $P$ it wins.
 
 For the second question let $U$ do the following when it is given $b$: *Let $e$ be my own number. Calculate $p_b(e)$, and play what beats it.* If $p_b$ always answers, $U$ gets the move of the opponent and beats it.
 
-The first result does not apply to $U$, because $U$ does not always answer. When it meets itself, it wants to know what it will do, and for this it wants to know what it will do, and so on. At the crossing it is silent. By the first result it could not be otherwise. A program that beats all those that always answer cannot be one of them.
+The first result does not apply to $U$, because $U$ does not always answer. When it meets itself, it wants to know what it will do, and for this it wants to know what it will do, and so on. At the crossing it is silent. A program that beats all those that always answer cannot be one of them.
 :::
 
 :::try berry
@@ -739,9 +693,9 @@ There are $1 + s + \dots + s^{n-1}$ texts with fewer than $n$ signs, and this is
 
 Let $B_n$ be the program: *Go through all proofs of $T$ until one proves of some row that it has no description with fewer than $n$ signs. Answer with this row.* The text of $B_n$ is the same for all $n$, except that the number $n$ stands in it. If $c$ is the length of the rest, then $B_n$ has $c$ signs and the digits of $n$, and for all large $n$ this is less than $n$. For such an $n$ suppose that $T$ proves the sentence for some row. Then $B_n$ finds a row of this kind and answers with it. So this row has a description with fewer than $n$ signs, namely $B_n$. So $T$ has proved something false.
 
-Take an alphabet with two signs, and toss a coin a million times. The result almost certainly has no description that is much shorter than itself. But if $n$ is large enough for $T$, then $T$ proves of no row at all that it needs $n$ signs or more. The truths that are not proved are not rare here. They are nearly all.
+Take an alphabet with two signs, and toss a coin a million times. The result almost certainly has no description that is much shorter than itself. But if $n$ is large enough for $T$, then $T$ proves of no row at all that it needs $n$ signs or more.
 
-The thought goes back to a sentence that Bertrand Russell owed to the librarian G. G. Berry: "the least number that cannot be named in fewer than so many words" has just been named. Gregory Chaitin made a theorem of it.
+The thought goes back to a phrase of the librarian G. G. Berry: "the least number that cannot be named in fewer than so many words" has just been named. Gregory Chaitin made a theorem of it.
 :::
 
 :::try total
@@ -751,19 +705,19 @@ Which programs would you like to have on a list?
 +++ Ours
 Go through all proofs of $T$, and list all those programs of which $T$ proves that they always answer. (After each proof that has been checked, print also some simple program that always answers, so that the list goes on in any case.) As $T$ proves nothing false, all of them do always answer. So we have a program that prints an endless list of programs that always answer. Now take the diagonal and add $1$. The new program always answers, and it does not do the same as any program on the list. So it is not on the list, and $T$ does not prove of it that it always answers.
 
-That is a second proof of Gödel's theorem, for theories that prove nothing false. And one learns something more about the true sentence that is missing. With the staircase in place of the diagonal, one gets a program that always answers, and whose values grow faster than those of every program of which $T$ can prove this.
+That is a second proof of Gödel's theorem, for theories that prove nothing false.
 :::
 
 ## Still open
 
-How small can something be that nobody can settle? Go back to the machines with their few states. For five states every machine has been understood. *On trust:* there is a machine with $745$ states that never stops, unless the usual axioms of set theory contradict themselves, and so these axioms, if they do not contradict themselves, do not prove that it never stops. Somewhere between $5$ and $745$ begins what our axioms cannot decide. Nobody knows where.
+Go back to the machines with their few states. With five states every one has been understood. *On trust:* there is a machine with $745$ states that never stops, unless the usual axioms of set theory contradict themselves, and so these axioms, if they do not contradict themselves, do not prove that it never stops. Somewhere between $5$ and $745$ begins what our axioms cannot decide. Nobody knows where.
 
 And with six states there is a machine that people call Antihydra. It does nothing but this. Begin with $8$. In each step multiply by $\frac32$, and if the result is not a whole number, round it down:
 $$8 \to 12 \to 18 \to 27 \to 40 \to 60 \to 90 \to 135 \to 202 \to \dots$$
-The machine stops when there have been more than twice as many odd numbers as even ones. If the numbers are as mixed as they look, this will almost certainly never happen. Nobody has proved it. It may be that the proof is hard. It may also be that there is none, and then we may never find out that this is the reason.
+The machine stops when there have been more than twice as many odd numbers as even ones. If the numbers are as mixed as they look, this will almost certainly never happen. Nobody has proved it. Perhaps the proof is hard. Perhaps there is none, and then we may never find out that this is the reason.
 
 :::answer 3
-**Can a list be complete?** Answer for the last time. Say what a list pays for being complete, and how one sees that something is missing.
+**Can a list be complete?** Say what a list pays for being complete, and how one sees that something is missing.
 :::
 
 :::ours
@@ -771,13 +725,13 @@ The machine stops when there have been more than twice as many odd numbers as ev
 
 So a list on which one can write down its own changed diagonal has to pay for being complete. The list of all programs is complete, and it pays with programs that never answer. In return it has programs that know their own text. A list of truths cannot pay in this way, because a sentence about whole numbers is either true or false. So no program prints them all, and whatever theory one chooses, it leaves a question open. It cannot even vouch for itself, except where it need not.
 
-One line does all this. The work is in finding out whether the changed diagonal is a thing of the kind that was promised, and what counts as the same. Where every change leaves something as it is, the line says nothing. Where a language is too poor to speak about its own texts, a complete list may exist.
+One line does all this. The work is in finding out whether the changed diagonal is a thing of the kind that was promised. Where every change leaves something as it is, the line says nothing. Where a language is too poor to speak about its own texts, a complete list may exist.
 :::
 
 :::found
 - The crossing, and its two directions
 - Fractions, texts and solutions of equations can be listed, and numbers and sets cannot
-- Numbers that solve no equation, and functions that overtake a whole list
+- Numbers that solve no equation, and no set that contains all sets
 - Why some programs never answer, why nobody can tell which, and why the gaps cannot be filled
 - Programs that know their own number, and what no program can find out about programs
 - Gödel's theorem, for theories that only do not contradict themselves, and an open question for each of them

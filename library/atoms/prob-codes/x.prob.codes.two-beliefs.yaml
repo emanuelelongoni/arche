@@ -1,0 +1,23 @@
+id: x.prob.codes.two-beliefs
+kind: problem
+cluster: prob-codes
+status: draft
+title: One code for two worlds
+gist: Find one code that needs less than two bits more than the entropy, whichever of two distributions is the true
+  one.
+body: |-
+  Somebody will send you one message from a finite set $S$ with at least two elements. The chances of the messages are given by $p$ or by $p'$, and nobody knows which of the two holds. All these chances are positive. You must choose a prefix code for the messages beforehand.
+
+  (a) Show that there is a prefix code whose average length is less than $H(p)+2$ if $p$ holds, and less than $H(p')+2$ if $p'$ holds. Here $H(p)$ is the entropy of a message with the chances $p$.
+
+  (b) A coin shows heads with the chance $\frac12$ or $\frac9{10}$, and you do not know which. It is tossed $n$ times. How many bits for each toss does the code of part (a) lose, compared with the entropy, if $n$ is large?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.codes.excess
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

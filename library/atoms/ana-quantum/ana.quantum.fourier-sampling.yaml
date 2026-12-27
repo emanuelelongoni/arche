@@ -1,0 +1,35 @@
+id: ana.quantum.fourier-sampling
+kind: statement
+cluster: ana-quantum
+status: draft
+title: One question draws a pattern
+gist: The outcome after one question at all places is y with the square of the Walsh coefficient of the signs at
+  y as its probability.
+body: |-
+  Let $n\ge1$, $N=2^n$ and $f:\{0,1\}^n\to\{0,1\}$, and let $W$ and $O_f$ be the operators of [[ana.quantum.deutsch-jozsa]].
+
+  (a) If $WO_fWe_0$ is measured in the basis $(e_x)$, the outcome $y\in\{0,1\}^n$ has the probability
+  $$\Bigl(\frac1N\sum_x(-1)^{f(x)+x\cdot y}\Bigr)^2.$$
+
+  (b) The outcome $y$ is certain exactly if there is a bit $c$ with $f(x)=x\cdot y+c$ modulo $2$ for all $x$.
+
+  (c) For $1\le i\le n$ let $W_i$ be the operator with $W_ie_x=\frac1{\sqrt2}\bigl(e_{x'}+(-1)^{x_i}e_{x''}\bigr)$, where $x'$ and $x''$ agree with $x$ at all places except $i$, and $x'_i=0$, $x''_i=1$. Then $W=W_1W_2\cdots W_n$. So $W$ consists of $n$ steps that each change one bit.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.deutsch-jozsa
+  capability: read
+  reason: The operators $W$ and $O_f$.
+- atom: ana.quantum.state
+  capability: read
+  reason: The measurement in an orthonormal basis.
+relations:
+- relation: illuminates
+  target: ana.quantum.deutsch-jozsa
+  reason: There one asks only whether the outcome is $0$.
+- relation: illuminates
+  target: comb.boolean.expansion
+  reason: The amplitudes are the Walsh coefficients of the signs $(-1)^f$. That their squares have the sum $1$ says
+    that the probabilities have the sum $1$.

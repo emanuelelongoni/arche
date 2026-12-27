@@ -108,6 +108,9 @@ export function decide(store, text, verdict, { sure = false, how = "listed", now
   store.put("verdicts", text.id, { verdict, how: how === "read" ? "read" : "listed", mark: text.mark, title: text.title, at: now.toISOString() });
 }
 
+/** The text as this editor meets it: one that they judged or commented on before comes back to them, whatever its route. */
+export const again = (text, kept) => (kept.verdicts[text.id] || comments(text.id, kept).length ? { ...text, asked: true, again: true } : text);
+
 /** Whether nothing is missing but the reading for the house style. */
 const settled = (text) => !text.draft && !text.rests && !checks({ ...text, house: true }).lacks.length;
 

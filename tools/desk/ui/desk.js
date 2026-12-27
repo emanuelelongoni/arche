@@ -154,7 +154,7 @@ function review() {
     some.length > 1 && h("label.all", {}, tick(some, "Choose all"), `Choose all ${n(some.length)}`),
     some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
       h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(texts, `Choose all in ${subject}`), many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
-      h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", { title: t.rests ?? t.why }, stand(t) || KIND[t.kind]), signs(t)))])))))
+      h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", { title: t.rests ?? (t.again ? "You judged it or commented on it before." : t.why) }, stand(t) || KIND[t.kind]), signs(t)))])))))
       : h("p.nothing", {}, { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
     chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
   ];

@@ -69,7 +69,8 @@ export async function ready() {
 
 /** The open pull requests that are gathered, and a sign that changes when one of them, or a branch they build on, does. */
 export async function open(repo) {
-  const all = JSON.parse(await run("gh", ["api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], { cwd: repo }));
+  const all = [];
+  for (let page = 1; all.length === 100 * (page - 1); page++) all.push(...JSON.parse(await run("gh", ["api", `repos/{owner}/{repo}/pulls?state=open&per_page=100&page=${page}`], { cwd: repo })));
   const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
     .map((p) => ({ n: p.number, branch: p.head.ref, base: p.base.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
     // Where two touch the same lines the later one counts, so drafts come first and the newest work last.

@@ -79,12 +79,12 @@ function Whole() {
         All numbers are whole. Pull the start to another point of the grid, and take <i>h</i> = <Scrub value={h} min={0.05} max={1.9} step={0.05} px={8} show={(v) => dec(v)} label="Length of a step" on={(v) => (setH(Math.round(v * 100) / 100), setGone(0))} />.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 400 400" className="art art--square" role="img" aria-label="The points of the cycle on the grid">
+        <svg ref={svg} viewBox="0 0 400 400" className="art art--square" role="group" aria-label="The points of the cycle on the grid">
           {points.map(([q, p], i) => (
             <circle key={i} cx={C + q * s} cy={C - p * s} r={3} style={{ fill: i <= gone ? "var(--other)" : "var(--moss)" }} />
           ))}
           <circle cx={C + at[0] * s} cy={C - at[1] * s} r={7} style={{ fill: "var(--ink)" }} />
-          <Grip svg={svg} x={C + from[0] * s} y={C - from[1] * s} now={from[0]} says={`${dec(from[0], 0)} and ${dec(from[1], 0)}`} kind="a" label="The start" move={(x, y) => put((x - C) / s, (C - y) / s)} nudge={(d, u) => (u ? put(from[0], from[1] + d) : put(from[0] + d, from[1]))} />
+          <Grip svg={svg} x={C + from[0] * s} y={C - from[1] * s} now={from[0]} min={-30} max={30} says={`${dec(from[0], 0)} and ${dec(from[1], 0)}`} kind="a" label="The start" move={(x, y) => put((x - C) / s, (C - y) / s)} nudge={(d, u) => (u ? put(from[0], from[1] + d) : put(from[0] + d, from[1]))} />
         </svg>
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "10.5em" } as React.CSSProperties}>

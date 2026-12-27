@@ -30,10 +30,10 @@ function Field({ points, start, move }: { points: Vec[]; start: Vec; move: (v: V
     const [x, y] = unit(v);
     const r = 2.1;
     const set = (d: number) => own.set({ [key]: ((Math.round(d) % 180) + 180) % 180 });
-    return <Grip svg={svg} x={X(r * x)} y={Y(r * y)} now={v} says={`${v} degrees`} kind={kind} label={`Turn ${name} line`} move={(px, py) => set((Math.atan2(CY - py, px - CX) * 180) / Math.PI)} nudge={(d) => set(v + d)} />;
+    return <Grip svg={svg} x={X(r * x)} y={Y(r * y)} now={v} min={0} max={179} says={`${v} degrees`} kind={kind} label={`Turn ${name} line`} move={(px, py) => set((Math.atan2(CY - py, px - CX) * 180) / Math.PI)} nudge={(d) => set(v + d)} />;
   };
   return (
-    <svg ref={svg} viewBox={`0 0 ${W} 400`} className="art art--square" role="img" aria-label="Two lines that cross in the solution, and the way of the point">
+    <svg ref={svg} viewBox={`0 0 ${W} 400`} className="art art--square" role="group" aria-label="Two lines that cross in the solution, and the way of the point">
       <defs>
         <clipPath id="two-people-field">
           <rect x={0} y={0} width={W} height={400} />
@@ -46,7 +46,7 @@ function Field({ points, start, move }: { points: Vec[]; start: Vec; move: (v: V
       </g>
       {tilt("clara", "a", "Clara's")}
       {tilt("hugo", "b", "Hugo's")}
-      <Grip svg={svg} x={X(start[0])} y={Y(start[1])} now={start[0]} says={`${dec(start[0])} and ${dec(start[1])}`} kind="b" label="The guess" move={(x, y) => put((x - CX) / S, (CY - y) / S)} nudge={(d, u) => (u ? put(start[0], start[1] + d / 20) : put(start[0] + d / 20, start[1]))} />
+      <Grip svg={svg} x={X(start[0])} y={Y(start[1])} now={start[0]} min={-2.6} max={2.6} says={`${dec(start[0])} and ${dec(start[1])}`} kind="b" label="The guess" move={(x, y) => put((x - CX) / S, (CY - y) / S)} nudge={(d, u) => (u ? put(start[0], start[1] + d / 20) : put(start[0] + d / 20, start[1]))} />
     </svg>
   );
 }

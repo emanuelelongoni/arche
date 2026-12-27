@@ -46,10 +46,10 @@ export default function SentHome() {
         )}
       </p>
       <div className="duo duo--even">
-        <svg ref={svg} viewBox="0 0 460 390" className="art art--square" role="img" aria-label="The error where it was made">
+        <svg ref={svg} viewBox="0 0 460 390" className="art art--square" role="group" aria-label="The error where it was made">
           <path className="goal" style={{ stroke: "var(--moss)" }} d={path(ROUND, 150)} />
           <path className="hop hop-b" d={path([[0, 0], f], 150)} />
-          <Grip svg={svg} x={CX + f[0] * 150} y={CY - f[1] * 150} now={f[0]} says={`${dec(f[0])} and ${dec(f[1])}`} kind="b" label="The error" move={(x, y) => put((x - CX) / 150, (CY - y) / 150)} nudge={(d, u) => (u ? put(f[0], f[1] + d / 25) : put(f[0] + d / 25, f[1]))} />
+          <Grip svg={svg} x={CX + f[0] * 150} y={CY - f[1] * 150} now={f[0]} min={-1.1} max={1.1} says={`${dec(f[0])} and ${dec(f[1])}`} kind="b" label="The error" move={(x, y) => put((x - CX) / 150, (CY - y) / 150)} nudge={(d, u) => (u ? put(f[0], f[1] + d / 25) : put(f[0] + d / 25, f[1]))} />
           <text x={CX} y={382}>
             where it was made
           </text>

@@ -29,7 +29,7 @@ export default function ThreeZeros() {
     <>
       <p>The marks on the line are the eigenvalues of a matrix. Pull the three zeros of Q, so that Q is small at every mark. What it does between them does not matter.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={which} on={setWhich} label="Eigenvalues" />
-      <svg ref={svg} viewBox="0 0 720 340" className="art" role="img" aria-label="The graph of a polynomial with three zeros">
+      <svg ref={svg} viewBox="0 0 720 340" className="art" role="group" aria-label="The graph of a polynomial with three zeros">
         <defs>
           <clipPath id="three-zeros-field">
             <rect x={0} y={0} width={720} height={340} />
@@ -49,7 +49,7 @@ export default function ThreeZeros() {
           </g>
         ))}
         {zeros.map((z, i) => (
-          <Grip key={i} svg={svg} x={X(z)} y={Y0} now={z} kind="b" label={`Zero number ${i + 1}`} move={(x) => put(i, (x - X0) / U)} nudge={(d) => put(i, z + d / 20)} />
+          <Grip key={i} svg={svg} x={X(z)} y={Y0} now={z} min={0.4} max={10.6} kind="b" label={`Zero number ${i + 1}`} move={(x) => put(i, (x - X0) / U)} nudge={(d) => put(i, z + d / 20)} />
         ))}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.5em" } as React.CSSProperties}>

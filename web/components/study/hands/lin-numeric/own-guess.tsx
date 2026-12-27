@@ -36,7 +36,7 @@ export default function OwnGuess() {
       <p>
         Take <i>A</i> with the rows (2, 1) and (1, 2). It has the eigenvalue 3 on the line of (1, 1), and 1 on the line of (1, −1). Pull your guess μ, and turn the first vector.
       </p>
-      <svg ref={line} viewBox="0 0 460 92" className="art art--square" style={{ maxWidth: 620 }} role="img" aria-label="The guess on the line of numbers">
+      <svg ref={line} viewBox="0 0 460 92" className="art art--square" style={{ maxWidth: 620 }} role="group" aria-label="The guess on the line of numbers">
         <path className="axis" d={`M10 40H450`} />
         {[-0, 1, 2, 3, 4, 5].map((v) => (
           <g key={v}>
@@ -49,10 +49,10 @@ export default function OwnGuess() {
         {[1, 3].map((v) => (
           <circle key={v} cx={L0 + v * LU} cy={40} r={6} style={{ fill: "var(--ink)" }} />
         ))}
-        <Grip svg={line} x={L0 + mu * LU} y={40} now={mu} kind="b" label="The guess" move={(x) => setMu(clamp(Math.round(((x - L0) / LU) * 20) / 20, -0.5, 5.5))} nudge={(d) => setMu(clamp(Math.round((mu + d / 20) * 20) / 20, -0.5, 5.5))} />
+        <Grip svg={line} x={L0 + mu * LU} y={40} now={mu} min={-0.5} max={5.5} kind="b" label="The guess" move={(x) => setMu(clamp(Math.round(((x - L0) / LU) * 20) / 20, -0.5, 5.5))} nudge={(d) => setMu(clamp(Math.round((mu + d / 20) * 20) / 20, -0.5, 5.5))} />
       </svg>
       <div className="duo">
-        <svg ref={field} viewBox="0 0 460 380" className="art art--square" role="img" aria-label="The lines after each step">
+        <svg ref={field} viewBox="0 0 460 380" className="art art--square" role="group" aria-label="The lines after each step">
           {[0, 90].map((d) => (
             <path key={d} className="guide" d={across(d, 182)} />
           ))}
@@ -60,7 +60,7 @@ export default function OwnGuess() {
             <path key={i} className="hop hop-b" d={across(d)} style={{ strokeWidth: 4, opacity: 0.25 + 0.13 * i }} />
           ))}
           <path className="hop hop-a" d={across(from)} style={{ strokeWidth: 3 }} />
-          <Grip svg={field} x={CX + unit(45 + from)[0] * R} y={CY - unit(45 + from)[1] * R} now={from} says={`${from} degrees from the line of (1, 1)`} kind="a" label="The first vector" move={(x, y) => setAngle((Math.atan2(CY - y, x - CX) * 180) / Math.PI - 45)} nudge={(d) => setAngle(from + d * 3)} />
+          <Grip svg={field} x={CX + unit(45 + from)[0] * R} y={CY - unit(45 + from)[1] * R} now={from} min={0} max={179} says={`${from} degrees from the line of (1, 1)`} kind="a" label="The first vector" move={(x, y) => setAngle((Math.atan2(CY - y, x - CX) * 180) / Math.PI - 45)} nudge={(d) => setAngle(from + d * 3)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
           <p className="big">

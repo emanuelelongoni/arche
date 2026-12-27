@@ -43,7 +43,7 @@ export default function SecondWalk() {
       <p>
         The valley is √{n} times as long as it is wide, and n = <Scrub value={n} min={1} max={20} px={12} label="The larger eigenvalue; the smaller one is 1" on={setN} /> is the larger eigenvalue of <i>A</i>, beside 1. Turn the two walks. Each one ends at the lowest point of its line.
       </p>
-      <svg ref={svg} viewBox="0 0 720 360" className="art" role="img" aria-label="A valley from above, and two walks">
+      <svg ref={svg} viewBox="0 0 720 360" className="art" role="group" aria-label="A valley from above, and two walks">
         <defs>
           <clipPath id="second-walk-field">
             <rect x={0} y={0} width={720} height={360} />
@@ -59,8 +59,8 @@ export default function SecondWalk() {
         </g>
         <circle cx={CX} cy={CY} r={5} style={{ fill: "var(--ink)" }} />
         <circle cx={CX + two[0] * S} cy={CY - two[1] * S} r={6} style={{ fill: "var(--other)" }} />
-        <Grip svg={svg} x={ax} y={ay} now={p} says={`${p} degrees`} kind="a" label="Direction of the first walk" move={(x, y) => setP(whole(angle(START, x, y)))} nudge={(d) => setP(whole(p + d))} />
-        {!there && <Grip svg={svg} x={bx} y={by} now={Math.round(q)} says={`${dec(q, 0)} degrees`} kind="b" label="Direction of the second walk" move={(x, y) => turnQ(angle(one, x, y))} nudge={(d) => setQ(whole(q + d))} />}
+        <Grip svg={svg} x={ax} y={ay} now={p} min={0} max={179} says={`${p} degrees`} kind="a" label="Direction of the first walk" move={(x, y) => setP(whole(angle(START, x, y)))} nudge={(d) => setP(whole(p + d))} />
+        {!there && <Grip svg={svg} x={bx} y={by} now={Math.round(q)} min={0} max={180} says={`${dec(q, 0)} degrees`} kind="b" label="Direction of the second walk" move={(x, y) => turnQ(angle(one, x, y))} nudge={(d) => setQ(whole(q + d))} />}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
         <p className="big">

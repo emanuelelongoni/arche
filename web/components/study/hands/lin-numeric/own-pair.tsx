@@ -36,13 +36,13 @@ function ErrorOf() {
     const d = Math.round((a - 45) / 90) * 90 + 45;
     return ((near(a, d) ? d : Math.round(a)) + 360) % 360;
   };
-  const arm = (key: "b" | "e", v: number) => ({ x: CX + unit(v)[0] * S, y: CY - unit(v)[1] * S, now: v, says: `${v} degrees`, move: (x: number, y: number) => own.set({ [key]: put(angle(x, y)) }), nudge: (d: number) => own.set({ [key]: (v + d + 360) % 360 }) });
+  const arm = (key: "b" | "e", v: number) => ({ x: CX + unit(v)[0] * S, y: CY - unit(v)[1] * S, now: v, min: 0, max: 359, says: `${v} degrees`, move: (x: number, y: number) => own.set({ [key]: put(angle(x, y)) }), nudge: (d: number) => own.set({ [key]: (v + d + 360) % 360 }) });
   const [p, q] = [small(unit(b)), small(unit(e))];
   return (
     <>
       <Entry s={s} />
       <div className="duo duo--even">
-        <svg ref={left} viewBox="0 0 460 400" className="art art--square" role="img" aria-label="The directions of the right side and of its error">
+        <svg ref={left} viewBox="0 0 460 400" className="art art--square" role="group" aria-label="The directions of the right side and of its error">
           <circle className="goal" cx={CX} cy={CY} r={S} style={{ stroke: "var(--moss)" }} />
           <path className="hop hop-a" d={`M${at([0, 0])}L${at(unit(b))}`} />
           <path className="hop hop-b" d={`M${at([0, 0])}L${at(unit(e))}`} />
@@ -100,7 +100,7 @@ function Answer() {
     <>
       <Entry s={s} />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="img" aria-label="Two lines, and an answer that can be moved">
+        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="group" aria-label="Two lines, and an answer that can be moved">
           <defs>
             <clipPath id="own-pair-field">
               <rect x={10} y={5} width={440} height={365} />
@@ -113,7 +113,7 @@ function Answer() {
             <path className="guide" d={`M${px([1, 1])}L${px(y)}`} />
           </g>
           <circle cx={OX + K} cy={OY - K} r={6} style={{ fill: "var(--ink)" }} />
-          <Grip svg={svg} x={OX + y[0] * K} y={OY - y[1] * K} now={y[0]} says={`${dec(y[0])} and ${dec(y[1])}`} kind="b" label="An answer that is handed in" move={(a, b) => put((a - OX) / K, (OY - b) / K)} nudge={(d, u) => (u ? put(y[0], y[1] + d / 50) : put(y[0] + d / 50, y[1]))} />
+          <Grip svg={svg} x={OX + y[0] * K} y={OY - y[1] * K} now={y[0]} min={0} max={2.2} says={`${dec(y[0])} and ${dec(y[1])}`} kind="b" label="An answer that is handed in" move={(a, b) => put((a - OX) / K, (OY - b) / K)} nudge={(d, u) => (u ? put(y[0], y[1] + d / 50) : put(y[0] + d / 50, y[1]))} />
           <text x={230} y={394}>
             the true answer is the dark point, (1, 1)
           </text>

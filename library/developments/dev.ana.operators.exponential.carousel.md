@@ -37,12 +37,6 @@ The number $e^a$ is the sum of the series $1 + a + \frac{a^2}2 + \frac{a^3}6 + \
 
 $$e^{tJ}x = x + tJx + \frac{t^2}2J^2x + \frac{t^3}6J^3x + \cdots$$
 
-:::aloud
-$x' = Jx$ | x prime is J x
-$e^{tJ}x$ | e to the t J, applied to x
-$L(V, W)$ | L of V and W
-:::
-
 Every $J$ is a quarter turn more. So for $t > 0$ this is [a way of straight pieces][^steps], and at each corner one turns to the left by a right angle. The pieces have the lengths $1, t, \frac{t^2}2, \frac{t^3}6, \dots$, if $x$ has the length $1$.
 
 [^steps]: ![steps]

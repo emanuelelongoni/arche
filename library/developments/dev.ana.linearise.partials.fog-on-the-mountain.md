@@ -30,11 +30,6 @@ $$\begin{aligned}\partial_xf(a, b) &= \lim_{t \to 0}\frac{f(a + t, b) - f(a, b)}
 
 if these limits exist. They are called the *partial derivatives*. To find $\partial_xf$ one treats $y$ as a fixed number. Then only one variable is left.
 
-:::aloud
-$\partial_xf(a, b)$ | the partial derivative of f with respect to x, at a, b
-$Df(a, b)(h, k)$ | D f at a, b, applied to h, k
-:::
-
 If $f$ [is differentiable][^derivative] at $(a, b)$, the two walks tell everything about the derivative. For the derivative is a linear map, and [a linear map is known by what it does to a basis][^basis]:
 
 $$Df(a, b)(h, k) = h\,\partial_xf(a, b) + k\,\partial_yf(a, b) .$$

@@ -43,11 +43,6 @@ $$\int s\,d\mu = c_1\mu(A_1) + \cdots + c_k\mu(A_k) ,$$
 
 where $0 \cdot \infty = 0$: a height of $0$ gives no area, however long the base.
 
-:::aloud
-$\int s\,d\mu$ | the integral of s, d mu
-$\mu(A_i)$ | mu of A i
-:::
-
 ::live ana-measure/purse
 
 ## Only from below

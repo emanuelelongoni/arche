@@ -45,12 +45,6 @@ His principle is an assumption about nature, and a bold one. It says that *the f
 
 Let $d_1, d_2, d_3, \dots$ be the distances in the successive rounds, and $S(n) = d_1 + \cdots + d_n$ the whole way after $n$ rounds. If we join $k$ rounds to one, the first new round is $S(k)$ long, and the first $n$ new rounds together $S(nk)$. The principle says that the new numbers are to each other like the old ones:
 
-:::aloud
-$d_1, d_2$ | d one, d two
-$S(nk)$ | S of n times k
-$t^p$ | t to the p
-:::
-
 $$\frac{S(nk)}{S(k)} = \frac{S(n)}{S(1)} \qquad\text{for all } n \text{ and } k.$$
 
 Now let us do what Huygens did. Let the distances grow by the same amount $x$ in each round, so that they are $a, a + x, a + 2x, a + 3x$. Joined in pairs they give $2a + x$ and $2a + 5x$. The principle asks that

@@ -29,11 +29,6 @@ It lands at your feet. Anyone who has dropped a key in a train knows this, and s
 
 What happens at one place at one moment we call an *event*. You describe it by a time $t$ and a place $x$, which is a shift from your seat. Somebody beside the track gives the same event the same time, and another place. If the train moves with the constant velocity $w$, and you passed the other person at the time $0$, the place is $x + tw$.
 
-:::aloud
-$(t, x)$ | the pair t, x
-$x + tw$ | x plus t times w
-:::
-
 They may also begin to count the time earlier, and measure from another point. So altogether
 
 $$(t, x) \quad\text{becomes}\quad (t + a,\; x + tw + b)$$
@@ -80,11 +75,6 @@ What can one do with such a principle? One might think that it says only what *c
 ## The fall begins again
 
 We let a stone fall. Let $s(t)$ be the way it has fallen after the time $t$, and $v(t)$ its velocity at that moment. A [film without a clock](/read/dev.phys.observers.scale-free.film-without-a-clock) has told us that $s(t)$ should be a power of $t$, but not which one. Now stop the time in thought, at the moment $t$.
-
-:::aloud
-$s(t + h)$ | s of t plus h
-$h\,v(t)$ | h times v of t
-:::
 
 Just then a lift goes down past the stone. It does not get faster. It goes at a constant speed all the time, and this speed is exactly $v(t)$. What does a passenger in the lift see? For one moment the stone hangs still in front of the window. And then it begins to fall.
 

@@ -89,12 +89,6 @@ Let $V$ be a vector space of finite dimension $n \ge 1$ over the real or the com
 - For every linear map $A : V \to V$ we have $\det(e^A) = e^{\operatorname{tr}A}$.
 :::
 
-:::aloud
-$\operatorname{tr}H$ | the trace of H
-$D\det(A)H$ | D det of A, applied to H
-$\det(e^A)$ | the determinant of e to the A
-:::
-
 The third point is about the drop of ink, after ten minutes. We prove it now.
 
 ## The drop in the stream

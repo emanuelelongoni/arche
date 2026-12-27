@@ -34,8 +34,6 @@ $$\|x + U\| = \inf_{u \in U}\ \|x - u\| .$$
 [^norm]: [A norm](/read/dev.ana.near.unit-ball.no-dents) $\|x\|$, and the distance $\|x - y\|$.
 
 :::aloud
-$x + U$ | x plus U
-$\inf_{u \in U}\ \|x - u\|$ | the infimum, over all u in U, of the norm of x minus u
 $V/U$ | V modulo U
 :::
 

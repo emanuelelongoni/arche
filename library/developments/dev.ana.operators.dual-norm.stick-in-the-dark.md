@@ -113,12 +113,6 @@ There are two sentences here that look like mirror images. For a vector $x$ we l
 
 $$\|x\| = \max_{\|f\| \le 1}|f(x)|, \qquad \|f\| = \sup_{\|x\| \le 1}|f(x)| .$$
 
-:::aloud
-$\sup_{\|x\| \le 1}|f(x)|$ | the supremum of the absolute value of f of x, over all x of norm at most one
-$V^*$ | V star
-$V^{**}$ | V double star
-:::
-
 On the left stands a maximum. The best measurement exists.
 
 :::atom ana.operators.false-attained | And on the right?

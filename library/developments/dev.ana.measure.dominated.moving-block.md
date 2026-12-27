@@ -45,10 +45,6 @@ $$f_k(x),\ f_{k + 1}(x),\ f_{k + 2}(x),\ \dots$$
 
 and let $g_k(x)$ be their [greatest lower bound][^inf]. It is what one can be sure of from now on. If $k$ gets larger, there are fewer values to care for, and so $g_k(x)$ can only grow. Its limit is called the *lower limit* of the values $f_n(x)$, and one writes $\liminf f_n(x)$. If the values have a limit, [it is this one][^lower].
 
-:::aloud
-$\liminf f_n(x)$ | the lim inf of f n of x
-:::
-
 [^inf]: The function $g_k$ is measurable too. It is less than $a$ exactly at the points where one of the $f_n$ with $n \ge k$ is less than $a$. This is a union of a sequence of measurable sets.
 
 [^lower]: The lower limit always exists, though it may be $\infty$. For $0, 1, 0, 1, \dots$ it is $0$, and for the block that goes up it is $0$ at every point.
@@ -170,10 +166,6 @@ $$\left|\frac{\partial f}{\partial t}(t, x)\right| \le g(x)$$
 for all $t$ in $J$ and all $x$.
 
 Then $F$ has a slope on $J$, and $F'(t) = \int\frac{\partial f}{\partial t}(t, x)\,d\mu(x)$.
-:::
-
-:::aloud
-$\frac{\partial f}{\partial t}(t, x)$ | the partial derivative of f with respect to t, at t, x
 :::
 
 How useful this is one sees at a famous trick. We look for $\int_0^\infty x^n e^{-x}dx$. Put in a knob: $\int_0^\infty e^{-tx}dx = \frac1t$ for $t > 0$. Take slopes on both sides, $n$ times. On the left each slope brings down a factor $-x$, and on the right one gets $\frac{(-1)^n\,n!}{t^{n + 1}}$. With $t = 1$

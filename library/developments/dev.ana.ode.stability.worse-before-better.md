@@ -74,12 +74,6 @@ Let $A$ be a complex $n$ by $n$ matrix. The following are equivalent.
 If they hold and $A$ is real, then $P = \int_0^\infty e^{tA^{\mathsf T}}e^{tA}\,dt$ is a symmetric matrix with $x^{\mathsf T}Px > 0$ for all real $x \ne 0$, and $A^{\mathsf T}P + PA = -I$.
 :::
 
-:::aloud
-$\operatorname{Re}\lambda$ | the real part of lambda
-$\|e^{tA}\| \le Ce^{-\alpha t}$ | the norm of e to the t A is at most C times e to the minus alpha t
-$x^{\mathsf T}Px$ | x transpose P x
-:::
-
 The constant $C$ is the price for the beginning. In our machine it must be more than $3$.
 
 The last sentence of the theorem looks like an appendix. It is the best part.

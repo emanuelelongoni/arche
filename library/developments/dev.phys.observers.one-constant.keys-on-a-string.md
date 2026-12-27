@@ -37,13 +37,6 @@ What could decide the time? The length $l$ of the thread. Perhaps the mass $m$ o
 
 Each of these is a number *together with a unit*. Take a metre that is $\lambda$ times smaller, and all lengths get $\lambda$ times larger numbers. Take a second that is $\mu$ times smaller, and the numbers of all times are multiplied by $\mu$. A speed is a length for each time, so its number is multiplied by $\lambda\mu^{-1}$, and $g$, a speed for each time, by $\lambda\mu^{-2}$.
 
-:::aloud
-$\lambda,\ \mu,\ \nu$ | lambda, mu, nu
-$\lambda\mu^{-2}$ | lambda times mu to the minus two
-$\sqrt{l/g}$ | the square root of l over g
-$C(\alpha)$ | C of alpha
-:::
-
 :::atom phys.observers.units | What a quantity does when the units change
 A positive quantity has the *dimension* $(a, b, c)$ if its number is multiplied by $\lambda^a\mu^b\nu^c$ when the metre, the second and the kilogram are replaced by units that are $\lambda$, $\mu$ and $\nu$ times smaller. If $a = b = c = 0$, it is a *pure number*. A relation between quantities is *independent of units* if, whenever it holds for their numbers in one system of units, it holds for their numbers in every other.
 :::

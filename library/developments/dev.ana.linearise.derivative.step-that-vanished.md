@@ -52,13 +52,6 @@ $$f(a + h) = f(a) + Ah + r(h) ,$$
 where the error $r(h)$ is small even in comparison with the step: $\frac{\|r(h)\|}{\|h\|} \to 0$ as $h \to 0$. The map $A$ is called the *derivative* of $f$ at $a$, and one writes $Df(a)$ for it.
 :::
 
-:::aloud
-$H \mapsto AH + HA$ | H goes to A H plus H A
-$\|h\|$ | the norm of h
-$Df(a)$ | D f of a
-$Df(a)h$ | D f of a, applied to h
-:::
-
 For the square of a matrix [this is satisfied][^matrixnorm]: $H \mapsto AH + HA$ is linear, and the error $H^2$ has at most the length $\|H\|^2$.
 
 [^matrixnorm]: Take the norm of $A$ as a map, so that $\|AB\| \le \|A\|\,\|B\|$. Then $\|AH + HA\| \le 2\,\|A\|\,\|H\|$. Every other norm on the matrices gives the same derivatives, because the dimension is finite.

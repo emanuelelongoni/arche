@@ -42,11 +42,6 @@ A linear map cannot treat them in another way. A long vector is a multiple of a 
 A linear map $T : V \to W$ between normed spaces is *bounded* if there is a number $C \ge 0$ with $\|Tx\| \le C\,\|x\|$ for all $x$ in $V$. The least such number is its *norm* $\|T\|$. It is the least upper bound of the lengths $\|Tx\|$ of the images of all $x$ with $\|x\| \le 1$.
 :::
 
-:::aloud
-$T : V \to W$ | T, from V to W
-$\|Tx\| \le C\,\|x\|$ | the norm of T x is at most C times the norm of x
-:::
-
 The two descriptions agree, because $\frac x{\|x\|}$ has the length $1$ if $x \ne 0$. A number that bounds the images of the vectors of length $1$ is a factor for all.
 
 :::note

@@ -37,11 +37,6 @@ If for every $\varepsilon > 0$ there is a cutting for which the two sums differ 
 
 The sign $\int$ is a long S, for *sum*. Behind it stands a height times a small width. We also write $\int_a^b f$. Where $f$ is negative, a box counts as negative, just as driving backwards takes us back. One also puts $\int_a^a f = 0$, and $\int_b^a f = -\int_a^b f$.
 
-:::aloud
-$\int_a^b f(x)\,dx$ | the integral from a to b of f of x, d x
-$\varepsilon$ | epsilon
-:::
-
 :::pause
 The passenger uses minutes, the driver every seventh minute and the traffic lights. Why can the lower sum of the one not be larger than the upper sum of the other?
 +++

@@ -38,10 +38,6 @@ The tangent has the slope $1 + \tan^2$. For angles between $-\frac\pi2$ and $\fr
 The inverse has the reciprocal slope. Where the tangent has the value $x$, its slope is $1 + x^2$. So $\arctan x$ has the slope $\frac1{1 + x^2}$.
 :::
 
-:::aloud
-$\arctan x$ | the arc tangent of x
-:::
-
 Since $\tan\frac\pi4 = 1$, the last part gives $4\arctan1 = \pi$. The circle comes in here. Everything together is $\frac17 - \frac46 + \frac55 - \frac43 + 4 - \pi = \frac{22}7 - \pi$. [How small it is][^small] one sees without calculating it.
 
 [^small]: The divisor $1 + x^2$ lies between $1$ and $2$. And $\int_0^1 x^4(1 - x)^4\,dx = \frac1{630}$, as one finds by multiplying out. So the area lies between $\frac1{1260}$ and $\frac1{630}$. [The whole calculation](/atom/ana.integral.eg-twenty-two-sevenths)
@@ -88,10 +84,6 @@ Let $f$ be continuous for $a \le x \le b$ and $c \le y \le d$. Then
 $$\int_a^b\!\left(\int_c^d f(x, y)\,dy\right)\!dx = \int_c^d\!\left(\int_a^b f(x, y)\,dx\right)\!dy .$$
 :::
 
-:::aloud
-$\int_a^b\bigl(\int_c^d f(x, y)\,dy\bigr)\,dx$ | the integral from a to b of the integral from c to d of f of x, y, first d y and then d x
-:::
-
 :::pause
 Cut the rectangle into small boxes. On each let $m$ be the smallest and $M$ the largest value of $f$. Where do the two sides of the equation lie?
 +++
@@ -132,10 +124,6 @@ $2r\,e^{-r^2}$ is the slope of $-e^{-r^2}$. So the volume of the rings is $\pi\,
 
 :::atom ana.integral.gaussian | The area under the bell
 $$\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi .$$
-:::
-
-:::aloud
-$\int_{-\infty}^\infty e^{-x^2}\,dx$ | the integral from minus infinity to infinity of e to the minus x squared, d x
 :::
 
 ::live ana-integral/round

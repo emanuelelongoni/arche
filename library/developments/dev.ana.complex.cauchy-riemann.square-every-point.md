@@ -49,12 +49,6 @@ $$f'(z) = \lim_{h \to 0}\frac{f(z + h) - f(z)}h ,$$
 
 where $h$ comes to $0$ through complex numbers, from all sides and in any way it likes. It is called the *complex derivative* of $f$ at $z$. The formula is the one from the line. So the rules for sums, products, quotients and composites stay, with the same proofs.
 
-:::aloud
-$f'(z)$ | f prime of z
-$\bar z$ | z bar
-$e^{i\theta}$ | e to the i theta
-:::
-
 :::pause no
 Has $f(z) = \bar z$, the reflection in the real axis, a complex derivative at some point?
 +++

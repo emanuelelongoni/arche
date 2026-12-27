@@ -88,11 +88,6 @@ That something is not lost in a collision is a statement about nature, and for r
 
 Let any number of bodies meet. Before, they have the masses $m_i$ and the velocities $v_i$. Afterwards there may be other bodies, with the masses $m'_j$ and the velocities $v'_j$: they may have stuck together or broken. The kinetic energy that is lost has gone into warmth and noise. We assume only that all steady observers *find the same loss*. A cup of tea gets warmer by the same number of degrees, whoever is sailing past.
 
-:::aloud
-$m'_j$ | m prime j
-$\sum_im_iv_i$ | the sum over i of m i times v i
-:::
-
 Someone in another boat adds the same velocity $u$ to all velocities. This gives the energy
 
 $$\begin{aligned}\sum_i \tfrac12 m_i(v_i + u)^2 ={}& \sum_i\tfrac12m_iv_i^2\\ &+ u\sum_im_iv_i + \tfrac12u^2\sum_im_i .\end{aligned}$$

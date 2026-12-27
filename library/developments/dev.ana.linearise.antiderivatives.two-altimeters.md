@@ -46,11 +46,6 @@ Let $U$ be an open part of a normed space $V$, and let $f$ be a map from $U$ to 
 - If $U$ is [connected][^connected] and $Df(x) = 0$ for all $x$ in $U$, then $f$ is constant.
 :::
 
-:::aloud
-$\|Df(x) - A\| \le M$ | the norm of D f of x minus A is at most M
-$\|f(b) - f(a)\|$ | the norm of f of b minus f of a
-:::
-
 [^connected]: One piece: $U$ is not made of two non-empty open parts without a common point.
 
 The second point is the first one, used for the map $f(x) - Ax$. It says: where the derivative is close to $A$ all along the way, the change of $f$ is close to $A(b - a)$, in comparison with the length of the way.
@@ -124,11 +119,6 @@ We have met this form before. [The points of a plane][^torsor] have differences,
 And what everybody agrees on, whichever origin they have chosen, are the climbs $f(y) - f(x)$. Let $g$ be continuous on an open interval, with numbers as values. Then for $x \le y$ the climb [is the integral][^number]:
 
 $$\int_x^yg(t)\,dt = f(y) - f(x) .$$
-
-:::aloud
-$\int_x^yg(t)\,dt$ | the integral from x to y of g of t, d t
-$\ln|x|$ | the natural logarithm of the absolute value of x
-:::
 
 [^number]: On the line the linear map $g(t)$ multiplies by a number, and this number is again called $g(t)$. If $g$ is not continuous, the integral need not exist.
 

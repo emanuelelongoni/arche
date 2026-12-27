@@ -18,11 +18,6 @@ $$y'' + 2cy' + y = 0 ,$$
 
 where $c > 0$ says how much the oil brakes. Try $y = e^{\lambda t}$. Then $\lambda^2 + 2c\lambda + 1 = 0$, so $\lambda = -c \pm \sqrt{c^2 - 1}$. Two roots give two solutions, and with them one can fit every beginning: a place and a speed.
 
-:::aloud
-$y''$ | y double prime
-$e^{\lambda t}$ | e to the lambda t
-:::
-
 But for $c = 1$ both roots are $-1$. One solution is lost, just there where the door is at its best. Where is it?
 
 [^doors]: ![doors]
@@ -68,11 +63,6 @@ Let $p(X) = (X - \lambda_1)^{m_1}\cdots(X - \lambda_r)^{m_r}$ with different com
 (b) Let $S$ be the shift $(Sa)_j = a_{j + 1}$ on the space of the complex sequences $a_0, a_1, \dots$ If all $\lambda_i \ne 0$, the solutions of $p(S)a = 0$ have the basis $\binom jk\lambda_i^j$ with the same $i$ and $k$.
 
 (c) If $\lambda_i = 0$ for one $i$, the sequences for this $i$ are replaced by the $m_i$ sequences that are $1$ at one place $j < m_i$ and $0$ elsewhere.
-:::
-
-:::aloud
-$p(D)y$ | p of D, applied to y
-$\binom jk$ | j choose k
 :::
 
 :::pause

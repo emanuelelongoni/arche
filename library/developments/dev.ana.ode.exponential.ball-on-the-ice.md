@@ -43,11 +43,6 @@ Let $A$ be a complex $n$ by $n$ matrix.
 (d) $e^{SAS^{-1}} = Se^AS^{-1}$ for every invertible matrix $S$.
 :::
 
-:::aloud
-$e^{(t - t_0)A}x_0$ | e to the t minus t nought, times A, applied to x nought
-$Se^AS^{-1}$ | S, e to the A, S inverse
-:::
-
 (The proofs are [on the page with the carousel](/read/dev.ana.operators.exponential.carousel). If $A$ and $B$ do not commute, (c) can fail. Part (d) one sees term by term, because $(SAS^{-1})^k = SA^kS^{-1}$.)
 
 This is a complete answer, and still one does not see much in it. What does the motion look like? To see it, one must add up the series.
@@ -150,10 +145,6 @@ $$\begin{aligned} &\begin{vmatrix} 1 & t \\ 0 & 1 \end{vmatrix} = 1, \qquad \cos
 For every complex $n$ by $n$ matrix $A$
 
 $$\det e^A = e^{\operatorname{tr}A} .$$
-:::
-
-:::aloud
-$\det e^A = e^{\operatorname{tr}A}$ | the determinant of e to the A is e to the trace of A
 :::
 
 Look at a very short time $h$. Then $e^{hA}$ is nearly $1 + hA$, and [for a map so close to $1$ the percents add](/read/dev.ana.linearise.determinant.percents-add): the determinant is nearly $1 + h\operatorname{tr}A$. All that goes on between different coordinates is too small to be seen.

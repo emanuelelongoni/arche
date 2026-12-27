@@ -42,12 +42,6 @@ $$\Delta(h, k) = f(a + h + k) - f(a + h) - f(a + k) + f(a) .$$
 [^corners]: ![corners]
   The same four numbers with the same signs. In red the sides along which one subtracts first: on the left the sides $h$, on the right the sides $k$.
 
-:::aloud
-$\Delta(h, k)$ | delta of h and k
-$\partial_y\partial_xf$ | the partial derivative with respect to y of the partial derivative of f with respect to x
-$D^2f(a)(h, k)$ | D two f at a, applied to h and k
-:::
-
 If $h$ and $k$ are exchanged, only the two middle terms change places. So for finite steps the order never matters.
 
 Slopes are made from differences by a limit. For a function on the plane let $\partial_xf$ and $\partial_yf$ be [the slopes along the two axes][^partial]. They are functions again. The slope of $\partial_xf$ along the second axis is called $\partial_y\partial_xf$, and the slope of $\partial_yf$ along the first axis is $\partial_x\partial_yf$.

@@ -1,6 +1,7 @@
 import Mathlib
 
 namespace Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Zeros
+noncomputable section
 open Set Finset
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4000
@@ -11,8 +12,8 @@ def F (k : ℕ) (x : ℝ) := ∑' n, term k n x
 lemma major (k n : ℕ) (x R : ℝ) (h : |x| ≤ R) :
     ‖term k n x‖ ≤ R^n / n.factorial := by
   rw [term, Real.norm_eq_abs, abs_div, abs_pow, abs_neg, abs_of_pos (by positivity : 0 < (n.factorial : ℝ) * (k+n).factorial)]
-  exact div_le_div₀ (pow_le_pow_left₀ (abs_nonneg x) h n)
-    (pow_nonneg ((abs_nonneg x).trans h) _) (by positivity)
+  exact div_le_div₀ (pow_nonneg ((abs_nonneg x).trans h) _)
+    (pow_le_pow_left₀ (abs_nonneg x) h n) (by positivity)
     (le_mul_of_one_le_right (by positivity) (by exact_mod_cast Nat.factorial_pos (k+n)))
 
 lemma summ (k : ℕ) (x : ℝ) : Summable fun n => term k n x :=
@@ -29,7 +30,6 @@ lemma diff (k : ℕ) (x : ℝ) : HasDerivAt (F k) (-F (k+1) x) x := by
       (((n+1).factorial : ℝ) * (k+(n+1)).factorial)) using 1
     rw [Nat.factorial_succ, show k+(n+1) = k+1+n by omega]
     push_cast
-    simp only [Nat.add_sub_cancel]
     field_simp
     <;> ring
   have h := hasDerivAt_tsum_of_isPreconnected (Real.summable_pow_div_factorial R)
@@ -72,7 +72,7 @@ lemma tail (k n : ℕ) {x : ℝ} (hx : |x| ≤ 35) (hn : 20 ≤ n ∨ 70 ≤ k) 
       exact (ratio _ (by omega)).trans (mul_le_mul_of_nonneg_right ih (by norm_num))
   rw [F, ← (summ k x).sum_add_tsum_nat_add (n+1), add_sub_cancel_left, ← Real.norm_eq_abs]
   have h := (hasSum_geometric_of_lt_one (r := (1/2:ℝ)) (by norm_num) (by norm_num)).mul_left (‖term k n x‖ / 2)
-  refine (tsum_of_norm_bounded h ?_).trans (by norm_num; linarith)
+  refine (tsum_of_norm_bounded h ?_).trans (by norm_num)
   intro i
   rw [show i+(n+1) = (i+1)+n by omega]
   exact (b (i+1)).trans (by rw [pow_succ]; exact le_of_eq (by ring))
@@ -97,7 +97,6 @@ lemma evalSum (k a b n : ℕ) (hb : 0 < b) :
     unfold term den
     rw [← neg_div, div_pow]
     field_simp
-    <;> ring
 
 lemma signs (k a b : ℕ) (hb : 0 < b) (ha : a ≤ 35*b) :
     ((a:ℤ)^22 < num k a b 22 → 0 < F k (a / (b:ℝ))) ∧
@@ -123,4 +122,31 @@ lemma signs (k a b : ℕ) (hb : 0 < b) (ha : a ≤ 35*b) :
     have q : (num k a b 22:ℝ) < -(a:ℝ)^22 := by exact_mod_cast z
     apply neg_of_mul_neg_left _ hd.le
     linarith
+
+lemma high : ∀ k, 8 ≤ k → k ≤ 70 → 0 < F k 35 := by
+  have q : ∀ k : Fin 71, 8 ≤ k.val → (35:ℤ)^22 < num k.val 35 1 22 := by
+    decide +kernel
+  intro k hk h
+  simpa using (signs k 35 1 (by decide) (by decide)).1 (q ⟨k,by omega⟩ hk)
+
+lemma slope (k : ℕ) {a b : ℝ} (h : a < b) :
+    ∃ c ∈ Ioo a b, F (k+1) c * (b-a) = F k a - F k b := by
+  obtain ⟨c,hc,e⟩ := exists_hasDerivAt_eq_slope (F k) (fun x => -F (k+1) x)
+    h (cont k).continuousOn (fun x _ => diff k x)
+  refine ⟨c,hc,?_⟩
+  have v := (eq_div_iff (sub_ne_zero.mpr h.ne')).mp e
+  linarith
+
+lemma positive (k : ℕ) (hk : 8 ≤ k) (h : k ≤ 70) (x : ℝ) (hx : x ∈ Ioo 0 35) :
+    0 < F k x := by
+  obtain ⟨c,hc,e⟩ := slope k hx.2
+  have p : 0 ≤ F (k+1) c := by
+    by_cases hh : k = 70
+    · have q := (abs_le.mp (tail (k+1) 0 (x := c) (by
+        rw [abs_of_pos (hx.1.trans hc.1)]; exact hc.2.le) (.inr (by omega)))).1
+      rw [sum_range_one, Real.norm_eq_abs, abs_of_pos (by simp [term]; positivity)] at q
+      linarith
+    exact (positive (k+1) (by omega) (by omega) c ⟨hx.1.trans hc.1,hc.2⟩).le
+  linarith [mul_nonneg p (sub_nonneg.mpr hx.2.le), high k hk h]
+termination_by 70-k
 

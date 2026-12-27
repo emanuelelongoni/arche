@@ -14,13 +14,13 @@ private lemma solve {g h : ℝ → ℝ} (dg : ∀ x, HasDerivAt g (h x) x)
   have d (t : ℝ) (ht : 0 < t) := (dg t).div (hasDerivAt_id' t) ht.ne'
   have eq : deriv (fun t => g t / t) =ᶠ[nhds x] (fun t => (h t*t - g t)/t^2) := by
     filter_upwards [lt_mem_nhds hx] with t ht
-    simpa using (d t ht).deriv
+    simpa using! (d t ht).deriv
   have d2 := (((dh x).mul (hasDerivAt_id' x)).sub (dg x)).div
     ((hasDerivAt_id' x).pow 2) (show x^2 ≠ 0 by positivity)
   have d2' := d2.congr_of_eventuallyEq eq
   refine ⟨(d x hx).differentiableAt, d2'.differentiableAt, ?_⟩
   rw [d2'.deriv, eq.eq_of_nhds]
-  simp only [Pi.pow_apply, Nat.reduceSub, pow_one, Nat.cast_ofNat]
+  simp only [Pi.mul_apply, Pi.sub_apply, Pi.pow_apply, Nat.reduceSub, pow_one, Nat.cast_ofNat]
   field_simp
   ring
 

@@ -65,7 +65,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Origins: photoelectric effect, lines, matter waves | BSc | M-8.04; C-IB Quantum Physics | 0 | – | old-fails | 0 of 3 | outline without atoms |  |
 | Schrödinger's equation in one dimension, tunnelling, oscillator | BSc | C-IB Quantum Physics; M-8.04; O-A3; T-Ph 2 | 2 | two-ends | wave-in-box | 0 of 8 | in part |  |
-| States, observables, measurement, uncertainty | BSc | C-IB Quantum Physics; M-8.05; O-A3 | 26 | – | measurement, spectral-ana | 0 of 8 | outline |  |
+| States, observables, measurement, uncertainty | BSc | C-IB Quantum Physics; M-8.05; O-A3 | 43 | – | measurement, spectral-ana | 0 of 8 | outline |  |
 | Time evolution, symmetry and conservation, spin in a field | BSc | M-8.05; O-A3; C-II Advanced Quantum Physics | 1 | – | states-move, evolution | 0 of 6 | outline |  |
 | Angular momentum, spin, addition | BSc | C-II Advanced Quantum Physics; M-8.05; O-A3 | 10 | – | shapes-of-atoms, spin, compact-groups | 0 of 7 | outline |  |
 | Hydrogen, fine and hyperfine structure | BSc | O-A3, B3; M-8.06; C-II Advanced Quantum Physics | 1 | – | shapes-of-atoms, nearly | 0 of 8 | outline | fine and hyperfine structure |
@@ -76,8 +76,8 @@ How to read the columns is explained in [README.md](README.md).
 | Entanglement, Bell, density operators, open systems | BSc | O-A3; C-II TP2; M-8.371 | 3 | – | entangled, everyday-world | 0 of 6 | outline |  |
 | Path integrals | MSc | C-II TP2; M-8.322 | 14 | – | all-paths | 0 of 3 | outline |  |
 | Laser cooling, cold atoms, clocks | MSc | C-III Atomic and Optical; M-8.421 | 0 | – | atom-and-light, cold-crowds | 0 of 7 | outline without atoms | atomic clocks, optical lattices |
-| Quantum computing and information | MSc | C-III Quantum Information; M-8.370, 8.371; T-Ph 219 | 12 | – | quantum-comp, noisy | 0 of 4 | outline |  |
-| Quantum simulation, metrology, superconducting qubits | MSc | C-III Quantum Metrology, Quantum Simulation; M-8.375 | 0 | – | quantum-comp | 0 of 1 | outline without atoms | as devices, only by link |
+| Quantum computing and information | MSc | C-III Quantum Information; M-8.370, 8.371; T-Ph 219 | 29 | quantum-comp | noisy | 0 of 11 | in part |  |
+| Quantum simulation, metrology, superconducting qubits | MSc | C-III Quantum Metrology, Quantum Simulation; M-8.375 | 0 | quantum-comp | – | 0 of 8 | outline without atoms | as devices, only by link |
 
 ## Heat and chance
 
@@ -85,7 +85,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Thermodynamics: laws, engines, free energies, phases | BSc | C-IB Thermodynamics; O-A1; M-8.044 | 1 | – | engines | 0 of 5 | outline |  |
 | Kinetic theory, transport | BSc | C-IB Thermodynamics; O-A1 | 1 | – | gas-forget | 0 of 3 | outline |  |
-| Ensembles, partition functions, equipartition | BSc | C-II Statistical Mechanics; O-A1; M-8.044, 8.333 | 20 | – | counting-states, heat | 0 of 6 | outline |  |
+| Ensembles, partition functions, equipartition | BSc | C-II Statistical Mechanics; O-A1; M-8.044, 8.333 | 22 | – | counting-states, heat | 0 of 6 | outline |  |
 | Bose and Fermi gases, black-body radiation | BSc | C-II Statistical Mechanics; O-A1; M-8.044, 8.333 | 0 | – | cold-crowds | 0 of 3 | outline without atoms |  |
 | Fluctuations, Brownian motion, response | BSc | O-B1; M-8.08, 8.308 | 24 | – | jitter, driven-by-noise | 0 of 6 | outline |  |
 | Phase transitions, mean field, universality, renormalisation | MSc | C-III Phase Transitions; M-8.334 | 26 | – | about-to-change, spins | 0 of 7 | outline |  |
@@ -156,7 +156,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Errors, fitting, tests, statistical data | BSc | C-IA Experimental Physics; O-CP4; M-8.13, 8.16 | 15 | – | how-sure, straight-line, statistics | 0 of 11 | outline |  |
 | Signals, noise, electronics of measuring | BSc | C-IB Experimental Methods; O-A2 | 19 | – | weak-signal, circuits | 0 of 7 | outline |  |
-| Computational physics | BSc | C-II Computational Physics; T-Ph 121 | 1 | – | believing-computers, small-steps, chains | 0 of 10 | outline |  |
+| Computational physics | BSc | C-II Computational Physics; T-Ph 121 | 1 | chains | believing-computers, small-steps | 0 of 14 | in part |  |
 | Mathematical methods | BSc | C-IB Mathematical Methods; O-CP3, CP4; T-Ph 129 | 49 | first-equations, flux, fourier-series | fourier-transform, residues | 2 of 20 | in part |  |
 | History of physics | BSc | O-S14; M-8.225 | 0 | – | old-fails | 0 of 3 | outline without atoms | told inside the readings; no inquiry of its own |
 | Philosophy of physics | MSc | O-MMathPhys Advanced Philosophy of Physics | 0 | – | everyday-world, gas-forget | 0 of 6 | outline without atoms | shared with the map of philosophy |
@@ -167,8 +167,8 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 80 | 0 | 9 | 46 | 23 | 0 | 2 |
-| MSc | 29 | 0 | 0 | 14 | 11 | 0 | 4 |
+| BSc | 80 | 0 | 10 | 45 | 23 | 0 | 2 |
+| MSc | 29 | 0 | 1 | 13 | 11 | 0 | 4 |
 
 # Inquiry by inquiry
 
@@ -258,7 +258,7 @@ What can be said when nobody can follow each part.
 
 | Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
 |---|---:|---|---:|---|---|---|---|---|
-| `heat` | 2 | How does heat arise from motion that can be reversed? | 2 | outline | Motion that can be reversed, and a beginning that is not typical | Shuffle cards that start in order | – | `counting-states`, `entropy` |
+| `heat` | 2 | How does heat arise from motion that can be reversed? | 2 | outline | Motion that can be reversed, and a beginning that is not typical | Shuffle cards that start in order | – | `counting-states` |
 | `engines` | 1 | What can heat not do? | 5 | outline | Two laws, found by experience, that name no atoms | A rubber band on the lips, stretched and let go; the boiling point in a syringe | coldest | – |
 | `counting-states` | 2 | What does one learn from counting alone? | 4 | outline | All states of a closed system with the same energy are equally likely | A game with coins that change hands at random; count who has how much | – | `engines`, `rare` |
 | `cold-crowds` | 3 | What do identical things do in the cold? | 3 | outline | Particles without forces between them | The colours of a candle, a lamp and the open sky with a cheap spectrometer, never the sun itself | – | `counting-states`, `same-things` |
@@ -321,7 +321,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
 |---|---:|---|---:|---|---|---|---|---|
 | `how-sure` | 1 | How does one know how wrong a number is? | 4 | outline | The errors are independent, or their dependence is known | Time the same swing twenty times, with a friend who does not see your numbers | late-hand | – |
 | `weak-signal` | 2 | How is a weak signal found in noise? | 3 | outline | Noise with a known spectrum | Record a tone below the noise with a phone, and add up the turns | under-the-noise | `how-sure`, `fourier-transform` |
-| `believing-computers` | 2 | When may one believe a simulation? | 3 | outline | The equations are the right ones, which no simulation tests | Let the page's bench lose energy on purpose | – | `small-steps`, `chains` |
+| `believing-computers` | 2 | When may one believe a simulation? | 3 | outline | The equations are the right ones, which no simulation tests | Let the page's bench lose energy on purpose | – | `small-steps` |
 | `who-decides-second` | 1 | What is a second, and who decides? | 2 | outline | Some numbers are fixed by agreement since 2019, others are measured | Measure the length of the day with a stick and a phone | – | `how-sure` |
 
 ## The virtual labs
@@ -378,10 +378,8 @@ Inquiries of mathematics that are only an outline, with what waits for them.
 | `spectral-ana` | `measurement`, `nearly` |
 | `spins` | `about-to-change`, `little-magnets` |
 | `best-function` | `action` |
-| `chains` | `believing-computers` |
 | `clifford` | `spin` |
 | `distributions` | `shaken-charge` |
-| `entropy` | `heat` |
 | `heat-wave` | `ripples` |
 | `manifolds` | `falling-geometry` |
 | `perturb` | `nearly` |

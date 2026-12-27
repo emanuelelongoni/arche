@@ -283,7 +283,7 @@ From a comb that bends water to the light of a lamp.
 ### Why is glass clear and copper not?
 
 1. **What does an atom do when a wave passes?** 1 atoms.
-   - *Needs, traced:* [How is a linear law of change solved?](linear.md#exponential)
+   - *Needs, traced:* [What does an equation with many derivatives ask?](linear.md#exponential)
    - *Missing, statement:* A thin gas of damped oscillators has a refractive index that rises with the frequency outside its lines. The library does not state it.
 2. **What does a surface send back?** 0 atoms.
    - *Missing, statement:* The returned part of a plane wave at a plane boundary is given by the two indices and the angle, and for one polarisation there is an angle at which nothing returns. The library does not state it.
@@ -316,7 +316,7 @@ From a comb that bends water to the light of a lamp.
    - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* A capacitor and a resistor obey the equation of a memory that fades. The library does not state it.
 2. **How does a radio choose one station?** 1 atoms.
-   - *Needs, traced:* [How is a linear law of change solved?](linear.md#exponential)
+   - *Needs, traced:* [What does an equation with many derivatives ask?](linear.md#exponential)
    - *Missing, statement:* The width of a resonance divided by its frequency is one over the quality, up to terms of higher order. The library does not state it.
 3. **How does a current divide among many ways?** 2 atoms.
    - *Needs, traced:* [In how many ways can a network be reduced to a tree?](combinatorics.md#graphs-first) · [How well is a graph connected?](combinatorics.md#spectra)
@@ -638,7 +638,7 @@ What can be said when nobody can follow each part.
 ### What does jitter know about friction?
 
 1. **Why does what pushes a grain also slow it?** 2 atoms.
-   - *Needs, traced:* [What is a martingale?](probability.md#fair-games) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [What happens if one reads the game from its end?](probability.md#fair-games) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
    - *Missing, statement:* In balance the strength of the noise is fixed by friction and temperature. The library does not state it.
    - *Missing, statement:* The mean square way of a kicked particle grows first with the square of the time and then linearly. The library does not state it.
 2. **How long does it take to leave a valley by chance?** 1 atoms.
@@ -651,7 +651,7 @@ What can be said when nobody can follow each part.
 ### How does a gas forget?
 
 1. **Where does the direction of time come in?** 2 atoms.
-   - *Needs, traced:* [What does it look like backwards?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [When does a chain settle?](linear.md#positive-matrices)
    - *Missing, statement:* For Boltzmann's equation the entropy does not go down, and it stands still only for Maxwell's distributions. The library does not state it.
 2. **Why is thin air as sticky as thick air?** 1 atoms.
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank) · [Which numbers are true by agreement?](#who-decides-second)
@@ -1066,7 +1066,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
    - *Missing, statement:* A step that keeps the symplectic form keeps a nearby energy for a long time. The library does not state it.
    - *Missing, statement:* Euler's step multiplies the energy of a swing by a factor greater than one. The library does not state it.
 2. **How can chance calculate a balance?** 2 atoms.
-   - *Needs, traced:* [What is a chain?](probability.md#chains) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [When does a chain settle?](linear.md#positive-matrices)
 3. **What does one check before one believes?** 0 atoms.
    - *Missing, statement:* If the error goes with a power of the step, three step sizes show the power and the limit. The library does not state it.
 

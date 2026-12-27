@@ -17,7 +17,7 @@ theorem certificate :
     unfold d
     ring
   have t : Tendsto (fun k : ℕ => 1/(2*(k:ℝ)+1)) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ _ (Tendsto.const_mul_atTop (by norm_num) tendsto_natCast_atTop))
+    tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ _ (Tendsto.const_mul_atTop (by norm_num) tendsto_natCast_atTop_atTop))
   have u : HasSum (fun k : ℕ => 1/d k) (1/2) := by
     rw [hasSum_iff_tendsto_nat_of_nonneg (fun k => one_div_nonneg.mpr (pos k).le)]
     have l := (tendsto_const_nhds (x := (1:ℝ)) |>.sub t).div_const 2

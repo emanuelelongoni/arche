@@ -8,6 +8,7 @@
 |---|---|---|---|---|---|
 | One is left over | When does a number prove that a thing is there? | `fixed-points` | about 10,600 | 31 | 7 |
 | Nobody left over | When can everyone be matched? | `matching-c` | about 10,300 | 43 | 9 |
+| No draw | Which order can nobody avoid? | `ramsey` | about 10,900 | 30 | 8 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 
 A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.

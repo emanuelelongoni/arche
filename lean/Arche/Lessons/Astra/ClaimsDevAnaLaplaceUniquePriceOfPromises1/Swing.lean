@@ -36,7 +36,7 @@ private lemma moment {p : ℝ} (hp : 0 < p) :
     (∫ t in Ioi (0:ℝ), t * (exp (-p*t) * cos t)) = (p^2-1)/(p^2+1)^2 := by
   let a : ℂ := ⟨-p,1⟩
   have ha : a.re < 0 := neg_neg_of_pos hp
-  have hn : a ≠ 0 := fun h => by simpa [h] using ha
+  have hn : a ≠ 0 := fun h => by simp [h] at ha
   let g (t : ℝ) := Complex.exp (a*t)
   let f (t : ℝ) := (t:ℂ) * g t
   have he (t : ℝ) (ht : 0 ≤ t) : ‖f t‖ = t * exp (-p*t) := by
@@ -70,10 +70,11 @@ private lemma moment {p : ℝ} (hp : 0 < p) :
   · simpa [f,g,a, IntegrableOn, Complex.exp_re, RCLike.re_to_complex] using hi.re
   · have h := integral_re hi
     rw [eq] at h
-    simp [f,g,a,Complex.exp_re,RCLike.re_to_complex,Complex.div_re,Complex.div_im,
+    simp [f,g,a,Complex.exp_re,RCLike.re_to_complex,
       Complex.normSq_apply] at h
     simp only [neg_mul]
-    rw [h]
+    rw [h, ← sq p]
+    field_simp
     ring
 
 def x (t : ℝ) := (sin t - t*cos t)/2

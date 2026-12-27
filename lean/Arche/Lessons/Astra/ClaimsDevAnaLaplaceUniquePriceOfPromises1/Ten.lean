@@ -47,7 +47,7 @@ private lemma price (c : Fin 11 → ℝ) {p : ℝ} (hp : 0 < p) :
   intro j _
   unfold g
   rw [integral_const_mul, integral_exp_mul_Ioi (neg_lt_zero.mpr (by positivity))]
-  simp [mul_comm]
+  rw [mul_zero, Real.exp_zero, neg_div_neg_eq, mul_comm]
 
 theorem certificate (p : Fin 10 → ℝ) (hp : ∀ i, 0 < p i) :
     ∃ c : Fin 11 → ℝ, c ≠ 0 ∧ (∃ t > 0, stream c t ≠ 0) ∧

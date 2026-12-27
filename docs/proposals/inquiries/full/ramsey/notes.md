@@ -4,7 +4,7 @@ Written by Opus 5.6, 27 December 2026. Design: `ramsey`.
 
 ## Sources
 
-Looked up on 27 December 2026. The original papers were not opened. Where the last column says "search", only a summary by the search engine was read, not the page.
+Looked up on 27 December 2026. Of the original papers only those marked "paper" were opened. Where the last column says "search", only a summary by the search engine was read, not the page.
 
 | Sentence | Source | Read |
 |---|---|---|
@@ -13,14 +13,15 @@ Looked up on 27 December 2026. The original papers were not opened. Where the la
 | $R(4,4) = 18$, Greenwood and Gleason 1955 | [MathWorld](https://mathworld.wolfram.com/RamseyNumber.html) | search |
 | $43 \le R(5,5) \le 46$, 2024 | [Angeltveit and McKay](https://arxiv.org/abs/2409.15709) | search |
 | Klein, Erdős, Szekeres, the name, $9$ and $17$, the conjecture | [Happy ending problem](https://en.wikipedia.org/wiki/Happy_ending_problem), [new bound of November 2026](https://arxiv.org/abs/2611.29344) | page, abstract |
-| Schur's aim was Fermat's equation among remainders | [Schur's paper, 1917](https://eudml.org/doc/145475), and an abstract by Solymosi | search |
+| Schur used his theorem for Fermat's equation among remainders | [Lecture notes by Fox](https://www.cs.rit.edu/~spr/COURSES/CCOMP/foxram5.pdf); of [Schur's paper, 1917](https://eudml.org/doc/145475), only the entry | page |
 | Van der Waerden 1927 | [Van der Waerden's theorem](https://en.wikipedia.org/wiki/Van_der_Waerden%27s_theorem) | search |
 | Hales and Jewett 1963, "Regularity and positional games" | [Hales–Jewett theorem](https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem) | page |
-| No draw in four dimensions if only lines of words count (Hindman and Tressler) | [Lavrov](https://arxiv.org/abs/1504.02753) | search |
+| No draw in four dimensions if only lines of words count (Hindman and Tressler) | [On Hales–Jewett and related numbers, 2026](https://arxiv.org/abs/2607.18111), which quotes their paper | paper |
 | Rado 1933 | [Partition regularity for linear equations](https://sites.uml.edu/daniel-glasscock/files/2021/06/partition_regularity.pdf) | search |
 | $R(k,k) \le (4-\varepsilon)^k$, 2023 | [Campos, Griffiths, Morris, Sahasrabudhe](https://arxiv.org/abs/2303.09521) | search |
-| $x$, $x+y$, $xy$ in one list | [Moreira](https://arxiv.org/abs/1605.01469) | search |
-| Pythagorean triples: $7824$, $7825$, 200 terabytes; three colours open | [Heule, Kullmann, Marek](https://www.cs.utexas.edu/~marijn/ptn/), [a paper of 2026](https://arxiv.org/abs/2607.04903) | search |
+| $x$, $x+y$, $xy$ in one list | [Moreira](https://arxiv.org/abs/1605.01469) | paper |
+| $x$, $y$, $x+y$, $xy$ in one list of fractions; Hindman's question of 1979 for whole numbers | [Bowen and Sabok](https://arxiv.org/abs/2210.12290) | paper |
+| Pythagorean triples: $7824$, $7825$, 200 terabytes; three colours open | the numbers: [Heule, Kullmann, Marek](https://www.cs.utexas.edu/~marijn/ptn/); what is open: [a survey by Frantzikinakis](https://arxiv.org/abs/2411.17523) | page; paper |
 | Paris and Harrington 1977 | [Paris–Harrington theorem](https://en.wikipedia.org/wiki/Paris%E2%80%93Harrington_theorem) | page |
 
 Without a source: Hindman's name for the theorem on all sums (the library has the theorem as an atom).

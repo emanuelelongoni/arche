@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Side by side
+  ask: 'The eigenvalues of $A + B$ are in general not sums of eigenvalues of $A$ and $B$. What does one add instead?'
+  say: 'One lets $A$ and $B$ act on different factors: $A \otimes 1 + 1 \otimes B$. If $Ax = \lambda x$ and $By = \mu y$ with $x, y \ne 0$, then $x \otimes
+    y$ is not $0$, and it is an eigenvector with the eigenvalue $\lambda + \mu$. For $A \otimes B$ the eigenvalue is $\lambda\mu$.'
+- part: Numbers that satisfy an equation
+  ask: 'Why are the sum and the product of two algebraic numbers algebraic?'
+  say: 'Each of the numbers is an eigenvalue of a rational matrix. The sum and the product are eigenvalues of matrices on the tensor product, and these
+    are rational too. So they are roots of the characteristic polynomials. The degree is the product of the two degrees from which one starts.'
+- part: Ranks, traces, determinants
+  ask: 'How are the rank, the trace and the determinant of $f \otimes g$ found from $f$ and $g$?'
+  say: 'For linear maps of finite rank the ranks are multiplied. For operators on spaces of the finite dimensions $m, n \ge 1$ the traces are multiplied,
+    and $\det(f \otimes g) = (\det f)^n(\det g)^m$. The powers appear because $f \otimes 1$ consists of $n$ copies of $f$, and $1 \otimes g$ of $m$ copies
+    of $g$.'
+- part: More numbers for the same space
+  ask: 'How does one allow complex multiples of the vectors of a real space, without choosing a basis?'
+  say: 'One takes $\mathbb{C} \otimes_{\mathbb{R}} V$, where complex numbers act on the first factor. A basis of $V$ over $\mathbb{R}$ gives a basis of
+    the new space over $\mathbb{C}$. If $V \ne 0$ has finite dimension, an operator keeps its matrix there, and so its characteristic polynomial. It is
+    the same for any subfield $K$ of a field $L$.'

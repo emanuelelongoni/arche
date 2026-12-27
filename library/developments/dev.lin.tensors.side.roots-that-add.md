@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-tensor-product-do-to-maps" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.side.roots-that-add/checks/
 mathematics: dev.lin.tensors.side.roots-that-add/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -66,6 +67,10 @@ $A \otimes 1$ and $1 \otimes B$ commute, $A^2 = 2$ and $B^2 = 3$. So $M^2 = 2 + 
 
 ::drills side
 
+Take two polynomials of your own. There is nothing to be lucky about.
+
+::live lin-tensors/own-roots
+
 ## Numbers that satisfy an equation
 
 A complex number is called *algebraic* if it is a root of a polynomial $t^n + p_{n-1}t^{n-1} + \dots + p_0$ with rational coefficients, $n \ge 1$. Each such number is an eigenvalue of [a rational matrix][^companion].
@@ -119,6 +124,11 @@ Let $K$ be a subfield of a field $L$, and let $V$ be a vector space over $K$. Th
 In terms of maps, multiplication by $b$ is $(a \mapsto ba) \otimes 1$, and $T_L$ is $1 \otimes T$.
 
 The sign $\otimes_K$ names the field whose numbers [may cross it][^cross]: $ca \otimes v = a \otimes cv$ for $c \in K$. The numbers of $L$ that do not lie in $K$ stay on their side.
+
+:::aloud
+$L \otimes_K V$ | L tensor V over K
+$V_L$ | V sub L, or: V over L
+:::
 
 [^cross]: In $\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}$ the elements $i \otimes i$ and $-1 \otimes 1$ are different: $1 \otimes 1$ and $i \otimes i$ belong to a basis. In $\mathbb{C} \otimes_{\mathbb{C}} \mathbb{C}$ they are equal.
 

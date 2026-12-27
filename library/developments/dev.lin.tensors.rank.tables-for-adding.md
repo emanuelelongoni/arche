@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-products-tensor-need" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.rank.tables-for-adding/checks/
 mathematics: dev.lin.tensors.rank.tables-for-adding/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -92,6 +93,10 @@ A shortest sum [need not be the only one][^many]. But all of them have the same 
 [^many]: For example $e_1 \otimes e_1 + e_2 \otimes e_2 = e_1 \otimes (e_1 - e_2) + (e_1 + e_2) \otimes e_2$. In matrices: if $C = PQ$, then also $C = (PG)(G^{-1}Q)$ for each invertible $G$ of size $r$.
 
 ::drills least
+
+Now a table of your own, written as a shortest sum.
+
+::live lin-tensors/own-sum
 
 ## Three factors
 

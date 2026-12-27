@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-tensor" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.universal.place-for-pairs/checks/
 mathematics: dev.lin.tensors.universal.place-for-pairs/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -47,6 +48,10 @@ So the four products are enough for *all* bilinear maps at once, whatever $W$ is
 
 ::drills bilinear
 
+Now a bilinear map of your own. It is known as soon as four numbers are known.
+
+::live lin-tensors/own-bilinear
+
 ## A space made for one purpose
 
 Can we do this for any two vector spaces, without choosing a basis? Let us first say exactly what we want. We look for a space $X$ and a bilinear map $s$ that gives each pair $(u, v)$ its place in $X$.
@@ -83,6 +88,11 @@ Because $S$ has become zero, the symbols now obey the rules
 $$\begin{aligned} (au + bu') \otimes v &= a\,(u \otimes v) + b\,(u' \otimes v) , \\ u \otimes (av + bv') &= a\,(u \otimes v) + b\,(u \otimes v') . \end{aligned}$$
 
 So $(u, v) \mapsto u \otimes v$ is bilinear. *With these rules one can transform one expression into another.* To show that two tensors are different one needs something else, and it comes in the next section.
+
+:::aloud
+$U \otimes V$ | U tensor V
+$\mathcal F / S$ | F modulo S, or: F mod S
+:::
 
 :::pause
 What is $0 \otimes v$? And multiply out $(u + u') \otimes (v + v')$.
@@ -127,6 +137,10 @@ No. If a vector $u' \ne 0$ is held fixed, $u + u'$ is not linear in $u$: for $u 
 :::
 
 ::drills define
+
+Try to break some rules yourself.
+
+::live lin-tensors/own-rule
 
 ## Forget how it was built
 

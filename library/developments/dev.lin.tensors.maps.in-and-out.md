@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-map-become-tensor" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.maps.in-and-out/checks/
 mathematics: dev.lin.tensors.maps.in-and-out/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -51,6 +52,12 @@ Let $V$ and $W$ be vector spaces over a field $K$.
 
 [^hom]: Maps are added and multiplied by numbers value by value: $(S + T)(v) = S(v) + T(v)$ and $(cT)(v) = c\,T(v)$.
 
+:::aloud
+$V^*$ | V star, or: the dual of V
+$f \otimes w$ | f tensor w
+$\operatorname{Hom}(V, W)$ | hom V W, or: the linear maps from V to W
+:::
+
 :::pause
 Let $T : V \to W$ have an image of finite dimension, with the basis $w_1, \dots, w_r$. Write $T$ as a sum of $r$ maps of the form $v \mapsto f(v)w$.
 +++
@@ -64,6 +71,10 @@ And $\Phi$ is injective because one may [collect a tensor][^collect] as $\sum f_
 So in finite dimension *a linear map is a tensor*. From now on we write $f \otimes w$ also for the map. The matrix with a single $1$ in row $i$ and column $j$ is $e_j^* \otimes e_i$, where $e_j^*$ gives the $j$-th coordinate. In infinite dimension the identity of $V$ is not a tensor: too much gets through.
 
 ::drills measure
+
+Choose $f$ and $w$ yourself, and send something through.
+
+::live lin-tensors/own-through show=measure
 
 ## Lead the output back
 
@@ -109,6 +120,10 @@ Imagine it as a picture: $T$ and $S$ stand on one closed loop, and nobody can sa
 ::proofs check-on-products
 
 ::drills trace
+
+Look at your operator in a basis that is not made for it.
+
+::live lin-tensors/own-through show=back
 
 ## One argument after the other
 

@@ -12,6 +12,7 @@ import { after, axes, axisOf, below, flip as flipped, normal as normalMatrix, pu
 import { system } from "../../components/study/hands/lin-spectral/tests3.ts";
 import { eigen, send as sendBy, singular, unit } from "../../components/study/hands/lin-svd/plane.ts";
 import { apart, guess, keep, normal as normalNumbers, polar, terms } from "../../components/study/hands/lin-svd/table.ts";
+import { angles, characteristic, common, companion, cut, inBasis, roots, shortest, side, sum as sideSum, type P } from "../../components/study/hands/lin-tensors/tables.ts";
 import { LONG, along, apply, best, by, cost, det, dot, mean, num, perp, split, tests, type Gram } from "../../components/study/hands/lin-nearest/right.ts";
 
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -332,4 +333,50 @@ test("terms of a table, polar factors, and random questions", () => {
   const l = upTo(20000).map(() => z());
   close(l.reduce((s, x) => s + x, 0) / 20000, 0, 0.03);
   close(l.reduce((s, x) => s + x * x, 0) / 20000, 1, 0.05);
+});
+
+test("a table is a sum of as many products as its rank, and an operator f ⊗ w shows f(w) in every basis", () => {
+  for (const C of some(all(9, [-1, 0, 2]), 37).map((l) => [0, 3, 6].map((i) => (l as number[]).slice(i, i + 3)))) {
+    const parts = shortest(C);
+    C.forEach((r, i) => r.forEach((x, j) => close(parts.reduce((s, { column, row }) => s + (column[i] * row[j][0]) / row[j][1], 0), x)));
+    const d = C[0][0] * (C[1][1] * C[2][2] - C[1][2] * C[2][1]) - C[0][1] * (C[1][0] * C[2][2] - C[1][2] * C[2][0]) + C[0][2] * (C[1][0] * C[2][1] - C[1][1] * C[2][0]);
+    assert.equal(parts.length === 3, d !== 0);
+  }
+  for (const [a, b, x, y, p, q, r, s] of some(all(8, [-1, 0, 1, 3]), 211) as number[][]) {
+    const M = inBasis([[x * a, x * b], [y * a, y * b]], [[p, q], [r, s]]);
+    assert.equal(M === null, p * s === q * r);
+    if (M) close(M[0][0][0] / M[0][0][1] + M[1][1][0] / M[1][1][1], a * x + b * y);
+  }
+});
+
+test("the roots add and multiply side by side", () => {
+  assert.deepEqual(characteristic(sideSum(companion(0, -2), companion(0, -3))), [1, 0, -10, 0, 1]);
+  for (const [b, c, e, f] of some(all(4, [-4, -1, 0, 1, 3]), 3) as number[][]) {
+    const [A, B] = [companion(b, c), companion(e, f)];
+    for (const how of [0, 1]) {
+      const chi = characteristic(how ? side(A, B) : sideSum(A, B));
+      assert.ok(chi.every(Number.isInteger));
+      for (const x of roots(b, c)) for (const y of roots(e, f)) {
+        const z = how ? [x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]] : [x[0] + y[0], x[1] + y[1]];
+        const [re, im] = chi.reduce(([u, v], k) => [u * z[0] - v * z[1] + k, u * z[1] + v * z[0]], [0, 0]);
+        assert.ok(Math.hypot(re, im) < 1e-6);
+      }
+    }
+  }
+});
+
+test("two whole numbers have a common divisor, and a cut keeps the angles", () => {
+  for (const m of upTo(12)) for (const n of upTo(12)) {
+    const { d, u, v } = common(m + 1, n + 1);
+    assert.equal(u * (m + 1) + v * (n + 1), d);
+    assert.ok((m + 1) % d === 0 && (n + 1) % d === 0);
+  }
+  const t: P[] = [[-4, -3], [4, -2], [0, 3]];
+  for (const l of some(all(4, [-4, -1, 0, 2, 3]), 7) as number[][]) {
+    if (l[0] === l[2] && l[1] === l[3]) continue;
+    const pieces = cut(t, [l[0], l[1]], [l[2], l[3]]);
+    for (const p of pieces) close(angles(p.map((x) => x.at)).reduce((a, b) => a + b, 0), (p.length - 2) * 180);
+    const size = (p: P[]) => Math.abs(p.reduce((s, x, i) => s + x[0] * p[(i + 1) % p.length][1] - x[1] * p[(i + 1) % p.length][0], 0)) / 2;
+    close(pieces.reduce((s, p) => s + size(p.map((x) => x.at)), 0), size(t));
+  }
 });

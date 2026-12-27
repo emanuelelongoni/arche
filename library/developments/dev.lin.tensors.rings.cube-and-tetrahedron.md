@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-changes-over-ring" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.rings.cube-and-tetrahedron/checks/
 mathematics: dev.lin.tensors.rings.cube-and-tetrahedron/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -43,6 +44,11 @@ Let $M$ and $N$ be abelian groups with $M \ne 0$ and $N \ne 0$. Then $M \otimes_
 
 (The sign $\otimes_{\mathbb{Z}}$ says that whole numbers may cross. It is our $\otimes$ for abelian groups.)
 
+:::aloud
+$\mathbb{R} / \pi\mathbb{Z}$ | R modulo pi Z
+$M \otimes_{\mathbb{Z}} N$ | M tensor N over Z
+:::
+
 :::pause
 Show that this is false: take the classes modulo $2$ and the classes modulo $3$. And what is $\mathbb{Q} \otimes \mathbb{Z}/n$ for $n \ge 1$?
 +++
@@ -52,6 +58,10 @@ In $\mathbb{Q} \otimes \mathbb{Z}/n$ we have $x \otimes b = n\frac xn \otimes b 
 :::
 
 ::drills groups
+
+How much is left for other numbers?
+
+::live lin-tensors/own-cyclic
 
 ## A quantity that no cut changes
 
@@ -100,6 +110,10 @@ $\mathbb{R}$ is a vector space over $\mathbb{Q}$. There is a $\mathbb{Q}$-linear
 That $\alpha$ is not a rational multiple of $\pi$ is the last stone. You find it among the problems. Then the proof for the cube and the tetrahedron is complete.
 
 ::drills angles
+
+The cube is not alone. Cut some upright columns.
+
+::live lin-tensors/own-prism
 
 ## From the right of one to the left of the other
 

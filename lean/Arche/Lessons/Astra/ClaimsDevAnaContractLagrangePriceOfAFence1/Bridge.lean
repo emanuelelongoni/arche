@@ -11,7 +11,7 @@ lemma normal (cg : ContDiff ℝ 1 g) {x y : E} (gx : g x = 0) (reg : fderiv ℝ 
     (best : ∀ u, g u = 0 → ‖x-y‖ ≤ ‖u-y‖) :
     ∃ t : ℝ, x-y = t • gradient g x := by
   let f : E → ℝ := fun u => ‖u-y‖^2
-  have cf : ContDiff ℝ 1 f := by unfold f; fun_prop
+  have cf : ContDiff ℝ 1 f := (contDiff_id.sub (contDiff_const (c := y))).norm_sq (𝕜 := ℝ)
   have min : IsMinOn f {u ∈ univ | g u = 0} x := by
     intro u hu
     exact pow_le_pow_left₀ (norm_nonneg _) (best u hu.2) 2

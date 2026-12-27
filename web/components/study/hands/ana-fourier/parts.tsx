@@ -48,7 +48,7 @@ export function Pull({ h, set, jumps = false, free = () => true, height = 260, l
       />
       <path className="axis" d={`M${L} 130H${W - L}`} />
       {children}
-      {h.map((v, j) => free(j) && <Grip key={j} svg={svg} x={px(j / NODES)} y={py(v)} now={v} bounds={[-1, 1]} says={dec(v, 1)} kind="a" label={`Height at ${j} twelfths`} move={(_, y) => to(j, y)} nudge={(d) => set(change(h, j, v + d / 10, jumps))} />)}
+      {h.map((v, j) => free(j) && <Grip key={j} svg={svg} x={px(j / NODES)} y={py(v)} now={v} min={-1} max={1} says={dec(v, 1)} kind="a" label={`Height at ${j} twelfths`} move={(_, y) => to(j, y)} nudge={(d) => set(change(h, j, v + d / 10, jumps))} />)}
     </svg>
   );
 }

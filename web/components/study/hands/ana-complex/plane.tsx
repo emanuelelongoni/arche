@@ -32,9 +32,9 @@ export function Hold({ svg, p, set, step = 0.5, one = ONE, kind = "a", label, re
   const same = { svg, x: +(CX + p[0] * one).toFixed(1), y: +(CY - p[1] * one).toFixed(1), kind, label, move: (x: number, y: number) => put((x - CX) / one, (CY - y) / one) };
   if (turn) {
     const degrees = Math.round((Math.atan2(p[1], p[0]) * 180) / Math.PI + 360) % 360;
-    return <Grip {...same} now={degrees} bounds={[0, 360 - turn]} says={`${degrees} degrees`} nudge={(d) => set(keep(polar(Math.hypot(p[0], p[1]), (degrees + d * turn) / 360)))} />;
+    return <Grip {...same} now={degrees} min={0} max={360 - turn} says={`${degrees} degrees`} nudge={(d) => set(keep(polar(Math.hypot(p[0], p[1]), (degrees + d * turn) / 360)))} />;
   }
-  return <Grip {...same} now={p[0]} bounds={[-reach, reach]} says={complex(p, 2)} nudge={(d, up) => (up ? put(p[0], p[1] + d * step) : put(p[0] + d * step, p[1]))} />;
+  return <Grip {...same} now={p[0]} min={-reach} max={reach} says={complex(p, 2)} nudge={(d, up) => (up ? put(p[0], p[1] + d * step) : put(p[0] + d * step, p[1]))} />;
 }
 /** Small arrows in the middle of the sides of a way. */
 export const Ways = ({ w }: { w: Point[] }) => (

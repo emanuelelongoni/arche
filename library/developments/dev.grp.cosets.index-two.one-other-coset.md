@@ -10,6 +10,7 @@ assumes:
   - {atom: grp.cosets.left-cosets-partition, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.lagrange, capability: apply}
+mathematics: dev.grp.cosets.index-two.one-other-coset/mathematics.yaml
 ---
 
 Take a square card, white on one side and dark on the other. It can be put back into its place in eight ways. In four of them the white side is up, as it was, and in the other four the card has been [turned over][^card].
@@ -189,7 +190,9 @@ If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ an
 
 ::drills two-signs
 
-We see that no group has exactly two subgroups of index $2$. Among the symmetries of the square there are three.
+We see that [no group has exactly two][^elsewhere] subgroups of index $2$. Among the symmetries of the square there are three.
+
+[^elsewhere]: More is true. If the number is finite, it is $0, 1, 3, 7, 15, \dots$, always $2^d - 1$. Divide by the subgroup that all squares generate. What is left is a vector space over the field with two elements, and [one equation cuts out each such subgroup](/read/dev.lin.dual.annihilator.equations-of-a-subspace).
 
 :::atom grp.cosets.eg-index-two-in-v4-d4-q8 | Three questions about a square
 Let $r$ be the quarter turn of a square, and let $s$ be the reflection in a diagonal. Among the eight symmetries these are subgroups of index $2$, and there are no others:

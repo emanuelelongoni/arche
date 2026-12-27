@@ -88,7 +88,7 @@ export function Walks() {
   const hue = (k: Start) => (k === "b" ? "b" : "a");
   return (
     <>
-      <svg ref={svg} viewBox={`0 0 ${W} 330`} className="art" role="img" aria-label="Two number lines with the walks of both steps">
+      <svg ref={svg} viewBox={`0 0 ${W} 330`} className="art" role="group" aria-label="Two number lines with the walks of both steps">
         {rows.map((r) => (
           <g key={r.y}>
             <path d={`M${L - 20} ${r.y}H${R + 20}`} className="axis" />
@@ -128,7 +128,7 @@ export function Walks() {
             }),
           )}
         </svg>
-        {rows.flatMap((r) => r.ks.map((k) => <Grip key={k} svg={svg} x={X(now[k])} y={r.y} now={now[k]} kind={hue(k)} label={`Start of a walk: ${STEPS[r.step].name}`} move={(x) => setStart(k, back(x))} nudge={(d) => setStart(k, now[k] + d)} />))}
+        {rows.flatMap((r) => r.ks.map((k) => <Grip key={k} svg={svg} x={X(now[k])} y={r.y} now={now[k]} min={LOW} max={HIGH} kind={hue(k)} label={`Start of a walk: ${STEPS[r.step].name}`} move={(x) => setStart(k, back(x))} nudge={(d) => setStart(k, now[k] + d)} />))}
       </svg>
       <p>Take a starting point in your hand, here or in the text. The two say the same.</p>
     </>
@@ -149,7 +149,7 @@ export function TwoWalkers() {
   return (
     <>
       <Choose names={STEPS.map((s) => s.name)} at={step} on={setStep} label="The step" />
-      <svg ref={svg} viewBox={`0 0 ${W} 330`} className="art" role="img" aria-label="Two walkers and the distance between them after each step">
+      <svg ref={svg} viewBox={`0 0 ${W} 330`} className="art" role="group" aria-label="Two walkers and the distance between them after each step">
         <path d={`M${X(2)} 14V312`} className="guide" />
         <text x={X(2)} y={328} className="num--goal">
           2
@@ -177,8 +177,8 @@ export function TwoWalkers() {
             </g>
           );
         })}
-        <Grip svg={svg} x={X(x)} y={34} now={x} kind="a" label="First walker" move={to(setX)} nudge={(d) => setX(clamp(x + d, LOW, HIGH))} />
-        <Grip svg={svg} x={X(y)} y={34} now={y} kind="b" label="Second walker" move={to(setY)} nudge={(d) => setY(clamp(y + d, LOW, HIGH))} />
+        <Grip svg={svg} x={X(x)} y={34} now={x} min={LOW} max={HIGH} kind="a" label="First walker" move={to(setX)} nudge={(d) => setX(clamp(x + d, LOW, HIGH))} />
+        <Grip svg={svg} x={X(y)} y={34} now={y} min={LOW} max={HIGH} kind="b" label="Second walker" move={to(setY)} nudge={(d) => setY(clamp(y + d, LOW, HIGH))} />
       </svg>
       <p aria-live="polite">
         {!gap ? (
@@ -242,7 +242,7 @@ export function OwnStep() {
   const steepWord = `Near ${dec(x)}, on the dark piece, the curve is steepest.`;
   return (
     <div className="ownstep">
-      <svg ref={svg} viewBox={`0 0 ${Z + 60} ${Z + 74}`} className="art art--square" role="img" aria-label="The curve of a step, with two walks on it">
+      <svg ref={svg} viewBox={`0 0 ${Z + 60} ${Z + 74}`} className="art art--square" role="group" aria-label="The curve of a step, with two walks on it">
         <rect
           x={O}
           y={14}
@@ -281,8 +281,8 @@ export function OwnStep() {
         {n > 0 && <circle cx={P(wa[n])} cy={Q(wa[n])} r={6} className="dot-a" />}
         {n > 0 && <circle cx={P(wb[n])} cy={Q(wb[n])} r={6} className="dot-b" />}
         <path className="raw" d={raw} />
-        <Grip svg={svg} x={P(a)} y={Q(0)} now={a} kind="a" label="Start of the first walker" move={(px) => setOwn({ a: clamp((px - O) / Z, 0, 1) })} nudge={(d) => setOwn({ a: clamp(a + d * 0.02, 0, 1) })} />
-        <Grip svg={svg} x={P(b)} y={Q(0)} now={b} kind="b" label="Start of the second walker" move={(px) => setOwn({ b: clamp((px - O) / Z, 0, 1) })} nudge={(d) => setOwn({ b: clamp(b + d * 0.02, 0, 1) })} />
+        <Grip svg={svg} x={P(a)} y={Q(0)} now={a} min={0} max={1} kind="a" label="Start of the first walker" move={(px) => setOwn({ a: clamp((px - O) / Z, 0, 1) })} nudge={(d) => setOwn({ a: clamp(a + d * 0.02, 0, 1) })} />
+        <Grip svg={svg} x={P(b)} y={Q(0)} now={b} min={0} max={1} kind="b" label="Start of the second walker" move={(px) => setOwn({ b: clamp((px - O) / Z, 0, 1) })} nudge={(d) => setOwn({ b: clamp(b + d * 0.02, 0, 1) })} />
       </svg>
       <div className="ownstep__side">
         <p className="lab">Draw a curve from left to right, or begin with</p>

@@ -1,27 +1,24 @@
 title: Points without an origin
 question: What is geometry before anyone has chosen an origin?
 answer: >-
-  The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. No other sum of multiples of points
-  has a meaning, and these are enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points in the plane serve as
-  coordinates as well as an origin and a basis. Conversely, a plane in which parallels behave well and Desargues's theorem holds has its numbers built in.
+  The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. In a space with more than one point a sum of multiples of points has a meaning only if the weights add up to 0, and then it is a vector, or to 1, and then it is a point. This is enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points of the plane that are not on one line serve as coordinates as well as an origin and a basis. Conversely, a plane in which parallels behave well and Desargues's theorem holds has its numbers built in.
 belongs: >-
-  A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where the weights must be
-  positive, have an inquiry of their own.
+  A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where no weight may be negative, have an inquiry of their own.
 readings:
   - id: averages-need-no-origin
     question: What can one do with points when none of them is zero?
     role: spine
     exists: dev.grp.actions.torsor.points-without-origin
     answer: >-
-      Subtract two of them, which gives a shift, and take averages with weights of sum 1, which gives a point. Every other combination depends on the origin.
-      An average is the point where the pulls cancel. Averages may be taken step by step, three points can serve as coordinates, and the maps that respect averages are the linear
-      maps followed by a shift. All this is what the solutions of a linear equation have in common.
+      Subtract two of them, which gives a shift, and take averages with weights of sum 1, which gives a point. In a space with more than one point a combination is a shift only if its weights add up to 0, and a point only if they add up to 1. Every other one depends on the origin.
+      An average is the point where the pulls cancel. Averages may be taken step by step, if no step has the total weight 0. Three points that are not on one line can serve as coordinates in the plane, and the maps that respect averages are the linear
+      maps followed by a shift. All this is what the solutions of a linear equation have in common, if there are any.
     opening: >-
       Ten and twenty degrees Celsius are 50 and 68 in Fahrenheit. The two scales disagree about the sum and about "twice as warm", and agree about the mean.
     able:
       - tell from the weights whether a combination of points is a point, a shift or neither
       - find balance points step by step, and prove that lines meet by doing it in several ways
-      - find the three weights of a point of the plane, and read its position from their signs
+      - find the three weights of a point of the plane, and over the real numbers read its position from their signs
       - recover the linear part of a map that respects averages
     atoms: [geo.affine.combination, geo.affine.grouping, geo.affine.map-averages, grp.actions.torsor-difference-laws, geo.plane.varignon]
     shows:
@@ -30,7 +27,7 @@ readings:
       examples: [grp.actions.eg-linear-equation-as-a-torsor]
     leads:
       affine/lines-that-meet: Masses in the corners, used with other weights.
-      affine/flats: The sets that contain all averages of their points.
+      affine/flats: The non-empty sets that contain all averages of their points.
       affine/three-points: Averages as names of points, and a map known from three images.
       affine/numbers-from-parallels: One begins with points and lines and asks where the numbers come from.
       contraction/why-has-contraction-fixed-point: Replace each point by the midpoint between it and a fixed point $C$. This step halves the distance between any two points. If it is repeated, it leads from every starting point as close to $C$ as one likes, and only $C$ stays.
@@ -81,7 +78,7 @@ readings:
       weights, and the map must send it to the point with the same name. So exactly one invertible affine map sends the corners of one triangle, in a given order, to those of
       another: the triangles with ordered corners are a torsor under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
     opening: >-
-      A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room and a coin that lies on the floor. On the plan the three corners are
+      A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room, not on one line, and a coin that lies on the floor. We treat the rays of light as parallel. On the plan the three corners are
       marked, and the coin is not. Can you mark it?
     able:
       - find the barycentric coordinates of a point, and the image of a point from them
@@ -90,7 +87,7 @@ readings:
       - find the fixed points of an affine map, or show that there are none
     needs:
       affine/averages-need-no-origin: Affine maps respect averages.
-      affine/flats: The points at which one coordinate is 0, and the fixed points of a map, form flats.
+      affine/flats: For each corner of the triangle, the points whose weight at this corner is 0 form the line through the other two. The fixed points of an affine map from a space to itself form a flat, if there are any.
     atoms: [geo.affine.coordinates, geo.affine.determined, geo.affine.group, geo.affine.fixed]
     shows:
       terms: [geo.affine.independent, geo.affine.map, grp.actions.torsor]
@@ -102,8 +99,7 @@ readings:
       contraction/why-has-contraction-fixed-point: A smaller plan of a hall lies on its floor. Exactly one point of the hall lies under its own picture. A linear equation gives this point, and so does repeating the step from a point to the place of its picture.
     note: >-
       Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first
-      the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph
-      respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
+      the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph respects averages: we replace it by a projection along parallels, which is an affine map. This is an idealisation. From far away the rays are only nearly parallel, and the true map is projective, which is the subject of `projective`. Problem: x.geo.affine.midpoints.
 
   - id: ratios
     question: What can be measured without a ruler?
@@ -145,11 +141,9 @@ readings:
     role: spine
     exists: dev.geo.affine.ceva.masses-and-water
     answer: >-
-      Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet
-      exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and
-      the lines are parallel.
+      Put masses in the corners of a triangle. If two of them do not add up to 0, they balance on the line of their side. If all three do not add up to 0 either, the whole balances on the line from there to the third corner. Take one point on each side line, but no corner. The three ratios come from one choice of masses, none of them 0, exactly when their product is 1. Then the lines from the corners to these points meet, if the masses do not add up to 0. If they do, there is no balance point, and the lines are parallel.
     opening: >-
-      Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
+      Take a triangle in the real plane. Divide each side at a point between its ends in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
     able:
       - find masses for given ratios, or show that there are none
       - prove the theorems of Ceva and Menelaus in this way
@@ -163,13 +157,14 @@ readings:
       terms: [geo.affine.ratio]
       proofs: [geo.plane.ceva.proof]
 
+    leads:
+      graph-means/when-differences-come-from-heights: Three ratios come from masses exactly if their product round the triangle is $1$. In any network, steps come from heights exactly if every round trip adds up to $0$. That page also finds how many round trips one has to test.
   - id: numbers-from-parallels
     question: Where do the numbers of a plane come from?
     role: spine
     exists: dev.geo.affine.coordinates.nine-players
     answer: >-
-      From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative
-      group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute
+      From its shifts. Suppose only that two different points lie on exactly one line, that there is exactly one parallel to a line through each point, that there are three different points that are not on one line, and that Desargues's theorem holds, for lines through one point and for parallel lines. Then the shifts form a commutative group that carries any point to any other in exactly one way. The homomorphisms from this group to itself that carry every shift except the identity to a shift of the same direction or to the identity form a division ring. With it the plane has coordinates. The numbers commute
       exactly when Pappus's theorem holds.
     opening: >-
       Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
@@ -184,16 +179,17 @@ readings:
       terms: [geo.coordinates.dilatation, geo.coordinates.desargues]
       proofs: [geo.coordinates.translations.proof, geo.coordinates.theorem.proof]
 
+    leads:
+      direct/from-inside: Two shifts in different directions commute. Each carries the lines of the other to parallel lines, and so in either order a point ends where the same two parallels cross. That page has the same argument for any group. If two normal subgroups have only the identity in common, every element of one commutes with every element of the other.
   - id: maps-that-keep-lines
     question: Must a map that keeps straight lines be linear?
     role: spine
     exists: dev.geo.affine.lines.where-did-it-go
     answer: >-
-      For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it
-      treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex
-      numbers have others, and conjugation keeps all complex lines.
+      For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms. Follow it by a shift, so that a chosen point $O$ stays where it is. Then it keeps sums of the shifts from $O$. It treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex
+      numbers have others, and conjugation of all coordinates carries complex lines to complex lines.
     opening: >-
-      Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said
+      Someone rearranges the points of the real plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said
       about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree. Why?
     able:
       - prove that parallels go to parallels, and find where a third number is needed
@@ -215,7 +211,39 @@ readings:
     leads:
       projective/how-much-must-one-know: The same question for maps that may send a point to infinity.
       transcendence/what-all-algebraically-closed-fields: The real numbers have only one automorphism, and so every bijection of the real plane that sends lines to lines is affine. The complex numbers have very many. Each of them, applied to both coordinates, gives a bijection of $\mathbb{C}^2$ that sends lines to lines.
+      complements/point-stabiliser: Over the field with two elements all $24$ rearrangements of the four points of the plane are affine. So $S_4$ is made of the four shifts and the six maps fixing one point. For five or more points $S_n$ does not split like this.
     note: >-
       Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an
       automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the
       atom does, and let the reader do the case of dependent vectors. A second exercise: which bijections of a line keep its only line? This shows why the dimension must be at least 2.
+  - id: what-average-proves
+    exists: dev.geo.affine.average.ask-everybody
+    question: What does an average prove?
+    role: bridge
+    joins: [complements, plane-motions, nearest]
+    answer: >-
+      That a question with a symmetry has a symmetric answer, if averages of answers are answers. Let a finite group with $N$ elements act on a non-empty flat by affine maps, and let it be possible to divide by $N$. Then the average of the points to which the group carries one point is left alone by the whole group. The points may be places, answers of an equation, projections or cosets. So one proof gives a point that every symmetry of a figure leaves alone, invariant complements of subspaces, and the theorem that in a finite group all complements of a commutative normal subgroup are conjugate, if its order and its index have no common divisor except 1. One flat, the ways to share a loaf among the elements of the group, decides for all others.
+    opening: >-
+      Three people share a loaf, $x+y+z=1$. The question treats them alike, and one of its answers does so too. If they have found a coin that cannot be cut, there are many answers and no such answer.
+    able:
+      - look at all answers of a question at once and let its symmetries act on them
+      - replace something that has no averages by something that has them, a subspace by a projection
+      - say where the proof divides, and find a flat without a fixed point if one cannot divide
+      - state the theorem for points with a commutative group of shifts, without a field
+    needs:
+      affine/averages-need-no-origin: Averages of points, and the maps that respect them.
+    helps:
+      plane-motions/which-figures-have-which-groups: Take any point, and all its images under the finitely many symmetries of a figure. By the same argument their average is left alone by every symmetry.
+      complements/how-many: Complements of a normal subgroup, and an example where they are not conjugate.
+      homs/isomorphism: Homomorphisms of groups.
+      basis/why-there-always-basis: A basis of a subspace can be completed to a basis of the space.
+    atoms: [grp.extensions.maschke, grp.extensions.schur-zassenhaus-abelian-kernel]
+    shows:
+      examples: [grp.extensions.eg-averaging-a-projection]
+    leads:
+      complete-reducibility/what-averaging-prove-over-what: Over what else may one average? There compact groups and some infinite ones take the place of finite groups.
+      nearest/how-shadow-vector-computed: A finite group of real matrices leaves some inner product alone. For this inner product the vectors perpendicular to an invariant subspace form an invariant complement.
+      sequences/a-way-back: A projection that keeps $W$ is a way back for the inclusion of $W$. The average makes a way back that agrees with the group.
+      free-forget/what-mean-free-on-something: The maps from this flat to a flat $X$ that respect averages and the group correspond to the points of $X$. So it is free on one point.
+    note: >-
+      The general theorem, for a torsor under a commutative group on which multiplication by $N$ is a bijection, and the flat that decides for all are proved in the page and need certificates. The conjugacy of complements is a use of the general theorem: the other complement acts on the cosets of the first. Do not claim that dividing by $N$ is necessary in each single case. The proof with an inner product needs positive weights and is a problem.

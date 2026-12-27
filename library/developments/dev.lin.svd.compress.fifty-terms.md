@@ -41,7 +41,7 @@ For $k < p$ the error is $A - A_k = \sigma_{k+1}u_{k+1}v_{k+1}^{\mathsf T} + \cd
 
 ## Could one be cleverer?
 
-There are very many matrices of rank at most $k$. We have looked at one, and it was chosen because it was easy to write down. Perhaps another choice of rows and columns comes nearer?
+For $k = 0$ there is only the zero matrix to choose. But for $k \ge 1$ there are infinitely many matrices of rank at most $k$. We have looked at one, and it was chosen because it was easy to write down. Perhaps another choice of rows and columns comes nearer?
 
 Let $k < p$, and let $B$ be any matrix of the same shape and of rank at most $k$. (For $k \ge p$ there is nothing to show, because the error is already $0$.) To see that $A - B$ is large, we need one vector on which $A$ and $B$ differ a lot. On which vectors does $B$ do the least? On its kernel. *If $Bw = 0$, then $(A - B)w = Aw$.* So look for a vector $w$ in the kernel of $B$ that $A$ stretches strongly.
 
@@ -109,7 +109,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Every matrix is a sum of products of a column and a row, ordered by size. The sizes are the singular values.
 - The first $k$ terms are a best approximation by a matrix of rank at most $k$. In the norm the error is $\sigma_{k+1}$.
 - The proof looks at the kernel of the other matrix. If $k$ is smaller than the numbers of rows and columns, this kernel is so large that it contains a vector $\ne 0$ from the span of $v_1, \dots, v_{k+1}$, which $A$ stretches at least by $\sigma_{k+1}$.
-- The smallest singular value of a square matrix of size at least $1$ is the distance to the matrices without inverse. The determinant does not show this distance.
+- The smallest singular value of a square matrix of size at least $1$ is the distance to the matrices without inverse. From size two on the determinant alone does not tell this distance: $I$ and $\begin{pmatrix} 2 & 0 \\ 0 & \frac12 \end{pmatrix}$ have the same determinant and the distances $1$ and $\frac12$.
 :::
 
 ## Problems

@@ -208,7 +208,7 @@ Let $\varphi = \varphi_a$ and $g = \varphi \circ f \circ \varphi^{-1}$. This is 
 :::
 
 :::write plate proof | The hottest place of a plate
-A thin metal plate has the shape of the closed disc $|z| \le 1$. Its edge is kept at temperatures that differ from place to place, but do not change in time. After a long time the temperature $u(z)$ inside does not change any more. Physics says that inside $u$ is then the real part of a holomorphic function $f$. Up to the edge $u$ is continuous.
+A thin plate of one and the same metal has the shape of the closed disc $|z| \le 1$. Its edge is kept at temperatures that differ from place to place, but do not change in time. Its two faces are insulated, and nowhere inside is it heated or cooled. After a long time the temperature $u(z)$ inside does not change any more. In the usual model of heat $u$ is then on the open disc the real part of a holomorphic function $f$. We take this from physics. Up to the edge $u$ is continuous.
 
 1. Show that the plate has its highest and its lowest temperature on the edge.
 2. Show that the temperatures of the edge determine those of the inside.

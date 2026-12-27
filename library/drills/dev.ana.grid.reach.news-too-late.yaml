@@ -1,0 +1,152 @@
+owner: dev.ana.grid.reach.news-too-late
+piles:
+- name: hear
+  title: From where does it hear?
+  show: 2
+  place: after the proof with the hump that nobody asks for
+  note: '*Count columns.* In one step the news moves a fixed number of columns, and the shape moves $r$ columns. Compare
+    the two before you calculate anything.'
+  items:
+  - id: dev.ana.grid.reach.news-too-late/stretch
+    marks: {purpose: find-the-stretch, capability: apply, about: [ana.grid.reach], needs: [], world: a river, load: 2, belief: The
+        size of the grid does not matter for what is heard.}
+    form: numbers
+    question: Each new value is calculated from the old values at the place itself, one place to the left and two places
+      to the left. The places are half a metre apart, and a step takes $0.1$ seconds.
+    rows:
+    - Smallest place on which the value at the place $20$ after $1$ second can depend
+    - Largest such place
+    - Greatest speed to the right, in metres a second, at which the table still hears enough
+    answer:
+    - 10
+    - 20
+    - 10
+    explanation: One second is ten steps. In each step the news comes at most one metre further from the left, and never
+      from the right. So the value depends only on places from $10$ to $20$. A shape may move at most one metre in $0.1$
+      seconds.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.reach.news-too-late/which-steps
+    marks: {purpose: find-the-longest-step, capability: apply, about: [ana.grid.reach], needs: [], world: a river, load: 1,
+      belief: The step in time only decides how exact the result is.}
+    form: choice
+    many: true
+    question: A shape moves to the right at $3$ metres a second. The table has a value at every metre, and it asks the place
+      itself and the left neighbour. With which steps in time does it hear from the place on which the true value depends?
+    options:
+    - $0.2$ seconds
+    - $\frac13$ second
+    - $0.5$ seconds
+    - $1$ second
+    notes:
+    - ''
+    - Is the end of the stretch still a part of it?
+    - The shape moves by $1.5$ metres in one step.
+    - ''
+    answer:
+    - 0
+    - 1
+    explanation: In one step of $k$ seconds the shape moves by $3k$ metres, and the news by at most one metre. So one needs
+      $3k \le 1$. With $k = \frac13$ the true place is just at the end of the stretch.
+    lean:
+      status: open
+      scope: To be written.
+- name: between
+  title: Read off the chord
+  show: 2
+  place: after the loss of height
+  note: '*Two weights.* The new value lies between two old ones, nearer to the one whose place is nearer. Check whether
+    the new values add up to as much as the old ones.'
+  items:
+  - id: dev.ana.grid.reach.news-too-late/one-step
+    marks: {purpose: step-by-hand, capability: apply, about: [ana.grid.upwind], needs: [], world: a river, load: 1, belief: The
+        neighbour gets the weight one minus r.}
+    form: numbers
+    question: The old values are $0$, $8$, $4$, $0$ at the places $1$, $2$, $3$, $4$, and $0$ everywhere else. Make one
+      step of the rule with $r = \frac14$.
+    rows:
+    - New value at the place $2$
+    - New value at the place $3$
+    - New value at the place $4$
+    answer:
+    - 6
+    - 5
+    - 1
+    explanation: 'The new value is $\frac34$ of the old one and $\frac14$ of its left neighbour: $6 + 0$, $3 + 2$ and $0
+      + 1$. Together this is $12$, as before. The rule moves the water and loses none, but the top is lower.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.reach.news-too-late/finer
+    marks: {purpose: price-of-exactness, capability: apply, about: [ana.grid.upwind], needs: [], world: a river, load: 2,
+      belief: Twice the work halves the error.}
+    form: numbers
+    question: A river is calculated with $r = \frac12$ up to a fixed time. Then the calculation is repeated with half the
+      distance between the places and half the step in time.
+    rows:
+    - By which number is the bound for the error divided?
+    - By which number is the work multiplied?
+    - By which number would the bound be divided if one took $r = \frac34$ on the first grid?
+    answer:
+    - 2
+    - 4
+    - 2
+    explanation: The bound is $\frac M2(1 - r)h\,ct$, and only $h$ has changed. There are twice as many lines, each with
+      twice as many values. With $r = \frac34$ in place of $\frac12$ the factor $1 - r$ is halved.
+    lean:
+      status: open
+      scope: To be written.
+- name: both
+  title: What does hearing prove?
+  show: 2
+  place: after the table with both neighbours
+  note: '*Yes, no, or nothing.* The condition of hearing can say no. Ask of each sentence whether it follows from the theorem
+    or only sounds like it.'
+  items:
+  - id: dev.ana.grid.reach.news-too-late/to-the-left
+    marks: {purpose: which-side-to-ask, capability: recognise, about: [ana.grid.upwind], needs: [], world: a river, load: 2,
+      belief: The rule for one direction serves for both.}
+    form: choice
+    question: A river flows to the left, with $r = -\frac12$. Which rule has a bound for its error that goes to $0$ with
+      the grid, for a shape with a bounded second derivative?
+    options:
+    - $\frac32\,\text{old}(x) - \frac12\,\text{old}(x - h)$
+    - $\frac12\,\text{old}(x) + \frac12\,\text{old}(x + h)$
+    - $\text{old}(x) + \frac14\bigl(\text{old}(x + h) - \text{old}(x - h)\bigr)$
+    - $\frac12\,\text{old}(x) + \frac12\,\text{old}(x - h)$
+    notes:
+    - From which side does the water come?
+    - ''
+    - Does hearing enough protect against an explosion?
+    - Try a shape that is $1$ at one place only.
+    answer: 1
+    explanation: The water that is at $x$ after the step was at $x + \frac h2$ before. This is between the place and its
+      right neighbour, in the middle. The first rule asks only the left. The third one hears enough, but for some smooth
+      shapes its error grows without bound. The last one moves the shape to the right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.reach.news-too-late/what-follows
+    marks: {purpose: what-the-condition-says, capability: recognise, about: [ana.grid.reach], needs: [], world: a river,
+      load: 2, belief: 'If the condition fails, the result is wrong for every start.'}
+    form: choice
+    question: A rule asks the place itself and both neighbours. The river has $r = \frac32$. What can one say without knowing
+      the numbers in the rule?
+    options:
+    - It converges, if the numbers are chosen well.
+    - It is wrong for every start.
+    - For some smooth start the values do not converge to the truth.
+    - It explodes.
+    notes:
+    - How far does the news move in one step, and how far the shape?
+    - Try a start that has the same value everywhere.
+    - ''
+    - A rule that always gives $0$ does not explode.
+    answer: 2
+    explanation: The true place is one and a half columns away, and the rule hears at most one column further in each step.
+      So there is a smooth start for which the values do not converge. For other starts, such as a constant one, they may
+      still be right.
+    lean:
+      status: open
+      scope: To be written.

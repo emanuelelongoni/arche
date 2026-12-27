@@ -29,8 +29,9 @@ theorem certificate (p q : ℂ → ℝ) (hp : ∀ z ≠ 0, ContDiffAt ℝ ∞ p 
       have dp := ((hp z hz).differentiableAt (by simp)).hasFDerivAt
       have dq := ((hq z hz).differentiableAt (by simp)).hasFDerivAt
       have ex : x = x.re • (1:ℂ) + x.im • I := by simp [Complex.real_smul]
-      rw [((dp.mul_const (u 0).re).add_fun (dq.mul_const (u 0).im)).fderiv]
-      conv_lhs => arg 1; rw [ex]
+      erw [((dp.mul_const (u 0).re).add (dq.mul_const (u 0).im)).fderiv]
+      conv_lhs => arg 2; rw [ex]
+      simp only [map_add,map_smul,smul_eq_mul]
       simp
       ring
     rw [e,e]

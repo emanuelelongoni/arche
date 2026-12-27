@@ -162,3 +162,101 @@ private lemma lower {θ : ℝ → ℝ} {U D : Finset ℝ} (H : Data θ U D) :
   have e := (he i).symm.trans ((congrArg θ hij).trans (he j))
   push_cast at e
   exact Fin.ext (by exact_mod_cast (show (i.val:ℝ) = j.val by linarith))
+
+-- Two excursions over angle zero and back, followed by three uninterrupted turns.
+private def zig (t : ℝ) :=
+  if t ≤ 1/8 then 4*t-1/4 else
+  if t ≤ 2/8 then 3/4-4*t else
+  if t ≤ 3/8 then 4*t-5/4 else
+  if t ≤ 4/8 then 7/4-4*t else 6*t-13/4
+
+private def A : Finset ℝ := {1/16,5/16,13/24,17/24,21/24}
+private def B : Finset ℝ := {3/16,7/16}
+private def C : Finset ℝ := {15/24,19/24,23/24}
+
+private lemma bounds {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+    -1/4 ≤ zig t ∧ zig t ≤ 11/4 := by
+  obtain ⟨hl,hr⟩ := ht
+  unfold zig
+  split_ifs <;> constructor <;> linarith
+
+private lemma hit {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) (hp : positive zig t) :
+    t ∈ A ∨ t ∈ B := by
+  obtain ⟨n,hn⟩ := hp
+  obtain ⟨hl,hr⟩ := bounds ht
+  have l : -1 < n := by exact_mod_cast (show (-1:ℝ) < n by linarith)
+  have r : n < 3 := by exact_mod_cast (show (n:ℝ) < 3 by linarith)
+  have l' : 0 ≤ n := by omega
+  simp only [A,B,Finset.mem_insert,Finset.mem_singleton]
+  unfold zig at hn
+  interval_cases n <;> norm_num at hn <;> split_ifs at hn <;> grind
+
+private lemma opposite : ∀ t, t ∈ C ↔ t ∈ Ico (0:ℝ) 1 ∧ negative zig t := by
+  intro t
+  simp only [C,Finset.mem_insert,Finset.mem_singleton]
+  constructor
+  · rintro (rfl|rfl|rfl)
+    · exact ⟨by norm_num,0,by norm_num [zig]⟩
+    · exact ⟨by norm_num,1,by norm_num [zig]⟩
+    · exact ⟨by norm_num,2,by norm_num [zig]⟩
+  · rintro ⟨ht,n,hn⟩
+    obtain ⟨hl,hr⟩ := bounds (Ico_subset_Icc_self ht)
+    have l : -1 < n := by exact_mod_cast (show (-1:ℝ) < n by linarith)
+    have r : n < 3 := by exact_mod_cast (show (n:ℝ) < 3 by linarith)
+    have l' : 0 ≤ n := by omega
+    unfold zig at hn
+    obtain ⟨ha,hb⟩ := ht
+    have hc : n ≤ 2 := by omega
+    clear l r hl hr
+    interval_cases n <;> norm_num at hn <;> split_ifs at hn <;>
+      first | (left; linarith) | (right;left;linarith) | (right;right;linarith)
+
+set_option maxHeartbeats 1000000 in
+private lemma zigData : Data zig A B := by
+  constructor
+  · apply Continuous.continuousOn
+    unfold zig
+    repeat' first | apply Continuous.if_le | fun_prop | (intro x e; rw [e]; norm_num)
+  · exact ⟨3,by norm_num [zig]⟩
+  · rintro ⟨n,hn⟩
+    norm_num [zig] at hn
+    have l : -1 < n := by exact_mod_cast (show (-1:ℝ) < n by linarith)
+    have r : n < 0 := by exact_mod_cast (show (n:ℝ) < 0 by linarith)
+    omega
+  · intro t
+    refine ⟨?_,fun h => hit h.1 h.2⟩
+    simp only [A,B,Finset.mem_insert,Finset.mem_singleton]
+    rintro ((rfl|rfl|rfl|rfl|rfl)|rfl|rfl)
+    · exact ⟨by norm_num,0,by norm_num [zig]⟩
+    · exact ⟨by norm_num,0,by norm_num [zig]⟩
+    · exact ⟨by norm_num,0,by norm_num [zig]⟩
+    · exact ⟨by norm_num,1,by norm_num [zig]⟩
+    · exact ⟨by norm_num,2,by norm_num [zig]⟩
+    · exact ⟨by norm_num,0,by norm_num [zig]⟩
+    · exact ⟨by norm_num,0,by norm_num [zig]⟩
+  · norm_num [A,B,Finset.disjoint_left]
+  · intro t ht
+    unfold rises
+    filter_upwards [lt_mem_nhds (show t-1/100 < t by linarith),
+      gt_mem_nhds (show t < t+1/100 by linarith)] with s hs hr
+    simp only [A,Finset.mem_insert,Finset.mem_singleton] at ht
+    rcases ht with rfl|rfl|rfl|rfl|rfl <;> norm_num [zig] <;> split_ifs <;> grind
+  · intro t ht
+    unfold falls
+    filter_upwards [lt_mem_nhds (show t-1/100 < t by linarith),
+      gt_mem_nhds (show t < t+1/100 by linarith)] with s hs hr
+    simp only [B,Finset.mem_insert,Finset.mem_singleton] at ht
+    rcases ht with rfl|rfl <;> norm_num [zig] <;> split_ifs <;> grind
+  · norm_num [A,Finset.card_insert_of_notMem]
+  · norm_num [B,Finset.card_insert_of_notMem]
+
+theorem certificate :
+    (∀ (θ : ℝ → ℝ) (U D : Finset ℝ), Data θ U D →
+      θ 1 - θ 0 = 3 ∧
+      ∃ t : Fin 3 → ℝ, Function.Injective t ∧ ∀ i, t i ∈ Ico (0:ℝ) 1 ∧ negative θ (t i)) ∧
+    ∃ (θ : ℝ → ℝ) (U D M : Finset ℝ), Data θ U D ∧ M.card = 3 ∧
+      ∀ t, t ∈ M ↔ t ∈ Ico (0:ℝ) 1 ∧ negative θ t :=
+  ⟨fun _ _ _ h => ⟨winding h, lower h⟩,
+    zig,A,B,C,zigData,by norm_num [C,Finset.card_insert_of_notMem],opposite⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Crossings

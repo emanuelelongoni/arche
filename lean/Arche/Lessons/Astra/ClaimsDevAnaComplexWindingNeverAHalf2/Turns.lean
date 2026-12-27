@@ -24,27 +24,27 @@ lemma unit (t) : ‖circle t‖ = 1 := by simp [circle,P,norm_exp]
 lemma sm : ContDiff ℝ ∞ circle := (ofRealCLM.contDiff.mul contDiff_const).cexp
 lemma ends : circle 1 = circle 0 := by simp [circle,P,exp_two_pi_mul_I]
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 450000 in
 theorem certificate :
     turns (fun t => circle t ^ 3 + 1/2) 3 ∧
     turns (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) (-1) ∧
     turns (fun t => 3 + circle t) 0 := by
   let f := fun t => 1 + 1 / (2 * circle t ^ 3)
-  have hf (t) : f t ∈ slitPlane := mem_slitPlane_of_norm_lt_one (by norm_num [unit])
+  have hf (t) : f t ∈ slitPlane := mem_slitPlane_of_norm_lt_one (z := 1 / (2 * circle t ^ 3)) (by norm_num [unit])
   have cf : Continuous f := continuous_const.add
     (continuous_const.div (continuous_const.mul (sm.continuous.pow 3)) (fun t =>
-      mul_ne_zero two_ne_zero (pow_ne_zero 3 (exp_ne_zero _))))
-  refine ⟨compute _ ((sm.pow 3).add contDiff_const)
-    (fun t => 3 * ((t:ℂ) * P) + log (f t)) ?_ ?_ (by simp [ends]) _ ?_,
-    compute _ ((sm.pow 2).mul ((conjCLE.contDiff.comp sm).pow 3))
-      (fun t => -((t:ℂ) * P)) (by fun_prop) ?_ (by simp [ends]) _ ?_,
-    compute _ (contDiff_const.add sm) (fun t => log (3 + circle t)) ?_ ?_ (by simp [ends]) _ ?_⟩
+      mul_ne_zero two_ne_zero (pow_ne_zero 3 (show circle t ≠ 0 from exp_ne_zero _))))
+  refine ⟨compute (fun t => circle t ^ 3 + 1/2) ((sm.pow 3).add contDiff_const)
+    (fun t => 3 * ((t:ℂ) * P) + log (f t)) ?_ ?_ (by simp [ends]) 3 ?_,
+    compute (fun t => circle t ^ 2 * (conj (circle t)) ^ 3) ((sm.pow 2).mul ((conjCLE.contDiff.comp sm).pow 3))
+      (fun t => -((t:ℂ) * P)) (by fun_prop) ?_ (by simp [ends]) (-1) ?_,
+    compute (fun t => 3 + circle t) (contDiff_const.add sm) (fun t => log (3 + circle t)) ?_ ?_ (by simp [ends]) 0 ?_⟩
   · exact Continuous.add (by fun_prop) (cf.clog hf)
   · intro t
     rw [exp_add,exp_log (slitPlane_ne_zero (hf t)),
       show exp (3 * ((t:ℂ) * P)) = circle t ^ 3 by
         unfold circle
-        rw [show (3:ℂ) * ((t:ℂ) * P) = t*P + t*P + t*P by ring,exp_add,exp_add];ring]
+        rw [show (3:ℂ) * ((t:ℂ) * P) = (t:ℂ)*P + (t:ℂ)*P + (t:ℂ)*P by ring,exp_add,exp_add];ring]
     unfold f
     have hn : circle t ≠ 0 := exp_ne_zero _
     field_simp

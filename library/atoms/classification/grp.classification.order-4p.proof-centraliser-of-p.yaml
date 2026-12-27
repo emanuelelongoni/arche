@@ -141,8 +141,8 @@ requires:
   reason: Force the normal subgroup of order p as in the other proof.
 - atom: grp.homs.n-over-c
   capability: apply
-  reason: Use conjugation on the normal subgroup of order p to put the quotient by its centraliser inside its
-    automorphism group.
+  reason: Use conjugation on the normal subgroup of order p to put the quotient by its centraliser inside its automorphism
+    group.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: Identify that automorphism group with the multiplicative group of the field of p elements.
@@ -173,3 +173,9 @@ requires:
 - atom: grp.classification.order-4p-distinct
   capability: apply
   reason: Use the invariant table to distinguish the groups arising in the three centraliser cases.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders4pAndPSquaredQ2/Centralizer.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ2.Centralizer.certificate
+  scope: Classifies every group of order 4p for prime p at least five by centralizer index 1, 2 or 4, with a cyclic
+    kernel argument at index two. Proves uniqueness and normality of the order-p subgroup, unique model up to isomorphism,
+    model orders, separation and exact count. The final reference to p = 3 is outside the theorem.

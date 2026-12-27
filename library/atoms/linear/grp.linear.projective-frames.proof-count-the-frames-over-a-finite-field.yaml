@@ -53,15 +53,20 @@ annotations:
 requires:
 - atom: grp.linear.regular-action-on-bases
   capability: apply
-  reason: Count the ordered bases above the first n points of a frame before quotienting by the choices of
-    scalar.
+  reason: Count the ordered bases above the first n points of a frame before quotienting by the choices of scalar.
 - atom: grp.linear.projective-groups
   capability: apply
-  reason: Compare the number of frames with the group order obtained by dividing the linear group order by
-    the scalar subgroup order.
+  reason: Compare the number of frames with the group order obtained by dividing the linear group order by the scalar
+    subgroup order.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Compute the size of the standard frame orbit from its trivial stabiliser.
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Transport the trivial stabiliser to every frame after establishing transitivity.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace2/Frames.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace2.Frames.certificate
+  scope: Parts 2 and 3 over every finite field for n ≥ 2, as assigned. Counts spanning lists via bases and the last
+    point via all nonzero coordinates. Proves simple transitivity by comparing with the standard orbit, the scalar
+    stabilizer and both cardinality formulas. Part 1 and infinite fields are outside this proof.

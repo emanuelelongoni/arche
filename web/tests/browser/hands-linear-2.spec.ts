@@ -1,0 +1,69 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { open } from "./plates";
+
+const at = (id: string) => `/read/dev.lin.${id}`;
+const plate = (page: Page, n = 0) => page.locator(".plate").nth(n);
+const slider = (p: Locator, name: string | RegExp) => p.getByRole("slider", { name });
+const take = (p: Locator, name: string) => p.getByRole("button", { name, exact: true }).click();
+
+test("own areas: sizes add up or not, and the vectors are pulled by hand and by key", async ({ page }) => {
+  await open(page, at("det.sign.two-squares"));
+  const p = plate(page);
+  await take(p, "two on one side");
+  await expect(p.locator(".big")).toContainText("The sizes add up");
+  await take(p, "the two squares");
+  await expect(p.locator(".big")).toContainText("The sizes do not add up");
+  const tip = slider(p, "The vector w′");
+  await tip.focus();
+  await tip.press("ArrowUp");
+  await tip.press("ArrowUp");
+  await expect(p.locator(".big")).toContainText("The sizes add up");
+  await tip.scrollIntoViewIfNeeded();
+  const b = (await tip.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 + 120, { steps: 6 });
+  await page.mouse.up();
+  await expect(p.locator(".big")).toContainText("The sizes do not add up");
+});
+
+test("a form is made diagonal from the reader's vector, and the vector with the value 0 is refused", async ({ page }) => {
+  await open(page, at("forms.diagonal.table-of-squares"));
+  const p = plate(page);
+  await expect(p.locator(".big")).toContainText("8s² − 4t²");
+  await take(p, "only mixed terms");
+  await expect(p.locator(".big")).toContainText("2s² − 2t²");
+  await slider(p, "The vector e").press("ArrowDown");
+  await expect(p.locator(".big")).toContainText("one cannot begin");
+});
+
+test("the lines through a point count the conic on every clock", async ({ page }) => {
+  await open(page, at("forms.finite.circle-on-a-clock"));
+  const p = plate(page, 1);
+  for (const [hours, points] of [["5", "4"], ["7", "8"], ["13", "12"], ["19", "20"]]) {
+    await take(p, hours);
+    await expect(p).toContainText(`= ${points}.`);
+    await expect(p.locator("[data-on]")).toHaveCount(+points);
+  }
+});
+
+test("a parallelogram can break the rule in one way to measure and never in the usual one", async ({ page }) => {
+  await open(page, at("nearest.length.at-most-three"));
+  const p = plate(page, 1);
+  await expect(p.locator(".big")).toContainText("breaks the rule");
+  await take(p, "the usual length");
+  await expect(p.locator(".big")).toContainText("obeys the rule");
+});
+
+test("the best line is found by two right angles, and laid on demand", async ({ page }) => {
+  await open(page, at("nearest.steps.parabola-and-lines"));
+  const [l, r] = [slider(plate(page), "Height of the line at −1"), slider(plate(page), "Height of the line at 1")];
+  for (let i = 0; i < 8; i++) await l.press("ArrowUp");
+  for (let i = 0; i < 5; i++) await r.press("ArrowDown");
+  await expect(plate(page).locator(".big")).toContainText("This is the best line");
+  await open(page, at("nearest.best.three-points"));
+  await plate(page).getByRole("button", { name: "Lay it best" }).click();
+  await expect(plate(page).locator(".big")).toContainText("no line does better");
+  await slider(plate(page), "The line at x = 0").press("ArrowUp");
+  await expect(plate(page).locator(".big")).not.toContainText("no line does better");
+});

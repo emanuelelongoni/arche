@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two sides of a map
+  ask: What does a map owe to each element of its source, and what to the elements of its target?
+  say: 'Exactly one value to each element of the source. Nothing to the target: some elements may be values several times, and some not at all.'
+- part: Count the solutions
+  ask: Say "injective", "surjective" and "bijective" with the number of solutions of $f(x) = y$.
+  say: 'For every $y$ in the target at most one, at least one, exactly one. So one has to know the target before one can say whether a map is surjective.'
+- part: Afterwards
+  ask: When is there a map $g$ with $g \circ f = \mathrm{id}_X$? Where is it forced, and where is it free?
+  say: 'When $f$ is injective, except if $X$ is empty and $Y$ is not. On the values of $f$ it is forced: back to where they came from. The other
+    points may go anywhere.'
+- part: Beforehand
+  ask: When is there a map $h$ with $f \circ h = \mathrm{id}_Y$, and what has to be chosen?
+  say: 'When $f$ is surjective. For every $y$ one chooses one of the solutions of $f(x) = y$.'
+- part: Both
+  ask: Somebody undoes $f$ afterwards with $g$, somebody else beforehand with $h$. Why is $g = h$?
+  say: 'Put all three in a row and move the brackets: $g = g \circ (f \circ h) = (g \circ f) \circ h = h$.'
+- part: Two steps in a row
+  ask: What does a bijective $g \circ f$ tell about $f$ and about $g$? What does it not tell?
+  say: 'The first map $f$ is injective, and the last map $g$ is surjective. Not more: doubling and then halving is the identity of $\mathbb{N}$,
+    and neither of the two is a bijection.'
+- part: When it is enough to look at one side
+  ask: Why does no chair stay empty, if as many people as chairs sit down on different chairs? Where does this fail?
+  say: 'The numbers of arrivals $k_y$ are $n$ numbers with the sum $n$, so if none is larger than $1$, none is $0$. It needs a finite $n$. Doubling
+    is injective on $\mathbb{N}$ and misses the odd numbers.'

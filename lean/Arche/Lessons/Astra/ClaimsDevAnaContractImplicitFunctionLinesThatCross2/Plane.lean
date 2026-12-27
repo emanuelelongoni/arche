@@ -53,3 +53,60 @@ theorem tiltedEllipse :
   · unfold ellipse
     intro x y h
     nlinarith [sq_nonneg (x + 2*y), sq_nonneg (x-2)]
+
+def cubic (x y : ℝ) := y^2 - x^3 - x^2
+def branch (x : ℝ) := √(x^3 + x^2)
+
+private lemma left : ¬ ∃ g, Graph cubic (-1) 0 g := by
+  rintro ⟨g, _, V, _, h⟩
+  obtain ⟨x, ⟨hx, he⟩, hlt⟩ := ((h.filter_mono (nhdsWithin_le_nhds (s := Iio (-1)))).and
+    self_mem_nhdsWithin).exists
+  have hn : x < -1 := hlt
+  have hm := (he _ hx).mpr rfl
+  have hneg : x^2 * (x+1) < 0 := mul_neg_of_pos_of_neg (sq_pos_of_ne_zero (by linarith)) (by linarith)
+  unfold cubic at hm
+  nlinarith [sq_nonneg (g x)]
+
+private lemma crossing : ¬ ∃ g, Graph cubic 0 0 g := by
+  rintro ⟨g, _, V, hV, h⟩
+  have hc : ContinuousAt branch 0 := by unfold branch; fun_prop
+  have hz : branch 0 = 0 := by norm_num [branch]
+  have hp : ∀ᶠ x in 𝓝 (0:ℝ), branch x ∈ V := hc.preimage_mem_nhds (by rwa [hz])
+  have hn : ∀ᶠ x in 𝓝 (0:ℝ), -branch x ∈ V := hc.neg.preimage_mem_nhds (by simpa [hz])
+  obtain ⟨x, ⟨⟨⟨_,he⟩,h1⟩,h2⟩,h3⟩ := ((((h.and hp).and hn).filter_mono
+    (nhdsWithin_le_nhds (s := Ioi 0))).and self_mem_nhdsWithin).exists
+  have hx : 0 < x := h3
+  have hs : branch x ^ 2 = x^3 + x^2 := sq_sqrt (by positivity)
+  have a := (he _ h1).mp (by unfold cubic; linarith)
+  have b := (he _ h2).mp (by unfold cubic; nlinarith)
+  have ht : 0 < branch x := by unfold branch; positivity
+  linarith
+
+theorem whichPointsAllow :
+    cubic 0 0 = 0 ∧ cubic (-1) 0 = 0 ∧ cubic 3 6 = 0 ∧ cubic 3 (-6) = 0 ∧
+    (¬ ∃ g, Graph cubic 0 0 g) ∧ (¬ ∃ g, Graph cubic (-1) 0 g) ∧
+    Graph cubic 3 6 branch ∧ Graph cubic 3 (-6) (fun x => -branch x) := by
+  have h6 : branch 3 = 6 := by
+    unfold branch
+    exact (sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).mpr (by norm_num)
+  have hp : ∀ᶠ x in 𝓝 (3:ℝ), 0 < x := lt_mem_nhds (by norm_num)
+  refine ⟨by norm_num [cubic], by norm_num [cubic], by norm_num [cubic], by norm_num [cubic],
+    crossing,left, ⟨h6,Ioi 0,Ioi_mem_nhds (by norm_num),?_⟩,
+    ⟨by simp [h6],Iio 0,Iio_mem_nhds (by norm_num),?_⟩⟩
+  · filter_upwards [hp] with x hx
+    have h : 0 < branch x := by unfold branch; positivity
+    have hs : branch x ^ 2 = x^3 + x^2 := sq_sqrt (by positivity)
+    refine ⟨h, fun y hy => ?_⟩
+    rw [← sq_eq_sq₀ (show 0 < y from hy).le h.le, hs]
+    unfold cubic
+    constructor <;> intro e <;> linarith
+  · filter_upwards [hp] with x hx
+    have h : 0 < branch x := by unfold branch; positivity
+    have hs : branch x ^ 2 = x^3 + x^2 := sq_sqrt (by positivity)
+    refine ⟨neg_neg_of_pos h, fun y hy => ?_⟩
+    rw [eq_neg_iff_neg_eq, ← sq_eq_sq₀ (neg_nonneg.mpr (show y < 0 from hy).le) h.le, neg_sq, hs]
+    unfold cubic
+    constructor <;> intro e <;> linarith
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Plane

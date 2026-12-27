@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-undone" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.injective-monotone.first-arrivals/checks/
 mathematics: dev.ana.cont.injective-monotone.first-arrivals/mathematics.yaml
+raised: 2026-12-27
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 
@@ -37,11 +38,17 @@ Go to a place $x$ in the second story, and then ask the first story. What is $s(
 $s(T(x)) = x$ always: at the time of her arrival at $x$ she is at $x$. But $T(s(t))$ is the time when she arrived at the place where she is at the time $t$. During the rest this is not $t$ but the beginning of the rest. So $s$ undoes $T$, and $T$ does not undo $s$ completely.
 :::
 
+::live ana-cont/two-stories
+
 A function can be undone if one can find out from the value where it was taken. This means that *no value is taken twice*. The place at the lamp post is taken for a whole minute, so $s$ cannot be undone. But $T$ can. She arrives later at places that are further on, so $T$ goes strictly up. And what undoes it is $s$, looked at only at the moments of arrival.
 
 ## Two barriers
 
 Something is remarkable here. The function $T$ jumps, and what undoes it is continuous. Is this always so? Let $f$ be a function on an interval $I$ of the line, with or without its ends, bounded or not. Suppose that $f$ goes strictly up: if $x < y$, then $f(x) < f(y)$. Whether it is continuous is left *open*. For each value $t$ of $f$ let $f^{-1}(t)$ be the only point $x$ with $f(x) = t$.
+
+:::aloud
+$f^{-1}(t)$ | f inverse of t
+:::
 
 Take a point $x_0$, and let $t_0 = f(x_0)$. Somebody demands that $f^{-1}(t)$ differs from $x_0$ by at most $\varepsilon$. How close must the value $t$ be to $t_0$?
 
@@ -87,11 +94,18 @@ $$\begin{aligned} x_t &= (1 - t)\,x + t\,x', \\ y_t &= (1 - t)\,y + t\,y' . \end
 [^pair]: ![pair]
   Time goes upwards. The two points walk to their new places, and the distance between them never becomes $0$.
 
+:::aloud
+$x'$ | x prime
+$x_t$ | x t
+:::
+
 On the way they never meet, since $y_t - x_t = (1 - t)(y - x) + t\,(y' - x')$ is positive. So their values never agree. Now watch the difference $h(t) = f(y_t) - f(x_t)$. It is continuous, and it is never $0$. If it were positive at the beginning and negative at the end, it would have to be $0$ in between. So it keeps its sign: if the first pair goes up, the second does too.
 
 :::atom ana.cont.injective-monotone | No value twice
 Let $a < b$, and let $f$ be continuous on $[a, b]$ and take no value twice. Then $f$ goes strictly up or strictly down. Its values form the closed interval between $f(a)$ and $f(b)$, and the function $f^{-1}$ on this interval is continuous.
 :::
+
+::live ana-cont/pair-walk
 
 (The values: by the first part all of them lie between $f(a)$ and $f(b)$, and nothing in between is skipped. The last part is the theorem with the two barriers.)
 

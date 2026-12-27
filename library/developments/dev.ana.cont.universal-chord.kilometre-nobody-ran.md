@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-no-value-skipped" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.universal-chord.kilometre-nobody-ran/checks/
 mathematics: dev.ana.cont.universal-chord.kilometre-nobody-ran/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -23,6 +24,10 @@ Let $T(x)$ be the time, in minutes, at which she passes the point $x$, where $x$
 $$w(x) = T(x + 1) - T(x)$$
 
 minutes. Here $x$ goes from $0$ to $2$. Think of a window that is one kilometre wide. It slides along the way, and $w(x)$ is the time that it shows.
+
+:::aloud
+$w(x) = T(x + 1) - T(x)$ | w of x equals T of x plus one, minus T of x
+:::
 
 First let us cut the way into three kilometres. They take $w(0)$, $w(1)$ and $w(2)$, and
 
@@ -54,6 +59,8 @@ There is no kilometre of five minutes. [Every kilometre][^pattern] of the race i
 
 So what was different with three kilometres? There the windows, laid side by side, filled the way without a rest. That gave a window with exactly the average, or one above and one below. The slide is the same on both days. On the second day there is nothing to slide from, because no window is above.
 
+::live ana-cont/window
+
 The argument therefore has two parts: an *account*, which finds two values on different sides if it does not hit the average at once, and the *slide* between them. Let us now prove the slide.
 
 ::drills account
@@ -64,6 +71,12 @@ Why can the window not jump from $4.9$ to $5.1$? Because a small step of the win
 
 :::atom ana.cont.continuous | Continuity
 Let $f$ be a function on a set $D$ of real numbers, and let $x$ be a point of $D$. The function is *continuous at* $x$ if for every $\varepsilon > 0$ there is a $\delta > 0$ such that $|f(y) - f(x)| < \varepsilon$ for all $y$ in $D$ with $|y - x| < \delta$. It is *continuous* if it is continuous at every point of $D$.
+:::
+
+:::aloud
+$\varepsilon$ | epsilon
+$\delta$ | delta
+$|f(y) - f(x)| < \varepsilon$ | the absolute value of f of y minus f of x is less than epsilon
 :::
 
 This says something about $x$ and [its near surroundings][^sequences], and nothing about points far away. For the runner we need an assumption. She never stops, and we take this to mean that she has some slowest pace, say $M$ minutes for a kilometre. Then $|T(y) - T(x)| \le M\,|y - x|$. If $\varepsilon$ is demanded, $\delta = \frac\varepsilon M$ is good enough, at every point. So $T$ is continuous. And [then $w$ is continuous too][^sums].
@@ -81,6 +94,10 @@ Let $f$ be continuous on the interval $[a, b]$, which includes its ends. Let $f(
 Walk from the right end back to the left, and stop at the first point where the function is no longer above $c$. In other words, take the *last* point that is not above. But is there a last one? We know [what to do about such a doubt][^sup]: take the least upper bound. Let $S$ be the set of all $x$ in $[a, b]$ with $f(x) \le c$. It contains $a$, and $b$ is an upper bound. So there is $s = \sup S$, and it lies in $[a, b]$.
 
 [^sup]: A least upper bound makes two promises. Nothing in $S$ is above $s$. And whoever goes below $s$, even a little, has something of $S$ above them. In the real numbers every set that is not empty and has an upper bound [has a least one](/read/dev.ana.line.supremum.the-missing-border).
+
+:::aloud
+$\sup S$ | the supremum of S, or: the least upper bound of S
+:::
 
 Now ask how $f(s)$ and $c$ compare.
 
@@ -141,6 +158,8 @@ Let $f$ be continuous on $[0, 1]$ with $f(0) = f(1)$. For every whole number $n 
 ::drills lengths
 
 We have assumed that she never stops. What if she does? Let her run three kilometres steadily, each in $4$ minutes and $40$ seconds, and rest for one minute at a lamp post in the middle, after one and a half. Again she needs fifteen minutes in all. A window without the lamp post shows $4{:}40$, and one with the lamp post inside shows $5{:}40$. The window that ends at the lamp post shows $4{:}40$, for it stops the clock when she arrives there, and the window that begins there shows $5{:}40$. So no kilometre takes five minutes, although the race is three kilometres long. The account is right, and this time the slide fails: $T$ jumps by a minute at the lamp post, and the window [jumps over the five][^rest].
+
+::live ana-cont/window show=rest
 
 [^rest]: Take $T(x)$ as the time when she arrives at $x$. And yet there are five minutes in which she gets exactly one kilometre further. One of the problems below is about this, and [a page of its own](/read/dev.ana.cont.injective-monotone.first-arrivals) tells the run by the clock.
 

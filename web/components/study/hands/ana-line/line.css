@@ -1,0 +1,78 @@
+/* A sheet of paper, two squares, and what is left. */
+.art .a4 {
+  fill: color-mix(in srgb, var(--other) 12%, transparent);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.art .snip {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 2;
+}
+.art .left-over {
+  fill: color-mix(in srgb, var(--moss) 60%, transparent);
+}
+.line-up {
+  overflow-x: auto;
+}
+.line-up td,
+.line-up th {
+  padding: 0.2em 0.9em 0.2em 0;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.line-up td[aria-current] {
+  color: var(--canopy);
+  font-weight: 600;
+}
+/* The two crowds, with the border between them. */
+.art .crowd-low,
+.art .crowd-high {
+  fill: none;
+  stroke-width: 10;
+}
+.art .crowd-low {
+  stroke: color-mix(in srgb, var(--other) 45%, transparent);
+}
+.art .crowd-high {
+  stroke: color-mix(in srgb, var(--moss) 70%, transparent);
+}
+/* Terms of a sequence, and the halves that are kept. */
+.art .term {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art .nest {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 7;
+}
+.art .nest-now {
+  stroke: var(--canopy);
+}
+.art .nest-dead {
+  stroke: var(--fruit);
+}
+/* Open intervals over a way, as umbrellas. */
+.art .roof {
+  fill: none;
+  stroke: color-mix(in srgb, var(--moss) 45%, transparent);
+  stroke-width: 9;
+}
+.art .roof-on {
+  stroke: var(--canopy);
+}
+.art .dry {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 6;
+}
+.art .drop {
+  fill: var(--fruit);
+}
+.page .plate .hands__acts .drill__link:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

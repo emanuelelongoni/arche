@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-missing-between-fractions" of the inquiry "line-gaps" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.line.supremum.the-missing-border/checks/
 mathematics: dev.ana.line.supremum.the-missing-border/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -59,6 +60,8 @@ There is the sheet of A4 paper. One step, read in one direction, shows that nobo
 
 [^euclid]: Whoever [cuts an A4 sheet into squares](/read/dev.nt.digits.euclid.what-euclid-writes-down) goes this way back. More about [these fractions](/read/dev.nt.approx.convergents.name-for-every-number), for other borders too.
 
+::live ana-line/sheet
+
 ## Two crowds and nobody between them
 
 Growing carries a sheet over the border, and halving carries it over the border. What if we first grow a sheet and then halve it? From the ratio $r$ we get
@@ -73,6 +76,10 @@ $$r' - r = \frac{2 - r^2}{r + 2}, \qquad r'^2 - 2 = \frac{2\,(r^2 - 2)}{(r + 2)^
 If $r^2 < 2$, then $r'$ is larger than $r$, and still $r'^2 < 2$. If $r^2 > 2$, then $r'$ is smaller than $r$, and still $r'^2 > 2$. The sheet comes closer to the border and stays on its side.
 
 Moreover $(r + 2)^2 > 4$. So the distance of the square from $2$ is less than half of what it was.
+:::
+
+:::aloud
+$r'$ | r prime
 :::
 
 Put all positive fractions into two crowds. In the *lower* crowd are those whose square is less than $2$, and in the *upper* crowd are the others, whose square is greater than $2$. Every positive fraction is in one of them, and each one of the lower crowd is smaller than each one of the upper.
@@ -90,6 +97,10 @@ Let $S$ be a set of numbers. A number $b$ is an *upper bound* of $S$ if $x \le b
 (*Number* means a number of the system in which we work: here a fraction, and later a real number.)
 :::
 
+:::aloud
+$\sup S$ | the supremum of S, or: the least upper bound of S
+:::
+
 So $s = \sup S$ makes two promises. Nothing in $S$ is above $s$. And whoever goes below $s$, even a little, has something of $S$ above them. The number $s$ may belong to $S$ or not.
 
 :::atom ana.line.false-rational-supremum | Has every bounded set of fractions a least upper bound among the fractions?
@@ -99,6 +110,8 @@ Let $S$ be a set of fractions that is not empty and has a fraction as an upper b
 This is false, and the lower crowd shows it. Which fractions are its upper bounds? A fraction of the lower crowd is none, since nobody is the last there. Neither is $0$ or a negative one. So they are exactly the fractions of the upper crowd. And this crowd has no first.
 
 ::drills border
+
+::live ana-line/border
 
 ## One demand
 

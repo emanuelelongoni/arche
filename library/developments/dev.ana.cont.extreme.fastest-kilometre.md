@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-closed-interval-give" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.extreme.fastest-kilometre/checks/
 mathematics: dev.ana.cont.extreme.fastest-kilometre/mathematics.yaml
+raised: 2026-12-27
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 
@@ -53,6 +54,10 @@ No time is negative. So the numbers $w(x)$ have a greatest lower bound $m$. Is $
 
 So the times $w(x_n)$ converge to $m$. Where are these kilometres? [The points $x_n$ may jump about][^gather], for there may be several fast parts of the way. They need not converge. But they all lie between $0$ and $9$. So [some of them converge][^select]: there are $n_1 < n_2 < \cdots$ such that the points $x_{n_1}, x_{n_2}, \dots$ converge to a point $x$, and $x$ is again between $0$ and $9$, ends included.
 
+:::aloud
+$x_{n_1}, x_{n_2}, \dots$ | x n one, x n two, and so on
+:::
+
 [^gather]: ![gather]
   The times $w$, with the points $x_1, x_2, \dots$ below. Two parts of the way are equally fast, and the points jump between them. Those on the right, the light ones, converge to $x$.
 
@@ -83,6 +88,8 @@ The theorem speaks of a continuous function on an interval that is bounded and h
 
 In each case choose points whose values come as close as one likes to the least upper bound, or grow beyond every bound if there is none. In the first example they converge to a point that is missing. In the second they run away, and no selection of them converges. In the third they converge to $1$, but the values do not converge to $f(1)$.
 :::
+
+::live ana-cont/largest
 
 ::drills best
 
@@ -141,6 +148,8 @@ So the watch may look at regular times. There is a $\delta$ for ten metres, and 
 [^steep]: If she never runs faster than $v$ metres in a second, $\delta = \frac{10}v$ will do. But a function may be uniformly continuous without such a bound: $\sqrt x$ on $[0, 1]$ becomes as steep as you like near $0$.
 
 ::drills tolerance
+
+::live ana-cont/name-delta
 
 ## Two tools
 

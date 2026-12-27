@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-ways-can-one" of the inquiry "line-gaps" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.line.equivalent-forms.six-promises/checks/
 mathematics: dev.ana.line.equivalent-forms.six-promises/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -47,6 +48,10 @@ Let $K$ be a system of numbers in which one can calculate and compare as usual, 
 
 To *select* means to take infinitely many terms and to keep their order. What one gets is called a *subsequence*. A sequence that settles in the sense of the fourth promise is called a [Cauchy sequence](/read/dev.ana.near.limits.distances-alone).
 
+:::aloud
+$\varepsilon > 0$ | epsilon greater than zero
+:::
+
 Two of the promises have a companion. To *Nest* and to *Settle* we add: *nobody is infinitely large*, that is, each element of $K$ is below some natural number. [Without it][^companion] they are too weak. With it, the six say the same.
 
 [^companion]: There are ordered fields with infinitely large elements in which every sequence that settles converges. They keep *Settle*, but not *Border*. We only [quote](/atom/ana.line.equivalent-forms) this. Below you will see where the companion is used.
@@ -69,6 +74,8 @@ And why is nobody infinitely large? Otherwise $1, 2, 3, \dots$ would have an upp
 
 [^halving]: ![halving]
   The marks are terms of a sequence. In each step a half is kept in which there are infinitely many.
+
+::live ana-line/halves
 
 **From Select to Settle.** Let a sequence be given whose terms settle among themselves. All but finitely many of them are closer than $1$ to one of them, so the sequence stays between two bounds. By *Select*, a subsequence converges to some $s$.
 
@@ -99,6 +106,10 @@ Our way has added *Select* between the third and the fourth. The real numbers ke
 
 :::atom ana.line.bolzano-weierstrass | What is bounded piles up
 Let $x_1, x_2, x_3, \dots$ be real numbers between $a$ and $b$. Then there are places $n_1 < n_2 < n_3 < \cdots$ such that $x_{n_1}, x_{n_2}, x_{n_3}, \dots$ converges, and the limit lies between $a$ and $b$, ends included.
+:::
+
+:::aloud
+$x_{n_1}, x_{n_2}, \dots$ | x n one, x n two, and so on
 :::
 
 :::atom ana.line.cauchy | Cauchy's criterion
@@ -172,6 +183,8 @@ Let $a < b$ be real numbers, and let finitely or infinitely many open intervals 
 
 [^last]: ![last]
   The interval from $u$ to $v$ covers the end. The others must cover the rest, with the point $u$. If the rest is only the point $a = u$, the counting is the same: whoever covers it is longer than $0$.
+
+::live ana-line/umbrellas
 
 So yes, somebody gets wet. In every piece that is $2$ millimetres long, with its two ends, there is a point under no umbrella. And no fraction gets wet. Among the fractions the proof breaks at its first word: finitely many are *not* enough.
 

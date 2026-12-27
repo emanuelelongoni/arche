@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-bad-can-function" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.continuous-at-irrationals.marks-everywhere/checks/
 mathematics: dev.ana.cont.continuous-at-irrationals.marks-everywhere/mathematics.yaml
+raised: 2026-12-27
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 
@@ -53,6 +54,11 @@ If $\omega(x) = 0$, then in a small window all values are close to each other, a
 
 $$f \text{ is continuous at } x \iff \omega(x) = 0 .$$
 
+:::aloud
+$\omega(x)$ | omega of x
+$\iff$ | if and only if
+:::
+
 We shall call a point *calm* if its oscillation is $0$.
 
 :::pause
@@ -60,6 +66,8 @@ What is the oscillation of the height of the marks at $\frac12$? At $\frac pq$? 
 +++
 In a small window around $\frac12$ there is the mark of height $\frac12$, all others are as low as we like, and there are places with height $0$. So the spread is $\frac12$. In general $\omega\!\left(\frac pq\right) = \frac1q$: marks at least as high as this one stand at finitely many places nearby, so a small window contains no other. And $\omega(\sqrt2) = 0$. So for this function the oscillation *is* the height, at every place. The ruler shows how bad it is.
 :::
+
+::live ana-cont/closer
 
 ## Catching a calm point
 
@@ -128,6 +136,8 @@ is a point of the graph. With arbitrary numbers $r$ and $s$ the combinations wou
 
 [^dust]: ![dust]
   Some points of one such graph, with $f(1) = 1$ and $f(\sqrt2) = 0$, and the line that a calm function with $f(1) = 1$ would have.
+
+::live ana-cont/wild
 
 Is there such a function? We need prices for all real numbers at once that fit together. Give the amount $1$ the price $1$ and the amount $\sqrt2$ the price $0$. These choices do not disturb each other, since no fraction times $1$ is $\sqrt2$. Then all numbers $r + s\sqrt2$ with fractions $r$ and $s$ have a price, $r$. Take a number that has none yet, give it any price, and go on. That one can come to an end with this is [a theorem][^choice], and it uses the axiom of choice. Its proof tells us that there is such a function, and it does not tell us how to find the price of a given number.
 

@@ -150,7 +150,7 @@ lemma ropeRegular : Regular unitRope 0 held held := by
     simpa [liftR] using (a.1 x hx).2
   have v (x) (hx : x ∈ unitRope.I) : h x = h 0 := by
     have e := ftc hx.1 (Icc_subset_Icc le_rfl hx.2) dv continuousOn_const
-    exact sub_eq_zero.mp (by simpa using e.symm)
+    exact sub_eq_zero.mp (by simpa [unitRope] using e.symm)
   have du (x) (hx : x ∈ unitRope.I) :
       HasDerivWithinAt g ((fun _ => h 0) x) unitRope.I x := by
     simpa [v x hx,Coeff.r,unitRope] using (a.1 x hx).1
@@ -186,3 +186,46 @@ lemma rope : Rope := by
     simpa [unitRope] using h unitRope.left
   · simp [c,unitRope]
   · simp [kernel,c,unitRope]
+
+/-- Fitting the two sides. The flux of the right branch minus the flux of the
+left branch at the source equals minus one. -/
+def Result (P : Coeff) (q : ℝ → ℝ) (l r : BC) (u v y z : ℝ → ℝ) : Prop :=
+    c P u v y z ≠ 0 ∧
+    (∀ x ∈ P.I, v x * y x - u x * z x = c P u v y z) ∧
+    (∀ s ∈ P.I, u s * z s / c P u v y z - v s * y s / c P u v y z = -1) ∧
+    (∀ x s, kernel P u v y z x s =
+      if x ≤ s then u x * y s / c P u v y z else u s * y x / c P u v y z) ∧
+    (∀ f : F, ContinuousOn f P.I →
+      ∃ V : F, Adm P (liftR q) l r f
+        (fun x => ∫ s in P.a..P.b, (kernel P u v y z x s : ℂ) * f s) V ∧
+        ∀ g h, Adm P (liftR q) l r f g h →
+          EqOn g (fun x => ∫ s in P.a..P.b, (kernel P u v y z x s : ℂ) * f s) P.I) ∧
+    ContinuousOn (kernel P u v y z).uncurry (P.I ×ˢ P.I) ∧
+    (∀ x s, kernel P u v y z x s = kernel P u v y z s x) ∧
+    (∀ U V Y Z, Fits P q l P.a U V → Fits P q r P.b Y Z →
+      ∀ x ∈ P.I, ∀ s ∈ P.I, kernel P U V Y Z x s = kernel P u v y z x s)
+
+theorem certificate (P : Coeff) (q : ℝ → ℝ) (l r : BC)
+    (hq : ContinuousOn q P.I) (reg : Regular P q l r) :
+    (∃ u v, Fits P q l P.a u v) ∧ (∃ y z, Fits P q r P.b y z) ∧
+    (∀ u v y z, Fits P q l P.a u v → Fits P q r P.b y z → Result P q l r u v y z) ∧ Rope := by
+  refine ⟨OneEnd.realEnd hq P.left l, OneEnd.realEnd hq P.right r, ?_, rope⟩
+  intro u v y z hl hr
+  have hn := ne hq reg hl hr
+  refine ⟨hn, const hq hl hr, ?_, ?_, ?_, continuous hl hr, ?_, ?_⟩
+  · intro s hs
+    rw [← sub_div, ← neg_sub, const hq hl hr s hs, neg_div, div_self hn]
+  · intro x s
+    split
+    · next h => rw [kernel,min_eq_left h,max_eq_right h]
+    · next h => rw [kernel,min_eq_right (le_of_not_ge h),max_eq_left (le_of_not_ge h)]
+  · intro f hf
+    obtain ⟨V,h⟩ := solve hq reg hl hr hf
+    exact ⟨V,h,fun _ _ k => unique reg k h⟩
+  · intro x s
+    rw [kernel,kernel,min_comm x s,max_comm x s]
+  · intro U V Y Z hl' hr' x hx s hs
+    exact independent hq reg hl hr hl' hr' x s hx hs
+
+end
+end Arche.Lessons.Astra.AnaEndsTwoEnds2.Green

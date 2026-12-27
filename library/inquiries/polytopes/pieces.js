@@ -210,7 +210,7 @@ export const pieces = {
       } })));
       draw();
     };
-    box.append(side(says, choice([[4, "Four bakeries"], [5, "Five"], [6, "Six"]], n, load), el('<p class="quiet">Two bakeries cannot stand on one spot. Borders too short to be seen are not counted.</p>')));
+    box.append(side(says, choice([[4, "Four bakeries"], [5, "Five"], [6, "Six"]], n, load), el('<p class="quiet">Two bakeries cannot stand on one spot. A border is counted if it is longer than a hundredth of a unit, where the picture is 640 units wide. A shorter one could not be seen.</p>')));
     load(n);
   },
 

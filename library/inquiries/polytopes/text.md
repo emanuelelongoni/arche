@@ -69,7 +69,7 @@ Whenever a corner reaches the water, stop. Some of its edges are already under w
 
 *Let the solid sink.* Then turn it, and let it sink again. Which numbers change, and which do not?
 
-At the first corner no edge arrives, and at the last one all do. In between there are corners with one and corners with two. How many of each there are seems not to depend on how the solid hangs. That is strange. Turn the cheese a little, and other corners come first, and at most corners something else is counted. But for the solids in this picture the totals stay.
+At the first corner no edge arrives, and at the last one all do. In between there are corners with one and corners with two. How many of each there are seems not to depend on how the solid hangs. That is strange. If one turns the cheese far enough, other corners come first, and at most corners something else is counted. But for the solids in this picture the totals stay.
 
 We call a solid **simple** if exactly three edges and three walls meet at each corner. The cube is simple, and it stays simple under cuts that go through no corner. A pyramid over a square is not, because of its tip.
 
@@ -80,7 +80,7 @@ At the corner three walls meet. Each lies in a plane. For a point of the solid l
 +++ Another hint
 What are $y_1, y_2, y_3$ along an edge?
 +++ Ours
-On the side of the solid each distance is a linear function of the point. The three can serve as coordinates, since the three planes have only the corner in common. The height is a linear function, so there are numbers $c_1, c_2, c_3$ with
+Put the origin at the corner. Then on the side of the solid each distance is a linear function of the point. The three can serve as coordinates, since the three planes have only the corner in common. The height is a linear function, so there are numbers $c_1, c_2, c_3$ with
 $$\text{height} = \text{height of the corner} + c_1y_1 + c_2y_2 + c_3y_3 .$$
 On each of the three edges two of the distances are $0$ and the third one grows. If all three edges went down, $c_1, c_2, c_3$ would be negative. But in the whole solid $y_1, y_2, y_3$ are at least $0$. So each other point would be lower than the corner, and it would be the highest.
 :::
@@ -319,7 +319,7 @@ A town has some bakeries, and everybody goes to the nearest one. So each bakery 
 
 *Pull the bakeries about.* How many borders can there be? With four bakeries each can be a neighbour of each other one. Try it with five.
 
-Such a map looks like something made of glass, seen from above. It is.
+Such a map looks like something made of glass, laid flat on the table. It is.
 
 :::try glass
 For a bakery at the point $p$ consider the plane $z = 2\langle p, x\rangle - |p|^2$ over the town, where $x$ is a place in the town and $\langle p, x \rangle$ the scalar product. Show that $x$ belongs to the country of $p$ exactly if over $x$ no other of these planes is higher than that of $p$.
@@ -329,7 +329,7 @@ What is $|x|^2 - |x - p|^2$?
 We have $|x|^2 - |x - p|^2 = 2\langle p, x\rangle - |p|^2$. So the plane of $p$ is over $x$ at the height $|x|^2 - |x - p|^2$. The nearer $p$ is, the higher it is. The highest plane belongs to the nearest bakery, and if several bakeries are equally near, their planes are equally high.
 :::
 
-So take everything that lies on or above all these planes. It is a bowl with flat walls, one wall for each bakery, and the map is what one sees of it from above. The borders are its edges. It may be open on some sides. But if the bakeries do not all lie on one line, one can put a lid on it, as we shall see, and then it is a solid with one more wall.
+So take everything that lies on or above all these planes. Its lower border is a bowl with flat walls, one wall for each bakery. Move each point of the bowl straight down to the town. Then the walls become the countries, and the edges become the borders. This is the whole map. The bowl has no end, for some countries reach as far as one likes. But if the bakeries do not all lie on one line, one can put a lid on it, as we shall see, and then what lies between bowl and lid is a solid with one more wall. The lid cuts off the far parts of the map. If it is high enough, no neighbours are lost.
 
 :::try borders
 Let there be $n \ge 3$ bakeries, not all on one line. Show that the map has at most $3n - 6$ borders. So at most how many neighbours does a country have on the average?
@@ -351,7 +351,7 @@ With five bakeries there are at most $9$ borders, and $10$ pairs. So two of them
 
 Now take points in space instead, for instance stars. Each has its country, a region with flat walls. Here a border between two countries is a piece of a plane. How many borders can there be?
 
-By the same trick the map in space is a bowl in dimension *four*, seen from above, and it can be closed with a lid if the stars do not all lie in one plane. And there any two walls can meet.
+By the same trick the map in space is a bowl in dimension *four*, moved straight down into space, and the bowl can be closed with a lid if the stars do not all lie in one plane. And there any two walls can meet.
 
 :::law All neighbours
 There are arbitrarily many points in space such that every two of their countries have a common border. For instance, one can take any finitely many points of the curve
@@ -382,7 +382,7 @@ Is $q$ positive? Its least value is
 $$b - \frac{a^2}4 = 1 + 2e^2 - 2m = 1 + 2(s^2 + su + u^2) \ge 1 ,$$
 for $s^2 + su + u^2 = \bigl(s + \frac u2\bigr)^2 + \frac34u^2$. So the right side is $0$ at $s$ and $u$ and positive everywhere else. For $t = s$ and $t = u$ we read $R = |p(s) - c|^2 = |p(u) - c|^2$. This is not negative, and it is not $0$, or $p(s)$ and $p(u)$ would be the same point. So $R > 0$, and $r = \sqrt R$ is the radius of a ball.
 
-So $c$ is equally far from $p(s)$ and $p(u)$, and farther from all other points. This remains true for all places near $c$ in the plane between the two. So their countries have a border there.
+So $c$ is equally far from $p(s)$ and $p(u)$, and farther from all other points of the curve. Now let finitely many of these points be marked. At $c$ each of the other marked points is farther away than $p(s)$ and $p(u)$. These are finitely many inequalities between distances that change continuously. So they remain true for all places near $c$ in the plane between the two. So their countries have a border there.
 :::
 
 A. K. Dewdney and J. K. Vranch showed this in 1977 for the points with $t = 1, 2, \dots, n$. That there are arbitrarily many solids in space of which each two have a piece of a wall in common was known to Heinrich Tietze in 1905.
@@ -672,13 +672,13 @@ Which numbers of corners, edges and faces are possible at all? For space Ernst S
 :::
 
 :::ours
-**Our answer.** In the plane $n$ walls make $n$ corners, in space at most $2n - 4$, in dimension four at most $\frac{n(n-3)}2$. For a fixed dimension $d$ the largest number grows like the power $n^{m}$, where $m$ is half of $d$, rounded down. It is far less than the number of ways in which $d$ walls could meet, because most of these meetings are cut off by other walls.
+**Our answer.** In the plane $n$ walls make $n$ corners, in space at most $2n - 4$, in dimension four at most $\frac{n(n-3)}2$. For a fixed dimension $d$ the largest number grows like the power $n^{m}$, where $m$ is half of $d$, rounded down. It is far less than the number of ways in which $d$ walls could meet, because many choices of $d$ walls give the same corner, or no single point, or a point outside the solid.
 
-One knows it by letting a simple solid sink. Each thing is counted at its last moment, when its highest corner goes under. So at each corner a few arriving edges tell everything. The solid may hang as one likes, if only no two corners are equally high, and the counts stay the same. Turn it upside down, and the second half of the list is the first half. Let one wall go first, and the numbers of the wall are at most those of the whole. These two together leave no room. And if a solid is not simple, one moves its walls a little. Then it is simple, and it has lost no corner.
+One knows it by letting a simple solid sink. Each thing is counted at its last moment, when its highest corner goes under. So at each corner a few arriving edges tell everything. The solid may hang as one likes, if only no two corners are equally high, and the counts stay the same. Turn it upside down, and the second half of the list is the first half. Let one wall go first, and the numbers of the wall are at most those of the whole. These two together leave no room. And if a solid is not simple, one moves its walls outwards by tiny amounts, chosen at random. Then it is simple, and it has at least as many corners as before.
 
 That the bound is reached one sees in a solid whose points are curves and whose walls are zeros. There a corner is a curve that meets the axis in pairs of neighbours, and to count corners is to lay dominoes on a ring. (In odd dimensions one end of the row is taken alone, and the dominoes lie on the rest.)
 
-And it is not idle to ask it about solids that nobody can see. A map of stars that do not all lie in one plane is the lower side of one of them.
+And it is not idle to ask it about solids that nobody can see. If stars do not all lie in one plane, a solid of dimension four knows which of their countries are neighbours.
 :::
 
 :::found

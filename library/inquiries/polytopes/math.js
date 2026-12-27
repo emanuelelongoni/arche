@@ -118,7 +118,7 @@ export function inBox({ m, d, lo, hi }, w, h) {
 }
 export const borderWords = (list, n, unseen) => {
   const pairs = (n * (n - 1)) / 2;
-  return `${many(list.length, "border")} for ${pairs} pairs of bakeries. ${list.length === pairs ? "Each two are neighbours." : `${many(pairs - list.length, "pair has", "pairs have")} no border.`}${unseen ? ` ${many(unseen, "border lies", "borders lie")} outside the picture.` : ""}`;
+  return `${many(list.length, "border")} long enough to be counted, for ${pairs} pairs of bakeries. ${list.length === pairs ? "Each two are neighbours." : `${many(pairs - list.length, "pair has", "pairs have")} no border of this length.`}${unseen ? ` ${many(unseen, "border lies", "borders lie")} outside the picture.` : ""}`;
 };
 
 export const point = (t) => [t, t * t, t ** 3];

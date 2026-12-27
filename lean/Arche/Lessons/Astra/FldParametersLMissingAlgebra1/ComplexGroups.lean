@@ -1,6 +1,8 @@
 import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.Groups
 import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.Resize
 import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.Bridge
+import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.Base
+import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.Point
 import Mathlib
 namespace Arche.Lessons.Astra.FldParametersLMissingAlgebra1.ComplexGroups
 open Set Arche.Lessons.RiemannSurfaces.Shared
@@ -29,4 +31,9 @@ theorem allGroups (sep : ∀ (X : Type) [TopologicalSpace X] [ChartedSpace ℂ X
     obtain ⟨_,_,gal,_,iso⟩ := Regular.zero v h
     exact ⟨⟨RatFunc ℂ,inferInstance,inferInstance,inferInstance,gal,iso⟩,cover⟩
   | succ k => exact ⟨fromCover cover,cover⟩
+
+theorem certificate (G : Type*) [Group G] [Finite G] :
+    Extension G ∧ ∀ (k : ℕ) (a : Fin k → G), Subgroup.closure (range a) = ⊤ →
+      Extension G ∧ Groups.FromPlane G k :=
+  allGroups Point.quoted G
 end Arche.Lessons.Astra.FldParametersLMissingAlgebra1.ComplexGroups

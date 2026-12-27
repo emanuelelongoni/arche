@@ -2,8 +2,11 @@ id: grp.free.free-product-to-direct-product-has-free-kernel.proof-act-on-the-cos
 kind: proof
 cluster: free
 status: draft
-body: |-
-  The restriction of $\pi$ to each factor is injective, so its normal kernel meets every conjugate of each factor trivially. In the free-product tree these conjugates are the vertex stabilisers and no element can exchange the endpoints of an edge. Thus the kernel acts freely on the tree and is free. The map is surjective because its images of the two factors generate the direct product. When they are finite, the first isomorphism theorem gives index $|G|\,|H|$.
+body: The restriction of $\pi$ to each factor is injective, so its normal kernel meets every conjugate of each factor
+  trivially. In the free-product tree these conjugates are the vertex stabilisers and no element can exchange the
+  endpoints of an edge. Thus the kernel acts freely on the tree and is free. The map is surjective because its images
+  of the two factors generate the direct product. When they are finite, the first isomorphism theorem gives index
+  $|G|\,|H|$.
 source:
   path: lessons/groups/free/13-nielsen-schreier.md
   first: 1099
@@ -24,3 +27,9 @@ requires:
   reason: Count the index as the order of the direct-product image.
 proves: grp.free.free-product-to-direct-product-has-free-kernel
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Astra/FreeNielsenSchreier2/Kernel.lean
+  declaration: Arche.Lessons.Astra.FreeNielsenSchreier2.Kernel.certificate
+  scope: For the free product of two arbitrary groups indexed by false and true, proves surjectivity of the canonical
+    map, constructs a free basis for its kernel via the coset tree, and computes its index as the product of the
+    factor cardinalities. Uses Nat.card, which agrees with the finite counts requested.

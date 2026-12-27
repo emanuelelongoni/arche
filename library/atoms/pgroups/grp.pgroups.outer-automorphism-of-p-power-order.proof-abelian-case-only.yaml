@@ -9,7 +9,7 @@ body: |-
 
   Let $G$ be an abelian $p$-group of order at least $p^2$. Then $c_g(x) = g x g^{-1} = x$ for all $g, x$, so $\operatorname{Inn}(G)$ is trivial. By part 1 of [[grp.pgroups.automorphism-of-order-p]] there is an automorphism of order $p$; it is not the identity, so it is not inner. $\blacksquare$
 
-  **The non-abelian case is not proved in this lesson.** No elementary argument is offered for it, and none of the methods above gives it: part 2 of [[grp.pgroups.automorphism-of-order-p]] produces automorphisms of $p$-power order, but they are inner.
+  **The non-abelian case** needs another argument, given in [[grp.pgroups.outer-automorphism-of-p-power-order.proof-units-of-a-module]]. Part 2 of [[grp.pgroups.automorphism-of-order-p]] does not give it: the automorphisms of $p$-power order found there are inner.
 source:
   path: lessons/groups/pgroups/14-automorphisms.md
   first: 503
@@ -21,6 +21,7 @@ proves: grp.pgroups.abelian-outer-automorphism-of-order-p
 scope_review: reconciled
 references:
 - grp.pgroups.automorphism-of-order-p
+- grp.pgroups.outer-automorphism-of-p-power-order.proof-units-of-a-module
 annotations:
   uses_note:
   - '[[grp.pgroups.automorphism-of-order-p]].'
@@ -33,3 +34,8 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Every inner automorphism of an abelian group is the identity.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsAutomorphisms1/Outer.lean
+  declaration: Arche.Lessons.Astra.PgroupsAutomorphisms1.Outer.certificate
+  scope: Trivial inner group and a noninner automorphism of order p for all finite abelian p-groups of order at
+    least p squared.

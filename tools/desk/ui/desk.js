@@ -116,7 +116,7 @@ function task(t) {
 
 function stand(t) {
   const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
-  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.ready ? "Approved" : "Approved, Astra is reading";
+  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.ready || t.passes ? "Approved" : "Approved, not finished";
   if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
   if (t.standing === "rejected") return "Rejected";
   if (open) return `${many(open, "comment")}, not sent back yet`;

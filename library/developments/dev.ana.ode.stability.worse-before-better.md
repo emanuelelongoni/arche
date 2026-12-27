@@ -78,7 +78,7 @@ The last sentence of the theorem looks like an appendix. It is the best part.
 
 ## Another ruler
 
-We measured the state with the length $|x|$, and the length goes up at first. Is this the fault of the machine or the fault of the ruler?
+We measured the state with the length $|x|$. From $(0, 1)$ it falls for a very short moment, and then it rises to almost four. Is this the fault of the machine or the fault of the ruler?
 
 Let us look for a better one. It should fall along *every* solution, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
 
@@ -115,12 +115,12 @@ So $V$ has the slope $-(x^2 + y^2)$.
 [The curves on which $V$ is constant are ellipses][^ellipse]. Every solution other than $0$ crosses each of them once, from the outside to the inside. The circles around $0$ are crossed outwards too. *It never got worse. We had the wrong ruler.*
 
 [^ellipse]: ![ellipse]
-  The solution that begins in $(0, 1)$, the circle through this point, and the ellipse through it on which $V$ is constant. The solution leaves the circle at once and never leaves the ellipse.
+  The solution that begins in $(0, 1)$, the circle through this point, and the ellipse through it on which $V$ is constant. The solution goes inside the circle for a very short moment, too short to be seen here, and then far outside, before it comes back. For $t > 0$ it is always inside the ellipse.
 
 One need not know the solutions to find $P$. The equation $A^{\mathsf T}P + PA = -I$ is a system of linear equations for the entries of $P$. The idea is due to Lyapunov.
 
 :::note
-*For steps too.* If the powers of $A$ tend to $0$, then $\sum_{k \ge 0}|A^kx|^2$ is such a ruler: each step takes away the first term. There is also a way without sums. Take a basis in which $A$ is triangular, and stretch its vectors by very different factors. Then the entries beside the diagonal become as small as one likes, and one sees that every step shrinks.
+*For steps too.* If the powers of $A$ tend to $0$, then $\sum_{k \ge 0}|A^kx|^2$ is such a ruler: each step takes away the first term. The sum is finite, because some power $A^m$ at least halves every length, and so do the next $m$ steps, and the next. There is also a way without sums. Take a complex basis in which $A$ is triangular, and multiply its $j$-th vector by $\varepsilon^j$. For small $\varepsilon > 0$ the entries beside the diagonal become as small as one likes, and the entries on the diagonal are smaller than one in absolute value. So for the length that belongs to this basis every step shrinks. If $A$ is real, use this length for the real vectors only.
 :::
 
 ::drills ruler
@@ -131,7 +131,7 @@ Why should one want a ruler that always falls, if one already knows that everyth
 
 $$x' = Ax + r(x) ,$$
 
-where $r(x)$ is small in comparison with $x$, if $x$ is small. We cannot solve this. The solutions of the linear law are of no use, and nothing is known about eigenvalues. But the ruler is still there.
+where $r(x)$ is small in comparison with $x$, if $x$ is small. We cannot solve this. The solutions of the linear law $x' = Ax$ do not solve the true one. But the eigenvalues of $A$ are still known, and so is the ruler that the linear law has given us.
 
 :::atom ana.ode.linearise | Stability near a point of rest
 Let $U$ be an open set of $\mathbb{R}^n$ with $0$ in $U$, let $f \colon U \to \mathbb{R}^n$ be continuously differentiable with $f(0) = 0$, and let all eigenvalues of $A = Df(0)$ have negative real parts. There are $\delta, C, \beta > 0$ such that each solution of $x' = f(x)$ with $|x(0)| \le \delta$ exists for all $t \ge 0$ and satisfies $|x(t)| \le Ce^{-\beta t}|x(0)|$.
@@ -142,14 +142,14 @@ Let $U$ be an open set of $\mathbb{R}^n$ with $0$ in $U$, let $f \colon U \to \m
 [^best]: This is what the derivative says: $Ax$ is the best linear approximation of $f$ at $0$. [The slope becomes a map](/read/dev.ana.linearise.derivative.step-that-vanished)
 
 :::pause
-What is the slope of $V$ along a solution of the true law? Show that it is at most $-\frac12|x|^2$, as long as $|x|$ is small enough.
+Let the size be at least one. What is the slope of $V$ along a solution of the true law? Show that it is at most $-\frac12|x|^2$, as long as $|x|$ is small enough.
 +++
 $$\begin{aligned} \tfrac d{dt}V &= x^{\mathsf T}(A^{\mathsf T}P + PA)x + 2x^{\mathsf T}Pr(x) \\ &\le -|x|^2 + 2\|P\|\,|x|\,|r(x)| . \end{aligned}$$
 
 If $|x|$ is so small that $|r(x)| \le \frac{|x|}{4\|P\|}$, the last term is at most $\frac12|x|^2$.
 :::
 
-The rest is a story about a bowl. Let $c_1, c_2 > 0$ be the smallest and the largest value of $V$ for $|x| = 1$. Then $c_1|x|^2 \le V(x) \le c_2|x|^2$. Let $\varepsilon$ be such that the estimate of the slope holds for $|x| \le \varepsilon$. If we begin so near to $0$ that $V(x(0)) < c_1\varepsilon^2$, then $V$ falls, so it stays below $c_1\varepsilon^2$. And where $|x| = \varepsilon$, $V$ is at least $c_1\varepsilon^2$. So the solution never comes to the border where the estimate would end. [It exists for ever][^ever], and
+The rest is a story about a bowl. Let $c_1, c_2 > 0$ be the smallest and the largest value of $V$ for $|x| = 1$. Then $c_1|x|^2 \le V(x) \le c_2|x|^2$. Let $\varepsilon > 0$ be such that the closed ball $|x| \le \varepsilon$ lies in $U$ and the estimate of the slope holds there. If we begin so near to $0$ that $|x(0)| < \varepsilon$ and $V(x(0)) < c_1\varepsilon^2$, for example with $|x(0)| \le \frac\varepsilon2\sqrt{c_1/c_2}$, then $V$ falls, so it stays below $c_1\varepsilon^2$. And where $|x| = \varepsilon$, $V$ is at least $c_1\varepsilon^2$. So the solution never comes to the border where the estimate would end. [It exists for ever][^ever], and
 
 $$\tfrac d{dt}V \le -\tfrac12|x|^2 \le -\frac1{2c_2}V .$$
 
@@ -157,7 +157,7 @@ So $V$ falls at least as fast as $e^{-t/(2c_2)}$, and $|x|$ too, up to a constan
 
 [^ever]: Quoted from the theory of existence: near each start there is a solution for a short time, and as long as the solution stays in a closed ball in which $f$ is defined, this time does not become shorter and shorter. [When does a law of change fix the future?](/read/dev.ana.contract.picard.one-future)
 
-With the usual length this proof fails. It goes up at first, and nobody could say how far the small terms would carry the solution before it comes back. *One finds the right ruler for the simple law and then trusts it for the true one.*
+With the usual length this proof can fail. It may go up for some time, and nobody could say how far the small terms would carry the solution before it comes back. *One finds the right ruler for the simple law and then trusts it for the true one.*
 
 ::drills nearly
 
@@ -180,7 +180,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - $A^k \to 0$ exactly if all eigenvalues satisfy $|\lambda| < 1$, and $e^{tA} \to 0$ for $t \to \infty$ exactly if all have a negative real part.
 - Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are nearly parallel.
-- The squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution.
+- If every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution other than $0$.
 - This form can be found from linear equations, and it also proves the decay for laws that are only nearly linear, near the point of rest.
 :::
 
@@ -219,5 +219,5 @@ Let $A$ be a complex matrix, and suppose that no eigenvalue has a positive real 
 
 (b) The space is the direct sum of the parts $V_\lambda$ on which $A - \lambda$ is nilpotent, and $e^{tA}v = e^{\lambda t}\sum_j\frac{t^j}{j!}(A - \lambda)^jv$ for $v$ in $V_\lambda$. If $\operatorname{Re}\lambda < 0$, this tends to $0$, so it is bounded for $t \ge 0$. Let $\operatorname{Re}\lambda = 0$, so $|e^{\lambda t}| = 1$. If the two kernels are equal, then all kernels of higher powers are equal to them too, so $A - \lambda = 0$ on $V_\lambda$, and $e^{tA}v = e^{\lambda t}v$ is bounded. If they are not equal, there is $v$ with $(A - \lambda)^2v = 0$ and $w = (A - \lambda)v \ne 0$. Then $e^{tA}v = e^{\lambda t}(v + tw)$ is not bounded.
 
-(c) For $x' = x^3$ every solution other than $0$ moves away from $0$, and even becomes infinite after a finite time. For $x' = -x^3$ every solution tends to $0$: $\frac1{x^2}$ grows with the slope $2$. *So on the border the linear part does not decide, and the small terms do.*
+(c) In both cases $x = 0$ is a solution. For every other solution of $x' = x^3$ the number $\frac1{x^2}$ has the slope $-2$. So $|x|$ grows beyond every bound as $t$ comes near to $\frac1{2x(0)^2}$, and the solution ends there. For $x' = -x^3$ the number $\frac1{x^2}$ has the slope $2$, so the solution tends to $0$. *So on the border the linear part does not decide, and the small terms do.*
 :::

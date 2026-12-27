@@ -1537,8 +1537,8 @@ if reading("dev.ana.ode.constant-coefficients.the-lost-solution"):
 
 if reading("dev.ana.ode.stability.worse-before-better"):
     # The solution from (0, 1), the unit circle, and the ellipse x² + 10xy + 51y² = 51.
-    with Fig("ellipse", 104) as f:
-        u, cx, cy = 14.5, 128, 52
+    with Fig("ellipse", 84) as f:
+        u, cx, cy = 11.9, 128, 42
         at = lambda x, y: (cx + u * x, cy - u * y)
         curve = lambda pts, cls: f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), cls)
         ang = [math.pi * i / 60 for i in range(121)]

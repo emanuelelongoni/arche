@@ -103,8 +103,9 @@ piles:
     - 1
     - 3
     explanation: $X(kT) = X(T)^k$ for every whole number $k$, and these powers tend to $0$. Between $kT$ and $(k + 1)T$
-      the state is $X(s)X(T)^kx_0$ with $0 \le s \le T$, and $X(s)$ is bounded there. So every solution tends to $0$. A
-      logarithm is never the only one, because one can add $\frac{2\pi i}T$. If $A(t)$ were real, the determinant of $X(t)$
+      the state is $X(s)X(T)^kx_0$ with $0 \le s \le T$, and $X(s)$ is bounded there. So every solution tends to $0$. The
+      matrix $B$ is not the only one. Also $B + \frac{2\pi i}T$ will do, because this adds $2\pi i$ to $TB$. If $A(t)$
+      were real, the determinant of $X(t)$
       would be real, never $0$, and $1$ at the beginning. So it would be positive. But it is $-\frac16$ at the time $T$.
     lean:
       status: certified

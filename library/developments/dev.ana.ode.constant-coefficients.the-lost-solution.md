@@ -135,7 +135,7 @@ Which polynomial in $D$ turns the push $\cos t$ into $0$? So which one turns $y$
 $(D^2 + 1)\cos t = 0$. So $(D^2 + 1)^2y = (D^2 + 1)\cos t = 0$. The polynomial $(X^2 + 1)^2$ has the roots $i$ and $-i$, *each of them twice*. That is where the factor $t$ comes from.
 :::
 
-If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *In resonance a root of the swing and a root of the push are the same, so it counts twice.* In general one takes for the push the polynomial of the smallest degree that kills it, and for a common root the two multiplicities are added.
+If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *In resonance a root of the swing and a root of the push are the same, so it counts twice.* In general, if some polynomial in $D$ other than $0$ kills the push, take one of the smallest degree. For a common root the two multiplicities are added. (Not every push is killed by such a polynomial: $e^{t^2}$ is not.)
 
 ::drills pushes
 
@@ -156,7 +156,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - $D - \lambda$ does to $e^{\lambda t}u$ what $D$ does to $u$. So a root that occurs $m$ times gives $e^{\lambda t}, te^{\lambda t}, \dots, t^{m - 1}e^{\lambda t}$.
 - For sequences the shift takes the place of $D$, and $\binom jk\lambda^j$ that of $\frac{t^k}{k!}e^{\lambda t}$, if $\lambda \ne 0$.
 - With a push the state is what has become of the beginning, plus what has become of all pushes since then.
-- Take the smallest polynomial that kills the push. If it has a root in common with the polynomial of the equation, the multiplicities are added, and a higher power of $t$ appears.
+- If the push is killed by some polynomial in $D$ other than $0$, take one of the smallest degree. If it has a root in common with the polynomial of the equation, the multiplicities are added, and a higher power of $t$ appears.
 :::
 
 ## Problems

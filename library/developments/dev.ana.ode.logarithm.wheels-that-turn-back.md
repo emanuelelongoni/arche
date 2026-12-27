@@ -25,9 +25,9 @@ Let $M$ be an invertible real matrix. Is there a real matrix $B$ with $e^B = M$?
 
 If $e^B = M$, then $B$ is called a *logarithm* of $M$. The map after half the time is $e^{B/2}$, and its square is $M$.
 
-Take a rotation of the plane by the angle $\varphi$. It is $e^{\varphi J}$ with [the quarter turn $J$](/read/dev.ana.operators.exponential.carousel). But it is also $e^{(\varphi + 2\pi)J}$ and $e^{(\varphi - 2\pi)J}$. That is the coach. *From one picture to the next one can never see full turns.* So there are infinitely many laws for the same two pictures, and half way they give two different states: the angle $\frac\varphi2$ or the angle $\frac\varphi2 + \pi$.
+Take a rotation of the plane by the angle $\varphi$. It is $e^{\varphi J}$ with [the quarter turn $J$](/read/dev.ana.operators.exponential.carousel). But it is also $e^{(\varphi + 2\pi)J}$ and $e^{(\varphi - 2\pi)J}$. That is the coach. *From one picture to the next one can never see full turns.* So there are infinitely many laws for the same two pictures, and half way these rotations give two different maps: the turn by the angle $\frac\varphi2$ or by the angle $\frac\varphi2 + \pi$.
 
-A logarithm, if there is one, is not the only one, at least over the complex numbers: with $B$ also $B + 2\pi i$ is a logarithm.
+A logarithm of a matrix of size at least one, if there is one, is not the only one, at least over the complex numbers: with $B$ also $B + 2\pi i$ is a logarithm.
 
 ::drills pictures
 
@@ -103,7 +103,7 @@ Two things can prevent a real logarithm in the plane: a determinant that is not 
 
 So far the law did not change. But many laws do, and in a regular way: a house loses its heat faster every night, when the windows are open, and a child on a swing who bends and stretches the knees changes the law of the swing again and again. Let $x' = A(t)x$ with $A(t + T) = A(t)$.
 
-Such a law can in general not be solved by a formula. One is tempted to write $e^{\int A(t)\,dt}$, but this is right only if the $A(t)$ commute with their integral. What can one still say?
+Such a law can in general not be solved by a formula. One is tempted to write $e^{H(t)}$ with $H(t) = \int_0^tA(s)\,ds$. This is right if $A(t)$ commutes with $H(t)$ for every $t$. In general it is wrong: the slope of $H^2$ is $AH + HA$, and not $2AH$. What can one still say?
 
 Look at it only once in each period, as the film does. Let $X(t)$ be the matrix whose columns are the solutions that start in the vectors of the standard basis. So $X(t)x_0$ is the state at the time $t$. ([It exists for all times and is invertible][^exists].)
 
@@ -119,11 +119,11 @@ $$X(t + T) = X(t)X(T) .$$
 In particular $X(kT) = X(T)^k$.
 :::
 
-*From period to period the world is moved by one and the same matrix $X(T)$.* Now the theorem on logarithms does its work. Choose $B$ with $e^{TB} = X(T)$, and compare the true motion with the constant law $B$. The quotient $Q(t) = X(t)e^{-tB}$ has the period $T$:
+*If one looks only at the times $0, T, 2T, \dots$, the world is moved from one look to the next by one and the same matrix $X(T)$.* Now the theorem on logarithms does its work. Choose $B$ with $e^{TB} = X(T)$, and compare the true motion with the constant law $B$. The quotient $Q(t) = X(t)e^{-tB}$ has the period $T$:
 
 $$\begin{aligned} Q(t + T) &= X(t)X(T)e^{-TB}e^{-tB} \\ &= Q(t) . \end{aligned}$$
 
-So every such law is a constant law, seen from a place that itself moves to and fro and is back after each period. The constant law $B$ may be complex even if everything else is real. In the long run only $X(T)$ counts: all solutions tend to $0$ exactly if [all eigenvalues of $X(T)$ are smaller than one in absolute value](/read/dev.ana.ode.stability.worse-before-better).
+So every such law is a constant law, seen from a place that itself moves to and fro and is back after each period. The constant law $B$ may be complex even if everything else is real. Whether all solutions tend to $0$ can be seen from $X(T)$ alone. For $X(kT + s) = X(s)X(T)^k$, and $X(s)$ and its inverse are bounded for $0 \le s \le T$. So all solutions tend to $0$ exactly if the powers of $X(T)$ do, and this happens exactly if [all eigenvalues of $X(T)$ are smaller than one in absolute value](/read/dev.ana.ode.stability.worse-before-better).
 
 ::drills periods
 
@@ -142,10 +142,10 @@ As $M$ is invertible, $\mu \ne 0$. So on $V_\mu$ we may write $M = \mu(1 + N)$ w
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Over the complex numbers every invertible matrix is an exponential. So there is a constant law that leads there, and a state half way. The law is never the only one.
+- Over the complex numbers every invertible matrix is an exponential. So there is a constant law that leads there, and a state half way. For size at least one the law is never the only one.
 - For $1 + N$ with a nilpotent $N$ the series of the logarithm stops.
 - For real matrices of size two a real logarithm exists if the determinant is positive and no eigenvalue is negative, or if the matrix is a negative number times $1$. In all other cases there is none.
-- A linear law with a period is moved from period to period by one matrix $X(T)$, and this matrix decides what happens in the long run.
+- For a linear law with the period $T$ one matrix $X(T)$ leads from each of the times $0, T, 2T, \dots$ to the next, and this matrix decides whether all solutions tend to $0$.
 :::
 
 ## Problems
@@ -167,9 +167,9 @@ Let $q$ be a continuous real function with $q(t + T) = q(t)$, $T > 0$, and look 
 
 (b) The characteristic polynomial is $\lambda^2 - \tau\lambda + 1$. For $|\tau| < 2$ it has two different roots that are not real and conjugate to each other, with the product $1$. So both have the absolute value $1$, and $X(T)$ is diagonalisable. So the entries of all powers $X(T)^k$, with $k$ any integer, are bounded. Write $t = kT + s$ with $0 \le s < T$. Then $X(t) = X(s)X(T)^k$, and $X(s)$ is bounded for these $s$, because it is continuous.
 
-(c) For $|\tau| > 2$ both roots are real and different, with the product $1$. One of them has $|\lambda| > 1$. Take an eigenvector $v$. Then $X(kT)v = \lambda^kv$ is not bounded. As $x$ and $x'$ are the two components, one of them is not bounded. If $x$ were bounded, $x'' = -qx$ would be bounded, and then $x'$ too, because a function that is bounded together with its second derivative has a bounded derivative. So $x$ is not bounded.
+(c) For $|\tau| > 2$ both roots are real and different, with the product $1$. One of them has $|\lambda| > 1$. Take an eigenvector $v$. Then $X(kT)v = \lambda^kv$ is not bounded. As $x$ and $x'$ are the two components, one of them is not bounded. If $x$ were bounded, $x'' = -qx$ would be bounded, say $|x| \le K$ and $|x''| \le L$. Between $t$ and $t + 1$ there is a place where the slope $x'$ is $x(t + 1) - x(t)$, so it is at most $2K$ in absolute value there. From there to $t$ it changes by at most $L$. So $|x'| \le 2K + L$, and both components would be bounded. So $x$ is not bounded.
 
-(d) The trace depends continuously on $q$. If $|2\cos T| < 2$, a small enough change keeps $|\tau| < 2$. So only for $\cos T = \pm1$ can it happen, that is for $T = \pi, 2\pi, 3\pi, \dots$ The swing itself has the period $2\pi$. *So the quickest rhythm that can work is $T = \pi$: bend and stretch twice in each full swing.* (That a small change can really do it for these $T$ needs a calculation.)
+(d) We quote that for a fixed $T$ the matrix $X(T)$ changes as little as one likes if $q$ changes little enough at all times. If $|2\cos T| < 2$, a small enough change keeps $|\tau| < 2$. So only for $\cos T = \pm1$ can changes as small as one likes do it, that is for $T = \pi, 2\pi, 3\pi, \dots$ The swing itself has the period $2\pi$. *So the quickest rhythm that can work is $T = \pi$: bend and stretch twice in each full swing.* (That a small change can really do it for these $T$ needs a calculation.)
 :::
 
 :::write roots-of-one proof | How many ways to stand still

@@ -72,7 +72,7 @@ export default function OwnE() {
         </p>
         <p>
           {!ok
-            ? `Still r is the sum of re and r(1 − e). But re takes ${one.length} values and r(1 − e) takes ${two.length}, and ${one.length} · ${two.length} = ${one.length * two.length} is more than ${n}. So most pairs of values belong to no r.`
+            ? `Still r is the sum of re and r(1 − e). But re takes ${one.length} values and r(1 − e) takes ${two.length}, and ${one.length} · ${two.length} = ${one.length * two.length} is more than ${n}. So some pairs of values belong to no r, for example the pair of ${e} and 0.`
             : trivial
               ? `One of the two parts is all of ℤ/${n}, and the other is only 0.${good.length === 2 ? ` Modulo ${n} there are no others.` : ` Modulo ${n} there are others that do more.`}`
               : `${at} = ${x} + ${y}. Squared, it is ${mod(at * at, n)}, and the parts squared are ${mod(x * x, n)} and ${mod(y * y, n)}. In every place there is exactly one number.`}

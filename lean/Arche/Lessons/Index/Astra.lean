@@ -304,6 +304,9 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Sampling
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Span
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Projection
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Questions
+import Arche.Lessons.Astra.ClaimsDevModFirstActionWhatARingDoes1.Index
+import Arche.Lessons.Astra.ClaimsDevModSequencesSectionsTwoSmallClocks1.Count
+import Arche.Lessons.Astra.ClaimsDevModSequencesShortFiveNotYetRight1.Middle
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Local
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Pair
@@ -349,6 +352,8 @@ import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Projection
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Quotient
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.SpherePrimes
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Units
+import Arche.Lessons.Astra.ClaimsDevRingCrtFamilyManyIdeals1.Primes
+import Arche.Lessons.Astra.ClaimsDevRingCrtPairWhichRemaindersOccur1.TwoValues
 import Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Descent
 import Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Norm
 import Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Obstruction
@@ -405,6 +410,7 @@ import Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads2.Groups
 import Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads2.Norms
 import Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads2.Orders
 import Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads2.Pairings
+import Arche.Lessons.Astra.ClaimsDevRingFreeValuesDoValuesDecide1.Wild
 import Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Avoid
 import Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Powers
 import Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Principal
@@ -452,6 +458,10 @@ import Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Drops
 import Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Kill
 import Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Least
 import Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Seven
+import Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible3.Diagonal
+import Arche.Lessons.Astra.ClaimsDevRingPointsFractionsInADenominator1.Insist
+import Arche.Lessons.Astra.ClaimsDevRingPointsNearAroundAPrime1.Curves
+import Arche.Lessons.Astra.ClaimsDevRingPointsNearAroundAPrime1.Local
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Examples
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Grid
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Matching
@@ -461,6 +471,7 @@ import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Grid
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Identity
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Test
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Transfer
+import Arche.Lessons.Astra.ClaimsDevRingQuotientKillMapsOut1.Cosets
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Cubic
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Divide
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Five
@@ -473,6 +484,8 @@ import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Larger
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.MatrixSize
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Modulo
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Resultant
+import Arche.Lessons.Astra.ClaimsDevRingSpecPiecesTwoIslands1.Soft
+import Arche.Lessons.Astra.ClaimsDevRingSplittingIdempotentOneElement1.Products
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Triples

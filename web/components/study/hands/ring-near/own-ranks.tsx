@@ -59,7 +59,7 @@ function Small() {
 const TOLD = [
   { name: "the matrix from above", r: [40, 42, 39], real: 50 },
   { name: "no less than 42", r: [40, 42, 39], real: 41 },
-  { name: "full over ℝ, 0 elsewhere", r: [0, 0, 0], real: 100 },
+  { name: "full over ℝ, 0 mod 2, 3 and 5", r: [0, 0, 0], real: 100 },
   { name: "all the same", r: [60, 60, 60], real: 60 },
 ];
 /** Any ranks modulo 2, 3 and 5, any rank over the real numbers, and a diagonal matrix that has them all. */

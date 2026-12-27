@@ -1,0 +1,60 @@
+id: ana.quantum.chance-does-not-cancel.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: A corner is no mean of other points
+gist: A unit vector is a mean of columns with sum one only if all these columns are this vector.
+body: |-
+  *The idea*
+
+  Each column of $MN$ is a mean of columns of $M$. If the mean has a zero somewhere, all columns that take part have a zero there.
+
+  *The argument*
+
+  *Step 1.* We may assume that $MN=1$. Let $MN=P$ be a permutation matrix and $N'=NP^{-1}$. The matrix $N'$ has the columns of $N$ in another order. So it has the same properties, and $MN'=1$. If $N'$ is a permutation matrix, then so is $N=N'P$.
+
+  *Step 2.* If $MN=1$ and $N_{kj}>0$, then the column $k$ of $M$ is the unit vector $e_j$. For $i\ne j$ we have $0=\sum_kM_{ik}N_{kj}$, and all terms are $\ge0$. So $M_{ik}=0$ if $N_{kj}>0$. The column $k$ of $M$ has the sum $1$, so $M_{jk}=1$.
+
+  *Step 3.* The columns of $M$ are $e_1,\ldots,e_n$ in some order. For each $j$ the column $j$ of $N$ has the sum $1$, so there is some $k=k(j)$ with $N_{kj}>0$. By the second step the column $k(j)$ of $M$ is $e_j$. So $k(j)$ is different for different $j$, and each of the $n$ columns of $M$ is $e_j$ for exactly one $j$.
+
+  *Step 4.* Both matrices are permutation matrices. For $M$ this is the third step, and $N=M^{-1}$. $\blacksquare$
+
+  *Remarks*
+
+  Without the word *reversible* the statement is false. Two random steps can lead to one fixed state from everywhere, for example if the second one goes to this state whatever came before.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.chance-does-not-cancel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We may assume that $MN=1$.
+  title: Reduction to the identity
+- id: s2
+  output: If $MN=1$ and $N_{kj}>0$, then the column $k$ of $M$ is the unit vector $e_j$.
+  title: Which columns occur
+- id: s3
+  output: The columns of $M$ are $e_1,\ldots,e_n$ in some order.
+  title: Each unit vector occurs once
+  after:
+  - s2
+- id: s4
+  output: Both matrices are permutation matrices.
+  title: Both matrices
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/Chance.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.Chance.chance_does_not_cancel
+  scope: 'The full statement for real n by n matrices (n = 0 is allowed too), by the four steps of the prose: reduction
+    to MN = 1, unit columns of M, the injective choice k(j), and N as the inverse of M. The reading as random steps
+    and the closing remark are not formalised.'

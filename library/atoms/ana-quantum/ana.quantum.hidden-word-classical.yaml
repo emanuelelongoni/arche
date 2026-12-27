@@ -1,0 +1,23 @@
+id: ana.quantum.hidden-word-classical
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Each answer is one bit
+gist: An ordinary method that has asked for q parities names a hidden word of n bits with probability at most 2
+  to the power q minus n.
+body: |-
+  Let $n\ge1$, and let the word $s\in\{0,1\}^n$ be chosen by chance, each word with probability $2^{-n}$. An ordinary method, also with coins, may ask for at most $q$ values of the table $x\mapsto s\cdot x$ modulo $2$, one after the other, and then names a word. The coins are independent of $s$.
+
+  It names $s$ with probability at most $2^{q-n}$. For $0\le q\le n$ there is a method without coins that reaches this probability.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Ordinary methods with coins.
+relations:
+- relation: contrasts-with
+  target: ana.quantum.fourier-sampling
+  reason: One quantum question is enough for the whole word, with certainty.

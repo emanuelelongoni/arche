@@ -1,0 +1,29 @@
+id: ana.quantum.slip
+kind: statement
+cluster: ana-quantum
+status: draft
+title: A forgotten note stops the cancelling
+gist: Two ways can only cancel if they leave the same note behind. If each way leaves a note of its own, all outcomes
+  are equally likely.
+body: |-
+  Let $n\ge1$ and $N=2^n$. Let $H$ have the orthonormal basis $e_x$, $x\in\{0,1\}^n$, and let $W$ be the operator of [[ana.quantum.deutsch-jozsa]]. Let $g:\{0,1\}^n\to C$ be a map into a finite set, let $K$ have the orthonormal basis $e_c$, $c\in C$, and let $\sum_xa_xe_x$ be a unit vector in $H$. In the state
+  $$(W\otimes1)\sum_xa_xe_x\otimes e_{g(x)}$$
+  measure the first part in the basis $(e_y)$. The outcome $y$ has the probability
+  $$\frac1N\sum_{c\in C}\Bigl|\sum_{g(x)=c}(-1)^{x\cdot y}a_x\Bigr|^2.$$
+
+  If $g$ is constant, this is the probability of $y$ in the state $W\sum_xa_xe_x$. If $g$ is injective, it is $\frac1N$ for each $y$, whatever the numbers $a_x$ are.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.deutsch-jozsa
+  capability: read
+  reason: The operator $W$.
+- atom: ana.quantum.state
+  capability: read
+  reason: Systems of two parts, and measurements on the first one.
+relations:
+- relation: illuminates
+  target: ana.quantum.fourier-sampling
+  reason: This is what happens if the calculation of $f$ leaves notes behind.

@@ -73,6 +73,23 @@ import Arche.Lessons.Next.N13Procedures.SixProperties
 import Arche.Lessons.Next.N13Procedures.Together
 import Arche.Lessons.Next.N13Procedures.WaitingTime
 import Arche.Lessons.Next.N13Procedures.WrongWay
+import Arche.Lessons.Next.N13QuantumA.AllOnes
+import Arche.Lessons.Next.N13QuantumA.HiddenWord
+import Arche.Lessons.Next.N13QuantumA.LookLater
+import Arche.Lessons.Next.N13QuantumA.NoPromise
+import Arche.Lessons.Next.N13QuantumA.Parity
+import Arche.Lessons.Next.N13QuantumA.Polynomials
+import Arche.Lessons.Next.N13QuantumA.SearchBound
+import Arche.Lessons.Next.N13QuantumA.SearchClassical
+import Arche.Lessons.Next.N13QuantumA.SearchUnknown
+import Arche.Lessons.Next.N13QuantumB.Chance
+import Arche.Lessons.Next.N13QuantumB.GuessBound
+import Arche.Lessons.Next.N13QuantumB.LittleMemory
+import Arche.Lessons.Next.N13QuantumB.Paths
+import Arche.Lessons.Next.N13QuantumB.Pattern
+import Arche.Lessons.Next.N13QuantumB.RootOfNot
+import Arche.Lessons.Next.N13QuantumB.Squares
+import Arche.Lessons.Next.N13QuantumB.Uncompute
 import Arche.Lessons.Next.N13Roots.FourRoots
 
 -- Certificates of lane n13 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n13` writes the imports.

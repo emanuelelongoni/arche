@@ -1,0 +1,59 @@
+id: ana.quantum.guess-bound.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: All operators together have the trace d
+gist: A state is at most the identity, so each message costs trace, and the whole measurement has only the trace
+  d.
+body: |-
+  *The idea*
+
+  A state cannot give an operator $E$ a larger probability than its trace. The traces of the whole measurement add up to $d$.
+
+  *The argument*
+
+  *Step 1.* For a state $\rho$ and an operator $E\ge0$ we have $\operatorname{tr}(\rho E)\le\operatorname{tr}E$. The eigenvalues of $\rho$ are $\ge0$ and have the sum $1$. So they are at most $1$, and $1-\rho\ge0$. Hence $\operatorname{tr}((1-\rho)E)=\operatorname{tr}\bigl(\sqrt E(1-\rho)\sqrt E\bigr)\ge0$.
+
+  *Step 2.* The bound holds. By the first step
+  $$\sum_{j=1}^m\operatorname{tr}(\rho_jE_j)\le\sum_{j\in J}\operatorname{tr}E_j=\operatorname{tr}1=d.$$
+
+  *Step 3.* For $m\ge d$ equality is possible. Let $e_1,\ldots,e_d$ be an orthonormal basis. Take $\rho_j=E_j=e_je_j^*$ for $j\le d$, and $\rho_j=e_1e_1^*$, $E_j=0$ for $d<j\le m$. The sum is $d$. $\blacksquare$
+
+  *Remarks*
+
+  Ten qubits have the dimension $1024$. If one of $2048$ messages is sent with them, the receiver is right with probability at most $\frac12$. This is what ten ordinary bits achieve too.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.guess-bound
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: A state is an operator $\rho\ge0$ with trace $1$, and the operators of a measurement are $\ge0$ with the
+    sum $1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For a state $\rho$ and an operator $E\ge0$ we have $\operatorname{tr}(\rho E)\le\operatorname{tr}E$.
+  title: One message
+- id: s2
+  output: The bound holds.
+  title: All messages
+  after:
+  - s1
+- id: s3
+  output: For $m\ge d$ equality is possible.
+  title: Equality
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/GuessBound.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.GuessBound.guess_bound
+  scope: The full statement, for density matrices on ℂ^d and a measurement with a finite set J of outcomes into
+    which the messages are embedded; the probability of a right guess is taken as the mean of tr(ρ_j E_j). The steps
+    are those of the prose, with E = R*R in the place of √E√E. The remark on ten qubits is not formalised.

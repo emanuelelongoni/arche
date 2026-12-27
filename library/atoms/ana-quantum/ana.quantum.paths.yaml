@@ -1,0 +1,35 @@
+id: ana.quantum.paths
+kind: statement
+cluster: ana-quantum
+status: draft
+title: An amplitude counts paths
+gist: In a circuit from coin steps and reversible steps each amplitude is a difference of two numbers of paths,
+  divided by a power of the root of two.
+body: |-
+  Let $n\ge1$, and let $H$ have the orthonormal basis $e_x$, $x\in\{0,1\}^n$. A *step* is one of the following unitary operators:
+
+  - a *coin step* at a place $i$, which takes $e_x$ to $\frac1{\sqrt2}\bigl(e_{x'}+(-1)^{x_i}e_{x''}\bigr)$, where $x'$ and $x''$ agree with $x$ except at the place $i$, and $x'_i=0$, $x''_i=1$,
+  - a *reversible step*, which takes $e_x$ to $e_{\pi(x)}$ for a permutation $\pi$ of $\{0,1\}^n$.
+
+  Take a list of steps with exactly $h$ coin steps, and a start $x\in\{0,1\}^n$. A *path* follows the list from $x$. At a coin step it goes on with $x'$ or with $x''$, and at a reversible step with $\pi(x)$. A path is *odd* if it has an odd number of coin steps at which the bit is $1$ before and after the step. Otherwise it is *even*. For $z\in\{0,1\}^n$ let $a_z$ be the number of the even paths that end at $z$, and $b_z$ the number of the odd ones.
+
+  (a) There are $2^h$ paths, so $\sum_z(a_z+b_z)=2^h$.
+
+  (b) The steps, one after the other, take $e_x$ to $2^{-h/2}\sum_z(a_z-b_z)e_z$.
+
+  (c) So $\sum_z(a_z-b_z)^2=2^h$, and for a set $Z\subseteq\{0,1\}^n$ the outcome lies in $Z$ with the probability $2^{-h}\sum_{z\in Z}(a_z-b_z)^2$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: The probabilities in an orthonormal basis.
+- atom: lin.spectral.unitary
+  capability: read
+  reason: Unitary operators.
+relations:
+- relation: illuminates
+  target: ana.quantum.fourier-sampling
+  reason: There each outcome is reached by one path from each $x$, and the signs decide which outcomes are left.

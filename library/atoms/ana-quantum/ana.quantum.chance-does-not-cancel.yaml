@@ -1,0 +1,19 @@
+id: ana.quantum.chance-does-not-cancel
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Two chances never make a certainty
+gist: If two random steps together always do the same reversible thing, neither of them was random.
+body: |-
+  Let $n\ge1$. Let $M$ and $N$ be real $n\times n$ matrices with entries $\ge0$ in which the entries of each column have the sum $1$. If $MN$ is a permutation matrix, then $M$ and $N$ are permutation matrices.
+
+  Such a matrix describes a random step between $n$ states: the entry in row $i$ and column $j$ is the probability to go from $j$ to $i$. The product $MN$ describes the step $N$ followed by the step $M$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: ana.quantum.eg-root-of-not
+  reason: With amplitudes in place of probabilities two steps that are each a pure coin toss can make a certain
+    one.

@@ -44,7 +44,7 @@ const trim = (path) => decodeURIComponent(path).replace(/(.)\/$/, "$1");
 /** What the bar needs on one page: the text there, its comments, and its neighbours among those still to be read. */
 function page(path) {
   const kept = store.read(), here = trim(path), some = all(kept);
-  const text = some.find((t) => t.path === here) ?? null;
+  const text = some.find((t) => t.path === here) ?? some.find((t) => t.kind === "inquiry" && here.startsWith(`${t.path}/`)) ?? null; // a chapter
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
   if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
   const line = some.filter((t) => t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
@@ -256,7 +256,7 @@ function published() {
   const file = join(COPIES[live.copy], "docs", "releases", "log.jsonl");
   return existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [];
 }
-const HOMES = { reading: "library/developments/*.md", page: "library/pages/*.md", treatise: "library/treatises/*.md", subject: "library/subjects/*.md", arc: "library/arcs/*.md", atlas: "library/atlas/*.md", guide: "library/guides/*.md", story: "web/components/days/stories/*.tsx", drills: "library/drills/*.yaml", family: "library/drills/families/*.yaml", design: "docs/proposals/levels/designs/*.yaml", inquiry: "library/inquiries/*.yaml" };
+const HOMES = { reading: "library/developments/*.md", page: "library/pages/*.md", treatise: "library/treatises/*.md", subject: "library/subjects/*.md", arc: "library/arcs/*.md", atlas: "library/atlas/*.md", guide: "library/guides/*.md", story: "web/components/days/stories/*.tsx", drills: "library/drills/*.yaml", family: "library/drills/families/*.yaml", design: "docs/proposals/levels/designs/*.yaml", inquiry: "library/inquiries/*/text.md" };
 /** What a release changed in a text, as git has it. The names come from the log, never from the address alone. */
 async function changed(text, sha) {
   const log = published(), at = log.filter((e) => e.at).map((e) => e.release), before = at[at.indexOf(sha) - 1];

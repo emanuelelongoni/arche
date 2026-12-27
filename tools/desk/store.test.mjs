@@ -107,6 +107,12 @@ test("a text that the editor sent back comes back to them, although its route wo
   assert.equal(again({ ...page, mark: "m2" }, s.read()).asked, true);
 });
 
+test("an inquiry whose own claims are not listed is not finished, although every theorem it names is certified", () => {
+  const found = checks({ ...text, review: "read", lean: { used: 20, bare: [], unlisted: true } });
+  assert.equal(found.lean.state, "open");
+  assert.match(found.lacks.join(" "), /not listed/);
+});
+
 test("a batch passes when its drawn texts are approved, and stops at a comment on any of them", (t) => {
   const s = desk(t), drawn = finished("reading:a", { asked: true }), mate = finished("reading:b"), late = finished("reading:c", { ready: false }), all = [drawn, mate, late];
   const how = () => all.map((x) => passes(x, s.read(), all));

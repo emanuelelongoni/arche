@@ -23,7 +23,7 @@ readings:
       - recognise a direct product from conditions on two subgroups
       - prove that normal subgroups with trivial intersection commute
       - turn a retraction onto a normal subgroup into a second factor
-      - show that a given group has no such factorisation
+      - show that a given group is not the product of two nontrivial direct factors
     needs:
       quotient-group/blocks-that-multiply: Both subgroups must be normal.
       fibres/product-size: Uniqueness of $hk$ is the case of trivial intersection.
@@ -77,16 +77,16 @@ readings:
     role: tangent
     exists: dev.grp.products.homs-from-sum-commuting-images.switches
     answer: >-
-      The product still receives families of maps, but what a homomorphism does on the single factors no longer
-      determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates
+      The product still receives families of maps, but if infinitely many of them are nontrivial, what a homomorphism does on the
+      single factors no longer determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates
       different from the identity. Every family of homomorphisms from the factors whose images commute in pairs
       extends to the sum, in exactly one way.
     opening: >-
       Take infinitely many switches in a row, all of them off. You may flip as many as you like, one after the other,
       but you must stop at some time. Which states of the row can you reach?
     able:
-      - tell the sum from the product, and say which one a universal property describes
-      - find a homomorphism out of an infinite product that is trivial on every factor but not on the product
+      - tell the sum from the product, and say which families of homomorphisms into the factors or out of them each of the two turns into one homomorphism
+      - find a homomorphism out of a product of infinitely many nontrivial groups that is trivial on every factor but not on the product
     needs:
       direct/in-and-out: The case of two factors.
     atoms: [grp.products.product-universal-property-family, grp.products.homs-from-sum-commuting-images]
@@ -95,7 +95,7 @@ readings:
       refutes: [grp.products.false-sum-is-coproduct-of-groups, grp.products.false-map-out-of-product-determined-by-factors]
     leads:
       basis/what-may-map-on-basis: A space with an infinite basis is a sum in this sense, and a linear map may be prescribed on the basis. All infinite sequences together form a product, and the unit vectors are not a basis of it.
-      gluing-spaces/how-many-coordinates-at-once: A homomorphism out of the infinite product may be trivial on every factor and still not be trivial. If it is continuous, and limits are unique in its target, this cannot happen. Every sequence is a limit of elements of the direct sum.
+      gluing-spaces/how-many-coordinates-at-once: A homomorphism out of the infinite product may be trivial on every factor and still not be trivial. If it is continuous, and limits are unique in its target, this cannot happen. In the topology of the product every sequence is the limit of its beginnings, continued with the identity, and these lie in the direct sum. If the factors cannot be listed in a sequence, one takes finite sets of places instead of beginnings.
     note: >-
       The two refutations say different things. One has images that do not commute. The other divides the product of
       infinitely many $C_2$ by the sum: every factor dies, and the state with all switches on does not.
@@ -146,7 +146,7 @@ readings:
       - find the two sections and the isomorphism that belong to a given subgroup
       - build groups by gluing along a common quotient
     needs:
-      homs/dividing-out-the-kernel: Each projection of the subgroup is divided by its kernel.
+      homs/dividing-out-the-kernel: The projection of the subgroup $L$ onto its first coordinates, $A$, has the kernel $1\times B_0$, and the one onto its second coordinates, $B$, has the kernel $A_0\times1$. The quotients that match are $A/A_0$ and $B/B_0$.
       direct/from-inside: The factors as normal subgroups.
     atoms: [grp.products.goursat, grp.products.diagonal-subgroup, grp.products.subdirect-is-fibre-product, grp.products.fibre-product,
       grp.products.normal-subgroup-meeting-factors-trivially]
@@ -166,7 +166,7 @@ readings:
     exists: dev.grp.products.aut-of-product-factorwise.more-than-pairs
     answer: >-
       At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into
-      the centre of the other, or when factors are isomorphic and can be exchanged. There are no more exactly when
+      the centre of the other, or when the factors are nontrivial and isomorphic, so that they can be exchanged. There are no more exactly when
       every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors
       the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
     opening: >-

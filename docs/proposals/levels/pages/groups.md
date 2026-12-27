@@ -873,7 +873,7 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Afterwards the reader can* recognise a direct product from conditions on two subgroups
    - *Afterwards the reader can* prove that normal subgroups with trivial intersection commute
    - *Afterwards the reader can* turn a retraction onto a normal subgroup into a second factor
-   - *Afterwards the reader can* show that a given group has no such factorisation
+   - *Afterwards the reader can* show that a given group is not the product of two nontrivial direct factors
    - *Needs* [When do blocks multiply?](#quotient-group): Both subgroups must be normal.
    - *Needs* [How large is a product of two subgroups?](#fibres): Uniqueness of $hk$ is the case of trivial intersection.
    - *Needs* [Which subgroups are kernels?](#homs): A retraction is a homomorphism, and its kernel is the second factor.
@@ -889,13 +889,13 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Leads to* [What changes when there are infinitely many factors?](#direct): With infinitely many factors, receiving and sending part ways.
    - *Leads to* [What may one choose freely?](#free): Some groups send maps with no condition at all.
 3. **What changes when there are infinitely many factors?** *(tangent)* **Exists:** `dev.grp.products.homs-from-sum-commuting-images.switches`. 2 atoms.
-   - *Answer:* The product still receives families of maps, but what a homomorphism does on the single factors no longer determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates different from the identity. Every family of homomorphisms from the factors whose images commute in pairs extends to the sum, in exactly one way.
+   - *Answer:* The product still receives families of maps, but if infinitely many of them are nontrivial, what a homomorphism does on the single factors no longer determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates different from the identity. Every family of homomorphisms from the factors whose images commute in pairs extends to the sum, in exactly one way.
    - *Opening:* Take infinitely many switches in a row, all of them off. You may flip as many as you like, one after the other, but you must stop at some time. Which states of the row can you reach?
-   - *Afterwards the reader can* tell the sum from the product, and say which one a universal property describes
-   - *Afterwards the reader can* find a homomorphism out of an infinite product that is trivial on every factor but not on the product
+   - *Afterwards the reader can* tell the sum from the product, and say which families of homomorphisms into the factors or out of them each of the two turns into one homomorphism
+   - *Afterwards the reader can* find a homomorphism out of a product of infinitely many nontrivial groups that is trivial on every factor but not on the product
    - *Needs* [What does a product receive, and what does it send?](#direct): The case of two factors.
    - *Leads to* [What may a linear map do on a basis?](linear.md#basis): A space with an infinite basis is a sum in this sense, and a linear map may be prescribed on the basis. All infinite sequences together form a product, and the unit vectors are not a basis of it.
-   - *Leads to* [How many coordinates may an open set restrict?](topology.md#gluing-spaces): A homomorphism out of the infinite product may be trivial on every factor and still not be trivial. If it is continuous, and limits are unique in its target, this cannot happen. Every sequence is a limit of elements of the direct sum.
+   - *Leads to* [How many coordinates may an open set restrict?](topology.md#gluing-spaces): A homomorphism out of the infinite product may be trivial on every factor and still not be trivial. If it is continuous, and limits are unique in its target, this cannot happen. In the topology of the product every sequence is the limit of its beginnings, continued with the identity, and these lie in the direct sum. If the factors cannot be listed in a sequence, one takes finite sets of places instead of beginnings.
    - *For the writer:* The two refutations say different things. One has images that do not commute. The other divides the product of infinitely many $C_2$ by the sum: every factor dies, and the state with all switches on does not.
 4. **When is a product of cyclic groups cyclic?** **Exists:** `dev.grp.products.crt.two-wheels`. 5 atoms.
    - *Answer:* For finitely many finite cyclic groups, when no two of the orders have a common factor. In $C_m \times C_n$ the element $(1,1)$ has order $\operatorname{lcm}(m,n)$, which is $mn$ just when $m$ and $n$ are coprime. So a finite cyclic group is the product of its parts at each prime, and these parts cannot be split further.
@@ -912,11 +912,11 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Afterwards the reader can* list and count the subgroups of a small product
    - *Afterwards the reader can* find the two sections and the isomorphism that belong to a given subgroup
    - *Afterwards the reader can* build groups by gluing along a common quotient
-   - *Needs* [What does dividing out the kernel leave?](#homs): Each projection of the subgroup is divided by its kernel.
+   - *Needs* [What does dividing out the kernel leave?](#homs): The projection of the subgroup $L$ onto its first coordinates, $A$, has the kernel $1\times B_0$, and the one onto its second coordinates, $B$, has the kernel $A_0\times1$. The quotients that match are $A/A_0$ and $B/B_0$.
    - *Needs* [How does one recognise a direct product from inside?](#direct): The factors as normal subgroups.
    - *Leads to* [What remains of the symmetry when the base grows?](fields.md#symmetric-extension): Two Galois extensions with a common part give an example. The symmetries of both together are the pairs that agree on the common part.
 6. **What are the symmetries of a product?** **Exists:** `dev.grp.products.aut-of-product-factorwise.more-than-pairs`. 5 atoms.
-   - *Answer:* At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into the centre of the other, or when factors are isomorphic and can be exchanged. There are no more exactly when every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
+   - *Answer:* At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into the centre of the other, or when the factors are nontrivial and isomorphic, so that they can be exchanged. There are no more exactly when every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
    - *Opening:* A group with two elements has no symmetry but the identity. The product of two such groups has six.
    - *Afterwards the reader can* decide when the automorphism group of a product is the product of automorphism groups
    - *Afterwards the reader can* write an automorphism of a product of abelian groups as a matrix, and count them in small cases

@@ -228,7 +228,7 @@ On $I = [p - r, p + r]$ we have $|T'| \le q$. By the mean value theorem $|Tx - T
 
 *Proof of the second part.* Let $q$ be a number between $1$ and $|T'(p)|$. Then $|T'| \ge q$ on some interval $I$ around $p$, and so $|Tx - p| \ge q\,|x - p|$ for $x$ in $I$. If a walk converged to $p$ without ever being at $p$, it would lie in $I$ from some place on. But then its distance from $p$ would grow in each step. $\square$
 
-For $x^3 + x = 1$ the solution is $p = 0.6823\dots$ The slope of $1 - x^3$ is $-3p^2 = -1.40$. The slope of $\frac1{1+x^2}$ is $-0.64$, and the slope of the third step is $-\frac1{1.40} = -0.72$. This is just what one saw. For the cosine the slope is $-\sin p = -0.674$. From $1$ the first error is $0.26$, and $0.26 \cdot 0.6736^{55}$ is just below $10^{-10}$. So the riddle of the $55$ presses is solved.
+For $x^3 + x = 1$ the solution is $p = 0.6823\dots$ The slope of $1 - x^3$ is $-3p^2 \approx -1.397$. The slope of $\frac1{1+x^2}$ is $-0.64$, and the slope of the third step is $-\frac1{3p^2} \approx -0.716$. This is just what one saw. For the cosine the slope is $-\sin p = -0.674$. From $1$ the first error is $0.26$, and $0.26 \cdot 0.6736^{55}$ is just below $10^{-10}$. So the riddle of the $55$ presses is solved.
 
 :::read R:dev.ana.deriv.mean-value.two-cameras | The mean value theorem
 It turns a statement about slopes into one about distances. We use it each time a step on the line has to be judged.
@@ -275,7 +275,7 @@ $$|N(x) - p| \le C\,|x - p|^2 .$$
 $$N(x) - p = \frac{f''(t)}{2 f'(x)}\,(x - p)^2 .$$
 Near $p$ the fraction is bounded by some $C$. $\square$
 
-If the fraction is about $1$, an error of $0.001$ becomes one of about $0.000001$, and then of $0.000000000001$. Another fraction costs or gives a few digits, but it is nearly the same in every step, while the number of digits doubles. *Near such a solution, each step gives about twice as many correct digits, or more.* From $x = 1$ the walk for $x^3 + x = 1$ goes
+If the fraction is about $1$, an error of $0.001$ becomes one of about $0.000001$, and then of $0.000000000001$. In general the size of the fraction stays below a fixed bound $C$. So, compared with doubling, a step loses at most a fixed number of digits, and this matters less and less as the digits become many. If the fraction tends to $0$, as for $f(x) = x + x^3$ at $0$, one gains far more. *Near such a solution, each step gives about twice as many correct digits, or more.* From $x = 1$ the walk for $x^3 + x = 1$ goes
 $$1,\quad 0.75,\quad 0.6860,\quad 0.682340,\quad 0.68232780395,\quad 0.682327803828019,$$
 and $\frac1{1+x^2}$ would need about eighty steps for this. For the square root of $2$, with $f(x) = x^2 - 2$, Newton's step is $\frac12\left(x + \frac2x\right)$, the quick one on our bench.
 
@@ -637,7 +637,7 @@ Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ onl
 :::piece basins
 :::
 
-*Press on a place where colours meet, to enlarge it.* Black are the starts that had not arrived after $60$ steps, and $0$, where the step is not defined. *On trust:* if one could draw with infinitely fine points, then wherever two of the colours meet, the third would be there as well. So the border is not a line, and it looks like parts of itself. It is a relative of the fern, though made in another way.
+*Press on a place where colours meet, to enlarge it.* Black are the starts that had not arrived after $60$ steps, and those from which one comes to $0$, where the step is not defined. *On trust:* take for each zero all starts whose walk converges to it, however long it takes. Then wherever two of these three sets meet, the third is there as well. So the border is not a line, and it looks like parts of itself. It is a relative of the fern, though made in another way.
 
 **A step that nobody understands.** Take a positive whole number. If it is even, halve it. If it is odd, take three times the number and add $1$. From $6$ one goes to $3, 10, 5, 16, 8, 4, 2, 1$, and then $4, 2, 1$ for ever. Do all numbers lead to $1$? It has been tested for all numbers up to more than $10^{20}$, and nobody can prove it. *Why does nothing that we have help?* You can now say it exactly. With the usual distance the numbers do not come closer to one another. So one would need another distance, one for which the step is a contraction, if one agrees to stay at $1$ after arriving there. Nobody can name one. *On trust:* Czesław Bessaga proved in 1959 that there is such a distance, with a complete space, as soon as there is no other loop than $4, 2, 1$. But that is a part of what we do not know, and even then a number could come nearer to $1$ for ever and not arrive.
 
@@ -652,7 +652,7 @@ One seldom has such a step from the beginning, and one makes it. One can choose 
 
 If any two points come closer, but without a common factor, the walk still arrives on a bounded closed interval. How fast, this alone does not say. Where the step does not bring points closer, a walk may jump between several places, or never come to rest.
 
-And a point need not be a number. If it is a function, the theorem says that a law has one future from each beginning, provided that the speeds which it gives at two places differ by at most a fixed multiple of the distance. If it is a picture, it says that there is exactly one picture made of these copies of itself.
+And a point need not be a number. If it is a function, the theorem says that a law has one future from each beginning, provided that the law is given for the whole time and for all places, that it is continuous, and that the speeds which it gives at two places differ by at most a fixed multiple of the distance. If it is a picture, it says that there is exactly one picture made of these copies of itself.
 :::
 
 :::found
@@ -660,7 +660,7 @@ And a point need not be a number. If it is a function, the theorem says that a l
 - How far one still is, and why a mistake is forgotten
 - Kepler's equation, solved for every time
 - What the slope at a fixed point decides
-- Newton's method, found as the flattest step, and why the digits double
+- Newton's method, found as the flattest step, and why the number of digits at least roughly doubles
 - Walks without a common factor: the theorem for an interval, and the slowness of the sine
 - How a fixed point lets go and a pair is born
 - When one law and one beginning have one future

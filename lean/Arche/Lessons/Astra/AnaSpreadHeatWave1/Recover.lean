@@ -326,10 +326,11 @@ lemma waveEq (k x t : ℝ) :
     HasDerivAt (wave k x) (deriv (deriv (fun y => wave k y t)) x) t := by
   have first : deriv (fun y => wave k y t) = fun y => exp (-k^2*t) * (cos (k*y)*k) := by
     funext y
-    simpa using! ((((hasDerivAt_id' y).const_mul k).sin).const_mul (exp (-k^2*t))).deriv
+    simpa only [mul_one] using! ((((hasDerivAt_id' y).const_mul k).sin).const_mul (exp (-k^2*t))).deriv
   have second := ((((hasDerivAt_id' x).const_mul k).cos.mul_const k).const_mul (exp (-k^2*t))).deriv
   rw [first]
   convert (((hasDerivAt_id' t).const_mul (-k^2)).exp.mul_const (sin (k*x))) using 1
+  · rfl
   rw [second]; ring
 
 lemma sine (k x t : ℝ) (ht : 0 < t) :
@@ -348,8 +349,8 @@ lemma sine (k x t : ℝ) (ht : 0 < t) :
         exact HeatSolution.bound (f:=lift g) (fun z => bg (z 0)) _ h
     have w : |wave k y s| ≤ 1 := by
       rw [wave,abs_mul,abs_of_pos (exp_pos _)]
-      exact mul_le_one₀ (exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
-        (neg_nonpos.mpr (sq_nonneg _)) hs)) (abs_nonneg _) (abs_sin_le_one _)
+      exact (mul_le_of_le_one_left (abs_nonneg _) (exp_le_one_iff.mpr
+        (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg _)) hs))).trans (abs_sin_le_one _)
     exact (abs_sub _ _).trans (by linarith)
   have H : v x t = 0 := by
     refine compare v C B (fun y => by simp [v,W0,g,wave]) ?_ x t ht
@@ -367,3 +368,33 @@ lemma sine (k x t : ℝ) (ht : 0 < t) :
   unfold v at H
   rw [Wpos ht] at H
   exact sub_eq_zero.mp H
+
+theorem certificate {t : ℝ} (ht : 0 < t) :
+    (∀ f g : ℝ → ℝ, Continuous f → Continuous g →
+      (∃ B, ∀ x, |f x| ≤ B) → (∃ C, ∀ x, |g x| ≤ C) →
+      T t f = T t g → f = g) ∧
+    (∀ k x : ℝ, T t (fun y => sin (k*y)) x = exp (-k^2*t)*sin (k*x)) ∧
+    ∀ ε : ℝ, 0 < ε → ∃ f : ℝ → ℝ, Continuous f ∧ (∀ x, |f x| ≤ 1) ∧
+      (⨆ x, |f x|) = 1 ∧ (⨆ x, |T t f x|) < ε := by
+  refine ⟨?_,fun k x => sine k x t ht,?_⟩
+  · rintro f g cf cg ⟨_,bf⟩ ⟨_,bg⟩ h
+    exact inject ht cf cg bf bg h
+  intro ε he
+  obtain ⟨k,hk⟩ := exists_gt (max 1 (-Real.log ε / t))
+  have kp : 1 < k := (le_max_left _ _).trans_lt hk
+  have kk : -Real.log ε < k*t := (div_lt_iff₀ ht).mp ((le_max_right _ _).trans_lt hk)
+  have kn : k ≠ 0 := by linarith
+  have small : exp (-k^2*t) < ε := by
+    rw [← Real.lt_log_iff_exp_lt he]
+    nlinarith [mul_lt_mul_of_pos_right (show k < k^2 by nlinarith) ht]
+  refine ⟨fun x => sin (k*x),by fun_prop,fun _ => abs_sin_le_one _,le_antisymm
+    (ciSup_le (fun _ => abs_sin_le_one _)) ?_,lt_of_le_of_lt (ciSup_le ?_) small⟩
+  · have h : BddAbove (range (fun x => |sin (k*x)|)) :=
+      ⟨1, by rintro _ ⟨x,rfl⟩; exact abs_sin_le_one _⟩
+    have e := le_ciSup h ((π/2)/k)
+    rwa [show k*(π/2/k) = π/2 by field_simp,sin_pi_div_two,abs_one] at e
+  · intro x
+    rw [sine k x t ht,abs_mul, abs_of_pos (exp_pos _)]
+    exact mul_le_of_le_one_right (exp_pos _).le (abs_sin_le_one _)
+
+end Arche.Lessons.Astra.AnaSpreadHeatWave1.Recover

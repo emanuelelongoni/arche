@@ -55,7 +55,7 @@ $$\frac{\binom{30}{4}}{\binom{N}{4}} \le 0.05 .$$
 
 For $N = 61$ the chance is $0.0525$, and for $N = 62$ it is $0.0491$. So the numbers from $30$ to $61$ are not rejected.
 
-Why does this list have the level $0.95$? [Draw a table][^table]. Each box $N$ is a row, and each possible largest ticket $m$ is a column. In the row of $N$ mark the values $m \le N$ for which $N$ is *not* rejected. The values that are left out are the smallest ones, up to some last value $r$. Together they have the chance $P(M \le r)$, and this is at most $0.05$, since $r$ itself is rejected. So the marked part of each row has at least the chance $0.95$, if this $N$ is true. Now read the same marks downwards. In the column of $30$ the marks stand in the rows from $30$ to $61$. This column is our list.
+Why does this list have the level $0.95$? [Draw a table][^table]. Each box $N$ is a row, and each possible largest ticket $m$ is a column. In the row of $N$ mark the values $m \le N$ for which $N$ is *not* rejected. For small $N$, as $N = 4$, none is left out. Otherwise the values that are left out go from $4$ to some last value $r$. Together they have the chance $P(M \le r)$, and this is at most $0.05$, since $r$ itself is rejected. So the marked part of each row has at least the chance $0.95$, if this $N$ is true. Now read the same marks downwards. In the column of $30$ the marks stand in the rows from $30$ to $61$. This column is our list.
 
 [^table]: ![table]
   To the right the largest ticket, upwards the size of the box. The rows are tests, and the columns are confidence sets.
@@ -144,7 +144,7 @@ For each parameter $\theta$ let $p_\theta$ be a random variable, a measurable fu
 
 (b) If $p_\theta(x) > \beta$, then $p_\theta(x) > \alpha$. Who promises more, and uses the same $p_\theta$, gives a longer list, or at least not a shorter one.
 
-(c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. An empty list says that every law of the model would make the data surprising. Either something rare has happened, or the model is wrong.
+(c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. An empty list does not contain the true parameter, so it comes with at most the chance $\alpha$, whichever law of the model is true. If $\alpha$ is small, then either something rare has happened, or the model is wrong.
 :::
 
 :::recall guess

@@ -6,9 +6,9 @@
   question: |-
     Somebody gives you a list of points in the plane, for example the places of the trees in a park, or two quantities that were measured many times. Points alone have no holes. But seen from a distance the cloud may look like a ring.
 
-    1. Choose a number $d$. Join two points by an edge if their distance is at most $d$, and take a triangle if all three edges are there. Do this by hand for the four corners of a square with side $1$, and for six points spaced evenly on a circle of radius $1$. How do $H_0$ and $H_1$ change as $d$ grows from $0$?
-    2. Write a program that takes a list of points and a number $d$ and computes the ranks of $H_0$ and $H_1$ of this complex. Test it on the examples of the first part.
-    3. Make a cloud of about fifty points near a circle, with some random errors, and another one spread at random over a disc. For how long, as $d$ grows, does each round trip that is not a border live? How would you tell a hole that means something from one that is an accident?
+    1. Choose a number $d$. Join two points by an edge if their distance is at most $d$, and take a triangle if all three edges are there. Only the corners count for this complex: where two edges cross in the plane, there is no new corner. Do this by hand for the four corners of a square with side $1$, and for six points spaced evenly on a circle of radius $1$. How do $H_0$ and $H_1$ change as $d$ grows from $0$?
+    2. Write a program that takes a list of points and a number $d$ and computes the ranks of $H_0$ and $H_1$ of this complex, with rational numbers in front of the simplices. Test it on the examples of the first part.
+    3. Make a cloud of about fifty points near a circle, with some random errors, and another one spread at random over a disc. For how long, as $d$ grows, does each round trip that is not a border live? The ranks alone do not say it, since one hole may close at the moment when another opens. How would you tell a hole that means something from one that is an accident?
     4. Now take data that you care about. Which question about the data does a hole answer? Which one does it not answer? What would convince you that you have fooled yourself?
   good:
     - "The program is tested on cases whose answer is known by hand."
@@ -18,11 +18,11 @@
   note: |-
     For the square with side $1$ nothing is joined for $d < 1$. For $1 \le d < \sqrt 2$ there are four edges and no triangle, so there is one hole. From $d = \sqrt 2$ on all triangles are there, and $H_1 = 0$. At this moment the four triangles form a shell, if one does not add the tetrahedron.
   why: |-
-    *Shape as a statistic.* An average needs a sum, and a hole needs only distances. But a computer finds holes in every cloud. Whether one of them means something is a question of probability, and of honesty.
+    *Shape as a statistic.* An average needs a sum, and a hole needs only distances. But a computer can find short-lived holes even in points taken from a full disc. Whether one of them means something is a question of probability, and of honesty.
 - id: fewest
   title: The smallest nets
   question: |-
-    The tyre has a net with $7$ corners, the shell of a tetrahedron is a sphere with $4$, and the projective plane has a net with $6$. Can one do with fewer? In all nets here two triangles meet at each edge.
+    The tyre has a net with $7$ corners, the shell of a tetrahedron is a sphere with $4$, and the projective plane has a net with $6$. Can one do with fewer? In all nets here two triangles meet at each edge. Each edge has two different corners and each triangle three, and no two edges and no two triangles have the same corners.
 
     1. Let a net on a surface have $v$ corners, $e$ edges and $f$ triangles. Find an equation between $e$ and $f$, and an upper bound for $e$ in terms of $v$. The number $\chi = v - e + f$ can be computed from the homology. Explain how.
     2. Deduce a lower bound for $v$ from $\chi$. Is it reached by the sphere, by the projective plane and by the tyre?
@@ -42,8 +42,8 @@
     Three goods are exchanged on a market, for example bread, wine and wood. Only the proportions of the prices matter, so let the prices $p = (p_0, p_1, p_2)$ be non-negative with the sum $1$. They are a point of a triangle. At the prices $p$ people want to buy more of some goods than there is, and less of others. Let $z_i(p)$ be the wish for the good $i$ minus what there is. Suppose that $z$ is continuous, and that $p_0 z_0 + p_1 z_1 + p_2 z_2 = 0$ always holds, because nobody can spend more than they earn, and nobody spends less.
 
     1. Raise the price of each good that is wanted too much, and divide by the sum: this is a map of the triangle to itself. Write it down. Show that at a fixed point no good is wanted more than there is.
-    2. Invent people with simple wishes and compute $z$. Find the prices by repeating the map, starting at several points. Does it come to rest?
-    3. Now find them in another way. Cut the triangle finely, label the corners, and look for a small triangle with all three labels. Do this by walking from room to room through doors, and not by looking at every room. Compare the two ways.
+    2. Invent people with simple wishes and compute $z$. Repeat the map, starting at several points. Does it come to rest, and if so, at which prices?
+    3. Now look for the prices in another way. Cut the triangle finely, label each corner by a good whose price is not $0$ and does not grow, and look for a small triangle with all three labels. Do this by walking from room to room through doors, and not by looking at every room. At its corners, how far is each good from what is there? What changes if you cut more finely? Compare the two ways.
     4. The proof says that such prices exist. Does it say that a real market finds them? Does it say that they are fair? Write a page for somebody who claims one of the two because of the theorem.
   good:
     - "It is said where the equation for the sum is used, and what goes wrong without it."
@@ -51,5 +51,7 @@
     - "In the last part each assumption of the theorem is held against the world."
   note: |-
     For the first part one may take $p_i + \max(0, z_i(p))$ and divide by the sum of these three numbers. At a fixed point there is a $c \ge 0$ with $\max(0, z_i(p)) = c \, p_i$ for each $i$. Multiply by $z_i(p)$ and add.
+
+    Repeating the map need not lead anywhere. For $z(p) = \frac 92 (p_1 - p_0) \, (p_1, -p_0, 0)$ the prices $(\frac 13, \frac 23, 0)$ and $(\frac 23, \frac 13, 0)$ follow each other for ever. And a small triangle with all three labels gives prices only nearly. A fixed point is a limit of such triangles, as the cuts become finer.
   why: |-
     *Existence is not a road.* In economics this theorem carries much weight. A mathematician can say exactly how much it carries.

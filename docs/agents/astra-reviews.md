@@ -105,7 +105,7 @@ That a proof has a certificate and that a text was reviewed are two things. Say 
   - For everything else, once the pull request is finished: `python3 tools/astra.py same --pr <number> <kind>:<id> … --why "<what changed, who compared>"`. With `--since <commit>` the earlier text is the one at that commit. Without units it only does what the first two points describe.
 
   A record holds for the exact text, so a later change needs its own. New texts, and texts with new claims, drills or open certificates, are refused.
-- A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`. With `"after": "claims of pull requests"` such a piece lets the open claims and proofs of all pull requests go first.
+- A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`. The claims and proofs of a pull request that the plan names under `certificates_last` let those of all other pull requests go first.
 - Hints for a proof or a review go into a note `docs/agents/astra-batch/<lane>.md`. Name each atom or page by its full ID: whoever gets that piece is pointed to the note.
 
 ## On a pull request (off for now)

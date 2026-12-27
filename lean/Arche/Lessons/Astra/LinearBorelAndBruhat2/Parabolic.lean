@@ -299,7 +299,7 @@ lemma upper_places (J : Set (Fin n)) :
         subst a b
         rfl }
   rw [Nat.card_congr e, Nat.card_sigma]
-  exact Finset.sum_congr rfl fun _ _ => Nat.card_prod
+  exact Finset.sum_congr rfl fun _ _ => Nat.card_prod _ _
 
 abbrev Diags (F : Type*) [Field F] (J : Set (Fin n)) := ∀ a : Labels J, GL (Fiber J a) F
 
@@ -318,7 +318,7 @@ lemma on_diag (u : Upper J → F) (d : Diags F J) (a : Labels J) :
   simp only [assemble, Matrix.of_apply, dite_eq_right (not_lt.mpr hj.le), dite_eq_left hj]
 
 lemma on_upper (u : Upper J → F) (d : Diags F J) (p : Upper J) :
-    assemble u d p.val.1 p.val.2 = u p := dif_pos p.property
+    assemble u d p.val.1 p.val.2 = u p := dite_eq_left p.property
 
 lemma below (u : Upper J → F) (d : Diags F J) : (assemble u d).BlockTriangular (block J) := by
   intro i j h
@@ -343,7 +343,9 @@ lemma bijective (F : Type*) [Field F] (J : Set (Fin n)) :
     have a : assemble u d = assemble v e :=
       congrArg (fun g : par F J => g.val.val) h
     apply Prod.ext
-    · exact funext fun p => by rw [← on_upper u d p, a, on_upper]
+    · exact funext fun p => by
+        change u p = v p
+        rw [← on_upper u d p, a, on_upper v e p]
     · exact funext fun k => Units.ext (by rw [← on_diag u d k, a, on_diag])
   intro g
   have b := (triangular J _).mp g.property
@@ -369,3 +371,65 @@ lemma order_by_blocks [Finite F] (J : Set (Fin n)) :
   rw [Nat.card_pi]
   exact Finset.prod_congr rfl fun a _ =>
     Nat.card_congr (GeneralLinearGroup.reindex F (Finite.equivFin (Fiber J a))).toEquiv
+
+-- The two endpoints of each block are the consecutive cuts, padded by 0 and n+1.
+def leftEnd (J : Set (Fin n)) (a : Labels J) :=
+  (Finset.univ.filter (fun i => block J i < a)).card
+
+def rightEnd (J : Set (Fin n)) (a : Labels J) :=
+  (Finset.univ.filter (fun i => block J i ≤ a)).card
+
+lemma width (J : Set (Fin n)) (a : Labels J) : m J a = rightEnd J a - leftEnd J a := by
+  unfold m rightEnd leftEnd Fiber
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  have e : Finset.univ.filter (fun i => block J i ≤ a) =
+      Finset.univ.filter (fun i => block J i = a) ∪ Finset.univ.filter (fun i => block J i < a) := by
+    ext; simp [le_iff_eq_or_lt]
+  rw [e, Finset.card_union_of_disjoint, Nat.add_sub_cancel]
+  exact Finset.disjoint_left.mpr fun _ h k =>
+    (Finset.mem_filter.mp k).2.ne (Finset.mem_filter.mp h).2
+
+lemma end_cuts (J : Set (Fin n)) :
+    leftEnd J 0 = 0 ∧ rightEnd J (Fin.last _) = n+1 ∧
+    (∀ i : Fin (cuts J).card, rightEnd J i.castSucc = leftEnd J i.succ) ∧
+    Set.range (fun i : Fin (cuts J).card => rightEnd J i.castSucc) =
+      (fun i : Fin n => i.val + 1) '' Jᶜ := by
+  refine ⟨by simp [leftEnd], by simp [rightEnd, Fin.le_last], ?_, ?_⟩
+  · intro i
+    unfold rightEnd leftEnd
+    congr 1
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def,
+      Fin.val_castSucc, Fin.val_succ]
+    omega
+  have e (k : Fin n) (hk : k ∉ J) :
+      rightEnd J (block J k.castSucc) = k.val + 1 := by
+    have r : Finset.univ.filter (fun i => block J i ≤ block J k.castSucc) =
+        Finset.Iic k.castSucc := by
+      ext i
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_Iic, ← not_lt,
+        between]
+      have : k.castSucc.val = k.val := rfl
+      exact not_congr ⟨by rintro ⟨l,_,a,b⟩; omega, fun h => ⟨k,hk,le_rfl,h⟩⟩
+    rw [rightEnd, r, Fin.card_Iic]; rfl
+  have lt (k : Fin n) (hk : k ∉ J) : (block J k.castSucc).val < (cuts J).card :=
+    Finset.card_lt_card ⟨Finset.filter_subset _ _, fun h => by
+      have a := h (show k ∈ cuts J by simp [cuts,hk])
+      simp at a⟩
+  let r : ↥(cuts J) → Fin (cuts J).card := fun k =>
+    ⟨(block J k.val.castSucc).val, lt k.val (Finset.mem_filter.mp k.property).2⟩
+  have h : Function.Injective r := by
+    intro k l hr
+    have a : block J k.val.castSucc = block J l.val.castSucc := Fin.ext (congrArg Fin.val hr)
+    have t := congrArg (rightEnd J) a
+    rw [e k.val (Finset.mem_filter.mp k.property).2, e l.val (Finset.mem_filter.mp l.property).2] at t
+    exact Subtype.ext (Fin.ext (Nat.succ.inj t))
+  have bj := h.bijective_of_nat_card_le (by simp)
+  ext x
+  constructor
+  · rintro ⟨i,rfl⟩
+    obtain ⟨k,rfl⟩ := bj.2 i
+    have hk := (Finset.mem_filter.mp k.property).2
+    exact ⟨k.val,hk,(e k.val hk).symm⟩
+  · rintro ⟨k,hk,rfl⟩
+    exact ⟨⟨_,lt k hk⟩, e k hk⟩

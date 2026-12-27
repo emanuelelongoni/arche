@@ -1,4 +1,5 @@
 import Arche.Lessons.Astra.LinearBorelAndBruhat1.Cells
+import Arche.Lessons.Astra.LinearBorelAndBruhat2.Reduction
 namespace Arche.Lessons.Astra.LinearBorelAndBruhat2.Normal
 open Arche.Lessons.Catalogue.Sylow.SharedS08Flags
 open Arche.Lessons.Cosets.DoubleCosetFibres
@@ -90,7 +91,6 @@ lemma entries (w : Perm (Fin n)) : Function.Bijective (read (F := F) w) := by
     ext i j
     obtain ⟨u,h⟩ := (criterion _ _).mp x.property
     obtain ⟨v,k⟩ := (criterion _ _).mp y.property
-    change x.val.val i j = y.val.val i j
     rcases lt_trichotomy i j with a|rfl|a
     · rcases lt_or_gt_of_ne ((w⁻¹).injective.ne a.ne) with b|b
       · rw [h _ _ b,k _ _ b]
@@ -119,9 +119,9 @@ lemma entries (w : Perm (Fin n)) : Function.Bijective (read (F := F) w) := by
 lemma count [Finite F] (w : Perm (Fin n)) :
     Nat.card (allowed F w) = Nat.card F ^ inv w := by
   classical
-  letI := Fintype.ofFinite F
+  let := Fintype.ofFinite F
   rw [Nat.card_congr (Equiv.ofBijective _ (entries (F := F) w)), ← Shared.inv_inverse w]
-  simp [Nat.card_eq_fintype_card,Fintype.card_fun,Arche.Lessons.CertFour.PermSign.Shared.inv]
+  simp [Nat.card_eq_fintype_card,Arche.Lessons.CertFour.PermSign.Shared.inv]
 
 def expand (w : Perm (Fin n)) (p : allowed F w × B F n) : ↥(cell F w) :=
   ⟨p.1.val * P F w * p.2.val, p.1.val, U_le_B p.1.property.1, p.2.val, p.2.property, rfl⟩
@@ -130,7 +130,7 @@ lemma unique (w : Perm (Fin n)) : Function.Injective (expand (F := F) w) := by
   rintro ⟨u,b⟩ ⟨v,c⟩ eq
   have e : u.val * P F w * b.val = v.val * P F w * c.val := congrArg Subtype.val eq
   have a : v.val⁻¹ * u.val ∈ allowed F w :=
-    (allowed F w).inv_mul_mem v.property u.property
+    (allowed F w).mul_mem ((allowed F w).inv_mem v.property) u.property
   have l : (P F w)⁻¹ * (v.val⁻¹ * u.val) * P F w ∈ lower F n := a.2
   have r : (P F w)⁻¹ * (v.val⁻¹ * u.val) * P F w = c.val * b.val⁻¹ := by
     calc
@@ -140,5 +140,54 @@ lemma unique (w : Perm (Fin n)) : Function.Injective (expand (F := F) w) := by
   have cb : c = b := Subtype.ext (mul_inv_eq_one.mp (r.symm.trans t))
   subst c
   exact Prod.ext (Subtype.ext (mul_right_cancel (mul_right_cancel e))) rfl
+lemma generated (w : Perm (Fin n)) :
+    Subgroup.closure (Reduction.shears F w) ≤ allowed F w := by
+  apply (Subgroup.closure_le _).mpr
+  rintro g ⟨i,j,h,c,e,rfl⟩
+  refine (criterion _ _).mpr ⟨Reduction.unit h c, ?_⟩
+  intro a b hab
+  change Matrix.transvection i j c a b = 0
+  have ne : a ≠ b := (w⁻¹).injective.ne hab.ne
+  have p : ¬ (i = a ∧ j = b) := by
+    rintro ⟨rfl,rfl⟩
+    exact hab.not_gt e
+  simp [Matrix.transvection, Matrix.one_apply, Matrix.single_apply, ne]
+  grind
+
+lemma onto (w : Perm (Fin n)) : Function.Surjective (expand (F := F) w) := by
+  rintro ⟨g,hg⟩
+  obtain ⟨v,u,t,d,-,ht,hd,eq,hv,hu⟩ := Reduction.certificate g
+  have same : v = w := (Bruhat.partition g).unique hv hg
+  subst v
+  obtain ⟨a,rfl⟩ := hd
+  refine ⟨(⟨u⁻¹,(allowed F w).inv_mem (generated w hu)⟩,
+    ⟨Flags.insertDiag a * t⁻¹,(B F n).mul_mem (Flags.diag_upper a) ((B F n).inv_mem (U_le_B ht))⟩),?_⟩
+  apply Subtype.ext
+  change u⁻¹ * P F w * (Flags.insertDiag a * t⁻¹) = g
+  rw [mul_assoc,← mul_assoc (P F w),← eq]
+  group
+
+theorem certificate (F : Type*) [Field F] (w : Perm (Fin n)) :
+    (∀ g : GL (Fin n) F, g ∈ lower F n ↔
+      (∀ i j, i < j → g.val i j = 0) ∧ ∀ i, g.val i i = 1) ∧
+    allowed F w ≤ U F n ∧
+    (∀ g : GL (Fin n) F, g ∈ allowed F w ↔ g ∈ U F n ∧
+      ∀ i j, w⁻¹ i < w⁻¹ j → g.val i j = 0) ∧
+    Function.Bijective (read (F := F) w) ∧
+    (inversions w⁻¹).card = inv w ∧
+    (∀ [Finite F], Nat.card (allowed F w) = Nat.card F ^ inv w) ∧
+    (∀ g ∈ cell F w, ∃! p : allowed F w × B F n, g = p.1.val * P F w * p.2.val) ∧
+    allowed F (1 : Perm (Fin n)) = ⊥ ∧ allowed F (Fin.revPerm (n := n)) = U F n := by
+  refine ⟨low,fun _ h => h.1,criterion w,entries w,Shared.inv_inverse w,
+    fun [_ : Finite F] => count w,?_,extremes F n⟩
+  intro g hg
+  obtain ⟨p,hp⟩ := onto w (⟨g,hg⟩ : ↥(cell F w))
+  exact ⟨p,(congrArg Subtype.val hp).symm,fun q hq => unique w
+    ((show expand w q = ⟨g,hg⟩ from Subtype.ext hq.symm).trans hp.symm)⟩
+
+theorem cellSize (F : Type*) [Field F] [Finite F] (w : Perm (Fin n)) :
+    Nat.card ↥(cell F w) = Nat.card F ^ inv w * Nat.card (B F n) := by
+  let e := Equiv.ofBijective _ (show Function.Bijective (expand (F := F) w) from ⟨unique w,onto w⟩)
+  rw [Nat.card_congr e.symm,Nat.card_prod,count]
 end
 end Arche.Lessons.Astra.LinearBorelAndBruhat2.Normal

@@ -1,10 +1,12 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# Without certificate so far: the numbers in the notes of where-to-measure and shuffled.
+# They were recomputed exactly (fractions) and by an independent reviewer.
 - id: where-to-measure
   title: Where should one measure?
   question: |-
-    You may choose the places $x_1, \dots, x_n$ between $-1$ and $1$ before you measure, and two places may be equal. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated.
+    You may choose the places $x_1, \dots, x_n$ between $-1$ and $1$ before you measure, and two places may be equal. The errors have the mean $0$ and the same variance $\sigma^2 > 0$, and any two are uncorrelated. We use estimates that are linear and unbiased. A choice of places is judged by the smallest variance that such an estimate can have for the number you want. If there is no such estimate at all, the choice is of no use.
 
-    1. You believe in a straight line and want to know its slope. Compare several choices of six places. Which one is best, and can you prove it for every even $n$? What about odd $n$?
+    1. You believe in a straight line and want to know its slope. Compare several choices of six places. Which one is best, and can you prove it for every even $n \ge 2$? What about odd $n \ge 3$?
     2. Now you believe in a parabola $c + dx + ex^2$ and want to know $e$. Try eight measurements at three places. How often should one measure at each of them? What does the list of weights for $e$ look like in the best case that you find?
     3. Your best choice in the first part has a great weakness, if the straight line should be a wrong model. Which one? What would you give up to be protected, and how much does it cost?
     4. Look for a principle that covers both cases. It may help to turn the question round: a list of weights with the right products is given, and one asks which places make it short.
@@ -13,7 +15,7 @@
     - "It is said for which question a choice of places is good. No choice is simply the best."
     - "The third part has numbers in it."
   note: |-
-    Two checks. For the slope from six measurements the variance $\frac{\sigma^2}{6}$ can be reached. For $e$ from eight measurements the variance $\frac{\sigma^2}{2}$ can be reached. Eight places at equal distances from $-1$ to $1$ give a variance of about $0.89\sigma^2$.
+    Two checks. For the slope from six measurements the variance $\frac{\sigma^2}{6}$ can be reached. For $e$ from eight measurements the variance $\frac{\sigma^2}{2}$ can be reached. For eight places at equal distances from $-1$ to $1$ the smallest variance for $e$ is about $0.89\sigma^2$.
   why: |-
     *The noise is not chosen, but the angle is.* The best estimate from bad places can be worse than a simple estimate from good ones.
 - id: shuffled
@@ -21,18 +23,18 @@
   question: |-
     Three plants had more light, and three had less. Afterwards one has six heights. Suppose that the light does nothing. More exactly, suppose that the six heights are independent and have the same law, whatever it is.
 
-    1. Make a test for the difference of the two averages by shuffling the six heights. How rare can its rarest result be, if all heights are different? How many plants does one need for a result that is rarer than $\frac{1}{100}$?
+    1. Make a test for the difference of the two averages by shuffling the six heights. Say first whether only taller plants with more light count against the supposition, or a difference in both directions. How rare can the rarest result of your test be, if all heights are different? How many plants does one need for a result that is rarer than $\frac{1}{100}$, if the two groups are equally large? And if they need not be?
     2. The test for a line with normal errors uses rotations, and this one uses permutations. Write down what the two have in common. What must be true of the law of the errors, and what must be true of the set of the symmetries that one uses?
     3. Six heights have few orders, but thirty have too many. So somebody uses only some of the permutations. Take the identity and one other permutation $g$, and count how often $T(gY) \ge T(Y)$ and $T(Y) \ge T(Y)$ hold. For which $g$ does the argument work? Look for a $g$ and a function $T$ for which it fails, and then for a condition on the set that is enough.
-    4. Now each plant has a twin, and of each pair one had more light. Which symmetries would you use here, and why not all permutations?
+    4. Now each plant has a twin, and of each pair one had more light. The heights of twins may be alike, so we drop the assumption that all heights are independent with the same law. Suppose only this: if the light does nothing, the common law of all heights does not change when the two heights are exchanged in any of the pairs. Which permutations are certain to work now? Find an example in which another one fails.
   good:
     - "The proof uses the symmetry of the law and a count, and it does not use what the function $T$ is."
     - "There is a small example in which a badly chosen set of permutations gives a wrong chance."
     - "The last part says which assumption has become weaker with the twins."
   note: |-
-    A check for the first part: there are $20$ ways to choose which three of the six heights belong to the plants with more light.
+    A check for the first part: there are $20$ ways to choose which three of the six heights belong to the plants with more light. So if all heights are different, the rarest result has the chance $\frac{1}{20}$ in one direction and $\frac{2}{20}$ in both. With two equal groups ten plants are needed, in both cases.
   why: |-
-    *A test is a question about an orbit.* If the law does not change under a group of symmetries, all points of an orbit have the same right to be the result.
+    *A test is a question about an orbit.* If the law does not change under a finite group of symmetries and one knows only the orbit of the result, all points of this orbit are equally likely. For all rotations the orbit is a sphere, and the even spread on it takes the place of the count.
 - id: your-own-line
   title: A line of your own
   question: |-

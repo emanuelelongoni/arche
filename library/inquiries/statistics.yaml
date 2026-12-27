@@ -1,11 +1,13 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# Without certificate so far: the numbers in the notes of count-the-fish and promise-kept. Each note names its model.
+# They were recomputed exactly (fractions, all N from 46 to 2999) and by an independent reviewer.
 - id: count-the-fish
   title: How many fish are in the lake?
   question: |-
     Somebody catches $20$ fish, marks them and puts them back. A week later they catch $30$ fish, and $4$ of them are marked. The numbers are invented. How many fish are in the lake?
 
     1. Write down a model: which chance has the result, if there are $N$ fish? Which assumptions have you made about the fish and about the week?
-    2. Give an estimate and say why you chose it. How good is it for different true $N$? Calculate this or simulate it.
+    2. Give an estimate and say why you chose it. What does it answer if none of the thirty fish is marked? How good is it for different true $N$? Calculate this or simulate it.
     3. Give a list of all $N$ that a test of your choice does not reject. State the test before you calculate.
     4. A fisherman says that there are between $50$ and $1000$ fish and that he knows no more. Give a chance for "at most $200$". What have you added to his sentence?
     5. Compare the answers of the last three parts. Which one would you give to somebody who has to decide how many fish may be caught, and in which words?
@@ -14,20 +16,20 @@
     - "The quality of the estimate is judged for several true numbers, and not only for one."
     - "The words for the list in the third part and for the chance in the fourth part are different, and both are correct."
   note: |-
-    A check: the simple proportion $\frac{4}{30} = \frac{20}{N}$ gives $N = 150$. The chance of the result is greatest for $N = 149$ and $N = 150$, and there it is the same.
+    The simple proportion $\frac{4}{30} = \frac{20}{N}$ gives $N = 150$. And a check for one model: no fish comes or goes, all $20$ marks stay and are seen, and the second catch consists of $30$ different fish, all sets of $30$ being equally likely. Then the chance of the result is greatest for $N = 149$ and $N = 150$, and there it is the same. With other assumptions, for example if marks can be lost, the answer is another one.
   why: |-
     *One question, three kinds of answer.* An estimate, a list and a chance are judged in three different ways.
 - id: only-the-sum
   title: What may be thrown away?
   question: |-
-    A summary is sufficient if the rest of the data could be produced again without knowing the parameter.
+    A summary is sufficient if one rule, the same for all parameters, can produce the data again from it with the right law. What counts is which data a summary puts together, and not how many numbers it has: a single whole number can encode a long list.
 
-    1. Collect models in which one or two numbers are sufficient, however many observations there are. Try coins, dice with unknown chances, boxes of tickets, waiting times, normal errors.
-    2. Find a model in which nothing smaller than the list of all observations, without their order, seems to be enough. Can you prove it?
-    3. A sufficient summary sorts the possible data into classes. Which classes belong to the best summary, the one that throws away as much as possible? Try to describe it by comparing the likelihoods of two data sets, and test your description on your examples.
+    1. Collect models in which a sufficient summary puts very many different lists of observations together, for example all lists with the same sum. Try coins, dice with unknown chances, boxes of tickets, waiting times, normal errors.
+    2. Find a model in which a sufficient summary never puts two lists together that differ in more than the order of the observations. Can you prove it?
+    3. Let there be at most countably many possible data, each of them possible for at least one parameter. A sufficient summary sorts them into classes. Which classes belong to the best summary, the one that throws away as much as possible? Try to describe it by comparing the likelihoods of two data sets as functions of the parameter, and test your description on your examples of this kind. What has to be said with more care if the laws have densities, so that each single point has the chance $0$?
     4. Suppose that a group acts on the set of the possible data and leaves every law of the model unchanged. What has this to do with the question? Look at the order of the observations first.
   good:
-    - "The third part contains a definition that works in all examples of the first part, or an example in which it fails."
+    - "The third part contains a definition that works in all examples with countably many data, or an example in which it fails."
     - "The difference between a summary that is sufficient for the model and one that is useful if the model is wrong is mentioned."
     - "The fourth part names the group and its orbits in at least one example."
   why: |-
@@ -35,16 +37,16 @@
 - id: promise-kept
   title: Does the promise hold?
   question: |-
-    Many instruments promise ninety-five per cent, but under assumptions. Take one of them, for example the interval for the chance of a coin that is built with the normal law and the estimated information.
+    Many instruments promise ninety-five per cent, but under assumptions. Take one of them, for example this one for the chance $p$ of a coin after $n$ independent tosses with the share $\hat p$ of heads: all numbers from $\hat p - 1.96\sqrt{\hat p(1-\hat p)/n}$ to $\hat p + 1.96\sqrt{\hat p(1-\hat p)/n}$, both ends included, also if $\hat p$ is $0$ or $1$. It comes from the normal law and the estimated information.
 
     1. For $n = 10$ and for several true chances, some of them small, calculate exactly how often the interval contains the truth. Draw the result as a function of the chance.
     2. Do the same for $n = 100$. What becomes better, and what does not?
-    3. Change the method so that it keeps its promise for all chances. What does this cost?
+    3. Change the method so that for every $p$ from $0$ to $1$ the interval contains the truth with *at least* the chance $0.95$. What does this cost in length, and for which $p$ is the chance larger than one needs?
     4. Formulate in general what "for large $n$" promises, and what it does not.
   good:
     - "The chances are calculated and not only simulated, or the error of the simulation is given."
     - "The order of the words 'for all chances' and 'for large $n$' is discussed."
   note: |-
-    A check: for $n = 10$ and the chance $0.01$ the ten tosses show no heads at all with the chance $0.904$, rounded, and then this interval is the single point $0$.
+    A check for the interval above: for $n = 10$ and $p = 0.01$ the ten tosses show no heads at all with the chance $0.904$, rounded, and then the interval is the single point $0$.
   why: |-
     *A limit theorem has no expiry date and no date of beginning.* One has to look when it begins to work.

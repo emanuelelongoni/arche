@@ -415,12 +415,14 @@ import Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven1.Powers
 import Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven1.Units
 import Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Mirror
 import Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Two
+import Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven3.Square
 import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard1.Cross
 import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard1.Diamond
 import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Count
 import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Order
 import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Ordinary
 import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Values
+import Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard3.Tiles
 import Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables1.Divisions
 import Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables1.Divisors
 import Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables1.HalfPowers
@@ -466,6 +468,7 @@ import Arche.Lessons.Astra.ClaimsDevRingNearCompleteNameAnyElement2.Finite
 import Arche.Lessons.Astra.ClaimsDevRingNearCompleteNameAnyElement2.Groups
 import Arche.Lessons.Astra.ClaimsDevRingNearCompleteNameAnyElement2.Points
 import Arche.Lessons.Astra.ClaimsDevRingNearCompleteNameAnyElement2.Ten
+import Arche.Lessons.Astra.ClaimsDevRingNearCompleteNameAnyElement3.Answer
 import Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Local
 import Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Rectangle
 import Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Smooth
@@ -494,6 +497,7 @@ import Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll1.MatrixProof
 import Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.Integers
 import Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.NoMatrix
 import Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll2.Where
+import Arche.Lessons.Astra.ClaimsDevRingNearTwistOneForAll3.Turn
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Examples
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Grid
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Matching
@@ -537,6 +541,8 @@ import Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Gaussian
 import Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Image
 import Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Points
 import Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Product
+import Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero3.Fibres
+import Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero3.Glue
 import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet1.ClosedPoint
 import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet1.Embedded
 import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet1.Pairs
@@ -544,6 +550,7 @@ import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet2.Axes
 import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet2.Counts
 import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet2.Integers
 import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet2.Partner
+import Arche.Lessons.Astra.ClaimsDevRingSpecMinimalTwoThatMeet3.Divisors
 import Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Infinite
 import Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Linear
 import Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Powers

@@ -25,8 +25,8 @@ export default function Wall() {
     <div className="duo">
       <Board box={box} label="The foot of the wall from above, a line through 0, and a ring round 0" over={
         <>
-          <Grip svg={box} x={ex} y={ey} now={angle} says={`${angle} degrees`} kind="a" label="Turn the line" move={(x, y) => { const [u, v] = p.back(x, y); aim((Math.atan2(v, u) * 180) / Math.PI); }} nudge={(d) => aim(angle + d)} />
-          <Grip svg={box} x={rx} y={ry} now={ring} kind="b" label="The distance that is to be safe" move={(x, y) => wide(-p.back(x, y)[1])} nudge={(d, upright) => wide(ring + (upright ? -d : d) / 20)} />
+          <Grip svg={box} x={ex} y={ey} now={angle} min={0} max={179} says={`${angle} degrees`} kind="a" label="Turn the line" move={(x, y) => { const [u, v] = p.back(x, y); aim((Math.atan2(v, u) * 180) / Math.PI); }} nudge={(d) => aim(angle + d)} />
+          <Grip svg={box} x={rx} y={ry} now={ring} min={0.05} max={0.7} kind="b" label="The distance that is to be safe" move={(x, y) => wide(-p.back(x, y)[1])} nudge={(d, upright) => wide(ring + (upright ? -d : d) / 20)} />
         </>
       }>
         <Axes p={p} />

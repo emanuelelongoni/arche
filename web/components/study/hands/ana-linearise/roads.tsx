@@ -27,7 +27,7 @@ export default function Roads({ show = "plane" }: { show?: "plane" | "hole" }) {
       </p>
       {!hole && <Choose names={RULES.map((x) => x.name)} at={r} on={(i) => set((s) => ({ ...s, r: i }))} label="The rule" />}
       <div className="duo">
-        <Board box={box} label="A road with one corner" over={<Grip svg={box} x={mx} y={my} now={m[0]} says={`(${dec(m[0])}, ${dec(m[1])})`} kind="b" label="The corner of the road" move={(x, y) => go(...p.back(x, y))} nudge={(d, up) => (up ? go(m[0], m[1] + d / 4) : go(m[0] + d / 4, m[1]))} />}>
+        <Board box={box} label="A road with one corner" over={<Grip svg={box} x={mx} y={my} now={m[0]} min={lo[0]} max={hi[0]} says={`(${dec(m[0])}, ${dec(m[1])})`} kind="b" label="The corner of the road" move={(x, y) => go(...p.back(x, y))} nudge={(d, up) => (up ? go(m[0], m[1] + d / 4) : go(m[0] + d / 4, m[1]))} />}>
           <Axes p={p} />
           {!hole && <path className="pl-line pl-line--dash" d={p.path([from, to])} />}
           <path className="pl-line pl-line--a" d={p.path([from, m, to])} />

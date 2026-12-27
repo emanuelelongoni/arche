@@ -39,7 +39,7 @@ export default function TwoPieces() {
       <div className="duo">
         <Board box={box} label="An antiderivative, with a point on each side of 0 to take hold of" over={holds.map((x, i) => {
           const [px, py] = p.at([x, at(x)]);
-          return <Grip key={i} svg={box} x={px} y={py} now={c[i]} kind={i ? "a" : "b"} label={`The curve at ${x < 0 ? "−1" : "1"}`} move={(a, b) => put(i, p.back(a, b)[1])} nudge={(d) => put(i, at(x) + d / 4)} />;
+          return <Grip key={i} svg={box} x={px} y={py} now={c[i]} min={-2} max={2} kind={i ? "a" : "b"} label={`The curve at ${x < 0 ? "−1" : "1"}`} move={(a, b) => put(i, p.back(a, b)[1])} nudge={(d) => put(i, at(x) + d / 4)} />;
         })}>
           <Axes p={p} />
           {pieces.map((q, i) => (

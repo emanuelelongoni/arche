@@ -22,7 +22,7 @@ export default function Tail() {
     <>
       <p>Subtract a finite list: pull the bar, and all entries to the left of it become 0. That costs nothing.</p>
       <Choose names={LISTS.map((l) => l.name)} at={at} on={(i) => set((o) => ({ ...o, at: i }))} label="The list" />
-      <Board w={640} h={360} box={box} label={`The list after ${N} entries: the largest size is ${dec(s, 3)}`} over={<Grip svg={box} x={n1(X(N + 0.5))} y={330} now={N} says={`the first ${N} entries`} kind="b" label="How many entries are replaced" move={(x) => go((x - 34) / 22.4)} nudge={(d) => go(N + d)} />}>
+      <Board w={640} h={360} box={box} label={`The list after ${N} entries: the largest size is ${dec(s, 3)}`} over={<Grip svg={box} x={n1(X(N + 0.5))} y={330} now={N} min={0} max={SEEN} says={`the first ${N} entries`} kind="b" label="How many entries are replaced" move={(x) => go((x - 34) / 22.4)} nudge={(d) => go(N + d)} />}>
         <rect x={n1(X(N + 0.5))} y={n1(Y(s))} width={640} height={n1(116 * s)} className="tail-strip" />
         <path className="pl-axes" d="M0 180H640" />
         <path className="pl-line pl-line--b" d={`M${n1(X(N + 0.5))} 14V330`} />

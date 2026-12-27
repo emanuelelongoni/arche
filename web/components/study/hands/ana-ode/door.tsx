@@ -34,7 +34,7 @@ export default function Door() {
           <path className="pl-line pl-line--a" d={curve(c)} />
           <text x={440} y={Y(0) + 20}>t</text>
         </Board>
-        <Board box={low} h={240} label="For each c the rate at which the slowest solution dies out" over={<Grip svg={low} x={U(c)} y={V(r)} now={c} says={`c = ${num(c)}`} kind="b" label="How much the oil brakes" move={(x) => go((x - 30) / 104)} nudge={(d) => go(c + d / 20)} />}>
+        <Board box={low} h={240} label="For each c the rate at which the slowest solution dies out" over={<Grip svg={low} x={U(c)} y={V(r)} now={c} min={0.05} max={4} says={`c = ${num(c)}`} kind="b" label="How much the oil brakes" move={(x) => go((x - 30) / 104)} nudge={(d) => go(c + d / 20)} />}>
           <path className="pl-axes" d={`M20 ${V(0)}H460M30 0V200`} />
           <path className="pl-line" d={`M${Array.from({ length: 81 }, (_, i) => `${U(i / 20)} ${V(slowest(i / 20))}`).join("L")}`} />
           {[1, 2, 3, 4].map((k) => (

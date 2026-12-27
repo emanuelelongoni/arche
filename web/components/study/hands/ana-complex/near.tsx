@@ -52,7 +52,7 @@ export default function Near() {
       <p>Choose a function, and pull the point. On the right you see what becomes of the small steps from it, enlarged as much as they are small.</p>
       <Choose names={NAMES} at={f} on={(i) => set((s) => ({ ...s, f: i }))} label="The function" />
       <div className="duo duo--even">
-        <Board box={left} label={`The point ${z2(z)} with small steps`} over={<Grip svg={left} x={x} y={y} now={z[0]} says={z2(z)} kind="a" label="The point z" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(z[0], z[1] + d / 4) : go(z[0] + d / 4, z[1]))} />}>
+        <Board box={left} label={`The point ${z2(z)} with small steps`} over={<Grip svg={left} x={x} y={y} now={z[0]} min={-1.5} max={1.5} says={z2(z)} kind="a" label="The point z" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(z[0], z[1] + d / 4) : go(z[0] + d / 4, z[1]))} />}>
           <Axes p={p} />
           <path className="pl-line" d={`${p.path(Array.from({ length: 72 }, (_, i) => { const [u, v] = at(i * 5, 0.5); return [z[0] + u, z[1] + v]; }))}Z`} />
           {STEPS.map((h, i) => (

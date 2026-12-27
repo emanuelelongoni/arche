@@ -1,0 +1,36 @@
+# Two proofs of one bound for the difference of two powers. Every strut is a true dependence.
+alt: >-
+  At the top the bound for the difference of the m-th powers of A and B. Two proofs lead there. On the left the derivative of the m-th power is bounded on the segment from B to A, which rests on the theorem that a bound for the speed bounds the way. On the right one factor after the other is exchanged. Both rest on the same estimate: a sum of m terms, each with m minus 1 factors of norm at most r.
+caption: 'Two proofs, and one estimate for both: $m$ terms, each with $m - 1$ factors of a norm of at most $r$ and one small factor. Only the left one uses a derivative.'
+height: {wide: 520, narrow: 580}
+ground: {wide: 375, narrow: 412}
+rooms:
+  goal:
+    text: '$\|A^m - B^m\|$<br>$\le m\,r^{m - 1}\,\|A - B\|$'
+    wide: [50, 78, 34, 96]
+    narrow: [50, 80, 58, 106]
+    tone: goal
+  slope:
+    text: 'A bound for the<br>derivative of $X^m$<br>on the segment'
+    wide: [24, 252, 30, 112]
+    narrow: [25, 272, 42, 124]
+  swap:
+    text: 'Exchange one<br>factor at a time'
+    wide: [76, 252, 28, 96]
+    narrow: [76, 272, 40, 108]
+  way:
+    text: 'A bound for<br>the speed<br>bounds the way'
+    wide: [16, 460, 26, 116]
+    narrow: [18, 506, 34, 132]
+    tone: ground
+  terms:
+    text: '$m$ terms, each with<br>$m - 1$ factors<br>of norm at most $r$'
+    wide: [62, 460, 36, 116]
+    narrow: [69, 506, 52, 132]
+    tone: ground
+struts:
+  - [way, slope, 14, 0]
+  - [terms, slope, 14, 0]
+  - [terms, swap, 14, 0]
+  - [slope, goal, 14, 0]
+  - [swap, goal, 14, 0]

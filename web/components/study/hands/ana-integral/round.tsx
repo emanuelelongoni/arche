@@ -27,7 +27,7 @@ export default function Round() {
       <p>Put another curve across itself in place of the bell. You see the hill from above. Lead the point round the centre.</p>
       <Choose names={PROFILES.map((o) => o.name)} at={i} on={(k) => set((s) => ({ ...s, i: k }))} label="The curve" />
       <div className="duo">
-        <Board box={box} label={`The hill of ${f.name} from above`} over={<Grip svg={box} x={x} y={y} now={at[0]} says={`(${dec(at[0])}, ${dec(at[1])})`} kind="b" label="A point under the hill" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(at[0], at[1] + d / 20) : go(at[0] + d / 20, at[1]))} />}>
+        <Board box={box} label={`The hill of ${f.name} from above`} over={<Grip svg={box} x={x} y={y} now={at[0]} min={-1.5} max={1.5} says={`(${dec(at[0])}, ${dec(at[1])})`} kind="b" label="A point under the hill" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(at[0], at[1] + d / 20) : go(at[0] + d / 20, at[1]))} />}>
           <Axes p={p} />
           {LEVELS.map((c) => (
             <path key={c} className="hill-1" d={ring((a) => edgeOf(f, c, a))} />

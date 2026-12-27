@@ -42,8 +42,8 @@ export default function Tram() {
           label={`A tram line, a house, and a walk of the length ${dec(cost)}`}
           over={
             <>
-              <Grip svg={box} x={sx} y={sy} now={Math.round(off * 100) / 100} says={at(off)} kind="b" label="Where you get off" move={(x, y) => ride(along(...p.back(x, y)))} nudge={(d) => ride(off + d / 8)} />
-              <Grip svg={box} x={hx} y={hy} now={house[0]} says={`(${dec(house[0], 1)}, ${dec(house[1], 1)})`} kind="a" label="The house" move={(x, y) => go(...p.back(x, y))} nudge={(d, up) => (up ? go(house[0], house[1] + d / 2) : go(house[0] + d / 2, house[1]))} />
+              <Grip svg={box} x={sx} y={sy} now={Math.round(off * 100) / 100} min={-0.9} max={5} says={at(off)} kind="b" label="Where you get off" move={(x, y) => ride(along(...p.back(x, y)))} nudge={(d) => ride(off + d / 8)} />
+              <Grip svg={box} x={hx} y={hy} now={house[0]} min={-1.5} max={5} says={`(${dec(house[0], 1)}, ${dec(house[1], 1)})`} kind="a" label="The house" move={(x, y) => go(...p.back(x, y))} nudge={(d, up) => (up ? go(house[0], house[1] + d / 2) : go(house[0] + d / 2, house[1]))} />
             </>
           }
         >

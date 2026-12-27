@@ -56,7 +56,7 @@ export default function OwnBlock({ show = "wait" }: { show?: "wait" | "roof" }) 
         h={300}
         box={box}
         label={`Step ${n}: the block is ${num(now.height, 3)} high and ${num(now.to - now.from, 3)} wide`}
-        over={!roofs && <Grip svg={box} x={X(x)} y={270} now={x} says={`x = ${num(x, 1)}`} kind="b" label="Your place" move={(u) => own.set({ x: clamp(Math.round((u - 40) / 6) / 10, 0, 10.8) })} nudge={(d) => own.set({ x: clamp(Math.round(x * 10 + d) / 10, 0, 10.8) })} />}
+        over={!roofs && <Grip svg={box} x={X(x)} y={270} now={x} min={0} max={10.8} says={`x = ${num(x, 1)}`} kind="b" label="Your place" move={(u) => own.set({ x: clamp(Math.round((u - 40) / 6) / 10, 0, 10.8) })} nudge={(d) => own.set({ x: clamp(Math.round(x * 10 + d) / 10, 0, 10.8) })} />}
       >
         {Array.from({ length: Math.min(n - 1, 30) }, (_, i) => (
           <rect key={i} className="msr-past" {...shade(block(k, i + 1))} />

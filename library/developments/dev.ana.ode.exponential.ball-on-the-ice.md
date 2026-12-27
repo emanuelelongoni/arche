@@ -159,6 +159,8 @@ $e^{(t + h)A} = e^{tA}e^{hA}$, so $d(t + h) = d(t)\,d(h)$. So the slope at $t$ i
 
 For a real matrix $A$ the number $e^{t\operatorname{tr}A}$ is the factor by which $e^{tA}$ changes volumes. *The trace of a real law is the relative rate at which volume grows*, everywhere and at all times: in a short time $h$ about the part $h\operatorname{tr}A$ is added. (With eigenvalues there is a second proof: the determinant is the product of all $e^{\lambda_i}$, and the trace is the sum of all $\lambda_i$, both counted with multiplicity.)
 
+::proofs two-proofs
+
 ::drills volume
 
 ::live ana-ode/own-law show=cloud

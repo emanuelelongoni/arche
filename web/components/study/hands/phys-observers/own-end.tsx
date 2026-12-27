@@ -33,7 +33,7 @@ export default function OwnEnd() {
           h={290}
           box={box}
           label={`The lost energy for boats with velocities from −2 to 2. From yours it is ${num(here)}`}
-          over={<Grip svg={box} x={X(b)} y={clamp(Y(here), 14, 262)} now={b} says={`velocity ${num(b)}, loss ${num(here)}`} kind="b" label="Velocity of your boat" move={(x) => steer((x - 230) / 95)} nudge={(d) => steer(b + d / 4)} />}
+          over={<Grip svg={box} x={X(b)} y={clamp(Y(here), 14, 262)} now={b} min={-2} max={2} says={`velocity ${num(b)}, loss ${num(here)}`} kind="b" label="Velocity of your boat" move={(x) => steer((x - 230) / 95)} nudge={(d) => steer(b + d / 4)} />}
         >
           <path className="pl-axes" d={`M20 ${Y(0)}H440M230 0V264`} />
           <path className="pl-line pl-line--a" d={`M${Array.from({ length: 41 }, (_, i) => -2 + i / 10).map((u) => `${X(u)} ${Y(loss(end, u))}`).join("L")}`} />

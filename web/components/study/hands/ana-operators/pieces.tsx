@@ -47,7 +47,7 @@ export default function Pieces({ show = "turn" }: { show?: "turn" | "own" }) {
         </>
       )}
       <div className="duo">
-        <Board box={box} label={`The way of the pieces ends at (${dec(end[0])}, ${dec(end[1])})`} over={mine && <Grip svg={box} x={gx} y={gy} now={from[0]} says={`(${dec(from[0], 1)}, ${dec(from[1], 1)})`} kind="a" label="The place p" move={(x, y) => { const q = p.back(x, y); set((s) => ({ ...s, from: q.map((v) => Math.max(-1.5, Math.min(1.5, Math.round(v * 2) / 2))) as Pair })); }} nudge={(d, up) => set((s) => ({ ...s, from: s.from.map((v, i) => (i === (up ? 1 : 0) ? Math.max(-1.5, Math.min(1.5, v + d / 2)) : v)) as Pair }))} />}>
+        <Board box={box} label={`The way of the pieces ends at (${dec(end[0])}, ${dec(end[1])})`} over={mine && <Grip svg={box} x={gx} y={gy} now={from[0]} min={-1.5} max={1.5} says={`(${dec(from[0], 1)}, ${dec(from[1], 1)})`} kind="a" label="The place p" move={(x, y) => { const q = p.back(x, y); set((s) => ({ ...s, from: q.map((v) => Math.max(-1.5, Math.min(1.5, Math.round(v * 2) / 2))) as Pair })); }} nudge={(d, up) => set((s) => ({ ...s, from: s.from.map((v, i) => (i === (up ? 1 : 0) ? Math.max(-1.5, Math.min(1.5, v + d / 2)) : v)) as Pair }))} />}>
           <Axes p={p} />
           {!mine && <circle cx={230} cy={200} r={180 / far} className="pl-line" />}
           <path className="pl-line pl-line--b" d={p.path([[0, 0], ...way])} />

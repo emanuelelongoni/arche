@@ -35,7 +35,7 @@ export default function Dark() {
   };
   return (
     <div className="duo">
-      <Board box={box} label={light ? "The stick, a rail, and the shadow on it" : "A dark room with a rail, and a shadow on it"} over={<Grip svg={box} x={hx} y={hy} now={a} says={`${a} degrees`} kind="b" label="Turn the rail" move={(u, v) => turn(back(u, v))} nudge={(d) => turn(a + d)} />}>
+      <Board box={box} label={light ? "The stick, a rail, and the shadow on it" : "A dark room with a rail, and a shadow on it"} over={<Grip svg={box} x={hx} y={hy} now={a} min={0} max={179} says={`${a} degrees`} kind="b" label="Turn the rail" move={(u, v) => turn(back(u, v))} nudge={(d) => turn(a + d)} />}>
         {!light && <rect width={460} height={400} className="dark-room" />}
         <path className="pl-line" d={p.path([along(a, -5, c), along(a, 5, c)])} />
         {light && (

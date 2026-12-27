@@ -35,7 +35,7 @@ export default function Fog() {
       <p>Choose a ground, and pull the point to where you want to go from the tent.</p>
       <Choose names={GROUNDS.map((o) => o.name)} at={g} on={(i) => set((s) => ({ ...s, g: i }))} label="The ground" />
       <div className="duo">
-        <Board w={400} box={box} label="The ground round the tent from above, coloured by the error of the two walks" over={<Grip svg={box} x={x} y={y} now={at[0]} says={`${dec(at[0])} to the east and ${dec(at[1])} to the north, times ${unit}`} kind="b" label="Where you want to go" move={(a, b) => go((a - C) / S, (C - b) / S)} nudge={(d, up) => (up ? go(at[0], at[1] + d / 20) : go(at[0] + d / 20, at[1]))} />}>
+        <Board w={400} box={box} label="The ground round the tent from above, coloured by the error of the two walks" over={<Grip svg={box} x={x} y={y} now={at[0]} min={-1} max={1} says={`${dec(at[0])} to the east and ${dec(at[1])} to the north, times ${unit}`} kind="b" label="Where you want to go" move={(a, b) => go((a - C) / S, (C - b) / S)} nudge={(d, up) => (up ? go(at[0], at[1] + d / 20) : go(at[0] + d / 20, at[1]))} />}>
           {CELLS.map(([i, j]) => {
             const e = amiss(ground, [(i * 2 * unit) / N, (j * 2 * unit) / N]);
             const deep = Math.round(Math.min(1, Math.abs(e)) * 20) / 20;

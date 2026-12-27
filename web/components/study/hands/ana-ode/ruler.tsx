@@ -49,7 +49,7 @@ function Linear({ c, g, from, t }: { c: number; g: number; from: Pair; t: number
     <>
       <p>Your own machine: x′ = −x + cy, and y dies out by itself. Pull the point to where the faults begin.</p>
       <div className="duo">
-        <Board box={box} label={`The solution from (${num(from[0])}, ${num(from[1])}), with the circle and the ellipse through its start`} over={<Grip svg={box} x={x} y={y} now={from[0]} says={`(${num(from[0])}, ${num(from[1])})`} kind="a" label="Where the faults begin" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 2) : go(from[0] + d / 2, from[1]))} />}>
+        <Board box={box} label={`The solution from (${num(from[0])}, ${num(from[1])}), with the circle and the ellipse through its start`} over={<Grip svg={box} x={x} y={y} now={from[0]} min={-1.5} max={1.5} says={`(${num(from[0])}, ${num(from[1])})`} kind="a" label="Where the faults begin" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 2) : go(from[0] + d / 2, from[1]))} />}>
           <Axes p={p} />
           {!zero && <circle cx={230} cy={200} r={Math.round(10 * Math.hypot(x - 230, y - 200)) / 10} className="pl-fill pl-fill--none" />}
           {has && !zero && <path className="pl-fill" d={p.path(oval)} />}
@@ -99,7 +99,7 @@ function Nearly({ c, g, from }: { c: number; g: number; from: Pair }) {
     <>
       <p>Your machine is not quite linear: its true law is x′ = −x + cy + x². The broken line is what the linear law says, the full one what happens.</p>
       <div className="duo">
-        <Board box={box} label={`The true solution from (${num(from[0])}, ${num(from[1])}) ${escapes ? "runs away" : "stays near"}`} over={<Grip svg={box} x={x} y={y} now={from[0]} says={`(${num(from[0])}, ${num(from[1])})`} kind="a" label="The start" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 20) : go(from[0] + d / 20, from[1]))} />}>
+        <Board box={box} label={`The true solution from (${num(from[0])}, ${num(from[1])}) ${escapes ? "runs away" : "stays near"}`} over={<Grip svg={box} x={x} y={y} now={from[0]} min={-1.5} max={1.5} says={`(${num(from[0])}, ${num(from[1])})`} kind="a" label="The start" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 20) : go(from[0] + d / 20, from[1]))} />}>
           <Axes p={p} />
           {has && <path className="pl-line" d={p.path(line)} />}
           <path className="pl-line pl-line--b pl-line--dash" d={p.path(plain)} />

@@ -34,9 +34,9 @@ export default function Mirror() {
         over={
           <>
             {v.map((x, i) => (
-              <Grip key={i} svg={box} x={X(x)} y={i ? 74 : 34} now={x} kind={i ? "b" : "a"} label={i ? "Velocity of the second ball" : "Velocity of the first ball"} move={(p) => put(i, back(p))} nudge={(d) => put(i, x + d)} />
+              <Grip key={i} svg={box} x={X(x)} y={i ? 74 : 34} now={x} min={-6} max={6} kind={i ? "b" : "a"} label={i ? "Velocity of the second ball" : "Velocity of the first ball"} move={(p) => put(i, back(p))} nudge={(d) => put(i, x + d)} />
             ))}
-            <Grip svg={box} x={X(b)} y={152} now={b} kind="a" label="Velocity of your boat" move={(p) => steer(back(p))} nudge={(d) => steer(b + d / 2)} />
+            <Grip svg={box} x={X(b)} y={152} now={b} min={-6} max={6} kind="a" label="Velocity of your boat" move={(p) => steer(back(p))} nudge={(d) => steer(b + d / 2)} />
           </>
         }
       >

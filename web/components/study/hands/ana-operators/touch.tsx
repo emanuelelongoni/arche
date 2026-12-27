@@ -62,8 +62,8 @@ export default function Touch({ show = "line" }: { show?: "line" | "extend" }) {
           label="The ball of all vectors of length at most 1, a vector, and the line on which the measurement shows 1"
           over={
             <>
-              {show === "line" && <Grip svg={box} x={fx} y={fy} now={Math.round(size * 100) / 100} says={show2(f)} kind="b" label="The line of the measurement" move={(u, v) => shift(...p.back(u, v))} nudge={(d, up) => (up ? shift(foot[0], foot[1] + d / 10) : shift(foot[0] + d / 10, foot[1]))} />}
-              <Grip svg={box} x={xx} y={xy} now={x[0]} says={`(${dec(x[0])}, ${dec(x[1])})`} kind="a" label="The vector x" move={(u, v) => pull(...p.back(u, v))} nudge={(d, up) => (up ? pull(x[0], x[1] + d / 4) : pull(x[0] + d / 4, x[1]))} />
+              {show === "line" && <Grip svg={box} x={fx} y={fy} now={Math.round(size * 100) / 100} min={0} max={8} says={show2(f)} kind="b" label="The line of the measurement" move={(u, v) => shift(...p.back(u, v))} nudge={(d, up) => (up ? shift(foot[0], foot[1] + d / 10) : shift(foot[0] + d / 10, foot[1]))} />}
+              <Grip svg={box} x={xx} y={xy} now={x[0]} min={-2.5} max={2.5} says={`(${dec(x[0])}, ${dec(x[1])})`} kind="a" label="The vector x" move={(u, v) => pull(...p.back(u, v))} nudge={(d, up) => (up ? pull(x[0], x[1] + d / 4) : pull(x[0] + d / 4, x[1]))} />
             </>
           }
         >

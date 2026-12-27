@@ -32,7 +32,7 @@ export default function Purse({ show = "values" }: { show?: "values" | "layers" 
     <>
       <p>{byLayer ? "Your columns again, now cut into layers. Choose a height t: how long is the set where your function is larger than t?" : "Your own function. It stands on ten pieces of the length 1. Pull the columns up and down."}</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.c.join() === c.join())} on={(i) => own.set({ c: GIVEN[i].c })} label="A function to begin with" />
-      <Board w={700} h={300} box={box} label={`The ten columns ${c.join(", ")}, and beside them the same area ${byLayer ? "in layers" : "sorted"}`} over={c.map((v, i) => <Grip key={i} svg={box} x={X(i) + 15.5} y={Y(v)} now={v} kind="a" label={`Column ${i + 1}`} move={(_, y) => put(i, (270 - y) / 48)} nudge={(d) => put(i, v + d)} />)}>
+      <Board w={700} h={300} box={box} label={`The ten columns ${c.join(", ")}, and beside them the same area ${byLayer ? "in layers" : "sorted"}`} over={c.map((v, i) => <Grip key={i} svg={box} x={X(i) + 15.5} y={Y(v)} now={v} min={0} max={TOP} kind="a" label={`Column ${i + 1}`} move={(_, y) => put(i, (270 - y) / 48)} nudge={(d) => put(i, v + d)} />)}>
         {c.map((v, i) => (byLayer ? Array.from({ length: v }, (_, k) => <rect key={`${i} ${k}`} x={X(i)} y={Y(k + 1)} width={31} height={48} className={`msr-coin${k === t ? " msr-coin--on" : ""}`} />) : <rect key={i} x={X(i)} y={Y(v)} width={31} height={48 * v} className="msr-coin" />))}
         {byLayer
           ? beds.map((l, k) => <rect key={k} x={X(0) + 345} y={Y(k + 1)} width={31 * l} height={l ? 48 : 0} className={`msr-coin${k === t ? " msr-coin--on" : ""}`} />)

@@ -41,7 +41,7 @@ export default function Throw() {
             svg={box}
             x={p.at(tip)[0]}
             y={p.at(tip)[1]}
-            now={u[1]}
+            now={u[1]} min={2} max={8}
             says={`${num(u[0])} sideways and ${num(u[1])} up, from the ground`}
             kind="b"
             label="The velocity of the throw"

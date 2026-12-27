@@ -29,7 +29,7 @@ export default function Order() {
       <p>Pull the point to the right, and h becomes ten times smaller each time. Pull it down, and k does. The numbers are Δ divided by hk.</p>
       <Choose names={CORNERS.map((c) => c.name)} at={f} on={(k) => set((s) => ({ ...s, f: k }))} label="The function" />
       <div className="duo">
-        <Board h={350} box={box} label="A table of the quotients: h becomes smaller to the right, k becomes smaller downwards" over={<Grip svg={box} x={X(i)} y={Y(j)} now={i} says={`h = ${small(i)}, k = ${small(j)}`} kind="b" label="How small h and k are" move={(x, y) => go((x - 100) / 76, (y - 60) / 62)} nudge={(d, up) => (up ? go(i, j - d) : go(i + d, j))} />}>
+        <Board h={350} box={box} label="A table of the quotients: h becomes smaller to the right, k becomes smaller downwards" over={<Grip svg={box} x={X(i)} y={Y(j)} now={i} min={0} max={N - 1} says={`h = ${small(i)}, k = ${small(j)}`} kind="b" label="How small h and k are" move={(x, y) => go((x - 100) / 76, (y - 60) / 62)} nudge={(d, up) => (up ? go(i, j - d) : go(i + d, j))} />}>
           {upTo.map((a) => (
             <g key={a}>
               <text x={X(a)} y={20}>

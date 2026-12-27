@@ -113,6 +113,8 @@ For the second part use the second point of the statement. The inverse of $e^{tA
 3. The function $u(t)\,e^{-t\operatorname{tr}A}$ has the derivative $\operatorname{tr}(A)\,u(t)\,e^{-t\operatorname{tr}A} - u(t)\operatorname{tr}(A)\,e^{-t\operatorname{tr}A} = 0$. [So it is constant][^constant], and at $t = 0$ it is $1$.
 :::
 
+::proofs two-ways
+
 [^constant]: [How far apart can two maps with the same derivative be?](/read/dev.ana.linearise.antiderivatives.two-altimeters)
 
 So one number, the trace, decides about the volume. For the drop of ink $A = \begin{pmatrix}0.01 & k\\0 & -0.01\end{pmatrix}$, where $k$ says how strong the push is. The trace is $0.01 - 0.01 = 0$ [per second][^drop]. So its area does not only begin with the rate $0$. It is the same after ten minutes, and after an hour, however long and thin the thread has become.

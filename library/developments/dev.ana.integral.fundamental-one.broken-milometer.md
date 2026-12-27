@@ -140,6 +140,8 @@ $$\int_a^b F'(x)\,dx = F(b) - F(a) .$$
 
 The two proofs are not the same. The first needs a continuous slope and builds the milometer. The second does not build anything. It [adds up the changes, and all that is inside cancels][^border]. Only the two ends remain.
 
+::proofs two-proofs
+
 [^border]: This is the seed of something large. In the plane and in space, too, one can add up changes over a region so that only its border remains. One of the consequences: [a disc cannot be mapped smoothly onto its border so that the border stays where it is](/atom/ana.forms.no-retraction).
 
 And what a gain this is! To find the area under $x^2$ from $0$ to $1$ one would have to add up squares and take a limit. Now it is enough to *guess* a function with the slope $x^2$.

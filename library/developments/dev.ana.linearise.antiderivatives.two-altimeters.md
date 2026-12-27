@@ -196,3 +196,5 @@ For the second part add up the differences $A^{m - j}B^j - A^{m - j - 1}B^{j + 1
 2. $A^m - B^m = \sum_{j = 0}^{m - 1}A^{m - 1 - j}(A - B)B^j$, since neighbours cancel. Each of the $m$ terms has a norm of at most $r^{m - 1}\|A - B\|$.
 3. Already for numbers: let $A = r$ and $B = r - s$ with $0 < s \le r$. Then $\frac{A^m - B^m}{A - B}$ comes as close as we like to the slope $m\,r^{m - 1}$, if $s$ is small. For matrices take $r$ and $r - s$ times the matrix $1$. They have the norms $r$ and $r - s$.
 :::
+
+::proofs powers

@@ -40,7 +40,7 @@ export default function Lift() {
         h={320}
         box={box}
         label={`Pictures of the first second at the hand and of a second in front of the window of the lift. The ways are ${dec(hand, 1)} and ${dec(lift, 1)} metres`}
-        over={<Grip svg={box} x={70} y={down(f.s(t))} now={Math.round(t * 10) / 10} says={`after ${dec(t, 1)} seconds`} kind="b" label="The moment at which the lift passes" move={(_, y) => go(when(y))} nudge={(d, upright) => go(t + (upright ? -d : d) / 10)} />}
+        over={<Grip svg={box} x={70} y={down(f.s(t))} now={Math.round(t * 10) / 10} min={0} max={LAST} says={`after ${dec(t, 1)} seconds`} kind="b" label="The moment at which the lift passes" move={(_, y) => go(when(y))} nudge={(d, upright) => go(t + (upright ? -d : d) / 10)} />}
       >
         <path className="pl-line" d="M70 30V280" />
         {Array.from({ length: 16 }, (_, k) => (

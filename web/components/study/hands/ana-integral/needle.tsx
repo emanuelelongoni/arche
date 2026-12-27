@@ -55,9 +55,9 @@ export default function Needle({ show = "sums" }: { show?: "sums" | "runs" }) {
           !wild && (
             <>
               {v.map((s, i) => (
-                <Grip key={i} svg={box} x={X(i * 10)} y={Y(s)} now={s} says={`${s} km/h`} kind="a" label={`The speed after ${i * 10} minutes`} move={(_, y) => put(i, (190 - y) / 1.25)} nudge={(d) => put(i, s + 10 * d)} />
+                <Grip key={i} svg={box} x={X(i * 10)} y={Y(s)} now={s} min={-60} max={120} says={`${s} km/h`} kind="a" label={`The speed after ${i * 10} minutes`} move={(_, y) => put(i, (190 - y) / 1.25)} nudge={(d) => put(i, s + 10 * d)} />
               ))}
-              {runs && <Grip svg={box} x={X(t)} y={290} now={t} says={`${t} minutes`} kind="b" label="The time" move={(x) => own.set({ t: clamp(Math.round((x - 40) / 6.4), 0, 60) })} nudge={(d) => own.set({ t: clamp(t + d, 0, 60) })} />}
+              {runs && <Grip svg={box} x={X(t)} y={290} now={t} min={0} max={60} says={`${t} minutes`} kind="b" label="The time" move={(x) => own.set({ t: clamp(Math.round((x - 40) / 6.4), 0, 60) })} nudge={(d) => own.set({ t: clamp(t + d, 0, 60) })} />}
             </>
           )
         }

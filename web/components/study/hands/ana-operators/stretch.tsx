@@ -43,7 +43,7 @@ export default function Stretch() {
       </div>
       <Choose names={LENGTHS.map((k) => k.name)} at={l} on={(i) => set((s) => ({ ...s, l: i }))} label="The length" />
       <div className="duo duo--even">
-        <Board box={left} h={360} label="All vectors of length at most 1" over={<Grip svg={left} x={px} y={py} now={angle} says={`(${dec(x[0])}, ${dec(x[1])})`} kind="a" label="A vector of length 1" move={(u, v) => turn((Math.atan2(180 - v, u - 230) * 180) / Math.PI)} nudge={(k) => turn(angle + k * 5)} />}>
+        <Board box={left} h={360} label="All vectors of length at most 1" over={<Grip svg={left} x={px} y={py} now={angle} min={0} max={360} says={`(${dec(x[0])}, ${dec(x[1])})`} kind="a" label="A vector of length 1" move={(u, v) => turn((Math.atan2(180 - v, u - 230) * 180) / Math.PI)} nudge={(k) => turn(angle + k * 5)} />}>
           <Axes p={p} h={360} />
           <path className="pl-fill" d={p.ball(how)} />
           <Arrow p={p} to={x} />

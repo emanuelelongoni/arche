@@ -30,7 +30,7 @@ export default function InTurn() {
       <p>One unit of time, divided into n turns. In each turn you follow first B and then A, each for the n-th part of the time.</p>
       <Choose names={LAWS.map((l) => l.name)} at={at} on={(i) => set((s) => ({ ...s, at: i }))} label="The two laws" />
       <div className="duo">
-        <Board box={box} label={`The way in turns ends ${dec(gap, 3)} away from the way of both laws at once`} over={<Grip svg={box} x={x} y={y} now={from[0]} says={`(${dec(from[0])}, ${dec(from[1])})`} kind="a" label="Where you begin" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 4) : go(from[0] + d / 4, from[1]))} />}>
+        <Board box={box} label={`The way in turns ends ${dec(gap, 3)} away from the way of both laws at once`} over={<Grip svg={box} x={x} y={y} now={from[0]} min={-1} max={1.5} says={`(${dec(from[0])}, ${dec(from[1])})`} kind="a" label="Where you begin" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 4) : go(from[0] + d / 4, from[1]))} />}>
           <Axes p={p} />
           <path className="pl-line pl-line--a" d={p.path(both)} />
           {parts.map((q, i) => (

@@ -67,7 +67,7 @@ export default function OwnLaw({ show = "one" }: { show?: "one" | "cloud" }) {
       <p>{cloud ? "Your law again. Now a whole square of starts moves by it. Let time pass." : "Your own law. The arrows show Au, and the brown point is where you begin."}</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => same(g.A, A))} on={(i) => own.set({ A: GIVEN[i].A })} label="A law to begin with" />
       <div className="duo">
-        <Board box={box} label={cloud ? `The square after the time ${num(t)}` : `The solution that begins at (${num(from[0])}, ${num(from[1])})`} over={!cloud && <Grip svg={box} x={x} y={y} now={from[0]} says={`(${num(from[0])}, ${num(from[1])})`} kind="b" label="Where you begin" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 2) : go(from[0] + d / 2, from[1]))} />}>
+        <Board box={box} label={cloud ? `The square after the time ${num(t)}` : `The solution that begins at (${num(from[0])}, ${num(from[1])})`} over={!cloud && <Grip svg={box} x={x} y={y} now={from[0]} min={-2.5} max={2.5} says={`(${num(from[0])}, ${num(from[1])})`} kind="b" label="Where you begin" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(from[0], from[1] + d / 2) : go(from[0] + d / 2, from[1]))} />}>
           <Axes p={p} />
           {FIELD.map((z) => {
             const [u, v] = apply(A, z);

@@ -43,6 +43,8 @@ $1 - i$ lies on the first line and $-1 + i$ on the second, and both have the squ
 It is not luck. We have $(-z)^2 = z^2$, so a half turn of the plane about $0$ changes nothing in the squares. It carries the second line to the line of all $x - i$, and *this* line does meet the first one, in $1 - i$, at a right angle.
 :::
 
+::proofs two-reasons
+
 Squaring is one example. Let $f$ be a function with complex numbers as values that is defined at least on a small disc around $z$. Then we may ask if small steps from $z$ are nearly multiplied by one number. If so, this number is
 
 $$f'(z) = \lim_{h \to 0}\frac{f(z + h) - f(z)}h ,$$

@@ -11,13 +11,15 @@ variable {e : ℝ}
 lemma down (he : 0 < e) : Tendsto (w e) atTop (𝓝 0) := by
   have h : Tendsto (fun y : ℝ => y/(2*e)) atTop atTop :=
     tendsto_id.atTop_div_const (by positivity)
-  simpa [Function.comp_def,w,one_div] using
-    tendsto_inv_atTop_zero.comp ((tendsto_exp_atTop.comp h).const_add_atTop 1)
+  unfold w
+  simpa [Function.comp_def,one_div] using
+    tendsto_inv_atTop_zero.comp ((tendsto_const_nhds (x := (1:ℝ))).add_atTop (tendsto_exp_atTop.comp h))
 
 lemma up (he : 0 < e) : Tendsto (w e) atBot (𝓝 1) := by
   have h : Tendsto (fun y : ℝ => y/(2*e)) atBot atBot :=
     tendsto_id.atBot_div_const (by positivity)
-  simpa [Function.comp_def,w,one_div] using
+  unfold w
+  simpa [Function.comp_def,one_div] using
     ((tendsto_exp_atBot.comp h).const_add 1).inv₀ (by norm_num)
 
 lemma dw (he : 0 < e) (y : ℝ) :
@@ -32,6 +34,7 @@ lemma ddw (he : 0 < e) (y : ℝ) :
     HasDerivAt (deriv (w e)) ((-(1/2)*deriv (w e) y + w e y * deriv (w e) y)/e) y := by
   have d := (dw he y).differentiableAt.hasDerivAt
   have h := ((d.neg.mul (d.const_sub 1)).div_const (2*e))
+  simp only [Pi.mul_apply,Pi.neg_apply] at h
   rw [show (fun x => -(w e x)*(1-w e x)/(2*e)) = deriv (w e) from
     funext fun x => (dw he x).deriv.symm] at h
   convert! h using 1
@@ -41,12 +44,12 @@ lemma ddw (he : 0 < e) (y : ℝ) :
 lemma pde (he : 0 < e) (x t : ℝ) :
     deriv (u e x) t + u e x t * deriv (fun z => u e z t) x =
     e * deriv (deriv (fun z => u e z t)) x := by
-  have dt := ((dw he (x-t/2)).differentiableAt.hasDerivAt.comp t
-    (((hasDerivAt_id' t).div_const 2).const_sub x)).deriv
+  have dt0 : HasDerivAt (fun r : ℝ => x-r/2) (-(1/2)) t := ((hasDerivAt_id' t).div_const 2).const_sub x
+  have dt := ((dw he (x-t/2)).differentiableAt.hasDerivAt.comp t (h := fun r => x-r/2) dt0).deriv
   have dx (z : ℝ) : deriv (fun r => u e r t) z = deriv (w e) (z-t/2) := by
-    simpa [Function.comp_def,u] using ((dw he (z-t/2)).differentiableAt.hasDerivAt.comp z
+    simpa [Function.comp_def,u] using ((dw he (z-t/2)).differentiableAt.hasDerivAt.comp z (h := fun r => r-t/2)
       ((hasDerivAt_id' z).sub_const (t/2))).deriv
-  have dd := ((ddw he (x-t/2)).comp x ((hasDerivAt_id' x).sub_const (t/2))).deriv
+  have dd := ((ddw he (x-t/2)).comp x (h := fun r => r-t/2) ((hasDerivAt_id' x).sub_const (t/2))).deriv
   change deriv (w e ∘ (fun r => x-r/2)) t + _ = _
   rw [dt,funext dx]
   change _ = e * deriv (deriv (w e) ∘ (fun r => r-t/2)) x
@@ -65,15 +68,15 @@ lemma flux_limit {s a : ℝ} {v : ℝ → ℝ} (h : Wave e s v) {l : Filter ℝ}
     flux e s v x = -s*a + a^2/2 := by
   have dz (y : ℝ) : HasDerivAt (flux e s v) 0 y := by
     have d := (h.1.differentiable (by norm_num) y).hasDerivAt
-    have d' := ((h.1.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero y)
-    have d2 := ((h.1.deriv (m := 1) (by norm_num)).differentiable one_ne_zero y).hasDerivAt
+    have d2 := (h.1.differentiable_deriv_two y).hasDerivAt
     convert! ((d.const_mul (-s)).add ((d.pow 2).div_const 2)).sub (d2.const_mul e) using 1
     norm_num
     linarith [h.2.2.2 y]
   have heq : flux e s v = fun _ => flux e s v x := funext fun y =>
     is_const_of_deriv_eq_zero (fun z => (dz z).differentiableAt) (fun z => (dz z).deriv) y x
   have hl : Tendsto (flux e s v) l (𝓝 (-s*a + a^2/2)) := by
-    simpa [flux] using ((hv.const_mul (-s)).add ((hv.pow 2).div_const 2)).sub (hv'.const_mul e)
+    unfold flux
+    simpa using ((hv.const_mul (-s)).add ((hv.pow 2).div_const 2)).sub (hv'.const_mul e)
   rw [heq] at hl
   exact tendsto_nhds_unique tendsto_const_nhds hl
 

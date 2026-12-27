@@ -35,4 +35,27 @@ theorem balance :
   rintro a b s _ rfl
   ring
 
+theorem fan :
+    (∀ x t : ℝ, 0 < t → deriv (fun s => x/s) t + (x/t)*deriv (fun z => z/t) x = 0) ∧
+    ContinuousOn (fun p : ℝ × ℝ =>
+      if p.1 ≤ 0 then (0 : ℝ) else if p.1 ≤ p.2 then p.1/p.2 else 1)
+      {p | 0 < p.2} := by
+  constructor
+  · intro x t ht
+    rw [((hasDerivAt_const t x).fun_div (hasDerivAt_id' t) ht.ne').deriv,
+        ((hasDerivAt_id' x).div_const t).deriv]
+    field_simp
+    ring
+  · have hc : ContinuousOn (fun p : ℝ × ℝ => max 0 (min (p.1/p.2) 1)) {p | 0 < p.2} :=
+      continuousOn_const.sup ((continuousOn_fst.div continuousOn_snd
+        (fun _ hp => ne_of_gt hp)).inf continuousOn_const)
+    apply hc.congr
+    rintro ⟨x,t⟩ (ht : 0 < t)
+    dsimp
+    split_ifs with hx hxt
+    · exact (max_eq_left (min_le_of_left_le (div_nonpos_of_nonpos_of_nonneg hx ht.le))).symm
+    · rw [min_eq_left ((div_le_one ht).mpr hxt),
+          max_eq_right (div_nonneg (le_of_not_ge hx) ht.le)]
+    · rw [min_eq_right ((one_le_div ht).mpr (le_of_not_ge hxt)), max_eq_right zero_le_one]
+
 end Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Profiles

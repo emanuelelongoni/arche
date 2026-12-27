@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-basis-measures-basis" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.basis.three-heights/checks/
 mathematics: dev.lin.dual.basis.three-heights/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -39,6 +40,12 @@ Now comes a small step with large consequences. Measurements can themselves be a
 Let $V$ be a vector space over a field $K$. The *dual space* $V^*$ is the set of all linear functionals $f : V \to K$, with $(f + g)(v) = f(v) + g(v)$ and $(af)(v) = a\,f(v)$ for $f, g \in V^*$, $a \in K$ and $v \in V$. It is again a vector space over $K$.
 :::
 
+:::aloud
+$V^*$ | V star, or: the dual of V
+$f : V \to K$ | f, from V to K
+$\int_0^1 p(x)\,dx$ | the integral of p of x d x, from zero to one
+:::
+
 Now we can say what Simpson's rule is. It is an equation between vectors of $P^*$: the area is a *combination* of three heights. So we should ask for a basis of $P^*$.
 
 ::drills measure
@@ -53,6 +60,10 @@ Let $(b_i)_{i \in I}$ be a basis of a vector space $V$ over a field $K$. For $j 
 $$b_j^*(b_j) = 1, \qquad b_j^*(b_i) = 0 \text{ for } i \ne j .$$
 
 It sends each vector to its coordinate at $b_j$.
+:::
+
+:::aloud
+$b_j^*$ | b j star
 :::
 
 There is exactly one such functional, since [on a basis one may choose the values, and they decide the map](/read/dev.lin.bases.maps.any-values). For the basis $1, x, x^2$ of $P$ the dual vectors are "the coefficient of $1$", "the coefficient of $x$" and "the coefficient of $x^2$".
@@ -108,6 +119,8 @@ The height at $0$ counts *negatively*. If a parabola is raised at $0$ and held a
 [^negative]: ![negative]
   The parabola with the heights $1, 0, 0$ at $0, \frac14, 1$. Its area is the weight of the first height. More of it lies below the axis than above.
 
+::live lin-dual/own-places
+
 Simpson's rule has a bonus. It is right for polynomials of degree $3$ too, although nobody asked for it. The polynomial $q(x) = x(x - \frac12)(x - 1)$ has the height $0$ at all three places. Its area is $0$ too, since it is [turned into its negative when $0$ and $1$ change places][^cubic]. And every polynomial of degree $3$ is a multiple of $q$ plus a polynomial from $P$. At degree $4$ the luck ends: for $x^4$ the rule gives $\frac5{24}$, and the area is $\frac15$.
 
 [^cubic]: We have $q(1 - x) = (1 - x)(\frac12 - x)(-x) = -q(x)$. So what lies above the axis on the left lies below it on the right.
@@ -126,6 +139,8 @@ We have $(x, y) = (x - ty)\,b_1 + y\,b_2$. So $b_1^*(x, y) = x - ty$, and $b_2^*
 
 [^tilted]: ![tilted]
   The same vector $b_1$ in two bases, above with $t = 0$ and below with $t = 1$. The thin lines are those on which $b_1^*$ has the values $0$, $1$ and $2$.
+
+::live lin-dual/own-dual
 
 So in a space of dimension at least $2$ the question "what is $v^*$?" has no answer, as long as only $v$ is given. In dimension $1$ there are no other vectors in the basis, and each $b \ne 0$ does have its $b^*$. Choose one such $b$. Then there is exactly one *linear* map that sends $b$ to $b^*$, and it matches all vectors with all measurements. One might hope that this linear map does not depend on the choice of $b$.
 

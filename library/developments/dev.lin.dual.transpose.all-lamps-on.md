@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-map-becomes-among-measurements" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.transpose.all-lamps-on/checks/
 mathematics: dev.lin.dual.transpose.all-lamps-on/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -14,6 +15,8 @@ If three lamps stand in a row, one presses the button in the middle. For four in
 
 [^square]: ![square]
   Nine lamps. The button in the middle, with a ring round it, switches the five dark ones.
+
+::live lin-dual/hall
 
 :::write guess line
 Find a way for the square of nine. Then guess: does it work for *every* number of lamps and every arrangement of neighbours? If not, how would you convince somebody that it is impossible?
@@ -33,6 +36,12 @@ $$T^*(g) = g \circ T \qquad \text{for } g \in Y^* .$$
 It is linear, and it goes in the opposite direction.
 :::
 
+:::aloud
+$T^*$ | T star, or: the dual of T
+$g \circ T$ | g after T
+$A^{\mathsf T}$ | A transposed
+:::
+
 It is linear because $(g + h) \circ T = g \circ T + h \circ T$, and in the same way for multiples.
 
 What does it look like in coordinates? Let $b_1, \dots, b_n$ be a basis of $V$ and $c_1, \dots, c_m$ one of $Y$, and let $A = (a_{ij})$ be [the matrix of $T$](/read/dev.lin.bases.matrix.two-tables), so $T(b_j) = \sum_i a_{ij}\,c_i$. In $V^*$ and $Y^*$ take the dual bases, $b_1^*, \dots, b_n^*$ and $c_1^*, \dots, c_m^*$. The coefficient of a functional at $b_j^*$ is its value at $b_j$. So the coefficient of $T^*(c_i^*)$ at $b_j^*$ is
@@ -40,6 +49,8 @@ What does it look like in coordinates? Let $b_1, \dots, b_n$ be a basis of $V$ a
 $$c_i^*(T(b_j)) = a_{ij} .$$
 
 In the matrix of $T$ this number stands in row $i$ and column $j$. In the matrix of $T^*$ it stands in column $i$ and row $j$. So the matrix is the *transposed* one, $A^{\mathsf T}$, with rows and columns exchanged. This is what the exchange of rows and columns *means*: one passes from the vectors to the measurements.
+
+::live lin-dual/bakery
 
 ::drills pull
 
@@ -96,6 +107,8 @@ Look at what happened. We were asked for a plan. We did not find one, and the pr
 
 [^five]: ![five]
   One way: the four corners and the middle, with a ring round them. Each lamp is switched once or three times.
+
+::live lin-dual/hall show=own
 
 ## What the dual map reaches
 

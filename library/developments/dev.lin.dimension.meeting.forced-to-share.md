@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-two-subspaces-meet" of the inquiry "dimension" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dimension.meeting.forced-to-share/checks/
 mathematics: dev.lin.dimension.meeting.forced-to-share/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,7 +45,14 @@ And how does this answer the question? Let both subspaces lie in a space $V$ of 
 
 $$\dim (U \cap W) \ge \dim U + \dim W - \dim V .$$
 
+:::aloud
+$U \cap W$ | U intersected with W
+$U \times W$ | U times W
+:::
+
 In ten dimensions two subspaces of dimension $7$ share at least dimension $4$. There is no room for them to share less. And $4$ occurs: if $e_1, \dots, e_{10}$ is a basis, then the span of the first seven vectors and the span of the last seven share the span of $e_4, \dots, e_7$. In space two planes share at least $2 + 2 - 3 = 1$. In four dimensions this gives $2 + 2 - 4 = 0$, and we have seen that $0$ occurs.
+
+::live lin-dimension/room
 
 :::pause
 Let $V$ have dimension $n$, and let $H_1, \dots, H_k$ be subspaces of dimension $n - 1$. How small can their intersection be? What does this say about $k$ equations?
@@ -103,6 +111,8 @@ Could *another* formula with the same seven dimensions on the right be true, a c
 
 Where does the reason break down? Take three sets $A$, $B$ and $C$. The part of $C$ that lies in $A$ or $B$ is made of the part in $A$ and the part in $B$. For subspaces the part of $W$ that lies in $U + V$ can be larger than the sum of the part in $U$ and the part in $V$. The third line lies wholly in $U + V$, and its parts in $U$ and in $V$ are only $\{0\}$.
 
+::live lin-dimension/three-flats
+
 ::drills three
 
 ## Dimension without a single vector
@@ -116,6 +126,10 @@ Let $V$ be a vector space over a field. A *chain* of length $k$ consists of subs
 
 - If $V$ has finite dimension $n$, then every chain has length at most $n$, and [there is one of length $n$][^chain]. A chain that is shorter can be made longer by adding a subspace, at an end or in between.
 - If $V$ has no finite basis, there are chains of every finite length.
+:::
+
+:::aloud
+$U_0 \subsetneq U_1$ | U nought is contained in U one, and not equal to it
 :::
 
 [^chain]: ![chain]

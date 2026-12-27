@@ -512,7 +512,7 @@ Somebody is cut off with at most the chance $\frac n{b+1} \le \frac1{\ln n}$, an
 So with a chance that tends to $1$ nobody was cut off, and the average of the true numbers lies between $(1 - 2\varepsilon) \ln n$ and $(1 + 2\varepsilon) \ln n$.
 :::
 
-A million friends have typically an average of about $14$, and a million million of about $28$. So the friends obey a law after all, if one is content with a width and a chance near $1$. Does the quotient also *stay* near $1$?
+A million friends typically have an average of about $15$, and a million million of about $29$. The logarithms are $13.8$ and $27.6$. So the friends obey a law after all, if one is content with a width and a chance near $1$. Does the quotient also *stay* near $1$?
 
 :::try stays
 Show that surely it does not: the average of $n$ friends is infinitely often more than $100 \ln n$.
@@ -581,7 +581,7 @@ The quotient $\frac{n_{k+1}}{n_k}$ tends to $\alpha$. So surely in the long run 
 *Back to the $X_i$.* Surely only finitely many of them differ from the $Y_i$. These add a fixed number to the sum, and divided by $n$ it tends to $0$.
 :::
 
-This proof is by Etemadi, from 1981. The theorem is half a century older. Andrei Kolmogorov proved it in 1930.
+This proof is by Etemadi, from 1981. The theorem is half a century older. Andrei Kolmogorov proved it around 1930.
 
 :::try general
 Get rid of the whole numbers and of the sign: let $X$ be any random number for which $|X|$ has a finite mean.
@@ -712,7 +712,7 @@ For which numbers do you *know* that the share of the digits is right? For which
 +++ Ours
 Make them yourself. The number $0.123456789101112\dots$, all whole numbers written one after the other, has the right shares. (That needs a proof, and D. G. Champernowne gave one in 1933.) For the quotients take $a_n = n$, or anything else that grows.
 
-For numbers that were there before the question, it is quite different. Nobody can prove that $\pi$ contains infinitely many sevens.
+For numbers that were there before the question, one is rarely so lucky. The number $e$ is an exception for the quotients. Those of $e - 2$ are $1, 2, 1, 1, 4, 1, 1, 6, 1, \dots$, and their averages grow beyond every bound. But nobody knows whether its digits have the right shares. And nobody can prove that $\pi$ contains infinitely many sevens.
 :::
 
 # Your turn

@@ -102,8 +102,8 @@ for (const n of [10, 1000]) for (const b of [1, 5, 50, 5000]) {
 }
 const window = (e) => range(14).map((i) => X.cut(10 ** e, 2 ** (i - 4) * 10 ** e)).filter((c) => c.off < 0.2 && c.wobble < 0.2).length;
 ok(`the window opens: ${[3, 6, 12, 100].map(window)}`, window(3) === 0 && window(6) > 0 && window(12) > window(6) && window(100) > window(12));
-near("a million friends", Math.log(1e6), 14, 0.3);
-near("a million million", Math.log(1e12), 28, 0.5);
+near("a million friends", Math.log(1e6), 13.8, 0.05);
+near("a million million", Math.log(1e12), 27.6, 0.05);
 {
   // Medians of the averages of many groups of friends, compared with ln n.
   const n = 20000, l = range(60).map(() => sum(draws(n, X.wait)) / n);

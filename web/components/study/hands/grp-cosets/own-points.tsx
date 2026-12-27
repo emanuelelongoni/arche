@@ -179,7 +179,7 @@ export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"
               ])}
             </div>
           )}
-          {show === "carry" && <p className="lab ckey points__key">In the table: the point of each product. What is carried stands below it, on yellow.</p>}
+          {show === "carry" && <p className="lab ckey points__key">In the table: the point of each product. What is carried stands below it, on orange.</p>}
           <div className="duo__say" aria-live="polite" style={{ "--say": show === "sides" ? "11em" : "13em" } as CSSProperties}>
             {show === "names" ? <Names s={s} points={points} last={last[key] ?? points[1]} /> : show === "carry" ? <Carry s={s} points={points} /> : show === "sides" ? <Sides s={s} points={points} /> : <Orders s={s} last={last[key] ?? points[1]} />}
           </div>

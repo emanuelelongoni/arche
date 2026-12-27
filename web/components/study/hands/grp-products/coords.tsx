@@ -59,7 +59,7 @@ export default function Coords() {
               }),
             ])}
           </div>
-          <p className="lab ckey">Each element stands in the row of its n and the column of its h. Yellow: the last two that you touched, multiplied in this order. Green: their product.</p>
+          <p className="lab ckey">Each element stands in the row of its n and the column of its h. Orange: the last two that you touched, multiplied in this order. Green: their product.</p>
         </div>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14.5em" } as CSSProperties}>
           <p className="big">

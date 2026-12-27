@@ -54,10 +54,6 @@ $$G \circ_\theta H = (G \times H)/D$$
 is called the *central product* of $G$ and $H$ along $\theta$. It contains a copy of $G$ and a copy of $H$. These commute, they generate the whole group, and they share exactly the elements $a = \theta(a)$. If the groups are finite, it has $\frac{|G| \cdot |H|}{|A|}$ elements.
 :::
 
-:::aloud
-$G \circ_\theta H$ | the central product of G and H along theta
-:::
-
 :::pause
 Why does one divide by the pairs $(a, \theta(a)^{-1})$? What would the pairs $(a, \theta(a))$ make equal? And why does the quotient still contain copies of $G$ and of $H$?
 +++

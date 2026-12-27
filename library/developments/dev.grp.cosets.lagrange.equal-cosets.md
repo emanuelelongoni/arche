@@ -248,10 +248,6 @@ It counts the points that are reached. About the others it says nothing.
 
 For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. The number of cosets is called the *index* of $H$ in $G$ and written $[G:H]$. So $G$ has $[G:H] \cdot |H|$ elements, and we have proved a theorem that has a name.
 
-:::aloud
-$[G:H]$ | the index of H in G
-:::
-
 :::atom grp.cosets.lagrange | Lagrange’s theorem
 Let $H$ be a subgroup of a finite group $G$. Then
 

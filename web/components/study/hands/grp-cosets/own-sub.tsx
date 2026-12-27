@@ -160,7 +160,7 @@ export default function OwnSub({ show = "normaliser", begin = 0 }: { show?: "nor
                 {all(g).map((x) => (span.includes(x) || !may.includes(x) ? <El key={x} g={g} x={x} look={span.includes(x) ? "on" : "out"} /> : <El key={x} g={g} x={x} look="warm" label={`Take in ${g.names[x]}`} on={() => put({ free: generated(g, [...free, x]) })} />))}
               </div>
             </div>
-            <p className="lab ckey">Green: your subgroup. Yellow: these commute with all of it. Touch one to take it in, with all that is then generated.</p>
+            <p className="lab ckey">Green: your subgroup. Orange: these commute with all of it. Touch one to take it in, with all that is then generated.</p>
             <p className="cels__fill">
               <button type="button" className="btn" disabled={span.length === 1} onClick={() => put({ free: [0] })}>
                 Begin again
@@ -168,7 +168,7 @@ export default function OwnSub({ show = "normaliser", begin = 0 }: { show?: "nor
             </p>
           </div>
         ) : show === "closure" ? (
-          <Pieces all={[plain, whole.filter((x) => !plain.includes(x)), all(g).filter((x) => !whole.includes(x))].filter((p) => p.length)} label="The subgroup that S generates, and its normal closure" under="First frame: what S generates. Second: what comes in with the conjugates. Yellow: the conjugates of the elements of S.">
+          <Pieces all={[plain, whole.filter((x) => !plain.includes(x)), all(g).filter((x) => !whole.includes(x))].filter((p) => p.length)} label="The subgroup that S generates, and its normal closure" under="First frame: what S generates. Second: what comes in with the conjugates. Orange: the conjugates of the elements of S.">
             {(x) => <El key={x} g={g} x={x} look={s.includes(x) ? "on" : conjs.includes(x) ? "warm" : whole.includes(x) ? "soft" : undefined} />}
           </Pieces>
         ) : show === "classes" ? (

@@ -55,7 +55,7 @@ export default function Candidates({ show = "meet" }: { show?: "meet" | "classes
           </button>
         ))}
       </div>
-      <p className="lab">{show === "meet" ? `All subgroups with ${index} elements, as many as N has cosets. Yellow: the elements that lie in N.` : `All complements of N. Those that conjugation carries to each other stand in one frame.`}</p>
+      <p className="lab">{show === "meet" ? `All subgroups with ${index} elements, as many as N has cosets. Orange: the elements that lie in N.` : `All complements of N. Those that conjugation carries to each other stand in one frame.`}</p>
       <div className="cand cand--of">
         {(show === "meet" ? of.map((h) => [h]) : classes).map((c, i) => (
           <div key={i} className="cpiece" data-off={(show === "meet" && meet(c[0], n).length > 1) || undefined}>

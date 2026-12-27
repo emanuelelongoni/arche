@@ -68,7 +68,7 @@ export default function Joined() {
           <p>
             {fit
               ? `The table shows where each (i, j) goes: to ${w(x) === g.names[0] && w(y) === g.names[0] ? `${w(0)}, always` : g.sum ? `i · ${w(x)} + j · ${w(y)}` : `the i-th power of ${w(x)}, times the j-th power of ${w(y)}`}.`
-              : `(1, 1) would have to go to ${beside(g, x, y)} = ${w(xy)}, and also to ${beside(g, y, x)} = ${w(yx)}. Yellow places have two values.`}
+              : `(1, 1) would have to go to ${beside(g, x, y)} = ${w(xy)}, and also to ${beside(g, y, x)} = ${w(yx)}. Orange places have two values.`}
           </p>
           <p>
             There are {xs.length} choices for the first and {ys.length} for the second, so {xs.length * ys.length} pairs. {total === xs.length * ys.length ? "All of them fit" : `${count(total, "pair")} of them ${total === 1 ? "fits" : "fit"}`}, and so there {total === 1 ? "is one homomorphism" : `are ${total} homomorphisms`}.

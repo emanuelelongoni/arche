@@ -67,10 +67,6 @@ $$NH = G \qquad \text{and} \qquad N \cap H = \lbrace e \rbrace .$$
 If there is one, one says that $G$ *splits* over $N$. For a complement $H$ one writes $G = N \rtimes H$, and one calls $G$ the *semidirect product* of $N$ and $H$.
 :::
 
-:::aloud
-$G = N \rtimes H$ | G is the semidirect product of N and H
-:::
-
 :::atom grp.products.complement-is-transversal-subgroup | What the two conditions say
 Let $N$ be a normal subgroup and $H$ a subgroup of $G$.
 

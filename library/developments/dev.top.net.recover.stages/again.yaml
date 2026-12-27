@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Stages
+  ask: 'Stages need not stand in a line. What must one ask of them, so that a family of numbers does not tend to two limits?'
+  say: 'Any two stages must have a common later one. If from the stage $i$ on all values are near $x$, and from the stage $j$ on near $y$, then at a stage later than both the value is near both. In a Hausdorff space this makes a net converge to at most one point. A set of stages with this property is called directed.'
+- part: Stages made to measure
+  ask: 'Every open set around $p$ meets $A$, and still no sequence in $A$ need converge to $p$. Which stages does one take instead?'
+  say: 'The open sets around $p$ themselves, a smaller set being later. Two of them have their intersection as a common later stage. For each $U$ choose a point of $A$ in $U$. From the stage $U$ on, all chosen points lie in $U$, so this net converges to $p$.'
+- part: 'What does a net remember?'
+  ask: 'What of a net matters for its convergence? What kind of family is this?'
+  say: 'Only which sets $S$ it is finally in, that is, for which there is a stage from which on all its points lie in $S$. These sets form its record. The record is a proper filter: with a set it contains every larger one, with two sets their intersection, and never the empty set.'
+- part: And back again
+  ask: 'A proper filter $\mathcal F$ shall be the record of a net. Why is it not enough to choose a point in each member?'
+  say: 'The net might then be finally in smaller sets than the filter contains, because the choice gets into the record. So one takes as stages all pairs $(S, a)$ with $S \in \mathcal F$ and $a \in S$, where $(T, b)$ is later than $(S, a)$ if $T \subseteq S$. A set that contains all values from $(S, a)$ on then contains all of $S$.'

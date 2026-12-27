@@ -5,6 +5,10 @@ import { ALL, fault, generated, isTopology, unions } from "../../components/stud
 import { classes, closed, discrete, namings, opens, toggle, type Order } from "../../components/study/hands/top-nearness/order.ts";
 import { POINTS, boundary, closure, interior, name, orbit, swap, type Fill, type Pieces } from "../../components/study/hands/top-nearness/pieces.ts";
 import { DIGITS, STROKES, arms, cornerGate, shape, strokeGate, used } from "../../components/study/hands/top-nearness/segments.ts";
+import { far, rim, room, type Traveller } from "../../components/study/hands/top-limits/balls.ts";
+import { preimage, value, type Curve } from "../../components/study/hands/top-limits/preimage.ts";
+import { TURN, above, halve, length } from "../../components/study/hands/top-net/polygon.ts";
+import { left, next as further } from "../../components/study/hands/top-separation/cover.ts";
 import { SIGHTS, broken, core } from "../../components/study/hands/top-nearness/strip.ts";
 
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -115,4 +119,76 @@ test("figures of strokes: gates by walking on a fine grid, and the digits that a
   assert.deepEqual(gates(DIGITS[1]), { corners: [1, 5], strokes: [] });
   assert.equal(gates(DIGITS[8]).corners.length, 6);
   assert.equal(arms(DIGITS[8], 2), 3);
+});
+
+test("balls in balls: the room is the largest that fits, by points of the rim", () => {
+  const all: Traveller[] = ["crow", "taxi", "king"];
+  for (const outer of all) for (const inner of all) for (let x = -0.9; x <= 1; x += 0.23) for (let y = -0.9; y <= 1; y += 0.19) {
+    const s = room(outer, inner, 1, x, y);
+    assert.equal(s > 0, far(outer, x, y) < 1);
+    if (s <= 0) continue;
+    const reach = (t: number) => Math.max(...rim(inner, t).flatMap((p, i, r) => upTo(8).map((k) => [p[0] + ((r[(i + 1) % r.length][0] - p[0]) * k) / 8, p[1] + ((r[(i + 1) % r.length][1] - p[1]) * k) / 8])).map(([u, v]) => far(outer, x + u, y + v)));
+    assert.ok(reach(s) <= 1 + 1e-9 && reach(s * 1.02) > 1, `${outer} ${inner} ${x} ${y}`);
+  }
+});
+
+test("what a curve sends between two heights: the intervals agree with the values, and only a torn curve keeps an end", () => {
+  let seed = 11;
+  const next = (n: number) => (seed = (seed * 16807) % 2147483647) % n;
+  for (let i = 0; i < 4000; i++) {
+    const c: Curve = { at: upTo(5).map(() => next(9) - 4), after: next(9) - 4, torn: i % 2 === 0 };
+    const lo = next(8) - 4;
+    const hi = lo + 1 + next(4);
+    const all = preimage(c, lo, hi);
+    for (let x = -0.5; x <= 4.5; x += 0.0625) {
+      const v = value(c, x);
+      const said = all.some((p) => (p.from < x || (p.first && p.from === x)) && (x < p.to || (p.last && p.to === x)));
+      if (Math.min(Math.abs(v - lo), Math.abs(v - hi)) > 1e-9 || Number.isInteger(x)) assert.equal(said, lo < v && v < hi, JSON.stringify([c, lo, hi, x, all]));
+    }
+    const closed = all.filter((p) => p.first || p.last);
+    // An end that belongs to an interval stands at the tear, and there the curve leaves.
+    for (const p of closed) assert.ok(c.torn && !p.first && p.to === 2 && !(lo < c.after && c.after < hi));
+    if (c.torn && lo < c.at[2] && c.at[2] < hi && (c.after < lo || c.after > hi)) assert.equal(closed.length, 1);
+  }
+});
+
+test("a cover of the set K: what is left, by sample points, and halving from the right ends exactly if K has a first point", () => {
+  for (const a of [0, 0.1, 0.5, 1])
+    for (const chosen of subsets([0.2, 0.4, 0.6, 1, 1.5, 2].filter((y) => y >= a))) {
+      const l = left(a, chosen);
+      for (let i = 1; i <= 400; i++) {
+        const x = i / 200;
+        if (x < a) continue;
+        const free = !chosen.some((y) => y / 2 < x && x < 1.5 * y);
+        assert.equal(l.some(([p, q]) => p <= x + 1e-9 && x <= q + 1e-9 && !(chosen.some((y) => y / 2 < x && x < 1.5 * y))), free, `${a} ${chosen} ${x} ${JSON.stringify(l)}`);
+      }
+      assert.equal(l.length === 0, upTo(4001).every((i) => i / 2000 < a || i === 0 || chosen.some((y) => y / 2 < i / 2000 && i / 2000 < 1.5 * y)));
+    }
+  for (const a of [0, 0.1, 0.5, 1]) {
+    const c: number[] = [];
+    for (let y = further(a, c); y !== null && c.length < 40; y = further(a, c)) c.push(y);
+    assert.equal(c.length < 40, a > 0);
+  }
+});
+
+test("polygons in a circle: more corners are never shorter, and those above cannot pass their bound", () => {
+  const near = (x: number, y: number) => assert.ok(Math.abs(x - y) < 1e-9, `${x} ${y}`);
+  near(length([0, 0.25, 0.5, 0.75]), 4 * Math.SQRT2);
+  near(length([0.1, 0.6]), 4);
+  near(length([0.3]), 0);
+  near(above([0, 0.5]), Math.PI + 2);
+  for (const first of [[0.1], [0.2, 0.9], [0.1, 0.45, 0.7], [0, 0.3, 0.5, 0.6]]) {
+    let [all, up] = [first, first];
+    const bound = above(first);
+    for (let i = 0; i < 12; i++) {
+      const [a, u] = [halve(all, false), halve(up, true)];
+      assert.ok(length(a) >= length(all) - 1e-9 && length(u) >= length(up) - 1e-9 && length(u) <= bound + 1e-9);
+      [all, up] = [a, u];
+    }
+    assert.ok(TURN - length(all) < 1e-4);
+    // With the two ends of the upper half as corners the bound is reached.
+    let full = [...new Set([...first, 0, 0.5])];
+    for (let i = 0; i < 12; i++) full = halve(full, true);
+    assert.ok(Math.abs(bound - length(full)) < 1e-4);
+  }
 });

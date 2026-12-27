@@ -1,8 +1,16 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-/** The plates of a reading in which this button or group stands. */
-const plates = async (page: Page, id: string, label: string) => {
+/** Open a reading and wait until its tools are alive. What one presses before that is lost: React has not yet taken hold of the buttons. */
+const open = async (page: Page, id: string) => {
   await page.goto(`/read/${id}`);
+  await page.waitForFunction(() => {
+    const all = [...document.querySelectorAll(".plate button, .plate [role=slider]")];
+    return all.length > 0 && all.every((e) => Object.keys(e).some((k) => k.startsWith("__reactProps")));
+  });
+};
+/** The plates of a reading in which this group stands. */
+const plates = async (page: Page, id: string, label: string) => {
+  await open(page, id);
   return page.locator(".plate", { has: page.getByRole("group", { name: label }) });
 };
 const press = (at: Locator, name: string) => at.getByRole("button", { name, exact: true }).click();
@@ -50,11 +58,8 @@ test("arrows make a space: the second law adds one, and one cannot go alone", as
   await expect(all).toHaveCount(3);
   const first = all.nth(0);
   await expect(first).toContainText("6 open sets");
-  // A key that comes before the page is alive is lost, so it is pressed again.
-  await expect(async () => {
-    await first.getByRole("button", { name: "Arrow from 2 to 3" }).press("Enter");
-    await expect(first).toContainText("The second law has added 1 ≤ 3.", { timeout: 500 });
-  }).toPass();
+  await first.getByRole("button", { name: "Arrow from 2 to 3" }).press("Enter");
+  await expect(first).toContainText("The second law has added 1 ≤ 3.");
   await first.getByRole("button", { name: "Arrow from 1 to 3" }).press("Enter");
   await expect(first).toContainText("This arrow cannot go alone.");
   await expect(all.nth(2)).toContainText("6 different topologies of the 29");
@@ -83,4 +88,92 @@ test("figures of strokes: digits that are one space", async ({ page }) => {
   await expect(plate).toContainText("No other digit is the same space as the 8.");
   await plate.getByRole("button", { name: "The stroke in the middle" }).press("Enter");
   await expect(plate).toContainText("No other digit is the same space as the 0.");
+});
+
+test("a ball in a ball: on the rim there is no room", async ({ page }) => {
+  const plate = await plates(page, "dev.top.limits.continuity.open-sets-only", "Whose large ball");
+  await expect(plate).toContainText("There is room for the radius 0.55.");
+  await press(plate.getByRole("group", { name: "Whose large ball" }), "the king");
+  const q = plate.getByRole("slider", { name: "The point q" });
+  await expect(async () => {
+    await q.press("ArrowRight");
+    await expect(q).toHaveAttribute("aria-valuetext", /1\.00 to the right/, { timeout: 50 });
+  }).toPass({ intervals: [10] });
+  await expect(plate).toContainText("Now q lies on the rim, and there is no room at all.");
+  await q.press("ArrowRight");
+  await expect(plate).toContainText("Now q lies outside.");
+});
+
+test("a torn curve: some V notices it, another does not", async ({ page }) => {
+  const plate = await plates(page, "dev.top.limits.continuity.open-sets-only", "A curve to begin with");
+  await expect(plate).toContainText("is not open.");
+  // V is moved up to the edge of the height after the tear, and then past it.
+  const upper = plate.getByRole("slider", { name: "The upper edge of V" });
+  await expect(async () => {
+    await upper.press("ArrowUp");
+    await expect(plate).toContainText("this V does not notice it", { timeout: 50 });
+  }).toPass({ intervals: [10] });
+  await press(plate, "always the same");
+  await expect(plate).toContainText("It is one interval without ends.");
+  await press(plate, "a hill and a valley");
+  await expect(plate).toContainText("this curve has no tear");
+});
+
+test("measuring day by day: greater than 0 is heard one day, equal to 0 never", async ({ page }) => {
+  const plate = await plates(page, "dev.top.sierpinski.restore.two-point-maps", "The question");
+  await expect(plate).toContainText("Wait until day 4.");
+  const day = plate.getByRole("slider", { name: "The day" });
+  await expect(async () => {
+    await day.press("ArrowRight");
+    await expect(plate).toContainText("Now you know it: yes.", { timeout: 50 });
+  }).toPass({ intervals: [10] });
+  const x = plate.getByRole("slider", { name: "The number x" });
+  for (let i = 0; i < 12; i++) await x.press("ArrowLeft");
+  await expect(plate).toContainText("It is false, and no day will tell you so.");
+  await press(plate, "Is x = 0?");
+  await expect(plate).toContainText("It is true, and no day will confirm it.");
+});
+
+test("the lost list: what is missing, and what the other key makes of it", async ({ page }) => {
+  const all = await plates(page, "dev.top.sierpinski.restore.two-point-maps", "Your list");
+  await expect(all).toHaveCount(2);
+  const [list, key] = [all.nth(0), all.nth(1)];
+  await press(list, "a row lost");
+  await expect(list).toContainText("With 110 and 011 the list must have their smaller values, 010.");
+  await expect(key).toContainText("No space has this list.");
+  await press(list, "010");
+  await expect(key).toContainText("Each key gives a space, but not the same one.");
+  await press(key, "all of them");
+  await expect(key).toContainText("Both keys give the same open sets.");
+});
+
+test("finitely many pairs are enough for a set that keeps away from 0", async ({ page }) => {
+  await open(page, "dev.top.separation.compact.enough-opens");
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Take one more pair" }) });
+  const more = plate.getByRole("button", { name: "Take one more pair" });
+  for (let i = 0; i < 4; i++) await more.click();
+  await expect(plate).toContainText("5 pairs, and a part of K is still uncovered.");
+  await plate.getByRole("slider").press("ArrowRight");
+  await expect(async () => {
+    if (await more.isEnabled()) await more.click();
+    await expect(plate).toContainText("pairs are enough.", { timeout: 50 });
+  }).toPass({ intervals: [10] });
+  await press(plate, "Give all back");
+  await expect(plate).toContainText("No pair yet.");
+});
+
+test("with half of the radius a ball that reaches x stays inside", async ({ page }) => {
+  const plate = await plates(page, "dev.top.base.construct.countable-lists", "The radius around a");
+  await expect(plate).toContainText("It reaches back to x, but it leaves the large ball.");
+  await press(plate, "½ ε");
+  await expect(plate).toContainText("It does both.");
+});
+
+test("polygons: points above only do not reach the length of the circle", async ({ page }) => {
+  await open(page, "dev.top.net.recover.stages");
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Only above" }) });
+  for (let i = 0; i < 4; i++) await press(plate, "Only above");
+  await expect(plate).toContainText("It is the points below that are missing.");
+  for (let i = 0; i < 2; i++) await press(plate, "Halve every arc");
+  await expect(plate).toContainText("this length is nearly that of the circle.");
 });

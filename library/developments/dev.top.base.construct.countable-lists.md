@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-countable-lists-buy" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.base.construct.countable-lists/checks/
 mathematics: dev.top.base.construct.countable-lists/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -42,6 +43,12 @@ A subset $D$ of a space $X$ is *dense* if every non-empty open subset of $X$ con
 :::
 
 The fractions are dense in the line, for a non-empty open set contains an interval, and in every interval there is a fraction. In the plane, the points with two fractions as coordinates are dense, and they too can be listed. In the dust every single grain is an open set, so the only dense set is the whole. That is the difference we were looking for: the wire is separable, and the dust is not.
+
+:::aloud
+$f, g : X \to \mathbb{R}$ | f and g from X to the real numbers
+$x \in V \subseteq U$ | x is in V, and V is contained in U
+$B(a, \tfrac1n)$ | the ball around a with radius one over n
+:::
 
 > If two continuous functions $f, g : X \to \mathbb{R}$ agree on a dense set, then they agree everywhere.
 
@@ -99,6 +106,8 @@ Choose $n$ with $\tfrac2n \le \varepsilon$, and let $r = \tfrac1n$. The ball $B(
 $$d(y, x) \le d(y, a) + d(a, x) < 2r \le \varepsilon .$$
 
 So $x \in B(a, r) \subseteq U$, as we wanted.
+
+::live top-base/two-tasks
 
 :::atom top.base.construct | A countable base from a countable dense set
 Let $X$ be a space with a distance, and $D$ a countable dense subset. The balls $B(a, \tfrac1n)$ with $a$ in $D$ and $n = 1, 2, 3, \dots$ form a countable base of $X$.

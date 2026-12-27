@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-maps-two-points-say" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.sierpinski.restore.two-point-maps/checks/
 mathematics: dev.top.sierpinski.restore.two-point-maps/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -14,6 +15,8 @@ You measure an unknown number $x$, each time more exactly. Each measurement give
 - that $x = 0$.
 
 If $x$ is greater than $0$, then a day comes when the interval is shorter than $x$. Then it cannot reach down to $0$, and you know. If $x$ is $0$, [that day never comes][^measure]. Each measurement says "$0$, or nearly", and you will wait for ever without knowing whether to wait longer. You can *refute* that $x = 0$. You cannot confirm it.
+
+::live top-sierpinski/one-day
 
 [^measure]: ![measure]
   Above, one more measurement decides. Below, no measurement will.
@@ -33,6 +36,11 @@ Let $U$ be the set of all numbers that have a certain property. The property can
 [^open]: A set of real numbers is open if around each of its points it contains an open interval in which the point lies. In a *space* one declares which sets are open. The empty set and the whole have to be, and with them every union of open sets and the intersection of any two. A map is continuous if the points that it sends into an open set always form an open set. [Where this comes from](/read/dev.top.limits.continuity.open-sets-only).
 
 Write $1$ at the points where the property holds, and $0$ at the others. The two answers are not of equal rank: a $1$ will be heard one day, and for a $0$ nobody promises this. This is what the space $S = \lbrace 0, 1 \rbrace$ says, whose open sets are $\varnothing$, $\lbrace 1 \rbrace$ and $S$. The point $1$ has an open set for itself, and $0$ has none.
+
+:::aloud
+$f : X \to S$ | f from X to S
+$\lbrace 0, 1 \rbrace$ | the set with the elements zero and one
+:::
 
 :::atom top.sierpinski.classify | Open sets are maps
 For every space $X$, taking $f$ to the set of all $x$ with $f(x) = 1$ is a bijection from the continuous maps $f : X \to S$ to the open sets of $X$.
@@ -65,6 +73,8 @@ The open sets of a space $X$ are exactly the sets of all $x$ with $f(x) = 1$, on
 
 One can even see from such a list whether it can be the list of a space. In the rows, a union is the larger value in each place, and an intersection the smaller. So the rows must contain the one with only zeros and the one with only ones, with any rows their largest values, and with any two their smallest values. That is all.
 
+::live top-sierpinski/lost-list
+
 ::drills rows
 
 ## The other key
@@ -78,6 +88,8 @@ Now it is the set where $g$ is $0$ that is open. The ones form its complement, s
 :::
 
 With the right key nothing is lost here either. Reading the zeros gives [a bijection from the continuous maps $X \to R$ to the open sets](/atom/top.sierpinski.repair). And reading the ones gives all closed sets, each once. In the language of measurements: the closed sets are the properties that can be *refuted*, if they do not hold. A topology can be given by its open sets or by its closed sets, by what can be confirmed or by what can be refuted.
+
+::live top-sierpinski/lost-list show=key
 
 ::drills key
 

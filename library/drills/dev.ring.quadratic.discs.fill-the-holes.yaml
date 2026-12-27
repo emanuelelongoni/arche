@@ -28,10 +28,10 @@ piles:
       $n + 1$. This holds for $7$, $15$ and $19$. For $n = 9$ it does not matter that $\sqrt{-9} = 3i$: here $w^2 = w -
       \frac52$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FillTheHoles.lean
-      declaration: Arche.Drills.Items.FillTheHoles.may_the_middles_be_added
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles2/Halves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Halves.may_the_middles_be_added
+      scope: "Subring criterion for every positive n, the square formula, all six choices and the n=9 calculation."
   - id: dev.ring.quadratic.discs.fill-the-holes/divide-by-rounding
     marks: {purpose: divide-in-a-grid, capability: apply, about: [ring.quadratic.division], needs: [], world: imaginary
         quadratic rings, load: 2, belief: The remainder must be positive.}
@@ -52,10 +52,10 @@ piles:
       grid point is $3 + \sqrt{-2}$. Its product with the divisor is $(3 + \sqrt{-2})^2 = 7 + 6\sqrt{-2}$. So the remainder
       is $-\sqrt{-2}$. Its norm is $2$, and the norm of the divisor is $11$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FillTheHoles.lean
-      declaration: Arche.Drills.Items.FillTheHoles.divide_by_rounding
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles2/Rounding.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Rounding.certificate
+      scope: "Exact quotient, unique closest lattice point for all integer coordinates, product, remainder, norms and strict decrease."
   - id: dev.ring.quadratic.discs.fill-the-holes/which-grids-have-holes
     marks: {purpose: which-divide, capability: recognise, about: [ring.quadratic.discs, ring.quadratic.division], needs: [],
       world: imaginary quadratic rings, load: 2, belief: The finer grid never has holes.}
@@ -79,10 +79,10 @@ piles:
       $\frac{n+1}{4\sqrt n}$. For $n = 7$ this is $0.755\ldots$, for $n = 11$ it is $0.904\ldots$, and for $n = 15$ it is
       $1.032\ldots$
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FillTheHoles.lean
-      declaration: Arche.Drills.Items.FillTheHoles.which_grids_have_holes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles2/Grids.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Grids.which_grids_have_holes
+      scope: "Sharp covering radii of both grids for every positive integer, all six open-disc tests and the stated decimal intervals."
 - name: sizes
   title: Numbers of small norm
   show: 2
@@ -111,10 +111,10 @@ piles:
       + 2y^2$. One gets $0$, $\pm1$, $\pm w$ and $\pm(1 - w)$. In the last ring a number off the real axis has at least
       the norm $\frac{15}4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FillTheHoles.lean
-      declaration: Arche.Drills.Items.FillTheHoles.small_norms
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles2/Small.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Small.certificate
+      scope: "All four complex lattice counts including zero by the norm forms and exhaustive bounds on the integer coordinates."
   - id: dev.ring.quadratic.discs.fill-the-holes/what-is-proved
     marks: {purpose: one-size-or-all, capability: explain, about: [ring.quadratic.division, ring.quadratic.no-size], needs: [],
       world: imaginary quadratic rings, load: 2, belief: 'If the usual size fails, there is no division.'}
@@ -135,7 +135,7 @@ piles:
       a ring without division may still have one generator for every ideal. For $\sqrt{-n}$ with $n \ge 3$ this does not
       happen, but it does not follow from the distance alone.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FillTheHoles.lean
-      declaration: Arche.Drills.Items.FillTheHoles.what_is_proved
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles2/Distance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Distance.what_is_proved
+      scope: "Distance forces the remainder bound and failure for absolute value. Separate proofs give no Euclidean size and nonprincipality here, and a principal non-Euclidean example. Which follows directly is a judgment about the argument."

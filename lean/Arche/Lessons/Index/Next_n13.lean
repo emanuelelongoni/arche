@@ -3,6 +3,15 @@ import Arche.Lessons.Next.N13Boolean.MajorityOfThree
 import Arche.Lessons.Next.N13Boolean.Tribes
 import Arche.Lessons.Next.N13Convince.Straighten
 import Arche.Lessons.Next.N13Convince.TurnedColours
+import Arche.Lessons.Next.N13LowerA.Address
+import Arche.Lessons.Next.N13LowerA.Balance
+import Arche.Lessons.Next.N13LowerA.Connected
+import Arche.Lessons.Next.N13LowerA.InnerProduct
+import Arche.Lessons.Next.N13LowerA.Rectangles
+import Arche.Lessons.Next.N13LowerA.Rows
+import Arche.Lessons.Next.N13LowerB.FirstHard
+import Arche.Lessons.Next.N13LowerB.Staircase
+import Arche.Lessons.Next.N13LowerB.TwoLayers
 import Arche.Lessons.Next.N13Machines.AddOne
 import Arche.Lessons.Next.N13Machines.Clock
 import Arche.Lessons.Next.N13Machines.Counter
@@ -38,6 +47,14 @@ import Arche.Lessons.Next.N13Memory.TwoWayEnds
 import Arche.Lessons.Next.N13Memory.WhichRegular
 import Arche.Lessons.Next.N13Memory.WordProblem
 import Arche.Lessons.Next.N13Multiplication.LongMultiplication
+import Arche.Lessons.Next.N13NearlyBest.CliqueMachine
+import Arche.Lessons.Next.N13NearlyBest.CliquePower
+import Arche.Lessons.Next.N13NearlyBest.CoverIndependent
+import Arche.Lessons.Next.N13NearlyBest.CutEigenvalue
+import Arche.Lessons.Next.N13NearlyBest.Gaps
+import Arche.Lessons.Next.N13NearlyBest.HalfBag
+import Arche.Lessons.Next.N13NearlyBest.Knapsack
+import Arche.Lessons.Next.N13NearlyBest.Shrinking
 import Arche.Lessons.Next.N13Procedures.Compose
 import Arche.Lessons.Next.N13Procedures.Exceptions
 import Arche.Lessons.Next.N13Procedures.FourQuestions
@@ -56,6 +73,23 @@ import Arche.Lessons.Next.N13Procedures.SixProperties
 import Arche.Lessons.Next.N13Procedures.Together
 import Arche.Lessons.Next.N13Procedures.WaitingTime
 import Arche.Lessons.Next.N13Procedures.WrongWay
+import Arche.Lessons.Next.N13QuantumA.AllOnes
+import Arche.Lessons.Next.N13QuantumA.HiddenWord
+import Arche.Lessons.Next.N13QuantumA.LookLater
+import Arche.Lessons.Next.N13QuantumA.NoPromise
+import Arche.Lessons.Next.N13QuantumA.Parity
+import Arche.Lessons.Next.N13QuantumA.Polynomials
+import Arche.Lessons.Next.N13QuantumA.SearchBound
+import Arche.Lessons.Next.N13QuantumA.SearchClassical
+import Arche.Lessons.Next.N13QuantumA.SearchUnknown
+import Arche.Lessons.Next.N13QuantumB.Chance
+import Arche.Lessons.Next.N13QuantumB.GuessBound
+import Arche.Lessons.Next.N13QuantumB.LittleMemory
+import Arche.Lessons.Next.N13QuantumB.Paths
+import Arche.Lessons.Next.N13QuantumB.Pattern
+import Arche.Lessons.Next.N13QuantumB.RootOfNot
+import Arche.Lessons.Next.N13QuantumB.Squares
+import Arche.Lessons.Next.N13QuantumB.Uncompute
 import Arche.Lessons.Next.N13Roots.FourRoots
 
 -- Certificates of lane n13 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n13` writes the imports.

@@ -24,10 +24,10 @@ piles:
       4 - (-6)(-2) = 4$. So where one may divide by $2$, these two vectors are a basis in which $E$ is diagonal with the
       entries $1$ and $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BothRanks.lean
-      declaration: Arche.Drills.Items.BothRanks.repair_the_basis
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearIdempotentBothRanks2/Repair.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks2.Repair.repair_the_basis
+      scope: "Both repaired columns, idempotence, determinant four and invertible change of basis over any commutative ring in which two is a unit."
   - id: dev.ring.near.idempotent.both-ranks/what-the-repair-needs
     marks: {purpose: repair-with-the-matrix, capability: explain, about: [ring.near.idempotent], needs: [], world: commutative
         rings, load: 2, belief: The equation spreads from the point to the ring.}
@@ -49,10 +49,10 @@ piles:
       $P$ is needed for something else: it shows that $w$ and $u$ are equal at $P$, so that the new vectors are still a
       basis there.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BothRanks.lean
-      declaration: Arche.Drills.Items.BothRanks.what_the_repair_needs
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearIdempotentBothRanks2/Repair.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks2.Repair.what_the_repair_needs
+      scope: "Idempotence fixes all image vectors. Integer scalar examples separate this argument from equality or a nonzero determinant at a point."
 - name: ranks
   title: Read off the rank
   show: 2
@@ -74,10 +74,10 @@ piles:
     explanation: Modulo $3$ the polynomial is $T$, because $10 = 1$ and $6 = 0$. Modulo $5$ it is $T^2$, because $10 = 0$
       and $6 = 1$. The exponents are the ranks.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BothRanks.lean
-      declaration: Arche.Drills.Items.BothRanks.rank_from_the_polynomial
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearIdempotentBothRanks2/Rank.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks2.Rank.rank_from_the_polynomial
+      scope: "Arbitrary idempotent with the given determinant polynomial over Z/15. Its reductions have ranks one and two respectively."
   - id: dev.ring.near.idempotent.both-ranks/only-trivial-idempotents
     marks: {purpose: rank-from-idempotents, capability: explain, about: [ring.near.rank-idempotents, ring.near.idempotent],
       needs: [], world: commutative rings, load: 2, belief: 'If the rank is constant, the image has a basis.'}
@@ -99,7 +99,7 @@ piles:
       in any basis and that its image need not have a basis. Its ring is a domain, so the only idempotents are $0$ and $1$.
       And a matrix with $E^2 = E$ need not be $0$ or $1$ even over a field.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BothRanks.lean
-      declaration: Arche.Drills.Items.BothRanks.only_trivial_idempotents
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearIdempotentBothRanks2/Trivial.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks2.Trivial.only_trivial_idempotents
+      scope: "Equal ranks at all primes. Counterexamples over the two-element field and Z[sqrt(-5)] disprove every other option, including diagonalizability in any basis."

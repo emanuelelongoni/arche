@@ -1,0 +1,29 @@
+id: prob.chains.round-trips
+kind: statement
+cluster: prob-chains
+status: draft
+title: Kolmogorov's test with round trips
+gist: Whether a chain looks the same backwards can be read from its matrix without its equilibrium, by comparing
+  each round trip with the same trip in the other direction.
+body: |-
+  Let $P$ be an irreducible stochastic matrix on a finite nonempty set $S$ such that $p_{xy}>0$ exactly if $p_{yx}>0$. Let $\pi$ be its stationary distribution. Let $G$ be the graph on $S$ in which $x\ne y$ are neighbours if $p_{xy}>0$. The following statements are equivalent.
+
+  (a) $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y\in S$.
+
+  (b) For every closed walk $x_0,x_1,\ldots,x_k=x_0$ in $G$
+  $$p_{x_0x_1}p_{x_1x_2}\cdots p_{x_{k-1}x_k}=p_{x_kx_{k-1}}\cdots p_{x_2x_1}p_{x_1x_0}.$$
+
+  (c) The equation in (b) holds for every cycle of $G$.
+
+  In particular (a) holds if $G$ is a tree, for example if the states lie in a row and each step leads at most to the next state on either side.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.kac
+  capability: read
+  reason: An irreducible chain has exactly one stationary distribution.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Closed walks and cycles.

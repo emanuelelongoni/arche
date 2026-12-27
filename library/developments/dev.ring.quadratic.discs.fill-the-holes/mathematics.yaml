@@ -5,24 +5,24 @@
     times one of the others, and 2 * 2 = (1 + sqrt(-3))(1 - sqrt(-3)). For w = (1 + sqrt(-3))/2 one has w * conj(w) = 1, 1 + sqrt(-3) = 2w and 1 - sqrt(-3)
     = 2 conj(w). The open discs of radius 1 around the numbers a + b sqrt(-3) cover all complex numbers except the numbers a + 1/2 + (b + 1/2) sqrt(-3).
   lean:
-    path: lean/Arche/Developments/FillTheHoles/Claim1.lean
-    declaration: Arche.Developments.FillTheHoles.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles1/Opening.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles1.Opening.certificate
+    scope: "Irreducible factors and nonassociation in Z[√−3], conjugate identities for the half-step and an exact characterization of the uncovered complex points."
 - id: m2
   place: '"Which holes remain?", the six right triangles'
   claim: Let n be a real number with n at least 3 and w = 1/2 + i sqrt(n)/2. Every point of the triangle with the corners 0, 1, w has a distance of at most
     (n + 1)/(4 sqrt(n)) from one of the corners, and the point 1/2 + i (n - 1)/(4 sqrt(n)) lies in the triangle and has exactly this distance from all three.
   lean:
-    path: lean/Arche/Developments/FillTheHoles/Claim2.lean
-    declaration: Arche.Developments.FillTheHoles.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticDiscsFillTheHoles1/Triangle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles1.Triangle.certificate
+    scope: "For every real n at least 3, the three closed discs cover the convex hull, and the stated centre lies in it and attains the common radius. Uses a convex half-space argument."
 - id: m3
   place: '"Perhaps one measures wrongly"'
-  claim: Let R be a commutative ring that is not a field, with a function s from its elements other than 0 to the natural numbers such that for all b and
-    all a other than 0 there is q with b - qa = 0 or s(b - qa) < s(a). Then there is z in R, not 0 and not a unit, such that every b in R is congruent modulo
-    z to 0 or to a unit.
+  claim: Let R be a commutative ring with 1 != 0 that is not a field, with a function s from its elements other than 0 to the natural numbers such that
+    for all b and all a other than 0 there is q with b - qa = 0 or s(b - qa) < s(a). Then there is z in R, not 0 and not a unit, such that every b in R
+    is congruent modulo z to 0 or to a unit.
   lean:
     path: lean/Arche/Developments/FillTheHoles/Claim3.lean
     declaration: Arche.Developments.FillTheHoles.Claim3.certificate

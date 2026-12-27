@@ -27,10 +27,10 @@ piles:
       X^2 + 1)$, as $-1$ is no square modulo $3$, and for $(7, X)$. The point $(5)$ is touched by all points over $5$, and
       $(X^2 + 1)$ by the points on its curve, for example by $(5, X - 2)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereCurvesMeet.lean
-      declaration: Arche.Drills.Items.WhereCurvesMeet.closed_points
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Curves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Curves.closed_points
+      scope: "Classifies all five ideals using existence of a corresponding point with a closed singleton in the prime spectrum."
   - id: dev.ring.spec.surface.where-curves-meet/field-of-a-point
     marks: {purpose: field-of-a-point, capability: apply, about: [ring.primary.eg-integer-polynomials], needs: [], world: polynomials,
       load: 1, belief: The field of a point over p has p elements.}
@@ -50,10 +50,10 @@ piles:
       $3^2$, $2^2$ and $2^3$. Modulo $2$ neither $X^2 + X + 1$ nor $X^3 + X + 1$ has a root, and in the degrees $2$ and
       $3$ this is enough to be irreducible.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereCurvesMeet.lean
-      declaration: Arche.Drills.Items.WhereCurvesMeet.field_of_a_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Fields.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Fields.field_of_a_point
+      scope: "All four actual quotients of the integer polynomial ring are fields with the listed cardinalities."
 - name: meet
   title: Common points
   show: 2
@@ -79,10 +79,10 @@ piles:
     explanation: The points belong to the prime divisors of $f(a)$. These numbers are $65 = 5 \cdot 13$, $18 = 2 \cdot 3^2$,
       $13$ and $1$. The exponent in $3^2$ does not count, since the point is one and the same.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereCurvesMeet.lean
-      declaration: Arche.Drills.Items.WhereCurvesMeet.meet_a_line
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Lines.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Lines.meet_a_line
+      scope: "All four intersections via the number of distinct prime divisors of the evaluation. The last intersection is empty."
   - id: dev.ring.spec.surface.where-curves-meet/meet-two-quadratics
     marks: {purpose: common-points, capability: apply, about: [ring.spec.curves-meet, ring.primary.eg-integer-polynomials],
       needs: [], world: polynomials, load: 3, belief: 'If the polynomial has no root modulo p, there is no common point
@@ -104,7 +104,7 @@ piles:
       which gives one point. Modulo $5$ it is $(X - 2)(X + 2)$, which gives two. Modulo $2$ it is $(X + 1)^2$, which gives
       one. So for $X^2 - 14$ there are $1 + 2 = 3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereCurvesMeet.lean
-      declaration: Arche.Drills.Items.WhereCurvesMeet.meet_two_quadratics
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Curves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Curves.meet_two_quadratics
+      scope: "The four prime spectrum intersections have cardinalities one, two, three and one. Uses the distinct fibres at three and five for difference fifteen."

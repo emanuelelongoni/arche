@@ -50,7 +50,7 @@ export default function PullBack() {
           <path d={`M${u.map((w, i) => `${px(10 * i)} ${py(w / 20)}`).join("L")}`} className="hop hop-b" />
           <circle cx={px(x)} cy={py(v)} r={7} className="found" />
           {u.map((w, i) => (
-            <Grip key={i} svg={svg} x={px(10 * i)} y={py(w / 20)} now={w / 20} kind="b" label={`The value of u at ${["0", "one half", "1"][i]}`} move={(_, y) => put(i, (Y0 - y) / 15)} nudge={(d) => put(i, w + d)} />
+            <Grip key={i} svg={svg} x={px(10 * i)} y={py(w / 20)} now={w / 20} min={0} max={1} kind="b" label={`The value of u at ${["0", "one half", "1"][i]}`} move={(_, y) => put(i, (Y0 - y) / 15)} nudge={(d) => put(i, w + d)} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>

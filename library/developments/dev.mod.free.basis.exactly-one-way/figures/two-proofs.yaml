@@ -1,0 +1,32 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). What stands lower is used by what stands higher.
+alt: >-
+  Two proofs that a basis can be sent anywhere by exactly one linear map, drawn as two stems on one ground. The ground: each element of M has
+  exactly one family of coefficients. The left stem takes the same combination of the chosen images. The right stem sees M as a direct sum of
+  copies of R, sends the 1 of each copy to its image, and adds.
+caption: 'On the left one computes with the names. On the right one uses what is known about copies of $R$ side by side.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 416, narrow: 490}
+rooms:
+  goal:
+    text: 'A basis can be sent anywhere,<br>by exactly one linear map'
+    wide: [50, 54, 48, 86]
+    narrow: [50, 52, 84, 86]
+    tone: goal
+  left:
+    text: '**By names**<br>$\sum c_ib_i$ goes<br>to $\sum c_iw_i$'
+    wide: [24, 242, 36, 130]
+    narrow: [23, 256, 43, 150]
+  right:
+    text: '**By copies of $R$**<br>say where the $1$<br>of each copy goes,<br>and add'
+    wide: [76, 242, 36, 130]
+    narrow: [77, 256, 43, 150]
+  ground:
+    text: 'Each element of $M$<br>has exactly one name,<br>its coefficients $c_i$'
+    wide: [50, 488, 54, 104]
+    narrow: [50, 566, 86, 108]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

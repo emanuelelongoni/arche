@@ -52,7 +52,7 @@ export default function InView() {
             ))}
             <g clipPath="url(#near-plane-glass)">{DRAWN.map((d, i) => FIGURES[i].f(x, y) === 0 && <path key={i} d={d} className="goal near-plane__in" />)}</g>
           </g>
-          <Grip svg={svg} x={px(x)} y={py(y)} now={x} says={name} kind="a" label="The point" move={(a, b) => put((a - X0) / U, (Y0 - b) / U)} nudge={(d, up) => put(x + (up ? 0 : d), y + (up ? d : 0))} />
+          <Grip svg={svg} x={px(x)} y={py(y)} now={x} min={-2} max={2} says={name} kind="a" label="The point" move={(a, b) => put((a - X0) / U, (Y0 - b) / U)} nudge={(d, up) => put(x + (up ? 0 : d), y + (up ? d : 0))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p className="big">

@@ -1,0 +1,32 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). What stands lower is used by what stands higher.
+alt: >-
+  Two proofs that a function a whose error is nilpotent can be corrected to an idempotent with the same values, drawn as two stems on one ground.
+  The ground: a + b = 1, and a power of ab is 0. The left stem cuts the expansion of a power of a + b in the middle, so that the product of the halves
+  is 0. The right stem replaces a by 3a^2 - 2a^3 again and again, and each time the new error is a multiple of the square of the old one.
+caption: 'The left one takes a single step, and one must know $n$. The right one goes on until the error is $0$.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 416, narrow: 490}
+rooms:
+  goal:
+    text: 'There is an $e$ with $e^2 = e$<br>and the same values as $a$'
+    wide: [50, 54, 48, 86]
+    narrow: [50, 52, 84, 86]
+    tone: goal
+  left:
+    text: '**Cut once**<br>in $(a + b)^{2n - 1} = 1$<br>one half has $a^n$,<br>the other $b^n$'
+    wide: [24, 242, 36, 130]
+    narrow: [23, 256, 43, 150]
+  right:
+    text: '**Step by step**<br>take $3a^2 - 2a^3$ for $a$:<br>the new error is a<br>multiple of the square<br>of the old one'
+    wide: [76, 242, 36, 130]
+    narrow: [77, 256, 43, 150]
+  ground:
+    text: '$a + b = 1$, and the error $ab$<br>satisfies $(ab)^n = 0$ for some $n$'
+    wide: [50, 488, 54, 104]
+    narrow: [50, 566, 86, 108]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

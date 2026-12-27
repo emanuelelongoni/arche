@@ -39,7 +39,7 @@ export default function Soft() {
           ))}
           <path d={`M${px(x)} ${Y0}V${py(y)}`} className="guide" />
           <circle cx={px(x)} cy={py(y)} r={7} className="found" />
-          <Grip svg={svg} x={px(x)} y={Y0} now={x / 100} kind="a" label="The number x" move={(v) => put((v - X0) / U)} nudge={(d) => put(x + d)} />
+          <Grip svg={svg} x={px(x)} y={Y0} now={x / 100} min={-0.3} max={1.3} kind="a" label="The number x" move={(v) => put((v - X0) / U)} nudge={(d) => put(x + d)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
           {steps.map((s, i) => (

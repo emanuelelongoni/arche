@@ -27,7 +27,7 @@ export default function Mesh() {
   const [p, q] = names(u, v, w);
   const paid = (z: Pair) => payable(u, v, z);
   const cut = (x: number, y: number): Pair => [clamp(Math.round(x), -5, 5), clamp(Math.round(y), -4, 4)];
-  const grip = (z: Pair, on: (z: Pair) => void, kind: "a" | "b", label: string) => <Grip svg={svg} x={px(z[0])} y={py(z[1])} now={z[0]} says={at(z)} kind={kind} label={label} move={(x, y) => on(cut((x - X0) / U, (Y0 - y) / U))} nudge={(d, up) => on(cut(z[0] + (up ? 0 : d), z[1] + (up ? d : 0)))} />;
+  const grip = (z: Pair, on: (z: Pair) => void, kind: "a" | "b", label: string) => <Grip svg={svg} x={px(z[0])} y={py(z[1])} now={z[0]} min={-5} max={5} says={at(z)} kind={kind} label={label} move={(x, y) => on(cut((x - X0) / U, (Y0 - y) / U))} nudge={(d, up) => on(cut(z[0] + (up ? 0 : d), z[1] + (up ? d : 0)))} />;
   const whole = Math.abs(D) === 1;
   return (
     <>

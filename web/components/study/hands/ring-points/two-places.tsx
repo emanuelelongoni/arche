@@ -38,7 +38,7 @@ export default function TwoPlaces() {
           </text>
           {z.y !== 0 && <path d={`M${px(z.x)} ${py(z.y)}V${py(-z.y)}`} className="guide" />}
           {z.y !== 0 && <circle cx={px(z.x)} cy={py(-z.y)} r={9} className="dot-b" />}
-          <Grip svg={svg} x={px(z.x)} y={py(z.y)} now={z.x} says={word(z.x, z.y)} kind="a" label="The place" move={(x, y) => put((x - X0) / U, (Y0 - y) / U)} nudge={(d, up) => put(z.x + (up ? 0 : d), z.y + (up ? d : 0))} />
+          <Grip svg={svg} x={px(z.x)} y={py(z.y)} now={z.x} min={-3} max={3} says={word(z.x, z.y)} kind="a" label="The place" move={(x, y) => put((x - X0) / U, (Y0 - y) / U)} nudge={(d, up) => put(z.x + (up ? 0 : d), z.y + (up ? d : 0))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p className="big">

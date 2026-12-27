@@ -103,6 +103,8 @@ This finds the numbers as well. For the remainders $3$ and $7$ write $3 - 7 = -4
 
 ::drills find
 
+::proofs two-proofs
+
 Two ideals have come in, and they do different things. To come from $s$ to $r$ you may take two steps, one in $J$ and one in $I$. This is what $I + J$ is made of. To come from one solution to another you take a single step, and it must not change either remainder. So it lies in $I \cap J$.
 
 If $R/I$ and $R/J$ are finite, [a count ties the two together][^diamond]:

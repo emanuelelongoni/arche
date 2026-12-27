@@ -35,8 +35,8 @@ export default function TwoWays() {
             <path d={path} className="hop hop-b" />
             {good && [1, 2, 3].map((x) => s !== t && <path key={x} d={`M${px(x)} ${py(s * x)}V${py(second(x))}`} className="goal" />)}
           </svg>
-          <Grip svg={svg} x={px(1)} y={py(s)} now={s} kind="a" label="The first way, over 1" move={(_, y) => set({ s: cut((Y0 - y) / UY), t, kind })} nudge={(d) => set({ s: cut(s + d), t, kind })} />
-          <Grip svg={svg} x={px(1)} y={py(t + lift)} now={t + lift} kind="b" label="The second way, over 1" move={(_, y) => set({ s, t: cut((Y0 - y) / UY - lift), kind })} nudge={(d) => set({ s, t: cut(t + d), kind })} />
+          <Grip svg={svg} x={px(1)} y={py(s)} now={s} min={-4} max={4} kind="a" label="The first way, over 1" move={(_, y) => set({ s: cut((Y0 - y) / UY), t, kind })} nudge={(d) => set({ s: cut(s + d), t, kind })} />
+          <Grip svg={svg} x={px(1)} y={py(t + lift)} now={t + lift} min={lift - 4} max={lift + 4} kind="b" label="The second way, over 1" move={(_, y) => set({ s, t: cut((Y0 - y) / UY - lift), kind })} nudge={(d) => set({ s, t: cut(t + d), kind })} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "11em" } as React.CSSProperties}>
           <p>

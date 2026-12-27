@@ -1,0 +1,32 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). What stands lower is used by what stands higher.
+alt: >-
+  Two proofs that every pair of remainders r modulo 8 and s modulo 12 with r - s divisible by 4 occurs, drawn as two stems on one ground. The left
+  one counts: 24 pairs pass the test, and the numbers 0 to 23 have 24 different ones. The right one splits r - s into a multiple i of 8 and a
+  multiple j of 12, and then x = r - i = s + j is a number with both remainders. Both use what it means to have the two remainders.
+caption: 'The count says that there is an $x$. The right one says which: $8$ divides $i$, and $12$ divides $j$.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 416, narrow: 490}
+rooms:
+  goal:
+    text: '$8$ and $12$: if $4$ divides $r - s$,<br>some $x$ has both remainders'
+    wide: [50, 54, 48, 86]
+    narrow: [50, 52, 84, 86]
+    tone: goal
+  left:
+    text: '**Count**<br>$24$ pairs pass,<br>and $0, \dots, 23$ have<br>$24$ different ones'
+    wide: [24, 242, 36, 130]
+    narrow: [23, 256, 43, 150]
+  right:
+    text: '**Write one down**<br>$4 = 12 - 8$, so<br>$r - s = i + j$, and<br>$x = r - i = s + j$'
+    wide: [76, 242, 36, 130]
+    narrow: [77, 256, 43, 150]
+  ground:
+    text: '$x$ has the remainders $r$ and $s$:<br>$8$ divides $x - r$,<br>and $12$ divides $x - s$'
+    wide: [50, 488, 54, 104]
+    narrow: [50, 566, 86, 108]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

@@ -33,7 +33,7 @@ export default function Generates() {
             const on = REACH[at](v, w);
             return <circle key={w.join()} cx={px(w[0])} cy={py(w[1])} r={on ? 6.5 : 2} className={on ? "found" : "bar"} opacity={on ? 1 : 0.35} />;
           })}
-          <Grip svg={svg} x={px(x)} y={py(y)} now={x} says={`(${signed(x)}, ${signed(y)})`} kind="a" label="The point" move={(a, b) => put((a - X0) / U, (Y0 - b) / U)} nudge={(d, up) => put(x + (up ? 0 : d), y + (up ? d : 0))} />
+          <Grip svg={svg} x={px(x)} y={py(y)} now={x} min={-4} max={4} says={`(${signed(x)}, ${signed(y)})`} kind="a" label="The point" move={(a, b) => put((a - X0) / U, (Y0 - b) / U)} nudge={(d, up) => put(x + (up ? 0 : d), y + (up ? d : 0))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           {!norm ? (

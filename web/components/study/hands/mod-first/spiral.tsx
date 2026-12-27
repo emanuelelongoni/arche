@@ -29,7 +29,7 @@ export default function Spiral() {
           {way.slice(1, 5).map(([x, y], i) => (
             <circle key={i} cx={px(x)} cy={py(y)} r={i % 2 ? 7 : 4} className={i % 2 ? "found" : "dot-b"} />
           ))}
-          <Grip svg={svg} x={px(v[0])} y={py(v[1])} now={v[0]} says={at(v)} kind="a" label="The point to begin with" move={(x, y) => put((x - X0) / U, (Y0 - y) / U)} nudge={(d, up) => put(v[0] + (up ? 0 : d), v[1] + (up ? d : 0))} />
+          <Grip svg={svg} x={px(v[0])} y={py(v[1])} now={v[0]} min={-2} max={2} says={at(v)} kind="a" label="The point to begin with" move={(x, y) => put((x - X0) / U, (Y0 - y) / U)} nudge={(d, up) => put(v[0] + (up ? 0 : d), v[1] + (up ? d : 0))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p>

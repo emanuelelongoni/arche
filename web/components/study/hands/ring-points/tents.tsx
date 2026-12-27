@@ -44,7 +44,7 @@ export default function Tents() {
           <path d={line((t) => c.reduce((s, x) => s + tent(x, w, t) ** 2, 0) / Math.max(1, ...upTo(21).map((t) => c.reduce((s, x) => s + tent(x, w, t) ** 2, 0))))} className="tents__sum" />
           {holes.map(([a, b]) => (a === b ? <circle key={a} cx={px(a)} cy={Y0} r={7} className="tents__zero" /> : <path key={a} d={`M${px(a)} ${Y0}H${px(b)}`} className="tents__gap" />))}
           {c.map((x, i) => (
-            <Grip key={i} svg={svg} x={px(x)} y={py(1)} now={x / 20} kind="a" label={`The top of function ${i + 1}`} move={(x) => put(i, (x - X0) / U)} nudge={(d) => put(i, x + d)} />
+            <Grip key={i} svg={svg} x={px(x)} y={py(1)} now={x / 20} min={0} max={1} kind="a" label={`The top of function ${i + 1}`} move={(x) => put(i, (x - X0) / U)} nudge={(d) => put(i, x + d)} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>

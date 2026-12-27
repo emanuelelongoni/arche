@@ -133,6 +133,8 @@ So the new error is a multiple of the square of the old one. One can apply the r
 
 ::live ring-spec/soft
 
+::proofs two-proofs
+
 ## No choice is left
 
 The equation $a + b = 1$ can be chosen in many ways. Does the idempotent depend on the choice?

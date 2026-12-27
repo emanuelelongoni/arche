@@ -95,6 +95,8 @@ For the first, one reads off the entries. For the second, one adds the images. T
 
 What has this to do with bases? By its coordinates, a module with a basis is a direct sum of copies of $R$, one for each element of the basis. And a linear map from one copy of $R$ to $N$ is the choice of where its $1$ goes. So the second statement tells us once more that a basis can be sent anywhere.
 
+::proofs two-proofs
+
 :::note
 *Compare sets.* [The product of two sets](/read/dev.cat.products.comparison.known-by-arrows) is made for maps into it, and the sum, a copy of each side by side, for maps out of it. A set with $2$ and one with $3$ elements have a product with $6$ elements and a sum with $5$. For two modules, the pairs do both jobs at once.
 :::

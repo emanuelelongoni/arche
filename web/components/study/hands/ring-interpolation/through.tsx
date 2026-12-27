@@ -62,7 +62,7 @@ export default function Through() {
             {clash && <path d={`M${px(clash.x)} 10V382`} className="goal" strokeDasharray="7 6" />}
           </g>
           {s.map((q, i) => (
-            <Grip key={i} svg={svg} x={px(q.x)} y={py(q.y)} now={q.y} says={`the value ${q.y} at ${q.x}`} kind="a" label={`Point ${i + 1}`} move={(x, y) => put(i, (x - X0) / U, (Y0 - y) / 46)} nudge={(d, up) => put(i, q.x + (up ? 0 : d), q.y + (up ? d : 0))} />
+            <Grip key={i} svg={svg} x={px(q.x)} y={py(q.y)} now={q.y} min={-1} max={6} says={`the value ${q.y} at ${q.x}`} kind="a" label={`Point ${i + 1}`} move={(x, y) => put(i, (x - X0) / U, (Y0 - y) / 46)} nudge={(d, up) => put(i, q.x + (up ? 0 : d), q.y + (up ? d : 0))} />
           ))}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>

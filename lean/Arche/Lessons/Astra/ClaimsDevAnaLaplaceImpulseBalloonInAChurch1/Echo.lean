@@ -16,18 +16,18 @@ lemma undo (c : ℝ) :
   cases n with
   | zero => rw [coeff_zero_X_mul, geometric, coeff_mk]; norm_num
   | succ n =>
-    rw [coeff_succ_X_mul, geometric, coeff_mk, coeff_mk, pow_succ, if_neg (Nat.succ_ne_zero _)]
+    rw [coeff_succ_X_mul, geometric, coeff_mk, coeff_mk, pow_succ, ite_eq_right (Nat.succ_ne_zero _)]
     ring
 
 lemma accumulated (m : ℕ) :
     coeff m (geometric 1 * noise) = (m + 1 : ℝ) * ((-1:ℝ)^m / 1000) := by
   rw [coeff_mul]
   calc
-    _ = ∑ _p ∈ Finset.antidiagonal m, ((-1:ℝ)^m / 1000) := by
+    _ = ∑ _p ∈ Finset.HasAntidiagonal.antidiagonal m, ((-1:ℝ)^m / 1000) := by
       apply Finset.sum_congr rfl
       intro p hp
       rw [geometric, noise, coeff_mk, coeff_mk, ← mul_div_assoc, ← pow_add,
-        Finset.mem_antidiagonal.mp hp]
+        Finset.HasAntidiagonal.mem_antidiagonal.mp hp]
     _ = _ := by rw [Finset.sum_const, Finset.Nat.card_antidiagonal, nsmul_eq_mul, Nat.cast_add,
         Nat.cast_one]
 
@@ -58,7 +58,7 @@ theorem certificate (d : ℕ) (hd : 1 ≤ d) :
     rw [eq, ← map_mul, Nat.mul_comm m d, coeff_expand_mul, accumulated,
       abs_mul, abs_div, abs_pow]
     simp [abs_of_nonneg (show (0:ℝ) ≤ m + 1 by positivity)]
-    <;> ring
+    ring
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch1.Echo

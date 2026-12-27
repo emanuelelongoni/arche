@@ -1,0 +1,119 @@
+owner: dev.ana.pieces.mesh.paper-lantern
+piles:
+- name: slope
+  title: Which way is it steep?
+  show: 2
+  place: after the reader's own triangle
+  note: '*Find a level line first.* If two corners have the same height, the plane is level along their connection. Then
+    only one direction is left.'
+  items:
+  - id: dev.ana.pieces.mesh.paper-lantern/steep-plane
+    marks: {purpose: plane-through-three-points, capability: apply, about: [ana.pieces.false-small], needs: [], world: a
+        valley, load: 1, belief: The plane has nearly the slope of the surface below it.}
+    form: numbers
+    question: On the surface $z = x^2$ lay the plane through the points above $(-0.2, 0)$, $(0.2, 0)$ and $(0, d)$.
+    rows:
+    - Height of the plane above $(0, 0)$
+    - Slope in the direction of $y$ for $d = 0.1$
+    - Slope in the direction of $y$ for $d = 0.01$
+    answer:
+    - 0.04
+    - -0.4
+    - -4
+    explanation: Two of the heights are $0.04$, and the third one is $0$. The plane is level in the direction of $x$, so
+      above $(0, 0)$ it has the height $0.04$, where the surface has $0$. It falls by $0.04$ on the way $d$. This gives
+      $-0.4$ and $-4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.mesh.paper-lantern/which-families
+    marks: {purpose: which-triangles-are-safe, capability: recognise, about: [ana.pieces.triangle], needs: [], world: triangles
+        on a surface, load: 2, belief: Thin triangles are always dangerous.}
+    form: choice
+    many: true
+    question: Triangles of these kinds shrink with $h \to 0$, on a surface with bounded second derivatives. For which does
+      the slope of the plane surely approach that of the surface?
+    options:
+    - A right angle between sides of the lengths $h$ and $h^3$
+    - Angles of $179$, $\frac12$ and $\frac12$ degrees, always the same
+    - A base of the length $h$ and a third corner above its middle, at the height $h^2$
+    - Three equal sides of the length $h$
+    notes:
+    - ''
+    - Does the sine depend on $h$?
+    - What becomes of the angle at the third corner?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The error is at most $\frac{2Mh}{\sin\gamma}$ for each angle $\gamma$. A right angle has the sine $1$.
+      A fixed shape has a fixed sine, even with an angle of $179$ degrees, and then the bound goes to $0$ with $h$. In the
+      third kind the angle at the top goes to $180$ degrees, and the valley shows the harm.
+    lean:
+      status: open
+      scope: To be written.
+- name: mesh
+  title: Heights at the corners
+  show: 3
+  place: after the table of the errors
+  note: '*Four neighbours.* Write the equation of one inner point, and use the symmetry of the square before you solve anything.'
+  items:
+  - id: dev.ana.pieces.mesh.paper-lantern/few-points
+    marks: {purpose: set-up-and-solve, capability: apply, about: [ana.pieces.eg-squares], needs: [], world: a membrane,
+      load: 2, belief: The points at the border must be calculated too.}
+    form: numbers
+    question: A membrane over the unit square has the height $0$ at the border and carries the even load $f$. Then the equation
+      of a point is $4U - (\text{sum of the four neighbours}) = h^2f$.
+    rows:
+    - Height of the inner point for $m = 2$ and $f = 64$
+    - Height of each inner point for $m = 3$ and $f = 36$
+    answer:
+    - 4
+    - 2
+    explanation: For $m = 2$ we have $4U = \frac{64}4 = 16$. For $m = 3$ there are four inner points, and by symmetry all
+      have the same height. Each has two inner neighbours and two on the border. So $4U - 2U = \frac{36}9 = 4$, and $U =
+      2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.mesh.paper-lantern/price
+    marks: {purpose: price-of-exactness, capability: apply, about: [ana.pieces.mesh], needs: [], world: a membrane, load: 1,
+      belief: The number of triangles grows like the exactness.}
+    form: numbers
+    question: For a square cut into $10 \times 10$ squares with diagonals the error of the slopes is about $0.04$. One wants
+      $0.005$, and the error behaves like a multiple of $h$.
+    rows:
+    - Number of squares on each side
+    - By what is the number of triangles multiplied?
+    answer:
+    - 80
+    - 64
+    explanation: The error must become $8$ times smaller, so $h$ too. That means $80$ squares on each side. The number of
+      triangles grows with the square of this, by the factor $64$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.mesh.paper-lantern/why-enough
+    marks: {purpose: compare-with-one-good-function, capability: recognise, about: [ana.pieces.mesh, ana.pieces.cea], needs: [],
+      world: a membrane, load: 2, belief: 'The calculated heights at the corners are the true ones, as for the string.'}
+    form: choice
+    question: To estimate the error of the calculated membrane one only looks at the function $w$ of $V$ with the true heights
+      at the corners. Why is this allowed?
+    options:
+    - Because $u_V = w$.
+    - Because $w$ is nearer to $u$ than $u_V$.
+    - Because $u_V$ is at least as near to $u$ as $w$.
+    - Because $w$ answers all questions of $V$ rightly.
+    notes:
+    - Remember the height in the middle for $m = 2$.
+    - Which element of $V$ is the nearest?
+    - ''
+    - Only one element of $V$ does this. Is it $w$?
+    answer: 2
+    explanation: 'The form is symmetric, so nothing in $V$ is nearer to $u$ than $u_V$, measured by the slopes. The error
+      of $w$ is therefore an upper bound. In general $u_V$ and $w$ are different: with one inner point the calculated height
+      was $0.0625$ in place of $0.0737$.'
+    lean:
+      status: open
+      scope: To be written.

@@ -45,7 +45,11 @@ def test (x y : ℤ) : Bool :=
 private theorem axis (x y : ℤ) (h : x = 0 ∨ y = 0) :
     Associated ((x.natAbs+y.natAbs : ℕ) : GaussianInt) (⟨x,y⟩ : GaussianInt) := by
   rw [Arche.Gauss.onAxis]
-  rcases h with rfl|rfl <;> simp only [Zsqrtd.mk.injEq] <;> omega
+  rcases h with rfl|rfl
+  · simp only [Int.natAbs_zero,zero_add,Zsqrtd.mk.injEq]
+    rcases Int.natAbs_eq y with e|e <;> tauto
+  · simp only [Int.natAbs_zero,add_zero,Zsqrtd.mk.injEq]
+    rcases Int.natAbs_eq x with e|e <;> tauto
 
 theorem correct (x y : ℤ) : test x y = true ↔ Prime (⟨x,y⟩ : GaussianInt) := by
   simp only [test,Bool.or_eq_true,beq_iff_eq,Int.natAbs_eq_zero]
@@ -54,7 +58,7 @@ theorem correct (x y : ℤ) : test x y = true ↔ Prime (⟨x,y⟩ : GaussianInt
     rw [Bool.and_eq_true,beq_iff_eq,rationalPrime_spec,← (axis x y h).prime_iff,
       Arche.Gauss.castPrime,and_comm]
   · rename_i h
-    rw [rationalPrime_spec, Arche.Gauss.offAxis h, Arche.Gauss.normFormula]
+    rw [rationalPrime_spec, Arche.Gauss.offAxis (z := ⟨x,y⟩) h, Arche.Gauss.normFormula]
     simp [sq]
 
 end Arche.Lessons.Astra.ClaimsDevRingGaussHolesWalkToInfinity1.PrimeTest

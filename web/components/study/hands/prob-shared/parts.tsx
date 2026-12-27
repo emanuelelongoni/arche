@@ -71,3 +71,6 @@ export const about = (x: number, places = 2) => `${exact(x, places) ? "" : "abou
 
 /** The same after a sign in a formula: "= 1.2" or "≈ 1.10". */
 export const equals = (x: number, places = 2) => `${exact(x, places) ? "=" : "≈"} ${dec(x, places)}`;
+
+/** A number with at most four decimal places, and no more than it needs. */
+export const plain = (x: number) => dec(x, [0, 1, 2, 3].find((n) => exact(x, n)) ?? 4);

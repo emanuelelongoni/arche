@@ -70,7 +70,7 @@ For a plain average $W$ is a line, so one divides by $n - 1$. For a straight lin
 
 ## The two parts know nothing of each other
 
-Here are five measurements that we shall keep. The numbers are invented. At the places $-2, -1, 0, 1, 2$ the heights are $1, 3, 2, 5, 4$. Least squares gives the line $y = 3 + 0.8x$. [Its errors][^five] are $-0.4$, $0.8$, $-1$, $1.2$, $-0.6$, and the sum of their squares is $3.6$. So $s^2 = \frac{3.6}{3} = 1.2$.
+Here are five measurements that we shall keep. The numbers are invented. At the places $-2, -1, 0, 1, 2$ the heights are $1, 3, 2, 5, 4$. Least squares gives the line $y = 3 + 0.8x$. [Its residuals][^five] are $-0.4$, $0.8$, $-1$, $1.2$, $-0.6$, and the sum of their squares is $3.6$. So $s^2 = \frac{3.6}{3} = 1.2$.
 
 [^five]: ![five]
   Five measured heights and their line. Is the slope real, or could a horizontal line have given such points?
@@ -111,7 +111,10 @@ The slope is one case of an estimate with weights $a_0 \ne 0$ in $W$. Its error 
 
 $$T = \frac{a_0^{\mathsf T}\varepsilon}{s\,\|a_0\|} = \frac{Z}{s/\sigma} .$$
 
-What is the law of this number? Multiply all errors by $10$. Then $Z$ is the same as before, and $s$ and $\sigma$ are both ten times as large. *So the law of $T$ does not depend on $\sigma$.* It depends only on the number $k = n - r$ of degrees of freedom: $Z$ is standard normal, $\frac{ks^2}{\sigma^2}$ is the sum of the squares of $k$ standard normal variables, and by the last theorem all of them are independent. One can put this law in a table, once and for all.
+(Only with the chance $0$ is $s = 0$, since $\frac{(n-r)s^2}{\sigma^2}$ is the sum of the squares of at least one standard normal variable. In this case put $T = 0$.)
+
+
+What is the law of this number? Multiply all errors by $10$, or by any other positive number. Then $Z$ is the same as before, and $s$ and $\sigma$ are multiplied by this number. *So the law of $T$ does not depend on $\sigma$.* It depends only on the number $k = n - r$ of degrees of freedom: $Z$ is standard normal, $\frac{ks^2}{\sigma^2}$ is the sum of the squares of $k$ standard normal variables, and by the last theorem all of them are independent. One can put this law in a table, once and for all.
 
 It is called the *$t$ law* with $k$ degrees of freedom. William Gosset found it in 1908, when he worked for a brewery, and published it under the name Student. In this table stands a number $c$ for which $T$ lies between $-c$ and $c$ with the chance $0.95$, up to an error of less than $0.001$. The last column is for the case that one knows $\sigma$ and divides by it, so there $Z$ stands in place of $T$:
 
@@ -145,7 +148,7 @@ has the $t$ law with $n - r$ degrees of freedom, for every $\beta$ and every $\s
 
 On average $\frac{s^2}{\sigma^2}$ is $1$. Sometimes it is smaller, and then $|T|$ becomes larger. Sometimes it is larger, and then $|T|$ becomes smaller. Do the two not cancel?
 
-They do not. For a fixed value $q$ of $\frac{s^2}{\sigma^2}$ the chance of $|T| \le c$ is $G(q) = P(|Z| \le c\sqrt q)$. The [graph of $G$ is bent downwards][^bent]. So it lies [below its tangent][^tangent] at $q = 1$, except at the point $q = 1$ itself. The mean of $q$ is $1$, and at $1$ the tangent has the height $G(1)$. So the mean height of the tangent is $G(1)$, and the mean of $G$ is less, since $q$ is not constant.
+They do not. Let $c > 0$. For a fixed value $q > 0$ of $\frac{s^2}{\sigma^2}$ the chance of $|T| \le c$ is $G(q) = P(|Z| \le c\sqrt q)$. The [graph of $G$ is bent downwards][^bent]. So it lies [below its tangent][^tangent] at $q = 1$, except at the point $q = 1$ itself. The mean of $q$ is $1$, and at $1$ the tangent has the height $G(1)$. So the mean height of the tangent is $G(1)$, and the mean of $G$ is less, since $q$ is not constant.
 
 [^bent]: ![bent]
   The chance that $|T|$ is at most $c$, for a given $q$. The dot halfway between two points of the graph lies below the graph.
@@ -236,7 +239,7 @@ Above $x$ the fitted height has the variance $\left(\frac15 + \frac{x^2}{10}\rig
 
 (c) The difference, divided by $\sigma\sqrt{2.1}$, is standard normal. It is independent of $s$, because it is made from $PY$ and the new error, and $s$ is made from the residual. So the quotient with $s$ has the $t$ law with $3$ degrees of freedom. The interval is $5.4 \pm 3.18 \cdot \sqrt{1.2 \cdot 2.1}$, about $5.4 \pm 5.0$.
 
-(d) The variance of the fitted height is now $\frac{1.1\,\sigma^2}{b}$. For $b \to \infty$ the estimate $s$ tends to $\sigma$, and the number of the table to that of the normal law, about $1.96$. So the interval for the true line has a length that tends to $0$. For the difference between $V$ and the fitted height the variance is $\left(1 + \frac{1.1}{b}\right)\sigma^2$, since the new error keeps its variance. So the length of the interval for $V$ tends to about $2 \cdot 1.96\,\sigma$, and not to $0$. (With a small $s$ a single interval can be short by accident.)
+(d) The variance of the fitted height is now $\frac{1.1\,\sigma^2}{b}$. There are $5b - 2$ degrees of freedom, so $\frac{s^2}{\sigma^2}$ has the law of the average of $5b - 2$ squares of independent standard normal variables. By the law of large numbers the chance that $s$ differs from $\sigma$ by more than a given amount tends to $0$ for $b \to \infty$. The number of the table tends to that of the normal law, about $1.96$. So the interval for the true line has a length that tends to $0$, in the same sense. For the difference between $V$ and the fitted height the variance is $\left(1 + \frac{1.1}{b}\right)\sigma^2$, since the new error keeps its variance. So the length of the interval for $V$ tends to about $2 \cdot 1.96\,\sigma$, and not to $0$. (With a small $s$ a single interval can be short by accident.)
 :::
 
 :::write counted-by-trace proof | Each result has a share

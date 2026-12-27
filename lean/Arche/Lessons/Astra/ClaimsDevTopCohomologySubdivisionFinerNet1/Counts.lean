@@ -83,7 +83,7 @@ lemma low_count (q : Allowed K) (dq : Down q) (s : Choices q) (j : ℕ) (hj : 0 
   unfold cnt
   split
   next h =>
-    rw [← Finset.card_powersetCard,← Nat.card_coe_set_eq]
+    rw [← Finset.card_powersetCard,← Fintype.card_coe,← Nat.card_eq_fintype_card]
     let f := fun a : {a : Choices (below q s.val) // a.val.val.card = j} =>
       (⟨a.val.val.val,Finset.mem_powersetCard.mpr ⟨a.val.property.2.1,a.property⟩⟩ :
         ↥(s.val.val.powersetCard j))
@@ -96,11 +96,12 @@ lemma low_count (q : Allowed K) (dq : Down q) (s : Choices q) (j : ℕ) (hj : 0 
       exact ⟨⟨⟨a,dq _ s.property a sub, sub,fun e =>
         (not_le_of_gt h) (hc ▸ Finset.card_le_card e)⟩,hc⟩,rfl⟩
   next h =>
-    apply Nat.card_eq_zero_of_isEmpty
+    apply Nat.card_eq_zero_iff_empty.mpr
     exact ⟨fun a => h (a.property ▸ Finset.card_lt_card a.val.property.2)⟩
 
 def Small (K : Complex V) := ∀ s : Simp K, s.val.card ≤ 3
 
+omit [LinearOrder V] in
 lemma sum_three (q : Allowed K) (sm : Small K) [Fintype (Choices q)] (f : Choices q → ℕ)
     (a b c : ℕ) (ha : ∀ i : Choices q, i.val.val.card = 1 → f i = a)
     (hb : ∀ i : Choices q, i.val.val.card = 2 → f i = b) (hc : ∀ i : Choices q, i.val.val.card = 3 → f i = c) :
@@ -119,10 +120,74 @@ lemma sum_three (q : Allowed K) (sm : Small K) [Fintype (Choices q)] (f : Choice
 
 lemma one_flag (q : Allowed K) (sm : Small K) :
     Nat.card (Flags q 1) = cnt q 1 + cnt q 2 + cnt q 3 := by
-  letI := Fintype.ofFinite (Choices q)
+  let := Fintype.ofFinite (Choices q)
   have zero (r : Allowed K) : Nat.card (Flags r 0) = 1 := by
     rw [Nat.card_eq_one_iff_exists]
     exact ⟨⟨∅,(bary K).empty,rfl,by simp⟩,fun t => Subtype.ext (Finset.card_eq_zero.mp t.property.2.1)⟩
   rw [recurrence q 0]
   simp_rw [zero]
   simpa only [mul_one] using sum_three q sm (fun _ => 1) 1 1 1 (by simp) (by simp) (by simp)
+
+lemma two_flag (q : Allowed K) (sm : Small K) (dq : Down q) :
+    Nat.card (Flags q 2) = cnt q 2 * 2 + cnt q 3 * 6 := by
+  let _ := Fintype.ofFinite (Choices q)
+  rw [recurrence q 1, sum_three q sm _ 0 2 6]
+  · simp
+  all_goals
+    intro i hi
+    rw [one_flag _ sm, low_count q dq i 1 (by decide), low_count q dq i 2 (by decide),
+      low_count q dq i 3 (by decide),hi]
+    decide
+
+lemma three_flag (q : Allowed K) (sm : Small K) (dq : Down q) :
+    Nat.card (Flags q 3) = cnt q 3 * 6 := by
+  let _ := Fintype.ofFinite (Choices q)
+  have down (i : Choices q) : Down (below q i.val) :=
+    fun s hs a ha => ⟨dq s hs.1 a ha,ha.trans hs.2.1,fun he => hs.2.2 (he.trans ha)⟩
+  rw [recurrence q 2, sum_three q sm _ 0 0 6]
+  · simp
+  all_goals
+    intro i hi
+    rw [two_flag _ sm (down i), low_count q dq i 2 (by decide),
+      low_count q dq i 3 (by decide),hi]
+    decide
+
+lemma inheritSmall (sm : Small K) : Small (bary K) := by
+  intro t
+  have sub : t.val.image (fun s => s.val.card) ⊆ Finset.Icc 1 3 := by
+    rintro _ hx
+    obtain ⟨s,_,rfl⟩ := Finset.mem_image.mp hx
+    exact Finset.mem_Icc.mpr ⟨Finset.card_pos.mpr s.property.2,sm s⟩
+  have inj : Set.InjOn (fun s : Simp K => s.val.card) t.val := by
+    intro i hi j hj e
+    rcases t.property.1 i hi j hj with h|h
+    · exact Subtype.ext (Finset.eq_of_subset_of_card_le h (ge_of_eq e))
+    · exact Subtype.ext (Finset.eq_of_subset_of_card_le h (le_of_eq e)).symm
+  rw [← Finset.card_image_of_injOn inj]
+  exact (Finset.card_le_card sub).trans (by decide)
+
+lemma all_cnt (j : ℕ) (hj : 0 < j) : cnt (allOf K) j = Nat.card (Face K j) :=
+  Nat.card_congr
+    { toFun := fun a => ⟨a.val.val.val,a.val.val.property.1,a.property⟩
+      invFun := fun s => ⟨⟨⟨s.val,s.property.1,Finset.card_pos.mp (s.property.2.symm ▸ hj)⟩,trivial⟩,s.property.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
+lemma all_flags (j : ℕ) : Nat.card (Face (bary K) j) = Nat.card (Flags (allOf K) j) :=
+  Nat.card_congr
+    { toFun := fun a => ⟨a.val,a.property.1,a.property.2,fun _ _ => trivial⟩
+      invFun := fun s => ⟨s.val,s.property.1,s.property.2.1⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
+#check Nat.card_eq_zero_iff_empty
+#check Nat.card_eq_zero_of_isEmpty
+#check Nat.card_of_isEmpty
+#check LinearMap.finrank_range_add_finrank_ker
+#check Submodule.finrank_quotient_add_finrank
+#check LinearMap.quotKerEquivRange
+#check Submodule.comapSubtypeEquivOfLe
+#check Cx.B_le_Z
+#check subdivision
+#check LinearOrder.lift'
+#check Module.finrank_eq_nat_card_basis

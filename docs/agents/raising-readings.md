@@ -72,4 +72,8 @@ A test calls an SVG group that consists of straight lines "not visible". Give it
 - Correct what you find wrong in the text on the way, and say so in the pull request. Otherwise leave the wording alone: this is not a rewriting.
 - Write `raised:` with today's date when all of this is done, and not before. `python3 tools/hands.py` checks the forms.
 - Work in batches of about eight readings, one commit or more for each. If your session may push to one branch only, later batches come into the same pull request. It is not a draft. Its text has a table: reading, what the reader takes in hand, why, new claims. Run `python3 tools/check.py --base <base> --record`.
-- Say what has not happened: no independent review, and which claims have no certificate. Raising changes the text, so it comes back to Astra by itself.
+- **Say whether the mathematics changed** (the owner, 27 December 2026: Astra reviews a text if and only if its mathematics changed). In the front matter, beside `raised:`, stands `mathematics-changed: yes` or `mathematics-changed: no`. If you are not sure, it is `yes`; a missing line counts as `yes`.
+  - `yes`: a new or changed claim in `mathematics.yaml`; a statement, hypothesis, proof step, example or number of the text that was changed, corrected or added; a sentence of a tool that holds for more than the example that the reader has made; an answer in `again.yaml` that says more than the page.
+  - `no`: tools that show and compute what the page already says, "Read it as" notes, questions for coming back whose answers are in the page, large pictures of what is there, repaired markup.
+  - The line speaks of the text since Astra last read it, or since it was written. Whoever changes the mathematics later sets it back to `yes`.
+- Say in the pull request which readings changed their mathematics, and which claims have no certificate. New claims are certified as before.

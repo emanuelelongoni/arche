@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Split $d$ into its part for the largest prime $p$ and the rest. The Sylow $p$-subgroup $P$ is normal; find a subgroup of the right order above it by induction, split off $P$ by the Schur–Zassenhaus theorem, and multiply the complement by a subgroup of $P$ of the right order that is normal in the subgroup found.
 
-  Induction on $|G|$; the case $|G| = 1$ is empty. Let $p$ be the largest prime dividing $|G|$, $|G| = p^a m$ with $p \nmid m$, and $d = p^b e$ with $b \le a$ and $p \nmid e$; then $e$ divides $m$. By the tower theorem ([[grp.solvable.supersolvable-sylow-tower]]) $G$ has a normal Sylow $p$-subgroup $P$, of order $p^a$. The group $G/P$ is supersolvable of order $m < |G|$, so by induction it has a subgroup of order $e$, which is $K/P$ with $P \le K$ and $|K| = p^a e$ ([[grp.homs.correspondence]]).
+  Induction on $|G|$; if $|G| = 1$, then $d = 1$ and $G$ itself will do. Let $|G| > 1$. Let $p$ be the largest prime dividing $|G|$, $|G| = p^a m$ with $p \nmid m$, and $d = p^b e$ with $b \le a$ and $p \nmid e$; then $e$ divides $m$. By the tower theorem ([[grp.solvable.supersolvable-sylow-tower]]) $G$ has a normal Sylow $p$-subgroup $P$, of order $p^a$. The group $G/P$ is supersolvable of order $m < |G|$, so by induction it has a subgroup of order $e$, which is $K/P$ with $P \le K$ and $|K| = p^a e$ ([[grp.homs.correspondence]]).
 
   $P$ is normal in $K$ with $\gcd(|P|, [K:P]) = \gcd(p^a, e) = 1$, so by the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) $P$ has a complement $L$ in $K$, of order $|K|/|P| = e$.
 
@@ -77,8 +77,8 @@ requires:
   reason: Find a normal Sylow subgroup for the largest prime so its order can be treated separately.
 - atom: grp.solvable.supersolvable-closure
   capability: apply
-  reason: Preserve supersolvability in the quotient for induction and in the lifted subgroup for constructing
-    a chief series.
+  reason: Preserve supersolvability in the quotient for induction and in the lifted subgroup for constructing a
+    chief series.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Lift the quotient subgroup of the required prime-to-p order.
@@ -90,11 +90,16 @@ requires:
   reason: Choose a chief series through the normal Sylow subgroup of the lift.
 - atom: grp.solvable.supersolvable-chief-factors
   capability: apply
-  reason: Get prime-order factors below the Sylow subgroup and therefore a normal term of the desired prime
-    power order.
+  reason: Get prime-order factors below the Sylow subgroup and therefore a normal term of the desired prime power
+    order.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
   reason: Multiply the chosen normal term and the complement to get a subgroup.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Multiply the two coprime orders to get the required divisor.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSupersolvableGroups1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableSupersolvableGroups1.Orders.byTower
+  scope: For every divisor in a finite supersolvable group, combines a suitable normal part of the largest-prime
+    Sylow subgroup with a Schur–Zassenhaus complement. The case of order one uses the trivial subgroup.

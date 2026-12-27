@@ -30,32 +30,32 @@ cited_uses:
     [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
 - atom: grp.cosets.index-two-normal
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 - atom: grp.permutations.conjugation-relabels
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 - atom: grp.sylow.counting
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 - atom: grp.zoo.a5-normal-subgroups
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 - atom: grp.zoo.s5-classes
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]],
+    [[grp.permutations.conjugation-relabels]].'
 proves: grp.zoo.s5-normal-subgroups-and-subgroups
 scope_review: reconciled
 references:
@@ -70,9 +70,8 @@ references:
 - grp.zoo.s5-classes
 annotations:
   uses_note:
-  - '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
-    [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
+  - '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]], [[grp.cosets.index-two-normal]],
+    [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Direct; part 1 is a case split on $N \cap A_5$.
 techniques:
@@ -88,3 +87,9 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: Sylow counts control the order-five subgroup inside each subgroup of order twenty.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooA5AndS52/Five.lean
+  declaration: Arche.Lessons.Astra.ZooA5AndS52.Five.certificate
+  scope: All three parts. The sign is injective for a normal subgroup disjoint from A5, forcing it into the center.
+    The six normalizers are counted by the conjugation orbit and recovered by Sylow uniqueness. Includes both generators
+    on residue labels, affine description and no subgroup of order forty.

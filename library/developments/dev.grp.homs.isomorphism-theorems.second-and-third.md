@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows the first isomorphism theorem and the subgroups of a quotient: the second and the third
   isomorphism theorem, each as the first one for a well chosen map, and what is left of the second when no subgroup is
   normal.
+raised: 2026-12-27
 assumes:
   - {atom: grp.homs.first-isomorphism, capability: apply}
   - {atom: grp.homs.correspondence, capability: apply}
@@ -48,6 +49,11 @@ By the first isomorphism theorem, dividing out the kernel leaves the image.
 Let $H$ be a subgroup of $G$ and $N$ a normal subgroup. Then $HN$ is a subgroup, $H \cap N$ is normal in $H$, and
 
 $$H/(H \cap N) \;\cong\; HN/N, \qquad h(H \cap N) \mapsto hN .$$
+:::
+
+:::aloud
+$H \cap N$ | H intersected with N
+$HN/N$ | H N modulo N
 :::
 
 In the [diamond of $H$ and $N$][^general] these are two opposite sides.
@@ -121,6 +127,8 @@ is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $
 ::drills any-two
 
 So the equal numbers in the diamond come from this matching, and they need no normal subgroup, only that $HK$ is a subgroup. If it is not, one still counts [the left cosets of $K$ in the set $HK$][^matching]. If $K$ is normal, both sides are groups, and the matching respects their multiplication. That is what the theorem adds.
+
+::live grp-foundations/two-subgroups show=diamond
 
 :::recall guess
 Two things were mixed in the opening example, a matching of cosets and an isomorphism of groups. Did you keep them apart?

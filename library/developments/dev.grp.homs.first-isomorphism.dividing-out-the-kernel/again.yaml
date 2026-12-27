@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'When a map passes to the quotient'
+  ask: 'Let $f \colon G \to H$ be a homomorphism and $N$ a normal subgroup of $G$. When does $aN \mapsto f(a)$ make sense, and why is it enough to look at the coset $N$ itself?'
+  say: 'Exactly when $N$ lies in the kernel of $f$. Two names of the same coset are $a$ and $an$ with $n$ in $N$, and $f(an) = f(a)f(n)$. So if all elements of $N$ go to $e$, the value does not depend on the name, for any coset.'
+- part: 'Nothing left over'
+  ask: 'What does one get if one divides a group by the kernel of a homomorphism? Which wrong answer is near at hand?'
+  say: 'A copy of the image: $aK \mapsto f(a)$ is an isomorphism from $G/K$ to $\operatorname{im} f$, since $aK = bK$ holds exactly when $f(a) = f(b)$. The wrong answer is the group $H$ in which the values lie. It may be larger than the image.'
+- part: 'Recognise it'
+  ask: 'How does one find out what a quotient $G/N$ is, without multiplying cosets?'
+  say: 'Look for a homomorphism from $G$ to a known group whose kernel is exactly $N$. Then $G/N$ is isomorphic to its image. To find it, ask what is left of an element when all of $N$ counts as the identity. For the pairs $(k, k)$ in $\mathbb{Z} \times \mathbb{Z}$ this is the difference $x - y$.'
+- part: 'How much the kernel decides'
+  ask: 'Two homomorphisms from $G$ onto the same group have the same kernel. How different can they be?'
+  say: 'Only in the names of the values: there is an isomorphism $\theta$ of the group of values with itself such that $\theta(f(a)) = f''(a)$ for all $a$. They need not be equal. On $\mathbb{Z}/3$ the maps $x \mapsto x$ and $x \mapsto -x$ both have the kernel $\lbrace 0 \rbrace$.'

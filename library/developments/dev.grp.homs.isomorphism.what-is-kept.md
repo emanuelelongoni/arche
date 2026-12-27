@@ -6,6 +6,7 @@ commission: isomorphism in docs/proposals/levels/designs/homs.yaml
 purpose: >-
   For a reader who knows a few groups by their elements: when two groups are the same up to names, how to show it by a
   map and refute it by one difference, and how a multiplication can be carried to another set.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -45,6 +46,11 @@ A group has more than products. It has a neutral element, which we write $e$ in 
 
 :::atom grp.homs.hom-preserves-structure | The rest comes by itself
 Let $f \colon G \to H$ be a homomorphism. Then $f(e) = e$, $f(a^{-1}) = f(a)^{-1}$, and $f(a^k) = f(a)^k$ for every integer $k$.
+:::
+
+:::aloud
+$f \colon G \to H$ | f from G to H
+$G \cong H$ | G is isomorphic to H
 :::
 
 :::pause
@@ -187,6 +193,8 @@ In $\mathbb{Z}/5$ the four elements other than $0$ all have order $5$. Let $f$ e
 
 The order is a property of one element. A homomorphism must fit for every two of them. Here both groups are $\mathbb{Z}/5$, so of course they are isomorphic, only not by this $f$. There are also groups that agree in the number of elements of each order, and are not isomorphic at all. You will find some in the last problem. So agreement in a list is not enough. A map settles it.
 
+::live grp-homs/own-match
+
 ::drills powers
 
 ## Carrying a group along
@@ -224,6 +232,8 @@ The neutral factor is $1$, so the neutral element is $f(1) = 0$. The rise $x$ be
 
 For $x = \frac14$ this is $-\frac15$. The price must fall by one fifth.
 :::
+
+::live grp-homs/own-rise
 
 ::drills carry
 

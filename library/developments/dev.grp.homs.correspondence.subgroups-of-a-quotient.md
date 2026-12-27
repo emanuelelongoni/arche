@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows quotient groups and the fibres of a homomorphism: subgroups going down to a quotient and coming
   back up, the correspondence theorem with its indices and normal subgroups, and what a quotient shows of a subgroup
   that does not contain N.
+raised: 2026-12-27
 assumes:
   - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -46,6 +47,11 @@ Every homomorphism allows this, not only $\pi$.
 Let $f \colon G \to Q$ be a homomorphism and $B$ a subgroup of $Q$. The elements that $f$ sends into $B$ form a subgroup $f^{-1}(B)$ of $G$, and it contains the kernel of $f$. If $B$ is normal in $Q$, then $f^{-1}(B)$ is normal in $G$.
 :::
 
+:::aloud
+$f^{-1}(B)$ | the preimage of B under f
+$H/N$ | H modulo N
+:::
+
 The last statement takes one line. If $f(x)$ lies in $B$ and $B$ is normal, then $f(gxg^{-1}) = f(g)f(x)f(g)^{-1}$ lies in $B$ too. And the elements of the kernel go to $e$, which lies in $B$.
 
 So what comes up always contains the kernel. A subgroup of $G$ that does not contain the kernel cannot be reached. What happens if a subgroup $A$ goes down and comes up again?
@@ -61,6 +67,8 @@ Let $f \colon G \to Q$ be a homomorphism with kernel $K$.
 - For a subgroup $A$ of $G$, or any other subset, down and up gives $f^{-1}(f(A)) = AK$. If $A$ is a subgroup, this is $A$ itself exactly when $A$ contains $K$.
 - For a subgroup $B$ of $Q$, up and down gives $f(f^{-1}(B)) = B \cap \operatorname{im} f$. This is $B$ itself if $f$ reaches everything.
 :::
+
+::live grp-homs/own-map show=travel
 
 ::drills there-and-back
 
@@ -120,6 +128,8 @@ In $D_4$ with $N = \lbrace e, r^2 \rbrace$, the subgroups $\lbrace e, s \rbrace$
 :::
 
 Of a subgroup $H$ the quotient shows only $HN$. This is what comes up again when $H$ has gone down, and it is the smallest subgroup that contains $H$ and $N$. So all subgroups with the same $HN$ look alike from below.
+
+::live grp-homs/quotient-drawing
 
 :::recall guess
 The subgroups above $N$ are met again, each exactly once and in the same arrangement. Of the others only $HN$ is left. Did you expect that something would be left?

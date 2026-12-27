@@ -67,11 +67,6 @@ With three hours the committees can meet, for example at the hours $1, 2, 1, 2, 
 
 This is a [homomorphism](/read/dev.comb.graphs.maps.same-graph) of graphs, and from now on a *map* between graphs always means a homomorphism. We did not have to invent colourings. They were there before, among the maps. Let $K_q$ be the complete graph with the vertices $1, \dots, q$. Let $G$ be a graph with at least one vertex. The least number of colours with which $G$ can be coloured is called the *chromatic number* $\chi(G)$. A *clique* is a set of vertices of which any two are neighbours, and $\omega(G)$ is the size of a largest one.
 
-:::aloud
-$\chi(G)$ | chi of G
-$\omega(G)$ | omega of G
-:::
-
 :::atom comb.walks.colour-map | A colouring is a map to a complete graph
 Let $G$ and $H$ be finite graphs with at least one vertex.
 

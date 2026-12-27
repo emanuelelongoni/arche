@@ -18,12 +18,6 @@ assumes:
 
 Here are two groups. The first consists of the $2 \times 2$ matrices with determinant $1$ over the field $\mathbb{F}_7$ of the residues modulo $7$, where we do not distinguish $A$ from $-A$. It is called $PSL_2(\mathbb{F}_7)$. The second consists of all invertible $3 \times 3$ matrices over $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$. It is called $GL_3(\mathbb{F}_2)$.
 
-:::aloud
-$PSL_2(\mathbb{F}_7)$ | P S L two, over F seven
-$GL_3(\mathbb{F}_2)$ | G L three, over F two
-$\pm A$ | plus or minus A
-:::
-
 :::pause
 How many elements has each?
 +++

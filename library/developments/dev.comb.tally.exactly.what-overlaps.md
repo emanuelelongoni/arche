@@ -26,11 +26,6 @@ For two sets there is no difficulty. If one adds the sizes, the common elements 
 
 $$|A \cup B| = |A| + |B| - |A \cap B| .$$
 
-:::aloud
-$A \cup B$ | A union B
-$A \cap B$ | A intersection B
-:::
-
 Now take three sets with two elements each, and let any two of them have exactly one element in common. How many elements are there altogether? Draw each set as a line that joins its two points. Somebody draws a triangle and says *three*. Somebody else draws a star and says *four*. [Both are right][^lines].
 
 [^lines]: ![lines]

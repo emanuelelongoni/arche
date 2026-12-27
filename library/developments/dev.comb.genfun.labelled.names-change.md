@@ -64,11 +64,6 @@ Let $F$ and $G$ be the exponential series of two kinds of structures.
 
 The first part we have just calculated. For the second, the derivative of $f_n\frac{X^n}{n!}$ is $f_n\frac{X^{n-1}}{(n-1)!}$ for $n \ge 1$. The factorial swallows the exponent, and the numbers $f_n$ move one place down.
 
-:::aloud
-$F'$ | F prime
-$\exp(X)$ | the exponential of X
-:::
-
 The two rooms now read $\exp(X) \cdot \exp(X) = \exp(2X)$, where $\exp(cX)$ is the series $\sum c^n\frac{X^n}{n!}$ for every number $c$. With $a$ green and $b$ white rooms one gets $\exp(aX) \cdot \exp(bX) = \exp((a + b)X)$. For whole numbers the law of the exponential function says no more than this: each person chooses a room.
 
 ::drills share

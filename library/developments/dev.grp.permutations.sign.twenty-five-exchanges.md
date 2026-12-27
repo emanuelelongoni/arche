@@ -31,10 +31,6 @@ An *exchange* of two points $a$ and $b$ is the cycle $(a\,b)$. Its usual name is
 
 $$(1\,2\,3) = (1\,3)(1\,2) .$$
 
-:::aloud
-$(1\,2\,3) = (1\,3)(1\,2)$ | one, two, three is one, three, times one, two
-:::
-
 [^recall]: Every permutation of finitely many points is a [product of disjoint cycles](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles), in one way only up to the order of the cycles. In a product the factor on the right acts first. When we count cycles, a point that stays where it is counts as a cycle of length $1$.
 
 Follow the points. $1$ goes to $2$, and the other factor leaves $2$ alone. $2$ goes to $1$ and then to $3$. And $3$ waits until the last step, which sends it to $1$. A longer cycle goes in the same way: in the first product below the points $a_2, \dots, a_{k-1}$ come to $a_1$ one after the other and go on, and $a_k$ comes last and stays, and in the second product $a_k$ is handed down, step by step, to $a_1$.
@@ -97,11 +93,6 @@ A permutation is called *even* if it is a product of an even number of exchanges
 We have just seen how to find it. If $\sigma$ is a permutation of $n$ points with $c$ cycles, then
 
 $$\operatorname{sgn}(\sigma) = (-1)^{n - c} .$$
-
-:::aloud
-$\operatorname{sgn}(\sigma)$ | the sign of sigma
-$(-1)^{n-c}$ | minus one, to the n minus c
-:::
 
 A single cycle of length $k$ is a product of $k - 1$ exchanges. So here the words are against us: a cycle of *even* length is an *odd* permutation. And the sign does not depend on how the points are numbered, for the number of cycles does not.
 

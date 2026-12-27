@@ -38,11 +38,6 @@ If one reverses all answers, one gets the *complement* of the graph. It has the 
 
 Some graphs have names. In the *complete graph* $K_n$ there are $n$ vertices, and any two of them are neighbours. The *path* $P_n$ has the vertices $1, \dots, n$ and the edges $12, 23, \dots$ up to $n$. For $n \ge 3$ the *cycle* $C_n$ has the edge $n1$ in addition. A set of vertices is a *clique* if any two of them are neighbours, and it is *independent* if no two are.
 
-:::aloud
-$K_n$ | K n
-$d(x)$ | d of x: the degree of x
-:::
-
 ::drills answers
 
 ## A matching that respects the answers

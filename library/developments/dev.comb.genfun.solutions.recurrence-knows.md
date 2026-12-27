@@ -59,12 +59,6 @@ $$\lambda^2 = \lambda + 1 .$$
 
 It has two solutions, $\varphi = \frac{1 + \sqrt5}2$ and $\psi = \frac{1 - \sqrt5}2 = -0.618\ldots$ *Here the irrational number enters.* Nobody has put it in. $\varphi$ and $\psi$ are the ratios of the only geometric sequences that obey the rule.
 
-:::aloud
-$\varphi$ | phi
-$\psi$ | psi
-$\lambda$ | lambda
-:::
-
 These two solutions begin with $(1, \varphi)$ and $(1, \psi)$. In the plane of the initial values these are [two different directions][^plane]. So every pair can be composed of them in exactly one way:
 
 $$(a_0, a_1) = u\,(1, \varphi) + v\,(1, \psi) .$$

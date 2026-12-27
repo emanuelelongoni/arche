@@ -52,11 +52,6 @@ $42 = 2 \cdot 3 \cdot 7$, and one can choose among several pairs. For instance $
 
 Is there a third way? If not, the answer to our question is known. It can be said with one number. Let $\varphi(n)$ be the number of the residues modulo $n$ that have no common divisor with $n$ except $1$. If $p^a$ is the highest power of the prime $p$ that divides $n$, then $p$ contributes the factor $p^{a-1}(p - 1)$ to $\varphi(n)$. It is known that $\varphi(n)$ is the product of these factors.
 
-:::aloud
-$\varphi(n)$ | phi of n
-$C_p \times C_{n/p}$ | C p times C n over p
-:::
-
 :::atom grp.classification.cyclic-orders | The orders with one group
 For $n \ge 1$ the following three statements say the same.
 

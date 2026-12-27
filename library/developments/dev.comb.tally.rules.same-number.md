@@ -78,11 +78,6 @@ The first sentence is what we have just seen. For the second, let every place be
 
 Now we may speak of *the* number of elements of a finite set $X$. We write it $|X|$. And two finite sets have the same number of elements exactly when they can be matched: a matching carries a count of one to a count of the other, and two counts up to the same $n$ give a matching.
 
-:::aloud
-$|X|$ | the number of elements of X
-$A \cup B$ | A union B
-:::
-
 :::recall guess
 This is what you answered before the proof. Does it say why, or does it only say that it is so?
 :::

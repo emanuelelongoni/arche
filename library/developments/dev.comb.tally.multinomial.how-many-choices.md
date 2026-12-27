@@ -60,11 +60,6 @@ $X$ has $2^n$ subsets.
 
 If $k > n$, one of the factors is $0$, and indeed there is no arrangement. The subsets are words in disguise. Go through the elements of $X$ one after another, and write $1$ if the element belongs to the subset and $0$ if it does not. So a subset is a [word of length $n$][^bits] written with the letters $0$ and $1$.
 
-:::aloud
-$n!$ | n factorial
-$n^k$ | n to the k
-:::
-
 [^bits]: ![bits]
   The eight subsets of a set with three elements, as words. A full dot is an element of the subset. One can also [calculate with them](/atom/x.grp.order.sets-families-multisets.17), as with vectors whose entries are $0$ and $1$, where $1 + 1 = 0$.
 

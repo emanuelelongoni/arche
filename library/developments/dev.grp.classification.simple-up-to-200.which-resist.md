@@ -39,10 +39,6 @@ $$56,\ 60,\ 105,\ 120,\ 132,\ 144,\ 168,\ 180 .$$
 
 There is a simple group with $60$ elements, namely $A_5$, and one with $168$. The second, for which this is known but not shown here, is $PSL_2(\mathbb{F}_7)$, the group of the $2 \times 2$ matrices of determinant $1$ over the residues modulo $7$, where $A$ and $-A$ count as the same ([[grp.zoo.psl2-f7-classes-and-simplicity]]).
 
-:::aloud
-$PSL_2(\mathbb{F}_7)$ | P S L two over F seven
-:::
-
 :::write guess short | A guess
 What about the other six? Which of them do you expect to be easy to exclude, and which hard? Look at the primes and their powers.
 :::

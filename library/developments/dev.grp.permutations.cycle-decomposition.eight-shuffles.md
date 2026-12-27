@@ -46,12 +46,6 @@ $$x, \quad \sigma(x), \quad \sigma^2(x), \quad \sigma^3(x), \quad \dots$$
 
 We call this the *journey* of $x$. Two journeys count as the same if they visit the same points.
 
-:::aloud
-$\sigma(x)$ | sigma of x
-$\sigma^2(x)$ | sigma squared of x
-$\sigma^{k-1}(x)$ | sigma to the k minus one, of x
-:::
-
 [^undone]: Every point is the image of exactly one point. We write $\sigma\tau$ for first $\tau$, then $\sigma$, as [with all maps](/read/dev.grp.foundations.units-of-a-monoid.undo). So $\sigma^3$ means: do $\sigma$ three times. The permutations of $X$ form a group. Its identity $e$ leaves every point alone.
 
 There are only finitely many places, so sooner or later the journey comes to a point where it has been before.
@@ -80,11 +74,6 @@ And two journeys that share a point visit the same points. For whoever stands on
 ## A name for each circle
 
 The permutation that sends $1$ to $2$, $2$ to $4$ and $4$ to $1$, and leaves all other points alone, is written $(1\,2\,4)$.
-
-:::aloud
-$(1\,2\,4)$ | the cycle one, two, four
-$\sigma = (1\,2\,4)(3\,6\,5)$ | sigma is one, two, four, times three, six, five
-:::
 
 :::atom grp.permutations.cycle | Cycles
 Let $a_1, \dots, a_k$ be different points, $k \ge 2$. The *cycle* $(a_1\,a_2\,\dots\,a_k)$ sends each of these points to the next one in the list and $a_k$ to $a_1$. It leaves every other point alone. Its *length* is $k$. Two cycles are *disjoint* if no point occurs in both.

@@ -33,11 +33,6 @@ Take the five chairs. How can the persons on the chairs $2$ and $3$ exchange? No
 
 $$r\,s\,r^{-1} = (2\,3) .$$
 
-:::aloud
-$r\,s\,r^{-1}$ | r s r inverse
-$r^{-1}$ | r inverse
-:::
-
 [^write]: A move sends each chair to the chair on which its person sits afterwards. In a product the factor on the right acts first.
 
 This is an old friend. [Conjugating by $r$ renames the points][^rename]: the exchange of $1$ and $2$ becomes the exchange of $r(1)$ and $r(2)$. Go on in the same way:

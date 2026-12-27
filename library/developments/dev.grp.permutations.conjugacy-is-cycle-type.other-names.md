@@ -41,10 +41,6 @@ To find what $\rho$ does with a number of Clara's, translate it back into Anna's
 
 $$\rho = \sigma\tau\sigma^{-1} .$$
 
-:::aloud
-$\rho = \sigma\tau\sigma^{-1}$ | rho is sigma tau sigma inverse
-:::
-
 In any group one says that $\tau$ and $\rho$ are *conjugate* if there is an element $\sigma$ of the group with $\rho = \sigma\tau\sigma^{-1}$. In the group of *all* permutations of the points this only means: the same thing, seen by somebody with other names.
 
 And now the calculation costs nothing. If Anna writes that $a_1$ goes to $a_2$, Clara writes that $\sigma(a_1)$ goes to $\sigma(a_2)$.
@@ -130,11 +126,6 @@ $$\frac{n!}{z}, \qquad z = 1^{m_1}m_1! \cdot 2^{m_2}m_2! \cdots n^{m_n}m_n! \,.$
 :::
 
 Here $0! = 1$, so lengths that do not occur contribute nothing. For the shape of our shuffle $z = 1^2 \cdot 2! \cdot 3^2 \cdot 2! = 36$. So $8!/36 = 1120$ permutations of the eight places have it.
-
-:::aloud
-$n!$ | n factorial
-$2^{m_2}m_2!$ | two to the m two, times m two factorial
-:::
 
 ## Renamings that nobody notices
 

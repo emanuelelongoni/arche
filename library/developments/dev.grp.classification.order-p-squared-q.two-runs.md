@@ -98,7 +98,6 @@ $$nh \cdot n'h' = n\,(hn'h^{-1}) \cdot hh'.$$
 So $G$ is known as soon as we know $N$, $H$ and what conjugation by $h$ does on $N$. Conjugation gives a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ into the group of the automorphisms of $N$, with $\varphi(h)(n) = hnh^{-1}$. One writes $G = N \rtimes_\varphi H$, a *semidirect product*. Any homomorphism $\varphi$ gives such a group.
 
 :::aloud
-$\operatorname{Aut}(N)$ | Aut N, the automorphisms of N
 $N \rtimes_\varphi H$ | N semidirect H, by phi
 :::
 

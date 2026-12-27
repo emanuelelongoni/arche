@@ -41,11 +41,6 @@ Each of the two wishes alone can be fulfilled. Why do they not go together? Whic
 For all $x$, $y$, $z$ one needs
 $$x \cdot f(y, z) + f(x, yz) = f(x, y) + f(xy, z) .$$
 
-:::aloud
-$x \cdot f(y, z)$ | x acting on f of y, z
-$f(xy, z)$ | f of the product x y, and z
-:::
-
 :::pause
 Write $m$ for $f(t, t)$, and take $x = y = z = t$. What does the equation say if $t$ turns the sign? For which $m$ does it hold modulo $3$, and for which modulo $4$?
 +++

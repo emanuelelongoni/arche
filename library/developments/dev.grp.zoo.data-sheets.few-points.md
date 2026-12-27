@@ -18,11 +18,6 @@ assumes:
 
 Take the maps $x \mapsto cx + k$ of the residues modulo $5$, where $c$ is not $0$. There are four choices for $c$ and five for $k$. Different choices give different maps, since $k$ is the value at $0$ and $c + k$ the value at $1$. So there are twenty maps. If one does two of them, one after the other, or undoes one, one gets such a map again. So they form a group, which is called $F_{20}$. We call $c$ the *factor* of the map.
 
-:::aloud
-$x \mapsto cx + k$ | x goes to c x plus k
-$F_{20}$ | F twenty
-:::
-
 :::pause
 Which of these maps leave no point where it is? How many points do the others leave in their place?
 +++
@@ -99,10 +94,6 @@ We have seen all entries but one. An element of the centre forms a class of its 
 ## A second sheet
 
 Now take the residues modulo $7$ and the maps $x \mapsto cx + k$ in which $c$ is $1$, $2$ or $4$. As $2 \cdot 2 = 4$, $2 \cdot 4 = 1$ and $4 \cdot 4 = 2$ modulo $7$, they form a group. It has $21$ elements, and its usual name is $C_7 \rtimes C_3$. Here $C_7$ and $C_3$ are cyclic groups with seven and three elements. For now, read the sign only as a name.
-
-:::aloud
-$C_7 \rtimes C_3$ | C seven, semidirect product with C three
-:::
 
 :::pause
 Fill in its sheet: the orders, the classes, the centre, the normal subgroups and the subgroups of order $3$. One thing is new. Which of the maps $t_k$ are conjugate?

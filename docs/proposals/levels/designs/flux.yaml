@@ -8,6 +8,7 @@ readings:
   - id: when-does-way-matter
     question: When does the work depend on the way?
     role: spine
+    exists: dev.ana.flux.work.round-the-lake
     answer: >-
       For a continuous field on an open region in one piece it does not if the arrows are the slope of a hill, and only then. Then every closed walk brings the work 0, and one can build the hill by walking. To look at each small piece is not enough: round a hole the pieces can all be right and the whole wrong.
     opening: >-
@@ -32,6 +33,7 @@ readings:
   - id: what-loop-surrounds
     question: What does a walk round a field know about its inside?
     role: spine
+    exists: dev.ana.flux.green.the-wheel-knows
     answer: >-
       Its area, for one thing. Walk once round a border that does not cross itself, with the inside on your left. If a field is smooth on the border and in all of the inside, the work is the sum of all the small circulations inside, because along every inner line two neighbours cancel. For a field whose curl is 1 everywhere this sum is the area. A planimeter uses this and measures an area by running along its border.
     opening: >-
@@ -42,23 +44,19 @@ readings:
       - explain a planimeter, and say where it may stand
     needs:
       flux/when-does-way-matter: Work along a path.
-    atoms: [ana.forms.green]
+    atoms: [ana.flux.green, ana.flux.planimeter]
+    shows:
+      proofs: [ana.flux.green.proof, ana.flux.planimeter.proof]
     leads:
       flux/what-closed-surface-counts: The same one dimension higher.
       cohomology/what-can-integrals-differential-forms: One theorem for all dimensions.
-    missing:
-      - kind: statement
-        what: Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region
-        why: The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake.
-      - kind: example
-        what: The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line
-        why: The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor.
     note: >-
-      The reader can build a crude planimeter, the hatchet planimeter of Prytz, from a bent wire. It measures only approximately, so say how well. The field of the hole in the reading before has curl 0 wherever it is defined and still work round the circle, so the condition on the inside must be said with the theorem.
+      The hatchet planimeter of Prytz, a bent wire, is left out: how exact it is has not been found in a source. The field of the hole in the reading before has curl 0 wherever it is defined and still work round the circle, so the condition on the inside must be said with the theorem.
 
   - id: what-closed-surface-counts
     question: Why does the Earth pull as if it were a point?
     role: spine
+    exists: dev.ana.flux.shell.apple-and-earth
     answer: >-
       Because the pull that passes through a sphere depends only on the mass inside, and because all directions are alike, if the Earth is made of even shells round one centre. At each distance from the centre only the mass that is nearer to it counts, as if it sat at the centre. Outside that is the whole mass. In the empty inside of an even hollow ball there is no pull at all, and in a mine only the ball below counts.
     opening: >-
@@ -82,10 +80,11 @@ readings:
   - id: what-light-is-made-of
     question: How do four laws about edges give a wave?
     role: spine
+    exists: dev.ana.flux.light.two-measurements
     answer: >-
       Each of Maxwell's laws says what a surface or a loop counts. In a region without charges and without currents the curl of each of the two fields gives the rate of change of the other, and each component obeys the equation of a wave. The speed in it is fixed by two numbers that are measured on a table with charges and currents, and it is the speed of light.
     opening: >-
-      In 1862 one could measure the force between charges and the force between wires with a current. Two numbers, found with things that do not shine. Maxwell calculated a speed from them, and it was the speed of light. How can two numbers from a table know anything about light?
+      In 1857 Weber and Kohlrausch published how many units of charge, measured by the force between resting charges, make one unit measured by the force of a current. This ratio is a speed. Maxwell compared it in 1862 with the speed of light, and the two agreed within one and a half percent. How can a jar and a coil know anything about light?
     able:
       - read each of the four laws as a statement about an edge
       - derive the equation of a wave where there are neither charges nor currents
@@ -93,16 +92,11 @@ readings:
     needs:
       flux/what-closed-surface-counts: The flux through a closed surface.
       flux/what-loop-surrounds: The work round a loop.
-    atoms: [ana.forms.maxwell]
+    atoms: [ana.forms.maxwell, ana.flux.edges, ana.flux.wave]
+    shows:
+      proofs: [ana.flux.edges.proof, ana.flux.wave.proof]
     leads:
       relativity/why-velocities-not-add: These equations have one speed in them, and no observer to whom it belongs.
       gauge/what-parallel-transport-measure: The same field as a curvature.
-    missing:
-      - kind: statement
-        what: Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀)
-        why: The library holds Maxwell's equations as forms with all constants 1, without the wave.
-      - kind: statement
-        what: For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it
-        why: The page reads the laws as statements about edges, and the library has only the differential form.
     note: >-
-      The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. If a loop moves, as a growing circle in a constant magnetic field, the law for it needs a further term. So keep the surfaces fixed. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
+      The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. If a loop moves, as a growing circle in a constant magnetic field, the law for it needs a further term. So keep the surfaces fixed. The numbers are read in Maxwell's *On Physical Lines of Force*, part III, 1862: 310 740 kilometres in a second from Weber and Kohlrausch, 314 858 from Fizeau's light in air.

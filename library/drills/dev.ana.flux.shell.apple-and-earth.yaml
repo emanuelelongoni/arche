@@ -1,0 +1,128 @@
+owner: dev.ana.flux.shell.apple-and-earth
+piles:
+- name: count
+  title: Counting through a sphere
+  show: 3
+  place: after the pull of even shells
+  note: '*What is inside, and nothing else.* A closed sphere counts the mass in it. To get the pull at a place one must
+    also know that all directions are alike.'
+  items:
+  - id: dev.ana.flux.shell.apple-and-earth/distances
+    marks: {purpose: outside-like-a-point, capability: apply, about: [ana.flux.shell], needs: [], world: planet, load: 1,
+      belief: The pull falls with the square of the height above the ground.}
+    form: numbers
+    question: A planet consists of even shells round one centre. On its surface, at the distance $R$ from the centre, the
+      pull is $36$ in some unit. How large is it at these distances from the centre?
+    rows:
+    - at $2R$
+    - at $3R$
+    - at the height $5R$ above the ground
+    answer:
+    - 9
+    - 4
+    - 1
+    explanation: 'Outside, the pull falls with the square of the distance from the *centre*: $\frac{36}4$, $\frac{36}9$
+      and $\frac{36}{36}$. The last place is $5R$ above the ground, so at $6R$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.shell.apple-and-earth/flux-of-stones
+    marks: {purpose: flux-counts-inside, capability: apply, about: [ana.forms.divergence], needs: [], world: stones, load: 1,
+      belief: A stone near the surface of the sphere counts more than one in the middle.}
+    form: numbers
+    question: The pull of every stone falls with the square of the distance. The flux into a sphere round a stone of the
+      mass $1$ is $4\pi G$. How many times $4\pi G$ is the flux into a sphere in these cases?
+    rows:
+    - one stone of the mass $3$ inside, but not in the middle
+    - one stone of the mass $7$ outside
+    - stones of the masses $1$ and $4$ inside and one of the mass $9$ outside
+    answer:
+    - 3
+    - 0
+    - 5
+    explanation: The flux counts the mass inside, wherever it lies. A stone outside adds nothing, for what comes in goes
+      out again.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.shell.apple-and-earth/needs-symmetry
+    marks: {purpose: counting-is-a-sum, capability: explain, about: [ana.flux.shell], needs: [], world: any body, load: 2,
+      belief: 'If the flux into a sphere is 0, there is no pull on it.'}
+    form: choice
+    question: For every sphere the flux inwards is $4\pi G$ times the mass inside. From this alone, without any symmetry,
+      which statement about the pull follows?
+    options:
+    - If a sphere has no mass inside, there is no pull on it.
+    - If a sphere has no mass inside, the flux through it is $0$.
+    - The pull on a sphere has the same size everywhere.
+    - The pull at each place is directed to the centre of mass.
+    answer: 1
+    explanation: 'The law speaks of a sum over the whole sphere. Where no mass is inside, the sum is $0$, but the pull at
+      single places need not be: near a mountain far outside of the sphere there is a pull everywhere on it, coming in on
+      one side and going out on the other.'
+    lean:
+      scope: To be written.
+      status: open
+- name: mine
+  title: Below the ground
+  show: 3
+  place: after the way down
+  note: '*You are in the hollow of all that is above.* Two things change on the way down: the ball below you gets smaller,
+    and you get nearer to its centre.'
+  items:
+  - id: dev.ana.flux.shell.apple-and-earth/even-ball
+    marks: {purpose: pull-in-even-ball, capability: apply, about: [ana.flux.shell], needs: [], world: even ball, load: 1,
+      belief: Nearer to the centre the pull is always stronger.}
+    form: numbers
+    question: A ball has the same density everywhere and the radius $R$. On its surface the pull is $12$ in some unit.
+    rows:
+    - at the distance $\frac R2$ from the centre
+    - at the distance $\frac R3$ from the centre
+    - at the centre
+    answer:
+    - 6
+    - 4
+    - 0
+    explanation: The mass below is in proportion to $r^3$, and it pulls with $\frac1{r^2}$, so the pull is in proportion
+      to $r$. Half way to the centre it is $6$, at $\frac R3$ from the centre $4$, and at the centre $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.shell.apple-and-earth/grows-down
+    marks: {purpose: two-thirds, capability: apply, about: [ana.flux.shell], needs: [], world: planet, load: 2, belief: It
+        is enough that the planet is denser further down.}
+    form: choice
+    many: true
+    question: A planet consists of even shells. Below a certain place, the mean density of all that lies deeper is $6$ grams
+      in a cubic centimetre. For which densities of the rock at this place does the pull grow, if one goes a little further
+      down?
+    options:
+    - $2.5$
+    - $3.5$
+    - $5$
+    - $6$
+    answer:
+    - 0
+    - 1
+    explanation: The pull grows downwards exactly if the density there is less than two thirds of the mean density below,
+      so less than $4$. For $5$ the planet is still denser inside than at this place, and yet the pull gets weaker.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.shell.apple-and-earth/hollow-places
+    marks: {purpose: nothing-in-the-hollow, capability: recognise, about: [ana.flux.shell], needs: [], world: hollow ball,
+      load: 1, belief: The nearer wall wins.}
+    form: choice
+    question: An empty even hollow ball floats alone in space. In its wall the density depends only on the distance from
+      the centre. A small stone is let go at rest inside, close to the wall. What does it do?
+    options:
+    - It moves to the near wall.
+    - It moves to the centre and stays there.
+    - It swings to and fro through the centre.
+    - It stays where it is.
+    answer: 3
+    explanation: There is no pull at any place in the hollow, so the stone stays where it is. The near part of the wall
+      pulls more strongly for each piece, but the far part is larger, and for the square of the distance the two are equal.
+    lean:
+      scope: To be written.
+      status: open

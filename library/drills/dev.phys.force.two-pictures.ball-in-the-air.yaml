@@ -1,0 +1,127 @@
+owner: dev.phys.force.two-pictures.ball-in-the-air
+piles:
+- name: states
+  title: Places and velocities
+  show: 3
+  place: after the plane of states
+  note: '*A point that tells where it goes.* To the right is the place, upwards the velocity. Above the line of rest everything
+    moves to the right, below it to the left.'
+  items:
+  - id: dev.phys.force.two-pictures.ball-in-the-air/read-the-plane
+    marks: {purpose: read-a-state, capability: read, about: [ana.contract.picard], needs: [], world: spring, load: 1, belief: A
+        negative acceleration always means that the body gets slower.}
+    form: choice
+    question: In the plane of states the place $x$ is drawn to the right and the velocity $v$ upwards. A body obeys $x''
+      = -x$. At one moment its state is $(1, -1)$. What does the body do just then?
+    options:
+    - It moves to the left and gets slower.
+    - It moves to the left and gets faster.
+    - It moves to the right and gets slower.
+    - It moves to the right and gets faster.
+    answer: 1
+    explanation: $x' = v = -1$, so it moves to the left. $v' = -x = -1$, so the velocity becomes more negative and the body
+      gets faster. It is moving back to the middle.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.phys.force.two-pictures.ball-in-the-air/crossing
+    marks: {purpose: when-paths-cross, capability: recognise, about: [ana.contract.picard], needs: [], world: four laws,
+      load: 3, belief: 'Paths of motions never cross, whatever the law.'}
+    form: choice
+    many: true
+    question: Two paths in the plane of place and velocity cross at a point, and they are not pieces of one path. Both belong
+      to motions under one law $x'' = f(\dots)$. For which laws is this possible?
+    options:
+    - $x'' = -x$
+    - $x'' = t$
+    - $x'' = -g - x'$ with a constant $g$
+    - $x'' = 12\sqrt{|x|}$
+    answer:
+    - 1
+    - 3
+    explanation: If the law depends on place and velocity alone and is nowhere too steep, a state has one path. For $x''
+      = t$ the time belongs to the state, and paths cross. For $x'' = 12\sqrt{|x|}$ the state $(0, 0)$ has both the rest
+      and $x = t^4$. The laws $x'' = -x$ and $x'' = -g - x'$ allow no crossing.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.phys.force.two-pictures.ball-in-the-air/numbers-for-a-state
+    marks: {purpose: count-the-state, capability: apply, about: [ana.contract.picard], needs: [], world: counting, load: 1,
+      belief: It is enough to know all places.}
+    form: numbers
+    question: The forces on some bodies are known at every time as soon as all places and velocities are known, and nowhere
+      too steep. Each body counts as a point. How many numbers at one moment fix the motion?
+    rows:
+    - a bead on a straight wire
+    - one ball in space
+    - two balls in space
+    answer:
+    - 2
+    - 6
+    - 12
+    explanation: For each direction in which a body can move, one number for the place and one for the velocity. A bead
+      on a wire has one direction, a ball in space three, two balls six.
+    lean:
+      scope: To be written.
+      status: open
+- name: pictures
+  title: Data at two times
+  show: 3
+  place: after the two photographs
+  note: '*Two ends are not a beginning.* Look where all motions with the same first place are at the time of the second
+    picture. Do they fill the line, or do they meet?'
+  items:
+  - id: dev.phys.force.two-pictures.ball-in-the-air/spring-second-picture
+    marks: {purpose: meeting-again, capability: apply, about: [phys.force.false-two-pictures], needs: [], world: spring,
+      load: 2, belief: 'Two pictures always fix the velocity, if they are taken at different times.'}
+    form: choice
+    many: true
+    question: A body on a spring without friction, $x'' = -\omega^2x$, needs $4$ seconds for a full turn. A picture shows
+      it at $x = 3$. A second picture is taken $T$ seconds later. For which $T$ does the second picture, whatever it shows,
+      never fix the motion?
+    options:
+    - $T = 1$
+    - $T = 2$
+    - $T = 5$
+    - $T = 6$
+    answer:
+    - 1
+    - 3
+    explanation: After a multiple of $2$ seconds, half a turn, the place is $3$ or $-3$ whatever the velocity was. So the
+      second picture tells nothing new about the velocity. For $T = 1$ and $T = 5$ the place is $\frac{v_0}\omega$, and
+      it tells the velocity.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.phys.force.two-pictures.ball-in-the-air/ball-velocity
+    marks: {purpose: velocity-from-two-places, capability: apply, about: [phys.force.false-two-pictures], needs: [], world: ball,
+      load: 2, belief: A ball that is at the same place in two pictures has rested in between.}
+    form: numbers
+    question: A ball falls freely, with $x'' = -10$ in metres and seconds. The height is $x$. At the time $0$ it is at $2$
+      metres, and at the time $1$ again at $2$ metres.
+    rows:
+    - its velocity at the time $0$
+    - its velocity at the time $\frac12$
+    - its greatest height
+    answer:
+    - 5
+    - 0
+    - 13/4
+    explanation: $2 + v_0 - 5 = 2$ gives $v_0 = 5$. The velocity $5 - 10t$ is $0$ at the time $\frac12$, half way between
+      the two pictures. The height is then $2 + \frac52 - \frac54 = \frac{13}4$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.phys.force.two-pictures.ball-in-the-air/one-motion
+    marks: {purpose: meeting-again, capability: reconstruct, about: [phys.force.false-two-pictures], needs: [], world: hilltop,
+      load: 3, belief: For no law except free fall do two places fix the motion.}
+    form: yesno
+    question: 'For the law $x'''' = x$ and any two places $x_1, x_2$ and any time $T > 0$: is there always exactly one motion
+      with $x(0) = x_1$ and $x(T) = x_2$?'
+    answer: true
+    explanation: The motions are $x = \alpha e^t + \beta e^{-t}$. The two conditions are $\alpha + \beta = x_1$ and $\alpha
+      e^T + \beta e^{-T} = x_2$. Since $e^T \ne e^{-T}$, exactly one pair $\alpha, \beta$ satisfies them. Here different
+      motions from one place run apart and never meet again.
+    lean:
+      scope: To be written.
+      status: open

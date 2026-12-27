@@ -1,0 +1,128 @@
+owner: dev.ana.flux.green.the-wheel-knows
+piles:
+- name: squares
+  title: Border and inside
+  show: 3
+  place: after the coloured squares
+  note: '*What is left when neighbours cancel.* Go round with the inside on your left. A field with an even curl then counts
+    the area inside, however crooked the border is.'
+  items:
+  - id: dev.ana.flux.green.the-wheel-knows/work-from-area
+    marks: {purpose: work-from-curl, capability: apply, about: [ana.flux.green], needs: [], world: area ten, load: 1, belief: One
+        must know the shape of the region.}
+    form: numbers
+    question: A walk goes once along the border of a region of the area $10$, without crossing itself, with the inside on
+      the left. The border consists of finitely many smooth pieces. How large is the work of these fields?
+    rows:
+    - $(0, x)$
+    - $(2y, 0)$
+    - $(x^2, y^2)$
+    answer:
+    - 10
+    - -20
+    - 0
+    explanation: The work is the integral of the curl $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ over
+      the inside. The curls are $1$, $-2$ and $0$ everywhere, so $10$, $-20$ and $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.green.the-wheel-knows/island-in-the-field
+    marks: {purpose: in-order-inside, capability: recognise, about: [ana.flux.green], needs: [], world: disc, load: 2, belief: It
+        is enough that the field is in order along the walk.}
+    form: choice
+    question: The curl of a field is $0$ at every place where the field is defined, and it has continuous first derivatives
+      there. A walk runs once round a disc, along its border. When is it certain that the work is $0$?
+    options:
+    - if the field is defined on the circle and near it
+    - if the field is defined on an open set that contains the disc and its border
+    - always
+    - if the field is defined at the centre and on the circle
+    answer: 1
+    explanation: The theorem adds up the curl over the *inside*. So the field must be defined, with continuous derivatives,
+      on an open set that contains the whole disc and its border. The whirl $\frac{(-y, x)}{x^2 + y^2}$ is in order on the
+      unit circle and near it, and its work there is $2\pi$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.green.the-wheel-knows/two-pieces
+    marks: {purpose: neighbours-cancel, capability: apply, about: [ana.flux.green], needs: [], world: two squares, load: 1,
+      belief: The common side counts twice.}
+    form: numbers
+    question: Two squares of the side $1$ lie side by side and have one side in common. Round the first one, with its inside
+      on the left, the work of a continuous field is $5$, round the second one, also with its inside on the left, it is
+      $-2$.
+    rows:
+    - the work round the rectangle of both, with its inside on the left
+    - the same with its inside on the right
+    answer:
+    - 3
+    - -3
+    explanation: The common side is walked once in each direction and cancels, so round the rectangle of both the work is
+      $5 - 2 = 3$. Walked the other way round it changes its sign.
+    lean:
+      scope: To be written.
+      status: open
+- name: wheel
+  title: Rod and wheel
+  show: 3
+  place: after the planimeter
+  note: '*Only sideways counts.* The wheel turns when its place moves across the rod. When the rod moves along itself, the
+    wheel slides and tells nothing.'
+  items:
+  - id: dev.ana.flux.green.the-wheel-knows/read-the-wheel
+    marks: {purpose: rod-times-travel, capability: apply, about: [ana.flux.planimeter], needs: [], world: map, load: 2,
+      belief: Areas on a map grow with the scale and not with its square.}
+    form: numbers
+    question: The rod of a polar planimeter is $20$ centimetres long. The pole lies outside of the lake on the map, and
+      the pin has run once round the shore with the lake on its left. The wheel has travelled $3$ centimetres in all. One
+      centimetre on the map is $2$ kilometres.
+    rows:
+    - the area on the map in square centimetres
+    - the area of the lake in square kilometres
+    answer:
+    - 60
+    - 240
+    explanation: The area on the map is the length of the rod times the travel, $20\cdot3 = 60$ square centimetres. One
+      square centimetre on the map is $2\cdot2 = 4$ square kilometres, so $240$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.green.the-wheel-knows/what-changes
+    marks: {purpose: what-the-wheel-ignores, capability: explain, about: [ana.flux.planimeter], needs: [], world: planimeter,
+      load: 3, belief: The wheel has to sit at the elbow.}
+    form: choice
+    many: true
+    question: A planimeter with the pole outside of the lake is led once round the shore. Arm and rod are never in one line.
+      What may be changed without changing the travel of the wheel at the end?
+    options:
+    - the place of the pole, still outside of the lake
+    - the length of the arm
+    - the length of the rod
+    - the place of the wheel along the rod
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The area is the length of the rod times the travel. So the travel does not depend on the place of the pole,
+      as long as it is outside and the pin can get round. The same holds for the length of the arm and for the place of
+      the wheel along the rod, since the turning adds up to $0$. Only the length of the rod counts.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.green.the-wheel-knows/backwards
+    marks: {purpose: rod-times-travel, capability: explain, about: [ana.flux.planimeter], needs: [], world: wrong way, load: 1,
+      belief: 'The wheel shows the same number, because the lake is the same.'}
+    form: choice
+    question: The pole of a planimeter lies outside of a lake. Somebody leads the pin once round it with the lake on the
+      right instead of on the left. What does the wheel show, compared with the right way?
+    options:
+    - the same travel
+    - the same travel in the other direction
+    - no travel at all
+    - the travel for the area outside
+    answer: 1
+    explanation: Every small movement is made in the opposite direction, so the wheel rolls back by the same amount. A sum
+      over the border changes its sign if the border is run through the other way.
+    lean:
+      scope: To be written.
+      status: open

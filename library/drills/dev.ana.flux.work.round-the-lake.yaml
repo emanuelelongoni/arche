@@ -1,0 +1,138 @@
+owner: dev.ana.flux.work.round-the-lake
+piles:
+- name: hill
+  title: Is there a hill?
+  show: 3
+  place: after the walks through the wind
+  note: '*Only the part along the step counts.* If the arrows are the slope of a hill, look at the two ends and forget the
+    way. If you do not know, try a closed way.'
+  items:
+  - id: dev.ana.flux.work.round-the-lake/work-on-ways
+    marks: {purpose: ends-decide, capability: apply, about: [ana.flux.work], needs: [], world: one hill, load: 1, belief: A
+        longer way costs more work in every field.}
+    form: numbers
+    question: Let $f(x, y) = x^2 + 3y$, and let $F$ be the slope of $f$, that is $F = (2x, 3)$. How large is the work of
+      $F$ along these ways?
+    rows:
+    - straight from $(0, 0)$ to $(2, 1)$
+    - from $(0, 0)$ along the $x$-axis to $(2, 0)$, then straight to $(2, 1)$
+    - once round the square with the corners $(0, 0), (1, 0), (1, 1), (0, 1)$
+    answer:
+    - 7
+    - 7
+    - 0
+    explanation: The work is $f$ at the end minus $f$ at the beginning. From $(0, 0)$ to $(2, 1)$ this is $4 + 3 = 7$ on
+      every way. Round a closed way it is $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.work.round-the-lake/equivalent
+    marks: {purpose: closed-paths, capability: state, about: [ana.flux.work], needs: [], world: conditions, load: 2, belief: 'If
+        the work round one closed path is 0, there is a hill.'}
+    form: choice
+    many: true
+    question: '$F$ is a continuous field on an open region of the plane in which any two points can be joined by a path.
+      Which of these conditions say the same as: $F$ is the slope of a function with continuous partial derivatives?'
+    options:
+    - The work of $F$ round every closed path in the region is $0$.
+    - There is a closed path in the region round which the work of $F$ is $0$.
+    - The work of $F$ along a path in the region depends only on its two ends.
+    - All arrows of $F$ have the same length.
+    answer:
+    - 0
+    - 2
+    explanation: 'The work round every closed path is $0$ exactly if there is such a function, and exactly if the work depends
+      only on the two ends. One closed path is not enough: a turning wind can have the work $0$ round a figure of eight.
+      A field of constant length need not be a slope, for example the arrows of length $1$ along circles.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.work.round-the-lake/triangle-walk
+    marks: {purpose: add-up-work, capability: apply, about: [ana.flux.work], needs: [], world: triangle, load: 2, belief: On
+        the way back one always gets the opposite of the way out.}
+    form: numbers
+    question: The wind is $F(x, y) = (0, x)$. Walk along straight lines from $(0, 0)$ to $(2, 0)$, on to $(2, 3)$, and straight
+      back to $(0, 0)$.
+    rows:
+    - the work on the first side
+    - the work on the second side
+    - the work on the third side
+    - the work of the whole walk
+    answer:
+    - 0
+    - 6
+    - -3
+    - 3
+    explanation: 'On the first side the arrows are across. On the second $x = 2$, and the way up is $3$, so $6$. On the
+      way back $x$ goes evenly from $2$ to $0$ while one goes down by $3$, so $-1\cdot3 = -3$. Together $3$, which is not
+      $0$: this wind is not the slope of a hill.'
+    lean:
+      scope: To be written.
+      status: open
+- name: hole
+  title: Round and round
+  show: 3
+  place: after the island
+  note: '*Near every place, and as a whole.* The curl looks closely at one place at a time. Whether there is a hill on the
+    whole region also depends on the shape of the region.'
+  items:
+  - id: dev.ana.flux.work.round-the-lake/curl-numbers
+    marks: {purpose: calculate-curl, capability: apply, about: [ana.forms.poincare], needs: [], world: plane, load: 1, belief: The
+        sign in front of the second term does not matter.}
+    form: numbers
+    question: The curl of $F = (P, Q)$ is $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$. How large is
+      it for these fields?
+    rows:
+    - $(2xy,\ x^2)$
+    - $(-2y,\ 3x)$
+    - $(y,\ -x)$
+    answer:
+    - 0
+    - 5
+    - -2
+    explanation: 'For $(2xy, x^2)$ it is $2x - 2x = 0$, and the field is the slope of $x^2y$. For $(-2y, 3x)$ it is $3 +
+      2 = 5$. For $(y, -x)$ it is $-1 - 1 = -2$: this wind turns with the clock.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.work.round-the-lake/regions
+    marks: {purpose: shape-of-the-region, capability: recognise, about: [ana.forms.poincare, ana.forms.false-exact], needs: [],
+      world: regions, load: 2, belief: Curl 0 is always enough.}
+    form: choice
+    many: true
+    question: On which of these regions is every field with continuous first derivatives and curl $0$ the slope of a function?
+    options:
+    - the whole plane
+    - the half plane $x > 0$
+    - the plane without the origin
+    - the disc $x^2 + y^2 < 1$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The plane, a half plane and an open disc have a point from which one can see all the others, so walking
+      along straight lines gives the function. In the plane without the origin the arrows $\frac{(-y, x)}{x^2 + y^2}$ have
+      the curl $0$ and are not a slope.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.flux.work.round-the-lake/turns
+    marks: {purpose: count-turns, capability: apply, about: [ana.forms.false-exact], needs: [], world: whirl, load: 1, belief: A
+        larger circle gives more work.}
+    form: numbers
+    question: Let $F = \frac{(-y, x)}{x^2 + y^2}$ on the plane without the origin. How many times $2\pi$ is its work round
+      these closed walks?
+    rows:
+    - once round the circle of radius $5$ about the origin, against the clock
+    - once round the circle of radius $1$ about $(3, 0)$, against the clock
+    - twice round the circle of radius $1$ about the origin, with the clock
+    answer:
+    - 1
+    - 0
+    - -2
+    explanation: The work is $2\pi$ for each turn round the origin, counted positively against the clock. The large circle
+      runs round it once. The circle about $(3, 0)$ with the radius $1$ does not run round it. Two turns with the clock
+      give $-2$.
+    lean:
+      scope: To be written.
+      status: open

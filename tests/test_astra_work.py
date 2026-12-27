@@ -376,15 +376,23 @@ def test_a_change_that_leaves_the_mathematics_alone_is_not_read_again(desk, gith
     for name in ("dev.read", "dev.new"):
         reading(name, same, "Text with a tool.", "claude/raise")
     reading("dev.false", "mathematics-changed: yes\n", "New.", "claude/raise")
-    github["pulls"] = [{"number": 7, "draft": False, "head": {"ref": "claude/raise", "repo": {"full_name": astra.REPO}}, "base": {"ref": ahead}}]
+    github["pulls"] = [{"id": 0, "number": 7, "draft": False, "head": {"ref": "claude/raise", "repo": {"full_name": astra.REPO}}, "base": {"ref": ahead}}]
 
     def gets():
         w.main(["next", "review"])
         return capsys.readouterr().out
     assert "reading:dev.false" in gets()  # the only one in the pull request whose mathematics is new
+    w.main(["board"])
+    assert "#7: 1 texts to read, 1 with the mathematics of a text not read yet, 1 pieces not settled" in capsys.readouterr().out
     said = gets()
-    assert "reading:dev.new" in said and git(desk, "rev-parse", "origin/main") in said  # never read: in its ordinary place, as it stands there
+    assert "reading:dev.new" in said and git(desk, "rev-parse", "claude/raise") in said  # never read: after the others, as it stands now
     assert "Nothing is left" in gets()
+    report = desk / "build/report.md"
+    report.write_text(f"## {astra.NAME} review\nNothing to correct.\n")
+    for name in ("ReadDevNew1", "ReadDevFalse1"):
+        w.main(["post", name, "--report", str(report), "--settled"])
+    w.main(["board"])
+    assert "#7: nothing left" in capsys.readouterr().out
     # once merged, the text that was read before counts as read, for the desk too
     git(desk, "push", "-q", "origin", f"HEAD:{ahead}")
     github["pulls"] = []

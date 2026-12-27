@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-length-for-complicated-set" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.length.dust.half-a-stick/checks/
 mathematics: dev.ana.length.dust.half-a-stick/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -43,12 +44,18 @@ The cuts have the price $1$, and the dust has at least $\frac12$. (We shall see 
 
 What went wrong? The cuts are intervals themselves. The most natural way of covering them is to buy each cut, for $\frac14 + \frac18 + \cdots = \frac12$. But these are infinitely many.
 
+::live ana-length/price
+
 :::atom ana.lebesgue.existence | The price of a set
 For a set $A$ of real numbers let $\lambda^*(A)$ be the greatest number that is not larger than any sum
 
 $$|I_1| + |I_2| + |I_3| + \cdots ,$$
 
 where $I_1, I_2, I_3, \dots$ is a finite or endless sequence of bounded intervals that together cover $A$, and $|I|$ is the length of $I$. If each such sum is infinite, $\lambda^*(A) = \infty$. This number is called the *outer length* of $A$.
+:::
+
+:::aloud
+$\lambda^*(A)$ | the outer length of A, or: lambda star of A
 :::
 
 A sequence, but not more. If one could buy an interval for each point, [every set][^points] would be free, for a single point costs nothing.
@@ -111,6 +118,11 @@ If $A$ is measurable, so is its complement. If $A_1, A_2, A_3, \dots$ are measur
 $$\begin{aligned}&\lambda^*(A_1 \cup A_2 \cup \cdots) \\ &\quad= \lambda^*(A_1) + \lambda^*(A_2) + \cdots .\end{aligned}$$
 
 Every set of outer length $0$ is measurable.
+:::
+
+:::aloud
+$\lambda^*(T \cap A)$ | the outer length of what T and A have in common
+$T \setminus A$ | T without A
 :::
 
 *Proof.* Only one half has to be shown: the parts of $T$ together do not cost more than $T$. The other half is (1). The complement is clear, because the condition says the same about both sides of a cut.
@@ -196,6 +208,8 @@ And if the cuts had been larger? Take out $\frac13$, then twice $\frac19$, then 
 [^cantor]: Its points are the numbers that can be written in base three with the digits $0$ and $2$ only. [More about it](/atom/ana.measure.cantor-set)
 
 ::drills dust
+
+::live ana-length/into-the-dust
 
 ## What a measurable set looks like
 

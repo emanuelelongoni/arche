@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-tests-decide" of the inquiry "series" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.series.blocks.over-the-edge/checks/
 mathematics: dev.ana.series.blocks.over-the-edge/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -39,6 +40,8 @@ $$\frac12\left(1 + \frac12 + \frac13 + \cdots + \frac1n\right) .$$
 *The same sum somewhere else.* The bracket is also [the average number of cycles](/read/dev.grp.permutations.average-number-of-cycles.hundred-boxes) of a permutation of $n$ things.
 :::
 
+::live ana-series/pile
+
 So the question is about a sum without end. Every new book gives less than the last one, and what it gives goes to $0$. Is there a bound then?
 
 There can be one. The sum $\frac12 + \frac14 + \frac18 + \cdots$ never passes $1$, because every new term is only half of what is still missing. After $n$ terms $\frac1{2^n}$ is missing. So we cannot answer by looking at single terms. We must look at the sums.
@@ -46,6 +49,10 @@ There can be one. The sum $\frac12 + \frac14 + \frac18 + \cdots$ never passes $1
 What do we mean by a sum without end? Nobody can add infinitely many numbers. But one can add the first $n$ of them, for every $n$. This gives the *partial sums* $S_n = a_1 + a_2 + \cdots + a_n$. If they converge to a number, this number is called the *value* of the sum without end (one also says: of the *series*), and we write
 
 $$a_1 + a_2 + a_3 + \cdots = \lim_{n \to \infty} S_n .$$
+
+:::aloud
+$\lim_{n \to \infty} S_n$ | the limit of S n, for n to infinity
+:::
 
 If no term is negative, the partial sums never fall. Then there are only two cases. Either they stay below some bound, and then [they have a limit][^rise]. Or they pass every bound. *Below a bound or past every bound:* that is the whole question.
 
@@ -126,9 +133,16 @@ The second proof is shorter, but it says less. It does not tell how fast the sum
 
 ::drills doubling
 
+::live ana-series/blocks
+
 ## Under a sum that is known
 
 Often it is enough to compare. If $0 \le a_n \le b_n$ for all $n$, and the sum of the $b_n$ stays below a bound, so does the sum of the $a_n$. A few terms at the beginning do not matter. They can change the value, but not whether there is one.
+
+:::aloud
+$a_n \le b_n$ | a n is at most b n
+$|a_n| \le b_n$ | the size of a n is at most b n
+:::
 
 And if the $a_n$ may have either sign? Then the partial sums can go up and down. But suppose that the *sizes* are bounded: $|a_n| \le b_n$. Split the sum into two, the sum of the positive terms, and the sum of the sizes of the negative ones (with $0$ for the terms that are missing). Each of the two lies under the sum of the $b_n$, so each has a value. The difference of the two values is the value of our sum.
 

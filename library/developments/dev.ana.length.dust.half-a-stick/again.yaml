@@ -1,0 +1,35 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The cheapest cover'
+  ask: >-
+    What is the outer length of a set, and why must one be allowed to buy a sequence of intervals?
+  say: >-
+    The greatest number that is not larger than any sum $|I_1| + |I_2| + \cdots$ for bounded intervals $I_1, I_2,
+    \dots$, finitely many or a sequence, that cover the set. With finitely many only, the cuts would cost $1$ and
+    the dust $\frac12$, though together they make a stick of length $1$.
+- part: 'Is everything free now?'
+  ask: >-
+    Why does a sequence of points cost nothing, and why does an interval still cost its length?
+  say: >-
+    Cover the $n$th point with an interval of length $\frac\varepsilon{2^n}$, and all together cost at most
+    $\varepsilon$. But open intervals that cover $[a, b]$ have together a length of more than $b - a$. This is
+    where one uses that the line has no gaps.
+- part: 'To cut without loss'
+  ask: >-
+    When does a set cut well, and what is gained by asking this?
+  say: >-
+    If $\lambda^*(T) = \lambda^*(T \cap A) + \lambda^*(T \setminus A)$ for every set $T$. Complements of such sets
+    and unions of sequences of them cut well again, and for a sequence of them without common points the lengths
+    add up. Intervals cut well, so all open and all closed sets do.
+- part: 'The dust is weighed'
+  ask: >-
+    How long is the dust, and how much of a small stick is dust?
+  say: >-
+    The cuts have together the length $\frac12$ and cut well, so the dust has the length $1 - \frac12 = \frac12$.
+    Of each stick after $n$ steps the part $\frac1{1 + 2^{-n}}$ is dust. So the gaps in the sticks around one
+    grain nearly disappear, although no interval of positive length lies in the dust.
+- part: 'What a measurable set looks like'
+  ask: >-
+    How can one recognise a measurable set without looking at all sets $T$?
+  say: >-
+    It has a tight coat: for every $\varepsilon > 0$ there is an open set $O$ that contains $A$ with $\lambda^*(O
+    \setminus A) < \varepsilon$. And every set with this property is measurable.

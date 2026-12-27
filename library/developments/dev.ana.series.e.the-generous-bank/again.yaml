@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Paid one more time'
+  ask: >-
+    Why do the numbers $\left(1 + \frac1n\right)^n$ have a limit?
+  say: >-
+    They rise: put a factor $1$ to the $n$ equal factors, and make all $n + 1$ factors equal without changing
+    their sum. The product grows. In the same way $\left(1 + \frac1n\right)^{n + 1}$ falls. Each number of the
+    first kind is smaller than each of the second, so both sequences settle, and at the same number, $e$.
+- part: 'The interest and its interest'
+  ask: >-
+    How does the bank lead to $1 + \frac1{1!} + \frac1{2!} + \cdots$, and where must one be careful?
+  say: >-
+    Sort the money into the coin, its interest, the interest on the interest, and so on. The heap number $k$ is
+    $\binom nk\frac1{n^k}$, never more than $\frac1{k!}$, and it goes to $\frac1{k!}$. The number of heaps grows
+    with $n$, so a limit in every heap is not enough. That no heap is larger than $\frac1{k!}$ closes the gap from
+    above, and finitely many heaps close it from below.
+- part: 'How little is missing'
+  ask: >-
+    Why is $e$ not a fraction?
+  say: >-
+    If $e = \frac pq$ with positive whole numbers, then $q!\,e$ is whole, and so is $q!$ times the sum up to
+    $\frac1{q!}$. The difference is larger than $0$ and smaller than $\frac1q \le 1$, and there is no such whole
+    number.
+- part: 'Other rates of interest'
+  ask: >-
+    What does the coin become at the rate $x$, and which inequality comes out of it?
+  say: >-
+    $\left(1 + \frac xn\right)^n$ goes to $e^x$ for every real $x$. For every real $x$ one has $1 + x \le e^x$,
+    with equality only for $x = 0$.

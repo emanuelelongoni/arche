@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-power-series-at-border" of the inquiry "series" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.series.abel.fading-weights/checks/
 mathematics: dev.ana.series.abel.fading-weights/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -40,6 +41,10 @@ $|c_nz^n| = |c_n|r^n \cdot \left(\frac{|z|}r\right)^n \le M \cdot \left(\frac{|z
 
 [^compare]: *Absolutely* means that the sizes $|c_nz^n|$ have a finite sum too. This follows [by comparison](/read/dev.ana.series.blocks.over-the-edge). Everything here holds for complex numbers $z$ and $c_n$ too, with $|z|$ as the distance from $0$.
 
+:::aloud
+$|c_n|r^n \le M$ | the size of c n, times r to the n, is at most M
+:::
+
 *Bounded* at one distance from $0$ means *absolutely convergent* everywhere further in. Between the two there is no room but the border itself. So let $R$ be the least upper bound of all $r \ge 0$ for which the terms $c_nr^n$ are bounded.
 
 :::atom ana.series.radius | The circle of convergence
@@ -66,6 +71,8 @@ The second passes every bound at $z = 1$, and at $z = -1$ it has a value, becaus
 So [every border][^circles] is a case of its own. But *if* the series has a value at a point of the border, this value is tied to the values inside. This is what we want to see.
 
 ::drills circle
+
+::live ana-series/border-walk
 
 ## Averages forgive
 
@@ -99,6 +106,11 @@ Let us call such weights *fading*. The proof asks for nothing else. The early te
 
 :::atom ana.tauberian.toeplitz | Fading weights
 Let $w_{n,k} \ge 0$ be the weight of the term number $k$ in the average number $n$, with $\sum_k w_{n,k} = 1$ for every $n$, and for every $k$ let $w_{n,k} \to 0$ if $n$ grows. If $a_1, a_2, a_3, \dots$ go to $a$, the weighted averages $\sum_k w_{n,k}\,a_k$ go to $a$ too.
+:::
+
+:::aloud
+$w_{n,k} \ge 0$ | w n k is not negative
+$\sum_k w_{n,k} = 1$ | the sum of w n k over all k is one
 :::
 
 In general there is no way back. $1, 0, 1, 0, \dots$ has averages with a limit, and has no limit itself. [Averages forgive][^false], and whoever forgives does not remember everything.
@@ -153,6 +165,8 @@ Let $a_0 + a_1 + a_2 + \cdots$ have the value $s$. Then $a_0 + a_1x + a_2x^2 + \
 If the series has a value at another point $z$ of the border, the theorem says the same for the way along the radius: put $c_nz^n$ in the place of $a_n$.
 
 And now we know what the $\frac12$ of the lamp means. Its partial sums are bounded too, so the power series is an average of $1, 0, 1, 0, \dots$, and $\frac12$ is the limit of these averages. The equal weights and the weights of the power series agree on it. (Other fading weights need not. Whoever counts only the steps at which the lamp is on finds $1$.)
+
+::live ana-series/rhythm
 
 ## What the border gets from inside
 

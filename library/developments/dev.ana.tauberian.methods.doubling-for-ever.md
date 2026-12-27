@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-far-can-divergent-series" of the inquiry "series" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.tauberian.methods.doubling-for-ever/checks/
 mathematics: dev.ana.tauberian.methods.doubling-for-ever/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -21,6 +22,8 @@ This is nonsense, of course. We add nothing but positive numbers, and they grow.
 :::write guess line
 Which step in the calculation of $s$ would you forbid? Name one, in one line.
 :::
+
+::live ana-tauberian/eight-digits
 
 ## What did we use?
 
@@ -90,6 +93,10 @@ A table of numbers $w_{n,k}$ turns every convergent sequence into a convergent s
 - there is a number $M$ with $\sum_k |w_{n,k}| \le M$ for every $n$.
 :::
 
+:::aloud
+$\sum_k |w_{n,k}| \le M$ | the sum over all k of the size of w n k is at most M
+:::
+
 That these three are enough we can see as before. The early places lose their weight. The late $x_k$ are closer than $\varepsilon$ to the limit $x$, and all their weights together, *with their sizes*, make at most $M\varepsilon$ of this error. And $x$ itself is counted $\sum_k w_{n,k}$ times, which goes to once.
 
 The first two conditions are needed. Try $0, \dots, 0, 1, 0, 0, \dots$ and $1, 1, 1, \dots$ And that *every* table without such an $M$ spoils some limit we only quote. Here is one such table.
@@ -146,6 +153,10 @@ $$e^{-t}\,\frac{t^n}{n!} .$$
 [^hump]: ![hump]
   The weights $e^{-t}\frac{t^n}{n!}$ for $t = 4$, $12$ and $24$, for the places $n = 0, 1, 2, \dots$ from left to right. Only the whole $n$ have a weight. The lines join them.
 
+:::aloud
+$e^{-t}\,\frac{t^n}{n!}$ | e to the minus t, times t to the n over n factorial
+:::
+
 They are positive. They add up to $1$, because [$1 + t + \frac{t^2}2 + \frac{t^3}6 + \cdots = e^t$](/read/dev.ana.series.e.the-generous-bank). And each goes to $0$ if $t$ grows. So these are fading weights, too, and they do no harm.
 
 :::pause
@@ -174,11 +185,15 @@ No. All the partial sums $1, 3, 7, 15, \dots$ are at least $1$. An average with 
 
 With a negative weight there is a way. The table $y_n = 2s_n - s_{n + 1}$ keeps every limit, and here it gives $2 - 3$, $6 - 7$, $14 - 15$, always $-1$. But it is made to measure for this one series.
 
+::live ana-tauberian/made-to-measure
+
 There is a deeper thought. One can leave the partial sums as they are, and change the meaning of *near*. If [two whole numbers are close when their difference can be halved very often][^two] and stays a whole number, then $1, 3, 7, 15, \dots$ simply converge to $-1$. For $-1 - (2^n - 1) = -2^n$. In this world $1 + 2 + 4 + \cdots$ is not divergent at all, and the computer with its eight digits has a first glance into it.
 
 [^two]: [What can be said with distances alone?](/read/dev.ana.near.limits.distances-alone) began with exactly this sum.
 
 ::drills reach
+
+::live ana-tauberian/three-methods
 
 ## Back again
 

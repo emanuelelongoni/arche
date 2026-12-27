@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What one more book gives'
+  ask: >-
+    How far does the $n$th book push the top one, and what is the value of a sum without end?
+  say: >-
+    If all books have the length $1$ and the same weight, and always one lies on another, the $n$th book gives
+    $\frac1{2n}$: its own centre is $\frac12$ behind its edge, the centre of the others is at the edge. The value
+    of a sum without end is the limit of its partial sums, if there is one.
+- part: 'Blocks'
+  ask: >-
+    Why does $1 + \frac12 + \frac13 + \cdots$ pass every bound, and how slowly?
+  say: >-
+    The block $\frac1{2^k + 1} + \cdots + \frac1{2^{k + 1}}$ has $2^k$ terms, none smaller than $\frac1{2^{k +
+    1}}$, so it is worth at least $\frac12$. A block that begins with $\frac1{2^k}$ and has $2^k$ terms is worth
+    at most $1$. So to gain a few units one has to double the number of terms again and again.
+- part: 'Only the numbers 1, 2, 4, 8'
+  ask: >-
+    For which sums do the terms number $1, 2, 4, 8, \dots$ decide, and what follows for $\frac1{n^s}$?
+  say: >-
+    If $a_1 \ge a_2 \ge \cdots \ge 0$, the sum of the $a_n$ has a value exactly if $a_1 + 2a_2 + 4a_4 + \cdots$
+    has one. For $\frac1{n^s}$ this gives the powers of $2^{1 - s}$. So for $s > 0$ there is a value exactly if $s
+    > 1$.
+- part: 'Under a sum that is known'
+  ask: >-
+    What can one conclude from $|a_n| \le b_n$, and why must the factor $q$ in the ratio test be fixed?
+  say: >-
+    If $|a_n| \le b_n$ from some place on and the sum of the $b_n$ has a value, then so have the sums of the $a_n$
+    and of the $|a_n|$. With $|a_{n + 1}| \le q|a_n|$ and a fixed $q < 1$ one compares with the powers of $q$.
+    That each term is smaller than the one before is not enough: look at $\frac1n$.
+- part: 'Is there a last one?'
+  ask: >-
+    Is there a slowest sum among those that pass every bound?
+  say: >-
+    No. If all $a_n > 0$ and the partial sums $S_n$ pass every bound, the sum of all $\frac{a_n}{S_n}$ does so
+    too, though its terms become as small as one likes compared with $a_n$. The sum of all $\frac{a_n}{S_n^2}$ has
+    a value.

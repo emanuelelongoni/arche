@@ -1,0 +1,94 @@
+/* Books on a table. */
+.art .table-top {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.art .book {
+  fill: color-mix(in srgb, var(--moss) 30%, transparent);
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .book-falls {
+  fill: color-mix(in srgb, var(--fruit) 40%, transparent);
+  stroke: var(--fruit);
+}
+.art .plumb {
+  stroke: var(--other);
+  stroke-width: 3;
+}
+/* Columns between two bounds. */
+.art .column,
+.art .amount {
+  fill: color-mix(in srgb, var(--moss) 40%, transparent);
+  stroke: var(--canopy);
+  stroke-width: 0.8;
+}
+.art .column-now {
+  fill: var(--fruit);
+}
+.art .bound,
+.art .tick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+/* Where a number is caught. */
+.art .between-them {
+  stroke: var(--moss);
+  stroke-width: 12;
+  opacity: 0.6;
+}
+.art .caught {
+  stroke: var(--moss);
+  stroke-width: 5;
+}
+.art .caught-now {
+  stroke: var(--fruit);
+}
+.art .border-rim {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art .border-rim-on {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+/* A lamp and its rhythm. */
+.plate .lamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+}
+.plate .lamp {
+  width: 2.2em;
+  height: 2.2em;
+  border: 1.5px solid var(--ink-4);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.plate .lamp[aria-pressed="true"] {
+  background: var(--fruit);
+  border-color: var(--fruit);
+}
+.art .weight-on {
+  fill: var(--canopy);
+}
+.art .weight-off {
+  fill: color-mix(in srgb, var(--moss) 30%, transparent);
+}
+/* A table of products. */
+.art .cell-in {
+  fill: color-mix(in srgb, var(--moss) 55%, transparent);
+  stroke: var(--moss);
+}
+.art .cell-out {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.art .cell-minus {
+  fill: transparent;
+}

@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The circle'
+  ask: >-
+    Where does a power series have a value, and what is known about its border?
+  say: >-
+    If the terms $c_nr^n$ are bounded for one $r > 0$, the series converges absolutely for all $|z| < r$. So there
+    is an $R$, which may be $0$ or infinite, with absolute convergence for $|z| < R$ and terms without a bound for
+    $|z| > R$. If $R$ is neither $0$ nor infinite, everything can happen on the circle $|z| = R$: all points for
+    $\frac{z^n}{n^2}$, all but one for $\frac{z^n}n$, none for $z^n$.
+- part: 'Averages forgive'
+  ask: >-
+    Which three things make weights fading, and what do such averages do with a limit?
+  say: >-
+    No weight is negative, the weights of each average add up to $1$, and every single place loses its weight in
+    the course of time. If the sequence has a limit, these averages find it. The reverse is false: $1, 0, 1, 0,
+    \dots$ has averages that go to $\frac12$.
+- part: 'A power series is an average'
+  ask: >-
+    Of what is $a_0 + a_1x + a_2x^2 + \cdots$ an average, and what follows?
+  say: >-
+    If the partial sums $s_n$ are bounded and $0 \le x < 1$, it is the average of the $s_n$ with the weights $(1 -
+    x)x^n$, and these fade for $x \to 1$. So if $a_0 + a_1 + \cdots$ has the value $s$, the power series goes to
+    $s$ for $x \to 1$ from below. This is Abel's theorem.
+- part: 'What the border gets from inside'
+  ask: >-
+    Three sums with the values $A$, $B$, $C$, the third one the product of the first two along the diagonals. Why
+    is $C = AB$?
+  say: >-
+    Inside the circle all three power series converge absolutely, so there $c(x) = a(x)b(x)$. Let $x$ go to $1$
+    and use Abel's theorem three times.
+- part: 'The way back'
+  ask: >-
+    The power series goes to $s$ for $x \to 1$ from below. When has the sum itself the value $s$?
+  say: >-
+    Not always, as the lamp shows. It is enough that $n\,a_n$ goes to $0$. One compares $s_N$ with the power
+    series at $x = 1 - \frac1N$, and the error is again an average of numbers that go to $0$.

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "may-terms-moved" of the inquiry "series" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.series.rearrangement.the-head-start/checks/
 mathematics: dev.ana.series.rearrangement.the-head-start/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -73,6 +74,10 @@ $$H_{4n} - \tfrac12H_{2n} - \tfrac12H_n = \left(H_{4n} - H_{2n}\right) + \tfrac1
 The brackets are your own amounts after $4n$ and after $2n$ payments, so both go to $S$. So your friend comes to $S + \frac12S = \frac32S$. (Between $3n$ and $3n + 3$ payments nothing much happens, because the single amounts go to $0$.)
 :::
 
+:::aloud
+$H_{2n} - H_n$ | H two n minus H n
+:::
+
 In the end your friend has exactly one and a half times as much as you.
 
 :::atom ana.series.false-rearrangement | Not true
@@ -96,6 +101,8 @@ The terms $a_1, \dots, a_N$ all come at some time in the new order. After the la
 :::atom ana.series.rearrangement | Every order, one value
 If $|a_1| + |a_2| + |a_3| + \cdots$ has a value, then $a_1 + a_2 + a_3 + \cdots$ has a value too, and it is the same in every order.
 :::
+
+::live ana-series/head-start
 
 If no term is negative, the sizes are the terms themselves. So as soon as such a sum has a value in one order, it has the same value in every order. Then one can speak of the sum of a heap of numbers, without saying in which order they lie.
 
@@ -128,6 +135,8 @@ So if a sum has a value, there are only two cases. Either all orders give this v
 
 ::drills orders
 
+::live ana-series/steering
+
 ## Two sums multiplied
 
 How does one multiply $(a_0 + a_1 + a_2 + \cdots)(b_0 + b_1 + b_2 + \cdots)$? Every term of the one with every term of the other. That gives a [table without end][^table], and one must say in which order it is added. Usually one goes along the diagonals and puts together the products $a_ib_k$ with the same $i + k$:
@@ -136,6 +145,10 @@ $$c_n = a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0 .$$
 
 [^table]: ![table]
   The products $a_ib_k$, with $i$ to the right and $k$ downwards. The partial sums multiplied give the square. The diagonals give the triangle. [Whoever only calculates with series](/read/dev.comb.genfun.operations.series-multiply), and does not ask for a value, multiplies in the same way.
+
+:::aloud
+$c_0 + \cdots + c_n$ | c zero plus and so on up to c n
+:::
 
 If one multiplies the partial sums up to $a_n$ and $b_n$, one gets a *square* of the table. If one adds $c_0 + \cdots + c_n$, one gets a *triangle*. The square has a head start: the part that the triangle does not have yet. Is it worth nothing in the end? If both sums have a value, and one of them converges absolutely, yes.
 
@@ -172,6 +185,8 @@ All products in $c_n$ have the same sign. Their sizes are $\frac1{\sqrt{(k + 1)(
 ::proofs supplies
 
 ::drills products
+
+::live ana-series/tableau
 
 :::write rhythm proof | Another rhythm
 Let $b_1 \ge b_2 \ge b_3 \ge \cdots$ go to $0$. Until now the signs were $+ - + - \cdots$ Now let the signs be $s_1, s_2, s_3, \dots$, each $1$ or $-1$, in any rhythm. We only demand that their sums do not run away: there is an $M$ such that all sums $T_n = s_1 + s_2 + \cdots + s_n$ lie between $-M$ and $M$.

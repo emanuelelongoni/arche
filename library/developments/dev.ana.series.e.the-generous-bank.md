@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-e" of the inquiry "series" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.series.e.the-generous-bank/checks/
 mathematics: dev.ana.series.e.the-generous-bank/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -38,6 +39,10 @@ The sum of the factors is $n + 1 + 1$, so the mean is $\frac{n + 2}{n + 1} = 1 +
 
 [^means]: [The inequality of the means.](/atom/ana.ineq.amgm) The product of $n$ numbers that are not negative is at most the $n$th power of their mean, and equal to it only if all the numbers are equal.
 
+:::aloud
+$\left(1 + \frac1n\right)^n$ | one plus one over n, to the power n
+:::
+
 So it is always better to pay the same interest more often and evenly. Is there a ceiling? Take one factor more,
 
 $$y_n = \left(1 + \frac1n\right)^{n + 1} .$$
@@ -58,6 +63,8 @@ So nobody becomes as rich as they like in this way. Whoever is paid at every mom
 
 ::drills bank
 
+::live ana-series/pay-dates
+
 ## The interest and its interest
 
 Let us sort your money at the end of the year by where it comes from. There is the coin itself. There is the interest that *the coin* has brought. There is the interest that *this interest* has brought, and so on. How much is in each heap?
@@ -76,6 +83,11 @@ How large is the heap $\binom nk \frac1{n^k}$ if $n$ is very large and $k$ stays
 For $k = 2$ it is $\frac{n(n - 1)}{2n^2} = \frac12\left(1 - \frac1n\right)$, and this goes to $\frac12$. For $k = 3$ it is $\frac16\left(1 - \frac1n\right)\left(1 - \frac2n\right)$, and this goes to $\frac16$. In general
 $$\binom nk\frac1{n^k} = \frac1{k!}\left(1 - \frac1n\right)\left(1 - \frac2n\right) \cdots \left(1 - \frac{k - 1}n\right) .$$
 This is never more than $\frac1{k!}$, and it goes to $\frac1{k!}$.
+:::
+
+:::aloud
+$\binom nk$ | n choose k
+$k!$ | k factorial
 :::
 
 So it looks as if $e$ were [the sum of all $\frac1{k!}$][^heap]. But be careful. We have taken the limit in every heap, and the number of heaps grows with $n$. [This can go wrong][^wrong]. So let us be exact. Write $s_m = 1 + \frac1{1!} + \frac1{2!} + \cdots + \frac1{m!}$.
@@ -126,6 +138,8 @@ It is not the speed alone with which the sums come to $e$ that decides. The deno
 ::proofs three-ways
 
 ::drills missing
+
+::live ana-series/your-fraction
 
 :::write other proof | Other numbers, the same proof
 1. Take $1 - \frac1{1!} + \frac1{2!} - \frac1{3!} + \cdots$ Show that it is not a fraction.

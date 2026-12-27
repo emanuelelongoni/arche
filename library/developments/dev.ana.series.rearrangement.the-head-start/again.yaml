@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Steps that get shorter'
+  ask: >-
+    Why has $1 - \frac12 + \frac13 - \cdots$ a value, and how far is a partial sum from it?
+  say: >-
+    The steps go to and fro, become shorter, and go to $0$. So the sums $S_1, S_3, \dots$ fall, $S_2, S_4, \dots$
+    rise, and both close in on one number. The value differs from $S_n$ by at most the next term. This holds for
+    all $b_1 - b_2 + b_3 - \cdots$ in which the $b_n$ never rise and go to $0$.
+- part: 'The head start'
+  ask: >-
+    Two people get the same payments in different orders. How can the amounts in the end be different?
+  say: >-
+    After $3n$ payments the friend is ahead by $\frac1{2n + 1} + \cdots + \frac1{4n - 1}$. Each of these $n$
+    amounts goes to $0$, but together they are always worth more than $\frac14$. In the end the friend has
+    $\frac32S$.
+- part: 'When no head start counts'
+  ask: >-
+    Under which condition does every order give the same value, and why?
+  say: >-
+    If the sizes $|a_1| + |a_2| + \cdots$ have a finite sum. Then all terms after a late $a_N$ together have a
+    size less than $\varepsilon$. So however many of them somebody is ahead with, it is worth less than
+    $\varepsilon$.
+- part: 'Any amount you like'
+  ask: >-
+    A sum of real numbers has a value, but its sizes have none. Which values do the other orders give?
+  say: >-
+    Every real number is the value of some order. The positive and the negative terms each have an endless supply.
+    Take positive ones as long as you are not above the goal, and negative ones when you are above it. The steps
+    go to $0$, so the way settles at the goal. Some orders pass every bound.
+- part: 'Two sums multiplied'
+  ask: >-
+    When may one multiply two sums without end along the diagonals?
+  say: >-
+    If both have a value and one of them converges absolutely. The square of the table has a head start over the
+    triangle, and it becomes worthless. If neither converges absolutely it can go wrong, as with $1 -
+    \frac1{\sqrt2} + \frac1{\sqrt3} - \cdots$ and itself.

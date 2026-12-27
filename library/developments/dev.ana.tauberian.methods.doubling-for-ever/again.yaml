@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What did we use?'
+  ask: >-
+    A method gives numbers to series and follows the rules of calculation. What do the rules decide?
+  say: >-
+    Often which number is the only possible one: $\frac12$ for $1 - 1 + 1 - \cdots$, $\frac14$ for $1 - 2 + 3 - 4
+    + \cdots$, and $-1$ for $1 + 2 + 4 + \cdots$. And sometimes that there is none, as for $1 + 1 + 1 + \cdots$
+    The rules are: sums and multiples are respected, and one may take away the first term or put one in front.
+- part: 'Weights that keep every limit'
+  ask: >-
+    When does a table of weights turn every convergent sequence into one with the same limit?
+  say: >-
+    Exactly if every single place loses its weight, the sums of the rows go to $1$, and the sums of the *sizes* in
+    all rows lie under one common bound.
+- part: 'Averages and powers'
+  ask: >-
+    Which of the two methods reaches farther, and do they ever disagree?
+  say: >-
+    Powers find whatever averages find, and the same number, because $f(x)$ is an average of the averages with
+    fading weights. The reverse is false: only powers give $\frac14$ to $1 - 2 + 3 - 4 + \cdots$
+- part: 'To the other side'
+  ask: >-
+    How can $1 - 2 + 4 - 8 + \cdots$ get the number $\frac13$, and why does no such way lead to $1 + 2 + 4 +
+    \cdots = -1$?
+  say: >-
+    Average the partial sums with a hump that walks away, $e^{-t}\frac{t^n}{n!}$. For $1 + z + z^2 + \cdots$ with
+    a real $z$ this has a limit exactly if $z < 1$. But an average of numbers that are at least $1$, with weights
+    that are not negative and add up to $1$, is at least $1$. For $-1$ one needs a negative weight, or another
+    meaning of *near*.
+- part: 'Back again'
+  ask: >-
+    A method gives a number to a series. When is this the value of the series itself?
+  say: >-
+    Only with further knowledge about the terms. For powers it is enough that $n\,a_n$ goes to $0$. For averages
+    it is enough that the terms that are not $0$ stand farther and farther apart, $n_{j + 1} \ge q\,n_j$ with one
+    fixed $q > 1$.

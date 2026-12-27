@@ -1,0 +1,30 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A sum with half ends'
+  ask: >-
+    By how much does a sum with half ends differ from the integral, and why is $c = \frac12$ the right choice?
+  say: >-
+    If $f$ has a continuous slope, exactly by $\int_1^n s(x)f'(x)\,dx$, where $s(x) = x - k - \frac12$ between $k$
+    and $k + 1$. For $c = \frac12$ the function $x - c$ has the average $0$, so this integral almost cancels
+    itself if the slope does not change much.
+- part: 'Up to one number'
+  ask: >-
+    What does the saw tell about $n!$, and what not?
+  say: >-
+    The quotient of $n!$ and $\sqrt n\left(\frac ne\right)^n$ goes to some number $C$, and for every $n$ it is
+    larger than $C$, by at most the factor $e^{1/(8n)}$. With a large $n$ one can calculate $C$ as exactly as one
+    likes, but one does not learn which number it is.
+- part: 'Equally many heads'
+  ask: >-
+    Where does the $\pi$ in $n! \approx \sqrt{2\pi n}\left(\frac ne\right)^n$ come from?
+  say: >-
+    From the chance $p_n$ of equally many heads and tails in $2n$ throws. With factorials it is about
+    $\frac{\sqrt2}{C\sqrt n}$. It is also the average of $(\sin x)^{2n}$ over a quarter turn, and so it is about
+    $\frac1{\sqrt{\pi n}}$. Hence $C = \sqrt{2\pi}$. Here "about" means that the quotient goes to $1$.
+- part: 'A smoother and smoother saw'
+  ask: >-
+    What does one gain by integrating by parts again and again, and where is the trap?
+  say: >-
+    If each new function has the one before as its slope and the average $0$, one gets corrections at the two ends
+    only, with the Bernoulli numbers, and a rest. For $x, x^2, x^3, \dots$ the rest disappears in the end. For
+    functions like $\frac1x$ the corrections become smaller at first and later grow without bound, so one has to
+    stop in time and bound the rest.

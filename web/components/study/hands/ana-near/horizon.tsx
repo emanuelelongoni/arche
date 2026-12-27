@@ -59,7 +59,7 @@ export default function Horizon() {
         {Array.from({ length: COUNT }, (_, i) => COUNT - i).map((n) => {
           const [x, y] = foot(n);
           const v = bright(first, r, n);
-          const [tall, wide] = [250 / n, Math.max(2, 26 / n ** 0.8)];
+          const [tall, wide] = [250 / n, Math.round(Math.max(2, 26 / n ** 0.8) * 1000) / 1000];
           const lamp = (
             <>
               <path className="post" d={`M${x} ${y}V${y - tall}`} style={{ strokeWidth: Math.max(0.6, 5 / n) }} />

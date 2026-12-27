@@ -182,10 +182,9 @@ def files_of(units):
     return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
 
 
-def mark(tree, units):
-    """The state of a text that an approval holds for. The drawings of a story belong to it."""
-    drawn = [f"web/components/days/pictures/{u[6:]}.tsx" for u in units if u.startswith("story:")]
-    return "-".join([tree.fingerprint(u)[:10] for u in units] + [tree.files[f][:10] for f in drawn if f in tree.files])
+def main_file(unit):
+    """The file that holds the words. A story keeps its drawings in another one."""
+    return next(f for f in here.parts(unit) if "/pictures/" not in f)
 
 
 texts = []
@@ -197,7 +196,7 @@ for unit in present:
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
     if kind == "design" and f"inquiry:{name}" in present and f"inquiry:{name}" not in before:
         also = [f"inquiry:{name}"]
-    parts = here.parts(unit)
+    file = main_file(unit)
     states = [review(u) for u in [unit, *also]]
     state = next(s for s in ("unread", "reading", "talk", "changed", "read") if s in states)
     proved = lean(files_of([unit, *also]))
@@ -205,11 +204,11 @@ for unit in present:
     claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
-        "title": designs[name]["title"] if kind == "design" else title_of(parts[0], name),
-        "mark": mark(here, [unit, *also]),
+        "title": designs[name]["title"] if kind == "design" else title_of(file, name),
+        "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "ready": state == "read" and not left and held.get(parts[0]) not in drafts and unit not in rests,
-        "said": claim.get("said") if claim else None, "pull": held.get(parts[0]), "draft": held.get(parts[0]) in drafts,
+        "ready": state == "read" and not left and held.get(file) not in drafts and unit not in rests,
+        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts,
     })
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
 
@@ -241,14 +240,14 @@ for unit in present:
     kind, name = unit.split(":")
     if kind not in KINDS or kind == "design" or unit not in before:
         continue
-    path = here.parts(unit)[0]
-    if here.files[path] == online.files.get(online.parts(unit)[0]) and mark(here, [unit]) == mark(online, [unit]):
+    path = main_file(unit)
+    if all(here.files[f] == online.files.get(f) for f in here.parts(unit) if f.endswith((".md", ".tsx"))):
         continue
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
     state, proved = review(unit), lean(files_of([unit, *also]))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
-                  "mark": mark(here, [unit]), "review": state, "lean": proved, "rests": rests.get(unit),
+                  "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
                   "ready": state == "read" and not proved["open"] and unit not in rests, "said": (latest.get(unit) or {}).get("said"),
                   "pull": None, "changes": changes(path)})
 
@@ -267,7 +266,7 @@ def level(kind, planned):
         name = unit.split(":")[1]
         head = here.read(here.parts(unit)[0]).split("\n---", 1)[0]
         said = dict(re.findall(r"^(subject|treatise|arc|turn): *(.+)$", head, re.M))
-        title = designs[name]["title"] if kind == "design" else title_of(here.parts(unit)[0], name)
+        title = designs[name]["title"] if kind == "design" else title_of(main_file(unit), name)
         subject = said.get("subject") or place(kind, name)[0]
         subject = title if kind == "subject" else "Logic and sets" if subject == "Logic" else subject
         taken |= {name, said.get(kind if kind != "atlas" else "turn", name)}

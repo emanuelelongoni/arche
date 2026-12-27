@@ -84,7 +84,7 @@
   /** Words with formulas between dollar signs. Until KaTeX has arrived they stand as they were typed. */
   let katex = null;
   const rich = (s) => (katex ? s.split(/(\$[^$]+\$)/) : [s]).map((part) => {
-    if (!/^\$[^$]+\$$/.test(part)) return part;
+    if (!katex || !/^\$[^$]+\$$/.test(part)) return part;
     const f = h("span");
     katex.render(part.slice(1, -1), f, { throwOnError: false });
     return f;

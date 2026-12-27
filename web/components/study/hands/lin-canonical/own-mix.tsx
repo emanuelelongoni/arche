@@ -43,7 +43,7 @@ export default function OwnMix() {
         <svg ref={svg} viewBox="0 0 480 300" className="art" role="img" aria-label="The determinant of X + rY for the real numbers r from −4 to 4">
           <path className="axis" d={`M${L} ${MID}H${R}M${at(0)} 10V290`} />
           {[-4, -2, 2, 4].map((x) => (
-            <text key={x} className="mix__at" x={at(x)} y={MID + 22}>
+            <text key={x} className="mix__at" x={at(x)} y={f(x) > 0 ? MID + 22 : MID - 9}>
               {x < 0 ? `−${-x}` : x}
             </text>
           ))}

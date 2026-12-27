@@ -88,10 +88,10 @@ function OneLine() {
         </Paper>
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
           <p>
-            <Rule line={line} />. The squares of the errors add up to
+            <Rule line={line} />.
           </p>
           <p className="big">
-            <Ratio v={now} />
+            In squares the errors add up to <Ratio v={now} />
             {done ? ", and no line does better." : "."}
           </p>
           <p>

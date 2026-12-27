@@ -91,15 +91,16 @@ test("a picture is painted by hand and by key, and its terms are counted", async
   await open(page, at("svd.compress.fifty-terms"));
   const p = plate(page);
   await take(p, "a diagonal");
-  await expect(p.locator(".pics__say")).toContainText("With 10 terms");
+  for (let i = 0; i < 10; i++) await slider(p, "Number of terms").press("ArrowRight");
+  await expect(p.locator(".pics__say")).toContainText("rank 10");
   const cells = p.locator(".pic--own [data-cell]");
   await cells.nth(0).focus();
   await page.keyboard.press("Space");
-  await expect(p.locator(".pics__say")).toContainText("With 9 terms");
+  await expect(p.locator(".pics__say")).toContainText("rank 9");
   await page.keyboard.press("ArrowRight");
   await expect(cells.nth(1)).toBeFocused();
   await cells.nth(11).click();
-  await expect(p.locator(".pics__say")).toContainText("With 8 terms");
+  await expect(p.locator(".pics__say")).toContainText("rank 8");
 });
 
 test("a map is taken apart in two steps, and the nearest cross is found", async ({ page }) => {

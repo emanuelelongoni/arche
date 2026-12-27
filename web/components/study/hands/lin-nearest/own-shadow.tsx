@@ -100,7 +100,12 @@ function Near() {
                 )}
               </p>
               <p>
-                {say("With the nearest point *p*, ‖*v* − *u*‖² = ‖*v* − *p*‖² + ‖*p* − *u*‖² = ")}
+                With the nearest point <i>p</i>,{" "}
+                {["‖*v* − *u*‖²", " = ", "‖*v* − *p*‖²", " + ", "‖*p* − *u*‖²", " = "].map((t, i) => (
+                  <span key={i} style={i % 2 ? undefined : { whiteSpace: "nowrap" }}>
+                    {say(t)}
+                  </span>
+                ))}
                 <Ratio v={high} /> + <Ratio v={off} />
               </p>
             </>

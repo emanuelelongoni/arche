@@ -154,9 +154,8 @@ function Near() {
           <Grip svg={svg} x={CX + Q.a * S} y={CY - Q.c * S} now={Math.round(at)} kind="a" label="Turn the cross Q" move={(x, y) => turn((Math.atan2(CY - y, x - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(at) + d * 2)} />
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
-          <p>The squares of the four differences add up to</p>
           <p className="big">
-            {n(now, 3)}
+            In squares the four differences add up to {n(now, 3)}
             {done ? ", and nothing is nearer." : "."}
           </p>
           <p>

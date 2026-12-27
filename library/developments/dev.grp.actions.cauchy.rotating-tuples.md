@@ -18,11 +18,6 @@ assumes:
 
 Take a group with an even number of elements, and pair each element with its inverse. [Some elements are their own partner][^inverses], and the identity is one of them. If it were the only one, the others would go off in pairs, and the number of elements would be odd. So there is another element $a$ with $a = a^{-1}$, that is, with $a^2 = e$. It has order $2$.
 
-:::aloud
-$a^{-1}$ | a inverse
-$a^2 = e$ | a squared is e
-:::
-
 ::drills partners
 
 We were told only that the order is even, and we have an element of order $2$. Does a group whose order is divisible by $3$ have an element of order $3$ in the same way?
@@ -74,12 +69,6 @@ In $S_3$ there are $36$ triples with $abc = e$, because $a$ and $b$ can be anyth
 Let $G$ be a finite group and $p$ a prime. We take $p$ entries from $G$. The set is
 
 $$X = \lbrace (a_1, a_2, \dots, a_p) : a_1 a_2 \cdots a_p = e \rbrace .$$
-
-:::aloud
-$X = \lbrace (a_1, \dots, a_p) : \dots \rbrace$ | X is the set of all lists a one, a two, up to a p, such that
-$|G|$ | the order of G
-$|G|^{p-1}$ | the order of G, to the p minus one
-:::
 
 The first $p - 1$ entries are free and the last is determined, so $X$ has $|G|^{p-1}$ elements, a multiple of $p$ if $p$ divides $|G|$. A group of order $p$ turns the ring, for as before $a_2 \cdots a_p a_1 = a_1^{-1}(a_1 a_2 \cdots a_p)a_1 = e$. Its fixed points are the $(a, a, \dots, a)$ with $a^p = e$, and one of these is $(e, e, \dots, e)$. Since $p$ is a prime, all other rings go off in families of $p$. So the number of fixed rings is a multiple of $p$, like $|X|$. It is not zero, so it is at least $p$. So some $a \ne e$ has $a^p = e$. Its order divides $p$ and is not $1$, so it is $p$.
 

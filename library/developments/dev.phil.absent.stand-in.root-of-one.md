@@ -68,7 +68,7 @@ So (b) is the gain. There are no gaps any more, and "not" has only one meaning. 
 ## Is the king of France a king?
 
 :::write itself line
-*The $F$ is $F$.* The smallest prime number is a prime number, and the oldest tree in the park is a tree. Is $e(F)$ always $F$, for every choice of stand-ins?
+*The $F$ is $F$.* The smallest prime number is the smallest prime number. If exactly one tree in the park is older than all the others, then the oldest tree in the park is the oldest one there. Is $e(F)$ always $F$, for every choice of stand-ins?
 :::
 
 :::pause
@@ -163,7 +163,7 @@ The condition has not disappeared. **It has moved from the grammar into the theo
 [Several people answered][^comments] below his article. Here are three, who do not agree with each other either.
 
 - Martin Escardó is against it. A definition is made here for technical reasons and not for mathematical ones, and one then has to explain to students why $1/0$ makes no sense and is $0$ all the same. "The formalization of mathematics should be as close as possible to the way we think about it". If something is tedious, "*the computer* should offer better support".
-- For Sebastian Reichelt $1/0 = 0$ is "actually the least harmful" case. Much worse is $0 - 1 = 0$ for the natural numbers. Read literally, this is false, and so it becomes more likely that a definition or a theorem "does not say what it is intended to say". He too disagrees with Buzzard's conclusion. In his view the program should make the usual definitions convenient.
+- For Sebastian Reichelt $1/0 = 0$ is "actually the least harmful" case. Much worse is $0 - 1 = 0$ for the natural numbers. Read literally, as the usual subtraction, this is false, since there $0 - 1$ is $-1$. (For a subtraction that is defined to stop at $0$ it is true.) So it becomes more likely that a definition or a theorem "does not say what it is intended to say". He too disagrees with Buzzard's conclusion. In his view the program should make the usual definitions convenient.
 - Neel Krishnaswami defends just this subtraction. For the natural numbers it is the "mathematically correct definition", because of [the way it fits to addition][^adjoint]. But he too warns against choices that please the machine rather than the mathematician.
 
 [^comments]: *Read.* The comments of 5 and 6 July 2020 under the same article. Buzzard answers Escardó that one could set it up the other way, "and have 1/0 literally not make sense".
@@ -177,7 +177,7 @@ So the logicians' question has come back as a question about tools. A theorem th
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- One can let something stand in for everything that is missing. Then every sentence is true or false.
+- If there is anything at all, one can choose something to stand in wherever not exactly one thing fits. Then every sentence is true or false.
 - Where the description fits, nothing changes. Where it does not, the truth value depends on the agreement, unless everything or nothing has the property that is asserted.
 - "The $F$ is $F$" needs a reason. It is certain if exactly one thing is $F$, or if everything is.
 - The condition does not disappear. It moves into the theorems.
@@ -211,7 +211,7 @@ You cannot tell from the look of a rule whether it survives. This is why it has 
 :::
 
 :::write forced proof | Not quite free
-Nothing seems to force us to take $0$. Suppose that somebody agrees on other values: for every rational number $a$ they choose some rational number as the value of $a/0$. But they want to keep the rule for multiplying fractions without any condition:
+Nothing seems to force us to take $0$. Suppose that somebody agrees on other values: for every rational number $a$ they choose some rational number as the value of $a/0$. (This leaves more freedom than the stand-ins above. The properties $x \cdot 0 = 1$ and $x \cdot 0 = 2$ are the same, since no number has them. So one stand-in $e$ would give $1/0$ and $2/0$ the same value.) But they want to keep the rule for multiplying fractions without any condition:
 
 > $\dfrac ab \cdot \dfrac cd = \dfrac{a\,c}{b\,d}$ for all rational numbers $a, b, c, d$.
 

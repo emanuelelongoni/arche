@@ -78,5 +78,15 @@ def test_whether_the_mathematics_changed(tmp_path):
     assert [len(said(w)) for w in ("yes", "no")] == [0, 1]
 
 
+def test_an_image_with_points_to_take_hold_of():
+    grip = '<svg ref={svg} onClick={(e) => e.x > 2} role="img" aria-label={`a > b`}>\n<Grip svg={svg} />\n</svg>'
+    assert hands.hidden("\n" + grip) == [2]
+    assert hands.hidden(grip.replace("img", "group")) == []
+    assert hands.hidden('<svg ref={s} role="img"><Arrow svg={s} /></svg>') == [1]
+    assert hands.hidden('<svg role="img"><path /></svg>' + grip.replace("img", "group")) == []
+    assert hands.hidden('<div role="img"><div /><div>a</div><button /></div>') == [1]
+    assert hands.hidden('<svg role="img" /><Grip svg={svg} />') == []
+
+
 def test_the_library():
     assert hands.main() == 0

@@ -5,7 +5,8 @@
 
 The forms are described in library/developments/README.md, "What the reader takes in hand". It checks that
 everything named exists, and that a proof on the bench agrees with itself: a line that does not rest on a
-condition stands when this condition is taken away. It does not read the mathematics.
+condition stands when this condition is taken away. It does not read the mathematics. In the tools it checks
+that no drawing is an image for a screen reader while there are points in it to take hold of.
 """
 import pathlib
 import re
@@ -117,12 +118,54 @@ def check(path, root=ROOT):
     return bad
 
 
+def tag_end(code, at):
+    """Where the tag that begins at `at` ends: a `>` inside braces or a string does not end it."""
+    depth, quote = 0, ""
+    for i in range(at, len(code)):
+        c = code[i]
+        if quote:
+            quote = "" if c == quote else quote
+        elif not depth and c in "\"'":
+            quote = c
+        elif c in "{}":
+            depth += 1 if c == "{" else -1
+        elif c == ">" and not depth:
+            return i + 1
+    return len(code)
+
+
+def hidden(code):
+    """The lines with an element of role img that holds something to take hold of: a screen reader may pass over it."""
+    lines = []
+    for tag in re.finditer(r"<([a-z]+)\b", code):
+        end, name = tag_end(code, tag.start()), tag[1]
+        opening = code[tag.start():end]
+        if not re.search(r"""\brole=["']img["']""", opening) or opening.endswith("/>"):
+            continue
+        depth, close = 1, len(code)
+        for t in re.finditer(rf"<(/?){name}\b", code[end:]):
+            if t[1]:
+                depth -= 1
+            elif not code[end + t.start():tag_end(code, end + t.start())].endswith("/>"):
+                depth += 1
+            if not depth:
+                close = end + t.start()
+                break
+        inside, ref = code[end:close], re.search(r"\bref=\{(\w+)\}", opening)
+        if re.search(r"<(?:Grip|Scrub|button|a|input)\b|role=\"slider\"|tabIndex=", inside) or ref and re.search(rf"\bsvg=\{{{ref[1]}\}}", inside):
+            lines.append(code.count("\n", 0, tag.start()) + 1)
+    return lines
+
+
 def main():
     folders = [ROOT / "library/developments", ROOT / "library/pages"]
     texts = sorted(p for f in folders for p in f.glob("*.md") if p.name != "README.md")
     faults = [f"{p.stem}: {f}" for p in texts for f in check(p)]
     benches = sorted((ROOT / "library/pages").glob("*.bench.yaml"))
     faults += [f"{p.name}: {f}" for p in benches for f in bench(yaml.safe_load(p.read_text(encoding="utf-8")))]
+    tools = sorted((ROOT / "web/components/study/hands").rglob("*.tsx"))
+    faults += [f'{p.relative_to(ROOT)}:{line}: role="img" hides the points in it from a screen reader, write role="group"'
+               for p in tools for line in hidden(p.read_text(encoding="utf-8"))]
     print("\n".join(faults) or f"{len(texts)} texts, {len(benches)} on the bench, no fault")
     return 1 if faults else 0
 

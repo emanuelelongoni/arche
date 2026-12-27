@@ -16,14 +16,14 @@ source:
   last: 231
 cited_uses:
 - atom: grp.cosets.normaliser
-  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
-    = 1$), [[grp.cosets.normaliser]].'
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1} = 1$),
+    [[grp.cosets.normaliser]].'
 - atom: grp.nilpotent.lower-central-series
-  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
-    = 1$), [[grp.cosets.normaliser]].'
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1} = 1$),
+    [[grp.cosets.normaliser]].'
 - atom: grp.nilpotent.nilpotent-group
-  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
-    = 1$), [[grp.cosets.normaliser]].'
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1} = 1$),
+    [[grp.cosets.normaliser]].'
 proves: grp.nilpotent.normaliser-condition
 scope_review: reconciled
 references:
@@ -32,8 +32,7 @@ references:
 - grp.nilpotent.nilpotent-group
 annotations:
   uses_note:
-  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1} = 1$),
-    [[grp.cosets.normaliser]].'
+  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1} = 1$), [[grp.cosets.normaliser]].'
   packaging:
   - 'Direct, by an extremal choice: the least $i$ with $\gamma_i \le H$.'
 requires:
@@ -46,3 +45,8 @@ requires:
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
   reason: The commutator containment makes the last outside term normalise H.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentNormaliserCondition1/Normal.lean
+  declaration: Arche.Lessons.Astra.NilpotentNormaliserCondition1.Normal.lastLower
+  scope: Last lower central term outside H. Includes the finite converse, solvable S3 and an infinite counterexample
+    via unbounded dihedral quotients.

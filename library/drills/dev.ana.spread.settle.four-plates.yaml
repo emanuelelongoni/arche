@@ -31,10 +31,10 @@ piles:
       y$. For $5 - xy$ both are $0$. For $x^2 + y^2$ the sum is $4$. This function is $0$ at the point $0$ and positive
       around it, so it cannot be an average there.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
-      declaration: Arche.Drills.Items.SpreadFourPlates.which_at_rest
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSettleFourPlates2/Rest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Rest.which_at_rest
+      scope: "All four tests on the full plane with harmonicity expressed as C² regularity and vanishing sum of the two second partials."
   - id: dev.ana.spread.settle.four-plates/centre-of-a-disc
     marks: {purpose: value-from-the-border, capability: apply, about: [ana.pde.mean-value], needs: [], world: round plate,
       load: 1, belief: One must solve an equation to find a temperature inside.}
@@ -52,10 +52,10 @@ piles:
     explanation: It is the average over the circle. The average of $y$ is $0$. As $x^2 + y^2 = 1$ and both squares have
       the same average, that of $x^2$ is $\frac12$. For $xy$ the points $(x, y)$ and $(-x, y)$ cancel.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
-      declaration: Arche.Drills.Items.SpreadFourPlates.centre_of_a_disc
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSettleFourPlates2/Disc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Disc.centre_of_a_disc
+      scope: "For each prescribed boundary function proves the centre temperature by matching circle averages with real parts of analytic polynomials."
 - name: border
   title: Turn and add
   show: 2
@@ -67,7 +67,7 @@ piles:
     marks: {purpose: symmetry-and-uniqueness, capability: apply, about: [ana.pde.maximum], needs: [], world: plates, load: 2,
       belief: Without the shape of the solution one cannot know a value inside.}
     form: numbers
-    question: A plate is in a state of rest. Some sides are kept at the given temperature, all others at $0$. What is the
+    question: A plate is in a state of rest. Some sides are kept at the given temperature, all others at $0$, with short continuous transitions at the corners, chosen such that the sum of all turned copies stays the same along the border. What is the
       temperature in the centre?
     rows:
     - an equilateral triangle, one side at $90$
@@ -81,10 +81,10 @@ piles:
       six copies have $2 \cdot 60$ on each side, so $6u = 120$. For the square four copies have $200$ on each side, so $4u
       = 200$. It does not matter which two sides are warm.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
-      declaration: Arche.Drills.Items.SpreadFourPlates.other_plates
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSettleFourPlates2/Polygon.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Polygon.other_plates
+      scope: "Centre values from harmonicity, compactness and analytic turns fixing the centre with each side counted once. Uses the continuous corner transitions of x.ana.pde.square.solution, not discontinuous vertex data."
   - id: dev.ana.spread.settle.four-plates/small-circle
     marks: {purpose: symmetry-and-uniqueness, capability: recognise, about: [ana.pde.maximum], needs: [], world: discs,
       load: 1, belief: Only the outermost border decides.}
@@ -95,10 +95,10 @@ piles:
     explanation: The difference is harmonic in the smaller disc, continuous up to its border and $0$ there. By the maximum
       principle it is $0$ in the smaller disc. That the functions live in a larger disc does no harm.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
-      declaration: Arche.Drills.Items.SpreadFourPlates.small_circle
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSettleFourPlates2/Disc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Disc.small_circle
+      scope: "Equality inside the smaller circle at any centre follows from the Poisson formula on its closed disc, inside the given larger open disc."
 - name: settle
   title: How long does it take?
   show: 1
@@ -125,7 +125,7 @@ piles:
       does so in the one that is $\lambda$ times as large. So times grow by $\lambda^2$. If the area is twice as large,
       then $\lambda^2 = 2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
-      declaration: Arche.Drills.Items.SpreadFourPlates.larger_plate
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSettleFourPlates2/Scale.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Scale.larger_plate
+      scope: "For the scaled heat solution checks the equation, start, fixed boundary and first time the supremum error falls to one tenth. Includes area doubling for finite positive area. Does not reprove heat uniqueness."

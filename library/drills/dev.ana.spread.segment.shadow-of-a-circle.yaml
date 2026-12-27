@@ -24,10 +24,10 @@ piles:
     explanation: At $x$ the pushes are $\frac ax$ and $\frac b{1 - x}$. They are equal for $a(1 - x) = bx$, so $x = \frac
       a{a + b}$. The larger charge keeps it further away.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadShadow.lean
-      declaration: Arche.Drills.Items.SpreadShadow.between_two
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSegmentShadowOfACircle2/Balance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Balance.between_two
+      scope: "Unique equilibrium in the open interval for all positive charges and each of the three exact positions."
   - id: dev.ana.spread.segment.shadow-of-a-circle/circle-potential
     marks: {purpose: potential-of-a-circle, capability: apply, about: [ana.potential.energy], needs: [], world: circle,
       load: 2, belief: Inside a charged circle one is pushed towards the centre.}
@@ -45,10 +45,10 @@ piles:
     explanation: Inside the circle the potential is $0$ everywhere, so $e^U = 1$ at the distances $0$ and $\frac12$. Outside
       it is $-\ln|x|$, as if all the charge were in the centre. So $e^U = \frac1{|x|} = \frac13$ at the distance $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadShadow.lean
-      declaration: Arche.Drills.Items.SpreadShadow.circle_potential
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSegmentShadowOfACircle2/Potential.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Potential.circlePotential
+      scope: "Circle mean of the log reciprocal distance inside and outside the unit circle, with its exponential at each requested radius."
 - name: shadow
   title: Look from the side
   show: 2
@@ -74,10 +74,10 @@ piles:
       degrees. For $0$ to $\frac{\sqrt2}2$ it is from $45$ to $90$ degrees, twice, so $90$ of $360$. Between $-\frac{\sqrt2}2$
       and $\frac{\sqrt2}2$ it is twice as much.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadShadow.lean
-      declaration: Arche.Drills.Items.SpreadShadow.shares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSegmentShadowOfACircle2/Arcs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Arcs.equilibriumShares
+      scope: "For any unit probability on the segment with least logarithmic energy, the three exact interval masses via the unique projected equilibrium."
   - id: dev.ana.spread.segment.shadow-of-a-circle/evenly-spread
     marks: {purpose: constant-potential, capability: recognise, about: [ana.spread.segment, ana.potential.energy], needs: [],
       world: segment, load: 2, belief: Spread evenly means that all forces cancel.}
@@ -89,10 +89,10 @@ piles:
       it is the shadow of the circle, which is not even. In fact the potential is $1$ in the middle and $1 - \ln2$ at the
       ends. So the charge is pushed to the ends.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadShadow.lean
-      declaration: Arche.Drills.Items.SpreadShadow.evenly_spread
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSegmentShadowOfACircle2/Potential.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Potential.evenlySpread
+      scope: "Uniform unit charge on the segment has unequal integral potentials at the centre and endpoints. Both endpoint values and nonconstancy are proved."
 - name: size
   title: Sizes of sets
   show: 2
@@ -116,10 +116,10 @@ piles:
     explanation: The disc has the capacity of its rim, and this is the radius. The segment has a quarter of its length.
       The set of the points $\frac1n$ with $0$ is countable, so its capacity is $0$, although it has infinitely many points.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadShadow.lean
-      declaration: Arche.Drills.Items.SpreadShadow.capacities
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSegmentShadowOfACircle2/Capacity.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Capacity.capacities
+      scope: "Exact logarithmic capacities for any closed disc of radius three, any length-four segment and the reciprocals with zero."
   - id: dev.ana.spread.segment.shadow-of-a-circle/which-needles
     marks: {purpose: capacity-of-a-set, capability: recognise, about: [ana.potential.capacity], needs: [], world: plane
         sets, load: 1, belief: A set without area has the capacity $0$.}
@@ -142,7 +142,7 @@ piles:
     explanation: Finite and countable sets have the capacity $0$. The short segment has the capacity $\frac1{4000}$ and
       the small circle $10^{-9}$. These are small numbers, but not $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadShadow.lean
-      declaration: Arche.Drills.Items.SpreadShadow.which_needles
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSegmentShadowOfACircle2/Capacity.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Capacity.which_needles
+      scope: "All four capacities, including the short segment and small circle, with zero exactly for options 0 and 2."

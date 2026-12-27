@@ -46,7 +46,8 @@ steps:
   output: Let $h$ be bounded and continuous and $T_{t_0}h=0$.
   title: Later it is zero too
 - id: s2
-  output: For fixed $x$ the function $z\mapsto\int\frac1{\sqrt{4\pi z}}e^{-(x-y)^2/(4z)}h(y)\,dy$ is holomorphic for $\operatorname{Re}z>0$.
+  output: For fixed $x$ the function $z\mapsto\int\frac1{\sqrt{4\pi z}}e^{-(x-y)^2/(4z)}h(y)\,dy$ is holomorphic
+    for $\operatorname{Re}z>0$.
   title: A holomorphic function of time
 - id: s3
   output: Part (a) holds.
@@ -57,3 +58,8 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: Fine patterns
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSpreadHeatWave1/Recover.lean
+  declaration: Arche.Lessons.Astra.AnaSpreadHeatWave1.Recover.certificate
+  scope: Heat injectivity by semigroup, holomorphic continuation using Morera and initial limit. Sine damping by
+    PDE uniqueness and arbitrarily small output sup norms.

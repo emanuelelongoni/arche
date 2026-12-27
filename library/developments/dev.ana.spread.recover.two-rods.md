@@ -128,7 +128,7 @@ Let $f$ be continuous and bounded, let $\int|f|$ and $\int|y|\,|f(y)|\,dy$ be fi
 $$\begin{aligned} &\left|u(x, t) - M\,K_t(x)\right| \\ &\quad\le \frac1{t\sqrt{8\pi e}}\int|y|\,|f(y)|\,dy . \end{aligned}$$
 :::
 
-So the error is smaller than the temperature itself by a factor like $\frac1{\sqrt t}$. After a long time the rod remembers one number, the total amount of heat. If you want to know more about the start, for instance [where its centre was][^centre], you have to measure more and more exactly.
+Compare this with the peak of $M\,K_t$, whose size is $\frac{|M|}{\sqrt{4\pi t}}$. For $M \ne 0$ the error is smaller than this peak by a factor like $\frac1{\sqrt t}$, or better. After a long time the rod remembers one number, the total amount of heat. If you want to know more about the start, for instance [where its centre was][^centre], you have to measure more and more exactly.
 
 [^centre]: The next term is $\frac{x}{2t}K_t(x)\int y\,f(y)\,dy$. It contains the centre of the heat. The one after it contains the width of the start. Each new number costs a further factor like $\sqrt t$ in exactness.
 

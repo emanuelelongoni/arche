@@ -18,7 +18,7 @@ lemma lower {G V : Type} [AddCommGroup G] [Finite G]
     rw [← Submodule.toAddSubgroup_eq_top, eq_top_iff, ← ht]
     exact AddSubgroup.closure_le _ |>.mpr Submodule.subset_span
   have b := finrank_span_le_card (R := F) (s : Set V)
-  rw [h, finrank_top, Set.toFinset_card, Set.fintypeCard_coe, hs] at b
+  rw [h, finrank_top, Set.toFinset_card, Fintype.card_coe, hs] at b
   exact b.trans (AddGroup.rank_le_of_surjective f hf)
 
 def red {n : ℕ} (h : 2 ∣ n) := (ZMod.castHom h F).toAddMonoidHom
@@ -41,6 +41,7 @@ lemma triple {m n p : ℕ} [NeZero m] [NeZero n] [NeZero p]
     H.add_mem (H.nsmul_mem x a.val) (H.add_mem (H.nsmul_mem y b.val) (H.nsmul_mem z c.val))
 
 lemma first : AddGroup.rank A = 1 := by
+  have : Nontrivial A := ⟨(0,0),(1,0),by decide⟩
   refine le_antisymm ?_ (AddGroup.rank_pos A)
   let s : Finset A := {(1,1)}
   let H := AddSubgroup.closure (s : Set A)
@@ -64,3 +65,43 @@ lemma second : AddGroup.rank B = 2 := by
     exact ⟨(u,v),Prod.ext hu hv⟩
   simpa [finrank_prod] using lower f h
 
+lemma third : AddGroup.rank C = 2 := by
+  apply le_antisymm
+  · let s : Finset C := {(1,0,1),(0,1,1)}
+    let H := AddSubgroup.closure (s : Set C)
+    have u : (1,0,1) ∈ H := AddSubgroup.subset_closure (by simp [s])
+    have v : (0,1,1) ∈ H := AddSubgroup.subset_closure (by simp [s])
+    have z := H.add_mem (H.nsmul_mem u 6) (H.nsmul_mem v 10)
+    rw [show 6 • ((1,0,1):C) + 10 • ((0,1,1):C) = (0,0,1) by decide] at z
+    have x := H.sub_mem u z
+    have y := H.sub_mem v z
+    rw [show ((1,0,1):C) - (0,0,1) = (1,0,0) by decide] at x
+    rw [show ((0,1,1):C) - (0,0,1) = (0,1,0) by decide] at y
+    exact (AddGroup.rank_le (S := s) (triple H x y z)).trans (by decide)
+  let f := (red (by decide : 2 ∣ 6)).prodMap
+    ((red (by decide : 2 ∣ 10)).comp (AddMonoidHom.fst (ZMod 10) (ZMod 15)))
+  have h : Function.Surjective f := by
+    rintro ⟨a,b⟩
+    obtain ⟨u,hu⟩ := onto (by decide : 2 ∣ 6) a
+    obtain ⟨v,hv⟩ := onto (by decide : 2 ∣ 10) b
+    exact ⟨(u,v,0),Prod.ext hu hv⟩
+  simpa [finrank_prod] using lower f h
+
+lemma fourth : AddGroup.rank D = 3 := by
+  apply le_antisymm
+  · let s : Finset D := {(1,0,0),(0,1,0),(0,0,1)}
+    refine (AddGroup.rank_le (S := s) ?_).trans (by decide)
+    apply triple <;> exact AddSubgroup.subset_closure (by simp [s])
+  let f := (AddMonoidHom.id F).prodMap ((AddMonoidHom.id F).prodMap (red (by decide : 2 ∣ 6)))
+  have h : Function.Surjective f := by
+    rintro ⟨a,b,c⟩
+    obtain ⟨u,hu⟩ := onto (by decide : 2 ∣ 6) c
+    exact ⟨(a,b,u),Prod.ext rfl (Prod.ext rfl hu)⟩
+  simpa [finrank_prod] using lower f h
+
+theorem certificate :
+    AddGroup.rank A = 1 ∧ AddGroup.rank B = 2 ∧
+    AddGroup.rank C = 2 ∧ AddGroup.rank D = 3 :=
+  ⟨first,second,third,fourth⟩
+
+end Arche.Lessons.Astra.ClaimsDevRingNearCompleteNameAnyElement2.Groups

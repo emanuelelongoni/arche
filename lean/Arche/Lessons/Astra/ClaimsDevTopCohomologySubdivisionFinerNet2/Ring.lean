@@ -47,7 +47,7 @@ lemma reversed : reflect.f 1 trip.val = -trip.val := by
   rw [show word ℤ ([1,0,2] : List V) = -word ℤ ([0,1,2] : List V) from by
     simp only [word, ← mul_assoc]
     rw [show vtx ℤ (1 : V) * vtx ℤ 0 = -(vtx ℤ 0 * vtx ℤ 1) from
-      eq_neg_of_add_eq_zero_left (ExteriorAlgebra.ι_add_mul_swap _ _), neg_mul],
+      eq_neg_of_add_eq_zero_left (ExteriorAlgebra.ι_add_mul_swap _ _), neg_mul,neg_mul],
     map_neg]
 
 private lemma no_faces (x : (chains ℤ ringK).X 2) : x = 0 := by
@@ -57,7 +57,7 @@ private lemma no_faces (x : (chains ℤ ringK).X 2) : x = 0 := by
     rw [List.toFinset_card_of_nodup hn,hl] at h
     omega
   · intro x y hx hy; rw [hx,hy,add_zero]
-  · intro r x hx; subst x; exact smul_zero r _
+  · intro r x hx; subst x; exact smul_zero r
 
 private lemma distinct : -trip.val ≠ trip.val := by
   intro he
@@ -138,3 +138,22 @@ theorem forced (P : Finset V → Complex V) (hp : covers P) (hb : cone (P {1})) 
     · rw [show ({0,2} : Finset V) = insert 2 {0} by decide]
       exact hv _ h.2
 
+lemma no_acyclic (Q : Pieces ringK (chains ℤ ringK))
+    (hp : ∀ n, Carried Q (reflect.f n)) (hi : ∀ n, Carried Q (Cx.Hom.one.f n))
+    (up : Unital Q reflect) (ui : Unital Q Cx.Hom.one) : False := by
+  obtain ⟨h,_⟩ := homotopy Q reflect Cx.Hom.one hp hi up ui
+  apply action.2
+  rw [sameH h,Cx.Hom.onH_one]
+
+theorem reflect_a_ring :
+    (∀ n x, (chains ℤ ringK).bd n (reflect.f (n+1) x) = reflect.f n ((chains ℤ ringK).bd n x)) ∧
+    reflect.onH 1 (Cx.hcl trip) = -Cx.hcl trip ∧ reflect.onH 1 (Cx.hcl trip) ≠ Cx.hcl trip ∧
+    (∀ P, covers P → cone (P {1}) →
+      ∃ e ∈ ringK.faces, e.card = 2 ∧ allEdges (P e) ∧ ¬ cone (P e)) ∧
+    (∀ Q : Pieces ringK (chains ℤ ringK), (∀ n, Carried Q (reflect.f n)) →
+      (∀ n, Carried Q (Cx.Hom.one.f n)) → Unital Q reflect → Unital Q Cx.Hom.one → False) :=
+  ⟨reflect.comm,action.1,action.2,forced,no_acyclic⟩
+
+end
+
+end Arche.Lessons.Astra.ClaimsDevTopCohomologySubdivisionFinerNet2.Ring

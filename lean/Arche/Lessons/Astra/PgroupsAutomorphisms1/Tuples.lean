@@ -82,14 +82,74 @@ theorem count [Fact p.Prime] (hn : Nat.card G = p^n) (hd : Group.rank G = d) :
     Nat.card (Generating G d) = p^(d*(n-d)) * Nat.card (GL (Fin d) (ZMod p)) := by
   subst d
   obtain ⟨c⟩ := exists_basis (IsPGroup.of_card hn)
-  letI := Fintype.ofFinite (Generating (G ⧸ frattini G) (Group.rank G))
+  let := Fintype.ofFinite (Generating (G ⧸ frattini G) (Group.rank G))
   rw [← Nat.card_congr (Equiv.sigmaFiberEquiv (project (G := G) (d := Group.rank G))),
     Nat.card_sigma]
   simp_rw [fiber,card_frattini_pow hn]
   rw [Finset.sum_const,Finset.card_univ,smul_eq_mul,← Nat.card_eq_fintype_card,bases c,mul_comm]
 
-#check Nat.Prime.dvd_finset_prod_iff
-#check Nat.dvd_sub_self_left
-#check Nat.eq_of_mul_eq_mul_right
-#check Nat.Prime.dvd_of_dvd_pow
+abbrev Orbits (G : Type*) [Group G] (d : ℕ) :=
+  Quotient (MulAction.orbitRel (MulAut G) (Generating G d))
+
+omit [Finite G] in
+theorem transitive [Nonempty (Generating G d)] :
+    Nat.card (Orbits G d) = 1 ↔
+      ∀ x y : Generating G d, ∃ α : MulAut G, α • x = y := by
+  rw [Nat.card_eq_one_iff_unique]
+  constructor
+  · rintro ⟨s,_⟩ x y
+    exact MulAction.orbitRel_apply.mp (Quotient.exact
+      (s.elim (Quotient.mk _ y) (Quotient.mk _ x)))
+  intro h
+  refine ⟨⟨?_⟩,⟨Quotient.mk _ (Classical.arbitrary (Generating G d))⟩⟩
+  rintro ⟨x⟩ ⟨y⟩
+  exact Quotient.sound (MulAction.orbitRel_apply.mpr (h y x))
+
+theorem primes {q : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : q ≠ p)
+    (h : q ∣ p^(d*(n-d)) * (∏ i : Fin d, (p^d - p^i.val))) :
+    ∃ i : ℕ, 1 ≤ i ∧ i ≤ d ∧ q ∣ p^i - 1 := by
+  have no (k : ℕ) : ¬ q ∣ p^k := fun t =>
+    ne ((Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow t))
+  obtain ⟨i,_,hi⟩ := hq.prime.exists_mem_finset_dvd ((hq.dvd_mul.mp h).resolve_left (no _))
+  refine ⟨d-i.val,by omega,by omega,?_⟩
+  apply Or.resolve_left _ (no i.val)
+  apply hq.dvd_mul.mp
+  rwa [Nat.mul_sub,mul_one,← pow_add,Nat.add_sub_of_le i.isLt.le]
+
+theorem certificate (hp : p.Prime) (hn : Nat.card G = p^n) (hd : Group.rank G = d) :
+    let N := p^(d*(n-d)) * Nat.card (GL (Fin d) (ZMod p))
+    Nat.card (Generating G d) = N ∧
+    Nat.card (GL (Fin d) (ZMod p)) = (∏ i : Fin d, (p^d - p^i.val)) ∧
+    (∀ (α : MulAut G) (x : Generating G d) i, (α • x).1 i = α (x.1 i)) ∧
+    (∀ x : Generating G d, MulAction.stabilizer (MulAut G) x = ⊥) ∧
+    Nat.card (MulAut G) ∣ N ∧ N / Nat.card (MulAut G) = Nat.card (Orbits G d) ∧
+    (Nat.card (MulAut G) = N ↔ ∀ x y : Generating G d, ∃ α : MulAut G, α • x = y) ∧
+    (∀ q : ℕ, q.Prime → q ≠ p → q ∣ Nat.card (MulAut G) →
+      ∃ i : ℕ, 1 ≤ i ∧ i ≤ d ∧ q ∣ p^i - 1) ∧
+    (d = 0 → Nat.card (Generating G d) = 1 ∧ Nat.card (MulAut G) = 1) := by
+  intro N
+  let := Fact.mk hp
+  have c := count hn hd
+  have gl : Nat.card (GL (Fin d) (ZMod p)) = ∏ i : Fin d, (p^d - p^i.val) := by
+    rw [Matrix.card_GL_field]; simp
+  have pos : 0 < N := Nat.mul_pos (pow_pos hp.pos _) Nat.card_pos
+  have : Nonempty (Generating G d) := Nat.card_pos_iff.mp (c.symm ▸ pos) |>.1
+  have action : N = Nat.card (Orbits G d) * Nat.card (MulAut G) :=
+    c.symm.trans ((Nat.card_congr (MulAction.selfEquivOrbitsQuotientProd
+      (free (G := G) (d := d)))).trans (Nat.card_prod _ _))
+  have dvd : Nat.card (MulAut G) ∣ N := action.symm ▸ dvd_mul_left _ _
+  refine ⟨c,gl,fun _ _ _ => rfl,free,dvd,?_,?_,?_,?_⟩
+  · rw [action,Nat.mul_div_cancel _ Nat.card_pos]
+  · rw [← transitive,action]
+    exact ⟨fun h => Nat.eq_of_mul_eq_mul_right Nat.card_pos
+      (h.symm.trans (one_mul _).symm),fun h => by rw [h,one_mul]⟩
+  · intro q hq ne h
+    apply primes (d := d) (n := n) hp hq ne
+    rw [← gl]
+    exact h.trans dvd
+  · intro z
+    have one : N = 1 := by unfold N; rw [gl,z]; simp
+    exact ⟨c.trans one,Nat.eq_one_of_dvd_one (one ▸ dvd)⟩
+
+
 end Arche.Lessons.Astra.PgroupsAutomorphisms1.Tuples

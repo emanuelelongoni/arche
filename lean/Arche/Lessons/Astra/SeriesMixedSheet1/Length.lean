@@ -312,4 +312,84 @@ example [Subsingleton G] : rank G = 0 ∧ chiefLen G = 0 ∧ len G = 0 := by
   have b := (refineAndCount G).2.2.2.1
   omega
 
+lemma len_iso {A B : Type u} [Group A] [Group B] [Finite A] [Finite B]
+    (e : A ≃* B) : len A = len B := by
+  obtain ⟨S,h⟩ := exists_composition_by_descent A
+  exact (length_eq h).symm.trans (length_eq (S := transport S e)
+    (transport_factorsHave isSimpleGroup_invariant h e))
+
+/-- Additivity at a normal step, by splicing the two composition series. -/
+lemma normalDrop {H K : Subgroup G} (lt : H < K) (hn : (H.subgroupOf K).Normal) :
+    len H < len K ∧ (len H + 1 = len K → SimpleStep H K) := by
+  obtain ⟨Q,hq⟩ := exists_composition_by_descent (Factor K H)
+  obtain ⟨T,ht⟩ := exists_composition_by_descent (H.subgroupOf K)
+  have add : Q.length + T.length = len K :=
+    length_eq (S := splice Q T) (splice_factorsHave isSimpleGroup_invariant hq ht)
+  have a := (length_eq ht).trans (len_iso (Subgroup.subgroupOfEquivOfLe lt.le))
+  have pos : 0 < Q.length := by
+    by_contra! h
+    have e : (⊤ : Subgroup (Factor K H)) = ⊥ :=
+      (tm_zero Q).symm.trans (tm_of_le Q h)
+    apply lt.not_ge
+    apply subsingleton_factor_iff.mp
+    exact ⟨fun x y => by
+      have z (w : Factor K H) : w = 1 := Subgroup.mem_bot.mp (e ▸
+        (show w ∈ (⊤ : Subgroup (Factor K H)) from Subgroup.mem_top w))
+      exact (z x).trans (z y).symm⟩
+  refine ⟨by omega, fun eq => ⟨hn, simple_of_one ?_⟩⟩
+  rw [← length_eq hq]
+  omega
+
+/-- Count strict drops, skipping equal terms in the witnessing normal chain. -/
+lemma subnormalDrop {H K : Subgroup G} (lt : H < K) (sn : H.IsSubnormal) :
+    len H < len K ∧ (len H + 1 = len K → SimpleStep H K) := by
+  obtain ⟨n,f,h0,hn,step,_⟩ := joined_of_le sn lt.le
+  have aux (i : ℕ) (hi : i ≤ n) : f i = K ∨
+      (len (f i) < len K ∧ (len (f i) + 1 = len K → SimpleStep (f i) K)) := by
+    induction i with
+    | zero => exact Or.inl h0
+    | succ i ih =>
+      specialize ih (by omega)
+      obtain ⟨le,norm⟩ := step i hi
+      rcases le.eq_or_lt with eq | less
+      · rwa [eq]
+      have d := normalDrop less norm
+      right
+      rcases ih with eq | ⟨prev,_⟩
+      · rwa [← eq]
+      · exact ⟨lt_trans d.1 prev, fun e => by have := d.1; omega⟩
+  have r := aux n le_rfl
+  rw [hn] at r
+  exact r.resolve_left lt.ne
+
+/-- The length-drop proof for a strict chain of subnormal subgroups. -/
+theorem byDrops (G : Type u) [Group G] [Finite G] : ChainBound G := by
+  intro S hs sn
+  let L (i : ℕ) := len (tm S i)
+  have init : L 0 = len G := by
+    unfold L
+    rw [tm_zero]
+    exact len_iso Subgroup.topEquiv
+  have step (i : ℕ) (hi : i < S.length) :
+      L (i+1) < L i ∧ (L (i+1) + 1 = L i → SimpleStep (tm S (i+1)) (tm S i)) := by
+    apply subnormalDrop (tm_lt_of_strict hs (Nat.lt_succ_self i) hi)
+    exact (tm_val S (⟨i+1,by omega⟩ : Fin (S.length+1))) ▸ sn ⟨i+1,by omega⟩
+  have count (i j : ℕ) (le : i ≤ j) (hj : j ≤ S.length) :
+      L j + j ≤ L i + i := by
+    induction j,le using Nat.le_induction with
+    | base => exact le_rfl
+    | succ k _ ih =>
+      have := (step k hj).1
+      specialize ih (by omega)
+      omega
+  have full := count 0 S.length (Nat.zero_le _) le_rfl
+  refine ⟨by omega, fun eq => ?_, length_eq⟩
+  intro i
+  have left := count 0 i.val (Nat.zero_le _) i.isLt.le
+  have right := count (i.val+1) S.length i.isLt le_rfl
+  have drop := step i.val i.isLt
+  have d := drop.2 (by omega)
+  rw [← tm_val S i.succ, ← tm_val S i.castSucc]
+  exact d
+
 end Arche.Lessons.Astra.SeriesMixedSheet1.Length

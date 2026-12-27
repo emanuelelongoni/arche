@@ -57,5 +57,39 @@ theorem bases [Fact p.Prime] (c : G ≃* Multiplicative (Fin d → ZMod p)) :
       Subtype.ext (funext onX)⟩
   exact (Nat.card_congr (Equiv.ofBijective f bi)).symm.trans (Nat.card_congr e.toEquiv)
 
+def project (x : Generating G d) : Generating (G ⧸ frattini G) d :=
+  ⟨fun i => (x.1 i : G ⧸ frattini G), by
+    have h := congrArg (Subgroup.map (QuotientGroup.mk' (frattini G))) x.2
+    rw [MonoidHom.map_closure, ← Set.range_comp, map_top_of_surjective _
+      (QuotientGroup.mk'_surjective _)] at h
+    exact h⟩
 
+theorem fiber (y : Generating (G ⧸ frattini G) d) :
+    Nat.card {x : Generating G d // project x = y} = Nat.card (frattini G) ^ d := by
+  choose z hz using fun i => QuotientGroup.mk_surjective (y.1 i)
+  let e : {x : Generating G d // project x = y} ≃ Lifts z :=
+    { toFun := fun x => ⟨x.1.1,fun i =>
+        (congrArg (fun w : Generating (G ⧸ frattini G) d => w.1 i) x.2).trans (hz i).symm⟩
+      invFun := fun t => by
+        have h : (fun i => (t.1 i : G ⧸ frattini G)) = y.1 :=
+          funext fun i => (t.2 i).trans (hz i)
+        exact ⟨⟨t.1,generate t.1 (by rw [h]; exact y.2)⟩,Subtype.ext h⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  exact (Nat.card_congr e).trans (card_lifts z)
+
+theorem count [Fact p.Prime] (hn : Nat.card G = p^n) (hd : Group.rank G = d) :
+    Nat.card (Generating G d) = p^(d*(n-d)) * Nat.card (GL (Fin d) (ZMod p)) := by
+  subst d
+  obtain ⟨c⟩ := exists_basis (IsPGroup.of_card hn)
+  letI := Fintype.ofFinite (Generating (G ⧸ frattini G) (Group.rank G))
+  rw [← Nat.card_congr (Equiv.sigmaFiberEquiv (project (G := G) (d := Group.rank G))),
+    Nat.card_sigma]
+  simp_rw [fiber,card_frattini_pow hn]
+  rw [Finset.sum_const,Finset.card_univ,smul_eq_mul,← Nat.card_eq_fintype_card,bases c,mul_comm]
+
+#check Nat.Prime.dvd_finset_prod_iff
+#check Nat.dvd_sub_self_left
+#check Nat.eq_of_mul_eq_mul_right
+#check Nat.Prime.dvd_of_dvd_pow
 end Arche.Lessons.Astra.PgroupsAutomorphisms1.Tuples

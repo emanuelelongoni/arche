@@ -6,6 +6,8 @@ commission: the reading "how-rigid-such-function" of the inquiry "holomorphic" i
 checks: dev.ana.complex.identity.halving-each-time/checks/
 mathematics: dev.ana.complex.identity.halving-each-time/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Is there a function with $f(1) = \frac12$, $f(\frac12) = \frac14$, $f(\frac13) = \frac18$, and so on? At $\frac1n$ it should have the value $2^{-n}$, for every $n$.

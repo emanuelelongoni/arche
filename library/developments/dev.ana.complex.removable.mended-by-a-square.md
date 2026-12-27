@@ -6,6 +6,8 @@ commission: the reading "what-happens-near-hole" of the inquiry "residues" in do
 checks: dev.ana.complex.removable.mended-by-a-square/checks/
 mathematics: dev.ana.complex.removable.mended-by-a-square/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 The function $\sin\frac1x$ lives on the line without $0$. It stays between $-1$ and $1$, and near $0$ it swings to and fro, faster and faster. You may give it any value at $0$ that you like. It will not become continuous. There is a hole in it, and the hole cannot be mended.
@@ -111,6 +113,8 @@ So there are three kinds of holes, and nothing in between:
 
 On the line there is no such list. The function $\sin\frac1x$ is bounded, and its hole is a real one.
 
+::live ana-complex/way-in
+
 ::drills kinds
 
 ## What a round trip costs
@@ -128,6 +132,10 @@ For $m \ge 2$ the function $\frac1{(z - a)^m}$ has the antiderivative $-\frac1{(
 [^free]: If a continuous function has an antiderivative along the way, only the two ends count. And on a disc every holomorphic function has one. [When does a round trip cost nothing?](/read/dev.ana.complex.goursat.round-trip)
 
 Of the whole function only *one number* is left. It is called the *residue* of $f$ at $a$, that which remains, and one writes $\operatorname{Res}_af = c_1$. The pole may be as strong as it likes. If $c_1 = 0$, the round trip is free.
+
+:::aloud
+$\operatorname{Res}_af$ | the residue of f at a
+:::
 
 And if [several poles][^disc] lie inside the circle?
 

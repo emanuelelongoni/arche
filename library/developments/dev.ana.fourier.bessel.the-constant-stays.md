@@ -6,6 +6,8 @@ commission: the reading "how-much-of-each-wave" of the inquiry "fourier-series" 
 checks: dev.ana.fourier.bessel.the-constant-stays/checks/
 mathematics: dev.ana.fourier.bessel.the-constant-stays/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Which constant is closest to $x^4$ between $-1$ and $1$? Let us measure the distance in the mean square: take the difference, square it, and take the average over the interval. Then the best constant is the average of $x^4$, which is $\frac15$.
@@ -69,6 +71,10 @@ The *partial sums* of $f$ are $S_Nf = \sum_{n = -N}^N\hat f(n)e_n$. The *mean sq
 
 We shall also call $\hat f(n)$ the *share* of the wave $e_n$ in $f$. The share $\hat f(0)$ is the average of $f$.
 
+:::aloud
+$\hat f(n)$ | f hat of n
+:::
+
 :::pause
 Let $f(x) = \cos2\pi x$. Which shares are not $0$? And what are the shares of $\sin2\pi x$?
 +++
@@ -118,6 +124,8 @@ $$\begin{aligned}&\Bigl\|f - \sum c_ne_n\Bigr\|^2\\&\qquad = \|f - S_Nf\|^2 + \s
 
 Look at what (b) says. The best number in front of $e_n$ is $\hat f(n)$, and in this number there is no $N$. If we allow more waves tomorrow, [the shares of today stay as they are][^shadows]. We only add new ones.
 
+::live ana-fourier/best
+
 [^shadows]: ![shadows]
   A function (dark) and its best approximations with $N = 1$, $N = 2$ and $N = 5$ (red, from top to bottom). Below, the sizes $|\hat f(n)|$ of the shares for $n = 0, 1, \dots, 8$.
 
@@ -136,6 +144,8 @@ A circle has no first point. Where we put $x = 0$ is our choice. If somebody cho
 $$e_n(x + a) = e^{2\pi ina}e_n(x) .$$
 
 It is only multiplied by a number. So a shift multiplies the share $\hat f(n)$ by $e_n(a)$, and [its size does not change][^size]. How much there is of each wave does not depend on where one begins to count.
+
+::live ana-fourier/start
 
 [^size]: The number $e_n(a)$ has the absolute value $1$. So only the direction of the share changes, and with it the places of the crests.
 

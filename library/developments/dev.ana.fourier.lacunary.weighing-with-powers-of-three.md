@@ -6,6 +6,8 @@ commission: the reading "what-if-most-frequencies-missing" of the inquiry "fouri
 checks: dev.ana.fourier.lacunary.weighing-with-powers-of-three/checks/
 mathematics: dev.ana.fourier.lacunary.weighing-with-powers-of-three/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 You have a balance with two pans and three weights, of $1$, $3$ and $9$ grams. A weight may lie in the pan with the goods, or in the other pan, or stay in the box. To weigh $5$ grams, put $9$ on one side, and $3$ and $1$ to the goods: $5 = 9 - 3 - 1$.
@@ -62,6 +64,8 @@ We have $\lambda_{k - 1} \le \frac{\lambda_k}3$, $\lambda_{k - 2} \le \frac{\lam
 
 So the only way to get the frequency $\lambda_k$ is to take $\frac{u_k}2e_{\lambda_k}$ from the $k$th factor and $1$ from all others.
 :::
+
+::live ana-fourier/balance
 
 ::drills weigh
 

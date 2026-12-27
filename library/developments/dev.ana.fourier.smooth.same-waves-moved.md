@@ -6,6 +6,8 @@ commission: the reading "what-smoothness-coefficients" of the inquiry "fourier-s
 checks: dev.ana.fourier.smooth.same-waves-moved/checks/
 mathematics: dev.ana.fourier.smooth.same-waves-moved/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Add up the waves $\sin2\pi x$, $\sin4\pi x$, $\sin6\pi x, \dots$ with the weights $1, \frac12, \frac13, \dots$ Stop where you like. The sum stays [below $1.86$][^arch], at every $x$ and however far you have gone.
@@ -76,6 +78,8 @@ Integrate by parts until the integral that remains is $0$. In the third case, tr
 :::
 
 There is a pattern. A *jump* of $f$ leaves shares of the size $\frac1n$. A *corner* is a jump of the slope, and it leaves $\frac1{n^2}$. A jump in the second derivative leaves $\frac1{n^3}$, and so on. [The rougher the function, the more it needs of the fast waves.][^falls]
+
+::live ana-fourier/speed
 
 [^falls]: ![falls]
   The sizes $|\hat f(n)|$ for odd $n$ from $1$ to $31$. Both scales grow by factors, so that a power of $n$ is a straight line. Rings: a jump. Light dots: a corner. Dark dots: the function $e^{\cos2\pi x}$, which has derivatives of all orders and leaves the picture after $n = 5$.

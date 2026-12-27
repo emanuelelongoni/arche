@@ -6,6 +6,8 @@ commission: the reading "how-integral-count-zeros" of the inquiry "residues" in 
 checks: dev.ana.complex.argument.dog-on-a-leash/checks/
 mathematics: dev.ana.complex.argument.dog-on-a-leash/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Somebody walks in the park, with a dog on a leash. There is [a lamp post][^park]. The leash may become longer and shorter, but it is always shorter than the distance from the walker to the post. At the end both are back where they began. The walker has gone round the post three times.
@@ -55,6 +57,8 @@ Seen from a point inside, one walks once round the edge: $1$. Seen from a point 
 :::
 
 So for a polynomial the number of turns is [the number of zeros in the disc][^values], each counted with its order. One need not go in. It is enough to walk along the edge and watch.
+
+::live ana-complex/zeros
 
 [^values]: ![values]
   Left, a disc and the three zeros of $f(z) = z^3 + 0.3z + 0.25$. Right, the way of $f(z)$ while $z$ goes once round the edge. It goes three times round $0$.
@@ -114,6 +118,8 @@ $$N(t) = \frac1{2\pi i}\int\frac{f'(z) + tg'(z)}{f(z) + tg(z)}\,dz .$$
 
 The denominator stays away from $0$, because $|f| - |g|$ has a positive least value on the circle. So the integrand depends continuously on $z$ and $t$, and the integral depends continuously on $t$. But $N(t)$ is a whole number. [A continuous function on an interval with whole values is constant](/read/dev.ana.line.equivalent-forms.six-promises), since it takes every value between two of its values.
 :::
+
+::live ana-complex/zeros show=leash
 
 How does one use the theorem? One needs a part of the function that is larger than all the rest together, along the whole edge.
 

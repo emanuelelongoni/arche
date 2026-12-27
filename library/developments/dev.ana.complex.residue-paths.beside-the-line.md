@@ -6,6 +6,8 @@ commission: the reading "which-definite-integrals-fall-residues" of the inquiry 
 checks: dev.ana.complex.residue-paths.beside-the-line/checks/
 mathematics: dev.ana.complex.residue-paths.beside-the-line/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 What is the area under $\dfrac1{1 + x^4}$ over the whole line? It lies between $1$ and $2.7$. [One can say so at once.][^rough] An antiderivative exists, and it is long: a logarithm and two arcus tangents.
@@ -98,6 +100,8 @@ What is the residue of $\frac{e^{iz}}{1 + z^2}$ at $i$? And what does the half c
 +++
 On the half circle the function has at most the size $\frac1{R^2 - 1}$, so its part has at most the absolute value $\frac{\pi R}{R^2 - 1}$, which tends to $0$. The residue at $i$ is $\frac{e^{i \cdot i}}{2i} = \frac{e^{-1}}{2i}$. So the integral is $\frac\pi e \approx 1.16$. The cosine is the real part of $e^{ix}$, and the result is real, so the integral with the cosine is $\frac\pi e$, too.
 :::
+
+::live ana-complex/back
 
 In the same way one gets $\pi e^{-t}$ for $\frac{\cos tx}{1 + x^2}$, if $t \ge 0$. The faster the wave, the smaller the integral, and it falls like an exponential function. The $1$ in the exponent $-1 \cdot t$ is the distance of the pole from the line. So the poles beside the line decide [how much of a fast wave there is in a function on the line](/read/dev.ana.transform.inversion.four-times-back).
 

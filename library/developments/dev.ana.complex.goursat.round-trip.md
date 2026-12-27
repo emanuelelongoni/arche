@@ -6,6 +6,8 @@ commission: the reading "when-does-a-round-trip-cost-nothing" of the inquiry "ho
 checks: dev.ana.complex.goursat.round-trip/checks/
 mathematics: dev.ana.complex.goursat.round-trip/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Walk round the triangle with the corners $0$, $4$ and $3i$, in this order and back to $0$. Every step is a small complex number. Multiply each step by the place where you are, and add everything up. If the length of the longest step tends to $0$, the sum tends to $0$.
@@ -182,6 +184,8 @@ With $\gamma(t) = re^{it}$ we add up $\frac1{re^{it}} \cdot ire^{it} = i$. The r
 :::
 
 So $\frac1z$ has no antiderivative on the plane without $0$. But on every disc that does not contain $0$ it has one. In such a disc one can choose [a logarithm][^log]. If one goes once round $0$, counterclockwise, and takes the logarithm along, one comes back with another one, larger by $2\pi i$. That is what the round trip costs. Whether *every* closed path costs nothing does not depend on the function alone, but also on the holes of the place where it lives.
+
+::live ana-complex/trip
 
 [^log]: A holomorphic function $F$ with $e^{F(z)} = z$. Then $F'(z)e^{F(z)} = 1$, so $F'(z) = \frac1z$. Conversely, let $P$ be an antiderivative of $\frac1z$ on the disc. The derivative of $ze^{-P(z)}$ is $0$, so this is a constant, and it is not $0$. Add a suitable constant to $P$, and $e^{P(z)} = z$. As $e^{2\pi i} = 1$, with $F$ also $F + 2\pi i$ is a logarithm.
 

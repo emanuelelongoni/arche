@@ -6,6 +6,8 @@ commission: the reading "does-it-converge-almost-everywhere" of the inquiry "fou
 checks: dev.ana.fourier.carleson.running-intervals/checks/
 mathematics: dev.ana.fourier.carleson.running-intervals/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 The Fourier series of a continuous function [can run away at a point](/read/dev.ana.fourier.divergence.half-of-a-small-sum). And if it can do so at one point, why not at many? Can it run away at so many points that they fill a set of positive length?
@@ -105,6 +107,8 @@ Let an interval [run round the circle][^running]. The $k$th interval has the len
 :::recall guess
 No. The functions can become small as a whole and still disturb every point again and again. A small set can be everywhere, one place after the other.
 :::
+
+::live ana-fourier/runner
 
 So the partial sums could behave like this: a smaller and smaller error that runs round and never comes to rest at any point. To exclude it one has to look at all $N$ at the same time.
 

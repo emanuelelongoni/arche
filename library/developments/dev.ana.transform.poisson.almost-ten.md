@@ -6,6 +6,8 @@ commission: the reading "what-summing-over-integers-connect" of the inquiry "fou
 checks: dev.ana.transform.poisson.almost-ten/checks/
 mathematics: dev.ana.transform.poisson.almost-ten/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Take the numbers $e^{-\pi n^2/100}$ for all whole numbers $n$, positive and negative, and add them up:
@@ -83,6 +85,8 @@ On the right the term with $k = 0$ is $10$. The next two together are $20e^{-100
 :::recall guess
 With $400$ in place of $100$ the sum is almost exactly $\sqrt{400} = 20$, and the error begins only after more than $500$ zeros. The ten is $\hat f(0)$, the area below the bell. The error consists of the values of $\hat f$ at $1, -1, 2, -2, \dots$ A wide and smooth function [contains almost nothing of these fast waves][^wrap].
 :::
+
+::live ana-transform/widths
 
 [^wrap]: ![wrap]
   A bell that is not even very wide, and its shifts by whole numbers. Their sum (red) is already almost constant.

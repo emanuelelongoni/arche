@@ -6,6 +6,8 @@ commission: the reading "what-happens-at-a-jump" of the inquiry "fourier-converg
 checks: dev.ana.fourier.gibbs.getting-worse/checks/
 mathematics: dev.ana.fourier.gibbs.getting-worse/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Let us build a saw from waves. One tooth of it is
@@ -49,6 +51,10 @@ To the mean $\frac{p + m}2$, if $f$ comes to $p$ and $m$ fast enough. The proof 
 Let $f$ have the period $1$, and let it be [continuous but for finitely many points][^points] in each period. Let $f$ have the limits $f(x+)$ and $f(x-)$ at $x$ from the right and from the left, and let there be numbers $C$, $\alpha > 0$ and $\delta > 0$ with $|f(x \pm t) - f(x\pm)| \le Ct^\alpha$ for $0 < t \le \delta$. Then
 
 $$S_Nf(x) \to \frac{f(x+) + f(x-)}2 .$$
+:::
+
+:::aloud
+$f(x+)$ | f of x plus
 :::
 
 [^points]: And bounded, so that the shares are ordinary integrals. The theorem holds for all integrable functions.
@@ -103,6 +109,8 @@ The same calculation works at $x = \frac s{2N}$ for each fixed $s > 0$. There th
 Both. At every fixed point the sum tends to the saw. But the highest value tends to $G \approx 0.5895$, and with a million waves it is still about that. It is taken nearer and nearer to the jump, and every fixed point is passed at some time.
 :::
 
+::live ana-fourier/jump
+
 ## Why not higher?
 
 At $s = 1$ the curve $\frac1\pi\int_0^{\pi s}\frac{\sin u}u\,du$ has its first top. Then $\sin u$ becomes negative, and the area shrinks. After $s = 2$ it grows again, but the second hill of $\frac{\sin u}u$ is smaller than the first valley, because $u$ is larger there. So the curve never comes back to its first height. It swings with smaller and smaller steps.
@@ -154,6 +162,8 @@ Take the averages $\sigma_Nw$ of the partial sums $S_0w, \dots, S_{N - 1}w$. Can
 +++
 No. $\sigma_Nw(x)$ is an average of the values of $w$ [with a weight that is never negative](/read/dev.ana.fourier.unique.invisible-to-powers) and has the total $1$. So it lies between $-\frac12$ and $\frac12$. The price is that the jump becomes less steep.
 :::
+
+::live ana-fourier/jump show=averages
 
 ::drills every
 

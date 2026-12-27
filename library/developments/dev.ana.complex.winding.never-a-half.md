@@ -6,6 +6,8 @@ commission: the reading "why-integral-only-whole-numbers" of the inquiry "residu
 checks: dev.ana.complex.winding.never-a-half/checks/
 mathematics: dev.ana.complex.winding.never-a-half/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Bend a wire into a closed curve in the plane, in any way you like. It may cross itself. Only the point $0$ must not lie on it. Then go once along the wire and add up
@@ -35,6 +37,10 @@ At the end the walker is back where they began, so you look in the old direction
 With complex numbers the same thing is shorter. If $z = re^{i\varphi}$, then $\frac{dz}z = \frac{dr}r + i\,d\varphi$. The first part adds up to $0$ on a closed way, because $\ln r$ comes back. So for a closed path $\gamma$ around any point $a$ in the place of $0$, the number of turns is
 
 $$n(\gamma, a) = \frac1{2\pi i}\int_\gamma\frac{dz}{z - a} .$$
+
+:::aloud
+$n(\gamma, a)$ | the winding number of gamma about a
+:::
 
 It is called the *winding number*. In a [round trip about a pole](/read/dev.ana.complex.residue-paths.beside-the-line) it says how often one has to pay.
 
@@ -86,6 +92,8 @@ Measure the angle from the ray. Then the path is on the ray exactly when the fol
 
 This is the best way for the eye. It does not need any calculation.
 
+::live ana-complex/turns
+
 ::drills count
 
 ## It does not change
@@ -108,6 +116,8 @@ What is the number of the region that goes to infinity? How does the number chan
 +++
 It is $0$. Take a point far away. From there the whole wire is seen in a small angle, so one cannot have turned around. Now step over the wire. Compare two rays in the same direction, one from the point before the step and one from the point behind it, so that the first ray runs over the second point. The first ray has one crossing more. If one steps over the wire from its right side to its left side, the number grows by $1$. So all numbers can be written down in a minute, beginning outside.
 :::
+
+::live ana-complex/turns show=regions
 
 The number does not only stay the same if one bends the wire. It is the *only* thing that stays the same.
 

@@ -6,6 +6,8 @@ commission: the reading "what-partial-sum-see" of the inquiry "fourier-converge"
 checks: dev.ana.fourier.pointwise.far-half-changed/checks/
 mathematics: dev.ana.fourier.pointwise.far-half-changed/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 The function $\cos2\pi x$ is made of two waves, $e_1$ and $e_{-1}$, each with the share $\frac12$. Now [cut off the lower half][^cut]: where the cosine is negative, put $0$. Call the new function $f$.
@@ -64,6 +66,8 @@ In the sum all shares work together. The part of $f$ that is far from $0$ may be
 :::
 
 But this is about the end. For each single $N$ the far values do count. In our example the sums at $0$ are never exactly $1$.
+
+::live ana-fourier/far
 
 ::drills local
 

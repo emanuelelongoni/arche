@@ -6,6 +6,8 @@ commission: the reading "what-can-built-from-waves" of the inquiry "fourier-seri
 checks: dev.ana.fourier.heat.fine-pattern-gone/checks/
 mathematics: dev.ana.fourier.heat.fine-pattern-gone/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 A thin metal ring has been warmed. The temperature along it has the form of a wave with one crest. On top of it lies a fine pattern with ten crests, just as high. Now the ring is left alone, and no heat gets in or out. The warm places cool down, and the cold ones grow warmer.
@@ -51,6 +53,8 @@ $$u(x, t) = \sum_n\hat f(n)e^{-4\pi^2n^2t}e^{2\pi inx} . \tag{1}$$
 
 This is a general plan. [An equation $u' = Au$](/read/dev.ana.operators.exponential.carousel) with a map $A$ is easy on the eigenvectors of $A$. There it is an equation for numbers. Here $A$ is the second derivative, and the waves are eigenvectors.
 
+::live ana-fourier/fading
+
 ::drills fading
 
 ## Smooth at once
@@ -66,6 +70,8 @@ The shares are bounded: $|\hat f(n)| \le \max|f|$. And $e^{-4\pi^2n^2t}$ falls f
 So the ring is smooth *at once*. However rough the temperature was, after a billionth of a second it has derivatives of all orders.
 
 This has a price. Suppose we know the temperature now, and want to know what it was before. Then we must *divide* the shares by these tiny factors. An error of one part in a million million in the tenth wave becomes enormous, if the first wave has sunk to a half: it is multiplied by $2^{100}$. [The past of a warm ring cannot be computed in practice.][^past]
+
+::live ana-fourier/fading show=back
 
 [^past]: And most functions have no past at all. If $u(\cdot, t)$ has a corner somewhere at a time $t > 0$, it is not the state of a ring that was left alone before.
 

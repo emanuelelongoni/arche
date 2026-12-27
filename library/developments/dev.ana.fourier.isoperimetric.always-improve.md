@@ -6,6 +6,8 @@ commission: the reading "why-is-the-circle-best" of the inquiry "fourier-series"
 checks: dev.ana.fourier.isoperimetric.always-improve/checks/
 mathematics: dev.ana.fourier.isoperimetric.always-improve/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 A closed fence of a given length shall enclose as much land as possible. The answer is a circle. Here is a proof.
@@ -131,6 +133,8 @@ A circle encloses more than any other curve of the same length, *because $n^2 \g
 :::
 
 And the improvement of the beginning? No curve was improved here. The formula says at once, for each curve, how far it is from the best: every motion except $n = 0$ and $n = 1$ costs $4\pi^2(n^2 - n)|c_n|^2$. A curve for which $L^2 - 4\pi A$ is small has only small other motions. So it is nearly a circle.
+
+::live ana-fourier/circles
 
 ::drills motions
 

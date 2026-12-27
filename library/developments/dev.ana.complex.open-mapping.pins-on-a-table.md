@@ -6,6 +6,8 @@ commission: the reading "where-can-it-be-largest" of the inquiry "holomorphic" i
 checks: dev.ana.complex.open-mapping.pins-on-a-table/checks/
 mathematics: dev.ana.complex.open-mapping.pins-on-a-table/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Put some pins into the edge of a round table of radius $1$. One pin or many, wherever you like, several in one hole if you wish. Now choose a point of the table, measure its distances to all pins, and [multiply them][^table].
@@ -42,6 +44,8 @@ This holds for every small circle with the centre $a$. So $f$ is constant on a d
 [^spread]: Holomorphic functions that agree on a disc agree on the whole connected open set. [How much of such a function decides all of it?](/read/dev.ana.complex.identity.halving-each-time)
 
 What does this say about the table? The closed disc is bounded and contains its edge, so [$|p|$ has a largest value there][^largest]. It is not taken inside, for $p$ is not constant. So it is taken on the edge, and there it is larger than the value $1$ in the centre. You cannot keep the product at $1$ or below. That it reaches $2$ we shall see at the end.
+
+::live ana-complex/pins
 
 [^largest]: A continuous real function on a closed and bounded part of the plane that is not empty [has a largest and a least value](/atom/ana.contract.compact).
 

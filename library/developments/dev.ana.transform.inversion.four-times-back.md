@@ -6,6 +6,8 @@ commission: the reading "how-function-recovered-from-transform" of the inquiry "
 checks: dev.ana.transform.inversion.four-times-back/checks/
 mathematics: dev.ana.transform.inversion.four-times-back/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 There is an operation on functions with a curious property. Take a smooth function on the line that falls fast on both sides. Apply the operation. You get another function, and as a rule it does not resemble the first one at all. A narrow peak may become a broad hill. A hill far away from $0$ may become a spiral of complex numbers. Apply the operation to the result, and again, and once more.
@@ -146,6 +148,8 @@ Why is $f$ back after *four* times? What does one have after two?
 +++
 The second transform is $\int\hat f(\xi)e^{-2\pi i\xi x}\,d\xi$. This is formula (1) at the place $-x$. So twice gives $f(-x)$, the mirror image. Twice more, and the mirror image is turned back.
 :::
+
+::live ana-transform/own-bell
 
 :::pause
 Which properties of $f$ did the proof really need?

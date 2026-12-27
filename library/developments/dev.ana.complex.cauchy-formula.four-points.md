@@ -6,6 +6,8 @@ commission: the reading "what-circle-know-about-inside" of the inquiry "holomorp
 checks: dev.ana.complex.cauchy-formula.four-points/checks/
 mathematics: dev.ana.complex.cauchy-formula.four-points/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Take the polynomial $z^3 - 2z + 5$ and four points: $1$, $i$, $-1$, $-i$. The values there are
@@ -49,6 +51,8 @@ If $z$ is not a corner itself, the bracket is $\dfrac{1 - z^n}{1 - z\bar\omega}$
 :::
 
 So for a point $z$ that is not the centre, one takes a *weighted* average. In the bracket nothing is said about $p$. The same weights serve for all polynomials of degree less than $n$.
+
+::live ana-complex/corners
 
 ::drills corners
 

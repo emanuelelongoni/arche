@@ -6,6 +6,8 @@ commission: the reading "what-can-go-wrong" of the inquiry "fourier-converge" in
 checks: dev.ana.fourier.divergence.half-of-a-small-sum/checks/
 mathematics: dev.ana.fourier.divergence.half-of-a-small-sum/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 Let $e_n(x) = e^{2\pi inx}$. Take the sum
@@ -42,6 +44,8 @@ So let
 $$Q_n = \sum_{k = 1}^n\frac{e_{2n - k} - e_{2n + k}}k .$$
 
 Then $|Q_n| \le 2\pi$ everywhere, and $Q_n(0) = 0$. The partial sum $S_{2n}Q_n$ keeps exactly the waves $e_{2n - k}$, and at $0$ it is $1 + \frac12 + \dots + \frac1n$. This is more than $\ln n$.
+
+::live ana-fourier/cut
 
 ## One function for all
 

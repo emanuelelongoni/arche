@@ -6,6 +6,8 @@ commission: the reading "why-coefficients-determine-function" of the inquiry "fo
 checks: dev.ana.fourier.unique.invisible-to-powers/checks/
 mathematics: dev.ana.fourier.unique.invisible-to-powers/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Somebody hides a continuous function $f$ on the half line $x \ge 0$. You may ask for the integral of $f(x)$, of $xf(x)$, of $x^2f(x)$, and so on, always from $0$ to infinity. For every power you get the answer $0$. Is $f = 0$?
@@ -112,6 +114,8 @@ Over $|t| \le \delta$ this is at most $\varepsilon$, for the weights there add u
 :::
 
 Where did we use that the weight is not negative? In the first line. There we moved the absolute value inside, and $|F_N| = F_N$ still has the integral $1$. For $D_N$ the integral of the *absolute value* is larger, and it grows beyond all bounds with $N$.
+
+::live ana-fourier/averages
 
 ::drills averages
 

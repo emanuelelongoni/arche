@@ -1,0 +1,63 @@
+// Functions with the period 1 that the reader draws: thirteen heights at 0, 1/12, …, 1, joined by straight lines.
+// The last height is the value that is reached from the left at 1. If it differs from the first, the function jumps there.
+
+export type Heights = number[];
+export type Complex = [number, number];
+export const NODES = 12;
+const TAU = 2 * Math.PI;
+
+export const jump = (h: Heights) => h[0] - h[NODES];
+export const value = (h: Heights, x: number) => {
+  const u = (x - Math.floor(x)) * NODES;
+  const j = Math.min(NODES - 1, Math.floor(u));
+  return h[j] + (h[j + 1] - h[j]) * (u - j);
+};
+export const mean = (h: Heights) => h.slice(0, NODES).reduce((s, v, j) => s + (v + h[j + 1]) / 2, 0) / NODES;
+export const meanSquare = (h: Heights) => h.slice(0, NODES).reduce((s, v, j) => s + (v * v + v * h[j + 1] + h[j + 1] * h[j + 1]) / 3, 0) / NODES;
+
+/** The share of the wave e_n, exactly: integration by parts leaves the jump and the changes of the slope. */
+export function share(h: Heights, n: number): Complex {
+  if (!n) return [mean(h), 0];
+  let [re, im] = [0, 0];
+  for (let j = 0; j < NODES; j++) {
+    const before = h[(j + NODES - 1) % NODES + 1] - h[(j + NODES - 1) % NODES];
+    const bend = NODES * (h[j + 1] - h[j] - before);
+    const a = (-TAU * n * j) / NODES;
+    re += bend * Math.cos(a);
+    im += bend * Math.sin(a);
+  }
+  const w = TAU * n;
+  // jump/(iw) + (re + i im)/(iw)^2
+  return [-re / (w * w), -jump(h) / w - im / (w * w)];
+}
+export const shares = (h: Heights, upTo: number) => Array.from({ length: upTo + 1 }, (_, n) => share(h, n));
+export const size = ([a, b]: Complex) => Math.hypot(a, b);
+
+/** The sum of the waves from -N to N, each with its share and a factor. The function is real, so n and -n are taken together. */
+export const sum = (c: Complex[], x: number, factor: (n: number) => number = () => 1) => c.reduce((s, [a, b], n) => s + (n ? 2 : 1) * factor(n) * (a * Math.cos(TAU * n * x) - b * Math.sin(TAU * n * x)), 0);
+/** What the waves up to N have of the mean square. */
+export const caught = (c: Complex[]) => c.reduce((s, z, n) => s + (n ? 2 : 1) * (z[0] ** 2 + z[1] ** 2), 0);
+/** The factors of the averages of S_0, …, S_(N-1). */
+export const fejer = (N: number) => (n: number) => Math.max(0, 1 - n / N);
+
+export const constant = (h: Heights) => h.every((v) => v === h[0]);
+
+/** The saw 1/2 - x between 0 and 1, its sum of N waves, and the average of the first N sums. */
+export const saw = (x: number) => (Number.isInteger(x) ? 0 : 0.5 - (x - Math.floor(x)));
+export function sawSum(N: number, x: number, averages = false) {
+  let s = 0;
+  for (let k = 1; k <= N; k++) s += ((averages ? 1 - k / N : 1) * Math.sin(TAU * k * x)) / (Math.PI * k);
+  return s;
+}
+/** Where a sum of the saw is largest: on its first hill for the sums themselves, and by search for the averages. */
+export function sawTop(N: number, averages = false): [number, number] {
+  if (N === 1 && averages) return [0, 0];
+  let best: [number, number] = [0, 0];
+  const end = averages ? 0.5 : 1 / (N + 1);
+  for (let i = 1; i <= 400; i++) {
+    const x = (i / 400) * end;
+    const y = sawSum(N, x, averages);
+    if (y > best[1]) best = [x, y];
+  }
+  return best;
+}

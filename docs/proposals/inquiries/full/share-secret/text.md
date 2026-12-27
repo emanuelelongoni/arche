@@ -683,12 +683,12 @@ Suppose that two parabolas each go through at least four of the five values. The
 
 If one leaves out person $3$, it works: $f(x) = 4 + 3x + x^2$ has the values $8, 14, 32, 44$ at $1, 2, 4, 5$, and these leave $8, 3, 10, 0$. So the secret is $4$. At $3$ the value would be $22$, which leaves $0$, and not $5$. Person $3$ has lied.
 
-The three unnecessary people were not unnecessary after all. The number of people beyond those who are needed can be spent on finding liars: two of them for each.
+Three people would have been enough for an honest round. The two others were needed to find the liar. In the same way each further liar costs two more people.
 :::
 
 ## Still open
 
-**Is anything hard?** For no single one of the methods for strangers is there a proof that breaking it takes long. It would follow that finding is harder than checking, and so it would settle a question for which a prize of a million dollars has been offered. Even whether undoing the third power is as hard as splitting $N$ is unknown.
+**Is anything hard?** For no single one of the methods for strangers is there a proof that breaking it takes long. From such a proof it would follow that finding is harder than checking, and so it would settle a question for which a prize of a million dollars has been offered. Even whether undoing the third power is as hard as splitting $N$ is unknown.
 
 **The price of a rule.** For "any three of five" each share is as long as the secret. But one may want other rules: the director with one engineer, or any four engineers, but never the two from the same office. The eleven scientists have shown a way for every such rule, but with very many masks. *On trust:* even in the best methods known that work for all rules the length of the shares grows exponentially with the number of people. What has been proved is only that for some rules with $n$ people a share must be longer than the secret by a factor of about $\frac n{\log n}$. Between the two there is an enormous gap, and nobody knows where the truth lies.
 

@@ -82,8 +82,8 @@ export const pieces = {
       spot.forEach(([x, y], i) => {
         const n = on[i], own = seen.includes(n), g = group(svg, { class: `ss-card${own ? " own" : ""}` }), k = left.filter((t) => t.includes(n)).length;
         S("rect", { x: x - 27, y: y - 34, width: 54, height: 68, rx: 6 }, g);
-        text(g, x, y + (full && !own ? 2 : 10), "ss-card__n", n);
-        if (full && !own) text(g, x, y + 25, "ss-card__k", `${k} of ${left.length}`);
+        text(g, x, y + (full && !own && left.length > 1 ? 2 : 10), "ss-card__n", n);
+        if (full && !own && left.length > 1) text(g, x, y + 25, "ss-card__k", `${k} of ${left.length}`);
         press(g, `Card ${n}`, () => ((seen = own ? seen.filter((c) => c !== n) : seen.length < who ? [...seen, n] : who === 1 ? [n] : seen), draw()));
       });
       said.innerHTML = [...all].sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((t) => `<span class="${left.includes(t) ? "" : "off"}">${t.join(" ")}</span>`).join("");

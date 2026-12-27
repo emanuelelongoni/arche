@@ -188,6 +188,8 @@ So the cases must be hidden in $\widehat F \cap \widehat G$. Does this subspace 
 
 The join has one dimension less than $\widehat F + \widehat G$. Put the numbers in. In the first case the join has the dimension $\dim F + \dim G - \dim(U \cap W)$. In the second case one dimension less is subtracted, and this is the extra one.
 
+::proofs two-ways
+
 The picture shows something else. Two different parallel lines have no common point, but [their planes through zero have a line in common][^lift], at the height $0$. What they share is their direction. If one counts such a shared direction as a point, a point "at infinity", then two lines in a plane always meet. If one also gives the empty set the dimension $-1$, the formula has [one case only](/atom/geo.infinity.dimension).
 
 [^lift]: ![lift]

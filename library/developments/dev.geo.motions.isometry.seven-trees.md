@@ -95,6 +95,8 @@ If one multiplies out $x \cdot x$, one gets a sum of inner products of $g(v + w)
 
 In the same way $g(\lambda v) - \lambda g(v)$ has the length $0$. So $g$ is linear, and $f$ is affine.
 
+::proofs two-proofs
+
 What did the two proofs see?
 
 | | No detours | The length of an error |

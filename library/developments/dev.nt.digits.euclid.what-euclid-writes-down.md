@@ -193,6 +193,8 @@ At the right end lies a square or a domino. If it is a square, there are $a_n$ c
 
 And now the claim about the numerators is clear without any calculation: *turn the strip round.*
 
+::proofs two-reasons
+
 :::note
 *What each reason sees.* The mirror needs matrices, but it gives all four numbers. The equation between the matrices also holds if some digits are negative, though then a list may have no value when it is read backwards. The count needs digits that are not negative. In return it says what the number $51$ counts, and it proves an equality [by matching](/read/dev.comb.tally.rules.same-number), without any formula.
 :::

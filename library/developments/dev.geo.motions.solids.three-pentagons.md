@@ -125,6 +125,8 @@ Let $p, q \ge 3$ be whole numbers.
 - If $V, E, F \ge 1$ are whole numbers with $pF = 2E = qV$ and $V - E + F = 2$, then $(p, q)$ is one of these pairs, and $E = \frac{2pq}{2p + 2q - pq}$.
 :::
 
+::proofs two-ways
+
 What did the two ways see?
 
 | | Angles | Counting |

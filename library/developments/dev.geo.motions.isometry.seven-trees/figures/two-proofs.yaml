@@ -1,0 +1,44 @@
+# How the two proofs hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs as two stems on one ground. Ground: f keeps distances, they come from an inner product, and only the vector 0 has the length 0. Left stem, no detours: two distances determine a point between two others; so f keeps the averages of two points. Right stem, the length of an error: g keeps the inner product; so the error g(v+w) - g(v) - g(w) has the length 0. Both arrive at the top: f is affine.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 640, narrow: 690}
+ground: {wide: 484, narrow: 530}
+rooms:
+  goal:
+    text: '$f$ is affine'
+    wide: [50, 46, 32, 70]
+    narrow: [50, 46, 56, 70]
+    tone: goal
+  averages:
+    text: '$f$ keeps the averages<br>of two points'
+    wide: [22, 195, 34, 92]
+    narrow: [24, 200, 46, 104]
+  error:
+    text: 'The error $x$ of $g$<br>has the length $0$'
+    wide: [78, 195, 34, 92]
+    narrow: [76, 200, 46, 104]
+  between:
+    text: 'Two distances find<br>a point between'
+    wide: [22, 370, 34, 92]
+    narrow: [24, 394, 46, 110]
+  inner:
+    text: '$g$ keeps the<br>inner product'
+    wide: [78, 370, 34, 92]
+    narrow: [76, 394, 46, 110]
+  ground:
+    text: '$f$ keeps distances. They come from an<br>inner product, and only $0$ has the length $0$'
+    wide: [50, 560, 62, 98]
+    narrow: [50, 608, 97, 112]
+    tone: ground
+struts:
+  - [averages, goal, 14, -20]
+  - [error, goal, 14, 20]
+  - [between, averages, 13, -6]
+  - [inner, error, 13, 6]
+  - [ground, between, 15, -40]
+  - [ground, inner, 15, 40]
+routes:
+  - {text: no detours, wide: [14, 112], narrow: [12, 116]}
+  - {text: the length<br> of an error, wide: [87, 104], narrow: [87, 108]}

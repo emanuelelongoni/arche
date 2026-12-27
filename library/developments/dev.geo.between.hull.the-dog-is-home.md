@@ -84,6 +84,8 @@ $$(-1)^m = (\varepsilon_1 \varepsilon_2)(\varepsilon_2 \varepsilon_3) \cdots (\v
 
 because every sign occurs twice. So $m$ is even.
 
+::proofs two-reasons
+
 :::atom geo.between.polygon | A closed path crosses an even number of times
 Let $H$ be a hyperplane of an affine space over an ordered field. Let $P_1, \dots, P_n$ with $n \ge 2$ be points that do not lie on $H$, and put $P_{n+1} = P_1$. Then the number of indices $i$ with $1 \le i \le n$ for which $[P_i, P_{i+1}]$ meets $H$ is even.
 :::

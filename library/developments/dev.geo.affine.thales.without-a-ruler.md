@@ -111,6 +111,8 @@ $$\frac{B - O}{A - O} = \frac{B' - O}{A' - O} .$$
 Then $B' - B = t(A' - A)$, where $t$ is this ratio.
 :::
 
+::proofs two-proofs
+
 The two proofs know different things. The first one forgets a direction. It needs no common point, and it works in space with planes. The second one finds a map. It needs the common point $O$, but it tells us in addition how the parallel pieces compare, and it gives the converse.
 
 ::drills homotheties

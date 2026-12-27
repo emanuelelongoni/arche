@@ -39,12 +39,15 @@ import Arche.Lessons.Next.N12Chance.Symmetry
 import Arche.Lessons.Next.N12Chance.Waiting
 import Arche.Lessons.Next.N12Fair.Ballot
 import Arche.Lessons.Next.N12Fair.Credit
+import Arche.Lessons.Next.N12Fair.DoubleOrLess
 import Arche.Lessons.Next.N12Fair.DyingOut
 import Arche.Lessons.Next.N12Fair.Forecast
 import Arche.Lessons.Next.N12Fair.FourWords
 import Arche.Lessons.Next.N12Fair.LatticeLiouville
+import Arche.Lessons.Next.N12Fair.NeverBehind
 import Arche.Lessons.Next.N12Fair.NoDebts
 import Arche.Lessons.Next.N12Fair.NoSystem
+import Arche.Lessons.Next.N12Fair.TwoForecasts
 import Arche.Lessons.Next.N12Fair.TwoWords
 import Arche.Lessons.Next.N12Fair.Urn
 import Arche.Lessons.Next.N12Independence.BeforeTheSix

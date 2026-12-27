@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-two-permutations-conjugate" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.conjugacy-is-cycle-type.other-names/checks/
 mathematics: dev.grp.permutations.conjugacy-is-cycle-type.other-names/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -38,6 +39,10 @@ $$\rho \;\text{ sends }\; \sigma(a) \;\text{ to }\; \sigma(\tau(a)) .$$
 To find what $\rho$ does with a number of Clara's, translate it back into Anna's, let $\tau$ act, and translate the result. With the first step at the right, this is
 
 $$\rho = \sigma\tau\sigma^{-1} .$$
+
+:::aloud
+$\rho = \sigma\tau\sigma^{-1}$ | rho is sigma tau sigma inverse
+:::
 
 In any group one says that $\tau$ and $\rho$ are *conjugate* if there is an element $\sigma$ of the group with $\rho = \sigma\tau\sigma^{-1}$. In the group of *all* permutations of the points this only means: the same thing, seen by somebody with other names.
 
@@ -75,6 +80,8 @@ Now read downwards: let $\sigma$ send $1$ to $0$, $2$ to $1$, $4$ to $2$, and so
 
 [^clara]: ![clara]
   The two cycles of the shuffle. Outside stand Anna's numbers, inside Clara's. The two places that stay are not drawn.
+
+::live grp-permutations/rename
 
 Nothing in this was special about the shuffle.
 
@@ -123,6 +130,11 @@ $$\frac{n!}{z}, \qquad z = 1^{m_1}m_1! \cdot 2^{m_2}m_2! \cdots n^{m_n}m_n! \,.$
 
 Here $0! = 1$, so lengths that do not occur contribute nothing. For the shape of our shuffle $z = 1^2 \cdot 2! \cdot 3^2 \cdot 2! = 36$. So $8!/36 = 1120$ permutations of the eight places have it.
 
+:::aloud
+$n!$ | n factorial
+$2^{m_2}m_2!$ | two to the m two, times m two factorial
+:::
+
 ## Renamings that nobody notices
 
 What does the number $z$ itself count? Remember Ben. He had other numbers than Anna, and wrote the same permutation.
@@ -145,6 +157,8 @@ In $36$ as well. Each way to spell her permutation $\rho$, written under Anna's,
 :::
 
 The same $z$ appeared in both counts: *(how many are conjugate to $\tau$) times (how many commute with $\tau$) is $n!$*. In every finite group the two numbers have [the order of the group as their product](/read/dev.grp.actions.orbit-counting.conjugates). For $S_n$ one can see why. The $n!$ renamings of $\tau$ are shared out evenly among the permutations of its shape: each is reached by $z$ of them, as we saw for Clara.
+
+::live grp-permutations/rename show=unnoticed
 
 ::drills count
 

@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows conjugacy classes, normal subgroups and the Sylow counts: one way to find all important facts
   about a small group from an action on few points. It is carried out for a group with twenty elements and one with
   twenty-one, and then for all permutations of five things.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.normal-union-of-classes, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
@@ -15,6 +16,11 @@ assumes:
 ---
 
 Take the maps $x \mapsto cx + k$ of the residues modulo $5$, where $c$ is not $0$. There are four choices for $c$ and five for $k$. Different choices give different maps, since $k$ is the value at $0$ and $c + k$ the value at $1$. So there are twenty maps. If one does two of them, one after the other, or undoes one, one gets such a map again. So they form a group, which is called $F_{20}$. We call $c$ the *factor* of the map.
+
+:::aloud
+$x \mapsto cx + k$ | x goes to c x plus k
+$F_{20}$ | F twenty
+:::
 
 :::pause
 Which of these maps leave no point where it is? How many points do the others leave in their place?
@@ -93,6 +99,10 @@ We have seen all entries but one. An element of the centre forms a class of its 
 
 Now take the residues modulo $7$ and the maps $x \mapsto cx + k$ in which $c$ is $1$, $2$ or $4$. As $2 \cdot 2 = 4$, $2 \cdot 4 = 1$ and $4 \cdot 4 = 2$ modulo $7$, they form a group. It has $21$ elements, and its usual name is $C_7 \rtimes C_3$. Here $C_7$ and $C_3$ are cyclic groups with seven and three elements. For now, read the sign only as a name.
 
+:::aloud
+$C_7 \rtimes C_3$ | C seven, semidirect product with C three
+:::
+
 :::pause
 Fill in its sheet: the orders, the classes, the centre, the normal subgroups and the subgroups of order $3$. One thing is new. Which of the maps $t_k$ are conjugate?
 +++
@@ -125,6 +135,8 @@ There are $14$ elements of order $3$, and two in each subgroup of order $3$. So 
 The maps $t_1$ and $t_6$ are the inverses of each other. Both have order $7$ and no fixed point. But they are not conjugate in this group.
 
 ::drills which-shifts
+
+::live grp-zoo/shifts
 
 ## Five points, all permutations
 
@@ -169,6 +181,8 @@ The only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$.
 :::
 
 This too can be seen from the classes. A class of $S_5$ that lies in $A_5$ [stays one class of $A_5$ or splits into two halves][^split-class]. The $15$ cannot be halved. The $24$ must split, since the size of a class of $A_5$ divides $60$. The $20$ stays whole, since $(1\,2\,3)$ commutes with the odd permutation $(4\,5)$. So the sizes are $1$, $12$, $12$, $15$ and $20$. No sum that contains the $1$ divides $60$, except $1$ and $60$ themselves.
+
+::live grp-zoo/unions
 
 [^split-class]: This is so in every [alternating group](/atom/grp.permutations.class-splitting-in-an) $A_n$ with $n \ge 2$. Let $f$ be in $A_5$, and let $C$ be the group of all elements of $S_5$ that commute with $f$. The class of $f$ in $S_5$ has $120/|C|$ elements. If $C$ contains an odd permutation, half of its elements are even, and the class of $f$ in $A_5$ has $60/(\frac12|C|)$ elements, which is the same number. If all of $C$ is even, it has $60/|C|$ elements, which is half of it. The same holds for each element of the class in $S_5$, so the other half is one class too.
 

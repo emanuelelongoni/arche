@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows Sylow's theorems and has met characters: why a group whose order has only two prime factors
   is solvable, how a class of prime power size gives an element that acts as a scalar, and what characters do that
   counting does not.
+mathematics: dev.grp.extensions.prime-power-class.two-primes/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.pgroups.centre-nontrivial, capability: apply}
   - {atom: grp.actions.class-size-is-centraliser-index, capability: apply}
@@ -81,6 +83,11 @@ So far everything was done with subgroups and classes. The theorem on classes is
 
 A *representation* of $G$ is a homomorphism $\rho$ from $G$ to the invertible linear maps of a complex vector space of finite dimension. Its *character* is the function $\chi(g) = \operatorname{tr}\rho(g)$. So $\chi(e)$ is the dimension, also called the degree. The representation is *irreducible* if the space is not $\lbrace 0 \rbrace$ and has no subspace that every $\rho(g)$ maps into itself, except $\lbrace 0 \rbrace$ and itself. The *trivial* one is $\rho(g) = 1$ on a space of dimension one.
 
+:::aloud
+$\chi(g) = \operatorname{tr}\rho(g)$ | chi of g is the trace of rho of g
+$\zeta_1, \ldots, \zeta_d$ | zeta one, up to zeta d
+:::
+
 A representation gives normal subgroups in two ways. The kernel of $\rho$ is one. And the elements that act as a *scalar*, that is, as a multiple of the identity, form another, since conjugation does not change a scalar.
 
 :::pause
@@ -137,6 +144,8 @@ By the third fact the first fraction on the right is an algebraic integer. And $
 :::
 
 ::drills integers
+
+::live grp-extensions/average
 
 Here we see why the size of the class should be a power of one prime. If $|C| = p^k$, we only have to avoid the degrees that are divisible by $p$, and the characters with $\chi(c) = 0$, which tell us nothing.
 

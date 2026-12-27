@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-cycles-has-permutation" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.average-number-of-cycles.hundred-boxes/checks/
 mathematics: dev.grp.permutations.average-number-of-cycles.hundred-boxes/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -116,6 +117,8 @@ And with a million people, each of whom opens half of the million boxes? If they
 
 ::drills average
 
+::live grp-permutations/boxes
+
 ## Round tables
 
 On average a permutation of $100$ points has $1 + \tfrac12 + \dots + \tfrac1{100}$ cycles. This is [a little more than five][^slow]. Where do these terms come from? One can watch them come in, one by one.
@@ -140,6 +143,8 @@ So let everybody choose among their possibilities with equal chances, whatever t
 This is a second proof of the formula for the average number of cycles. The first one sorted the cycles by their *length*, and this one sorts them by their *smallest point*, the person who began the table. In both the terms are $\tfrac11, \tfrac12, \dots, \tfrac1n$, but they stand for different things.
 
 ::drills tables
+
+::live grp-permutations/tables
 
 :::write whole-proof proof | The game, from memory
 $2m$ people play with $2m$ boxes, all $(2m)!$ arrangements are equally likely, and each may open $m$ boxes. Explain the plan, and show that they win with the chance $1 - \left(\tfrac1{m+1} + \dots + \tfrac1{2m}\right)$.

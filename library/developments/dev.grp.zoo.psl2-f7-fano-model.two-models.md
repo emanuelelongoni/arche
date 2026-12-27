@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows conjugacy classes and presentations: how a group of matrices over seven elements is sorted
   into classes and seen to be simple, and how three matrices over two elements that obey six relations show that it is
   the group of the plane with seven points.
+raised: 2026-12-27
 assumes:
   - {atom: grp.homs.simple-group, capability: apply}
   - {atom: grp.actions.class-equation, capability: apply}
@@ -15,6 +16,12 @@ assumes:
 ---
 
 Here are two groups. The first consists of the $2 \times 2$ matrices with determinant $1$ over the field $\mathbb{F}_7$ of the residues modulo $7$, where we do not distinguish $A$ from $-A$. It is called $PSL_2(\mathbb{F}_7)$. The second consists of all invertible $3 \times 3$ matrices over $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$. It is called $GL_3(\mathbb{F}_2)$.
+
+:::aloud
+$PSL_2(\mathbb{F}_7)$ | P S L two, over F seven
+$GL_3(\mathbb{F}_2)$ | G L three, over F two
+$\pm A$ | plus or minus A
+:::
 
 :::pause
 How many elements has each?
@@ -125,6 +132,8 @@ If one adds $1$, one gets $22$, $25$, $43$, $46$, $49$, $57$, $64$, $67$, $70$, 
   The sizes of the six classes, drawn to scale. A normal subgroup is made of whole blocks and contains the smallest one.
 
 ::drills blocks
+
+::live grp-zoo/unions of=psl
 
 ## A first comparison
 
@@ -240,6 +249,8 @@ There is exactly one isomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_
 :::
 
 Look at how little was calculated. We never had to match all products in one group with those in the other. Six relations made the map. That the group is simple made it injective. And the number $168$, which had aroused the suspicion, made it surjective.
+
+::live grp-zoo/two-models
 
 :::recall guess
 What did you want to compare first? Equal numbers could only make us hopeful. What was it that decided?

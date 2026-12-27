@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-sign" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.sign.twenty-five-exchanges/checks/
 mathematics: dev.grp.permutations.sign.twenty-five-exchanges/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,10 @@ What could one watch, during all these exchanges, that would show that an odd nu
 An *exchange* of two points $a$ and $b$ is the cycle $(a\,b)$. Its usual name is *transposition*. Each rearrangement of the books is a permutation, and it can be made by exchanges. [Take its cycles][^recall] one by one:
 
 $$(1\,2\,3) = (1\,3)(1\,2) .$$
+
+:::aloud
+$(1\,2\,3) = (1\,3)(1\,2)$ | one, two, three is one, three, times one, two
+:::
 
 [^recall]: Every permutation of finitely many points is a [product of disjoint cycles](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles), in one way only up to the order of the cycles. In a product the factor on the right acts first. When we count cycles, a point that stays where it is counts as a cycle of length $1$.
 
@@ -70,6 +75,8 @@ So here is something to watch. **Each exchange changes the number of cycles by e
 
 ::drills circles
 
+::live grp-permutations/exchanges
+
 ## Even stays even
 
 At the beginning every book is in its place. The permutation is the identity, with $n$ cycles. Then come $m$ exchanges, and each of them changes the number of cycles by one, up or down. An odd number changes into an even one, and an even one into an odd one. So the number $c$ of cycles at the end and the number $n$ at the beginning are both even or both odd if $m$ is even, and one is even and one odd if $m$ is odd. In short:
@@ -89,6 +96,11 @@ A permutation is called *even* if it is a product of an even number of exchanges
 We have just seen how to find it. If $\sigma$ is a permutation of $n$ points with $c$ cycles, then
 
 $$\operatorname{sgn}(\sigma) = (-1)^{n - c} .$$
+
+:::aloud
+$\operatorname{sgn}(\sigma)$ | the sign of sigma
+$(-1)^{n-c}$ | minus one, to the n minus c
+:::
 
 A single cycle of length $k$ is a product of $k - 1$ exchanges. So here the words are against us: a cycle of *even* length is an *odd* permutation. And the sign does not depend on how the points are numbered, for the number of cycles does not.
 
@@ -145,6 +157,8 @@ There is a third way, which watches a sign and not a number. [Let the permutatio
 
 ::drills counters
 
+::live grp-permutations/exchanges show=crossings
+
 ## Fifteen tiles
 
 In a frame of four by four cells lie $15$ tiles, and one cell is empty. A move shifts a neighbouring tile into the empty cell. All tiles lie in order, and the empty cell is at the lower right, except that [the tiles $14$ and $15$ have changed places][^board]. Can you put this right?
@@ -163,6 +177,8 @@ So the moves together are an even permutation of the sixteen things. But to exch
 :::
 
 The sign can only forbid. It does not say that whatever it allows can be done. For this puzzle [everything that it allows can be done](/atom/comb.games.fifteen): every even rearrangement of the tiles, with the empty cell in its old place, can be reached. But this is another theorem, and it needs another proof.
+
+::live grp-permutations/fifteen
 
 ::drills fifteen
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-permutation-cut-into-cycles" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.cycle-decomposition.eight-shuffles/checks/
 mathematics: dev.grp.permutations.cycle-decomposition.eight-shuffles/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,6 +45,12 @@ $$x, \quad \sigma(x), \quad \sigma^2(x), \quad \sigma^3(x), \quad \dots$$
 
 We call this the *journey* of $x$. Two journeys count as the same if they visit the same points.
 
+:::aloud
+$\sigma(x)$ | sigma of x
+$\sigma^2(x)$ | sigma squared of x
+$\sigma^{k-1}(x)$ | sigma to the k minus one, of x
+:::
+
 [^undone]: Every point is the image of exactly one point. We write $\sigma\tau$ for first $\tau$, then $\sigma$, as [with all maps](/read/dev.grp.foundations.units-of-a-monoid.undo). So $\sigma^3$ means: do $\sigma$ three times. The permutations of $X$ form a group. Its identity $e$ leaves every point alone.
 
 There are only finitely many places, so sooner or later the journey comes to a point where it has been before.
@@ -73,6 +80,11 @@ And two journeys that share a point visit the same points. For whoever stands on
 
 The permutation that sends $1$ to $2$, $2$ to $4$ and $4$ to $1$, and leaves all other points alone, is written $(1\,2\,4)$.
 
+:::aloud
+$(1\,2\,4)$ | the cycle one, two, four
+$\sigma = (1\,2\,4)(3\,6\,5)$ | sigma is one, two, four, times three, six, five
+:::
+
 :::atom grp.permutations.cycle | Cycles
 Let $a_1, \dots, a_k$ be different points, $k \ge 2$. The *cycle* $(a_1\,a_2\,\dots\,a_k)$ sends each of these points to the next one in the list and $a_k$ to $a_1$. It leaves every other point alone. Its *length* is $k$. Two cycles are *disjoint* if no point occurs in both.
 :::
@@ -98,6 +110,8 @@ The other cycles leave the points of $d$ alone. So on these points $\sigma$ does
 The product of no cycles at all is the identity. A point that stays where it is does not appear in the product. But it is a journey too, with one place. When we *count* cycles, we count each such point as a cycle of length $1$. So the shuffle of $8$ cards has four cycles, and their lengths $3, 3, 1, 1$ add up to $8$. We call the list of the lengths, the largest first, the *shape* of the permutation. Its usual name is [cycle type](/atom/grp.permutations.cycle-type).
 
 ::drills cutting
+
+::live grp-permutations/own
 
 :::note
 *What a cut is good for.* If every point must be coloured like the point to which $\sigma$ sends it, you can choose freely for each cycle, but only once for each.
@@ -134,6 +148,8 @@ $1$ stays, and then goes to $2$. $2$ goes to $3$ and stays there. $3$ goes to $2
 
 So before you read off an order, make the cycles disjoint.
 
+::live grp-permutations/own show=order
+
 ::drills orders
 
 ## Taking longer steps
@@ -155,6 +171,8 @@ For a permutation with several cycles this happens to each cycle by itself, sinc
 
 ::drills longer-steps
 
+::live grp-permutations/own show=steps
+
 ## Fifty-two and fifty-four
 
 We come back to the large decks. One could write down the journeys of all $52$ cards. But look again at the table for $8$ cards. The upper half goes from $i$ to $2i$. The lower half goes from $i$ to $2i - 7$. So *a shuffle doubles the place*, and takes away $7$ if the result is $7$ or more. The last card, in place $7$, goes to $14 - 7 = 7$ and stays. For all the others the new place is the remainder of $2i$ on division by $7$.
@@ -175,6 +193,8 @@ Let $1 \le j \le 52$. The card from place $j$ is back after $m$ shuffles exactly
 :::
 
 So for $54$ cards the number of shuffles is $1$, $2$, $4$, $13$, $26$ or $52$. If it were not $52$, it would divide $4$ or $26$. Now $2^4$ leaves the remainder $16$. For $26$, note that $2^6 = 64$ leaves $11$, so $2^{12}$ leaves the remainder of $121$, which is $15$, and $2^{13}$ leaves $30$, and $2^{26}$ leaves the remainder of $900$, which is $52$. Neither is $1$. So it takes $52$ shuffles, and the second card has then been in every place but the first and the last.
+
+::live grp-permutations/deck
 
 :::recall guess
 You guessed for $8$ and for $10$ cards. What would you now say decides the number?

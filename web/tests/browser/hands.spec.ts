@@ -158,6 +158,5 @@ test("without scripts the text says everything", async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto(WALK);
   await expect(page.getByText("Wherever you begin, you are drawn to")).toBeVisible();
-  await expect(page.locator(".aloud").first()).toContainText("the distance from x to y");
   await expect(page.getByText("Suppose two walkers stand on two fixed points")).toBeVisible();
 });

@@ -38,7 +38,7 @@ readings:
     note: >-
       Used from elsewhere: relations and bijective maps. Of the definition of graphs show the first paragraph here, and walks, paths and cycles as far as the hexagon needs them; components and trees come in the
       two readings that follow. The same holds for the names: complete graph, path, cycle, clique and independent set now, forest and bipartite later. The lemma on the sum of degrees allows several edges between two points; say that our graphs are the case with at most one.
-      Hide the sentence on the sum of the degrees in the first paragraph until the lemma has shown it. Before the hexagon say why a renaming preserves both properties: it sends walks to walks and triangles to triangles, and so does its inverse. There, "connected" means that a walk leads from each point to each other one. The exchanges in the last remark turn one graph into the other, which is another use of the word "connected".
+      Hide the sentence on the sum of the degrees in the first paragraph until the lemma has shown it. Before the hexagon say why a renaming preserves both properties: it sends walks to walks and triangles to triangles, and so does its inverse. There, "connected" means that there is a point and that a walk leads from each point to each other one. The exchanges in the last remark turn one graph into the other, which is another use of the word "connected".
       Problem: x.comb.walks.four-points. The picture shows the pentagon and its star, and
       beside them the four sets $A$, $B$, $C$, $D$ in a row, with cliques in the middle, and the arrows from $A$ to $B$ to $D$ to $C$ to $A$.
 
@@ -47,8 +47,8 @@ readings:
     role: spine
     exists: dev.comb.graphs.connected.every-point
     answer: >-
-      When nothing separates them. A graph is connected if walks lead everywhere. Equivalently, every division of its points is crossed by a line, or, every function that does not change along lines is
-      constant. The last form carries over to spaces: the space made of the lines is connected exactly if the graph is.
+      When nothing separates them. Let a graph have at least one point. It is connected if a walk leads from each point to each other one. Equivalently, every division of its points into two parts that are not empty is crossed by a line, or, every function that does not change along lines is
+      constant. The last form carries over to spaces: the space made of all the points and lines is connected exactly if the graph is.
     opening: >-
       Two white knights stand in the upper corners of a board with $3\times3$ cells, two black ones in the lower corners. A knight moves two cells straight and one sideways, to an empty cell. Can white and black change places? Trying moves on the board is confusing. Draw instead a line between any two cells that are
       one move apart, and pull the lines straight.
@@ -77,7 +77,7 @@ readings:
     role: spine
     exists: dev.comb.graphs.trees.hold-together
     answer: >-
-      With $n$ points $n-1$ lines, and the graphs that achieve it are the trees. A line on a cycle is superfluous, and every other line is needed. So a tree is the least that connects, and
+      For $n\ge1$ points at least $n-1$ lines are needed to connect them, and the graphs that achieve it are the trees. A line on a cycle is superfluous, and every other line is needed. So a tree is the least that connects, and
       at the same time the most that has no cycle. Between any two of its points there is exactly one path.
     opening: >-
       Butane, a gas in lighters, has 4 carbon atoms. A carbon atom has four bonds, a hydrogen atom one. The atoms can be arranged as a chain or with a branch. In both cases there are 10 hydrogen atoms. Why does the shape not matter?
@@ -98,7 +98,7 @@ readings:
       graphs-first/how-many-skeletons: How many spanning trees has a graph?
       matroids/what-independence-without-vectors: Sets of edges without a cycle behave like linearly independent vectors, and spanning trees like bases.
     note: >-
-      The words component, tree, leaf, spanning tree and forest are shown again from the definitions of the first reading. In the theorem on trees $|E|$ is the number of edges. Show the second theorem first: its proof says why every walk can go round a line that lies on a cycle, and the first proof uses this in one word. Its third step, on two different paths, is the hardest; draw it. Say there that along a path only one new line is available at each point. That the degrees add up to $2n-2$ is the lemma of the first reading.
+      The words component, tree, leaf, spanning tree and forest are shown again from the definitions of the first reading. In the theorem on trees $|E|$ is the number of edges. Show first the theorem on the least number of lines, comb.walks.minimal. The second step of its proof says why every walk can go round a line that lies on a cycle. Then show the theorem on trees, comb.graphs.tree. The third step of its proof, on two different paths, is the hardest; draw it. Say there that whoever starts at one end of a path $Q$ and uses only lines of $Q$, each once, has no choice at any step until the other end. That the degrees add up to $2n-2$ is the lemma of the first reading.
       Work out the first part of the problem in the text, for a molecule without rings: $2(k+h-1)=4k+h$, so $h=2k+2$. The problem x.comb.walks.alkanes then
       continues with rings. The picture shows the graph with seven points and the lines 12, 23, 31, 34, 45, 56, 64, 67, and beside it the spanning tree without 12 and 45, with the
       path 1, 3, 4, 6, 7 marked.
@@ -108,13 +108,13 @@ readings:
     role: spine
     exists: dev.comb.graphs.eulerian.every-line-once
     answer: >-
-      A walk that passes through a point uses two of its lines. So only the ends can have an odd number of them. This condition is also enough in a connected graph: with no odd point there is a closed walk, and with $2k\ge2$ odd points
-      one needs exactly $k$ walks. To visit every point once is a different question, and no such simple test is known.
+      A walk that uses no line twice needs two lines of a point each time it passes through. So only the ends can have an odd number of them. This condition is also enough in a connected graph: with no odd point there is a closed walk, and with $2k\ge2$ odd points
+      one needs exactly $k$ walks to use every line exactly once. To visit every point once is a different question, and no such simple test is known.
     opening: >-
       Draw the house of Santa Claus, a square with both diagonals and a roof, without lifting the pencil and without drawing a line twice. The crossing of the diagonals does not count as a point. Many children find a way. But nobody who began at the tip of the roof has ever succeeded. Why?
     able:
-      - decide from the degrees how many strokes a drawing needs, and where they begin and end
-      - construct a closed walk along every edge from a longest walk
+      - for each connected part of a drawing that has lines, decide from the odd degrees how many strokes it needs, and where they can begin and end
+      - show in a connected graph whose degrees are all even that a longest walk without repeated edges is closed and uses every edge
       - turn a question on bridges, tiles or strokes into a graph
       - keep walks along every edge apart from cycles through every vertex
     needs:
@@ -168,7 +168,7 @@ readings:
     exists: dev.comb.heights.loops.which-sign-is-wrong
     answer: >-
       Exactly when they add up to zero along every cycle. In a connected graph with $n$ points and $m$ lines it is enough to test $m-n+1$ round trips, one for each line outside a spanning tree, and fewer are never enough if there is
-      more than one value. On a yard paved with stones the round trips about the single stones are enough, and if one stone is missing, a single value remains that no choice of heights removes.
+      more than one value. On a rectangular yard paved with square stones the round trips about the single stones are enough. If all lines stay and one stone is not tested, only its sum $s$ is left open: when the other sums are zero, there are heights exactly if $s=0$.
     opening: >-
       Four flights of stairs run around a tower, and a sign on each says "4 steps up". Every corner can be built, and whoever walks around has climbed 16 steps and is back at the beginning. Which sign is wrong?
     able:
@@ -181,7 +181,7 @@ readings:
       graph-means/what-holds-together: Spanning trees and the number of their edges.
     helps:
       graph-means/how-few-colours: The theorem on odd cycles is the case of a group with two elements.
-      elimination/no-solution: Each edge of a graph says how much higher its end is than its beginning. To find heights is to solve one linear equation for each edge. If the signs along a round trip add up to $s \ne 0$, these equations add up to $0 = s$.
+      elimination/no-solution: Each edge of a graph says by a number of a field how much higher its end is than its beginning. To find heights is to solve one linear equation for each edge. If the signs along a round trip add up to $s \ne 0$, these equations add up to $0 = s$.
       affine/averages-need-no-origin: If the differences on a connected graph come from heights, one may choose the height of one vertex, and all others follow. Without this choice only differences have a meaning, as for points of a line on which no origin is marked.
     atoms: [comb.heights.loops, comb.heights.tree, comb.heights.paving]
     shows:

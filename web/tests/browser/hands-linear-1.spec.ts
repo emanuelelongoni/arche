@@ -106,3 +106,85 @@ test("a basis that suits the mirror", async ({ page }) => {
   await map.nth(0).getByRole("button", { name: "a quarter turn" }).click();
   await expect(map.nth(1)).toContainText("−1 times the identity matrix");
 });
+
+test("points of the reader's own: exactly one polynomial, many, or none", async ({ page }) => {
+  await open(page, "dev.lin.dimension.equal.two-for-one");
+  const plate = plates(page, "How many places");
+  await expect(plate).toContainText("There is exactly one.");
+  await plate.getByRole("button", { name: "four places" }).click();
+  await expect(plate).toContainText("There are many.");
+  await plate.getByRole("button", { name: "six that fit" }).click();
+  await expect(plate).toContainText("There is one, by luck.");
+  await step(page, plate, "The value at 5", ["ArrowDown"]);
+  await expect(plate).toContainText("There is none.");
+  const map = plates(page, "How many numbers");
+  await map.getByRole("button", { name: "two alike" }).click();
+  await expect(map).toContainText("2 lost, 1 arrives");
+});
+
+test("newcomers take the chairs, and the fourth finds none", async ({ page }) => {
+  await open(page, "dev.lin.dimension.size.changing-places");
+  const plate = page.locator(".plate", { hasText: "Touch a chair" });
+  await plate.getByRole("button", { name: "Chair 1: can stand up" }).click();
+  await plate.getByRole("button", { name: "Chair 2: can stand up" }).click();
+  await plate.getByRole("button", { name: "Chair 3: can stand up" }).click();
+  await expect(plate).toContainText("Newcomer number 4");
+  await expect(plate).toContainText("No chair is open");
+  await expect(plate).toContainText("All three chairs are taken by newcomers.");
+  await plate.getByRole("button", { name: "Begin again" }).click();
+  await expect(plate).toContainText("Two chairs are open.");
+});
+
+test("two subspaces are forced to share, and three break the rule", async ({ page }) => {
+  await open(page, "dev.lin.dimension.meeting.forced-to-share");
+  const plate = plates(page, "Dimension of the space");
+  await expect(plate).toContainText("They must share at least dimension 4.");
+  await step(page, plate, "Dimension of U", ["ArrowLeft", "ArrowLeft"]);
+  await expect(plate).toContainText("They must share at least dimension 2.");
+  const three = plates(page, "W, number 3");
+  await expect(three).toContainText("The rule is wrong here.");
+  await step(page, three, "W, number 3", ["ArrowRight"]);
+  await expect(three).toContainText("This time the rule is right.");
+});
+
+test("equations: what holds, who is found out, and what follows", async ({ page }) => {
+  await open(page, "dev.lin.dual.annihilator.equations-of-a-subspace");
+  const [holds, out, follows] = [page.locator(".plate").nth(0), page.locator(".plate").nth(1), page.locator(".plate").nth(2)];
+  await step(page, holds, "How many vectors", ["ArrowRight"]);
+  await expect(holds).toContainText("Only 0 = 0.");
+  // The same vectors stand in the second one.
+  await expect(out).toContainText("Yes, it is a combination.");
+  await follows.getByRole("button", { name: "1, 2, 3" }).click();
+  await expect(follows).toContainText("No, it does not follow.");
+});
+
+test("three heights know the area, and two of them only by luck", async ({ page }) => {
+  await open(page, "dev.lin.dual.basis.three-heights");
+  const plate = plates(page, "Height number 1");
+  await plate.getByRole("button", { name: "two at one place" }).click();
+  await expect(plate).toContainText("Here there is no rule.");
+  await plate.getByRole("button", { name: "a lucky pair" }).click();
+  await expect(plate).toContainText("Only two places, and still a rule.");
+  const lines = plates(page, "The basis vector b1");
+  await lines.getByRole("button", { name: "on one line" }).click();
+  await expect(lines).toContainText("This is no basis.");
+});
+
+test("lamps with neighbours, a bakery, and a basket in other units", async ({ page }) => {
+  await open(page, "dev.lin.dual.transpose.all-lamps-on");
+  const nine = page.locator(".plate").first();
+  for (const n of [1, 3, 5, 7, 9]) await nine.getByRole("button", { name: `Button ${n}` }).click();
+  await expect(nine).toContainText("All nine are lit.");
+  const bakery = plates(page, "Order: loaf");
+  await step(page, bakery, "Order: loaf", ["ArrowRight"]);
+  await expect(bakery).toContainText("The order costs 20, on both ways.");
+  const hall = plates(page, "How many lamps");
+  await hall.getByRole("button", { name: "a ring of six" }).click();
+  await expect(hall).toContainText("All of them can be lit.");
+  await hall.getByRole("button", { name: "Lamp 1", exact: true }).click();
+  await expect(hall).toContainText("Nobody can reach this pattern.");
+  await open(page, "dev.lin.dual.second.baskets-and-prices");
+  const copy = plates(page, "Kilograms of flour");
+  await copy.getByRole("group", { name: "Unit for flour" }).getByRole("button", { name: "gram", exact: true }).click();
+  await expect(copy).toContainText("1\u202f000\u202f000 times as high for flour and the same for sugar");
+});

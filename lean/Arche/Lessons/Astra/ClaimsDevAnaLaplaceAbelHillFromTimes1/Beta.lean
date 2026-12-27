@@ -75,6 +75,7 @@ theorem valley {r a b g h : ℝ} (hr : 0 < r) (ha : 0 < a) (hb : 0 < b)
     ring
   rw [eq, MeasureTheory.integral_const_mul,certificate hh, sqrt_mul (by norm_num : (0:ℝ) ≤ 2),
     sqrt_div hr.le]
-  field_simp <;> ring
+  field_simp
+  ring
 
 end Arche.Lessons.Astra.ClaimsDevAnaLaplaceAbelHillFromTimes1.Beta

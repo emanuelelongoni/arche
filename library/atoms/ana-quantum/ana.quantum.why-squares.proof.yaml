@@ -1,0 +1,62 @@
+id: ana.quantum.why-squares.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Add and subtract two columns
+gist: The sum and the difference of two unit vectors show that two columns have no common place.
+body: |-
+  *The idea*
+
+  Test the condition with $e_j+e_k$ and $e_j-e_k$ and add the two equations.
+
+  *The argument*
+
+  *Step 1.* Let $a$ and $b$ be two different columns of $B$. Then $\sum_i|a_i|^p=\sum_i|b_i|^p=1$ and $\sum_i\bigl(|a_i+b_i|^p+|a_i-b_i|^p\bigr)=4$. This is the condition for $e_j$, $e_k$ and $e_j\pm e_k$.
+
+  *Step 2.* For $p=1$ there is no $i$ with $a_i\ne0$ and $b_i\ne0$. For real numbers $|s+t|+|s-t|=2\max(|s|,|t|)=2|s|+2|t|-2\min(|s|,|t|)$. By the first step $4=2+2-2\sum_i\min(|a_i|,|b_i|)$. So all minima are $0$.
+
+  *Step 3.* For $p=4$ there is no such $i$ either. We have $(s+t)^4+(s-t)^4=2s^4+12s^2t^2+2t^4$. By the first step $4=2+12\sum_ia_i^2b_i^2+2$. So all products $a_ib_i$ are $0$.
+
+  *Step 4.* The matrix has the stated form. Each column has at least one entry that is not $0$. By the steps before, different columns have these entries in different rows. There are $n$ columns and $n$ rows, so each column has exactly one such entry, and each row too. As $\sum_i|a_i|^p=1$, the entry is $1$ or $-1$. $\blacksquare$
+
+  *Remarks*
+
+  Only the powers $1$ and $4$ are treated here. For $p=2$ the same calculation gives no information, because $(s+t)^2+(s-t)^2=2s^2+2t^2$ has no mixed term.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.why-squares
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $a$ and $b$ be two different columns of $B$.
+  title: Two test vectors
+- id: s2
+  output: For $p=1$ there is no $i$ with $a_i\ne0$ and $b_i\ne0$.
+  title: The first power
+  after:
+  - s1
+- id: s3
+  output: For $p=4$ there is no such $i$ either.
+  title: The fourth power
+  after:
+  - s1
+- id: s4
+  output: The matrix has the stated form.
+  title: Counting
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/Squares.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.Squares.why_squares
+  scope: 'The full statement for p = 1 and p = 4, and that each rotation keeps the sum of the squares for p = 2.
+    The four steps are those of the prose: the equations for e_j ± e_k added, the minimum for p = 1, the mixed term
+    for p = 4, and one row for each column.'

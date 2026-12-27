@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-ends
 status: draft
 title: A recursion with a growing divisor
-gist: Each coefficient is found from the earlier ones after a division by a number that grows like the square of the index.
-  The second solution comes from the constant that two solutions exchange.
+gist: Each coefficient is found from the earlier ones after a division by a number that grows like the square of
+  the index. The second solution comes from the constant that two solutions exchange.
 body: |-
   *The idea*
 
@@ -53,8 +53,8 @@ steps:
   output: Let $I(r)=0$ and $I(r+n)\ne0$ for all $n\ge1$.
   title: The recursion
 - id: s2
-  output: Let numbers $a_n$ satisfy $I(r+n)a_n+\sum_{k<n}((r+k)b_{n-k}+c_{n-k})a_k=e_n$ for all large $n$, where $\sum e_nx^n$
-    converges for $|x|<R$.
+  output: Let numbers $a_n$ satisfy $I(r+n)a_n+\sum_{k<n}((r+k)b_{n-k}+c_{n-k})a_k=e_n$ for all large $n$, where
+    $\sum e_nx^n$ converges for $|x|<R$.
   title: The series converges
 - id: s3
   output: Parts (a) and (b) hold.
@@ -81,3 +81,8 @@ hypotheses:
   used_in:
   - s2
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaEndsTwoEnds2/Power.lean
+  declaration: Arche.Lessons.Astra.AnaEndsTwoEnds2.Power.certificate
+  scope: Both Frobenius solutions on the full radius, repeated roots and the log-free trigonometric example. Formal
+    reduction of order, weighted recurrence estimates, differentiation and Wronskian independence.

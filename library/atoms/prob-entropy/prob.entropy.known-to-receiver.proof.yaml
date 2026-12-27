@@ -1,0 +1,42 @@
+id: prob.entropy.known-to-receiver.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Add the numbers of the places
+gist: The sum of the numbers of the marked places changes by the number of the place at which the lists differ.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). The pair $(X,Y)$ arises from $(E,Y)$ by a bijection. So it takes $2^n(n+1)=2^{n+r}$ values, all with the same chance, and $H(X,Y)=n+r$. Since $H(Y)=n$, we have $H(X\mid Y)=r$. For each value $e$ of $E$ the element $Y+e$ is uniformly distributed. So $X$ is uniformly distributed too, and $H(X)=n$.
+
+  *Step 2.* Part (b). The space $\mathbb F_2^r$ has $n=2^r-1$ elements different from $0$. Let $h_1,\ldots,h_n$ be these elements, and let $s(x)=x_1h_1+\cdots+x_nh_n$. Then $s(X)+s(Y)=s(X+Y)=s(E)$. This is $0$ for $E=0$, and it is $h_i$ if the only $1$ of $E$ is at the place $i$. These $n+1$ values are all different. So the receiver, who knows $Y$ and $s(X)$, finds $E$, and then $X=Y+E$.
+
+  *Step 3.* Part (c). Take one value $y$ of $Y$. There are $n+1=2^r$ possible values of $X$ together with it. If $t(x,y)=t(x',y)$ for two of them, then $x=g(t(x,y),y)=g(t(x',y),y)=x'$. So $t(\cdot,y)$ takes $2^r$ different values on them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.entropy.known-to-receiver
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: The entropy of a uniform variable, and of a pair.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The entropies
+- id: s2
+  output: Part (b).
+  title: The message
+- id: s3
+  output: Part (c).
+  title: No shorter message
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/KnownToReceiver.lean
+  declaration: Arche.Lessons.Next.N12Entropy.KnownToReceiver.known_to_receiver
+  scope: All three parts, for any Y and E on a finite probability space with the given distributions, by the three
+    steps of the prose; such variables exist by the lemma model_exists. "In every case" means for each result with
+    a positive chance. The case r = 0 is allowed too.

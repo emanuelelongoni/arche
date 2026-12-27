@@ -41,7 +41,7 @@ export default function Tables() {
           <p>
             {k === 0
               ? "Nobody is left over, and there is one way for this."
-              : `${binom(last, k) === 1 ? `There is one way to choose all ${last > 1 ? last : ""} others` : `There are ${binom(last, k)} ways to choose ${k} of the ${last} others`}, and ${bell(k) === 1 ? "one way" : `${bell(k)} ways`} for ${k === 1 ? "this one" : "these"} to sit. So yours is one of ${binom(last, k)} · ${bell(k)} = ${ways}.`}
+              : `${binom(last, k) === 1 ? `There is one way to choose ${last > 1 ? `all ${last} others` : "the other guest"}` : `There are ${binom(last, k)} ways to choose ${k} of the ${last} others`}, and ${bell(k) === 1 ? "one way" : `${bell(k)} ways`} for ${k === 1 ? "this one" : "these"} to sit. So yours is one of ${binom(last, k)}\u00a0·\u00a0${bell(k)}\u00a0=\u00a0${ways}.`}
           </p>
           <p>
             {n > 4

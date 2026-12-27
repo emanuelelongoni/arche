@@ -56,7 +56,7 @@ export default function Chairs({ show = "try" }: { show?: "try" | "all" }) {
           ))}
         </svg>
         <div>
-          <p className="hands__acts">
+          <p className="hands__acts" style={{ rowGap: 12 }}>
             <button type="button" className="btn btn--primary" onClick={() => go(exchanged(s, a, b))}>
               Chairs {a + 1} and {b + 1} exchange
             </button>

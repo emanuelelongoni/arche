@@ -16,20 +16,20 @@ source:
   last: 400
 cited_uses:
 - atom: grp.classification.order-12
-  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
-    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]], [[grp.homs.simple-abelian]],
+    [[grp.classification.order-12]].'
 - atom: grp.homs.simple-abelian
-  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
-    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]], [[grp.homs.simple-abelian]],
+    [[grp.classification.order-12]].'
 - atom: grp.series.order-from-factors
-  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
-    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]], [[grp.homs.simple-abelian]],
+    [[grp.classification.order-12]].'
 - atom: grp.sylow.no-simple-below-60
-  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
-    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]], [[grp.homs.simple-abelian]],
+    [[grp.classification.order-12]].'
 - atom: grp.sylow.order-pq
-  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
-    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]], [[grp.homs.simple-abelian]],
+    [[grp.classification.order-12]].'
 proves: grp.series.groups-with-given-small-factors
 scope_review: reconciled
 references:
@@ -47,8 +47,8 @@ annotations:
 requires:
 - atom: grp.series.order-from-factors
   capability: apply
-  reason: Obtain the group orders pq and twelve from the listed factors, and identify the factor orders in
-    the reverse direction.
+  reason: Obtain the group orders pq and twelve from the listed factors, and identify the factor orders in the reverse
+    direction.
 - atom: grp.sylow.order-pq
   capability: apply
   reason: Use the normal subgroup of order q and the classification of groups of order pq.
@@ -64,3 +64,9 @@ requires:
 - atom: grp.classification.order-12
   capability: apply
   reason: List the five isomorphism types once the order is known.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionFactorsInPractice1/Orders.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionFactorsInPractice1.Orders.byOrder
+  scope: Both numbered classifications for arbitrary groups via their orders and explicit prime cyclic factors.
+    The five models of order twelve include QuaternionGroup 3 for Dic3. Closing cross-references about repeated
+    primes and A5 are outside these two parts.

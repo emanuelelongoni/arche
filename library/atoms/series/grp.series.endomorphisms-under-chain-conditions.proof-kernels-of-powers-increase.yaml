@@ -32,9 +32,9 @@ annotations:
   uses_note:
   - '[[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].'
   packaging:
-  - Direct; the move is [[tech.iterate-until-the-chain-stabilises]]. Part 2 is part 1 with kernels and
-    images, injective and surjective, ascending and descending exchanged ([[tech.dualise-the-statement]]);
-    the one thing that does not survive the exchange is normality, since images are not normal.
+  - Direct; the move is [[tech.iterate-until-the-chain-stabilises]]. Part 2 is part 1 with kernels and images, injective
+    and surjective, ascending and descending exchanged ([[tech.dualise-the-statement]]); the one thing that does
+    not survive the exchange is normality, since images are not normal.
 requires:
 - atom: grp.homs.composite-of-homomorphisms
   capability: apply
@@ -52,3 +52,8 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Turn the computation that the first kernel is trivial into injectivity of the endomorphism.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesChainConditions1/Endos.lean
+  declaration: Arche.Lessons.Astra.SeriesChainConditions1.Endos.powers
+  scope: Increasing normal kernels give injectivity of surjections under Max-n and decreasing images give surjectivity
+    of injections under Min. Includes automorphisms and the quotient and subgroup reformulations.

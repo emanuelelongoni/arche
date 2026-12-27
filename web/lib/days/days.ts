@@ -106,7 +106,7 @@ export const POSTS: Record<PostId, Post> = {
     family: "wager",
     title: "You and your friend get the same payments, in another order. Do you end up with the same?",
     say: "Each of you is given 1, ⅓, ⅕, … and gives back ½, ¼, ⅙, … Nothing is left out and nothing comes twice.",
-    read: { href: "#story", text: "Read the story" },
+    read: { href: "/read/dev.ana.series.rearrangement.the-head-start", text: "Read where the money comes from" },
     ways: [
       way(ON, "dev.ana.exchange.double-sum.coins-and-debts", "takagi", "May one add infinitely many numbers in any order?", "An inheritance that is worth nothing by rows, and one coin by columns."),
       way(UNDER, "dev.ana.series.blocks.over-the-edge", "pile", "How can one see whether an infinite sum has a value?", "Books pushed over the edge of a table reach as far as one likes."),
@@ -120,7 +120,7 @@ export const POSTS: Record<PostId, Post> = {
     family: "trick",
     title: "Think of two numbers. Tell me only one, and I shall name both.",
     say: "Take whole numbers, zero is allowed. Do this in your head, or on paper.",
-    read: { href: "#story", text: "Read the story" },
+    read: { href: "/read/dev.cat.pairing.cantor.one-number-two-answers", text: "Read what one can hide in a number" },
     ways: [
       way(ON, "dev.cat.families.regroup.brackets", "wires", "How does one calculate with products that nobody has built?", "Two in one is a pair. With three, somebody has to say where the brackets go."),
       way(UNDER, "dev.comb.tally.rules.same-number", "exchange", "When have two collections the same number of elements?", "As many pairs as numbers: here is what that means."),
@@ -134,7 +134,7 @@ export const POSTS: Record<PostId, Post> = {
     family: "build",
     title: "Three pentagons leave a gap of 36 degrees. The gap knows how many corners the solid will have.",
     say: "Fold the cardboard until it closes, and turn it about. At every corner it is the same: three pentagons meet.",
-    read: { href: "#story", text: "Read the story" },
+    read: { href: "/read/dev.geo.motions.solids.three-pentagons", text: "Read how it knows" },
     ways: [
       way(ON, "dev.grp.actions.orbit-counting.colourings", "cycles", "How many necklaces, bracelets and coloured cubes are there?", "Take a finished solid in your hand and turn it. Which colourings look the same?"),
       way(UNDER, "dev.geo.motions.isometry.seven-trees", "plan", "Which maps keep distances?", "What one may do with cardboard without bending or stretching it."),
@@ -148,7 +148,7 @@ export const POSTS: Record<PostId, Post> = {
     family: "riddle",
     title: "At midnight, will the lamp be on or off?",
     say: "It was switched on when the day began. It is switched whenever half of the time left until midnight is over.",
-    read: { href: "#story", text: "Read the story" },
+    read: { href: "/read/dev.ana.series.abel.fading-weights", text: "Read what one can still say" },
     ways: [
       way(ON, "dev.ana.tauberian.methods.doubling-for-ever", "reach", "How far can a divergent series be summed?", "What is 1 + 2 + 4 + 8 and so on? A computer has an answer."),
       way(UNDER, "dev.ana.series.rearrangement.the-head-start", "table", "May the terms of an infinite sum be moved?", "A sum without end is a limit, and it remembers the order."),
@@ -162,7 +162,7 @@ export const POSTS: Record<PostId, Post> = {
     family: "world",
     title: "Nobody agrees what today is called. Everybody agrees how long ago your birthday was.",
     say: "Choose a day, then change the calendar. All names change. The number between the two days does not.",
-    read: { href: "#story", text: "Read the story" },
+    read: { href: "/read/dev.grp.actions.torsor.points-without-origin", text: "Read about points without a zero" },
     ways: [
       way(ON, "dev.grp.actions.torsors.fibre-of-multiplication", "line", "What is left of a group if we keep only how it moves itself?", "The steps from day to day are a group. The days are what they move."),
       way(UNDER, "dev.set.numbers.pairs.minus-times-minus", "lines", "What is a negative number, and what is a fraction?", "Differences come first. The numbers are made out of them."),

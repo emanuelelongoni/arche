@@ -84,5 +84,55 @@ lemma beta {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   rw [h]
   ring
 
+lemma complexPrice {a : ℝ} (ha : 0 < a) {p : ℂ} (hp : 0 < p.re) :
+    lap (K a) p = p ^ (-(a:ℂ)) := by
+  let U := {q : ℂ | 0 < q.re}
+  have op : IsOpen U := isOpen_lt continuous_const Complex.continuous_re
+  have hd : DifferentiableOn ℂ (lap (K a)) U := by
+    intro z hz
+    obtain ⟨r,hr,h⟩ := exists_between (show 0 < z.re from hz)
+    exact (Rules.holo (moderate ha hr) (p := z) h).differentiableWithinAt
+  have he : DifferentiableOn ℂ (fun z : ℂ => z ^ (-(a:ℂ))) U := by
+    intro z hz
+    exact ((differentiableAt_id (x := z)).cpow_const (Or.inl hz)).differentiableWithinAt
+  refine (hd.analyticOnNhd op).eqOn_of_preconnected_of_frequently_eq
+    (he.analyticOnNhd op) (convex_halfSpace_re_gt 0).isPreconnected
+    (show (1:ℂ) ∈ U by simp [U]) ?_ hp
+  change ∃ᶠ z in 𝓝[≠] (1:ℂ), z ∈ {w : ℂ | lap (K a) w = w ^ (-(a:ℂ))}
+  apply mem_closure_ne_iff_frequently_within.mp
+  rw [Metric.mem_closure_iff]
+  intro ε hε
+  let r := 1 + ε/2
+  have hr : 0 < r := by unfold r; linarith
+  refine ⟨(r:ℂ),⟨?_,?_⟩,?_⟩
+  · change lap (K a) r = (r:ℂ) ^ (-(a:ℂ))
+    rw [price ha hr,Complex.ofReal_cpow hr.le,Complex.ofReal_neg]
+  · simp [r,hε.ne']
+  · rw [dist_comm,dist_eq_norm,← Complex.ofReal_one,← Complex.ofReal_sub,Complex.norm_real,
+      Real.norm_eq_abs,abs_of_pos (show 0 < r-1 by unfold r; linarith)]
+    unfold r
+    linarith
+
+theorem certificate {a b c : ℝ} {f : Signal} (ha : 0 < a) (hb : 0 < b) (hf : Moderate c f) :
+    (∀ t > 0, J 1 f t = ∫ s in Ioo 0 t, f s) ∧
+    (∀ p : ℂ, c < p.re → IntegrableOn (Rules.weightedFn p (J a f)) (Ioi 0) ∧
+      lap (J a f) p = p ^ (-(a:ℂ)) * lap f p) ∧
+    EqOn (J a (J b f)) (J (a+b) f) (Ioi 0) ∧
+    (∀ t > 0, J (1/2) (J (1/2) f) t = ∫ s in Ioo 0 t, f s) ∧
+    (∀ t > 0, J b (fun _ => 1) t = ↑(t^b / Real.Gamma (b+1))) ∧
+    (∫ x : ℝ in Ioo 0 1, x^b * (1-x)^(a-1)) =
+      Real.Gamma a * Real.Gamma (b+1) / Real.Gamma (a+b+1) := by
+  refine ⟨fun t _ => unit f t,?_,compose hf ha hb,?_,?_,beta ha hb⟩
+  · intro p hp
+    obtain ⟨r,hr,hd⟩ := exists_between hp
+    rw [← complexPrice ha (hf.1.trans_lt hp)]
+    exact Rules.product (moderate ha (hf.1.trans_lt hr)) (raise hf hr) hd
+  · intro t ht
+    rw [compose hf (by norm_num : (0:ℝ) < 1/2) (by norm_num : (0:ℝ) < 1/2)
+      (show t ∈ Ioi (0:ℝ) from ht),show (1:ℝ)/2+1/2=1 by norm_num,unit]
+  · intro t ht
+    have h : K 1 = fun _ => 1 := by funext; simp [K,Real.Gamma_one]
+    rw [← h,kernel_add hb one_pos (show t ∈ Ioi (0:ℝ) from ht),K,add_sub_cancel_right]
+
 end
 end Arche.Lessons.Astra.AnaLaplaceToAlgebra3.Half

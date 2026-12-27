@@ -1,0 +1,56 @@
+# How the four proofs on the page of orbit counting hang together (web/lib/proofmap.ts). A strut from below says that the
+# statement above uses the one below.
+alt: >-
+  Four proofs that the number of orbits is the average number of fixed points. Three of them stand on the same ground, that
+  the size of an orbit times the size of a stabiliser is the order of the group. The fourth does not touch it. It rests on
+  the trace of a projection. The third and the fourth share the matrices of the group.
+caption: 'Three proofs stand on the size of an orbit. The fourth has a root of its own.'
+height: {wide: 640, narrow: 960}
+ground: {wide: 492, narrow: 800}
+rooms:
+  goal:
+    text: 'The number of orbits is the average<br>number of points that stay'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 80]
+    tone: goal
+  share:
+    text: '**A share**<br>for each point'
+    wide: [12, 206, 21, 92]
+    narrow: [24, 200, 44, 100]
+  orbit:
+    text: '**One orbit**<br>at a time'
+    wide: [37, 206, 20, 92]
+    narrow: [28, 356, 42, 100]
+  diagonal:
+    text: '**On the diagonal**<br>shares as entries'
+    wide: [62, 206, 22, 92]
+    narrow: [73, 356, 40, 116]
+  stays:
+    text: '**What stays**<br>orbits as a dimension'
+    wide: [88, 206, 22, 92]
+    narrow: [76, 200, 44, 100]
+  matrices:
+    text: 'The trace of $g$ counts<br>the points that stay'
+    wide: [74, 380, 26, 84]
+    narrow: [72, 560, 48, 100]
+  size:
+    text: '$|G|$ is the size of the orbit times<br>the size of the stabiliser'
+    wide: [32, 576, 46, 84]
+    narrow: [29, 880, 50, 124]
+    tone: ground
+  projection:
+    text: 'The trace of a projection<br>is a dimension'
+    wide: [83, 576, 30, 84]
+    narrow: [80, 880, 36, 124]
+    tone: ground
+struts:
+  - [share, goal, 12, -50]
+  - [orbit, goal, 12, -14]
+  - [diagonal, goal, 12, 14]
+  - [stays, goal, 12, 50]
+  - [matrices, diagonal, 12, -10]
+  - [matrices, stays, 12, 14]
+  - [size, share, 12, -20]
+  - [size, orbit, 12, 0]
+  - [size, diagonal, 12, 30]
+  - [projection, stays, 12, [30, 20]]

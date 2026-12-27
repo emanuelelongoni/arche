@@ -70,3 +70,35 @@ with Fig("nights", 158) as f:
     for n, (x, y) in night.items():
         f.dot(x, y, "a" if n in have else "c", 5)
         f.text(x, 145, dict(zip("MTWHF", ("Mon", "Tue", "Wed", "Thu", "Fri")))[n], size=12)
+
+# From one spring to the next: a pair grows older, and raises one new pair after a year, two later.
+STEP = ((0, 1, 2), (1, 0, 0), (0, 1, 1))
+with Fig("three-ages", 150) as f:
+    ages = [(44, 74), (128, 74), (212, 74)]
+    rows = [(1, 0, 0)]
+    for _ in range(6):
+        rows.append(tuple(sum(a * b for a, b in zip(line, rows[-1])) for line in STEP))
+    assert rows[-1] == (11, 6, 7) and all(sum(r) for r in rows)
+    f.arrow(*ages[0], *ages[1], 0); f.arrow(*ages[1], *ages[2], 0)
+    f.arrow(*ages[1], *ages[0], -34, "x")
+    for bend in (54, 78):
+        f.arrow(*ages[2], *ages[0], bend, "x")
+    f.loop(*ages[2])
+    for (x, y), k, name in zip(ages, "cba", ("newborn", "one year", "older")):
+        f.dot(x, y, k, 5.5)
+        f.text(x, y + 22 if name != "one year" else y - 14, name, size=12)
+
+# A card with two rows of three places: the four ways to put it in give four patterns.
+CARD = {(0, 0), (0, 1), (1, 2)}
+with Fig("key-cards", 176) as f:
+    ways = [lambda r, c: (r, c), lambda r, c: (1 - r, 2 - c), lambda r, c: (r, 2 - c), lambda r, c: (1 - r, c)]
+    seen = [frozenset(w(*p) for p in CARD) for w in ways]
+    places = [(r, c) for r in range(2) for c in range(3)]
+    sets = [frozenset(p for i, p in enumerate(places) if m >> i & 1) for m in range(64)]
+    fixed = [sum(frozenset(w(*p) for p in s) == s for s in sets) for w in ways]
+    assert len(set(seen)) == 4 and fixed == [64, 8, 16, 8] and sum(fixed) // 4 == 24
+    for k, pattern in enumerate(seen):
+        x, y = 22 + 118 * (k % 2), 14 + 82 * (k // 2)
+        f.box(x, y, 94, 66, "wash", 9)
+        for r, c in places:
+            f.dot(x + 21 + 26 * c, y + 20 + 26 * r, "a" if (r, c) in pattern else "c", 6)

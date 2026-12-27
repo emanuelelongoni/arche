@@ -128,9 +128,9 @@ All three use the condition for groups that nobody has named beforehand. They di
 
 *Where it is tight* explains the structure. A tight group must be served from its own things. It cuts the problem in two, and between two cuts there is freedom.
 
-*Crossing out* uses only one fact about numbers of things, the inequality
-$$|N(S \cup T)| + |N(S \cap T)| \le |N(S)| + |N(T)| .$$
-The dimension of the span of $N(S)$, if the things are vectors, satisfies the same inequality. So this proof also finds *independent* vectors, one for each person. From the inequality one also sees that, if the condition holds, the union and the intersection of two tight groups are tight again. So the tight groups of the second proof form a family of their own.
+About numbers of things *crossing out* uses little more than one inequality,
+$$\begin{aligned} |N(S \cup T)| &+ |N(S \cap T)| \\ &\le |N(S)| + |N(T)| . \end{aligned}$$
+The dimension of the span of $N(S)$, if the things are vectors, satisfies the same inequality. So this proof also finds *independent* vectors, one for each person. From the inequality one also sees that, if the condition holds, the union and the intersection of two tight groups are tight again.
 
 | If one asks for … | moving along a path | where it is tight | crossing out |
 | --- | --- | --- | --- |

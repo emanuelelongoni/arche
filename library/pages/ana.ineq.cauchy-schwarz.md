@@ -97,7 +97,7 @@ $$\frac1x + \frac4y + \frac9z$$
 
 become? Two sums stand here, one that we know and one that we want. Look for two lists that have them as their sums of squares. They are $\left(\sqrt x, \sqrt y, \sqrt z\right)$ and $\left(\frac1{\sqrt x}, \frac2{\sqrt y}, \frac3{\sqrt z}\right)$. In the products the unknown numbers disappear, and what is left is $1 + 2 + 3 = 6$. So
 
-$$6^2 \le (x + y + z)\left(\frac1x + \frac4y + \frac9z\right) = \frac1x + \frac4y + \frac9z .$$
+$$\begin{aligned} 6^2 &\le (x + y + z)\left(\frac1x + \frac4y + \frac9z\right) \\ &= \frac1x + \frac4y + \frac9z . \end{aligned}$$
 
 The sum is at least $36$. Can it be $36$? The condition for equality tells us where to look. The lists must be proportional, so $x : y : z = 1 : 2 : 3$. This gives $x = \frac16$, $y = \frac13$ and $z = \frac12$, and indeed $6 + 12 + 18 = 36$.
 
@@ -137,7 +137,7 @@ If the lists are proportional, multiply $a_i b_j = a_j b_i$ by $a_i b_j$ and add
 
 All three say that some square is not negative. They differ in what is squared. The first two even speak of the same number. The square for the best multiple is
 
-$$\sum_i \Bigl(a_i - \frac CB\, b_i\Bigr)^2 = \frac{AB - C^2}B = \frac1B \sum_{i < j} (a_i b_j - a_j b_i)^2 .$$
+$$\begin{aligned} \sum_i \Bigl(a_i - \frac CB\, b_i\Bigr)^2 &= \frac{AB - C^2}B \\ &= \frac1B \sum_{i < j} (a_i b_j - a_j b_i)^2 . \end{aligned}$$
 
 So the gap in the inequality is $B$ times the smallest error. It measures how badly $a$ can be imitated by a multiple of $b$.
 
@@ -196,7 +196,7 @@ For a list $a$ write $\lVert a \rVert = \sqrt{\sum a_i^2}$. Show that $\lVert a 
 Compare the squares of the two sides.
 +++
 With $A$, $B$ and $C$ as above, $\lVert a + b \rVert^2 = \sum (a_i + b_i)^2 = A + 2C + B$. By the inequality $C \le |C| \le \sqrt A\,\sqrt B$. So
-$$\lVert a + b \rVert^2 \le A + 2\sqrt A\,\sqrt B + B = \left(\lVert a \rVert + \lVert b \rVert\right)^2 .$$
+$$\begin{aligned} \lVert a + b \rVert^2 &\le A + 2\sqrt A\,\sqrt B + B \\ &= \left(\lVert a \rVert + \lVert b \rVert\right)^2 . \end{aligned}$$
 Both $\lVert a + b \rVert$ and $\lVert a \rVert + \lVert b \rVert$ are at least $0$, so the inequality holds for them as well.
 :::
 

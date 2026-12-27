@@ -63,7 +63,7 @@ neighbours:
 
 The well-known cube with coloured faces, each of which can be turned, has
 
-$$43\,252\,003\,274\,489\,856\,000 = 2^{27} \cdot 3^{14} \cdot 5^3 \cdot 7^2 \cdot 11$$
+$$\begin{aligned} &43\,252\,003\,274\,489\,856\,000 \\ &\quad = 2^{27} \cdot 3^{14} \cdot 5^3 \cdot 7^2 \cdot 11 \end{aligned}$$
 
 [positions that can be reached](/atom/grp.pieces.cube). Take the solved cube and any fixed sequence of turns, and do the sequence again and again. After some number of rounds the cube is solved once more. Which numbers can occur? Is there a sequence that brings the cube home after eleven rounds, and not before? Is there one for thirteen?
 
@@ -71,13 +71,13 @@ The sequences of turns form a group, if two of them count as the same when they 
 
 It does. A prime that divides the number of elements of a finite group is the order of one of them. So there is a sequence for eleven, one for seven and one for five, and to know this nobody has to touch the cube.
 
-| The group | Number of elements | Primes in it | Elements that have these orders |
-| --- | --- | --- | --- |
-| the turns of the cube puzzle | the number above | $2, 3, 5, 7, 11$ | for $11$: a sequence that shifts eleven edge pieces in a ring |
-| the rotations of a regular dodecahedron | $60$ | $2, 3, 5$ | rotations about an axis through the middles of two edges, through two corners, through the centres of two faces |
-| the symmetries of a regular polygon with $n \ge 3$ corners | $2n$ | $2$, and the primes in $n$ | a reflection; for $p$ in $n$ the rotation by $360^\circ / p$ |
-| the remainders $1, 2, \dots, 30$ modulo $31$, with multiplication | $30$ | $2, 3, 5$ | $30$, $5$ and $2$, for $30^2$, $5^3$ and $2^5$ leave the remainder $1$ |
-| the permutations of $n \ge 2$ things | $n!$ | all primes up to $n$ | a cycle of $p$ things |
+| The group, and the number of its elements | Primes in it | Elements that have these orders |
+| --- | --- | --- |
+| the turns of the cube puzzle, the number above | $2, 3, 5, 7, 11$ | for $11$: a sequence that shifts eleven edge pieces in a ring |
+| the rotations of a regular dodecahedron, $60$ | $2, 3, 5$ | rotations about an axis through the middles of two edges, through two corners, through the centres of two faces |
+| the symmetries of a regular polygon with $n \ge 3$ corners, $2n$ | $2$, and the primes in $n$ | a reflection; for $p$ in $n$ the rotation by $360^\circ / p$ |
+| the remainders $1, 2, \dots, 30$ modulo $31$, with multiplication, $30$ | $2, 3, 5$ | $30$, $5$ and $2$, for $30^2$, $5^3$ and $2^5$ leave the remainder $1$ |
+| the permutations of $n \ge 2$ things, $n!$ | all primes up to $n$ | a cycle of $p$ things |
 
 ::drills apply
 

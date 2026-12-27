@@ -64,7 +64,7 @@ Let $p(X) = (X - \lambda_1)^{m_1}\cdots(X - \lambda_r)^{m_r}$ with different com
 :::
 
 :::pause
-Prove (b) for one root $\lambda \ne 0$ in the same way: write $a_j = \lambda^ju_j$. What does $S - \lambda$ do to $u$?
+Prove (b) for one root $\lambda \ne 0$ in the same way: write $a_j = \lambda^ju_j$. What is $((S - \lambda)a)_j$ in terms of $u$?
 +++
 $((S - \lambda)a)_j = \lambda^{j + 1}u_{j + 1} - \lambda^{j + 1}u_j = \lambda^{j + 1}(u_{j + 1} - u_j)$. So $S - \lambda$ takes the differences of $u$, up to a factor that is not $0$. For $k \ge 1$ the sequence $\binom jk$ has the differences $\binom j{k - 1}$, and for $k = 0$ it is constant and has the differences $0$. So after $m > k$ steps it is $0$. And $u$ is determined by $u_0, \dots, u_{m - 1}$ and the condition that the $m$-th differences vanish. The $\binom jk$ with $k < m$ give every such beginning exactly once.
 :::

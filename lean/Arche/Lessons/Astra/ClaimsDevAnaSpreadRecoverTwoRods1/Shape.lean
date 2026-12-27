@@ -15,7 +15,8 @@ theorem certificate (φ : ℝ → ℝ) (h : ContDiff ℝ 2 φ) (h0 : deriv φ 0 
       -(r t)^3 / 2 * (φ (x*r t) + x*r t * deriv φ (x*r t)) := by
     have dr : HasDerivAt r (-(r t)^3 / 2) t := by
       convert (Real.hasDerivAt_sqrt ht.ne').inv (Real.sqrt_pos.mpr ht).ne' using 1
-      unfold r; ring
+      · rfl
+      · unfold r; field_simp
     rw [(dr.mul ((d (x*r t)).comp t (dr.const_mul x))).deriv (f := u φ x)]
     simp only [Function.comp_apply]; ring
   have dx (t : ℝ) : deriv (fun y => u φ y t) = fun y => r t * (deriv φ (y*r t) * (1*r t)) := by
@@ -31,7 +32,7 @@ theorem certificate (φ : ℝ → ℝ) (h : ContDiff ℝ 2 φ) (h0 : deriv φ 0 
   let p := fun s : ℝ => φ s * exp (s^2/4)
   have dp (s : ℝ) : HasDerivAt p (q s * exp (s^2/4)) s := by
     convert (d s).mul ((((hasDerivAt_id' s).pow 2).div_const 4).exp) using 1
-    unfold q; ring
+    unfold q; simp only [Pi.pow_apply]; ring
   calc
     _ ↔ ∀ s, deriv q s = 0 := by
       constructor
@@ -66,6 +67,5 @@ theorem certificate (φ : ℝ → ℝ) (h : ContDiff ℝ 2 φ) (h0 : deriv φ 0 
       apply forall_congr'
       intro s
       rw [neg_div,Real.exp_neg,← div_eq_mul_inv,eq_div_iff (Real.exp_ne_zero _)]
-      rfl
 
 end Arche.Lessons.Astra.ClaimsDevAnaSpreadRecoverTwoRods1.Shape

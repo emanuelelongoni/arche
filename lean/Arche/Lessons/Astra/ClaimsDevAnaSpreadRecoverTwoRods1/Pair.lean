@@ -19,18 +19,18 @@ private lemma bend {a : ℝ} (ha : 0 < a) (b : ℝ) (hb : b = 1 ∨ b = -1) :
   · intro x _
     apply HasDerivAt.hasDerivWithinAt
     convert! (D x).add ((D x).neg.exp.const_mul b) using 1
-    unfold d
+    simp only [d,Pi.neg_apply]
     ring
   · intro x _
     apply HasDerivAt.hasDerivWithinAt
     convert! ((hasDerivAt_id' x).const_mul (2*a)).sub
       (((hasDerivAt_id' x).const_mul (2*a*b)).mul (D x).neg.exp) using 1
-    unfold dd
+    simp only [dd,Pi.neg_apply]
     ring
   · intro x _
     apply mul_nonneg (by positivity : 0 ≤ 2*a)
     change 0 ≤ 1+b*(2*(a*x^2)-1)*exp (-(a*x^2))
-    rw [exp_neg,← div_eq_mul_inv, ← neg_le_iff_add_nonneg,le_div_iff₀ (exp_pos _)]
+    rw [exp_neg,← div_eq_mul_inv, ← neg_le_iff_add_nonneg,← neg_div, div_le_iff₀ (exp_pos _)]
     have h := quadratic_le_exp_of_nonneg (by positivity : 0 ≤ a*x^2)
     rcases hb with rfl | rfl <;> nlinarith [sq_nonneg (a*x^2-1), mul_nonneg ha.le (sq_nonneg x)]
 
@@ -49,7 +49,6 @@ private lemma ratio {t : ℝ} (ht : 0 < t) :
   have h : 0 < √(4*π*t) := by positivity
   norm_num [K]
   field_simp
-  <;> ring
 
 theorem certificate :
     (∀ t : ℝ, 0 < t → ∀ x, |(K t (x-1)+K t (x+1))/2 - K t x| ≤ K t 0/(4*t)) ∧

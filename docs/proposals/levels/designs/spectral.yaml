@@ -65,7 +65,7 @@ readings:
       refutes: [lin.spectral.false-symmetric-complex]
     leads:
       spectra/what-powers-matrix-count: Put $1$ at $(x,y)$ if the vertices $x,y$ of a finite graph are neighbours, and $0$ otherwise. This real symmetric matrix has an orthonormal basis of eigenvectors with real eigenvalues $\lambda_i$. There are $\sum\lambda_i^k$ closed walks of length $k$.
-      fourier-series/why-coefficients-determine-function: The functions $\sin kx$ are perpendicular on the interval from $0$ to $\pi$, as eigenvectors of $f\mapsto-f''$ for different eigenvalues. The waves $e^{inx}$ are perpendicular too, and their coefficients determine every continuous periodic function, also when infinitely many are not zero.
+      fourier-series/why-coefficients-determine-function: The functions $\sin kx$ with $k = 1, 2, 3, \dots$ are perpendicular on the interval from $0$ to $\pi$, as eigenvectors of $f\mapsto-f''$ for different eigenvalues. On the interval from $0$ to $2\pi$ the waves $e^{inx}$ for different whole numbers $n$ are perpendicular too, and their coefficients determine every continuous function with the period $2\pi$, also when infinitely many are not zero.
       compact-operators/which-operators-almost-finite: For a compact self-adjoint operator $T$ on a Hilbert space other than $\{0\}$ the size $|\langle Tv,v\rangle|$ still has a largest value on unit vectors, and it is reached at an eigenvector. So eigenvectors can be found one after the other, as in finite dimension.
       perturb/how-extremal-principle-find-eigenvalue: The largest eigenvalue is a maximum. The others are a maximum of minima.
     note: >-
@@ -116,7 +116,7 @@ readings:
     answer: >-
       It is made of turns in planes that are perpendicular to each other, together with lines on which it does nothing or changes the sign. An operator that keeps all lengths keeps all inner products, and in finite dimension its adjoint is its inverse. In space, if its determinant is $1$, the points of at least one line stay where they are, so every rotation has an axis.
     opening: >-
-      Turn a ball about one axis, and then about another. The result is a turn about a single axis. Why is there one, and how is it found?
+      Turn a ball about one axis through its centre, and then about another. The result is a turn about a single axis. Why is there one, and how is it found?
     able:
       - recognise an orthogonal matrix by its columns
       - find the axis and the angle of a rotation of space from its matrix
@@ -138,7 +138,7 @@ readings:
     leads:
       rotations/which-finite-groups-turn-sphere: Which finite groups can the rotations of space form?
       plane-motions/which-maps-keep-distances: A map of $\mathbb R^n$ to itself that keeps all distances is an orthogonal map followed by a translation. So the turns in planes and the fixed and reversed lines of an orthogonal map describe every motion of space, up to a shift.
-      form-symmetries/how-many-mirrors-symmetry-need: Every orthogonal map is made of reflections, also for other forms.
+      form-symmetries/how-many-mirrors-symmetry-need: In finite dimension every orthogonal map is a product of reflections. This also holds for every nondegenerate quadratic form over a field in which $2 \ne 0$.
       rotations/why-must-full-turn-sometimes: Each rotation of space comes from exactly two unitary $2\times2$ matrices with determinant $1$, namely $U$ and $-U$. If it turns by the angle $t$ about its axis, one of the two has the eigenvalues $e^{it/2}$ and $e^{-it/2}$.
     note: >-
       The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
@@ -165,7 +165,7 @@ readings:
       examples: [lin.spectral.false-product-positive.witness]
       refutes: [lin.spectral.false-product-positive]
     leads:
-      svd/which-axes-map-prefer: The root of $T^*T$ measures how much a map stretches, and every map is this root followed by a map that keeps lengths.
+      svd/which-axes-map-prefer: The root of $T^*T$ measures how much a map stretches, and every linear map $T$ between inner product spaces of finite dimension is this root, followed by a map from the image of the root onto the image of $T$ that keeps lengths. For a square matrix that map extends to an orthogonal or unitary map of the whole space.
       quadratic/what-signs-real-form-mean: The signs of the eigenvalues of a symmetric matrix belong to its quadratic form and do not depend on the basis.
       fibres/transversals: 'Every invertible real matrix is $QP$ with $Q$ orthogonal and $P$ positive, in one way only. So the invertible positive matrices pick one element from each coset of the orthogonal group. From size two on they are no subgroup: their products need not be positive.'
     note: >-
@@ -177,9 +177,9 @@ readings:
     role: bridge
     joins: [nearest, compact-operators, banach]
     answer: >-
-      Everything for which a limit can take the place of a finite sum. If the space has no gaps, a closed subspace has a nearest point to every vector, and each continuous linear map to the numbers is the product with one vector. A self-adjoint operator need not have any eigenvector. If it is compact, that is, if it is almost of finite rank, it has perpendicular eigenvectors and nothing is left over.
+      Everything for which a limit can take the place of a finite sum. If the space has no gaps, a closed subspace has a nearest point to every vector, and each continuous linear map to the numbers is the product with one vector. A self-adjoint operator need not have any eigenvector. If it is compact, that is, if it is almost of finite rank, it has perpendicular eigenvectors for its eigenvalues other than $0$, and what is perpendicular to all of them is its kernel.
     opening: >-
-      The matrix with $1,\frac12,\frac13,\ldots$ on an endless diagonal has an eigenvector for each entry. Multiply the functions on the interval from 0 to 1 by the variable $t$. This looks like a diagonal matrix with one entry for each $t$. Which function is an eigenvector?
+      The matrix with $1,\frac12,\frac13,\ldots$ on an endless diagonal has an eigenvector for each entry. Now take the functions on the interval from 0 to 1 whose square can be integrated, where two functions count as the same if they are equal almost everywhere, and multiply them by the variable $t$. This looks like a diagonal matrix with one entry for each $t$. Which function is an eigenvector?
     able:
       - say which step of a proof in finite dimension uses the dimension, and what replaces it
       - give a self-adjoint operator without an eigenvector
@@ -197,4 +197,4 @@ readings:
       compact-operators/which-operators-almost-finite: If $k$ is square integrable on the unit square, $(Tf)(s)=\int_0^1k(s,t)f(t)\,dt$ is a compact operator on $L^2([0,1])$. If also $k(t,s)=\overline{k(s,t)}$, the spectral theorem for compact operators writes $T$ with perpendicular eigenfunctions.
       spectral-ana/what-spectral-theorem-say-for: 'Multiplication by $t$ on $L^2([0,1])$ is self-adjoint and has no eigenvector. Every self-adjoint operator on a complex Hilbert space is of this kind: a unitary map turns it into multiplication by the real variable $t$ on a sum of spaces $L^2(\mu_i)$.'
     note: >-
-      An outline for the bridge between linear algebra and analysis. A lane of analysis may change it. The picture shows two columns: on the left the steps of the proof in finite dimension, on the right what replaces each of them. A closed subspace replaces a subspace, a Cauchy sequence replaces a finite basis, and compactness of the operator replaces compactness of the sphere. The page recalls complete spaces and functions with a square that can be integrated in the margin. It needs analysis that the inquiry itself does not need, so it stands at the end and nothing here depends on it.
+      An outline for the bridge between linear algebra and analysis. A lane of analysis may change it. The picture shows two columns: on the left the steps of the proof in finite dimension, on the right what replaces each of them. A closed subspace replaces a subspace, a Cauchy sequence of vectors that come nearer and nearer replaces the finite formula for the nearest point, and compactness of the operator replaces compactness of the sphere. The page recalls complete spaces and functions with a square that can be integrated in the margin. It needs analysis that the inquiry itself does not need, so it stands at the end and nothing here depends on it.

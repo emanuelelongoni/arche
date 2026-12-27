@@ -1,0 +1,37 @@
+id: alg.points.false-lower-sets.witness
+kind: witness
+cluster: alg-points
+status: draft
+title: Three points and eight sets
+gist: The diamond has three irreducible elements, no two comparable, with eight lower sets, and it has only five
+  elements.
+body: |-
+  Let $L$ be the diamond with the elements $0<p,q,r<1$, where no two of $p,q,r$ are comparable. The irreducible elements are $p$, $q$ and $r$, since $1=p\vee q$. No two of them are comparable, so all $8$ subsets are lower sets. But $L$ has $5$ elements.
+
+  *Where it breaks*
+
+  The element $r$ is below $p\vee q=1$, and it is neither below $p$ nor below $q$. In a distributive lattice this cannot happen to an irreducible element, because $r=r\wedge(p\vee q)=(r\wedge p)\vee(r\wedge q)$.
+
+  *What is true*
+
+  The map is always injective, since each element of a finite lattice is the join of the irreducible elements below it. It is surjective exactly for distributive lattices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: alg.points.false-lower-sets
+relations:
+- relation: illuminates
+  target: comb.order.birkhoff
+  reason: The distributive law is needed there.
+parts:
+- id: where-it-breaks
+  title: Where it breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Counts.lean
+  declaration: Arche.Lessons.Next.N9Points.Counts.false_lower_sets
+  scope: 'The diamond with its three irreducible elements, eight lower sets and five elements, the place where it
+    breaks, and the true part: for every finite lattice each element is the join of the irreducible elements below
+    it, the map is injective, and it is surjective exactly if the lattice is distributive.'

@@ -47,12 +47,12 @@ annotations:
 requires:
 - atom: grp.series.subnormal-subgroup
   capability: apply
-  reason: Use chains of adjacent normal inclusions to build witnessing chains and bound their lengths by the
-    source defects.
+  reason: Use chains of adjacent normal inclusions to build witnessing chains and bound their lengths by the source
+    defects.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Test normality by conjugation after intersecting each term with the chosen subgroup or its parallel
-    chain term.
+  reason: Test normality by conjugation after intersecting each term with the chosen subgroup or its parallel chain
+    term.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Move conjugation through the map to preserve adjacent normal steps in image and preimage chains.
@@ -65,3 +65,8 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Specialise preservation of defect by automorphisms to conjugations.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesSubnormalSeries1/Chains.lean
+  declaration: Arche.Lessons.Astra.SeriesSubnormalSeries1.Chains.certificate
+  scope: All five parts for arbitrary chain lengths, so in particular for least lengths. Uses ambient subgroup chains,
+    padding to the maximum for intersections and exact defect preservation for automorphisms and conjugates.

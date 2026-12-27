@@ -130,7 +130,7 @@ Statistics and fields.
 ### How does heat arise from motion that can be reversed?
 
 1. **Why does everything come back and yet look as if it did not?** 3 atoms.
-   - *Needs, traced:* [What does it look like backwards?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
 2. **What is a temperature?** 3 atoms.
    - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [How is uncertainty measured?](probability.md#entropy)
 

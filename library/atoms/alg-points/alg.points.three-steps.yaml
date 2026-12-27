@@ -1,0 +1,27 @@
+id: alg.points.three-steps
+kind: statement
+cluster: alg-points
+status: draft
+title: Three steps make it modular
+gist: If in a lattice of equivalence relations three steps are always enough for the supremum, whichever of the
+  two relations begins, the lattice is modular.
+body: |-
+  Let $\mathcal L$ be a set of equivalence relations on a set $X$ that contains with $\alpha$ and $\beta$ also $\alpha\cap\beta$ and the smallest equivalence relation $\alpha\vee\beta$ that contains both. If $\alpha\vee\beta=\alpha\circ\beta\circ\alpha$ for all $\alpha,\beta\in\mathcal L$, then $\mathcal L$ is a modular lattice.
+
+  In particular this holds if $\alpha\circ\beta=\beta\circ\alpha$ for all $\alpha,\beta\in\mathcal L$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The modular law.
+relations:
+- relation: illuminates
+  target: alg.points.sorting
+  reason: Four steps are enough for every lattice. Three steps, whichever relation begins, are enough only for modular
+    ones.
+- relation: illuminates
+  target: alg.universal.malcev
+  reason: If congruences permute, two steps are enough. So the congruences form a modular lattice.

@@ -23,32 +23,25 @@ source:
 cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.extensions.complements-and-h1
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.extensions.factor-set
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.extensions.order-kills-cohomology
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.extensions.outer-action
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.extensions.split-iff-complement
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 proves: grp.extensions.schur-zassenhaus-abelian-kernel
 scope_review: reconciled
 references:
@@ -63,11 +56,10 @@ references:
 annotations:
   uses_note:
   - '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
-    [[grp.cosets.product-formula]].'
+    [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
   packaging:
-  - 'Direct and constructive: the complement is $\lbrace \iota(-c''(x))\, s(x) \rbrace$, and the conjugating
-    element is $\iota(a'')$.'
+  - 'Direct and constructive: the complement is $\lbrace \iota(-c''(x))\, s(x) \rbrace$, and the conjugating element
+    is $\iota(a'')$.'
 techniques:
 - atom: tech.average-over-the-group
   citation: The factor set $f$ measures how far chosen representatives are from a subgroup. It is summed over the
@@ -86,12 +78,12 @@ requires:
   reason: Compute the cocycle of a section and change it by the cochain whose coboundary cancels that cocycle.
 - atom: grp.extensions.order-kills-cohomology
   capability: apply
-  reason: Use invertibility of multiplication by the quotient order to write every cocycle as a coboundary
-    and every derivation as principal.
+  reason: Use invertibility of multiplication by the quotient order to write every cocycle as a coboundary and every
+    derivation as principal.
 - atom: grp.extensions.split-iff-complement
   capability: apply
-  reason: Use the corrected homomorphic section to obtain a complement and choose the section associated to
-    an existing complement.
+  reason: Use the corrected homomorphic section to obtain a complement and choose the section associated to an existing
+    complement.
 - atom: grp.extensions.complements-and-h1
   capability: apply
   reason: Conjugate one complement into another using the kernel element witnessing a principal derivation.
@@ -101,3 +93,8 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Conclude that the product of those two disjoint subgroups fills G.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsDerivationsAndSchurZassenhaus1/Hall.lean
+  declaration: Arche.Lessons.Astra.ExtensionsDerivationsAndSchurZassenhaus1.Hall.average
+  scope: Same three Schur–Zassenhaus conclusions for every finite group with abelian normal Hall subgroup. A normalized
+    section and the difference of splittings are averaged multiplicatively using existing Archē lemmas.

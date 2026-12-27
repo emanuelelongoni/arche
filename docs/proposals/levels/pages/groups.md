@@ -141,7 +141,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
 
 ### What are the subgroups of a group with one generator?
 
-They have one generator too. In the integers they are the multiples of a fixed number, and one contains another when the numbers divide the other way. In a cyclic group of order $n$ there is one subgroup for each divisor of $n$, and no other. This can be turned round: a finite group is cyclic if the equation $x^d = e$ never has more than $d$ solutions. That is why the units modulo a prime are cyclic.
+They have one generator too. In the integers they are the multiples of a fixed number, and one contains another when the numbers divide the other way. In a cyclic group of order $n$ there is one subgroup for each divisor of $n$, and no other. This can be turned round: a finite group is cyclic if for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions. That is why the units modulo a prime are cyclic.
 
 *What belongs here.* A reading belongs if one element generates the group it speaks about, or if it proves that one does. Homomorphisms out of cyclic groups belong with homomorphisms, products of cyclic groups with direct products.
 
@@ -162,10 +162,10 @@ They have one generator too. In the integers they are the multiples of a fixed n
    - *Afterwards the reader can* prove that two cyclic groups of the same order are isomorphic
    - *Needs* [What are the subgroups of the integers?](#cyclic): The subgroups of the integers.
    - *Leads to* [What are all the homomorphisms out of a cyclic group?](#homs): A homomorphism out of a cyclic group is one choice, and here one sees which choices are allowed.
-   - *Leads to* [Which finite field lies in which?](fields.md#finite-fields): A cyclic group with $n$ elements has exactly one subgroup with $d$ elements for each divisor $d$ of $n$, and no others. A field with $p^n$ elements has exactly one subfield with $p^d$ elements for each divisor $d$ of $n$, and no others.
+   - *Leads to* [Which finite field lies in which?](fields.md#finite-fields): A cyclic group with $n$ elements has exactly one subgroup with $d$ elements for each divisor $d$ of $n$, and no others. For a prime $p$, a field with $p^n$ elements has exactly one subfield with $p^d$ elements for each divisor $d$ of $n$, and no others.
    - *For the writer:* First pull back to the integers, which shows that every subgroup is cyclic. The proof by solutions uses this and shows only that there is no second one.
 3. **Which counts betray a cyclic group?** **Exists:** `dev.grp.foundations.cyclic-by-counting.counts`. 9 atoms.
-   - *Answer:* The numbers of solutions of $x^d = e$. A finite group is cyclic exactly when for each $d \ge 1$ there are at most $d$ solutions. Elements of order $d$ come in blocks of $\varphi(d)$, one block for each cyclic subgroup of order $d$. If there are at most $d$ solutions, one such subgroup already contains them all, so there is at most one block. But the numbers $\varphi(d)$ for the divisors of $n$ add up to $n$, so no block may be missing, not even the one for $n$.
+   - *Answer:* The numbers of solutions of $x^d = e$. A finite group is cyclic exactly when for each $d \ge 1$ there are at most $d$ solutions. Elements of order $d$ come in blocks of $\varphi(d)$, one block for each cyclic subgroup of order $d$. If there are at most $d$ solutions and there is such a subgroup, its $d$ elements are all of them, so there is at most one block. But the numbers $\varphi(d)$ for the divisors of $n$ add up to $n$, so no block may be missing, not even the one for $n$.
    - *Opening:* Write down the twelve fractions $\frac{1}{12}, \frac{2}{12}, \dots, \frac{12}{12}$ in lowest terms and sort them by their denominators. What has this to do with the orders of the residues modulo twelve?
    - *Afterwards the reader can* count the elements of each order in a cyclic group, and its generators
    - *Afterwards the reader can* prove that a finite group with at most one subgroup of each order is cyclic
@@ -173,9 +173,9 @@ They have one generator too. In the integers they are the multiples of a fixed n
    - *Needs* [Why has a cyclic group one subgroup for each divisor?](#cyclic): One subgroup for each divisor.
    - *Needs* [Why does the order of an element divide the order of a finite group?](#order-of-element): In a group of order $n$ only divisors of $n$ occur as orders.
    - *Leads to* [Do its values determine a polynomial?](rings.md#polynomial-choices): A finite group is cyclic if $x^d=1$ has at most $d$ solutions in it for every $d\ge1$. In a field $X^d-1$ has at most $d$ roots. So every finite group of nonzero elements of a field, under multiplication, is cyclic.
-   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A finite group is cyclic exactly when $x^d = e$ never has too many solutions. Operators $T$ have a twin. Some $v, Tv, T^2v, \dots$ span the space exactly when no kernel of $f(T)$, $f \neq 0$, has a dimension above the degree of $f$.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A finite group is cyclic exactly when for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions. Linear maps $T$ of a space of finite dimension over a field to itself have a twin. Some $v, Tv, T^2v, \dots$ span the space exactly when no kernel of $f(T)$, $f \neq 0$, has a dimension above the degree of $f$.
 4. **Why are the units modulo a prime cyclic?** **Exists:** `dev.grp.foundations.primitive-root-mod-p.units-of-a-prime`. 3 atoms.
-   - *Answer:* Because modulo a prime a polynomial of degree $d$ whose leading coefficient is not zero has at most $d$ roots. So $x^d = 1$ never has more than $d$ solutions, and the count does the rest. The same holds for every finite group of nonzero elements of a field. The proof does not say which unit generates, but a given one is quickly tested.
+   - *Answer:* Because modulo a prime a polynomial of degree $d$ whose leading coefficient is not zero has at most $d$ roots. So for every $d \ge 1$ the equation $x^d = 1$ has at most $d$ solutions, and the count does the rest. The same holds for every finite group of nonzero elements of a field. The proof does not say which unit generates, but a given one is quickly tested.
    - *Opening:* Modulo seven the powers of $3$ are $3, 2, 6, 4, 5, 1$, and every unit occurs. Modulo eight no number does this. What is so good about seven?
    - *Afterwards the reader can* prove that the units modulo a prime form a cyclic group
    - *Afterwards the reader can* test whether a given number is a primitive root

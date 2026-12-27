@@ -1434,12 +1434,12 @@ The delta: differential equations and best functions.
 
 ### How does one read the future from a rule for the rate?
 
-Often without a formula. If the rate depends on the state alone, one asks *when* a place is reached, and not where the thing is at a given time, and as long as the rate is not 0 the answer is an area. If the state is pulled towards something that changes, it is an average of its beginning and of the past, in which recent times count more. And near a lowest point of a smooth energy with a positive second derivative the pull is nearly in proportion to the distance, so small swings of very different things are nearly alike. In each case one finds more than one motion. One finds what the beginning decides, and what is forgotten.
+Often without a formula. If the rate depends on the state alone, one asks *when* a place is reached, and not where the thing is at a given time, and as long as the rate is not 0 the answer is an area. If the rate is a fixed positive multiple of the gap to surroundings that change, the state is an average of its beginning and of the past, in which recent times count more. And near a lowest point of a smooth energy with a positive second derivative the pull is nearly in proportion to the distance, so small swings of very different things are nearly alike. In each case one finds more than one motion. One finds what the beginning decides, and what is forgotten.
 
 *What belongs here.* A reading belongs if one number, or a number and its rate, change by a rule, and if one can say what happens with first-year calculus. Systems with many numbers stand in *How is a linear law of change solved?* When a rule has exactly one future is settled in *Repeating a step*. Heat and waves have a rule for each point of a line and stand in *How does heat forget, and how does a wave remember?*
 
 1. **What happens if the rate depends on the state alone?** **Exists:** `dev.ana.rates.travel-time.the-last-friday`. 2 atoms.
-   - *Answer:* If the rate is not too steep a function of the state, there is no turning back on a line: the state rests, or it moves in one direction as long as the motion lasts. Where the rate is continuous and not 0, the time from one place to another is the integral of 1/f. If this is finite up to infinity, the future ends on a date.
+   - *Answer:* If the rate is not too steep a function of the state, there is no turning back on a line: the state rests, or it moves in one direction as long as the motion lasts. Where the rate is continuous and not 0, the time from one place to another is the integral of 1/f. If a motion heads for infinity, upwards or downwards, and this integral is finite in that direction, the future ends on a date.
    - *Opening:* In 1960 three researchers at the University of Illinois published in *Science* a day on which the number of people on Earth would approach infinity, if it went on growing as before: Friday, 13 November 2026. The day has passed, and we are finitely many. How can a law of growth have a last day at all?
    - *Afterwards the reader can* find the time between two states as an area, and tell whether it is finite
    - *Afterwards the reader can* read the direction of a motion from the signs of its rate, and ask the area how long it lasts
@@ -1495,55 +1495,57 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
 
 ### What does the edge know about the inside?
 
-The sum of what is created inside is what crosses the edge. This holds on a line, where it is the theorem on slope and area, for a loop and a surface in it, and for a closed surface and the space in it. So a field that looks the same from all sides can be found by counting what passes through a sphere, and the Earth pulls as if all of it sat at its centre.
+A sum over the edge, with its direction, counts something inside. On a line this is the theorem on slope and area. The work round a loop counts the curl of the field in the region inside, and what flows out through a closed surface counts the divergence in the space inside. The field must be smooth in all of the inside. So a field that looks the same from all sides can be found by counting what passes through a sphere. In a model of the Earth made of even shells, the Earth pulls everything outside as if all of it sat at its centre.
 
 *What belongs here.* A reading belongs if it calculates something about a region from its border, or a border from its region, with arrows in the plane and in space. Forms on manifolds and what they detect stand in *What can integrals of differential forms detect?* Functions of a complex number stand in the inquiry on residues.
 
 1. **When does the work depend on the way?** 2 atoms.
-   - *Answer:* It does not if the arrows are the slope of a hill, and only then. Then every closed walk brings the work 0, and one can build the hill by walking. To look at each small piece is not enough: round a hole the pieces can all be right and the whole wrong.
+   - *Answer:* For a continuous field on an open region in one piece it does not if the arrows are the slope of a hill, and only then. Then every closed walk brings the work 0, and one can build the hill by walking. To look at each small piece is not enough: round a hole the pieces can all be right and the whole wrong.
    - *Opening:* Cycle round a lake and come back to your door. The road has gone up exactly as much as it has gone down. The wind owes you no such balance: with bad luck you have it in your face all the way round. What is the difference between the slope and the wind?
    - *Afterwards the reader can* calculate the work of a field along a path
    - *Afterwards the reader can* build the hill of a field, or show that there is none
    - *Afterwards the reader can* tell a condition on small pieces from a condition on closed ways
-   - *Needs* [How does a body know that it must turn back?](physics.md#law-of-force): On a line every continuous force has a hill.
+   - *Needs* [How does a body know that it must turn back?](physics.md#law-of-force): On a line every continuous force has a hill. There the force points downhill. Here the arrows are the slope itself and point uphill, so this hill is minus the energy.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The slope adds up to the change.
    - *Leads to* [What does a walk round a field know about its inside?](#flux): How much is missing on a closed way.
    - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): What the holes of a region do to this question.
    - *For the writer:* Begin the definition of the integral along a path here. It is in no other reading.
 2. **What does a walk round a field know about its inside?** 1 atoms.
-   - *Answer:* Its area, for one thing. The work round a loop is the sum of all the small circulations inside, because along every inner line two neighbours cancel. A planimeter uses this and measures an area by running along its border.
+   - *Answer:* Its area, for one thing. If a field is smooth on the loop and in all of its inside, the work once round is the sum of all the small circulations inside, because along every inner line two neighbours cancel. For a field whose curl is 1 everywhere this sum is the area. A planimeter uses this and measures an area by running along its border.
    - *Opening:* There is an instrument with two arms and a small wheel. You lead a pin once round a lake on a map, and the wheel shows the area of the lake. The pin has never been inside. How does the wheel know?
-   - *Afterwards the reader can* calculate an area from its border
+   - *Afterwards the reader can* calculate an area from its border, with a field of curl 1 such as (0, x)
    - *Afterwards the reader can* prove Green's theorem for a rectangle and pass to other regions
-   - *Afterwards the reader can* explain a planimeter
+   - *Afterwards the reader can* explain a planimeter, and say where it may stand
    - *Needs* [When does the work depend on the way?](#flux): Work along a path.
    - *Leads to* [Why does the Earth pull as if it were a point?](#flux): The same one dimension higher.
    - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): One theorem for all dimensions.
-   - *Missing, example:* The polar planimeter measures the area of a region that does not contain its pole. The opening promises it, and the page has to prove it.
-   - *For the writer:* The reader can build a crude planimeter, the hatchet planimeter of Prytz, from a bent wire. It measures only approximately, so say how well.
+   - *Missing, statement:* Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region. The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake.
+   - *Missing, example:* The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line. The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor.
+   - *For the writer:* The reader can build a crude planimeter, the hatchet planimeter of Prytz, from a bent wire. It measures only approximately, so say how well. The field of the hole in the reading before has curl 0 wherever it is defined and still work round the circle, so the condition on the inside must be said with the theorem.
 3. **Why does the Earth pull as if it were a point?** 2 atoms.
-   - *Answer:* Because the pull that passes through a sphere depends only on the mass inside, and because all points of the sphere are alike. So a hollow ball does not pull at all on what is inside, and in a mine only what lies below counts.
-   - *Opening:* An apple falls 4.9 metres in the first second. The nearest stone of the Earth is a metre away from it, and the farthest nearly thirteen thousand kilometres. Newton calculated with the distance to the centre alone, about 6371 kilometres. By what right?
+   - *Answer:* Because the pull that passes through a sphere depends only on the mass inside, and because all directions are alike, if the Earth is made of even shells round one centre. At each distance from the centre only the mass that is nearer to it counts, as if it sat at the centre. Outside that is the whole mass. In the empty inside of an even hollow ball there is no pull at all, and in a mine only the ball below counts.
+   - *Opening:* An apple that comes loose high up in a tall tree falls about 4.9 metres in the first second, if the air hardly matters. The nearest stone of the Earth is some ten metres away from it, and the farthest nearly thirteen thousand kilometres. Newton calculated with the distance to the centre alone, about 6371 kilometres. By what right?
    - *Afterwards the reader can* find a field that looks the same from all sides by counting its flux
    - *Afterwards the reader can* calculate the pull in a mine, in a hollow ball and outside of a star
    - *Afterwards the reader can* tell what is proved from the symmetry and what is assumed
    - *Needs* [What does a walk round a field know about its inside?](#flux): Neighbours cancel, and the edge is left.
    - *Leads to* [How do four laws about edges give a wave?](#flux): The same counting for charges.
-   - *Leads to* [What does the boundary know about the inside?](#heat-wave): Where nothing is created, the edge decides everything.
+   - *Leads to* [What does the boundary know about the inside?](#heat-wave): A function without sources, a harmonic one, on a bounded region and continuous up to the edge is decided by its values on the edge.
    - *Leads to* [Why do planets move on ellipses?](physics.md#conserved): There the Sun is a point.
-   - *For the writer:* The real Earth is denser inside, so the pull first grows a little on the way down. Newton's own theorem is in the *Principia*, book I, propositions 70 and 71. Read them before quoting. Problems x.ana.forms.point-charge and x.phys.force.tunnel.
+   - *For the writer:* Assumed are the law div g = -4πGρ and the symmetry. Counting alone does not find the field: a constant field can be added, and the symmetry excludes it. The atom has sources that push outwards, so gravity is -G times its field. On the way down the pull grows where the density is less than two thirds of the mean density of all that lies deeper. That the Earth is denser inside is not enough. For the real Earth cite a measured profile of its density. Newton's own theorem is in the *Principia*, book I, propositions 70 and 71. Read them before quoting. Problems x.ana.forms.point-charge and x.phys.force.tunnel.
 4. **How do four laws about edges give a wave?** 1 atoms.
-   - *Answer:* Each of Maxwell's laws says what a surface or a loop counts. Where there are no charges, each of the two fields is created by the change of the other, and together they obey the equation of a wave. Its speed is fixed by two numbers that are measured on a table with charges and currents, and it is the speed of light.
+   - *Answer:* Each of Maxwell's laws says what a surface or a loop counts. In a region without charges and without currents the curl of each of the two fields gives the rate of change of the other, and each component obeys the equation of a wave. The speed in it is fixed by two numbers that are measured on a table with charges and currents, and it is the speed of light.
    - *Opening:* In 1862 one could measure the force between charges and the force between wires with a current. Two numbers, found with things that do not shine. Maxwell calculated a speed from them, and it was the speed of light. How can two numbers from a table know anything about light?
    - *Afterwards the reader can* read each of the four laws as a statement about an edge
-   - *Afterwards the reader can* derive the equation of a wave where there are no charges
+   - *Afterwards the reader can* derive the equation of a wave where there are neither charges nor currents
    - *Afterwards the reader can* explain why a change of the electric field had to be added to one of the laws
    - *Needs* [Why does the Earth pull as if it were a point?](#flux): The flux through a closed surface.
    - *Needs* [What does a walk round a field know about its inside?](#flux): The work round a loop.
    - *Leads to* [Why do velocities not add?](physics.md#relativity): These equations have one speed in them, and no observer to whom it belongs.
    - *Leads to* [What does parallel transport measure?](physics.md#gauge): The same field as a curvature.
-   - *Missing, statement:* In empty space each component of a solution of Maxwell's equations satisfies the wave equation. The library holds Maxwell's equations as forms, without the wave.
-   - *For the writer:* The laws themselves are measured and not proved. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
+   - *Missing, statement:* Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀). The library holds Maxwell's equations as forms with all constants 1, without the wave.
+   - *Missing, statement:* The four laws for closed surfaces and for loops with a surface in them follow from the four differential laws, and imply them for smooth fields. The page reads the laws as statements about edges, and the library has only the differential form.
+   - *For the writer:* The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
 
 <a id="heat-wave"></a>
 

@@ -3,7 +3,8 @@ kind: solution
 cluster: prob-martingales
 status: draft
 title: Overlaps decide
-gist: A word wins against another if its end helps the opponent little and the end of the opponent helps it much.
+gist: Of two words with the same overlaps with themselves, the one wins whose end is more often the beginning of
+  the other.
 body: |-
   *The answer*
 
@@ -44,3 +45,10 @@ steps:
 - id: s2
   output: Part (b).
   title: Sooner and more often first
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/FourWords.lean
+  declaration: Arche.Lessons.Next.N12Fair.FourWords.four_words
+  scope: 'Both parts, for independent fair tosses on any probability space: the four chances 3/4, 2/3, 3/4, 2/3,
+    the mean waiting times 20 and 18, and the chance 9/14. The overlaps are computed from the words, the certificates
+    of prob.martingales.two-words and prob.martingales.patterns are applied, and the last two duels follow from
+    the first two by exchanging heads and tails, as in the prose.'

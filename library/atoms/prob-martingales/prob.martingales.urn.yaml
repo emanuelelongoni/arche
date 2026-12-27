@@ -22,7 +22,7 @@ body: |-
 
   By [[prob.martingales.no-debts]] the share almost surely has a limit $M$. For $0\le x\le1$ we have $P(M\le x)=x$. For $y<x<z$ the chance that the share after $n$ draws is at most $y$ tends to $y$, and at most $z$ to $z$, for $y\ge0$ and $z\le1$, by the first part. If $M\le x$, the share is finally at most $z$, and if $M>x$, it is finally more than $y$. So $y\le P(M\le x)\le z$. For $x=0$ use only $z$, and for $x=1$ only $y$.
 
-  So every single urn settles, and nothing is known in advance about the place where it does.
+  So almost surely an urn settles, and in advance one only knows that all places between $0$ and $1$ are equally likely.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -38,3 +38,11 @@ parts:
   title: The share is a fair game
 - id: the-limit
   title: The limit
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/Urn.lean
+  declaration: Arche.Lessons.Next.N12Fair.Urn.urn
+  scope: All three sections, for any sequence of draws on a probability space in which, after any results of the
+    first n draws, the next ball is red with the chance R_n/(n+2). The martingale is taken for the σ-algebras of
+    the draws. The limit comes from the certificate of prob.martingales.no-debts, and P(M ≤ x) = x is proved for
+    0 ≤ x ≤ 1 with the bounds y and z of the prose. That such draws exist is proved in the theorem exists_urn of
+    the same file. The last sentence of the example is not formalised.

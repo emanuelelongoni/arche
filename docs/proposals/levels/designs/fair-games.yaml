@@ -2,8 +2,8 @@ title: The balanced tree
 question: Can a fair game be beaten?
 answer: >-
   Draw everything that can have happened so far as a tree, and write at each branching point the fortune of the player. The game is fair if each number is the mean of the numbers that can follow it. With a last round fixed in
-  advance no stakes and no moment of stopping change the mean. Without a last round one can win for certain, but only with unlimited debts. A fair game without debts must settle. Its mean may be lost on the way, on ever rarer
-  branches with ever larger numbers.
+  advance, stakes and moments of stopping that depend only on the past do not change the mean. Without a last round one can win for certain, but only with unlimited debts. A fair game without debts must settle. Its mean may be lost
+  on the way, on ever rarer branches with ever larger numbers.
 belongs: >-
   A reading belongs if it asks what stays the same on average while the knowledge grows, and what this decides about the course or the end of a game. The question where a walker on a network arrives first belongs to chains. How far
   a fair game strays from its mean belongs to concentration, and games in continuous time belong to Brownian motion.
@@ -12,11 +12,11 @@ readings:
     question: Can a fair game be beaten?
     role: spine
     answer: >-
-      Not with a last round fixed in advance. Whatever is staked after what has been seen, and whenever one stops, the mean gain is zero. And a game that no rule for stopping can beat is fair in every single round. So this is what the
-      word means when the rounds depend on the past.
+      Not with a last round fixed in advance. Whatever is staked after what has been seen, and whenever one stops, the mean gain is zero. And a game in which every rule for stopping gives the same mean is fair in every single round. So
+      this is what the word means when the rounds depend on the past.
     opening: >-
       A shuffled pack of $26$ red and $26$ black cards is turned over card by card. At one moment of your choice, before the last card, you say "now", and you win if the next card is red. You see all cards that have been turned over and
-      may count them. If you never say it, the last card counts. How much better than $\frac12$ can you do? Not at all. And you cannot do worse either.
+      may count them. If you never say it, the last card counts. How much better than $\frac12$ can you do? Find a good rule for two red and two black cards first. Then find the worst one, and compare.
     able:
       - test whether a sequence of numbers on a tree is a fair game
       - write a system of play as stakes that depend only on the past
@@ -34,29 +34,31 @@ readings:
       chains/which-goal-comes-first: Let a walker move on finitely many places, and let $f$ be a function of the place. The values $f(X_0),f(X_1),\ldots$ are a fair game from every start exactly if $f$ is everywhere the mean of its values one step later. This is the definition read twice.
       fair-games/what-certain-win-cost: The player who doubles the stake wins for certain, and has no last round. What does this cost?
     note: >-
-      The opening is x.prob.martingales.next-red, and its solution runs through the page. The wrong turn: wait until more black than red has gone, then red is more likely. Test it with two red and two black cards. The good moments come
-      with a chance below one, and the bad ends pay for them: $\frac13+\frac16=\frac12$. The picture is the tree of these four cards with the share of red at each point. A rule for stopping is a cut through the tree, and every cut has
-      the mean height $\frac12$. The solution without calculation is to bet on the last card in place of the next one. The proof that teaches most is step 3 of prob.martingales.no-system.proof: two rules that differ only in one case, by
-      one round, show that this round is fair. So the definition is forced. Do not open with doubling, since the reader knows it from chance-means.
+      The opening is x.prob.martingales.next-red, and its solution runs through the page. The wrong turn: wait until more black than red has gone, then red is more likely. Test it with two red and two black cards. A good moment comes
+      with the chance $\frac23$ and then wins with the chance $\frac34$. In the other cases one ends on a black card, and $\frac23\cdot\frac34=\frac12$. No rule does better or worse, and saying so at once would spoil the opening. Say
+      early that the cards are not independent, unlike the rounds of the older page. The picture is the tree of these four cards with the share of red at each point. A rule for stopping is a cut through the tree, and every cut has the
+      mean height $\frac12$. The solution without calculation is to bet on the last card in place of the next one. The proof that teaches most is step 3 of prob.martingales.no-system.proof: two rules that differ only in one case, by one
+      round, show that this round is fair. So the definition is forced. Do not open with doubling, since the reader knows it from chance-means.
 
   - id: what-certain-win-cost
     question: What does it cost to win for certain?
     role: spine
     answer: >-
-      Unlimited credit. If the debts never exceed $c$, no system gains $g$ with a chance above $\frac c{c+g}$, and both careful and bold play reach this bound. If one almost surely stops, and until then the fortune stays bounded, or the
-      steps are bounded and the mean time is finite, then the mean does not change at all.
+      Unlimited credit. If the debts never exceed $c$, no system gains $g$ with a chance above $\frac c{c+g}$, and for whole numbers $c$ and $g$ one reaches this bound by staking single coins. If one almost surely stops, and until then
+      the fortune stays bounded, or the steps are bounded and the mean time is finite, then the mean does not change at all.
     opening: >-
       You have $127$ coins and want to win one more, by betting on tosses of a fair coin. Stake $1$, then $2$, then $4$, up to $64$, until you win once: this succeeds with the chance $\frac{127}{128}$. Or stake one coin each time, until
-      you have $128$ coins or none: this succeeds with the chance $\frac{127}{128}$ too. Can any other system do better? No. Only the time differs, less than $2$ tosses on average against $127$.
+      you have $128$ coins or none: this succeeds with the chance $\frac{127}{128}$ too. Only the time differs, less than $2$ tosses on average against $127$. Can another system without a loan do better? And what would you need to win
+      for certain?
     able:
       - bound the chance of a gain by the credit
       - decide whether the mean at a random moment is the mean at the beginning
-      - see that a function on the plane is constant by letting a walker play with it
+      - let a walker play with a function on squared paper that is never negative and is everywhere the mean of its neighbours, and see that it is constant
     needs:
       fair-games/what-martingale: Fair games, stakes and rules for stopping.
       chance-means/can-fair-bets-be-unfair: The player who doubles the stake.
-      walks/how-often-home: A walk on the line returns almost surely, and in general when a walk returns again and again.
-      walks/depend-on-dimension: In the plane the walker comes back again and again.
+      walks/does-it-return: A fair walk on the line almost surely comes back, and so again and again.
+      walks/depend-on-dimension: In the plane the walker comes back again and again. This is for the last part of the page, on squared paper.
     helps:
       limit-integral/what-three-theorems: When the mean of a limit is the limit of the means.
     atoms: [prob.martingales.credit, prob.martingales.stopping, prob.martingales.lattice-liouville]
@@ -65,10 +67,10 @@ readings:
       examples: [prob.martingales.false-stopping.witness]
       refutes: [prob.martingales.false-stopping]
     leaves:
-      prob.martingales.doob: The same bound for games that need not be fair but do not lose, and a bound for the mean square of the largest value. The first part is met here for a fair game, the second is needed for Brownian motion.
+      prob.martingales.doob: The same bound for games that need not be fair but do not lose, and a bound for the mean square of the largest value. The first part is quoted on the last page, the second is needed for Brownian motion.
     leads:
       statistics/when-evidence-count-against-hypothesis: Toss a coin that is said to be fair, and multiply for each toss by $2p$ or by $2(1-p)$, where $p$ is another chance for heads. If the coin is fair, this is a fair game that begins at $1$ and is never negative. So it ever reaches $20$ with a chance of at most $\frac1{20}$, however long one looks. The theorem on credit carries this, with $c=1$ and $g=19$.
-      heat-wave/what-boundary-know-about-inside: The theorem on squared paper has a sister for functions on the plane that are the mean of their values on every circle, by [[ana.pde.liouville]]. The two are alike, and neither is used for the other.
+      heat-wave/what-boundary-know-about-inside: The theorem on squared paper has a sister for continuous functions on the plane that are bounded from below and whose value at the centre of every circle is the mean on this circle, by [[ana.pde.liouville]]. They are constant too. The two are alike, and neither is used for the other.
     note: >-
       The wrong turn: doubling needs a loan because the stakes grow, so stake one coin each time. The lead of heads almost surely reaches one, by the last inquiry, so this wins for certain and without risk. It breaks at the credit. With
       the credit $c$ the chance is only $\frac c{c+1}$, and the mean time is $c$. Without a limit for the credit the mean time is infinite, and neither condition of the theorem on stopping holds. The proof that teaches most is step 1 of
@@ -81,7 +83,7 @@ readings:
     role: tangent
     answer: >-
       Let a new player come before each letter and bet on the word. On average the players get what they have paid. So the mean waiting time can be read from the ways in which the word overlaps itself. The overlaps of two words with
-      each other decide which one comes first more often, and this need not be the one that comes sooner on average.
+      themselves and with each other decide which one comes first more often, and this need not be the one that comes sooner on average.
     opening: >-
       Choose a word of three tosses of a coin, and then I choose mine. We toss until one of the two words appears. If you choose HHH, I take THH and win $7$ of $8$ games on average. If you choose THH, I take TTH and win two of three.
       All words of three letters are equally likely in three tosses. How can one of them beat another?
@@ -100,17 +102,18 @@ readings:
     note: >-
       The wrong turn has two steps. All words of three letters wait equally long: but HTT waits $8$ tosses on average, HTH $10$ and HHH $14$. Then at least the word with the shorter mean waiting time comes first more often: this breaks
       for THTH and HTHH, in the closing problem. The proof that teaches most is that of prob.martingales.patterns, the queue of players. The picture is this queue as a staircase under the tosses. When HTH has come, only two players have
-      money, $8$ and $2$. For two words write the two equations, one for each kind of players, and subtract. HHH against THH needs no theorem: HHH comes first only if it comes at once. Close with x.prob.martingales.four-words, where
-      each of four words is beaten by the next, like the dice in a circle of [[x.prob.chance.three-dice-in-a-circle]]. The two circles are only alike.
+      money, $8$ and $2$. For two words write the two equations, one for each kind of players, and subtract. HHH against THH needs no theorem: HHH comes first only if it comes at once. Two or three lines of equations give THH against
+      TTH too. So show the gain with THTH and HTHH, where the overlaps give the chance at once and equations need a state for every beginning of a word. Close with x.prob.martingales.four-words, where each of four words beats the next
+      and the last beats the first, like the dice in a circle of [[x.prob.chance.three-dice-in-a-circle]]. The two circles are only alike.
 
   - id: when-must-converge
     question: Must a fair game settle?
     role: spine
     answer: >-
-      Yes, if there are no debts. To swing for ever between a low and a high value would be a way to win for ever. The value at which it settles can depend on chance. If debts are not limited, a fair game need not settle: the lead of
-      heads over tails takes every value again and again.
+      Almost surely it does, if there are no debts. To swing for ever between a low and a high value would be a way to win for ever. The value at which it settles can depend on chance. If debts are not limited, a fair game need not
+      settle: the lead of heads over tails takes every value again and again.
     opening: >-
-      You have $100$ coins. In each round you must stake at least one coin, and you may stake as many as you have, on the toss of a fair coin. The bank has no limit. Which system keeps you in the game? None. Almost surely you lose
+      You have $100$ coins. As long as you have any, you must stake a whole number of them in each round, at least one, on the toss of a fair coin. The bank has no limit. Which system keeps you in the game? None. Almost surely you lose
       everything. And yet your mean fortune after each round is $100$.
     able:
       - show that a sequence converges without knowing its limit
@@ -128,29 +131,60 @@ readings:
     leaves:
       prob.martingales.square: Fair games with bounded mean squares, which also converge in the mean square. Quoted on the page on families.
     leads:
-      statistics/what-should-one-believe-after: The colours drawn from the urn have the same law as the tosses of a coin whose chance for heads was drawn uniformly from the numbers between $0$ and $1$, by [[x.prob.statistics.growing-urn.solution]]. So the limit of the urn is this unknown chance.
-      fair-games/is-every-game-a-guess: The mean was $100$ in every round and the end is $0$. Where has it gone?
+      statistics/what-should-one-believe-after: The colours drawn from the urn have the same law as the tosses of a coin whose chance for heads was drawn uniformly from the numbers between $0$ and $1$, by [[x.prob.statistics.growing-urn.solution]]. So the limit of the urn plays the part of this unknown chance, and it has the same uniform law.
+      fair-games/when-family-die-out: The size of a family with one child per person on average is a fair game in whole numbers without debts. What becomes of it?
     note: >-
       The wrong turn: the mean stays $100$, so the fortune stays near $100$, or somebody clever can swing for ever. It breaks at a rise from $50$ or less to $100$ or more. This has a chance of at most $\frac12$ each time, so $k$ rises
       have at most $2^{-k}$. That is step 2 of prob.martingales.no-debts.proof and teaches most: convergence comes out of the fact that the game cannot be beaten. The certain ruin follows in two lines, since a sequence of whole steps
-      can only settle by standing still. The picture is one path between two lines, bought low and sold high, and beside it ten paths of the urn that become flat at different heights. Fold the proof of prob.limits.martingale, and say
-      that it is the same idea with one share in place of the whole fortune. Then the series with random signs, seen for the second time, now as a fair game. Its debts are not bounded, so it needs the folded theorem.
+      can only settle by standing still. A reader may find another way: from $100$ one reaches $N$ with a chance of at most $\frac{100}N$, and below $N$ a row of $N$ losses is certain to come. Praise it, and then show the urn, for which
+      it says nothing. The picture is one path between two lines, bought low and sold high, and beside it ten paths of the urn that become flat at different heights. Fold the proof of prob.limits.martingale, and say that it is the same
+      idea with one share in place of the whole fortune. Then the series with random signs, seen for the second time, now as a fair game. For the numbers $\pm\frac1n$ its debts are not bounded, so it needs the folded theorem.
+
+  - id: when-family-die-out
+    question: When does a family die out?
+    role: spine
+    answer: >-
+      Almost surely, if each person has at most one child on average, unless everybody has exactly one. With more than one child on average the family survives with a positive chance. The chance of dying out is the smallest number $s$
+      between $0$ and $1$ with $f(s)=s$. Here $f(s)=p_0+p_1s+p_2s^2+\cdots$, and $p_k$ is the chance of $k$ children.
+    opening: >-
+      A family begins with one person, and each person has no child or two children, by the toss of a fair coin. The mean size of every generation is one. After ten generations $14\%$ of such families are left, with $7.2$ members on
+      average. After a hundred generations fewer than $2\%$ are left, with $53$ members on average. And in the end almost surely none.
+    able:
+      - calculate the chance that a family dies out
+      - explain how a mean of one and certain extinction go together
+      - turn the size of a family into a bounded fair game
+    needs:
+      fair-games/when-must-converge: A fair game in whole numbers without debts can settle only by standing still, and its mean can be lost in the limit.
+    atoms: [prob.finite.galton-watson, prob.martingales.families, prob.processes.critical-branching]
+    shows:
+      proofs: [prob.finite.galton-watson.proof, prob.martingales.families.proof]
+    leads:
+      thresholds/when-water-get-through: 'Let $d\ge2$ branches leave every point of an endless tree, each open with the chance $p$. The open part that hangs at the root is a family: each point has as many children as open branches, $dp$ on average. So water can get through exactly if $dp>1$, by [[prob.percolation.tree]].'
+      fair-games/is-every-game-a-guess: The mean size was one in every generation, and the end is $0$. Where has the mean gone?
+    note: >-
+      The wrong turn: one child on average keeps the family alive. It breaks because the size is a fair game in whole numbers without debts. It settles, and it cannot settle at a positive number, since there it changes with a fixed
+      positive chance in each generation. The function $f$ is not needed for this. Define it only afterwards, for finitely many children as a polynomial. The proof that teaches most is step 1 of prob.finite.galton-watson.proof: the
+      whole family is gone after $t+1$ generations if the families of all children are gone after $t$. The picture is the curve $f$ and the diagonal, with the staircase that climbs to their first common point. Where the curve only
+      touches the diagonal, at the mean one, the staircase needs very long. That the chance to be alive then falls like $\frac2{\sigma^2n}$ is stated from prob.processes.critical-branching, and its proof is not shown. Let the reader see
+      that the share of living families times their mean size is one. For the opening $\sigma^2=1$, so after $100$ generations it is about $\frac2{100}$. Of prob.martingales.families show parts (a) to (c), and state (d). Close with
+      x.prob.martingales.dying-out.
 
   - id: is-every-game-a-guess
     question: Is every fair game a guess about its end?
     role: spine
     answer: >-
-      With a last round, yes: each value is the mean of the final value, given what is known. Without a last round this holds exactly if large values carry a uniformly small part of the mean. The player who must stake is the
+      With a last round, yes: each value is the mean of the final value, given what is known. Without a last round this holds exactly if large values carry a uniformly small part of the mean of $|X_n|$. The player who must stake is the
       counterexample: the end is $0$, and no guess about $0$ is $100$.
     opening: >-
-      An honest forecast gives a candidate a chance of $50\%$ at the beginning. Weeks later it says $90\%$, and then the candidate loses. Was the forecast bad? Not necessarily. But with honest forecasts this happens in at most one of
-      $18$ such elections on average, and among the losers at most one of nine ever saw $90\%$.
+      A forecast gives a candidate a chance of $50\%$ at the beginning. Weeks later it says $90\%$, and then the candidate loses. Was the forecast dishonest? Call it honest if at each time the number is the chance of winning, given all
+      that is known. Then this may happen, but only in one of $18$ cases at most. What else can one tell of an honest forecast, without knowing how it was made?
     able:
       - calculate the successive guesses of a number while more and more becomes known
       - test whether a series of forecasts can be honest
       - decide whether the limit of a fair game keeps the mean
     needs:
       fair-games/when-must-converge: A fair game without debts settles, and the player who must stake is ruined.
+      fair-games/what-certain-win-cost: The player who doubles the stake, and the bound for the chance of a gain.
       independence/what-new-information-chance: The chance of an event, given what has been seen.
       nearest/how-shadow-vector-computed: The nearest point of a subspace.
     helps:
@@ -159,50 +193,21 @@ readings:
     shows:
       proofs: [prob.martingales.forecast.proof, prob.martingales.closed.proof]
     leads:
-      nearest/how-shadow-vector-computed: Among all numbers that can be calculated from what is known, the guess has the least mean square of the error. So it is the nearest point in the space of these numbers, by part (b) of [[prob.martingales.conditional]]. This is a theorem and not a picture.
-      fair-games/when-family-die-out: A family with one child per person on average has a constant mean and dies out all the same.
+      nearest/how-shadow-vector-computed: Take a number with a finite mean square. Among all such numbers that can be calculated from what is known, the guess has the least mean square of the error. So it is the nearest point in the space of these numbers, by part (b) of [[prob.martingales.conditional]]. This is a theorem and not a picture.
+      fair-games/what-if-read-backwards: Here one guesses the same number from more and more. What happens if one guesses it from less and less?
     note: >-
-      The wrong turn: it converges, so the limit is what was being guessed all the time. It breaks for the player who doubles, with the limit $1$ and the beginning $0$, and for the player who must stake, with the limit $0$ and the
-      beginning $100$. The missing part of the mean sits on rare branches with large numbers. Show it for doubling: after $n$ rounds the value is $1$ with the chance $1-2^{-n}$, and $-(2^n-1)$ with the chance $2^{-n}$. The proof that
-      teaches most is step 2 of prob.martingales.closed.proof: the mean over what is known at the time $n$ never changes later, so it is the mean of the limit. The picture is a tree with numbers only at the ends, and all others are
-      filled in as means. Beside it stands the tree of doubling, where filling in from the ends gives $1$ everywhere and the root says $0$. On the page define the guess only for finitely many cases, as the mean on each case, and quote
-      the general theorem. The bound of the opening is $\frac{1-r}r\,p$ with $r=0.9$ and $p=0.5$.
-
-  - id: when-family-die-out
-    question: When does a family die out?
-    role: spine
-    answer: >-
-      Almost surely, if each person has at most one child on average, unless everybody has exactly one. With more than one child on average the family survives with a positive chance. The chance of dying out is the smallest number that
-      the generating function of the number of children does not change.
-    opening: >-
-      In a family each person has no child or two children, by the toss of a fair coin. The mean size of every generation is one. After ten generations $14\%$ of such families are left, with $7.2$ members on average. After a hundred
-      generations fewer than $2\%$ are left, with $53$ members on average. And in the end almost surely none.
-    able:
-      - calculate the chance that a family dies out
-      - explain how a mean of one and certain extinction go together
-      - turn the size of a family into a bounded fair game
-    needs:
-      fair-games/when-must-converge: A fair game in whole numbers without debts can settle only by standing still.
-      fair-games/is-every-game-a-guess: The mean of a fair game can be lost in the limit.
-      generating/what-whole-knows-of-pieces: A function whose coefficients are the chances of the numbers of children.
-    atoms: [prob.finite.galton-watson, prob.martingales.families, prob.processes.critical-branching]
-    shows:
-      proofs: [prob.finite.galton-watson.proof, prob.martingales.families.proof]
-    leads:
-      thresholds/when-water-get-through: 'Let every branch of an endless tree be open with the chance $p$. The open part that hangs at the root is a family: each point has as many children as open branches. So the least $p$ for which water can get through is given by the mean of one child, by [[prob.percolation.tree]].'
-    note: >-
-      The wrong turn: one child on average keeps the family alive. It breaks because the size is a fair game in whole numbers without debts. It settles, and it cannot settle at a positive number, since there it changes with a fixed
-      positive chance in each generation. No generating function is needed for this. The proof that teaches most is step 1 of prob.finite.galton-watson.proof: the whole family is gone after $t+1$ generations if the families of all
-      children are gone after $t$. The picture is the curve $f$ and the diagonal, with the staircase that climbs to their first common point. Where the curve only touches the diagonal, at the mean one, the staircase needs very long.
-      That the chance to be alive then falls like $\frac2{\sigma^2n}$ is stated from prob.processes.critical-branching, and its proof is not shown. For the opening $\sigma^2=1$, so after $100$ generations it is about $\frac2{100}$. Of
-      prob.martingales.families show parts (a) to (c), and state (d). Close with x.prob.martingales.dying-out.
+      The bound of the opening is $\frac{1-r}r\,p$ with $r=0.9$ and $p=0.5$. So a forecast is a fair game, and the question of the page is whether every fair game is a forecast. The wrong turn: it converges, so the limit is what was
+      being guessed all the time. It breaks for the player who doubles, with the limit $1$ and the beginning $0$, and for the player who must stake, with the limit $0$ and the beginning $100$. The missing part of the mean sits on rare
+      branches with large numbers. Show it for doubling: after $n$ rounds the value is $1$ with the chance $1-2^{-n}$, and $-(2^n-1)$ with the chance $2^{-n}$. The proof that teaches most is step 2 of prob.martingales.closed.proof: the
+      mean over what is known at the time $n$ never changes later, so it is the mean of the limit. The picture is a tree with numbers only at the ends, and all others are filled in as means. Beside it stands the tree of doubling, where
+      filling in from the ends gives $1$ everywhere and the root says $0$. On the page define the guess only for finitely many cases, as the mean on each case, and quote the general theorem.
 
   - id: what-if-read-backwards
     question: What happens if one reads the game from its end?
     role: tangent
     answer: >-
-      The average of the first $k$ results, read for smaller and smaller $k$, is a fair game, because each of the $k$ results is as good as any other. Read in the other direction, one forgets more and more, and such a sequence always
-      converges, without any condition on its size. This proves the strong law of large numbers once more.
+      The average of the first $k$ results, read for smaller and smaller $k$, is a fair game, because each of the $k$ results is as good as any other. Read in the other direction, one forgets more and more, and such a sequence almost
+      surely converges, as soon as its first member has a finite mean. This proves the strong law of large numbers once more.
     opening: >-
       Sixty votes for A and forty for B are counted in random order. How likely is it that A is ahead after every single vote? One in five. And with $600\,000$ votes against $400\,000$? Still exactly one in five.
     able:
@@ -212,6 +217,7 @@ readings:
     needs:
       fair-games/what-martingale: A rule for stopping does not change the mean, if there is a last round.
       fair-games/is-every-game-a-guess: Guesses from what is known, here from less and less.
+      averages-settle/which-events-far-future-certain: An event of the far future has the chance zero or one.
       averages-settle/why-average-coins-converge: The strong law for coins.
     helps:
       count-first/what-words-never-go-below: The ballot theorem by turning a circle.
@@ -221,10 +227,11 @@ readings:
       refutes: [comb.paths.false-ballot]
     leads:
       count-first/what-words-never-go-below: The same number, found there by counting the good orders on every single circle. That proof also counts rows of brackets. The one of this page explains why only the shares of the votes matter.
-      averages-settle/why-average-coins-converge: There the strong law for coins was proved by estimates. The proof here has none, and it needs only a finite mean.
+      averages-settle/why-average-coins-converge: There the strong law for coins was proved by estimates. Here the only estimate sits in the general theorem on guesses from less and less, and a finite mean is enough.
     note: >-
       The wrong turn: with more votes the lead is safer, so the chance should tend to one. The late lead is indeed safe. But the first votes are as shaky as before, and A gets the first one only with the chance $\frac35$. The proof that
       teaches most is comb.count.ballot.proof-by-a-fair-game. It is the pack of cards from the first page: the average of the votes that are still hidden, when one uncovers them from the end. The picture is the count as a path, seen
       from its right end. The slope of the line from the origin to the path is the fair game, and one stops where it is zero or at the first vote. Then the general statement: a sequence of guesses from less and less knowledge converges.
-      Fold the proof of prob.martingales.reverse and tell its idea: from any late member back to any early one the sequence is a fair game with a last round, so the bound of the page on credit controls all members at once. For the
-      strong law one still has to show that the limit is a constant, and this is the page on events of the far future. The refuted claim is that "never behind" has the same chance: here it is $\frac{21}{61}$.
+      Fold the proof of prob.martingales.reverse and tell its idea. Read back from any late member to an early one, the distances to the limit are the values of a fair game with a last round. Its largest value is bounded by the last
+      one, by prob.martingales.doob, which is quoted here. For the strong law one still has to show that the limit is a constant, and this is the page on events of the far future. The refuted claim is that "never behind" has the same
+      chance: here it is $\frac{21}{61}$.

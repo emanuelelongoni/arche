@@ -11,7 +11,7 @@ body: |-
 
   *Step 2.* Part (b). Let $C$ be the event that $M_t\ge r$ for some $t$. It is a disjoint union of events $B$ of the form $X_1=x_1,\ldots,X_t=x_t$, where $t$ is the first time with $M_t\ge r$. On each of them $P(A\cap B)\ge r\,P(B)$. Add these: $P(A\cap C)\ge r\,P(C)$. So $P(C)\le\frac1rP(A\cap C)\le\frac pr$, and the chance of $C$ without $A$ is at most $(1-r)P(C)\le\frac{1-r}r\,p$.
 
-  *Step 3.* Part (c). Let $A$ happen with the chance $r$ if $M_1=r$, and never otherwise. Then $P(A)=\frac pr\cdot r=p$, and the forecast is honest. The chance of $M_1=r$ without $A$ is $\frac pr(1-r)$. $\blacksquare$
+  *Step 3.* Part (c). Let $A$ happen with the chance $r$ if $M_1=r$, and never otherwise. Leave out outcomes with the chance $0$. Then $P(A)=\frac pr\cdot r=p$, and the forecast is honest. The chance of $M_1=r$ without $A$ is $\frac pr(1-r)$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -34,3 +34,10 @@ steps:
 - id: s3
   output: Part (c).
   title: The bound is reached
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/Forecast.lean
+  declaration: Arche.Lessons.Next.N12Fair.Forecast.forecast_fails
+  scope: 'All three parts, by the steps of the prose; the forecast is the quotient of the chances of two events.
+    In (c), for every p with 0 ≤ p ≤ r, a space whose points all have positive chances is given, with two observations:
+    M_1 is r with the chance p/r and 0 otherwise, M_2 tells whether A happens, and the bound is attained, for one
+    round already and for every larger number of rounds. The gist is not formalised.'

@@ -10,9 +10,9 @@ body: |-
 
   Let $x,y\in\mathbb Z^2$. A walker starts at $x$ and goes in each step to one of the four neighbours, each with the chance $\frac14$. Let $X_n$ be the place after $n$ steps.
 
-  *Step 1.* Almost surely the walker comes to $y$. By [[prob.finite.polya]] and [[prob.walks.visits]] the walker almost surely comes back to $x$ infinitely often. A shortest way from $x$ to $y$ has some length $m$. At each visit to $x$ the walker takes exactly this way in the next $m$ steps with the chance $4^{-m}$, whatever happened before. Look at a visit, wait $m$ steps, look at the next visit, and so on. The chance that the walker misses this way $k$ times in a row is $(1-4^{-m})^k$, and this tends to $0$.
+  *Step 1.* Almost surely the walker comes to $y$. By [[prob.finite.polya]] and [[prob.walks.visits]] the walker almost surely comes back to $x$ infinitely often. Choose a way from $x$ to $y$, and let $m$ be its length. At each visit to $x$ the walker takes exactly this way in the next $m$ steps with the chance $4^{-m}$, whatever happened before. Look at a visit, wait $m$ steps, look at the next visit, and so on. The chance that the walker misses this way $k$ times in a row is $(1-4^{-m})^k$, and this tends to $0$.
 
-  *Step 2.* The numbers $f(X_n)$ form a martingale, by the equation for $f$. Each has only finitely many values. Let $T$ be the first $n$ with $X_n=y$. Then the stopped game $f(X_{\min(n,T)})$ is a martingale too, and its mean is $f(x)$ for each $n$.
+  *Step 2.* The numbers $f(X_n)$ form a martingale, by the equation for $f$. Each has only finitely many values. Let $T$ be the first $n$ with $X_n=y$. Then the stopped game $f(X_{\min(n,T)})$ is a martingale too, by the proof of [[prob.martingales.stopping]], and its mean is $f(x)$ for each $n$.
 
   *Step 3.* Since $f\ge0$, we have $f(x)\ge f(y)P(T\le n)$ for each $n$. By Step 1 $P(T\le n)$ tends to $1$. So $f(x)\ge f(y)$. Exchange $x$ and $y$. $\blacksquare$
 source:
@@ -27,6 +27,9 @@ requires:
 - atom: prob.walks.visits
   capability: apply
   reason: So the walker almost surely comes home infinitely often.
+- atom: prob.martingales.stopping
+  capability: read
+  reason: A game that is stopped stays fair.
 - atom: prob.limits.martingale
   capability: read
   reason: The definition of a martingale.
@@ -46,3 +49,11 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/LatticeLiouville.lean
+  declaration: Arche.Lessons.Next.N12Fair.LatticeLiouville.lattice_liouville
+  scope: The full statement, by the three steps of the prose, for a walk that is constructed on a probability space.
+    Infinitely many returns come from the certificates of prob.finite.polya and prob.walks.visits. The file OwnWay.lean
+    proves for walks on any countable group that missing the way k times in a row has at most the chance (1-4^(-m))^k;
+    the way is any way from x to y, not a shortest one. The martingale is that of Mathlib, and that a stopped martingale
+    is a martingale comes from the certificate of prob.martingales.stopping.

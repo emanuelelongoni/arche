@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a). If $Z_n=k$, then $Z_{n+1}$ is a sum of $k$ independent numbers, each $0$ or $2$. So the mean of $s^{Z_{n+1}}$, given the past, is $\left(\frac14+\frac34s^2\right)^k$. For a fair game this has to be $s^k$ for every $k$ that occurs, and $k=1$ occurs at the beginning. So $s=\frac14+\frac34s^2$, that is, $(3s-1)(s-1)=0$. The solution with $0<s<1$ is $\frac13$.
+  *Step 1.* Part (a). If $Z_n=k$, then $Z_{n+1}$ is a sum of $k$ independent numbers, each $0$ or $2$. So the mean of $s^{Z_{n+1}}$, given the past, is $\left(\frac14+\frac34s^2\right)^k$. For a fair game this has to be $s^k$ for every $k$ that occurs, and $k=1$ occurs at the beginning. So $s=\frac14+\frac34s^2$, that is, $(3s-1)(s-1)=0$. The solution with $0<s<1$ is $\frac13$, and with it the equation holds for every $k$.
 
   *Step 2.* Part (b). The numbers $s^{Z_n}$ lie between $0$ and $1$. They tend to $1$ if the family dies out, and to $0$ if $Z_n\to\infty$. By [[ana.measure.dominated]] their means tend to the chance of dying out. All these means are $s^{Z_0}=\frac13$.
 
@@ -23,8 +23,8 @@ references: []
 solves: x.prob.martingales.dying-out
 requires:
 - atom: prob.martingales.families
-  capability: read
-  reason: The size of a family tends to zero or to infinity.
+  capability: apply
+  reason: The size of a family tends to zero or to infinity, and with one child on average the family dies out.
 - atom: ana.measure.dominated
   capability: apply
   reason: Bounded variables that converge have means that converge.
@@ -45,3 +45,12 @@ steps:
 - id: s3
   output: Part (c).
   title: The case of mean one
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/DyingOut.lean
+  declaration: Arche.Lessons.Next.N12Fair.DyingOut.dying_out
+  scope: All three parts, for the family made from independent numbers of children on any probability space, with
+    the generations before n as the past. For 0 < s < 1 the powers are shown to be a martingale exactly if s = 1/3,
+    the chance of dying out follows by dominated convergence, and for the chances 1/2 and 1/2 only s = 1 is left,
+    the size is a martingale and the family almost surely dies out. That the size tends to 0 or to infinity, and
+    the last fact, are taken from the certificate of prob.martingales.families, as in the prose. The remark that
+    the game 1, 1, 1, … says nothing about the family is not formalised.

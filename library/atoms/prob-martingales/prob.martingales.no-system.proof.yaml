@@ -36,4 +36,11 @@ steps:
   - s1
 - id: s3
   output: (c) implies (a).
-  title: If no rule wins, each round is fair
+  title: If no rule changes the mean, each round is fair
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/NoSystem.lean
+  declaration: Arche.Lessons.Next.N12Fair.NoSystem.no_system
+  scope: The equivalence of (a), (b) and (c) on any finite probability space, for observations with values in any
+    set, by the three steps of the prose. Points with the chance 0 are allowed, and "a function of the first t observations"
+    means equal values at points with equal observations. The stakes are numbered from 0, so the stake of round
+    t+1 is a function of the first t observations.

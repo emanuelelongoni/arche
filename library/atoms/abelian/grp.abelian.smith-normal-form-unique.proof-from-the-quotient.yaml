@@ -34,9 +34,15 @@ annotations:
 requires:
 - atom: grp.abelian.quotient-from-the-diagonal
   capability: apply
-  reason: Each proposed diagonal describes the same quotient of the original integer lattice by the original
-    row subgroup.
+  reason: Each proposed diagonal describes the same quotient of the original integer lattice by the original row
+    subgroup.
 - atom: grp.abelian.finitely-generated-invariants-unique
   capability: apply
-  reason: The free rank and nontrivial invariant factors recover the diagonal, including how many entries
-    equal one.
+  reason: The free rank and nontrivial invariant factors recover the diagonal, including how many entries equal
+    one.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm3/Quotient.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm3.Quotient.fromTheQuotient
+  scope: Compares the two row quotients, removes trivial cyclic factors, applies uniqueness of the free rank and
+    nontrivial invariant factors and restores the leading ones. Proves equality of the positive counts, ordered
+    diagonals and full matrices.

@@ -1,34 +1,23 @@
 name: validate
 
-# Two jobs. `anchors` is the Lean build: it runs on every pull request, on a push
-# to main, nightly and on request. `graph` is everything else (validators, linters,
-# the full Python suite): it runs only on a push to main, that is after a merge, and
-# on request. On a pull request GitHub shows it as skipped, so run its checks locally
-# before you merge (AGENTS.md lists them).
+# The safety net, on a clean machine: all of Lean and the full Python suite, Monday and Thursday
+# night and on request. Everything else runs in the session that makes a change, with
+# `python3 tools/check.py` (AGENTS.md), since in a private repository GitHub bills its minutes.
+# What only a build of all of Lean can find: two modules that give the same name to different things.
+# Twice a week and not once: GitHub drops a saved build that nobody used for seven days, and a build
+# from nothing takes four hours instead of a quarter of one.
+# On request, for any branch:
+#   gh api -X POST repos/emanuelelongoni/arche/actions/workflows/validate.yml/dispatches -f ref=<branch>
 on:
-  pull_request:
-  push:
-    branches: [main]
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 1 * * 1,4"
   workflow_dispatch:
-
-# One run at a time for each pull request, and at most one waiting: a new push
-# replaces the run that still waits, and a run in progress is finished. A run
-# that waits for hours behind newer pushes fails at the checkout, because GitHub
-# drops the merge commit it was made for. Other events are never grouped.
-concurrency:
-  group: validate-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: false
 
 jobs:
   graph:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2  # after a merge HEAD is the merge commit and HEAD^1 what main was
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -44,12 +33,6 @@ jobs:
         run: python3 tools/gen_anchor_check.py --check
       - name: Python tests (full suite)
         run: python3 -m pytest -q -n auto tests
-      - name: No conflict markers or home-directory paths
-        if: ${{ !cancelled() && github.event_name == 'push' }}
-        run: python3 tools/check_tree.py --base HEAD^1
-      - name: Atom edits against their earlier versions
-        if: ${{ !cancelled() && github.event_name == 'push' }}
-        run: python3 tools/lint_atom_edits.py --base HEAD^1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,9 +41,7 @@ jobs:
 
   anchors:
     runs-on: ubuntu-latest
-    # On main one build at a time, and at most one waiting, the newest: it holds every merge
-    # before it, and it starts from what the build before it saved. A build that was replaced
-    # shows as cancelled. `graph` runs for every merge, since it compares each with the one before.
+    # On main one build at a time: each starts from what the build before it saved.
     concurrency:
       group: anchors-${{ github.ref == 'refs/heads/main' && 'main' || github.run_id }}
       cancel-in-progress: false

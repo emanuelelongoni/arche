@@ -1,0 +1,52 @@
+id: alg.points.boolean-ring.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: Count modulo two at each point
+gist: As sets the sum is the symmetric difference, so it is addition modulo two at each point, and the way back
+  is a short calculation.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $0=1$ in $B$, then $B$ has one element. Otherwise $B$ is isomorphic to an algebra of subsets of a set $S$ by [[logic.models.stone]]. Replace a subset by the map $S\to\mathbb Z/2$ that has the value $1$ on it and $0$ outside. Then $a+b$ is the sum and $ab$ the product of these maps. So $B$ is isomorphic to a subring of the ring of all maps $S\to\mathbb Z/2$, and there $a^2=a$.
+
+  *Step 2.* By [[ring.noncomm.small-powers]] $R$ is commutative and $a+a=0$. The operation $\wedge$ is associative and commutative, and $a\wedge a=a$. We have $a\vee b=1+(1+a)(1+b)=(a'\wedge b')'$ and $a''=a$, so $\vee$ has the same properties. The absorption laws hold, since $a(a+b+ab)=a+ab+ab=a$, and the other one follows with complements. The distributive law holds, since $a(b+c+bc)=ab+ac+abc$, and this is $ab+ac+(ab)(ac)$. Finally $a\wedge a'=a+a=0$ and $a\vee a'=(a'\wedge a)'=0'=1$.
+
+  *Step 3.* Begin with $R$ and go to the Boolean algebra and back. The product is the old one, and the sum is $ab'\vee a'b=a(1+b)+(1+a)b+0=a+b$. Begin with $B$. Then $\wedge$ is the old one, and $1+a$ is the old complement. So $a\vee b=(a'\wedge b')'$ is the old one as well.
+
+  *Step 4.* Part (c) holds. Let $P$ be a prime ideal and $F=B\setminus P$. For each $a$ we have $aa'=0\in P$ and $a+a'=1\notin P$. So exactly one of $a$ and $a'$ belongs to $P$, and exactly one belongs to $F$. We have $1\in F$ and $0\notin F$. If $a,b\in F$, then $ab\in F$, since $P$ is prime. If $a\in F$ and $a\le b$, then $a=ab$, so $b\notin P$. So $F$ is an ultrafilter. Conversely let $F$ be an ultrafilter and $P=B\setminus F$. Then $0\in P$ and $1\notin P$. If $a,b\in P$, then $a',b'\in F$, so $a'\wedge b'\in F$, and its complement $a\vee b$ belongs to $P$. As $a+b\le a\vee b$, also $a+b\in P$. If $a\in P$, then $ca\le a$ gives $ca\in P$. If $a,b\notin P$, then $ab=a\wedge b\in F$. So $P$ is a prime ideal. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.boolean-ring
+requires:
+- atom: logic.models.stone
+  capability: apply
+  reason: A Boolean algebra is an algebra of subsets.
+- atom: ring.noncomm.small-powers
+  capability: apply
+  reason: A ring with x² = x is commutative, and x + x = 0.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A ring of maps
+- id: s2
+  output: By [[ring.noncomm.small-powers]] $R$ is commutative and $a+a=0$.
+  title: The way back
+- id: s3
+  output: Begin with $R$ and go to the Boolean algebra and back.
+  title: They undo each other
+- id: s4
+  output: Part (c) holds.
+  title: Prime ideals
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Rings.lean
+  declaration: Arche.Lessons.Next.N9Points.Rings.boolean_ring
+  scope: 'All three parts by the steps of the prose: the laws in (a) are read off from the maps to Z/2 on the set
+    of the ultrafilters (Stone), those in (b) are calculated after ring.noncomm.small-powers, and "undo each other"
+    is an equality of the whole structures in both directions. The case 0 = 1 in (a) is not separated, since the
+    set of the ultrafilters is then empty and the argument still holds.'

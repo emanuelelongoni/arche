@@ -39,15 +39,18 @@ annotations:
 requires:
 - atom: grp.products.direct-product
   capability: apply
-  reason: Calculate commutators coordinatewise and express all coordinate generators as commutators in the
-    product.
+  reason: Calculate commutators coordinatewise and express all coordinate generators as commutators in the product.
 - atom: grp.solvable.derived-series
   capability: interpret
-  reason: Translate the derived length into the first index at which every coordinate derived subgroup has
-    vanished.
+  reason: Translate the derived length into the first index at which every coordinate derived subgroup has vanished.
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: Identify the quotient of the internal product by the normal factor as a quotient of the first factor.
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Bound the length of the quotient and the extension by solvability of the given factors.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableClosureProperties1/Components.lean
+  declaration: Arche.Lessons.Astra.SolvableClosureProperties1.Components.certificate
+  scope: Exact derived length of every finite direct product, and solvability, length bound and conditional normality
+    for HK.

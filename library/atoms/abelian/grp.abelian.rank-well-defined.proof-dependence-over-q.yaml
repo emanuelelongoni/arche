@@ -18,16 +18,16 @@ source:
   last: 246
 cited_uses:
 - atom: grp.abelian.free-abelian-universal-property
-  citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over
-    $\mathbb{Q}$, that $n + 1$ vectors in a space of dimension $n$ are dependent.'
+  citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over $\mathbb{Q}$,
+    that $n + 1$ vectors in a space of dimension $n$ are dependent.'
 proves: grp.abelian.rank-well-defined
 scope_review: reconciled
 references:
 - grp.abelian.free-abelian-universal-property
 annotations:
   uses_note:
-  - '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over $\mathbb{Q}$,
-    that $n + 1$ vectors in a space of dimension $n$ are dependent.'
+  - '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over $\mathbb{Q}$, that
+    $n + 1$ vectors in a space of dimension $n$ are dependent.'
   packaging:
   - Two inequalities, each direct from the bound of Step 2.
 requires:
@@ -36,5 +36,9 @@ requires:
   reason: Finite bases identify the group with an integer lattice inside a rational vector space.
 - atom: grp.abelian.free-abelian-group
   capability: apply
-  reason: A basis is independent over the integers and stays independent over the rationals by clearing
-    denominators.
+  reason: A basis is independent over the integers and stays independent over the rationals by clearing denominators.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFreeAbelian1/Rank.lean
+  declaration: Arche.Lessons.Astra.AbelianFreeAbelian1.Rank.dependence_over_q
+  scope: Proves the same rank theorem by clearing denominators of rational dependencies and bounding arbitrary independent
+    families in both directions.

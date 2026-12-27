@@ -33,8 +33,12 @@ requires:
   reason: Use the subgroup size formula to distinguish the two axis cases from the graphs of automorphisms.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Give the two possible subgroup sizes in each prime-order factor and exclude other subgroup orders
-    in the product.
+  reason: Give the two possible subgroup sizes in each prime-order factor and exclude other subgroup orders in the
+    product.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: Count the distinct graphs by the number of automorphisms of a cyclic group of prime order.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsGoursat1/Plane.lean
+  declaration: Arche.Lessons.Astra.ProductsGoursat1.Plane.by_graphs
+  scope: Both counts for every prime by the two axes and the graphs of automorphisms, using the Goursat order formula.

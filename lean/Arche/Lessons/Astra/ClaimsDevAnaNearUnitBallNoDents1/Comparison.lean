@@ -57,7 +57,7 @@ theorem sharp (S : Finset (ℝ × ℝ)) (N : (ℝ × ℝ) → ℝ)
     have h := tri (x.1 • (1, 0)) (x.2 • (0, 1))
     rw [e, hom, hom] at h
     refine h.trans ?_
-    rw [taxicab, mul_comm, add_mul]
+    rw [mul_comm _ (taxicab x), taxicab, add_mul]
     exact add_le_add (mul_le_mul_of_nonneg_left (le_max_left _ _) (abs_nonneg _))
       (mul_le_mul_of_nonneg_left (le_max_right _ _) (abs_nonneg _))
   · intro c hc

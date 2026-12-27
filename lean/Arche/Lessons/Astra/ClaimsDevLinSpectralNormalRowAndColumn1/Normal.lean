@@ -7,7 +7,7 @@ open Matrix Module.End
 theorem certificate (a b c d : ℝ) :
     let T := !![a,b;c,d]
     (Tᵀ * T = T * Tᵀ ↔ b = c ∨ a = d ∧ b = -c) ∧
-    (a = d → b = -c → b ≠ 0 → ∀ μ : ℝ, ¬ HasEigenvalue T.toLin' μ) := by
+    (a = d → b = -c → b ≠ 0 → ∀ μ : ℝ, ¬ HasEigenvalue T.mulVecLin μ) := by
   intro T
   constructor
   · constructor
@@ -24,7 +24,7 @@ theorem certificate (a b c d : ℝ) :
     · rintro (rfl | ⟨rfl,rfl⟩) <;> ext i j <;> fin_cases i <;> fin_cases j <;>
         simp [T, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
   · intro had hbc hb μ he
-    rw [hasEigenvalue_iff_isRoot_charpoly, charpoly_toLin', charpoly_fin_two] at he
+    rw [hasEigenvalue_iff_isRoot_charpoly, charpoly_mulVecLin, charpoly_fin_two] at he
     simp [Polynomial.IsRoot, T, trace, Fin.sum_univ_two, det_fin_two, ← had, ← neg_eq_iff_eq_neg.mpr hbc] at he
     nlinarith [sq_nonneg (μ-a), sq_pos_of_ne_zero hb]
 

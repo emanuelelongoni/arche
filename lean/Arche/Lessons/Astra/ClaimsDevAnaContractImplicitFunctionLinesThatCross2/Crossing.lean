@@ -86,7 +86,7 @@ private theorem isolated_necessary {x y : ℝ} (hi : Isolated x y) : x = 1 ∧ y
   have hy : ground x y ≤ g x := ge_of_tendsto
     (hd.continuousAt.tendsto.mono_left nhdsWithin_le_nhds) (hs.mono fun _ h => h.le)
   have hy' : y = 0 := by unfold ground g at hy; nlinarith
-  subst y
+  rw [hy'] at hs ⊢
   have hl : IsLocalMin g x := by
     filter_upwards [eventually_nhdsWithin_iff.mp hs] with t h
     by_cases heq : t = x
@@ -101,10 +101,9 @@ private theorem isolated_necessary {x y : ℝ} (hi : Isolated x y) : x = 1 ∧ y
   rcases mul_eq_zero.mp hx with h|h
   · linarith
   · have h' : x = -1 := by linarith
-    subst x
+    rw [h'] at hs
     obtain ⟨t,ht,ht',ht''⟩ := (hs.and (Eventually.and self_mem_nhdsWithin
       (mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (show (-1:ℝ) < 2 by norm_num))))).exists
-    have hn : t ≠ -1 := ht'
     have ht2 : t < 2 := ht''
     unfold ground g at ht
     nlinarith [mul_nonneg (sq_nonneg (t+1)) (sub_nonneg.mpr ht2.le)]

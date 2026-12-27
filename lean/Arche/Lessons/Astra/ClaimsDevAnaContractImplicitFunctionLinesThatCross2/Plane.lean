@@ -104,7 +104,7 @@ theorem whichPointsAllow :
     have h : 0 < branch x := by unfold branch; positivity
     have hs : branch x ^ 2 = x^3 + x^2 := sq_sqrt (by positivity)
     refine ⟨neg_neg_of_pos h, fun y hy => ?_⟩
-    rw [eq_neg_iff_neg_eq, ← sq_eq_sq₀ (neg_nonneg.mpr (show y < 0 from hy).le) h.le, neg_sq, hs]
+    rw [show y = -branch x ↔ -y = branch x by constructor <;> intro e <;> linarith, ← sq_eq_sq₀ (neg_nonneg.mpr (show y < 0 from hy).le) h.le, neg_sq, hs]
     unfold cubic
     constructor <;> intro e <;> linarith
 

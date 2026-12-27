@@ -94,11 +94,6 @@ Let $L$ be a splitting field of $f$ over $K$, and let $r_1,\dots,r_n$ be the dif
 (b) Every true equation $P(r_1,\dots,r_n)=0$, where $P$ is a polynomial in $n$ variables over $K$, stays true if each root $r_i$ is replaced by $\pi(r_i)$.
 :::
 
-:::aloud
-$P(r_1,\dots,r_n)$ | P of r one, and so on, to r n
-$\pi(r_i)$ | pi of r i
-:::
-
 :::pause
 Prove that (b) implies (a). You must construct a map on all of $L$. What are the elements of $L$ made of?
 +++

@@ -52,10 +52,6 @@ Let $E$ be a set of identities. An identity $t \approx t'$ is *derivable* from $
 Derivability is the smallest congruence on the algebra of terms that contains $E$ and in which one may insert terms: if $t \approx t'$ is derivable, then so is every identity that arises from it by inserting terms for the variables.
 :::
 
-:::aloud
-$t\approx t'$ | t approx t prime
-:::
-
 Remember the test for [congruences](/read/dev.alg.structures.quotient.what-one-may-forget): it is enough to change one place at a time. A chain does nothing else. It can be walked in both directions, two chains can be joined, and if one inserts terms everywhere in a chain, it is still a chain.
 
 Note that a derivation is a matter of writing. It does not mention a single algebra.

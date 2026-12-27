@@ -35,11 +35,6 @@ $$\forall y \, \exists x \; W(x, y) \qquad \text{and} \qquad \exists x \, \foral
 
 The first says: *in each column there is a full circle.* The second: *there is a row in which all circles are full.* Now look at the table. The first is true and the second is false.
 
-:::aloud
-$\forall y\,\exists x\;W(x,y)$ | for every y there is an x with W of x y
-$\exists x\,\forall y\;W(x,y)$ | there is an x such that for every y, W of x y
-:::
-
 :::pause
 Exchange the letters: what do $\forall x \, \exists y \; W(x, y)$ and $\exists y \, \forall x \; W(x, y)$ say about the table, and are they true for our four?
 +++

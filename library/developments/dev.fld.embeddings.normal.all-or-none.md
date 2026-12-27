@@ -18,11 +18,6 @@ Take all numbers $p+q\sqrt2$ with rational $p$ and $q$. In each of them, replace
 
 Now take all numbers $p+qc+rc^2$ with rational $p,q,r$, where $c=\sqrt[3]2$ is the real cube root of $2$. Replace $c$ by another cube root of $2$. There are two more among the complex numbers, $\omega c$ and $\omega^2c$, where to multiply by $\omega=e^{2\pi i/3}$ is a third of a turn. Again you get a field, and one calculates in it exactly as before. But it is a completely different collection. The three fields have [nothing in common][^places] except the rational numbers.
 
-:::aloud
-$\sqrt[3]2$ | the cube root of two
-$e^{2\pi i/3}$ | e to the two pi i over three
-:::
-
 [^places]: ![places]
   The field of $\sqrt2$, and the three fields of the cube roots. The hollow dot stands for $\mathbb{Q}$. (A number in two of the three fields generates a field whose degree divides $3$. If it were $3$, the two fields would be equal. They are not: none contains two of the roots.)
 

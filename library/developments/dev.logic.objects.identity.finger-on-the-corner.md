@@ -36,11 +36,6 @@ For $a, a' : A$ there is a type $a = a'$.
 *Using (the rule J).* Let $C(x, y, q)$ be a type for all $x, y : A$ and $q : x = y$. Suppose that an element $d(x)$ of $C(x, x, \operatorname{refl}_x)$ is given for every $x : A$. Then there is an element $J(d, q)$ of $C(a, a', q)$ for all $a, a' : A$ and all $q : a = a'$. And $J(d, \operatorname{refl}_a)$ is $d(a)$.
 :::
 
-:::aloud
-$\operatorname{refl}_a$ | refl of a
-$q : a = a'$ | q proves that a equals a prime
-:::
-
 ("Is" means here: by the way it is made. One may write the one for the other, and nobody asks for a proof.)
 
 *To prove something about all $x$, all $y$ and all proofs $q$ that they are equal, it is enough to prove it for $x$, $x$ and $\operatorname{refl}_x$.*
@@ -68,12 +63,6 @@ There is a picture for all this, and it is so good that one can hardly think wit
 $$p \cdot \operatorname{refl}_b = p, \qquad p \cdot p^{-1} = \operatorname{refl}_a, \qquad p^{-1} \cdot p = \operatorname{refl}_b,$$
 $$(p \cdot q) \cdot r = p \cdot (q \cdot r) .$$
 3. Let a type $B(x)$ be given for each $x : A$. For $p : a = b$ there is a function $p_* : B(a) \to B(b)$, the *transport* along $p$. Along $\operatorname{refl}_a$ nothing changes, and along $p \cdot q$ one is carried first along $p$ and then along $q$.
-:::
-
-:::aloud
-$p^{-1}$ | p inverse
-$p\cdot q$ | p, then q
-$p_*$ | p lower star
 :::
 
 Look at the second part. There stand equations between *proofs*. Since $a = b$ is a type like any other, one may ask of two of its elements whether they are equal. In the picture: whether one path can be pushed over into the other.

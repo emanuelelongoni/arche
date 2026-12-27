@@ -39,8 +39,7 @@ Something with which you can get a proof of $B$ as soon as you have a proof of $
 So let us take a statement as the set of its proofs, or, as one says here, as a *type*, and its proofs as the elements of this type. $a : A$ is read "$a$ is an element of $A$", or "$a$ is a proof of $A$". Pairs, elements of one of two sets with a sign saying of which, and functions [we know](/read/dev.set.maps.by-parts.known-in-pieces) from sets. For each there is a way to make it and a way to use it:
 
 :::aloud
-$a : A$ | a in A, or: a proves A
-$\pi_1 p$ | pi one of p
+$a : A$ | a of type A, or: a proves A
 $\lambda x.\, t$ | lambda x, t
 :::
 

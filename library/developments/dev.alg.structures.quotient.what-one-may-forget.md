@@ -28,12 +28,6 @@ The last digit sorts the numbers $0, 1, 2, \dots$ into ten heaps. The number of 
 
 Forgetting is an *equivalence relation*. Write $a \sim b$ if $a$ and $b$ are no longer told apart. Every $a$ then lies in one heap, its *class* $[a]$, which consists of all $b$ with $a \sim b$.
 
-:::aloud
-$a\sim b$ | a tilde b
-$[a]$ | the class of a
-$A/{\sim}$ | A modulo tilde
-:::
-
 To calculate with heaps, one would like to say
 
 $$[a] + [b] = [a + b] .$$

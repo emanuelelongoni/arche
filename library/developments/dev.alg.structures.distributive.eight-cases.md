@@ -105,11 +105,6 @@ The congruences on $A/\alpha$ [come from the congruences on $A$ that contain $\a
 
 It remains to find the pieces for the greatest common divisor and the least common multiple. These are the two keys of a [lattice][^lattice], $\wedge$ and $\vee$. In this lattice each of them can be distributed over the other,
 
-:::aloud
-$x\wedge(y\vee z)$ | x meet, y join z
-$x\vee(y\wedge z)$ | x join, y meet z
-:::
-
 $$\begin{aligned} x \wedge (y \vee z) &= (x \wedge y) \vee (x \wedge z) , \\ x \vee (y \wedge z) &= (x \vee y) \wedge (x \vee z) . \end{aligned}$$
 
 [^lattice]: In a lattice any two elements $x$, $y$ have a greatest lower bound $x \wedge y$ and a least upper bound $x \vee y$. For the positive whole numbers with "divides" as the order these are $\gcd$ and $\operatorname{lcm}$.

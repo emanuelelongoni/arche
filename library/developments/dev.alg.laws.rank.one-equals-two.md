@@ -28,11 +28,6 @@ Now take other laws in the place of the group laws, whatever you like, and let t
 
 Let a class of algebras be described by laws, and let $F(n)$ be its free algebra on $n$ generators. Suppose that a *finite* algebra $A$ with at least two elements belongs to the class, with $c$ elements. The homomorphisms from $F(n)$ to $A$ correspond to the ways of giving a value in $A$ to each generator. So there are $c^n$ of them. For $c \ge 2$ the numbers $1, c, c^2, c^3, \dots$ are all different.
 
-:::aloud
-$F(n)$ | F of n
-$c^n$ | c to the n
-:::
-
 :::atom alg.laws.rank | How many free generators?
 Let a class of algebras be described by laws, and let it contain a finite algebra with at least two elements. If the free algebras on the sets $X$ and $Y$ are isomorphic, then $X$ and $Y$ have the same number of elements.
 :::

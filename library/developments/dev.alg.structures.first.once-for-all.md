@@ -29,12 +29,6 @@ Whoever divides a group by the kernel of a homomorphism gets a copy of the image
 
 Let $f : A \to B$ be a homomorphism between two algebras with the same keys. Put two elements of $A$ into one heap if $f$ gives them the same value. This relation is the [kernel][^kernel] of $f$. So there is one heap for each value that occurs, and no other. Send the heap of $a$ to the value $f(a)$. This matches the heaps with the values, one to one.
 
-:::aloud
-$\ker f$ | the kernel of f
-$A/{\ker f}$ | A modulo the kernel of f
-$\bar f$ | f bar
-:::
-
 [^kernel]: The *kernel* of $f$ is the relation $f(a) = f(b)$. It is a *congruence*: if the arguments of a key are exchanged for related ones, the result is exchanged for a related one. So one can calculate with its classes. In a group the class of $e$ is what one usually calls the kernel, and it knows all other classes. [More about congruences](/read/dev.alg.structures.quotient.what-one-may-forget).
 
 So far this is true of any map between two sets. But now both sides can calculate: the heaps, because the kernel is a congruence, and the values, because the image of a homomorphism is a subalgebra. Do they calculate in the same way?
@@ -122,11 +116,6 @@ Let $\alpha$ be a congruence on $A$, and let $B$ be only a part of $A$, a subalg
 [Each of the three heaps][^touch] contains even hours. Inside $B$ the heaps have become smaller, $\{0, 6\}$, $\{4, 10\}$ and $\{2, 8\}$, but there are still three, and they add in the same way.
 
 In general let $B^\alpha$ be the union of all heaps that $B$ touches. It is a subalgebra too, as we shall see. Restrict the projection $\pi$, which sends each $a$ to its heap, once to $B$ and once to $B^\alpha$. Both have the same image: the touched heaps. The first theorem says that $B$, divided by the relation $\alpha$ inside $B$, is this image, and that $B^\alpha$, divided in the same way, is this image too.
-
-:::aloud
-$B^\alpha$ | B upper alpha
-$\alpha|_B$ | alpha restricted to B
-:::
 
 :::atom alg.structures.second | A subalgebra and a congruence
 Let $B$ be a subalgebra of $A$ and $\alpha$ a congruence on $A$. The union $B^\alpha$ of all classes that meet $B$ is a subalgebra. Write $\alpha|_B$ and $\alpha|_{B^\alpha}$ for the relation $\alpha$ between elements of $B$ and of $B^\alpha$. Then

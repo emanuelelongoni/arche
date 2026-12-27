@@ -28,11 +28,6 @@ The reason for "and" and "or" can be said with pairs. Let $\le$ be the set of th
 
 So a *reason* will be a set of rows. The rows may have two entries, or three, or a hundred.
 
-:::aloud
-$\varrho$ | rho
-$|A|^n$ | the number of elements of A, to the n
-:::
-
 :::atom alg.closure.invariant | An operation preserves a relation
 Let $A$ be a set. A *relation with $k$ places* on $A$ is a set $\varrho$ of rows $(a_1, \dots, a_k)$ of elements of $A$.
 

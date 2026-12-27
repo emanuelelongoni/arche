@@ -33,11 +33,6 @@ Let $A$ be a type, and for every $a : A$ let $B(a)$ be a type. This is a *family
 They are made and used as before, with $\lambda x. \, b(x)$, where $b(x) : B(x)$, and $f \, a$, with $(a, b)$ and $\pi_1 p : A$, $\pi_2 p : B(\pi_1 p)$.
 :::
 
-:::aloud
-$\prod_{x : A} B(x)$ | the product over x in A of B of x
-$\sum_{x : A} B(x)$ | the sum over x in A of B of x
-:::
-
 So let $L(n)$ be the type of lists of exactly $n$ names. The second function lies in $\prod_{n} L(n)$, and each of its answers in its own type. If somebody still wants *one* type in which all these lists lie together, it is $\sum_n L(n)$: a list, and before it the number that tells how long it is.
 
 If $B(x)$ is the same type $B$ for all $x$, then the product is the old $A \to B$, and the sum is the old $A \times B$. (For sets [we know both](/read/dev.set.maps.by-parts.known-in-pieces): the elements of the sum are the points of a picture that stands over $A$, and the elements of the product choose one point in every column.)

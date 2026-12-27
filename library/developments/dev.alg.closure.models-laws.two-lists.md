@@ -53,11 +53,6 @@ Now fix the operations of our algebras, that is, the [signature][^signature], an
 - Given some algebras $\mathcal K$, which laws hold in all of them? Call them $\operatorname{Id}(\mathcal K)$.
 - Given some laws $E$, which algebras satisfy all of them? Call them $\operatorname{Mod}(E)$, the *models* of $E$.
 
-:::aloud
-$\operatorname{Id}(\mathcal K)$ | the identities of K
-$\operatorname{Mod}(E)$ | the models of E
-:::
-
 More laws never have more models, and more algebras never have more laws in common. Go there and back, and you get two closures. From laws to models to laws: *which laws hold in all models of $E$?* From algebras to laws to algebras: *which algebras satisfy all that is true in $\mathcal K$?*
 
 As always, the connection costs nothing, and to find the closed sets is work. But here the work has been done, on both sides.

@@ -85,10 +85,6 @@ For lattices, or for some laws that you make up tonight, there may be no such pi
 
 Let $\mathcal K$ be described by laws, and let $X$ be a set. Begin with *all* [terms][^terms] over $X$, and make equal what must be equal: put $t \sim t'$ if the terms $t$ and $t'$ have the same value in every algebra of $\mathcal K$, for every choice of values for the letters.
 
-:::aloud
-$T(X)/{\sim}$ | T of X modulo tilde
-:::
-
 [^terms]: A term is a written expression in letters and keys. All terms over $X$ form an algebra $T(X)$, whose keys only write. A map from $X$ to an algebra extends in exactly one way to a homomorphism on $T(X)$, the evaluation. [More about terms](/read/dev.alg.laws.unique-reading.open-places).
 
 :::atom alg.universal.free | The terms, up to what the class makes equal

@@ -33,7 +33,7 @@ $$\Gamma \vdash \varphi$$
 for "from the assumptions $\Gamma$ one gets $\varphi$". Here $\Gamma$ is a finite set of formulas, which may be empty, and $\Gamma, \psi$ means that $\psi$ is assumed as well.
 
 :::aloud
-$\Gamma\vdash\varphi$ | from gamma, phi
+$\Gamma\vdash\varphi$ | gamma proves phi
 $\bot$ | bottom
 :::
 
@@ -61,10 +61,6 @@ Most of these need no comment. For "every" and "some" we have to be exact.
 *To use "some":* from $\Gamma \vdash \exists x \, \varphi$ and $\Gamma, \varphi \vdash \chi$ follows $\Gamma \vdash \chi$, if $x$ occurs free neither in $\chi$ nor in any assumption of $\Gamma$.
 
 If $\Gamma \vdash \varphi$ can be obtained in finitely many steps by the rules, $\varphi$ is called *derivable* from $\Gamma$.
-:::
-
-:::aloud
-$\varphi[t/x]$ | phi, with t for x
 :::
 
 [^caught]: $\varphi[t / x]$ arises from $\varphi$ if $t$ is put in place of each free $x$. What goes wrong if [a letter of $t$ is caught](/read/dev.logic.sentences.truth.square-is-two) by a quantifier has been seen: from "for each there is something else" one would get "there is something that is not itself".

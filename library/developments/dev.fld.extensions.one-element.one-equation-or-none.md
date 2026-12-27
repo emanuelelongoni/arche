@@ -35,12 +35,6 @@ Let us be more general. Let $L$ be a field, $K$ a field inside it, in short an e
 
 $$I=\lbrace f\in K[X] : f(a)=0\rbrace .$$
 
-:::aloud
-$K[X]$ | K X
-$K[a]$ | K, with a in square brackets
-$K(a)$ | K of a
-:::
-
 [^poly]: A polynomial is a list of coefficients, and any element may be put in the place of $X$. To calculate first and then put in $a$ is the same as the other way round. [What a polynomial ring is for](/read/dev.ring.quotient.kill.polynomial-ring).
 
 The polynomial $0$ is always in $I$, but it says nothing about $a$. Is there anything else?

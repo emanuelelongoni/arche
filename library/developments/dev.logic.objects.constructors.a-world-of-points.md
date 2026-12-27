@@ -89,7 +89,6 @@ Let $\mathsf{U}$ be a universe that contains $\mathbf{0}$ and $\mathbf{1}$. Then
 :::
 
 :::aloud
-$(\mathsf{tt}=\mathsf{ff})\to\mathbf{0}$ | t t equals f f, arrow zero
 $\operatorname{inl}a$ | in left of a
 $\operatorname{inr}b$ | in right of b
 :::

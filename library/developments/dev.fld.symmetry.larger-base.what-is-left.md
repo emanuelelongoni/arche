@@ -42,12 +42,6 @@ What is it in the field of real numbers that matters for the symmetries of $L$? 
 
 Let $L/K$ be a finite [Galois extension][^galois], and let $E$ be any other extension of $K$. We want to use $E$ as the new base. Both should lie in one larger field. Then let $LE$ be the smallest field in it that contains $L$ and $E$. It consists of the quotients of sums of products of elements of $L$ and $E$.
 
-:::aloud
-$LE$ | L E
-$L\cap E$ | L intersected with E
-$\sigma|_L$ | sigma, restricted to L
-:::
-
 [^galois]: This means that the elements of $K$ are the only ones that all automorphisms of $L$ over $K$ fix. It also means that $L/K$ is normal and separable, and that there are $[L:K]$ automorphisms. [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
 
 An automorphism of $LE$ over $E$ is a symmetry of the large field that respects the new base. What does it do with $L$?

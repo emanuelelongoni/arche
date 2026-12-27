@@ -45,7 +45,6 @@ We have the space for this. Let $K$ be a field, the *base*, and let $E$ and $L$ 
 
 :::aloud
 $E\otimes_KL$ | E tensor L, over K
-$x\otimes y$ | x tensor y
 :::
 
 [^tensor]: A vector space over $K$ with a bilinear map $(x,y)\mapsto x\otimes y$ through which every bilinear map on $E\times L$ passes in exactly one way. If $(x_i)$ and $(y_j)$ are bases of $E$ and $L$ over $K$, then the $x_i\otimes y_j$ are a basis of it. [What is a tensor?](/read/dev.lin.tensors.universal.place-for-pairs)
@@ -144,10 +143,6 @@ $$\begin{aligned}\Phi:L\otimes_KL&\to\prod_{g\in G}L,\\a\otimes b&\mapsto\bigl(a
 It is a homomorphism of rings, for $g(bb')=g(b)g(b')$, and it is surjective. It is an isomorphism if and only if $L/K$ is [Galois][^galois].
 
 Here the product is the ring of all families $(c_g)$ of elements of $L$, one for each $g$, with the operations in each coordinate.
-:::
-
-:::aloud
-$\prod_{g\in G}L$ | the product of copies of L, over all g in G
 :::
 
 [^galois]: For a finite extension this means that $L$ has as many automorphisms over $K$ as the degree $[L:K]$. [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)

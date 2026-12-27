@@ -80,11 +80,6 @@ This works because each term can be read in only one way. The value of $s t_1 \c
 
 Now notice something simple. The terms themselves form an algebra $T(X)$. Its keys do nothing but write: the key $s$, applied to the terms $t_1, \dots, t_n$, writes the term $s t_1 \cdots t_n$. Then the rule for the value says
 
-:::aloud
-$T(X)$ | T of X
-$t(a)$ | t at a
-:::
-
 $$\begin{aligned} &\text{value of } s(t_1, \dots, t_n) \\ &= s(\text{value of } t_1, \dots, \text{value of } t_n) . \end{aligned}$$
 
 *To evaluate is a homomorphism.* On the left $s$ writes, and on the right it calculates.
@@ -112,10 +107,6 @@ Give yourself some elements $S$ of an algebra $A$. Which elements can be made fr
 *From inside.* Press keys on elements of $S$, then on the results, and so on. An element is reached if it is the value of some term at elements of $S$.
 
 *From outside.* Take the smallest subalgebra that contains $S$. It is what all subalgebras that contain $S$ have in common.
-
-:::aloud
-$\langle S\rangle$ | S in angle brackets
-:::
 
 The first answer builds, and the second one cuts away. The second is short, but it does not show a single element. For groups and for [vector spaces](/read/dev.lin.spaces.span.what-is-reached) you may know both.
 

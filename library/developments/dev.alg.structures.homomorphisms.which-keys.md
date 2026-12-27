@@ -129,10 +129,6 @@ In particular, for every set $S$ of elements there is a smallest part that conta
 
 Two calculators have the same list of keys, but they work with different sets. A map $f$ carries the elements of one to the other. When does it carry the calculations too?
 
-:::aloud
-$s_A(a_1,\dots,a_n)$ | s in A, of a one up to a n
-:::
-
 It should not matter [whether one presses first and sends the result, or sends first and presses there][^square].
 
 [^square]: ![square]

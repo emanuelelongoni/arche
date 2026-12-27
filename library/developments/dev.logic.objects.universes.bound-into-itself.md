@@ -32,11 +32,6 @@ And there are elements for $\mathbf{0}$, $\mathbf{1}$, $\mathbf{2}$, $\mathsf{N}
 
 One may think of $a$ as a *name*, and of $\operatorname{El}(a)$, "the elements of $a$", as the type with this name. (Functions $A \to B$ and pairs $A \times B$ are the cases of $\prod$ and $\sum$ in which $B(x)$ is always $B$.) Mostly one writes the name and the type in the same way, and so shall we, as long as nothing depends on it.
 
-:::aloud
-$\operatorname{El}(a)$ | the elements of a
-$a : \mathsf{U}$ | a in U
-:::
-
 With a universe, two things become possible. A family over $A$ of types in $\mathsf{U}$ is now simply a function $A \to \mathsf{U}$, and one can define it by recursion. And one can speak of *all* types in $\mathsf{U}$ at once. What is, for example, an element of
 $$\sum_{A : \mathsf{U}} (A \times A \to A) \; ?$$
 A type, together with a way to make one element from any two. So this is the type of all types in $\mathsf{U}$ with an operation.

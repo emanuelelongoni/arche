@@ -45,10 +45,6 @@ This is a [Galois connection](/read/dev.alg.closure.from-relation.who-speaks-wha
 
 For the coffees, $3x \le y$ holds exactly when $x \le \lfloor \frac{y}{3} \rfloor$, where $\lfloor \ \rfloor$ means rounding down. *To divide by $3$ and round down is the best answer to multiplying by $3$.*
 
-:::aloud
-$\lfloor r\rfloor$ | the floor of r
-:::
-
 ::drills answer
 
 ::live alg-closure/coffee
@@ -94,11 +90,6 @@ There is none. $\sqrt2$ is no fraction, and between each fraction below $\sqrt2$
 ## Best answers that you have used already
 
 *Images.* Let $h : X \to Y$ be a map between sets. For $A \subseteq X$ let $h(A)$ be its image, and ask: which is the largest $A$ whose image lies in $B$? It is the inverse image:
-
-:::aloud
-$h(A)$ | h of A
-$h^{-1}(B)$ | h inverse of B
-:::
 
 $$h(A) \subseteq B \quad \text{exactly when} \quad A \subseteq h^{-1}(B) .$$
 

@@ -33,11 +33,6 @@ $$\exists y \; y \cdot y = 1 + 1 .$$
 
 It is read "there is a $y$ with $y \cdot y = 1 + 1$". What is allowed in such a row of signs?
 
-:::aloud
-$\varphi\land\psi$ | phi and psi
-$\varphi\to\psi$ | if phi, then psi
-:::
-
 :::atom logic.sentences.language | A language
 A *language* consists of *function symbols* and *relation symbols*, each with a number of places. A function symbol without places is called a *constant*. Besides there are *variables* $x, y, z, \dots$
 
@@ -107,7 +102,7 @@ With two hours $1 + 1$ has the value $0$, and $0 \cdot 0 = 0$. So it is true. Th
 The same sentence, and three clocks: true, false, true. If a sentence $\varphi$ is true in $M$, one writes $M \models \varphi$, and says that $M$ is a *model* of $\varphi$. So
 
 :::aloud
-$M\models\varphi$ | M is a model of phi
+$M\models\varphi$ | M satisfies phi
 :::
 
 $$\mathbb{R} \models \exists y \; y \cdot y = 1 + 1 , \qquad \text{but not} \qquad \mathbb{Q} \models \exists y \; y \cdot y = 1 + 1 .$$

@@ -31,10 +31,6 @@ The shepherd's numbers are an *image* of ours. The [map][^fold] that sends $0$ t
 
 Now let us say what we mean by a law. In $x + y = y + x$ there are two [terms][^terms], and the claim is that they have the same value, whatever one puts in for the variables.
 
-:::aloud
-$t\approx t'$ | t approx t prime
-:::
-
 [^terms]: A *term* is a formula built from variables and the symbols of the operations. It gets a value in an algebra as soon as each variable has one. [More about terms](/read/dev.alg.laws.unique-reading.open-places).
 
 :::atom alg.universal.variety | Identities

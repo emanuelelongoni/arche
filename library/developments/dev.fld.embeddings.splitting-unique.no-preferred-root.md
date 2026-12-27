@@ -42,10 +42,6 @@ A field is placed inside another by a map that respects calculations.
 An *embedding* of a field $E$ into a field $\Omega$ is a map $\tau:E\to\Omega$ with $\tau(1)=1$, $\tau(u+v)=\tau(u)+\tau(v)$ and $\tau(uv)=\tau(u)\,\tau(v)$ for all $u,v$ in $E$. If $K$ is a field inside both, and $\tau(c)=c$ for every $c$ in $K$, then $\tau$ is an embedding *over* $K$.
 :::
 
-:::aloud
-$\tau:E\to\Omega$ | tau, from E to omega
-:::
-
 Such a map is always [injective][^injective], so $\tau(E)$ is a copy of $E$ inside $\Omega$. If it also reaches every element of $\Omega$, it is an *isomorphism*, and for $\Omega=E$ an *automorphism*.
 
 [^injective]: If $u\ne v$, then $w=u-v$ has an inverse, and $\tau(w)\,\tau(w^{-1})=\tau(1)=1$. So $\tau(w)\ne0$, that is, $\tau(u)\ne\tau(v)$.
@@ -67,10 +63,6 @@ If $f(a)=g(a)$, then $f-g$ vanishes at $a$, so it is a multiple of $m$. Hence it
 So the embeddings of $K(a)$ over $K$ correspond to the roots of $m$ in $\Omega$. Nothing else is to be chosen, since $\tau(f(a))=f(\tau(a))$ for every $f$. And no root is forbidden. For $c=\sqrt[3]2$ the polynomial is $X^3-2$. Hence $\mathbb{Q}(c)$ has three embeddings into $\mathbb{C}$, one into $\mathbb{R}$, and none into $\mathbb{Q}(\sqrt2)$, because a field of degree $3$ does not fit into one of degree $2$.
 
 We shall soon need the same with one change. The field $K$ need not stay where it is, but may itself be carried to $\Omega$ by some embedding $\sigma$. Then the coefficients of the polynomial must be [carried along][^carried]. For a polynomial $f$ over $K$ let $f^\sigma$ be the polynomial with the coefficients $\sigma(c)$ in place of $c$.
-
-:::aloud
-$f^\sigma$ | f to the sigma
-:::
 
 [^carried]: Let $\sigma$ send $\sqrt2$ to $-\sqrt2$. Then $X^2-\sqrt2$ is carried to $X^2+\sqrt2$. A square root of $\sqrt2$ must go to a square root of $-\sqrt2$.
 
@@ -160,11 +152,6 @@ But two of them can be *compared*. Take $\tau$ and $\tau'$ in $I$. Go from $L$ t
   There by $\tau$, back by the inverse of $\tau'$: the automorphism $\sigma=\tau'^{-1}\tau$.
 
 The automorphisms of $L$ over $K$ do form a group, written $\operatorname{Aut}(L/K)$. If one isomorphism $\tau$ is chosen, each of them, $\tau$ included, is $\tau\sigma^{-1}$ for exactly one $\sigma$ in this group.
-
-:::aloud
-$\tau'^{-1}\tau$ | tau prime inverse, tau
-$\operatorname{Aut}(L/K)$ | the automorphisms of L over K
-:::
 
 :::atom grp.actions.torsor | A torsor
 Let a group $G$ act on a set $I$. Then $I$ is a *torsor* under $G$ if $I$ is not empty, and if for all $\tau,\tau'$ in $I$, different or equal, there is exactly one $\sigma$ in $G$ with $\sigma\cdot\tau=\tau'$.

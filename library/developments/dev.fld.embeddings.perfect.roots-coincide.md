@@ -47,11 +47,6 @@ $$f'=c_1+2c_2X+\dots+nc_nX^{n-1},$$
 where $kc$ means $c+c+\dots+c$ with $k$ summands.
 :::
 
-:::aloud
-$f'$ | f prime
-$f'(r)$ | f prime of r
-:::
-
 The rules $(f+g)'=f'+g'$ and $(fg)'=f'g+fg'$ hold too. For powers of $X$ one [checks them][^product] by counting. Every polynomial is a sum of such powers with constant factors, and both sides of the rules respect this.
 
 [^product]: $X^iX^j=X^{i+j}$, and $(i+j)X^{i+j-1}=iX^{i-1}X^j+X^i\,jX^{j-1}$.

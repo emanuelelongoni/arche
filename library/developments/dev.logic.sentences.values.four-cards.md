@@ -48,12 +48,6 @@ In $A \land B \land C$ and in $A \lor B \lor C$ the brackets may be left out, be
 Two formulas are *equivalent*, written $A \equiv B$, if they have the same value whatever the values of the variables are.
 :::
 
-:::aloud
-$p\to q$ | if p, then q
-$\neg p$ | not p
-$A\equiv B$ | A is equivalent to B
-:::
-
 The column of "and" is no surprise. In the column of "or" somebody has decided something: $A \lor B$ is true also if both parts are true. In everyday speech "or" sometimes excludes this case. In mathematics it never does, unless one adds "but not both".
 
 The last column is strange. [If the first part is false, "if … then" is true][^moon], whatever the second part says. Why?

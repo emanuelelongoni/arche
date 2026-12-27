@@ -44,11 +44,6 @@ $$\operatorname{eqv} : (A = B) \to (A \simeq B)$$
 is itself an equivalence.
 :::
 
-:::aloud
-$A\simeq B$ | A equivalent to B
-$\operatorname{eqv}(p)$ | e q v of p
-:::
-
 Let us take this one piece at a time. The first piece is the dictionary. (Why two functions $g$ and $h$? They agree anyhow, for $g \, b = g(f(h \, b)) = h \, b$. But if one asks for one function with both properties, there can be several proofs that the same $f$ is an equivalence, and the third piece would go wrong. With two there is essentially one, if functions with the same values are equal. We only quote this.)
 
 The second piece is new. In [a universe](/read/dev.logic.objects.universes.bound-into-itself) types are elements, and so one can write $A = B$ and ask for proofs. Whoever has such a proof has a dictionary for nothing. If $A$ is equal to $B$, one can carry each element of $A$ over to $B$, and back.

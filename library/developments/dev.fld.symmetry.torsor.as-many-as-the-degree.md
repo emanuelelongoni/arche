@@ -45,11 +45,6 @@ Let $L/K$ be a finite extension and $G=\operatorname{Aut}(L/K)$ the group of its
 
 Let $S$ be the set of the embeddings $x:L\to\Omega$ over $K$, with $\Omega$ large enough. If $g$ is an automorphism and $x$ an embedding, one can first move $L$ in itself and then embed it. This gives a new embedding. We write $g\cdot x=x\circ g^{-1}$, and so $G$ [acts][^inverse] on $S$.
 
-:::aloud
-$g\cdot x$ | g acting on x
-$x\circ g^{-1}$ | x after g inverse
-:::
-
 [^inverse]: With $x\circ g$ instead, $gh$ would act as first $g$, then $h$, in the wrong order. The inverse repairs this.
 
 :::pause
@@ -78,10 +73,6 @@ Here is what the field of $\sqrt[3]2$ lacks. It has three embeddings, but they a
 We now have
 
 $$|G|\;\le\;|S|\;\le\;[L:K] .$$
-
-:::aloud
-$|G|$ | the number of elements of G
-:::
 
 There are two reasons why a field may have too few symmetries, one for each sign $\le$. And we know both of them.
 

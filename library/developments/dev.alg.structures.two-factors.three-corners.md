@@ -33,10 +33,6 @@ The places themselves can calculate. Two places are added by adding their rows a
 
 Nothing here depends on there being only two relations, or on where the maps come from.
 
-:::aloud
-$A/\alpha\times A/\beta$ | A modulo alpha, times A modulo beta
-:::
-
 :::atom alg.structures.product | Maps into a product
 Let $A_i$ be algebras with the same keys, one for each $i$ in some set, and let $C$ be another one. For any homomorphisms $f_i : C \to A_i$ there is exactly one homomorphism $f$ from $C$ to the product of the $A_i$ whose components are the $f_i$.
 
@@ -51,11 +47,6 @@ Back to the table. We want two things of it.
 - **No place is empty.** Take any row and any column. The row is the row of some $a$, and the column is the column of some $c$. We need an element $b$ in the row of $a$ and in the column of $c$. So one goes from $a$ along its row to $b$, and from there along a column to $c$.
 
 Write $\alpha \circ \beta$ for the relation "first [one step][^order] of $\alpha$, then one step of $\beta$".
-
-:::aloud
-$\alpha\cap\beta$ | alpha intersected with beta
-$\alpha\circ\beta$ | alpha and then beta
-:::
 
 [^order]: We read from left to right: $a$ is related to $c$ by $\alpha \circ \beta$ if there is a $b$ with $a \mathrel\alpha b \mathrel\beta c$. For maps one usually reads $g \circ f$ from right to left.
 

@@ -24,8 +24,10 @@ variable (μ : Measure ℂ) [μ.IsAddLeftInvariant]
 private lemma localFinite (h : μ unitSquare < ∞) : IsLocallyFiniteMeasure μ := by
   let p : ℂ := ⟨1/2,1/2⟩
   have hp : unitSquare ∈ 𝓝 p := by
-    exact inter_mem (continuous_re.continuousAt (Ico_mem_nhds (by norm_num [p]) (by norm_num [p])))
-      (continuous_im.continuousAt (Ico_mem_nhds (by norm_num [p]) (by norm_num [p])))
+    have h1 : Ico 0 1 ∈ 𝓝 p.re := Ico_mem_nhds (by norm_num [p]) (by norm_num [p])
+    have h2 : Ico 0 1 ∈ 𝓝 p.im := Ico_mem_nhds (by norm_num [p]) (by norm_num [p])
+    exact inter_mem ((continuous_re.continuousAt (x := p)).preimage_mem_nhds h1)
+      ((continuous_im.continuousAt (x := p)).preimage_mem_nhds h2)
   constructor
   intro z
   refine ⟨(fun y => p-z+y) ⁻¹' unitSquare, ?_, by rw [measure_preimage_add]; exact h⟩

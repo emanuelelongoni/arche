@@ -18,7 +18,7 @@ Opened on 27 December 2026. They are surveys and articles of an encyclopaedia, a
 
 ## On trust
 
-1. The shapes that one gets by gluing the sides of a polygon (classification of surfaces with borders).
+1. The shapes that one gets by gluing the sides of a polygon (classification of surfaces with borders). The text points to chapter 5 of "Two names for one place" (`gluing-spaces`), which proves it.
 2. Two patterns are of the same kind exactly if they have the same bill.
 3. The hyperbolic plane exists and has a triangle for each triple with a price above 2, and the images in its mirrors fit together.
 4. There are finitely many kinds of patterns in each dimension, with the numbers for dimensions 3 and 4.

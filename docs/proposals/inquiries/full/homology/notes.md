@@ -1,0 +1,56 @@
+# Notes on "Around nothing"
+
+Written by Opus 5.6, 27 December 2026.
+
+## Sources
+
+Opened on 27 December 2026. Of the two papers only the page with the abstract was read. The articles of the encyclopaedia are not original sources, and the papers of Betti, Poincaré and Vaughan were not opened.
+
+| Sentence | Source |
+|---|---|
+| Betti 1871, Poincaré 1895 | [Homology (mathematics)](https://en.wikipedia.org/wiki/Homology_(mathematics)) |
+| Poincaré named the numbers after Betti | [Betti number](https://en.wikipedia.org/wiki/Betti_number) |
+| Sensors that do not know where they are, 2007 | de Silva and Ghrist, [Coverage in sensor networks via persistent homology](https://msp.org/agt/2007/7-1/p16.xhtml), abstract |
+| Vaughan about 1977 | [Inscribed square problem](https://en.wikipedia.org/wiki/Inscribed_square_problem) |
+| The shape made of numbers | Björner, [A cell complex in number theory](https://arxiv.org/abs/1101.5704), abstract |
+| The growth of the sum and the Riemann hypothesis | [Mertens function](https://en.wikipedia.org/wiki/Mertens_function) |
+
+The proof about the fence, by the parity of a ray, was worked out for this text. It is not taken from the paper, which uses other conditions.
+
+## On trust
+
+1. The three numbers are the same for any two nets on one shape. The text proves that a finer net has the same numbers.
+2. No method decides for every net whether a thread can be pulled together.
+
+## The twisted band over a table
+
+Chapter 6 is the longest proof. "Two names for one place" derives the rectangle on a curve from a sentence on trust: a bent closed surface in space has two sides. Here nothing is on trust. The steps are: a round that fills outside each of two sets, with a difference that fills outside their common part, fills outside both; an arc leaves no hole outside; outside a closed curve the linking number tells everything; a twisted band gives even numbers, and a thread with the number 2; then fractions show a way that whole numbers forbid. The text uses general position without a word on how to reach it: a tip, a ray, or a thread can be moved a little. It also uses that the linking number of a wild curve is that of a fine chain of segments near it, for which a reason in two sentences is given.
+
+## Theorems
+
+These atoms say something near to a claim of the text. Titles and statements were read, and not compared word by word. Their certificates were not looked at.
+
+| Claim | Atom |
+|---|---|
+| A rim is a round | `top.simplicial.boundary` |
+| The number $p$ | `top.simplicial.components` |
+| The account $V - E + F = p - h + c$ | `top.simplicial.euler` (triangles only, for a field) |
+| The torus has 1, 2, 1 | `top.simplicial.torus` (one net) |
+| The disc and the band, with whole numbers and with fractions | `top.simplicial.projective-plane` (one net) |
+| Two nets on one shape (on trust in the text) | `top.singular.simplicial` (c) |
+| Results that come from heights | `comb.heights.differences`, `comb.heights.loops` |
+| Exchange rates | `x.comb.heights.rates` |
+| The linking number | `top.intersections.linking` (smooth curves, by an integral) |
+| Two blankets | `top.simplicial.mayer-vietoris` |
+
+No atom was found, by a search through names and words, for these: heights and rounds as the two parts of all results; the watched forest; the task of the two walls for closed sets in space; what an arc or a closed curve leaves outside; no twisted band over a table; the bars; the surface of the drilled cube; the shape made of numbers.
+
+## Neighbours
+
+"The price of a turn" and "Two names for one place" count $V - E + F$ on glued polygons. Here the number is taken as known, and the text asks what stands on the other side of the equation. "One is left over" has Sperner's lemma and Brouwer's theorem, so they are not told here. "Rock, paper, scissors" is a problem in "The crossing"; here the game is only named. The readings "Which sign is wrong" and "Around the lamp" are linked in chapter 4.
+
+## Checked, and not
+
+`check.mjs` tests by numbers the counts of the text on nets, the piece-by-piece account, the sensors of the piece, the split of results, the two threads, the shuffles, the bars, the hexagon and the numbers up to 30. A test by numbers proves none of the general statements, and nothing in chapter 6 but the linking number of the picture is tested.
+
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded. A script used every piece at 1100 and 390 pixels and measured that its height does not change. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody has reviewed the mathematics independently.

@@ -524,7 +524,7 @@ So a corner on the border, where $m$ mirrors meet, costs *half* the price of a c
 Fold a tidy pattern with shifts in two directions. The prices $1 - \frac1m$ of the centres inside and half the prices of the corners on the borders add up to $V - E + F$ of the folded paper.
 :::
 
-Now one needs to know which shapes a folded paper can have, and their numbers $V - E + F$. *On trust:* every surface that one gets from a polygon by gluing sides in pairs, while some may stay open, is a ball, with some of the following done to it. The ball has the number $2$.
+Now one needs to know which shapes a folded paper can have, and their numbers $V - E + F$. Every surface that one gets from a polygon by gluing sides in pairs, while some may stay open, is a ball, with some of the following done to it. “Two names for one place” proves this in its fifth chapter. The ball has the number $2$.
 
 - *A border.* Cut out a disc. This takes away $1$.
 - *A twist.* Cut out a disc, and glue each point of the rim to the point opposite. This takes away $1$.

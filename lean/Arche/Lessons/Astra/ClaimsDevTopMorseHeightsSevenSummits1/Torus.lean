@@ -1,4 +1,5 @@
 import Arche.Lessons.Morse.TorusHeights
+import Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Degrees
 
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Torus
@@ -110,7 +111,7 @@ lemma incident {v : V m n} {s : Finset (V m n)} (h : insert v s ∈ (grid m n).f
 lemma pairCases {A : Type} [DecidableEq A] {s : Finset A} {a b : A} (h : s ⊆ {a,b}) :
     s = ∅ ∨ s = {a} ∨ s = {b} ∨ s = {a,b} := by
   by_cases ha : a ∈ s <;> by_cases hb : b ∈ s
-  · right; right; right; exact Subset.antisymm h (by simp [ha,hb])
+  · right; right; right; exact Subset.antisymm h (by simp [insert_subset_iff,ha,hb])
   · right; left; ext x; specialize @h x; simp at *; grind
   · right; right; left; ext x; specialize @h x; simp at *; grind
   · left; ext x; specialize @h x; simp at *; grind
@@ -133,12 +134,53 @@ lemma cycle (hm : 3 ≤ m) (hn : 3 ≤ n) (v : V m n) : IsCycle (grid m n) v 6 (
     · exact ⟨by simp [out], (grid m n).down (triangle v i) (by simp [tri, insert_subset_iff])⟩
     · exact ⟨by simp [out], triangle v i⟩
 
-#check @IsSurface
-#check @Adj
-#check @heights
-#check @dim
-#check @chi
-#check @passes
-#check @Vertex
-#check Set.ncard_univ
-#check finsum_const
+lemma six {W : Type} [Finite W] [d : DecidableEq W] (K : Complex W)
+    (h : IsSurface K) (deg : ∀ v, {w | Adj K v w}.ncard = 6) :
+    Nat.card (Face K 2) = 3 * Nat.card (Face K 1) ∧
+    Nat.card (Face K 3) = 2 * Nat.card (Face K 1) ∧ chi K = 0 ∧
+    ∀ s ∈ K.faces, s.card = 2 → (SurfaceBounds.around K s).ncard = 2 := by
+  let o := LinearOrder.lift' (Finite.equivFin W) (Finite.equivFin W).injective
+  have he : d = o.toDecidableEq := Subsingleton.elim _ _
+  subst d
+  let := Fintype.ofFinite (Vertex K)
+  obtain ⟨a,b⟩ := Degrees.counts h
+  simp_rw [deg] at b
+  rw [finsum_eq_sum_of_fintype,sum_const,card_univ,nsmul_eq_mul,
+    ← Nat.card_eq_fintype_card, Degrees.vertices] at b
+  rw [Nat.cast_id] at b
+  have euler := SurfaceMatching.chiThree (dim h)
+  exact ⟨by omega, by omega, by omega, two h⟩
+
+theorem certificate (hm : 3 ≤ m) (hn : 3 ≤ n) :
+    IsSurface (grid m n) ∧
+    (∀ s ∈ (grid m n).faces, s.card = 2 → (SurfaceBounds.around (grid m n) s).ncard = 2) ∧
+    Nat.card (Face (grid m n) 1) = m*n ∧ Nat.card (Face (grid m n) 2) = 3*m*n ∧
+    Nat.card (Face (grid m n) 3) = 2*m*n ∧
+    (∀ v, {w | Adj (grid m n) v w}.ncard = 6) ∧ chi (grid m n) = 0 ∧
+    ∀ h : V m n → ℝ, Function.Injective h →
+      2 ≤ ∑ᶠ v : Vertex (grid m n), (passes (grid m n) h v.val : ℤ) := by
+  have hK : IsSurface (grid m n) := fun v _ => ⟨6, _, cycle hm hn v⟩
+  have pts (v : V m n) : {v} ∈ (grid m n).faces := ⟨v, .inl (by simp)⟩
+  have deg (v : V m n) : {w | Adj (grid m n) v w}.ncard = 6 := by
+    have eq : {w | Adj (grid m n) v w} = Set.range (nb v) := by
+      ext w
+      simp only [Set.mem_ofPred_eq, adjIff (cycle hm hn v), Set.mem_range, eq_comm]
+    rw [eq, Set.ncard_range_of_injective (cycle hm hn v).2.1, Nat.card_eq_fintype_card, ZMod.card]
+  have count : Nat.card (Face (grid m n) 1) = m*n := by
+    rw [← Degrees.vertices]
+    have e : Vertex (grid m n) ≃ V m n := Equiv.subtypeUnivEquiv pts
+    rw [Nat.card_congr e]
+    simp [V,Nat.card_eq_fintype_card,ZMod.card]
+  obtain ⟨a,b,c,d⟩ := six _ hK deg
+  refine ⟨hK,d,count,by rw [a,count,mul_assoc],by rw [b,count,mul_assoc],deg,c,?_⟩
+  intro h inj
+  obtain ⟨x,-,hx⟩ := exists_min_image univ h univ_nonempty
+  obtain ⟨y,-,hy⟩ := exists_max_image univ h univ_nonempty
+  have p : 0 < {v : Vertex (grid m n) | Pit (grid m n) h v.val}.ncard :=
+    (Set.ncard_pos (Set.toFinite _)).mpr ⟨⟨x,pts x⟩, fun w hw => (hx w (mem_univ _)).lt_of_ne (inj.ne hw.1)⟩
+  have q : 0 < {v : Vertex (grid m n) | Peak (grid m n) h v.val}.ncard :=
+    (Set.ncard_pos (Set.toFinite _)).mpr ⟨⟨y,pts y⟩, fun w hw => (hy w (mem_univ _)).lt_of_ne (inj.ne hw.1.symm)⟩
+  have eq := ((heights _ h (fun _ _ _ _ he => inj he)).2 hK).2.2
+  omega
+
+end Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Torus

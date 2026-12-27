@@ -93,7 +93,7 @@ lemma uniquePit [Nonempty V] (L : Space →ₗ[ℝ] ℝ) (inj : Function.Injecti
           have empty : ({v j.val} : Set Space) ∩ t = ∅ := by simp [h]
           have imp := K.inter_subset_convexHull single ht
             (a := v j.val) ⟨by simp,bad⟩
-          simp [empty,h] at imp
+          simp [empty] at imp
         filter_upwards [(t.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed.isOpen_compl.mem_nhds out]
           with z hz using fun k => (hz k).elim
       filter_upwards [avoid] with z hz h
@@ -105,13 +105,40 @@ lemma uniquePit [Nonempty V] (L : Space →ₗ[ℝ] ℝ) (inj : Function.Injecti
       refine convexHull_min ?_ (convex_halfSpace_ge L.isLinear (L (v j.val))) hz'
       intro w hw
       obtain ⟨k,hk,rfl⟩ := Finset.mem_map.mp hw
+      change L (v j.val) ≤ L (v k)
       by_cases e : j.val = k
-      · rw [e]; exact le_rfl
-      exact (hj k ⟨e,A.down hu (by simp [jmem,hk])⟩).le
+      · rw [e]
+      exact (hj k ⟨e,A.down hu (Finset.insert_subset jmem (Finset.singleton_subset_iff.mpr hk))⟩).le
     exact Set.mem_singleton_iff.mpr (Subtype.ext (inj (le_antisymm
       (globalMin cv cl L (corn _) (inP _) up near _ (inP i)) (mi _ (mem_univ j.val)))))
   · intro h
     rw [Set.mem_singleton_iff.mp h]
     exact pit
+
+include s faces corn surf allV in
+theorem certificate [Nonempty V] (L : Space →ₗ[ℝ] ℝ) (inj : Function.Injective (L ∘ v)) :
+    {i : Vertex A | Pit A (L ∘ v) i.val}.ncard = 1 ∧
+    {i : Vertex A | Peak A (L ∘ v) i.val}.ncard = 1 ∧
+    (∀ i, ¬ Pit A (L ∘ v) i → ¬ Peak A (L ∘ v) i → parts A (L ∘ v) i = 1) ∧
+    (Nat.card (Face A 1) : ℤ) - Nat.card (Face A 2) + Nat.card (Face A 3) = 2 := by
+  classical
+  have lo := uniquePit s v faces corn surf allV L inj
+  have hi : {i : Vertex A | Peak A (L ∘ v) i.val}.ncard = 1 := by
+    have neg : Function.Injective ((-L) ∘ v) := by
+      intro i j h
+      apply inj
+      simpa using h
+    simpa [Peak,Pit,Function.comp] using uniquePit s v faces corn surf allV (-L) neg
+  have e := Euler.count s v faces
+  refine ⟨lo,hi,?_,(SurfaceMatching.chiThree (TorusHeights.dim surf)).symm.trans e⟩
+  obtain ⟨_,p,q⟩ := (heights A (L ∘ v) (fun _ _ _ _ h => inj h)).2 surf
+  let := Fintype.ofFinite (Vertex A)
+  rw [lo,hi,e,finsum_eq_sum_of_fintype] at q
+  intro i a b
+  have le := Finset.single_le_sum (f := fun j : Vertex A => (passes A (L ∘ v) j.val : ℤ))
+    (fun j _ => Int.natCast_nonneg _) (Finset.mem_univ (⟨i,allV i⟩ : Vertex A))
+  dsimp at le
+  obtain ⟨one,eq⟩ := p i (allV i) a b
+  omega
 
 end Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Ball

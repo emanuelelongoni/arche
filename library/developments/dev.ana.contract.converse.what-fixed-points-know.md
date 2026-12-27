@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-do-fixed-points-know" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.contract.converse.what-fixed-points-know/checks/
 mathematics: dev.ana.contract.converse.what-fixed-points-know/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -26,6 +27,8 @@ That was the whole proof. Now let every point of a space be a chair. For a [cont
 [^recall]: A map $T$ of a metric space to itself with $d(Tx, Ty) \le q\,d(x, y)$ for all $x$ and $y$, where $q < 1$ is one number for all pairs. If the space is *complete*, which means that every sequence converges in it whose terms, from some place on, are *all* as close to each other as you like (a Cauchy sequence), and not empty, then [there is exactly one $p$ with $Tp = p$](/read/dev.ana.contract.banach.repeating-a-step).
 
 ::drills chairs
+
+::live ana-contract/chairs
 
 :::write guess line
 What could a space have, so that every map of it to itself that brings any two different points closer leaves some point alone? Guess in one line.
@@ -157,6 +160,10 @@ It sends $(0, 1)$ to $(10, 0)$, so it is far from a contraction. But do it twice
 [^tilt]: ![tilt]
   The walk from $(0, 1)$ goes far out, to $(10, 0)$. But every two steps halve the distance from the origin. (The two axes have different scales.)
 
+:::aloud
+$T^n$ | T to the n
+:::
+
 :::pause
 Let $T^n$ be a contraction of a complete space that is not empty, and let $p$ be its only fixed point. What does $T^n$ do with the point $Tp$?
 +++
@@ -166,6 +173,8 @@ $T^n(Tp) = T(T^np) = Tp$, for both are $n + 1$ steps from $p$. So $Tp$ is a fixe
 :::atom ana.contract.power | It is enough in the end
 Let $X$ be a complete metric space that is not empty, and let $T : X \to X$ be any map. If $T^n$ is a contraction for some $n \ge 1$, then $T$ has exactly one fixed point.
 :::
+
+::live ana-contract/two-steps
 
 (What $T$ leaves alone, $T^n$ leaves alone, so there is no second one.) To see that $T$ leaves $p$ alone, we used only that $T^n$ has no other fixed point, and that $T$ and $T^n$ may be done in either order. Let us keep only that. Suppose that $S$ has exactly one fixed point $p$, and that some map $U$ satisfies $U(Sx) = S(Ux)$ for all $x$. Then $S(Up) = U(Sp) = Up$, and so $Up = p$.
 

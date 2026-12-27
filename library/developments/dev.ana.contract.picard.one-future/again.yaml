@@ -1,0 +1,55 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A law as a step'
+  ask: >-
+    How does one turn a law $x' = F(x)$ with $x(0) = p$, where $F$ is continuous, into a step whose fixed points
+    are the true films?
+  say: >-
+    Integrate: a film is true and begins at $p$ exactly if $x(t) = p + \int_0^t F(x(s))\,ds$ for all $t$. Read the
+    right side as an instruction. Take any film, look up the speeds that the law gives for its pictures, and run
+    with them from $p$. The true films from $p$ are those that this correction leaves alone.
+- part: 'Two wrong films'
+  ask: >-
+    One correction may bring two films farther apart. Why is this no harm if the law is tame, $|F(p) - F(q)| \le
+    L|p - q|$ for all states?
+  say: >-
+    Corrected films begin together, so at the beginning they are very close, and the next correction makes use of
+    this. After $k$ corrections they are at most $\frac{(Lt)^k}{k!}$ times as far apart as before. The factorial
+    wins against every power, so many corrections together are a contraction, however long the time is.
+- part: 'The space of films'
+  ask: >-
+    Why is nothing missing in the space of films, with the largest distance of pictures at the same time as
+    distance?
+  say: >-
+    If films settle in this distance, their pictures converge at each time, and as fast at all times together. So
+    the limit is close to one of the films everywhere, and a film has no jump. By way of this film one sees that
+    the limit has no jump either.
+- part: 'If the law is not so tame'
+  ask: >-
+    What can go wrong if the law is not tame for all states together, or is only continuous?
+  say: >-
+    For $x' = x^2$ with $x(0) = 1$ the film grows beyond every bound before the time $1$. So one can be sure of a
+    film only as long as it cannot leave a ball in which the law is tame. If the speed is only continuous, there
+    is still a film for a short time, but there may be many: an empty bucket, seen backwards, may begin to fill at
+    any moment.
+- part: 'How far do two films part?'
+  ask: >-
+    Two true films of a tame law with the number $L$ begin at a small distance $A$. How far apart can they be at
+    the time $t \ge 0$, and how close?
+  say: >-
+    At most $A e^{Lt}$: put the bound for the distance into itself again and again, and the series of $e^{Lt}$
+    appears. Played backwards, the same bound says that they are at least $A e^{-Lt}$ apart. So different true
+    films are never in the same state at the same time.
+- part: 'What is a state?'
+  ask: >-
+    The place of a weight on a spring does not fix its future. Does this contradict the theorem that there is one
+    future?
+  say: >-
+    No, the place alone is not the whole state. The place and the speed together obey a tame law, and they fix the
+    future. A state is whatever one must know so that the future is fixed.
+- part: 'Time moves the states'
+  ask: >-
+    A tame law does not mention the clock. Why is it the same to follow a state for the time $s + t$, or for $s$
+    and then for $t$?
+  say: >-
+    Begin to watch the film only at the time $s$. What one sees obeys the same law and begins at the state reached
+    then. There is only one true film from this state, so it is this one.

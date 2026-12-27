@@ -1,0 +1,48 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A picture is a point'
+  ask: >-
+    Why does the copier forget what one gave it, and why is there a picture that it leaves alone?
+  say: >-
+    A round halves the distance of any two pictures, and so two different pictures cannot both be left alone.
+    Begin with the black sheet: after each round the ink lies inside the ink of the round before. What all these
+    sheets have in common is not empty, because they are closed and bounded, and a round does not change it. A
+    picture must not be empty: a blank sheet stays blank.
+- part: 'Undoing a lens'
+  ask: >-
+    To undo $f$ one writes $f(p) = y$ as $p = y + \varphi(p)$, where $\varphi$ has a factor $q < 1$ on a ball.
+    What else must one check before one walks?
+  say: >-
+    That there is room, for the step is defined only on the ball. If the space is complete, the ball is closed
+    with the radius $r$, and the first step from its middle is at most $(1 - q)r$ long, then the step does not
+    lead out of the ball. So it leaves exactly one point of the ball alone.
+- part: 'Without an edge'
+  ask: >-
+    Why can the matrix $1 - C$ be inverted if $C$ makes every vector shorter by one factor $q < 1$?
+  say: >-
+    The equation $(1 - C)p = y$ says $p = y + Cp$. The right side is a step with the factor $q$, and it is defined
+    everywhere, so there is exactly one solution. The walk from $0$ gives $y + Cy + C^2y + \cdots$, as in the sum
+    $1 + c + c^2 + \cdots$ for a number.
+- part: 'Every smooth map is nearly linear'
+  ask: >-
+    What does the inverse function theorem say, and which step finds the point $p$ with $f(p) = y$?
+  say: >-
+    If $f$ is continuously differentiable on an open part of $\mathbb R^n$ and $Df(a)$ is invertible, then $f$ can
+    be undone near $a$, and the inverse is continuously differentiable. The step adds $Df(a)^{-1}(y - f(p))$ to
+    the guess $p$. Near $a$ it has the factor $\frac12$, because its derivative is $0$ at $a$ and continuous, and
+    for $y$ close to $f(a)$ there is room.
+- part: 'Near can mean something else'
+  ask: >-
+    A polynomial with whole coefficients has a value at $a$ that is divisible by the prime number $\ell$, and its
+    slope at $a$ is not. Why is there a root modulo every power of $\ell$ near $a$?
+  say: >-
+    Call two whole numbers close if their difference can be divided by $\ell$ many times. The step $x - u f(x)$,
+    where $u f'(a)$ has the remainder $1$, has the factor $\frac1\ell$ on the numbers with the remainder of $a$,
+    and it does not leave them. Modulo $\ell^n$ there are finitely many remainders, so nothing is missing, and the
+    walk stands still at the only root there.
+- part: 'An equation you have not seen'
+  ask: >-
+    Which questions does one ask to bring an equation $x = T(x)$ under the theorem?
+  say: >-
+    What is a point, what is the distance, what is the step, and what is its factor? Is there one factor below $1$
+    for all pairs? Does the step lead out of the space, and is anything missing in it? For $f(x) = s(x) + \frac12
+    f(2x)$ the points are continuous functions with $f(x + 1) = f(x)$, and the distance is the largest gap.

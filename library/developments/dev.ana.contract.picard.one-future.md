@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-law-change-fix-future" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.contract.picard.one-future/checks/
 mathematics: dev.ana.contract.picard.one-future/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -34,11 +35,19 @@ Let a *state* be a point $p$ of the line, of the plane or of $\mathbb R^n$. A *l
 
 $$x'(t) = F(x(t)) .$$
 
+:::aloud
+$x'(t) = F(x(t))$ | x prime of t equals F of x of t
+:::
+
 We are given the first picture $x(0) = p$, and we look for a true film. The unknown stands on both sides, and one of them has a derivative. So let us [add up the speeds][^integral] from the beginning to the time $t$. Then a film $x$ is true and begins at $p$ exactly if, for all $t$,
 
 $$x(t) = p + \int_0^t F(x(s))\,ds .$$
 
 [^integral]: The integral of the rate of change is the change, and the derivative of $\int_0^t g(s)\,ds$ is $g(t)$ if $g$ is continuous. For states in the plane or in $\mathbb R^n$ this is done for each coordinate. And $\left|\int g\,\right| \le \int |g|$: a detour is never shorter.
+
+:::aloud
+$\int_0^t F(x(s))\,ds$ | the integral from zero to t of F of x of s, d s
+:::
 
 Read this as an instruction. Take *any* film $x$, true or not. Look up the speeds that the law gives for its pictures, and run with these speeds from $p$. This gives a new film $Sx$. The true films from $p$ are those that this correction leaves alone: $Sx = x$. We have turned a law into a step, and we know [something about steps][^banach].
 
@@ -64,6 +73,10 @@ Each correction multiplies by $L$ and integrates once more. After three we have 
 $$\frac{(Lt)^k}{k!}\,D .$$
 :::
 
+:::aloud
+$k!$ | k factorial
+:::
+
 And [$k!$ wins against the powers of every fixed number][^hump]. However long the time $T$ and however large $L$, some number of corrections *together* is a contraction. This [is enough][^power] for exactly one fixed point, if the space of films has no holes.
 
 [^power]: Let $S^k$, which is $k$ corrections together, leave only $x$ alone. Then $S^k(Sx) = S(S^kx) = Sx$, so $S^k$ leaves $Sx$ alone too, and $Sx = x$. And what $S$ leaves alone, $S^k$ leaves alone too, so there is no other. See [what fixed points know](/read/dev.ana.contract.converse.what-fixed-points-know).
@@ -72,6 +85,8 @@ And [$k!$ wins against the powers of every fixed number][^hump]. However long th
   $\frac{10^k}{k!}$ for $k = 0, 1, 2, \dots$ It grows to more than $2700$ before it falls. From $k = 25$ on it is less than $1$. In general, once $k$ is larger than $2LT$, each new factor $\frac{LT}k$ at least halves the term.
 
 ::drills step
+
+::live ana-contract/correct-film
 
 ## The space of films
 
@@ -160,6 +175,8 @@ Played backwards, the bound also says how close two true films can come: at a la
 
 ::drills part
 
+::live ana-contract/two-films
+
 ::proofs one-estimate
 
 In all three arguments the unknown stands on both sides of an equation or an inequality, and is put into itself again and again. Each time one integrates, and each time the factorial gets a new factor. That there is *at most* one true film needs nothing else, not even that the space of films is complete. That there *is* one does.
@@ -184,6 +201,10 @@ The speed of the pair $(x, v)$ is $(v, -x)$, and this law is tame, with $L = 1$.
 Let a law on $\mathbb R^n$ be tame, and let it not mention the clock. Follow each state $p$ for the time $t$, and call the state at which one arrives $\Phi_t(p)$. For negative $t$, follow it back. Two things are clear: $\Phi_0(p) = p$, and
 
 $$\Phi_{s + t}(p) = \Phi_t(\Phi_s(p)) .$$
+
+:::aloud
+$\Phi_t(p)$ | phi t of p
+:::
 
 :::pause
 Why is this clear?

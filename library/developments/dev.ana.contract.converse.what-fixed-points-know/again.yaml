@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Somebody moves least'
+  ask: >-
+    A map brings any two different points closer. Why does it leave a point alone if the space is compact and not
+    empty?
+  say: >-
+    If a point moves, its image moves less. So a point that moves least does not move at all. The length of the
+    move changes little between close points, and in a compact space points whose moves tend to the greatest lower
+    bound have a subsequence that converges. At its limit the move is the least. On the numbers $x \ge 1$ the map
+    $x + \frac1x$ has no least move.
+- part: 'Two proofs with one root'
+  ask: >-
+    In which way do the proof for contractions of complete spaces and the proof for compact spaces share an idea,
+    and where do they part?
+  say: >-
+    Both use that the image of a point that moves, moves less. With one factor $q < 1$ the moves along a walk
+    shrink below every bound, and points that hardly move are close together, so the walk settles by itself.
+    Without a common factor nothing tells us this, and the compact space must pick out a convergent subsequence.
+    What the map does not give, the space gives.
+- part: 'The converse'
+  ask: >-
+    A metric space is not complete. How does one find a contraction of a closed subset, not empty, that leaves no
+    point alone?
+  say: >-
+    Take a Cauchy sequence of different points without a limit. The set of its terms is closed. Send each term so
+    far ahead that all later images are much closer together than the term is to its nearest neighbour. This is a
+    contraction, and everybody has jumped ahead. So completeness is exactly what contractions of all closed
+    subsets need.
+- part: 'If the first step is not good'
+  ask: >-
+    Some power $T^n$ of a map of a complete space, not empty, is a contraction. Why does $T$ itself have exactly
+    one fixed point?
+  say: >-
+    Let $p$ be the only fixed point of $T^n$. Then $T^n(Tp) = T(T^np) = Tp$, so $Tp$ is a fixed point of $T^n$
+    too, and hence $Tp = p$. What $T$ leaves alone, $T^n$ leaves alone, so there is no other. In the same way
+    every symmetry of an equation with exactly one solution leaves the solution alone.

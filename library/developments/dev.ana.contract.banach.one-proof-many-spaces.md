@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-theorems-one-contraction" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.contract.banach.one-proof-many-spaces/checks/
 mathematics: dev.ana.contract.banach.one-proof-many-spaces/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -65,9 +66,15 @@ $K$ lies in each sheet, so $T(K)$ lies in each sheet from the second on. So $T(K
 Now let $x$ be in $K$. Each sheet $T^{n+1}(Q)$ consists of three copies of $T^n(Q)$. One of the three copies contains $x$ for infinitely many $n$, and hence for all $n$, since the sheets shrink. Go back from $x$ to the point of which it is the copy. This point lies in $T^n(Q)$ for all $n$, so it lies in $K$. And $x$ is its copy.
 :::
 
+::live ana-contract/machine
+
 Nothing depends on the number three, or on halving. The maps need not even keep the shape.
 
 > Let $S_1, \dots, S_m$ be maps of the plane to itself, with $m \ge 1$ and one $q < 1$ such that $|S_i(x) - S_i(y)| \le q\,|x - y|$ for all $x$, $y$ and $i$. Then there is exactly one picture $K$ with $K = S_1(K) \cup \cdots \cup S_m(K)$. From every picture the walk comes as close to $K$ as you like.
+
+:::aloud
+$S_1(K) \cup \cdots \cup S_m(K)$ | the union of S one of K, and so on, up to S m of K
+:::
 
 (Instead of the sheet take a disc round $0$ whose radius $R$ is so large that $|S_i(0)| \le (1 - q)R$ for all $i$. Then $|S_i(x)| \le qR + (1 - q)R = R$ for all $x$ in the disc: all the maps keep us in it. And if several points of a sheet go to $x$, they form closed sets inside each other, which again have a point in common.)
 
@@ -112,6 +119,8 @@ For the lens let $a = 0$ and $r = 1$. The first step goes from $0$ to $y$. So fo
 
 (The condition is cautious. The lens sends the edge of the disc to $|y| = \tfrac89$. And for each $y$ up to there the walk has room: $|T(p)| \le \tfrac89 + \tfrac19 = 1$.)
 
+::live ana-contract/undo-lens
+
 ## Without an edge
 
 What have we used? That there was room, and that $f$ is *the identity minus something with a factor below $1$*. The simplest case is a matrix. Let $C$ be a square matrix with $|Cp| \le q\,|p|$ for all $p$, and $q < 1$. We write $1$ for the identity matrix. Which $p$ has $(1 - C)\,p = y$? As before, $p = y + Cp$. The step is defined for all points of $\mathbb R^n$, so there is room enough, and there is exactly one solution. Walk to it from $0$:
@@ -123,6 +132,10 @@ You have seen this with a number in the place of the matrix: $\frac1{1 - c} = 1 
 :::atom lin.positive.neumann | Inverting a matrix near the identity
 Let $\|\cdot\|$ be a norm on the complex $n$ by $n$ matrices with $\|AB\| \le \|A\|\,\|B\|$ for all $A$ and $B$. If $\|C\| < 1$, then $1 - C$ is invertible, the series $1 + C + C^2 + \cdots$ converges, and
 $$(1 - C)^{-1} = \sum_{k=0}^\infty C^k .$$
+:::
+
+:::aloud
+$\|C\|$ | the norm of C
 :::
 
 (Let $\|C\|$ be the smallest $q$ with $|Cp| \le q\,|p|$ for all $p$ in $\mathbb C^n$. This is such a norm. For another norm take matrices as points, and the step $X \mapsto 1 + CX$. Its factor is $\|C\|$.)
@@ -156,6 +169,10 @@ It leaves $p$ alone exactly if $f(p) = y$. What do two guesses do? The derivativ
 
 :::atom ana.contract.inverse-function | The inverse function theorem
 Let $U$ be an open subset of $\mathbb R^n$, with $n \ge 1$, let $f : U \to \mathbb R^n$ be continuously differentiable, and let $a$ be a point of $U$ at which $Df(a)$ is invertible. There are open sets $W$ in $U$ with $a \in W$, and $V$ with $f(a) \in V$, such that $f$ maps $W$ bijectively onto $V$. The inverse map $g : V \to W$ is continuously differentiable, and $Dg(f(x)) = Df(x)^{-1}$ for all $x$ in $W$.
+:::
+
+:::aloud
+$Df(a)$ | D f of a, or: the derivative of f at a
 :::
 
 Our walk gives $V$, $W$ and $g$. Let $V$ consist of the $y$ with $|A^{-1}(y - f(a))| < \tfrac r2$. For such $y$ the solution $p$ lies inside the ball and not on its edge, by the same estimate. Let $W$ consist of the points inside the ball that $f$ sends into $V$. Both are open, because $f$ and $A^{-1}$ are continuous. And $Df(x)$ is invertible in the whole ball, because $A^{-1}Df(x)$ is the identity minus something that is at most $\tfrac12$.
@@ -196,6 +213,10 @@ And is something missing? Look only at remainders modulo $7^n$. There are finite
 
 > Let $f$ be a polynomial with whole coefficients, $\ell$ a prime number and $a$ a whole number. Let $f(a)$ be divisible by $\ell$ and $f'(a)$ not. Then for each $n \ge 1$ there is modulo $\ell^n$ exactly one remainder $x$ with $f(x) \equiv 0$ that agrees with $a$ modulo $\ell$.
 
+:::aloud
+$f(x) \equiv 0$ | f of x is congruent to zero
+:::
+
 (Choose $u$ with $u\,f'(a) \equiv 1$ modulo $\ell$. The step is $T(x) = x - u\,f(x)$.) You know this theorem from Newton's method, which doubles the number of good digits in each step. The walk with one fixed slope is sure of only one digit each time. But it is the *same walk* as the one in $\mathbb R^n$. [Three ways to improve a root](/atom/nt.padic.hensel.comparison) compares them.
 
 ::drills digit
@@ -229,6 +250,8 @@ Nothing is missing, each time for a reason of its own: closed sheets lie inside 
   Three steps from $0$, and the function to which they lead.
 
 ::drills fit
+
+::live ana-contract/mountain
 
 ::proofs what-is-used
 

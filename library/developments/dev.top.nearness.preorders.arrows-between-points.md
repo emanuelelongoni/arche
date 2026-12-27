@@ -5,6 +5,7 @@ status: draft
 commission: the tangent "what-is-a-finite-space" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.preorders.arrows-between-points/checks/
 mathematics: dev.top.nearness.preorders.arrows-between-points/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -36,6 +37,11 @@ So there is a condition. If $y$ is in $U_x$, then $U_y \subseteq U_x$. Let us wr
 
 For the second, let an open set contain $x$. Then it contains $y$, and therefore $z$.
 
+:::aloud
+$x \le y$ | x is less than or equal to y
+$U_x$ | U x
+:::
+
 :::atom cat.examples.monotone-maps | Preorders
 A relation with these two laws is called a *preorder*.
 :::
@@ -65,6 +71,8 @@ For the first part we have to check two round trips.
 
 *From a preorder and back.* Suppose that $x \le y$. Then each set that goes up and contains $x$ contains $y$. Conversely, suppose that every set that goes up and contains $x$ contains $y$. One such set is the set of all $z$ with $x \le z$. It goes up, by the second law, and it contains $x$, by the first. So $y$ is in it, and $x \le y$. We have found the old relation again. Each law was used once, in exactly one place.
 
+::live top-nearness/own-space
+
 ::drills arrows
 
 ## Continuous means monotone
@@ -78,6 +86,8 @@ Let $V$ be open in $Y$, and let $f(x)$ be in $V$. If $x \le y$, then $f(x) \le f
 :::
 
 So with finite spaces a question on open sets can always be turned into a question on arrows. Limits, too. A sequence converges to $x$ if each open set around $x$ contains all its terms from some place on. So a sequence that always stays at the point $y$ converges to $x$ [if and only if $x \le y$][^touch]. A sequence in a finite space can have several limits.
+
+::live top-nearness/own-space show=limits
 
 [^touch]: One also says that $x$ *touches* the set $\lbrace y \rbrace$: each open set around $x$ contains $y$. The points that touch $\lbrace y \rbrace$ are those below $y$. Closed sets, the complements of open sets, go down. [Which points does a set touch?](/read/dev.top.nearness.touching.from-outside)
 
@@ -107,6 +117,8 @@ Together these are $1 + 6 + 3 + 3 + 6 = 19$.
 *One class.* Here every point is $\le$ every other. There is $1$ way, and only the empty set and the whole are open.
 
 So there are $19 + 9 + 1 = 29$ topologies on three points, in nine shapes if we forget the names of the points. The sets with $4$, $5$ and $6$ points have $355$, $6942$ and $209527$ topologies, and nobody knows a simple formula.
+
+::live top-nearness/own-space show=count
 
 ::drills count
 

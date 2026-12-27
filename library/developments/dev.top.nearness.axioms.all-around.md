@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-surrounds-a-point" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.axioms.all-around/checks/
 mathematics: dev.top.nearness.axioms.all-around/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -43,6 +44,11 @@ A neighbourhood [need not be open][^blob]. On the line, all $t$ with $-1 \le t \
   $N$ is a neighbourhood of $x$, because an open set $U$ around $x$ has room in it. It is not a neighbourhood of $y$, on its rim.
 
 An open set is a neighbourhood of each of its points: take the set itself for $U$. And the converse holds. If $N$ is a neighbourhood of each of its points, then each point has an open set around it inside $N$, and $N$ is the union of all these. So the open sets are exactly those that [lie all around each of their points][^flower]. We used the same recipe for the pixels, but there we had only declared which sets are to lie all around.
+
+:::aloud
+$x \in U \subseteq N$ | x is in U, and U is contained in N
+$\lbrace 2, 3, 4 \rbrace$ | the set with the elements two, three, four
+:::
 
 [^flower]: A picture for this: a point of an open set is never on its edge. Whichever point one takes, the set goes on a little on all sides.
 
@@ -97,6 +103,8 @@ It contains $x$, and it lies in $N$ by the first rule. [Is it open?][^core] Let 
 
 And why is there only one such topology? Because the neighbourhoods tell which sets are open.
 
+::live top-nearness/own-strip
+
 ::drills rules
 
 :::note
@@ -106,6 +114,11 @@ And why is there only one such topology? Because the neighbourhoods tell which s
 ## Where the room comes from
 
 On the line the fourth rule was plain to see. Let us look at any set with [a distance][^distance] $d$. As before, a set is around $x$ if it contains the ball $B(x, r)$, that is, all points $y$ with $d(y, x) < r$, for some $r > 0$. The first two rules are clear, and for the third one takes the smaller of the two radii. Why does the fourth rule hold?
+
+:::aloud
+$B(x, r)$ | the ball around x with radius r
+$d(x, y)$ | the distance from x to y
+:::
 
 [^distance]: Numbers $d(x, y) \ge 0$, with $d(x, y) = 0$ exactly if $x = y$, with $d(x, y) = d(y, x)$, and with the *triangle inequality* $d(x, z) \le d(x, y) + d(y, z)$.
 

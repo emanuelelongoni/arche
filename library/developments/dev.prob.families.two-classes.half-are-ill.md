@@ -50,7 +50,7 @@ And what is multiplied by the same number everywhere has the same quotients:
 
 $$\frac{60}{30} : \frac{40}{70} = \frac72 , \qquad \frac{60}{299970} : \frac{40}{699930} = \frac72 .$$
 
-*The quotient of the odds is the same in the study and in the country.* It says that the odds of being ill are $3.5$ times as large among the persons with dust as among the others. (Here the two are exactly equal, since we have supposed that the study shows the shares of the country exactly. A hundred healthy persons drawn at random show them only nearly.)
+*The quotient of the odds is the same in the study and in the country.* It says that the odds of being ill are $3.5$ times as large among the persons with dust as among the others. (Here the two are exactly equal, since we have supposed that the study shows the shares of the country exactly. The share in a random sample of a hundred healthy persons estimates the share in the country, and can differ from it.)
 
 For a rare illness this is good news also for chances, since odds and chances are nearly the same if both are tiny. That is why the quotient of the chances in the country was about $3.5$.
 
@@ -98,7 +98,7 @@ Let the densities in the two classes be $e^{\eta_1 \cdot T(x) - A(\eta_1)}$ and 
 (b) If only a part of all individuals enters a study, one of the class $c$ with the chance $s_c > 0$, whatever $x$ is, then in the study the same holds with the same $b$, and with $a + \ln\frac{s_1}{s_0}$ in place of $a$.
 :::
 
-So the law of the observations in a study with chosen proportions determines $b$, as long as different pairs $a, b$ give different chances for a set of values $x$ that has itself a positive chance. (If $T$ is constant, they do not.) It cannot find $a$, unless it knows $\frac{s_1}{s_0}$. In the picture the wrong proportions *shift the curve to the side*. The slope $b$ of the logarithm of the odds depends only on how different the two groups are.
+So the joint law of class and observation in a study with chosen proportions determines $b$, and also the shifted number in place of $a$, as long as different pairs $a, b$ give different chances for a set of values $x$ that has itself a positive chance. (If $T$ is constant, they do not.) It cannot find $a$, unless it knows $\frac{s_1}{s_0}$. In the picture the wrong proportions *shift the curve to the side*. The slope $b$ of the logarithm of the odds depends only on how different the two groups are.
 
 If one knows from somewhere else how common the illness is, one can shift the curve back.
 
@@ -116,7 +116,7 @@ No. Then only $15$ of the $30$ healthy persons with dust say so, and $85$ say no
 
 The same happens if healthy persons are asked at the gate of a factory, where many work in the dust. And one more thing must be said. Even a correct quotient of odds shows only that two things *go together*. Perhaps the dust makes ill. Perhaps the people who work in the dust also smoke more, and the smoke makes ill. The table cannot tell the difference.
 
-*A choice by class can be repaired by one factor for all odds.* If the choice depends on the observation too, this works only if the quotient of the two chances to be chosen, for the ill and for the healthy, is the same for every observation. Otherwise one needs a factor of its own for each observation, and one has to know it.
+*A choice by class can be repaired by one factor for all odds.* If the choice depends on the observation too, this works only if both chances to be chosen are positive, for the ill and for the healthy, and their quotient is the same for every observation, up to observations that have together the chance $0$. Otherwise one needs a factor of its own for each observation, and one has to know it.
 
 :::write whole-proof proof | What selection does to the odds
 A person belongs to the class $C = 1$ with the chance $\pi$ and otherwise to $C = 0$, where $0 < \pi < 1$. The observation $X$ has finitely many values, with positive chances $p_1(x)$ and $p_0(x)$ in the two classes. A person with the class $c$ and the observation $x$ enters the study with the chance $s(c, x) > 0$. Prove without looking back:
@@ -148,7 +148,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Choosing by class multiplies all odds by one number. Quotients of odds survive. If the two classes are chosen with different chances, each chance strictly between $0$ and $1$ changes.
 - For odds the rule of Bayes is a product, and for their logarithm it is a sum.
 - If both classes have laws from one exponential family, the logarithm of the odds is $a + b \cdot T(x)$, affine in the summary $T(x)$, and the chance is $\sigma$ of this.
-- The law of the study determines $b$, if different pairs $a, b$ give different laws. The shift $a$ contains how common the class is, and this was chosen by the study.
+- The joint law of class and observation in the study determines $b$, if different pairs $a, b$ give different joint laws. It does not determine the $a$ of the whole population. The study shows $a + \ln\frac{s_1}{s_0}$, and this contains how the persons were chosen.
 :::
 
 ## Problems

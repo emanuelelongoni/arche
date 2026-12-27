@@ -44,8 +44,7 @@ piles:
     - 3/16
     - 8/3
     explanation: The exposed are $20$ ill and $40$ healthy persons, with the odds $\frac12$. The others are $30$ ill and
-      $160$ healthy persons, with the odds $\frac{3}{16}$. The quotient is $\frac12 \cdot \frac{16}{3} = \frac83$. Only
-      this last number is also an estimate for everybody, if within each of the two classes the choice had nothing to do with the exposure.
+      $160$ healthy persons, with the odds $\frac{3}{16}$. The quotient is $\frac12 \cdot \frac{16}{3} = \frac83$. If within each of the two classes the choice had nothing to do with the exposure, this last number estimates the quotient for everybody, even if the ill were chosen with another chance than the healthy. For the single odds one has to know the quotient of these two chances.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesTwoClassesHalfAreIll2/Odds.lean
@@ -55,8 +54,7 @@ piles:
   title: What moves, and what stays?
   show: 2
   place: before "What was assumed"
-  note: '*Take the logarithm.* On this scale a factor becomes a shift. What depends on the shares of the classes goes into
-    $a$, and what compares the two laws goes into $b$.'
+  note: '*Take the logarithm.* On this scale a factor becomes a shift. Other shares of the classes change only $a$. The two laws determine $b$, and they have a part in $a$ too.'
   items:
   - id: dev.prob.families.two-classes.half-are-ill/slope-between-two-laws
     marks: {purpose: find-the-slope, capability: apply, about: [prob.families.two-classes], needs: [], world: pairs of laws,

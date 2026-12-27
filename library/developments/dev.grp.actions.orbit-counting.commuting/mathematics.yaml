@@ -1,5 +1,14 @@
-# The mathematics that the reading or one of its tools states and that no atom holds, with its certificates (R16).
+# Mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
+  place: The note that leads elsewhere
+  claim: Let G be a group whose centre Z has index 4. Then there is an isomorphism f from G/Z to the additive group (Z/2)^2 such that for all x, y in G,
+    with f(xZ) = (x1, x2) and f(yZ) = (y1, y2), xy = yx holds if and only if x1*y2 - x2*y1 = 0 in Z/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpActionsOrbitCountingCommuting1/Commuting.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting.m1
+    scope: "For any group with centre of index four, constructs an isomorphism of the central quotient to the additive binary plane and proves the determinant criterion for all pairs. Multiplicative wraps the additive target, with no finiteness hypothesis on the group."
+- id: m2
   place: What the tool "ones" says under "Few classes", about groups with four classes
   claim: The orders of the centralisers of representatives of the conjugacy classes are 4, 4, 4, 4 for each group of order 4; they are 10, 5,
     5, 2 for the group of the symmetries of a regular pentagon, and 12, 4, 3, 3 for A_4. If a finite group has z central elements and some element

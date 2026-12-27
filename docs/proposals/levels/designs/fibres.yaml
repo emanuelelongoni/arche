@@ -23,7 +23,7 @@ readings:
       The multiples of three slide along the number line and only three sets ever appear. In $S_3$, a far less orderly
       group, the same happens with $\lbrace e, (1\,2) \rbrace$.
     able:
-      - prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup, such as the odd integers
+      - prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup. The shifts of $\{0,1\}$ in $\mathbb Z$ by $0$ and by $1$ meet without being equal, while any two shifts of the set of odd integers are equal or do not meet
       - decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
       - explain why a divisor of $|G|$ need not be the order of a subgroup
     needs:
@@ -42,7 +42,7 @@ readings:
       grp.cosets.left-right-bijection: Needed only where both sides are used at once.
       grp.cosets.cosets-characterised: An exercise on the partition.
     leads:
-      orbit-counting/average: There the pieces are no longer equal, and the count becomes an average.
+      orbit-counting/average: There the pieces are orbits, which can differ in size, and the count becomes an average.
     note: >-
       Prove on the page that a subgroup $H$ of index two contains every square: if $g$ is not in $H$, multiplying by
       $g$ exchanges the two cosets. All eight three-cycles of $A_4$ are squares.
@@ -59,9 +59,9 @@ readings:
       only one of the piles is a subgroup.
     able:
       - find every element that carries $x$ to $y$ from a single one
-      - compute the size of an orbit from a stabiliser, and of a stabiliser from an orbit
+      - for a finite group of known order compute the size of an orbit from a stabiliser and the other way round, and for any group match the orbit with the cosets of the stabiliser
       - recognise the fibres of a homomorphism and the conjugators of two elements as the same theorem
-      - explain why moves that cannot be undone break the count
+      - explain why the count can break if moves cannot be undone
     needs:
       fibres/equal-cosets: The answer is stated with cosets, and the count uses that they have one size.
     atoms: [grp.actions.transporter-is-coset, grp.actions.transporter-is-right-coset, grp.actions.orbit-stabiliser-bijection,
@@ -82,9 +82,9 @@ readings:
     exists: dev.grp.cosets.product-formula.size
     answer: >-
       $HK$ is a union of cosets of $K$, one for each coset of $H \cap K$ in $H$, so $|HK|\,|H \cap K| = |H|\,|K|$. The
-      formula holds whether or not $HK$ is a subgroup, and counting is a good way to find out which.
+      formula holds whether or not $HK$ is a subgroup, and sometimes a count decides it: if $|HK|$ does not divide the order of the group, $HK$ is no subgroup.
     opening: >-
-      In $S_3$ two subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
+      In $S_3$ two different subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
     able:
       - prove the formula by cutting $HK$ into cosets of $K$
       - show by a count that two large subgroups must meet, or that they fill the group
@@ -123,8 +123,9 @@ readings:
     leaves:
       grp.cosets.product-fibre-inverse: The same bijection with its inverse written out. The reading on origins uses it.
     leads:
-      index/double-cosets: Put $g$ between $h$ and $k$. The fibres stay even, but the subgroup now changes with $g$.
+      index/double-cosets: Put a fixed $g$ between $h$ and $k$. The fibres over the products $hgk$ still have one size, that of $H\cap gKg^{-1}$. With another $g$ it may be another one.
       elimination/how-many-solutions: One solution of a linear system gives all the others by adding the kernel, for the same reason.
+      tensors/what-changes-over-ring: In $hk = (hx)(x^{-1}k)$ a common element crosses the gap. Over a ring that need not be commutative this becomes a rule, $mr \otimes n = m \otimes rn$. So the scalar acts on the right of one and on the left of the other.
 
   - id: without-finiteness
     question: What survives of the product formula without finiteness?
@@ -133,7 +134,7 @@ readings:
     answer: >-
       The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the
       multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices,
-      the matching gives $[H : H \cap K] \le [G : K]$, and equality means $HK = G$ only while the indices are finite.
+      the matching gives $[H : H \cap K] \le [G : K]$. It reaches every coset of $K$ exactly when $HK=G$. So if $[G:K]$ is finite, equality means $HK = G$. If it is infinite, the two sizes can agree without that.
     opening: >-
       Put $6\mathbb{Z}$ and $10\mathbb{Z}$ into the product formula. Every number on the page becomes infinite, and yet
       something true about $2\mathbb{Z}$ and $30\mathbb{Z}$ is still in sight.
@@ -157,6 +158,7 @@ readings:
     leads:
       index/multiply-and-meet: The bound is applied again and again, to several subgroups at once.
       dimension/how-two-subspaces-meet: For subspaces the matching also respects sums and multiples, so $U/(U \cap W)$ and $(U+W)/W$ are isomorphic. In finite dimension one compares their dimensions and has a formula that adds where the product formula multiplies.
+      affine/flats: 'The cosets $aH$ and $bK$ meet exactly when $a^{-1}b$ lies in $HK$, and then in one coset of $H \cap K$. For lines and planes this is the test whether they meet: the shift between them must lie in the sum of their directions.'
 
   - id: origin
     question: What is left of a group if we keep only how it moves itself?
@@ -169,7 +171,7 @@ readings:
       a torsor. Choose any point as origin and it becomes the group. Two choices differ by one element. Differences
       make sense before any choice, positions do not.
     opening: >-
-      The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of
+      Fix an element $g$ of $HK$. The ways of writing it as $hk$ are as many as the elements of $H \cap K$, and look alike from each of
       themselves. Is this set a coset of some subgroup of $H \times K$?
     able:
       - recognise a torsor among cosets, transporters, solutions of a linear equation and ordered bases
@@ -187,7 +189,7 @@ readings:
     leaves:
       grp.actions.equivariant-automorphisms-act-regularly: The second action on the same set, a remark at the end.
     leads:
-      basis/when-family-give-every-vector: 'The ordered bases of $F^n$ are a torsor for the invertible matrices, so none of them is the first. There one sees what is gained by choosing one: every vector gets exactly one list of coordinates.'
+      basis/when-family-give-every-vector: 'The ordered bases of $F^n$ are a torsor for the invertible matrices, so any one of them can serve as the origin. There one sees what is gained by choosing one: every vector gets exactly one list of coordinates.'
       complements/section: A section is a choice of origin in each coset, and one asks whether the choices can be made to multiply.
 
   - id: permute
@@ -202,7 +204,7 @@ readings:
       $HK = KH$ promise, if elements of $H$ and $K$ need not commute?
     able:
       - use Dedekind's law to split a subgroup that lies between $H$ and $HK$
-      - show with $D_4$ that the law fails when neither subgroup contains the other
+      - show in $D_4$ that the law for joins, $(H\vee K)\cap L=H\vee(K\cap L)$, can fail even with $H\le L$ when $H$ and $K$ do not permute
       - prove that a maximal subgroup which permutes with its conjugates is normal
     needs:
       fibres/product-size: It asks when $HK$ is a subgroup, and answers with $HK = KH$.
@@ -219,6 +221,7 @@ readings:
       grp.cosets.join-of-permuting-family: The law for many subgroups at once.
     leads:
       adding-scaling/what-is-reached: Two subspaces always permute, because addition does not ask for an order. So everything that they reach together is one sum $u + w$.
+      structures/two-quotients: Go from $x$ to $xh$ and then to $xhk$. The two orders of steps always reach the same places exactly when $HK = KH$. The other page asks this for two ways of sorting into classes, and finds the reason for normal subgroups.
 
   - id: transversals
     question: What does one gain by choosing a point in every coset?
@@ -226,8 +229,8 @@ readings:
     exists: dev.grp.cosets.transversals.coordinates
     answer: >-
       Coordinates. Every element of $G$ is $th$ in one way only, and choices for a chain of subgroups multiply to a
-      choice for the whole chain. The price is that the chosen points need not form a subgroup, so the coordinates do
-      not multiply as the elements do.
+      choice for the whole chain. The price is that the chosen points need not form a subgroup, and that the coordinates of a product
+      need not be the products of the coordinates.
     opening: >-
       An hour and a number of minutes from $0$ to $59$ name each minute of the day once. The whole hours are a subgroup,
       the sixty numbers are chosen points in its cosets, and adding two times makes the minutes carry.

@@ -63,6 +63,8 @@ Divide by $F$ and multiply by $c^2$.
 [^height]: ![height]
   The height from the right angle cuts the triangle into two parts, $HBC$ (shaded) and $HCA$.
 
+::proofs three-proofs
+
 What does each proof take for granted?
 
 | | The inner product | Four triangles | Two small copies |

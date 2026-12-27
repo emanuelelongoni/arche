@@ -1,0 +1,42 @@
+# How the three proofs hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Three proofs of the theorem of Pythagoras, on two grounds. Left, on the three laws of an inner product: at a right angle the term 2 v·w is 0. In the middle and at the right, both on areas and on the sum of the angles of a triangle: four triangles in a large square leave a square with the area c^2; and the height cuts the triangle into two smaller copies of itself. All three arrive at the top: a^2 + b^2 = c^2.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 520, narrow: 600}
+ground: {wide: 372, narrow: 448}
+rooms:
+  goal:
+    text: '$a^2 + b^2 = c^2$'
+    wide: [50, 48, 34, 72]
+    narrow: [50, 48, 64, 72]
+    tone: goal
+  inner:
+    text: 'The term<br>$2\, v \cdot w$ is $0$'
+    wide: [16, 240, 26, 92]
+    narrow: [15.5, 210, 29, 110]
+  four:
+    text: 'Four triangles<br>leave the area $c^2$'
+    wide: [50, 250, 27, 92]
+    narrow: [50, 345, 37, 104]
+  two:
+    text: 'The height makes<br>two small copies'
+    wide: [84, 240, 27, 92]
+    narrow: [84.5, 210, 29, 120]
+  laws:
+    text: 'Three laws<br>for $v \cdot w$'
+    wide: [16, 440, 26, 92]
+    narrow: [15, 526, 27, 104]
+    tone: ground
+  areas:
+    text: 'Areas, and the angles of a triangle<br>make two right angles'
+    wide: [68, 440, 54, 92]
+    narrow: [68, 526, 57, 108]
+    tone: ground
+struts:
+  - [inner, goal, 14, -16]
+  - [four, goal, 14, 0]
+  - [two, goal, 14, 16]
+  - [laws, inner, 14, 0]
+  - [areas, four, 14, -10]
+  - [areas, two, 14, 10]

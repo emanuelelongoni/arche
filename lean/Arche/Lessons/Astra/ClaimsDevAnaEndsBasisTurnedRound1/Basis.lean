@@ -99,9 +99,9 @@ theorem symmetric (sym : ∀ x y, G (x,y) = G (y,x)) : (S μ G).toLinearMap.IsSy
 the kernel. L need only agree with the differential operator on admissible
 functions. The equation is used just there and at zero. -/
 theorem completeness [μ.IsOpenPosMeasure] (sym : ∀ x y, G (x,y) = G (y,x))
-    (L : C(X, ℂ) → C(X, ℂ)) (adm : C(X, ℂ) → Prop) (h0 : L 0 = 0)
-    (green : ∀ f : C(X, ℂ), adm (A μ G f) ∧ L (A μ G f) = f)
-    (g : C(X, ℂ)) (perp : ∀ (z : ℂ) (v : C(X, ℂ)), adm v → v ≠ 0 → L v = z • v →
+    (L : C(X, ℂ) → X → ℂ) (adm : C(X, ℂ) → Prop) (h0 : L 0 = 0)
+    (green : ∀ f : C(X, ℂ), adm (A μ G f) ∧ L (A μ G f) = ⇑f)
+    (g : C(X, ℂ)) (perp : ∀ (z : ℂ) (v : C(X, ℂ)), adm v → v ≠ 0 → L v = z • ⇑v →
       (∫ x, g x * conj (v x) ∂μ) = 0) : g = 0 := by
   have cs : IsCompactOperator (S μ G) := (compact μ G).clm_comp (J μ)
   have hs := symmetric μ G sym
@@ -115,7 +115,7 @@ theorem completeness [μ.IsOpenPosMeasure] (sym : ∀ x y, G (x,y) = G (y,x))
     intro z u he
     rw [Module.End.mem_eigenspace_iff] at he
     change S μ G u = z • u at he
-    rw [← hs u (J μ g)]
+    refine (hs u (J μ g)).symm.trans ?_
     change inner ℂ (S μ G u) (J μ g) = 0
     by_cases hz : z = 0
     · simp [he,hz]
@@ -139,12 +139,65 @@ theorem completeness [μ.IsOpenPosMeasure] (sym : ∀ x y, G (x,y) = G (y,x))
     apply (show Function.Injective (J μ) from ContinuousMap.toLp_injective μ)
     rw [map_zero]
     exact test
-  exact (green g).2.symm.trans (by rw [e,h0])
+  apply ContinuousMap.coe_injective
+  exact (green g).2.symm.trans (by rw [e,h0]; rfl)
 
-#check volume_comap
-#check MeasurableEmbedding.comap_apply
-#check IsOpen.isOpen_inter_preimage
-#check isOpen_induced_iff
-#check MeasureSpace.volume
-#check Icc_subset_closure_interior
-#check closure_Ioo
+lemma positive {a b : ℝ} (hab : a < b) : (volume.comap (Subtype.val : Icc a b → ℝ)).IsOpenPosMeasure := by
+  constructor
+  intro U hU hne
+  obtain ⟨D, hD, rfl⟩ := isOpen_induced_iff.mp hU
+  obtain ⟨x,hx⟩ := hne
+  have hc : x.val ∈ closure (Ioo a b) := by rw [closure_Ioo hab.ne]; exact x.prop
+  have ne := mem_closure_iff.mp hc D hD hx
+  change (volume.comap (Subtype.val : Icc a b → ℝ)) _ ≠ 0
+  rw [(MeasurableEmbedding.subtypeVal measurableSet_Icc).comap_apply]
+  refine ne_of_gt (((hD.inter isOpen_Ioo).measure_pos volume ne).trans_le (measure_mono ?_))
+  intro y hy
+  exact ⟨⟨y,Ioo_subset_Icc_self hy.2⟩, hy.1, rfl⟩
+
+
+abbrev length (a b : ℝ) := volume.comap (Subtype.val : Icc a b → ℝ)
+
+instance finite (a b : ℝ) : IsFiniteMeasure (length a b) := by
+  constructor
+  rw [length, (MeasurableEmbedding.subtypeVal measurableSet_Icc).comap_apply,
+    image_univ, Subtype.range_coe, Real.volume_Icc]
+  exact ENNReal.ofReal_lt_top
+
+variable {a b : ℝ}
+
+def extend (u : C(Icc a b, ℂ)) (x : ℝ) : ℂ :=
+  if h : x ∈ Icc a b then u ⟨x,h⟩ else 0
+
+def admissible (α β γ δ : ℝ) (u : C(Icc a b, ℂ)) : Prop :=
+  ContDiffOn ℝ 2 (extend u) (Icc a b) ∧
+    α • extend u a + β • derivWithin (extend u) (Icc a b) a = 0 ∧
+    γ • extend u b + δ • derivWithin (extend u) (Icc a b) b = 0
+
+def L (p q : ℝ → ℝ) (u : C(Icc a b, ℂ)) (x : Icc a b) :=
+  -derivWithin (fun t => p t • derivWithin (extend u) (Icc a b) t) (Icc a b) x + q x • u x
+
+lemma L_zero (p q : ℝ → ℝ) : L (a := a) (b := b) p q 0 = 0 := by
+  have e : extend (0 : C(Icc a b, ℂ)) = Function.const ℝ (0 : ℂ) := by
+    ext x; simp [extend]
+  funext x
+  simp [L, e]
+
+theorem certificate (hab : a < b) (p q : ℝ → ℝ) (α β γ δ : ℝ)
+    (K : C(Icc a b × Icc a b, ℝ)) (sym : ∀ x y, K (x,y) = K (y,x))
+    (green : ∀ f u : C(Icc a b, ℂ),
+      (∀ x, u x = ∫ y, (K (x,y) : ℂ) * f y ∂length a b) →
+      admissible α β γ δ u ∧ L p q u = ⇑f)
+    (g : C(Icc a b, ℂ))
+    (perp : ∀ (z : ℂ) (v : C(Icc a b, ℂ)), admissible α β γ δ v → v ≠ 0 →
+      L p q v = z • ⇑v → (∫ x, g x * conj (v x) ∂length a b) = 0) :
+    g = 0 := by
+  let _ : (length a b).IsOpenPosMeasure := positive hab
+  apply completeness (length a b) K sym (L p q) (admissible α β γ δ) (L_zero p q) _ g perp
+  intro f
+  apply green
+  intro x
+  rw [formula]
+  simp_rw [mul_comm]
+
+end Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Basis

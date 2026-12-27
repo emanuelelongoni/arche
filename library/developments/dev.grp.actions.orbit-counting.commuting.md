@@ -52,6 +52,8 @@ $$\frac{k}{|G|} .$$
 Let $G$ act on itself by conjugation. The orbits are the $k$ classes. An element $x$ fixes $y$ if $xyx^{-1} = y$, that is, if $x$ and $y$ commute. So the number of commuting pairs is the sum over all $x$ of the number of points that $x$ fixes. The number of orbits is the average number of fixed points. So this sum is $k|G|$.
 :::
 
+::proofs two-proofs
+
 The symmetries of the square have five classes: $\lbrace e \rbrace$, the half turn, the two quarter turns, the two reflections in the diagonals, and the other two reflections. And $\frac{5 \cdot 8}{64} = \frac58$.
 
 ::drills count-the-pairs

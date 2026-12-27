@@ -127,6 +127,8 @@ A group whose order is twice an odd number has a subgroup of index $2$, and it i
 
 So $30$ falls once more, and with it $42$, $66$, $70$, $78$ and infinitely many others. The count of elements for $30$ used the elements of order $3$ and $5$. This argument does not need them, and it works for all these numbers at once.
 
+::proofs two-proofs
+
 ::drills sharper
 
 ## Sixty

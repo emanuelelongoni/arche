@@ -1,0 +1,23 @@
+id: prob.mixing.dice-row
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Six walkers on a row of dice
+gist: Walkers who begin at different places of one row of dice and always go on by the number they read soon walk
+  on the same dice.
+body: |-
+  Fair dice $Z_1,Z_2,\ldots$ are thrown independently and lie in an endless row. A walker who stands at the place $i$ goes to the place $i+Z_i$. For $1\le i\le6$ let $R_i$ be the set of all places that a walker visits who begins at $i$, with $i$ included.
+
+  (a) Two walkers begin at different places among $1,\ldots,6$. As long as they are at different places, the one who is behind moves. For $j\ge0$ the chance that they are not together after $j$ moves is $\left(\frac56\right)^j$.
+
+  (b) For $1\le i<i'\le6$ the sets $R_i$ and $R_{i'}$ have a common place among $1,\ldots,98$ with a chance of at least $1-\left(\frac56\right)^{31}>0.996$.
+
+  (c) With a chance of more than $0.98$ there is a place among $1,\ldots,98$ that belongs to all six sets. From this place on all six walkers visit the same places.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: The dice are independent.

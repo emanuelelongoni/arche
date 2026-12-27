@@ -1,0 +1,19 @@
+id: prob.martingales.lattice-liouville
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Heights on squared paper that are means of their neighbours
+gist: If every corner of an endless square grid carries a number that is not negative and is the mean of its four
+  neighbours, all numbers are equal.
+body: |-
+  Let $f:\mathbb Z^2\to[0,\infty)$ be a function with
+  $$f(a,b)=\tfrac14\bigl(f(a+1,b)+f(a-1,b)+f(a,b+1)+f(a,b-1)\bigr)$$
+  for all integers $a,b$. Then $f$ is constant.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.polya
+  capability: recognise
+  reason: In the plane a walker comes back again and again.

@@ -53,7 +53,7 @@ private theorem onOff_price (p : ℝ) (hp : 0 < p) :
           simp [onOff,he]
       _ = ∫ t in Ioi (1:ℝ), exp (-p*t)*onOff (t-1) := by
         rw [setIntegral_indicator measurableSet_Ici, inter_eq_right.mpr
-          (show Ici (1:ℝ) ⊆ Ioi 0 from fun x hx => zero_lt_one.trans_le hx)]
+          (show Ici (1:ℝ) ⊆ Ioi 0 from fun x hx => lt_of_lt_of_le (show (0:ℝ) < 1 by norm_num) (show 1 ≤ x from hx))]
         exact setIntegral_congr_set Ioi_ae_eq_Ici.symm
       _ = _ := by simpa using delay onOff 1 p
   apply (eq_div_iff (by positivity : p * (1+exp (-p)) ≠ 0)).mpr
@@ -88,10 +88,13 @@ theorem m8 :
     rw [← (measurePreserving_add_right volume d).integrableOn_comp_preimage
       (MeasurableEquiv.addRight d).measurableEmbedding,
       show (fun x => x+d) ⁻¹' Ioi d = Ioi 0 by ext; simp]
-    convert! hi.const_mul (exp (-p*d)) using 1
-    ext t
-    simp only [Function.comp_apply, add_sub_cancel_right, mul_add, exp_add]
-    ring
+    have hEq : (fun t : ℝ => exp (-p * t) * f (t-d)) ∘ (fun x => x+d) =
+        (fun t => exp (-p*d) * (exp (-p*t) * f t)) := by
+      ext t
+      simp only [Function.comp_apply, add_sub_cancel_right, mul_add, exp_add]
+      ring
+    rw [hEq]
+    exact hi.const_mul _
   · intro n
     constructor
     · intro t ht
@@ -102,10 +105,12 @@ theorem m8 :
         push_cast; exact ⟨ht.1, by linarith [ht.2]⟩)
       unfold onOff
       rw [he]
-      split <;> omega
+      simp [Int.add_emod]
   · have ht : Tendsto (fun p : ℝ => 2/(1+exp (-p))) (𝓝 0) (𝓝 1) := by
-      have h : Continuous (fun p : ℝ => 2/(1+exp (-p))) := by fun_prop (disch := positivity)
-      simpa using h.continuousAt (x := 0) |>.tendsto
+      have h : Continuous (fun p : ℝ => 2/(1+exp (-p))) := by fun_prop (disch := intro x; positivity)
+      have ht := h.continuousAt (x := 0) |>.tendsto
+      norm_num at ht
+      exact ht
     apply (ht.mono_left nhdsWithin_le_nhds).congr'
     filter_upwards [self_mem_nhdsWithin] with p hp
     have hp' : 0 < p := hp

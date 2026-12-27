@@ -6,6 +6,7 @@ commission: every-divisor in docs/proposals/levels/designs/cyclic.yaml
 purpose: >-
   For a reader who knows the subgroups of the integers: why all cyclic groups of the same order are alike, why their
   subgroups belong to the divisors of the order, and how to find and compare them.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.subgroups-of-z, capability: apply}
   - {atom: grp.foundations.lattice-of-z, capability: apply}
@@ -85,6 +86,8 @@ Conversely, every divisor $m$ of $n$ gives a subgroup $\langle g^m \rangle$. It 
 [^sizes]: ![sizes]
   The subgroups of the clock with $2$, $3$, $4$ and $6$ elements. The two others are the point $0$ alone and the whole clock.
 
+::live grp-foundations/own-cyclic
+
 :::atom grp.foundations.subgroups-of-cyclic | The subgroups of a cyclic group
 Every subgroup of a cyclic group is cyclic.
 
@@ -126,6 +129,8 @@ In the group $V_4 = \lbrace e, a, b, c \rbrace$, in which $a$, $b$ and $c$ have 
 [^klein]: ![klein]
   The three subgroups with two elements in $V_4$. Each loop is one of them. They have only $e$ in common.
 
+::live grp-foundations/own-count show=subgroups kind=4
+
 :::atom grp.foundations.false-equal-size-subgroups-of-cyclic-equal | And in an infinite cyclic group?
 *"Two subgroups of a cyclic group with the same number of elements are equal."*
 
@@ -152,6 +157,8 @@ Let $G = \langle g \rangle$ have $n$ elements, and let $A$ and $B$ be subgroups.
 :::
 
 The second part follows from the first. A subgroup that lies in $A$ and in $B$ is one whose order divides both $|A|$ and $|B|$, and the largest of them has order $\gcd(|A|, |B|)$. In the same way for the subgroups that contain both. The third part is the statement on $\mathbb{Z}$, read in the exponents.
+
+::live grp-foundations/own-cyclic show=pair
 
 Be careful with the exponents. For divisors $a$ and $b$ of $n$ the subgroup $\langle g^a \rangle$ lies in $\langle g^b \rangle$ exactly when $b$ divides $a$, as with the integers. For the numbers of elements it is the other way round.
 

@@ -78,3 +78,39 @@ export function leaves(g: Group, set: number[], how: "ab" | "ab⁻¹"): { a: num
   }
   return null;
 }
+
+/** A permutation of 1, …, k, given by its values, as a product of cycles. */
+function cycles(list: string) {
+  const seen = new Set<number>();
+  let out = "";
+  for (const i of upTo(list.length)) {
+    const c: number[] = [];
+    for (let x = i; !seen.has(x); x = +list[x] - 1) {
+      seen.add(x);
+      c.push(x + 1);
+    }
+    if (c.length > 1) out += `(${c.join(" ")})`;
+  }
+  return out || "e";
+}
+/** The twelve even permutations of 1, 2, 3, 4. */
+const EVEN = ["1234", "2143", "3412", "4321", "2314", "3124", "2431", "4132", "3241", "4213", "1342", "1423"];
+export const A4 = permutations("the even permutations of 1, 2, 3, 4", EVEN, EVEN.map(cycles));
+/** The rows of k zeros and ones, added place by place modulo 2. */
+export const bits = (k: number): Group => ({ name: `rows of ${k} zeros and ones`, names: upTo(2 ** k).map((x) => x.toString(2).padStart(k, "0")), times: (i, j) => i ^ j });
+
+/** What the elements of a group say, order by order: how many there are of order d, how many solutions xᵈ = e has, and the subgroups with d elements. */
+export function census(g: Group) {
+  const n = size(g);
+  const orders = upTo(n).map((a) => order(g, a));
+  const subs = subgroups(g);
+  return upTo(n)
+    .map((i) => i + 1)
+    .filter((d) => n % d === 0)
+    .map((d) => ({ d, these: upTo(n).filter((a) => orders[a] === d), solutions: orders.filter((o) => d % o === 0).length, subs: subs.filter((s) => s.length === d) }));
+}
+/** Pairs, multiplied entry by entry. The pair (a, b) is a·|h| + b. */
+export const pairs = (g: Group, h: Group): Group => {
+  const n = size(h);
+  return { name: `pairs from ${g.name} and ${h.name}`, names: upTo(size(g) * n).map((i) => `(${g.names[Math.floor(i / n)]}, ${h.names[i % n]})`), times: (i, j) => g.times(Math.floor(i / n), Math.floor(j / n)) * n + h.times(i % n, j % n) };
+};

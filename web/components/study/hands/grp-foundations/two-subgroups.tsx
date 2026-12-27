@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Choose } from "../kit";
-import { D4, S3, V4, residues, size, upTo } from "./groups";
-import { drawn, inside, join, meet, products, union } from "./lattice";
+import { D4, S3, V4, residues, size, type Group } from "./groups";
+import { commuting, drawn, inside, isNormal, isSubgroup, join, meet, products, union } from "./lattice";
 import { beside, count } from "./said";
-import "./two-subgroups.css";
+import { SubgroupDrawing } from "./subgroup-drawing";
 
 const GROUPS = [
   { g: S3, name: "permutations of 1, 2, 3", h: 1, k: 2 },
@@ -13,16 +13,69 @@ const GROUPS = [
   { g: V4, name: "e, a, b, c", h: 1, k: 2 },
   { g: D4, name: "symmetries of a square", h: 2, k: 3 },
 ].map((x) => ({ ...x, d: drawn(x.g) }));
-const [W, STEP] = [420, 92];
 
-/** Two subgroups H and K, chosen in the drawing of all subgroups: their union (`union`), or what they generate (`join`). */
-export default function TwoSubgroups({ show = "union" }: { show?: "union" | "join" }) {
-  const [{ which, h, k, next }, put] = useState({ which: 0, h: GROUPS[0].h, k: GROUPS[0].k, next: "h" as "h" | "k" });
+/** Opposite sides of the diamond: how often H ∩ K fits into H, and K into HK. */
+function Diamond({ g, H, K, sum }: { g: Group; H: number[]; K: number[]; sum: boolean }) {
+  const D = meet(H, K);
+  const HK = products(g, H, K);
+  const [side, other] = [H.length / D.length, K.length / D.length];
+  const whole = isSubgroup(g, HK);
+  const normal = isNormal(g, K);
+  const hk = sum ? "H + K" : "HK";
+  return (
+    <>
+      <p className="big">
+        [H : H ∩ K] = {side}, and K has {side} {side === 1 ? "coset" : "cosets"} in {hk}.
+      </p>
+      <p>
+        For H has {H.length} elements, H ∩ K has {D.length}, {hk} has {HK.length}, and K has {K.length}.
+      </p>
+      <p>
+        {normal
+          ? side === 1
+            ? `K is normal, and both quotients have one element, since H lies in K.`
+            : `K is normal. So both sides are groups, and they are isomorphic: ${hk}/K and H/(H ∩ K).`
+          : whole
+            ? `K is not normal in the whole group, but ${hk} is a subgroup. So [${hk} : K] = [H : H ∩ K].`
+            : `${hk} is not even a subgroup. The numbers agree all the same, but only cosets are matched, and no groups.`}
+      </p>
+      <p>{!normal && whole ? "" : isNormal(g, H) ? `H is normal too. So the other two sides belong together as well, with the index ${other}.` : ""}</p>
+    </>
+  );
+}
+
+/** Which of four subgroups are normal, and which are abelian. */
+function Kept({ g, sets }: { g: Group; sets: [string, number[]][] }) {
+  const table = sets.map(([name, s]) => ({ name, normal: isNormal(g, s), abelian: commuting(g, s) }));
+  const [h, k, , j] = table;
+  return (
+    <>
+      <ul className="holds holds--plain kept">
+        {table.map((t) => (
+          <li key={t.name}>
+            <b>{t.name}</b>
+            <span>
+              {t.normal ? "normal" : "not normal"}, {t.abelian ? "abelian" : "not abelian"}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        {h.normal && k.normal
+          ? `H and K are normal, and so are their intersection and their join. It cannot be otherwise.${h.abelian && k.abelian && !j.abelian ? " But abelian they are only one by one, not together." : ""}`
+          : `${h.normal || k.normal ? "One of the two is" : "Neither of the two is"} ${h.normal || k.normal ? "not " : ""}normal, so nothing is promised. ${j.normal ? "All the same their join is normal." : "And their join is not normal."}`}
+      </p>
+    </>
+  );
+}
+
+/** Two subgroups H and K, chosen in the drawing of all subgroups: their union (`union`), what they generate (`join`), the diamond with its indices (`diamond`), or which properties pass on (`kept`). */
+export default function TwoSubgroups({ show = "union", group = 0 }: { show?: "union" | "join" | "diamond" | "kept"; group?: number | string }) {
+  const [{ which, h, k, next }, put] = useState({ which: +group, h: GROUPS[+group].h, k: GROUPS[+group].k, next: "h" as "h" | "k" });
   const { g, d } = GROUPS[which];
   const [H, K] = [d.all[h], d.all[k]];
   const n = (i: number) => g.names[i];
   const names = (s: number[]) => s.map(n).join(", ");
-  const place = (j: number): [number, number] => [d.at[j][0] * W, 30 + (d.top - d.at[j][1]) * STEP];
   const both = join(g, H, K);
   const [m, j] = [meet(H, K), both].map((s) => d.all.findIndex((x) => String(x) === String(s)));
   const [x, y] = [H.find((a) => !K.includes(a)), K.find((a) => !H.includes(a))];
@@ -39,42 +92,7 @@ export default function TwoSubgroups({ show = "union" }: { show?: "union" | "joi
         Each dot is a subgroup, with the number of its elements. A line goes up to a larger one. Touch two of them, first <b className="subs__h">H</b> and then <b className="subs__k">K</b>.
       </p>
       <div className="duo">
-        <svg viewBox={`0 0 ${W} ${60 + d.top * STEP}`} className="art art--square subs" role="group" aria-label="The subgroups">
-          {d.lines.map(([a, b]) => (
-            <path key={`${a},${b}`} className="subs__line" d={`M${place(a).join(" ")}L${place(b).join(" ")}`} />
-          ))}
-          {d.all.map((s, i) => (
-            <g
-              key={i}
-              className="subs__dot"
-              transform={`translate(${place(i).join(" ")})`}
-              role="button"
-              tabIndex={0}
-              aria-label={`The subgroup ${names(s)}${i === h ? ", which is H" : ""}${i === k ? ", which is K" : ""}`}
-              data-mark={(show === "join" ? i === j : i === m) || undefined}
-              onClick={() => put(next === "h" ? { which, h: i, k, next: "k" } : { which, h, k: i, next: "h" })}
-              onKeyDown={(e) => {
-                if (e.key !== "Enter" && e.key !== " ") return;
-                e.preventDefault();
-                e.currentTarget.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-              }}
-            >
-              <circle r={22} className="hit" />
-              <circle r={17} className="subs__o" />
-              <text y={6}>{s.length}</text>
-              {i === h && (
-                <text x={-27} y={-8} className="subs__h">
-                  H
-                </text>
-              )}
-              {i === k && (
-                <text x={27} y={-8} className="subs__k">
-                  K
-                </text>
-              )}
-            </g>
-          ))}
-        </svg>
+        <SubgroupDrawing d={d} name={(i) => `The subgroup ${names(d.all[i])}`} text={(i) => d.all[i].length} left={(i) => (i === h ? "H" : "")} right={(i) => (i === k ? "K" : "")} mark={(i) => (show === "join" ? i === j : show === "union" || show === "diamond" ? i === m : false)} pick={(i) => put(next === "h" ? { which, h: i, k, next: "k" } : { which, h, k: i, next: "h" })} />
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
           <p>
             <b className="subs__h">H</b> = {names(H)}
@@ -89,6 +107,10 @@ export default function TwoSubgroups({ show = "union" }: { show?: "union" | "joi
                 In common they have {names(d.all[m])}: {m === 0 ? "the smallest subgroup of all" : `the framed dot with ${d.all[m].length}`}.
               </p>
             </>
+          ) : show === "diamond" ? (
+            <Diamond g={g} H={H} K={K} sum={sum} />
+          ) : show === "kept" ? (
+            <Kept g={g} sets={[["H", H], ["K", K], ["H ∩ K", d.all[m]], ["H ∨ K", both]]} />
           ) : (
             <>
               <p className="big">

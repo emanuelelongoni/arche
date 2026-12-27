@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the order of an element: how far the orders of two commuting elements decide the order of
   their product, how to build an element whose order is the least common multiple, and how everything is lost if the
   elements do not commute.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.exponent-divisibility-criterion, capability: apply}
   - {atom: grp.foundations.order-of-power, capability: apply}
@@ -25,6 +26,8 @@ So the two orders do not decide the order of the sum. But they must say somethin
 :::write guess short | A guess
 Two elements of an abelian group have the finite orders $m$ and $n$. Which numbers can be the order of their product? Try to give a number that it always divides. What if $m$ and $n$ have no common divisor except $1$?
 :::
+
+::live grp-foundations/two-orders
 
 ## Powers of a product
 
@@ -82,6 +85,8 @@ One can also see this [in a table][^walk] with a column for each power of $a$ an
 [^walk]: ![walk]
   At the left $a$ has order $4$ and $b$ has order $3$. At the right the orders are $4$ and $2$. The number $k$ stands at the place of $a^kb^k$. One is back at the corner after $12$ steps at the left and after $4$ steps at the right.
 
+::live grp-foundations/two-orders show=table
+
 To get $a$ back from $ab$, use integers $u$ and $v$ with $um + vn = 1$. They exist, since $\gcd(m, n) = 1$. Then $(ab)^{vn} = a^{vn}b^{vn} = a^{vn} = a^{1 - um} = a$. In the same way $(ab)^{um} = b$.
 
 ::drills back-to-the-factors
@@ -134,6 +139,8 @@ Here the orders are those in the residues modulo $12$.
 
 In the second and in the third row the orders of $a$ and $b$ are the same, $6$ and $3$. In one of them the lower bound is reached and in the other the upper one. So for the orders $6$ and $3$ neither bound can be improved. For other orders one can sometimes say more, as the last problem shows. In the last two rows the order lies strictly between the bounds.
 
+::live grp-foundations/two-orders show=bounds
+
 :::atom grp.foundations.false-commuting-product-order-is-lcm | The usual mistake
 *"If $ab = ba$, then $|ab| = \operatorname{lcm}(|a|, |b|)$."*
 
@@ -182,6 +189,8 @@ For each prime $p$ that divides $mn$, compare the powers of $p$ in $m$ and in $n
 
 Now $a^{m/m'}$ has order $m'$, and $b^{n/n'}$ has order $n'$. They commute, and their orders have no common divisor except $1$. So their product has order $m'n'$.
 :::
+
+::live grp-foundations/two-orders show=reach
 
 :::atom grp.foundations.eg-element-of-order-12-from-orders-4-and-6 | Four and six
 Let $|a| = 4$ and $|b| = 6$. The prime $2$ is taken from $4$, and the prime $3$ from $6$. So $m' = 4$ and $n' = 3$, and $ab^2$ has order $12$. For $a = 3$ and $b = 2$ modulo $12$ this is $3 + 2 \cdot 2 = 7$, and $7$ has order $12$.

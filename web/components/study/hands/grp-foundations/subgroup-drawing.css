@@ -7,7 +7,7 @@
   stroke: var(--ink-5);
   stroke-width: 1.6;
 }
-.subs__dot {
+.subs__dot[role="button"] {
   cursor: pointer;
 }
 .subs__dot:focus {
@@ -20,8 +20,17 @@
 .subs__o {
   fill: var(--air-2);
 }
-.subs__dot:hover .subs__o {
+.subs__dot[role="button"]:hover .subs__o {
   fill: var(--moss-soft);
+}
+.subs__dot[data-look="on"] .subs__o {
+  fill: var(--canopy);
+}
+.subs__dot[data-look="soft"] .subs__o {
+  fill: #f3cf9f;
+}
+.subs__dot[data-look="none"] {
+  opacity: 0.4;
 }
 .subs__dot[data-mark] .subs__o {
   stroke: var(--ink);
@@ -32,8 +41,10 @@
   font-feature-settings: "lnum";
   fill: var(--ink);
 }
-.art.subs .subs__h,
-.art.subs .subs__k {
+.art.subs .subs__dot[data-look="on"] text:not(.subs__tag) {
+  fill: var(--air);
+}
+.art.subs .subs__tag {
   font-weight: 700;
 }
 .subs__h,
@@ -45,4 +56,7 @@
 .art.subs .subs__k {
   color: var(--other);
   fill: var(--other);
+}
+.page .plate .kept li {
+  grid-template-columns: 4em minmax(0, 1fr);
 }

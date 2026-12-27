@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows normal subgroups, the index and homomorphisms: which properties pass from two subgroups to their
   intersection and to the subgroup that they generate, how to prove it without looking at products, and what a
   homomorphism does to intersections and joins.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.check-on-generators, capability: apply}
   - {atom: grp.foundations.join-is-products-from-the-union, capability: apply}
@@ -74,6 +75,8 @@ If $gH = g'H$ and $gK = g'K$, then $g^{-1}g'$ lies in $H$ and in $K$. So $g(H \c
 If $H$ and $K$ have finite index in $G$, then so do $H \cap K$ and $H \vee K$. And $[G : H \cap K] \le [G : H]\,[G : K]$.
 :::
 
+::live grp-order/own-index
+
 The index of $H \cap K$ is also a multiple of $[G : H]$, for each coset of $H$ consists of $[H : H \cap K]$ cosets of $H \cap K$. In the same way it is a multiple of $[G : K]$.
 
 All this goes on to three, four, and any finite number of subgroups. For infinitely many it can fail.
@@ -118,6 +121,8 @@ The join contains $r$ and $s$, and $sr = r^{-1}s$ is not $rs$. The two subgroups
 :::atom grp.order.false-join-of-normal-abelian.witness | Two abelian normal subgroups
 In the group of the eight symmetries of a square there are two abelian normal subgroups with four elements whose join is the whole group. This is not abelian.
 :::
+
+::live grp-foundations/two-subgroups show=kept group=3
 
 :::recall guess
 Which of your eight answers would you change? [Here they all are][^table].

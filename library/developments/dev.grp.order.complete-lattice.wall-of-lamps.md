@@ -5,6 +5,7 @@ status: draft
 commission: the reading "best-bounds" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.grp.order.complete-lattice.wall-of-lamps/checks/
 mathematics: dev.grp.order.complete-lattice.wall-of-lamps/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -33,6 +34,11 @@ The flashes of lamp $b$ are among those of lamp $a$ exactly when $b$ is a multip
 Let $S$ be a set of elements of an ordered set $P$. An element $u$ of $P$ is an *upper bound* of $S$ if $s \le u$ for every $s$ in $S$. If one of the upper bounds lies below all the others, it is the *supremum* of $S$, written $\bigvee S$.
 
 A *lower bound* and the *infimum* $\bigwedge S$ are defined in the same way, with the order turned round.
+:::
+
+:::aloud
+$\bigvee S$ | the supremum of S
+$\bigwedge S$ | the infimum of S
 :::
 
 There is at most one supremum. For of two best upper bounds each would lie below the other, and then they are equal.
@@ -65,6 +71,8 @@ Every element is a lower bound of $\varnothing$ as well. The infimum is the grea
 :::
 
 So in our order the infimum of the empty set lies *above* its supremum. This is not a mistake. The more elements a set has, the harder it is to be a bound. So with more elements the supremum can only move up or stay, and the infimum can only move down or stay. With no elements each stands at the opposite end.
+
+::live grp-order/own-lamps
 
 ## One side is enough
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "smallest-closed-set" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.grp.order.closure-operator.rubber-band/checks/
 mathematics: dev.grp.order.closure-operator.rubber-band/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -51,6 +52,8 @@ Is this what convex sets can do and discs cannot?
 :::
 
 Conversely, let there be a smallest closed set around *every* set. Then the intersection $D$ of any closed sets is closed: the smallest closed set around $D$ lies in each of them, so it lies in $D$, and so it is $D$. *Smallest closed sets exist for all sets exactly when intersections of closed sets are closed*, if we count $X$ as the intersection of no sets.
+
+::live grp-order/own-family
 
 ::drills family
 
@@ -103,6 +106,8 @@ Take two nails $p$ and $q$. Each point alone is a convex set. The union $\{p, q\
 [^joins]: ![joins]
   Three nails. Closing two of them gives a segment, closing all three gives the triangle.
 
+::live grp-order/nails
+
 :::atom grp.order.false-closure-of-union | Too much to hope for
 *"For every closure operator $c(A \cup B) = c(A) \cup c(B)$."*
 
@@ -114,6 +119,8 @@ One inclusion is always true. Which one, and why?
 +++
 $c(A) \cup c(B) \subseteq c(A \cup B)$. For $A \subseteq A \cup B$ gives $c(A) \subseteq c(A \cup B)$, and the same holds for $B$.
 :::
+
+::live grp-order/own-family show=union
 
 There are closures for which the equality holds. Closing a set of real numbers by [adding all limits of sequences](/read/dev.ana.near.limits.distances-alone) is one of them: if a sequence in $A \cup B$ converges, then infinitely many of its members lie in $A$, or infinitely many in $B$, and these alone already have the same limit. (It is a closure, for a limit of limits is itself a limit of elements of $A$: there are elements of $A$ as close to it as one likes.) The closures of topology are those with this equality and with $c(\varnothing) = \varnothing$. In algebra it is usually the other way round. *What is interesting is what $A$ and $B$ make together and neither of them alone.*
 

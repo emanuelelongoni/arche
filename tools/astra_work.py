@@ -249,7 +249,7 @@ def pending(library, tree, path, dealt):
 
 def answered_for(claim):
     """The entries that a closed piece certified or left with a reason; None if its branch is gone."""
-    listed = astra.git("show", f"origin/{branch_of(claim['name'])}:{FOLDER}/{claim['name']}/certificates.txt", fails=True)
+    listed = astra.shown(f"origin/{branch_of(claim['name'])}:{FOLDER}/{claim['name']}/certificates.txt")
     return {line.split("|")[0].strip() for line in listed.splitlines()} | set(claim.get("left", [])) if listed else None
 
 

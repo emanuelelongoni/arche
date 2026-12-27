@@ -4,51 +4,51 @@
   claim: The first four zeros of B(z), the sum of (-z)^n/(n!)^2, are 1.446, 7.618, 18.72 and 34.76 up to an error of at
     most 0.005, and their reciprocals are 0.692, 0.131, 0.053 and 0.029, rounded to three decimals.
   lean:
-    path: lean/Arche/Developments/EndsHangingChain/Claim1.lean
-    declaration: Arche.Developments.EndsHangingChain.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain1/Zeros.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Zeros.certificate
+    scope: "First four real zeros in order with no earlier or intervening zeros, strict error below 0.005 and reciprocal errors below 0.0005. Uses series tails, integer sign checks and repeated Rolle arguments."
 - id: m2
   place: '''No pull at the end'''
   claim: For eps > 0 the function 1 - ln(1 + x/eps)/ln(1 + 1/eps) is the only solution of ((eps + x)u')' = 0 on [0,1] with
     u(0) = 1 and u(1) = 0. At each fixed x in (0,1] it tends to 0 for eps -> 0. For eps = 10^-6 and x = 1/100 it lies between
     0.33 and 0.34.
   lean:
-    path: lean/Arche/Developments/EndsHangingChain/Claim2.lean
-    declaration: Arche.Developments.EndsHangingChain.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain1/Boundary.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Boundary.certificate
+    scope: "Explicit shape and uniqueness on the closed interval using within derivatives for u and its weighted slope, limit at every stated x and strict bounds at the given point."
 - id: m3
   place: '''The tones of the chain'', the first pause and the function G'
   claim: The quotient of the first two zeros of B lies between 0.18 and 0.20. The integral of -ln x over [0,1] is 1, and
     the integral of (ln max(x,s))^2 over the unit square is 1/2.
   lean:
-    path: lean/Arche/Developments/EndsHangingChain/Claim3.lean
-    declaration: Arche.Developments.EndsHangingChain.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain1/Zeros.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Zeros.ratioAndIntegrals
+    scope: "Strict bounds on the quotient of the first two real zeros together with both integral identities, including the product measure on the closed unit square."
 - id: m4
   place: '''A mild breakdown'', the end'
   claim: On x > 0 the functions sin(x)/x and cos(x)/x are independent solutions of x^2 u'' + 2x u' + x^2 u = 0.
   lean:
-    path: lean/Arche/Developments/EndsHangingChain/Claim4.lean
-    declaration: Arche.Developments.EndsHangingChain.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain1/Sine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Sine.certificate
+    scope: "Twice differentiable solutions of the stated equation for all positive x, with only the trivial real linear relation on that domain."
 - id: m5
   place: '''From memory'''
   claim: Let lambda be real and y the sum of (-lambda x)^n/(n!)^2. If u is a real solution of (xu')' + lambda u = 0 on (0,1]
     that is not a multiple of y, then |u(x)| tends to infinity for x -> 0.
   lean:
-    path: lean/Arche/Developments/EndsHangingChain/Claim5.lean
-    declaration: Arche.Developments.EndsHangingChain.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain1/Unbounded.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Unbounded.m5
+    scope: "All real parameters and solutions on (0,1] with within derivatives, including the left derivative at 1. Series solution, constant Wronskian, uniqueness and divergence in absolute value."
 - id: m6
   place: Problem 'A number from the chain'
   claim: The sum of 1/(n!)^2 over n >= 0 is irrational.
   lean:
-    path: lean/Arche/Developments/EndsHangingChain/Claim6.lean
-    declaration: Arche.Developments.EndsHangingChain.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsSingularHangingChain1/Irrational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Irrational.certificate
+    scope: "Irrationality of the full sum by clearing factorial denominators and bounding the remaining positive tail by one third."

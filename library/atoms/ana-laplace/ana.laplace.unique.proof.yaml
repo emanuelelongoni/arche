@@ -41,8 +41,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: The function $g(t)=\int_0^te^{-qs}f(s)\,ds$ is continuous on $[0,\infty)$ with $g(0)=0$ and has the limit $F(q)$
-    for $t\to\infty$.
+  output: The function $g(t)=\int_0^te^{-qs}f(s)\,ds$ is continuous on $[0,\infty)$ with $g(0)=0$ and has the limit
+    $F(q)$ for $t\to\infty$.
   title: Integrate once
 - id: s2
   output: We have $\int_0^\infty e^{-nht}g(t)\,dt=0$ for $n=1,2,3,\ldots$ On $(0,\infty)$ we have $g'(t)=e^{-qt}f(t)$.
@@ -57,3 +57,9 @@ hypotheses:
 - hypothesis: there are infinitely many points $q+nh$
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLaplaceToAlgebra1/Unique.lean
+  declaration: Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Unique.certificate
+  scope: Complex signals of moderate growth on positive time. Uses the weighted primitive, integration by parts,
+    exponential substitution and real and imaginary moments. Includes equality of two signals and failure at any
+    finite list by dimension.

@@ -4,70 +4,70 @@
   claim: For real p > 0 the integral of e^(-pt) over (0, infinity) is 1/p, that of t e^(-pt) is 1/p^2, and for b >= 0 that
     of e^(-pt) e^(-bt) is 1/(p+b). For p > 0, 1/p = 1/(20 p^2) if and only if p = 1/20.
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim1.lean
-    declaration: Arche.Developments.LaplacePromises.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Prices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Prices.basic
+    scope: "Three integral formulas on the open positive ray, including all nonnegative b, and the stated equivalence for the price crossing."
 - id: m2
   place: The pause on two prices
   claim: For f(t) = 1 - 6 e^(-t) + 6 e^(-2t) the integral of e^(-pt) f(t) over (0, infinity) is 0 for p = 1 and for p =
     2. For real b, c, the function 1 + b e^(-t) + c e^(-2t) has this property only for b = -6, c = 6.
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim2.lean
-    declaration: Arche.Developments.LaplacePromises.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Prices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Prices.two
+    scope: "For arbitrary b,c, vanishing at both rates is equivalent to b = −6 and c = 6."
 - id: m3
   place: The paragraph on ten prices
   claim: For any ten real numbers p_1, ..., p_10 > 0 there are real c_0, ..., c_10, not all 0, such that f(t) = sum of c_j
     e^(-jt) is not identically 0 and the integral of e^(-p_i t) f(t) over (0, infinity) is 0 for each i.
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim3.lean
-    declaration: Arche.Developments.LaplacePromises.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Ten.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Ten.certificate
+    scope: "Any ten positive rates, repetitions allowed. Rank-nullity gives coefficients, Vandermonde gives a positive time with nonzero stream, and each weighted integral exists and vanishes."
 - id: m4
   place: '''What prices are good for'', the example'
   claim: The function x(t) = e^(-t) + 2 e^(-2t) satisfies x' + 2x = e^(-t) and x(0) = 3, and for p > 0 the integral of e^(-pt)
     x(t) over (0, infinity) is 3/(p+2) + 1/((p+1)(p+2)).
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim4.lean
-    declaration: Arche.Developments.LaplacePromises.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Prices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Prices.ode
+    scope: "Initial value, derivative equation on the real line, and price for each strictly positive rate."
 - id: m5
   place: '''What prices are good for'', the swing'
   claim: The function x(t) = (sin t - t cos t)/2 satisfies x'' + x = sin t and x(0) = x'(0) = 0, and for p > 0 the integral
     of e^(-pt) x(t) over (0, infinity) is 1/(p^2+1)^2.
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim5.lean
-    declaration: Arche.Developments.LaplacePromises.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Swing.swing
+    scope: "Both initial values, second derivative equation and transform at every positive rate, by differentiating the solution and integrating the damped trigonometric terms."
 - id: m6
   place: '''Two streams that no bank can tell apart'''
   claim: For p > 0 and k > 0 the integral of e^(-pt) sin(kt) over (0, infinity) is k/(p^2+k^2) < 1/k. For k = 730 pi, 1000/k
     < 0.44.
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim6.lean
-    declaration: Arche.Developments.LaplacePromises.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Swing.streams
+    scope: "Sine transform at every positive rate and frequency, strict upper bound and the stated numerical inequality at 730π."
 - id: m7
   place: '''What to take with you'', From memory'
   claim: 'Let G: [0,1] -> R be continuous with integral of x^n G(x) over [0,1] equal to 0 for all n >= 0. Then G = 0.'
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim7.lean
-    declaration: Arche.Developments.LaplacePromises.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Moments.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Moments.certificate
+    scope: "All continuous real functions on the closed unit interval, via the existing Archē proof RiemannIntegral.Moments.vanishes using polynomial approximation."
 - id: m8
   place: Problem 'A promise that begins later'
   claim: Let f be continuous and bounded on (0, infinity), d > 0 and p > 0, and F(p) the integral of e^(-pt) f(t). Then
     the integral of e^(-pt) f(t-d) over (d, infinity) is e^(-pd) F(p). For the function that is 1 on [2n, 2n+1) and 0 on
     [2n+1, 2n+2), n >= 0, the integral with e^(-pt) is 1/(p(1+e^(-p))), and its quotient by 1/(2p) tends to 1 for p to 0.
   lean:
-    path: lean/Arche/Developments/LaplacePromises/Claim8.lean
-    declaration: Arche.Developments.LaplacePromises.Claim8.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLaplaceUniquePriceOfPromises1/Shift.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLaplaceUniquePriceOfPromises1.Shift.m8
+    scope: "Delayed bounded continuous streams, integrability, half-open intervals of alternating payments, their exact price and limiting ratio from positive rates. Uses the complementary stream one year later."

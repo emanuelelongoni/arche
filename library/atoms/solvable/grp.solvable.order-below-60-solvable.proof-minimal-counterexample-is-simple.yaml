@@ -24,8 +24,8 @@ annotations:
   uses_note:
   - '[[grp.solvable.closure-properties]], [[grp.sylow.no-simple-below-60]].'
   packaging:
-  - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the
-    induction written as a least counterexample.
+  - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the induction
+    written as a least counterexample.
 proves: grp.solvable.order-below-60-solvable
 techniques:
 - atom: tech.take-a-minimal-counterexample
@@ -36,11 +36,14 @@ techniques:
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Verify that a proper nontrivial normal subgroup and its quotient both have smaller order than the
-    counterexample.
+  reason: Verify that a proper nontrivial normal subgroup and its quotient both have smaller order than the counterexample.
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Exclude any proper nontrivial normal subgroup using the extension property.
 - atom: grp.sylow.no-simple-below-60
   capability: apply
   reason: Exclude the remaining nonabelian simple counterexample.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Orders.minimal
+  scope: A least nonsolvable finite order below 60 would give a nonabelian simple group

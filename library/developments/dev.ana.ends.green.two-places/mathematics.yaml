@@ -6,34 +6,34 @@
     s in (0,1) the function x -> G(x,s) is 0 at 0 and at 1, p times its slope is constant on (0,s) and on (s,1), and this
     constant falls by 1 at s.
   lean:
-    path: lean/Arche/Developments/EndsTwoPlaces/Claim1.lean
-    declaration: Arche.Developments.EndsTwoPlaces.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces1/Logarithm.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces1.Logarithm.certificate
+    scope: "Weighted derivatives on the closed interval, both numerical values, endpoint conditions and differentiability with constant weighted slopes dropping by one across each interior source."
 - id: m2
   place: '''What the pull must do'', the pause'
   claim: For 0 < s < 1 the function that is x(1-s) for x <= s and s(1-x) for x >= s is the only continuous function on [0,1]
     that is 0 at both ends, linear on [0,s] and on [s,1], and whose slope falls by 1 at s.
   lean:
-    path: lean/Arche/Developments/EndsTwoPlaces/Claim2.lean
-    declaration: Arche.Developments.EndsTwoPlaces.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces1/Tent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces1.Tent.certificate
+    scope: "Both pieces, endpoint conditions, continuity and uniqueness on the interval among affine pieces with slopes differing by one."
 - id: m3
   place: '''All loads from one push'', the pause'
   claim: The function x(1-x)/2 is the only solution of -u'' = 1 on [0,1] with u(0) = u(1) = 0, and it is the integral of
     G(x,s) over s in [0,1], for the G of the claim before.
   lean:
-    path: lean/Arche/Developments/EndsTwoPlaces/Claim3.lean
-    declaration: Arche.Developments.EndsTwoPlaces.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces1/Load.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces1.Load.certificate
+    scope: "Classical solution, uniqueness on [0,1] for continuous functions twice differentiable in the interior, and the Green kernel integral for every x in the interval."
 - id: m4
   place: '''When a shape can stand by itself'''
   claim: For every real m the function u = (cos(pi x) - 1)/pi^2 + (m/pi) sin(pi x) satisfies -u'' - pi^2 u = 1, u(0) = 0,
     u'(0) = m and u(1) = -2/pi^2.
   lean:
-    path: lean/Arche/Developments/EndsTwoPlaces/Claim4.lean
-    declaration: Arche.Developments.EndsTwoPlaces.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsGreenTwoPlaces1/Resonance.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsGreenTwoPlaces1.Resonance.certificate
+    scope: "Both derivatives exist on the real line, the differential equation holds everywhere and all three boundary values hold for every real m."

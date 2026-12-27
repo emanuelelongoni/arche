@@ -26,10 +26,10 @@ piles:
     explanation: We have $\sin3y = 3\sin y - 4\sin^3y$. So $\sin^3\pi x = \frac34\sin\pi x - \frac14\sin3\pi x$. The shares
       of a function are unique, for they are given by integrals.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTurnedRound.lean
-      declaration: Arche.Drills.Items.EndsTurnedRound.cube_of_a_sine
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound2/Cube.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound2.Cube.certificate
+      scope: "All four requested integral coefficients, vanishing from the fourth onward, and the exact pointwise reconstruction."
   - id: dev.ana.ends.basis.turned-round/at-every-point
     marks: {purpose: in-the-mean-or-everywhere, capability: apply, about: [ana.ends.basis], needs: [], world: even string,
       load: 2, belief: 'If the shapes are a basis, the sum is the function at every point.'}
@@ -56,10 +56,10 @@ piles:
       x$ are not $0$ at both ends. The other two have a continuous second derivative and are $0$ at both ends, so the theorem
       promises it for them. In the mean the sum is $f$ for all five.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTurnedRound.lean
-      declaration: Arche.Drills.Items.EndsTurnedRound.at_every_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound2/Pointwise.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound2.Pointwise.at_every_point
+      scope: "All five options for actual sine series with integral coefficients on the closed interval. Includes a zero term at index zero. Proves convergence for the two smooth functions fitting both ends and rules out the other three at endpoints."
 - name: diagonal
   title: Sums without tones
   show: 2
@@ -80,14 +80,14 @@ piles:
     - 1/24
     - 2/3
     - 1/2
-    explanation: With the pull $4$ the kernel is a quarter of $x(1 - s)$, and the integral is $\frac14 \cdot \frac16$. On
+    explanation: With the pull $4$ the kernel is a quarter of $x(1 - s)$ for $x \le s$. Its diagonal is $\frac{x(1 - x)}4$, with the integral $\frac14 \cdot \frac16$. On
       $[0, 2]$ the diagonal is $\frac{x(2 - x)}2$, with the integral $\frac23$. With a free right end the kernel is the
       smaller one of $x$ and $s$, so the diagonal is $x$, with the integral $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTurnedRound.lean
-      declaration: Arche.Drills.Items.EndsTurnedRound.other_strings
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound2/Spectrum.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound2.Spectrum.certificate
+      scope: "Complex eigenvalue classification from the differential equation with endpoint derivatives, strictly increasing enumeration, all three reciprocal sums via Basel and all three diagonal integrals."
   - id: dev.ana.ends.basis.turned-round/odd-squares
     marks: {purpose: sum-over-all-tones, capability: apply, about: [ana.ends.trace], needs: [], world: even string, load: 2,
       belief: Half of the terms give half of the sum.}
@@ -109,10 +109,10 @@ piles:
       = \frac{(2n - 1)^2}4$, the left side is $\frac4{\pi^2}\left(1 + \frac19 + \frac1{25} + \cdots\right)$. So the sum
       is $\frac{\pi^2}8$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTurnedRound.lean
-      declaration: Arche.Drills.Items.EndsTurnedRound.odd_squares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound2/Sums.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound2.Sums.odd_squares
+      scope: "Odd reciprocal-square series by separating the even terms of Basel, including the mixed spectrum sum and diagonal integral."
   - id: dev.ana.ends.basis.turned-round/below-the-lowest
     marks: {purpose: sum-over-all-tones, capability: apply, about: [ana.ends.trace], needs: [], world: any, load: 1, belief: A
         sum says nothing about a single term.}
@@ -123,7 +123,7 @@ piles:
     explanation: The number $\frac1{\lambda_1}$ is one term of a sum of infinitely many positive terms, and the sum is $\frac1{10}$.
       So $\frac1{\lambda_1} < \frac1{10}$, and $\lambda_1 > 10$. The other tones are larger still.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EndsTurnedRound.lean
-      declaration: Arche.Drills.Items.EndsTurnedRound.below_the_lowest
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound2/Lowest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound2.Lowest.certificate
+      scope: "Every tone exceeds ten, using the trace identity of ana.ends.trace part (b) as input and two distinct positive summands for strictness."

@@ -5,75 +5,75 @@
     The polynomial x^5 + 3x + 1 is irreducible over the rational numbers and its Galois group is the full symmetric group on the five roots. So no root of it can
     be expressed by radicals.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim1.lean
-    declaration: Arche.Developments.DogOnALeash.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Quintic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Quintic.certificate
+    scope: "Irreducible over the rationals, full action on the five roots and no complex root in any radical tower over the rationals. Uses reductions at 7 and 2."
 - id: m2
   place: '"Look from the walker"'
   claim: >-
     Let w and d be continuous closed paths in the plane, defined on [0, 1], with |d(t) - w(t)| < |w(t)| for all t. Then neither meets 0, and both have the same winding
     number around 0.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim2.lean
-    declaration: Arche.Developments.DogOnALeash.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Winding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Winding.dog
+    scope: "All continuous closed paths on the unit interval. Both avoid zero, and their degrees after normalization agree."
 - id: m3
   place: '"What the values do", for polynomials'
   claim: >-
     Let p be a polynomial that is not 0 anywhere on the circle |z - c| = r. When z goes once round the circle counterclockwise, the winding number of p(z) around
     0 is the number of zeros of p with |z - c| < r, counted with their orders.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim3.lean
-    declaration: Arche.Developments.DogOnALeash.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Winding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Winding.polynomial
+    scope: "Positive radius. The winding on a counterclockwise lap counts the filtered root multiset in the open disc."
 - id: m4
   place: '"The dog is a theorem", the example'
   claim: >-
     The function 1 - 4 z^2 has exactly the zeros 1/2 and -1/2. The polynomial z^5 + 3z + 1 has exactly one zero with |z| < 1, none with |z| = 1, and four with 1 <
     |z| < 2, counted with their orders.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim4.lean
-    declaration: Arche.Developments.DogOnALeash.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Examples.examples
+    scope: "The two exact quadratic zeros, both strict quintic counts by analytic orders, and the unit circle exclusion. Uses the existing certified quintic disc counts."
 - id: m5
   place: '"On a very large circle the highest power wins"'
   claim: >-
     For a complex polynomial p of degree n >= 1 with leading coefficient 1 there is an R with |p(z) - z^n| < |z^n| for all z with |z| >= R. So p has exactly n zeros,
     counted with their orders.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim5.lean
-    declaration: Arche.Developments.DogOnALeash.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Examples.large
+    scope: "Strict comparison for every point beyond a positive threshold and the full root multiset cardinality. Uses asymptotic equivalence and splitting over the complex numbers."
 - id: m6
   place: '"Zeros do not vanish", the pause on the exponential function'
   claim: >-
     For every R > 0 there is an n_0 such that for n >= n_0 the polynomial 1 + z + ... + z^n/n! has no zero with |z| <= R.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim6.lean
-    declaration: Arche.Developments.DogOnALeash.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Truncate.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Truncate.certificate
+    scope: "Every positive radius and all sufficiently high degrees, everywhere on the closed disc, for the inclusive sum through degree n."
 - id: m7
   place: Problem "Exactly n solutions"
   claim: >-
     Let n >= 1 and c > e. The equation e^z = c z^n has exactly n different solutions with |z| < 1, and one of them is real and positive.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim7.lean
-    declaration: Arche.Developments.DogOnALeash.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Exact.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Exact.certificate
+    scope: "Exactly n distinct solutions in the open unit disc for each n at least one and c above e. Includes existence of a real solution in (0,1)."
 - id: m8
   place: Problem "Eigenvalues near the diagonal"
   claim: >-
     Let A be a complex n x n matrix and K_i the closed disc around a_ii with the sum of |a_ij|, j not i, as radius. Every eigenvalue lies in some K_i. If K_1 meets
     no other K_i, then exactly one zero of the characteristic polynomial lies in K_1, and its order is 1. If moreover A is real, this eigenvalue is real.
   lean:
-    path: lean/Arche/Developments/DogOnALeash/Claim8.lean
-    declaration: Arche.Developments.DogOnALeash.Claim8.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexArgumentDogOnALeash1/Gersh.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Gersh.certificate
+    scope: "Every eigenvalue lies in a closed row disc. Every isolated disc contains a unique simple characteristic root, real for real entries. Arbitrary finite index types."

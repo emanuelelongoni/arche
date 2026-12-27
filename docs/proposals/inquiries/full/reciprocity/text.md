@@ -30,11 +30,11 @@ Let us give the question a short name. Let $p$ be a prime and $a$ a whole number
 Now a small thing with large consequences. We asked for which primes $p$ the number $5$ is a square. Ask the other way round: for which primes $p$ is *$p$ a square for $5$*?
 
 :::try turned
-Find out which primes, other than $2$ and $5$, divide one of the numbers $y^2 - p$ by $5$. That is: when does $5$ divide $y^2 - p$ for some $y$? Look at the last digit of $p$.
+For which primes $p$, other than $2$ and $5$, does $5$ divide $y^2 - p$ for some $y$? Look at the last digit of $p$.
 +++ A hint
 Which remainders can $y^2$ leave on division by $5$?
 +++ Ours
-The squares $0, 1, 4, 9, 16$ leave the remainders $0, 1, 4, 4, 1$. So $p$ is a square for $5$ exactly if it leaves $0$, $1$ or $4$. Apart from $5$ itself, these are the primes that end in $1$, $6$, $4$ or $9$, and no odd number ends in $6$ or $4$. So the primes are those that end in $1$ or in $9$.
+The squares $0, 1, 4, 9, 16$ leave the remainders $0, 1, 4, 4, 1$. So $p$ is a square for $5$ exactly if it leaves $1$ or $4$, for $p = 5$ is left out. These are the numbers that end in $1$, $6$, $4$ or $9$, and $p$ is odd. So the primes are those that end in $1$ or in $9$.
 :::
 
 These are the same primes. It took one line to find out for which $p$ the number $p$ is a square for $5$, because there are only five remainders to look at. For which $p$ the number $5$ is a square for $p$ seems to be a new question for each $p$. And the answers agree, as far as we have looked.
@@ -77,7 +77,7 @@ Which primes have opposite answers with $3$? With $7$? Look at their remainders 
 The two fields agree if at least one of the two primes leaves $1$ on division by $4$. If both leave $3$, they are opposite: exactly one of the two is dark.
 :::
 
-This is a rule for all pairs of primes, seen in a small table. Leonhard Euler and Adrien-Marie Legendre both conjectured it. The first proof was found by Carl Friedrich Gauss. In his diary it stands under 8 April 1796, three weeks before his nineteenth birthday, and in private he called it the *golden theorem*. He came back to it again and again, and left eight proofs. Today more than two hundred are known. Nobody collects two hundred proofs because of a doubt that it is true. One would like to know *why*.
+This is a rule for all pairs of primes, seen in a small table. Leonhard Euler and Adrien-Marie Legendre both conjectured it. The first proof was found by Carl Friedrich Gauss. In his diary it stands under 8 April 1796, and in private he called it the *golden theorem*. He came back to it again and again, and left eight proofs. Today more than two hundred are known. Nobody collects two hundred proofs because of a doubt that it is true. One would like to know *why*.
 
 Before we look for the reason, let us look at a single row.
 
@@ -182,7 +182,7 @@ So a count of crossings is a power. And now it is easy to see that not all signs
 Let $p$ be an odd prime that does not divide $a$. The shuffle that brings the card $x$ to the place $ax$, for $p$ cards, has an even number of crossings exactly if $a$ is a square for $p$. As a remainder its sign is $a^{(p-1)/2}$.
 :::
 
-Egor Ivanovich Zolotarev found this in 1872. Nothing in the picture tells you what $x^2 = a$ would be. The strings know whether there is a solution, and they do not show it.
+Egor Ivanovich Zolotarev proved the law of the table with this idea in 1872. Nothing in the picture tells you what $x^2 = a$ would be. The strings know whether there is a solution, and they do not show it.
 
 :::read R:dev.grp.permutations.sign.twenty-five-exchanges | What is the sign of a permutation?
 There is another way to the sign, by exchanging two cards at a time. It explains why the sign does not depend on the names of the places.
@@ -210,7 +210,7 @@ $$0 + 1 + 2 + \dots + (m - 1) = \frac{m(m-1)}2 = \frac{n^2 - 1}8$$
 crossings. For $n = 1, 3, 5, 7$ this is $0, 1, 3, 6$. If $n$ grows by $8$, then $m$ grows by $4$, and the number changes by $4m + 6$, which is even. So the sign is $+$ if $n$ leaves $1$ or $7$ on division by $8$, and $-$ if it leaves $3$ or $5$.
 :::
 
-This is a real shuffle. Cut a pack into two halves and let them fall into each other, card by card, so that the first card stays the first. That is multiplication by $2$. And it answers the question about $x^2 - 2$: *no* prime that leaves $3$ or $5$ on division by $8$ will ever divide such a number, and every prime that leaves $1$ or $7$ does divide some.
+This is a real shuffle. Cut a pack into two halves and let them fall into each other, card by card, so that the first card stays the first. That is multiplication by $2$. (If the pack is even, the last card stays too, and one leaves it out.) And it answers the question about $x^2 - 2$: *no* prime that leaves $3$ or $5$ on division by $8$ will ever divide such a number, and every prime that leaves $1$ or $7$ does divide some.
 
 :::law The first two
 For every odd $n \ge 1$ the sign $s_n(-1)$ is $+$ if $n$ leaves $1$ on division by $4$, and $-$ if it leaves $3$. The sign $s_n(2)$ is $+$ if $n$ leaves $1$ or $7$ on division by $8$, and $-$ if it leaves $3$ or $5$.
@@ -240,7 +240,7 @@ Along the diagonal, in which row and which column does the card $k$ lie? Why doe
 After $k$ steps one has gone down $k$ rows and to the right $k$ columns. So the row is the remainder of $k$ on division by $m$, and the column is the remainder of $k$ on division by $n$. If two cards $k$ and $l$ had the same place, both $m$ and $n$ would divide $k - l$. As they have no common factor, $mn$ would divide $k - l$. But both numbers lie between $0$ and $mn - 1$.
 :::
 
-Now gather nothing and deal nothing again. Let the cards *move* on the table from one layout to the next. Each time this is a shuffle of $mn$ places, and it has a sign. (To count crossings one has to number the places. But if one numbers them in another way, the sign stays. For that means to change the names first, then to shuffle, and then to change the names back, and the two changes of names have the same sign.)
+Now let the cards *move* on the table from one layout to the next. Each time this is a shuffle of $mn$ places, and it has a sign. (To count crossings one has to number the places. But if one numbers them in another way, the sign stays. For that means to change the names first, then to shuffle, and then to change the names back, and the two changes of names have the same sign.)
 
 :::try fromrows
 Let the cards go from the layout by rows to the layout along the diagonal. In which column does a card arrive? Look at a single column. What happens in it? Conclude that the sign of this shuffle is $s_m(n)$.
@@ -271,7 +271,7 @@ Try it with $3$ rows and $5$ columns. Take two places, one further down and the 
 +++ Ours
 Two places in the same row or in the same column are in the same order both times. If one place lies further down *and* further to the right, it comes later both times. There remain the pairs in which one place lies further down and the other further to the right. By rows the upper one comes first, by columns the left one, and these are different places. So exactly these pairs change their order.
 
-Such a pair is found by choosing two rows and two columns. In the four fields where they cross there is exactly one such pair, the one of the falling to the left. So there are
+Such a pair is found by choosing two rows and two columns. In the four fields where they cross there is exactly one such pair: the upper right field and the lower left one. So there are
 $$\frac{m(m-1)}2 \cdot \frac{n(n-1)}2$$
 crossings. As $m$ and $n$ are odd, this is odd exactly if $\frac{m-1}2$ and $\frac{n-1}2$ are both odd, that is, if both $m$ and $n$ leave $3$ on division by $4$.
 :::
@@ -284,9 +284,9 @@ $$s_m(n) = s_n(m),$$
 unless both leave $3$ on division by $4$. In that case the two signs are opposite.
 :::
 
-For two primes this is the golden theorem. *Two different odd primes $p$ and $q$ are squares for each other or not, both alike, unless both leave $3$ on division by $4$. Then exactly one is a square for the other.* The table is explained. And so is the exception, which looked so arbitrary: it counts whether one can choose two rows and two columns in an odd number of ways.
+Zolotarev's proof has been told with cards by Matthew Baker, and this is nearly his way. For two primes it is the golden theorem. *Two different odd primes $p$ and $q$ are squares for each other or not, both alike, unless both leave $3$ on division by $4$. Then exactly one is a square for the other.* The table is explained. And so is the exception, which looked so arbitrary: it counts whether one can choose two rows and two columns in an odd number of ways.
 
-And $x^2 - 5$? As $5$ leaves $1$ on division by $4$, there is no exception with $5$. So $5$ is a square for $p$ exactly if $p$ is a square for $5$, and that can be seen from the last digit. *No* number $x^2 - 5$, however large, has a prime factor that ends in $3$ or $7$, except the prime factor $5$ and $2$, which end in neither. Now it is proved.
+And $x^2 - 5$? As $5$ leaves $1$ on division by $4$, there is no exception with $5$. So $5$ is a square for $p$ exactly if $p$ is a square for $5$, and that can be seen from the last digit. *No* number $x^2 - 5$, however large, has a prime factor that ends in $3$ or in $7$. Now it is proved, for all primes at once, and also that each prime ending in $1$ or $9$ does come.
 
 :::try closing
 Which primes divide the numbers $x^2 - 3$? Prove the rule with the remainders of $12$.
@@ -350,7 +350,7 @@ Let $aj = j' + nc$, where $j'$ is the remainder. Then $a(ni + j) = n(ai + c) + j
 Do it in two steps. First each card goes from the column $j$ to the column $j'$ in its own row. In each of the $m$ rows this is the shuffle by $a$ for $n$ cards. The sign is $s_n(a)$, multiplied $m$ times by itself, and that is $s_n(a)$. Then each card goes in its column from the row $i$ to the row $ai + c$, where $c$ depends only on the column. That is multiplication by $a$, followed by moving on in a round, which is even. There are $n$ columns, so the sign is $s_m(a)$.
 :::
 
-So the sign for a number $n$ is the product of the signs for its prime factors, each taken as often as it occurs. For $15$ and $2$ it was minus times minus. This is the reason why it does not see that $2$ is a square neither for $3$ nor for $5$.
+So the sign for a number $n$ is the product of the signs for its prime factors, each taken as often as it occurs. For $15$ and $2$ it was minus times minus. So the sign for $15$ is $+$, although $2$ is not a square for $3$ and not for $5$.
 
 ## The few that decide
 
@@ -395,7 +395,7 @@ In the second case take $a = 1 + \frac np$. What is $a^2$, as a remainder of $n$
 +++ Ours
 *First case.* There is such an $a$, because $p$ and $m$ have no common factor (the layout along the diagonal). Then $s_n(a) = s_p(a)\,s_m(a) = -$. If $a^{(n-1)/2}$ were $-1$ on division by $n$, it would be $-1$ on division by $m$. But there it is $1$, and $m \ge 3$. So $a$ finds $n$ out.
 
-*Second case.* Let $u = \frac np$. As $p$ divides $u$, the number $n$ divides $u^2$. So $a^2 = 1 + 2u$ as remainders of $n$, and in general $a^k = 1 + ku$. Every prime factor of $n$ divides $u$, so $a$ has no common factor with $n$. With $k = \frac{n-1}2$ the power is $1 + ku$. If this were $1$, then $n$ would divide $ku$, and $p$ would divide $k$. But $p$ divides $n = 2k + 1$, so it does not divide $k$. If it were $-1$, then $p$ would divide $2 + ku$, and so $2$. Neither can be.
+*Second case.* Let $u = \frac np$. As $p$ divides $u$, the number $n$ divides $u^2$. So $a^2 = 1 + 2u$ as remainders of $n$, and in general $a^k = 1 + ku$. Every prime factor of $n$ divides $u$, so $a$ has no common factor with $n$. With $k = \frac{n-1}2$ the power is $1 + ku$. If this were $1$, then $n$ would divide $ku$, and $p$ would divide $k$. But $p$ divides $n = 2k + 1$, so it does not divide $k$. If it were $-1$, then $n$ would divide $2 + ku$, and so $p$ would divide $2$. Neither can be.
 :::
 
 :::law A test with a coin
@@ -495,7 +495,7 @@ Let $A = \zeta + \zeta^4$ and $B = \zeta^2 + \zeta^3$. What are $A + B$ and $A \
 $A + B = -1$, because all five corners together give $0$. And $AB = \zeta^3 + \zeta^4 + \zeta^6 + \zeta^7 = \zeta^3 + \zeta^4 + \zeta + \zeta^2 = -1$. So $g^2 = (A - B)^2 = (A + B)^2 - 4AB = 1 + 4 = 5$.
 :::
 
-So $\sqrt5 = \zeta - \zeta^2 - \zeta^3 + \zeta^4$, or $2\cos 72° - 2\cos 144°$. *The root of $5$ is made of the corners of the pentagon, and the signs of the squares for $5$ tell how.*
+And $g = 2\cos 72° - 2\cos 144°$ is positive. So $\sqrt5 = \zeta - \zeta^2 - \zeta^3 + \zeta^4$. *The root of $5$ is made of the corners of the pentagon, and the signs of the squares for $5$ tell how.*
 
 :::try gausssquare
 Show in general that $g^2 = s_p(-1) \cdot p$. So it is $p$ if $p$ leaves $1$ on division by $4$, and $-p$ if it leaves $3$.
@@ -567,7 +567,7 @@ Once the two primes met on a table with rows and columns, once in a polygon with
 
 ## Beyond squares
 
-Nothing in this argument needs a square. Take any polynomial whose zeros are made of the corners of a polygon. A prime $q$ moves the corners, and so it moves the zeros. It divides a value of the polynomial if some zero stays where it is.
+Nothing in this argument needs a square. Take any polynomial whose zeros are made of the corners of a polygon. A prime $q$ moves the corners, and so it moves the zeros. Leave out finitely many primes. Then $q$ divides a value of the polynomial exactly if some zero stays where it is.
 
 :::piece cubes
 :::
@@ -595,7 +595,7 @@ For such a prime, when do $x^3$ and $y^3$ leave the same remainder? Write $p = 3
 +++ Ours
 $(x^3)^{2k+1} = x^{6k+3} = x^{2(p-1)} \cdot x$, for $2(p - 1) = 6k + 2$. By Fermat's theorem this is $x$ as a remainder, and for $x = 0$ it is clear. So one can calculate $x$ back from $x^3$. So different $x$ have different cubes, and every remainder is a cube, $2$ as well.
 
-Among the primes that leave $1$, those that divide a value begin with $31, 43, 109, 127, 157$. All others up to $157$ fail. No list of remainders fits, whatever one divides by.
+Among the primes that leave $1$, those that divide a value begin with $31, 43, 109, 127, 157$. All others up to $157$ fail. Sort them by their remainders on division by $7$, by $9$ or by any small number: allowed and forbidden ones stand in the same columns.
 :::
 
 *On trust:* there is no such list, however large the divisor. Gauss knew the rule that takes its place. A prime $p$ that leaves $1$ on division by $3$ divides some $x^3 - 2$ exactly if $p = u^2 + 27v^2$ with whole numbers $u$ and $v$. Indeed $31 = 4 + 27$, $43 = 16 + 27$, $109 = 1 + 108$ and $127 = 100 + 27$. That is a law too, but one of another kind.
@@ -659,7 +659,7 @@ We have $1 < n < p$. Let $kn$ be the first multiple beyond $p$. As $p$ is a prim
 
 ## Still open
 
-**The values themselves.** We know which primes *divide* the numbers $x^2 - 5$. Is $x^2 - 5$ itself a prime infinitely often? It begins with $11, 31, 59, 139, 191, 251$. Nobody has proved that it goes on, neither here nor for $x^2 + 1$. In fact no polynomial of degree two or more with one variable is known to have infinitely many primes among its values, if one leaves it to the polynomial and does not choose the values.
+**The values themselves.** We know which primes *divide* the numbers $x^2 - 5$. Is $x^2 - 5$ itself a prime infinitely often? It begins with $11, 31, 59, 139, 191, 251$. Nobody has proved that it goes on, neither here nor for $x^2 + 1$. In fact no polynomial of degree two or more with one variable is known to have infinitely many primes among its values.
 
 **The first nonsquare.** We have seen that it is not much larger than $\sqrt p$. It is expected to be smaller than every fixed power of $p$, if $p$ is large. The best bound in the textbooks is a little more than the power $p^{0.152}$.
 

@@ -211,7 +211,7 @@ You cannot tell from the look of a rule whether it survives. This is why it has 
 :::
 
 :::write forced proof | Not quite free
-Nothing seems to force us to take $0$. Suppose that somebody agrees on other values: for every rational number $a$ they choose some rational number as the value of $a/0$. (This leaves more freedom than the stand-ins above. The properties $x \cdot 0 = 1$ and $x \cdot 0 = 2$ are the same, since no number has them. So one stand-in $e$ would give $1/0$ and $2/0$ the same value.) But they want to keep the rule for multiplying fractions without any condition:
+Nothing seems to force us to take $0$. Suppose that somebody agrees on other values: for every rational number $a$ they choose some rational number as the value of $a/0$. (This leaves more freedom than the stand-ins above. The properties $x \cdot 0 = 1$ and $x \cdot 0 = 2$ are the same, since no number has them. So one choice of stand-ins $e$ would give $1/0$ and $2/0$ the same value.) But they want to keep the rule for multiplying fractions without any condition:
 
 > $\dfrac ab \cdot \dfrac cd = \dfrac{a\,c}{b\,d}$ for all rational numbers $a, b, c, d$.
 

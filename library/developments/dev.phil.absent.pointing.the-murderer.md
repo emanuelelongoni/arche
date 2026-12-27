@@ -208,7 +208,7 @@ Only the fourth is about the man in the corner because he is meant. The first tw
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "The $F$ is $G$" can be about whoever fits the words, or about somebody whom the speaker means.
-- If the words fit exactly the one who is meant, the two never differ in truth value. To tell them apart by what is true one needs cases in which they do not fit.
+- If the words fit exactly the one who is meant, the two never differ in truth value. They can differ if the words do not fit the one who is meant, or fit somebody else as well.
 - Ask of a surprising use: is it said, or only meant?
 - That a use is regular is evidence for a meaning of its own. Whether it is enough is disputed.
 - State a disagreement in such a way that both sides would accept your words.

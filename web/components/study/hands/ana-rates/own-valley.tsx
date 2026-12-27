@@ -30,8 +30,27 @@ function timed(t: number) {
   while (digits < 6 && Math.abs(Number(t.toFixed(digits)) - LONG) < 1e-9) digits++;
   return dec(t, digits);
 }
+/** A distance and the time of its swing, or null if there is none. */
+type Timed = readonly [a: number, time: number | null];
+const SAMPLES = 180;
+/** For a drawn line fewer points of each integral are enough, so that it follows the hand. */
+const DRAWN = 600;
+/** Where the time changes much from one distance to the next, those between them are calculated too. */
+function finer(valley: Valley, piece: Timed[], deep = 6): Timed[] {
+  const out: Timed[] = piece.slice(0, 1);
+  for (let i = 1; i < piece.length; i++) {
+    const [[a, s], [b, t]] = [piece[i - 1], piece[i]];
+    if (deep > 0 && s !== null && t !== null && Math.abs(s - t) > 0.4 && Math.min(s, t) < LONG) {
+      const m = (a + b) / 2;
+      out.push(...finer(valley, [piece[i - 1], [m, period(valley, m, DRAWN)], piece[i]], deep - 1).slice(1));
+    } else out.push(piece[i]);
+  }
+  return out;
+}
 const own = kept<Shape & { given: number; h: number }>({ ...GIVEN[1].shape, given: 1, h: 1 });
 
+/** The left end of the drawn landscape is −2, up to rounding. */
+const EDGE = -2 - 1e-6;
 const [CX, U, FLOOR, TALL] = [230, 105, 268, 120];
 const X = (x: number) => CX + x * U;
 const Y = (v: number) => FLOOR - v * TALL;
@@ -50,11 +69,12 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
   /** Where the time grows beyond every bound the curve is cut, and led close to that distance from both sides. */
   const cuts = useMemo(() => endless(valley, FAR), [valley]);
   const pieces = useMemo(() => {
+    if (show === "spring") return [];
     const close = cuts.flatMap((c) => [3e-3, 1e-3, 1e-4, 1e-5, 1e-6].flatMap((e) => [c - e, c + e])).filter((a) => a > 0 && a <= FAR);
-    const all = [...Array.from({ length: 60 }, (_, i) => ((i + 1) * FAR) / 60), ...close].filter((a) => cuts.every((c) => Math.abs(a - c) > 5e-7)).sort((x, y) => x - y);
-    const timed = all.map((a) => [a, period(valley, a)] as const);
-    return [0, ...cuts].map((c, i) => timed.filter(([a]) => a > c && a < (cuts[i] ?? Infinity)));
-  }, [valley, cuts]);
+    const all = [...Array.from({ length: SAMPLES }, (_, i) => ((i + 1) * FAR) / SAMPLES), ...close].filter((a) => cuts.every((c) => Math.abs(a - c) > 5e-7)).sort((x, y) => x - y);
+    const timed = all.map((a): Timed => [a, period(valley, a, DRAWN)]);
+    return [0, ...cuts].map((c, i) => finer(valley, timed.filter(([a]) => a > c && a < (cuts[i] ?? Infinity))));
+  }, [valley, cuts, show]);
   const T = valley.bend ? (2 * Math.PI) / Math.sqrt(valley.bend) : null;
   const t = period(valley, h);
   const goes = course(valley, h);
@@ -83,7 +103,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
       <p>
         {show === "spring"
           ? `Shape a valley with the two green points, and choose with the other one how far out the thing is let go. ${valley.bend ? "The dashed line is the spring at the bottom." : "There is no spring at the bottom of this one."}`
-          : "This is still your valley. The second picture shows the time of a swing for distances from 0.03 to 1.8, calculated at sixty of them and joined. The narrow swings stand on the left. At a dotted upright line the time grows beyond every bound. Where the curve is missing, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
+          : "This is still your valley. The second picture shows the time of a swing for distances from 0.01 to 1.8. The narrow swings stand on the left. The curve joins calculated times, so it can miss a very narrow peak. At a dotted upright line the time grows beyond every bound. Where the curve is missing, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
       </p>
       <Choose names={offered.map((g) => g.name)} at={offered.findIndex((g) => g.i === given)} on={(k) => own.set({ ...offered[k].shape, given: offered[k].i })} label="A valley to begin with" />
       <div className={show === "times" ? "duo duo--even" : "duo"}>
@@ -93,7 +113,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
             {valley.bend ? <path className="beside beside--broken" d={line(ground.map(([x]) => [X(x), Y((valley.bend! * x * x) / 2)] as const), inside)} /> : null}
             <path className="law" d={line(ground.map(([x, v]) => [X(x), Y(v)] as const), inside)} />
             {b !== null && <path className="guide" d={`M${X(Math.max(b, -2.1)).toFixed(1)} ${Y(valley.v(h)).toFixed(1)}H${X(h).toFixed(1)}`} />}
-            {b !== null && b > -2 && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
+            {b !== null && b >= EDGE && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
             <path className="guide" d={`M${X(h).toFixed(1)} ${clamp(Y(valley.v(h)), 8, 300).toFixed(1)}V300`} />
             {Y(valley.v(h)) < 8 && <path className="hop hop-b" d={`M${X(h).toFixed(1)} 36V10m-7 9l7 -9l7 9`} />}
           </svg>
@@ -102,7 +122,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
           <Grip svg={svg} x={X(h)} y={300} now={h} min={0.05} max={FAR} kind="b" label="How far out the thing is let go" move={(x) => far((x - CX) / U)} nudge={(d) => far(h + d / 20)} />
         </svg>
         {show === "times" && (
-          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for sixty distances at which the thing is let go. ${t === null ? `At ${short(h)} there is no swing about 0.` : t > LONG ? `At ${short(h)} the time, ${timed(t)}, lies above the picture.` : ""}`}>
+          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for the distances from 0.01 to 1.8. ${t === null ? `At ${short(h)} there is no swing about 0.` : t > LONG ? `At ${short(h)} the time, ${timed(t)}, lies above the picture.` : ""}`}>
             <path className="axis" d={`M${H(0)} 20V${BOTTOM}H436`} />
             {[0, 5, 10].map((s) => (
               <text key={s} x={24} y={S(s) + 6}>
@@ -147,7 +167,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
           {T ? (
             <p>
               {t !== null && `That is ${compare}, which takes ${dec(T)}. `}
-              {b !== null && b <= -2 && `On the other side it goes as far as ${dec(b)}, beyond the picture. `}
+              {b !== null && b < EDGE && `On the other side it goes as far as ${dec(b)}, beyond the picture. `}
               {good === null || good < 0.01
                 ? "Even at the distance 0.01 it is out by more than one percent. The theorem still promises that narrower swings come as near as you like."
                 : good >= FAR - 1e-9

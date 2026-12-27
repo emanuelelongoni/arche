@@ -85,11 +85,10 @@ export function endless(valley: Valley, far: number) {
 }
 
 /** The time of a whole swing: twice the integral of dx / √(2 (V(a) - V(x))) from one turning place to the other. */
-export function period(valley: Valley, a: number) {
+export function period(valley: Valley, a: number, N = 4000) {
   const b = turn(valley, a);
   if (b === null) return null;
   const height = valley.v(a);
-  const N = 4000;
   let sum = 0;
   for (let i = 0; i < N; i++) {
     const u = ((i + 0.5) / N - 0.5) * Math.PI;

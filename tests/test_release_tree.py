@@ -70,13 +70,26 @@ def test_atoms_without_a_certificate_stay_as_they_are():
     assert words(files)[ATOM.format("s")].endswith("old") and {Path(p).stem for p in files} == {"s", "t", "t.proof", "d"}
 
 
-def test_stories_go_together():
+def test_stories_that_are_online_change_together():
     story = "web/components/days/stories/{}.tsx"
-    old = Commit("old", {story.format("A"): "1", "web/lib/days/days.ts": "1"})
+    old = Commit("old", {story.format("A"): "1", story.format("B"): "0", "web/lib/days/days.ts": "1"})
     new = Commit("new", {story.format("A"): "2", story.format("B"): "1", "web/lib/days/days.ts": "2"})
     assert release_tree.compose(old, new, {"story:A": "2"})[3]
     assert words(release_tree.compose(old, new, {})[0]) == old.files
     assert words(release_tree.compose(old, new, {"story:A": "2", "story:B": "1"})[0]) == new.files
+
+
+def test_a_new_story_can_wait():
+    story, page = "web/components/days/stories/{}.tsx", "web/components/days/DayPage.tsx"
+    line = '  {}: dynamic(() => import("./stories/{}")),\n'
+    old = Commit("old", {story.format("Pair"): "1", page: line.format("pair", "Pair")})
+    new = Commit("new", {story.format("Pair"): "2", story.format("Names"): "1", story.format("Names2"): "1",
+                         page: line.format("pair", "Pair") + line.format("names", "Names") + line.format("more", "Names2")})
+    files, held, _, faults = release_tree.compose(old, new, {"story:Pair": "2", "story:Names2": "1"})
+    assert held == ["story:Names"] and not faults
+    assert set(files) == {story.format("Pair"), story.format("Names2"), page}
+    assert release_tree.untold(files, lambda p: files[p][1], held) == {page: line.format("pair", "Pair") + line.format("more", "Names2")}
+    assert release_tree.untold(files, lambda p: files[p][1], []) == {}
 
 
 def plan(design=None, outline=()):

@@ -29,7 +29,7 @@ const goTo = (story: HTMLElement | null) => {
   story?.scrollIntoView({ block: "start" });
   story?.focus({ preventScroll: true });
 };
-/** The special readings. A day may do without one. */
+/** The special readings. A day may do without one, and then its page leads to a reading. One line for each: tools/release_tree.py takes out the line of a story that waits. */
 const STORIES: Partial<Record<PostId, ComponentType>> = {
   whole: dynamic(() => import("./stories/Whole")),
   isle: dynamic(() => import("./stories/Isle")),
@@ -120,6 +120,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
     );
   const Show = SHOWS[shown.post.id];
   const Tells = STORIES[shown.post.id];
+  const post = Tells || shown.post.read.href !== STORY ? shown.post : { ...shown.post, read: { href: shown.post.ways[0].href, text: "Go one step further" } };
   const [before, after] = [plus(at, -1), plus(at, 1)];
   return (
     <main className="front">
@@ -157,7 +158,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
               tell(true);
             }}
           >
-            <Show key={at} post={shown.post} />
+            <Show key={at} post={post} />
           </div>
           <div className="dateline">
             <nav aria-label="Days">

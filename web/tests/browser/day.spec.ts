@@ -205,12 +205,12 @@ test("every day has its story, with its sources, and it fits on a phone", async 
   for (const [date, title] of [
     ["2026-12-26", ""],
     ["2026-12-27", ""],
-    ["2026-12-28", "Where the seven comes from"],
-    ["2026-12-29", "The debt that is never paid"],
-    ["2026-12-30", "“I see it, but I don’t believe it”"],
-    ["2026-12-31", "Two full turns"],
-    ["2027-01-01", "Half on"],
-    ["2027-01-02", "The thirtieth of February"],
+    ["2026-12-28", "Where the seven comes from"], // stories/Seventh
+    ["2026-12-29", "The debt that is never paid"], // stories/Wager
+    ["2026-12-30", "“I see it, but I don’t believe it”"], // stories/Pair
+    ["2026-12-31", "Two full turns"], // stories/Solid
+    ["2027-01-01", "Half on"], // stories/Midnight
+    ["2027-01-02", "The thirtieth of February"], // stories/Names
   ]) {
     await page.clock.setFixedTime(new Date(`${date}T12:00:00+01:00`));
     await page.goto("/");

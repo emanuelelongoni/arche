@@ -1,0 +1,134 @@
+owner: dev.ring.gauss.worlds.three-tables
+piles:
+- name: kinds
+  title: Which arithmetic?
+  show: 2
+  place: before "Not prime. So is there a factor?"
+  note: '*Ask for one number first.* Is there an ordinary remainder whose square is $-1$? Everything else about the ring
+    follows from the answer, and also how many numbers have an inverse.'
+  items:
+  - id: dev.ring.gauss.worlds.three-tables/units-in-four-rings
+    marks: {purpose: units-modulo-p, capability: apply, about: [ring.gauss.three-worlds], needs: [], world: gaussian integers
+        modulo p, load: 2, belief: All numbers other than 0 have an inverse.}
+    form: numbers
+    question: Calculate with the numbers $x + yi$, where $i^2 = -1$ and $x, y$ are remainders modulo $p$. How many of these
+      numbers have an inverse?
+    rows:
+    - $p = 2$
+    - $p = 3$
+    - $p = 5$
+    - $p = 7$
+    answer:
+    - 2
+    - 8
+    - 16
+    - 48
+    explanation: For $p = 3$ and $p = 7$ the number $-1$ is not a square modulo $p$. One gets a field, and every number
+      except $0$ has an inverse. This gives $9 - 1 = 8$ and $49 - 1 = 48$. For $p = 5$ the ring consists of the pairs of
+      remainders modulo $5$. A pair has an inverse if neither entry is $0$, so there are $4 \cdot 4 = 16$. For $p = 2$ the
+      numbers are $0, 1, i, 1 + i$. Here $1$ and $i$ have inverses, and $1 + i$ has none, because its square is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Units.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Units.units_in_four_rings
+      scope: "Counts in the Gaussian quotients with the field cases, product isomorphism and unit criterion, and all four elements and units modulo two."
+  - id: dev.ring.gauss.worlds.three-tables/zero-without-zero
+    marks: {purpose: stays-prime, capability: recognise, about: [ring.gauss.three-worlds], needs: [], world: gaussian integers,
+      load: 1, belief: Every odd prime number stays prime.}
+    form: choice
+    many: true
+    question: For which prime numbers $p$ are there Gaussian integers $z$ and $w$ such that $p$ divides $zw$, but neither
+      $z$ nor $w$?
+    options:
+    - $2$
+    - $11$
+    - $19$
+    - $29$
+    - $37$
+    - $43$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: Such $z$ and $w$ exist exactly if $-1$ is a square modulo $p$. This holds for $p = 2$ and for the prime
+      numbers with the remainder $1$ modulo $4$. Here these are $2$, $29$ and $37$. For example $12^2 + 1 = 145 = 5 \cdot
+      29$ and $6^2 + 1 = 37$. The numbers $11$, $19$ and $43$ have the remainder $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Zero.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Zero.certificate
+      scope: "Both criteria for existence of a product witness for every rational prime, all six answers, residues and example identities."
+- name: roots
+  title: From a power to two squares
+  show: 3
+  place: before "Which half fails?"
+  note: '*Two steps, and two reasons.* A power gives a square root of $-1$, because the ring modulo $p$ is finite. A common
+    divisor gives the two squares, because one can divide with remainder.'
+  items:
+  - id: dev.ring.gauss.worlds.three-tables/root-from-a-power
+    marks: {purpose: find-a-root, capability: apply, about: [nt.reciprocity.euler-criterion], needs: [], world: integers
+        modulo p, load: 2, belief: A square root of -1 can only be found by trying.}
+    form: numbers
+    question: In each line $c$ is not a square modulo the prime number $p$. Calculate the remainder of $c^{(p-1)/4}$ on
+      division by $p$. (Its square is $-1$ modulo $p$.)
+    rows:
+    - $p = 13$, $c = 2$
+    - $p = 17$, $c = 3$
+    - $p = 29$, $c = 2$
+    answer:
+    - 8
+    - 13
+    - 12
+    explanation: $2^3 = 8$, and $8^2 = 64 = 5 \cdot 13 - 1$. Next $3^4 = 81 = 4 \cdot 17 + 13$, and $13^2 = 169 = 10 \cdot
+      17 - 1$. Last $2^7 = 128 = 4 \cdot 29 + 12$, and $12^2 = 144 = 5 \cdot 29 - 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Power.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Power.certificate
+      scope: "For each of the three rows proves primality, nonsquareness, the remainder and its square modulo the prime, and all numerical identities."
+  - id: dev.ring.gauss.worlds.three-tables/which-line-fails
+    marks: {purpose: prime-or-irreducible, capability: explain, about: [ring.factors.false-converse, ring.quadratic.prime-from-root],
+      needs: [], world: square root of -5, load: 2, belief: What is not prime has a proper factor.}
+    form: fault
+    question: Someone wants to split $3$ into two factors among the numbers $x + y\sqrt{-5}$ with whole $x$ and $y$. The
+      norm $N(x + y\sqrt{-5}) = x^2 + 5y^2$ respects products, and only $1$ and $-1$ have an inverse among these numbers.
+      Which is the first line that does not follow?
+    lines:
+    - $3$ divides $(1 + \sqrt{-5})(1 - \sqrt{-5}) = 6$, and it divides neither factor.
+    - So $3$ is not a prime element of this ring.
+    - So $3 = \alpha\beta$, where neither $\alpha$ nor $\beta$ has an inverse.
+    - So $N(\alpha) = N(\beta) = 3$.
+    answer: 2
+    explanation: 'The first two lines are right: a prime element that divides a product divides a factor, and $3$ does not.
+      But that $3$ is not prime does not give two factors. In fact there are none, because $x^2 + 5y^2 = 3$ has no solution.
+      The last line would be right if the third were.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Fault.which_line_fails
+      scope: "In the ring adjoining a square root of minus five, proves the first two lines, disproves the third, proves the conditional last inference and checks the norm and unit claims."
+  - id: dev.ring.gauss.worlds.three-tables/euclid-with-i
+    marks: {purpose: common-divisor-with-i, capability: apply, about: [ring.quadratic.prime-from-root], needs: [], world: gaussian
+        integers, load: 3, belief: Both factors of p divide a + i.}
+    form: choice
+    question: We have $34^2 + 1 = 13 \cdot 89$. Euclid's algorithm for $89$ and $34 + i$ among the Gaussian integers gives
+      a greatest common divisor. Which of these is one?
+    options:
+    - $5 - 8i$
+    - $5 + 8i$
+    - $1$
+    - $34 + i$
+    notes:
+    - Does it divide $34 + i$? Calculate $(34 + i)(5 + 8i)$ and compare with $89$.
+    - ''
+    - Then $1$ would be a combination of $89$ and $34 + i$. Multiply it by $34 - i$.
+    - Its norm is $13 \cdot 89$, and this does not divide $89^2$.
+    answer: 1
+    explanation: $89 = 3 \cdot (34 + i) - (13 + 3i)$, and $34 + i = 3 \cdot (13 + 3i) - (5 + 8i)$, and $13 + 3i = (1 - i)(5
+      + 8i)$. So $5 + 8i$ is a greatest common divisor, and $89 = 5^2 + 8^2$. The number $5 - 8i$ divides $89$ too, but
+      it does not divide $34 + i$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Euclid.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Euclid.euclid_with_i
+      scope: "All three divisions with decreasing norms, the full gcd property, conjugate divisibility, both numerical identities and rejection of all three distractors."

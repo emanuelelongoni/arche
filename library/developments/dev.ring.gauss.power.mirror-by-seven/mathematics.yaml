@@ -1,0 +1,26 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the pauses of "Fermat does not reach i"
+  claim: In the Gaussian integers (2 + i)^7 = -278 - 29i. Modulo 7 (2 + i)^7 = 2 - i, (1 + 3i)^7 = 1 - 3i and (3 + 2i)^100 = i, and z^49 = z for every Gaussian
+    integer z. Modulo 5 (2 + i)^5 = 2 + i.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven1.Powers.examples
+    scope: "All six assertions in the Gaussian integers, with congruence expressed as divisibility of differences. Applying the seventh power twice conjugates twice modulo seven, reducing the hundredth power to a fourth power."
+- id: m2
+  place: '"Fermat does not reach i", the last lines'
+  claim: Let p be a prime number with p = 1 modulo 4 and z a Gaussian integer that has an inverse modulo p. Then z^(p-1) = 1 modulo p.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven1/Units.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven1.Units.units
+    scope: "Every Gaussian integer with a multiplicative inverse modulo a prime congruent to one modulo four has its (p−1)st power congruent to one modulo p. Uses the inverse only in the quotient."
+- id: m3
+  place: The tool after the drills on powers
+  claim: For all integers x and y the numbers (x + yi)^2 and x + y are equal modulo 2 in Z[i].
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven3/Square.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven3.Square.certificate
+    scope: "For arbitrary integers x and y, constructs a Gaussian integer whose double is the difference of the stated square and the real integer x plus y."

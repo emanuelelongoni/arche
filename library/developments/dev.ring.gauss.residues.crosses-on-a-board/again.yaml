@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Five numbers, and no fewer
+  ask: Setting $2 + i$ to zero makes $5 = 0$. How do you know that $1$ has not become $0$ too?
+  say: By a map. $x + yi \mapsto x - 2y$ modulo $5$ respects sums and products and sends $2 + i$ to $0$, so it sends every multiple of $2 + i$
+    to $0$. It does not send $1$ to $0$. A calculation shows that numbers become equal, and a map shows that they stay different.
+- part: Solving for $i$
+  ask: Set $a + bi \ne 0$ to zero. When does $i$ become an ordinary number, and when not?
+  say: Exactly if $a$ and $b$ have no common factor greater than $1$. Then $b$ has an inverse modulo $N = a^2 + b^2$, and $i = -\frac ab$ modulo
+    $N$. If $d > 1$ divides both, then every multiple of $a + bi$ is a multiple of $d$, and $c - i$ is none.
+- part: How many, in every case?
+  ask: Why are there exactly $N(z)$ classes modulo $z \ne 0$, although nobody can list them easily?
+  say: Modulo the ordinary number $N = z\bar z$ there are $N^2$ classes. Each class modulo $\bar z$ consists of as many classes modulo $z\bar
+    z$ as there are classes modulo $z$. So $N^2 = c(z)\,c(\bar z)$, and by reflection $c(\bar z) = c(z)$. Hence $c(z) = N$.
+- part: Tiles
+  ask: What has one to check, so that the translates of a set of points by the multiples of $z \ne 0$ cover the grid without overlap?
+  say: That the set contains exactly one point of each class modulo $z$. If it has $N(z)$ points, it is enough that no two of them differ by a
+    multiple of $z$. For $z = (r + 1) + ri$ the diamond $|x| + |y| \le r$ is such a set.

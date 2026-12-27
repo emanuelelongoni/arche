@@ -1,0 +1,29 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For all integers x and y the five numbers u - 2v, taken modulo 5 for the points (u, v) = (x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1),
+    are the five remainders 0, 1, 2, 3, 4, each once. The points (x, y) with x - 2y = 0 modulo 5 are exactly the multiples x + yi of 2 + i, and every Gaussian
+    integer lies in exactly one cross around a multiple of 2 + i.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard1/Cross.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard1.Cross.certificate
+    scope: "For every Gaussian integer the five lattice points at taxicab distance at most one represent each residue once. Explicit division identifies the zero class with multiples of 2+i. Symmetry of distance gives each point its unique centre."
+- id: m2
+  place: The problem "Thirteen numbers in a diamond"
+  claim: The map x + yi to x + 5y modulo 13 is a homomorphism of rings from the Gaussian integers onto Z/13 with the multiples of 3 + 2i as its kernel.
+    On the thirteen points with |x| + |y| at most 2 it takes each value exactly once.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard1/Diamond.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard1.Diamond.certificate
+    scope: "Constructs the ring homomorphism with i sent to 5 modulo 13, proves surjectivity and kernel exactly the multiples of 3+2i, and gives unique diamond representatives by a table and bounded differences."
+- id: m3
+  place: The tool in "Tiles"
+  claim: Let z be a Gaussian integer other than 0, and let T be a set of Gaussian integers that contains exactly one element of each class
+    modulo z. Then every Gaussian integer can be written in exactly one way as qz + s with a Gaussian integer q and an s in T.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard3/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard3.Tiles.certificate
+    scope: "For every nonzero Gaussian integer and arbitrary complete set of unique residue representatives, proves existence and uniqueness of the full quotient and remainder pair for each input."

@@ -1,0 +1,20 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Lift, and let the matrix repair it"'
+  claim: Let s = sqrt(-5) and let E be the matrix with the rows (-2, 1 - s) and (-1 - s, 3) over Z[s]. Then E^2 = E. The vectors w1 = (1 - s, 3) and w2
+    = (3, 1 + s) satisfy E w1 = w1 and E w2 = 0, and the matrix with the columns w1, w2 has the determinant -3.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingNearIdempotentBothRanks1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks1.Projection.projection
+    scope: "In Z[√−5] verifies the defining square, idempotence of the given matrix, its action on both columns, and determinant minus three of the column matrix."
+- id: m2
+  place: '"Near each point, or on pieces?"'
+  claim: Let B be the ring of all sequences with entries in Z/2 and S the ideal of the sequences with only finitely many entries 1. Let P be a prime ideal
+    that contains S, and f an element of B outside P. Then there is a prime ideal Q that does not contain f and does not contain S. For a prime ideal Q
+    the localisation of B/S at Q is zero exactly if Q does not contain S.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingNearIdempotentBothRanks1/Sequences.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks1.Sequences.sequences
+    scope: "For binary sequences and their finite-support ideal, the coordinate kernel gives the required prime, and the localized quotient module is zero precisely at primes not containing the ideal."

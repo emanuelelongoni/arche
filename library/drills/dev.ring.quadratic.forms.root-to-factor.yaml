@@ -1,0 +1,112 @@
+owner: dev.ring.quadratic.forms.root-to-factor
+piles:
+- name: two-form
+  title: A square and twice a square
+  show: 2
+  place: before "Five theorems at once"
+  note: '*First the remainder modulo 8, then the numbers.* The remainder tells whether to look at all. For small prime numbers
+    trying is then faster than Euclid''s algorithm.'
+  items:
+  - id: dev.ring.quadratic.forms.root-to-factor/find-x-and-y
+    marks: {purpose: find-the-form, capability: apply, about: [ring.quadratic.five-forms], needs: [], world: integers, load: 1,
+      belief: Every prime number has this form.}
+    form: numbers
+    question: Find positive integers $x$ and $y$ with $x^2 + 2y^2 = p$. Fill in $x$.
+    rows:
+    - $p = 67$
+    - $p = 73$
+    - $p = 97$
+    - $p = 83$
+    answer:
+    - 7
+    - 1
+    - 5
+    - 9
+    explanation: $67 = 49 + 2 \cdot 9$, $73 = 1 + 2 \cdot 36$, $97 = 25 + 2 \cdot 36$ and $83 = 81 + 2 \cdot 1$. There is
+      only one pair each time. The remainders modulo $8$ are $3$, $1$, $1$ and $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Pairs.certificate
+      scope: "Proves primality and residues and the unique positive pairs (7,3), (1,6), (5,6), (9,1) for the four rows. Positive integers are represented by positive naturals."
+  - id: dev.ring.quadratic.forms.root-to-factor/euclid-with-root-two
+    marks: {purpose: find-the-form, capability: apply, about: [ring.quadratic.prime-from-root], needs: [], world: imaginary
+        quadratic rings, load: 2, belief: Both factors of p divide a + sqrt(-2).}
+    form: numbers
+    question: We have $24^2 + 2 = 578 = 34 \cdot 17$. Find positive integers $x$ and $y$ such that $x - y\sqrt{-2}$ divides
+      both $17$ and $24 + \sqrt{-2}$ among the numbers with whole coordinates, and $x^2 + 2y^2 = 17$.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 3
+    - 2
+    explanation: $17 = 3^2 + 2 \cdot 2^2$. Both $3 + 2\sqrt{-2}$ and $3 - 2\sqrt{-2}$ divide $17$. Now $(24 + \sqrt{-2})(3
+      - 2\sqrt{-2}) = 72 + 4 + (3 - 48)\sqrt{-2} = 76 - 45\sqrt{-2}$ is not divisible by $17$, so $3 + 2\sqrt{-2}$ does
+      not divide $24 + \sqrt{-2}$. But $24 + \sqrt{-2} = (3 - 2\sqrt{-2})(4 + 3\sqrt{-2})$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Euclid.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Euclid.certificate
+      scope: "Unique positive pair (3,2) for the corrected minus sign in the quadratic integer ring. Verifies both divisors of 17, the conjugate product, failure for the plus sign and the explicit quotient."
+- name: five
+  title: A root, or no root
+  show: 2
+  place: before "Where it stops"
+  note: '*Which number must be a square?* Complete the square, then calculate modulo $p$. The answer yes or no comes before
+    any search for $x$ and $y$.'
+  items:
+  - id: dev.ring.quadratic.forms.root-to-factor/three-squares-form
+    marks: {purpose: which-form, capability: apply, about: [ring.quadratic.five-forms], needs: [], world: integers modulo
+        p, load: 2, belief: It is enough that p is odd.}
+    form: choice
+    many: true
+    question: Which of these prime numbers have the form $x^2 + xy + y^2$ with integers $x$ and $y$? (The condition for
+      odd $p$ is that $-3$ is a square modulo $p$.)
+    options:
+    - $2$
+    - $3$
+    - $7$
+    - $11$
+    - $13$
+    - $19$
+    answer:
+    - 1
+    - 2
+    - 4
+    - 5
+    explanation: $3 = 1 + 1 + 1$, $7 = 1 + 2 + 4$, $13 = 1 + 3 + 9$ and $19 = 4 + 6 + 9$. Modulo $11$ the squares are $0,
+      1, 3, 4, 5, 9$, and $-3 = 8$ is not among them. The form is odd unless $x$ and $y$ are both even, and then it is divisible
+      by $4$. So it is never $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Three.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Three.three_squares_form
+      scope: "All six verdicts, four witnesses, odd prime criterion, full square set modulo 11 and parity obstruction at 2."
+  - id: dev.ring.quadratic.forms.root-to-factor/root-without-form
+    marks: {purpose: root-is-not-enough, capability: recognise, about: [ring.quadratic.prime-from-root], needs: [], world: square
+        root of -5, load: 3, belief: A root modulo p always gives x and y.}
+    form: choice
+    many: true
+    question: For which of these prime numbers $p$ is there an integer $a$ such that $p$ divides $a^2 + 5$, although $p$
+      does not have the form $x^2 + 5y^2$ with integers $x, y$?
+    options:
+    - $3$
+    - $7$
+    - $11$
+    - $23$
+    - $29$
+    - $41$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: '$1^2 + 5 = 6$ is divisible by $3$, $3^2 + 5 = 14$ by $7$ and $8^2 + 5 = 69$ by $23$. None of the three
+      has the form: $3$ and $7$ are too small for $y \ne 0$ unless $7 - 5 = 2$ is a square, and $23 - 5 = 18$ and $23 -
+      20 = 3$ are no squares. For $11$ there is no such $a$, because $-5 = 6$ is not a square modulo $11$. And $29 = 3^2
+      + 5 \cdot 2^2$, $41 = 6^2 + 5 \cdot 1^2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Without.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Without.root_without_form
+      scope: "All six primality and answer checks with the positive witnesses, exclusions by bounds, impossibility modulo 11 and representations of 29 and 41."

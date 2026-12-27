@@ -1,0 +1,110 @@
+owner: dev.ring.gauss.residues.crosses-on-a-board
+piles:
+- name: ordinary
+  title: Which number is i?
+  show: 2
+  place: before "How many, in every case?"
+  note: '*Solve one equation.* After $a + bi$ is set to zero, $bi = -a$. Look first whether you may divide by $b$, and test
+    the result by squaring it.'
+  items:
+  - id: dev.ring.gauss.residues.crosses-on-a-board/the-number-i
+    marks: {purpose: i-as-a-number, capability: apply, about: [ring.gauss.residues], needs: [], world: gaussian integers,
+      load: 2, belief: i can never be an ordinary number.}
+    form: numbers
+    question: In the Gaussian integers set $z$ to zero. Then $i$ becomes equal to an ordinary number $c$ with $0 \le c <
+      N(z)$. Which one?
+    rows:
+    - $z = 1 + 2i$
+    - $z = 4 + i$
+    - $z = 5 + 2i$
+    answer:
+    - 2
+    - 13
+    - 12
+    explanation: For $1 + 2i$ we have $2i = -1$ modulo $5$, and the inverse of $2$ is $3$, so $i = -3 = 2$. For $4 + i$
+      we have $i = -4 = 13$ modulo $17$. For $5 + 2i$ we have $2i = -5$ modulo $29$, and the inverse of $2$ is $15$, so
+      $i = -75 = 12$. The squares $4$, $169 = 10 \cdot 17 - 1$ and $144 = 5 \cdot 29 - 1$ are $-1$, as they must be.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Values.the_number_i
+      scope: "All and only the stated integer representatives in the prescribed norm ranges, by coordinate divisibility, with inverse and square checks."
+  - id: dev.ring.gauss.residues.crosses-on-a-board/all-ordinary
+    marks: {purpose: i-as-a-number, capability: recognise, about: [ring.gauss.residues], needs: [], world: gaussian integers,
+      load: 1, belief: It depends on whether the norm is a prime number.}
+    form: choice
+    many: true
+    question: For which of these $z$ is every Gaussian integer $x + yi$ equal to an ordinary integer modulo $z$?
+    options:
+    - $3 + 4i$
+    - $3 + 3i$
+    - $7$
+    - $1 + i$
+    - $6 + 4i$
+    - $i$
+    answer:
+    - 0
+    - 3
+    - 5
+    explanation: This holds exactly if the two coordinates of $z$ have no common factor greater than $1$. So it holds for
+      $3 + 4i$, for $1 + i$ and for $i$. Modulo the unit $i$ all numbers are equal to $0$. For $3 + 3i$, $7$ and $6 + 4i$
+      there are the common factors $3$, $7$ and $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Ordinary.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Ordinary.certificate
+      scope: "General gcd criterion for congruence to ordinary integers, all six options including the unit case and the three nontrivial gcds."
+- name: count
+  title: Counting classes
+  show: 2
+  place: before "Tiles"
+  note: '*The count and the kind are two things.* The norm says how many classes there are. How often one must add $1$ to
+    come back to $0$ is another number.'
+  items:
+  - id: dev.ring.gauss.residues.crosses-on-a-board/classes-by-norm
+    marks: {purpose: count-classes, capability: apply, about: [ring.quadratic.residue-count], needs: [], world: imaginary
+        quadratic rings, load: 1, belief: Modulo 7i there are 7 classes.}
+    form: numbers
+    question: How many classes are there modulo the given number $z$ in the given ring? Here $a$ and $b$ are any integers.
+    rows:
+    - $z = 2 + 2i$ among the numbers $a + bi$
+    - $z = 7i$ among the numbers $a + bi$
+    - $z = 3 + \sqrt{-2}$ among the numbers $a + b\sqrt{-2}$
+    - $z = \sqrt{-5}$ among the numbers $a + b\sqrt{-5}$
+    answer:
+    - 8
+    - 49
+    - 11
+    - 5
+    explanation: The number of classes is the norm $z\bar z$. We get $2^2 + 2^2 = 8$, $0^2 + 7^2 = 49$, $3^2 + 2 \cdot 1^2
+      = 11$ and $0^2 + 5 \cdot 1^2 = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Count.classes_by_norm
+      scope: "Counts all four quotient rings via the norm-index theorem in the quadratic algebra with basis 1 and a square root of minus k."
+  - id: dev.ring.gauss.residues.crosses-on-a-board/how-often-one
+    marks: {purpose: count-or-kind, capability: apply, about: [ring.gauss.residues, ring.quadratic.residue-count], needs: [],
+      world: gaussian integers, load: 2, belief: Modulo z one always gets the remainders modulo the norm.}
+    form: numbers
+    question: What is the smallest integer $n \ge 1$ that is a multiple of $z$ in the Gaussian integers? (So one must add
+      $1$ exactly $n$ times to get $0$ modulo $z$.)
+    rows:
+    - $z = 3 + 4i$
+    - $z = 5$
+    - $z = 2 + 2i$
+    - $z = 6 + 3i$
+    answer:
+    - 25
+    - 5
+    - 4
+    - 15
+    explanation: If the coordinates of $z$ have no common factor greater than $1$, it is the norm. So we get $25$ for $3
+      + 4i$. For $5$ it is $5$. For $2 + 2i$ we have $(2 + 2i)(1 - i) = 4$, and $\frac{n}{2 + 2i} = \frac{n(1 - i)}4$ has
+      whole coordinates only if $4$ divides $n$. For $6 + 3i = 3(2 + i)$ we get $3 \cdot 5 = 15$. The numbers of classes
+      are $25$, $25$, $8$ and $45$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Order.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Order.how_often_one
+      scope: "Least positive integer multiple in each of the four cases by explicit Gaussian witnesses and coordinate equations, with all four quotient counts."

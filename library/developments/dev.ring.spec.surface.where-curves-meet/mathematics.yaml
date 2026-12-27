@@ -1,0 +1,36 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the pause with the four curves
+  claim: A prime ideal of Z[X] contains X^2 + 1 and X - 5 exactly if it is (2, X - 5) or (13, X - 5). The only prime ideal that contains X and X - 5 is
+    (5, X), the only one that contains X and X - 7 is (7, X), the only one that contains X - 5 and X - 7 is (2, X - 5), and none contains X and X^2 + 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet1/Linear.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Linear.certificate
+    scope: "All four prime ideal classifications as equivalences for arbitrary ideals plus exclusion of the last pair, by reduction and maximality."
+- id: m2
+  place: '"A point that is no remainder"'
+  claim: Exactly one prime ideal of Z[X] contains X^2 + 1 and X^2 - 6. It is (7, X^2 + 1), and the quotient is a field with 49 elements.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet1/Quadratic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Quadratic.certificate
+    scope: "Exact prime ideal equivalence and quotient field of cardinality 49 via adjoining a root of the irreducible quadratic modulo seven."
+- id: m3
+  place: '"All points"'
+  claim: The ring Z[X] has infinitely many prime ideals that contain a given polynomial f of positive degree. No prime ideal of Z[X] contains 2 and 2X +
+    1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet1/Infinite.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Infinite.certificate
+    scope: "Every positive degree integer polynomial lies in infinitely many prime ideals by unbounded residual characteristic. Also excludes 2 and 2X+1 together."
+- id: m4
+  place: '"Where two curves meet"'
+  claim: No prime ideal of Z[X] contains 2X + 1 and 2X + 3. The numbers 2^2 + 1, 7^2 + 1, 57^2 + 1 and 182^2 + 1 are divisible by 5, 5^2, 5^3 and 5^4, and
+    by no higher power of 5.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Powers.intersections
+    scope: "Disjoint prime loci by subtraction and exact divisibility of the four natural values by consecutive powers of five, excluding the next power in each case."

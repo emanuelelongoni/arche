@@ -1,0 +1,110 @@
+owner: dev.ring.spec.surface.where-curves-meet
+piles:
+- name: kinds
+  title: Which kind of point?
+  show: 2
+  place: before "Where two curves meet"
+  note: '*Is the quotient a field?* This decides whether a point is closed. For the number of elements look at the prime
+    number and at the degree.'
+  items:
+  - id: dev.ring.spec.surface.where-curves-meet/closed-points
+    marks: {purpose: four-kinds-of-points, capability: recognise, about: [ring.primary.eg-integer-polynomials], needs: [],
+      world: polynomials, load: 1, belief: 'An ideal with one generator is a point, so it is closed.'}
+    form: choice
+    many: true
+    question: Which of these prime ideals of $\mathbb Z[X]$ are closed points of the space?
+    options:
+    - $(5)$
+    - $(5, X - 2)$
+    - $(X^2 + 1)$
+    - $(3, X^2 + 1)$
+    - $(7, X)$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The points $(p, f)$ are closed, because their quotients are fields. This holds for $(5, X - 2)$, for $(3,
+      X^2 + 1)$, as $-1$ is no square modulo $3$, and for $(7, X)$. The point $(5)$ is touched by all points over $5$, and
+      $(X^2 + 1)$ by the points on its curve, for example by $(5, X - 2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Curves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Curves.closed_points
+      scope: "Classifies all five ideals using existence of a corresponding point with a closed singleton in the prime spectrum."
+  - id: dev.ring.spec.surface.where-curves-meet/field-of-a-point
+    marks: {purpose: field-of-a-point, capability: apply, about: [ring.primary.eg-integer-polynomials], needs: [], world: polynomials,
+      load: 1, belief: The field of a point over p has p elements.}
+    form: numbers
+    question: The quotient of $\mathbb Z[X]$ by each of these ideals is a field. How many elements does it have?
+    rows:
+    - $(5, X)$
+    - $(3, X^2 + 1)$
+    - $(2, X^2 + X + 1)$
+    - $(2, X^3 + X + 1)$
+    answer:
+    - 5
+    - 9
+    - 4
+    - 8
+    explanation: If $f$ has the degree $d$ and is irreducible modulo $p$, the field has $p^d$ elements. This gives $5^1$,
+      $3^2$, $2^2$ and $2^3$. Modulo $2$ neither $X^2 + X + 1$ nor $X^3 + X + 1$ has a root, and in the degrees $2$ and
+      $3$ this is enough to be irreducible.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Fields.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Fields.field_of_a_point
+      scope: "All four actual quotients of the integer polynomial ring are fields with the listed cardinalities."
+- name: meet
+  title: Common points
+  show: 2
+  place: before "What to take with you"
+  note: '*First an integer, then its prime numbers.* Combine the polynomials until only an integer is left. Then test each
+    prime divisor modulo itself.'
+  items:
+  - id: dev.ring.spec.surface.where-curves-meet/meet-a-line
+    marks: {purpose: common-points, capability: apply, about: [ring.spec.curves-meet], needs: [], world: polynomials, load: 2,
+      belief: Each prime factor counts as often as it occurs.}
+    form: numbers
+    question: In how many points do the curves of $f$ and $X - a$ meet?
+    rows:
+    - $X^2 + 1$ and $X - 8$
+    - $X^2 + 2$ and $X - 4$
+    - $X^2 + X + 1$ and $X - 3$
+    - $X^2 + 1$ and $X$
+    answer:
+    - 2
+    - 2
+    - 1
+    - 0
+    explanation: The points belong to the prime divisors of $f(a)$. These numbers are $65 = 5 \cdot 13$, $18 = 2 \cdot 3^2$,
+      $13$ and $1$. The exponent in $3^2$ does not count, since the point is one and the same.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Lines.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Lines.meet_a_line
+      scope: "All four intersections via the number of distinct prime divisors of the evaluation. The last intersection is empty."
+  - id: dev.ring.spec.surface.where-curves-meet/meet-two-quadratics
+    marks: {purpose: common-points, capability: apply, about: [ring.spec.curves-meet, ring.primary.eg-integer-polynomials],
+      needs: [], world: polynomials, load: 3, belief: 'If the polynomial has no root modulo p, there is no common point
+        over p.'}
+    form: numbers
+    question: In how many points does the curve of $X^2 + 1$ meet the curve of the given polynomial?
+    rows:
+    - $X^2 + 12$
+    - $X^2 - 4$
+    - $X^2 - 14$
+    - $X^2 + 3$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 1
+    explanation: The differences are $11$, $5$, $15$ and $2$. Modulo each prime divisor of the difference the two polynomials
+      are equal, so the common points are all points of $X^2 + 1$ over it. Modulo $11$ and modulo $3$ it is irreducible,
+      which gives one point. Modulo $5$ it is $(X - 2)(X + 2)$, which gives two. Modulo $2$ it is $(X + 1)^2$, which gives
+      one. So for $X^2 - 14$ there are $1 + 2 = 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecSurfaceWhereCurvesMeet2/Curves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet2.Curves.meet_two_quadratics
+      scope: "The four prime spectrum intersections have cardinalities one, two, three and one. Uses the distinct fibres at three and five for difference fifteen."

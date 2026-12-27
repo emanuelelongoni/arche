@@ -38,11 +38,6 @@ Let $U$ be the set of all numbers that have a certain property. The property can
 
 Write $1$ at the points where the property holds, and $0$ at the others. The two answers are not of equal rank: a $1$ will be heard one day, and for a $0$ nobody promises this. This is what the space $S = \lbrace 0, 1 \rbrace$ says, whose open sets are $\varnothing$, $\lbrace 1 \rbrace$ and $S$. The point $1$ has an open set for itself, and $0$ has none.
 
-:::aloud
-$f : X \to S$ | f from X to S
-$\lbrace 0, 1 \rbrace$ | the set with the elements zero and one
-:::
-
 :::atom top.sierpinski.classify | Open sets are maps
 For every space $X$, taking $f$ to the set of all $x$ with $f(x) = 1$ is a bijection from the continuous maps $f : X \to S$ to the open sets of $X$.
 :::

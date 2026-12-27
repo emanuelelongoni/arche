@@ -45,12 +45,6 @@ A subset $D$ of a space $X$ is *dense* if every non-empty open subset of $X$ con
 
 The fractions are dense in the line, for a non-empty open set contains an interval, and in every interval there is a fraction. In the plane, the points with two fractions as coordinates are dense, and they too can be listed. In the dust every single grain is an open set, so the only dense set is the whole. That is the difference we were looking for: the wire is separable, and the dust is not.
 
-:::aloud
-$f, g : X \to \mathbb{R}$ | f and g from X to the real numbers
-$x \in V \subseteq U$ | x is in V, and V is contained in U
-$B(a, \tfrac1n)$ | the ball around a with radius one over n
-:::
-
 > If two continuous functions $f, g : X \to \mathbb{R}$ agree on a dense set, then they agree everywhere.
 
 This time we do not need any sequence. The difference $f - g$ is continuous, [as for functions of a number][^difference], and the numbers other than $0$ form an open set. So the points where $f$ and $g$ differ form an open set. If it were not empty, it would contain a point of the dense set. But there they agree.

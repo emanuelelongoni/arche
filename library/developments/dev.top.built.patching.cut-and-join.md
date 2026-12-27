@@ -32,12 +32,6 @@ Let $A$ be a subset of a space $X$. A set $V \subseteq A$ is *open in $A$* if th
 
 We call $U \cap A$ the *trace* of $U$ in $A$. Traces of unions are unions of traces, and the same holds for intersections. So the traces of the open sets [are a topology][^space] on $A$.
 
-:::aloud
-$U \cap A$ | the intersection of U and A
-$V \subseteq A$ | V is contained in A
-$[0, 1)$ | the interval from zero to one, with zero and without one
-:::
-
 [^space]: The empty set and the whole are open, and with them all unions of open sets and the intersection of any two. $\varnothing$ and $A$ are the traces of $\varnothing$ and $X$. [Which sets lie all around a point?](/read/dev.top.nearness.axioms.all-around)
 
 If there is a distance on $X$, nothing new happens. One restricts the distance to the points of $A$, and gets the same open sets. For a ball in $A$ is the trace of a ball in $X$. And if $a$ lies in $U \cap A$, then a ball around $a$ lies in $U$, and its trace lies in $U \cap A$. A part of a part is nothing new either: if $B \subseteq A$, the trace in $B$ of the trace $U \cap A$ is $U \cap B$.

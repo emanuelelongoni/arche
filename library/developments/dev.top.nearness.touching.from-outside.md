@@ -48,12 +48,6 @@ Let $A$ be a subset of a space $X$. A point $x$ of $X$ *touches* $A$ if every ne
 
 So [$A^\circ \subseteq A \subseteq \overline A$][^region], and the boundary is what lies between the smallest and the largest of the three. A point is on the boundary if every neighbourhood of it contains a point of $A$ and a point that is not in $A$.
 
-:::aloud
-$\overline A$ | the closure of A, or A bar
-$A^\circ$ | the interior of A
-$\varnothing$ | the empty set
-:::
-
 [^region]: ![region]
   A region with a part of its rim. The interior has none of the rim, the closure has all of it, and the rim is the boundary.
 

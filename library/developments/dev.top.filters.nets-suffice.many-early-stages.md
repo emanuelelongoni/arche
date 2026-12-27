@@ -104,12 +104,6 @@ For a sequence there is a way out if $x$ has a list $V_1 \supseteq V_2 \supseteq
 
 The new stages are the pairs $(i, U)$ of a stage $i$ and an open set $U$ around $x$ with $x_i \in U$. Let $(j, V)$ be later than $(i, U)$ if $j \ge i$ and $V \subseteq U$: farther to the right *and* higher up. At the stage $(i, U)$ the new net has the value $x_i$.
 
-:::aloud
-$(x_i)$ | the net x i
-$j \ge i$ | j is later than i
-$V_1 \supseteq V_2$ | V one contains V two
-:::
-
 *Do two such stages have a common later one?* Let $(i, U)$ and $(j, V)$ be given. Take a stage $k$ later than $i$ and than $j$. Perhaps $x_k$ is not in $U \cap V$. But $x$ is a cluster point, so there is $l \ge k$ with $x_l$ in $U \cap V$. The pair $(l, U \cap V)$ is later than both. So here we need that $x$ is a cluster point.
 
 *Does the new net converge to $x$?* Let $U$ be an open set around $x$. Since $x$ is a cluster point, there is a stage $i$ with $x_i$ in $U$. For each $(j, V)$ later than $(i, U)$ the point $x_j$ lies in $V \subseteq U$.

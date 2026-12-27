@@ -31,12 +31,6 @@ So such a limit has to take sides. The two sequences ask: which of them counts, 
 
 Suppose that we have such a limit, and let $\mathcal U$ be the family of all large sets. What do our rules say about it?
 
-:::aloud
-$\mathcal U$ | U, the family of the large sets
-$X \setminus A$ | X without A
-$f_* \mathcal U$ | the image of U under f
-:::
-
 - *The set of all places is large.* Its sequence is $1, 1, 1, \dots$
 - *If $A$ and $B$ are large, so is $A \cap B$.* The product of their sequences belongs to $A \cap B$, and $1 \cdot 1 = 1$.
 - *If $A$ is large and $A \subseteq B$, then $B$ is large.* The product of their sequences is the one of $A$. So $1$ times the limit for $B$ is $1$.

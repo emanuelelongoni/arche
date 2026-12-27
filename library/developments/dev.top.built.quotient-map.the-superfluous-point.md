@@ -37,12 +37,6 @@ This wish will tell us which sets of the clock are open. Let us write it down fo
 
 Let $X$ be a space, and let $\sim$ be [an equivalence relation][^relation] on it. It says which points are to be glued. The points of the glued space $X / {\sim}$ are the classes. Let $q$ be the map that sends each point to its class.
 
-:::aloud
-$x \sim y$ | x is equivalent to y
-$X / {\sim}$ | X modulo the relation
-$q^{-1}(V)$ | q inverse of V
-:::
-
 [^relation]: Each point is equivalent to itself; if $x \sim y$, then $y \sim x$; and if $x \sim y$ and $y \sim z$, then $x \sim z$. The *class* of $x$ consists of all points equivalent to $x$. Different classes have no common point.
 
 First, $q$ should be continuous. We write $q^{-1}(V)$ for the set of all points that lie in a class of $V$, and call them the points *behind* $V$. So if a set $V$ of classes is open, then $q^{-1}(V)$ has to be open in $X$. Do we want more? No. If we refused to call such a $V$ open, some [map to another space][^switch] would be discontinuous that ought to be continuous.

@@ -71,12 +71,6 @@ A subset $S$ of a uniform space takes over the closeness of the whole: its entou
 
 Once we can say "close", we have neighbourhoods. For an entourage $E$ let $E[x]$ be the set of all points $y$ such that $x$ and $y$ are $E$-close.
 
-:::aloud
-$(x, y) \in E$ | the pair x y is in E
-$E[x]$ | E of x, or E around x
-$x^{-1} y$ | x inverse times y
-:::
-
 :::atom top.filters.uniform-topology | The topology of a uniform space
 Call a set $U$ open if for each $x$ in $U$ some $E[x]$ lies in $U$. This is a topology, and the [neighbourhoods][^neighbourhoods] of $x$ are exactly the sets $E[x]$.
 :::

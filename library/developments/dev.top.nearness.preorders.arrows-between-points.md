@@ -38,11 +38,6 @@ So there is a condition. If $y$ is in $U_x$, then $U_y \subseteq U_x$. Let us wr
 
 For the second, let an open set contain $x$. Then it contains $y$, and therefore $z$.
 
-:::aloud
-$x \le y$ | x is less than or equal to y
-$U_x$ | U x
-:::
-
 :::atom cat.examples.monotone-maps | Preorders
 A relation with these two laws is called a *preorder*.
 :::

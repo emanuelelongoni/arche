@@ -32,12 +32,6 @@ In both cases a group moves the points of the line. A number $g$ of the group mo
 
 Let $G$ be a group that acts on a space $X$ so that for each $g$ the map $x \mapsto gx$ is continuous. Write $X / G$ for the space of orbits, and $q$ for the map that sends each point to its orbit. A set of orbits is open if the points in these orbits form an open set of $X$.
 
-:::aloud
-$x \mapsto gx$ | x goes to g x
-$X / G$ | X modulo G, or X over G
-$\lbrace x, y \rbrace$ | the pair of x and y, in no order
-:::
-
 Gluing along a group has an advantage over gluing in general. Let $U$ be an open set of $X$. Which points lie in the orbits that meet $U$? All points $gu$ with $u$ in $U$. For each $g$ [the set $gU$][^moved] of these points is open. So their union is open. Hence $q(U)$ is an open set of orbits: the map $q$ carries open sets to open sets.
 
 [^moved]: A point $x$ lies in $gU$ if and only if $g^{-1}x$ lies in $U$. The map $x \mapsto g^{-1}x$ is continuous, so $gU$ is open.

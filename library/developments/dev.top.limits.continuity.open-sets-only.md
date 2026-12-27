@@ -46,11 +46,6 @@ The shape does not matter. [Every disc contains a square with the same centre, a
 
 Let us say that a set $U$ *surrounds* the point $p$ if it contains some ball around $p$. On this all four agree, for the clerk's balls of radius at most $1$ are the crow's. And let us call a set *open* if it surrounds each of its points. A disc without its rim is open. With its rim it is not, for it does not surround a point on the rim.
 
-:::aloud
-$d(x, p) < r$ | the distance from x to p is less than r
-$B(p, r)$ | the ball around p with radius r
-:::
-
 :::pause
 Is a ball open? It surrounds its centre, by definition. Does it surround its other points?
 +++
@@ -76,11 +71,6 @@ Let $f : X \to Y$ be a map between two sets with distances. It is continuous at 
 
 Suppose this holds at every point, and let $V$ be an open set in $Y$. [Where does $f$ land in $V$?][^strip] On the set $f^{-1}(V)$ of all $x$ with $f(x) \in V$. If $p$ is one of these, then $V$ contains a ball around $f(p)$, and so $f$ sends a ball around $p$ into $V$. This ball lies in $f^{-1}(V)$. So $f^{-1}(V)$ surrounds each of its points: it is open.
 
-
-:::aloud
-$\varepsilon,\ \delta$ | epsilon, delta
-$f^{-1}(V)$ | f inverse of V, also when f has no inverse map
-:::
 [^strip]: ![strip]
   $f(x) = x^2$, and the numbers between $1$ and $4$. The places that land there form two open intervals.
 
@@ -91,10 +81,6 @@ Conversely, suppose that $f^{-1}(V)$ is open for each open $V$. Given $p$ and $\
 ::live top-limits/own-curve
 
 The new sentence is shorter, and it is easier to use. Suppose $f : X \to Y$ and $g : Y \to Z$ are continuous, and $W$ is open in $Z$. Then $(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))$ is open. So $g \circ f$ is continuous, and nobody had to choose a $\delta$.
-
-:::aloud
-$g \circ f$ | g after f
-:::
 
 ::drills backwards
 

@@ -60,11 +60,6 @@ What we have done with the climbers works for any two maps into one space.
 Let $f : X \to Z$ and $g : Y \to Z$ be continuous maps. The *space of matching pairs*, or *pullback*, consists of all pairs $(x, y)$ in $X \times Y$ with $f(x) = g(y)$. It is a part of the product, and it has the topology of a part.
 :::
 
-:::aloud
-$f \circ a = g \circ b$ | f after a equals g after b
-$X \times Y$ | X times Y
-:::
-
 Two constructions are used, first a product and then a part. For both we know how to test a map that goes *in*. So we know it here too.
 
 :::atom top.limits.pullback.factor | A matching pair of maps is one map

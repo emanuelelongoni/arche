@@ -46,12 +46,6 @@ Let us try the same with a family of spaces $X_i$, one for each $i$ in some set 
 
 Which sets shall be open? Let $f$ be a map from a space $W$ into the product whose coordinates $f_i$ are all continuous. For open sets $U_i$, one in each $X_i$, we write $\prod_i U_i$ for the set of all $x$ with $x_i$ in $U_i$ for every $i$. We find as before
 
-:::aloud
-$U \times V$ | U times V
-$\prod_i U_i$ | the product over i of the U i
-$\bigcap_i f_i^{-1}(U_i)$ | the intersection over i of f i inverse of U i
-:::
-
 $$f^{-1}\Bigl(\prod_i U_i\Bigr) = \bigcap_i f_i^{-1}(U_i) .$$
 
 On the right there is an intersection of open sets. For finitely many of them it is open. For infinitely many it need not be, and in the opening it was not. But there is a loophole. If $U_i$ is the *whole* space $X_i$, then $f_i^{-1}(U_i)$ is all of $W$, and it does not disturb the intersection. So we may allow infinitely many factors, if only finitely many of them restrict anything.

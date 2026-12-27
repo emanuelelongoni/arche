@@ -35,13 +35,6 @@ What is each friend allowed to do? The direction of a place fixes its number onl
 Let $c_{01}$ be what the second friend wrote minus what the first wrote, counted in turns, at the places which they share. In the same way let $c_{12}$ be the third minus the second, and $c_{02}$ the third minus the first. At the beginning
 $$c_{01} = 0, \qquad c_{12} = 0, \qquad c_{02} = 1 .$$
 
-:::aloud
-$c_{01}$ | c zero one
-$\pi \colon G \to H$ | pi from G to H
-$0 \to F \to G \to H \to 0$ | zero to F to G to H to zero
-$\check H^1(\mathcal U, F)$ | H one check of the cover U with values in F
-:::
-
 :::pause
 By how much do $c_{01}$, $c_{12}$ and $c_{02}$ change if the friends add $n_0$, $n_1$ and $n_2$ turns? Can they all become $0$?
 +++
@@ -110,6 +103,10 @@ $$f_{ij} + f_{jk} = f_{ik} \quad \text{on } U_i \cap U_j \cap U_k .$$
 For sections $s_i$ of $F$ over $U_i$ the family $s_j - s_i$ is a cocycle. Let us call it a *correction*.
 
 The group of all cocycles modulo the subgroup of the corrections is written $\check H^1(\mathcal U, F)$. It is called the *first cohomology group* of the cover (this $\check H$ has nothing to do with a sheaf called $H$), and the coset of a cocycle is its *class*.
+:::
+
+:::aloud
+$\check H^1(\mathcal U, F)$ | H check one of the cover U with values in F
 :::
 
 :::note

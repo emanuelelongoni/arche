@@ -93,13 +93,6 @@ It is a *sheaf* if the following holds whenever open sets $U_i$ with the union $
 The elements of $F(U)$ are called the *sections* of $F$ over $U$.
 :::
 
-
-:::aloud
-$F(U)$ | F of U, the sections over U
-$U_i \cap U_j$ | U i intersected with U j
-$s_a$ | s at a, the germ of s at a
-$F_a$ | F at a, the stalk at a
-:::
 :::note
 *Over nothing.* The empty set is the union of no open sets at all. So the condition says that exactly one section over $\varnothing$ exists. For a sheaf, $F(\varnothing)$ is the group with one element.
 :::

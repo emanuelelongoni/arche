@@ -39,12 +39,6 @@ Now add a second instrument, which shows $y$. Then horizontal strips are open to
 
 In general let $X$ be a set, and let some functions $f_i$ from $X$ to spaces $Y_i$ be given, one for each $i$ in some index set. The sets $f_i^{-1}(U)$ with $U$ open in $Y_i$ have to be open. They do not always form a topology by themselves, but they [generate one][^generate].
 
-:::aloud
-$f_i^{-1}(U)$ | f i inverse of U
-$h : W \to X$ | h from W to X
-$f_i \circ h$ | f i after h
-:::
-
 [^generate]: Take all intersections of finitely many of the given sets, and then all unions of these. The whole set counts as the intersection of no sets. This topology is contained in every other one that contains the given sets. To see that a map into the space is continuous, it is enough to look at the given sets. [How few open sets does one have to name?](/read/dev.top.nearness.base-criterion.a-few-sets)
 
 One topology is called *coarser* than another on the same set if all its open sets are open in the other one too. The other one is then *finer*. A topology counts as coarser and as finer than itself.
@@ -111,10 +105,6 @@ So the same set, known through its coordinates or through its roads, deserves tw
 Put the two statements next to each other. *Maps out* are given, take the *coarsest* topology, and you can test *maps in*. *Maps in* are given, take the *finest* topology, and you can test *maps out*. If one turns all arrows round and exchanges coarsest and finest, each statement becomes the other. This is called *duality*. Often it finds the second proof for you when you have the first.
 
 Watch it at work in the proof of the third statement. Suppose that a topology $\tau$ on $X$ *passes the test* for the instruments $f_i$, that is, that it has the second property, and let $\sigma$ be the initial topology.
-
-:::aloud
-$\tau,\ \sigma$ | tau, sigma
-:::
 
 - The map $x \mapsto x$ from $X$ with $\tau$ to $X$ with $\tau$ is continuous. By the test for $\tau$, all $f_i$ are continuous for $\tau$, since $f_i$ is this map followed by $f_i$. So $\tau$ is finer than $\sigma$, the coarsest topology of this kind.
 - All $f_i$ are continuous for $\sigma$. By the test for $\tau$, the map $x \mapsto x$ from $X$ with $\sigma$ to $X$ with $\tau$ is continuous. So every set that is open for $\tau$ is open for $\sigma$.

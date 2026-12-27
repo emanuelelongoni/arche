@@ -242,7 +242,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
 
 ### What does an exact sequence say?
 
-At each place that what arrives is exactly what the next arrow kills. With zeros at the ends this says injective, surjective, isomorphic. A short exact sequence is a submodule with its quotient, and a long one is made of short ones. The two ends of a short sequence do not determine the middle, and where a sequence fails to be exact, homology is what is left over.
+At each place that what arrives is exactly what the next arrow kills. With zeros at the ends this says injective, surjective, isomorphic. A short exact sequence is a submodule with its quotient, and a long one is made of short ones. The two ends of a short sequence do not determine the middle, and if consecutive maps compose to zero but the sequence is not exact, homology is what is left over at each place.
 
 *What belongs here.* A reading belongs if it needs modules, submodules, quotients and direct sums, and at the end the dimension of a vector space. What happens to an exact sequence under Hom and tensor products is the next inquiry, and resolutions come after it.
 
@@ -280,8 +280,8 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Maps into the middle that die on the right come from the left.
    - *Needs* [When does a module have a basis?](rings.md#ring-actions): A linear map can be prescribed on a basis.
    - *Helped by* [When do two quotients of a thing make up the whole?](#structures): There an algebra is a product of two quotients. Here the second quotient is made from a section.
-   - *Leads to* [From which modules can every map be lifted?](#exact): The modules over which every sequence splits are the projective ones.
-   - *For the writer:* The example answers the opening and comes first. Name the three forms: a section goes back from the quotient, a retraction goes back to the submodule, and $A\oplus C$ consists of the pairs. Problem: x.mod.sequences.split. The page may use that a linear map can be prescribed on a basis (mod.free.extension). Picture: the plane over a line, and lines through the origin that meet each fibre once. All of them are sections, and the difference of two is a shear.
+   - *Leads to* [From which modules can every map be lifted?](#exact): A module $P$ is projective exactly if every short exact sequence that ends in $P \to 0$ splits.
+   - *For the writer:* The example answers the opening and comes first. Name the three forms: a section goes back from the quotient, a retraction goes back to the submodule, and $A\oplus C$ consists of the pairs. Problem: x.mod.sequences.split. The page may use that a linear map can be prescribed on a basis (mod.free.extension). Picture: the plane over a line, and lines through the origin that meet each fibre once. All of them are sections, and the difference $d$ of two of them is a map from the line into the kernel. The shear that adds $d(x)$ to each point over $x$ carries the first line to the second.
 4. **How does one follow an element through a diagram?** **Exists:** `dev.mod.sequences.short-five.not-yet-right`. 1 atoms.
    - *Answer:* One arrow at a time. A commuting square lets one go round the other way, exactness says that an element with image zero comes from before, and at the end an element that is not yet right is corrected by one from the left. In this way one proves that a map between two short sequences that is an isomorphism at both ends is one in the middle.
    - *Opening:* A map sends one module to another, a submodule to a submodule, and so classes to classes. On the submodules it is an isomorphism, and on the classes as well. Can it still send a nonzero element to zero?
@@ -292,7 +292,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Injective and surjective as exactness.
    - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): The two sequences with equal ends and different middles.
    - *Leads to* [Where does what is lost go?](#exact): Longer rows, the five lemma and the snake.
-   - *Leads to* [What does a kept subspace look like in the matrix?](linear.md#invariant): A linear map that keeps a subspace $U$ acts on $U$ and on the quotient $V/U$. It is the middle map, and these two are the outer ones. So, without determinants, a matrix with a block of zeros is invertible if both diagonal blocks are.
+   - *Leads to* [What does a kept subspace look like in the matrix?](linear.md#invariant): A linear map that keeps a subspace $U$ acts on $U$ and on the quotient $V/U$. It is the middle map, and these two are the outer ones. So, without determinants, a block triangular matrix is invertible if both diagonal blocks are.
    - *For the writer:* Show here the last part of the definition, on commuting diagrams. Begin with multiplication by $-1$ and by $3$ from the example. To chase means to move an element along the arrows. Draw the diagram three times and mark the element at each stop. The correction step in the proof of surjectivity is the heart: "not yet right, but wrong only by something from the left".
 5. **What is left over if a sequence is not exact?** **Exists:** `dev.mod.sequences.graph.nine-junctions`. 1 atoms.
    - *Answer:* If two arrows in a row give zero, the kernel contains the image, and their quotient is the homology. It is zero exactly where the sequence is exact. For a network of points and edges the two homology spaces count the pieces and the independent loops.

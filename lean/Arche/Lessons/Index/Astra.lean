@@ -485,6 +485,7 @@ import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Grid
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Identity
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Test
 import Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers2.Transfer
+import Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles1.Minimum
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles1.Opening
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles1.Triangle
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Distance
@@ -495,6 +496,7 @@ import Arche.Lessons.Astra.ClaimsDevRingQuadraticDiscsFillTheHoles2.Small
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor1.Division
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor1.Eight
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor1.SevenIdeal
+import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Euclid
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Pairs
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Three
 import Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Without

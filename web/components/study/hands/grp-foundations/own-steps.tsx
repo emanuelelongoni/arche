@@ -102,7 +102,7 @@ export default function OwnSteps({ show = "order" }: { show?: "order" | "undo" |
       </p>
       <Choose names={GIVEN.map((x) => x.name)} at={GIVEN.findIndex((x) => x.f.join() === f.join() && x.g.join() === g.join())} on={(i) => own.set({ f: GIVEN[i].f, g: GIVEN[i].g })} label="Two steps to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} 314`} className="art art--square steps" role="img" aria-label={rows.map((r) => `${r.name} sends ${list(upTo(n))} to ${list(r.h)}`).join("; ")}>
+        <svg ref={svg} viewBox={`0 0 ${W} 314`} className="art art--square steps" role="group" aria-label={rows.map((r) => `${r.name} sends ${list(upTo(n))} to ${list(r.h)}`).join("; ")}>
           {rows.map(({ h, name, set }, row) => {
             const y = 40 + row * ROW;
             return (

@@ -38,7 +38,8 @@ parts:
 steps:
 - id: s1
   title: Independent derivatives reach everything
-  output: If $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $DG(a):\mathbb R^n\to\mathbb R^{m+1}$ is surjective.
+  output: If $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $DG(a):\mathbb R^n\to\mathbb R^{m+1}$
+    is surjective.
 - id: s2
   title: Otherwise one could do better
   output: The maps $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly dependent.
@@ -59,3 +60,9 @@ hypotheses:
 - hypothesis: $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaContractionImplicit1/Multipliers.lean
+  declaration: Arche.Lessons.Astra.AnaContractionImplicit1.Multipliers.certificate
+  scope: All hypotheses and unique coefficients, for any real normed domain and finite family. Uses the range annihilator,
+    affine slice through a linear right inverse, inverse theorem at the identity derivative and division by the
+    nonzero objective coefficient.

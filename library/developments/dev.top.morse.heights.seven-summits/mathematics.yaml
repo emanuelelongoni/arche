@@ -5,10 +5,10 @@
     In a cycle of n >= 3 members let l members be marked and let p be the number of pairs of neighbouring marked members. If no member is marked, 1 - l + p = 1; if
     all are marked, 1 - l + p = 1; otherwise 1 - l + p = 1 - r, where r >= 1 is the number of maximal stretches of marked members.
   lean:
-    path: lean/Arche/Developments/SevenSummits/Claim1.lean
-    declaration: Arche.Developments.SevenSummits.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits1/Cycle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Cycle.certificate
+    scope: "All three cases with stretches of a proper marked subset indexed by their last marked members before an unmarked successor."
 - id: m2
   place: The number of a ball
   claim: >-
@@ -16,20 +16,20 @@
     h be a linear function with different values at the corners. Then exactly one corner has no lower neighbour, exactly one has no higher neighbour, and at every
     other corner the lower neighbours form one stretch of the ring around it. So corners - edges + triangles = 2.
   lean:
-    path: lean/Arche/Developments/SevenSummits/Claim2.lean
-    declaration: Arche.Developments.SevenSummits.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits1/Ball.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Ball.certificate
+    scope: "Convex triangulated boundary with cyclic vertex links and extreme corners. Local pits and peaks are global, and independent polyhedral Euler count plus the landscape formula gives a single lower stretch elsewhere, without plane cuts."
 - id: m3
   place: Back to the island
   claim: >-
     Let a closed surface made of triangles have corners - edges + triangles = 2 and corners of different heights. If it has s peaks and k + 1 pits, then the number
     of passes, counted as in the text, is s + k - 1.
   lean:
-    path: lean/Arche/Developments/SevenSummits/Claim3.lean
-    declaration: Arche.Developments.SevenSummits.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits1/Island.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Island.certificate
+    scope: "Exact pass total with multiplicities from the landscape formula and the three face counts."
 - id: m4
   place: The number of a ring
   claim: >-
@@ -37,20 +37,20 @@
     mn corners, 3mn edges and 2mn triangles, in which every corner has six neighbours. For different heights at its corners there are at least two passes, counted
     as in the text.
   lean:
-    path: lean/Arche/Developments/SevenSummits/Claim4.lean
-    declaration: Arche.Developments.SevenSummits.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits1/Torus.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Torus.certificate
+    scope: "Explicit periodic triangulation, cyclic links of length six, two faces per edge, all counts and the pass lower bound for every injective height."
 - id: m5
   place: Five neighbours
   claim: >-
     For a closed surface made of triangles with V corners, E edges and F triangles 2E = 3F, and the sum of 6 - n(v) over all corners v is 6(V - E + F), where n(v)
     is the number of neighbours. If V - E + F = 2, some corner has at most five neighbours.
   lean:
-    path: lean/Arche/Developments/SevenSummits/Claim5.lean
-    declaration: Arche.Developments.SevenSummits.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits1/Degrees.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Degrees.certificate
+    scope: "Edge-triangle incidence, degree defect sum and existence of a vertex with at most five neighbours at Euler characteristic two."
 - id: m6
   place: The corner in the middle
   claim: >-
@@ -58,7 +58,7 @@
     lowest corner. Then 1 - m(v)/2 is 1 if all neighbours of v are higher or all are lower, and otherwise 1 - r with r the number of stretches of lower neighbours.
     The sum of 1 - m(v)/2 over all corners is V - E + F.
   lean:
-    path: lean/Arche/Developments/SevenSummits/Claim6.lean
-    declaration: Arche.Developments.SevenSummits.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits1/Middle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits1.Middle.certificate
+    scope: "Actual middle-triangle counts give the local stretch formula and sum to the triangle count, yielding the global rational identity."

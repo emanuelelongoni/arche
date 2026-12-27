@@ -18,7 +18,7 @@ How to read the columns is explained in [README.md](README.md).
 | Axiomatic set theory, constructible sets, forcing | MSc | O-C1.4; P3 The Continuum Hypothesis | 31 | – | forcing, real-sets | 0 of 7 | outline | large cardinals, determinacy as a theorem of set theory |
 | Computable functions, degrees of unsolvability | BSc | C-II Automata; M-18.515 | 32 | no-procedure, one-argument | degrees | 0 of 20 | in part |  |
 | Automata and formal languages | BSc | C-II Automata; M-18.404 | 14 | finite-memory | – | 0 of 12 | in part |  |
-| Complexity: P, NP, randomness, proofs | BSc | M-18.404, 18.405 | 49 | hard, coins-help, convince | lower | 0 of 23 | in part | the PCP theorem |
+| Complexity: P, NP, randomness, proofs | BSc | M-18.404, 18.405 | 54 | hard, lower, coins-help, convince | – | 0 of 29 | in part | the PCP theorem |
 | Type theory and proofs as programs | MSc | P3 Homotopy Type Theory | 30 | proof-objects | proofs-programs | 6 of 9 | in part | higher inductive types |
 
 ## Linear algebra
@@ -156,7 +156,7 @@ How to read the columns is explained in [README.md](README.md).
 | Finite elements | MSc | O-C6.4 | 1 | – | finite-pieces | 0 of 2 | outline | everything built on Lax–Milgram: Céa's lemma, error estimates |
 | Linear programming, duality, games | BSc | C-IB Optimisation; O-B6.3 | 23 | – | inequalities, network | 0 of 6 | outline |  |
 | Continuous optimisation | MSc | O-B6.2; O-C6.2; M-18.C25 | 12 | implicit | optimise | 3 of 5 | in part | Newton and quasi-Newton methods for minima, interior points |
-| Integer programming, submodular functions | MSc | O-B6.3; M-18.453, 18.455 | 22 | – | matroids, nearly-best | 0 of 4 | outline | totally unimodular matrices, cutting planes, submodular minimisation |
+| Integer programming, submodular functions | MSc | O-B6.3; M-18.453, 18.455 | 29 | nearly-best | matroids | 0 of 11 | in part | totally unimodular matrices, cutting planes, submodular minimisation |
 
 ## Probability and statistics
 
@@ -164,9 +164,9 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Discrete probability, expectation, generating functions | BSc | C-IA Probability; O-M3 | 23 | independence | – | 0 of 6 | in part |  |
 | Continuous random variables, joint laws, central limit theorem | BSc | C-IA Probability; O-A8 | 27 | – | bell, gaussian-vectors, rare | 0 of 9 | outline | the first words: density, transformed variables, conditional density |
-| Markov chains | BSc | C-IB Markov Chains; O-A8 | 22 | walks | chains | 0 of 9 | in part |  |
+| Markov chains | BSc | C-IB Markov Chains; O-A8 | 28 | walks, chains | – | 0 of 13 | in part |  |
 | Poisson process, queues, renewal | BSc | C-II Applied Probability; O-SB3.1 | 10 | – | jumps | 0 of 2 | outline | networks of queues, spatial Poisson processes |
-| Measure-theoretic probability, martingales | MSc | O-B8.1; P3 Advanced Probability | 19 | averages-settle | fair-games | 0 of 8 | in part |  |
+| Measure-theoretic probability, martingales | MSc | O-B8.1; P3 Advanced Probability | 25 | fair-games, averages-settle | – | 0 of 13 | in part |  |
 | Brownian motion | MSc | O-B8.2; P3 Advanced Probability | 18 | – | brownian | 0 of 5 | outline |  |
 | Stochastic calculus and differential equations | MSc | O-B8.2; O-C8.1; P3 Stochastic Calculus; M-18.676 | 4 | – | brownian, driven-by-noise | 0 of 8 | outline | continuous martingales, stochastic differential equations, Feynman–Kac |
 | Mathematical finance | BSc | C-II Stochastic Financial Models; O-B8.3 | 0 | – | fair-price | 0 of 2 | outline without atoms | everything: arbitrage, the binomial model, the formula of Black and Scholes |
@@ -180,7 +180,7 @@ How to read the columns is explained in [README.md](README.md).
 | Modern statistics: high dimension, causality, robustness | MSc | P3 Modern Statistical Methods; P3 Causal Inference | 12 | – | sparse | 0 of 2 | outline | the lasso as an estimator, false discovery, causal graphs |
 | Statistical learning, neural networks | BSc | C-II Mathematics of Machine Learning; O-C6.5 | 11 | – | learning | 0 of 2 | outline | kernels, networks, approximation by networks |
 | Time series and filtering | MSc | M-18.642 | 0 | – | – | 0 of 0 | nothing | everything |
-| Information theory and codes | BSc | C-II Coding and Cryptography; O-B8.4; P3 Information Theory | 37 | – | entropy, noisy | 0 of 6 | outline | cyclic codes, BCH codes and their decoding |
+| Information theory and codes | BSc | C-II Coding and Cryptography; O-B8.4; P3 Information Theory | 41 | entropy | noisy | 0 of 12 | in part | cyclic codes, BCH codes and their decoding |
 
 ## Topology
 
@@ -243,16 +243,16 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Mechanics: Lagrange, Hamilton | BSc | C-II Classical Dynamics; O-B7.1 | 22 | – | action, conserved | 0 of 5 | outline | with the physics thread |
-| Quantum mechanics | BSc | C-IB Quantum Mechanics; O-A11; O-B7.3 | 12 | – | measurement, entangled, spin | 0 of 7 | outline | with the physics thread |
+| Quantum mechanics | BSc | C-IB Quantum Mechanics; O-A11; O-B7.3 | 29 | – | measurement, entangled, spin | 0 of 7 | outline | with the physics thread |
 | Electromagnetism, relativity | BSc | C-IB Electromagnetism; C-II General Relativity; O-B7.2; O-C7.5 | 3 | – | relativity, gauge | 0 of 3 | outline | with the physics thread |
 | Statistical physics | BSc | C-II Statistical Physics | 17 | – | heat, spins | 0 of 6 | outline | with the physics thread |
 | Fluids, waves, elasticity | BSc | C-IB Fluid Dynamics; C-II Fluid Dynamics; O-A10; O-C5.2 | 0 | – | – | 0 of 0 | nothing | everything: Euler and Navier–Stokes equations, vortices, water waves, stress |
 | Mathematical biology | BSc | C-II Mathematical Biology; O-ASO Mathematical Modelling in Biology; O-B5.5 | 1 | – | plane-flow | 0 of 2 | outline | epidemics, reaction and diffusion, Turing's instability, birth and death |
-| Quantum information | BSc | C-II Quantum Information; O-C7.4 | 36 | – | quantum-comp, entangled | 0 of 4 | outline | Shor's algorithm in full, error correction |
+| Quantum information | BSc | C-II Quantum Information; O-C7.4 | 53 | quantum-comp | entangled | 0 of 11 | in part | Shor's algorithm in full, error correction |
 
 ## Counts
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 19 | 42 | 31 | 3 | 1 | 1 |
-| MSc | 79 | 0 | 16 | 51 | 8 | 0 | 4 |
+| BSc | 97 | 19 | 44 | 29 | 3 | 1 | 1 |
+| MSc | 79 | 0 | 17 | 50 | 8 | 0 | 4 |

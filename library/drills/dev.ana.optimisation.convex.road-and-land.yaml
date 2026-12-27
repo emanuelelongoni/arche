@@ -25,10 +25,10 @@ piles:
     explanation: At $x = 1$ the second term is $0$. On $x = 2$ the height is $4 - y^2$, and on $x = 5$ it is $25 - 64y^2$.
       The hollow has the height $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoadAndLand.lean
-      declaration: Arche.Drills.Items.RoadAndLand.as_low_as_the_hollow
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Hollow.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Hollow.certificate
+      scope: "Values and unique positive solutions at height zero on both specified lines."
   - id: dev.ana.optimisation.convex.road-and-land/when-is-it-the-lowest
     marks: {purpose: conditions-for-a-global-minimum, capability: recognise, about: [ana.optimisation.false-only-critical],
       needs: [], world: landscapes, load: 3, belief: One level place is always enough.}
@@ -55,10 +55,10 @@ piles:
       In the last case $f$ has a least value on a large disc that is also least on the whole plane, and it is taken at a
       level place, which can only be $a$. The second condition is refuted by $x^2 + y^2(1 - x)^3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoadAndLand.lean
-      declaration: Arche.Drills.Items.RoadAndLand.when_is_it_the_lowest
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Lowest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Lowest.certificate
+      scope: "All four alternatives including the polynomial counterexample and the coercive case in the equivalent product norm."
 - name: recognise
   title: Is it convex?
   show: 2
@@ -89,10 +89,10 @@ piles:
       is $e^{x+y}(s + t)^2$, which is never negative. For $x^2y^2$ at $(1, 1)$ we have $A = C = 2$ and $B = 4$, so the form
       takes both signs.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoadAndLand.lean
-      declaration: Arche.Drills.Items.RoadAndLand.which_are_convex
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Plane.certificate
+      scope: "All four classifications and second derivative calculations, with direct convexity inequalities and midpoint counterexamples."
   - id: dev.ana.optimisation.convex.road-and-land/convex-half-planes
     marks: {purpose: where-is-it-convex, capability: apply, about: [ana.optimisation.convex-second], needs: [], world: functions
         of two variables, load: 2, belief: It is enough to look at one point.}
@@ -108,10 +108,10 @@ piles:
     explanation: First $A = 12x^2 - 12$, $B = 0$ and $C = 2$, so we need $x^2 \ge 1$. In the second case $A = 6x$, $B =
       3$ and $C = 6$, so we need $36x - 9 \ge 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoadAndLand.lean
-      declaration: Arche.Drills.Items.RoadAndLand.convex_half_planes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Half.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Half.certificate
+      scope: "Sharp thresholds for the two open half planes by directional second derivatives."
 - name: build
   title: Built from convex parts
   show: 2
@@ -138,10 +138,10 @@ piles:
       in the middle can be brought to $0$. With four villages pair $0$ with $10$ and $1$ with $10$. The least sum is $10
       + 9$, and every place between $1$ and $10$ is equally good.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoadAndLand.lean
-      declaration: Arche.Drills.Items.RoadAndLand.villages_on_a_road
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Village.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Village.certificate
+      scope: "Both least sums and all well locations attaining each."
   - id: dev.ana.optimisation.convex.road-and-land/product-of-convex
     marks: {purpose: products-need-not-be-convex, capability: recognise, about: [ana.optimisation.convex-second], needs: [],
       world: real line, load: 2, belief: What holds for sums holds for products.}
@@ -151,7 +151,7 @@ piles:
     explanation: Take $f(x) = x^2$ and $g(x) = (x - 1)^2$. The product is $0$ at $0$ and at $1$, but $\tfrac1{16}$ in the
       middle. So it lies above the straight line there.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoadAndLand.lean
-      declaration: Arche.Drills.Items.RoadAndLand.product_of_convex
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand2/Product.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand2.Product.certificate
+      scope: "Two nonnegative convex squares whose product violates the midpoint inequality."

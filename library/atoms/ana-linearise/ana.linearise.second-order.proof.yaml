@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-linearise
 status: draft
 title: Bound the derivative of the error
-gist: The error has a derivative that is small compared with the step, so the error itself is small compared with its
-  square.
+gist: The error has a derivative that is small compared with the step, so the error itself is small compared with
+  its square.
 body: |-
   *The idea*
 
@@ -42,8 +42,8 @@ parts:
 steps:
 - id: s1
   title: The derivative of the error
-  output: The map $r$ is differentiable at every $h$ with $a+h\in U$, and $Dr(h)k=Df(a+h)k-Df(a)k-B(h,k)$ for all $k\in
-    V$.
+  output: The map $r$ is differentiable at every $h$ with $a+h\in U$, and $Dr(h)k=Df(a+h)k-Df(a)k-B(h,k)$ for all
+    $k\in V$.
 - id: s2
   title: It is small
   output: For every $\varepsilon>0$ there is $\delta>0$ such that for $\|h\|<\delta$ we have $a+h\in U$ and $\|Dr(h)\|\le\varepsilon\|h\|$.
@@ -66,3 +66,8 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLineariseSecondOrder1/Second.lean
+  declaration: Arche.Lessons.Astra.AnaLineariseSecondOrder1.Second.certificate
+  scope: Full normed-space approximation by differentiating the error and applying the growth estimate on a closed
+    ball.

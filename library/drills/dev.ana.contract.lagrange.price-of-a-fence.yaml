@@ -24,10 +24,10 @@ piles:
     explanation: $(3, 4) = \lambda\,(2x, 2y)$ gives the candidates $(3, 4)$ and $(-3, -4)$. The circle is closed and bounded,
       so both extreme values exist. At $(3, 4)$ we have $3 = \lambda \cdot 6$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PriceOfAFence.lean
-      declaration: Arche.Drills.Items.PriceOfAFence.line_and_circle
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence2/Line.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence2.Line.certificate
+      scope: "Both sharp bounds, the two multiplier candidates, unique maximum point and its unique multiplier one half."
   - id: dev.ana.contract.lagrange.price-of-a-fence/where-the-condition-is-silent
     marks: {purpose: independence-of-the-conditions, capability: recognise, about: [ana.contract.lagrange-several], needs: [],
       world: curves in the plane, load: 2, belief: 'If the set is a smooth curve, the condition is in order.'}
@@ -52,10 +52,10 @@ piles:
       on the whole circle. For $xy$ the derivative is $(y, x)$. It is $(0, 0)$ at the crossing of the two axes, and $(3,
       0)$ at $(0, 3)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PriceOfAFence.lean
-      declaration: Arche.Drills.Items.PriceOfAFence.where_the_condition_is_silent
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence2/Silent.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence2.Silent.certificate
+      scope: "All four derivative decisions, equality of the two circle zero sets, and vanishing of the squared constraint derivative on the whole circle."
 - name: candidates
   title: From candidates to best points
   show: 2
@@ -81,10 +81,10 @@ piles:
       $1$ and $-1$. If $x \ne 0$, then $\lambda = 1$ and $y = \tfrac12$, with $x = \pm\tfrac{\sqrt3}2$ and the value $\tfrac34
       + \tfrac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PriceOfAFence.lean
-      declaration: Arche.Drills.Items.PriceOfAFence.count_candidates
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence2/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence2.Count.certificate
+      scope: "All four points satisfying the derivative equation, their values and the global maximum and minimum."
   - id: dev.ana.contract.lagrange.price-of-a-fence/only-one-candidate
     marks: {purpose: candidate-is-not-enough, capability: recognise, about: [ana.contract.lagrange], needs: [], world: line
         in the plane, load: 2, belief: A single candidate must be the best point.}
@@ -96,10 +96,10 @@ piles:
     explanation: Take $g = y$ and $f = x^3$. On the line $y = 0$ the only candidate is $(0, 0)$, but $x^3$ takes there neither
       a largest nor a least value.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PriceOfAFence.lean
-      declaration: Arche.Drills.Items.PriceOfAFence.only_one_candidate
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence2/Only.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence2.Only.certificate
+      scope: "The smooth cubic on the horizontal axis with a regular constraint, unique multiplier candidate and feasible points strictly above and below its value."
 - name: price
   title: Fences and prices
   show: 2
@@ -128,10 +128,10 @@ piles:
       2)$, and the second fence is not touched. After the change $(2, 2)$ is forbidden. The best point is $(1, 3)$, so $\lambda_1
       = 6$ and $\lambda_2 = 4$. No price is negative and the functions are convex, so this is a proof.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PriceOfAFence.lean
-      declaration: Arche.Drills.Items.PriceOfAFence.two_fences
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence2/Fences.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence2.Fences.certificate
+      scope: "Both unique minima and both unique price pairs, with feasibility, complementary slackness and stationarity using the actual derivatives."
   - id: dev.ana.contract.lagrange.price-of-a-fence/pulling-fence
     marks: {purpose: why-prices-are-not-negative, capability: recognise, about: [ana.optimisation.kkt], needs: [], world: convex
         functions, load: 2, belief: The sign of a multiplier does not matter.}
@@ -150,7 +150,7 @@ piles:
       under the condition $x \le 0$. With $\lambda = -1$ and $x_* = 0$ the two assumptions hold, but $f(-1) < f(0)$. Such
       a fence would have to pull.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PriceOfAFence.lean
-      declaration: Arche.Drills.Items.PriceOfAFence.pulling_fence
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence2/Pull.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence2.Pull.certificate
+      scope: "First three lines for any signed affine prices, sign of a negative price times a feasible slack, and the given counterexample to line four and the conclusion."

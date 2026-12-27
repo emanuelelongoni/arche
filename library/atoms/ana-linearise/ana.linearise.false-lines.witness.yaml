@@ -3,8 +3,8 @@ kind: witness
 cluster: ana-linearise
 status: draft
 title: Between two parabolas
-gist: Every line through the origin leaves the space between two parabolas for a while, so no line notices that the ground
-  is lower there.
+gist: Every line through the origin leaves the space between two parabolas for a while, so no line notices that
+  the ground is lower there.
 body: |-
   Let $f(x,y)=(y-x^2)(y-2x^2)$.
 
@@ -20,7 +20,7 @@ body: |-
 
   *Where the argument breaks*
 
-  Along the line through $v=(1,q)$ with $q>0$ the ground rises only as far as $t=\frac q2$. This width depends on the direction, and it tends to $0$ as the line turns towards the axis. The second derivative of $f$ at $0$ gives $Q(h_1,h_2)=2h_2^2$, which is $0$ along the axis. If it were positive for all $h\ne0$, [[ana.linearise.critical]] would give one radius for all directions.
+  Along the line through $v=(1,q)$ with $q>0$ the ground is higher than at $0$ for $0<t<\frac q2$, but lower for $\frac q2<t<q$. This width depends on the direction, and it tends to $0$ as the line turns towards the axis. The second derivative of $f$ at $0$ gives $Q(h_1,h_2)=2h_2^2$, which is $0$ along the axis. If it were positive for all $h\ne0$, [[ana.linearise.critical]] would give one radius for all directions.
 source:
   path: docs/proposals/levels/designs/second-order.yaml
   original: true
@@ -44,3 +44,9 @@ relations:
 - relation: illuminates
   target: ana.linearise.false-directions
   reason: There, too, each line has a margin of its own, and the margins shrink to nothing as the line turns.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLineariseSecondOrder2/Lines.lean
+  declaration: Arche.Lessons.Astra.AnaLineariseSecondOrder2.Lines.certificate
+  scope: The continuous polynomial has strict minima on every nonzero line but no local minimum in the plane. Proves
+    the parabolic values, Hessian quadratic form and shrinking first return q/2 with signs on each side. Rises means
+    above zero, not monotone. The hypothetical positive definite test is a separate cited theorem.

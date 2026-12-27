@@ -97,7 +97,7 @@ Here is a joy that costs one line. Let $A$ be a real symmetric matrix with $n$ r
 
 $$Ax = \lambda x .$$
 
-Every real symmetric matrix has an eigenvector, and the multiplier is its eigenvalue. We have looked for a best point and found [the longest axis of an ellipse][^spectral].
+Every real symmetric matrix has an eigenvector, and the multiplier is its eigenvalue. We looked for one best point, and [one can go on from there][^spectral].
 
 [^spectral]: If one goes on with the vectors perpendicular to $x$, one finds a whole basis of eigenvectors. [Why has a symmetric matrix an orthonormal basis of eigenvectors?](/read/dev.lin.spectral.symmetric.tilted-ellipse)
 

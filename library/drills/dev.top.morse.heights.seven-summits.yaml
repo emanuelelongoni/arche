@@ -24,10 +24,10 @@ piles:
     explanation: The first ring is L H L L H H, with two stretches of L. The second is L H L H L H with three. The third
       is L L H H L, and since the last L stands next to the first, there is only one stretch.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenSummits.lean
-      declaration: Arche.Drills.Items.SevenSummits.count_the_stretches
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits2/Rings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits2.Rings.count_the_stretches
+      scope: "Computes all three pass counts from the given heights by counting cyclic lower-to-higher transitions and subtracting one in the natural numbers."
   - id: dev.top.morse.heights.seven-summits/five-neighbours-monkey
     marks: {purpose: how-many-neighbours-for-a-pass, capability: recognise, about: [top.morse.heights], needs: [], world: surfaces
         of triangles, load: 2, belief: The number of neighbours says nothing about passes.}
@@ -37,10 +37,10 @@ piles:
     explanation: For two passes one needs three separate stretches of lower neighbours, and between them three stretches
       of higher ones. This makes at least six neighbours.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenSummits.lean
-      declaration: Arche.Drills.Items.SevenSummits.five_neighbours_monkey
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits2/Rings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits2.Rings.five_neighbours_monkey
+      scope: "For any marking of five cyclic neighbours as lower or higher, the pass count is below two. Each lower stretch ends just before a distinct higher neighbour."
 - name: water
   title: What comes in?
   show: 2
@@ -66,10 +66,10 @@ piles:
     explanation: There is one edge for each lower neighbour. Stretches with $k$ and $5 - k$ members contain $k - 1$ and
       $4 - k$ pairs, together $3$. So the change is $1 - 5 + 3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenSummits.lean
-      declaration: Arche.Drills.Items.SevenSummits.what_gets_wet
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits2/Rings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits2.Rings.what_gets_wet
+      scope: "Counts new edges by lower neighbours and new triangles by adjacent lower pairs. Every seven-cycle with five lower neighbours and two lower stretches contributes five edges and three triangles, hence a change of minus one."
   - id: dev.top.morse.heights.seven-summits/what-is-independent
     marks: {purpose: independent-of-the-heights, capability: recognise, about: [top.morse.heights], needs: [], world: surfaces
         of triangles, load: 2, belief: The number of passes belongs to the surface.}
@@ -94,10 +94,10 @@ piles:
       from it by twice the number of passes, so it is always even or always odd. The number of peaks and the number of passes
       can change if the surface has enough corners.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenSummits.lean
-      declaration: Arche.Drills.Items.SevenSummits.what_is_independent
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits2/Landscape.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits2.Landscape.what_is_independent
+      scope: "Proves the signed count and total parity invariant on every finite closed triangulated surface with distinct heights. Two height assignments on one octahedron change both pass count and pit-plus-peak count."
 - name: shapes
   title: Islands, balls and rings
   show: 2
@@ -122,10 +122,10 @@ piles:
     explanation: On the island there are three pits, with the sea, and $3 - 6 + 5 = 2$. On the ball $1 - 3 + 4 = 2$. On
       the ring $2 - 5 + 3 = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenSummits.lean
-      declaration: Arche.Drills.Items.SevenSummits.missing_passes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits2/Landscape.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits2.Landscape.missing_passes
+      scope: "Derives six, three and five passes from the surface theorem using the given Euler characteristics and counting the sea as one more pit on the island."
   - id: dev.top.morse.heights.seven-summits/impossible-on-a-ball
     marks: {purpose: constraints-on-a-ball, capability: recognise, about: [top.morse.heights], needs: [], world: landscapes
         on surfaces, load: 2, belief: Only the sum matters.}
@@ -149,7 +149,7 @@ piles:
       of pits minus passes plus peaks must be $2$. The second list gives $0$, as on a ring. In the last list there is no
       pit.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenSummits.lean
-      declaration: Arche.Drills.Items.SevenSummits.impossible_on_a_ball
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopMorseHeightsSevenSummits2/Landscape.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopMorseHeightsSevenSummits2.Landscape.impossible_on_a_ball
+      scope: "Rules out the second and fourth lists for all closed triangulated surfaces of Euler characteristic two. Realizes the other two on the octahedron boundary, using its explicit face complex without a topological classification theorem."

@@ -22,10 +22,10 @@ piles:
     - 19/100
     explanation: At $(0.1,\ 0.2)$ the value is $(0.14,\ 0.21)$, so the error is $(-0.04,\ -0.01)$. It is added to the guess.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ArmAndElbow.lean
-      declaration: Arche.Drills.Items.ArmAndElbow.two_corrections
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Step.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow2.Step.certificate
+      scope: "Derivative at the origin, first guess, value and error, and the exact second guess with the original derivative."
   - id: dev.ana.contract.inverse-function.arm-and-elbow/rough-factors
     marks: {purpose: rough-inverse-suffices, capability: recognise, about: [ana.contract.inverse-function], needs: [], world: real
         line, load: 2, belief: Only the exact inverse of the derivative will do.}
@@ -50,10 +50,10 @@ piles:
       $c = \tfrac12$ about $-0.41$, for $c = 1$ about $-1.83$, and for $c = -\tfrac13$ about $1.94$. If its size is less
       than $1$, guesses near $\sqrt2$ come closer by a fixed factor. If it is more than $1$, they are driven away.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ArmAndElbow.lean
-      declaration: Arche.Drills.Items.ArmAndElbow.rough_factors
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Rough.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow2.Rough.certificate
+      scope: "Exact derivative and all four local convergence decisions using an error factor and rational starts for the repelling cases."
 - name: invert
   title: The derivative of the way back
   show: 2
@@ -80,10 +80,10 @@ piles:
       & \frac12\\ \frac32 & -\frac12\end{pmatrix}$. The second column answers the question. The two numbers come closer
       to each other.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ArmAndElbow.lean
-      declaration: Arche.Drills.Items.ArmAndElbow.sum_and_product
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Sum.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow2.Sum.certificate
+      scope: "Both derivative matrices, determinant, differentiable local inverse and speeds for any product path with initial speed one."
   - id: dev.ana.contract.inverse-function.arm-and-elbow/must-be-invertible
     marks: {purpose: inverse-without-derivative, capability: recognise, about: [ana.contract.inverse-function], needs: [],
       world: maps of the plane, load: 2, belief: 'If a map can be undone, so can its derivative.'}
@@ -94,10 +94,10 @@ piles:
     explanation: $f(x, y) = (x^3, y)$ is such a map, and at $(0, 0)$ its derivative takes $(1, 0)$ to $(0, 0)$. The inverse
       $(\sqrt[3]s, t)$ exists, but it is not differentiable at $(0, 0)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ArmAndElbow.lean
-      declaration: Arche.Drills.Items.ArmAndElbow.must_be_invertible
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Cube.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow2.Cube.certificate
+      scope: "The cubic map is a continuously differentiable bijection with singular derivative at zero and a cube-root inverse that is not differentiable there."
 - name: limits
   title: How far does it reach?
   show: 2
@@ -132,10 +132,10 @@ piles:
       side of a line through $(0, 0)$, and so does the half-plane. Thus they do not contain opposite points. The ring contains
       them, although the derivative has an inverse on the whole ring.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ArmAndElbow.lean
-      declaration: Arche.Drills.Items.ArmAndElbow.where_one_to_one
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Square.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow2.Square.certificate
+      scope: "Complex coordinates give the stated real map, all collisions, derivative invertibility criterion, and all four injectivity decisions."
   - id: dev.ana.contract.inverse-function.arm-and-elbow/two-arms
     marks: {purpose: solutions-that-meet, capability: apply, about: [ana.contract.inverse-function], needs: [], world: plane
         geometry, load: 2, belief: There is one position for each place.}
@@ -155,7 +155,7 @@ piles:
       If the places are $4$ apart, the circles have two common points, and if they are $5$ apart, one. The least distance
       is $3 - 2$, when the arm is folded.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ArmAndElbow.lean
-      declaration: Arche.Drills.Items.ArmAndElbow.two_arms
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Arms.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow2.Arms.certificate
+      scope: "Exact counts of ordered unit direction pairs for every specified hand position and sharp minimum reach."

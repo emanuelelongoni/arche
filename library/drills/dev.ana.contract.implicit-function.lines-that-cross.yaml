@@ -25,10 +25,10 @@ piles:
       with the largest $x$ one cannot solve for $y$, so $x + 2y = 0$. With $x = -2y$ the equation says $3y^2 = 3$, so the
       point is $(2, -1)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LinesThatCross.lean
-      declaration: Arche.Drills.Items.LinesThatCross.tilted_ellipse
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Plane.tiltedEllipse
+      scope: "Local graphs and their derivatives at both points and the attained global maximum of the first coordinate."
   - id: dev.ana.contract.implicit-function.lines-that-cross/which-points-allow
     marks: {purpose: near-which-solution, capability: recognise, about: [ana.contract.implicit-plane], needs: [], world: curves
         in the plane, load: 2, belief: A smooth equation can be solved for $y$ everywhere.}
@@ -50,12 +50,12 @@ piles:
     - 2
     - 3
     explanation: $F_y = 2y$ is not $0$ at $(3, 6)$ and $(3, -6)$. Near $(-1, 0)$ there is no solution for $x < -1$. Near
-      $(0, 0)$ there are two solutions $y = \pm x\sqrt{x + 1}$ for each $x \ne 0$.
+      $(0, 0)$ there are two solutions $y = \pm x\sqrt{x + 1}$ for each small $x \ne 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LinesThatCross.lean
-      declaration: Arche.Drills.Items.LinesThatCross.which_points_allow
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Plane.whichPointsAllow
+      scope: "All four points checked. Exactly the last two give a locally unique solution on a full neighbourhood."
 - name: crossing
   title: Level places
   show: 2
@@ -80,10 +80,10 @@ piles:
       the height $2$. At $(1, 0)$ the ground rises in both variables, so this is a hollow. At $(-1, 0)$ it falls in the
       direction of $x$ and rises in the direction of $y$. There two branches cross.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LinesThatCross.lean
-      declaration: Arche.Drills.Items.LinesThatCross.height_of_the_crossing
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Crossing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Crossing.height_of_the_crossing
+      scope: "Exact characterizations of crossing and isolation heights. A crossing has two contour parametrizations with linearly independent velocities."
   - id: dev.ana.contract.implicit-function.lines-that-cross/no-smooth-solution
     marks: {purpose: what-failure-excludes, capability: recognise, about: [ana.contract.implicit-plane], needs: [], world: curves
         in the plane, load: 2, belief: 'If the condition of the theorem fails, nothing at all can be said.'}
@@ -94,10 +94,10 @@ piles:
     explanation: The chain rule would give $F_x(a, b) + F_y(a, b)\,g'(a) = 0$, and so $F_x(a, b) = 0$. A function without
       a slope at $a$ is possible, as $y^3 = x$ shows.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LinesThatCross.lean
-      declaration: Arche.Drills.Items.LinesThatCross.no_smooth_solution
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Crossing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Crossing.no_smooth_solution
+      scope: "The chain rule excludes any such local graph, requiring only differentiability at the given point."
 - name: roots
   title: More unknowns, and roots
   show: 2
@@ -122,10 +122,10 @@ piles:
     explanation: The speed of a root $r$ is $-\frac{r^2}{P'(r)}$ with $P'(t) = 3t^2 - 12t + 11$. We have $P'(1) = 2$, $P'(2)
       = -1$ and $P'(3) = 2$. The sum of the roots is minus the coefficient of $t^2$, and in fact the speeds add up to $-1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LinesThatCross.lean
-      declaration: Arche.Drills.Items.LinesThatCross.three_speeds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Roots.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Roots.speeds
+      scope: "Existence of each local branch and exact initial speed of any branch continuous at the starting time for every coefficient with the given initial value and derivative. Includes the sum of speeds."
   - id: dev.ana.contract.implicit-function.lines-that-cross/which-two-unknowns
     marks: {purpose: invert-the-part-of-the-unknowns, capability: recognise, about: [ana.contract.implicit-function], needs: [],
       world: curves in space, load: 3, belief: Two equations always determine any two of three unknowns.}
@@ -148,7 +148,7 @@ piles:
       \cdot 4 - 1 \cdot 4 = 0$, for the other two pairs it is $1 - 4 = -3$. For given $z$ the numbers $x$ and $y$ are the
       roots of $t^2 - (6 - z)t + \frac4z$, and for $z$ a little larger than $4$ these are not real.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LinesThatCross.lean
-      declaration: Arche.Drills.Items.LinesThatCross.which_two_unknowns
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross2.Pairs.pairs
+      scope: "Both positive choices give unique local graphs differentiable throughout a neighbourhood. For the negative choice there are no solutions just above four."

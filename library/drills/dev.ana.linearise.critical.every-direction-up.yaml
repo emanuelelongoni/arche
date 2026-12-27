@@ -25,10 +25,10 @@ piles:
     explanation: On the line $f = x^2(0.3 - x)(0.3 - 3x)$, so the height is positive until $x = 0.1$. On the curve $f =
       x^2 \cdot (-x^2)$, and on the axis $f = (-x^2)(-3x^2)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EveryDirectionUp.lean
-      declaration: Arche.Drills.Items.EveryDirectionUp.three_parabolas
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineariseCriticalEveryDirectionUp2/Lines.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Lines.three
+      scope: "Least positive zero and positivity before it, and exact polynomial identities on the given parabola and axis."
   - id: dev.ana.linearise.critical.every-direction-up/which-stretch
     marks: {purpose: a-common-stretch, capability: recognise, about: [ana.linearise.false-lines], needs: [], world: landscapes,
       load: 2, belief: Something positive for each direction is enough.}
@@ -54,10 +54,10 @@ piles:
       a least length, as a continuous function on the circle takes a least value, and here it is positive. In the second
       case the stretches may become as short as one likes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EveryDirectionUp.lean
-      declaration: Arche.Drills.Items.EveryDirectionUp.which_stretch
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineariseCriticalEveryDirectionUp2/Stretch.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Stretch.which_stretch
+      scope: "All four cases. A continuous choice of positive radii has a positive minimum on the unit circle. The squared gap from a parabola refutes the pointwise condition."
 - name: test
   title: Pit, peak or pass?
   show: 2
@@ -83,10 +83,10 @@ piles:
       At $(0, 0)$ the form is $2s^2 + 2t^2$, a pit. At the others $A = 0$, $B = \pm2\sqrt2$ and $C = 2$, so $AC - B^2 =
       -8$, and these are passes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EveryDirectionUp.lean
-      declaration: Arche.Drills.Items.EveryDirectionUp.count_the_places
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineariseCriticalEveryDirectionUp2/Test.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Test.countThePlaces
+      scope: "Exact sets and counts of critical points, minima and saddle points, with the full second derivative quadratic form."
   - id: dev.ana.linearise.critical.every-direction-up/when-the-test-is-silent
     marks: {purpose: undecided-by-the-form, capability: recognise, about: [ana.linearise.critical], needs: [], world: landscapes,
       load: 3, belief: 'If the form is never negative, there is a minimum.'}
@@ -111,10 +111,10 @@ piles:
       at $(0, y)$ for small $y > 0$. The fourth at $x = -\tfrac12y^2$ has the value $\left(\tfrac14 - \tfrac12 + \tfrac15\right)y^4
       = -\tfrac1{20}y^4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EveryDirectionUp.lean
-      declaration: Arche.Drills.Items.EveryDirectionUp.when_the_test_is_silent
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineariseCriticalEveryDirectionUp2/Test.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Test.whenTheTestIsSilent
+      scope: "All four functions have the given second derivative form. Exactly the first and third have a local minimum at zero."
 - name: signs
   title: Complete the square
   show: 2
@@ -138,10 +138,10 @@ piles:
     explanation: $2s^2 + 8st + C\,t^2 = 2(s + 2t)^2 + (C - 8)t^2$, and $s^2 + c\,st + 4t^2 = \left(s + \tfrac c2t\right)^2
       + \left(4 - \tfrac{c^2}4\right)t^2$. At the borders the form is $0$ in one direction.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EveryDirectionUp.lean
-      declaration: Arche.Drills.Items.EveryDirectionUp.border_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineariseCriticalEveryDirectionUp2/Signs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Signs.border_values
+      scope: "Necessary and sufficient strict bounds on both parameters, including the failure at each limiting value."
   - id: dev.ana.linearise.critical.every-direction-up/opposite-pure-terms
     marks: {purpose: two-signs-make-a-pass, capability: recognise, about: [ana.linearise.critical], needs: [], world: forms,
       load: 1, belief: One must always know the mixed derivative.}
@@ -152,7 +152,7 @@ piles:
     explanation: The form is negative for $(1, 0)$ and positive for $(0, 1)$, whatever the mixed term is. Two signs in two
       directions are enough. In numbers, $AC - B^2 \le AC < 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/EveryDirectionUp.lean
-      declaration: Arche.Drills.Items.EveryDirectionUp.opposite_pure_terms
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineariseCriticalEveryDirectionUp2/Signs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Signs.opposite_pure_terms
+      scope: "Every neighbourhood contains strictly lower and higher points on the respective coordinate lines. The determinant is negative for every mixed coefficient."

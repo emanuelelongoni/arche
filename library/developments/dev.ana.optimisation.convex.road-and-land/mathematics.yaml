@@ -5,76 +5,76 @@
     Let f be a differentiable function on the real line whose derivative vanishes at a and nowhere else, and let f have a strict local minimum at a. Then f(x) > f(a)
     for all x /= a.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim1.lean
-    declaration: Arche.Developments.RoadAndLand.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Minima.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Minima.m1
+    scope: "An interior maximum rules out every other point at or below the strict local minimum."
 - id: m2
   place: In the country
   claim: >-
     Let f(x,y) = x^2 + y^2 (1-x)^3. The only point at which both partial derivatives vanish is (0,0), f has a strict local minimum there, f(5,1) = -39 and f(2,y)
     = 4 - y^2.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim2.lean
-    declaration: Arche.Developments.RoadAndLand.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Minima.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Minima.m2
+    scope: "Both partial derivatives vanish exactly at the origin, strict local minimality and both evaluations."
 - id: m3
   place: In the country (the way out)
   claim: >-
     Let f be as before. Every continuous path from (0,0) to a point (x,y) with x > 1 contains a point at which f > 1. For every e > 0 there is a continuous path from
     (0,0) to (5,1) on which f < 1 + e.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim3.lean
-    declaration: Arche.Developments.RoadAndLand.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Hill.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Hill.passes
+    scope: "Every path to the right of the line rises above one. Four segments reach the given point below any prescribed height greater than one."
 - id: m4
   place: A shape without surprises
   claim: >-
     Let C be a convex subset of R^n, f : C -> R convex and a in C with f(a) <= f(x) for all x in C in some neighbourhood of a. Then f(a) <= f(x) for all x in C. The
     set of points of C at which f takes its least value is convex.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim4.lean
-    declaration: Arche.Developments.RoadAndLand.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Minima.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Minima.m4
+    scope: "Local minima are global and the minimizer set is convex on a convex domain in any real normed space."
 - id: m5
   place: Three villages and a well
   claim: >-
     Let p, q, r be points of the Euclidean plane and L(x) = |x-p| + |x-q| + |x-r|. L is convex. If x is none of the three points and the unit vectors from p, q, r
     towards x have the sum 0, then L(x) <= L(y) for all y; and three unit vectors with sum 0 have pairwise inner products -1/2.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim5.lean
-    declaration: Arche.Developments.RoadAndLand.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Wells.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Wells.three
+    scope: "Convexity of the sum of distances, sufficient unit vector condition for minimality and all three pairwise inner products."
 - id: m6
   place: A well in the village
   claim: >-
     Let p, q, r be points of the plane with q /= p and r /= p, let v and w be the unit vectors from p towards q and r, and <v,w> <= -1/2. Then |p-q| + |p-r| <= |x-p|
     + |x-q| + |x-r| for all x.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim6.lean
-    declaration: Arche.Developments.RoadAndLand.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Wells.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Wells.village
+    scope: "Minimality at the first village under the stated angle condition, including equality."
 - id: m7
   place: When there is only one
   claim: >-
     A strictly convex function on a convex set takes its least value at one point at most. The distance from a point of the plane is not strictly convex, its square
     is. For the four corners of a square the sum of the distances is least exactly at the centre.
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim7.lean
-    declaration: Arche.Developments.RoadAndLand.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Wells.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Wells.unique
+    scope: "Uniqueness under strict convexity, distance versus squared distance, and the unique centre for vertices given by perpendicular half-diagonals, even of unequal lengths."
 - id: m8
   place: Many points at once
   claim: >-
     Let f be convex on a convex subset C of R^n, x_1, ..., x_k in C and t_1, ..., t_k >= 0 with sum 1. Then f(sum t_i x_i) <= sum t_i f(x_i).
   lean:
-    path: lean/Arche/Developments/RoadAndLand/Claim8.lean
-    declaration: Arche.Developments.RoadAndLand.Claim8.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOptimisationConvexRoadAndLand1/Minima.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOptimisationConvexRoadAndLand1.Minima.m8
+    scope: "Jensen inequality for k points with nonnegative weights summing to one."

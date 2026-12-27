@@ -19,11 +19,11 @@ No. As atoms the library holds most of it; as something to read it does not. The
 | Stage | Topics | All planned readings written | Begun or designed | Outline with atoms | Outline without atoms, or atoms without a place | Nothing |
 |---|---:|---:|---:|---:|---:|---:|
 | BSc, 25 December | 97 | 16 | 14 | 62 | 4 | 1 |
-| BSc, 26 December | 97 | 19 | 42 | 31 | 4 | 1 |
+| BSc, 27 December | 97 | 19 | 44 | 29 | 4 | 1 |
 | MSc, 25 December | 79 | 0 | 5 | 62 | 8 | 4 |
-| MSc, 26 December | 79 | 0 | 16 | 51 | 8 | 4 |
+| MSc, 27 December | 79 | 0 | 17 | 50 | 8 | 4 |
 
-Most of the change in one day is designs, not readings. The three topics of the BSc that are new under *written* are continuity on an interval, the second order in several variables, and inverse and implicit functions with Lagrange multipliers. The last two came with the pull request that brought this update, #2169, and have no certificate and no independent review yet.
+Most of the change in two days is designs, not readings. The three topics of the BSc that are new under *written* are continuity on an interval, the second order in several variables, and inverse and implicit functions with Lagrange multipliers. The last two came with the pull request that brought this update, #2169. All their claims and drills are certified, and their texts are not reviewed yet.
 
 So there are two different kinds of work. Most topics need **designs and readings, not new mathematics**. A smaller number need **atoms first**, and nearly all of these are what departments call applied: statistics, differential equations as methods, fluids, finance, and the later parts of numerical mathematics.
 

@@ -173,10 +173,10 @@ Take $F(c, t) = t^3 - 7t + c$ and solve for $t$ near each of the three roots. Wi
 +++
 $F_c = 1$ and $F_t = 3t^2 - 7$. At the roots $1$, $2$ and $-3$ this is $-4$, $5$ and $20$. None of them is $0$, so each root is a differentiable function of $c$ near $c = 6$, with the speed $-\frac{F_c}{F_t}$, that is, $\frac14$, $-\frac15$ and $-\frac1{20}$.
 
-There is no $t^2$ in the equation, so the sum of the roots is $0$, for every $c$. So the speeds must add up to $0$, and they do.
+There is no $t^2$ in the equation, so the three roots have the sum $0$ for every $c$ near $6$. So the speeds must add up to $0$, and they do.
 :::
 
-For $c = 6.1$ this gives about $1.025$, $1.98$ and $-3.005$. The true roots are $1.0255$, $1.9795$ and $-3.0050$. In general let $r$ be a simple root of
+For $c = 6.1$ this gives about $1.025$, $1.98$ and $-3.005$. To four decimal places the roots are $1.0255$, $1.9795$ and $-3.0050$. In general let $r$ be a simple root of
 
 $$P(t) = t^n + c_{n-1}t^{n-1} + \dots + c_1t + c_0 ,$$
 

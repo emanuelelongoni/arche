@@ -5,59 +5,59 @@
     Let f, g_1, ..., g_m be continuously differentiable near a point a of R^n at which all g_i are 0, and let Df(a), Dg_1(a), ..., Dg_m(a) be linearly independent.
     Then for every neighbourhood N of a there is e0 > 0 such that for every e with |e| < e0 there is x in N with all g_i(x) = 0 and f(x) = f(a) + e.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim1.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Nearby.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Nearby.certificate
+    scope: "Joint derivative surjectivity gives every small objective displacement in each neighbourhood with constraints unchanged, for any finite family."
 - id: m2
   place: Three ways to go wrong
   claim: >-
     On the set x + y + z = 0, x^2 + y^2 + z^2 = 6 in R^3 the largest z is 2, taken at (-1,-1,2) and at no other point. On the set xy = 1 the function x + y is unbounded
     above and below, and its partial derivatives are a multiple of those of xy exactly at (1,1) and (-1,-1).
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim2.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Candidates.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Candidates.certificate
+    scope: "Unique top point and both multiplier candidates on the circle, and exact partial proportionality points plus two-sided unboundedness on the hyperbola."
 - id: m3
   place: Three ways to go wrong (the joy)
   claim: >-
     Let n >= 1 and let A be a real symmetric n x n matrix. There is a unit vector x at which <Ax,x> is largest on the unit sphere, and every such x satisfies Ax =
     l x with l = <Ax,x>.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim3.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Matrix.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Matrix.certificate
+    scope: "Compact sphere existence and the eigenvector equation at every maximizer using the real Rayleigh multiplier lemma."
 - id: m4
   place: The price
   claim: >-
     Let f and g be differentiable on an open set of R^n, let a(c) be differentiable at c0 with values in this set, g(a(c)) = c for all c near c0, and Df(a(c0)) =
     l Dg(a(c0)). Then f(a(c)) has the derivative l at c0. For c > 0 the largest value of x + 2y on x^2 + y^2 = c is sqrt(5c), with derivative 1/2 at c = 5.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim4.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Price.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Price.certificate
+    scope: "Chain rule at the parameter, the exact maximum on each positive circle by completing a square and the stated derivative at five."
 - id: m5
   place: Fences
   claim: >-
     The point (2,1) is the only point at which (x-3)^2 + (y-1)^2 is least among all points with x <= 2 and y <= 2. For t <= 1 the least value among the points with
     x <= 2 + t, y <= 2 is (1-t)^2.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim5.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Garden.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Garden.certificate
+    scope: "Unique nearest point, exact least squared distance for every t at most one, and its derivative at zero."
 - id: m6
   place: Fences (convex functions lie above their tangents)
   claim: >-
     Let f be convex on R^n and differentiable at a. Then f(x) >= f(a) + Df(a)(x - a) for all x.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim6.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Tangent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Tangent.certificate
+    scope: "Supporting tangent inequality at one point by a directional difference quotient."
 - id: m7
   place: Fences (the conditions are enough)
   claim: >-
@@ -65,19 +65,19 @@
     <= f(x) for every x with g_i(x) <= 0 for all i. (No continuity of the partial derivatives is assumed.) More generally, for t >= 0 and an index k, f(x) >= f(p)
     - l_k t for every x with g_k(x) <= t and g_i(x) <= 0 for i /= k.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim7.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Convex.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Convex.certificate
+    scope: "Convex Lagrangian proves optimality and the one-constraint relaxation estimate with only pointwise differentiability."
 - id: m8
   place: The best box
   claim: >-
     For x, y, z >= 0 we have xyz <= ((x+y+z)/3)^3, with equality exactly if x = y = z.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim8.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim8.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Box.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Box.certificate
+    scope: "Product bound and equality criterion via compactness, excluding the boundary and equating partials by sum-preserving variations, including zero sum."
 - id: m9
   place: The shortest bridge
   claim: >-
@@ -85,7 +85,7 @@
     on A and of h on B. Then there are x in A and y in B with |x - y| least among all such pairs, and for each such pair x - y is a multiple of the gradient of g
     at x and of the gradient of h at y.
   lean:
-    path: lean/Arche/Developments/PriceOfAFence/Claim9.lean
-    declaration: Arche.Developments.PriceOfAFence.Claim9.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractLagrangePriceOfAFence1/Bridge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractLagrangePriceOfAFence1.Bridge.certificate
+    scope: "Minimum on the compact product and both gradient directions at every closest pair by applying multipliers to each endpoint separately."

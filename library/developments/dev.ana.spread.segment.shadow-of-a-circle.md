@@ -52,6 +52,12 @@ Now let there be so many charges that we no longer count them. We spread a total
 
 $$\begin{gathered} U(x) = \int\ln\frac1{|x - y|}\,d\mu(y), \\ I(\mu) = \int U(x)\,d\mu(x) . \end{gathered}$$
 
+:::aloud
+$\mu$ | mu
+$d\mu(y)$ | d mu of y
+$I(\mu)$ | I of mu
+:::
+
 [^potential]: The integral means: add over all places $y$, each with the share of the charge that sits there. So $U(x)$ is the energy that a further unit of charge needs at $x$. The energy may be infinite: if all the charge sits in one point, it is.
 
 If the potential has the same value on all of $K$, no charge gains anything by moving within $K$. So we look for a way to spread the charge that makes the potential constant.
@@ -83,6 +89,11 @@ So the potential is $0$ at every point inside, and it is [$0$ on the circle too]
 Now the segment from $-1$ to $1$. Take the circle with its even charge and let every point fall straight down on the segment. The point $w = e^{i\theta}$ falls on $\cos\theta$. We claim that *the shadow has a constant potential*.
 
 A point of the segment is $\cos\alpha$, and it is the shadow of $z = e^{i\alpha}$. All we need is a little identity.
+
+:::aloud
+$e^{i\theta}$ | e to the i theta
+$\bar w$ | w bar
+:::
 
 :::pause
 For the points $z = e^{i\alpha}$ and $w = e^{i\theta}$ one has $|z - w| = 2\left|\sin\frac{\alpha - \theta}2\right|$. What is $|z - w| \cdot |z - \bar w|$?

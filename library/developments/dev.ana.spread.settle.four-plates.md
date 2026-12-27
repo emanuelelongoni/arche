@@ -24,6 +24,11 @@ $$u_t = u_{xx} + u_{yy} .$$
 
 The right side is written $\Delta u$. If the temperatures do not change any more, then $\Delta u = 0$. A function with continuous second derivatives and $\Delta u = 0$ is called *harmonic*. For instance $x$, $xy$ and $x^2 - y^2$ are harmonic, and so is [every sum of them][^sum].
 
+:::aloud
+$\Delta u = 0$ | the Laplacian of u is zero, or: delta u is zero
+$u_{xx} + u_{yy}$ | u x x plus u y y
+:::
+
 [^sum]: If $\Delta u = 0$ and $\Delta v = 0$, then $\Delta(u + v) = 0$. The equation is linear, and this will do most of the work.
 
 Now take [four copies of the plate][^plates], turned by a quarter each time, and add their temperatures.
@@ -168,6 +173,11 @@ If we prescribe temperatures on the border, there is at most one state of rest. 
 Take a disc of radius $1$ and stick a needle into its centre. The needle is a single point, and it belongs to the border now. Keep the circle at $0$ degrees and the tip of the needle at $1$ degree. Suppose that $u$ is the state of rest.
 
 The function $\ln\frac1{|x|}$ is [harmonic outside of $0$][^log]. On the circle it is $0$, and near the needle it becomes as large as one likes.
+
+:::aloud
+$\ln\frac1{\lvert x\rvert}$ | the logarithm of one over the absolute value of x
+$\varepsilon$ | epsilon
+:::
 
 [^log]: With $r = |x|$ a function of $r$ alone has $\Delta u = u'' + \frac1ru'$. For $u = -\ln r$ this is $\frac1{r^2} - \frac1{r^2} = 0$.
 

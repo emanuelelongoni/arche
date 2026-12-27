@@ -27,6 +27,12 @@ Let the payments flow without a pause, $f(t)$ per year at the time $t$. We call 
 
 $$F(p) = \int_0^\infty e^{-pt}f(t)\,dt .$$
 
+:::aloud
+$e^{-pt}$ | e to the minus p t
+$F(p)$ | F of p
+$\int_0^\infty e^{-pt}f(t)\,dt$ | the integral from zero to infinity of e to the minus p t times f of t, d t
+:::
+
 Mathematicians call $F$ the *Laplace transform* of $f$. It turns [a function of time][^class] into a function of the rate.
 
 [^class]: On this page a stream is a continuous function on $(0, \infty)$ whose integral from $0$ to $1$ is absolutely finite, and which later grows at most like $C\,e^{at}$ for some $a \ge 0$. The price exists for $p > a$. Payments may be negative.

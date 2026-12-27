@@ -30,6 +30,11 @@ Where the temperature has a hump it falls, and where it has a hollow it rises. I
 
 Let $u$ be a solution. Look at it through a lens: take $v(x, t) = u(\lambda x, \mu t)$.
 
+:::aloud
+$\lambda$ | lambda
+$\mu$ | mu
+:::
+
 :::pause
 For which $\mu$ is $v$ a solution too?
 +++
@@ -57,6 +62,12 @@ $u_{xx} = t^{-3/2}\varphi''(s)$, and $u_t = -\frac12t^{-3/2}\left(\varphi(s) + s
 For a shape that is the same on both sides, $\varphi'(0) = 0$, and the constant is $0$. Then $\varphi' = -\frac s2\varphi$, and so $\varphi = C\,e^{-s^2/4}$. With [the area under the bell][^bell] we choose $C$ such that the total is $1$:
 
 $$K_t(x) = \frac1{\sqrt{4\pi t}}\,e^{-x^2/(4t)} .$$
+
+:::aloud
+$\varphi(s)$ | phi of s
+$K_t(x)$ | K t of x
+$e^{-x^2/(4t)}$ | e to the minus x squared over four t
+:::
 
 [^bell]: $\int_{-\infty}^\infty e^{-s^2/4}\,ds = \sqrt{4\pi}$. [Which areas can be calculated?](/read/dev.ana.integral.gaussian.under-the-bell)
 

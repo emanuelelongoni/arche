@@ -26,6 +26,11 @@ Let $s(y)$ be the length of the track from the foot up to the height $y$. The pi
 
 $$T(h) = \frac1{\sqrt{2g}}\int_0^h\frac{s'(y)}{\sqrt{h - y}}\,dy .$$
 
+:::aloud
+$s'(y)\,dy$ | s prime of y, d y
+$\sqrt{h - y}$ | the root of h minus y
+:::
+
 [The steeper the track, the smaller $s'$][^slope]. We know $T$ for all $h$, and we look for $s$.
 
 [^slope]: If the track has the angle $\alpha$ with the horizontal, then $s' = \frac1{\sin\alpha}$. So $s' \ge 1$ always, and $s' = 1$ for a vertical fall.
@@ -43,6 +48,10 @@ So a straight slope is wrong. The track has to be steeper higher up, so that a b
 Take away the constant. We have two functions with
 
 $$T(h) = \int_0^h\frac{\varphi(y)}{\sqrt{h - y}}\,dy ,$$
+
+:::aloud
+$\varphi(y)$ | phi of y
+:::
 
 we know $T$, and we want $\varphi$. Each value of $T$ is [a sum over all heights below][^weights], with weights that depend only on the distance $h - y$. This is a sum of the kind that we met in [a church with an echo](/read/dev.ana.laplace.impulse.balloon-in-a-church). The height stands in the place of the time, and the "answer to a push" is $\frac1{\sqrt t}$. There a room was a multiplication. So we look for a second room that, together with the first, does something simple.
 

@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Heat flows downhill
+  ask: What does the equation say about distances and times before one knows a solution?
+  say: 'If $u(x, t)$ is a solution of $u_t = u_{xx}$, then $u(\lambda x, \lambda^2t)$ is one too. So ten times as far takes
+    a hundred times as long.'
+- part: The shape that stays the same
+  ask: Why has heat from one point always the same shape, and which one?
+  say: 'It looks the same through every lens. So its width grows like $\sqrt t$. As the total amount stays the same, its
+    height falls like $\frac1{\sqrt t}$. If one puts this into the equation, there remains $\varphi'' = -\frac s2\varphi$
+    for a shape that is the same on both sides. So it is a bell, $K_t(x) = \frac1{\sqrt{4\pi t}}\,e^{-x^2/(4t)}$.'
+- part: Every start is made of points
+  ask: How does one get the temperature for any continuous and bounded start?
+  say: 'Each point $y$ sends out its own bell, and the bells add up, because the equation is linear: $u(x, t) = \int K_t(x
+    - y)\,f(y)\,dy$. It is an average of the start with positive weights at every distance. So in this model all corners
+    are gone at once, and heat is felt everywhere at once.'
+- part: How fast heat forgets
+  ask: Which one number does the rod remember after a long time, and why only this one?
+  say: 'The total amount $M = \int f$. Two bells that are shifted by $y$ differ by at most $|y|$ times the steepest slope.
+    The height of the bell falls like $\frac1{\sqrt t}$, but its steepest slope like $\frac1t$. So, if $M \ne 0$ and if
+    $\int|f|$ and $\int|y|\,|f(y)|\,dy$ are finite, the error becomes small compared with the peak.'
+- part: 'Can one go back?'
+  ask: Heat forgets. Is the start lost?
+  say: 'No. If two bounded and continuous starts have the same temperatures at one time $t_0 > 0$, they are equal. The proof
+    lets the time be a complex number. But $\sin kx$ fades by the factor $e^{-k^2t}$. So very different starts can lead
+    to nearly the same temperatures, and no thermometer brings the start back.'
+- part: When the far away wins
+  ask: Why was the start always bounded?
+  say: 'The weights of the bell fall like $e^{-y^2/(4t)}$. A start that grows as fast can win against them. For $f(y) =
+    e^{y^2/4}$ all temperatures are finite before the time $1$, and at the time $1$ the integral is infinite.'

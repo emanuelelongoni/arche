@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Shares
+  ask: How does one find the shares of a mixture, and when is something missing?
+  say: 'The shapes of different tones are perpendicular. If $\int_a^bu_n^2\,dx = 1$ for each of them, the share of $f$ in
+    $u_n$ is $c_n = \int_a^bf\,u_n\,dx$. Something is missing exactly if there is a function, not $0$, that is perpendicular
+    to all $u_n$.'
+- part: Turn it round
+  ask: 'Why does one look at what undoes $L$, and not at $L$ itself? What remains to be shown then?'
+  say: '$L$ stretches without bound, so there is no greatest stretch to begin with. If no shape can stand by itself, its
+    inverse $T$ has the same shapes with the factors $\frac1{\lambda_n}$, and $T$ is compact and its own adjoint. The spectral
+    theorem gives back only $Tf$. So one must still see that $Tg = 0$ forces $g = 0$ almost everywhere, and smooth bumps
+    show it.'
+- part: The sum along the diagonal
+  ask: 'How can one know the sum of all $\frac1{\lambda_n}$ without knowing a tone?'
+  say: 'If $0$ is not a tone, $G(x, s) = \sum_n\frac{u_n(x)\,u_n(s)}{\lambda_n}$ for all $x$ and $s$. On the diagonal $s
+    = x$ this is $\sum_n\frac{u_n(x)^2}{\lambda_n}$. As $\int_a^bu_n^2\,dx = 1$, the integral of $G(x, x)$ is $\sum_n\frac1{\lambda_n}$.
+    One only has to push at each place and see how far this place gives way.'
+- part: 'Can there be no tone at all?'
+  ask: What is lost if both conditions stand at the same end?
+  say: 'The symmetry $G(x, s) = G(s, x)$. For $-u'''' = \lambda u$ with $u(0) = u''(0) = 0$ there is no tone at all, not
+    even a complex one, although each continuous load has exactly one answer. The operator that gives this answer is still
+    compact. On the diagonal its kernel is $0$, like the sum over no tones.'

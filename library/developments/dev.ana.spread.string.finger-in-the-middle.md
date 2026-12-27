@@ -26,6 +26,12 @@ Let the string lie along the $x$-axis, and let $u(x, t)$ say how far it stands o
 
 $$u_{tt} = c^2\,u_{xx} .$$
 
+:::aloud
+$u(x, t)$ | u of x and t
+$u_{xx}$ | u x x
+$u_{tt} = c^2\,u_{xx}$ | u t t is c squared times u x x
+:::
+
 [^force]: The sideways force at $x$ is the pull times the slope, $p\,u_x$. Between $x$ and $x + h$ it changes by about $h\,p\,u_{xx}$. The same balance, for a string at rest, is in [What does a push at one place do everywhere?](/read/dev.ana.ends.green.two-places) Here $u_x$ and $u_t$ are the partial derivatives.
 
 Where the string bends downwards it is pulled down, and the more so the more it bends.
@@ -127,6 +133,10 @@ So the string forgets nothing. Its corners do not become round with time, and af
 A string can also swing in place. The shape $\sin n\pi x$ satisfies $-u'' = n^2\pi^2u$ and is $0$ at both ends. So
 
 $$\cos(n\pi ct)\,\sin(n\pi x)$$
+
+:::aloud
+$\sin(n\pi x)$ | the sine of n pi x
+:::
 
 satisfies our equation. This is the [$n$-th tone][^tones]. It has $n - 1$ still points between the ends, and its frequency is $n$ times that of the first. The second tone is an octave above the first.
 

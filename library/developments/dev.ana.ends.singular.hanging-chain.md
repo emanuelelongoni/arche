@@ -62,6 +62,11 @@ With $a_0 = 1$ we get $a_n = \frac{(-\lambda)^n}{(n!)^2}$. So everything is [one
 
 $$B(z) = 1 - z + \frac{z^2}{(2!)^2} - \frac{z^3}{(3!)^2} + \cdots,$$
 
+:::aloud
+$(n!)^2$ | n factorial, squared
+$B(\lambda x)$ | B of lambda x
+:::
+
 and the solution is $B(\lambda x)$. The series converges for every $z$, for the factorials win against every power. But it is one solution, and there must be two. Where is the other one?
 
 [^bessel]: In other books you find it as $B(z) = J_0(2\sqrt z)$, with the function $J_0$ of Bessel. Daniel Bernoulli treated the hanging chain in the volume of the Academy in St Petersburg for the years 1732 and 1733, printed in 1738.
@@ -138,6 +143,11 @@ You can [test it at home][^test] with a necklace and a thread that has $0.69$ of
 How special is this? In $xu'' + u' + \lambda u = 0$ the factor $x$ disappears at $0$. Multiply by $x$. We get an equation of the form
 
 $$x^2u'' + x\,b(x)\,u' + c(x)\,u = 0,$$
+
+:::aloud
+$u''$ | u double prime
+$x^r$ | x to the r
+:::
 
 where $b$ and $c$ are power series. For the chain $b = 1$ and $c = \lambda x$. This is the mild way to break down. The powers $x^2$ and $x$ just make up for what is lost when one takes slopes: each of $x^2u''$, $xu'$ and $u$ turns a power $x^r$ into a multiple of $x^r$.
 

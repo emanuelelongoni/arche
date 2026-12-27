@@ -42,6 +42,12 @@ So if $f$ is a mixture at all, we know its shares. For any function $f$ for whic
 
 $$c_n = \int_a^bf\,u_n\,dx .$$
 
+:::aloud
+$\lvert f\rvert^2$ | the absolute value of f, squared
+$c_n$ | c n
+$\int_a^bf\,u_n\,dx$ | the integral from a to b of f times u n, d x
+:::
+
 The question is whether the shapes $c_nu_n$ together give $f$ back, or whether something is missing. Something is missing exactly if there is a function, not $0$, that is [perpendicular to all][^missing] $u_n$ and has no share in any tone.
 
 [^missing]: Take from $f$ all its shares. What is left has no shares. That the sum of all $c_nu_n$ makes sense follows because $\sum|c_n|^2 \le \int|f|^2$ and because the space of these functions [has no gaps](/atom/ana.measure.lp).
@@ -73,6 +79,12 @@ $Lu = \lambda u$ says that $u$ is the shape under the load $\lambda u$. So $u = 
 :::
 
 So $T$ has the same shapes, and it stretches them by $\frac1{\lambda_1}, \frac1{\lambda_2}, \dots$, numbers that tend to $0$. This is what one should look for: an operator that nearly forgets almost everything. Each value of $Tf$ is an integral over all pushes, and that makes even a wild load into a smooth shape. In exact words, $T$ is [compact][^compact]. And as $G(x, s) = G(s, x)$, it is its own adjoint: $\int (Tf)\,\bar g\,dx = \int f\,\overline{Tg}\,dx$.
+
+:::aloud
+$\bar g$ | g bar
+$\langle f, e_n\rangle$ | the inner product of f and e n
+$\mu_n$ | mu n
+:::
 
 [^compact]: Out of the images $Tf_1, Tf_2, \dots$ of any functions with $\int|f_n|^2 \le 1$ one can choose a sequence that converges in the mean. This holds for [every operator with such a kernel](/atom/ana.hilbert.integral-operators).
 

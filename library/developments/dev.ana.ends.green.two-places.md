@@ -35,6 +35,12 @@ Take a short piece, from $x$ to $x + h$. From above it is pulled with $p(x + h)\
 
 $$-(pu')' = f .$$
 
+:::aloud
+$u'$ | u prime
+$-(pu')' = f$ | minus the slope of p times u prime is f
+$p(x)\,u'(x)$ | p of x times u prime of x
+:::
+
 And if a push of size $1$ acts at one height $s$ only, then $pu'$ is constant below $s$ and constant above $s$, and at $s$ it [falls by $1$][^kink].
 
 [^kink]: So the rope has a kink at $s$. Its slope falls there by $\frac1{p(s)}$: the larger the pull, the flatter the kink.
@@ -52,6 +58,11 @@ So the even string gives way at $x$ by $x(1 - s)$ if $x \le s$, and by $s(1 - x)
 Back to the rope. Where nothing pushes, $\left(\frac17 + x\right)u'$ is constant. So $u'$ is a multiple of $\frac7{1 + 7x}$, and
 
 $$u = \alpha + \beta\ln(1 + 7x) .$$
+
+:::aloud
+$\ln8$ | the natural logarithm of eight
+$\alpha, \beta$ | alpha, beta
+:::
 
 Below the push the rope must be $0$ at the floor, and above it must be $0$ at the ceiling. This leaves [one shape for each end][^shapes], up to a factor:
 

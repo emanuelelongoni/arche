@@ -37,6 +37,11 @@ The first number is a click that is twice as loud. It gives $(2, 0, 1, 0, \ldots
 
 Let $T$ be what a room does with recordings. We need two things. First, $T$ is linear. Second, the room does not know what time it is: whoever sings one step later is heard one step later. If $S$ is [the delay][^delay] by one step, then $TS = ST$.
 
+:::aloud
+$\delta$ | delta
+$TS = ST$ | T S is S T
+:::
+
 [^delay]: $S(u_0, u_1, \ldots) = (0, u_0, u_1, \ldots)$. After a delay of one step there is silence in the first moment.
 
 :::atom ana.laplace.machine | One click is enough
@@ -98,6 +103,10 @@ $$x(t) = \int_0^tk(t - s)\,g(s)\,ds .$$
   A push that is cut into five taps, the answer to each tap, and above them the sum.
 
 This is the sum over $j$ from before, with an integral. It is called the *convolution* of $k$ and $g$, and one writes $k * g$. The way we found it is not a proof, but it is easy to check.
+
+:::aloud
+$k * g$ | the convolution of k and g, or: k star g
+:::
 
 :::pause
 Differentiate the formula twice and put it into the equation. Use $k(0) = 0$ and $k'(0) = 1$.

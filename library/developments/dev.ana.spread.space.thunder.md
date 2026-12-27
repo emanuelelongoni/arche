@@ -26,6 +26,10 @@ Let $u(x, t)$ say how much the pressure at the place $x$ differs from its usual 
 
 $$u_{tt} = c^2\,\Delta u .$$
 
+:::aloud
+$\Delta u$ | the Laplacian of u, or: delta u
+:::
+
 [^sound]: Here $\Delta u$ is the sum of the second derivatives in all directions of space, $u_{xx} + u_{yy} + u_{zz}$. We take the equation from physics. In air of 15 degrees $c$ is about 340 metres in a second.
 
 On a line this is the equation of a string. Our clap is a *push*: at the time $0$ the pressure is as usual, $u = 0$, but in a small region it is just growing, at the rate $u_t = g$. From [the endless string](/read/dev.ana.spread.string.finger-in-the-middle) we know what happens on a line:
@@ -80,6 +84,11 @@ What does the listener hear? They hear $m$ at $r = 0$. And this is the *slope* o
 We know what a string does at a wall. At the time $0$ the string $w$ is at rest in the shape $0$, and it gets the speed $r\,\bar g(r)$, where $\bar g(r)$ is the average of $g$ over the sphere of radius $r$. Continue this speed beyond the wall as [an odd function][^odd]. Then
 
 $$w(r, t) = \frac1{2c}\int_{r - ct}^{r + ct}s\,\bar g(s)\,ds .$$
+
+:::aloud
+$\bar g(r)$ | g bar of r
+$r\,\bar g(r)$ | r times g bar of r
+:::
 
 [^odd]: This is easy here. Put $\bar g(-s) = \bar g(s)$, and $s\,\bar g(s)$ is odd.
 

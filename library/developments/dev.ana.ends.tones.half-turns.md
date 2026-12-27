@@ -24,6 +24,10 @@ If the rope swings as $u(x)\cos\omega t$, each piece of it has the acceleration 
 
 $$-(pu')' = \lambda wu, \qquad \lambda = \omega^2 .$$
 
+:::aloud
+$\lambda = \omega^2$ | lambda is omega squared
+:::
+
 [^mass]: The function $w$ is continuous and positive. For the hanging rope $w = 1$. The weight of the rope is in $p$ already.
 
 The number $\lambda$ is called a *tone* if there is a shape $u \ne 0$ that satisfies this and fits both ends. How does one find the tones? By trying. Choose a number $\lambda$. Start at the lower end with $u = 0$ and some slope, and follow the equation upwards. It leaves no choice. A steeper start gives a multiple of the same shape. And then see [where you arrive][^miss].
@@ -50,6 +54,11 @@ Let $\lambda$ grow and watch the arrival. The value $u$ at the right end goes do
 Do not look at the value alone. Look at the value *and* the slope, better at $pu'$ and $u$ together, as [a point in the plane][^plane]. When $x$ runs along the rope, the point $(pu', u)$ moves. It never comes to $(0, 0)$, for a solution with value $0$ and slope $0$ at one place is $0$ everywhere. So it has an angle $\theta(x)$, measured from the first axis:
 
 $$pu' = r\cos\theta, \qquad u = r\sin\theta \qquad (r > 0) .$$
+
+:::aloud
+$\theta(x)$ | theta of x
+$r\cos\theta$ | r times the cosine of theta
+:::
 
 [^plane]: ![plane]
   The path of $(pu', u)$ for the second tone of the rope. It starts on the axis on the right and ends there, after two half turns. On the axis $u = 0$.

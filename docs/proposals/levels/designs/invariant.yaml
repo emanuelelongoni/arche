@@ -2,7 +2,7 @@ title: Lines an operator keeps
 question: Which lines and subspaces does an operator keep?
 answer: >-
   An operator is a linear map from a space to itself, so it can be repeated. A line that it keeps shows it at its simplest: there the operator is multiplication by a number, the eigenvalue. In finite dimension the eigenvalues are the roots of one polynomial, so
-  how many there are depends on the field. A subspace that is kept cuts the operator into two smaller ones, and in the matrix it appears as a block of zeros. If enough lines are kept, the operator has a diagonal matrix. If the polynomial at least splits into factors of degree one, the matrix can be made triangular.
+  how many there are depends on the field. A subspace that is kept gives two operators, the restriction to it and the one on the quotient, and in the matrix it appears as a block of zeros. If the lines that are kept span the space, the operator has a diagonal matrix. If the polynomial at least splits into factors of degree one, the matrix can be made triangular.
 belongs: >-
   A reading belongs if it is about subspaces that one operator maps into themselves, and lines above all. Polynomials that vanish at the operator belong with annihilate, the forms that remain when there are too few eigenvectors with canonical, several operators at once with several,
   and perpendicular eigenvectors with spectral.
@@ -20,7 +20,7 @@ readings:
       - find the eigenvalues and eigenvectors of a small matrix, and use them to compute its powers
       - pass between the four ways to say that a number is an eigenvalue, and say which of them need finite dimension
       - prove that eigenvectors for different eigenvalues are independent
-      - explain why the eigenvalues of two maps cannot be added
+      - explain why the sum of an eigenvalue of one map and an eigenvalue of another need not be an eigenvalue of the sum of the maps
     needs:
       determinant/what-without-division: A matrix over a field is invertible exactly when its determinant is not zero.
       determinant/what-map-do-to-volume: The determinant of a product, and why it does not depend on the basis.
@@ -32,7 +32,7 @@ readings:
       refutes: [lin.invariant.false-surjective, lin.invariant.false-sum]
     leads:
       fixed-points/congruence: 'Let $V\ne0$ be a finite space over the field with $p$ elements, and $T$ linear with $T^{p^k}=1$. By the congruence the number of fixed vectors is divisible by $p$. As $0$ is one, there is another: an eigenvector for the eigenvalue $1$.'
-      positive-matrices/why-there-one-dominant-direction: If all entries are positive, one of the lines attracts almost every vector.
+      positive-matrices/why-there-one-dominant-direction: If all entries of a real square matrix are positive, the directions of $v,Av,A^2v,\dots$ tend to one line that is kept, for almost every vector $v$.
       exponential/what-powers-matrix-long-run: Along an eigenvector the powers of a matrix are the powers of a number.
     note: >-
       The picture shows the plane with the two lines of the example, a vector, its two parts along the lines, and the image of each part. The definition of the characteristic polynomial is shown up to the minimal polynomial, which waits for the fourth page. A line says what the trace is, what monic means, and that determinants of matrices with polynomials as entries follow the same rules, as the pages on volume prove for every commutative ring. The definition of an invariant subspace is shown here for lines only.
@@ -45,11 +45,11 @@ readings:
       Not on the basis, but on the field. A quarter turn of the plane keeps no real line and two complex ones. If every polynomial of degree at least 1 has a root in the field, every operator on a nonzero space of finite dimension has an eigenvalue. Over the real numbers such an operator keeps a line or a plane, and always a line if the dimension is odd.
       In infinite dimension there may be no line and no plane that is kept, whatever the field.
     opening: >-
-      Turn the plane by a right angle. No line stays where it was. Now read the same matrix with complex numbers. The vector $(1,i)$ is sent to $i$ times itself.
+      Turn the plane clockwise by a right angle. No line stays where it was. Now read the same matrix with complex numbers. The vector $(1,i)$ is sent to $i$ times itself.
     able:
       - find the eigenvalues of one matrix over several fields
-      - prove without determinants that a complex operator in finite dimension has an eigenvalue
-      - find a real invariant plane from a complex eigenvector
+      - prove without determinants that every operator on a nonzero complex space of finite dimension has an eigenvalue
+      - for a real matrix, find a real invariant plane from an eigenvector for an eigenvalue that is not real
       - give an operator on a complex vector space that has no eigenvalue, and say where the proof breaks for it
     needs:
       invariant/which-lines-map-keep: Eigenvalues are the roots of the characteristic polynomial.
@@ -69,7 +69,7 @@ readings:
       characters/why-characters-orthogonal: Let $T$ commute with an irreducible complex representation of a finite group. It has an eigenvalue $\lambda$. The group keeps the kernel of $T-\lambda$, so this is the whole space and $T=\lambda$. This lemma of Schur gives the orthogonality of the characters.
       annihilate/why-operator-satisfy-own-polynomial: The first relation among $v,Tv,T^2v,\ldots$ becomes a tool of its own.
     note: >-
-      The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which returns. The statement on $AB$ and $BA$ is here because it says that the two products have the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
+      The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which returns. The statement on $AB$ and $BA$ is here because it says for square matrices of the same size over a field that the two products have the same characteristic polynomial, hence the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
 
   - id: what-kept-subspace-look-like
     exists: dev.lin.invariant.blocks.deck-of-cards
@@ -97,7 +97,7 @@ readings:
       annihilate/when-one-vector-carry-whole: Subspaces that are kept are the submodules of a module over polynomials. The shear shows a module that is not a sum of smaller ones.
       sequences/a-way-back: 'A kept subspace always has a complement, but perhaps none that is kept too. There the same question is asked for clocks: can the classes be represented by elements whose sums stay among them? For eight hours, divided into even and odd, they cannot.'
     note: >-
-      The page recalls the quotient space and shows the second half of the definition of an invariant subspace, with the two smaller operators. It says that the shear and the identity have the same two parts. The dimension of the quotient is lin.dimension.quotient. The picture shows the matrix with its four blocks beside the subspace and the quotient drawn as a family of parallel lines. The idea of a quotient was met before and is used here: the operator acts on the parallel lines because it maps the subspace into itself.
+      The page recalls the quotient space and shows the second half of the definition of an invariant subspace, with the restriction and the operator on the quotient. It says that the shear and the identity have the same two parts. The dimension of the quotient is lin.dimension.quotient. The picture shows the matrix with its four blocks beside the subspace and the quotient drawn as a family of parallel lines. The idea of a quotient was met before and is used here: the operator acts on the parallel lines because it maps the subspace into itself.
       The example of differentiation contains spaces of infinite dimension, where there is no characteristic polynomial. Say so.
 
   - id: when-there-basis-eigenvectors
@@ -105,10 +105,10 @@ readings:
     question: When is there a basis of eigenvectors?
     role: spine
     answer: >-
-      Each eigenvalue has a space of eigenvectors, and its dimension is at most the multiplicity of the root. There is a basis of eigenvectors exactly when the polynomial has all its roots in the field and every one of these dimensions is as large as possible. It is enough that some product of different factors of degree one vanishes at the operator.
+      The eigenvectors for one eigenvalue form together with zero a subspace, its eigenspace, and the dimension of this is at most the multiplicity of the root. There is a basis of eigenvectors exactly when the polynomial has all its roots in the field and every one of these dimensions is as large as possible. It is enough that some product of different factors of degree one vanishes at the operator.
       So over the complex numbers every operator of finite order has such a basis.
     opening: >-
-      Transposing is a linear map on the square matrices of one size, and doing it twice changes nothing. Every real matrix is the sum of a symmetric one and one that changes its sign. So two eigenspaces fill the whole space. What happens to this argument in characteristic two?
+      Transposing is a linear map on the square matrices of one size, at least two, and doing it twice changes nothing. Every real matrix is the sum of a symmetric one and one that changes its sign. So two eigenspaces fill the whole space. What happens to this argument in characteristic two?
     able:
       - decide whether a matrix has a basis of eigenvectors over a given field
       - find eigenspaces without a determinant when the operator satisfies a simple equation
@@ -133,7 +133,7 @@ readings:
     question: Which triangles can be reached?
     role: spine
     answer: >-
-      A triangular matrix says that the operator keeps a line, a plane that contains it, and so on up to the whole space. Such a chain exists exactly when the characteristic polynomial splits into factors of degree one. The diagonal then lists the eigenvalues, each as often as it is a root. So the trace is their sum and the determinant their product.
+      A triangular matrix of size $n$ says that the operator keeps each member of a chain of subspaces, with one of each dimension from $0$ to $n$, a line, a plane that contains it, and so on. Such a chain exists exactly when the characteristic polynomial splits into factors of degree one. The diagonal then lists the eigenvalues, each as often as it is a root. So the trace is their sum and the determinant their product.
       Over the complex numbers every operator in finite dimension has such a chain.
     opening: >-
       A matrix with zeros below the diagonal shows its eigenvalues at once. Can every matrix be brought to this form by a change of basis? The quarter turn cannot, over the real numbers.
@@ -153,7 +153,7 @@ readings:
     leads:
       annihilate/why-operator-satisfy-own-polynomial: The statement on triangular matrices contains a product of factors that is zero, and with it proves the theorem of Cayley and Hamilton over the complex numbers.
       spectral/why-has-symmetric-matrix-orthonormal: With lengths, the basis can be chosen orthonormal, and for a real symmetric matrix the triangle is then diagonal.
-      fixed-points/beads: The matrix $A$ consists of zeros and ones, so the trace of $A^k$ counts closed walks of $k$ steps between three points. For a prime $k$, turning the walks sorts them into heaps of $k$. So $k$ divides the trace.
+      fixed-points/beads: The matrix $A$ with the rows $(0,0,1)$, $(1,0,1)$, $(0,1,0)$ consists of zeros and ones, so the trace of $A^k$ counts closed walks of $k$ steps between three points, each with a marked beginning. The diagonal is zero, so no walk stays at one point. For a prime $k$, turning the walks therefore sorts them into heaps of $k$, and $k$ divides the trace.
     note: >-
       The picture shows a point on a line on a plane, each mapped into itself. The page says what upper triangular means. Prove that a chain exists only if the polynomial splits: the diagonal entries are its roots, and they lie in the field.
       Problem: which matrices over the field with two elements can be made triangular?

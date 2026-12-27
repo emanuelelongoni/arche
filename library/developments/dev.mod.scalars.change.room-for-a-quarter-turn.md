@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-another-ring-needs" of the inquiry "modules-first" in docs/proposals/levels/designs/modules-first.yaml
 mathematics: dev.mod.scalars.change.room-for-a-quarter-turn/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 On a clock with three hours no quarter turn can act. It would have to be a map $T$ that respects sums, with $T(T(x)) = -x$, for two quarter turns are a half turn. A map of the clock that respects sums is multiplication by some $c$. So $c^2$ would have to be $-1$, but on this clock the squares are $0$ and $1$.

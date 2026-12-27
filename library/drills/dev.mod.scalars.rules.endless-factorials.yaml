@@ -1,0 +1,131 @@
+owner: dev.mod.scalars.rules.endless-factorials
+piles:
+- name: recipes
+  title: Rule or no rule?
+  show: 3
+  place: before "Fewer modules"
+  note: '*Look for one map.* A recipe may look harmless on every single module. It has to agree with every linear map, and
+    one map with which it does not agree is enough to refute it.'
+  items:
+  - id: dev.mod.scalars.rules.endless-factorials/which-recipes
+    marks: {purpose: refute-a-recipe, capability: recognise, about: [mod.first.natural], needs: [], world: abelian groups,
+      load: 2, belief: A recipe that uses no names of elements is a rule.}
+    form: choice
+    many: true
+    question: 'For each abelian group $M$ a map $t_M : M \to M$ is given by one recipe. For which recipes is $f(t_M(m))
+      = t_N(f(m))$ for all homomorphisms $f : M \to N$ of abelian groups and all $m$ in $M$?'
+    options:
+    - $m \mapsto m + m + m$
+    - $m \mapsto 2m$ if $M$ is finite, and $m \mapsto m$ otherwise
+    - $m \mapsto 0$ if $2m = 0$, and $m \mapsto m$ otherwise
+    - $m \mapsto -m$
+    answer:
+    - 0
+    - 3
+    explanation: 'Multiplication by an integer agrees with all homomorphisms, and $m + m + m$ is $3m$. The recipe with the
+      finite groups fails for $\mathbb{Z} \to \mathbb{Z}/3$: the integer $1$ stays $1$, while in $\mathbb{Z}/3$ it would
+      go to $2$. The recipe with $2m = 0$ fails for the map $\mathbb{Z} \to \mathbb{Z}/2$, since $1$ goes to $1$ above and
+      to $0$ below.'
+    lean:
+      status: open
+  - id: dev.mod.scalars.rules.endless-factorials/read-off
+    marks: {purpose: carry-the-one, capability: apply, about: [mod.first.natural], needs: [], world: remainders, load: 1,
+      belief: The value at $1$ says something about the integers only.}
+    form: numbers
+    question: 'For each abelian group $M$ let $t_M : M \to M$ be a map with $f(t_M(m)) = t_N(f(m))$ for all homomorphisms
+      $f : M \to N$ and all $m$ in $M$. In the group $\mathbb{Z}$ it sends $1$ to $7$. Where does it send the element?'
+    rows:
+    - $2$ in $\mathbb{Z}/12$
+    - $3$ in $\mathbb{Z}$
+    - $3$ in $\mathbb{Z}/4$
+    answer:
+    - 2
+    - 21
+    - 1
+    explanation: For each $m$ in $M$ the homomorphism $\mathbb{Z} \to M$ with $1 \mapsto m$ carries $7$ to $7m$. So the
+      rule is multiplication by $7$ in every abelian group. $7 \cdot 2 = 14 = 12 + 2$, $7 \cdot 3 = 21$, and $21 = 5 \cdot
+      4 + 1$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.rules.endless-factorials/additive-for-free
+    marks: {purpose: carry-the-one, capability: explain, about: [mod.first.natural], needs: [], world: modules, load: 2,
+      belief: The maps are linear because the condition speaks of linear maps.}
+    form: choice
+    question: 'For each left module $M$ over a ring $R$ with $1$ let $t_M : M \to M$ be a map with $f(t_M(m)) = t_N(f(m))$
+      for all linear $f : M \to N$ and all $m$. Nothing else is known about the maps. Why is $t_M(m + m^\prime) = t_M(m)
+      + t_M(m^\prime)$?'
+    options:
+    - Because $t_M$ is one of the linear maps $f$
+    - Because $t_M$ is multiplication by an element of $R$
+    - It need not hold
+    - Because $M$ has a basis
+    answer: 1
+    explanation: With $r = t_R(1)$ the linear map $x \mapsto xm$ from $R$ to $M$ gives $t_M(m) = rm$, for every single $m$.
+      And $r(m + m^\prime) = rm + rm^\prime$. The condition speaks of linear maps $f$, and $t_M$ itself need not be one.
+    lean:
+      status: open
+- name: remainders
+  title: Do they fit together?
+  show: 3
+  place: before "The integer that is not there"
+  note: '*Go from the larger clock to the smaller.* The value on many hours leaves no choice for each divisor. The other
+    way round there may be several possibilities, and sometimes there is none.'
+  items:
+  - id: dev.mod.scalars.rules.endless-factorials/forced-values
+    marks: {purpose: take-remainders, capability: apply, about: [mod.scalars.some-modules], needs: [], world: remainders,
+      load: 1, belief: Each clock may be given its own value.}
+    form: numbers
+    question: 'For each finite abelian group $A$ a map $t_A : A \to A$ is given that agrees with all homomorphisms: $f(t_A(a))
+      = t_B(f(a))$ for all $f : A \to B$. On $\mathbb{Z}/60$ it sends $1$ to $47$. Where does it send $1$ on these groups?'
+    rows:
+    - $\mathbb{Z}/10$
+    - $\mathbb{Z}/6$
+    - $\mathbb{Z}/12$
+    - $\mathbb{Z}/3$
+    answer:
+    - 7
+    - 5
+    - 11
+    - 2
+    explanation: 'Taking remainders is a homomorphism from $\mathbb{Z}/60$ to $\mathbb{Z}/n$ for each divisor $n$ of $60$,
+      and it sends $1$ to $1$. So $1$ goes to the remainder of $47$: $47 = 40 + 7$, $47 = 42 + 5$, $47 = 36 + 11$ and $47
+      = 45 + 2$.'
+    lean:
+      status: open
+  - id: dev.mod.scalars.rules.endless-factorials/two-clocks-one-value
+    marks: {purpose: take-remainders, capability: apply, about: [mod.scalars.some-modules], needs: [], world: remainders,
+      load: 2, belief: Values on small clocks say nothing about a larger one.}
+    form: choice
+    question: 'A map $t_A : A \to A$ for each finite abelian group $A$ agrees with all homomorphisms between finite abelian
+      groups. On $\mathbb{Z}/4$ it sends $1$ to $3$, and on $\mathbb{Z}/6$ it sends $1$ to $5$. What does it do with $1$
+      on $\mathbb{Z}/12$?'
+    options:
+    - It sends $1$ to $3$.
+    - It sends $1$ to $5$.
+    - One cannot know.
+    - It sends $1$ to $11$.
+    - There is no such family of maps.
+    answer: 3
+    explanation: The value on $\mathbb{Z}/12$ has the remainder $3$ modulo $4$ and $5$ modulo $6$. Among $5$ and $11$, the
+      numbers from $0$ to $11$ with remainder $5$ modulo $6$, only $11$ has the remainder $3$ modulo $4$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.rules.endless-factorials/endless-seven
+    marks: {purpose: take-remainders, capability: apply, about: [mod.scalars.some-modules], needs: [], world: remainders,
+      load: 1, belief: An endless sum of integers has no value anywhere.}
+    form: numbers
+    question: On a finite abelian group let $t(a) = 0!\,a + 1!\,a + 2!\,a + 3!\,a + \cdots$. Which remainder, from $0$ on,
+      is $t(1)$ in the group?
+    rows:
+    - $\mathbb{Z}/8$
+    - $\mathbb{Z}/3$
+    - $\mathbb{Z}/15$
+    answer:
+    - 2
+    - 1
+    - 4
+    explanation: In $\mathbb{Z}/8$ the terms from $4!$ on are $0$, and $1 + 1 + 2 + 6 = 10$. In $\mathbb{Z}/3$ the terms
+      from $3!$ on are $0$, and $1 + 1 + 2 = 4$. In $\mathbb{Z}/15$ the terms from $5!$ on are $0$, and $1 + 1 + 2 + 6 +
+      24 = 34 = 2 \cdot 15 + 4$.
+    lean:
+      status: open

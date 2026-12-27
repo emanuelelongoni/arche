@@ -1,0 +1,115 @@
+owner: dev.mod.lost.projective.one-multiplication
+piles:
+- name: lift
+  title: Repair a choice
+  show: 3
+  place: before "It depends on the ring"
+  note: '*Anything over the point, and then one multiplication.* A first choice above is easy. The work is to make it satisfy
+    the relation without changing where it lies.'
+  items:
+  - id: dev.mod.lost.projective.one-multiplication/the-multiplier
+    marks: {purpose: repair-with-one-multiplication, capability: apply, about: [mod.exact.projective], needs: [], world: remainders,
+      load: 2, belief: One has to know $M$.}
+    form: numbers
+    question: 'Let $M$ be a module over $\mathbb{Z}/n$ and $\mu : M \to \mathbb{Z}/m$ a surjective linear map, where $m$
+      divides $n$. Let $\mu(y) = 1$. Which $e$ from $0$ to $n - 1$ has the property that, whatever $M$ and $y$ are, $\mu(ey)
+      = 1$ and $m \cdot ey = 0$?'
+    rows:
+    - $n = 15$, $m = 3$
+    - $n = 15$, $m = 5$
+    - $n = 12$, $m = 4$
+    answer:
+    - 10
+    - 6
+    - 9
+    explanation: $e$ must have the remainder $1$ modulo $m$, and $me$ must be a multiple of $n$. (To see that this is needed,
+      take $M = \mathbb{Z}/n$ and $y = 1$.) For $n = 15$, $m = 3$ the multiples of $5$ are $0, 5, 10$, and $10$ has the
+      remainder $1$. For $n = 15$, $m = 5$ it is $6$, and for $n = 12$, $m = 4$ it is $9$.
+    lean:
+      status: open
+  - id: dev.mod.lost.projective.one-multiplication/lift-on-generators
+    marks: {purpose: choose-on-a-basis, capability: explain, about: [mod.exact.projective], needs: [], world: modules, load: 2,
+      belief: Generators are as good as a basis.}
+    form: fault
+    question: 'Somebody proves that for every module $P$, every surjective linear map $\mu : M \to N$ and every linear map
+      $u : P \to N$ there is a linear map $v : P \to M$ with $\mu v = u$. Which is the first line that does not follow?'
+    lines:
+    - Let $(x_i)$ be generators of $P$.
+    - Since $\mu$ is surjective, there is for each $i$ some $m_i$ in $M$ with $\mu(m_i) = u(x_i)$.
+    - 'So there is a linear map $v : P \to M$ with $v(x_i) = m_i$ for all $i$.'
+    - The linear maps $\mu v$ and $u$ agree on all $x_i$.
+    - So $\mu v = u$.
+    answer: 2
+    explanation: On generators one cannot prescribe values as one likes, since these have to satisfy the relations between
+      the generators. For $P = N = \mathbb{Z}/2$, $M = \mathbb{Z}/4$ and the generator $1$ one may choose $1$ over it, but
+      $2 \cdot 1 \ne 0$ in $\mathbb{Z}/4$. With a basis in place of the generators the line would be right.
+    lean:
+      status: open
+  - id: dev.mod.lost.projective.one-multiplication/which-are-projective
+    marks: {purpose: choose-on-a-basis, capability: recognise, about: [mod.exact.projective], needs: [], world: abelian
+        groups, load: 1, belief: A module with a projective summand is projective.}
+    form: choice
+    many: true
+    question: A module $P$ is *projective* if every linear map from $P$ to a module $N$ can be lifted along every surjective
+      linear map $M \to N$. Which abelian groups are projective as modules over $\mathbb{Z}$?
+    options:
+    - $\mathbb{Z}^2$
+    - $\mathbb{Z}/6$
+    - $2\mathbb{Z}$
+    - $\mathbb{Z} \oplus \mathbb{Z}/2$
+    answer:
+    - 0
+    - 2
+    explanation: $\mathbb{Z}^2$ has a basis, and so has $2\mathbb{Z}$, with the basis element $2$. The identity of $\mathbb{Z}/6$
+      cannot be lifted along $\mathbb{Z} \to \mathbb{Z}/6$, because every homomorphism from $\mathbb{Z}/6$ to $\mathbb{Z}$
+      is $0$. In the same way $\mathbb{Z} \oplus \mathbb{Z}/2$ is not projective.
+    lean:
+      status: open
+- name: clocks
+  title: The ring decides
+  show: 2
+  place: before "Projective and free"
+  note: '*Which ring acts?* The same group may be projective over one ring and not over another. For clocks compare the
+    number of hours with what is left of the ring.'
+  items:
+  - id: dev.mod.lost.projective.one-multiplication/two-elements
+    marks: {purpose: compare-with-the-rest, capability: apply, about: [mod.lost.residues-projective], needs: [], world: remainders,
+      load: 2, belief: Being projective is a property of the group.}
+    form: choice
+    many: true
+    question: A module $P$ is *projective* if every linear map from $P$ to a module $N$ can be lifted along every surjective
+      linear map $M \to N$. Over which rings $\mathbb{Z}/n$ is the group $\mathbb{Z}/2$ projective?
+    options:
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z}/4$
+    - $\mathbb{Z}/6$
+    - $\mathbb{Z}/12$
+    - $\mathbb{Z}/18$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: It is projective over $\mathbb{Z}/n$ exactly if $2$ and $\frac n2$ have no common factor larger than $1$,
+      that is, if $4$ does not divide $n$. For $n = 2, 6, 18$ the numbers $\frac n2 = 1, 3, 9$ are odd. For $n = 4$ and
+      $n = 12$ they are $2$ and $6$.
+    lean:
+      status: open
+  - id: dev.mod.lost.projective.one-multiplication/all-projective
+    marks: {purpose: compare-with-the-rest, capability: apply, about: [mod.lost.residues-projective], needs: [], world: remainders,
+      load: 1, belief: Every module over a finite ring is projective.}
+    form: choice
+    many: true
+    question: A module $P$ is *projective* if every linear map from $P$ to a module $N$ can be lifted along every surjective
+      linear map $M \to N$. For which $n$ is every $\mathbb{Z}/n$-module projective?
+    options:
+    - $n = 20$
+    - $n = 30$
+    - $n = 45$
+    - $n = 7$
+    answer:
+    - 1
+    - 3
+    explanation: It is so exactly if no square of a prime number divides $n$. $30 = 2 \cdot 3 \cdot 5$ and $7$ have this
+      property. But $4$ divides $20$, and $9$ divides $45$.
+    lean:
+      status: open

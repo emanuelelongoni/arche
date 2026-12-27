@@ -1,0 +1,133 @@
+owner: dev.mod.lost.solutions.four-on-the-circle
+piles:
+- name: circle
+  title: What does it miss by?
+  show: 2
+  place: before "Equations are maps"
+  note: '*Take something over the point.* Put it into the equation, and see what comes out. It must be a whole number, and
+    only its remainder does not depend on your choice.'
+  items:
+  - id: dev.mod.lost.solutions.four-on-the-circle/the-miss
+    marks: {purpose: measure-the-miss, capability: apply, about: [mod.lost.eg-clock], needs: [], world: fractions, load: 1,
+      belief: What is 0 below is 0 above.}
+    form: numbers
+    question: In $\mathbb{Q}/\mathbb{Z}$ the class of $x$ solves $nx = 0$. Calculate $nx$ in $\mathbb{Q}$ for the given
+      fraction $x$.
+    rows:
+    - $n = 8$, $x = \frac14$
+    - $n = 8$, $x = \frac74$
+    - $n = 6$, $x = 0$
+    - $n = 3$, $x = -\frac13$
+    answer:
+    - 2
+    - 14
+    - 0
+    - -1
+    explanation: $8 \cdot \frac14 = 2$, $8 \cdot \frac74 = 14$, $6 \cdot 0 = 0$ and $3 \cdot (-\frac13) = -1$. In the first
+      two rows the fractions lie over different points, $\frac14$ and $\frac34$.
+    lean:
+      status: open
+  - id: dev.mod.lost.solutions.four-on-the-circle/other-lifts
+    marks: {purpose: measure-the-miss, capability: apply, about: [mod.lost.eg-clock], needs: [], world: fractions, load: 1,
+      belief: With a good choice of $x$ one gets 0.}
+    form: choice
+    question: Which numbers occur as $6x$, if $x$ is a fraction that differs from $\frac13$ by a whole number?
+    options:
+    - only $2$
+    - the whole numbers $2 + 6k$
+    - all even numbers
+    - all whole numbers
+    answer: 1
+    explanation: $x = \frac13 + k$ gives $6x = 2 + 6k$. So these are the whole numbers with the remainder $2$ modulo $6$,
+      and $0$ is not among them.
+    lean:
+      status: open
+- name: survive
+  title: Where are the solutions?
+  show: 2
+  place: before "The other way round"
+  note: '*Below, in the middle, above.* A solution in a submodule is one in the whole module. In a quotient there may be
+    solutions that come from nowhere above.'
+  items:
+  - id: dev.mod.lost.solutions.four-on-the-circle/count-solutions
+    marks: {purpose: maps-are-solutions, capability: apply, about: [mod.lost.solutions], needs: [], world: abelian groups,
+      load: 2, belief: A map from a clock is known from any element one likes to choose.}
+    form: numbers
+    question: How many homomorphisms are there?
+    rows:
+    - $\mathbb{Z}/4 \to \mathbb{Z}/10$
+    - $\mathbb{Z}/6 \to \mathbb{Q}/\mathbb{Z}$
+    - $\mathbb{Z}/6 \to \mathbb{Q}$
+    - $\mathbb{Z}/2 \oplus \mathbb{Z}/4 \to \mathbb{Z}/8$
+    answer:
+    - 2
+    - 6
+    - 1
+    - 8
+    explanation: Homomorphisms from $\mathbb{Z}/n$ to $A$ correspond to the elements $a$ of $A$ with $na = 0$. In $\mathbb{Z}/10$
+      the equation $4a = 0$ has the solutions $0, 5$. In $\mathbb{Q}/\mathbb{Z}$ the equation $6a = 0$ has six solutions.
+      In $\mathbb{Q}$ there is only $0$. From $\mathbb{Z}/2 \oplus \mathbb{Z}/4$ to $\mathbb{Z}/8$ one solves $2a = 0$ and
+      $4b = 0$, with $2 \cdot 4$ solutions.
+    lean:
+      status: open
+  - id: dev.mod.lost.solutions.four-on-the-circle/where-exact
+    marks: {purpose: what-lifts, capability: explain, about: [mod.exact.hom], needs: [], world: modules, load: 2, belief: 'Since
+        $g$ is surjective, every map to $C$ lifts.'}
+    form: choice
+    many: true
+    question: Let $M$ be a module and $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ a short exact sequence. Which
+      statements hold for every such $M$ and every such sequence?
+    options:
+    - 'If $v : M \to B$ is linear and $gv = 0$, then $v = fu$ for a linear map $u : M \to A$.'
+    - 'If $u : M \to A$ is linear and $fu = 0$, then $u = 0$.'
+    - 'If $w : M \to C$ is linear, then $w = gv$ for a linear map $v : M \to B$.'
+    - 'If $u : M \to A$ is linear, then $gfu = 0$.'
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'If $gv = 0$, the values of $v$ lie in the kernel of $g$, which is $f(A)$, and $f$ is injective. If $fu
+      = 0$, then $u = 0$. And $g(fu) = 0$, since $gf = 0$. A map to $C$ need not lift: for $0 \to \mathbb{Z} \xrightarrow{2}
+      \mathbb{Z} \to \mathbb{Z}/2 \to 0$ the identity of $\mathbb{Z}/2$ does not.'
+    lean:
+      status: open
+- name: ends
+  title: Extend it, or not
+  show: 2
+  place: before "Both halves, from memory"
+  note: '*To extend is to solve.* A homomorphism on a multiple of the integers extends if one can divide its value. So look
+    at the group in which the values lie.'
+  items:
+  - id: dev.mod.lost.solutions.four-on-the-circle/extend-to-integers
+    marks: {purpose: extend-a-map, capability: apply, about: [mod.exact.hom], needs: [], world: abelian groups, load: 1,
+      belief: A map can always be extended to more elements.}
+    form: choice
+    many: true
+    question: 'A homomorphism $w : 3\mathbb{Z} \to N$ is given by $w(3)$. In which cases is it the restriction of a homomorphism
+      $\mathbb{Z} \to N$?'
+    options:
+    - $N = \mathbb{Z}$, $w(3) = 1$
+    - $N = \mathbb{Q}$, $w(3) = 1$
+    - $N = \mathbb{Z}/5$, $w(3) = 1$
+    - $N = \mathbb{Z}$, $w(3) = 6$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: One needs $c$ in $N$ with $3c = w(3)$. In $\mathbb{Z}$ there is none for $1$. In $\mathbb{Q}$ it is $\frac13$,
+      and in $\mathbb{Z}/5$ it is $2$, since $3 \cdot 2 = 6 = 1$. For $6$ in $\mathbb{Z}$ it is $2$.
+    lean:
+      status: open
+  - id: dev.mod.lost.solutions.four-on-the-circle/two-halves
+    marks: {purpose: extend-a-map, capability: recognise, about: [mod.lost.false-ends-enough], needs: [], world: abelian
+        groups, load: 2, belief: 'If both ends are right, so is the middle.'}
+    form: yesno
+    question: A construction makes an abelian group from every abelian group and a homomorphism from every homomorphism.
+      It respects identities, composites and sums, it sends injective homomorphisms to injective ones, and surjective ones
+      to surjective ones. Must it send every short exact sequence to a short exact sequence?
+    answer: false
+    explanation: No. Send $A$ to the group $2A$ of all $2a$, and let homomorphisms act by restriction. From $0 \to \mathbb{Z}
+      \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$ it makes $0 \to 2\mathbb{Z} \xrightarrow{2} 2\mathbb{Z} \to 0 \to
+      0$. The first map reaches only $4\mathbb{Z}$, and the second sends all of $2\mathbb{Z}$ to $0$.
+    lean:
+      status: open

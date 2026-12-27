@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-one-module-knows" of the inquiry "modules-first" in docs/proposals/levels/designs/modules-first.yaml
 mathematics: dev.mod.scalars.one-module.forget-the-operator/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 Take the matrix
@@ -147,7 +149,7 @@ Only the polynomials in $T$ commute with everything that commutes with $T$. This
 *Too few scalars.* Now let only the triangular matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ act on the same columns. Which linear maps $K^2 \to K^2$ commute with all of them? Only the multiples of the identity, as before. And *every* matrix commutes with those. So if one starts with the triangular matrices and [commutes twice][^clouds], one does not come back to them. One ends with all matrices.
 
 [^clouds]: ![clouds]
-  Left: the polynomials in $T$ lie among the matrices that commute with $T$, and commuting once more leads back to the polynomials. Right: from the triangular matrices one comes to the multiples of $1$, and from there to all matrices.
+  An arrow leads to the matrices that commute with all of those where it begins. Above it goes from the polynomials in $T$ to the sheet and back. Below it goes from the triangular matrices to the multiples of $1$, and from there to all matrices.
 
 :::pause
 Why can the triangular ring not be reached? Show that $u(e_1)$ is a multiple of $E_{12}$ and $u(e_2)$ a multiple of $E_{22}$, for each linear map $u$ from the columns to the triangular matrices. ($E_{ij}$ has a $1$ in row $i$ and column $j$ and $0$ elsewhere.)

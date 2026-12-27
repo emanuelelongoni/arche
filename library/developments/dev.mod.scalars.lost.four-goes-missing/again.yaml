@@ -1,0 +1,20 @@
+- part: What a tensor product does to a map
+  ask: What does every tensor product keep, and how does one calculate with this?
+  say: It keeps exact sequences $A \to B \to C \to 0$ and all direct sums, and $P \otimes_R R \cong P$. So one writes a
+    module as a quotient of a direct sum of copies of the ring and sees what is reached. For example $\mathbb{Z}/6 \otimes
+    \mathbb{Z}/4$ is $\mathbb{Z}/6$ modulo the multiples of $4$, a group with two elements.
+- part: The same signs, two meanings
+  ask: How can the same sum of products be $0$ in one tensor product and not in another?
+  say: In a larger module more scalars can cross. In $\mathbb{Z}/2 \otimes \mathbb{Z}$ we have $1 \otimes 2 = 2 \otimes
+    1 = 0$. In $\mathbb{Z}/2 \otimes 2\mathbb{Z}$ the $2$ cannot leave $1$ behind, and the map $p \otimes 2k \mapsto kp$
+    shows that $1 \otimes 2$ is not $0$.
+- part: Who is to blame?
+  ask: A submodule $A$ of $B$ loses something modulo $r$. Where does one find the reason?
+  say: Let the ring be commutative. A lost element is $a = rb$ with $b$ outside of $A$, and nothing in $A$ does the same.
+    So the class of $b$ in $B/A$ is not $0$, and $r$ kills it. Such a class is innocent if it contains an element that $r$
+    kills already. Multiplication by $m$ on the clock with $n$ hours sends exactly $\gcd(m, n)$ hours to $0$, for $m, n
+    \ge 1$.
+- part: What to ask next
+  ask: Is something lost with every module $P$?
+  say: No. If $A$ is a subgroup of an abelian group $B$, then $\mathbb{Q} \otimes A \to \mathbb{Q} \otimes B$ is always
+    injective.

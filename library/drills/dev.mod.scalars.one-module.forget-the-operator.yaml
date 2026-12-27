@@ -1,0 +1,138 @@
+owner: dev.mod.scalars.one-module.forget-the-operator
+piles:
+- name: reach
+  title: Is one within reach?
+  show: 2
+  place: before "Why it was no luck"
+  note: '*Look for a linear map to the ring.* If it takes the value one, or if the values of several such maps add up to
+    one, the module knows its ring. A projection to a summand will often do.'
+  items:
+  - id: dev.mod.scalars.one-module.forget-the-operator/reaching-one
+    marks: {purpose: reach-one, capability: apply, about: [mod.scalars.one-module], needs: [], world: abelian groups, load: 2,
+      belief: One is reached as soon as no integer except 0 kills the module.}
+    form: choice
+    many: true
+    question: 'For which abelian groups $M$, as modules over $\mathbb{Z}$, are there homomorphisms $u_1, \dots, u_n : M
+      \to \mathbb{Z}$ and elements $m_1, \dots, m_n$ of $M$ with $u_1(m_1) + \dots + u_n(m_n) = 1$?'
+    options:
+    - $\mathbb{Z}^2$
+    - $\mathbb{Q}$
+    - $6\mathbb{Z}$
+    - $\mathbb{Z}/6$
+    answer:
+    - 0
+    - 2
+    explanation: For $\mathbb{Z}^2$ the first projection takes the value $1$. For $6\mathbb{Z}$ the map $6k \mapsto k$ does.
+      Every homomorphism from $\mathbb{Z}/6$ to $\mathbb{Z}$ is $0$, since $6u(x) = u(6x) = 0$. Every homomorphism from
+      $\mathbb{Q}$ to $\mathbb{Z}$ is $0$, since its values are divisible by all $n \ge 1$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.one-module.forget-the-operator/where-additive
+    marks: {purpose: reach-one, capability: explain, about: [mod.scalars.one-module], needs: [], world: modules, load: 2,
+      belief: A map that commutes with all linear maps is visibly additive.}
+    form: fault
+    question: 'Let $u_1(m_1) + u_2(m_2) = 1$ for linear maps $u_1, u_2 : M \to R$, and let $C : M \to M$ be *any map* that
+      commutes with every linear map $M \to M$. Somebody proves that $C$ is multiplication by one element of $R$. Which
+      is the first line that does not follow?'
+    lines:
+    - For $m$ in $M$ the maps $f_i(x) = u_i(x)m$ from $M$ to $M$ are linear.
+    - $f_1(m_1) + f_2(m_2) = (u_1(m_1) + u_2(m_2))m = m$.
+    - So $C(m) = C(f_1(m_1)) + C(f_2(m_2))$.
+    - $C(f_i(m_i)) = f_i(C(m_i)) = u_i(C(m_i))\,m$.
+    - So $C(m) = rm$ with $r = u_1(C(m_1)) + u_2(C(m_2))$.
+    answer: 2
+    explanation: 'That $C$ of a sum is the sum of the values has not been assumed. If $C$ is additive, the line is right.
+      The lines before it only say that $f_1$ and $f_2$ are linear and what they do. And it need not hold: let $R$ be the
+      ring of all matrices with two rows and two columns over $\mathbb{Z}/2$, and $M$ the columns. The only linear maps
+      $M \to M$ are $0$ and the identity, so every map $C$ with $C(0) = 0$ commutes with them.'
+    lean:
+      status: open
+- name: twice
+  title: Commute twice
+  show: 2
+  place: before "Where one is out of reach"
+  note: '*Count polynomials.* Two polynomials in an operator are equal exactly if they differ by a multiple of the minimal
+    polynomial. So its degree says how many coefficients one may choose.'
+  items:
+  - id: dev.mod.scalars.one-module.forget-the-operator/dimension-twice
+    marks: {purpose: polynomials-in-T, capability: apply, about: [mod.scalars.double-commutant], needs: [], world: rational
+        matrices, load: 2, belief: 'The larger $T$ is, the more matrices one gets.'}
+    form: numbers
+    question: What is the dimension of the space of all rational matrices that commute with every rational matrix that commutes
+      with $T$?
+    rows:
+    - $T = \begin{pmatrix} 5 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 5 \end{pmatrix}$
+    - $T = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+    - $T = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$
+    - $T = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 2
+    explanation: These matrices are the polynomials in $T$, and their space has the degree of the minimal polynomial as
+      its dimension. The minimal polynomials are $t - 5$, $(t - 1)(t - 2)$, $t^3$ and $t^2$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.one-module.forget-the-operator/commutes-is-not-enough
+    marks: {purpose: polynomials-in-T, capability: recognise, about: [mod.scalars.double-commutant], needs: [], world: rational
+        matrices, load: 1, belief: Whatever commutes with $T$ is a polynomial in $T$.}
+    form: choice
+    many: true
+    question: Let $T$ be the diagonal matrix with $1, 1, 2$ on the diagonal, over the rational numbers. Which matrices are
+      polynomials in $T$ with rational coefficients?
+    options:
+    - the diagonal matrix with $7, 7, 0$
+    - the diagonal matrix with $1, 2, 3$
+    - the matrix that exchanges the first two coordinates
+    - the identity matrix
+    answer:
+    - 0
+    - 3
+    explanation: The polynomials in $T$ are the diagonal matrices with $a, a, b$ on the diagonal. The diagonal matrix with
+      $1, 2, 3$ commutes with $T$, but it does not commute with every matrix that commutes with $T$, for example not with
+      the one that exchanges the first two coordinates. That exchange itself is not diagonal.
+    lean:
+      status: open
+- name: integers
+  title: Which groups know the integers?
+  show: 2
+  place: before "Through the ring and back"
+  note: '*Collect the additive maps first.* If any two of them commute, each one commutes with all, and every map that is
+    not multiplication by an integer is a witness.'
+  items:
+  - id: dev.mod.scalars.one-module.forget-the-operator/who-knows-integers
+    marks: {purpose: know-the-integers, capability: apply, about: [mod.scalars.one-module, mod.scalars.false-faithful],
+      needs: [], world: abelian groups, load: 2, belief: A group with a summand that does not know the integers does not
+        know them either.}
+    form: choice
+    many: true
+    question: For which abelian groups $M$ is every additive map $M \to M$ that commutes with all additive maps $M \to M$
+      multiplication by an integer?
+    options:
+    - $\mathbb{Z} \oplus \mathbb{Q}$
+    - $\mathbb{Q}$
+    - $\mathbb{Z}/12$
+    - $\mathbb{Z}^3$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'In $\mathbb{Z} \oplus \mathbb{Q}$ the projection $u$ to $\mathbb{Z}$ takes the value $1$, so the group
+      knows the integers, although $\mathbb{Q}$ alone does not: there halving commutes with all additive maps. On $\mathbb{Z}/12$
+      every additive map is multiplication by an integer. For $\mathbb{Z}^3$ a projection takes the value $1$.'
+    lean:
+      status: open
+  - id: dev.mod.scalars.one-module.forget-the-operator/faithful-is-enough
+    marks: {purpose: know-the-integers, capability: recognise, about: [mod.scalars.false-faithful], needs: [], world: fractions,
+      load: 2, belief: 'If different elements act differently, all is known about the ring.'}
+    form: yesno
+    question: 'Let $M$ be a module over a commutative ring $R$ with $1$, and suppose that no element of $R$ except $0$ kills
+      all of $M$. Let $C : M \to M$ be an additive map that commutes with every linear map $M \to M$. Must $C$ be multiplication
+      by an element of $R$?'
+    answer: false
+    explanation: No. Take $R = \mathbb{Z}$ and $M = \mathbb{Q}$. Only $0$ kills all of $\mathbb{Q}$. Each additive map $\mathbb{Q}
+      \to \mathbb{Q}$ is multiplication by a fraction, so halving commutes with all of them. But halving is not multiplication
+      by an integer.
+    lean:
+      status: open

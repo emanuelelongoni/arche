@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-exact-sequence-say" of the inquiry "exact" in docs/proposals/levels/designs/exact.yaml
 mathematics: dev.mod.lost.solutions.four-on-the-circle/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 Solve $4x = 0$. Among the whole numbers there is one solution, and among the fractions there is one.

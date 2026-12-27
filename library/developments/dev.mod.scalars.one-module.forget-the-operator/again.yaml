@@ -1,0 +1,21 @@
+- part: By hand
+  ask: Which matrices commute with everything that commutes with $T$, in the example modulo $3$?
+  say: There are $243$ matrices that commute with $T$, and a few of them with a single $1$ or a repeated entry are enough
+    to test others. Only nine matrices commute with all $243$, the polynomials $a + bT$. So the sheet knows the ring of
+    these polynomials, but not which of them $T$ was.
+- part: Say it with modules
+  ask: When does a module know its ring, and why?
+  say: It is enough that the values of linear maps from the module $M$ to its ring $R$, which has a $1$, reach $1$. If $u(v)
+    = 1$, the linear map $x \mapsto u(x)m$ sends $v$ to $m$. A map that commutes with it is known at $m$ from its value
+    at $v$, and so it is multiplication by $u(C(v))$. With several summands one also needs that $C$ is additive.
+- part: Why it was no luck
+  ask: Why is a space of finite dimension with an operator $T$ always such a module, over the polynomials modulo the minimal
+    polynomial?
+  say: Let the space not be $0$. There is a vector that nothing less than the minimal polynomial kills. Its multiples form
+    a subspace that looks like the ring, and a trick with one functional gives an invariant complement. The projection is
+    a linear map that reaches $1$. So exactly the polynomials in $T$ commute with everything that commutes with $T$.
+- part: Where one is out of reach
+  ask: What can go wrong if $1$ is out of reach?
+  say: On columns with two entries only the multiples of $1$ commute with all triangular matrices, and every matrix commutes
+    with those. So one does not come back to the triangular ring. Halving commutes with all additive maps of $\mathbb{Q}$,
+    although only $0$ kills all of $\mathbb{Q}$. But a module may also know its ring although $1$ is out of reach.

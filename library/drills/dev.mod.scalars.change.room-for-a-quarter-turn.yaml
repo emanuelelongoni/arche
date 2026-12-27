@@ -1,0 +1,159 @@
+owner: dev.mod.scalars.change.room-for-a-quarter-turn
+piles:
+- name: recipe
+  title: Keep the relations
+  show: 3
+  place: before "Two quarter turns at once"
+  note: '*Generators and relations stay.* Only the numbers in front of the generators are read in the new ring. There a
+    relation may say more than before, or less, or nothing.'
+  items:
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/gaussian-relations
+    marks: {purpose: keep-the-relations, capability: apply, about: [mod.scalars.change], needs: [], world: 'Z[i]', load: 1,
+      belief: The new ring needs new generators.}
+    form: choice
+    question: The abelian group $M$ has the generators $x, y$ and the relations $2x = 0$ and $3x = 5y$. How can one describe
+      $\mathbb{Z}[i] \otimes_{\mathbb{Z}} M$, as a module over the ring $\mathbb{Z}[i]$ of all $a + bi$ with integers $a,
+      b$?
+    options:
+    - Generators $x, ix, y, iy$, and the relations $2x = 0$, $3x = 5y$
+    - Generators $x, y$, and the relations $2x = 0$, $3x = 5y$
+    - Generators $x, y$, and the relations $2x = 0$, $3x = 5y$, $ix = x$
+    - It depends on which generators one uses for $M$, and the results need not be isomorphic.
+    answer: 1
+    explanation: The generators $1 \otimes x$ and $1 \otimes y$ and the same relations, with coefficients from $\mathbb{Z}[i]$.
+      The multiples of $1 \otimes x$ by $i$ are there already, because $i$ is now a coefficient. That $i$ acts in some other
+      way on $M$ is not known and not asked.
+    lean:
+      status: open
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/dimension-over-fields
+    marks: {purpose: count-over-a-field, capability: apply, about: [mod.scalars.change], needs: [], world: fields, load: 2,
+      belief: 'Where some coefficients become $0$, the relation is lost.'}
+    form: numbers
+    question: The abelian group $M$ has three generators $x, y, z$ and one relation $6x + 10y + 15z = 0$. What is the dimension
+      of the vector space?
+    rows:
+    - $\mathbb{Z}/2 \otimes M$ over $\mathbb{Z}/2$
+    - $\mathbb{Z}/3 \otimes M$ over $\mathbb{Z}/3$
+    - $\mathbb{Z}/5 \otimes M$ over $\mathbb{Z}/5$
+    - $\mathbb{Q} \otimes M$ over $\mathbb{Q}$
+    answer:
+    - 2
+    - 2
+    - 2
+    - 2
+    explanation: The space has three generators and the relation $6x + 10y + 15z = 0$, with the coefficients read in the
+      field. Modulo $2$ it says $z = 0$, modulo $3$ it says $y = 0$, modulo $5$ it says $x = 0$. No prime number divides
+      all three coefficients, so the relation is never empty.
+    lean:
+      status: open
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/one-map-out
+    marks: {purpose: map-out-of-the-new-module, capability: explain, about: [mod.scalars.change], needs: [], world: modules,
+      load: 2, belief: There is such a map only if g is S-linear in some sense.}
+    form: choice
+    question: 'Let $f : R \to S$ be a homomorphism of rings with $f(1) = 1$, $M$ a left $R$-module and $N$ a left $S$-module,
+      on which $r$ in $R$ acts as $f(r)$. Let $g : M \to N$ be $R$-linear. How many $S$-linear maps $G : S \otimes_R M \to
+      N$ satisfy $G(1 \otimes m) = g(m)$ for all $m$ in $M$?'
+    options:
+    - Always exactly one
+    - At most one, and sometimes none
+    - At least one, and sometimes several
+    - Exactly one if $M$ has a basis, and otherwise perhaps none
+    answer: 0
+    explanation: $s \otimes m = s(1 \otimes m)$, so $G(s \otimes m) = s\,g(m)$ is forced. And this respects the rule $sf(r)
+      \otimes m = s \otimes rm$, because $g$ is $R$-linear. So there is one such map, whatever $M$ is.
+    lean:
+      status: open
+- name: quarter
+  title: How many ways to turn?
+  show: 2
+  place: before "Added, kept, lost"
+  note: '*What has the recipe been told?* It knows the clock and the new ring. If you know more, such as how the new numbers
+    might act, this is your knowledge and not its own.'
+  items:
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/count-the-turns
+    marks: {purpose: find-the-actions, capability: apply, about: [mod.scalars.change], needs: [], world: remainders, load: 1,
+      belief: There is an action for each element of the ring.}
+    form: numbers
+    question: In how many ways can $\mathbb{Z}[i]$ act on the abelian group, if integers act as usual?
+    rows:
+    - $\mathbb{Z}/13$
+    - $\mathbb{Z}/7$
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z}/4$
+    answer:
+    - 2
+    - 0
+    - 1
+    - 0
+    explanation: $i$ has to act as multiplication by some $c$ with $c^2 = -1$. Modulo $13$ these are $5$ and $8$, since
+      $25 = 26 - 1$. Modulo $7$ the squares are $0, 1, 2, 4$, and $-1 = 6$ is not among them. Modulo $2$ it is $c = 1$.
+      Modulo $4$ the squares are $0$ and $1$, and $-1 = 3$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/count-the-room
+    marks: {purpose: find-the-actions, capability: apply, about: [mod.scalars.change], needs: [], world: remainders, load: 2,
+      belief: 'If $i$ can act already, nothing is added.'}
+    form: numbers
+    question: How many elements has the group?
+    rows:
+    - $\mathbb{Z}[i] \otimes_{\mathbb{Z}} \mathbb{Z}/5$
+    - $\mathbb{Z}[i] \otimes_{\mathbb{Z}} \mathbb{Z}/7$
+    - $\mathbb{Z}[i] \otimes_{\mathbb{Z}} \mathbb{Z}/5$, where $i$ acts on $\mathbb{Z}/5$ as $2$
+    - $\mathbb{Z}/5 \otimes_{\mathbb{Z}} \mathbb{Z}/5$
+    answer:
+    - 25
+    - 49
+    - 25
+    - 5
+    explanation: $\mathbb{Z}[i] \otimes \mathbb{Z}/n$ has the $n^2$ elements $a + bi$ with $a, b$ in $\mathbb{Z}/n$, whether
+      or not $i$ could act on $\mathbb{Z}/n$ already. But $\mathbb{Z}/5 \otimes \mathbb{Z}/5$ is $\mathbb{Z}/5$, since only
+      the coefficients modulo $5$ are new and $5$ kills the group already.
+    lean:
+      status: open
+- name: three-fates
+  title: Added, kept or lost
+  show: 2
+  place: before "What to take with you"
+  note: '*Ask what the new ring can do.* If it can divide, elements of finite order have to go. If it sets something equal
+    to zero, the multiples of that have to go as well.'
+  items:
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/what-remains
+    marks: {purpose: what-is-lost, capability: apply, about: [mod.scalars.change], needs: [], world: remainders, load: 1,
+      belief: A larger ring makes a larger module.}
+    form: numbers
+    question: How many elements has the group?
+    rows:
+    - $\mathbb{Q} \otimes \mathbb{Z}/12$
+    - $\mathbb{Z}/8 \otimes \mathbb{Z}/12$
+    - $\mathbb{Z}/5 \otimes \mathbb{Z}/12$
+    - $\mathbb{Z}/6 \otimes \mathbb{Z}$
+    answer:
+    - 1
+    - 4
+    - 1
+    - 6
+    explanation: In $\mathbb{Q} \otimes \mathbb{Z}/12$ we have $q \otimes m = \frac q{12} \otimes 12m = 0$. $\mathbb{Z}/8
+      \otimes \mathbb{Z}/12$ is $\mathbb{Z}/12$ modulo the multiples of $8$, which are $0, 4, 8$, so $4$ classes remain.
+      In $\mathbb{Z}/12$ every element is a multiple of $5$, so $\mathbb{Z}/5 \otimes \mathbb{Z}/12 = 0$. And $\mathbb{Z}/6
+      \otimes \mathbb{Z}$ is $\mathbb{Z}/6$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.change.room-for-a-quarter-turn/which-die
+    marks: {purpose: what-is-lost, capability: apply, about: [mod.scalars.change], needs: [], world: abelian groups, load: 2,
+      belief: Only the element 0 goes to 0.}
+    form: choice
+    many: true
+    question: Let $M$ be the abelian group with generators $x, y$ and the relation $6x = 9y$. For which $m$ in $M$ is $1
+      \otimes m = 0$ in $\mathbb{Q} \otimes M$?
+    options:
+    - $2x - 3y$
+    - $x - y$
+    - $4x - 6y$
+    - $3x$
+    answer:
+    - 0
+    - 2
+    explanation: $1 \otimes m = 0$ holds exactly if an integer other than $0$ kills $m$. Here $3(2x - 3y) = 0$, and so also
+      $3(4x - 6y) = 0$. No multiple $k(x - y)$ with $k \ne 0$ is a multiple of $6x - 9y$, and none of $3x$ is.
+    lean:
+      status: open

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-constructions-are-tensor" of the inquiry "modules-first" in docs/proposals/levels/designs/modules-first.yaml
 mathematics: dev.mod.scalars.watts.one-value/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 Somebody has a construction. It makes an abelian group $F(M)$ from every abelian group $M$, and a homomorphism $F(f) : F(M) \to F(N)$ from every homomorphism $f : M \to N$. They do not say how it works. They say that it is well-behaved, in a sense that we shall make precise, and they tell you one value:

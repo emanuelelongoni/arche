@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-modules-lose-nothing" of the inquiry "exact" in docs/proposals/levels/designs/exact.yaml
 mathematics: dev.mod.lost.projective.one-multiplication/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 The map $\mathbb{Z}/4 \to \mathbb{Z}/2$ that takes remainders is surjective. Over $1$ lie the hours $1$ and $3$. In $\mathbb{Z}/2$ twice $1$ is $0$. Is there an hour over $1$ whose double is $0$ too? No: $2 \cdot 1$ and $2 \cdot 3$ are both $2$.

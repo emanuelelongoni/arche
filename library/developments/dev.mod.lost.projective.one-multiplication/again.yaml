@@ -1,0 +1,24 @@
+- part: What it means to lift
+  ask: When is it easy to lift a linear map $P \to N$ along a surjective linear map $M \to N$, and why are generators not
+    enough?
+  say: If $P$ has a basis, choose for each basis element something over its image. A linear map may be prescribed on a basis,
+    so this is a lift. Generators may satisfy relations, and the chosen elements need not satisfy them.
+- part: Lifting without a basis
+  ask: Why does one multiplication by $5$ lift every map from $\{0, 5\}$ over $\mathbb{Z}/10$?
+  say: Modulo $10$ we have $5 \cdot 5 = 5$, so $5$ acts on $\{0, 5\}$ as $1$. Multiplying an element over $5$ by $5$ does
+    not change where it lies, and makes its double $0$. In general $\{0, 5\}$ is a summand of the ring. One extends the
+    map by $0$ to the ring, lifts it there and restricts it.
+- part: Four ways to say it
+  ask: Name the four descriptions of projective modules.
+  say: Every linear map from $P$ lifts along every surjective linear map. The maps from $P$ keep short exact sequences.
+    Every short exact sequence with $P$ at its right end splits. And $P$ is a summand of a module with a basis, over a ring
+    with $1$. For the last one takes all elements of $P$ as generators and lifts the identity of $P$.
+- part: It depends on the ring
+  ask: Over which rings $\mathbb{Z}/n$ is the clock $\mathbb{Z}/m$ projective, where $m$ divides $n$?
+  say: Exactly over those for which $m$ and $\frac nm$ have no common factor larger than $1$, since then $\mathbb{Z}/n$
+    comes apart into the two clocks. All modules over $\mathbb{Z}/n$ are projective exactly if no square of a prime number
+    divides $n \ge 1$.
+- part: Projective and free
+  ask: Has every projective module a basis?
+  say: Over $\mathbb{Z}$ yes, because a subgroup of an abelian group with a basis has a basis. Over other rings it need
+    not be so. $\{0, 5\}$ is projective over $\mathbb{Z}/10$ and has no basis.

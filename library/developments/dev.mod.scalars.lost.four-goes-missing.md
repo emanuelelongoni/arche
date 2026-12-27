@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-tensor-product-keep-what" of the inquiry "modules-first" in docs/proposals/levels/designs/modules-first.yaml
 mathematics: dev.mod.scalars.lost.four-goes-missing/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 Different integers have different six-folds. On a clock with eight hours this is no longer true. The six-folds of $0, 1, 2, \dots, 7$ are
@@ -127,7 +129,7 @@ The kernel consists of the classes modulo $rA$ of the elements $rb$ that lie in 
 It is surjective, since each element of $C[r]$ is the class of some $b$ with $rb$ in $A$. It is injective: if $\bar b$ lies in $D$, then $b = b' + a$ with $rb' = 0$ and $a$ in $A$, and so $rb = ra$ lies in $rA$. This is $0$ modulo $rA$.
 :::
 
-Part (b) follows at once. For (c) take $R = B = \mathbb{Z}$ and $A = m\mathbb{Z}$, with $n$ for $r$. In $\mathbb{Z}$ no element is killed by $n$ except $0$, so nobody is innocent. The culprits are the hours $k$ on the clock with $m$ hours for which $m$ divides $nk$. With $d = \gcd(m, n)$ these are the multiples of $\frac md$, and there are $d$ of them.
+The second statement, on the $r$ that kills nothing in $C$, follows at once. For (c) take $R = B = \mathbb{Z}$ and $A = m\mathbb{Z}$, with $n$ for $r$. In $\mathbb{Z}$ no element is killed by $n$ except $0$, so nobody is innocent. The culprits are the hours $k$ on the clock with $m$ hours for which $m$ divides $nk$. With $d = \gcd(m, n)$ these are the multiples of $\frac md$, and there are $d$ of them.
 
 :::recall guess
 Under $x \mapsto 6x$ exactly $\gcd(6, n)$ hours become $0$ on the clock with $n$ hours, with $0$ among them. So something goes missing exactly if $6$ and $n$ have a common factor larger than $1$.

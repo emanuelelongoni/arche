@@ -1,0 +1,95 @@
+owner: dev.mod.scalars.watts.one-value
+piles:
+- name: forced
+  title: Forced by one value
+  show: 2
+  place: before "Everything is known"
+  note: '*Write it as a quotient of integers.* Every finite clock is one. The construction has no choice what to do with
+    multiplication by a number, since this is a sum of identities.'
+  items:
+  - id: dev.mod.scalars.watts.one-value/values-at-clocks
+    marks: {purpose: calculate-from-one-value, capability: apply, about: [mod.scalars.watts], needs: [], world: remainders,
+      load: 2, belief: One needs the definition of $F$.}
+    form: numbers
+    question: 'A construction $F$ makes an abelian group from every abelian group and a homomorphism from every homomorphism.
+      It respects identities, composites and sums of maps, and it keeps cokernels: if $A \to B \to C \to 0$ is exact, then
+      so is $F(A) \to F(B) \to F(C) \to 0$. Moreover $F(\mathbb{Z}) = \mathbb{Z}/12$. How many elements has the group?'
+    rows:
+    - $F(\mathbb{Z}/10)$
+    - $F(\mathbb{Z}/8)$
+    - $F(\mathbb{Z}/25)$
+    - $F(\mathbb{Z} \oplus \mathbb{Z}/2)$
+    answer:
+    - 2
+    - 4
+    - 1
+    - 24
+    explanation: $F(\mathbb{Z}/n)$ is $\mathbb{Z}/12$ modulo the multiples of $n$, with $\gcd(12, n)$ elements. A finite
+      direct sum is kept by every construction that respects identities, composites and sums, so $F(\mathbb{Z} \oplus \mathbb{Z}/2)$
+      has $12 \cdot 2$ elements.
+    lean:
+      status: open
+  - id: dev.mod.scalars.watts.one-value/multiplication-by-n
+    marks: {purpose: what-is-used, capability: explain, about: [mod.scalars.watts], needs: [], world: abelian groups, load: 2,
+      belief: Every construction on maps respects multiples.}
+    form: choice
+    question: A construction $F$ makes an abelian group from every abelian group and a homomorphism from every homomorphism,
+      and $F(1) = 1$ and $F(gf) = F(g)F(f)$. Which further property is used to see that $F$ sends multiplication by $5$
+      on $M$ to multiplication by $5$ on $F(M)$?
+    options:
+    - It keeps cokernels.
+    - '$F(f + g) = F(f) + F(g)$ for homomorphisms $f, g : M \to N$'
+    - It keeps direct sums.
+    - None. It follows from the two properties that are given.
+    answer: 1
+    explanation: Multiplication by $5$ on $M$ is the sum of five identities, so $F$ of it is the sum of five identities
+      of $F(M)$. Without the sums it fails. For example let $F(M)$ be the free abelian group on the elements of $M$. This
+      construction respects identities and composites, but in $F(\mathbb{Z})$ the basis element of $1$ goes to the basis
+      element of $5$, and not to its five-fold.
+    lean:
+      status: open
+- name: misses
+  title: Which wish is missing?
+  show: 2
+  place: before "From the integers to a clock"
+  note: '*Try the sequence that ends in a clock.* If a construction is a tensor product, its value at the integers decides
+    everything. Calculate that value, and then look for a group where it gives the wrong answer.'
+  items:
+  - id: dev.mod.scalars.watts.one-value/is-it-a-tensor-product
+    marks: {purpose: tensor-product-or-not, capability: recognise, about: [mod.scalars.watts], needs: [], world: abelian
+        groups, load: 2, belief: Constructions with the same number of elements on finite groups are the same.}
+    form: choice
+    many: true
+    question: Which of these constructions on abelian groups $M$ are, up to isomorphisms that fit with all homomorphisms,
+      of the form $M \mapsto P \otimes M$ for one abelian group $P$?
+    options:
+    - $M/3M$
+    - the group of all homomorphisms $\mathbb{Z}/3 \to M$
+    - the group of all pairs $(x, y)$ of elements of $M$
+    - $3M$, the group of all $3x$ with $x$ in $M$
+    answer:
+    - 0
+    - 2
+    explanation: $M/3M$ is $\mathbb{Z}/3 \otimes M$, and pairs of elements of $M$ are $\mathbb{Z}^2 \otimes M$. The homomorphisms
+      $\mathbb{Z}/3 \to M$ correspond to the elements that $3$ kills. For $M = \mathbb{Z}$ there is only $0$, so $P$ would
+      be $0$, but for $M = \mathbb{Z}/3$ there are three. The group $3M$ is $3\mathbb{Z} \cong \mathbb{Z}$ for $M = \mathbb{Z}$,
+      so all values would be isomorphic to $M$, but for $M = \mathbb{Z}/3$ it is $0$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.watts.one-value/which-wish-fails
+    marks: {purpose: tensor-product-or-not, capability: apply, about: [mod.scalars.watts], needs: [], world: remainders,
+      load: 2, belief: Every sequence with $5$ in it will do.}
+    form: choice
+    question: For an abelian group $M$ let $F(M)$ be the group of all $x$ in $M$ with $5x = 0$, with homomorphisms acting
+      by restriction. Which exact sequence shows that $F$ does not keep cokernels?
+    options:
+    - $\mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$
+    - $\mathbb{Z} \xrightarrow{1} \mathbb{Z} \to 0 \to 0$
+    - $\mathbb{Z} \xrightarrow{5} \mathbb{Z} \to \mathbb{Z}/5 \to 0$
+    - $0 \to \mathbb{Z}/5 \xrightarrow{1} \mathbb{Z}/5 \to 0$
+    answer: 2
+    explanation: From $\mathbb{Z} \xrightarrow{5} \mathbb{Z} \to \mathbb{Z}/5 \to 0$ one gets $0 \to 0 \to \mathbb{Z}/5
+      \to 0$, which is not exact. The other three sequences become $0 \to 0 \to 0 \to 0$ in the first and the second case,
+      and $0 \to \mathbb{Z}/5 \xrightarrow{1} \mathbb{Z}/5 \to 0$ in the last. These are exact.
+    lean:
+      status: open

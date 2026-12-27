@@ -1,0 +1,20 @@
+- part: The same elements, other coefficients
+  ask: What is the module $S \otimes_R M$ good for?
+  say: 'Let $f : R \to S$ be a homomorphism of rings with $1$ that respects $1$. Then $S \otimes_R M$ is an $S$-module,
+    and each $R$-linear map from $M$ to an $S$-module $N$ comes from exactly one $S$-linear map $S \otimes_R M \to N$. The
+    value at $s \otimes m$ is forced, for it is $s$ times the value at $1 \otimes m$.'
+- part: Generators and relations stay
+  ask: How does one calculate $S \otimes_R M$, and how does one prove that this is right?
+  say: Keep the generators and the relations of $M$, and read the coefficients in $S$. To prove it, write down a map in
+    each direction, one from what the tensor product is good for and one from the relations. Both undo each other on the
+    generators.
+- part: Two quarter turns at once
+  ask: Why does the clock with five hours become a module with $25$ elements, although $i$ could act on the five?
+  say: The recipe knows only that integers act. It is not told whether $i$ shall act as $2$ or as $3$, for both have the
+    square $-1$ modulo $5$. The $25$ elements are the sums of the five on which $i$ acts as $2$ and the five on which it
+    acts as $3$, each in exactly one way.
+- part: Added, kept, lost
+  ask: What can happen to a module if another ring is to act?
+  say: Much may be added, as for $\mathbb{Z}$ over $\mathbb{Q}$. Nothing changes for $\mathbb{Q}$ over $\mathbb{Q}$. Over
+    $\mathbb{Q}$ exactly those elements are lost that an integer other than $0$ kills. For a quotient ring $R/I$ by a two-sided
+    ideal the result is $M/IM$.

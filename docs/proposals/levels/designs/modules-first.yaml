@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it asks what modules say about their ring, or how a module passes from one ring to another. Which modules lose nothing in exact sequences belongs with the next inquiry on exactness, where flat, projective and injective modules are defined. Equivalences between the modules of two rings belong with Morita's theorem, and what is lost further to the left belongs with Tor.
 readings:
   - id: what-modules-know-of-ring
+    exists: dev.mod.scalars.rules.endless-factorials
     question: Which rules work on all modules at once?
     role: spine
     answer: >-
@@ -31,6 +32,7 @@ readings:
       Say first what a rule is. It gives a map $t_M:M\to M$ for each module, with no condition except $f(t_M(m))=t_N(f(m))$ for all linear $f$. The opening is answered by none, and the reader may find the reason, since modulo $m!$ the sum of the first $m$ factorials is much smaller than $m!$. The wrong turn is that with fewer groups the theorem should hold all the more. Let the reader run the old proof on the opening. It asks $\mathbb Z$ what becomes of $1$, and $\mathbb Z$ is not finite, so nobody may be asked. Fewer modules also mean fewer conditions. Teach the one line $t(m)=t(\varphi(1))=\varphi(t(1))$, and let the reader notice that $t$ was never assumed to be additive in the second theorem and that the first does not use it either. From ring.morita.centre take part (a) only, in words. Multiplication by $r$ is a rule, but it is itself linear on every module only if $r$ commutes with the whole ring. The picture shows clocks with $2$, $6$, $24$, $120$ hours and so on, each with an arrow to the one before and with one hand, all in agreement. Beside them stands the number line with the points $0$, $4$, $10$, $34$ that serve the first clocks. They run away to the right, and no point serves all. Close with x.mod.scalars.halving. Its last part has the recipe that looks like a rule and is none.
 
   - id: what-another-ring-needs
+    exists: dev.mod.scalars.change.room-for-a-quarter-turn
     question: What becomes of a module when another ring is to act?
     role: spine
     answer: >-
@@ -60,6 +62,7 @@ readings:
       The wrong turn is that $\mathbb Z/5$ stays as it is, since $i$ acts on it already. But the recipe does not add what is missing. It adds freely and gives $25$ elements. They are two copies of $\mathbb Z/5$, and $i$ acts as $2$ on one and as $3$ on the other. The step that breaks is $i\otimes m=1\otimes2m$. Only integers may cross the sign, and $i$ is none. Show then $\mathbb Q\otimes\mathbb Q\cong\mathbb Q$, where nothing is added, because in the module $\mathbb Q$ one can divide already, and in one way only. In $\mathbb Q\otimes\mathbb Z\cong\mathbb Q$ much is added, and in $\mathbb Q\otimes\mathbb Z/2=0$ all is lost. For the examples the rings commute. The sides matter only in the theorem, and one line says so. The proof that teaches most is Step 3 of the theorem, two maps in opposite directions, written down from generators and relations. Say that the universal property is met here once more, now with a change of ring. The picture shows the clock with three hours and its copy turned by a right angle, which span a grid of nine points closed up like a torus, and beside it the grid of $25$ points with the lines on which $i$ acts as $2$ and as $3$. Close with x.mod.scalars.two-names, where one relation counts over all fields except those of characteristic $2$. Its part (b) has an element that disappears, and so it leads to the next page.
 
   - id: what-tensor-product-keep-what
+    exists: dev.mod.scalars.lost.four-goes-missing
     question: What does a tensor product keep, and what does it destroy?
     role: spine
     answer: >-
@@ -87,6 +90,7 @@ readings:
       The wrong turn is that $M\otimes A$ lies in $M\otimes B$ if $A$ lies in $B$, since the tensors are written the same way. The witness of mod.scalars.false-inclusion has the place where it breaks. In $\mathbb Z/2\otimes2\mathbb Z$ the tensor $1\otimes2$ is not $0$, and in $\mathbb Z/2\otimes\mathbb Z$ it is, because there the $2$ may cross and leave $1$ behind. A larger module allows more crossings. Keep the factor on the left on the whole page. Prove what is kept by elements, part (b) of mod.scalars.right-exact, calculate $\mathbb Z/6\otimes\mathbb Z/4$ from $\mathbb Z\to\mathbb Z\to\mathbb Z/4\to0$, and take the other parts in a few lines. The theorem mod.exact.tensor is the commutative case and has a second proof by maps, which the text names. For $R/r$ as factor say in a line that $R/r\otimes A\cong A/rA$ and $R/r\otimes B\cong B/rB$ fit the maps. The proof that teaches most is the one of mod.scalars.lost. Give the two parts fixed names. In the opening the lost element is $4$, and the culprit is $3$ in $\mathbb Z/6$, with $6\cdot4=24=8\cdot3$. A lost element is $rb$ with $b$ outside $A$, so the culprit sits in the quotient, where nobody looked. It is guilty only if no element of $b+A$ is killed by $r$. For other factors than $R/r$ the page says that the question goes on. The picture shows the integers wound around a clock with eight hours, and below it $A\subseteq B$ with a point $b$ outside $A$ whose $r$-fold lies in $A$. The word flat is not used. Close with x.mod.scalars.blame, where a quotient with elements of finite order can be innocent.
 
   - id: which-constructions-are-tensor
+    exists: dev.mod.scalars.watts.one-value
     question: How much of a construction is known from one value?
     role: spine
     answer: >-
@@ -114,6 +118,7 @@ readings:
       This is a theorem of Eilenberg and Watts. The wrong turn is to compute every construction in this way. For the elements that $2$ kills the value at $\mathbb Z$ is $0$, so all values should be $0$, but $\mathbb Z/2$ keeps both its elements. The step on relations breaks, because $\mathbb Z\to\mathbb Z/2$ is onto and the map between the killed elements is not. The other near miss is all sequences in $M$. Here cokernels are kept, and infinite direct sums are not, since the sequence $e_1,e_2,\dots$ of the basis elements lies in no finite part of the sum. So the formula fails at $\mathbb Q$, where the sequence $1,\frac12,\frac13,\dots$ has no common denominator. The proof has three steps and the reader has made each of them before, the ring, sums of copies, relations. The picture draws them as $R$, $R^{(I)}$ and $M$ in one row, with the construction applied in the row below, and only the first place in the lower row is filled in. Say with $K[t]$ why the action at the ring is needed. If $t$ acts on $K$ as $0$ or as $1$, the two constructions have the same group at the ring and differ at $K[t]/(t)$. Say in one line that if a second ring acts on all values and all maps respect this, everything is linear over it. Close with x.mod.scalars.recognise.
 
   - id: what-one-module-knows
+    exists: dev.mod.scalars.one-module.forget-the-operator
     question: Can one module know its whole ring?
     role: spine
     answer: >-

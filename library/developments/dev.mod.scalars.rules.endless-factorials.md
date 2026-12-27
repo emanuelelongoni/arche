@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-modules-know-of-ring" of the inquiry "modules-first" in docs/proposals/levels/designs/modules-first.yaml
 mathematics: dev.mod.scalars.rules.endless-factorials/mathematics.yaml
 assumes: []
+raised: 2026-12-28
+mathematics-changed: yes
 ---
 
 Multiply by $0! + 1! + 2! + 3! + \cdots$.

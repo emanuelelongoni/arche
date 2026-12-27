@@ -1,0 +1,140 @@
+owner: dev.mod.scalars.lost.four-goes-missing
+piles:
+- name: calculate
+  title: From generators to the answer
+  show: 2
+  place: before "Why is (a) true?"
+  note: '*Write the module as a quotient.* Tensor products keep what stands at the right end of such a description. So one
+    only has to see which elements are reached.'
+  items:
+  - id: dev.mod.scalars.lost.four-goes-missing/orders
+    marks: {purpose: tensor-clocks, capability: apply, about: [mod.scalars.right-exact], needs: [], world: remainders, load: 2,
+      belief: The number of elements is the product.}
+    form: numbers
+    question: How many elements has the tensor product over $\mathbb{Z}$?
+    rows:
+    - $\mathbb{Z}/12 \otimes \mathbb{Z}/8$
+    - $\mathbb{Z}/9 \otimes \mathbb{Z}/10$
+    - $\mathbb{Z}/6 \otimes (\mathbb{Z}/2 \oplus \mathbb{Z})$
+    - $\mathbb{Z}/3 \otimes (\mathbb{Z}/6 \oplus \mathbb{Z}/9)$
+    answer:
+    - 4
+    - 1
+    - 12
+    - 9
+    explanation: '$\mathbb{Z}/m \otimes \mathbb{Z}/n$ is $\mathbb{Z}/m$ modulo the multiples of $n$, a group with $\gcd(m,
+      n)$ elements. For direct sums one calculates each part: $\mathbb{Z}/6 \otimes (\mathbb{Z}/2 \oplus \mathbb{Z})$ has
+      $2 \cdot 6$ elements, and $\mathbb{Z}/3 \otimes (\mathbb{Z}/6 \oplus \mathbb{Z}/9)$ has $3 \cdot 3$.'
+    lean:
+      status: open
+  - id: dev.mod.scalars.lost.four-goes-missing/what-is-kept
+    marks: {purpose: what-survives, capability: recognise, about: [mod.scalars.right-exact], needs: [], world: modules,
+      load: 2, belief: Tensor products keep injective maps.}
+    form: choice
+    many: true
+    question: 'Let $P$ be a right module over a ring $R$ with $1$, and let $f : A \to B$ be a linear map of left $R$-modules.
+      Which conclusions are right for all such $P$ and $f$?'
+    options:
+    - 'If $f$ is surjective, then so is $1 \otimes f : P \otimes_R A \to P \otimes_R B$.'
+    - If $f$ is injective, then so is $1 \otimes f$.
+    - If $1 \otimes f = 0$ and $P \neq 0$, then $f = 0$.
+    - If $f = 0$, then $1 \otimes f = 0$.
+    answer:
+    - 0
+    - 3
+    explanation: Surjective maps are kept, since $p \otimes b = p \otimes f(a)$ for some $a$. And if $f = 0$, then $p \otimes
+      f(a) = 0$. Multiplication by $2$ on $\mathbb{Z}$ is injective and not $0$, but on $\mathbb{Z}/2 \otimes \mathbb{Z}$
+      it is $0$. This refutes the other two.
+    lean:
+      status: open
+- name: signs
+  title: Zero here, not zero there
+  show: 2
+  place: before "Who is to blame?"
+  note: '*In which group?* A sum of products has a meaning only together with the module from which its second factors come.
+    To show that it is zero, let scalars cross. To show that it is not, use a map.'
+  items:
+  - id: dev.mod.scalars.lost.four-goes-missing/where-it-is-zero
+    marks: {purpose: same-signs, capability: apply, about: [mod.scalars.false-inclusion], needs: [], world: integers, load: 2,
+      belief: 'If a sum of products is 0 in one tensor product, it is 0 in every other in which it can be written.'}
+    form: choice
+    many: true
+    question: For which subgroups $A$ of $\mathbb{Z}$ is the element $1 \otimes 12$ of $\mathbb{Z}/4 \otimes A$ equal to
+      $0$?
+    options:
+    - $A = \mathbb{Z}$
+    - $A = 2\mathbb{Z}$
+    - $A = 3\mathbb{Z}$
+    - $A = 12\mathbb{Z}$
+    answer:
+    - 0
+    - 2
+    explanation: If $12 = 4a$ with $a$ in $A$, then $1 \otimes 12 = 4 \otimes a = 0$. This holds with $a = 3$ in $\mathbb{Z}$
+      and in $3\mathbb{Z}$. In general $\mathbb{Z}/4 \otimes A$ is $A/4A$. For $A = 2\mathbb{Z}$ and $A = 12\mathbb{Z}$
+      the multiples of $4$ are $8\mathbb{Z}$ and $48\mathbb{Z}$, and $12$ is in neither.
+    lean:
+      status: open
+  - id: dev.mod.scalars.lost.four-goes-missing/which-direction
+    marks: {purpose: same-signs, capability: explain, about: [mod.scalars.false-inclusion], needs: [], world: modules, load: 2,
+      belief: The larger module makes fewer things equal.}
+    form: choice
+    question: Let $A$ be a submodule of a left $R$-module $B$, let $P$ be a right $R$-module, and let $z$ be a sum of products
+      $p \otimes a$ with $p$ in $P$ and $a$ in $A$. Which conclusion is always right?
+    options:
+    - If $z = 0$ in $P \otimes_R B$, then $z = 0$ in $P \otimes_R A$.
+    - If $z = 0$ in $P \otimes_R A$, then $z = 0$ in $P \otimes_R B$.
+    - Both conclusions are always right.
+    - Neither conclusion is always right.
+    answer: 1
+    explanation: 'The inclusion of $A$ in $B$ gives a homomorphism $P \otimes_R A \to P \otimes_R B$, and it sends $0$ to
+      $0$. It need not be injective: $1 \otimes 2$ is $0$ in $\mathbb{Z}/2 \otimes \mathbb{Z}$, but not in $\mathbb{Z}/2
+      \otimes 2\mathbb{Z}$.'
+    lean:
+      status: open
+- name: culprits
+  title: Find the culprit
+  show: 2
+  place: before "What to ask next"
+  note: '*Look in the quotient.* Something is lost in the submodule because of an element outside it, whose multiple falls
+    back into it. Count those, and see whether one of them is innocent.'
+  items:
+  - id: dev.mod.scalars.lost.four-goes-missing/count-the-lost
+    marks: {purpose: count-what-is-lost, capability: apply, about: [mod.scalars.lost], needs: [], world: remainders, load: 1,
+      belief: 'If $m$ is larger than $n$, everything is lost.'}
+    form: numbers
+    question: How many elements of $\mathbb{Z}/n$ become $0$ if one multiplies by $m$? Count $0$ too.
+    rows:
+    - $m = 10$, $n = 15$
+    - $m = 9$, $n = 14$
+    - $m = 12$, $n = 32$
+    - $m = 9$, $n = 9$
+    answer:
+    - 5
+    - 1
+    - 4
+    - 9
+    explanation: These are $\gcd(m, n)$ elements, the multiples of $\frac n{\gcd(m, n)}$. The greatest common divisors are
+      $5$, $1$, $4$ and $9$.
+    lean:
+      status: open
+  - id: dev.mod.scalars.lost.four-goes-missing/innocent
+    marks: {purpose: guilty-or-innocent, capability: apply, about: [mod.scalars.lost], needs: [], world: abelian groups,
+      load: 3, belief: 'Whenever $2$ kills something in the quotient, something is lost.'}
+    form: choice
+    many: true
+    question: Let $A$ be a subgroup of an abelian group $B$. In which cases is $A/2A \to B/2B$ injective?
+    options:
+    - $B = \mathbb{Z}$, $A = 2\mathbb{Z}$
+    - $B = \mathbb{Z} \oplus \mathbb{Z}/2$, $A$ all pairs $(a, 0)$
+    - $B = \mathbb{Z}$, $A = 3\mathbb{Z}$
+    - $B = A = \mathbb{Z}/4$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: In the first case $2 = 2 \cdot 1$ is lost, for $1$ is not in $A$. In the second case $(a, 0) = 2(x, y)$
+      gives $(a, 0) = 2(x, 0)$ with $(x, 0)$ in $A$. In the third $2$ kills no class of $\mathbb{Z}/3$ except $0$. And if
+      $A = B$, the map is the identity. In the second case the quotient $\mathbb{Z}/2$ does have a class that $2$ kills,
+      but this class contains $(0, 1)$, and $2(0, 1) = 0$.
+    lean:
+      status: open

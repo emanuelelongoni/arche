@@ -1,0 +1,23 @@
+- part: A solution that is none
+  ask: Why has $4x = 0$ more solutions among the fractions modulo $1$ than among the fractions?
+  say: Over the solution $\frac14$ lie the fractions $\frac14 + k$ with whole $k$, and four times such a fraction is $1
+    + 4k$. This is a whole number and so $0$ modulo $1$, but it is never $0$ itself. What one misses by depends on the choice
+    only up to multiples of $4$.
+- part: Equations are maps
+  ask: In what sense is a linear map from a module the solution of equations?
+  say: Let the module have generators $x_1, \dots, x_n$ and some relations. A linear map to $A$ may be prescribed on the
+    generators, as long as their images satisfy the relations. So linear maps to $A$ are the solutions in $A$ of these equations.
+    Homomorphisms from $\mathbb{Z}/4$ are the solutions of $4x = 0$.
+- part: What survives
+  ask: Let $0 \to A \to B \to C \to 0$ be exact. What happens to the linear maps from a fixed module $M$?
+  say: A map to $B$ that becomes $0$ in $C$ has its values in the kernel, and the kernel is $A$. So it comes from exactly
+    one map to $A$. A map to $C$ need not come from a map to $B$.
+- part: The other way round
+  ask: And what happens to the linear maps to a fixed module $N$?
+  say: A map from $B$ that is $0$ on $A$ is the same as a map from $C$. A map from $A$ need not extend to $B$. To extend
+    a homomorphism from $2\mathbb{Z}$ to $\mathbb{Z}$ one has to halve its value at $2$, and in $\mathbb{Z}$ this may be
+    impossible.
+- part: Two halves do not make a whole
+  ask: A construction keeps injective maps and surjective maps. Must it keep short exact sequences?
+  say: No. The construction that takes from each abelian group all doubles $2a$ keeps both. But from $0 \to \mathbb{Z} \xrightarrow{2}
+    \mathbb{Z} \to \mathbb{Z}/2 \to 0$ it makes a sequence that is not exact in the middle.

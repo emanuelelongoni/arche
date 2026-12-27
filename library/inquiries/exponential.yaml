@@ -8,7 +8,7 @@
     2. For a given $\varphi$ let $g(\varphi)$ be the largest value of $\|e^{tA}\|$ for $t \ge 0$. Calculate it with a program and draw it.
     3. For which angles does nothing ever grow? Find the exact condition, from the slope of $|x|^2$ at the time $0$.
     4. How does $g$ behave when the angle becomes very small? Make a guess from the numbers and prove a bound.
-    5. Now replace the eigenvalues by $-1$ and $-1-\varepsilon$. What changes?
+    5. Now replace the eigenvalues by $-1$ and $-1-\varepsilon$ with a small $\varepsilon > 0$. What changes?
   good:
     - "Part 3 is an exact condition with a proof, and not a number from a picture."
     - "In part 4 the bound is proved from one side at least, and it is said what remains a guess."
@@ -23,10 +23,10 @@
     A child on a swing changes its law twice in each period. The simplest model: $x'' = -\omega_1^2x$ for half of the time $T$, then $x'' = -\omega_2^2x$ for the other half, and so on.
 
     1. Write the matrix $X(T)$ of one period as a product of two matrices. What is its determinant?
-    2. When are all solutions bounded, and when not? Give the condition with the trace of $X(T)$.
+    2. When are all solutions bounded, and when not? Give a condition with the trace of $X(T)$ for the case that the trace is not $2$ or $-2$. What must one look at besides the trace if it is $2$ or $-2$?
     3. Let $\omega_1 = 1 + \varepsilon$ and $\omega_2 = 1 - \varepsilon$. Draw the pairs $(T, \varepsilon)$ for which some solution is not bounded. At which $T$ do the regions touch the line $\varepsilon = 0$?
-    4. Add friction, $x'' + 2cx' + \omega(t)^2x = 0$ with a small $c > 0$. How large must $\varepsilon$ be now?
-    5. Try the case $\omega_2^2 < 0$ for the second half: then the point of rest is one from which everything runs away, like a pendulum standing upright. Can such a law be held for ever by switching?
+    4. Add friction, $x'' + 2cx' + \omega(t)^2x = 0$ with a small $c > 0$. For given $c$ and $T$, which $\varepsilon$ allow a solution that is not bounded for $t \ge 0$? How small can $\varepsilon$ be if you may also choose $T$?
+    5. Now take $x'' = \lambda^2x$ with $\lambda > 0$ for the second half. This is the law of a pendulum that stands nearly upright. Its point of rest is not stable, although the starts on one line still run towards it. Can switching between the two laws keep every solution bounded?
   good:
     - "The condition in part 2 is proved, and what happens on its border is discussed."
     - "The picture for part 3 comes from a calculation that is written down."

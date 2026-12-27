@@ -48,7 +48,7 @@ Tables of measured numbers rarely have small rank. At best they are near to a ma
 
 [^best]: The best matrix of rank at most $k$ keeps the first $k$ terms of the singular value decomposition: [How well can a matrix be compressed?](/read/dev.lin.svd.compress.fifty-terms)
 
-Put $\ell$ random vectors into the box, a few more than $k$. Write them as the columns of a matrix $\Omega$. The answers are the columns of $A\Omega$, and they span a space $W$ of dimension at most $\ell$. Now replace every column of $A$ by [its nearest point in $W$][^shadow]. This gives the matrix $PA$, where $P$ is the projection onto $W$. How large is the error $A - PA$? (The products give $W$. To calculate $PA$ itself one needs $A$ once more, as we shall see in the last proof.)
+Put $\ell$ random vectors into the box, a few more than $k$. Write them as the columns of a matrix $\Omega$. The answers are the columns of $A\Omega$, and they span a space $W$ of dimension at most $\ell$. Now replace every column of $A$ by [its nearest point in $W$][^shadow]. This gives the matrix $PA$, where $P$ is the projection onto $W$. How large is the error $A - PA$? (The products determine $W$. In general they do not determine $PA$, as we shall see in the last proof.)
 
 [^shadow]: The foot of the perpendicular: [How is the shadow of a vector computed?](/read/dev.lin.nearest.shadow.stick-and-table)
 
@@ -84,7 +84,7 @@ $$A - A\Omega X = B - (B\Omega R)V^{\mathsf T} .$$
 Since $BV = AV - AV = 0$, the rows of $B$ are perpendicular to $v_1, \dots, v_k$. The rows of the second term are combinations of these vectors. By Pythagoras the squares add up. And $V^{\mathsf T}$ has orthonormal rows, so it does not change the length of a row that is multiplied by it.
 :::
 
-If $V$ has the first $k$ axes as columns, the first term is the best possible error for rank $k$. The second bounds the price for not knowing the axes. If $\Omega R$ makes no vector more than $c$ times as long, the second term is at most $c^2$ times the first. So this price is high only if $c$ is large. That can happen if $R$ is large, and $R$ must be large if [the rows of $V^{\mathsf T}\Omega$ are nearly dependent][^wide].
+If $V$ has the first $k$ axes as columns, the first term is the smallest possible sum of squares for a matrix of rank at most $k$. The second bounds the price for not knowing the axes. If $\Omega R$ makes no vector more than $c$ times as long, the second term is at most $c^2$ times the first. So this price is high only if $c$ is large. That can happen if $R$ is large, and $R$ must be large if [the rows of $V^{\mathsf T}\Omega$ are nearly dependent][^wide].
 
 [^wide]: The matrix has $k$ rows and $\ell$ columns. If its rows are independent, there is an $R$. For independent entries from the normal distribution this is so with probability $1$, already for $\ell = k$. But $R$ can still be large. The theorem "A random range is almost the best one" tells how much some more columns help on average.
 
@@ -113,7 +113,7 @@ Each column of $A\Omega$ lies in the image of $A$. What does $QQ^{\mathsf T}$ do
 +++
 The columns of $A\Omega$ are combinations of the columns of $A$, so the space $W$ that they span lies in the image of $A$. Both have the dimension $k$. So they are equal.
 
-For $w \in W$ write $w = Qc$. Then $QQ^{\mathsf T}w = QQ^{\mathsf T}Qc = Qc = w$, since $Q^{\mathsf T}Q = I$. The columns of $A$ lie in $W$. So $QQ^{\mathsf T}A = A$. One stores $Q$ and $Q^{\mathsf T}A$, and these are $k(m + n)$ numbers in place of $mn$. The products $A\Omega$ alone give $Q$, but not yet $Q^{\mathsf T}A$. For this one needs $A$ again, for example the products of $A^{\mathsf T}$ with the $k$ columns of $Q$.
+For $w \in W$ write $w = Qc$. Then $QQ^{\mathsf T}w = QQ^{\mathsf T}Qc = Qc = w$, since $Q^{\mathsf T}Q = I$. The columns of $A$ lie in $W$. So $QQ^{\mathsf T}A = A$. One stores $Q$ and $Q^{\mathsf T}A$, and these are $k(m + n)$ numbers in place of $mn$. The products $A\Omega$ determine the space $W$, and so one can find such a $Q$. In general they do not determine $Q^{\mathsf T}A$: the matrices $\begin{pmatrix} 1 & 0 \end{pmatrix}$ and $\begin{pmatrix} 1 & 1 \end{pmatrix}$ give the same answer to the question $e_1$. It is enough to have also the products of $A^{\mathsf T}$ with the $k$ columns of $Q$.
 :::
 
 :::recall guess
@@ -125,7 +125,7 @@ This was your plan for the box:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The products of a matrix of rank $k$ with $k$ random vectors span its image with probability $1$, if the vectors are chosen with a normal distribution.
+- The products of a matrix of rank $k$ with $k$ random vectors span its image with probability $1$, if all entries of all these vectors are chosen independently with the normal distribution.
 - Every list of vectors that is fixed in advance and does not span the whole space fails for some matrix that is not $0$.
 - For a matrix that is only near to rank $k$, some more random vectors give a space that is on average nearly as good as the best one.
 - To bound the error of a nearest point, compare it with one point that you can name.

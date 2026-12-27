@@ -1,0 +1,30 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A grid of marks
+  ask: What does one row of the grid show, what does one column show, and why do both give the same sum?
+  say: The row of $g$ shows the points that $g$ leaves alone, the column of $x$ shows the stabiliser of $x$. Both sums count the pairs $(g, x)$
+    with $g \cdot x = x$.
+- part: What one orbit contributes
+  ask: The points could not be divided evenly among the orbits. Why can the marks?
+  say: Let the finite group $G$ act on a finite set. In an orbit of $m$ points each has a stabiliser of $|G|/m$ elements. So every orbit has $|G|$
+    marks, whether it is large or small. So the number of orbits is the number of marks divided by $|G|$, which is the average number of points
+    that an element leaves alone.
+- part: Back to the square
+  ask: Why is it easier to count what each turn leaves unchanged than to find the orbits themselves?
+  say: It is a question about one permutation at a time, and no orbit has to be known. For three colours on the corners of a square the four turns
+    leave $81$, $3$, $9$ and $3$ colourings unchanged, so there are $96/4 = 24$ up to turning.
+- part: When may one divide at once?
+  ask: When is the number of orbits simply $|X|/|G|$, for a finite group and a finite set? What if all stabilisers have $s$ elements?
+  say: Exactly when only $e$ leaves any point alone. Otherwise there are more orbits, even if $|X|/|G|$ is a whole number. If all stabilisers
+    have $s$ elements, all orbits have $|G|/s$ points, and one divides by that.
+- part: Double cosets
+  ask: How do the double cosets $HgK$ become orbits, so that they can be counted although their sizes differ?
+  say: Let $H$ move the left cosets of $K$. The cosets in one orbit together make up one double coset. So their number is the average, over all
+    $h$ in $H$, of the number of cosets $gK$ with $g^{-1}hg \in K$, if the group is finite.
+- part: Which elements commute?
+  ask: How many pairs of elements of a finite group commute, and why is this a count of orbits?
+  say: As many as the number of classes times the order. For let the group conjugate its own elements. The orbits are the classes, and $g$ leaves
+    $x$ alone exactly when $gx = xg$.
+- part: What did we use?
+  ask: Take three maps, two of which cannot be undone. What goes wrong first?
+  say: There are no orbits to be counted. What one can reach from two points may be different and yet overlap. That rows and columns of a grid
+    have the same sum is true without any group.

@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows that a transitive action is the action on the cosets of a point stabiliser: which subgroups
   give isomorphic actions, why these are the conjugate ones and not all isomorphic ones, and how this lists the
   transitive actions of a group.
+mathematics: dev.grp.actions.coset-spaces.conjugate-subgroups/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.transitive-is-coset-action, capability: apply}
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}
@@ -40,6 +42,10 @@ Let $y = g \cdot x$. Suppose that $a$ leaves $x$ in its place. Build from $a$ an
 Let $G$ act on a set, let $x$ be a point with stabiliser $G_x$, and let $g$ be an element of $G$. Then
 
 $$G_{g \cdot x} = g\,G_x\,g^{-1} .$$
+:::
+
+:::aloud
+$gHg^{-1}$ | g H g inverse, the conjugate of H by g
 :::
 
 [^detour]: ![detour]
@@ -102,6 +108,8 @@ Here $H$ is the stabiliser of $3$ and $K$ is that of $1$. A coset of $H$ consist
 
 ::drills same-map
 
+::live grp-actions/own-cosets show=alike
+
 :::recall guess
 Compare this with what you guessed at the beginning.
 :::
@@ -136,6 +144,10 @@ The action on the cosets of $H$ could have been found from any conjugate of $H$.
 Let $a$ in $G$ carry the subgroup $H$ to $aHa^{-1}$. This is an action of $G$ on the set of its subgroups. The orbit of $H$ consists of its conjugates. The stabiliser of $H$ consists of all $a$ with $aHa^{-1} = H$. It is called the *normaliser* of $H$ and written $N_G(H)$. It contains $H$, since $hHh^{-1} = H$ for $h$ in $H$.
 :::
 
+:::aloud
+$N_G(H)$ | the normaliser of H in G
+:::
+
 The points of an orbit are counted by the index of a stabiliser.
 
 :::atom grp.actions.number-of-conjugates | How many conjugates
@@ -147,6 +159,8 @@ The number divides $[G : H]$ because $H$ lies in its normaliser, and indices mul
 In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has three conjugates, as many as its index. So it is its own normaliser. In $V_4$ every subgroup has one conjugate, and the normaliser is the whole group.
 
 ::drills how-many-conjugates
+
+::live grp-actions/own-cosets show=conjugates
 
 To decide whether two given subgroups are conjugate, one can look for an $a$ that does it. To show that there is none, look for something that conjugation does not change. In $S_n$, conjugate permutations have cycles of the same lengths. Or compare the two actions themselves, and count for some element how many cosets it leaves in their places.
 

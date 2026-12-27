@@ -7,6 +7,7 @@ checks: dev.grp.actions.n-factorial.small-index/checks/
 purpose: >-
   For a reader who knows that the action on the cosets of a subgroup forgets its core: how the number of cosets alone
   bounds the core from both sides, when this produces a normal subgroup, and what it leaves undecided.
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.kernel-of-left-coset-action, capability: apply}
   - {atom: grp.cosets.core, capability: apply}
@@ -54,6 +55,12 @@ The permutations that occur form a subgroup of the group of all permutations of 
 Let $H$ be a subgroup of finite index $n$ in $G$, and let $N$ be its core. Then $G/N$ is isomorphic to a subgroup of $S_n$. The index $[G : N]$ is a multiple of $n$ and divides $n!$.
 
 The group $G$ may be infinite.
+:::
+
+:::aloud
+$[G : N]$ | the index of N in G
+$n!$ | n factorial
+$S_n$ | S n, the symmetric group on n things
 :::
 
 Why may $G$ be infinite, if we used Lagrange's theorem? Because we used it in $S_n$, which is always finite.
@@ -119,6 +126,8 @@ A subgroup of order $12$ has index $5$, and $60$ divides $120$. The count does n
 :::
 
 ::drills fit
+
+::live grp-actions/fit
 
 ## What the count leaves open
 

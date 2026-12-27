@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Conjugates of an element
+  ask: You want to know how many conjugates $x$ has. Why should you look at what commutes with it?
+  say: 'Two elements $g$ turn $x$ into the same conjugate exactly when they lie in one left coset of the centraliser. So $x$ has $[G : C_G(x)]$
+    conjugates. In a finite group the size of the class times the size of the centraliser is the order.'
+- part: Conjugates of a subgroup
+  ask: Why do the conjugates of a subgroup $H \ne G$ never fill a finite group $G$?
+  say: 'There are at most $[G : H]$ of them, and they all contain $e$. So together they have at most $|G| - [G : H] + 1$ elements, which is less
+    than $|G|$.'
+- part: Without fixed points
+  ask: A finite group can carry any point of a set to any other, and there are at least two points. Why does some element move them all?
+  say: There is one orbit, so the average number of fixed points is $1$. The identity fixes at least two points, so some other element is below
+    the average and fixes none. It is the theorem on conjugates again, for the stabilisers of the points are the conjugates of one of them.
+- part: Why the ball is different
+  ask: For which infinite groups can the conjugates of a proper subgroup fill the group? What if the index is finite?
+  say: 'Only the index matters: if it is finite, some element still lies in no conjugate, however large the group is, for only finitely many permutations
+    of the cosets occur. If it is infinite, the conjugates can fill the group, as for the rotations of a ball, or for the invertible complex $2
+    \times 2$ matrices with the upper triangular ones.'

@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows classes and centralisers: why a class of a group falls into equal pieces if one conjugates
   only by a normal subgroup, how the centraliser tells the number of pieces, and what this says about small normal
   subgroups and about elements that are conjugate to their inverses.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.class-size-is-index, capability: apply}
   - {atom: grp.cosets.normal-subgroup, capability: apply}
@@ -89,6 +90,10 @@ As $g$ carries pieces to pieces, one only has to see where $x$ goes. So we need 
 Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. The class of $x$ in $G$ lies in $N$ and is a union of classes of $N$. They all have the same size, and there are $[G : N\,C_G(x)]$ of them. Here $N\,C_G(x)$ is the subgroup of all products $nc$ with $n$ in $N$ and $c$ in $C_G(x)$. If $[G : N]$ is finite, the number of pieces divides it.
 :::
 
+:::aloud
+$[G : N\,C_G(x)]$ | the index in G of N times the centraliser of x
+:::
+
 The last sentence holds since $N\,C_G(x)$ lies between $N$ and $G$, so that $[G : N]$ is the product of $[G : N\,C_G(x)]$ and $[N\,C_G(x) : N]$.
 
 So elements of $N$ that commute with $x$ do not matter here. Only those outside $N$ can lower the number of pieces.
@@ -133,6 +138,8 @@ A cycle of $x$ commutes with $x$. A cycle of even length is an odd permutation. 
 :::
 
 ::drills all-or-nothing
+
+::live grp-actions/cut-class
 
 :::atom grp.actions.eg-splitting-in-dihedral | The turns of a polygon
 Let $n \ge 3$, let $D_n$ be the group of the symmetries of a regular polygon with $n$ corners, let $r$ be the turn by one corner, and let $R$ be the group of the turns. It has index $2$. A reflection conjugates $r^j$ into $r^{-j}$. So a reflection commutes with $r^j$ only if $r^j = r^{-j}$.

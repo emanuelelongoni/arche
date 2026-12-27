@@ -6,6 +6,7 @@ commission: conjugates in docs/proposals/levels/designs/orbit-counting.yaml
 purpose: >-
   For a reader who knows orbits and stabilisers: why an element has as many conjugates as its centraliser has cosets,
   why the conjugates of a proper subgroup never fill a finite group, and why a finite group that can carry every point to every other, where there are at least two points, has an element that moves them all.
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.orbit-stabiliser-bijection, capability: apply}
   - {atom: grp.actions.orbit-counting, capability: apply}
@@ -55,6 +56,10 @@ $$g\,C_G(x) \mapsto gxg^{-1}$$
 is a bijection from the left cosets of the centraliser of $x$ to the conjugacy class of $x$. So the class has $[G : C_G(x)]$ elements.
 :::
 
+:::aloud
+$[G : C_G(x)]$ | the index of the centraliser of x in G
+:::
+
 :::atom grp.cosets.class-size-is-index.proof-orbit-stabiliser | It is an orbit
 Let $G$ act on itself by $g \cdot y = gyg^{-1}$. This is an action, since $g(hyh^{-1})g^{-1} = (gh)y(gh)^{-1}$. The orbit of $x$ is its conjugacy class. The stabiliser of $x$ consists of the $g$ with $gxg^{-1} = x$, and this is $C_G(x)$. The points of an orbit correspond to the left cosets of the stabiliser.
 :::
@@ -70,6 +75,8 @@ The conjugates of $(1\,2)(3\,4)$ are the products of two disjoint transpositions
 :::
 
 ::drills class-and-centraliser
+
+::live grp-actions/own-cosets show=element
 
 The size of a class divides the order of a finite group. This is a strong condition. For instance, the group $A_4$ has twelve elements, and eight of them are three-cycles. In $S_4$ these eight form one class.
 
@@ -103,6 +110,11 @@ The groups $D_4$ and $Q_8$ have the same sizes, and yet they are not isomorphic:
 ## Conjugates of a subgroup
 
 The conjugates of a subgroup $H$ are the subgroups $gHg^{-1}$. Here one asks which $g$ satisfy $gHg^{-1} = H$. These form a subgroup too, the *normaliser* $N_G(H)$. It contains $H$. Here $g$ need not commute with the elements of $H$. It may exchange them among themselves.
+
+:::aloud
+$gHg^{-1}$ | g H g inverse
+$N_G(H)$ | the normaliser of H in G
+:::
 
 :::atom grp.cosets.conjugates-of-subgroup-count | The same count for subgroups
 Let $H$ be a subgroup of a group $G$. The map $g\,N_G(H) \mapsto gHg^{-1}$ is a bijection from the left cosets of the normaliser to the conjugates of $H$. So $H$ has $[G : N_G(H)]$ conjugates. If $[G : H]$ is finite, their number divides it.
@@ -138,6 +150,8 @@ What did you expect, and what did you want to count?
 :::
 
 ::drills union
+
+::live grp-actions/own-cosets show=union
 
 ## Without fixed points
 

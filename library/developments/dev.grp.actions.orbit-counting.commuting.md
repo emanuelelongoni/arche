@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows conjugacy classes and centralisers: why the chance that two elements of a finite group commute
   is the number of classes divided by the order, why it is never strictly between five eighths and one, and why only
   finitely many finite groups have a given number of classes.
+mathematics: dev.grp.actions.orbit-counting.commuting/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.cosets.class-size-is-index, capability: apply}
@@ -30,6 +32,11 @@ What do you expect: do the possible chances come as near to $1$ as one likes, or
 ## Counting the pairs
 
 Let $G$ be a finite group. In the row of $x$ the marks stand at the elements that commute with $x$. They form the centraliser $C_G(x)$. So the number of commuting pairs is the sum of the orders of all centralisers.
+
+:::aloud
+$C_G(x)$ | the centraliser of x in G
+$k|G|$ | k times the order of G
+:::
 
 :::pause
 How do the elements of one conjugacy class contribute to this sum? Let the class of $x$ have $m$ elements.
@@ -194,6 +201,8 @@ We divided by $|G|$. For infinite groups the equation has no meaning. We used it
 :::
 
 ::drills read-the-equation
+
+::live grp-actions/ones
 
 ## What to take with you
 

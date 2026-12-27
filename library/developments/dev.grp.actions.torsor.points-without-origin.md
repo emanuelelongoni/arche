@@ -5,6 +5,7 @@ status: draft
 commission: the reading "averages-need-no-origin" of the inquiry "affine" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.grp.actions.torsor.points-without-origin/checks/
 mathematics: dev.grp.actions.torsor.points-without-origin/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -35,6 +36,11 @@ What matters is that from any point to any other there is exactly one shift.
 Let $V$ be a vector space. An *affine space* for $V$ is a non-empty set of points, with a point $P + v$ for every point $P$ and every $v$ in $V$, so that $P + 0 = P$ and $(P + v) + w = P + (v + w)$, and such that for any two points $P$ and $Q$ there is exactly one $v$ in $V$ with $P + v = Q$. This $v$ is written $Q - P$.
 :::
 
+:::aloud
+$P + v$ | P shifted by v
+$Q - P$ | Q minus P, the shift from P to Q
+:::
+
 The same can be said with any group in place of $V$, and then one speaks of a [torsor](/atom/grp.actions.torsor). What is special here is that shifts can also be multiplied by numbers. We let the numbers be real for now, though they may come from any field.
 
 So a difference of points is a shift, and the shifts obey $(R - Q) + (Q - P) = R - P$. A person who marks an origin $O$ gives each point $P$ the name $P - O$, which is a vector. With names one can calculate. The question is which results survive when [another person has marked another origin][^origins].
@@ -54,6 +60,11 @@ $$\begin{aligned} O + c &+ \lambda_1(P_1 - O) + \cdots + \lambda_n(P_n - O) \\ &
 
 The two results differ by the shift $\bigl(1 - (\lambda_1 + \cdots + \lambda_n)\bigr)\,c$. So they agree, for all origins, if the numbers add up to $1$. And if they do not, then some $c$ shows the difference, unless the space is a single point. From here on, let it have more than one.
 
+:::aloud
+$\lambda_1$ | lambda one
+$\bigl(1 - (\lambda_1 + \cdots + \lambda_n)\bigr)\,c$ | one minus the sum of the lambdas, times c
+:::
+
 > A sum $\lambda_1P_1 + \cdots + \lambda_nP_n$ is a point, the same for everybody, exactly when $\lambda_1 + \cdots + \lambda_n = 1$.
 
 We call it an *average* of the points with these weights. Weights may be negative. The midpoint $\tfrac12A + \tfrac12B$ is an average, and so is $A + B - C$, the [fourth corner of a parallelogram][^fourth].
@@ -64,6 +75,8 @@ We call it an *average* of the points with these weights. Weights may be negativ
 If the weights add up to $0$, one leaves out the first $O$, and everybody finds the same *shift*. The simplest case is $Q - P$. All other sums depend on the origin.
 
 ::drills weights
+
+::live grp-actions/origins
 
 ## The point where the pulls cancel
 
@@ -104,6 +117,8 @@ Each point has exactly one such triple. None of the three corners is special, an
   The signs of $a$, $b$, $c$. Which combination of signs occurs nowhere?
 
 ::drills triples
+
+::live grp-actions/origins show=three
 
 ## Maps that respect averages
 

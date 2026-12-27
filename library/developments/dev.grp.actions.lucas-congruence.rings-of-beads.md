@@ -9,6 +9,8 @@ purpose: >-
   circle. Each time a group of order p acts and one can see what it leaves unchanged. The fixed-point
   congruence then gives three theorems about whole numbers: Fermat's, Lucas's congruence for binomial
   coefficients, and Wilson's.
+mathematics: dev.grp.actions.lucas-congruence.rings-of-beads/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.fixed-point-congruence, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: state}
@@ -43,6 +45,10 @@ If $p$ is a prime and $a$ is a whole number, then
 $$a^p \equiv a \pmod p .$$
 :::
 
+:::aloud
+$a^p \equiv a \pmod p$ | a to the p is congruent to a modulo p
+:::
+
 One usually meets this theorem as a fact about multiplication modulo $p$. Here it says that $a^p - a$ things can be sorted into heaps of $p$. (We counted colours, so $a$ was not negative. But if a multiple of $p$ is added to $a$, neither side changes modulo $p$. So the congruence holds for negative $a$ too.)
 
 ::drills count-rings
@@ -59,6 +65,11 @@ With four beads [half a turn can bring a ring back][^four].
 ## Turning the columns of a table
 
 The method asks for a set whose size is the number we care about, a group of order $p$ that acts on it, and a clear view of what does not change. Let us see what it says about the binomial coefficient $\binom{pa}{pb}$ with $a \ge b \ge 0$, the number of ways to choose $pb$ things from $pa$.
+
+:::aloud
+$\binom{pa}{pb}$ | p a choose p b
+$(p-1)!$ | p minus one, factorial
+:::
 
 Put the $pa$ things into a table with $p$ rows and $a$ columns, and [turn every column at once][^columns]: each thing moves down one place, and the one at the bottom goes to the top. A choice of $pb$ things is carried to a choice of $pb$ things again.
 
@@ -83,6 +94,8 @@ $$\binom{p^n m}{p^n} \equiv \binom{p^{n-1} m}{p^{n-1}} \equiv \cdots \equiv \bin
 
 This is worth remembering. It says that when $p$ does not divide $m$, it does not divide the number of ways to choose $p^n$ things from $p^n m$ either, although that number may be enormous.
 
+::live grp-actions/columns
+
 ::drills columns
 
 ## Tours of a circle
@@ -95,6 +108,8 @@ Turn the circle by one place. Every tour becomes a tour. [Which ones come out th
   Tours of five points. The first two are unchanged by the turn, and so are the same two run backwards. The third moves, and it has five positions.
 
 If a tour does not change when the circle is turned, then all its steps are alike. For the turn carries the step that leaves one point to the step that leaves the next point, and it keeps the length. So if one step goes $k$ places round, all do. So the tour is determined by the number $k$, which is one of $1, 2, \dots, p-1$. And each of these does give a tour that stays. After $j$ steps one is $jk$ places from the start. One is back only when $p$ divides $jk$, and since $p$ is a prime that does not divide $k$, this happens first for $j = p$. [For six points this is not so.][^sixpoints] For five points these are the pentagon and the star, each in two directions.
+
+::live grp-actions/tour
 
 [^sixpoints]: ![six]
   Six points. With steps of one place one comes everywhere, with steps of two places only to every second point. The hollow points are left out.

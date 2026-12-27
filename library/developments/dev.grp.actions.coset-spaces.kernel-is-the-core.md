@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows how a group moves the cosets of a subgroup: which elements move no coset, why they form the
   largest normal subgroup inside the given one, and what this says at the two ends, where the subgroup is normal and
   where it is trivial (Cayley's theorem).
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}
   - {atom: grp.actions.transitive-is-coset-action, capability: apply}
@@ -90,11 +91,18 @@ The kernel of the action of $G$ on the cosets of $H$ is the core of $H$.
 
 So we know the kernel of every transitive action. Such an action is isomorphic to the action on the cosets of a stabiliser $H = G_x$, and an isomorphism does not change which elements move nothing. So its kernel is the core of $G_x$, for any one point $x$.
 
+:::aloud
+$xHx^{-1}$ | x H x inverse, a conjugate of H
+$n!$ | n factorial
+:::
+
 Why look at the core at all, and not only at the kernel? The kernel is found by watching points. The core is found inside the group, and no point is needed. That the two agree lets us use whichever is easier.
 
 The core has two descriptions, and they work from two sides. Each conjugate that you intersect with $H$ can only make the result smaller or leave it as it is, and the core is contained in it. Each normal subgroup that you see inside $H$ is contained in the core. When the two meet, you have found it.
 
 ::drills inside
+
+::live grp-actions/own-cosets show=forgets
 
 Let us go back to the splittings, and find the four elements from one splitting only.
 
@@ -167,6 +175,8 @@ For the splittings, $S_4/V$ has $24/4 = 6$ elements and acts faithfully on three
   The $24$ elements of $S_4$ in the six cosets of $V$. Below, the six permutations of the splittings. The elements of one coset all act as the same permutation.
 
 ::drills seen
+
+::live grp-actions/own-cosets show=seen
 
 Cayley's theorem uses as many points as the group has elements. Often one can do with fewer. Let us keep the single orbit, and ask which numbers of points are possible.
 

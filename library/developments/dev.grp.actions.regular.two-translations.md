@@ -6,6 +6,8 @@ commission: translations in docs/proposals/levels/designs/coset-actions.yaml
 purpose: >-
   For a reader who knows Cayley's theorem: how the left translations sit among all permutations of the group, how to
   recognise a regular action, and why the left and the right translations are exactly what commutes with each other.
+mathematics: dev.grp.actions.regular.two-translations/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.permutations.cayley, capability: apply}
   - {atom: grp.actions.stabiliser, capability: apply}
@@ -56,6 +58,12 @@ $$\lambda(g)(x) = gx, \qquad \rho(g)(x) = xg^{-1} .$$
 
 They are the *left translation* and the *right translation* by $g$. The first sends the group into $\operatorname{Sym}(G)$ without losing anything; this is Cayley's theorem.
 
+:::aloud
+$\lambda(g)(x) = gx$ | lambda of g, at x, is g x
+$\rho(g)(x) = xg^{-1}$ | rho of g, at x, is x g inverse
+$\operatorname{Sym}(G)$ | the symmetric group of the set G
+:::
+
 :::pause
 Why is there an inverse in $\rho(g)$? Compute $\rho(g)(\rho(h)(x))$.
 +++
@@ -65,6 +73,8 @@ It is $xh^{-1}g^{-1} = x(gh)^{-1}$, so $\rho(g)\rho(h) = \rho(gh)$. Without the 
 In the table, $\lambda(g)$ is the row of $g$, and $\rho(g)$ is the column of $g^{-1}$. Since $\rho(g)$ sends $e$ to $g^{-1}$, different elements give different permutations. So $\rho(G)$ is a second copy of $G$ in $\operatorname{Sym}(G)$. Among the $720$ permutations of the six elements of $S_3$ we have two subgroups with six elements each. They are different, for $S_3$ is not commutative: if $gx = xh$ for all $x$, then $x = e$ gives $g = h$, and so $g$ commutes with everything. If the two subgroups were equal, every $g$ would do so.
 
 ::drills two-copies
+
+::live grp-actions/two-sides
 
 For $S_3$ the two subgroups have [only one permutation in common][^copies], because only $e$ commutes with all elements.
 

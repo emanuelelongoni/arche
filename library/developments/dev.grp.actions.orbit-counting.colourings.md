@@ -6,6 +6,8 @@ commission: colourings in docs/proposals/levels/designs/orbit-counting.yaml
 purpose: >-
   For a reader who can count orbits by averaging fixed points: how the cycles of a symmetry tell how many colourings
   it leaves unchanged, and how one counts necklaces, bracelets and coloured cubes from this without drawing them.
+mathematics: dev.grp.actions.orbit-counting.colourings/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.actions.free-action, capability: read}
@@ -53,6 +55,10 @@ Let a finite group $G$ act on a finite set $X$, and let there be $k$ colours.
 $$\frac{1}{|G|} \sum_{g \in G} k^{c(g)} .$$
 :::
 
+:::aloud
+$k^{c(g)}$ | k to the c of g
+:::
+
 :::atom grp.actions.colouring-count.proof-fixed-means-constant-on-cycles | Follow the cycle
 The colouring is unchanged exactly when $g \cdot x$ has the same colour as $x$, for each point $x$. Then also $g^2 \cdot x$ has this colour, and so on through the whole cycle. Conversely, if each cycle has a single colour, then $x$ and $g \cdot x$ have the same one, since they lie in the same cycle.
 
@@ -88,6 +94,11 @@ $$N(n, k) = \frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d},$$
 where $d$ runs through the positive divisors of $n$. If $n = p$ is a prime, this is $\frac{k^p - k}{p} + k$.
 :::
 
+:::aloud
+$\sum_{d \mid n}$ | the sum over all d that divide n
+$\varphi(d)$ | phi of d
+:::
+
 :::atom grp.actions.necklace-count.proof-cycles-of-a-rotation | Sort the turns by their order
 The turn by $j$ places has some order $d$. Applied again and again to bead $i$, it gives $i$, $i + j$, $i + 2j$, and so on. This comes back to $i$ for the first time when the multiple of $j$ is $0$ modulo $n$, that is, after $d$ steps. This does not depend on $i$. So all cycles have length $d$, there are $n/d$ of them, and the turn leaves $k^{n/d}$ colourings unchanged. There are $\varphi(d)$ turns of order $d$. Now take the average.
 
@@ -99,6 +110,8 @@ For six beads in two colours one gets
 $$\frac{1}{6}\left(1 \cdot 2^6 + 1 \cdot 2^3 + 2 \cdot 2^2 + 2 \cdot 2^1\right) = \frac{84}{6} = 14 .$$
 
 ::drills necklaces
+
+::live grp-actions/necklace
 
 The formula for a prime says something else on the side. The number of necklaces is a whole number. So $p$ divides $k^p - k$ for every prime $p$ and every positive integer $k$. This is Fermat's little theorem, and we have proved it with beads.
 
@@ -144,6 +157,8 @@ Go round clockwise, and count the white beads between one black bead and the nex
 :::
 
 ::drills bracelets
+
+::live grp-actions/necklace show=mirror
 
 ## Cubes
 

@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Cosets that move
+  ask: A group is given without anything that it moves. How does a subgroup $H$ give it something to move, and why is the rule sound?
+  say: It moves the left cosets of $H$ by $g \cdot xH = gxH$. If $xH = yH$, then $gxH = gyH$, since in $(gy)^{-1}(gx) = y^{-1}x$ the $g$ goes
+    away. There is one orbit, and the stabiliser of $xH$ is $xHx^{-1}$.
+- part: When two actions are the same
+  ask: What must a map between two sets do, so that we may call the two actions the same?
+  say: 'It must be a bijection with $f(g \cdot x) = g \cdot f(x)$: first to move and then to rename is the same as first to rename and then to
+    move. Then $x$ and $f(x)$ have the same stabiliser.'
+- part: Every transitive action
+  ask: Someone has the group of the cube, but no cube. What else must one tell them, so that they know how the corners move?
+  say: Only the subgroup of the rotations that leave one corner in its place. If $G$ acts transitively on $X$, then $gG_x \mapsto g \cdot x$ is
+    an isomorphism of actions from $G/G_x$ to $X$.
+- part: Finding the subgroup
+  ask: Does the number of points of a transitive action tell which action it is?
+  say: No. The group $S_4$ has several transitive actions on six points, because it has subgroups of order four that are not conjugate. To know
+    the action one must know what leaves one point in its place.
+- part: And the right cosets?
+  ask: Why does $Ha \mapsto Hga$ not do for the right cosets, and what does?
+  say: The result can depend on the name $a$, for the $g$ stands between the two names and does not go away. It is sound for all $g$ only if $H$
+    is normal. The rule $g \cdot Ha = Hag^{-1}$ is an action, and taking inverses shows that it is the action on left cosets again.

@@ -9,6 +9,7 @@ purpose: >-
   of their sizes is the class equation. The sizes alone show that A_4 has no subgroup of order 6 and
   that A_5 is simple. When the order is a power of a prime, they show that some element other than the
   identity commutes with everything.
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.orbit-equation, capability: apply}
   - {atom: grp.actions.fixed-point-exists, capability: apply}
@@ -55,6 +56,12 @@ Let $G$ be a finite group, and choose one element $a$ from each conjugacy class 
 $$|G| = |Z(G)| + \sum_a \, [G : C_G(a)] .$$
 :::
 
+:::aloud
+$gxg^{-1}$ | g x g inverse
+$C_G(x)$ | the centraliser of x in G
+$Z(G)$ | the centre of G
+:::
+
 In a finite group, the more an element commutes with, the fewer conjugates it has. In $A_4$ the element $(1\,2\,3)$ commutes only with its own three powers, so it has $12/3 = 4$ conjugates. There are eight cycles of length three in $A_4$, and [they fall into two classes][^split].
 
 [^split]: In $S_4$ they are one class. The permutations that would carry $(1\,2\,3)$ to $(1\,3\,2)$ are all odd, and $A_4$ does not have them.
@@ -95,6 +102,8 @@ For $A_4$ the same test lets one number between $1$ and $12$ through, $1 + 3 = 4
   The four classes of $A_4$. The identity and the three products of two disjoint swaps form the normal subgroup.
 
 ::drills whole-classes
+
+::live grp-actions/own-classes
 
 ## The second one
 

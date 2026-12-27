@@ -6,6 +6,7 @@ commission: reading 4 in docs/vision/maps/iteration-1.md
 checks: dev.grp.actions.burnside.counting-orbits/checks/
 proof_structure: dev.grp.actions.burnside.counting-orbits/proof-structure.yaml
 mathematics: dev.grp.actions.burnside.counting-orbits/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
   - {atom: grp.actions.orbits-partition, capability: apply}
@@ -56,6 +57,11 @@ Again the orbits differ in size. Now make [a grid][^empty]. It has a row for eac
 
 The marks in the row of $g$ show the points that $g$ leaves alone, or *fixes*. We write $\mathrm{Fix}(g)$ for the set of [these points](/atom/grp.actions.fixed-points). The marks in the column of $x$ show the stabiliser $G_x$.
 
+:::aloud
+$\mathrm{Fix}(g)$ | fix of g, the points that g fixes
+$\sum_{g \in G}$ | the sum over all g in G
+:::
+
 ::drills the-grid
 
 The rows give $5 + 3 + 3 + 1 = 12$ marks, and the columns give $2 + 2 + 2 + 2 + 4 = 12$. They have to agree. The same marks were counted twice.
@@ -100,6 +106,8 @@ The number of orbits is the average number of points that an element of $G$ leav
 :::
 
 In the example, $12/4 = 3$.
+
+::live grp-actions/own-marks
 
 One can also say it with weights. Give each point $x$ the weight $\frac1m$, where $m$ is the number of points in its orbit. Then every orbit has the weight $1$, and all points together have the weight $N$. Now $\frac1m$ is $|G_x|/|G|$. So the sum of the numbers $|G_x|$ is the natural thing to look at. The grid adds one more idea: the same sum can be found by rows, and for this one need not know any orbit. To count one set of pairs in two ways is called *double counting*.
 
@@ -146,6 +154,8 @@ $$N = \frac{|X| \cdot s}{|G|} .$$
 All orbits have the same size $|G|/s$ here, and one divides by that size.
 
 ::drills divide
+
+::live grp-actions/own-marks show=divide
 
 ## Double cosets
 

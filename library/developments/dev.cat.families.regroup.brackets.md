@@ -30,11 +30,6 @@ We work in any [category][^category]. A [product][^product] $X \times Y$ comes w
 
 [^product]: An object with arrows $p$ to $X$ and $q$ to $Y$ such that for all $a : S \to X$ and $b : S \to Y$ exactly one $u : S \to X \times Y$ has $p \circ u = a$ and $q \circ u = b$. [What it knows of its factors](/read/dev.cat.products.comparison.known-by-arrows).
 
-:::aloud
-$\langle a, b \rangle$ | the pair a, b
-$p \circ u$ | p after u
-:::
-
 :::atom cat.pairing.components | Compare the components
 Let $S$ be any object.
 
@@ -64,10 +59,6 @@ From here on we suppose that all products that are written down exist. Let $f : 
 
 :::atom cat.pairing.times | Side by side
 For $f : X \to X'$ and $g : Y \to Y'$ let $f \times g : X \times Y \to X' \times Y'$ be the arrow with the components $f \circ p$ and $g \circ q$. For sets, $(f \times g)(x, y) = (f(x), g(y))$.
-:::
-
-:::aloud
-$f \times g$ | f times g
 :::
 
 [Do not mix them up.][^wires] If $f$ and $g$ begin at the same object, there is also $\langle f, g \rangle$. The arrow $f \times g$ takes two things and treats each in its own way. The arrow $\langle f, g \rangle$ takes one thing and treats it in two ways.

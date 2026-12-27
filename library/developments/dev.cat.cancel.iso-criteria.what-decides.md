@@ -93,10 +93,6 @@ This can be made exact. From a category one gets another one by turning all its 
 The *opposite* of a category $K$ has the same objects. For each arrow $f : A \to B$ of $K$ it has one arrow $f^\star : B \to A$, and no others. They are composed by $f^\star \circ g^\star = (g \circ f)^\star$.
 :::
 
-:::aloud
-$f^\star$ | f star
-:::
-
 The [laws hold again](/atom/cat.square.opposite-laws), because they too can be read in both directions. And $f$ is epic in $K$ exactly when $f^\star$ is monic in the opposite of $K$, because $u \circ f = v \circ f$ says the same as $f^\star \circ u^\star = f^\star \circ v^\star$. So [whatever is proved about monic arrows in all categories][^mirror] gives a theorem about epic arrows. Apply it to the opposite category and translate back. Nobody has to write a second proof.
 
 [^mirror]: ![mirror]

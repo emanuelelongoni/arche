@@ -34,11 +34,6 @@ Now there is nothing in it but sums of numbers with which one counts. And here i
 For pairs of natural numbers let $(m, n) \sim (m', n')$ mean that $m + n' = m' + n$. An *integer* is a class of this relation. The class of $(m, n)$ is written $[m, n]$.
 :::
 
-:::aloud
-$(m, n) \sim (m', n')$ | the pair m, n is related to the pair m prime, n prime
-$[m, n]$ | the class of the pair m, n
-:::
-
 One can see them. [Each integer is a diagonal][^diagonals] in the grid of all pairs.
 
 [^diagonals]: ![diagonals]

@@ -48,11 +48,6 @@ Let $N$ be a set with an element $0$ and a map $s : N \to N$. The *Dedekind–Pe
 If they hold, the elements of $N$ are called *numbers*, and $s(n)$ is the *successor* of $n$.
 :::
 
-:::aloud
-$s(n)$ | s of n
-$s(m) = s(n)$ | s of m equals s of n
-:::
-
 The first two are plain. The map $s$ is [injective, and it misses an element][^injective]. The third needs a moment. We should like to say "every house is reached after some number of steps". But we have no numbers yet! They are what we want to describe. So we speak of sets of houses instead. A set that contains the post office, and with each house the next one, contains every house to which the postman comes. If the town had houses that are never reached, one could leave them all out, and the rest would still be such a set.
 
 [^injective]: *Injective*: no value is taken twice. [A map of a finite set to itself that is injective misses nothing](/read/dev.set.maps.composite.the-way-back). So the first two postulates already make the town infinite.
@@ -155,11 +150,6 @@ and it is bijective.
 The equations are an order for the postman: *walk in the town $N$, and write on each door the name of the house in $M$ where you would be after as many steps there*. So there is exactly one such map. In the same way there is exactly one map $\psi : M \to N$ back. Go there and back: $\psi \circ \varphi$ sends $0$ to $0$, and the next house to the next. But the map that leaves every house where it is does this too, and *there is only one*. So $\psi \circ \varphi$ is this map. For $\varphi \circ \psi$ it is the same, and so $\varphi$ [can be undone][^undone].
 
 [^undone]: Nobody had to look at a single element. That something which is described by its maps is unique up to names is an idea [that works for much more than numbers](/read/dev.cat.products.comparison.known-by-arrows).
-
-:::aloud
-$\varphi(n)$ | phi of n
-$\psi \circ \varphi$ | psi after phi
-:::
 
 That is all one can ask for. We did not say *what* the numbers are. We said what one may do with them, and showed that this leaves only the names open. Whatever can be said with the first house and the next one is true in all such towns or in none. So we write $\mathbb{N}$ for any of them, and $n + 1$ for $s(n)$.
 

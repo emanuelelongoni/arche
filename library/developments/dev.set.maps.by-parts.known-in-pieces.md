@@ -35,10 +35,6 @@ If $f : X \to Y$ is a map and $A \subseteq X$, then the *restriction* of $f$ to 
 
 [^family]: A *family* $(X_i)_{i \in I}$ gives one object $X_i$ to every element $i$ of a set $I$, the set of *indices*. So a family is a map, written with an index instead of brackets. The set $I$ may be infinite, and it may be empty. Different indices may have the same object.
 
-:::aloud
-$(X_i)_{i \in I}$ | the family of the X i, for i in I
-:::
-
 :::atom set.maps.gluing | Gluing
 Let $(X_i)_{i \in I}$ be a family of subsets of $X$, and let every element of $X$ lie in at least one of them. For each $i$ let $f_i : X_i \to Y$ be a map. There is a map $f : X \to Y$ whose restriction to $X_i$ is $f_i$, for every $i$, exactly if
 
@@ -86,11 +82,6 @@ For [two sets][^side] one writes $X_1 \sqcup X_2$.
 [^side]: ![side]
   Above, two sets that share two elements. Below, their disjoint union: each element keeps the mark of its set, and so the shared ones occur twice.
 
-:::aloud
-$\coprod_{i \in I} X_i$ | the disjoint union of the X i, for i in I
-$X_1 \sqcup X_2$ | the disjoint union of X one and X two
-:::
-
 To give a map $\coprod_i X_i \to S$ is to give one map $X_i \to S$ for each $i$, and there is no condition.
 
 What have the two constructions to do with each other? Let the $X_i$ again be subsets that cover $X$. Then $X$ is what remains of the disjoint union if one forgets the marks. The map $(i, x) \mapsto x$ from $\coprod_i X_i$ to $X$ is surjective, and it sends two entries to the same place exactly if they are entries of the same town. And a map *out of* $X$ is then [a map out of the disjoint union that has equal values on such entries][^forget]. This is the condition on the overlaps. So gluing is done in two steps: first put everything side by side, where nothing can go wrong, and then declare some points to be the same.
@@ -107,10 +98,6 @@ A weather station writes down, each hour, the temperature and the pressure. We c
 Let $(X_i)_{i \in I}$ be a family of sets. Its *product* $\prod_{i \in I} X_i$ is the set of all families $(x_i)_{i \in I}$ with $x_i \in X_i$ for every $i$.
 
 If $I = \lbrace 1, \dots, n \rbrace$, these are the lists $(x_1, \dots, x_n)$, and one writes $X_1 \times \cdots \times X_n$.
-:::
-
-:::aloud
-$\prod_{i \in I} X_i$ | the product of the X i, for i in I
 :::
 
 The disjoint union has maps $\iota_j : X_j \to \coprod_i X_i$, $x \mapsto (j, x)$, that lead *in*. The product has maps $\pi_j : \prod_i X_i \to X_j$ that lead *out*. Each $\pi_j$ reads off the entry at $j$.
@@ -181,11 +168,6 @@ Let $A$, $B$, $C$ be sets, and let $C^B$ be the set of all maps from $B$ to $C$.
 $$g(a)(b) = f(a, b) \quad\text{for all } a \in A,\ b \in B .$$
 
 So the maps $A \times B \to C$ correspond to the maps $A \to C^B$, and this is a bijection.
-:::
-
-:::aloud
-$C^B$ | C to the B
-$g(a)(b)$ | g of a, of b
 :::
 
 There is nothing to prove but that both sides give one element of $C$ for each pair $(a, b)$. And yet the change of view is large. In $f$ the two variables have equal rights. In $g$ the first one has become *something that acts*. For $f(a, b) = a + b$ on the integers, $g(3)$ is the map "add three". The number has turned into [a deed][^act].

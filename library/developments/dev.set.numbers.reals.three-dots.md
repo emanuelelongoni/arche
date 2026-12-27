@@ -49,11 +49,6 @@ So the second list knows exactly where it wants to go, and there is nobody there
 
 > A sequence $x_1, x_2, x_3, \dots$ of fractions *settles* if for every fraction $\varepsilon > 0$ there is a place $N$ from which on any two members differ by less than $\varepsilon$: $\;|x_m - x_n| < \varepsilon$ for all $m, n \ge N$.
 
-:::aloud
-$\varepsilon$ | epsilon
-$|x_m - x_n| < \varepsilon$ | the absolute value of x m minus x n is less than epsilon
-:::
-
 (Usually it is then called a *Cauchy sequence*.) Both lists settle. For from the $n$th decimal place on nothing changes any more in the first $n$ places. So two later members differ by less than $\frac{1}{10^n}$.
 
 :::pause
@@ -76,11 +71,6 @@ Let two sequences of fractions that settle be equivalent if their differences $x
 $$[x] + [y] = [(x_n + y_n)_n], \qquad [x] \cdot [y] = [(x_n y_n)_n] .$$
 
 A fraction $r$ is identified with the class of $r, r, r, \dots$
-:::
-
-:::aloud
-$[x]$ | the class of x
-$(x_n + y_n)_n$ | the sequence of the x n plus y n
 :::
 
 This is an [equivalence relation](/read/dev.set.maps.quotient.what-a-map-forgets). Only the last law needs a word: if $|x_n - y_n|$ and $|y_n - z_n|$ are both less than $\frac{\varepsilon}{2}$ from some place on, then $|x_n - z_n|$ is less than $\varepsilon$. Two different fractions $r$ and $t$ stay different, since $r - t$ is always the same and not $0$.
@@ -143,11 +133,6 @@ First a small thing that should be so, and is: *a list converges to the number t
 [^approach]: The ends are allowed. If $[x] > x_k + \varepsilon$, then $x_n \ge x_k + \varepsilon + \delta$ from some place on, for some $\delta > 0$. But $x_n < x_k + \varepsilon$ from $N$ on. In the same way below.
 
 Now let $\xi_1, \xi_2, \xi_3, \dots$ be a sequence of real numbers that settles. Each $\xi_k$ is a whole list. The idea is that we do not need all of it. A single fraction near $\xi_k$ is enough, if we demand more precision each time.
-
-:::aloud
-$\xi_k$ | xi k
-$\eta$ | eta
-:::
 
 :::pause
 Find for each $k$ a fraction $q_k$ with $q_k \le \xi_k < q_k + \frac{1}{k}$. Then show that $q_1, q_2, q_3, \dots$ settles.

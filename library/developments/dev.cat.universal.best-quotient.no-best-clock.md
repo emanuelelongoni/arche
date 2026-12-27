@@ -47,11 +47,6 @@ To understand what went wrong, let us look at how it is done when it goes well. 
 
 Let $G$ be any group. Look at *all* quotients $G/M$ of $G$ that lie in $\mathcal P$. Each of them remembers a part of $G$, some more and some less. Now put them side by side. Send $x$ to the family of all its classes $xM$, one in each of these quotients. This is a homomorphism from $G$ to the product of all these $G/M$. Its kernel is the intersection $N$ of all the $M$. So [the image is $G/N$](/read/dev.grp.homs.first-isomorphism.dividing-out-the-kernel), up to an isomorphism.
 
-:::aloud
-$G/M$ | G modulo M
-$xM$ | the class of x modulo M
-:::
-
 :::pause
 $G/N$ remembers as much as all these quotients together. What is it enough to know of $\mathcal P$, so that $G/N$ lies in it?
 +++

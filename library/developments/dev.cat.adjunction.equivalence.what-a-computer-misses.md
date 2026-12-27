@@ -42,10 +42,6 @@ Then $F$ is called an *equivalence*.
 
 [^natural]: A *natural isomorphism* between functors $S$ and $T$ gives an isomorphism $\alpha_X : S(X) \to T(X)$ for each object, with $T(f) \circ \alpha_X = \alpha_Y \circ S(f)$ for each arrow $f : X \to Y$. [More about it](/read/dev.cat.natural.power-maps.a-rule-for-everyone).
 
-:::aloud
-$G \circ F \cong 1_{\mathcal C}$ | G after F is isomorphic to the identity of C
-:::
-
 A small example shows how far this can go. Let $\mathcal I$ have two objects, and from each object to each object exactly one arrow. Let $\mathcal E$ have a single object and a single arrow.
 
 :::atom cat.adjunction.false-isomorphic | Is an equivalence a matching of the objects?
@@ -154,10 +150,6 @@ So what does the computer miss? "There are two different spaces that are isomorp
 This gives a way to show that two categories are *not* equivalent. Find a sentence about arrows, in this sense, that is true on one side and false on the other. "Any two arrows are equal" is no such sentence, because it compares arrows between different objects. It is true in $\mathcal E$ and false in $\mathcal I$.
 
 If one turns all arrows of a category $\mathcal C$ round, one gets [its mirror image](/atom/cat.square.opposite), written $\mathcal C^{\mathrm{op}}$. An arrow from $A$ to $B$ there is an arrow from $B$ to $A$ in $\mathcal C$, and composites are taken in the other order.
-
-:::aloud
-$\mathcal C^{\mathrm{op}}$ | C op
-:::
 
 For the tables the mirror shows nothing new. If one exchanges the rows and the columns, a table from $n$ to $m$ becomes one from $m$ to $n$. A product becomes a product in the other order, $(ST)^{\mathsf T} = T^{\mathsf T} S^{\mathsf T}$. So $\mathcal M$ is equivalent to $\mathcal M^{\mathrm{op}}$. One can do one equivalence after another, and so $\mathcal V$ is equivalent to $\mathcal V^{\mathrm{op}}$ too.
 

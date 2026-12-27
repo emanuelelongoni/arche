@@ -173,11 +173,6 @@ The proof of $k^{m + n} = k^m \cdot k^n$ used of the product only that brackets 
 
 $$g^{m + n} = g^m \circ g^n .$$
 
-:::aloud
-$g^n$ | g to the n
-$g^m \circ g^n$ | g to the m, after g to the n
-:::
-
 And here is something even simpler. *One $g$ can pass any number of others*: $g \circ g^n = g^n \circ g$. For both sides begin with $g$, and each step adds one more $g$ at the end. So several can pass too, one at a time:
 
 $$g^m \circ g^n = g^n \circ g^m .$$

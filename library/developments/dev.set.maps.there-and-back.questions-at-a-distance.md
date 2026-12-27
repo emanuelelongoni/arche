@@ -41,24 +41,12 @@ If every element of $A$ is an element of $X$, then $A$ is a [*subset*][^subset] 
 
 [^subset]: Among the subsets of $X$ are $X$ itself and the empty set $\varnothing$. Two sets are equal exactly if each is a subset of the other, and this is how one usually proves that they are. Sets whose intersection is empty are called *disjoint*.
 
-:::aloud
-$A \cup A'$ | A union A prime
-$A \cap A'$ | A intersection A prime
-$X \setminus A$ | X without A
-$A \subseteq X$ | A is a subset of X
-:::
-
 :::atom grp.homs.image-and-preimage | Image and preimage
 Let $f : X \to Y$ be a map.
 
 The *image* of a subset $A \subseteq X$ is the set of all values $f(a)$ with $a \in A$. It is written $f(A)$, and it is a subset of $Y$.
 
 The *preimage* of a subset $B \subseteq Y$ is the set of all $x \in X$ with $f(x) \in B$. It is written $f^{-1}(B)$, and it is a subset of $X$.
-:::
-
-:::aloud
-$f(A)$ | the image of A under f
-$f^{-1}(B)$ | the preimage of B under f
 :::
 
 The sign $f^{-1}(B)$ is dangerous. It looks as if [$f$ could be undone][^undo], but nothing of the kind is meant. Every map has preimages. If $f$ sends every integer to its square, then $f^{-1}(\lbrace 1, 4 \rbrace) = \lbrace -2, -1, 1, 2 \rbrace$, though $f$ cannot be undone. A preimage may also be empty: $f^{-1}(\lbrace 2, 3 \rbrace) = \varnothing$.

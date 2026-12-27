@@ -44,11 +44,6 @@ Let $F : \mathcal D \to \mathcal C$ be a functor and $A$ an object of $\mathcal 
 [^cloud]: ![cloud]
   Each dot is a solution. If the full one is the best, exactly one arrow leads from it to each of the others, drawn in red. The other arrows drawn here lead from one solution to another.
 
-:::aloud
-$A \downarrow F$ | the category of solutions of A to F
-$F(h) \circ f = f'$ | F of h, after f, is f prime
-:::
-
 :::pause
 Let $h : (B, f) \to (B', f')$ and $h' : (B', f') \to (B'', f'')$ be arrows of this kind. Why is $h' \circ h$ one too?
 +++

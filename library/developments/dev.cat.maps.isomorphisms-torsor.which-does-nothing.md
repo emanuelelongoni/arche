@@ -33,11 +33,6 @@ Let $A$ and $B$ be objects of a [category][^category], and suppose that they are
 
 [^iso]: There is an arrow $j : A \to B$ that can be undone: with some $j^{-1} : B \to A$ both $j^{-1} \circ j = 1_A$ and $j \circ j^{-1} = 1_B$. [More about it](/read/dev.cat.iso.concrete.there-and-back).
 
-:::aloud
-$\operatorname{Aut}(A)$ | the automorphisms of A
-$\operatorname{Iso}(A, B)$ | the isomorphisms from A to B
-:::
-
 :::pause
 Let $j$ and $k$ be two isomorphisms from $A$ to $B$. Which symmetry $b$ of $B$ satisfies $b \circ j = k$? Which symmetry $a$ of $A$ satisfies $j \circ a = k$?
 +++
@@ -132,11 +127,6 @@ So with the empty cell in its old corner one meets $3$ of the $6$ orders of the 
 There is a groupoid behind every [action][^acts]. Let a group $G$ act on a set $X$. The orbits say *whether* $x$ can be carried to $y$. We now write down *how*.
 
 [^acts]: Every element $g$ of $G$ moves each point $x$ to a point $g \cdot x$, so that $e \cdot x = x$ and $(gh) \cdot x = g \cdot (h \cdot x)$. The *orbit* of $x$ consists of all points $g \cdot x$. The *stabiliser* $G_x$ consists of all $g$ with $g \cdot x = x$. The *coset* $kG_x$ consists of all products $kh$ with $h$ in $G_x$.
-
-:::aloud
-$g \cdot x$ | g acting on x
-$G_x$ | the stabiliser of x
-:::
 
 :::atom cat.maps.action-groupoid | An action as a groupoid
 Let $G$ act on $X$. Take the points of $X$ as objects. For every $g$ in $G$ and $x$ in $X$ take one arrow from $x$ to $g \cdot x$, written $(g \cdot x, g, x)$, with the end first. Compose by $(z, h, y) \circ (y, g, x) = (z, hg, x)$.

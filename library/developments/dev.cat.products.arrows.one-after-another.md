@@ -39,10 +39,6 @@ Read a table with $n$ rows and $m$ columns as a machine. A column of $m$ numbers
 
 $$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2x + y \\ x + 3y \end{pmatrix} .$$
 
-:::aloud
-$A : m \to n$ | A, from m to n
-:::
-
 For $x$ birthdays and $y$ picnics one needs $2x + y$ cakes and $x + 3y$ loaves. We write $A : m \to n$ for such a table $A$. The number of its columns comes first, because that is what goes in.
 
 Put in one birthday and no picnic, and the first column of the table comes out. Put in one picnic and no birthday, and you get the second column. So one can read off the table from what the machine does. *Two different tables of the same shape are two different machines.*
@@ -84,11 +80,6 @@ and $1_B \circ f = f = f \circ 1_A$ for every $f : A \to B$.
 
 [^brackets]: ![brackets]
   Whichever bow one takes, one has done first $f$, then $g$, then $h$.
-
-:::aloud
-$g \circ f$ | g after f: first f, then g
-$1_A$ | the identity of A
-:::
 
 In our example the objects are the numbers $1, 2, 3, \dots$, and the arrows from $m$ to $n$ are the tables with $n$ rows and $m$ columns. In another example the objects are all [sets][^sets], and the arrows are the maps between them. An arrow always comes with the object where it begins and the object where it ends. The definition does not say what an object is made of, nor what an arrow does. It says only which arrow does the work of two.
 
@@ -166,10 +157,6 @@ Let $\preccurlyeq$ be a relation on some objects. Take one arrow from $a$ to $b$
 
 - $a \preccurlyeq a$ for every $a$;
 - if $a \preccurlyeq b$ and $b \preccurlyeq c$, then $a \preccurlyeq c$.
-:::
-
-:::aloud
-$a \preccurlyeq b$ | a comes before b
 :::
 
 Such a relation is called a *preorder*. Two different objects may each stand before the other. The first condition provides the identities and the second the composites. And the laws? Two arrows from $a$ to $d$ are always equal, because there is at most one. So every equation holds by itself.

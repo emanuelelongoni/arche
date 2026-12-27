@@ -74,11 +74,6 @@ Let $X$ and $Y$ be sets. A *pairing scheme* consists of a set $O$ of *codes*, a 
 The maps $\pi_1$ and $\pi_2$ are called the *projections*.
 :::
 
-:::aloud
-$\mathrm{pr}(x, y)$ | the code of x, y
-$\pi_1(o)$ | pi one of o
-:::
-
 The first rule says that nothing is lost. The second says that every element of $O$ is the code of something.
 
 There are many schemes. For numbers one can also take [$2^m 3^n$](/atom/cat.pairing.number-codes). From $72 = 2^3 \cdot 3^2$ one reads off $3$ and $2$. Here not every number is a code, for instance $5$ is not. So one takes for $O$ only the numbers of this form.
@@ -124,11 +119,6 @@ In this way one can speak of a multiplication without leaving the arrows: it is 
 Two arrows come with products, however the pairs are coded. One makes two out of one, and goes from $X$ to a product of $X$ with itself. The other exchanges the two, and goes from a product of $X$ and $Y$ to one of $Y$ and $X$. In any [category][^category] in which these products exist let $\delta = \langle 1_X, 1_X \rangle : X \to X \times X$, and let $w = \langle q, p \rangle : X \times Y \to Y \times X$, where $p$ and $q$ are the projections of $X \times Y$. With the diagonals $\delta$ takes $n$ to $c(n, n)$, so $0, 1, 2, 3$ to $0, 4, 12, 24$. And $w$ takes $17$ to $18$.
 
 [^category]: Objects and arrows. If $f$ ends where $g$ begins, there is a composite $g \circ f$, first $f$ and then $g$. Brackets do not matter, and each object $A$ has an identity $1_A$. [More about it](/read/dev.cat.products.arrows.one-after-another)
-
-:::aloud
-$\delta$ | delta
-$\langle 1_X, 1_X \rangle$ | the pair of the identity of X and itself
-:::
 
 What happens if one works on the two things, with $f$ on the first and $g$ on the second? For $f : X \to X'$ and $g : Y \to Y'$ the arrow $f \times g : X \times Y \to X' \times Y'$ [does this](/atom/cat.pairing.times). Its two components, that is, what one gets with the two projections, are $f \circ p$ and $g \circ q$.
 

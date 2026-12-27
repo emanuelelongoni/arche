@@ -87,10 +87,6 @@ Take [rings][^ring] with their homomorphisms. We write $0$ also for the ring wit
 The ring $\mathbb{Z}$ is initial among rings: the only homomorphism to $R$ sends $n$ to $n \cdot 1_R$. A ring is terminal if and only if it has exactly one element.
 :::
 
-:::aloud
-$n \cdot 1_R$ | n times the one of R
-:::
-
 One has to check that $n \mapsto n \cdot 1_R$ respects products. This holds because the product of a sum of $m$ ones and a sum of $n$ ones is a sum of $mn$ ones, by the distributive law. For negative numbers use $(-a)b = a(-b) = -(ab)$.
 
 So the integers can be found among all rings, and nobody has to mention a number. And every ring has been given a map without asking for it. Its [kernel][^kernel] says how the ring counts: in some rings $1 + 1 + \dots + 1$ is never $0$, and in others it is $0$ after $n$ steps, for the first time. That $n$ is the *characteristic* of the ring.

@@ -62,10 +62,6 @@ One thing we must ask of an honest comparison. If one walks from $Y$ to $X$ by a
 
 $$\tau_Y(x \circ h) = \tau_X(x) \circ h .$$
 
-:::aloud
-$\tau_X(x)$ | tau X of x
-:::
-
 We say that the matchings *respect composition*.
 
 [^walk]: ![walk]

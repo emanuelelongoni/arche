@@ -41,11 +41,6 @@ A relation $\sim$ on a set $X$ is an *equivalence relation* if for all $x, y, z 
 The *class* of $x$ is the set $[x]$ of all $y \in X$ with $x \sim y$.
 :::
 
-:::aloud
-$x \sim y$ | x is related to y
-$[x]$ | the class of x
-:::
-
 If the relation comes from a map $f$, the class of $x$ consists of all elements that have the same value as $x$. It is the [fibre][^fibre] of $f$ over $f(x)$. For the remainders, $[1] = \lbrace \dots, -2, 1, 4, 7, \dots \rbrace$, and $[4]$ is the same set. One can also describe the relation without speaking of remainders: $x \sim y$ exactly if [$x - y$ is a multiple of $3$][^difference].
 
 [^fibre]: The fibre of $f : X \to Y$ over $y \in Y$ is the set of all solutions $x$ of $f(x) = y$. See [When can a map be undone?](/read/dev.set.maps.composite.the-way-back) In other words, it is [the preimage](/read/dev.set.maps.there-and-back.questions-at-a-distance) of the set $\lbrace y \rbrace$.
@@ -98,11 +93,6 @@ $$X/{\sim} = \lbrace [x] : x \in X \rbrace .$$
 The *projection* $\pi : X \to X/{\sim}$ sends $x$ to $[x]$. It is surjective, and $\pi(x) = \pi(y)$ exactly if $x \sim y$. An element of a class is called a *representative* of it.
 :::
 
-:::aloud
-$X/{\sim}$ | X modulo the relation
-$\pi(x)$ | pi of x
-:::
-
 For the remainders on division by $3$ the quotient has three elements. The rational numbers can be made in this way too. One begins with the pairs $(a, b)$ of integers with $b \ne 0$, and relates $(a, b)$ and $(c, d)$ if $ad = bc$. [This is an equivalence relation][^cancel]. The class of $(a, b)$ is the number $\frac ab$. So $(1, 2)$ and $(2, 4)$ are two representatives of one class, and this class is the number $\frac12 = \frac24$.
 
 [^cancel]: Only the third law needs a calculation. Let $ad = bc$ and $cf = de$. Then $adf = bcf = bde$, and since $d \ne 0$, we have $af = be$.
@@ -119,10 +109,6 @@ There is only one such $\bar f$. It is injective exactly if $f(x) = f(y)$ also i
 
 [^triangle]: ![triangle]
   First the projection, then $\bar f$: together this is $f$. If there is such an $\bar f$, one says that the rule $[x] \mapsto f(x)$ is *well defined*.
-
-:::aloud
-$\bar f$ | f bar
-:::
 
 If there is $\bar f$, then from $[x] = [y]$ follows $f(x) = \bar f([x]) = \bar f([y]) = f(y)$. Conversely, let $f$ give the same value to related elements. Then on each class it has exactly one value, because a class is not empty. Let $\bar f$ send the class to this value. There was no choice, so $\bar f$ is the only one. And $\bar f([x]) = \bar f([y])$ says $f(x) = f(y)$. So $\bar f$ is injective exactly if $f(x) = f(y)$ is possible only for $[x] = [y]$, that is, for $x \sim y$.
 

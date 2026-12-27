@@ -92,11 +92,6 @@ So two different numbers never have the same fractions below them. *A number is 
 
 $$\varphi(x) = \sup \; \lbrace r : r \text{ a fraction}, \; r < x \rbrace , \quad \text{taken in } L.$$
 
-:::aloud
-$\varphi(x)$ | phi of x
-$\sup S$ | the supremum of S
-:::
-
 It exists, because some fraction is below $x$ and some fraction is above $x$, and the latter is an upper bound. [This is the dictionary.][^dictionary]
 
 [^dictionary]: ![dictionary]
@@ -123,10 +118,6 @@ For products of positive numbers [it is the same][^product] with "times" in the 
 ## Nobody mentioned the order
 
 So there is a dictionary. Is there only one? Suppose that another student has a translation $\theta$ from $K$ to $L$. All they promise is that it translates calculations correctly: $\theta(x + y) = \theta(x) + \theta(y)$ and $\theta(x y) = \theta(x) \, \theta(y)$, and that it is a bijection. Of the order they say nothing. It has slipped their mind.
-
-:::aloud
-$\theta(x y)$ | theta of x times y
-:::
 
 It does not matter.
 

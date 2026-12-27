@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Steps
+  ask: All eigenvalues of $A$ are smaller than one in absolute value. Why do the powers tend to $0$, and why may they grow first?
+  say: Write $A = D + N$ with a diagonalisable $D$, a nilpotent $N$ and $DN = ND$. Then $A^k$ is a sum of a fixed number of terms $\binom
+    kjD^{k - j}N^j$. The binomial number grows like a power of $k$ and wins for some time. In the end $|\lambda|^k$ beats every power.
+- part: Time without steps
+  ask: What decides for a law $x' = Ax$ whether every solution dies out, and why is it another condition than for steps?
+  say: 'The real parts of the eigenvalues: all must be negative. After one unit of time the map is $e^A$ with the eigenvalues $e^\lambda$,
+    and $|e^\lambda| = e^{\operatorname{Re}\lambda}$ is smaller than one exactly if $\operatorname{Re}\lambda < 0$. Then $\|e^{tA}\|
+    \le Ce^{-\alpha t}$ for $t \ge 0$, and the constant $C$ is the price for the beginning.'
+- part: Another ruler
+  ask: Everything dies out. How does one find a length that falls along every solution from the first moment on?
+  say: 'Measure what is still to come: $V(x_0) = \int_0^\infty|x(t)|^2\,dt$. Along a solution $V$ has the slope $-|x(t)|^2$, for the
+    future gets less by what has just passed. It is a quadratic form $x^{\mathsf T}Px$, and for a real $A$ one finds $P$ from the linear
+    equations $A^{\mathsf T}P + PA = -I$.'
+- part: Nearly linear
+  ask: What is the falling form good for, if the eigenvalues already tell that everything dies out?
+  say: The true law may be $x' = Ax + r(x)$, with $r(x)$ small in comparison with $x$ near $0$. The same form has along its solutions
+    a slope of at most $-\frac12|x|^2$, as long as $x$ is close enough to $0$. So a solution that begins near enough never comes to
+    the border where this estimate ends, and tends to $0$. With the usual length the solution may first go up.

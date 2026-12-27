@@ -5,6 +5,7 @@ status: draft
 commission: the reading "can-every-map-be-stopped-half-way" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.logarithm.wheels-that-turn-back/checks/
 mathematics: dev.ana.ode.logarithm.wheels-that-turn-back/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -27,9 +28,16 @@ If $e^B = M$, then $B$ is called a *logarithm* of $M$. The map after half the ti
 
 Take a rotation of the plane by the angle $\varphi$. It is $e^{\varphi J}$ with [the quarter turn $J$](/read/dev.ana.operators.exponential.carousel). But it is also $e^{(\varphi + 2\pi)J}$ and $e^{(\varphi - 2\pi)J}$. That is the coach. *From one picture to the next one can never see full turns.* So there are infinitely many laws for the same two pictures, and half way these rotations give two different maps: the turn by the angle $\frac\varphi2$ or by the angle $\frac\varphi2 + \pi$.
 
+:::aloud
+$e^{\varphi J}$ | e to the phi J
+$e^{B/2}$ | e to the B over 2
+:::
+
 A logarithm of a matrix of size at least one, if there is one, is not the only one, at least over the complex numbers: with $B$ also $B + 2\pi i$ is a logarithm.
 
 ::drills pictures
+
+::live ana-ode/coach
 
 ## A logarithm for every invertible matrix
 
@@ -98,6 +106,8 @@ Two things can prevent a real logarithm in the plane: a determinant that is not 
 :::
 
 ::drills real
+
+::live ana-ode/half-way
 
 ## A law that comes round
 

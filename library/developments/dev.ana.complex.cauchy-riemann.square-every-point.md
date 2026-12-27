@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-complex-differentiability-say-about" of the inquiry "holomorphic" in docs/proposals/levels, issue 1634, by the rules of docs/commissions/first-readings/README.md
 checks: dev.ana.complex.cauchy-riemann.square-every-point/checks/
 mathematics: dev.ana.complex.cauchy-riemann.square-every-point/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,12 @@ Squaring is one example. Let $f$ be a function with complex numbers as values th
 $$f'(z) = \lim_{h \to 0}\frac{f(z + h) - f(z)}h ,$$
 
 where $h$ comes to $0$ through complex numbers, from all sides and in any way it likes. It is called the *complex derivative* of $f$ at $z$. The formula is the one from the line. So the rules for sums, products, quotients and composites stay, with the same proofs.
+
+:::aloud
+$f'(z)$ | f prime of z
+$\bar z$ | z bar
+$e^{i\theta}$ | e to the i theta
+:::
 
 :::pause no
 Has $f(z) = \bar z$, the reflection in the real axis, a complex derivative at some point?
@@ -97,6 +104,8 @@ $$\begin{aligned}a &= \tfrac12\bigl(A(1) - iA(i)\bigr) ,\\ b &= \tfrac12\bigl(A(
 :::
 
 ::drills parts
+
+::live ana-complex/two-arrows
 
 ## One of them must go
 
@@ -174,6 +183,8 @@ What does $f(z) = z^2$ do with the angles at $0$, where the derivative is $0$?
 +++
 $re^{i\theta}$ goes to $r^2e^{2i\theta}$. So if one must turn the first of two rays by $\theta$ to reach the second, one must turn the image of the first by $2\theta$. The two axes, which cross at a right angle, are folded onto one line: the real axis goes to the positive half and the imaginary axis to the negative half.
 :::
+
+::live ana-complex/near
 
 ## Sums of powers
 

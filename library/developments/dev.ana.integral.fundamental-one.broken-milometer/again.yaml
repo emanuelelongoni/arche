@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Too little and too much
+  ask: A function never falls between $a$ and $b$. Why do its lower and upper sums come as close as one likes?
+  say: Cut into $n$ equal pieces. Between the two sums there is one small box for each piece, and each begins at the height at which
+    the one before ended. Pushed into one column they are as high as the whole rise and as wide as one piece. So the sums differ by
+    $\frac{(b - a)(f(b) - f(a))}n$.
+- part: The milometer runs
+  ask: Why is the slope of the area the height, and where may this fail?
+  say: A short step $h$ adds a strip. If $f$ is continuous at $x$, all heights in the strip are close to $f(x)$, so the strip is $f(x)\,h$
+    up to an error that is small in comparison with $h$. Where $f$ is integrable but not continuous, the area is still continuous, but
+    it may have no slope, or another one.
+- part: From the slope back to the distance
+  ask: Why is the change of a function the area under its slope? Which condition does one need?
+  say: Cut the interval. By the mean value theorem each change is the width of the piece times a slope on it, so it lies between the
+    lower and the upper box. In the sum all that is inside cancels, and $F(b) - F(a)$ lies between all lower and all upper sums. If
+    the slope is integrable, only one number does.

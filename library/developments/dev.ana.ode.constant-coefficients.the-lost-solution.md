@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-equation-many-derivatives-ask" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.constant-coefficients.the-lost-solution/checks/
 mathematics: dev.ana.ode.constant-coefficients.the-lost-solution/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -15,6 +16,11 @@ In suitable units the angle $y$ of the door obeys
 $$y'' + 2cy' + y = 0 ,$$
 
 where $c > 0$ says how much the oil brakes. Try $y = e^{\lambda t}$. Then $\lambda^2 + 2c\lambda + 1 = 0$, so $\lambda = -c \pm \sqrt{c^2 - 1}$. Two roots give two solutions, and with them one can fit every beginning: a place and a speed.
+
+:::aloud
+$y''$ | y double prime
+$e^{\lambda t}$ | e to the lambda t
+:::
 
 But for $c = 1$ both roots are $-1$. One solution is lost, just there where the door is at its best. Where is it?
 
@@ -63,6 +69,11 @@ Let $p(X) = (X - \lambda_1)^{m_1}\cdots(X - \lambda_r)^{m_r}$ with different com
 (c) If $\lambda_i = 0$ for one $i$, the sequences for this $i$ are replaced by the $m_i$ sequences that are $1$ at one place $j < m_i$ and $0$ elsewhere.
 :::
 
+:::aloud
+$p(D)y$ | p of D, applied to y
+$\binom jk$ | j choose k
+:::
+
 :::pause
 Prove (b) for one root $\lambda \ne 0$ in the same way: write $a_j = \lambda^ju_j$. What is $((S - \lambda)a)_j$ in terms of $u$?
 +++
@@ -84,6 +95,8 @@ For $c < 1$ the roots are $-c \pm i\sqrt{1 - c^2}$, and every real solution othe
 :::
 
 The solution with $y(0) = 1$ and $y'(0) = 0$ is then $(1 + t)e^{-t}$. It stays positive for all $t \ge 0$. The door closes without swinging through.
+
+::live ana-ode/door
 
 Does the lost solution come out of nothing? No. For two different roots $\lambda, \mu$ the function
 
@@ -138,6 +151,8 @@ $(D^2 + 1)\cos t = 0$. So $(D^2 + 1)^2y = (D^2 + 1)\cos t = 0$. The polynomial $
 If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *In resonance a root of the swing and a root of the push are the same, so it counts twice.* In general, if some polynomial in $D$ other than $0$ kills the push, take one of the smallest degree. For a common root the two multiplicities are added. (Not every push is killed by such a polynomial: $e^{t^2}$ is not.)
 
 ::drills pushes
+
+::live ana-ode/rhythm
 
 :::write whole-proof proof | All that is killed
 Let $\lambda$ be a complex number and $m \ge 1$. Prove without looking back that the functions $y \colon \mathbb{R} \to \mathbb{C}$ that can be differentiated as often as one likes and satisfy $(D - \lambda)^my = 0$ are exactly the functions $e^{\lambda t}u(t)$ with a polynomial $u$ of degree less than $m$.

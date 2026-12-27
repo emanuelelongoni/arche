@@ -3,6 +3,13 @@ import test from "node:test";
 import { CORNERS, GROUNDS, HOLE, RULES, amiss, factor, farNorth, inside, inverted, road, squared, surcharges, wall } from "../../components/study/hands/ana-linearise/sums.ts";
 import { CURVES, LISTS, added, inTurn, pieces, together, turns } from "../../components/study/hands/ana-operators/lengths.ts";
 import { LARGEST, ONE, STRAIGHT, SUM, add, apply, best, det, edge, exp, inverse, mul, nearest, norm, size, times, trace, type Four, type Pair } from "../../components/study/hands/ana-plane/two.ts";
+import { FNS, at, long, seen, twoParts } from "../../components/study/hands/ana-complex/steps.ts";
+import { speedAt, steady, sums, way } from "../../components/study/hands/ana-integral/speed.ts";
+import { PROFILES, areaOf, edgeOf, onCircle, peakArea, peaks, sumOf } from "../../components/study/hands/ana-integral/areas.ts";
+import { areas, block, limit, over, roof, roofed } from "../../components/study/hands/ana-measure/blocks.ts";
+import { GROWING, layers, mixed, sorted, total, under } from "../../components/study/hands/ana-measure/coins.ts";
+import { MACHINE, border, doorAt, future, kept as keptBy, kinds, nearly, pushed, ruler, slowest } from "../../components/study/hands/ana-ode/laws.ts";
+import { law, looks } from "../../components/study/hands/ana-ode/logs.ts";
 
 const near = (x: number, y: number, e = 1e-8, what = "") => assert.ok(Math.abs(x - y) <= e, `${x} and ${y} ${what}`);
 const all = (x: number[], y: number[], e = 1e-8) => x.forEach((v, i) => near(v, y[i], e, `${x} | ${y}`));
@@ -158,4 +165,153 @@ test("three instruments, lists and what is left of them, laws in turn", () => {
     all(turns(A, B, n, [1, 0.5], 3).at(-1)!.at(-1)!, apply(inTurn(A, B, n), [1, 0.5]));
   }
   all(inTurn([0, -1.5, 1.5, 0], [0.5, 0, 0, 0.5], 3), together([0, -1.5, 1.5, 0], [0.5, 0, 0, 0.5]));
+});
+
+test("complex steps: the two parts of a function are its derivative, and the ellipse has the half axes |a| ± |b|", () => {
+  for (const f of FNS)
+    for (const z of [[0, 0], [1, 0.5], [-0.75, 1.25], [0, -1]] as Pair[])
+      for (const h of [[1, 0], [0, 1], [1, 1]] as Pair[]) {
+        const ab = f.parts(z);
+        if (ab) all([...seen(f, z, h, 1e-6)], [...twoParts(ab[0], ab[1], h)], 1e-4);
+      }
+  assert.deepEqual(FNS.map((f) => f.parts([0, 0]) === null), [false, false, false, true]);
+  all([...seen(FNS[3], [0, 0], [1, 1], 0.01)], [-1, -1]);
+  for (const [a, b] of [[[1.5, 0], [0.5, 0]], [[0, 2], [1, -1]], [[1, 1], [0, 0]]] as [Pair, Pair][]) {
+    const sizes = Array.from({ length: 3600 }, (_, i) => long(twoParts(a, b, at(i / 10))));
+    near(Math.max(...sizes), long(a) + long(b), 1e-5);
+    near(Math.min(...sizes), Math.abs(long(a) - long(b)), 1e-5);
+  }
+});
+
+test("a speed: sums, the way, and the difference if it never falls", () => {
+  const v = [0, 10, 20, 50, 90, 110, 120];
+  for (const n of [1, 2, 3, 6, 12, 60, 360]) near(sums(v, n).upper - sums(v, n).lower, 120 / n);
+  for (const w of [v, [60, 60, 20, 0, 40, 60, 60], [60, -60, 30, 0, -30, 120, 0]]) {
+    const { lower, upper, boxes } = sums(w, 7);
+    assert.ok(lower <= way(w, 60) && way(w, 60) <= upper);
+    boxes.forEach(([lo, hi], i) => {
+      const seenThere = Array.from({ length: 501 }, (_, k) => speedAt(w, (60 * (i + k / 500)) / 7));
+      near(lo, Math.min(...seenThere), 0.1);
+      near(hi, Math.max(...seenThere), 0.1);
+    });
+    for (const t of [5, 23, 60]) near(way(w, t), area((s) => speedAt(w, s) / 60, 0, t), 1e-3);
+  }
+  assert.ok(steady(v) && steady([3, 3, 2]) && !steady([1, 2, 1]));
+});
+
+test("stairs and hills", () => {
+  for (const p of [0.5, 1, 1.3, 2, 3]) {
+    for (const n of [1, 7, 100, 5000]) {
+      let s = 0;
+      for (let k = 1; k <= n; k++) s += k ** -p;
+      near(sumOf(p, n), s, 1e-8);
+      near(areaOf(p, n), area((t) => Math.exp(t) ** (1 - p), 0, Math.log(n)), 1e-3 * Math.max(1, areaOf(p, n)));
+    }
+  }
+  for (const n of [1, 2, 3, 5]) near(peakArea(n), area(peaks, 1, n), 1e-3);
+  for (const k of [1, 2, 9]) near(peaks(k), 1);
+  assert.ok(peakArea(1000) < 1);
+  for (const r of [0.3, 0.8, 1.1]) PROFILES.forEach((p, i) => {
+    const [lo, hi] = onCircle(p, r);
+    if (i === 0) near(lo, hi);
+    else if (!(i === 3 && r < 1)) assert.ok(hi - lo > 1e-6);
+  });
+  [Math.sqrt(Math.PI), 1, 4 / 3, 2].forEach((a, i) => near(area(PROFILES[i].of, -5, 5), a, 2e-3));
+  near(edgeOf(PROFILES[0], Math.exp(-1), 0.7), 1, 1e-6);
+});
+
+test("moving blocks: limits, areas and roofs are what the steps show", () => {
+  for (let a = -2; a <= 2; a += 0.5)
+    for (let b = -2; b <= 1; b += 0.5)
+      for (const goes of [false, true]) {
+        const k = { a, b, goes };
+        const A = (n: number) => n ** (a + b);
+        assert.equal(areas(k), A(1e6) > 1.5 ? Infinity : A(1e6) < 0.5 ? 0 : 1);
+        const late = over(k, 1e6, 0.5) ? 1e6 ** a : 0;
+        assert.equal(limit(k), late > 1.5 ? Infinity : late < 0.5 ? 0 : 1);
+        // The roof over many steps: does its area go on growing, by as much from each power of 4 to the next?
+        const roofTo = (N: number) => {
+          // Cut the line at the ends of all blocks. Between two cuts the roof is level.
+          const cuts = [...new Set(Array.from({ length: N }, (_, i) => block(k, i + 1)).flatMap((o) => [o.from, o.to]))].sort((x, y) => x - y);
+          return cuts.slice(1).reduce((s, x, i) => s + (x - cuts[i]) * roof(k, (x + cuts[i]) / 2, N), 0);
+        };
+        const [r1, r2, r3] = [16, 64, 256].map(roofTo);
+        const grows = (r3 - r2) / Math.max(r2 - r1, 1e-9);
+        assert.equal(roofed(k), r3 - r2 < 1e-9 || grows < 0.8, `${a} ${b} ${goes} ${grows}`);
+      }
+});
+
+test("coins in three orders, and functions that grow over cs", () => {
+  for (const c of [[2, 5, 0, 2, 2, 1, 5, 3, 0, 1], Array(10).fill(3), Array(10).fill(0)]) {
+    near(sorted(c).reduce((s, x) => s + x.value * x.length, 0), total(c));
+    near(layers(c, 5).reduce((s, x) => s + x, 0), total(c));
+    assert.deepEqual([...mixed(c)].sort(), [...c].sort());
+  }
+  for (const g of GROWING)
+    for (const c of [0.5, 0.75, 0.95, 1])
+      for (const n of [1, 2, 3, 4, 10, 40]) {
+        const simple = (x: number) => g.simple.find((s) => x <= s.to)!.value;
+        const from = Math.min(1, g.since(n, c));
+        for (let i = 1; i <= 400; i++) {
+          const x = i / 400;
+          assert.ok(simple(x) <= g.limit(x) + 1e-12 && g.of(n, x) <= g.of(n + 1, x));
+          if (Math.abs(x - from) > 1e-9) assert.equal(g.of(n, x) >= c * simple(x) - 1e-12, x > from, `${g.name} ${n} ${c} ${x}`);
+        }
+        near(g.area(n), area((x) => (x > 0 ? g.of(n, x) : g.of(n, 1e-9)), 0, 1), 0.01);
+        assert.ok(under(g, c, from) <= g.area(n) + 1e-12);
+      }
+});
+
+test("doors, swings and laws", () => {
+  for (const c of [0.2, 1, 2.5]) {
+    const y = (t: number) => doorAt(c, [1, 0.5], t);
+    const d = 1e-3;
+    for (const t of [0.5, 3]) near((y(t + d) - 2 * y(t) + y(t - d)) / d ** 2 + (c * (y(t + d) - y(t - d))) / d + y(t), 0, 1e-4);
+    near(slowest(c), Math.min(...(c < 1 ? [c] : [c - Math.sqrt(c * c - 1), c + Math.sqrt(c * c - 1)])));
+  }
+  for (const w of [0.5, 0.95, 1, 1.4]) {
+    const d = 1e-3;
+    near(pushed(w, 0), 0);
+    for (const t of [1, 20]) near((pushed(w, t + d) - 2 * pushed(w, t) + pushed(w, t - d)) / d ** 2 + pushed(w, t), Math.cos(w * t), 1e-4);
+  }
+  assert.deepEqual([[-2, 1, 1, -2], [0, 1, 0, 0], [2, 0, 0, 2], [0, -1, 1, 0]].map((A) => kinds(A as Four)), [{ kind: "two", l: -1, m: -3 }, { kind: "late", l: 0 }, { kind: "scalar", l: 2 }, { kind: "turn", a: 0, b: 1 }]);
+  assert.ok(keptBy([-2, 1, 1, -2], [1, 1]) && !keptBy([-2, 1, 1, -2], [1, 0]));
+});
+
+test("wheels and real logarithms", () => {
+  assert.deepEqual([[28, 12], [30, 12], [15, 12], [0, 5], [71, 5], [40, 3]].map(([a, k]) => Math.round(looks(a, k))), [-2, 0, 15, 0, -1, 40]);
+  for (const a of [-3, -2, -1, -0.5, 0, 1, 2.5]) for (const b of [-2, 0, 1]) for (const c of [-1, 0, 3]) for (const d of [-2, -1, 1, 3]) {
+    const M: Four = [a, b, c, d];
+    for (const k of [-1, 0, 1]) {
+      const l = law(M, k);
+      const D = a * d - b * c;
+      const [tr, disc] = [a + d, (a + d) ** 2 - 4 * D];
+      const negative = disc >= 0 && (tr - Math.sqrt(disc)) / 2 < 0;
+      const scalar = b === 0 && c === 0 && a === d;
+      assert.equal("B" in l, D > 0 && (!negative || scalar), M.join(" "));
+      if ("B" in l) all([...exp(l.B)], M, 1e-6);
+    }
+  }
+});
+
+test("a better ruler, and a law that is nearly linear", () => {
+  for (const [c, g] of [[10, 1], [2, 1], [0, 3], [7, 0.5]]) {
+    const V = future(c, g);
+    const A = MACHINE(c, g);
+    for (const z of [[1, 0], [0, 1], [2, -1]] as Pair[]) {
+      near(ruler(V, z), area((t) => { const w = apply(exp(times(t, A)), z); return w[0] ** 2 + w[1] ** 2; }, 0, 60), 1e-2 * ruler(V, z));
+      const [u, v] = apply(A, z);
+      near(2 * V.p * z[0] * u + 2 * V.q * (z[0] * v + z[1] * u) + 2 * V.r * z[1] * v, -(z[0] ** 2 + z[1] ** 2));
+    }
+  }
+  all(Object.values(future(10, 1)), [0.5, 2.5, 25.5]);
+  // Starts just inside the border come to rest, and starts just outside run away.
+  for (const [c, g] of [[10, 1], [3, 0.5], [0, 1]]) {
+    const line = border(c, g).filter(([, y]) => Math.abs(y) > 0.02 && Math.abs(y) < 0.6);
+    assert.ok(line.length > 20);
+    for (const [x, y] of line.filter((_, i) => i % 40 === 0)) {
+      assert.equal(nearly(c, g, [x - 0.01, y]).escapes, false);
+      assert.equal(nearly(c, g, [x + 0.01, y], { time: 60 }).escapes, true);
+    }
+  }
 });

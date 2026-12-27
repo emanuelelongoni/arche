@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Never more
+  ask: Functions that are nowhere negative tend to a limit at every point. Why can the limit not have more area than they have?
+  say: From step $k$ on one can be sure of the greatest lower bound of $f_k, f_{k + 1}, \dots$ at each point. These bounds grow to the
+    limit, and for growing functions the integrals follow. Each bound lies under all later functions, so its integral is at most the
+    lower limit of their integrals.
+- part: One roof over all
+  ask: How does one integrable function over all absolute values prevent every loss?
+  say: If $|f_n| \le g$ and $f_n \to f$, then $2g - |f_n - f|$ is nowhere negative and tends to $2g$. By the theorem of Fatou no area
+    can be won. So the integrals of the errors $|f_n - f|$ tend to $0$, since the area under $2g$ is finite and may be subtracted. The
+    three blocks escape because every roof over them has an infinite area.
+- part: The roof over a single function
+  ask: Why can one integrable function not have much of its area on a very small set?
+  say: Cut it off at the height $m$. For a large $m$ little is cut off, because the functions $\min(g, m)$ grow to $g$. What remains
+    is at most $m$, and over a set of the size $\delta$ it has at most the area $m\delta$.
+- part: A knob on the integral
+  ask: When may one find the slope of an integral under the integral sign, and what does one have to put a roof over?
+  say: 'Over the absolute values of the slopes in $t$: one integrable function of $x$ for all $t$ in an open interval. By the mean value
+    theorem it is a roof over the quotients too, for a real function. A roof near the $t$ that one cares about is enough. For $t^3e^{-t^2x}$
+    on $x \ge 0$ there is none near $t = 0$, and there the result is wrong.'

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-three-theorems" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.measure.dominated.moving-block/checks/
 mathematics: dev.ana.measure.dominated.moving-block/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -43,6 +44,10 @@ $$f_k(x),\ f_{k + 1}(x),\ f_{k + 2}(x),\ \dots$$
 
 and let $g_k(x)$ be their [greatest lower bound][^inf]. It is what one can be sure of from now on. If $k$ gets larger, there are fewer values to care for, and so $g_k(x)$ can only grow. Its limit is called the *lower limit* of the values $f_n(x)$, and one writes $\liminf f_n(x)$. If the values have a limit, [it is this one][^lower].
 
+:::aloud
+$\liminf f_n(x)$ | the lim inf of f n of x
+:::
+
 [^inf]: The function $g_k$ is measurable too. It is less than $a$ exactly at the points where one of the $f_n$ with $n \ge k$ is less than $a$. This is a union of a sequence of measurable sets.
 
 [^lower]: The lower limit always exists, though it may be $\infty$. For $0, 1, 0, 1, \dots$ it is $0$, and for the block that goes up it is $0$ at every point.
@@ -69,6 +74,8 @@ No. The area of the limit is at most the lower limit of the areas, and this is a
 What if the functions may be negative? Take the block that goes away with a minus sign. The areas are $-1$, and the area of the limit is $0$. Now something was won! But it is only a debt that disappeared. We shall use this in a moment.
 
 ::drills lost
+
+::live ana-measure/own-block
 
 ## One roof over all
 
@@ -120,6 +127,8 @@ Now the three theorems are together. All functions are measurable and tend to a 
 
 ::drills roof
 
+::live ana-measure/own-block show=roof
+
 ## The roof over a single function
 
 Take even a single function $g \ge 0$ with a finite integral. It may have no bound. Can much of its area stand on a very small set?
@@ -160,6 +169,10 @@ $$\left|\frac{\partial f}{\partial t}(t, x)\right| \le g(x)$$
 for all $t$ in $J$ and all $x$.
 
 Then $F$ has a slope on $J$, and $F'(t) = \int\frac{\partial f}{\partial t}(t, x)\,d\mu(x)$.
+:::
+
+:::aloud
+$\frac{\partial f}{\partial t}(t, x)$ | the partial derivative of f with respect to t, at t, x
 :::
 
 How useful this is one sees at a famous trick. We look for $\int_0^\infty x^n e^{-x}dx$. Put in a knob: $\int_0^\infty e^{-tx}dx = \frac1t$ for $t > 0$. Take slopes on both sides, $n$ times. On the left each slope brings down a factor $-x$, and on the right one gets $\frac{(-1)^n\,n!}{t^{n + 1}}$. With $t = 1$

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-if-one-cuts-the-values" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.measure.monotone.sorted-coins/checks/
 mathematics: dev.ana.measure.monotone.sorted-coins/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -40,6 +41,13 @@ Let a function have finitely many different values $c_1, \dots, c_k \ge 0$, none
 $$\int s\,d\mu = c_1\mu(A_1) + \cdots + c_k\mu(A_k) ,$$
 
 where $0 \cdot \infty = 0$: a height of $0$ gives no area, however long the base.
+
+:::aloud
+$\int s\,d\mu$ | the integral of s, d mu
+$\mu(A_i)$ | mu of A i
+:::
+
+::live ana-measure/purse
 
 ## Only from below
 
@@ -123,6 +131,8 @@ The sets $A_i \cap E_n$ grow to $A_i$, so [their sizes grow][^sets] to $\mu(A_i)
 
 [^sets]: For a growing sequence of measurable sets the size of the union is the limit of the sizes. It is the same theorem for functions that have only the values $0$ and $1$.
 
+::live ana-measure/give-in
+
 :::pause
 Now get the sum back. Let $f$ and $g$ be measurable and not negative.
 +++
@@ -183,6 +193,8 @@ $$\int f\,d\mu = \int_0^\infty\mu(f > t)\,dt ,$$
 
 where $\mu(f > t)$ is the size of the set of all $x$ with $f(x) > t$.
 :::
+
+::live ana-measure/purse show=layers
 
 :::pause
 How would you prove this? Three words are enough: simple, growing, twice.

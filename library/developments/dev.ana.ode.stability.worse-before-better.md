@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-powers-matrix-long-run" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.stability.worse-before-better/checks/
 mathematics: dev.ana.ode.stability.worse-before-better/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -72,6 +73,12 @@ Let $A$ be a complex $n$ by $n$ matrix. The following are equivalent.
 If they hold and $A$ is real, then $P = \int_0^\infty e^{tA^{\mathsf T}}e^{tA}\,dt$ is a symmetric matrix with $x^{\mathsf T}Px > 0$ for all real $x \ne 0$, and $A^{\mathsf T}P + PA = -I$.
 :::
 
+:::aloud
+$\operatorname{Re}\lambda$ | the real part of lambda
+$\|e^{tA}\| \le Ce^{-\alpha t}$ | the norm of e to the t A is at most C times e to the minus alpha t
+$x^{\mathsf T}Px$ | x transpose P x
+:::
+
 The constant $C$ is the price for the beginning. In our machine it must be more than $3$.
 
 The last sentence of the theorem looks like an appendix. It is the best part.
@@ -125,6 +132,8 @@ One need not know the solutions to find $P$. The equation $A^{\mathsf T}P + PA =
 
 ::drills ruler
 
+::live ana-ode/ruler
+
 ## Nearly linear
 
 Why should one want a ruler that always falls, if one already knows that everything dies out? Because no machine is exactly linear. The true law is perhaps
@@ -160,6 +169,8 @@ So $V$ falls at least as fast as $e^{-t/(2c_2)}$, and $|x|$ too, up to a constan
 With the usual length this proof can fail. It may go up for some time, and nobody could say how far the small terms would carry the solution before it comes back. *One finds the right ruler for the simple law and then trusts it for the true one.*
 
 ::drills nearly
+
+::live ana-ode/ruler show=nearly
 
 :::write whole-proof proof | A falling form is enough
 Let $A$ be a real square matrix, and let $P$ be a real symmetric matrix with $x^{\mathsf T}Px > 0$ for all $x \ne 0$ and $A^{\mathsf T}P + PA = -I$. Prove without looking back that every real solution of $x' = Ax$ tends to $0$.

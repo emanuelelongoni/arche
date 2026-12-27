@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: First sort, then add
+  ask: What does one ask of a function if one sorts its values, and what must one know for this?
+  say: On how large a set does each value occur? If there are finitely many values $c_i \ge 0$, on measurable sets $A_i$, the integral
+    is $c_1\mu(A_1) + \cdots + c_k\mu(A_k)$. One needs a size for these sets, and nothing about where the points lie. So also a function
+    that jumps everywhere can have an integral.
+- part: Only from below
+  ask: Why is the integral defined by simple functions under $f$ only, and not also by those over it?
+  say: Because a function without a bound has no simple function over it, and it may still have a finite area, as $\frac1{\sqrt x}$
+    from $0$ to $1$. So the integral of a measurable $f \ge 0$ is the least upper bound of the integrals of the simple functions under
+    it. The price is that $\int(f + g) = \int f + \int g$ needs a proof.
+- part: A sum that does not come by itself
+  ask: Functions $f_n \ge 0$ grow to $f$. Why does the proof give away a factor $c < 1$?
+  say: Take a simple function $s$ under $f$. Perhaps no $f_n$ reaches $s$ at any point. But where $s(x) > 0$ the limit is larger than
+    $c\,s(x)$, so from some step on $f_n(x) \ge c\,s(x)$. The sets where this holds grow to the whole space, and the limit of the integrals
+    is at least $c\int s$, for every $c < 1$.
+- part: Is it the same integral?
+  ask: Why does the new integral agree with the old one where the old one exists?
+  say: Lower and upper sums are the integrals of simple functions under and over $f$. Along finer and finer cuts the lower ones grow,
+    the upper ones fall, and their limits have the same integral. So they differ only on a set of length $0$, and $f$ lies between them.
+- part: Turned by a quarter
+  ask: What does the integral look like if one piles it up in horizontal layers, and what does this give for a count?
+  say: At the height $t$ the layer is as long as the set where $f > t$, so $\int f\,d\mu = \int_0^\infty \mu(f > t)\,dt$ for every measurable
+    $f \ge 0$. For a count with the values $0, 1, 2, \dots$ the average is the sum of the chances that it is at least $1$, at least
+    $2$, at least $3$, and so on.

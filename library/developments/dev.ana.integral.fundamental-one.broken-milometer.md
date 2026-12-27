@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-area-slope-inverse-each" of the inquiry "riemann-integral" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.integral.fundamental-one.broken-milometer/checks/
 mathematics: dev.ana.integral.fundamental-one.broken-milometer/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -35,6 +36,11 @@ If for every $\varepsilon > 0$ there is a cutting for which the two sums differ 
 
 The sign $\int$ is a long S, for *sum*. Behind it stands a height times a small width. We also write $\int_a^b f$. Where $f$ is negative, a box counts as negative, just as driving backwards takes us back. One also puts $\int_a^a f = 0$, and $\int_b^a f = -\int_a^b f$.
 
+:::aloud
+$\int_a^b f(x)\,dx$ | the integral from a to b of f of x, d x
+$\varepsilon$ | epsilon
+:::
+
 :::pause
 The passenger uses minutes, the driver every seventh minute and the traffic lights. Why can the lower sum of the one not be larger than the upper sum of the other?
 +++
@@ -62,6 +68,8 @@ Is this true? Prove it, or find a function for which it fails.
 +++
 Let $f(x) = 1$ if $x$ is a fraction of whole numbers, and $0$ if not. In every piece, however short, there are numbers of both kinds. So every lower sum is $0$ and every upper sum is $1$. The claim is false. (With [another idea of length](/atom/ana.lebesgue.existence) one can define [another integral](/atom/ana.measure.space), and this function has one.)
 :::
+
+::live ana-integral/needle
 
 With the sums one can prove [the rules](/atom/ana.integral.rules) that one expects. The integral of $f + g$ is the sum of the integrals. A larger function has a larger integral, or the same. And if one stops at a point $c$ between $a$ and $b$, the two parts add up: $\int_a^c f + \int_c^b f = \int_a^b f$.
 
@@ -109,6 +117,8 @@ The second part we know: the difference of two such functions has [the slope $0$
 [^level]: [What does the sign of a slope say?](/read/dev.ana.deriv.sign.under-your-feet)
 
 ::drills runs
+
+::live ana-integral/needle show=runs
 
 ## From the slope back to the distance
 

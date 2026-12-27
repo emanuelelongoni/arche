@@ -7,6 +7,7 @@ checks: dev.grp.products.complement.homomorphic-section/checks/
 purpose: >-
   For a reader who knows what a complement is: the same choice of representatives written as a map from the quotient,
   how this turns the search for a complement into equations for a few elements, and a quick reason why there may be none.
+raised: 2026-12-27
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -36,6 +37,11 @@ Let $N$ be a normal subgroup of $G$ and $\pi \colon G \to G/N$ the projection, w
 A *section* of $\pi$ is a map $s \colon G/N \to G$ with $\pi(s(x)) = x$ for every coset $x$. In other words, it chooses from each coset $x$ an element $s(x)$.
 
 It is a *homomorphic section* if moreover $s(xy) = s(x)\,s(y)$ for all cosets $x$ and $y$.
+:::
+
+:::aloud
+$s \colon G/N \to G$ | s from G modulo N to G
+$\pi(s(x)) = x$ | pi of s of x is x
 :::
 
 A section always exists, since one can choose as one likes. (If there are infinitely many cosets and no rule to choose by, this is the axiom of choice.) The question is whether one can choose so that $s$ is a homomorphism.
@@ -86,6 +92,8 @@ Instead of $81$ choices there are three elements to test: $4 \cdot 1 = 4$, $4 \c
   The four cosets of $\lbrace 0, 4, 8 \rbrace$. The filled points form the complement $\lbrace 0, 9, 6, 3 \rbrace$.
 
 The same works for every finite cyclic quotient. If $xN$ generates $G/N$ and has order $m$, then for each element $g$ of the coset $xN$ with $g^m = e$ there is exactly one homomorphic section that sends $xN$ to $g$, and there are no others.
+
+::live grp-cosets/own-points show=carry groups=z12,z8,d4,q8
 
 ::drills one-equation
 
@@ -150,6 +158,8 @@ This is a group: the inverse of $(a, b, c)$ is $(-a, -b, -c + ab)$, and in a pro
 
 Suppose that there were a complement $H$. It is isomorphic to $G/N$, and there one only adds the pairs $(a, b)$, so $H$ is abelian. Since $N$ commutes with everything, $G = NH$ would be abelian too. But $(1, 0, 0)(0, 1, 0) = (1, 1, 1)$, and in the other order the product is $(1, 1, 0)$.
 :::
+
+::live grp-cosets/own-points show=orders groups=z12,q8z,d4z,h27
 
 ## What to take with you
 

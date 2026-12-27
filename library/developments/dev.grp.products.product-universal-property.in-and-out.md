@@ -6,6 +6,7 @@ commission: in-and-out in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows direct products and homomorphisms: how homomorphisms into and out of a product are made from
   homomorphisms of the factors, where a condition is needed, and why the projections determine the product.
+raised: 2026-12-27
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.homs.homomorphism, capability: apply}
@@ -42,6 +43,11 @@ A map into $G \times H$ gives for each element a pair. So it consists of two map
 Let $p_1(g, h) = g$ and $p_2(g, h) = h$ be the projections of $G \times H$ to $G$ and to $H$. For every group $K$ and all homomorphisms $\alpha : K \to G$ and $\beta : K \to H$ there is exactly one homomorphism $\varphi : K \to G \times H$ with $p_1 \circ \varphi = \alpha$ and $p_2 \circ \varphi = \beta$. It is $\varphi(k) = (\alpha(k), \beta(k))$.
 
 This property determines the group $G \times H$ together with its projections, up to an isomorphism that respects the projections.
+:::
+
+:::aloud
+$p_1 \circ \varphi = \alpha$ | p one after phi is alpha
+$\varphi : K \to G \times H$ | phi from K to G times H
 :::
 
 So to count homomorphisms into a product, multiply.
@@ -119,6 +125,8 @@ homomorphisms from $C_m \times C_n$ to $C_k$. For instance there are $4 \cdot 2 
 
 This fails even for the group $C_2 \times C_2$. Send the generator of the first factor to $(1\,2)$ and that of the second to $(1\,3)$, in $S_3$. Write the group with addition, so that these generators are $(1, 0)$ and $(0, 1)$. Their sum $(1, 1)$ has order two. But it would have to go to $(1\,2)(1\,3)$, which has order three. The image of an element of order two has order one or two.
 :::
+
+::live grp-products/joined
 
 ::drills sending
 

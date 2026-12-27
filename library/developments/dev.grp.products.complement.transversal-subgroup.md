@@ -7,6 +7,7 @@ checks: dev.grp.products.complement.transversal-subgroup/checks/
 purpose: >-
   For a reader who knows quotient groups: when the quotient by a normal subgroup can be found again inside the group,
   how this wish leads to the two conditions that define a complement, how to test them, and what a complement gives.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -65,6 +66,11 @@ $$NH = G \qquad \text{and} \qquad N \cap H = \lbrace e \rbrace .$$
 If there is one, one says that $G$ *splits* over $N$. For a complement $H$ one writes $G = N \rtimes H$, and one calls $G$ the *semidirect product* of $N$ and $H$.
 :::
 
+:::aloud
+$G = N \rtimes H$ | G is the semidirect product of N and H
+$\pi \colon G \to G/N$ | pi from G to G modulo N
+:::
+
 :::atom grp.products.complement-is-transversal-subgroup | What the two conditions say
 Let $N$ be a normal subgroup and $H$ a subgroup of $G$.
 
@@ -108,6 +114,8 @@ Let $N$ be a subgroup of index two in $G$. Then $N$ is normal, for its left cose
 :::
 
 For a complement consists of $e$ and one element $x$ outside $N$. Its square $x^2$ can be only $e$ or $x$, and $x^2 = x$ would give $x = e$. Conversely, if $x \notin N$ and $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup, and it has one element in each of the two cosets.
+
+::live grp-cosets/own-points show=carry groups=a3,z4,z6,z8,z12,v4
 
 ::drills index-two
 
@@ -159,6 +167,8 @@ Let $H$ be a complement of $N$ in $G$. The map $nh \mapsto h$ is a homomorphism 
 :::
 
 So our wish has been fulfilled. And all complements of $N$ are isomorphic to one another, because each is isomorphic to $G/N$.
+
+::live grp-products/coords
 
 ::drills another-complement
 

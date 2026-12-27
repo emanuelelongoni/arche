@@ -1,4 +1,5 @@
-import { D4, D6, Q8, S3, S4, A4, all, at, clock, generated, inverse, leftCosets, meet, rightCosets, size, subgroups, type Group } from "./groups.ts";
+import { D4, D6, Q8, S3, S4, A4, all, at, clock, generated, inverse, leftCosets, meet, rightCosets, size, subgroups, upTo, type Group } from "./groups.ts";
+import { MAPS, TRIPLES } from "../grp-products/builds.ts";
 
 // One point chosen in every left coset of a subgroup.
 
@@ -26,7 +27,16 @@ export const SETTINGS: Record<string, Setting> = {
   q8z: make(Q8, "{1, −1} in Q₈", "−1", "1,i,j,k"),
   v4: make(A4, "V in A₄", "(1 2)(3 4),(1 3)(2 4)", "e,(1 2 3),(1 2 4)"),
   v4s: make(S4, "V in S₄", "(1 2)(3 4),(1 3)(2 4)", "e,(1 2),(1 3),(1 4),(1 2 3),(1 2 4)"),
+  z10: make(clock(10), "the even positions of a dial with 10", "2", "0,3"),
+  maps: { g: MAPS, name: "the shifts among the maps az + b modulo 7", h: upTo(7), points: [0, 8, 14] },
+  h27: { g: TRIPLES, name: "the triples 00c modulo 3", h: [0, 1, 2], points: upTo(9).map((i) => 3 * i) },
 };
+/** The error of the choice s at two cosets, given by their points: the f in H with s(x)s(y) = f · s(xy). For a normal H. */
+export function slip(s: Setting, points: number[], a: number, b: number): [number, number] {
+  const p = s.g.t[a][b];
+  const [t] = named(s, points, p);
+  return [s.g.t[p][inverse(s.g, t)], t];
+}
 
 export const cosetsOf = ({ g, h }: Setting) => leftCosets(g, h);
 /** The point t and the h with x = th. */

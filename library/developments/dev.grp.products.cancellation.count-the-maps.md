@@ -6,6 +6,7 @@ commission: cancelling in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows homomorphisms into a product and the first isomorphism theorem: why a common factor can be
   cancelled for finite groups, how numbers of homomorphisms determine a finite group, and why both fail in general.
+raised: 2026-12-27
 assumes:
   - {atom: grp.products.product-universal-property, capability: apply}
   - {atom: grp.homs.first-isomorphism, capability: apply}
@@ -35,6 +36,12 @@ So how can $A$ be recovered from the product, if one cannot see where it lies?
 ## Turn groups into numbers
 
 A homomorphism from a group $L$ into $A \times G$ is a pair of homomorphisms, one into $A$ and one into $G$. If all groups are finite, the number of homomorphisms is finite too. Write $\hom(L, G)$ for the number of homomorphisms from $L$ to $G$. Then
+
+:::aloud
+$\hom(L, G)$ | the number of homomorphisms from L to G
+$\operatorname{inj}(L, G)$ | the number of injective ones
+$A \cong B$ | A is isomorphic to B
+:::
 
 $$\hom(L, A \times G) = \hom(L, A) \cdot \hom(L, G) .$$
 
@@ -96,6 +103,8 @@ everything on the right is the same for $T = G$ and for $T = H$, the first numbe
 
 Now take $L = G$ and $L = H$ as above.
 :::
+
+::live grp-products/hom-counts
 
 ::drills sorting
 

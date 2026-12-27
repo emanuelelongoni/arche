@@ -1,0 +1,32 @@
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.choose + .switches {
+  margin-top: 22px;
+}
+.switches > button {
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-3);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.switches > [aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+  box-shadow: none;
+}
+.switches > i {
+  font-size: 1.4em;
+  color: var(--ink-3);
+}

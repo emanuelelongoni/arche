@@ -94,7 +94,7 @@ export default function Residues({ show = "answers", m: m0 = 4, n: n0 = 6, x: x0
               </p>
             </>
           )}
-          <div className="duo__say" aria-live="polite" style={{ "--say": show === "wheels" ? "8.5em" : "12.5em" } as CSSProperties}>
+          <div className="duo__say" aria-live="polite" style={{ "--say": show === "wheels" ? "9em" : "12.5em" } as CSSProperties}>
             {show === "wheels" ? (
               <>
                 <p className="big">{x === 0 ? "Both marks are on top." : x < l ? `After ${x === 1 ? "one step" : `${x} steps`}: ${a} and ${b}.` : `After ${l} steps both marks are on top again.`}</p>

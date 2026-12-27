@@ -2,14 +2,14 @@
 
 import { useState, type CSSProperties } from "react";
 import { Choose, kept } from "../kit";
-import { meet, products, rightCosets, same, size, type Group } from "./groups";
+import { meet, order, products, rightCosets, same, size, type Group } from "./groups";
 import { El, Pieces } from "./parts";
 import { SETTINGS, bothSides, carried, change, choices, complements, cosetsOf, named, type Setting } from "./points";
 import { and, beside, count, list, sup, tight } from "./said";
-import "./own-points.css";
+
 
 /** The points that the reader has chosen, one in each left coset of H, for each group that was looked at. */
-const own = kept<{ now: string | null; points: Record<string, number[]> }>({ now: null, points: {} });
+export const own = kept<{ now: string | null; points: Record<string, number[]> }>({ now: null, points: {} });
 
 const written = (g: Group, t: number, h: number) => (g.sum ? `${g.names[t]} + ${g.names[h]}` : beside(g, t, h));
 /** How many ways there are to choose, as a power. */
@@ -75,8 +75,35 @@ function Sides({ s, points }: { s: Setting; points: number[] }) {
   );
 }
 
-/** A group cut into the left cosets of H, with one point chosen in each. What the points do: they name all elements (`names`), something is carried in their products (`carry`), they may serve for the right cosets too (`sides`). */
-export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"] }: { show?: "names" | "carry" | "sides"; groups?: string | string[] }) {
+/** The order of the coset of x in the quotient, for a normal H. */
+const above = ({ g, h }: Setting, x: number) => {
+  let [k, p] = [1, x];
+  while (!h.includes(p)) [k, p] = [k + 1, g.t[p][x]];
+  return k;
+};
+function Orders({ s, last }: { s: Setting; last: number }) {
+  const { g } = s;
+  const passes = (c: number[]) => c.some((x) => order(g, x) === above(s, x));
+  const cosets = cosetsOf(s);
+  const coset = cosets.find((c) => c.includes(last))!;
+  const bad = cosets.filter((c) => !passes(c));
+  const best = complements(s);
+  const orders = [...new Set(coset.map((x) => order(g, x)))].sort((a, b) => a - b);
+  return (
+    <>
+      <p className="big">{bad.length ? (bad.length === 1 ? "One coset does not pass the test." : `${bad.length} cosets do not pass the test.`) : "Every coset passes the test."}</p>
+      <p>
+        The coset {`{${list(g, coset, 7)}}`} has order {above(s, last)}, and its elements have {orders.length === 1 ? `order ${orders[0]}` : `the orders ${and(orders)}`}. {passes(coset) ? "So it passes." : "So it does not pass."}
+      </p>
+      <p>
+        {bad.length ? "One such coset is enough: H has no complement." : best.length === 0 ? "And yet H has no complement. The test can show that there is none, but not that there is one." : best.length === 1 ? "Here H has one complement." : `Here H has ${best.length} complements.`}
+      </p>
+    </>
+  );
+}
+
+/** A group cut into the left cosets of H, with one point chosen in each. What the points do: they name all elements (`names`), something is carried in their products (`carry`), they may serve for the right cosets too (`sides`). Or the orders of all elements, beside those of their cosets (`orders`). */
+export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"] }: { show?: "names" | "carry" | "sides" | "orders"; groups?: string | string[] }) {
   const { now, points: kept_ } = own.use();
   const offered = [groups].flat();
   const [last, setLast] = useState<Record<string, number>>({});
@@ -87,7 +114,9 @@ export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"
   const points = kept_[key] ?? s.points;
   const put = (p: number[]) => own.set({ now: key, points: { ...kept_, [key]: p } });
   const best = show === "carry" ? complements(s) : [];
-  const mark = (x: number) => (
+  const mark = (x: number) => show === "orders" ? (
+    <El key={x} g={g} x={x} look={order(g, x) === above(s, x) ? "on" : undefined} ring={x === (last[key] ?? points[1])} pressed={x === (last[key] ?? points[1])} under={order(g, x)} on={() => setLast({ ...last, [key]: x })} />
+  ) : (
     <El
       key={x}
       g={g}
@@ -107,7 +136,7 @@ export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"
       <Choose names={offered.map((k) => SETTINGS[k].name)} at={offered.indexOf(key)} on={(i) => own.set({ now: offered[i] })} label="The subgroup H and the group" />
       <div className="duo">
         <div>
-          <Pieces all={cosetsOf(s)} label="The left cosets of H" under={`Each frame is a left coset of H = {${list(g, h, 6)}}. Touch an element to make it the point of its coset${show === "names" ? ". Below each element stands what is still missing, seen from the point" : ""}.`}>
+          <Pieces all={cosetsOf(s)} label="The left cosets of H" under={show === "orders" ? `Each frame is a coset of H = {${list(g, h, 6)}}. Below each element stands its order. It is green if its coset has the same order. Touch an element to look at its coset.` : `Each frame is a left coset of H = {${list(g, h, 6)}}. Touch an element to make it the point of its coset${show === "names" ? ". Below each element stands what is still missing, seen from the point" : ""}.`}>
             {mark}
           </Pieces>
           {show === "sides" && (
@@ -151,7 +180,7 @@ export default function OwnPoints({ show = "names", groups = ["s3", "z12", "d4z"
           )}
           {show === "carry" && <p className="lab ckey points__key">In the table: the point of each product. What is carried stands below it, on yellow.</p>}
           <div className="duo__say" aria-live="polite" style={{ "--say": show === "sides" ? "11em" : "13em" } as CSSProperties}>
-            {show === "names" ? <Names s={s} points={points} last={last[key] ?? points[1]} /> : show === "carry" ? <Carry s={s} points={points} /> : <Sides s={s} points={points} />}
+            {show === "names" ? <Names s={s} points={points} last={last[key] ?? points[1]} /> : show === "carry" ? <Carry s={s} points={points} /> : show === "sides" ? <Sides s={s} points={points} /> : <Orders s={s} last={last[key] ?? points[1]} />}
           </div>
         </div>
       </div>

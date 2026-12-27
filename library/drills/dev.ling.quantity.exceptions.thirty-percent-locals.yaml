@@ -3,7 +3,7 @@ piles:
 - name: both
   title: One side, or both?
   show: 2
-  place: after the sentence that a conservative word and its reverse are never both conservative
+  place: after the sentence that a conservative word and its reverse are never both conservative, unless they say the same
   note: '*Exchange the two nouns.* If the sentence no longer says the same, the word keeps to one side at most. If it still
     does, this is not enough: "as many as" can be exchanged too, and it keeps to neither side.'
   items:
@@ -38,10 +38,10 @@ piles:
       say the same if $A$ and $B$ are exchanged. For "all but three" and "most" one has to know how many elements of $A$
       lie outside $B$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
-      declaration: Arche.Drills.Items.ThirtyPercentLocals.symmetric
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals2/Relations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Relations.symmetric
+      scope: "Both invariances for at least three and no. Four-element witnesses against all but three and most."
   - id: dev.ling.quantity.exceptions.thirty-percent-locals/reverse-fails
     marks:
       purpose: keeps-to-both
@@ -60,10 +60,10 @@ piles:
     explanation: No. If both $Q$ and its reverse were conservative, the value of $Q(A,B)$ would depend only on $A\cap B$.
       This is the same set as $B\cap A$, so $Q(A,B)$ and $Q(B,A)$ would have the same value.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
-      declaration: Arche.Drills.Items.ThirtyPercentLocals.reverse_fails
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals2/Relations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Relations.reverse_fails
+      scope: "Both directions force the common intersection value, excluding asymmetry on any pair."
 - name: moves
   title: What does it show?
   show: 2
@@ -95,10 +95,10 @@ piles:
     explanation: $20$ of $200$ is $10$ percent, and $20$ of $50$ is $40$ percent. With $30$ new members the choir has $80$,
       and $20$ of $80$ is $25$ percent. The first number has not changed, because who else sings does not matter for it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
-      declaration: Arche.Drills.Items.ThirtyPercentLocals.of_what
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals2/Choir.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Choir.certificate
+      scope: "Exact 10, 40 and 25 percent on finite sets. The enlarged choir has 80 members and the original student intersection is unchanged."
   - id: dev.ling.quantity.exceptions.thirty-percent-locals/saving-the-claim
     marks:
       purpose: defend-without-circle
@@ -127,7 +127,7 @@ piles:
       The other three give reasons that one can check without knowing whether the word is conservative. They may be wrong,
       but then one can find that out.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
-      declaration: Arche.Drills.Items.ThirtyPercentLocals.saving_the_claim
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals2/Argument.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Argument.certificate
+      scope: "The logical form of the four answers, after a translation by hand. The second is equivalent to the claim itself; the other three do not mention conservativity. Whether the grammatical observations are true, or support the claim, is not checked."

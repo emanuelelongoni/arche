@@ -1,0 +1,27 @@
+id: ana.quantum.parity
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Odd or even costs half of the questions
+gist: Half as many questions as bits, rounded up, decide with certainty whether the number of ones is odd. With
+  fewer one is right with a mean probability of exactly one half.
+body: |-
+  Let $n\ge1$, and let $\pi(x)\in\{0,1\}$ be the sum of the bits of $x\in\{0,1\}^n$ modulo $2$.
+
+  (a) There is a method with $\bigl\lceil\frac n2\bigr\rceil$ questions that always gives $\pi(x)$.
+
+  (b) Take a method with $T$ questions and with the outcomes $0$ and $1$. If $2T<n$, the mean over all $2^n$ inputs of the probability that the outcome is $\pi(x)$ is exactly $\frac12$.
+
+  (c) The same holds for an ordinary method, also with coins, that asks for at most $n-1$ bits and gives $0$ or $1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Methods with questions, ordinary methods with coins, and the idle place.
+relations:
+- relation: contrasts-with
+  target: ana.quantum.grover
+  reason: There the number of questions falls to about its root, here only to one half.

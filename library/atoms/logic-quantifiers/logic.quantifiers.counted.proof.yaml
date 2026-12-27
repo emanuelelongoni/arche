@@ -3,7 +3,8 @@ kind: proof
 cluster: logic-quantifiers
 status: draft
 title: Give each element a place
-gist: A pair of subsets is a choice of a region for every element, and a relation is a choice of yes or no for every pair.
+gist: A pair of subsets is a choice of a region for every element, and a relation is a choice of yes or no for every
+  pair.
 body: |-
   *Step 1.* There are $4^n$ pairs of subsets of $E$. To give a pair $(A,B)$ is to say of each element whether it lies in $A\setminus B$, $A\cap B$, $B\setminus A$ or outside both. These are four possibilities for each of $n$ elements, chosen independently.
 
@@ -40,3 +41,8 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers1/Counted.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers1.Counted.counted
+  scope: For all finite universes, counts pairs by four membership patterns, disjoint pairs by three, then all and
+    conservative relations by independent truth values. Includes both numerical examples.

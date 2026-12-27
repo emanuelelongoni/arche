@@ -36,10 +36,10 @@ piles:
     explanation: The sentence is true exactly if there is no fish that swims. The other three kinds of things can be there
       in any number, and the answer stays the same.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoSwims.lean
-      declaration: Arche.Drills.Items.WhoSwims.only_region
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims2/Animals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Animals.only_region
+      scope: "Among all four regions only changing the presence of swimming fish can change the verdict. For any nonempty pool of possible animals, adding just one swimming fish can do so."
   - id: dev.ling.quantity.every.who-swims/two-ponds
     marks:
       purpose: where-to-look
@@ -64,10 +64,10 @@ piles:
       so $17$ of the $20$ ducks have to go. For "most fish swim" the ducks do not matter: now it is $4$ against $3$, and
       with one fish less it is $3$ against $4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoSwims.lean
-      declaration: Arche.Drills.Items.WhoSwims.two_ponds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Counts.two_ponds
+      scope: "Proves both minima, seventeen and one, for the stated population of four swimming fish among seven fish and twenty swimming ducks as all other swimmers."
 - name: test
   title: Does it pass?
   show: 3
@@ -109,10 +109,10 @@ piles:
       but $A$ and $A\cap B=\varnothing$ do not. The fourth is true for $A=\varnothing$ and $B=E$, and with $A\cap B=\varnothing$
       in the place of $B$ it is false.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoSwims.lean
-      declaration: Arche.Drills.Items.WhoSwims.which_pass
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims2/Pass.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Pass.which_pass
+      scope: "All four classifications on any finite universe of size at least two, including both explicit witnesses and the weak half threshold."
   - id: dev.ling.quantity.every.who-swims/same-verdict
     marks:
       purpose: inside-decides
@@ -146,10 +146,10 @@ piles:
       the fourth the sets are exchanged. If $Q$ says no more than that $A$ is $\{1,2,3\}$, which is conservative, the third
       and the fourth are false.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoSwims.lean
-      declaration: Arche.Drills.Items.WhoSwims.same_verdict
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims2/Verdict.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Verdict.same_verdict
+      scope: "For the six labelled elements both required values hold for every eligible relation. The stated first-set test gives a simultaneous counterexample to the other two."
   - id: dev.ling.quantity.every.who-swims/one-agreement
     marks:
       purpose: one-case-is-not-enough
@@ -167,7 +167,7 @@ piles:
     explanation: 'Yes, but from the first sentence alone: it says just this. The second is true in every situation and tells
       us nothing. That the two agree here does not mean that they always agree.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoSwims.lean
-      declaration: Arche.Drills.Items.WhoSwims.one_agreement
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims2/Only.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Only.one_agreement
+      scope: "The first premise alone excludes all other swimmers. The second always holds, and agreement can fail in every nonempty universe."

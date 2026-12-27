@@ -1,0 +1,19 @@
+id: ana.quantum.search-unknown
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Search without knowing how many there are
+gist: Turn a random number of times. Then the chance of success is at least a quarter, if some but not all places
+  are marked.
+body: |-
+  (Boyer, Brassard, Høyer, Tapp) Let $N$, $M$, $\theta$, $O$, $D$ and $s$ be as in [[ana.quantum.grover]]. So $0<|M|<N$. Let $m\ge1$, and let $r$ be chosen by chance from $0,1,\ldots,m-1$, each with probability $\frac1m$. If $(DO)^rs$ is measured in the basis $(e_x)$, the outcome is in $M$ with the probability
+  $$\frac12-\frac{\sin4m\theta}{4m\sin2\theta}.$$
+  For $m\ge\frac1{\sin2\theta}$ this is at least $\frac14$. The number $m=\bigl\lceil\frac N{2\sqrt{N-1}}\bigr\rceil$ has this property for every $M$ with $0<|M|<N$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.grover
+  capability: read
+  reason: The probability of success after $r$ turns, and the angle $\theta$.

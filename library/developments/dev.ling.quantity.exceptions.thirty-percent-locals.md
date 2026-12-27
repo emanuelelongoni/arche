@@ -70,7 +70,7 @@ One can also defend a weaker claim. If the sentence really means what Westerstå
 :::pause
 If a relation may keep to its first set or to its second, does the weaker claim still exclude anything? Think of "there are exactly as many $A$ as $B$".
 +++
-Yes. To compare the numbers one has to see all of $A$ and all of $B$, so this relation keeps to neither. For an example, let $A$ and $B$ have one element each and nothing in common. The numbers are equal. But $A \cap B$ is empty, and its number is not equal to that of $A$, nor to that of $B$.
+Yes. The relation "there are exactly as many" keeps to neither set, since what lies in $A$ alone counts, and so does what lies in $B$ alone. For an example, let $A$ and $B$ have one element each and nothing in common. The numbers are equal. But $A \cap B$ is empty, and its number is not equal to that of $A$, nor to that of $B$.
 :::
 
 And what about a word that keeps to both? Call the *reverse* of $Q$ the relation that says about $(A, B)$ what $Q$ says about $(B, A)$. "Only" is the reverse of "every". That $Q$ keeps to its second set means that its reverse is conservative.

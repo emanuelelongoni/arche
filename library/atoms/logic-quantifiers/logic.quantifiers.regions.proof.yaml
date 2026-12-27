@@ -3,7 +3,8 @@ kind: proof
 cluster: logic-quantifiers
 status: draft
 title: Forget what lies outside
-gist: The pair of the two regions inside the first set carries the same information as the first set and the common part.
+gist: The pair of the two regions inside the first set carries the same information as the first set and the common
+  part.
 body: |-
   *Step 1.* (a) implies (b). Let $A\cap B=A\cap B'$. By (a), $Q(A,B)$ has the value of $Q(A,A\cap B)=Q(A,A\cap B')$, and this is the value of $Q(A,B')$.
 
@@ -34,3 +35,8 @@ steps:
 - id: s4
   title: No choice for R
   output: There is only one such $R$.
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers1/Regions.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers1.Regions.regions
+  scope: On arbitrary sets, both equivalences, existence and uniqueness of the disjoint-pair map, and conservativity
+    of every such representation. Shared proves the inverse by evaluating at the union and second region.

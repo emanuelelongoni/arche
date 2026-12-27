@@ -89,9 +89,8 @@ references:
 - grp.zoo.two-by-two-normal-form
 annotations:
   uses_note:
-  - '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
-    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
-    [[grp.solvable.derived-subgroup]].'
+  - '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]], [[grp.zoo.s4-subgroups]],
+    [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct, case by case.
 requires:
@@ -101,3 +100,9 @@ requires:
 - atom: grp.zoo.gl2-f3-acts-on-four-lines
   capability: apply
   reason: The four-line action controls subgroups containing the scalar kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooMatrixGroupsOverSmallFields1/General.lean
+  declaration: Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.General.certificate
+  scope: All eight class rows, centre, derived group and determinant quotient, five normal subgroups, and all 55
+    subgroups by order and containment of minus I. Uses the four-line map, the S4 census and signed lifts of generators.
+    General.preimage checks the corrected cyclic preimage.

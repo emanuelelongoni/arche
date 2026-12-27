@@ -153,19 +153,18 @@ theorem reach :
     obtain ⟨a,ha,ua⟩ := shoulder (p := p) (b := 0) (by linarith) (by rw [hp,cos_zero]; norm_num)
     refine ⟨(a,0), ⟨ha.1,⟨le_rfl, by positivity⟩,ha.2⟩, ?_⟩
     rintro ⟨x,y⟩ h
-    have hzero : (0:ℝ) ∈ turn := ⟨le_rfl, mul_pos two_pos pi_pos⟩
-    have hsol : sol p (a,0) := ⟨ha.1, hzero, ha.2⟩
-    refine ⟨(a,0), hsol, ?_⟩
+    have hh := needed (p := p) (x := (x,y)) h
+    change len p ^ 2 = 2 + 2*cos y at hh
     rw [hp] at hh
     have hy : y = 0 := by
-      rcases elbow h.2.1 ⟨le_rfl,pi_pos.le⟩ (by rw [cos_zero]; linarith) with e | e
+      rcases elbow (b := y) (c := 0) h.2.1 ⟨le_rfl,pi_pos.le⟩ (by rw [cos_zero]; linarith) with e | e
       · exact e
       · have ht : y < 2*π := h.2.1.2
         linarith
     subst y
     exact Prod.ext (ua x ⟨h.1,h.2.2⟩) rfl
   · rintro p hp ⟨x,h⟩
-    nlinarith [needed h,cos_le_one x.2]
+    nlinarith [needed (p := p) (x := x) h,cos_le_one x.2]
   · intro a b hb
     constructor
     · intro hz

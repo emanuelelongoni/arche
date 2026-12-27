@@ -5,7 +5,7 @@ import { Choose } from "../kit";
 import { dec } from "../numbers";
 import { BallHeap } from "./ball-heap";
 import { moved, own } from "./own";
-import { BEHIND, MEAN, SELF, crowded, row, score, total } from "./sphere";
+import { BEHIND, MEAN, SELF, pairs, row, score, total } from "./sphere";
 
 const X = (t: number) => 20 + (t + 1) * 230;
 const Y = (v: number) => 268 - v * 0.7;
@@ -25,7 +25,7 @@ export default function Scores() {
   const points = many ? thirteen : moved(far);
   const i = Math.min(chosen, points.length - 1);
   const r = row(points, i);
-  const fits = !crowded(points)[i];
+  const fits = !pairs(points);
   const c = points.map((p) => p[0] * points[i][0] + p[1] * points[i][1] + p[2] * points[i][2]);
   const all = total(points);
   const least = MEAN * points.length ** 2;
@@ -47,8 +47,11 @@ export default function Scores() {
               {t === 0.5 ? "½" : dec(t, 0)}
             </text>
           ))}
-          <text x={X(0.7)} y={42} style={{ textAnchor: "end" }}>
-            up to {SELF}
+          <text x={X(0.7)} y={36} style={{ textAnchor: "end" }}>
+            up to {SELF} at 1
+          </text>
+          <text x={X(-1) + 8} y={36} data-start="">
+            behind
           </text>
         </svg>
       </div>
@@ -57,7 +60,7 @@ export default function Scores() {
           {SELF} for itself, {r.count ? `${whole(r.behind)} from the ${r.count === 1 ? "ball" : `${r.count} balls`} behind it` : "nothing from behind"}, {whole(Math.round(r.all) - SELF - Math.round(r.behind))} from the rest: {whole(r.all)}.
         </p>
         <p>
-          {fits ? `The chosen ball overlaps no other, so it cannot reach ${MEAN * 13}.` : `The chosen ball overlaps another one. Nothing forbids it to reach ${MEAN * 13}.`} All {points.length} rows together make {whole(all)}. Whatever the places, they make at least {MEAN} · {points.length}² = {least}. Choose another ball in front, or turn the whole.
+          {fits ? `No two balls overlap, so no row reaches ${MEAN * 13}.` : `Some balls overlap, so a row may well reach ${MEAN * 13}.`} All {points.length} rows together make {whole(all)}. Whatever the places, they make at least {MEAN} · {points.length}² = {least}. Choose another ball in front, or turn the whole.
         </p>
       </div>
     </>

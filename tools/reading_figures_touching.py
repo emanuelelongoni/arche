@@ -46,7 +46,7 @@ with Fig("cap", 216) as f:
     f.line(*c, *top)
     f.path(f"M{n1(p[0])} {n1(p[1])}A{r} {r} 0 0 0 {n1(q[0])} {n1(q[1])}", "l", ' style="stroke-width:3.4"')
     f.dot(*c, "a", 4); f.dot(*top, "b", 4)
-    f.text(c[0] + 13, c[1] - 26, "30°", "start", 13)
+    f.text(c[0] + 32, c[1] - 22, "30°", "start", 13)
 
 # The polynomial that gives thirteen, scaled so that its highest value on the left can be seen.
 with Fig("thirteen", 158) as f:
@@ -57,7 +57,7 @@ with Fig("thirteen", 158) as f:
     curve(f, fun, -1, stop, X, Y)
     for t, s, dy in ((-8 / 9, "−8/9", -9), (-1 / 3, "−1/3", -9), (.5, "1/2", -9)):
         f.dot(X(t), Y(0), "a", 4)
-        f.text(X(t) - (6 if t == .5 else 0), Y(0) + dy, s, size=13)
+        f.text(X(t) + (14 if t == .5 else 0), Y(0) + (17 if t == .5 else dy), s, size=13)
     low = min(fun(-1 + i / 500) for i in range(750))
     assert Y(low) < 156 and all(fun(-1 + i / 500) <= 1e-9 for i in range(751))
 

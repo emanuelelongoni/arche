@@ -20,7 +20,7 @@ function Loosen() {
       <BallHeap points={points} kinds={points.map(() => "outer")} view={view} turn={turn} label={`Twelve balls round one; the smallest angle is ${dec(angle, 1)} degrees`} />
       <div className="duo__say" aria-live="polite" style={say("13em")}>
         <p>
-          Move them all at once: <Scrub value={far} min={0} max={100} step={4} px={9} label="How far the balls have moved" show={(v) => `${v} of 100`} on={(v) => own.set({ far: v })} />
+          Pull the number to roll them all at once: <Scrub value={far} min={0} max={100} step={4} px={9} label="How far the balls have moved" show={(v) => `${v} of 100`} on={(v) => own.set({ far: v })} />
         </p>
         <p className="big">The smallest angle is {dec(angle, 1)}°.</p>
         <p>
@@ -49,7 +49,7 @@ function Thirteen() {
         <div className="duo__say" aria-live="polite" style={say("10em")}>
           <p className="big">The smallest angle is {dec(angle, 1)}°.</p>
           <p>
-            {many === 1 ? "One pair of balls overlaps" : `${many} pairs of balls overlap`}. The balls that do are coloured. Pull a ball that is in front, or pull beside the balls to see the other side.
+            {many === 1 ? "One pair of balls overlaps" : `${many} pairs of balls overlap`}. The balls that do are coloured. Pull a ball that is in front until it is free, or pull beside the balls to see the other side.
           </p>
         </div>
       </div>

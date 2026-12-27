@@ -36,8 +36,8 @@ references:
 - grp.zoo.a4-elements-and-classes
 annotations:
   uses_note:
-  - '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
-    and the counting part of the listing proof.'
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]], and the
+    counting part of the listing proof.'
   packaging:
   - Contradiction.
 requires:
@@ -47,3 +47,8 @@ requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: An order-six subgroup would be normal and hence such a union.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooAlternatingGroupA42/Orders.lean
+  declaration: Arche.Lessons.Astra.ZooAlternatingGroupA42.Orders.noSix
+  scope: Excludes order six by index-two normality and the possible sums of conjugacy class sizes containing the
+    identity.

@@ -1,0 +1,24 @@
+id: x.ana.quantum.all-ones
+kind: problem
+cluster: ana-quantum
+status: draft
+title: Are all bits one?
+gist: For certainty at least half as many questions as bits are needed. For a small error the root is enough.
+body: |-
+  Let $n\ge2$. For a table $x\in\{0,1\}^n$ one wants to know whether all $n$ bits are $1$.
+
+  (a) Show that a method with $T$ questions that is always right has $T\ge\frac n2$.
+
+  (b) Let $m=\bigl\lceil\frac n{2\sqrt{n-1}}\bigr\rceil$ and $k\ge1$. Now coins are allowed, and one may measure and ask again several times. Find such a method with at most $km$ questions that is always right if all bits are $1$, and that errs with probability at most $\bigl(\frac34\bigr)^k$ if some bit is $0$. *Hint:* look for a zero. What happens if all bits are $0$?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: ana.quantum.polynomials
+  capability: apply
+- atom: ana.quantum.search-unknown
+  capability: apply
+cue: hinted
+difficulty:
+- idea

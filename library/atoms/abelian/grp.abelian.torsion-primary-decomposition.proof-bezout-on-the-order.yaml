@@ -73,8 +73,14 @@ requires:
   reason: Powers killing an element isolate its primary components according to their respective orders.
 - atom: grp.abelian.divisible-closure
   capability: apply
-  reason: A sum is divisible precisely when each summand is divisible, and a primary group need only be
-    divisible by its own prime.
+  reason: A sum is divisible precisely when each summand is divisible, and a primary group need only be divisible
+    by its own prime.
 - atom: grp.abelian.torsion-subgroup-properties
   capability: apply
   reason: Torsion elements form a subgroup in which roots of torsion elements still have finite order.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianDivisible2/Primary.lean
+  declaration: Arche.Lessons.Astra.AbelianDivisible2.Primary.certificate
+  scope: For any abelian torsion group proves the primary assembly bijective by Bézout, identifies each coordinate
+    as an integer multiple and establishes the subgroup decomposition, divisibility criteria and divisibility of
+    torsion in any divisible group.

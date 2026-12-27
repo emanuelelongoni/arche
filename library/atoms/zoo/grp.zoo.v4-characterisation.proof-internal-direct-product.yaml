@@ -34,11 +34,14 @@ references:
 - grp.products.internal-direct-product
 annotations:
   uses_note:
-  - '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.product-formula]],
-    [[grp.products.internal-direct-product]].'
+  - '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: Combines two complementary order-two subgroups as the two factors.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooKleinFourAndElementaryAbelian1/Character.lean
+  declaration: Arche.Lessons.Astra.ZooKleinFourAndElementaryAbelian1.Character.internalProduct
+  scope: Order four dichotomy via two complementary order-two subgroups, including exclusion of simultaneous isomorphisms.

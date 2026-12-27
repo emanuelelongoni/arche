@@ -466,6 +466,7 @@ import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Larger
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.MatrixSize
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Modulo
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Resultant
+import Arche.Lessons.Astra.ClaimsDevSetNumbersUniqueThreeBooks1.Squares
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Triples

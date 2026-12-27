@@ -6,6 +6,7 @@ commission: the reading "what-two-free-bases-leave" of the inquiry "rank" in doc
 checks: dev.lin.rank.normal.sixteen-matrices/checks/
 mathematics: dev.lin.rank.normal.sixteen-matrices/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

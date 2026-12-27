@@ -6,6 +6,7 @@ commission: the reading "matrix-two-bases" of the inquiry "basis" in docs/propos
 checks: dev.lin.bases.matrix.two-tables/checks/
 mathematics: dev.lin.bases.matrix.two-tables/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

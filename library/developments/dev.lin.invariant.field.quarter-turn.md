@@ -6,6 +6,7 @@ commission: the reading "what-eigenvalue-depend-on" of the inquiry "invariant" i
 checks: dev.lin.invariant.field.quarter-turn/checks/
 mathematics: dev.lin.invariant.field.quarter-turn/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

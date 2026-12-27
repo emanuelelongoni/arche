@@ -6,6 +6,7 @@ commission: the reading "which-basis-measures-basis" of the inquiry "dual" in do
 checks: dev.lin.dual.basis.three-heights/checks/
 mathematics: dev.lin.dual.basis.three-heights/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

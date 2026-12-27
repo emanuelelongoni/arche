@@ -4,6 +4,7 @@ title: Why does every road lead to the same reduced matrix?
 status: draft
 mathematics: dev.lin.pivot.unique.same-form/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 commission: same-form in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why the result does not depend on the steps, because it can be

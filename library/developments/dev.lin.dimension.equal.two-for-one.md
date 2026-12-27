@@ -6,6 +6,7 @@ commission: the reading "what-equal-dimension-buy" of the inquiry "dimension" in
 checks: dev.lin.dimension.equal.two-for-one/checks/
 mathematics: dev.lin.dimension.equal.two-for-one/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

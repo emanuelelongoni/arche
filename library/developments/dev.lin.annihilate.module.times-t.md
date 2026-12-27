@@ -6,6 +6,7 @@ commission: the reading "what-if-polynomials-scalars" of the inquiry "annihilate
 checks: dev.lin.annihilate.module.times-t/checks/
 mathematics: dev.lin.annihilate.module.times-t/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

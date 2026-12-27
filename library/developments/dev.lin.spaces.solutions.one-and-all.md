@@ -6,6 +6,7 @@ commission: the reading "one-solution-gives-all" of the inquiry "adding-scaling"
 checks: dev.lin.spaces.solutions.one-and-all/checks/
 mathematics: dev.lin.spaces.solutions.one-and-all/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

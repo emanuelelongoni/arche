@@ -6,6 +6,7 @@ commission: the reading "what-kept-subspace-look-like" of the inquiry "invariant
 checks: dev.lin.invariant.blocks.deck-of-cards/checks/
 mathematics: dev.lin.invariant.blocks.deck-of-cards/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

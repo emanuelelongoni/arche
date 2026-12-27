@@ -6,6 +6,7 @@ commission: the reading "what-subspace-become-among-measurements" of the inquiry
 checks: dev.lin.dual.annihilator.equations-of-a-subspace/checks/
 mathematics: dev.lin.dual.annihilator.equations-of-a-subspace/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: reading 5 in docs/vision/maps/iteration-1.md
 checks: dev.lin.systems.how-many-solutions/checks/
 mathematics: dev.lin.systems.how-many-solutions/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: lin.pivot.product, capability: apply}
   - {atom: lin.pivot.invertible, capability: read}

@@ -6,6 +6,7 @@ commission: the reading "why-there-always-basis" of the inquiry "basis" in docs/
 checks: dev.lin.bases.existence.always-a-basis/checks/
 mathematics: dev.lin.bases.existence.always-a-basis/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -4,6 +4,7 @@ title: What prevents a system from being solvable?
 status: draft
 mathematics: dev.lin.systems.obstruction.no-solution/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 commission: no-solution in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why a system over a field has a solution unless some

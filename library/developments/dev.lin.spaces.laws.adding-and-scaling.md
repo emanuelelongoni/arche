@@ -6,6 +6,7 @@ commission: the reading "laws-and-examples" of the inquiry "adding-scaling" in d
 checks: dev.lin.spaces.laws.adding-and-scaling/checks/
 mathematics: dev.lin.spaces.laws.adding-and-scaling/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

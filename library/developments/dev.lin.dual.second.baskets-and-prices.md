@@ -6,6 +6,7 @@ commission: the reading "why-only-second-dual-come" of the inquiry "dual" in doc
 checks: dev.lin.dual.second.baskets-and-prices/checks/
 mathematics: dev.lin.dual.second.baskets-and-prices/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

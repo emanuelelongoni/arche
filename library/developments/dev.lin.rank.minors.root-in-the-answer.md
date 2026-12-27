@@ -6,6 +6,7 @@ commission: the reading "how-rank-seen-without-choosing" of the inquiry "rank" i
 checks: dev.lin.rank.minors.root-in-the-answer/checks/
 mathematics: dev.lin.rank.minors.root-in-the-answer/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

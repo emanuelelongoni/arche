@@ -4,6 +4,7 @@ title: When is elimination a factorisation?
 status: draft
 mathematics: dev.lin.pivot.lu.factorisation/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 commission: factorisation in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can eliminate and knows determinants: how the steps of an elimination become a triangular factor,

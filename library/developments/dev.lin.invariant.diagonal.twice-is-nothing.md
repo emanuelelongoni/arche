@@ -6,6 +6,7 @@ commission: the reading "when-there-basis-eigenvectors" of the inquiry "invarian
 checks: dev.lin.invariant.diagonal.twice-is-nothing/checks/
 mathematics: dev.lin.invariant.diagonal.twice-is-nothing/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

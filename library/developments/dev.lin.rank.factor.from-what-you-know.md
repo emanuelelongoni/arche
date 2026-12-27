@@ -6,6 +6,7 @@ commission: the reading "when-map-computed-from-another" of the inquiry "rank" i
 checks: dev.lin.rank.factor.from-what-you-know/checks/
 mathematics: dev.lin.rank.factor.from-what-you-know/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

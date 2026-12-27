@@ -6,6 +6,7 @@ commission: the reading "which-lines-map-keep" of the inquiry "invariant" in doc
 checks: dev.lin.invariant.lines.ten-times/checks/
 mathematics: dev.lin.invariant.lines.ten-times/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

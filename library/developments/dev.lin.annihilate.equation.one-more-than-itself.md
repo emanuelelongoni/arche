@@ -6,6 +6,7 @@ commission: the reading "what-one-equation-tell" of the inquiry "annihilate" in 
 checks: dev.lin.annihilate.equation.one-more-than-itself/checks/
 mathematics: dev.lin.annihilate.equation.one-more-than-itself/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

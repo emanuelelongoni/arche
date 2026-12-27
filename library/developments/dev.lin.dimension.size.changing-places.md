@@ -6,6 +6,7 @@ commission: the reading "how-one-basis-exchanged-for" of the inquiry "dimension"
 checks: dev.lin.dimension.size.changing-places/checks/
 mathematics: dev.lin.dimension.size.changing-places/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

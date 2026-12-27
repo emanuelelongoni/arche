@@ -6,6 +6,7 @@ commission: the reading "what-may-map-on-basis" of the inquiry "basis" in docs/p
 checks: dev.lin.bases.maps.any-values/checks/
 mathematics: dev.lin.bases.maps.any-values/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

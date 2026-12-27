@@ -6,6 +6,7 @@ commission: the reading "when-one-vector-carry-whole" of the inquiry "annihilate
 checks: dev.lin.annihilate.cyclic.move-the-list/checks/
 mathematics: dev.lin.annihilate.cyclic.move-the-list/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

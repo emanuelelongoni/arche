@@ -6,6 +6,7 @@ commission: the reading "what-map-becomes-among-measurements" of the inquiry "du
 checks: dev.lin.dual.transpose.all-lamps-on/checks/
 mathematics: dev.lin.dual.transpose.all-lamps-on/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "when-family-give-every-vector" of the inquiry "basis" i
 checks: dev.lin.bases.basis.one-name/checks/
 mathematics: dev.lin.bases.basis.one-name/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

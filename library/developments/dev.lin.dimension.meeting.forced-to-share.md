@@ -6,6 +6,7 @@ commission: the reading "how-two-subspaces-meet" of the inquiry "dimension" in d
 checks: dev.lin.dimension.meeting.forced-to-share/checks/
 mathematics: dev.lin.dimension.meeting.forced-to-share/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-is-reached" of the inquiry "adding-scaling" in doc
 checks: dev.lin.spaces.span.what-is-reached/checks/
 mathematics: dev.lin.spaces.span.what-is-reached/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

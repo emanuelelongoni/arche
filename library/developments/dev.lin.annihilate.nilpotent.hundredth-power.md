@@ -6,6 +6,7 @@ commission: the reading "what-powers-nilpotent-matrix-show" of the inquiry "anni
 checks: dev.lin.annihilate.nilpotent.hundredth-power/checks/
 mathematics: dev.lin.annihilate.nilpotent.hundredth-power/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

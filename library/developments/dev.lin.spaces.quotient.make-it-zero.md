@@ -6,6 +6,7 @@ commission: the reading "make-it-zero" of the inquiry "adding-scaling" in docs/p
 checks: dev.lin.spaces.quotient.make-it-zero/checks/
 mathematics: dev.lin.spaces.quotient.make-it-zero/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

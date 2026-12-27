@@ -6,6 +6,7 @@ commission: the reading "why-operator-satisfy-own-polynomial" of the inquiry "an
 checks: dev.lin.annihilate.own.four-zeros/checks/
 mathematics: dev.lin.annihilate.own.four-zeros/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

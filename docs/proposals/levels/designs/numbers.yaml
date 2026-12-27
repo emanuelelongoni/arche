@@ -1,11 +1,9 @@
 title: The numbers
 question: How are the numbers made?
 answer: >-
-  From counting. A first element, a next one for each, and no way back: this describes the natural numbers completely,
-  and sums, products and order are defined from it. Integers are differences, written as pairs of natural numbers, and
+  From counting. There is a first element, every element has a successor, different elements have different successors, the first is no successor, and a set that contains the first and with each element its successor contains all. This describes the natural numbers completely, up to the names of the elements, and sums, products and order are defined from it. Integers are differences, written as pairs of natural numbers, and
   rational numbers are quotients, written as pairs of integers. In both cases pairs with the same value are declared
-  equal. A real number is what a sequence of fractions approaches when its members come together, and sequences that
-  approach the same are declared equal. Each step repairs something that could
+  equal. A real number is made from a sequence of fractions whose members come together, and two such sequences give the same number if their difference tends to zero. Each step repairs something that could
   not be done before, and the last one closes the gaps in the line.
 belongs: >-
   A reading belongs if it makes a number system or shows what a proof by induction may do. What the integers have to
@@ -16,7 +14,7 @@ readings:
     role: spine
     exists: dev.set.numbers.recursion.postman
     answer: >-
-      A first element, a successor for each element, no return and nothing left over. These few postulates fix the
+      There is a first element, every element has a successor, different elements have different successors, the first is no successor, and a set that contains the first and with each element its successor contains all. These few postulates fix the
       natural numbers up to the names of the elements. They also allow to define a sequence by its first value and a
       rule for the next. This is less obvious than it looks: on a circle, induction holds and such a definition can
       contradict itself.
@@ -102,10 +100,9 @@ readings:
       refutes: [set.numbers.false-all-equal]
     leads:
       choice/how-many-forms-choice-appear: >-
-        Sets other than the natural numbers can be ordered so that every nonempty part has a least element. Then the
-        same proofs work beyond the finite numbers.
+        Sets other than the natural numbers can be ordered so that every nonempty part has a least element. Strong induction and the argument with a least counterexample work on every such set. The step from $n$ to $n+1$ alone does not: it never gets beyond the finite numbers.
       maps/choose: A least element is a choice that needs no axiom.
-      unique-factorisation/why-principal-ideal-domains-factorial: 'To find a prime divisor one goes down from divisor to divisor, and must stop. For polynomials with rational exponents one need not stop: $X = X^{1/2}X^{1/2}$, and so on for ever. That page finds a condition under which every descent ends.'
+      unique-factorisation/why-principal-ideal-domains-factorial: 'To find a prime divisor one goes down from divisor to divisor, and must stop. For polynomials with rational exponents that are not negative one need not stop: $X = X^{1/2}X^{1/2}$, and so on for ever. That page finds a condition under which every descent ends.'
     note: >-
       The problem `x.set.numbers.stamps` carries the reading: do the first part together with the statement on strong
       induction, and let the reader find what is missing in part (c). Show each of the three forms on one example, that
@@ -142,19 +139,17 @@ readings:
     note: >-
       One idea does both constructions: write down the question as a pair, and declare two questions equal if they
       should have the same answer. The picture is the grid of pairs $(m, n)$, where the integers are the diagonals, and
-      the grid of pairs $(a, b)$, where the rational numbers are the lines through the origin, without the horizontal
-      one. The laws of a ring and of a field are for proving a rule once and using it everywhere. Prove from them that
+      the grid of pairs $(a, b)$ with $b \neq 0$, with $b$ drawn to the right and $a$ upwards, where all pairs on one line through the origin are one rational number. The laws of a ring and of a field are for proving a rule once and using it everywhere. Prove from them that
       $x \cdot 0 = 0$ and $(-x)(-y) = xy$. Give the check for sums of integers in full, the check for products as a
       computation to follow with a pencil, and leave the rest as routine. Problem to use: `x.set.numbers.wrong-sum`.
-      That zero may be a denominator is refuted where the proof of transitivity cancels the middle denominator.
+      Zero is no denominator for two reasons. If all pairs are allowed, transitivity fails at $(0, 0)$, where the proof cancels the middle denominator. If only $(0, 0)$ is left out, the sum of $(1, 0)$ with itself is $(0, 0)$.
 
   - id: filling-the-gaps
     question: What is missing between the fractions, and how is it added?
     exists: dev.set.numbers.reals.three-dots
     role: spine
     answer: >-
-      Some sequences of fractions come closer and closer together and approach no fraction. If every such sequence is
-      declared to be a number, and sequences that approach each other the same number, then the gaps are filled and
+      Some sequences of fractions come closer and closer together and approach no fraction. Take all sequences of fractions whose members come together, also those that approach a fraction, and let two of them be the same number if their difference tends to zero. Then the gaps are filled and
       no new ones appear. The result is an ordered field in which every nonempty set with an upper bound has a least
       one.
     opening: >-
@@ -167,7 +162,7 @@ readings:
     needs:
       numbers/pairs-as-numbers: The members of the sequences are rational numbers, and the laws of an ordered field are the same.
       maps/forget: A real number is a class of sequences of fractions. Two of them are related if their differences tend to $0$. Sums and products are defined with representatives, so one has to show that the result does not depend on them.
-      numbers/least: The nearest fraction with a given denominator is found by a least element.
+      numbers/least: To find a fraction with denominator $k$ just below a real number, take the first integer above $k$ times that number and divide the integer before it by $k$. The first one is a least element.
     atoms: [nt.approx.root-two, ana.line.monotone, ana.line.equivalent-forms, set.numbers.reals-work]
     shows:
       terms: [ana.line.supremum, set.numbers.reals]
@@ -179,8 +174,7 @@ readings:
       The order of the page: $\sqrt2$, which is approached by fractions and is none; the set of fractions without a
       least upper bound, and what a least upper bound is for, namely to turn "approached from below" into a number;
       the construction; the answer to the opening; and only then the proofs. Speak of an ordered field first and of
-      the real numbers when they have been made. The proof has two main points. A Cauchy sequence that is not a null
-      sequence stays away from zero, so one can divide. And a sequence of real numbers can be followed by a sequence
+      the real numbers when they have been made. The proof has two main points. A Cauchy sequence that is not a null sequence stays, from some member on, at least a fixed distance away from zero, so one can take reciprocals from there on. And a sequence of real numbers can be followed by a sequence
       of fractions, so the process need not be repeated. That four descriptions of completeness agree has a long
       proof. The construction needs the part from (d) to (a), which halves an interval again and again. Show it, and
       put the rest at the end. An interval is closed if its ends belong to it, and intervals are nested if each lies
@@ -210,13 +204,12 @@ readings:
     shows:
       proofs: [ana.line.archimedean.proof, ana.line.square-root.proof, ana.line.unique.proof]
     leads:
-      line-gaps/what-missing-between-fractions: Two more things follow from the one line about least upper bounds. A rising sequence of real numbers with an upper bound converges, and closed intervals, each of which contains the next, have a common point. So both hold in all three books.
+      line-gaps/what-missing-between-fractions: Two more things follow from the one line about least upper bounds. A rising sequence of real numbers with an upper bound converges, and intervals $[a_n, b_n]$ with $a_n \le b_n$, each of which contains the next, have a common point. So both hold in all three books.
       compactness/what-compactness-what-build: There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
     note: >-
       Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the
       numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the
       picture is a square that is a little too small or a little too large. In the uniqueness proof a real number is
-      known from the fractions below it. Square roots are needed at its end, to see that a map that respects sums and
-      products also respects the order, since the positive numbers are the squares of the others. This is an idea that
+      known from the fractions below it. Square roots are needed at its end, to see that a one-to-one map from all the numbers onto all the numbers that respects sums and products also respects the order, since the positive numbers are exactly the squares of the numbers other than zero. This is an idea that
       returns: what looks like an additional structure may be hidden in the calculation. Problem to use:
       `x.set.numbers.two-decimals`.

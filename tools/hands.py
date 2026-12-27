@@ -152,7 +152,8 @@ def hidden(code):
                 close = end + t.start()
                 break
         inside, ref = code[end:close], re.search(r"\bref=\{(\w+)\}", opening)
-        if re.search(r"<(?:Grip|Scrub|button|a|input)\b|role=\"slider\"|tabIndex=", inside) or ref and re.search(rf"\bsvg=\{{{ref[1]}\}}", inside):
+        # A drawing whose ref is handed on has something to take hold of, even where a function outside it writes the Grip.
+        if re.search(r"<(?:Grip|Scrub|button|a|input)\b|role=\"slider\"|tabIndex=", inside) or ref and re.search(rf"\bsvg=\{{{ref[1]}\}}", code):
             lines.append(code.count("\n", 0, tag.start()) + 1)
     return lines
 

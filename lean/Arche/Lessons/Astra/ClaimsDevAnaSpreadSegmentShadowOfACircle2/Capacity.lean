@@ -10,14 +10,15 @@ noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Capacity
 
 private def U := {w : ℂ | ‖w‖ = 1}
-private def shadow (a b w : ℂ) := a + (b-a)/4 * (2+w+conj w)
+def shadow (a b w : ℂ) := a + (b-a)/4 * (2+w+conj w)
 
 private theorem image (a b : ℂ) : shadow a b '' U = segment ℝ a b := by
   rw [segment_eq_image']
   have he (z : ℂ) (t : ℝ) (h : z.re = 2*t-1) :
       shadow a b z = a + t • (b-a) := by
     have hz : z + conj z = ((2*t-1 : ℝ):ℂ) * 2 := by
-      apply Complex.ext <;> simp [h] <;> ring
+      apply Complex.ext <;> simp [h]
+      ring
     unfold shadow
     rw [add_assoc,hz,Complex.real_smul]
     push_cast
@@ -71,15 +72,19 @@ private lemma potential (z : ℂ) (hz : z ∈ U) :
       integral_add (integrable_const _) hi, he]
   simp
 
-private def projected (a b : ℂ) := (unif 1).map (shadow a b)
+def projected (a b : ℂ) := (unif 1).map (shadow a b)
 
-private lemma sm (a b : ℂ) : Measurable (shadow a b) := by unfold shadow; fun_prop
+lemma sm (a b : ℂ) : Measurable (shadow a b) := by unfold shadow; fun_prop
 
-private instance (a b : ℂ) : IsProbabilityMeasure (projected a b) :=
-  Measure.isProbabilityMeasure_map (sm a b).aemeasurable
+instance (a b : ℂ) : IsProbabilityMeasure (projected a b) :=
+  ⟨by rw [projected,Measure.map_apply (sm a b) MeasurableSet.univ]; simp⟩
+
+private lemma compact_segment (a b : ℂ) : IsCompact (segment ℝ a b) := by
+  rw [segment_eq_image']
+  exact isCompact_Icc.image (by fun_prop)
 
 private lemma supported (a b : ℂ) : OnSet (segment ℝ a b) (projected a b) := by
-  rw [OnSet,projected,Measure.map_apply (sm a b) (isCompact_segment ℝ a b).measurableSet.compl]
+  rw [OnSet,projected,Measure.map_apply (sm a b) (compact_segment a b).measurableSet.compl]
   refine measure_mono_null ?_ (show unif 1 Uᶜ = 0 from (unifUniform zero_lt_one).2.1)
   intro z hz h
   apply hz
@@ -104,7 +109,7 @@ private lemma split_kernel (a b : ℂ) (hp : 0 < ‖b-a‖) (z : ℂ) (hz : z �
     (by positivity), chord_product a b z w hz hw]
   congr 2
   field_simp
-  <;> ring
+  ring
 
 private lemma mix (a b : ℂ) (hp : 0 < ‖b-a‖) (μ : Measure ℂ) [IsProbabilityMeasure μ]
     (hμ : OnSet (segment ℝ a b) μ) : I μ (projected a b) = ((Real.log (4/‖b-a‖) : ℝ) : EReal) := by
@@ -133,3 +138,95 @@ private lemma mix (a b : ℂ) (hp : 0 < ‖b-a‖) (μ : Measure ℂ) [IsProbabi
   rw [translate hμ (supported a b) hp hR,hj,EReal.coe_ennreal_ofReal,
     max_eq_left (Real.log_nonneg (by norm_num)), ← EReal.coe_sub,Real.log_div (by norm_num) hp.ne']
 
+theorem segment_value (a b : ℂ) (hp : 0 < ‖b-a‖) :
+    V (segment ℝ a b) = ((Real.log (4/‖b-a‖) : ℝ) : EReal) := by
+  have hσ := supported a b
+  have eσ := mix a b hp _ hσ
+  refine le_antisymm (sInf_le ⟨projected a b,inferInstance,hσ,eσ⟩) (le_sInf ?_)
+  rintro _ ⟨μ,_,hμ,rfl⟩
+  by_cases fin : I μ μ = ⊤
+  · rw [fin]; exact le_top
+  have eμ := mix a b hp _ hμ
+  obtain ⟨_,le,_⟩ := (energy (compact_segment a b) ⟨a,left_mem_segment ℝ a b⟩
+    μ (projected a b) hμ hσ).2.2 fin (by rw [eσ]; exact EReal.coe_ne_top _)
+  have bot := notBot (compact_segment a b) hμ hμ
+  rw [eσ,eμ,show (2:EReal) = ((2:ℝ):EReal) from rfl,← EReal.coe_mul] at le
+  lift I μ μ to ℝ using ⟨fin,bot⟩ with i
+  rw [← EReal.coe_add,EReal.coe_le_coe_iff] at le
+  rw [EReal.coe_le_coe_iff]
+  linarith
+
+theorem segment_cap (a b : ℂ) (hp : 0 < ‖b-a‖) : cap (segment ℝ a b) = ‖b-a‖/4 := by
+  rw [cap, segment_value a b hp, ← EReal.coe_neg,EReal.exp_coe,
+    ENNReal.toReal_ofReal (Real.exp_pos _).le, Real.exp_neg, Real.exp_log (by positivity),inv_div]
+
+theorem equilibrium (a b : ℂ) (hne : a ≠ b) : Equilibrium (segment ℝ a b) (projected a b) := by
+  have hp := norm_pos_iff.mpr (sub_ne_zero.mpr hne.symm)
+  have e := (mix a b hp _ (supported a b)).trans (segment_value a b hp).symm
+  refine ⟨⟨inferInstance,supported a b,e⟩,fun μ _ hμ hm => ?_⟩
+  exact Arche.Lessons.Potential.Capacity.unique (compact_segment a b) ⟨a,left_mem_segment ℝ a b⟩
+    (by rw [segment_value a b hp]; exact EReal.coe_ne_top _) μ _ hμ (supported a b) hm e
+
+private lemma count (K : Set ℂ) (hc : IsCompact K) (hk : K.Countable) : cap K = 0 := by
+  have he : V K = ⊤ := by
+    apply top_unique
+    apply le_sInf
+    rintro _ ⟨μ,_,hμ,rfl⟩
+    rw [countableEnergy hc hk μ hμ]
+  simp [cap,he]
+
+def reciprocals := insert (0:ℂ) (range (fun n : ℕ => ((1/((n:ℝ)+1):ℝ):ℂ)))
+
+def fractions := {x : ℂ | ∃ m n : ℕ, 1 ≤ n ∧ n < 1000 ∧ m ≤ n ∧ x = (m:ℂ)/n}
+
+private lemma frac_fin : fractions.Finite := by
+  apply ((finite_range (fun p : Fin 1000 × Fin 1000 =>
+    ((p.1.val : ℂ)/(p.2.val:ℂ))))).subset
+  rintro x ⟨m,n,_,hn,hm,rfl⟩
+  exact ⟨(⟨m,hm.trans_lt hn⟩,⟨n,hn⟩),rfl⟩
+
+private lemma disk_cap (c : ℂ) {r : ℝ} (hr : 0 < r) :
+    cap (closedBall c r) = r ∧ cap (sphere c r) = r := by
+  have sub : {x : ℂ | ‖x‖ = r} ⊆ {x : ℂ | ‖x‖ ≤ r} := fun x hx => le_of_eq hx
+  have hd : closedBall c r = sim c 1 '' {x : ℂ | ‖x‖ ≤ r} := by
+    ext x
+    constructor
+    · intro h
+      exact ⟨x-c,by simpa [dist_eq_norm] using h,by simp [sim]⟩
+    · rintro ⟨z,hz,rfl⟩
+      simpa [dist_eq_norm,sim] using (show ‖z‖ ≤ r from hz)
+  have hs : sphere c r = sim c 1 '' {x : ℂ | ‖x‖ = r} := by
+    ext x
+    constructor
+    · intro h
+      exact ⟨x-c,by simpa [dist_eq_norm] using h,by simp [sim]⟩
+    · rintro ⟨z,hz,rfl⟩
+      simpa [dist_eq_norm,sim] using (show ‖z‖ = r from hz)
+  have ne : {x : ℂ | ‖x‖ = r}.Nonempty := ⟨r,by simp [abs_of_pos hr]⟩
+  rw [hd,hs,capSim (discCompact r) (ne.mono sub) c zero_lt_one,
+    capSim (circleCompact r) ne c zero_lt_one, (least_eq hr sub Subset.rfl).2,
+    (least_eq hr Subset.rfl sub).2, one_mul]
+  exact ⟨rfl,rfl⟩
+
+theorem capacities (c a b : ℂ) (h : dist b a = 4) :
+    cap (closedBall c 3) = 3 ∧ cap (segment ℝ a b) = 1 ∧ cap reciprocals = 0 := by
+  rw [dist_eq_norm] at h
+  refine ⟨(disk_cap c (by norm_num : (0:ℝ) < 3)).1,?_,?_⟩
+  · rw [segment_cap a b (by linarith),h]; norm_num
+  · have ht : Tendsto (fun n : ℕ => ((1/((n:ℝ)+1):ℝ):ℂ)) atTop (𝓝 0) := by
+      simpa [Function.comp_def] using (Complex.continuous_ofReal.tendsto (0:ℝ)).comp
+        (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    exact count _ ht.isCompact_insert_range ((countable_range _).insert _)
+
+theorem which_needles (K : Set ℂ) (hk : K.ncard = 1000000)
+    (c a b : ℂ) (h : dist b a = 1/1000) :
+    cap K = 0 ∧ cap (segment ℝ a b) = 1/4000 ∧ cap fractions = 0 ∧
+    cap (sphere c (1/10^9)) = 1/10^9 := by
+  have hf : K.Finite := finite_of_ncard_ne_zero (by rw [hk]; norm_num)
+  rw [dist_eq_norm] at h
+  refine ⟨count K hf.isCompact hf.countable,?_,count _ frac_fin.isCompact frac_fin.countable,
+    (disk_cap c (by norm_num : (0:ℝ) < 1/10^9)).2⟩
+  rw [segment_cap a b (by linarith),h]; norm_num
+
+end Arche.Lessons.Astra.ClaimsDevAnaSpreadSegmentShadowOfACircle2.Capacity
+end

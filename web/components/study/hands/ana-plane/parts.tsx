@@ -25,7 +25,7 @@ export type Plane = ReturnType<typeof plane>;
 export function Board({ w = 460, h = 400, box, label, children, over }: { w?: number; h?: number; box: RefObject<SVGSVGElement | null>; label: string; children: ReactNode; over?: ReactNode }) {
   const id = useId();
   return (
-    <svg ref={box} viewBox={`0 0 ${w} ${h}`} className="art art--square" role="img" aria-label={label}>
+    <svg ref={box} viewBox={`0 0 ${w} ${h}`} className="art art--square" role={over ? "group" : "img"} aria-label={label}>
       <clipPath id={id}>
         <rect width={w} height={h} rx={10} />
       </clipPath>

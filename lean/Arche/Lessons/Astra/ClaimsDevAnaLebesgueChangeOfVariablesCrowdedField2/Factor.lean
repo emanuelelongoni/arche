@@ -62,7 +62,7 @@ private lemma discArea : volume.real disc = π := by
   have hd : disc = ball (0:ℂ) 1 \ {0} := by
     ext z
     simp [disc, mem_ball, norm_pos_iff, and_comm]
-  rw [measureReal_def, hd, measure_diff_null (measure_singleton _), Complex.volume_ball]
+  rw [measureReal_def, hd, measure_sdiff_null (measure_singleton _), Complex.volume_ball]
   simp
 
 private lemma total : (∫ z in disc, 4 * ‖z‖ ^ 2) = 2 * π := by
@@ -76,7 +76,7 @@ private lemma total : (∫ z in disc, 4 * ‖z‖ ^ 2) = 2 * π := by
         split <;> ring
       _ = 1 := by
         rw [setIntegral_indicator measurableSet_Ioo, inter_eq_right.mpr Ioo_subset_Ioi_self,
-          integral_Ioo_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one,
+          ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
           intervalIntegral.integral_const_mul, integral_pow]
         norm_num
   rw [← integral_indicator (show MeasurableSet disc from measurableSet_Ioo.preimage measurable_norm)]
@@ -97,7 +97,7 @@ theorem notInjective :
   have he (z : ℂ) : z.re^2 + z.im^2 = ‖z‖^2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]; ring
   have hs (z : ℂ) : z^2 ∈ disc ↔ z ∈ disc := by
-    simp only [disc, mem_setOf_eq, norm_pow, mem_Ioo]
+    simp only [disc, mem_ofPred_eq, norm_pow, mem_Ioo]
     have h := norm_nonneg z
     constructor <;> rintro ⟨a,b⟩ <;> constructor <;> nlinarith
   have hm : (fun z : ℂ => z^2) '' disc = disc := by
@@ -111,10 +111,11 @@ theorem notInjective :
   refine ⟨?_, ?_, hm, ?_, hm.symm ▸ ?_, ?_, ?_⟩
   · intro z
     rw [he, ← hs z]
-    simp only [disc, mem_setOf_eq, norm_pow]
+    simp only [disc, mem_ofPred_eq, norm_pow]
   · intro z
-    simp only [sq, Complex.mul_re, Complex.mul_im]
-    constructor <;> ring
+    constructor
+    · rw [sq, Complex.mul_re, sq, sq]
+    · rw [sq, Complex.mul_im]; ring
   · intro hi
     have ha : (2 : ℂ)⁻¹ ∈ disc := by norm_num [disc]
     have hb : -(2 : ℂ)⁻¹ ∈ disc := by simpa [disc] using ha

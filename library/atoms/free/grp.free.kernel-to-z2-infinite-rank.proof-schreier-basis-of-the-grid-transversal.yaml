@@ -50,8 +50,8 @@ annotations:
     [[grp.homs.homomorphism]] (cosets of a kernel).'
   packaging:
   - Direct. The technique is [[tech.rewrite-along-a-transversal]]. Statement 3 also follows from [[grp.free.fg-normal-subgroup-finite-index]],
-    since $K$ is normal, non-trivial and of infinite index; that is a second proof of statement 3 by a
-    different idea, and it gives no basis.
+    since $K$ is normal, non-trivial and of infinite index; that is a second proof of statement 3 by a different
+    idea, and it gives no basis.
 requires:
 - atom: grp.homs.fibres-of-homomorphism
   capability: apply
@@ -64,5 +64,11 @@ requires:
   reason: Use the nonidentity generators of the transversal as the distinct free basis of the kernel.
 - atom: grp.free.homs-from-a-free-group
   capability: apply
-  reason: Separate a basis element outside any proposed finite generating subset by a homomorphism to
-    a two-element group.
+  reason: Separate a basis element outside any proposed finite generating subset by a homomorphism to a two-element
+    group.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula2/Grid.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula2.Grid.certificate
+  scope: On two letters false and true, proves the full grid transversal, both labelled edge moves, kernel equal
+    to the derived subgroup, and distinct free basis indexed by all integer pairs with nonzero second entry. Uses
+    reduced blocks, Schreier generators and a parity homomorphism outside finite supports to exclude finite generation.

@@ -11,6 +11,8 @@ const COUNTS = [5, 6, 7];
 const WAVES = 9;
 /** Cars to begin with: five of them, two of which overlap. */
 const FIRST = [0, 1.25, 2, 3.5, 4.75];
+/** Two digits, and none for a whole number. */
+const short = (v: number) => dec(v).replace(".00", "");
 const spot = (p: number, r = R) => {
   const a = (2 * Math.PI * p) / RING;
   return [CX + r * Math.sin(a), CY - r * Math.cos(a)].map((v) => Number(v.toFixed(1)));
@@ -91,17 +93,17 @@ export default function Ring() {
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.5em" } as React.CSSProperties}>
         <p className="big">
-          Pair by pair: {n} + {dec(extra)} = {dec(sum)}.
+          Pair by pair: {n} + {short(extra)} = {short(sum)}.
         </p>
         <p>
-          The {n} counts each car with itself, and {dec(extra)} is what different cars overlap, each pair counted twice. Wave by wave it is the same sum. The constant wave alone gives {n}² : 6 = {dec(flat)}, and all the others together give {dec(sum - flat)}.{" "}
+          The {n} counts each car with itself, and {short(extra)} is what different cars overlap, each pair counted twice. Wave by wave it is the same sum. The constant wave alone gives {n}² : 6 = {short(flat)}, and all the others together give {short(sum - flat)}.{" "}
           {n === 7
             ? "Since 8.17 is more than 7, some cars overlap wherever you put them."
             : free
               ? n === 6
                 ? "No car overlaps another, and no wave but the constant one has anything left."
                 : "No car overlaps another."
-              : `Since ${dec(flat)} is not more than ${n}, the count leaves room for ${n} cars that do not overlap.`}
+              : `Since ${short(flat)} is not more than ${n}, the count leaves room for ${n} cars that do not overlap.`}
         </p>
       </div>
       <p className="hands__acts">

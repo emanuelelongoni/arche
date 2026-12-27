@@ -16,7 +16,7 @@ private lemma frame {a b : V} (ha : a ∈ oct) (hb : b ∈ oct) (hab : a ⬝ᵥ 
   apply pairBijective.1
   rw [h]
   apply Sigma.ext (Subtype.ext x)
-  exact Subtype.heq_iff_coe_eq (by rw [show (readPair k).1 = ⟨a,ha⟩ from Subtype.ext x]) |>.mpr y
+  exact Subtype.heq_iff_coe_eq (by rw [show (readPair k).1 = ⟨a,ha⟩ from Subtype.ext x]; intros; rfl) |>.mpr y
 
 lemma sharp {a b c d : V} (ha : a ∈ oct) (hb : b ∈ oct) (hc : c ∈ oct) (hd : d ∈ oct)
     (hab : a ⬝ᵥ b = 0) (hcd : c ⬝ᵥ d = 0) :
@@ -26,7 +26,8 @@ lemma sharp {a b c d : V} (ha : a ∈ oct) (hb : b ∈ oct) (hc : c ∈ oct) (hd
   have test (g : Rot oct) (i : Fin 3) :
       g.val.val *ᵥ (x.val.val *ᵥ e i) = (g*x).val.val *ᵥ e i := mulVec_mulVec _ _ _
   refine ⟨y*x⁻¹,?_,?_⟩
-  · rw [← xa,← xb,test,test,inv_mul_cancel_right]
+  · dsimp only
+    rw [← xa,← xb,test,test,inv_mul_cancel_right]
     exact ⟨yc,yd⟩
   intro g h
   rw [← xa,← xb,test,test] at h

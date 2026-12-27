@@ -32,11 +32,10 @@ theorem certificate :
   intro A h
   by_cases z : 0 ∈ ⋃ n, A n
   · obtain ⟨i,hi⟩ := mem_iUnion.mp z
-    rw [mass,if_pos z]
+    rw [show mass (⋃ n, A n) = mass (A i) by simp [mass,z,hi]]
     apply hasSum_single i
-    · intro j ne
-      exact if_neg (fun hj => disjoint_left.mp (h ne) hj hi)
-    · simp [mass,hi]
-  · simpa [mass,z,show ∀ i, 0 ∉ A i from fun i hi => z (mem_iUnion.mpr ⟨i,hi⟩)] using
-      (hasSum_zero (β := ℕ) (α := ℝ))
+    intro j ne
+    have hj : 0 ∉ A j := fun hj => disjoint_left.mp (h ne) hj hi
+    simp [mass,hj]
+  · simp [mass,z,show ∀ i, 0 ∉ A i from fun i hi => z (mem_iUnion.mpr ⟨i,hi⟩)]
 end Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Point

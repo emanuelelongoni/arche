@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { open as alive } from "./plates";
 
-/** The tools come alive one after another, each with its own piece of code: wait for all of them. */
-const open = (page: Page, id: string) => page.goto(`/read/dev.${id}`, { waitUntil: "networkidle" });
+const open = (page: Page, id: string) => alive(page, `/read/dev.${id}`);
 /** The plate that holds these words. */
 const plate = (page: Page, words: string) => page.locator(".plate", { hasText: words });
 const press = (at: Locator, name: string | RegExp) => at.getByRole("button", { name, exact: typeof name === "string" }).click();

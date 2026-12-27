@@ -1634,3 +1634,16 @@ if reading("dev.lin.several.shared.four-numbers-of-yours"):
             for i, t in enumerate(("_Q_ = 1", "−1")):
                 u = x + 22 + 44 * i
                 f.arrow(x + 44, 100, u, 126, cut=(3, 3), k="h"); f.line(u - 15, 130, u + 15, 130); f.text(u, 150, t, size=12)
+
+if reading("dev.lin.several.size.five-of-size-four"):
+    def cells(f, x0, y0, n, c, on, cls="a"):
+        for i in range(n):
+            for j in range(n):
+                k = cls if on(i, j) else "wash"
+                f.raw(f'<rect class="{k}" x="{n1(x0 + j * c)}" y="{n1(y0 + i * c)}" width="{n1(c - 3)}" height="{n1(c - 3)}" rx="3"/>')
+    with Fig("corner", 130) as f:
+        cells(f, 18, 14, 4, 24, lambda i, j: i < 2 <= j); cells(f, 138, 14, 5, 19.2, lambda i, j: i < 2 <= j)
+        f.text(66, 126, "2 · 2 + 1 = 5", size=12); f.text(186, 126, "2 · 3 + 1 = 7", size=12)
+    with Fig("delete", 130) as f:
+        cells(f, 18, 14, 4, 24, lambda i, j: i == 0); cells(f, 140, 14, 4, 24, lambda i, j: j == 3, "b")
+        f.text(66, 126, "in _R_", size=12); f.text(188, 126, "in _C_", size=12)

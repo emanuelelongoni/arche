@@ -1,0 +1,66 @@
+owner: dev.lin.several.size.five-of-size-four
+piles:
+- name: count
+  title: Counting a family
+  show: 1
+  place: before "A common triangle"
+  note: '*Rows here, columns there.* In a block in the corner no number is a row and a column at the same time. That makes all products zero. Do not forget the identity.'
+  items:
+  - id: dev.lin.several.size.five-of-size-four/six-and-seven
+    marks: {purpose: largest-count, capability: apply, about: [lin.further.commuting-bound], needs: [], world: matrices, load: 1}
+    form: numbers
+    question: What is the largest dimension of a space of real matrices, any two of which commute, of size $6$ and of size $7$?
+    rows:
+    - size $6$
+    - size $7$
+    answer:
+    - 10
+    - 13
+    explanation: $3 \cdot 3 + 1 = 10$ and $3 \cdot 4 + 1 = 13$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.several.size.five-of-size-four/which-units
+    marks: {purpose: units-that-commute, capability: apply, about: [lin.further.commuting-bound], needs: [], world: matrices, load: 2}
+    form: choice
+    many: true
+    question: $E_{ij}$ has $1$ in the row $i$ and the column $j$ and $0$ elsewhere. The matrices have four rows and real entries. In which sets do any two matrices commute?
+    options:
+    - $E_{12}, E_{13}, E_{14}$
+    - $E_{12}, E_{23}, E_{34}$
+    - $E_{14}, E_{24}, E_{34}$
+    - $E_{11}, E_{12}$
+    - $E_{13}, E_{14}, E_{23}, E_{24}$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Two different ones commute exactly if no column number of the one is the row number of the other. In the second set $E_{12}E_{23} = E_{13}$, but $E_{23}E_{12} = 0$. And $E_{11}E_{12} = E_{12}$, but $E_{12}E_{11} = 0$.
+    lean: {status: open, scope: To be written.}
+- name: bound
+  title: What must hold
+  show: 1
+  place: before "What to take with you"
+  note: '*Which condition is given?* A basis of eigenvectors makes the family small. Complex numbers give a common eigenvector. Over the real numbers even a single operator may have none.'
+  items:
+  - id: dev.lin.several.size.five-of-size-four/five-symmetric
+    marks: {purpose: diagonalisable-families, capability: explain, about: [lin.operator.simultaneous], needs: [], world: matrices, load: 2}
+    form: yesno
+    question: Can five real symmetric matrices of size four be linearly independent if any two of them commute?
+    answer: false
+    explanation: Symmetric matrices are diagonalisable. If they commute, they are diagonal in a common basis. Diagonal matrices of size four form a space of the dimension $4$. The five independent matrices with the block in the corner are not all symmetric.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.several.size.five-of-size-four/common-eigenvector
+    marks: {purpose: common-eigenvector, capability: explain, about: [lin.second.flag], needs: [], world: operators, load: 2, belief: Commuting operators always have a common eigenvector.}
+    form: choice
+    many: true
+    question: Any two operators of a set commute. The set is not empty. In which cases must they have a common eigenvector?
+    options:
+    - The space is $\mathbb{C}^3$.
+    - The space is $\mathbb{R}^2$.
+    - The space is $\mathbb{R}^3$, and all operators are self-adjoint.
+    - The space is $\mathbb{R}^2$, and all matrices are upper triangular.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Over $\mathbb{C}$ all characteristic polynomials split. Self-adjoint operators that commute even have a common orthonormal basis of eigenvectors. For upper triangular matrices $(1, 0)$ is a common eigenvector. A turn of $\mathbb{R}^2$ by a right angle has no eigenvector at all.
+    lean: {status: open, scope: To be written.}

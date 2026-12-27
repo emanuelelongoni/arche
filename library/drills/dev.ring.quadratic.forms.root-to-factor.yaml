@@ -25,15 +25,15 @@ piles:
     explanation: $67 = 49 + 2 \cdot 9$, $73 = 1 + 2 \cdot 36$, $97 = 25 + 2 \cdot 36$ and $83 = 81 + 2 \cdot 1$. There is
       only one pair each time. The remainders modulo $8$ are $3$, $1$, $1$ and $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RootToFactor.lean
-      declaration: Arche.Drills.Items.RootToFactor.find_x_and_y
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Pairs.certificate
+      scope: "Proves primality and residues and the unique positive pairs (7,3), (1,6), (5,6), (9,1) for the four rows. Positive integers are represented by positive naturals."
   - id: dev.ring.quadratic.forms.root-to-factor/euclid-with-root-two
     marks: {purpose: find-the-form, capability: apply, about: [ring.quadratic.prime-from-root], needs: [], world: imaginary
         quadratic rings, load: 2, belief: Both factors of p divide a + sqrt(-2).}
     form: numbers
-    question: We have $24^2 + 2 = 578 = 34 \cdot 17$. Find positive integers $x$ and $y$ such that $x + y\sqrt{-2}$ divides
+    question: We have $24^2 + 2 = 578 = 34 \cdot 17$. Find positive integers $x$ and $y$ such that $x - y\sqrt{-2}$ divides
       both $17$ and $24 + \sqrt{-2}$ among the numbers with whole coordinates, and $x^2 + 2y^2 = 17$.
     rows:
     - $x$
@@ -43,7 +43,7 @@ piles:
     - 2
     explanation: $17 = 3^2 + 2 \cdot 2^2$. Both $3 + 2\sqrt{-2}$ and $3 - 2\sqrt{-2}$ divide $17$. Now $(24 + \sqrt{-2})(3
       - 2\sqrt{-2}) = 72 + 4 + (3 - 48)\sqrt{-2} = 76 - 45\sqrt{-2}$ is not divisible by $17$, so $3 + 2\sqrt{-2}$ does
-      not divide $24 + \sqrt{-2}$.
+      not divide $24 + \sqrt{-2}$. But $24 + \sqrt{-2} = (3 - 2\sqrt{-2})(4 + 3\sqrt{-2})$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/RootToFactor.lean
@@ -79,10 +79,10 @@ piles:
       1, 3, 4, 5, 9$, and $-3 = 8$ is not among them. The form is odd unless $x$ and $y$ are both even, and then it is divisible
       by $4$. So it is never $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RootToFactor.lean
-      declaration: Arche.Drills.Items.RootToFactor.three_squares_form
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Three.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Three.three_squares_form
+      scope: "All six verdicts, four witnesses, odd prime criterion, full square set modulo 11 and parity obstruction at 2."
   - id: dev.ring.quadratic.forms.root-to-factor/root-without-form
     marks: {purpose: root-is-not-enough, capability: recognise, about: [ring.quadratic.prime-from-root], needs: [], world: square
         root of -5, load: 3, belief: A root modulo p always gives x and y.}
@@ -106,7 +106,7 @@ piles:
       20 = 3$ are no squares. For $11$ there is no such $a$, because $-5 = 6$ is not a square modulo $11$. And $29 = 3^2
       + 5 \cdot 2^2$, $41 = 6^2 + 5 \cdot 1^2$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RootToFactor.lean
-      declaration: Arche.Drills.Items.RootToFactor.root_without_form
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingQuadraticFormsRootToFactor2/Without.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingQuadraticFormsRootToFactor2.Without.root_without_form
+      scope: "All six primality and answer checks with the positive witnesses, exclusions by bounds, impossibility modulo 11 and representations of 29 and 41."

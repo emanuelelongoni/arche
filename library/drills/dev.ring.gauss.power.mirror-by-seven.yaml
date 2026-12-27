@@ -27,10 +27,10 @@ piles:
       = (2 + i)^2 = 3 + 4i$. Modulo $5$ every power with an exponent divisible by $4$ of a number with an inverse is $1$.
       As $50 = 12 \cdot 4 + 2$, we get $(1 + i)^{50} = (1 + i)^2 = 2i$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MirrorBySeven.lean
-      declaration: Arche.Drills.Items.MirrorBySeven.power_as_coordinates
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven2/Mirror.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Mirror.power_as_coordinates
+      scope: "Both fiftieth powers in the Gaussian quotient rings with coordinates in ZMod 7 and ZMod 5."
   - id: dev.ring.gauss.power.mirror-by-seven/who-stays
     marks: {purpose: what-the-power-does, capability: recognise, about: [ring.gauss.power], needs: [], world: gaussian integers
         modulo 7, load: 1, belief: By Fermat's theorem all of them stay.}
@@ -50,10 +50,10 @@ piles:
     explanation: Modulo $7$ the seventh power of $x + yi$ is $x - yi$. So $z^7 - z = -2yi$ modulo $7$, and this is $0$ exactly
       if $7$ divides $y$. This holds for $4$, for $6 + 7i$ and for $14i$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MirrorBySeven.lean
-      declaration: Arche.Drills.Items.MirrorBySeven.who_stays
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven2/Mirror.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Mirror.who_stays
+      scope: "All five options by the general criterion that seven divides the imaginary coordinate."
   - id: dev.ring.gauss.power.mirror-by-seven/where-fermat-stops
     marks: {purpose: a-proof-that-does-not-reach, capability: explain, about: [ring.gauss.power], needs: [], world: gaussian
         integers modulo 7, load: 1, belief: A step from z to z + 1 reaches all Gaussian integers.}
@@ -69,10 +69,10 @@ piles:
     explanation: The first three lines are right, and they prove the statement for whole numbers. But adding $1$ again and
       again to $0$ never gives $i$ or $2 + i$. In fact $i^7 = -i$, and $7$ does not divide $-2i$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MirrorBySeven.lean
-      declaration: Arche.Drills.Items.MirrorBySeven.where_fermat_stops
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven2/Mirror.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Mirror.where_fermat_stops
+      scope: "The first three lines hold. Natural casts miss both examples, and i disproves the final line."
 - name: two
   title: Is 2 a square?
   show: 2
@@ -100,10 +100,10 @@ piles:
     explanation: The remainders modulo $8$ are $3, 5, 1, 3, 7, 1$. The number $2$ is a square modulo $p$ for the remainders
       $1$ and $7$. Indeed $6^2 = 2 \cdot 17 + 2$, $5^2 = 23 + 2$ and $17^2 = 289 = 7 \cdot 41 + 2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MirrorBySeven.lean
-      declaration: Arche.Drills.Items.MirrorBySeven.two_is_a_square
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven2/Two.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Two.two_is_a_square
+      scope: "All six integer existence tests, including the three explicit witnesses."
   - id: dev.ring.gauss.power.mirror-by-seven/sign-of-a-power
     marks: {purpose: two-as-a-square, capability: apply, about: [nt.reciprocity.two, nt.reciprocity.euler-criterion], needs: [],
       world: integers modulo p, load: 2, belief: The power is 1 for every p.}
@@ -121,7 +121,7 @@ piles:
       The numbers $29$, $31$ and $43$ have the remainders $5$, $7$ and $3$ modulo $8$. So the signs are $-1$, $1$ and $-1$.
       For $31$ one also sees it directly, since $2^5 = 32$ and $2^{15} = (2^5)^3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MirrorBySeven.lean
-      declaration: Arche.Drills.Items.MirrorBySeven.sign_of_a_power
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussPowerMirrorBySeven2/Two.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Two.sign_of_a_power
+      scope: "All three signs as integer congruences by explicit computation."

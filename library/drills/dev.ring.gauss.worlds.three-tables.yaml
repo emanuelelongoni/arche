@@ -28,10 +28,10 @@ piles:
       remainders modulo $5$. A pair has an inverse if neither entry is $0$, so there are $4 \cdot 4 = 16$. For $p = 2$ the
       numbers are $0, 1, i, 1 + i$. Here $1$ and $i$ have inverses, and $1 + i$ has none, because its square is $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThreeTables.lean
-      declaration: Arche.Drills.Items.ThreeTables.units_in_four_rings
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Units.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Units.units_in_four_rings
+      scope: "Counts in the Gaussian quotients with the field cases, product isomorphism and unit criterion, and all four elements and units modulo two."
   - id: dev.ring.gauss.worlds.three-tables/zero-without-zero
     marks: {purpose: stays-prime, capability: recognise, about: [ring.gauss.three-worlds], needs: [], world: gaussian integers,
       load: 1, belief: Every odd prime number stays prime.}
@@ -54,10 +54,10 @@ piles:
       numbers with the remainder $1$ modulo $4$. Here these are $2$, $29$ and $37$. For example $12^2 + 1 = 145 = 5 \cdot
       29$ and $6^2 + 1 = 37$. The numbers $11$, $19$ and $43$ have the remainder $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThreeTables.lean
-      declaration: Arche.Drills.Items.ThreeTables.zero_without_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Zero.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Zero.certificate
+      scope: "Both criteria for existence of a product witness for every rational prime, all six answers, residues and example identities."
 - name: roots
   title: From a power to two squares
   show: 3
@@ -82,10 +82,10 @@ piles:
     explanation: $2^3 = 8$, and $8^2 = 64 = 5 \cdot 13 - 1$. Next $3^4 = 81 = 4 \cdot 17 + 13$, and $13^2 = 169 = 10 \cdot
       17 - 1$. Last $2^7 = 128 = 4 \cdot 29 + 12$, and $12^2 = 144 = 5 \cdot 29 - 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThreeTables.lean
-      declaration: Arche.Drills.Items.ThreeTables.root_from_a_power
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Power.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Power.certificate
+      scope: "For each of the three rows proves primality, nonsquareness, the remainder and its square modulo the prime, and all numerical identities."
   - id: dev.ring.gauss.worlds.three-tables/which-line-fails
     marks: {purpose: prime-or-irreducible, capability: explain, about: [ring.factors.false-converse, ring.quadratic.prime-from-root],
       needs: [], world: square root of -5, load: 2, belief: What is not prime has a proper factor.}
@@ -103,10 +103,10 @@ piles:
       But that $3$ is not prime does not give two factors. In fact there are none, because $x^2 + 5y^2 = 3$ has no solution.
       The last line would be right if the third were.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThreeTables.lean
-      declaration: Arche.Drills.Items.ThreeTables.which_line_fails
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Fault.which_line_fails
+      scope: "In the ring adjoining a square root of minus five, proves the first two lines, disproves the third, proves the conditional last inference and checks the norm and unit claims."
   - id: dev.ring.gauss.worlds.three-tables/euclid-with-i
     marks: {purpose: common-divisor-with-i, capability: apply, about: [ring.quadratic.prime-from-root], needs: [], world: gaussian
         integers, load: 3, belief: Both factors of p divide a + i.}
@@ -128,7 +128,7 @@ piles:
       + 8i)$. So $5 + 8i$ is a greatest common divisor, and $89 = 5^2 + 8^2$. The number $5 - 8i$ divides $89$ too, but
       it does not divide $34 + i$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ThreeTables.lean
-      declaration: Arche.Drills.Items.ThreeTables.euclid_with_i
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussWorldsThreeTables2/Euclid.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussWorldsThreeTables2.Euclid.euclid_with_i
+      scope: "All three divisions with decreasing norms, the full gcd property, conjugate divisibility, both numerical identities and rejection of all three distractors."

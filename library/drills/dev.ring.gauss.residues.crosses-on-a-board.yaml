@@ -25,10 +25,10 @@ piles:
       we have $i = -4 = 13$ modulo $17$. For $5 + 2i$ we have $2i = -5$ modulo $29$, and the inverse of $2$ is $15$, so
       $i = -75 = 12$. The squares $4$, $169 = 10 \cdot 17 - 1$ and $144 = 5 \cdot 29 - 1$ are $-1$, as they must be.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossesOnABoard.lean
-      declaration: Arche.Drills.Items.CrossesOnABoard.the_number_i
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Values.the_number_i
+      scope: "All and only the stated integer representatives in the prescribed norm ranges, by coordinate divisibility, with inverse and square checks."
   - id: dev.ring.gauss.residues.crosses-on-a-board/all-ordinary
     marks: {purpose: i-as-a-number, capability: recognise, about: [ring.gauss.residues], needs: [], world: gaussian integers,
       load: 1, belief: It depends on whether the norm is a prime number.}
@@ -50,10 +50,10 @@ piles:
       $3 + 4i$, for $1 + i$ and for $i$. Modulo the unit $i$ all numbers are equal to $0$. For $3 + 3i$, $7$ and $6 + 4i$
       there are the common factors $3$, $7$ and $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossesOnABoard.lean
-      declaration: Arche.Drills.Items.CrossesOnABoard.all_ordinary
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Ordinary.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Ordinary.certificate
+      scope: "General gcd criterion for congruence to ordinary integers, all six options including the unit case and the three nontrivial gcds."
 - name: count
   title: Counting classes
   show: 2
@@ -79,10 +79,10 @@ piles:
     explanation: The number of classes is the norm $z\bar z$. We get $2^2 + 2^2 = 8$, $0^2 + 7^2 = 49$, $3^2 + 2 \cdot 1^2
       = 11$ and $0^2 + 5 \cdot 1^2 = 5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossesOnABoard.lean
-      declaration: Arche.Drills.Items.CrossesOnABoard.classes_by_norm
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Count.classes_by_norm
+      scope: "Counts all four quotient rings via the norm-index theorem in the quadratic algebra with basis 1 and a square root of minus k."
   - id: dev.ring.gauss.residues.crosses-on-a-board/how-often-one
     marks: {purpose: count-or-kind, capability: apply, about: [ring.gauss.residues, ring.quadratic.residue-count], needs: [],
       world: gaussian integers, load: 2, belief: Modulo z one always gets the remainders modulo the norm.}
@@ -104,7 +104,7 @@ piles:
       whole coordinates only if $4$ divides $n$. For $6 + 3i = 3(2 + i)$ we get $3 \cdot 5 = 15$. The numbers of classes
       are $25$, $25$, $8$ and $45$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossesOnABoard.lean
-      declaration: Arche.Drills.Items.CrossesOnABoard.how_often_one
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingGaussResiduesCrossesOnABoard2/Order.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingGaussResiduesCrossesOnABoard2.Order.how_often_one
+      scope: "Least positive integer multiple in each of the four cases by explicit Gaussian witnesses and coordinate equations, with all four quotient counts."

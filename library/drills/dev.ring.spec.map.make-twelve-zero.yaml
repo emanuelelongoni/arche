@@ -26,10 +26,10 @@ piles:
       to $2$. In the ring of the fractions the prime numbers other than $2$ and $3$ are denominators, so they have inverses.
       The points $(2)$, $(3)$ and $\lbrace 0 \rbrace$ are left. In the field $\mathbb Q$ there is only $\lbrace 0 \rbrace$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MakeTwelveZero.lean
-      declaration: Arche.Drills.Items.MakeTwelveZero.count_the_points
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecMapMakeTwelveZero2/Points.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Points.count_the_points
+      scope: "Prime ideal counts for both residue rings, the localization at denominators divisible by neither two nor three, and the rational field."
   - id: dev.ring.spec.map.make-twelve-zero/dense-image
     marks: {purpose: image-from-the-kernel, capability: apply, about: [ring.spec.map], needs: [], world: integers, load: 2,
       belief: The image must contain nearly all points.}
@@ -52,10 +52,10 @@ piles:
       Z/12$ the kernel is $(12)$ and for $\mathbb Z/2 \times \mathbb Z/3$ it is $(6)$. For the other three it is $\lbrace
       0 \rbrace$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MakeTwelveZero.lean
-      declaration: Arche.Drills.Items.MakeTwelveZero.dense_image
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecMapMakeTwelveZero2/Image.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Image.dense_image
+      scope: "Density of the maps on prime spectra for all five rings via injectivity of the integer homomorphisms."
 - name: over
   title: Points over a point
   show: 2
@@ -83,10 +83,10 @@ piles:
       so the ring is a product of two fields, and there are two points. Over $\lbrace 0 \rbrace$ one gets the field of all
       $x + yi$ with rational $x, y$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MakeTwelveZero.lean
-      declaration: Arche.Drills.Items.MakeTwelveZero.gaussian_points
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecMapMakeTwelveZero2/Gaussian.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Gaussian.gaussian_points
+      scope: "Finiteness and counts of all four Gaussian fibres. Over zero the proof uses the norm directly."
   - id: dev.ring.spec.map.make-twelve-zero/product-over
     marks: {purpose: points-over-a-point, capability: apply, about: [ring.spec.fibre, ring.ideals.product-ring], needs: [],
       world: integers, load: 2, belief: Over every point there is at least one point.}
@@ -107,7 +107,7 @@ piles:
       one over $(2)$ and one over $(3)$. Modulo $5$ nothing is left, because $5$ has an inverse in $S$. Over $\lbrace 0
       \rbrace$ there is no point either, because every prime ideal contains $\varphi(36) = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MakeTwelveZero.lean
-      declaration: Arche.Drills.Items.MakeTwelveZero.product_over
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingSpecMapMakeTwelveZero2/Product.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingSpecMapMakeTwelveZero2.Product.product_over
+      scope: "Exactly two points over each of (2) and (3). Both other fibres are empty since every contracted ideal contains 36."

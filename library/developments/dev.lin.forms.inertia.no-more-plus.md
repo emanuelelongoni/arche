@@ -27,9 +27,9 @@ Can $u^2 - v^2 - w^2$ become $x^2 + y^2 - z^2$ in other coordinates over the rea
 Look at the places where $u^2 - v^2 - w^2$ is zero. They form [a double cone][^cone] around the $u$-axis. Inside the cone the form is positive, and outside it is negative.
 
 [^cone]: ![cone]
-  Inside the double cone $u^2 > v^2 + w^2$. The axis lies inside. The plane $u = 0$ touches the cone only in the point $0$.
+  Inside the double cone $u^2 > v^2 + w^2$. Apart from the point $0$, the $u$-axis lies inside. The plane $u = 0$ touches the cone only in the point $0$.
 
-A line through $0$ can lie inside the cone. Can a whole plane, except the point $0$, lie inside?
+A line through $0$ can lie inside the cone, except for the point $0$ itself. Can a whole plane, except the point $0$, lie inside?
 
 :::pause
 Let $W$ be the plane $u = 0$, and $U$ any plane through $0$. What do you know about $U$ and $W$ in a space of dimension three? What does this say about the values on $U$?
@@ -61,7 +61,7 @@ On the span of the $e_i$ with positive coefficients $q$ is positive away from $0
 The largest dimension of such a subspace does not depend on a basis, so $p$ does not either. For $m$ use the same with $-q$. And $z = n - p - m$.
 :::
 
-Every positive coefficient $a$ can be made $1$, by replacing $x$ by $\sqrt a\,x$, and every negative one $-1$. So for real forms on spaces of the same finite dimension the question of this inquiry has an answer: *two forms are the same in different coordinates exactly if they have equally many plus signs and equally many minus signs.*
+For each coefficient $a \ne 0$ take the new coordinate $x^\prime = \sqrt{|a|}\,x$. Then $ax^2$ is $x^{\prime2}$ or $-x^{\prime2}$, so every coefficient that is not $0$ becomes $1$ or $-1$. So for real forms on spaces of the same finite dimension the question of this inquiry has an answer: *two forms are the same in different coordinates exactly if they have equally many plus signs and equally many minus signs.*
 
 This also gives freedom. To count the signs one may choose the way that is easiest for this form, and one need not even complete squares. It is enough to find large subspaces.
 
@@ -97,11 +97,13 @@ $$d_n = d_{n - 1}\,q(w) .$$
 If $d_{n - 1}$ and $d_n$ are positive, then $q(w) > 0$. A vector is $u^\prime + cw$ with $u^\prime$ in $U$, and its value is $q(u^\prime) + c^2q(w)$. This is positive, unless the vector is $0$.
 :::
 
-The proof gives more than it promised. As long as no $d_k$ is $0$, the form has in suitable coordinates the coefficients
+The proof gives more than it promised. Let no $d_k$ be $0$. Then [the splitting works at every step][^every-step], also if the form on $U$ is not positive. So the form has in suitable coordinates the coefficients
 
 $$d_1,\ \frac{d_2}{d_1},\ \frac{d_3}{d_2},\ \dots,\ \frac{d_n}{d_{n - 1}} .$$
 
 So the determinants count the minus signs too.
+
+[^every-step]: Let $b$ be the symmetric product, and $U$ the span of the first $k - 1$ vectors of the basis. The matrix of $b$ on $U$ has the determinant $d_{k - 1} \ne 0$. So there is exactly one $u$ in $U$ with $b(u, v) = b(e_k, v)$ for all $v$ in $U$: these are $k - 1$ linear equations with an invertible matrix. Then $w = e_k - u$ is perpendicular to $U$, and $d_k = d_{k - 1}\,q(w)$. For $k = 1$ put $d_0 = 1$.
 
 ## Three directions in space
 
@@ -128,7 +130,7 @@ Let $A$ be a real symmetric matrix whose corner determinants $d_1, \dots, d_n$ a
 :::pause no
 Is this true? The smallest case that can go wrong has size two.
 +++
-Take $A = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$. Both determinants are $0$, and the value at $(0, 1)$ is $-1$. *A zero in the corner hides everything that comes after it.* In the proof we would have to divide by $d_{n - 1}$.
+Take $A = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$. Both determinants are $0$, and the value at $(0, 1)$ is $-1$. In the proof we would have to divide by $d_{n - 1}$. *After a corner determinant $0$ one can no longer read off the next sign.*
 :::
 
 One can repair it with a little push. The form is never negative exactly if $A + \varepsilon I$ is positive definite for every $\varepsilon > 0$. For then $x^{\mathsf T}Ax + \varepsilon\|x\|^2 > 0$ for every $\varepsilon > 0$ and $x \ne 0$, and so $x^{\mathsf T}Ax \ge 0$. The other direction is clear.
@@ -166,5 +168,5 @@ Let $A_t$ for $0 \le t \le 1$ be real symmetric matrices of size $n$ whose entri
 
 (b) Let $p(t)$ and $m(t)$ be the numbers of signs. By (a) $p(t) \ge p(s)$ for $t$ near to $s$, and with $-q$ also $m(t) \ge m(s)$. As the determinant is not $0$, there is no zero coefficient, and $p(t) + m(t) = n = p(s) + m(s)$. So $p(t) = p(s)$ near to $s$. A function on the interval that is constant near each point is constant.
 
-(c) $n + 1$, one for each number of plus signs from $0$ to $n$. By (b) different numbers give different pieces. If $A$ has $p$ plus signs, then $A = P^{\mathsf T}EP$, where $E$ is diagonal with $p$ entries $1$ and then $n - p$ entries $-1$. We may take $\det P > 0$: otherwise change the sign of the first row of $P$, and $P^{\mathsf T}EP$ stays the same. A path $P_t$ from $P$ to $I$ gives the path $P_t^{\mathsf T}EP_t$ from $A$ to $E$. *To change a sign, a coefficient must go through zero.* (For $n = 0$ there is one matrix and one piece.)
+(c) $n + 1$, one for each number of plus signs from $0$ to $n$. By (b) different numbers give different pieces. If $A$ has $p$ plus signs, then $A = P^{\mathsf T}EP$, where $E$ is diagonal with $p$ entries $1$ and then $n - p$ entries $-1$. We may take $\det P > 0$: otherwise change the sign of the first row of $P$, and $P^{\mathsf T}EP$ stays the same. A path $P_t$ from $P$ to $I$ gives the path $P_t^{\mathsf T}EP_t$ from $A$ to $E$. *On such a path of symmetric matrices the number of plus signs can change only where the determinant is $0$.* (For $n = 0$ there is one matrix and one piece.)
 :::

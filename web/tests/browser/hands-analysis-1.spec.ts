@@ -1,13 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const plates = (page: Page, slider: string) => page.locator(".plate", { has: page.getByRole("slider", { name: slider }) });
+/** Opens a reading and waits until its plates answer: a click that comes before React has taken over a plate is lost. */
+const open = async (page: Page, id: string) => {
+  await page.goto(`/read/dev.ana.${id}`);
+  await page.waitForFunction(() => {
+    const all = [...document.querySelectorAll(".plate")].map((p) => p.querySelector("button, [role=slider]"));
+    return all.length > 0 && all.every((x) => x && Object.keys(x).some((k) => k.startsWith("__reactProps")));
+  });
+};
 const pull = async (at: ReturnType<typeof plates>, name: string, key: string, times = 1) => {
   await at.getByRole("slider", { name }).focus();
   for (let i = 0; i < times; i++) await at.page().keyboard.press(key);
 };
 
 test("distances alone: two balls never overlap in part, and the reader's own walk goes on", async ({ page }) => {
-  await page.goto("/read/dev.ana.near.limits.distances-alone");
+  await open(page, "near.limits.distances-alone");
   const balls = plates(page, "Centre of ball 1");
   await expect(balls).toContainText("They have no number in common.");
   await pull(balls, "Centre of ball 2", "ArrowLeft");
@@ -30,7 +38,7 @@ test("distances alone: two balls never overlap in part, and the reader's own wal
 });
 
 test("nowhere to meet: no proposed evening is the last one", async ({ page }) => {
-  await page.goto("/read/dev.ana.near.nested.nowhere-to-meet");
+  await open(page, "near.nested.nowhere-to-meet");
   const p = plates(page, "The light begins");
   await expect(p).toHaveCount(2);
   await expect(p.nth(0)).toContainText("Yours is not the last evening.");
@@ -44,7 +52,7 @@ test("nowhere to meet: no proposed evening is the last one", async ({ page }) =>
 });
 
 test("the horizon: two wishes for one point, and a light that fits or does not", async ({ page }) => {
-  await page.goto("/read/dev.ana.near.completion.the-horizon");
+  await open(page, "near.completion.the-horizon");
   const wishes = plates(page, "The lamp k");
   await expect(wishes).toContainText("Both wish for the same point.");
   const second = wishes.getByRole("group", { name: "The second walk" });
@@ -63,7 +71,7 @@ test("the horizon: two wishes for one point, and a light that fits or does not",
 });
 
 test("no dents: one shape in four parts", async ({ page }) => {
-  await page.goto("/read/dev.ana.near.unit-ball.no-dents");
+  await open(page, "near.unit-ball.no-dents");
   const p = plates(page, "Steps up and down");
   await expect(p).toHaveCount(4);
   await expect(p.nth(1)).toContainText("v + w = (3, 3) gets 3");

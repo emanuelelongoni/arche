@@ -80,7 +80,7 @@ test("a longer arrow swings further and not longer, and the reader's valley goes
   await press(page, high, "ArrowUp", 11);
   await press(page, valleys.nth(1).getByRole("slider", { name: "The second derivative at the bottom" }), "ArrowRight", 8);
   await expect(valleys.nth(1).locator(".big")).toHaveText("Let go at 1, it comes nearer and nearer to −3, and never arrives.");
-  await expect(valleys.nth(1).locator("svg text", { hasText: "no swing" })).toBeVisible();
+  await expect(valleys.nth(1).locator("svg text", { hasText: "no swing about 0" })).toBeVisible();
   await valleys.nth(1).getByRole("button", { name: "x⁴ : 4" }).click();
   const out = valleys.nth(1).getByRole("slider", { name: "How far out the thing is let go" });
   await press(page, out, "ArrowLeft", 18);

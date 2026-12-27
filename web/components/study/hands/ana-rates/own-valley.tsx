@@ -77,7 +77,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
       <p>
         {show === "spring"
           ? "Shape a valley with the two green points, and choose with the other one how far out the thing is let go. The dashed line is the spring at the bottom."
-          : "This is still your valley. The second picture shows the time of a swing for distances up to 1.8, calculated at sixty of them and joined. The narrow swings stand on the left. Where the curve leaves the picture at the top, a swing takes longer than 14. At a dotted upright line the time grows beyond every bound. Where the curve is missing, there is no swing about 0."}
+          : "This is still your valley. The second picture shows the time of a swing for distances up to 1.8, calculated at sixty of them and joined. The narrow swings stand on the left. At a dotted upright line the time grows beyond every bound. Where the curve is missing, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
       </p>
       <Choose names={offered.map((g) => g.name)} at={offered.findIndex((g) => g.i === given)} on={(k) => own.set({ ...offered[k].shape, given: offered[k].i })} label="A valley to begin with" />
       <div className={show === "times" ? "duo duo--even" : "duo"}>
@@ -92,7 +92,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
           <Grip svg={svg} x={X(h)} y={300} now={h} min={0.05} max={FAR} kind="b" label="How far out the thing is let go" move={(x) => far((x - CX) / U)} nudge={(d) => far(h + d / 20)} />
         </svg>
         {show === "times" && (
-          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for sixty distances at which the thing is let go. ${t === null ? `At ${short(h)} there is no swing.` : t > LONG ? `At ${short(h)} the time ${dec(t)} lies above the picture.` : ""}`}>
+          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for sixty distances at which the thing is let go. ${t === null ? `At ${short(h)} there is no swing about 0.` : t > LONG ? `At ${short(h)} the time ${dec(t)} lies above the picture.` : ""}`}>
             <path className="axis" d={`M${H(0)} 20V${BOTTOM}H436`} />
             {[0, 5, 10].map((s) => (
               <text key={s} x={24} y={S(s) + 6}>
@@ -105,15 +105,15 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
               </text>
             ))}
             {T && T < LONG && <path className="beside beside--broken" d={`M${H(0)} ${S(T).toFixed(1)}H436`} />}
-            <svg x={0} y={10} width={460} height={300} viewBox="0 10 460 300" overflow="hidden">
+            <svg x={0} y={S(LONG)} width={460} height={290} viewBox={`0 ${S(LONG)} 460 290`} overflow="hidden">
               <path className="law" d={times.map((piece) => line(piece, (q) => !Number.isNaN(q[1]))).join("")} />
             </svg>
             {cuts.map((c) => (
-              <path key={c} className="guide" d={`M${H(c).toFixed(1)} 14V${BOTTOM}`} />
+              <path key={c} className="guide" d={`M${H(c).toFixed(1)} ${S(LONG)}V${BOTTOM}`} />
             ))}
             {t === null && (
-              <text x={clamp(H(h), 90, 400)} y={BOTTOM - 12}>
-                no swing
+              <text x={clamp(H(h), 110, 380)} y={BOTTOM - 12}>
+                no swing about 0
               </text>
             )}
             {t !== null && t > LONG && (

@@ -82,6 +82,8 @@ test("valleys: known times of swings, and the two theorems on narrow ones", () =
   const long = shaped(1.8, 0.825, 0.025);
   near(turn(long, 1)!, -31.87266752, 1e-6);
   near(period(long, 1)!, 5.97419, 1e-3);
+  // V' = 0.1 x (x − 1.25) (x − 4): from 1.3 it swings, but in the other hollow and not about 0.
+  assert.equal(course(shaped(0.5, -0.175, 0.025), 1.3).kind, "away");
   // V' = 0.2 x (x + 3)²: only from 1 the thing nears −3. From every other place it comes back.
   const step = shaped(1.8, 0.4, 0.05);
   assert.equal(endless(step, 1.8).length, 1);

@@ -30,7 +30,8 @@ export const stays = (valley: Valley, a: number) => Math.abs(valley.slope(a)) < 
 
 /**
  * Where the thing goes that is let go at a > 0. It `stays`; or it turns on the other side at `turn` and comes back; or it comes
- * nearer and nearer to the level place `nears`, which is just as high; or it goes `away` and is never at a again.
+ * nearer and nearer to the level place `nears`, which is just as high; or it goes `away`: it does not swing about 0.
+ * It may then leave for ever, or swing in another hollow to which a belongs.
  */
 export type Course = { kind: "stays" } | { kind: "swings"; turn: number } | { kind: "nears"; place: number } | { kind: "away" };
 export function course(valley: Valley, a: number): Course {

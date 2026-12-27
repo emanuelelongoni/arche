@@ -165,12 +165,12 @@ private lemma duration (hx : x ∈ Icc (0:ℝ) 1) :
     by_cases i : 0 < t ∧ t < 2
     · simp only [i.1.le,i.2.le,true_and]
       rcases lt_or_gt_of_ne e1 with j|j
-      · rw [active h hx ⟨i.1,j⟩ (by contrapose! p; linarith) (by contrapose! q; linarith)
-          (by contrapose! r; linarith) (by contrapose! s; linarith)]
+      · rw [active h hx ⟨i.1,j⟩ (by contrapose p; linarith) (by contrapose q; linarith)
+          (by contrapose r; linarith) (by contrapose s; linarith)]
         exact (or_iff_left (by intro k; linarith [k.1])).symm
       · rw [mirror,neg_ne_zero,active h hx ⟨by linarith [i.2],by linarith⟩
-          (by contrapose! p'; linarith) (by contrapose! q'; linarith)
-          (by contrapose! r'; linarith) (by contrapose! s'; linarith)]
+          (by contrapose p'; linarith) (by contrapose q'; linarith)
+          (by contrapose r'; linarith) (by contrapose s'; linarith)]
         rw [or_iff_right (by intro k; linarith [k.2])]
         change l < 2-t ∧ 2-t < b ↔ _
         constructor <;> rintro ⟨u,v⟩ <;> constructor <;> linarith

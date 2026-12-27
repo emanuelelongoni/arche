@@ -125,10 +125,20 @@ def plan():
     return json.loads(astra.git("show", f"origin/main:{NOTES}/plan.json"))
 
 
+def pulls_open():
+    """All open pull requests, oldest first. GitHub gives a hundred at a time."""
+    page = 1
+    while True:
+        some = astra.gh(f"pulls?state=open&sort=created&direction=asc&per_page=100&page={page}")
+        yield from some
+        if len(some) < 100:
+            return
+        page += 1
+
+
 def waiting(skip):
     """Open pull requests of this repository that are finished but not merged, oldest first."""
-    pulls = astra.gh("pulls?state=open&sort=created&direction=asc&per_page=100")
-    return [p for p in pulls if not p["draft"] and p["number"] not in skip
+    return [p for p in pulls_open() if not p["draft"] and p["number"] not in skip
             and (p["head"]["repo"] or {}).get("full_name") == astra.REPO and not p["head"]["ref"].startswith("codex/")]
 
 

@@ -441,3 +441,15 @@ def test_other_texts_are_declared_by_hand(desk, github, monkeypatch, capsys):
     astra.main(["same", "--pr", "7", "reading:dev.a", "--why", "words only --> compared by Opus 5.6"])
     (one,) = astra.ledger()[2]
     assert one["unit"] == "reading:dev.a" and one["was"] == astra.Tree(base).fingerprint("reading:dev.a") and "-->" in one["why"]
+
+
+def test_the_queue_reads_every_page_of_open_pull_requests(monkeypatch):
+    """GitHub gives a hundred at a time, and the newest come last."""
+    pulls = [{"number": n} for n in range(1, 107)]
+
+    def gh(path, *args, **kwargs):
+        page = int(path.rsplit("&page=", 1)[1])
+        return pulls[100 * (page - 1):100 * page]
+
+    monkeypatch.setattr(w.astra, "gh", gh)
+    assert [p["number"] for p in w.pulls_open()] == list(range(1, 107))

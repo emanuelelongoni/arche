@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-repeated-factors-removed" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.multiple.remove.nobody-looked/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

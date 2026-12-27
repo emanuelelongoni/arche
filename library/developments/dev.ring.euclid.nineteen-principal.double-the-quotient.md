@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-division-with-remainder-make" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.euclid.nineteen-principal.double-the-quotient/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

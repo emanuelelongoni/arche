@@ -5,6 +5,7 @@ status: draft
 commission: the reading "enough-to-look-at-prime-ideals" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.gcd.prime-criterion.worst-exception/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

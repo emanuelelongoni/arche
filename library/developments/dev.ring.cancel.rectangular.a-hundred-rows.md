@@ -5,6 +5,7 @@ status: draft
 commission: the reading "two-orders" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.rectangular.a-hundred-rows/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

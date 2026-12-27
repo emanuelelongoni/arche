@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-angles-never-close" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.directions.never-again/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

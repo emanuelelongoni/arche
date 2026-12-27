@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-two-polynomials-share-root" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.roots.resultant.nobody-finds-them/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

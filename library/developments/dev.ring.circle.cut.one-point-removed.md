@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-denominators-repair" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.cut.one-point-removed/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "circle-and-sphere" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.sphere.one-minus-height/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

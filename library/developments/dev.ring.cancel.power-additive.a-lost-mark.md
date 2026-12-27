@@ -5,6 +5,7 @@ status: draft
 commission: the reading "wrong-formula" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.power-additive.a-lost-mark/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

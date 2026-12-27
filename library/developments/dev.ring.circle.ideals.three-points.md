@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-stands-for-missing-divisor" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.ideals.three-points/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

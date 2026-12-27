@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-characteristic" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.divisible.the-half-turn/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

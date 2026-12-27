@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-prime-what-only-irreducible" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.degree.three-ways/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

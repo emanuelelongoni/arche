@@ -40,8 +40,7 @@ theorem m6 :
       unfold bend
       fun_prop
     have ht : Tendsto (fun e => sinc (bend e / 4)) (𝓝[>] 0) (𝓝 1) := by
-      simpa [bend] using (h.continuousAt (x := 0)).continuousWithinAt (s := Ioi 0)
-        |>.tendsto
+      simpa [bend] using tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi 0) (h.tendsto 0)
     have hh := ht.inv₀ (by norm_num : (1 : ℝ) ≠ 0)
     rw [inv_one] at hh
     refine hh.congr' ?_
@@ -54,7 +53,7 @@ theorem m6 :
     have hn := sin_nonneg_of_nonneg_of_le_pi (by linarith : 0 ≤ bend e / 4)
       (by linarith [hb.2, pi_pos])
     have root : √e = 2 * sin (bend e / 4) := by
-      rw [Real.sqrt_eq_iff_sq_eq he.le (by positivity)]
+      rw [Real.sqrt_eq_iff_eq_sq he.le (by positivity)]
       nlinarith
     change (sinc (bend e / 4))⁻¹ = _
     rw [sinc_of_ne_zero (by linarith), inv_div, root]
@@ -66,7 +65,7 @@ def wave (x : ℝ) := x + 2 * x ^ 2 * sin x⁻¹
 private lemma origin : HasDerivAt wave 1 0 := by
   rw [hasDerivAt_iff_tendsto_slope_zero]
   have hz : Tendsto (fun t : ℝ => t * sin t⁻¹) (𝓝[≠] 0) (𝓝 0) := by
-    apply squeeze_zero_norm (g := fun t : ℝ => |t|)
+    apply squeeze_zero_norm (a := fun t : ℝ => |t|)
     · intro t
       rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
       exact mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)
@@ -80,14 +79,15 @@ private lemma origin : HasDerivAt wave 1 0 := by
   simp only [wave, zero_add, zero_pow (by decide : 2 ≠ 0), mul_zero, zero_mul, sub_zero,
     smul_eq_mul]
   field_simp
-  <;> ring
 
 private lemma away {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt wave (1 + 4*x*sin x⁻¹ - 2*cos x⁻¹) x := by
   have h := hasDerivAt_id' x
   convert h.add (((h.pow 2).const_mul 2).mul (h.inv hx).sin) using 1
-  field_simp
-  <;> ring
+  · ext t; simp [wave, mul_comm]
+  · simp only [Pi.inv_apply, Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one]
+    field_simp
+    <;> ring
 
 theorem m7 :
     wave 0 = 0 ∧ Differentiable ℝ wave ∧ deriv wave 0 = 1 ∧

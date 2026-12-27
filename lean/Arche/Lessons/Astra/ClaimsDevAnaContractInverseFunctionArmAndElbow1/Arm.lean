@@ -78,7 +78,7 @@ private lemma inj : Function.Injective z := by
   · exact congrArg Complex.im h
 
 private lemma angle {w : ℂ} (hw : ‖w‖ = 1) : ∃! a : ℝ, a ∈ turn ∧ (Circle.exp a : ℂ) = w := by
-  let u : Circle := ⟨w, by simpa using hw⟩
+  let u : Circle := ⟨w, by change w ∈ Metric.sphere (0:ℂ) 1; simpa using hw⟩
   obtain ⟨a, ha, he⟩ := Circle.surjOn_exp_neg_pi_pi (mem_univ u)
   have ex : ∃ x ∈ turn, Circle.exp x = u := by
     by_cases h : a < 0
@@ -102,3 +102,78 @@ private lemma shoulder {p : P} {b : ℝ} (hp : 0 < len p) (hb : len p ^ 2 = 2 + 
   simp_rw [he]
   exact angle hw
 
+private lemma elbow {b c : ℝ} (hb : b ∈ turn) (hc : c ∈ Icc 0 π)
+    (he : cos b = cos c) : b = c ∨ b = 2*π-c := by
+  rcases le_total b π with h | h
+  · exact Or.inl (strictAntiOn_cos.injOn ⟨hb.1,h⟩ hc he)
+  · have e := strictAntiOn_cos.injOn (show 2*π-b ∈ Icc 0 π from
+      ⟨by linarith [hb.2], by linarith⟩) hc ((cos_two_pi_sub b).trans he)
+    exact Or.inr (by linarith)
+
+private lemma needed {p : P} {x : ℝ × ℝ} (h : sol p x) :
+    len p ^ 2 = 2 + 2*cos x.2 := by rw [← h.2.2, lenSq]
+set_option maxHeartbeats 800000 in
+
+theorem reach :
+    (∀ p : P, 0 < len p → len p < 2 →
+      ∃ x y : ℝ × ℝ, x ≠ y ∧ ∀ z, sol p z ↔ z = x ∨ z = y) ∧
+    (∀ p : P, len p = 2 → ∃! x, sol p x) ∧
+    (∀ p : P, 2 < len p → ¬ ∃ x, sol p x) ∧
+    (∀ a b : ℝ, b ∈ turn → (f ![a,b] = 0 ↔ b = π)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro p hp h2
+    let s := (len p ^ 2 - 2)/2
+    have hs : -1 < s := by unfold s; nlinarith
+    have hs' : s < 1 := by unfold s; nlinarith
+    let b := arccos s
+    have hb : 0 < b := arccos_pos.mpr hs'
+    have hb' : b < π := arccos_lt_pi.mpr hs
+    have he : cos b = s := cos_arccos hs.le hs'.le
+    have hi : len p ^ 2 = 2 + 2*cos b := by rw [he]; unfold s; ring
+    obtain ⟨a, ha, ua⟩ := shoulder hp hi
+    obtain ⟨d, hd, ud⟩ := shoulder (b := 2*π-b) hp (by rw [cos_two_pi_sub, hi])
+    refine ⟨(a,b), (d,2*π-b), ?_, ?_⟩
+    · intro eq
+      have h : b = 2*π-b := congrArg Prod.snd eq
+      linarith
+    · rintro ⟨x,y⟩
+      constructor
+      · intro h
+        have hcos : cos y = cos b := by
+          have := needed h
+          change len p ^ 2 = 2 + 2*cos y at this
+          linarith
+        rcases elbow (b := y) h.2.1 ⟨hb.le,hb'.le⟩ hcos with e | e
+        · left; subst y; exact Prod.ext (ua x ⟨h.1,h.2.2⟩) rfl
+        · right; subst y; exact Prod.ext (ud x ⟨h.1,h.2.2⟩) rfl
+      · rintro (h | h) <;> rw [h]
+        · exact ⟨ha.1, ⟨hb.le,by linarith⟩,ha.2⟩
+        · exact ⟨hd.1, ⟨by linarith,by linarith⟩,hd.2⟩
+  · intro p hp
+    obtain ⟨a,ha,ua⟩ := shoulder (p := p) (b := 0) (by linarith) (by rw [hp,cos_zero]; norm_num)
+    refine ⟨(a,0), ⟨ha.1,⟨le_rfl, by positivity⟩,ha.2⟩, ?_⟩
+    rintro ⟨x,y⟩ h
+    have hh : len p ^ 2 = 2 + 2*cos y := needed h
+    rw [hp] at hh
+    have hy : y = 0 := by
+      rcases elbow h.2.1 ⟨le_rfl,pi_pos.le⟩ (by rw [cos_zero]; linarith) with e | e
+      · exact e
+      · have ht : y < 2*π := h.2.1.2
+        linarith
+    subst y
+    exact Prod.ext (ua x ⟨h.1,h.2.2⟩) rfl
+  · rintro p hp ⟨x,h⟩
+    nlinarith [needed h,cos_le_one x.2]
+  · intro a b hb
+    constructor
+    · intro hz
+      have h := lenSq a b
+      rw [hz] at h
+      simp [len] at h
+      rcases elbow hb ⟨pi_pos.le,le_rfl⟩ (by rw [cos_pi]; linarith) with e | e <;> linarith
+    · rintro rfl
+      ext i
+      fin_cases i <;> simp [f]
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaContractInverseFunctionArmAndElbow1.Arm

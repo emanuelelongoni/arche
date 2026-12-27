@@ -37,7 +37,8 @@ private theorem square (X : M) :
     ∀ H : M, fderiv ℝ (fun X : M => X^2) X H = X * H + H * X := by
   have h := hasStrictFDerivAt_id (𝕜 := ℝ) X
   have he : (fun X : M => X ^ 2) = id * id := by ext; simp [sq]
-  rw [he, (h.mul' h).hasFDerivAt.fderiv]
+  rw [he]
+  erw [(h.mul' h).hasFDerivAt.fderiv]
   exact ⟨h.mul' h, fun H => rfl⟩
 
 theorem m8 :
@@ -53,7 +54,7 @@ theorem m8 :
     have hi : Function.Injective L := by
       intro X Y h
       rw [hl, hl] at h
-      exact smul_right_injective ℝ (by norm_num : (2:ℝ) ≠ 0) h
+      exact smul_right_injective M (by norm_num : (2:ℝ) ≠ 0) h
     let A : M ≃L[ℝ] M := ContinuousLinearEquiv.ofBijective L
       (LinearMap.ker_eq_bot.mpr hi) (LinearMap.range_eq_top.mpr
         ((LinearMap.injective_iff_surjective (f := L.toLinearMap)).mp hi))
@@ -76,4 +77,12 @@ theorem m8 :
       fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
     have := congrArg (fun X : M => X 0 1) he
     norm_num at this
+
+#check smul_right_injective
+#check ContDiffOn.contDiffAt
+#check Metric.isClosed_closedBall
+#check HasStrictFDerivAt.sub
+#check HasStrictFDerivAt.comp
+#check norm_sub_le
+#check norm_sub_le_iff
 

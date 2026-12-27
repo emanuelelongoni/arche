@@ -8,11 +8,11 @@ mathematics: dev.ana.rates.travel-time.the-last-friday/mathematics.yaml
 assumes: []
 ---
 
-In 1960 three researchers at the University of Illinois published in *Science* [the day on which the number of people on Earth would be infinite][^doomsday]. It was Friday, 13 November 2026.
+In 1960 three researchers at the University of Illinois published in *Science* [a day on which the number of people on Earth would approach infinity][^doomsday], if it went on growing as it had grown in the last two thousand years. It was Friday, 13 November 2026.
 
-The day has passed, and we are still finitely many. But they had made no slip in the calculation. They had taken old estimates of the number of people, found a simple law that fitted all of them, and asked the law about the future. And the law had a last day.
+The day has passed, and we are still finitely many. What interests us here is not the forecast, but that a law of growth can have a last day at all. We shall look at the simplest law that has one. We have chosen it to show the idea, and do not say that it is the formula of the three.
 
-[^doomsday]: *Reported.* H. von Foerster, P. M. Mora, L. W. Amiot, [*Doomsday: Friday, 13 November, A.D. 2026*](https://doi.org/10.1126/science.132.3436.1291), Science 132 (1960), pages 1291 to 1295. We have read the abstract, and not the whole paper. The date came with an error of more than five years, so the exact Friday must have been meant with a smile.
+[^doomsday]: *Reported.* H. von Foerster, P. M. Mora, L. W. Amiot, [*Doomsday: Friday, 13 November, A.D. 2026*](https://doi.org/10.1126/science.132.3436.1291), Science 132 (1960), pages 1291 to 1295. The condition is in the subtitle of the paper. We have not read the paper itself.
 
 How can a law have a last day? Money at a fixed rate of interest grows faster and faster too, and yet it is finite on every day of the future.
 
@@ -43,7 +43,7 @@ That is the whole secret. Infinitely many steps can fit into a finite time, [if 
 
 And the people themselves? There were $1$, $2$, $4$ and $8$ billion of them in about the years [1805, 1927, 1974 and 2022][^data]. So the three doublings took about $122$, $47$ and $48$ years, where the law has $100$, $50$ and $25$. Up to 1974 this is not bad for such a simple law. After that something else has happened.
 
-[^data]: *Measured, and for the older years estimated.* From the series of [Our World in Data](https://ourworldindata.org/grapher/population), which joins the estimates of HYDE and Gapminder with those of the United Nations. The number for 1805 can easily be wrong by some percent.
+[^data]: *Estimated*, and for the older years roughly. From the series of [Our World in Data](https://ourworldindata.org/grapher/population), which joins the estimates of HYDE and Gapminder with those of the United Nations. The number for 1805 can easily be wrong by some percent.
 
 ## Ask when, not where
 
@@ -95,12 +95,12 @@ This is a much better picture than the famous steep curve. Every fast growth loo
 [^reciprocal]: ![reciprocal]
   One divided by the number of people in billions, from 1850 to 2023. The red line is the law. It meets the bottom in 2026.
 
-From 1700 to about 1990 [the points stay near the line][^reciprocal]. This is the astonishing part, and the law does not explain it. Then the points leave the line and turn away from the bottom. The greatest yearly increase, about $93$ million people, was around 1989. Since then the increase has got smaller, while the number of people went on growing.
+From 1850 to about 1990 [the points stay near the line][^reciprocal], and in the same series they do so from 1700 on. This is the astonishing part, and the law does not explain it. Then the points leave the line and turn away from the bottom. By these estimates the greatest yearly increase, about $93$ million people, was around 1990. Since then the increase has on the whole got smaller, though not in every year, while the number of people went on growing.
 
-So what had the three calculated? *If the rate goes on depending on the number in this way*, then there is a last day. That sentence is true, and will always be. The date refuted the "if", and in fact it had been refuted long before the date.
+So what does such a calculation say? *If the rate goes on growing like the square of the number*, then there is a last day. That sentence is true, and will always be. What failed is the "if", and it had failed long before the date.
 
 :::note
-*A useful habit.* If a law predicts something infinite, it does not tell you what will happen. It tells you that before that day the law will stop being true.
+*A useful habit.* If a law predicts something infinite, it does not tell you what will happen. It tells you where the law reaches its limit. If you know that the quantity stays bounded up to that day, then the law must stop describing it before the day comes.
 :::
 
 ::drills reciprocal
@@ -111,7 +111,7 @@ Often one does not need the area at all. Take a law with places where nothing mo
 
 $$x' = x\,(1 - x) .$$
 
-At $0$ and at $1$ the rate is $0$. Between them it is positive, and outside negative. Draw the line of all states, and [put an arrow in each piece][^line]. This picture is the whole future of every beginning.
+At $0$ and at $1$ the rate is $0$. Between them it is positive, and outside negative. Draw the line of all states, and [put an arrow in each piece][^line]. This picture tells the direction of every motion. A motion that stays bounded goes to the place of rest to which its arrow points. For one that runs out to infinity, as here from a negative beginning, only the area says whether it has a last day.
 
 [^line]: ![line]
   The line of states for $x' = x(1 - x)$. Above it the rate. The full point is approached from both sides, and the hollow one is left on both sides.
@@ -141,7 +141,7 @@ Let $f$ be continuous, and let $x' = f(x)$ for all $t \ge 0$. If the rate is not
 :::pause no
 Remember the condition that is missing here. Does every bucket with a hole get empty only "in the end"?
 +++
-No, a bucket is empty after a few minutes. By Torricelli's law the water sinks at the rate $x' = -2\sqrt x$, in suitable units. The square root is infinitely steep at $0$, and the area $\int_0^1\frac{ds}{2\sqrt s} = 1$ is finite. So from the height $1$ it takes the time $1$, with $x = (1 - t)^2$.
+No, a bucket is empty after a few minutes. By Torricelli's law the water sinks at the rate $x' = -2\sqrt x$, in suitable units. The square root is infinitely steep at $0$, and the area $\int_0^1\frac{ds}{2\sqrt s} = 1$ is finite. So from the height $1$ it takes the time $1$, with $x = (1 - t)^2$ up to then. From then on $x = 0$. At the time $1$ both pieces have the slope $0$, so the law holds all the time.
 :::
 
 ::live rules
@@ -165,7 +165,7 @@ So the history of mankind, a single film, can refute the law $\frac1{200}x^2$, b
 1. Close the hole with a finger, fill the bottle to $20$, and let it run. Note the times at which the water passes $10$ and $5$. This is the first film.
 2. Fill it only to $10$, and note when the water passes $5$. This is the second film.
 
-If the state knows everything, the second film is the end of the first: from $10$ to $5$ takes the same time in both. If it does not, the water remembers how long it has been running. You can also test Torricelli's law itself.
+Suppose that both runs follow one law $x' = f(x)$, where $f$ is continuous and negative from $5$ to $10$. Then the second film is the end of the first: from $10$ to $5$ takes the same time in both, namely the area under $\frac1{-f}$. If the times differ again and again, and by more than your errors, something in this supposition is wrong. The test does not say what. The water may remember how long it has been running, or the hole may have changed. You can also test Torricelli's law itself.
 
 :::pause
 By this law the time to run from the height $h$ down to the hole is a constant times $\sqrt h$. How is the time from $20$ to $5$ related to that from $5$ to the hole?
@@ -186,11 +186,11 @@ Let $k > 0$, and let $x$ be a differentiable function on an interval of times th
 +++ hint
 First show that $x(t) > 0$ for $t \ge 0$. Then look at $\frac1x$.
 +++
-The slope $kx^2$ is never negative, so $x$ never falls, and $x(t) \ge x_0 > 0$ for all $t \ge 0$ in the interval. So $\frac1x$ is defined there, and its slope is $-\frac{x'}{x^2} = -k$. Therefore $\frac1{x(t)} = \frac1{x_0} - kt$. The left side is positive. So $kt < \frac1{x_0}$ for every $t \ge 0$ in the interval, and
+The slope $kx^2$ is never negative, so $x$ never falls, and $x(t) \ge x_0 > 0$ for all $t \ge 0$ in the interval. So $\frac1x$ is defined there, and its slope is $-\frac{x'}{x^2} = -k$. Therefore $\frac1{x(t)} = \frac1{x_0} - kt$. The left side is positive. So $kt < \frac1{x_0}$ for every $t \ge 0$ in the interval, and for these $t$
 
-$$x(t) = \frac{x_0}{1 - k\,x_0\,t} \qquad\text{for } 0 \le t < \tfrac1{k\,x_0} .$$
+$$x(t) = \frac{x_0}{1 - k\,x_0\,t} .$$
 
-This grows beyond every bound when $t$ approaches $\frac1{kx_0}$.
+The interval may end earlier. The formula itself goes on up to $\frac1{kx_0}$, and grows beyond every bound when $t$ approaches this time from below.
 :::
 
 ## What this rests on
@@ -198,8 +198,8 @@ This grows beyond every bound when $t$ approaches $\frac1{kx_0}$.
 | | |
 |---|---|
 | **Assumed** | The rate depends on the state alone. For the numbers of people that is a guess, and nothing gives a reason for the square. |
-| **Follows** | The time between two places is the area under $\frac1f$. If $f$ is not too steep, a motion on a line rests for ever or never, and never turns round. |
-| **Measured** | The product of the number of people and the years left until the last day was between about $190$ and $230$ billion years from 1700 to 1990, and is now far less. |
+| **Follows** | Where $f$ is continuous and nowhere $0$, the time from $a$ to $b$ along the motion is $\int_a^b\frac{ds}{f(s)}$. If $f$ is not too steep, a motion on a line rests for ever or never, and never turns round. |
+| **Estimated from data** | The product of the number of people and the years left until the last day was between about $190$ and $230$ billion years from 1700 to 1990, and is now far less. |
 | **Ends where** | something else has a say as well: the season, the past, a second quantity. Then the state on the line is not the whole state. |
 
 ## What to take with you

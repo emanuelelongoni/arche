@@ -14,7 +14,7 @@ interface Rule {
   rate: (x: number) => number;
   /** The state at the time t, from the beginning a. */
   at: (a: number, t: number) => number;
-  /** The time at which the future ends, or the time of arrival at a place of rest. */
+  /** The time at which the future ends, if it ends. The empty bucket has a future: it stays empty. */
   last?: (a: number) => number;
   end: (a: number) => string;
   rests: number[];

@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the time as an area
   note: '*Turn the rule over.* The time for a piece of the way is its length divided by the speed. So write one over the
-    rate, and take the area between the two places.'
+    rate, and take the area between the two places. The rate must not be 0 anywhere on the way.'
   items:
   - id: dev.ana.rates.travel-time.the-last-friday/times-between-places
     marks: {purpose: ask-when-not-where, capability: apply, about: [ana.rates.travel-time], needs: [], world: growth, load: 2,
@@ -78,8 +78,8 @@ piles:
     - 1/60
     - '5'
     explanation: One over the quantity is $\frac1{12} = \frac5{60}$ and then $\frac1{15} = \frac4{60}$. It falls by $\frac1{60}$
-      in each unit of time, so $k = \frac1{60}$, and at the time $2$ it is $\frac3{60} = \frac1{20}$. It reaches $0$ at
-      the time $5$.
+      in each unit of time, so $k = \frac1{60}$, and at the time $2$ it is $\frac3{60} = \frac1{20}$. The straight line reaches $0$ at
+      the time $5$. When the time approaches $5$ from below, the quantity grows beyond every bound.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday2/Tables.lean
@@ -89,8 +89,9 @@ piles:
   title: Only the arrows
   show: 2
   place: after the bench with the rules
-  note: '*Draw the line of states.* Mark the places where the rate is 0, and one arrow in each piece between them. Then
-    every question about the far future has been answered.'
+  note: '*Draw the line of states.* Mark the places where the rate is 0, and one arrow in each piece between them. The
+    arrows give the direction. A motion that stays bounded approaches the next place of rest, if the law is not too steep.
+    Whether an unbounded one has a last day, only the area tells.'
   items:
   - id: dev.ana.rates.travel-time.the-last-friday/where-does-it-go
     marks: {purpose: read-the-arrows, capability: apply, about: [ana.rates.one-way], needs: [], world: line of states, load: 2,

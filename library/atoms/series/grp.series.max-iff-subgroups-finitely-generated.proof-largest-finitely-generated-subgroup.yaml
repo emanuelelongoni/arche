@@ -31,8 +31,12 @@ annotations:
 requires:
 - atom: grp.series.chain-conditions
   capability: apply
-  reason: Use the maximal-member form of Max to choose a maximal finitely generated subgroup inside the given
-    subgroup.
+  reason: Use the maximal-member form of Max to choose a maximal finitely generated subgroup inside the given subgroup.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Enlarge the chosen subgroup by one missing element while preserving finite generation.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesChainConditions1/Generators.lean
+  declaration: Arche.Lessons.Astra.SeriesChainConditions1.Generators.maximal
+  scope: The forward implication specified by the target. A maximal finitely generated subgroup inside each subgroup
+    would admit one more generator unless it equals that subgroup.

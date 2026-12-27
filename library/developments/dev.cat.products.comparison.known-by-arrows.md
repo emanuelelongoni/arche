@@ -5,18 +5,15 @@ status: draft
 commission: the reading "product-by-its-arrows" of the inquiry "uniqueness" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.cat.products.comparison.known-by-arrows/checks/
 mathematics: dev.cat.products.comparison.known-by-arrows/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
-Think of a number from $0$ to $5$, and tell me only its remainders on division by $2$ and by $3$. Then I know your number. If they are $1$ and $2$, it was $5$. [Every pair of remainders belongs to exactly one number][^six].
+Think of a number from $0$ to $5$, and tell me only its remainders on division by $2$ and by $3$. Then I know your number. If they are $1$ and $2$, it was $5$. Every pair of remainders belongs to exactly one number.
 
-[^six]: ![six]
-  The numbers $0$ to $5$, placed by their remainders.
+Now a number from $0$ to $11$, and its remainders on division by $2$ and by $6$. There are $2 \cdot 6 = 12$ pairs of remainders for $12$ numbers. But if you say "$0$ and $0$", I cannot tell $0$ from $6$. And nobody will ever say "$0$ and $1$".
 
-Now a number from $0$ to $11$, and its remainders on division by $2$ and by $6$. There are $2 \cdot 6 = 12$ pairs of remainders for $12$ numbers. But if you say "$0$ and $0$", I cannot tell $0$ from $6$. And [nobody will ever say "$0$ and $1$"][^twelve].
-
-[^twelve]: ![twelve]
-  Half of the places stay empty, and the others are taken twice.
+::live cat-products/remainders
 
 So a number from $0$ to $5$ is as good as a pair, though it is not a pair of anything. And counting does not show whether twelve things are as good as twelve pairs. What does it depend on?
 
@@ -46,6 +43,11 @@ The set of ordered pairs $(x, y)$ is a product, with $p(x,y) = x$ and $q(x,y) = 
 
 We could stop here if everything in mathematics were a set. But for a group or a space the elements are not everything. A product of two groups ought to be a group, and a product of two spaces a space. Which group, and which space? The definition is silent.
 
+:::aloud
+$p : P \to X$ | p, from P to X
+$p(e) = x$ | p of e is x
+:::
+
 So let us say it without elements. [Think of a fly on a window pane][^fly], and of its two shadows, one on the sill below and one on the frame beside it. Whoever knows how both shadows move knows how the fly moves. This is more than knowing a place by two numbers. It is a statement about whole motions.
 
 [^fly]: ![fly]
@@ -68,18 +70,28 @@ One writes $u = \langle a, b \rangle$.
 [^cone]: ![cone]
   Any $S$ with arrows to both factors has its arrow to $P$, and only one.
 
+:::aloud
+$p \circ u = a$ | p after u is a: first u, then p
+$1_P$ | the identity of P
+$\langle a, b \rangle$ | the pair a, b
+:::
+
 For sets nothing has changed. If $P$ answers every pair of elements exactly once, then it answers every pair of maps exactly once, as we saw. Conversely, take for $S$ a set with one element. A map from it is just the choice of an element, and we are back at the first definition.
 
 ::drills demands
 
 ## The same sentence in other places
 
-Let us carry the definition into the category of divisibility. There is at most one arrow from $S$ to $P$, so "exactly one" says only that there is one. A product of $12$ and $18$ is then a number $P$ that divides $12$ and $18$, and such that every number $S$ that divides both divides $P$ too. [We have met this number before][^gcd]. It is $6$, the greatest common divisor.
+Let us carry the definition into [the category of divisibility][^gcd]. There is at most one arrow from $S$ to $P$, so "exactly one" says only that there is one. A product of $12$ and $18$ is then a number $P$ that divides $12$ and $18$, and such that every number $S$ that divides both divides $P$ too. We have met this number before. It is $6$, the greatest common divisor.
+
+::live cat-products/refute
 
 [^gcd]: ![gcd]
   The numbers that divide $12$ or $18$. An upward line means "divides". Everything below both goes through $6$.
 
 Among the real numbers, with an arrow from $a$ to $b$ when $a \le b$, the product of two numbers is the smaller one. Among the subsets of a set, with an arrow from $A$ to $B$ when $A \subseteq B$, it is the intersection. The set of pairs, the greatest common divisor, the smaller number and the intersection are one idea, met in four places.
+
+::worlds statement
 
 ::drills elsewhere
 
@@ -103,13 +115,18 @@ Exactly one topology meets both demands. In it a set is open exactly when around
 
 Has it? There were several products of a set with two elements and a set with three: ordered pairs, and the numbers from $0$ to $5$. The definition cannot tell which is *the* product. Let us see how far apart two products can be.
 
+:::aloud
+$p'$ | p prime
+$g \circ f$ | g after f
+:::
+
 Let $P$ with $p, q$ and $Q$ with $p', q'$ both be products of $X$ and $Y$. We know nothing about $P$ and $Q$ except what they do. So let them do it to each other.
 
-$P$ has arrows to $X$ and to $Y$. Since $Q$ is a product, there is an arrow $f : P \to Q$ with $p' \circ f = p$ and $q' \circ f = q$. In the same way there is $g : Q \to P$ with $p \circ g = p'$ and $q \circ g = q'$. Now [go there and back][^round]:
+$P$ has arrows to $X$ and to $Y$. Since $Q$ is a product, there is an arrow $f : P \to Q$ with $p' \circ f = p$ and $q' \circ f = q$. In the same way there is $g : Q \to P$ with $p \circ g = p'$ and $q \circ g = q'$. Now go there and back:
 
 $$\begin{aligned} p \circ (g \circ f) &= p' \circ f = p , \\ q \circ (g \circ f) &= q' \circ f = q . \end{aligned}$$
 
-[^round]: ![round]
+::live cat-products/there-and-back
 
 So $g \circ f$ is an arrow from $P$ to $P$ that keeps both projections. But $1_P$ is another. Since $P$ is a product, there is only one such arrow, and $g \circ f = 1_P$. With the roles exchanged, $f \circ g = 1_Q$. So $f$ is an isomorphism, with $g$ as the way back.
 
@@ -124,6 +141,10 @@ Existence gave $f$ and $g$. That there is no more than one gave $g \circ f = 1_P
 :::
 
 The words "with $p' \circ f = p$ and $q' \circ f = q$" matter. Two sets with six elements each can be matched in many ways. Only one of them respects the readings, and it is this one that lets us speak of *the* product, written $X \times Y$.
+
+No line of the proof says what an arrow is. So it can be told again wherever there are arrows, and each time it becomes a proof that one may have known by another name.
+
+::worlds proof
 
 ::drills agree
 

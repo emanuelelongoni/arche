@@ -5,12 +5,15 @@ status: draft
 commission: the reading "which-axes-map-prefer" of the inquiry "svd" in docs/proposals/levels (issue 1651)
 checks: dev.lin.svd.axes.cross-on-rubber/checks/
 mathematics: dev.lin.svd.axes.cross-on-rubber/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
 Draw a cross of two perpendicular lines on a sheet of rubber. Now pull the sheet, by any invertible linear map $A$ of the plane. In general the two lines are not perpendicular any more.
 
 But you may turn the cross before you pull. *There is always a position in which the angle is a right angle before and after.* Why?
+
+::live lin-svd/own-map
 
 :::pause
 Let $v(\theta)$ be the unit vector in the direction $\theta$, and $w(\theta)$ the one that is a quarter turn further. Let $f(\theta)$ be the inner product of $Av(\theta)$ and $Aw(\theta)$. Compare $f(\theta)$ with $f(\theta + 90^\circ)$.
@@ -32,6 +35,12 @@ Which vector of the cross could one describe without speaking of angles? Look at
 In dimension three there is no single angle to turn, and the proof breaks down. Look at the ellipse again. One arm of the cross goes to its longest half axis. So let us begin there.
 
 Let $A$ be a real matrix with $n$ columns and $m$ rows, not $0$. Among all vectors of length $1$ choose one, $v_1$, for which $Av_1$ is [as long as possible][^exists]. Let $\sigma_1$ be this greatest length.
+
+:::aloud
+$\sigma_1$ | sigma one
+$\langle v, w \rangle$ | the inner product of v and w
+$\lVert Av \rVert$ | the length of A v, or: the norm of A v
+:::
 
 [^exists]: Such a vector exists, because the length of $Av$ is a continuous function on the unit sphere, and the sphere is closed and bounded.
 
@@ -87,6 +96,12 @@ To look for the longest image is a good proof and a poor recipe. How can one cal
 
 The inner products $\langle Ax, Ay \rangle$ of the images determine the lengths of the images and, for real vectors, the angle between any two images that are not $0$. Move one $A$ to the other side: $\langle Ax, Ay \rangle = \langle A^*Ax, y \rangle$, where $A^*$ is [the transposed matrix, with conjugate entries][^star]. *So the square matrix $A^*A$ knows all lengths after the map, and for real vectors all angles between images that are not $0$.*
 
+:::aloud
+$A^*$ | A star, or: the adjoint of A
+$A^{\mathsf T}$ | A transposed
+$U\Sigma V^*$ | U sigma V star
+:::
+
 [^star]: For real matrices it is the transpose: [What is the adjoint of an operator?](/read/dev.lin.spectral.adjoint.tests-for-an-equation)
 
 :::pause
@@ -106,6 +121,10 @@ Find the eigenvectors and eigenvalues of $A^{\mathsf T}A$. Which cross stays a c
 +++
 $(1, 1)$ belongs to $45$, and $(1, -1)$ to $5$. So the singular values are $\sqrt{45}$ and $\sqrt5$. The images are $A(1, 1) = (3, 9)$ and $A(1, -1) = (3, -1)$, and $3 \cdot 3 - 9 \cdot 1 = 0$. They are perpendicular.
 :::
+
+The map that you pulled at the beginning has its numbers too.
+
+::live lin-svd/own-map show=longest
 
 The last sentence of the theorem has a nice reason. For $i \le p$ it follows from $Av_i = \sigma_iu_i$ that $A^*u_i = \sigma_iv_i$: [the adjoint goes back along the same axes][^back], and it stretches by the same numbers. If $A$ is invertible, the inverse goes back too, but it divides by these numbers. So it is the adjoint exactly if all of them are $1$.
 
@@ -130,6 +149,8 @@ Both eigenvalues are $1$. But $(0, 1)$ goes to $(100, 1)$. So $\sigma_1 > 100$. 
 An even simpler example is $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Its eigenvalues are $0$ and $0$, and its singular values are $1$ and $0$.
 
 What is true? An eigenvector of length $1$ is one of the vectors of length $1$, so $|\lambda| \le \sigma_1$. And if $A$ has an orthonormal basis of eigenvectors, as every real symmetric matrix has, then the singular values are the numbers $|\lambda|$. *Eigenvalues speak about one basis on both sides, and they tell what happens when the map is repeated. Singular values speak about one step.*
+
+::live lin-svd/own-map show=eigen
 
 ::drills compare
 

@@ -47,6 +47,10 @@
     .go { padding: 7px 18px 8px; border-radius: 999px; background: #1B3A2B; color: #FAFCF7; }
     .go:hover:not(:disabled) { background: #4A6B3F; }
     .change { padding: 11px 15px; background: #fff; border: 1px solid rgba(33,51,40,.08); border-radius: 12px; margin-top: 9px; overflow-wrap: anywhere; }
+    .why { margin-bottom: 12px; }
+    .look { margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid rgba(33,51,40,.1); }
+    .look h3 { font: 400 17px/1.4 DeskSerif, Georgia, serif; }
+    .look > div { margin: 10px 0 14px; }
     .check { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 11px 0; }
     .check + .check { border-top: 1px solid rgba(33,51,40,.1); }
     .check b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 400; background: #DDE7CD; }
@@ -158,7 +162,7 @@
       sessionStorage.removeItem("desk:last");
       this.load().then(() => {
         if (last) this.undoable(JSON.parse(last));
-        if (this.page.text?.changes && !this.small) { this.panel = "checks"; this.draw(); }
+        if ((this.page.text?.changes || this.page.text?.look?.length) && !this.small) { this.panel = "checks"; this.draw(); }
       });
       setInterval(() => this.moved(), 400);
       addEventListener("scroll", () => this.place(), { passive: true, capture: true });
@@ -218,7 +222,7 @@
     async verdict(what, sure = false) {
       const { text, next } = this.page;
       if (what === "approve" && !sure && text.checks.lacks.length) { this.panel = "warn"; this.draft = null; return this.draw(); }
-      if (!(await this.send("verdict", { texts: [{ id: text.id, mark: this.mark }], verdict: what, sure }))) return;
+      if (!(await this.send("verdict", { texts: [{ id: text.id, mark: this.mark }], verdict: what, sure, how: "read" }))) return;
       const words = { approve: "Approved", back: "Sent back", reject: "Rejected" }[what] + `: ${clip(text.title, 60)}`;
       if (!next) return this.undoable({ id: text.id, words: `${words}. That was the last one.` });
       sessionStorage.setItem("desk:last", JSON.stringify({ id: text.id, words }));
@@ -274,6 +278,8 @@
         h("ul", {}, text.checks.lacks.map((l) => h("li", {}, rich(l)))), h("p.small", {}, "If it changes after your approval, you will be asked to read it again."),
         h("div.acts", { style: "margin-top:16px" }, h("button.go", { onclick: () => this.show("warn") }, "Do not approve yet"), h("button.plain", { onclick: () => this.verdict("approve", true) }, "Approve anyway"))));
       else if (this.panel === "checks" && text) side.replaceChildren(h("section.panel", { "aria-label": text.changes ? "Changes and checks" : "Checks" }, top(text.changes ? "Changes" : "Checks"),
+        text.why && h("p.small.why", {}, text.asked ? "Why it comes to you: " : "Why you are not asked to read it: ", text.why),
+        text.look?.length > 0 && h("div.look", {}, h("h3", {}, "What to look at"), text.look.map((l) => h("div", {}, h("button.spot", { title: "Show it on the page", onclick: () => this.go({ quote: l.at }) }, rich(`“${clip(l.at, 110)}”`)), h("p", {}, rich(l.ask))))),
         [["Lean", text.checks.lean.state, text.checks.lean.says], ["Astra", text.checks.astra.state, [text.checks.astra.says]]].map(([name, state, says]) => h(`div.check.check--${state}`, {}, h("b", {}, { done: "✓", open: "!", none: "–" }[state]), h("div", {}, h("h3", {}, `${name}: ${{ done: name === "Lean" ? "formalised" : "review finished", open: name === "Lean" ? "not all formalised" : "review not finished", none: "not formalised" }[state]}`), says.map((line) => h("p.small", {}, rich(line)))))),
         text.rests && h("p.small", { style: "margin-top:12px" }, `Being reworked. ${text.rests}`),
         text.changes && h("h3.sub", {}, "What changed since it went online"), text.changes && !text.changes.length && h("p.small", {}, "Only links or marks changed, no words."),

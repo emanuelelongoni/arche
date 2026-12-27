@@ -25,7 +25,9 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 - A text that is being reworked does not wait for the editor (the owner, 27 December 2026). It can be read and commented on, not approved, and assignments leave it out. These are the readings whose front matter has no `raised: <day>` yet, and what [`resting.yaml`](resting.yaml) names, each with its reason. Whoever finishes a rework takes its line out there; once that is on an open pull request, the desk shows the text again.
 - Each text shows what is certified in Lean and where Astra's review stands: `checks` in `store.mjs`. If a claim has no certificate, a theorem it takes from the library has none, or the review is not settled, the desk says so and asks before it takes an approval, for one text or for many.
 - Many texts can be chosen in Review, approved together and taken back together.
-- A text may go online when Astra has settled it and the editor has approved it as it stands.
+- A text comes to the editor only when nothing is missing any more: its certificates, Astra's review, and the reading for the house style. Its route ([docs/releases](../../docs/releases/README.md)) decides whether they are asked to read it. If they are, the page opens with the reason and the places to look at. "Passing without you" lists the others.
+- "Going online" is the next release: what the editor approved, what passes with a batch whose drawn texts they approved, and what is automatic. One yes lets the whole list go, exactly as it was on the screen. A comment on a text takes it off the list, and stops its batch.
+- "Published" shows `docs/releases/log.jsonl`: each publication with its route, its approval and what changed. An approval keeps how it was given: on the page (`read`) or from a list (`listed`).
 
 ## For Claude
 

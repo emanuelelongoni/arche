@@ -24,6 +24,7 @@ checkout, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 os.chdir(checkout)
 import astra  # noqa: E402
 import astra_work  # noqa: E402
+import release  # noqa: E402
 
 ONLINE = "origin/online"
 FIRST_DAY = datetime.date(2026, 12, 25)
@@ -175,6 +176,16 @@ for entry in yaml.safe_load(listed.read_text()) or [] if listed.exists() else []
         rests |= {u: entry["why"] for u in present if (u.startswith(name[:-1]) if name.endswith("*") else u == name)}
 
 
+def place_of(unit):
+    """(title, address) of a text without a page of its own: exercises are called after the page where they stand."""
+    kind, name = unit.split(":")
+    if kind == "drills" and f"reading:{name}" in present:
+        return f"Exercises: {title_of(main_file(f'reading:{name}'), name)}", f"/read/{name}"
+    if kind == "drills" and name in here.atoms:
+        return f"Exercises: {title_of(None, name)}", f"/atom/{name}"
+    return title_of(main_file(unit), name), None
+
+
 def files_of(units):
     """The files of a text, with the list of certificates that a page above the inquiries keeps beside it."""
     files = [f for u in units for f in here.parts(u)]
@@ -187,7 +198,27 @@ def main_file(unit):
     return next(f for f in here.parts(unit) if "/pictures/" not in f)
 
 
-texts = []
+# ---- the route of each text to the site (docs/releases/README.md) ----
+
+rules, batches = release.load("routes.yaml"), release.load("batches.yaml") or []
+drawn = {u for b in batches for u in b["drawn"]}
+
+
+def triage(unit, changed=None):
+    """The route with its reason, whether the owner is asked to read the text, and what a house reader left for them."""
+    found = release.note(unit)
+    fresh = found if found and found["text"] == present[unit] else None
+    route, why, batch = release.route(unit, rules, batches, fresh, changed)
+    return {"route": route, "why": why, "batch": batch, "asked": route == "yours" or unit in drawn,
+            "look": (fresh or {}).get("look") or [], "house": route == "automatic" or bool(fresh)}
+
+
+def finished(text):
+    """Nothing is missing any more: certificates, those of the library included, Astra's review, the reading for the house style."""
+    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["draft"] or text["rests"])
+
+
+texts, covered = [], set()
 for unit in present:
     kind, name = unit.split(":")
     if kind not in KINDS or unit in before:
@@ -200,16 +231,15 @@ for unit in present:
     states = [review(u) for u in [unit, *also]]
     state = next(s for s in ("unread", "reading", "talk", "changed", "read") if s in states)
     proved = lean(files_of([unit, *also]))
-    left = proved["open"]
     claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(file, name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "ready": state == "read" and not left and held.get(file) not in drafts and unit not in rests,
-        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts,
+        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, **triage(unit),
     })
+    covered |= {unit, *also}
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
 
 
@@ -245,16 +275,26 @@ for unit in present:
         continue
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
-    state, proved = review(unit), lean(files_of([unit, *also]))
+    state, proved, what = review(unit), lean(files_of([unit, *also])), changes(path)
+    size = release.share_changed(what, (prose if path.endswith(".tsx") else plain)(here.read(path)))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
                   "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
-                  "ready": state == "read" and not proved["open"] and unit not in rests, "said": (latest.get(unit) or {}).get("said"),
-                  "pull": None, "changes": changes(path)})
+                  "said": (latest.get(unit) or {}).get("said"),
+                  "pull": None, "draft": False, "changes": what, **triage(unit, size)})
+    covered.add(unit)
+
+for t in texts:
+    t["ready"] = finished(t)
+
+# What has no page of its own at the desk: exercises, and plans that changed. They go online with the texts they belong to.
+beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place_of(u))), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before,
+           "ready": review(u) == "read" and not lean(files_of([u]))["open"] and u not in rests}
+          for u in present if u.split(":")[0] in ("drills", "family") and u not in covered and before.get(u) != present[u]]
 
 
 # ---- every unit of the plan, on its level ----
 
-waits = {t["id"]: "ready" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
+waits = {t["id"]: "ready" if t["ready"] and t["asked"] else "passing" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
 
 
 def level(kind, planned):
@@ -311,6 +351,9 @@ out.write_text(json.dumps({
     "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
     "texts": texts,
     "rests": rests,
+    "beside": beside,
+    "batches": [{**b, "day": str(b["day"])} for b in batches],
+    "names": {u: place_of(u)[0] for u in present},
     "levels": by_level,
     "atoms": {"online": atoms_of(online), "written": atoms_of(here)},
     "online": {"sha": git("rev-parse", "--short", ONLINE).strip(), "at": git("log", "-1", "--format=%cI", ONLINE).strip()},

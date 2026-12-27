@@ -73,7 +73,7 @@ class Tree:
         self.sha = git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
         self.files = {}
         for line in git("ls-tree", "-r", "-z", self.sha, "--", "library", "lean/Arche",
-                        KINDS["design"], "web/components/days", "web/lib/days").split("\0"):
+                        "docs/proposals/levels", "web/components/days", "web/lib/days").split("\0"):
             if line:
                 meta, path = line.split("\t", 1)
                 mode, _, blob = meta.split()

@@ -3,6 +3,8 @@ namespace Arche.Lessons.Astra.ClaimsDevRingSpecSurfaceWhereCurvesMeet1.Quadratic
 open Polynomial
 noncomputable section
 
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
+
 def J : Ideal ℤ[X] := Ideal.span {7, X^2+1}
 def g : (ZMod 7)[X] := X^2+1
 def red := mapRingHom (Int.castRingHom (ZMod 7))
@@ -21,23 +23,23 @@ lemma kernel : RingHom.ker φ = J := by
     ext f
     rw [RingHom.mem_ker,AdjoinRoot.mk_eq_zero,Ideal.mem_span_singleton]
   rw [φ, ← RingHom.comap_ker, hm, Ideal.comap_map_of_surjective' red onto,
-    hk, sup_comm, ← Ideal.span_union]
+    hk, ← Ideal.span_union]
   simp [J]
 
 lemma irr : Irreducible g := by
-  apply irreducible_of_degree_le_three_of_not_isRoot
+  refine irreducible_of_degree_le_three_of_not_isRoot (p := g) ?_ ?_
   · simp [g]
   · simpa [g,IsRoot] using (show ∀ x : ZMod 7, x^2+1 ≠ 0 by decide)
 
 lemma quotient : IsField (ℤ[X] ⧸ J) ∧ Nat.card (ℤ[X] ⧸ J) = 49 := by
-  letI : Fact (Irreducible g) := ⟨irr⟩
+  let : Fact (Irreducible g) := ⟨irr⟩
   let E := (Ideal.quotEquivOfEq kernel.symm).trans
     (RingHom.quotientKerEquivOfSurjective
       (show Function.Surjective φ from AdjoinRoot.mk_surjective.comp onto))
   constructor
-  · exact E.toMulEquiv.isField_congr.mpr (Field.toIsField _)
+  · exact E.toMulEquiv.isField_congr.mpr (Field.toIsField (AdjoinRoot g))
   rw [Nat.card_congr E.toEquiv,
-    Nat.card_congr (AdjoinRoot.powerBasisAux irr.ne_zero).equivFun.toEquiv, Nat.card_fun]
+    Nat.card_congr (AdjoinRoot.powerBasisAux (f := g) irr.ne_zero).equivFun.toEquiv, Nat.card_fun]
   simp [g,Nat.card_eq_fintype_card,ZMod.card]
 
 theorem certificate :

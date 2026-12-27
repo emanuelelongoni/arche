@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* Suppose that $G$ has no closed walk of odd length. Let $x$ and $y$ be neighbours. If walks of the same length $t$ led from $x$ and from $y$ to one vertex $z$, then the first one, the second one backwards and the edge from $y$ to $x$ would form a closed walk of the odd length $2t+1$. So (b) of [[prob.mixing.forgets]] fails, and the walk does not forget its start.
 
-  *Step 3.* Part (b). A king can go round three squares that touch each other, in three moves. So he forgets. A knight changes the colour of his square in each move. So he comes back only after an even number of moves, and he does not forget. Both boards are connected, since each piece can get from every square to every other.
+  *Step 3.* Part (b). A king can go round three squares that touch each other, in three moves. So he forgets. A knight changes the colour of his square in each move. So he comes back only after an even number of moves, and he does not forget. Both boards are connected, since each piece can get from every square to every other. A knight needs at most three moves to a square that has a side in common with his own.
 
   *Step 4.* Part (c). Let $S'$ be the set of all vertices to which a walk of even length leads from $x$. Two steps at once lead from $S'$ to $S'$. So $P^2$, restricted to $S'$, is a stochastic matrix. For $u,v\in S'$ a walk of even length $2m$ leads from $u$ to $v$, by way of $x$. From $v$ one comes to $v$ in $2m$ steps by going to and fro. So $u$ and $v$ can be at $v$ after $m$ double steps. By [[prob.mixing.forgets]] the differences of the chances for the starts $u$ and $v$ tend to $0$ along the even times. A difference after one more step is a sum of such differences, each multiplied by a chance. So the differences tend to $0$ along the odd times too.
 source:
@@ -55,3 +55,10 @@ steps:
   title: One side
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Chains/OddCircle.lean
+  declaration: Arche.Lessons.Next.N12Chains.OddCircle.odd_circle
+  scope: 'All three parts, by the steps of the prose: (a) for every finite connected graph with an edge, (b) for
+    the graphs of the king and the knight on the 8 by 8 board, whose connectedness is proved too, (c) with the square
+    of the matrix restricted to the vertices that a walk of even length reaches. The converse of (c) is included:
+    if the differences tend to 0 for two starts, a walk of even length joins them.'

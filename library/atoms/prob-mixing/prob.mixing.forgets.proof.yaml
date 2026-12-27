@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* (a) implies (b). Let $x,y\in S$. For each $t$ the numbers $(P^t)_{yz}$ have the sum $1$, so one of them is at least $\frac1{|S|}$. By (a) there is a $t$ such that $(P^t)_{xz}$ and $(P^t)_{yz}$ differ by less than $\frac1{|S|}$ for all of the finitely many $z$. For this $t$ and this $z$ both are positive.
 
-  *Step 2.* Suppose (b). Two walkers move on $S$. If they are at $x\ne y$, they go to $x'$ and $y'$ with the chance $p_{xx'}p_{yy'}$. If both are at $x$, they go together to $x'$ with the chance $p_{xx'}$. This is a chain on $S\times S$. In each step each of the walkers, seen alone, goes from $x$ to $x'$ with the chance $p_{xx'}$, wherever the other one is. So each walker alone is a chain with the matrix $P$.
+  *Step 2.* Suppose (b). Two walkers move on $S$. If they are at $x\ne y$, they go to $x'$ and $y'$ with the chance $p_{xx'}p_{yy'}$. If both are at $x$, they go together to $x'$ with the chance $p_{xx'}$. This is a chain on $S\times S$. In each step each of the walkers, seen alone, goes from $x$ to $x'$ with the chance $p_{xx'}$, wherever the other one is. So each walker alone is a chain with the matrix $P$: add the weights of the courses of the pair over all moves of the other walker, the last step first.
 
   *Step 3.* Let $T$ be the first $t\ge0$ at which the two walkers are in one state. There are $c>0$ and $0\le\theta<1$ with $P_{(x,y)}(T>t)\le c\,\theta^t$ for all $x,y,t$. For this we show that the set of the pairs $(z,z)$ can be reached from every pair $(x,y)$. Take $t$ and $z$ from (b), and a course of $t$ steps from $x$ to $z$ and one from $y$ to $z$, both with positive chances. If the two courses are at one state at an earlier time, the first such time is a meeting that has a positive chance. Otherwise the pair goes along both courses with a positive chance, the product of the two. Now [[prob.chains.hitting-finite]] applies.
 
@@ -57,3 +57,10 @@ steps:
   title: The equilibrium
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N12Chains/Forgets.lean
+  declaration: Arche.Lessons.Next.N12Chains.Forgets.forgets
+  scope: The whole statement, by the five steps of the prose, with the walk of pairs that go independently until
+    they meet and together from then on. The chances of X_t in B and of T > t are sums over the paths of the chain
+    and of the walk of pairs. The bounds for T and the existence of a stationary distribution come from the certificates
+    of prob.chains.hitting-finite and lin.positive.stationary, as the prose cites them.

@@ -9,6 +9,17 @@ import Arche.Lessons.Next.N12Averages.ManyFromOne
 import Arche.Lessons.Next.N12Averages.NoBound
 import Arche.Lessons.Next.N12Averages.NoMean
 import Arche.Lessons.Next.N12Averages.SharesSettle
+import Arche.Lessons.Next.N12Chains.Backwards
+import Arche.Lessons.Next.N12Chains.DiceRow
+import Arche.Lessons.Next.N12Chains.DieIsRead
+import Arche.Lessons.Next.N12Chains.Forgets
+import Arche.Lessons.Next.N12Chains.LastOnCircle
+import Arche.Lessons.Next.N12Chains.OddCircle
+import Arche.Lessons.Next.N12Chains.RoundTrips
+import Arche.Lessons.Next.N12Chains.RowWithoutBeginning
+import Arche.Lessons.Next.N12Chains.Share
+import Arche.Lessons.Next.N12Chains.Shortcut
+import Arche.Lessons.Next.N12Chains.SwapAnyTwo
 import Arche.Lessons.Next.N12Chance.Averages
 import Arche.Lessons.Next.N12Chance.BadLuck
 import Arche.Lessons.Next.N12Chance.Box

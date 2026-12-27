@@ -102,8 +102,6 @@ lemma later (h : Fair μ I) : Fair μ fun i => I (i + 1) where
   indep := h.indep.precomp (add_left_injective 1)
   unif _ := h.unif _
 
-variable [IsProbabilityMeasure μ]
-
 /-- The first instruction is independent of what the later ones bring about. -/
 lemma first_step (h : Fair μ I) (f : Q → ι → Q) (q : Q) (t : ℕ) (F : Set (List Q)) (i : ι) :
     μ.real ({ω | I 0 ω = i} ∩ {ω | visited f q (fun j => I (j + 1) ω) t ∈ F}) =
@@ -115,14 +113,18 @@ lemma first_step (h : Fair μ I) (f : Q → ι → Q) (q : Q) (t : ℕ) (F : Set
   have ind : IndepFun (I 0) (fun ω (j : Fin t) => I (j + 1) ω) μ := by
     have k := h.indep.indepFun_finset {0} (Ico 1 (t + 1))
       (disjoint_left.2 fun i a b => by simp at a b; omega) h.meas
+    have m0 : Measurable fun u : ({0} : Finset ℕ) → ι => u ⟨0, by simp⟩ :=
+      measurable_pi_apply _
     exact k.comp (φ := fun u => u ⟨0, by simp⟩)
       (ψ := fun u (j : Fin t) => u ⟨j + 1, by simp⟩)
-      (measurable_pi_apply _) (Measurable.of_eval fun _ => measurable_pi_apply _)
+      m0 (Measurable.of_eval fun _ => measurable_pi_apply _)
   have z : {ω | I 0 ω = i} = I 0 ⁻¹' {i} := rfl
   rw [e, ← h.unif 0 i, z, measureReal_def,
     ind.measure_inter_preimage_eq_mul _ _ (measurableSet_singleton i)
       (Set.toFinite _).measurableSet, ENNReal.toReal_mul]
   rfl
+
+variable [IsProbabilityMeasure μ]
 
 /-- The chance of an event about the first `t` steps is the weight of its paths. -/
 theorem law [Fintype Q] [DecidableEq Q] (h : Fair μ I) (f : Q → ι → Q) (q : Q) (t : ℕ)
@@ -143,7 +145,7 @@ theorem law [Fintype Q] [DecidableEq Q] (h : Fair μ I) (f : Q → ι → Q) (q 
       rw [first_step h, ih (later h)]
       rfl
     · intro i _ j _ ne
-      exact disjoint_left.2 fun ω a b => ne (a.1.symm.trans b.1)
+      exact Set.disjoint_left.2 fun ω a b => ne (a.1.symm.trans b.1)
     · intro i _
       exact (h.meas 0 (measurableSet_singleton i)).inter (visited_meas (later h) _ _ _ _)
 
@@ -166,7 +168,7 @@ lemma lt_first (A : Set ℕ) (t : ℕ) : (t : ℕ∞) < first A ↔ ∀ s ≤ t,
 /-- A number is a column of ones. -/
 lemma column (m : ℕ∞) : (m : ℝ≥0∞) = ∑' t : ℕ, if (t : ℕ∞) < m then 1 else 0 := by
   induction m using ENat.recTopCoe with
-  | top => simp [ENNReal.tsum_const_eq_top_of_ne_zero]
+  | top => simp
   | coe m =>
     rw [tsum_eq_sum (s := range m) fun t ht => ite_eq_right (by simpa using ht),
       sum_congr rfl fun t ht => ite_eq_left (by simpa using ht)]

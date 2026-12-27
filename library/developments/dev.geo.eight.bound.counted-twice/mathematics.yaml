@@ -1,0 +1,40 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The section "Each with each", and the proof in writing'
+  claim: >-
+    Let L >= 2, and let N arcs of the length 1 with the middles p_1, ..., p_N lie on a circle of the length L. Let d(p, q)
+    be the distance on the circle and f(d) = max(0, 1 - d). The common part of the arcs around p_j and p_l has the length
+    f(d(p_j, p_l)). The sum of f(d(p_j, p_l)) over all j and l is the integral over the circle of n(t)^2, where n(t) is the
+    number of arcs that contain t, and it is at least N^2/L. If no two arcs with j other than l have a common piece of positive
+    length, then N <= L.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: 'The section "Wave by wave"'
+  claim: >-
+    For all real x with |x| <= 3, max(0, 1 - |x|) is the sum over all integers k of (1/6) s(k)^2 e^{2 pi i k x/6}, where
+    s(k) = sin(pi k/6)/(pi k/6) for k other than 0 and s(0) = 1. The sum converges absolutely. For all real y and
+    p_1, ..., p_N the sum of e^{2 pi i y (p_j - p_l)} over all j and l is the square of the absolute value of the sum of
+    e^{2 pi i y p_j} over all j.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: 'The section "The overlap of two balls"'
+  claim: >-
+    Let a periodic set of centres v_j + x, with j from 1 to N and x in a lattice of the covolume D, be given, and let B be the volume of a ball
+    of the radius r/2 in R^n. Let f(x) be the volume of the common part of two such balls with the centres 0 and x. Let n(t) be the number of
+    these balls around the centres that contain t. Then the sum of f over all x + v_j - v_l is the integral of n(t)^2 over a cell of the lattice and at least
+    (N B)^2/D. If any two different centres have at least the distance r, the sum is N B, and N B/D <= 1.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: 'The problem "Six cars"'
+  claim: >-
+    If six arcs of the length 1 on a circle of the length 6 have in pairs no common piece of positive length, then every point of the circle but finitely
+    many lies in exactly one of them.
+  lean:
+    scope: To be written.
+    status: open

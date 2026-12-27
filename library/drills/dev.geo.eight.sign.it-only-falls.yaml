@@ -1,0 +1,58 @@
+owner: dev.geo.eight.sign.it-only-falls
+piles:
+- name: constant
+  title: Which term decides?
+  show: 2
+  place: after the picture of the jump
+  note: '*The largest term first.* The integral of an exponential function is a fraction, and a fraction has a sign on each side of its pole. Then multiply by the square.'
+  items:
+  - id: dev.geo.eight.sign.it-only-falls/beside-two
+    marks: {purpose: sign-beside-a-pole, capability: apply, about: [geo.eight.magic, geo.eight.double-zeros], needs: [], world: real line, load: 2, belief: A larger constant makes the function larger everywhere.}
+    form: choice
+    question: 'For $s > 2$ let $h(s) = 4\sin^2\left(\frac{\pi s}2\right)\int_0^\infty k\,e^{2\pi t}e^{-\pi st}\,dt$ with a number $k > 0$. The function $h$ is continued to $0 < s < 2$ by the formula that one gets for the integral. Where is $h$ negative?'
+    options: ['For $0 < s < 2$', 'For $2 < s < 4$', 'Nowhere', 'For all $s > 0$ except $s = 2$']
+    notes: ['', 'There the integral is positive.', 'What is the integral, as a formula?', 'For $s > 2$ nothing under the integral is negative.']
+    answer: 0
+    explanation: 'The integral is $\frac k{\pi(s - 2)}$ for $s > 2$. The continued formula is negative for $s < 2$, and the square in front is positive for $0 < s < 2$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.eight.sign.it-only-falls/what-is-left
+    marks: {purpose: cancel-the-largest-term, capability: apply, about: [geo.eight.two-solutions, geo.eight.magic], needs: [], world: real line, load: 2, belief: If the largest terms cancel, nothing is left.}
+    form: numbers
+    question: 'For large $t$ let $a(t)$ be nearly $-5e^{2\pi t} + 12t - 40$ and $b(t)$ nearly $e^{2\pi t} + 6$, both up to terms that tend to $0$. Choose $c$ so that in $a + cb$ the exponential functions cancel. What is left is $mt + n$, up to terms that tend to $0$.'
+    rows: ['$c$', '$m$', '$n$']
+    answer: [5, 12, -10]
+    explanation: '$c = 5$, and $5 \cdot 6 - 40 = -10$. In the same way $\frac{36}{\pi^2} \cdot 144 - \frac{18144}{\pi^2} = -\frac{12960}{\pi^2}$.'
+    lean: {status: open, scope: To be written.}
+- name: falling
+  title: Which end?
+  show: 1
+  place: after "smaller than this for all t > 0"
+  note: '*Two ends, two limits.* A function that falls lies below one of its limits and above the other. Say which before you use it.'
+  items:
+  - id: dev.geo.eight.sign.it-only-falls/which-line
+    marks: {purpose: falling-and-its-limits, capability: explain, about: [geo.eight.inequality], needs: [], world: half-line, load: 2, belief: A decreasing function is smaller than its limit at infinity.}
+    form: fault
+    question: 'Let $u$ and $v$ be positive functions with derivatives for $t > 0$, and let $u'' v - uv'' < 0$ for all $t$. Someone wants to compare $u$ and $v$. Which is the first line that does not follow?'
+    lines:
+    - 'The quotient $\frac uv$ has a negative derivative.'
+    - 'So $\frac uv$ is strictly decreasing for $t > 0$.'
+    - 'The quotient has a limit $l \ge 0$ for $t \to \infty$.'
+    - 'So $u(t) < l\,v(t)$ for all $t > 0$.'
+    answer: 3
+    explanation: 'A quotient that falls is larger than its limit for $t \to \infty$. It is smaller than its limit for $t \to 0$, if there is one. So one gets $u > lv$ here. The third line is right, since a falling function that is positive has a limit.'
+    lean: {status: open, scope: To be written.}
+- name: product
+  title: The last bracket
+  show: 1
+  place: after "eight years after the first proof"
+  note: '*Change one fact.* The sign of the last bracket rests on two small facts about two series. Take one of them away and see what is left.'
+  items:
+  - id: dev.geo.eight.sign.it-only-falls/last-bracket
+    marks: {purpose: positive-as-a-sum-of-squares, capability: explain, about: [geo.eight.inequality], needs: [], world: real numbers, load: 2, belief: The bracket is positive for all positive numbers.}
+    form: choice
+    question: 'Let $U, J > 0$ and $E$ be real numbers, and let $B = \tfrac34U^2 + \tfrac14J(J - 2E)$. Which of these conditions is enough for $B > 0$?'
+    options: ['$E \le 1$ and $J \ge 2$', '$E \le 1$', '$J \ge 2$', '$E \le J$']
+    notes: ['', 'Take $E = 1$, $J = 1$ and a small $U$.', 'Take a large $E$.', 'Take $E = J$ and a small $U$.']
+    answer: 0
+    explanation: 'With $E \le 1$ and $J \ge 2$ the second term is not negative, and the first is positive. For $E = J = 1$ the second term is $-\tfrac14$, and $\tfrac34U^2$ may be smaller than $\tfrac14$.'
+    lean: {status: open, scope: To be written.}

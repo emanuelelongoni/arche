@@ -1,0 +1,68 @@
+owner: dev.geo.eight.bound.counted-twice
+piles:
+- name: pairs
+  title: The sum over all pairs
+  show: 2
+  place: after "which is more than 7"
+  note: '*Count each pair twice.* The first car with the second and the second with the first are two pairs, and a car with itself is one. Then ask how small the sum can get if you may move the cars.'
+  items:
+  - id: dev.geo.eight.bound.counted-twice/add-overlaps
+    marks: {purpose: sum-over-pairs, capability: apply, about: [geo.eight.linear-bound], needs: [], world: circle, load: 2, belief: Each pair of different cars counts once.}
+    form: numbers
+    question: 'Four cars of the length $1$ stand on a ring road of the length $10$. The overlaps of all ordered pairs are added, and a car overlaps itself by $1$. What is the sum?'
+    rows: ['No two different cars overlap', 'Two cars have the distance $\tfrac12$, and no others overlap', 'All four stand at the same place']
+    answer: [4, 5, 16]
+    explanation: 'The four pairs of a car with itself give $4$. A distance of $\tfrac12$ gives an overlap of $\tfrac12$, and it counts twice. If all stand at one place, each of the $16$ pairs gives $1$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.eight.bound.counted-twice/how-small
+    marks: {purpose: sum-over-pairs, capability: explain, about: [geo.eight.linear-bound], needs: [], world: circle, load: 2, belief: The sum over the pairs can be made as small as the number of cars.}
+    form: choice
+    question: 'Twelve cars of the length $1$ stand on a ring road of the length $8$, wherever you like. What is certain about the sum of the overlaps of all ordered pairs, each car with itself included?'
+    options: ['It is at least $18$.', 'It is at least $12$, and for some places it is $12$.', 'It is at most $12$.', 'Nothing, as it depends on the places.']
+    notes: ['', 'It is at least $12$. But for exactly $12$ no two cars could overlap.', 'Put all cars at one place.', 'It depends on them, but how many cars are above a place on average?']
+    answer: 0
+    explanation: 'On average $\tfrac{12}8$ cars stand above a place. The sum is the integral of the square of their number, and so at least $8 \cdot \left(\tfrac{12}8\right)^2 = 18$.'
+    lean: {status: open, scope: To be written.}
+- name: waves
+  title: Which functions will do?
+  show: 1
+  place: after "What it must not be is positive"
+  note: '*Look at the shares.* A function may be negative somewhere and still have shares that are all positive, and the other way round. For a sum of cosines the shares can be read off.'
+  items:
+  - id: dev.geo.eight.bound.counted-twice/which-functions
+    marks: {purpose: shares-not-negative, capability: recognise, about: [geo.eight.linear-bound, ana.transform.poisson-lattice], needs: [], world: circle, load: 2, belief: The function itself must not be negative.}
+    form: choice
+    many: true
+    question: 'Let $f$ be a function on the ring of the length $1$. For which of these $f$ is $\sum_{j,l} f(p_j - p_l) \ge N^2$ for all numbers $N$ and all places $p_1, \dots, p_N$?'
+    options: ['$1 + 3\cos 2\pi x$', '$1 - \cos 2\pi x$', '$1 + \cos 2\pi x + 2\cos 4\pi x$', '$1 + \cos 2\pi x - \tfrac12\cos 4\pi x$']
+    notes: ['', 'Take a single place, $N = 1$.', '', 'Take two places with the distance $\tfrac12$.']
+    answer: [0, 2]
+    explanation: 'The constant $1$ contributes $N^2$, and a term $c\cos 2\pi kx$ contributes $c$ times a square. So positive shares are enough, although $1 + 3\cos 2\pi x$ is itself often negative. For $1 - \cos 2\pi x$ a single place gives $0$. For the last one, the places $0$ and $\tfrac12$ give $4 + 0 - 2 = 2$, less than $4$.'
+    lean: {status: open, scope: To be written.}
+- name: bound
+  title: What the bound knows
+  show: 2
+  place: after "few compared with those inside"
+  note: '*Change the function a little.* What happens to the bound if you multiply the function, or stretch it? Then watch where the smallest distance enters the proof, since it enters only once.'
+  items:
+  - id: dev.geo.eight.bound.counted-twice/five-times
+    marks: {purpose: read-the-bound, capability: explain, about: [geo.eight.linear-bound], needs: [], world: 'R^n', load: 1, belief: A larger function gives a larger bound.}
+    form: choice
+    question: 'Let $f$ satisfy the conditions of the bound of Cohn and Elkies for $r$, so that no packing has a greater density than $V_n(r/2)^n f(0)/\hat f(0)$. What does the function $5f$ give?'
+    options: ['The same bound', 'A bound five times as large', 'A bound five times as small', 'No bound, since the conditions fail']
+    notes: ['', 'What happens to $\hat f(0)$?', 'What happens to $f(0)$?', 'Which sign has changed?']
+    answer: 0
+    explanation: 'All signs stay, and $f(0)$ and $\hat f(0)$ are both multiplied by $5$. Only the shape of $f$ counts.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.eight.bound.counted-twice/which-line
+    marks: {purpose: read-the-bound, capability: explain, about: [geo.eight.linear-bound], needs: [], world: 'R^n', load: 2, belief: The two conditions on signs concern the same points.}
+    form: fault
+    question: 'Let $f$ be continuous with $f(x) \le 0$ for $|x| \ge r$, and let $f$ and $\hat f$ decrease so fast that Poisson’s formula holds. Let $\hat f(0) > 0$, and *suppose nothing else about $\hat f$*. The centres of a packing are $v_j + x$ with $x$ in a lattice $\Lambda$ of the covolume $D$ and $1 \le j \le N$, and any two have at least the distance $r$. Which is the first line that does not follow?'
+    lines:
+    - 'The sum of $f(x + v_j - v_l)$ over all $j$, $l$ and all $x$ in $\Lambda$ is at most $Nf(0)$.'
+    - 'The same sum is $\frac1D\sum_y \hat f(y)\,\bigl|\sum_j e^{2\pi i\langle y, v_j\rangle}\bigr|^2$, over all $y$ in the dual lattice.'
+    - 'So it is at least $\frac1D\hat f(0)N^2$.'
+    - 'So $\frac ND \le \frac{f(0)}{\hat f(0)}$.'
+    answer: 2
+    explanation: 'To keep only the term with $y = 0$ one must know that no other term is negative. The squares are not negative, but $\hat f(y)$ may be.'
+    lean: {status: open, scope: To be written.}

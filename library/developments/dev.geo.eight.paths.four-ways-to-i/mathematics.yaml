@@ -1,0 +1,41 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, and "The zeros by force"'
+  claim: >-
+    For every complex z with Im z > 0 let e_z(x) = exp(pi i |x|^2 z) for x in R^8. The Fourier transform of e_z is z^(-4) e_{-1/z}. In particular, for t > 0 the function
+    exp(-pi t |x|^2) + t^(-4) exp(-pi |x|^2/t) is its own Fourier transform.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: 'The section "Through one point", and the tool there'
+  claim: >-
+    The map z -> -1/z takes the ray of all it with t > 0 to itself and turns it round. It takes the ray of all -1 + it with t > 0 onto the half circle in the upper half-plane
+    with the ends 0 and 1. Its only fixed point in the upper half-plane is i. It takes the segment from -1 to i, without -1, to an arc of a circle from 1 to i, without 1, and the segment from
+    1 to i, without 1, to an arc of a circle from -1 to i, without -1.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: 'The section "What the weight must satisfy", and the proof in writing'
+  claim: >-
+    Let e be 1 or -1, let r and P be functions on the upper half-plane H with P(z) = e z^2 r(-1/z) for all z in H. Then w^2 P(-1/w) = e r(w) and w^2 r(-1/w) = e P(w) for all w in H.
+    And w^2 P(1 - 1/w) = e P(w - 1) holds for all w in H if and only if r(z + 1) = e r(z) for all z in H.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: 'The section "The defect of E_2"'
+  claim: >-
+    Let r, B, C be functions on the upper half-plane with the period 1, and let P(z) = z^2 r(z) + z B(z) + C(z). Then P(z + 1) - 2 P(z) + P(z - 1) = 2 r(z).
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: 'The problem "A function of your own"'
+  claim: >-
+    Let h be continuous on [1, infinity) and 0 for large t. Let f(x) be the integral over t >= 1 of h(t) (exp(-pi t |x|^2) - t^(-4) exp(-pi |x|^2/t)), for x in R^8.
+    Then the Fourier transform of f is -f, and f(0) is the integral of h(t) (1 - t^(-4)). There is an h other than 0 with f(0) = 0.
+  lean:
+    scope: To be written.
+    status: open

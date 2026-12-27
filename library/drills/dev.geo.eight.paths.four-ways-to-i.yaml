@@ -1,0 +1,58 @@
+owner: dev.geo.eight.paths.four-ways-to-i
+piles:
+- name: second
+  title: Shifting to both sides
+  show: 1
+  place: after "the same weight, shifted to where it is now"
+  note: '*Forward, twice back to the middle, and backward.* The combination that comes from the sine is one that one knows from sequences. Try it on simple functions before it is needed.'
+  items:
+  - id: dev.geo.eight.paths.four-ways-to-i/second-difference
+    marks: {purpose: second-difference, capability: apply, about: [geo.eight.functional-equation], needs: [], world: upper half-plane, load: 2, belief: The second difference of a linear function is its slope.}
+    form: numbers
+    question: 'For a function $\Phi$ of $z$ let $\Phi(z + 1) - 2\Phi(z) + \Phi(z - 1)$ be its second difference. What is it for these functions?'
+    rows: ['$z^2$', '$7z + 3$', '$5z^2 - 4z$']
+    answer: [2, 0, 10]
+    explanation: '$(z+1)^2 + (z-1)^2 = 2z^2 + 2$, so $z^2$ gives $2$. For $z$ the two shifts cancel, and a constant gives $1 - 2 + 1 = 0$ times itself. So only the square counts, and $5z^2$ gives $10$.'
+    lean: {status: open, scope: To be written.}
+- name: zeros
+  title: Where the formula speaks
+  show: 1
+  place: after "This is just what we want"
+  note: '*A product with a zero.* A factor that is $0$ makes a product $0$ only if the other factor is a number. Ask at each place whether it is.'
+  items:
+  - id: dev.geo.eight.paths.four-ways-to-i/which-line
+    marks: {purpose: zero-times-diverging, capability: explain, about: [geo.eight.double-zeros], needs: [], world: half-line, load: 2, belief: A factor zero makes the product vanish to the same order whatever stands beside it.}
+    form: fault
+    question: 'For $s > 2$ let $h(s) = 4\sin^2\left(\frac{\pi s}2\right)\int_0^\infty \Phi(t)e^{-\pi st}\,dt$ with $\Phi(t) = e^{2\pi t}$ for all $t \ge 0$. Someone asks how $h$ behaves near $s = 2$. Which is the first line that does not follow?'
+    lines:
+    - 'For $s > 2$ the integral converges.'
+    - 'The square of the sine is $0$ at $s = 2$, and near $2$ it is at most a constant times $(s - 2)^2$.'
+    - 'So $h(s)$ is at most a constant times $(s - 2)^2$ for $s$ near $2$, $s > 2$.'
+    - 'So $\frac{h(s)}{s - 2}$ tends to $0$ if $s > 2$ tends to $2$.'
+    answer: 2
+    explanation: 'The integral is $\frac1{\pi(s - 2)}$, and it grows beyond all bounds near $2$. So $h(s)$ is nearly $\frac{\pi^2(s-2)^2}{\pi(s-2)} = \pi(s - 2)$. One of the two zeros is left.'
+    lean: {status: open, scope: To be written.}
+- name: letters
+  title: Playing with three letters
+  show: 2
+  place: after the two solutions
+  note: '*Letter by letter.* Replace each letter, square the signs, and only then put the fraction together. A factor $z^2$ above and $z^4$ below leaves one $z^{-2}$.'
+  items:
+  - id: dev.geo.eight.paths.four-ways-to-i/one-step
+    marks: {purpose: exchange-letters, capability: apply, about: [nt.modforms.level-two], needs: [], world: upper half-plane, load: 2, belief: A change of sign inside of a square survives.}
+    form: choice
+    question: 'The map $z \mapsto z + 1$ takes three functions $U, V, W$ to $-U, W, V$. To what does it take $\frac{V + W}{U^2} + \frac{W - U}{V^2}$?'
+    options: ['$\frac{V + W}{U^2} + \frac{U + V}{W^2}$', '$-\frac{V + W}{U^2} + \frac{U + V}{W^2}$', '$\frac{V + W}{U^2} + \frac{V - U}{W^2}$', '$-\frac{V + W}{U^2} - \frac{W - U}{V^2}$']
+    notes: ['', 'What is $(-U)^2$?', 'What does $W - U$ become?', 'That would be a change of sign of the whole. Replace each letter.']
+    answer: 0
+    explanation: 'Above, $V + W$ becomes $W + V$, and $(-U)^2 = U^2$. In the second fraction $W - U$ becomes $V + U$, and $V^2$ becomes $W^2$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.eight.paths.four-ways-to-i/where-does-it-go
+    marks: {purpose: follow-the-paths, capability: apply, about: [geo.eight.functional-equation], needs: [], world: upper half-plane, load: 1, belief: The map takes the lower half of the imaginary axis to itself.}
+    form: choice
+    question: 'The point $z$ runs along the imaginary axis from $\tfrac14i$ up to $i$. How does $-\frac1z$ run?'
+    options: ['From $4i$ down to $i$', 'From $-4i$ up to $-i$', 'From $\tfrac14i$ up to $i$', 'From $i$ up to $4i$']
+    notes: ['', 'What is $\frac1i$?', 'Only $i$ stays where it is.', 'Begin with $z = \tfrac14i$.']
+    answer: 0
+    explanation: 'For $z = it$ we have $-\frac1{it} = \frac it$. So $\tfrac14i$ goes to $4i$, and $i$ to itself. The lower half of the axis goes to the upper one, and is run through the other way.'
+    lean: {status: open, scope: To be written.}

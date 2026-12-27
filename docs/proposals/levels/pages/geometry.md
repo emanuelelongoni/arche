@@ -1069,6 +1069,56 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
    - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
 2. **Which lattices are best?** 5 atoms.
 
+<a id="nothing-better"></a>
+
+### How can one know that nobody will ever find a denser packing?
+
+By a function of the distance. If it has the right signs, it bounds all packings at once, without looking at a single one. In eight dimensions there is a function that leaves nothing over, and one can describe it before one has it. It must vanish at all lengths of the lattice, and so must its Fourier transform. It is put together from two functions that the transform keeps, up to a sign. These come from integrals along four paths that the transform permutes. That the last sign is right follows from a quotient that only falls.
+
+*What belongs here.* A reading belongs if it says how one function of the distance bounds all packings, or how such a function is found and checked. How a lattice packing is improved step by step, and which lattices are good, belongs with how tightly balls can be packed. Codes and points on a sphere, where polynomials take the place of these functions, belong there too.
+
+1. **How can one function judge every packing?** **Exists:** `dev.geo.eight.bound.counted-twice`. 3 atoms.
+   - *Answer:* Add it up over all pairs of centres, and do so twice. Pair by pair nothing but the pairs of a centre with itself can count, if the function is nowhere positive beyond the smallest distance. Wave by wave nothing is negative, if the function is a mixture of waves with shares that are not negative, and the constant wave alone gives a large sum when there are many centres. The two together bound the number of centres.
+   - *Opening:* Cars of the length $1$ stand on a ring road of the length $6$. Seven do not fit. Of course not. But show it in a way that would also work for balls in space, where there is no next car and no gap that one can measure along the road.
+   - *Afterwards the reader can* bound the number of cars on a ring by counting overlaps in two ways
+   - *Afterwards the reader can* say which two conditions on signs a function must satisfy, and which step uses which
+   - *Afterwards the reader can* explain why the overlap of two balls gives no better bound than the volume
+   - *Helped by* [How much of each wave is in a function?](analysis.md#fourier-series): A function on a circle as a mixture of waves.
+   - *Leads to* [What must the function do if nothing is to be lost?](#nothing-better): When is nothing lost in the two counts?
+   - *Leads to* [How is a packing bounded from above?](#packing): On a sphere the same idea works with polynomials, and gives the kissing number in eight dimensions.
+   - *For the writer:* The ring makes the second count elementary. The sum of the overlaps is the integral of the square of the number of cars above a place, and a mean of squares is at least the square of the mean. Do this first, and only then say that the tent is a mixture of waves. The wrong turn is to use the overlap of two balls in space. It gives the bound $1$, in every dimension. So the function must be allowed to go on beyond the smallest distance, with negative values. Close with x.geo.eight.line.
+2. **What must the function do if nothing is to be lost?** **Exists:** `dev.geo.eight.perfect.nothing-lost`. 3 atoms.
+   - *Answer:* If a lattice reaches the bound, the function vanishes at all its vectors other than $0$, and its transform vanishes at those of the dual lattice. For $E_8$ these are the same lengths, the square roots of all even numbers. One may split the function into a part that the transform keeps and a part whose sign it changes. Neither part can do the work alone.
+   - *Opening:* Somebody has left the scene, and one draws a picture from what the witnesses say. In 2003 there was good reason to believe that a function exists which proves that no packing in eight dimensions is denser than $E_8$, and nobody had it. How much can one say about it all the same?
+   - *Afterwards the reader can* read off from a lattice where a perfect function and its transform must vanish
+   - *Afterwards the reader can* tell a simple zero from a double one by the signs beside it
+   - *Afterwards the reader can* split a function into its two eigenparts under the Fourier transform
+   - *Needs* [How can one function judge every packing?](#nothing-better): The bound, and the two counts of its proof.
+   - *Helped by* [How much of such a function decides all of it?](analysis.md#holomorphic): A power series that vanishes on an interval is zero. It decides why one part is not enough.
+   - *Leads to* [Where does one find a function that is its own transform?](#nothing-better): Two functions are wanted that the transform keeps up to a sign, with zeros at given places.
+   - *For the writer:* Begin on the line with the tent and the grid with the spacing $D$, where one sees both sums. The wrong turn is to hope for one function that is its own transform. Then the two conditions on signs speak of the same function and leave nothing of it outside of a ball. Say plainly at the end that the bound does not say that only the lattice reaches it, since one may take a ball away.
+3. **Where does one find a function that is its own transform?** **Exists:** `dev.geo.eight.paths.four-ways-to-i`. 5 atoms.
+   - *Answer:* Among mixtures of Gaussian functions. The transform moves the width of each by $z\mapsto-\frac1z$. The factor $\sin^2$ that forces the zeros turns one path into three. Led through the point $i$ they become four pieces, and the transform exchanges these in pairs. What is left is a functional equation for the weight, and modular forms solve it, one for each sign. The defect of $E_2$, which is a nuisance elsewhere, is what makes it work.
+   - *Opening:* The function $e^{-\pi|x|^2}$ is its own Fourier transform. A narrower bell becomes a wider one. So a narrow bell and its wide partner together are their own transform again, and one can mix as many such pairs as one likes. But a mixture of bells is positive everywhere, and we need a function with a zero at each of the lengths $\sqrt2,2,\sqrt6,\ldots$
+   - *Afterwards the reader can* follow the four paths under $z\mapsto-\frac1z$
+   - *Afterwards the reader can* derive the two conditions on the weight from the four paths
+   - *Afterwards the reader can* check that a quadratic polynomial in $z$ with periodic coefficients has the right second difference
+   - *Needs* [What must the function do if nothing is to be lost?](#nothing-better): The two functions that are wanted, and where they must vanish.
+   - *Needs* [When does a round trip cost nothing?](analysis.md#holomorphic): A path of integration may be moved if nothing is in the way.
+   - *Helped by* [What do four squares know about divisors?](numbers.md#sums-squares): The numbers of ways to write $n$ as four squares, which are coefficients here.
+   - *Leads to* [Why is one of the two always larger?](#nothing-better): The two functions are there. Which mixture has the right signs?
+   - *Leads to* [What are all modular forms?](numbers.md#modular-forms): What are the functions that behave so well under $z\mapsto-\frac1z$ and $z\mapsto z+1$?
+   - *For the writer:* The conditions on the weight should come out of the paths, and the theorem after them. The wrong turn is to transform the three rays as they stand. The rays above $-1$ and $1$ then become half circles that fit nothing. The remedy is the point that $z\mapsto-\frac1z$ leaves alone. Say where the bound on the weight is needed, namely at the real points $-1,0,1$. The large picture shows the three rays and the four paths.
+4. **Why is one of the two always larger?** **Exists:** `dev.geo.eight.sign.it-only-falls`. 4 atoms.
+   - *Answer:* Because their quotient falls along the whole imaginary axis, and the constant of the mixture is its limit at the top. The constant is forced, since for any other the transform changes its sign at $\sqrt2$. So there is no room at one end, and no estimate can be enough by itself. The derivative of the quotient is a product of factors whose signs one can see.
+   - *Opening:* Two functions $f_+$ and $f_-$ are ready, and we may still choose one number $c$. Is there a $c$ for which $f_+-cf_-$ is nowhere positive beyond $\sqrt2$, and its transform $f_++cf_-$ nowhere negative at all?
+   - *Afterwards the reader can* read the sign of a function from an integral with a square in front
+   - *Afterwards the reader can* say why only one constant is possible
+   - *Afterwards the reader can* prove an inequality between two functions by the derivative of their quotient
+   - *Needs* [Where does one find a function that is its own transform?](#nothing-better): The two functions, their integrals and what is under them.
+   - *Leads to* [Which lattices are best?](#packing): In $24$ dimensions the Leech lattice plays the part of $E_8$, by a proof of the same kind.
+   - *For the writer:* Let the reader move the constant first and see the sign change jump from one side of $\sqrt2$ to the other. The wrong turn is to compute both functions with many digits. That works for all $t$ except near the end where the quotient reaches its limit. Show the factorisation with its steps, since it is the reason. Then the values at $0$ and the theorem in one line. Close with x.geo.eight.zeros.
+
 ## Equations
 
 Shapes given by polynomials.

@@ -1,0 +1,52 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The section "Two places where something can be lost", and the tool there'
+  claim: >-
+    Let D >= 1 be real and f(x) = max(0, 1 - |x|). The sum of f(kD) over all integers k is 1. It is also 1/D times the sum over all integers k
+    of s(k/D)^2, where s(y) = sin(pi y)/(pi y) for y other than 0 and s(0) = 1. For D = 1 all terms with k other than 0 are 0 in both sums.
+    If 0 < D < 1, the first sum is greater than 1.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: 'The section "The picture of the missing function"'
+  claim: >-
+    Let f be a continuous real function on R^n such that |f(x)| and |f^(x)| are at most C (1 + |x|)^(-n-1), and let f^ be real. Let F(x) be the mean of f(Tx) over
+    all orthogonal T, with the invariant measure. Then F is continuous, depends only on |x|, satisfies the same bound, and F^(y) is the
+    mean of f^(Ty). In particular F(0) = f(0) and F^(0) = f^(0). If f(x) <= 0 for |x| >= r, then F(x) <= 0 for |x| >= r, and if f^ >= 0 everywhere, then F^ >= 0 everywhere.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: 'The section "The picture of the missing function"'
+  claim: >-
+    Let f satisfy the conditions of the linear programming bound on R^8 for r = sqrt 2 with f(0) = f^(0), and let f depend only on |x|. Then f(x) = f^(x) = 0 whenever |x|^2 = 2m
+    with an integer m >= 1. If s -> f(se) has a derivative at sqrt(2m) for a unit vector e and m >= 2, it is 0. If s -> f^(se) has a derivative at
+    sqrt(2m) and m >= 1, it is 0.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: 'The section "Two functions, and each its own transform"'
+  claim: >-
+    Let f be a continuous real function on R^n that depends only on |x|, with |f(x)| and |f^(x)| at most C (1 + |x|)^(-n-1). Then f^ is real and the transform of
+    f^ is f. For a = (f + f^)/2 and b = (f - f^)/2 one has a^ = a, b^ = -b, f = a + b and f^ = a - b.
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: 'The section "Who else reaches the bound?"'
+  claim: >-
+    Let P be a packing of unit balls in R^n, and let Q be a subset of P that is infinite and such that for every number K only finitely many points of Q have
+    another point of Q within the distance K. Then P without Q is a packing with the same upper density as P.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: 'The problem "Both parts are there, and both cross"'
+  claim: >-
+    Let f be as in m3, and suppose that s -> f(se) and s -> f^(se) have the derivatives m and m' at sqrt 2, for a unit vector e. Then m' = 0, and the derivatives of
+    (f + f^)/2 and (f - f^)/2 there are both m/2. Neither of the two functions is 0 everywhere.
+  lean:
+    scope: To be written.
+    status: open

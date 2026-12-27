@@ -28,7 +28,7 @@ export default function BallInBall() {
       <p>Pull the point q. Around it stands the largest ball that fits, for</p>
       <Choose names={ALL.map((w) => `the ${w}`)} at={inner} on={(i) => pick([outer, i])} label="Whose small ball" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="img" aria-label="A small ball in a large one">
+        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="group" aria-label="A small ball in a large one">
           <path className="ball" d={path(ALL[outer], 1, 0, 0)} />
           {fits && <path className="ball ball--in" d={path(ALL[inner], s, x, y)} />}
           <circle cx={CX} cy={CY} r={4} />

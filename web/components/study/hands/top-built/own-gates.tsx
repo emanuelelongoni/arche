@@ -34,7 +34,7 @@ export default function OwnGates() {
       <p>
         and this is asked of <Scrub value={count} min={0} max={ALL} px={18} label="How many entries are restricted" show={(v) => (v === ALL ? "all entries" : v === 0 ? "no entry" : v === 1 ? "the first entry" : `the first ${v} entries`)} on={(v) => pick([map, gate, v])} />. Pull the number t.
       </p>
-      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label="Gates, and the entries of the list">
+      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label="Gates, and the entries of the list">
         <path className="axis" d={`M0 ${MID}H${W}`} />
         {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
           <g key={n}>

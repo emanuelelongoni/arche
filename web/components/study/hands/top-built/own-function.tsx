@@ -40,7 +40,7 @@ export default function OwnFunction() {
     <>
       <p>A continuous function f on [0, 1]. Pull its points. Glued are</p>
       <Choose names={GLUINGS} at={how} on={glue} label="What is glued" />
-      <svg ref={svg} viewBox="0 0 720 300" className="art art--square" role="img" aria-label="The function over the interval, and over the glued space">
+      <svg ref={svg} viewBox="0 0 720 300" className="art art--square" role="group" aria-label="The function over the interval, and over the glued space">
         <path className="axis" d={`M${X(0)} 230H${X(1)}`} />
         <path className="graph" d={`M${at.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />
         {at.map((v, i) => (

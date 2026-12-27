@@ -33,7 +33,7 @@ export default function OwnLimit() {
       <p>
         Pull y and the edge of V at the left, and choose with r a set B of the family: {family.set}.
       </p>
-      <svg ref={svg} viewBox={`0 0 ${W} 312`} className="art art--square" role="img" aria-label="The function, the set V around y, and the set B">
+      <svg ref={svg} viewBox={`0 0 ${W} 312`} className="art art--square" role="group" aria-label="The function, the set V around y, and the set B">
         <rect className="strip" x={0} y={Y(y + e)} width={W} height={2 * e * 90} />
         <path className="axis" d={`M0 ${FLOOR}H${W}`} />
         <path className="thin" d={`${right(LEFT, -eps)}${right(eps, END)}`} />

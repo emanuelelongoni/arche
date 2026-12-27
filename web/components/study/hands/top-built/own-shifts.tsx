@@ -34,7 +34,7 @@ export default function OwnShifts() {
       <p>
         Two numbers are glued if they differ by a multiple of <Scrub value={n} min={1} max={12} px={18} label="The denominator n" show={(v) => (v === 1 ? "1" : `1/${v}`)} on={go} />. Pull x and y. Around their orbits stand the largest open sets that keep them apart, with the same room for both.
       </p>
-      <svg ref={svg} viewBox={`0 0 ${W} 150`} className="art" role="img" aria-label="Two orbits on the line">
+      <svg ref={svg} viewBox={`0 0 ${W} 150`} className="art" role="group" aria-label="Two orbits on the line">
         <path className="axis" d={`M0 70H${W}`} />
         {row(x, "a", 70)}
         {row(y, "b", 70)}

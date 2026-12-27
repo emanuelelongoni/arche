@@ -24,7 +24,7 @@ export default function OwnJoint() {
     <>
       <p>The line is cut at 2. On each piece you have a continuous function. Pull its points. The point 2 itself is kept by</p>
       <Choose names={KEEP} at={keep} on={give} label="Who keeps the point 2" />
-      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label="Two curves that come to the cut from both sides">
+      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label="Two curves that come to the cut from both sides">
         <path className="axis" d={`M0 270H${W}`} />
         <path className="strip__edge" d={`M${X(2)} 20V282`} />
         <path className="graph" d={`M0 ${Y(at[0])}L${line(0)}`} />

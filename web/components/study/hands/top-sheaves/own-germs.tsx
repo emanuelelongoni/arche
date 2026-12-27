@@ -25,7 +25,7 @@ export default function OwnGerms() {
   return (
     <>
       <p>Two functions. Pull the points of one of them, and then the place a below.</p>
-      <svg ref={svg} viewBox="0 0 640 310" className="art art--square" role="img" aria-label="Two functions, and the places where they have the same germ">
+      <svg ref={svg} viewBox="0 0 640 310" className="art art--square" role="group" aria-label="Two functions, and the places where they have the same germ">
         <path className="strip__edge" d={`M${X(a)} 10V${FLOOR}`} />
         <path className="hand hand--2" d={line(F)} />
         <path className="hand hand--0" d={line(g)} />

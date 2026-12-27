@@ -23,7 +23,7 @@ export default function TwoTasks() {
       <p>The ball around x with radius ε lies in U. Pull the point a, which stands in for x. The ball around it shall have the radius</p>
       <Choose names={NAMES} at={at} on={pick} label="The radius around a" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="img" aria-label="A ball around x, and one around a">
+        <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="group" aria-label="A ball around x, and one around a">
           <circle className="ball" cx={CX} cy={CY} r={S} />
           <circle className="ball ball--in" style={{ fillOpacity: 0.6 }} cx={CX + u * S} cy={CY - v * S} r={r * S} />
           <circle cx={CX} cy={CY} r={5} />

@@ -41,7 +41,7 @@ export default function OwnClimb() {
       <p>Shape the mountain at the four places between foot and summit.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.inner.join() === inner.join())} on={(i) => shape(GIVEN[i].inner)} label="A mountain to begin with" />
       <div className="duo duo--wide climb">
-        <svg ref={svg} viewBox="0 0 690 310" className="art art--square" role="img" aria-label="The mountain and the two climbers">
+        <svg ref={svg} viewBox="0 0 690 310" className="art art--square" role="group" aria-label="The mountain and the two climbers">
           <path className="climb__level" d={`M0 ${Y(at(ways[0], now[0]))}H690`} />
           {([0, 1] as const).map((who) => (
             <path key={who} className="climb__way" d={`M${ways[who].map((h, s) => `${X(who, s)} ${Y(h)}`).join("L")}`} />

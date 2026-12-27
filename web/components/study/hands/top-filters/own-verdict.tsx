@@ -25,7 +25,7 @@ export default function OwnVerdict() {
       <Choose names={["not decided", "the odd ones", "the even ones"]} at={TWO.indexOf(v.two)} on={(i) => decide({ ...v, two: TWO[i] })} label="By 2" />
       <p>and of the places that leave the same remainder on division by 3,</p>
       <Choose names={["not decided", "1, 4, 7, …", "2, 5, 8, …", "3, 6, 9, …"]} at={THREE.indexOf(v.three)} on={(i) => decide({ ...v, three: THREE[i] })} label="By 3" />
-      <svg ref={svg} viewBox="0 0 640 236" className="art art--square" role="img" aria-label="Your sequence at the places 1 to 12">
+      <svg ref={svg} viewBox="0 0 640 236" className="art art--square" role="group" aria-label="Your sequence at the places 1 to 12">
         <path className="axis" d="M0 180H640" />
         {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => {
           const i = (n - 1) % 6;

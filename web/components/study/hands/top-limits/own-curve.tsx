@@ -36,7 +36,7 @@ export default function OwnCurve() {
       <p>Pull the curve at its points, and pull the two edges of V. Below, on the axis, stands the set of all places that land in V.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.c.torn === c.torn && g.c.after === c.after && g.c.at.join() === c.at.join())} on={(i) => put(GIVEN[i].c)} label="A curve to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art" role="img" aria-label="A curve, the set V, and where the curve lands in it">
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art" role="group" aria-label="A curve, the set V, and where the curve lands in it">
           <rect className="strip" x={0} y={Y(hi)} width={W} height={Y(lo) - Y(hi)} />
           {[lo, hi].map((v, i) => (
             <path key={i} className="strip__edge" d={`M0 ${Y(v)}H${W}`} />

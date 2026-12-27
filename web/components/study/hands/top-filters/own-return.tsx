@@ -27,7 +27,7 @@ export default function OwnReturn() {
       <p>A sequence:</p>
       <Choose names={TERMS.map((t) => t.name)} at={which} on={pick} label="The sequence" />
       <p>Pull the point x, the edge of the open set U around it, and the stage i.</p>
-      <svg ref={svg} viewBox={`0 0 ${W} 350`} className="art art--square" role="img" aria-label="The sequence, the open set U, and the stage i">
+      <svg ref={svg} viewBox={`0 0 ${W} 350`} className="art art--square" role="group" aria-label="The sequence, the open set U, and the stage i">
         <rect className="strip" x={0} y={Y(hi)} width={W} height={2 * e * S} />
         <path className="axis" d={`M0 ${MID}H${W}`} />
         <path className="strip__edge" d={`M${X(i) - 7} 0V330`} />

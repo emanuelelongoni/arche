@@ -32,7 +32,7 @@ export default function OwnFriends() {
       <p>The direction that the friends write down:</p>
       <Choose names={FIELDS.map((f) => f.name)} at={which} on={pick} label="The direction" />
       <p>Pull the lines of the friends. They move by whole turns.</p>
-      <svg ref={svg} viewBox={`0 0 ${W} 400`} className="art art--square way-round" role="img" aria-label="The numbers of the three friends on the way around the lamp, laid out flat">
+      <svg ref={svg} viewBox={`0 0 ${W} 400`} className="art art--square way-round" role="group" aria-label="The numbers of the three friends on the way around the lamp, laid out flat">
         {[-60, 300].map((t) => (
           <path key={t} className="strip__edge" d={`M${X(t)} 0V360`} />
         ))}

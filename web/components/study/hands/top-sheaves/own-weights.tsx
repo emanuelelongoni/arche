@@ -39,7 +39,7 @@ export default function OwnWeights() {
         A ring, covered by three arcs, and a table of whole numbers: f<sub>01</sub> = <Scrub value={c[0]} min={-2} max={2} px={24} label="The number f 0 1" on={set(0)} />, f<sub>12</sub> = <Scrub value={c[1]} min={-2} max={2} px={24} label="The number f 1 2" on={set(1)} />, f<sub>02</sub> ={" "}
         <Scrub value={c[2]} min={-2} max={2} px={24} label="The number f 0 2" on={set(2)} />. Pull the ends of the arcs too.
       </p>
-      <svg ref={svg} viewBox={`0 0 ${W} 410`} className="art art--square" role="img" aria-label="The ring laid out flat: the three averages, their common direction, the weights and the arcs">
+      <svg ref={svg} viewBox={`0 0 ${W} 410`} className="art art--square" role="group" aria-label="The ring laid out flat: the three averages, their common direction, the weights and the arcs">
         {[-2, -1, 0, 1, 2].map((v) => (
           <path key={v} className="turn-line" d={`M0 ${Y(v)}H${W}`} />
         ))}

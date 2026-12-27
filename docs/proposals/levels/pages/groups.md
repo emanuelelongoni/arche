@@ -1737,10 +1737,10 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
    - *Needs* [Which subgroups does a quotient have?](#homs): The proof by induction brings a subgroup back from a quotient.
    - *Leads to* [What does a binomial coefficient know about primes?](numbers.md#primes-first): For a prime $p$ the number $\binom{p^nm}{p^n}$ leaves the same remainder as $m$ on division by $p$. A theorem of Kummer says how often $p$ divides $\binom{a+b}{a}$. It is the number of carries when $a$ and $b$ are added in base $p$.
 2. **Why are they all conjugate?** **Exists:** `dev.grp.sylow.conjugacy.conjugate-and-counted`. 5 atoms.
-   - *Answer:* Let a $p$-subgroup $T$ act on the cosets of $S$. Their number is prime to $p$, so $T$ fixes a coset $gS$, which says that $T \le gSg^{-1}$. If $S$ acts on the Sylow subgroups themselves, it fixes only itself, and their number is $1$ modulo $p$.
+   - *Answer:* Let a $p$-subgroup $T$ act on the cosets of $S$. Their number is prime to $p$, so $T$ fixes a coset $gS$, which says that $T \le gSg^{-1}$. If $S$ acts by conjugation on the Sylow $p$-subgroups themselves, for the same prime $p$, it fixes only itself, and their number is $1$ modulo $p$.
    - *Opening:* A group of order $24$ has one or three subgroups of order $8$, and one or four of order $3$. No other number can occur.
    - *Afterwards the reader can* place any $p$-subgroup inside a conjugate of $S$
-   - *Afterwards the reader can* list the possible numbers of Sylow subgroups from the order
+   - *Afterwards the reader can* list the numbers of Sylow subgroups that the two tests on the order allow, by divisibility and by the remainder modulo $p$
    - *Afterwards the reader can* use that a Sylow subgroup is normal exactly when it is the only one
    - *Needs* [Why is there a subgroup of the full power of $p$?](#sylow): There is an $S$ to act on.
    - *Needs* [What does a prime see of a group action?](#fixed-points): A fixed coset is found by counting modulo $p$.
@@ -1788,7 +1788,7 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
    - *Afterwards the reader can* prove Wilson's theorem by counting Sylow subgroups
    - *Afterwards the reader can* count those of $GL_n(\mathbb{F}_q)$ by flags, and those of $S_p$ by dividing the number of $p$-cycles by $p - 1$
    - *Needs* [Why are they all conjugate?](#sylow): One found is all found.
-   - *Needs* [What does a prime see of a group action?](#fixed-points): A fixed vector exists.
+   - *Needs* [What does a prime see of a group action?](#fixed-points): On a vector space other than $\{0\}$ over the finite field the number of fixed vectors is a multiple of $p$. Since $0$ is fixed, some other vector is too.
    - *Helped by* [What does the twist of a semidirect product do?](#complements): Circles of circles are repeated semidirect products.
    - *Leads to* [How many double cosets do the triangular matrices have?](#flags): Compare two flags.
    - *Leads to* [When does a plane made only of points and lines have coordinates?](geometry.md#projective): For matrices of size three over $\mathbb{F}_q$ a flag is a point of a projective plane together with a line through it. The number of these pairs is the number of Sylow subgroups for the prime that divides $q$.

@@ -40,7 +40,7 @@ export default function PayDates() {
           The coin is multiplied by {gaps.map((g, i) => `${i === 0 ? "" : i === 3 ? " and " : ", "}${dec(1 + g / 100, 2)}`).join("")}. These four always add up to 5.
         </p>
         <p className="big">After the year you have {dec(end, 4)} coins.</p>
-        <p>{gaps.every((g) => g === 25) ? "This is the most that four payments can bring. Every step to other dates loses something." : "The dotted line shows the most that four payments can bring. Take two neighbouring factors, make them more alike, and you gain."}</p>
+        <p>{gaps.every((g) => g === 25) ? "This is the most that four payments can bring. Every step to other dates loses something." : gaps.some((g, i) => i > 0 && Math.abs(g - gaps[i - 1]) > 1) ? "The dotted line shows the most that four payments can bring. Take two neighbouring factors that are different, make them more alike, and you gain." : "You are nearly at the dotted line, the most that four payments can bring. No single step of a hundredth gains anything now, but one that loses nothing can open the way."}</p>
       </div>
     </>
   );

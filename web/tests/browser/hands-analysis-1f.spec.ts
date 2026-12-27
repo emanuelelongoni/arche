@@ -33,6 +33,8 @@ test("the generous bank: equal dates, and a fraction for e", async ({ page }) =>
   await pull(dates, "Date 1", "ArrowRight", 15);
   await expect(dates).toContainText("2.4414 coins");
   await expect(dates).toContainText("the most that four payments can bring");
+  for (const [i, times] of [[1, 1], [2, 1], [3, 1]]) await pull(dates, `Date ${i}`, "ArrowLeft", times);
+  await expect(dates).toContainText("No single step of a hundredth gains anything now");
   const guess = plate(page, "The numerator p");
   await expect(guess).toContainText("so 19/7 is not e");
   await pull(guess, "The denominator q", "ArrowLeft", 6);

@@ -109,14 +109,14 @@ If one knows from somewhere else how common the illness is, one can shift the cu
 The words "whatever $x$ is" carry the whole argument. The ill were chosen because they were ill, and the healthy because they were healthy. Nobody was chosen *because of the dust*.
 
 :::pause no
-Patients think a lot about where their illness comes from. Suppose that every patient who has worked in the dust remembers it, but that only half of the healthy ones do. Is the quotient of the odds still right?
+Patients think a lot about where their illness comes from. Suppose that every patient who has worked in the dust remembers it and says so, but that only half of the healthy ones do. Nobody reports dust who has not worked in it. Is the quotient of the odds still right?
 +++
 No. Then only $15$ of the $30$ healthy persons with dust say so, and $85$ say no. The study finds $\frac{60}{15} : \frac{40}{85} = \frac{17}{2}$ in place of $\frac72$. The healthy with dust have been moved to another cell, and this cannot be repaired by one factor for each column.
 :::
 
 The same happens if healthy persons are asked at the gate of a factory, where many work in the dust. And one more thing must be said. Even a correct quotient of odds shows only that two things *go together*. Perhaps the dust makes ill. Perhaps the people who work in the dust also smoke more, and the smoke makes ill. The table cannot tell the difference.
 
-*A choice by class can be repaired by one factor for all odds.* If the choice depends on the observation too, this works only if both chances to be chosen are positive, for the ill and for the healthy, and their quotient is the same for every observation, up to observations that have together the chance $0$. Otherwise one needs a factor of its own for each observation, and one has to know it.
+*A choice by class can be repaired by one factor for all odds.* If the choice depends on the observation too, this works only if both chances to be chosen are positive, for the ill and for the healthy, and their quotient is the same for every observation, up to observations that have together the chance $0$. If both chances are positive, but their quotient is not the same everywhere, one has to know it for each observation and divide the odds by it there. And if one of the classes is never chosen at some observation, no factor brings its odds back.
 
 :::write whole-proof proof | What selection does to the odds
 A person belongs to the class $C = 1$ with the chance $\pi$ and otherwise to $C = 0$, where $0 < \pi < 1$. The observation $X$ has finitely many values, with positive chances $p_1(x)$ and $p_0(x)$ in the two classes. A person with the class $c$ and the observation $x$ enters the study with the chance $s(c, x) > 0$. Prove without looking back:

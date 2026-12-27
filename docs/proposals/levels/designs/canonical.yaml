@@ -11,31 +11,31 @@ readings:
     question: How do the factors of a polynomial split a space?
     role: spine
     answer: >-
-      If the product of two polynomials without a common factor gives zero at an operator, the space is the direct sum of what the one factor kills and what the other one kills. The equation $af+bg=1$ is a recipe for the two parts of each vector. Going on in this way gives one piece for each irreducible factor of the minimal polynomial. If all these factors have degree one, the operator is a diagonalisable operator plus a nilpotent one, in exactly one way.
+      If the product of two polynomials without a common factor gives zero at an operator, the space is the direct sum of what the one factor kills and what the other one kills. The equation $af+bg=1$ is a recipe for the two parts of each vector. Going on in this way gives one piece for each irreducible factor of the minimal polynomial. If all these factors have degree one, the operator is a diagonalisable operator plus a nilpotent one that commutes with it, in exactly one way.
     opening: >-
       A function returns after four derivatives: $y^{(4)}=y$. Nothing else is known about it. Put $p=\frac12(y+y'')$ and $q=\frac12(y-y'')$. Then $y=p+q$, and $p''=p$ and $q''=-q$. Where does this recipe come from, and why does it work without solving anything?
     able:
       - write a vector as a sum of parts that are killed by coprime polynomials
       - find the piece of each irreducible factor of the minimal polynomial
-      - split an operator with all its eigenvalues in the field into a diagonalisable and a nilpotent part, and compute its powers from them
+      - split an operator with all its eigenvalues in the field into a diagonalisable and a nilpotent part that commute, and compute its powers from them
       - say why two equal factors do not split anything
     needs:
       annihilate/what-one-equation-tell: Polynomials in an operator, and the minimal polynomial.
       invariant/when-there-basis-eigenvectors: The case of different factors of degree one.
       annihilate/what-powers-nilpotent-matrix-show: Nilpotent operators.
     helps:
-      division/reached-from-two: The equation $ax+by=1$ for whole numbers.
+      division/reached-from-two: For coprime integers $a$ and $b$ the equation $ax+by=1$ has a solution in integers.
       split-ring/which-remainders-occur: The same equation takes a number apart into its remainders.
     atoms: [lin.operator.coprime-kernels, lin.operator.primary, lin.operator.jordan-chevalley]
     shows:
       proofs: [lin.operator.coprime-kernels.proof, lin.operator.primary.proof, lin.operator.jordan-chevalley.proof]
       examples: [lin.canonical.eg-fourth-derivative, lin.operator.eg-powers-from-a-block]
     leads:
-      split-ring/many-ideals: The Chinese remainder theorem. The polynomials modulo the minimal polynomial are a ring that splits in this way, and the projections onto the pieces are its idempotents. It is one theorem, read once in the ring and once in the space on which the ring acts.
-      exponential/how-linear-law-change-solved: A linear equation with constant coefficients asks for the kernel of a polynomial in the derivative, and here this kernel is cut into pieces.
+      split-ring/many-ideals: The Chinese remainder theorem. The polynomials modulo the minimal polynomial are a ring that splits in this way. The projections onto the pieces are its primitive idempotents, and the sums of some of them are all its idempotents. It is one theorem, read once in the ring and once in the space on which the ring acts.
+      exponential/how-linear-law-change-solved: A homogeneous linear differential equation with constant coefficients asks for the kernel of a polynomial in the derivative, and here this kernel is cut into pieces.
       canonical/what-chains-nilpotent-operator: What is left inside one piece after the eigenvalue is subtracted.
     note: >-
-      The wrong turn is to cut $(t-1)^2$ as well. For $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ both factors $T-1$ kill the same line, and the plane is not the sum of the two kernels. The recipe fails because no combination of $t-1$ and $t-1$ is $1$. The picture shows a plane with two kept lines that are not perpendicular and one vector with its two parts, and beside it the shear, for which both lines have fallen together. The uniqueness in the last theorem uses that commuting diagonalisable operators share a basis, lin.operator.simultaneous. The page may avoid it: $D$ is a number on each $V_i$, and $D'$ maps $V_i$ into itself and is diagonalisable there, so $D-D'$ is diagonalisable on $V_i$. Fact from elsewhere: coprime polynomials over a field have a combination that is $1$. Problem x.lin.operator.cube belongs here.
+      The wrong turn is to cut $(t-1)^2$ as well. For $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ both factors $T-1$ kill the same line, and the plane is not the sum of the two kernels. The recipe fails because no combination of $t-1$ and $t-1$ is $1$. The picture shows a plane with two kept lines that are not perpendicular and one vector with its two parts, and beside it the shear, for which both lines have fallen together. The two parts must commute, or they are not the only ones: $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ is also $\begin{pmatrix}1&-1\\0&0\end{pmatrix}+\begin{pmatrix}0&1\\0&0\end{pmatrix}$. The uniqueness in the last theorem uses that commuting diagonalisable operators share a basis, lin.operator.simultaneous. The page may avoid it: $D$ is a number on each $V_i$, and $D'$ commutes with $T$, so it maps $V_i$ into itself, and is diagonalisable there, so $D-D'$ is diagonalisable on $V_i$. Fact from elsewhere: coprime polynomials over a field have a combination that is $1$. Problem x.lin.operator.cube belongs here.
 
   - id: what-chains-nilpotent-operator
     exists: dev.lin.canonical.chains.impossible-ranks
@@ -49,12 +49,12 @@ readings:
       - find a basis of chains for a nilpotent matrix
       - read the lengths of the chains from the ranks of the powers, and the ranks from the lengths
       - decide whether a list of ranks can occur
-      - explain why a long chain has a kept complement and a short one need not have one
+      - explain why a longest chain has a kept complement and a shorter one need not have one
     needs:
       annihilate/what-powers-nilpotent-matrix-show: What nilpotent means, and that a power not later than the dimension is zero.
       dimension/what-equal-dimension-buy: The dimensions of kernel and image add up.
     helps:
-      dual/which-basis-measures-basis: A linear function that is one at a given vector.
+      dual/which-basis-measures-basis: A linear function that is one at a given vector other than zero.
     atoms: [lin.operator.nilpotent-form, lin.operator.chain-lengths]
     shows:
       proofs: [lin.operator.nilpotent-form.proof-through-the-image, lin.operator.nilpotent-form.proof-by-duality, lin.operator.chain-lengths.proof]
@@ -102,14 +102,14 @@ readings:
       perturb/where-must-eigenvalues-lie: The eigenvalues of a slightly changed matrix stay near the old ones, although the blocks can change at once.
       hyperbolic/what-hyperbolic-plane-look-like: The real matrices of size two with trace $0$ and determinant $1$ form two sheets of a surface. If only matrices of determinant $1$ may change the basis, each sheet is one class. Such a matrix moves the upper half plane and fixes one point there, and this makes each sheet a copy of that plane.
     note: >-
-      The picture shows the real matrices $\begin{pmatrix}x&y\\z&-x\end{pmatrix}$ as points of space, with the surfaces on which $x^2+yz$ is constant. For every value that is not zero the surface is one class of similar matrices. For the value $0$ it is a cone, and it consists of two classes: the tip, and all the rest. So the class of the shear comes as near to the zero matrix as one likes. The wrong turn is that the two polynomials decide, tested on sizes one, two and three, where it is true, and broken at size four by the blocks $2,2$ and $2,1,1$. The proof of the theorem on sizes up to three is given here for eigenvalues in the field, by the sizes of the blocks. The general case follows from the next page, and the page says so.
+      The picture shows the real matrices $\begin{pmatrix}x&y\\z&-x\end{pmatrix}$ as points of space, with the surfaces on which $x^2+yz$ is constant. For every value that is not zero the surface is one class of similar matrices. For the value $0$ it is a cone, and it consists of two classes: the tip, and all the rest. The shear $S$ itself has the trace two. But $S-1$ lies on the cone, and its class comes as near to the zero matrix as one likes. So the class of $S$ comes as near to the identity as one likes. The wrong turn is that the two polynomials decide, tested on sizes one, two and three, where it is true, and broken at size four by the blocks $2,2$ and $2,1,1$. The proof of the theorem on sizes up to three is given here for eigenvalues in the field, by the sizes of the blocks. The general case follows from the next page, and the page says so.
 
   - id: there-normal-form-over-every
     exists: dev.lin.canonical.cyclic.six-of-168
     question: Is there a normal form when the eigenvalues are missing?
     role: spine
     answer: >-
-      Yes. A vector that needs the whole minimal polynomial spans a piece, and a linear function that sees only the end of its chain gives a complement that the operator keeps. So the space is a sum of cyclic pieces whose polynomials divide each other. There is only one such list, and it decides whether two matrices are similar.
+      Yes. The images $v,Tv,T^2v,\dots$ of a vector that needs the whole minimal polynomial span a piece, and a linear function that sees only the end of its chain gives a complement that the operator keeps. So the space is a sum of cyclic pieces whose polynomials divide each other. There is only one such list, and it decides whether two matrices are similar.
     opening: >-
       There are $168$ invertible matrices of size three with entries $0$ and $1$, calculated modulo $2$. How many of them are really different, if a change of basis does not count? Six. One can name the six without looking at a single matrix.
     able:
@@ -131,7 +131,7 @@ readings:
       lin.turn.least: The minimal polynomial of a quarter turn. Known since the page on what an eigenvalue depends on.
     leads:
       pid-modules/one-theorem-two-uses-abelian: The same theorem for all principal ideal domains. With whole numbers in place of polynomials it lists the finite abelian groups.
-      gl/how-many-invertible-matrices-there: The classes of similar matrices are the conjugacy classes of the group of invertible matrices, and $1+21+42+56+24+24=168$ is its class equation.
+      gl/how-many-invertible-matrices-there: The classes of similar invertible matrices are the conjugacy classes of the group of invertible matrices, and $1+21+42+56+24+24=168$ is its class equation.
       canonical/can-larger-field-make-similar: The ranks that make the list unique also compare two fields.
     note: >-
       The picture shows a chain $v,Tv,\ldots,T^{d-1}v$ and a linear function $\varphi$ that is $0$ at all its members but the last. The wrong turn is to treat an irreducible polynomial $p$ like an eigenvalue and to split off the kernel of $p(T)$. For the companion matrix of $(t^2+1)^2$ over the real numbers this plane is the only kept subspace except $\{0\}$ and the whole space, so it has no kept complement. The page proves parts (a) and (b) of the theorem and leaves (c) and (d) to the next page. That the list is unique rests on the rank count lin.canonical.rank-count, whose proof stands on the next page. This page gives the idea in the case of one irreducible polynomial, or shows by a count of ranks that the six matrices of the opening are really different. The proof through modules, mod.pid.rational-form.proof, is named in the margin.
@@ -163,7 +163,7 @@ readings:
       compares: [mod.pid.rational-form.comparison]
     leads:
       ideals/what-becomes-prime-number: The two integer matrices with square $-5$ belong to two classes of ideals in the numbers $a+b\sqrt{-5}$. A theorem of Latimer and MacDuffee, quoted, matches such classes of matrices with classes of ideals.
-      quadratic/how-form-made-diagonal: The matrix $S$ with $SA=A^{\mathsf T}S$ can be chosen symmetric. So every operator is self-adjoint for some symmetric form.
+      quadratic/how-form-made-diagonal: The invertible matrix $S$ with $SA=A^{\mathsf T}S$ can be chosen symmetric. So every operator on a space of finite dimension is self-adjoint for some nondegenerate symmetric bilinear form.
     note: >-
       The proof of the opening needs infinitely many numbers. The wrong turn is to use it over every field: with two elements in $K$ and four in $L$, the matrix $P$ with $1,\omega,\omega^2$ on the diagonal connects $I$ with $I$, and no member of its family over $K$ is invertible (problem x.lin.canonical.real-similar). The theorem stays true, and ranks prove it. The picture is a table of ranks of $p(A)^e$ that does not change when the field grows, and for the integers the two lattices of the points $v,Av$: one contains a pair with area $1$, the other does not. The integer example is computed with $x^2+5y^2$ and $2x^2+2xy+3y^2$. The page shows Frobenius's symmetric $S$ for one cyclic piece only.
 
@@ -191,6 +191,6 @@ readings:
       refutes: [lin.operator.false-every-square-root]
       examples: [lin.operator.false-every-square-root.witness]
     leads:
-      exponential/how-linear-law-change-solved: An invertible complex matrix is even an exponential, and half of its logarithm gives a square root.
+      exponential/how-linear-law-change-solved: An invertible complex matrix is even an exponential $e^L$, and then $e^{L/2}$ is a square root.
     note: >-
-      The picture shows a chain of five dots and the steps of length two, which make a chain of three and a chain of two. The wrong turn is to use the series for $\sqrt{1+t}$ at the eigenvalue $0$ as well, where one would have to divide by the eigenvalue. The reading begins from the falls of the ranks: if $T=S^2$, the powers of $T$ are every second power of $S$, so each fall of $T$ is the sum of two neighbouring falls of $S$. The falls of $S$ never grow, and the rest is arithmetic. The theorem is due to Cross and Lancaster (1974), and the page checks this at the source. Problem x.lin.canonical.late-roots belongs here.
+      The picture shows a chain of five dots and the steps of length two, which make a chain of three and a chain of two. The wrong turn is to use the series for $\sqrt{1+t}$ at the eigenvalue $0$ as well, where one would have to divide by the eigenvalue. The reading begins from the falls of the ranks: if $T=S^2$, the powers of $T$ are every second power of $S$, so each fall of $T$ is the sum of two neighbouring falls of $S$. The falls of $S$ never grow, and the rest is arithmetic. Cross and Lancaster gave a condition of this kind for complex matrices in 1974. Only the abstract was seen, so the page says no more than this. Problem x.lin.canonical.late-roots belongs here.

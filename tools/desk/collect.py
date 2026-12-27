@@ -40,6 +40,8 @@ def git(*args):
 
 def plain(text):
     """The text as it is read: no addresses, no marks for notes. Formulas keep their $ and are set by the desk."""
+    text = re.sub(r"^(raised|mathematics-changed|mathematics|checks|commission):.*\n", "", text, flags=re.M)
+    text = re.sub(r"^::live (?:.*/)?([\w-]+).*$", lambda m: f"A tool to try: {m[1].replace('-', ' ')}", text, flags=re.M)
     text = re.sub(r"\[\^[^\]]+\]:?", "", re.sub(r"\[([^\]^][^\]]*)\](?:\([^)]*\)|\[\^[^\]]*\])", r"\1", text))
     return re.sub(r"(?<![\w*])\*{1,2}([^*$]+)\*{1,2}(?![\w*])", r"\1", text)
 
@@ -300,6 +302,7 @@ def atoms_of(tree):
     return {"atoms": len(found), "proofs": len(proofs), "certified": sum(bool(re.search(r"^lean:", a, re.M)) for a in proofs)}
 
 
+astra_work.refresh()  # Library asks for the open pull requests again, and one may have been opened since the first fetch
 library = astra_work.Library(astra_work.plan()["skip"])
 lacks = collections.Counter()
 for (at, _, kind), *_ in astra_work.uncertified(library, *astra_work.taken(claims)):

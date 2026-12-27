@@ -8,6 +8,7 @@ purpose: >-
   Let P have the full power of p for its order. Any p-subgroup H acts on the cosets of P, has to fix one,
   and so lies in a conjugate of P. So all Sylow p-subgroups are conjugate, and their number is the index
   of a normaliser. Then P alone acts on them all and fixes only itself, which gives the number modulo p.
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.existence, capability: state}
   - {atom: grp.actions.fixed-point-congruence, capability: apply}
@@ -50,11 +51,18 @@ $$hgP = gP \iff g^{-1}hg \in P \iff h \in gPg^{-1} .$$
 
 So a coset $gP$ that all of $H$ leaves in place gives us a conjugate of $P$ that contains $H$, namely $gPg^{-1}$. This is a set of the kind we like: a fixed point tells us what we want to know. The size of the set is the index of $P$, and here it matters that $P$ has the full power of $p$, because then $p$ does not divide the index. So the number of cosets that $H$ leaves in place is not a multiple of $p$. It is not $0$, and there is such a coset.
 
+:::aloud
+$gPg^{-1}$ | g P g inverse
+$H \le G$ | H is a subgroup of G
+:::
+
 :::atom grp.actions.p-subgroup-fixes-a-coset | A place for every $p$-subgroup
 Let $P$ be a subgroup of $G$ whose index is finite and not divisible by the prime $p$. Let $H$ be a subgroup of $G$ whose order is a power of $p$. Then $H \le gPg^{-1}$ for some $g$ in $G$.
 :::
 
 ::drills a-place
+
+::live grp-sylow/own-place
 
 ## What follows
 
@@ -94,6 +102,10 @@ $$n_p = [G : N_G(S)] .$$
 
 The normaliser contains $S$. So the index of $S$, which is $m$, is a multiple of the index of the normaliser. That is, [$n_p$ divides $m$][^tower].
 
+:::aloud
+$[G : N_G(S)]$ | the index in G of the normaliser of S
+:::
+
 [^tower]: ![tower]
   From $S$ up to $G$ the index is $m$. The normaliser lies between them, and so $m$ is the product of two indices. The upper one is $n_p$.
 
@@ -125,6 +137,8 @@ $$n_p \equiv 1 \pmod p .$$
 :::
 
 ::drills one-stays
+
+::live grp-sylow/own-sylows show=alone
 
 :::pause
 Two actions on the same set gave two facts. Which of them needed the second theorem?

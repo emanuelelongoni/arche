@@ -9,6 +9,8 @@ purpose: >-
   order p^n is wanted. The group translates its subsets of that size. Their stabilisers cannot be large,
   and the number of subsets makes one of them large. That number is the same for all groups of the same
   order, so it can be found in a cyclic group, and it then counts the subgroups too.
+mathematics: dev.grp.sylow.existence.full-power-subgroup/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.orbit-of-size-prime-to-p, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
@@ -63,6 +65,8 @@ Let $S$ be a finite subset of a group, not empty, and let $H$ be the subgroup of
 
 ::drills not-too-large
 
+::live grp-sylow/own-subset show=stays
+
 So for a subset of $p^n$ elements the stabiliser has at most $p^n$ elements. That is the size we want, and we want it to be reached.
 
 :::pause
@@ -78,6 +82,11 @@ Recall that $|G| = p^n m$, and that $p$ does not divide $m$. A pull in the other
 So everything hangs on one number,
 
 $$\binom{p^n m}{p^n} .$$
+
+:::aloud
+$\binom{p^n m}{p^n}$ | p to the n times m, choose p to the n
+$a \equiv b \pmod p$ | a is congruent to b modulo p
+:::
 
 For $12 = 4 \cdot 3$ it is $\binom{12}{4} = 495$, which is odd, and we would be done. In general?
 
@@ -152,6 +161,8 @@ If a power $p^k$ of a prime divides the order of a finite group, then the group 
 For $k = 1$ this is Cauchy's theorem again. So our group of order $72$ has subgroups of the orders $2, 4, 8, 3$ and $9$, whatever group it is. About $6$, $12$ or $36$ the theorem is silent. The example of $A_4$ shows that a divisor which is not a power of a prime need not be the order of a subgroup.
 
 ::drills every-power
+
+::live grp-sylow/own-subset show=all
 
 :::recall guess
 Where did you want to look for the subgroup? The proof found it as a stabiliser. What was it that had to be kept in place?

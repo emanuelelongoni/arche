@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Twenty-one
+  ask: The Sylow numbers allow seven subgroups of order $3$ in a group with $21$ elements. What does this prove, and how does one find such a
+    group?
+  say: 'It proves only that the counts do not forbid it. To find one, let it move seven points: the shifts $x \mapsto x + d$ modulo $7$, and a
+    multiplication of order $3$. Since $3$ divides $7 - 1$, there is one, for example by $2$. Together they form a group of $21$ maps that is
+    not abelian.'
+- part: Is that all of them?
+  ask: Let $p < q$ be primes, and let a group with $pq$ elements not be cyclic. How do its own subgroups show that it is the group of maps $x
+    \mapsto cx + d$ modulo $q$ with $c^p = 1$?
+  say: It has $q$ subgroups of order $p$, and it moves them by conjugation. A generator $a$ of the subgroup of order $q$ gives them numbers, so
+    that $a$ acts as $x \mapsto x + 1$. An element $b$ of order $p$ then acts as $x \mapsto sx$ with $s^p = 1$ and $s \neq 1$. The products $a^ib^j$
+    act as $pq$ different maps, and these are all the maps of the group.
+- part: Two letters and three rules
+  ask: Let $p < q$ be primes. Two elements obey $a^q = e$, $b^p = e$ and $bab^{-1} = a^s$. Why do they generate at most $pq$ elements, and why
+    does it take something else to show that the rules allow as many?
+  say: 'With $ba = a^sb$ every product can be sorted into $a^ib^j$. But the rules might force some of these to be equal, and so they do if $s^p
+    \neq 1$ modulo $q$. If $s^p = 1$, one shows an example in which the rules hold and the $pq$ products are different: a cyclic group for $s
+    = 1$, and otherwise the maps $x \mapsto x + 1$ and $x \mapsto sx$.'
+- part: Which numbers have only one group?
+  ask: What can make room for a second group with $n$ elements, and what does the theorem say if neither of the two occurs?
+  say: 'A square $p^2$ that divides $n$ gives the product of a cyclic group of order $p$ and one of order $n/p$. Two prime factors of which $p$
+    divides $q - 1$ give a group that is not abelian. If neither occurs, for $n > 1$, every group with $n$ elements is cyclic: a smallest exception
+    would need too many elements for the conjugates of its maximal subgroups.'

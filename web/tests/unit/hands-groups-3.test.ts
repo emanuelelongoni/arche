@@ -5,7 +5,12 @@ import { bracelets, choose, coreIndices, divisors, factorial, isPrime, mirrored,
 import { ORDERS, S3, act, difference } from "../../components/study/hands/grp-actions/orders-of-three.ts";
 import { BUILDERS, fixedBy, howMany, total, twins } from "../../components/study/hands/grp-actions/pieces.ts";
 import { type Point, shown, total as arrive, triple } from "../../components/study/hands/grp-actions/weights.ts";
-import { alternating, centraliser, centre, classes, closure, conj, conjugates, core, dihedral, elements, isNormal, isSubgroup, leftCosets, meet, moved, mul, normaliser, orbits, order, quaternions, rightCosets, same, subgroups, symmetric, upTo } from "../../components/study/hands/grp-shared/groups.ts";
+import { determinant, fraction, SQUARES } from "../../components/study/hands/grp-small-simple/eight.ts";
+import { involutions, known, pairsFor } from "../../components/study/hands/grp-small-simple/pairs.ts";
+import { allowed, fits, gcd, left, multiplied, phi, power, room, roots, test as verdictOf } from "../../components/study/hands/grp-sylow/numbers.ts";
+import { invertible, lines, orderOf, pairings, slides, times } from "../../components/study/hands/grp-sylow/plane.ts";
+import { fullPower, keeps, orbitsOf, pieces, primesOf, sylows, sylowsIn, translationOrbits } from "../../components/study/hands/grp-sylow/sylow.ts";
+import { alternating, centraliser, centre, classes, closure, conj, conjugates, core, cyclic, dihedral, elements, families, generated, isNormal, isSubgroup, leftCosets, meet, moved, mul, normaliser, orbits, order, quaternions, rightCosets, same, subgroups, symmetric, upTo } from "../../components/study/hands/grp-shared/groups.ts";
 
 const GROUPS = [symmetric(3, "S₃"), dihedral(4, "D₄"), quaternions(), alternating(4, "A₄"), symmetric(4, "S₄"), dihedral(6, "D₆")];
 const words = <T>(letters: T[], n: number): T[][] => (n ? words(letters, n - 1).flatMap((w) => letters.map((x) => [...w, x])) : [[]]);
@@ -179,4 +184,126 @@ test("weights: with the sum 1 the origin does not matter, and what is shown adds
   }
   assert.deepEqual(arrive([10, 20], ps, [1, 1, 0]), [500, 260]);
   assert.equal(triple([0, 0], [[0, 0], [1, 1], [2, 2]]), null);
+});
+
+test("Sylow subgroups: maximal p-subgroups, all conjugate, and their numbers as the theorem has them", () => {
+  for (const g of [...GROUPS, alternating(5, "A₅"), dihedral(10, "D₁₀"), cyclic(12, "C₁₂")])
+    for (const p of primesOf(order(g))) {
+      const all = sylows(g, p);
+      assert.ok(all.every((s) => s.length === fullPower(order(g), p) && isSubgroup(g, s)));
+      assert.equal(all.length, conjugates(g, all[0]).length);
+      assert.ok(allowed(order(g), p).includes(all.length));
+      // One of them stays under itself, and the orbit of R has [S : S ∩ R] members.
+      for (const o of orbitsOf(g, all, all[0])) assert.ok(o.every((i) => o.length === all[0].length / meet(all[0], all[i]).length));
+      for (const h of families(g)) {
+        const mine = subgroups(g).filter((k) => k.length === fullPower(h.length, p) && k.every((x) => h.includes(x)));
+        assert.deepEqual(sylowsIn(g, h, p).map(String).sort(), mine.map(String).sort());
+      }
+    }
+});
+
+test("translated subsets: the least orbits are the cosets of the subgroups of that size", () => {
+  for (const g of [cyclic(12, "C₁₂"), dihedral(6, "D₆"), alternating(4, "A₄"), symmetric(3, "S₃")])
+    for (let k = 1; k < order(g); k++) {
+      const n = order(g);
+      const all = translationOrbits(g, k);
+      assert.equal(all.reduce((s, [size, many]) => s + size * many, 0), choose(n, k));
+      assert.ok(all.every(([size]) => size * k >= n));
+      assert.equal(all.find(([size]) => size * k === n)?.[1] ?? 0, n % k ? 0 : subgroups(g).filter((h) => h.length === k).length);
+    }
+  const a4 = alternating(4, "A₄");
+  for (let bits = 1; bits < 4096; bits += 7) {
+    const s = elements(a4).filter((x) => (bits >> x) & 1);
+    const h = keeps(a4, s);
+    assert.ok(isSubgroup(a4, h) && s.length % h.length === 0);
+    assert.equal(pieces(a4, s).length, s.length / h.length);
+    assert.deepEqual(pieces(a4, s).flat().sort((a, b) => a - b), s);
+  }
+});
+
+test("orders: one group only, the four tests, and the numbers they leave", () => {
+  for (let n = 1; n <= 300; n++) assert.equal(gcd(n, phi(n)) === 1, !room(n).square && !room(n).pair);
+  const silent = upTo(201).slice(2).filter((n) => !verdictOf(n).by);
+  assert.deepEqual(silent, [56, 60, 105, 120, 132, 144, 168, 180]);
+  assert.deepEqual([12, 30, 20, 36, 49].map((n) => verdictOf(n).by), [4, 2, 3, 4, 1]);
+  assert.deepEqual([fits(60, 5), fits(60, 4), fits(168, 7), fits(400, 401)], [true, false, true, true]);
+});
+
+test("multipliers: the maps cx + d are counted, and the rules leave what a list of cosets leaves", () => {
+  for (const [p, q] of [[3, 7], [3, 5], [2, 5], [5, 11], [3, 13]])
+    for (let c = 1; c < q; c++) {
+      const k = multiplied(c, q)[0].length;
+      const g = generated("", q, [upTo(q).map((x) => (x + 1) % q), upTo(q).map((x) => (c * x) % q)]);
+      assert.equal(order(g), k * q);
+      assert.equal(roots(p, q).includes(c), p % k === 0);
+      if (k === p) assert.equal(subgroups(g).filter((h) => h.length === p).length, q);
+      // In the rules aʳ = a for r = cᵖ; so a = e unless r = 1.
+      assert.equal(left(p, q, c), power(c, p, q) === 1 ? p * q : p);
+    }
+});
+
+test("the plane with nine points: matrices, lines, slides and pairings", () => {
+  const all = invertible();
+  assert.equal(all.length, 48);
+  assert.equal(new Set(all.map((m) => lines(m).join())).size, 24);
+  assert.equal(all.filter((m) => orderOf(m) === 3).length, 8);
+  for (const m of all) {
+    if (orderOf(m) === 3) assert.ok(slides(m) >= 0);
+    else if (orderOf(m) > 1) assert.equal(slides(m), -1);
+    // Of order 6 are the slides times −1.
+    if (orderOf(m) === 6) assert.ok(slides(m.map((x) => -x + 0) as typeof m) >= 0);
+    const stay = pairings(lines(m)).filter((j, i) => i === j).length;
+    assert.equal(stay === 0, orderOf(m) % 3 === 0);
+    for (const n of all) assert.deepEqual(lines(times(m, n)), lines(n).map((l) => lines(m)[l]));
+  }
+  for (const i of [0, 1, 2]) assert.equal(all.filter((m) => pairings(lines(m))[i] === i).length, 16);
+});
+
+test("A₅: the orders of its subgroups, and six points that no element of order 3 leaves alone", () => {
+  const g = alternating(5, "A₅");
+  assert.deepEqual([...new Set(subgroups(g).map((h) => h.length))].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 10, 12, 60]);
+  const six = sylows(g, 5);
+  for (const x of elements(g).slice(1)) {
+    const stay = orbitsOf(g, six, closure(g, [x])).filter((o) => o.length === 1).length;
+    assert.equal(stay, { 2: 2, 3: 0, 5: 1 }[closure(g, [x]).length]);
+  }
+});
+
+test("products of two involutions: at most as many ways as elements commute", () => {
+  for (const g of [dihedral(5, "D₅"), alternating(5, "A₅"), symmetric(4, "S₄"), dihedral(6, "D₆"), alternating(4, "A₄")]) {
+    const t = involutions(g);
+    for (const z of elements(g)) {
+      const pairs = pairsFor(g, z);
+      assert.equal(pairs.length, t.flatMap((x) => t.filter((y) => mul(g, x, y) === z)).length);
+      assert.ok(pairs.length <= centraliser(g, z).length);
+      const c = centraliser(g, z);
+      if (pairs.length) assert.ok(leftCosets(g, c).some((s) => pairs.every(([x]) => s.includes(x))));
+    }
+    for (const x of t) {
+      const { m, n, index } = known(g, x);
+      if (n > 1) assert.ok(index < 2 * m * m);
+    }
+  }
+});
+
+test("eight points: the maps with a square determinant are 168 even permutations, the others are odd", () => {
+  const seven = upTo(7);
+  const found = { in: new Set<string>(), out: new Set<string>() };
+  for (const a of seven) for (const b of seven) for (const c of seven) for (const d of seven) {
+    const m = [a, b, c, d];
+    if (!determinant(m)) continue;
+    const p = fraction(m);
+    assert.equal(new Set(p).size, 8);
+    const odd = orbits(8, [p]).length % 2 === 1;
+    const inside = SQUARES.includes(determinant(m));
+    assert.equal(odd, !inside);
+    found[inside ? "in" : "out"].add(p.join());
+  }
+  assert.deepEqual([found.in.size, found.out.size], [168, 168]);
+  // Each t(z) = k/z turns z ↦ 2z round.
+  const q = fraction([2, 0, 0, 1]);
+  for (const k of seven.slice(1)) {
+    const t = fraction([0, k, 1, 0]);
+    assert.deepEqual(upTo(8).map((z) => t[q[t[z]]]), upTo(8).map((z) => q.indexOf(z)));
+  }
 });

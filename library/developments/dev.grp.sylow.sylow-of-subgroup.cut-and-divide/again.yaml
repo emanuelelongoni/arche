@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Cut with a normal subgroup
+  ask: Let $S$ be a Sylow $p$-subgroup of a finite group $G$, and $N$ a normal subgroup. Why does $S \cap N$ have the full power of $p$ in the
+    order of $N$?
+  say: 'As $N$ is normal, $SN$ is a subgroup, and $[N : S \cap N] = [SN : S]$. This divides $[G : S]$, which $p$ does not divide. And the order
+    of $S \cap N$ is a power of $p$.'
+- part: Divide by a normal subgroup
+  ask: Let $S$ be a Sylow $p$-subgroup of a finite group $G$, and $N$ a normal subgroup. What becomes of $S$ in $G/N$, and why is nothing of it
+    lost?
+  say: 'Its image $SN/N$ is a Sylow $p$-subgroup of $G/N$: its order is a power of $p$, and its index divides $[G : S]$. The image is isomorphic
+    to $S/(S \cap N)$. So the orders of $S \cap N$ and of the image multiply to that of $S$.'
+- part: Cut with any subgroup
+  ask: Let $H$ be any subgroup of a finite group $G$, and $S$ a Sylow $p$-subgroup of $G$. Why need $S \cap H$ not be a Sylow subgroup of $H$,
+    and what is true instead?
+  say: 'The products $sh$ need not form a subgroup: in $S_3$ two different subgroups of order $2$ meet only in $e$. But let $H$ act on the cosets
+    of $S$. Their number is not divisible by $p$, so some orbit has a size that $p$ does not divide. The stabiliser of a coset $gS$ in it is $H
+    \cap gSg^{-1}$, and this is a Sylow $p$-subgroup of $H$.'
+- part: A second proof that Sylow subgroups exist
+  ask: How does one get a Sylow $p$-subgroup of an unknown finite group from a group of matrices?
+  say: A group with $m$ elements permutes them, and so it is isomorphic to a subgroup of $GL_m(p)$. There the matrices with $1$ on the diagonal
+    and $0$ below it are a Sylow $p$-subgroup. Some conjugate of it meets the given group in a subgroup that has the full power of $p$ in its
+    order.
+- part: What all of them share
+  ask: Let $G$ be a finite group. Why does every normal $p$-subgroup lie in all Sylow $p$-subgroups of $G$, and what is the largest one?
+  say: It lies in one Sylow $p$-subgroup. All others are conjugate to this one, and conjugation carries a normal subgroup to itself. The largest
+    normal $p$-subgroup is the intersection of all Sylow $p$-subgroups.

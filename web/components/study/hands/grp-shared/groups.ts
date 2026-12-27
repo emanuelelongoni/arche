@@ -77,6 +77,8 @@ export function dihedral(n: number, name: string): Group {
     ...upTo(n).map((k): [string, number[]] => [(k ? power("r", k) : "") + "s", compose(turn(k), s)]),
   ]);
 }
+/** The turns of n things in a circle: the powers of c. */
+export const cyclic = (n: number, name: string) => generated(name, n, [], upTo(n).map((k) => [power("c", k), upTo(n).map((i) => (i + k) % n)]));
 /** The quaternion group, as it moves its own eight elements. */
 export function quaternions(): Group {
   const names = ["1", "−1", "i", "−i", "j", "−j", "k", "−k"];
@@ -154,6 +156,9 @@ export function orbits(points: number, perms: number[][]): number[][] {
     return sorted(all);
   });
 }
+
+/** One subgroup from each family of conjugate ones. */
+export const families = (g: Group) => subgroups(g).filter((h, i, all) => !all.slice(0, i).some((k) => k.length === h.length && conjugates(g, h).some((c) => same(c, k))));
 
 const known = new WeakMap<Group, Map<string, string>>();
 /** A subgroup by few elements that generate it: ⟨(1 2), (3 4)⟩. */

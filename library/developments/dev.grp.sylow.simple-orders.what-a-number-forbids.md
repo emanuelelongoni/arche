@@ -9,6 +9,7 @@ purpose: >-
   this goes: most orders below sixty are settled by the Sylow counts alone, and the six that are not are
   settled by letting the group move its Sylow subgroups or by counting elements. At sixty every such
   argument falls silent, and the reader learns what that silence means.
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.normal-iff-unique, capability: apply}
@@ -58,6 +59,10 @@ Suppose that a finite group $G$ has $k$ Sylow $p$-subgroups, with $k > 1$. Then 
 
 The same three things dispose of $24$ and $48$, for which $n_2$ can only be $1$ or $3$. For $36$ take the prime $3$: the number is $1$ or $4$, and $S_4$ has only $24$ elements.
 
+:::aloud
+$k!$ | k factorial
+:::
+
 ::drills few
 
 ## Too many to fit
@@ -95,6 +100,8 @@ Two different subgroups of prime order cannot do this, because a subgroup of pri
 Notice that in $56$ we never counted the elements of the Sylow $2$-subgroups. We counted the places that were left for them.
 
 ::drills overlap
+
+::live grp-sylow/own-sylows show=overlap
 
 ## Two sharper tests
 
@@ -163,6 +170,8 @@ The tests can be put in order, the cheapest first. Let $n$ be the order of a fin
 4. For each such $p$, $n$ divides $\frac{k!}{2}$ for one of these allowed numbers $k > 1$.
 
 If one runs them for all numbers from $2$ to $200$, eight are left: $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$. We have excluded $56$ by counting elements, which is not among the four tests. For $60$ there is a simple group. The other six need work of their own. For one of them, $168$, there is a simple group too.
+
+::live grp-sylow/forbid
 
 :::recall guess
 Where did you expect the method to stop, and why? The first number at which all our arguments are silent is $60$. Was it the arguments that failed, or was there nothing to prove?

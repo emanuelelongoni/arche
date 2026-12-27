@@ -10,6 +10,7 @@ purpose: >-
   pairing things off, and the group moves these things as it conjugates the subgroups. So one counts
   Sylow subgroups by counting things. Then every finite group borrows a Sylow subgroup from a group of
   matrices, which is a proof that they exist.
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.sylow-subgroup, capability: read}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -27,6 +28,11 @@ $$s = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad s\,(x, y) = (x + y,\ 
 It leaves the points with $y = 0$ where they are. The other two horizontal lines slide along themselves, one of them by one step and the other by two, which modulo $3$ is one step back. [After three slides everything is back][^shear], so $s$ has order $3$.
 
 How large is the group it lives in? An invertible matrix is a choice of two columns: any of the $8$ vectors other than $0$, and then any of the $6$ vectors off the line of the first. So $GL_2(\mathbb{F}_3)$ has $48 = 3 \cdot 16$ elements, and $3$ is the highest power of $3$ that divides the order. So the powers of $s$ are a Sylow $3$-subgroup. We did not look for it. It was there as soon as we looked at the plane.
+
+:::aloud
+$GL_2(\mathbb{F}_3)$ | G L two of F three
+$gP_Lg^{-1} = P_{gL}$ | g P L g inverse is P of g L
+:::
 
 [^shear]: ![shear]
   The points of the horizontal line through $0$ stay. The others slide in its direction.
@@ -48,6 +54,8 @@ so $hgh^{-1}$ fixes the points of the line $hL$. In the same way it moves any po
 :::
 
 ::drills slides
+
+::live grp-sylow/own-matrix show=lines
 
 ## The things and their subgroups
 
@@ -181,6 +189,8 @@ So the lines carry the one prime, and [the pairings of the lines][^lines] carry 
   The nine points, with $0$ in the middle and the coordinates $-1, 0, 1$. The four lines through $0$ are split into two pairs, thick and thin. There are two more ways to do it.
 
 ::drills other-prime
+
+::live grp-sylow/own-matrix show=pairs
 
 :::recall guess
 How did you want to count the subgroups of order $3$? Which things did the counting for us here, and what must be true of such things?

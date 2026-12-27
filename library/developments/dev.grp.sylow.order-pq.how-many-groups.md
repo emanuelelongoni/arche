@@ -9,6 +9,8 @@ purpose: >-
   leave only the cyclic group; twenty-one leave room for one more, and the room is a multiplier modulo 7.
   The reader sees that a count can forbid and cannot build, meets the affine maps that do the building, and
   ends with the numbers for which there is only one group.
+mathematics: dev.grp.sylow.order-pq.how-many-groups/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -58,6 +60,12 @@ $$x \mapsto cx + d, \qquad c \in \lbrace 1, 2, 4 \rbrace, \quad d \in \mathbb{Z}
 
 There are $3 \cdot 7 = 21$. Doing one after another multiplies the numbers $c$, and $1, 2, 4$ multiply among themselves, so these maps form a group. It is not abelian: doubling and then adding $1$ is not the same as adding $1$ and then doubling.
 
+:::aloud
+$\mathbb{Z}/7$ | Z modulo seven
+$x \mapsto cx + d$ | x goes to c x plus d
+$c \in \lbrace 1, 2, 4 \rbrace$ | c is one, two or four
+:::
+
 [^doubling]: ![doubling]
   Doubling modulo $7$. The point $0$ stays, and the other six go round in two triangles, one of filled dots and one of open dots.
 
@@ -83,6 +91,8 @@ Why are there $p$ such numbers? The $q - 1$ numbers other than $0$ form a group 
   The residues other than $0$ modulo $5$ and modulo $7$. One step clockwise multiplies by $2$ on the left and by $3$ on the right. The dark dots are the solutions of $c^3 = 1$.
 
 ::drills multipliers
+
+::live grp-sylow/affine show=maps
 
 ## Is that all of them?
 
@@ -156,6 +166,8 @@ has exactly $pq$ elements, the products $a^ib^j$ with $0 \le i < q$ and $0 \le j
 
 ::drills rules
 
+::live grp-sylow/affine show=rules
+
 ## Which numbers have only one group?
 
 Fifteen is such a number, and every prime is another. There is always the cyclic group, so the question is when a number leaves room for a second.
@@ -169,6 +181,10 @@ Let $n > 1$. Every group with $n$ elements is cyclic exactly when $n$ is a produ
 :::
 
 Here $\varphi(n)$ is the number of residues modulo $n$ that have no common factor with $n$. If the prime factors of $n$ are different, it is the product of the numbers $q - 1$. And if $p^2$ divides $n$, then $p$ divides $\varphi(n)$.
+
+:::aloud
+$\gcd(n, \varphi(n)) = 1$ | the greatest common divisor of n and phi of n is one
+:::
 
 So three primes cannot conspire. The reason is once more a count, and a very short one. Let $n$ satisfy the condition, and suppose that $G$ is a group with $n$ elements that is not cyclic, with $n$ as small as possible. Every proper subgroup of $G$ then satisfies the condition too, and is smaller, so it is cyclic. One can check that $G$ [has no normal subgroup][^normal] apart from the trivial two.
 
@@ -186,6 +202,8 @@ elements. But they do not hold all $n - 1$, as $n/m$ is at least $2$. So [some e
   Each family of conjugates needs at least $n/2$ places. The line on the right marks the $n - 1$ elements other than $e$. Two families do not fit.
 
 ::drills one-group
+
+::live grp-sylow/single
 
 ## What to take with you
 

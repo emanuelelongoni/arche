@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Cosets instead of squares
+  ask: Let $P$ be a subgroup whose index in $G$ is finite and not divisible by the prime $p$, and let the order of $H$ be a power of $p$. Why
+    does $H$ lie in a conjugate of $P$?
+  say: Let $H$ act on the cosets of $P$. The number of cosets that stay is congruent to the index modulo $p$, so it is not $0$. If the coset $gP$
+    stays, then $g^{-1}hg$ lies in $P$ for every $h$ in $H$, and $H$ lies in $gPg^{-1}$.
+- part: What follows
+  ask: A Sylow $p$-subgroup is by definition a $p$-subgroup that lies in no larger one. Why must it have the full power of $p$ for its order,
+    in a finite group, and why are any two conjugate?
+  say: There is a subgroup $P$ of full order. A Sylow $p$-subgroup $H$ lies in some conjugate $gPg^{-1}$, and since $H$ lies in no larger $p$-subgroup,
+    it is this conjugate. So all of them have the order of $P$, and all are conjugates of $P$ and of each other.
+- part: 'How many: one orbit'
+  ask: Let $G$ have $p^nm$ elements, where the prime $p$ does not divide $m$. Why does the number of Sylow $p$-subgroups divide $m$?
+  say: Under conjugation by $G$ they are a single orbit. So their number is the index of the normaliser of one of them, $S$. The normaliser contains
+    $S$, and so its index divides the index of $S$, which is $m$.
+- part: 'How many: one fixed point'
+  ask: Let a Sylow $p$-subgroup $S$ of a finite group act by conjugation on all Sylow $p$-subgroups. Why does no other one stay in its place,
+    and what follows for their number?
+  say: If $S$ keeps $R$, then the products $rs$ form a subgroup $RS$ whose order is a power of $p$. As neither $R$ nor $S$ lies in a larger $p$-subgroup,
+    $R = RS = S$. So exactly one point is fixed, and the number is congruent to $1$ modulo $p$.
+- part: What the two conditions leave
+  ask: What does it mean for a finite group that the two conditions leave only $1$ as the number of Sylow $p$-subgroups? And what if they leave
+    a second number?
+  say: 'A Sylow $p$-subgroup is normal exactly if it is the only one. So if only $1$ is left, every group of this order has a normal Sylow $p$-subgroup.
+    If a second number is left, the conditions do not decide: for the order $12$ and the prime $3$ both $1$ and $4$ occur.'

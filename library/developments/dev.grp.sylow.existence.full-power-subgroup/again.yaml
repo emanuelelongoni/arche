@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A place to look
+  ask: Nothing is known about a finite group but its order. Where can one look for a subgroup, and what does one hope for?
+  say: Let the group act on something that is there in every group, such as its subsets of one size, by $S \mapsto gS$. What leaves a subset in
+    its place is a subgroup. If the subset has few translates, this subgroup is large.
+- part: Not too large
+  ask: Let $S$ be a finite subset of a group, not empty, and let $H$ consist of the $g$ with $gS = S$. Why can $H$ not have more elements than
+    $S$?
+  say: For each $s$ in $S$ the whole coset $Hs$ lies in $S$. So $S$ is put together from cosets of $H$, which have $|H|$ elements each. So $|H|$
+    even divides $|S|$.
+- part: Large enough
+  ask: Let $|G| = p^nm$, where the prime $p$ does not divide $m$. Why does some subset with $p^n$ elements have a stabiliser of order at least
+    $p^n$, and why may one check this in a cyclic group?
+  say: If $p$ does not divide the number of these subsets, it does not divide the size of some orbit. Then $p^n$ divides the order of the stabiliser.
+    The number of subsets depends only on the order of the group. In the cyclic group one orbit has $m$ members, and the sizes of the others are
+    multiples of $p$.
+- part: The same number once more
+  ask: Let $|G| = p^nm$, where the prime $p$ does not divide $m$. Why is the number of subgroups of order $p^n$ congruent to $1$ modulo $p$?
+  say: 'The orbits whose size $p$ does not divide belong one to one to these subgroups: each consists of the $m$ left cosets of one of them. So
+    if there are $N$ subgroups, $mN$ is congruent to the number of all subsets with $p^n$ elements, and this is congruent to $m$. As $p$ does
+    not divide $m$, one may cancel it.'
+- part: Smaller powers
+  ask: Let $p^k$ divide the order of a finite group, for a prime $p$. The number of subsets with $p^k$ elements may now be divisible by $p$. Why
+    does the argument still give a subgroup of order $p^k$?
+  say: If $p^n$ is the full power of $p$ in the order, the number of subsets contains the factor $p$ only $n - k$ times. So the size of some orbit
+    contains it at most that often. That leaves at least $p^k$ for the order of the stabiliser, and it cannot have more elements than the set.

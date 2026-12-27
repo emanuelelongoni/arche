@@ -9,6 +9,7 @@ purpose: >-
   sixty, and they are the same group. The reader derives this from the word "simple" and the number alone:
   the Sylow counts come out as the numbers of axes, and among the Sylow subgroups there are five things to
   permute. A second proof starts from six things and pays with the simplicity of a larger group.
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.sylow-count-factorial, capability: apply}
@@ -82,6 +83,8 @@ It is $5$. We know now that $G$ is $A_5$, and there a Sylow $2$-subgroup consist
 
 ::drills the-proof
 
+::live grp-sylow/sixty show=hunt
+
 ## The five things in the icosahedron
 
 So if the group of rotations of the icosahedron is simple, there must be five things in the icosahedron that it permutes. The proof says where to look. They belong to the Sylow $2$-subgroups, and these are made of half turns.
@@ -124,6 +127,8 @@ $G$ permutes them, by even permutations as before, and different elements give d
 The first proof needs all three primes and some care with the overlap. The second needs one prime and no care, but it uses that $A_6$ is simple, and that is a larger fact than the one we are proving.
 
 ::drills embed
+
+::live grp-sylow/sixty show=six
 
 :::recall guess
 What did you want the rotations to permute? Compare it with the five triples of axes, and with the way in which the proof found five things without looking at a solid.

@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What the word gives
+  ask: Let $G$ be a simple group with $60$ elements. Why can it not act on two, three or four things without leaving them all in place, and what
+    does this say about its Sylow numbers?
+  say: The elements that move nothing form a normal subgroup. If something moves, this is $\lbrace e \rbrace$, so $G$ is a group of permutations
+    of $k$ things, and $60$ divides $k!$. So $k \ge 5$. For the prime $5$ this leaves $6$ Sylow subgroups, and for the prime $3$ it leaves $10$.
+- part: Looking for five things
+  ask: Let $G$ be a simple group with $60$ elements. Where does one find five things that it moves, and why is $G$ then isomorphic to $A_5$?
+  say: If there are five Sylow $2$-subgroups, take these. If there were fifteen, they would not have room for their elements, and two would share
+    an element $z \neq e$. What commutes with $z$ would then be a subgroup of index $5$, and one takes its five cosets. As $G$ has no subgroup
+    of index $2$, it moves the five things by even permutations only, and there are $60$ of these.
+- part: The five things in the icosahedron
+  ask: Which five things does the group of rotations of an icosahedron permute, and how does one see that the group is simple?
+  say: The fifteen axes through midpoints of opposite edges fall into five triples of perpendicular axes, and rotations carry triples to triples.
+    The turns by a fifth about two different axes through corners generate different subgroups of order $5$. And a group with $60$ elements that
+    has more than one subgroup of order $5$ is simple.
+- part: Six things instead
+  ask: A simple group $G$ with $60$ elements also moves its six subgroups of order $5$. How does one get from there to $A_5$, and what does it
+    cost?
+  say: $G$ is isomorphic to a subgroup $K$ of index $6$ in $A_6$. Now $A_6$ moves the six cosets of $K$, and this is an isomorphism from $A_6$
+    to itself that carries $K$ to the elements that keep one point. These form $A_5$. The price is that one must know that $A_6$ is simple.

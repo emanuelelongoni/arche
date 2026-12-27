@@ -6,6 +6,7 @@ commission: involution in docs/proposals/levels/designs/no-simple-order.yaml
 purpose: >-
   For a reader who knows class sizes and actions on cosets: why the order of a finite simple group is bounded as soon
   as one knows how many elements commute with one involution, and why this suggested a way to find all of them.
+raised: 2026-12-27
 assumes:
   - {atom: grp.actions.class-size-is-centraliser-index, capability: apply}
   - {atom: grp.actions.coset-action, capability: apply}
@@ -25,6 +26,11 @@ How large can $G$ be? Is there any limit at all? What could one element know abo
 Let $t$ be an involution in a finite group $G$, and let $m$ be the number of elements that commute with $t$. They form the centraliser $C_G(t)$.
 
 The conjugates $xtx^{-1}$ are involutions too. There are $\frac{|G|}{m}$ of them, for this is the index of the centraliser. So if $m$ is small, a considerable part of $G$ consists of involutions. In $A_5$ it is [a quarter][^quarter]: $\frac{60}{4} = 15$.
+
+:::aloud
+$C_G(t)$ | the centraliser of t in G
+$xtx^{-1}$ | x t x inverse
+:::
 
 [^quarter]: ![quarter]
   The $60$ elements of $A_5$. The $15$ dark ones are the conjugates of $t$.
@@ -62,6 +68,8 @@ Both $x$ and $x'$ turn $g$ into $g^{-1}$ by conjugation. So $x^{-1}$ turns $g^{-
 So all possible $x$ lie in one coset of the centraliser of $g$. And $y = x^{-1}g$ is known if $x$ is known. So $g$ is a product of two involutions in at most $|C_G(g)|$ ways.
 
 ::drills pairs
+
+::live grp-small-simple/own-pairs show=ways
 
 Here are the two sides of the count. If there are many involutions, there are very many pairs. If all centralisers $C_G(g)$ with $g \neq e$ are small, each $g$ takes only [few of the pairs][^pairs]. If the pairs are more than the products can take, one of the two is wrong.
 
@@ -101,7 +109,13 @@ And $\frac{|G|}{c}$ is the index of the centraliser of the $g$ for which $c$ is 
 
 For $m = 4$ the bound is $31!$. This is a number with $34$ digits. So one cannot search through all groups up to there. It is not the value of the bound that matters. What matters is that there is one. We asked whether there is any limit. There is, and it depends only on $m$.
 
+:::aloud
+$(2m^2 - 1)!$ | the factorial of two m squared minus one
+:::
+
 ::drills bound
+
+::live grp-small-simple/own-pairs show=bound
 
 :::recall guess
 Did you expect a limit? What did the one element know after all: something about its own size, or about how many others there are like it?

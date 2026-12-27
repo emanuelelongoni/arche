@@ -1,0 +1,26 @@
+.xygrid {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+}
+.xygrid .chip {
+  width: 100%;
+  min-width: 0;
+}
+.xygrid__name {
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+@media (max-width: 720px) {
+  .xygrid {
+    gap: 3px;
+  }
+  .xygrid .chip,
+  .xygrid__name {
+    padding: 2px 1px;
+    font-size: 12px;
+  }
+}

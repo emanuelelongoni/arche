@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows Sylow's theorems and normalisers: how to bring a conjugate back inside a normal subgroup, why
   the normaliser of a Sylow subgroup contains no new p-elements and is its own normaliser, how large it is, and what the
   orbits of one Sylow subgroup on the others say about their number.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.normaliser, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -50,6 +51,10 @@ That is, every element of $G$ is a product of one in $N$ and one that carries $P
 
 For the last sentence let $G$ act on the Sylow $p$-subgroups of $N$ by conjugation. They are a single orbit, already for $N$, and the stabiliser of $P$ is $N_G(P)$.
 
+:::aloud
+$G = N\,N_G(P)$ | G is N times the normaliser of P in G
+:::
+
 What is it good for? Every coset of $N$ in $G$ contains an element of $N_G(P)$. So the map from $N_G(P)$ to $G/N$ that sends $y$ to $yN$ is onto. A question about $G/N$ can be asked in the normaliser of $P$, which may be much smaller than $G$.
 
 :::pause no
@@ -59,6 +64,8 @@ The normaliser of $P$ consists of the elements that commute with $s$. These are 
 :::
 
 ::drills into-the-normaliser
+
+::live grp-sylow/back
 
 ## No other elements of $p$-power order
 
@@ -107,9 +114,15 @@ Both proofs do the same: *go away with $g$, and come back inside the subgroup*. 
 
 ::drills it-stops
 
+::live grp-sylow/climb show=one
+
 ## How large is it?
 
 The number $n_p$ of Sylow $p$-subgroups is $[G : N_G(S)]$. So if one knows the order of $G$ and this number, one knows the order of the normaliser, and the other way round.
+
+:::aloud
+$[G : N_G(S)]$ | the index in G of the normaliser of S
+:::
 
 :::atom grp.sylow.self-normalising-sylow | As many as possible
 Let $S$ be a Sylow $p$-subgroup of a finite group $G$. Then $N_G(S) = S$ if and only if $n_p = [G : S]$.
@@ -193,6 +206,8 @@ The group of the $20$ symmetries of a regular polygon with ten corners has five 
 :::
 
 ::drills orbits
+
+::live grp-sylow/own-sylows show=meet
 
 :::recall guess
 What did you say about $P$ in your guess? Where in this page was the same property used again?

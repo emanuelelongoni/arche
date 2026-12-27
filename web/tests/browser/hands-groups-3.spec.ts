@@ -49,3 +49,55 @@ test("fractions are pressed until the sum is 1, and the sum belongs to a group o
   await plate.getByRole("button", { name: "1/6", exact: true }).click();
   await expect(plate).toContainText("They are those of S₃.");
 });
+
+const sylow = (name: string) => `/read/dev.grp.sylow.${name}`;
+
+test("the reader's own set is cut into cosets of what keeps it in its place", async ({ page }) => {
+  await open(page, sylow("existence.full-power-subgroup"));
+  const plate = page.locator(".plate", { hasText: "Put a set S together" });
+  await expect(plate).toContainText("S has 12/1 = 12 translates");
+  await plate.getByRole("button", { name: "(1 2 3)", exact: true }).click();
+  await plate.getByRole("button", { name: "(1 4)(2 3)", exact: true }).click();
+  await expect(plate).toContainText("S is a subgroup, and it is its own stabiliser.");
+});
+
+test("a matrix chosen once moves the lines, and further down their pairings", async ({ page }) => {
+  await open(page, sylow("flags.what-each-one-belongs-to"));
+  const plates = page.locator(".plate", { has: page.getByRole("button", { name: "the slide s" }) });
+  await plates.nth(0).getByRole("button", { name: "the slide s" }).click();
+  await expect(plates.nth(0)).toContainText("It is a slide along the horizontal line, of order 3.");
+  await expect(plates.nth(1)).toContainText("No pairing stays.");
+  await plates.nth(0).getByRole("slider", { name: "Entry in the second row, second column" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(plates.nth(0)).toContainText("Not invertible.");
+});
+
+test("the rules of two letters collapse for a wrong exponent", async ({ page }) => {
+  await open(page, sylow("order-pq.how-many-groups"));
+  const plate = page.locator(".plate", { hasText: "Now it stands in the third rule." });
+  await expect(plate).toContainText("21 elements are left.");
+  await plate.getByRole("slider", { name: "The exponent s" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(plate).toContainText("3 elements are left.");
+});
+
+test("the four tests stop at the numbers they cannot exclude", async ({ page }) => {
+  await open(page, sylow("simple-orders.what-a-number-forbids"));
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "The next silent number" }) });
+  await expect(plate).toContainText("No. Test 4 says so.");
+  for (const n of [56, 60]) {
+    await plate.getByRole("button", { name: "The next silent number" }).click();
+    await expect(plate.getByRole("slider")).toHaveText(String(n));
+  }
+  await expect(plate).toContainText("here there is a simple group, A₅");
+});
+
+test("of the six numbers for t only three are possible", async ({ page }) => {
+  await open(page, "/read/dev.grp.small-simple.one-six-eight.eight-points");
+  const plate = page.locator(".plate", { hasText: "The arrows are q." });
+  await expect(plate).toContainText("this t does not lie in a simple group");
+  await plate.getByRole("slider", { name: "The number k" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(plate).toContainText("t is even");
+});

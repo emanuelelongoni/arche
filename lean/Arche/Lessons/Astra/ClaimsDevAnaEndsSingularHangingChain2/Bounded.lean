@@ -152,13 +152,11 @@ theorem certificate (u du v dv : ℝ → ℂ)
   by_cases h : v 1 ≠ 0
   · left
     refine ⟨u 1 / v 1, unique s (scale t _) (by field_simp) ?_⟩
-    dsimp only
     field_simp
     linear_combination -e
   by_cases j : q 1 ≠ 0
   · left
     refine ⟨p 1 / q 1, unique s (scale t _) ?_ (by field_simp)⟩
-    dsimp only
     field_simp
     linear_combination e
   · right

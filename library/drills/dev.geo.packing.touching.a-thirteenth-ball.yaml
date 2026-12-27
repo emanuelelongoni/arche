@@ -1,0 +1,118 @@
+owner: dev.geo.packing.touching.a-thirteenth-ball
+piles:
+- name: coins
+  title: Coins of other sizes
+  show: 2
+  place: after "fixes the whole figure up to a turn"
+  note: '*Change the size.* The angle of $60^\circ$ came from a triangle with three equal sides. With other coins the triangle changes, and the turn of $360^\circ$ does not. A drawing with one triangle is enough.'
+  items:
+  - id: dev.geo.packing.touching.a-thirteenth-ball/other-sizes
+    marks: {purpose: angles-round-a-coin, capability: apply, about: [x.geo.packing.six], needs: [], world: plane, load: 2, belief: The number of coins changes in proportion to their size.}
+    form: numbers
+    question: 'Equal coins lie round a coin of radius $1$ and touch it, without overlap. How many can there be? You may use a calculator.'
+    rows: ['if they have the radius $\tfrac12$', 'if they have the radius $1$', 'if they have the radius $2$']
+    answer: [9, 6, 4]
+    explanation: 'Two neighbours of radius $r$ are seen from the centre under an angle of at least $\theta$, where $\sin\frac\theta2 = \frac r{1 + r}$. For the three radii $\theta$ is about $38.9^\circ$, exactly $60^\circ$, and about $83.6^\circ$. It fits $9$, $6$ and $4$ times into $360^\circ$, and only for equal coins is nothing left over.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.packing.touching.a-thirteenth-ball/five-coins
+    marks: {purpose: angles-round-a-coin, capability: explain, about: [x.geo.packing.six], needs: [], world: plane, load: 1, belief: Coins that touch one coin are always held in place.}
+    form: yesno
+    question: 'Five coins touch an equal coin and do not overlap. May it happen that no further coin of this size can touch it?'
+    answer: true
+    explanation: 'Put the five at equal distances, $72^\circ$ apart. A sixth coin needs $60^\circ$ on both sides, so a gap of $120^\circ$. There is enough room in all, but it is not in one place.'
+    lean: {status: open, scope: To be written.}
+- name: caps
+  title: Room on a sphere
+  show: 2
+  place: after the thirteen balls
+  note: '*Area is a weak witness.* It can show that something does not fit. In the first question the numbers are right, and still one line says more than they do. In the second, let the scalar product decide.'
+  items:
+  - id: dev.geo.packing.touching.a-thirteenth-ball/fourteen-by-area
+    marks: {purpose: area-only-excludes, capability: explain, about: [geo.packing.twelve-in-space], needs: [], world: space, load: 2, belief: What has room by area can be placed.}
+    form: fault
+    question: 'Someone claims that fourteen balls without overlap can touch an equal ball in space. Which is the first line that does not follow?'
+    lines:
+    - 'A ball that touches the middle one hides a cap of $30^\circ$ in every direction, and the caps of two balls that do not overlap do not overlap either.'
+    - 'One cap covers less than a fourteenth of the sphere.'
+    - 'So fourteen such caps can be placed on the sphere without overlap.'
+    - 'If fourteen caps do not overlap, neither do the balls that belong to them.'
+    answer: 2
+    explanation: 'Fourteen caps have less area than the sphere, but round caps leave gaps between them, and the gaps may need more than what is left. Area can only exclude: it shows that fifteen are too many.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.packing.touching.a-thirteenth-ball/rolled-too-far
+    marks: {purpose: test-by-scalar-product, capability: apply, about: [geo.packing.false-twelve-one-way], needs: [], world: space, load: 2, belief: The twelve balls can be rolled on without end.}
+    form: yesno
+    question: 'Twelve balls of radius $1$ touch a ball of radius $1$ in the directions of $(0, \pm1, \pm2)$, $(\pm2, 0, \pm1)$ and $(\pm1, \pm2, 0)$. Do some two of them overlap?'
+    answer: true
+    explanation: 'The vectors $(0, 1, 2)$ and $(0, -1, 2)$ have the length $\sqrt5$ and the scalar product $3$. So the cosine of their angle is $\frac35$, which is more than $\frac12$, and the angle is only about $53^\circ$.'
+    lean: {status: open, scope: To be written.}
+- name: scores
+  title: Which scores are fair
+  show: 2
+  place: after "The area gave fourteen"
+  note: '*Two or three points are enough.* To refute that a sum is never negative, try one point, or two that are opposite. To prove it, look for squares. The second question uses the bound with the simplest polynomial there is.'
+  items:
+  - id: dev.geo.packing.touching.a-thirteenth-ball/never-negative
+    marks: {purpose: sums-over-all-pairs, capability: recognise, about: [geo.packing.positive-polynomials], needs: [], world: space, load: 2, belief: A function that is positive at t = 1 has positive sums.}
+    form: choice
+    many: true
+    question: 'Give each pair of points $x, y$ on the sphere the score $f(\langle x, y\rangle)$. For which of these $f$ is the sum over all pairs, each point also paired with itself, never negative, for any finite number of points?'
+    options: ['$t$', '$t - \tfrac12$', '$t^3$', '$\tfrac13 - t^2$']
+    notes: ['', 'Take two opposite points.', '', 'Take a single point.']
+    answer: [0, 2]
+    explanation: 'For $t$ the sum is $\bigl|\sum x_i\bigr|^2$. For $t^3$ it is a sum of squares too: with the coordinates $x_{i1}, x_{i2}, x_{i3}$ of $x_i$ it is the sum of $\bigl(\sum_i x_{ia}x_{ib}x_{ic}\bigr)^2$ over all $a, b, c$. For $t - \frac12$ two opposite points give $0 - 4 \cdot \frac12 = -2$. For $\frac13 - t^2$ one point gives $-\frac23$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.packing.touching.a-thirteenth-ball/wide-angles
+    marks: {purpose: use-the-bound, capability: apply, about: [geo.packing.delsarte], needs: [], world: space, load: 2, belief: The bound needs a complicated polynomial.}
+    form: numbers
+    question: 'Points lie on the sphere such that any two different ones have a scalar product of at most $-s$, where $s > 0$. The score $f(t) = t + s$ gives an upper bound for their number. Which one?'
+    rows: ['for $s = 1$', 'for $s = \tfrac12$', 'for $s = \tfrac13$']
+    answer: [2, 3, 4]
+    explanation: 'For $t \le -s$ the score is not positive, and $f = s + P_1$ has the coefficients $c_0 = s$ and $c_1 = 1$. So the bound is $\frac{1 + s}s = 1 + \frac1s$. It is attained by two opposite points, by three on a great circle, and by the corners of a regular tetrahedron.'
+    lean: {status: open, scope: To be written.}
+- name: behind
+  title: The place behind
+  show: 2
+  place: after the second look at the guess
+  note: '*Where the count is won.* Two numbers meet in this proof: how much a ball can see, and how much the average ball must see. Change the zone in the first question and the average in the second.'
+  items:
+  - id: dev.geo.packing.touching.a-thirteenth-ball/how-many-near
+    marks: {purpose: few-near-a-place, capability: apply, about: [geo.packing.three-near-a-pole], needs: [], world: space, load: 2, belief: On the border of the zone the count is the same as inside it.}
+    form: numbers
+    question: 'Points on the sphere are pairwise at least $60^\circ$ apart. At most how many of them can lie near a given place $p$?'
+    rows: ['closer than $30^\circ$', 'closer than $45^\circ$', 'at most $45^\circ$ away']
+    answer: [1, 3, 4]
+    explanation: 'Two points closer than $30^\circ$ to $p$ are less than $60^\circ$ apart. Three points at $36^\circ$, evenly round $p$, are more than $60^\circ$ apart, and four closer than $45^\circ$ are impossible. At exactly $45^\circ$ four points at right angles round $p$ have the scalar products $\frac12$ and $0$. Of five, some two would have directions less than $90^\circ$ apart, and then a scalar product greater than $\frac12$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.packing.touching.a-thirteenth-ball/a-smaller-average
+    marks: {purpose: compare-rows-with-the-average, capability: apply, about: [geo.packing.twelve-in-space], needs: [], world: space, load: 1, belief: Any polynomial with these signs excludes the thirteenth ball.}
+    form: choice
+    question: 'Suppose that a polynomial gives each ball a row of scores with a sum less than $1365$, and that the scores of all $N^2$ pairs add up to at least $100N^2$. What follows for the number $N$ of balls from this alone?'
+    options: ['$N \le 12$', '$N \le 13$', '$N \le 14$, and no better bound', 'nothing']
+    notes: ['What is $13 \cdot 100$?', '', 'Divide $1365$ by $100$.', 'Compare the two estimates of the sum of all scores.']
+    answer: 1
+    explanation: 'From $100N^2 < 1365N$ we get $N < 13.65$, so $N \le 13$. The thirteenth ball is excluded only if the bound for a row is at most thirteen times the average that is needed. With $105$ this is exactly so.'
+    lean: {status: open, scope: To be written.}
+- name: zeros
+  title: Nothing lost
+  show: 2
+  place: after "unless all the others move along with it"
+  note: '*Read the equality.* When a bound comes out exactly, the polynomial tells more than a number. Ask where it vanishes, and only then ask how the points can lie.'
+  items:
+  - id: dev.geo.packing.touching.a-thirteenth-ball/which-angles
+    marks: {purpose: read-equality, capability: apply, about: [geo.packing.eight-unique], needs: [], world: any, load: 2, belief: Equality in the bound says nothing about the position of the points.}
+    form: choice
+    question: 'Different points on a sphere have scalar products of at most $0$. The polynomial $f(t) = t(t + 1)$ is not positive from $-1$ to $0$, and Delsarte’s bound with this $f$ happens to give exactly the number of points. Which scalar products can two different points have?'
+    options: ['any number from $-1$ to $0$', 'only $0$', 'only $0$ and $-1$', 'only $0$, $-\tfrac12$ and $-1$']
+    notes: ['What is the score at $-\tfrac12$?', 'The polynomial has two zeros.', '', 'What is the score at $-\tfrac12$?']
+    answer: 2
+    explanation: 'If the bound is attained, the scores of different points add up to $0$, and none is positive. So each is $0$, and every scalar product is a zero of $f$. The angles are $90^\circ$ and $180^\circ$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.geo.packing.touching.a-thirteenth-ball/sees-of-two-kinds
+    marks: {purpose: count-in-dimension-eight, capability: apply, about: [geo.packing.delsarte], needs: [], world: dimension eight, load: 2, belief: All balls next to a ball are of the same kind as it.}
+    form: numbers
+    question: 'Take the $112$ vectors with two coordinates $\pm1$ and six coordinates $0$, and the $128$ with all coordinates $\pm\tfrac12$ and an even number of minus signs. How many of them have the scalar product $1$ with $(1, 1, 0, 0, 0, 0, 0, 0)$?'
+    rows: ['of the first kind', 'of the second kind']
+    answer: [24, 32]
+    explanation: 'A vector of the first kind must have a $1$ at one of the first two places and $0$ at the other. That leaves $2 \cdot 6 \cdot 2 = 24$. One of the second kind must begin with $\frac12, \frac12$. The other six signs have an even number of minus signs, so there are $2^5 = 32$. Together these are the $56$ balls at $60^\circ$.'
+    lean: {status: open, scope: To be written.}

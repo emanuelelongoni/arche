@@ -1065,9 +1065,34 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
 
 ### How tightly can balls be packed?
 
-1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
-2. **Which lattices are best?** 5 atoms.
+Coins lie best as in a honeycomb, and six of them hold a seventh. From three dimensions on, balls leave gaps that cannot be closed, and the question splits into three. How many balls can touch one? There one polynomial speaks about all arrangements at once, exactly in dimension eight and almost in space. Which part of the whole space can be filled? Above there are bounds from volume, below there are lattices. And which lattices are best? In space it is the pile of oranges, and in dimensions eight and twenty-four there are lattices so even that nothing nearby can compete.
+
+*What belongs here.* A reading belongs if it is about equal balls that do not overlap, their number round one ball or their density in space. The reduction of lattices and the theorem of Minkowski belong to the geometry of numbers, and the theta series of lattices to modular forms.
+
+1. **How many balls can touch one ball?** **Exists:** `dev.geo.packing.touching.a-thirteenth-ball`. 7 atoms.
+   - *Answer:* Six coins, twelve balls in space, and 240 in dimension eight. A polynomial gives every pair of balls a score, and the sum of the scores is large for every arrangement and small if no two overlap. In dimension eight the two estimates meet, and then only four angles are possible and the arrangement is determined. In space twelve balls can still be moved, so the estimates cannot meet, and one has to look at how few balls can lie on the far side of a ball.
+   - *Opening:* Six coins fit round a coin and hold each other. Twelve balls fit round a ball and can be rolled about. Is there room for a thirteenth?
+   - *Afterwards the reader can* decide by a scalar product whether two balls that touch a third overlap
+   - *Afterwards the reader can* prove an upper bound for the number of points on a sphere from one polynomial
+   - *Afterwards the reader can* read from equality in a bound which angles can occur
+   - *Afterwards the reader can* say why the bound cannot be exact for twelve balls in space, and how the proof gets round this
+   - *Leads to* [Which lattices are best?](#packing): The 240 directions are the shortest vectors of a lattice. Which lattices give the densest packings?
+   - *Leads to* [How is a packing bounded from above?](#packing): How much of the whole space can balls fill?
+   - *For the writer:* The reader takes twelve balls in hand and rolls them, pushes thirteen about, and sees both arrangements again with the scores of the proof. The polynomial for space is of degree nine, and its signs are checked in the library and not on the page. The last step in dimension eight uses the classification of root systems, which is named and linked.
+2. **How is a packing bounded from above?** 2 atoms.
+   - *Answer:* Replace each ball by a larger cloud whose density falls towards the border, so that the clouds together are nowhere denser than one. Then the volume of the clouds bounds the number of balls. In the plane a sharper look at the triangles between the centres gives the exact answer, the honeycomb. In every dimension the share that is filled falls exponentially with the dimension.
+   - *Opening:* Equal coins cover at most nine tenths of a large table, or a little more. How can one know this without trying all ways to lay them?
+   - *Afterwards the reader can* compute the density of a lattice packing from its shortest vector and its covolume
+   - *Afterwards the reader can* explain why larger balls that overlap can bound the density of smaller ones
+   - *Afterwards the reader can* prove that the honeycomb is the densest packing of discs
+   - *Leads to* [Which lattices are best?](#packing): The bounds say what cannot be. What can be reached?
+3. **Which lattices are best?** 5 atoms.
+   - *Answer:* Among lattices in space, the pile of oranges, and other packings that are not lattices reach the same density. A packing to which no ball can be added fills at least the share $2^{-n}$, and an average over all lattices does a little better without showing a single one. Two lattices stand out, in dimensions eight and twenty-four, and the second is built from a code that corrects errors.
+   - *Opening:* Stack oranges as a grocer does. Is there a better lattice? And what does better mean in twenty-four dimensions, where nobody can stack anything?
+   - *Afterwards the reader can* prove that a packing that cannot be extended fills at least the share $2^{-n}$
+   - *Afterwards the reader can* explain how an average over lattices shows that a good one exists
+   - *Afterwards the reader can* build the lattice in dimension eight and count its shortest vectors
+   - *Helped by* [How is a packing bounded from above?](#packing): The density of a packing, and what cannot be reached.
 
 ## Equations
 

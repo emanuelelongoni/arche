@@ -101,10 +101,6 @@ With two hours $1 + 1$ has the value $0$, and $0 \cdot 0 = 0$. So it is true. Th
 
 The same sentence, and three clocks: true, false, true. If a sentence $\varphi$ is true in $M$, one writes $M \models \varphi$, and says that $M$ is a *model* of $\varphi$. So
 
-:::aloud
-$M\models\varphi$ | M satisfies phi
-:::
-
 $$\mathbb{R} \models \exists y \; y \cdot y = 1 + 1 , \qquad \text{but not} \qquad \mathbb{Q} \models \exists y \; y \cdot y = 1 + 1 .$$
 
 ::drills worlds

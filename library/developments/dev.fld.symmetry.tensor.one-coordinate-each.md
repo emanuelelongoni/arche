@@ -43,10 +43,6 @@ In which ring can one calculate like this without deciding? Not in a field. Ther
 
 We have the space for this. Let $K$ be a field, the *base*, and let $E$ and $L$ be two extensions of $K$. In the [tensor product][^tensor] $E\otimes_KL$ the element $x\otimes y$ stands for "$x$ from the first field times $y$ from the second".
 
-:::aloud
-$E\otimes_KL$ | E tensor L, over K
-:::
-
 [^tensor]: A vector space over $K$ with a bilinear map $(x,y)\mapsto x\otimes y$ through which every bilinear map on $E\times L$ passes in exactly one way. If $(x_i)$ and $(y_j)$ are bases of $E$ and $L$ over $K$, then the $x_i\otimes y_j$ are a basis of it. [What is a tensor?](/read/dev.lin.tensors.universal.place-for-pairs)
 
 An element $c$ of $K$ may be moved from one side to the other, since $cx\otimes y=c\,(x\otimes y)=x\otimes cy$. Nothing else may be moved. And because $E$ and $L$ are fields, we can multiply two such products:

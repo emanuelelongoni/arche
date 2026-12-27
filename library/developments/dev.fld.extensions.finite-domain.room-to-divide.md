@@ -44,10 +44,6 @@ Let $L$ be a field, and let $K$ be a subset of it that is a field with the same 
 
 For example, every complex number is $a+bi$ for exactly one pair of real numbers. So $1,i$ is a basis of $\mathbb{C}$ over $\mathbb{R}$, and $[\mathbb{C}:\mathbb{R}]=2$. What is finite is the number of coordinates, not the number of elements.
 
-:::aloud
-$L/K$ | L over K
-:::
-
 How much did we forget? The number $\sqrt2$ is not rational, so $a+b\sqrt2=a'+b'\sqrt2$ with rational coefficients only if $a=a'$ and $b=b'$. The same holds for $\sqrt3$. Let $\mathbb{Q}(\sqrt2)$ be the set of the numbers $a+b\sqrt2$ with rational $a$ and $b$, and $\mathbb{Q}(\sqrt3)$ that of the numbers $a+b\sqrt3$. As spaces they are the same: send $a+b\sqrt2$ to $a+b\sqrt3$, and sums and rational multiples are respected. But in the first some element has the square $2$. In the second there is none. For
 
 $$(a+b\sqrt3)^2=a^2+3b^2+2ab\sqrt3$$

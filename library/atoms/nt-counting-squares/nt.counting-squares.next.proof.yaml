@@ -1,0 +1,35 @@
+id: nt.counting-squares.next.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: First the largest square, then the next one
+gist: One takes the largest square that is not above the number and fills the rest with the smallest square that
+  is large enough.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $x$ be the largest integer with $x^2\le n$, and let $r=n-x^2$. Then $0\le r\le2\sqrt n$. Since $n<(x+1)^2$, we have $r\le2x$, and $x\le\sqrt n$.
+
+  *Step 2.* Let $y$ be the smallest integer with $y\ge\sqrt r$. Then $x^2+y^2$ is as claimed. We have $r\le y^2<(\sqrt r+1)^2=r+2\sqrt r+1$, and $2\sqrt r\le2\sqrt{2\sqrt n}=2\sqrt2\,\sqrt[4]n$. Add $x^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.next
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x$ be the largest integer with $x^2\le n$, and let $r=n-x^2$.
+  title: What is left
+- id: s2
+  output: Let $y$ be the smallest integer with $y\ge\sqrt r$.
+  title: The second square
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5SquareSums/GapsAndNeighbours.lean
+  declaration: Arche.Lessons.Next.N5SquareSums.GapsAndNeighbours.next
+  scope: For every integer n ≥ 1 there are integers x, y ≥ 0 with n ≤ x² + y² < n + 2√2·n^(1/4) + 1. As in the prose
+    x is the largest integer with x² ≤ n and y the smallest integer with y ≥ √(n - x²).

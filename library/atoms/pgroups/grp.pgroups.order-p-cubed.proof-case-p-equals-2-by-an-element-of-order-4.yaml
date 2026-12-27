@@ -64,11 +64,10 @@ references:
 - grp.zoo.q8
 annotations:
   uses_note:
-  - '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
-    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+  - '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]], [[grp.pgroups.order-p-cubed-models]],
+    [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
   packaging:
-  - Direct, with a two-way case split on $b^2$. The full data sheet of the groups of order $8$ belongs
-    to [[grp.classification.order-8]].
+  - Direct, with a two-way case split on $b^2$. The full data sheet of the groups of order $8$ belongs to [[grp.classification.order-8]].
 techniques:
 - atom: tech.take-an-outside-element-and-find-its-relations
   citation: In a non-abelian group of order 8, $a$ has order 4 and $b$ lies outside $\langle a \rangle$. Then $b$
@@ -78,8 +77,7 @@ techniques:
 requires:
 - atom: grp.foundations.exponent-two-abelian
   capability: apply
-  reason: A nonabelian group of order eight with no element of order eight must have an element of order
-    four.
+  reason: A nonabelian group of order eight with no element of order eight must have an element of order four.
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: Its cyclic subgroup of order four has index two and is normal.
@@ -89,3 +87,8 @@ requires:
 - atom: grp.pgroups.abelian-order-p-cubed
   capability: apply
   reason: The abelian groups of order eight are the three abelian cases in the prime-cubed classification.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsOrderPCubed1/Eight.lean
+  declaration: Arche.Lessons.Astra.PgroupsOrderPCubed1.Eight.certificate
+  scope: All five groups at p = 2, order, completeness, separation, exponents and involutions. The element of order
+    four gives a cyclic subgroup of index two and its two outside-element cases via CyclicMaximalSubgroup.order_eight.

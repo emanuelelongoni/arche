@@ -43,12 +43,16 @@ techniques:
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Recognise each left coset by the image of the specified point and use its representative to
-    recover the whole coset.
+  reason: Recognise each left coset by the image of the specified point and use its representative to recover the
+    whole coset.
 - atom: grp.permutations.cycle
   capability: apply
-  reason: Choose the transpositions whose products reach every point from n and restrict the generators
-    fixing n.
+  reason: Choose the transpositions whose products reach every point from n and restrict the generators fixing n.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Obtain the transpositions with a common point from the adjacent transpositions by conjugation.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Induction.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Induction.stabiliser
+  scope: All three sets by filling cosets of the stabilizer with explicit representatives. Smaller symmetric groups
+    act on initial segments and fix the remaining letters.

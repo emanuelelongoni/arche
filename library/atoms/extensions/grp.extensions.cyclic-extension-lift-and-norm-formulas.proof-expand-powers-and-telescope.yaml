@@ -39,8 +39,7 @@ requires:
   reason: Recognise powers of lifts whose projection is the identity as elements of the included kernel.
 - atom: grp.extensions.outer-action
   capability: apply
-  reason: Move a kernel coordinate across powers of the lift using the action of the corresponding powers of
-    t.
+  reason: Move a kernel coordinate across powers of the lift using the action of the corresponding powers of t.
 - atom: grp.extensions.factor-set
   capability: interpret
   reason: Use factor sets to expand repeated products of section values.
@@ -49,5 +48,9 @@ requires:
   reason: Expand the summation over a coboundary so that consecutive cochain terms telescope.
 - atom: grp.extensions.group-from-cocycle
   capability: apply
-  reason: Realise every normalised cocycle as a section's factor set to show the summation always lies in the
-    fixed subgroup.
+  reason: Realise every normalised cocycle as a section's factor set to show the summation always lies in the fixed
+    subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsFactorSets1/Cyclic.lean
+  declaration: Arche.Lessons.Astra.ExtensionsFactorSets1.Cyclic.certificate
+  scope: Fixed subgroup, norm, lift powers, changes and equivalent lifts, section sum, and telescoping for coboundaries.

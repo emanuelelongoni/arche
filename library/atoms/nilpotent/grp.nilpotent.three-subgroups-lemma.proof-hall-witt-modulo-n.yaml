@@ -60,8 +60,14 @@ requires:
   reason: After quotienting by N, the first two commutator factors vanish and force the third to vanish.
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
-  reason: Quotienting transports commutator products, and commuting with the generators gives commuting
-    with their subgroup.
+  reason: Quotienting transports commutator products, and commuting with the generators gives commuting with their
+    subgroup.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: The elements commuting with a fixed subgroup form a subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentCommutatorCalculus1/HallWitt.lean
+  declaration: Arche.Lessons.Astra.NilpotentCommutatorCalculus1.HallWitt.certificate
+  scope: Hall–Witt modulo the normal target with the right conjugation convention. Includes the trivial case, normal
+    product form, normalization by the generated subgroup, commutator symmetries, and an S₄ counterexample without
+    normality.

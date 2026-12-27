@@ -30,14 +30,18 @@ annotations:
   uses_note:
   - '[[grp.abelian.free-abelian-group]] (bases), [[grp.products.internal-direct-product]].'
   packaging:
-  - An extremal choice (a basis minimising $S$), then a direct computation. Read as an algorithm, it is
-    Euclid's algorithm on the list $f(b_1), \dots, f(b_n)$, which is the smallest-entry proof of the Smith normal form
-    for a matrix with one row; it is applied to the homomorphism $f$, never to a subgroup.
+  - An extremal choice (a basis minimising $S$), then a direct computation. Read as an algorithm, it is Euclid's
+    algorithm on the list $f(b_1), \dots, f(b_n)$, which is the smallest-entry proof of the Smith normal form for
+    a matrix with one row; it is applied to the homomorphism $f$, never to a subgroup.
 requires:
 - atom: grp.abelian.free-abelian-group
   capability: apply
   reason: Changing the basis by an invertible integer operation preserves unique coordinates.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: Subtracting the appropriate multiple of the preimage of one gives the direct-sum expression
-    with the kernel.
+  reason: Subtracting the appropriate multiple of the preimage of one gives the direct-sum expression with the kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm2/Kernel.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm2.Kernel.certificate
+  scope: Adapted basis by Euclidean changes, tail basis of kernel and cyclic direct complement from the specified
+    preimage of one

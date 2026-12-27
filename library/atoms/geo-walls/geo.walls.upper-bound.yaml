@@ -1,0 +1,28 @@
+id: geo.walls.upper-bound
+kind: statement
+cluster: geo-walls
+status: draft
+title: How many corners can n walls make?
+gist: The numbers of corners with i arriving edges are bounded by binomial coefficients, and their sum bounds the
+  number of corners.
+body: |-
+  Let $n>d\ge2$, and let
+  $$M(n,d)=\sum_{i=0}^d\binom{n-d-1+\min(i,d-i)}{\min(i,d-i)} .$$
+
+  (McMullen) (a) Let $P$ be a simple polytope of dimension $d$ with exactly $n$ facets. Then $h_i\le\binom{n-d-1+i}i$ for $0\le i\le d$, for the numbers $h_i$ of [[geo.polytopes.dehn-sommerville]]. So $P$ has at most $M(n,d)$ vertices.
+
+  (b) A polytope of dimension $d$ in $\mathbb R^d$ that is the intersection of $n$ closed half-spaces has at most $M(n,d)$ vertices.
+
+  For example $M(n,2)=n$, $M(n,3)=2n-4$ and $M(n,4)=\frac{n(n-3)}2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.dehn-sommerville
+  capability: read
+  reason: It defines simple polytopes and the numbers h.
+relations:
+- relation: uses
+  target: geo.walls.facets
+  reason: The facets are the walls that are needed.

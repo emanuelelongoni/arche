@@ -44,12 +44,11 @@ annotations:
   - '[[grp.free.core-graph]], statements 2, 3 and 4; [[grp.free.coset-graph]]; [[grp.free.cyclically-reduced-word]];
     [[grp.cosets.normal-subgroup]].'
   packaging:
-  - Direct. The technique is [[tech.cyclically-reduce-first]]. The plan of the cluster describes this
-    proof by saying that the coset graph of a normal subgroup is a Cayley graph of the quotient and so
-    all its vertices look alike; the argument above uses only that the subgroup at every vertex is $N$
-    ([[grp.free.coset-graph]], statement 2), and it needs statement 2 of the theorem on the core to pass
-    from "a circuit at the vertex" to "in the core", because the core is defined by walks from the base
-    vertex.
+  - Direct. The technique is [[tech.cyclically-reduce-first]]. The plan of the cluster describes this proof by saying
+    that the coset graph of a normal subgroup is a Cayley graph of the quotient and so all its vertices look alike;
+    the argument above uses only that the subgroup at every vertex is $N$ ([[grp.free.coset-graph]], statement 2),
+    and it needs statement 2 of the theorem on the core to pass from "a circuit at the vertex" to "in the core",
+    because the core is defined by walks from the base vertex.
 requires:
 - atom: grp.free.cyclically-reduced-word
   capability: apply
@@ -59,9 +58,12 @@ requires:
   reason: Keep the chosen conjugate and its further conjugates inside the normal subgroup.
 - atom: grp.free.coset-graph-properties
   capability: apply
-  reason: Read the chosen word as a closed walk at every coset and interpret the number of vertices as
-    the index.
+  reason: Read the chosen word as a closed walk at every coset and interpret the number of vertices as the index.
 - atom: grp.free.core-graph
   capability: apply
-  reason: Put every vertex in the finite core and then identify the entire finite-index graph with that
-    core.
+  reason: Put every vertex in the finite core and then identify the entire finite-index graph with that core.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula1/Circuit.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula1.Circuit.certificate
+  scope: Normality closes a nonempty cyclically reduced word at every vertex. Core finiteness gives finite index
+    and then finitely many letters.

@@ -44,23 +44,21 @@ references:
 - grp.series.operator-isomorphism-theorems
 annotations:
   uses_note:
-  - '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
-    [[grp.series.operator-isomorphism-theorems]].'
+  - '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]], [[grp.series.operator-isomorphism-theorems]].'
   packaging:
-  - Direct, case by case. The theorem is a list of definitions seen through one lens; no second proof
-    is offered.
+  - Direct, case by case. The theorem is a list of definitions seen through one lens; no second proof is offered.
 requires:
 - atom: grp.series.operator-composition-series
   capability: interpret
   reason: Interpret the chain conditions and factor simplicity for each proposed set of operators.
 - atom: grp.series.operator-isomorphism-theorems
   capability: apply
-  reason: Use correspondence to test when a relative quotient has any intermediate normal operator subgroup
-    and use the induced operators on the quotient module.
+  reason: Use correspondence to test when a relative quotient has any intermediate normal operator subgroup and
+    use the induced operators on the quotient module.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Identify invariance under all ambient conjugations as normality and restrict it to a smaller ambient
-    group when needed.
+  reason: Identify invariance under all ambient conjugations as normality and restrict it to a smaller ambient group
+    when needed.
 - atom: grp.homs.inner-automorphism
   capability: interpret
   reason: Identify the operator set of inner automorphisms with the conjugations already considered.
@@ -70,3 +68,8 @@ requires:
 - atom: grp.homs.fully-invariant-subgroup
   capability: interpret
   reason: Read invariance under all endomorphisms as the strongest of the stated subgroup conditions.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesGroupsWithOperators1/Special.lean
+  declaration: Arche.Lessons.Astra.SeriesGroupsWithOperators1.Special.certificate
+  scope: All six cases including restricted conjugation and chief factors, scalar-stable subgroups, linear maps
+    and induced quotient operators

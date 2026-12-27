@@ -20,14 +20,11 @@ source:
   last: 219
 cited_uses:
 - atom: grp.cosets.normaliser
-  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
-    [[grp.cosets.normaliser]].'
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$), [[grp.cosets.normaliser]].'
 - atom: grp.nilpotent.nilpotent-group
-  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
-    [[grp.cosets.normaliser]].'
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$), [[grp.cosets.normaliser]].'
 - atom: grp.nilpotent.upper-central-series
-  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
-    [[grp.cosets.normaliser]].'
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$), [[grp.cosets.normaliser]].'
 proves: grp.nilpotent.normaliser-condition
 scope_review: reconciled
 references:
@@ -45,8 +42,12 @@ requires:
   reason: The upper series of a nilpotent group reaches the whole group, so some term lies outside H.
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
-  reason: Commutators with the first term not contained in H lie in the preceding term, which is contained
-    in H.
+  reason: Commutators with the first term not contained in H lie in the preceding term, which is contained in H.
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
   reason: Containment of the commutator subgroup in H gives normalisation of H.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentNormaliserCondition1/Normal.lean
+  declaration: Arche.Lessons.Astra.NilpotentNormaliserCondition1.Normal.firstUpper
+  scope: First upper central term outside H. Includes the finite converse, solvable S3 and an infinite counterexample
+    via unbounded dihedral quotients.

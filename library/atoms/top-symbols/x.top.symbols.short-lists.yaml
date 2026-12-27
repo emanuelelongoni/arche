@@ -1,0 +1,32 @@
+id: x.top.symbols.short-lists
+kind: problem
+cluster: top-symbols
+status: draft
+title: What a short list of forbidden words leaves over
+gist: Forbidding a single word of two letters can leave a system with hardly any motion, and forbidding a few more
+  words can leave nothing at all.
+body: |-
+  For a set $\mathcal F$ of words over $\{0,1\}$ let $X_{\mathcal F}$ be the set of all doubly infinite sequences in which no member of $\mathcal F$ occurs.
+
+  (a) Describe all members of $X_{\{10\}}$. How many words of length $n$ occur in them, and what is the entropy?
+
+  (b) How many $x\in X_{\{10\}}$ satisfy $\sigma^n(x)=x$ for a given $n\ge1$?
+
+  (c) Find a finite set $\mathcal F$ with $X_{\mathcal F}=\varnothing$ although neither letter is forbidden, that is, $0\notin\mathcal F$ and $1\notin\mathcal F$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know subshifts and their words.
+- atom: top.symbolic.language
+  capability: apply
+  reason: Compute the entropy from the numbers of words.
+exercises:
+- atom: top.symbolic.language
+  capability: apply
+cue: named
+difficulty:
+- idea

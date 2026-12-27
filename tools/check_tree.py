@@ -1,7 +1,7 @@
 """Refuse two things no branch should carry: merge conflict markers and home-directory paths.
 
     python3 tools/check_tree.py              # the files staged for commit (the pre-commit hook)
-    python3 tools/check_tree.py --base REF   # the files changed since REF (CI)
+    python3 tools/check_tree.py --base REF   # the files changed since REF (tools/check.py)
 
 To use it as a pre-commit hook in a clone or worktree: git config core.hooksPath .githooks
 """

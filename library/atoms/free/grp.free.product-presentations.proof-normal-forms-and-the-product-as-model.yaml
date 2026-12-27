@@ -60,30 +60,33 @@ references:
 - grp.homs.injective-iff-trivial-kernel
 annotations:
   uses_note:
-  - '[[grp.free.von-dyck]], [[grp.products.semidirect-product]], [[grp.products.semidirect-structure]],
-    [[grp.foundations.check-on-generators]], [[grp.cosets.normaliser]], [[grp.cosets.product-is-subgroup]].'
+  - '[[grp.free.von-dyck]], [[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.foundations.check-on-generators]],
+    [[grp.cosets.normaliser]], [[grp.cosets.product-is-subgroup]].'
   packaging:
-  - 'Direct: a surjection onto the model, and a factorisation of the presented group that makes the kernel
-    visible. Nothing is counted, so the groups may be infinite.'
+  - 'Direct: a surjection onto the model, and a factorisation of the presented group that makes the kernel visible.
+    Nothing is counted, so the groups may be infinite.'
 requires:
 - atom: grp.products.semidirect-structure
   capability: apply
-  reason: Use coordinate factorisation and conjugation to verify the defining relators and recover both
-    factors from the image.
+  reason: Use coordinate factorisation and conjugation to verify the defining relators and recover both factors
+    from the image.
 - atom: grp.free.von-dyck
   capability: apply
   reason: Construct the map to the product and each of the factor homomorphisms into the presentation.
 - atom: grp.homs.determined-on-generators
   capability: apply
-  reason: Identify the two composites with the standard inclusions and extend the conjugation equation
-    from the generators.
+  reason: Identify the two composites with the standard inclusions and extend the conjugation equation from the
+    generators.
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
-  reason: Use the normaliser as a subgroup containing all generators to make the image of the first factor
-    normal.
+  reason: Use the normaliser as a subgroup containing all generators to make the image of the first factor normal.
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: Use normality of that factor to see that the product of the two images is a subgroup.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Use unique coordinates to show the product map has trivial kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentationsOfStandardGroups1/Products.lean
+  declaration: Arche.Lessons.Astra.FreePresentationsOfStandardGroups1.Products.modelProof
+  scope: Both presentations, generator images, normal forms with equality criterion and orders via product model

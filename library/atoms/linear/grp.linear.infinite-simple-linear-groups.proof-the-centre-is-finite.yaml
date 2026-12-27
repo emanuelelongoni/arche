@@ -18,11 +18,11 @@ source:
   last: 490
 cited_uses:
 - atom: grp.linear.centre-of-gl
-  citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over
-    a field has at most $n$ roots.'
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over a field
+    has at most $n$ roots.'
 - atom: grp.linear.psl-simple
-  citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over
-    a field has at most $n$ roots.'
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over a field
+    has at most $n$ roots.'
 proves: grp.linear.infinite-simple-linear-groups
 scope_review: reconciled
 references:
@@ -30,8 +30,8 @@ references:
 - grp.linear.psl-simple
 annotations:
   uses_note:
-  - '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over a field
-    has at most $n$ roots.'
+  - '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over a field has at
+    most $n$ roots.'
   packaging:
   - Direct.
 requires:
@@ -40,8 +40,13 @@ requires:
   reason: Obtain simplicity outside the two finite-field exceptions.
 - atom: grp.linear.centre-of-gl
   capability: apply
-  reason: Count at most n roots in the centre and make simplicity of the special linear group equivalent to
-    a trivial centre.
+  reason: Count at most n roots in the centre and make simplicity of the special linear group equivalent to a trivial
+    centre.
 - atom: grp.homs.simple-group
   capability: interpret
   reason: Recognise that a proper nontrivial scalar centre obstructs simplicity.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearPslSimple1/InfiniteFields.lean
+  declaration: Arche.Lessons.Astra.LinearPslSimple1.InfiniteFields.all_fields
+  scope: For any infinite field and rank at least two, proves PSL is infinite simple and SL is simple exactly for
+    trivial nth roots of unity, with the centre bound and all rational, real and complex examples.

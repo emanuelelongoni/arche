@@ -20,8 +20,7 @@ source:
   last: 208
 cited_uses:
 - atom: grp.linear.regular-action-on-bases
-  citation: '[[grp.linear.regular-action-on-bases]]; rank and nullity; the determinant of a triangular
-    matrix.'
+  citation: '[[grp.linear.regular-action-on-bases]]; rank and nullity; the determinant of a triangular matrix.'
 proves: grp.linear.transvection-properties
 scope_review: reconciled
 references:
@@ -40,11 +39,16 @@ requires:
   reason: Identify the kernel as a hyperplane and convert a nonzero map vanishing on a hyperplane to rank one.
 - atom: grp.order.basis-exists
   capability: apply
-  reason: Extend the transvection direction to a basis of the fixed hyperplane and complete it outside the
-    hyperplane.
+  reason: Extend the transvection direction to a basis of the fixed hyperplane and complete it outside the hyperplane.
 - atom: grp.linear.regular-action-on-bases
   capability: apply
   reason: Use the adapted basis as the column list of an invertible change-of-basis matrix.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: Read determinant one from the triangular representative and invariance under conjugation.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearTransvections1/Properties.lean
+  declaration: Arche.Lessons.Astra.LinearTransvections1.Properties.properties
+  scope: Over any finite dimensional vector space, proves the three criteria, uniqueness of the hyperplane and rescaling
+    rule, determinant in an adapted basis, addition for a fixed direction including zero forms, inverse and powers.
+    orderOf is ringChar with zero denoting infinite order.

@@ -22,7 +22,7 @@ export default function Add() {
   const empty = s.a.every((v) => v === 0);
   return (
     <>
-      <p>Choose how often each inequality is taken. The broken line in the drawing is the border of the sum.</p>
+      <p>Choose how often each inequality is taken. The orange line in the drawing is the border of the sum.</p>
       <Choose names={["the first two", "all once", "only the third"]} at={[[1, 1, 0], [1, 1, 1], [0, 0, 1]].findIndex((g) => g.join() === y.join())} on={(i) => own.set({ y: [[1, 1, 0], [1, 1, 1], [0, 0, 1]][i] })} label="Weights to begin with" />
       <div className="duo">
         <Planes rows={ROWS} sum={empty ? undefined : s} label="Three half planes without a common point, and the border of their sum" />

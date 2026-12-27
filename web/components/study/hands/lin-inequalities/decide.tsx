@@ -20,7 +20,7 @@ export default function Decide() {
   const same = (r: Row[]) => JSON.stringify(r) === JSON.stringify(rows);
   return (
     <>
-      <p>Change the numbers. Below stands a point, or the weights.</p>
+      <p>Change the numbers. The answer is a point or a list of weights.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => same(g.rows))} on={(i) => own.set({ rows: GIVEN[i].rows })} label="A system to begin with" />
       <div className="duo">
         <Planes rows={rows} point={x && [x[0].n / x[0].d, x[1].n / x[1].d]} label={x ? "Three half planes and a common point" : "Three half planes without a common point"} />

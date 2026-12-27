@@ -79,7 +79,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
 
 1. **When do the powers of an element come back?** **Exists:** `dev.grp.foundations.order-of-power.come-back`. 7 atoms.
    - *Answer:* Either never, and then all powers are different and the order is infinite, or for the first time after $n$ steps. Then $n$ is the order, $g^i = g^j$ exactly when $n$ divides $i - j$, and the order of $g^k$ is $n/\gcd(n,k)$. In a finite group every element comes back.
-   - *Opening:* Walk round the face of a clock in steps of five hours, and then in steps of eight. How many hours do you visit before you are back at the start? Can you tell for steps of any length, without walking?
+   - *Opening:* Walk round the face of a clock in steps of five hours, and then in steps of eight. How many hours do you visit before you are back at the start? Can you tell for steps of any whole number of hours, without walking?
    - *Afterwards the reader can* find the order of an element from one positive power that is $e$, by testing the divisors of the exponent
    - *Afterwards the reader can* compute the order of $g^k$ when $g$ has finite order, and decide whether $g^j$ and $g^k$ have the same powers
    - *Afterwards the reader can* count the solutions of $x^m = e$ among the powers of $g$

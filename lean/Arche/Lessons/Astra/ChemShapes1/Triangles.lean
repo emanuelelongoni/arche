@@ -35,7 +35,7 @@ lemma impossible (a b : Fin 3 → V) (d c : ℝ) (hd : 0 < d)
     have u := eq 2
     have w := eq 3
     norm_num at e f u w
-    apply (mul_eq_zero.mp (show g i * d^2 = 0 from by fin_cases i <;> change g _ * d^2 = 0 <;> linarith! only [e,f,u,w])).resolve_right
+    apply (mul_eq_zero.mp (show g i * d^2 = 0 from by fin_cases i <;> linarith! only [e,f,u,w])).resolve_right
     positivity
   have := li.fintype_card_le_finrank
   simp [V] at this

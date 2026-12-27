@@ -289,8 +289,9 @@ lemma tetraPairs {P : I → V} (reg : Regular P) (b : Bool) :
       · exact ⟨σ,⟨A,u,h,by rw [d,e]; norm_num⟩,a⟩
       · obtain ⟨B,w,g,f⟩ := signed reg (σ * swap i j)
         rw [map_mul,e,sign_swap ne] at f
-        exact ⟨_,⟨B,w,g,by rw [f]; norm_num⟩,by simp only [Perm.mul_apply,swap_apply_left,
-          swap_apply_right]; tauto⟩
+        refine ⟨_,⟨B,w,g,by rw [f]; norm_num⟩,?_⟩
+        simp only [Perm.mul_apply,swap_apply_left,swap_apply_right]
+        tauto
   ext Z
   exact ⟨fun ⟨i,j,ne,e⟩ => e.trans (all i j ne),
     fun e => ⟨0,1,by decide,(show Z = C from e).trans (all _ _ (by decide)).symm⟩⟩
@@ -304,8 +305,8 @@ lemma squarePairs : (pairs D).ncard = 2 := by
     rw [h] at p
     exact (by decide : (1:I) ≠ 0+2) p.2
   have m : ∀ i j k l : I, i ≠ j →
-      ((∃ a, shift a i = k ∧ shift a j = l) ∨ (∃ a, flip a i = k ∧ flip a j = l)) ↔
-        k ≠ l ∧ (j = i+2 ↔ l = k+2) := by decide
+      (((∃ a, shift a i = k ∧ shift a j = l) ∨ (∃ a, flip a i = k ∧ flip a j = l)) ↔
+        k ≠ l ∧ (j = i+2 ↔ l = k+2)) := by decide
   have c (i j : I) (e : i ≠ j) : pairClass D i j = if j = i+2 then B else A := by
     ext ⟨k,l⟩
     have v : (k,l) ∈ pairClass D i j ↔ k ≠ l ∧ (j = i+2 ↔ l = k+2) := by
@@ -358,8 +359,9 @@ theorem certificate :
       rw [b,← Nat.card_coe_set_eq]
       have t := (alternatingGroup I).index_mul_card
       rw [alternatingGroup.index_eq_two,Nat.card_perm,Nat.card_fin] at t
-      norm_num [I,Nat.factorial] at t
-      exact t
+      change Nat.card (alternatingGroup I) = 12
+      change 2 * Nat.card (alternatingGroup I) = 24 at t
+      omega
     have f := count (P := P) (b := false)
     have g := count (P := P) (b := true)
     rw [m] at f

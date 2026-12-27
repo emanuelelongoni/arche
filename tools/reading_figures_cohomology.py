@@ -413,3 +413,70 @@ with Fig("cornered", 206) as f:
         p, q = way[13 * i + 12], way[(13 * i + 13) % 39]
         s = lambda t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
         f.arrow(*s(.5), *s(.56), cut=(0, 0), head=7)
+
+
+# ---------------------------------------------------------------- What are charts for?
+reading("dev.geo.manifolds.regular-value.four-bars")
+
+
+def bars(f, o, u, alpha, a, b, c, d, side=1):
+    """The mechanism with the angle alpha of the crank; returns A, P, Q, D on the picture."""
+    P = (a * math.cos(math.radians(alpha)), a * math.sin(math.radians(alpha)))
+    s = math.hypot(P[0] - d, P[1])
+    g = math.acos(max(-1, min(1, (c * c + s * s - b * b) / (2 * c * s))))
+    t = math.atan2(P[1], P[0] - d) - side * g
+    Q = (d + c * math.cos(t), c * math.sin(t))
+    at = [(o[0] + u * x, o[1] - u * y) for x, y in ((0, 0), P, Q, (d, 0))]
+    through(f, (at[0], at[3]), "h", THICK)
+    through(f, at, "l", THICK)
+    for i, p in enumerate(at): f.dot(*p, "b" if i in (0, 3) else "a", 5)
+    return at
+
+
+def between(p, q, s=.5): return (p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s)
+
+
+with Fig("bars", 168) as f:
+    A, P, Q, D = bars(f, (48, 138), 28, 70, 2, 5, 4, 5)
+    label(f, between(A, P), "_a_", -12, 0); label(f, between(P, Q), "_b_", -4, -13); label(f, between(Q, D), "_c_", 13, 4); label(f, between(A, D), "_d_", 0, 15)
+    label(f, A, "_A_", -12, 8); label(f, D, "_D_", 14, 8); label(f, P, "_P_", -9, -11); label(f, Q, "_Q_", 12, -8)
+
+with Fig("stop", 160) as f:
+    A, P, Q, D = bars(f, (78, 130), 28, 120, 3, 3, 4, 5)
+    label(f, A, "_A_", -4, 17); label(f, D, "_D_", 12, 10); label(f, P, "_P_", -10, -10); label(f, Q, "_Q_", 8, -13)
+
+with Fig("diagonal", 168) as f:
+    A, P, Q, D = bars(f, (48, 138), 28, 70, 2, 5, 4, 5)
+    poly(f, (A, P, D)); through(f, (P, D), "l", ' style="stroke-dasharray:5 4"')
+    for p in (P, D): f.dot(*p, "a" if p == P else "b", 5)
+    label(f, between(P, D, .55), "_s_", -6, 13); label(f, A, "_A_", -12, 8); label(f, D, "_D_", 14, 8); label(f, P, "_P_", -9, -11); label(f, Q, "_Q_", 12, -8)
+
+with Fig("sheets", 150) as f:
+    ys = (22, 48, 74, 100)
+    for x, left, right in ((38, ((0, 1), (2, 3)), ((0, 2), (1, 3))), (162, ((0, 1), (2, 3)), ((0, 1), (2, 3)))):
+        w = 62
+        for y in ys: through(f, ((x, y), (x + w, y)), "l", THICK)
+        for pairs, e, s in ((left, x, -1), (right, x + w, 1)):
+            for i, j in pairs:
+                r = (12 if j - i == 1 else 18 + 10 * i) * s
+                f.path(f"M{e} {ys[i]}C{e + r * 1.3} {ys[i]} {e + r * 1.3} {ys[j]} {e} {ys[j]}", "l", THICK)
+        f.arrow(x, 122, x + w, 122, cut=(0, 0), k="h", head=5); label(f, (x + w / 2, 122), "_s_", 0, 14)
+
+with Fig("cross", 236) as f:
+    x, y, w = 24, 14, 208
+    f.raw(f'<rect class="h" x="{x}" y="{y}" width="{w}" height="{w}"/>')
+    on = lambda a, b: (x + w * ((a + 180) % 360) / 360, y + w - w * ((b + 180) % 360) / 360)
+    through(f, ((x, y + w), (x + w, y)), "l", THICK)
+    run = []
+    for t in range(0, 361, 4):
+        k = math.radians(t); u = math.asin(.6 * math.sin(k))
+        run.append((math.degrees(u - k), math.degrees(u + k)))
+    piece = []
+    for a, b in run:
+        p = on(a, b)
+        if piece and math.dist(piece[-1], p) > 60:
+            through(f, piece, "l", THICK); piece = []
+        piece.append(p)
+    through(f, piece, "l", THICK)
+    f.dot(*on(0, 0), "a", 5)
+    for p in ((x, y), (x + w, y), (x, y + w), (x + w, y + w)): f.dot(*p, "a", 5)

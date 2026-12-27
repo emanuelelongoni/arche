@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { STEPS, mod7, places, town, type Field } from "../../components/study/hands/top-simplicial/net.ts";
 import { running } from "../../components/study/hands/ana-forms/wires.ts";
+import { curves, ends, flat, type Bars } from "../../components/study/hands/geo-manifolds/linkage.ts";
 import { inside, turned, type Zero } from "../../components/study/hands/top-intersections/field.ts";
 import { layers, strip } from "../../components/study/hands/top-degree/cloth.ts";
 import { curve, distance, turns, type Point } from "../../components/study/hands/top-singular/turns.ts";
@@ -117,5 +118,22 @@ test("along a circle the arrow turns as often as the zeros inside say", () => {
     const gap = Math.min(...zeros.map((z) => Math.abs(Math.hypot(z.at[0] - ring.at[0], z.at[1] - ring.at[1]) - ring.r)));
     if (gap < 7) continue;
     assert.ok(Math.abs(turned(zeros, ring).at(-1)! - inside(zeros, ring).reduce((s, z) => s + z.sign, 0)) < 1e-6);
+  }
+});
+
+test("the positions of four bars form closed curves, as many as the rule of the engineers says", () => {
+  for (let n = 0; n < 1500; n++) {
+    const bars: Bars = [1 + rand(9), 1 + rand(9), 1 + rand(9), 1 + rand(9)];
+    const all = curves(bars);
+    for (const line of all)
+      line.forEach((p, i) => {
+        const [P, Q] = ends(bars, p);
+        const [P2, Q2] = ends(bars, line[(i + 1) % line.length]);
+        assert.ok(Math.abs(Math.hypot(P[0] - Q[0], P[1] - Q[1]) - bars[1]) < 1e-3);
+        assert.ok(Math.hypot(P[0] - P2[0], P[1] - P2[1]) < 0.35 * bars[0] && Math.hypot(Q[0] - Q2[0], Q[1] - Q2[1]) < 0.35 * bars[2]);
+      });
+    if (flat(bars)) continue;
+    const [s, x, y, l] = [...bars].sort((v, w) => v - w);
+    assert.equal(all.length, l > s + x + y ? 0 : s + l < x + y ? 2 : 1);
   }
 });

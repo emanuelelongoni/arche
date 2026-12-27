@@ -81,7 +81,7 @@ be a [short exact sequence][^short]. Which solutions does one find in the three 
 :::atom mod.exact.hom | Maps from a fixed module
 Let $M$ be a module and $0 \to A \xrightarrow{f} B \xrightarrow{g} C$ exact. Then
 
-$$0 \to \operatorname{Hom}(M, A) \to \operatorname{Hom}(M, B) \to \operatorname{Hom}(M, C)$$
+$$\begin{aligned} 0 &\to \operatorname{Hom}(M, A) \\ &\to \operatorname{Hom}(M, B) \\ &\to \operatorname{Hom}(M, C) \end{aligned}$$
 
 is exact, where the maps are $u \mapsto fu$ and $v \mapsto gv$.
 :::
@@ -105,7 +105,7 @@ Now fix the target. Let $N$ be a module, and look at the linear maps from $A$, f
 :::atom mod.exact.hom | Maps to a fixed module
 Let $N$ be a module and $A \xrightarrow{f} B \xrightarrow{g} C \to 0$ exact. Then
 
-$$0 \to \operatorname{Hom}(C, N) \to \operatorname{Hom}(B, N) \to \operatorname{Hom}(A, N)$$
+$$\begin{aligned} 0 &\to \operatorname{Hom}(C, N) \\ &\to \operatorname{Hom}(B, N) \\ &\to \operatorname{Hom}(A, N) \end{aligned}$$
 
 is exact, where the maps are $u \mapsto ug$ and $v \mapsto vf$.
 :::
@@ -141,7 +141,7 @@ $$0 \to 2\mathbb{Z} \xrightarrow{2} 2\mathbb{Z} \to 0 \to 0 .$$
 The first map reaches only the multiples of $4$, and the second sends everything to $0$. [The hole is in the middle.](/atom/mod.lost.false-ends-enough)
 :::
 
-So for a construction one has to look at all three places.
+If a construction shall keep short exact sequences, one has to look at all three places.
 
 :::recall guess
 The three new solutions come from fractions that are not solutions. They only miss by a whole number. Dividing out makes such a miss invisible.

@@ -46,7 +46,7 @@ The module $P = \{0, 5\}$ over $\mathbb{Z}/10$ has no basis. A module with a bas
 
 The number $5$ has a remarkable property. In $\mathbb{Z}/10$ we have $5 \cdot 5 = 25 = 5$. So $5$ *acts on $P$ as $1$*. Therefore take $5y$ in place of $y$:
 
-$$\mu(5y) = 5\mu(y) = 5 \cdot 5 = 5 , \qquad 2 \cdot 5y = 10y = 0 .$$
+$$\begin{gathered} \mu(5y) = 5\mu(y) = 5 \cdot 5 = 5 , \\ 2 \cdot 5y = 10y = 0 . \end{gathered}$$
 
 The element $5y$ still lies over $5$, and its double is $0$.
 
@@ -73,7 +73,7 @@ For a module $P$ over a ring with $1$ the following say the same.
 (a) Every linear map from $P$ to a module $N$ can be lifted along every surjective linear map $M \to N$.
 
 (b) For every short exact sequence $0 \to A \to B \to C \to 0$ also
-$$0 \to \operatorname{Hom}(P, A) \to \operatorname{Hom}(P, B) \to \operatorname{Hom}(P, C) \to 0$$
+$$\begin{aligned} 0 &\to \operatorname{Hom}(P, A) \\ &\to \operatorname{Hom}(P, B) \\ &\to \operatorname{Hom}(P, C) \to 0 \end{aligned}$$
 is exact.
 
 (c) Every short exact sequence $0 \to A \to B \to P \to 0$ [splits][^split].

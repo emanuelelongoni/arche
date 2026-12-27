@@ -27,7 +27,7 @@ Can one see among the integers, before any clock is chosen, what will be lost?
 
 Passing from the integers to the clock is [a tensor product][^clock]. This is why the question is larger than it looks. Let $R$ be a [ring][^ring] and $P$ a right $R$-module. From each left $R$-module $M$ we make the abelian group $P \otimes_R M$, and from each linear map $f : A \to B$ the homomorphism
 
-$$1 \otimes f : P \otimes_R A \to P \otimes_R B , \qquad p \otimes a \mapsto p \otimes f(a) .$$
+$$\begin{gathered} 1 \otimes f : P \otimes_R A \to P \otimes_R B , \\ p \otimes a \mapsto p \otimes f(a) . \end{gathered}$$
 
 For $P = \mathbb{Z}/8$ and $f(x) = 6x$ from $\mathbb{Z}$ to $\mathbb{Z}$ this is the multiplication by $6$ on the clock.
 

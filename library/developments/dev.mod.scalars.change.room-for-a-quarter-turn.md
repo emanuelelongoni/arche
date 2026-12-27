@@ -140,7 +140,7 @@ There remains the case in which the new ring is smaller. Let $I$ be a two-sided 
 :::atom mod.scalars.change | A quotient ring
 Let $I$ be a two-sided ideal of a ring $R$ with $1$ and $M$ a left $R$-module. Let $IM$ be the submodule of all finite sums of elements $am$ with $a$ in $I$ and $m$ in $M$. Then
 
-$$R/I \otimes_R M \cong M/IM , \qquad (r + I) \otimes m \mapsto rm + IM .$$
+$$\begin{gathered} R/I \otimes_R M \cong M/IM , \\ (r + I) \otimes m \mapsto rm + IM . \end{gathered}$$
 :::
 
 :::pause

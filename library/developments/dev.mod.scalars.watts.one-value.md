@@ -70,12 +70,12 @@ Let $R$ be a ring with $1$, and let $F$ assign to each left $R$-module an abelia
 
 Then for every left $R$-module $M$ there is an isomorphism
 
-$$\tau_M : P \otimes_R M \to F(M) , \qquad p \otimes m \mapsto F(\varphi_m)(p) ,$$
+$$\begin{gathered} \tau_M : P \otimes_R M \to F(M) , \\ p \otimes m \mapsto F(\varphi_m)(p) , \end{gathered}$$
 
 where $\varphi_m : R \to M$ is the linear map with $1 \mapsto m$. These isomorphisms fit together: $F(f) \circ \tau_M = \tau_N \circ (1 \otimes f)$ for every linear $f : M \to N$.
 :::
 
-Samuel Eilenberg and Charles Watts found this theorem around 1960. Its proof goes up [a staircase][^stairs] with three steps, and one has climbed each of them before.
+Samuel Eilenberg and Charles Watts found this theorem around 1960. Its proof goes up [a staircase][^stairs] with three steps: the ring, the direct sums of copies of the ring, and all modules. For $\mathbb{Z}/4$ and $\mathbb{Q}$ we have climbed it already.
 
 [^stairs]: ![stairs]
   Above the modules, below what $F$ makes of them. Only the first place below is filled in. The others follow from left to right.
@@ -110,7 +110,7 @@ For abelian groups it is enough to know the *group* $F(\mathbb{Z})$. Integers ca
 
 For other rings one has to know how the ring acts on $F(R)$. Take a field $K$ and the ring $K[t]$ of polynomials. Let $F$ and $G$ be the two constructions
 
-$$F(M) = M/tM , \qquad G(M) = M/(t - 1)M .$$
+$$\begin{gathered} F(M) = M/tM , \\ G(M) = M/(t - 1)M . \end{gathered}$$
 
 At the ring both have the value $K$, up to isomorphism. But $t$ acts on the first as $0$ and on the second as $1$. And the two are different: for $M = K[t]/(t)$ the first gives $K$ and the second gives $0$, because on $M$ the element $t - 1$ acts as $-1$.
 
@@ -214,6 +214,6 @@ Look at $M = \mathbb{Z}$, and send $1$ to $m$.
 $p \mapsto p \otimes 1$ is an isomorphism $P \to P \otimes \mathbb{Z}$, and the same holds for $Q$. So $u_{\mathbb{Z}}(p \otimes 1) = h(p) \otimes 1$ defines a homomorphism $h : P \to Q$, and no other $h$ is possible.
 
 For $m$ in $M$ let $\varphi : \mathbb{Z} \to M$ be the homomorphism with $\varphi(1) = m$. Then
-$$u_M(p \otimes m) = u_M((1 \otimes \varphi)(p \otimes 1)) = (1 \otimes \varphi)(u_{\mathbb{Z}}(p \otimes 1)) = (1 \otimes \varphi)(h(p) \otimes 1) = h(p) \otimes m .$$
+$$\begin{aligned} & u_M(p \otimes m) \\ &= u_M((1 \otimes \varphi)(p \otimes 1)) \\ &= (1 \otimes \varphi)(u_{\mathbb{Z}}(p \otimes 1)) \\ &= (1 \otimes \varphi)(h(p) \otimes 1) \\ &= h(p) \otimes m . \end{aligned}$$
 So everything is known from the value at $\mathbb{Z}$ here too.
 :::

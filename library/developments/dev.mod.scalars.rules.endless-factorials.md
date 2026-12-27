@@ -51,7 +51,7 @@ One well-chosen map was enough. For groups that need not be commutative [the sam
 Which module would you ask, and which of its elements, so that the answer decides everything?
 +++
 The ring itself, and its element $1$. For each $m$ in a module $M$ there is a [linear map](/read/dev.mod.first.cyclic.one-element) $\varphi : R \to M$ with $\varphi(1) = m$, namely $\varphi(x) = xm$. Let $r = t_R(1)$. Then
-$$t_M(m) = t_M(\varphi(1)) = \varphi(t_R(1)) = \varphi(r) = rm .$$
+$$\begin{aligned} t_M(m) &= t_M(\varphi(1)) = \varphi(t_R(1)) \\ &= \varphi(r) = rm . \end{aligned}$$
 :::
 
 So the ring answers for all. Whatever the rule did with $1$ in $R$, linear maps carry it to every element of every module.
@@ -132,7 +132,7 @@ $$r_n \equiv 0! + 1! + \dots + (n-1)!$$
 
 on the clock with $n$ hours, for $n$ divides all later factorials. Suppose that an integer $N$ does the same on all clocks. Let us put the question to the clocks with $1!, 2!, 3!, \dots$ hours. On the clock with $m!$ hours the sum may stop before $m!$. Call this short sum $s_m$. [The first ones are][^clocks]
 
-$$s_1 = 1 , \quad s_2 = 2 , \quad s_3 = 4 , \quad s_4 = 10 , \quad s_5 = 34 , \quad s_6 = 154 .$$
+$$\begin{gathered} s_1 = 1 , \quad s_2 = 2 , \quad s_3 = 4 , \\ s_4 = 10 , \quad s_5 = 34 , \quad s_6 = 154 . \end{gathered}$$
 
 [^clocks]: ![clocks]
   The clocks with $6$, $24$ and $120$ hours. The hand stands at $4$, at $10$ and at $34$. Below, the least numbers from $0$ on that serve the clocks up to there. They run away to the right.

@@ -54,7 +54,7 @@ export default function Lift() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as CSSProperties}>
           <p>
-            Take the solution <Scrub value={j} min={0} max={n - 1} px={26} label="Which solution" show={(v) => <Frac n={v} d={n} />} on={(v) => put({ j: v })} />. Over it lie many fractions. Choose the one that is {k < 0 ? "further down" : "further up"} by <Scrub value={k} min={-3} max={3} px={26} label="Whole turns" on={(v) => put({ k: v })} />, that is <Frac n={miss} d={n} />.
+            Take the solution <Scrub value={j} min={0} max={n - 1} px={26} label="Which solution" show={(v) => <Frac n={v} d={n} />} on={(v) => put({ j: v })} />. Over it lie many fractions. Go up from there by <Scrub value={k} min={-3} max={3} px={26} label="Whole turns" on={(v) => put({ k: v })} /> {Math.abs(k) === 1 ? "turn" : "turns"}, to <Frac n={miss} d={n} />.
           </p>
           <p className="big">{miss === 0 ? `${n} · 0 = 0. Nothing is missed.` : <>{n} · <Frac n={miss} d={n} /> = {signed(miss)}. It misses by {signed(miss)}.</>}</p>
           <p>

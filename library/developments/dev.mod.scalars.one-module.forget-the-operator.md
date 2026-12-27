@@ -88,7 +88,7 @@ We say then that $M$ *knows* its ring $R$: the maps that commute with all linear
 Prove it. Which linear maps from $M$ to $M$ do you use? Where do you need that $C$ is additive?
 +++
 Fix $m$, and let $f_i(x) = u_i(x)m$. These are linear, and $\sum f_i(m_i) = \sum u_i(m_i)\,m = m$. So
-$$C(m) = \sum C(f_i(m_i)) = \sum f_i(C(m_i)) = \sum u_i(C(m_i))\,m = rm$$
+$$\begin{aligned} C(m) &= \sum C(f_i(m_i)) = \sum f_i(C(m_i)) \\ &= \sum u_i(C(m_i))\,m = rm \end{aligned}$$
 with $r = \sum u_i(C(m_i))$. At the first equality sign $C$ was pulled into a sum.
 
 There is only one $r$. If $sm = 0$ for all $m$ in $M$, then $s = s\sum u_i(m_i) = \sum u_i(sm_i) = 0$. Apply this to the difference $s$ of two such elements.
@@ -167,7 +167,7 @@ One might think that $M$ knows $R$ as soon as no element of $R$ except $0$ kills
 [It is not](/atom/mod.scalars.false-faithful). No integer except $0$ kills $\mathbb{Q}$. The proof stops at its first line, because every additive map $u : \mathbb{Q} \to \mathbb{Z}$ is $0$: the integer $u(x) = n\,u(\frac xn)$ is divisible by every $n \ge 1$. So $1$ is far out of reach.
 :::
 
-This is no test, though. A module may know its ring although $1$ is out of reach. Take the group $M$ of all fractions whose denominators, in lowest terms, [are not divisible by the square of a prime][^squarefree]. Here too every additive map $M \to \mathbb{Z}$ is $0$. But every additive map $M \to M$ is multiplication by an integer.
+Even if $1$ is out of reach, a module may still know its ring. Take the group $M$ of all fractions whose denominators, in lowest terms, [are not divisible by the square of a prime][^squarefree]. Here too every additive map $M \to \mathbb{Z}$ is $0$. But every additive map $M \to M$ is multiplication by an integer.
 
 [^squarefree]: Such as $\frac1{30}$ or $\frac56$, but not $\frac14$. If $x$ is in $M$ and the prime $p$ does not divide its denominator, then $\frac xp$ is in $M$, so $p$ divides $u(x)$. This holds for infinitely many $p$, so $u(x) = 0$. An additive map $f$ of $M$ to itself is multiplication by $c = f(1)$. If a prime $p$ divided the denominator of $c$, then $f(\frac1p) = \frac cp$ would have a denominator divisible by $p^2$.
 

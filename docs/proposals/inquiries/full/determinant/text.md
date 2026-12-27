@@ -514,7 +514,7 @@ $$9^2 = 81 = 3^2 + 6^2 + 6^2 .$$
 It looks like the theorem of Pythagoras, for areas in place of lengths.
 :::
 
-## Two towns one after the other
+## One table after the other
 
 Is it always so? One can see it with paths. Let $A$ be a table with $m$ rows and $n$ columns, and $B$ one with $n$ rows and $m$ columns. Draw $m$ starting places, $n$ places in the middle, and $m$ ends. The road from the start $i$ to the middle place $k$ carries the number $a_{ik}$, and the road from $k$ to the end $j$ carries $b_{kj}$. The ways from $i$ to $j$ add up to
 $$a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{in}b_{nj} ,$$

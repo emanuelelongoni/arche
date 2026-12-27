@@ -32,7 +32,9 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
   // The moved zeros are computed with rounding, so nothing is said about one that is too near the edge.
   const near = after.some((a) => Math.abs(size(a) - R) < 5e-3);
   const m = inside(after);
-  const away = after.filter(([x, y]) => Math.abs(x) > 4 || Math.abs(y) > 3);
+  // A ring takes 8 units on each side of its centre.
+  const fits = ([x, y]: Point) => Math.abs(x) * ONE <= CX - 8 && Math.abs(y) * ONE <= CY - 8;
+  const away = after.filter((a) => !fits(a));
   // The dot of the post has the radius 6 in the drawing.
   const hidden = !edge && Math.min(...[...values, ...dog].map((w) => size(short(w)))) * ONE < 7;
   return (
@@ -45,7 +47,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             <>
               <circle className="pl-fill" cx={CX} cy={CY} r={R * ONE} />
               <circle className="pl-way" cx={CX} cy={CY} r={R * ONE} />
-              {leash && after.map((a, i) => <circle key={i} className="pl-ring" cx={+(CX + a[0] * ONE).toFixed(1)} cy={+(CY - a[1] * ONE).toFixed(1)} r={6} />)}
+              {leash && after.filter(fits).map((a, i) => <circle key={i} className="pl-ring" cx={+(CX + a[0] * ONE).toFixed(1)} cy={+(CY - a[1] * ONE).toFixed(1)} r={6} />)}
               {zeros.map((a, i) => (
                 <Hold key={i} svg={svg} p={a} step={0.1} set={(p) => own.set({ all: all.map((o, j) => (j === i ? p : o)) })} label={`Zero ${i + 1}`} />
               ))}
@@ -89,7 +91,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             </p>
             <p>
               {safe
-                ? "The zeros have moved to the small rings, but none has passed the edge."
+                ? size(c) === 0 ? "The zeros are unchanged." : "The zeros have moved to the small rings, but none has passed the edge."
                 : near
                   ? "Nothing is promised now. A zero of f + c is so near the edge that this calculation does not decide on which side."
                   : m === n

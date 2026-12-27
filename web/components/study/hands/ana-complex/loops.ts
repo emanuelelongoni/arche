@@ -98,7 +98,7 @@ export const least = (zeros: Point[], R: number, c: Point = [0, 0]) => {
 };
 /**
  * Whether the product is larger than `length` on the whole circle: true and false are proved, up to a margin for rounding, and null means undecided.
- * On an arc whose points are at most h from its middle w, the product is at least that of the numbers |w - a| - h.
+ * On an arc whose points are at most h from its middle w, the product is at least that of the numbers max(0, |w - a| - h).
  */
 export function above(zeros: Point[], R: number, length: number, budget = 20000): boolean | null {
   const margin = 1e-9 * (1 + length);

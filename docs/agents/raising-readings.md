@@ -38,7 +38,7 @@ One folder for each area, named by the second and third word of the ID: `dev.lin
 - A tool brings its own style sheet, `import "./own-map.css"`. Look a class name up in all the others first. Change `kit.tsx`, `numbers.ts` and `hands.css` only by adding, and only for what two areas need.
 - A `.ts` file and a `.tsx` file in one folder may not have the same name, nor two files that differ in capital letters only.
 - An instrument that several readings of an area use (a permutation, a table of a group, a clock of remainders, a map of the plane, a graph) is one component with a value for each use. Look at the folders of others before you write one.
-- Tests: `web/tests/unit/hands-<your lane>.test.ts` and `web/tests/browser/hands-<your lane>.spec.ts`, so that nobody shares a file.
+- Tests: `web/tests/unit/hands-<your lane>.test.ts` and `web/tests/browser/hands-<your lane>.spec.ts`, so that nobody shares a file. In browser tests open a page with `open` from `./plates`: it waits until the tools have come alive.
 
 ## How to see it
 

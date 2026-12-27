@@ -392,7 +392,7 @@ export const pieces = {
         });
       }
       const a = size(one), b = size(two);
-      says.textContent = `${text ? `${text} ` : ""}Black ${a}, red ${b}. ${a >= goal ? `Black has the ${goal} lines that red had at the beginning.` : `Red had ${goal} at the beginning.`}`;
+      says.textContent = `${text ? `${text} ` : ""}Black ${a}, red ${b}. ${a > goal ? `Black has more than the ${goal} that red had at the beginning.` : a === goal ? `Black has as many lines as red had at the beginning, ${goal}.` : `Red had ${goal} at the beginning.`}`;
     };
     box.append(caption("Press a connected piece to exchange the two colours on it. Bring black to the number of lines that red has at the beginning. A line in both colours side by side is one line that both have."), says, buttons([["Two others", load]]));
     load();

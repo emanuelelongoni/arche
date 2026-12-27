@@ -542,12 +542,12 @@ If they lie on different loops, one can choose for each loop which colour one wa
 +++ Another hint
 If they lie on the same loop, start at $y$, go first along $yw$, and go on until you come to $x$ or to $z$ for the first time. Then use that $y$ knows both.
 +++ Ours
-*Different loops.* On the loop with $xz$ take the black lines, and everywhere else the red ones. The line $xz$ is red, so it is not used. The line $yw$ is black and lies on another loop, so it is not used either. Everybody is served, by lines that were there from the beginning.
+*Different loops.* On the loop with $xz$ take the black lines, and everywhere else the red ones. The line $xz$ is red, so it is not used. The line $yw$ is black and lies on another loop, so it is not used either. Everybody is served, and only by people whom they knew before $x$ met $z$ or $y$ met $w$.
 
 *The same loop.* From $y$ go along $yw$, and on along the loop until you meet $x$ or $z$ for the first time. Say it is $x$. (For $z$ exchange the names.) The line on which you arrive is not $xz$, as you have not been at $z$. The only red line at $x$ is $xz$, so you arrive on a black line. The way from $y$ to $x$ therefore begins and ends with black. So the points strictly between $y$ and $x$ are paired by the red lines of the way. Join $y$ with $x$, who know each other. The rest of the loop, from $x$ over $z$ back to $y$, begins and ends with red. So its points other than $x$ and $y$ are paired by its black lines. Outside of this loop take red. Again neither $xz$ nor $yw$ is used.
 :::
 
-So the crowd could be paired without any new acquaintance, and that was excluded. This proves Tutte's theorem. $\square$
+So the enlarged crowd, at which we stopped, can be paired with the acquaintances that it has. But we stopped at a crowd that cannot be paired. So this is impossible. This proves Tutte's theorem. $\square$
 
 ## Pairs of triangles
 
@@ -594,7 +594,7 @@ The people $0, 1, 2, 3, \dots$ want to choose. Person $0$ knows the candidates $
 +++ Ours
 A finite group without person $0$ knows exactly as many candidates as it has members. With person $0$ it knows infinitely many. So no group is too large. But all people from $1$ on must take the only candidate they know, and nothing is left for person $0$.
 
-Let person $0$ ask. The holder of $1$ knows nobody else, nor does the holder of $2$, and so on. The asking never meets a free candidate, and it never ends. In the proof of Hall's theorem we said "as there are finitely many people, the asking ends". There it breaks.
+Let person $0$ ask. The holder of $1$ knows nobody else, nor does the holder of $2$, and so on. The asking never meets a free candidate, and it never ends. In the proof of Hall's theorem somebody with an endless list always knew a free candidate, because only finitely many candidates were held. Here all candidates on the endless list of person $0$ are held. There it breaks.
 :::
 
 It is not the number of people that is to blame. It is the endless list of one of them.

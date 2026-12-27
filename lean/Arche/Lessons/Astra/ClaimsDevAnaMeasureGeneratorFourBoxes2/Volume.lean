@@ -60,7 +60,18 @@ theorem find_the_factor (μ : Measure (ℝ × ℝ)) [μ.IsAddLeftInvariant]
     norm_num
 
 def Fixed (μ : Measure ℝ) (a : ℝ) :=
-  ∀ s : Set ℝ, MeasurableSet s → μ ((fun x => a + x) ⁻¹' s) = μ s
+  ∀ s : Set ℝ, μ ((fun x => a + x) ⁻¹' s) = μ s
+
+theorem fixed_iff (μ : Measure ℝ) (a : ℝ) :
+    Fixed μ a ↔ ∀ s : Set ℝ, MeasurableSet s → μ ((fun x => a + x) ⁻¹' s) = μ s := by
+  refine ⟨fun h s _ => h s, fun h s => ?_⟩
+  let e := MeasurableEquiv.addLeft a
+  have he : μ.map e = μ := by
+    ext t ht
+    rw [e.map_apply]
+    exact h t ht
+  change μ (e ⁻¹' s) = μ s
+  rw [← e.map_apply, he]
 
 private theorem rational (μ : Measure ℝ) (h : ∀ q : ℚ, Fixed μ q)
     (hu : μ (Ico 0 1) = 5) : μ = (5 : ℝ≥0∞) • volume := by
@@ -71,7 +82,7 @@ private theorem rational (μ : Measure ℝ) (h : ∀ q : ℚ, Fixed μ q)
     refine ⟨(fun t => (q:ℝ) + t) ⁻¹' Ico 0 1, ?_, ?_⟩
     · apply (continuous_const.add continuous_id).continuousAt.preimage_mem_nhds
       exact Ico_mem_nhds (show 0 < (q:ℝ) + x by linarith) (by change (q:ℝ) + x < 1; linarith)
-    · rw [h q _ measurableSet_Ico, hu]; norm_num
+    · rw [h q _, hu]; norm_num
   have le (a : ℝ) (s : Set ℝ) (hs : MeasurableSet s) :
       μ ((fun x => a + x) ⁻¹' s) ≤ μ s := by
     rw [(hs.preimage (show Measurable (fun x : ℝ => a + x) by fun_prop)).measure_eq_iSup_isCompact μ,
@@ -82,7 +93,7 @@ private theorem rational (μ : Measure ℝ) (h : ∀ q : ℚ, Fixed μ q)
       (isCompact_singleton (x := a)) hK (hU.preimage (continuous_fst.add continuous_snd))
       (by rintro ⟨b,x⟩ ⟨hb,hx⟩; obtain rfl : b = a := hb; exact hu' (hk hx))
     obtain ⟨q,hq⟩ := Rat.denseRange_cast.exists_mem_open hV ⟨a,ha rfl⟩
-    rw [← h q U hU.measurableSet]
+    rw [← h q U]
     exact measure_mono fun x hx => hVW (show ((q:ℝ),x) ∈ V ×ˢ W from ⟨hq,hW hx⟩)
   have : μ.IsAddLeftInvariant := by
     constructor
@@ -104,11 +115,13 @@ theorem which_must_be_length :
     (∀ μ : Measure ℝ, (∀ q : ℚ, Fixed μ q) → μ (Ico 0 1) = 5 → μ = (5 : ℝ≥0∞) • volume) ∧
     (∃ μ : Measure ℝ, (∀ x : ℝ, Fixed μ x) ∧ ∀ c : ℝ≥0∞, μ ≠ c • volume) := by
   refine ⟨fun μ h => rational μ (fun _ => h _), ?_, rational, count,
-    fun x s _ => measure_preimage_add count x s, ?_⟩
+    fun x s => measure_preimage_add count x s, ?_⟩
   · let f := fun k : ℤ => (k : ℝ)
     have hf : Measurable f := measurable_of_countable f
     refine ⟨(5 : ℝ≥0∞) • Measure.map f count, ?_, ?_, ?_⟩
-    · intro n s hs
+    · intro n
+      apply (fixed_iff _ _).mpr
+      intro s hs
       have hm : Measurable (fun x : ℝ => (n:ℝ) + x) := by fun_prop
       rw [smul_apply, smul_apply, Measure.map_apply hf (hs.preimage hm), Measure.map_apply hf hs,
         ← measure_preimage_add count n (f ⁻¹' s)]

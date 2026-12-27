@@ -1,6 +1,6 @@
 # Philosophy on Archē: its own form, and what to build first
 
-**Status: 26 December 2026. A proposal by Opus 5.6. The owner has not ruled on it.**
+**Status: 26 December 2026. A proposal by Opus 5.6. The owner has not ruled on it.** On 27 December the owner asked for a more varied diet; [varied-diet.md](varied-diet.md) replaces what this page says about levels 1 and 2 and about round 1.
 
 ## The idea
 

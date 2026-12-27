@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "Two waves with the same values"
+  ask: >-
+    What is the only error that a calculation with waves on $N$ points makes?
+  say: >-
+    It takes the wave $j + mN$ for the wave $j$. So with $N = 2n + 1$ points each wave beyond $n$ does harm twice: it is missing, and it appears as a
+    slow wave that is not there. The error is at most $2\sum_{|j| > n}|c_j|$.
+- part: "A derivative is a multiplication"
+  ask: >-
+    How does one solve $-u'' + u = f$ on a circle with waves?
+  say: >-
+    Find the share $\gamma_j$ of each slow wave from the values, divide it by $1 + j^2$, and add the waves up again. Nothing is left to solve, since each
+    wave is only multiplied by a number.
+- part: "How much lies in the fast waves?"
+  ask: >-
+    Why are a few points enough for a function that can be continued into a strip of the complex plane?
+  say: >-
+    In the integral for $c_j$ one can move the path to a height where the wave has the size $e^{-|j|b}$. So the shares of the fast waves fall like a
+    geometric sequence, and with them the error. For a function with a corner this fails, and straight pieces do about as well.

@@ -1,0 +1,150 @@
+owner: dev.ana.grid.waves.backward-wheel
+piles:
+- name: taken
+  title: What does the grid see?
+  show: 2
+  place: after "between the points too"
+  note: '*Subtract the number of points.* Take away or add $N$ until the wave is one of the slow ones, from $-n$ to $n$.'
+  items:
+  - id: dev.ana.grid.waves.backward-wheel/slow-ones
+    marks: {purpose: find-the-slow-wave, capability: apply, about: [ana.grid.aliasing], needs: [], world: a grid on a circle,
+      load: 1, belief: A fast wave is taken for the fastest slow one.}
+    form: numbers
+    question: A grid has $N = 11$ points. Each wave $e^{\mathrm ijx}$ is taken for one with $-5 \le j \le 5$. For which?
+    rows:
+    - $j = 8$
+    - $j = 12$
+    - $j = -6$
+    - $j = 22$
+    answer:
+    - -3
+    - 1
+    - 5
+    - 0
+    explanation: 'Subtract multiples of $11$: $8 - 11 = -3$, $12 - 11 = 1$, $-6 + 11 = 5$ and $22 - 22 = 0$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.waves.backward-wheel/three-points
+    marks: {purpose: values-to-waves, capability: apply, about: [ana.grid.aliasing], needs: [], world: three points on a
+        circle, load: 2, belief: The sum of waves stays between the given values.}
+    form: numbers
+    question: A function has the values $3, 0, 0$ at the points $0$, $\frac{2\pi}3$, $\frac{4\pi}3$. Let $F$ be the sum
+      of the waves with $j = -1, 0, 1$ through these values.
+    rows:
+    - $\gamma_0$
+    - $\gamma_1$
+    - $F(\pi)$
+    answer:
+    - 1
+    - 1
+    - -1
+    explanation: Only the first value is not $0$, and there every wave is $1$. So each $\gamma_j$ is $\frac13 \cdot 3 =
+      1$, and $F(x) = 1 + e^{\mathrm ix} + e^{-\mathrm ix} = 1 + 2\cos x$. At $\pi$ this is $-1$, below all given values.
+    lean:
+      status: open
+      scope: To be written.
+- name: divide
+  title: Wave by wave
+  show: 2
+  place: after the fast Fourier transform
+  note: '*One number for each wave.* Find out by which number the equation multiplies a wave, and divide by it. Ask separately
+    what the grid takes the wave for.'
+  items:
+  - id: dev.ana.grid.waves.backward-wheel/three-seen-as-two
+    marks: {purpose: solve-and-confuse, capability: apply, about: [ana.grid.solve-by-waves], needs: [], world: an equation
+        on a circle, load: 2, belief: The grid divides by the number of the true wave.}
+    form: numbers
+    question: Solve $-u'' + u = 10\cos 3x$ with period $2\pi$. The solution is $C\cos 3x$. Then calculate it with waves
+      on only $5$ points. This gives $C'\cos jx$ with $0 \le j \le 2$.
+    rows:
+    - $C$
+    - $j$
+    - $C'$
+    answer:
+    - 1
+    - 2
+    - 2
+    explanation: The equation multiplies $\cos 3x$ by $10$, so $C = 1$. On $5$ points $3$ is taken for $3 - 5 = -2$, and
+      $\cos 3x$ for $\cos 2x$. The number for this wave is $5$, so $C' = \frac{10}5 = 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.waves.backward-wheel/one-solution
+    marks: {purpose: when-division-fails, capability: recognise, about: [ana.grid.solve-by-waves], needs: [], world: equations
+        on a circle, load: 2, belief: One can always divide wave by wave.}
+    form: choice
+    many: true
+    question: For which equations on the circle can one divide each wave by its number, so that there is exactly one solution
+      with period $2\pi$ for each smooth right side with this period?
+    options:
+    - $-u'' + 3u = f$
+    - $-u'' = f$
+    - $u'' + 4u = f$
+    - $u' + u = f$
+    notes:
+    - ''
+    - What does the equation do to a constant?
+    - What does it do to $\cos 2x$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The wave $e^{\mathrm ijx}$ is multiplied by $j^2 + 3$, $j^2$, $4 - j^2$ and $\mathrm ij + 1$. The second
+      number is $0$ for $j = 0$ and the third one for $j = \pm2$. The other two are never $0$. There such a wave on the
+      right side has no solution, and on the left side one can add it for free.
+    lean:
+      status: open
+      scope: To be written.
+- name: pay
+  title: Do waves pay?
+  show: 2
+  place: after the reader's own function
+  note: '*Look for what stops the continuation.* A corner stops it at once. A zero of a denominator stops it at a certain
+    height. If nothing stops it, the error falls still faster.'
+  items:
+  - id: dev.ana.grid.waves.backward-wheel/halved-each-time
+    marks: {purpose: count-the-points, capability: apply, about: [ana.grid.aliasing, ana.grid.fast-fall], needs: [], world: a
+        smooth function on a circle, load: 2, belief: Half the error needs twice as many points.}
+    form: numbers
+    question: The coefficients of a function are $c_j = 2^{-|j|}$. Use the bound $2\sum_{|j| > n}|c_j|$ for $N = 2n + 1$
+      points.
+    rows:
+    - Bound for $9$ points
+    - By what is the bound divided if one takes two more points?
+    - Least odd number of points for which the bound is at most $\frac1{16}$
+    answer:
+    - 0.25
+    - 2
+    - 13
+    explanation: The sum over $j > n$ is $2^{-n}$, and there are two sides. So the bound is $4 \cdot 2^{-n}$. For $n = 4$
+      this is $\frac14$. Two more points mean one more $n$. For $\frac1{16}$ one needs $n = 6$, so $13$ points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.waves.backward-wheel/which-pay
+    marks: {purpose: continue-into-the-plane, capability: recognise, about: [ana.grid.fast-fall], needs: [], world: functions
+        on a circle, load: 2, belief: A continuous function has coefficients that fall fast.}
+    form: choice
+    many: true
+    question: For which functions is there a number $q < 1$ such that $|c_j|$ is at most a constant times $q^{|j|}$?
+    options:
+    - $e^{\cos x}$
+    - $|\sin x|$
+    - $\dfrac1{2 + \sin x}$
+    - $\sin^3x$
+    notes:
+    - ''
+    - What does the graph look like at $0$?
+    - ''
+    - Write it as a sum of waves.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $e^{\cos x}$ is holomorphic everywhere. The zeros of $2 + \sin z$ lie at some distance from the real line.
+      $\sin^3x$ is a sum of four waves. At $0$ the function $|\sin x|$ has a corner. If its coefficients fell like a geometric
+      sequence, the series would give a function that is smooth there.
+    lean:
+      status: open
+      scope: To be written.

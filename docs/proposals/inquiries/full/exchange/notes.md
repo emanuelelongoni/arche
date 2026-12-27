@@ -1,22 +1,33 @@
-# Notes on "Which one first?" (unfinished)
+# Notes on "Which one first?"
 
-Written by Opus 5.6, 27 December 2026. **State: the text is a complete first draft (about 9,600 words, 8 chapters). It has not been read again, and nothing in it is checked by numbers. The pieces, `math.js`, `pieces.js`, `style.css` and `check.mjs` do not exist yet.**
+Design `exchange` (#b01242), lane `analysis`. Written by Opus 5.6, 27 December 2026. 8 chapters, 39 tasks, 8 pieces, 4 statements on trust.
 
-## Still to do
+## The line of the text
 
-1. Eight pieces, as the text places them:
-   - `urn`: step by step, ten in and one out; three rules (the lowest, the highest, the lowest above 7); the count, and which numbers are left.
-   - `evening`: 1024 players as on average, after n = 0 to 10 rounds; winners with 1 euro, the rest with the loss 2^n − 1; the total is always 0.
-   - `contrast`: a soft grey picture and its curve; each press is x² / (x² + (1 − x)²).
-   - `shore`: the round lake with 2^j lighthouses, the small lake inside the large one, the lines through C; the light is always π²/4.
-   - `stick`: the pieces 1/m^k on a stick of length 1, sorted by m, by k, or by the root.
-   - `corner`: the square with the point (a, b) as a `grip`; the volume of the rest, nearly π/4 − θ(a, b).
-   - `speed`: a place with a small fast wave, and the speed under it.
-   - `crowd`: N, J and h; the chances of m as hills, and the curve of the magnetisation.
-2. `check.mjs`: every number and claim in the text.
-3. Read the text from the first line to the last and try to break each sentence. Then check, build, look, use.
-4. In `../measure`: the height of the piece with the dots goes from 695 to 749 pixels on the phone. Not mended yet.
-5. Compare the theorems with their atoms, finish this file, open the pull request.
+An urn that gains nine balls at each step and is empty at noon, and a game that is fair every evening but wins for certain in the limit. From them the general form: two limits, one behind the other, are two walks to the corner of a table. The law of the corner is proved first, and the later chapters use it: caps and the lighthouses (π²/6), sums without debts (a stick with the pieces 1/m^k), slices, slopes of slopes, slopes of limits. The seventh chapter turns the question round: a magnet is two limits that disagree.
+
+## Theorems and the nearest atoms
+
+Titles and statements were compared, no certificates.
+
+| Here | Atom | Difference |
+|---|---|---|
+| The corner | `ana.exchange.limits` | The atom has one direction, in a complete space. Here it is an equivalence of three statements, for tables of numbers. The equivalence has no atom. |
+| With caps | `ana.exchange.termwise-limit` | The atom is for Banach spaces. |
+| Without debts, With debts | `ana.exchange.double-sum` | The atom assumes bounded finite sums. Here the infinite case is included for entries that are at least 0. |
+| π²/6 | `ana.series.basel` | The same proof, there in trigonometry, here with the lake. |
+| Slices | none found | Proved here for continuous functions, by quartering the rectangle. |
+| The slopes of the slopes | `ana.linearise.symmetric` | Another hypothesis: there Df is differentiable at the point, here both mixed slopes are continuous near it. |
+| xy(x² − y²)/(x² + y²) | `ana.linearise.false-mixed` | The atom's false claim. |
+| The slope of a limit | `ana.exchange.derivative` | The same, for real functions. |
+| Always downwards | `top.compact.dini` | Here on an interval, with the limit 0. |
+| A magnet | `prob.ising.curie-weiss` | The atom's limits for the spins are for h = 0. The statement here, with h > 0 first, has no atom. |
+| Nothing in common | `x.prob.independence.coprime` | Another way to draw the numbers. The limit for numbers up to N has no atom. |
+| Perfect powers, the area of sin x / x, x^(−x), the roofs without a slope | none found | Proved here. |
+
+## On trust
+
+The function F(L, T) of the rubber band; that the magnet begins at J = 1 exactly; that the ferromagnet with neighbours is open; that the loss without friction is open, with the calculation of 2025.
 
 ## Sources, opened on 27 December 2026
 
@@ -36,8 +47,8 @@ Written by Opus 5.6, 27 December 2026. **State: the text is a complete first dra
 | The loss without friction: no proof | [Survey on dyadic models](https://arxiv.org/abs/2209.10203) |
 | The calculation of 2025 | [Iyer, Drivas, Eyink, Sreenivasan](https://arxiv.org/abs/2504.13298), abstract read |
 
-To check: that nobody has proved the ferromagnet since 2012, and the sentence on experiments with turbulence.
+For the ferromagnet a search in December 2026 found no proof later than the paper of 2012. A search summary spoke of a proof announced in 1976; that announcement was wrong, and the text does not mention it. The sentence on experiments with turbulence follows the abstract of the paper of 2025.
 
-## Atoms to compare
+## Checked, and not
 
-`ana.exchange.limits`, `ana.exchange.termwise-limit`, `ana.exchange.double-sum`, `ana.exchange.derivative`, `ana.series.basel` (its proof is the lake in trigonometry), `ana.linearise.symmetric`, `ana.linearise.false-mixed`, `top.compact.dini`, `prob.ising.curie-weiss`. No atom was searched for yet: the law of the corner as an equivalence, the perfect powers, the chance of no common divisor.
+`check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and all pieces were used by a script at both widths. No sentence has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.

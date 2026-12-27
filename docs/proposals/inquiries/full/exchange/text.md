@@ -321,7 +321,7 @@ Sorted by $k$, the same pieces give the sums $\frac1{2^k} + \frac1{3^k} + \cdots
 :::
 
 There is a third way to sort them, and it leads to a small miracle. Write down all numbers that are powers of a smaller number, each of them once:
-$$4,\ 8,\ 9,\ 16,\ 25,\ 27,\ 32,\ 36,\ 49,\ 64,\ 81,\ 100,\ \dots$$
+$$4,\ 8,\ 9,\ 16,\ 25,\ 27,\ 32,\ 36,\ 49,\ \dots$$
 Subtract $1$ from each, and turn it over: $\frac13, \frac17, \frac18, \frac1{15}, \frac1{24}, \frac1{26}, \dots$
 
 :::try goldbach
@@ -338,11 +338,11 @@ $$\frac1{q - 1} = \frac1q + \frac1{q^2} + \frac1{q^3} + \cdots, \qquad\text{that
 These are the *same* pieces, with $k = i$ and $j = l$. Nothing is negative, so the order does not matter. So the sum over the list is the length of the stick, $1$.
 :::
 
-Euler published this in 1737, and he said that he had it from Christian Goldbach. No formula tells what the next number of the list is. The sum does not mind.
+Euler published this in 1737, and he said that he had it from Christian Goldbach. The numbers in the list follow each other in no simple rhythm. The sum does not mind.
 
 ## With debts
 
-If entries can be negative, the evening in the casino is a warning. But there is a simple protection.
+If entries can be negative, the evening of the players is a warning. But there is a simple protection.
 
 :::try signs
 Let the entries of a table have any signs, and let the sum of their *sizes* $|x(m, k)|$ be finite, in one order, and so in each. Show that the entries themselves have the same sum in each order.
@@ -623,7 +623,7 @@ Let $J = 2$. For each $N$, $\mu_N(h)$ tends to $0$ as the field $h > 0$ tends to
 
 *First the field away, then the large nail: $0$. First the large nail, then the field away: more than $0.4$.* The two limits cannot be exchanged. And this is not a defect of the calculation. *It is the magnet.* The trace of a field that is no longer there is exactly the difference between the two orders.
 
-Look at the proof for the place where the pace was lost. The factor $e^{-Nh}$ is small only if $N$ is large compared with $\frac1h$. The weaker the field, the larger the nail must be. For a real nail $N$ is about $10^{23}$, so a field that deserves the name "zero" would have to be absurdly weak. The nail is finite, and still the order "first $N$" describes it, and the other one does not.
+Look at the proof for the place where the pace was lost. The factor $e^{-Nh}$ is small only if $N$ is large compared with $\frac1h$. The weaker the field, the larger the nail must be. For a real nail $N$ is about $10^{23}$, so a field that deserves the name "zero" would have to be absurdly weak. The nail is finite, and still the order in which $N$ comes first describes it, and the other one does not.
 
 :::try hot
 Suppose that the arrows do not care for each other, $J = 0$. Calculate $\mu_N(h)$, and show that now the orders agree.
@@ -706,7 +706,7 @@ The chance tends to $\frac6{\pi^2} = 0.6079\dots$ Two exchanges, and the lake ha
 
 **A magnet with neighbours.** In our nail each arrow sees all others. In a crystal it sees mainly its neighbours, and by quantum theory it is no simple arrow with two directions. The usual model for this is that of Werner Heisenberg. Nobody doubts that in space, at low temperature, it is a magnet. *On trust:* a paper of 2012 by Michele Correggi and Alessandro Giuliani calls the proof an important open problem, and we know of no proof since.
 
-**Water without friction.** Stir water, and it comes to rest, because its friction turns motion into heat. Let the friction become smaller and smaller. In experiments with strong turbulence the loss does not seem to become smaller with it. But a smooth flow with friction $0$ loses nothing. So here, too, "first the limit of the flow" and "first the limit of the loss" seem to disagree, and what runs away goes into ever smaller eddies. *On trust:* a proof from the equations of fluids is missing, and in 2025 a large calculation even suggested that without walls the loss does die out, slowly.
+**Water without friction.** Stir water, and it comes to rest, because its friction turns motion into heat. Let the friction become smaller and smaller. In experiments with strong turbulence the loss does not seem to become smaller with it. But a smooth flow with friction $0$ loses nothing. So here, too, "first the limit of the flow" and "first the limit of the loss" seem to disagree, and what runs away goes into ever smaller eddies. *On trust:* a proof from the equations of fluids is missing, and in 2025 a large calculation even suggested that without walls the loss does die out.
 
 :::answer 3
 **When may two limits change places?** Answer for the last time. A good answer says what can be lost, who prevents it, and what a disagreement can mean.

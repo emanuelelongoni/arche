@@ -658,7 +658,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Afterwards the reader can* prove that $G/Z(G)$ is never cyclic unless it is trivial, and use it to bound the centre
    - *Afterwards the reader can* find an element of order $k$ in a coset of order $k$, when $N$ is finite and $k$ is prime to $|N|$
    - *Needs* [How do the cosets form a group?](#quotient-group): The order of a coset is used throughout.
-   - *Leads to* [What does a section fail by?](#cocycle): What $N$ and $G/N$ leave open is measured there.
+   - *Leads to* [What does a section fail by?](#cocycle): $N$ and $G/N$ do not determine $G$. It also matters how $G$ acts on $N$ by conjugation. If $N$ is abelian and this action is given, one can measure how far a choice of representatives is from respecting products.
    - *Leads to* [How much must two subspaces share?](linear.md#dimension): A subspace and its quotient determine the space up to isomorphism, since only the dimensions count. Here two groups of order $2$ and $4$ do not even tell whether the whole is abelian.
    - *Leads to* [When does the middle fall apart into the two ends?](algebra.md#sequences): Modulo $12$ the coset $\lbrace 1, 5, 9 \rbrace$ contains $9$, which has order $4$. Its multiples $0, 9, 6, 3$ are one member of each coset, chosen so that sums go to sums. There such a choice takes the whole group apart.
 6. **What do centralisers and normalisers hold?** **Exists:** `dev.grp.cosets.normaliser-universal-property.best-answer`. 7 atoms.
@@ -673,7 +673,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Helped by* [How is normality tested without testing everything?](#quotient-group): Tests on generators.
    - *Leads to* [How does one recognise a direct product from inside?](#direct): Two normal subgroups that meet trivially and fill the group make it a product.
    - *Leads to* [Do the subgroups find every field in between?](fields.md#galois): In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.
-   - *Leads to* [What happens if one asks for everything that fits, and then asks back?](algebra.md#two-orders): Take the centraliser of $H$, then the centraliser of that, and then once more. The third subgroup is the first one again. This needs nothing about groups. It is true for every table that says which things fit which, here which elements commute.
+   - *Leads to* [What happens if one asks for everything that fits, and then asks back?](algebra.md#two-orders): Take the centraliser of $H$, then the centraliser of that, and then once more. The third subgroup is the first one again. This needs nothing about groups. Take any table that says which rows fit which columns. Go from some rows to all columns that fit them, back to all rows that fit these, and once more to the columns. The third answer is the first. That two elements commute is symmetric, so here both directions are the same.
 
 <a id="homs"></a>
 

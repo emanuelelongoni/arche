@@ -20,4 +20,28 @@ theorem core (hG : IsSupersolvable G) (M : Subgroup G) (hM : IsCoatom M) : M.ind
   exact (chief_factors_by_projection _).2
     (isSupersolvable_of_surjective hG (QuotientGroup.mk' _) (QuotientGroup.mk'_surjective _)) L hL
 
+theorem firstTerm (hG : IsSupersolvable G) (M : Subgroup G) (hM : IsCoatom M) :
+    M.index.Prime := by
+  classical
+  obtain ⟨S, hn, hf⟩ := prime_steps_of_cyclic hG
+  have ex : ∃ i, tm S i ≤ M := ⟨S.length, by simp⟩
+  have prev (i : ℕ) : i < Nat.find ex → ¬ tm S i ≤ M := Nat.find_min ex
+  have last := Nat.find_spec ex
+  have len := Nat.find_min' ex (show tm S S.length ≤ M by simp)
+  cases e : Nat.find ex with
+  | zero => rw [e,tm_zero] at last; exact (hM.1 (top_unique last)).elim
+  | succ i =>
+    rw [e] at prev last len
+    have no := prev i i.lt_succ_self
+    have join : M ⊔ tm S i = ⊤ := hM.2 _ (lt_of_le_not_ge le_sup_left (fun h => no (le_sup_right.trans h)))
+    have := isNormal_iff.mp hn i
+    have := isNormal_iff.mp hn (i+1)
+    have hp := primeFactor_iff.mp (factorsHave_iff.mp hf i len)
+    have div := relIndex_dvd_of_le_left (tm S i) last
+    have eq := (Nat.dvd_prime hp).mp div |>.resolve_left (fun t => no (relIndex_eq_one.mp t))
+    have product := index_inf (H := M) (K := tm S i)
+    rw [inf_comm, index_inf, ← relIndex_sup_right M (tm S i), join, relIndex_top_right,
+      eq,mul_comm] at product
+    rwa [Nat.eq_of_mul_eq_mul_right (tm S i).index_pos product]
+
 end Arche.Lessons.Astra.SolvableSupersolvableGroups1.Maximal

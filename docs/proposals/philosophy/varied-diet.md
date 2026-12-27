@@ -33,7 +33,7 @@ Philosophy uses all four. A thought experiment is close to a laboratory: change 
 
 ## Eight ways of working
 
-Each reading has one of these at its centre. The number is our own; no source lists eight.
+Each reading has one of these at its centre. The list is my own grouping, not taken from a source.
 
 | Way | What the reader does | First-year topics it suits best |
 |---|---|---|
@@ -48,13 +48,13 @@ Each reading has one of these at its centre. The number is our own; no source li
 
 Two of the 27 first-year topics, moral facts and the king of France, are disputes from the start.
 
-Three of these can be [tried now](https://claude.ai/artifact/Axc41gzrYpwu29NEoQLRpW):
+Three trials can be [tried now](https://claude.ai/artifact/Axc41gzrYpwu29NEoQLRpW):
 
 - **The stopped clock** (case, definition): four definitions of knowledge answer at once, whatever you do to the clock.
 - **You are on the Moon** (model, defending what one does not believe): a game of fourteenth-century logicians. Nobody's opinion is asked, and one must still not contradict oneself.
 - **Worthy only of swine** (passage, argument): three voices on one page of Mill, and the premise that his critics left unsaid.
 
-There is evidence for drawing arguments. In a study of 269 students in an introductory philosophy course, those with low scores at the start gained significantly more if they were taught to draw arguments. For the strongest it made no significant difference ([Harrell, 2011](https://consensus.app/papers/details/w:85de3c8b-8cb8-4f62-b5ad-f5ef0e50d13f/?utm_source=claude_desktop), abstract only). We found no comparison of the other ways.
+There is evidence for drawing arguments. In a study of 269 students in an introductory philosophy course, those with low scores at the start gained significantly more if they were taught to draw arguments. For the strongest it made no significant difference ([Harrell, 2011](https://consensus.app/papers/details/w:85de3c8b-8cb8-4f62-b5ad-f5ef0e50d13f/?utm_source=claude_desktop), abstract only). I have not looked for studies of the other ways one by one.
 
 ## The levels
 

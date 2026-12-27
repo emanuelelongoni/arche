@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms2.Steps
 import Arche.Lessons.ConservationLaws.FalseUnique
 import Arche.Lessons.ConservationLaws.EntropyJump
 import Arche.Lessons.ConservationLaws.Kruzhkov
@@ -155,3 +156,33 @@ lemma burst_weak : IsWeakSolution burgers (fun _ => 0) burst := by
     apply integral_congr_ae
     filter_upwards [h] with p hp
     simp only [hp]
+
+open Steps
+
+def RightFuture (s : ℝ → ℝ) (u : ℝ × ℝ → ℝ) := IsEntropySolution burgers s u ∧
+    ∀ v, IsEntropySolution burgers s v → v =ᵐ[volume.restrict Upper] u
+
+lemma right {a b : ℝ} {u} (e : IsEntropySolution burgers (start a b) u) :
+    RightFuture (start a b) u := by
+  refine ⟨e,fun v h => Kruzhkov.unique burgers_smooth ?_ ?_ h e⟩
+  · exact Measurable.ite (measurableSet_lt measurable_id measurable_const) measurable_const measurable_const
+  · exact ⟨max |a| |b|,fun x => by unfold start; split <;> simp⟩
+
+theorem certificate :
+    ¬ IsEntropySolution burgers (start (-1) 1) (standing (-1) 1) ∧
+    RightFuture (start 1 (-1)) (standing 1 (-1)) ∧
+    RightFuture (start (-1) 1) spread ∧
+    ¬ IsEntropySolution burgers (fun _ => 0) burst ∧
+    IsWeakSolution burgers (fun _ => 0) burst ∧
+    RightFuture (fun _ => 0) (fun _ => 0) := by
+  have z : RightFuture (fun _ => 0) (fun _ => 0) := by
+    have H := right ((stationary (a := 0) (b := 0) rfl).mpr le_rfl)
+    rw [show standing 0 0 = fun _ => 0 by funext p; simp [standing,start],
+      show start 0 0 = fun _ => 0 by funext p; simp [start]] at H
+    exact H
+  exact ⟨fun e => (by norm_num : ¬(1:ℝ) ≤ -1)
+    ((stationary (by norm_num [burgers])).mp e),
+    right ((stationary (by norm_num [burgers])).mpr (by norm_num)),
+    right entropy,fun h => not_zero (z.2 _ h),burst_weak,z⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms2.Which

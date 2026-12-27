@@ -1,0 +1,79 @@
+id: geo.packing.three-near-a-pole.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: "One well-chosen sum of the vectors"
+gist: "The scalar product of the pole with one combination of the vectors is at most the length of this combination."
+body: |-
+  *The idea*
+
+  A sum $v=\sum c_iy_i$ with $c_i\ge0$ is not long, because the $y_i$ point in different directions. And $\langle p,v\rangle\le|v|$. The best $c_i$ are found by asking for equality when all angles between the $y_i$ are $60^\circ$ and $p$ lies in their span. The inequality that comes out bounds the sum of the squares by the sum, so a parabola in the $a_i$ becomes a parabola in the one number $S$.
+
+  *The argument*
+
+  Let $\tau=\frac1{\sqrt2}$.
+
+  *Step 1.* Part (a) holds. Suppose that there are four such vectors. If $y_i=p$ for some $i$, then $\langle y_i,y_j\rangle=a_j>\tau>\frac12$ for $j\ne i$, which is excluded. So $y_i=a_ip+b_iu_i$ with $b_i>0$ and unit vectors $u_i\perp p$. They lie in a space of dimension at most $2$. Among four unit vectors in a plane there are two with an angle of at most $90^\circ$, since four angles between neighbours have the sum $360^\circ$. For these $\langle u_i,u_j\rangle\ge0$, and so $\langle y_i,y_j\rangle\ge a_ia_j>\frac12$. This is excluded. The same holds if the space of the $u_i$ is a line or $0$.
+
+  *Step 2.* Part (b) holds. Let $c_i=a_i-\frac S{m+1}$ and $v=\sum c_iy_i$. We have $c_i\ge0$: this says $ma_i\ge\sum_{j\ne i}a_j$, and here the left side is at least $m\tau$ and the right side at most $m-1$, while $\frac m{\sqrt2}\ge m-1$ for $m\le3$. Let
+  $$B=\sum_ia_i^2-\frac{S^2}{m+1}.$$
+  Then $\langle p,v\rangle=\sum c_ia_i=B$. Further $\sum c_i=S-\frac{mS}{m+1}=\frac S{m+1}$, and $\sum c_i^2=\sum a_i^2-\frac{2S^2}{m+1}+\frac{mS^2}{(m+1)^2}$. As $c_ic_j\ge0$ and $\langle y_i,y_j\rangle\le\frac12$ for $i\ne j$,
+  $$|v|^2\le\sum_ic_i^2+\frac12\sum_{i\ne j}c_ic_j=\frac12\Bigl(\sum_ic_i^2+\bigl(\sum_ic_i\bigr)^2\Bigr)=\frac12\Bigl(\sum_ia_i^2-\frac{2S^2}{m+1}+\frac{(m+1)S^2}{(m+1)^2}\Bigr)=\frac B2 .$$
+  So $B\le|v|\le\sqrt{B/2}$. Hence $B\le\frac12$, which is the first inequality. With $\frac{S^2}m\le\sum a_i^2$ it gives $\frac{S^2}{m(m+1)}\le\frac12$, the second one.
+
+  *Step 3.* For $2\le m\le3$ we have $\sum a_i^2\le\bigl(S-(m-1)\tau\bigr)^2+(m-1)\tau^2$. Write $a_i=\tau+d_i$ with $d_i\ge0$ and $d=\sum d_i$. Then $\sum a_i^2=m\tau^2+2\tau d+\sum d_i^2\le m\tau^2+2\tau d+d^2$, and this is the right side, since $S-(m-1)\tau=\tau+d$.
+
+  *Step 4.* Part (c) holds. The number $S$ lies between $m\tau$ and $M=\sqrt{\frac{m(m+1)}2}$. Let
+  $$\psi_1(S)=\alpha\bigl((S-(m-1)\tau)^2+(m-1)\tau^2\bigr)+\beta S+m\gamma,\qquad\psi_2(S)=\alpha\Bigl(\frac12+\frac{S^2}{m+1}\Bigr)+\beta S+m\gamma .$$
+  As $\sum q(a_i)=\alpha\sum a_i^2+\beta S+m\gamma$ and $\alpha\ge0$, the sum is at most $\psi_1(S)$ and at most $\psi_2(S)$. Let $S_0=\tau\cdot\frac{\sqrt3}{\sqrt3-1}$ for $m=2$ and $S_0=\frac{5\sqrt2}3$ for $m=3$. One checks $m\tau<S_0<M$, and that both bounds for $\sum a_i^2$ are equal at $S_0$: for $m=2$ both sides are $\frac{S_0^2}3+\frac12$, because $S_0-\tau=\frac{S_0}{\sqrt3}$, and for $m=3$ both are $\frac{17}9$. The functions $\psi_1$ and $\psi_2$ are convex. So for $S\le S_0$ the sum is at most the greater one of $\psi_1(m\tau)$ and $\psi_1(S_0)$, and for $S\ge S_0$ at most the greater one of $\psi_2(S_0)=\psi_1(S_0)$ and $\psi_2(M)$.
+
+  These three numbers are the values in the statement. At $S=m\tau$ all $a_i$ equal to $\tau$ give $\psi_1(m\tau)$. At $S_0$ the numbers $S_0-(m-1)\tau,\tau$ or $S_0-(m-1)\tau,\tau,\tau$ give $\psi_1(S_0)$, and $S_0-\tau=\frac{\tau}{\sqrt3-1}=\frac{\sqrt6+\sqrt2}4$ for $m=2$, $S_0-2\tau=\frac{2\sqrt2}3$ for $m=3$. At $S=M$ equal numbers $\frac Mm$ have the sum of squares $\frac{M^2}m=\frac{m+1}2=\frac12+\frac{M^2}{m+1}$, and $\frac Mm$ is $\frac{\sqrt3}2$ or $\sqrt{\frac23}$. $\blacksquare$
+
+  *Remarks*
+
+  In (b) the dimension $n$ does not matter. For $m=2$ the first inequality says $a_1^2-a_1a_2+a_2^2\le\frac34$. If the angles of $y_1$ and $y_2$ with $p$ are $\theta_1$ and $\theta_2$, equality means $\theta_1+\theta_2=60^\circ$, with $p$ between $y_1$ and $y_2$ on one great circle. So the inequality replaces the triangle inequality on the sphere.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+proves: geo.packing.three-near-a-pole
+requires:
+- atom: geo.packing.three-near-a-pole
+  capability: read
+  reason: "Know the three claims."
+parts:
+- id: idea
+  title: "The idea"
+- id: argument
+  title: "The argument"
+- id: remarks
+  title: "Remarks"
+steps:
+- id: s1
+  title: "At most three"
+  output: "Part (a) holds."
+- id: s2
+  title: "The quadratic inequality"
+  output: "Part (b) holds."
+- id: s3
+  title: "A bound from the threshold"
+  output: "For $2\\le m\\le3$ we have $\\sum a_i^2\\le(S-(m-1)\\tau)^2+(m-1)\\tau^2$."
+- id: s4
+  title: "Three positions"
+  output: "Part (c) holds."
+  after: [s2, s3]
+hypotheses:
+- hypothesis: "$\\langle y_i,y_j\\rangle\\le\\frac12$ for $i\\ne j$"
+  used_in: [s1, s2]
+- hypothesis: "All $a_i\\ge\\frac1{\\sqrt2}$, and in (a) even greater"
+  used_in: [s1, s2, s3]
+- hypothesis: "$n\\le3$ in (a)"
+  used_in: [s1]
+- hypothesis: "$m\\le3$ in (b) and (c)"
+  used_in: [s2, s4]
+- hypothesis: "$\\alpha\\ge0$ in (c)"
+  used_in: [s4]
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: "Step 2, the number $\\langle p,v\\rangle$"
+  span: [s2]

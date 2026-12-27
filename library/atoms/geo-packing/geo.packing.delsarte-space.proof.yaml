@@ -1,0 +1,78 @@
+id: geo.packing.delsarte-space.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: "Weights that bind every polynomial"
+gist: "Ten scalar products with suitable weights give a lower bound for the quotient that holds for all admissible polynomials at once."
+body: |-
+  *The idea*
+
+  An admissible $f$ is at most $0$ at every $t\in[-1,\frac12]$. So $f(1)\ge f(1)+\sum w_if(t_i)$ for all weights $w_i\ge0$ at such places. If the $w_i$ are chosen such that each $P_k$ with $k\ge1$ contributes something that is not negative, only the constant part remains.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The factor $2t-1$ is at most $0$ for $t\le\frac12$, and the other factors are squares. Comparing coefficients, from the highest one down, gives
+  $$f=348+\tfrac{6866}7P_1+1310P_2+1152P_3+648P_4+\tfrac{1296}7P_5 .$$
+  And $f(1)=1\cdot4^2\cdot17^2=4624$. So $\frac{f(1)}{c_0}=\frac{4624}{348}=\frac{1156}{87}$.
+
+  *Step 2.* For $k\ge1$ and $-1<t<1$ we have $|P_k(t)|\le\frac1{\sqrt{1-t^2}}\sqrt{\frac\pi{2k}}$. Let $s=\sqrt{1-t^2}$, $u=t+is\cos\varphi$ and $J_k=\frac1\pi\int_0^\pi u^k\,d\varphi$. Then $J_0=1=P_0$ and $J_1=t=P_1$. The derivative of $is\,u^k\sin\varphi$ with respect to $\varphi$ is $ku^{k-1}s^2\sin^2\varphi+u^k\,is\cos\varphi$. Here $is\cos\varphi=u-t$, and $s^2\sin^2\varphi=s^2+(u-t)^2=u^2-2tu+1$. So the derivative is $(k+1)u^{k+1}-(2k+1)tu^k+ku^{k-1}$. Its integral from $0$ to $\pi$ is $0$. So the $J_k$ satisfy the recursion of the $P_k$ in [[ana.approx.legendre]], and $J_k=P_k(t)$. Now $|u|^2=1-s^2\sin^2\varphi\le e^{-s^2\sin^2\varphi}$, and $\sin\varphi\ge\frac{2\varphi}\pi$ for $0\le\varphi\le\frac\pi2$. So
+  $$|P_k(t)|\le\frac2\pi\int_0^{\pi/2}e^{-\frac k2s^2\sin^2\varphi}\,d\varphi\le\frac2\pi\int_0^\infty e^{-2ks^2\varphi^2/\pi^2}\,d\varphi=\frac1s\sqrt{\frac\pi{2k}}.$$
+
+  *Step 3.* Let the places $t_i$ and the weights $w_i$ be given by the table; then $A_k=1+\sum_iw_iP_k(t_i)$ is positive for all $k\ge0$, and $A_0=\frac{521}{40}$.
+
+  | $t_i$ | $-1$ | $-\frac{19}{20}$ | $-\frac9{10}$ | $-\frac{17}{20}$ | $-\frac12$ | $-\frac9{20}$ | $-\frac14$ | $-\frac15$ | $-\frac3{20}$ | $\frac12$ |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | $40w_i$ | 11 | 10 | 31 | 12 | 63 | 58 | 19 | 54 | 29 | 194 |
+
+  The sum of the numbers in the second row is $481$. So $A_0=1+\frac{481}{40}$. For $1\le k<700$ calculate $40A_k$ by the recursion, with exact fractions. All these numbers are positive. The smallest is $\frac15$, for $k=2$. For $k\ge700$ the member for $t=-1$ contributes at least $-\frac{11}{40}$ to $A_k$. For the others the second step applies. The sum of $\frac{40w_i}{\sqrt{1-t_i^2}}$ over $t_i\ne-1$ is less than $592$. So
+  $$40A_k\ge40-11-592\sqrt{\tfrac\pi{1400}}>29-28.1>0 .$$
+
+  *Step 4.* Part (b) holds. Let $f=\sum c_kP_k$ be admissible. All $t_i$ lie in $[-1,\frac12]$, so $f(t_i)\le0$. Hence
+  $$f(1)\ge f(1)+\sum_iw_if(t_i)=\sum_kc_kA_k\ge c_0A_0=\tfrac{521}{40}c_0 .\qquad\blacksquare$$
+
+  *Remarks*
+
+  The places were chosen near the zeros of the best polynomials of small degree. By linear programming the smallest quotient is about $13.158$.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+proves: geo.packing.delsarte-space
+requires:
+- atom: geo.packing.delsarte-space
+  capability: read
+  reason: "Know the claims."
+- atom: ana.approx.legendre
+  capability: apply
+  reason: "Use the recursion, and calculate values and coefficients."
+parts:
+- id: idea
+  title: "The idea"
+- id: argument
+  title: "The argument"
+- id: remarks
+  title: "Remarks"
+steps:
+- id: s1
+  title: "A polynomial that gives thirteen"
+  output: "Part (a) holds."
+- id: s2
+  title: "The values become small"
+  output: "For $k\\ge1$ and $-1<t<1$ we have $|P_k(t)|\\le\\frac1{\\sqrt{1-t^2}}\\sqrt{\\frac\\pi{2k}}$."
+- id: s3
+  title: "Ten places and their weights"
+  output: "Let the places $t_i$ and the weights $w_i$ be given by the table; then $A_k=1+\\sum_iw_iP_k(t_i)$ is positive for all $k\\ge0$, and $A_0=\\frac{521}{40}$."
+  after: [s2]
+- id: s4
+  title: "The bound for all polynomials"
+  output: "Part (b) holds."
+  after: [s3]
+hypotheses:
+- hypothesis: "$c_0>0$ and all $c_k\\ge0$"
+  used_in: [s4]
+- hypothesis: "$f(t)\\le0$ for $-1\\le t\\le\\frac12$"
+  used_in: [s4]
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: "Step 4, the sum $f(1)+\\sum w_if(t_i)$"
+  span: [s4]

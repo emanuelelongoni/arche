@@ -1,0 +1,21 @@
+id: geo.packing.eight-unique
+kind: statement
+cluster: geo-packing
+status: draft
+title: "The 240 balls in dimension eight lie in one way"
+gist: "A fullest set of touching balls in dimension eight is determined up to rotations and reflections of the whole."
+body: |-
+  (Bannai and Sloane) Let $240$ unit balls with disjoint interiors touch a given unit ball in $\mathbb R^8$, with interiors disjoint from it too, and let $x_1,\ldots,x_{240}$ be the unit vectors that point from its centre to their centres. Then there is an orthogonal map $g$ of $\mathbb R^8$ such that $\sqrt2\,gx_1,\ldots,\sqrt2\,gx_{240}$ are the $240$ shortest nonzero vectors of the lattice $E_8$ of [[nt.modforms.e8]].
+
+  So any two such arrangements are carried into each other by an orthogonal map.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.delsarte
+  capability: read
+  reason: "Know that 240 is the greatest number."
+- atom: nt.modforms.e8
+  capability: read
+  reason: "Know the lattice."

@@ -1,0 +1,20 @@
+id: geo.packing.false-twelve-one-way
+kind: refuted-claim
+cluster: geo-packing
+status: draft
+title: "Twelve balls in space lie in one way only"
+gist: "Perhaps the greatest number of touching balls in space also fixes their position, as it does in the plane and in dimension eight."
+body: |-
+  Let $x_1,\ldots,x_{12}$ and $x_1',\ldots,x_{12}'$ be unit vectors in $\mathbb R^3$, each twelve with scalar products at most $\frac12$ for any two different ones. Then there is an orthogonal map that carries the set $\{x_1,\ldots,x_{12}\}$ onto the set $\{x_1',\ldots,x_{12}'\}$.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: geo.packing.eight-unique
+  reason: "In dimension eight the same sentence, with 240 in place of twelve, is true."
+requires:
+- atom: geo.packing.twelve-in-space
+  capability: read
+  reason: "Know that twelve is the greatest number."

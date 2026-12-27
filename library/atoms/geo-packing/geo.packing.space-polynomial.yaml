@@ -1,0 +1,29 @@
+id: geo.packing.space-polynomial
+kind: statement
+cluster: geo-packing
+status: draft
+title: "A polynomial for thirteen balls"
+gist: "A combination of six Legendre polynomials with positive whole coefficients is negative except near the two ends, and near the left end two parabolas lie above it."
+body: |-
+  Let $P_k$ be the polynomials of Legendre, with $P_k(1)=1$, and let
+  $$F=105+186P_1+368P_2+182P_3+209P_4+45P_9.$$
+  Then $F(1)=1095$, and
+  $$F(t)=\frac1{128}\bigl(546975t^9-1158300t^7+810810t^5+117040t^4-149660t^3-29664t^2+3039t-80\bigr).$$
+
+  (a) $F(t)<0$ for $-\frac1{\sqrt2}\le t\le\frac12$.
+
+  (b) For $\frac1{\sqrt2}\le a\le1$ the number $g(a)=F(-a)$ satisfies
+  $$g(a)<270,\qquad g(a)<q_2(a)=1950a^2-2225a+599,\qquad g(a)<q_3(a)=1400a^2-1325a+238 .$$
+
+  (c) $q_2$ has a sum less than $270$ at each of the three pairs, and $q_3$ has a sum less than $270$ at each of the three triples, that are named in [[geo.packing.three-near-a-pole]] (c).
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.legendre
+  capability: read
+  reason: "Know the polynomials and their recursion."
+- atom: geo.packing.three-near-a-pole
+  capability: read
+  reason: "Know the three pairs and the three triples."

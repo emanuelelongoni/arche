@@ -1,0 +1,22 @@
+id: geo.packing.twelve-in-space
+kind: statement
+cluster: geo-packing
+status: draft
+title: "At most twelve balls touch one in space"
+gist: "Around a ball there is room for twelve of the same size, and a thirteenth does not fit, although much space is left."
+body: |-
+  (Schütte and van der Waerden) At most $12$ unit balls with disjoint interiors can touch a given unit ball in $\mathbb R^3$, if their interiors are also disjoint from the given ball. This number is attained.
+
+  Equivalently, at most $12$ points can lie on the unit sphere of $\mathbb R^3$ such that any two of them are seen from the centre under an angle of at least $60^\circ$.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: geo.packing.delsarte
+  reason: "In dimension eight the bound of Delsarte is the number itself. In space it is too large by one, and the points near the antipode need a second argument."
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: "Know balls with disjoint interiors."

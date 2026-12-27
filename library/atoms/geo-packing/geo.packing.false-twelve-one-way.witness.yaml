@@ -1,0 +1,29 @@
+id: geo.packing.false-twelve-one-way.witness
+kind: witness
+cluster: geo-packing
+status: draft
+title: "Twelve balls that do not touch each other"
+gist: "At the corners of an icosahedron the twelve balls have gaps between them, while in the pile of oranges each touches four others."
+body: |-
+  Let $\varphi=\frac{1+\sqrt5}2$, so $\varphi^2=\varphi+1$. The twelve vectors
+  $$(0,\pm1,\pm\varphi),\qquad(\pm1,\pm\varphi,0),\qquad(\pm\varphi,0,\pm1)$$
+  are the corners of an icosahedron. Each has the squared length $1+\varphi^2$. The scalar product of two different vectors of one of the three kinds is $\varphi^2-1=\varphi$, $1-\varphi^2=-\varphi$ or $-1-\varphi^2$, and that of two vectors of different kinds is $\pm\varphi$. So for the unit vectors the scalar products of different ones are at most
+  $$\frac\varphi{1+\varphi^2}=\frac1{\varphi^{-1}+\varphi}=\frac1{\sqrt5}<\frac12 .$$
+
+  The twelve unit vectors $\frac1{\sqrt2}(\pm1,\pm1,0)$, $\frac1{\sqrt2}(\pm1,0,\pm1)$, $\frac1{\sqrt2}(0,\pm1,\pm1)$ also have scalar products at most $\frac12$, and here $\frac12$ occurs, for instance for $\frac1{\sqrt2}(1,1,0)$ and $\frac1{\sqrt2}(1,0,1)$. An orthogonal map preserves scalar products. So it cannot carry one set onto the other.
+
+  *What is true*
+
+  There are even infinitely many arrangements that are not carried into each other. At the corners of the icosahedron all scalar products are less than $\frac12$. So each of the twelve balls can be rolled a little in any direction while the others stay.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+refutes: geo.packing.false-twelve-one-way
+requires:
+- atom: geo.packing.false-twelve-one-way
+  capability: read
+  reason: "Test the claim on two well-known solids."
+parts:
+- id: what-is-true
+  title: "What is true"

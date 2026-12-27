@@ -6,6 +6,8 @@ commission: the reading "what-rate-by-state-alone" of the inquiry "first-equatio
 checks: dev.ana.rates.travel-time.the-last-friday/checks/
 mathematics: dev.ana.rates.travel-time.the-last-friday/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: yes
 ---
 
 In 1960 three researchers at the University of Illinois published in *Science* [a day on which the number of people on Earth would approach infinity][^doomsday], if it went on growing as it had grown in the last two thousand years. It was Friday, 13 November 2026.
@@ -86,6 +88,8 @@ The last two. $\int_1^\infty s^{-1.1}\,ds = 10$, so the slightest power above $1
 
 ::drills when
 
+::live ana-rates/two-ends
+
 ## See the last day in the data
 
 If $x' = \tfrac1{200}x^2$, what does $\frac1x$ do? Its slope is $-\frac{x'}{x^2} = -\frac1{200}$. It is a straight line, and it goes down. The last day is the day on which this line reaches $0$.
@@ -96,6 +100,8 @@ This is a much better picture than the famous steep curve. Every fast growth loo
   One divided by the number of people in billions, from 1850 to 2023. The red line is the law. It meets the bottom in 2026.
 
 From 1850 to about 1990 [the points stay near the line][^reciprocal], and in the same series they do so from 1700 on. This is the astonishing part, and the law does not explain it. Then the points leave the line and turn away from the bottom. By these estimates the greatest yearly increase, about $93$ million people, was around 1990. Since then the increase has on the whole got smaller, though not in every year, while the number of people went on growing.
+
+::live ana-rates/announce
 
 So what does such a calculation say? *If the rate goes on growing like the square of the number*, then there is a last day. That sentence is true, and will always be. What failed is the "if", and it had failed long before the date.
 
@@ -134,6 +140,8 @@ Why can't a motion arrive at a zero $c$ of $f$? Near $c$ the speed is at most $L
 
 You see the same area at work, at the other end. Out to infinity it decides whether there is a last day. Up to a place of rest it decides whether one arrives.
 
+::live ana-rates/own-law
+
 :::atom ana.rates.false-arrive | Does one never arrive where the speed is $0$?
 Let $f$ be continuous, and let $x' = f(x)$ for all $t \ge 0$. If the rate is not $0$ at the beginning, then it is never $0$.
 :::
@@ -144,7 +152,7 @@ Remember the condition that is missing here. Does every bucket with a hole get e
 No, a bucket is empty after a few minutes. By Torricelli's law the water sinks at the rate $x' = -2\sqrt x$, in suitable units. The square root is infinitely steep at $0$, and the area $\int_0^1\frac{ds}{2\sqrt s} = 1$ is finite. So from the height $1$ it takes the time $1$, with $x = (1 - t)^2$ up to then. From then on $x = 0$. At the time $1$ both pieces have the slope $0$, so the law holds all the time.
 :::
 
-::live rules
+::live ana-rates/two-ends show=rest
 
 ::drills signs
 

@@ -6,6 +6,8 @@ commission: the reading "what-air-takes" of the inquiry "law-of-force" in docs/p
 checks: dev.phys.force.drag.four-against-one/checks/
 mathematics: dev.phys.force.drag.four-against-one/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Take five paper cases, the kind in which small cakes are baked. Put four of them into one another, so that they look like one, and hold the fifth beside them. Drop them together. The four win easily.
@@ -43,7 +45,7 @@ Four times the mass gives twice the final speed, because of the root. If the pus
 
 So this is what the strange heights are for. If the push goes with the square, the four sink twice as fast and have twice as far to go. Both should arrive together, or nearly so. If the push were in proportion to the speed, the four would sink four times as fast in the end. From great heights they would win by far. In a short fall the beginning counts as well, and we come to it below.
 
-::live cases
+::live phys-force/own-race
 
 ::drills final
 
@@ -53,7 +55,7 @@ So this is what the strange heights are for. If the push goes with the square, t
 
 ## What happens at the beginning
 
-On the bench the single case arrives a little earlier than the four, although the push goes with the square. You may have seen the same on your floor. Has the law failed? Before we say so, we have to take the beginning into account. In the first moment all cases fall alike, and the four take longer to come near their final speed. How much does that matter?
+Calculated with the square, the single case arrives a little earlier than the four. You may have seen the same on your floor. Has the law failed? Before we say so, we have to take the beginning into account. In the first moment all cases fall alike, and the four take longer to come near their final speed. How much does that matter?
 
 The weight $mg$ pulls down, the air pushes up with $kv^2$, and together they change the velocity:
 
@@ -102,6 +104,8 @@ His ball rolled down a groove, slowly, so the air mattered even less. But for a 
 :::
 
 So the question "may I neglect the air?" has a clear answer. Compare the height with $\ell$.
+
+::live phys-force/own-fall
 
 Now back to the race. Let the single case have the length $\ell$, the final speed $W$ and the time $\tau$. The four have $4\ell$, $2W$ and $2\tau$. After the first moments the ways are nearly $Wt - \ell\log2$ and $2Wt - 4\ell\log2$.
 

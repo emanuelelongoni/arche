@@ -6,6 +6,8 @@ commission: the reading "why-nearly-everything-swings" of the inquiry "first-equ
 checks: dev.ana.rates.swing.the-shadow-of-a-wheel/checks/
 mathematics: dev.ana.rates.swing.the-shadow-of-a-wheel/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Push down the corner of a parked car and let go. Tap a boat, a branch, a ruler that sticks out over the edge of the table. Each goes to and fro, for a while. Push a little, then twice as hard, and as long as the swings stay small, it swings about twice as far, but takes about as long as before. What do a car, a boat and a branch have in common?
@@ -59,6 +61,8 @@ Let $\omega = 2$. The weight starts at $p = 3$ with the velocity $v = 8$. How fa
 +++
 The arrow is $(3, 4)$, and its length is $5$. So it swings out to $5$ and to $-5$.
 :::
+
+::live ana-rates/wheel
 
 So there is a shadow for every beginning. Could another motion begin in the same way and go on differently? Here is a way to see that it can't. It is worth remembering, because it needs no formula for the solution.
 
@@ -116,6 +120,8 @@ Let $V$ have a continuous second derivative near $0$, with $V'(0) = 0$ and $V''(
 
 It is not obvious that a small error in the push gives a small error in the time, for a swing goes on for long. [The proof](/atom/ana.rates.small-swings) puts the motion between two springs. One is a little stiffer than the landscape near $0$ is anywhere, the other a little softer. The motion then comes through the middle later than the shadow for the stiff spring, and earlier than the one for the soft spring. Not only the first time, but each time.
 
+::live ana-rates/own-valley
+
 :::pause
 For keys on a thread of the length $l$ the angle $\theta$ to the vertical follows $\theta'' = -\frac gl\sin\theta$. What is $V$, and what is the time of small swings?
 +++
@@ -142,7 +148,7 @@ Here is a test, then, that you can do with your ears or your eyes. Let the swing
 
 Here *smooth* means that $V$ has a continuous second derivative. To compare two widths is not enough. In the landscape $x^4 - x^6$ there are a wide and a narrow swing that take equally long, and yet there is no parabola at the bottom.
 
-::live returns
+::live ana-rates/own-valley show=times
 
 ::drills valley
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-is-seen" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.symmetry.which-hand/checks/
 mathematics: dev.logic.sentences.symmetry.which-hand/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -81,6 +82,11 @@ Let $M$ be a structure. A subset $D$ of $M$ is *definable* if there is a formula
 
 In the natural numbers with their order $<$, the number $0$ is definable, by $\neg \, \exists y \; y < x$. So is $1$, as the number that comes next. And so on: each single number can be named, though the formulas get longer.
 
+:::aloud
+$\neg\,\exists y\;y<x$ | there is no y with y less than x
+$\lbrace i,-i\rbrace$ | the set of i and minus i
+:::
+
 A sign that is missing can sometimes be made from others. Take the real numbers with $+$ and $\cdot$, and nothing more. Is their order lost? No: $x \le y$ holds exactly if $\exists z \; y = x + z \cdot z$. The voice on the telephone may never have heard of an order, and you can explain it.
 
 And in the complex numbers the *set* $\lbrace i, -i \rbrace$ is definable, by $x \cdot x + 1 = 0$. One can point at the pair, but not at one of the two.
@@ -109,6 +115,8 @@ All of them: "the third house after the red one", "the second before it". A symm
 :::
 
 ::drills symmetry
+
+::live log-sentences/look-alike
 
 ## Is it always a symmetry?
 

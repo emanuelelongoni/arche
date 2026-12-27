@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Four tables
+  ask: 'Why is "if $A$, then $B$" true whenever $A$ is false?'
+  say: '"If $n$ is divisible by $4$, then $n$ is even" is true for every $n$, also for $6$ and for $5$. So the table must have a $1$ in these lines.
+    The sentence is a promise about the cases in which $A$ is true.'
+- part: Only one way to break a promise
+  ask: 'How does one deny "if $A$, then $B$", and which cards must one turn to test it?'
+  say: 'The denial is "$A$, and not $B$". One must look where it can be broken: at the cards that show $A$, and at those that show that $B$ is false.'
+- part: 'Turned round, and turned inside out'
+  ask: 'Which of these say the same as "if $A$, then $B$": "if $B$, then $A$", and "if not $B$, then not $A$"?'
+  say: 'Only the second, the contrapositive: both are false in the single case that $A$ is true and $B$ is false. The converse forbids another case.
+    For sets the first says that one lies in the other, and the converse turns this round.'
+- part: 'Can every table be said?'
+  ask: 'Somebody fills a table for $n\ge1$ variables with zeros and ones as they please. How does one find a formula for it, in two ways?'
+  say: 'Line by line: for each line with a $1$ a formula that is true only there, joined with "or"; and if there is none, $p\land\neg p$. Or by
+    halves: ask for one variable, find formulas for the two tables that are left, and join them as $(p\land A_1)\lor(\neg p\land A_0)$.'
+- part: 'How few signs are enough?'
+  ask: 'Why can one not say "not" with "and", "or" and "if" alone, and which single sign is enough for everything?'
+  say: 'These three make truth out of truth, so each formula with them is true when all its variables are, and "not $p$" is false there. "Not both" is
+    enough: with twice the same it says "not", and from "not" and "both" one gets all the others.'

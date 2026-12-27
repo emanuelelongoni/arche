@@ -5,6 +5,7 @@ status: draft
 commission: the reading "univalence" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.univalence.strokes-and-digits/checks/
 mathematics: dev.logic.objects.univalence.strokes-and-digits/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -15,6 +16,8 @@ A friend writes numbers with noughts and ones, as a computer does, and adds them
 $$\begin{aligned} (101 + 11) + 110 &= 1000 + 110 = 1110 , \\ 101 + (11 + 110) &= 101 + 1001 = 1110 . \end{aligned}$$
 
 The result is the same. But on the way everything was different, the numbers between and what had to be carried. Why should it always come out right?
+
+::live log-objects/strokes
 
 "But I have proved it," you say.
 
@@ -38,6 +41,11 @@ $A \simeq B$ is the type of all equivalences with these data. $A$ and $B$ are *e
 *Univalent.* The universe $\mathsf{U}$ is *univalent* if for all $A, B : \mathsf{U}$ this function
 $$\operatorname{eqv} : (A = B) \to (A \simeq B)$$
 is itself an equivalence.
+:::
+
+:::aloud
+$A\simeq B$ | A equivalent to B
+$\operatorname{eqv}(p)$ | e q v of p
 :::
 
 Let us take this one piece at a time. The first piece is the dictionary. (Why two functions $g$ and $h$? They agree anyhow, for $g \, b = g(f(h \, b)) = h \, b$. But if one asks for one function with both properties, there can be several proofs that the same $f$ is an equivalence, and the third piece would go wrong. With two there is essentially one, if functions with the same values are equal. We only quote this.)
@@ -102,6 +110,8 @@ After this one proof every theorem on strokes that speaks only of the type and i
 :::
 
 ::drills carry
+
+::live log-objects/carry-over
 
 ## Two ways from two to two
 

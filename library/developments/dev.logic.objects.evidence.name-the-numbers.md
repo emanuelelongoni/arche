@@ -5,6 +5,7 @@ status: draft
 commission: the reading "evidence" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.evidence.name-the-numbers/checks/
 mathematics: dev.logic.objects.evidence.name-the-numbers/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -35,6 +36,12 @@ Something with which you can get a proof of $B$ as soon as you have a proof of $
 :::
 
 So let us take a statement as the set of its proofs, or, as one says here, as a *type*, and its proofs as the elements of this type. $a : A$ is read "$a$ is an element of $A$", or "$a$ is a proof of $A$". Pairs, elements of one of two sets with a sign saying of which, and functions [we know](/read/dev.set.maps.by-parts.known-in-pieces) from sets. For each there is a way to make it and a way to use it:
+
+:::aloud
+$a : A$ | a in A, or: a proves A
+$\pi_1 p$ | pi one of p
+$\lambda x.\, t$ | lambda x, t
+:::
 
 :::atom logic.typed.types | Making and using
 | | made from | used by |
@@ -157,6 +164,8 @@ The third part refutes a hope that one easily has:
 It is false: $p \lor \neg p$ is true for both truth values, and has no intuitionistic proof.
 
 ::drills values
+
+::live log-objects/own-open-set
 
 ## The merchant
 

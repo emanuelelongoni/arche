@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A world of points
+  ask: 'How does one see that $0=1$ cannot be refuted with the rules for functions, pairs, equations, numbers and the empty type alone?'
+  say: 'In the world in which each type is empty or a single point all these rules hold. There $0=1$ is a point and $\mathbf{0}$ is empty, so there is
+    no function from one to the other. What can be written down with the rules has its place in this world.'
+- part: What was missing
+  ask: 'What does one need to tell two things apart, and why does a universe help?'
+  say: 'A family of types that is full over the one and empty over the other. A proof that the two are equal would carry the element to where nothing
+    can be. Such a family over the numbers is a recursion whose values are types, and for this one needs a type of types.'
+- part: One rule for all
+  ask: 'A type is given by its constructors. What is the rule for using its elements?'
+  say: 'To get an element of $C(t)$ for every $t$, give one for each constructor, that is, for the $t$ that it makes. For the recursive arguments one
+    may use what has been found for them already. For the numbers this is induction, for $A+B$ it is a proof by cases, and for the empty type nothing
+    has to be done.'
+- part: A list that knows its length
+  ask: 'Lists with their length in the type: what does one gain, and what does one pay?'
+  say: 'The question for the first element can be asked only where there is one. But a list of the type $L(0+n)$ is not simply one of the type $L(n)$.
+    That $0+n=n$ is a theorem, and the list has to be carried along its proof.'
+- part: 'What harm can there be in giving names?'
+  ask: 'Why must a constructor of $D$ not take a function from $D$ to $\mathbf{0}$, although it may take one from a finished type $K$ to $D$?'
+  say: 'A function out of $D$ has to answer for all elements of $D$, also for those that are made only with its help. From $c\,f:D$ for
+    $f:D\to\mathbf{0}$ one gets $w=\lambda x.\,(r\,x)\,x$, and $w\,(c\,w)$ is an element of $\mathbf{0}$. A function from $K$ only collects finished
+    elements.'

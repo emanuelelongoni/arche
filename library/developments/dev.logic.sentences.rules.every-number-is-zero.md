@@ -5,6 +5,7 @@ status: draft
 commission: the reading "rules" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.rules.every-number-is-zero/checks/
 mathematics: dev.logic.sentences.rules.every-number-is-zero/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -30,6 +31,11 @@ $$\Gamma \vdash \varphi$$
 
 for "from the assumptions $\Gamma$ one gets $\varphi$". Here $\Gamma$ is a finite set of formulas, which may be empty, and $\Gamma, \psi$ means that $\psi$ is assumed as well.
 
+:::aloud
+$\Gamma\vdash\varphi$ | from gamma, phi
+$\bot$ | bottom
+:::
+
 For each sign there are rules of two kinds. How does one *prove* a statement with this sign? And how does one *use* it, once one has it? You know all the answers, for they are what one says in a proof.
 
 | sign | to prove it | to use it |
@@ -54,6 +60,10 @@ Most of these need no comment. For "every" and "some" we have to be exact.
 *To use "some":* from $\Gamma \vdash \exists x \, \varphi$ and $\Gamma, \varphi \vdash \chi$ follows $\Gamma \vdash \chi$, if $x$ occurs free neither in $\chi$ nor in any assumption of $\Gamma$.
 
 If $\Gamma \vdash \varphi$ can be obtained in finitely many steps by the rules, $\varphi$ is called *derivable* from $\Gamma$.
+:::
+
+:::aloud
+$\varphi[t/x]$ | phi, with t for x
 :::
 
 [^caught]: $\varphi[t / x]$ arises from $\varphi$ if $t$ is put in place of each free $x$. What goes wrong if [a letter of $t$ is caught](/read/dev.logic.sentences.truth.square-is-two) by a quantifier has been seen: from "for each there is something else" one would get "there is something that is not itself".
@@ -103,6 +113,8 @@ In line 2 the letter $x$ is free on the left side. So the rule forbids this step
 What would happen without the condition? From line 2 one gets $x = 0 \to \forall x \; x = 0$, now without any assumption. Here $x$ really is arbitrary, so this holds for every $x$. Insert $0$ for the free $x$, and as $0 = 0$, every number is zero.
 
 ::drills arbitrary
+
+::live log-sentences/bookkeeping
 
 ## What the rules respect
 

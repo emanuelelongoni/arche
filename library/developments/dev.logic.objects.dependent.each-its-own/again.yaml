@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Each answer in its own type
+  ask: 'Statements are read as types. What are "for every $x$" and "there is an $x$"?'
+  say: '"For every $x$, $B(x)$" is the type of functions $f$ with $f\,a$ in $B(a)$ for each $a$: each answer lies in its own type. "There is" is the
+    type of pairs of an example $a$ and a proof of $B(a)$. Induction is recursion with values in such types.'
+- part: A proof that can be run
+  ask: 'What does one have who has proved in this way that for every number there is a larger prime?'
+  say: 'A program: fed with $n$, it returns a prime number larger than $n$ and proofs that it is one. In Euclid''s proof it is the smallest divisor of
+    $1\cdot2\cdots n+1$ that is larger than $1$. It need not be the next prime, for this was not promised.'
+- part: Moving things about
+  ask: 'Why does "for every $x$ there is a $y$" here give a function that chooses $y$, without any axiom?'
+  say: 'Because the assumption has become stronger. Its proof is a function that hands over for each $x$ a pair of a $y$ and a proof. One only
+    separates the first members from the second. The choice was made when this function was made.'
+- part: An answer for each
+  ask: 'Each sequence of noughts and ones consists of noughts only or has a $1$. Why is there no machine that finds out which, if it may read only
+    finitely many members before it answers?'
+  say: 'Feed it with noughts only. If it answers rightly, it does so after some first $N$ members. A sequence with a $1$ at a later place looks the
+    same to it, so it gives the same answer, and this is wrong. That each is on one side is one claim, and that the side can be found is another.'

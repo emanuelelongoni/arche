@@ -5,6 +5,7 @@ status: draft
 commission: the reading "language" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.truth.square-is-two/checks/
 mathematics: dev.logic.sentences.truth.square-is-two/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -30,6 +31,11 @@ Let us write the sentence in signs:
 $$\exists y \; y \cdot y = 1 + 1 .$$
 
 It is read "there is a $y$ with $y \cdot y = 1 + 1$". What is allowed in such a row of signs?
+
+:::aloud
+$\varphi\land\psi$ | phi and psi
+$\varphi\to\psi$ | if phi, then psi
+:::
 
 :::atom logic.sentences.language | A language
 A *language* consists of *function symbols* and *relation symbols*, each with a number of places. A function symbol without places is called a *constant*. Besides there are *variables* $x, y, z, \dots$
@@ -99,9 +105,15 @@ With two hours $1 + 1$ has the value $0$, and $0 \cdot 0 = 0$. So it is true. Th
 
 The same sentence, and three clocks: true, false, true. If a sentence $\varphi$ is true in $M$, one writes $M \models \varphi$, and says that $M$ is a *model* of $\varphi$. So
 
+:::aloud
+$M\models\varphi$ | M is a model of phi
+:::
+
 $$\mathbb{R} \models \exists y \; y \cdot y = 1 + 1 , \qquad \text{but not} \qquad \mathbb{Q} \models \exists y \; y \cdot y = 1 + 1 .$$
 
 ::drills worlds
+
+::live log-sentences/own-clock
 
 ## Has this said anything at all?
 
@@ -143,6 +155,10 @@ If $\forall x \, \varphi$ is true in $M$ for every assignment, then $\varphi[t /
 
 It seems to be nothing but common sense. If something holds for all elements, it holds for the element that $t$ names. But let $M$ have the two elements $0$ and $1$, and let $\varphi$ be $\exists y \; \neg \, y = x$, "there is something other than $x$". Then $\forall x \, \varphi$ is true. Now insert the term $y$.
 
+:::aloud
+$\varphi[t/x]$ | phi, with t for x
+:::
+
 :::pause
 What is $\varphi[y / x]$, and is it true?
 +++
@@ -164,6 +180,8 @@ Let $\varphi$ be a formula, $x$ a variable and $t$ a term. Suppose that no free 
 So one may do either of two things: *insert the name, or give the thing.* The proof goes the same way as the last one, through terms, simplest formulas, tables and quantifiers. Again only the quantifier is of interest. If $x$ does not occur free in the formula, nothing is replaced, and by the last theorem it does not matter what $x$ is given. So let $\varphi$ be $\forall y \, \psi$, where $y$ is not $x$, and let $x$ occur free in it. The definition gives $y$ one element $m$ after the other. We need that the value of $t$ does not change by this, for on the other side $x$ was given the value that $t$ had *before*. It does not change if $y$ does not occur in $t$. This is just the condition.
 
 ::drills insert
+
+::live log-sentences/caught
 
 ## A better question
 

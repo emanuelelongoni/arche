@@ -5,6 +5,7 @@ status: draft
 commission: the reading "quantifiers" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.quantifiers.always-awake/checks/
 mathematics: dev.logic.sentences.quantifiers.always-awake/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -33,6 +34,11 @@ $$\forall y \, \exists x \; W(x, y) \qquad \text{and} \qquad \exists x \, \foral
 
 The first says: *in each column there is a full circle.* The second: *there is a row in which all circles are full.* Now look at the table. The first is true and the second is false.
 
+:::aloud
+$\forall y\,\exists x\;W(x,y)$ | for every y there is an x with W of x y
+$\exists x\,\forall y\;W(x,y)$ | there is an x such that for every y, W of x y
+:::
+
 :::pause
 Exchange the letters: what do $\forall x \, \exists y \; W(x, y)$ and $\exists y \, \forall x \; W(x, y)$ say about the table, and are they true for our four?
 +++
@@ -42,6 +48,8 @@ The first says that in each row there is a full circle: everybody is awake at so
 And two quantifiers of the same kind? $\forall x \, \forall y$ and $\forall y \, \forall x$ both say that the whole table is full, and $\exists x \, \exists y$ and $\exists y \, \exists x$ that there is at least one full circle. There the order does not matter. All that is interesting happens where "every" and "some" meet.
 
 ::drills tables
+
+::live log-sentences/watch
 
 ## One direction
 
@@ -165,6 +173,8 @@ If the sentence is denied, each $\forall$ becomes $\exists$ and each $\exists$ b
 :::
 
 ::drills play
+
+::live log-sentences/watch show=game
 
 So the laws of denial say something about these games, which end after finitely many moves: *either the believer can make sure to win, or the doubter can.* For if the sentence is false, its denial is true, and there the doubter sits in the believer's seat. It is the same when two players take turns to remove one, two or three of [twenty-one matches](/read/dev.set.numbers.least.nobody-in-the-middle), and the last match wins. One of the two can make sure to win, whatever the other one does, and this is a statement with many quantifiers: *there is* a move of mine, such that *for every* move of yours *there is* a move of mine …
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "constructors" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.constructors.a-world-of-points/checks/
 mathematics: dev.logic.objects.constructors.a-world-of-points/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -86,6 +87,12 @@ Let $\mathsf{U}$ be a universe that contains $\mathbf{0}$ and $\mathbf{1}$. Then
 4. $(s(m) = s(n)) \to (m = n)$, for all numbers $m$ and $n$.
 :::
 
+:::aloud
+$(\mathsf{tt}=\mathsf{ff})\to\mathbf{0}$ | t t equals f f, arrow zero
+$\operatorname{inl}a$ | in left of a
+$\operatorname{inr}b$ | in right of b
+:::
+
 For the first three the same proof works, with a family that is $\mathbf{1}$ over the first thing and $\mathbf{0}$ over the second.
 
 :::pause
@@ -107,6 +114,8 @@ For $s(m)$ and $s(n)$ it asks about $m$ and $n$ first. If the answer is a proof 
 :::
 
 ::drills apart
+
+::live log-objects/own-family
 
 ## One rule for all
 
@@ -159,6 +168,8 @@ For a *leaf*: one leaf and no fork. For a *fork* with the branches $f(\mathsf{tt
 
 (In the same way one sees that in a knock-out tournament with $k$ players there are always ${k - 1}$ games, however it is drawn up, if after each game the loser goes home and the winner plays on.)
 :::
+
+::live log-objects/own-recursion
 
 ## A list that knows its length
 

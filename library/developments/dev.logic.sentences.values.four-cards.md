@@ -5,6 +5,7 @@ status: draft
 commission: the reading "true-or-false" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.values.four-cards/checks/
 mathematics: dev.logic.sentences.values.four-cards/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,6 +45,12 @@ If every variable has one of the values $1$ and $0$, every formula has a value t
 In $A \land B \land C$ and in $A \lor B \lor C$ the brackets may be left out, because both ways to put them give the same values.
 
 Two formulas are *equivalent*, written $A \equiv B$, if they have the same value whatever the values of the variables are.
+:::
+
+:::aloud
+$p\to q$ | if p, then q
+$\neg p$ | not p
+$A\equiv B$ | A is equivalent to B
 :::
 
 The column of "and" is no surprise. In the column of "or" somebody has decided something: $A \lor B$ is true also if both parts are true. In everyday speech "or" sometimes excludes this case. In mathematics it never does, unless one adds "but not both".
@@ -93,6 +100,8 @@ Many seem to turn the cards that the sentence *mentions*. Those that matter are 
 :::
 
 ::drills cards
+
+::live log-sentences/own-claim
 
 ## Turned round, and turned inside out
 
@@ -182,6 +191,8 @@ In general the second proof asks one question after another. Each course of answ
 
 ::drills tables
 
+::live log-sentences/ask-first
+
 ## How few signs are enough?
 
 We can say everything with $\neg$, $\land$ and $\lor$. The sign $\to$ is a convenience. But $\lor$ is one too. By De Morgan
@@ -199,6 +210,10 @@ Here it is not enough to try formulas one after another, for there are infinitel
 :::
 
 So none of these three can do it alone. But remember the wrong cards. They were the right ones for the sentence "not both". Write $p \mid q$ for it, so that $p \mid q$ is false only if $p$ and $q$ are both true. What does $p \mid p$ say? *Not both $p$ and $p$*, and this is simply $\neg p$. The sign has "not" in it, and it has a trace of "and" in it. The problem "One sign is enough" at the end finishes the thought: **every table, with one variable or more, is the table of a formula with this one sign.** All that can be said with "and", "or", "if" and "not" can be said with "not both".
+
+:::aloud
+$p\mid q$ | p stroke q
+:::
 
 So the answer to our question is short. In mathematics, definitions aside, each of the little words means a table, and nothing else. And a single table is enough, though it belongs to none of the four words. It is the table of "not both", the sentence for which the wrong cards would have been the right ones.
 

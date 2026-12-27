@@ -5,6 +5,7 @@ status: draft
 commission: the reading "universes" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.universes.bound-into-itself/checks/
 mathematics: dev.logic.objects.universes.bound-into-itself/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -29,6 +30,11 @@ And there are elements for $\mathbf{0}$, $\mathbf{1}$, $\mathbf{2}$, $\mathsf{N}
 :::
 
 One may think of $a$ as a *name*, and of $\operatorname{El}(a)$, "the elements of $a$", as the type with this name. (Functions $A \to B$ and pairs $A \times B$ are the cases of $\prod$ and $\sum$ in which $B(x)$ is always $B$.) Mostly one writes the name and the type in the same way, and so shall we, as long as nothing depends on it.
+
+:::aloud
+$\operatorname{El}(a)$ | the elements of a
+$a : \mathsf{U}$ | a in U
+:::
 
 With a universe, two things become possible. A family over $A$ of types in $\mathsf{U}$ is now simply a function $A \to \mathsf{U}$, and one can define it by recursion. And one can speak of *all* types in $\mathsf{U}$ at once. What is, for example, an element of
 $$\sum_{A : \mathsf{U}} (A \times A \to A) \; ?$$
@@ -85,6 +91,8 @@ Prove it. Which tree do you look at?
 +++
 At $R = \operatorname{node}(t, i)$, the book of all books. Every tree $x$ is a branch of $R$: take $e = j \, x$, then $i(e) = x$. But $R$ is a tree too. So $R$ is a branch of $R$. And no tree is a branch of itself. This gives an element of $\mathbf{0}$.
 :::
+
+::live log-objects/bookbinder
 
 And now the type of all types? Suppose that $\mathsf{U}$ had a name in $\mathsf{U}$. The type $T$ is formed from $\mathsf{U}$ and the types $\operatorname{El}(a)$, which would all have names, and $\mathsf{U}$ is closed under forming types of trees. So $T$ would have a name in $\mathsf{U}$, too. This is impossible. *There is no type of all types. Every universe leaves out at least itself.*
 

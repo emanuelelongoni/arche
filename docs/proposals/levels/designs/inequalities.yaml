@@ -1,0 +1,111 @@
+title: Reasons for a no, and best values
+question: When does a system of linear inequalities have a solution?
+answer: >-
+  Exactly if one cannot derive a contradiction from it by adding. If finitely many linear inequalities over the real numbers have no common solution, one can multiply them by numbers that are not negative and add them, and what comes out is $0\le-1$. So both answers have a short proof: a solution, or a list of multipliers. The same theorem says when a value is the best one. The multipliers prove that nothing larger is possible.
+belongs: >-
+  A reading belongs if it is about finitely many linear inequalities over the real or the rational numbers and about the multipliers that prove something with them. Walls between general convex sets belong with positive-weights, and the corners and faces of what the inequalities cut out belong with polytopes.
+readings:
+  - id: what-certifies-there-none
+    question: What certifies that there is none?
+    role: spine
+    answer: >-
+      Multipliers that are not negative. If one multiplies the inequalities $Ax\le b$ by them and adds, all unknowns disappear, and a negative number is left on the right. For a system without a solution there are always such multipliers. One finds them by getting rid of one unknown after the other. In the form with $Ax=b$ and $x\ge0$ the theorem says that a vector outside a cone can be separated from it by a plane.
+    opening: >-
+      Three conditions, $x+2y\le4$, $x\ge y+3$ and $y\ge1$. Any two of them can be satisfied together. All three cannot. How do you convince somebody who does not want to search?
+    able:
+      - find multipliers that show that a system of linear inequalities has no solution
+      - get rid of one unknown, and read the multipliers from the calculation
+      - translate between inequalities and a vector outside a cone
+      - say what changes when only whole numbers are allowed
+    needs:
+      elimination/no-solution: For equations a combination of the rows shows that there is no solution.
+      positive-weights/when-does-wall-fit: A wall between a closed convex set and a point outside.
+    helps:
+      dual/what-subspace-become-among-measurements: A combination of the equations is a measurement that vanishes on all columns.
+    atoms: [geo.convex.infeasible, geo.convex.farkas, geo.convex.cone-closed]
+    shows:
+      proofs: [geo.convex.infeasible.proof, geo.convex.farkas.proof-by-separation, geo.convex.farkas.proof-by-elimination, geo.convex.cone-closed.proof]
+      compares: [geo.convex.farkas.comparison]
+    leads:
+      inequalities/what-best-value-linear-function: That nothing better exists is a statement that some system has no solution. So it too has multipliers as a proof.
+      lattice-points/what-volume-force: With whole numbers the theorem fails. There one needs other reasons, for example a volume.
+      proof-objects/evidence: A derivation is an object that somebody else can check line by line. Here it is a list of numbers.
+    note: >-
+      Begin with equations, where any multipliers will do and the reason is known. The new thing is only that a multiplier for an inequality must not be negative. The elimination is shown on the opening, then once in general. The number of inequalities can grow very fast, so say that this is a proof and seldom a good method. The two proofs of the lemma of Farkas get a map. In the proof by separation the delicate step is that the cone is closed; show why a cone with infinitely many generators need not be. The refuted hope: over the whole numbers $2x\le1$, $-2x\le-1$ has no solution and no such proof. A betting example: either prices come from weights, or somebody can win without a risk.
+
+  - id: what-best-value-linear-function
+    question: What is the best value of a linear function?
+    role: spine
+    answer: >-
+      Every choice $y\ge0$ with $A^{\mathsf T}y\ge c$ proves an upper bound $b\cdot y$ for $c\cdot x$ on the set of the $x\ge0$ with $Ax\le b$. If this set is not empty and the values are bounded above, the best value is reached, the least bound is reached too, and they are equal. So a best solution comes with a proof that it is one. Then each multiplier that is not zero belongs to an inequality in which there is equality.
+    opening: >-
+      Somebody bakes $x$ trays of bread and $y$ trays of cake, with $x+y\le4$ and $x+3y\le6$, and earns $3x+5y$. They claim that $14$ is the best possible. One line proves it: twice the first condition plus the second.
+    able:
+      - prove an upper bound for a linear function by adding conditions
+      - write down the other problem, and explain what its unknowns mean as prices
+      - find a best solution and its proof together, by looking where equality must hold
+      - say what can happen if there is no solution or no bound
+    needs:
+      inequalities/what-certifies-there-none: Multipliers for a system without a solution.
+    helps:
+      dual/what-map-becomes-among-measurements: The other problem has the transposed matrix.
+    atoms: [geo.convex.duality]
+    shows:
+      proofs: [geo.convex.duality.proof]
+    leaves:
+      ana.optimisation.simplex: The method that walks from corner to corner. The page mentions in the margin that its last step shows the multipliers.
+      ana.optimisation.ellipsoid: A method whose number of steps can be bounded. It needs volumes, and belongs beside the methods of optimisation.
+    leads:
+      inequalities/what-game-worth: If two sides choose secretly, each has a linear problem of its own, and these are the two problems of the theorem.
+      network/why-largest-flow-smallest-cut: The largest flow is a best value, and a cut is a proof that no more can flow.
+      polytopes/corners-or-walls: If the set of solutions is bounded and not empty, a best value is reached at a corner.
+    note: >-
+      The prices are the answer to what an hour of the oven is worth. Keep the letters of the entry. The proof reads the contradiction as a better solution, and the case in which the last multiplier is zero is the one that writers forget. Show that both problems can be without a solution. The claim on equality is short and must be stated with both directions. With whole numbers a gap can remain: $2x\le1$, $x\ge0$, largest $x$.
+
+  - id: what-game-worth
+    question: What is a game worth?
+    role: tangent
+    answer: >-
+      In a game with finitely many choices on each side, in which one side wins what the other loses, there is a number $v$ such that the first side can secure at least $v$ on average and the second can prevent more. For this both must choose by chance, with the right weights. If both had to choose openly and without chance, there would in general be a gap between the two.
+    opening: >-
+      You hide a coin in one hand, and I guess. If it is in the left hand and I find it, I win $2$. If it is in the right hand and I find it, I win $1$. If I guess wrongly, I win nothing. What would you pay me to play, and how should you hide the coin?
+    able:
+      - compute the value of a small game and the weights of both sides
+      - prove a value by giving one mixed choice for each side
+      - explain why the order of choosing matters without chance and does not matter with it
+    needs:
+      inequalities/what-best-value-linear-function: The best value and the best bound agree.
+    atoms: [geo.convex.minimax]
+    shows:
+      proofs: [geo.convex.minimax.proof-by-duality]
+      compares: [geo.convex.minimax.comparison]
+    leads:
+      together-c/what-stable-bargain: If more than two sides play, they can join forces. Then one asks for a division of the gain that no group wants to leave, and again multipliers decide whether there is one.
+    note: >-
+      For the coin the hider takes the left hand with probability one third, and the value is two thirds. The proof by duality needs that all entries are positive, and adding one number to all entries changes nothing but the value.
+
+  - id: how-often-best-value-certified
+    question: How often is a best value certified by a wall?
+    role: bridge
+    joins: [helly, network, matching-c, banach, together-c]
+    answer: >-
+      Again and again, and with the same picture. What is possible forms a convex set. If something is not in it, a wall lies between, and the wall is a list of numbers that can be checked. For a flow it is a cut, for a matching a set with too few partners, for a division of a gain a timetable of groups that would gain more. In infinite dimension the wall needs one more condition on the sets.
+    opening: >-
+      Five people want five different jobs, and it cannot be done. The shortest explanation names three of them who together know only two jobs. For a pipe network the shortest explanation is a cut. Are these explanations of one kind?
+    able:
+      - say in a given problem what the convex set, the point outside and the wall are
+      - read the condition for a matching or a flow from the theorem on multipliers
+      - explain what must be added when the numbers in the answer shall be whole
+    needs:
+      inequalities/what-certifies-there-none: Multipliers as a reason for a no.
+      inequalities/what-best-value-linear-function: A best value and its proof.
+      matching-c/what-prevents-matching: The condition for a matching.
+      network/why-largest-flow-smallest-cut: Flows and cuts.
+      together-c/what-stable-bargain: The core of a game with many players.
+    atoms: [geo.convex.separation, comb.order.max-flow, comb.order.hall, ana.duality.separation, comb.cooperation.core]
+    shows:
+      proofs: [comb.cooperation.core.proof]
+    leads:
+      banach/there-enough-continuous-linear-measurements: In infinite dimension the same walls show that there are enough continuous linear functions.
+    note: >-
+      Not to be written before the readings on matchings, flows and bargains. The multipliers for flows and matchings can be taken to be whole numbers, and this does not follow from the theorem on inequalities. It is a property of these matrices, and the page must say where it comes from.

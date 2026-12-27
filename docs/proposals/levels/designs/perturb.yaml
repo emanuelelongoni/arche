@@ -1,0 +1,139 @@
+title: When a matrix is moved
+question: How far can eigenvalues move when a matrix moves?
+answer: >-
+  For a real symmetric or complex Hermitian matrix, no further than the push. Number the eigenvalues from the largest to the smallest. If $B$ is added, the eigenvalue with each number changes by at least the smallest and at most the largest eigenvalue of $B$. The reason is that each eigenvalue is a largest value among smallest values, and in this description no eigenvector occurs. So one can estimate the eigenvalues of a part, of a sum, and of a matrix of which only the diagonal is known.
+  For other matrices this fails: a change of $10^{-16}$ in one entry can move eigenvalues by $0.1$. But discs around the diagonal entries still say where all eigenvalues lie.
+belongs: >-
+  A reading belongs if it says something about the eigenvalues of a matrix without calculating them: from a part, from a neighbour, from the diagonal or from the size of the entries. The existence of perpendicular eigenvectors belongs with spectral, and methods that calculate eigenvalues belong with numerics.
+readings:
+  - id: how-extremal-principle-find-eigenvalue
+    question: How does an extremal principle find an eigenvalue?
+    role: spine
+    answer: >-
+      The largest eigenvalue of a self-adjoint operator is the largest value of $\langle Tu,u\rangle$ on unit vectors. For the $k$-th one lets a subspace of dimension $k$ be chosen as well as possible, and takes the least value on it. The reason is a count of dimensions: every subspace of dimension $k$ meets the span of the last $n-k+1$ eigenvectors in more than zero. So if one row and the column with the same number are removed, each eigenvalue of the rest lies between two neighbours of the old list.
+    opening: >-
+      An ellipsoid has the half-axes $3$, $2$ and $1$. A plane through its centre cuts it in an ellipse. However one holds the knife, the longer half-axis of the cut is at least $2$, and the shorter one is at most $2$. Who has told the knife about the middle axis?
+    able:
+      - find a lower bound for the $k$-th eigenvalue from one well chosen subspace of dimension $k$
+      - prove the principle with two subspaces that must meet
+      - say what the eigenvalues of a symmetric matrix can be when one row and one column have been removed
+      - decide which cuts of an ellipsoid are circles
+    needs:
+      spectral/why-has-symmetric-matrix-orthonormal: A self-adjoint operator has an orthonormal basis of eigenvectors, and its largest eigenvalue is the largest value on unit vectors.
+      dimension/how-two-subspaces-meet: Two subspaces whose dimensions add up to more than the dimension of the space share a vector other than zero.
+    helps:
+      quadratic/what-signs-real-form-mean: The same count of dimensions shows there that the number of plus signs does not depend on the way.
+    atoms: [lin.spectral.courant-fischer, lin.spectral.interlacing]
+    shows:
+      proofs: [lin.spectral.courant-fischer.proof, lin.spectral.interlacing.proof]
+    leads:
+      perturb/how-far-can-each-move: The principle names no eigenvector. So one can compare two operators whose eigenvectors have nothing to do with each other.
+      spectra/how-well-graph-connected: A graph gives a symmetric matrix. One subspace on which its form is large proves that several eigenvalues are large, without calculating them.
+      conserved/how-coupled-things-oscillate: Equal masses joined by springs move in tones whose squared frequencies are the eigenvalues of a symmetric matrix. If one mass is held, a row and a column go, and the new tones lie between the old ones.
+    note: >-
+      Take the form $q(x,y,z)=\frac{x^2}9+\frac{y^2}4+z^2$. At distance $r$ from the centre in the direction of the unit vector $u$ the surface has $r^{-2}=q(u)$, so a long half-axis belongs to a small eigenvalue. Say this early, for otherwise largest and smallest are exchanged in the head. The page needs the principle also in the second form, a smallest value among largest ones, which is the first form for $-T$. The wrong turn: one hopes that the second eigenvalue is the largest value on vectors perpendicular to the first eigenvector. This is true, but one must know that eigenvector, and for a second operator it is another one. In the last problem all lists that lie between are shown to occur, for different eigenvalues.
+
+  - id: how-far-can-each-move
+    question: How far can each eigenvalue move?
+    role: spine
+    answer: >-
+      Let $A$ and $B$ be Hermitian matrices of the same size, and number the eigenvalues from the largest to the smallest. Then the $k$-th eigenvalue of $A+B$ differs from the $k$-th of $A$ by at least the smallest and at most the largest eigenvalue of $B$. So if no eigenvalue of $B$ is negative, none goes down. If all entries change by at most $\varepsilon$, no eigenvalue moves by more than $n\varepsilon$. Without the symmetry nothing like this holds.
+    opening: >-
+      One symmetric matrix has the eigenvalues $3$ and $1$, another one $1$ and $-1$. What are the eigenvalues of their sum? The question has no answer: $4$ and $0$ are possible, and so are $2$ and $2$. What is possible?
+    able:
+      - bound the eigenvalues of a sum of two symmetric matrices from the two lists
+      - prove the bound from the extremal principle, and say where the symmetry is used
+      - give a small change of a matrix that is not symmetric and moves its eigenvalues far
+      - predict how eigenvalues move when $vv^*$ is added
+    needs:
+      perturb/how-extremal-principle-find-eigenvalue: The $k$-th eigenvalue is a largest value among smallest ones.
+      annihilate/what-powers-nilpotent-matrix-show: The matrix with ones beside the diagonal, whose powers end in zero.
+    atoms: [lin.inequalities.weyl]
+    shows:
+      proofs: [lin.inequalities.weyl.proof]
+      examples: [lin.numeric.false-eigenvalues.witness]
+      refutes: [lin.numeric.false-eigenvalues]
+    leads:
+      perturb/which-diagonals-can-symmetric-matrix: The sum of the $k$ largest eigenvalues is again a largest value. It bounds sums of diagonal entries.
+      numerics/how-can-eigenvalues-found-at: A computer rounds at every step. For symmetric matrices this moves the eigenvalues only a little.
+      svd/how-well-can-matrix-compressed: Singular values are square roots of eigenvalues of a symmetric matrix, and they too move no further than the change, measured in the operator norm.
+    note: >-
+      For size two everything can be calculated: turn $B$ by the angle $\varphi$ against $A$, and the eigenvalues of the sum in the opening are $2\pm2|\cos\varphi|$. The larger one runs through all numbers from $2$ to $4$. The proof has one line: on every subspace the smallest value rises by at most the largest eigenvalue of $B$. The more general inequality, with two numbers $i$ and $j$, needs three subspaces that meet, and it contains the first one again, so the page has a map of the two proofs. The wrong turn is to follow an eigenvector: when two eigenvalues come near to each other, the eigenvectors turn quickly, and one follows the number and not the vector. For the counterexample take sixteen basis vectors, each sent to the one before it, and join the ends by $10^{-16}$.
+
+  - id: which-diagonals-can-symmetric-matrix
+    question: Which diagonals can a symmetric matrix have?
+    role: spine
+    answer: >-
+      Exactly those with the right sum in which, for each $k$, the $k$ largest entries together are at most the sum of the $k$ largest eigenvalues. That this is necessary comes from an extremal principle for sums. That it is enough comes from rotations in two coordinates: each lets two diagonal entries come nearer to each other, with the same sum. For size three the possible diagonals fill a hexagon with the six orders of the eigenvalues as corners, if these are different.
+    opening: >-
+      A real symmetric matrix has the eigenvalues $6$, $2$ and $1$. Can it have $3,3,3$ on its diagonal? And $5,3,1$? And $4\frac12,4\frac12,0$? All three have the right sum.
+    able:
+      - decide whether a list is the diagonal of a symmetric matrix with given eigenvalues
+      - build such a matrix with rotations in two coordinates
+      - prove that the $k$ largest diagonal entries are together at most the sum of the $k$ largest eigenvalues
+      - compare sums of a convex function over the diagonal and over the eigenvalues
+    needs:
+      perturb/how-extremal-principle-find-eigenvalue: An eigenvalue as an extreme value, and a value on a unit vector as an average of eigenvalues.
+      spectral/why-has-symmetric-matrix-orthonormal: Orthonormal eigenvectors.
+      positive-weights/what-lies-between: Averages with weights that are not negative, and the convex hull of points.
+    atoms: [lin.inequalities.ky-fan, lin.inequalities.majorisation, lin.inequalities.schur-horn, lin.inequalities.trace]
+    shows:
+      proofs: [lin.inequalities.ky-fan.proof, lin.inequalities.schur-horn.proof, lin.inequalities.majorisation.proof]
+    leaves:
+      lin.inequalities.hoffman-wielandt: The same comparison of two matrices for normal matrices, where the eigenvalues must be paired in a suitable way. The page has the symmetric case as a problem, with a shorter proof.
+    leads:
+      polytopes/corners-or-walls: 'The hexagon is a polytope whose corners are the orders of a list. For $n$ different eigenvalues it has $n!$ corners.'
+      entropy/how-uncertainty-measured: Sharing more evenly raises the entropy, and the reason is the same inequality for a convex function.
+      perturb/where-must-eigenvalues-lie: Here one knows the eigenvalues and asks for the diagonal. The other way round one knows the entries and asks where the eigenvalues are.
+    note: >-
+      The matrix of the numbers $|u_{ij}|^2$ has rows and columns with the sum one. So the diagonal is an average of the eigenvalues, but not an arbitrary one. The wrong turn is that each entry only has to lie between the smallest and the largest eigenvalue. For size three, with the right sum, this is indeed enough. For size four it is not: the eigenvalues $6,3,2,1$ do not allow the diagonal $5,5,1,1$, because two entries together may be at most $9$. Work the route from $6,2,1$ over $5,3,1$ to $3,3,3$ in full. The picture is the hexagon in the plane of all lists with the sum nine.
+
+  - id: where-must-eigenvalues-lie
+    question: Where must the eigenvalues lie?
+    role: spine
+    answer: >-
+      Draw around each diagonal entry a disc in the complex plane whose radius is the sum of the sizes of the other entries in its row. Every eigenvalue lies in at least one of the discs. The reason is a look at the largest coordinate of an eigenvector. A disc need not contain an eigenvalue. For a real symmetric matrix, if some discs lie apart from the rest, they hold as many eigenvalues as there are discs, counted with multiplicity.
+    opening: >-
+      Is this matrix invertible? Its diagonal is $10,-7,6$, and all other entries are small. One sees the answer without a determinant: a vector that is sent to zero would have a largest coordinate, and in this row nothing can cancel it.
+    able:
+      - draw the discs of a matrix and say what they prove and what they do not prove
+      - prove that a matrix with a dominant diagonal is invertible
+      - make the discs smaller by stretching the coordinates
+      - bound the roots of a polynomial with a matrix
+    needs:
+      invariant/which-lines-map-keep: An eigenvalue is a number for which $A-\lambda$ is not invertible.
+      perturb/how-far-can-each-move: The eigenvalues of a symmetric matrix move without a jump.
+      annihilate/when-one-vector-carry-whole: The companion matrix of a polynomial.
+    atoms: [lin.positive.dominant, lin.positive.gershgorin]
+    shows:
+      proofs: [lin.positive.dominant.proof, lin.positive.gershgorin.proof]
+    leads:
+      numerics/without-touching-matrix: If the diagonal dominates, one can solve the equations by repeating a simple step, and every start leads to the solution.
+      positive-matrices/when-chain-settle: In the matrix of a chain each row has the sum one and no entry is negative. So all eigenvalues lie in the unit disc.
+      exponential/what-powers-matrix-long-run: The discs can show that all powers tend to zero without calculating an eigenvalue.
+    note: >-
+      The refuted hope is that each disc holds an eigenvalue. For the rows $(0,1)$ and $(4,0)$ the eigenvalues are $2$ and $-2$, and the disc of radius one around zero is empty. With coordinates stretched by $1$ and $2$ both radii become $2$, and the discs touch both eigenvalues. The counting statement is proved for real symmetric matrices only, with the eigenvalues of $D+t(A-D)$, which move without a jump by the reading before. For other matrices it is true too, but the page does not prove it, so it does not say it. Close with x.lin.positive.root-bound.
+
+  - id: what-values-form-any-matrix
+    question: Which values does a matrix take on unit vectors?
+    role: tangent
+    answer: >-
+      For a complex matrix $A$ the numbers $\langle v,Av\rangle$ with unit vectors $v$ form a convex compact set that contains all eigenvalues. For size two it is the shadow of a sphere, an ellipse with its interior, or a segment, or a point. For a normal matrix it is the convex hull of the eigenvalues, and so it tells nothing new. For other matrices it can be larger.
+    opening: >-
+      The matrix with a single entry $2$ above the diagonal has only the eigenvalue zero. But on unit vectors its form takes every value in a whole disc. What is the shape of the set of values, for any matrix?
+    able:
+      - find the set of values for a normal matrix from its eigenvalues
+      - explain why the set is convex, with the sphere whose points are the lines of the complex plane of dimension two
+      - read from the set that all eigenvalues have a negative real part
+    needs:
+      perturb/how-extremal-principle-find-eigenvalue: Values on unit vectors as averages of eigenvalues, for self-adjoint operators.
+      spectral/which-complex-operators-have-orthonormal: Normal operators.
+      positive-weights/what-lies-between: Convex sets.
+    atoms: [lin.inequalities.numerical-range]
+    shows:
+      proofs: [lin.inequalities.numerical-range.proof]
+    leads:
+      entangled/what-entanglement: The lines of the complex plane of dimension two are the points of a sphere. The same sphere describes the states of a quantum system with two levels.
+      exponential/what-powers-matrix-long-run: If the set lies to the left of the imaginary axis, no solution of $x'=Ax$ ever grows, not even for a short time.
+    note: >-
+      Not needed on the spine. Over the real numbers the real symmetric part alone decides the values, so the page must work with complex vectors. The product is conjugate linear in the first place in the entry on this set, and in the second place elsewhere; choose one and say it.

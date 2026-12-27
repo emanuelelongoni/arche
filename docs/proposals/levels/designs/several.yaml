@@ -1,0 +1,60 @@
+title: Several operators at once
+question: When can several operators be made simple at once?
+answer: >-
+  Operators that share a basis of eigenvectors commute. For diagonalisable operators on a space of finite dimension the converse holds, for any number of them. The reason is that an operator which commutes with $T$ keeps every eigenspace of $T$. If the operators are not diagonalisable, but their characteristic polynomials split into factors of degree one, commuting still gives a common triangle. How many independent matrices can commute with each other is a different question, and its answer grows like a quarter of $n^2$.
+belongs: >-
+  A reading belongs if it speaks of two or more operators on one space that commute. What commutes with one operator that has a cyclic vector belongs with annihilate, and operators that belong to the elements of a group and need not commute belong with complete-reducibility.
+readings:
+  - id: what-commuting-operators-share
+    question: What do commuting operators share?
+    role: spine
+    answer: >-
+      In finite dimension commuting diagonalisable operators share a basis of eigenvectors. An operator that commutes with $T$ maps each eigenspace of $T$ into itself, so it can be studied there, where the dimension is smaller. If the operators are self-adjoint, the basis can be chosen orthonormal. A single eigenvector of one of them need not be an eigenvector of the others.
+    opening: >-
+      Think of any four real numbers $a,b,c,d$, and put them into a square of four rows, $(a,b,c,d)$, $(b,a,d,c)$, $(c,d,a,b)$, $(d,c,b,a)$. The eigenvectors of your matrix are $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$ and $(1,-1,-1,1)$. How can one know them before the numbers are said?
+    able:
+      - find the eigenvectors of a matrix from operators that commute with it
+      - prove that commuting diagonalisable operators have a common basis of eigenvectors, in two ways
+      - say which hypothesis fails when there is no such basis
+      - replace several commuting operators by one, over an infinite field
+    needs:
+      invariant/when-there-basis-eigenvectors: Diagonalisable operators, their eigenspaces, and that the restriction of such an operator to a kept subspace is again diagonalisable.
+      spectral/why-has-symmetric-matrix-orthonormal: Eigenspaces of a self-adjoint operator are perpendicular.
+    atoms: [lin.operator.simultaneous, lin.spectral.commuting]
+    shows:
+      proofs: [lin.operator.simultaneous.proof-by-induction-on-the-dimension, lin.operator.simultaneous.proof-by-projections, lin.spectral.commuting.proof]
+      compares: [lin.operator.simultaneous.comparison]
+    leaves:
+      lin.spectral.normal-commuting: The same for normal operators. It has its place in the reading on normal operators, where the adjoint is written as a polynomial.
+    leads:
+      several/how-large-can-commuting-family: If there is no basis of eigenvectors, commuting operators share less, and there can be more of them.
+      characters/why-characters-orthogonal: If a finite abelian group acts by linear maps on a complex space of finite dimension, all its elements are diagonal in one basis. In the example the group consists of $1,P,Q,PQ$, and the four rows of signs are its characters.
+      fourier-series/how-much-of-each-wave: Turning the circle by any angle commutes with turning it by any other. The waves are the functions that every turn only multiplies by a number.
+    note: >-
+      Write the matrix as $a+bP+cQ+dPQ$, where $P$ exchanges the first two and the last two coordinates and $Q$ exchanges the two halves. The refuted hope is that every eigenvector of $P$ is one of $Q$: $(1,1,0,0)$ is not. It is right if the eigenspace is a line. The two proofs, by induction and by products of projections, get a map. The projections for the example are $\frac14(1\pm P)(1\pm Q)$, so a vector is split into four by averages with signs. Problem: over an infinite field one operator can stand for all. Over the field with two elements it cannot, already for the diagonal matrices of size three.
+
+  - id: how-large-can-commuting-family
+    question: How large can a commuting family be?
+    role: tangent
+    answer: >-
+      At most $\lfloor n^2/4\rfloor+1$ independent matrices of size $n$ can commute with each other, over every field, and this number is reached. Diagonalisable matrices reach only $n$, and so do the polynomials in one matrix. The large families consist of the multiples of the identity and of blocks in a corner, whose products are all zero.
+    opening: >-
+      Find as many independent matrices of size four as you can, any two of which commute. The diagonal matrices give four. The powers of one matrix give at most four. Can there be five?
+    able:
+      - write down a commuting family of the largest size
+      - prove that commuting operators have a common eigenvector when their polynomials split, and then a common triangle
+      - follow a proof by induction that removes a row and a column
+      - explain why a larger field does not change the count
+    needs:
+      several/what-commuting-operators-share: An operator that commutes with $T$ keeps the eigenspaces of $T$.
+      invariant/which-triangles-can-reached: A chain of kept subspaces, and what a triangular matrix says.
+      annihilate/when-one-vector-carry-whole: What commutes with an operator that has a cyclic vector.
+      dual/what-subspace-become-among-measurements: The dimensions of a subspace and of the functionals that vanish on it add up to the dimension of the space.
+    atoms: [lin.second.flag, lin.further.commuting-bound]
+    shows:
+      proofs: [lin.second.flag.proof, lin.further.commuting-bound.proof]
+    leads:
+      nilpotent/what-two-central-series-count: Among groups of matrices the same corner blocks give large commutative subgroups, one step from the identity.
+      turan/when-triangle-appear: Only alike. A graph on $n$ points without a triangle has at most $\lfloor n^2/4\rfloor$ edges, and the largest one also joins two halves completely.
+    note: >-
+      The proof reduces to triangular matrices over a larger field. That the dimension does not change is lin.rank.extension-field, in the margin. Show the induction first with numbers: from $n-1$ to $n$ the bound grows by $\lfloor n/2\rfloor$. Rows from the one kernel and columns from the other must have the product zero, and a space of rows that kills a space of columns has at most the complementary dimension. The first surprise is $n=4$, for up to three the bound is $n$.

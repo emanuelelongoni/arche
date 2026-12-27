@@ -675,10 +675,37 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
 
 ### When can several operators be made simple at once?
 
-1. **What do commuting operators share?** 4 atoms.
-   - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+Operators that share a basis of eigenvectors commute. For diagonalisable operators on a space of finite dimension the converse holds, for any number of them. The reason is that an operator which commutes with $T$ keeps every eigenspace of $T$. If the operators are not diagonalisable, but their characteristic polynomials split into factors of degree one, commuting still gives a common triangle. How many independent matrices can commute with each other is a different question, and its answer grows like a quarter of $n^2$.
+
+*What belongs here.* A reading belongs if it speaks of two or more operators on one space that commute. What commutes with one operator that has a cyclic vector belongs with annihilate, and operators that belong to the elements of a group and need not commute belong with complete-reducibility.
+
+1. **What do commuting operators share?** 2 atoms.
+   - *Answer:* In finite dimension commuting diagonalisable operators share a basis of eigenvectors. An operator that commutes with $T$ maps each eigenspace of $T$ into itself, so it can be studied there, where the dimension is smaller. If the operators are self-adjoint, the basis can be chosen orthonormal. A single eigenvector of one of them need not be an eigenvector of the others.
+   - *Opening:* Think of any four real numbers $a,b,c,d$, and put them into a square of four rows, $(a,b,c,d)$, $(b,a,d,c)$, $(c,d,a,b)$, $(d,c,b,a)$. The eigenvectors of your matrix are $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$ and $(1,-1,-1,1)$. How can one know them before the numbers are said?
+   - *Afterwards the reader can* find the eigenvectors of a matrix from operators that commute with it
+   - *Afterwards the reader can* prove that commuting diagonalisable operators have a common basis of eigenvectors, in two ways
+   - *Afterwards the reader can* say which hypothesis fails when there is no such basis
+   - *Afterwards the reader can* replace several commuting operators by one, over an infinite field
+   - *Needs* [When is there a basis of eigenvectors?](#invariant): Diagonalisable operators, their eigenspaces, and that the restriction of such an operator to a kept subspace is again diagonalisable.
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): Eigenspaces of a self-adjoint operator are perpendicular.
+   - *Leads to* [How large can a commuting family be?](#several): If there is no basis of eigenvectors, commuting operators share less, and there can be more of them.
+   - *Leads to* [Why are characters orthogonal?](groups.md#characters): If a finite abelian group acts by linear maps on a complex space of finite dimension, all its elements are diagonal in one basis. In the example the group consists of $1,P,Q,PQ$, and the four rows of signs are its characters.
+   - *Leads to* [How much of each wave is in a function?](analysis.md#fourier-series): Turning the circle by any angle commutes with turning it by any other. The waves are the functions that every turn only multiplies by a number.
+   - *For the writer:* Write the matrix as $a+bP+cQ+dPQ$, where $P$ exchanges the first two and the last two coordinates and $Q$ exchanges the two halves. The refuted hope is that every eigenvector of $P$ is one of $Q$: $(1,1,0,0)$ is not. It is right if the eigenspace is a line. The two proofs, by induction and by products of projections, get a map. The projections for the example are $\frac14(1\pm P)(1\pm Q)$, so a vector is split into four by averages with signs. Problem: over an infinite field one operator can stand for all. Over the field with two elements it cannot, already for the diagonal matrices of size three.
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [Can more numbers make two matrices similar?](#canonical) · [What does a subspace become among the measurements?](#dual) · [What do commuting operators share?](#several)
+   - *Answer:* At most $\lfloor n^2/4\rfloor+1$ independent matrices of size $n$ can commute with each other, over every field, and this number is reached. Diagonalisable matrices reach only $n$, and so do the polynomials in one matrix. The large families consist of the multiples of the identity and of blocks in a corner, whose products are all zero.
+   - *Opening:* Find as many independent matrices of size four as you can, any two of which commute. The diagonal matrices give four. The powers of one matrix give at most four. Can there be five?
+   - *Afterwards the reader can* write down a commuting family of the largest size
+   - *Afterwards the reader can* prove that commuting operators have a common eigenvector when their polynomials split, and then a common triangle
+   - *Afterwards the reader can* follow a proof by induction that removes a row and a column
+   - *Afterwards the reader can* explain why a larger field does not change the count
+   - *Needs* [What do commuting operators share?](#several): An operator that commutes with $T$ keeps the eigenspaces of $T$.
+   - *Needs* [Which triangles can be reached?](#invariant): A chain of kept subspaces, and what a triangular matrix says.
+   - *Needs* [When does one vector carry the whole operator?](#annihilate): What commutes with an operator that has a cyclic vector.
+   - *Needs* [What does a subspace become among the measurements?](#dual): The dimensions of a subspace and of the functionals that vanish on it add up to the dimension of the space.
+   - *Leads to* [How many commutators can one nest before nothing is left?](groups.md#nilpotent): Among groups of matrices the same corner blocks give large commutative subgroups, one step from the identity.
+   - *Leads to* [When does a triangle appear?](combinatorics.md#turan): Only alike. A graph on $n$ points without a triangle has at most $\lfloor n^2/4\rfloor$ edges, and the largest one also joins two halves completely.
+   - *For the writer:* The proof reduces to triangular matrices over a larger field. That the dimension does not change is lin.rank.extension-field, in the margin. Show the induction first with numbers: from $n-1$ to $n$ the bound grows by $\lfloor n/2\rfloor$. Rows from the one kernel and columns from the other must have the product zero, and a space of rows that kills a space of columns has at most the complementary dimension. The first surprise is $n=4$, for up to three the bound is $n$.
 
 <a id="exponential"></a>
 
@@ -981,11 +1008,77 @@ It makes an ellipsoid of it, which may be flat. There are perpendicular directio
 
 ### How far can eigenvalues move when a matrix moves?
 
-1. **How does an extremal principle find an eigenvalue?** 4 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
-2. **Which diagonals can a symmetric matrix have?** 3 atoms.
-3. **Where must the eigenvalues lie?** 4 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [When does a chain settle?](#positive-matrices)
+For a real symmetric or complex Hermitian matrix, no further than the push. Number the eigenvalues from the largest to the smallest. If $B$ is added, the eigenvalue with each number changes by at least the smallest and at most the largest eigenvalue of $B$. The reason is that each eigenvalue is a largest value among smallest values, and in this description no eigenvector occurs. So one can estimate the eigenvalues of a part, of a sum, and of a matrix of which only the diagonal is known. For other matrices this fails: a change of $10^{-16}$ in one entry can move eigenvalues by $0.1$. But discs around the diagonal entries still say where all eigenvalues lie.
+
+*What belongs here.* A reading belongs if it says something about the eigenvalues of a matrix without calculating them: from a part, from a neighbour, from the diagonal or from the size of the entries. The existence of perpendicular eigenvectors belongs with spectral, and methods that calculate eigenvalues belong with numerics.
+
+1. **How does an extremal principle find an eigenvalue?** 2 atoms.
+   - *Answer:* The largest eigenvalue of a self-adjoint operator is the largest value of $\langle Tu,u\rangle$ on unit vectors. For the $k$-th one lets a subspace of dimension $k$ be chosen as well as possible, and takes the least value on it. The reason is a count of dimensions: every subspace of dimension $k$ meets the span of the last $n-k+1$ eigenvectors in more than zero. So if one row and the column with the same number are removed, each eigenvalue of the rest lies between two neighbours of the old list.
+   - *Opening:* An ellipsoid has the half-axes $3$, $2$ and $1$. A plane through its centre cuts it in an ellipse. However one holds the knife, the longer half-axis of the cut is at least $2$, and the shorter one is at most $2$. Who has told the knife about the middle axis?
+   - *Afterwards the reader can* find a lower bound for the $k$-th eigenvalue from one well chosen subspace of dimension $k$
+   - *Afterwards the reader can* prove the principle with two subspaces that must meet
+   - *Afterwards the reader can* say what the eigenvalues of a symmetric matrix can be when one row and one column have been removed
+   - *Afterwards the reader can* decide which cuts of an ellipsoid are circles
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): A self-adjoint operator has an orthonormal basis of eigenvectors, and its largest eigenvalue is the largest value on unit vectors.
+   - *Needs* [How much must two subspaces share?](#dimension): Two subspaces whose dimensions add up to more than the dimension of the space share a vector other than zero.
+   - *Helped by* [What do the signs of a real form mean?](#quadratic): The same count of dimensions shows there that the number of plus signs does not depend on the way.
+   - *Leads to* [How far can each eigenvalue move?](#perturb): The principle names no eigenvector. So one can compare two operators whose eigenvectors have nothing to do with each other.
+   - *Leads to* [How well is a graph connected?](combinatorics.md#spectra): A graph gives a symmetric matrix. One subspace on which its form is large proves that several eigenvalues are large, without calculating them.
+   - *Leads to* [How do coupled things oscillate?](physics.md#conserved): Equal masses joined by springs move in tones whose squared frequencies are the eigenvalues of a symmetric matrix. If one mass is held, a row and a column go, and the new tones lie between the old ones.
+   - *For the writer:* Take the form $q(x,y,z)=\frac{x^2}9+\frac{y^2}4+z^2$. At distance $r$ from the centre in the direction of the unit vector $u$ the surface has $r^{-2}=q(u)$, so a long half-axis belongs to a small eigenvalue. Say this early, for otherwise largest and smallest are exchanged in the head. The page needs the principle also in the second form, a smallest value among largest ones, which is the first form for $-T$. The wrong turn: one hopes that the second eigenvalue is the largest value on vectors perpendicular to the first eigenvector. This is true, but one must know that eigenvector, and for a second operator it is another one. In the last problem all lists that lie between are shown to occur, for different eigenvalues.
+2. **How far can each eigenvalue move?** 1 atoms.
+   - *Answer:* Let $A$ and $B$ be Hermitian matrices of the same size, and number the eigenvalues from the largest to the smallest. Then the $k$-th eigenvalue of $A+B$ differs from the $k$-th of $A$ by at least the smallest and at most the largest eigenvalue of $B$. So if no eigenvalue of $B$ is negative, none goes down. If all entries change by at most $\varepsilon$, no eigenvalue moves by more than $n\varepsilon$. Without the symmetry nothing like this holds.
+   - *Opening:* One symmetric matrix has the eigenvalues $3$ and $1$, another one $1$ and $-1$. What are the eigenvalues of their sum? The question has no answer: $4$ and $0$ are possible, and so are $2$ and $2$. What is possible?
+   - *Afterwards the reader can* bound the eigenvalues of a sum of two symmetric matrices from the two lists
+   - *Afterwards the reader can* prove the bound from the extremal principle, and say where the symmetry is used
+   - *Afterwards the reader can* give a small change of a matrix that is not symmetric and moves its eigenvalues far
+   - *Afterwards the reader can* predict how eigenvalues move when $vv^*$ is added
+   - *Needs* [How does an extremal principle find an eigenvalue?](#perturb): The $k$-th eigenvalue is a largest value among smallest ones.
+   - *Needs* [What do the powers of a nilpotent matrix show?](#annihilate): The matrix with ones beside the diagonal, whose powers end in zero.
+   - *Leads to* [Which diagonals can a symmetric matrix have?](#perturb): The sum of the $k$ largest eigenvalues is again a largest value. It bounds sums of diagonal entries.
+   - *Leads to* [How are all eigenvalues found at once?](computation.md#numerics): A computer rounds at every step. For symmetric matrices this moves the eigenvalues only a little.
+   - *Leads to* [How well can a matrix be compressed?](#svd): Singular values are square roots of eigenvalues of a symmetric matrix, and they too move no further than the change, measured in the operator norm.
+   - *For the writer:* For size two everything can be calculated: turn $B$ by the angle $\varphi$ against $A$, and the eigenvalues of the sum in the opening are $2\pm2|\cos\varphi|$. The larger one runs through all numbers from $2$ to $4$. The proof has one line: on every subspace the smallest value rises by at most the largest eigenvalue of $B$. The more general inequality, with two numbers $i$ and $j$, needs three subspaces that meet, and it contains the first one again, so the page has a map of the two proofs. The wrong turn is to follow an eigenvector: when two eigenvalues come near to each other, the eigenvectors turn quickly, and one follows the number and not the vector. For the counterexample take sixteen basis vectors, each sent to the one before it, and join the ends by $10^{-16}$.
+3. **Which diagonals can a symmetric matrix have?** 4 atoms.
+   - *Answer:* Exactly those with the right sum in which, for each $k$, the $k$ largest entries together are at most the sum of the $k$ largest eigenvalues. That this is necessary comes from an extremal principle for sums. That it is enough comes from rotations in two coordinates: each lets two diagonal entries come nearer to each other, with the same sum. For size three the possible diagonals fill a hexagon with the six orders of the eigenvalues as corners, if these are different.
+   - *Opening:* A real symmetric matrix has the eigenvalues $6$, $2$ and $1$. Can it have $3,3,3$ on its diagonal? And $5,3,1$? And $4\frac12,4\frac12,0$? All three have the right sum.
+   - *Afterwards the reader can* decide whether a list is the diagonal of a symmetric matrix with given eigenvalues
+   - *Afterwards the reader can* build such a matrix with rotations in two coordinates
+   - *Afterwards the reader can* prove that the $k$ largest diagonal entries are together at most the sum of the $k$ largest eigenvalues
+   - *Afterwards the reader can* compare sums of a convex function over the diagonal and over the eigenvalues
+   - *Needs* [How does an extremal principle find an eigenvalue?](#perturb): An eigenvalue as an extreme value, and a value on a unit vector as an average of eigenvalues.
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): Orthonormal eigenvectors.
+   - *Needs* [What lies between two points, and between many?](geometry.md#positive-weights): Averages with weights that are not negative, and the convex hull of points.
+   - *Leads to* [Is a solid given by its corners or by its walls?](geometry.md#polytopes): The hexagon is a polytope whose corners are the orders of a list. For $n$ different eigenvalues it has $n!$ corners.
+   - *Leads to* [How is uncertainty measured?](probability.md#entropy): Sharing more evenly raises the entropy, and the reason is the same inequality for a convex function.
+   - *Leads to* [Where must the eigenvalues lie?](#perturb): Here one knows the eigenvalues and asks for the diagonal. The other way round one knows the entries and asks where the eigenvalues are.
+   - *For the writer:* The matrix of the numbers $|u_{ij}|^2$ has rows and columns with the sum one. So the diagonal is an average of the eigenvalues, but not an arbitrary one. The wrong turn is that each entry only has to lie between the smallest and the largest eigenvalue. For size three, with the right sum, this is indeed enough. For size four it is not: the eigenvalues $6,3,2,1$ do not allow the diagonal $5,5,1,1$, because two entries together may be at most $9$. Work the route from $6,2,1$ over $5,3,1$ to $3,3,3$ in full. The picture is the hexagon in the plane of all lists with the sum nine.
+4. **Where must the eigenvalues lie?** 2 atoms.
+   - *Answer:* Draw around each diagonal entry a disc in the complex plane whose radius is the sum of the sizes of the other entries in its row. Every eigenvalue lies in at least one of the discs. The reason is a look at the largest coordinate of an eigenvector. A disc need not contain an eigenvalue. For a real symmetric matrix, if some discs lie apart from the rest, they hold as many eigenvalues as there are discs, counted with multiplicity.
+   - *Opening:* Is this matrix invertible? Its diagonal is $10,-7,6$, and all other entries are small. One sees the answer without a determinant: a vector that is sent to zero would have a largest coordinate, and in this row nothing can cancel it.
+   - *Afterwards the reader can* draw the discs of a matrix and say what they prove and what they do not prove
+   - *Afterwards the reader can* prove that a matrix with a dominant diagonal is invertible
+   - *Afterwards the reader can* make the discs smaller by stretching the coordinates
+   - *Afterwards the reader can* bound the roots of a polynomial with a matrix
+   - *Needs* [Which lines does a map keep?](#invariant): An eigenvalue is a number for which $A-\lambda$ is not invertible.
+   - *Needs* [How far can each eigenvalue move?](#perturb): The eigenvalues of a symmetric matrix move without a jump.
+   - *Needs* [When does one vector carry the whole operator?](#annihilate): The companion matrix of a polynomial.
+   - *Leads to* [Can a poor guess repair itself?](computation.md#numerics): If the diagonal dominates, one can solve the equations by repeating a simple step, and every start leads to the solution.
+   - *Leads to* [When does a chain settle?](#positive-matrices): In the matrix of a chain each row has the sum one and no entry is negative. So all eigenvalues lie in the unit disc.
+   - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): The discs can show that all powers tend to zero without calculating an eigenvalue.
+   - *For the writer:* The refuted hope is that each disc holds an eigenvalue. For the rows $(0,1)$ and $(4,0)$ the eigenvalues are $2$ and $-2$, and the disc of radius one around zero is empty. With coordinates stretched by $1$ and $2$ both radii become $2$, and the discs touch both eigenvalues. The counting statement is proved for real symmetric matrices only, with the eigenvalues of $D+t(A-D)$, which move without a jump by the reading before. For other matrices it is true too, but the page does not prove it, so it does not say it. Close with x.lin.positive.root-bound.
+5. **Which values does a matrix take on unit vectors?** *(tangent)* 1 atoms.
+   - *Answer:* For a complex matrix $A$ the numbers $\langle v,Av\rangle$ with unit vectors $v$ form a convex compact set that contains all eigenvalues. For size two it is the shadow of a sphere, an ellipse with its interior, or a segment, or a point. For a normal matrix it is the convex hull of the eigenvalues, and so it tells nothing new. For other matrices it can be larger.
+   - *Opening:* The matrix with a single entry $2$ above the diagonal has only the eigenvalue zero. But on unit vectors its form takes every value in a whole disc. What is the shape of the set of values, for any matrix?
+   - *Afterwards the reader can* find the set of values for a normal matrix from its eigenvalues
+   - *Afterwards the reader can* explain why the set is convex, with the sphere whose points are the lines of the complex plane of dimension two
+   - *Afterwards the reader can* read from the set that all eigenvalues have a negative real part
+   - *Needs* [How does an extremal principle find an eigenvalue?](#perturb): Values on unit vectors as averages of eigenvalues, for self-adjoint operators.
+   - *Needs* [Which complex operators have an orthonormal basis of eigenvectors?](#spectral): Normal operators.
+   - *Needs* [What lies between two points, and between many?](geometry.md#positive-weights): Convex sets.
+   - *Leads to* [What is entanglement?](physics.md#entangled): The lines of the complex plane of dimension two are the points of a sphere. The same sphere describes the states of a quantum system with two levels.
+   - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): If the set lies to the left of the imaginary axis, no solution of $x'=Ax$ ever grows, not even for a short time.
+   - *For the writer:* Not needed on the spine. Over the real numbers the real symmetric part alone decides the values, so the page must work with complex vectors. The product is conjugate linear in the first place in the entry on this set, and in the second place elsewhere; choose one and say it.
 
 ## Forms
 
@@ -1162,13 +1255,60 @@ Linear algebra over an ordered field.
 
 ### When does a system of linear inequalities have a solution?
 
+Exactly if one cannot derive a contradiction from it by adding. If finitely many linear inequalities over the real numbers have no common solution, one can multiply them by numbers that are not negative and add them, and what comes out is $0\le-1$. So both answers have a short proof: a solution, or a list of multipliers. The same theorem says when a value is the best one. The multipliers prove that nothing larger is possible.
+
+*What belongs here.* A reading belongs if it is about finitely many linear inequalities over the real or the rational numbers and about the multipliers that prove something with them. Walls between general convex sets belong with positive-weights, and the corners and faces of what the inequalities cut out belong with polytopes.
+
 1. **What certifies that there is none?** 3 atoms.
-   - *Needs, traced:* [What do few points decide?](geometry.md#helly)
-2. **What is the best value of a linear function?** 4 atoms.
-   - *Needs, traced:* [What certifies that there is none?](#inequalities) · [What does a determinant do to volume?](analysis.md#measure)
-3. **How often is a best value certified by a wall?** *(bridge)* 7 atoms.
-   - *Needs, traced:* [What certifies that there is none?](#inequalities)
+   - *Answer:* Multipliers that are not negative. If one multiplies the inequalities $Ax\le b$ by them and adds, all unknowns disappear, and a negative number is left on the right. For a system without a solution there are always such multipliers. One finds them by getting rid of one unknown after the other. In the form with $Ax=b$ and $x\ge0$ the theorem says that a vector outside a cone can be separated from it by a plane.
+   - *Opening:* Three conditions, $x+2y\le4$, $x\ge y+3$ and $y\ge1$. Any two of them can be satisfied together. All three cannot. How do you convince somebody who does not want to search?
+   - *Afterwards the reader can* find multipliers that show that a system of linear inequalities has no solution
+   - *Afterwards the reader can* get rid of one unknown, and read the multipliers from the calculation
+   - *Afterwards the reader can* translate between inequalities and a vector outside a cone
+   - *Afterwards the reader can* say what changes when only whole numbers are allowed
+   - *Needs* [What prevents a system from being solvable?](#elimination): For equations a combination of the rows shows that there is no solution.
+   - *Needs* [When does a wall fit between two sets?](geometry.md#positive-weights): A wall between a closed convex set and a point outside.
+   - *Helped by* [What does a subspace become among the measurements?](#dual): A combination of the equations is a measurement that vanishes on all columns.
+   - *Leads to* [What is the best value of a linear function?](#inequalities): That nothing better exists is a statement that some system has no solution. So it too has multipliers as a proof.
+   - *Leads to* [What does volume force?](geometry.md#lattice-points): With whole numbers the theorem fails. There one needs other reasons, for example a volume.
+   - *Leads to* [What does a proof of "and", "or" and "if" consist of?](logic.md#proof-objects): A derivation is an object that somebody else can check line by line. Here it is a list of numbers.
+   - *For the writer:* Begin with equations, where any multipliers will do and the reason is known. The new thing is only that a multiplier for an inequality must not be negative. The elimination is shown on the opening, then once in general. The number of inequalities can grow very fast, so say that this is a proof and seldom a good method. The two proofs of the lemma of Farkas get a map. In the proof by separation the delicate step is that the cone is closed; show why a cone with infinitely many generators need not be. The refuted hope: over the whole numbers $2x\le1$, $-2x\le-1$ has no solution and no such proof. A betting example: either prices come from weights, or somebody can win without a risk.
+2. **What is the best value of a linear function?** 1 atoms.
+   - *Answer:* Every choice $y\ge0$ with $A^{\mathsf T}y\ge c$ proves an upper bound $b\cdot y$ for $c\cdot x$ on the set of the $x\ge0$ with $Ax\le b$. If this set is not empty and the values are bounded above, the best value is reached, the least bound is reached too, and they are equal. So a best solution comes with a proof that it is one. Then each multiplier that is not zero belongs to an inequality in which there is equality.
+   - *Opening:* Somebody bakes $x$ trays of bread and $y$ trays of cake, with $x+y\le4$ and $x+3y\le6$, and earns $3x+5y$. They claim that $14$ is the best possible. One line proves it: twice the first condition plus the second.
+   - *Afterwards the reader can* prove an upper bound for a linear function by adding conditions
+   - *Afterwards the reader can* write down the other problem, and explain what its unknowns mean as prices
+   - *Afterwards the reader can* find a best solution and its proof together, by looking where equality must hold
+   - *Afterwards the reader can* say what can happen if there is no solution or no bound
+   - *Needs* [What certifies that there is none?](#inequalities): Multipliers for a system without a solution.
+   - *Helped by* [What does a map become among the measurements?](#dual): The other problem has the transposed matrix.
+   - *Leads to* [What is a game worth?](#inequalities): If two sides choose secretly, each has a linear problem of its own, and these are the two problems of the theorem.
+   - *Leads to* [Why is the largest flow the smallest cut?](combinatorics.md#network): The largest flow is a best value, and a cut is a proof that no more can flow.
+   - *Leads to* [Is a solid given by its corners or by its walls?](geometry.md#polytopes): If the set of solutions is bounded and not empty, a best value is reached at a corner.
+   - *For the writer:* The prices are the answer to what an hour of the oven is worth. Keep the letters of the entry. The proof reads the contradiction as a better solution, and the case in which the last multiplier is zero is the one that writers forget. Show that both problems can be without a solution. The claim on equality is short and must be stated with both directions. With whole numbers a gap can remain: $2x\le1$, $x\ge0$, largest $x$.
+3. **What is a game worth?** *(tangent)* 1 atoms.
+   - *Answer:* In a game with finitely many choices on each side, in which one side wins what the other loses, there is a number $v$ such that the first side can secure at least $v$ on average and the second can prevent more. For this both must choose by chance, with the right weights. If both had to choose openly and without chance, there would in general be a gap between the two.
+   - *Opening:* You hide a coin in one hand, and I guess. If it is in the left hand and I find it, I win $2$. If it is in the right hand and I find it, I win $1$. If I guess wrongly, I win nothing. What would you pay me to play, and how should you hide the coin?
+   - *Afterwards the reader can* compute the value of a small game and the weights of both sides
+   - *Afterwards the reader can* prove a value by giving one mixed choice for each side
+   - *Afterwards the reader can* explain why the order of choosing matters without chance and does not matter with it
+   - *Needs* [What is the best value of a linear function?](#inequalities): The best value and the best bound agree.
+   - *Leads to* [What is a stable bargain?](combinatorics.md#together-c): If more than two sides play, they can join forces. Then one asks for a division of the gain that no group wants to leave, and again multipliers decide whether there is one.
+   - *For the writer:* For the coin the hider takes the left hand with probability one third, and the value is two thirds. The proof by duality needs that all entries are positive, and adding one number to all entries changes nothing but the value.
+4. **How often is a best value certified by a wall?** *(bridge)* 5 atoms.
+   - *Answer:* Again and again, and with the same picture. What is possible forms a convex set. If something is not in it, a wall lies between, and the wall is a list of numbers that can be checked. For a flow it is a cut, for a matching a set with too few partners, for a division of a gain a timetable of groups that would gain more. In infinite dimension the wall needs one more condition on the sets.
+   - *Opening:* Five people want five different jobs, and it cannot be done. The shortest explanation names three of them who together know only two jobs. For a pipe network the shortest explanation is a cut. Are these explanations of one kind?
+   - *Afterwards the reader can* say in a given problem what the convex set, the point outside and the wall are
+   - *Afterwards the reader can* read the condition for a matching or a flow from the theorem on multipliers
+   - *Afterwards the reader can* explain what must be added when the numbers in the answer shall be whole
+   - *Needs* [What certifies that there is none?](#inequalities): Multipliers as a reason for a no.
+   - *Needs* [What is the best value of a linear function?](#inequalities): A best value and its proof.
+   - *Needs* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c): The condition for a matching.
+   - *Needs* [Why is the largest flow the smallest cut?](combinatorics.md#network): Flows and cuts.
+   - *Needs* [What is a stable bargain?](combinatorics.md#together-c): The core of a game with many players.
+   - *Leads to* [Are there enough continuous linear measurements?](analysis.md#banach): In infinite dimension the same walls show that there are enough continuous linear functions.
    - Joins: [When must many convex sets share a point?](geometry.md#helly) · [How much can flow through a network?](combinatorics.md#network) · [When can everyone be matched?](combinatorics.md#matching-c) · [What goes wrong in infinitely many dimensions?](analysis.md#banach) · [How do many people decide?](combinatorics.md#together-c)
+   - *For the writer:* Not to be written before the readings on matchings, flows and bargains. The multipliers for flows and matchings can be taken to be whole numbers, and this does not follow from the theorem on inequalities. It is a property of these matrices, and the page must say where it comes from.
 
 <a id="positive-matrices"></a>
 

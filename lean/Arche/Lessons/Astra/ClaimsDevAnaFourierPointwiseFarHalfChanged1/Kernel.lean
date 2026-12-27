@@ -10,6 +10,7 @@ private lemma primitive {t : ℝ} (ht : 0 < t) (hl : t ≤ 1/4) :
   simp only [one_div, log_inv]
   have d := (((hasDerivAt_id' t).log ht.ne').neg.log (neg_ne_zero.mpr h.ne)).neg
   convert d using 1
+  simp only [Pi.neg_apply]
   field_simp
 
 private lemma integral {a : ℝ} (ha : 0 < a) (hb : a ≤ 1/4) :
@@ -46,7 +47,7 @@ theorem certificate :
   have lim : Tendsto (fun a : ℝ => log (log (1/a))) (𝓝[>] 0) atTop := by
     simp only [one_div]
     exact tendsto_log_atTop.comp (tendsto_log_atTop.comp tendsto_inv_nhdsGT_zero)
-  refine (lim.const_add_atTop (-log (log 4))).congr' ?_
+  refine (tendsto_atTop_add_const_left _ (-log (log 4)) lim).congr' ?_
   filter_upwards [self_mem_nhdsWithin,
     eventually_nhdsWithin_of_eventually_nhds (gt_mem_nhds (show (0:ℝ) < 1/4 by norm_num))]
     with a ha hb

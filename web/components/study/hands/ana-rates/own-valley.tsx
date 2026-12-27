@@ -24,12 +24,13 @@ const GIVEN: { name: string; valley?: Valley; shape: Shape; late?: true }[] = [
 const short = (v: number) => dec(v, 2).replace(/\.?0+$/, "");
 /** A place in words, with "about" if two decimals do not give it exactly. */
 const near = (v: number) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? short(v) : `about ${dec(v)}`);
-/** A time with two decimals, or with as many more as it takes to tell it from the upper limit of the picture. */
-function timed(t: number) {
+/** Two decimals, or as many more as it takes to tell a number from the limit of the picture that it passes. */
+function apart(v: number, limit: number) {
   let digits = 2;
-  while (digits < 6 && Math.abs(Number(t.toFixed(digits)) - LONG) < 1e-9) digits++;
-  return dec(t, digits);
+  while (digits < 6 && Math.abs(Number(v.toFixed(digits)) - limit) < 1e-9) digits++;
+  return dec(v, digits);
 }
+const timed = (t: number) => apart(t, LONG);
 /** A distance and the time of its swing, or null if there is none. */
 type Timed = readonly [a: number, time: number | null];
 const SAMPLES = 180;
@@ -103,7 +104,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
       <p>
         {show === "spring"
           ? `Shape a valley with the two green points, and choose with the other one how far out the thing is let go. ${valley.bend ? "The dashed line is the spring at the bottom." : "There is no spring at the bottom of this one."}`
-          : "This is still your valley. The second picture shows the time of a swing for distances from 0.01 to 1.8. The narrow swings stand on the left. The curve joins calculated times, so it can miss a very narrow peak. At a dotted upright line the time grows beyond every bound. Where the curve is missing, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
+          : "This is still your valley. The second picture shows the time of a swing for distances from 0.01 to 1.8. The narrow swings stand on the left. The curve joins calculated times, so it can miss a very narrow peak. At a dotted upright line the time grows beyond every bound. At a calculated distance without a point of the curve, a swing takes longer than 14, or there is no swing about 0. For the distance you choose, the picture says which."}
       </p>
       <Choose names={offered.map((g) => g.name)} at={offered.findIndex((g) => g.i === given)} on={(k) => own.set({ ...offered[k].shape, given: offered[k].i })} label="A valley to begin with" />
       <div className={show === "times" ? "duo duo--even" : "duo"}>
@@ -167,7 +168,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
           {T ? (
             <p>
               {t !== null && `That is ${compare}, which takes ${dec(T)}. `}
-              {b !== null && b < EDGE && `On the other side it goes as far as ${dec(b)}, beyond the picture. `}
+              {b !== null && b < EDGE && `On the other side it goes as far as ${apart(b, -2)}, beyond the picture. `}
               {good === null || good < 0.01
                 ? "Even at the distance 0.01 it is out by more than one percent. The theorem still promises that narrower swings come as near as you like."
                 : good >= FAR - 1e-9

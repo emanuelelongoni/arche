@@ -27,10 +27,10 @@ piles:
       and is not bounded. For the last one take $z = iy$: the size of $z\sin\frac1z$ is there $\frac y2(e^{1/y} - e^{-1/y})$,
       which tends to infinity for $y \to 0$ from above.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MendedByASquare.lean
-      declaration: Arche.Drills.Items.MendedByASquare.which_can_be_mended
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Trig.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Trig.which_can_be_mended
+      scope: "Analytic germs representing the punctured functions with the two given extension values, and nonexistence for every proposed value in both other cases."
   - id: dev.ana.complex.removable.mended-by-a-square/how-little-is-enough
     marks: {purpose: use-the-proof-with-less, capability: explain, about: [ana.complex.removable], needs: [], world: the
         plane, load: 3, belief: A function whose bound tends to infinity may tend to infinity.}
@@ -42,10 +42,10 @@ piles:
       The proof for bounded functions goes on without a change: $h$ is a power series that begins with $z^2$, and $f$ can
       be mended. So there is no holomorphic function that grows like $\frac1{\sqrt{|z|}}$ near a hole.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MendedByASquare.lean
-      declaration: Arche.Drills.Items.MendedByASquare.how_little_is_enough
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Holes.little
+      scope: "The square times f has derivative zero at zero. The holomorphic extension on the unit disc and boundedness near zero both follow."
 - name: kinds
   title: Which of the three?
   show: 2
@@ -70,10 +70,10 @@ piles:
       stands in the denominator, with a zero of order $1$. In the third $1 - \cos z = \frac{z^2}2 - \cdots$ takes away two
       of five factors.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MendedByASquare.lean
-      declaration: Arche.Drills.Items.MendedByASquare.order_of_the_pole
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Trig.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Trig.order_of_the_pole
+      scope: "All three pole orders via meromorphic orders minus two, minus one and minus three at zero."
   - id: dev.ana.complex.removable.mended-by-a-square/which-kind
     marks: {purpose: recognise-the-kind-of-a-hole, capability: recognise, about: [ana.complex.removable], needs: [], world: the
         plane, load: 2, belief: A function that is not bounded near a point has a pole there.}
@@ -89,10 +89,10 @@ piles:
     explanation: The values $n$ are not bounded, so $f$ is not bounded near $0$. At a pole $|f|$ would tend to infinity
       on every way, but at the points $\frac1{n + 1}$ the value is always $0$. Only the third kind is left.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MendedByASquare.lean
-      declaration: Arche.Drills.Items.MendedByASquare.which_kind
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Holes.kind
+      scope: "Under the two prescribed sequences of values, no power makes the function bounded near zero. Also proves approximation to every complex value in every punctured neighbourhood."
 - name: residue
   title: One number is left
   show: 2
@@ -117,10 +117,10 @@ piles:
       the second the denominator $z^2 - 1$ has the slope $-2$ at $-1$. For the third $\cos z$ has only even powers, so $\frac{\cos
       z}{z^2}$ has no term with $\frac1z$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MendedByASquare.lean
-      declaration: Arche.Drills.Items.MendedByASquare.three_residues
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Residues.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Residues.three_residues
+      scope: "All three residues via normalized integrals around sufficiently small positively oriented circles, computed by the Cauchy derivative formula."
   - id: dev.ana.complex.removable.mended-by-a-square/two-circles
     marks: {purpose: use-the-residue-theorem, capability: apply, about: [ana.complex.residue], needs: [], world: the plane,
       load: 1, belief: The integral depends on the size of the circle even if no pole is crossed.}
@@ -138,7 +138,7 @@ piles:
     explanation: At $0$ the residue is $\frac{-4}{-2} = 2$. At $2$ it is $\frac{6 - 4}2 = 1$. The first circle contains
       only $0$, the second only $2$, the third contains both.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MendedByASquare.lean
-      declaration: Arche.Drills.Items.MendedByASquare.two_circles
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Residues.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Residues.two_circles
+      scope: "Normalized counterclockwise circle integrals for all three specified centres and radii via partial fractions."

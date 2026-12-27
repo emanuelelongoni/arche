@@ -26,10 +26,10 @@ piles:
       = \sigma_Ng$. As $g$ is continuous, the limit is $g(x)$ at every $x$: $3$, $1$ and $2$. It is not $f(x) = 5$, and
       this is allowed, because these are only points of a set of length zero.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RunningIntervals.lean
-      declaration: Arche.Drills.Items.RunningIntervals.limits_of_averages
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals2/Averages.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Averages.limits_of_averages
+      scope: "Periodicity and integrability, identical coefficients to the continuous representative, values five and the three actual limits of the Fourier averages."
   - id: dev.ana.fourier.carleson.running-intervals/which-have-length-zero
     marks: {purpose: recognise-length-zero, capability: recognise, about: [ana.fourier-pointwise.fejer-lebesgue], needs: [],
       world: the line, load: 2, belief: A set that has a point in every interval has a positive length.}
@@ -55,10 +55,10 @@ piles:
       an interval of the length $1$ after a set of length zero is taken away. The union of the intervals contains an interval
       of the length $\frac1{20}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RunningIntervals.lean
-      declaration: Arche.Drills.Items.RunningIntervals.which_have_length_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals2/Measure.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Measure.which_have_length_zero
+      scope: "All four Lebesgue measure decisions. Decimal numbers have integer numerator over a power of ten. The interval union uses closed endpoints."
 - name: bound
   title: Which kind of convergence?
   show: 3
@@ -90,12 +90,15 @@ piles:
     explanation: 'The Fourier series of a continuous function may diverge at some points, but by Carleson''s theorem only
       on a set of length zero. The averages of an integrable function come back at almost every point, by the theorem of
       Fejér and Lebesgue. For the partial sums this is false: Kolmogorov found an integrable function for which they diverge
-      at almost every point.'
+      at almost every point. The theorems of Carleson and Kolmogorov are quoted here, not proved.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/RunningIntervals.lean
       declaration: Arche.Drills.Items.RunningIntervals.which_convergence
-      scope: To be written.
+      scope: >-
+        No certificate. The key rests on two cited theorems that Mathlib does not have, Carleson's for option 1 and Kolmogorov's
+        for option 3. ana.fourier-mean.carleson quotes both. A certificate would
+        have to take the two theorems as hypotheses and say so here.
   - id: dev.ana.fourier.carleson.running-intervals/who-is-hit
     marks: {purpose: follow-running-intervals, capability: apply, about: [ana.fourier-mean.maximal], needs: [], world: the
         circle, load: 2, belief: 'If the lengths tend to 0, a point is no longer hit in the end.'}
@@ -116,10 +119,10 @@ piles:
       $\frac{25}{12} > 2$. After ten intervals the way is $2.9289\dots$, after eleven $3.0198\dots$. The waiting times grow,
       but the sum passes every bound, so $0$ is hit again and again.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RunningIntervals.lean
-      declaration: Arche.Drills.Items.RunningIntervals.who_is_hit
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals2/Hits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Hits.certificate
+      scope: "Checks precisely 1, 2, 4 and 11 through interval 11 by integer crossings of the half-open harmonic intervals, and proves later hits and increasing separation."
   - id: dev.ana.fourier.carleson.running-intervals/small-in-the-mean
     marks: {purpose: compare-mean-and-points, capability: explain, about: [ana.fourier-mean.maximal], needs: [], world: functions
         on an interval, load: 3, belief: Small integrals never say anything about single points.}
@@ -132,7 +135,7 @@ piles:
       likes. Hence almost every point lies in only finitely many of these sets. With the bound $\frac1k$ in place of $\frac1{k^2}$
       it would not follow.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RunningIntervals.lean
-      declaration: Arche.Drills.Items.RunningIntervals.small_in_the_mean
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals2/Measure.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals2.Measure.small_in_the_mean
+      scope: "The integrals are of integrable squared norms on the closed unit interval. Proves almost everywhere convergence for the inverse square bound, and exhibits a real counterexample to the inverse first power bound."

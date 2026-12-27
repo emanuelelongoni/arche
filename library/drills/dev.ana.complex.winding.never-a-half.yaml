@@ -25,10 +25,10 @@ piles:
       goes round as often as $z^3$. The second path is $z^2 \cdot \frac1{z^3} = \frac1z$, which goes round once in the other
       direction. The third stays in the disc with the centre $3$ and the radius $1$, and $0$ is not in it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NeverAHalf.lean
-      declaration: Arche.Drills.Items.NeverAHalf.turns_of_formulas
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf2/Turns.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Turns.certificate
+      scope: "All three loops avoid zero and have angular integrals 3, negative 1 and 0 by explicit continuous logarithmic lifts."
   - id: dev.ana.complex.winding.never-a-half/crossings
     marks: {purpose: count-crossings, capability: apply, about: [top.loops.path-lifting], needs: [], world: the plane, load: 2,
       belief: Every crossing counts one.}
@@ -46,10 +46,10 @@ piles:
       number. For the followed angle, measured in full turns, rises by $3$, so it takes at least three values of the form
       whole number plus $\frac12$. So the path meets the other ray at least three times.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NeverAHalf.lean
-      declaration: Arche.Drills.Items.NeverAHalf.crossings
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf2/Crossings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Crossings.certificate
+      scope: "Continuous lifted angle in turns with start off the positive ray, signed crossing count and sharp minimum of three via an explicit zigzag."
 - name: regions
   title: Bend, but do not touch
   show: 2
@@ -79,28 +79,30 @@ piles:
     - 2
     explanation: If $a$ moves without meeting the path, $n(a)$ changes continuously and is whole, so it stays the same.
       Far away it is $0$. But if one goes straight from $a$ to $b$ and meets the path at two points, the changes there can
-      cancel each other or add up. For the figure eight the numbers in the two loops are $1$ and $-1$. So a point with the
-      number $0$ and one with the number $1$ need not be separated by only one crossing, and $n$ may be negative.
+      cancel each other or add up. Go round the unit circle
+      clockwise, and the number at its centre is $-1$. Now come back along the same circle in the other direction. The two
+      integrals cancel, so the number is $0$ at $0$ and at $2$, but every path from $0$ to $2$ meets the circle, since
+      its distance from $0$ takes the value $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NeverAHalf.lean
-      declaration: Arche.Drills.Items.NeverAHalf.can_it_be_half
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf2/Regions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Regions.certificate
+      scope: "All four options using integral winding, clockwise circle and retraced circle separating two points of index zero."
   - id: dev.ana.complex.winding.never-a-half/two-holes
     marks: {purpose: use-winding-numbers, capability: apply, about: [ana.complex.residue-paths], needs: [], world: the plane,
       load: 2, belief: The strongest pole contributes most.}
     form: numbers
-    question: A closed path avoids the points $1$ and $-1$. It goes round $1$ twice counterclockwise and round $-1$ once
+    question: A closed path made of finitely many smooth pieces avoids the points $1$ and $-1$. It goes round $1$ twice counterclockwise and round $-1$ once
       clockwise. Find $\displaystyle\frac1{2\pi i}\int\Bigl(\frac3{z - 1} + \frac4{z + 1} + \frac5{(z - 1)^2}\Bigr)dz$ along
       the path.
     answer: 2
     explanation: The first term gives $3 \cdot 2 = 6$, the second $4 \cdot (-1) = -4$. The third has an antiderivative on
       the plane without $1$, so it gives $0$. Together $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NeverAHalf.lean
-      declaration: Arche.Drills.Items.NeverAHalf.two_holes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Holes.certificate
+      scope: "Integral value 2 for arbitrary closed piecewise C1 paths as in the reading, including the vanishing double-pole contribution."
 - name: index
   title: One hole, and missing dimensions
   show: 2
@@ -119,10 +121,10 @@ piles:
     explanation: Every such expression is $c$ times the change of the angle, in full turns, plus some $df$, where $c$ is
       the integral round the unit circle. Here $c = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NeverAHalf.lean
-      declaration: Arche.Drills.Items.NeverAHalf.one_value_is_enough
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf2/Exact.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Exact.certificate
+      scope: "Coordinate partial derivative equality implies closedness, and zero circle period gives a smooth primitive on the punctured plane."
   - id: dev.ana.complex.winding.never-a-half/missing-dimensions
     marks: {purpose: count-missing-dimensions, capability: apply, about: [ana.fredholm.toeplitz], needs: [], world: power
         series, load: 3, belief: The degree of the polynomial is the number of missing dimensions.}
@@ -141,7 +143,7 @@ piles:
       The other factor $z - 3$ has no zero with $|z| \le 1$, and one can always divide by it. In both cases the number of
       zeros inside is the number of missing dimensions.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NeverAHalf.lean
-      declaration: Arche.Drills.Items.NeverAHalf.missing_dimensions
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf2/Missing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Missing.certificate
+      scope: "Power series on the disc via square summable coefficients, exact range conditions and quotient dimensions 2 and 1."

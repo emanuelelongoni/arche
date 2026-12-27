@@ -82,7 +82,7 @@ where $u_k = \frac{\pi k}N$. These are [the areas of $N$ rectangles][^arch] of t
 
 So at $\frac1{2N}$ the sums tend to a number, and this number is not $\frac12$. It is
 
-$$G = \frac1\pi\int_0^\pi\frac{\sin u}u\,du = 0.5895\dots$$
+$$G = \frac1\pi\int_0^\pi\frac{\sin u}u\,du \approx 0.5895$$
 
 :::write arch short | More than one half
 Show that $G > 0.58$. You may use that $\sin u \ge u - \frac{u^3}6 + \frac{u^5}{120} - \frac{u^7}{5040}$ for $u \ge 0$.
@@ -100,7 +100,7 @@ The same calculation works at $x = \frac s{2N}$ for each fixed $s > 0$. There th
   The three sums of the first picture, each drawn against $s = 2Nx$. They are almost the same curve.
 
 :::recall guess
-Both. At every fixed point the sum tends to the saw. But the highest value tends to $0.5895\dots$, with a million waves as well. It is taken nearer and nearer to the jump, and every fixed point is passed at some time.
+Both. At every fixed point the sum tends to the saw. But the highest value tends to $G \approx 0.5895$, and with a million waves it is still about that. It is taken nearer and nearer to the jump, and every fixed point is passed at some time.
 :::
 
 ## Why not higher?

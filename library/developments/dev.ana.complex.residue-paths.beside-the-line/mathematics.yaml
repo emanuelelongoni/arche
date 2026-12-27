@@ -6,54 +6,54 @@
     of q at least 2 larger than that of p. Then the integral of p/q over the real line is 2 pi i times the sum of the residues of p/q at the zeros of q with positive
     imaginary part.
   lean:
-    path: lean/Arche/Developments/BesideTheLine/Claim1.lean
-    declaration: Arche.Developments.BesideTheLine.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine1/Rectangle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Rectangle.certificate
+    scope: "Real quartic integral and full rational integral over the line, summing local residues over distinct upper roots. Uses expanding rectangles and quadratic decay."
 - id: m2
   place: '"The wrong function"'
   claim: >-
     For real t >= 0 the integral of cos(t x)/(1 + x^2) over the real line is pi e^{-t}. And cos i = (e + 1/e)/2, so pi cos i > pi.
   lean:
-    path: lean/Arche/Developments/BesideTheLine/Claim2.lean
-    declaration: Arche.Developments.BesideTheLine.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine1/Cosine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Cosine.certificate
+    scope: "Reparametrizes the certified Fourier inversion integral for t nonnegative and computes cos i and the strict comparison on the real axis."
 - id: m3
   place: '"A piece of the cake"'
   claim: >-
     The integral of 1/(1 + x^3) over x >= 0 is (pi/3)/sin(pi/3).
   lean:
-    path: lean/Arche/Developments/BesideTheLine/Claim3.lean
-    declaration: Arche.Developments.BesideTheLine.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine1/Beta.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Beta.cubic
+    scope: "Evaluates the cubic integral on the positive ray. The endpoint has measure zero."
 - id: m4
   place: '"Sums as round trips"'
   claim: >-
     If f is holomorphic near the whole number n, the residue of f(z) pi cot(pi z) at n is f(n). The sum of 1/(n^2 + 1) over all whole numbers n is pi (e^pi + e^-pi)/(e^pi
     - e^-pi).
   lean:
-    path: lean/Arche/Developments/BesideTheLine/Claim4.lean
-    declaration: Arche.Developments.BesideTheLine.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine1/Sum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Sum.certificate
+    scope: "Analytic remainder after removing the stated simple fraction for any integer and holomorphic germ, including removable cases, and the bilateral HasSum with the given exponential ratio."
 - id: m5
   place: Problem "All fractions at once"
   claim: >-
     Let 0 < m < n be whole numbers. The integral of x^{m-1}/(1 + x^n) over x >= 0 is (pi/n)/sin(pi m/n). For m = 1 it tends to 1 for n -> infinity.
   lean:
-    path: lean/Arche/Developments/BesideTheLine/Claim5.lean
-    declaration: Arche.Developments.BesideTheLine.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine1/Beta.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Beta.fractions
+    scope: "All positive integers m below n and the limit of the m equal to one integrals, ignoring only the null endpoint."
 - id: m6
   place: Problem "Two sums that know each other"
   claim: >-
     Let h, k >= 1 be whole numbers without a common divisor except 1. Let A be 1/k times the sum of cot(pi j/k) cot(pi h j/k) over 0 < j < k, and B be 1/h times the
     sum of cot(pi j/h) cot(pi k j/h) over 0 < j < h. Then A + B = -1 + (1 + h^2 + k^2)/(3 h k). The sum of cot^2(pi j/k) over 0 < j < k is (k-1)(k-2)/3.
   lean:
-    path: lean/Arche/Developments/BesideTheLine/Claim6.lean
-    declaration: Arche.Developments.BesideTheLine.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine1/Cot.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Cot.certificate
+    scope: "Both cotangent identities for positive coprime h and k, including one, via discrete Fourier sums and Dedekind reciprocity."

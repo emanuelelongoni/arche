@@ -24,10 +24,10 @@ piles:
     explanation: All waves are $1$ at $0$. $S_6$ keeps $e_3$, $e_4$ and $e_5$ with $\frac13 + \frac12 + 1 = \frac{11}6$.
       $S_7$ keeps $-e_7$ as well. $S_9$ keeps everything, and the terms cancel.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
-      declaration: Arche.Drills.Items.HalfOfASmallSum.cut_a_block
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/Finite.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Finite.cut_a_block
+      scope: "All three values at zero from the actual symmetric Fourier sums of Q on the period-one circle."
   - id: dev.ana.fourier.divergence.half-of-a-small-sum/one-for-all
     marks: {purpose: put-functions-together, capability: explain, about: [ana.fourier.divergence], needs: [], world: the
         circle, load: 3, belief: Adding all bad functions gives a function that is bad for every N.}
@@ -44,10 +44,10 @@ piles:
       + \ln N}{M^2}$, and since here $M$ is at least about $\sqrt[3]{N/10}$, their sum tends to $0$. So all partial sums
       of the whole series at $0$ stay bounded.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
-      declaration: Arche.Drills.Items.HalfOfASmallSum.one_for_all
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/All.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.All.one_for_all
+      scope: "Real continuous witnesses meet every individual bound and the weighted series converges in sup norm. Fejér averages exclude the proposed lower bound for every continuous sum. Does not require the explanatory polynomial construction."
 - name: norms
   title: How large can it become?
   show: 3
@@ -73,10 +73,10 @@ piles:
       it is at most $1$, and $f(x) = e^{10\pi ix}$ gives $1$. The third is an average of values of $f$ with the weight $2\cos^2\pi
       x \ge 0$, whose integral is $1$. So it is at most $1$, and the constant $1$ gives $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
-      declaration: Arche.Drills.Items.HalfOfASmallSum.three_norms
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/Norms.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Norms.three_norms
+      scope: "The stated three suprema are attained on the complex continuous periodic unit ball."
   - id: dev.ana.fourier.divergence.half-of-a-small-sum/which-stay-bounded
     marks: {purpose: decide-by-norms, capability: recognise, about: [ana.fourier.uniform-boundedness], needs: [], world: continuous
         functions, load: 3, belief: For a continuous function a difference over a short way makes up for every factor.}
@@ -101,10 +101,10 @@ piles:
       + \dots + \frac1n$ and $2$. In the last case the factor is large, but the interval is short. For the first and the
       third the norms are not bounded, so some continuous $f$ has unbounded values. For the third one can take $f(x) = 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
-      declaration: Arche.Drills.Items.HalfOfASmallSum.which_stay_bounded
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/Norms.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Norms.which_stay_bounded
+      scope: "All four choices with explicit counterexamples and uniform estimates for each continuous input. The lemma four_norms also gives the four exact operator norms."
   - id: dev.ana.fourier.divergence.half-of-a-small-sum/without-completeness
     marks: {purpose: use-completeness, capability: explain, about: [ana.fourier.uniform-boundedness], needs: [], world: finite
         sums of waves, load: 3, belief: Unbounded norms always give a bad vector.}
@@ -117,10 +117,10 @@ piles:
       does not contradict the principle, since $P$ is not complete. Its missing limits are the continuous functions, and
       there bad ones exist.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
-      declaration: Arche.Drills.Items.HalfOfASmallSum.without_completeness
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/Finite.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Finite.without_completeness
+      scope: "Every finite polynomial eventually equals its symmetric partial sums, giving bounded values at zero. Does not reprove the background claims about completion."
 - name: unique
   title: The coefficients are certain
   show: 1
@@ -145,7 +145,7 @@ piles:
     explanation: We have $4\cos^2(2\pi x) = 2 + 2\cos4\pi x = 2 + e^{4\pi ix} + e^{-4\pi ix}$. So one such series has $c_0
       = 5$ and $c_2 = c_{-2} = 1$, and all others $0$. By Cantor's theorem there is no other.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
-      declaration: Arche.Drills.Items.HalfOfASmallSum.which_coefficients
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/Cantor.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.Cantor.which_coefficients
+      scope: "Every coefficient determined by pointwise convergence of all symmetric sums via the certified Cantor uniqueness theorem."

@@ -6,10 +6,10 @@
     the integral of gamma'/gamma over [0, 1] is 2 pi i times a whole number, and this number is theta(1) - theta(0) for every continuous real theta with gamma(t)
     = |gamma(t)| e^{2 pi i theta(t)}.
   lean:
-    path: lean/Arche/Developments/NeverAHalf/Claim1.lean
-    declaration: Arche.Developments.NeverAHalf.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf1/Wire.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Wire.certificate
+    scope: "Integral for a continuous closed path with finitely many C1 pieces equals two pi i times an integer. Every continuous angle in turns has this increment."
 - id: m2
   place: '"One can count crossings"'
   claim: >-
@@ -17,29 +17,29 @@
     only, and near each of them let the imaginary part change its sign. Then the winding number around 0 is the number of times at which the sign changes from minus
     to plus, minus the number of times at which it changes from plus to minus.
   lean:
-    path: lean/Arche/Developments/NeverAHalf/Claim2.lean
-    declaration: Arche.Developments.NeverAHalf.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf1/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Crossings.certificate
+    scope: "For every continuous angle lift, the change in turns counts exactly the upward crossings less the downward crossings at the stated ray."
 - id: m3
   place: '"Equal numbers, one wire"'
   claim: >-
     Two continuous closed paths in the plane without 0 with the same winding number around 0 are homotopic through continuous closed paths in the plane without 0.
   lean:
-    path: lean/Arche/Developments/NeverAHalf/Claim3.lean
-    declaration: Arche.Developments.NeverAHalf.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf1/Homotopy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Homotopy.certificate
+    scope: "Equal winding expressed by continuous angle lifts yields a continuous free homotopy through closed paths avoiding zero by interpolating logarithms."
 - id: m4
   place: '"Far away", the pauses'
   claim: >-
     Let H be the space of square summable sequences, read as power series. For n >= 0 the index of T_{z^n} is -n and that of T_{z^{-n}} is n. For a complex a with
     |a| < 1 the multiplication by z - a on H is injective, and its image is the set of all h in H with h(a) = 0. For |a| > 1 it is bijective.
   lean:
-    path: lean/Arche/Developments/NeverAHalf/Claim4.lean
-    declaration: Arche.Developments.NeverAHalf.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf1/Shift.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Shift.certificate
+    scope: "Using the Fourier realization of square summable coefficients, proves both indices, interior injectivity and exact vanishing range, and exterior invertibility."
 - id: m5
   place: Problem "A whole number made of shares"
   claim: >-
@@ -47,17 +47,17 @@
     |c_k|^2 is the winding number of f around 0. If the sum of |k| |c_k|^2 is less than 1, then f = e^{2 pi i g} with a continuous real g of period 1. For f(x) =
     e^{2 pi i sin(2 pi x)} infinitely many c_k are not 0.
   lean:
-    path: lean/Arche/Developments/NeverAHalf/Claim5.lean
-    declaration: Arche.Developments.NeverAHalf.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf1/Shares.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Shares.certificate
+    scope: "Both Fourier sums and integral winding number for all C1 unit loops of period one, periodic real lift under the bound and infinite support for the sine example."
 - id: m6
   place: Problem "Two places with the same weather"
   claim: >-
     Let h be continuous on the unit circle with values in the plane without 0 and h(-z) = -h(z). Then its winding number around 0 is odd. For every continuous map
     g from the unit sphere in three-dimensional space to the plane there is a point p with g(p) = g(-p).
   lean:
-    path: lean/Arche/Developments/NeverAHalf/Claim6.lean
-    declaration: Arche.Developments.NeverAHalf.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexWindingNeverAHalf1/Weather.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Weather.certificate
+    scope: "Every continuous lifted angle has odd increment for an odd nonvanishing circle map. Includes lift existence and the sphere result via Borsuk-Ulam in the complex plane times the real line."

@@ -26,10 +26,10 @@ piles:
       $4$, although $f(0) = 6$. At $\frac18$ the function is constant nearby, so the sums tend to $6$. At $\frac14$ the
       middle is $4$ again.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.limits_with_jumps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Limits.limits_with_jumps
+      scope: "Limits of the actual symmetric partial sums at zero, one eighth and one quarter for the given periodic step, by the local Dini criterion."
   - id: dev.ana.fourier.gibbs.getting-worse/series-from-the-saw
     marks: {purpose: find-a-series-by-a-point, capability: apply, about: [ana.fourier-pointwise.dini], needs: [], world: series,
       load: 2, belief: A function with a jump cannot give the value of a series.}
@@ -41,10 +41,10 @@ piles:
     explanation: Take $x = \frac14$. Then $\sin\frac{\pi k}2$ is $0$ for even $k$ and $1, -1, 1, \dots$ for $k = 1, 3, 5,
       \dots$ So $w(\frac14) = \frac14 = \frac1\pi\bigl(1 - \frac13 + \frac15 - \cdots\bigr)$, and the sum is $\frac\pi4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.series_from_the_saw
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Limits.series_from_the_saw
+      scope: "The alternating odd reciprocal partial sums converge to c times pi exactly for c equal to one quarter."
 - name: excess
   title: At a point, or everywhere
   show: 2
@@ -77,19 +77,19 @@ piles:
       > 0.58$, while $w(x) < \frac12$. So the second and the third statement are false. In the mean the error tends to $0$:
       its square has the integral $\sum_{k > N}\frac1{2\pi^2k^2}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.what_tends_to_the_saw
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Saw.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Saw.answers
+      scope: "All four options, including pointwise convergence, failure of uniform convergence and of the proposed peak limit, and squared error tending to zero by dominated convergence."
   - id: dev.ana.fourier.gibbs.getting-worse/where-is-the-top
     marks: {purpose: zoom-with-the-frequency, capability: apply, about: [ana.fourier-pointwise.gibbs], needs: [], world: the
         circle, load: 2, belief: With more waves the excess becomes lower.}
     form: numbers
     question: Let $w$ have the period $1$ with $w(0) = 0$ and $w(x) = \frac12 - x$ for $0 < x < 1$, and let $S_Nw(x) = \displaystyle\sum_{k
       = 1}^N\frac{\sin2\pi kx}{\pi k}$. For large $N$ the first and highest top of $S_Nw$ to the right of $0$ lies at about
-      $x = \frac1{2N}$. Somebody draws $S_{100}w$ and $S_{800}w$. By which factor must the $x$-direction be stretched more
-      in the second drawing, so that the two tops stand at the same place? And how high is the top in the second drawing,
-      if it is $0.59$ in the first, rounded to two decimals?
+      $x = \frac1{2N}$. Somebody draws $S_{100}w$ and $S_{800}w$. The first height
+      rounds to $0.58$. To the nearest whole number, by what factor must the second drawing be stretched horizontally
+      to align the first tops? And what is the second height, rounded to two decimals?
     rows:
     - the factor
     - the height
@@ -97,7 +97,8 @@ piles:
     - 8
     - '0.59'
     explanation: The place of the top moves from about $\frac1{200}$ to about $\frac1{1600}$, which is $8$ times nearer.
-      The height tends to a limit $0.5895\dots$, and it does not go down to $\frac12$.
+      The two heights
+      are $0.5845$ and $0.5889$, up to $0.0001$. They tend to a limit $G \approx 0.5895$ and do not go down to $\frac12$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/GettingWorse.lean
@@ -115,7 +116,7 @@ piles:
         circle, load: 2, belief: The excess depends on the height of the function.}
     form: numbers
     question: 'A function with period $1$ is constant near $0$ on each side: $3$ to the left and $7$ to the right. It has
-      no other jump, and between the jumps a continuous slope. Let $G = 0.5895\dots$ be the limit of the highest values
+      no other jump, and between the jumps a continuous slope. Let $G \approx 0.5895$ be the limit of the highest values
       for a saw that jumps from $-\frac12$ to $\frac12$. To the right of $0$ the highest values of the partial sums near
       the jump tend to $7 + c\,(G - \frac12)$. Find $c$. And what do the partial sums at $0$ tend to?'
     rows:
@@ -127,10 +128,10 @@ piles:
     explanation: Subtract $4$ times the saw. The rest is continuous, and its partial sums tend to it uniformly. So the excess
       is $4$ times the excess $G - \frac12$ of the saw. That is about $0.36$. At $0$ the sums tend to the middle.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.excess_of_a_jump
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Excess.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Excess.excess_of_a_jump
+      scope: "At the jump the limit is five. Actual local right maxima on any sufficiently small fixed interval tend to seven plus four times the exact Gibbs excess."
 - name: variation
   title: Up and down
   show: 2
@@ -155,10 +156,10 @@ piles:
     explanation: The sine goes up by $1$, down by $2$ and up by $1$. The second function falls from $0$ to $-\frac14$ and
       rises to $0$. The third only rises, by $1$ altogether.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.total_way
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Variation.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Variation.total_way
+      scope: "Exact total variations four, one half and one by monotone pieces on the closed interval."
   - id: dev.ana.fourier.gibbs.getting-worse/which-have-bounded-variation
     marks: {purpose: recognise-bounded-variation, capability: recognise, about: [ana.fourier-pointwise.jordan], needs: [],
       world: the line, load: 2, belief: A continuous function on a closed interval has bounded variation.}
@@ -184,7 +185,7 @@ piles:
       + 1/2)}$ with changing signs, and the sum of these heights has no bound. The last one swings between $-1$ and $1$
       infinitely often.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/GettingWorse.lean
-      declaration: Arche.Drills.Items.GettingWorse.which_have_bounded_variation
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse2/Variation.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse2.Variation.which_have_bounded_variation
+      scope: "All four options on the stated interval, by monotone pieces, harmonic comparison, a Lipschitz estimate and the product criterion."

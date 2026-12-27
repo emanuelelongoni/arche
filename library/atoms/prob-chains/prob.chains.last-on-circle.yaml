@@ -1,0 +1,18 @@
+id: prob.chains.last-on-circle
+kind: statement
+cluster: prob-chains
+status: draft
+title: The last place on a circle
+gist: A walker on a circle visits every place in the end, and each place except the start is equally likely to be
+  the last.
+body: |-
+  Let $n\ge3$. A walker on $\mathbb Z/n$ starts at $0$ and in each step adds $1$ or $-1$, each with the chance $\frac12$ and independently. Almost surely every place is visited. For every place $v\ne0$ the chance that $v$ is the last place to be visited for the first time is
+  $$\frac1{n-1}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: The walk on the circle is a chain.

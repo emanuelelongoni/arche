@@ -23,10 +23,10 @@ piles:
       $\frac1{2i \cdot 3} = \frac1{6i}$ and $\frac1{(-3) \cdot 4i} = -\frac1{12i}$. Together $\frac1{12i}$, so the integral
       is $\frac\pi6$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BesideTheLine.lean
-      declaration: Arche.Drills.Items.BesideTheLine.two_areas
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine2/Integrals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine2.Integrals.two_areas
+      scope: "Evaluates both whole-line integrals exactly via translation, scaling and partial fractions instead of residues."
   - id: dev.ana.complex.residue-paths.beside-the-line/free-way-back
     marks: {purpose: estimate-the-way-back, capability: recognise, about: [ana.complex.residue-paths], needs: [], world: integrals,
       load: 3, belief: It is enough that the function tends to zero.}
@@ -53,10 +53,10 @@ piles:
       = iR$ the size $\frac{e^R}{R^2 - 1}$. By the residue at $i$ and the integral over the line one sees that the half
       circle keeps a part that is not $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BesideTheLine.lean
-      declaration: Arche.Drills.Items.BesideTheLine.free_way_back
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine2/Arc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine2.Arc.free_way_back
+      scope: "All four oriented semicircle integrals. Decay by estimates for the first and third, nonzero limits for the other two using the full circle integral and symmetry."
 - name: wave
   title: With a wave
   show: 2
@@ -79,10 +79,10 @@ piles:
     explanation: Take $\frac{e^{2iz}}{z^2 + 9}$ above the line. The pole is $3i$, with the residue $\frac{e^{-6}}{6i}$.
       So the integral is $\frac{2\pi i}{6i}e^{-6} = \frac\pi3e^{-6}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BesideTheLine.lean
-      declaration: Arche.Drills.Items.BesideTheLine.waves_and_poles
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine2/Integrals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine2.Integrals.waves_and_poles
+      scope: "Exact cosine integral π exp(−6)/3 by Fourier inversion of a decaying exponential."
   - id: dev.ana.complex.residue-paths.beside-the-line/too-large
     marks: {purpose: check-by-a-rough-bound, capability: recognise, about: [ana.complex.residue-paths], needs: [], world: integrals,
       load: 1, belief: One must compute an integral to judge a result.}
@@ -93,10 +93,10 @@ piles:
     explanation: As $|\cos5x| \le 1$, the integral is at most $\int_{-\infty}^\infty\frac{dx}{1 + x^2} = \pi \approx 3.14$.
       (The value is $\pi e^{-5} \approx 0.02$.)
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BesideTheLine.lean
-      declaration: Arche.Drills.Items.BesideTheLine.too_large
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine2/Integrals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine2.Integrals.too_large
+      scope: "Absolute value bounded by π by cosine domination, excluding 3.5, plus the exact π exp(−5) by Fourier inversion and scaling."
 - name: sums
   title: Sectors and sums
   show: 2
@@ -122,10 +122,10 @@ piles:
     explanation: $z^n$ repeats itself if $z$ is turned by $\frac1n$ of a round. The poles of $\frac1{1 + z^6}$ have the
       angles $30°, 90°, 150°, \dots$ Two of them lie between $0°$ and $120°$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BesideTheLine.lean
-      declaration: Arche.Drills.Items.BesideTheLine.turn_to_the_same_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine2/Sector.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine2.Sector.certificate
+      scope: "Least positive turns for fifth and sixth powers, and the exact two poles of the reciprocal in the open third-turn sector via negative meromorphic order."
   - id: dev.ana.complex.residue-paths.beside-the-line/residues-of-the-cotangent
     marks: {purpose: sum-by-residues, capability: apply, about: [ana.complex.residue], needs: [], world: series, load: 2,
       belief: Every zero of a denominator gives a residue that is not zero.}
@@ -143,7 +143,7 @@ piles:
       near $n$ it is $f(n)$. So we get $3^2 + 1 = 10$ and $\cos0 = 1$. At $\frac12$ the cotangent factor is $\pi\cot\frac\pi2
       = 0$. So the quotient is bounded there, and the residue is $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BesideTheLine.lean
-      declaration: Arche.Drills.Items.BesideTheLine.residues_of_the_cotangent
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexResiduePathsBesideTheLine2/Cot.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine2.Cot.residues_of_the_cotangent
+      scope: "All three residues via equality to the simple principal part plus an analytic remainder on a punctured neighbourhood. The half-integer case is removable."

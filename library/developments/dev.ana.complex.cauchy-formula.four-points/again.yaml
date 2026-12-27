@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The corners change places'
+  ask: 'Why is the average of $z^k$ over the $n$ corners $0$, if $0 < k < n$?'
+  say: 'Turn the polygon by one place. The corners only change places, so the sum stays the same. But every term is
+    multiplied by $\zeta^k$, and this is not $1$. So the sum is $0$.'
+- part: 'More and more corners'
+  ask: 'For a point that is not the centre one takes a weighted average. What do the weights depend on, and what not?'
+  say: 'The weight of $w$ is $\frac w{w - z}$. It depends on the two points only, not on the function. The nearer $w$ is to
+    $z$, the larger is its absolute value.'
+- part: 'The function that has a hole'
+  ask: 'How does one prove Cauchy''s formula, although $\frac{f(w)}{w - z}$ has a hole at $z$?'
+  say: 'One takes $f(z)$ away in the numerator. The quotient is then continuous if it gets the value $f''(z)$ at $z$, and one
+    bad point does no harm to round trips. So its integral is $0$. What remains is $f(z)$ times the integral of
+    $\frac1{w - z}$, which is $2\pi i$. The function must be holomorphic on an open set that contains the closed
+    disc.'
+- part: 'Where does $z$ stand?'
+  ask: 'One derivative at each point, and one gets all of them. Where do they come from?'
+  say: 'In Cauchy''s formula $z$ stands only in $\frac1{w - z}$, and this is a geometric series. So $f$ is a power series
+    around $a$, on every open disc around $a$ on which it is holomorphic.'
+- part: 'May the circle say anything it likes?'
+  ask: 'Is there a holomorphic function inside for all continuous values on the circle?'
+  say: 'No. The values $\bar w$ on $|w| = 1$ belong to no function that is continuous on the closed disc and holomorphic
+    inside. Its round trips would cost $0$, and $\bar w$ gives $2\pi i$. The values on the circle must fit to each
+    other.'
+- part: 'Limits'
+  ask: 'Why is a uniform limit of holomorphic functions holomorphic, when derivatives do not go well with limits?'
+  say: 'Integrals do. A continuous function with the integral $0$ round all triangles is on each disc the derivative of a
+    holomorphic function, and so it is holomorphic itself. This description passes to a limit that is uniform on every
+    closed disc in the open set.'

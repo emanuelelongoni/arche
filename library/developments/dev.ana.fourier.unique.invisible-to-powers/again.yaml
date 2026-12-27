@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A proof that is none'
+  ask: '$f$ is the sum of its waves, and all shares are $0$, so $f = 0$. What is wrong with this proof?'
+  say: 'That $f$ is the sum of its waves was never shown. If a function hid from all waves, its partial sums would all be
+    $0$, and it would not be their limit.'
+- part: 'A sum is an average'
+  ask: 'Why does one take averages of the partial sums? What does the new weight have that the old one lacks?'
+  say: 'Both sums are averages of the values $f(x - t)$ with a weight of total $1$. The weight $D_N$ of the partial sum has
+    negative parts. The weight $F_N = \frac1N|1 + e_1 + \dots + e_{N - 1}|^2$ of the averages is never negative, and
+    it crowds at $t = 0$. So $\sigma_Nf \to f$ uniformly for every continuous $f$ on the circle.'
+- part: 'Nobody hides'
+  ask: 'How does one see that two continuous functions with the same shares are equal? Give the short proof, or the one with
+    a detector.'
+  say: 'The averages $\sigma_N$ are made from the shares only. So they are the same for both, and they tend to both. Or: if
+    the difference $h$ is real with $h(0) > 0$, a high power of $1 + \cos2\pi x - \cos2\pi\delta$ is a finite sum of
+    waves that is huge near $0$. So its product with $h$ cannot have the integral $0$.'
+- part: 'Everything is there'
+  ask: 'Fejér''s theorem speaks of averages. Why do the partial sums themselves come close to $f$ in the mean?'
+  say: '$\sigma_Nf$ is one of the sums with frequencies up to $N$, and $S_Nf$ is the best of them in the mean. So $\|f -
+    S_Nf\| \le \|f - \sigma_Nf\| \to 0$. Hence $\int_0^1|f|^2 = \sum|\hat f(n)|^2$ for continuous $f$.'
+- part: 'Without slow waves'
+  ask: '$f$ is real and continuous, not $0$, and its shares are $0$ for all $|n| \le N$. Why must it change its sign often?'
+  say: 'If it changed its sign too seldom, one could build a sum $q$ of the slow waves that changes its sign at the same
+    places. Then $fq$ would nowhere be negative, but its integral is $0$. So there are at least $2N + 2$ changes in a
+    round.'

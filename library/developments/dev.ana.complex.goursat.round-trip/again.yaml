@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Adding up steps'
+  ask: 'What is added up in an integral along a path, and how large can the result be?'
+  say: 'Every small step, multiplied by the value of $f$ at the place where one is. Both are complex numbers. If $|f| \le M$
+    on the path, the result is at most $M$ times the length of the path.'
+- part: 'Two reasons and a remainder'
+  ask: 'Why does $z$ cost nothing on a round trip, and $\bar z$ something? What does $\bar z$ measure?'
+  say: '$z$ has the antiderivative $\frac{z^2}2$, so only the ends count. Round a triangle, counterclockwise, $\bar z$ gives
+    $2i$ times the area. And the part with $\bar h$ is just the one that a complex derivative forbids.'
+- part: 'Very many small triangles'
+  ask: 'One cuts the triangle into very many small ones, with a very small error on each. What is missing in this proof?'
+  say: 'One size that is small enough for all points at once. A derivative at each point only says that near *this* point the
+    error is at most $\varepsilon|z - z_0|$, from some size on, and this size may depend on the point.'
+- part: 'Follow the worst part'
+  ask: 'How does one avoid having to know about all points at once?'
+  say: 'One always goes on into a part that has at least a quarter of the integral. These triangles shrink to one point
+    $z_0$, and only there the derivative is used. It gives $|I(\Delta)| \le \varepsilon d\ell$ for every $\varepsilon
+    > 0$. The triangle must lie in the open set together with its inside.'
+- part: 'From triangles to all closed paths'
+  ask: 'How does one get from triangles to every closed path in a disc?'
+  say: 'One does not cut the path up. One builds an antiderivative: $F(z)$ is the integral along the straight way from the
+    centre to $z$. The triangle with the corners $a$, $z$, $z + h$ shows that $F'' = f$, because $f$ is continuous.
+    Then only the ends count.'
+- part: 'A hole'
+  ask: '$\frac1z$ is holomorphic and still gives $2\pi i$ round $0$. Why does this not contradict the theorem?'
+  say: 'The theorem asks for the inside, too, and $0$ is missing there. On each disc without $0$ there is a logarithm. If one
+    takes it along once round $0$, counterclockwise, it comes back larger by $2\pi i$.'

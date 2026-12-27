@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Move the cut'
+  ask: 'A small sum can have a large half. How does this half become a partial sum?'
+  say: 'A partial sum cuts at $N$ and $-N$, and the harmful cut lies at the frequency $0$. Multiplying by a wave moves all
+    frequencies and does not change the size of the function at any place. So one moves the middle of the sum to $N$.'
+- part: 'One function for all'
+  ask: 'Each $Q_n$ is harmless in the end. How does one get one continuous function with unbounded partial sums at $0$?'
+  say: 'One adds infinitely many of them with the factors $\frac1{j^2}$, so that the sum converges uniformly. The frequencies
+    of the pieces must not overlap, so that a cut meets only one piece. And they must grow so fast that $\ln n_j$
+    beats $j^2$.'
+- part: 'Was it an accident?'
+  ask: 'For each $N$ there is a function that is bad for this $N$. Why is there one that is bad for infinitely many $N$?'
+  say: 'The norms of the maps $f \mapsto S_Nf(0)$ are the integrals of $|D_N|$, and these are not bounded. In a complete
+    space one can go in smaller and smaller steps, one for each map, so that later steps do not destroy what was
+    reached. So maps that are bounded at each vector have bounded norms.'
+- part: 'What does not go wrong'
+  ask: 'A series of waves converges to $0$ at every point. Why must all its coefficients be $0$, and what is difficult about
+    it?'
+  say: 'One may not integrate the series itself, since one only knows convergence at each point. So one integrates each term
+    twice, and then the series converges uniformly. With the part $\frac{c_0x^2}2$ from the constant term it turns out
+    to be a straight line. The other terms have the period $1$ and a bounded sum. So $c_0$ and the slope are $0$, and
+    then all other coefficients, too.'

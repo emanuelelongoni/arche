@@ -1,0 +1,32 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A share for every pitch'
+  ask: 'On the circle the shares form a list, on the line a function. Why? And what does $\hat f$ do if $f$ is squeezed,
+    shifted or differentiated?'
+  say: 'On the circle only the waves with whole frequencies fit. On the line every real $\xi$ is a frequency. Squeezing $f$
+    stretches $\hat f$ and makes it lower. A shift becomes a factor of absolute value $1$, and a derivative becomes
+    the factor $2\pi i\xi$. We take Schwartz functions, for which all these integrals exist.'
+- part: 'The function that stays'
+  ask: 'Why is the bell $e^{-\pi x^2}$ its own transform? No integral is needed except the area.'
+  say: 'It satisfies $\gamma'' = -2\pi x\gamma$. The transform exchanges differentiating and multiplying by $x$, up to
+    factors, and so $\hat\gamma$ satisfies the same equation. Hence $\hat\gamma$ is a multiple of $\gamma$, and
+    $\hat\gamma(0) = \int\gamma = 1$ fixes the multiple.'
+- part: 'The way back'
+  ask: 'If one puts the definition into the formula for the way back and exchanges the integrals, the inner integral has no
+    value. How is this repaired?'
+  say: 'One multiplies by a very wide bell. Then the exchange is allowed, and the inner integral is a narrow bell with the
+    area $1$. So the result is an average of $f$ near $x$. If the wide bell becomes wider and wider, both sides have a
+    limit, and $f(x) = \int\hat f(\xi)e^{2\pi i\xi x}\,d\xi$ is left.'
+- part: 'The same without a limit'
+  ask: 'The way there and back respects multiplying by $x$ and differentiating. Why must it be the identity?'
+  say: 'Because it respects multiplying by $x$, its value at $a$ depends only on $f(a)$. So it multiplies $f$ by a function
+    $c$. Because it respects the derivative, $c$ is constant. The bell comes back unchanged, so $c = 1$. The map must
+    be linear with complex numbers.'
+- part: 'Lengths stay'
+  ask: '$\int|f|^2 = \int|\hat f|^2$. From what does this follow?'
+  say: 'From $\int\hat fg = \int f\hat g$, where both sides are the same double integral, and from the way back: for $g$ one
+    takes the complex conjugate of $\hat f$, and its transform is the conjugate of $f$.'
+- part: 'Which functions keep their form?'
+  ask: 'If $f$ is not $0$ and $\hat f = \lambda f$, why are there only four possibilities for $\lambda$? And how does one see
+    that all four occur?'
+  say: 'Four transforms give $f$ again, so $\lambda^4 = 1$. The operation $f \mapsto 2\pi xf - f''$ leads from the bell to
+    one Hermite function after another, and each step multiplies the eigenvalue by $-i$.'

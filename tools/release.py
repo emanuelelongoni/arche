@@ -2,6 +2,7 @@
 """From draft to published: which route each text takes to the site, and the log of what went online.
 
     python3 tools/release.py draw --name NAME --n 7 TEXTS.txt    draw by lot what the owner reads of a batch
+    python3 tools/release.py prepare --target REF --yes FILE     make the commit of a release, with the approved texts only
     python3 tools/release.py log --release SHA --yes FILE        write a release into the log, after `online` has moved
     python3 tools/release.py show TEXT                           every publication of one text, with the command for its changes
     python3 tools/release.py check                               whether the log is whole and agrees with `online`
@@ -24,7 +25,7 @@ import astra  # noqa: E402
 HOME = Path("docs/releases")
 ROUTES = ("yours", "lot", "automatic")
 WAYS = {"read": "read by the owner", "listed": "approved by the owner from the list", "batch": "passed with its batch, not read by the owner",
-        "automatic": "passed by rule, not read by the owner", "unrecorded": "before the log was kept"}
+        "automatic": "passed by rule, not read by the owner", "linked": "no word changed, only a link to a reading in this release", "unrecorded": "before the log was kept"}
 LINE = re.compile(r"^- .*\(`([a-z]+:[\w.-]+)` as of `([0-9a-f-]+)`\): (read|listed|batch|automatic)(?:; route (yours|lot|automatic))?(?:; (.*))?$", re.M)
 
 
@@ -133,6 +134,14 @@ def approvals(text):
     return out
 
 
+def only_linked(old, new, unit):
+    """Whether a design says what it said, and only names more of its readings as written."""
+    import yaml
+    from release_tree import without_links
+    return unit.startswith("design:") and without_links(*(yaml.safe_load(old.read(p)) for p in old.parts(unit))) == without_links(
+        *(yaml.safe_load(new.read(p)) for p in new.parts(unit)))
+
+
 def release_lines(old, new, at, title, yes, read, look=lambda unit: []):
     """The lines of one release, or a list of what stands in its way: a text that changes without the owner's yes."""
     before, after, lines, wrong = versions(old), versions(new), [], []
@@ -140,6 +149,8 @@ def release_lines(old, new, at, title, yes, read, look=lambda unit: []):
     reviews = {(r["unit"], r["text"]): r.get("url") for r in read}
     for unit, was, now in changes(before, after):
         mark, how, way, why = yes.get(unit, (None, None, None, None))
+        if mark is None and was and now and only_linked(old, new, unit):
+            mark, how, way, why = now, "linked", "automatic", "Names a reading that went online."
         if mark is None or (now and not now.startswith(mark)):
             wrong.append(f"{unit}: " + ("goes online without a yes" if mark is None else f"the yes was for {mark}, this is {now[:10]}"))
             continue
@@ -164,6 +175,28 @@ def command_log(args):
     with open(HOME / "log.jsonl", "a", encoding="utf-8") as log:
         log.writelines(json.dumps(line, ensure_ascii=False) + "\n" for line in lines)
     print(f"{len(lines) - 1} texts written into the log")
+
+
+def command_prepare(args):
+    import release_tree
+    old, new = astra.Tree(args.online), astra.Tree(args.target)
+    yes = {u: mark for u, (mark, *_) in approvals(Path(args.yes).read_text(encoding="utf-8")).items()}
+    files, held, atoms, faults = release_tree.compose(old, new, yes)
+    if faults:
+        sys.exit("release: nothing is made.\n" + "\n".join(faults))
+    made = {}
+    read = lambda path: made.get(path) or astra.blob(files[path][1])  # noqa: E731
+    linked, lost = release_tree.link(files, read, new.read, new.files, old)
+    made |= linked
+    trimmed = release_tree.trim(files, read)
+    sha = release_tree.commit(files, {**linked, **trimmed}, old.sha, args.title or f"Release of {datetime.date.today()}")
+    print(f"{sha}\n{len(yes)} texts approved, {len(held)} held back, {len(atoms)} atoms without a certificate held back"
+          + "".join(f"\n{len(what)} files {how}" for what, how in ((linked, "of the plan name a reading that is new in them"),
+                                                              (trimmed, "of /next left out what is not there")) if what)
+          + "".join(f"\nno place in the plan: {name}" for name in lost))
+    wants = release_tree.wants(astra.Tree(sha), new, yes)
+    if wants:
+        sys.exit("release: not ready. These approved texts use what is held back:\n" + "\n".join(wants))
 
 
 def command_draw(args):
@@ -221,6 +254,11 @@ def main():
     p.add_argument("--yes", required=True, help="what the desk copied when the owner approved the release")
     p.add_argument("--at", help="when it was online, in UTC; now if left out")
     p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("prepare")
+    p.add_argument("--online", default="origin/online")
+    p.add_argument("--target", required=True, help="the merged and checked commit that the texts are taken from")
+    p.add_argument("--yes", required=True, help="what the desk copied when the owner approved the release")
+    p.add_argument("--title")
     p = sub.add_parser("draw")
     p.add_argument("--name", required=True)
     p.add_argument("--n", type=int, default=7)

@@ -146,6 +146,8 @@ Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if
 
 *If $x$ has finite order $n$*, use that products pass. $x$ and $e$ pass, so $x^{n-1}$ passes. And $x^{n-1} = x^{-1}$. So both $x$ and its inverse pass.
 
+::proofs three-ways-to-be-safe
+
 The first two proofs count, once elements and once cosets. The third counts nothing. It finds the inverse among the products.
 
 :::recall guess

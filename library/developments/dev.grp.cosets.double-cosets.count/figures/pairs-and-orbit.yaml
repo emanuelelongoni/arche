@@ -1,0 +1,43 @@
+# Every strut is a true dependence: what stands lower is used by what stands higher (web/lib/proofmap.ts).
+alt: >-
+  Two stems that rise to one goal, the size of the double coset HgK for finite H and K. The ground: an element x of H that lies in gKg⁻¹ too. Left stem, by expressions: a second expression of hgk begins with hx, so each element is written in as many ways as there are such x. Right stem, by an action: a pair leaves g in its place exactly when its first member is such an x, so HgK is an orbit and the stabiliser of g has as many elements.
+caption: 'Both divide the number of pairs by the size of the overlap. On the left the overlap counts the ways to write one element, and on the right the pairs that do not move $g$.'
+height: {wide: 690, narrow: 760}
+ground: {wide: 548, narrow: 616}
+rooms:
+  goal:
+    text: '$|HgK| = \dfrac{|H| \cdot |K|}{|H \cap gKg^{-1}|}$'
+    wide: [50, 52, 56, 100]
+    narrow: [50, 52, 84, 100]
+    tone: goal
+  left:
+    text: 'Each element is $hgk$ in<br>$|H \cap gKg^{-1}|$ ways'
+    wide: [23, 226, 41, 108]
+    narrow: [24, 232, 43, 128]
+  right:
+    text: '$HgK$ is an orbit, with<br>$|H \cap gKg^{-1}|$ pairs<br>in the stabiliser of $g$'
+    wide: [77, 226, 41, 108]
+    narrow: [76, 232, 43, 128]
+  leftfoot:
+    text: '$hgk = h''gk''$ gives<br>$h'' = hx$, and then<br>$k''$ is known'
+    wide: [23, 410, 41, 104]
+    narrow: [24, 444, 43, 124]
+  rightfoot:
+    text: '$(x, k)$ leaves $g$ in its<br>place exactly when<br>$k = g^{-1}xg$'
+    wide: [77, 410, 41, 104]
+    narrow: [76, 444, 43, 124]
+  foot:
+    text: 'an element $x$ of $H$<br>that lies in $gKg^{-1}$ too'
+    wide: [50, 616, 58, 96]
+    narrow: [50, 684, 84, 100]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [leftfoot, left, 13, -8]
+  - [rightfoot, right, 13, 8]
+  - [foot, leftfoot, 14, -20]
+  - [foot, rightfoot, 14, 20]
+routes:
+  - {text: expressions, wide: [16, 136], narrow: [13, 142]}
+  - {text: an action, wide: [84, 136], narrow: [87, 142]}

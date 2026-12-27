@@ -139,6 +139,8 @@ Something stands in it if $ah = bk$ for some $h$ in $H$ and $k$ in $K$. Then $a^
 
 So a cell that is not empty holds exactly one coset of $H \cap K$. There cannot be more of these cosets than cells, and this is the bound.
 
+::proofs chain-and-table
+
 ::live grp-cosets/residues m=4 n=6 x=5
 
 ::drills cells

@@ -143,6 +143,8 @@ One can see the last classes in another way. If $c \neq 1$, then $x = cx + k$ ha
 [^fixed]: ![fixed]
   Two conjugate maps modulo $7$. The large dot stays in its place: the first map leaves $0$ in its place, and the second $6$. The arrows have the same pattern, moved around the circle.
 
+::proofs shift-and-point
+
 ::live grp-products/cyclic-twist show=classes
 
 ::drills classes

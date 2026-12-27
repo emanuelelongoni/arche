@@ -139,6 +139,8 @@ A coset $gD$ determines the list $(gH_1, \dots, gH_r)$. If $g$ and $g'$ give the
 For the second proof, take the intersection of the first two. It has finite index, at most $[G : H_1]\,[G : H_2]$. Intersect it with $H_3$, and so on. After $r - 1$ steps we are done.
 :::
 
+::proofs lists-and-steps
+
 The two proofs do not show the same thing. The first one describes a coset of $D$ by a list, and this description works for infinitely many subgroups as well. The second one takes finitely many steps.
 
 If every two of the indices are coprime, we have equality again, by the same argument: the index of $D$ is a multiple of each of them, and so of their product, and it is not larger than the product.

@@ -119,6 +119,8 @@ One can see it for each prime by itself. Let the prime occur $\alpha$ times in $
 [^clamp]: ![clamp]
   The dark dot is $\min(\alpha, \max(\beta, \gamma))$, and also $\max(\min(\alpha, \beta), \gamma)$. It does not matter which end one looks at first.
 
+::proofs law-and-primes
+
 ::drills push-to-the-end
 
 The same can be said of subgroups. $H$ and $L$ are the ends of an interval, and $K$ is brought into it in two steps. To multiply by $H$ brings it above $H$, and to intersect with $L$ brings it below $L$. The law says that the order of the two steps does not matter.

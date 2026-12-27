@@ -119,6 +119,8 @@ The equation $hgk^{-1} = g$ says $k = g^{-1}hg$. So $h$ can be any element of $H
 
 So the stabiliser of $g$ has as many elements as the overlap at $g$. If $H$ and $K$ are finite, the number of pairs divided by this is the size of the orbit, and we have found the formula for $|HgK|$ a second time.
 
+::proofs pairs-and-orbit
+
 Orbits of one action may have different sizes. So there is no reason why double cosets should be equally large. That the cosets of a subgroup are, had to be proved: multiplication by a suitable element $a$ of $G$ carries a coset $gK$ to any other. But it carries $HgK$ to $aHgK$, and this need not be a double coset of $H$ and $K$. In $S_3$, with $H = K = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3)H$ is no double coset.
 
 There is a second way to see a double coset as an orbit. The set $HgK$ is the union of the left cosets $hgK$. These are the cosets to which the elements of $H$ carry $gK$.

@@ -495,7 +495,7 @@ Continuity is a promise about each point and its surroundings: a small enough st
 
 When the step brings any two points closer by one common factor below 1, and the space is not empty and nothing is missing from it. Then there is exactly one point that the step leaves alone, every start leads to it, and one knows how far one still is. The points need not be numbers. For functions the same theorem says that a law of change and a starting point fix what follows, at least for a while, if the speed is continuous and changes with the place at most in proportion to the change of place.
 
-*What belongs here.* A reading belongs if it solves an equation by repeating a map and proves from distances alone that this must work. Fixed points found by compactness, convexity or topology belong elsewhere.
+*What belongs here.* A reading belongs if it solves an equation by repeating a map and proves from distances alone that this must work. Compactness belongs here where it lets us ask only that different points come closer, without a common factor. Fixed points found by compactness, convexity or topology alone belong elsewhere.
 
 1. **When does repeating a step lead to a solution?** **Exists:** `dev.ana.contract.banach.repeating-a-step`. 1 atoms.
    - *Answer:* When one factor $q < 1$ serves for all pairs of points and the space is complete and not empty. The steps shrink like a geometric series, so the walk settles, and completeness gives it a place to settle on. If every two points come closer, but with no common factor, there may be no fixed point.

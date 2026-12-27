@@ -10,7 +10,7 @@ assumes: []
 
 Four pupils have learnt for $1$, $2$, $3$ and $4$ hours. The first two failed an examination, and the last two passed. (The numbers are invented.) How does the chance to pass depend on the hours?
 
-A straight line will not do, since sooner or later it leaves the interval from $0$ to $1$. So one bends it. Take a line $a + bx$, and send each number $t$ to
+A straight line will not do. If it is not level, it leaves the interval from $0$ to $1$, when the hours are many or few enough. So one bends it. Take a line $a + bx$, and send each number $t$ to
 
 $$\sigma(t) = \frac{1}{1 + e^{-t}} .$$
 
@@ -36,10 +36,10 @@ Put $a = -2.5\,b$, so that the curve has the height $\frac12$ in the middle betw
 As $1 - \sigma(t) = \sigma(-t)$, the four factors are $\sigma(1.5b)$, $\sigma(0.5b)$, $\sigma(0.5b)$ and $\sigma(1.5b)$. All of them grow with $b$ and tend to $1$. For $b = 5$ the product is about $0.85$, and for $b = 10$ about $0.99$.
 :::
 
-So a steeper curve is always better, and [no curve is the best][^steep]. The product comes as near to $1$ as one likes, but it never is $1$. The slopes $47$ and $212$ tell us when the programs lost patience. They tell us nothing about the pupils.
+So with the middle at $2.5$ hours a steeper curve is always better, and [no curve is the best][^steep]: the product comes as near to $1$ as one likes, but it is less than $1$ for every curve. The slopes $47$ and $212$ tell us when the programs lost patience. They tell us nothing about the pupils.
 
 [^steep]: ![steep]
-  The curves for $b = 1$, $3$ and $12$. The steeper the curve, the better it explains the four results. In the limit it is a step.
+  The curves for $b = 1$, $3$ and $12$. All have the height $\frac12$ at $2.5$ hours. The steeper such a curve is, the better it explains the four results. In the limit it is a step.
 
 This is strange. These data look clearer than any others: whoever learnt for more than two and a half hours passed. And just here the method has no answer.
 
@@ -77,11 +77,11 @@ On the left stands what was observed, and on the right what the model expects. O
 
 Start at $0$ and go out in the direction of a vector $\beta$. Look at the terms $-\ln(1 + e^{-t\,z_i \cdot \beta})$ for growing $t$.
 
-If $z_i \cdot \beta < 0$ for some $i$, then this term falls without end, since $\ln(1 + e^{tc}) \ge tc$. This is what we want. In such a direction the hill goes down.
+If $z_i \cdot \beta < 0$ for some $i$, then this term falls without end, since $\ln(1 + e^{tc}) \ge tc$. The other terms are never positive, so $L(t\beta)$ tends to $-\infty$. This is what we want, even if the hill may rise a little at first.
 
-If all $z_i \cdot \beta \ge 0$, then no term falls. If one of them is positive, then its term rises for ever, and there is no top.
+If all $z_i \cdot \beta \ge 0$, then no term falls. If one of them is positive, then there is no top: from *any* point $\gamma$ one can go to $\gamma + t\beta$. There no term falls, and at least one rises.
 
-What does the second case mean for the data? All answers $1$ have $x_i \cdot \beta \ge 0$ and all answers $0$ have $x_i \cdot \beta \le 0$, and not all are $0$. So the plane $x \cdot \beta = 0$ has [all the ones on one side and all the zeros on the other][^plane]. Points on the plane itself are allowed, but not all of them may lie there. We say that $\beta$ *separates* the data.
+What does this second case, with at least one positive product, mean for the data? All answers $1$ have $x_i \cdot \beta \ge 0$ and all answers $0$ have $x_i \cdot \beta \le 0$, and not all are $0$. So the plane $x \cdot \beta = 0$ has [all the ones on one side and all the zeros on the other][^plane]. Points on the plane itself are allowed, but not all of them may lie there. We say that $\beta$ *separates* the data.
 
 [^plane]: ![plane]
   Two numbers for each person. On the left a line separates the answers, with one point of each kind on it. On the right no line does.
@@ -96,13 +96,15 @@ Let $x_1, \dots, x_n \in \mathbb{R}^p$ and $y_1, \dots, y_n \in \{0, 1\}$ with $
 (c) If $L$ has a maximum, it is the only one if and only if $x_1, \dots, x_n$ span $\mathbb{R}^p$.
 :::
 
-One step is still missing. If no direction separates the data, then the hill goes down in *every* direction that changes at least one of the products $x_i \cdot \beta$. (In the other directions it is flat.) But there are infinitely many directions. Could it go down so slowly in some of them that far away there are always points as high as we like?
+One step is still missing. If no direction separates the data, then $L(t\beta)$ tends to $-\infty$ for *every* $\beta$ for which at least one of the products $x_i \cdot \beta$ is not $0$. (For the other $\beta$ it is constant.) But there are infinitely many directions. Could $L$ fall so late in some of them that far away there are always points higher than at $0$?
 
 :::pause
 Suppose that the $x_i$ span $\mathbb{R}^p$ and that nothing separates the data. For a vector $\beta$ of length $1$ let $m(\beta)$ be the largest of the numbers $-z_i \cdot \beta$. What do you know about $m$ on the sphere of all these $\beta$?
 +++
-It is positive everywhere. Otherwise all $z_i \cdot \beta \ge 0$. As $\beta$ does not separate, all would be $0$, but the $x_i$ span the space and $\beta \ne 0$. It is also continuous, and the sphere is closed and bounded. So $m$ has a least value $c > 0$ there. In every direction the hill goes down at least as fast as $-tc$: $L(t\beta) \le -tc$ for all $t \ge 0$. So outside a large ball $L$ is lower than at $0$, and within the ball it has a greatest value.
+It is positive everywhere. Otherwise all $z_i \cdot \beta \ge 0$. As $\beta$ does not separate, all would be $0$, but the $x_i$ span the space and $\beta \ne 0$. It is also continuous, and the sphere is closed and bounded. So $m$ has a least value $c > 0$ there. This gives a bound that is the same for all directions: $L(t\beta) \le -tc$ for all $t \ge 0$. So outside a large ball $L$ is lower than at $0$, and within the ball it has a greatest value.
 :::
+
+If the $x_i$ do not span the space, do the same within their span. A part of $\beta$ that is perpendicular to all $x_i$ changes none of the products.
 
 ::drills separated
 
@@ -114,13 +116,13 @@ $$b = \ln\left(\frac{k_1}{n_1 - k_1} : \frac{k_0}{n_0 - k_0}\right) ,$$
 
 [the logarithm of a quotient of odds][^ratio]. If one of the four numbers $k_0$, $n_0 - k_0$, $k_1$, $n_1 - k_1$ is $0$, there is no solution. This is not rare: a medicine helped all twelve patients who got it, and half of the others. Then no finite $b$ is the best.
 
-[^ratio]: See [Can one learn a chance from a sample with the wrong proportions?](/read/dev.prob.families.two-classes.half-are-ill) for why it is this number that survives an unbalanced sample.
+[^ratio]: See [Can one learn a chance from a sample with the wrong proportions?](/read/dev.prob.families.two-classes.half-are-ill) for why this number survives if the persons are chosen by their answer alone.
 
 What does one do in such a case? One can say honestly that the data give no upper bound for $b$. An interval that is open to one side is a good answer. Or one can bring in something else that one knows. If a slope of $47$ is absurd from the start, one can give large vectors a low weight beforehand, and maximise
 
 $$L(\beta) - \kappa\,\|\beta\|^2$$
 
-with a number $\kappa > 0$. This function goes down in every direction, so it always has a maximum, and only one. But then the answer depends on $\kappa$, and for separated data very much so. *The method answers now, but a part of the answer has been put in by hand.*
+with a number $\kappa > 0$. As $L \le 0$, this is at most $-\kappa\|\beta\|^2$. So it is lower outside a large ball than at $0$, and it has a maximum. There is only one, since $L$ is concave and $-\kappa\|\beta\|^2$ is strictly concave: in the middle between two maxima the value would be higher. But then the answer depends on $\kappa$, and for separated data very much so. *The method answers now, but a part of the answer has been put in by hand.*
 
 ::drills solve
 
@@ -152,7 +154,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A line can predict a chance if one bends it: $\sigma(a + bx)$. Then the odds are $e^{a+bx}$.
 - The logarithm of the likelihood is concave, so there is one hill at most.
 - The hill has a top exactly if no plane separates the answers. Too clear data have no best curve.
-- To pass from "in each direction" to "outside a ball" one needs that the sphere is closed and bounded.
+- To pass from "in each direction" to "outside a ball" one needs one positive number that serves all directions. A continuous positive function on the sphere has a least value, since the sphere is closed and bounded.
 :::
 
 ## Problems
@@ -164,7 +166,7 @@ The four pupils of the opening have learnt $1, 2, 3, 4$ hours, with the results 
 
 (b) What if the fifth pupil has learnt exactly $3$ hours and failed?
 
-(c) Suppose that in truth the chance to pass is $\sigma(a_0 + b_0x)$ with some finite $a_0, b_0$. More and more pupils with $1, 2, 3$ and $4$ hours are examined, independently. Will there be a best curve in the end?
+(c) Suppose that in truth the chance to pass is $\sigma(a_0 + b_0x)$ with some finite $a_0, b_0$. More and more pupils are examined, independently, and without end at each of the times $1$, $2$, $3$ and $4$ hours. Will there be a best curve in the end?
 +++ hint
 (b) May a point lie on the border?
 +++
@@ -194,5 +196,5 @@ Divide the numbers $c_i$ by their sum.
 
 (c) $2q_1 - q_2 = 0$ and $q_1 + q_2 = 1$ give $q_1 = \frac13$ and $q_2 = \frac23$. They need not be the true chances. They are the chances that fit the prices. Nothing was said about how likely the states are.
 
-(d) The separated data are a free lunch: a direction in which one never loses and sometimes wins. Whoever finds it, buys more and more of it. So the program with $b = 47$ and the program with $b = 212$ behave like greedy traders. *Where there is a free lunch, there is no best portfolio.*
+(d) The separated data are a free lunch: a direction in which one never loses and sometimes wins. Whoever finds it, buys more and more of it. So the program with $b = 47$ and the program with $b = 212$ behave like greedy traders. *Where there is a free lunch, every portfolio can be improved: add the free lunch to it. No state becomes worse, and at least one becomes better.*
 :::

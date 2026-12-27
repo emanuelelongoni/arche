@@ -6,6 +6,9 @@ import { PICKS, sign, total, way } from "../../components/study/hands/lin-det/te
 import { differences, through, value } from "../../components/study/hands/lin-det/through.ts";
 import { clock, column, mod, reach } from "../../components/study/hands/lin-det/whole.ts";
 import { send } from "../../components/study/hands/lin-det/areas.ts";
+import { direction, meet, mod as clockMod, points, squares, start } from "../../components/study/hands/lin-forms/conic.ts";
+import { across, corners, diagonal, disc, full, pair, signs, square, value3, witness, type Sym3 } from "../../components/study/hands/lin-forms/quadratic.ts";
+import { LONG, along, apply, best, by, cost, det, dot, mean, num, perp, split, tests, type Gram } from "../../components/study/hands/lin-nearest/right.ts";
 
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i);
 const all = <T,>(n: number, from: T[]): T[][] => (n ? all(n - 1, from).flatMap((l) => from.map((x) => [...l, x])) : [[]]);
@@ -100,4 +103,112 @@ test("ways and tilings: the sums with and without signs, and the determinant tha
   assert.deepEqual([tilings(ring).length, kasteleyn(ring), shape(ring).hole], [2, 0, true]);
   assert.equal(tilings(new Set(upTo(24))).length, 281);
   assert.ok(black(0));
+});
+
+const four = all(4, [-2, -1, 0, 1, 3]) as number[][];
+const forms = all(3, [-3, -1, 0, 1, 2]) as number[][];
+
+test("a form is a sum of two squares as soon as one begins with a good vector, and its signs do not change", () => {
+  for (const [a, h, c] of forms) {
+    const f = { a, h, c };
+    const { plus: p, minus: m } = signs(f);
+    for (const e of all(2, [-2, -1, 0, 1, 3]) as P2[]) {
+      const n = square(f, e);
+      if (!n) continue;
+      const g = across(f, e)!;
+      const k = square(f, g);
+      assert.equal(pair(f, e, g), 0);
+      assert.equal(n * k || 0, disc(f) * (e[0] * g[1] - e[1] * g[0]) ** 2 || 0);
+      assert.notEqual(e[0] * g[1] - e[1] * g[0], 0);
+      assert.deepEqual([[n, k].filter((x) => x > 0).length, [n, k].filter((x) => x < 0).length], [p, m]);
+    }
+  }
+});
+
+test("corner determinants, completed squares and values tell the same signs", () => {
+  for (const m of some(all(6, [-2, -1, 0, 1, 3]), 7) as Sym3[]) {
+    const A = full(m);
+    const d = corners(A);
+    const c = diagonal(A);
+    const [plus, minus] = [c.filter((x) => x[0] > 0).length, c.filter((x) => x[0] < 0).length];
+    assert.equal(c.length, 3);
+    if (d.every(Boolean)) {
+      const r = [d[0], d[0] * d[1], d[1] * d[2]];
+      assert.deepEqual([r.filter((x) => x > 0).length, r.filter((x) => x < 0).length], [plus, minus]);
+    }
+    assert.equal(Math.sign(d[2]) || 0, Math.sign(c.reduce((p, x) => p * x[0], 1)) || 0);
+    assert.equal(d.every((x) => x > 0), plus === 3);
+    // What the page shows as an example must exist whenever it speaks of one.
+    if (minus) assert.ok(value3(A, witness(A, true)!) < 0);
+    else if (plus < 3) assert.equal(value3(A, witness(A, false)!), 0);
+    else assert.equal(witness(A, false), null);
+  }
+});
+
+test("a conic has as many points as its lines say, and the two sets always meet", () => {
+  for (const s of [3, 5, 7, 11, 13])
+    for (let a = 1; a < s; a++)
+      for (let b = 1; b < s; b++) {
+        const split = squares(s).has(clockMod(-a * b, s));
+        for (let c = 0; c < s; c++) {
+          const on = points(a, b, c, s);
+          if (!c) assert.equal(on.length, split ? 2 * s - 1 : 1);
+          else {
+            assert.equal(on.length, split ? s - 1 : s + 1);
+            if (s > 7) continue;
+            const P = start(on, s);
+            const seen = upTo(s + 1).map((k) => meet(a, b, s, P, direction(k, s)));
+            assert.deepEqual([...seen.flatMap((m) => (m.second ? [m.second.join()] : [])), P.join()].sort(), on.map((p) => p.join()).sort());
+            assert.equal(seen.filter((m) => !m.q).length, split ? 2 : 0);
+            assert.equal(seen.filter((m) => m.q && !m.beta).length, 1);
+          }
+        }
+      }
+});
+
+test("a perpendicular line, and the two parts of a vector", () => {
+  const grams: Gram[] = [[[0, 1], [1, 0]], [[1, 0], [0, 1]], [[1, 0], [0, -1]], [[0, 1], [-1, 0]], [[1, 0], [0, 0]]];
+  for (const G of grams)
+    for (const [a, b, c, d] of four) {
+      const [v, w]: P2[] = [[a, b], [c, d]];
+      const p = perp(G, v);
+      if (p) assert.equal(by(G, v, p), 0);
+      else for (const e of [[1, 0], [0, 1]] as P2[]) assert.equal(by(G, v, e), 0);
+      const x = split(G, v, w);
+      assert.equal(!x, by(G, v, v) === 0);
+      if (x) assert.ok(Math.abs(by(G, v, x.r.map(num) as P2)) < 1e-9 && Math.abs(num(x.c) * a + num(x.r[0]) - c) < 1e-9);
+    }
+});
+
+test("lengths, shadows and slanted light", () => {
+  for (const [a, b, c, d] of four) {
+    const [v, w]: P2[] = [[a, b], [c, d]];
+    assert.equal(dot(v, w) ** 2 + det(v, w) ** 2, dot(v, v) * dot(w, w));
+    assert.equal(LONG[0]([a + c, b + d]) + LONG[0]([a - c, b - d]), 2 * LONG[0](v) + 2 * LONG[0](w));
+    const P = along(w, v);
+    assert.equal(!P, det(v, w) === 0);
+    if (!P) continue;
+    assert.equal(P[0][1].join() === P[1][0].join(), dot(v, w) === 0);
+    assert.deepEqual(apply(P, w).map(num), w);
+    assert.deepEqual(apply(P, v).map((x) => num(x) || 0), [0, 0]);
+  }
+});
+
+test("the best line has two right angles and the least sum of squares", () => {
+  for (const [a, b, c, d] of some(all(4, [0, 1, 2, 4]), 3) as number[][])
+    for (const e of [0, 3]) {
+      const pts: P2[] = [[a, b], [c, d], [e, 1]];
+      const l = best(pts);
+      assert.deepEqual(tests(pts, l).map((x) => x[0]), [0, 0]);
+      for (const [p, q] of all(2, [-1, 0, 0.5, 2]) as P2[]) {
+        const other = { c: [p * 2, 2] as const, d: [q * 2, 2] as const };
+        assert.ok(num(cost(pts, l)) <= num(cost(pts, other)) + 1e-9);
+        if (a === c && c === e && num(cost(pts, other)) - num(cost(pts, l)) < 1e-9) assert.ok(num(l.c) ** 2 + num(l.d) ** 2 <= p * p + q * q + 1e-9);
+      }
+    }
+  for (const [a, b] of [[0, 0], [0.5, -1], [1 / 3, 0]]) {
+    const n = 20000;
+    const by = upTo(n).reduce((s, i) => s + ((-1 + (2 * i + 1) / n) ** 2 - a - b * (-1 + (2 * i + 1) / n)) ** 2, 0) / n;
+    assert.ok(Math.abs(by - mean(a, b)) < 1e-6);
+  }
 });

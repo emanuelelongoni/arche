@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-form-say-without-lengths" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.form.perpendicular-to-itself/checks/
 mathematics: dev.lin.nearest.form.perpendicular-to-itself/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -36,6 +37,12 @@ $$U^\perp = \{ v \in V : b(v, u) = 0 \text{ for } u \in U \} .$$
 This is a subspace. The form is *nondegenerate* if $V^\perp = \{0\}$, that is, if only the zero vector is perpendicular to everything. It is nondegenerate on a subspace $U$ if $U \cap U^\perp = \{0\}$.
 :::
 
+:::aloud
+$U^\perp$ | U perp
+$V \times V$ | V cross V
+$U \cap U^\perp$ | the intersection of U and U perp
+:::
+
 (In an alternating form $b(w, v) = -b(v, w)$. This follows from $b(v + w, v + w) = 0$.)
 
 The best known example is $x_1y_1 + \dots + x_ny_n$ on $K^n$, the *standard form*. It is nondegenerate over every field: the product of $x$ with the unit vector $e_i$ is $x_i$, so a list that is perpendicular to everything is $0$. There are other forms. For $x_1y_2 - x_2y_1$ on $K^2$, over the real numbers [the oriented area][^area] of a parallelogram, every vector is perpendicular to itself.
@@ -52,6 +59,8 @@ $3y_2 + y_1 = 0$: these are the multiples of $(3, -1)$. In general the vectors p
   For this form the two dashed lines are perpendicular to each other, and each axis is perpendicular to itself. On the thin curve $b(v, v) = 2$. Where it meets one dashed line, its direction is that of the other.
 
 ::drills forms
+
+::live lin-nearest/own-perp
 
 ## A form is a table
 
@@ -107,6 +116,10 @@ Let $b$ be a symmetric or alternating bilinear form on a vector space $V$ of fin
 
 ($V = U \oplus W$ means: each vector of $V$ is $u + w$ with $u \in U$ and $w \in W$, in exactly one way.)
 
+:::aloud
+$V = U \oplus W$ | V is the direct sum of U and W
+:::
+
 ::proofs one-table
 
 This settles the question at the beginning. $U$ has $4 = 2^2$ lists, so its dimension is $2$. So $U^\perp$ has the dimension $3$, and $2^3 = 8$ lists, for *every* such $U$.
@@ -126,6 +139,8 @@ Let $b$ be a nondegenerate symmetric bilinear form on a vector space $V$ of fini
 This is false, and the first example of this page shows it. For $U$ the line of $(1, 1)$ we have $U + U^\perp = U$. The two spaces have the right sizes, but they lie on top of each other.
 
 By (c) the only thing that can go wrong is a vector $u \ne 0$ of $U$ that is perpendicular to all of $U$. In particular it is perpendicular to itself. For real numbers and the standard form $b(u, u) = u_1^2 + \dots + u_n^2$ is positive for every $u \ne 0$. Then nothing goes wrong, for any $U$. *What the world of zeros and ones lacks is not the perpendicular. It is the length.*
+
+::live lin-nearest/own-perp show=split
 
 ::drills complement
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-signs-real-form-mean" of the inquiry "quadratic" in docs/proposals/levels (issue 1651)
 checks: dev.lin.forms.inertia.no-more-plus/checks/
 mathematics: dev.lin.forms.inertia.no-more-plus/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -67,6 +68,8 @@ This also gives freedom. To count the signs one may choose the way that is easie
 
 ::drills signs
 
+::live lin-forms/own-form show=signs
+
 ## A trap on the diagonal
 
 The matrix of $x^2 + 6xy + y^2$ is $\begin{pmatrix} 1 & 3 \\ 3 & 1 \end{pmatrix}$. On its diagonal are two positive numbers, and still there is a minus sign. The entries on the diagonal are only the values at the vectors of the basis. *They do not know what happens between them.*
@@ -105,6 +108,8 @@ So the determinants count the minus signs too.
 
 [^every-step]: Let $b$ be the symmetric product, and $U$ the span of the first $k - 1$ vectors of the basis. The matrix of $b$ on $U$ has the determinant $d_{k - 1} \ne 0$. So there is exactly one $u$ in $U$ with $b(u, v) = b(e_k, v)$ for all $v$ in $U$: these are $k - 1$ linear equations with an invertible matrix. Then $w = e_k - u$ is perpendicular to $U$, and $d_k = d_{k - 1}\,q(w)$. For $k = 1$ put $d_0 = 1$.
 
+::live lin-forms/corners
+
 ## Three directions in space
 
 Three arrows of length one, and the angle between any two of them is the same. How large can it be, if the three do not lie in one plane?
@@ -134,6 +139,8 @@ Take $A = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$. Both determinants are 
 :::
 
 One can repair it with a little push. The form is never negative exactly if $A + \varepsilon I$ is positive definite for every $\varepsilon > 0$. For then $x^{\mathsf T}Ax + \varepsilon\|x\|^2 > 0$ for every $\varepsilon > 0$ and $x \ne 0$, and so $x^{\mathsf T}Ax \ge 0$. The other direction is clear.
+
+::live lin-forms/corners show=push
 
 ::drills corners
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-shadow-vector-computed" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.shadow.stick-and-table/checks/
 mathematics: dev.lin.nearest.shadow.stick-and-table/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,8 @@ So $u$ is farther away than $p$, as soon as $u \ne p$.
 *One right angle beats infinitely many comparisons.* And how does one check that $v - p$ is perpendicular to all of $U$? It is enough to test vectors that span $U$, because what is perpendicular to some vectors is perpendicular to all their combinations.
 
 In our example $v - p = (5, 1, 1) - (3, 3, 0) = (2, -2, 1)$. Its products with $(1, 2, 2)$ and $(2, 1, -2)$ are $2 - 4 + 2 = 0$ and $4 - 2 - 2 = 0$. Two products, and we are certain.
+
+::live lin-nearest/own-shadow
 
 ::drills test
 
@@ -108,6 +111,8 @@ $$\langle v - Pv, Pw \rangle = \langle Pv - P^2v, w \rangle = 0 .$$
 So $v - Pv$ is perpendicular to the whole image of $P$, and $Pv$ is the nearest point of this image. For images of finite dimension the converse is (c). *Two equations describe the shadows*, and no basis occurs in them.
 
 ::drills operators
+
+::live lin-nearest/own-shadow show=slant
 
 ## Where the shadow is missing
 

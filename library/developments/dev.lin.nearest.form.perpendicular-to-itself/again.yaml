@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A number for two vectors
+  ask: 'What does one need so that "perpendicular" has a meaning, in a vector space over any field? What may then happen that cannot happen in the usual
+    plane?'
+  say: 'A bilinear form that is symmetric or alternating: a number for two vectors, linear in each. Perpendicular means that the number is $0$, and then
+    the order of the two does not matter. A vector other than $0$ can be perpendicular to itself, as $(1, 1)$ is for lists of zeros and ones with $1 + 1
+    = 0$.'
+- part: A form is a table
+  ask: 'A square matrix can be the table of an operator or the table of a form. How does one tell which it is?'
+  say: 'Not from the numbers, but from what a change of basis does. With the matrix $P$ of the new basis, the table $A$ of an operator becomes $P^{-1}AP$,
+    and the table $G$ of a form becomes $P^{\mathsf T}GP$. So the determinant of an operator stays, and that of a form gets the factor $(\det P)^2$.'
+- part: How large is the perpendicular space?
+  ask: 'Let a symmetric or alternating form on a space of finite dimension be nondegenerate. Why do $U$ and $U^\perp$ have the right dimensions together,
+    even if some vectors are perpendicular to themselves?'
+  say: 'Write the products of a basis of $U$ with a basis of $V$ into a table. $U^\perp$ consists of the solutions of $My = 0$, so its dimension is $\dim
+    V$ less the rank. A relation between the rows would give a vector of $U$ that is perpendicular to everything. There is none except $0$, so the rank
+    is $\dim U$. Lengths do not occur.'
+- part: Do the two make up the whole?
+  ask: 'The dimensions of $U$ and $U^\perp$ add up to that of $V$. Why need $V$ still not be $U \oplus U^\perp$?'
+  say: 'The two spaces can overlap. If some $u \ne 0$ of $U$ is perpendicular to all of $U$, it lies in both, and then the sum is too small or not direct.
+    In finite dimension $V = U \oplus U^\perp$ holds exactly if $U \cap U^\perp = \{0\}$. For real numbers and the standard form this is always so, because
+    $b(u, u) > 0$ for $u \ne 0$.'

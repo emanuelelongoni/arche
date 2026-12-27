@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Polynomials with right angles
+  ask: 'How does one find the line that is on average nearest to the parabola $y = x^2$ between $-1$ and $1$, without trying lines?'
+  say: 'Take the integral of the product of two polynomials as their inner product. Then the best line is the shadow of $x^2$ on the space of all $a + bx$.
+    Since $1$ and $x$ are perpendicular, and $x^2$ is perpendicular to $x$, only the part along $1$ is left. It is $\frac13$. The rest $x^2 - \frac13$ is
+    perpendicular to both.'
+- part: One step, again and again
+  ask: 'What does one step of the procedure of Gram and Schmidt do, and what does it mean if nothing is left?'
+  say: 'It takes away from the next vector its shadow on the span of the earlier ones. What is left is perpendicular to them, and together with them it
+    spans the same space as before. If it is $0$, the vector was a combination of the earlier ones and brings nothing new. Then one leaves it out.'
+- part: What we may now use
+  ask: 'Why does every inner product space of finite dimension look like $\mathbb{R}^n$ or $\mathbb{C}^n$ with the standard product?'
+  say: 'The procedure makes an orthonormal basis out of any basis. In its coordinates the inner product is $\sum x_i\overline{y_i}$. So over $\mathbb{R}$,
+    and over $\mathbb{C}$, there is only one inner product in each finite dimension, up to the choice of a basis.'
+- part: The lengths of what is left
+  ask: 'Why is a determinant, over $\mathbb{R}$ or $\mathbb{C}$, at most the product of the lengths of its columns?'
+  say: 'Take away from each column its shadow on the earlier ones. The determinant stays, and the columns become perpendicular, so its absolute value is
+    the product of their new lengths. By Pythagoras no column has become longer. Taking away a shadow is a slide, and it makes the box straight.'

@@ -1,0 +1,27 @@
+.hours {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 1.5px;
+  max-width: 440px;
+}
+.hours i {
+  aspect-ratio: 1;
+  background: var(--air-2);
+  border-radius: 2px;
+}
+.hours [data-axis] {
+  background: color-mix(in srgb, var(--moss) 24%, var(--air-2));
+}
+.hours [data-line] {
+  background: #f3cf9f;
+}
+.hours [data-on] {
+  background: var(--canopy);
+}
+.hours [data-on][data-line] {
+  background: var(--other);
+}
+.hours [data-start] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}

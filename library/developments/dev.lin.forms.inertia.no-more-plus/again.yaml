@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A line inside, a plane outside
+  ask: 'Why can a real form in three variables with one plus and two minus signs not get two plus signs in other coordinates?'
+  say: 'With two plus signs it would be positive on a plane, away from $0$. But it is not positive anywhere on the plane of the two minus signs. In a space
+    of dimension three two such planes share a line, and this is a contradiction. In general the number of plus signs is the largest dimension of a subspace
+    on which the form is positive away from $0$, and in this no coordinates occur.'
+- part: A trap on the diagonal
+  ask: 'Why are positive numbers on the diagonal of a real symmetric matrix not enough for a positive definite form? What is enough?'
+  say: 'The diagonal holds only the values at the vectors of the basis, and between them the form may be negative, as for $x^2 + 6xy + y^2$. Enough, and
+    also necessary, is that all corner determinants $d_1, \dots, d_n$ are positive. For if one adds one dimension and makes the new vector perpendicular
+    to the old ones, its value is $d_k / d_{k - 1}$.'
+- part: Three directions in space
+  ask: 'Three independent arrows of length one in space have equal angles between them. Why is the angle less than $120$ degrees?'
+  say: 'The square of the length of $x_1v_1 + x_2v_2 + x_3v_3$ is a positive definite form in $x_1, x_2, x_3$. Its matrix has $1$ on the diagonal and the
+    cosine $c$ elsewhere. So its determinant $(1 - c)^2(1 + 2c)$ is positive, and $c > -\frac12$.'
+- part: Almost positive
+  ask: 'All corner determinants of a real symmetric matrix are at least $0$. Why may the form still have negative values? Which test helps?'
+  say: 'After a corner determinant $0$ one cannot read off the next sign, for one would have to divide by $0$. With zeros everywhere except $-1$ in the
+    last corner all of them are $0$ for $n \ge 2$, and the form has the value $-1$. The form is never negative exactly if $A + \varepsilon I$ is positive
+    definite for every $\varepsilon > 0$.'

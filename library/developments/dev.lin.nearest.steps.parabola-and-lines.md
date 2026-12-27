@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-gram-schmidt-s-procedure" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.steps.parabola-and-lines/checks/
 mathematics: dev.lin.nearest.steps.parabola-and-lines/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -21,6 +22,10 @@ Draw the parabola and the line that you think is best. How steep is it? At which
 For real polynomials put
 
 $$\langle f, g \rangle = \int_{-1}^{1} f(x)\,g(x)\,dx .$$
+
+:::aloud
+$\int_{-1}^{1} f(x)\,g(x)\,dx$ | the integral from minus one to one of f of x, g of x, d x
+:::
 
 This is an [inner product][^inner]. The number $\|f - g\|^2$ is the integral of the square of the difference, and half of it is the average over the interval of length $2$. So the question is: which point of the space of all $a + bx$ is [nearest][^nearest] to $x^2$?
 
@@ -41,6 +46,8 @@ The best line is [horizontal][^parabola], at the height $\frac13$. And what is l
 $$1, \qquad x, \qquad x^2 - \tfrac13 .$$
 
 *What is left over is the next member.* This can be done with every list of vectors.
+
+::live lin-nearest/best-line
 
 [^parabola]: ![parabola]
   The parabola and its best line. The thin strokes are the differences. The average of the squares of the differences is $\frac{4}{45}$.
@@ -122,6 +129,8 @@ $$|\det A| \le \|a_1\|\,\|a_2\| \cdots \|a_n\| .$$
 
 If the columns are perpendicular to each other, equality holds.
 :::
+
+::live lin-nearest/own-rest show=box
 
 ::proofs heights
 

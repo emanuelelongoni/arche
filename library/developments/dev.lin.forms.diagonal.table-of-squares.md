@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-form-made-diagonal" of the inquiry "quadratic" in docs/proposals/levels (issue 1651)
 checks: dev.lin.forms.diagonal.table-of-squares/checks/
 mathematics: dev.lin.forms.diagonal.table-of-squares/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -36,6 +37,12 @@ Let $V$ be a vector space over a field $K$, and $b$ [a symmetric bilinear form][
 $$q(v) = b(v, v) .$$
 
 Such a map $q \colon V \to K$ is called a *quadratic form*. If $V$ has finite dimension, it is in coordinates a polynomial in which every term has the degree two, like $x^2 + 6xy + y^2$. For the standard form of $\mathbb{R}^n$ it is the square of the length.
+
+:::aloud
+$q(v)$ | q of v
+$b(v, w)$ | b of v and w
+$x^{\mathsf T}Gy$ | x transposed, G, y
+:::
 
 [^bilinear]: Linear in each place, and $b(v, w) = b(w, v)$. In finite dimension it is given in a basis by a symmetric matrix $G$, with $b(v, w) = x^{\mathsf T}Gy$. [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)
 
@@ -146,6 +153,8 @@ $\det(P^{\mathsf T}AP) = (\det P)^2\det A$. So the product of the coefficients i
 So this product is known *up to squares*. How much this says depends on the field. Over the complex numbers every number is a square, and it says only whether the product is $0$. Over the rational numbers it says a lot, but still not everything, as the problem "Three times as much" shows.
 
 ::drills squares
+
+::live lin-forms/own-form
 
 :::write whole-proof proof | A basis of perpendicular vectors
 Let $q(v) = b(v, v)$ be a quadratic form on a space of finite dimension over a field with $1 + 1 \ne 0$. Prove without looking back that there is a basis of vectors that are perpendicular to each other for $b$.

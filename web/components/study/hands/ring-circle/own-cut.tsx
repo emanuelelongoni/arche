@@ -40,7 +40,7 @@ export default function OwnCut() {
     <>
       <p>Pull the point of the circle, or its image on the line.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.s === s)} on={(i) => own.set({ s: GIVEN[i].s })} label="A point to begin with" />
-      <svg ref={svg} viewBox="0 0 440 250" className="art art--square" style={{ maxWidth: 600, margin: "0 auto" }} role="img" aria-label={s === null ? "The point q. The line through it is a tangent and does not meet the axis" : `The point ${p.map((x) => x.toFixed(2)).join(", ")} goes to ${s}`}>
+      <svg ref={svg} viewBox="0 0 440 250" className="art art--square" style={{ maxWidth: 600, margin: "0 auto" }} role="group" aria-label={s === null ? "The point q. The line through it is a tangent and does not meet the axis" : `The point ${p.map((x) => x.toFixed(2)).join(", ")} goes to ${s}`}>
         <path d={`M4 ${CY}H436`} className="axis" />
         <circle cx={CX} cy={CY} r={R} className="axis" />
         {[-2, -1, 0, 1, 2].map((k) => (

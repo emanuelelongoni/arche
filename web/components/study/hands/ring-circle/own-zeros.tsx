@@ -42,7 +42,7 @@ export default function OwnZeros() {
       </p>
       <Choose names={GIVEN.map((x) => x.name)} at={GIVEN.findIndex((x) => x.f.join() === f.join() && x.g.join() === g.join())} on={(i) => own.set({ f: GIVEN[i].f, g: GIVEN[i].g })} label="Two functions to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 380 380" className="art art--square" style={{ maxWidth: 420, margin: "0 auto" }} role="img" aria-label={`f is 0 at ${list(sorted(f))}; g is 0 at ${list(sorted(g))}`}>
+        <svg ref={svg} viewBox="0 0 380 380" className="art art--square" style={{ maxWidth: 420, margin: "0 auto" }} role="group" aria-label={`f is 0 at ${list(sorted(f))}; g is 0 at ${list(sorted(g))}`}>
           <circle cx={C} cy={C} r={R} className="axis" />
           {[...new Set(m)].map((k) => (
             <path key={k} d={`M${at(k, R - 14).join(" ")}L${at(k, R + 14).join(" ")}`} className="chord-own" style={{ strokeDasharray: "none", strokeWidth: 5 }} />

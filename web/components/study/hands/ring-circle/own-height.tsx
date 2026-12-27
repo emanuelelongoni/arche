@@ -22,7 +22,7 @@ function Cut({ c, round }: { c: number; round: boolean }) {
   const r = Math.sqrt(Math.max(0, 1 - c * c)) * R;
   const put = (v: number) => own.set({ c: clamp(Math.round(v * 4) / 4, -1.5, 1.5) });
   return (
-    <svg ref={svg} viewBox="0 0 300 300" className="art art--square" role="img" aria-label={`${round ? "The sphere" : "The circle"}, cut at the height ${c}`}>
+    <svg ref={svg} viewBox="0 0 300 300" className="art art--square" role="group" aria-label={`${round ? "The sphere" : "The circle"}, cut at the height ${c}`}>
       {round && <path d={`M${C - R} ${C}a${R} 24 0 0 0 ${2 * R} 0`} className="axis" />}
       {round && <path d={`M${C - R} ${C}a${R} 24 0 0 1 ${2 * R} 0`} className="axis" strokeDasharray="3 5" />}
       <circle cx={C} cy={C} r={R} className="axis" />

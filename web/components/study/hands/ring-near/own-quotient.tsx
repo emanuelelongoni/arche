@@ -52,7 +52,7 @@ export default function OwnQuotient({ ring = "five" }: { ring?: "five" | "ninete
       </p>
       <Choose names={GIVEN[ring].map((o) => o.name)} at={GIVEN[ring].findIndex((o) => o.x === right && o.s === s)} on={(i) => put(GIVEN[ring][i].x, GIVEN[ring][i].s)} label="A quotient to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" style={{ maxWidth: 400, overflow: "hidden", margin: "0 auto" }} role="img" aria-label={`z lies ${right} to the right and ${s} rows up`}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" style={{ maxWidth: 400, overflow: "hidden", margin: "0 auto" }} role="group" aria-label={`z lies ${right} to the right and ${s} rows up`}>
           {grid.map(([x, y]) => (
             <circle key={`${x} ${y}`} cx={X(x)} cy={Y(y)} r={S} fill="var(--moss)" fillOpacity={0.16} />
           ))}

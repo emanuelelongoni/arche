@@ -37,7 +37,7 @@ export default function OwnAngle() {
       </p>
       <Choose names={Object.values(NAMES)} at={n - 2} on={(i) => own.set({ n: i + 2 })} label="The angle t" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 340 340" className="art art--square" style={{ maxWidth: 380, margin: "0 auto" }} role="img" aria-label={`One at ${degrees(one)}, w at ${degrees(w)}, ${n} times w at ${degrees(sum)}`}>
+        <svg ref={svg} viewBox="0 0 340 340" className="art art--square" style={{ maxWidth: 380, margin: "0 auto" }} role="group" aria-label={`One at ${degrees(one)}, w at ${degrees(w)}, ${n} times w at ${degrees(sum)}`}>
           <circle cx={C} cy={C} r={R} className="axis" />
           {ray(one, "axis")}
           {ray(one / n, "axis", "3 5")}

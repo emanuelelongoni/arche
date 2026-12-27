@@ -56,7 +56,7 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.p.join() === p.join())} on={(i) => own.set({ p: GIVEN[i].p })} label="Four points to begin with" />
       <div className="duo circleduo">
-        <svg ref={svg} viewBox="0 0 300 300" className="art art--square" role="img" aria-label={`Points at ${and(p.map(degrees))}`}>
+        <svg ref={svg} viewBox="0 0 300 300" className="art art--square" role="group" aria-label={`Points at ${and(p.map(degrees))}`}>
           <circle cx={C} cy={C} r={R} className="axis" />
           {show !== "pieces" && <path d={chord(one[0], one[1])} className="chord-a" />}
           {show !== "pieces" && <path d={chord(two[0], two[1])} className="chord-b" />}

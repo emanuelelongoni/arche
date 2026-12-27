@@ -18,7 +18,7 @@ export function Heights({ h, on }: { h: (number | null)[]; on?: (i: number, to: 
   const { below, whole } = edge(h);
   const put = (i: number, v: number) => on!(i, v > TOP && i > 0 && i < n ? null : Math.max(0, Math.min(TOP, v)));
   return (
-    <svg ref={svg} viewBox={`0 0 ${2 * X0 + WIDE} 290`} className="art art--square" role="img" aria-label={`Heights: ${h.map((v, i) => `${v === null ? "none" : v} over ${i}`).join(", ")}`}>
+    <svg ref={svg} viewBox={`0 0 ${2 * X0 + WIDE} 290`} className="art art--square" role={on ? "group" : "img"} aria-label={`Heights: ${h.map((v, i) => `${v === null ? "none" : v} over ${i}`).join(", ")}`}>
       {Array.from({ length: TOP + 1 }, (_, v) => (
         <g key={v}>
           <path d={`M${X0 - 14} ${y(v)}H${x(n) + 14}`} className="axis" style={{ opacity: 0.45 }} />

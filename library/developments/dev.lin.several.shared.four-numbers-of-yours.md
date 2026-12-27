@@ -108,7 +108,7 @@ The descent treats the operators one after the other. One can also treat them al
 :::pause
 Now split for $P$ and $Q$ at the same time. Multiply $1 = \frac12(1 + P) + \frac12(1 - P)$ with the same line for $Q$. Why does each of the four terms send $w$ to a common eigenvector or to $0$?
 +++
-$$\begin{aligned} 1 = {} & \tfrac14(1 + P)(1 + Q) + \tfrac14(1 - P)(1 + Q) \\ & {} + \tfrac14(1 + P)(1 - Q) + \tfrac14(1 - P)(1 - Q) . \end{aligned}$$
+$$\begin{aligned} 1 = {} & \tfrac14(1 + P)(1 + Q) \\ & {} + \tfrac14(1 - P)(1 + Q) \\ & {} + \tfrac14(1 + P)(1 - Q) \\ & {} + \tfrac14(1 - P)(1 - Q) . \end{aligned}$$
 
 Since $P^2 = 1$, we have $P(1 \pm P) = \pm(1 \pm P)$. The factors can be exchanged, because $P$ and $Q$ commute. So $P$ and $Q$ only change the sign of each term.
 :::

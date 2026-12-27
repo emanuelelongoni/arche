@@ -35,7 +35,7 @@ export default function OwnStairs() {
         label="The true law"
       />
       <div className="duo">
-        <svg viewBox="0 0 600 320" className="art" role="img" aria-label={`${n} observations, greatest distance ${dec(far.d, 3)}`}>
+        <svg viewBox="0 0 600 320" className="art" role="img" aria-label={`${n} observations, supremum of the distances ${dec(far.d, 3)}`}>
           <path className="axis" d="M34 270H576" />
           <path className="pb-line pb-line--other" d={law === "even" ? `M${X(low)} ${Y(0)}H${X(0)}L${X(1)} ${Y(1)}H${X(high)}` : `M${X(low)} ${Y(0)}${[1, 2, 3, 4, 5, 6].map((k) => `H${round(X(k))}V${round(Y(k / 6))}`).join("")}H${X(high)}`} />
           <path className="pb-line" style={{ strokeWidth: n > 200 ? 2 : 3 }} d={stairs} />
@@ -47,12 +47,20 @@ export default function OwnStairs() {
           ))}
         </svg>
         <div>
-          <Say tall={13.6} narrow={19.9}>
+          <Say tall={16.9} narrow={23.2}>
             <p className="big">
-              {n} observations: the greatest distance is {about(far.d, 3)}.
+              {n} observations: the supremum of the distances is {about(far.d, 3)}.
             </p>
             <p>
-              It is found {far.below ? "just before" : "at"} {dec(far.at, law === "even" ? 2 : 0)}, where the share of the observations is {about(share, 3)} and the chance is {about(F(law, far.at), 3)}.{" "}
+              {far.below ? (
+                <>
+                  The distance comes near it from the left, as <i>t</i> tends to {about(far.at, 2)}. There the share of the observations is {about(share, 3)}, and the chance tends to {about(F(law, far.at), 3)}.
+                </>
+              ) : (
+                <>
+                  It is reached at {about(far.at, law === "even" ? 2 : 0)}, where the share of the observations is {about(share, 3)} and the chance is {about(F(law, far.at), 3)}.
+                </>
+              )}{" "}
               {was === null ? "" : far.d > was + 5e-4 ? `Before it was ${about(was, 3)}. More observations can also bring bad luck, and the theorem speaks only about the end.` : `Before it was ${about(was, 3)}.`}
               {n >= MOST ? " Here the drawing ends." : ""}
             </p>

@@ -7,7 +7,7 @@ checks: dev.prob.statistics.stein-paradox.cat-bridge-book/checks/
 mathematics: dev.prob.statistics.stein-paradox.cat-bridge-book/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Three numbers have nothing to do with each other: the weight of a cat, the length of a bridge, and the price of a book. Each has been measured once. We suppose that the errors are independent and normal with the mean $0$, and we choose the units so that each variance is $1$. Then [each error is standard normal][^normal]. The results are $X_1, X_2, X_3$, and the true numbers are $\theta_1, \theta_2, \theta_3$.

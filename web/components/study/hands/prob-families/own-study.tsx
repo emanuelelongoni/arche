@@ -39,11 +39,11 @@ export default function OwnStudy() {
             <span data-row="">dust</span>
             <span>{count(a)}</span>
             <span>{count(c)}</span>
-            <span>{c && a ? dec(a / c) : "–"}</span>
+            <span style={{ whiteSpace: "nowrap" }}>{c && a ? `${count(a)} : ${count(c)}` : "–"}</span>
             <span data-row="">no dust</span>
             <span>{count(b)}</span>
             <span>{count(d)}</span>
-            <span>{d && b ? dec(b / d) : "–"}</span>
+            <span style={{ whiteSpace: "nowrap" }}>{d && b ? `${count(b)} : ${count(d)}` : "–"}</span>
           </div>
           <p className="lab">These are the numbers that one expects on average. In the country the odds are 60 : 299970 and 40 : 699930, and their quotient is exactly 3.5.</p>
         </div>

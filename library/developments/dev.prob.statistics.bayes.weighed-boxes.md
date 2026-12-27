@@ -7,7 +7,7 @@ checks: dev.prob.statistics.bayes.weighed-boxes/checks/
 mathematics: dev.prob.statistics.bayes.weighed-boxes/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 A box holds tickets with the numbers $1, 2, \dots, N$, one of each. Four are drawn at random, without putting any back, and the largest is $30$. How likely is it that $N$ lies between $30$ and $61$?
@@ -85,7 +85,7 @@ A bridge has carried a hundred lorries without damage. Suppose that, given $\the
 With $k = 0$ and $n = 100$ the mean is $\frac{1}{102}$. And this is also the chance for the next lorry: given $\theta$ it is $\theta$, so one takes the mean over the weights of $\theta$. The answer is not $0$, although nothing ever happened.
 :::
 
-A remarkable thing is what the posterior does *not* contain. Somebody tosses until the third tail comes, and has nine heads. Somebody else wanted twelve tosses from the start, and has nine heads too. For the same tosses in the same order the chance is $\theta^9(1-\theta)^3$ both times. So with the same prior the posterior is the same. For these two plans it does not matter which one it was, since what was observed has the same chance for each $\theta$. A test of the fair coin that adds up the chances of nine or more heads gives [two different answers][^plans] here.
+A remarkable thing is what the posterior does *not* contain. Somebody tosses until the third tail comes, and has nine heads. Somebody else wanted twelve tosses from the start, and has nine heads too. A list of tosses that both plans allow has the chance $\theta^9(1-\theta)^3$ both times. If only the counts are reported, the chance is $220$ times this number for the second plan, and $55$ times for the first one, whose last toss must be a tail. Such a factor without $\theta$ cancels when the weights are divided by their sum. So with the same prior the posterior is the same, and for these two plans it does not matter which one it was. A test of the fair coin that adds up the chances of nine or more heads gives [two different answers][^plans] here.
 
 [^plans]: With twelve tosses planned the chance is $\frac{299}{4096} \approx 0.073$, and with the third tail as the end it is $\frac{67}{2048} \approx 0.033$. See [Nine heads and three tails](/atom/x.prob.evidence.two-plans).
 
@@ -125,7 +125,7 @@ $M_1 - M_2 = \frac{X_1 - X_2}{2}$. As $X_i^2 = X_i$, the mean of $(X_1 - X_2)^2$
 
 These numbers become small. So the shares $M_n$ [come closer and closer to each other][^cauchy], and they have a limit $Y$. Nobody has assumed a hidden chance, and here it is: *the limit of the shares*. It is a random number, and its law $\nu$ plays the role of the prior. The next theorem says how. (There $0^0 = 1$.)
 
-[^cauchy]: In the space of random numbers with the distance "root of the mean of the squared difference", they form a Cauchy sequence, and this space is complete.
+[^cauchy]: Take the space of the random numbers whose square has a finite mean, with the distance "root of the mean of the squared difference". Two of them count as the same if they are equal with the chance $1$. This space is complete. The shares lie between $0$ and $1$, so they belong to it, and by the calculation above they form a Cauchy sequence.
 
 :::atom prob.statistics.de-finetti | Exchangeable coin tosses
 Let $X_1, X_2, \dots$ be an *infinite* exchangeable sequence with the values $0$ and $1$. Then there is exactly one law $\nu$ on $[0, 1]$ such that for all $n$ and all lists $e_1, \dots, e_n$ of zeros and ones with the sum $k$
@@ -198,7 +198,7 @@ An urn holds one red and one white ball. One draws a ball at random, puts it bac
 
 (c) The chance depends only on $n$ and $k$, so every rearrangement has the same chance. By the hint it is $\int_0^1 p^k(1-p)^{n-k}\,dp$, so $\nu$ is the even law on $[0, 1]$. *The urn behaves like a coin whose chance was chosen evenly at the beginning, though nobody has chosen anything.*
 
-(d) There are $\binom nk$ such lists, so the chance is $\frac{1}{n+1}$ for every $k$. As for every such sequence, the share has a limit with the chance $1$, and the law of the limit is $\nu$. So it is spread evenly from $0$ to $1$. The first draws give information about it, but they do not fix it. After $n$ draws with $k$ times red it has the Beta law with the parameters $k + 1$ and $n - k + 1$, and its variance is at most $\frac{1}{4(n+3)}$.
+(d) There are $\binom nk$ such lists, so the chance is $\frac{1}{n+1}$ for every $k$. As for every such sequence, the share has a limit with the chance $1$, and the law of the limit is $\nu$. So it is spread evenly from $0$ to $1$. The first draws give information about it, but they do not fix it. After $n$ draws with $k$ times red it has the Beta law with the parameters $k + 1$ and $n - k + 1$, and its variance is at most $\frac{1}{4(n+3)}$. For by the hint, with one and with two more red draws, the mean is $\frac{k+1}{n+2}$ and the mean of the square is $\frac{(k+1)(k+2)}{(n+2)(n+3)}$. So the variance is $\frac{(k+1)(n-k+1)}{(n+2)^2(n+3)}$. The two factors above have the sum $n + 2$, so their product is at most $\frac{(n+2)^2}{4}$.
 :::
 
 :::write belief-is-a-torsor proof | Learning is a group action
@@ -220,5 +220,5 @@ For (c) compare the quotients $\frac{\pi'(\theta)}{\pi(\theta)}$.
 
 (c) $L * \pi = \pi$ means that $L(\theta)\pi(\theta)$ is a constant multiple of $\pi(\theta)$, so $L$ is constant. This holds for each $\pi$. For $\pi, \pi' \in B$ the function $\frac{\pi'}{\pi}$ carries $\pi$ to $\pi'$. If $K$ and $L$ both do, then $L^{-1}K$ fixes $\pi$, so it is constant.
 
-(d) It is a piece of evidence: the chances of an observation for all $\theta$, up to a common factor. The difference between two beliefs is always exactly one such piece. The group $G/C$ acts so that any law can be carried to any other one. So for $m \ge 2$ no point of $B$ is distinguished by the action. *One can say what the data add. Where to begin, the group does not say.* The even law is singled out only if one also asks that the names of the parameters may be exchanged.
+(d) It is a piece of evidence: the chances of an observation for all $\theta$, up to a common factor. The difference between two beliefs is always exactly one such piece. The group $G/C$ acts so that any law can be carried to any other one. So for $m \ge 2$ no point of $B$ is distinguished by the action. *One can say what the data add. Where to begin, the group does not say.* For $m = 1$ there is only one law. For every $m$ the even law is singled out if one also asks that any two names of parameters may be exchanged, since then any two weights are equal.
 :::

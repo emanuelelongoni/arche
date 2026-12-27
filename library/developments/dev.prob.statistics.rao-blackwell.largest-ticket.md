@@ -7,7 +7,7 @@ checks: dev.prob.statistics.rao-blackwell.largest-ticket/checks/
 mathematics: dev.prob.statistics.rao-blackwell.largest-ticket/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 A box contains tickets with the numbers $1, 2, 3, \dots$ up to a last number $N$, one of each. You draw four of them at random, without putting any back, and get $1$, $2$, $3$ and $30$. How large is $N$?
@@ -71,7 +71,7 @@ For the largest ticket $30$ it says $36.5$. This [can be seen][^gaps] without an
 
 What have we gained? The new rule is still right on average, because a mean may be taken in two steps. And in no column has the squared error become larger on average, for a simple reason. If numbers $s_1, \dots, s_k$ have the average $\bar s$, then for any $N$ the average of the $(s_i - N)^2$ is $(\bar s - N)^2$ *plus* the average of the $(s_i - \bar s)^2$. So nothing is lost for any $N$, although we do not know $N$.
 
-For four tickets the mean of the squared error falls from $\frac{(N+1)(N-4)}{12}$ to $\frac{(N+1)(N-4)}{24}$. It is halved, for every $N$ at the same time.
+For four tickets the mean of the squared error falls from $\frac{(N+1)(N-4)}{12}$ to $\frac{(N+1)(N-4)}{24}$. For every $N > 4$ it is halved, and for $N = 4$ both are $0$.
 
 :::atom prob.statistics.rao-blackwell | Averaging improves an estimator
 Let the observation $X$ take at most countably many values, let its law depend on an unknown parameter $\theta$, and let $T$ be sufficient. Let $S$ be a rule for estimating $g(\theta)$ whose square has a finite mean for all $\theta$, and let $\bar S$ be the mean of $S$ given $T$. Then $\bar S$ is a rule too, since it does not depend on $\theta$. For all $\theta$
@@ -89,7 +89,7 @@ Here one sees why the word "sufficient" is needed. If the law of the rest depend
 
 ## Is there a limit?
 
-One can always hope for a better rule. Is there a point at which this hope ends? Take a coin that shows heads with an unknown chance $\theta$ between $0$ and $1$. After $n$ independent tosses one takes the share of heads. It is unbiased and has the variance $\frac{\theta(1-\theta)}{n}$. Could a cleverer rule be unbiased with a smaller variance?
+One can always hope for a better rule. Is there a point at which this hope ends? Take a coin that shows heads with an unknown chance $\theta$, where $0 < \theta < 1$. After $n$ independent tosses one takes the share of heads. It is unbiased and has the variance $\frac{\theta(1-\theta)}{n}$. Could a cleverer rule be unbiased with a smaller variance?
 
 Think of a small change of $\theta$. If the chances of the observations hardly change, then no rule can feel the change. So let us measure how strongly the chances react. For an observation $x$ with the chance $p_\theta(x) > 0$ let
 
@@ -130,7 +130,7 @@ With $n$ tosses the smallest variance of an unbiased rule falls like $\frac1n$. 
 :::pause
 Which assumption of the theorem does a box with an unknown last number violate? Think of the continuous version too: numbers that are spread evenly from $0$ to an unknown $\theta$.
 +++
-[The set of the possible observations depends on the parameter.][^edge] If a number $x$ has been observed, then all $\theta < x$ are excluded with certainty. No small change of chances could do that. In the continuous version the integral of the density over $[0, \theta]$ is always $1$. But the integral of its derivative $-\frac{1}{\theta^2}$ over this interval is $-\frac1\theta$ and not $0$: one has forgotten that the edge moves too. For the box one cannot even differentiate, since $N$ is a whole number.
+[The set of the possible observations depends on the parameter.][^edge] If a number $x$ has been observed, then all $\theta < x$ are excluded with certainty. A change of the chances that keeps the set of the possible observations could not do that. In the continuous version the integral of the density over $[0, \theta]$ is always $1$. But the integral of its derivative $-\frac{1}{\theta^2}$ over this interval is $-\frac1\theta$ and not $0$: one has forgotten that the edge moves too. For the box one cannot even differentiate, since $N$ is a whole number.
 :::
 
 [^edge]: ![edge]
@@ -243,5 +243,5 @@ Show that $S - \bar S$ is perpendicular to the function that is $1$ on one block
 
 (b) $\bar S$ lies in $U$. Let $u$ be $1$ on a block $B$ and $0$ elsewhere. On $B$ the function $\bar S$ has the constant value $\frac{\sum_B p(x)S(x)}{\sum_B p(x)}$. So $\langle S, u\rangle = \sum_B p(x)S(x) = \langle\bar S, u\rangle$. These functions $u$ span $U$, so $S - \bar S$ is perpendicular to $U$.
 
-(c) A constant function $g$ lies in $U$. So $\bar S - g$ lies in $U$ and is perpendicular to $S - \bar S$, and Pythagoras gives $\|S - g\|^2 = \|\bar S - g\|^2 + \|S - \bar S\|^2$. With $u = 1$ one gets that the means of $S$ and $\bar S$ agree. For each parameter there is another $p$, so there is another inner product on the same space, and in general another projection. Sufficient means that the projection onto $U$ is the same for all parameters.
+(c) A constant function $g$ lies in $U$. So $\bar S - g$ lies in $U$ and is perpendicular to $S - \bar S$, and Pythagoras gives $\|S - g\|^2 = \|\bar S - g\|^2 + \|S - \bar S\|^2$. With $u = 1$ one gets that the means of $S$ and $\bar S$ agree. The weights $p$ can change with the parameter, and with them the inner product and the projection. Sufficient means that the projection onto $U$ is the same for all parameters.
 :::

@@ -7,7 +7,7 @@ checks: dev.prob.statistics.glivenko.staircase/checks/
 mathematics: dev.prob.statistics.glivenko.staircase/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Draw a staircase from your data, which are independent observations with the same law. Above each number $t$ let its height be the share of the observations that are at most $t$. The staircase goes up by $\frac1n$ for each of $n$ observations, and by $\frac kn$ where $k$ of them are equal. With ten observations it is coarse. In [this example][^stairs], where the law has a smooth curve, two hundred are enough to come close to it.
@@ -69,7 +69,7 @@ $$R_n = \frac{p_1(X_1) \cdots p_1(X_n)}{p_0(X_1) \cdots p_0(X_n)}$$
 
 says how much better the wrong law explains the data. We hope that it tends to $0$.
 
-[^dens]: The densities have to belong to the same measure, for example to the length on the line. Then all sums over the results become integrals. The exact data themselves have the chance $0$ under laws with a density on the line, so a quotient of their chances would mean nothing.
+[^dens]: The densities have to belong to the same measure, for example to the length on the line. Then all sums over the results become integrals. Under laws with a density for the length on the line the exact data themselves have the chance $0$, so a quotient of their chances would mean nothing. Where the denominator of $R_n$ is $0$, put $R_n = 0$. Under the true law this has the chance $0$.
 
 :::pause
 Calculate the mean of $\frac{p_1(X)}{p_0(X)}$, if $X$ has the true law $p_0$ and all $p_0(x)$ are positive. What does it say about $R_n$?
@@ -148,7 +148,7 @@ There is another way to find out how far an average may be from the truth, witho
 
 [^boot]: This is called the *bootstrap*. One pulls oneself up by the straps of one's own boots.
 
-For averages this works. Let $m$ be the true mean, $M_n$ the average of the data and $M_n^*$ the average of a new sample. If the observations are bounded and not constant, then with the chance $1$ the distribution function of $\sqrt n\,(M_n^* - M_n)$, for the given data, and that of $\sqrt n\,(M_n - m)$ come together: the supremum of their distance tends to $0$. A thousand new samples show the first of the two only approximately.
+For averages [this works](/atom/prob.statistics.bootstrap). Let $m$ be the true mean, $M_n$ the average of the data and $M_n^*$ the average of a new sample. If the observations are bounded and not constant, then with the chance $1$ the distribution function of $\sqrt n\,(M_n^* - M_n)$, for the given data, and that of $\sqrt n\,(M_n - m)$ come together: the supremum of their distance tends to $0$. A thousand new samples show the first of the two only approximately.
 
 :::pause no
 Does it work for the largest value too? Let $\theta$ be the unknown end of an interval from which numbers are drawn evenly, and let $M$ be the largest of $n$ observations. We want to know how far $M$ is below $\theta$. So we look how far the largest value $M^*$ of a new sample from the data is below $M$.
@@ -249,5 +249,5 @@ Let $p$ and $q$ be two laws on a finite set, and let $\sqrt p$ and $\sqrt q$ be 
 
 (b) $\sum_{x,y}\sqrt{p(x)p(y)q(x)q(y)} = \left(\sum_x\sqrt{p(x)q(x)}\right)^2 = \cos^2\alpha$. For $n$ observations it is $\cos^n\alpha$. If $p \ne q$, this tends to $0$, so with many observations any two different laws become almost perpendicular.
 
-(c) The vectors are $(\cos s, \sin s)$ and $(\cos t, \sin t)$. So $\alpha = |s - t|$. The derivative of $\cos^2 t$ is $-2\sin t\cos t$, so for a fixed $\theta = \cos^2 t$ strictly between $0$ and $1$ and a small change $h$ of this chance the angle $\alpha$ is about $\frac{|h|}{2\sqrt{\theta(1-\theta)}}$. (From $\theta = 0$ to $h$ it is much larger, about $\sqrt h$.) This is smallest for $\theta = \frac12$. So with this measure, and for the bound $\cos^n\alpha$ from many tosses, coins near $\frac12$ are the hardest to tell apart. *The information $\frac{1}{\theta(1-\theta)}$ is four times the square of the speed on this circle.*
+(c) The vectors are $(\cos s, \sin s)$ and $(\cos t, \sin t)$. So $\alpha = |s - t|$. The derivative of $\cos^2 t$ is $-2\sin t\cos t$, so for a fixed $\theta = \cos^2 t$ strictly between $0$ and $1$ and a small change $h$ of this chance the angle $\alpha$ is about $\frac{|h|}{2\sqrt{\theta(1-\theta)}}$. (From $\theta = 0$ to $h$ it is much larger, about $\sqrt h$.) This first approximation is smallest for $\theta = \frac12$. So with this measure, and for the bound $\cos^n\alpha$ from many tosses, coins near $\frac12$ are the hardest to tell apart. *The information $\frac{1}{\theta(1-\theta)}$ is four times the square of the speed on this circle.*
 :::

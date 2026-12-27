@@ -4,7 +4,7 @@ export type Law = "even" | "die";
 export const observe = (law: Law, random = Math.random) => (law === "even" ? random() : 1 + Math.floor(random() * 6));
 export const F = (law: Law, t: number) => (law === "even" ? Math.min(1, Math.max(0, t)) : Math.min(6, Math.max(0, Math.floor(t))) / 6);
 
-/** The greatest distance between staircase and curve, and where it is (`below`: just before this place). */
+/** The supremum of the distances between staircase and curve, and its place (`below`: it is only approached, from the left of this place). */
 export function farthest(law: Law, all: number[]) {
   const x = [...all].sort((a, b) => a - b);
   const n = x.length;

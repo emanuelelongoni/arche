@@ -39,7 +39,7 @@ export default function Duel() {
             heads
           </text>
         </svg>
-        <Say tall={12.2} narrow={17}>
+        <Say tall={12.2} narrow={18.4}>
           {equal ? (
             <>
               <p className="big">There is no duel.</p>
@@ -57,7 +57,7 @@ export default function Duel() {
                   const last = all.filter((h) => h.wrong).length - 1;
                   return last ? `${last} heads or fewer` : "0 heads only";
                 })()}, the bars in the other colour. Here <i>ρ</i> {equals(r, 3)}, and the bound <i>ρⁿ</i> is {small(r ** n)}.{" "}
-                {r ** n > 0.3 && n > 1 ? "So few tosses do not yet decide well between these two laws." : ""}
+                {r ** n > 0.3 && n > 1 ? "The bound alone does not promise a small chance here. Compare it with the chance itself." : ""}
               </p>
             </>
           )}

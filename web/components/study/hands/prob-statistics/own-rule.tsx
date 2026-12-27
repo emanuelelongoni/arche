@@ -16,7 +16,7 @@ const GIVEN: { name: string; rule: Rule }[] = [
 const near = (a: Rule, b: Rule) => Math.abs(a.u - b.u) + Math.abs(a.v - b.v) + Math.abs(a.w - b.w) < 1e-6;
 const UNBIASED: Rule = { u: 1.25, v: 0, w: -1 };
 const SIZES = Array.from({ length: 57 }, (_, i) => i + 4);
-const exact = (x: number) => String(Math.round(x * 1e4) / 1e4);
+const exact = (x: number) => String(Math.round(x * 1e5) / 1e5);
 /** The rule after averaging, in words. */
 const inWords = ({ u, w }: { u: number; w: number }) => (u ? `${u === 1 ? "" : `${exact(u)} times `}the largest ticket${w ? `, ${w < 0 ? "minus" : "plus"}\u00a0${Math.abs(w)}` : ""}` : `the fixed number ${w}`);
 const amount = (x: number) => (x >= 100 ? dec(x, 0) : dec(x, 1));
@@ -55,7 +55,7 @@ function Error({ rule, N }: { rule: Rule; N: number }) {
               ? rule.u
                 ? "It uses only the largest ticket already, so averaging over the draws with the same largest ticket changes nothing."
                 : "It does not look at the tickets at all. It has no variance, and averaging changes nothing."
-              : `For the draws with the same largest ticket it gives different answers. Their average is ${inWords(averaged(rule))}. The bias has not changed.`}
+              : `For the draws with the same largest ticket it can give different answers. Their average is ${inWords(averaged(rule))}. The bias has not changed.`}
         </p>
       </Say>
     </div>
@@ -80,7 +80,7 @@ function Everywhere({ rule, N }: { rule: Rule; N: number }) {
   const same = near(mine, UNBIASED);
   return (
     <div className="duo">
-      <svg viewBox="0 0 600 300" className="art" role="img" aria-label="The mean squared error of your rule divided by that of the unbiased one, for each size of the box">
+      <svg viewBox="0 0 600 300" className="art" role="img" aria-label="The mean squared error of your rule divided by that of the unbiased one, for boxes with 5 to 60 tickets">
         <path className="axis" d="M34 250H580M34 250V20" />
         <path className="guide" d={`M${X(N)} 250V20`} />
         <path className="pb-line pb-line--other" d={`M${X(4)} ${Y(1)}H${X(60)}`} />
@@ -94,10 +94,10 @@ function Everywhere({ rule, N }: { rule: Rule; N: number }) {
           quotient of the errors
         </text>
       </svg>
-      <Say tall={15.1} narrow={21.4}>
-        <p className="big">{same ? "Averaged, yours is the unbiased rule itself." : !wins.length ? "Averaged, your rule is nowhere better than the unbiased one." : wins.length === SIZES.length ? "Averaged, your rule is better for all these boxes." : `Averaged, your rule is better for N from ${spans(wins)}.`}</p>
+      <Say tall={18.4} narrow={26.2}>
+        <p className="big">{same ? "Averaged, yours is the unbiased rule itself." : !wins.length ? "Averaged, your rule is better for none of the boxes shown." : wins.length === SIZES.length - 1 ? "Averaged, your rule is better for all boxes shown with more than 4 tickets." : `Of the boxes shown, your averaged rule is better for N from ${spans(wins)}.`}</p>
         <p>
-          The green curve divides the mean squared error of your rule after averaging by that of the unbiased rule, <span style={{ whiteSpace: "nowrap" }}>1.25 times</span> the largest ticket minus&nbsp;1. Yours is now {inWords(mine)}. For {N} tickets the roots of the two errors are {about(root(mine, N), 1)} and {about(root(UNBIASED, N), 1)}.
+          For 5 to 60 tickets the green curve divides the mean squared error of your rule after averaging by that of the unbiased rule, <span style={{ whiteSpace: "nowrap" }}>1.25 times</span> the largest ticket minus&nbsp;1. (For 4 tickets this one makes no error.) Yours is now {inWords(mine)}. For {N} tickets the roots of the two errors are {about(root(mine, N), 1)} and {about(root(UNBIASED, N), 1)}.
         </p>
       </Say>
     </div>

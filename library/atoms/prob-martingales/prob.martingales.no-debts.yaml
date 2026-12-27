@@ -1,0 +1,23 @@
+id: prob.martingales.no-debts
+kind: statement
+cluster: prob-martingales
+status: draft
+title: A fair game without debts settles
+gist: A fortune that is never negative cannot go up from a low to a high value again and again, and so it has a
+  limit.
+body: |-
+  Let $(X_n)_{n\ge0}$ be a martingale with $X_n\ge0$ for all $n$.
+
+  (a) Let $0<a<b$ and $k\ge1$. Count how often the sequence goes from a value $\le a$ to a later value $\ge b$. The chance that this happens at least $k$ times, one after the other, is at most $\left(\frac ab\right)^k$.
+
+  (b) $X_n$ converges almost surely to a random variable $X$ with finite values, and $E(X)\le E(X_0)$.
+
+  (c) Suppose that almost surely $|X_{n+1}-X_n|\ge1$ for all $n$ with $X_n>0$. Then almost surely $X_n=0$ for some $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.martingale
+  capability: read
+  reason: Fair games with infinitely many rounds.

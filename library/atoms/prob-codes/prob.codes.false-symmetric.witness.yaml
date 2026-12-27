@@ -1,0 +1,33 @@
+id: prob.codes.false-symmetric.witness
+kind: witness
+cluster: prob-codes
+status: draft
+title: A fair coin and a loaded one
+gist: To take a fair coin for a loaded one is dearer than the other way round.
+body: |-
+  Let $p$ give both sides of a coin the chance $\frac12$, and let $q$ give them the chances $\frac9{10}$ and $\frac1{10}$. Then
+  $$D(p\,\|\,q)=\tfrac12\ln\tfrac59+\tfrac12\ln5=\ln\tfrac53,\qquad D(q\,\|\,p)=\tfrac9{10}\ln\tfrac95+\tfrac1{10}\ln\tfrac15=\tfrac95\ln3-\ln5.$$
+  The first number is about $0.511$ and the second about $0.368$. In bits, that is, divided by $\ln2$, they are about $0.737$ and $0.531$.
+
+  *What is true*
+
+  Suppose that the coin is fair and that rows of $n$ tosses are written with the code of [[prob.codes.excess]] (b) that is made for the loaded coin. Then one pays for each toss at least the first number, in bits, and less than $\frac1n$ more. For the row the relative entropy is $n$ times that of one toss, because the chances are products.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.codes.false-symmetric
+requires:
+- atom: prob.codes.excess
+  capability: read
+  reason: The cost of a code for wrong chances.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/Symmetric.lean
+  declaration: Arche.Lessons.Next.N12Entropy.Symmetric.false_symmetric
+  scope: 'Both relative entropies exactly, their four decimal values with an error below 0.0005, and the refutation
+    of the claim. The remark on the cost is formalised for codes of rows of n tosses made for the loaded coin with
+    rounded lengths: for the fair coin they cost between n d and n d + 1 bits beyond the entropy, where d is the
+    first number in bits.'

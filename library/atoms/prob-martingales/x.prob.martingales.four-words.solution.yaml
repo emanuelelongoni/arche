@@ -1,0 +1,54 @@
+id: x.prob.martingales.four-words.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: Overlaps decide
+gist: If two words overlap themselves with equal weight, the one wins whose end overlaps the beginning of the other
+  with the greater weight.
+body: |-
+  *The answer*
+
+  (a) The chances are $\frac34$, $\frac23$, $\frac34$, $\frac23$. (b) HTHH appears sooner on average, after $18$ tosses against $20$. But THTH comes first with the chance $\frac9{14}$.
+
+  *The argument*
+
+  *Step 1.* Part (a). An overlap of $k$ letters counts $2^k$. Each of the four words overlaps itself only as a whole, so $(u,u)=8$.
+
+  THH and HHT: the end of THH is the beginning of HHT for one letter and for two letters, so $(u,v)=2+4=6$. The end of HHT is the beginning of THH for one letter, so $(v,u)=2$. So $a=2$, $b=6$, and the chance is $\frac68=\frac34$.
+
+  HHT and HTT: the end of HHT is the beginning of HTT for two letters, so $(u,v)=4$. The end of HTT is never the beginning of HHT, so $(v,u)=0$. So $a=4$, $b=8$, and the chance is $\frac8{12}=\frac23$.
+
+  If heads and tails are exchanged, THH and HHT become HTT and TTH, and HHT and HTT become TTH and THH. The coin is fair, so the chances are the same.
+
+  *Step 2.* Part (b). The word THTH overlaps itself for two letters and as a whole. So $(u,u)=4+16=20$. The word HTHH overlaps itself for one letter and as a whole, so $(v,v)=2+16=18$. By [[prob.martingales.patterns]] these are the mean waiting times. The end of THTH is the beginning of HTHH for one letter and for three letters, so $(u,v)=2+8=10$. The end of HTHH is never the beginning of THTH, so $(v,u)=0$. This gives $a=10$ and $b=18$, and the chance is $\frac{18}{28}=\frac9{14}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.martingales.four-words
+requires:
+- atom: prob.martingales.two-words
+  capability: apply
+  reason: It gives the chance from the overlaps.
+- atom: prob.martingales.patterns
+  capability: apply
+  reason: It gives the mean waiting times.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The four duels
+- id: s2
+  output: Part (b).
+  title: Sooner and more often first
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/FourWords.lean
+  declaration: Arche.Lessons.Next.N12Fair.FourWords.four_words
+  scope: 'Both parts, for independent fair tosses on any probability space: the four chances 3/4, 2/3, 3/4, 2/3,
+    the mean waiting times 20 and 18, and the chance 9/14. The overlaps are computed from the words, the certificates
+    of prob.martingales.two-words and prob.martingales.patterns are applied, and the last two duels follow from
+    the first two by exchanging heads and tails, as in the prose.'

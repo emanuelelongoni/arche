@@ -167,8 +167,23 @@ def blob(sha):
 blobs = []
 
 
+PAUSES = (5, 20, 60, 120)  # seconds
+
+
+def patient(call, passing):
+    """The result of a command, tried again after each pause while it fails and `passing(result)` says that this may pass."""
+    result = call()
+    for pause in PAUSES:
+        if not result.returncode or not passing(result):
+            break
+        time.sleep(pause)
+        result = call()
+    return result
+
+
 def git(*args, fails=False):
-    run = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    run = patient(lambda: subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True),
+                  lambda _: args[0] == "fetch" and not fails)
     if run.returncode and not fails:
         sys.exit(f"astra: git {args[0]}: {run.stderr.strip()}")
     return run.stdout
@@ -180,7 +195,15 @@ def gh(path, body=None, method=None):
     args = ["gh", "api", f"repos/{REPO}/{path}"] + (["-X", method] if method else [])
     if body is not None:
         args += ["--input", "-"]
-    run = subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True)
+    creates = body is not None and method in (None, "POST")
+
+    def passing(result):
+        code = re.search(r"\(HTTP (\d+)\)", result.stderr)
+        if creates:  # again only if nothing was created: a second comment or pull request would do harm
+            return code[1] in ("401", "403", "429") if code else "error connecting" in result.stderr
+        return not code or code[1] not in ("400", "404", "410", "422")
+    run = patient(lambda: subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True),
+                  passing)
     if run.returncode:
         raise RuntimeError(f"GitHub refused {path.split('?')[0]}: {run.stderr.strip()[:300]}")
     return json.loads(run.stdout or "null")

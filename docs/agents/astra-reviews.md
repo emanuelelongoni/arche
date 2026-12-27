@@ -10,11 +10,18 @@ The order: first the pieces that no program can find, which the [plan](astra-bat
 
 It is the same for every session. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
 
-> You run on GPT-6.3 Astra; I chose the model for this session. Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your checkout to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
+> You run on GPT-6.3 Astra; I chose the model for this session. Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your checkout to the newest `origin/main` and read that section again. If GitHub refuses something, try again with pauses for up to half an hour; if it still refuses, stop and give me the exact command and error message. Keep taking work until nothing is left. Do not wait for me.
 
 The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. On one computer take three at most. They can start at the same moment: if two claim the same piece, the earlier claim wins and the other takes the next one.
 
-The environment needs internet access (github.com and its download hosts, raw.githubusercontent.com, release.lean-lang.org, cache.mathlib.org) and a GitHub connection that may push and comment here. The first piece with certificates installs Lean and Mathlib, about 10 GB. An environment that has run `bash tools/cloud_lean.sh` before it was published saves that.
+The environment needs internet access (github.com and its download hosts, raw.githubusercontent.com, release.lean-lang.org, cache.mathlib.org) and a GitHub connection that may push and comment here. The first piece with certificates installs Lean and Mathlib, about 10 GB. To save that in every session, put this into the environment's install script (Codex settings, Codex Cloud, Environments, Edit), let it run, and republish; only sessions started afterwards have it:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+for i in 1 2 3; do bash tools/cloud_lean.sh && break; sleep 20; done
+```
+
+No script gives access to GitHub. That comes from the GitHub account connected to Codex, and from the ChatGPT Codex app, which must be allowed to use this repository (GitHub settings, Applications). Never put a token into the prompt, the script or the environment. Once the repository is private, nothing can be read without that access: start one session first, and start the others when it has claimed a piece and pushed.
 
 When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks.
 
@@ -27,7 +34,7 @@ The owner starts these sessions on GPT-6.3 Astra. If all you can tell about your
 3. Do the piece as described below, and hand it in.
 4. Go back to step 2. Do not stop after one piece, and do not wait for an answer to it: when the answer is there, `next` gives you that piece again before any new work. If nothing is left, `next --wait` looks again for 45 minutes. Stop when it has come back empty twice.
 5. If you can schedule a follow-up in this chat, set one for every hour that says "go on", so that the work continues after a usage limit, and remove it when nothing is left.
-6. If GitHub or a download refuses you, say at once and in one sentence which one, so that the owner can change the environment. Do not work around it.
+6. If GitHub or a download refuses you, it often passes: try the same command again, with pauses, for up to half an hour. `tools/astra_work.py` makes the first tries itself. Before you repeat a `finish`, `post` or `answer` that failed, look whether its comment or pull request is there already. If it is still refused, stop and give the owner the exact command and the exact error message. Do not work around it, and do not ask for a token. What you saved stays on its branch, and another session goes on with it after three hours.
 
 Use subagents where the parts of a piece do not depend on each other: one for each family of proofs, or one that tries to refute a text while you derive it. You answer for what they bring. Read their Lean statements against the atoms yourself, let only one of them write a given file, and run at most three Lean processes at a time. Only you run `save`, `finish` and `post`.
 

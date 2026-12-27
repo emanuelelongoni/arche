@@ -45,7 +45,7 @@ Let $X_1, X_2, \dots$ be independent real random numbers with the same distribut
 $$\sup_{t \in \mathbb{R}} |F_n(t) - F(t)| \to 0 .$$
 :::
 
-The theorem needs no assumption on $F$. If $F$ has jumps, one adds the largest jumps as places, and there one compares both the values and the limits from the left.
+The theorem needs no assumption on $F$. If $F$ has jumps, there need not be a place with $F(t) = \frac jk$. Then take for each $j$ from $1$ to $k - 1$ the first place with $F(t) \ge \frac jk$. Some of these places can be the same. At each of them watch two shares, that of the observations below $t$ and that of the observations up to $t$. From one place to the next, without the two places themselves, $F$ rises by at most $\frac1k$, and the argument goes on as before.
 
 :::pause no
 Instead of the rays $(-\infty, t]$ take all sets whose chance has a meaning. Look at the supremum, over all these sets $A$, of the distance between the share of the observations in $A$ and the chance of $A$. Does it tend to $0$?
@@ -53,7 +53,7 @@ Instead of the rays $(-\infty, t]$ take all sets whose chance has a meaning. Loo
 Let the observations be spread evenly from $0$ to $1$. After $n$ observations let $A$ be the set of these $n$ numbers. All observations lie in $A$, so the share is $1$. But a finite set has the chance $0$. So the supremum is $1$, and it stays $1$ for ever. Even one single set can defeat the law of large numbers if it is chosen afterwards: the set of all the infinitely many observations is countable, so it has the chance $0$, and its share is always $1$.
 :::
 
-For each set that is fixed beforehand the share tends to the chance, with the chance $1$. But if one may choose the set *after* seeing the data, a rich family of sets always contains one that flatters them. The rays are a poor family: a ray cannot pick out the second smallest observation without taking the smallest one too.
+For each set that is fixed beforehand the share tends to the chance, with the chance $1$. But if one may choose the set *after* seeing the data, a rich family of sets can contain one that flatters them, as for the numbers that are spread evenly. (If the law allows only finitely many results, this cannot happen in the end: there are only finitely many shares to watch.) The rays are a poor family: a ray cannot pick out the second smallest observation without taking the smallest one too.
 
 ::drills curve
 
@@ -147,7 +147,7 @@ For averages this works. Let $m$ be the true mean, $M_n$ the average of the data
 :::pause no
 Does it work for the largest value too? Let $\theta$ be the unknown end of an interval from which numbers are drawn evenly, and let $M$ be the largest of $n$ observations. We want to know how far $M$ is below $\theta$. So we look how far the largest value $M^*$ of a new sample from the data is below $M$.
 +++
-Often it is not below $M$ at all. The observation $M$ is missing in the new sample with the chance $\left(1 - \frac1n\right)^n$, and this is less than $\frac1e \approx 0.37$. So $M^* = M$ with a chance above $0.63$. But $M = \theta$ has the chance $0$. The imitation says "no error" in more than six of ten cases, and this does not become better with more data. It does not help to multiply both errors by $n$, since $0$ remains $0$.
+Often it is not below $M$ at all. The observation $M$ is missing in the new sample with the chance $\left(1 - \frac1n\right)^n$, and this is less than $\frac1e \approx 0.37$. So $M^* = M$ with a chance above $0.63$. But $M = \theta$ has the chance $0$. The imitation says "no error" in more than six of ten cases, however many data there are. It does not help to multiply both errors by $n$, since $0$ remains $0$.
 :::
 
 An average listens to all observations a little. The largest value listens to one only, and there the staircase is not good enough: it is close to $F$, but it has steps, and an edge depends on the last step.
@@ -179,7 +179,7 @@ This was your guess about the staircase:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The staircase of independent data with one law comes near the true curve everywhere at once, because both only climb. For all sets at once this is false.
+- The staircase of independent data with one law comes near the true curve everywhere at once, because both only climb. For all sets at once this can be false.
 - One given wrong law explains $n$ independent observations at least as well as the true one with a chance of at most $\rho^n$. For finitely many wrong laws add the bounds.
 - In a smooth family a zero of $U_n$ that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$, if the conditions of the limit theorem hold, among them $0 < I < \infty$.
 

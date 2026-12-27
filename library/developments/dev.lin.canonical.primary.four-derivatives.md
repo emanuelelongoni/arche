@@ -40,7 +40,7 @@ So each part is made with one of the factors. *The part that the first factor ki
 
 $$1 = \tfrac12(t^2 + 1) - \tfrac12(t^2 - 1) .$$
 
-For which other factors is there such an equation? You know the answer from whole numbers. The numbers $4$ and $3$ have no common factor, and $1 = 4 - 3$. In general $1 = ax + by$ has a solution in whole numbers [exactly if $a$ and $b$ are coprime](/read/dev.nt.division.linear-equation.reached-from-two). The reason is division with remainder, and polynomials over a field have it too. So [the same is true for them][^bezout].
+For which other factors is there such an equation? You know the answer from whole numbers. The numbers $4$ and $3$ have no common factor, and $1 = 4 - 3$. In general $1 = ax + by$ has a solution in integers, which may be negative, [exactly if $a$ and $b$ are coprime](/read/dev.nt.division.linear-equation.reached-from-two). The reason is division with remainder, and polynomials over a field have it too. So [the same is true for them][^bezout].
 
 [^bezout]: Two polynomials $f$ and $g$ over a field are *coprime* if only constants divide both. Then there are polynomials $a$ and $b$ with $af + bg = 1$. One finds them by dividing with remainder again and again, as for numbers.
 
@@ -76,7 +76,7 @@ For the last sentence about $T$: if $f(T)x = 0$, then $f(T)Tx = Tf(T)x = 0$.
 
 Now take $y^{\prime\prime} = 2y^\prime - y$, that is $(D - 1)(D - 1)y = 0$. The two factors are equal. No combination of $t - 1$ and $t - 1$ is the constant $1$, since all of them are $0$ at $t = 1$.
 
-Perhaps there is another way to split? The [picture][^shear] says no.
+Can one perhaps still write every vector as a sum of vectors from the two kernels? The [picture][^shear] says no.
 
 [^shear]: ![shear]
   On the left an operator that kills nothing but keeps two lines: $(T - 1)(T - 2) = 0$, and the vector $v$ has a part on each line. On the right the shear, with $(T - 1)(T - 1) = 0$. The two lines have become one, and $v$ does not lie on it.
@@ -87,7 +87,7 @@ Let $T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ on the real plane. Find t
 $T - 1$ sends $(x, y)$ to $(y, 0)$. Its kernel is the line $y = 0$. A line plus the same line is a line, and not the plane.
 :::
 
-So a factor that occurs twice must stay together with its double. *The space splits along different irreducible factors, and nothing else.*
+So this way of cutting separates different irreducible factors, and it keeps all copies of one factor together. *It does not say that the piece of one factor cannot be cut further by other means.* For two copies of the shear, side by side, each plane is kept, although there is only the factor $t - 1$.
 
 ## One piece for each factor
 
@@ -187,7 +187,7 @@ This was your guess about the two halves:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If $f$ and $g$ are coprime, an equation $af + bg = 1$ writes every vector that $f(T)g(T)$ kills as a sum of two parts. The part that $f(T)$ kills is made with $g(T)$.
-- Equal factors do not split. The shear is the example.
+- Repeated copies of one factor cannot be separated in this way. The shear is the example.
 - In finite dimension there is one kept piece for each irreducible factor of the minimal polynomial. Its dimension can be read from the characteristic polynomial.
 - If all these factors have degree one, $T$ is a diagonalisable operator plus a nilpotent one that commutes with it, and there is only one such pair.
 - Before you solve an equation, ask whether it falls apart.
@@ -226,9 +226,9 @@ Let $A$ be a commutative group, written with $+$, and let $m$ and $n$ be coprime
 +++ hint
 $1 = 4 - 3$.
 +++
-(a) Choose whole numbers $r, s$ with $rm + sn = 1$. Put $x = sna$ and $y = rma$. Then $x + y = a$, and $mx = s(mna) = 0$ and $ny = r(mna) = 0$. If $a = x^\prime + y^\prime$ is another such sum, then $z = x - x^\prime = y^\prime - y$ satisfies $mz = 0$ and $nz = 0$. So $z = rmz + snz = 0$.
+(a) Choose integers $r, s$, one of which may be negative, with $rm + sn = 1$. Put $x = sna$ and $y = rma$. Then $x + y = a$, and $mx = s(mna) = 0$ and $ny = r(mna) = 0$. If $a = x^\prime + y^\prime$ is another such sum, then $z = x - x^\prime = y^\prime - y$ satisfies $mz = 0$ and $nz = 0$. So $z = rmz + snz = 0$.
 
 (b) $1 = 4 - 3$, so $x = 4 \cdot 5 = 20$, which is $8$ on the clock, and $y = -3 \cdot 5 = -15$, which is $9$. Indeed $8 + 9 = 17$ is $5$. And $3 \cdot 8 = 24$ and $4 \cdot 9 = 36$ are both $0$ on the clock.
 
-(c) Whole numbers take the place of the polynomials. They act on $A$ as polynomials in $T$ act on $V$. There is no $T$: it was only the way in which polynomials act. *The proof uses a commutative ring in which $1$ is a combination of two elements, and something on which this ring acts. Such a thing is called a [module](/read/dev.lin.annihilate.module.times-t).*
+(c) The integers take the place of the polynomials. They act on $A$ as polynomials in $T$ act on $V$. There is no $T$: it was only the way in which polynomials act. *The proof uses a commutative ring in which $1$ is a combination of two elements, and something on which this ring acts. Such a thing is called a [module](/read/dev.lin.annihilate.module.times-t).*
 :::

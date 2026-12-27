@@ -50,8 +50,9 @@ piles:
     - 1
     - 4
     explanation: 'It follows if $f$ and $g$ have no common factor. In the third pair both contain $t - 1$. In the fourth
-      $t^3 + t = t(t^2 + 1)$ contains $t^2 + 1$. In both cases there is an operator for which it fails: on a space where
-      the common factor gives $0$, both kernels are the whole space, and the parts are not determined. In the last pair
+      $t^3 + t = t(t^2 + 1)$ contains $t^2 + 1$. In both cases there is an operator for which it fails. Take the operator $1$ on a line for
+      the third pair, and a quarter turn $T$ of the plane, with $T^2 = -1$, for the fourth. Then both kernels are the whole
+      space, and $v = v + 0 = 0 + v$ are two ways for every $v \ne 0$. In the last pair
       the two are never $0$ together, since their difference is $1$.'
     lean:
       status: certified
@@ -105,7 +106,7 @@ piles:
     - 1
     explanation: 'Over $\mathbb{Q}$ the factors are $t - 1$, $t + 1$ and $t^2 + 1$. Over $\mathbb{C}$ the last one is $(t
       - i)(t + i)$. Modulo $5$ the numbers $1, 2, 3, 4$ all have the fourth power $1$, so there are four factors of degree
-      one. Modulo $2$ we have $t^4 - 1 = (t + 1)^4$: only one irreducible factor, and nothing splits off.'
+      one. Modulo $2$ we have $t^4 - 1 = (t + 1)^4$: only one irreducible factor, so there is just one piece.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/FieldsFour.lean
@@ -115,8 +116,8 @@ piles:
   title: A number and a small rest
   show: 2
   place: before the last proof
-  note: '*Subtract the eigenvalue.* If there is only one, what remains is nilpotent, and high powers cost nothing. If there
-    are several, ask first whether the two parts commute.'
+  note: '*Subtract the eigenvalue.* If the characteristic polynomial is a power of $t - \lambda$, what remains is
+    nilpotent, and high powers cost nothing. If there are several eigenvalues, ask first whether the two parts commute.'
   items:
   - id: dev.lin.canonical.primary.four-derivatives/hundredth-power
     marks: {purpose: powers-from-the-parts, capability: apply, about: [lin.operator.jordan-chevalley], needs: [], world: real

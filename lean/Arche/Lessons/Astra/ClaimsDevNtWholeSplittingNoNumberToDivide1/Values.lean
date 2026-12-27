@@ -175,7 +175,7 @@ private theorem toRectangular (h : principal p r) : rectangular p r := by
   obtain ⟨a,b,h⟩ := h
   refine ⟨a,b,-5*b,a,by ring,fun x y => ?_⟩
   rw [h]
-  simp only [sub_eq_add_neg, neg_mul, mul_neg, mul_assoc, mul_comm, mul_left_comm]
+  simp only [sub_eq_add_neg, mul_neg, mul_comm, mul_left_comm]
 
 private theorem ofForm (hp : 0 < p) (prime : Prime p) (hr : p ∣ r^2+5)
     (h : ∃ a b : ℤ, p = a^2+5*b^2) : p ∈ norms p r := by
@@ -191,5 +191,43 @@ private theorem ofForm (hp : 0 < p) (prime : Prime p) (hr : p ∣ r^2+5)
   rcases prime.dvd_or_dvd hd with h1 | h2
   · exact ⟨a,b,h1,hn,he⟩
   · exact ⟨a,-b,by simpa [sub_eq_add_neg] using h2, by simpa using hn, by simpa using he⟩
+
+/-- The least positive norm and the four equivalent tests for the cell. -/
+theorem certificate (p r : ℤ) (hp : 0 < p) (prime : Prime p) (hr : p ∣ r^2+5) :
+    ∃ z : ℤ, IsLeast (norms p r) z ∧ (z = p ∨ z = 2*p) ∧
+      (z = p ↔ principal p r) ∧ (z = p ↔ rectangular p r) ∧
+      (z = p ↔ ∃ x y : ℤ, p = x^2+5*y^2) := by
+  have least : ∃ z, IsLeast (norms p r) z ∧ (z = p ∨ z = 2*p) := by
+    by_cases h : p ∈ norms p r
+    · exact ⟨p, ⟨h, fun _ hx => (lower hr hx).1⟩, Or.inl rfl⟩
+    have lb : ∀ {w}, w ∈ norms p r → 2*p ≤ w := by
+      intro w hw
+      obtain ⟨hle, m, hm⟩ := lower hr hw
+      have hlt : p < w := lt_of_le_of_ne hle (by rintro rfl; contradiction)
+      have hm' : 1 < m := (mul_lt_mul_iff_right₀ hp).mp (by simpa using hlt.trans_eq hm)
+      rw [hm, mul_comm (2 : ℤ)]
+      exact mul_le_mul_of_nonneg_left (by omega) hp.le
+    obtain ⟨a,b,ha,hpos,hlt⟩ := small p r hp
+    have hn : a^2+5*b^2 ∈ norms p r := by
+      refine ⟨a,b,ha,?_,rfl⟩
+      by_contra! hzero
+      rw [hzero.1,hzero.2] at hpos
+      norm_num at hpos
+    obtain ⟨m, hm⟩ := (lower hr hn).2
+    have hm' : m < 3 := (mul_lt_mul_iff_right₀ hp).mp (by rw [← hm, mul_comm p]; exact hlt)
+    have hu := mul_le_mul_of_nonneg_left (show m ≤ 2 by omega) hp.le
+    rw [← hm, mul_comm p] at hu
+    have he := le_antisymm hu (lb hn)
+    exact ⟨_, ⟨hn, fun _ hw => he.le.trans (lb hw)⟩, Or.inr he⟩
+  obtain ⟨z,hz,hcase⟩ := least
+  have h₁ : z = p → principal p r := fun e => toPrincipal hp hr (e ▸ hz.1)
+  have h₂ : rectangular p r → ∃ x y : ℤ, p = x^2+5*y^2 := by
+    rintro ⟨a,b,c,d,ho,hg⟩
+    exact represented p r hp hr a b c d ho hg
+  have h₃ : (∃ x y : ℤ, p = x^2+5*y^2) → z = p :=
+    fun h => le_antisymm (hz.2 (ofForm hp prime hr h)) (lower hr hz.1).1
+  exact ⟨z,hz,hcase,⟨h₁, fun h => h₃ (h₂ (toRectangular h))⟩,
+    ⟨fun h => toRectangular (h₁ h), fun h => h₃ (h₂ h)⟩,
+    ⟨fun h => h₂ (toRectangular (h₁ h)), h₃⟩⟩
 
 end Arche.Lessons.Astra.ClaimsDevNtWholeSplittingNoNumberToDivide1.Values

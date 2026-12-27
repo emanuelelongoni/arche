@@ -19,15 +19,17 @@ lemma empty_chain {k : ℕ} {x : SC X (k+1)} (hx : x ∈ (within ℚ (∅ : Set 
     x = 0 := by
   change x ∈ Finsupp.supported ℚ ℚ {σ : C(Δ (k+1),X) | ∀ t, σ t ∈ (∅ : Set X)} at hx
   ext σ
-  exact by_contra fun h => (Finsupp.mem_supported.mp hx (Finsupp.mem_support_iff.mpr h)) (corner 0)
+  by_contra h
+  exact (show ∀ t, σ t ∈ (∅ : Set X) from hx (Finsupp.mem_support_iff.mpr h)) (corner 0)
 
 def evalH {k : ℕ} (f : Co X (k+1)) (hf : Closed f) : HAbs ℚ X k →ₗ[ℚ] ℚ :=
   Submodule.liftQ _ (f.comp (Z (all (Sing ℚ X)) (within ℚ ∅) (k+1)).subtype) (by
     intro z hz
     obtain ⟨x,_,q,hq,e⟩ := mem_B.mp hz
     change f z.val = 0
-    rw [← e,empty_chain hq,add_zero]
-    exact hf x)
+    have hq0 : q = 0 := empty_chain hq
+    rw [hq0,add_zero] at e
+    exact (congrArg f (show z.val = bd ℚ X (k+1) x from e.symm)).trans (hf x))
 
 lemma extendH {k : ℕ} (f : HAbs ℚ X k →ₗ[ℚ] ℚ) :
     ∃ a : Co X (k+1), ∃ h : Closed a, evalH a h = f := by
@@ -43,7 +45,8 @@ lemma extendH {k : ℕ} (f : HAbs ℚ X k →ₗ[ℚ] ℚ) :
       change bd ℚ X k (bd ℚ X (k+1) z) ∈ (within ℚ (∅ : Set X)).S k
       rw [bdd]
       exact Submodule.zero_mem _
-    rw [value _ hz,(cls_zero hz).mpr (mem_B.mpr ⟨z,trivial,0,Submodule.zero_mem _,add_zero _⟩),map_zero]
+    refine (value _ hz).trans ?_
+    rw [(cls_zero hz).mpr (mem_B.mpr ⟨z,trivial,0,Submodule.zero_mem _,add_zero _⟩),map_zero]
   refine ⟨a,h,LinearMap.ext fun y => ?_⟩
   obtain ⟨z,hz,rfl⟩ := rep y
   exact value z hz
@@ -61,7 +64,8 @@ lemma faces (σ : C(Δ 4,X)) (i j : Fin 4) (k l : Fin 3)
   rw [ContinuousMap.comp_assoc,ContinuousMap.comp_assoc]
   congr 1
   unfold face
-  rw [aff_face,aff_face]
+  rw [aff_aff,aff_aff]
+  simp only [aff_corner]
   congr 1
   exact congrArg (fun g : Fin 2 → Fin 4 => corner ∘ g) h
 
@@ -69,3 +73,98 @@ lemma cocycle {a : Co X 2} (ha : Closed a) (σ : C(Δ 3,X)) :
     a (Finsupp.single (σ.comp (face 0)) 1) - a (Finsupp.single (σ.comp (face 1)) 1) +
     a (Finsupp.single (σ.comp (face 2)) 1) = 0 := by
   simpa [bd_single,Fin.sum_univ_succ,sub_eq_add_neg,add_assoc] using ha (Finsupp.single σ 1)
+
+lemma cp_closed {a b : Co X 2} (ha : Closed a) (hb : Closed b) : Closed (cp a b) := by
+  intro x
+  refine hom_ext (f := (cp a b).comp (bd ℚ X 3)) (g := 0) (fun σ => ?_) x
+  simp only [LinearMap.comp_apply,bd_single,Fin.sum_univ_succ,map_add,map_smul,
+    cp_single,LinearMap.zero_apply,Fin.val_zero,Fin.val_succ,Fin.sum_univ_zero,map_zero]
+  have h := cocycle ha (σ.comp (face 3))
+  have g := cocycle hb (σ.comp (face 0))
+  rw [show (0 : Fin 1).succ.succ.succ = 3 from rfl,show (0 : Fin 2).succ.succ = 2 from rfl,show (0 : Fin 3).succ = 1 from rfl]
+  rw [faces σ 0 3 2 0 (by decide),faces σ 1 3 2 1 (by decide),faces σ 2 3 2 2 (by decide),
+    faces σ 1 0 0 0 (by decide),faces σ 2 0 0 1 (by decide),faces σ 3 0 0 2 (by decide)]
+  rw [faces σ 0 3 2 0 (by decide)] at g
+  simp only [smul_eq_mul]
+  linear_combination b (Finsupp.single ((σ.comp (face 0)).comp (face 0)) 1) * h -
+    a (Finsupp.single ((σ.comp (face 3)).comp (face 2)) 1) * g
+
+def pull (p : C(X,Y)) (a : Co Y 2) := a.comp (psh ℚ p 2)
+
+lemma pull_closed (p : C(X,Y)) {a : Co Y 2} (ha : Closed a) : Closed (pull p a) := by
+  intro z
+  rw [pull,LinearMap.comp_apply,← psh_bd]
+  exact ha _
+
+lemma natural (p : C(X,Y)) {a b : Co Y 2} (ha : Closed a) (hb : Closed b) (z : HAbs ℚ X 2) :
+    evalH (cp a b) (cp_closed ha hb) (mapAbs ℚ p 2 z) =
+    evalH (cp (pull p a) (pull p b)) (cp_closed (pull_closed p ha) (pull_closed p hb)) z := by
+  obtain ⟨x,hx,rfl⟩ := rep z
+  refine hom_ext (f := (cp a b).comp (psh ℚ p 3)) (g := cp (pull p a) (pull p b)) (fun σ => ?_) x
+  simp only [LinearMap.comp_apply,psh_single,cp_single,pull,ContinuousMap.comp_assoc]
+
+def realise (k : ℕ) : (chains ℚ K).X k →ₗ[ℚ] SC (sp K) (k+1) := by
+  let F := psh ℚ (val (sp K)) (k+1)
+  let G := (θ ℚ V (k+1)).comp (Arche.Lessons.Simplicial.Chains.C ℚ K (k+1)).subtype
+  have rg (x : (chains ℚ K).X k) : G x ∈ LinearMap.range F := by
+    obtain ⟨y,_,hy⟩ := val_onto (k+1) _ (θ_into (R := ℚ) K (k+1) _ x.property)
+    exact ⟨y,hy⟩
+  exact (LinearEquiv.ofInjective F (val_inj (sp K) _)).symm.toLinearMap.comp
+    (G.codRestrict _ rg)
+
+lemma realise_val (k : ℕ) (x : (chains ℚ K).X k) :
+    psh ℚ (val (sp K)) (k+1) (realise K k x) = θ ℚ V (k+1) x.val := by
+  exact congrArg Subtype.val ((LinearEquiv.ofInjective (psh ℚ (val (sp K)) (k+1))
+    (val_inj (sp K) _)).apply_symm_apply _)
+
+lemma realise_bd (k : ℕ) (x : (chains ℚ K).X (k+1)) :
+    bd ℚ (sp K) (k+1) (realise K (k+1) x) = realise K k ((chains ℚ K).bd k x) := by
+  apply (show Function.Injective (psh ℚ (val (sp K)) (k+1)) from val_inj _ _)
+  rw [← psh_bd,realise_val,realise_val,bd_val,θ_bd]
+
+def restr {k} (a : Co (sp K) (k+1)) (ha : Closed a) : (chains ℚ K).ZC k :=
+  ⟨a.comp (realise K k), Cx.mem_ZC.mpr fun x => by
+    rw [LinearMap.comp_apply,← realise_bd]
+    exact ha _⟩
+
+/-- Ordered simplices are realised with the same front and back edges. -/
+lemma on_face {k : ℕ} (l : List V) (hl : l.length = k+1) (hk : l.toFinset ∈ K.faces)
+    (h : l.Pairwise (· < ·)) (σ : C(Δ (k+1),sp K))
+    (w : Fin (k+1) → V) (hw : List.ofFn w = l)
+    (e : (val (sp K)).comp σ = ray w) :
+    realise K k (sx ℚ l hl hk) = Finsupp.single σ 1 := by
+  have inc : StrictMono w := List.pairwise_ofFn.mp (hw.symm ▸ h)
+  apply (show Function.Injective (psh ℚ (val (sp K)) (k+1)) from val_inj _ _)
+  rw [realise_val,psh_single,e]
+  change θ ℚ V (k+1) (word ℚ l) = _
+  rw [← hw,θ_list w inc]
+
+lemma compare {a b : Co (sp K) 2} (ha : Closed a) (hb : Closed b) :
+    Cx.ccl (restr K (cp a b) (cp_closed ha hb)) =
+    prod (ofOrder K) (show 1+1=2 from rfl) (Cx.ccl (restr K a ha)) (Cx.ccl (restr K b hb)) := by
+  rw [prod_ccl]
+  apply congrArg Cx.ccl
+  apply Subtype.ext
+  apply (ofOrder K).ext
+  intro l hl hk h
+  obtain ⟨i,j,k,rfl⟩ := List.length_eq_three.mp hl
+  change [i,j,k].Pairwise (· < ·) at h
+  let w : Fin 3 → V := ![i,j,k]
+  have hw : List.ofFn w = [i,j,k] := rfl
+  let σ : C(Δ 3,sp K) := (ray w).codRestrict (sp K) (by
+    intro p
+    apply K.down hk
+    intro v hv
+    obtain ⟨u,rfl⟩ := ray_supp w p hv
+    rw [← hw,List.mem_toFinset,List.mem_ofFn]
+    exact ⟨u,rfl⟩)
+  have e : (val (sp K)).comp σ = ray w := rfl
+  have edge (u : Fin 3) : (val (sp K)).comp (σ.comp (face u)) = ray (w ∘ u.succAbove) := by
+    rw [← ContinuousMap.comp_assoc,e,ray,aff_face]; rfl
+  have ij : [i,j].Pairwise (· < ·) := by simp at h ⊢; tauto
+  have jk : [j,k].Pairwise (· < ·) := by simp at h ⊢; tauto
+  change cp a b (realise K 2 (sx ℚ [i,j,k] rfl hk)) =
+    cup (ofOrder K) (show 1+1=2 from rfl) (a.comp (realise K 1)) (b.comp (realise K 1)) _
+  rw [on_face K _ _ hk h σ w hw e,cp_single,cup_triangle _ _ _ _ _ _ hk h,
+    LinearMap.comp_apply,LinearMap.comp_apply,
+    on_face K _ _ _ ij _ _ rfl (edge 2),on_face K _ _ _ jk _ _ rfl (edge 0)]

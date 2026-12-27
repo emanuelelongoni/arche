@@ -68,7 +68,7 @@ export default function Candidates({ show = "meet" }: { show?: "meet" | "classes
           </div>
         ))}
       </div>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "7.5em" } as CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as CSSProperties}>
         <p className="big">{good.length === 0 ? "N has no complement." : `N has ${good.length === 1 ? "one complement" : count(good.length, "complement")}${show === "classes" && good.length > 1 ? `, in ${count(classes.length, "class", "classes")}` : ""}.`}</p>
         {show === "meet" ? (
           <p>

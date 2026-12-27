@@ -80,9 +80,8 @@ export function split(g: Group, n: number[], h: number[], x: number): [number, n
   return [g.t[x][inverse(g, b)], b];
 }
 
-/** Everything about a subgroup L of a product: the first entries A, those that stand beside e, and the same for the second entries. */
-export function traces(g: Group, l: number[]) {
-  const n = size(g);
+/** Everything about a subgroup L of a product G × H, where G has n elements: the first entries A, those that stand beside e, and the same for the second entries. */
+export function traces(l: number[], n: number) {
   const pairs = l.map((x) => [x % n, Math.floor(x / n)]);
   return { pairs, a: sorted(pairs.map(([x]) => x)), a0: sorted(pairs.filter(([, y]) => !y).map(([x]) => x)), b: sorted(pairs.map(([, y]) => y)), b0: sorted(pairs.filter(([x]) => !x).map(([, y]) => y)) };
 }

@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'How $n$ and $h$ multiply'
+  ask: 'Given a normal subgroup $N$ with a complement $H$, how do $nh$ and $n''h''$ multiply, and what does one need to build such a group from $N$ and $H$ alone?'
+  say: '$nh \cdot n''h'' = n\,(hn''h^{-1}) \cdot hh''$. To build one, choose for each $h$ an automorphism $\varphi_h$ of $N$, so that $h \mapsto \varphi_h$ is a homomorphism, and use it in place of the conjugation.'
+- part: New groups
+  ask: 'When is there a group $C_n \rtimes_t C_m$, in which the generator of $C_m$ acts as multiplication by $t$?'
+  say: 'When $t^m \equiv 1 \pmod n$, for $m$ steps lead back to $0$ and must change nothing. Then $t$ and $n$ are coprime too. With $2^3 \equiv 1 \pmod 7$ one gets a non-abelian group with $21$ elements.'
+- part: Seen from inside
+  ask: 'How does one recognise that a group $G$ is a semidirect product?'
+  say: 'Find a normal subgroup $N$ and a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. Or find a homomorphism $f \colon G \to G$ with $f \circ f = f$. Then $N$ is its kernel and $H$ its image. The action is conjugation.'
+- part: When there is no twist
+  ask: 'Let $H$ be a complement of the normal subgroup $N$. When is $G$ the direct product of the two?'
+  say: 'Exactly when $H$ is normal too, and also exactly when every element of $H$ commutes with every element of $N$. For $hnh^{-1}n^{-1}$ lies in both if both are normal.'
+- part: A twist that can be removed
+  ask: 'Let $h$ act on $N$ as conjugation by $t(h)$, with a map $t \colon H \to N$. When is $N \rtimes_\varphi H$ isomorphic to $N \times H$?'
+  say: 'If $t$ is a homomorphism, for then the elements $(t(h)^{-1}, h)$ form a complement that commutes with $N$. It is not enough that each $\varphi_h$ is conjugation by some element, as $Q_8$ and conjugation by $i$ show.'

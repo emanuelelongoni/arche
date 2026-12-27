@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { Choose, kept } from "../kit";
 import { centraliser, checks, classes, closure, conjugates, image, normaliser } from "./carried";
-import { A4, D4, Q8, S3, S4, all, at, conj, cut, fault, generated, meet, order, products, same, size, sorted, touch, type Group } from "./groups";
+import { A4, D4, Q8, S3, S4, all, at, conj, fault, generated, same, size, sorted, touch, type Group } from "./groups";
 import { El, PickSet, Pieces } from "./parts";
 import { beside, count, list } from "./said";
 

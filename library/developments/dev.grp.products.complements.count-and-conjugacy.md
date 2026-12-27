@@ -7,6 +7,7 @@ checks: dev.grp.products.complements.count-and-conjugacy/checks/
 purpose: >-
   For a reader who can multiply in a semidirect product: how the complements of a normal subgroup are found by
   comparing them with one of them, which of them are conjugate, and which subgroups and quotients inherit a complement.
+raised: 2026-12-27
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
@@ -63,6 +64,12 @@ for all $h$ and $k$ in $H$ is called a *crossed homomorphism*. If every element 
 
 :::atom grp.products.complements-and-crossed-homomorphisms | Every complement once
 Let $H$ be a complement of $N$ in $G$. For a crossed homomorphism $d \colon H \to N$ let $H_d$ be the set of all $d(h)\,h$. Then $d \mapsto H_d$ is a bijection from the crossed homomorphisms to the complements of $N$.
+:::
+
+:::aloud
+$d \colon H \to N$ | d from H to N
+$\varphi_h(n)$ | phi h of n
+$H_d$ | H d, the complement that belongs to d
 :::
 
 Different functions $d$ give different subgroups, since $H_d$ has only one element in the coset $Nh$, and this is $d(h)\,h$.
@@ -141,6 +148,8 @@ In $S_4$ let $V$ consist of $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3
 :::
 
 Only $e$ in $V$ fixes a point, and $4 \cdot 6 = 24$, so each stabiliser is a complement. They are conjugate, because for each point $i$ some element of $V$ carries $4$ to $i$. That there are no other complements takes [a little more work](/atom/grp.products.eg-complements-of-klein-in-s4).
+
+::live grp-products/candidates show=classes
 
 ::drills one-class
 

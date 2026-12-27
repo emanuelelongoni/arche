@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-section-fail-by" of the inquiry "cocycle" in docs/proposals/levels, asked for in issue 1582
 checks: dev.grp.sections.cocycle.square-roots/checks/
 mathematics: dev.grp.sections.cocycle.square-roots/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.extensions.section, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -60,6 +61,12 @@ $$f(x, y) = s(x)\,s(y)\,s(xy)^{-1} .$$
 
 In other words, $s(x)\,s(y) = f(x, y)\,s(xy)$.
 
+:::aloud
+$s(x)\,s(y)\,s(xy)^{-1}$ | s of x times s of y times the inverse of s of x y
+$f(x, y)$ | f of x, y, the error at x and y
+$Q = G/A$ | Q is G modulo A
+:::
+
 We always choose $s(e) = e$. Then $f(e, y) = f(x, e) = e$. All errors together form a table with a row and a column for each element of $Q$. From now on let $A$ be *abelian*, and let us write $+$ in $A$ and $0$ for its neutral element. In $G$ we go on writing products.
 
 ::drills tables
@@ -93,6 +100,8 @@ Use this for the two examples. Why can the error at $(-1, -1)$ on the circle not
 +++
 In both groups the products do not depend on the order, so $x \cdot a = a$. For $x = y$ with $x^2 = e$ the change is $c(x) + c(x) - c(e)$, that is, twice $c(x)$. On the circle $c(-1)$ is $1$ or $-1$, and the square of both is $1$. So nothing changes. On the dial $c$ can be any even position. To the error $6$ one adds twice $c$, and $6 + 2 + 2 = 10$, which is $0$. This is the step from $3$ to $5$.
 :::
+
+::live grp-cosets/errors show=table
 
 ::drills change
 
@@ -130,6 +139,8 @@ A table with $f(e, y) = f(x, e) = 0$ that satisfies [this equation][^brackets] i
 
 [^brackets]: ![brackets]
   Two ways from three representatives to one. Each step leaves an error, and one of the errors has to pass $s(x)$.
+
+::live grp-cosets/errors show=equation groups=maps,z10,z4
 
 ::drills equation
 

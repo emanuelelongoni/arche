@@ -2,9 +2,9 @@
 
 import type { CSSProperties } from "react";
 import { Choose, kept } from "../kit";
-import { D4, S4, all, at, clock, generated, inverse, leftCosets, order, size, upTo, type Group } from "./groups";
+import { D4, S4, all, at, clock, generated, leftCosets, order, size, upTo, type Group } from "./groups";
 import { El, Pieces } from "./parts";
-import { list, sup, tight } from "./said";
+import { sup, tight } from "./said";
 import "./falls.css";
 
 const C12 = clock(12);

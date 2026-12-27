@@ -7,6 +7,7 @@ checks: dev.grp.products.semidirect.conjugation-twist/checks/
 purpose: >-
   For a reader who can write the elements of a group as nh with h in a complement: how such elements multiply, how the
   rule becomes a construction of new groups, how to recognise its results, and when the twist can be removed.
+raised: 2026-12-27
 assumes:
   - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
   - {atom: grp.products.complement, capability: apply}
@@ -47,6 +48,14 @@ So the element $h$ does something to $n'$: it conjugates it. Let us write $\varp
 :::recall guess
 Did you ask for this, or for something that gives it?
 :::
+
+:::aloud
+$\varphi_h(n')$ | phi h of n prime
+$\varphi \colon H \to \operatorname{Aut}(N)$ | phi from H to the automorphisms of N
+$C_5 \rtimes_{-1} C_2$ | the semidirect product of C five and C two, with the twist minus one
+:::
+
+::live grp-products/coords
 
 Does one need $G$ at all? Let $N$ and $H$ be two groups that have nothing to do with one another, and choose for each $h$ a map $\varphi_h \colon N \to N$. On the pairs $(n, h)$ define a product by the same rule:
 

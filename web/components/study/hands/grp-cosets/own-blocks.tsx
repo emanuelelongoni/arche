@@ -2,9 +2,9 @@
 
 import type { CSSProperties } from "react";
 import { Choose, kept } from "../kit";
-import { Q8, S3, all, at, clock, conj, inverse, isSubgroup, same, size, touch, type Group } from "./groups";
+import { Q8, S3, all, at, clock, conj, inverse, isSubgroup, size, touch, type Group } from "./groups";
 import { areCosets, blockOf, blocks, byCosets, clash, mixed, recolour, thrown } from "./blocks";
-import { El, PickSet } from "./parts";
+import { PickSet } from "./parts";
 import { beside, count, list, tight } from "./said";
 import "./own-blocks.css";
 

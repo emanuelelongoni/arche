@@ -6,6 +6,7 @@ commission: subgroups in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows direct products and quotient groups: how every subgroup of a product of two groups is given
   by a quotient on each side and an isomorphism between them, and how one lists, counts and builds with it.
+raised: 2026-12-27
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -65,6 +66,12 @@ and $L$ consists of all $(a, b)$ in $A \times B$ with $\theta(aA_0) = bB_0$.
 Conversely, whenever such subgroups and an isomorphism $\theta$ are given, these pairs form a subgroup. In this way the subgroups of $G \times H$ correspond to the choices of $A_0 \trianglelefteq A \le G$, of $B_0 \trianglelefteq B \le H$, and of $\theta$.
 :::
 
+:::aloud
+$A/A_0$ | A modulo A zero
+$A_0 \trianglelefteq A \le G$ | A zero is normal in A, a subgroup of G
+$\theta(aA_0) = bB_0$ | theta of a A zero is b B zero
+:::
+
 :::atom grp.products.goursat.proof-graph-of-an-isomorphism | Read the isomorphism off the pairs
 *Normal.* Let $x \in A_0$ and $a \in A$. There is a $b$ with $(a, b) \in L$. Then $(a, b)(x, e)(a, b)^{-1} = (axa^{-1}, e)$ is in $L$. So $axa^{-1}$ is in $A_0$. In the same way $B_0$ is normal in $B$.
 
@@ -87,6 +94,8 @@ In plain words: divide $A$ by $A_0$ and $B$ by $B_0$, and the same is left on bo
 
 [^blocks]: ![blocks]
   The dark pairs $(x, y)$ in $C_6 \times C_9$ are those in which $x$ (to the right) and $y$ (upwards) leave the same remainder on division by $3$. On both sides the residues are sorted by this remainder. Here $A_0 = \lbrace 0, 3 \rbrace$ and $B_0 = \lbrace 0, 3, 6 \rbrace$, and each block is a coset next to a coset.
+
+::live grp-products/goursat
 
 ::drills sizes
 

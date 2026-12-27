@@ -8,7 +8,8 @@ import { El, Pieces } from "./parts";
 import { SETTINGS, change, choices, cosetsOf, slip } from "./points";
 import { count, list, tight } from "./said";
 
-const zero = (g: Group, x: number) => (x === 0 ? "0" : g.names[x]);
+/** An error as a number: 0 for the neutral element of A, and b for the shift by b. */
+const zero = (g: Group, x: number) => (x === 0 ? "0" : g === SETTINGS.maps.g && x < 7 ? `${x}` : g.names[x]);
 
 /** A section s of an abelian normal subgroup A: the errors f(x, y) with s(x)s(y) = f(x, y)s(xy) (`table`), and the equation that they satisfy for three cosets (`equation`). The coset A keeps e as its point. */
 export default function Errors({ show = "table", groups = ["z10", "z4", "maps"] }: { show?: "table" | "equation"; groups?: string | string[] }) {

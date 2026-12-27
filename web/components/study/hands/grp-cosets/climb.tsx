@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { Choose, kept } from "../kit";
 import { centraliser } from "./carried";
-import { D4, D6, Q8, S3, all, at, clock, generated, leftCosets, order, size, type Group } from "./groups";
+import { D4, D6, Q8, S3, all, at, clock, generated, leftCosets, order, type Group } from "./groups";
 import { El, Pieces } from "./parts";
 import { and, count, list, sup } from "./said";
 import { gcd } from "./whole";

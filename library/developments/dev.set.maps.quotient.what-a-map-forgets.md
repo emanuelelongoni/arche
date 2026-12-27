@@ -5,6 +5,7 @@ status: draft
 commission: the reading "forget" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.quotient.what-a-map-forgets/checks/
 mathematics: dev.set.maps.quotient.what-a-map-forgets/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,11 @@ A relation $\sim$ on a set $X$ is an *equivalence relation* if for all $x, y, z 
 - if $x \sim y$ and $y \sim z$, then $x \sim z$ (it is *transitive*).
 
 The *class* of $x$ is the set $[x]$ of all $y \in X$ with $x \sim y$.
+:::
+
+:::aloud
+$x \sim y$ | x is related to y
+$[x]$ | the class of x
 :::
 
 If the relation comes from a map $f$, the class of $x$ consists of all elements that have the same value as $x$. It is the [fibre][^fibre] of $f$ over $f(x)$. For the remainders, $[1] = \lbrace \dots, -2, 1, 4, 7, \dots \rbrace$, and $[4]$ is the same set. One can also describe the relation without speaking of remainders: $x \sim y$ exactly if [$x - y$ is a multiple of $3$][^difference].
@@ -91,6 +97,11 @@ $$X/{\sim} = \lbrace [x] : x \in X \rbrace .$$
 The *projection* $\pi : X \to X/{\sim}$ sends $x$ to $[x]$. It is surjective, and $\pi(x) = \pi(y)$ exactly if $x \sim y$. An element of a class is called a *representative* of it.
 :::
 
+:::aloud
+$X/{\sim}$ | X modulo the relation
+$\pi(x)$ | pi of x
+:::
+
 For the remainders on division by $3$ the quotient has three elements. The rational numbers can be made in this way too. One begins with the pairs $(a, b)$ of integers with $b \ne 0$, and relates $(a, b)$ and $(c, d)$ if $ad = bc$. [This is an equivalence relation][^cancel]. The class of $(a, b)$ is the number $\frac ab$. So $(1, 2)$ and $(2, 4)$ are two representatives of one class, and this class is the number $\frac12 = \frac24$.
 
 [^cancel]: Only the third law needs a calculation. Let $ad = bc$ and $cf = de$. Then $adf = bcf = bde$, and since $d \ne 0$, we have $af = be$.
@@ -107,6 +118,10 @@ There is only one such $\bar f$. It is injective exactly if $f(x) = f(y)$ also i
 
 [^triangle]: ![triangle]
   First the projection, then $\bar f$: together this is $f$. If there is such an $\bar f$, one says that the rule $[x] \mapsto f(x)$ is *well defined*.
+
+:::aloud
+$\bar f$ | f bar
+:::
 
 If there is $\bar f$, then from $[x] = [y]$ follows $f(x) = \bar f([x]) = \bar f([y]) = f(y)$. Conversely, let $f$ give the same value to related elements. Then on each class it has exactly one value, because a class is not empty. Let $\bar f$ send the class to this value. There was no choice, so $\bar f$ is the only one. And $\bar f([x]) = \bar f([y])$ says $f(x) = f(y)$. So $\bar f$ is injective exactly if $f(x) = f(y)$ is possible only for $[x] = [y]$, that is, for $x \sim y$.
 
@@ -126,6 +141,8 @@ No. The numbers $1$ and $4$ have the same remainder. But $2^1 = 2$ has the remai
 What should they be told instead? Whether $x$ is even or odd. Since $2^2 = 3 + 1$, multiplying by $2^2$ does not change the remainder. The powers $1, 2, 4, 8, 16, \dots$ have the remainders $1, 2, 1, 2, 1, \dots$. The rule was not bad. It was given on the wrong classes.
 :::
 
+::live set-maps/told
+
 ::drills rules
 
 ## What every map is made of
@@ -144,6 +161,8 @@ The first is the projection $x \mapsto [x]$, which is surjective. The second is 
   A digit is sent to the last digit of its square. From above: ten digits, six classes, six values, and the values among all ten digits. The hollow ones are not values.
 
 So all that a map forgets, it forgets in the first step. In the second nothing happens but a change of names, and in the third the values are only seen as elements of $Y$. The sentence returns wherever sets carry calculations, for example [when a subspace is made zero](/read/dev.lin.spaces.quotient.make-it-zero). If $f$ respects the calculations, then one can calculate with classes by means of representatives, because the class of the result depends only on the classes. Then all three maps respect the calculations.
+
+::live set-maps/stages
 
 ::drills factor
 
@@ -183,6 +202,8 @@ Two. Go [six days forwards and four days back][^lamp]. The colour is the same af
 
 [^lamp]: ![lamp]
   Above, a step of six days. Below, a step of four days back. Together they lead two days on.
+
+::live set-maps/lamp
 
 Here a relation was given that is far from being an equivalence relation: day $n$ with day $n + 4$, and day $n$ with day $n + 6$. More pairs followed from it. In the same way one [glues the ends of a thread](/read/dev.top.built.quotient-map.the-superfluous-point) and gets a circle, by naming one single pair of points. What follows from a few given pairs?
 

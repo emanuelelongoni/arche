@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-same" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.iso.concrete.there-and-back/checks/
 mathematics: dev.cat.iso.concrete.there-and-back/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -41,6 +42,10 @@ An arrow $f : A \to B$ of a category is an *isomorphism* if there is an arrow $g
 $$g \circ f = 1_A \qquad\text{and}\qquad f \circ g = 1_B .$$
 
 The objects $A$ and $B$ are *isomorphic*, written $A \cong B$, if there is an isomorphism from $A$ to $B$.
+:::
+
+:::aloud
+$A \cong B$ | A is isomorphic to B
 :::
 
 In the category of sets and maps these are [the maps that are one-to-one and reach everything][^bijection]. In the category of ordered sets, with the maps that keep the order as arrows, they are fewer, as we have just seen. For groups, for spaces, for matrices the same two equations say each time what "the same" means there.
@@ -84,6 +89,10 @@ Two candidates for the identity of an object, or [of a group](/read/dev.grp.foun
 
 So we may speak of *the* inverse $f^{-1}$. And the rules are those that one knows from groups. An identity is an isomorphism. If $f$ is one, so is $f^{-1}$. If $f : A \to B$ and $g : B \to C$ are isomorphisms, so is $g \circ f$, and [$(g \circ f)^{-1} = f^{-1} \circ g^{-1}$](/atom/cat.iso.closure): what was done last is undone first. In $f^{-1} \circ g^{-1} \circ g \circ f$ everything cancels from the middle, and so it does in $g \circ f \circ f^{-1} \circ g^{-1}$. For the objects this says that $A \cong A$, that $A \cong B$ implies $B \cong A$, and that $A \cong B$ and $B \cong C$ imply $A \cong C$. This is what one expects of a word like "the same".
 
+:::aloud
+$f^{-1}$ | f inverse
+:::
+
 ::drills halves
 
 ## When is a bijection enough?
@@ -120,6 +129,8 @@ The map from the divisors of $6$ to those of $8$ made one more pair true. $2$ do
   A large dot in row $a$ and column $b$ means that $a$ divides $b$. There are nine for the divisors of $6$ and ten for those of $8$. The new one is ringed.
 
 [^monoid]: A monoid has a product with $(ab)c = a(bc)$ and an identity. Maps between monoids are asked to respect both.
+
+::live cat-iso/divisors
 
 :::pause
 If you know continuous maps: can a continuous map be one-to-one and reach everything, although the way back is not continuous?

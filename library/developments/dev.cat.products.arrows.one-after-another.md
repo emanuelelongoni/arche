@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-maps-must-do" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.products.arrows.one-after-another/checks/
 mathematics: dev.cat.products.arrows.one-after-another/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -21,6 +22,8 @@ The table in the middle says what a birthday and a picnic need, one in each colu
 
 If somebody had asked you to invent a multiplication of tables, you might have multiplied entry by entry. At the top left that gives $3 \cdot 2 = 6$. It counts the eggs in the cakes and forgets the loaf. What you did instead was to go along a row of the left table and down a column of the right one, to multiply in pairs, and to add. As a rule this looks like something that nobody would guess, and yet you did not have to be told it. It is the answer to a question: *which one table does the work of two, one after the other?*
 
+::live cat-products/recipes
+
 This question can be asked wherever one thing is done after another. How much can be said if one knows nothing else?
 
 ::drills tables
@@ -34,6 +37,10 @@ Whatever it is that is done, "first this, then that" should obey some rules. Gue
 Read a table with $n$ rows and $m$ columns as a machine. A column of $m$ numbers goes in, a column of $n$ numbers comes out:
 
 $$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2x + y \\ x + 3y \end{pmatrix} .$$
+
+:::aloud
+$A : m \to n$ | A, from m to n
+:::
 
 For $x$ birthdays and $y$ picnics one needs $2x + y$ cakes and $x + 3y$ loaves. We write $A : m \to n$ for such a table $A$. The number of its columns comes first, because that is what goes in.
 
@@ -76,6 +83,11 @@ and $1_B \circ f = f = f \circ 1_A$ for every $f : A \to B$.
 
 [^brackets]: ![brackets]
   Whichever bow one takes, one has done first $f$, then $g$, then $h$.
+
+:::aloud
+$g \circ f$ | g after f: first f, then g
+$1_A$ | the identity of A
+:::
 
 In our example the objects are the numbers $1, 2, 3, \dots$, and the arrows from $m$ to $n$ are the tables with $n$ rows and $m$ columns. In another example the objects are all [sets][^sets], and the arrows are the maps between them. An arrow always comes with the object where it begins and the object where it ends. The definition does not say what an object is made of, nor what an arrow does. It says only which arrow does the work of two.
 
@@ -155,6 +167,10 @@ Let $\preccurlyeq$ be a relation on some objects. Take one arrow from $a$ to $b$
 - if $a \preccurlyeq b$ and $b \preccurlyeq c$, then $a \preccurlyeq c$.
 :::
 
+:::aloud
+$a \preccurlyeq b$ | a comes before b
+:::
+
 Such a relation is called a *preorder*. Two different objects may each stand before the other. The first condition provides the identities and the second the composites. And the laws? Two arrows from $a$ to $d$ are always equal, because there is at most one. So every equation holds by itself.
 
 Conversely, in every category the objects are ordered in this loose sense by the words "there is an arrow from $A$ to $B$". So a category is like an order that remembers more. An order knows *whether* one gets from $A$ to $B$. A category knows *in which ways*.
@@ -178,6 +194,8 @@ Take one object with the arrows $1$ and $a$. [Both $a \circ a = 1$ and $a \circ 
 :::
 
 [^tables]: ![tables]
+
+::live cat-products/own-table
 
 So how arrows are composed is part of the category, like the arrows themselves. The cooks show it too. Take only the tables with two rows and two columns, as arrows from one object to itself. Rows times columns gives one category, and entry by entry gives another. There even the identities differ.
 

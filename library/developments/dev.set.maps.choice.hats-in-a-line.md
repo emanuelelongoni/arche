@@ -5,6 +5,7 @@ status: draft
 commission: the reading "choose" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.choice.hats-in-a-line/checks/
 mathematics: dev.set.maps.choice.hats-in-a-line/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -148,6 +149,8 @@ Is there a plan by which, whatever the hats are, at most ten people are wrong?
 +++
 No. Let any plan be given, and let the enemy know it. The hats from number $11$ on are white. Person $10$ sees only these, so the plan tells what person $10$ will say. The enemy gives them the other colour. Now all hats that person $9$ sees are fixed, and the plan tells what they will say. They get the other colour too. So the enemy goes back to person $0$, and eleven people are wrong.
 :::
+
+::live set-maps/enemy
 
 How strange the plan is, one sees when one tries to *carry it out*. The people have to agree upon a transversal of this relation. Which one? [It is known][^noplan] that without the axiom of choice one cannot even prove that there is one. And with the axiom there is one, but there is no description of which one could prove that it describes one. The people have a plan, and they cannot tell each other what it is.
 

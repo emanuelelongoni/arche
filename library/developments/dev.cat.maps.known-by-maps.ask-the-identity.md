@@ -5,6 +5,7 @@ status: draft
 commission: the reading "known-by-maps" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.maps.known-by-maps.ask-the-identity/checks/
 mathematics: dev.cat.maps.known-by-maps.ask-the-identity/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -16,6 +17,8 @@ You have won. There are [five groups with eight elements][^five], and only in on
 
 [^five]: ![five]
   The [groups with eight elements](/read/dev.grp.classification.up-to-fifteen.twenty-eight-groups). Each dot is an element, and it is full if $xx = 1$. The second and the third group are products of cyclic groups, the fourth is that of the square.
+
+::live cat-maps/hidden
 
 It was a short game. But you never saw an element of $G$, nor a product. You only learned how $G$ looks from other groups. Can one always win? What does one have to ask, and of whom?
 
@@ -57,6 +60,10 @@ Now let $A$ and $B$ be two objects. Someone has compared them from everywhere. F
 One thing we must ask of an honest comparison. If one walks from $Y$ to $X$ by an arrow $h : Y \to X$, then [a look $x$ from $X$ becomes the look $x \circ h$ from $Y$][^walk]. The matching must not depend on whether one compares first and then walks, or walks first and then compares:
 
 $$\tau_Y(x \circ h) = \tau_X(x) \circ h .$$
+
+:::aloud
+$\tau_X(x)$ | tau X of x
+:::
 
 We say that the matchings *respect composition*.
 
@@ -135,6 +142,8 @@ Let $G$ and $H$ be finite groups such that from every finite group $X$ there are
 This is a real theorem. It does not follow from the laws for arrows alone, as the example shows. One has to use something about groups. [Its proof][^inj] counts the homomorphisms that are one-to-one. It tells you that you can always win the game with a finite group. The integers tell you the number $n$ of its elements, and then it is enough to ask for the groups with at most $n$ elements. Asking only for cyclic groups would not do: [two finite groups can have equally many elements of each order](/read/dev.grp.classification.order-statistics.counting-orders) without being isomorphic, and then every cyclic group has equally many homomorphisms to both.
 
 [^inj]: A homomorphism from $X$ first makes some elements equal and is then one-to-one. So the number of all homomorphisms is a sum of numbers of one-to-one homomorphisms from quotients of $X$. From this one finds the latter, beginning with small $X$. In the end one takes $X = G$ and $X = H$. Each of the two groups fits into the other, and as they are finite, they are isomorphic. [The proof](/atom/grp.products.hom-counts-determine-group).
+
+::live cat-maps/hidden size=16
 
 :::write whole-proof proof | One line of the list
 Let $A$ and $B$ be objects of a category, and for every object $X$ let $\tau_X$ be a one-to-one matching of all arrows $X \to A$ with all arrows $X \to B$. Let $\tau_Y(x \circ h) = \tau_X(x) \circ h$ for all $h : Y \to X$ and $x : X \to A$. Without looking back, prove that $A$ and $B$ are isomorphic.

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "there-and-back" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.there-and-back.questions-at-a-distance/checks/
 mathematics: dev.set.maps.there-and-back.questions-at-a-distance/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -39,12 +40,24 @@ If every element of $A$ is an element of $X$, then $A$ is a [*subset*][^subset] 
 
 [^subset]: Among the subsets of $X$ are $X$ itself and the empty set $\varnothing$. Two sets are equal exactly if each is a subset of the other, and this is how one usually proves that they are. Sets whose intersection is empty are called *disjoint*.
 
+:::aloud
+$A \cup A'$ | A union A prime
+$A \cap A'$ | A intersection A prime
+$X \setminus A$ | X without A
+$A \subseteq X$ | A is a subset of X
+:::
+
 :::atom grp.homs.image-and-preimage | Image and preimage
 Let $f : X \to Y$ be a map.
 
 The *image* of a subset $A \subseteq X$ is the set of all values $f(a)$ with $a \in A$. It is written $f(A)$, and it is a subset of $Y$.
 
 The *preimage* of a subset $B \subseteq Y$ is the set of all $x \in X$ with $f(x) \in B$. It is written $f^{-1}(B)$, and it is a subset of $X$.
+:::
+
+:::aloud
+$f(A)$ | the image of A under f
+$f^{-1}(B)$ | the preimage of B under f
 :::
 
 The sign $f^{-1}(B)$ is dangerous. It looks as if [$f$ could be undone][^undo], but nothing of the kind is meant. Every map has preimages. If $f$ sends every integer to its square, then $f^{-1}(\lbrace 1, 4 \rbrace) = \lbrace -2, -1, 1, 2 \rbrace$, though $f$ cannot be undone. A preimage may also be empty: $f^{-1}(\lbrace 2, 3 \rbrace) = \varnothing$.
@@ -106,6 +119,8 @@ In the second line one has equality for all $A$ and $A'$ exactly if $f$ is injec
 
 If $f$ is injective, the two searches must end at the same point, and the tempting argument is right. If $f$ is not injective, there are $x \ne x'$ with $f(x) = f(x')$. Take $A = \lbrace x \rbrace$ and $A' = \lbrace x' \rbrace$. They are disjoint, and their images are equal and not empty.
 
+::live set-maps/subsets show=meet
+
 For complements not even one half remains. Compared with $f(X \setminus A)$, the complement of $f(A)$ may have too many elements, or too few, or both at once, and it is worth finding out when.
 
 ::drills forwards
@@ -132,6 +147,8 @@ The first sentence is the heart of it, and it needs no proof but a translation. 
 Yet it is a strange sentence. In general, image and preimage do not undo each other. But *they answer each other*: a question about where $A$ lands can be exchanged for a question about where $A$ is. And whoever knows only this can already find out much. For $B$ take $f(A)$. The left side is then true, so the right side is, and $A \subseteq f^{-1}(f(A))$. For $A$ take $f^{-1}(B)$. Now the right side is true, and so $f(f^{-1}(B)) \subseteq B$.
 
 For the two equalities look at single points. If $f$ is injective and $f(x) = f(a)$, then $x = a$, so nothing new is brought along. If $f(x) = f(x')$ with $x \ne x'$, then $\lbrace x \rbrace$ comes back with $x'$ in it. On the other side, the elements of $f(f^{-1}(B))$ are the values that lie in $B$. If every element of $Y$ is a value, this is all of $B$. If some are not, take $B = Y$, and these are lost.
+
+::live set-maps/subsets show=round
 
 :::pause
 Go there, back, and there again: $f\bigl(f^{-1}(f(A))\bigr)$. The way back may have made $A$ larger. Is the image now larger too?

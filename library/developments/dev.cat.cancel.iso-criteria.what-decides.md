@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-can-cancelled" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.cancel.iso-criteria.what-decides/checks/
 mathematics: dev.cat.cancel.iso-criteria.what-decides/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -16,6 +17,8 @@ Go on in this way. Suppose I tell you all the values at $1, 2, 3, \dots$ Then yo
 
 [^decide]: ![decide]
   Some positive fractions. You are told the values in the left column. The others follow. A gap stands where the fraction can be reduced.
+
+::live cat-cancel/told
 
 With an arbitrary function this would be absurd. Whoever knows the ages of the people whose names begin with A knows nothing about the others. What a part decides about the whole depends on which functions one admits. We shall see that this is an old friend in disguise: it is what becomes of "reaching everything" when one is no longer allowed to look at elements.
 
@@ -50,6 +53,8 @@ A map between sets is monic if and only if it is one-to-one.
 
 With numbers one *cancels* $3$ when one concludes $u = v$ from $3u = 3v$. A monic arrow is one that can be cancelled when it is done last.
 
+::live cat-cancel/probe show=mono
+
 :::pause
 And when it is done first? Suppose that $u \circ f = v \circ f$ implies $u = v$, for all sets $Y$ and all maps $u, v : B \to Y$. What does this say about a map $f : A \to B$ between sets?
 +++
@@ -73,6 +78,8 @@ A map between sets is epic if and only if it reaches every element.
 
 In words: $f$ is epic if an arrow out of $B$ is decided by what it does after $f$. The game with the fractions was of this kind, though not with sets and arbitrary maps. We shall come back to it.
 
+::live cat-cancel/probe show=epi
+
 ::drills cancel
 
 ## The mirror
@@ -83,6 +90,10 @@ This can be made exact. From a category one gets another one by turning all its 
 
 :::atom cat.square.opposite | The opposite category
 The *opposite* of a category $K$ has the same objects. For each arrow $f : A \to B$ of $K$ it has one arrow $f^\star : B \to A$, and no others. They are composed by $f^\star \circ g^\star = (g \circ f)^\star$.
+:::
+
+:::aloud
+$f^\star$ | f star
 :::
 
 The [laws hold again](/atom/cat.square.opposite-laws), because they too can be read in both directions. And $f$ is epic in $K$ exactly when $f^\star$ is monic in the opposite of $K$, because $u \circ f = v \circ f$ says the same as $f^\star \circ u^\star = f^\star \circ v^\star$. So [whatever is proved about monic arrows in all categories][^mirror] gives a theorem about epic arrows. Apply it to the opposite category and translate back. Nobody has to write a second proof.

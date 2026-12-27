@@ -1,0 +1,29 @@
+.papers {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  align-items: center;
+  text-align: center;
+}
+.papers > * {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+}
+.papers .head {
+  min-height: 0;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.papers .page-n,
+.papers .page-s,
+.papers .whole {
+  background: var(--air-2);
+  border-radius: var(--r-md);
+}
+.papers .whole[data-is="clash"] {
+  background: #f3cf9f;
+}
+.papers .whole[data-is="gap"] {
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(74, 98, 83, 0.16) 6px 7px);
+}

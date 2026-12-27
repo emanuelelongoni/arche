@@ -88,7 +88,7 @@ theorem disc :
       funext x
       rw [act]
       ext i
-      fin_cases i <;> simp [two_smul]
+      fin_cases i <;> simp [two_smul,two_mul]
     rw [e]
     simpa using mt (test 2 0 0 2).mp (by norm_num)
   refine ⟨?_,?_,fun h => no (h A (image_univ.trans A.surjective.range_eq)),fun h => no (h A ?_)⟩
@@ -97,9 +97,10 @@ theorem disc :
       intro x hx
       change x 0 ^ 2 + x 1 ^ 2 ≤ 1 at hx
       constructor <;> intro i <;> fin_cases i <;> simp <;> nlinarith [sq_nonneg (x 0),sq_nonneg (x 1)]
-    · exact ⟨0,mem_interior_iff_mem_nhds.mpr
-        (IsOpen.mem_nhds (isOpen_lt (f := fun x : P => x 0^2+x 1^2) (by fun_prop)
-          (continuous_const (y := (1:ℝ)))) (by simp) |>.mono (fun x hx => le_of_lt hx))⟩
+    · have o : IsOpen {x : P | x 0 ^ 2 + x 1 ^ 2 < 1} := isOpen_lt (by fun_prop) continuous_const
+      have sub : {x : P | x 0^2+x 1^2 < 1} ⊆ {x : P | x 0^2+x 1^2 ≤ 1} :=
+        fun x hx => (show x 0^2+x 1^2 < 1 from hx).le
+      exact ⟨0,interior_maximal sub o (by simp)⟩
   · intro r hr R
     apply sufficient _ (isCompact_Icc.image R.continuous).isBounded
     let W := Set.pi univ (fun _ : Fin 2 => Ioo (-r) r)

@@ -72,10 +72,10 @@ theorem pairCount : Nat.card (Set.range (two (α := α))) =
       intro i hi
       have e : S.filter (fun q => f q = i) = antidiagonal i := by
         ext q
-        simp only [mem_filter, mem, f, mem_antidiagonal]
+        simp only [mem_filter, mem, f, Finset.HasAntidiagonal.mem_antidiagonal]
         exact and_iff_right_of_imp (fun h => h.trans_le (Nat.le_of_lt_succ (mem_range.mp hi)))
       rw [e, Finset.Nat.card_antidiagonal]
     _ = ∑ i ∈ range (n+2), i := by rw [sum_range_succ' _ (n+1),add_zero]
-    _ = _ := by rw [sum_range_id, Nat.add_sub_cancel, Nat.mul_comm]; rfl
+    _ = _ := by rw [sum_range_id, show n + 2 - 1 = n+1 by omega, Nat.mul_comm]
 
 end Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand1.Profiles

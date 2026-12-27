@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { mod, poly, upTo } from "../ring-quotient/integers";
+import Raised from "../ring-quotient/raised";
 import { conflict, through } from "./count";
 import "../ring-quotient/cells.css";
 
@@ -37,13 +38,13 @@ export default function Wild() {
         ))}
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
-        <p className="big">{p ? `${poly(p)} has these values.` : "No polynomial has these values."}</p>
+        <p className="big"><Raised>{p ? `${poly(p)} has these values.` : "No polynomial has these values."}</Raised></p>
         <p>
-          {p
+          <Raised>{p
             ? prime
               ? `A clock with ${n} hours is a field, so there had to be one. It is the only one of degree less than ${n}. The others arise from it by adding multiples of X${"²³⁴⁵⁶⁷"[n - 2]} − X.`
               : `A clock with ${n} hours is no field, so this was not sure beforehand. Change one value, and it may be over.`
-            : bad && `The hours ${bad.a} and ${bad.b} are the same modulo ${bad.g}, and ${bad.g} divides ${n}. So the two values of a polynomial there are the same modulo ${bad.g} as well. But ${h[bad.a]} and ${h[bad.b]} are not.`}
+            : bad ? `The hours ${bad.a} and ${bad.b} are the same modulo ${bad.g}, and ${bad.g} divides ${n}. So the two values of a polynomial there are the same modulo ${bad.g} as well. But ${h[bad.a]} and ${h[bad.b]} are not.` : ""}</Raised>
         </p>
       </div>
     </>

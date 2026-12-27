@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { minus, poly } from "../ring-quotient/integers";
+import Raised from "../ring-quotient/raised";
 import { at, digits } from "./count";
 
 const GIVEN = [
@@ -43,7 +44,9 @@ export default function NameIt() {
         <p>
           <i>The value at {base}?</i> {minus(value)}.
         </p>
-        <p className="big">{!named ? "That is negative, and I am lost." : `Then it is ${poly(named)}.`}</p>
+        <p className="big">
+          <Raised>{!named ? "That is negative, and I am lost." : `Then it is ${poly(named)}.`}</Raised>
+        </p>
         <p>
           {!named
             ? "A negative value has no digits that could be coefficients. It only tells me that you have used a negative one."

@@ -12,7 +12,6 @@ const GIVEN = [
   { n: 60, a: 6 },
   { n: 45, a: 7 },
 ];
-const T = ["", "", "²", "³", "⁴", "⁵"];
 
 /** An element of ℤ/n with the values 0 and 1 only, corrected by cutting a power of a + b in the middle. */
 export default function Cut() {
@@ -39,7 +38,13 @@ export default function Cut() {
           At {and(at)} the value{at.length > 1 ? "s are" : " is"} {and(values)}.{" "}
           {k === null
             ? `At ${and(other)} it is neither 0 nor 1. So the product of a and b = 1 − a is not zero there, and no power of it is 0.`
-            : `With b = 1 − a = ${b}, the product ab is ${mod(a * b, n)}${k > 1 ? `, and (ab)${T[k] ?? `^${k}`} = 0` : ""}.`}
+            : `With b = 1 − a = ${b}, the product ab is ${mod(a * b, n)}`}
+          {k !== null && k > 1 && (
+            <>
+              , and (ab)<sup>{k}</sup> = 0
+            </>
+          )}
+          {k !== null && "."}
         </p>
         <p className="big">
           {k === null ? "This element cannot be corrected." : k === 1 ? `${a} is equal to its square already.` : `The corrected element is ${e}, with the ring around it.`}

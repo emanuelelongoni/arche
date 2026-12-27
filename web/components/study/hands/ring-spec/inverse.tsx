@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { and, poly } from "../ring-quotient/integers";
+import Raised from "../ring-quotient/raised";
 import { primesIn, series } from "./spectrum";
 import "../ring-quotient/cells.css";
 
@@ -35,7 +36,9 @@ export default function Inverse() {
         {!stops && <span className="places__name">…</span>}
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
-        <p className="big">{stops ? `They stop. The inverse is ${poly(list)}.` : "They never stop. There is no inverse."}</p>
+        <p className="big">
+          <Raised>{stops ? `They stop. The inverse is ${poly(list)}.` : "They never stop. There is no inverse."}</Raised>
+        </p>
         <p>
           {!a
             ? "1 is its own inverse."

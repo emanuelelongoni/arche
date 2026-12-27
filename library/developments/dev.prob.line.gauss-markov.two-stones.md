@@ -8,7 +8,7 @@ mathematics: dev.prob.line.gauss-markov.two-stones/mathematics.yaml
 assumes: []
 ---
 
-You have two stones and a balance with two pans. The balance shows [by how much the left pan is heavier][^balance], but each time with an error. The error does not depend on what lies in the pans. It has the [mean $0$ and the variance $\sigma^2$][^variance], and the errors of two weighings are uncorrelated.
+You have two stones and a balance with two pans. The balance shows [by how much the left pan is heavier][^balance], but each time with an error. The error does not depend on what lies in the pans. It has the [mean $0$ and the variance $\sigma^2 > 0$][^variance], and the errors of two weighings are uncorrelated.
 
 There is time for two weighings. You could weigh the first stone and then the second one. Then each weight is known with the variance $\sigma^2$.
 
@@ -119,7 +119,7 @@ When one looks for the best solution of a system without a solution, squares are
 
 ## Where should one measure?
 
-A straight line $y = c + dx$ is such a model. At the places $x_1, \dots, x_n$ one measures the heights $Y_i = c + dx_i + \varepsilon_i$. Let $\bar x$ be the average of the places, $x_i' = x_i - \bar x$, and $S = \sum x_i'^2$. We suppose that the places are not all equal, so $S > 0$.
+A straight line $y = c + dx$ is such a model. At the places $x_1, \dots, x_n$ one measures the heights $Y_i = c + dx_i + \varepsilon_i$, with errors as before and $\sigma > 0$. Let $\bar x$ be the average of the places, $x_i' = x_i - \bar x$, and $S = \sum x_i'^2$. We suppose that the places are not all equal, so $S > 0$.
 
 :::pause
 The vectors $(1, \dots, 1)$ and $x' = (x_1', \dots, x_n')$ are perpendicular and span $W$. Which multiple of $x'$ is an allowed list of weights for the slope $d$? What is its squared length?
@@ -133,7 +133,7 @@ So the slope is known with the variance $\frac{\sigma^2}{S}$, and *the factor $\
 
 But then one never sees what happens in between, and whether the heights lie on a line at all. The theorem takes it for granted that the model is true. It does not test it.
 
-For the height of the line above a place $x$ the shortest weights have the squared length
+The height of the fitted line above a place $x$ is the average $\bar Y$ of the heights plus $x - \bar x$ times the slope. So the weight of $Y_i$ is $\frac1n + \frac{(x - \bar x)x_i'}{S}$. This list lies in $W$ and is unbiased, so it is the shortest. Its two parts are perpendicular, since the sum of the $x_i'$ is $0$. So their squared lengths add up to
 
 $$\frac1n + \frac{(x - \bar x)^2}{S} .$$
 
@@ -158,7 +158,7 @@ Take the middle between the smallest and the largest result. It is unbiased as w
 
 The middle between the smallest and the largest is not a weighted sum with fixed weights. Which of the three results gets the weight $\frac12$ depends on the results. So the theorem does not speak about it.
 
-If the errors have the normal law, nothing of this kind can happen.
+If the errors are independent and all have the same normal law, nothing of this kind can happen.
 
 :::atom prob.line.normal-best | For normal errors nothing unbiased is better
 If the errors are independent and normal with the same variance $\sigma^2 > 0$, then each unbiased estimate of $\lambda^{\mathsf T}\beta$ that has a finite variance for every $\beta$, linear or not, has at least the variance of $\lambda^{\mathsf T}b$, for every $\beta$.
@@ -234,7 +234,7 @@ Two instruments measure the same number $m$. Their errors are uncorrelated with 
 
 (b) Find the best linear unbiased estimate. Is it worth while to look at the bad instrument at all?
 
-(c) Now let there be $n$ results $Y_i = m + \varepsilon_i$ with the known variances $v_i > 0$ and uncorrelated errors. Show that $\sum \frac{Y_i}{v_i} \Big/ \sum \frac{1}{v_i}$ is the best one, with the variance $1 \Big/ \sum \frac{1}{v_i}$.
+(c) Now let there be $n$ results $Y_i = m + \varepsilon_i$, where the errors have the mean $0$ and the known variances $v_i > 0$, and any two are uncorrelated. Show that $\sum \frac{Y_i}{v_i} \Big/ \sum \frac{1}{v_i}$ is the linear unbiased estimate of $m$ with the least variance, and that this variance is $1 \Big/ \sum \frac{1}{v_i}$.
 +++ hint
 Divide each result by something, so that all errors have the same variance.
 +++

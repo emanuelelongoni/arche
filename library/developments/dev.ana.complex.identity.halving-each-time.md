@@ -13,7 +13,7 @@ Is there a function with $f(1) = \frac12$, $f(\frac12) = \frac14$, $f(\frac13) =
 On the line this is easy. Take $f(x) = 2^{-1/x}$ for $x > 0$. For $x \le 0$ take $f(x) = 0$. [This function is very smooth][^smooth]: it has derivatives of all orders, also at $0$.
 
 [^smooth]: ![smooth]
-  Near $0$ it is flatter than every power of $x$, for $\frac{2^{-1/x}}{x^k}$ tends to $0$ for every $k$. So all its derivatives at $0$ are $0$.
+  For $x > 0$ every derivative is $2^{-1/x}$ times a polynomial in $\frac1x$. (Go from one to the next with the product rule and the chain rule.) And $\frac{2^{-1/x}}{x^k}$ tends to $0$ for every $k$, if $x > 0$ tends to $0$. So each derivative, divided by $x$, tends to $0$ from the right, and on the left everything is $0$. Hence all derivatives at $0$ exist and are $0$.
 
 Now ask for a *holomorphic* function on some disc around $0$. It need not satisfy all the wishes, but it should satisfy all from some $n$ on.
 
@@ -44,7 +44,7 @@ The number $m$ is called the *order* of the zero. (If $m = 0$, there is no zero 
 :::pause
 How does one find $g$? And why has $f$ no other zeros near $a$?
 +++
-Let $f(z) = a_m(z - a)^m + a_{m + 1}(z - a)^{m + 1} + \cdots$ with $a_m \ne 0$. Take out $(z - a)^m$. What remains is a power series $g(z) = a_m + a_{m + 1}(z - a) + \cdots$, so it is holomorphic near $a$. Elsewhere in $U$ put $g(z) = \frac{f(z)}{(z - a)^m}$. Now $g(a) = a_m \ne 0$, and $g$ is continuous. So $g$ is not $0$ near $a$. And $(z - a)^m$ is $0$ at $a$ only.
+Let $f(z) = a_m(z - a)^m + a_{m + 1}(z - a)^{m + 1} + \cdots$ with $a_m \ne 0$. Take out $(z - a)^m$. What remains is a power series $g(z) = a_m + a_{m + 1}(z - a) + \cdots$, so it is holomorphic near $a$. Elsewhere in $U$ put $g(z) = \frac{f(z)}{(z - a)^m}$. Now $g(a) = a_m \ne 0$, and $g$ is continuous. So $g$ is not $0$ near $a$. And $(z - a)^m$ is not $0$ for $z \ne a$.
 :::
 
 So the zeros of a holomorphic function *stand apart*, unless the function is $0$ on a whole disc. It is as with polynomials: if $a$ is a zero, one can divide by $z - a$, as often as the order says.
@@ -53,7 +53,7 @@ So the zeros of a holomorphic function *stand apart*, unless the function is $0$
 
 ## It spreads
 
-Suppose now that two holomorphic functions $f$ and $g$ agree at points $z_1, z_2, z_3, \dots$ that crowd at $a$: they are different from $a$ and converge to $a$. Then $h = f - g$ has zeros arbitrarily near to $a$, besides $a$. This is possible only in the first case. So $f = g$ on a whole disc around $a$.
+Suppose now that two holomorphic functions $f$ and $g$ on an open set $U$ agree at points $z_1, z_2, z_3, \dots$ of $U$ that crowd at a point $a$ *of* $U$: they are different from $a$ and converge to $a$. Then $h = f - g$ has zeros arbitrarily near to $a$, besides $a$. This is possible only in the first case. So $f = g$ on a whole disc around $a$.
 
 And farther away? Look at the set $A$ of all points around which $h$ is $0$ on some disc. Has this set an edge?
 
@@ -77,7 +77,7 @@ At $b$ the second case holds. What does it say about the points near $b$?
 Let $U$ be open and connected, and let $f$ and $g$ be holomorphic on $U$. Let there be points of $U$, different from $a$, that converge to a point $a$ *of* $U$ and at which $f$ and $g$ have the same values. Then $f = g$ on $U$.
 :::
 
-A tiny piece of the line is enough, or a sequence. So a formula that is true on the line is often true in the plane, without a new proof.
+A tiny piece of the line in $U$ is enough, or a sequence of points that converges to another point of $U$. So a formula that is true on the line is often true in the plane, without a new proof.
 
 :::pause
 For real $x$ we have $\sin^2x + \cos^2x = 1$. Why is $\sin^2z + \cos^2z = 1$ for all complex $z$? (Here $\sin z$ and $\cos z$ are the sums of the well-known series.)
@@ -106,7 +106,7 @@ The zeros crowd at $0$, and $0$ does not belong to the set where the function li
 [^crowd]: ![crowd]
   The function $\sin\frac\pi x$ on the line, for $0.1 \le x \le 1.6$. The zeros $\frac1n$ crowd at $0$.
 
-So look at the point where they crowd, and ask if it lies *inside*. At the edge everything is possible.
+So look at the point where they crowd, and ask if it lies *inside*. That zeros crowd at a point of the edge does not force the function to be $0$.
 
 ::drills identity
 
@@ -142,10 +142,10 @@ For $R \to \infty$ this tends to $0$. So $f(z) = f(0)$.
 :::
 
 :::note
-*Why discs, and not circles?* Two different circles have at most two points in common, however large they are. That $f$ is bounded says nothing then about the difference of the two averages.
+*Why discs, and not circles?* Two different circles have at most two points in common, however large they are. So that $f$ is bounded only says that the two averages differ by at most $2M$. There is no common part that would make this smaller for large circles.
 :::
 
-The first proof gives more. [A function that grows at most like $|z|^n$](/atom/ana.complex.liouville.comparison) is a polynomial of degree at most $n$. The second one asks for less: it needs averages only, and no multiplication of complex numbers. So it also works for functions in space whose values are averages over balls.
+The first proof gives more. [A holomorphic function on the whole plane that grows at most like $|z|^n$](/atom/ana.complex.liouville.comparison) is a polynomial of degree at most $n$. The second one asks for less: it needs averages only, and no multiplication of complex numbers. So it also works for bounded functions on the whole space whose value at each point is the average over every ball around it.
 
 And the sine? On the whole plane it must be unbounded. Going up the imaginary axis one sees it: $|\sin(iy)| = \frac{e^y - e^{-y}}2$ for $y > 0$. [The real line shows only a small part of the function.](/atom/ana.complex.false-real-liouville)
 
@@ -162,9 +162,9 @@ It is never $0$, so $\frac1f$ is holomorphic on the whole plane, and $|\frac1f| 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look at the first coefficient that is not $0$. Near a zero $a$ the function is $(z - a)^m$ times something that is not $0$ there.
+- Look at the first coefficient that is not $0$. If a holomorphic function is not $0$ on a whole disc around its zero $a$, it is near $a$ the product of $(z - a)^m$ with something that is not $0$ there, and $m \ge 1$.
 - So zeros stand apart, or the function is $0$ on a disc. And what holds on a disc spreads over the whole connected open set.
-- Values at points that crowd *inside* decide everything. At the edge they decide nothing.
+- On a connected open set the values at points that crowd *inside* decide everything. If the points crowd only at the edge, two different functions may agree there.
 - A bounded holomorphic function on the whole plane is constant. If a function is not bounded, look for another one that is, such as $\frac1f$.
 - A condition on a holomorphic function often leaves only a short list. So ask first: which are on the list?
 :::

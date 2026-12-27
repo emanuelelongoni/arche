@@ -131,7 +131,7 @@ Which term is the largest on $|z| = 1$? Which on $|z| = 2$?
 On $|z| = 1$ we have $|3z| = 3$, and the rest is at most $1 + 1 = 2$. So $p$ has as many zeros in the disc as $3z$, that is one, and none on the circle. On $|z| = 2$ we have $|z^5| = 32$, and the rest is at most $6 + 1 = 7$. So all five roots lie in $|z| < 2$, like the five of $z^5$. Hence there are four in the ring.
 :::
 
-On a very large circle the highest power wins against all others. Take a polynomial of degree $n \ge 1$, and divide it by its leading coefficient. This changes neither the zeros nor their orders. Let $C$ be the sum of the absolute values of the other coefficients. For $|z| \ge 1$ the lower terms together are at most $C|z|^{n - 1}$, and for $|z| > C$ this is less than $|z^n|$. So on every circle with a radius larger than $1$ and $C$ the walker $z^n$ wins. There are $n$ zeros inside, counted with their orders, and none farther out.
+On a very large circle the highest power wins against all others. Take a polynomial of degree $n \ge 1$, and divide it by its leading coefficient. This changes neither the zeros nor their orders. Let $C$ be the sum of the absolute values of the other coefficients. For $|z| \ge 1$ the lower terms together are at most $C|z|^{n - 1}$, and for $|z| > C$ this is less than $|z^n|$. So on every circle $|z| = R$ with $R$ larger than $1$ and $C$ the walker $z^n$ wins. There are $n$ zeros inside, counted with their orders, and none farther out.
 
 This is the fundamental theorem of algebra. We have not used it on the way: that $\frac{f'}f$ counts the zeros was shown without factoring $f$ completely.
 

@@ -44,7 +44,8 @@ lemma no {l : ℕ → ℝ} (h : ∀ k : ℕ, 1 ≤ k → 1 / (k:ℝ) ≤ l k ∧
     refine ⟨measurableSet_Icc, Icc_subset_Icc ?_ ?_, ?_⟩
     · exact le_min (by positivity) (sub_nonneg.mpr (h _ (Nat.succ_pos n)).2)
     · exact add_le_of_le_sub_right (min_le_right _ _)
-    · rw [A,Real.volume_Icc,add_sub_cancel_left]
+    · unfold A
+      rw [Real.volume_Icc,add_sub_cancel_left]
   have sub : Ico (0:ℝ) (1/2) ⊆ often A := by
     rintro x ⟨a,b⟩
     refine mem_iInter.mpr fun n => ?_
@@ -73,7 +74,7 @@ lemma no {l : ℕ → ℝ} (h : ∀ k : ℕ, 1 ≤ k → 1 / (k:ℝ) ≤ l k ∧
     rw [e]
     constructor
     · exact (min_le_left _ _).trans ((div_le_iff₀ (by positivity)).mpr il)
-    · rw [min_add_add_right]
+    · rw [← min_add_add_right]
       apply le_min _ (by linarith)
       have bound : 1 / (2*(d:ℝ)) ≤ l k := by
         apply le_trans _ (h k (by omega)).1

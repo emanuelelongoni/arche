@@ -18,7 +18,7 @@ private lemma breaks {f d : ℝ → ℝ} {m T : ℝ} (hf : ContDiff ℝ 1 f)
     rw [e]
     exact ⟨⟨y,atY⟩,by rintro _ ⟨x,rfl⟩; exact bound x⟩
   have b := (burgers hf l.bddBelow).2
-  rw [l.csInf_eq, times,if_pos neg,← time] at b
+  rw [l.csInf_eq, times,ite_eq_left neg,← time] at b
   exact ⟨e,l.csInf_eq,time,b.1,b.2 neg⟩
 
 theorem breakingTime :
@@ -27,7 +27,7 @@ theorem breakingTime :
     Breaks (fun x => 7-1/4*sin x) (fun x => -1/4*cos x) (-1/4) 4 ∧
     ∀ x, 6 < 7-1/4*sin x := by
   refine ⟨?_,?_,?_,fun x => by linarith [sin_le_one x]⟩
-  · apply breaks (by fun_prop) _ _ (π/2) (by simp) (by norm_num) (by norm_num)
+  · apply breaks (by fun_prop) _ _ (π/2) (by norm_num [show 2*(π/2) = π by ring]) (by norm_num) (by norm_num)
     · intro x
       convert! ((hasDerivAt_id' x).const_mul 2).sin using 1
       ring
@@ -68,7 +68,7 @@ private lemma criterion {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) : Global f ↔
       rintro _ ⟨z,rfl⟩
       exact h.deriv_nonneg
     have l := lifespan hf ⟨0,b⟩
-    rw [times,if_neg (not_lt_of_ge (le_csInf (range_nonempty _) b))] at l
+    rw [times,ite_eq_right (not_lt_of_ge (le_csInf (range_nonempty _) b))] at l
     obtain ⟨u,D,hS,_⟩ := l
     exact ⟨u,D,hS⟩
 
@@ -80,7 +80,7 @@ theorem never :
     intro x hx y _ xy
     apply exp_lt_exp.mpr
     exact neg_lt_neg (pow_lt_pow_left₀ xy hx (by decide : 2 ≠ 0))
-  refine ⟨fun _ hf => criterion hf, (criterion contDiff_arctan).mpr strictMono_arctan.monotone,
+  refine ⟨fun _ hf => criterion hf, (criterion contDiff_arctan).mpr arctan_mono,
     ?_,?_, (criterion contDiff_const).mpr monotone_const,bell,strictAntiOn_cos⟩
   · intro h
     have m := (criterion (f := fun x => exp (-x^2)) (by fun_prop)).mp h
@@ -88,6 +88,6 @@ theorem never :
   · intro h
     have m := (criterion contDiff_cos).mp h
     have := m pi_pos.le
-    simp at this
+    norm_num at this
 
 end Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms2.Starts

@@ -1,7 +1,7 @@
 title: The price of a turn
 question: Which turns can live together?
 design: rotations
-needs: angles and triangles, cosine, complex numbers, the inner product and the cross product; tables of numbers modulo 5 in one problem at the end
+needs: angles and triangles, cosine, complex numbers, the inner product and the cross product
 colour: #00699e
 form: chapters
 
@@ -331,7 +331,8 @@ A turn by a fifth about $u$ moves each of the ten. So they come in two rings of 
 The inner product of $u$ with a point is the height of this point. So $u$ has the inner product $h$ with five of the ten and $-h$ with the others. The group carries $u$ to any of the twelve and does not change inner products. So *any two of the twelve that are not equal or opposite have the inner product $h$ or $-h$.*
 
 Apply this inside the ring. The two numbers $h^2 + (1 - h^2)\cos 72°$ and $h^2 + (1 - h^2)\cos 144°$ are different, so one of them is $h$ and the other is $-h$, and their sum is $0$. Five arrows from the middle of a pentagon to its corners add up to zero, so $1 + 2\cos 72° + 2\cos 144° = 0$. This gives
-$$0 = 2h^2 + (1 - h^2)\left(\cos 72° + \cos 144°\right) = 2h^2 - \tfrac12(1 - h^2), \qquad 5h^2 = 1 .$$
+$$0 = 2h^2 + (1 - h^2)\left(\cos 72° + \cos 144°\right) = 2h^2 - \tfrac12(1 - h^2) ,$$
+and so $5h^2 = 1$.
 :::
 
 So $h = \frac1{\sqrt5}$, and there was no choice at all. Out of “orders $2$, $3$, $5$” come twelve points of the ball, each in its place, up to turning the ball as a whole. *If there is such a group, it is the group of all turns that carry these twelve points to themselves.* For a turn that does so is known as soon as one knows where $u$ goes and where one neighbour of $u$ goes, and there are at most $12 \cdot 5 = 60$ possibilities. The sixty motions of the group are already so many.
@@ -371,28 +372,6 @@ For $2, 3, 4$ look at the six poles of order $4$. For $2, 3, 3$ take the four po
 :::law All tidy groups of a ball
 A tidy group of turns of a ball consists of the $n$ turns about one axis by multiples of $\frac1n$ of a full turn, as for a pyramid, or of the turns of a prism, a brick, a regular tetrahedron, a cube or an icosahedron. The orders of its poles determine it, up to turning the ball.
 :::
-
-## Every turn has two names
-
-Our proof with mirrors has left something lying about that is worth picking up. A turn by $2\alpha$ about $a$ was given by two numbers and arrows: $m \cdot n = \cos\alpha$ and $m \times n = \sin\alpha\, a$. Let us write them together, as the *name* of the turn:
-$$(\cos\alpha,\ \sin\alpha\, a) .$$
-To put two turns together we calculated the first part of the new name. The second part comes out in the same way. The turn $(s, A)$, followed by $(t, B)$, is
-$$(st - A \cdot B,\ \ sB + tA + B \times A) .$$
-Olinde Rodrigues published rules for the product of two turns in 1840. William Rowan Hamilton found the same multiplication in 1843 from another side, and called such things *quaternions*. One adds $(s, A)$ and $(t, B)$ part by part, and multiplies them by this rule. Then the rules of school algebra hold, except that the order of the factors matters.
-
-But look at the names again. The arrow of a mirror may point to one side or to the other. Replace $m$ by $-m$. The mirror is the same, the turn is the same, and the name has changed its sign. *Every turn has two names, $(s, A)$ and $(-s, -A)$.*
-
-:::try book
-Take a book. Give it a half turn about the axis from left to right, then one about the axis from bottom to top. What is the result? Do the same with names. Then show that one cannot throw away one of the two names for each turn so that the names left over still multiply correctly.
-+++ A hint
-A half turn has the name $(0, a)$. Multiply it by itself.
-+++ Ours
-The book has made a half turn about the third axis. With arrows $e_1, e_2, e_3$ of length $1$ along the axes, $(0, e_1)$ followed by $(0, e_2)$ is $(0,\ e_2 \times e_1) = (0, -e_3)$. This is one of the two names of the half turn about the third axis. In the other order one gets $(0, e_3)$, the other name of the same turn.
-
-Suppose that we have kept one name for each turn, and that products of kept names are kept names. A half turn has the names $(0, a)$ and $(0, -a)$. Whichever we have kept, multiplied by itself it gives $(-1, 0)$. A half turn done twice is nothing, so $(-1, 0)$ is the kept name of “nothing”. But nothing followed by nothing is nothing, and $(-1, 0)$ by itself gives $(1, 0)$. So both names of “nothing” would have been kept.
-:::
-
-A turn that grows slowly from nothing to a full turn has names that go from $(1, 0)$ to $(-1, 0)$. Only after a second full turn does the name come home. The ball does not notice a difference, and the names do.
 
 :::read R:dev.lin.spectral.orthogonal.two-turns | What does an orthogonal map look like?
 Two quarter turns of a ball make a third of a turn. There it is done with matrices, and you see why there must be an axis at all.
@@ -449,8 +428,8 @@ How often does each of them appear? The cells $gC$ and $g'C$ show the same corne
 Every centre of the pattern is on the border of a cell, for if $g$ leaves $y$ alone, then $y$ is as far from $x$ as from $gx$. And a centre is always at a corner. Between two corners of a side only two cells meet. So a centre there has the order $2$, and it is the middle of the side, where we have made a corner. So the points of the bag with $m > 1$ are precisely the kinds of centres.
 
 **Add up the angles.** A polygon with $2E$ corners has the sum of angles $180°\,(2E - 2)$. So
-$$\sum \frac{360°}m = 360°\,(E - 1), \qquad\text{that is,}\qquad \sum \frac1m = E - 1,$$
-where the sum goes over the $V$ corners of the bag. Subtract from $V$:
+$$\sum \frac{360°}m = 360°\,(E - 1),$$
+that is, $\sum \frac1m = E - 1$, where the sum goes over the $V$ corners of the bag. Subtract from $V$:
 $$\sum \left(1 - \frac1m\right) = V - E + 1 .$$
 On the left there are the prices, since a corner with $m = 1$ costs nothing. On the right there is a famous number, corners minus edges plus faces, for a net with one face. *The prices know only the shape of the bag.*
 
@@ -641,7 +620,7 @@ If one turns the picture by a tenth, each walk becomes another walk, and its twi
 
 But press “Shift”, and see how nearly it fits. If $s'$ is short, then most of the places have a place at the other end of the arrow $s$, and only those whose twins are near the rim lose their partner. One can find shifts that fit as well as one likes, but none that fits.
 
-In 1982 Dan Shechtman saw in his microscope that a piece of metal, aluminium with manganese, scattered electrons into a pattern with a tenfold centre. Crystals were understood as atoms that repeat in three directions, and such a crystal cannot do this, for the reason that you know. The report appeared in 1984, and in 2011 Shechtman received the Nobel Prize in Chemistry. The law about the four orders was not wrong. It speaks of patterns that repeat, and a solid can be orderly without repeating.
+There are solids of this kind. In 1982 Dan Shechtman saw that a piece of metal, aluminium with manganese, scattered electrons into a pattern with a tenfold centre. The law about the four orders was not wrong. It speaks of patterns that repeat, and a solid can be orderly without repeating.
 
 :::try four
 A walk is given by whole numbers. With $w$ for the turn by a fifth, each place is $n_0 + n_1w + n_2w^2 + n_3w^3$, because $1 + w + w^2 + w^3 + w^4 = 0$ and the opposite arrows are only the negatives. What does the turn by a fifth do to the four numbers? In a space with four dimensions, is there a lattice that has a symmetry of order $5$? Which step in our proof with the shortest arrow would go wrong there?
@@ -656,8 +635,6 @@ In the proof we added two of five arrows, since in a plane two of them are nearl
 The pattern with the lonely centre is the shadow of a part of a lattice in four dimensions, and that lattice repeats.
 
 ## What else it does not see
-
-**It does not see the group behind the number of motions.** Three groups of turns of a ball have $24$ motions: those of a pyramid over a polygon with $24$ sides, of a prism over one with $12$ sides, and of the cube. The prices tell them apart, but $N$ alone does not.
 
 **It needs a pattern that closes up.** Take a screw that never ends, and let it advance by $1$ while it turns by an angle that is no fraction of a full turn. Its motions are tidy, since in space one can go away upwards. And yet no motion of it, other than nothing, is a shift. If one asks for shifts in as many directions as there are dimensions, order returns. *On trust:* then there are only finitely many kinds in each dimension. If mirror images count as one, there are $17$ in the plane, $219$ in space, and $4783$ in four dimensions.
 
@@ -708,30 +685,27 @@ Here the left side is negative. So $X = \sum\left(1 - \frac1m\right) + 2h - 2$ i
 Adolf Hurwitz proved this in 1893. For $g = 3$ there is a surface with exactly $168$ motions.
 :::
 
-:::try wild
-**Two turns that obey nothing.** Take two axes at a right angle, and a turn about each by the angle whose cosine is $-\frac35$. Show that a chain of these turns and their opposites is never “nothing”, unless somewhere a turn is followed at once by its own opposite.
+:::try pentagons
+**Twelve pentagons.** Draw a net on a ball such that three edges meet at each corner, and each face is bounded by one closed line of at least three edges. What must a face with $k$ edges cost if the faces together have to cost exactly $2$? What follows for a football that is sewn from pentagons and hexagons? And what for a net of hexagons and heptagons, faces with seven edges, on a surface with $g \ge 2$ holes?
 +++ A hint
-Look at the names. With $i = (0, e_1)$ and $j = (0, e_2)$ the names are $\frac1{\sqrt5}(1 \pm 2i)$ and $\frac1{\sqrt5}(1 \pm 2j)$. Leave the roots away, and calculate with whole numbers.
+Each edge has two ends and two sides. Count the edges once by the corners and once by the faces.
 +++ Another hint
-If a chain of $L$ turns were nothing, then the product of $L$ factors $1 \pm 2i$, $1 \pm 2j$ would be $\pm\sqrt5^{\,L}$. So calculate modulo $5$. There one may replace $i$ and $j$ by the tables
-$$i = \begin{pmatrix} 2 & 0\\ 0 & -2 \end{pmatrix}, \qquad j = \begin{pmatrix} 0 & 1\\ -1 & 0 \end{pmatrix},$$
-because they obey the same rules: $i^2 = j^2 = -1$ and $ij = -ji$. What is special about the tables of the four factors?
+From $3V = 2E$ you get $V - E + F = F - \frac13E$. Now share out $\frac13E$ among the faces.
 +++ Ours
-If $\cos 2\alpha = -\frac35$, then $\cos^2\alpha = \frac15$, so the names are as in the hint. Suppose that a chain of $L \ge 1$ turns is nothing. Then the product of the $L$ factors is $\pm\sqrt5^{\,L}$. Its parts are whole numbers, so $L$ is even, and the product is divisible by $5$. So with the tables modulo $5$ it is zero. But modulo $5$ each of the four factors is a column times a row:
-$$\begin{aligned}
-1 + 2i &= \begin{pmatrix} 0\\ 1 \end{pmatrix}\begin{pmatrix} 0 & 2 \end{pmatrix},\\
-1 - 2i &= \begin{pmatrix} 1\\ 0 \end{pmatrix}\begin{pmatrix} 2 & 0 \end{pmatrix},\\
-1 + 2j &= \begin{pmatrix} 1\\ -2 \end{pmatrix}\begin{pmatrix} 1 & 2 \end{pmatrix},\\
-1 - 2j &= \begin{pmatrix} 1\\ 2 \end{pmatrix}\begin{pmatrix} 1 & -2 \end{pmatrix} .
-\end{aligned}$$
-In a product of such factors, each row meets the next column and gives a number. So the product is the first column times the last row, multiplied by these numbers. Go through the sixteen cases: a row times a column is $0$ modulo $5$ only for $1 + 2i$ next to $1 - 2i$, and for $1 + 2j$ next to $1 - 2j$. These are the opposites, and they do not stand side by side. So the product is not zero modulo $5$. This is a contradiction.
+Each corner has three ends of edges, so $3V = 2E$. Each edge lies on two sides, so the numbers $k$ of all faces add up to $2E$. So
+$$V - E + F = F - \tfrac13E = \sum_{\text{faces}}\left(1 - \frac k6\right) .$$
+On a ball this is $2$. A face with $k$ edges costs $1 - \frac k6$.
 
-So all chains are different motions, and there are infinitely many. It is dust, and as free as can be: no rule whatever connects the two turns.
+A pentagon costs $\frac16$ and a hexagon nothing. *So every such football has exactly twelve pentagons,* however many hexagons there are. With hexagons alone it cannot be done. Faces with four edges alone would have to be six, as on the cube, and triangles four, as on the tetrahedron.
+
+A heptagon costs $-\frac16$. With $g$ holes the sum has to be $2 - 2g$, and so there are $12\,(g - 1)$ heptagons. For $g = 3$ that is $24$. The surface with $168$ motions carries such a net without any hexagons, and $24 \cdot 7 = 168$: each heptagon can be laid on each other one in all seven positions.
+
+It is the old price. Put a point into every face, and join the points of neighbouring faces. This gives triangles, and $k$ of them meet in the point of a face with $k$ edges. Make all of them equal, with angles of $60°$. Then $1 - \frac k6$ is the part of a full turn that is missing there.
 :::
 
 ## Still open
 
-You have seen two turns of a ball that make dust. *How evenly does the dust fall?* Take two turns at random, and all chains of length $L$. As $L$ grows, their dots fill the ball evenly. It is believed that nearly always they do so as fast as one could wish, with an error that shrinks by a fixed factor with each step. *On trust:* Jean Bourgain and Alex Gamburd proved in 2007 that this is so if the numbers in the turns are algebraic, that is, zeros of polynomials with whole coefficients, and if the turns make dust as free as in the last problem. The two turns of that problem are of this kind. For turns taken at random it is not known.
+Most pairs of turns of a ball make dust. *How evenly does the dust fall?* Take two turns at random, and all chains of length $L$. As $L$ grows, their dots fill the ball evenly. It is believed that nearly always they do so as fast as one could wish, with an error that shrinks by a fixed factor with each step. *On trust:* Jean Bourgain and Alex Gamburd proved in 2007 that this is so if the numbers in the turns are algebraic, that is, zeros of polynomials with whole coefficients, and if no chain of the turns is nothing unless a turn is followed at once by its own opposite. For turns taken at random it is not known.
 
 The seventeen has its open side too. *On trust:* the kinds of patterns have been counted in up to six dimensions, where there are more than twenty-eight million. Is there a way to read their number from a price, as in the plane?
 
@@ -753,10 +727,11 @@ The price says what may exist. That it does exist one must show by building it, 
 - Only the orders $2$, $3$, $4$ and $6$ on paper, proved twice
 - The price $1 - \frac1m$, and the sum $2 - \frac2N$ on a ball
 - All finite groups of turns of a ball, and the icosahedron from $5h^2 = 1$
-- What two turns of a ball make, and why every turn has two names
+- What two turns of a ball make, and how far apart two pins may stand
 - The bag: why the budget is $2$
 - Seventeen patterns as seventeen ways to spend $2$
 - The hyperbolic plane, for those who spend more
 - A pattern with a centre of order $10$ that never repeats
 - At most $84\,(g - 1)$ motions on a surface with $g$ holes
+- Why a football has twelve pentagons
 :::

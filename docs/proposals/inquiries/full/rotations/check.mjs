@@ -202,17 +202,10 @@ close(180 * (1 / 2 + 1 / 3 + 1 / 7), 175.7, 0.05);
   close(Math.hypot(...X.place([1, 0, 1, 0]), ...X.twin([1, 0, 1, 0])), Math.sqrt(3));
 }
 
-// the tables modulo 5
-{
-  const mod = (x) => ((x % 5) + 5) % 5, mul = (A, B) => [0, 1].map((i) => [0, 1].map((j) => mod(A[i][0] * B[0][j] + A[i][1] * B[1][j])));
-  const F = [[[0, 0], [0, 2]], [[2, 0], [0, 0]], [[1, 2], [3, 1]], [[1, 3], [2, 1]]];
-  F.forEach((A, i) => F.forEach((B, j) => assert.equal(mul(A, B).flat().every((x) => !x), i !== j && i >> 1 === j >> 1)));
-  // no short chain is nothing
-  const c = Math.acos(1 / Math.sqrt(5)), g = [X.name([1, 0, 0], c), X.name([1, 0, 0], -c), X.name([0, 1, 0], c), X.name([0, 1, 0], -c)];
-  close(Math.cos(2 * c), -0.6);
-  let words = [[[1, 0, 0, 0], -1]];
-  for (let l = 1; l <= 8; l++) {
-    words = words.flatMap(([q, e]) => g.map((x, i) => [X.follow(q, x), i]).filter(([, i]) => e < 0 || (i ^ 1) !== e));
-    for (const [q] of words) assert(Math.abs(q[0]) < 1 - 1e-9);
-  }
+// nets with three edges at each corner: [faces by their number of edges, V - E + F]
+for (const [faces, euler] of [[{ 5: 12, 6: 20 }, 2], [{ 4: 6 }, 2], [{ 3: 4 }, 2], [{ 5: 12 }, 2], [{ 7: 24 }, -4], [{ 6: 9 }, 0]]) {
+  const list = Object.entries(faces), F = list.reduce((s, [, n]) => s + n, 0), sides = list.reduce((s, [k, n]) => s + k * n, 0), E = sides / 2, V = sides / 3;
+  assert(Number.isInteger(E) && Number.isInteger(V));
+  assert.equal(V - E + F, euler);
+  close(list.reduce((s, [k, n]) => s + n * (1 - k / 6), 0), euler);
 }

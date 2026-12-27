@@ -20,9 +20,13 @@ private theorem ibp (f g h : ℝ → ℝ)
   have cs : Continuous (mode n) := by unfold mode; fun_prop
   have cc : Continuous C := by unfold C; fun_prop
   have ds (x : ℝ) : HasDerivAt (mode n) (a*C x) x := by
-    simpa [mode,C,a,mul_comm] using! ((hasDerivAt_id' x).const_mul a).sin
+    convert! ((hasDerivAt_id' x).const_mul a).sin using 1
+    change a * cos (a*x) = cos (a*x) * (a*1)
+    ring
   have dc (x : ℝ) : HasDerivAt C (-a*mode n x) x := by
-    simpa [mode,C,a,mul_comm] using! ((hasDerivAt_id' x).const_mul a).cos
+    convert! ((hasDerivAt_id' x).const_mul a).cos using 1
+    change -a * sin (a*x) = -sin (a*x) * (a*1)
+    ring
   have e := intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
     (a := 0) (b := 1) (u' := g) (v' := fun x => -a*mode n x)
     cf.continuousOn cc.continuousOn (fun x _ => hf x) (fun x _ => dc x)
@@ -39,12 +43,39 @@ private theorem ibp (f g h : ℝ → ℝ)
   unfold coef
   linear_combination e' - a*e
 
-#check intervalIntegral.norm_integral_le_of_norm_le_const
-#check intervalIntegral.integral_comp_mul_left
-#check Real.summable_one_div_nat_pow
-#check Real.summable_one_div_nat_pow
-#check Real.sin_nat_mul_pi
-#check hasSum_ite_eq
-#check hasSum_ite_eq'
-#check IsCompact.exists_bound_of_continuousOn
+
+private theorem ortho (m n : ℕ) (hn : 1 ≤ n) :
+    coef (mode m) n = if m = n then 1/2 else 0 := by
+  have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+  split
+  · rename_i he
+    subst m
+    unfold coef mode
+    simp_rw [← sq]
+    rw [intervalIntegral.integral_comp_mul_left (fun t => sin t ^ 2) (by positivity : (n:ℝ)*π ≠ 0),
+      integral_sin_sq,smul_eq_mul]
+    simp
+    field_simp
+  · rename_i he
+    let a := m*π
+    have hd (x : ℝ) : HasDerivAt (mode m) (a*cos (a*x)) x := by
+      convert! ((hasDerivAt_id' x).const_mul a).sin using 1
+      change a * cos (a*x) = cos (a*x) * (a*1)
+      ring
+    have hd' (x : ℝ) : HasDerivAt (fun y => a*cos (a*y)) (-(a^2)*mode m x) x := by
+      convert! (((hasDerivAt_id' x).const_mul a).cos.const_mul a) using 1
+      change -(a^2)*sin (a*x) = a * (-sin (a*x) * (a*1))
+      ring
+    have hh := ibp (mode m) _ (fun x => -(a^2)*mode m x) hd hd' (by unfold mode; fun_prop)
+      (by simp [mode]) (by simp [mode]) n
+    unfold coef at *
+    simp only [mul_assoc,intervalIntegral.integral_const_mul] at hh
+    have hne : ((n:ℝ)*π)^2 ≠ a^2 := by
+      have hmn : (n:ℝ) ≠ m := by exact_mod_cast Ne.symm he
+      unfold a; rw [mul_pow,mul_pow]
+      exact ne_of_apply_ne (· / π^2) (by
+        field_simp
+        nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hmn)])
+    apply (mul_left_cancel₀ (sub_ne_zero.mpr hne))
+    linarith
 

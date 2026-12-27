@@ -25,7 +25,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Vector spaces, bases, dimension, linear maps, dual | BSc | C-IB Linear Algebra; O-M1 | 41 | adding-scaling, basis, dimension, dual | – | 15 of 15 | written |  |
+| Vector spaces, bases, dimension, linear maps, dual | BSc | C-IB Linear Algebra; O-M1 | 41 | adding-scaling, basis, dimension, dual | – | 16 of 16 | written |  |
 | Linear systems, elimination, rank | BSc | C-IA Vectors and Matrices; O-M1 | 20 | elimination, rank | – | 9 of 9 | written |  |
 | Determinant and trace | BSc | C-IB Linear Algebra | 10 | determinant | – | 6 of 6 | written |  |
 | Eigenvalues, minimal polynomial, Cayley–Hamilton | BSc | C-IB Linear Algebra; O-A0 | 30 | invariant, annihilate | – | 10 of 10 | written |  |
@@ -203,7 +203,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, triangle, rotations | – | 11 of 31 | in part |  |
+| Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, triangle, rotations | – | 13 of 33 | in part |  |
 | Projective geometry, conics | BSc | O-A13 | 31 | projective, conics | – | 6 of 14 | in part |  |
 | Spherical and hyperbolic geometry | BSc | C-IB Geometry; O-B3.2 | 23 | circles | hyperbolic | 0 of 15 | in part |  |
 | Curves and surfaces in space | BSc | C-II Differential Geometry; O-B3.2; M-18.950 | 20 | curves | inside-surface | 0 of 10 | in part | minimal surfaces beyond soap films of revolution |

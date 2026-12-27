@@ -51,6 +51,8 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
       x: CX + m[one] * S,
       y: CY - m[two] * S,
       now: m[one],
+      min: -1.8,
+      max: 1.8,
       says: `${dec(m[one], 1)} and ${dec(m[two], 1)}`,
       move: (px: number, py: number) => set((px - CX) / S, (CY - py) / S),
       nudge: (d: number, upright: boolean) => (upright ? set(m[one], m[two] + d / 10) : set(m[one] + d / 10, m[two])),
@@ -73,7 +75,7 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => (Object.keys(g.m) as (keyof Map2)[]).every((k) => g.m[k] === m[k]))} on={(i) => own.set(GIVEN[i].m)} label="A map to begin with" />
       <div className="duo duo--even">
-        <svg ref={before} viewBox="0 0 460 400" className="art art--square" role="img" aria-label={`Before: a cross, turned by ${dec(at, 0)} degrees`}>
+        <svg ref={before} viewBox="0 0 460 400" className="art art--square" role="group" aria-label={`Before: a cross, turned by ${dec(at, 0)} degrees`}>
           <path className="rim" d={`M${ROUND.map(P).join("L")}`} />
           {show === "eigen" && lines.map((e, i) => <Line key={i} v={e} />)}
           <Arm v={v} kind="a" />
@@ -83,7 +85,7 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
             before
           </text>
         </svg>
-        <svg ref={after} viewBox="0 0 460 400" className="art art--square" role="img" aria-label={`After: the images of its arms have the lengths ${dec(lx)} and ${dec(ly)}`}>
+        <svg ref={after} viewBox="0 0 460 400" className="art art--square" role="group" aria-label={`After: the images of its arms have the lengths ${dec(lx)} and ${dec(ly)}`}>
           <path className="rim" d={`M${ROUND.map((u) => P(send(m, u))).join("L")}`} />
           {show === "eigen" && lines.map((e, i) => <Line key={i} v={e} />)}
           <Arm v={x} kind="a" />

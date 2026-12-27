@@ -30,7 +30,7 @@ export default function TwoPlaces() {
       <p>Pull the point, and read this polynomial there:</p>
       <Choose names={GIVEN.map((c) => poly(c))} at={at} on={set} label="Which polynomial" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="img" aria-label={`The places ${word(z.x, z.y)} and ${word(z.x, -z.y)}`}>
+        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="group" aria-label={`The places ${word(z.x, z.y)} and ${word(z.x, -z.y)}`}>
           <path d={`M40 ${Y0}H520`} className="goal" />
           <path d={`M${X0} 24V376`} className="axis" />
           <text x={530} y={Y0 - 10} className="num--pale" style={{ textAnchor: "end" }}>

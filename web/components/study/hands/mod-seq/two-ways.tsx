@@ -25,7 +25,7 @@ export default function TwoWays() {
       <p>The dotted lines are the classes. The dark line picks one point on each. Pull it, and pull the other one too. The other one is</p>
       <Choose names={KINDS} at={kind} on={(i) => set({ s, t, kind: i })} label="The second way to pick" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 500 400" className="art art--square" role="img" aria-label="Two ways to pick a point on each vertical line">
+        <svg ref={svg} viewBox="0 0 500 400" className="art art--square" role="group" aria-label="Two ways to pick a point on each vertical line">
           <path d={`M20 ${Y0}H480M${X0} 10V390`} className="axis" />
           {upTo(7).map((i) => (
             <path key={i} d={`M${px(i - 3)} 10V390`} className="guide" />

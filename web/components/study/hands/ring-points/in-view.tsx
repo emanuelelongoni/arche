@@ -36,7 +36,7 @@ export default function InView() {
       <p>Pull the point. Or begin with</p>
       <Choose names={GIVEN.map((g) => `(${g.x}, ${g.y})`)} at={GIVEN.findIndex((g) => g.x === x && g.y === y)} on={(i) => set(GIVEN[i])} label="A point to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 400" className="art art--square near-plane" role="img" aria-label={`The point ${name}, two lines, a parabola and a circle`}>
+        <svg ref={svg} viewBox="0 0 560 400" className="art art--square near-plane" role="group" aria-label={`The point ${name}, two lines, a parabola and a circle`}>
           <defs>
             <clipPath id="near-plane-window">
               <rect x={30} y={6} width={500} height={388} />

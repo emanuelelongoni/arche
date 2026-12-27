@@ -44,7 +44,7 @@ export default function Through() {
       <p>Pull the points, also sideways. Or begin with</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => JSON.stringify(g.s) === JSON.stringify(s))} on={(i) => set(GIVEN[i].s)} label="Three points to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 400" className="art art--square points" role="img" aria-label={`Points ${s.map((q) => `(${q.x}, ${q.y})`).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 560 400" className="art art--square points" role="group" aria-label={`Points ${s.map((q) => `(${q.x}, ${q.y})`).join(", ")}`}>
           <defs>
             <clipPath id="points-window">
               <rect x={40} y={10} width={500} height={372} />

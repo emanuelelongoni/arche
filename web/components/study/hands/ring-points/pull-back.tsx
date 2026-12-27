@@ -34,7 +34,7 @@ export default function PullBack() {
       </p>
       <Choose names={G.map((g) => g.name)} at={at} on={set} label="The function g" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 580 380" className="art art--square tents" role="img" aria-label={`The map u goes to ${u.map((w) => dec(w / 20)).join(", ")} at 0, one half and 1`}>
+        <svg ref={svg} viewBox="0 0 580 380" className="art art--square tents" role="group" aria-label={`The map u goes to ${u.map((w) => dec(w / 20)).join(", ")} at 0, one half and 1`}>
           <path d={`M${px(0)} ${py(1)}V${Y0}H${px(20)}`} className="axis" />
           <text x={px(0)} y={Y0 + 28}>
             0

@@ -21,7 +21,7 @@ export default function Spiral() {
     <>
       <p>Pull the dark point. Each step adds its quarter turn to the point where one is.</p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="img" aria-label={`Four steps from ${at(v)}`}>
+        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="group" aria-label={`Four steps from ${at(v)}`}>
           <path d={`M30 ${Y0}H530M${X0} 10V390`} className="axis" />
           {way.slice(0, 4).map(([x, y], i) => (
             <path key={i} d={`M${px(x)} ${py(y)}L${px(way[i + 1][0])} ${py(way[i + 1][1])}`} className="hop hop-b" />

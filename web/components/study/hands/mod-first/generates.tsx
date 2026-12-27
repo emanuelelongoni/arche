@@ -27,7 +27,7 @@ export default function Generates() {
       <p>Pull the point. Which other points does a ring reach from it? The ring that acts:</p>
       <Choose names={RINGS} at={at} on={set} label="Which ring acts" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="img" aria-label={`The points that ${RINGS[at]} reach from (${x}, ${y})`}>
+        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="group" aria-label={`The points that ${RINGS[at]} reach from (${x}, ${y})`}>
           <path d={`M50 ${Y0}H510M${X0} 10V390`} className="axis" />
           {ALL.map((w) => {
             const on = REACH[at](v, w);

@@ -30,7 +30,7 @@ export default function Tents() {
       <p>Pull the three tops. Or begin with</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.w === w && g.c.join() === c.join())} on={(i) => set(GIVEN[i])} label="Three functions to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 340" className="art art--square tents" role="img" aria-label="Three functions on the interval from 0 to 1, and the sum of their squares">
+        <svg ref={svg} viewBox="0 0 560 340" className="art art--square tents" role="group" aria-label="Three functions on the interval from 0 to 1, and the sum of their squares">
           <path d={`M${px(0)} ${Y0}H${px(20)}`} className="axis" />
           <text x={px(0)} y={Y0 + 28}>
             0

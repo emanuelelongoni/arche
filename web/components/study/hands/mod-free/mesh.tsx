@@ -34,7 +34,7 @@ export default function Mesh() {
       <p>Pull the two coins, the dark points, and the bill, the ringed one. Or begin with</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => at(g.u) === at(u) && at(g.v) === at(v))} on={(i) => set(GIVEN[i])} label="Two coins to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="img" aria-label={`The pairs that ${at(u)} and ${at(v)} pay`}>
+        <svg ref={svg} viewBox="0 0 560 400" className="art art--square" role="group" aria-label={`The pairs that ${at(u)} and ${at(v)} pay`}>
           {ALL.map((z) => {
             const on = paid(z);
             return <circle key={z.join()} cx={px(z[0])} cy={py(z[1])} r={on ? 5 : 4} className={on ? "found" : "hole"} />;

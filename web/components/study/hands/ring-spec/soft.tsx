@@ -28,7 +28,7 @@ export default function Soft() {
       </p>
       <Choose names={GIVEN.map((v) => dec(v / 100, v % 10 ? 2 : 1))} at={GIVEN.indexOf(x)} on={(i) => to(GIVEN[i])} label="A number to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 560 420" className="art art--square" role="img" aria-label={`The curve 3x² − 2x³. At ${x / 100} it has the height ${dec(y / 100, 3)}`}>
+        <svg ref={svg} viewBox="0 0 560 420" className="art art--square" role="group" aria-label={`The curve 3x² − 2x³. At ${x / 100} it has the height ${dec(y / 100, 3)}`}>
           <path d={`M30 ${Y0}H530`} className="axis" />
           <path d={`M${px(0)} ${py(0)}L${px(100)} ${py(100)}`} className="guide" />
           <path d={"M" + upTo(161).map((k) => k - 30).map((v) => `${px(v).toFixed(1)} ${py(100 * f(v / 100)).toFixed(1)}`).join("L")} className="hop hop-a" />

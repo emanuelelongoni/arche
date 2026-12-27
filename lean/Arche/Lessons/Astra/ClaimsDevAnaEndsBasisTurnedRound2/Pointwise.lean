@@ -75,7 +75,37 @@ private theorem ortho (m n : ℕ) (hn : 1 ≤ n) :
       unfold a; rw [mul_pow,mul_pow]
       exact ne_of_apply_ne (· / π^2) (by
         field_simp
-        nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hmn)])
+        intro eq
+        apply hmn
+        exact (sq_eq_sq₀ hn'.le (by positivity)).mp eq)
     apply (mul_left_cancel₀ (sub_ne_zero.mpr hne))
     linarith
+
+private theorem majorant (f g h : ℝ → ℝ)
+    (hf : ∀ x, HasDerivAt f (g x) x) (hg : ∀ x, HasDerivAt g (h x) x)
+    (hc : Continuous h) (h0 : f 0 = 0) (h1 : f 1 = 0) :
+    Summable (fun n => |2 * coef f n|) := by
+  obtain ⟨M,hM⟩ := isCompact_Icc.exists_bound_of_continuousOn
+    (s := Icc (0:ℝ) 1) hc.continuousOn
+  have hm : Summable (fun n : ℕ => (2*M/π^2) * (1 / (n:ℝ)^2)) :=
+    (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2)).mul_left _
+  apply Summable.of_norm_bounded hm
+  intro n
+  have hle : |coef h n| ≤ M := by
+    have hh : ∀ x ∈ uIoc (0:ℝ) 1, ‖h x * mode n x‖ ≤ M := by
+      intro x hx
+      rw [norm_mul]
+      rw [uIoc_of_le zero_le_one] at hx
+      exact (mul_le_of_le_one_right (norm_nonneg _) (abs_sin_le_one _)).trans
+        (hM x (Ioc_subset_Icc_self hx))
+    simpa [Real.norm_eq_abs,coef] using intervalIntegral.norm_integral_le_of_norm_le_const hh
+  by_cases hn : n = 0
+  · simp [hn,coef,mode]
+  have hne : (0:ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  have hb : ((n:ℝ)*π)^2 * |coef f n| ≤ M := by
+    rw [← abs_of_nonneg (sq_nonneg ((n:ℝ)*π)), ← abs_mul, ibp f g h hf hg hc h0 h1 n,abs_neg]
+    exact hle
+  rw [Real.norm_eq_abs, abs_abs, abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]
+  field_simp
+  nlinarith
 

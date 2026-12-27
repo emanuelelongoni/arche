@@ -178,12 +178,6 @@ $$\begin{aligned} R &\to R/M_1^s \times \dots \times R/M_n^s , \\ r &\mapsto (r 
 is an isomorphism of rings, and each $R/M_i^s$ is local.
 :::
 
-:::aloud
-$M_1^s$ | M one to the s
-$R/M_1^s$ | R modulo M one to the s
-$\cong$ | is isomorphic to
-:::
-
 We only quote this. It says that the number of pieces is the number of maximal ideals.
 
 [^expand]: Let $1 = x + y$ with $x \in M$ and $y \in N$. Multiply out $(x + y)^{2s}$. Each term contains $x^s$ or $y^s$, so $1$ lies in $M^s + N^s$.

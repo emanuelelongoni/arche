@@ -35,10 +35,6 @@ An element $u$ of a ring is a *unit* if there is a $v$ with $uv = vu = 1$. There
 Let $f \colon R \to S$ be a ring map and $u$ a unit of $R$. Then $f(u)$ is a unit of $S$, and its inverse is $f(u^{-1})$.
 :::
 
-:::aloud
-$u^{-1}$ | u inverse
-:::
-
 For $f(u)f(u^{-1}) = f(uu^{-1}) = f(1) = 1$, and the same in the other order.
 
 So $f(\frac12)$ is the inverse of $f(2)$. We can find it.
@@ -113,10 +109,6 @@ Back to the rational numbers. We know $f$ on the integers, and so we know $f(\fr
 
 :::atom ring.maps.epic | Agreeing on the integers is enough
 Let $j \colon \mathbb{Z} \to \mathbb{Q}$ send each integer to itself. If $f$ and $g$ are ring maps [from $\mathbb{Q}$ to the same ring $T$][^cancel] with $f \circ j = g \circ j$, then $f = g$. But $j$ does not reach every element of $\mathbb{Q}$.
-:::
-
-:::aloud
-$f \circ j = g \circ j$ | f after j is g after j
 :::
 
 :::recall guess

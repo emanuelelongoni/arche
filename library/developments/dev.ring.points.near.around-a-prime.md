@@ -36,9 +36,7 @@ It is the definition of a prime ideal, read from the other side. If $s$ and $t$ 
 The ring of fractions $\frac as$ with $a$ in $R$ and $s$ outside $P$ is written $R_P$. As always, $\frac as = \frac bt$ means that $u(at - bs) = 0$ for some allowed denominator $u$.
 
 :::aloud
-$R_P$ | R localised at P, or R near P
-$\mathbb{Z}_{(5)}$ | Z localised at five
-$\mathfrak{m}$ | m, written as an old German letter
+$R_P$ | R localised at P
 :::
 
 For $R = \mathbb{Z}$ and $P = (5)$ this is the ring $\mathbb{Z}_{(5)}$. For $P = \lbrace 0 \rbrace$ all $s \ne 0$ are allowed, and we get $\mathbb{Q}$. For the polynomials $\mathbb{R}[X]$ and the ideal of those with $f(0) = 0$ we get the fractions $\frac fg$ with $g(0) \ne 0$. Such a fraction is a function that is defined [near $0$][^near], though perhaps not everywhere.

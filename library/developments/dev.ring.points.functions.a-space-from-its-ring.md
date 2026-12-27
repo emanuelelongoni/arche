@@ -31,11 +31,6 @@ Those without a zero. If $fg = 1$, then $f(t)g(t) = 1$ at each $t$, so $f(t)$ is
 
 Take a point $x$ of $I$. It is a place at which every function has a value, and $f \mapsto f(x)$ is a [ring homomorphism][^one] from $C(I)$ onto $\mathbb{R}$. Let $M_x$ be the set of all $f$ with $f(x) = 0$. As the kernel of a surjective homomorphism to a field it is [a maximal ideal][^maximal].
 
-:::aloud
-$C(I)$ | the continuous functions on I, or C of I
-$M_x$ | M x, the functions that are zero at x
-:::
-
 [^one]: It respects sums and products and sends $1$ to $1$. All homomorphisms on this page do.
 
 [^maximal]: An ideal $M$ of a commutative ring $R$ is *maximal* if $M \ne R$ and no ideal lies strictly between $M$ and $R$. These are [exactly the kernels of the surjective homomorphisms](/read/dev.ring.points.first.what-is-a-value) from $R$ to fields.

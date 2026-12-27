@@ -57,11 +57,6 @@ For a short exact sequence $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ o
 If this is so, one says that the sequence *splits*.
 :::
 
-:::aloud
-$A \oplus C$ | the direct sum of A and C
-$g(s(c)) = c$ | g of s of c is c
-:::
-
 A section is a way back from the right, and a retraction is a way back to the left. A section always picks *one element from each class*. Without the word "linear" there would be nothing to do, one could pick as one likes. The art is to pick them so that sums go to sums.
 
 Why does one way back give the other? Let $s$ be a section, and let $b$ be any element of $B$. Then $s(g(b))$ is the chosen element of its class. So $b$ and $s(g(b))$ differ only by something from $A$.

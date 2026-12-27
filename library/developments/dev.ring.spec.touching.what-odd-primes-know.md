@@ -94,11 +94,6 @@ Let $R$ be a commutative ring. For a set $A$ of prime ideals of $R$ let $c(A)$ b
 
 This space is called the [*spectrum*](/atom/ring.spec.prime) of $R$ and is written $\operatorname{Spec} R$.
 
-:::aloud
-$\operatorname{Spec} R$ | spec R, the space of the primes of R
-$c(A)$ | c of A, the closure of A
-:::
-
 :::recall guess
 For prime ideals one of the two parts knows it already. If all odd primes are cut into two parts, one part is infinite, and it knows as much as the whole.
 :::
@@ -146,11 +141,6 @@ Let $E$ be any set of elements of $R$, and take all points at which all elements
 Every closed set arises in this way. If $c(A) = A$, let $E$ consist of all elements that are zero on $A$. The points at which they are all zero are those that touch $A$, by definition, and so they are the points of $A$. *The closed sets are the sets of common zeros.* For curves in the plane one is used to this, since a circle is described by an equation.
 
 For a single element $a$ one writes $V(a)$ for the set of the points at which $a$ is zero, and $D(a)$ for the set of the points at which it is not. So [$D(a)$ is open](/atom/ring.spec.open). If a set is the complement of the common zeros of $E$, it is the union of the sets $D(a)$ with $a$ in $E$. So every open set is a union of such sets.
-
-:::aloud
-$V(a)$ | V of a, where a is zero
-$D(a)$ | D of a, where a is not zero
-:::
 
 :::pause
 What is $D(a) \cap D(b)$?

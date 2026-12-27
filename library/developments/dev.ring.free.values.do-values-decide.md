@@ -42,11 +42,6 @@ Look first at powers. By multiplying out one checks that
 
 $$X^i - a^i = (X - a)(X^{i - 1} + aX^{i - 2} + \cdots + a^{i - 1}) .$$
 
-:::aloud
-$p(a)$ | p of a, or p at a
-$X^i - a^i$ | X to the i minus a to the i
-:::
-
 Take such an equation for each power that occurs in $p$, multiply it by the coefficient, and add. This gives $p - p(a) = (X - a)g$ with some polynomial $g$. If $a$ is a root, then $p = (X - a)g$.
 
 Suppose now that $b$ is another root. Then $0 = p(b) = (b - a)g(b)$. We should like to say that $b$ is a root of $g$, and go on with $g$, which has a smaller degree, until only a constant is left. For this we need that [a product is $0$ only if a factor is $0$][^eight].

@@ -30,12 +30,6 @@ Look at the table [modulo $2$][^mod]. Then nothing is left but ones on the diago
 
 Let $R$ be the ring of all fractions with an odd denominator. It has [only one maximal ideal][^local], the set $\mathfrak{m} = 2R$ of the fractions with an even numerator, and $R/\mathfrak{m}$ is the field with the two elements $0$ and $1$. What we have seen is this. *If the columns are a basis modulo $\mathfrak{m}$, then they are a basis of $R^{100}$.*
 
-:::aloud
-$\mathfrak{m}$ | m, written as an old German letter
-$R/\mathfrak{m}$ | R modulo m
-$R^{100}$ | R to the hundred, the columns with a hundred entries from R
-:::
-
 [^local]: A fraction with odd numerator and odd denominator has an inverse in $R$. So $R$ is what is left of the integers [near the prime number 2](/read/dev.ring.points.near.around-a-prime).
 
 :::recall guess

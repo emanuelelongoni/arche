@@ -113,10 +113,6 @@ One can also take the ideals one at a time. Let any two of $I$, $J$ and $K$ be c
 Let $I$, $J$ and $K$ be ideals of a commutative ring $R$ with $I + K = R$ and $J + K = R$. Then $IJ + K = R$.
 :::
 
-:::aloud
-$IJ + K = R$ | I J plus K is R
-:::
-
 Here $IJ$ is the ideal of all sums of products $ij$ with $i \in I$ and $j \in J$. It is contained in $I \cap J$, so if $IJ$ is coprime to $K$, then $I \cap J$ is too. For the proof write $1 = i + c$ and $1 = j + d$ with $i \in I$, $j \in J$ and $c, d \in K$, and multiply:
 
 $$1 = (i + c)(j + d) = ij + (id + cj + cd) .$$

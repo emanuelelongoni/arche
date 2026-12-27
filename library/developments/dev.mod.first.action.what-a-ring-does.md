@@ -71,11 +71,6 @@ $$f(g + h) = fg + fh , \qquad (f + g)h = fh + gh .$$
 This system is written $\operatorname{End}(A)$. In it a whole number $n$ stands for $1 + \cdots + 1$ with $n$ terms, the map $a \mapsto na$, and $-n$ for its negative.
 :::
 
-:::aloud
-$fg$ | f after g
-$\operatorname{End}(A)$ | the endomorphisms of A
-:::
-
 These rules are all that one needs to multiply out brackets. So whatever we derive from them holds wherever they hold, whether or not we see any maps, and the list deserves a name.
 
 :::atom ring.divisors.ring | Rings

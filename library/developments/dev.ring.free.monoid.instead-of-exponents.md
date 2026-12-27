@@ -34,11 +34,6 @@ A [*monoid*][^monoid] is a set $M$ in which any two elements $m$ and $n$ have a 
 
 Take coefficients from a ring $R$. We form finite sums $a_1m_1 + \cdots + a_km_k$, with $a_i$ in $R$ and $m_i$ in $M$, and multiply them as we did with the dice: every term with every term, by $am \cdot bn = ab\,mn$, and then we collect. Two sums are equal only if each element of $M$ has the same coefficient in both. The result is called $R[M]$.
 
-:::aloud
-$R[M]$ | the ring of M over R
-$a_1m_1 + \cdots + a_km_k$ | a one times m one, and so on up to a k times m k
-:::
-
 :::pause
 For polynomials one has to show that the product does not depend on brackets. Why is this so in $R[M]$?
 +++

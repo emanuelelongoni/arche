@@ -59,12 +59,6 @@ It commutes with every element, even if $A$ and $B$ are not commutative. Such an
 
 The two factors are there as well. Let $R = A \times B$. The pairs $(a, 0)$ form an ideal $I$, and the pairs $(0, b)$ form an ideal $J$. Every element is the sum of one element of $I$ and one of $J$, in only one way. We write $R = I \oplus J$ for this. An element $x$ of both ideals would be $x + 0$ and also $0 + x$. So only $0$ lies in both. And if $R$ is finite, then $|R| = |I| \cdot |J|$.
 
-:::aloud
-$A \times B$ | A times B
-$R = I \oplus J$ | R is the direct sum of I and J
-$|R|$ | the number of elements of R
-:::
-
 So a product leaves two traces: a pair of ideals, and a single element. Is one of them enough to get everything back?
 
 ## From two ideals to one element

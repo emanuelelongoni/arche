@@ -95,11 +95,6 @@ $$R/\ker f \;\cong\; f(R) ,$$
 where $f(R)$ is the ring of all values of $f$.
 :::
 
-:::aloud
-$\ker f$ | the kernel of f
-$R/\ker f \cong f(R)$ | R modulo the kernel of f is isomorphic to the image of f
-:::
-
 This is how one recognises a quotient ring. Do not look at its cosets. Look for a map from $R$ onto a ring that you know, with the right kernel.
 
 :::pause
@@ -120,10 +115,6 @@ A ring map connects the ideals of two rings. Let us first go against the arrow. 
 
 :::atom ring.maps.preimage-ideal | Backwards, always
 Let $f \colon R \to S$ be a ring map and $J$ an ideal of $S$. The elements $a$ of $R$ with $f(a)$ in $J$ form an ideal $f^{-1}(J)$ of $R$.
-:::
-
-:::aloud
-$f^{-1}(J)$ | f inverse of J, or the preimage of J
 :::
 
 For $J = \lbrace 0 \rbrace$ this is the kernel. So every $f^{-1}(J)$ contains the kernel, because $0$ lies in $J$.

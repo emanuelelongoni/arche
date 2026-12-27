@@ -38,11 +38,6 @@ Let us look at what we used. At $p$ there is a map from $\mathbb{Z}$ to [the rin
 
 *To read values of the elements of a commutative ring $R$ is to have a ring homomorphism $\varphi : R \to K$ to a field $K$. The value of $a$ is $\varphi(a)$.* We call such a homomorphism a *place*.
 
-:::aloud
-$\varphi : R \to K$ | phi from R to K
-$\mathbb{Z}/p$ | Z modulo p
-:::
-
 [^fields]: A *field* is a commutative ring with $1 \ne 0$ in which every element other than $0$ has an inverse. That $\mathbb{Z}/p$ is one was [shown before](/read/dev.mod.first.cyclic.one-element). In a field $xy = 0$ only if $x = 0$ or $y = 0$. *Ring* means a ring with $1$, and a homomorphism sends $1$ to $1$.
 
 Here are some examples. In the fourth line a place has [two parts][^surface], a prime $p$ and the value of $X$.

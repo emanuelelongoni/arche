@@ -56,11 +56,6 @@ The *homology* at $C_n$ is the quotient $H_n = \ker d_n / d_{n+1}(C_{n+1})$.
 
 [^module]: Here one may think of vector spaces. A module is the same with coefficients from a ring. [More about modules](/read/dev.mod.first.action.what-a-ring-does)
 
-:::aloud
-$\ker d_n / d_{n+1}(C_{n+1})$ | what d n kills, modulo what arrives by d n plus one
-$H_1$ | H one
-:::
-
 The homology has only the element $0$ exactly if the sequence is exact at this place. Otherwise it is a module of its own, and one can ask which. *Homology is what dies, where two elements count as the same if they differ by something that has arrived.*
 
 For a network there are two of them. At the currents nothing arrives, so $H_1$ is the kernel of $d$: the currents without piling up. At the junctions everything dies, so $H_0$ consists of the classes of $\{\text{junctions}\}$ modulo what $d$ brings.

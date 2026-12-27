@@ -57,12 +57,6 @@ We met a way to get rings with every law already in place: calculate with things
 
 Take a row of boxes, numbered $0, 1, 2, \dots$ Each holds an element of a ring $R$, and all but finitely many hold $0$. Such rows can be added, box by box. Let $\sigma$ be the *shift*, which [moves everything one box to the right][^shift] and puts $0$ into the first box. For $a$ in $R$ let $\lambda_a$ multiply every box by $a$ from the left. These maps are additive.
 
-:::aloud
-$\sigma$ | sigma, a Greek s
-$\lambda_a$ | lambda a, with a Greek l
-$\sigma\lambda_a$ | sigma after lambda a
-:::
-
 [^shift]: ![shift]
   A row, and the same row after $\sigma$ and after $\sigma^2$. Empty boxes hold $0$.
 
@@ -94,12 +88,6 @@ The usual way is to [begin with the rows of coefficients](/read/dev.ring.quotien
 ::drills shift
 
 ## Putting something in
-
-:::aloud
-$\varphi : R \to S$ | phi from R to S
-$R[X]$ | the polynomials in X over R, or R adjoin X
-$p(s)$ | p of s, or p at s
-:::
 
 Now let $S$ be another ring, and let the coefficients be sent there by a [ring homomorphism][^hom] $\varphi : R \to S$. We want to send $X$ to some $s$ in $S$, in such a way that sums and products are respected. There is no choice about the rest. The polynomial $a_0 + a_1X + \cdots + a_nX^n$ must go to
 

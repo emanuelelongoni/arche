@@ -55,11 +55,6 @@ $$u(at - bs) = 0 \quad \text{for some } u \text{ in } S .$$
 Then the fractions $\frac as$ with $a$ in $R$ and $s$ in $S$ form a commutative ring $S^{-1}R$ with the usual rules.
 :::
 
-:::aloud
-$S^{-1}R$ | S inverse R
-$\frac as$ | a over s
-:::
-
 In $S^{-1}R$ [every $s$ in $S$ has an inverse](/atom/ring.localisation.units), for $\frac s1 \cdot \frac1s = \frac ss = \frac11$. Here are some of these rings.
 
 | $R$ | $S$ | the ring $S^{-1}R$ |

@@ -43,11 +43,6 @@ The odd primes [touch][^touch] the prime $2$, and what they say decides what hap
 
 But what does it mean that an element is given on an open set? Let $f$ be an element of $R$, and let $D(f)$ be the set of the points at which $f$ is not zero. There one can divide by $f$. So on $D(f)$ we do not only have the elements of $R$, but also the [fractions][^fractions] $\frac a{f^k}$. They form the ring $R_f$. These are the functions that we admit on $D(f)$.
 
-:::aloud
-$D(f)$ | D of f, the points at which f is not zero
-$R_f$ | R with f inverted
-:::
-
 [^fractions]: Two fractions $\frac a{f^k}$ and $\frac b{f^l}$ are equal if $f^m(af^l - bf^k) = 0$ for some $m \ge 0$. The factor $f^m$ can be left out if $f$ is neither $0$ nor a zero divisor. Otherwise it is needed. [What may stand in a denominator?](/read/dev.ring.points.fractions.in-a-denominator)
 
 So the three ways of writing $r$ say that $r$ is given on $D(36)$, on $D(100)$ and on $D(225)$. [Each of these sets has holes][^holes], but no hole is common to all three. They cover the space of all points.

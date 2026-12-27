@@ -48,11 +48,6 @@ $$AB = 1 ,$$
 
 where $1$ is the matrix with the columns $e_1, \dots, e_n$. Now apply $\varphi$ to every entry of $A$ and of $B$. As $\varphi$ respects sums, products and $1$, the equation remains true, but now in $K$. So each column $v$ over $K$ is $\varphi(A)\varphi(B)v$, a combination of the $m$ columns of $\varphi(A)$, and these generate $K^n$. And in a vector space with a basis of $n$ elements [fewer than $n$ elements never generate everything](/read/dev.lin.dimension.size.changing-places). So $m \ge n$.
 
-:::aloud
-$\varphi : R \to K$ | phi from R to K
-$\varphi(A)$ | phi of A, applied to every entry
-:::
-
 [^hom]: It respects sums and products and sends $1$ to $1$. A *field* is a commutative ring with $1 \ne 0$ in which every element other than $0$ has an inverse.
 
 Is there always such a $\varphi$? For $\mathbb{Z}/k$, the remainders on division by $k \ge 2$, one takes a prime $p$ that divides $k$, and passes to the remainders on division by $p$. In general one can take [an ideal $P \ne R$ with no ideal strictly between $P$ and $R$][^maximal]. Then $R/P$ is a field, and $\varphi$ is the map from $R$ to $R/P$.

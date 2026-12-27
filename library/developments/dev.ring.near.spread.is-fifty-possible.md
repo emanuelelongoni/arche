@@ -93,11 +93,6 @@ First we must say what "around" means. Let $M$ be an $R$-module.
 
 The second is more. On a neighbourhood a single $f$ has to be enough.
 
-:::aloud
-$M_P$ | M localised at P, or M near P
-$M_f$ | M with f inverted
-:::
-
 :::pause
 Let $M_P = 0$. Must there be an $f$ outside $P$ with $M_f = 0$? Each element of $M$ is killed by something outside $P$. Try $R = \mathbb{Z}$ and $P = \lbrace 0 \rbrace$. Then every whole number other than $0$ is outside $P$.
 +++

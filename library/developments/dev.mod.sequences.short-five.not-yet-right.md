@@ -41,11 +41,6 @@ A diagram of maps *commutes* if any two ways along the arrows from one module to
 
 There are two squares. That the left one commutes says $\beta(f(a)) = f'(\alpha(a))$: whether one goes first right and then down, or first down and then right, one arrives at the same element. The right one says $\gamma(g(b)) = g'(\beta(b))$.
 
-:::aloud
-$f'(\alpha(a))$ | f prime of alpha of a
-$\gamma(g(b))$ | gamma of g of b
-:::
-
 :::pause
 Fill in the opening: which are $A$, $B$, $C$, and which are $\alpha$, $\beta$, $\gamma$? Take real numbers. What do the two squares say?
 +++

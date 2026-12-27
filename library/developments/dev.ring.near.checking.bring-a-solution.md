@@ -34,9 +34,7 @@ If $S$ consists of the elements outside a prime ideal $P$, one writes $M_P$.
 :::
 
 :::aloud
-$S^{-1}M$ | S inverse M
-$M_P$ | M localised at P, or M near P
-$\frac xs$ | x over s
+$M_P$ | M localised at P
 :::
 
 So an element $x$ of $M$ becomes $0$ near $P$ exactly if $ux = 0$ for some $u$ outside $P$. This is the whole difference between $M$ and what one sees of it: *near $P$ an element disappears if something outside $P$ kills it.*

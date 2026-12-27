@@ -37,12 +37,6 @@ Two linear maps $A \xrightarrow{f} B \xrightarrow{g} C$ in a row are *exact at $
 A longer sequence of maps is *exact* if it is exact at every place that has an arrow to it and an arrow from it.
 :::
 
-:::aloud
-$\ker f$ | the kernel of f
-$A \xrightarrow{f} B \xrightarrow{g} C$ | f from A to B, then g from B to C
-$f(A) \subseteq \ker g$ | f of A is contained in the kernel of g
-:::
-
 The equation has two halves. "$f(A) \subseteq \ker g$" says that everything that arrives dies. In other words, $g(f(a)) = 0$ for all $a$. "$f(A) \supseteq \ker g$" says that nothing dies except what has arrived.
 
 :::pause

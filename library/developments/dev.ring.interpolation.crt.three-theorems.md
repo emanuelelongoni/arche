@@ -115,11 +115,6 @@ $$v = \tfrac12 (v + Tv) + \tfrac12 (v - Tv) .$$
 For $v = (3, 1)$ this is $(2, 2) + (1, -1)$. Since $T^2 = I$, the map $T$ does not change the first part, and it multiplies the second by $-1$.
 :::
 
-:::aloud
-$f(T)$ | f of T
-$T^2 - 3T + 2I$ | T squared minus three T plus twice the identity
-:::
-
 Here is a larger example. Let $C$ be the map $(a, b, c) \mapsto (c, a, b)$ of $\mathbb{R}^3$. Three steps bring everything back, so $C^3 = I$, and the polynomial
 
 $$x^3 - 1 = (x - 1)(x^2 + x + 1)$$
@@ -165,11 +160,6 @@ Let $T$ be an operator on a space $V$ of finite dimension over a field, and let 
 $$V = \ker p_1(T)^{r_1} \oplus \dots \oplus \ker p_n(T)^{r_n} ,$$
 
 and $T$ maps each of these spaces into itself.
-:::
-
-:::aloud
-$\ker p_1(T)^{r_1}$ | the kernel of p one of T, to the r one
-$\oplus$ | direct sum
 :::
 
 Some of these spaces may be $\lbrace 0 \rbrace$. The last claim holds because $T$ commutes with each polynomial in $T$: if $h(T)v = 0$, then $h(T)Tv = T h(T) v = 0$.

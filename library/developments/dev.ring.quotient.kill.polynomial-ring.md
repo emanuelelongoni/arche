@@ -48,11 +48,6 @@ We choose the second way. Two polynomials are equal if they have the same coeffi
 Let $R$ be a commutative ring. The polynomials in $X$ with coefficients in $R$ form a commutative ring $R[X]$. The same is true of the polynomials $R[X_1, \dots, X_n]$ in several variables, or in infinitely many, where each polynomial uses only finitely many of them.
 :::
 
-:::aloud
-$R[X]$ | the polynomials in X over R, or R adjoin X
-$p(a)$ | p of a, or p at a
-:::
-
 With this choice we have lost something: a polynomial is not a function. We can get it back. Write $p(a)$ for the element that one gets if $a$ is put in the place of $X$.
 
 :::atom ring.poly.evaluation | Putting in a value
@@ -98,11 +93,6 @@ No. It respects products, so it sends $X^i$ to $s^i$ and $r_iX^i$ to $\sigma(r_i
 
 [^choice]: ![choice]
   Upright: each element of $R$ is a constant polynomial. Given are $\sigma$ and an element $s$ of $S$. The slanted map does the same as $\sigma$ on constants and sends $X$ to $s$.
-
-:::aloud
-$\sigma$ | sigma, a Greek s
-$\sum r_i X^i$ | the sum of the r i times X to the i
-:::
 
 *So a ring map from $R[X]$ to $S$ is the same as two things that can be chosen independently: a ring map from $R$ to $S$, and an element of $S$.*
 

@@ -18,7 +18,7 @@ test("three tents are pulled until they have no common zero", async ({ page }) =
   const plate = plates(page).nth(0);
   await expect(plate).toContainText("The three have common zeros.");
   await plate.getByRole("slider", { name: "The top of function 3" }).focus();
-  for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowLeft");
+  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowLeft");
   await expect(plate).toContainText("The three have no common zero.");
 });
 

@@ -95,11 +95,6 @@ $$\operatorname{ann}(x) = \lbrace r \in R : rx = 0 \rbrace .$$
 
 It is a left ideal of $R$: $0x = 0$, and if $rx = 0$ and $sx = 0$, then $(r + s)x = 0$, and $(tr)x = t(rx) = 0$ for every $t$ in $R$.
 
-:::aloud
-$Rx$ | R x, all multiples of x
-$\operatorname{ann}(x)$ | the annihilator of x
-:::
-
 For $8$ on the clock with twelve hours the annihilator consists of the numbers $r$ for which $12$ divides $8r$. These are the multiples of $3$. For $40$ on the clock with sixty minutes they are the multiples of $3$ again. Two numbers of steps lead to the same place if and only if [they differ by a multiple of $3$][^fold], on both clocks. This is why nobody can tell the walks apart.
 
 [^fold]: ![fold]
@@ -125,11 +120,6 @@ Let $N$ be a submodule of the $R$-module $M$. The cosets of $N$ form an $R$-modu
 $$\begin{aligned} (m + N) + (m' + N) &= (m + m') + N , \\ r(m + N) &= rm + N . \end{aligned}$$
 
 The zero of $M/N$ is $N$ itself. The map $M \to M/N$, $m \mapsto m + N$, is linear, and it sends to $0$ exactly the elements of $N$.
-:::
-
-:::aloud
-$M/N$ | M modulo N
-$m + N$ | the coset of m
 :::
 
 The laws of a module hold for cosets because they hold for the elements that name them.

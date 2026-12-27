@@ -151,11 +151,6 @@ So $d = d^3 = d^9 = d^{27}$ and so on. These are arbitrarily high powers of $d$,
 Let $R$ be a commutative ring. To each $e$ in $R$ with $e^2 = e$ belongs the set $D(e)$ of the points at which $e$ is not zero. This is a bijection from the idempotents of $R$ to the sets of points that are both open and closed.
 :::
 
-:::aloud
-$D(e)$ | D of e, the points at which e is not zero
-$S \times T$ | S times T
-:::
-
 The set $D(e)$ is open, and it is closed too, because it is the set where $1 - e$ is zero. That every such set occurs, we have seen before, and that it occurs only once, just now.
 
 The empty set belongs to $0$, and the whole space to $1$. So we have the answer to the question of the title.

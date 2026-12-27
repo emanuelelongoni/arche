@@ -39,11 +39,6 @@ This says that $f$ is injective, that $g$ is surjective, and that $f(A) = \ker g
 
 For both machines $A = \mathbb{Z}/10$ and $C = \mathbb{Z}/10$. The map $f$ sends $a$ to the position with left digit $a$ and right digit $0$, and $g$ reads the right digit.
 
-:::aloud
-$f(A) = \ker g$ | the image of f is the kernel of g
-$B/N$ | B modulo N
-:::
-
 This is not only an example. Whoever has a submodule $N$ of $B$ has a short exact sequence $0 \to N \to B \to B/N \to 0$. And up to the names of the elements there are no others.
 
 :::atom mod.sequences.short | A submodule with its quotient, in other names

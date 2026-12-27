@@ -114,11 +114,6 @@ A name is a pair $(a, b)$ of coefficients, and it belongs to the number $2a + 3b
 
 This works for every module $M$ and every family $(x_i)$ that generates it. Write $R^{(I)}$ for the direct sum of copies of $R$, one for each $i$ in $I$. It is free, with a basis of elements $e_i$. As a basis can be sent anywhere, there is a linear map from it to $M$ that sends each $e_i$ to $x_i$, and its kernel $K$ consists of the coefficients of all combinations that are $0$. They are called the *relations* between the $x_i$.
 
-:::aloud
-$R^{(I)}$ | the direct sum of copies of R, one for each i in I
-$\sum c_ix_i$ | the sum of the c i times x i
-:::
-
 :::atom mod.first.presented | Generators and relations
 Let $(x_i)$ be a family that generates $M$, and let $K$ be the submodule of its relations in $R^{(I)}$.
 

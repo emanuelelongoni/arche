@@ -37,7 +37,7 @@ test("wires are set aside until a tree is left", async ({ page }) => {
 
 test("a small clock is changed until the two tell the time", async ({ page }) => {
   await open(page, "/read/dev.mod.sequences.sections.two-small-clocks");
-  const plate = plates(page).nth(1);
+  const plate = plates(page).nth(0);
   await expect(plate).toContainText("The two clocks do not tell the time.");
   await plate.getByRole("slider", { name: "The hours of the second small clock" }).focus();
   await page.keyboard.press("ArrowRight");

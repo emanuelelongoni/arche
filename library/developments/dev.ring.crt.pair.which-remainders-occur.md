@@ -68,12 +68,6 @@ $$\varphi : R \to R/I \times R/J, \qquad \varphi(x) = (x + I,\ x + J)$$
 is a ring homomorphism, and its kernel is $I \cap J$.
 :::
 
-:::aloud
-$R/I \times R/J$ | R mod I times R mod J
-$I \cap J$ | I intersected with J
-$x + I$ | x plus I, or the class of x modulo I
-:::
-
 Pairs are added and multiplied one coordinate at a time, so $\varphi$ respects sums and products, and $\varphi(1) = (1, 1)$. And $\varphi(x)$ is zero exactly when $x$ is in $I$ and in $J$.
 
 So two elements have the same pair of remainders exactly when they differ by an element of $I \cap J$. For $(8)$ and $(12)$ this ideal is $(24)$.

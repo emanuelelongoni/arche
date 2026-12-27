@@ -41,4 +41,20 @@ theorem repair_the_basis :
       ext i j
       fin_cases i <;> fin_cases j <;> simp [E, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
+/-- Over the integers, multiplication by three fixes 1 at (2) and has
+nonzero determinant there. It does not fix its image over the ring.
+Even for the zero projection, equality at (2) need not persist on any
+basic open containing (2), since no odd denominator kills 2. -/
+theorem what_the_repair_needs {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n R)
+    (h : A ^ 2 = A) :
+    (∀ u : n → R, A *ᵥ (A *ᵥ u) = A *ᵥ u) ∧
+    ((3 : ℤ) * 1 ≡ 1 [ZMOD 2] ∧ ¬ (2 : ℤ) ∣ 3 ∧
+      (3 : ℤ) * (3 * 1) ≠ 3 * 1) ∧
+    ((0 : ℤ)^2 = 0 ∧ (0 : ℤ) * 2 ≡ 2 [ZMOD 2] ∧
+      ∀ f : ℤ, ¬ 2 ∣ f → ∀ k : ℕ, f^k * (0 * 2 - 2) ≠ 0) := by
+  refine ⟨fun u => ?_, by decide, by decide, by decide, ?_⟩
+  · rw [Matrix.mulVec_mulVec, ← sq, h]
+  · intro f hf k
+    exact mul_ne_zero (pow_ne_zero _ (fun e => hf (e ▸ dvd_zero _))) (by decide)
+
 end Arche.Lessons.Astra.ClaimsDevRingNearIdempotentBothRanks2.Repair

@@ -101,7 +101,7 @@ readings:
     question: Can a few products show a whole matrix?
     role: tangent
     answer: >-
-      Not the matrix itself, as long as the vectors do not span the whole space, but its image. If a matrix has rank $k$, then its products with $k$ random vectors span its image with probability one. If it is only near to a matrix of rank $k$, one takes $2k+1$ random vectors and projects onto the space that the products span. The sum of the squares of the errors is then on average at most twice the least sum for a matrix of rank $k$. But this space may have up to $2k+1$ dimensions. Here all entries are independent and have the standard normal distribution. Random vectors are chosen because each fixed list of vectors that does not span the whole space fails for some matrix other than zero.
+      Not the matrix itself, as long as the vectors do not span the whole space, but its image. If a matrix has rank $k$, then its products with $k$ random vectors span its image with probability one. If it is only near to a matrix of rank $k$, where $k$ is at least one and at most the smaller side of the matrix, one takes $2k+1$ random vectors and projects onto the space that the products span. The sum of the squares of the errors is then on average at most twice the least sum for a matrix of rank at most $k$. But this space may have up to $2k+1$ dimensions. Here all entries are independent and have the standard normal distribution. Random vectors are chosen because each fixed list of vectors that does not span the whole space fails for some matrix other than zero.
     opening: >-
       A matrix with a million rows and a million columns is hidden in a box. You may give the box a vector, and it gives back the product. You are told that the rank is ten. How many questions do you need to know the image?
     able:
@@ -119,4 +119,4 @@ readings:
       concentration/what-large-random-matrix-look: The bound for the error contains a right inverse of a random matrix with $k$ rows. If these rows are nearly dependent, every right inverse is large. How often this happens is a question about random matrices.
       coins-help/how-can-one-test-with: A product of matrices can be tested with a random vector, with fewer multiplications than the usual way to calculate it.
     note: >-
-      The theorem on the average, ana.sparse.matrix-mean, is quoted, and the page says so. It needs normal distributions, because their law does not change when the coordinates are turned. The wrong turn is to ask with the vectors of the standard basis.
+      The theorem on the average, ana.sparse.matrix-mean, is quoted, and the page says so. It assumes independent entries with the standard normal distribution. Its proof uses that the law of such a vector does not change when the coordinates are turned. The wrong turn is to ask with the vectors of the standard basis.

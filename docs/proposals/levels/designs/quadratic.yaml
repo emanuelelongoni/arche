@@ -1,7 +1,7 @@
 title: One form in many coordinates
 question: When are two quadratic forms the same?
 answer: >-
-  If a change of coordinates carries one into the other. If two is not zero, every form on a space of finite dimension becomes a sum of squares with coefficients, but the coefficients depend on the way that one takes. What remains depends on the numbers. Over the real numbers it is how many coefficients are positive, negative and zero. Over a finite field with an odd number of elements, for a form without a zero coefficient, it is the dimension and whether the product of the coefficients is a square.
+  If a change of coordinates carries one into the other. If two is not zero, every form on a space of finite dimension becomes a sum of squares with coefficients, but the coefficients depend on the way that one takes. What remains depends on the numbers. Over the real numbers it is how many coefficients are positive, negative and zero. Over a finite field with an odd number of elements, for a form that has no zero coefficient once it is diagonal, it is the dimension and whether the product of the coefficients is a square.
 belongs: >-
   A reading belongs if it compares forms under all invertible changes of coordinates. If only changes that keep lengths are allowed, the question belongs to *Which operators have perpendicular eigenvectors?* What is left when parts are cancelled belongs to *What remains of a form when its trivial planes are removed?*, and forms over the rational numbers to *When does an equation of degree two have a rational solution?*
 readings:
@@ -12,7 +12,7 @@ readings:
     answer: >-
       Take one vector with a value that is not zero. The vectors perpendicular to it form a complement, and one goes on there. Such a vector exists as soon as the form is not zero, because the squares know all products: $4xy=(x+y)^2-(x-y)^2$. For this two must not be zero, and over the field with two elements the form $xy$ cannot be made diagonal in any way.
     opening: >-
-      You want to multiply large numbers and have only a table of squares. Is this enough? It is: $47\cdot53=50^2-3^2=2500-9$. The squares know all products. There were printed tables for this. Antoine Voisin's table of 1817 gives a quarter of each square, and a multiplication takes two lookups and a subtraction.
+      You want to multiply large numbers and have only a table of squares. Is this enough? It is: $47\cdot53=50^2-3^2=2500-9$. The squares know all products. There were printed tables for this. Antoine Voisin's table of 1817 gives the whole part of a quarter of each square. A multiplication takes two lookups and a subtraction, and the parts left out cancel, because the sum and the difference of two whole numbers are both even or both odd.
     able:
       - find the symmetric product that belongs to a quadratic form, and say where one divides by two
       - complete squares in several variables, also if no square is there to begin with
@@ -70,11 +70,11 @@ readings:
     question: What are the forms over a finite field?
     role: spine
     answer: >-
-      If the number of elements is odd, there are only two in each dimension from one on, among those without a zero coefficient. From two variables on such a form takes every value other than zero, so one can split off a square again and again, until one coefficient is left. This matters only up to squares. And a conic $ax^2+by^2=c$ with $a,b,c$ different from zero has almost as many points as the field has elements, one more or one less.
+      If the number of elements is odd, there are only two in each dimension from one on, among those that have no zero coefficient once they are diagonal. From two variables on such a form takes every value other than zero, so one can split off a square again and again, until one coefficient is left. This matters only up to squares. And a conic $ax^2+by^2=c$ with $a,b,c$ different from zero has almost as many points as the field has elements, one more or one less.
     opening: >-
       How many points has a circle? Take the numbers from $0$ to $6$ and calculate as on a clock with seven hours. Then $x^2+y^2=1$ has exactly $8$ solutions. With thirteen hours there are $12$, with $11$ hours $12$ again. If the number of hours is an odd prime, it is always one more or one less than this number. Who has counted so evenly?
     able:
-      - show that a form in two variables without a zero coefficient takes every value other than zero over a finite field with an odd number of elements, by comparing the sizes of two sets
+      - show that a form in two variables that has no zero coefficient once it is diagonal takes every value other than zero over a finite field with an odd number of elements, by comparing the sizes of two sets
       - bring a form over a finite field to its short list, and decide when two are the same
       - count the points of a conic with the lines through one of its points
       - say what is different for the real numbers

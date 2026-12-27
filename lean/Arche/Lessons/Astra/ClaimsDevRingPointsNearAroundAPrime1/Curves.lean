@@ -52,7 +52,7 @@ theorem certificate :
     (Ideal.span_singleton_prime v.ne_zero).mpr v,
     (Ideal.span_singleton_prime circle.ne_zero).mpr circle, ?_⟩
   intro x y f
-  simp [Ideal.span_singleton_le_iff_mem, RingHom.mem_ker, atPoint, horizontal, vertical, map_ofNat]
+  simp [RingHom.mem_ker, atPoint, horizontal, vertical]
 
 end
 end Arche.Lessons.Astra.ClaimsDevRingPointsNearAroundAPrime1.Curves

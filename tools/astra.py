@@ -61,6 +61,7 @@ KINDS = {"reading": "library/developments", "treatise": "library/treatises", "su
          "family": "library/drills/families", "story": "web/components/days/stories"}
 ORDER = ["reading", "treatise", "subject", "arc", "atlas", "page", "guide", "inquiry", "design", "drills", "family", "story", "atom"]
 ENDS = {"reading": "md", "treatise": "md", "subject": "md", "arc": "md", "atlas": "md", "page": "md", "guide": "md", "story": "tsx"}  # the others are YAML
+WRITTEN = re.compile(r"library/inquiries/[\w-]+/text\.md")  # an inquiry in chapters
 UNIT = re.compile(r"(reading|treatise|subject|arc|atlas|inquiry|design|page|guide|drills|family|story|atom):([A-Za-z0-9_][\w.-]*)")
 
 
@@ -99,7 +100,8 @@ class Tree:
             if stem == "README":
                 continue
             out += [f"{kind}:{stem}" for kind, place in KINDS.items() if folder == place and end == ENDS.get(kind, "yaml")]
-        return sorted(out)
+        out += [f"inquiry:{name}" for name in {p.split("/")[2] for p in self.files if WRITTEN.fullmatch(p)}]
+        return sorted(set(out))
 
     def parts(self, unit):
         """The files whose text the review is of."""
@@ -113,6 +115,8 @@ class Tree:
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
         elif kind == "story":
             own = [p for p in (f"{base}.tsx", f"{posixpath.dirname(KINDS[kind])}/pictures/{name}.tsx") if p in self.files]
+        elif kind == "inquiry":  # its assignments, and its chapters with the pieces, which say things too
+            own = [p for p in self.files if p == f"{base}.yaml" or p.startswith(f"{base}/") and p.endswith(("/text.md", ".js", ".css"))]
         elif kind in ("page", "guide"):
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:
@@ -139,7 +143,8 @@ class Tree:
         atoms = {self.atoms[w] for w in words if w in self.atoms}
         atoms |= {self.atoms[f"{w}.solution"] for w in words if f"{w}.solution" in self.atoms}
         lean = {p for p in re.findall(r"lean/Arche/[\w/]+\.lean", text) if p in self.files}
-        return sorted((atoms | lean | self.imported(unit)) - set(self.parts(unit)))
+        notes = {f"{KINDS['inquiry']}/{unit.partition(':')[2]}/notes.md"} & self.files.keys() if unit.startswith("inquiry:") else set()
+        return sorted((atoms | lean | notes | self.imported(unit)) - set(self.parts(unit)))
 
     def imported(self, unit):
         """What a story shows and computes with: the files that it imports, and those that they import."""

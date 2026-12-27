@@ -345,10 +345,11 @@ def again(claim, **more):
             "after": claim["comment"], **more}
 
 
-def by_hand(asked, claims):
+def by_hand(asked, claims, later=False):
+    """The first free piece that the plan names. With `later`, one of those that let the claims of pull requests go first."""
     busy = {c["name"] for c in claims if holds(c, claims)}
     for a in asked:
-        if a["name"] not in busy:
+        if a["name"] not in busy and bool(a.get("after")) == later:
             return {"name": a["name"], "kind": "certify", "units": [f"asked:{a['name']}"], "start": a["start"],
                     "asked": a}
     return None
@@ -376,6 +377,8 @@ def choose(kind, claims, library, todo, records):
     order = [kind] if kind else sorted(["certify", "review"], key=lately.count)
     for k in order:
         found = to_certify(library, claims) if k == "certify" else to_review(library, claims, records)
+        if k == "certify" and (not found or found["start"] not in {branch for _, branch, _, _ in library.pulls}):
+            found = by_hand(todo["asked"], claims, later=True) or found
         if found:
             return found
     return None

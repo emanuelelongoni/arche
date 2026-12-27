@@ -453,3 +453,14 @@ def test_the_queue_reads_every_page_of_open_pull_requests(monkeypatch):
 
     monkeypatch.setattr(w.astra, "gh", gh)
     assert [p["number"] for p in w.pulls_open()] == list(range(1, 107))
+
+
+def test_a_piece_can_let_the_claims_of_pull_requests_go_first(monkeypatch):
+    class Library:
+        pulls = [(7, "claude/raise", None, [])]
+    todo = {"asked": [{"name": "Later", "start": "claude/x", "after": "claims of pull requests"}]}
+    found = [{"name": "Open", "start": "claude/raise"}, {"name": "Merged", "start": "main"}, None]
+    monkeypatch.setattr(w, "to_certify", lambda library, claims: found.pop(0))
+    assert [w.choose("certify", [], Library, todo, None)["name"] for _ in range(3)] == ["Open", "Later", "Later"]
+    todo["asked"].append({"name": "Now", "start": "main"})
+    assert w.choose("certify", [], Library, todo, None)["name"] == "Now"

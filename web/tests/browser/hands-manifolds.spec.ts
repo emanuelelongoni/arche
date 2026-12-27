@@ -6,9 +6,9 @@ const plate = (page: Page, holds: string) => page.locator(".plate", { has: page.
 test("clocks on the tyre do not change what a round trip measures", async ({ page }) => {
   await open(page, "/read/dev.top.cohomology.universal.a-day-ahead");
   const table = plate(page, "svg.tyre").first();
-  const said = await table.locator(".big").innerText();
+  await expect(table.locator(".big")).toHaveText("1 + 1 + 0 = 2");
   await table.getByRole("button", { name: /^Town 3\./ }).first().click();
-  await expect(table.locator(".big")).toHaveText(said);
+  await expect(table.locator(".big")).toHaveText("1 + 2 − 1 = 2");
   await table.getByRole("button", { name: "around a field" }).click();
   await expect(table).toContainText("Around a field the sum is 0, whatever you do.");
 });

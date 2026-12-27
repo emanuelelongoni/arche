@@ -173,6 +173,32 @@ $$\begin{aligned} \tfrac d{dt}V(x(t)) &= x^{\mathsf T}(A^{\mathsf T}P + PA)x \\ 
 So the slope of $e^{t/c_2}V(x(t))$ is at most $0$, and $V(x(t)) \le e^{-t/c_2}V(x(0))$ for $t \ge 0$. As $|x(t)|^2 \le \frac1{c_1}V(x(t))$, the solution tends to $0$.
 :::
 
+## A number that pushes away
+
+So far everything died out. But one eigenvalue with a positive real part is enough, and nearly every start leaves.
+
+Put a rubber band round a book and throw it up, spinning about its axis of middle length. It spins quietly, then it suddenly turns over, and then it spins quietly again. No hand throws exactly about the axis. Let $x$ be the small part of the spin that is about the short axis. [In the first approximation][^euler]
+
+$$x'' = \lambda^2x \qquad\text{with a number } \lambda > 0 .$$
+
+With $y = \frac1\lambda x'$ this is $x' = \lambda y$, $y' = \lambda x$. The matrix has the eigenvalues $\lambda$ and $-\lambda$.
+
+[^euler]: This comes from Euler's equations for a body on which nothing pulls. If the moments of inertia about the long, the middle and the short axis are $I_1 < I_2 < I_3$ and the book spins at the rate $\omega$, then $\lambda^2 = \omega^2\frac{(I_2 - I_1)(I_3 - I_2)}{I_1I_3}$. About the long or the short axis the right side has a minus sign: there the tilt only sways.
+
+:::pause
+Which starts of this law tend to $0$? And let all others begin ten times nearer to $0$, in the same direction. How much longer do they need until $|x + y|$ has a given size, larger than it had at the beginning?
++++
+Add and subtract the two equations. With $u = x + y$ and $v = x - y$ they say $u' = \lambda u$ and $v' = -\lambda v$, so
+
+$$u = e^{\lambda t}u(0), \qquad v = e^{-\lambda t}v(0) .$$
+
+A solution tends to $0$ for $t \to \infty$ exactly if $u(0) = 0$. This is one line in the plane, and a throw that meets it exactly would be a miracle. If $u(0) \ne 0$ is made ten times smaller, $e^{\lambda t}$ has to be ten times larger. This takes the time $\frac{\ln 10}\lambda$ more, *whatever the size was before*.
+:::
+
+So the book does not wait ten times as long if it is thrown ten times better. It waits a fixed time longer, very nearly. When the tilt is large, the linear law says nothing any more, and the true one brings the book back to the axis, the other way round.
+
+::live ana-ode/spinning-book
+
 ## What to take with you
 
 :::pause
@@ -182,6 +208,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are not perpendicular. If they are nearly parallel, it can be large.
 - If every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution other than $0$.
 - This form can be found from linear equations, and it also proves the decay for laws that are only nearly linear, near the point of rest.
+- If a real eigenvalue $\lambda$ is positive, a small error along its eigenvector grows like $e^{\lambda t}$. Ten times more care at the beginning gains only the time $\frac{\ln 10}\lambda$.
 :::
 
 ## Problems

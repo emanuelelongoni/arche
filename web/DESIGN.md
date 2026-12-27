@@ -18,6 +18,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/techniques` | The techniques that serve in every subject, by what one wants to do. What one sees stands on the left, the name on the right, since a reader comes with the first. |
 | `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
+| `/lab`, `/lab/<name>` | The labs, and one lab: say what you expect, measure, predict what nobody measured, and only then read why. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
@@ -172,6 +173,16 @@ Before each proof stands what one needs to follow it, beyond what the statement 
 An atom that much rests on has a page that teaches, written in [library/pages](../library/pages/README.md) (`lib/pages.ts`). It is set as a reading, with drills, notes and pictures in the margin, and its neighbours are listed by kind, each with a word on how far the likeness goes. What the library lists stands below it, without what the page has named already.
 
 Elsewhere the neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the reading one came from.
+
+## The labs
+
+A lab has a place of its own at `/lab/<name>`, and its bench also stands in the readings that treat its law (`::live`). Both show one component: what differs is that the reading answers each measurement at once, while the lab holds the reason back until the reader has predicted. The physics stands in `lib/lab` without any drawing, so that it can be tested against the exact solution.
+
+A lab does not look like the pages on mathematics. The first one, the book that turns over, takes its form from Harold Edgerton's stroboscopic photographs: one dark plate, the thing repeated on it, one red point to follow. Its letters are Archivo and IBM Plex Mono, and its waits stand on semi-logarithmic paper, on which such a law is a straight line. All of this is in `components/lab/lab.css`. The header is the site's, in the colours of the lab.
+
+- **The notebook deletes nothing.** A reading that is crossed out stays legible.
+- **What is calculated is not called an experiment.** The lab says that only a real throw tests nature, and how to make one.
+- What a reader expected and measured is kept in their browser (`lib/lab/kept.ts`). It does not travel with the account yet, nor with the copy from the desk; the written answer does both.
 
 ## Writing
 

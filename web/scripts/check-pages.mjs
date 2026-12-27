@@ -61,7 +61,7 @@ const wrong = {
   undefined: />undefined<|\bNaN\b/,
 };
 const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
-const queue = ["/", "/library", "/plan", ...trees, ...treatises, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
+const queue = ["/", "/library", "/plan", "/lab", "/lab/spinning-book", ...trees, ...treatises, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();

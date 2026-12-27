@@ -2,6 +2,7 @@
 // it can be read at once; store.ts joins it to the reader's records, and so to their account.
 import { drawer, reader, type Reader } from "./reader.ts";
 import { DOOR, TRAIL } from "./trail.ts";
+import { labsAt } from "../lab/kept.ts";
 
 const STORE = "arche-drills";
 const NEXT = "arche-next";
@@ -85,5 +86,6 @@ export const forget = (r: Reader | null) => {
   localStorage.removeItem(saidAt(r));
   localStorage.removeItem(drawer(TRAIL, r));
   localStorage.removeItem(drawer(DOOR, r));
+  localStorage.removeItem(labsAt(r));
   window.dispatchEvent(new Event(DONE));
 };

@@ -18,7 +18,7 @@ Which sequences converge to which points and which maps are continuous, but not 
 
 1. **What is left of distance when only the open sets are kept?** **Exists:** `dev.top.limits.continuity.open-sets-only`. 3 atoms.
    - *Answer:* Exactly what can be said by "contains some ball around the point": which sequences converge to which points, and which maps are continuous. Boundedness, completeness and the word Cauchy are lost. What remains of a space is the collection of its continuous maps to the space with two points of which one is open.
-   - *Opening:* Crow, taxi and king give the distance from $(0,0)$ to $(3,4)$ as 5, 7 and 4. They never agree on lengths, and always agree on whether a moving point comes to rest at a given place.
+   - *Opening:* Crow, taxi and king give the distance from $(0,0)$ to $(3,4)$ as 5, 7 and 4. They need not agree on lengths, but they always agree on which sequences of points converge to a given place.
    - *Afterwards the reader can* decide whether a set is open in a given space
    - *Afterwards the reader can* prove that continuity by $\varepsilon$ and $\delta$ is the same as open sets having open inverse images
    - *Afterwards the reader can* find two distances with the same open sets that disagree about a property, and conclude that open sets do not know it
@@ -27,9 +27,9 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): In a complete metric space that is not empty every contraction has exactly one fixed point. Open sets can see that a point is fixed and that a sequence converges to it. They cannot see completeness, or that a map is a contraction.
    - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Which sets of pairs of real numbers should be open? The projections must be continuous, and a map to the pairs must be continuous whenever both of its coordinates are. Exactly one topology meets both demands, the usual one of the plane.
 2. **What do maps to two points say?** *(tangent)* **Exists:** `dev.top.sierpinski.restore.two-point-maps`. 6 atoms.
-   - *Answer:* Everything the topology says. The continuous maps to the space with the open sets $\varnothing$, $\{1\}$ and the whole are the open sets, each once. If $\{0\}$ is declared open instead of $\{1\}$, the points sent to 1 form a closed set, and still nothing is lost. A continuously varying family of open sets can be read one point at a time.
-   - *Opening:* Someone has lost the list of open sets of a space, but still has the list of its continuous maps to two points. Can the first list be restored?
-   - *Afterwards the reader can* restore a topology from its continuous maps to two points
+   - *Answer:* Everything the topology says. The continuous maps to the space with the open sets $\varnothing$, $\{1\}$ and the whole are the open sets, each once. If $\{0\}$ is declared open instead of $\{1\}$, the points sent to 1 form a closed set, and still nothing is lost. If the maps to two points carry the topology of pointwise convergence, a family of open sets varies continuously exactly if, for each point, the parameters whose set contains it form an open set.
+   - *Opening:* Someone has lost the list of open sets of a space, but still has the list of its continuous maps to the space with two points of which one, and we know which, is open. Can the first list be restored?
+   - *Afterwards the reader can* restore a topology from its continuous maps to the space with two points of which one is open
    - *Afterwards the reader can* tell what changes when the other point is the open one
    - *Afterwards the reader can* find a map to two points that detects a given failure of continuity
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): The space with two points, and the bijection.
@@ -45,24 +45,24 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): The balls around $p$ with the radii $1, \frac12, \frac13, \dots$ decide which sequences converge to $p$. A distance says more: it also decides which sequences settle down, even if there is no point to which they converge.
    - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): Vectors span a space by their combinations, and a base gives all open sets by unions. A union may have infinitely many members, but a combination is a finite sum. So lists with a single $1$ do not span $(1, 1, 1, \dots)$.
 4. **What replaces sequences when sequences are not enough?** **Exists:** `dev.top.net.recover.stages`. 6 atoms.
-   - *Answer:* Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
-   - *Opening:* Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a common larger one, and that is enough to say "from some stage on".
-   - *Afterwards the reader can* check that a set of stages is directed, and say what fails without a common later stage
+   - *Answer:* Families indexed by a nonempty set of stages in which any two have a common upper bound. Such a net remembers which sets it finally stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
+   - *Opening:* Partial sums of a sum over an uncountable set begin with the empty sum, but no stage is the next one, and no sequence of stages gets beyond every other. Still any two finite parts lie in a common larger one, and that is enough to say "from some stage on".
+   - *Afterwards the reader can* check that a set of stages is directed, and say what fails without a common upper bound, or without any stage
    - *Afterwards the reader can* pass from a net to its filter and back
-   - *Afterwards the reader can* show that a sequence has subnets that are not subsequences
+   - *Afterwards the reader can* give a sequence with a subnet that is not a subsequence
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Convergence said with open sets only.
    - *Needs* [What do countable lists buy?](#opens): When sequences do suffice, so that one knows what is being repaired.
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): With a distance sequences are enough, and there the convergent sequences determine the open sets.
-   - *Leads to* [How does one recognise a subgroup?](groups.md#subgroups): That any two stages have a common later one is just what two subgroups lack. If neither contains the other, their union is no subgroup. In a family of subgroups where any two lie in a third, the union is one again.
+   - *Leads to* [How does one recognise a subgroup?](groups.md#subgroups): That any two stages have a common upper bound is just what two subgroups may lack. If neither contains the other, their union is no subgroup. In a nonempty family of subgroups where any two lie in a third, the union is one again.
 5. **When are there enough opens to tell points apart?** **Exists:** `dev.top.separation.compact.enough-opens`. 9 atoms.
-   - *Answer:* There is a ladder of answers. An open set may contain one of two points and not the other, or one may choose which, or the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. Points and closed sets, and two closed sets, can be asked about in the same way, and compactness lifts a space up the ladder.
-   - *Opening:* In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the sets that leave out finitely many as open sets, a sequence of different numbers converges to every number.
+   - *Answer:* There is a ladder of answers. An open set may contain one of two points and not the other, or one may choose which, or the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. A closed set and a point outside it, and two disjoint closed sets, can be asked about in the same way. These are higher steps only if single points are closed. A compact space in which any two points lie in disjoint open sets has them all.
+   - *Opening:* In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the empty set and the sets that leave out finitely many as open sets, a sequence of different numbers converges to every number.
    - *Afterwards the reader can* place a space on the ladder, and refute the next rung for it
-   - *Afterwards the reader can* separate a point from a compact set by choosing finitely many of many open sets
-   - *Afterwards the reader can* prove that compact Hausdorff spaces separate closed sets
+   - *Afterwards the reader can* separate, in a Hausdorff space, a compact set from a point outside it by choosing finitely many of many open sets
+   - *Afterwards the reader can* prove that compact Hausdorff spaces separate disjoint closed sets
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Spaces that no distance describes.
-   - *Helped by* [What replaces sequences when sequences are not enough?](#opens): Uniqueness of limits, said in full generality.
-   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): With a distance two points always have disjoint balls, so limits are unique without a further condition.
+   - *Helped by* [What replaces sequences when sequences are not enough?](#opens): In a Hausdorff space a net, or a proper filter, has at most one limit.
+   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): With a distance two different points always have disjoint balls around them, so limits are unique without a further condition.
 
 <a id="without-distance"></a>
 

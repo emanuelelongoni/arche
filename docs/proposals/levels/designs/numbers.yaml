@@ -116,8 +116,7 @@ readings:
     answer: >-
       A class of pairs. The pair $(2, 5)$ stands for the difference $2 - 5$, and $(3, 6)$ for the same one. Fractions are
       made in the same way from pairs of integers. The rules of calculation are chosen so that the old laws stay true,
-      and what has to be proved is that they do not depend on the pair. The rational numbers are the smallest number
-      system in which one can add, subtract, multiply, divide and compare.
+      and what has to be proved is that they do not depend on the pair. The rational numbers are the smallest ordered field: every field with an order that fits its sums and products contains exactly one copy of them.
     opening: >-
       Why is minus times minus plus? Nobody can show you minus two apples, let alone multiply them. But if $-1$ is
       only a name for "$0 - 1$, or $1 - 2$, or $2 - 3$", the answer is a calculation with the numbers that you count with.
@@ -162,7 +161,7 @@ readings:
     needs:
       numbers/pairs-as-numbers: The members of the sequences are rational numbers, and the laws of an ordered field are the same.
       maps/forget: A real number is a class of sequences of fractions. Two of them are related if their differences tend to $0$. Sums and products are defined with representatives, so one has to show that the result does not depend on them.
-      numbers/least: To find a fraction with denominator $k$ that is not above a given real number and at most $\frac1k$ away from it, take the first integer above $k$ times that number and divide the integer before it by $k$. The first one is a least element.
+      numbers/least: For an integer $k \ge 1$, to find a fraction with denominator $k$ that is not above a given real number and at most $\frac1k$ away from it, take the first integer above $k$ times that number and divide the integer before it by $k$. The first one is a least element, once an integer below them all is known and one counts from there.
     atoms: [nt.approx.root-two, ana.line.monotone, ana.line.equivalent-forms, set.numbers.reals-work]
     shows:
       terms: [ana.line.supremum, set.numbers.reals]

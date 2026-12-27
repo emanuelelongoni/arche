@@ -5,6 +5,7 @@ status: draft
 commission: the reading "can-few-products-show-matrix" of the inquiry "svd" in docs/proposals/levels (issue 1651)
 checks: dev.lin.svd.random.black-box/checks/
 mathematics: dev.lin.svd.random.black-box/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -102,9 +103,19 @@ $$E\bigl(\|A - PA\|_F^2\bigr) \le \Bigl(1 + \frac k{q - 1}\Bigr)\sum_{i>k}\sigma
 Here $\|M\|_F^2$ is the sum of the squares of the entries of $M$. For $q = k + 1$ the factor is $2$.
 :::
 
+:::aloud
+$\|M\|_F$ | the Frobenius norm of M
+$E(X)$ | the expected value of X, or: the mean of X
+$\Omega$ | capital omega
+:::
+
 The size of the matrix does not occur in the factor. *For a table with a million columns one needs no more questions than for a table with a hundred, if the singular values that are left out have the same sum of squares.*
 
 But we have asked $q$ questions more than $k$, and the random space can have up to $k + q$ dimensions. And the theorem speaks about an average. It does not say that every single choice is good.
+
+So try it many times.
+
+::live lin-svd/own-questions
 
 :::write whole-proof proof | Exactly the image
 Let $A$ be a real matrix of rank $k$, and let $\Omega$ be a matrix for which $A\Omega$ has rank $k$. Prove without looking back that the columns of $A\Omega$ span the image of $A$. Then show: if $Q$ is a matrix whose columns are an orthonormal basis of this space, then $A = Q(Q^{\mathsf T}A)$. How many numbers does one store, if $A$ has $m$ rows and $n$ columns?

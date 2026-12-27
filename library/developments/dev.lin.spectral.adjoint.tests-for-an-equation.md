@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-adjoint-operator" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.adjoint.tests-for-an-equation/checks/
 mathematics: dev.lin.spectral.adjoint.tests-for-an-equation/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -60,6 +61,11 @@ $$\langle Tv, w \rangle = \langle v, T^*w \rangle \qquad \text{for all } v, w \i
 It is linear, and it is called the *adjoint* of $T$. In an orthonormal basis its matrix is the conjugate transpose of the matrix of $T$. Moreover $(T^*)^* = T$ and $(ST)^* = T^*S^*$. An operator with $T^* = T$ is called *self-adjoint*, and one with $T^*T = TT^*$ is called *normal*.
 :::
 
+:::aloud
+$T^*$ | T star, or: the adjoint of T
+$(ST)^* = T^*S^*$ | S T, star, is T star S star
+:::
+
 The rules follow by moving. For the product, $\langle STv, w \rangle = \langle Tv, S^*w \rangle = \langle v, T^*S^*w \rangle$. If one conjugates the equation of the definition, one gets $\langle T^*w, v \rangle = \langle w, Tv \rangle$, and so $(T^*)^* = T$. And $T^*$ is linear, because $\langle v, T^*(cw + w') \rangle = \langle Tv, cw + w' \rangle = \langle v, cT^*w + T^*w' \rangle$ for all $v$. Now the matrix: the entry of $T$ in the row $i$ and the column $j$ is $\langle Te_j, e_i \rangle = \langle e_j, T^*e_i \rangle$. This is the conjugate of $\langle T^*e_i, e_j \rangle$, the entry of $T^*$ in the row $j$ and the column $i$.
 
 One can often find an adjoint without any matrix.
@@ -71,6 +77,10 @@ Integrate by parts: $\int_0^{2\pi} f'g\,dx = f(2\pi)g(2\pi) - f(0)g(0) - \int_0^
 :::
 
 ::drills adjoints
+
+Take an operator and two vectors of your own.
+
+::live lin-spectral/other-side show=move
 
 ## The tests
 
@@ -97,6 +107,12 @@ $$\ker T^* = (\operatorname{im} T)^\perp, \qquad \operatorname{im} T^* = (\ker T
 So $V = \operatorname{im} T \oplus \ker T^*$, and $T$ and $T^*$ have the same rank. The equation $Tv = b$ has a solution if and only if $b$ is perpendicular to every solution of $T^*w = 0$.
 :::
 
+:::aloud
+$\ker T^*$ | the kernel of T star
+$(\operatorname{im} T)^\perp$ | the image of T, perp
+$V = \operatorname{im} T \oplus \ker T^*$ | V is the direct sum of the image of T and the kernel of T star
+:::
+
 The first equation is the last question. Take perpendicular spaces on both sides: $\operatorname{im} T = (\ker T^*)^\perp$. So the tests are enough. The second equation is this one, with $T^*$ in the place of $T$.
 
 ::proofs read-twice
@@ -110,6 +126,10 @@ The second one sends exactly the multiples of $(1, 1, -1)$ to $0$. So there is o
 And the derivative: $Df = b$ has a solution in our space of functions exactly if $b$ is perpendicular to the kernel of $D^* = -D$. This kernel consists of the constants. So the test is $\int_0^{2\pi} b(x)\,dx = 0$. *In finite dimension, what an operator forgets and what it misses have the same size:* $T$ and $T^*$ have the same rank, so their kernels have the same dimension. The ten equations of your guess have three independent tests.
 
 ::drills tests
+
+Now three equations of your own, with all their tests.
+
+::live lin-spectral/own-test
 
 ## Without an adjoint
 

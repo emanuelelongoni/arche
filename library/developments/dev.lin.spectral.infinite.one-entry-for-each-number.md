@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-remains-when-dimension-infinite" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.infinite.one-entry-for-each-number/checks/
 mathematics: dev.lin.spectral.infinite.one-entry-for-each-number/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -30,11 +31,20 @@ Let $f$ be continuous with $\int_0^1 f^2\,dt = 1$. Show that $\int_0^1 t f^2\,dt
 The difference is $\int_0^1 (1 - t)f^2\,dt$. The function under the integral is nowhere negative and not always $0$, so the difference is larger than $0$. But if $f$ is $0$ except on a short interval at the end, from $1 - \varepsilon$ to $1$, then $\int_0^1 tf^2\,dt \ge 1 - \varepsilon$. So one comes as near to $1$ as one likes, and never reaches it.
 :::
 
+Try it with a function of your own.
+
+::live lin-spectral/near-one show=largest
+
 In finite dimension every sequence of unit vectors has a *subsequence*, infinitely many of its members in their order, that tends to a unit vector. This is why a largest value is reached. Here it fails, and for endless lists too: let $e_n$ be the list with $1$ at the place $n$ and $0$ elsewhere. If one measures as in finite dimension, any two of these lists have the distance $\sqrt{1^2 + 1^2}$, so no subsequence tends to anything.
 
 So one must ask of every proof where it used the dimension, and what can take its place. The first answer is a space without gaps.
 
 A *Hilbert space* is a vector space over $K = \mathbb{R}$ or $\mathbb{C}$ with an inner product, in which every [Cauchy sequence][^cauchy] has a limit. Every inner product space of finite dimension is one. The most important other one is $\ell^2$. It consists of all lists $x = (x_0, x_1, x_2, \dots)$ for which $\sum |x_i|^2$ is finite, with $\langle x, y \rangle = \sum x_i\overline{y_i}$. For functions on an interval there is [$L^2$][^l2].
+
+:::aloud
+$\ell^2$ | little l two
+$L^2$ | L two
+:::
 
 [^cauchy]: A sequence whose members come as near to each other as one likes, if one goes far enough. See [What can be said with distances alone?](/read/dev.ana.near.limits.distances-alone)
 
@@ -152,6 +162,8 @@ The formula follows in the same way: if one subtracts from $x$ its shadow on the
 ## What takes the place of an eigenvector?
 
 Multiplication by $t$ is not compact. But it is not without a trace of eigenvectors. For every $\lambda$ between $0$ and $1$ take a function that is $0$ outside a short interval around $\lambda$, with $\int |f|^2 = 1$. If the interval has the length $\varepsilon$, then $\|Tf - \lambda f\| \le \varepsilon$. So $f$ is *almost* an eigenvector, and one can come as near as one likes. For a bounded self-adjoint operator the numbers for which this is possible form the *spectrum*. In finite dimension it is the set of the eigenvalues. Here it is the interval from $0$ to $1$: if $\lambda$ has the distance $\delta > 0$ from it, then $\|Tf - \lambda f\| \ge \delta\|f\|$. The spectral theorem for all bounded self-adjoint operators says that each of them is, seen in the right way, a multiplication by a function. This is where the word "spectrum" meets [the light of a glowing gas][^star].
+
+::live lin-spectral/near-one show=almost
 
 [^star]: In quantum mechanics the energy of an atom is a self-adjoint operator. (It is not bounded, and needs a wider definition.) The single lines in the light of hydrogen belong to differences of its eigenvalues. The electrons that have left the atom can have any positive energy, and these energies are spectrum without eigenvalues.
 

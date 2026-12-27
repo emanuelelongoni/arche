@@ -1,0 +1,14 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Terms in order of size
+  ask: 'How does one get from the singular value decomposition of $A$ to a matrix of rank at most $k$ that is near to $A$, and how large is the error?'
+  say: '$A$ is the sum of the terms $\sigma_iu_iv_i^{\mathsf T}$, each a product of a column and a row, in order of size. Keep the first $k$ and leave out
+    the rest. The error, measured by the norm, is $\sigma_{k+1}$, or $0$ if there is no such term.'
+- part: Could one be cleverer?
+  ask: 'Why does no matrix $B$ of rank at most $k$ come nearer to $A$ than $\sigma_{k+1}$?'
+  say: 'If $k$ is smaller than the numbers of rows and columns, the kernel of $B$ is so large that it shares a vector $w$ of length $1$ with the span of
+    $v_1, \dots, v_{k+1}$. There $(A - B)w = Aw$, and $A$ stretches $w$ at least by $\sigma_{k+1}$. Otherwise there is nothing to show, because $\sigma_{k+1}
+    = 0$.'
+- part: Nearly without an inverse
+  ask: 'How far is an invertible matrix of size $n \ge 1$ from the nearest one without an inverse, and why does the determinant not tell?'
+  say: 'The distance is the smallest singular value $\sigma_n$. The absolute value of the determinant is the product of all singular values. It can be tiny
+    although none of them is, as for $\frac1{10}I$ of size $100$, and it can be $1$ although the smallest is tiny.'

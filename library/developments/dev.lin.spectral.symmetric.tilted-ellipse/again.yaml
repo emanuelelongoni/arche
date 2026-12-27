@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The longest and the shortest way
+  ask: 'Why are the axes of the curve $\langle Av, v \rangle = 9$ perpendicular to each other, if $A$ is a real symmetric matrix and the curve is an ellipse?'
+  say: 'The axes are lines of eigenvectors of $A$. Since $\langle Av, w \rangle = \langle v, Aw \rangle$, eigenvectors for two different eigenvalues have
+    the product $0$: calculate $\langle Av, w \rangle$ in both ways. If the two eigenvalues are equal, the curve is a circle, and any two perpendicular
+    lines will do.'
+- part: One is enough
+  ask: 'How does one get from one eigenvector of a self-adjoint operator to an orthonormal basis of eigenvectors, and where does the first one come from?'
+  say: 'The operator maps the vectors perpendicular to the eigenvector to such vectors, and there it is self-adjoint again. So in finite dimension one goes
+    on until nothing is left. The first one stands where $\langle Tv, v \rangle$ is largest on the unit vectors, if the space is not $\{0\}$: there one
+    can gain nothing by moving a little.'
+- part: A sum of shadows
+  ask: 'How does one calculate $p(T)$ for a polynomial $p$ and a self-adjoint operator $T$ in finite dimension?'
+  say: 'Write $T = \lambda_1P_1 + \dots + \lambda_rP_r$ with its different eigenvalues and the orthogonal projections onto their eigenspaces. Then $p(T)
+    = p(\lambda_1)P_1 + \dots + p(\lambda_r)P_r$, because $P_i^2 = P_i$ and $P_iP_j = 0$ for $i \ne j$.'
+- part: Symmetric matrices over the complex numbers
+  ask: 'Has every complex matrix with $A^{\mathsf T} = A$ a basis of eigenvectors?'
+  say: 'No. The square of $\begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix}$ is $0$, but the matrix is not. Over $\mathbb{C}$ one needs the conjugate transpose:
+    in finite dimension the matrices with $A^* = A$ have an orthonormal basis of eigenvectors.'

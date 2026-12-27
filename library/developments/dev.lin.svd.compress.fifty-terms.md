@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-well-can-matrix-compressed" of the inquiry "svd" in docs/proposals/levels (issue 1651)
 checks: dev.lin.svd.compress.fifty-terms/checks/
 mathematics: dev.lin.svd.compress.fifty-terms/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,11 @@ $$A = \sigma_1u_1v_1^{\mathsf T} + \cdots + \sigma_pu_pv_p^{\mathsf T} .$$
 
 *This is a sum of products, and it is ordered by size.* What is more natural than to keep the first $k$ terms and leave out the rest? Call this sum $A_k$. Its rank is at most $k$. For $k \ge p$ nothing is left out, and we put $A_k = A$. We also put $\sigma_i = 0$ for $i > p$.
 
+:::aloud
+$A_k$ | A k
+$u_1v_1^{\mathsf T}$ | u one, v one transposed
+:::
+
 :::pause
 How large is the error? Measure a matrix $M$ by its norm $\|M\|$, the greatest length of $Mv$ for vectors $v$ of length $1$. What is $\|A - A_k\|$?
 +++
@@ -35,6 +41,10 @@ For $k < p$ the error is $A - A_k = \sigma_{k+1}u_{k+1}v_{k+1}^{\mathsf T} + \cd
 :::
 
 [So one reads the error from the list of singular values.][^bars] If they fall quickly, a few terms are enough.
+
+Paint a small picture of your own. It is a table of zeros and ones.
+
+::live lin-svd/own-picture
 
 [^bars]: ![bars]
   Singular values in order of size. If one keeps the first three, the error is the fourth.

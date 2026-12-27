@@ -8,6 +8,10 @@ import { clock, column, mod, reach } from "../../components/study/hands/lin-det/
 import { send } from "../../components/study/hands/lin-det/areas.ts";
 import { direction, meet, mod as clockMod, points, squares, start } from "../../components/study/hands/lin-forms/conic.ts";
 import { across, corners, diagonal, disc, full, pair, signs, square, value3, witness, type Sym3 } from "../../components/study/hands/lin-forms/quadratic.ts";
+import { after, axes, axisOf, below, flip as flipped, normal as normalMatrix, put as put3, root, tent, through as throughSym, times as matrixTimes, triangles, turn as turnAbout, turned, wide } from "../../components/study/hands/lin-spectral/plane2.ts";
+import { system } from "../../components/study/hands/lin-spectral/tests3.ts";
+import { eigen, send as sendBy, singular, unit } from "../../components/study/hands/lin-svd/plane.ts";
+import { apart, guess, keep, normal as normalNumbers, polar, terms } from "../../components/study/hands/lin-svd/table.ts";
 import { LONG, along, apply, best, by, cost, det, dot, mean, num, perp, split, tests, type Gram } from "../../components/study/hands/lin-nearest/right.ts";
 
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -211,4 +215,121 @@ test("the best line has two right angles and the least sum of squares", () => {
     const by = upTo(n).reduce((s, i) => s + ((-1 + (2 * i + 1) / n) ** 2 - a - b * (-1 + (2 * i + 1) / n)) ** 2, 0) / n;
     assert.ok(Math.abs(by - mean(a, b)) < 1e-6);
   }
+});
+
+const close = (a: number, b: number, e = 1e-8) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+const maps = four.map(([a, b, c, d]) => ({ a, b, c, d }));
+
+test("turned bases, triangles, normal matrices", () => {
+  for (const m of maps) {
+    const t = triangles(m);
+    if (t) {
+      assert.equal(t.length === 0, eigen(m).length === 0);
+      for (const x of t) close(turned(m, x).c, 0);
+    }
+    for (const x of [17, 100]) {
+      const b = turned(m, x);
+      close(b.b - b.c, m.b - m.c);
+      close(b.a + b.d, m.a + m.d);
+    }
+    // Normal means equal lengths for all v, and three directions decide this for size two.
+    const same = ([[1, 0], [0, 1], [1, 1]] as P2[]).every((v) => Math.abs(Math.hypot(...sendBy(m, v)) - Math.hypot(...sendBy(flipped(m), v))) < 1e-9);
+    assert.equal(normalMatrix(m), same);
+    assert.equal(normalMatrix(m), m.b === m.c || (m.a === m.d && m.b === -m.c));
+  }
+});
+
+test("axes, roots, polynomials and order of symmetric matrices", () => {
+  const syms = forms.map(([a, b, c]) => ({ a, b, c }));
+  for (const s of syms) {
+    const { big, small, at } = axes(s);
+    const v = sendBy(wide(s), unit(at));
+    close(v[0], big * unit(at)[0]);
+    close(v[1], big * unit(at)[1]);
+    close(big * small, s.a * s.c - s.b * s.b);
+    const sq = matrixTimes(wide(s), wide(s));
+    const p = throughSym(s, (x) => x * x);
+    close(p.a, sq.a);
+    close(p.b, sq.b);
+    close(p.c, sq.d);
+    if (small < 0) continue;
+    const r = root(s);
+    const rr = matrixTimes(wide(r), wide(r));
+    [rr.a - s.a, rr.b - s.b, rr.c - s.b, rr.d - s.c].forEach((x) => close(x, 0));
+    for (const t of syms) if (axes(t).small >= 0 && below(s, t)) assert.ok(axes({ a: root(t).a - r.a, b: root(t).b - r.b, c: root(t).c - r.c }).small > -1e-7);
+  }
+});
+
+test("two turns of the ball are one turn", () => {
+  for (const p of [0, 1, 2] as const)
+    for (const q of [0, 1, 2] as const)
+      for (const a of [-180, -75, 0, 90])
+        for (const b of [-90, 0, 45, 180]) {
+          const M = after(turnAbout(q, b), turnAbout(p, a));
+          const got = axisOf(M);
+          if (!got) {
+            M.forEach((r, i) => r.forEach((x, j) => close(x, i === j ? 1 : 0)));
+            continue;
+          }
+          put3(M, got.u).forEach((x, i) => close(x, got.u[i], 1e-6));
+          close(M[0][0] + M[1][1] + M[2][2], 1 + 2 * Math.cos((got.deg * Math.PI) / 180), 1e-6);
+          // Turning about u by the angle, by the formula of Rodrigues.
+          const [c, s] = unit(got.deg);
+          const v = [0.3, -0.5, 0.8];
+          const u = got.u;
+          const cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+          const uv = u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+          put3(M, v as [number, number, number]).forEach((x, i) => close(x, c * v[i] + s * cross[i] + (1 - c) * uv * u[i], 1e-6));
+        }
+  assert.deepEqual(axisOf(after(turnAbout(0, 90), turnAbout(2, 90)))!.u.map((x) => Math.round(x * Math.sqrt(3))), [1, -1, 1]);
+});
+
+test("all tests for three equations, and a tent under multiplication by t", () => {
+  for (const m of some(all(9, [-1, 0, 2]), 97) as number[][]) {
+    const A = [m.slice(0, 3), m.slice(3, 6), m.slice(6)];
+    for (const b of [[1, 0, 2], [0, 0, 0], [-1, 2, 1]]) {
+      const s = system(A, b);
+      assert.equal(s.tests.length, s.zero.length);
+      assert.equal(s.tests.length + s.rank, 3);
+      s.tests.forEach((w) => [0, 1, 2].forEach((j) => assert.equal(w.reduce((t, x, i) => t + x * A[i][j], 0) || 0, 0)));
+      assert.equal(!!s.x, s.tests.every((w) => w.reduce((t, x, i) => t + x * b[i], 0) === 0));
+      if (s.x) A.forEach((r, i) => close(r.reduce((t, a, j) => t + a * num(s.x![j]), 0), b[i]));
+    }
+  }
+  const [m, h, x] = [0.4, 0.25, 0.7];
+  const n = 40000;
+  const grid = upTo(n).map((i) => m - h + ((2 * i + 1) * h) / n);
+  const f2 = (t: number) => (1 - Math.abs(t - m) / h) / h;
+  const sum = (g: (t: number) => number) => grid.reduce((s, t) => s + g(t) * f2(t), 0) * ((2 * h) / n);
+  close(sum(() => 1), 1, 1e-6);
+  close(sum((t) => t), tent(m, h, x).mean, 1e-6);
+  close(Math.sqrt(sum((t) => (t - x) ** 2)), tent(m, h, x).off, 1e-6);
+});
+
+test("terms of a table, polar factors, and random questions", () => {
+  const A = upTo(6).map((i) => upTo(6).map((j) => ((i * 7 + j * j * 3) % 5) - 1));
+  const t = terms(A);
+  keep(t, 6).forEach((r, i) => r.forEach((x, j) => close(x, A[i][j])));
+  t.forEach((x, i) => assert.ok(!i || x.s <= t[i - 1].s));
+  for (const k of [1, 3]) close(keep(t, k).flatMap((r, i) => r.map((x, j) => (x - A[i][j]) ** 2)).reduce((x, y) => x + y), t.slice(k).reduce((s, x) => s + x.s ** 2, 0));
+  for (const m of maps) {
+    const { P, U } = polar(m);
+    const UP = matrixTimes(U, P);
+    (["a", "b", "c", "d"] as const).forEach((k) => close(UP[k], m[k]));
+    close(U.a * U.b + U.c * U.d, 0);
+    close(U.a ** 2 + U.c ** 2, 1);
+    assert.ok(axes({ a: P.a, b: P.b, c: P.d }).small > -1e-9);
+    const [s1, s2] = singular(m);
+    close(apart(m, U), (s1 - 1) ** 2 + (s2 - 1) ** 2);
+    for (const x of [0, 40, 170, 260]) for (const s of [1, -1]) assert.ok(apart(m, { a: unit(x)[0], b: -s * unit(x)[1], c: unit(x)[1], d: s * unit(x)[0] }) > (s1 - 1) ** 2 + (s2 - 1) ** 2 - 1e-9);
+  }
+  const sizes = [5, 4, 3, 1, 1, 1, 1, 1];
+  const mean = upTo(4000).reduce((s, i) => s + guess(sizes, 6, i + 1), 0) / 4000;
+  assert.ok(mean < (1 + 3 / 2) * 5 && mean > 2);
+  close(guess([5, 4, 3, 0, 0, 0], 3, 7), 0, 1e-8);
+  assert.ok(guess(sizes, 2, 5) >= 3 ** 2 + 5 - 1e-9);
+  const z = normalNumbers(3);
+  const l = upTo(20000).map(() => z());
+  close(l.reduce((s, x) => s + x, 0) / 20000, 0, 0.03);
+  close(l.reduce((s, x) => s + x * x, 0) / 20000, 1, 0.05);
 });

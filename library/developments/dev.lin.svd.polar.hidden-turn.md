@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-turning-stretching-told-apart" of the inquiry "svd" in docs/proposals/levels (issue 1651)
 checks: dev.lin.svd.polar.hidden-turn/checks/
 mathematics: dev.lin.svd.polar.hidden-turn/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -63,6 +64,10 @@ But $S$ does not move $(1, 0)$. Is this a contradiction? No. $P$ first moves $(1
 
 ::drills factors
 
+Take a map of your own apart, and see how much of the change of direction comes from each factor.
+
+::live lin-svd/own-polar show=steps
+
 ## The nearest map without stretching
 
 In this section all matrices are real. Suppose that a camera has measured how a stiff body was turned. The result is a matrix $A$. The true one keeps all lengths, but $A$ does not quite do so, because of small errors. Which matrix $Q$ with $Q^{\mathsf T}Q = 1$ should one take in its place? We allow reflections too.
@@ -86,6 +91,10 @@ When does equality hold? Multiplying out gives $\|\sigma_iu_i - Qv_i\|^2 = (\sig
 So the best $Q$ can be chosen for all $n$ directions at once. *The factor $U$ is a nearest map that keeps lengths, and the only one if $A$ is invertible.* As for a number $z \ne 0$: the point of the unit circle that is nearest to $z$ is $z/|z|$.
 
 ::drills nearest
+
+Look for the nearest map yourself.
+
+::live lin-svd/own-polar show=near
 
 :::write whole-proof proof | Two factors
 Let $A$ be an invertible real matrix. Prove without looking back that $A = UP$ with an orthogonal matrix $U$ and a symmetric matrix $P$ that has only positive eigenvalues, and that there is only one such pair. You may use the singular value decomposition, and that a positive matrix has only one positive root.

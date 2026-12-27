@@ -25,4 +25,4 @@ export const press = (f: () => void) => ({
 });
 
 /** A sentence in which *v* stands for a letter in italics. */
-export const say = (text: string) => text.split("*").map((t, i) => (i % 2 ? <i key={i}>{t}</i> : t));
+export const say = (text: string) => text.split("*").map((t, i) => (i % 2 ? <i key={i}>{t.replaceAll("\u2217", "*")}</i> : t.replaceAll("\u2217", "*")));

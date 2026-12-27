@@ -67,3 +67,48 @@ test("the best line is found by two right angles, and laid on demand", async ({ 
   await slider(plate(page), "The line at x = 0").press("ArrowUp");
   await expect(plate(page).locator(".big")).not.toContainText("no line does better");
 });
+
+test("three equations with their tests, and an operator and its adjoint", async ({ page }) => {
+  await open(page, at("spectral.adjoint.tests-for-an-equation"));
+  await expect(plate(page).locator(".big")).toContainText("= 7 =");
+  const p = plate(page, 1);
+  await expect(p.locator(".big")).toContainText("The test is passed");
+  await slider(p, "Right side of equation 3").press("ArrowRight");
+  await expect(p.locator(".big")).toContainText("There is no solution");
+  await take(p, "no test");
+  await expect(p.locator(".big")).toContainText("The solution is");
+});
+
+test("a turned basis falls into its triangle, and two turns of a ball find their axis", async ({ page }) => {
+  await open(page, at("spectral.normal.row-and-column"));
+  for (let i = 0; i < 15; i++) await slider(plate(page), "Turn the basis").press("ArrowRight");
+  await expect(plate(page).locator(".big")).toContainText("A triangle");
+  await open(page, at("spectral.orthogonal.two-turns"));
+  await expect(plate(page, 1).locator(".big")).toContainText("120°");
+});
+
+test("a picture is painted by hand and by key, and its terms are counted", async ({ page }) => {
+  await open(page, at("svd.compress.fifty-terms"));
+  const p = plate(page);
+  await take(p, "a diagonal");
+  await expect(p.locator(".pics__say")).toContainText("With 10 terms");
+  const cells = p.locator(".pic--own [data-cell]");
+  await cells.nth(0).focus();
+  await page.keyboard.press("Space");
+  await expect(p.locator(".pics__say")).toContainText("With 9 terms");
+  await page.keyboard.press("ArrowRight");
+  await expect(cells.nth(1)).toBeFocused();
+  await cells.nth(11).click();
+  await expect(p.locator(".pics__say")).toContainText("With 8 terms");
+});
+
+test("a map is taken apart in two steps, and the nearest cross is found", async ({ page }) => {
+  await open(page, at("svd.polar.hidden-turn"));
+  await expect(plate(page).locator(".big")).toContainText("26.57° to the right");
+  await take(plate(page), "with a reflection");
+  await expect(plate(page).locator(".big")).toContainText("a reflection");
+  await take(plate(page), "the shear");
+  const p = plate(page, 1);
+  for (let i = 0; i < 13; i++) await slider(p, "Turn the cross Q").press("ArrowLeft");
+  await expect(p.locator(".big")).toContainText("nothing is nearer");
+});

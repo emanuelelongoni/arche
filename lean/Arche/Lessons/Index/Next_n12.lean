@@ -50,6 +50,7 @@ import Arche.Lessons.Next.N12Entropy.SqueezedTwice
 import Arche.Lessons.Next.N12Entropy.Symmetric
 import Arche.Lessons.Next.N12Entropy.Telephone
 import Arche.Lessons.Next.N12Entropy.ThreeCards
+import Arche.Lessons.Next.N12Entropy.ThreeTimes
 import Arche.Lessons.Next.N12Fair.Ballot
 import Arche.Lessons.Next.N12Fair.Credit
 import Arche.Lessons.Next.N12Fair.DoubleOrLess

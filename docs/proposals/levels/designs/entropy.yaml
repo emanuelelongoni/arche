@@ -122,8 +122,8 @@ readings:
       The wrong turn: a typical message is a most likely one. A row with $900$ heads is $2^{317}$ times less likely than the row of heads, but there are about $2^{464}$ such rows. Typical is what the weight does, and not what a single
       row does. Defuse a trap: collect the most likely rows first until they have almost the whole weight. This set contains the row of heads, and it is still about as large as the set of typical rows, on the scale of exponents. For by
       part (b) no much smaller set would do. The proof that teaches most is prob.entropy.typical.proof: the logarithm turns the chance of a row into a sum, and the average of this sum settles. Part (b) is the sharp half. For the
-      thousand tosses, words of exactly $460$ bits can name rows with a weight of at most $0.46$, $500$ bits $0.89$, and $550$ bits $0.9986$ (calculated by computer, and not a consequence of the theorem, which speaks of the limit). Here
-      the number of bits is fixed, and a few messages are lost. Say clearly when you change the question: now no message may be lost, and the number of bits is an average. This is prob.entropy.blocks, with the coin in groups: $1$,
+      thousand tosses, words of exactly $460$, $500$ and $550$ bits can name rows with a weight of about $0.455$, $0.891$ and $0.9986$ at best (calculated by computer, and not a consequence of the theorem, which speaks of the limit).
+      Here the number of bits is fixed, and a few messages are lost. Say clearly when you change the question: now no message may be lost, and the number of bits is an average. This is prob.entropy.blocks, with the coin in groups: $1$,
       $0.645$, $0.533$ bits for each toss, against $H\approx0.469$. Do not say that these numbers fall steadily, since for longer groups they do not. That the entropy of a row is $nH$ is seen directly: the logarithm of a product is a
       sum, and its mean is $nH$. The picture shows the weight over $\frac1n\log_2\frac1{p(x)}$ for $n=10,100,1000$. It gathers at $H$, and the row of heads stands far to the left. Close with x.prob.entropy.written-three-times, where the
       letters are not independent.
@@ -151,7 +151,7 @@ readings:
     leaves:
       prob.codes.pinsker: If the relative entropy is small, every event has nearly the same chance under both distributions.
     leads:
-      rare/what-rare-event-look-like: How unlikely an event about the frequencies is, is decided by the frequencies in it that are cheapest. This is [[prob.entropy.sanov]], and the upper bound there adds up the chances of this page over all possible frequencies.
+      rare/what-rare-event-look-like: How unlikely an event about the frequencies is, is decided by the frequencies in it that are cheapest, if near them there are others that belong to the event together with everything around them. This is [[prob.entropy.sanov]], and the upper bound there adds up the chances of this page over all possible frequencies.
       entropy/what-is-already-known: Here the sender believed something wrong. What if the receiver already knows something true?
       statistics/when-evidence-count-against-hypothesis: For each letter $x$ note $\ln\frac{p(x)}{q(x)}$. If $p$ is true, the sum over $n$ letters has the mean $nD(p\,\|\,q)$. So on average the evidence for $p$ against $q$ grows by the same amount with each letter.
     note: >-
@@ -187,10 +187,10 @@ readings:
     note: >-
       The wrong turn: I must first find out where we differ, so I have to read out all $127$ boxes. It breaks with one sum. Write the numbers of my ticked boxes in binary and add them without carrying. You do the same, and add your
       result to mine. What comes out is the number of the box where we differ, or $0$. Begin with three boxes and two bits. Fewer than seven bits do not do for $127$ boxes, since for each of your lists $128$ lists of mine are possible.
-      The proof that teaches most is step 2 of prob.entropy.known-to-receiver.proof. The trick needs no chances. Say where they enter: if your list is any list with the same chance, and the $128$ possible differences are equally likely
-      too, then in each case I hesitate between $128$ equally likely lists, and seven bits is the entropy that is left. So define what is left to tell as the mean of the uncertainties in the single cases. Close with
-      x.prob.entropy.three-cards. There the sender does have to pay for not knowing, if nobody may ever err and there is only one round. Name as a question what happens for long rows with a small chance of an error, and do not answer
-      it.
+      The proof that teaches most is step 2 of prob.entropy.known-to-receiver.proof. The trick needs no chances. Say where they enter: if, whatever your list is, the $128$ possible differences are equally likely, then you always
+      hesitate between $128$ equally likely lists of mine, and seven bits is the entropy that is left. It is not enough that the differences are equally likely, they must also be independent of your list. So define what is left to tell
+      as the mean of the uncertainties in the single cases. Close with x.prob.entropy.three-cards. There the sender does have to pay for not knowing, if nobody may ever err and there is only one round. Name as a question what happens
+      for long rows with a small chance of an error, and do not answer it.
 
   - id: how-uncertainties-add
     question: Does more knowledge always leave less to learn?

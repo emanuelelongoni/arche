@@ -45,3 +45,13 @@ steps:
   title: The loaded coin
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/ThreeTimes.lean
+  declaration: Arche.Lessons.Next.N12Entropy.ThreeTimes.three_times
+  scope: All three parts, by the steps of the prose, for independent tosses on any probability space; such tosses
+    exist by the lemma tosses_exist. (a) Each digit has the entropy 1. (b) 2^m rows occur, with equal chances, the
+    entropy is m, and m is the least average length, attained by the code that writes each toss once. (c) A code
+    for the digits is the same as a code for the tosses, so the certified theorem prob.entropy.blocks gives mH ≤
+    L_m < mH+1 and L_m/(3m) → H/3 for the least average L_m; "about 0.469" and "about 0.156" mean an error below
+    0.0005. Each digit has the entropy H, and the digits are not independent, because the first two are equal. Digits
+    and tosses are numbered from 0, and prefix codes are for the rows that occur.

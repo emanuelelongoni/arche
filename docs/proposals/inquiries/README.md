@@ -4,9 +4,15 @@
 
 27 December 2026, Opus 5.6. The owner's main criticism of the experiments was that they are too brief. They asked for pilots several times as long, up to ten times, in style and substance between a treatise and a reading. They are the first two in `full/`. The owner's judgment, the same day: "Now, *this* is world-class." So they are the model for inquiries, and the owner chose to have many more written before the site gets a place for them.
 
-| Pilot | Question | Design | Words | Tasks | Pieces |
+| Inquiry | Question | Design | Words | Tasks | Pieces |
 |---|---|---|---|---|---|
 | One is left over | When does a number prove that a thing is there? | `fixed-points` | about 10,600 | 31 | 7 |
+| Nobody left over | When can everyone be matched? | `matching-c` | about 10,300 | 43 | 9 |
+| No draw | Which order can nobody avoid? | `ramsey` | about 10,900 | 30 | 8 |
+| Twice the same is nothing | What does a determinant measure? | `determinant` | about 11,000 | 31 | 8 |
+| Nothing between 0 and 1 | How does one prove that a number is not a fraction? | `irrational` | about 9,500 | 39 | 7 |
+| The sum of its parts | When is a thing as large as its parts together? | `measure` | about 11,000 | 35 | 8 |
+| The crossing | Can a list be complete? | `one-argument` | about 11,000 | 33 | 7 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 
 A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.

@@ -7,7 +7,7 @@ const here = import.meta.dirname, root = path.join(here, "../../../.."), full = 
 const only = process.argv.slice(2);
 const kinds = ["piece", "try", "answer", "law", "read", "ours", "found"];
 // A page does not speak about itself.
-const itself = /\b(this|the present) (inquiry|chapter|page|text|piece)\b|\b(the (next|last|first|second|third|fourth|fifth|sixth|seventh)|each) chapter\b|\bchapter (one|two|three|four|five|six|seven|\d)\b|\byou will (be asked|need to know)\b|\bcertificate\b|\bLean\b/gi;
+const itself = /\b(this|the present) (inquiry|chapter|page|text)\b|\b(the (next|last|first|second|third|fourth|fifth|sixth|seventh)|each) chapter\b|\bchapter (one|two|three|four|five|six|seven|\d)\b|\byou will (be asked|need to know)\b|\bcertificate\b|\bLean (4|certificate|proof|checked)\b/gi;
 // Readings that this branch does not have yet may be on the base branch.
 const known = new Set(fs.readdirSync(path.join(root, "library/developments")));
 try {

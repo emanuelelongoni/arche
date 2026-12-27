@@ -1,0 +1,15 @@
+:root{--part1:#7d5200;--part2:#1779a8;--part3:#c2411c;--part4:#5b4bb0;--part5:#eee6d8}
+.body>.piece--sixtyfour,.body>.piece--recut,.body>.piece--budget,.body>.piece--pattern,.body>.piece--steps{max-width:var(--page)}
+.wood{fill:#f3e9d6}.wood--1{fill:#ecdcbd}.wood--2{fill:#dfe9ee}.wood--3{fill:#cfdfe7}.shade{fill:#7d5200;opacity:.28}.wood--2~.shade,.wood--3~.shade{fill:#14506c}
+.edge{fill:none;stroke:var(--ink);stroke-width:.045;stroke-linejoin:round}.edge--thick{stroke-width:.09}.open{fill:var(--gold);stroke:var(--gold);stroke-width:.03}.twice{fill:#c2411c;stroke:#c2411c;stroke-width:.03}
+.pave{fill:none;stroke:#0f172030;stroke-width:.035}.pave--lean{stroke:var(--you);opacity:.45}
+.bit{stroke:#fff;stroke-width:.02}.bit--0{fill:#d9a441}.bit--1{fill:#7fb3cc}.bit--2{fill:#d98a6c}.bit--3{fill:#a99fd6}
+.piece--dots{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start}
+.piece--tile{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:10px 32px;align-items:end}.piece--tile .says,.piece--tile>.buttons{grid-column:1/-1;margin:.3em 0}.piece--tile .quiet{margin-top:0}
+.piece canvas.paper{touch-action:none;cursor:crosshair;border:1.5px solid var(--ink)}
+.stick{fill:#eee6d8}.bought{fill:var(--you);opacity:.62}.look{fill:none;stroke:var(--ink);stroke-width:2.5}.middle{stroke:var(--ink);stroke-width:2}.piece .small{font-size:17px;fill:var(--ink)}.piece .small--go{fill:#c2411c}
+.coin{border-radius:50%;width:46px;height:46px;padding:0;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}.pair canvas{border:0}.piece--pattern canvas{border:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:.4em 0}.key>span{display:flex;align-items:center;gap:8px}.key i{width:16px;height:16px;border-radius:50%}.c-a{background:var(--part1)}.c-am{background:var(--part2)}.c-b{background:var(--part3)}.c-bm{background:var(--part4)}
+@media(max-width:760px){.piece .says{min-height:4.4em}.piece--dots,.piece--tile{grid-template-columns:minmax(0,1fr)}.piece--tile>div:nth-of-type(1) canvas{max-width:50%}.piece--words .pair{grid-template-columns:minmax(0,1fr);max-width:340px;margin:auto}.piece .small{font-size:26px}}
+.piece--sixtyfour svg{overflow:visible}

@@ -51,5 +51,34 @@ export const press = (node, label, act) => {
     }
   });
 };
+/** A point that can be pulled, or moved with the arrow keys by `step`. `label` and `at` are functions. Call the `draw` of what comes back after each change. `to` gets its new place in the units of the picture and may refuse it. */
+export function grip(svg, { label, cls, step, at, to }) {
+  const g = S("g", { role: "group", tabindex: 0, class: `grip ${cls}` }, svg);
+  S("circle", { r: 34, class: "grip__far" }, g);
+  S("circle", { r: 13, class: "grip__dot" }, g);
+  g.draw = () => {
+    const [x, y] = at();
+    g.setAttribute("transform", `translate(${x} ${y})`);
+    g.setAttribute("aria-label", label());
+  };
+  const place = (e) => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    return [p.x, p.y];
+  };
+  g.addEventListener("pointerdown", (e) => {
+    g.setPointerCapture(e.pointerId);
+    g.classList.add("held");
+  });
+  g.addEventListener("pointermove", (e) => g.classList.contains("held") && to(place(e)));
+  for (const end of ["pointerup", "pointercancel"]) g.addEventListener(end, () => g.classList.remove("held"));
+  g.addEventListener("keydown", (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const [x, y] = at();
+    to([x + d[0] * step, y + d[1] * step]);
+  });
+  return g;
+}
 export const num = (x, d = 10) => (Math.abs(x) >= 1e6 ? x.toExponential(3) : x.toFixed(d)).replace("-", "−");
 export const group = (parent, at) => S("g", at, parent);

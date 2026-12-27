@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Both estimators in (b) are unbiased.  Each $X_i$ is uniformly distributed on $1,\ldots,N$, so $E(X_i)=\frac{N+1}2$. Expectations may be added, also for variables that are not independent.
 
-  *Step 3.* The improved estimator is $\frac{n+1}nM-1$.  Given $M=m$, all lists of different numbers whose largest entry is $m$ are equally likely. So $X_1=m$ with the chance $\frac1n$, and otherwise $X_1$ is uniform on $1,\ldots,m-1$ with the mean $\frac m2$. The mean of $X_1$ given $M=m$ is
+  *Step 3.* The improved estimator is $\frac{n+1}nM-1$.  For $n=1$ we have $X_1=M$, and nothing changes: the estimator is $2M-1$. Let $n\ge2$. Given $M=m$, all lists of different numbers whose largest entry is $m$ are equally likely. So $X_1=m$ with the chance $\frac1n$, and otherwise $X_1$ is uniform on $1,\ldots,m-1$ with the mean $\frac m2$. The mean of $X_1$ given $M=m$ is
   $$\frac1n\cdot m+\frac{n-1}n\cdot\frac m2=\frac{(n+1)m}{2n}.$$
   Take twice this number and subtract $1$. By [[prob.statistics.rao-blackwell]] the result is unbiased, and its mean square error is not larger than that of $2X_1-1$, for every $N$.
 

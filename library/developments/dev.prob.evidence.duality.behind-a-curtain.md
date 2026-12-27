@@ -23,14 +23,14 @@ Three quarters, or another number? And how sure would you be if you had heard $9
 
 ## The promise comes before the data
 
-The coins can fall in four ways, and they are equally likely:
+Call the number $\theta$. The coins can fall in four ways, and they are equally likely:
 
 | coins | you hear | your answer is |
 |---|---|---|
 | heads, tails | two different numbers | right |
 | tails, heads | two different numbers | right |
-| heads, heads | twice the number plus $1$ | right |
-| tails, tails | twice the number minus $1$ | wrong |
+| heads, heads | $\theta + 1$ and $\theta + 1$ | right |
+| tails, tails | $\theta - 1$ and $\theta - 1$ | wrong |
 
 So three quarters is correct as a statement about the method. But if you have heard $7$ and $9$, you are not three quarters sure. You are completely sure. And if you have heard $9$ and $9$, you know that the number is $8$ or $10$. Each of the two gives this pair with the chance $\frac14$, so the pair does not prefer one of them.
 
@@ -43,19 +43,19 @@ A model gives a law $P_\theta$ for the observation $X$ to each parameter $\theta
 $$P_\theta\left(\theta \in C(X)\right) \ge 1 - \alpha \quad \text{for all } \theta .$$
 :::
 
-Look at what is random here. The parameter $\theta$ is fixed. The *set* is random, since it depends on $X$. The condition has to hold for each $\theta$, because we do not know which one is true.
+Look at what is random here. The parameter $\theta$ is fixed. The *set* is random, since it depends on $X$. The condition has to hold for each $\theta$, because we do not know which one is true. (We always suppose that "$C(X)$ contains $\theta$" is an event of the model, so that it has a chance.)
 
 ## One table, two directions
 
-A box contains tickets with the numbers from $1$ to $N$, one of each. Four are drawn without putting any back, and the largest of them is $M = 30$. Which $N$ are still possible? Certainly $N \ge 30$. But also $N = 1000$ is possible, though it would be a strange accident.
+A box contains tickets with the numbers from $1$ to $N$, one of each. Four are drawn without putting any back, so that each set of four tickets is equally likely, and the largest of them is $M = 30$. Which $N$ are still possible? Certainly $N \ge 30$. But also $N = 1000$ is possible, though it would be a strange accident.
 
-We do it like a judge. For each $N$ we ask separately: would the largest ticket $30$ be too small for this box? We reject $N$ if a largest number of at most $30$ has a chance of $0.05$ or less, that is, if
+We do it like a judge. For each $N \ge 30$ we ask separately: would the largest ticket $30$ be too small for this box? We reject $N$ if a largest number of at most $30$ has a chance of $0.05$ or less, that is, if
 
 $$\frac{\binom{30}{4}}{\binom{N}{4}} \le 0.05 .$$
 
 For $N = 61$ the chance is $0.0525$, and for $N = 62$ it is $0.0491$. So the numbers from $30$ to $61$ are not rejected.
 
-Why does this list have the level $0.95$? [Draw a table][^table]. Each box $N$ is a row, and each possible largest ticket $m$ is a column. In the row of $N$ mark the values of $m$ for which $N$ is *not* rejected. By the construction the marked part of each row has at least the chance $0.95$, if this $N$ is true. Now read the same marks downwards. In the column of $30$ the marks stand in the rows from $30$ to $61$. This column is our list.
+Why does this list have the level $0.95$? [Draw a table][^table]. Each box $N$ is a row, and each possible largest ticket $m$ is a column. In the row of $N$ mark the values $m \le N$ for which $N$ is *not* rejected. The values that are left out are the smallest ones, up to some last value $r$. Together they have the chance $P(M \le r)$, and this is at most $0.05$, since $r$ itself is rejected. So the marked part of each row has at least the chance $0.95$, if this $N$ is true. Now read the same marks downwards. In the column of $30$ the marks stand in the rows from $30$ to $61$. This column is our list.
 
 [^table]: ![table]
   To the right the largest ticket, upwards the size of the box. The rows are tests, and the columns are confidence sets.
@@ -67,7 +67,7 @@ Exactly if the observed largest ticket lies in the marked part of the row $N$. F
 :::
 
 :::atom prob.evidence.duality | A confidence set is a list of the parameters that were not rejected
-For each parameter $\theta$ let $A_\theta$ be a set of observations with $P_\theta(X \in A_\theta) \ge 1 - \alpha$. Then $C(x) = \{\theta : x \in A_\theta\}$ is a confidence set of the level $1 - \alpha$. Every confidence set of this level comes from exactly one such family.
+For each parameter $\theta$ let $A_\theta$ be an event, a set of observations with $P_\theta(X \in A_\theta) \ge 1 - \alpha$. Then $C(x) = \{\theta : x \in A_\theta\}$ is a confidence set of the level $1 - \alpha$. Every confidence set of this level comes from exactly one such family.
 :::
 
 The whole proof is that $\theta \in C(x)$ and $x \in A_\theta$ are two ways to say the same thing. The step is small, but it is useful: *whoever can test each single parameter can also give a list.*
@@ -77,7 +77,7 @@ The whole proof is that $\theta \in C(x)$ and $x \in A_\theta$ are two ways to s
 :::pause no
 The largest ticket was $30$, and the list goes from $30$ to $61$. Does this mean that $N$ now lies between $30$ and $61$ with the chance $0.95$?
 +++
-It does not follow. It is the same mistake as saying "three quarters" after $7$ and $9$. The number $N$ is not random in this model. It lies in the list or not, and the model gives no chance for it. The chance $0.95$ belongs to the method: if one draws again and again, from whatever boxes, and makes the list each time, then in the long run at least about $95$ of $100$ lists contain the number of their box.
+It does not follow. It is the same mistake as saying "three quarters" after $7$ and $9$. The number $N$ is not random in this model. It lies in the list or not, and the model gives no chance for it. The promise of at least $0.95$ belongs to the method: if one draws again and again, independently and from whatever boxes, and makes the list each time, then in the long run at least about $95$ of $100$ lists contain the number of their box.
 :::
 
 The sentence about $N$ is not nonsense. One can make a model in which it has a meaning: somebody chooses the box at random, and one knows with which chances. Then there is a chance for $N$, given the draw. But it depends on how the box was chosen, and in general it is not $0.95$.
@@ -85,7 +85,7 @@ The sentence about $N$ is not nonsense. One can make a model in which it has a m
 How far the promise can be from the data is shown by a method that nobody would use.
 
 :::pause
-Throw a die with twenty faces, without looking at the tickets at all. If it shows $20$, say "no number at all". Otherwise say "some number". Is this a confidence set?
+Throw a fair die with twenty faces, without looking at the tickets at all. What the die shows now counts as part of the observation. If it shows $20$, say "no number at all". Otherwise say "some number". Is this a confidence set?
 +++
 Yes, and its level is exactly $0.95$. For each $N$ the set of all numbers contains $N$, and it is given in nineteen of twenty cases. If the die shows $20$, one knows that the answer is wrong. If it does not, one knows that it is right and says nothing.
 :::
@@ -106,7 +106,7 @@ Reject $\theta$ if a hundred lorries without damage have a chance of $0.05$ or l
 The chance is $(1 - \theta)^{100}$. It is larger than $0.05$ exactly for $\theta < 1 - 0.05^{1/100} \approx 0.0295$.
 :::
 
-There is [a rule for the head][^three]: *after $n$ trials without a failure, all chances from $\frac3n$ on are excluded* at the level $0.95$. If a treatment had no bad effect for $30$ patients, a chance of one in ten for a bad effect is just barely excluded, and one in twenty is not.
+There is [a rule for the head][^three]: *after $n$ independent trials with the same chance of a failure, and with no failure, all chances from $\frac3n$ on are excluded* at the level $0.95$. If a treatment had no bad effect for $30$ such patients, a chance of one in ten for a bad effect is just barely excluded, and one in twenty is not.
 
 [^three]: $(1-\theta)^n \le e^{-n\theta}$, and $e^{-3} < 0.05$. So for $\theta \ge \frac3n$ the row without a failure has a chance below $0.05$.
 
@@ -125,12 +125,12 @@ How likely is it that $m$ lies between the smallest and the largest of six obser
 [^six]: ![six]
   Each observation tosses a fair coin: left or right of the median. Only if all coins agree does the interval miss it.
 
-*From the smallest to the largest of six observations* is a confidence interval for the median with a level above $0.95$, for every continuous law. Here the level is exact, and one did not have to choose any model. The trick is the one that is behind most exact intervals: find something whose chance is the same for all parameters. Here it is the number of the observations below $m$.
+*From the smallest to the largest of six observations* is a confidence interval for the median with a level above $0.95$, for every continuous law. Here the level is exact, and one did not have to say which continuous law it is. That the observations are independent was needed: six copies of one observation would never have $m$ between them. The trick is the one that is behind most exact intervals: find something whose chance is the same for all parameters. Here it is the number of the observations below $m$.
 
 ::drills intervals
 
 :::write whole-proof proof | From p-values to a list
-For each parameter $\theta$ let $p_\theta$ be a function of the observation with values from $0$ to $1$ and with $P_\theta(p_\theta(X) \le u) \le u$ for $0 \le u \le 1$. Let $0 < \alpha < \beta < 1$. Prove without looking back:
+For each parameter $\theta$ let $p_\theta$ be a random variable, a measurable function of the observation, with values from $0$ to $1$ and with $P_\theta(p_\theta(X) \le u) \le u$ for $0 \le u \le 1$. Let $0 < \alpha < \beta < 1$. Prove without looking back:
 
 (a) $C_\alpha(x) = \{\theta : p_\theta(x) > \alpha\}$ is a confidence set of the level $1 - \alpha$.
 
@@ -142,7 +142,7 @@ For each parameter $\theta$ let $p_\theta$ be a function of the observation with
 +++
 (a) $\theta \notin C_\alpha(X)$ means $p_\theta(X) \le \alpha$. If $\theta$ is the parameter, this has at most the chance $\alpha$.
 
-(b) If $p_\theta(x) > \beta$, then $p_\theta(x) > \alpha$. Who promises more has to give a longer list, or at least not a shorter one.
+(b) If $p_\theta(x) > \beta$, then $p_\theta(x) > \alpha$. Who promises more, and uses the same $p_\theta$, gives a longer list, or at least not a shorter one.
 
 (c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. An empty list says that every law of the model would make the data surprising. Either something rare has happened, or the model is wrong.
 :::
@@ -156,10 +156,10 @@ This was your answer at the beginning:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The level is the chance of the method, for each parameter, before the data are seen.
+- The level is a promise of the method, before the data are seen: for each parameter the list contains it with at least this chance.
 - Test every parameter, and list those that are not rejected. The tests are the rows and the lists are the columns of one table.
 - After the data have come, the level is not the chance that the true parameter lies in the list.
-- If it never happened in $n$ trials, a chance of $\frac3n$ or more is excluded at the level $0.95$, and smaller ones may well be there.
+- If it never happened in $n$ independent trials with the same chance, a chance of $\frac3n$ or more is excluded at the level $0.95$, and smaller ones may well be there.
 :::
 
 ## Problems
@@ -171,7 +171,7 @@ The number is $\theta$, any real number, and you hear $\theta \pm 1$ twice, as i
 
 (b) Conclude that for each rule and each $\varepsilon > 0$ there is a $\theta$ for which the chance to be right is at most $\frac34 + \varepsilon$.
 
-(c) Somebody reports after each result how sure they are: "certain" if the results differ, and "one half" if they agree. Why is this a better report than "three quarters", although both are correct?
+(c) Now take again the rule of the opening. Somebody uses it and reports after each result how sure they are: "certain" if the results differ, and "one half" if they agree. Why is this a better report than "three quarters", although this rule is right with the chance $\frac34$?
 +++ hint
 If the result is $x$ twice, only $x - 1$ and $x + 1$ are possible. Your rule names at most one of them.
 +++
@@ -179,11 +179,11 @@ If the result is $x$ twice, only $x - 1$ and $x + 1$ are possible. Your rule nam
 
 (b) The cases with two different results contribute at most $\frac12$ for each $\theta$. So the sum of all the chances to be right is at most $\frac K2 + \frac{K+1}{4}$, and the average over the $K$ parameters is at most $\frac34 + \frac{1}{4K}$. At least one parameter is not above the average. Choose $K$ with $\frac{1}{4K} \le \varepsilon$.
 
-(c) Both numbers are the chance to be right, but the first is calculated for the cases that resemble the observed one. Whether the two results agree says nothing about $\theta$, since it has the chance $\frac12$ for each $\theta$. But it says how much the data are worth. So one loses nothing if one takes it as known, and the statement fits the data.
+(c) Each number is a chance that the rule of the opening is right. Over all cases it is $\frac34$. Given that the results differ it is $1$, and given that they agree it is $\frac12$, since heads twice and tails twice are equally likely and only the first makes the rule right. So the new report is calculated for the cases that resemble the observed one. Whether the two results agree says nothing about $\theta$, since it has the chance $\frac12$ for each $\theta$. But it says how much the data are worth. So one loses nothing if one takes it as known, and the statement fits the data. It is still a statement about the rule, for each $\theta$. It gives no chance to the number itself after one has heard $9$ and $9$.
 :::
 
 :::write shorter-interval proof | More observations, a shorter interval
-Let $X_1, \dots, X_n$ be independent with the same continuous law and the median $m$. Put them in order: $X_{(1)} < X_{(2)} < \dots < X_{(n)}$.
+Let $X_1, \dots, X_n$ be independent with the same continuous law and the median $m$, and let $n \ge 4$. Put them in order: $X_{(1)} < X_{(2)} < \dots < X_{(n)}$.
 
 (a) How likely is $X_{(2)} < m < X_{(n-1)}$?
 
@@ -193,7 +193,7 @@ Let $X_1, \dots, X_n$ be independent with the same continuous law and the median
 +++ hint
 Let $K$ be the number of observations below $m$. Which law does it have, and which values are allowed?
 +++
-(a) With the chance $1$ no observation is equal to $m$ and no two are equal. Let $K$ be the number of the observations below $m$. It is distributed like the number of heads in $n$ tosses of a fair coin. The condition says $2 \le K \le n - 2$. So for $n \ge 4$ the chance is $1 - 2 \cdot \frac{1 + n}{2^n}$.
+(a) With the chance $1$ no observation is equal to $m$ and no two are equal. Let $K$ be the number of the observations below $m$. It is distributed like the number of heads in $n$ tosses of a fair coin. The condition says $2 \le K \le n - 2$. So the chance is $1 - 2 \cdot \frac{1 + n}{2^n}$.
 
 (b) One needs $\frac{1+n}{2^{n-1}} \le 0.05$. For $n = 8$ it is $\frac{9}{128} \approx 0.07$, and for $n = 9$ it is $\frac{10}{256} \approx 0.04$. For larger $n$ it becomes smaller. So $n = 9$.
 
@@ -213,7 +213,7 @@ Let $X$ and $\Theta$ be any two sets, and mark some of the pairs $(x, \theta)$. 
 +++ hint
 For (c) use (b) twice. The two sets $X$ and $\Theta$ may exchange their roles.
 +++
-(a) $\{x\}'$ is the confidence set of $x$. And $D'$ is the set of the parameters that none of the observations rejects, so it is the intersection of their confidence sets. Its level is smaller in general: with two independent observations it is at least $(1-\alpha)^2$.
+(a) $\{x\}'$ is the confidence set of $x$. And $D'$ is the set of the parameters that none of the observations rejects, so it is the intersection of their confidence sets. Its level can be smaller: if each $\{x\}'$ comes from tests of the level $\alpha$, and two observations are independent, the intersection contains the true parameter with at least the chance $(1-\alpha)^2$.
 
 (b) If $x$ is marked with all of $T$, then also with all of the smaller set $S$. And each $\theta \in S$ is marked together with every $x \in S'$, by the definition of $S'$. This says $\theta \in S''$.
 

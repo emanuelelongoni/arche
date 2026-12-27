@@ -11,8 +11,7 @@ piles:
     marks: {purpose: invert-a-test, capability: apply, about: [prob.evidence.duality], needs: [], world: one or two tickets,
       load: 2, belief: The list ends where the observed value becomes the most likely one.}
     form: numbers
-    question: From a box with the tickets $1, \dots, N$ some are drawn without putting any back, and the largest is $5$.
-      As above, reject $N$ if a largest number of at most $5$ has a chance of $0.05$ or less. What is the largest $N$ that
+    question: From a box with the tickets $1, \dots, N$ some are drawn without putting any back, each set of tickets equally likely, and the largest is $5$. As above, reject $N \ge 5$ if a largest number of at most $5$ has a chance of $0.05$ or less. What is the largest $N$ that
       is not rejected?
     rows:
     - one ticket was drawn
@@ -111,7 +110,7 @@ piles:
     answer:
     - 2
     explanation: 'The level is a promise of the method for every true share. The first sentence gives a chance to one fixed
-      share. The second speaks of the persons and not of the share. The fourth speaks of a new estimate, and the level says nothing about where that will lie. And $40$ per cent is rejected at this level, but it is not impossible.'
+      share. The second speaks of the persons and not of the share. The fourth speaks of a new estimate, and the level says nothing about where that will lie. And the interval leaves out $40$ per cent, but the level alone does not make it impossible.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Poll.lean

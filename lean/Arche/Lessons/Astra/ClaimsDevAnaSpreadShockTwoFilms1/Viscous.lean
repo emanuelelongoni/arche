@@ -100,6 +100,7 @@ lemma d_energy {v : ℝ → ℝ} (hd : Differentiable ℝ v)
 
 lemma e0 {v : ℝ → ℝ} {l : Filter ℝ} (h : Tendsto v l (𝓝 0)) :
     Tendsto (energy v) l (𝓝 0) := by
+  unfold energy
   simpa using ((h.pow 3).div_const 6).sub ((h.pow 2).div_const 4)
 
 lemma e1 {v : ℝ → ℝ} {l : Filter ℝ} (h : Tendsto v l (𝓝 1)) :
@@ -125,15 +126,4 @@ theorem m7 (he : 0 < e) (s : ℝ) :
     (by filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx using hm hx)
   linarith
 
-#check integrableOn_Ioi_deriv_of_nonneg'
-#check integral_comp_neg
-#check integral_Ioi_of_hasDerivAt_of_nonneg'
-#check integral_Iic_add_Ioi
-#check integral_Iic_eq_integral_Iio
-#check integral_comp_neg_Ioi
-#check Real.integral_comp_neg_Ioi
-#check Real.integral_comp_neg_Iic
-#check integral_comp_neg_Iic
-#check integral_Ioi_comp_neg
-#check Real.integral_Ioi_comp_neg
 

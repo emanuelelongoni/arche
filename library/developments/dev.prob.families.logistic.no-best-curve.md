@@ -122,7 +122,7 @@ $$b = \ln\left(\frac{k_1}{n_1 - k_1} : \frac{k_0}{n_0 - k_0}\right) ,$$
 
 [^ratio]: See [Can one learn a chance from a sample with the wrong proportions?](/read/dev.prob.families.two-classes.half-are-ill) for why this number survives if the persons are chosen by their answer alone.
 
-What does one do in such a case? One can say honestly that the data give no upper bound for $b$. An interval that is open to one side is a good answer. Or one can bring in something else that one knows. If a slope of $47$ is absurd from the start, one can give large vectors a low weight beforehand, and maximise
+What does one do in a case like that of the medicine? One can say honestly that the data give no upper bound for $b$. An interval that is open to one side is a good answer. Or one can bring in something else that one knows. If a slope of $47$ is absurd from the start, one can give large vectors a low weight beforehand, and maximise
 
 $$L(\beta) - \kappa\,\|\beta\|^2$$
 

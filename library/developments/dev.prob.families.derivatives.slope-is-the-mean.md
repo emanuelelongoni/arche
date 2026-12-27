@@ -198,11 +198,11 @@ Give each permutation $g$ of $n$ things the weight $w^{c(g)}$, where $w > 0$ and
 +++ hint
 (a) How can one insert the thing number $n$ into a permutation of $n - 1$ things? (c) Differentiate for $\eta$, and remember that $w = e^\eta$.
 +++
-(a) By induction. For $n = 1$ the sum is $w$. A permutation of $n$ things comes from exactly one permutation of $n - 1$ things in one of two ways. Either $n$ is a new cycle of its own, which gives a factor $w$. Or it is inserted into a cycle directly after one of the $n - 1$ other things, which changes nothing in the number of cycles. So the sum is multiplied by $w + (n-1)$.
+(a) By induction. For $n = 0$ there is only the empty permutation. It has no cycle, so the sum is $1$, and this is the empty product. Let $n \ge 1$. A permutation of $n$ things comes from exactly one permutation of $n - 1$ things in one of two ways. Either $n$ is a new cycle of its own, which gives a factor $w$. Or it is inserted into a cycle directly after one of the $n - 1$ other things, which changes nothing in the number of cycles. So the sum is multiplied by $w + (n-1)$.
 
 (b) $w^{c(g)} = e^{c(g)\ln w}$. So $\eta = \ln w$, the summary is $c(g)$, and $A(\eta) = \sum_{j=0}^{n-1}\ln(e^\eta + j)$.
 
-(c) $A'(\eta) = \sum_{j=0}^{n-1}\frac{e^\eta}{e^\eta + j} = \sum_{j=0}^{n-1}\frac{w}{w+j}$. For $w = 1$ this is $1 + \frac12 + \dots + \frac1n$.
+(c) $A'(\eta) = \sum_{j=0}^{n-1}\frac{e^\eta}{e^\eta + j} = \sum_{j=0}^{n-1}\frac{w}{w+j}$. For $w = 1$ this is $1 + \frac12 + \dots + \frac1n$, and $0$ for $n = 0$.
 
 (d) $A''(\eta) = \sum_{j=0}^{n-1}\frac{jw}{(w+j)^2}$. Each term is the variance of a coin with the chance $\frac{w}{w+j}$. *Indeed the number of cycles has the same law as the number of heads if one tosses $n$ independent coins with these chances.* For let $Z(w)$ be the product in (a). The mean of $z^{c(g)}$ is $\frac{Z(wz)}{Z(w)} = \prod_{j=0}^{n-1}\frac{wz + j}{w + j}$ for each $z > 0$. The factor with $j$ is the mean of $z^x$ for one coin, where $x$ is $1$ with the chance $\frac{w}{w+j}$ and otherwise $0$. For independent coins these means are multiplied. So both laws give the same polynomial in $z$, and its coefficients are the chances.
 :::
@@ -224,5 +224,5 @@ Let $x$ run through finitely many real numbers. The *entropy* of a law $q$ is $-
 
 (c) For $0 < \varepsilon < 1$ the law $(1-\varepsilon)q + \varepsilon p$ has positive chances and the same mean, so by (b) its entropy is at most that of $p$. Let $\varepsilon$ go to $0$. Since $t\ln t$ is continuous, also at $0$, the same holds for $q$.
 
-For the die take the law $e^{\eta x - A}$ on $1, \dots, 6$ with the mean $4.5$. There is exactly one, since the mean is a strictly increasing function of $\eta$ with all values between $1$ and $6$. It has $\eta > 0$. *Among all laws on the six faces with the mean $4.5$ it has the greatest entropy, so in this sense it adds nothing to what is known.* For $\eta = 0$ all faces are equally likely. This is the law with the greatest entropy for the mean $3.5$, and even among all laws on the six faces. In physics $x$ is the energy of a state, and $-\eta$ is the inverse of the temperature, if the temperature is measured in units of energy.
+For the die take the law $e^{\eta x - A}$ on $1, \dots, 6$ with the mean $4.5$. There is exactly one, since the mean is a strictly increasing function of $\eta$ with all values between $1$ and $6$. It has $\eta > 0$. *If one takes the observed $4.5$ as the mean of the law, then this law has the greatest entropy among all laws on the six faces with this mean.* That the mean is $4.5$ is itself a supposition. The average of a fair die can also be $4.5$, but after very many throws this is very unlikely. For $\eta = 0$ all faces are equally likely. This is the law with the greatest entropy for the mean $3.5$, and even among all laws on the six faces. In physics $x$ is the energy of a state, and $-\eta$ is the inverse of the temperature, if the temperature is measured in units of energy.
 :::

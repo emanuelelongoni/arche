@@ -17,6 +17,9 @@ const GIVEN = [
 const [X, Y] = [(h: number) => 45 + h * 64, (c: number) => 270 - c * 210];
 const key = (all: Pupil[]) => all.map((p) => `${p.hours}${+p.passed}`).join();
 
+/** A number, with "about" where it is rounded. */
+const about = (x: number, places = 2) => `${Math.abs(x * 10 ** places - Math.round(x * 10 ** places)) < 1e-6 ? "" : "about "}${dec(x, places)}`;
+
 function Said({ all }: { all: Pupil[] }) {
   const a = answer(all);
   if (a.kind === "same")
@@ -32,7 +35,7 @@ function Said({ all }: { all: Pupil[] }) {
         <p className="big">No curve is the best.</p>
         <p>
           {a.on
-            ? `At ${dec(a.at, 0)} ${a.at === 1 ? "hour" : "hours"} there are both results, and elsewhere those with more hours ${a.up ? "passed" : "failed"} and those with fewer ${a.up ? "failed" : "passed"}. Let the curve keep the right height at ${dec(a.at, 0)} and become steeper. Then the product rises towards ${dec(a.most)} and never reaches it.`
+            ? `At ${dec(a.at, 0)} ${a.at === 1 ? "hour" : "hours"} there are both results, and elsewhere those with more hours ${a.up ? "passed" : "failed"} and those with fewer ${a.up ? "failed" : "passed"}. Let the curve keep the right height at ${dec(a.at, 0)} and become steeper. Then the product rises towards ${about(a.most)} and never reaches it.`
             : `All with more than ${dec(a.at, a.at % 1 ? 1 : 0)} hours ${a.up ? "passed" : "failed"}, and all with fewer ${a.up ? "failed" : "passed"}. The steeper the curve is there, the larger the product. It rises towards 1 and never reaches it.`}
         </p>
       </>
@@ -43,17 +46,17 @@ function Said({ all }: { all: Pupil[] }) {
       <>
         <p className="big">Many curves are the best.</p>
         <p>
-          All have learnt equally long. Every curve with the height {dec(sigma(a.a))} at {all[0].hours} {all[0].hours === 1 ? "hour" : "hours"} gives the greatest product, {dec(chance)}. The data say nothing about the slope.
+          All have learnt equally long. Every curve with the height {about(sigma(a.a))} at {all[0].hours} {all[0].hours === 1 ? "hour" : "hours"} gives the greatest product, {about(chance)}. The data say nothing about the slope.
         </p>
       </>
     );
   return (
     <>
       <p className="big">
-        One curve is the best, with <i>b</i> = {dec(a.b)}.
+        One curve is the best, with <i>b</i> {Math.abs(a.b) < 1e-9 ? "= 0" : `≈ ${dec(a.b)}`}.
       </p>
       <p>
-        It gives the {all.length} results together the chance {dec(chance, 3)}. The predicted chances {all.map((p) => dec(sigma(a.a + a.b * p.hours))).join(", ")} have the sum {all.filter((p) => p.passed).length}, the number of those who passed.
+        It gives the {all.length} results together a chance of {about(chance, 3)}. The predicted chances, rounded, are {all.map((p) => dec(sigma(a.a + a.b * p.hours))).join(", ")}. Before rounding they have the sum {all.filter((p) => p.passed).length}, the number of those who passed.
       </p>
     </>
   );
@@ -111,7 +114,7 @@ export default function OwnResults() {
             );
           })}
         </svg>
-        <Say tall={11.9} narrow={16.4}>
+        <Say tall={12.1} narrow={16.4}>
           <Said all={all} />
         </Say>
       </div>

@@ -26,15 +26,17 @@ export default function OwnLaw() {
   const average = sum / data.n;
   const [best, peak, mean] = [top(law, average), highest(law, average), law.mean(eta)];
   const X = (e: number) => 30 + ((e - law.from) / (law.to - law.from)) * 540;
-  const Y = (h: number) => 60 + (peak - h) * 130;
   const f = (e: number) => hill(law, average, e);
+  // Far below the top the picture is pressed together, so that the place where one stands stays in it.
+  const unit = Math.min(130, 247 / Math.max(peak - f(eta), 1e-9));
+  const Y = (h: number) => 60 + (peak - h) * unit;
   const go = (e: number) => walk(clamp(e, law.from, law.to));
   const steep = average - mean;
   const at = best !== null && Math.abs(eta - best) < 1e-9;
   const near = !at && Math.abs(steep) < 0.004;
-  const [x, y] = [X(eta), Y(Math.max(f(eta), peak - 1.9))];
+  const [x, y] = [X(eta), Y(f(eta))];
   // The tangent, as long as fits.
-  const tilt = -(steep * 130 * (law.to - law.from)) / 540;
+  const tilt = -(steep * unit * (law.to - law.from)) / 540;
   const half = 85 / Math.hypot(1, tilt);
   return (
     <>
@@ -57,9 +59,9 @@ export default function OwnLaw() {
           <text x={570} y={358} className="sym">
             η
           </text>
-          <path className="pb-line pb-line--pale" style={{ strokeWidth: 4 }} d={graph(f, law.from, law.to, X, Y, peak - 1.95, peak + 1, 200)} />
+          <path className="pb-line pb-line--pale" style={{ strokeWidth: 4 }} d={graph(f, law.from, law.to, X, Y, peak - 253 / unit, peak + 1, 200)} />
           {best === null && <path className="guide" d={`M30 ${Y(peak)}H570`} />}
-          {f(eta) >= peak - 1.9 && <path className="pb-line pb-line--other" d={`M${round(x - half)} ${round(y - half * tilt)}L${round(x + half)} ${round(y + half * tilt)}`} />}
+          <path className="pb-line pb-line--other" d={`M${round(x - half)} ${round(y - half * tilt)}L${round(x + half)} ${round(y + half * tilt)}`} />
           <Grip svg={svg} x={round(x)} y={round(y)} now={round(eta * 100) / 100} says={`eta ${dec(eta)}, mean ${dec(mean)}`} kind="a" label="Where you stand on the hill" move={(px) => go(law.from + ((px - 30) / 540) * (law.to - law.from))} nudge={(d) => go(eta + (d * (law.to - law.from)) / 60)} />
         </svg>
         <div>

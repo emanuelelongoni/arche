@@ -18,10 +18,10 @@ Let $v(\theta)$ be the unit vector in the direction $\theta$, and $w(\theta)$ th
 A quarter turn sends $v$ to $w$, and $w$ to $-v$. So $f(\theta + 90^\circ) = \langle Aw, -Av \rangle = -f(\theta)$. Either $f(\theta) = 0$, or $f$ changes its sign on the way. As $f$ is continuous, it is $0$ somewhere, because [a continuous function skips no value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran).
 :::
 
-So every linear map of the plane has two perpendicular directions whose [images are perpendicular too][^cross].
+So for every linear map of the plane there are two perpendicular unit vectors whose images have the inner product $0$. For an invertible map no image is $0$, so the two [image lines make a right angle too][^cross]. For other maps an image may be $0$, and we call it perpendicular to every vector.
 
 [^cross]: ![cross]
-  A circle and its image under a linear map. The cross with the two dots stays a cross. The images of its arms are the half axes of the ellipse.
+  A circle and its image under an invertible linear map. The cross with the two dots stays a cross. The images of its arms are the half axes of the ellipse.
 
 :::write guess line | Write your guess
 Which vector of the cross could one describe without speaking of angles? Look at the ellipse.
@@ -85,7 +85,7 @@ This number is called the *operator norm* $\|A\|$. Moreover, for $1 \le k \le p 
 
 To look for the longest image is a good proof and a poor recipe. How can one calculate the $\sigma_i$?
 
-The inner products $\langle Ax, Ay \rangle$ of the images determine their lengths and, for real vectors, their angles. Move one $A$ to the other side: $\langle Ax, Ay \rangle = \langle A^*Ax, y \rangle$, where $A^*$ is [the transposed matrix, with conjugate entries][^star]. *So the square matrix $A^*A$ knows all lengths and angles after the map.*
+The inner products $\langle Ax, Ay \rangle$ of the images determine the lengths of the images and, for real vectors, the angle between any two images that are not $0$. Move one $A$ to the other side: $\langle Ax, Ay \rangle = \langle A^*Ax, y \rangle$, where $A^*$ is [the transposed matrix, with conjugate entries][^star]. *So the square matrix $A^*A$ knows all lengths after the map, and for real vectors all angles between images that are not $0$.*
 
 [^star]: For real matrices it is the transpose: [What is the adjoint of an operator?](/read/dev.lin.spectral.adjoint.tests-for-an-equation)
 

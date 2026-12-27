@@ -33,10 +33,6 @@ $$\|x + U\| = \inf_{u \in U}\ \|x - u\| .$$
 
 [^norm]: [A norm](/read/dev.ana.near.unit-ball.no-dents) $\|x\|$, and the distance $\|x - y\|$.
 
-:::aloud
-$V/U$ | V modulo U
-:::
-
 This is the distance of $x$ from $U$. We write *inf*, the greatest lower bound, because we do not know whether there is a shortest vector. That will matter.
 
 For the house at $(1, 3)$ it depends on how one walks. Straight across, the shortest walk is $\sqrt5$. Along the grid the length of $(a, b)$ is $|a| + |b|$, and here it is best to get off at $(1, \tfrac12)$ and to go straight north, by $\tfrac52$. If one could walk in both directions at the same time, with the larger of $|a|$ and $|b|$ as length, $\tfrac53$ would be enough. (You can check all three in *One equation* below.)

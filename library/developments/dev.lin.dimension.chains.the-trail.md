@@ -33,6 +33,12 @@ $$y,\quad f(y),\quad f(f(y)),\quad \dots$$
 
 We write $f^n$ for $f$ applied $n$ times. The first point is missed by $f$. The second is reached by $f$, but can it be reached in two steps?
 
+:::aloud
+$f : X \to X$ | f from X to X
+$f(f(y))$ | f of f of y
+$f^n(y)$ | f to the n of y
+:::
+
 [^trail]: ![trail]
   The whole set, then what is reached in one step, in two steps, and so on. The missed point leaves a trail, with one point in each ring.
 
@@ -49,6 +55,11 @@ This says two things at once. The images
 $$X \supseteq f(X) \supseteq f^2(X) \supseteq \cdots$$
 
 become *strictly* smaller at each step, for ever. And the points of the trail are all different, since $f^n(y)$ lies in the image after $n$ steps, and all later points of the trail lie in the next one.
+
+:::aloud
+$X \supseteq f(X)$ | X contains f of X
+$f^{n+1}(X)$ | f to the n plus one of X
+:::
 
 > **The trail.** Let $f : X \to X$ be one-to-one, and let $y$ be a point that $f$ misses. For every $n \ge 0$ the point $f^n(y)$ lies in $f^n(X)$ and not in $f^{n+1}(X)$.
 
@@ -151,6 +162,12 @@ Follow the wrong again. Let $f : X \to X$ be onto, and suppose $f(a) = f(b)$ wit
 > **The trail backwards.** If $f : X \to X$ is onto and not one-to-one, then for each $n \ge 0$ there are two points that $f^n$ keeps apart and $f^{n+1}$ merges.
 
 So now something *grows* for ever: the list of the pairs that are merged after $n$ steps. For a homomorphism of groups $f^n$ merges $u$ and $v$ exactly when $uv^{-1}$ lies in the kernel of $f^n$. So here it is the kernels that grow, $\ker f \subset \ker f^2 \subset \cdots$. It is enough to forbid that these kernels grow for ever. One way is to know that one cannot go *up* for ever in any normal subgroups.
+
+:::aloud
+$uv^{-1}$ | u v inverse
+$\ker f$ | the kernel of f
+$\ker f \subset \ker f^2$ | the kernel of f is contained in the kernel of f squared, and is not equal to it
+:::
 
 :::atom grp.series.endomorphisms-under-chain-conditions | Two conditions, two conclusions
 Let $G$ be a group and $f : G \to G$ a homomorphism.

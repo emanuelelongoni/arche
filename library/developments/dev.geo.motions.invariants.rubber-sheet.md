@@ -33,6 +33,12 @@ The sheet may be stretched in any direction and by any positive factor. It may a
 Let $P, Q, R$ be three points of the plane that are not on one line, and let $P', Q', R'$ be three such points, too. Then there is exactly one invertible affine map with $P \mapsto P'$, $Q \mapsto Q'$ and $R \mapsto R'$.
 :::
 
+:::aloud
+$P'$ | P prime
+$P \mapsto P'$ | P goes to P prime
+$x \mapsto Ax + b$ | x goes to A x plus b
+:::
+
 :::write no-length proof | The clever person
 Show that every kept quantity for pairs of different points is constant: it has the same value for all pairs.
 +++ hint
@@ -154,6 +160,12 @@ We have a set of maps on the one side, and what they keep on the other. [The mor
   To the left the groups grow downwards. To the right what they keep becomes less, or stays the same.
 
 Let there be two kinds of things, and between them one relation: "$g$ keeps $R$". For a set $M$ of things of the first kind let $M^*$ be the set of all things of the second kind to which *all* members of $M$ are related. For a set $S$ of the second kind let $S^*$ be the same in the other direction.
+
+:::aloud
+$M^*$ | M star
+$M^{**}$ | M double star
+$M \subseteq M^{**}$ | M is contained in M double star
+:::
 
 :::write star proof | Three steps are one step
 Show that $M \subseteq M^{**}$, and that $M^{***} = M^*$.

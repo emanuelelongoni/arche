@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Where the coin is'
+  ask: >-
+    In the table of coins and debts the sum by rows is $0$ and the sum by columns is $1$. Why?
+  say: >-
+    A finite piece is worth $1$ if it is at least as high as wide, and $0$ if it is wider than high. By rows one
+    lets the width go to infinity first, by columns the height. So to change the order of adding means to exchange
+    two limits. The debt that makes the difference always lies at the border.
+- part: 'A finite part that holds nearly everything'
+  ask: >-
+    When has a table one total for all orders, and what is the thought behind it?
+  say: >-
+    If the sizes of finitely many entries, added up, never pass one common bound. Then for each $\varepsilon > 0$
+    a finite part exists outside of which finitely many entries never have sizes with a sum of $\varepsilon$ or
+    more, and whoever has counted this part is close to the total. If no entry is negative, rows first and columns
+    first give the same finite number, or neither gives one.
+- part: 'Turned over on purpose'
+  ask: >-
+    How long does one throw a fair coin on average until it shows heads, and how does a table show it?
+  say: >-
+    Two throws. The row $n$ has $n$ entries $\frac1{2^n}$. By rows one asks how long the game lasts, by columns
+    whether the throw number $k$ takes place at all, and this gives $1 + \frac12 + \frac14 + \cdots = 2$. No entry
+    is negative, so the turn is allowed.
+- part: 'The coin that walks away'
+  ask: >-
+    When may one take a limit in every term of an infinite sum?
+  say: >-
+    If one ceiling with a finite sum lies over all rows: $|a_{nk}| \le M_k$ for all $n$ and $k$. Without it a coin
+    can walk away: with one coin in row $n$ at place $n$ every row is worth $1$, and every column goes to $0$.
+- part: 'A ceiling for functions'
+  ask: >-
+    Numbers $M_k$ with a finite sum bound the functions $f_k$ on a set, $|f_k(x)| \le M_k$ for all $x$. What
+    follows for $f_1 + f_2 + \cdots$?
+  say: >-
+    The sum converges uniformly. On a metric space it is continuous if all $f_k$ are. It says nothing about
+    slopes: a zigzag on a zigzag on a zigzag can be continuous and have a slope nowhere.

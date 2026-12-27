@@ -1,0 +1,69 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Grip } from "../kit";
+import { clamp } from "../numbers";
+import { entry, piece } from "./tables";
+import "./exchange.css";
+
+const [N, L, C] = [9, 20, 47];
+const all = Array.from({ length: N }, (_, i) => i + 1);
+/** A number of the form a/2^e. */
+const Bin = ({ v }: { v: number }) => {
+  let d = 1;
+  while ((v * d) % 1) d *= 2;
+  return d === 1 ? <>{v}</> : <span className="fr"><sup>{v * d}</sup>⁄<sub>{d}</sub></span>;
+};
+
+/** The reader cuts a finite piece out of the endless table. With `show=less` the later rows are worth less and less. */
+export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
+  const less = show === "less";
+  const [[m, n], set] = useState([3, less ? 5 : 3]);
+  const svg = useRef<SVGSVGElement>(null);
+  const put = (r: number, c: number) => set([clamp(Math.round(r), 1, N), clamp(Math.round(c), 1, N)]);
+  const { worth, sizes } = piece(m, n, less);
+  return (
+    <>
+      <p>{less ? "Here the coin and the debt in row 1 are worth one half, in row 2 one quarter, and so on, always half as much." : "Pull the corner of the piece, higher and wider."}{less && " Pull the corner again."}</p>
+      <div className="duo">
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The first ${m} rows and ${n} columns of the table`}>
+          <rect className="cut-out" x={L} y={L} width={n * C} height={m * C} />
+          {all.flatMap((j) =>
+            all.map((k) => {
+              const v = entry(j, k, less);
+              const [x, y] = [L + (k - 0.5) * C, L + (j - 0.5) * C];
+              return (
+                <g key={`${j},${k}`}>
+                  <circle className="spot" cx={x} cy={y} r={1.5} />
+                  {v !== 0 && <circle className={v > 0 ? "coin" : "debt"} cx={x} cy={y} r={less ? Math.max(2.5, 17 * Math.SQRT2 * Math.sqrt(Math.abs(v))) : 14} />}
+                </g>
+              );
+            }),
+          )}
+          <Grip svg={svg} x={L + n * C} y={L + m * C} now={m} says={`${m} rows and ${n} columns`} kind="b" label="The corner of the piece" move={(x, y) => put((y - L) / C, (x - L) / C)} nudge={(d, up) => (up ? put(m - d, n) : put(m, n + d))} />
+        </svg>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
+          <p>
+            {m} {m === 1 ? "row" : "rows"}, {n} {n === 1 ? "column" : "columns"}.
+          </p>
+          <p className="big">
+            The piece is worth <Bin v={worth} />.
+          </p>
+          {less ? (
+            <>
+              <p>
+                The sizes in it add up to <Bin v={sizes} />. All sizes together are worth 2, so outside of it lies no more than <Bin v={2 - sizes} />.
+              </p>
+              <p>However you go on, higher or wider, row by row or in leaps, your result will never move by more than that. The total is 0 for everybody.</p>
+            </>
+          ) : (
+            <>
+              <p>{m >= n ? `It is at least as high as wide. The debt of row ${n} lies just outside, to the right.` : `It is wider than high. Every coin in it has its debt beside it.`}</p>
+              <p>{m >= n ? "Make it higher, and nothing changes. So does your brother." : "Make it wider, and nothing changes. So does your sister."} Inside there are {sizes} coins and debts, and outside endlessly many.</p>
+            </>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,37 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The value at the corner'
+  ask: >-
+    What share of syrup has a jug with infinitely much syrup and infinitely much water?
+  say: >-
+    None, until somebody says how the two amounts grow. First water gives $0$, first syrup gives $1$, and one can
+    bring every number from $0$ to $1$ to the corner of the table.
+- part: 'The same table in disguise'
+  ask: >-
+    The functions $x^n$ on $0 \le x \le 1$ are continuous. Why is their limit not, and which two limits stand
+    behind it?
+  say: >-
+    The limit is $0$ for $x < 1$ and $1$ for $x = 1$. For $x \to 1$ and $n \to \infty$ the one order gives $0$ and
+    the other $1$.
+- part: 'Go round by a late map'
+  ask: >-
+    What is the difference between pointwise and uniform convergence, and how does one refute the second?
+  say: >-
+    Pointwise: for each $\varepsilon > 0$ each point has its own $N$. Uniform: one $N$ serves for all points. To
+    refute it run along: find points $s_n$ at which the error $d(f_n(s_n), f(s_n))$ does not go to $0$, as at the
+    tops of the narrow tents.
+- part: 'One late map stands for all'
+  ask: >-
+    Under which conditions may $\lim_{x \to a}$ and $\lim_{n \to \infty}$ be exchanged, and in which order does
+    the proof choose?
+  say: >-
+    If the maps $f_n$ go to a complete metric space, converge uniformly on $D$, and each has a limit at $a$. For
+    $\varepsilon > 0$ first choose $n$, so late that it serves for all $x$, and keep it. Then choose $\delta$ for
+    this one map. So a uniform limit of continuous maps is continuous, and for this the space need not be
+    complete.
+- part: 'A space made of maps'
+  ask: >-
+    What is the distance of two bounded maps, and how does the exchange of limits look in this space?
+  say: >-
+    The largest gap, that is, the least upper bound of the gaps. Uniform convergence of bounded maps is
+    convergence for this distance, and the space is complete if the values lie in a complete space. To take the
+    limit at $a$ is itself a map that increases no distance, so it is continuous. Slopes are not of this kind.

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-limit-first" of the inquiry "exchange" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.exchange.limits.syrup-and-water/checks/
 mathematics: dev.ana.exchange.limits.syrup-and-water/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -19,6 +20,10 @@ What is the share of syrup in a jug with infinitely much syrup and infinitely mu
 You could say: first take infinitely much water. Then the share is $0$, for every $m$, and it stays $0$ when $m$ grows. Somebody else begins with the syrup, and gets $1$.
 
 $$\lim_{m \to \infty}\ \lim_{n \to \infty} \frac m{m + n} = 0, \qquad \lim_{n \to \infty}\ \lim_{m \to \infty} \frac m{m + n} = 1 .$$
+
+:::aloud
+$\lim_{m \to \infty} \lim_{n \to \infty} \frac m{m + n}$ | the limit for m to infinity of the limit for n to infinity of m over m plus n
+:::
 
 Nobody has made a mistake. The two only asked their questions in a different order.
 
@@ -44,6 +49,8 @@ With $n = 3m$ the share is always $\frac14$. In the same way every fraction betw
 So "infinitely much of both" does not name a mixture. The corner has no value, and the two orders are two ways to it.
 
 ::drills table
+
+::live ana-exchange/brew
 
 ## The same table in disguise
 
@@ -96,6 +103,10 @@ Let $S$ be a set, $Y$ a metric space, and let $f_1, f_2, \dots$ and $f$ be maps 
 *Who chooses first?* "For every $s$ there is an $N$" and "there is an $N$ that serves for every $s$" sound alike. In the first a new $N$ may be chosen for each $s$. In the second one $N$ must do for all.
 :::
 
+:::aloud
+$d(f_n(s), f(s))$ | the distance of f n of s and f of s
+:::
+
 We met such a promise before. [A uniformly continuous map][^before] has one $\delta$ for all points. Here is one $N$ for all points.
 
 [^before]: [In the first page on distances.](/read/dev.ana.near.limits.distances-alone) There we saw that such a map takes sequences that settle to sequences that settle.
@@ -133,6 +144,8 @@ In one direction this is clear. In the other, suppose that the convergence is no
 [^dini]: We only quote it. If continuous functions on a closed bounded interval *sink* at each point, $f_1(x) \ge f_2(x) \ge \cdots$, and their limit is continuous, then the convergence is uniform. ([Statement and proof](/atom/top.compact.dini), for functions that rise. Take $-f_n$.)
 
 ::drills strip
+
+::live ana-exchange/one-for-all
 
 ## One late map stands for all
 

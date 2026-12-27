@@ -5,6 +5,7 @@ status: draft
 commission: the reading "any-order-of-adding" of the inquiry "exchange" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.exchange.double-sum.coins-and-debts/checks/
 mathematics: dev.ana.exchange.double-sum.coins-and-debts/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -32,6 +33,8 @@ What is this piece worth? Try a square, then a piece that is wider than it is hi
 +++
 In a square with $n$ rows and $n$ columns lie $n$ coins. The debts of the first $n - 1$ rows lie in it too, but the last one lies just outside. So it is worth $1$. If there are more rows, nothing changes, because the new rows are empty as far as we see them. But if there is one more column, the last debt comes in, and the piece is worth $0$. All further columns are empty.
 :::
+
+::live ana-exchange/piece
 
 So a piece is worth $1$ if it is at least as high as it is wide, and $0$ if it is wider than high. Your sister first lets the width go to infinity, for each height, and always sees $0$. Your brother first lets the height go to infinity, and always sees $1$. The debt that makes the difference is never in the table at a fixed place. It always lies directly at the border.
 
@@ -79,6 +82,8 @@ This is all we need. If two people have counted finite parts, and both parts con
 Let the sums of the sizes of finitely many entries of a table have one common bound. Then all rows, all columns, the sum of the row sums and the sum of the column sums converge absolutely. Rows first, columns first, and every order in which one goes through all the places give the same total.
 :::
 
+::live ana-exchange/piece show=less
+
 For one row alone this is [what we know about the head start][^head]: if the sizes have a finite sum, no order can change the value. But to add the rows first is not one order of all the places, because already the first row has no end.
 
 [^head]: [May the terms of an infinite sum be moved?](/read/dev.ana.series.rearrangement.the-head-start) There a friend was always given two payments before giving one back, and ended with half as much again.
@@ -122,6 +127,8 @@ No entry is negative, so the turn was allowed. (That the chances $\frac1{2^n}$ a
 
 ::drills turn
 
+::live ana-exchange/staircase
+
 ## The coin that walks away
 
 An infinite sum can also stand *under* a limit. This is a second exchange. Look at the rows of this table: in row $n$ there is one coin, at place $n$. Each row is worth one coin. Now go down in any column. Sooner or later there are only empty places. So every column has the limit $0$, and the row of these limits is empty and worth nothing.
@@ -141,6 +148,10 @@ For all $n$ and $k$ let $|a_{nk}| \le M_k$, and let $M_1 + M_2 + M_3 + \cdots$ h
 $$\lim_{n \to \infty}\ \sum_{k = 1}^\infty a_{nk} = \sum_{k = 1}^\infty a_k .$$
 :::
 
+:::aloud
+$\lim_{n \to \infty} \sum_{k = 1}^\infty a_{nk}$ | the limit, for n to infinity, of the sum over all k of a n k
+:::
+
 So we can settle a debt of our own. [A generous bank][^bank] pays the interest $x$ in $n$ parts. One coin becomes $\left(1 + \frac xn\right)^n$. Multiplied out, this is a sum of heaps, and the heap number $k$ is $\binom nk\frac{x^k}{n^k}$, for $k = 0, 1, 2, \dots$
 
 [^bank]: [What is $e$?](/read/dev.ana.series.e.the-generous-bank) There we could do it by hand for $x = 1$, because no heap was negative and none was larger than $\frac1{k!}$.
@@ -152,6 +163,8 @@ $\binom nk\frac1{n^k}$ is $\frac1{k!}$ times the product of $\frac nn, \frac{n -
 $$\left(1 + \frac xn\right)^n \longrightarrow\ 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$$
 for every real number $x$. (For [complex numbers](/atom/ana.exchange.eg-exponential) nothing in this changes, if one takes their sizes.)
 :::
+
+::live ana-exchange/heaps
 
 ## A ceiling for functions
 
@@ -171,6 +184,10 @@ $$T(x) = s(x) + \frac{s(2x)}2 + \frac{s(4x)}4 + \frac{s(8x)}8 + \cdots$$
   The sums of the first one, two and three terms, and dark the sum of ten, for $x$ from $0$ to $1$.
 
 The term with $2^kx$ is never larger than $\frac1{2^k} \cdot \frac12$, and these numbers have a finite sum. So $T$ is continuous. But it has a corner on a corner on a corner. In fact it has a slope at no point at all. (We only quote this.) A ceiling keeps the *heights* together. For the slopes one needs another one.
+
+:::aloud
+$|f_k(x)| \le M_k$ | f k of x has at most the size M k
+:::
 
 ::proofs nearly-everything
 

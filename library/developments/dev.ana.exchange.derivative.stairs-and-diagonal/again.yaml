@@ -1,0 +1,31 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Areas are easy'
+  ask: >-
+    Continuous functions converge uniformly. What passes to the limit, and what need not?
+  say: >-
+    Areas over a bounded interval do: if two functions differ nowhere by more than $r$, their areas from $a$ to
+    $b$ differ by at most $r(b - a)$. Slopes need not: $\frac x{1 + n^2x^2}$ goes to $0$ uniformly, but the slope
+    at $0$ is always $1$.
+- part: 'The right promise'
+  ask: >-
+    Under which promise is the slope of a limit the limit of the slopes, and why?
+  say: >-
+    On a bounded interval let each $f_n$ have a slope at every point, let the slopes $f_n'$ converge uniformly to
+    $g$, and let the values converge at one point (values in a complete normed space). Then the $f_n$ converge
+    uniformly to some $f$, and $f' = g$. A bound for the slope of $f_m - f_n$ is a bound for all its difference
+    quotients, however short the step is. So the quotients converge at one pace, and two limits may be exchanged.
+- part: 'Term by term'
+  ask: >-
+    When may one differentiate a series term by term, and why may one always do it with a power series between its
+    border points?
+  say: >-
+    On a bounded interval, if numbers $M_k$ with a finite sum bound the slopes, $|f_k'(x)| \le M_k$ for all $x$,
+    and the series converges at one point. For a power series that converges at $r > 0$ take $q < r$ and look only
+    at $|x| \le q$: there the slopes have such bounds. To know a slope one needs a promise only near the point.
+- part: 'Under the integral'
+  ask: >-
+    What is the slope of $F(t) = \int_a^b f(t, x)\,dx$, and what must be continuous?
+  say: >-
+    $F'(t) = \int_a^b \partial_t f(t, x)\,dx$, if $f$ is continuous and has a slope $\partial_t f$ in $t$ that is
+    continuous in both variables. The mean value theorem turns each quotient into a slope at a time near $t$, and
+    on a closed bounded rectangle one bound serves for all $x$.

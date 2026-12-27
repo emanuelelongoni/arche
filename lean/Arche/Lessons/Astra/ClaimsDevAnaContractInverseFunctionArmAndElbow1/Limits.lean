@@ -87,7 +87,7 @@ private lemma away {x : ℝ} (hx : x ≠ 0) :
   · ext t; simp [wave, mul_comm]
   · simp only [Pi.inv_apply, Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one]
     field_simp
-    <;> ring
+    ring
 
 theorem m7 :
     wave 0 = 0 ∧ Differentiable ℝ wave ∧ deriv wave 0 = 1 ∧

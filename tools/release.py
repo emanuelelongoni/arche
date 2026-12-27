@@ -162,9 +162,16 @@ def release_lines(old, new, at, title, yes, read, look=lambda unit: []):
 
 # ---- the commands ----
 
+def moment(told=None):
+    """When a release was online, always written in UTC and with its zone."""
+    utc = datetime.timezone.utc
+    at = datetime.datetime.fromisoformat(told) if told else datetime.datetime.now(utc)
+    return (at.astimezone(utc) if at.tzinfo else at.replace(tzinfo=utc)).isoformat(timespec="minutes")
+
+
 def command_log(args):
     old, new = astra.Tree(args.before or [e for e in entries() if "at" in e][-1]["release"]), astra.Tree(args.release)
-    at = args.at or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
+    at = moment(args.at)
     title = astra.git("log", "-1", "--format=%s", new.sha).strip()
     lines, wrong = release_lines(old, new, at, title, approvals(Path(args.yes).read_text(encoding="utf-8")), astra.ledger()[0],
                                  lambda u: [x["ask"] for x in (note(u) or {}).get("look", [])])
@@ -254,7 +261,7 @@ def main():
     p.add_argument("--release", required=True)
     p.add_argument("--before")
     p.add_argument("--yes", required=True, help="what the desk copied when the owner approved the release")
-    p.add_argument("--at", help="when it was online, in UTC; now if left out")
+    p.add_argument("--at", help="when it was online, in UTC unless it names a zone; now if left out")
     p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("prepare")
     p.add_argument("--online", default="origin/online")

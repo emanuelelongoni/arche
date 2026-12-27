@@ -276,6 +276,21 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     assert "Nothing is left" in capsys.readouterr().out
 
 
+def test_a_merged_text_that_a_pull_request_changes_is_read_only_there(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/new", "origin/main")
+    (desk / "library/developments/dev.a.md").write_text("A corrected reading.\n")
+    git(desk, "commit", "-qam", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "fetch", "-q", "origin")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/new", "repo": {"full_name": astra.REPO}}}]
+    library = w.Library()
+    tree = library.pulls[0][2]
+    read = [{"unit": "reading:dev.a", "text": tree.fingerprint("reading:dev.a")}]
+    assert w.to_review(library, [], ([], set(), []))["shas"]["reading:dev.a"] == tree.sha
+    assert w.to_review(library, [], (read, set(), []))["units"] == ["drills:dev.a"]
+
+
 def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.md").write_text("A page.\n")
@@ -455,12 +470,21 @@ def test_the_queue_reads_every_page_of_open_pull_requests(monkeypatch):
     assert [p["number"] for p in w.pulls_open()] == list(range(1, 107))
 
 
-def test_a_piece_can_let_the_claims_of_pull_requests_go_first(monkeypatch):
-    class Library:
-        pulls = [(7, "claude/raise", None, [])]
-    todo = {"asked": [{"name": "Later", "start": "claude/x", "after": "claims of pull requests"}]}
-    found = [{"name": "Open", "start": "claude/raise"}, {"name": "Merged", "start": "main"}, None]
-    monkeypatch.setattr(w, "to_certify", lambda library, claims: found.pop(0))
-    assert [w.choose("certify", [], Library, todo, None)["name"] for _ in range(3)] == ["Open", "Later", "Later"]
-    todo["asked"].append({"name": "Now", "start": "main"})
-    assert w.choose("certify", [], Library, todo, None)["name"] == "Now"
+def test_the_claims_of_a_pull_request_can_let_the_others_go_first(desk, github):
+    pulls = []
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        path = desk / f"library/inquiries/{name}/mathematics.yaml"
+        path.parent.mkdir(parents=True)
+        path.write_text("- id: a\n  lean:\n    status: open\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        pulls.append({"number": number, "id": 0, "draft": False, "base": {"ref": "main"},
+                      "head": {"ref": f"claude/{name}", "repo": {"full_name": astra.REPO}}})
+    github["pulls"] = pulls
+    git(desk, "fetch", "-q", "origin")
+    assert w.to_certify(w.Library(), [])["start"] == "claude/one"
+    assert w.to_certify(w.Library(last=[7]), [])["start"] == "claude/two"
+    first = {**w.to_certify(w.Library(last=[7]), []), "comment": 1, "state": "working", "at": w.now().isoformat()}
+    assert w.to_certify(w.Library(last=[7]), [first])["start"] == "claude/one"  # still before what is merged

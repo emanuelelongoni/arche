@@ -33,9 +33,12 @@ test("arrows go through the answers, typing goes on, and Enter opens the first, 
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("s");
   await expect(box).toBeFocused();
+  // Several pages are named after Yoneda's lemma, and which of them stands first changes with the library.
+  const { places } = await (await page.request.get("/api/find?q=yoneda+lemma+core")).json();
+  expect(places[0].title).toMatch(/Yoneda(.s)? lemma/);
   await box.fill("yoneda lemma core");
   await box.press("Enter");
-  await expect(page).toHaveURL(/\/(atom|family)\/cat[.-]yoneda/);
+  await expect(page).toHaveURL((url) => url.pathname === places[0].href);
 });
 
 test("says what it took a word for, what is not there, and never runs what somebody types", async ({ page }) => {

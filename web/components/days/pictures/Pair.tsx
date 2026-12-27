@@ -78,7 +78,7 @@ export function Torn() {
     <Plate
       height={352}
       says="On a short stretch of the line, 0.49 and 0.4999 lie just before 0.5. In the square their points go towards the top edge, but the point of 0.5 lies on the bottom edge."
-      caption="Below, a short stretch of the line, where 0.49, 0.4999 and 0.499999 run up to 0.5. In the square they run to the top edge, and 0.5 itself lies at the bottom."
+      caption="Below, a short stretch of the line: 0.49 and 0.4999 run up to 0.5. In the square their points, and that of 0.499999, run to the top edge, and the point of 0.5 lies at the bottom."
     >
       <rect className="q" x={left} y={top} width={side} height={side} />
       <path className="q dash" d={path([at(0.5, 1), at(0.5, 0)])} />

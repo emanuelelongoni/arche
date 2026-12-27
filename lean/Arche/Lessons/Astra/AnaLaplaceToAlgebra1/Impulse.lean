@@ -1,5 +1,5 @@
 import Arche.Lessons.LinearOde.ConstantCoefficients
-import Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Shared
+import Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Rules
 
 namespace Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Impulse
 open Set Filter Topology MeasureTheory Polynomial
@@ -247,11 +247,55 @@ lemma betweenRoots (h : Kernel P k) {a : ℝ} (ha : ∀ z : ℂ, P.IsRoot z → 
   obtain ⟨b,hb,bl⟩ := exists_between (ha y ((hm _).mp hy))
   exact ⟨b,bl,fun z hz => (maximal z ((hm z).mpr hz)).trans_lt hb⟩
 
-#check Metric.tendstoUniformlyOn_iff
-#check Metric.uniformContinuousOn_iff
-#check norm_integral_le_of_norm_le
-#check integral_Ioc_eq_integral_Ioo
-#check setIntegral_eq_integral_of_forall_compl_eq_zero
-#check setIntegral_eq_setIntegral_of_forall_of_notMem_eq_zero
-#check setIntegral_eq_setIntegral_of_support_subset
-#check Complex.ofReal_integral
+theorem priceIdentity (h : Kernel P k) {p : ℂ} (hp : ∀ z : ℂ, P.IsRoot z → z.re < p.re) :
+    IntegrableOn (fun t => Shared.weight p t * k.val t) (Ioi 0) ∧ P.eval p * lap k.val p = 1 := by
+  obtain ⟨b,hb,bl⟩ := betweenRoots h hp
+  let f := fun i : ℕ => ((D^i) k).val
+  let v := fun (i : ℕ) (t : ℝ) => Shared.weight p t * f i t
+  have hw : Continuous (Shared.weight p) := by unfold Shared.weight; fun_prop
+  have estimate (i : ℕ) : IntegrableOn (v i) (Ioi 0) ∧ Tendsto (v i) atTop (𝓝 0) := by
+    obtain ⟨C,hC,e⟩ := growth h bl i
+    have bound (t : ℝ) (ht : 0 < t) : ‖v i t‖ ≤ C * Real.exp ((b-p.re)*t) := by
+      rw [show v i t = Shared.weight p t * f i t from rfl,norm_mul,norm_weight]
+      refine (mul_le_mul_of_nonneg_left (e t ht.le) (Real.exp_pos _).le).trans_eq ?_
+      rw [mul_left_comm,← Real.exp_add]
+      ring_nf
+    constructor
+    · refine Integrable.mono' ((integrableOn_exp_mul_Ioi (sub_neg.mpr hb) 0).const_mul C)
+        ((hw.mul (diff ((D^i) k)).continuous).aestronglyMeasurable) ?_
+      filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht using bound t ht
+    · have hl := ((Real.tendsto_exp_atBot).comp
+        (tendsto_id.const_mul_atTop_of_neg (sub_neg.mpr hb))).const_mul C
+      rw [mul_zero] at hl
+      exact squeeze_zero_norm' ((eventually_gt_atTop 0).mono bound) hl
+  have recu (i : ℕ) (hi : i < P.natDegree) :
+      lap (f (i+1)) p = p * lap (f i) p - (if i+1 = P.natDegree then 1 else 0) := by
+    rw [← h.init i hi]
+    apply Rules.ibp _ (estimate i).1 (estimate (i+1)).1
+      ((diff ((D^i) k)).continuous.continuousWithinAt) (estimate i).2
+    intro t _
+    simp only [f,pow_succ' D i,mul_apply_eq_comp]
+    exact (diff _ t).hasDerivAt
+  have low (i : ℕ) (hi : i < P.natDegree) : lap (f i) p = p^i * lap k.val p := by
+    induction i with
+    | zero => rw [pow_zero,one_mul]; rfl
+    | succ i ih => rw [recu i (by omega),ih (by omega),ite_eq_right hi.ne,sub_zero,pow_succ']; ring
+  have top : lap (f P.natDegree) p = p^P.natDegree * lap k.val p - 1 := by
+    obtain ⟨i,hi⟩ := Nat.exists_eq_succ_of_ne_zero h.pos.ne'
+    rw [hi,recu i (by omega),low i (by omega),ite_eq_left hi.symm,pow_succ']; ring
+  have sum : lap (f P.natDegree) p + ∑ i : Fin P.natDegree, P.coeff i * lap (f i) p = 0 := by
+    apply integrate (P := P) (v := v) (fun i => (estimate i).1)
+    intro t
+    simp only [v,mul_left_comm _ (Shared.weight p t),← Finset.mul_sum,← mul_add]
+    rw [show f P.natDegree t + ∑ i : Fin P.natDegree, P.coeff i * f i t = 0 from applied h t,mul_zero]
+  rw [top] at sum
+  simp_rw [fun i : Fin P.natDegree => low i i.isLt,← mul_assoc,← Finset.sum_mul] at sum
+  rw [Fin.sum_univ_eq_sum_range (fun i => P.coeff i * p^i)] at sum
+  refine ⟨(estimate 0).1,?_⟩
+  rw [eval_eq_sum_range,Finset.sum_range_succ,h.monic.coeff_natDegree,one_mul]
+  linear_combination sum
+
+theorem price (h : Kernel P k) {p : ℂ} (hp : ∀ z : ℂ, P.IsRoot z → z.re < p.re) :
+    lap k.val p = 1 / P.eval p := by
+  have e := (priceIdentity h hp).2
+  exact (eq_div_iff (left_ne_zero_of_mul_eq_one e)).mpr ((mul_comm _ _).trans e)

@@ -276,6 +276,21 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     assert "Nothing is left" in capsys.readouterr().out
 
 
+def test_a_merged_text_that_a_pull_request_changes_is_read_only_there(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/new", "origin/main")
+    (desk / "library/developments/dev.a.md").write_text("A corrected reading.\n")
+    git(desk, "commit", "-qam", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "fetch", "-q", "origin")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/new", "repo": {"full_name": astra.REPO}}}]
+    library = w.Library()
+    tree = library.pulls[0][2]
+    read = [{"unit": "reading:dev.a", "text": tree.fingerprint("reading:dev.a")}]
+    assert w.to_review(library, [], ([], set(), []))["shas"]["reading:dev.a"] == tree.sha
+    assert w.to_review(library, [], (read, set(), []))["units"] == ["drills:dev.a"]
+
+
 def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.md").write_text("A page.\n")

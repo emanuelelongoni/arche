@@ -316,7 +316,8 @@ def to_review(library, claims, records, only=None):
         changed += [(u, tree) for u in new]
         kept += [(u, tree) for u in old]
     todo = changed + kept
-    rest = astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted)
+    replaced = {u for _, _, _, units in library.pulls for u in units}  # an open pull request has a newer text of these
+    rest = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted) if r[0] not in replaced]
     todo += [(u, t) for u, t, _ in rest if t.sha == library.base.sha] + [(u, t) for u, t, _ in rest if t.sha != library.base.sha]
     first = {}
     for u, t in todo:

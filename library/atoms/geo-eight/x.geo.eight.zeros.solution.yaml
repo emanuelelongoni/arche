@@ -21,6 +21,12 @@ source:
 references: []
 solves: x.geo.eight.zeros
 requires:
+- atom: geo.eight.magic
+  capability: apply
+  reason: Know the signs and the values at $0$.
+- atom: geo.eight.linear-bound
+  capability: read
+  reason: Know the conditions that the function satisfies.
 - atom: geo.eight.equality
   capability: apply
   reason: Get zeros from a lattice that reaches the bound.

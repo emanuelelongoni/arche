@@ -1,0 +1,44 @@
+# How the two proofs on the page of the correspondence theorem hang together (web/lib/proofmap.ts). A strut from below says
+# that the statement above uses the one below.
+alt: >-
+  Two proofs of the correspondence theorem, drawn as two stems. Both rest on the remark that a subgroup containing N is
+  made of whole cosets, and on the rule that passing to cosets respects products. The second proof also uses that every
+  coset is reached.
+caption: 'Both proofs lean on the middle: this is the only place where one needs that $H$ contains $N$.'
+height: {wide: 620, narrow: 820}
+ground: {wide: 474, narrow: 668}
+rooms:
+  goal:
+    text: 'Subgroups of $G/N$ and<br>subgroups that contain $N$<br>are the same thing'
+    wide: [50, 58, 44, 104]
+    narrow: [50, 58, 76, 104]
+    tone: goal
+  cosets:
+    text: '**Whole cosets**<br>$x \in H$ exactly when<br>$xN \in H/N$'
+    wide: [21, 218, 32, 112]
+    narrow: [26, 236, 48, 140]
+  images:
+    text: '**Down and up**<br>images and inverse images<br>undo each other'
+    wide: [78, 218, 34, 112]
+    narrow: [77, 236, 44, 150]
+  whole:
+    text: 'If $N \subseteq H$, then $H$ is<br>made of whole cosets'
+    wide: [48, 376, 32, 84]
+    narrow: [32, 470, 54, 110]
+  onto:
+    text: 'Every coset<br>is reached'
+    wide: [86, 376, 20, 80]
+    narrow: [83, 470, 30, 100]
+  products:
+    text: '$xN \cdot yN = xyN$'
+    wide: [50, 560, 38, 76]
+    narrow: [50, 756, 70, 80]
+    tone: ground
+struts:
+  - [cosets, goal, 14, -30]
+  - [images, goal, 14, 30]
+  - [whole, cosets, 13, -20]
+  - [whole, images, 13, 20]
+  - [onto, images, 12, 10]
+  - [products, cosets, 13, -30]
+  - [products, images, 12, [26, 0]]

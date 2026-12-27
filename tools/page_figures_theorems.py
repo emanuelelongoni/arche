@@ -73,20 +73,20 @@ with Fig("nights", 158) as f:
 
 # From one spring to the next: a pair grows older, and raises one new pair after a year, two later.
 STEP = ((0, 1, 2), (1, 0, 0), (0, 1, 1))
-with Fig("three-ages", 150) as f:
-    ages = [(44, 74), (128, 74), (212, 74)]
+with Fig("three-ages", 118) as f:
+    ages = [(44, 84), (128, 84), (212, 84)]
     rows = [(1, 0, 0)]
     for _ in range(6):
         rows.append(tuple(sum(a * b for a, b in zip(line, rows[-1])) for line in STEP))
     assert rows[-1] == (11, 6, 7) and all(sum(r) for r in rows)
     f.arrow(*ages[0], *ages[1], 0); f.arrow(*ages[1], *ages[2], 0)
-    f.arrow(*ages[1], *ages[0], -34, "x")
-    for bend in (54, 78):
+    f.arrow(*ages[1], *ages[0], 30, "x")
+    for bend in (74, 98):
         f.arrow(*ages[2], *ages[0], bend, "x")
     f.loop(*ages[2])
     for (x, y), k, name in zip(ages, "cba", ("newborn", "one year", "older")):
         f.dot(x, y, k, 5.5)
-        f.text(x, y + 22 if name != "one year" else y - 14, name, size=12)
+        f.text(x, y + 22, name, size=12)
 
 # A card with two rows of three places: the four ways to put it in give four patterns.
 CARD = {(0, 0), (0, 1), (1, 2)}
@@ -102,3 +102,22 @@ with Fig("key-cards", 176) as f:
         f.box(x, y, 94, 66, "wash", 9)
         for r, c in places:
             f.dot(x + 21 + 26 * c, y + 20 + 26 * r, "a" if (r, c) in pattern else "c", 6)
+
+# A plate with its rim and one without: the circles with radius 1, 1/2, 1/4, ... each move one step inwards.
+with Fig("plates", 176) as f:
+    cx, cy, R = 128, 88, 74
+    f.raw(f'<circle class="wash" cx="{cx}" cy="{cy}" r="{R}"/>')
+    for i in range(4):
+        f.raw(f'<circle class="{"x" if i == 0 else "l"}" fill="none" cx="{cx}" cy="{cy}" r="{n1(R / 2 ** i)}"/>')
+        turn = -math.pi / 5 + i * .5
+        u, v = math.cos(turn), math.sin(turn)
+        f.arrow(cx + u * R / 2 ** i, cy + v * R / 2 ** i, cx + u * R / 2 ** (i + 1), cy + v * R / 2 ** (i + 1), 0, "l", (1, 1), max(4 - i, 1.6))
+
+# The numbers from 0 to 19 sorted by their last digit; the classes of the multiples of 5 are dark.
+with Fig("last-digit", 140) as f:
+    for n in range(40):
+        x, y = 20 + 24 * (n % 10), 24 + 24 * (n // 10)
+        f.dot(x, y, "a" if n % 5 == 0 else "c", 5)
+    assert all((n % 5 == 0) == (n % 10 in (0, 5)) for n in range(1000))
+    for d in range(10):
+        f.text(20 + 24 * d, 124, str(d), size=12)

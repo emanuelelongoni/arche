@@ -6,7 +6,7 @@ reading:
     says: 'The proof with the adjugate, step by step, and what is wrong with the shortest argument.'
 says: |-
   Let $A$ be an $n$ by $n$ matrix with entries in a commutative ring, and let
-  $$\chi_A(t) = \det(tI - A) = t^n + c_{n-1}t^{n-1} + \dots + c_1t + c_0$$
+  $$\begin{aligned} \chi_A(t) &= \det(tI - A) \\ &= t^n + c_{n-1}t^{n-1} + \dots + c_1t + c_0 \end{aligned}$$
   be its characteristic polynomial. Then the matrix itself is a root of it:
   $$A^n + c_{n-1}A^{n-1} + \dots + c_1A + c_0I = 0 .$$
 needs: 'Products of matrices, determinants, and the [characteristic polynomial](/atom/lin.charpoly.polynomials). Two of the three proofs use vectors over a field.'
@@ -76,8 +76,8 @@ Each row can be calculated from the one above it. But now cover two columns, and
 This is odd. The number of newborn birds depends on the others, and we have covered them. Still the column goes on by itself, as if it remembered enough. And why do all columns have the same rule?
 
 Let $A$ be the matrix that makes the next row out of a row:
-$$A = \begin{pmatrix} 0 & 1 & 2 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \qquad \chi_A(t) = t^3 - t^2 - t - 1 .$$
-The theorem says $A^3 = A^2 + A + I$. Apply both sides to the numbers of any year: the state three years later is the sum of the three states before. This holds for the whole row, and so for each column. And one finds the rule from $A$ alone, without waiting for a single spring.
+$$A = \begin{pmatrix} 0 & 1 & 2 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix} .$$
+One calculates $\chi_A(t) = t^3 - t^2 - t - 1$. The theorem says $A^3 = A^2 + A + I$. Apply both sides to the numbers of any year: the state three years later is the sum of the three states before. This holds for the whole row, and so for each column. And one finds the rule from $A$ alone, without waiting for a single spring.
 
 | A matrix that says … | what the theorem says about it |
 | --- | --- |
@@ -98,7 +98,7 @@ $$I = A^3 - A^2 - A = A\,(A^2 - A - I) .$$
 So $A$ has an inverse, and it is $A^2 - A - I$. One can ask for the year before the first one, and calculate it from the years $0$, $1$ and $2$: the row for the year $-1$ is the row for $2$, minus the row for $1$, minus the row for $0$. This gives $(0, -1, 1)$. Applying $A$ to it gives $(1, 0, 0)$, as it must. There is a minus sign in it, so no real flock was there the year before.
 
 In general, if $c_0$ has an inverse in the ring, then
-$$A^{-1} = -c_0^{-1}\left(A^{n-1} + c_{n-1}A^{n-2} + \dots + c_1I\right) .$$
+$$\begin{aligned} A^{-1} = -c_0^{-1}\bigl(&A^{n-1} + c_{n-1}A^{n-2} \\ &+ \dots + c_1I\bigr) . \end{aligned}$$
 And $c_0$ is, up to the sign, the determinant of $A$. *The inverse is always a polynomial in $A$.* So whatever commutes with $A$ commutes with the inverse too.
 
 ::drills powers
@@ -131,12 +131,11 @@ The other two give a reason. In the second each vector has its own equation, the
 
 In the third each root has one task: to carry everything one stair down. Whoever knows the diagonal of a triangular matrix can see at once in which order the factors work. For this one needs all the roots, and so perhaps numbers that do not occur in $A$.
 
-| If one asks for … | the adjugate | one vector at a time | down the stairs |
-| --- | --- | --- | --- |
-| a commutative ring in place of a field | holds as it stands | needs the step with letters | needs the step with letters |
-| the reason for a single vector | is not visible | its own equation divides $\chi_A$ | it goes down one stair after the other |
-| what one must know | the adjugate | a basis, and determinants of blocks | a field with all roots |
-| what one gets besides | the adjugate of $A$ is a polynomial in $A$ | the equation of each vector divides $\chi_A$ | the space $V_i$ is sent to $0$ by the first $i$ factors |
+| | over a commutative ring | what one gets besides |
+| --- | --- | --- |
+| with the adjugate | holds as it stands | the adjugate of $A$ is a polynomial in $A$ |
+| one vector at a time | needs the step with letters | the equation of each vector divides $\chi_A$ |
+| down the stairs | needs the step with letters | the first $i$ factors send $V_i$ to $0$ |
 
 ::drills inside
 

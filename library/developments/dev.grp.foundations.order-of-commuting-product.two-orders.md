@@ -88,6 +88,8 @@ One can also see this [in a table][^walk] with a column for each power of $a$ an
 
 ::live grp-foundations/two-orders show=table
 
+::proofs power-or-table
+
 To get $a$ back from $ab$, use integers $u$ and $v$ with $um + vn = 1$. They exist, since $\gcd(m, n) = 1$. Then $(ab)^{vn} = a^{vn}b^{vn} = a^{vn} = a^{1 - um} = a$. In the same way $(ab)^{um} = b$.
 
 ::drills back-to-the-factors

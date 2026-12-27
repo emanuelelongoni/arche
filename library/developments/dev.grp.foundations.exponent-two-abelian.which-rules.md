@@ -57,6 +57,8 @@ If $abab = aabb$, cancel $a$ on the left and $b$ on the right. Then $ba = ab$. C
 If all squares are $e$, then $(ab)^2 = e$ and $a^2b^2 = e$. So the rule for squares holds for all $a$ and $b$, and the group is abelian.
 :::
 
+::proofs twice
+
 ## The third power
 
 Now let $x^3 = e$ for every $x$. This says $x^{-1} = x^2$. From $(ab)^{-1} = b^{-1}a^{-1}$ it follows that $(ab)^2 = b^2a^2$. Here the letters stand in the wrong order for our rule. So this argument does not give $ab = ba$. Is there a better one? No.

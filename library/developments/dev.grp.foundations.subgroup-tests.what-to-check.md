@@ -112,6 +112,8 @@ Here is a different proof. Multiply all elements of $H$ by $a$ from the left. Th
 $H$ is finite, so a map from $H$ to $H$ that keeps different elements different reaches every element. In particular it reaches $a$: there is an $x$ in $H$ with $ax = a$, and so $x = e$. Then it also reaches $e$: there is a $y$ in $H$ with $ay = e$, and $y = a^{-1}$.
 :::
 
+::proofs two-ways-back
+
 The first proof looks at one element and its powers. It works also for an infinite set, if each of its elements has finite order. The second proof looks at the whole set at once, and it does not mention orders. But it needs that the set is finite.
 
 Both break down for the positive integers. The multiples $1, 2, 3, \dots$ never repeat. And adding $1$ keeps different numbers different, but it misses $1$.

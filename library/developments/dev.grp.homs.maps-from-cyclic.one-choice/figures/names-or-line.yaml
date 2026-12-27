@@ -1,0 +1,45 @@
+# The two proofs that the condition is enough. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground and meet at the top. The ground: a has order n, and h to the n is e. Left stem: names of
+  one element differ by a multiple of n; so all names give the same value. Right stem: the integers k go to h to the k, and all multiples of n go to e; so there is
+  a map on the cosets of the multiples of n. At the top: there is a homomorphism that sends the generator to h.
+caption: 'Both proofs use $h^n = e$ at the same point: a multiple of $n$ in the exponent changes nothing. On the left this makes a doubtful rule a map. On the right it lets a map that is there already pass to the circle.'
+height: {wide: 580, narrow: 650}
+ground: {wide: 424, narrow: 480}
+rooms:
+  goal:
+    text: 'A homomorphism sends<br>the generator to $h$'
+    wide: [50, 46, 42, 72]
+    narrow: [50, 44, 70, 72]
+    tone: goal
+  value:
+    text: 'All names of one<br>element give the<br>same value $h^k$'
+    wide: [23, 196, 36, 96]
+    narrow: [22.5, 200, 43, 108]
+  names:
+    text: 'If $a^k = a^l$, then $k - l$<br>is a multiple of $n$'
+    wide: [23, 344, 36, 96]
+    narrow: [22.5, 366, 43, 108]
+  circle:
+    text: 'It gives a map<br>on the cosets of $n\mathbb{Z}$'
+    wide: [77, 196, 36, 96]
+    narrow: [77.5, 200, 43, 108]
+  line:
+    text: '$k \mapsto h^k$ sends<br>all of $n\mathbb{Z}$ to $e$'
+    wide: [77, 344, 36, 96]
+    narrow: [77.5, 366, 43, 108]
+  root:
+    text: '$a$ has order $n$, and $h^n = e$'
+    wide: [50, 506, 52, 70]
+    narrow: [50, 570, 84, 74]
+    tone: ground
+struts:
+  - [value, goal, 15, -30]
+  - [circle, goal, 15, 30]
+  - [names, value, 14, 0]
+  - [line, circle, 14, 0]
+  - [root, names, 17, -60]
+  - [root, line, 17, 60]
+routes:
+  - {text: with<br> names, wide: [7, 430], narrow: [12, 456]}
+  - {text: from<br> the line, wide: [93, 430], narrow: [88, 456]}

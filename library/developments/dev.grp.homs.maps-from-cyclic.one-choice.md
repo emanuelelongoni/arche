@@ -87,6 +87,8 @@ There is a second way to see it, without names. The group $\mathbb{Z}/n$ is $\ma
 [^wind]: ![wind]
   Above, the integers, for $n = 4$. Below, the four elements of $\mathbb{Z}/4$. The whole line is laid on the circle, and the dark points all fall on $0$. A homomorphism on the line gives one on the circle if it does not tell them apart.
 
+::proofs names-or-line
+
 The first proof checks that the rule is a map. The second starts from a map that nobody doubts, and asks which elements it must send to $e$.
 
 ::drills allowed

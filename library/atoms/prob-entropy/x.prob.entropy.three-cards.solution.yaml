@@ -1,0 +1,42 @@
+id: x.prob.entropy.three-cards.solution
+kind: solution
+cluster: prob-entropy
+status: draft
+title: Any two cards can be the ones in doubt
+gist: For any two cards there is a receiver who hesitates between just these two, so all three need different messages.
+body: |-
+  *The answer*
+
+  (a) $1$. (b) Two. (c) Three.
+
+  *The argument*
+
+  *Step 1.* Part (a). The pair $(X,Y)$ has six values with the same chance, and $Y$ has three values with the same chance. So $H(X\mid Y)=\log_26-\log_23=1$.
+
+  *Step 2.* Part (b). Two cards are possible for the receiver, so one message is not enough. Two are enough: put the three cards in an order and say whether the card drawn is the first or the second of the two cards that are left for the receiver.
+
+  *Step 3.* Part (c). Suppose that the message is the same for two cards. If the card drawn is one of them and the receiver has been told the third card, both are still possible, and the receiver cannot decide. So all three cards need different messages, and three are clearly enough. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.entropy.three-cards
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: The entropy of a pair.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The entropy
+- id: s2
+  output: Part (b).
+  title: The sender knows
+- id: s3
+  output: Part (c).
+  title: The sender does not know

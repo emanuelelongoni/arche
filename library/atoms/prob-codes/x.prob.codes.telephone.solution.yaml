@@ -1,0 +1,46 @@
+id: x.prob.codes.telephone.solution
+kind: solution
+cluster: prob-codes
+status: draft
+title: Count the rows that are blocked
+gist: Each number blocks all longer rows that begin with it, and different numbers block different rows.
+body: |-
+  *The answer*
+
+  (a) Exactly $1500$, whichever old numbers were chosen. (b) Exactly $500$.
+
+  *The argument*
+
+  *Step 1.* The old numbers block $8500$ of the $10\,000$ rows of four digits. A number with two digits is the beginning of $100$ rows of four digits, and a number with three digits is the beginning of $10$ of them. No row begins with two of the old numbers, since then one of these would begin with the other. So $5\cdot100+800\cdot10=8500$ rows are blocked.
+
+  *Step 2.* Part (a). A row of four digits can be added exactly if it is not blocked. For it begins with no old number, no old number is longer than it, and different rows of the same length never begin with each other. So $10\,000-8500=1500$ numbers can be added, all at once.
+
+  *Step 3.* Part (b). Of the $1000$ rows of three digits $50$ begin with an old number of two digits, and $800$ others are old numbers themselves. So $150$ are free, and $100$ of them can be added. They block $1000$ further rows of four digits. So $1500-1000=500$ rows of four digits are left, and all of them can be added. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.codes.telephone
+requires:
+- atom: prob.finite.source-coding
+  capability: recognise
+  reason: The same count for words of two letters.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The old numbers block $8500$ of the $10\,000$ rows of four digits.
+  title: The blocked rows
+- id: s2
+  output: Part (a).
+  title: Numbers with four digits
+  after:
+  - s1
+- id: s3
+  output: Part (b).
+  title: First three digits, then four
+  after:
+  - s1

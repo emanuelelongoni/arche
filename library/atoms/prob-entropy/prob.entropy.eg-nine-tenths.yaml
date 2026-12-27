@@ -1,0 +1,39 @@
+id: prob.entropy.eg-nine-tenths
+kind: example
+cluster: prob-entropy
+status: draft
+title: A coin that shows heads nine times out of ten
+gist: One toss needs one bit, but in groups of two or three the tosses need much less for each.
+body: |-
+  A coin shows heads (H) with the chance $\frac9{10}$, and the tosses are independent. The entropy of one toss is $\frac9{10}\log_2\frac{10}9+\frac1{10}\log_210$, about $0.469$.
+
+  *One toss*
+
+  With a prefix code for the two results each word has at least one letter. So each toss costs at least one bit.
+
+  *Two tosses*
+
+  Write HH, HT, TH, TT as $0,10,110,111$. The chances are $\frac{81}{100},\frac9{100},\frac9{100},\frac1{100}$. The average length is
+  $$\frac{81\cdot1+9\cdot2+9\cdot3+1\cdot3}{100}=1.29,$$
+  so $0.645$ for each toss.
+
+  *Three tosses*
+
+  Write HHH as $0$, the three rows with one T as $100,101,110$, the three rows with two T as $11100,11101,11110$, and TTT as $11111$. The average length is
+  $$\frac{729\cdot1+3\cdot81\cdot3+3\cdot9\cdot5+1\cdot5}{1000}=1.598,$$
+  so about $0.533$ for each toss.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.entropy.blocks
+  capability: read
+  reason: Coding many letters together.
+parts:
+- id: one-toss
+  title: One toss
+- id: two-tosses
+  title: Two tosses
+- id: three-tosses
+  title: Three tosses

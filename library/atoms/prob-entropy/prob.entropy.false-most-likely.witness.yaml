@@ -1,0 +1,25 @@
+id: prob.entropy.false-most-likely.witness
+kind: witness
+cluster: prob-entropy
+status: draft
+title: A thousand heads
+gist: For a coin that shows heads nine times out of ten the row without tails is the most likely one, but it is
+  far more likely than a typical row.
+body: |-
+  Let a coin show heads with the chance $\frac9{10}$. The most likely row of $n$ tosses consists of heads only, because each change to tails divides the chance by $9$. Its chance is $\left(\frac9{10}\right)^n=2^{-cn}$ with $c=\log_2\frac{10}9$. Here $H=c+\frac1{10}\log_29>c+\frac3{10}$, since $\log_29>3$. For $\varepsilon=\frac1{10}$ the chance is larger than $2^{-n(H-\varepsilon)}$ for every $n$.
+
+  *What is true*
+
+  Typical rows have about $\frac n{10}$ tails. Each of them is much less likely than the row of heads. But there are so many of them that together they have almost the whole weight, by [[prob.entropy.typical]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.entropy.false-most-likely
+requires:
+- atom: prob.entropy.typical
+  capability: read
+  reason: Almost all weight lies on the typical rows.
+parts:
+- id: what-is-true
+  title: What is true

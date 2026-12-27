@@ -1,0 +1,26 @@
+id: prob.codes.false-symmetric.witness
+kind: witness
+cluster: prob-codes
+status: draft
+title: A fair coin and a loaded one
+gist: To take a fair coin for a loaded one is dearer than the other way round.
+body: |-
+  Let $p$ give both sides of a coin the chance $\frac12$, and let $q$ give them the chances $\frac9{10}$ and $\frac1{10}$. Then
+  $$D(p\,\|\,q)=\tfrac12\ln\tfrac59+\tfrac12\ln5=\ln\tfrac53,\qquad D(q\,\|\,p)=\tfrac9{10}\ln\tfrac95+\tfrac1{10}\ln\tfrac15=\tfrac95\ln3-\ln5.$$
+  The first number is about $0.511$ and the second about $0.368$. In bits, that is, divided by $\ln2$, they are about $0.737$ and $0.531$.
+
+  *What is true*
+
+  By [[prob.codes.excess]] the first number, in bits, is what one pays for each toss if the coin is fair and the code is made for the loaded one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.codes.false-symmetric
+requires:
+- atom: prob.codes.excess
+  capability: read
+  reason: The cost of a code for wrong chances.
+parts:
+- id: what-is-true
+  title: What is true

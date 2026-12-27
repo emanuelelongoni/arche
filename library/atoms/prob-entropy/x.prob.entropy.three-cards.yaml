@@ -1,0 +1,25 @@
+id: x.prob.entropy.three-cards
+kind: problem
+cluster: prob-entropy
+status: draft
+title: One of three cards
+gist: What the receiver knows saves half of a choice, but not if the sender does not know it and nobody may ever
+  err.
+body: |-
+  One of three cards is drawn, each with the same chance. The sender sees it. The receiver is told one of the two other cards, each with the chance $\frac12$, and so knows a card that was not drawn. The sender wants to tell the receiver which card was drawn, by one message, and the receiver must never err.
+
+  (a) Find $H(X\mid Y)$, where $X$ is the card drawn and $Y$ is what the receiver knows.
+
+  (b) How many different messages are needed if the sender knows what the receiver knows?
+
+  (c) How many are needed if the sender does not know it?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.entropy.known-to-receiver
+  capability: recognise
+cue: named
+difficulty:
+- idea

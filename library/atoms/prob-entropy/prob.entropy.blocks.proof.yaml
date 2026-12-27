@@ -1,0 +1,36 @@
+id: prob.entropy.blocks.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: One rounding for many letters
+gist: The entropy of independent letters adds up, and the one bit that is lost by rounding is shared by all of them.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $H(X_1,\ldots,X_n)=n\,H(X_1)$. For $n=1$ this is clear. The variables $X_{n+1}$ and $(X_1,\ldots,X_n)$ are independent. So by [[prob.finite.entropy]] (b) $H(X_1,\ldots,X_{n+1})=H(X_1,\ldots,X_n)+H(X_{n+1})$, and $H(X_{n+1})=H(X_1)$.
+
+  *Step 2.* Apply [[prob.finite.source-coding]] (b) to the random row $(X_1,\ldots,X_n)$. Every prefix code has an average length of at least $n\,H(X_1)$, and one has less than $n\,H(X_1)+1$. Below this bound only finitely many lists of word lengths are possible, since all chances are positive. So there is a least average length $L_n$, and it lies between these bounds. Divide by $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.entropy.blocks
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: The entropy of independent variables is the sum.
+- atom: prob.finite.source-coding
+  capability: apply
+  reason: The best average length lies less than one bit above the entropy.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $H(X_1,\ldots,X_n)=n\,H(X_1)$.
+  title: The entropy of a row
+- id: s2
+  output: Apply [[prob.finite.source-coding]] (b) to the random row $(X_1,\ldots,X_n)$.
+  title: Code the whole row
+  after:
+  - s1

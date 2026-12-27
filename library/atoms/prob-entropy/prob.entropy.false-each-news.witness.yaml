@@ -1,0 +1,26 @@
+id: prob.entropy.false-each-news.witness
+kind: witness
+cluster: prob-entropy
+status: draft
+title: A test for a rare disease
+gist: After a positive test one hesitates between ill and healthy more than before.
+body: |-
+  One of ten persons has a disease. A test is positive for every ill person and for one of nine healthy ones. Then it is positive with the chance $\frac1{10}+\frac9{10}\cdot\frac19=\frac15$. A person with a positive test is ill with the chance $\frac12$. So let $X$ tell whether a person is ill and $Y$ whether the test is positive. We have
+  $$H(X\mid Y=\text{positive})=1,\qquad H(X)<1,$$
+  because the two values of $X$ are not equally likely. In fact $H(X)$ is about $0.469$.
+
+  *What is true*
+
+  A person with a negative test is surely healthy. So the average uncertainty after the test is $\frac15\cdot1+\frac45\cdot0=\frac15$. This average is $H(X\mid Y)$, and it is never larger than $H(X)$, by [[prob.finite.entropy]] (b).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.entropy.false-each-news
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: The entropy of a variable with two values.
+parts:
+- id: what-is-true
+  title: What is true

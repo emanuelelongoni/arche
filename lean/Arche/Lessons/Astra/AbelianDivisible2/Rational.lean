@@ -73,4 +73,81 @@ lemma clearDen (t : Free E) (d : Divisible E) (r : ℚ) (x : E) (a : ℤ) (b : �
       clearDen t d r _ _ _ hr r.num_div_den,smul_comm s.den r.num,
       clearDen t d s _ _ _ hs s.num_div_den,mul_smul]
 
+section
+variable [Module ℚ E]
+
+lemma fraction (r : ℚ) (x : E) (a : ℤ) (b : ℕ) (hb : 0 < b) (h : (a : ℚ)/b = r) :
+    b • (r • x) = a • x := by
+  rw [← Nat.cast_smul_eq_nsmul ℚ,← Int.cast_smul_eq_zsmul ℚ,smul_smul,← h,
+    mul_div_cancel₀ _ (by positivity)]
+
+lemma converse (E : Type*) [AddCommGroup E] [Module ℚ E] : Free E ∧ Divisible E := by
+  have inv (n : ℕ) (hn : 0 < n) (x : E) : n • ((n : ℚ)⁻¹ • x) = x := by
+    rw [← Nat.cast_smul_eq_nsmul ℚ,smul_smul,mul_inv_cancel₀ (by positivity),one_smul]
+  refine ⟨fun x n hn h => ?_,fun n hn x => ⟨_,inv n hn x⟩⟩
+  exact (inv n hn x).symm.trans (by rw [smul_comm,h,smul_zero])
+
+lemma linear [Module ℚ F] (f : E →+ F) (r : ℚ) (x : E) : f (r • x) = r • f x := by
+  apply cancel (converse F).1 r.den_pos
+  rw [← map_nsmul,fraction r x _ _ r.den_pos r.num_div_den,map_zsmul,
+    fraction r (f x) _ _ r.den_pos r.num_div_den]
+
+lemma subspace (U : AddSubgroup E) :
+    Divisible U ↔ ∀ x ∈ U, ∀ r : ℚ, r • x ∈ U := by
+  constructor
+  · intro hu x hx r
+    obtain ⟨y,hy⟩ := hu _ r.den_pos ⟨r.num • x,U.zsmul_mem hx _⟩
+    have eq : r • x = y.val := cancel (converse E).1 r.den_pos
+      ((fraction r x _ _ r.den_pos r.num_div_den).trans (congrArg Subtype.val hy).symm)
+    exact eq.symm ▸ y.property
+  · intro h n hn x
+    refine ⟨⟨(n : ℚ)⁻¹ • x.val,h _ x.2 _⟩,Subtype.ext ?_⟩
+    change n • ((n : ℚ)⁻¹ • x.val) = x.val
+    rw [← Nat.cast_smul_eq_nsmul ℚ,smul_smul,mul_inv_cancel₀ (by positivity),one_smul]
+
+def axis (b : E) : ℚ →+ E := ⟨⟨fun r => r • b,zero_smul _ _⟩,fun r s => add_smul r s b⟩
+
+lemma basis {I : Type v} (B : Module.Basis I ℚ E) :
+    (∀ i, ∃ e : ℚ ≃+ (axis (B i)).range, ∀ r, (e r).val = r • B i) ∧
+    (∀ x : E, ∃! t : I →₀ ℚ, t.sum (fun i r => r • B i) = x) ∧
+    Nonempty (E ≃+ (I →₀ ℚ)) := by
+  refine ⟨fun i => ?_,fun x => ?_,⟨B.repr.toAddEquiv⟩⟩
+  · have inj : Injective (axis (B i)) := by
+      apply (injective_iff_map_eq_zero _).mpr
+      intro r h
+      exact (smul_eq_zero.mp (show r • B i = 0 from h)).resolve_right (B.ne_zero i)
+    exact ⟨AddMonoidHom.ofInjective inj,fun _ => rfl⟩
+  · have h (t : I →₀ ℚ) : B.repr.symm t = t.sum (fun i r => r • B i) := B.repr_symm_apply t
+    exact ⟨B.repr x,(h _).symm.trans (B.repr.symm_apply_apply x),fun y hy =>
+      B.repr.symm.injective ((h y).trans (hy.trans (B.repr.symm_apply_apply x).symm))⟩
+
+end
+
+/-- Uniqueness of the action for every fraction, and the structural consequences.
+The statement about homomorphisms uses any rational structure on their target. -/
+theorem certificate (E : Type u) [AddCommGroup E] :
+    (∀ [Module ℚ E], Free E ∧ Divisible E) ∧
+    ∀ (t : Free E) (d : Divisible E),
+    (∀ x : E, ∀ n : ℕ, 0 < n → ∃! y : E, n • y = x) ∧
+    (∀ [Module ℚ E], ∀ (r : ℚ) (x : E), r • x = scale d r x) ∧
+    letI := module t d
+    (∀ (r : ℚ) (x : E) (a : ℤ) (b : ℕ), 0 < b → (a : ℚ)/b = r →
+      ∀ y : E, b • y = a • x ↔ y = r • x) ∧
+    (∀ (F : Type v) [AddCommGroup F] [Module ℚ F] (f : E →+ F) (r : ℚ) (x : E),
+      f (r • x) = r • f x) ∧
+    (∀ U : AddSubgroup E, Divisible U ↔ ∀ x ∈ U, ∀ r : ℚ, r • x ∈ U) ∧
+    ∀ (I : Type v) (B : Module.Basis I ℚ E),
+      (∀ i, ∃ e : ℚ ≃+ (axis (B i)).range, ∀ r, (e r).val = r • B i) ∧
+      (∀ x : E, ∃! s : I →₀ ℚ, s.sum (fun i r => r • B i) = x) ∧
+      Nonempty (E ≃+ (I →₀ ℚ)) := by
+  refine ⟨fun [_] => converse E,fun t d => ⟨division t d,?_,?_⟩⟩
+  · intro _ r x
+    exact cancel t r.den_pos ((fraction r x _ _ r.den_pos r.num_div_den).trans
+      (clearDen t d r x _ _ r.den_pos r.num_div_den).symm)
+  · let := module t d
+    refine ⟨?_,fun _ _ _ => linear,subspace,fun _ => basis⟩
+    intro r x a b hb h y
+    exact ⟨fun e => cancel t hb (e.trans (fraction r x a b hb h).symm),
+      fun e => e.symm ▸ fraction r x a b hb h⟩
+
 end Arche.Lessons.Astra.AbelianDivisible2.Rational

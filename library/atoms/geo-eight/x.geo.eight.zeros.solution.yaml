@@ -1,0 +1,46 @@
+id: x.geo.eight.zeros.solution
+kind: solution
+cluster: geo-eight
+status: draft
+title: The lattice forces them
+gist: A lattice that reaches the bound forces the function to vanish at all its vectors, and this lattice has vectors
+  of every even square of the length.
+body: |-
+  *The answer*
+
+  The lattice $E_8$ reaches the bound that $g$ gives. So $g$ and $\hat g$ are $0$ at all vectors of $E_8$ other than $0$, and $E_8$ has vectors with $|x|^2=2m$ for every $m\ge1$.
+
+  *The argument*
+
+  *Step 1.* The functions $g$ and $\hat g$ are $0$ at all $x\in E_8$ with $x\ne0$. By [[geo.eight.magic]] $g$ satisfies the conditions in [[geo.eight.linear-bound]] with $r=\sqrt2$, and $\frac{\hat g(0)}{g(0)}=1$. By [[nt.modforms.e8]] the vectors of $E_8$ other than $0$ have at least the length $\sqrt2$, and the covolume of $E_8$ is $1$. So [[geo.eight.equality]] gives $g=0$ on $E_8$ and $\hat g=0$ on $E_8^*$, except at $0$. By the first step of [[nt.modforms.theta-lattices.proof]] $E_8^*=E_8$.
+
+  *Step 2.* The claim holds. Let $|x|^2=2m$ with an integer $m\ge1$. By [[nt.modforms.e8]] there are $240\,\sigma_3(m)>0$ vectors $y\in E_8$ with $|y|^2=2m$. As $g$ and $\hat g$ depend only on the length, $g(x)=g(y)=0$ and $\hat g(x)=\hat g(y)=0$. $\blacksquare$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+solves: x.geo.eight.zeros
+requires:
+- atom: geo.eight.equality
+  capability: apply
+  reason: Get zeros from a lattice that reaches the bound.
+- atom: nt.modforms.e8
+  capability: apply
+  reason: Find vectors of every even square of the length.
+- atom: nt.modforms.theta-lattices.proof
+  capability: apply
+  reason: Know that the lattice is its own dual lattice.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Zeros on the lattice
+  output: The functions $g$ and $\hat g$ are $0$ at all $x\in E_8$ with $x\ne0$.
+- id: s2
+  title: All vectors of these lengths
+  output: The claim holds.
+  after:
+  - s1

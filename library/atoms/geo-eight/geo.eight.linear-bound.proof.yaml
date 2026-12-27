@@ -1,0 +1,81 @@
+id: geo.eight.linear-bound.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Sum over all differences of centres
+gist: One sum over the differences of centres is small because of the signs of the function, and large because of
+  the signs of its transform.
+body: |-
+  *The idea*
+
+  Take the sum of $f$ over all differences of two centres. Different centres are far apart, so only the differences $0$ can contribute something positive. Poisson's formula writes the same sum with $\hat f$. There no term is negative, and the term for the frequency $0$ is large if there are many centres.
+
+  *The argument*
+
+  *Step 1.* Let $\Lambda=A\mathbb Z^n$ be a lattice with $D=|\det A|$, and let $v_1,\ldots,v_N$ be points such that the sets $v_j+\Lambda$ are disjoint and any two different points of their union $P$ have at least the distance $r$. Then $\frac ND\le\frac{f(0)}{\hat f(0)}$. Consider
+  $$\Sigma=\sum_{j=1}^N\sum_{k=1}^N\sum_{x\in\Lambda}f(x+v_j-v_k).$$
+  The vector $x+v_j-v_k$ is the difference of the points $x+v_j$ and $v_k$ of $P$. These points are equal only for $j=k$ and $x=0$. Otherwise the vector has at least the length $r$, and the term is at most $0$. So $\Sigma\le Nf(0)$. On the other hand, by [[ana.transform.poisson-lattice]]
+  $$\Sigma=\frac1D\sum_{y\in\Lambda^*}\hat f(y)\sum_{j,k}e^{2\pi i\langle y,v_j-v_k\rangle}=\frac1D\sum_{y\in\Lambda^*}\hat f(y)\,\Bigl|\sum_{j=1}^Ne^{2\pi i\langle y,v_j\rangle}\Bigr|^2.$$
+  No term is negative, and the one for $y=0$ is $\hat f(0)N^2$. So $\frac{\hat f(0)N^2}D\le Nf(0)$.
+
+  *Step 2.* The bound holds for periodic packings of unit balls. Let $P$ be the union of the disjoint sets $v_j+\Lambda$. Then $\frac r2P$ is the union of the sets $\frac r2v_j+\frac r2\Lambda$, and any two different points of it have at least the distance $r$. The lattice $\frac r2\Lambda$ belongs to a matrix with the determinant $\pm\bigl(\frac r2\bigr)^nD$. So the first step gives $\frac ND\le\bigl(\frac r2\bigr)^n\frac{f(0)}{\hat f(0)}$. By [[geo.eight.periodic]] (a) the density is $\frac{NV_n}D$.
+
+  *Step 3.* The bound holds for every packing. If a packing had a greater upper density, by [[geo.eight.periodic]] (b) some periodic packing would also have a density greater than the bound. $\blacksquare$
+
+  *Remarks*
+
+  The proof needs no knowledge about how the balls lie. All the work is in finding a good function $f$. For most dimensions nobody knows the best one.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.linear-bound
+requires:
+- atom: ana.transform.poisson-lattice
+  capability: apply
+  reason: Write the sum over the differences as a sum over the dual lattice.
+- atom: geo.eight.periodic
+  capability: apply
+  reason: Pass from periodic packings to all packings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One sum in two ways
+  output: If the $N$ sets $v_j+\Lambda$ are disjoint and different points of their union have at least the distance
+    $r$, then $\frac ND\le\frac{f(0)}{\hat f(0)}$.
+- id: s2
+  title: Periodic packings
+  output: The bound holds for periodic packings of unit balls.
+  after:
+  - s1
+- id: s3
+  title: All packings
+  output: The bound holds for every packing.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The function $f$ is continuous, with the bounds for $f$ and $\hat f$
+  used_in:
+  - s1
+- hypothesis: $f(x)\le0$ for $|x|\ge r$
+  used_in:
+  - s1
+- hypothesis: $\hat f\ge0$
+  used_in:
+  - s1
+- hypothesis: $\hat f(0)>0$
+  used_in:
+  - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The sum $\Sigma$ of $f$ over all differences of centres is at most $Nf(0)$, and by Poisson's formula it
+    is at least $\frac{\hat f(0)N^2}D$.
+  span:
+  - s1
+  distance: 1

@@ -1,0 +1,94 @@
+id: geo.eight.double-zeros.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Move the three rays together
+gist: The square of the sine is a combination of three translations, and above the point i the three translated integrals
+  add up to the fourth one.
+body: |-
+  *The idea*
+
+  We have $-4\sin^2\frac{\pi s}2=e^{i\pi s}-2+e^{-i\pi s}$. A factor $e^{\mp i\pi s}$ moves the path of the integral by $1$ to the left or to the right. So the right side is a sum over three vertical rays. All three are led through the point $i$, and above this point the functional equation adds the three functions up.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Put $e^{\pi isz}$ in place of $e_x(z)$ in the definition of $f$, for complex $s$ with $\operatorname{Re}s>-1$. On the three segments this function of $z$ is bounded, for $s$ in a bounded set. For $z=it$ with $t\ge1$ we have $|\varrho(it)e^{-\pi st}|\le Ce^{-\pi t(1+\operatorname{Re}s)}$. So by the bounds in the first step of [[geo.eight.functional-equation.proof]] the integrals over the parts of the paths where $\frac1N\le\operatorname{Im}z\le N$ converge for $N\to\infty$, uniformly for $s$ in each closed disc in the half-plane $\operatorname{Re}s>-1$. They are holomorphic in $s$, since one may insert the power series of the exponential function. So the limit is holomorphic by [[ana.complex.morera]] (b).
+
+  *Step 2.* For $s>2$ the integral $J(s)=\int_0^{i\infty}\Phi(z)e^{\pi isz}\,dz$ along the imaginary axis converges absolutely, and
+  $$-4\sin^2\Bigl(\frac{\pi s}2\Bigr)J(s)=\int_{-1}^{-1+i\infty}\Phi(z+1)e^{\pi isz}dz-2\int_0^{i\infty}\Phi(z)e^{\pi isz}dz+\int_1^{1+i\infty}\Phi(z-1)e^{\pi isz}dz.$$
+  For $t\le1$ we have $|\Phi(it)|\le t^2Ce^{-\pi/t}$, and for $t\ge1$ the additional bound gives $|\Phi(it)e^{-\pi st}|\le C(1+t^2)e^{-(s-2)\pi t}$. So the integral converges. Substitute $z+1$ for $z$ in $e^{-i\pi s}J(s)$ and $z-1$ for $z$ in $e^{i\pi s}J(s)$.
+
+  *Step 3.* For $s>2$ the vertical path from $-1$ to $-1+i\infty$ may be replaced by the segment from $-1$ to $i$ followed by the ray from $i$ to $i\infty$, and the path from $1$ to $1+i\infty$ by the segment from $1$ to $i$ followed by the same ray. Join the points $-1+iY$ and $iY$ with $Y>1$ by a segment. On it $|\Phi(z+1)e^{\pi isz}|\le C(2+Y^2)e^{-(s-2)\pi Y}$, because $z+1$ has a real part between $0$ and $1$. This tends to $0$ for $Y\to\infty$. Near $-1$ both paths lie in the disc $|z+1-i|\le1$, so the ends can be joined as in the fourth step of [[geo.eight.functional-equation.proof]]. In between the function is holomorphic, and the integral over a closed path is $0$. The path from $1$ is treated in the same way.
+
+  *Step 4.* Part (b) holds. By the second and the third step $-4\sin^2\bigl(\frac{\pi s}2\bigr)J(s)$ is the sum of the first three integrals in the definition of $f$, with $e^{\pi isz}$ in place of $e_x(z)$, and of
+  $$\int_i^{i\infty}\bigl(\Phi(z+1)-2\Phi(z)+\Phi(z-1)\bigr)e^{\pi isz}\,dz=2\int_i^{i\infty}\varrho(z)e^{\pi isz}\,dz.$$
+  So $h(s)=-4i\sin^2\bigl(\frac{\pi s}2\bigr)J(s)$. With $z=it$ we have $J(s)=i\int_0^\infty\Phi(it)e^{-\pi st}\,dt$, and $-4i\cdot i=4$. $\blacksquare$
+
+  *Remarks*
+
+  For $s=4,6,8,\ldots$ the factor $\sin^2\frac{\pi s}2$ has a double zero. So $f(x)=0$ if $|x|^2$ is one of these numbers. For $s\le2$ the integral on the right side need not converge, and the formula says nothing. But $h$ is still there.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.double-zeros
+requires:
+- atom: geo.eight.functional-equation.proof
+  capability: apply
+  reason: Use the bounds near the ends of the paths.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Show that a limit of holomorphic functions is holomorphic.
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Know that the integral around a triangle is zero.
+- atom: ana.complex.primitive
+  capability: apply
+  reason: Move a path inside a disc.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Dependence on the length
+  output: Part (a) holds.
+- id: s2
+  title: Three rays
+  output: For $s>2$ the product $-4\sin^2(\frac{\pi s}2)J(s)$ is a sum of integrals along the rays above $-1$, $0$
+    and $1$.
+- id: s3
+  title: Through the point i
+  output: For $s>2$ the outer two rays may be led through the point $i$.
+- id: s4
+  title: Add them up
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The bound for $\varrho$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\Phi(z+1)-2\Phi(z)+\Phi(z-1)=2\varrho(z)$
+  used_in:
+  - s4
+- hypothesis: The bound for $\Phi$ when $\operatorname{Im}z\ge1$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\varrho(z+1)=\varepsilon\varrho(z)$
+  used_in: []
+  note: Not used here. It gives the behaviour under the Fourier transform.
+techniques:
+- atom: tech.deform-and-watch
+  citation: The outer two rays are led through the point $i$. The integrals do not change, and above $i$ the three
+    paths are one.
+  span:
+  - s3
+  distance: 1

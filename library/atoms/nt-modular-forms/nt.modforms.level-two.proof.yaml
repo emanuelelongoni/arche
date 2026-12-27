@@ -1,0 +1,84 @@
+id: nt.modforms.level-two.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Combinations that no longer notice the exchange
+gist: The two maps permute the three functions up to signs, so symmetric expressions are modular forms, and the first
+  coefficients say which ones.
+body: |-
+  *The idea*
+
+  None of the three functions is a modular form for all of $SL_2(\mathbb Z)$. But the two basic maps only exchange them, with signs and a factor. An expression that does not change under the exchange is a modular form, and the spaces of small weight contain very few.
+
+  *The argument*
+
+  *Step 1.* Part (a) and the first claim of (b) hold. For odd $n$ no divisor of $n$ is divisible by $4$, so $r_4(n)=8\sigma_1(n)$ by [[nt.modforms.four-squares]]. The even terms of $V-W$ cancel, and the odd ones are $2r_4(n)p^n=16\sigma_1(n)p^n$. For $z+1$ in place of $z$ the number $p$ becomes $-p$.
+
+  *Step 2.* The other claims of (b) hold. In [[nt.modforms.four-squares.proof]] it is shown that
+  $$V(z)=\frac13\Bigl(4E_2(2z)-E_2\bigl(\tfrac z2\bigr)\Bigr),\qquad V\Bigl(-\frac1z\Bigr)=-z^2V(z),$$
+  $$V\Bigl(1-\frac1z\Bigr)=-8z^2\sum_{n\ge1}\sigma_1(n)\bigl(1-(-1)^n\bigr)p^n=-z^2U(z).$$
+  The left side of the last equation is $W(-\frac1z)$ by the first step. And $U(-\frac1z)=V(-\frac1z)-W(-\frac1z)=-z^2(V-U)=-z^2W$.
+
+  *Step 3.* Part (c) holds. Let $A=U^2+UW+W^2$, $B=\frac12(U+V)(V+W)(W-U)$ and $C=(UVW)^2$. Under $z\mapsto z+1$ the function $A$ becomes $U^2-UV+V^2$, and with $V=U+W$ this is $A$ again. The factors of $B$ become $W-U$, $V+W$ and $V+U$, so $B$ stays the same, and so does $C$. Under $z\mapsto-\frac1z$ the function $A$ becomes $z^4A$. The factors of $B$ become $-z^2(V+W)$, $-z^2(U+V)$ and $-z^2(U-W)$, so $B$ becomes $z^6B$. And $C$ becomes $z^{12}C$. All three are power series in $p$ that do not change under $p\mapsto-p$, so they are power series in $q=p^2$. By [[nt.modforms.generators]] they are modular forms of the weights $4$, $6$ and $12$. They begin with $A=1+\cdots$, $B=\frac12\cdot1\cdot2\cdot1+\cdots=1+\cdots$ and $C=256q+\cdots$. By [[nt.modforms.structure]] $M_4=\mathbb CE_4$, $M_6=\mathbb CE_6$ and $S_{12}=\mathbb C\Delta$. So $A=E_4$, $B=E_6$ and $C=256\Delta$.
+
+  *Step 4.* Part (d) holds. By [[nt.modforms.delta]] $\Delta$ has no zeros in $\mathbb H$, so by (c) none of the three functions has one. For $z=it$ we have $p=e^{-\pi t}>0$. All coefficients of $U$ and $V$ are at least $0$, and some are positive. So $U(it)>0$ and $V(it)>0$. For $z=it$ the last equation in (b) says $W\bigl(\frac it\bigr)=t^2U(it)>0$. $\blacksquare$
+
+  *Remarks*
+
+  With $\theta(z)=\sum_{n\in\mathbb Z}p^{n^2}$ we have $V=\theta(z)^4$ and $W=\theta(z+1)^4$, because the fourth power of the series counts sums of four squares. In the same way $U$ is the fourth power of $\sum_{n\in\mathbb Z}p^{(n+1/2)^2}$, and (a) is a famous identity of Jacobi between three fourth powers.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: nt.modforms.level-two
+requires:
+- atom: nt.modforms.four-squares
+  capability: apply
+  reason: Compare the numbers of sums of four squares with divisor sums.
+- atom: nt.modforms.four-squares.proof
+  capability: apply
+  reason: Use the behaviour of the series under the two maps that is computed there.
+- atom: nt.modforms.generators
+  capability: apply
+  reason: Test only the two basic maps.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Recognise a modular form by its first coefficient.
+- atom: nt.modforms.delta
+  capability: apply
+  reason: Use that $\Delta$ has no zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The first map
+  output: Part (a) and the first claim of (b) hold.
+- id: s2
+  title: The second map
+  output: The other claims of (b) hold.
+  after:
+  - s1
+- id: s3
+  title: Three modular forms
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Zeros and signs
+  output: Part (d) holds.
+  after:
+  - s2
+  - s3
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The maps $S$ and $T$ are the moves. The expressions $U^2+UW+W^2$, $\frac12(U+V)(V+W)(W-U)$ and $(UVW)^2$
+    change only by the factor of a modular form.
+  span:
+  - s3
+  distance: 2

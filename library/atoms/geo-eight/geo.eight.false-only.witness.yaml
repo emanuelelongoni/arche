@@ -1,0 +1,29 @@
+id: geo.eight.false-only.witness
+kind: witness
+cluster: geo-eight
+status: draft
+title: Take one ball away
+gist: The density does not notice a single ball.
+body: |-
+  Let $L=\sqrt2\,E_8$, let $p\ne0$ be a point of $L$, and let $P$ be $L$ without $p$. This is a packing that contains $0$. For every $R>0$ the number of points in the ball of radius $R$ is the one of $L$ or one less. After division by $R^8$ the difference tends to $0$. So $P$ has the same upper density as $L$, which is $\frac{\pi^4}{384}$ by [[geo.eight.theorem]].
+
+  But $P$ is no lattice. It contains $-p$, and it does not contain $-(-p)=p$.
+
+  *What is true*
+
+  One may take away infinitely many balls in this way, as long as their number in the ball of radius $R$, divided by $R^8$, tends to $0$. The upper density describes the packing far away and on average.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.eight.false-only
+  capability: read
+  reason: Test the claim on a lattice with a gap.
+- atom: geo.eight.theorem
+  capability: apply
+  reason: Know the density of the lattice.
+refutes: geo.eight.false-only
+parts:
+- id: what-is-true
+  title: What is true

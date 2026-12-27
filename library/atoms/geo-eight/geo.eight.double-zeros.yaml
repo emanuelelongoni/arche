@@ -1,0 +1,22 @@
+id: geo.eight.double-zeros
+kind: statement
+cluster: geo-eight
+status: draft
+title: Zeros at the lengths of the lattice
+gist: For long vectors the four integrals are one integral multiplied by the square of a sine, which vanishes at every
+  even square of the length.
+body: |-
+  Let $\varepsilon$, $\varrho$, $\Phi$ and $f$ be as in [[geo.eight.functional-equation]].
+
+  (a) There is a holomorphic function $h$ on the half-plane $\operatorname{Re}s>-1$ with $f(x)=h(|x|^2)$ for all $x\in\mathbb R^8$.
+
+  (b) Suppose that there is also a number $C$ with $|\Phi(z)|\le C(1+|z|^2)e^{2\pi\operatorname{Im}z}$ whenever $\operatorname{Im}z\ge1$. Then for all real $s>2$
+  $$h(s)=4\sin^2\Bigl(\frac{\pi s}2\Bigr)\int_0^\infty\Phi(it)e^{-\pi st}\,dt.$$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.eight.functional-equation
+  capability: read
+  reason: Know how the function is made.

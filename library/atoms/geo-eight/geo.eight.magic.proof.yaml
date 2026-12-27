@@ -1,0 +1,101 @@
+id: geo.eight.magic.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Read the signs from the integrals
+gist: Both signs come from the comparison of the two solutions, and the constant makes the growing exponentials cancel,
+  so that the second integral converges for all vectors.
+body: |-
+  *The idea*
+
+  For $|x|^2>2$ both $g$ and $\hat g$ are the square of a sine multiplied by an integral, so the signs can be read from the functions under the integral. For $\hat g$ also the short vectors matter. The constant $\frac{36}{\pi^2}$ is chosen so that in $\hat g$ the terms $e^{2\pi t}$ cancel. Then its formula holds for all $x\ne0$.
+
+  *The argument*
+
+  Let $h_+$ and $h_-$ be the holomorphic functions in [[geo.eight.double-zeros]] (a) with $f_\pm(x)=h_\pm(|x|^2)$, and let $s=|x|^2$.
+
+  *Step 1.* The functions $f_+$, $f_-$ and $g$ have real values, and the claims about $\hat g$ and the bounds hold. By [[geo.eight.functional-equation]] $f_\pm$ are continuous with the bounds, $\hat f_+=f_+$ and $\hat f_-=-f_-$. On the imaginary axis $q$ and $p$ are real, so $\varphi$ and $\psi$ are real there, and so are $\Phi_+$ and $\Phi_-$. By [[geo.eight.double-zeros]] (b) $h_\pm(s)$ is real for real $s>2$. The function $s\mapsto\overline{h_\pm(\bar s)}$ is holomorphic too and agrees with $h_\pm$ for real $s>2$. By [[ana.complex.identity]] it is $h_\pm$. So $h_\pm(s)$ is real for all real $s>-1$.
+
+  *Step 2.* Part (a) holds. By [[geo.eight.inequality]] for $t>0$
+  $$\Phi_+(it)=-t^2\varphi\Bigl(\frac it\Bigr)<0,\qquad\Phi_-(it)=t^2\psi\Bigl(\frac it\Bigr)>0.$$
+  So for $s>2$
+  $$g(x)=4\sin^2\Bigl(\frac{\pi s}2\Bigr)\int_0^\infty\Bigl(\Phi_+(it)-\frac{36}{\pi^2}\Phi_-(it)\Bigr)e^{-\pi st}\,dt\le0.$$
+  As $g$ is continuous, this holds for $s=2$ too.
+
+  *Step 3.* Let $K(t)=\Phi_+(it)+\frac{36}{\pi^2}\Phi_-(it)$. Then $K(t)>0$ for all $t>0$, and for all real $s>0$
+  $$h_+(s)+\frac{36}{\pi^2}h_-(s)=4\sin^2\Bigl(\frac{\pi s}2\Bigr)\int_0^\infty K(t)e^{-\pi st}\,dt.$$
+  We have $K(t)=t^2\bigl(\frac{36}{\pi^2}\psi(\frac it)-\varphi(\frac it)\bigr)>0$ by [[geo.eight.inequality]]. By [[geo.eight.two-solutions]] (c) the terms with $e^{2\pi t}$ cancel, and with $\frac{36\cdot144-18144}{\pi^2}=-\frac{12960}{\pi^2}$ we get
+  $$K(t)=\frac{8640}\pi t-\frac{12960}{\pi^2}+R(t),\qquad|R(t)|\le C'e^{-\pi t}\quad(t\ge1).$$
+  For $0<t\le1$ the function $K$ is bounded, by the bounds for $\varphi$ and $\psi$ at $\frac it$. So the integral converges for all complex $s$ with $\operatorname{Re}s>0$. It is holomorphic there: for $\operatorname{Re}s\ge\delta>0$ it is the uniform limit of the integrals from $\frac1N$ to $N$. The equation holds for $s>2$ by [[geo.eight.double-zeros]] (b), and so for all $s>0$ by [[ana.complex.identity]].
+
+  *Step 4.* Part (b) holds, and $\hat g(0)=\frac{8640}\pi$. By the third step $\hat g(x)\ge0$ for $x\ne0$, and by continuity also for $x=0$. Since $|K(t)-\frac{8640}\pi t|$ is bounded by a constant $C''$ for all $t>0$, and $\int_0^\infty te^{-\pi st}dt=\frac1{\pi^2s^2}$, the integral in the third step differs from $\frac{8640}{\pi^3s^2}$ by at most $\frac{C''}{\pi s}$. For $s\to0$ we have $\frac{4\sin^2(\pi s/2)}{s^2}\to\pi^2$. So $\hat g(x)$ tends to $\pi^2\cdot\frac{8640}{\pi^3}$ for $x\to0$.
+
+  *Step 5.* We have $f_-(0)=0$, and so part (c) holds. Let $R_-(t)=\Phi_-(it)-e^{2\pi t}-144$. For real $s>2$
+  $$h_-(s)=4\sin^2\Bigl(\frac{\pi s}2\Bigr)\Bigl(\frac1{\pi(s-2)}+\frac{144}{\pi s}+\int_0^\infty R_-(t)e^{-\pi st}\,dt\Bigr).$$
+  The function $R_-$ is bounded for $0<t\le1$, and $|R_-(t)|\le Ce^{-\pi t}$ for $t\ge1$. So the last integral is holomorphic for $\operatorname{Re}s>-1$. The square of the sine has double zeros at $0$ and $2$. So the right side is holomorphic for $\operatorname{Re}s>-1$, if one gives it the limits as values at $0$ and $2$. By [[ana.complex.identity]] the equation holds there. For $s\to0$ the bracket is $\frac{144}{\pi s}$ and a bounded term, and $\sin^2\frac{\pi s}2$ is at most $\frac{\pi^2s^2}4$. So $h_-(0)=0$. Finally $g(0)=f_+(0)=\hat g(0)$. $\blacksquare$
+
+  *Remarks*
+
+  The expression for $g$ in the second step has no formula of this kind for short vectors. There the terms $e^{2\pi t}$ do not cancel but add up. This is as it must be: $g(0)>0$, so $g$ changes its sign somewhere, and it does so at $|x|=\sqrt2$, where the integral has a pole.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.magic
+requires:
+- atom: geo.eight.double-zeros
+  capability: apply
+  reason: Write the functions as a sine and an integral.
+- atom: geo.eight.two-solutions
+  capability: apply
+  reason: Know the growth of the two functions.
+- atom: geo.eight.inequality
+  capability: apply
+  reason: Read the signs.
+- atom: geo.eight.functional-equation
+  capability: apply
+  reason: Know the transforms and the bounds.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry the formulas over to short vectors.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Know that a uniform limit of holomorphic functions is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Real values and the transform
+  output: The functions $f_+$, $f_-$ and $g$ have real values, $\hat g=f_++\frac{36}{\pi^2}f_-$, and the bounds hold.
+- id: s2
+  title: The sign of the function
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: A formula for all vectors
+  output: For all real $s>0$ we have $h_+(s)+\frac{36}{\pi^2}h_-(s)=4\sin^2(\frac{\pi s}2)\int_0^\infty K(t)e^{-\pi
+    st}dt$ with $K>0$.
+  after:
+  - s1
+- id: s4
+  title: The sign of the transform
+  output: Part (b) holds, and $\hat g(0)=\frac{8640}\pi$.
+  after:
+  - s3
+- id: s5
+  title: The value at zero
+  output: We have $f_-(0)=0$, and part (c) holds.
+  after:
+  - s4
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The factor $\frac{36}{\pi^2}$ is the only one for which the terms $e^{2\pi t}$ in $\hat g$ cancel.
+  span:
+  - s3
+  distance: 2

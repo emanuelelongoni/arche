@@ -1,0 +1,31 @@
+id: x.geo.eight.line
+kind: problem
+cluster: geo-eight
+status: draft
+title: Intervals on a line
+gist: Find out whether the bound knows the obvious answer in dimension one.
+body: |-
+  Unit balls in $\mathbb R^1$ are intervals of length $2$. They can fill the line, and a density cannot be greater than $1$. Let $f(x)=\max(0,1-|x|)$ for $x\in\mathbb R$.
+
+  (a) Compute $\hat f$, and show that $f$ satisfies the conditions in [[geo.eight.linear-bound]] with $r=1$. Which bound does one get?
+
+  (b) By [[geo.eight.equality]] the function $\hat f$ must have certain zeros. Which ones, and does it have them?
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.eight.linear-bound
+  capability: read
+  reason: Know the bound.
+- atom: geo.eight.equality
+  capability: read
+  reason: Know what follows if the bound is reached.
+exercises:
+- atom: geo.eight.linear-bound
+  capability: apply
+- atom: geo.eight.equality
+  capability: apply
+cue: named
+difficulty:
+- length

@@ -1,0 +1,26 @@
+id: nt.modforms.derivatives
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Derivatives of modular forms
+gist: The derivative of a modular form is a modular form again after a correction with the series of weight two.
+body: |-
+  For a holomorphic function $f$ on $\mathbb H$ let $Df=\frac1{2\pi i}f'$. So $D$ multiplies $e^{2\pi inz}$ by $n$. Let $U$, $V$, $W$ be the functions in [[nt.modforms.level-two]].
+
+  (a) If $f\in M_k$, then $Df-\frac k{12}E_2f\in M_{k+2}$.
+
+  (b) (Ramanujan)
+  $$DE_2=\frac{E_2^2-E_4}{12},\qquad DE_4=\frac{E_2E_4-E_6}3,\qquad DE_6=\frac{E_2E_6-E_4^2}2,\qquad D\Delta=E_2\Delta.$$
+
+  (c) $\displaystyle DU=\frac{E_2U}6+\frac{U(U+2W)}6,\qquad DW=\frac{E_2W}6-\frac{W(2U+W)}6.$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.eisenstein-two
+  capability: read
+  reason: Know the function $E_2$ and how it changes.
+- atom: nt.modforms.level-two
+  capability: read
+  reason: Know the three functions.

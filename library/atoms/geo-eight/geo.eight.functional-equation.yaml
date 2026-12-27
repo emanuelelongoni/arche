@@ -1,0 +1,30 @@
+id: geo.eight.functional-equation
+kind: statement
+cluster: geo-eight
+status: draft
+title: Eigenfunctions of the Fourier transform from a functional equation
+gist: A function on the half-plane with two simple symmetries gives a function on eight-dimensional space that the
+  Fourier transform keeps, up to the sign.
+body: |-
+  Let $\varepsilon=1$ or $\varepsilon=-1$. Let $\varrho:\mathbb H\to\mathbb C$ be holomorphic, and let $\Phi(z)=\varepsilon z^2\varrho\bigl(-\frac1z\bigr)$. Suppose that for all $z\in\mathbb H$
+
+  - $\varrho(z+1)=\varepsilon\varrho(z)$,
+  - $\Phi(z+1)-2\Phi(z)+\Phi(z-1)=2\varrho(z)$,
+
+  and that there is a number $C$ with $|\varrho(z)|\le Ce^{-\pi\operatorname{Im}z}$ whenever $\operatorname{Im}z\ge\frac12$.
+
+  For $x\in\mathbb R^8$ let $e_x(z)=e^{\pi i|x|^2z}$ and
+  $$f(x)=i\Bigl(\int_{-1}^i\Phi(z+1)e_x(z)\,dz+\int_1^i\Phi(z-1)e_x(z)\,dz-2\int_0^i\Phi(z)e_x(z)\,dz+2\int_i^{i\infty}\varrho(z)e_x(z)\,dz\Bigr).$$
+  The first three integrals run along segments, without the beginning, and the last one along the imaginary axis. Then the integrals converge absolutely, $f$ is continuous, and there is a number $C'$ with $|f(x)|\le C'e^{-\sqrt2\pi|x|}$ for all $x\in\mathbb R^8$. And
+  $$\hat f=\varepsilon f.$$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: ana.multipliers.transform
+  capability: read
+  reason: Know the Fourier transform in several variables.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know integrals along paths in the plane.

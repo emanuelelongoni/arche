@@ -1,0 +1,89 @@
+id: nt.modforms.derivatives.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: The same error twice
+gist: Differentiation produces an error in the transformation, the series of weight two has the same error, and the
+  difference has none.
+body: |-
+  *The idea*
+
+  If one differentiates $f(-\frac1z)=z^kf(z)$, the factor $z^k$ gives an additional term. The function $E_2$ has an additional term of the same form. So one can be used to cancel the other.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Differentiate $f(-\frac1z)=z^kf(z)$, multiply by $z^2$ and divide by $2\pi i$. This gives $(Df)(-\frac1z)=z^{k+2}Df(z)+\frac{k}{2\pi i}z^{k+1}f(z)$. By [[nt.modforms.eisenstein-two]]
+  $$\frac k{12}(E_2f)\Bigl(-\frac1z\Bigr)=\frac k{12}\Bigl(z^2E_2(z)+\frac{6z}{\pi i}\Bigr)z^kf(z)=z^{k+2}\frac k{12}E_2(z)f(z)+\frac k{2\pi i}z^{k+1}f(z).$$
+  The difference has the behaviour of the weight $k+2$. It is a power series in $q$. Use [[nt.modforms.generators]].
+
+  *Step 2.* Part (b) holds. By the first step $DE_4-\frac13E_2E_4$ is in $M_6$ and begins with $-\frac13$, and $DE_6-\frac12E_2E_6$ is in $M_8$ and begins with $-\frac12$. By [[nt.modforms.structure]] $M_6=\mathbb CE_6$ and $M_8=\mathbb CE_4^2$. The formula for $\Delta$ is in [[nt.modforms.delta.proof]]. For $E_2$ differentiate its transformation in the same way:
+  $$(DE_2)\Bigl(-\frac1z\Bigr)=z^4DE_2(z)+\frac{z^3E_2(z)}{\pi i}+\frac{3z^2}{(\pi i)^2}.$$
+  And $\frac1{12}E_2(-\frac1z)^2=\frac1{12}\bigl(z^2E_2(z)+\frac{6z}{\pi i}\bigr)^2$ is $\frac{z^4}{12}E_2(z)^2$ with the same two additional terms. So $DE_2-\frac1{12}E_2^2$ is in $M_4=\mathbb CE_4$, and it begins with $-\frac1{12}$.
+
+  *Step 3.* Let $u=DU-\frac16E_2U$ and $w=DW-\frac16E_2W$. Then
+  $$u\,W(2U+W)+w\,U(U+2W)=0\qquad\text{and}\qquad u(2U+W)+w(U+2W)=-\frac16(2U+W)(U+2W)(W-U).$$
+  As $V=U+W$, we have $DV-\frac16E_2V=u+w$. By [[nt.modforms.level-two]] (c) $256\Delta=(UVW)^2$. Take the logarithmic derivative and use $D\Delta=E_2\Delta$. This gives
+  $$E_2=2\Bigl(\frac{DU}U+\frac{DV}V+\frac{DW}W\Bigr)=2\Bigl(\frac uU+\frac{u+w}V+\frac wW\Bigr)+E_2.$$
+  Multiply $\frac uU+\frac{u+w}V+\frac wW=0$ by $UVW$. The factor of $u$ is $VW+UW=W(2U+W)$, and the one of $w$ is $UW+UV=U(U+2W)$. For the second equation differentiate $E_4=U^2+UW+W^2$:
+  $$DE_4=(2U+W)DU+(U+2W)DW=(2U+W)u+(U+2W)w+\tfrac13E_2E_4.$$
+  By (b) this is $\frac13E_2E_4-\frac13E_6$, and $E_6=\frac12(2U+W)(U+2W)(W-U)$ by [[nt.modforms.level-two]] (c) with $V=U+W$.
+
+  *Step 4.* Part (c) holds. Let $x=(2U+W)u$ and $y=(U+2W)w$. The third step says $Wx+Uy=0$ and $x+y=-\frac16(2U+W)(U+2W)(W-U)$. Multiply the second equation by $U$ and subtract the first one, and then do the same with $W$:
+  $$(U-W)x=(U-W)\frac{U(2U+W)(U+2W)}6,\qquad(W-U)y=-(W-U)\frac{W(2U+W)(U+2W)}6.$$
+  At each point with $E_6\ne0$ one may divide by $W-U$, $2U+W$ and $U+2W$. This gives $u=\frac16U(U+2W)$ and $w=-\frac16W(2U+W)$ there. The zeros of $E_6$ are isolated by [[ana.complex.identity]], and both sides are continuous. So the equations hold everywhere. $\blacksquare$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: nt.modforms.derivatives
+requires:
+- atom: nt.modforms.eisenstein-two
+  capability: apply
+  reason: Know the additional term of $E_2$.
+- atom: nt.modforms.generators
+  capability: apply
+  reason: Test only the two basic maps.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Recognise a modular form by its first coefficient.
+- atom: nt.modforms.delta.proof
+  capability: apply
+  reason: Know the logarithmic derivative of $\Delta$.
+- atom: nt.modforms.level-two
+  capability: apply
+  reason: Write $E_4$, $E_6$ and $\Delta$ with the three functions.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Know that the zeros of $E_6$ are isolated.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Cancel the error
+  output: Part (a) holds.
+- id: s2
+  title: The Eisenstein series
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: Two equations for two unknowns
+  output: The functions $u=DU-\frac16E_2U$ and $w=DW-\frac16E_2W$ satisfy two linear equations.
+  after:
+  - s2
+- id: s4
+  title: Solve them
+  output: Part (c) holds.
+  after:
+  - s3
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: The derivative misses the behaviour of a modular form by $\frac k{2\pi i}z^{k+1}f$. The product $\frac
+    k{12}E_2f$ misses it by the same amount and is taken away.
+  span:
+  - s1
+  - s2
+  distance: 1

@@ -1,0 +1,106 @@
+id: geo.eight.inequality.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: The quotient only falls
+gist: The derivative of the quotient factors completely, and each factor is visibly positive.
+body: |-
+  *The idea*
+
+  The two functions are not of the same kind, and the number $\frac{36}{\pi^2}$ looks strange. It is the limit of the quotient for $t\to0$. So it is enough to show that the quotient falls when $t$ grows.
+
+  *The argument*
+
+  Let $A=E_2E_4-E_6$, $F=A^2$ and $G=U^3(2U^2+5UW+5W^2)$, with the functions $U,V,W$ in [[nt.modforms.level-two]]. Let $D=\frac1{2\pi i}\frac d{dz}$, $J=U+2W$ and $m=VW$.
+
+  *Step 1.* We have $\varphi=\frac F\Delta$ and $\psi=\frac G{2\Delta}$, and $\Delta$, $F$, $G$ are positive on the imaginary axis. By the third step of [[geo.eight.two-solutions.proof]] $\psi=\frac{128U(2U^2+5UW+5W^2)}{V^2W^2}=\frac{128G}{(UVW)^2}$, and $(UVW)^2=256\Delta$. For $z=it$ the numbers $U$, $V$, $W$ are positive by [[nt.modforms.level-two]] (d), so $\Delta$ and $G$ are positive. By [[nt.modforms.derivatives]] (b)
+  $$A=3DE_4=720\sum_{n\ge1}n\sigma_3(n)q^n,$$
+  which is positive for $q=e^{-2\pi t}$. So $\varphi(it)>0$, and we have to show $\frac FG<\frac{18}{\pi^2}$ on the imaginary axis.
+
+  *Step 2.* We have $DF\cdot G-F\cdot DG=\frac56AU^3\bigl((E_4^2-E_2E_6)(E_4+J^2)-2AE_4J\bigr)$. By [[nt.modforms.derivatives]] (b)
+  $$DA=\frac{E_2^2-E_4}{12}E_4+E_2\frac{E_2E_4-E_6}3-\frac{E_2E_6-E_4^2}2=\frac5{12}E_2A+\frac5{12}(E_4^2-E_2E_6).$$
+  So $DF=\frac56E_2F+\frac56A(E_4^2-E_2E_6)$. By part (c) there, for $a,b\ge0$
+  $$D(U^aW^b)=\frac{a+b}6E_2U^aW^b+\frac16U^aW^b\bigl(a(U+2W)-b(2U+W)\bigr).$$
+  For $G=2U^5+5U^4W+5U^3W^2$ this gives
+  $$DG=\frac56E_2G+\frac16\bigl(10U^6+30U^5W+30U^4W^2+20U^3W^3\bigr)=\frac56E_2G+\frac53U^3JE_4,$$
+  because $(U+2W)(U^2+UW+W^2)=U^3+3U^2W+3UW^2+2W^3$ and $E_4=U^2+UW+W^2$. Moreover $2U^2+5UW+5W^2=E_4+J^2$, so $G=U^3(E_4+J^2)$. In $DF\cdot G-F\cdot DG$ the terms with $\frac56E_2FG$ cancel.
+
+  *Step 3.* We have $DF\cdot G-F\cdot DG=\frac{15}2AU^3V^2W^2\bigl(E_4-\frac12E_2J\bigr)$. As $V=U+W$,
+  $$J^2-E_4=3UW+3W^2=3m,\qquad E_6=\tfrac12(2U+W)(W-U)J=\tfrac12J(3m-2E_4),$$
+  because $V+W=J$ and $(2U+W)(W-U)=-2U^2+UW+W^2=3m-2E_4$. The large bracket in the second step is $B_0+B_1E_2$ with
+  $$B_0=E_4^2(E_4+J^2)+2E_4E_6J=E_4\bigl(E_4(2E_4+3m)+(E_4+3m)(3m-2E_4)\bigr)=9m^2E_4,$$
+  $$B_1=-E_6(E_4+J^2)-2E_4^2J=-\tfrac12J\bigl((3m-2E_4)(3m+2E_4)+4E_4^2\bigr)=-\tfrac92m^2J.$$
+  So the bracket is $9m^2\bigl(E_4-\frac12E_2J\bigr)$.
+
+  *Step 4.* For $z=it$ we have $E_4-\frac12E_2J>0$. As $J^2+3U^2=4(U^2+UW+W^2)=4E_4$,
+  $$E_4-\tfrac12E_2J=\tfrac34U^2+\tfrac14J(J-2E_2).$$
+  Here $J=V+W=2+2\sum_{n\text{ even}}r_4(n)p^n>2$, where $n\ge2$ and $p=e^{-\pi t}$, and $E_2=1-24\sum\sigma_1(n)q^n<1$. So both terms are positive.
+
+  *Step 5.* The function $t\mapsto\frac{F(it)}{G(it)}$ is strictly decreasing for $t>0$, and its limit for $t\to0$ is $\frac{18}{\pi^2}$. For a function $f$ on $\mathbb H$ we have $\frac d{dt}f(it)=-2\pi(Df)(it)$. So the derivative of the quotient is $-2\pi\frac{DF\cdot G-F\cdot DG}{G^2}$ at $it$. By the third and the fourth step it is negative. For the limit replace $t$ by $\frac1t$. By the first step of [[geo.eight.two-solutions.proof]] $A(-\frac1z)=z^6A+\frac{6z^5}{\pi i}E_4$, so $A\bigl(\frac it\bigr)=-t^6A(it)+\frac6\pi t^5E_4(it)$. And $G(-\frac1z)=-z^{10}W^3(2W^2+5UW+5U^2)$. So
+  $$\frac{F(i/t)}{G(i/t)}=\frac{\bigl(\frac6\pi E_4-tA\bigr)^2}{W^3(2W^2+5UW+5U^2)}\ \text{ at }it.$$
+  For $t\to\infty$ we have $E_4\to1$, $W\to1$, $U\to0$ and $tA\to0$. So the limit is $\frac{36}{2\pi^2}$.
+
+  *Step 6.* The theorem holds. A strictly decreasing function is smaller than its limit for $t\to0$. So $F(it)<\frac{18}{\pi^2}G(it)$. Divide by $\Delta(it)>0$. $\blacksquare$
+
+  *Remarks*
+
+  In the first proof of this inequality in 2016 the functions were approximated by finitely many coefficients and the rest was estimated with a computer. That the quotient is monotone was found by Seewoo Lee in 2024, and the factorisation in the third step is from the same paper. No number has to be estimated in it.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.inequality
+requires:
+- atom: nt.modforms.level-two
+  capability: apply
+  reason: Express everything with the three functions, and know their signs.
+- atom: nt.modforms.derivatives
+  capability: apply
+  reason: Differentiate them.
+- atom: geo.eight.two-solutions.proof
+  capability: apply
+  reason: Use the form of $\psi$ with one denominator and the behaviour of $A$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One denominator
+  output: We have $\varphi=\frac F\Delta$ and $\psi=\frac G{2\Delta}$, and $\Delta$, $F$, $G$ are positive on the
+    imaginary axis.
+- id: s2
+  title: The derivatives
+  output: We have $DF\cdot G-F\cdot DG=\frac56AU^3\bigl((E_4^2-E_2E_6)(E_4+J^2)-2AE_4J\bigr)$.
+- id: s3
+  title: A complete factorisation
+  output: We have $DF\cdot G-F\cdot DG=\frac{15}2AU^3V^2W^2\bigl(E_4-\frac12E_2J\bigr)$.
+  after:
+  - s2
+- id: s4
+  title: The last factor
+  output: For $z=it$ we have $E_4-\frac12E_2J>0$.
+- id: s5
+  title: The quotient
+  output: The function $t\mapsto\frac{F(it)}{G(it)}$ is strictly decreasing, and its limit for $t\to0$ is $\frac{18}{\pi^2}$.
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  title: The inequality
+  output: The theorem holds.
+  after:
+  - s1
+  - s5
+techniques:
+- atom: tech.let-the-derivative-judge
+  citation: The two sides are compared by their quotient. Its derivative is negative, and its limit for $t\to0$ is
+    the constant.
+  span:
+  - s2
+  - s6
+  distance: 1

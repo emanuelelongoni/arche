@@ -27,10 +27,10 @@ piles:
     explanation: The cap has the area $2\pi t\,h$, a part $\frac h{2t}$ of the sphere. So $u = t \cdot \frac h{2t} = \frac
       h2 = \frac{1 - (t - 5)^2}{20}$. At $t = 3$ the sphere has not reached the ball, and at $t = 7$ it has passed it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadThunder.lean
-      declaration: Arche.Drills.Items.SpreadThunder.further_away
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSpaceThunder2/Sphere.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Sphere.further_away
+      scope: "Evaluates the four spherical-mean signals using the supplied cap height and cap area formula. Disjointness before and after is proved by the triangle inequality."
   - id: dev.ana.spread.space.thunder/hollow-source
     marks: {purpose: when-is-it-heard, capability: apply, about: [ana.spread.space], needs: [], world: space, load: 1, belief: In
         a space that is surrounded by the source the sound goes on.}
@@ -39,7 +39,7 @@ piles:
       elsewhere. The listener stands at $0$, in the middle. At which moments do they hear something?
     options:
     - From $t = 0$ to $t = 3$
-    - From $t = 2$ to $t = 3$
+    - For $2 < t < 3$
     - From $t = 2$ on, for ever
     - From $t = 2$ to $t = 6$
     notes:
@@ -51,10 +51,10 @@ piles:
     explanation: The sphere of radius $t$ around the listener lies in the source exactly for $2 < t < 3$. Before this it
       has not reached the source, and after this it has left it. It does not matter that the source is on all sides.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadThunder.lean
-      declaration: Arche.Drills.Items.SpreadThunder.hollow_source
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSpaceThunder2/Sphere.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Sphere.hollow_source
+      scope: "Nonzero signal exactly on the open interval from 2 to 3 under the spherical mean formula. Works for any probability on directions with integrable spherical traces."
 - name: plane
   title: In the plane
   show: 2
@@ -66,8 +66,7 @@ piles:
     marks: {purpose: how-a-push-fades, capability: apply, about: [ana.spread.space, ana.pde.wave], needs: [], world: three
         spaces, load: 2, belief: A sound gets weaker with time in each space.}
     form: numbers
-    question: A push with $g \ge 0$ in a small region is over, and a long time has passed. If the time since the push doubles,
-      by which factor does $u$ change? Give the limit for large $t$, and $0$ if $u$ itself is $0$.
+    question: A medium is at rest, with $u = 0$ and the speed of sound $c > 0$. At the time $0$ it gets a push $g$ that is continuous, nowhere negative, positive somewhere, and $0$ outside of a bounded region. You listen at a fixed place, a long time later. If the time since the push doubles, by which factor does $u$ change? Give the limit for large $t$, and $0$ if $u$ itself is $0$.
     rows:
     - on a line
     - in the plane
@@ -94,10 +93,10 @@ piles:
       root. If the sound has arrived, there are points in the disc where $g$ is positive. The disc only grows. So the integral
       is positive for all later times.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadThunder.lean
-      declaration: Arche.Drills.Items.SpreadThunder.never_silent
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSpaceThunder2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Plane.never_silent
+      scope: "Integrability and strict positivity of the planar wave integral after arrival for any continuous nonnegative source, even without bounded support."
 - name: dimensions
   title: Two, or something else?
   show: 1
@@ -123,7 +122,7 @@ piles:
     explanation: By the product rule $w_{rr} = r^k\left(m_{rr} + \frac{2k}r\,m_r + \frac{k(k - 1)}{r^2}\,m\right)$. As $2k
       = n - 1$, this is $w_{tt} + \frac{k(k - 1)}{r^2}w$. So $\alpha = -k(k - 1)$, with $k = \frac12, 1, 2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadThunder.lean
-      declaration: Arche.Drills.Items.SpreadThunder.what_is_in_the_way
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadSpaceThunder2/Radius.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Radius.what_is_in_the_way
+      scope: "Product rule with real exponent at positive radius, transformed radial equation and all three values of the coefficient."

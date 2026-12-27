@@ -1,0 +1,19 @@
+id: prob.codes.false-halving
+kind: refuted-claim
+cluster: prob-codes
+status: draft
+title: Always halve the weight
+gist: It is false that one finds a result with the fewest questions on average by always dividing the weight as
+  equally as possible.
+body: One of finitely many results with known chances has occurred, and it is to be found by questions with the
+  answers yes and no. As long as at least two results are possible, one asks a further question. If each question
+  divides the results that are still possible into two sets whose chances are as nearly equal as possible, then
+  the average number of questions is as small as possible.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.huffman
+  capability: read
+  reason: The least average number of questions with the answers yes and no.

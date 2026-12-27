@@ -15,7 +15,7 @@ piles:
       after $\frac12$ unit of time.
     rows:
     - When is it warmest at the distance $3$?
-    - At which distance is it warmest at the time $2$?
+    - Which positive distance has its warmest moment at the time $2$?
     - The highest temperature that the distance $4$ ever has, divided by that of the distance $1$?
     answer:
     - 9/2
@@ -52,10 +52,10 @@ piles:
     explanation: For $x^2 + 2t$ both sides are $2$. For $e^{x + t}$ both sides are $e^{x + t}$. For $e^{-2t}\sin2x$ we have
       $u_t = -2u$ but $u_{xx} = -4u$. For $x^3 + 6xt$ both sides are $6x$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
-      declaration: Arche.Drills.Items.SpreadTwoRods.solutions
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadRecoverTwoRods2/Scale.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadRecoverTwoRods2.Scale.solutions
+      scope: "Evaluates both derivatives in each of the four cases, proving the three valid solutions and refuting the sine candidate at x = pi/4 and time one."
 - name: forget
   title: What remains
   show: 2
@@ -87,10 +87,10 @@ piles:
       $0$ for the second start, which is odd, and for the fourth: $\int(1 - 2y^2)e^{-y^2}dy = \sqrt\pi - \sqrt\pi = 0$.
       For the first it is $\sqrt\pi$ and for the third $1 - \frac12$ times $\sqrt\pi$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
-      declaration: Arche.Drills.Items.SpreadTwoRods.long_after
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadRecoverTwoRods2/Bells.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadRecoverTwoRods2.Bells.long_after
+      scope: "Shows exactly the second and fourth scaled temperatures tend to zero. Proves the origin limit by dominated convergence in the heat convolution and evaluates each initial mass."
   - id: dev.ana.spread.recover.two-rods/two-corners
     marks: {purpose: sum-of-bells, capability: apply, about: [ana.pde.heat-kernel], needs: [], world: long rod, load: 1,
       belief: 'Heat has a front, as a sound has.'}
@@ -101,10 +101,10 @@ piles:
     explanation: The temperature at $x$ is $\int_0^1K_t(x - y)\,dy$. The bell is positive everywhere, so this is positive
       for every $x$, however far away. It is only extremely small there.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
-      declaration: Arche.Drills.Items.SpreadTwoRods.two_corners
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadRecoverTwoRods2/Bells.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadRecoverTwoRods2.Bells.two_corners
+      scope: "Proves the heat convolution of the indicator of the unit interval is strictly positive at every real position and every positive time."
 - name: back
   title: Going back
   show: 2
@@ -127,13 +127,12 @@ piles:
     - '3'
     - '6'
     - '2'
-    explanation: The height of the pattern is $e^{-k^2t}$. It is less than $\frac1{1000}$ if $k^2t > 6.9$. For $t = 1$ this
-      needs $k^2 > 6.9$, for $t = \frac14$ it needs $k^2 > 27.6$, and for $t = 4$ it needs $k^2 > 1.7$.
+    explanation: The height of the pattern is $e^{-k^2t}$. It is less than $\frac1{1000}$ exactly if $k^2t > \ln1000$, and $\ln1000$ lies between $6.9$ and $7$. For $t = 1$ the first square above it is $9$. For $t = \frac14$ we need $k^2 > 4\ln1000$, which lies between $27.6$ and $28$, so $k = 6$. For $t = 4$ we need $k^2 > \frac14\ln1000$, which lies between $1.7$ and $1.8$, so $k = 2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
-      declaration: Arche.Drills.Items.SpreadTwoRods.hidden_pattern
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadRecoverTwoRods2/Patterns.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadRecoverTwoRods2.Patterns.hidden_pattern
+      scope: "Derives the sine attenuation from the normalized Gaussian convolution and proves that the least positive integer frequencies with uniform pointwise error below 1/1000 are 3, 6 and 2. Uses exact exponential comparisons."
   - id: dev.ana.spread.recover.two-rods/what-is-known
     marks: {purpose: forgotten-or-lost, capability: recognise, about: [ana.spread.recover], needs: [], world: measurement,
       load: 2, belief: 'If the results are close, the starts are close.'}
@@ -155,7 +154,7 @@ piles:
       So the starts can be as far apart as one likes, for one may multiply the pattern by a large number and make it finer.
       If the temperatures were equal, then $f = g$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
-      declaration: Arche.Drills.Items.SpreadTwoRods.what_is_known
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadRecoverTwoRods2/Patterns.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadRecoverTwoRods2.Patterns.what_is_known
+      scope: "For any point and any signed difference there are two bounded continuous starts realizing it there with final differences below 10 to the minus nine everywhere. Also proves the assertion for every positive tolerance."

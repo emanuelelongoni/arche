@@ -27,10 +27,10 @@ piles:
       + \frac12\right)$. At $x = 0$, $t = 1$ both values are $0$: the halves have left. At $x = 6$, $t = 3$ one half has
       just arrived with its peak. At $x = \frac12$, $t = \frac12$ it is $\frac12\left(0 + \frac12\right)$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.StringModes.values
+      scope: "Evaluates the traveling halves of the tent at speed two and zero initial velocity at all four specified points."
   - id: dev.ana.spread.string.finger-in-the-middle/which-motions
     marks: {purpose: which-motions-allowed, capability: apply, about: [ana.pde.wave], needs: [], world: formulas, load: 2,
       belief: Only waves that look like a sine satisfy the equation of a string.}
@@ -55,10 +55,10 @@ piles:
       The first is of this kind. The third is $\frac12\left(\sin(x + 3t) + \sin(x - 3t)\right)$. The fourth is $\frac12\left((x
       + 3t)^2 + (x - 3t)^2\right)$. For the second one $u_{tt} = u_{xx}$, and the factor $9$ is missing.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.which_motions
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.StringModes.which_motions
+      scope: "Verifies the speed-three wave equation with classical second derivatives for options zero, two and three and refutes option one at x = t = π/6."
 - name: mirror
   title: Between two walls
   show: 2
@@ -87,16 +87,15 @@ piles:
       middle is at $-\frac23$. At $t = \frac12$ the formula gives $\frac12\left(F(1) + F(0)\right) = 0$. After the time
       $2$ all begins again.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.middle_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/Mirror.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.Mirror.middle_point
+      scope: "Constructs the odd periodic extension of the quarter pluck and evaluates the midpoint at all four times by the reflected wave formula."
   - id: dev.ana.spread.string.finger-in-the-middle/same-after-half
     marks: {purpose: plucked-string-in-time, capability: recognise, about: [ana.spread.string], needs: [], world: shapes,
       load: 2, belief: 'After half a period each shape is upside down, so none can be back.'}
     form: choice
-    question: A string between two walls starts from rest in the shape $f$. After half a period it has the shape $f$ again,
-      for the first time. Which shape can $f$ be?
+    question: A string between two walls starts from rest in the shape $f$. At the time $\frac Lc$, half of the common period of all tones, it has the shape $f$ again, for the first time. Which shape can $f$ be?
     options:
     - $\sin\pi x$
     - $x(1 - x)$
@@ -112,10 +111,10 @@ piles:
       when it is mirrored. This holds for $\sin2\pi x$, but then the shape is back after half a period. For $\sin\pi x$
       and $x(1 - x)$ the mirror image is $f$ itself, so after half a period they stand upside down.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.same_after_half
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/Mirror.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.Mirror.same_after_half
+      scope: "In unit length and speed, excludes both symmetric options at time one and proves the nonzero second sine mode first returns at time one, half the common period."
 - name: finger
   title: Pluck and touch
   show: 2
@@ -148,10 +147,10 @@ piles:
     explanation: The finger in the middle leaves the even tones. The pluck at $\frac14$ does not start the tones with $\sin\frac{n\pi}4
       = 0$, which are $4, 8, 12, \dots$ There remain $2, 6, 10, \dots$
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.which_survive
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.StringModes.which_survive
+      scope: "Using the unit pluck coefficient and nodal finger rule, proves exactly the tones congruent to two modulo four survive and checks the five choices."
   - id: dev.ana.spread.string.finger-in-the-middle/other-place
     marks: {purpose: tones-of-a-pluck, capability: apply, about: [ana.spread.string], needs: [], world: plucked string,
       load: 2, belief: Only a finger at the place of the pluck brings silence.}
@@ -161,10 +160,10 @@ piles:
     explanation: The tones that are still at $\frac15$ are $5, 10, 15, \dots$ These are also the tones that are still at
       $\frac25$, and so the pluck did not start them. All others are taken away by the finger.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.other_place
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/StringModes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.StringModes.other_place
+      scope: "Proves both touch and pluck positions have exactly the multiples of five as nodal modes, so no positive mode is heard under the stated filter."
 - name: home
   title: Does it come home?
   show: 1
@@ -196,7 +195,7 @@ piles:
       the second. The quotients are $2$ and $5$. In the third case we have $\sqrt5$ and $5$, with the quotient $\sqrt5$,
       and in the last one $\sqrt2$ and $\sqrt{10}$, again with $\sqrt5$. This is not a fraction.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpreadFinger.lean
-      declaration: Arche.Drills.Items.SpreadFinger.drums
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSpreadStringFingerInTheMiddle2/Drum.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSpreadStringFingerInTheMiddle2.Drum.drums
+      scope: "For every common positive frequency factor, proves exact full-shape returns for the first two sums. Both mode shapes are positive at (1/16,1/16), so a return would require both cosines to be one, impossible for the two irrational ratios."

@@ -36,17 +36,17 @@ cited_uses:
   citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
     [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.normal-union-of-classes
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.zoo.affine-group-of-fp
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 proves: grp.zoo.f20-data-sheet
 scope_review: reconciled
 references:
@@ -58,8 +58,8 @@ references:
 - grp.zoo.eg-dihedral-inside-affine-group
 annotations:
   uses_note:
-  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; the subgroups are sorted by order.
 techniques:
@@ -72,3 +72,9 @@ requires:
 - atom: grp.zoo.affine-group-of-fp
   capability: apply
   reason: Fixed points and multipliers control the orders and conjugates of all nontranslations.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSmallNonabelianSemidirectProducts1/F20Subgroups.lean
+  declaration: Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.F20Subgroups.certificate
+  scope: Complete sheet in faithful affine coordinates including all fourteen subgroups, four normal ones, dihedral
+    isomorphism and corrected stabilizer criterion. Counts stabilizers by multipliers, uses Lagrange on multipliers
+    at orders five and ten, and conjugation by translation for nonnormality.

@@ -4,52 +4,52 @@
   claim: For p = 1/7 + x and q = 0 on [0,1] with held ends Green's function has G(x,x) = t (ln 8 - t)/ln 8 with t = ln(1
     + 7x), and its integral over [0,1] is 9/7 - 2/ln 8, which lies between 0.3239 and 0.3240.
   lean:
-    path: lean/Arche/Developments/EndsTurnedRound/Claim1.lean
-    declaration: Arche.Developments.EndsTurnedRound.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Diagonal.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Diagonal.certificate
+    scope: "Green kernel from two homogeneous solutions with endpoint and Wronskian checks, diagonal, exact integral and strict bounds."
 - id: m2
   place: '''Shares'', the second pause'
   claim: The functions sin(n pi x) are 0 at 0 and 1 and satisfy -u'' = n^2 pi^2 u, and these numbers have no upper bound.
   lean:
-    path: lean/Arche/Developments/EndsTurnedRound/Claim2.lean
-    declaration: Arche.Developments.EndsTurnedRound.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Sines.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Sines.certificate
+    scope: "Endpoints and differential equations for all natural indices, and unboundedness of their eigenvalues."
 - id: m3
   place: Caption of the picture 'give'
   claim: For the lowest eigenvalue lambda_1 of -((1/7 + x)u')' = lambda u with u(0) = u(1) = 0 the quotient of 1/lambda_1
     and 9/7 - 2/ln 8 lies between 0.61 and 0.62.
   lean:
-    path: lean/Arche/Developments/EndsTurnedRound/Claim3.lean
-    declaration: Arche.Developments.EndsTurnedRound.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Share.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Share.certificate
+    scope: "For the real first mode with no interior zero supplied by ana.ends.tones (b), proves both strict share bounds by rational comparisons and Rolle."
 - id: m4
   place: '''Can there be no tone at all?'''
   claim: For every complex lambda the only solution of -u'' = lambda u on [0,1] with u(0) = u'(0) = 0 is 0. For continuous
     f the only solution of -u'' = f with u(0) = u'(0) = 0 is minus the integral over s in [0,x] of (x - s) f(s). The operator
     on L^2([0,1]) given by this formula is compact and has no eigenvector, for no complex eigenvalue, 0 included.
   lean:
-    path: lean/Arche/Developments/EndsTurnedRound/Claim4.lean
-    declaration: Arche.Developments.EndsTurnedRound.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Volterra.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Volterra.certificate
+    scope: "Complex homogeneous uniqueness and the forced solution on the closed interval, compactness on complex L² and no eigenvector even at zero."
 - id: m5
   place: '''From memory'''
   claim: Let G be Green's function of a problem with two ends (0 not an eigenvalue, w = 1), and g continuous on [a,b] and
     perpendicular in L^2 to every eigenfunction. Then g = 0.
   lean:
-    path: lean/Arche/Developments/EndsTurnedRound/Claim5.lean
-    declaration: Arche.Developments.EndsTurnedRound.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Basis.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Basis.certificate
+    scope: "Complex continuous loads on any nondegenerate interval using the continuous symmetric kernel and solution property of ana.ends.green."
 - id: m6
   place: Problem 'The next famous sum'
   claim: For G(x,s) = min(x,s)(1 - max(x,s)) on the unit square the double integral of G^2 is 1/90, it is equal to the sum
     of 1/(n pi)^4 over n >= 1, and so the sum of 1/n^4 is pi^4/90.
   lean:
-    path: lean/Arche/Developments/EndsTurnedRound/Claim6.lean
-    declaration: Arche.Developments.EndsTurnedRound.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Fourth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Fourth.certificate
+    scope: "Both triangles by integration and both series indexed from one using Mathlib zeta four independently of Parseval."

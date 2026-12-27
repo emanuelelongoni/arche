@@ -18,6 +18,11 @@
 | Forbidden primes | Why do two primes know about each other? | `reciprocity` | about 9,700 | 39 | 8 |
 | Home again | Must a walk without a plan come home? | `walks` | about 10,800 | 38 | 8 |
 | Which one first? | When may two limits change places? | `exchange` | about 9,600 | 39 | 8 |
+| Paid in primes | Who decides how many primes there are? | `primes-first` | about 8,600 | 37 | 8 |
+| The left sock | What does it cost to choose? | `choice` | about 9,600 | 30 | 7 |
+| Every drawing has a twin | What can be drawn with a ruler and a compass? | `constructible` | about 10,200 | 32 | 9 |
+| Two names for one place | How is a new space made from old ones? | `gluing-spaces` | about 9,500 | 26 | 7 |
+| In front of everyone | How can a secret be kept while everybody listens? | `share-secret` | about 10,600 | 39 | 8 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 
 A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.

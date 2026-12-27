@@ -1,0 +1,27 @@
+.body>.piece--ruler,.body>.piece--fold,.body>.piece--pairs{max-width:42rem}
+.body>.piece--circle,.body>.piece--alley{max-width:34rem}.body>.piece--halves{max-width:32rem}
+.body>.piece--twin,.body>.piece--stick{max-width:48rem}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px}.name{margin:0 0 .3em;font-weight:600}
+.ruled{stroke:var(--you);stroke-width:2.5}.ruled--given{stroke:var(--ink)}
+.mark{fill:var(--ink)}.mark--held{fill:var(--gold);stroke:var(--ink);stroke-width:3;r:11px}
+.goal{fill:none;stroke:#9aa3ad;stroke-width:2.5}.goal--met{fill:var(--gold);stroke:#8a5f00}
+.press:focus,.press:focus-visible{outline:0}.press:focus-visible .mark{stroke:var(--gold);stroke-width:5}.press:hover .mark{fill:var(--you)}
+.tag{font:600 19px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}.mid{text-anchor:middle}
+.level{stroke:var(--ink);stroke-width:2}.upright{stroke:var(--quiet);stroke-width:1.5}
+.round{fill:none;stroke:var(--you);stroke-width:3.5}.round--ink{stroke:var(--ink);stroke-width:2.5}.round--thin{stroke:var(--rule);stroke-width:1.5}
+.across{stroke:var(--you);stroke-width:2.5;stroke-dasharray:8 6}
+.found{fill:var(--gold);stroke:#8a5f00;stroke-width:2}.corner{fill:var(--ink)}
+.shape{fill:color-mix(in srgb,var(--you) 14%,transparent);stroke:var(--you);stroke-width:4;stroke-linejoin:round}
+.wall{stroke:var(--ink);stroke-width:7;stroke-linecap:round}.aim{stroke:#8a5f00;stroke-width:2;stroke-dasharray:3 6}
+.ladder{stroke:var(--you);stroke-width:7;stroke-linecap:round}.ladder--two{stroke:#a34b12}
+.pair{fill:none;stroke-width:4}.pair--0{stroke:var(--you)}.pair--1{stroke:#a34b12;stroke-dasharray:11 6}
+.way{fill:none;stroke:var(--rule);stroke-width:2.5;stroke-linejoin:round}.bead{stroke:#fff;stroke-width:2}.bead--one{fill:#fff;stroke:var(--ink);stroke-width:3}
+.g0{fill:var(--you);background:var(--you)}.g1{fill:var(--gold);background:var(--gold)}.g2{fill:#a34b12;background:#a34b12}.g3{fill:var(--ink);background:var(--ink)}.g4{fill:#7f8993;background:#7f8993}
+.sums{display:flex;flex-wrap:wrap;gap:6px 22px;margin:.4em 0;min-height:4.6em;align-content:start;font-variant-numeric:tabular-nums}.sums i,.key{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px}
+.round--0{stroke:var(--you)}.round--1{stroke:#a34b12}.round--2{stroke:var(--ink)}.key--0{background:var(--you)}.key--1{background:#a34b12}.key--2{background:var(--ink)}
+.taken{stroke:#fff;stroke-width:2;r:11px}.taken--0{fill:var(--you)}.taken--1{fill:#a34b12}.taken--2{fill:var(--ink)}.left{fill:#fff;stroke:var(--quiet);stroke-width:2}
+.threes{display:flex;flex-wrap:wrap;gap:6px 34px}.threes .buttons{margin:.2em 0 .6em}
+.target{stroke:var(--ink);stroke-width:3.5}.target--two{stroke:#a34b12}.crease{stroke:var(--you);stroke-width:4;stroke-dasharray:14 8}
+.carry{stroke:var(--ink);stroke-width:1.5}.carry--two{stroke:#a34b12}.lands{fill:#fff;stroke:#a34b12;stroke-width:4}.kept{min-height:3.4em}
+.piece--pairs .says{min-height:4.6em}.piece--choices .says,.piece--stick .says,.piece--halves .says{min-height:4.6em}
+@media(max-width:760px){.two--choices{grid-template-columns:minmax(0,1fr)}.two--choices svg{max-width:19rem;margin:auto}.two--always{gap:8px}.piece--twin .says,.piece--pairs .says,.piece--halves .says{min-height:8.8em}.piece--choices .says,.piece--stick .says{min-height:7.4em}.piece--ruler .says,.piece--fold .says{min-height:6em}.kept{min-height:6.6em}.sums{min-height:6.4em}.tag,.small{font-size:22px}.piece--ruler .mark{r:10px}}

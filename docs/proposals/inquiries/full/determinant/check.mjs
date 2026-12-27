@@ -183,6 +183,11 @@ same(X.det([[1, 0], [1, 0]], true), 0);
   const F = [0, 1, 1];
   for (let k = 3; k < 30; k++) F.push(F[k - 1] + F[k - 2]);
   for (let k = 2; k < 28; k++) assert.equal(Math.abs(F[k - 1] * F[k + 1] - F[k] ** 2), 1);
+  for (const [a, b] of [[3, 2], [-1, 1], [5, -1]]) {
+    const u = [2, 7];
+    for (let k = 2; k < 9; k++) u.push(a * u[k - 1] + b * u[k - 2]);
+    for (let k = 2; k < 8; k++) assert.equal(u[k - 1] * u[k + 1] - u[k] ** 2, -b * (u[k - 2] * u[k] - u[k - 1] ** 2));
+  }
   const x = [2, -1, 3, 7], v = X.det(x.map((a) => [1, a, a * a, a ** 3]));
   assert.equal(v, x.reduce((p, a, i) => x.slice(i + 1).reduce((q, b) => q * (b - a), p), 1));
   const C = [1];

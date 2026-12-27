@@ -16,7 +16,7 @@ Opened on 27 December 2026. The papers of Lindström, Gessel and Viennot, Kirchh
 | The permanent as a determinant: size $2^n - 1$ (Grenet), exactly 7 for three rows (Alper, Bogart, Velasco), Valiant's conjecture | [The determinantal complexity of the 4×4 permanent](https://arxiv.org/abs/2611.06658), introduction |
 | No fast method for the permanent is known (On trust) | [Computing the permanent](https://en.wikipedia.org/wiki/Computing_the_permanent) |
 
-Without a source: that the law of areas is one of Kepler's laws, and the names of Cramer, Cauchy and Binet, and Hadamard for their theorems. The bound for the largest box is not given a name. The puzzle of the missing square is told without a history.
+Without a source: that the law of areas is one of Kepler's laws, and the names of Cramer, Cauchy and Binet, and Hadamard for their theorems. The bound for the largest box is not given a name.
 
 The sentence about 2396 grows old. Look at it again before this goes online.
 
@@ -44,7 +44,7 @@ The atoms are on `claude/inquiry-uniform-fibres`. "Same" means: the statement wa
 | A curve through given points | `lin.exterior.vandermonde` | same |
 | Nested arches | `comb.paths.hankel` | same, first half |
 | The largest box | `comb.algebraic.hadamard`, part (a), for the multiple of 4 | the bound itself: no atom looked for |
-| The walker's sum; equal areas under kicks; the empty triangle; the missing square | none found by name | |
+| The walker's sum; equal areas under kicks; the empty triangle; three neighbours | none found by name | |
 
 ## Checked, and not
 

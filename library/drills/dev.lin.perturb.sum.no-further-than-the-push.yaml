@@ -1,0 +1,57 @@
+owner: dev.lin.perturb.sum.no-further-than-the-push
+piles:
+- name: bounds
+  title: How far at most
+  show: 2
+  place: before "Three subspaces"
+  note: '*Look only at the push.* The bound needs the smallest and the largest eigenvalue of the matrix that is added. If only the entries are known, their size times the number of rows is enough.'
+  items:
+  - id: dev.lin.perturb.sum.no-further-than-the-push/second-one
+    marks: {purpose: bound-each-eigenvalue, capability: apply, about: [lin.inequalities.weyl], needs: [], world: symmetric matrices, load: 2}
+    form: numbers
+    question: 'A real symmetric matrix $A$ has the eigenvalues $9, 4, 1$. The real symmetric matrix $B$ has the eigenvalues $3, 0, -2$. What are the best bounds for the second eigenvalue of $A + B$ that hold for all such $A$ and $B$?'
+    rows:
+    - at least
+    - at most
+    answer:
+    - 2
+    - 7
+    explanation: By the inequality the second eigenvalue lies between $4 - 2$ and $4 + 3$. Both occur. If all matrices are diagonal and $B$ adds $3$ to the $4$, we get $7$, and $9 + 0$ and $1 - 2$ beside it. If $B$ adds $-2$ to the $4$, $3$ to the $9$ and $0$ to the $1$, the second number is $2$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.sum.no-further-than-the-push/rounded-entries
+    marks: {purpose: bound-from-entries, capability: apply, about: [lin.inequalities.weyl], needs: [], world: rounding, load: 2}
+    form: numbers
+    question: In a real symmetric matrix with $20$ rows each entry is rounded to a whole number, so that it changes by at most $\frac12$. The new matrix is symmetric too. By how much can the largest eigenvalue change at most?
+    answer: 10
+    explanation: The change is a symmetric matrix whose entries have at most the size $\frac12$. So its eigenvalues have at most the size $20 \cdot \frac12 = 10$, and no eigenvalue moves further. This is reached. If all entries are $\frac12$ and are rounded up to $1$, the largest eigenvalue goes from $10$ to $20$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.sum.no-further-than-the-push/can-one-go-down
+    marks: {purpose: monotone, capability: explain, about: [lin.inequalities.weyl], needs: [], world: symmetric matrices, load: 1, belief: If the eigenvectors turn, a positive push can lower one of the eigenvalues.}
+    form: yesno
+    question: Let $A$ and $B$ be real symmetric matrices with three rows, and let all eigenvalues of $B$ be positive. Can the second largest eigenvalue of $A + B$ be smaller than the second largest eigenvalue of $A$?
+    answer: false
+    explanation: It rises at least by the smallest eigenvalue of $B$, and this is positive. The eigenvectors may turn as they like.
+    lean: {status: open, scope: To be written.}
+- name: lists
+  title: Possible sums
+  show: 1
+  place: before "Where the symmetry was needed"
+  note: '*First the trace, then the bounds.* The sum of all eigenvalues of $A + B$ is fixed. Then each of them has its own segment. An example with diagonal matrices shows that a list occurs.'
+  items:
+  - id: dev.lin.perturb.sum.no-further-than-the-push/which-lists
+    marks: {purpose: lists-of-a-sum, capability: apply, about: [lin.inequalities.weyl], needs: [], world: symmetric matrices, load: 3, belief: The eigenvalues of a sum are sums of eigenvalues in some order.}
+    form: choice
+    many: true
+    question: The real symmetric matrix $A$ has the eigenvalues $5, 2, 1$, and the real symmetric matrix $B$ has $1, 0, -1$. Which lists can be the eigenvalues of $A + B$?
+    options:
+    - $6, 1, 1$
+    - $4, 4, 0$
+    - $5, 3, 1$
+    - $4, 3, 1$
+    - $5\frac12, 1\frac12, 1$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The sum must be $8$, which excludes $5, 3, 1$. The second eigenvalue is at most $2 + 1 = 3$, which excludes $4, 4, 0$. With diagonal matrices one gets $5 + 1, 2 - 1, 1 + 0$ and $5 - 1, 2 + 1, 1 + 0$. For the last list keep the direction of the $1$ fixed, with $1 + 0$. In the plane of the two others $A$ has the eigenvalues $5, 2$ and $B$ has $1, -1$. The two arrows have the lengths $\frac32$ and $1$, so the third side may be $2$, and the eigenvalues are $3\frac12 \pm 2$.
+    lean: {status: open, scope: To be written.}

@@ -1592,3 +1592,12 @@ if reading("dev.lin.perturb.extremal.one-cut-two-numbers"):
         for x in (150, 190, 224): f.arrow(x, y + 24, x, y, k="b", cut=(0, 5)); f.dot(x, y, "b", 3.6)
         f.dot(x0, y, "c", 5.5); f.text(x0, y - 16, "_λ_ₖ")
         f.text(70, 22, "least on _U_", size=12); f.text(188, 98, "largest on _W_", size=12)
+
+if reading("dev.lin.perturb.sum.no-further-than-the-push"):
+    # The arrows of two symmetric matrices of size two and of their sum.
+    with Fig("arrows", 132) as f:
+        u, a = 78, math.radians(50)
+        P, Q = (34, 104), (34 + 1.25 * u, 104)
+        R = (Q[0] + u * math.cos(a), Q[1] - u * math.sin(a))
+        f.arrow(*P, *Q, cut=(0, 0)); f.arrow(*Q, *R, cut=(0, 0)); f.arrow(*P, *R, k="h", cut=(0, 0))
+        f.text(82, 122, "_A_"); f.text(172, 82, "_B_", "start"); f.text(92, 62, "_A_ + _B_", "end")

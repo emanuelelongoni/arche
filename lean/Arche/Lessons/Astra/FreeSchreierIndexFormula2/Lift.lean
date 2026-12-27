@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.FreeSchreierIndexFormula2.Wedge
 import Arche.Lessons.Astra.FreeSchreierIndexFormula2.Shared
 
 namespace Arche.Lessons.Astra.FreeSchreierIndexFormula2.Lift
@@ -59,5 +60,13 @@ theorem fold_eq (F : Fold f) : D.loops b = G.loops a := by
   refine le_antisymm ?_ f.loops_le
   rintro _ ⟨s,hs,rfl⟩
   exact lift F s a a (by rw [f.base]; exact hs)
+
+/-- Both assertions of grp.free.folding-preserves-based-subgroup. -/
+theorem certificate (G : XGraph.{u,v,w} X) (a : G.V) :
+    (∀ (D : XGraph.{u,v',w'} X) (b : D.V) (f : BasedHom G a D b),
+      Fold f → D.loops b = G.loops a) ∧
+    (∀ {m : ℕ} (p : Fin m → List (G.E × Bool)), Wedge G a p →
+      G.loops a = Subgroup.closure (Set.range fun i => mk (G.label (p i)))) :=
+  ⟨fun _ _ _ F => fold_eq F, fun _ B => B.loops_eq⟩
 
 end Arche.Lessons.Astra.FreeSchreierIndexFormula2.Lift

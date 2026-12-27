@@ -1,0 +1,37 @@
+# Plan for the inquiry `choice`
+
+By Opus 5.6, 27 December 2026. Nothing of the text is written yet. This file becomes the notes of the inquiry.
+
+Title: "The left sock" (the design says "The price of choosing"; `measure` already uses "price" for the outer length). Question: **What does it cost to choose?** Colour #7a4a00, close to #7d5200 of `measure`. Not told again: Vitali's set and the doubled ball (`measure`), the hats in a line (reading), the diagonal (`one-argument`), the endless graph lemma (`matching-c`, `ramsey`).
+
+## Chapters
+
+1. **Four things, or three.** A coin has decided for every two things which of them is to be taken. Name one of four things without using names: votes sum to 6, so the top group M has 1, 2 or 3 members (take it, the decided one, the one outside). A knock-out depends on who begins. Three in a circle: turn it. Rule exists only for 1, 2, 4: every other number is a sum of odd numbers from 3 on, seat each group in a circle (i beats the next (n-1)/2), earlier groups beat later ones, turn one circle alone. Law: choice from pairs gives choice from fours (Tarski). Answer 0. Piece `votes` (n = 3 to 6, press a line to turn it, find all symmetries by force).
+2. **A lamp with endless switches.** Each switch changes the lamp. n switches: exactly two ways, by parity. Endlessly many: families of positions that differ at finitely many switches, two ways for each family, so infinitely many pairs of socks (Russell). For which sets is there a rule: whole numbers, fractions, intervals, finite sets of reals, all sets of reals. No rule that looks at finitely many switches. Law: the axiom, and the lamp. The game: two players in turn set the next switches, at least one and finitely many; First wins if the lamp is on. A game that ends is decided (Zermelo 1913, by reasoning backwards). Here nobody has a winning plan. If P is one for First: be Second on two boards. Both begin with s; put t on board 1, P answers u; put t'u on board 2 (t' is the other position), P answers v; put v on board 1, and so on. The rows differ at one switch, and P wins both. For a plan of Second in the same way: begin with t on board 1, answer u, begin with t'u on board 2. Answer 1. Pieces `cube` (light the corners of a cube so that neighbours differ), `boards`.
+3. **After all steps.** Choices for the first n for every n are not one endless choice: branches of every finite length, all dead ends. Dependent choice (Bernays 1942). A rule that looks at the set of everything so far. Eight subsets of {1,2,3} with names: at most four questions find two sets with one name. Climb: ordered so that each non-empty part has a first element, and each x is f(those before x). Tasks: two climbs, one continues the other; all climbs together, f(W) is in W. So more subsets than elements, and Zermelo 1904. Pieces `names`.
+4. **What the past tells.** Lamp on the line of time without a law. Moments 0, 1, 2, …: every method can be made wrong always. On the line: order all histories, believe the first one that fits. After an error the belief moves up. So the errors are well-ordered, so they can be listed (a fraction between each and the next). Right at all moments but a list of them, and sure at none. Hardin and Taylor 2008. Answer 2. Piece `forecast` (12 moments, 4096 histories in order of simplicity).
+5. **The railway.** Capital, towns, stations: a net without round trips in which everything can be reached chooses a station for each town. Back: always upwards (Zorn: f(A) is chosen above A, if anything is above all of A, and otherwise a fixed element; W is a chain, its bound is maximal), so each connected net has such a part. Used is not needed: if the places are listed, each keeps the line to the neighbour with the smallest number among those one step nearer to the capital. Tarski's A and A×A, Fréchet and Lebesgue. On trust: neither provable nor refutable (Gödel, Cohen 1963). Piece `railway`.
+6. **Two shoes each.** The shoes of A are paired with the shoes of B. Are A and B paired? Rows and rings in which A and B alternate. One row: choose a direction. Endlessly many: a direction for each is again a sock. Without choice: each person is an arrow from the left shoe to the right one. Neighbours that point to each other are a couple; take them out, again and again. What remains never has "right" before "left". Nothing remains: done. All point one way: that is the direction, and each of A takes the next. Both: exactly one gap, its two neighbours are one of A and one of B, direction from A to B. Bernstein 1901, Sierpiński 1922; three shoes: Lindenbaum and Tarski 1926, Tarski 1949, Conway and Doyle. Piece `arrows` (with "turn the row round").
+7. **Your turn.** (a) With choices from pairs and triples name one of six and one of eight, not of five. Votes: 15 is no multiple of 6, 28 none of 8; take M or the rest, whichever is small. (b) A little of the future: right on [t, t+ε) for all t but a list. The moments where the belief is false at once are well-ordered. (c) Colour every net without odd round trips with two colours: the price is exactly choice from pairs. (d) Each infinite set contains an endless list, with choices all at once: choose for each n a list of n different elements, write them one behind the other, strike out what comes again. Still open: if A can be mapped onto B, does B fit into A, does this give the axiom back (Blass and Kulshreshtha, version of August 2026, say open; Gilson's claim of January 2026 is withdrawn in his version 8)? Is there no endless descent of sizes only with the axiom (same paper)? Answer 3, ours.
+
+## Sources opened on 27 December 2026
+
+| For | Source |
+|---|---|
+| Socks, equivalents, Gödel, Cohen | https://en.wikipedia.org/wiki/Axiom_of_choice , https://plato.stanford.edu/entries/axiom-choice/ |
+| Four from two, Tarski; Mostowski 1937, Gauntt 1970 | slides of Andreas Blass, https://topos.institute/events/topos-colloquium/slides/2021-10-14.pdf |
+| Lamp (parity function), consistent that there is none | https://en.wikipedia.org/wiki/Parity_function |
+| The game without a plan | https://greenmeeple.github.io/notes/AGV/agv11-6 ; Gale and Stewart 1953, Martin 1975: https://en.wikipedia.org/wiki/Determinacy ; Zermelo 1913: https://en.wikipedia.org/wiki/Zermelo%27s_theorem_(game_theory) |
+| Dependent choice | https://en.wikipedia.org/wiki/Axiom_of_dependent_choice |
+| Hardin and Taylor, Galvin's hats 1965 | introduction of https://arxiv.org/abs/2208.09722 |
+| Kuratowski 1922, Zorn 1935 | https://en.wikipedia.org/wiki/Zorn%27s_lemma |
+| Nets and the axiom | https://en.wikipedia.org/wiki/Spanning_tree |
+| Tarski, Fréchet, Lebesgue | https://en.wikipedia.org/wiki/Tarski%27s_theorem_about_choice |
+| Division by two and three | https://arxiv.org/abs/math/0605779 (section 3 for the history, section 5 for two) |
+| Still open | https://arxiv.org/abs/2310.09643 , https://arxiv.org/abs/2601.01855 |
+
+## Atoms (on `claude/inquiry-uniform-fibres`)
+
+`set.choice.{pairs-to-four, fair-rule, climb, two-sets, what-is-left, prediction, prediction-sharp, well-ordered-reals, one-function, spanning-tree, dependent, false-long-walks, list-inside}`, `x.set.choice.{infinite-switch, forecast, six, two-colours}`, `comb.games.false-determined` (by another proof). No atom seen: the game with the lamp, division by two, the rule for eight things.
+
+Readings to link: `dev.set.maps.choice.hats-in-a-line`, `dev.grp.order.every-set-a-group.some-operation`, `dev.lin.bases.existence.always-a-basis`.

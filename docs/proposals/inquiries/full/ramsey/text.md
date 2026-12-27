@@ -325,7 +325,7 @@ For two lists six marks are enough, $0$ to $5$, and so the numbers up to $5$ can
 
 ## Fermat's equation
 
-This is the place where Issai Schur wanted to go, more than a hundred years ago. Pierre de Fermat had claimed that $x^3 + y^3 = z^3$ has no solution in positive whole numbers, and neither has $x^n + y^n = z^n$ for any larger $n$. How might one prove it? Try remainders. If the equation had no solution among the remainders of some prime $p$, except those with a $0$, one would have learned that $p$ divides one of the three numbers. If this happened for infinitely many primes $p$, then some one of the three numbers would be divisible by infinitely many primes, and that is impossible for a positive number.
+Issai Schur used his theorem at this place, more than a hundred years ago, for a question about Fermat's equation. Pierre de Fermat had claimed that $x^3 + y^3 = z^3$ has no solution in positive whole numbers, and neither has $x^n + y^n = z^n$ for any larger $n$. How might one prove it? Try remainders. If the equation had no solution among the remainders of some prime $p$, except those with a $0$, one would have learned that $p$ divides one of the three numbers. If this happened for infinitely many primes $p$, then some one of the three numbers would be divisible by infinitely many primes, and that is impossible for a positive number.
 
 It begins well. The cubes among the remainders of $7$ are $1$ and $6$, except $0$. And $1 + 1 = 2$, $1 + 6 = 0$, $6 + 6 = 5$: no sum of two of them is one of them. So $7$ divides one of $x$, $y$, $z$. With $13$ it works too, for the cubes are $1, 5, 8, 12$.
 
@@ -490,22 +490,36 @@ Say that some lines *aim* at the word $f$ if each of them has $f$ as its last wo
 For $m = c$ this is all we want. Then all $c$ colours aim at $f$, and $f$ has one of them.
 
 :::try focus
-Show the claim for $m = 1$. Then go from $m$ to $m + 1$, just as with the blocks. Let words of a length $n$ be good for $m$. Take longer words $uv$, with a front part $u$ and a back part $v$ of length $n$. What takes the place of the pattern of a block?
+**The beginning.** Show the claim for $m = 1$.
 +++ A hint
-For $m = 1$ use the theorem for $k - 1$ letters. For the step: each front part $u$ has a pattern, namely the colours of $uv$ for all $v$ at once. There are finitely many patterns. Use the theorem for $k - 1$ letters, with the patterns as colours.
-+++ Another hint
-So there is a line $U$ of front parts, and its first $k - 1$ words $U(1), \dots, U(k-1)$ have the same pattern. In this pattern there are $m$ lines $V_1, \dots, V_m$ that aim at a word $f$. Now let both parts move at once. And find one more line, in which only the front part moves.
+Forget the letter $k$ for a moment, and use the theorem for $k - 1$ letters.
 +++ Ours
-*For $m = 1$.* Choose $n$ by the theorem for $k - 1$ letters and $c$ colours. Among the words without the letter $k$ there is a line of $k - 1$ words with one colour. With the letter $k$ added it is a line that aims at its last word.
+Choose $n$ by the theorem for $k - 1$ letters and $c$ colours. Among the words without the letter $k$ there is a line of $k - 1$ words with one colour. With the letter $k$ added it is a line that aims at its last word.
+:::
 
-*From $m$ to $m + 1$.* Let $n$ be good for $m$. There are finitely many patterns, at most $c^{k^n}$. Choose the length of the front parts so large that the theorem for $k - 1$ letters holds with the patterns as colours. This gives a line $U$ of front parts, where $U(1), \dots, U(k-1)$ have the same pattern.
+Now from $m$ to $m + 1$, just as with the blocks. Let the words of a length $n$ be long enough for $m$. Take longer words $uv$, with a front part $u$ and a back part $v$ of length $n$.
 
-This pattern is a colouring of the words of length $n$. If there is a line $V$ of one colour in it, then $U(1)V$ is one too. If not, there are lines $V_1, \dots, V_m$ in it that aim at a word $f$. Their colours are $c_1, \dots, c_m$. Consider these lines:
+:::try fronts
+**A line of front parts.** What takes the place of the pattern of a block? Find a line $U$ of front parts whose first $k - 1$ words $U(1), \dots, U(k-1)$ all have the same pattern.
++++ A hint
+A front part $u$ can be followed by any $v$. Look at the colours of all these words $uv$ at once.
++++ Ours
+The *pattern* of $u$ is the list of the colours of $uv$ for all $v$. There are finitely many patterns, at most $c^{k^n}$. Choose the length of the front parts so large that the theorem for $k - 1$ letters holds with the patterns as colours. Among the front parts without the letter $k$ it gives a line of $k - 1$ words with one pattern. With the letter $k$ added this is the line $U$. About the pattern of $U(k)$ we know nothing.
+:::
+
+The common pattern is a colouring of the words of length $n$. So, by the choice of $n$, there is a line $V$ of one colour in it, or there are $m$ lines $V_1, \dots, V_m$ in it that aim at one word $f$. In the first case $U(1)V$ is a line of one colour, and we are done.
+
+:::try together
+**One line more.** In the second case find $m + 1$ lines of long words that aim at one word, or a line of one colour.
++++ A hint
+Let both parts move at once. Then find one more line, in which only the front part moves.
++++ Ours
+Let $c_1, \dots, c_m$ be the colours of $V_1, \dots, V_m$ in the common pattern. Consider these lines:
 
 - $U V_1, \dots, U V_m$, in which the stars of both parts are replaced together. For $j < k$ the word $U(j)V_i(j)$ has the colour $c_i$, because the pattern of $U(j)$ is the common one. The last word is $U(k)f$.
 - $U f$, in which only the front part moves. For $j < k$ the word $U(j)f$ has the colour that $f$ has in the common pattern. The last word is again $U(k)f$.
 
-If $f$ has one of the colours $c_i$ in the pattern, then $V_i$ is a whole line of one colour there, and we are done as before. If not, the $m + 1$ lines have $m + 1$ different colours, and all aim at $U(k)f$.
+If $f$ has one of the colours $c_i$ in the pattern, then $V_i$ is a whole line of one colour there, and $U(1)V_i$ is one among the long words. If not, the $m + 1$ lines have $m + 1$ different colours, and all aim at $U(k)f$.
 :::
 
 So the claim holds for $m = c$, and with it the theorem. $\square$
@@ -697,9 +711,9 @@ Let $M$ be enough for $c - 1$ colours. Take a red row $a, a + d, \dots, a + (k-1
 
 **How fast do the numbers grow?** For $R(k,k)$ we have $2^{k/2}$ from below and $4^k$ from above. Both are from the first half of the last century, up to small improvements. Only in 2023 four mathematicians, Marcelo Campos, Simon Griffiths, Robert Morris and Julian Sahasrabudhe, showed that one can replace the $4$ by a smaller number. Nobody knows where between $\sqrt2$ and $4$ the truth lies.
 
-**Sums and products.** Some list contains $x$, $y$, $x + y$. Some list contains $x$, $y$, $xy$. Must one list contain all four, $x$, $y$, $x + y$ and $xy$? Joel Moreira proved that $x$, $x + y$ and $xy$ are always found in one list. With $y$ in it as well, the question is open for the whole numbers, as far as we know.
+**Sums and products.** Some list contains $x$, $y$, $x + y$. Some list contains $x$, $y$, $xy$. Must one list contain all four, $x$, $y$, $x + y$ and $xy$? Joel Moreira proved that $x$, $x + y$ and $xy$ are always found in one list. With $y$ in it as well, Matt Bowen and Marcin Sabok proved it for all fractions in place of the whole numbers. For the whole numbers the question, which Hindman asked in 1979, is open as far as we know.
 
-**Pythagoras.** Must $x^2 + y^2 = z^2$ have a solution in one colour? For two colours yes. Marijn Heule, Oliver Kullmann and Victor Marek showed it with a computer: the numbers up to $7824$ can be coloured without such a solution, and those up to $7825$ cannot. The computer's proof fills about two hundred terabytes. For three colours nobody knows it. Compare it with Fermat's equation, where we asked for less, and with the test for equations, which says nothing about squares.
+**Pythagoras.** Must $x^2 + y^2 = z^2$ have a solution in one colour? For two colours yes. Marijn Heule, Oliver Kullmann and Victor Marek showed it with a computer: the numbers up to $7824$ can be coloured without such a solution, and those up to $7825$ cannot. The computer's proof fills about two hundred terabytes. For three colours it is open, as far as we know. Compare it with Fermat's equation, where we asked for less, and with the test for equations, which says nothing about squares.
 
 **Beyond the usual axioms.** Say that a group of numbers is *large* if it has at least as many members as its smallest number says. In our proof from infinite to finite one can ask for a large group of a kind, and it works in the same way. So for every size there is a large enough $N$. *On trust:* if one allows groups of any size to be coloured, this true statement on finite sets cannot be proved from the usual axioms for whole numbers, named after Peano, unless these contradict themselves. Jeff Paris and Leo Harrington found this in 1977. Here the road through the infinite is no detour.
 

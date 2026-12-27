@@ -94,7 +94,7 @@ So I always have an answer. In our ring every number except $0$ lies in only fin
 
 In particular such an ideal needs at most two generators, provided that it has an element of this kind. It does not matter how many it was given with.
 
-How does one find $b$? The proof says it: at each of the points $P$ that contain $a$ the class of $b$ in $I/PI$ must not be $0$. Let us do it in our ring. For $a = 10$ there are two points, $P = (2, 1 + \sqrt{-5})$, which is $I$ itself, and $P' = (\sqrt{-5})$, which contains $5$.
+How does one find $b$? The proof says it: at each of the points $P$ that contain $a$ the class of $b$ must generate $I/PI$. Where this space is a line, it is enough that the class is not $0$. Let us do it in our ring. For $a = 10$ there are two points, $P = (2, 1 + \sqrt{-5})$, which is $I$ itself, and $P' = (\sqrt{-5})$, which contains $5$.
 
 At $P'$ the ideal $I$ is everything, since it contains $2$ and $2 \notin P'$. So $b$ is good there if $b \notin P'$, that is, if in $b = x + y\sqrt{-5}$ the number $x$ is not divisible by $5$. At $P$ the element must not lie in $I \cdot I$.
 

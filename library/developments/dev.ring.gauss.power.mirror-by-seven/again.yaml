@@ -1,0 +1,10 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Fermat does not reach $i$
+  ask: For whole numbers $c^p = c$ modulo the prime number $p$. What becomes of this for a Gaussian integer, and why?
+  say: For odd $p$ the $p$-th power respects sums modulo $p$, so $(x + yi)^p = x + y\,i^p$. Everything depends on $i^p$. If $p$ leaves the remainder
+    $1$ modulo $4$, this is $i$ and nothing changes. If it leaves $3$, it is $-i$, and the power is the mirror image.
+- part: One power, calculated twice
+  ask: How does one see whether $2$ is a square modulo an odd prime number $p$, without calculating a power of $2$?
+  say: Calculate $(1 + i)^p$ in two ways. As $(1 + i)^2 = 2i$, it is $2^h i^h (1 + i)$ with $h = \frac{p-1}2$. By the rule for the $p$-th power
+    it is $1 + i$ or $1 - i$. The factor $1 + i$ can be cancelled, because $p$ is odd. This leaves $2^h$, and it is $1$ exactly if $p$ leaves
+    the remainder $1$ or $7$ modulo $8$.

@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two parts of every vector
+  ask: What does a square matrix with $E^2 = E$ over a commutative ring do to a vector? What is still true over a ring, and what only over a field?
+  say: $v = Ev + (v - Ev)$. The first part is kept by $E$ and the second is sent to $0$, and there is only one such decomposition. This holds
+    over every commutative ring. Over a field both parts have bases, so $E$ is diagonal in some basis. Over a ring the image need not have a basis.
+- part: Lift, and let the matrix repair it
+  ask: At a point you have a basis in which $E$ is diagonal. How do you get one around the point?
+  say: Lift the vectors, if necessary after multiplying them by a denominator. The equations $Ev = v$ and $Ev = 0$ then hold only at the point.
+    Replace $v$ by $Ev$, or by $v - Ev$. At the point nothing changes, and the equations now hold everywhere, because $E^2 = E$. The vectors are
+    a basis wherever their determinant is a unit.
+- part: A determinant that knows the rank
+  ask: What do the coefficients of $\det(1 + (T - 1)E)$ say, if $E^2 = E$?
+  say: At a point where $E$ has the rank $r$, the polynomial is $T^r$. So the coefficient $e_r$ is $1$ there and the others are $0$. The coefficients
+    are idempotents with the sum $1$, and the product of any two different ones is $0$. So if the rank changes, the ring is a product.
+- part: The modules behind the matrices
+  ask: Which modules are the images of square matrices with $E^2 = E$, seen near the points?
+  say: The modules that have a finite basis on each of finitely many pieces $R_{f_i}$, where the $f_i$ have no common zero. They are called finitely
+    generated projective.
+- part: Near each point, or on pieces?
+  ask: A finitely generated module can have a basis near every single point and still not be projective. What goes wrong?
+  say: The rank may change in every neighbourhood of a point. For the infinite sequences of zeros and ones, modulo those with finitely many ones,
+    there are points where the module is $0$ in each neighbourhood of a point where its rank is $1$.

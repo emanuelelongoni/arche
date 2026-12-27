@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { open } from "./plates";
 
 const WALK = "/read/dev.ana.contract.banach.repeating-a-step";
 const PRODUCT = "/read/dev.cat.products.comparison.known-by-arrows";
@@ -12,7 +13,7 @@ for (const at of process.env.READINGS?.split(",").map((id) => `/read/${id}`) ?? 
     page.on("pageerror", (e) => errors.push(String(e)));
     for (const width of [1440, 1194, 834, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(at);
+      await open(page, at);
       await expect(page.locator(".comeback")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       const faults = await page.locator(".plate").evaluateAll((all) =>
@@ -32,7 +33,7 @@ for (const at of process.env.READINGS?.split(",").map((id) => `/read/${id}`) ?? 
   });
 
 test("a number in a sentence changes the sentence and the picture, by key and by hand", async ({ page }) => {
-  await page.goto(WALK);
+  await open(page, WALK);
   const start = page.getByRole("slider", { name: "The number to start from" }).first();
   await start.focus();
   await page.keyboard.press("ArrowRight");
@@ -48,7 +49,7 @@ test("a number in a sentence changes the sentence and the picture, by key and by
 });
 
 test("the reader's own step goes through the proof", async ({ page }) => {
-  await page.goto(WALK);
+  await open(page, WALK);
   const field = page.locator(".ownstep .field");
   await field.scrollIntoViewIfNeeded();
   const b = (await field.boundingBox())!;
@@ -71,7 +72,7 @@ test("the reader's own step goes through the proof", async ({ page }) => {
 });
 
 test("the bench: a wrong line is answered, the right one opens the example, and all goes back", async ({ page }) => {
-  await page.goto("/atom/ana.contract.banach");
+  await open(page, "/atom/ana.contract.banach");
   const bench = page.locator(".bench");
   const line = (n: number) => bench.locator(".lines button").nth(n - 1);
   await line(5).click();
@@ -89,7 +90,7 @@ test("the bench: a wrong line is answered, the right one opens the example, and 
 });
 
 test("remainders, a refuted claim, a sentence in another world", async ({ page }) => {
-  await page.goto(PRODUCT);
+  await open(page, PRODUCT);
   const trick = page.locator(".plate", { has: page.locator(".trick") });
   await press(trick, "0 to 11, by 2 and 6");
   await press(trick, "Remainders 0 and 1");
@@ -118,7 +119,7 @@ test("remainders, a refuted claim, a sentence in another world", async ({ page }
 });
 
 test("coming back: the parts fold to their questions, one opens again, and the address remembers", async ({ page }) => {
-  await page.goto(`${WALK}#again`);
+  await open(page, `${WALK}#again`);
   const parts = page.locator(".part[data-back]");
   await expect(parts).toHaveCount(8);
   await expect(page.getByText("Suppose two walkers stand on two fixed points")).toBeHidden();
@@ -132,7 +133,7 @@ test("coming back: the parts fold to their questions, one opens again, and the a
 });
 
 test("coming back to a theorem: its statement folds too, and what is for practice stays", async ({ page }) => {
-  await page.goto("/atom/ana.contract.banach");
+  await open(page, "/atom/ana.contract.banach");
   const statement = page.locator(".folio__says");
   await expect(statement).toBeVisible();
   await expect(page.locator(".comeback")).toHaveCount(1);
@@ -148,7 +149,7 @@ test("coming back to a theorem: its statement folds too, and what is for practic
   await press(first, "Read this part again");
   await expect(statement).toBeVisible();
   // A page without questions has no such choice.
-  await page.goto("/atom/grp.cosets.coset-equality");
+  await open(page, "/atom/grp.cosets.coset-equality");
   await expect(page.locator(".folio__says")).toBeVisible();
   await expect(page.locator(".comeback")).toHaveCount(0);
 });

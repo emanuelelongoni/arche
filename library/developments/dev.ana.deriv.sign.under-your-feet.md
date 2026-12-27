@@ -6,6 +6,7 @@ commission: the reading "what-sign-say" of the inquiry "derivative-first" in doc
 checks: dev.ana.deriv.sign.under-your-feet/checks/
 mathematics: dev.ana.deriv.sign.under-your-feet/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

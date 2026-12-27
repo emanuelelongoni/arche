@@ -6,6 +6,7 @@ commission: the reading "how-many-ways-can-one" of the inquiry "line-gaps" in do
 checks: dev.ana.line.equivalent-forms.six-promises/checks/
 mathematics: dev.ana.line.equivalent-forms.six-promises/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

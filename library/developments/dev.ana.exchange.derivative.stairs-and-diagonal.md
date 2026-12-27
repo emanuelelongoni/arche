@@ -6,6 +6,7 @@ commission: the reading "limit-and-slope" of the inquiry "exchange" in docs/prop
 checks: dev.ana.exchange.derivative.stairs-and-diagonal/checks/
 mathematics: dev.ana.exchange.derivative.stairs-and-diagonal/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

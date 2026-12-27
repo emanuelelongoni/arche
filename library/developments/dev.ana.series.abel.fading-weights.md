@@ -6,6 +6,7 @@ commission: the reading "what-power-series-at-border" of the inquiry "series" in
 checks: dev.ana.series.abel.fading-weights/checks/
 mathematics: dev.ana.series.abel.fading-weights/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

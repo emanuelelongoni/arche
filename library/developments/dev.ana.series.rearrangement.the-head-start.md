@@ -6,6 +6,7 @@ commission: the reading "may-terms-moved" of the inquiry "series" in docs/propos
 checks: dev.ana.series.rearrangement.the-head-start/checks/
 mathematics: dev.ana.series.rearrangement.the-head-start/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

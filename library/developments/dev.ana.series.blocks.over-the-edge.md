@@ -6,6 +6,7 @@ commission: the reading "which-tests-decide" of the inquiry "series" in docs/pro
 checks: dev.ana.series.blocks.over-the-edge/checks/
 mathematics: dev.ana.series.blocks.over-the-edge/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

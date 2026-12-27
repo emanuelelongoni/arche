@@ -6,6 +6,7 @@ commission: the reading "how-newton-s-method-find" of the inquiry "contraction" 
 checks: dev.ana.deriv.newton.what-was-dropped/checks/
 mathematics: dev.ana.deriv.newton.what-was-dropped/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-is-complete" of the inquiry "nearness" in docs/pro
 checks: dev.ana.near.nested.nowhere-to-meet/checks/
 mathematics: dev.ana.near.nested.nowhere-to-meet/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

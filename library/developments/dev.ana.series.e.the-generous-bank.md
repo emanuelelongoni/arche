@@ -6,6 +6,7 @@ commission: the reading "what-e" of the inquiry "series" in docs/proposals/level
 checks: dev.ana.series.e.the-generous-bank/checks/
 mathematics: dev.ana.series.e.the-generous-bank/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-closed-interval-give" of the inquiry "continuity" 
 checks: dev.ana.cont.extreme.fastest-kilometre/checks/
 mathematics: dev.ana.cont.extreme.fastest-kilometre/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 

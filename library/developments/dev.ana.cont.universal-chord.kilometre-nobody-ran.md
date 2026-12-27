@@ -6,6 +6,7 @@ commission: the reading "why-no-value-skipped" of the inquiry "continuity" in do
 checks: dev.ana.cont.universal-chord.kilometre-nobody-ran/checks/
 mathematics: dev.ana.cont.universal-chord.kilometre-nobody-ran/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

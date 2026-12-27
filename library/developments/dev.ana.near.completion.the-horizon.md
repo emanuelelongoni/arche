@@ -6,6 +6,7 @@ commission: the reading "how-gaps-are-filled" of the inquiry "nearness" in docs/
 checks: dev.ana.near.completion.the-horizon/checks/
 mathematics: dev.ana.near.completion.the-horizon/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

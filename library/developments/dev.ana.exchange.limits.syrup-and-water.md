@@ -6,6 +6,7 @@ commission: the reading "which-limit-first" of the inquiry "exchange" in docs/pr
 checks: dev.ana.exchange.limits.syrup-and-water/checks/
 mathematics: dev.ana.exchange.limits.syrup-and-water/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-rules" of the inquiry "derivative-first" in docs/p
 checks: dev.ana.deriv.mean-value.two-cameras/checks/
 mathematics: dev.ana.deriv.mean-value.two-cameras/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

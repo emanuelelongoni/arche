@@ -6,6 +6,7 @@ commission: the reading "when-law-change-fix-future" of the inquiry "contraction
 checks: dev.ana.contract.picard.one-future/checks/
 mathematics: dev.ana.contract.picard.one-future/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

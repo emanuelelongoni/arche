@@ -6,6 +6,7 @@ commission: the reading "how-many-theorems-one-contraction" of the inquiry "cont
 checks: dev.ana.contract.banach.one-proof-many-spaces/checks/
 mathematics: dev.ana.contract.banach.one-proof-many-spaces/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

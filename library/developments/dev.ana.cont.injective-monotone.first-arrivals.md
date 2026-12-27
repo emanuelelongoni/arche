@@ -6,6 +6,7 @@ commission: the reading "when-undone" of the inquiry "continuity" in docs/propos
 checks: dev.ana.cont.injective-monotone.first-arrivals/checks/
 mathematics: dev.ana.cont.injective-monotone.first-arrivals/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 

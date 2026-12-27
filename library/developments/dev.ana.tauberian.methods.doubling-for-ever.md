@@ -6,6 +6,7 @@ commission: the reading "how-far-can-divergent-series" of the inquiry "series" i
 checks: dev.ana.tauberian.methods.doubling-for-ever/checks/
 mathematics: dev.ana.tauberian.methods.doubling-for-ever/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

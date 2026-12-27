@@ -6,6 +6,7 @@ commission: the reading "how-bad-can-function" of the inquiry "continuity" in do
 checks: dev.ana.cont.continuous-at-irrationals.marks-everywhere/checks/
 mathematics: dev.ana.cont.continuous-at-irrationals.marks-everywhere/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "any-order-of-adding" of the inquiry "exchange" in docs/
 checks: dev.ana.exchange.double-sum.coins-and-debts/checks/
 mathematics: dev.ana.exchange.double-sum.coins-and-debts/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

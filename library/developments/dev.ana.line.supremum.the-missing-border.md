@@ -6,6 +6,7 @@ commission: the reading "what-missing-between-fractions" of the inquiry "line-ga
 checks: dev.ana.line.supremum.the-missing-border/checks/
 mathematics: dev.ana.line.supremum.the-missing-border/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

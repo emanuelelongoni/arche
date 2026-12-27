@@ -6,6 +6,7 @@ commission: the reading "what-lengths-say" of the inquiry "nearness" in docs/pro
 checks: dev.ana.near.unit-ball.no-dents/checks/
 mathematics: dev.ana.near.unit-ball.no-dents/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-distances-say" of the inquiry "nearness" in docs/p
 checks: dev.ana.near.limits.distances-alone/checks/
 mathematics: dev.ana.near.limits.distances-alone/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

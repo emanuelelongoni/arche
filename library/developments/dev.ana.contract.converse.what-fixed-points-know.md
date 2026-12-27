@@ -6,6 +6,7 @@ commission: the reading "what-do-fixed-points-know" of the inquiry "contraction"
 checks: dev.ana.contract.converse.what-fixed-points-know/checks/
 mathematics: dev.ana.contract.converse.what-fixed-points-know/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -25,10 +25,10 @@ piles:
     explanation: The weights $1$, $3$, $9$ together reach only $13$, so $27$ is needed. Then $20 - 27 = -7 = -9 + 2$, and
       $2 = 3 - 1$. So $20 = 27 - 9 + 3 - 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighingWithPowersOfThree.lean
-      declaration: Arche.Drills.Items.WeighingWithPowersOfThree.weigh_twenty
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2/Digits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Digits.certificate
+      scope: "Necessary and sufficient digits for 20, proving uniqueness for the stated four weights."
   - id: dev.ana.fourier.lacunary.weighing-with-powers-of-three/shares-of-a-product
     marks: {purpose: read-off-a-product, capability: apply, about: [ana.fourier-pointwise.riesz-products], needs: [], world: the
         circle, load: 2, belief: Only the frequencies of the factors occur.}
@@ -48,10 +48,10 @@ piles:
       We have $9 = 9$ with one weight, $4 = 3 + 1$ with two, $5 = 9 - 3 - 1$ with three. And $14$ is larger than $13 = 9
       + 3 + 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighingWithPowersOfThree.lean
-      declaration: Arche.Drills.Items.WeighingWithPowersOfThree.shares_of_a_product
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2/Shares.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Shares.certificate
+      scope: "All four Fourier integrals for the three cosine factors via balanced digits and the largest frequency 13."
 - name: detect
   title: What can such a function do?
   show: 3
@@ -85,10 +85,10 @@ piles:
       is at least half as large as the last. So each number is at least $\frac32$ times the one before. For the squares
       the quotient $\frac{(k + 1)^2}{k^2}$ tends to $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighingWithPowersOfThree.lean
-      declaration: Arche.Drills.Items.WeighingWithPowersOfThree.which_have_large_gaps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2/Gaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Gaps.certificate
+      scope: "Uniform ratio bounds for powers of two, factorials and Fibonacci numbers, and exclusion of every ratio above one for squares."
   - id: dev.ana.fourier.lacunary.weighing-with-powers-of-three/is-there-such-a-function
     marks: {purpose: bound-the-sum-of-shares, capability: apply, about: [ana.fourier-pointwise.lacunary], needs: [], world: the
         circle, load: 2, belief: Shares whose squares have a finite sum always belong to a continuous function.}
@@ -100,10 +100,10 @@ piles:
       have a finite sum. But $1 + \frac12 + \frac13 + \cdots$ is not finite. That the squares have a finite sum is not enough
       here.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighingWithPowersOfThree.lean
-      declaration: Arche.Drills.Items.WeighingWithPowersOfThree.is_there_such_a_function
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2/Exists.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Exists.certificate
+      scope: "Nonexistence by the gap theorem with ratio five and harmonic divergence, despite square summability."
   - id: dev.ana.fourier.lacunary.weighing-with-powers-of-three/largest-value-at-least
     marks: {purpose: bound-the-sum-of-shares, capability: apply, about: [ana.fourier-pointwise.lacunary], needs: [], world: the
         circle, load: 1, belief: With suitable signs such a sum can be small everywhere.}
@@ -120,10 +120,10 @@ piles:
     explanation: The sizes of the coefficients are $2, 3, 4, 5$, with the sum $14$. So $\max|f| \ge 7$. And $|f(x)| \le
       14$ for all $x$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighingWithPowersOfThree.lean
-      declaration: Arche.Drills.Items.WeighingWithPowersOfThree.largest_value_at_least
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2/Bounds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Bounds.certificate
+      scope: "Attained global maximum between 7 and 14, using the stated numerical implication plus a direct quarter-turn check and triangle inequality."
 - name: gaps
   title: Long repetitions
   show: 1
@@ -141,7 +141,7 @@ piles:
       the series would converge, too. But its partial sums are $1$ and $0$ in turn. (Compare: for $1 - 1 + 1 - 1 + \cdots$
       without gaps the averages tend to $\frac12$.)'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighingWithPowersOfThree.lean
-      declaration: Arche.Drills.Items.WeighingWithPowersOfThree.do_the_averages_converge
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2/Averages.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Averages.certificate
+      scope: "Exact terms and dyadic partial sums, divergence of their averages by the gap theorem, and convergence to one half without gaps."

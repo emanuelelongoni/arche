@@ -26,10 +26,10 @@ piles:
       is $16x^2$ near $\frac12$, and its sums tend to $4$. The partial sums have the period $1$, too, so at $\frac52$ they
       are the same as at $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FarHalfChanged.lean
-      declaration: Arche.Drills.Items.FarHalfChanged.limit_from_a_piece
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierPointwiseFarHalfChanged2/Pieces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged2.Pieces.local_limits
+      scope: "The three limits for arbitrary continuous periodic functions with the specified local formula, via Dini and periodicity."
   - id: dev.ana.fourier.pointwise.far-half-changed/equal-in-the-end
     marks: {purpose: limit-or-equality, capability: explain, about: [ana.waves.localisation], needs: [], world: the circle,
       load: 3, belief: What is far away has no influence on any late partial sum.}
@@ -44,10 +44,10 @@ piles:
       d(n) = \hat d(-n)$, and all these shares would be $0$. Then $d$ would be a finite sum of waves. But such a sum has
       no corners.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FarHalfChanged.lean
-      declaration: Arche.Drills.Items.FarHalfChanged.equal_in_the_end
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierPointwiseFarHalfChanged2/Roof.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged2.Roof.equal_in_the_end
+      scope: "Two continuous periodic functions agree locally and the differences tend to zero but are not eventually zero, using an even clipped cosine."
 - name: fast
   title: What a fast wave leaves
   show: 2
@@ -70,10 +70,10 @@ piles:
     explanation: The integral is $\frac12\int_0^1(f(x) - f(x + h))e^{-2\pi inx}\,dx$ with $h = \frac1{2n}$. So it is at
       most $\frac12 \cdot 6 \cdot \frac1{2|n|} = \frac3{2|n|}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FarHalfChanged.lean
-      declaration: Arche.Drills.Items.FarHalfChanged.bound_by_a_shift
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierPointwiseFarHalfChanged2/Pieces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged2.Pieces.shift
+      scope: "Half-wavelength translation gives the stated bounds 3/20 and 1/20 for the two Fourier coefficients."
   - id: dev.ana.fourier.pointwise.far-half-changed/which-tend-to-zero
     marks: {purpose: recognise-a-fast-wave, capability: recognise, about: [ana.fourier.riemann-lebesgue], needs: [], world: integrals,
       load: 2, belief: Whatever contains a fast wave averages out.}
@@ -97,10 +97,10 @@ piles:
       one fast wave. But $\sin^2(tx) = \frac12 - \frac12\cos(2tx)$, and the constant part does not average out: the second
       integral tends to $\frac12\int_0^1e^x\,dx$. The last one tends to the average of $|\sin|$, which is $\frac2\pi$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FarHalfChanged.lean
-      declaration: Arche.Drills.Items.FarHalfChanged.which_tend_to_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierPointwiseFarHalfChanged2/Osc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged2.Osc.which_tend_to_zero
+      scope: "All four real-frequency limits with strict positivity of the two nonzero values."
 - name: dini
   title: Fast enough?
   show: 2
@@ -128,10 +128,10 @@ piles:
       it is $\frac2{t\ln(1/t)}$, with the antiderivative $-2\ln\ln\frac1t$, which is not bounded. For the third it is $\frac2{t\ln^2(1/t)}$,
       with the antiderivative $\frac2{\ln(1/t)}$, which is bounded. In the last case $f(t) + f(-t) = 0$ near $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FarHalfChanged.lean
-      declaration: Arche.Drills.Items.FarHalfChanged.which_satisfy_dini
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierPointwiseFarHalfChanged2/Dini.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged2.Dini.which_satisfy_dini
+      scope: "All four integrability tests on the whole half interval with the formulas required only near zero, for arbitrary continuous real functions."
   - id: dev.ana.fourier.pointwise.far-half-changed/squares-from-a-point
     marks: {purpose: find-a-series-by-a-point, capability: apply, about: [ana.fourier-pointwise.dini], needs: [], world: series,
       load: 2, belief: Each function gives only one series.}
@@ -149,7 +149,7 @@ piles:
       At $\frac12$ the waves are $(-1)^n$, so $\frac14 = \frac1{12} + \frac1{\pi^2}\sum\frac1{n^2}$, and the first sum is
       $\frac{\pi^2}6$. At $0$ we get $0 = \frac1{12} + \frac1{\pi^2}\sum\frac{(-1)^n}{n^2}$, so the second sum is $\frac{\pi^2}{12}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FarHalfChanged.lean
-      declaration: Arche.Drills.Items.FarHalfChanged.squares_from_a_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierPointwiseFarHalfChanged2/Pieces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged2.Pieces.squares
+      scope: "Both square reciprocal series with uniqueness of the two coefficients, using Basel and the alternating squares evaluation."

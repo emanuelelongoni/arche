@@ -30,10 +30,10 @@ piles:
     explanation: There are four subsets, so $4\cdot 4=16$ pairs. If only $B$ counts, there are four cases to decide, and
       $2^4=16$ relations. The common part $A\cap B$ can also be each of the four subsets, and this gives $16$ again.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
-      declaration: Arche.Drills.Items.SixtyFiveThousand.ignore_the_first
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityCountedSixtyFiveThousand2/Cases.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Cases.ignore_the_first
+      scope: "Both statistics attain every subset. Counts the pairs and both classes of relations on a two-element world."
   - id: dev.ling.quantity.counted.sixty-five-thousand/one-more-thing
     marks:
       purpose: count-relations
@@ -61,10 +61,10 @@ piles:
     explanation: There are three times as many cases to decide, $3^{n+1}=3\cdot 3^n$. And $2^{3\cdot 3^n}=(2^{3^n})^3$.
       For instance $8^3=512$ and $512^3=134{,}217{,}728$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
-      declaration: Arche.Drills.Items.SixtyFiveThousand.one_more_thing
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityCountedSixtyFiveThousand2/Cases.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Cases.one_more_thing
+      scope: "Cubing the stated count at every size, excluding the other choices and checking the examples."
 - name: claim
   title: What would refute it?
   show: 2
@@ -98,10 +98,10 @@ piles:
     explanation: The denial of "every determiner in every language is conservative" is "in some language some determiner
       is not conservative". Only the third discovery says this.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
-      declaration: Arche.Drills.Items.SixtyFiveThousand.which_refutes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityCountedSixtyFiveThousand2/Refutation.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Refutation.certificate
+      scope: "Exact negation with a witness and a model where all other discoveries coexist with the universal, including a strict majority of rare determiners."
   - id: dev.ling.quantity.counted.sixty-five-thousand/share-and-chance
     marks:
       purpose: share-and-chance
@@ -126,8 +126,9 @@ piles:
     - Nobody has to go through the relations one after another.
     - ''
     answer: 3
-    explanation: The number counts what is possible. To get a probability one would have to say how words come about, and
-      in particular that all relations have the same chance. Nobody believes this.
+    explanation: The number counts what is possible. To get a probability one would have to say how words come about.
+      If each relation had the same chance, it would be one in 128. But nobody believes this, and other ways of choosing
+      can give any probability from zero to one.
     lean:
       status: open
       path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
@@ -167,10 +168,10 @@ piles:
     explanation: $Q^c(A,B)$ says that $A$ has fewer elements than $A\cap B$. But $A\cap B$ is a part of $A$ and cannot have
       more elements than $A$. So $Q^c$ is never true.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
-      declaration: Arche.Drills.Items.SixtyFiveThousand.more_than
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityCountedSixtyFiveThousand2/Machine.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Machine.more_than
+      scope: "The strict inequality never holds after copying. Includes empty and singleton tests for the other options."
   - id: dev.ling.quantity.counted.sixty-five-thousand/what-comes-out
     marks:
       purpose: copy-and-simplify
@@ -203,7 +204,7 @@ piles:
       of a conservative relation. The second statement fails for "only", since "only $A$ are $A$ that are $B$" is always
       true. The fourth fails too: from "every" and from "the two sets are equal" one gets the same relation, "every".'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
-      declaration: Arche.Drills.Items.SixtyFiveThousand.what_comes_out
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityCountedSixtyFiveThousand2/Machine.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Machine.what_comes_out
+      scope: "Idempotence, fixed points and all three named examples, using an inhabited world for the counterexamples."

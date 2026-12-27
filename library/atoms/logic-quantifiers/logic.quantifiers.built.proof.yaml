@@ -32,7 +32,8 @@ steps:
   output: What is made from conservative relations with "and", "or" and "not" is conservative.
 - id: s3
   title: Ask about one element
-  output: Let $e\in E$. Then $\mathrm{some}_{\{e\}}(A,B)$ says that $e\in A\cap B$, and "not $\mathrm{every}_{\{e\}}(A,B)$" says that $e\in A\setminus B$.
+  output: Let $e\in E$. Then $\mathrm{some}_{\{e\}}(A,B)$ says that $e\in A\cap B$, and "not $\mathrm{every}_{\{e\}}(A,B)$"
+    says that $e\in A\setminus B$.
 - id: s4
   title: Name one case
   output: The relation $T_{U,V}$ can be made from the given relations.
@@ -50,3 +51,9 @@ hypotheses:
   used_in:
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers1/Built.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers1.Built.built
+  scope: All finite universes including the empty one. The inductive class uses just every and some restricted by
+    fixed subsets and the three Boolean operations. The proof constructs tests for the two regions via singletons,
+    then lists all accepted cases.

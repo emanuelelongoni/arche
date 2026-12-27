@@ -1,46 +1,46 @@
-# The mathematics that the reading states in its own prose and that no atom holds. The certificates are still to be written.
+# The mathematics that the reading states in its own prose and that no atom holds.
 - id: m1
   place: 'The opening and "Two sets and a verdict": which regions the five sentences notice'
   claim: 'For finite sets A and B: the truth of "every", "some", "no" and "most" (more elements of A in B than outside) is not changed
     by adding or removing elements outside A. "Only" (B is contained in A) depends only on whether there is an element of B outside
     A, and not on the elements of A.'
   lean:
-    path: lean/Arche/Developments/WhoSwims/Claim1.lean
-    declaration: Arche.Developments.WhoSwims.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims1/Regions.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Regions.certificate
+    scope: "For arbitrary finite sets the four verdicts are invariant under changes outside A. Only is equivalent to absence of a swimmer outside A and is unchanged whenever that existence verdict agrees."
 - id: m2
   place: '"Saying it twice": the four words pass, and "only" does not'
   claim: '"Every", "some", "no" and "most" are conservative. "Only A are A that are B" is true for all A and B. If something swims that
     is no fish, "only" is false. If nothing but fish swims, both are true.'
   lean:
-    path: lean/Arche/Developments/WhoSwims/Claim2.lean
-    declaration: Arche.Developments.WhoSwims.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims1/Words.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Words.certificate
+    scope: "For arbitrary sets every, some, no and most pass the test, using cardinal comparison for most. Includes both outcomes for only and its failure on every nonempty universe."
 - id: m3
   place: The pause on a pond without fish
   claim: The relation "A is contained in B and A is not empty" is conservative. For empty A, A is contained in every B.
   lean:
-    path: lean/Arche/Developments/WhoSwims/Claim3.lean
-    declaration: Arche.Developments.WhoSwims.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims1/Pond.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Pond.certificate
+    scope: "For arbitrary sets requiring A nonempty as well as contained in B is conservative. The empty set is contained in every B."
 - id: m4
   place: The problem "Four more words"
   claim: 'On a finite set: "exactly one element of A lies outside B" and "at least a third of the A are B" are conservative. "A has
     more elements than B" is not conservative if E has at least two elements, and is conservative if E has one. "Some element of B lies
     outside A" is not conservative if E is not empty. A relation is conservative exactly if its denial is.'
   lean:
-    path: lean/Arche/Developments/WhoSwims/Claim4.lean
-    declaration: Arche.Developments.WhoSwims.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims1/Four.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Four.four
+    scope: "All four relations over finite universes and the general denial equivalence. At least a third means three times the intersection size is at least the size of A. More passes exactly on universes of size at most one."
 - id: m5
   place: The problem "Every red fish"
   claim: If Q is conservative, then so is the relation Q(A ∩ C, B), for every C.
   lean:
-    path: lean/Arche/Developments/WhoSwims/Claim5.lean
-    declaration: Arche.Developments.WhoSwims.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityEveryWhoSwims1/Red.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Red.certificate
+    scope: "For every conservative relation on arbitrary subsets and every fixed C, intersecting the first argument with C preserves conservativity."

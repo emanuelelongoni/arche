@@ -3,7 +3,7 @@ kind: witness
 cluster: logic-quantifiers
 status: draft
 title: As many as
-gist: To compare the sizes of two sets one has to see all of both.
+gist: To compare the sizes of two sets one also has to look at the elements of the second that lie outside the first.
 body: |-
   *The example*
 
@@ -22,3 +22,8 @@ parts:
   title: The example
 - id: where-the-argument-breaks
   title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers2/Equal.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers2.Equal.certificate
+  scope: Equal cardinality on the given two-element set survives every bijection and fails conservativity on the
+    two disjoint singletons.

@@ -1,44 +1,45 @@
-# The mathematics that the reading states in its own prose and that no atom holds. The certificates are still to be written.
+# The mathematics that the reading states in its own prose and that no atom holds.
 - id: m1
   place: 'The opening: 15 and 30 percent'
   claim: '6 is 15 percent of 40 and 30 percent of 20. The relation "|A ∩ B| = p · |A|" is conservative. The relation "|A ∩ B| = p ·
-    |B|" satisfies: its value at (A, B) is its value at (A ∩ B, B). For 0 < p ≤ 1 and large enough finite sets the second is not conservative.'
+    |B|" satisfies: its value at (A, B) is its value at (A ∩ B, B). For 0 < p ≤ 1 the second is not conservative on any
+    non-empty finite set.'
   lean:
-    path: lean/Arche/Developments/ThirtyPercentLocals/Claim1.lean
-    declaration: Arche.Developments.ThirtyPercentLocals.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals1/Percent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Percent.certificate
+    scope: "Exact percentages and both invariances on finite sets. With the displayed equality the reversed relation fails conservativity in every nonempty world."
 - id: m2
   place: The pause on "exactly as many"
   claim: If A and B have one element each and nothing in common, then |A| = |B|, |A| ≠ |A ∩ B| and |A ∩ B| ≠ |B|.
   lean:
-    path: lean/Arche/Developments/ThirtyPercentLocals/Claim2.lean
-    declaration: Arche.Developments.ThirtyPercentLocals.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Examples.m2
+    scope: "Both inequalities and equality for arbitrary disjoint singleton sets."
 - id: m3
   place: The pause on languages without determiners
   claim: A statement about all elements of an empty set is true. "There is one" is false for the empty set.
   lean:
-    path: lean/Arche/Developments/ThirtyPercentLocals/Claim3.lean
-    declaration: Arche.Developments.ThirtyPercentLocals.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Examples.m3
+    scope: "Vacuous universal and failure of existence for any predicate on the empty set."
 - id: m4
   place: The problem "What the weaker claim still excludes"
   claim: On a set with two elements 512 relations have a conservative reverse, 16 are conservative in both directions, and 1008 are
     conservative or have a conservative reverse. 60 · 1008 < 65536.
   lean:
-    path: lean/Arche/Developments/ThirtyPercentLocals/Claim4.lean
-    declaration: Arche.Developments.ThirtyPercentLocals.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals1/Counts.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Counts.certificate
+    scope: "For any two-element world, counts both directions, intersection, union and total and proves the factor sixty inequality."
 - id: m5
   place: The problem "A model of many"
   claim: The relation 4·|A ∩ B| ≥ |B| has at (A, B) the value it has at (A ∩ B, B). For A = {1} and B = {1,2,3,4,5} it fails, and at
     (A, A ∩ B) it holds. The relation 4·|A ∩ B| ≥ |A| is conservative.
   lean:
-    path: lean/Arche/Developments/ThirtyPercentLocals/Claim5.lean
-    declaration: Arche.Developments.ThirtyPercentLocals.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLingQuantityExceptionsThirtyPercentLocals1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Examples.m5
+    scope: "Both quarter threshold invariances and the five-element counterexample."

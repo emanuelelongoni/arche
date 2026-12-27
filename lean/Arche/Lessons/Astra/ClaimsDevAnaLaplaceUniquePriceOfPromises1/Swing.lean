@@ -75,7 +75,6 @@ private lemma moment {p : ℝ} (hp : 0 < p) :
     simp only [neg_mul]
     rw [h, ← sq p]
     field_simp
-    ring
 
 def x (t : ℝ) := (sin t - t*cos t)/2
 

@@ -68,4 +68,24 @@ theorem maximal (h : MaxOn G (fun _ => True)) (H : Subgroup G) : H.FG := by
   obtain ⟨L,hl,le,lt⟩ := extend hk.1 (lt_of_le_of_ne hk.2 e)
   exact (hmax L ⟨hl,le⟩ lt).elim
 
+theorem lifts (N : Subgroup G) [N.Normal] (hn : MaxOn N (fun _ => True))
+    (hq : MaxOn (G ⧸ N) (fun _ => True)) : MaxOn G (fun _ => True) := by
+  apply stabilize
+  intro H
+  let f := (QuotientGroup.mk' N).comp H.subtype
+  have fg := maximal hn (H.subgroupOf N)
+  let t : f.ker →* H.subgroupOf N := MonoidHom.mk' (fun x =>
+    ⟨⟨x.val.val, (QuotientGroup.eq_one_iff _).mp x.property⟩, x.val.property⟩)
+    (fun _ _ => rfl)
+  have bij : Function.Bijective t := by
+    constructor
+    · intro x y e
+      exact Subtype.ext (Subtype.ext (congrArg (fun z : H.subgroupOf N => z.val.val) e))
+    · rintro ⟨⟨x,hx⟩,hy⟩
+      exact ⟨⟨⟨x,hy⟩,(QuotientGroup.eq_one_iff _).mpr hx⟩,rfl⟩
+  let e := (MulEquiv.ofBijective t bij).symm
+  have : Group.FG f.ker := Group.fg_of_surjective (f := e.toMonoidHom) e.surjective
+  have : Group.FG f.range := maximal hq f.range
+  exact IsMulFG.of_ker_le f le_rfl
+
 end Arche.Lessons.Astra.SeriesChainConditions1.Generators

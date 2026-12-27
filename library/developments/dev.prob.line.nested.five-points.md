@@ -54,16 +54,16 @@ We do not know $\sigma^2$. But the other short side of the triangle tells us. Th
 
 $$F = \frac{\|PY - P_0Y\|^2/(r - r_0)}{\|Y - PY\|^2/(n - r)} .$$
 
-If the new terms are useless, both parts are $\sigma^2$ on average, and $F$ should not be much larger than $1$. For the slope of our points it is
+Here $r < n$, and the denominator must not be $0$. If the new terms are useless, the numerator and the denominator both estimate $\sigma^2$. How far their quotient still strays from $1$ by accident, only its law can tell. For the slope of our points it is
 
-$$F = \frac{6.4/1}{3.6/3} = 5.33 .$$
+$$F = \frac{6.4/1}{3.6/3} = \frac{16}{3} \approx 5.33 .$$
 
-Is this large? If the errors are independent and normal, the two sides are independent, and $\sigma$ cancels. So the law of $F$ contains no unknown if the new terms are useless. For one and three dimensions, values above $10.13$ have the chance $0.05$, rounded. So a value such as $5.33$ is not rare enough to exclude that the slope is an accident.
+Is this large? If the errors are independent and normal with the same variance $\sigma^2 > 0$, the two sides are independent, and $\sigma$ cancels. So the law of $F$ contains no unknown if the new terms are useless. For one and three dimensions, values above $10.13$ have the chance $0.05$, rounded. Values of $\frac{16}{3}$ or more have the chance $0.10$, rounded. So by the usual habit this is not rare enough to reject the horizontal line.
 
 :::pause
-In the table of the $t$ law with $3$ degrees of freedom stands the number $3.18$ for the chance $0.95$. What has it to do with $10.13$?
+For the $t$ law with $3$ degrees of freedom the table says that $|T| \le 3.182$ has the chance $0.95$, rounded. What has this number to do with $10.13$?
 +++
-$3.18^2 = 10.11$, and with more digits $3.182^2 = 10.13$. For one new dimension $F$ is the square of the quotient $T$ of the estimate and its measured standard deviation: here $T = \frac{0.8}{\sqrt{0.12}} = 2.31$, and $2.31^2 = 5.33$. *So for one new term this is no new test. It asks whether the interval for the slope contains $0$.*
+$3.182^2 \approx 10.13$. For one new dimension $F$ is the square of the quotient $T$ of the estimate and its measured standard deviation: here $T = \frac{0.8}{\sqrt{0.12}} \approx 2.31$, and $T^2 = \frac{0.64}{0.12} = \frac{16}{3}$. *So for one new term this is no new test. It asks whether the interval for the slope contains $0$.*
 :::
 
 :::atom prob.line.nested | Pythagoras decides between two models
@@ -73,10 +73,10 @@ Let $W_0 \subset W \subset \mathbb{R}^n$ be subspaces of the dimensions $r_0 < r
 
 (b) If the errors have the mean $0$ and the same variance $\sigma^2$ and are uncorrelated, the numerator of $F$ has the mean $\sigma^2 + \frac{\|\mu - P_0\mu\|^2}{r - r_0}$, and the denominator has the mean $\sigma^2$.
 
-(c) If the errors are independent and normal and $\mu \in W_0$, the law of $F$ depends only on $r - r_0$ and $n - r$. It is called the *$F$ law* with $r - r_0$ and $n - r$ degrees of freedom.
+(c) If the errors are independent and normal with the mean $0$ and the same variance $\sigma^2 > 0$, and $\mu \in W_0$, the law of $F$ depends only on $r - r_0$ and $n - r$. It is called the *$F$ law* with $r - r_0$ and $n - r$ degrees of freedom.
 :::
 
-By (b) a term that is really there makes the numerator larger. How much larger depends on the size of the term and on the noise.
+By (b) the mean of the numerator is larger if the truth lies outside the smaller space. The surplus is the squared distance of the truth from this space, divided by the number of new dimensions. Whether one notices it depends on how large it is compared with $\sigma^2$.
 
 And the curve through all five points? It leaves no residual. So there is nothing left by which one could measure the noise, and nothing by which one could judge it. *A model that can explain everything has not been tested by anything.*
 
@@ -84,20 +84,20 @@ And the curve through all five points? It leaves no residual. So there is nothin
 
 ## Old data and new data
 
-A test answers whether a term is there. Often one has another question: with which model do I predict best?
+A test asks whether the data speak against the smaller model. Often one has another question: with which model do I predict best?
 
 Suppose that you measure once more at the same places. The true heights are still $\mu$, and the new errors are uncorrelated with the old ones and have the same variance. How far will the new heights $Y'$ be from the fitted ones?
 
 For the old data the fit has taken over the part $P\varepsilon$ of the noise, and this made the distance *shorter*:
 
-$$Y - PY = \varepsilon - P\varepsilon + (\mu - P\mu) .$$
+$$Y - PY = (\mu - P\mu) + \varepsilon - P\varepsilon .$$
 
 For the new data the same $P\varepsilon$ is simply an error, and it comes [on top of the new noise][^twosigns]:
 
-$$Y' - PY = \varepsilon' - P\varepsilon + (\mu - P\mu) .$$
+$$Y' - PY = (\mu - P\mu) + \varepsilon' - P\varepsilon .$$
 
 [^twosigns]: ![twosigns]
-  On the left the old noise minus its own shadow. On the right the new noise, which knows nothing of the old one. There the shadow of the old noise makes things worse.
+  On the left the old noise minus its own shadow. On the right the new noise, which is uncorrelated with the old one. There the shadow of the old noise makes the squared length larger on average.
 
 :::pause
 Find the mean of the squared length in both cases, if $W$ has the dimension $r$.
@@ -124,7 +124,7 @@ Let $Y = \mu + \varepsilon$ and $Y' = \mu + \varepsilon'$ in $\mathbb{R}^n$, whe
 (b) $\|Y' - PY\|^2$ has the mean $\|\mu - P\mu\|^2 + (n + r)\sigma^2$.
 :::
 
-If one knows $\sigma^2$ or has a good estimate of it, one can repair the first row: $\|Y - PY\|^2 + 2r\sigma^2$ has the right mean. Among several models one can then look for the one where this number is small.
+If one knows $\sigma^2$, one can repair the first row: for each model that was fixed beforehand $\|Y - PY\|^2 + 2r\sigma^2$ has the mean of the second row. The same holds with an unbiased estimate in place of $\sigma^2$. Among several models one can then look for the one where this number is small. But the smallest of several such numbers is again too friendly as a rule.
 
 ## A true term that one should leave out
 
@@ -134,7 +134,7 @@ The truth is a line with a slope $d \ne 0$. Is it always better, for predictions
 Look at the first two columns for new data. The horizontal line has the mean $6\sigma^2 + 10d^2$ and the sloping one $7\sigma^2$. So if $10d^2 < \sigma^2$, the horizontal line predicts better on average, although it is certainly wrong.
 :::
 
-This is not a trick. If the true slope is small compared with the noise, its estimate is mostly noise. The horizontal line replaces the unknown slope by $0$, and $0$ is then closer to the truth than the estimate is on average. A model that is a little wrong can be better than a true one that must be fitted to noise.
+This is not a trick. If the true slope is small compared with the noise, its estimate is mostly noise. The horizontal line replaces the unknown slope by $0$. This misses the slope by $d$, and $d^2$ is then smaller than $\frac{\sigma^2}{10}$, the mean of the squared error of the estimate. A model that is a little wrong can be better than a true one that must be fitted to noise.
 
 In general the smaller space $W_0$ predicts better on average exactly if
 
@@ -150,7 +150,7 @@ The number $10.13$ rests on normal errors. For our question there is another way
 
 [^orders]: If one is told the five different heights, but not where they were measured, each of the $5!$ ways to distribute them has the same chance. For heights without repetitions this is $\frac{1}{120}$.
 
-The slope is $\frac{1}{10}(-2y_1 - y_2 + y_4 + 2y_5)$. It is at least $0.8$ for [eight of the $120$ orders][^eight], and at most $-0.8$ for eight others. So a slope as large as ours, in one direction or the other, comes up by accident with the chance $\frac{16}{120} \approx 0.13$. Again this is not rare.
+The slope is $\frac{1}{10}(-2y_1 - y_2 + y_4 + 2y_5)$. It is at least $0.8$ for [eight of the $120$ orders][^eight], and at most $-0.8$ for eight others. So *given these five heights*, and if the line is horizontal, a slope of at least $0.8$ in one direction or the other has the chance $\frac{16}{120} \approx 0.13$. Again this is not rare.
 
 [^eight]: They have the slopes $1$ (once), $0.9$ (four times) and $0.8$ (three times).
 
@@ -184,9 +184,9 @@ This was your choice among the three curves:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - No new term takes the fit farther from the data. A useless one still gains $\sigma^2$ on average, if it adds a dimension.
-- Two models inside each other make a right-angled triangle. Compare its short sides, each divided by its number of dimensions.
+- Two models inside each other make a right-angled triangle. Take the squares of its short sides, divide each by its number of dimensions, and compare the two quotients.
 - The error on the old data is too friendly by $2r\sigma^2$ on average.
-- "Is the term there?" and "Does it help to predict?" are two questions. A small true term can do harm.
+- "Do the data speak against the smaller model?" and "Which model predicts better?" are two questions. A small true term can do harm.
 :::
 
 ## Problems
@@ -202,7 +202,7 @@ Three groups have the results $2, 4, 6$ and $4, 6, 8$ and $5, 8, 11$. The number
 +++ hint
 Which vectors in $\mathbb{R}^9$ belong to equal means, and which to any three means?
 +++
-(a) The averages are $4, 6, 8$, and the average of all is $6$. $PY - P_0Y$ has the entries $-2, 0, 2$, each three times, with the squared length $24$. The residual has the squared length $8 + 8 + 18 = 34$. The dimensions are $3 - 1 = 2$ and $9 - 3 = 6$. So $F = \frac{24/2}{34/6} = \frac{36}{17} \approx 2.1$. This is less than $5.14$, so the means may be equal.
+(a) The averages are $4, 6, 8$, and the average of all is $6$. $PY - P_0Y$ has the entries $-2, 0, 2$, each three times, with the squared length $24$. The residual has the squared length $8 + 8 + 18 = 34$. The dimensions are $3 - 1 = 2$ and $9 - 3 = 6$. So $F = \frac{24/2}{34/6} = \frac{36}{17} \approx 2.1$. This is less than $5.14$, so the test does not reject that the means are equal.
 
 (b) The numerator measures how much the averages of the groups differ, and the denominator how much the results within a group differ. If the means are equal, both have the mean $\sigma^2$. The method is called analysis of variance, but the question is about means.
 
@@ -212,9 +212,9 @@ Which vectors in $\mathbb{R}^9$ belong to equal means, and which to any three me
 :::write shuffled-heights proof | Shuffle the heights
 At the places $-1, 0, 1$ one has measured $1, 2, 3$, in this order. Suppose that the true line is horizontal, and that the errors are independent and have the same law.
 
-(a) How likely is it that the six orders of these three heights give a slope as large as this one?
+(a) Given these three heights, how likely is an order with a slope at least as large as this one? Only slopes in this direction count.
 
-(b) Can a test of this kind with three different heights ever have a result that is rarer than $0.05$? How many different heights does one need at least?
+(b) Can a test of this kind with three different heights ever have a result that is rarer than $0.05$? How many different heights does one need at least, if only one direction counts, and how many if both do?
 
 (c) An order of $n$ different heights is turned round, so that the last height becomes the first. What happens to the slope if the places are $1, 2, \dots, n$? What is the mean of the slope over all orders?
 +++ hint
@@ -222,7 +222,7 @@ Count orders. For (c) compare each order with its reversed one.
 +++
 (a) Only the order $1, 2, 3$ itself gives the slope $1$, since the slope is half the difference between the last and the first height. So the chance is $\frac16$.
 
-(b) No. With three heights there are six orders, and each has the chance $\frac16$. With $n$ different heights the rarest result has at least the chance $\frac{1}{n!}$, and $\frac{1}{4!} = \frac{1}{24}$ is the first number below $0.05$. So one needs at least four. At the places $1, 2, 3, 4$ only one order gives the largest slope, and then the chance is $\frac1{24}$, if only one direction counts.
+(b) No. With three heights there are six orders, and each has the chance $\frac16$. With $n$ different heights the rarest result has at least the chance $\frac{1}{n!}$, and $\frac{1}{4!} = \frac{1}{24}$ is the first number below $0.05$. So one needs at least four. At the places $1, 2, 3, 4$ only one order gives the largest slope, and then the chance is $\frac1{24}$. If both directions count, the order turned round counts too, and the rarest result has at least the chance $\frac{2}{n!}$. This is $\frac{1}{12}$ for $n = 4$ and $\frac{1}{60}$ for $n = 5$. So then one needs at least five.
 
 (c) The slope changes its sign, because turning the order round is the same as reflecting the places at their centre. The orders come in pairs with opposite slopes. So the mean over all orders is $0$.
 :::

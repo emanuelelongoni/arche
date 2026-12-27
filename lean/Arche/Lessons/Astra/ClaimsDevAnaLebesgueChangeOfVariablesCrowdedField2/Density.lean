@@ -67,7 +67,7 @@ theorem images :
   · intro x hx
     unfold squareDensity
     exact (continuousAt_const.div (continuousAt_const.mul Real.continuous_sqrt.continuousAt)
-      (by have := hx.1; positivity)).continuousWithinAt
+      (mul_ne_zero (by norm_num : (2:ℝ) ≠ 0) (Real.sqrt_pos.mpr hx.1).ne')).continuousWithinAt
   · norm_num [affineDensity,squareDensity,Real.sqrt_div]
 
 end Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Density

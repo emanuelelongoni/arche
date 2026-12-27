@@ -1,0 +1,14 @@
+.body>.piece--rulers,.body>.piece--shrink,.body>.piece--tails,.body>.piece--refute,.body>.piece--race{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start}.piece--rulers figcaption{grid-column:1/-1}
+.body>.piece--combs,.body>.piece--equation{max-width:var(--page)}
+.mark{font:600 18px Hanken,sans-serif;fill:var(--ink)}.mark--you{fill:var(--you)}.mark--quiet,.mark--small{font-weight:400;fill:var(--quiet)}.mark--small{font-size:15px}
+.rule{fill:#f1f3f5;stroke:var(--ink);stroke-width:1.5}.rule--two{fill:color-mix(in srgb,var(--you) 9%,#fff)}
+.tick{stroke:var(--ink);stroke-width:2}.tick--now{stroke-width:5}.tick--you{stroke:var(--you);stroke-width:5}.gap{stroke:var(--gold);stroke-width:9}
+.misses{list-style:none;padding:0;min-height:12.6em;margin:0}.misses li{margin:0 0 .15em}
+.paper{fill:none;stroke:#0f172022;stroke-width:1}.helper{fill:none;stroke:var(--gold);stroke-width:2.5}.figure{fill:none;stroke:#0f172077;stroke-width:2.5}.figure--now{stroke:var(--you);stroke-width:5;fill:color-mix(in srgb,var(--you) 12%,transparent)}
+.now{fill:var(--you)}.was{fill:#8792a0}.one{stroke:var(--ink);stroke-width:3}.forbidden{fill:color-mix(in srgb,var(--gold) 28%,#fff)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:.8em 0;border-top:1px solid var(--rule)}.pair dt,.pair dd{margin:0;padding:8px 0;border-bottom:1px solid var(--rule)}.pair dd{padding-left:14px}
+.piece--shrink .says,.piece--refute .says,.piece--tails .says,.piece--race .says{min-height:6em}.piece--equation .says,.piece--combs .says{min-height:4.5em}
+.digits-two p{margin:0 0 1em;display:flex;flex-wrap:wrap;font-variant-numeric:tabular-nums;line-height:1.5}.digits-two .who{width:1.6em;color:var(--ink)}.d{width:.72em;text-align:center;color:#8b95a1}.d:nth-child(2){width:1.1em}.d--mine{color:var(--you);font-weight:600}.d--cut{background:color-mix(in srgb,var(--gold) 45%,#fff)}
+.coeffs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:.8em 0}.coeffs label{display:flex;gap:6px;align-items:center}.coeffs input{width:5.4em;min-height:44px;font-size:18px;border:0;border-bottom:2px solid var(--you);padding:4px;background:none;text-align:right}
+.price{fill:none;stroke:#8792a0;stroke-width:4}.gain{fill:none;stroke:var(--you);stroke-width:4}.price-now{fill:#5d6875}
+@media(max-width:760px){.body>.piece{grid-template-columns:minmax(0,1fr)!important}.misses{min-height:12.6em}}

@@ -97,10 +97,10 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
                   : m === n
                     ? `Nothing is promised now. The count is still ${m}, but the theorem does not say so.`
                     : `Nothing is promised now. In fact the disc had ${count(n)}, and with c it has ${m}.`}
-              {away.length > 0 && ` Outside the drawing: ${away.map((a) => complex(a, 2)).join(", ")}.`}
             </p>
           </>
         )}
+        {leash && away.length > 0 && <p>Zeros of f + c outside the drawing: {away.map((a) => complex(a, 2)).join(", ")}.</p>}
       </Said>
       <p className="lab">The second drawing shows f(z){leash ? " in green and f(z) + c in orange" : ""}. The directions seen from 0 are true, the distances are pressed together.{hidden && " Here a curve comes so close to 0 that the point hides on which side it passes."}</p>
     </>

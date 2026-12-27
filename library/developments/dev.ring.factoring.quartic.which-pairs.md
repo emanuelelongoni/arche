@@ -122,6 +122,8 @@ For $c = 1$ the first case says that $-1$ is a square. In the second, $4b^4 = 1$
 
 In the picture there were three pairings, and here are only two cases. Joining opposite corners is case (a). The two other pairings are both case (b). If $K$ contains a square root $i$ of $-1$, one may pass from $b$ to $ib$, and this exchanges the two.
 
+::proofs three-numbers
+
 :::pause
 Write $X^4 + 1$ as a product of two polynomials of degree $2$ over $\mathbb{F}_3$, over $\mathbb{F}_5$ and over $\mathbb{F}_7$. Which of $-1$, $2$, $-2$ is a square there? *Hint:* in case (b) the factors are $X^2 \pm tX + \tfrac{t^2}2$ with $t = 2b$.
 +++

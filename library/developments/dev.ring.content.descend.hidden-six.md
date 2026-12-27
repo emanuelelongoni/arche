@@ -71,6 +71,8 @@ There are none. If $g_1$ and $h_1$ both have an odd coefficient, look at the hig
 
 The same works for every prime $p$, and one can say it without a sum. Replace all coefficients by their [remainders modulo $p$][^mod]. This respects sums and products. Modulo a prime a product of remainders is $0$ only if a factor is. The same is then true for polynomials with such coefficients, because the leading coefficients are multiplied. So if $g_1h_1$ becomes $0$ modulo $p$, then $g_1$ or $h_1$ does. So the plan succeeds.
 
+::proofs term-or-remainders
+
 In particular, if a whole number other than $\pm1$ divides all coefficients of a product, so does one of its prime factors $p$, and then $p$ divides all coefficients of one factor.
 
 ::live ring-content/own-table

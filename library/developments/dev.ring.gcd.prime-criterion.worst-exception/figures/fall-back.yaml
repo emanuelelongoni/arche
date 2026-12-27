@@ -1,0 +1,36 @@
+# Why a largest exception is prime, for the two kinds of exceptions.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground to one goal. The ground: if ab is in M, and a and b are not, there are two ideals larger than M, and neither is an
+  exception. Left stem, no single generator: the product of the two generators generates M. Right stem, M avoids S: the product of two elements of S is in M.
+  The goal: M is prime.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. In both proofs a product falls back into $M$, and then $M$ would be no exception.'
+height: {wide: 516, narrow: 590}
+ground: {wide: 374, narrow: 436}
+rooms:
+  goal:
+    text: 'An exception $M$ that cannot<br>be enlarged is prime'
+    wide: [50, 50, 46, 78]
+    narrow: [50, 50, 78, 80]
+    tone: goal
+  generator:
+    text: '$H = (\alpha)$ and $J = (j)$:<br>then $M = (\alpha j)$'
+    wide: [24, 218, 36, 92]
+    narrow: [24, 232, 44, 112]
+  avoid:
+    text: '$s$ and $s''$ from $S$:<br>then $ss''$ is in $M$'
+    wide: [76, 218, 36, 92]
+    narrow: [76, 232, 44, 112]
+  larger:
+    text: 'If $ab$ is in $M$, and $a$ and $b$ are not:<br>two larger ideals, and neither<br>is an exception'
+    wide: [50, 440, 56, 112]
+    narrow: [50, 512, 90, 118]
+    tone: ground
+struts:
+  - [generator, goal, 14, -20]
+  - [avoid, goal, 14, 20]
+  - [larger, generator, 14, -20]
+  - [larger, avoid, 14, 20]
+routes:
+  - {text: no single<br> generator, wide: [14, 128], narrow: [13, 138]}
+  - {text: avoids $S$, wide: [86, 128], narrow: [88, 138]}

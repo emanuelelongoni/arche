@@ -121,6 +121,8 @@ Compare the two proofs line by line:
 
 In both cases *the property of the two larger ideals is passed on to a product. If $ab$ were in $M$, this product would fall back into $M$, and $M$ would be no exception.*
 
+::proofs fall-back
+
 ::live ring-avoid/own-avoid
 
 ## Unique factorisation

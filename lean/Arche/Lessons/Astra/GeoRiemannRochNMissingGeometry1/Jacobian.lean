@@ -1,14 +1,14 @@
 import Arche.Lessons.GeoRiemannRoch.RiemannRoch
 
-/-! Divisor side of Steps 5 and 6 of `geo.riemann-roch.jacobian.proof`. -/
+/-! Divisor side of Steps 4 to 6 of `geo.riemann-roch.jacobian.proof`. -/
 open Module
 open scoped Manifold
 noncomputable section
 namespace Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Jacobian
 open Arche.Lessons.GeoRiemannRoch
-open Shared Mero Spaces RiemannRoch Canonical Arche.Lessons.GeoRiemannRoch.Finite
+open Shared Lift Mero Spaces RiemannRoch Canonical Arche.Lessons.GeoRiemannRoch.Finite
 
-variable {X : Type*}
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
 
 lemma list_points {n : ℕ} {D : X →₀ ℤ} (pos : 0 ≤ D) (hd : deg D = n) :
     ∃ p : Fin n → X, D = ∑ i, Finsupp.single (p i) 1 := by
@@ -25,7 +25,7 @@ lemma list_points {n : ℕ} {D : X →₀ ℤ} (pos : 0 ≤ D) (hd : deg D = n) 
       · exact Finsupp.support_nonempty_iff.mpr ne
     omega
   | succ n ih =>
-    have ne : D ≠ 0 := by rintro rfl; simp [deg] at hd
+    have ne : D ≠ 0 := by rintro rfl; simp [deg] at hd; omega
     obtain ⟨x, hx⟩ := Finsupp.support_nonempty_iff.mpr ne
     have h : 0 ≤ D - Finsupp.single x 1 := by
       apply sub_nonneg.mpr
@@ -43,7 +43,7 @@ lemma list_points {n : ℕ} {D : X →₀ ℤ} (pos : 0 ≤ D) (hd : deg D = n) 
     simp only [Fin.cons_zero, Fin.cons_succ]
     rw [← hp]; abel
 
-variable [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
+variable
   [T2Space X] [CompactSpace X] [ConnectedSpace X]
 
 /-- Every degree-zero divisor is equivalent to a sum of g points minus g copies
@@ -85,7 +85,7 @@ theorem point_unique (hg : finrank ℂ (Ω X) = 1) (x y : X)
   have eq := Submodule.eq_of_le_of_finrank_eq sub (by rw [const_rank]; omega)
   have sm : s ∈ L D := by
     refine ⟨hs, fun z => ?_⟩
-    rw [dv_spec hs s0, e, Finsupp.sub_apply]
+    rw [dv_spec hs s0, e, sub_apply]
     apply WithTop.coe_le_coe.mpr
     unfold D
     have hz : 0 ≤ Finsupp.single x (1:ℤ) z := by
@@ -94,9 +94,10 @@ theorem point_unique (hg : finrank ℂ (Ω X) = 1) (x y : X)
   rw [← eq] at sm
   by_contra ne
   have a := sm.2 y
-  rw [dv_spec hs s0, e, Finsupp.sub_apply, Finsupp.single_eq_same,
+  rw [dv_spec hs s0, e, sub_apply, Finsupp.single_eq_same,
     Finsupp.single_eq_of_ne (Ne.symm ne)] at a
-  norm_num at a
+  have : (0:ℤ) ≤ 0 - 1 := WithTop.coe_le_coe.mp a
+  omega
 
 /-- A point specified by a chart and a coordinate in its target. -/
 abbrev Coord (X : Type*) [TopologicalSpace X] [ChartedSpace ℂ X] :=
@@ -107,46 +108,52 @@ def ev (q : Coord X) : Ω X →ₗ[ℂ] ℂ where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- First part of Step 4. At each stage discard the kernel of one evaluation
-from the list of possible obstructions by cutting down to that kernel. -/
+private theorem cut {W Q : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (q₀ : Q) (f : Q → W →ₗ[ℂ] ℂ) (sep : ∀ w : W, w ≠ 0 → ∃ q, f q w ≠ 0) :
+    ∃ q : Fin (finrank ℂ W) → Q, ∀ w : W, (∀ i, f (q i) w = 0) → w = 0 := by
+  classical
+  have key (n : ℕ) (V : Submodule ℂ W) (hn : finrank ℂ V ≤ n) :
+      ∃ q : Fin n → Q, ∀ w ∈ V, (∀ i, f (q i) w = 0) → w = 0 := by
+    induction n generalizing V with
+    | zero =>
+      refine ⟨Fin.elim0, fun w hw _ => ?_⟩
+      by_contra nw
+      have : 0 < finrank ℂ V := (finrank_pos_iff_exists_ne_zero (R := ℂ)).2
+        ⟨⟨w, hw⟩, fun e => nw (congrArg (fun u : V => u.val) e)⟩
+      omega
+    | succ n ih =>
+      by_cases h : ∀ w ∈ V, w = 0
+      · exact ⟨fun _ => q₀, fun w hw _ => h w hw⟩
+      push Not at h
+      obtain ⟨w, hw, nw⟩ := h
+      obtain ⟨q, hq⟩ := sep w nw
+      have lt : V ⊓ LinearMap.ker (f q) < V :=
+        lt_of_le_not_ge inf_le_left fun le => hq ((le hw).2)
+      have dim := Submodule.finrank_lt_finrank_of_lt lt
+      obtain ⟨p, hp⟩ := ih (V ⊓ LinearMap.ker (f q)) (by omega)
+      refine ⟨Fin.cons q p, fun v hv hv' => hp v ⟨hv, ?_⟩ ?_⟩
+      · change f q v = 0; simpa using hv' 0
+      · intro i; simpa using hv' i.succ
+  obtain ⟨q, h⟩ := key (finrank ℂ W) ⊤ (by simp)
+  exact ⟨q, fun w => h w (Submodule.mem_top)⟩
+
+/-- Step 4. Successively cut down the space by a kernel of evaluation. -/
 theorem separating : ∃ q : Fin (finrank ℂ (Ω X)) → Coord X,
     ∀ w : Ω X, (∀ i, ev (q i) w = 0) → w = 0 := by
   classical
   have fd : FiniteDimensional ℂ (Ω X) := by
     have := fin_I (0 : X →₀ ℤ)
     rwa [I', neg_zero, omega_eq] at this
-  have key (n : ℕ) (V : Submodule ℂ (Ω X)) (hn : finrank ℂ V ≤ n) :
-      ∃ q : Fin n → Coord X, ∀ w ∈ V, (∀ i, ev (q i) w = 0) → w = 0 := by
-    induction n generalizing V with
-    | zero =>
-      refine ⟨Fin.elim0, fun w hw _ => ?_⟩
-      by_contra nw
-      have : 0 < finrank ℂ V := (finrank_pos_iff_exists_ne_zero (R := ℂ)).2
-        ⟨⟨w, hw⟩, fun e => nw (congrArg Subtype.val e)⟩
-      omega
-    | succ n ih =>
-      by_cases h : ∀ w ∈ V, w = 0
-      · obtain ⟨x⟩ := (inferInstance : Nonempty X)
-        exact ⟨fun _ => ⟨ph x, pt x, pt_mem x⟩, fun w hw _ => h w hw⟩
-      push Not at h
-      obtain ⟨w, hw, nw⟩ := h
-      obtain ⟨q, hq⟩ : ∃ q : Coord X, ev q w ≠ 0 := by
-        by_contra! all
-        apply nw
-        apply Subtype.ext
-        funext e z
-        by_cases hz : z ∈ e.1.target
-        · exact all ⟨e, z, hz⟩
-        · exact w.2.2.2 e z hz
-      have lt : V ⊓ LinearMap.ker (ev q) < V :=
-        lt_of_le_not_ge inf_le_left fun le => hq ((le hw).2)
-      have dim := Submodule.finrank_lt_finrank_of_lt lt
-      obtain ⟨p, hp⟩ := ih (V ⊓ LinearMap.ker (ev q)) (by omega)
-      refine ⟨Fin.cons q p, fun v hv hv' => hp v ⟨hv, ?_⟩ ?_⟩
-      · rw [LinearMap.mem_ker]; simpa using hv' 0
-      · intro i; simpa using hv' i.succ
-  obtain ⟨q, h⟩ := key (finrank ℂ (Ω X)) ⊤ (by simp)
-  exact ⟨q, fun w => h w (Submodule.mem_top)⟩
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
+  apply cut ⟨ph x, pt x, pt_mem x⟩ ev
+  intro w nw
+  by_contra! all
+  apply nw
+  apply Subtype.ext
+  funext e z
+  by_cases hz : z ∈ e.1.target
+  · exact all ⟨e, z, hz⟩
+  · exact w.2.2.2 e z hz
 
 /-- The square evaluation map is invertible. -/
 theorem coordinates : ∃ q : Fin (finrank ℂ (Ω X)) → Coord X,

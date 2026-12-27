@@ -81,6 +81,7 @@ theorem correction (c : Cutoff X) {D : X →₀ ℤ} {σ : Form1 X} {f : Chart X
   ext x
   exact WithTop.coe_injective ((dv_spec (nf_mem raw) nz x).symm.trans (o x))
 
+omit [T2Space X] [CompactSpace X] [ConnectedSpace X] in
 /-- Taking the quotient subtracts the two divisors even at a shared endpoint. -/
 lemma Rep.quotient {D E : X →₀ ℤ} {σ τ : Form1 X} {f g : Chart X → ℂ → ℂ}
     (hf : Rep D σ f) (hg : Rep E τ g) : Rep (D-E) (σ-τ) (fun e z => f e z / g e z) := by
@@ -120,6 +121,7 @@ def Realized (c : Cutoff X) (D : X →₀ ℤ) (L : Ω X → ℂ) : Prop :=
   ∃ (σ : Form1 X) (f : Chart X → ℂ → ℂ), Rep D σ f ∧
     ∀ w : Ω X, c.integral (σ.wedge (form w)) = L w
 
+omit [ConnectedSpace X] in
 lemma Realized.sub {c : Cutoff X} {D E : X →₀ ℤ} {L K : Ω X → ℂ}
     (h : Realized c D L) (k : Realized c E K) : Realized c (D-E) (L-K) := by
   obtain ⟨σ, f, hf, ef⟩ := h
@@ -131,6 +133,7 @@ lemma Realized.sub {c : Cutoff X} {D E : X →₀ ℤ} {L K : Ω X → ℂ}
     (fun e z _ => by simp only [Form1.wedge, Form1.sub_a, Form1.sub_b]; ring)
   rw [he]; ring
 
+omit [ConnectedSpace X] in
 lemma realized_zero (c : Cutoff X) : Realized c 0 0 := by
   let σ := form (0 : Ω X)
   have r : Rep 0 σ (fun _ _ => 1) := by
@@ -142,6 +145,7 @@ lemma realized_zero (c : Cutoff X) : Realized c 0 0 := by
     ⟨σ, _, r, fun _ => rfl⟩
   simpa only [sub_self] using h.sub h
 
+omit [ConnectedSpace X] in
 /-- Step 2, after subdivision. Any signed chain of local pieces has the sum
 of their divisors and the sum of their wedge integrals. -/
 theorem combine (c : Cutoff X) {ι : Type*} (s : Finset ι) (n : ι → ℤ)
@@ -181,5 +185,24 @@ theorem principal_iff (c : Cutoff X) (D : X →₀ ℤ) :
       simpa using a
   · rintro ⟨_, _, hf, h⟩
     exact correction c hf h
+
+/-- The assembly and correction applied to endpoint divisors. Each entry in
+the sum supplies the local wedge formula of step 1. -/
+theorem from_pieces (c : Cutoff X) {ι : Type*} (s : Finset ι) (n : ι → ℤ)
+    (p q : ι → X) (J : ι → Ω X → ℂ)
+    (pieces : ∀ i ∈ s, Realized c (Finsupp.single (q i) 1 - Finsupp.single (p i) 1)
+      (fun w => 2 * π * I * J i w))
+    (vanish : ∀ w, ∑ i ∈ s, n i • J i w = 0) :
+    ∃ f ∈ Mer X 0, f ≠ 0 ∧
+      dv f = ∑ i ∈ s, n i • (Finsupp.single (q i) (1:ℤ) - Finsupp.single (p i) 1) := by
+  apply (principal_iff c _).2
+  have a := combine c s n (fun i => Finsupp.single (q i) 1 - Finsupp.single (p i) 1)
+    (fun i w => 2 * π * I * J i w) pieces
+  have eq : (∑ i ∈ s, n i • (fun w => 2 * π * I * J i w)) = 0 := by
+    funext w
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply]
+    conv_rhs => rw [← mul_zero (2 * π * I), ← vanish w, Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => by rw [zsmul_eq_mul, zsmul_eq_mul]; ring)
+  rwa [eq] at a
 
 end Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Abel

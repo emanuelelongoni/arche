@@ -120,7 +120,7 @@ So $V$ has the slope $-(x^2 + y^2)$.
 One need not know the solutions to find $P$. The equation $A^{\mathsf T}P + PA = -I$ is a system of linear equations for the entries of $P$. The idea is due to Lyapunov.
 
 :::note
-*For steps too.* If the powers of $A$ tend to $0$, then $\sum_{k \ge 0}|A^kx|^2$ is such a ruler: each step takes away the first term. The sum is finite, because some power $A^m$ at least halves every length, and so do the next $m$ steps, and the next. There is also a way without sums. Take a complex basis in which $A$ is triangular, and multiply its $j$-th vector by $\varepsilon^j$. For small $\varepsilon > 0$ the entries beside the diagonal become as small as one likes, and the entries on the diagonal are smaller than one in absolute value. So for the length that belongs to this basis every step shrinks. If $A$ is real, use this length for the real vectors only.
+*For steps too.* If the powers of $A$ tend to $0$, then $\sum_{k \ge 0}|A^kx|^2$ is such a ruler: each step takes away the first term. The sum is finite, because some power $A^m$ at least halves every length, and so do the next $m$ steps, and the next. There is also a way without sums. Take a complex basis in which the matrix of $A$ has only $0$ below the diagonal, and multiply its $j$-th vector by $\varepsilon^j$. For small $\varepsilon > 0$ the entries above the diagonal become as small as one likes, and the entries on the diagonal are smaller than one in absolute value. So for the length that belongs to this basis every step shrinks. If $A$ is real, use this length for the real vectors only.
 :::
 
 ::drills ruler
@@ -131,7 +131,7 @@ Why should one want a ruler that always falls, if one already knows that everyth
 
 $$x' = Ax + r(x) ,$$
 
-where $r(x)$ is small in comparison with $x$, if $x$ is small. We cannot solve this. The solutions of the linear law $x' = Ax$ do not solve the true one. But the eigenvalues of $A$ are still known, and so is the ruler that the linear law has given us.
+where $r(x)$ is small in comparison with $x$, if $x$ is small. In general we cannot solve this, and a solution of the linear law $x' = Ax$ need not solve the true one. But the eigenvalues of $A$ are still known, and so is the ruler that the linear law has given us.
 
 :::atom ana.ode.linearise | Stability near a point of rest
 Let $U$ be an open set of $\mathbb{R}^n$ with $0$ in $U$, let $f \colon U \to \mathbb{R}^n$ be continuously differentiable with $f(0) = 0$, and let all eigenvalues of $A = Df(0)$ have negative real parts. There are $\delta, C, \beta > 0$ such that each solution of $x' = f(x)$ with $|x(0)| \le \delta$ exists for all $t \ge 0$ and satisfies $|x(t)| \le Ce^{-\beta t}|x(0)|$.
@@ -179,7 +179,7 @@ So the slope of $e^{t/c_2}V(x(t))$ is at most $0$, and $V(x(t)) \le e^{-t/c_2}V(
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - $A^k \to 0$ exactly if all eigenvalues satisfy $|\lambda| < 1$, and $e^{tA} \to 0$ for $t \to \infty$ exactly if all have a negative real part.
-- Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are nearly parallel.
+- Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are not perpendicular. If they are nearly parallel, it can be large.
 - If every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution other than $0$.
 - This form can be found from linear equations, and it also proves the decay for laws that are only nearly linear, near the point of rest.
 :::

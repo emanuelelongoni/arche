@@ -108,3 +108,61 @@ theorem countThePlaces :
   · rw [show {p | IsLocalMin f p} = {0} by ext p; exact hm p,ncard_singleton]
   · rw [show {p | pass p} = {(√2,-1),(-√2,-1)} by ext p; exact ht p,
       ncard_insert_of_notMem (by simpa using hn),ncard_singleton]
+
+def first (p : P) := p.1^2 + p.2^6
+def second (p : P) := p.1^2 - p.2^5
+def third (p : P) := (p.1-p.2^2)^2
+def fourth (p : P) := p.1^2 + p.1*p.2^2 + (1/5)*p.2^4
+
+private lemma forms (v : P) : Q first 0 v = 2*v.1^2 ∧ Q second 0 v = 2*v.1^2 ∧
+    Q third 0 v = 2*v.1^2 ∧ Q fourth 0 v = 2*v.1^2 := by
+  have a (x : P) := hasFDerivAt_fst (𝕜 := ℝ) (p := x)
+  have b (x : P) := hasFDerivAt_snd (𝕜 := ℝ) (p := x)
+  have h1 (x : P) : fderiv ℝ first x v = 2*x.1*v.1 + 6*x.2^5*v.2 := by
+    rw [show fderiv ℝ first x = _ from (((a x).pow 2).add ((b x).pow 6)).fderiv]
+    simp; ring
+  have h2 (x : P) : fderiv ℝ second x v = 2*x.1*v.1 - 5*x.2^4*v.2 := by
+    rw [show fderiv ℝ second x = _ from (((a x).pow 2).sub ((b x).pow 5)).fderiv]
+    simp; ring
+  have h3 (x : P) : fderiv ℝ third x v = 2*(x.1-x.2^2)*(v.1-2*x.2*v.2) := by
+    rw [show fderiv ℝ third x = _ from (((a x).sub ((b x).pow 2)).pow 2).fderiv]
+    simp; ring
+  have h4 (x : P) : fderiv ℝ fourth x v =
+      2*x.1*v.1 + x.2^2*v.1 + 2*v.2*(x.1*x.2) + ((4/5)*v.2)*x.2^3 := by
+    rw [show fderiv ℝ fourth x = _ from ((((a x).pow 2).add
+      ((a x).mul ((b x).pow 2))).add (((b x).pow 4).const_mul (1/5))).fderiv]
+    simp; ring
+  have d := ((a 0).const_mul 2).mul_const v.1
+  unfold Q
+  simp_rw [h1,h2,h3,h4]
+  refine ⟨?_,?_,?_,?_⟩
+  · erw [(d.add ((((b 0).pow 5).const_mul 6).mul_const v.2)).fderiv]
+    simp; ring
+  · erw [(d.sub ((((b 0).pow 4).const_mul 5).mul_const v.2)).fderiv]
+    simp; ring
+  · erw [((((a 0).sub ((b 0).pow 2)).const_mul 2).mul
+      ((((b 0).const_mul 2).mul_const v.2).const_sub v.1)).fderiv]
+    simp; ring
+  · erw [(((d.add (((b 0).pow 2).mul_const v.1)).add
+      (((a 0).mul (b 0)).const_mul (2*v.2))).add
+      (((b 0).pow 3).const_mul ((4/5)*v.2))).fderiv]
+    simp; ring
+
+theorem whenTheTestIsSilent :
+    (∀ v : P, Q first 0 v = 2*v.1^2 ∧ Q second 0 v = 2*v.1^2 ∧
+      Q third 0 v = 2*v.1^2 ∧ Q fourth 0 v = 2*v.1^2) ∧
+    IsLocalMin first 0 ∧ ¬ IsLocalMin second 0 ∧ IsLocalMin third 0 ∧ ¬ IsLocalMin fourth 0 := by
+  refine ⟨forms, ?_, ?_, ?_, ?_⟩
+  · exact Eventually.of_forall fun x => by simp [first]; positivity
+  · intro h
+    obtain ⟨t, ht, e⟩ := close h (fun t => (0,t)) (by fun_prop) rfl
+    simp [second] at e
+    exact (not_le_of_gt (pow_pos ht.1 5)) e
+  · exact Eventually.of_forall fun x => by simp [third]; positivity
+  · intro h
+    obtain ⟨t,ht,e⟩ := close h (fun t => (-1/2*t^2,t)) (by fun_prop) (by ext <;> simp)
+    simp [fourth] at e
+    nlinarith [pow_pos ht.1 4]
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaLineariseCriticalEveryDirectionUp2.Test

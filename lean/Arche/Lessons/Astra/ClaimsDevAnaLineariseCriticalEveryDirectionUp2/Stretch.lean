@@ -41,8 +41,7 @@ theorem which_stretch :
         simp [f,h]
         positivity
       · have he : ∀ᶠ t : ℝ in 𝓝 0, u 1 - t * (u 0)^2 ≠ 0 := by
-          exact (show Continuous (fun t : ℝ => u 1 - t * (u 0)^2) by fun_prop).continuousAt
-            .eventually (eventually_ne_nhds (by simpa using h))
+          exact (show Continuous (fun t : ℝ => u 1 - t * (u 0)^2) by fun_prop).continuousAt.eventually (eventually_ne_nhds (by simpa using h))
         obtain ⟨r,hr,hh⟩ := Metric.eventually_nhds_iff.mp he
         refine ⟨r,hr,fun t ht htr => sq_pos_of_ne_zero ?_⟩
         have hn := hh (y := t) (by simpa [Real.dist_eq,abs_of_pos ht] using htr)
@@ -55,15 +54,14 @@ theorem which_stretch :
       have he : ∀ᶠ t : ℝ in 𝓝 0, ‖γ t‖ < r :=
         (show Continuous (fun t => ‖γ t‖) by unfold γ; fun_prop).continuousAt.eventually
           (gt_mem_nhds (by simpa [γ] using hr))
-      obtain ⟨t,ht,hne⟩ := ((he.filter_mono (nhdsWithin_le_nhds (s := ({0}:Set ℝ)ᶜ))).and
-        (Eventually.of_forall fun _ => trivial) |>.and self_mem_nhdsWithin).exists
+      obtain ⟨t,ht,hne⟩ := ((he.filter_mono (nhdsWithin_le_nhds (s := ({0}:Set ℝ)ᶜ))).and self_mem_nhdsWithin).exists
       have hn : t ≠ 0 := hne
       have hp : γ t ≠ 0 := by
         intro h
         have h' := congrArg (fun x : Plane => x 0) h
-        simp [γ,EuclideanSpace.single_apply,hn] at h'
-      have h := hh (γ t) hp ht.1
-      simp [γ, f, EuclideanSpace.single_apply] at h
+        simp [γ,hn] at h'
+      have h := hh (γ t) hp ht
+      simp [γ, f] at h
   · intro f _ δ hδ h
     obtain ⟨u,hu,hm⟩ := (isCompact_sphere (0:Plane) 1).exists_isMinOn
       (NormedSpace.sphere_nonempty.mpr zero_le_one) hδ

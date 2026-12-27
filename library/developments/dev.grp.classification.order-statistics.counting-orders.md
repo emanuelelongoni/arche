@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows the groups with at most fifteen elements: how far one gets by counting the elements of each
   order. Up to order fifteen this settles everything, and at sixteen it fails. The reader learns to say what an
   agreement of numbers proves, and what it does not.
+mathematics: dev.grp.classification.order-statistics.counting-orders/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: grp.classification.order-up-to-15, capability: apply}
   - {atom: grp.classification.standard-invariants, capability: apply}
@@ -156,6 +158,8 @@ The order statistics know how many elements have order $4$. They do not know how
   The sixteen elements of $C_4 \times C_4$ and of $C_2 \times Q_8$. The light dots are the elements that are squares.
 
 ::drills what-orders-miss
+
+::live grp-classification/compare
 
 ## What to take with you
 

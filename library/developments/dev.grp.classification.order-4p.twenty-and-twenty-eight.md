@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the plan for the orders p squared times q: the plan carried out for the orders four times a
   prime and for the order eighteen. Which groups there are is decided by the solutions of one congruence, and by the
   part of a group of nine elements that an involution leaves alone.
+raised: 2026-12-27
 assumes:
   - {atom: grp.classification.order-p-squared-q-scheme, capability: apply}
   - {atom: grp.homs.aut-of-cyclic, capability: apply}
@@ -90,6 +91,8 @@ In the other case let $z$ be the element of order $2$ in $H$ that commutes with 
 
 No renaming turns one of these actions into another. For $H = C_4$ the elements that act trivially are $4$, $2$ or $1$ in number, and for $H = V_4$ they are $4$ or $2$. As the orders of $N$ and $H$ are powers of different primes, they give different groups.
 :::
+
+::live grp-classification/square
 
 That no two of the groups are isomorphic can also be seen from simple data.
 
@@ -180,6 +183,8 @@ $(vb)^2 = v \cdot bvb^{-1} \cdot b^2 = v\beta(v)$. This is $e$ exactly when $v$ 
 So the number of elements of order $2$ does not tell all five apart. The two groups with one such element are $C_{18}$ and $C_6 \times C_3$. The two groups with nine are $D_9$ and the last one. In both pairs only the first group has an element of order $9$.
 
 ::drills two-parts
+
+::live grp-classification/parts
 
 ## What to take with you
 

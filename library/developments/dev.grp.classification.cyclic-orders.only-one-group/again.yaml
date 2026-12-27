@@ -1,0 +1,10 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Two ways to get a second group'
+  ask: 'Why is there a group that is not cyclic, if $p$ divides $q - 1$ for two prime factors $p$ and $q$ of $n$?'
+  say: 'Then there is a residue $u$ of order $p$ modulo $q$. The maps $x \mapsto u^ix + k$ modulo $q$ form a group with $pq$ elements. It is not commutative, since it matters whether one first adds $1$ or first multiplies by $u$. Its product with a cyclic group of $n/(pq)$ elements has $n$ elements and is not commutative either.'
+- part: 'The smallest one that fails'
+  ask: 'What does one gain by taking a smallest group that contradicts the claim, and how does the contradiction arise?'
+  say: 'The orders of its smaller subgroups and quotients satisfy the condition too, so all these groups are cyclic. It follows that it has no normal subgroup besides $\lbrace e \rbrace$ and itself, and that two different maximal subgroups share only $e$. Then the conjugates of one maximal subgroup fill at least half of the group, and those of a second one that is not among them fill as much again. There is no room for both.'
+- part: 'Reading the proof again'
+  ask: 'Why does the proof not work for the group of the maps $x \mapsto 2^ix + k$ modulo $7$, whose smaller subgroups are all cyclic?'
+  say: 'The seven maps $x \mapsto x + k$ form a normal subgroup. Conjugation gives a homomorphism into its group of automorphisms, which has $\varphi(7) = 6$ elements. As $3$ divides $21$ and $6$, this homomorphism need not be trivial. If $n$ and $\varphi(n)$ had no common divisor except $1$, it would have to be.'

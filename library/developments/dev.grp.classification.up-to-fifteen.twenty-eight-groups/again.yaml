@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Twice a prime'
+  ask: 'Let $p$ be an odd prime, and let a group with $2p$ elements not be cyclic. Why does everything outside the subgroup $\langle a \rangle$ of order $p$ invert $a$?'
+  say: '$\langle a \rangle$ contains all elements of order $p$, since two such subgroups would need $p^2$ elements. So the elements outside have order $2$, as the group is not cyclic. If $b$ is one of them, $ab$ is another. So $abab = e$, and this says $bab^{-1} = bab = a^{-1}$.'
+- part: 'Eight'
+  ask: 'Let $a$ have order $4$ in a group with eight elements, and let $b$ lie outside $\langle a \rangle$ with $bab^{-1} = a^{-1}$. Why do $b^2 = e$ and $b^2 = a^2$ lead to different groups here?'
+  say: 'All four elements outside have the same square, $(a^ib)^2 = a^ia^{-i}b^2 = b^2$. So no other choice of $b$ can change it. If $b^2 = e$, there are five elements of order $2$, and otherwise only one. If $a$ and $b$ commute, this is not so: there one may replace $b$ by $ab$.'
+- part: 'Twelve'
+  ask: 'A group with twelve elements has four subgroups of order $3$. How does one find out that it is $A_4$?'
+  say: 'It permutes the four by conjugation. The elements that keep one of them in place are a subgroup with $12/4 = 3$ elements, so they are this subgroup itself. Only $e$ lies in all four. So the group is isomorphic to a subgroup of $S_4$ with twelve elements. This has index $2$ and contains all squares, so all three-cycles, and it is $A_4$.'
+- part: 'The list'
+  ask: 'Why is it not enough to find $28$ groups?'
+  say: 'One also has to show that every group with at most fifteen elements is isomorphic to one of them, and that no two of them are isomorphic. The first is the work of the page, order by order. For the second one names a property that only one of two groups has, such as the number of elements of order $2$.'

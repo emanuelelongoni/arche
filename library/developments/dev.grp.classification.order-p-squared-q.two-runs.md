@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the groups of order pq and semidirect products: a count of elements that makes one of the two
   Sylow subgroups normal, the two groups whose order is the square of a prime, and a plan in two runs that lists every
   group of order p squared times q once.
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.existence, capability: apply}
   - {atom: grp.sylow.counting, capability: apply}
@@ -95,6 +96,11 @@ $$nh \cdot n'h' = n\,(hn'h^{-1}) \cdot hh'.$$
 
 So $G$ is known as soon as we know $N$, $H$ and what conjugation by $h$ does on $N$. Conjugation gives a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ into the group of the automorphisms of $N$, with $\varphi(h)(n) = hnh^{-1}$. One writes $G = N \rtimes_\varphi H$, a *semidirect product*. Any homomorphism $\varphi$ gives such a group.
 
+:::aloud
+$\operatorname{Aut}(N)$ | Aut N, the automorphisms of N
+$N \rtimes_\varphi H$ | N semidirect H, by phi
+:::
+
 Different homomorphisms may give the same group. It does no harm to rename the elements of $N$ by an automorphism $\alpha$ of $N$, and those of $H$ by an automorphism $\beta$ of $H$. Call $\varphi$ and $\psi$ *equivalent* if they differ only by such a renaming, that is, if there are such $\alpha$ and $\beta$ with the following property: for all $h$ in $H$
 $$\psi(\beta(h)) = \alpha \circ \varphi(h) \circ \alpha^{-1}.$$
 
@@ -163,6 +169,8 @@ Which of the five did you name? $A_4$ is the only one without a normal subgroup 
 :::
 
 ::drills the-plan
+
+::live grp-classification/plan
 
 ## Where the plan needs Sylow
 

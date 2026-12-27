@@ -11,6 +11,8 @@ import { COLS, HOLE, ROWS, steps, towards } from "../../components/study/hands/c
 import { ahead, catalan, fan, flipped, period, product, reflected, same as same2, sign, triangles, turned } from "../../components/study/hands/comb-paths/cuts.ts";
 import { binom, fits, selections, weight, words, wrong } from "../../components/study/hands/comb-tally/count.ts";
 import { PHI, PSI, WANTED, bell, built, die, fibonacci, glass, parts, pushed, rows, shown, times as multiplied } from "../../components/study/hands/comb-genfun/series.ts";
+import { LINES, PRIMES, allowed, around, built as multiply, common, factors, index as indexIn, inside, need, orderOf, passing, powerOf, rooted, runs, split, tested, twos } from "../../components/study/hands/grp-classification/orders.ts";
+import { SMALL, counted, nameOf, row, turned as extended } from "../../components/study/hands/grp-classification/small.ts";
 
 const all = (n: number): Perm[] => (n ? all(n - 1).flatMap((p) => upTo(n).map((i) => [...p.slice(0, i), n - 1, ...p.slice(i)])) : [[]]);
 
@@ -283,4 +285,73 @@ test("series: dice, coins, recurrences and tables", () => {
   assert.ok(Math.abs(glass(0.5, 8) - (1.5 ** 8 - 1) / 0.5) < 1e-9 && glass(0, 8) === 8);
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(bell), [1, 1, 2, 5, 15, 52]);
   assert.equal(shown([0, -1, 2, 0, 1]), "−X + 2X² + X⁴");
+});
+
+test("orders: one group exactly if there is no square and no line, and that is a condition on the common divisor with φ(n)", () => {
+  for (let bits = 0; bits < 3 ** 6; bits++) {
+    const e = PRIMES.map((_, i) => (i < 6 ? Math.floor(bits / 3 ** i) % 3 : 0));
+    const { n, phi, squares, lines, free } = multiply(e);
+    assert.equal(common(n, phi) === 1n, !squares.length && !lines.length);
+    for (const q of free) assert.ok(!lines.length === !multiply(e.map((x, i) => (PRIMES[i] === q ? 1 : x))).lines.length);
+  }
+  for (const [p, q] of LINES) assert.equal(orderOf(rooted(p, q), q), p);
+});
+
+test("the circle of residues: the powers of t are the corners of a polygon", () => {
+  for (const l of [5, 7, 11, 13, 17, 29]) {
+    const ring = around(l);
+    assert.equal(new Set(ring).size, l - 1);
+    for (const t of ring) {
+      const d = orderOf(t, l);
+      const step = ring.indexOf(t);
+      for (let k = 0; k < d; k++) assert.equal(ring.indexOf(powerOf(t, k, l)), (k * step) % (l - 1));
+    }
+    assert.equal(ring.filter((t) => powerOf(t, 4, l) === 1).length, l % 4 === 1 ? 4 : 2);
+  }
+});
+
+test("two parts: for odd m they fill the group, and every element is a sum in one way", () => {
+  for (let m = 2; m < 8; m++) for (let does = 0; does < 4; does++) {
+    const { f, plus, minus, both, sum } = split(m, does);
+    for (const v of twos(m)) assert.deepEqual(f(f(v)), v);
+    if (m % 2) assert.ok(both.length === 1 && plus.length * minus.length === m * m && twos(m).every(sum));
+  }
+  assert.equal(split(4, 2).sum([1, 0]), null);
+});
+
+test("two runs: the known numbers of groups of order p²q", () => {
+  const known: Record<number, number> = { 12: 5, 18: 5, 20: 5, 28: 4, 44: 4, 45: 2, 50: 5, 52: 5, 63: 4, 75: 3, 98: 5, 99: 2, 117: 4, 147: 6, 175: 2, 245: 2 };
+  for (const p of [2, 3, 5, 7]) for (const q of [2, 3, 5, 7, 11, 13]) {
+    if (p === q) continue;
+    const found = runs(p, q).reduce((t, r) => t + r.groups, -2);
+    if (known[p * p * q]) assert.equal(found, known[p * p * q]);
+  }
+});
+
+test("small groups: they are groups, no two agree in all, and up to fifteen the orders are enough", () => {
+  for (const [n, list] of Object.entries(SMALL)) {
+    for (const [name, { n: size, times: by }] of list) {
+      assert.equal(size, Number(n));
+      for (const a of upTo(size)) for (const b of upTo(size)) for (const c of upTo(size)) if (by(by(a, b), c) !== by(a, by(b, c))) assert.fail(name);
+      for (const a of upTo(size)) assert.equal(new Set(upTo(size).map((b) => by(a, b))).size, size);
+    }
+    const seen = list.map(([, g]) => counted(g));
+    const all = seen.map((c) => `${row(c)} ${c.squares} ${c.pairs}`);
+    assert.equal(new Set(all).size, list.length);
+    const pairsAlike = seen.flatMap((c, i) => seen.slice(i + 1).filter((d) => row(c) === row(d))).length;
+    assert.equal(pairsAlike, n === "16" ? 7 : 0);
+  }
+  assert.deepEqual([nameOf(extended(6, 2, 5, 3)), nameOf(extended(4, 2, 1, 2)), nameOf(extended(4, 2, 3, 2))], ["Dic₃", "C₄ × C₂", "Q₈"]);
+});
+
+test("simple orders: eight pass up to two hundred, and room or index excludes 56, 105, 120, 132, but not 60 and 168", () => {
+  assert.deepEqual(passing(200), [56, 60, 105, 120, 132, 144, 168, 180]);
+  assert.deepEqual(tested(72), { test: 4, p: 3, ks: [4] });
+  const open = (n: number) =>
+    factors(n)
+      .map(([p, a]) => allowed(n, p, a).filter((k) => inside(n, k)).map((k) => ({ k, need: need(p, a, k) })))
+      .reduce<{ k: number; need: number }[][]>((t, ks) => t.flatMap((x) => ks.map((k) => [...x, k])), [[]])
+      .filter((x) => x.reduce((t, y) => t + y.need, 0) < n && !x.some(({ k }) => indexIn(n, k) > 1 && indexIn(n, k) < k)).length;
+  assert.deepEqual(passing(200).map((n) => open(n) > 0), [false, true, false, false, false, true, true, true]);
+  assert.equal(open(360) > 0, true);
 });

@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows Lagrange's theorem, normal subgroups and the Sylow counts: a complete list of the groups with
   at most fifteen elements. Most orders are settled by a general theorem. The orders eight and twelve need a closer
   look, and each brings a group that is easy to overlook.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.index-two-normal, capability: apply}
   - {atom: grp.pgroups.order-p-squared-classification, capability: state}
@@ -191,6 +192,8 @@ As with the order $8$, all elements $a^ib$ have the same square $b^2$. In $D_6$ 
 :::
 
 ::drills twelve
+
+::live grp-classification/outside
 
 :::pause no
 The number $6$ divides $12$. Must each group with $12$ elements have a subgroup with $6$ elements?

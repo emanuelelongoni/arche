@@ -1,0 +1,10 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'One congruence'
+  ask: 'Let $\ell \ge 5$ be a prime. Why do the solutions of $t^4 = 1$ modulo $\ell$ decide which groups there are with $4\ell$ elements and a cyclic subgroup of order $4$?'
+  say: 'The subgroup $\langle a \rangle$ of order $\ell$ is normal, since it is the only one. So an element $b$ of order $4$ has $bab^{-1} = a^t$, and from $b^4 = e$ it follows that $t^4 = 1$. The number $t$ determines the group. Taking $b^{-1}$ in place of $b$ replaces $t$ by its inverse. So $1$, $-1$ and the pair of residues of order $4$, if there is one, give one group each.'
+- part: 'Not the same number for every prime'
+  ask: 'Why are there more groups with $20$ elements than with $28$?'
+  say: 'The residues other than $0$ modulo a prime $\ell$ form a cyclic group with $\ell - 1$ elements. It contains an element of order $4$ exactly if $4$ divides $\ell - 1$. This is so for $5$ and not for $7$. So for $20$ there is an additional group, in which neither $b$ nor $b^2$ commutes with $a$. All other steps are the same.'
+- part: 'Eighteen'
+  ask: 'Let $P$ be abelian with nine elements, and let $\beta$ be an automorphism of $P$ that, done twice, changes nothing. Why is every element of $P$ a product of one that $\beta$ leaves alone and one that it inverts?'
+  say: 'For $v$ in $P$ the element $v\beta(v)$ is left alone and $v\beta(v)^{-1}$ is inverted. Their product is $v^2$. As $v^9 = e$, one can undo the square, $v = (v^2)^5$. So $v$ is such a product too. This needs that the order of $P$ is odd: without it the square could not be undone.'

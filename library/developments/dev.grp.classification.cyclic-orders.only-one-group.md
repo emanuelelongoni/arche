@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the groups of order pq: the numbers n for which every group with n elements is cyclic. Two
   constructions give a second group in all other cases. That nothing else can happen is proved with a smallest
   counterexample, and the reader sees how much such a group must satisfy.
+raised: 2026-12-27
 assumes:
   - {atom: grp.sylow.order-pq, capability: apply}
   - {atom: grp.homs.aut-of-cyclic, capability: apply}
@@ -49,6 +50,11 @@ $42 = 2 \cdot 3 \cdot 7$, and one can choose among several pairs. For instance $
 ::drills a-second-group
 
 Is there a third way? If not, the answer to our question is known. It can be said with one number. Let $\varphi(n)$ be the number of the residues modulo $n$ that have no common divisor with $n$ except $1$. If $p^a$ is the highest power of the prime $p$ that divides $n$, then $p$ contributes the factor $p^{a-1}(p - 1)$ to $\varphi(n)$. It is known that $\varphi(n)$ is the product of these factors.
+
+:::aloud
+$\varphi(n)$ | phi of n
+$C_p \times C_{n/p}$ | C p times C n over p
+:::
 
 :::atom grp.classification.cyclic-orders | The orders with one group
 For $n \ge 1$ the following three statements say the same.
@@ -95,6 +101,8 @@ So two neighbouring numbers can behave quite differently. What matters is [how i
   The numbers from $1$ to $60$. For the shaded ones there is only one group.
 
 ::drills decide
+
+::live grp-classification/primes
 
 ## The smallest one that fails
 

@@ -4,6 +4,7 @@ title: Can X itself be a product?
 status: draft
 commission: the reading "x-itself" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.x-itself.two-sheets/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -32,6 +33,10 @@ Let $R$ be an integral domain. For all polynomials $f, g \ne 0$ with coefficient
 :::
 
 So over an integral domain $X$ is no product of two nonunits. For the same reason [the units of $R[X]$ are the units of $R$][^units].
+
+:::aloud
+$R[X]$ | R X
+:::
 
 [^units]: If $fg = 1$, both degrees are $0$. Here $R[X]$ is the ring of the polynomials with coefficients in $R$.
 
@@ -136,6 +141,8 @@ Exactly if $n$ is a power of a prime number. If $n = km$ with coprime $k, m > 1$
 
 Let $n = p^r$ and $e^2 = e$ modulo $n$. Then $p^r$ divides $e(e - 1)$. Only one of the two neighbours $e$ and $e - 1$ can be divisible by $p$. So $p^r$ divides this one, and $e$ is $0$ or $1$ modulo $n$.
 :::
+
+::live ring-factoring/own-sheets
 
 ::drills idempotents
 

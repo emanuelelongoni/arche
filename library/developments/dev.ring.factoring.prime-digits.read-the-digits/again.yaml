@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Put in a number'
+  ask: 'A polynomial with integer coefficients has a prime number as its value at $10$. What does this say about its factors, and what does it not say?'
+  say: 'The value of each factor with integer coefficients divides it, so one of two factors is $1$ or $-1$ at the place $10$. This does not say that this factor is the constant $1$ or $-1$.'
+- part: 'Many prime values'
+  ask: 'Why is a polynomial of degree $n \ge 1$ with integer coefficients irreducible if its absolute value is a prime number at more than $2n$ integers?'
+  say: 'At each of these places one of two factors would be $\pm1$. A factor of degree $d \ge 1$ takes each of the values $1$ and $-1$ at most $d$ times, and a constant factor other than $\pm1$ never. So there are at most $2n$ such places if both factors are different from $\pm1$.'
+- part: 'Why the digits of a prime are enough'
+  ask: 'Why is a single value enough if the coefficients are the digits of a prime number with at least two digits?'
+  say: 'The digits are between $0$ and $9$. This keeps all complex zeros at a distance greater than $1$ from $10$. So a factor of positive degree has at $10$ an absolute value greater than $1$, as a product of such distances and an integer other than $0$. A constant factor other than $\pm1$ is not $\pm1$ there either.'
+- part: 'A search that always ends'
+  ask: 'How can one decide for every polynomial of positive degree with integer coefficients whether it is irreducible, at least in principle?'
+  say: 'If it is a product, one factor has at most half the degree. Its values at enough integers divide the values of the polynomial, and they determine it. So there are finitely many candidates, if no value is $0$, and one tries them all. A value $0$ gives a factor of degree $1$ at once.'

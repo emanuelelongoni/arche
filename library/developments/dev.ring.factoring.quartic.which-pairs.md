@@ -4,6 +4,7 @@ title: Which roots belong together?
 status: draft
 commission: the reading "which-roots-belong-together" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.quartic.which-pairs/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -78,6 +79,8 @@ $$\begin{aligned} X^4 + 1 = {}&(X^2 - \sqrt2X + 1) \\ &\cdot (X^2 + \sqrt2X + 1)
 
 The first needs $\sqrt2$, the second $\sqrt2\,i$, which is a square root of $-2$, and the third a square root of $-1$. None of these is a rational number. And no root is rational, which excludes groups of one and of three roots. So $X^4 + 1$ is irreducible over the rational numbers.
 
+::live ring-factoring/own-pairs show=roots
+
 :::recall guess
 Compare with your guess. In $X^4 + 4$ the roots are $\sqrt2$ times larger, and the sum of the first pair is $\sqrt2 \cdot \sqrt2 = 2$.
 :::
@@ -91,6 +94,10 @@ What about other fields, such as [$\mathbb{F}_7$][^fp]? There we cannot draw. Bu
 $$X^4 + c = (X^2 + uX + v)(X^2 + u'X + w)$$
 
 with $u, u', v, w$ in $K$.
+
+:::aloud
+$\mathbb{F}_7$ | F seven
+:::
 
 [^fp]: For a prime $p$ the remainders $0, 1, \dots, p - 1$ on division by $p$ form a field $\mathbb{F}_p$. [Why?](/read/dev.fld.extensions.finite-domain.room-to-divide)
 
@@ -131,6 +138,8 @@ The squares other than $0$ are $1$ modulo $3$, then $1, 4$ modulo $5$, and $1, 2
 :::
 
 It splits each time, though it does not over the rational numbers.
+
+::live ring-factoring/own-pairs show=fields
 
 ::drills fields
 

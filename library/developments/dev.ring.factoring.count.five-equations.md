@@ -4,6 +4,7 @@ title: Can one count the factors modulo a prime before finding any?
 status: draft
 commission: the reading "count-without-finding" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.count.five-equations/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -115,7 +116,13 @@ Let $f$ be a polynomial over $\mathbb{F}_p$ of degree $n \ge 1$ that is not divi
 - Let the remainder of a polynomial $h$ be in $B$. If $f$ has the leading coefficient $1$, then $f$ is the product of the $p$ polynomials $\gcd(f, h - c)$, one for each $c$ in $\mathbb{F}_p$. If $1 \le \deg h < n$, none of them is $f$, so $f$ is split.
 :::
 
+:::aloud
+$a \mapsto a^p$ | a goes to a to the p
+:::
+
 With several factors one element $h$ need not separate them all. Then one takes other elements of $B$ and splits further. If $B$ consists only of the constants, $f$ is irreducible.
+
+::live ring-factoring/own-count show=equations
 
 ## Follow the exponents with a finger
 
@@ -147,6 +154,8 @@ How many factors has $X^9 - 1$ over $\mathbb{F}_2$, and of which degrees?
 +++
 Doubling modulo $9$ gives $\{0\}$, $\{1, 2, 4, 8, 7, 5\}$ and $\{3, 6\}$. So there are three factors, of the degrees $1$, $6$ and $2$. They are $X + 1$, $X^6 + X^3 + 1$ and $X^2 + X + 1$.
 :::
+
+::live ring-factoring/own-count show=cycles
 
 ::drills cycles
 

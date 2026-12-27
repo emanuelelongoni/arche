@@ -4,6 +4,7 @@ title: What do the remainders of a polynomial say about its factors?
 status: draft
 commission: the reading "what-reduction-modulo-prime-prove" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.degree-patterns.two-witnesses/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -49,6 +50,8 @@ Modulo $2$ the irreducible factors have the degrees $1$ and $3$. Sums of some of
   A row for each of the primes $2$ and $3$. Filled are the degrees that a factor may have, judging by this prime. Only a column that is filled in every row can belong to a rational factor.
 
 One prime says "not $2$", and the other says "neither $1$ nor $3$". [Together they leave only $0$ and $4$][^rows].
+
+::live ring-factoring/own-degrees show=few
 
 :::atom ring.factoring.degree-patterns | What several primes say together
 Let $f$ have integer coefficients and degree $n \ge 1$. For a prime number $p$ that does not divide the leading coefficient of $f$, let $S_p$ be the set of all sums of some of the degrees of the irreducible factors of $f$ modulo $p$, each taken as often as it occurs. The empty sum $0$ is allowed.
@@ -111,6 +114,8 @@ The last sentence follows, because [$X^4 + 1$ is a product of two factors of deg
 [^split]: This was the result of comparing coefficients on [the page "Which roots belong together?"](/read/dev.ring.factoring.quartic.which-pairs).
 
 So a prime can prove that a polynomial has no factor of a certain degree. *But factors modulo primes do not prove that there is a rational factor of smaller positive degree.* And there are irreducible polynomials for which comparing degrees is not enough, even with all primes together.
+
+::live ring-factoring/own-degrees show=many
 
 ::drills limits
 

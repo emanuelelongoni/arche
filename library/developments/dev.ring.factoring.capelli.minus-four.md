@@ -4,6 +4,7 @@ title: When does a power minus a number factor?
 status: draft
 commission: the reading "power-minus-number" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.capelli.minus-four/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -40,6 +41,8 @@ Let $K$ be a field, $a$ in $K$ and $n \ge 1$. The polynomial $X^n - a$ is irredu
 :::
 
 It is surprising that there is no third reason, for no exponent and *over no field*. We want to see why, and where the strange number $-4$ comes from.
+
+::live ring-factoring/own-power
 
 ::drills reasons
 
@@ -104,6 +107,8 @@ $$a = -\frac{x^2}{y^2} = -4x^4 .$$
 
 *We did not guess the number $-4$. It was found by the calculation.* If $a$ is not of this form, $\beta$ is no square, and one can go on.
 
+::live ring-factoring/own-root
+
 :::pause
 For the next step we also have to know that $\beta$ is not $-4\gamma^4$ with $\gamma$ in the larger field, if $a$ is not of the form $-4x^4$. Why is this so?
 +++
@@ -117,6 +122,10 @@ So if $a$ satisfies the two conditions of the theorem for $4$, then $\beta$ sati
 For odd exponents nothing like this happens. Let $q$ be an odd prime number, let $a$ be no $q$th power in $K$, let $\beta^q = a$, and let $L$ be the field with the basis $1, \beta, \dots, \beta^{q - 1}$ over $K$. We want to show that $\beta$ is no $q$th power in $L$. We need something that goes from $L$ back to $K$ and respects products.
 
 Multiplication by an element $\gamma$ of $L$ is a linear map from $L$ to $L$. Let $N(\gamma)$ be its determinant. It is in $K$, and [$N(\gamma\delta) = N(\gamma)N(\delta)$][^det].
+
+:::aloud
+$N(\gamma)$ | N of gamma
+:::
 
 [^det]: Multiplying by $\gamma\delta$ means multiplying by $\delta$ and then by $\gamma$. [What does a linear map do to every volume?](/read/dev.lin.det.maps.same-factor)
 

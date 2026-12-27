@@ -4,6 +4,7 @@ title: Can the values at a few whole numbers decide?
 status: draft
 commission: the reading "how-integer-polynomial-factored-by" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.prime-digits.read-the-digits/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -63,6 +64,8 @@ For example $X^2 + X + 17$ has the values $17, 19, 23, 29, 37$ at $0, 1, 2, 3, 4
 
 Four values would not be enough for degree $2$. Our polynomial $(X - 1)(X - 5)$ has the values $5, -3, -3, 5$ at $0, 2, 4, 6$.
 
+::live ring-factoring/own-values
+
 ::drills values
 
 ## Why the digits of a prime are enough
@@ -111,7 +114,13 @@ So a factor of positive degree is not $\pm1$ at $10$. A constant factor other th
 Let $r$ be a prime number with at least two digits in base $10$, and let $a_n, \dots, a_1, a_0$ be its digits, so that $r = a_n \cdot 10^n + \cdots + a_1 \cdot 10 + a_0$ and $a_n \ne 0$. Then $a_nX^n + \cdots + a_1X + a_0$ is irreducible in $\mathbb{Z}[X]$, the ring of polynomials with integer coefficients.
 :::
 
+:::aloud
+$\mathbb{Z}[X]$ | Z X
+:::
+
 The converse is false. $X^2 + 2$ is irreducible, since no number except $\pm1$ can be taken out and there is no real zero. But $102$ is even.
+
+::live ring-factoring/own-digits
 
 :::recall guess
 Compare with your guess. A prime number says that one factor is $\pm1$ at the place $10$, and the size of the digits says that this is impossible for a factor other than $\pm1$.

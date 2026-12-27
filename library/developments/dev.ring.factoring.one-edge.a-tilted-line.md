@@ -4,6 +4,7 @@ title: What if a prime divides almost all coefficients?
 status: draft
 commission: the reading "slopes" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.one-edge.a-tilted-line/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -170,6 +171,8 @@ $X^6 - 4 = (X^3 - 2)(X^3 + 2)$ has factors of degree $3$. A factor of $X^6 + 4$ 
 
 So a whole point does not prove that there is a factor. It only leaves room for one.
 
+::live ring-factoring/own-edge
+
 ::drills edge
 
 ## When the picture says nothing
@@ -195,6 +198,8 @@ If $p$ is a prime number, $1 + X + \cdots + X^{p - 1}$ is irreducible in $\mathb
 :::
 
 If the number of terms is a product $ab$ with $a, b > 1$, it is false: the sum is $(1 + X + \cdots + X^{a - 1})(1 + X^a + \cdots + X^{(b - 1)a})$. For four terms this is $(1 + X)(1 + X^2)$. The zeros of $1 + X + \cdots + X^{p - 1}$ are the $p$-th roots of $1$ except $1$ itself. Together with $1$ they divide the unit circle into $p$ equal parts. As the sum is irreducible, no polynomial of smaller positive degree with rational coefficients is $0$ at any of the $p$-th roots of $1$ other than $1$.
+
+::live ring-factoring/own-shift
 
 :::write whole-proof proof | The first criterion, from memory
 Let $p$ be a prime number and $f = a_nX^n + \cdots + a_0$ a polynomial with integer coefficients and $n \ge 1$. Let $p$ divide $a_0, \dots, a_{n - 1}$ but not $a_n$, and let $p^2$ not divide $a_0$. Prove that $f$ is not a product of two polynomials of positive degree with integer coefficients. You may use that polynomials over the field $\mathbb{F}_p$ of remainders modulo $p$ factor in only one way.

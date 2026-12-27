@@ -6,6 +6,7 @@ commission: doing-and-undoing in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
   For a reader who begins with groups: what the three laws of a group say and where they come from, why the things that
   can be undone form a group, and how to find them among maps, matrices and residues.
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,12 @@ A step says for each place what the next place is. So it is a map from a set $X$
 
 If $f$ and $g$ are maps from $X$ to $X$, the map $f \circ g$ sends $x$ to $f(g(x))$. So $g$ acts first and $f$ second: read from right to left. We write $fg$ for short, and call it the *product* of $f$ and $g$.
 
+:::aloud
+$f \circ g$ | f after g
+$f(g(x))$ | f of g of x
+$fg$ | f g
+:::
+
 ::drills two-steps
 
 Three steps make one step, in two ways: $(fg)h$ and $f(gh)$. Both send $x$ to $f(g(h(x)))$. So the brackets do not matter. And there is a step that changes nothing, the identity $\mathrm{id}$, with $\mathrm{id}\,f = f = f\,\mathrm{id}$.
@@ -48,6 +55,8 @@ Let $a$ exchange the cards in the places $1$ and $2$, and let $b$ exchange those
 +++
 First $b$ gives $A, C, B$, and then $a$ gives $C, A, B$. In the other order, $a$ gives $B, A, C$, and then $b$ gives [$B, C, A$][^cards].
 :::
+
+::live grp-foundations/own-steps
 
 [^cards]: ![cards]
   Read from top to bottom. At the left $b$ is done first, at the right $a$. The dark line follows the card $A$.
@@ -64,6 +73,8 @@ If two elements have [the same image][^three], nobody can tell from the image wh
 
 [^three]: ![three]
   Two maps from $\lbrace 1, 2, 3 \rbrace$ to itself. The first can be undone by turning the arrows round. The second cannot.
+
+::live grp-foundations/own-steps show=undo
 
 ::drills undo-a-map
 
@@ -84,6 +95,11 @@ The element $e$ is the *identity*, and $b$ is the *inverse* of $a$, written $a^{
 :::
 
 An operation that satisfies the first law is called *associative*. We shall also say that brackets do not matter.
+
+:::aloud
+$a^{-1}$ | a inverse
+$-a$ | minus a
+:::
 
 The number of elements of a finite group is its *order*. If $ab = ba$ for all elements, the group is *abelian*. Then the operation is often written as addition, with $0$ for the identity and $-a$ for the inverse.
 
@@ -138,6 +154,8 @@ For $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = e$, and in the same way i
 Take the exchanges $a$ and $b$ of the cards. Each is its own inverse. So $a^{-1}b^{-1} = ab$. But $(ab)^{-1} = b^{-1}a^{-1} = ba$, and we have seen that $ab \neq ba$. The rule holds for $a$ and $b$ exactly when $ab = ba$, for $a^{-1}b^{-1}$ is the inverse of $ba$.
 :::
 
+::live grp-foundations/own-steps show=back
+
 With numbers one does not notice this, since for them $ab = ba$.
 
 ::drills in-the-other-order
@@ -178,6 +196,11 @@ So here is a way to find groups. Look for a set in which one can combine things 
 
 :::atom grp.foundations.eg-invertible-matrices | Matrices
 The real $n \times n$ matrices form a monoid with multiplication, and the identity matrix $I$ is the identity. The matrices with an inverse form a group, called $GL_n(\mathbb{R})$. For $n \ge 2$ it is not abelian.
+:::
+
+:::aloud
+$GL_n(\mathbb{R})$ | G L n of R
+$n \times n$ | n by n
 :::
 
 For $n = 2$ take these two matrices. To invert them, replace the $1$ outside the diagonal by $-1$.
@@ -222,6 +245,8 @@ Conversely, let $ab$ have the residue $1$. Then $ab - 1 = qn$ for some integer $
 
 That the residues with an inverse form a group is true in every monoid. It is abelian, since $ab = ba$ for integers.
 :::
+
+::live grp-foundations/inverses
 
 :::pause
 Find the inverse of $7$ modulo $30$.

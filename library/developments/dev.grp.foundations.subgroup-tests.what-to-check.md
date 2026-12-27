@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the laws of a group and the order of an element: what has to be checked before a subset may be
   called a subgroup, why one condition can replace three, why products are enough in a finite set, and what happens to
   two subgroups when one takes what they have in common, or takes them together.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.inverse-of-product, capability: apply}
@@ -41,6 +42,11 @@ A subset $H$ of a group $G$ is a *subgroup* of $G$ if the product of any two ele
 :::
 
 The set $\lbrace e \rbrace$ and the whole group $G$ are always subgroups. A subgroup other than $G$ is called *proper*.
+
+:::aloud
+$H \le G$ | H is a subgroup of G
+$\lbrace e \rbrace$ | the set with the one element e
+:::
 
 The definition leaves something open. As a group, $H$ has an identity. Must it be the $e$ of $G$? Or might it be another element, which happens to do nothing to the elements of $H$?
 
@@ -89,6 +95,8 @@ Take $a$ and $b^{-1}$, which we have now: then $a(b^{-1})^{-1} = ab$ is in $H$.
 :::
 
 The order matters: each step uses the one before it. With addition the test asks for $a - b$. For example, the multiples of $6$ form a subgroup of the integers, since $0$ is a multiple of $6$, and the difference of two multiples of $6$ is again a multiple of $6$.
+
+::live grp-foundations/own-set
 
 ::drills one-condition
 
@@ -171,6 +179,13 @@ The union of two subgroups $H$ and $K$ is a subgroup only if $H \subseteq K$ or 
 :::
 
 For if one contained the other, the larger one would be the whole group, and so not proper.
+
+:::aloud
+$H \cup K$ | H union K
+$H \subseteq K$ | H is contained in K
+:::
+
+::live grp-foundations/two-subgroups
 
 :::pause yes
 Can a group be the union of *three* proper subgroups?

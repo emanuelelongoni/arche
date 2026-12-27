@@ -1,0 +1,48 @@
+.page .plate svg.subs {
+  max-width: 460px;
+  margin: 0 auto;
+}
+.subs__line {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 1.6;
+}
+.subs__dot {
+  cursor: pointer;
+}
+.subs__dot:focus {
+  outline: none;
+}
+.subs__dot:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.subs__o {
+  fill: var(--air-2);
+}
+.subs__dot:hover .subs__o {
+  fill: var(--moss-soft);
+}
+.subs__dot[data-mark] .subs__o {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.art.subs text {
+  font-size: 17px;
+  font-feature-settings: "lnum";
+  fill: var(--ink);
+}
+.art.subs .subs__h,
+.art.subs .subs__k {
+  font-weight: 700;
+}
+.subs__h,
+.art.subs .subs__h {
+  color: var(--canopy);
+  fill: var(--canopy);
+}
+.subs__k,
+.art.subs .subs__k {
+  color: var(--other);
+  fill: var(--other);
+}

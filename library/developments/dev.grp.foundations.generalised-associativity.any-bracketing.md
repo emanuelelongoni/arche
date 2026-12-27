@@ -6,6 +6,7 @@ commission: brackets in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
   For a reader who knows the laws of a group: why the law for three factors is enough for any number, how powers with
   all integers as exponents arise from it, and why the power of a product is another matter.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.cancellation-left, capability: apply}
@@ -48,6 +49,13 @@ $$L(a_1, \ldots, a_n) = (\cdots((a_1a_2)a_3)\cdots)a_n .$$
   Two ways to compute $abcd$. A dot is a product of the two things below it. At the left is the goal $((ab)c)d$, at the right $a(b(cd))$.
 
 That is, $L(a_1) = a_1$, and $L(a_1, \ldots, a_n) = L(a_1, \ldots, a_{n-1})\,a_n$ for $n \ge 2$.
+
+:::aloud
+$a_1, \ldots, a_n$ | a one, up to a n
+$L(a_1, \ldots, a_{n-1})$ | L of a one, up to a n minus one
+:::
+
+::live grp-foundations/own-brackets
 
 :::pause
 In $L(a_1, a_2) \cdot L(a_3, a_4, a_5)$, how can the last factor $a_5$ be brought to the outside?
@@ -108,6 +116,12 @@ With $m = 0$ we get $a^0a^n = a^n$, and cancelling $a^n$ gives $a^0 = e$. Then $
 Let $a$ be an element of a group. For $n \ge 1$ let $a^n$ be the product of $n$ factors $a$, let $a^0 = e$, and let $a^{-n} = (a^{-1})^n$.
 :::
 
+:::aloud
+$a^n$ | a to the n
+$a^{-n}$ | a to the minus n
+$(a^{-1})^n$ | a inverse, to the n
+:::
+
 So one [walks along a line][^line], as we shall prove: multiplying by $a$ is a step to the right, multiplying by $a^{-1}$ is a step to the left.
 
 [^line]: ![line]
@@ -155,6 +169,8 @@ The two exchanges refute this. Written out, the equation says that $abab = aabb$
 :::
 
 So if $(ab)^2 = a^2b^2$, then $(ab)^n = a^nb^n$ for all $n$. The square already decides.
+
+::live grp-foundations/power-of-product
 
 ::drills same-letters
 

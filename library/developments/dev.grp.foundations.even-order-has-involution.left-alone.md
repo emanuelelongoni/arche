@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows orders and subgroups: how putting each element together with its inverse shows that a group of
   even order has an element of order two, and gives the product of all elements of an abelian group and Wilson's
   theorem.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.order-of-element, capability: apply}
   - {atom: grp.foundations.finite-subgroup-test, capability: apply}
@@ -64,6 +65,8 @@ Conversely, if $t$ is an involution, its order $2$ divides $|G|$.
 :::recall guess
 Did you find that the two numbers are both even or both odd?
 :::
+
+::live grp-foundations/partners
 
 ::drills even-or-odd
 
@@ -131,6 +134,8 @@ Each $x$ outside $T$ cancels against $x^{-1}$, which is another element outside 
 If $T = \lbrace e \rbrace$, there is no involution, and $P = e$. If $T = \lbrace e, t \rbrace$, there is one, and $P = t$. If $T$ has more elements, it contains two different elements $a$ and $b$ other than $e$. The pairs $\lbrace x, ax \rbrace$ have the product $a$ each, and $a^2 = e$. So $P$ is $e$ or $a$. In the same way the pairs $\lbrace x, bx \rbrace$ show that $P$ is $e$ or $b$. So $P = e$.
 :::
 
+::live grp-foundations/partners show=product
+
 :::atom grp.foundations.eg-products-of-all-elements | Three groups
 In the residues modulo $6$ under addition, the sum of all elements is $15$, that is $3$. And $3$ is the only element of order $2$.
 
@@ -150,6 +155,11 @@ If $x^2 = 1$ modulo $p$, then $p$ divides $x^2 - 1 = (x - 1)(x + 1)$. As $p$ is 
 :::atom grp.foundations.wilson-theorem | Wilson's theorem
 Let $p$ be a prime. Then
 $$(p - 1)! \equiv -1 \pmod p .$$
+:::
+
+:::aloud
+$(p - 1)!$ | p minus one, factorial
+$\equiv -1 \pmod p$ | is congruent to minus one, modulo p
 :::
 
 :::atom grp.foundations.wilson-theorem.proof-pair-residues-with-inverses | One is left over
@@ -180,6 +190,8 @@ Let $n \ge 2$. Then $(n - 1)! \equiv -1$ modulo $n$ holds exactly when $n$ is a 
 :::atom grp.foundations.wilson-primality-criterion.proof-proper-divisor | A divisor in the way
 For a prime this is Wilson's theorem. If $n$ is not a prime, it has a divisor $d$ with $1 < d < n$. This $d$ is one of the factors of $(n - 1)!$. If $n$ divided $(n - 1)! + 1$, then $d$ would divide both $(n - 1)!$ and $(n - 1)! + 1$. So $d$ would divide $1$. That is impossible.
 :::
+
+::live grp-foundations/partners show=factorial
 
 So there is an exact test for primes. But it is not a quick one. If one multiplies the factors one after the other, one needs about $n$ steps. For a number with twenty digits this is hopeless.
 

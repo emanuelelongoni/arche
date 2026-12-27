@@ -1,0 +1,32 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Follow every little square'
+  ask: 'Suppose you want to follow each small square of a cover under an invertible linear map. What must you know
+    about the images?'
+  say: 'That the area of every square is multiplied by one and the same number. Then the price of each cover of a set
+    is multiplied by this number. To find it directly one has to calculate with slanted figures.'
+- part: 'One factor for all sets'
+  ask: 'Why does an invertible linear map $A$ multiply the volume of all Borel sets by one number, before anything is
+    calculated?'
+  say: '$\nu(E) = \lambda(AE)$ is a measure on the Borel sets, no translation changes it, and it is finite on the unit
+    cube. There is only one such measure, up to a factor. So one may find the factor with any Borel set whose volume
+    is finite and positive.'
+- part: 'It is the determinant'
+  ask: 'The factor respects products. Why is this enough to see that it is $|\det A|$?'
+  say: 'Each invertible matrix is a product of simple ones: exchange two coordinates, multiply one by a number other
+    than $0$, add a multiple of one to another. For these one checks the factor on the unit cube, and determinants
+    respect products too. If $A$ has no inverse, the image is flat and has the volume $0$.'
+- part: 'A ball does not notice a rotation'
+  ask: 'Which test set shows at once that rotations keep volumes? What does this say about $|\det A|$ for any real
+    square matrix?'
+  say: 'The unit ball, for a map that keeps all lengths sends it to itself. Each matrix is $UDV$, where $U$ and $V$
+    keep lengths and $D$ stretches along the axes by $s_1, \dots, s_n \ge 0$. So $|\det A| = s_1 \cdots s_n$, the
+    product of the half axes of the image of the unit ball.'
+- part: 'What the volume cannot see'
+  ask: 'What does the sign of a determinant say, and why does a volume not know it?'
+  say: 'It says whether the map turns a left hand into a right hand. A volume is a size and never negative, so it
+    knows only $|\det A|$.'
+- part: 'Two tiles for one floor'
+  ask: 'How does a volume count the cosets of a group of points with whole coordinates?'
+  say: 'Two Borel tiles that cover the plane exactly once, moved by the same countable group of translations, have the
+    same area. One is the slanted tile, with the area $|\det A|$. The other consists of one unit square for each
+    coset. So for a matrix $A$ with whole entries and $\det A \ne 0$ there are $|\det A|$ cosets.'

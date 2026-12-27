@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The slow points'
+  ask: 'Measurable functions with real values tend to $f$ at every point of a space of finite size. How does one make
+    the convergence uniform by giving away little?'
+  say: 'Fix an accuracy. The sets of points that are not yet good at the time $N$ shrink and have nothing in common,
+    so their sizes tend to $0$. Give away $\frac\varepsilon2, \frac\varepsilon4, \dots$ for the accuracies $1,
+    \frac12, \frac13, \dots$ Outside the union one time serves for all remaining points, for each accuracy. In a space
+    of infinite size this can fail: a block may run away for ever.'
+- part: 'Continuous on a set'
+  ask: 'A function is continuous nowhere, and still it is continuous on a closed set that misses almost nothing. Why
+    is this no contradiction?'
+  say: 'On the set one compares a point only with neighbours in the set. The others are given away. For the function
+    that is $1$ at the fractions and $0$ elsewhere one gives away small intervals around all fractions. Every real
+    function on the line for which the points with values above $t$ form a Borel set, for each $t$, allows this.'
+- part: 'Late for ever?'
+  ask: 'The sizes of measurable sets have a finite sum. Why do almost all points lie in only finitely many of them?
+    What if the sum is infinite?'
+  say: 'A point in infinitely many of them lies in the union of the sets from the $N$-th on, for each $N$, and the
+    sizes of these add up to as little as one likes. If the sum is infinite, this need not hold, as the intervals
+    $\left[0, \frac1n\right]$ show, whose lengths have an infinite sum. For independent events with an infinite sum of
+    chances almost every point lies in infinitely many.'
+- part: 'How close do fractions come?'
+  ask: 'Why can almost no number be reached by infinitely many fractions $\frac pq$ that are closer than
+    $\frac1{q^3}$?'
+  say: 'Put an interval of length $\frac2{q^3}$ around each fraction with the denominator $q$. In $[0, 1]$ those for
+    one $q$ have together at most the length $\frac4{q^2}$, and the sum over all $q$ is finite. So almost every number
+    lies in only finitely many of them.'

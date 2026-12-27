@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Counting boxes sees too much'
+  ask: 'What does one find if one counts pieces of equal size, and why is it only an upper bound for the Hausdorff
+    dimension?'
+  say: 'The box dimension, if the limit exists. A bounded set and its closure have the same one, so the fractions
+    between $0$ and $1$ get $1$, although their Hausdorff dimension is $0$. A cheap cover may use pieces of very
+    different sizes, and counting does not allow this.'
+- part: 'A mass on the dust'
+  ask: 'When does a closed set $E$ in the unit square carry a mass that is well spread out? How does one make it?'
+  say: 'When $H^s(E) > 0$. Give the smallest squares that meet $E$ as much as they may have, and go up the tree: where
+    a larger square has more than its side to the power $s$, reduce everything in it. In the end each point lies in a
+    full square, and the full squares form a cover, which is not arbitrarily cheap. Then pass to a limit.'
+- part: 'Energy'
+  ask: 'Why does one replace "no small piece carries too much" by a number, and which number?'
+  say: 'A number can be averaged over all directions. The energy $I_t(\mu)$ is the double integral of $|x - y|^{-t}$.
+    If every Borel set $U$ carries at most $c\,|U|^s$, it is finite for $0 < t < s$. And if a finite positive mass on
+    a set has a finite $I_t$, the set has at least the dimension $t$.'
+- part: 'The average over all directions'
+  ask: 'Why has the shadow of a closed and bounded plane set, in almost every direction, the largest dimension that is
+    possible?'
+  say: 'The energy of the shadow, integrated over all angles, is a finite number times the energy of the mass on the
+    set, if $0 < t < 1$. So it is finite for almost every angle, and the shadow has at least the dimension $t$. This
+    holds for all $t$ below $1$ and below the dimension of the set. More than the smaller of the two is not possible.'

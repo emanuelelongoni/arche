@@ -1,0 +1,32 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Classes on the circle'
+  ask: 'How is the first piece $V$ chosen, so that its turns by fractions cover the circle and never meet?'
+  say: 'Two points are in one class if they differ by a fraction. $V$ contains exactly one point of each class. A
+    common point of two different turns would give two points of $V$ in one class. And each point is reached from the
+    chosen point of its class. There is no rule for the choice, so one needs the axiom of choice.'
+- part: 'Four wishes'
+  ask: 'Which four wishes for a length cannot all be satisfied, and what does $V$ do to them?'
+  say: 'Every set of numbers has a length, $[0, 1)$ has the length $1$, translations change nothing, and lengths add
+    up along sequences of sets without common points. The turns of $V$ would all have the same length, and infinitely
+    many equal numbers add up to $0$ or $\infty$, never to $1$. One gives up the first wish. Any three of the four can
+    be satisfied.'
+- part: 'The outer length of the piece'
+  ask: 'Why is the outer length of $V$ not $0$? What follows from this?'
+  say: 'A sequence of sets of outer length $0$ has a union of outer length $0$, but the turns of $V$ fill $[0, 1)$. So
+    the outer length is positive, and $V$ is not measurable: otherwise the lengths of its turns would add up to $1$,
+    and they add up to $\infty$.'
+- part: 'A look at a single copy'
+  ask: 'Why does a Borel set of positive length contain two points at each sufficiently small distance?'
+  say: 'Some interval is filled by the set to more than three quarters. Move the picture by less than half of the
+    length of the interval. The set and its copy lie together in an interval of less than $\frac32$ of this length,
+    and they need more than that if they have no common point. So they have one.'
+- part: 'They are everywhere'
+  ask: 'Why does each set $A$ of positive outer length have a part that is not measurable?'
+  say: 'Cut $A$ into a sequence of parts, one for each fraction, such that two different points of one part never
+    differ by a fraction. A measurable part has the length $0$, because a set of positive length has points at all
+    small distances. If all parts were measurable, $A$ would have the outer length $0$.'
+- part: 'Measurable, but not made step by step'
+  ask: 'How does a set without length produce a measurable set that is not a Borel set?'
+  say: 'A continuous map $g$ that always climbs blows the Cantor set up to the length $1$. There one finds a part $W$
+    that is not measurable. The points that $g$ sends to $W$ lie in the Cantor set, so they form a set of length $0$,
+    which is measurable. If it were a Borel set, $W$ would be one too, because the map back is continuous.'

@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Averages instead of parts'
+  ask: 'The averages of a function over smaller and smaller balls around $x$: at which kinds of points do they find
+    $f(x)$, and at which not?'
+  say: 'Always where the function is continuous. At a jump from $0$ to $1$ on the line the averages over the intervals
+    around $x$ are $\frac12$, and a value changed at a single point is never noticed. So one can hope for almost every
+    point only.'
+- part: 'Close is not close enough'
+  ask: 'The integral of $|h|$ is tiny. Why does this not make the averages of $|h|$ small? What does it make small?'
+  say: 'A high and narrow tower has huge averages close to it. But the set of points with averages larger than $t$
+    around them is small.'
+- part: 'Disjoint balls cannot hold more than there is'
+  ask: 'Why are large averages of an integrable function rare? Which balls does one choose?'
+  say: 'Take the largest ball first, throw away what meets it, and go on. The chosen balls have no common points, so
+    they hold at most $\int|h|$ together. With three times the radius they cover all the others. So in $\mathbb R^n$
+    the points with an average of $|h|$ larger than $t$ have at most the volume $\frac{3^n}t\int|h|$.'
+- part: 'The theorem in five lines'
+  ask: 'How do rare large averages show that small averages of an integrable $f$ find $f(x)$ at almost every $x$?'
+  say: 'Write $f = g + h$ with $g$ continuous and $\int|h| < \varepsilon$. The error for $g$ tends to $0$. For $h$ it
+    is large only on a set whose volume is at most a multiple of $\varepsilon$. The set of points at which $f$ goes
+    wrong by more than a fixed amount does not know $\varepsilon$, so it has the volume $0$.'
+- part: 'What one can do with it'
+  ask: 'Why can no Borel set in $[0, 1]$ fill exactly half of every interval in $[0, 1]$?'
+  say: 'At almost every point the part that belongs to the set tends to $1$ or to $0$ when the interval around it
+    shrinks. So from close by almost every point sees one colour. If you look for a pattern in a set of positive
+    length, go to a place where the set is almost full.'

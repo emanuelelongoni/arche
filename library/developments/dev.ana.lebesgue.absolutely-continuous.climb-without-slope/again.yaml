@@ -1,0 +1,31 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Where can the growth hide?'
+  ask: 'The slope of the staircase is $0$ at almost every point, and still it climbs from $0$ to $1$. Where does it
+    climb? What is rare for every function that never goes down?'
+  say: 'It climbs over a set of length $0$. A function that never goes down and climbs by $1$ altogether can be
+    steeper than $C$ on disjoint intervals only if these have together at most the length $\frac1C$: disjoint pieces
+    cannot hold more growth than there is.'
+- part: 'The rising sun'
+  ask: 'How does a sun rising on the right find intervals around the steep points of a continuous function $f$ that
+    never goes down?'
+  say: 'Tilt the graph and look at $f(x) - Cx$. A point from which $f$ climbs more steeply than $C$ to some point on
+    its right now has something higher to its right, so it lies in the shade. The shade consists of disjoint open
+    intervals, and over each of them $f$ climbs at least $C$ times its length. So they are short together.'
+- part: 'Two suns'
+  ask: 'Why can a continuous function that never goes down not have, at many points, flat slopes on the left and steep
+    slopes on the right?'
+  say: 'Use the sun from the left for slopes below $c$, and inside its shade the sun from the right for slopes above
+    $C$, where $0 < c < C$. The second shade has at most $\frac cC$ times the length of the first. Repeat this: such
+    points have the length $0$. So the derivative exists at almost every point, and its integral is at most the total
+    growth.'
+- part: 'Growth as a measure'
+  ask: 'Which condition makes $f(x) = f(a) + \int_a^x f^{\prime}(t)\,dt$ true for all $x$ in $[a, b]$, and how does
+    the staircase violate it?'
+  say: 'Small sets carry little growth: for each $\varepsilon > 0$ there is $\delta > 0$ such that over any finitely
+    many disjoint intervals of total length at most $\delta$ the absolute changes add up to at most $\varepsilon$. The
+    staircase climbs its whole height over $2^n$ intervals of total length $\left(\frac23\right)^n$.'
+- part: 'Up and down'
+  ask: 'Which functions on $[a, b]$ are differences of two functions that never go down?'
+  say: 'Exactly those that travel a finite way up and down. If $V(x)$ is the way until $x$, then $f = V - (V - f)$,
+    and neither part ever goes down. A slope at every point is not enough: $x^2\sin\frac1{x^2}$, with the value $0$ at
+    $0$, has a finite slope everywhere on $[0, 1]$ and travels an infinite way.'

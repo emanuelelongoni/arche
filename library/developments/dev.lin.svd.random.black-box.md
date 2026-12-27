@@ -18,14 +18,16 @@ How many vectors would you put in, and which ones?
 
 ## Which questions?
 
-Ten products are needed at least, since fewer cannot span a space of dimension ten. Are ten enough?
+[Ten products are needed at least.][^at-least] Are ten enough?
+
+[^at-least]: Fewer answers span a space $E$ of dimension less than ten. On the span of the questions the matrix is known. On the many other directions it can still be chosen, so that the image becomes any space of dimension ten that contains $E$. There is more than one such space, and the answers do not tell which one it is. This stays true if each question may depend on the answers before.
 
 The first idea is to put in $e_1, e_2, \dots, e_{10}$, the vectors with a single $1$. Then the box shows the first ten columns of $A$.
 
 :::pause
 How can this go wrong? And if you decide on ten other vectors in advance, is there a matrix of rank $10$ for which they are useless?
 +++
-The first ten columns may all be $0$. For any ten fixed vectors there is a matrix of rank $10$ that sends all of them to $0$, because there is much room in the other dimensions. *Every plan that is fixed in advance has a matrix that defeats it.*
+The first ten columns may all be $0$. For any ten fixed vectors there is a matrix of rank $10$ that sends all of them to $0$, because there is much room in the other dimensions. *Every list of ten questions that is fixed in advance has a matrix of rank $10$ that defeats it.*
 :::
 
 So do not fix the plan. Choose the ten vectors at random, for example with entries from a [normal distribution][^normal]. The matrix in the box was there first, and it does not know your choice.
@@ -46,7 +48,7 @@ Tables of measured numbers rarely have small rank. At best they are near to a ma
 
 [^best]: The best matrix of rank at most $k$ keeps the first $k$ terms of the singular value decomposition: [How well can a matrix be compressed?](/read/dev.lin.svd.compress.fifty-terms)
 
-Put $\ell$ random vectors into the box, a few more than $k$. Write them as the columns of a matrix $\Omega$. The answers are the columns of $A\Omega$, and they span a space $W$ of dimension at most $\ell$. Now replace every column of $A$ by [its nearest point in $W$][^shadow]. This gives the matrix $PA$, where $P$ is the projection onto $W$. How large is the error $A - PA$?
+Put $\ell$ random vectors into the box, a few more than $k$. Write them as the columns of a matrix $\Omega$. The answers are the columns of $A\Omega$, and they span a space $W$ of dimension at most $\ell$. Now replace every column of $A$ by [its nearest point in $W$][^shadow]. This gives the matrix $PA$, where $P$ is the projection onto $W$. How large is the error $A - PA$? (The products give $W$. To calculate $PA$ itself one needs $A$ once more, as we shall see in the last proof.)
 
 [^shadow]: The foot of the perpendicular: [How is the shadow of a vector computed?](/read/dev.lin.nearest.shadow.stick-and-table)
 
@@ -58,7 +60,7 @@ Let $X$ be any matrix with $\ell$ rows and as many columns as $A$. Why is the su
 Each column of $A\Omega X$ is a combination of the columns of $A\Omega$, so it lies in $W$. The column of $PA$ in the same place is the point of $W$ that is nearest to the column of $A$. Compare the columns one by one, and add.
 :::
 
-So we may choose $X$ as we like. Let $V$ have the columns $v_1, \dots, v_k$, the first axes of $A$. We need not know them. They only have to exist. If $A$ were the matrix $AVV^{\mathsf T}$, which keeps only these axes, we would like to get it back exactly. For this we need a matrix $R$ with $V^{\mathsf T}\Omega R = I$, and take $X = RV^{\mathsf T}$.
+So we may choose $X$ as we like. Let $V$ have the columns $v_1, \dots, v_k$, the first axes of $A$. We need not know them. They only have to exist. If $A$ were the matrix $AVV^{\mathsf T}$, which keeps only these axes, we would like to get it back exactly. For this it is enough to have a matrix $R$ with $V^{\mathsf T}\Omega R = I$, and to take $X = RV^{\mathsf T}$.
 
 :::atom ana.sparse.matrix | The range of a few products
 For a real matrix $M$ let $\|M\|_F$ be the square root of the sum of the squares of its entries. Let $A$ be a real $m$ by $n$ matrix and $\Omega$ a real $n$ by $\ell$ matrix, and let $P$ be the matrix of the orthogonal projection of $\mathbb{R}^m$ onto the space spanned by the columns of $A\Omega$. Let $V$ be an $n$ by $k$ matrix with orthonormal columns, so $V^{\mathsf T}V = I$, and let $R$ be an $\ell$ by $k$ matrix with $V^{\mathsf T}\Omega R = I$. Put $B = A - AVV^{\mathsf T}$.
@@ -84,7 +86,7 @@ Since $BV = AV - AV = 0$, the rows of $B$ are perpendicular to $v_1, \dots, v_k$
 
 If $V$ has the first $k$ axes as columns, the first term is the best possible error for rank $k$. The second bounds the price for not knowing the axes. If $\Omega R$ makes no vector more than $c$ times as long, the second term is at most $c^2$ times the first. So this price is high only if $c$ is large. That can happen if $R$ is large, and $R$ must be large if [the rows of $V^{\mathsf T}\Omega$ are nearly dependent][^wide].
 
-[^wide]: The matrix has $k$ rows and $\ell$ columns. If its rows are independent, there is an $R$. If $\ell$ is greater than $k$, there are some columns to spare, and then the rows are rarely close to being dependent.
+[^wide]: The matrix has $k$ rows and $\ell$ columns. If its rows are independent, there is an $R$. For independent entries from the normal distribution this is so with probability $1$, already for $\ell = k$. But $R$ can still be large. The theorem "A random range is almost the best one" tells how much some more columns help on average.
 
 ::drills questions
 
@@ -102,7 +104,7 @@ Here $\|M\|_F^2$ is the sum of the squares of the entries of $M$. For $q = k + 1
 
 The size of the matrix does not occur in the factor. *For a table with a million columns one needs no more questions than for a table with a hundred, if the singular values that are left out have the same sum of squares.*
 
-But the random space has a few dimensions more than $k$. And the theorem speaks about an average. It does not say that every single choice is good.
+But we have asked $q$ questions more than $k$, and the random space can have up to $k + q$ dimensions. And the theorem speaks about an average. It does not say that every single choice is good.
 
 :::write whole-proof proof | Exactly the image
 Let $A$ be a real matrix of rank $k$, and let $\Omega$ be a matrix for which $A\Omega$ has rank $k$. Prove without looking back that the columns of $A\Omega$ span the image of $A$. Then show: if $Q$ is a matrix whose columns are an orthonormal basis of this space, then $A = Q(Q^{\mathsf T}A)$. How many numbers does one store, if $A$ has $m$ rows and $n$ columns?
@@ -111,7 +113,7 @@ Each column of $A\Omega$ lies in the image of $A$. What does $QQ^{\mathsf T}$ do
 +++
 The columns of $A\Omega$ are combinations of the columns of $A$, so the space $W$ that they span lies in the image of $A$. Both have the dimension $k$. So they are equal.
 
-For $w \in W$ write $w = Qc$. Then $QQ^{\mathsf T}w = QQ^{\mathsf T}Qc = Qc = w$, since $Q^{\mathsf T}Q = I$. The columns of $A$ lie in $W$. So $QQ^{\mathsf T}A = A$. One stores $Q$ and $Q^{\mathsf T}A$, and these are $k(m + n)$ numbers in place of $mn$.
+For $w \in W$ write $w = Qc$. Then $QQ^{\mathsf T}w = QQ^{\mathsf T}Qc = Qc = w$, since $Q^{\mathsf T}Q = I$. The columns of $A$ lie in $W$. So $QQ^{\mathsf T}A = A$. One stores $Q$ and $Q^{\mathsf T}A$, and these are $k(m + n)$ numbers in place of $mn$. The products $A\Omega$ alone give $Q$, but not yet $Q^{\mathsf T}A$. For this one needs $A$ again, for example the products of $A^{\mathsf T}$ with the $k$ columns of $Q$.
 :::
 
 :::recall guess
@@ -138,7 +140,7 @@ Let $A = \begin{pmatrix} 1 & 0 \\ 0 & s \end{pmatrix}$ with $0 < s < 1$. Put in 
 
 (b) For which $\theta$ is this smallest, and for which is it largest?
 
-(c) Let $\theta$ be chosen at random, with all directions equally likely. Show that the average of the error is $s$. (You may use that the average of $\frac1{\cos^2\theta + s^2\sin^2\theta}$ over all $\theta$ is $\frac1s$.) Compare it with the best possible error for small $s$. What does this say about the condition $q \ge 2$ in the theorem?
+(c) Let $\theta$ be chosen at random, with all directions equally likely. Show that the average of the error is $s$. (You may use that the average of $\frac1{\cos^2\theta + s^2\sin^2\theta}$ over all $\theta$ is $\frac1s$.) Compare it with the best possible error for small $s$. A vector whose two entries are independent and come from the normal distribution has a random direction of this kind. What does this say about the condition $q \ge 2$ in the theorem?
 +++ hint
 (a) The error is the sum of the squares of the entries of $A$ minus that of $PA$. Or project the columns onto the unit vector that is perpendicular to $Ax$.
 +++
@@ -146,7 +148,7 @@ Let $A = \begin{pmatrix} 1 & 0 \\ 0 & s \end{pmatrix}$ with $0 < s < 1$. Put in 
 
 (b) $D$ lies between $s^2$ and $1$. The error is smallest, $s^2$, for $\sin\theta = 0$, when $x$ lies on the first axis. It is largest, $1$, for $\cos\theta = 0$.
 
-(c) The average is $s^2 \cdot \frac1s = s$. The best possible error is $s^2$, so on average the error is $\frac1s$ times as large, and for small $s$ this is as large as you like. *With one question for one axis the bad directions are too likely. One needs some questions to spare, and the theorem asks for two.*
+(c) The average is $s^2 \cdot \frac1s = s$. The best possible error is $s^2$, so on average the error is $\frac1s$ times as large, and for small $s$ this is as large as you like. The length of $x$ does not change the line of $Ax$. So this is the case $k = 1$, $q = 0$ of the theorem, and no fixed number can stand there in place of the factor. *With one question for one axis the bad directions are too likely.* The theorem asks for two questions to spare. This example says nothing about $q = 1$.
 :::
 
 :::write test-a-product proof | Testing a product

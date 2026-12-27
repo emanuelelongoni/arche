@@ -53,4 +53,42 @@ theorem little (f : ℂ → ℂ) (df : DifferentiableOn ℂ f (ball 0 1 \ {0}))
   rw [← same hz]
   exact hb.le
 
+theorem kind (f : ℂ → ℂ) (df : DifferentiableOn ℂ f (ball 0 1 \ {0}))
+    (h1 : ∀ n : ℕ, 1 ≤ n → f (1/(n+1 : ℂ)) = 0)
+    (h2 : ∀ n : ℕ, 1 ≤ n → f (Complex.I/(n+1 : ℂ)) = n) :
+    (∀ k : ℕ, ¬ BoundedNear (fun z => z^k * f z) 0) ∧
+    ∀ c : ℂ, ∀ ε δ : ℝ, 0 < ε → 0 < δ →
+      ∃ z : ℂ, 0 < ‖z‖ ∧ ‖z‖ < δ ∧ ‖f z - c‖ < ε := by
+  have lim (a : ℂ) (ha : a ≠ 0) :
+      Tendsto (fun n : ℕ => a/(n+1 : ℂ)) atTop (𝓝[≠] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · have t := Complex.continuous_ofReal.continuousAt.tendsto.comp
+        (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+      simpa [Function.comp_def,div_eq_mul_inv] using t.const_mul a
+    · filter_upwards with n
+      exact div_ne_zero ha (by exact_mod_cast (show (n:ℝ)+1 ≠ 0 by positivity))
+  have ess (k : ℕ) : ¬ BoundedNear (fun z => z^k * f z) 0 := by
+    intro b
+    have d : DifferentiableOn ℂ (fun z => z^k * f z) (ball 0 1 \ {0}) :=
+      (differentiableOn_id.pow k).mul df
+    obtain ⟨F,dF,e⟩ := extend isOpen_ball (mem_ball_self zero_lt_one) d b
+    have a := dF.analyticAt (ball_mem_nhds _ zero_lt_one)
+    rcases a.eventually_eq_zero_or_eventually_ne_zero with h|h
+    · have t := lim _ Complex.I_ne_zero
+      obtain ⟨n,hn,hz,he⟩ := ((eventually_ge_atTop 1).and
+        ((t.eventually near).and (t.eventually (h.filter_mono nhdsWithin_le_nhds)))).exists
+      simp only [e hz,h2 n hn] at he
+      exact mul_ne_zero (pow_ne_zero k (show Complex.I / (n+1 : ℂ) ≠ 0 from hz.2))
+        (by exact_mod_cast (show n ≠ 0 by omega)) he
+    · have t := lim _ one_ne_zero
+      obtain ⟨n,hn,hz,he⟩ := ((eventually_ge_atTop 1).and
+        ((t.eventually near).and (t.eventually h))).exists
+      apply he
+      simp only [e hz,h1 n hn,mul_zero]
+  refine ⟨ess,fun c ε δ he hd => ?_⟩
+  obtain ⟨z,_,hz⟩ := approximate isOpen_ball (mem_ball_self zero_lt_one) df
+    (by simpa using ess) c he hd
+  exact ⟨z,by simpa using hz⟩
+
 end Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Holes

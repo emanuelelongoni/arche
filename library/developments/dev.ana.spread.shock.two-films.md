@@ -29,10 +29,6 @@ Stand still at one place and watch the values pass. If larger values lie to your
 
 $$u_t + u\,u_x = 0 .$$
 
-:::aloud
-$u_t + u\,u_x = 0$ | u t plus u times u x is zero
-:::
-
 :::pause
 Let $u$ be a smooth solution. Go along the line with $x' = u(x, t)$, as a point that swims with the values. How does $u$ change along your way? What does your way look like?
 +++
@@ -150,10 +146,6 @@ $u_t + u\,u_x = -\frac x{t^2} + \frac xt\cdot\frac1t = 0$. At $x = 0$ the value 
 Which one is right? Look at the lines in the first picture. They *come out of* the jump. The values next to it have not travelled there from the start. The jump has made them up. In the fan nothing is made up: each value comes from the point $0$, where at the start all values between $0$ and $1$ sat in one place.
 
 So we allow a jump only if the lines run into it from both sides, $u_- > s > u_+$. That is, *a jump may only go down*. With [this condition][^entropy] the future is decided:
-
-:::aloud
-$u_- > s > u_+$ | u minus is greater than s, and s is greater than u plus
-:::
 
 :::atom ana.conservation.kruzhkov | One future
 (Kruzhkov) For every bounded start there is exactly one function that keeps the balance and satisfies the condition on jumps. If two starts are $f$ and $g$, then the integral of $|u - v|$ over the whole line never grows.

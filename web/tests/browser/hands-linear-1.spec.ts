@@ -101,7 +101,7 @@ test("a basis that suits the mirror", async ({ page }) => {
   await open(page, "dev.lin.bases.matrix.two-tables");
   const map = plates(page, "The basis vector b1");
   await step(page, map.nth(0), "The basis vector b1", ["ArrowLeft", "ArrowUp"]);
-  await step(page, map.nth(0), "The basis vector b2", ["ArrowRight", "ArrowRight", "ArrowDown", "ArrowDown"]);
+  await step(page, map.nth(0), "The basis vector b2", ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowDown", "ArrowDown"]);
   await expect(map.nth(0)).toContainText("your basis suits this map");
   await map.nth(0).getByRole("button", { name: "a quarter turn" }).click();
   await expect(map.nth(1)).toContainText("−1 times the identity matrix");
@@ -177,7 +177,7 @@ test("lamps with neighbours, a bakery, and a basket in other units", async ({ pa
   await expect(nine).toContainText("All nine are lit.");
   const bakery = plates(page, "Order: loaf");
   await step(page, bakery, "Order: loaf", ["ArrowRight"]);
-  await expect(bakery).toContainText("The order costs 20, on both ways.");
+  await expect(bakery).toContainText("The order costs 20, both ways.");
   const hall = plates(page, "How many lamps");
   await hall.getByRole("button", { name: "a ring of six" }).click();
   await expect(hall).toContainText("All of them can be lit.");

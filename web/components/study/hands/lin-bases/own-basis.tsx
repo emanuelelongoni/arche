@@ -8,9 +8,26 @@ import type { P2 } from "./names";
 import { MAPS, diagonal, image, square, tableIn } from "./tables";
 
 /** The map that is looked at, and the reader's own basis. */
-const own = kept<{ at: number; b: [P2, P2] }>({ at: 0, b: [[2, 1], [0, 1]] });
+const own = kept<{ at: number; b: [P2, P2] }>({ at: 0, b: [[2, 1], [-1, 1]] });
 const S = 46;
 const cells = (A: ReturnType<typeof square>) => A.map((r) => r.map((v, i) => <Ratio key={i} v={v} />));
+
+const AROUND: P2[] = Array.from({ length: 16 }, (_, i) => [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)]);
+/** The direction from the tip `v` in which a name stands furthest from all arrows, and inside the sheet. Beside equals, the one away from (0, 0). */
+function free(v: P2, arrows: P2[], taken: P2[]): P2 {
+  const far = 26 / S;
+  const good = ([x, y]: P2) => {
+    const at: P2 = [v[0] + x * far, v[1] + y * far];
+    if (Math.abs(at[0]) * S > 215 || Math.abs(at[1]) * S > 190) return -1;
+    const gaps = arrows.map((a) => {
+      const l = a[0] ** 2 + a[1] ** 2;
+      const t = l ? Math.min(1, Math.max(0, (at[0] * a[0] + at[1] * a[1]) / l)) : 0;
+      return Math.hypot(at[0] - t * a[0], at[1] - t * a[1]);
+    });
+    return Math.min(far, ...gaps, ...taken.map((o) => Math.hypot(at[0] - o[0], at[1] - o[1]))) + ((x * v[0] + y * v[1]) / (Math.hypot(...v) || 1)) * 0.02;
+  };
+  return AROUND.reduce((best, d) => (good(d) > good(best) ? d : best));
+}
 
 /** One map, and its table in a basis of the reader's own (`table`). The same table and its square (`square`). */
 export default function OwnBasis({ show = "table" }: { show?: "table" | "square" }) {
@@ -37,7 +54,7 @@ export default function OwnBasis({ show = "table" }: { show?: "table" | "square"
           {b.map((v, i) => (
             <g key={i}>
               <Arrow v={v} s={S} kind={i ? "b" : "a"} />
-              <Name v={v} s={S}>
+              <Name v={v} s={S} off={26} side={free(v, at ? [...b, ...to] : [...b, ...to, [2.4, 4.8], [-2.4, -4.8]], [b[1 - i]])}>
                 b{"₁₂"[i]}
               </Name>
             </g>

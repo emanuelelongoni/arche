@@ -56,7 +56,7 @@ export default function Bakery() {
         <span />
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
-        <p className="big">The order costs {minus(total)}, on both ways.</p>
+        <p className="big">The order costs {minus(total)}, both ways.</p>
         <p>
           Forward, along the rows: the order needs {and(THINGS.map((t, i) => `${minus(need[i])} ${i ? t : "kg of flour"}`))}, and {sum(need, g)} = {minus(total)}.
         </p>

@@ -14,11 +14,12 @@ for (const [width, columns] of [[1440, 2], [390, 4]]) {
   const all = [];
   for (const id of ids) {
     await page.goto(`${site}/read/${id}`);
+    await page.reload({ waitUntil: "networkidle" }); // a fresh dev server can leave a style sheet out the first time
     await page.waitForFunction(() => !document.querySelector("[data-waits]"));
     for (const plate of await page.locator(".plate").all()) all.push([id, (await plate.screenshot()).toString("base64")]);
   }
   const sheet = await browser.newPage({ viewport: { width: columns * (width === 390 ? 410 : 850), height: 600 } });
-  await sheet.setContent(`<body style="margin:0;columns:${columns};column-gap:10px;font:12px sans-serif">${all.map(([id, p]) => `<div style="break-inside:avoid;margin-bottom:10px">${id}<br><img style="width:100%" src="data:image/png;base64,${p}"></div>`).join("")}`);
+  await sheet.setContent(`<!doctype html><body style="margin:0;columns:${columns};column-gap:10px;font:12px sans-serif">${all.map(([id, p]) => `<div style="break-inside:avoid;margin-bottom:10px">${id}<br><img style="width:100%" src="data:image/png;base64,${p}"></div>`).join("")}`);
   await sheet.screenshot({ path: `${out}${width}.png`, fullPage: true });
   console.log(`${out}${width}.png: ${all.length} plates`);
 }

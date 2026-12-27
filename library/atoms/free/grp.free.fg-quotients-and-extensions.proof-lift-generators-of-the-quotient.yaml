@@ -37,11 +37,16 @@ annotations:
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Express each element as a word to track generation under maps and to enumerate a finitely generated
-    group.
+  reason: Express each element as a word to track generation under maps and to enumerate a finitely generated group.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Move products and inverses through the homomorphism when pushing generators forward.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Lift words in the quotient and correct them by an element of the kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeFinitelyGeneratedGroups1/Extension.lean
+  declaration: Arche.Lessons.Astra.FreeFinitelyGeneratedGroups1.Extension.extension
+  scope: For any homomorphism and normal subgroup, gives finite generation and rank bounds for image and quotient,
+    lifts generators and adds kernel generators for the extension bound, and proves countability via the surjection
+    from words in a finite alphabet.

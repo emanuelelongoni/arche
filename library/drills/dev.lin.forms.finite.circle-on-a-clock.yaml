@@ -1,0 +1,129 @@
+owner: dev.lin.forms.finite.circle-on-a-clock
+piles:
+- name: values
+  title: How many values
+  show: 1
+  place: before "Lines through one point"
+  note: '*Half and a little more.* In a field with an odd number $s$ of elements there are $\frac{s + 1}2$ squares, zero
+    included. Multiplying all of them by one number other than zero does not change how many they are.'
+  items:
+  - id: dev.lin.forms.finite.circle-on-a-clock/one-and-two
+    marks: {purpose: number-of-values, capability: apply, about: [lin.forms.finite-values], needs: [], world: forms over
+        finite fields, load: 1}
+    form: numbers
+    question: Calculate with the remainders after division by $13$. How many different values has $5x^2$? And how many has
+      $5x^2 + 2y^2$?
+    rows:
+    - $5x^2$
+    - $5x^2 + 2y^2$
+    answer:
+    - 7
+    - 13
+    explanation: $5x^2$ has $\frac{13 + 1}2 = 7$ values. The form in two variables takes every value other than $0$, and
+      it takes $0$ at $(0, 0)$. So it has all $13$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsFiniteCircleOnAClock2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Counts.values
+      scope: "Counts the images over ZMod 13 of the single and binary forms by enumeration."
+- name: points
+  title: Points of conics
+  show: 2
+  place: before "Only two forms"
+  note: '*One question decides.* Is $-ab$ a square? If yes, two directions are lost, and there is one point less than there
+    are elements. If no, there is one more.'
+  items:
+  - id: dev.lin.forms.finite.circle-on-a-clock/count-two
+    marks: {purpose: points-of-a-conic, capability: apply, about: [lin.forms.conic-count], needs: [], world: forms over
+        finite fields, load: 1}
+    form: numbers
+    question: How many pairs $(x, y)$ of remainders satisfy $2x^2 + 3y^2 = 1$, modulo $7$ and modulo $11$?
+    rows:
+    - modulo $7$
+    - modulo $11$
+    answer:
+    - 6
+    - 10
+    explanation: Here $-ab = -6$. Modulo $7$ this is $1$, a square, so there are $7 - 1 = 6$ pairs. Modulo $11$ it is $5
+      = 4^2$, a square too, so there are $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsFiniteCircleOnAClock2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Counts.points
+      scope: "Counts all ordered solutions of the given conic over ZMod 7 and ZMod 11 by enumeration."
+  - id: dev.lin.forms.finite.circle-on-a-clock/zero-directions
+    marks: {purpose: what-one-point-less-says, capability: explain, about: [lin.forms.conic-count], needs: [], world: forms
+        over finite fields, load: 2, belief: The number on the right side decides how many points there are.}
+    form: choice
+    many: true
+    question: Modulo an odd prime $s$ the equation $x^2 + y^2 = 1$ has $s - 1$ solutions. Which statements follow?
+    options:
+    - $-1$ is a square.
+    - $x^2 + y^2 = 0$ has a solution other than $(0, 0)$.
+    - $s$ leaves the remainder $1$ after division by $8$.
+    - If $s \ne 3$, the equation $x^2 + y^2 = 3$ also has $s - 1$ solutions.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Exactly then $-1$ is a square, say $-1 = m^2$. So $1 + m^2 = 0$, and $(1, m)$ is a solution of $x^2 + y^2
+      = 0$. Moreover $x^2 + y^2 = (x + my)(x - my)$. By the theorem $x^2 + y^2 = 3$ has the same number of solutions as
+      $x^2 + y^2 = 1$ if $3 \ne 0$, whether $3$ is a square or not. The prime $s = 5$ shows that $s$ need not leave the
+      remainder $1$ after division by $8$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsFiniteCircleOnAClock2/Zero.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Zero.zero_directions
+      scope: "For every odd prime the given count implies the square and nonzero zero claims and the count at three when applicable. Five disproves the congruence."
+- name: kinds
+  title: Which are the same
+  show: 2
+  place: before the last proof
+  note: '*Multiply the coefficients.* First write both forms as sums of squares with coefficients. Over a finite field
+    with an odd number of elements two such forms in equally many variables, with no coefficient $0$, are the same exactly
+    if the quotient of the two products of the coefficients is a square.'
+  items:
+  - id: dev.lin.forms.finite.circle-on-a-clock/same-on-seven
+    marks: {purpose: same-form-modulo-seven, capability: apply, about: [lin.forms.finite-classification], needs: [], world: forms
+        over finite fields, load: 2, belief: 'If the coefficients are no squares, the form is a different one.'}
+    form: choice
+    many: true
+    question: Which forms are the same as $x^2 + y^2$ in other coordinates, if one calculates with the remainders after
+      division by $7$?
+    options:
+    - $3x^2 + 3y^2$
+    - $x^2 + 2y^2$
+    - $x^2 - y^2$
+    - $x^2 + 3y^2$
+    - $xy$
+    answer:
+    - 0
+    - 1
+    explanation: The squares other than $0$ are $1, 2, 4$. The products of the coefficients are $9 = 2$, $2$, $-1 = 6$ and
+      $3$. The first two are squares, the others are not. In other coordinates $xy$ is $u^2 - v^2$, with the product $-1$,
+      so it is not the same either.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsFiniteCircleOnAClock2/Seven.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Seven.answers
+      scope: "All five coordinate-equivalence answers over ZMod 7, with two explicit invertible linear changes and three nonzero isotropic witnesses against equivalence."
+  - id: dev.lin.forms.finite.circle-on-a-clock/how-many-kinds
+    marks: {purpose: number-of-kinds, capability: apply, about: [lin.forms.finite-classification, lin.forms.inertia], needs: [],
+      world: forms over finite fields, load: 1}
+    form: numbers
+    question: Count the kinds of forms in four variables that have no zero coefficient when they are made diagonal. Two
+      forms are of the same kind if they are the same in different coordinates. How many kinds are there over the field
+      with $9$ elements, and how many over the real numbers?
+    rows:
+    - $9$ elements
+    - real numbers
+    answer:
+    - 2
+    - 5
+    explanation: Over a finite field with an odd number of elements there are two in each dimension from one on. Over the
+      real numbers the number of plus signs can be $0, 1, 2, 3, 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsFiniteCircleOnAClock2/Kinds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Kinds.how_many_kinds
+      scope: "Exhaustive pairwise inequivalent representatives for four nonzero diagonal coefficients under invertible linear changes, two over every field of order nine and five over the reals."

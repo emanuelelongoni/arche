@@ -208,6 +208,8 @@ So in *every* ordered field: **if the list has a least upper bound at all, then 
 
 Look once more at the proof. It multiplies by $10$ and compares with what it had. It is the calculation from school! That $x = 1$ follows from $10 x = 9 + x$ was no trick. It was half of a proof. What it lacked was the first line, that there *is* an $x$ with which one may calculate, place by place. And the first half of the table was right to feel that something had been passed over in silence.
 
+::proofs list-and-bound
+
 How much hangs on this line, one sees if the nines go to the other side. Let $y = \dots 999$, with nines to the left without end. Then $10 y + 9 = y$, so $y = -1$. Among the real numbers this is nonsense: the numbers $9, 99, 999, \dots$ do not settle. But is there [another world](/read/dev.nt.digits.expansion.digits-to-the-left) in which they do? If there is, and if one may divide by $9$ in it, then we already know the limit.
 
 :::recall guess

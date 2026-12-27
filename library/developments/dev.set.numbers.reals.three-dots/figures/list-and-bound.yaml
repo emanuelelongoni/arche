@@ -1,0 +1,47 @@
+# Two proofs that 0.999… = 1 among the real numbers. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways that rise to one goal, 0.999… = 1. Left, with the list: the differences from the list 1, 1, 1, … go to 0. This rests on the room at the bottom left, a
+  real number is a list that settles. Right, with the bound: if there is a least upper bound s, then s = 1, which rests on the room at the bottom right, the laws
+  of an ordered field. This way also needs the room in the middle, the list has a least upper bound, and that one rests on both rooms at the bottom.
+caption: 'On the left $0.999\dots$ is the class of the list, on the right the least upper bound of its members. The right stem is the calculation from school. It holds in every ordered field, but alone it does not reach the top: it says what the number is, *if* it is there. That it is there says the room in the middle. Among the real numbers this is true. In a world with remainders smaller than all $\frac{1}{10^n}$ it is false.'
+height: {wide: 556, narrow: 730}
+ground: {wide: 418, narrow: 580}
+rooms:
+  goal:
+    text: '$0.999\dots = 1$'
+    wide: [50, 50, 42, 78]
+    narrow: [50, 50, 74, 78]
+    tone: goal
+  list:
+    text: 'The differences<br>from $1, 1, 1, \dots$<br>go to $0$'
+    wide: [17, 240, 28, 118]
+    narrow: [19, 232, 36, 124]
+  exists:
+    text: 'The list has<br>a least upper<br>bound $s$'
+    wide: [50, 240, 28, 118]
+    narrow: [50, 408, 36, 124]
+  school:
+    text: 'If there is<br>such an $s$,<br>it is $1$'
+    wide: [83, 240, 28, 118]
+    narrow: [81, 232, 36, 124]
+  settle:
+    text: 'A real number is<br>a list that settles'
+    wide: [30, 482, 40, 112]
+    narrow: [24, 656, 42, 124]
+    tone: ground
+  laws:
+    text: 'The laws of<br>an ordered field'
+    wide: [77, 482, 34, 112]
+    narrow: [77, 656, 40, 124]
+    tone: ground
+struts:
+  - [list, goal, 14, -20]
+  - [exists, goal, 14, 0]
+  - [school, goal, 14, 20]
+  - [settle, list, 14, [-10, -24]]
+  - [settle, exists, 14, 10]
+  - [laws, exists, 10, 0]
+  - [laws, school, 14, [10, 24]]
+routes:
+  - {text: with the list, wide: [15, 136], narrow: [14, 140]}
+  - {text: with the bound, wide: [85, 136], narrow: [85, 140]}

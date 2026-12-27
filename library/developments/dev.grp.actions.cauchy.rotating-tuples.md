@@ -9,6 +9,7 @@ purpose: >-
   same idea, said with products equal to the identity, works for every prime p: rotate the p-tuples whose
   product is e, and count those that do not change. This proves Cauchy's theorem, and it also gives the number of elements of order p modulo p.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}

@@ -1,0 +1,57 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+# A room is a sequence k_0, k_1, ... that answers u by (k * u)_n = sum over j <= n of k_{n-j} u_j.
+- id: price-of-undoing
+  place: 'The law "The price of undoing", try worsterrors'
+  claim: 'Let $h$ be a real sequence, $n \ge 0$ and $\varepsilon \ge 0$. The largest value of $\left|\sum_{j=0}^nh_{n-j}e_j\right|$ over all real $e_0, \dots, e_n$ with $|e_j| \le \varepsilon$ is $\varepsilon\sum_{j=0}^n|h_j|$.'
+  lean:
+    status: open
+- id: from-the-end
+  place: 'Try backwards'
+  claim: 'Let $c > 1$, $u_n = 0$ for all $n \ge N$, $v_n = u_n + cu_{n-1}$ with $u_{-1} = 0$. Then $u_n = \sum_{j\ge1}(-1)^{j-1}c^{-j}v_{n+j}$ for all $n \ge 0$. If each $v_m$ is replaced by a number that differs from it by at most $\varepsilon$, the sum changes by at most $\frac\varepsilon{c-1}$.'
+  lean:
+    status: open
+- id: factors
+  place: 'Try factors'
+  claim: 'Let $c_1, \dots, c_d$ be complex and $h(z) = \sum h_nz^n$ the power series inverse of $\prod_i(1 - c_iz)$. Then $\sum|h_n|$ is finite if and only if $|c_i| < 1$ for all $i$.'
+  lean:
+    status: open
+- id: second-tap
+  place: 'Try stop'
+  claim: 'Let $0 \le c < 1$, $\omega = \sqrt{1-c^2}$ and $k(t) = \frac1\omega e^{-ct}\sin\omega t$. Then $k(t) + e^{-c\pi/\omega}k\left(t - \frac\pi\omega\right) = 0$ for all real $t$.'
+  lean:
+    status: open
+- id: tickets-and-prices
+  place: 'The law "Prices know the promise", try tickets, try coins'
+  claim: 'Let $f : [0,\infty) \to \mathbb R$ be integrable, $F(p) = \int_0^\infty e^{-pt}f(t)\,dt$, and $A_{n,j} = \binom nj\sum_{l=0}^{n-j}(-1)^l\binom{n-j}lF(j+l)$ for $1 \le j \le n$. Then for each $T > 0$ the sum of $A_{n,j}$ over all $j$ with $ne^{-T} \le j \le n$ tends to $\int_0^Tf$ for $n \to \infty$.'
+  lean:
+    status: open
+- id: bounded-pushes
+  place: 'The law "Bounded pushes", try worst'
+  claim: 'Let $k : [0,\infty) \to \mathbb R$ be continuous. The supremum of $\left|\int_0^tk(t-s)g(s)\,ds\right|$ over all $t \ge 0$ and all continuous $g$ with $|g| \le 1$ is $\int_0^\infty|k|$, as a number or $\infty$.'
+  lean:
+    status: open
+- id: worst-swing
+  place: 'Try coth'
+  claim: 'Let $0 < c < 1$, $\omega = \sqrt{1-c^2}$, $q = e^{-c\pi/\omega}$. Then $\int_0^\infty\frac1\omega e^{-ct}|\sin\omega t|\,dt = \frac{1+q}{1-q}$.'
+  lean:
+    status: open
+- id: settling
+  place: 'Try settle'
+  claim: 'Let $k$ be continuous on $[0,\infty)$ with $\int|k|$ finite, and $g$ continuous with $g(t) \to G$ for $t \to \infty$. Then $\int_0^tk(t-s)g(s)\,ds \to G\int_0^\infty k$.'
+  lean:
+    status: open
+- id: deaf
+  place: 'Try deaf'
+  claim: 'On the real vector space of all $u : \mathbb Z \to \mathbb R$ for which $\lim_{n\to-\infty}u_n$ exists, the map that sends $u$ to the constant sequence with this limit is linear, commutes with the shift, sends every $u$ that is $0$ for all $n$ below some number to $0$, and is not $0$.'
+  lean:
+    status: open
+- id: pills
+  place: 'Try pill'
+  claim: 'Let $k \ge 0$ be continuous and integrable on $[0,\infty)$ and $\tau > 0$. Then $\frac1\tau\int_0^\tau\sum_{n\ge0}k(t+n\tau)\,dt = \frac1\tau\int_0^\infty k$.'
+  lean:
+    status: open
+- id: strange-dice
+  place: 'Try dice'
+  claim: 'Let $a, b$ be polynomials in $z$ with non-negative integer coefficients, $a(0) = b(0) = 0$, $a(1) = b(1) = 6$ and $ab = (z + z^2 + \dots + z^6)^2$. Then $\{a, b\}$ is $\{z + \dots + z^6, z + \dots + z^6\}$ or $\{z + 2z^2 + 2z^3 + z^4,\ z + z^3 + z^4 + z^5 + z^6 + z^8\}$.'
+  lean:
+    status: open

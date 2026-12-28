@@ -100,7 +100,6 @@ lemma add {i : A} {b : B} (h : Good N M f) (wish : b ∈ N i)
     · simpa [e] using wish
     simpa [e] using h.2 j hj
 
-omit [DecidableEq B] in
 lemma hole {v : Finset A} {i : A} {g : A → B} (trail : Trail N M f r v i g)
     (good : Good N M f) (hr : r ∉ M) :
     i ∈ v ∧ i ∈ insert r M ∧ (∀ j ∉ v, g j = f j) ∧
@@ -174,3 +173,97 @@ lemma failure (hr : r ∉ M) (h : ¬ Found N M f r) :
     exact mem_image_of_mem f (mem_erase.mpr ⟨fun eq => hr (eq ▸ jm),js⟩)
   exact ⟨sub,lt_of_le_of_lt ((card_le_card sub).trans card_image_le)
     (card_erase_lt_of_mem (root _))⟩
+
+inductive Run (N : A → Finset B) :
+    Finset A → (A → B) → ℕ → Finset A → (A → B) → Prop
+  | start {M : Finset A} {f : A → B} : Run N M f 0 M f
+  | step {M : Finset A} {f : A → B} {r : A} {g : A → B} {t : ℕ} {K : Finset A} {u : A → B} : Augment N M f r g → Run N (insert r M) g t K u →
+      Run N M f (t+1) K u
+
+lemma count {t : ℕ} {K : Finset A} {u : A → B} (run : Run N M f t K u)
+    (hf : Good N M f) : Good N K u ∧ K.card = M.card+t := by
+  induction run with
+  | start => exact ⟨hf,rfl⟩
+  | step aug _ ih =>
+    obtain ⟨hg,e⟩ := valid aug hf
+    obtain ⟨hu,eq⟩ := ih hg
+    exact ⟨hu,by omega⟩
+
+variable [Fintype A]
+
+omit [DecidableEq A] [DecidableEq B] in
+lemma small (no : ¬ Full N) (hf : Good N M f) : M.card < Fintype.card A := by
+  by_contra! h
+  have eq := eq_of_subset_of_card_le (subset_univ M) (by rwa [card_univ])
+  subst M
+  exact no (finish hf)
+
+/-- Termination from every partial plan, counting successful augmentations.
+The unsuccessful final search is additional. -/
+lemma terminate (no : ¬ Full N) (hf : Good N M f) :
+    ∃ t K u r, Run N M f t K u ∧ r ∉ K ∧ ¬ Found N K u r := by
+  induction fuel : Fintype.card A - M.card using Nat.strong_induction_on generalizing M f with
+  | ind c ih =>
+    obtain ⟨r,hr⟩ : ∃ r, r ∉ M := by
+      by_contra! h
+      rw [← eq_univ_iff_forall] at h
+      subst M
+      exact no (finish hf)
+    by_cases h : Found N M f r
+    · obtain ⟨g,aug⟩ := success hr h
+      obtain ⟨hg,eq⟩ := valid aug hf
+      have := small no hf
+      obtain ⟨t,K,u,a,tr,ha,fail⟩ :=
+        ih (Fintype.card A - (insert r M).card) (by omega) hg rfl
+      exact ⟨_,K,u,a,.step aug tr,ha,fail⟩
+    exact ⟨0,M,f,r,.start,hr,h⟩
+
+lemma witness (no : ¬ Full N) : ∃ S : Finset A, (S.biUnion N).card < S.card := by
+  cases isEmpty_or_nonempty B with
+  | inl h =>
+    obtain ⟨r⟩ : Nonempty A := by
+      by_contra! hA
+      exact no ⟨isEmptyElim,Function.injective_of_subsingleton _,isEmptyElim⟩
+    have e : N r = ∅ := eq_empty_of_forall_notMem fun b => isEmptyElim b
+    exact ⟨{r},by simp [e]⟩
+  | inr h =>
+    obtain ⟨t,K,u,r,_,hr,fail⟩ :=
+      terminate (M := ∅) (f := fun _ => h.some) no (by simp [Good])
+    exact ⟨_,(failure hr fail).2⟩
+
+/-- The alternating-path method, for any finite number of people (including 500).
+Every successful run has a strict length bound. The final set of people asked
+witnesses the failure of the premise used by the other two constructive directions. -/
+theorem certificate (N : A → Finset B) (no : ¬ Full N) :
+    (∃ S : Finset A, (S.biUnion N).card < S.card) ∧ ¬ Enough N ∧
+    (∀ a b, ¬ Enough (cut N a b)) ∧
+    ∀ M f, Good N M f →
+      (∀ r, r ∉ M →
+        asked N M f r (M.card+1) = asked N M f r M.card ∧
+        (Found N M f r → ∃ g, Augment N M f r g) ∧
+        (¬ Found N M f r →
+          let S := asked N M f r M.card
+          S.biUnion N ⊆ (S.erase r).image f ∧ (S.biUnion N).card < S.card)) ∧
+      (∀ t K u, Run N M f t K u → Good N K u ∧ K.card = M.card+t ∧
+        M.card+t < Fintype.card A) ∧
+      ∃ t K u r, Run N M f t K u ∧ r ∉ K ∧ ¬ Found N K u r ∧
+        let S := asked N K u r K.card
+        r ∈ S ∧ S.biUnion N ⊆ (S.erase r).image u ∧ (S.biUnion N).card < S.card := by
+  obtain ⟨S,hS⟩ := witness no
+  refine ⟨⟨S,hS⟩,fun h => hS.not_ge (h S),?_,?_⟩
+  · intro a b h
+    apply hS.not_ge
+    refine (h S).trans (card_le_card (biUnion_mono fun i _ => ?_))
+    unfold cut
+    split
+    · exact erase_subset _ _
+    exact Subset.rfl
+  intro M f hf
+  refine ⟨fun _ hr => ⟨stable,success hr,failure hr⟩,?_,?_⟩
+  · intro t K u run
+    obtain ⟨hu,e⟩ := count run hf
+    exact ⟨hu,e,e ▸ small no hu⟩
+  obtain ⟨t,K,u,r,tr,hr,fail⟩ := terminate no hf
+  exact ⟨t,K,u,r,tr,hr,fail,root _,failure hr fail⟩
+
+end Arche.Lessons.Astra.ClaimsCombOrderHall1.Search

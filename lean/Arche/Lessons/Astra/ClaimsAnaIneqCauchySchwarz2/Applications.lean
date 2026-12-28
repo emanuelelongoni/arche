@@ -22,7 +22,7 @@ theorem anotherPower :
 theorem table {n : ℕ} (hn : 1 ≤ n) (x : Fin n → ℝ) :
     ((∑ i, x i)/n)^2 ≤ (∑ i, x i^2)/n ∧
     ((∀ i, 0 < x i) → (n:ℝ)^2 ≤ (∑ i, x i)*(∑ i, 1/x i)) := by
-  have hn' : (0:ℝ) < n := by unfold n; exact_mod_cast (show 0 < n from hn)
+  have hn' : (0:ℝ) < n := by exact_mod_cast (show 0 < n from hn)
   constructor
   · have h := sum_mul_sq_le_sq_mul_sq univ x (fun _ => (1:ℝ))
     simp at h
@@ -49,7 +49,7 @@ theorem problems :
   · intro V inst G dec hn
     let m : ℝ := G.edgeFinset.card
     let n : ℝ := Fintype.card V
-    have hn' : 0 < n := by exact_mod_cast (show 0 < Fintype.card V from hn)
+    have hn' : 0 < n := by unfold n; exact_mod_cast (show 0 < Fintype.card V from hn)
     let d := fun v => (G.degree v : ℝ)
     have s : ∑ v, d v = 2*m := by unfold d m; exact_mod_cast G.sum_degrees_eq_twice_card_edges
     let t := 2*m/n

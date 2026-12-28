@@ -168,7 +168,33 @@ The real numbers [fill the gaps](/read/dev.ana.line.supremum.the-missing-border)
 Let $p$ be a prime. A sequence of fractions is a *Cauchy sequence* for the size at $p$ if for each $\varepsilon > 0$ all its terms from some term on have distances less than $\varepsilon$ from each other. The *$p$-adic numbers* are the classes of such sequences, where two sequences are in the same class if their difference tends to $0$. They are added and multiplied term by term, and form a field $\mathbb{Q}_p$. The size at $p$ extends to it, and in it every Cauchy sequence converges.
 :::
 
-That these classes form a field, and that nothing is missing in it any more, we take over [without a proof](/atom/nt.padic.numbers). With the usual size the same construction gives the real numbers. For the $p$-adic numbers there is a way to write them, and it is nearly the one that you know.
+Is this really a field, and is nothing missing in it any more? Let $(x_n)$ and $(y_n)$ be Cauchy sequences. From some term on all $x_n$ have distances less than $1$ from each other, so their sizes stay below some bound. The same holds for the $y_n$. From
+$$\begin{aligned} & x_n y_n - x_m y_m \\ &\ = x_n (y_n - y_m) + (x_n - x_m)\, y_m \end{aligned}$$
+we see that the products form a Cauchy sequence again. The sums do so too. In the same way, if one replaces a sequence by another one in its class, the products and sums change only by something that tends to $0$. So the class of the result depends only on the two classes, and the laws of calculation hold because they hold for each term.
+
+The sizes $|x_n|_p$ converge, since $\bigl||x_n|_p - |x_m|_p\bigr| \le |x_n - x_m|_p$. Their limit is the size of the class. It is $0$ only for the class of $0$. The rule for products and the strong inequality hold for each term, and so for the limits.
+
+:::pause
+Let $(x_n)$ be a Cauchy sequence that does not tend to $0$. Why does its class have an inverse? *Hint:* the sizes $|x_n|_p$ do not change any more from some term on.
++++
+Let $c > 0$ be the limit of the sizes. From some term on we have $|x_n|_p > \frac c2$ and $|x_n - x_m|_p < \frac c2$. By the strong inequality $|x_m|_p \le \max(|x_n|_p, |x_m - x_n|_p) = |x_n|_p$. We may exchange $n$ and $m$, so all these sizes are equal, and they are $c$.
+
+Put $y_n = \frac1{x_n}$ for these $n$, and $y_n = 0$ for the finitely many earlier ones. Then from this term on
+$$|y_n - y_m|_p = \frac{|x_m - x_n|_p}{|x_n|_p\,|x_m|_p} = \frac{|x_n - x_m|_p}{c^2} .$$
+So $(y_n)$ is a Cauchy sequence, and $x_n y_n = 1$ from this term on. Its class is the inverse.
+:::
+
+A fraction $r$ is the class of the sequence $r, r, r, \dots$, and keeps its size. If $x$ is the class of $(x_n)$, then $x - x_n$ is the class of the sequence $x_1 - x_n,\ x_2 - x_n, \dots$. If $n$ is large, all its terms from the $n$-th on have a size below a given $\varepsilon$. So $|x - x_n|_p \le \varepsilon$, and $|x - x_n|_p$ tends to $0$: *every $p$-adic number is a limit of fractions.*
+
+:::pause
+Let $z_1, z_2, \dots$ be a Cauchy sequence of $p$-adic numbers. Why does it converge? *Hint:* replace each $z_k$ by a fraction.
++++
+For each $k$ choose a fraction $r_k$ with $|z_k - r_k|_p < \frac1k$. By the strong inequality
+$$|r_k - r_l|_p \le \max\left(\tfrac1k,\ |z_k - z_l|_p,\ \tfrac1l\right) .$$
+So $(r_k)$ is a Cauchy sequence of fractions. Let $z$ be its class. Then $|z - r_k|_p$ tends to $0$, and so does $|z - z_k|_p \le \max(|z - r_k|_p, |r_k - z_k|_p)$. So the sequence converges to $z$.
+:::
+
+With the usual size the same construction gives the real numbers. For the $p$-adic numbers there is a way to write them, and it is nearly the one that you know.
 
 :::atom nt.padic.expansion | Digits on both sides
 Every $p$-adic number $x \ne 0$ can be written in exactly one way as

@@ -154,7 +154,7 @@ For example $-7$ is a square in $\mathbb{Q}_2$, because $-7 = 1 - 8$. And if $p$
 
 ## Solutions other than zero
 
-In the next steps we shall study equations like $x^2 + y^2 = 3z^2$. All terms have the same positive degree. Then one can multiply a solution by a number, and one solution is always there: all unknowns are $0$. It tells us nothing. We ask for another one.
+In the equation $x^2 + y^2 = 3z^2$ all terms have the same positive degree. Then one can multiply a solution by a number, and one solution is always there: all unknowns are $0$. It tells us nothing. We ask for another one.
 
 Is there a solution in $\mathbb{Q}_p$ other than zero? We may multiply it by a power of $p$, so that all unknowns are $p$-adic integers, and *not all of them* are divisible by $p$. Take the last $n$ digits. Then we have a solution modulo $p^n$ in integers that are not all divisible by $p$. The converse is true as well, and you will prove it at the end of the page.
 

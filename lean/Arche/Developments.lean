@@ -1125,6 +1125,7 @@ import Arche.Developments.WhoPays.Claim4
 import Arche.Developments.WhoPays.Claim5
 import Arche.Developments.WhoPays.Claim6
 import Arche.Developments.WhoPays.Claim7
+import Arche.Lessons.Next.WhoPays.Field
 import Arche.Developments.WithoutARuler.Claim1
 import Arche.Developments.WithoutARuler.Claim2
 import Arche.Developments.WithoutARuler.Claim3

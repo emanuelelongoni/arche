@@ -68,8 +68,9 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: The limits $f(c-)$ and $f(c+)$ exist, and there are a periodic function $h_1$ and a constant $M>0$ with $|h_1(x)-h_1(y)|\le
-    M|x-y|$ for all $x,y$, with $h_1(c)=\frac{f(c-)+f(c+)}2$ and with $h_1(x)=f(x)-Jw(x-c)$ for $0<|x-c|<\delta$.
+  output: The limits $f(c-)$ and $f(c+)$ exist, and there are a periodic function $h_1$ and a constant $M>0$ with
+    $|h_1(x)-h_1(y)|\le M|x-y|$ for all $x,y$, with $h_1(c)=\frac{f(c-)+f(c+)}2$ and with $h_1(x)=f(x)-Jw(x-c)$
+    for $0<|x-c|<\delta$.
   title: Take the jump away
 - id: s2
   output: We have $S_Nh_1\to h_1$ uniformly on $\mathbb R$.
@@ -111,8 +112,8 @@ hypotheses:
   - s5
 techniques:
 - atom: tech.look-at-the-difference
-  citation: The function and a multiple of the sawtooth have the same jump. Their difference has none, and its partial sums
-    converge uniformly near the point.
+  citation: The function and a multiple of the sawtooth have the same jump. Their difference has none, and its partial
+    sums converge uniformly near the point.
   distance: 1
   span:
   - s1
@@ -121,3 +122,9 @@ relations:
 - relation: illuminates
   target: ana.fourier.divergence
   reason: That theorem shows why gentle change on both sides is assumed and not only continuity.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFourierPointwiseCurves1/AnyJump.lean
+  declaration: Arche.Lessons.Astra.AnaFourierPointwiseCurves1.AnyJump.certificate
+  scope: All three parts for integrable one-periodic complex functions Lipschitz on each open side. For real values
+    and a positive jump it proves both attained extrema and convergence of all their locations to the jump on small
+    fixed intervals. Includes the strict bounds on the overshoot share.

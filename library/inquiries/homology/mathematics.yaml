@@ -1,4 +1,9 @@
 # What the text states in its own words and no atom was found to hold, with its certificates.
+- id: nets-into-triangles
+  place: 'The passage after try refine'
+  claim: 'Take a finite net of corners, edges and faces, where the rim of each face is a closed walk of at least one edge. Cut each edge into three, join a new corner in each face to the corners of its rim, once for each time that the rim passes there, and then cut each edge into two and each triangle into six about a new corner. The result is a finite simplicial complex on the same shape, and the numbers of pieces, of holes and of skins, counted with even and odd, are those of the net. So two nets on the same shape have the same three numbers.'
+  lean:
+    status: open
 - id: two-parts
   place: 'Try split'
   claim: 'In a finite net give each edge a direction and a number. Each such row of numbers is in exactly one way the sum of a difference of heights and a round, and the two parts are perpendicular to each other.'
@@ -6,7 +11,7 @@
     status: certified
     path: lean/Arche/Lessons/Astra/ClaimsHomology1/TwoParts.lean
     declaration: Arche.Lessons.Astra.ClaimsHomology1.TwoParts.certificate
-    scope: "Unique decomposition into a height difference and a balanced flow for arbitrary finite directed nets, including their orthogonality."
+    scope: "Certified over the real numbers, for arbitrary finite directed nets: the unique decomposition into a height difference and a balanced flow, and their orthogonality. That for fractions both parts are fractions is outside the certificate and follows in the text by the argument with dimensions."
 - id: watched-triangle
   place: 'Try triangle'
   claim: 'If each two of three points of the plane are at most $\sqrt3$ apart, each point of the triangle between them has a distance of at most $1$ from one of the three.'

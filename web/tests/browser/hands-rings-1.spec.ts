@@ -40,8 +40,8 @@ test("an arrow back ends the counting of paths", async ({ page }) => {
 test("no product of angles obeys both laws", async ({ page }) => {
   await open(page, "/read/dev.ring.cancel.divisible.the-half-turn");
   const plate = page.locator(".plate", { has: page.getByRole("slider", { name: "The product w" }) });
-  await expect(plate).toContainText("Neither law is content.");
+  await expect(plate).toContainText("It fails both tests.");
   await plate.getByRole("slider", { name: "The product w" }).focus();
   for (let i = 0; i < 14; i++) await page.keyboard.press("ArrowLeft");
-  await expect(plate).toContainText("The first law is content. The second is not.");
+  await expect(plate).toContainText("It passes the first test and fails the second.");
 });

@@ -9,7 +9,8 @@ import { mod } from "./residues";
 const TURN = 144;
 const own = kept({ n: 2, one: 34, w: 50 });
 const NAMES = { 2: "the half turn", 3: "a third of a turn", 4: "a quarter of a turn" };
-const [C, R] = [170, 118];
+/** The point w is pulled on a smaller circle, so that it never lies on the point 1. */
+const [C, R, INNER] = [170, 118, 62];
 const at = (a: number, r: number) => [C + r * Math.cos((2 * Math.PI * a) / TURN), C - r * Math.sin((2 * Math.PI * a) / TURN)].map((x) => Number(x.toFixed(2)));
 const degrees = (a: number) => `${String(mod(a, TURN) * 2.5).replace(/\.0$/, "")}°`;
 
@@ -28,6 +29,10 @@ export default function OwnAngle() {
   };
   const [tx, ty] = at(t, R);
   const [sx, sy] = at(sum, R);
+  // The caption 1 moves outwards where it would lie on the caption 0 or t.
+  const out = [0, t].some((a) => Math.min(mod(one - a, TURN), mod(a - one, TURN)) < 5) ? R + 42 : R + 26;
+  const [ux, uy] = at(one / n, R - 22);
+  const turn = (2 * Math.PI * one) / n / TURN;
   const word = ["", "", "two", "three", "four"][n];
   const ray = (a: number, kind: string, dash?: string) => <path className={kind} strokeDasharray={dash} d={`M${C} ${C}L${at(a, R).join(" ")}`} />;
   return (
@@ -50,26 +55,26 @@ export default function OwnAngle() {
           <text x={at(t, R + 22)[0]} y={at(t, R + 22)[1] + 6} className="cap">
             t
           </text>
-          <text x={at(one / n, R * 0.6)[0]} y={at(one / n, R * 0.6)[1] - 6} className="sym">
+          <text x={Number((ux - 13 * Math.sin(turn)).toFixed(2))} y={Number((uy - 13 * Math.cos(turn) + 5).toFixed(2))} className="sym">
             u
           </text>
           <circle cx={sx} cy={sy} r={16} className="goal" strokeDasharray="4 4" />
-          <text x={at(one, R + 26)[0]} y={at(one, R + 26)[1] + 6} className="cap">
+          <text x={at(one, out)[0]} y={at(one, out)[1] + 6} className="cap">
             1
           </text>
-          <text x={at(w, R + 26)[0]} y={at(w, R + 26)[1] + 6} className="cap">
+          <text x={at(w, INNER - 32)[0]} y={at(w, INNER - 32)[1] + 6} className="cap">
             w
           </text>
           <Grip svg={svg} x={at(one, R)[0]} y={at(one, R)[1]} now={one * 2.5} min={0} max={360} says={degrees(one)} kind="a" label="The angle that is the 1" move={(x, y) => own.set({ one: near(x, y, 1) })} nudge={(d) => own.set({ one: mod(one + d, TURN) })} />
-          <Grip svg={svg} x={at(w, R)[0]} y={at(w, R)[1]} now={w * 2.5} min={0} max={360} says={degrees(w)} kind="b" label="The product w" move={pullW} nudge={(d) => own.set({ w: mod(w + d, TURN) })} />
+          <Grip svg={svg} x={at(w, INNER)[0]} y={at(w, INNER)[1]} now={w * 2.5} min={0} max={360} says={degrees(w)} kind="b" label="The product w" move={pullW} nudge={(d) => own.set({ w: mod(w + d, TURN) })} />
         </svg>
         <Say high="13em">
-          <p className="big">{sum === t ? "The first law is content. The second is not." : sum === 0 ? "The second law is content. The first is not." : "Neither law is content."}</p>
+          <p className="big">{sum === t ? "It passes the first test and fails the second." : sum === 0 ? "It passes the second test and fails the first." : "It fails both tests."}</p>
           <p>
             The broken ring shows {Array(n).fill("w").join(" + ")} = {degrees(sum)}.
           </p>
           <p>
-            Since {Array(n).fill("u").join(" + ")} = 1, this should be <i>t</i> · 1 = <i>t</i>, which is {degrees(t)}. Since {Array(n).fill("t").join(" + ")} = 0, it should be 0 · <i>u</i> = 0.
+            First test: since {Array(n).fill("u").join(" + ")} = 1, this should be <i>t</i> · 1 = <i>t</i>, which is {degrees(t)}. Second test: since {Array(n).fill("t").join(" + ")} = 0, it should be 0 · <i>u</i> = 0.
           </p>
           <p>{sum === t || sum === 0 ? `One place cannot be two. Try another w, or another 1: the 1 does not even occur in what is demanded of ${word} times w.` : `Pull w, until ${word} times w comes to t or to 0.`}</p>
         </Say>

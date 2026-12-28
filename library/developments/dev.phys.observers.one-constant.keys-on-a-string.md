@@ -29,7 +29,7 @@ $$T = 2\sqrt l .$$
 
 Her friend Ben measures in feet. For the same thread his number $l$ is about $3.28$ times as large as hers. He puts it into Ann's formula and gets a time that is wrong. For his numbers $T = 1.1\sqrt l$ is about right.
 
-So Ann's formula is true, but it is not only about threads. It is also about the metre, which hides in the number $2$. If a formula is to be about threads alone, it must not hide anything. Everything that decides the time must stand in it by name. And then it must be right for everybody, whatever units they use.
+So Ann's formula is good enough for her numbers, near the ground, but it is not only about threads. It is also about the metre, which hides in the number $2$. If a formula is to be about threads alone, it must not hide anything. Everything that decides the time must stand in it by name. And then it must be right for everybody, whatever units they use.
 
 What could decide the time? The length $l$ of the thread. Perhaps the mass $m$ of the keys. And certainly the Earth, since without a pull downwards nothing would swing. Its pull shows itself in one number, [the rate $g$ at which a falling thing gets faster][^g].
 
@@ -79,9 +79,11 @@ There is no other law. The mass has dropped out, because no other quantity here 
 Let $p_1, \dots, p_m$ be positive quantities whose dimensions are linearly independent, and let them determine another positive quantity $q$ by a law independent of units. Then the dimension of $q$ is a combination of theirs, with coefficients $c_1, \dots, c_m$, and there is one constant $C > 0$ with $q = C\,p_1^{c_1}\cdots p_m^{c_m}$ for all values of $p_1, \dots, p_m$.
 :::
 
+Why is the dimension of $q$ a combination of theirs? A change of units that leaves the numbers of all $p_i$ as they are must leave the number of $q$ as it is, since they determine it. So every triple $(\log\lambda, \log\mu, \log\nu)$ that is perpendicular to the dimensions of all $p_i$ is perpendicular to the dimension of $q$ too, and then this lies in their span. Divide $q$ by the product of powers with these coefficients. The quotient does not change with the units, so one can calculate it where all $p_i$ are $1$, and there it is always the same number $C$.
+
 That the dimensions are *independent* is just what we needed to make all the given quantities equal to $1$: it says that a system of linear equations for the logarithms of $\lambda$, $\mu$ and $\nu$ has [a solution for every right side][^rank].
 
-[^rank]: For $p_i$ with the dimension $(a_i, b_i, c_i)$ we want $\lambda^{a_i}\mu^{b_i}\nu^{c_i}p_i = 1$. With $x = \log\lambda$, $y = \log\mu$ and $z = \log\nu$ this is $a_ix + b_iy + c_iz = -\log p_i$. If the rows of such a system are independent, then [so are enough of its columns](/read/dev.lin.rank.rows.thousand-rows), and every right side can be reached.
+[^rank]: For $p_i$ with the dimension $(a_i, b_i, e_i)$ we want $\lambda^{a_i}\mu^{b_i}\nu^{e_i}p_i = 1$. With $x = \log\lambda$, $y = \log\mu$ and $z = \log\nu$ this is $a_ix + b_iy + e_iz = -\log p_i$. If the rows of such a system are independent, then [so are enough of its columns](/read/dev.lin.rank.rows.thousand-rows), and every right side can be reached.
 
 :::recall guess
 This was your guess about the weight and the length.
@@ -93,19 +95,19 @@ This was your guess about the weight and the length.
 
 ## The same formula for something else
 
-Let the keys fall instead of swing, from the height $h$. How long do they need until they reach the ground? The time can only depend on $h$, on $m$ and on $g$. These have the same dimensions as before, and so
+Let the keys fall instead of swing, from rest at the height $h$. How long do they need until they reach the ground? If the air does not matter and $g$ is the same all the way down, the time can only depend on $h$, on $m$ and on $g$. These have the same dimensions as before, and so
 
 $$t = C'\sqrt{\frac hg} .$$
 
 It is the same formula, though falling and swinging are not the same. Only [the constants differ][^constants]. The argument did not look at the motion at all. It looked at the names of the quantities, and so it cannot tell a swing from a fall.
 
-[^constants]: *On trust, for now.* For the fall $C' = \sqrt2$, about $1.41$. For small swings $C = 2\pi$, about $6.28$. Both follow from a law of motion. No change of units can find them.
+[^constants]: *On trust, for now.* For the fall $C' = \sqrt2$, about $1.41$. For the swing $C$ depends on the width, and it tends to $2\pi$, about $6.28$, as the swings get narrower. Both follow from a law of motion. No change of units can find them.
 
 That is the strength of the method, and its weakness: it is only as good as the list of names.
 
 ## What did we forget?
 
-We did not say how far to the side the keys were pulled. Let $\alpha$ be the largest angle between the thread and the vertical. An angle is the quotient of two lengths, the arc and the radius, and so it is a pure number. No change of units can make it equal to $1$. For each angle the argument gives a constant, but it may be another one for another angle:
+We did not say how far to the side the keys were pulled. Let $\alpha$ be the largest angle between the thread and the vertical. An angle is the quotient of two lengths, the arc and the radius, and so it is a pure number. No change of units can alter it. For each angle the argument gives a constant, but it may be another one for another angle:
 
 $$T = C(\alpha)\sqrt{\frac lg} .$$
 
@@ -123,12 +125,12 @@ Let a law give a length $q$ from two lengths $l$ and $d$. The dimension of $l$ i
 No. For example $q = l + d$ is a law independent of units. Both lengths have the same dimension, so when one of them is made equal to $1$, no freedom is left for the other. The pure number $\frac dl$ remains, and $q = l\,(1 + \frac dl)$.
 :::
 
-How many pure numbers can one make from a given list? Take logarithms. A list of $n$ quantities becomes a point of $\mathbb R^n$. Changing the units shifts this point, and all the shifts together form [a subspace $W$][^lines]. Its dimension $r$ is the number of independent rows in the table of dimensions. A pure number of the form $x_1^{c_1}\cdots x_n^{c_n}$ has the logarithm $c_1\log x_1 + \cdots + c_n\log x_n$, which does not notice the shifts exactly if $c$ is perpendicular to $W$. So the pure numbers are [the equations of $W$][^equations], and there are $n - r$ independent ones.
+How many independent pure numbers can one make from a given list? Take logarithms. A list of $n$ quantities becomes a point of $\mathbb R^n$. Changing the units shifts this point, and all the shifts together form [a subspace $W$][^lines]. Its dimension $r$ is the number of independent rows in the table of dimensions. A pure number of the form $x_1^{c_1}\cdots x_n^{c_n}$ has the logarithm $c_1\log x_1 + \cdots + c_n\log x_n$, which does not notice the shifts exactly if $c$ is perpendicular to $W$. So the lists $c$ are [the equations of $W$][^equations]. Choose $n - r$ independent ones. They give $n - r$ pure numbers, and every other pure number, such as $1 + \frac dl$, is a function of these.
 
 [^lines]: ![lines]
   Two lengths $l$ and $d$, drawn by their logarithms. A change of units moves every point along the slanted lines. On each line $\frac dl$ is constant.
 
-[^equations]: A subspace of dimension $r$ in $\mathbb R^n$ is described by [$n - r$ independent equations](/read/dev.lin.dual.annihilator.equations-of-a-subspace), and if two points have the same values in all of them, their difference lies in the subspace.
+[^equations]: A subspace of dimension $r$ in $\mathbb R^n$ is described by [$n - r$ independent equations](/read/dev.lin.dual.annihilator.equations-of-a-subspace), and if two points have the same values in all of them, their difference lies in the subspace. So two lists with the same $n - r$ pure numbers differ only by a change of units. As the equations are independent, their values can be prescribed in any way.
 
 :::atom phys.observers.pi | How many pure numbers a relation is about
 Let the dimensions of $n$ quantities span a space of dimension $r$. Then there are $n - r$ pure numbers, products of powers of the quantities, such that every relation independent of units is a relation between these pure numbers, and between nothing else. They can take any positive values, independently of each other.
@@ -142,9 +144,9 @@ This is usually called [Buckingham's theorem][^buckingham]. For the swing with $
 
 ## Ask the thread
 
-Now we need the thread. You can find out four things with it: whether the mass really does not matter, whether four times the length takes twice the time, what $C$ is for small swings, and whether the angle matters.
+Now we need the thread. You can find out four things with it: whether the mass really does not matter, whether four times the length takes twice the time, what $C$ is for a small angle, and whether the angle matters.
 
-*What you need.* A thin thread of more than a metre, something small and heavy, a hook or a door frame, a tape measure and the stopwatch of a phone. Measure $l$ from the hook to the middle of the weight. Pull the weight aside by less than a hand's breadth for each half metre of thread.
+*What you need.* A thin thread of more than a metre, something small and heavy, a hook or a door frame, a tape measure and the stopwatch of a phone. Measure $l$ from the hook to the middle of the weight. Use the same small angle each time: pull the weight aside by the same part of the length, and by less than a hand's breadth for each half metre of thread.
 
 *What to do.* Let it swing a few times. Start the clock at the lowest point, count *ten* full swings, and stop. Do this for at least three lengths, the longest about four times the shortest.
 
@@ -154,20 +156,20 @@ Why ten swings and not one? Starting and stopping together are wrong by perhaps 
 The error is the same whether you wait for one swing or for ten. After ten swings it is spread over ten. So the time of one swing is wrong by about $0.02$ seconds instead of $0.2$. For a swing of two seconds this is one part in a hundred instead of one in ten. For a short thread, with a swing of one second, it is two in a hundred.
 :::
 
-Enter what you have found. The picture shows the logarithms of the lengths and times. If $T$ is a constant times a power of $l$, your points lie on a line, and the power is its slope. Units promise the slope $\frac12$.
+Enter what you have found. The picture shows the logarithms of the lengths and times. If $T$ is a constant times a power of $l$, your points lie on a line, and the power is its slope. If the angle is the same each time and nothing else matters, units promise the slope $\frac12$.
 
 ::live swings
 
 :::note
-*What the slope can tell.* A slope near $\frac12$ does not prove the law. A slope of $0.6$, with errors of one part in a hundred, would show that something was forgotten, or that the lengths were measured to the wrong point.
+*What the slope can tell.* A slope near $\frac12$ does not prove the law. But let the longest thread be four times the shortest, and the times be wrong by at most one part in a hundred. Then a slope of $0.6$ would show that something was forgotten, that the angle was not the same, or that the lengths were measured to the wrong point.
 :::
 
-If you take on trust that $C = 2\pi$ for small swings, then each measurement gives $g = 4\pi^2\frac l{T^2}$. You have weighed the pull of the Earth with a bunch of keys. An error of one part in a hundred in $T$ makes about two parts in a hundred in $g$, because $T$ is squared.
+If you take on trust that $C$ is nearly $2\pi$ for small swings, then each measurement gives an estimate: $g$ is about $4\pi^2\frac l{T^2}$. You have weighed the pull of the Earth with a bunch of keys. An error of one part in a hundred in $T$ makes about two parts in a hundred in $g$, because $T$ is squared.
 
-Then take twice the weight. And at last pull the thread aside until it is nearly level, and count again. This time you should find [a difference][^wide]. (Tie the keys firmly for this, let them swing through the door and not towards its posts, and keep faces and glass out of the way.)
+Then take twice the weight, with the same length and the same angle. And at last pull the thread aside until it is nearly level, and count again. This time you should find [a difference][^wide]. (Tie the keys firmly for this, let them swing through the door and not towards its posts, and keep faces and glass out of the way.)
 
 [^wide]: ![wide]
-  *Calculated from the law of motion, not measured.* The factor by which a wide swing takes longer than a narrow one. At $30$ degrees it is less than two parts in a hundred, at $90$ degrees about $18$. In air a wide swing soon gets narrower, so over ten swings you will find less than this.
+  *Calculated from the law of motion, not measured.* The time of a wide swing, divided by that of a very narrow one. At $30$ degrees the swing takes less than two parts in a hundred longer, at $90$ degrees about $18$. In air a wide swing soon gets narrower, and this makes the difference over ten swings smaller.
 
 ## Look at the extremes
 
@@ -186,7 +188,7 @@ Choose $\lambda$ and $\mu$ so that the right side has nothing left to depend on.
 +++
 Independence says $f(\lambda l, \mu t) = \lambda\mu^{-1}f(l, t)$ for all positive $\lambda$ and $\mu$. Take $\lambda = \frac1l$ and $\mu = \frac1t$. Then $f(1, 1) = \frac tl\,f(l, t)$, so $f(l, t) = C\,\frac lt$ with $C = f(1, 1)$.
 
-With two lengths $l$ and $d$ the unit of length can make only one of them equal to $1$. We get $f(l, d, t) = \frac lt\,f(1, \frac dl, 1)$. The last factor may be any function of the pure number $\frac dl$.
+With two lengths $l$ and $d$ there is only one unit of length. If it makes $l$ equal to $1$, the other length has the number $\frac dl$, and nothing is left to choose. We get $f(l, d, t) = \frac lt\,f(1, \frac dl, 1)$. The last factor may be any function of the pure number $\frac dl$.
 :::
 
 ## What this rests on
@@ -198,10 +200,10 @@ A theorem rests on its hypotheses. A statement about keys rests on more, and it 
 | **Assumed** | The time is determined by $l$, $m$, $g$ and the angle, and by nothing else that matters. The law holds in all units. |
 | **Follows** | $T = C(\alpha)\sqrt{l/g}$. The mass has no influence. |
 | **Measured** | That $g$ is the same for all falling things, about $9.8$ metres per second, per second. What your own keys did. |
-| **On trust** | $C = 2\pi$ for small swings, and the curve for wide ones. |
+| **On trust** | $C(\alpha)$ tends to $2\pi$ for narrow swings, and the curve for wide ones. |
 | **Ends where** | something else matters: a thick bunch of keys on a short thread, a feather in air, a heavy rope instead of a thread. |
 
-If the keys had disobeyed, the theorem would not have been wrong. Either the measurement was, or the list was incomplete, and this too is worth knowing.
+Suppose the keys had disobeyed: with the same angle and the same $g$ the time does not grow like $\sqrt l$, or it changes with the mass. The theorem would not have been wrong. Either the measurement was, or something assumed was, most likely the list, and this too is worth knowing. A constant other than $2\pi$ would be another matter, for units promise no constant.
 
 ## What to take with you
 
@@ -210,8 +212,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If a formula holds only in one system of units, something hides in its numbers.
 - Before you calculate, ask what the answer can depend on, and count the units.
-- Use the freedom you have to make things equal to $1$. What cannot be made equal to $1$ is what the question is about.
-- A quantity whose unit occurs nowhere else has no influence.
+- Use the freedom you have to make things equal to $1$. What no change of units can alter is what the question is about.
+- If one of the given quantities is the only one that knows of a unit, and what you ask for does not know of it either, it has no influence.
 - Units find a law up to a constant, or up to a function of the pure numbers. They never find this constant or this function.
 - Test a formula at the extremes, where you know the answer.
 :::

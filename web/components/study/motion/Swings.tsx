@@ -21,7 +21,8 @@ const EXAMPLE: [string, string][] = [
   ["90", "19.2"],
   ["120", "21.9"],
 ];
-const X = (cm: number) => 40 + ((Math.log10(cm) - 1) / 1.5) * 250;
+/** All lengths from 5 to 400 cm and all times from 0.4 to 4 s have their place between the axes. */
+const X = (cm: number) => 46 + (Math.log10(cm / 5) / Math.log10(80)) * 236;
 const Y = (s: number) => 186 - ((Math.log10(s) + 0.4) / 1) * 172;
 
 /** The straight line that fits the points best: its slope and its value at 0. */
@@ -77,7 +78,7 @@ export function Swings({ state, onChange }: { state?: Partial<SwingsState>; onCh
           </tbody>
         </table>
         <svg viewBox="0 0 300 226" className="fig" role="img" aria-label="The measurements on logarithmic scales, length to the right and time upwards">
-          {[10, 20, 50, 100, 200].map((c) => (
+          {[5, 10, 20, 50, 100, 200, 400].map((c) => (
             <g key={c}>
               <path className="h" d={`M${X(c)} 10V190`} />
               <text x={X(c)} y={206} textAnchor="middle">
@@ -99,7 +100,11 @@ export function Swings({ state, onChange }: { state?: Partial<SwingsState>; onCh
           <text x={40} y={8}>
             one swing in s
           </text>
-          {fit && spread > 1.2 && <path className="l" d={`M${X(12)} ${Y(at(12))}L${X(260)} ${Y(at(260))}`} />}
+          {fit && spread > 1.2 && (
+            <svg x={36} y={10} width={256} height={180} viewBox="36 10 256 180">
+              <path className="l" d={`M${X(5)} ${Y(at(5))}L${X(400)} ${Y(at(400))}`} />
+            </svg>
+          )}
           {points.map(([l, t], i) => (
             <circle key={i} className="a" cx={X(l)} cy={Y(t)} r={4.5} />
           ))}
@@ -108,10 +113,10 @@ export function Swings({ state, onChange }: { state?: Partial<SwingsState>; onCh
       <p className="motion__say" aria-live="polite">
         {fit && spread > 1.2 ? (
           <>
-            The slope is <b>{say(fit.slope, 2)}</b>. {points.length < 3 ? "Two points always lie on a line. Take a third length." : spread < 2.5 ? "The lengths are close together, so the slope is uncertain. Take a much shorter or longer thread." : "Units promise 0.5."}
+            The slope is <b>{say(fit.slope, 2)}</b>. {points.length < 3 ? "Two points always lie on a line. Take a third length." : spread < 2.5 ? "The lengths are close together, so the slope is uncertain. Take a much shorter or longer thread." : "With the same angle each time, and if nothing else matters, units promise 0.5."}
           </>
         ) : (
-          "Enter at least two different lengths between 5 and 400 cm, each with the time of ten swings."
+          "Enter at least two lengths between 5 and 400 cm, the longest more than 1.2 times the shortest, each with the time of ten swings, between 4 and 40 s."
         )}
       </p>
       <p className="motion__do">

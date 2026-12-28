@@ -47,10 +47,10 @@ export default function OwnUnits() {
         <p className="big">One swing takes {say(S)} of your units of time.</p>
         <p>
           {one
-            ? `Now l, m and g are all 1. Take another thread, or go to the Moon: it stays ${say(S)}. This number is C.`
-            : `Ann's 2√l gives ${say(ann)}: ${good ? "right, in metres and seconds and on the Earth." : "wrong here."} And 6.28 · √(l/g) gives ${say(6.2832 * Math.sqrt(L / H))}, in these units as in all others.`}
+            ? `Now l, m and g are all 1. Take another thread, or go to the Moon: it stays ${say(S)}. This number is C for small swings.`
+            : `Ann's 2√l gives ${say(ann)}: ${good ? "about right, within two parts in a hundred, in metres and seconds and on the Earth." : "wrong here."} And 2π · √(l/g) gives ${say(swing(L, H))}, in these units as in all others.`}
         </p>
-        <p>The time has been calculated from the law of motion: {dec(T)} seconds, for small swings.</p>
+        <p>The time is calculated with the law for small swings: {dec(T)} seconds.</p>
       </div>
     </>
   );

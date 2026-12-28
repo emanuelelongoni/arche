@@ -41,9 +41,9 @@ export default function GiveIn() {
           <p>
             <i>n</i> = <Scrub value={n} min={1} max={60} px={8} label="The number n" on={(v) => set((s) => ({ ...s, n: v }))} />, <i>c</i> = <Scrub value={c} min={0.5} max={1} step={0.05} label="The factor c" show={(v) => num(v)} on={(v) => set((s) => ({ ...s, c: Math.round(v * 20) / 20 }))} />
           </p>
-          <p className="big">{whole ? "Grown over everywhere." : none ? (g === 1 ? "Grown over only at 1." : "Grown over nowhere.") : g === 1 ? `Grown over where x ≥ ${num(from, 3)}.` : `Grown over where x > ${num(from, 4)}.`}</p>
+          <p className="big">{whole ? "Grown over everywhere." : none ? (g === 1 ? "Grown over only at 1." : "Grown over nowhere.") : g === 1 ? `Grown over where x ≥ ${n === 1 ? num(c) : `${num(c)}/${n}, about ${num(from, 3)}`}.` : `Grown over where x > ${num(from, 4)}.`}</p>
           <p>
-            So the area of f<sub>n</sub>, which is {dec(f.area(n), 3)}, is at least {dec(got, 3)}.{" "}
+            So the area of f<sub>n</sub>, which is {dec(f.area(n), 3)}, is at least {dec(got, 3)}, both rounded.{" "}
             {g === 0
               ? c === 1
                 ? "With c = 1 nothing is ever gained, however large n is. Give in a little: make c smaller."

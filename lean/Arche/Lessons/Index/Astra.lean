@@ -214,6 +214,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter3.Ruler
+import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter3.System
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds

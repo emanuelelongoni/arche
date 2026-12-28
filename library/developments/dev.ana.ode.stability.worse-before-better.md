@@ -54,7 +54,7 @@ Let $A$ be a complex $n$ by $n$ matrix. All entries of $A^k$ tend to $0$ as $k \
 The eigenvalues decide, and not the size of the entries:
 :::
 
-The factor $k^j$ is what makes it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
+The factor $k^j$ is what can make it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
 
 ::drills steps
 
@@ -82,7 +82,7 @@ The last sentence of the theorem looks like an appendix. It is the best part.
 
 We measured the state with the length $|x|$. From $(0, 1)$ it falls for a very short moment, and then it rises to almost four. Is this the fault of the machine or the fault of the ruler?
 
-Let us look for a better one. It should fall along *every* solution, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
+Let us look for a better one. It should fall along *every* solution other than $0$, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
 
 $$V(x_0) = \int_0^\infty|x(t)|^2\,dt ,$$
 
@@ -114,7 +114,7 @@ $$\begin{aligned} &2xx' + 10x'y + 10xy' + 102yy' \\ &= -2x^2 + 20xy - 10xy + 100
 So $V$ has the slope $-(x^2 + y^2)$.
 :::
 
-[The curves on which $V$ is constant are ellipses][^ellipse]. Every solution other than $0$ crosses each of them once, from the outside to the inside. The circles around $0$ are crossed outwards too. *It never got worse. We had the wrong ruler.*
+[The curves on which $V$ has a constant positive value are ellipses][^ellipse]. Every solution other than $0$, followed through all times before and after, crosses each of them once, from the outside to the inside. The circles around $0$ are crossed outwards too. *It never got worse. We had the wrong ruler.*
 
 [^ellipse]: ![ellipse]
   The solution that begins in $(0, 1)$, the circle through this point, and the ellipse through it on which $V$ is constant. The solution goes inside the circle for a very short moment, too short to be seen here, and then far outside, before it comes back. For $t > 0$ it is always inside the ellipse.

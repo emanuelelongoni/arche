@@ -37,6 +37,15 @@ export function future(c: number, g: number) {
 }
 export const ruler = ({ p, q, r }: { p: number; q: number; r: number }, [x, y]: Pair) => p * x * x + 2 * q * x * y + r * y * y;
 
+/** The largest length on the solution of the machine for 0 ≤ t ≤ 10: the best of many moments, then looked at closely. */
+export function longest(c: number, g: number, start: Pair) {
+  const at = (t: number) => Math.hypot(...apply(exp(times(t, MACHINE(c, g))), start));
+  let [best, step] = [0, 0.025];
+  for (let i = 1; i <= 400; i++) if (at(i * step) > at(best)) best = i * step;
+  for (; step > 1e-7; step /= 2) for (const t of [best - step, best + step]) if (t >= 0 && t <= 10 && at(t) > at(best)) best = t;
+  return at(best);
+}
+
 /** The law x′ = −x + cy + x², y′ = −gy, in small steps, until x passes `far` or the time is over. */
 export function nearly(c: number, g: number, start: Pair, { time = 16, far = 6, dt = 0.01 } = {}) {
   const f = ([x, y]: Pair): Pair => [-x + c * y + x * x, -g * y];

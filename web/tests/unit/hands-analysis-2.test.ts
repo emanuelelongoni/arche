@@ -8,7 +8,7 @@ import { speedAt, steady, sums, way } from "../../components/study/hands/ana-int
 import { PROFILES, areaOf, edgeOf, onCircle, peakArea, peaks, sumOf } from "../../components/study/hands/ana-integral/areas.ts";
 import { areas, block, limit, over, roof, roofed } from "../../components/study/hands/ana-measure/blocks.ts";
 import { GROWING, layers, mixed, sorted, total, under } from "../../components/study/hands/ana-measure/coins.ts";
-import { MACHINE, border, doorAt, future, kept as keptBy, kinds, nearly, pushed, ruler, slowest } from "../../components/study/hands/ana-ode/laws.ts";
+import { MACHINE, border, doorAt, future, kept as keptBy, kinds, longest, nearly, pushed, ruler, slowest } from "../../components/study/hands/ana-ode/laws.ts";
 import { law, looks } from "../../components/study/hands/ana-ode/logs.ts";
 import { loss, missing, stacked, type End } from "../../components/study/hands/phys-observers/collisions.ts";
 import { FALLS, G, MOTIONS, ROUNDS, fromLift, joined } from "../../components/study/hands/phys-observers/falls.ts";
@@ -308,6 +308,9 @@ test("a better ruler, and a law that is nearly linear", () => {
     }
   }
   all(Object.values(future(10, 1)), [0.5, 2.5, 25.5]);
+  // The longest moment lies between the drawn points: x = 5.5e^(−t) − 4.5e^(−3t), y = e^(−3t).
+  near(longest(9, 3, [1, 1]), Math.max(...Array.from({ length: 20001 }, (_, i) => Math.hypot(5.5 * Math.exp(-i / 2e4) - 4.5 * Math.exp((-3 * i) / 2e4), Math.exp((-3 * i) / 2e4)))));
+  near(longest(0, 1, [1.5, 0.5]), Math.hypot(1.5, 0.5));
   // Starts just inside the border come to rest, and starts just outside run away.
   for (const [c, g] of [[10, 1], [3, 0.5], [0, 1]]) {
     const line = border(c, g).filter(([, y]) => Math.abs(y) > 0.02 && Math.abs(y) < 0.6);

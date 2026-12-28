@@ -104,7 +104,8 @@ private lemma sizes : Fintype.card R = 3 ∨ Fintype.card R = 9 ∨
     by_contra! h
     have := Nat.pow_le_pow_right (by decide : 0 < 3) (show 5 ≤ Module.finrank K R by omega)
     omega
-  interval_cases Module.finrank K R <;> first | norm_num | omega
+  interval_cases Module.finrank K R <;> norm_num
+  norm_num at hl
 
 private lemma small (h : Fintype.card R = 3) :
     ∀ X ∈ R, scalarOnly X := by
@@ -215,20 +216,22 @@ private lemma invariant (h : Fintype.card R = 27) :
   exact ⟨c, by simpa [f,Matrix.mul_apply,Fin.sum_univ_two] using (eq 0 1).symm,
     by simpa [f,Matrix.mul_apply,Fin.sum_univ_two] using (eq 1 1).symm⟩
 
-omit hK in
+omit hK [Fintype K] in
 private lemma basis (u v : K) (hn : u ≠ 0 ∨ v ≠ 0) :
     ∃ P Q : M K, P * Q = 1 ∧ Q * P = 1 ∧ P 0 0 = u ∧ P 1 0 = v := by
   rcases hn with h | h
   · refine ⟨!![u,0;v,1], !![u⁻¹,0;-v/u,1], ?_, ?_, rfl, rfl⟩
     all_goals
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;>
-        field_simp <;> ring
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h]
+      field_simp
+      ring
   · refine ⟨!![u,1;v,0], !![0,v⁻¹;1,-u/v], ?_, ?_, rfl, rfl⟩
     all_goals
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;>
-        field_simp <;> ring
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h]
+      field_simp
+      ring
 
 private lemma triangular_of_card (h : Fintype.card R = 27) : triangular R := by
   obtain ⟨u,v,hn,hv⟩ := invariant hK R h
@@ -263,3 +266,43 @@ private lemma triangular_of_card (h : Fintype.card R = 27) : triangular R := by
   refine ⟨P,Q,hp,hq,fun X => ⟨ht X,fun hx => ?_⟩⟩
   obtain ⟨Y,hy⟩ := sur (coords X)
   exact (he (ht Y Y.property) hx hy) ▸ Y.property
+
+private lemma exact_if (h : Fintype.card R ≠ 27) (C : M K) :
+    twice R C ↔ C ∈ R := by
+  refine ⟨fun hC => ?_, fun hc Y hy => (hy C hc).symm⟩
+  rcases sizes hK R with h₃ | h₉ | h₂₇ | h₈₁
+  · have hcen : C ∈ Set.center (M K) := by
+      rw [Semigroup.mem_center_iff]
+      intro Y
+      exact hC Y fun X hx => scalar_comm (small hK R h₃ X hx) _
+    rw [Matrix.center_eq_scalar_image] at hcen
+    obtain ⟨a,_,rfl⟩ := hcen
+    simpa [Algebra.algebraMap_eq_smul_one] using R.algebraMap_mem a
+  · obtain ⟨X,hx,hn,h₀⟩ := nine hK R h₉
+    apply (h₀ C).2
+    apply affine hn
+    apply hC X
+    intro Y hy
+    obtain ⟨a,b,rfl⟩ := (h₀ Y).1 hy
+    rw [add_mul,mul_add,scalar_comm (show scalarOnly (a • (1 : M K)) from ⟨a,rfl⟩),
+      smul_mul_assoc,mul_smul_comm]
+  · exact (h h₂₇).elim
+  · exact full hK R h₈₁ C
+
+def pairTwice (A B C : M K) := ∀ Y : M K, A * Y = Y * A → B * Y = Y * B → Y * C = C * Y
+
+omit hK [Fintype K] in
+private lemma generated (A B C : M K) :
+    pairTwice A B C ↔ twice (Algebra.adjoin K ({A,B} : Set (M K))) C := by
+  constructor
+  · intro h Y hy
+    exact h Y (hy _ (Algebra.subset_adjoin (by simp))) (hy _ (Algebra.subset_adjoin (by simp)))
+  · intro h Y ha hb
+    apply h Y
+    intro X hx
+    refine (Algebra.commute_of_mem_adjoin_of_forall_mem_commute hx ?_).symm.eq
+    intro Z hz
+    rcases Set.mem_insert_iff.mp hz with rfl | hz
+    · exact ha.symm
+    · rw [Set.mem_singleton_iff.mp hz]
+      exact hb.symm

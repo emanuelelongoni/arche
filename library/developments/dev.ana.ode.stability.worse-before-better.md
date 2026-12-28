@@ -51,8 +51,10 @@ Let $A$ be a complex $n$ by $n$ matrix. All entries of $A^k$ tend to $0$ as $k \
 :::
 
 :::recall guess
-The eigenvalues decide, and not the size of the entries:
+The eigenvalues decide, and not the size of the entries alone:
 :::
+
+Small entries are enough only if "small" is measured by the size $n$ of the matrix. If $c$ is the largest absolute value of an entry of $A$ and $nc < 1$, then no entry of $Ax$ is larger in absolute value than $nc$ times the largest one of $x$, so the powers tend to $0$. But the $n$ by $n$ matrix whose entries are all $\frac1n$ leaves the vector $(1, \dots, 1)$ as it is. And small entries are not needed: the square of $\begin{pmatrix} 0 & 1000 \\ 0 & 0 \end{pmatrix}$ is $0$.
 
 The factor $k^j$ is what can make it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
 
@@ -74,7 +76,7 @@ Let $A$ be a complex $n$ by $n$ matrix. The following are equivalent.
 If they hold and $A$ is real, then $P = \int_0^\infty e^{tA^{\mathsf T}}e^{tA}\,dt$ is a symmetric matrix with $x^{\mathsf T}Px > 0$ for all real $x \ne 0$, and $A^{\mathsf T}P + PA = -I$.
 :::
 
-The constant $C$ is the price for the beginning. In our machine it must be more than $3$.
+The constant $C$ is the price for the beginning. In our machine it must be more than $3$, if one measures with the usual length.
 
 The last sentence of the theorem looks like an appendix. It is the best part.
 
@@ -114,7 +116,7 @@ $$\begin{aligned} &2xx' + 10x'y + 10xy' + 102yy' \\ &= -2x^2 + 20xy - 10xy + 100
 So $V$ has the slope $-(x^2 + y^2)$.
 :::
 
-[The curves on which $V$ has a constant positive value are ellipses][^ellipse]. Every solution other than $0$, followed through all times before and after, crosses each of them once, from the outside to the inside. The circles around $0$ are crossed outwards too. *It never got worse. We had the wrong ruler.*
+[The curves on which $V$ has a constant positive value are ellipses][^ellipse]. Every solution other than $0$, followed through all times before and after, crosses each of them once, from the outside to the inside. Circles around $0$ are crossed outwards too by some solutions, such as the one from $(0, 1)$. *It never got worse. We had the wrong ruler.*
 
 [^ellipse]: ![ellipse]
   The solution that begins in $(0, 1)$, the circle through this point, and the ellipse through it on which $V$ is constant. The solution goes inside the circle for a very short moment, too short to be seen here, and then far outside, before it comes back. For $t > 0$ it is always inside the ellipse.

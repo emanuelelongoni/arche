@@ -9,6 +9,8 @@ Selected by Opus 5.6 on 28 December 2026. Several readings and pages quoted a th
 | A swing can be pumped with half its period, and not with most other periods | `ana.ode.pumping` | ana-ode |
 | Steady temperatures on a ring | `ana.ode.ring` | ana-ode |
 | The series of the logarithm, also at the end of its interval | `ana.series.logarithm` | ana-series |
+| The exponential series is the power e^x for every real x | `ana.series.exponential-power` | ana-series |
+| An ordered field with infinitely large elements in which every Cauchy sequence converges | `ana.line.false-cauchy-enough` | ana-line |
 | The least bound for the sums of sines with the weights 1, 1/2, 1/3, … | `ana.fourier-pointwise.first-arch` | ana-fourier-pointwise |
 | The length of a unit circle in its own norm lies between 6 and 8 (Gołąb) | `ana.near.own-circle`, with the problem `x.ana.near.between-six-and-eight` | ana-near |
 | A vertex of odd degree is connected with another one | `comb.walks.odd-partner` | comb-walks |

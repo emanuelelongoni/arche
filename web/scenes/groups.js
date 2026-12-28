@@ -106,6 +106,30 @@ export const back = (bend, m) => {
   const [a, b] = [m[0][2], m[1][2]];
   return [[t[0][0], t[0][1], -t[0][0] * a - t[0][1] * b], [t[1][0], t[1][1], -t[1][0] * a - t[1][1] * b], [0, 0, 1]];
 };
+// The same moves once more, without rounding: tables of whole numbers and of m = 4cos²(π/n), which solves an equation with whole
+// coefficients. They are products of two of the three reflections s(e_j) = e_j - c[i][j]·e_i, where c[i][j]·c[j][i] is 0, 1 or m.
+// Different moves have different tables (Tits), so whether a word does nothing is decided by them, and the pictures only draw it.
+/** m to the power d, by the lower powers; d is the length. */
+const POWER = { 4: [2], 5: [-1, 3], 6: [3], 7: [1, -6, 5] };
+const exact = (n, of) => {
+  const top = POWER[n].map(of);
+  const d = top.length;
+  const num = (...a) => Array.from({ length: d }, (_, i) => of(a[i] ?? 0));
+  const m = d > 1 ? num(0, 1) : num(POWER[n][0]);
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  const mul = (a, b) => {
+    const c = Array(2 * d - 1).fill(of(0));
+    a.forEach((v, i) => b.forEach((w, j) => (c[i + j] += v * w)));
+    for (let k = 2 * d - 2; k >= d; k--) top.forEach((w, i) => (c[k - d + i] += c[k] * w));
+    return c.slice(0, d);
+  };
+  const times = (A, B) => A.map((r) => [0, 1, 2].map((j) => add(add(mul(r[0], B[0][j]), mul(r[1], B[1][j])), mul(r[2], B[2][j]))));
+  const unit = [0, 1, 2].map((i) => [0, 1, 2].map((j) => num(i === j ? 1 : 0)));
+  // The reflections 0 and 1 commute, 1 and 2 make a move of three, 0 and 2 a move of n.
+  const c = [[num(2), num(0), num(-1)], [num(0), num(2), num(-1)], [m.map((v) => -v), num(-1), num(2)]];
+  const flip = (i) => unit.map((r, k) => (k === i ? r.map((v, j) => add(v, c[i][j].map((w) => -w))) : r));
+  return { times, unit, x: times(flip(0), flip(1)), y: times(flip(1), flip(2)) };
+};
 const REACH = { 4: 24, 5: 24, 6: 24, 7: 19 };
 const tilings = {};
 /** The tiles that at most REACH[n] letters reach, a letter being x, y or y backwards. One tile has the corners A, C, D; y turns about A, and x about the middle of CD. */
@@ -119,21 +143,32 @@ export const tiling = (n) =>
     const part = (letter, t) => (letter === "y" ? round((t * TAU) / 3) : product(product(shift(bend, near), round(t * Math.PI)), shift(bend, -near)));
     const at = (d, a) => product(round(a), shift(bend, d)).map((r) => r[2]);
     const [x, y] = [part("x", 1), part("y", 1)];
-    const name = (m) => m.map((r) => r.map((v) => Math.round(v * 1e4) + 0)).join();
-    const list = [{ m: UNIT, far: 0 }];
-    const seen = new Set([name(UNIT)]);
+    // So few letters make small whole numbers. Words can be of any length, and are made with numbers of any length.
+    const own = exact(n, Number);
+    const steps = [[x, own.x], [y, own.y], [product(y, y), own.times(own.y, own.y)]];
+    const list = [{ m: UNIT, e: own.unit, far: 0 }];
+    const seen = new Map([[String(own.unit), UNIT]]);
     for (const t of list) {
       if (t.far === REACH[n]) break;
-      for (const s of [x, y, product(y, y)]) {
+      for (const [s, e] of steps) {
+        const next = own.times(t.e, e);
+        const k = String(next);
+        if (seen.has(k)) continue;
         const m = product(t.m, s);
-        const k = name(m);
-        if (!seen.has(k)) seen.add(k), list.push({ m, far: t.far + 1 });
+        seen.set(k, m);
+        list.push({ m, e: next, far: t.far + 1 });
       }
     }
-    return { bend, part, x, y, list, corners: [at(0, 0), at(far, sixty), at(far, -sixty)], middle: at(near * 0.55, 0) };
+    return { bend, part, x, y, list, seen, long: exact(n, BigInt), corners: [at(0, 0), at(far, sixty), at(far, -sixty)], middle: at(near * 0.55, 0) };
   })());
-/** Whether a move is the one that does nothing. */
-export const nothing = (m) => m.every((r, i) => r.every((v, j) => Math.abs(v - (i === j)) < 1e-4));
+/** One letter more: the exact table of the word, and the move that is drawn. Where a tile of the list is met, it is taken from there, so that errors of rounding do not add up. */
+export const further = (n, { code, m }, letter) => {
+  const T = tiling(n);
+  const next = T.long.times(code ?? T.long.unit, T.long[letter]);
+  return { code: next, m: T.seen.get(String(next)) ?? product(m, T[letter]) };
+};
+/** Whether a word does nothing, by its exact table. */
+export const nothing = (n, code) => !code || String(code) === String(tiling(n).long.unit);
 /** As moves of four things: x exchanges two, and x and then y moves all four round. */
 export const LETTERS = { x: [1, 0, 2, 3], y: [2, 1, 3, 0] };
 /** A shortest word for each of the four moves at the foot. */
@@ -214,7 +249,7 @@ export default {
   setup() {
     const o = this;
     Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: [], auto: null, long: 850, last: MOVES.two.map((_, i) => i) });
-    Object.assign(o, { n: 4, word: [], way: [UNIT], queue: [], step: null, rows: FIFTEEN.map((q) => [q.list[0], q.list[0]]) });
+    Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null, rows: FIFTEEN.map((q) => [q.list[0], q.list[0]]) });
     o.old = o.g;
     o.make = (key) => {
       const now = performance.now();
@@ -225,7 +260,11 @@ export default {
       }
       o.long = 850 / (1 + o.waiting.length);
       Object.assign(o, { old: o.g, g: times(MOVES[key], o.g), move: MOVES[key], last: MOVES[key], turn: spin(MOVES[key]), t0: now, key });
-      if (o.seen === 7) o.queue.push(...WORDS[key]);
+      // The four moves are words in the group of 24. In the other groups the same words would do something else, so they lead back.
+      if (o.seen === 7) {
+        if (o.n !== 4) Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null });
+        o.queue.push(...WORDS[key]);
+      }
       const k = KEYS.indexOf(key);
       o.rows = o.rows.map(([, c], i) => [c, times(i === OURS ? MOVES[key] : FIFTEEN[i].by[k], c)]);
     };
@@ -236,7 +275,7 @@ export default {
       const wish = b.dataset.do;
       if (wish === "x" || wish === "y") o.queue.push(wish);
       const n = +/^n([4-7])$/.exec(wish)?.[1];
-      if (n || wish === "clear") Object.assign(o, { n: n || o.n, word: [], way: [UNIT], queue: [], step: null });
+      if (n || wish === "clear") Object.assign(o, { n: n || o.n, word: [], way: [UNIT], code: null, queue: [], step: null });
       if (!MOVES[wish]) return;
       used.groups = true;
       o.make(wish);
@@ -269,7 +308,7 @@ export default {
     const here = Math.round(p);
     if (here !== o.seen && Math.abs(p - here) < 0.06) {
       o.seen = here;
-      if (!still && here < 11) o.auto = KEYS[here % 4];
+      if (!still && here < 11 && (here !== 7 || o.n === 4)) o.auto = KEYS[here % 4];
     }
     // It comes after the moves of the reader.
     if (o.auto && !o.move) {
@@ -672,14 +711,15 @@ const solid = (pen, b, sums) => {
 /** The tiles of the group of words, seen from the one where the word has led. */
 const words = (pen, b, ms) => {
   const { g, o } = pen;
-  const { bend, part, x, y, list, corners, middle } = tiling(o.n);
+  const { bend, part, list, corners, middle } = tiling(o.n);
   // One letter after another, and faster the more are waiting.
   if (!o.step && o.queue.length) o.step = { letter: o.queue.shift(), t0: ms, long: still ? 1 : 620 / (1 + o.queue.length * 0.4) };
   let s = o.step ? ease(clamp((ms - o.step.t0) / o.step.long)) : 0;
   if (s === 1) {
     o.word.push(o.step.letter);
-    o.way.push(product(o.way.at(-1), o.step.letter === "x" ? x : y));
-    Object.assign(o, { step: null });
+    const { code, m } = further(o.n, { code: o.code, m: o.way.at(-1) }, o.step.letter);
+    o.way.push(m);
+    Object.assign(o, { code, step: null });
     s = 0;
   }
   const small = pen.narrow;
@@ -758,7 +798,7 @@ const words = (pen, b, ms) => {
   disc(g, ...me, Math.max(4, Math.min(R * 0.035, zoom * 0.14)), INK);
   g.restore();
   const word = o.word.join("");
-  const over = word && nothing(o.way.at(-1));
+  const over = word && nothing(o.n, o.code);
   const most = small ? 18 : 26;
   label(g, word ? (word.length > most ? "…" : "") + word.slice(-most) : "the empty word", b.x + b.w / 2, cy + R + f * 1.9, f * 1.5, over ? RED : INK, 600);
   const reached = list.length;

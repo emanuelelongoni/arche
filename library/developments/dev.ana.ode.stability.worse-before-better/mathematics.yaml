@@ -51,13 +51,16 @@
     g < 0 no quadratic form that is positive for every vector other than 0 falls along every solution other than 0. For g = 0 the integral is infinite for
     every solution with y(0) not 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter3/Ruler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter3.Ruler.certificate
+    scope: "For all real c and g, solutions on the real line satisfy the claimed positivity, derivative and integrable tail formula when g is positive. For negative g a single growing solution defeats every positive definite quadratic form. For zero g and nonzero initial y the integral diverges from any starting time."
 - id: m7
   place: What the tool "ruler" says of the machine that is nearly linear
-  claim: Let c >= 0 and g > 0. For the law x' = -x + cy + x^2, y' = -gy there is a function p from the real numbers to the real numbers with p(0) = 1 such
-    that a solution with the start (x, y) tends to (0, 0) if x < p(y), tends to (1, 0) if x = p(y), and has an x that passes every bound in a finite time
-    if x > p(y).
+  claim: Let c >= 0 and g > 0. For the law x' = -x + cy + x^2, y' = -gy there is a function p on the real numbers whose values are real numbers or
+    minus infinity, with p(0) = 1, such that the following holds. If p(y) is a real number, a solution with the start (x, y) tends to (0, 0) if
+    x < p(y), tends to (1, 0) if x = p(y), and has an x that passes every bound in a finite time if x > p(y). If p(y) is minus infinity, every
+    solution with the start (x, y) has an x that passes every bound in a finite time. This occurs, for example for c = 2, g = 1/16 and y = 1.
   lean:
     scope: To be written.
     status: open

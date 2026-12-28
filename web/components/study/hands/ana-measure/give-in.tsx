@@ -41,7 +41,7 @@ export default function GiveIn() {
           <p>
             <i>n</i> = <Scrub value={n} min={1} max={60} px={8} label="The number n" on={(v) => set((s) => ({ ...s, n: v }))} />, <i>c</i> = <Scrub value={c} min={0.5} max={1} step={0.05} label="The factor c" show={(v) => num(v)} on={(v) => set((s) => ({ ...s, c: Math.round(v * 20) / 20 }))} />
           </p>
-          <p className="big">{whole ? "Grown over everywhere." : none ? "Grown over nowhere." : `Grown over from ${num(from, 3)} on.`}</p>
+          <p className="big">{whole ? "Grown over everywhere." : none ? (g === 1 ? "Grown over only at 1." : "Grown over nowhere.") : g === 1 ? `Grown over where x ≥ ${num(from, 3)}.` : `Grown over where x > ${num(from, 4)}.`}</p>
           <p>
             So the area of f<sub>n</sub>, which is {dec(f.area(n), 3)}, is at least {dec(got, 3)}.{" "}
             {g === 0

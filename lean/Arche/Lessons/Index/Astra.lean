@@ -110,6 +110,7 @@ import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Table
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave
 import Arche.Lessons.Astra.ClaimsDevAlgClosurePolInvAReasonForEveryNo1.Windows
 import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome1.Six
+import Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyRiemannSquareEveryPoint1.Steps
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Additive
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Baire
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Ruler
@@ -132,6 +133,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Bench
 import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Segments
 import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Steps
 import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder
+import Arche.Lessons.Astra.ClaimsDevAnaIntegralGaussianUnderTheBell1.Stairs
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer
@@ -141,7 +143,11 @@ import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Free
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Gap
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Intervals
+import Arche.Lessons.Astra.ClaimsDevAnaLineariseAntiderivativesTwoAltimeters1.Roads
 import Arche.Lessons.Astra.ClaimsDevAnaLineariseDerivativeStepThatVanished1.Inverse
+import Arche.Lessons.Astra.ClaimsDevAnaLinearisePartialsFogOnTheMountain1.Errors
+import Arche.Lessons.Astra.ClaimsDevAnaLineariseSymmetricFourCorners1.Polynomial
+import Arche.Lessons.Astra.ClaimsDevAnaLineariseSymmetricFourCorners1.Roads
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Blocks
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Gamma
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Roofs
@@ -152,6 +158,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Knob
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Loss
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Missing
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Roof
+import Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock3.Classification
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins1.Die
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins1.Falling
@@ -162,6 +169,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Convergence
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Measurable
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Throws
 import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Values
+import Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins3.Sets
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Door
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Merge
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Rate
@@ -171,6 +179,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution2.L
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution2.Push
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution2.Sequence
 import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution2.Third
+import Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution3.Swing
 import Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce1.Components
 import Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce1.Nothing
 import Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce1.Periods
@@ -197,6 +206,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Both
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes
+import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter3.Ruler
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds
@@ -381,6 +391,10 @@ import Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1.ThreeS
 import Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.Candidate
 import Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.NextPrime
 import Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.Solvable
+import Arche.Lessons.Astra.ClaimsDevPhysObserversFreeFallBelowDecks1.Flight
+import Arche.Lessons.Astra.ClaimsDevPhysObserversFreeFallBelowDecks1.Remainder
+import Arche.Lessons.Astra.ClaimsDevPhysObserversOneConstantKeysOnAString1.Products
+import Arche.Lessons.Astra.ClaimsDevPhysObserversScaleFreeFilmWithoutAClock1.Ratios
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Cut
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Five
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Fractions

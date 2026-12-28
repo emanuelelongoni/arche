@@ -109,6 +109,7 @@ lemma increments {Y : ℕ → Ω → ℝ} {ω : Ω} {l : ℝ}
   field_simp
   ring
 
+omit [IsProbabilityMeasure P] in
 lemma tail_infinite {Y : Ω → ℝ} (hm : Measurable Y)
     (h : (∫⁻ ω, ENNReal.ofReal |Y ω| ∂P) = ∞) :
     ∑' n : ℕ, P {ω | (n:ℝ) ≤ |Y ω|} = ∞ := by
@@ -117,7 +118,7 @@ lemma tail_infinite {Y : Ω → ℝ} (hm : Measurable Y)
   let f := fun n => (s n).indicator (fun _ => (1:ℝ≥0∞))
   have le (ω) : ENNReal.ofReal |Y ω| ≤ ∑' n, f n ω := by
     let m := ⌊|Y ω|⌋₊
-    apply le_trans _ (ENNReal.sum_le_tsum (Finset.range (m+1)) (f := fun n => f n ω))
+    apply le_trans _ (sum_le_tsum (Finset.range (m+1)) (f := fun n => f n ω))
     have e (i) (hi : i ∈ Finset.range (m+1)) : f i ω = 1 := by
       have hm' : i ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
       exact indicator_of_mem ((Nat.le_floor_iff (abs_nonneg _)).mp hm' : ω ∈ s i) _
@@ -143,3 +144,19 @@ theorem infinite_mean {Y : ℕ → Ω → ℝ} (hm : ∀ i, Measurable (Y i))
   change (i:ℝ) ≤ |Y i ω| at hx
   rw [abs_div,abs_of_pos (by positivity : 0 < (i:ℝ)+1),div_lt_iff₀ (by positivity)] at h2
   linarith [show (1:ℝ) ≤ i by exact_mod_cast h1]
+#check summable_condensed_iff_of_eventually_nonneg
+#check Summable.of_nonneg_of_le
+#check Summable.of_nonneg_of_le_eventually
+#check Summable.of_eventuallyLE
+#check summable_nat_add_iff
+#check Frequently.comp_tendsto
+#check frequently_atTop
+#check Real.tendsto_log_div_atTop
+#check tendsto_log_div_atTop
+#check TendstoInMeasure
+#check tendstoInMeasure_iff_measureReal_norm
+#check tendstoInMeasure_iff_measureReal_dist
+#check MeasureTheory.measureReal_biUnion_finset_le
+#check measureReal_mono
+#check memLp_finsetSum
+#check integral_finsetSum

@@ -166,12 +166,16 @@ private lemma meas (n : ℕ) : Measurable (fun x : ℝ => digit x n) := by
   have h (i : ℕ) : Measurable (fun x : ℝ => remainder x i) := by
     induction i with
     | zero => exact measurable_id
-    | succ i ih => exact ih.inv.sub ih.inv.nat_floor.natCast
+    | succ i ih => exact ih.inv.sub ((measurable_of_countable (fun n : ℕ => (n:ℝ))).comp ih.inv.nat_floor)
   exact (h n).inv.nat_floor
 
 private lemma meas_cyl (a : ℕ → ℕ) (n : ℕ) : MeasurableSet (cylinder a n) :=
-  measurableSet_Ioo.inter (measurableSet_setOf_forall fun i =>
-    measurableSet_setOf_forall fun _ => (meas i) (measurableSet_singleton (a i)))
+  by
+    unfold cylinder
+    apply measurableSet_Ioo.inter
+    simp only [Set.setOf_forall]
+    exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
+      (meas i) (measurableSet_singleton (a i))
 
 private lemma fin {s : Set ℝ} (h : s ⊆ Ioo 0 1) : volume s ≠ ∞ :=
   measure_ne_top_of_subset h (by simp [volume_Ioo])
@@ -196,7 +200,7 @@ private lemma drop (c n : ℕ) (hc : 0 < c) :
     intro h
     obtain ⟨w,hw⟩ := mem_iUnion.mp h
     refine ⟨hw.1,fun i hi => ?_⟩
-    rw [hw.2 i hi,seq,dif_pos hi]
+    rw [hw.2 i hi,seq,dite_eq_left hi]
     exact Finset.mem_Ico.mp (w ⟨i,hi⟩).property
   have dis : Pairwise (fun w u => Disjoint (C w) (C u)) := by
     intro w u h
@@ -225,10 +229,72 @@ private lemma drop (c n : ℕ) (hc : 0 < c) :
   have hd : MeasurableSet (D w) := (cm w).inter ((meas n) measurableSet_Ici)
   rw [measureReal_sdiff (show D w ⊆ C w from fun _ h => h.1) hd (cf w)]
   have pos (i) (hi : i < n) : 0 < seq w i := by
-    rw [seq,dif_pos hi]
+    rw [seq,dite_eq_left hi]
     exact (Finset.mem_Ico.mp (w ⟨i,hi⟩).property).1
   have h := next_quotient (seq w) n k pos (Nat.mul_pos hc (Nat.succ_pos _))
   have le : 1/(k:ℝ)*volume.real (C w) ≤ volume.real (D w) := (le_div_iff₀ h.1).mp h.2.1
   unfold k at le
   push_cast at le
   linarith
+
+/-- If the surviving set had positive length, its losses would dominate
+a positive multiple of the harmonic series. -/
+private lemma null (c : ℕ) (hc : 0 < c) : volume (⋂ n, small c n) = 0 := by
+  let A := ⋂ n, small c n
+  let u := fun n => volume.real (small c n)
+  have f (n) : volume (small c n) ≠ ∞ := fin (fun _ h => h.1)
+  have lower (n) : volume.real A ≤ u n :=
+    measureReal_mono (iInter_subset (small c) n) (f n)
+  apply (measureReal_eq_zero_iff (measure_ne_top_of_subset (iInter_subset (small c) 0) (f 0))).mp
+  change volume.real A = 0
+  by_contra nz
+  have pos := lt_of_le_of_ne (measureReal_nonneg (μ := volume) (s := A)) nz.symm
+  have cp : (0:ℝ) < c := by exact_mod_cast hc
+  let d := volume.real A / c
+  have dp : 0 < d := div_pos pos cp
+  have step (n : ℕ) : d*(1/(n+1:ℝ)) ≤ u n - u (n+1) := by
+    have h : u (n+1) ≤ (1-1/((c:ℝ)*(n+1))) * u n := drop c n hc
+    calc
+      _ = 1/((c:ℝ)*(n+1)) * volume.real A := by unfold d; ring
+      _ ≤ 1/((c:ℝ)*(n+1)) * u n := by gcongr; exact lower n
+      _ ≤ _ := by linarith
+  obtain ⟨N,hN⟩ := (tendsto_sum_range_one_div_nat_succ_atTop.eventually
+    (eventually_gt_atTop (u 0 / d))).exists
+  have h := Finset.sum_le_sum (s := Finset.range N) (fun i _ => step i)
+  rw [← Finset.mul_sum,Finset.sum_range_sub'] at h
+  nlinarith [(div_lt_iff₀ dp).mp hN,lower N]
+
+private lemma positive {x : ℝ} (hx : x ∈ Ioo (0:ℝ) 1) (irr : Irrational x) (n : ℕ) :
+    0 < digit x n := by
+  have h (i : ℕ) : Irrational (remainder x i) := by
+    induction i with
+    | zero => exact irr
+    | succ i ih => exact ih.inv.sub_natCast _
+  have hp := (rem_mem hx n).1.lt_of_ne (h n).ne_zero.symm
+  exact Nat.floor_pos.mpr ((one_lt_inv₀ hp).mpr (rem_mem hx n).2).le
+
+def average (x : ℝ) (n : ℕ) : ℝ :=
+  (∑ i ∈ Finset.range n, (digit x i : ℝ)) / n
+
+theorem quotients_no_bound :
+    ∀ᵐ x ∂volume.restrict (Ioo (0:ℝ) 1), ∀ B : ℝ, ∃ n : ℕ, 0 < n ∧ B < average x n := by
+  have ir : ∀ᵐ x : ℝ ∂volume, Irrational x := by
+    have h := (Set.countable_range (fun q : ℚ => (q:ℝ))).measure_zero (μ := volume)
+    exact compl_mem_ae_iff.mpr h
+  have escape : ∀ᵐ x : ℝ ∂volume, ∀ c : ℕ, x ∉ ⋂ n, small (c+1) n :=
+    ae_all_iff.mpr fun c => compl_mem_ae_iff.mpr (null _ (by omega))
+  apply (ae_restrict_iff' measurableSet_Ioo).mpr
+  filter_upwards [ir,escape] with x irr ex hx B
+  obtain ⟨c,hc⟩ := exists_nat_gt B
+  have big : ∃ i, (c+1)*(i+1) ≤ digit x i := by
+    by_contra! h
+    exact ex c (mem_iInter.mpr fun n => ⟨hx,fun i _ => ⟨positive hx irr i,h i⟩⟩)
+  obtain ⟨i,hi⟩ := big
+  refine ⟨i+1,by omega,?_⟩
+  apply lt_of_lt_of_le (show B < ((c+1:ℕ):ℝ) by push_cast; linarith)
+  rw [average,le_div_iff₀ (by positivity)]
+  exact (show ((c+1:ℕ):ℝ)*((i+1:ℕ):ℝ) ≤ digit x i by exact_mod_cast hi).trans
+    (Finset.single_le_sum (f := fun j => (digit x j:ℝ)) (fun _ _ => by positivity)
+      (Finset.mem_range.mpr (by omega)))
+
+end Arche.Lessons.Astra.ClaimsAveragesSettle1.Quotients

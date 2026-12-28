@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'At every single point'
+  ask: 'At every point the sums $S_Nw(x)$ tend to the saw. Why may their highest values still stay too high?'
+  say: 'The highest value is taken at another point for each $N$. For a fixed point one only knows that the sums are close to
+    the saw from some $N$ on, and this $N$ depends on the point. At the jump itself they tend to the middle between
+    the two sides.'
+- part: 'A picture that stands still'
+  ask: 'How does one see the excess beside the jump? What happens to it as $N$ grows?'
+  say: 'One magnifies the neighbourhood of the jump $2N$ times. Then the picture hardly changes any more. At $\frac1{2N}$ the
+    sum is an area made of $N$ rectangles, and it tends to $\frac1\pi\int_0^\pi\frac{\sin u}u\,du \approx 0.5895$. The
+    excess is pushed together into a narrower and narrower strip.'
+- part: 'Why not higher?'
+  ask: 'Why is the sum $S_Nw$ never above the first piece of the area under $D_N$?'
+  say: 'Between $0$ and $\frac12$ the weight $D_N$ changes its sign at $\frac k{2N + 1}$ for $k = 1, \dots, N$, and each
+    piece of area is at most as large as the one before. So one takes away first, and then gives back at most as much.'
+- part: 'Every jump'
+  ask: 'A function has one jump in each period, and a continuous slope up to both sides of it. Why does the saw settle the
+    question for it?'
+  say: 'Take away a multiple of the saw that has the same jump. With the right value at the jump, what is left is
+    continuous. It has a continuous slope between the jumps, so its sums tend to it uniformly. So all of the excess, about nine hundredths of the height of the
+    jump, comes from the saw. The averages $\sigma_N$ of the saw stay between $-\frac12$ and $\frac12$, because
+    their weight is never negative and has the total $1$. And the averages of the continuous rest tend to it uniformly. So
+    with averages no fixed excess stays beside the jump.'
+- part: 'Only up, or only down'
+  ask: 'The integral of $|D_N|$ grows without end. A function only rises near a point. Why do its sums still converge there,
+    to the middle between the two sides?'
+  say: 'Such a function can be reached uniformly by functions that rise in steps, and each step feels only the integral of $D_N$ over an interval in $[0, \frac12]$.
+    This lies between $-1$ and $1$. So the total height of the steps counts, not their number. The same holds for
+    functions of bounded variation, which are put together from functions that only rise.'

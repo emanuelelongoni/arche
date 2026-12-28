@@ -205,23 +205,25 @@ readings:
   - id: how-many-patterns-fill-plane
     question: How many patterns can fill the plane?
     role: spine
+    exists: dev.grp.crystal.seventeen.footprints
     answer: >-
-      Seventeen, if patterns with isomorphic groups count as one. The library proves a part of this. Without mirrors and glides there are five groups. Every other one contains one of the five as a half. And if nothing is left beside the shifts but one reflection, there are three. The remaining nine are quoted.
+      Seventeen, if patterns with isomorphic groups count as one. Without mirrors and glides there are five groups. If nothing is left beside the shifts but one reflection, there are three. With turns and reflections there are nine: put the origin into a centre of the largest order, and a motion that turns the plane over can send it to at most four places, up to shifts.
     opening: >-
       Footprints in the snow go left, right, left, right. Beside this row lie many others, each a copy of the first pushed straight sideways. Each step carries the left foot to the right one by a reflection followed by a shift along the row. Still there is no line in which the picture is its own mirror image. How can a pattern use a reflection and have no mirror? And how many ways are there to combine shifts, turns, mirrors and glides?
     able:
       - find the shifts, the turns, the mirrors and the glides of a pattern
       - tell the three groups with one reflection apart by their glides and mirrors
-      - say what is proved here of the number seventeen and what is quoted
+      - find out where a motion can send a centre, and count the cases
+      - name the kind of a pattern from its centres and mirrors
     needs:
       rotations/where-are-the-centres: The patterns that do not turn the plane over.
       complements/section: When a quotient of a group sits inside the group.
       complements/twist: The five groups are semidirect products of the shifts with a cyclic group.
       rotations/must-pattern-repeat: Crystallographic groups, their shifts and their linear parts.
       plane-motions/which-figures-have-which-groups: Glides.
-    atoms: [grp.crystal.rotations-and-one-reflection, grp.centres.turning-half, grp.crystal.seventeen]
+    atoms: [grp.crystal.affine, grp.crystal.rotations-and-one-reflection, grp.crystal.rotations-and-mirrors, grp.crystal.seventeen, grp.crystal.folding, grp.crystal.finitely-many]
     shows:
-      proofs: [grp.centres.turning-half.proof, grp.crystal.rotations-and-one-reflection.proof]
+      proofs: [grp.crystal.rotations-and-one-reflection.proof, grp.crystal.rotations-and-mirrors.proof]
       refutes: [grp.centres.false-point-group-inside]
     leaves:
       grp.zoo.circle-exponential-isomorphism: The circle as numbers modulo one. It belongs to cyclic groups.
@@ -238,7 +240,6 @@ readings:
       cocycle/what-section-fail-by: The footprints show that a quotient need not sit inside the group.
 
     note: >-
-      The page must keep apart what is proved and what is quoted. Say it at the start and at the end. The table of the seventeen groups is quoted from the literature. Eight of them are proved in the library. This page proves the three with one reflection, and of the five without reflections it shows how a shortest shift and its image make a basis. The wrong turn is that every pattern group contains its
-      point group, as it is true for turns. The footprints refute it. The square of each element that turns the plane over is a shift along the row by twice an odd number of steps, so never the identity. Introduce the words point group and linear part again in a line. Of the long proof show only the part on one reflection. The
-      reflection acts on the shifts in one of two ways, and in the first it can be lifted with order two or not. Picture: three small patterns with only their mirrors drawn. The glides are left to the closing problem. Close
-      with x.grp.centres.hidden-glides.
+      All seventeen kinds are proved. The wrong turn is that every pattern group contains its point group, as it is true for turns. The footprints refute it. The square of each element that turns the plane over is a shift along the row by twice an odd number of steps, so never the identity. The
+      reflection acts on the shifts in one of two ways, and in the first it can be lifted with order two or not. With turns and reflections one idea carries every case: the image of a full centre is a full centre. The case of thirds is an exercise, that of halves a table. Close
+      with x.grp.centres.hidden-glides and x.grp.crystal.thirteen.

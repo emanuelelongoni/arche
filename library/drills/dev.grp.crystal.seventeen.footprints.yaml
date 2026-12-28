@@ -1,0 +1,223 @@
+owner: dev.grp.crystal.seventeen.footprints
+piles:
+- name: kinds
+  title: One kind or two
+  show: 2
+  place: after the pause on bricks
+  note: '*Look for something that a change of coordinates cannot alter.* Lengths and angles are no help. The number of parts is, and so is a mirror.'
+  items:
+  - id: dev.grp.crystal.seventeen.footprints/what-survives
+    marks: {purpose: same-kind, capability: recognise, about: [grp.crystal.affine], needs: [], world: plane, load: 2,
+      belief: Two patterns of one kind look alike in lengths and angles.}
+    form: choice
+    many: true
+    question: Two patterns in the plane, each repeating in two directions, have isomorphic groups. What must they have in common?
+    options:
+    - If the first has a mirror, so has the second.
+    - If the shortest shifts of the first are $1$ cm long, so are those of the second.
+    - If the first has a centre for turns by $90°$, so has the second.
+    - If the first has two shortest shifts at a right angle, so has the second.
+    - If the first has a glide along a line that is no mirror, so has the second.
+    notes:
+    - ''
+    - What happens if one draws a pattern twice as large?
+    - ''
+    - Stretch squared paper in one direction, and let only shifts count.
+    - ''
+    answer: [0, 2, 4]
+    explanation: An isomorphism of the groups is a change of coordinates $x \mapsto Fx + c$. It carries mirrors to mirrors, glides to glides, and centres to centres of the same order. Lengths and right
+      angles need not be kept. The groups of the shifts by whole vectors and of the shifts by $(4k, l)$ are isomorphic, and in the second all shortest shifts are parallel.
+    lean:
+      status: open
+  - id: dev.grp.crystal.seventeen.footprints/parts-of-a-stretched-net
+    marks: {purpose: same-kind, capability: apply, about: [grp.crystal.affine], needs: [], world: plane, load: 2,
+      belief: Stretching a pattern in one direction keeps its kind.}
+    form: choice
+    question: The shifts of a pattern are exactly the vectors with whole coordinates, and it has the turn by $90°$ about $(0, 0)$. Every point $(x, y)$ of it is now moved to $(2x, y)$. Look at the motions that carry the new pattern
+      to itself. Which statement holds for every pattern of this sort?
+    options:
+    - They form a group isomorphic to the old one, since stretching is a change of coordinates.
+    - The new pattern has the half turn about $(0, 0)$, but its group is not isomorphic to the old one.
+    - The new pattern has shifts only.
+    notes:
+    - Is the turn by $90°$, seen after stretching, still a motion?
+    - ''
+    - Which linear maps commute with the half turn about $(0, 0)$?
+    answer: 1
+    explanation: After stretching, the half turn $x \mapsto -x$ is still the half turn. The quarter turn becomes $(x, y) \mapsto (-2y, \frac x2)$, which keeps no lengths. The new net consists of the vectors $(2k, l)$, and its shortest
+      shifts are $(0, 1)$ and $(0, -1)$. A quarter turn would carry them to other shifts of the same length, so there is no quarter turn in the new group. A group isomorphic to the old one would have one. A change of coordinates gives patterns of one kind
+      only if it makes motions of motions.
+    lean:
+      status: open
+- name: turns
+  title: Turns and a net
+  show: 2
+  place: at the end of the part on patterns that are not turned over
+  note: '*A shortest shift decides.* Whatever carries the net to itself carries a shortest shift to a shortest shift.'
+  items:
+  - id: dev.grp.crystal.seventeen.footprints/two-orders-together
+    marks: {purpose: turns-of-a-net, capability: apply, about: [grp.crystal.rotations-and-one-reflection], needs: [], world: plane, load: 2,
+      belief: The turns about different centres have nothing to do with each other.}
+    form: choice
+    question: A pattern that repeats in two directions has a centre $P$ for turns by $120°$ and a centre $Q$ for turns by $180°$. Nothing in its group turns the plane over. Which kind is it?
+    options:
+    - p2
+    - p3
+    - p6
+    - It cannot exist.
+    notes:
+    - Does p2 have a turn by $120°$?
+    - Does p3 have a turn by $180°$?
+    - ''
+    - What is the part of the two turns, one after the other?
+    answer: 2
+    explanation: The parts form a group, and it contains the turns by $120°$ and $180°$, so also the one by $180° - 120° = 60°$. A net allows no part that is a turn by a smaller angle. So $m = 6$, and without turning over there is only one kind for $m = 6$.
+    lean:
+      status: open
+  - id: dev.grp.crystal.seventeen.footprints/basis-from-a-shortest-shift
+    marks: {purpose: turns-of-a-net, capability: apply, about: [grp.crystal.rotations-and-one-reflection], needs: [], world: plane, load: 1,
+      belief: A shift and its image under a quarter turn always generate the net.}
+    form: choice
+    many: true
+    question: A pattern has the shifts by all vectors $(k, l)$ with whole numbers $k$ and $l$. Let $\rho$ be the turn by $90°$ about $0$. For which shifts $v$ do $v$ and $\rho v$ generate all shifts of the pattern?
+    options:
+    - $v = (1, 0)$
+    - $v = (1, 1)$
+    - $v = (0, -1)$
+    - $v = (2, 1)$
+    notes:
+    - ''
+    - Can $k(1, 1) + l(-1, 1)$ be $(1, 0)$?
+    - ''
+    - What is the area of the square with the sides $v$ and $\rho v$?
+    answer: [0, 2]
+    explanation: The shortest shifts are $(\pm1, 0)$ and $(0, \pm1)$, and each of them generates the net together with its image. From $(1, 1)$ and $(-1, 1)$ one gets only vectors whose coordinates have an even sum. For $(2, 1)$ and
+      $(-1, 2)$ the square has the area $5$, so only one of five shifts is reached. For instance $k(2, 1) + l(-1, 2) = (1, 0)$ would need $5k = 2$.
+    lean:
+      status: open
+- name: line
+  title: Do it twice
+  show: 2
+  place: at the end of the part on one line and no turn
+  note: '*The square tells the mirror.* A motion that turns the plane over is a reflection exactly if doing it twice moves nothing.'
+  items:
+  - id: dev.grp.crystal.seventeen.footprints/square-of-a-glide
+    marks: {purpose: mirror-or-glide, capability: apply, about: [grp.crystal.rotations-and-one-reflection], needs: [], world: plane, load: 1,
+      belief: The square of a motion that turns the plane over moves nothing.}
+    form: numbers
+    question: Let $\gamma(x, y) = (x + \frac32,\ 4 - y)$. Done twice, $\gamma$ is a shift by a vector. Which one?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 3
+    - 0
+    explanation: We get $\gamma(\gamma(x, y)) = (x + \frac32 + \frac32,\ 4 - (4 - y)) = (x + 3, y)$. So $\gamma$ is a glide. Its line is $y = 2$, and it moves the points of this line by $\frac32$.
+    lean:
+      status: open
+  - id: dev.grp.crystal.seventeen.footprints/which-has-a-mirror
+    marks: {purpose: mirror-or-glide, capability: apply, about: [grp.crystal.rotations-and-one-reflection], needs: [], world: plane, load: 3,
+      belief: A group that contains a glide with half a shift has no mirror.}
+    form: choice
+    many: true
+    question: Each of these groups is generated by the shifts named and by the glide $\gamma(x, y) = (x + \frac12, -y)$. Which of them contain a reflection?
+    options:
+    - the shifts by $(1, 0)$ and $(0, 1)$
+    - the shifts by $(\frac12, 0)$ and $(0, 1)$
+    - the shifts by $(\frac12, \frac12)$ and $(\frac12, -\frac12)$
+    - the shifts by $(1, 0)$ and $(0, 5)$
+    notes:
+    - By which vectors can one shift after $\gamma$?
+    - ''
+    - ''
+    - Does the second shift change the first coordinate?
+    answer: [1, 2]
+    explanation: The motions that turn over are $\gamma$ followed by a shift $(s, t)$ of the group. This is $(x, y) \mapsto (x + \frac12 + s,\ t - y)$, a reflection exactly if $s = -\frac12$. In the second and in the third group there is a shift
+      with this first coordinate, $(-\frac12, 0)$ and $(-\frac12, \frac12)$. In the other two all shifts have a whole first coordinate.
+    lean:
+      status: open
+- name: pin
+  title: Where the pin goes
+  show: 2
+  place: at the end of the part on the pin
+  note: '*Ask two things of the point $x$.* Is it a centre for the same turn? And is $x + \sigma x$ a shift?'
+  items:
+  - id: dev.grp.crystal.seventeen.footprints/possible-images-of-the-pin
+    marks: {purpose: where-the-pin-goes, capability: apply, about: [grp.crystal.rotations-and-mirrors], needs: [], world: plane, load: 2,
+      belief: The line of a glide can lie anywhere between the centres.}
+    form: choice
+    many: true
+    question: The group of a pattern contains the turn by $90°$ about $(0, 0)$, and its shifts are exactly the vectors with whole coordinates. It also contains a motion $\gamma$ that turns the plane over. Which points can $\gamma(0, 0)$ be?
+    options:
+    - $(3, -2)$
+    - $(\frac12, 0)$
+    - $(\frac12, \frac32)$
+    - $(\frac13, \frac13)$
+    notes:
+    - ''
+    - This point is a centre for half turns. Is it one for quarter turns?
+    - ''
+    - Is there any centre?
+    answer: [0, 2]
+    explanation: The point $\gamma(0, 0)$ must be a centre for quarter turns, too. These are the points with two whole coordinates, and the points for which both coordinates are a whole number and a half. Both sorts occur, the first in p4m and the second in p4g.
+    lean:
+      status: open
+  - id: dev.grp.crystal.seventeen.footprints/half-turns-and-a-glide
+    marks: {purpose: where-the-pin-goes, capability: apply, about: [grp.crystal.rotations-and-mirrors], needs: [], world: plane, load: 3,
+      belief: A pattern with a glide in one direction and turns has no mirror in the other.}
+    form: choice
+    question: A group is generated by the shifts by $(1, 0)$ and $(0, 1)$, the half turn about $(0, 0)$ and the glide $\gamma(x, y) = (x + \frac12, -y)$. Which mirrors does it have?
+    options:
+    - none
+    - horizontal ones only
+    - vertical ones only
+    - horizontal and vertical ones
+    notes:
+    - Do the half turn first, and then $\gamma$.
+    - Which first coordinate can a shift after $\gamma$ have?
+    - ''
+    - Is there a horizontal one?
+    answer: 2
+    explanation: The half turn and then $\gamma$ give $(x, y) \mapsto (\frac12 - x, y)$. This is the reflection in the line $x = \frac14$, so there are vertical mirrors. A motion of the group whose part is the reflection in the horizontal axis is $(x, y) \mapsto (x + \frac12
+      + k,\ l - y)$ with whole numbers $k$ and $l$. It is never a reflection. The kind is pmg.
+    lean:
+      status: open
+- name: names
+  title: Name the wallpaper
+  show: 2
+  place: after the pause on p4g
+  note: '*First the turns, then the mirrors.* The highest order leaves at most three kinds. The centres off the mirrors decide the rest.'
+  items:
+  - id: dev.grp.crystal.seventeen.footprints/name-with-thirds
+    marks: {purpose: name-the-kind, capability: recognise, about: [grp.crystal.folding, grp.crystal.rotations-and-mirrors], needs: [], world: plane, load: 2,
+      belief: Mirrors go through all centres as soon as they go through one.}
+    form: choice
+    question: A wallpaper has centres for turns by $120°$ and no other centres. It has mirrors, and some of the centres lie on no mirror. Which kind is it?
+    options:
+    - p3
+    - p3m1
+    - p31m
+    - p6m
+    notes:
+    - Does p3 have mirrors?
+    - Which centres lie on mirrors there?
+    - ''
+    - Which other centres would there be?
+    answer: 2
+    explanation: Only the kinds p3, p3m1 and p31m have thirds and no other turns, and p3 has no mirrors. In p3m1 a mirror goes through each centre. In p31m only one third of the centres lie on mirrors.
+    lean:
+      status: open
+  - id: dev.grp.crystal.seventeen.footprints/no-mirror-at-all
+    marks: {purpose: name-the-kind, capability: apply, about: [grp.crystal.seventeen, grp.crystal.folding], needs: [], world: plane, load: 3,
+      belief: A pattern without mirrors is never turned over.}
+    form: numbers
+    question: Among the seventeen kinds of patterns in the plane, count those without any mirror. How many are there, and in how many of them does some motion turn the plane over all the same?
+    rows:
+    - kinds without a mirror
+    - of these, kinds in which some motion turns the plane over
+    answer:
+    - 7
+    - 2
+    explanation: Without mirrors are p1, p2, p3, p4 and p6, in which nothing is turned over, and pg and pgg, which have glides. All other ten kinds have mirrors.
+    lean:
+      status: open

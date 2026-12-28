@@ -1,5 +1,6 @@
 import Arche.Lessons.EntirePaths.Monodromy
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
@@ -154,5 +155,57 @@ lemma Carry.trans {v : Fn} (h : Carry p f g) (k : Carry q g v) :
   · have orr : r 1 = 1 := by ext; norm_num [r]
     norm_num [H, orr]
     exact g₁
+
+/-- A regular inverse is determined by the value and the germ downstairs. -/
+lemma inverse_unique {P : Fn} (hf : ContinuousAt f a) (hg : ContinuousAt g a)
+    (an : AnalyticAt ℂ P (f a)) (reg : deriv P (f a) ≠ 0)
+    (e : f a = g a) (h : P ∘ f =ᶠ[𝓝 a] P ∘ g) : f =ᶠ[𝓝 a] g := by
+  have inv := an.hasStrictDerivAt.eventually_left_inverse reg
+  have tg : Tendsto g (𝓝 a) (𝓝 (f a)) := by rw [e]; exact hg
+  filter_upwards [hf.eventually inv, tg.eventually inv, h] with z u v eq
+  change P (f z) = P (g z) at eq
+  rw [← u, ← v, eq]
+
+/-- At each time, invert the sign locally at the chosen value of its lift.
+Continuity of the lift makes the resulting germs agree for nearby times. -/
+lemma Along.lift (h : Along γ F) (c : Continuous γ) {P : Fn} {w : I → ℂ}
+    (cw : Continuous w) (hw : ∀ t, P (w t) = F t (γ t))
+    (an : ∀ t, AnalyticAt ℂ P (w t)) (reg : ∀ t, deriv P (w t) ≠ 0) :
+    ∃ G, Along γ G ∧ (∀ t, G t (γ t) = w t) ∧ (∀ t, P ∘ G t =ᶠ[𝓝 (γ t)] F t) := by
+  let inv t := HasStrictDerivAt.localInverse P _ _ (an t).hasStrictDerivAt (reg t)
+  let G t := inv t ∘ F t
+  have val (t) : G t (γ t) = w t := by
+    change inv t (F t (γ t)) = _
+    rw [← hw t]
+    exact ((an t).hasStrictDerivAt.eventually_left_inverse (reg t)).self_of_nhds
+  have hol (t) : AnalyticAt ℂ (G t) (γ t) := by
+    have H : AnalyticAt ℂ (inv t) (P (w t)) := (an t).analyticAt_localInverse (reg t)
+    rw [hw] at H
+    exact H.comp (h.hol t)
+  have down (t) : P ∘ G t =ᶠ[𝓝 (γ t)] F t := by
+    have T : Tendsto (F t) (𝓝 (γ t)) (𝓝 (P (w t))) := by
+      rw [hw]; exact (h.hol t).continuousAt
+    exact T.eventually ((an t).hasStrictDerivAt.eventually_right_inverse (reg t))
+  refine ⟨G, ⟨hol, fun t => ?_⟩, val, down⟩
+  have l := cw.continuousAt.eventually ((an t).hasStrictDerivAt.eventually_left_inverse (reg t))
+  filter_upwards [h.near t, l, c.continuousAt.eventually (hol t).eventually_analyticAt,
+    c.continuousAt.eventually (down t).eventuallyEq_nhds] with s e el hs eq
+  apply inverse_unique (P := P) (hol s).continuousAt hs.continuousAt
+  · rw [val]; exact an _
+  · rw [val]; exact reg _
+  · rw [val]
+    change w s = inv t (F t (γ s))
+    rw [← e.eq_of_nhds, ← hw]
+    exact el.symm
+  · exact ((down s).trans e).trans eq.symm
+
+lemma power_regular {m : ℕ} (hm : m ≠ 0) {z : ℂ} (hz : z ≠ 0) :
+    deriv (fun w : ℂ => w ^ m) z ≠ 0 := by
+  rw [deriv_pow_field]
+  exact mul_ne_zero (Nat.cast_ne_zero.mpr hm) (pow_ne_zero _ hz)
+
+lemma exp_regular (z : ℂ) : deriv Complex.exp z ≠ 0 := by
+  rw [(Complex.hasDerivAt_exp z).deriv]
+  exact Complex.exp_ne_zero z
 
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain2.Shared

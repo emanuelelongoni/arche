@@ -148,3 +148,68 @@ lemma bottom (ind : iIndepSet H P) (meas : ∀ i, MeasurableSet (H i))
   filter_upwards [bc E _ sm h] with ω hw
   filter_upwards [hw,fit] with m hm hfit
   exact (found hm).trans (increasing H ω hfit)
+
+private lemma log_horizon (k m : ℕ) :
+    logb 2 (horizon k m : ℝ) = (k+1:ℝ)*m := by
+  unfold horizon
+  push_cast
+  rw [logb_pow, logb_self_eq_one (by norm_num)]
+  push_cast
+  ring
+
+private lemma squeeze (D R k m ε : ℝ) (he : 0 < ε) (hk : 3/ε < k)
+    (hm : k+2 ≤ m) (d₁ : (k+1)*m ≤ D) (d₂ : D ≤ (k+1)*(m+1))
+    (r₁ : k*m ≤ R) (r₂ : R ≤ (k+2)*(m+1)) :
+    dist (R/D) 1 < ε := by
+  have kp := (show (0:ℝ) < 3/ε by positivity).trans hk
+  have mp : 0 < m := by linarith
+  have dp : 0 < D := lt_of_lt_of_le (by positivity) d₁
+  have e : 3*m < ε*D := by
+    calc
+      _ < k*ε*m := mul_lt_mul_of_pos_right ((div_lt_iff₀ he).mp hk) mp
+      _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_left d₁ he.le,mul_pos he mp]
+  rw [Real.dist_eq,abs_lt]
+  constructor
+  · rw [lt_sub_iff_add_lt, lt_div_iff₀ dp]
+    linarith
+  · rw [sub_lt_iff_lt_add, div_lt_iff₀ dp]
+    linarith
+
+/-- Almost sure asymptotic length of the longest contiguous run of heads. -/
+theorem certificate (ind : iIndepSet H P) (meas : ∀ i, MeasurableSet (H i))
+    (fair : ∀ i, P.real (H i) = 1/2) :
+    ∀ᵐ ω ∂P, Tendsto (fun n : ℕ => (run H ω n : ℝ) / logb 2 n) atTop (𝓝 1) := by
+  have all : ∀ᵐ ω ∂P, ∀ k : ℕ, ∀ᶠ m in atTop,
+      k*m ≤ run H ω (horizon k m) ∧ run H ω (horizon k m) ≤ (k+2)*m := by
+    refine ae_all_iff.mpr fun k => ?_
+    filter_upwards [bottom ind meas fair k,upper ind fair k] with ω l h using l.and h
+  filter_upwards [all] with ω h
+  apply Metric.tendsto_nhds.mpr
+  intro ε he
+  obtain ⟨k,hk⟩ := exists_nat_gt (3/ε)
+  obtain ⟨M,hM⟩ := eventually_atTop.1 (h k)
+  let b : ℕ := 2^(k+1)
+  have hb : 1 < b := Nat.one_lt_pow (by omega) (by norm_num)
+  filter_upwards [eventually_ge_atTop (b^(M+k+2))] with n hn
+  let m := Nat.log b n
+  have large : M+k+2 ≤ m := Nat.le_log_of_pow_le hb hn
+  have hn' : 0 < n := lt_of_lt_of_le (by positivity) hn
+  have low : horizon k m ≤ n := by
+    rw [horizon,pow_mul]
+    exact Nat.pow_log_le_self b hn'.ne'
+  have high : n ≤ horizon k (m+1) := by
+    rw [horizon,pow_mul]
+    exact (Nat.lt_pow_succ_log_self hb n).le
+  have lo := logb_le_logb_of_le (by norm_num : (1:ℝ) < 2)
+    (show 0 < (horizon k m:ℝ) by unfold horizon; positivity)
+    (show (horizon k m:ℝ) ≤ n by exact_mod_cast low)
+  have hi := logb_le_logb_of_le (by norm_num : (1:ℝ) < 2) (show (0:ℝ) < n by positivity)
+    (show (n:ℝ) ≤ horizon k (m+1) by exact_mod_cast high)
+  rw [log_horizon] at lo hi
+  push_cast at hi
+  have l := (hM m (by omega)).1.trans (increasing H ω low)
+  have u := (increasing H ω high).trans (hM (m+1) (by omega)).2
+  exact squeeze _ _ _ _ _ he hk (by exact_mod_cast (show k+2 ≤ m by omega))
+    lo hi (by exact_mod_cast l) (by exact_mod_cast u)
+
+end Arche.Lessons.Astra.ClaimsAveragesSettle1.Runs

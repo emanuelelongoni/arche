@@ -68,6 +68,44 @@ theorem rising (n : ℕ) (f : ℝ → ℝ) (hf : MonotoneOn f (Icc 0 1)) :
   push_cast
   exact hf ⟨by positivity,(div_le_one p).mpr (by linarith)⟩
     ⟨by positivity,(div_le_one p).mpr h⟩ (by gcongr; linarith)
+def z (n k : ℕ) : ℝ := 2*k-(n:ℝ)
+
+lemma lin (n : ℕ) (a b : ℝ) (f g : ℕ → ℝ) :
+    expect n (1/2) (fun i => a*f i + b*g i) =
+      a*expect n (1/2) f + b*expect n (1/2) g := by
+  unfold expect
+  rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+lemma mass (n : ℕ) : expect n (1/2) (fun _ => 1) = 1 := by
+  induction n with
+  | zero => simp [expect]
+  | succ n ih => rw [step]; norm_num; exact ih
+
+lemma moments (n : ℕ) :
+    expect n (1/2) (fun i => z n i ^ 2) = n ∧
+    expect n (1/2) (fun i => z n i ^ 4) = 3*(n:ℝ)^2-2*n := by
+  induction n with
+  | zero => simp [expect,z]
+  | succ n ih =>
+    constructor
+    · rw [step]
+      refine Eq.trans ?_ ((lin n 1 1 (fun i => z n i^2) (fun _ => 1)).trans ?_)
+      · congr 1; funext i; unfold z; push_cast; ring
+      · rw [ih.1,mass]; push_cast; ring
+    · rw [step]
+      refine Eq.trans ?_ ((lin n 1 1 (fun i => z n i^4) (fun i => 6*z n i^2 + 1*1)).trans ?_)
+      · congr 1; funext i; unfold z; push_cast; ring
+      · rw [ih.2,lin n 6 1 (fun i => z n i^2) (fun _ => 1),ih.1,mass]; push_cast; ring
+
+lemma point (x t : ℝ) (ht : 0 ≤ t) : t^2*x^2 ≤ t^3*|x| + x^4 := by
+  rcases le_total |x| t with e|e
+  · have p := mul_le_mul_of_nonneg_left e (show 0 ≤ t^2*|x| by positivity)
+    rw [mul_assoc,← sq,sq_abs] at p
+    linarith [sq_nonneg (x^2)]
+  · have p : t^2 ≤ x^2 := by nlinarith [sq_abs x,pow_le_pow_left₀ ht e 2]
+    linarith [mul_le_mul_of_nonneg_right p (sq_nonneg x),show 0 ≤ t^3*|x| by positivity]
+
 
 end
 end Arche.Lessons.Astra.ClaimsAveragesSettle1.Bernstein

@@ -128,7 +128,7 @@ The [two reasons][^descent] go different ways. The first finds a statement about
 
 There is even [a third proof](/atom/grp.series.arithmetic-from-jordan-holder.comparison), for readers who know groups. It reads a number as the size of a group and its primes as the sizes of the pieces.
 
-One should not think that only worlds with holes are in danger. Admit a new number $\sqrt{-5}$, whose square is $-5$, beside the integers, and add, subtract and multiply as usual. Then [$21 = 3 \cdot 7 = (1 + 2\sqrt{-5})(1 - 2\sqrt{-5})$](/atom/nt.ideals.eg-twenty-one), and none of the four factors can be split, except by taking out a factor $-1$. We do not prove this here. What this world lacks is division with a small remainder.
+One should not think that only worlds with holes are in danger. Admit a new number $\sqrt{-5}$, whose square is $-5$, beside the integers, and add, subtract and multiply as usual. Then $21 = 3 \cdot 7 = (1 + 2\sqrt{-5})(1 - 2\sqrt{-5})$, and [none of the four factors can be split](/atom/nt.ideals.eg-twenty-one), except by taking out a factor $-1$. What this world lacks is division with a small remainder.
 
 ::drills proofs
 

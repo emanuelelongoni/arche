@@ -77,7 +77,7 @@ $$(21) = P\,\bar P\,Q\,\bar Q .$$
 
 [The missing factor does exist][^elsewhere], but not among our numbers.
 
-[^elsewhere]: *In a larger field.* One calculates $P^2 = (2 + s)$. So if there were a number for $P$, its square would be $2 + s$, up to the sign. Let $\rho$ be a complex number with $\rho^2 = 2 + s$. Then $\rho$ is whole, and one can show that $P$ consists of those $a + bs$ for which $\frac{a + bs}\rho$ is whole. The small world had its missing $3$ in the same way: outside.
+[^elsewhere]: *In a larger field.* One calculates $P^2 = (2 + s)$. So if there were a number for $P$, its square would be $2 + s$, up to the sign. Let $\rho$ be a complex number with $\rho^2 = 2 + s$. Then $\rho$ is whole, and $P$ consists of those $x = a + bs$ for which $\frac x\rho$ is whole. For $\frac x\rho$ is whole exactly if its square $\frac{x^2}{2 + s}$ is, that is, if $x^2$ lies in $(2 + s) = P^2$. And this holds exactly if $x$ lies in $P$. For if $x$ does not lie in $P$, then $x - 1$ or $x + 1$ does, so $x^2 - 1$ does, and $x^2$ does not. The small world had its missing $3$ in the same way: outside.
 
 [^ways]: ![ways]
   Four ideals can be joined in pairs in three ways. Each pair gives the ideal of a number.
@@ -146,7 +146,7 @@ So one sees three kinds again. With $r$ also $-r$ is a value, and $(p, s - r)(p,
 
 [^adjoin]: One takes the polynomials over the integers modulo $p$, and puts $X^2 + 5$ equal to zero. This is a field exactly if the polynomial cannot be split. [How does one adjoin a root?](/read/dev.ring.quotient.kill.adjoin-root)
 
-In every quadratic field the same thing happens. [We state it without proof][^quadratic]:
+In every quadratic field the same thing happens, and [for the same reason][^quadratic]:
 
 [^quadratic]: [The proof](/atom/nt.ideals.split) is the calculation that we have just done, with a generator of all whole numbers in the place of $s$.
 
@@ -188,9 +188,9 @@ $$m \equiv m_1^{e_1} \cdots m_g^{e_g} \pmod p$$
 with integer polynomials $m_i$ of the degrees $d_i$ and the leading coefficient $1$ that are different and irreducible modulo $p$. Then $p\mathcal O = Q_1^{e_1} \cdots Q_g^{e_g}$ with the different prime ideals $Q_i = (p, m_i(\theta))$, and $\mathcal O/Q_i$ has $p^{d_i}$ elements.
 :::
 
-This was found by Kummer and Dedekind. [We use it without proof][^kummer].
+This was found by Kummer and Dedekind. [The reason is one that we have seen][^kummer].
 
-[^kummer]: [The statement and its proof](/atom/nt.frobenius.factorisation). The reason is the one that we have seen: modulo $p$ the ring $\mathbb Z[\theta]$ is the ring of polynomials with $m$ put equal to zero. If $p$ does not divide the index, $\mathcal O$ is the same modulo $p$.
+[^kummer]: [The statement and its proof](/atom/nt.frobenius.factorisation). Modulo $p$ the ring $\mathbb Z[\theta]$ is the ring of polynomials with $m$ put equal to zero. If $p$ does not divide the index, $\mathcal O$ is the same modulo $p$.
 
 :::pause
 The words about the index are easily forgotten. Take $K = \mathbb Q(\sqrt5)$ and $p = 2$. What does the polynomial $X^2 - 5$ suggest? What does $X^2 - X - 1$ say, the polynomial of $\frac{1 + \sqrt5}2$?

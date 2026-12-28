@@ -52,7 +52,7 @@ No gap at all is left if the product is $4$: for $(3, 6)$, $(4, 4)$ and $(6, 3)$
 
 Imagine that somebody has finished a convex solid, regular or not. Let it have $V$ corners, $E$ edges and $F$ faces. [Euler's formula][^euler] says that $V - E + F = 2$. Now add up the gaps at all corners.
 
-[^euler]: For a cube $8 - 12 + 6 = 2$. The formula holds [for every convex solid](/atom/geo.polytopes.euler), and we use it without a proof.
+[^euler]: For a cube $8 - 12 + 6 = 2$. The formula holds [for every convex solid](/atom/geo.polytopes.euler.proof).
 
 :::write total proof | The sum of the gaps
 The *gap* at a corner is $360°$ minus the sum of all the angles of faces at this corner. Show that the gaps of a convex solid add up to $720°$, whatever its faces are.

@@ -158,7 +158,7 @@ $$3x^3 + 4y^3 + 5z^3 = 0 .$$
 The equation $3x^3 + 4y^3 + 5z^3 = 0$ has a solution other than zero in the real numbers and in $\mathbb{Q}_p$ for every prime $p$.
 :::
 
-E. S. Selmer proved in 1951 that it has only the solution zero in fractions. [His proof][^selmer] is not given here. But that every place says yes we can see for ourselves. In the real numbers every number has a third root. And let $p$ be a prime that leaves the remainder $1$ modulo $3$.
+E. S. Selmer [proved in 1951][^selmer] that it has only the solution zero in fractions. That every place says yes we can see for ourselves. In the real numbers every number has a third root. And let $p$ be a prime that leaves the remainder $1$ modulo $3$.
 
 [^selmer]: *The Diophantine equation $ax^3 + by^3 + cz^3 = 0$*, Acta Mathematica 85 (1951), 203–362.
 

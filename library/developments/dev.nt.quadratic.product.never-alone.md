@@ -101,7 +101,7 @@ Check that this is the product formula for the pair $p, q$.
 The three signs are those at $p$, at $q$ and at $2$. Their product is $1$ if the signs at $p$ and $q$ are equal and the one at $2$ is $1$, or if they are different and the one at $2$ is $-1$. The sign at $2$ is $1$ if one of the primes leaves the remainder $1$ modulo $4$. These are the two cases of the law.
 :::
 
-So the product formula is proved, if one knows the law of reciprocity and the two rules for $-1$ and $2$. The law was first proved by Gauss, and the two rules are older. We use all three here [without a proof](/atom/nt.reciprocity.reciprocity.proof-dealing-cards). Conversely the formula contains all three. *One line says what was said in three, and it treats all places alike.*
+So the product formula is proved, if one knows the law of reciprocity and the two rules for $-1$ and $2$. The law was first proved by Gauss, and the two rules are older. All three have proofs of their own: [for $-1$](/atom/nt.reciprocity.minus-one.proof-by-eulers-criterion), [for $2$](/atom/nt.reciprocity.two.proof-an-eighth-root-of-unity), and [for the law](/atom/nt.reciprocity.reciprocity.proof-dealing-cards), where it comes from dealing cards. Conversely the formula contains all three. *One line says what was said in three, and it treats all places alike.*
 
 ## The last place for nothing
 

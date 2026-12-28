@@ -139,7 +139,7 @@ Prove (c) from (a) and (b).
 Let $x \ne 0$ and $y \ne 0$, and write $x = p^v u$ and $y = p^w t$ with units $u$ and $t$. Then $xy = p^{v + w}\, ut$. The product $ut$ is a unit, because the product of the two inverses is its inverse. So $xy$ has exactly $v + w$ zeros at its right end, and then a digit that is not $0$.
 :::
 
-By (a) every fraction $\frac ab$ whose denominator is not divisible by $p$ is a $p$-adic integer. For $p = 5$ [one finds][^third] $\frac13 = \ldots 1313132$. From some place on its digits repeat, and this is true for all these fractions. We do not prove it here.
+By (a) every fraction $\frac ab$ whose denominator is not divisible by $p$ is a $p$-adic integer. For $p = 5$ [one finds][^third] $\frac13 = \ldots 1313132$. From some place on its digits repeat, and [this is true for all these fractions](/atom/nt.padic.expansion.proof).
 
 [^third]: *Check the last digits.* In base five $132$ is $25 + 3 \cdot 5 + 2 = 42$, and $3 \cdot 42 = 126 = 125 + 1$. So the last three digits of $3 \cdot \ldots 132$ are $001$.
 
@@ -238,7 +238,7 @@ So there is one field of fractions, and there are many ways to be close. Each pr
 | one number, two lists of digits | $0.999\dots = 1$ | never |
 | larger and smaller | yes | [no order fits][^order] |
 
-[^order]: *Why not.* In an ordering that respects sums and products, squares are never negative. But for example in $\mathbb Z_7$ the number $-6$ is a square, because modulo $7$ it is $1$, and the digits can be continued as for $2$. For the other primes no order fits either. We do not prove this here.
+[^order]: *Why not.* In an ordering that respects sums and products, squares are never negative. But for example in $\mathbb Z_7$ the number $-6$ is a square, because modulo $7$ it is $1$, and the digits can be continued as for $2$. For the other primes [no order fits either](/atom/nt.padic.no-order.proof).
 
 :::write whole-proof proof | A product that is not zero, from the definition alone
 Let $p$ be a prime number. A $p$-adic integer is a sequence $x = (r_0, r_1, r_2, \dots)$ of integers with $0 \le r_n < p^n$ and $r_{n+1} \equiv r_n \pmod{p^n}$, and one multiplies remainder by remainder. Show directly that $xy \ne 0$ if $x \ne 0$ and $y \ne 0$. Say where you use that $p$ is a prime number.

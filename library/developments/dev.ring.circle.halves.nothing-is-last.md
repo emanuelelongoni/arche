@@ -70,7 +70,7 @@ $$d = \sin t\,\bigl(\cos\tfrac t2 - \sin\tfrac t2\bigr) .$$
 Show that $d$ divides $f$ and $g$ in $T_1$. Then write $d$ as a combination of $f$ and $g$. (With $c = \cos\frac t2$ and $s = \sin\frac t2$ we have $\cos t = c^2 - s^2$, $\sin t = 2sc$ and $1 = c^2 + s^2$.)
 +++
 $\cos t = (c - s)(c + s)$, so $f = d \cdot (c + s)$. And
-$$\cos t + \sin t - 1 = 2sc - 2s^2 = 2s\,(c - s) ,$$
+$$\begin{aligned} \cos t + \sin t - 1 &= 2sc - 2s^2 \\ &= 2s\,(c - s) , \end{aligned}$$
 so $g = d \cdot 2s$. The two other factors have the combinations
 $$s = \tfrac12 \cdot 2s , \qquad c = (c + s) - s ,$$
 and $c \cdot c + s \cdot s = 1$. So $1$ is a combination of $c + s$ and $2s$, and $d$ is one of $f$ and $g$.

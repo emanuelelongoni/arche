@@ -28,7 +28,7 @@ Over a field we know [how to decide similarity](/read/dev.mod.grid.similar.one-b
 :::pause
 Do it for $A$ and $B$ over the rational numbers.
 +++
-$$tI - A = \begin{pmatrix} t & 5 \\ -1 & t \end{pmatrix} , \qquad tI - B = \begin{pmatrix} t + 1 & 3 \\ -2 & t - 1 \end{pmatrix} .$$
+$$\begin{aligned} tI - A &= \begin{pmatrix} t & 5 \\ -1 & t \end{pmatrix} , \\ tI - B &= \begin{pmatrix} t + 1 & 3 \\ -2 & t - 1 \end{pmatrix} . \end{aligned}$$
 Both have an entry that is a constant other than $0$, so the entries have the greatest common divisor $1$. The determinants are $t^2 + 5$ and $t^2 - 1 + 6 = t^2 + 5$. So $A$ and $B$ are similar over $\mathbb{Q}$.
 :::
 
@@ -144,7 +144,7 @@ $$C = \begin{pmatrix} 0 & -3 \\ 2 & 1 \end{pmatrix} , \qquad C^{\mathsf T} = \be
 
 The areas are $q_C(v) = 2x^2 + xy + 3y^2$, always positive for $v \ne 0$, and $q_{C^{\mathsf T}}(v) = -(3x^2 - xy + 2y^2)$, always negative. So if $PCP^{-1} = C^{\mathsf T}$, then $\det P = -1$, and
 
-$$q'(Pv) = q_C(v) \qquad\text{with } q'(x, y) = 3x^2 - xy + 2y^2 .$$
+$$\begin{gathered} q'(Pv) = q_C(v) \\ \text{with } q'(x, y) = 3x^2 - xy + 2y^2 . \end{gathered}$$
 
 [Both forms have the same values][^three], for $q'(x, y) = q_C(y, -x)$. So the set of all areas does not help this time. But we know a bit more: $P$ sends each vector to one with the same value.
 

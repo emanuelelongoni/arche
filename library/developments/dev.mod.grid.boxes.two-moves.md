@@ -73,13 +73,13 @@ Let $g$ be any other linear function, and let $d = ua + vg(x)$ be a greatest com
 $h(x) = ua + vg(x) = d$. So $d$ lies in $h(N)$, and the generator of $h(N)$ divides $d$, which divides $a$. By the choice of $f$ this generator has not fewer prime factors than $a$. So all three differ only by units, and $a$ divides $g(x)$, because $d$ does.
 :::
 
-Now use this for the coordinates of $x$. All of them are multiples of $a$. So $x = ay$ with some $y$ in $F$, and $f(y) = 1$. This $y$ is our first axis. For every $z$ in $F$ is the sum
+Now use this for the coordinates of $x$. All of them are multiples of $a$. So $x = ay$ with some $y$ in $F$, and $f(y) = 1$. This $y$ is our first axis. Every $z$ in $F$ is the sum
 
 $$z = f(z)\,y + \bigl(z - f(z)\,y\bigr),$$
 
 and $f$ is $0$ at the second term. If $z$ lies in $N$, then $f(z) = ra$ with some $r$, so $f(z)\,y = rx$ lies in $N$, and the second term too. [So the function splits both modules at the same time][^split]:
 
-$$F = Ry \oplus \ker f , \qquad N = Ray \oplus (N \cap \ker f) .$$
+$$\begin{gathered} F = Ry \oplus \ker f , \\ N = Ray \oplus (N \cap \ker f) . \end{gathered}$$
 
 [^split]: ![split]
   The lines on which $f = q - p$ is constant, for the pattern of $(2, 0)$ and $(0, 3)$. The ringed point has the value $1$. The rest of the pattern is to be found on the line with the value $0$.
@@ -162,7 +162,7 @@ One point in five. And one can say it in one sentence: take $(1, 2)$ and five ti
 
 :::write whole-proof proof | The first axis
 Let $R$ be a principal ideal domain, $F$ a module with a finite basis, and $N \ne 0$ a submodule. Prove without looking back that there are a linear function $f$ from $F$ to $R$, an $a \ne 0$ in $R$ and a $y$ in $F$ with
-$$F = Ry \oplus \ker f , \qquad N = Ray \oplus (N \cap \ker f) ,$$
+$$\begin{gathered} F = Ry \oplus \ker f , \\ N = Ray \oplus (N \cap \ker f) , \end{gathered}$$
 and that $a$ divides all values that linear functions take at $ay$.
 +++ hint
 Choose $f$ such that the generator of $f(N)$ has as few prime factors as possible. To compare $f$ with another function $g$, combine them.

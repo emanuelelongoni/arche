@@ -147,7 +147,7 @@ With four rows it goes wrong. Take [the blocks $N, N$ and the blocks $N, 0, 0$][
 
 Here $\mu = d_4/d_3 = t^2$ for both. Only the minors of size $2$ see the difference.
 
-:::atom lin.second.false-similar | Two polynomials are not enough
+:::atom lin.second.false-similar | Two polynomials decide
 If two $n \times n$ matrices over $\mathbb{C}$ have the same characteristic polynomial and the same minimal polynomial, they are similar.
 :::
 

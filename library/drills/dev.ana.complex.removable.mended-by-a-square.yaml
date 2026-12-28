@@ -39,8 +39,8 @@ piles:
       is bounded near $0$?
     answer: true
     explanation: 'Let $h(z) = z^2f(z)$ and $h(0) = 0$. Then $\left|\frac{h(z)}z\right| \le \sqrt{|z|}$, so $h''(0) = 0$.
-      The proof for bounded functions goes on without a change: $h$ is a power series that begins with $z^2$, and $f$ can
-      be mended. So there is no holomorphic function that grows like $\frac1{\sqrt{|z|}}$ near a hole.'
+      The proof for bounded functions goes on without a change: $h$ is a power series without a constant and without a linear
+      term, so it can be divided by $z^2$, and $f$ can be mended. So there is no holomorphic function that grows like $\frac1{\sqrt{|z|}}$ near a hole.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Holes.lean
@@ -97,8 +97,8 @@ piles:
   title: One number is left
   show: 2
   place: after the section on round trips
-  note: '*Do not divide by habit.* The limit of $(z - a)f(z)$ helps only at a pole of order $1$. Otherwise write out as
-    many terms as are needed to see the coefficient of $\frac1{z - a}$.'
+  note: '*Do not divide by habit.* At a pole of order $1$ the limit of $(z - a)f(z)$ is the residue. At a hole that can be
+    mended both are $0$. At a pole of higher order write out as many terms as are needed to see the coefficient of $\frac1{z - a}$.'
   items:
   - id: dev.ana.complex.removable.mended-by-a-square/three-residues
     marks: {purpose: find-a-residue, capability: apply, about: [ana.complex.residue], needs: [], world: the plane, load: 2,

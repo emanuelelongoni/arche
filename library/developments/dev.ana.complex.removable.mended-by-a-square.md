@@ -54,7 +54,7 @@ As before $h'(0) = 0$, and $h$ has a derivative at every other point, too. So $h
 No: a bounded holomorphic function has a limit at the hole. And $\sin\frac1z$ is not bounded. On the line it stays bounded, but at $z = iy$ with a small $y > 0$ its absolute value is $\frac{e^{1/y} - e^{-1/y}}2$, which is huge.
 :::
 
-So if you walk along the line to $0$, the function $\sin\frac1z$ looks tame. But on every other straight way into $0$ its absolute value tends to infinity, because the imaginary part of $\frac1z$ does so. Whether a hole is harmless depends on *all* the ways in.
+So if you walk along the line to $0$, the function $\sin\frac1z$ looks tame. But on every other straight way into $0$ its absolute value tends to infinity: the imaginary part $b$ of $\frac1z$ tends to $\infty$ or to $-\infty$, and $|\sin(a + ib)| \ge \frac{e^{|b|} - e^{-|b|}}2$ for all real $a$ and $b$. Whether a hole is harmless depends on *all* the ways in.
 
 ::drills mend
 
@@ -201,7 +201,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a function is bad at a point, multiply it by something small, use what you know, and divide again.
 - A holomorphic function that is bounded near a hole has no hole there.
 - There are three kinds of holes: harmless, pole, and near every number.
-- A round trip about a pole costs $2\pi i$ times the coefficient of $\frac1{z - a}$, and nothing else.
+- A small circle about a pole $a$, run through once counterclockwise and with no other pole inside or on it, costs $2\pi i$ times the coefficient of $\frac1{z - a}$, and nothing else.
 - Before computing an integral, say roughly how large it is.
 :::
 

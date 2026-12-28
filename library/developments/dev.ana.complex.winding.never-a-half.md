@@ -7,14 +7,14 @@ checks: dev.ana.complex.winding.never-a-half/checks/
 mathematics: dev.ana.complex.winding.never-a-half/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
-Bend a wire into a closed curve in the plane, in any way you like. It may cross itself. Only the point $0$ must not lie on it. Then go once along the wire and add up
+Bend a wire into a closed curve in the plane, in any way you like, but made of finitely many smooth pieces. It may cross itself. Only the point $0$ must not lie on it. Then go once along the wire and add up
 
 $$\int\frac{x\,dy - y\,dx}{2\pi(x^2 + y^2)} .$$
 
-An integral is a sum of very many very small numbers, and it can have any value at all. And if one bends the wire a little, one expects the value to change a little. But this integral will be $0$, or $1$, or $-1$, or $2$. It is never $\frac12$, and never $0.99$.
+An integral is a sum of very many very small numbers, and it can have any value at all. And if one bends the wire a little, one expects the value to change a little. But this integral is always a whole number, such as $0$, $1$, $-1$ or $2$. It is never $\frac12$, and never $0.99$.
 
 :::write guess line
 What rounds the result? Try the unit circle, run through once and then twice. What do you think that the integral measures?
@@ -100,9 +100,9 @@ This is the best way for the eye. It does not need any calculation.
 
 ## It does not change
 
-Bend the wire a little. All the small summands change a little, so the integral changes only a little. But it is whole. So it does not change at all.
+Bend the wire a little, so little that each of its points moves by less than its distance from $0$. Then the old place and the new one are the walker and the [dog on a short leash](/read/dev.ana.complex.argument.dog-on-a-leash): seen from $0$, their directions always differ by less than a quarter of a turn. At the end this difference is the old one. So both wires go round $0$ equally often, and the number does not change at all.
 
-This argument works as long as the wire does not touch $0$. The moment it is pulled over $0$, the integral jumps. It works just as well if the wire stays and the point $a$ moves.
+A larger bending can be cut into finitely many small ones of this kind, as long as the wire never touches $0$ on the way. For then it keeps a positive distance from $0$ all the time. While the wire runs through $0$, there is no number, and afterwards there may be another one. All this works just as well if the wire stays and the point $a$ moves, for only the arrow from the point to the wire counts.
 
 :::atom ana.complex.residue-paths | The number of each region
 Let $\gamma$ be a closed path in the plane, made of finitely many smooth pieces. For a point $a$ that is not on $\gamma$, the number $n(\gamma, a)$ is whole. It is the same for all $a$ in a connected set that does not meet $\gamma$.
@@ -114,9 +114,9 @@ So one can write a number into each [region of the drawing][^regions].
   A closed curve that crosses itself once, run through counterclockwise. The regions have the winding numbers $0$, $1$ and $2$.
 
 :::pause
-What is the number of the region that goes to infinity? How does the number change if one steps over the wire?
+What is the number of the region that goes to infinity? How does the number change if one steps over the wire, at a place where a single smooth piece of it passes?
 +++
-It is $0$. Take a point far away. From there the whole wire is seen in a small angle, so one cannot have turned around. Now step over the wire. Compare two rays in the same direction, one from the point before the step and one from the point behind it, so that the first ray runs over the second point. The first ray has one crossing more. If one steps over the wire from its right side to its left side, the number grows by $1$. So all numbers can be written down in a minute, beginning outside.
+It is $0$. Take a point far away. From there the whole wire is seen in a small angle, so one cannot have turned around. Now take a short step over the wire. Compare two rays in the direction of the step, one from the point before it and one from the point behind it. Let the wire cross them only finitely often, each time from one side to the other. The first ray has one crossing more, the one that lies between the two points. If one steps over the wire from its right side to its left side, the number grows by $1$. In the other direction it falls by $1$. Where the wire passes several times, every passage counts for itself. So all numbers can be written down in a minute, beginning outside.
 :::
 
 ::live ana-complex/turns show=regions
@@ -173,7 +173,9 @@ So the hole at $0$ is measured by one integral, and all others are multiples of 
 
 ## Far away
 
-Now we leave the plane. Take all power series $a_0 + a_1z + a_2z^2 + \cdots$ whose coefficients have a finite sum of squares $\sum|a_n|^2$. They form a space $H$ of infinite dimension. Each of them may be read as [a function on the circle](/read/dev.ana.fourier.unique.invisible-to-powers) $|z| = 1$ that has no waves with negative frequencies.
+Now we leave the plane. Take all power series $a_0 + a_1z + a_2z^2 + \cdots$ whose coefficients have a finite sum of squares $\sum|a_n|^2$. They form a space $H$ of infinite dimension. Each of them may be read as [a function on the circle][^boundary] $|z| = 1$ that has no waves with negative frequencies.
+
+[^boundary]: The waves $z^n$ are perpendicular, so on the circle the partial sums have a limit in the sense of the mean square. This limit is a function that is determined up to a set of length $0$. The series need not converge at every point: $\sum\frac{z^n}{n + 1}$ has no sum at $z = 1$. To leave out the negative powers is [the perpendicular projection](/atom/ana.fredholm.toeplitz-products) to these functions.
 
 Let $f$ be a continuous function on the circle. Multiply an element of $H$ by $f$, and leave out all negative powers of $z$ that arise. This is a linear map from $H$ to $H$, and it is called $T_f$. It may lose something in two ways. It may send elements to $0$. And there may be elements that it does not reach.
 
@@ -183,12 +185,18 @@ Take $f(z) = z$, then $f(z) = \frac1z$. What is sent to $0$? What is not reached
 $T_z$ sends $(a_0, a_1, a_2, \dots)$ to $(0, a_0, a_1, \dots)$. Only $0$ is sent to $0$. The constant term of the result is always $0$, so one dimension is not reached. And $T_{1/z}$ sends $(a_0, a_1, a_2, \dots)$ to $(a_1, a_2, \dots)$. Everything is reached, but the constants are sent to $0$.
 :::
 
-The *index* of such a map is the dimension of what is sent to $0$ minus the number of dimensions that are missing in the image. For $z$ it is $-1$, for $\frac1z$ it is $1$. For $z^n$ it is $-n$.
+For some $f$, like $f = 0$, both losses are infinite. If both are finite, $T_f$ is called a *Fredholm operator*, and its *index* is the dimension of what is sent to $0$ minus the number of dimensions that are missing in the image. For $z$ it is $-1$, for $\frac1z$ it is $1$. For $z^n$ it is $-n$.
 
 :::pause
 Now let $f(z) = z - a$ with $|a| \ne 1$. For $|a| < 1$ the elements of $H$ have a value at $a$. What is the index of $T_f$? (For $|a| > 1$ you may use that $\frac1{z - a}$ is a power series with small coefficients.)
 +++
-Here no negative powers arise, so $T_f$ is simply the multiplication by $z - a$, and only $0$ is sent to $0$. If $|a| < 1$, all results are $0$ at $a$. Conversely, an element of $H$ that is $0$ at $a$ can be divided by $z - a$, and the quotient is in $H$. So exactly one dimension is missing, and the index is $-1$. If $|a| > 1$, one can always divide by $z - a$. Nothing is missing, and the index is $0$.
+Here no negative powers arise, so $T_f$ is simply the multiplication by $z - a$, and only $0$ is sent to $0$. If $|a| < 1$, all results are $0$ at $a$. Conversely, let $h = \sum h_nz^n$ in $H$ be $0$ at $a$. The quotient of $h$ and $z - a$ has the coefficients
+
+$$b_j = h_{j + 1} + ah_{j + 2} + a^2h_{j + 3} + \cdots$$
+
+So the sequence $(b_j)$ is the sum of the shifted sequences $(h_{j + 1 + r})_j$ with the factors $a^r$. None of these is longer than $h$, so the length of $(b_j)$ is at most $\frac1{1 - |a|}$ times that of $h$, and the quotient is in $H$. So exactly one dimension is missing, and the index is $-1$.
+
+If $|a| > 1$, then $\frac1{z - a} = -\sum\frac{z^j}{a^{j + 1}}$, and the sizes of the coefficients have a finite sum. In the same way the product of this series with an element of $H$ is in $H$. So one can always divide by $z - a$. Nothing is missing, and the index is $0$.
 :::
 
 So the index changes exactly when $a$ goes over the circle. And there $f$ has a zero, and the winding number of its values around $0$ changes. This is no coincidence.
@@ -197,9 +205,9 @@ So the index changes exactly when $a$ goes over the circle. And there $f$ has a 
 Let $f$ be continuous on the circle $|z| = 1$, with complex values, and nowhere $0$. Let $n$ be the winding number around $0$ of the path of $f(z)$, while $z$ goes once round the circle counterclockwise. Then for $T_f$ both dimensions are finite, and the index of $T_f$ is $-n$.
 :::
 
-[The proof](/atom/ana.fredholm.toeplitz.proof) is the idea of this page, once more. The index is whole, and one can show that it does not change if $f$ is bent a little. So bend $f$ into $z^n$ without touching $0$, and for $z^n$ we have counted. Each of the two dimensions may jump on the way. Their difference does not.
+[The proof](/atom/ana.fredholm.toeplitz.proof) is the idea of this page, once more. The index is whole, and one can show that it does not change if $f$ is bent a little. So bend $f$ into $z^n$ without touching $0$, and for $z^n$ we have counted. Only the index is needed for this. For Fredholm operators in general, each of the two dimensions can jump if the operator changes a little, but both jump by the same amount.
 
-If $f$ is a polynomial without zeros on the circle, then $n$ is [the number of its zeros inside](/read/dev.ana.complex.argument.dog-on-a-leash). So we have the same whole number four times: as turns, as an integral, as a number of zeros and as a number of dimensions.
+If $f$ is a polynomial without zeros on the circle, then $n$ is [the number of its zeros inside](/read/dev.ana.complex.argument.dog-on-a-leash), counted with their orders. So we have the same whole number four times: as turns, as an integral, as a number of zeros and as a number of dimensions.
 
 ::drills index
 
@@ -208,11 +216,11 @@ If $f$ is a polynomial without zeros on the circle, then $n$ is [the number of i
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- An integral is always whole if it measures how far one has gone on a circle and one is back at the end.
+- An integral is always whole if it adds up, in full turns and with signs, how one moves on a circle, and one is back at the end.
 - Follow the angle as a real number. The place on the circle forgets the whole turns, and the followed angle remembers them.
 - A whole number cannot change a little. So bend the problem until it is easy, and do not touch the forbidden place.
 - What is a change near each point need not be a change on the whole. The difference measures a hole.
-- If two dimensions jump, look at their difference.
+- If two dimensions can jump together, look at their difference.
 :::
 
 Where else does one count how often something is covered? For the circle we followed an angle. For a sphere there is no angle, and yet there is such a number. It is called the degree.

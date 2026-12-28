@@ -7,7 +7,7 @@ checks: dev.ana.complex.residue-paths.beside-the-line/checks/
 mathematics: dev.ana.complex.residue-paths.beside-the-line/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 What is the area under $\dfrac1{1 + x^4}$ over the whole line? It lies between $1$ and $2.7$. [One can say so at once.][^rough] An antiderivative exists, and it is long: a logarithm and two arcus tangents.

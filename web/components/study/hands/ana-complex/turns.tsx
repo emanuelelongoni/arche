@@ -74,7 +74,7 @@ export default function Turns({ show = "ray" }: { show?: "ray" | "regions" }) {
           ) : (
             <>
               <p className="big">Round your point the wire goes {n === 0 ? "0 times" : `${Math.abs(n) === 1 ? "once" : `${Math.abs(n)} times`}${n < 0 ? ", clockwise" : ""}`}.</p>
-              <p>Inside a region nothing changes. When the point steps over the wire from its right side to its left side, the number grows by 1. Right and left are meant in the direction of the arrows.</p>
+              <p>Inside a region nothing changes. When the point steps over a single piece of the wire from its right side to its left side, the number grows by 1. Right and left are meant in the direction of the arrows.</p>
             </>
           )}
         </Said>

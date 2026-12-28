@@ -260,6 +260,7 @@ import Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros3.Zeros
 import Arche.Lessons.Astra.ClaimsDevLinDetDivisionOneInFive1.FiniteRing
 import Arche.Lessons.Astra.ClaimsDevLinDetDivisionOneInFive1.Lattice
 import Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus2.Board
+import Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus3.Signs
 import Arche.Lessons.Astra.ClaimsDevLinDetSignTwoSquares1.Area
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Determinant
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Forms

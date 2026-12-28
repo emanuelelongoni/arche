@@ -1,0 +1,33 @@
+id: x.prob.statistics.one-mean
+kind: problem
+cluster: prob-statistics
+status: draft
+title: One mean, and the bound of Cramér and Rao
+gist: For a single normal mean the bias of a rule that is never worse than the observation satisfies an inequality with
+  its own derivative.
+body: |-
+  Let $X$ be normal with the unknown mean $\theta\in\mathbb R$ and the variance $1$. Let $\delta:\mathbb R\to\mathbb R$ be measurable with $E_\theta\bigl((\delta(X)-\theta)^2\bigr)\le1$ for all $\theta$. Let $b(\theta)=E_\theta(\delta(X))-\theta$ be its bias.
+
+  (a) Show that $b$ is differentiable and that $b(\theta)^2+\bigl(1+b'(\theta)\bigr)^2\le1$ for all $\theta$.
+
+  (b) Conclude that $b=0$.
+
+  (c) Conclude that $\delta(x)=x$ for almost all $x$.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.cramer-rao
+  capability: apply
+  reason: Bound the variance of a biased rule from below.
+relations:
+- relation: specialises
+  target: prob.statistics.two-means
+  reason: This is the case of one mean, and it needs no functions of small energy.
+exercises:
+- atom: prob.statistics.cramer-rao
+  capability: apply
+cue: named
+difficulty:
+- idea

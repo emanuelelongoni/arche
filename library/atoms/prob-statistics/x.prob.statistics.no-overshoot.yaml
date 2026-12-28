@@ -1,0 +1,31 @@
+id: x.prob.statistics.no-overshoot
+kind: problem
+cluster: prob-statistics
+status: draft
+title: Stop at zero
+gist: The rule of James and Stein sometimes pulls the observation past the origin, and one asks whether this helps.
+body: |-
+  Let $d\ge3$. Let $X$ have the unknown mean $\theta\in\mathbb R^d$ and the known variance $\sigma^2$ in each coordinate, with independent normal errors. Let
+  $$\delta(x)=\Bigl(1-\frac{(d-2)\sigma^2}{|x|^2}\Bigr)x\quad\text{for }x\ne0,\qquad\delta(0)=0$$
+  be the rule of James and Stein. If $|x|^2<(d-2)\sigma^2$, the factor is negative. Let $\delta^+(x)=\delta(x)$ if $|x|^2\ge(d-2)\sigma^2$, and $\delta^+(x)=0$ otherwise.
+
+  (a) Compare the risks of $\delta$ and $\delta^+$ for every $\theta$.
+
+  (b) Is $\delta$ admissible? Is $\delta$ better than $X$?
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.stein-paradox
+  capability: state
+  reason: Know the rule and that it is better than the observation.
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know rules, their risk and what better means.
+exercises:
+- atom: prob.statistics.risk
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

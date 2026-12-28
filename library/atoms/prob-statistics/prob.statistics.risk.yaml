@@ -1,0 +1,43 @@
+id: prob.statistics.risk
+kind: definition
+cluster: prob-statistics
+status: draft
+title: When one rule is better than another
+gist: A rule for several unknown means is judged by its mean square error for every value of the means, and two rules
+  need not be comparable.
+body: |-
+  *The setting*
+
+  Let $d\ge1$, and let $\sigma>0$ be known. For $\theta\in\mathbb R^d$ let $X=(X_1,\ldots,X_d)$, where the $X_i$ are independent and $X_i$ is normally distributed with the mean $\theta_i$ and the variance $\sigma^2$. So $X$ has the density $f(x-\theta)$, where $f(z)=(2\pi\sigma^2)^{-d/2}e^{-|z|^2/(2\sigma^2)}$ and $|z|$ is the Euclidean length. The vector $\theta$ is unknown.
+
+  A *rule* is a measurable function $\delta:\mathbb R^d\to\mathbb R^d$. After the observation $x$ it answers $\delta(x)$. Its *risk* at $\theta$ is
+  $$R(\theta,\delta)=E_\theta\bigl(|\delta(X)-\theta|^2\bigr)\in[0,\infty].$$
+
+  *Comparing rules*
+
+  Let $\delta$ and $\varepsilon$ be rules.
+
+  - $\delta$ is *never worse* than $\varepsilon$ if $R(\theta,\delta)\le R(\theta,\varepsilon)$ for all $\theta\in\mathbb R^d$.
+  - $\delta$ is *better* than $\varepsilon$ if it is never worse and $R(\theta,\delta)<R(\theta,\varepsilon)$ for at least one $\theta$.
+  - $\varepsilon$ is *admissible* if no rule is better than $\varepsilon$.
+
+  *Examples*
+
+  The rule $\delta(x)=x$ reports the observation. We call it $X$. Its risk is $d\sigma^2$ for every $\theta$. For a real number $c$ the rule $\delta(x)=cx$ has the risk
+  $$c^2d\sigma^2+(1-c)^2|\theta|^2.$$
+  If $c>1$ or $c\le-1$, this is greater than $d\sigma^2$ for every $\theta\ne0$ and at least $d\sigma^2$ for $\theta=0$. So $X$ is better than this rule. If $0\le c<1$, the risk is smaller than $d\sigma^2$ for $\theta$ near $0$ and greater for large $|\theta|$. So neither of the rules $cX$ and $X$ is better than the other.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know estimators and the mean square error.
+parts:
+- id: setting
+  title: The setting
+- id: comparing
+  title: Comparing rules
+- id: examples
+  title: Examples

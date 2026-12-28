@@ -1,0 +1,63 @@
+id: x.prob.statistics.no-overshoot.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: Pair each point with its opposite
+gist: Where the factor is negative, the answer zero is better than the rule on average over each pair of opposite observations.
+body: |-
+  *The answer*
+
+  (a) $R(\theta,\delta^+)<R(\theta,\delta)$ for every $\theta$. (b) The rule $\delta$ is better than $X$, and it is not admissible.
+
+  *The argument*
+
+  Let $A$ be the set of all $x\ne0$ with $|x|^2<(d-2)\sigma^2$, and let $c(x)=1-\frac{(d-2)\sigma^2}{|x|^2}$. On $A$ we have $c(x)<0$, and the two rules differ only there. By [[prob.statistics.stein-paradox]] the risk of $\delta$ is finite. On $A$ the error of $\delta^+$ is $|\theta|$. So the risk of $\delta^+$ is finite too.
+
+  *Step 1.* The difference $R(\theta,\delta)-R(\theta,\delta^+)$ is $\int_A\bigl(c(x)^2|x|^2-2c(x)\,\theta\cdot x\bigr)f(x-\theta)\,dx$, where $f$ is the density of the errors. On $A$ we have $|c(x)x-\theta|^2-|\theta|^2=c(x)^2|x|^2-2c(x)\,\theta\cdot x$. Both terms are integrable: $c(x)x=\delta(x)$ has a finite mean square, and $\theta\cdot c(x)x$ is at most $|\theta||\delta(x)|$ in absolute value.
+
+  *Step 2.* We have $\int_A-2c(x)\,\theta\cdot x\,f(x-\theta)\,dx\ge0$. The density is $f(x-\theta)=f(x)\,e^{-|\theta|^2/(2\sigma^2)}e^{\theta\cdot x/\sigma^2}$. The set $A$ and the functions $c$ and $f$ do not change if $x$ is replaced by $-x$. So the integral is the same if we replace the integrand by the mean of its values at $x$ and $-x$. With $t=\theta\cdot x$ this mean is
+  $$-c(x)f(x)e^{-|\theta|^2/(2\sigma^2)}\,t\bigl(e^{t/\sigma^2}-e^{-t/\sigma^2}\bigr).$$
+  It is not negative, since $c(x)<0$, and $t$ and $e^{t/\sigma^2}-e^{-t/\sigma^2}$ have the same sign.
+
+  *Step 3.* The answers are right. The integral of $c(x)^2|x|^2f(x-\theta)$ over $A$ is positive, because the integrand is positive on $A$ and $A$ has a positive volume. With the first two steps this gives (a). So $\delta^+$ is better than $\delta$, and $\delta$ is not admissible. By [[prob.statistics.stein-paradox]] it is better than $X$. $\blacksquare$
+
+  *Remarks*
+
+  This does not say that $\delta^+$ is admissible.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+solves: x.prob.statistics.no-overshoot
+requires:
+- atom: prob.statistics.stein-paradox
+  capability: apply
+  reason: The rule has a finite risk that is smaller than that of the observation.
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know rules, their risk and what better means.
+relations:
+- relation: contrasts-with
+  target: prob.statistics.false-unbeaten.witness
+  reason: There an unbeaten rule is bad. Here a rule that wins everywhere can be beaten.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The difference $R(\theta,\delta)-R(\theta,\delta^+)$ is $\int_A\bigl(c(x)^2|x|^2-2c(x)\,\theta\cdot x\bigr)f(x-\theta)\,dx$,
+    where $f$ is the density of the errors.
+  title: Where the rules differ
+- id: s2
+  output: We have $\int_A-2c(x)\,\theta\cdot x\,f(x-\theta)\,dx\ge0$.
+  title: Opposite observations
+- id: s3
+  output: The answers are right.
+  title: The conclusion
+  after:
+  - s1
+  - s2

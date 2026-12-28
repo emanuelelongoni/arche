@@ -1,0 +1,34 @@
+id: prob.statistics.false-unbeaten.witness
+kind: witness
+cluster: prob-statistics
+status: draft
+title: The clock that stands still
+gist: A rule that always gives the same answer cannot be beaten, because it makes no error at all if this answer happens
+  to be true.
+body: |-
+  Choose a point $p\in\mathbb R^d$, and let $\delta(x)=p$ for all $x$. This rule does not look at the observation. Its risk is $|p-\theta|^2$, which is not bounded.
+
+  *No rule is better.* Let $\varepsilon$ be a rule that is never worse than $\delta$. At $\theta=p$ this says $E_p|\varepsilon(X)-p|^2\le0$. So $\varepsilon(X)=p$ almost surely under $P_p$. The density of $X$ is positive everywhere. Hence $\varepsilon(x)=p$ for almost all $x$, and $\varepsilon$ has the same risk as $\delta$ for every $\theta$.
+
+  *What is true*
+
+  That a rule is admissible says only this: whoever improves it at some $\theta$ makes it worse at another. A clock that stands still is exactly right twice a day, and no clock can do better at these two moments. In the other direction a rule can be better than the observation for every $\theta$ and still not be admissible: see [[x.prob.statistics.no-overshoot]].
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+refutes: prob.statistics.false-unbeaten
+requires:
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know rules, their risk and what better means.
+- atom: prob.statistics.false-unbeaten
+  capability: read
+  reason: Know the claim about unbeaten rules.
+relations:
+- relation: contrasts-with
+  target: x.prob.statistics.no-overshoot
+  reason: There a rule that wins against the observation everywhere can itself be beaten.
+parts:
+- id: what-is-true
+  title: What is true

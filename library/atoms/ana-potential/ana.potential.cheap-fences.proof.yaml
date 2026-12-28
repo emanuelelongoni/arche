@@ -1,0 +1,70 @@
+id: ana.potential.cheap-fences.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: Let the slope fall like the reciprocal of the distance
+gist: In the plane a height that falls with the logarithm of the distance has an energy that is one divided by a logarithm,
+  and in space each ray already costs a fixed amount.
+body: |-
+  *The idea*
+
+  The hill must come down from $1$ to $0$. A slope $s$ costs $s^2$ on each unit of volume. On the line one takes a long gentle way. In the plane a circle at the distance $t$ has the length $2\pi t$, so one goes steeply near the hill, where the circles are short, and gently farther out. In space the spheres grow so fast that no way is cheap.
+
+  *The argument*
+
+  Let $\chi(s)=1$ for $s\le0$, $\chi(s)=1-3s^2+2s^3$ for $0\le s\le1$, and $\chi(s)=0$ for $s\ge1$. This function has a continuous derivative, since $\chi'(s)=-6s(1-s)$ on $[0,1]$ is $0$ at both ends. We have $0\le\chi\le1$ and $|\chi'|\le\frac32$.
+
+  *Step 1.* Part (a) holds for $d=1$. For $n>0$ let $u(x)=\chi\bigl(\frac{|x|-r}n\bigr)$. This is $1$ for $|x|\le r$ and $0$ for $|x|\ge r+n$, and it has a continuous derivative. The derivative is at most $\frac3{2n}$ in absolute value and is $0$ outside two intervals of the length $n$. So the energy is at most $2n\cdot\frac9{4n^2}=\frac9{2n}$.
+
+  *Step 2.* Part (a) holds for $d=2$. For $n>1$ let $u(x)=\chi\bigl(\frac{\ln(|x|/r)}{\ln n}\bigr)$ for $x\ne0$, and $u(0)=1$. This is $1$ for $|x|\le r$ and $0$ for $|x|\ge rn$. For $t=|x|$ with $r\le t\le rn$ the gradient has at most the length $\frac32\cdot\frac1{t\ln n}$. By [[ana.lebesgue.polar]] the energy is at most
+  $$\int_r^{rn}\frac9{4t^2(\ln n)^2}\,2\pi t\,dt=\frac{9\pi}{2(\ln n)^2}\int_r^{rn}\frac{dt}t=\frac{9\pi}{2\ln n}.$$
+  For $n\to\infty$ this tends to $0$.
+
+  *Step 3.* Part (b) holds. Let $v$ be a vector of length $1$, and let $g(t)=u(tv)$. Then $g(r)=1$, and $g(t)=0$ for large $t$, and $|g'(t)|\le|\nabla u(tv)|$. So by the Cauchy–Schwarz inequality
+  $$1=\Bigl(\int_r^\infty g'(t)\,dt\Bigr)^2\le\int_r^\infty|\nabla u(tv)|^2t^{d-1}dt\cdot\int_r^\infty t^{1-d}dt.$$
+  The last integral is $\frac{r^{2-d}}{d-2}$, since $d\ge3$. So on each ray the integral of $|\nabla u|^2t^{d-1}$ is at least $(d-2)r^{d-2}$. Integrate over the unit sphere and use [[ana.lebesgue.polar]]. $\blacksquare$
+
+  *Remarks*
+
+  The number in (b) cannot be improved. The function that is $1$ for $|x|\le r$ and $\bigl(\frac r{|x|}\bigr)^{d-2}$ outside has exactly this energy. It has a corner at $|x|=r$ and is nowhere $0$, but functions of $\mathcal U_r$ come as near to it as one likes. We do not use this.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+proves: ana.potential.cheap-fences
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the plane the height is a function of the logarithm of the distance. With this coordinate every doubling
+    of the distance costs the same.
+  distance: 2
+  span:
+  - s2
+requires:
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over spheres, and over the rays from the origin.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds for $d=1$.
+  title: The line
+- id: s2
+  output: Part (a) holds for $d=2$.
+  title: The plane
+- id: s3
+  output: Part (b) holds.
+  title: Three and more dimensions
+hypotheses:
+- hypothesis: $d\le2$, in part (a)
+  used_in:
+  - s1
+  - s2
+- hypothesis: $d\ge3$, in part (b)
+  used_in:
+  - s3

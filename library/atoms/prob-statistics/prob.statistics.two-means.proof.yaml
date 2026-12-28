@@ -1,0 +1,85 @@
+id: prob.statistics.two-means.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Meet halfway, and weigh with a flat hill
+gist: A different rule that is never worse would give, halfway, a gain that is positive everywhere, but on the line and
+  in the plane the bound for the gain is as small as one likes.
+body: |-
+  *The idea*
+
+  Suppose that $\delta$ is never worse than $X$ and differs from it. The middle between two different answers is on average better than both together. So the middle has a positive gain at every $\theta$. But the gain over a ball is bounded by the energy of a function that is $1$ on this ball, and in dimensions one and two this energy can be made arbitrarily small.
+
+  *The argument*
+
+  Let $m(x)=\frac{x+\delta(x)}2$, and let $H(\theta)=E_\theta|\delta(X)-X|^2$.
+
+  *Step 1.* The risk of $m$ is bounded, and its gain $d\sigma^2-R(\theta,m)$ is at least $\frac14H(\theta)$ for all $\theta$. For vectors $a,b$ we have $\bigl|\frac{a+b}2\bigr|^2=\frac12|a|^2+\frac12|b|^2-\frac14|a-b|^2$. Take $a=X-\theta$ and $b=\delta(X)-\theta$, and then the mean. This gives $R(\theta,m)=\frac12d\sigma^2+\frac12R(\theta,\delta)-\frac14H(\theta)\le d\sigma^2-\frac14H(\theta)$.
+
+  *Step 2.* We have $H(\theta)=0$ for almost all $\theta$ with $|\theta|\le1$. Let $\eta>0$. By [[ana.potential.cheap-fences]] there is a function $u$ with continuous partial derivatives that is $0$ outside a compact set and $1$ on the unit ball, with $\int|\nabla u|^2<\eta$. Apply [[prob.statistics.gain]] to the rule $m$. As $H\ge0$, we get
+  $$\frac14\int_{|\theta|\le1}H(\theta)\,d\theta\le\int\bigl(d\sigma^2-R(\theta,m)\bigr)u(\theta)^2d\theta\le4\sigma^4\eta.$$
+  This holds for every $\eta>0$. So the integral on the left is $0$, and $H\ge0$ is $0$ almost everywhere on the ball.
+
+  *Step 3.* The theorem holds. By the second step there is a $\theta$ with $H(\theta)=0$. So $\int|\delta(x)-x|^2f(x-\theta)\,dx=0$ with the density $f(x-\theta)>0$ of $X$. Hence $\delta(x)=x$ for almost all $x$. Then $R(\theta,\delta)=R(\theta,X)$ for all $\theta$. $\blacksquare$
+
+  *Remarks*
+
+  The dimension is used only in the second step. For $d\ge3$ the energy cannot fall below a positive bound, and there the theorem is false, by [[prob.statistics.stein-paradox]].
+
+  The first published proofs went other ways. Hodges and Lehmann used the bound of Cramér and Rao for $d=1$. A general method of Blyth compares $X$ with rules that are best on average for a law of $\theta$. The weights $u^2$ play the part of such laws here.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+proves: prob.statistics.two-means
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: The mean of the two squared errors exceeds the squared error of the middle by a quarter of the square of
+    the difference.
+  distance: 2
+  span:
+  - s1
+requires:
+- atom: prob.statistics.gain
+  capability: apply
+  reason: Bound the gain of the middle rule by the energy of the weights.
+- atom: ana.potential.cheap-fences
+  capability: apply
+  reason: Find weights of small energy that are one on a ball.
+relations:
+- relation: same-idea-as
+  target: prob.walks.closed-streets.proof
+  reason: There too a function that is one near the start and falls very slowly has a small energy, and this forbids
+    an escape.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The risk of $m$ is bounded, and its gain $d\sigma^2-R(\theta,m)$ is at least $\frac14H(\theta)$ for all $\theta$.
+  title: Halfway is better
+- id: s2
+  output: We have $H(\theta)=0$ for almost all $\theta$ with $|\theta|\le1$.
+  title: No room for a gain
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The two rules agree
+  after:
+  - s2
+hypotheses:
+- hypothesis: There are at most two means
+  used_in:
+  - s2
+- hypothesis: The errors are independent and normal with the same variance
+  used_in:
+  - s2
+  - s3
+- hypothesis: The rule is never worse than the observation
+  used_in:
+  - s1

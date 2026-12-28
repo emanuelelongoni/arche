@@ -1,0 +1,25 @@
+id: prob.statistics.two-means
+kind: statement
+cluster: prob-statistics
+status: draft
+title: With one or two means nothing beats the observation
+gist: For one or two normal means the bare observation is the only rule, up to a null set, that is never worse than the
+  bare observation.
+body: |-
+  Let $d=1$ or $d=2$. Let $X$ have the unknown mean $\theta\in\mathbb R^d$ and the known variance $\sigma^2$ in each coordinate, as in [[prob.statistics.risk]]. Let $\delta:\mathbb R^d\to\mathbb R^d$ be measurable with
+  $$E_\theta\bigl(|\delta(X)-\theta|^2\bigr)\le d\sigma^2=E_\theta\bigl(|X-\theta|^2\bigr)\qquad\text{for all }\theta\in\mathbb R^d.$$
+  Then $\delta(x)=x$ for almost all $x\in\mathbb R^d$.
+
+  In particular there is equality for all $\theta$, and so no rule is better than $X$: the rule $X$ is admissible. (For $d=1$ this was shown by Hodges and Lehmann, for $d=2$ by Stein.)
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know rules, their risk and what better means.
+relations:
+- relation: contrasts-with
+  target: prob.statistics.stein-paradox
+  reason: From three means on there is a rule that is better than the observation for every value of the means.

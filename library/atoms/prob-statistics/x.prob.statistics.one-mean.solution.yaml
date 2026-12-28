@@ -1,0 +1,69 @@
+id: x.prob.statistics.one-mean.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: A bias that would have to run away
+gist: A bias that is not zero would have to grow so fast on one side that it becomes infinite at a finite distance.
+body: |-
+  *The answer*
+
+  (a) This is the bound of Cramér and Rao for a rule with a bias. (b) The inequality gives $b'\le-\frac12b^2$, and no function on the whole line does this except $0$. (c) Then there is equality in the bound.
+
+  *The argument*
+
+  *Step 1.* The conditions of [[prob.statistics.cramer-rao]] hold for the densities $p_\theta(x)=\frac1{\sqrt{2\pi}}e^{-(x-\theta)^2/2}$ and $S=\delta$, and the information is $1$. The densities are positive everywhere, and $p'_\theta(x)=(x-\theta)p_\theta(x)$. So the score is $x-\theta$, and the mean of its square is $1$. We have $E_\theta(\delta^2)\le2E_\theta((\delta-\theta)^2)+2\theta^2<\infty$. For the bound near a point $\tau$ let $|\theta-\tau|\le1$ and $z=x-\tau$. Then
+  $$|p'_\theta(x)|\le(|z|+1)\,p_\tau(x)\,e^{|z|}\le p_\tau(x)\,e^{2|z|}\le p_\tau(x)\bigl(e^{2z}+e^{-2z}\bigr)=e^2\bigl(p_{\tau+2}(x)+p_{\tau-2}(x)\bigr).$$
+  Take the right side as $H(x)$. The integral of $(1+|\delta|)H$ is finite, because $\delta$ has a finite second moment for every parameter.
+
+  *Step 2.* Part (a) holds. The mean $m(\theta)=\theta+b(\theta)$ of $\delta$ is differentiable, and $\operatorname{Var}_\theta(\delta)\ge m'(\theta)^2=(1+b'(\theta))^2$. The mean square error is the variance plus the square of the bias. So $1\ge b(\theta)^2+(1+b'(\theta))^2$.
+
+  *Step 3.* Part (b) holds. Expanding gives $2b'\le-b^2-b'^2$, and so $b'\le-\frac12b^2\le0$. So $b$ never increases. Suppose that $b(\tau)<0$. Then $b(\theta)\le b(\tau)<0$ for all $\theta\ge\tau$, and there $\frac1b$ has the derivative $-\frac{b'}{b^2}\ge\frac12$. So $\frac1{b(\theta)}\ge\frac1{b(\tau)}+\frac{\theta-\tau}2$, which is positive for large $\theta$. But $\frac1b$ is negative. Now suppose that $b(\tau)>0$. Then $b(\theta)\ge b(\tau)>0$ for all $\theta\le\tau$, and in the same way $\frac1{b(\theta)}\le\frac1{b(\tau)}-\frac{\tau-\theta}2$, which is negative for $\theta$ far to the left. But $\frac1b$ is positive there. So $b(\tau)=0$ for every $\tau$.
+
+  *Step 4.* Part (c) holds. By the third step $m(\theta)=\theta$ and $m'=1$. So the variance of $\delta$ is at least $1$, and by assumption it is at most $1$. There is equality in the bound at $\theta=0$. By part (b) of [[prob.statistics.cramer-rao]] there is a number $c$ with $\delta(X)=cX$ almost surely under $P_0$. As $\delta$ is unbiased, the mean of $\delta(X)X$ under $P_0$ is $m'(0)=1$ by the proof of that theorem, and it is also $cE_0(X^2)=c$. So $c=1$. The density is positive everywhere, and so $\delta(x)=x$ for almost all $x$. $\blacksquare$
+
+  *Remarks*
+
+  This way is due to Hodges and Lehmann. It turns the question into one about a function of one variable. With two means the bias is a vector field in the plane, and this argument along a line does not carry over as it stands.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+solves: x.prob.statistics.one-mean
+requires:
+- atom: prob.statistics.cramer-rao
+  capability: apply
+  reason: Bound the variance of a biased rule, and use the case of equality.
+- atom: prob.statistics.cramer-rao.proof
+  capability: read
+  reason: The derivative of the mean is the covariance with the score.
+- atom: prob.statistics.model
+  capability: read
+  reason: Split the error into variance and bias.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The conditions of [[prob.statistics.cramer-rao]] hold for the densities $p_\theta(x)=\frac1{\sqrt{2\pi}}e^{-(x-\theta)^2/2}$
+    and $S=\delta$, and the information is $1$.
+  title: The bound applies
+- id: s2
+  output: Part (a) holds.
+  title: An inequality for the bias
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The bias is zero
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The rule is the observation
+  after:
+  - s1
+  - s3

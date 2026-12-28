@@ -1,0 +1,30 @@
+id: prob.statistics.worst-case
+kind: statement
+cluster: prob-statistics
+status: draft
+title: No rule gains a fixed amount everywhere
+gist: In every ball of radius $r$ there is a mean at which a given rule gains at most a constant times $1/r^2$, so no
+  rule has a smaller worst risk than the observation.
+body: |-
+  Let $d\ge1$. Let $X$ have the unknown mean $\theta\in\mathbb R^d$ and the known variance $\sigma^2$ in each coordinate, as in [[prob.statistics.risk]]. Let $\delta$ be any rule.
+
+  (a) In every closed ball $B\subseteq\mathbb R^d$ with the radius $r>0$ there is a $\theta$ with
+  $$R(\theta,\delta)\ge d\sigma^2-\frac{4d(d+8)}3\cdot\frac{\sigma^4}{r^2}.$$
+
+  (b) The supremum of $R(\theta,\delta)$ over all $\theta\in\mathbb R^d$ is at least $d\sigma^2$. So no rule has a smaller worst risk than the rule $X$, whose risk is $d\sigma^2$ for all $\theta$.
+
+  (c) For every $\rho>0$ the supremum over all $\theta$ with $|\theta|\ge\rho$ is at least $d\sigma^2$ too.
+
+  For $d\ge3$ the rule of [[prob.statistics.stein-paradox]] is better than $X$ at every $\theta$. By (c) its gain has no positive lower bound far away from $0$.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know rules, their risk and what better means.
+relations:
+- relation: illuminates
+  target: prob.statistics.stein-paradox
+  reason: The gain there is positive everywhere, but it must come arbitrarily close to zero.

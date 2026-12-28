@@ -1,0 +1,22 @@
+id: prob.statistics.gain
+kind: statement
+cluster: prob-statistics
+status: draft
+title: What a rule can gain is bounded by an energy
+gist: Averaged with the weights $u^2$, the gain of any rule over the bare observation is at most four times the integral
+  of $|\nabla u|^2$, if the variance is one.
+body: |-
+  Let $X$ have the unknown mean $\theta\in\mathbb R^d$ and the known variance $\sigma^2$ in each coordinate, as in [[prob.statistics.risk]], with $d\ge1$. Let $u:\mathbb R^d\to\mathbb R$ have continuous partial derivatives, and let $u=0$ outside a compact set $K$. Let $\delta$ be a rule whose risk $R(\theta,\delta)$ is bounded on $K$. Call
+  $$G(\theta)=d\sigma^2-R(\theta,\delta)$$
+  its *gain* at $\theta$, compared with reporting $X$. Then $Gu^2$ is integrable, and
+  $$\int_{\mathbb R^d}G(\theta)\,u(\theta)^2\,d\theta\le4\sigma^4\int_{\mathbb R^d}|\nabla u(\theta)|^2\,d\theta.$$
+
+  The right side does not depend on the rule. The gain may be negative at some $\theta$ and positive at others.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know rules, their risk and what better means.

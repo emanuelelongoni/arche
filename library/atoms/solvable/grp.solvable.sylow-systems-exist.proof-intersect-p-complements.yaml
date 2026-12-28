@@ -88,21 +88,21 @@ annotations:
     [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
     [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
   packaging:
-  - Parts (a) and (b) are direct. Part (c) is a strong induction on the order, on a statement about families
-    indexed by a fixed set of primes; it conjugates all members of a family at once, which Hall's theorem,
-    applied to each member separately, does not give.
+  - Parts (a) and (b) are direct. Part (c) is a strong induction on the order, on a statement about families indexed
+    by a fixed set of primes; it conjugates all members of a family at once, which Hall's theorem, applied to each
+    member separately, does not give.
 requires:
 - atom: grp.solvable.sylow-system
   capability: interpret
   reason: Read the pairwise permutability condition and the complement family indexing.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: Turn pairwise permutable products into subgroups and infer permutability when a two-factor product
-    fills its Hall subgroup.
+  reason: Turn pairwise permutable products into subgroups and infer permutability when a two-factor product fills
+    its Hall subgroup.
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: Count products of coprime factors and compute the index of the abelian normal subgroup in the last
-    induction step.
+  reason: Count products of coprime factors and compute the index of the abelian normal subgroup in the last induction
+    step.
 - atom: grp.solvable.hall-subgroups-from-p-complements
   capability: apply
   reason: Identify the intersections of the complement family as Hall subgroups of the specified orders.
@@ -130,3 +130,9 @@ requires:
 - atom: grp.solvable.schur-zassenhaus-abelian-case
   capability: apply
   reason: Conjugate the remaining p-complements by an element of the minimal normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableHallTheorems1/Main.lean
+  declaration: Arche.Lessons.Astra.SolvableHallTheorems1.Main.certificate
+  scope: Full equivariant bijection and arbitrary-order Hall products for finite groups with Sylow subgroups specified
+    by order. Existence and simultaneous conjugacy for solvable groups by minimal normal quotient induction plus
+    Hall converse

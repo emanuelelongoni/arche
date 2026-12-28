@@ -1,0 +1,51 @@
+# How the two proofs that the number of Sylow subgroups is 1 modulo p hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Two proofs that the number of Sylow p-subgroups leaves the remainder 1 modulo p. Both stand on one ground: when S moves a finite set, the size
+  of the set and the number of fixed points leave the same remainder. Left stem: S moves the Sylow p-subgroups, and only S itself is fixed, because
+  if S fixes R, then R = S. Right stem: S moves its m cosets, and k of them are fixed, those in N(S). Since all Sylow p-subgroups are conjugate,
+  m is the number of Sylow subgroups times k.
+caption: 'Two sets that $S$ moves, and one rule for fixed points. Only the way on the right needs to know that all Sylow $p$-subgroups are conjugate.'
+height: {wide: 710, narrow: 860}
+ground: {wide: 552, narrow: 700}
+rooms:
+  goal:
+    text: '$n_p$ leaves the remainder<br>$1$ modulo $p$'
+    wide: [50, 54, 38, 86]
+    narrow: [50, 50, 74, 80]
+    tone: goal
+  among:
+    text: 'Among the $n_p$<br>Sylow $p$-subgroups<br>$S$ fixes only itself'
+    wide: [22, 222, 34, 104]
+    narrow: [22, 220, 42, 146]
+  cosets:
+    text: '$n_p \cdot k$ and $k$ leave the same remainder, and $p$ does not divide $k$'
+    wide: [74, 222, 38, 106]
+    narrow: [75, 220, 46, 146]
+  stays:
+    text: 'If $S$ fixes $R$,<br>then $R = S$'
+    wide: [13, 396, 23, 88]
+    narrow: [14, 440, 27, 104]
+  inside:
+    text: '$S$ fixes $k$ of its $m$ cosets, those in $N(S)$'
+    wide: [64, 396, 21.5, 104]
+    narrow: [68, 570, 38, 118]
+  conjugate:
+    text: 'All Sylow<br>$p$-subgroups<br>are conjugate,<br>so $m = n_p \cdot k$'
+    wide: [88, 396, 22, 122]
+    narrow: [82, 408, 34, 150]
+  points:
+    text: '$S$ moves a finite set. Its size and the number of fixed points leave the same remainder modulo $p$'
+    wide: [44, 616, 62, 102]
+    narrow: [50, 768, 94, 122]
+    tone: ground
+struts:
+  - [among, goal, 14, -20]
+  - [cosets, goal, 14, 20]
+  - [stays, among, 13, -8]
+  - [points, among, 14, [-6, 40]]
+  - [inside, cosets, 13, [0, -150]]
+  - [conjugate, cosets, 13, 8]
+  - [points, cosets, 13, [-240, -230]]
+routes:
+  - {text: Sylow subgroups, wide: [16, 134], narrow: [16, 120]}
+  - {text: cosets, wide: [80, 134], narrow: [84, 120]}

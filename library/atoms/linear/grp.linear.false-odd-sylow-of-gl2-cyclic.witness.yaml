@@ -36,9 +36,8 @@ requires:
   reason: A subgroup of order 9 in a group of order 180 is a Sylow 3-subgroup.
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
-  reason: The multiplicative group of the field is cyclic, so its elements of order dividing r^e form
-    a cyclic subgroup of order r^e; this gives the general shape of the Sylow subgroup when r divides
-    q - 1.
+  reason: The multiplicative group of the field is cyclic, so its elements of order dividing r^e form a cyclic subgroup
+    of order r^e; this gives the general shape of the Sylow subgroup when r divides q - 1.
 references:
 - grp.linear.order-of-gl
 - grp.linear.triangular-and-diagonal-groups
@@ -47,3 +46,10 @@ source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 494
   last: 494
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B10.lean
+  declaration: Arche.Lessons.Sol.L4.B10.odd_sylow
+  scope: Over every field with 4 elements the diagonal matrices form a Sylow 3-subgroup isomorphic to C_3 x C_3,
+    so the claim is false, and SL_2 has order 60 with Sylow 3-subgroups of order 3. Also the general shape of the
+    Sylow r-subgroups of GL_2 and SL_2 when the odd prime r divides q - 1, and that the claim holds for fields with
+    2 or 3 elements.

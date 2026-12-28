@@ -159,7 +159,7 @@ const SYMBOL: Record<string, string> = {
   cap: "∩", cup: "∪", cdot: "·", times: "×", rtimes: "⋊", ltimes: "⋉", to: "→", mapsto: "↦", le: "≤", leq: "≤", ge: "≥", ne: "≠", neq: "≠",
   in: "∈", notin: "∉", subseteq: "⊆", trianglelefteq: "⊴", triangleleft: "◁", cong: "≅", equiv: "≡", mid: "∣", nmid: "∤", lt: "<", gt: ">",
   langle: "⟨", rangle: "⟩", lbrace: "{", rbrace: "}", pi: "π", varphi: "φ", phi: "φ", psi: "ψ", rho: "ρ", sigma: "σ", tau: "τ", alpha: "α",
-  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯",
+  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯", ell: "ℓ",
   quad: " ", qquad: "  ", pm: "±", iff: "⇔", Rightarrow: "⇒", lvert: "|", rvert: "|", lambda: "λ", delta: "δ", theta: "θ", gamma: "γ",
 };
 const BB: Record<string, string> = { Z: "ℤ", Q: "ℚ", R: "ℝ", C: "ℂ", N: "ℕ", F: "𝔽" };

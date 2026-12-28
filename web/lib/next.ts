@@ -125,6 +125,7 @@ export function nextData(): NextData {
       role: r.reading.role,
       needs: r.needs,
       because: r.needs.map((j) => inline(r.reading.needs[readings[j].id] ?? "")),
+      helps: readings.flatMap((x, j) => (x.id in r.reading.helps ? [j] : [])),
       able: r.reading.able[0] && inline(r.reading.able[0]),
       tree: subjects.findIndex((t) => t.id === r.tree),
       opens: opened[i],

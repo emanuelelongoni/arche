@@ -25,6 +25,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | The treatises and subjects, `library/treatises/*.md` and `library/subjects/*.md`, the first with `certificates/*.json` | `lib/treatises.ts`, and `scenes/*.js` for what is drawn | when the site is built |
+| The inquiries in chapters, `library/inquiries/*/text.md` | `lib/written.ts`, and `inquiry/index.js` for the pieces beside them | when the site is built; for a review of an answer, when it is asked for |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
 | `library/placement/*.yaml`, `library/placement/steps/*.yaml`, `library/paths/ideas.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |

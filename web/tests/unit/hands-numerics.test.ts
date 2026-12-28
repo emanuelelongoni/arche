@@ -91,7 +91,14 @@ test("steps: the tables of the readings", () => {
   near(wrong(1, 10), 0.0042, 1e-4);
   near(wrong(2, 10), 0.000002, 1e-6);
   assert.equal(S.money(0, 100000, 6), 2.5);
-  near(wrong(0, 1000, 6), 0.0014, 1e-4);
+  for (const [n, e] of [[100, 0.0134], [1000, 0.0013], [10000, 0.0021], [100000, 0.2183]]) near(wrong(0, n, 6), e, 5e-5);
+  assert.equal(S.money(0, 16, 3), 2.67);
+  near(wrong(1, 128, 5) / wrong(1, 256, 5), 37.5, 0.1);
+  // Without rounding, doubling the steps gains something, and never more than the order says.
+  for (const m of [0, 1, 2]) for (let k = 0; k < (m === 2 ? 7 : 12); k++) {
+    const gain = wrong(m, 2 ** k) / wrong(m, 2 ** (k + 1));
+    assert.ok(gain > 1 && gain < 2 ** [1, 2, 4][m] * 1.02, `${m} ${k} ${gain}`);
+  }
   const rule = (a: number, n: number) => Math.abs(Math.E - S.moneyByRule(a, n));
   near(rule(-4, 5), 0.016, 1e-3);
   near(rule(-4, 10), 2.9, 0.1);

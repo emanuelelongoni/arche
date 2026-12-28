@@ -80,9 +80,11 @@ export default function OwnSteps() {
             ? "Further to the right this picture does not go."
             : good
               ? `Twice as many steps would make it about ${ideal} times smaller. This is the order ${[1, 2, 4][method]} at work.`
-              : k < best
-                ? "Twice as many steps do not bring the full gain here: either the steps are still too long, or rounding is already felt."
-                : "Here rounding is in charge. More steps cannot be relied on any more."}{" "}
+              : quotient === null || quotient < 1
+                ? "Here rounding is in charge. Twice as many steps would make the error larger."
+                : quotient < ideal
+                  ? `Twice as many steps would make it only ${dec(quotient, 1)} times smaller, and not ${ideal} times: either the steps are still too long, or rounding is felt.`
+                  : `Twice as many steps would make it ${dec(quotient, 1)} times smaller, more than the ${ideal} times of the order ${[1, 2, 4][method]}. This is luck with the rounding.`}{" "}
           With these {digits} digits the best of these numbers of steps is {spaced(2 ** best)}, and the error is then <Size e={mine[best]} />.
         </p>
       </div>

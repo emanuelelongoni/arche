@@ -1,12 +1,17 @@
 // Motions calculated in steps.
 
-/** Growth y' = y from 1 up to the time 1 in n steps, each value rounded to so many digits. */
-export const METHODS = [(h: number) => 1 + h, (h: number) => 1 + h + (h * h) / 2, (h: number) => 1 + h + (h * h) / 2 + h ** 3 / 6 + h ** 4 / 24];
+/** The factor of one step for y' = y with h = 1/n, as a fraction of whole numbers. */
+const METHODS = [(n: bigint) => [n + 1n, n], (n: bigint) => [2n * n * n + 2n * n + 1n, 2n * n * n], (n: bigint) => [24n * n ** 4n + 24n * n ** 3n + 12n * n * n + 4n * n + 1n, 24n * n ** 4n]];
+/**
+ * Growth y' = y from 1 up to the time 1 in n steps, each value rounded to so many digits, and to the larger number if two are equally near.
+ * In whole numbers, since in the machine a product may fall just below the half.
+ */
 export function money(method: number, n: number, digits: number) {
-  const [q, unit] = [METHODS[method](1 / n), 10 ** (digits - 1)];
-  let z = 1;
-  for (let k = 0; k < n; k++) z = Math.round(z * q * unit) / unit;
-  return z;
+  const [over, under] = METHODS[method](BigInt(n));
+  const unit = 10n ** BigInt(digits - 1);
+  let z = unit;
+  for (let k = 0; k < n; k++) z = (2n * z * over + under) / (2n * under);
+  return Number(z) / Number(unit);
 }
 
 /** The rules with two old values that are exact for 1, t and t²: one for each number a, z'' = a z' + (1 - a) z + h((2 - a/2) f' - (a/2) f). */

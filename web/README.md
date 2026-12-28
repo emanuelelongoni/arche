@@ -71,6 +71,7 @@ Readers come with weak phones and slow or costly lines. `node scripts/speed.mjs 
 - **Tools that come later.** Whatever a reader needs only after a press (the editor for formulas, the writing layer, the menu of a drawn object) is a part made with `later` (`components/later.tsx`, `components/study/parts.tsx`): it is fetched when wanted, or once the page is quiet, and offers to try again if the line fails. Do not import these from a page directly.
 - **Long readings.** On a narrow screen the parts further down are placed only once the page is there, a few at a time (`components/Veil.tsx`). The writing layer waits for that, since the pencil relies on true heights.
 - **The front page.** `proxy.ts` finds the date where the reader is and shows `app/front/[date]`, which is made once for each date and kept near the readers. So nothing on it may depend on the request.
+- **The map.** What has not changed since the last frame is kept as a picture (`Kept` in `lib/crown/engine.ts`). Whatever else the plant comes to depend on belongs into `looks()`, or an old picture stays.
 - **Style sheets.** The rules of the page of the day are in `app/days.css`, which only its pages import; those of the header are in `app/goto.css`.
 
 ## Not here

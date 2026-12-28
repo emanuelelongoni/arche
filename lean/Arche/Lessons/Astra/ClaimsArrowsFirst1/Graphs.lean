@@ -183,7 +183,7 @@ lemma simple [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y) (n : 
     n ?_ gx hy
   intro V _ T hs h
   by_cases irr : ∀ x, ¬ T x x
-  · exact test V ⟨T,⟨fun _ _ => hs⟩,⟨irr⟩⟩ h
+  · exact test V ⟨T,⟨fun _ _ e => hs e⟩,⟨irr⟩⟩ h
   push Not at irr
   obtain ⟨x,hx⟩ := irr
   have z {W : Type u} (A : SimpleGraph W) : Nat.card (T →r A.Adj) = 0 :=
@@ -194,7 +194,7 @@ theorem lovasz [Finite X] [Finite Y] [Nonempty X] [Nonempty Y]
     (G : SimpleGraph X) (H : SimpleGraph Y)
     (test : ∀ (V : Type u) [Finite V] [Nonempty V] (T : SimpleGraph V), Nat.card V ≤ Nat.card X →
       Nat.card (T →g G) = Nat.card (T →g H)) : Nonempty (G ≃g H) := by
-  have p := test PUnit.{u+1} ⊥ (by simpa using (Nat.card_pos : 0 < Nat.card X))
+  have p := test PUnit.{u+1} ⊥ (by simp only [Nat.card_eq_fintype_card,Fintype.card_punit]; exact Nat.card_pos)
   have eq := (Nat.card_congr (onePoint G.Adj)).symm.trans (p.trans (Nat.card_congr (onePoint H.Adj)))
   refine simple G H (Nat.card X) ?_ le_rfl eq.ge
   intro V _ T h

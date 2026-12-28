@@ -25,8 +25,8 @@ private theorem quotient_test (f g : MvPolynomial (Fin n) ℤ)
   have he' (p : MvPolynomial (Fin n) ℤ) : aeval x p = π p := DFunLike.congr_fun he p
   have hf : π f = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
   have hg := h _ x ((he' f).trans hf)
-  rw [he'] at hg
-  exact Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp hg)
+  have hπ : π g = 0 := (he' g).symm.trans hg
+  exact Ideal.mem_span_singleton.mp ((Ideal.Quotient.eq_zero_iff_mem (I := I)).mp hπ)
 
 theorem equations (f g : MvPolynomial (Fin n) ℤ) :
     ((∀ (R : Type) [CommRing R] (x : Fin n → R), aeval x f = 0 → aeval x g = 0) → f ∣ g) ∧
@@ -60,9 +60,9 @@ theorem complex_zeros (f g : ℂ[X]) (hf : 0 < f.natDegree)
   have product (s : Multiset ℂ) : (s.map (fun _ => g)).prod = g ^ s.card := by
     induction s using Multiset.induction_on with
     | empty => simp
-    | cons x s ih => simp [ih,pow_succ']
+    | cons x s ih => simp [pow_succ']
   rw [product, ← sp.natDegree_eq_card_roots] at dv
-  have both := mul_dvd_mul unit.dvd dv
+  have both := mul_dvd_mul (unit.dvd : C f.leadingCoeff ∣ 1) dv
   rwa [← sp.eq_prod_roots,one_mul] at both
 
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Polynomials

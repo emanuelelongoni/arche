@@ -13,7 +13,9 @@ piles:
     rows: ['No two different cars overlap', 'Two cars have the distance $\tfrac12$, and no others overlap', 'All four stand at the same place']
     answer: [4, 5, 16]
     explanation: 'The four pairs of a car with itself give $4$. A distance of $\tfrac12$ gives an overlap of $\tfrac12$, and it counts twice. If all stand at one place, each of the $16$ pairs gives $1$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
   - id: dev.geo.eight.bound.counted-twice/how-small
     marks: {purpose: sum-over-pairs, capability: explain, about: [geo.eight.linear-bound], needs: [], world: circle, load: 2, belief: The sum over the pairs can be made as small as the number of cars.}
     form: choice
@@ -22,7 +24,9 @@ piles:
     notes: ['', 'It is at least $12$. But for exactly $12$ no two cars could overlap.', 'Put all cars at one place.', 'It depends on them, but how many cars are above a place on average?']
     answer: 0
     explanation: 'On average $\tfrac{12}8$ cars stand above a place. The sum is the integral of the square of their number, and so at least $8 \cdot \left(\tfrac{12}8\right)^2 = 18$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
 - name: waves
   title: Which functions will do?
   show: 1
@@ -38,7 +42,9 @@ piles:
     notes: ['', 'Take a single place, $N = 1$.', '', 'Take two places with the distance $\tfrac12$.']
     answer: [0, 2]
     explanation: 'The constant $1$ contributes $N^2$, and a term $c\cos 2\pi kx$ contributes $c$ times a square. So positive shares are enough, although $1 + 3\cos 2\pi x$ is itself often negative. For $1 - \cos 2\pi x$ a single place gives $0$. For the last one, the places $0$ and $\tfrac12$ give $4 + 0 - 2 = 2$, less than $4$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
 - name: bound
   title: What the bound knows
   show: 2
@@ -53,7 +59,9 @@ piles:
     notes: ['', 'What happens to $\hat f(0)$?', 'What happens to $f(0)$?', 'Which sign has changed?']
     answer: 0
     explanation: 'All signs stay, and $f(0)$ and $\hat f(0)$ are both multiplied by $5$. Only the shape of $f$ counts.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
   - id: dev.geo.eight.bound.counted-twice/which-line
     marks: {purpose: read-the-bound, capability: explain, about: [geo.eight.linear-bound], needs: [], world: 'R^n', load: 2, belief: The two conditions on signs concern the same points.}
     form: fault
@@ -65,4 +73,6 @@ piles:
     - 'So $\frac ND \le \frac{f(0)}{\hat f(0)}$.'
     answer: 2
     explanation: 'To keep only the term with $y = 0$ one must know that no other term is negative. The squares are not negative, but $\hat f(y)$ may be.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open

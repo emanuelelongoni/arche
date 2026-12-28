@@ -13,7 +13,9 @@ piles:
     rows: ['$z^2$', '$7z + 3$', '$5z^2 - 4z$']
     answer: [2, 0, 10]
     explanation: '$(z+1)^2 + (z-1)^2 = 2z^2 + 2$, so $z^2$ gives $2$. For $z$ the two shifts cancel, and a constant gives $1 - 2 + 1 = 0$ times itself. So only the square counts, and $5z^2$ gives $10$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
 - name: zeros
   title: Where the formula speaks
   show: 1
@@ -31,7 +33,9 @@ piles:
     - 'So $\frac{h(s)}{s - 2}$ tends to $0$ if $s > 2$ tends to $2$.'
     answer: 2
     explanation: 'The integral is $\frac1{\pi(s - 2)}$, and it grows beyond all bounds near $2$. So $h(s)$ is nearly $\frac{\pi^2(s-2)^2}{\pi(s-2)} = \pi(s - 2)$. One of the two zeros is left.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
 - name: letters
   title: Playing with three letters
   show: 2
@@ -46,7 +50,9 @@ piles:
     notes: ['', 'What is $(-U)^2$?', 'What does $W - U$ become?', 'That would be a change of sign of the whole. Replace each letter.']
     answer: 0
     explanation: 'Above, $V + W$ becomes $W + V$, and $(-U)^2 = U^2$. In the second fraction $W - U$ becomes $V + U$, and $V^2$ becomes $W^2$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
   - id: dev.geo.eight.paths.four-ways-to-i/where-does-it-go
     marks: {purpose: follow-the-paths, capability: apply, about: [geo.eight.functional-equation], needs: [], world: upper half-plane, load: 1, belief: The map takes the lower half of the imaginary axis to itself.}
     form: choice
@@ -55,4 +61,6 @@ piles:
     notes: ['', 'What is $\frac1i$?', 'Only $i$ stays where it is.', 'Begin with $z = \tfrac14i$.']
     answer: 0
     explanation: 'For $z = it$ we have $-\frac1{it} = \frac it$. So $\tfrac14i$ goes to $4i$, and $i$ to itself. The lower half of the axis goes to the upper one, and is run through the other way.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open

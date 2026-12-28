@@ -13,7 +13,9 @@ piles:
     rows: ['$f(0)$', 'The sum of $f$ over the grid', '$\hat f(0)/D$']
     answer: [4, 4, 2]
     explanation: 'The tent is $0$ at all multiples of $2$ but $0$. So nothing is lost between the first two. The dual grid consists of the multiples of $\tfrac12$, and there $\hat f$ is not always $0$. The missing $2$ is what these values contribute.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
   - id: dev.geo.eight.perfect.nothing-lost/must-vanish
     marks: {purpose: read-off-zeros, capability: apply, about: [geo.eight.equality], needs: [], world: real line, load: 2, belief: The function and its transform vanish at the same points.}
     form: choice
@@ -23,7 +25,9 @@ piles:
     notes: ['', '$1$ is not in the grid.', '', '', 'Is $2 \cdot \tfrac14$ a whole number?']
     answer: [0, 2, 3]
     explanation: '$f$ must vanish at the multiples of $2$ other than $0$. The dual grid consists of all $y$ for which $2y$ is a whole number. These are the multiples of $\tfrac12$, and $\hat f$ vanishes at them, but for $0$. The stretched tent $\max(0, 1 - \tfrac12|x|)$ is such a function, and for it neither of the other two values is $0$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
 - name: portrait
   title: Touch or cross
   show: 1
@@ -38,7 +42,9 @@ piles:
     notes: ['', '$\hat f$ is nowhere negative.', '$\hat f$ is nowhere negative.', 'Beyond $\sqrt2$ the function $f$ is nowhere positive.']
     answer: 0
     explanation: 'A function that is nowhere negative never changes its sign, so $\hat f$ does not. Beyond $\sqrt2$ the function $f$ is nowhere positive. At $\sqrt2$ itself nothing is said about the shorter side, and there $f$ may be positive.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
 - name: parts
   title: Taken apart
   show: 2
@@ -52,7 +58,9 @@ piles:
     rows: ['$a$', '$b$', 'the transform of $b$']
     answer: [4, -3, 3]
     explanation: '$a$ is half the sum, $b$ is half the difference $f - \hat f$. Together they give $4 - 3 = 1$, and $4 + 3 = 7$ after the transform.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open
   - id: dev.geo.eight.perfect.nothing-lost/the-bell
     marks: {purpose: both-conditions, capability: recognise, about: [geo.eight.one-sign, geo.eight.linear-bound], needs: [], world: 'R^n', load: 1, belief: A function that is its own transform and decreases fast gives a bound.}
     form: choice
@@ -61,4 +69,6 @@ piles:
     notes: ['', '$\hat f = f$ is positive.', '$\hat f(0) = 1$.', 'It decreases faster than every power.']
     answer: 0
     explanation: 'It is positive everywhere. A function with $\hat f = f$ always breaks one of the conditions, and here it is this one.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      scope: To be written.
+      status: open

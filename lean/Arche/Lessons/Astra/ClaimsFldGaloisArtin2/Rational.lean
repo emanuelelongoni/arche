@@ -129,7 +129,7 @@ lemma stable (y : L) (hy : y ∈ images) : 1-y ∈ images ∧ 1/y ∈ images := 
   · exact ⟨.inr (.inr (.inr (.inr (.inr (by field_simp; ring))))),
       .inr (.inl (by simp))⟩
   · exact ⟨.inr (.inr (.inl (by field_simp; ring))), .inr (.inr (.inr (.inr (.inr (by simp)))))⟩
-  · exact ⟨.inr (.inr (.inr (.inl (by field_simp; ring))))), .inr (.inr (.inr (.inr (.inl (by simp)))))⟩
+  · exact ⟨.inr (.inr (.inr (.inl (by field_simp; ring)))), .inr (.inr (.inr (.inr (.inl (by simp)))))⟩
 
 lemma generators : ∃ a b : Aut, a X = 1-X ∧ b X = 1/X ∧ a⁻¹ = a ∧ b⁻¹ = b := by
   obtain ⟨a,ha,ia⟩ := involution (1-X) (fun h => RatFunc.transcendental_X
@@ -139,6 +139,108 @@ lemma generators : ∃ a b : Aut, a X = 1-X ∧ b X = 1/X ∧ a⁻¹ = a ∧ b�
     (by simpa using h.inv))
     (by intro φ h; rw [map_div₀, map_one, h]; simp)
   exact ⟨a,b,ha,hb,ia,ib⟩
+
+lemma elements {a b : Aut} (ha : a X = 1-X) (hb : b X = 1/X)
+    (ia : a⁻¹ = a) (ib : b⁻¹ = b) :
+    (fun σ : Aut => σ X) '' (Subgroup.closure {a,b} : Set Aut) = images := by
+  let G := Subgroup.closure ({a,b} : Set Aut)
+  have ma : a ∈ G := Subgroup.subset_closure (by simp)
+  have mb : b ∈ G := Subgroup.subset_closure (by simp)
+  apply Set.Subset.antisymm
+  · rintro _ ⟨σ,hσ,rfl⟩
+    change σ X ∈ images
+    have act (τ : Aut) (hτ : τ X ∈ images) (ρ : Aut) (hρ : ρ ∈ ({a,b} : Set Aut)) :
+        (τ * ρ) X ∈ images := by
+      change τ (ρ X) ∈ images
+      rcases hρ with rfl | h
+      · rw [ha, map_sub, map_one]; exact (stable _ hτ).1
+      · rw [mem_singleton_iff.mp h, hb, map_div₀, map_one]; exact (stable _ hτ).2
+    induction hσ using Subgroup.closure_induction_right with
+    | one => exact .inl rfl
+    | mul_right x _ y hy ih => exact act x ih y hy
+    | mul_inv_cancel x _ y hy ih =>
+      have hy' : y⁻¹ = y := by
+        simp only [mem_insert_iff, mem_singleton_iff] at hy
+        rcases hy with rfl | rfl
+        exacts [ia, ib]
+      rw [hy']; exact act x ih y hy
+  · intro y hy
+    simp only [images, mem_insert_iff, mem_singleton_iff] at hy
+    rcases hy with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact ⟨1, G.one_mem, rfl⟩
+    · exact ⟨a,ma,ha⟩
+    · exact ⟨b,mb,hb⟩
+    · refine ⟨a*b,G.mul_mem ma mb, ?_⟩
+      change a (b X) = _
+      rw [hb, map_div₀, map_one, ha]
+    · refine ⟨b*a,G.mul_mem mb ma, ?_⟩
+      change b (a X) = _
+      rw [ha, map_sub, map_one, hb]
+      field_simp [x0]
+    · refine ⟨(b*a)*b,G.mul_mem (G.mul_mem mb ma) mb, ?_⟩
+      change b (a (b X)) = _
+      rw [hb, map_div₀, map_one, ha, map_div₀, map_one, map_sub, map_one, hb]
+      rw [show 1-1/X = (X-1)/X by field_simp [x0]]
+      simp
+
+lemma count {a b : Aut} (ha : a X = 1-X) (hb : b X = 1/X)
+    (ia : a⁻¹ = a) (ib : b⁻¹ = b) : Nat.card (Subgroup.closure ({a,b} : Set Aut)) = 6 := by
+  let G := Subgroup.closure ({a,b} : Set Aut)
+  have ma : a ∈ G := Subgroup.subset_closure (by simp)
+  have mb : b ∈ G := Subgroup.subset_closure (by simp)
+  have inj : Function.Injective (fun σ : Aut => σ X) := fun _ _ h => auto_ext h
+  have he : Nat.card G = images.ncard := by
+    change Nat.card (G : Set Aut) = _
+    rw [Nat.card_coe_set_eq, ← elements ha hb ia ib, ncard_image_of_injective _ inj]
+  have upper : Nat.card G ≤ 6 := by
+    rw [he]
+    unfold images
+    iterate 5
+      refine (ncard_insert_le _ _).trans (Nat.add_le_add_right ?_ 1)
+    simp
+  have pos : 0 < Nat.card G := by
+    rw [he]
+    exact (ncard_pos (by unfold images; toFinite_tac)).mpr ⟨X,.inl rfl⟩
+  obtain ⟨σ,hs,_⟩ := even
+  have h2 : orderOf a = 2 := by
+    apply orderOf_eq_prime
+    · rw [sq, ← ia, inv_inv]
+      exact inv_mul_cancel _
+    · intro h
+      have e : X = 1-X := by rw [← ha, h]; rfl
+      have e' := congrArg σ e
+      rw [map_sub, map_one, hs] at e'
+      have : (1:L) = 0 := by linear_combination -(e+e')/2
+      exact one_ne_zero this
+  have h3 : orderOf (a*b) = 3 := by
+    apply orderOf_eq_prime
+    · have h : (a*b)^2 = b*a := by
+        apply auto_ext
+        rw [sq]
+        change a (b (a (b X))) = b (a X)
+        have eq : a (b X) = 1/(1-X) := by rw [hb, map_div₀, map_one, ha]
+        rw [eq, map_div₀, map_one, map_sub, map_one, hb, map_div₀, map_one,
+          map_sub, map_one, map_div₀, map_one, ha, map_sub, map_one, hb]
+        rw [show 1-1/(1-X) = X/(X-1) by
+          have h : 1-X ≠ 0 := by rw [← neg_sub X]; exact neg_ne_zero.mpr xm
+          field_simp [xm]; ring]
+        simp only [one_div, inv_div]
+        field_simp [x0]
+      rw [pow_succ, h, ← ib, ← ia, inv_inv, inv_inv]
+      simp
+    · intro h
+      have e : a = b := by rw [← mul_inv_eq_one, ib]; exact h
+      have t := ha.symm.trans ((congrArg (fun τ : Aut => τ X) e).trans hb)
+      have t' := congrArg σ t
+      rw [map_sub, map_one, map_div₀, map_one, hs, div_neg] at t'
+      have : (1:L) = 0 := by linear_combination (t+t')/2
+      exact one_ne_zero this
+  have d₂ := G.orderOf_dvd_natCard ma
+  have d₃ := G.orderOf_dvd_natCard (G.mul_mem ma mb)
+  rw [h2] at d₂
+  rw [h3] at d₃
+  change Nat.card G = 6
+  omega
 
 end
 end Arche.Lessons.Astra.ClaimsFldGaloisArtin2.Rational

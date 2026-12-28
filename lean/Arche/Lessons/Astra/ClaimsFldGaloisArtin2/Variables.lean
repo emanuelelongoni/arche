@@ -46,7 +46,7 @@ theorem every_group (G : Type*) [Group G] [Finite G] :
     exact (he ⟨j, hj⟩ z).symm.trans (hz _)
 
 
-/-- The order-p power map here need not be the *prime* Frobenius.
+/-- The p-th power map here need not be the *prime* Frobenius.
 The cardinality itself forces p to be a power of the characteristic. -/
 theorem finite_field (p n : ℕ) (hn : 1 ≤ n) (E : Type*) [Field E] [Finite E]
     (hc : Nat.card E = p ^ n) :
@@ -56,9 +56,9 @@ theorem finite_field (p n : ℕ) (hn : 1 ≤ n) (E : Type*) [Field E] [Finite E]
       Nat.card (fixedField (Subgroup.zpowers σ)) = p ∧
       finrank (fixedField (Subgroup.zpowers σ)) E = n := by
   classical
-  letI := Fintype.ofFinite E
+  let := Fintype.ofFinite E
   let K := (⊥ : Subfield E)
-  letI := Fintype.ofFinite K
+  let := Fintype.ofFinite K
   obtain ⟨q, hchar, m, hq, hm⟩ := FiniteField.card' E
   have : Fact q.Prime := ⟨hq⟩
   have hk : Fintype.card K = q := Subfield.fintypeCard_bot E q
@@ -67,7 +67,9 @@ theorem finite_field (p n : ℕ) (hn : 1 ≤ n) (E : Type*) [Field E] [Finite E]
     (by omega : n ≠ 0) (hm.symm.trans hc)
   have hdim : finrank K E = d * n := by
     apply Nat.pow_right_injective hq.two_le
-    rw [← pow_mul, ← hk, ← Module.card_eq_pow_finrank, hk, hc]
+    have h := Module.card_eq_pow_finrank (K := K) (V := E)
+    rw [hk] at h
+    exact h.symm.trans (hc.trans (pow_mul _ _ _).symm)
   have hd : 0 < d := Nat.pos_of_mul_pos_right (hdim ▸ Module.finrank_pos (R := K) (M := E))
   let φ := FiniteField.frobeniusAlgEquivOfAlgebraic K E
   have ho : orderOf φ = d * n :=
@@ -86,4 +88,27 @@ theorem finite_field (p n : ℕ) (hn : 1 ≤ n) (E : Type*) [Field E] [Finite E]
       (K := fixedField (Subgroup.zpowers (φ ^ d))) (V := E)
     rw [hdegree, Nat.card_eq_fintype_card (α := E), hc] at h
     exact h.symm
+
+
+/-- Both rows. The permutation-fixed field is given here as the fixed field
+of the range of the action, independently of its generators. -/
+theorem table (n : ℕ) (hn : 1 ≤ n) :
+    (∀ (p : ℕ) (E : Type*) [Field E] [Finite E], Nat.card E = p ^ n →
+      ∃ σ : Gal(E/(⊥ : Subfield E)), (∀ x, σ x = x ^ p) ∧
+        (∀ τ, τ ∈ Subgroup.zpowers σ ↔ ∃ k : ℕ, σ ^ k = τ) ∧
+        Nat.card (Subgroup.zpowers σ) = n ∧
+        Nat.card (fixedField (Subgroup.zpowers σ)) = p ∧
+        finrank (fixedField (Subgroup.zpowers σ)) E = n) ∧
+    (∀ σ i, act ℚ n σ (var ℚ n i) = var ℚ n (σ i)) ∧
+    finrank (fixedField (act ℚ n).range) (L n) = n.factorial := by
+  obtain ⟨hact, hfix, hdeg⟩ := symmetric n
+  have he : fixedField (act ℚ n).range = adjoin ℚ (Set.range (symm ℚ n)) := by
+    ext z
+    rw [mem_fixedField_iff, ← hfix]
+    exact ⟨fun h σ => h _ ⟨σ, rfl⟩, fun h => by rintro _ ⟨σ, rfl⟩; exact h σ⟩
+  refine ⟨fun p E _ _ => finite_field p n hn E, hact, ?_⟩
+  rw [he]
+  exact hdeg
+
+end Arche.Lessons.Astra.ClaimsFldGaloisArtin2.Variables
 

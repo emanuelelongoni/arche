@@ -644,6 +644,7 @@ lemma two_orbits (minus : (-1 : Q) ∈ G) (h : ordered G = [N G,N G]) : IsCyclic
   obtain ⟨o,ho⟩ := (mem_ordered G (N G)).mp (by simp [h])
   have eq : station G (axis G o.out) = G := by
     apply Subgroup.eq_of_le_of_card_ge inf_le_left
+    change Nat.card G ≤ Nat.card (station G (axis G o.out))
     rw [size _ minus, twice _ minus]
     exact le_of_eq (congrArg (2*·) ho.symm)
   have he : G = Subgroup.zpowers (gen G (axis G o.out)) :=
@@ -679,8 +680,117 @@ lemma positive (p : P G) (m : ℕ) (lo : 0 < m) (hi : m < n G (axis G p)) :
   simpa [Complex.exp_mul_I,← Complex.ofReal_sin,← Complex.ofReal_cos] using
     (show 0 < Real.sin t from Real.sin_pos_of_pos_of_lt_pi h.1 h.2)
 
-#check Equiv.ofBijective
-#check MulEquiv.surjective
-#check Subgroup.map_equiv
-#check Module.finrank_span_singleton
+
+
+/-- The projective point of a unit axis, in the unit quaternion model of SU(2). -/
+def point (x : Axis) : CP := ⟨eig x,dim x⟩
+
+lemma move_iff (q : Q) (x y : Axis) :
+    image q x = y ↔ ∀ v, psi q.val *ᵥ v ∈ eig y ↔ v ∈ eig x := by
+  constructor
+  · rintro rfl; exact moves q x
+  · intro h
+    apply line_inj
+    ext w
+    obtain ⟨v,rfl⟩ := onto_vec q w
+    exact (moves q x v).trans (h v).symm
+
+lemma poles_bij : Function.Bijective point := by
+  refine ⟨fun _ _ h => line_inj (congrArg (fun L : CP => L.val) h),?_⟩
+  intro L
+  obtain ⟨x,hx⟩ := line_onto L
+  exact ⟨x,Subtype.ext hx⟩
+
+/-- Part (a), with the stabilizer order and its uniquely specified generator. -/
+def OnePole : Prop :=
+  ∀ p : P G, let x := axis G p
+    2 ≤ n G x ∧ Nat.card (station G x) = 2 * n G x ∧
+    IsCyclic (station G x) ∧ Generator G x (gen G x) ∧
+    (∃! q, Generator G x q) ∧ gen G x ^ n G x = -1 ∧ gen G x ∈ G ∧
+    (∀ r ∈ orbit (R G) p, n G x = n G (axis G r)) ∧
+    Nat.card (orbit (R G) p) = N G / n G x
+
+lemma a (minus : (-1 : Q) ∈ G) : OnePole G := by
+  intro p
+  have eq := generate G minus _ (two G p)
+  refine ⟨two G p,size G minus _,?_,?_,generator G minus p,genHalf G _ (two G p),
+    belongs G minus _ (two G p),invariant G p,?_⟩
+  · rw [eq]; exact Subgroup.isCyclic_zpowers _
+  · let x := axis G p
+    refine ⟨eq,split x _,?_⟩
+    intro w hw
+    have e := split (opposite x) (-(Real.pi/n G x)) w (perp x w hw)
+    rw [negative_angle] at e
+    exact e
+  · exact (Nat.div_eq_of_eq_mul_left (by have := two G p; omega) (orbitSize G p).symm).symm
+
+/-- Part (b). Positive imaginary part labels the selected half of each cyclic group. -/
+def EachElement : Prop :=
+  (∀ q ∈ G, q ≠ 1 → q ≠ -1 →
+    ∃! t : P G × ℕ, 0 < t.2 ∧ t.2 < n G (axis G t.1) ∧ gen G (axis G t.1)^t.2 = q) ∧
+  ∀ p : P G, ∀ m : ℕ, 0 < m → m < n G (axis G p) →
+    gen G (axis G p) ^ m ≠ 1 ∧ gen G (axis G p) ^ m ≠ -1 ∧
+    ∃ z : ℂ, 0 < z.im ∧ ∀ v ∈ eig (axis G p),
+      psi ((gen G (axis G p))^m : Q).val *ᵥ v = z • v
+
+lemma b (minus : (-1 : Q) ∈ G) : EachElement G := by
+  refine ⟨?_,fun p m lo hi => ⟨(necentral G _ (two G p) m lo hi).1,
+    (necentral G _ (two G p) m lo hi).2, positive G p m lo hi⟩⟩
+  intro q hq h1 h2
+  obtain ⟨p,m,lo,hi,eq⟩ := represent G minus q hq h1 h2
+  refine ⟨(p,m),⟨lo,hi,eq⟩,?_⟩
+  rintro ⟨r,j⟩ ⟨lj,uj,e⟩
+  have h := unique_rep G (axis G r) (axis G p) j m lj uj lo hi (e.trans eq.symm)
+  exact Prod.ext (Subtype.ext (congrArg (fun x : Axis => x.val) h.1)) h.2
+
+/-- Part (c). Ordered includes every orbit once, retaining repetitions. -/
+def Arithmetic : Prop :=
+  (N G = 1 → ordered G = []) ∧
+  (2 ≤ N G → (∑ o : Orbs G, PoleCountingEquation.term (depth G o)) =
+      2 - 2 / (N G : ℚ) ∧ PoleCountingEquation.Row (N G) (ordered G)) ∧
+  (ordered G = [N G,N G] → IsCyclic G)
+
+/-- Part (d). Each listed power stands for a conjugacy class, with equality
+precisely when both its exponent and the pole orbit are unchanged. -/
+def ClassFacts (minus : (-1 : Q) ∈ G) : Prop :=
+  (∀ a : G, a = 1 ∨ a = minusG G minus → ∀ b : G, IsConj a b ↔ a = b) ∧
+  (∀ p r : P G, ∀ i j : ℕ, 0 < i → i < n G (axis G p) → 0 < j → j < n G (axis G r) →
+    (IsConj (el G minus p i) (el G minus r j) ↔ r ∈ orbit (R G) p ∧ i = j)) ∧
+  Nat.card (ConjClasses G) = 2 + ∑ o : Orbs G, (depth G o - 1)
+
+/-- Part (e). The group of matrices is expressed through the isomorphism
+su2. The pole space is parametrised by the rotation poles via point. -/
+def Geometry : Prop :=
+  (∀ q : Q, (su2 q).val = psi q.val) ∧ (su2 (-1)).val = -1 ∧
+  Function.Surjective pi ∧ (∀ q : Q, pi q = 1 ↔ q = 1 ∨ q = -1) ∧
+  Nat.card G = 2 * N G ∧
+  Function.Bijective point ∧
+  (∀ (q : Q) (x y : Axis),
+    image q x = y ↔ ∀ v, psi q.val *ᵥ v ∈ (point y).val ↔ v ∈ (point x).val) ∧
+  (∀ x : Axis, x.val ∈ poles (R G) ↔ ∃ q ∈ G, q ≠ 1 ∧ q ≠ -1 ∧ image q x = x) ∧
+  (∀ q : Q, ∀ x : Axis, q ∈ station G x ↔ q ∈ G ∧ image q x = x) ∧
+  (∀ p r : P G, r ∈ orbit (R G) p ↔ ∃ q ∈ G, image q (axis G p) = axis G r) ∧
+  (∀ p : P G, n G (axis G p) = Nat.card (stabilizer (R G) p)) ∧
+  ∀ p : P G, let x := axis G p
+    pi (gen G x) = rho x.val x.property (2*Real.pi/n G x)
+
+lemma geometry (minus : (-1 : Q) ∈ G) : Geometry G := by
+  refine ⟨fun _ => rfl,?_,onto,kernel,twice _ minus,poles_bij,move_iff,pole_equiv G,
+    station_mem G,transported G,ord G,?_⟩
+  · change psi (-1) = -1
+    rw [map_neg,psi_one]
+  · intro p
+    dsimp only [gen]
+    rw [pi_polar,mul_div_assoc]
+
+/-- All five conclusions for arbitrary finite subgroups of SU(2), written
+using the unit quaternion isomorphism. -/
+theorem certificate (minus : (-1 : Q) ∈ G) :
+    OnePole G ∧ EachElement G ∧ Arithmetic G ∧ ClassFacts G minus ∧ Geometry G :=
+  ⟨a G minus, b G minus, ⟨trivial_case G,fun h => ⟨pole_eq G minus,solve G minus h⟩,
+    two_orbits G minus⟩,⟨central_singletons G minus,classes G minus,class_card G minus⟩,
+    geometry G minus⟩
+
+end
+end Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Poles
 

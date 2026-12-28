@@ -91,7 +91,7 @@ export default function Balls() {
         </p>
         <p>
           In the first are …, {some(a)}, …{how !== "same" && <> In the second are …, {some(b)}, …</>}{" "}
-          {how === "apart" ? "Take larger radii, and one will swallow the other." : "When two balls meet, the one that is not larger lies in the other, for each point of a ball is its centre."}
+          {how === "apart" ? "Make one radius larger than the distance of the centres, and that ball will swallow the other." : "When two balls meet, the one that is not larger lies in the other, for each point of a ball is its centre."}
         </p>
       </div>
     </>

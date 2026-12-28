@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-distances-say" of the inquiry "nearness" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.near.limits.distances-alone/checks/
 mathematics: dev.ana.near.limits.distances-alone/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -19,7 +21,7 @@ $$1 + 2 + 4 + 8 + \cdots = -1 .$$
 
 Is this a joke? [Your computer lives by it][^computer]. We only decided what *close* should mean, and then used the words "as close as you like" as everybody does. But surely we cannot call just anything close. What must a notion of nearness obey, before one may speak of limits? And how much of what is true about limits do we then get for nothing?
 
-[^computer]: A counter with eight binary digits that shows $11111111$ has counted $1 + 2 + 4 + \cdots + 128 = 255$. Add $1$, and it shows $00000000$. So the computer uses $11111111$ to write $-1$.
+[^computer]: A counter with eight binary digits starts at $0$. After $1 + 2 + 4 + \cdots + 128 = 255$ steps it shows $11111111$, and after one more it shows $00000000$ again. So on this counter $255$ behaves as $-1$ should. Computers use this: in the usual way of writing whole numbers with a sign (*two's complement*), $11111111$ stands for $-1$.
 
 ::drills halvings
 
@@ -35,7 +37,7 @@ Suppose somebody else tells us what *close* shall mean. Which rules should it ob
 
 First let us turn closeness into a number. If the difference of $m$ and $n$ can be halved exactly $v$ times, say that their distance is $\tfrac1{2^v}$. It is $1$ if the difference is odd, $\tfrac12$ if it is even but not divisible by $4$, and so on. The number $0$ can be halved for ever, so a number has the distance $0$ from itself. Call this [the *halving distance*][^why-powers].
 
-[^why-powers]: Why powers of $\tfrac12$? Other positive numbers that sink to $0$ as $v$ grows would give the same limits. But halvings of a product add up: $12$ can be halved twice, $10$ once, and $120$ three times. So with powers of $\tfrac12$ the distance of a product from $0$ is the product of the distances from $0$. (Powers of $\tfrac13$ would do this too. That it is $\tfrac12$ is a choice.)
+[^why-powers]: Why powers of $\tfrac12$? With other positive numbers that sink to $0$ as $v$ grows, the same sequences would have the same limits. (Not all of them obey the laws that we shall find. If one halving counts $3$ and all others are as here, then from $0$ to $2$ it is $3$, but by way of $1$ only $1 + 1$.) But halvings of a product add up: $12$ can be halved twice, $10$ once, and $120$ three times. So with powers of $\tfrac12$ the distance of a product from $0$ is the product of the distances from $0$. (Powers of $\tfrac13$ would do this too. That it is $\tfrac12$ is a choice.)
 
 The words "closer and closer" are not enough for a limit. The numbers $1, \tfrac12, \tfrac13, \dots$ come closer and closer to $-1$, in the ordinary sense. What we mean is that the distance falls below every positive number, and stays below it.
 
@@ -96,6 +98,8 @@ $$\dots, -11, -3, 5, 13, 21, \dots$$
 
 Look at this ball from $13$ and not from $5$, and nothing changes: the same numbers differ from $13$ by a multiple of $8$. For the halving distance *every point of a ball is its centre*. For let $q$ be in $B(p, r)$. If $x$ is in $B(p, r)$ too, then its distance from $q$ is at most the larger of $d(x, p)$ and $d(p, q)$, so it is less than $r$, and $x$ is in $B(q, r)$. The other way round it is the same. So two balls with the same radius are equal, or they have no point in common.
 
+::live ana-near/balls
+
 :::note
 *Two subjects, one fact.* If you know groups: the ball around $0$ consists of the multiples of $8$ and is a subgroup, and the ball around $5$ is one of its cosets. That each of its points is a centre says that [a coset can be named by any of its elements](/read/dev.grp.cosets.lagrange.equal-cosets).
 :::
@@ -112,7 +116,9 @@ A sequence $x_1, x_2, \dots$ in a metric space is a *Cauchy sequence* if for eve
 
 Is there an integer $s$ to which our sums converge? Multiply and add: $3s_n + 1 = 4^n$. On the right we see that $3s_n + 1 \to 0$. But if $s_n \to s$, then $3s_n + 1 \to 3s + 1$, for the difference $3(s_n - s)$ can be halved at least as often as $s_n - s$. There is only one limit, so $3s + 1 = 0$. [No integer does this][^third-of-minus-one]. The sums settle, and there is nothing where they settle.
 
-[^third-of-minus-one]: A fraction does: $-\tfrac13$. A fraction with an odd denominator can be halved as often as its numerator. In this sense $s_n - \left(-\tfrac13\right) = \tfrac{4^n}3$ is as small as $4^n$. More about [such sizes of fractions](/atom/nt.padic.absolute-value).
+::live ana-near/own-walk
+
+[^third-of-minus-one]: A fraction does: $-\tfrac13$. If the denominator is odd, count how often one can halve before the numerator becomes odd. That is as often as for the numerator alone. In this sense $s_n - \left(-\tfrac13\right) = \tfrac{4^n}3$ is as small as $4^n$. More about [such sizes of fractions](/atom/nt.padic.absolute-value).
 
 A metric space is [*complete*](/atom/top.baire.complete) if every Cauchy sequence in it converges to a point of it. The integers with the halving distance are not complete. With the usual distance they are, though for a dull reason: two integers that are closer than $1$ are equal, so a Cauchy sequence stands still from some place on.
 
@@ -152,7 +158,7 @@ Take $f(x) = \tfrac1x$ for the numbers with $0 < x \le 1$. It is continuous at e
 
 $$\left|\frac1x - \frac1p\right| = \frac{|x - p|}{xp} \le \frac2{p^2}\,|x - p| .$$
 
-The smaller of $\tfrac p2$ and $\tfrac{p^2}2\varepsilon$ will do for $\delta$. But [near $0$ this $\delta$ becomes tiny][^reciprocal], and no other choice would help: $\tfrac1n$ and $\tfrac1{n+1}$ come as close to each other as you like, and their images differ by $1$. So $1, \tfrac12, \tfrac13, \dots$ is a Cauchy sequence, and its images $1, 2, 3, \dots$ march off.
+The smaller of $\tfrac p2$ and $\tfrac{p^2}2\varepsilon$ will do for $\delta$. But [near $0$ this $\delta$ becomes tiny][^reciprocal], and no other choice would help: $\tfrac1n$ and $\tfrac1{n+1}$ come as close to each other as you like, and their images differ by $1$. The sequence $1, \tfrac12, \tfrac13, \dots$ is a Cauchy sequence, for from the $N$th term on all terms lie between $0$ and $\tfrac1N$. Its images $1, 2, 3, \dots$ march off.
 
 [^reciprocal]: ![reciprocal]
   Two strips of the same height. In red, the parts of the axis that $\tfrac1x$ sends into them. The part that belongs to the upper one is much narrower.
@@ -194,7 +200,9 @@ and $\frac1{\sqrt x}$ exceeds every $L$ when $x$ is small enough. For $x = \tfra
 *The same map, two worlds.* Whether a map stretches or shrinks is not a property of its formula.
 :::
 
-How a map changes distances depends on what distance means. Take $f(x) = 1 + 2x$ on the integers. For the usual distance it doubles every distance. For the halving distance, it *halves* every distance, because the difference $2(x - y)$ can be halved once more than $x - y$. Start at $0$ and apply $f$ again and again: you get $1, 3, 7, 15, \dots$, our sums from the beginning. And $-1$ is the number that $f$ leaves alone. Is this an accident? If a map multiplies all distances by at most one common factor below $1$, and the space is complete and not empty, then [such a walk always leads to the solution of $x = f(x)$](/read/dev.ana.contract.banach.repeating-a-step). Our space is not complete, and we were lucky. With $1 + 4x$ the same walk gives $1, 5, 21, 85, \dots$, and we know that it arrives nowhere.
+How a map changes distances depends on what distance means. Take $f(x) = 1 + 2x$ on the integers. For the usual distance it doubles every distance. For the halving distance, it *halves* every distance, because for $x \ne y$ the difference $2(x - y)$ can be halved once more than $x - y$. Start at $0$ and apply $f$ again and again: you get $1, 3, 7, 15, \dots$, our sums from the beginning. And $-1$ is the number that $f$ leaves alone. Is this an accident? If a map sends a space into itself and multiplies all distances by at most one common factor below $1$, and the space is complete and not empty, then [such a walk always leads to the solution of $x = f(x)$](/read/dev.ana.contract.banach.repeating-a-step). Our space is not complete, and we were lucky. With $1 + 4x$ the same walk gives $1, 5, 21, 85, \dots$, and we know that it arrives nowhere.
+
+::live ana-near/own-walk show=pair
 
 ::drills promises
 
@@ -221,7 +229,9 @@ Let $f : X \to Y$ be a map between metric spaces.
 - If $f$ is uniformly continuous, it sends Cauchy sequences to Cauchy sequences.
 :::
 
-So one sequence is enough to refute continuity, and one pair of sequences to refute uniform continuity. The third promise is not seen in this way: the square root on the numbers from $0$ to $1$ passes both tests. And the last line of the theorem cannot be turned round. On the real line $x^2$ sends Cauchy sequences to Cauchy sequences, and we are about to see that it is not uniformly continuous.
+So one sequence is enough to refute continuity, and one pair of sequences to refute uniform continuity. The third promise is not seen in this way: the square root on the numbers from $0$ to $1$ passes both tests. And the last line of the theorem cannot be turned round. On the real line [$x^2$ sends Cauchy sequences to Cauchy sequences][^squares], and we are about to see that it is not uniformly continuous.
+
+[^squares]: A Cauchy sequence is bounded: from some place on, all terms are within $1$ of one of them, and only finitely many come before. If $|x_n| \le M$ for all $n$, then $|x_m^2 - x_n^2| = |x_m + x_n|\,|x_m - x_n| \le 2M\,|x_m - x_n|$.
 
 ::drills tests
 

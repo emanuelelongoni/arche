@@ -43,7 +43,9 @@ private lemma poly (T : Mat) (a b c : ℚ) :
   simp only [add_mul,mul_add,smul_mul_assoc,mul_smul_comm,one_mul,mul_one,h2,h]
 
 private lemma entries {A B : Mat} (h : A * B = B * A) :
-    ∀ i j, (A*B) i j = (B*A) i j := fun i j => by rw [h]
+    ∀ i j, (∑ k, A i k * B k j) = ∑ k, B i k * A k j := by
+  intro i j
+  rw [← Matrix.mul_apply,← Matrix.mul_apply,h]
 
 private lemma one : finrank ℚ (twice scalarT) = 1 := by
   apply dim scalarT ![(0,0)]
@@ -52,13 +54,61 @@ private lemma one : finrank ℚ (twice scalarT) = 1 := by
       ext i j; fin_cases i <;> fin_cases j <;> norm_num [shift,scalarT,mul_apply,Fin.sum_univ_succ]))
     have K := entries (h (!![0,0,0; 0,0,0; 1,0,0]) (by
       ext i j; fin_cases i <;> fin_cases j <;> norm_num [scalarT,mul_apply,Fin.sum_univ_succ]))
-    norm_num [Fin.forall_fin_succ,shift,mul_apply,Fin.sum_univ_succ] at H K e
-    trace_state
+    norm_num [Fin.forall_fin_succ,shift,Fin.sum_univ_succ] at H K e
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num <;> grind +verbose
+    fin_cases i <;> fin_cases j <;> norm_num <;> grind
   · intro x
     refine ⟨_,poly scalarT (x 0) 0 0,?_⟩
     intro i
     fin_cases i
     simp
 
+private lemma two : finrank ℚ (twice diagonalT) = 2 := by
+  apply dim diagonalT ![(0,0),(1,1)]
+  · intro A h e
+    have H := entries (h (!![0,0,0; 0,0,1; 0,0,0]) (by
+      ext i j; fin_cases i <;> fin_cases j <;> norm_num [diagonalT,mul_apply,Fin.sum_univ_succ]))
+    have K := entries (h (!![0,0,0; 0,0,0; 0,1,0]) (by
+      ext i j; fin_cases i <;> fin_cases j <;> norm_num [diagonalT,mul_apply,Fin.sum_univ_succ]))
+    norm_num [Fin.forall_fin_succ,Fin.sum_univ_succ] at H K e
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num <;> grind
+  · intro x
+    refine ⟨_,poly diagonalT (2*x 0-x 1) (x 1-x 0) 0,?_⟩
+    intro i
+    fin_cases i <;> norm_num [diagonalT] <;> ring
+
+private lemma three : finrank ℚ (twice shift) = 3 := by
+  apply dim shift ![(0,0),(0,1),(0,2)]
+  · intro A h e
+    have H := entries (h shift rfl)
+    norm_num [Fin.forall_fin_succ,shift,Fin.sum_univ_succ] at H e
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num <;> grind
+  · intro x
+    refine ⟨_,poly shift (x 0) (x 1) (x 2),?_⟩
+    intro i
+    fin_cases i <;> norm_num [shift,mul_apply,Fin.sum_univ_succ]
+
+private lemma four : finrank ℚ (twice short) = 2 := by
+  apply dim short ![(0,0),(0,1)]
+  · intro A h e
+    have H := entries (h (!![0,0,1; 0,0,0; 0,0,0]) (by
+      ext i j; fin_cases i <;> fin_cases j <;> norm_num [short,mul_apply,Fin.sum_univ_succ]))
+    have K := entries (h (!![0,0,0; 0,0,0; 0,1,0]) (by
+      ext i j; fin_cases i <;> fin_cases j <;> norm_num [short,mul_apply,Fin.sum_univ_succ]))
+    norm_num [Fin.forall_fin_succ,Fin.sum_univ_succ] at H K e
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num <;> grind
+  · intro x
+    refine ⟨_,poly short (x 0) (x 1) 0,?_⟩
+    intro i
+    fin_cases i <;> norm_num [short]
+
+theorem certificate :
+    finrank ℚ (twice scalarT) = 1 ∧ finrank ℚ (twice diagonalT) = 2 ∧
+    finrank ℚ (twice shift) = 3 ∧ finrank ℚ (twice short) = 2 :=
+  ⟨one,two,three,four⟩
+
+end
+end Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Dimensions

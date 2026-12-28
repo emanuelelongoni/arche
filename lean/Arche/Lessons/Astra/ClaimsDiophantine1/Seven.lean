@@ -38,7 +38,7 @@ theorem certificate (x y : ℤ) : y^2 ≠ x^3+7 := by
   have dy : (p : ℤ) ∣ y^2+1 := by
     rw [show y^2+1 = n*(x+2) by unfold n; linear_combination e]
     exact dvd_mul_of_dvd_left dp _
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   have h := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr dy
   push_cast at h
   have sqr : IsSquare (-1 : ZMod p) := ⟨y,by rw [← pow_two]; exact (eq_neg_of_add_eq_zero_left h).symm⟩

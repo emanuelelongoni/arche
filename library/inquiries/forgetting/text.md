@@ -252,7 +252,7 @@ Go back through the steps, the last one first, and let all prices be $0$ at the 
 
 So it does not matter whether there are three inputs or a million. This is how the large programs of our time learn that recognise pictures or write sentences. They have an enormous number of settings, and one number $R$ says how bad the result is. In one run backwards the program finds out for *every* setting in which direction it should be moved a little. Seppo Linnainmaa published the method in 1976, for errors of rounding. Several people had it at about that time.
 
-There is a price that the law mentions only in passing. *One has to keep the intermediate results.* For the way back one needs the numbers of the way there, in the opposite order. Whoever goes forwards may forget. Whoever wants to come back must remember.
+There is a price that the law mentions only in passing. *One has to keep the intermediate results.* For the way back one needs the numbers of the way there, in the opposite order. Whoever goes forwards may forget. Whoever wants to come back must remember, or do the same work again.
 
 # The mirror sentence
 @ When does one get a second theorem for nothing?
@@ -532,7 +532,7 @@ These products are the slopes of $x_1x_2 \cdots x_n$. The way from the left is t
 
 It becomes interesting when one recognises the world on the other side. Finite sets from behind are the questions about them, and plans are their possible states. In a maze the corridors become walls and the walls corridors. Quantities become prices. For these there is no general sentence that gives them to us. Each time one has to prove that nothing has been lost, and for infinite sets something is different: the questions see places that were not there.
 
-Some worlds look the same from both sides, like the divisors of a number, the relations between sets, and finite groups with $ab = ba$. There each theorem has a twin in the same world: as many small subgroups as large ones.
+Some worlds look the same from both sides, like the divisors of a number and the relations between sets. There each theorem has a twin in the same world. And in a finite group with $ab = ba$ there are as many small subgroups as large ones.
 
 And it is useful. A calculation with a million inputs and one result is better begun at the result. A plan is best looked at from the front and from the back. If a question is hard, one can ask what it looks like from the other side. Sometimes it is easier there, and sometimes it is much worse.
 :::

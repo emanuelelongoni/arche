@@ -573,7 +573,7 @@ That is about $0.0000012$. So on this interval $x^{10}$ is almost a combination 
 
 If the set is a subspace, and one measures with squares, then the nearest point is recognised by a *right angle*. What is left over is perpendicular to everything that was allowed. This is one sentence with a proof of three lines, and it answers very different questions. On the hill the mistakes flow like water. The electric current finds the least heat without knowing of it. A picture is put together from its sums. The average is a nearest point, and so is the best guess of somebody who knows only a part. For powers of $x$ one gets a formula, and from the formula one sees that the primes are enough and the squares are not.
 
-In finite dimension there is always exactly one nearest point. In infinite dimension the set must have no holes. If one measures in another way, there may be several nearest points, and gross mistakes have less weight or more. If the set consists of separate points, the right angle does not help any more, and one of the easiest problems becomes one of the hardest.
+In a subspace of finite dimension there is always exactly one nearest point. In infinite dimension one needs a subspace without holes to be sure of it. If one measures in another way, there may be several nearest points, and gross mistakes have less weight or more. If the set consists of separate points, the right angle does not help any more, and one of the easiest problems becomes one of the hardest.
 
 And what is left over is not rubbish. It is a list too, and it says what the allowed things could not say.
 :::

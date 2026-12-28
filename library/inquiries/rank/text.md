@@ -168,7 +168,7 @@ In a town with $n$ people there are many clubs. The mayor is tired of them and m
 
 *Found as many clubs as the rules allow.* Here there are six people. A row is a club, a column is a person, and a press lets a person join or leave.
 
-:::try clubs
+:::try oddclubs
 How many clubs can you found with six people? Is it possible to have more clubs than people?
 +++ Ours
 Six is easy: every person founds a club alone. There are livelier ways. Take four people and the four clubs that leave out one of them each: they have three members, and any two share two. Nobody finds seven.

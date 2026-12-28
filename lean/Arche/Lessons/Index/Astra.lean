@@ -220,6 +220,13 @@ import Arche.Lessons.Astra.ClaimsRamsey1.Rado
 import Arche.Lessons.Astra.ClaimsRamsey1.Sequence
 import Arche.Lessons.Astra.ClaimsRamsey1.Steps
 import Arche.Lessons.Astra.ClaimsRamsey1.Triangles
+import Arche.Lessons.Astra.ClaimsReciprocity1.Coin
+import Arche.Lessons.Astra.ClaimsReciprocity1.Columns
+import Arche.Lessons.Astra.ClaimsReciprocity1.Cubic
+import Arche.Lessons.Astra.ClaimsReciprocity1.Deceiver
+import Arche.Lessons.Astra.ClaimsReciprocity1.Ends
+import Arche.Lessons.Astra.ClaimsReciprocity1.Signs
+import Arche.Lessons.Astra.ClaimsReciprocity1.Star
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.LinearRows

@@ -536,3 +536,52 @@ def test_the_claims_of_a_pull_request_can_let_the_others_go_first(desk, github):
     assert w.to_certify(w.Library(last=[7]), [])["start"] == "claude/two"
     first = {**w.to_certify(w.Library(last=[7]), []), "comment": 1, "state": "working", "at": w.now().isoformat()}
     assert w.to_certify(w.Library(last=[7]), [first])["start"] == "claude/one"  # still before what is merged
+
+
+def pull(number, branch, base=astra.AHEAD.removeprefix("origin/")):
+    return {"id": -number, "number": number, "draft": False, "head": {"ref": branch, "repo": {"full_name": astra.REPO}}, "base": {"ref": base}}
+
+
+def test_the_writer_hears_of_certificates_on_their_own_pull_request(desk, github, tmp_path, monkeypatch, capsys):
+    git(desk, "checkout", "-q", "-b", "claude/new")
+    (desk / "library/atoms/c/grp.n.p.yaml").write_text(proof("grp.n.p", "grp.n", "09-new"))
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "checkout", "-q", "main")
+    github["pulls"] = [pull(7, "claude/new")]
+    w.main(["next", "certify"])
+    name = w.board()[0]["name"]
+    certificate(desk, name, ["grp.n.p"])
+    run = w.run
+    monkeypatch.setattr(w, "run", lambda *a, **k: "ACCEPTED" if "lean_accept.py" in str(a[1]) else run(*a, **k))
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} certificates: {name}\n")
+    w.main(["finish", name, "--report", str(report)])
+    assert len(github[7]) == 1 and "1 certificates" in github[7][0]["body"] and "#77" in github[7][0]["body"]
+    capsys.readouterr()
+    w.main(["board"])
+    assert f"for #7        {name}" in capsys.readouterr().out
+
+
+def test_a_review_goes_to_a_pull_request_that_is_open_and_changes_the_text(desk, github, tmp_path):
+    ahead = astra.AHEAD.removeprefix("origin/")
+    (desk / "library/developments/dev.a.md").write_text("A reading ahead.\n")
+    git(desk, "commit", "-qam", "ahead")
+    git(desk, "push", "-q", "origin", f"HEAD:{ahead}", "HEAD:claude/same")
+    github["pulls"] = [pull(5, "claude/same", "main")]
+    claim = w.to_review(w.Library(), w.board(), astra.ledger())
+    assert claim["place"] == 5
+    github["pulls"] = [pull(6, "claude/same")]  # the same commit, but it changes nothing there
+    w.main(["next", "review"])
+    assert w.board()[0]["place"] == astra.LEDGER
+    # given out for 5, which has been merged since; 8 changes the text now
+    claim = {**claim, "said": ""}
+    git(desk, "checkout", "-q", "-b", "claude/later")
+    (desk / "library/developments/dev.a.md").write_text("A later reading.\n")
+    git(desk, "commit", "-qam", "later")
+    git(desk, "push", "-q", "origin", "claude/later")
+    github["pulls"] = [pull(8, "claude/later")]
+    assert w.writers(claim) == 8
+    github["pulls"] = []
+    assert w.writers(claim) is None

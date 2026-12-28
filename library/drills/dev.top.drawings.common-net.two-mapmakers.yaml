@@ -1,0 +1,124 @@
+owner: dev.top.drawings.common-net.two-mapmakers
+piles:
+- name: counts
+  title: What is left when one adds
+  show: 2
+  place: after "Each crossing cuts two lines"
+  note: '*One number is enough.* Corners, lines and faces all change when somebody goes on drawing. Look for what does not change, and the missing number follows
+    without a picture.'
+  items:
+  - id: dev.top.drawings.common-net.two-mapmakers/lines-cross
+    marks: {purpose: two-nets-at-once, capability: apply, about: [top.drawings.smooth-surfaces], needs: [], world: surface, load: 3}
+    form: numbers
+    question: On a sphere two nets are drawn. One has $4$ corners, $6$ lines and $4$ faces, the other one $8$ corners, $12$ lines and $6$ faces. Their lines cross at
+      $10$ points, and no corner of one net lies on a line of the other. Together, with the crossings as new corners, they are again a net. How many corners, lines and
+      faces does it have?
+    rows:
+    - corners
+    - lines
+    - faces
+    answer:
+    - 22
+    - 38
+    - 18
+    explanation: There are $4 + 8 + 10 = 22$ corners. Each crossing cuts one line of each net in two, so there are $6 + 12 + 20 = 38$ lines. All nets on a sphere have $V
+      - E + F = 2$. Hence there are $2 - 22 + 38 = 18$ faces.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.top.drawings.common-net.two-mapmakers/not-the-same-planet
+    marks: {purpose: one-number-for-a-surface, capability: recognise, about: [top.drawings.smooth-surfaces], needs: [], world: surface, load: 2,
+      belief: Nets with more corners belong to larger surfaces.}
+    form: choice
+    question: Four mapmakers have each drawn a net on a closed smooth surface and wrote down the numbers of corners, lines and faces. Three of them were on the same surface.
+      Which one was on another?
+    options:
+    - $7$ corners, $21$ lines, $14$ faces
+    - $1$ corner, $2$ lines, $1$ face
+    - $9$ corners, $18$ lines, $9$ faces
+    - $6$ corners, $15$ lines, $10$ faces
+    answer: 3
+    explanation: All nets on one surface have the same number of corners minus lines plus faces. The first three have $0$, the last one has $1$.
+    lean:
+      scope: To be written.
+      status: open
+- name: lines
+  title: Where lines may cross
+  show: 2
+  place: before "Both nets at once"
+  note: '*Smooth is not the same as simple.* A smooth line can be nearly flat for a long time and still move. What is seen at one point, even with all derivatives, does
+    not say what happens beside it.'
+  items:
+  - id: dev.top.drawings.common-net.two-mapmakers/first-false-line
+    marks: {purpose: flat-is-not-equal, capability: explain, about: [top.drawings.false-finite], needs: [], world: plane, load: 3,
+      belief: Two smooth functions with the same derivatives of all orders at a point agree near this point.}
+    form: fault
+    question: Somebody claims that a smooth function $f$ on the real line which is $0$ at infinitely many points of $[0, 1]$ is $0$ on a whole interval. Which is the
+      first line that does not follow?
+    lines:
+    - There are different points $x_n$ in $[0, 1]$ with $f(x_n) = 0$ that converge to a point $p$.
+    - Between two neighbouring zeros $f'$ has a zero, and so on for the higher derivatives. So all derivatives of $f$ at $p$ are $0$.
+    - Since all derivatives of $f$ at $p$ are $0$, $f$ is $0$ near $p$.
+    - Hence $f$ is $0$ on an interval.
+    answer: 2
+    explanation: The first line holds because $[0, 1]$ is compact, and the second one by the theorem of Rolle and continuity. But $e^{-1/x^2} \sin \frac 1x$, continued by
+      $0$, has all derivatives $0$ at $0$ and is not $0$ on any interval.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.top.drawings.common-net.two-mapmakers/lift-the-line
+    marks: {purpose: almost-every-height, capability: apply, about: [top.morse.sard], needs: [], world: line, load: 2}
+    form: choice
+    question: Let $f$ be a real function on $[0, 1]$ with a continuous derivative. For which numbers $c$ can one be sure that $f(x) = c$ has only finitely many
+      solutions, whatever $f$ is?
+    options:
+    - for all $c$ except finitely many
+    - for all $c$ that $f$ does not take at a point where $f'$ is $0$
+    - for all $c \ne 0$ that are small enough
+    - for all $c$
+    answer: 1
+    notes:
+    - One wave that dies out spoils one height. A function with a continuous derivative can have infinitely many of them, at different heights.
+    - ''
+    - The bad heights can lie as near to $0$ as one likes.
+    - A constant function takes one value at all points.
+    explanation: If $f(x) = c$ had infinitely many solutions, they would crowd together at a point $x$ with $f(x) = c$, and there $f'(x) = 0$. So the heights in the second
+      answer are good. The others together have length zero, but there can be infinitely many bad ones, and they can come near to every number.
+    lean:
+      scope: To be written.
+      status: open
+- name: heights
+  title: Read the surface off a landscape
+  show: 2
+  place: before "What to take with you"
+  note: '*Three things to count.* Pits and peaks count alike, passes count against them. From two of the numbers and the surface the third one follows, and from all three
+    one learns something about the surface.'
+  items:
+  - id: dev.top.drawings.common-net.two-mapmakers/how-many-passes
+    marks: {purpose: passes-from-the-surface, capability: apply, about: [top.drawings.landscape], needs: [], world: surface, load: 2}
+    form: numbers
+    question: On a sphere with $2$ handles there is a smooth height whose critical points are all nondegenerate. It has $3$ pits and $2$ peaks. How many passes does it have?
+    rows:
+    - passes
+    answer:
+    - 7
+    explanation: Pits minus passes plus peaks is $2 - 2 \cdot 2 = -2$. So the number of passes is $3 + 2 + 2 = 7$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.top.drawings.common-net.two-mapmakers/an-odd-number
+    marks: {purpose: surface-from-critical-points, capability: apply, about: [top.drawings.landscape], needs: [], world: surface, load: 2,
+      belief: Every closed surface has a landscape with an odd number of level points.}
+    form: choice
+    question: A smooth height on a closed smooth surface has an odd number of critical points in all, and all of them are nondegenerate. Which of these surfaces can it be?
+    options:
+    - the sphere
+    - the torus
+    - the Klein bottle
+    - the projective plane, a sphere with one crosscap
+    answer: 3
+    explanation: Pits plus passes plus peaks is odd exactly if pits minus passes plus peaks is odd. This number is $2$ for the sphere, $0$ for the torus and the Klein
+      bottle, and $1$ for the projective plane.
+    lean:
+      scope: To be written.
+      status: open

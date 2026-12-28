@@ -1427,9 +1427,48 @@ Surfaces, manifolds, knots and bundles.
 
 ### Which closed surfaces are there?
 
-1. **How is a surface cut open and sewn up?** 3 atoms.
-2. **How does one tell two surfaces apart?** 4 atoms.
-   - *Needs, traced:* [How do coverings match subgroups?](#coverings) · [How many loops does a net of wires have?](#coverings) · [What does a loop do to the points above it?](#coverings) · [Why does the count not depend on the cutting?](#euler) · [How is a surface cut open and sewn up?](#surfaces) · [What is the group of a union?](#van-kampen)
+Those one gets from a sphere by adding handles, or by adding crosscaps, and no others. Every closed smooth surface can be cut into triangles, so it can be unfolded into a polygon whose sides are glued in pairs, and a few cuts bring every such polygon to a normal form. A number that does not depend on the cuts, together with the question whether one can tell left from right, says which surface it is.
+
+*What belongs here.* A reading belongs if it is about closed surfaces as wholes: how one draws on them, cuts them, sews them up and tells them apart. How a space is glued from pieces in general belongs to *What does a space made from other spaces inherit?* What a surface in space bends, and how much, belongs to the geometry of curved surfaces. What critical points say about spaces of any dimension belongs to *What do the critical points of a function say about its domain?*
+
+1. **Does it matter how one draws on a surface?** **Exists:** `dev.top.drawings.common-net.two-mapmakers`. 8 atoms.
+   - *Answer:* Not for what survives when lines and faces are divided. On every closed smooth surface one can draw a net of lines that cuts it into discs. Two nets may cross infinitely often, but after a small push they cross finitely often and have a common refinement. All nets have the same number V − E + F, and it is also the number of pits minus passes plus peaks of a landscape, and the sum of the indices of a wind.
+   - *Opening:* Two mapmakers cover the same small planet with lines, each in their own way. One has 5 corners, 14 lines and 7 faces. The other has 9 corners and 20 lines and has forgotten to count the faces. How many are there?
+   - *Afterwards the reader can* explain how one draws a net on a surface of which one has only maps of small regions
+   - *Afterwards the reader can* find the missing number of a net from another net on the same surface
+   - *Afterwards the reader can* give two smooth lines that cross infinitely often, and prove that almost every lift puts an end to it
+   - *Afterwards the reader can* find the number of passes of a landscape from its pits and peaks and the surface
+   - *Afterwards the reader can* explain why two winds on one surface have the same sum of indices
+   - *Needs* [What takes the place of the slope?](analysis.md#best-linear): The derivative as the best linear approximation, for functions of two variables.
+   - *Helped by* [Is there one margin for all points?](#compact): Finitely many small discs are enough to cover a compact surface.
+   - *Helped by* [Do the holes belong to the space or to its triangles?](#homology): The holes of a surface can be counted without a net, and every net gives the same.
+   - *Helped by* [What do peaks, passes and pits count together?](analysis.md#second-order): Peaks and passes of a function on the plane, and the second derivative.
+   - *Leads to* [How is a surface cut open and sewn up?](#surfaces): A surface with a net can be unfolded into one polygon. What can be done with it?
+   - *Leads to* [What does a pass look like?](#morse): Near a pass every landscape looks alike in good coordinates.
+   - *For the writer:* The wrong turn is to lay the second net on the first and to count. The new corners and lines come out right, but only if there are finitely many crossings. So the wave that dies out must come here, and not as a curiosity. The reader lifts the line. It is infinite at one height only, and this is the idea of all arguments with small pushes. Prove by hand the case of a function on an interval, since it is short and contains everything. Do not claim that every refinement comes from the three simple steps. It is true but needs work, and the holes of the surface give the number at once. Then the two winds. The angle between them along a line is seen from both sides, and this argument needs no net that fits and no value of the sum. The value comes at the end from a landscape.
+2. **How is a surface cut open and sewn up?** 3 atoms.
+   - *Answer:* Cut a connected surface of triangles along some of its edges until it lies flat as one polygon. The sides of the polygon are named, so the surface is a word in which each letter occurs twice. Cutting the polygon and gluing it elsewhere changes the word and not the surface. By such moves every word becomes that of a sphere, of a sphere with handles or of a sphere with crosscaps.
+   - *Opening:* A tailor unpicks a seam of a tyre made of cloth, and then another one, until a single square lies on the table. Its sides have to be sewn together in pairs, and small letters on the sides say how. Somebody has mixed up the pieces and sewn a different polygon. Is it still the same tyre?
+   - *Afterwards the reader can* unfold a surface of triangles into a polygon and write down its word
+   - *Afterwards the reader can* find the corners that are glued together, and count them
+   - *Afterwards the reader can* bring a given word to its normal form by cutting and gluing
+   - *Afterwards the reader can* explain why a handle beside a crosscap is worth two crosscaps
+   - *Needs* [Does it matter how one draws on a surface?](#surfaces): Every closed smooth surface can be cut into triangles.
+   - *Needs* [How are points glued?](#gluing-spaces): A space that is glued from the sides of a square, and maps out of it.
+   - *Leads to* [How does one tell two surfaces apart?](#surfaces): Every surface is on the list. Can it be there twice?
+   - *For the writer:* The wrong turn is to expect that every closed surface is a sphere with handles. A single side that is glued to itself in the same direction gives a band with a twist inside the surface. Let the reader cut out this band. Show each move with paper first and with letters afterwards. The order of the proof is that of a tailor who tidies up: first one corner, then the twisted pairs side by side, then the pairs that hold each other. The surprise is the last move, by which a handle beside a crosscap becomes two crosscaps.
+3. **How does one tell two surfaces apart?** 4 atoms.
+   - *Answer:* By two questions. What is the number V − E + F, and can one tell left from right on the whole surface? Two connected closed surfaces with the same answers are the same up to a homeomorphism. The answers can be read off the loops, so they do not depend on the triangles. They say which surface can cover which other one, how few corners a surface of triangles needs, and how much symmetry a map on it can have.
+   - *Opening:* Two parcels arrive, each with a heap of triangles and a list that says which sides are to be glued. Both heaps give a closed surface in one piece. Must one glue them in order to know whether they give the same surface?
+   - *Afterwards the reader can* decide from a list of glued triangles which surface it is
+   - *Afterwards the reader can* prove that the surfaces on the list are different from one another
+   - *Afterwards the reader can* say which closed surfaces lie over which with finitely many sheets
+   - *Afterwards the reader can* find the least number of corners that a surface of triangles can have in small cases
+   - *Needs* [How is a surface cut open and sewn up?](#surfaces): Each closed surface is a word, and each word has a normal form.
+   - *Needs* [What can be lifted?](#coverings): Spaces that lie evenly over others with finitely many sheets.
+   - *Leads to* [Can one count the holes of a whole from two halves?](#homology): The same number from two ranks, for spaces of any dimension.
+   - *Leads to* [What does a pass look like?](#morse): A landscape builds the surface, and its passes are the handles.
+   - *For the writer:* The wrong turn is to compare fundamental groups by their presentations. Two presentations of the same group can look quite different. Make the group commutative and count, and then the two questions come out by themselves. Then the harvest, each time from the number alone. A covering multiplies it by the number of sheets. A surface with few corners must have enough edges, and there are at most as many as there are pairs of corners. The tyre with seven corners is the case in which all pairs are used.
 
 <a id="morse"></a>
 

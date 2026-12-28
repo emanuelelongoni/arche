@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.FieldSimp
@@ -90,3 +90,41 @@ private theorem unique {r s : Root} {i j : ℕ} (hi : 1 ≤ i) (h : r.val ^ i = 
   have he : r = s := Subtype.ext (hr.trans hs.symm)
   subst s
   exact ⟨rfl, Nat.pow_right_injective r.property.1 h⟩
+
+private theorem big (r : Root) (i : ℕ) : 2 ≤ r.val ^ (i + 1) := by
+  simpa using Nat.pow_lt_pow_right (a := r.val) r.property.1 (show 0 < i + 1 by omega)
+
+private noncomputable def bases : Root × ℕ ≃ ℕ :=
+  Equiv.ofBijective (fun p => p.1.val ^ (p.2 + 1) - 2) (by
+    constructor
+    · rintro ⟨r,i⟩ ⟨s,j⟩ h
+      change r.val ^ (i+1) - 2 = s.val ^ (j+1) - 2 at h
+      have he : r.val ^ (i+1) = s.val ^ (j+1) := by
+        have := big r i
+        have := big s j
+        omega
+      obtain ⟨rfl, hij⟩ := unique (by omega) he
+      exact Prod.ext rfl (Nat.succ.inj hij)
+    · intro n
+      obtain ⟨r,i,hi,h⟩ := root_exists (n+2) (by omega)
+      refine ⟨(r,i-1), ?_⟩
+      dsimp
+      rw [Nat.sub_add_cancel hi, ← h, Nat.add_sub_cancel])
+
+/-- Numbers rather than representations, so 64 for example occurs only once. -/
+abbrev Perfect := {q : ℕ // ∃ m k : ℕ, 2 ≤ m ∧ 2 ≤ k ∧ q = m ^ k}
+
+private noncomputable def powers : Root × ℕ ≃ Perfect :=
+  Equiv.ofBijective (fun p => (⟨p.1.val ^ (p.2 + 2), p.1.val, p.2 + 2,
+    p.1.property.1, by omega, rfl⟩ : Perfect)) (by
+    constructor
+    · rintro ⟨r,i⟩ ⟨s,j⟩ h
+      have he : r.val ^ (i+2) = s.val ^ (j+2) := congrArg Subtype.val h
+      obtain ⟨rfl, hij⟩ := unique (by omega) he
+      exact Prod.ext rfl (Nat.add_right_cancel hij)
+    · rintro ⟨q,m,k,hm,hk,rfl⟩
+      obtain ⟨r,i,hi,rfl⟩ := root_exists m hm
+      have h : 2 ≤ i*k := hk.trans (Nat.le_mul_of_pos_left _ hi)
+      refine ⟨(r,i*k-2), Subtype.ext ?_⟩
+      dsimp
+      rw [Nat.sub_add_cancel h, pow_mul])

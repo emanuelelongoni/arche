@@ -1,0 +1,100 @@
+owner: dev.top.lens.square.same-threads
+piles:
+- name: lifts
+  title: Up to the sphere
+  show: 1
+  place: after the statement on 5,1 and 5,2
+  note: '*Compare the two coordinates.* A power $z^k$ turns $\zeta$ into $\zeta^k$. So look at the two exponents of $\zeta$
+    separately, and calculate modulo $p$. The degree of the map with $z^k$ and $w^m$ is $km$.'
+  items:
+  - id: dev.top.lens.square.same-threads/fit-the-powers
+    marks: {purpose: equivariant-powers, capability: apply, about: [top.lens.square], needs: [], world: remainders, load: 2,
+      belief: The two exponents must be equal.}
+    form: numbers
+    question: Let $g(z, w) = (\zeta z, \zeta^q w)$ and $g^\prime(z, w) = (\zeta z, \zeta^{q^\prime} w)$ with $\zeta = e^{2\pi
+      i/p}$, and let $E$ be the map with $(z^k, w^m)$, divided by its length. Find the smallest $m \ge 1$ with $Eg = g^{\prime
+      k}E$.
+    rows:
+    - $p = 5$, $q = 1$, $q^\prime = 2$, $k = 1$
+    - $p = 7$, $q = 2$, $q^\prime = 1$, $k = 3$
+    - $p = 5$, $q = 3$, $q^\prime = 1$, $k = 2$
+    answer:
+    - 2
+    - 5
+    - 4
+    explanation: The condition is $mq \equiv kq^\prime$ modulo $p$. The first case gives $m \equiv 2$, the second one $2m
+      \equiv 3 \equiv 10$, so $m \equiv 5$. The third one gives $3m \equiv 2 \equiv 12$ modulo $5$, so $m \equiv 4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.square.same-threads/one-direction
+    marks: {purpose: a-wrong-proof, capability: explain, about: [top.lens.square], needs: [], world: remainders, load: 3,
+      belief: 'If the test is passed, the spaces are the same.'}
+    form: fault
+    question: Somebody proves that $L(11, 1)$ and $L(11, 2)$ are homotopy equivalent. Which is the first line that does
+      not follow from what is known here?
+    lines:
+    - If the two spaces are homotopy equivalent, then $2 \equiv \pm k^2$ modulo $11$ for some whole number $k$.
+    - We have $3^2 = 9 \equiv -2$ modulo $11$.
+    - So there is a whole number $k$ with $2 \equiv \pm k^2$, namely $k = 3$.
+    - So the two spaces are homotopy equivalent.
+    answer: 3
+    explanation: 'The theorem says that homotopy equivalent spaces satisfy the condition. It does not say that spaces that
+      satisfy it are homotopy equivalent. The lines before are right: $3^2 = 9 \equiv -2$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: squares
+  title: Squares and their negatives
+  show: 1
+  place: after the paragraph on minus one
+  note: '*Square the first half.* The numbers $k$ and $p - k$ have the same square. Then add the negatives. If $-1$ is itself
+    a square, they bring nothing new.'
+  items:
+  - id: dev.top.lens.square.same-threads/count-allowed
+    marks: {purpose: squares-up-to-sign, capability: apply, about: [x.top.lens.primes], needs: [], world: remainders, load: 2,
+      belief: Half of the remainders are always left out.}
+    form: numbers
+    question: How many of the remainders $1, 2, \dots, p - 1$ have the form $k^2$ or $-k^2$ modulo $p$?
+    rows:
+    - $p = 11$
+    - $p = 13$
+    - $p = 17$
+    answer:
+    - 10
+    - 6
+    - 8
+    explanation: For $11$ the squares are $1, 3, 4, 5, 9$ and their negatives are the other five. For $13$ and $17$ the
+      number $-1$ is a square, $5^2 = 25 \equiv -1$ and $4^2 = 16 \equiv -1$. So only the squares themselves are left, half
+      of all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.square.same-threads/which-separated
+    marks: {purpose: the-test-with-squares, capability: recognise, about: [top.lens.square], needs: [], world: remainders,
+      load: 2, belief: Spaces of different families are always separated by the squares.}
+    form: choice
+    many: true
+    question: Which pairs of spaces are shown to be different by the squares?
+    options:
+    - $L(5, 1)$ and $L(5, 3)$
+    - $L(7, 1)$ and $L(7, 3)$
+    - $L(13, 1)$ and $L(13, 2)$
+    - $L(13, 1)$ and $L(13, 4)$
+    - $L(8, 1)$ and $L(8, 5)$
+    notes:
+    - ''
+    - Is $-3$ a square modulo $7$?
+    - ''
+    - Is $4$ a square?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Modulo $5$ the numbers $\pm k^2$ are $0, 1, 4$, and $3$ is not among them. Modulo $13$ the squares are
+      $0, 1, 3, 4, 9, 10, 12$. So $2$ is excluded and $4$ is not. Modulo $8$ one gets $0, 1, 4, 7$, and $5$ is excluded.
+      Modulo $7$ nothing is excluded.
+    lean:
+      status: open
+      scope: To be written.

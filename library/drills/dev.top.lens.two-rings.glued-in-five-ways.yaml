@@ -1,0 +1,126 @@
+owner: dev.top.lens.two-rings.glued-in-five-ways
+piles:
+- name: lines
+  title: Lines on a skin
+  show: 1
+  place: after the three movements
+  note: '*Along and round.* The first movement adds the number of times along to the number of times round. The mirror changes
+    only a sign. And a line is closed too early exactly if both numbers have a common divisor.'
+  items:
+  - id: dev.top.lens.two-rings.glued-in-five-ways/closed-early
+    marks: {purpose: closed-lines-on-a-torus, capability: apply, about: [top.lens.two-rings], needs: [], world: numbers,
+      load: 1, belief: A line with the numbers $6$ and $4$ goes round once without repeating itself.}
+    form: numbers
+    question: The line $(e^{iq\theta}, e^{ip\theta})$ with $0 \le \theta < 2\pi$ starts at a point of the skin. How many
+      times is it at this point, the start included?
+    rows:
+    - $p = 5$, $q = 2$
+    - $p = 6$, $q = 4$
+    - $p = 9$, $q = 6$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: It is there if $q\theta$ and $p\theta$ are both multiples of $2\pi$. This happens as many times as the
+      greatest common divisor says.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.two-rings.glued-in-five-ways/after-movements
+    marks: {purpose: movements-of-the-skin, capability: apply, about: [top.lens.two-rings], needs: [], world: integers,
+      load: 1, belief: A twist changes how often the line goes along.}
+    form: numbers
+    question: A line goes $7$ times along the ring and $2$ times round the tyre. How often does it go round afterwards?
+    rows:
+    - after one twist
+    - after a look in the mirror
+    - after three twists back
+    answer:
+    - 9
+    - -2
+    - -19
+    explanation: Each twist adds $7$, because the line goes along the ring $7$ times. The mirror gives $-2$. Three twists
+      back give $2 - 21 = -19$.
+    lean:
+      status: open
+      scope: To be written.
+- name: families
+  title: Families
+  show: 1
+  place: after the clock
+  note: '*Both signs, both ways.* To a number $q$ belong $-q$, the reciprocal of $q$ and its negative. Compute them as remainders.
+    Often some of them agree, and then the family is smaller.'
+  items:
+  - id: dev.top.lens.two-rings.glued-in-five-ways/count-families
+    marks: {purpose: families-of-q, capability: apply, about: [top.lens.same], needs: [], world: remainders, load: 2, belief: Every
+        family has exactly four members.}
+    form: numbers
+    question: Into how many families do the numbers $q$ without a common divisor with $p$ fall, if $q$, $-q$, $1/q$ and
+      $-1/q$ are in one family?
+    rows:
+    - $p = 9$
+    - $p = 10$
+    - $p = 11$
+    answer:
+    - 2
+    - 2
+    - 3
+    explanation: 'For $9$: $\lbrace 1, 8 \rbrace$ and $\lbrace 2, 4, 5, 7 \rbrace$. For $10$: $\lbrace 1, 9 \rbrace$ and
+      $\lbrace 3, 7 \rbrace$, since $3 \cdot 7 = 21$. For $11$: $\lbrace 1, 10 \rbrace$, $\lbrace 2, 5, 6, 9 \rbrace$ and
+      $\lbrace 3, 4, 7, 8 \rbrace$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.two-rings.glued-in-five-ways/which-joined
+    marks: {purpose: families-of-q, capability: recognise, about: [top.lens.same], needs: [], world: remainders, load: 2,
+      belief: Two spaces with the same $p$ can always be joined by the three movements.}
+    form: choice
+    many: true
+    question: In which cases do the three movements (twist, mirror, exchange) lead from the first space to the second?
+    options:
+    - $L(7, 2)$ and $L(7, 4)$
+    - $L(11, 2)$ and $L(11, 3)$
+    - $L(13, 5)$ and $L(13, 8)$
+    - $L(9, 2)$ and $L(9, 4)$
+    - $L(10, 1)$ and $L(10, 3)$
+    notes:
+    - ''
+    - What is the reciprocal of $2$ modulo $11$?
+    - ''
+    - ''
+    - What is the reciprocal of $1$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $2 \cdot 4 = 8 \equiv 1$ modulo $7$. $5 + 8 = 13$. And $2 \cdot 4 = 8 \equiv -1$ modulo $9$. But the family
+      of $2$ modulo $11$ is $\lbrace 2, 5, 6, 9 \rbrace$, and that of $1$ modulo $10$ is $\lbrace 1, 9 \rbrace$.
+    lean:
+      status: open
+      scope: To be written.
+- name: loops
+  title: Loops and steps
+  show: 1
+  place: after the statement on the group of the loops
+  note: '*Look at the sphere above.* A loop becomes a way from a point to another point of its orbit. Count the steps. If
+    the loop is run through several times, the steps are added.'
+  items:
+  - id: dev.top.lens.two-rings.glued-in-five-ways/how-often
+    marks: {purpose: order-of-a-loop, capability: apply, about: [top.lens.group], needs: [], world: remainders, load: 2,
+      belief: Every loop that is not contractible has order $p$.}
+    form: numbers
+    question: A loop in the lens space, followed on the sphere, leads from $x$ to the point named. How often must one run
+      through it, at least once, so that the whole can be contracted?
+    rows:
+    - in $L(7, 3)$, to $g^2 x$
+    - in $L(6, 1)$, to $g^4 x$
+    - in $L(6, 5)$, to $g^3 x$
+    answer:
+    - 7
+    - 3
+    - 2
+    explanation: It can be contracted exactly if the steps add up to a multiple of $p$. For $2$ steps modulo $7$ this needs
+      $7$ times, for $4$ steps modulo $6$ three times, for $3$ steps modulo $6$ two times.
+    lean:
+      status: open
+      scope: To be written.

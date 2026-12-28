@@ -628,6 +628,49 @@ A finite set with a relation that is symmetric and never holds between a point a
    - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): On a tower where all four signs say $4$ steps up, heights fit at every corner and not all around. In the same way a holomorphic function without zeros has a logarithm near each point, but perhaps none on the whole region.
    - *For the writer:* Asked for in issue 1582 as the first reading for the page of the day "right everywhere, wrong as a whole". The problem on mountain huts in the reading on trees proves the first theorem for closed walks and numbers. New here are cycles, any abelian group, the number of tests with its sharpness, and the hole. Values in a group that is not abelian are left to the assignment "Notes that must fit together". Problems: x.comb.heights.rates, x.comb.heights.camps, x.comb.heights.cube.
 
+<a id="sliding"></a>
+
+### What can be reached by sliding?
+
+On a finite net with one tile less than places, the walks of the empty place that come home form a group of permutations of the tiles. If the net is a single ring, the tiles only follow one another. If a single place separates it, no tile gets through. If two colours are enough for the places, only even permutations are possible. Apart from this everything can be reached, with one exception: a net with seven places on which the tiles keep a cross-ratio.
+
+*What belongs here.* A reading belongs if it is about what moves of one empty place can do. The sign of a permutation and the generators of the symmetric groups belong to *cycles*, graphs in general to *graph-means*, and Jordan's theorem to the inquiries on permutation groups.
+
+1. **What can sliding do to the tiles?** **Exists:** `dev.comb.nets.group.follow-the-hole`. 1 atoms.
+   - *Answer:* One follows the hole. Its walks from a place back to it form a group of permutations of the other places, and the number of all orders divided by the size of this group is the number of classes of positions. A line that cuts off a triangle from a ring lets everything be reached. A line that makes two squares lets one reach half, because two colours are enough for the places.
+   - *Opening:* Five tiles on a ring of six places. Two of them shall change places. It cannot be done, since the tiles only follow one another. Now one more line may be drawn. Does it matter which one?
+   - *Afterwards the reader can* give the permutation that a round of the hole makes
+   - *Afterwards the reader can* find the number of classes of positions from the group of the walks
+   - *Afterwards the reader can* decide from two colours whether an odd permutation is possible
+   - *Afterwards the reader can* find the places that separate a net
+   - *Needs* [What is the sign of a permutation?](groups.md#cycles): The sign of a permutation, and that an exchange changes it.
+   - *Helped by* [How few colours keep neighbours apart?](#graph-means): When two colours are enough for a graph.
+   - *Helped by* [When can one get from every point to every other?](#graph-means): What it means that nothing separates the points.
+   - *Leads to* [How can one move only three tiles?](#sliding): Three obstacles are known. That there is hardly another one is much harder to show.
+   - *For the writer:* The reader draws a net and sees the number of orders and classes, found by going through all positions. The numbers in the text are proved by hand.
+2. **How can one move only three tiles?** **Exists:** `dev.comb.nets.wilson.undo-in-the-wrong-order`. 3 atoms.
+   - *Answer:* One does two rounds that share a single place, and undoes them in the wrong order. Then exactly three tiles have gone round. If the rounds share more, two exchanges are left, and a second trick makes a round of three out of them. Since the walks allow no faithful division of the places into groups, Jordan's theorem gives all even permutations. A net without a gate grows from a ring by ears, and the argument grows with it.
+   - *Opening:* Two rings of six places with one common line. Every round moves five tiles, and everything is made of rounds. How can three tiles move and six stay?
+   - *Afterwards the reader can* find the points that a commutator moves
+   - *Afterwards the reader can* delete a part of a permutation by a power
+   - *Afterwards the reader can* say on a given net which orders can be reached
+   - *Needs* [What can sliding do to the tiles?](#sliding): The group of the walks, and the obstacles.
+   - *Helped by* [What is the sign of a permutation?](groups.md#cycles): Cycles of length three are even.
+   - *Leads to* [Why do seven places refuse?](#sliding): One net with three ways refuses, and the proof does not say why.
+   - *For the writer:* Needs that no single place separates the net. The case of small nets, in which there is no room for the shift, is not shown but linked. Jordan's theorem is told with its idea; its proof is an atom of its own.
+3. **Why do seven places refuse?** **Exists:** `dev.comb.nets.seven.the-net-that-refuses`. 3 atoms.
+   - *Answer:* The six places beside the hole are the points of a projective line over the field with five elements. Both rounds are fractions $\frac{\alpha z+\beta}{\gamma z+\delta}$ there. Such a map is determined by three points, so there are only $120$, and four tiles keep their cross-ratio. The six classes of positions are permuted by the permutations of the six tiles, and this is the exceptional second action of the symmetric group on six things.
+   - *Opening:* Seven places, eight lines, six tiles. None of the known obstacles is there, and still only every sixth order can be reached.
+   - *Afterwards the reader can* calculate with fractions modulo five and a point at infinity
+   - *Afterwards the reader can* find a map from the images of three points
+   - *Afterwards the reader can* show with a cross-ratio that a position cannot be reached
+   - *Needs* [What can sliding do to the tiles?](#sliding): The group of the walks and the classes.
+   - *Needs* [What can one still do when only remainders are kept?](numbers.md#division): Division modulo a prime.
+   - *Helped by* [How can one move only three tiles?](#sliding): Why this net is the only exception.
+   - *Helped by* [What does a photograph of a plane keep?](geometry.md#projective): The cross-ratio on a line over the real numbers.
+   - *Leads to* [Can two spaces have the same loops and still be different?](topology.md#lens): Again a number that is known only up to multiples of five decides between yes and no.
+   - *For the writer:* Let the reader number the places before the formula is shown. The formula for the short round is found from three values and tested on the three others.
+
 <a id="graphs-first"></a>
 
 ### What does one know of a graph from its degrees?

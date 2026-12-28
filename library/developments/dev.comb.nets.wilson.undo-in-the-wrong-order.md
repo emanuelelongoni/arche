@@ -136,7 +136,7 @@ Now to an arbitrary net. We know three things that can stand in the way. If the 
 Such a net can be [built up from a ring][^ears] by adding one *ear* after another: a way that begins at one place of the net, ends at another one, and meets it nowhere in between.
 
 [^ears]: ![ears]
-  A ring, with a first ear (green) and a second one (dashed). With the first ear there are two ends and three ways. [The theorem on ears](/atom/comb.minors.ears)
+  A ring, with a first ear (red) and a second one (dashed). With the first ear there are two ends and three ways. [The theorem on ears](/atom/comb.minors.ears)
 
 After the first ear we have two ends and three ways. So we know what can be done there. Now add an ear to a net $H$ on which all even orders can be reached, and put the hole on one end $u$ of the ear. The new places carry new tiles. We have to stir them into the rest.
 

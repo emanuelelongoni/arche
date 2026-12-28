@@ -1,0 +1,83 @@
+title: Sliding tiles
+question: What can be reached by sliding?
+answer: >-
+  On a finite net with one tile less than places, the walks of the empty place that come home form a group of permutations of the tiles. If the net is a single ring, the tiles only follow one another. If a single place separates it, no tile gets through. If two colours are enough for the places, only even permutations are possible. Apart from this everything can be reached, with one exception: a net with seven places on which the tiles keep a cross-ratio.
+belongs: >-
+  A reading belongs if it is about what moves of one empty place can do. The sign of a permutation and the generators of the symmetric groups belong to *cycles*, graphs in general to *graph-means*, and Jordan's theorem to the inquiries on permutation groups.
+readings:
+  - id: what-sliding-does
+    exists: dev.comb.nets.group.follow-the-hole
+    question: What can sliding do to the tiles?
+    role: spine
+    answer: >-
+      One follows the hole. Its walks from a place back to it form a group of permutations of the other places, and the number of all orders divided by the size of this group is the number of classes of positions. A line that cuts off a triangle from a ring lets everything be reached. A line that makes two squares lets one reach half, because two colours are enough for the places.
+    opening: >-
+      Five tiles on a ring of six places. Two of them shall change places. It cannot be done, since the tiles only follow one another. Now one more line may be drawn. Does it matter which one?
+    able:
+      - give the permutation that a round of the hole makes
+      - find the number of classes of positions from the group of the walks
+      - decide from two colours whether an odd permutation is possible
+      - find the places that separate a net
+    needs:
+      cycles/what-sign: The sign of a permutation, and that an exchange changes it.
+    helps:
+      graph-means/how-few-colours: When two colours are enough for a graph.
+      graph-means/when-can-one-go: What it means that nothing separates the points.
+    atoms: [comb.nets.group]
+    shows:
+      terms: [comb.nets.puzzle]
+      proofs: [comb.nets.group.proof]
+      refutes: [comb.nets.false-connected]
+      examples: [comb.nets.false-connected.witness]
+    leads:
+      sliding/only-three-tiles: Three obstacles are known. That there is hardly another one is much harder to show.
+    note: >-
+      The reader draws a net and sees the number of orders and classes, found by going through all positions. The numbers in the text are proved by hand.
+  - id: only-three-tiles
+    exists: dev.comb.nets.wilson.undo-in-the-wrong-order
+    question: How can one move only three tiles?
+    role: spine
+    answer: >-
+      One does two rounds that share a single place, and undoes them in the wrong order. Then exactly three tiles have gone round. If the rounds share more, two exchanges are left, and a second trick makes a round of three out of them. Since the walks allow no faithful division of the places into groups, Jordan's theorem gives all even permutations. A net without a gate grows from a ring by ears, and the argument grows with it.
+    opening: >-
+      Two rings of six places with one common line. Every round moves five tiles, and everything is made of rounds. How can three tiles move and six stay?
+    able:
+      - find the points that a commutator moves
+      - delete a part of a permutation by a power
+      - say on a given net which orders can be reached
+    needs:
+      sliding/what-sliding-does: The group of the walks, and the obstacles.
+    helps:
+      cycles/what-sign: Cycles of length three are even.
+    atoms: [grp.permutation-groups.jordan, comb.nets.theta, comb.nets.wilson]
+    shows:
+      proofs: [comb.nets.theta.proof, comb.nets.wilson.proof]
+    leads:
+      sliding/net-that-refuses: One net with three ways refuses, and the proof does not say why.
+    note: >-
+      Needs that no single place separates the net. The case of small nets, in which there is no room for the shift, is not shown but linked. Jordan's theorem is told with its idea; its proof is an atom of its own.
+  - id: net-that-refuses
+    exists: dev.comb.nets.seven.the-net-that-refuses
+    question: Why do seven places refuse?
+    role: spine
+    answer: >-
+      The six places beside the hole are the points of a projective line over the field with five elements. Both rounds are fractions $\frac{\alpha z+\beta}{\gamma z+\delta}$ there. Such a map is determined by three points, so there are only $120$, and four tiles keep their cross-ratio. The six classes of positions are permuted by the permutations of the six tiles, and this is the exceptional second action of the symmetric group on six things.
+    opening: >-
+      Seven places, eight lines, six tiles. None of the known obstacles is there, and still only every sixth order can be reached.
+    able:
+      - calculate with fractions modulo five and a point at infinity
+      - find a map from the images of three points
+      - show with a cross-ratio that a position cannot be reached
+    needs:
+      sliding/what-sliding-does: The group of the walks and the classes.
+      division/what-remainders-keep: Division modulo a prime.
+    helps:
+      sliding/only-three-tiles: Why this net is the only exception.
+      projective/what-photograph-keeps: The cross-ratio on a line over the real numbers.
+    atoms: [comb.nets.seven, grp.linear.pgl2-sharply-three-transitive, grp.linear.s6-outer-automorphism-from-pgl2-f5]
+    shows:
+      proofs: [comb.nets.seven.proof]
+    leads:
+      lens/same-loops: Again a number that is known only up to multiples of five decides between yes and no.
+    note: >-
+      Let the reader number the places before the formula is shown. The formula for the short round is found from three values and tested on the three others.

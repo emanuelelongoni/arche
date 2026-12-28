@@ -31,20 +31,20 @@ What can the hole do? From $x$ it goes to $y$ on one of the three ways, comes ba
 [^two]: ![two]
   Out on one way and back on another. A walk out on the first and back on the third is a walk out on the first, back on the second, out on the second and back on the third.
 
-And two of these rounds are enough. Let the hole go to $y$ on the third way and home on the second. This is the *long round*. It goes along the ring of six, and does not touch the tile on $a$. The other five move one place on. Let the *short round* go to $y$ on the first way and home on the second. It moves the tile on $a$ and the ones on the second way and on $y$, and leaves the other two.
+And two of these rounds are enough. Let the hole go to $y$ on the third way and home on the second. This is the *long round*. It goes along the ring of six, and does not touch the tile on the first way. The other five move one place on. Let the *short round* go to $y$ on the first way and home on the second. It moves the tile on the first way, the ones on the second way and the one on $y$, and leaves the other two.
 
 :::pause
-In the long round five tiles move in a circle, and the sixth stays where it is. Give numbers to the six places so that the long round has a formula that is as simple as possible. What do you do with $a$?
+In the long round five tiles move in a circle, and the sixth stays where it is. Give numbers to the six places so that the long round has a formula that is as simple as possible. What do you do with the place on the first way?
 +++
 Five places in a circle are a clock with five hours. Number them $0, 1, 2, 3, 4$, in the order in which the tiles move. Then the round is $z \mapsto z + 1$, if one counts $5$ as $0$ again.
 
-The place $a$ gets none of these numbers. We need a sign for something to which one can add $1$ without a change. The usual sign for this is $\infty$.
+The place on the first way gets none of these numbers. We need a sign for something to which one can add $1$ without a change. The usual sign for this is $\infty$.
 :::
 
 So this is [our numbering][^clock]. The places on the second way are $0$ and $1$, then comes $y$ with the number $2$, and the places on the third way are $3$ and $4$, seen from $y$. We calculate with remainders on division by $5$. There one can add, subtract and multiply, and also [divide by everything but $0$](/read/dev.nt.division.linear-congruence.what-remainders-keep). For example $\frac12 = 3$, because $2 \cdot 3 = 6 = 1$.
 
 [^clock]: ![clock]
-  Five hours on the ring, and $\infty$ beside it. The dark arrows are the long round, $z \mapsto z + 1$.
+  Five hours on the ring, and $\infty$ beside it. The arrows are the long round, $z \mapsto z + 1$.
 
 ## A formula for the short round
 

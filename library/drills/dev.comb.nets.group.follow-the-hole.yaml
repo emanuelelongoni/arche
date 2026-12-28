@@ -1,0 +1,194 @@
+owner: dev.comb.nets.group.follow-the-hole
+piles:
+- name: rounds
+  title: Once round
+  show: 1
+  place: after the walk once round the ring
+  note: '*Stand where the hole arrives.* The tile that lies there moves to the place the hole has just left. So each tile
+    goes one step back along the way of the hole, and only one passes over the place where the hole began.'
+  items:
+  - id: dev.comb.nets.group.follow-the-hole/four-places
+    marks: {purpose: permutation-of-a-round, capability: apply, about: [comb.nets.puzzle], needs: [], world: permutations,
+      load: 2, belief: The tiles move in the direction of the hole.}
+    form: numbers
+    question: In some net the hole goes along $0, 4, 2, 7$ and back to $0$. Where are these tiles afterwards?
+    rows:
+    - the tile that lay on $4$
+    - the tile that lay on $2$
+    - the tile that lay on $7$
+    answer:
+    - 7
+    - 4
+    - 2
+    explanation: The tile from $4$ comes to $0$ first, and at the last step, when the hole goes home from $7$, it comes
+      to $7$. The tile from $2$ comes to $4$ and the one from $7$ to $2$. So the permutation is $(7\;2\;4)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.group.follow-the-hole/how-long
+    marks: {purpose: order-of-a-round, capability: apply, about: [comb.nets.puzzle], needs: [], world: permutations, load: 2,
+      belief: A ring with eight places needs eight rounds.}
+    form: numbers
+    question: Eight places are joined in a ring, with seven tiles. The hole goes round and round in one direction.
+    rows:
+    - After how many rounds is every tile home for the first time?
+    - How many moves are these?
+    answer:
+    - 7
+    - 56
+    explanation: A round is a cycle of the seven tiles. So after seven rounds, and not before, every tile is home. Each
+      round has eight moves.
+    lean:
+      status: open
+      scope: To be written.
+- name: classes
+  title: How many classes
+  show: 1
+  place: after the statement on the group
+  note: '*Two numbers are enough.* How many orders are there with the hole at one place? And how many of them can be reached
+    from one of them? The quotient is the number of classes, and it does not matter where the hole stands.'
+  items:
+  - id: dev.comb.nets.group.follow-the-hole/ring-of-seven
+    marks: {purpose: classes-from-the-group, capability: apply, about: [comb.nets.group], needs: [], world: ring, load: 2,
+      belief: There is one class for each order that can be reached.}
+    form: numbers
+    question: Seven places are joined in a ring, with six tiles and one hole.
+    rows:
+    - How many elements has the group $W_v$?
+    - Into how many classes do the positions fall?
+    - How many positions, with the hole anywhere, are in one class?
+    answer:
+    - 6
+    - 120
+    - 42
+    explanation: 'The rounds give a cyclic group with $6$ elements. There are $6! = 720$ orders with the hole at a given
+      place, so $720 : 6 = 120$ classes. All $7! = 5040$ positions are shared evenly, so there are $5040 : 120 = 42$ in
+      each. These are the $6$ orders for each of the $7$ places of the hole.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.group.follow-the-hole/what-follows
+    marks: {purpose: what-the-group-tells, capability: recognise, about: [comb.nets.group], needs: [], world: any net, load: 2,
+      belief: 'If the group is trivial, nothing can move.'}
+    form: choice
+    many: true
+    question: A net has $n + 1$ places and $n \ge 2$ tiles. Which of these are true?
+    options:
+    - If $W_v$ has $n!$ elements, every position can be reached from every other one.
+    - If $W_v$ has only one element, no move is possible.
+    - If $W_v$ has $k$ elements, then $W_w$ has $k$ elements for every other place $w$.
+    - If one can come from $A$ to $B$ and from $C$ to $B$, one can come from $A$ to $C$.
+    notes:
+    - ''
+    - Take four places in a row, with the hole at one end.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The group tells which orders can be reached with the hole back at its place. Four places in a row have
+      the trivial group, but the hole can run up and down. And if $A$ leads to $B$ and $C$ leads to $B$, one can go from
+      $A$ to $B$ and back along the way of $C$.
+    lean:
+      status: open
+      scope: To be written.
+- name: colours
+  title: Two colours
+  show: 1
+  place: after the line that makes two squares
+  note: '*Look for a ring of odd length.* If there is one, two colours are not enough, and an odd permutation can be made.
+    If all rings are even, every walk home has an even number of steps, and only even permutations are possible.'
+  items:
+  - id: dev.comb.nets.group.follow-the-hole/odd-possible
+    marks: {purpose: odd-ring, capability: recognise, about: [comb.nets.group, comb.graphs.bipartite], needs: [], world: several,
+      load: 2, belief: An additional line always makes odd permutations possible.}
+    form: choice
+    many: true
+    question: In which nets can a walk that brings the hole home make an odd permutation of the tiles?
+    options:
+    - a ring of seven places
+    - a frame with three rows of three places
+    - the eight corners of a cube with its edges
+    - a ring $0, 1, \dots, 7$ and one more line, from $0$ to $4$
+    - a ring $0, 1, \dots, 7$ and one more line, from $0$ to $3$
+    notes:
+    - ''
+    - Paint it like a chessboard.
+    - Paint a corner according to the parity of the sum of its coordinates $0$ and $1$.
+    - ''
+    - Do $0$ and $3$ get different colours?
+    answer:
+    - 0
+    - 3
+    explanation: A ring of seven places has odd length. A line between opposite places of a ring of eight makes two rings
+      of five. In the others two colours are enough. In the ring of eight with a line from $0$ to $3$ the smaller rings
+      have four and six places.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.group.follow-the-hole/corner-to-corner
+    marks: {purpose: parity-of-moves, capability: apply, about: [comb.nets.group], needs: [], world: frame, load: 2, belief: 'The
+        number of moves can have either parity, since one can make detours.'}
+    form: choice
+    question: In the frame with four rows of four places the hole is at the upper left at the beginning and at the lower
+      right at the end. What is known about the number of moves?
+    options:
+    - It is even.
+    - It is odd.
+    - It can be even or odd.
+    notes:
+    - ''
+    - Count the steps of the shortest way.
+    - A detour adds an even number of steps.
+    answer: 0
+    explanation: Paint the places like a chessboard. The two corners have the same colour, and each move changes the colour
+      of the place of the hole. So the number is even, whatever detours were made.
+    lean:
+      status: open
+      scope: To be written.
+- name: gates
+  title: Gates
+  show: 1
+  place: after the paragraph on cut vertices
+  note: '*Take the place away.* If the rest falls apart, it was a gate. Before you say that all orders can be reached, look
+    for gates, and only then for an odd ring.'
+  items:
+  - id: dev.comb.nets.group.follow-the-hole/count-gates
+    marks: {purpose: cut-vertices, capability: apply, about: [comb.nets.false-connected], needs: [], world: several, load: 2,
+      belief: Every place that lies on several lines is a gate.}
+    form: numbers
+    question: How many gates has each of these nets?
+    rows:
+    - five places in a row
+    - six places in a ring
+    - two triangles with one common corner
+    - a centre that is joined to four other places, and no other lines
+    answer:
+    - 3
+    - 0
+    - 1
+    - 1
+    explanation: In a row every place except the two ends separates the net. A ring stays connected without any one of its
+      places. Two triangles are separated by their common corner only, and a star by its centre only.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.group.follow-the-hole/one-odd-ring
+    marks: {purpose: a-wrong-proof, capability: explain, about: [comb.nets.group, comb.nets.false-connected], needs: [],
+      world: any net, load: 3, belief: One odd permutation is enough for all.}
+    form: fault
+    question: 'Somebody proves: if a net is not a mere ring and two colours are not enough, all orders can be reached. Which
+      is the first line that does not follow?'
+    lines:
+    - Two colours are not enough, so there is a ring of odd length in the net.
+    - Send the hole to this ring, once round, and back on the same way. The number of steps is odd, so the group $W$ contains
+      an odd permutation.
+    - If $W$ contains an odd permutation, it contains as many odd ones as even ones.
+    - So $W$ contains all permutations, and every order can be reached.
+    answer: 3
+    explanation: A group with an odd permutation has as many odd elements as even ones, but it need not have all. For two
+      triangles with a common corner $W$ has four elements, two of them odd, and there are $24$ orders.
+    lean:
+      status: open
+      scope: To be written.

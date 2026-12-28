@@ -1,0 +1,83 @@
+title: Lens spaces
+question: When are two glued spaces the same?
+answer: >-
+  Two filled rings, glued along their skins, give a space that depends on two numbers $p$ and $q$. Twisting, reflecting and exchanging show that $\pm q$ and $\pm 1/q$ modulo $p$ give the same space. The loops tell $p$ and nothing about $q$. A map between two such spaces can be carried up to the sphere, where its degree is known modulo $p$, and so $q$ can change only by a square and a sign. This separates $L(5,1)$ from $L(5,2)$.
+belongs: >-
+  A reading belongs if it is about the spaces of three dimensions that come from the sphere by a cyclic group of turns. Coverings in general belong to *coverings*, the degree to *degree*, and closed surfaces to *surfaces*.
+readings:
+  - id: numbers-for-a-space
+    exists: dev.top.lens.two-rings.glued-in-five-ways
+    question: Which numbers give the same space?
+    role: spine
+    answer: >-
+      Only the line matters to which the rim of one slice is glued, because the rest is a ball. The line goes $p$ times along the ring and $q$ times round the tyre. Twisting the ring adds $p$ to $q$, a mirror changes the sign, and an exchange of the rings replaces $q$ by its reciprocal modulo $p$. The last one is seen best on the sphere $S^3$, whose space of orbits under a turn is the same space.
+    opening: >-
+      Two tyres of solid rubber shall be glued along their whole skins. In our space there is no room for it, but one can say which point is glued to which. How many different spaces come out?
+    able:
+      - find the numbers of a line on the skin of a filled ring after a twist
+      - find all numbers that are known to give the same lens space
+      - say what the loops tell about a lens space
+    needs:
+      gluing-spaces/how-points-are-glued: Spaces made by gluing points.
+    helps:
+      gluing-spaces/what-orbits-form: The space of the orbits of a group.
+      coverings/what-loop-does-to-sheets: The group of the loops from a covering.
+    atoms: [top.lens.two-rings, top.lens.same, top.lens.group]
+    shows:
+      terms: [top.lens.space]
+      proofs: [top.lens.same.proof, top.lens.two-rings.proof, top.lens.group.proof]
+    leads:
+      lens/zeros-in-fives: To show that two of the spaces are different one needs a number, and it comes from maps with a symmetry.
+    note: >-
+      The atom defines the space by the turn, the page begins with the gluing. That both give the same is top.lens.two-rings; the page shows its main step, the line that a rim makes.
+  - id: zeros-in-fives
+    exists: dev.top.lens.equivariant.zeros-in-fives
+    question: Why do the zeros come in fives?
+    role: spine
+    answer: >-
+      A map of the circle that commutes with a fifth of a turn has a degree that leaves the remainder $1$ on division by $5$. One can follow the angle. But there is a reason that works on the sphere too. Between two such maps lies a family with the same symmetry, and the zeros that change the degree come in fives. One chooses the family without zeros on the walls between five rooms, and copies one room into the others.
+    opening: >-
+      Whoever turns first by a fifth and then applies the map gets the same as in the other order. How often can such a map of the circle go round?
+    able:
+      - find the possible degrees of a map of the circle with a given symmetry
+      - tell the proof with rooms and walls, and say why it works on the sphere of dimension three
+      - find the remainder of a degree by comparing with a map made of powers
+    needs:
+      loops-first/how-one-measure-angle-along: The number of turns of a loop.
+    helps:
+      degree/how-often-map-cover-sphere: The degree of a map of a sphere.
+      loops-first/what-can-turning-number-prove: A zero must lie inside if the way on the rim goes round.
+    atoms: [top.degree.sphere, top.lens.equivariant]
+    shows:
+      proofs: [top.lens.equivariant.proof, top.degree.sphere.proof]
+    leads:
+      lens/same-loops: A map between two lens spaces gives a map of the sphere with a symmetry.
+    note: >-
+      The degree on the sphere is recalled in one paragraph with a link. The walls are filled in the order of their dimension, and the page says where this would fail.
+  - id: same-loops
+    exists: dev.top.lens.square.same-threads
+    question: Can two spaces have the same loops and still be different?
+    role: spine
+    answer: >-
+      Yes. A homotopy equivalence between $L(p,q)$ and $L(p,q')$ can be carried up to the sphere. There it has degree $\pm1$ and carries one turn into a power $k$ of the other. A map made of powers has the same symmetry and the degree $km$ with $mq\equiv kq'$. So $q\equiv\pm k^2q'$. Modulo $5$ the number $2$ is not of the form $\pm k^2$. For $7$ the condition says nothing.
+    opening: >-
+      Somebody claims to have a homeomorphism from $L(5,1)$ to $L(5,2)$. How can one refute a map that one does not know?
+    able:
+      - carry a map between spaces of orbits up to the sphere and say what it respects
+      - decide with squares whether two lens spaces can be told apart in this way
+      - say what does not follow if the test is passed
+    needs:
+      lens/numbers-for-a-space: Lens spaces and their families.
+      lens/zeros-in-fives: Maps with the same symmetry have degrees that agree modulo p.
+    helps:
+      coverings/what-can-lifted: When a map can be lifted.
+      reciprocity/which-numbers-squares: Half of the remainders are squares, and for which primes minus one is.
+    atoms: [top.lens.square, top.lens.five]
+    shows:
+      proofs: [top.lens.square.proof, top.lens.five.proof]
+      refutes: [top.lens.false-group]
+      examples: [top.lens.false-group.witness]
+    leads:
+      loops-first/why-sphere-forgets: The question whether the sphere is the only space of its kind without caught loops can be asked only for the group with one element.
+    note: >-
+      The theorem has one direction only. Nothing is said about $L(7,1)$ and $L(7,2)$ except that the condition is satisfied and that the known movements do not join them.

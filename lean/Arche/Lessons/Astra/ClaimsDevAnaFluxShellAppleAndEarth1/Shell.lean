@@ -20,14 +20,13 @@ lemma sqpos (hd : 0 ≤ d) (hr : d < R) {t : ℝ} (ht : t ∈ Icc (-1:ℝ) 1) :
 lemma cont (hd : 0 ≤ d) (hr : d < R) (k : ℕ) :
     ContinuousOn (axis R d k) (Icc (-1) 1) := by
   unfold axis distQ
-  exact ContinuousOn.div (by fun_prop) (by fun_prop)
-    (fun t ht => pow_ne_zero k (sqrt_pos_of_pos (sqpos hd hr ht)).ne')
+  fun_prop (disch := exact fun t ht => pow_ne_zero k (sqrt_pos_of_pos (sqpos hd hr ht)).ne')
 
 lemma cancel (hd : 0 ≤ d) (hr : d < R) :
     (∫ t in (-1:ℝ)..1, axis R d 3 t) = 0 := by
   rcases hd.eq_or_lt with h|h
   · subst d
-    simp [axis, distQ, intervalIntegral.integral_div, integral_id]
+    simp [axis, distQ, intervalIntegral.integral_div, intervalIntegral.integral_const_mul, integral_id]
   let F (t : ℝ) := (d*t-R) / distQ R d t / d^2
   have der (t : ℝ) (ht : t ∈ uIcc (-1:ℝ) 1) : HasDerivAt F (axis R d 3 t) t := by
     rw [uIcc_of_le (by norm_num : (-1:ℝ) ≤ 1)] at ht
@@ -39,8 +38,10 @@ lemma cancel (hd : 0 ≤ d) (hr : d < R) :
     convert hf using 1
     all_goals try rfl
     unfold axis distQ
+    have eq := sq_sqrt hp.le
+    generalize √(R^2+d^2-2*R*d*t) = s at eq hs ⊢
     field_simp
-    nlinarith [congrArg (fun x : ℝ => d*x) (sq_sqrt hp.le)]
+    nlinarith
   rw [integral_eq_sub_of_hasDerivAt der (by
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le (by norm_num : (-1:ℝ) ≤ 1)]

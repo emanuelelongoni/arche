@@ -226,6 +226,9 @@ import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Grid
 import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Growth
 import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Orbit
 import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets3.LongSteps
+import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Order
+import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Volume
+import Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Winding
 import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive1.Error
 import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive1.Exact
 import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive1.Fractions
@@ -237,6 +240,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Echo
 import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Quiet
 import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Weights
 import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive3.Stability
+import Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive4.Money
 import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf1.Best
 import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf1.Euler
 import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf1.Gap
@@ -250,6 +254,8 @@ import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.StageOrder
 import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Starts
 import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Step
 import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Sum
+import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf3.Optimum
+import Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf3.Propagation
 import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer1.Contract
 import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer1.Gradient
 import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer1.Solution
@@ -257,6 +263,8 @@ import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer1.Stability
 import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer2.Euler
 import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer2.Implicit
 import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer2.Rotation
+import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer3.Curvature
+import Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer3.Jump
 import Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap1.Closed
 import Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap1.Coefficients
 import Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap1.Robot
@@ -400,6 +408,7 @@ import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Angles
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Corners
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Plane
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Possible
+import Arche.Lessons.Astra.ClaimsDevLinInvariantFlagPointLinePlane1.Walk
 import Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault1.Distance
 import Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault1.General
 import Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault1.Plane
@@ -418,6 +427,7 @@ import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Directions
 import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Few
 import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Guarantee
 import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Third
+import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley3.Minimax
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Angle
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Inverse
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Polynomials
@@ -430,6 +440,9 @@ import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Po
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.QR
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Rates
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Residual
+import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.Gap
+import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.Iteration
+import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.RealQR
 import Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot1.Back
 import Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot1.Grid
 import Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot1.Growth
@@ -459,7 +472,6 @@ import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Mistake
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Powers
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Rounds
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople3.Rounds
-import Arche.Lessons.Astra.ClaimsDevLinInvariantFlagPointLinePlane1.Walk
 import Arche.Lessons.Astra.ClaimsDevLinRankProductsFallingRanks1.Rank
 import Arche.Lessons.Astra.ClaimsDevLinRankRowsThousandRows1.Shift
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber1.Bounds

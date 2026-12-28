@@ -103,16 +103,20 @@
     value (q, p) at the time 0. Wherever phi_t exists, its derivative with respect to (q, p) has the determinant 1, and phi_t keeps the
     volume of every measurable set on which it exists.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets4/Volume.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Volume.certificate
+    scope: "For all dimensions and both signs of time, proves differentiability and determinant one wherever the solution exists and volume preservation for every Lebesgue measurable set of such starts."
 - id: m13
   place: '"It is still only of order 1"'
   claim: >-
     For the step p1 = p - hq, q1 = q + h p1 and the true motion (q cos h + p sin h, p cos h - q sin h) there is a constant C such that for
     0 <= h <= 1 the two differ by at most C h^2 (|q| + |p|). From (1, 0) the quotient (q1 - cos h)/h^2 tends to -1/2 for h tending to 0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets4/Order.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Order.certificate
+    scope: "Bounds the sum of the two absolute errors with C = 2 on the full step interval and gives the two-sided local error limit at the stated start."
 - id: m14
   place: '"its path has gone round (0, 0) clockwise 17 times"'
   claim: >-
@@ -120,5 +124,7 @@
     polygon through the points of the path from (1000, 0) to its first return after 1068 steps does not pass through (0, 0) and winds around it 17 times
     clockwise. The time 1068/10 is less than 34 pi, and the difference is less than 1/50.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets4/Winding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Winding.certificate
+    scope: "Kernel checks the first return, origin avoidance on every segment, clockwise winding by signed positive-ray crossings and both time inequalities."

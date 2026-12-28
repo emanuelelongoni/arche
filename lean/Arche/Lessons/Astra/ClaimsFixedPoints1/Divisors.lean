@@ -14,7 +14,7 @@ def alone (n : ℕ) := (S n).filter fun v => g v = v
 lemma twice (n : ℕ) (ns : ¬ IsSquare n) : n.divisors.card = 2*(small n).card := by
   have eq : (small n).card =
       (n.divisorsAntidiagonal.filter fun q => ¬ q.1 < q.2).card := by
-    refine card_bij (fun q _ => q.swap) ?_ (fun _ _ _ _ => Prod.swap_injective) ?_
+    refine card_bij (fun q _ => q.swap) ?_ (fun _ _ _ _ e => Prod.swap_injective e) ?_
     · intro q h
       obtain ⟨hq,lt⟩ := mem_filter.mp h
       exact mem_filter.mpr ⟨Nat.swap_mem_divisorsAntidiagonal.mpr hq,lt.not_gt⟩
@@ -26,7 +26,9 @@ lemma twice (n : ℕ) (ns : ¬ IsSquare n) : n.divisors.card = 2*(small n).card 
       exact ⟨q.swap,mem_filter.mpr ⟨Nat.swap_mem_divisorsAntidiagonal.mpr hq,
         lt_of_le_of_ne (le_of_not_gt lt) ne.symm⟩,rfl⟩
   have sum := card_filter_add_card_filter_not (s := n.divisorsAntidiagonal) (fun q => q.1 < q.2)
-  rw [← eq,← Nat.map_div_right_divisors,card_map] at sum
+  rw [← eq] at sum
+  change (small n).card + _ = _ at sum
+  rw [← Nat.map_div_right_divisors,card_map] at sum
   exact sum.symm.trans (two_mul _).symm
 
 lemma residues (a b : ℕ) (h : a*b % 4 = 1) : a%4 = b%4 := by
@@ -75,6 +77,51 @@ lemma count (n : ℕ) (h : n % 4 = 1) (ns : ¬ IsSquare n) :
     refine ⟨(a,a,z),mem_filter.mpr ⟨m,(OneModuloFour.fixed_iff odd sq (mem_S.mp m)).mpr rfl⟩,?_⟩
     simp only [Prod.mk.injEq]
     omega
+lemma general (n : ℕ) (h : n % 4 = 1) (ns : ¬ IsSquare n) :
+    (alone n).card = n.divisors.card / 2 ∧
+    (Odd (S n).card ↔ Odd (n.divisors.card / 2)) ∧
+    (Odd (n.divisors.card / 2) → ∃ x y : ℤ, 0 < x ∧ 0 < y ∧ (n : ℤ) = x^2 + y^2) := by
+  have inv (v) (hv : v ∈ S n) : g v ∈ S n ∧ g (g v) = v := by
+    have sym := OneModuloFour.symmetry (n := (n : ℤ)) (Int.odd_iff.mpr (by omega))
+      (mt Int.isSquare_natCast_iff.mp ns) v (mem_S.mp hv)
+    exact ⟨mem_S.mpr sym.1,sym.2⟩
+  have even := pairs (S n) g (fun v hv => (inv v hv).1) (fun v hv => (inv v hv).2)
+  have split := card_filter_add_card_filter_not (s := S n) (fun v => g v = v)
+  have parity : Odd (S n).card ↔ Odd (n.divisors.card / 2) := by
+    rw [← count n h ns,← split,alone,Nat.odd_iff,Nat.odd_iff]
+    rw [Nat.even_iff] at even
+    rw [Nat.add_mod,even,add_zero,Nat.mod_mod]
+  refine ⟨count n h ns,parity,?_⟩
+  intro o
+  have ex : ∃ v ∈ S n, f v = v := by
+    by_contra! none
+    have ev := pairs (S n) f f_maps fun _ _ => rfl
+    rw [filter_true_of_mem none] at ev
+    exact Nat.not_even_iff_odd.mpr (parity.mpr o) ev
+  obtain ⟨⟨x,y,z⟩,hm,fix⟩ := ex
+  obtain ⟨hx,hy,hz,e⟩ := mem_S.mp hm
+  have yz : y = z := congrArg (fun v => v.2.2) fix
+  exact ⟨x,2*y,hx,by omega,by rw [← e,yz]; ring⟩
+
+lemma ways (a b : ℕ) (le : a ≤ b) : a^2 + b^2 = 65 ↔
+    (a = 1 ∧ b = 8) ∨ (a = 4 ∧ b = 7) := by
+  constructor
+  · intro e
+    have bound : b ≤ 8 := by nlinarith
+    have ha : a ≤ 5 := by nlinarith
+    interval_cases a <;> interval_cases b <;> omega
+  · rintro (⟨rfl,rfl⟩|⟨rfl,rfl⟩) <;> decide
+
+theorem certificate :
+    (∀ n : ℕ, n % 4 = 1 → ¬ IsSquare n →
+      (alone n).card = n.divisors.card / 2 ∧
+      (Odd (S n).card ↔ Odd (n.divisors.card / 2)) ∧
+      (Odd (n.divisors.card / 2) → ∃ x y : ℤ, 0 < x ∧ 0 < y ∧ (n : ℤ) = x^2 + y^2)) ∧
+    (alone 21).card = 2 ∧ (alone 45).card = 3 ∧ (alone 65).card = 2 ∧
+    (¬ ∃ x y : ℤ, (21 : ℤ) = x^2 + y^2) ∧ (45 : ℕ) = 6^2 + 3^2 ∧
+    (∀ a b : ℕ, a ≤ b → (a^2 + b^2 = 65 ↔ (a = 1 ∧ b = 8) ∨ (a = 4 ∧ b = 7))) := by
+  refine ⟨general,?_,?_,?_,OneModuloFour.not_sum,rfl,ways⟩
+  all_goals rw [count _ (by decide) (by norm_num)]; decide +kernel
 
 end
 end Arche.Lessons.Astra.ClaimsFixedPoints1.Divisors

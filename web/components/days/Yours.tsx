@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { onDone } from "../../lib/study/drilled";
 import type { Item, NextData, NextReading, Said } from "../../lib/study/next";
+import { data as fetched } from "../study/readings";
 import type { Progress } from "../../lib/study/stretch";
 import { drawer, reader } from "../../lib/study/reader";
 import { begun } from "../../lib/study/trail";
@@ -38,7 +39,8 @@ interface Day {
 }
 /** The proposal of `/next` for half an hour. Its code and data are fetched only for somebody who studies here. */
 async function work(): Promise<Day> {
-  const [n, { progress, settled }, data] = await Promise.all([import("../../lib/study/next"), import("../../lib/study/stretch"), fetch("/next/data").then((x) => (x.ok ? (x.json() as Promise<NextData>) : Promise.reject(new Error(`${x.status}`))))]);
+  const [n, { progress, settled }] = await Promise.all([import("../../lib/study/next"), import("../../lib/study/stretch")]);
+  const data = await fetched(n.said().goal);
   const [told, log, now] = [n.said(), n.answers(), Date.now()];
   const b = n.beliefOf(data, log, told, now);
   const s = settled(data, b, log, told, now);

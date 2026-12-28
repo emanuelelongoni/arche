@@ -152,3 +152,19 @@ test("the robot: the four moves bring it h sin h to the right", () => {
     near(end.at, 0);
   }
 });
+
+test("the robot: what comes back exactly, and what only nearly", () => {
+  const of = (list: string) => [...list].map((c) => "FLBR".indexOf(c));
+  assert.deepEqual(S.exactly(of("FLRB")), { x: true, y: true, at: true });
+  assert.ok(S.undone(of("FLRB")) && !S.undone(of("FLBR")) && !S.undone([]));
+  assert.deepEqual(S.exactly(of("FLBBLFRR")), { x: false, y: false, at: true });
+  assert.deepEqual(S.exactly(of("FLBRBLFR")), { x: true, y: true, at: true });
+  assert.ok(!S.undone(of("FLBRBLFR")));
+  // All lists of up to seven moves: the exact answer agrees with the numbers at a few sizes together.
+  for (let n = 1; n <= 7; n++) for (let c = 0; c < 4 ** n; c++) {
+    const list = Array.from({ length: n }, (_, i) => Math.floor(c / 4 ** i) % 4);
+    const ends = [0.35, 0.8, 1.45].map((h) => S.drive(list, h).at(-1)!);
+    const seen = { x: ends.every((e) => Math.abs(e.x) < 1e-9), y: ends.every((e) => Math.abs(e.y) < 1e-9), at: ends.every((e) => Math.abs(e.at) < 1e-9) };
+    assert.deepEqual(S.exactly(list), seen, list.join(""));
+  }
+});

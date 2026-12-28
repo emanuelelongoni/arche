@@ -87,4 +87,25 @@ export function cycle(from: State, h: number, most = 20000): { points: State[]; 
 export type Pose = { x: number; y: number; at: number };
 export const MOVES = ["drive", "turn left", "drive back", "turn right"] as const;
 export const move = ({ x, y, at }: Pose, m: number, h: number): Pose => (m % 2 ? { x, y, at: at + (m === 1 ? h : -h) } : { x: x + (m ? -h : h) * Math.cos(at), y: y + (m ? -h : h) * Math.sin(at), at });
+/**
+ * What comes back exactly, for every size h of the moves that the slider offers: the place ahead, the place to the side, the direction.
+ * The way is h times a sum of terms ± e^(ikh), one for each drive in the direction kh. Since e^(ih) is transcendental for an algebraic h
+ * other than 0, the sum of the cosines or of the sines is 0 only if the terms cancel one by one, where k and −k count as one.
+ */
+export function exactly(moves: number[]) {
+  const sum = new Map<string, number>();
+  const add = (key: string, v: number) => sum.set(key, (sum.get(key) ?? 0) + v);
+  let k = 0;
+  for (const m of moves) {
+    if (m % 2) k += m === 1 ? 1 : -1;
+    else {
+      add(`x${Math.abs(k)}`, m ? -1 : 1);
+      add(`y${Math.abs(k)}`, (m ? -1 : 1) * Math.sign(k));
+    }
+  }
+  const none = (c: string) => [...sum].every(([key, v]) => !key.startsWith(c) || v === 0);
+  return { x: none("x"), y: none("y"), at: k === 0 };
+}
+/** Whether the second half of the list takes the first half back, the last move first. */
+export const undone = (moves: number[]) => moves.length > 0 && moves.length % 2 === 0 && moves.every((m, i) => moves[moves.length - 1 - i] === (m + 2) % 4);
 export const drive = (moves: number[], h: number): Pose[] => moves.reduce((all, m) => [...all, move(all[all.length - 1], m, h)], [{ x: 0, y: 0, at: 0 }]);

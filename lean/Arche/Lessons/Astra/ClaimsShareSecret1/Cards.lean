@@ -52,14 +52,14 @@ private lemma normal_report (i : Card) (p z : Layout) :
   change announcement v = announcement u ↔ announcement (v.trans u.symm) = announcement idP
   constructor
   · intro h
-    simpa [idP] using CardsPlane.rename v u u.symm h
+    have hu0 : u.trans u.symm = idP := Equiv.ext fun x => u.symm_apply_apply x
+    exact (CardsPlane.rename v u u.symm h).trans (congrArg announcement hu0)
   · intro h
-    exact (CardsPlane.rename v u u.symm h).trans (congrArg announcement (Equiv.ext fun x => u.symm_apply_apply x))
-
     have e := CardsPlane.rename (v.trans u.symm) idP u h
     have key : (v.trans u.symm).trans u = v := Equiv.ext fun x => u.apply_symm_apply (v x)
     rw [key] at e
     exact e
+private theorem uniform_hits (i : Card) (p r : Layout) (h : onLine p i ∈ announcement r) :
     (reports i p (announcement r)).card = hits := by
   obtain ⟨w,hw,he⟩ := compatible p r i h
   have eq : completions i p = completions i w := by
@@ -75,7 +75,8 @@ private lemma normal_report (i : Card) (p z : Layout) :
 
 lemma own_line {p z : Layout} {i : Card} (hz : z ∈ completions i p) :
     onLine z i = onLine p i := by
-  apply map_congr
+  rw [onLine,onLine]
+  apply Finset.map_congr rfl
   exact (mem_filter.mp hz).2
 
 /-- A rule for placing the hand on a line. Only the three specified positions of

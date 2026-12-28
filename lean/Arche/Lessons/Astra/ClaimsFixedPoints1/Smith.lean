@@ -36,18 +36,22 @@ private lemma index_lt (p : Path G u v m) (i : Pos m) (h : Allowed p i) :
   have n : i ≠ last m := by
     intro e
     exact h.2.ne (congrArg p.val e.symm)
-  have := h.1
-  unfold last at n
-  unfold prev at this
+  have n₁ : i.val ≠ m+1 := fun e => h.1 (Fin.ext e)
+  have n₂ : i.val ≠ m+2 := fun e => n (Fin.ext e)
   omega
 
 private def flip (i j : Pos m) : Pos m :=
-  if j.val ≤ i.val then j else ⟨m+3+i.val-j.val, by omega⟩
+  if _ : j.val ≤ i.val then j else ⟨m+3+i.val-j.val, by omega⟩
+
+private lemma flip_val (i j : Pos m) :
+    (flip i j).val = if j.val ≤ i.val then j.val else m+3+i.val-j.val := by
+  unfold flip
+  split <;> simp_all
 
 private lemma reverse_twice (i j : Pos m) : flip i (flip i j) = j := by
   apply Fin.ext
-  unfold flip
-  split_ifs <;> simp only <;> omega
+  simp only [flip_val]
+  split_ifs <;> omega
 
 private def reversal (i : Pos m) : Equiv.Perm (Pos m) where
   toFun := flip i
@@ -60,25 +64,26 @@ private lemma reverse_step (p : Path G u v m) (i : Pos m)
     G.Adj (p.val (flip i j)) (p.val (flip i k)) := by
   rcases lt_trichotomy j.val i.val with lt|eq|gt
   · apply p.property.2.2
-    unfold flip
-    split_ifs <;> simp only <;> omega
-  · rw [show flip i j = i by apply Fin.ext; unfold flip; split <;> simp only <;> omega,
-        show flip i k = last m by apply Fin.ext; unfold flip last; split <;> simp only <;> omega]
+    simp only [flip_val]
+    split_ifs <;> omega
+  · rw [show flip i j = i by apply Fin.ext; rw [flip_val]; split <;> omega,
+        show flip i k = last m by apply Fin.ext; rw [flip_val]; change _ = m+2; split <;> omega]
     exact h.2.symm
   · apply SimpleGraph.Adj.symm
     apply p.property.2.2
-    unfold flip
-    split_ifs <;> simp only <;> omega
+    simp only [flip_val]
+    split_ifs <;> omega
 
 private def turn (p : Path G u v m) (i : Pos m)
     (h : Allowed p i) (hi : i ≠ 0) : Path G u v m := by
   refine ⟨(reversal i).trans p.val, ?_, ?_, reverse_step p i h⟩
   · change p.val (flip i 0) = u
-    rw [flip, if_pos (by simp)]
+    rw [flip, dif_pos (by simp)]
     exact p.property.1
   · change p.val (flip i 1) = v
-    have e : (1 : Pos m).val = 1 := by simp [Pos]
-    rw [flip, if_pos (by omega)]
+    have e : (1 : Pos m).val = 1 := by simp
+    have nn : i.val ≠ 0 := fun h => hi (Fin.ext h)
+    rw [flip, dif_pos (by omega)]
     exact p.property.2.1
 
 private lemma unused (p : Path G u v m) (i : Pos m)
@@ -88,8 +93,8 @@ private lemma unused (p : Path G u v m) (i : Pos m)
   apply SimpleGraph.Adj.symm
   apply p.property.2.2
   have := index_lt p i h
-  unfold flip last
-  split_ifs <;> simp only <;> omega
+  simp only [flip_val,last]
+  split_ifs <;> omega
 
 private def partner (d : Door G u v m) : Door G u v m :=
   ⟨⟨(turn d.val.val.1 d.val.val.2 d.val.property d.property, d.val.val.2),
@@ -98,7 +103,7 @@ private def partner (d : Door G u v m) : Door G u v m :=
 private lemma twice (d : Door G u v m) : partner (partner d) = d := by
   apply Subtype.ext
   apply Subtype.ext
-  apply Prod.ext _ rfl
+  refine Prod.ext ?_ rfl
   apply Subtype.ext
   apply Equiv.ext
   intro j
@@ -111,8 +116,9 @@ private lemma different (d : Door G u v m) : partner d ≠ d := by
   have eq := congrArg (fun x : Door G u v m => x.val.val.1.val (last m)) e
   have h : flip d.val.val.2 (last m) = last m := d.val.val.1.val.injective eq
   have := index_lt _ _ d.val.property
-  unfold flip last at h
-  split at h <;> simp only at h <;> omega
+  have hv := congrArg Fin.val h
+  simp only [flip_val,last] at hv
+  split at hv <;> omega
 
 private lemma even_pairing {α : Type*} [Fintype α] (f : α → α)
     (tw : ∀ a, f (f a) = a) (ne : ∀ a, f a ≠ a) : Even (Fintype.card α) := by
@@ -121,10 +127,54 @@ private lemma even_pairing {α : Type*} [Fintype α] (f : α → α)
   rw [even_iff_two_dvd, ← ZMod.natCast_eq_zero_iff]
   simpa using h
 
-#check Equiv.subtypeProdEquivSigmaSubtype
-#check Finset.card_filter_add_card_filter_not
-#check Fintype.card_subtype_compl
-#check Fintype.card_subtype_add_card_subtype_neg
-#check Equiv.sumCompl
-#check Equiv.sumComplSymm
-#check Nat.card_sigma
+abbrev Cycle (G : SimpleGraph V) (u v : V) (m : ℕ) :=
+  {p : Path G u v m // Closes p}
+
+private def closedTicket :
+    {t : Ticket G u v m // t.val.2 = 0} ≃ Cycle G u v m where
+  toFun t := ⟨t.val.val.1, by
+    have h := t.val.property.2
+    rw [t.property] at h
+    exact h⟩
+  invFun p := ⟨⟨(p.val,0), by
+    refine ⟨?_, p.property⟩
+    intro e
+    have h := congrArg Fin.val e
+    simp [prev] at h⟩,rfl⟩
+  left_inv t := by
+    apply Subtype.ext
+    apply Subtype.ext
+    exact Prod.ext rfl t.property.symm
+  right_inv _ := rfl
+
+variable [Fintype V] [DecidableRel G.Adj]
+
+private lemma two (reg : G.IsRegularOfDegree 3) (p : Path G u v m) :
+    Fintype.card {i // Allowed p i} = 2 := by
+  let endpt := p.val (last m)
+  let A := univ.filter (fun i => G.Adj endpt (p.val i))
+  have card : A.card = 3 := by
+    have e : {i // G.Adj endpt (p.val i)} ≃ G.neighborSet endpt :=
+      Equiv.subtypeEquivOfSubtype p.val
+    have h := Fintype.card_congr e
+    rw [SimpleGraph.card_neighborSet_eq_degree, reg.degree_eq, Fintype.card_subtype] at h
+    exact h
+  have he : univ.filter (Allowed p) = A.erase (prev m) := by
+    ext i
+    simp [Allowed,A,endpt]
+  have hp : prev m ∈ A :=
+    mem_filter.mpr ⟨mem_univ _,(p.property.2.2 (prev m) (last m) rfl).symm⟩
+  rw [Fintype.card_subtype,he,card_erase_of_mem hp,card]
+
+theorem even_cycles (reg : G.IsRegularOfDegree 3) (u v : V) (m : ℕ) :
+    Even (Fintype.card (Cycle G u v m)) := by
+  have total : Fintype.card (Ticket G u v m) = Fintype.card (Path G u v m) * 2 := by
+    rw [Fintype.card_congr (Equiv.subtypeProdEquivSigmaSubtype
+      (Allowed (G := G) (u := u) (v := v) (m := m))), Fintype.card_sigma]
+    simp [two reg]
+  have split := Fintype.card_congr (Equiv.sumCompl (fun t : Ticket G u v m => t.val.2 = 0))
+  rw [Fintype.card_sum, Fintype.card_congr closedTicket, total] at split
+  have ev : Even (Fintype.card (Door G u v m)) := even_pairing partner twice different
+  change Fintype.card (Cycle G u v m) + Fintype.card (Door G u v m) = _ at split
+  rw [even_iff_two_dvd] at ev ⊢
+  omega

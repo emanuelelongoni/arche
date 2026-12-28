@@ -42,7 +42,7 @@ lemma parts {x : ℝ} (hx : 1 < x) :
   rw [tsum_eq_sum (s := range (2 + cutoff x)) (by
     intro b hb; rw [mem_range] at hb; exact stops hx (by omega)),sum_range_add]
   have e : ∀ i : ℕ, 2+i+1 = i+3 := by omega
-  simp only [e, ← tail]
+  simp only [e]
   norm_num [sum_range_succ,weight,sqrt_eq_rpow,tail]
   ring
 
@@ -61,5 +61,29 @@ lemma bounds {x : ℝ} (hx : 1 < x) :
     _ = (cutoff x : ℝ) * x ^ (1/3 : ℝ) := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right
       (Nat.floor_le (div_nonneg (log_pos hx).le (log_pos (by norm_num)).le)) (by positivity)
+lemma negligible : Tendsto (fun x => tail x * log x / √x) atTop (𝓝 0) := by
+  have h : Tendsto (fun x : ℝ => (log x) ^ (2 : ℝ) / x ^ (1/6 : ℝ) / log 2) atTop (𝓝 0) := by
+    simpa using ((isLittleO_log_rpow_rpow_atTop (2:ℝ) (s := 1/6) (by norm_num)).tendsto_div_nhds_zero.div_const (log 2))
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h ?_ ?_
+  · filter_upwards [eventually_gt_atTop 1] with x hx
+    exact div_nonneg (mul_nonneg (bounds hx).1 (log_pos hx).le) (sqrt_nonneg x)
+  filter_upwards [eventually_gt_atTop 1] with x hx
+  have hp : 0 < x := by linarith
+  refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (bounds hx).2
+    (log_pos hx).le) (sqrt_nonneg x)).trans (le_of_eq ?_)
+  rw [sqrt_eq_rpow, show (1/2:ℝ) = 1/3 + 1/6 by norm_num,rpow_add hp,
+    show (2:ℝ) = ↑(2:ℕ) by norm_num, rpow_natCast_mul] <;> field_simp
+
+theorem certificate : Tendsto (fun x => (weighted x - count x) * log x / √x) atTop (𝓝 1) := by
+  have h := Arche.Developments.Treatises.Primes.pnt.comp tendsto_sqrt_atTop
+  have t := h.add negligible
+  rw [add_zero] at t
+  refine t.congr' ?_
+  filter_upwards [eventually_gt_atTop 1] with x hx
+  rw [parts hx]
+  change count (√x) * log (√x) / √x + _ = _
+  rw [log_sqrt (by linarith)]
+  ring
+
 end
 end Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable2.Squares

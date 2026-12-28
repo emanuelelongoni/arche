@@ -267,7 +267,7 @@ private lemma numeric :
 
 private theorem enclosure : 0.30205 < U (1/2) T ∧ U (1/2) T < 0.30215 := by
   have center (n : ℕ) : wave n (1/2) T = a n * exp (-(freq n)^2 * T) := by simp [wave]
-  have one : wave 1 (1/2) T = a 1 * q := by simp [center, freq, q]
+  have one : wave 1 (1/2) T = a 1 * q := by rw [center]; simp [freq, q]
   have pos : 0 < q := exp_pos _
   obtain ⟨al,au,ql,qu⟩ := numeric
   have ht : 0 < T := by norm_num [T]
@@ -285,12 +285,12 @@ private theorem enclosure : 0.30205 < U (1/2) T ∧ U (1/2) T < 0.30215 := by
         simp only [one, ite_true]
         unfold d
         linarith
-      rw [if_neg hn, add_zero, center, mul_comm (q^9)]
+      rw [ite_eq_right hn, add_zero, center, mul_comm (q^9)]
       by_cases hl : n < 3
       · interval_cases n <;> norm_num [a,cos_nat_mul_pi] at *
       refine mul_le_mul_of_nonneg_left ?_ (apos n)
       unfold q
-      rw [← Real.exp_nat_mul, exp_le_exp]
+      rw [← Real.exp_natCast_mul, exp_le_exp]
       have h : (3:ℝ) ≤ n := by exact_mod_cast not_lt.mp hl
       unfold freq
       push_cast

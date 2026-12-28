@@ -2,18 +2,21 @@ import Mathlib
 set_option autoImplicit false
 namespace Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Explicit
 
+/-- Encode positions 0 through M−1 as the coefficients of a polynomial at B. -/
 def pack (B : ℤ) : ℕ → (ℕ → ℤ) → ℤ
   | 0, _ => 0
   | n + 1, f => f 0 + B * pack B n (fun j => f (j+1))
 
 def init (M j : ℕ) : ℤ := M - |2*(j : ℤ) - M|
 
+/-- Evaluate all steps by one integer power. Choose p so that n+p is a multiple
+of 2M, reversing the shifts modulo B^M+1. Adding H to each digit before
+reduction makes every digit nonnegative and less than B, even for s > 1/2. -/
 def result (M n p : ℕ) (a b : ℤ) : ℤ :=
   let H := M * (2*a+b)^n
   let B := 2*H+1
   let raw := (a*(1+B^2)-b*B)^n * B^p * pack B M (init M)
   ((raw + pack B M (fun _ => H)) % (B^M+1) / B^(M/2)) % B - H
-
 
 /-- Exact numerators, with denominator M times (2a-b) to the step number. -/
 def state (M : ℕ) (a b : ℤ) : ℕ → ℕ → ℤ
@@ -22,7 +25,7 @@ def state (M : ℕ) (a b : ℤ) : ℕ → ℕ → ℤ
       a*(state M a b t (j+1) + state M a b t (j-1)) - b*state M a b t j
     else 0
 
-variable {M m n p j : ℕ} {a b B : ℤ}
+variable {M n p j : ℕ} {a b B : ℤ}
 
 lemma ends (t : ℕ) : state M a b t 0 = 0 ∧ state M a b t M = 0 := by
   cases t with
@@ -243,3 +246,38 @@ lemma interval {lo hi scale : ℤ} (hM : 0 < M) (ha : 0 ≤ a) (hb : 0 ≤ b)
     mul_comm (result M n p a b : ℝ)]
   exact_mod_cast test
 
+
+set_option maxRecDepth 8192 in
+/-- Each computed value lies strictly inside the rounding interval in the table. -/
+theorem certificate :
+    (0.3065 < middle 10 20 ∧ middle 10 20 < 0.3075) ∧
+    (0.30335 < middle 20 80 ∧ middle 20 80 < 0.30345) ∧
+    (0.30215 < middle 100 2000 ∧ middle 100 2000 < 0.30225) ∧
+    (85 * 10^28 < middle 100 1960 ∧ middle 100 1960 < 95 * 10^28) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h := interval (M := 10) (n := 20) (p := 0) (a := 1) (b := 0)
+      (lo := 3065) (hi := 3075) (scale := 10000)
+      (by decide) (by decide) (by decide) (by decide) ⟨1, by decide⟩ (by norm_num)
+      (by decide) (by decide +kernel)
+    norm_num at h ⊢
+    exact h
+  · have h := interval (M := 20) (n := 80) (p := 0) (a := 1) (b := 0)
+      (lo := 30335) (hi := 30345) (scale := 100000)
+      (by decide) (by decide) (by decide) (by decide) ⟨2, by decide⟩ (by norm_num)
+      (by decide) (by decide +kernel)
+    norm_num at h ⊢
+    exact h
+  · have h := interval (M := 100) (n := 2000) (p := 0) (a := 1) (b := 0)
+      (lo := 30215) (hi := 30225) (scale := 100000)
+      (by decide) (by decide) (by decide) (by decide) ⟨10, by decide⟩ (by norm_num)
+      (by decide) (by decide +kernel)
+    norm_num at h ⊢
+    exact h
+  · have h := interval (M := 100) (n := 1960) (p := 40) (a := 25) (b := 1)
+      (lo := 85 * 10^28) (hi := 95 * 10^28) (scale := 1)
+      (by decide) (by decide) (by decide) (by decide) ⟨10, by decide⟩ (by norm_num)
+      (by decide) (by decide +kernel)
+    norm_num at h ⊢
+    exact h
+
+end Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Explicit

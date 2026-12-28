@@ -23,11 +23,11 @@ test("a kilometre nobody ran: the reader's run is met again with a rest", async 
 
 test("the fastest kilometre: a condition is taken away, and one tolerance is named", async ({ page }) => {
   await open(page, "/read/dev.ana.cont.extreme.fastest-kilometre");
-  const own = plate(page, "Value 1");
+  const own = plate(page, "Original height 1");
   await expect(own).toContainText("The largest value is 0.90, at 1.00.");
   await own.getByRole("button", { name: "The right end belongs to it" }).click();
   await expect(own).toContainText("run to the missing right end");
-  await pull(own, "Value 5", "ArrowLeft", 7);
+  await pull(own, "Original height 5", "ArrowLeft", 7);
   await expect(own).toContainText("The largest value is 0.60, at 0.75.");
   const delta = plate(page, "Your δ");
   await delta.getByRole("button", { name: "√x on [0, 1]" }).click();
@@ -35,6 +35,10 @@ test("the fastest kilometre: a condition is taken away, and one tolerance is nam
   await delta.getByRole("button", { name: "1/x on (0, 1]" }).click();
   await pull(delta, "Your δ", "ArrowLeft", 18);
   await expect(delta).toContainText("For every δ there are such points.");
+  await delta.getByRole("button", { name: "x² on the whole line" }).click();
+  await delta.getByRole("button", { name: "ε = 1", exact: true }).click();
+  await pull(delta, "Your δ", "ArrowRight", 12);
+  await expect(delta).toContainText("Take 128 and √16385, which is about 128.00391.");
 });
 
 test("first arrivals: rests at lamp posts, and a pair that becomes level", async ({ page }) => {

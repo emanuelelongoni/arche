@@ -12,6 +12,8 @@ const both = (x: number, y: number) => {
   const say = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(n));
   return [say(x), say(y)];
 };
+/** The number under the root, for the two points of x²; null where the point is a whole number itself. */
+const under = (i: number, eps: number, y: number, n: number) => (Number.isInteger(y) ? null : Number((i === 3 ? n * n + eps : 1 - eps).toFixed(1)));
 const Part = ({ k }: { k: number }) => (k ? <span className="fr"><sup>1</sup>⁄<sub>{2 ** k}</sub></span> : <>1</>);
 
 /** The reader names one δ for all points, and the page answers with two points that refute it, or gives in. */
@@ -23,6 +25,7 @@ export default function NameDelta() {
   const [eps, delta] = [EPS[e], 2 ** -k];
   const hit = field.beat(eps, delta);
   const points = hit && both(hit.x, hit.y);
+  const square = hit && i > 1 ? under(i, eps, hit.y, hit.n ?? 0) : null;
   const root = i === 1 || i === 2;
   const [W, L, S, B, H] = [600, 44, 512, 300, 270];
   const top = i === 0 ? 8 : 1;
@@ -65,8 +68,15 @@ export default function NameDelta() {
                 </>
               ) : (
                 <>
-                  Take {points![0]} and {i === 3 || Math.abs(Number(points![1]) - hit.y) > 1e-12 ? "about " : ""}
-                  {points![1]}. They
+                  Take {points![0]} and{" "}
+                  {square === null ? (
+                    points![1]
+                  ) : (
+                    <>
+                      √<span style={{ borderTop: "1px solid" }}>{square}</span>, which is about {points![1]}
+                    </>
+                  )}
+                  . They
                 </>
               )}{" "}
               are closer to each other than <Part k={k} />, and their values differ by {eps}.

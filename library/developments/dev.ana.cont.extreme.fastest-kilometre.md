@@ -194,7 +194,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - First ask whether there is a best one. Then look for it.
 - Choose points whose values converge to the least upper bound, or to the greatest lower bound, and select some that converge. The limit is a best one, if it is still allowed and the function is continuous there.
 - When there is no best one, look where the points go whose values come close to the bound: to a missing point, away without end, or to a point where the function is not continuous.
-- If finitely many neighbourhoods are enough, bounds near each point give one bound for all: take the largest. For a tolerance, halve the neighbourhoods first, and take the smallest.
+- If finitely many neighbourhoods are enough, bounds near each point give one bound for all: take the largest. For a tolerance, ask each point for half of $\varepsilon$, cover with neighbourhoods of half the size, and take the smallest of these halves.
 - *For every point there is a $\delta$* is less than *there is a $\delta$ for every point*.
 :::
 

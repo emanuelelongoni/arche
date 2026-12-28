@@ -26,6 +26,8 @@ export default function Largest() {
   ];
   /** A value that was 0 already is not moved. */
   const torn = moved && k[2] > 0;
+  /** What is left of the five heights. */
+  const told = k.map((v, i) => (i === 0 && !left) || (i === 4 && !right) ? "no value at this end" : dec(i === 2 && torn ? 0 : v, 2));
   const kept = left && right && !torn;
   const where = (x: number) => (x === 0 ? "the missing left end" : x === 1 ? "the missing right end" : "½, where the function is not continuous");
   return (
@@ -39,12 +41,12 @@ export default function Largest() {
         ))}
       </div>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 370" className="art art--square" role="group" aria-label={`A function with the values ${k.map((v) => dec(v, 2)).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 600 370" className="art art--square" role="group" aria-label={`A function on five points a quarter apart: ${told.join(", ")}`}>
           <path className="axis" d={`M${X(0)} ${B + 14}H${X(1)}`} />
           <path className="guide" d={`M${X(0)} ${Y(sup)}H${X(1)}`} />
           <path className="hop hop-a tale" d={`M${k.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />
           {k.map((v, i) => (
-            <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={1} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
+            <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={1} kind="a" label={`Original height ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
           ))}
           {[!left && 0, !right && 4, torn && 2].map((i) => typeof i === "number" && <circle key={i} className="missing" cx={X(i / 4)} cy={Y(k[i])} r={9} />)}
           {moved && <circle className="dot-a" cx={X(1 / 2)} cy={Y(0)} r={torn ? Math.min(6, k[2] * H - 10.3) : 6} />}

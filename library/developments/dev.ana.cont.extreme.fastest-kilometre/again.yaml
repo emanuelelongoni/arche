@@ -1,12 +1,13 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: 'The best one, if there is one'
   ask: >-
-    Why does a runner who becomes faster and faster until the finish have no fastest stretch? Where has the best
-    one gone?
+    A runner is at the place $t^2$ at the time $t$, for $0 \le t \le 1$. Why has she no fastest stretch? Where has
+    the best one gone?
   say: >-
-    The speeds of the stretches come as close as one likes to a least upper bound, but no stretch has it.
-    Stretches whose speeds converge to it shrink to the finish, and a single point is not a stretch. A calculation
-    that begins with "let this be the best one" proves nothing as long as nobody knows that there is one.
+    Between the times $u < v$ her average speed is $u + v$. This comes as close as one likes to $2$, but no stretch
+    has it. Stretches whose speeds converge to $2$ shrink to the finish, and a single point is not a stretch. A
+    calculation that begins with "let this be the best one" can say what the best one would have to be. It does
+    not prove that there is one.
 - part: 'Better and better kilometres'
   ask: >-
     Why does a continuous function on $[a, b]$, with $a \le b$, have a largest value?
@@ -19,9 +20,11 @@
   ask: >-
     What more does uniform continuity ask than continuity? Why do continuous functions on $[a, b]$ have it?
   say: >-
-    One $\delta$ for all points at once, and not one for each point. Around each point take an interval of half
-    the size that its own tolerance would allow. Finitely many of them cover $[a, b]$, and the smallest of
-    finitely many positive numbers is positive. On $(0, 1]$ the function $\frac1x$ is continuous and not uniformly
+    One $\delta$ for all points at once, and not one for each point. Let $\varepsilon$ be demanded. For each
+    point take a radius within which the values differ from its own by less than $\frac\varepsilon2$, and around it
+    the interval with half this radius. Finitely many of these intervals cover $[a, b]$, and the smallest of their
+    half radii is a $\delta$ for all. For two points closer than that lie within the full radius of one centre, and
+    both values are less than $\frac\varepsilon2$ away from the value there. On $(0, 1]$ the function $\frac1x$ is continuous and not uniformly
     continuous.
 - part: 'Two tools'
   ask: >-

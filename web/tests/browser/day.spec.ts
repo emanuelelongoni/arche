@@ -347,8 +347,10 @@ test("a hundred people are sent in, and one of them follows the numbers", async 
   await page.getByRole("button", { name: "Send in all hundred" }).click();
   await expect(page.locator(".stage__told")).toContainText("The longest loop has 22 boxes");
   await page.getByRole("button", { name: /^Box 1,/ }).click();
+  // Without chance the next arrangement is a single loop.
+  await page.evaluate(() => void (Math.random = () => 0));
   await page.getByRole("button", { name: "Another game" }).click();
-  await expect(page.locator(".stage__told")).not.toContainText("The longest loop has 22 boxes");
+  await expect(page.locator(".stage__told")).toContainText("The longest loop has 100 boxes");
   await expect(page.locator(".stage__told")).toContainText("Games so far: 2.");
   await page.getByRole("button", { name: "Close the boxes" }).click();
   await page.getByRole("button", { name: "Box 1", exact: true }).click();

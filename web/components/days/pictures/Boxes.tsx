@@ -96,7 +96,7 @@ export function TwoKindsOfLuck() {
   return (
     <Plate
       height={330}
-      says="How many of the hundred find their number. If each opens fifty boxes at random, it is nearly always between 35 and 65, and practically never a hundred. With the plan it is less than fifty, each number with a small chance, or all hundred, with a chance of 31 in a hundred."
+      says="How many of the hundred find their number. If each opens fifty boxes at random, it is nearly always between 35 and 65, and practically never a hundred. With the plan it is less than fifty, each number with a small chance, or all hundred, with a chance of about 31 in a hundred."
       caption="How many of the hundred find their number, and how likely each result is. Above, each opens fifty boxes at random. Below, all follow the plan: fewer than fifty succeed, or everybody."
     >
       {[{ of: single, base: 86, name: "at random" }, { of: plan, base: 286, name: "with the plan" }].map(({ of, base, name }) => (
@@ -107,7 +107,7 @@ export function TwoKindsOfLuck() {
           {[0, 50, 100].map((k) => <text key={k} className="tq" x={x(k)} y={base + 22} textAnchor="middle">{k}</text>)}
         </g>
       ))}
-      <text className="ta" x={x(98)} y={286 - chance(100) * tall + 14} textAnchor="end">31 in 100</text>
+      <text className="ta" x={x(98)} y={286 - chance(100) * tall + 14} textAnchor="end">≈ 31 in 100</text>
     </Plate>
   );
 }

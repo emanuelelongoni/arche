@@ -39,7 +39,7 @@ body: |-
   | $AB\cdot CDkFE$ | $Fk$ |
   | $ABEFkDC\,\cdot$ | $EB$ |
 
-  In the last step the edge $EB$ comes in, and the port edge at $B$ goes out. These are ten steps. The steps over $Ek$ and $Fk$ lead from an end to $k$, and both times the old path comes to $k$ from $D$. Here $D$ is joined to the port $a$ of $K_n$. So by [[comb.corridors.insert]] (b) each of these two steps stands for $t_n$ steps in $H$, and $t_{n+1}\ge2t_n$.
+  When the edge $EB$ comes in, the port edge at $B$ goes out. These are ten steps. The steps over $Ek$ and $Fk$ lead from an end to $k$, and both times the old path comes to $k$ from $D$. Here $D$ is joined to the port $a$ of $K_n$. So by [[comb.corridors.insert]] (b) each of these two steps stands for $t_n$ steps in $H$, and $t_{n+1}\ge2t_n$.
 
   *Step 4.* The theorem holds. Let $G_n$ consist of $K_n$ and three vertices $u,w,z$, of which any two are joined, with $u$ joined to the port $a$, $w$ to $b$ and $z$ to $c$. It has $6n+4$ vertices, all of degree $3$. Let $e_n$ be the edge between $u$ and the port $a$. If $K_n$ is replaced by one vertex $k$, we get the graph with four vertices of which any two are joined. It has the three Hamilton cycles $ukwz$, $ukzw$ and $uwkz$, and the first two contain $uk$. By [[comb.corridors.insert]] (a) this gives (a). In the small graph the walk goes from the room $u,k,w,z$ over the edge $zk$ to the room $u,k,z,w$. This is one step, and the old path comes to $k$ from $u$. So in $G_n$ the walk has exactly $t_n$ steps. By Step 3 $t_n\ge2^n$. With $N=6n+4$ vertices this is $2^{(N-4)/6}$, which grows faster than any polynomial in $N$. $\blacksquare$
 

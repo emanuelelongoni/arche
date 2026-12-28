@@ -51,6 +51,10 @@ requires:
 - atom: logic.complexity.np-facts
   capability: apply
   reason: A problem in NP to which a complete problem can be reduced is complete.
+relations:
+- relation: illuminates
+  target: logic.complexity.three-sat
+  reason: Clauses of any length do here, so the step to clauses with three literals is not needed.
 parts:
 - id: idea
   title: The idea

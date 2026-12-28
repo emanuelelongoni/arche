@@ -19,11 +19,11 @@ source:
 solves: x.grp.series.jordan-holder.16
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients.
-    [[tech.choose-an-extremal-object]]: a largest good set of indices.'
+  citation: '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients. [[tech.choose-an-extremal-object]]:
+    a largest good set of indices.'
 - atom: tech.map-into-a-product-by-components
-  citation: '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients.
-    [[tech.choose-an-extremal-object]]: a largest good set of indices.'
+  citation: '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients. [[tech.choose-an-extremal-object]]:
+    a largest good set of indices.'
 references:
 - grp.products.false-subdirect-of-simple-is-everything
 - grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
@@ -35,6 +35,12 @@ annotations:
     a largest good set of indices.'
   related_uses:
   - '[[grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients]]; [[grp.products.false-subdirect-of-simple-is-everything]],
-    where a subgroup of a product of two simple groups maps onto both factors and is still not the whole
-    product: there the two projections have the same kernel, which the distinct $M_i$ here rule out; the
-    Chinese remainder theorem is the case $G = \mathbb{Z}$ with $M_i = p_i \mathbb{Z}$ for distinct primes.'
+    where a subgroup of a product of two simple groups maps onto both factors and is still not the whole product:
+    there the two projections have the same kernel, which the distinct $M_i$ here rule out; the Chinese remainder
+    theorem is the case $G = \mathbb{Z}$ with $M_i = p_i \mathbb{Z}$ for distinct primes.'
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B03.lean
+  declaration: Arche.Lessons.Sol.L7.B03.meet_of_maximal_normal
+  scope: The statement for all groups and distinct maximal normal subgroups, the case of two subgroups, the example
+    V4 where all three quotients cannot be taken, and the example in S3 x S3 with its three subgroups of index 2
+    meeting in A3 x A3 of index 4.

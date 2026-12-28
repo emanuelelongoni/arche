@@ -13,8 +13,8 @@ source:
 solves: x.grp.series.jordan-holder.08
 techniques:
 - atom: tech.restrict-and-project-a-series
-  citation: '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup
-    $D$, whose factors embed in those of $M$.'
+  citation: '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup $D$, whose
+    factors embed in those of $M$.'
 references:
 - grp.series.equivalence-ignores-trivial-factors
 - grp.series.false-subgroups-inherit-composition-series
@@ -25,9 +25,16 @@ references:
 - x.grp.series.composition-series.13
 annotations:
   technique_note:
-  - '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup $D$,
-    whose factors embed in those of $M$.'
+  - '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup $D$, whose factors
+    embed in those of $M$.'
   related_uses:
   - The diamond proof of [[grp.series.jordan-holder]] uses this claim for $D = M \cap N$; [[x.grp.series.composition-series.13]]
-    does the same together with the quotient; [[grp.solvable.closure-properties]] passes solvability to
-    subgroups by the same restriction.
+    does the same together with the quotient; [[grp.solvable.closure-properties]] passes solvability to subgroups
+    by the same restriction.
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B02.lean
+  declaration: Arche.Lessons.Sol.L7.B02.sol08
+  scope: 'The missing step for any group M with a composition series and normal D: each image of D in a factor is
+    normal, hence trivial or the whole factor, each factor of the restricted series is trivial or isomorphic to
+    that of M, and D has a composition series of length at most that of M. The remark on non-normal subgroups is
+    illustrated in A5.'

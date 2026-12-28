@@ -33,13 +33,13 @@ source:
 solves: x.grp.series.series-and-refinements.16
 techniques:
 - atom: tech.induct-along-a-series
-  citation: '[[tech.restrict-and-project-a-series]], [[tech.induct-along-a-series]]. In (b) the series
-    $\mathcal{S}$ is intersected with $N$ and projected to $G/N$, and the induction removes one factor
-    of $\mathcal{T}$ at a time; (a) shows that the number of infinite factors does not change under refinement.'
+  citation: '[[tech.restrict-and-project-a-series]], [[tech.induct-along-a-series]]. In (b) the series $\mathcal{S}$
+    is intersected with $N$ and projected to $G/N$, and the induction removes one factor of $\mathcal{T}$ at a time;
+    (a) shows that the number of infinite factors does not change under refinement.'
 - atom: tech.restrict-and-project-a-series
-  citation: '[[tech.restrict-and-project-a-series]], [[tech.induct-along-a-series]]. In (b) the series
-    $\mathcal{S}$ is intersected with $N$ and projected to $G/N$, and the induction removes one factor
-    of $\mathcal{T}$ at a time; (a) shows that the number of infinite factors does not change under refinement.'
+  citation: '[[tech.restrict-and-project-a-series]], [[tech.induct-along-a-series]]. In (b) the series $\mathcal{S}$
+    is intersected with $N$ and projected to $G/N$, and the induction removes one factor of $\mathcal{T}$ at a time;
+    (a) shows that the number of infinite factors does not change under refinement.'
 references:
 - grp.cosets.index-multiplicative
 - grp.foundations.subgroups-of-infinite-cyclic
@@ -54,10 +54,17 @@ references:
 - x.grp.series.series-and-refinements.12
 annotations:
   technique_note:
-  - '[[tech.restrict-and-project-a-series]], [[tech.induct-along-a-series]]. In (b) the series $\mathcal{S}$
-    is intersected with $N$ and projected to $G/N$, and the induction removes one factor of $\mathcal{T}$
-    at a time; (a) shows that the number of infinite factors does not change under refinement.'
+  - '[[tech.restrict-and-project-a-series]], [[tech.induct-along-a-series]]. In (b) the series $\mathcal{S}$ is
+    intersected with $N$ and projected to $G/N$, and the induction removes one factor of $\mathcal{T}$ at a time;
+    (a) shows that the number of infinite factors does not change under refinement.'
   related_uses:
-  - The same pattern, an invariant of series that survives refinement and equivalence, proves that the
-    composition length of a group is well defined, by [[grp.series.jordan-holder]]; and the count of infinite
-    factors in (a) uses the same chain-in-$\mathbb{Z}$ argument as [[grp.series.false-every-series-has-an-unrefinable-refinement]].
+  - The same pattern, an invariant of series that survives refinement and equivalence, proves that the composition
+    length of a group is well defined, by [[grp.series.jordan-holder]]; and the count of infinite factors in (a)
+    uses the same chain-in-$\mathbb{Z}$ argument as [[grp.series.false-every-series-has-an-unrefinable-refinement]].
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B14.lean
+  declaration: Arche.Lessons.Sol.L7.B14.series_refinements_16
+  scope: 'For every group: subnormal refinements keep cyclic factors and the number of infinite factors, any two
+    series with cyclic factors have the same number, Z x Z has number 2 and finite groups 0. Part (b) is proved
+    through Schreier refinement, not by the splitting into N and G/N of the answer, whose intermediate formula is
+    not stated.'

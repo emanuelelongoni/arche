@@ -33,17 +33,17 @@ source:
 solves: x.grp.series.mixed-sheet.22
 techniques:
 - atom: tech.do-linear-algebra-over-fp
-  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building
-    new characteristic subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]]
-    for the case $a = b$.'
+  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building new characteristic
+    subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]] for the case $a
+    = b$.'
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building
-    new characteristic subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]]
-    for the case $a = b$.'
+  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building new characteristic
+    subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]] for the case $a
+    = b$.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building
-    new characteristic subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]]
-    for the case $a = b$.'
+  citation: '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building new characteristic
+    subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]] for the case $a
+    = b$.'
 references:
 - grp.abelian.finite-structure
 - grp.series.eg-characteristic-series-of-small-groups
@@ -54,8 +54,15 @@ references:
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building new characteristic
-    subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]] for the
-    case $a = b$.'
+    subgroups as sums and intersections of the standard ones; [[tech.do-linear-algebra-over-fp]] for the case $a
+    = b$.'
   related_uses:
   - '[[grp.series.eg-characteristic-series-of-small-groups]] has $V_4$ and $C_4 \times C_2$; [[grp.abelian.finite-structure]]
     gives the exponents; [[x.grp.series.fitting-lemma.14]] uses the same maps $x \mapsto px$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B11.lean
+  declaration: Arche.Lessons.Sol.L7.B11.ex22
+  scope: For every prime p and all a at least b at least 1, characteristic series of C(p^a) x C(p^b) exist and each
+    has length a+b if a is larger than b and a if a equals b, with the seven listed values, the chain with indices
+    p for a larger than b and factors of order p^2 for a equal to b. The closing remarks (values for three factors,
+    the guess for general abelian p-groups, the comment on automorphisms) are left out.

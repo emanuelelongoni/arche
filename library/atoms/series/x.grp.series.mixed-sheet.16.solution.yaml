@@ -27,17 +27,17 @@ source:
 solves: x.grp.series.mixed-sheet.16
 techniques:
 - atom: tech.count-by-successive-choices
-  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]:
-    a subgroup of a product is compared with the product of its intersections through its projections.
-    [[tech.count-by-successive-choices]] in (b).'
+  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup
+    of a product is compared with the product of its intersections through its projections. [[tech.count-by-successive-choices]]
+    in (b).'
 - atom: tech.intersection-and-image-determine-the-subgroup
-  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]:
-    a subgroup of a product is compared with the product of its intersections through its projections.
-    [[tech.count-by-successive-choices]] in (b).'
+  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup
+    of a product is compared with the product of its intersections through its projections. [[tech.count-by-successive-choices]]
+    in (b).'
 - atom: tech.project-onto-a-factor
-  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]:
-    a subgroup of a product is compared with the product of its intersections through its projections.
-    [[tech.count-by-successive-choices]] in (b).'
+  citation: '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup
+    of a product is compared with the product of its intersections through its projections. [[tech.count-by-successive-choices]]
+    in (b).'
 references:
 - grp.products.goursat
 - grp.series.counting-composition-series
@@ -52,12 +52,19 @@ references:
 - x.grp.series.indecomposable-groups.16
 annotations:
   technique_note:
-  - '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup
-    of a product is compared with the product of its intersections through its projections. [[tech.count-by-successive-choices]]
+  - '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup of a
+    product is compared with the product of its intersections through its projections. [[tech.count-by-successive-choices]]
     in (b).'
   related_uses:
-  - Part 3 of [[grp.series.counting-composition-series]] is the case of coprime orders, where (a) holds
-    for all subgroups ([[x.grp.series.composition-factors-in-practice.10]], [[x.grp.series.indecomposable-groups.16]]);
+  - Part 3 of [[grp.series.counting-composition-series]] is the case of coprime orders, where (a) holds for all
+    subgroups ([[x.grp.series.composition-factors-in-practice.10]], [[x.grp.series.indecomposable-groups.16]]);
     here the orders $60$ and $2$ are not coprime, and (a) holds only for subnormal subgroups. [[grp.series.false-count-multiplies-over-direct-products]];
     [[grp.products.goursat]] describes all subgroups of a product; [[x.grp.series.composition-factors-in-practice.13]]
     finds four series for $S_n \times C_2$.
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B10.lean
+  declaration: Arche.Lessons.Sol.L7.B10.ex16
+  scope: Parts (a) and (b) for all finite H and K without a common composition factor, the values 2 and 3 in (c),
+    and for S3 x C2 (with C2 taken as the signs +1 and -1) the diagonal subgroup of index 2 that is not the product
+    of its intersections, the count 4 and the formula value 3. The list of the three maximal normal subgroups is
+    used in the proof but not stated.

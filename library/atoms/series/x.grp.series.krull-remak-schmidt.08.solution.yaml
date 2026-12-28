@@ -31,13 +31,11 @@ source:
 solves: x.grp.series.krull-remak-schmidt.08
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions
-    of $x^d = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group
-    is preserved by isomorphism.'
+  citation: '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions of $x^d
+    = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved by isomorphism.'
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions
-    of $x^d = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group
-    is preserved by isomorphism.'
+  citation: '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions of $x^d
+    = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved by isomorphism.'
 references:
 - grp.products.cancellation.proof-divide-the-hom-counts
 - grp.products.eg-hom-counts-of-cyclic-products
@@ -48,9 +46,13 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions of $x^d
-    = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved
-    by isomorphism.'
+  - '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions of $x^d = e$.
+    [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved by isomorphism.'
   related_uses:
   - '[[grp.products.cancellation.proof-divide-the-hom-counts]]; [[grp.products.eg-hom-counts-of-cyclic-products]];
     the homomorphism-counting proof of [[grp.series.cancellation-and-roots]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B04.lean
+  declaration: Arche.Lessons.Sol.L7.B04.ex08
+  scope: Proves all six homomorphism counts from C_2, C_4 and V_4 to C_2 x D_4 and C_2 x Q_8, which show which test
+    groups distinguish them. The general theorem on homomorphism counts mentioned at the end is left out.

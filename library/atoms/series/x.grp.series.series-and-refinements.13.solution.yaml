@@ -36,7 +36,12 @@ annotations:
   technique_note:
   - '[[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]].'
   related_uses:
-  - The statement, with the stronger conclusion that each factor $G_i/G_{i+1}$ is central in $G/G_{i+1}$,
-    is [[grp.pgroups.central-chain]], and its corollary is [[grp.pgroups.subgroups-of-every-order]]. The
-    splice works because the subgroup taken from below was central, hence normal in $G$; without that,
-    [[grp.series.false-normal-series-class-closed-under-extensions]] shows what goes wrong.
+  - The statement, with the stronger conclusion that each factor $G_i/G_{i+1}$ is central in $G/G_{i+1}$, is [[grp.pgroups.central-chain]],
+    and its corollary is [[grp.pgroups.subgroups-of-every-order]]. The splice works because the subgroup taken from
+    below was central, hence normal in $G$; without that, [[grp.series.false-normal-series-class-closed-under-extensions]]
+    shows what goes wrong.
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B14.lean
+  declaration: Arche.Lessons.Sol.L7.B14.series_refinements_13
+  scope: 'For every finite group of order p^n: a normal series of length n whose factors all have order p (given
+    as relative index), and a normal subgroup of order p^k for every k up to n.'

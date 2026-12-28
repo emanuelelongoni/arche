@@ -13,13 +13,13 @@ source:
 solves: x.grp.series.jordan-holder.07
 techniques:
 - atom: tech.induct-along-a-series
-  citation: '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling
-    the top factor at each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two
-    series are maximal normal subgroups.'
+  citation: '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling the top factor
+    at each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two series are maximal normal
+    subgroups.'
 - atom: tech.take-a-maximal-normal-subgroup
-  citation: '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling
-    the top factor at each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two
-    series are maximal normal subgroups.'
+  citation: '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling the top factor
+    at each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two series are maximal normal
+    subgroups.'
 references:
 - grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups
 - grp.solvable.derived-series
@@ -27,9 +27,15 @@ references:
 - tech.take-a-maximal-normal-subgroup
 annotations:
   technique_note:
-  - '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling the top
-    factor at each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two series are
-    maximal normal subgroups.'
+  - '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling the top factor at
+    each step. [[tech.take-a-maximal-normal-subgroup]]: the second terms of the two series are maximal normal subgroups.'
   related_uses:
   - '[[grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups]] is this proof; [[tech.induct-along-a-series]]
     is also how [[grp.solvable.derived-series]] arguments go.'
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B02.lean
+  declaration: Arche.Lessons.Sol.L7.B02.order_of_lines
+  scope: 'All composition series of any group with a composition series are equivalent, proved in the order of lines
+    d, h, b, f, j, e, i, a. Line g is false: for two different maximal normal subgroups their intersection is normal
+    and proper, and the quotient by it is not simple. That line c belongs to a different induction is a remark on
+    the proof and is not formalised.'

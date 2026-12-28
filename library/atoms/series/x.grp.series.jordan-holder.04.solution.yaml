@@ -28,9 +28,17 @@ references:
 - grp.sylow.no-simple-below-60
 annotations:
   technique_note:
-  - None from the registry. The first solution uses the order formula and the absence of non-abelian simple
-    groups below $60$; the second builds a series by hand.
+  - None from the registry. The first solution uses the order formula and the absence of non-abelian simple groups
+    below $60$; the second builds a series by hand.
   related_uses:
-  - The same argument shows that every group of order less than $60$ has all its composition factors of
-    prime order; [[grp.linear.psl-simple]] gives the factors of $GL_n(\mathbb{F}_q)$ in general, and $q
-    = 3$, $n = 2$ is one of its two exceptions, where $PSL_2(\mathbb{F}_3) \cong A_4$ is not simple.
+  - The same argument shows that every group of order less than $60$ has all its composition factors of prime order;
+    [[grp.linear.psl-simple]] gives the factors of $GL_n(\mathbb{F}_q)$ in general, and $q = 3$, $n = 2$ is one
+    of its two exceptions, where $PSL_2(\mathbb{F}_3) \cong A_4$ is not simple.
+lean:
+  path: lean/Arche/Lessons/Sol/L7/B02.lean
+  declaration: Arche.Lessons.Sol.L7.B02.gl2F3
+  scope: The order 48, det onto, SL of index 2 and order 24, Q as the elements of SL with fourth power 1 and as
+    the listed eight matrices, its isomorphism with the quaternion group of order 8, the displayed series with its
+    factors, and that every composition series has length 5 with cyclic factors of orders 2,3,2,2,2 up to a bijection.
+    The order comes from the Mathlib formula and the factors of every series from Jordan-Hoelder, not by the routes
+    of the prose.

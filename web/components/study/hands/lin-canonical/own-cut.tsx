@@ -61,7 +61,7 @@ export default function OwnCut() {
               <p>
                 {some(v)
                   ? c[0][0] && c[1][0]
-                    ? say("The equation 1 = (2 − *t*) + (*t* − 1) has found the parts. Bring the lines close together, and the parts become long.")
+                    ? say("The equation 1 = (2 − *t*) + (*t* − 1) has found the parts. When the lines are close together, the parts can become long, as in “nearly one line”.")
                     : say("One of the parts is 0, because *v* lies on one of the lines.")
                   : say("Both parts are 0.")}
               </p>

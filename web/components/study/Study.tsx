@@ -17,8 +17,8 @@ export function Study() {
   useEffect(() => void settleDoor().finally(start), []);
   useEffect(() => {
     set(null);
-    // The page of the day is there to be moved about, not written on.
-    if (path === "/" || /^\/(board|day)(\/|$)/.test(path) || path === "/desk" || path === "/account" || /^\/(offline|privacy|reports)$/.test(path)) return;
+    // The page of the day and the views are there to be moved about, not written on.
+    if (path === "/" || /^\/(board|day|views)(\/|$)/.test(path) || path === "/desk" || path === "/account" || /^\/(offline|privacy|reports)$/.test(path)) return;
     let leave = () => {};
     let off = () => {};
     // After the page has been put in place, and its title with it.

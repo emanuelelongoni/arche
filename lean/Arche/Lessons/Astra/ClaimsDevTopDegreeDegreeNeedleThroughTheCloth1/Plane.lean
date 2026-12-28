@@ -92,3 +92,43 @@ private lemma pow_degree {n : ℕ} (hn : 1 ≤ n) {R : ℝ} (hR : 1 < R) :
     rfl (fun z hz => show (SignType.sign (fderiv ℝ (fun w : ℂ => w ^ n) z).det : ℤ) = 1 by
       rw [sign_pos (pos z ((mem_nthRootsFinset hn _).mp hz)), SignType.coe_one]) using 1
   simp [(Complex.isPrimitiveRoot_exp n hn').card_nthRootsFinset]
+
+theorem m5 (P : ℂ[X]) (hm : P.Monic) (hn : 1 ≤ P.natDegree) :
+    (∀ᶠ R : ℝ in atTop, deg (fun z => P.eval z) (ball 0 R) 0 = P.natDegree) ∧
+    ∀ c : ℂ, LinearMap.det (Algebra.lmul ℝ ℂ c) = ‖c‖ ^ 2 := by
+  refine ⟨?_, complex_det⟩
+  let n := P.natDegree
+  have a := (isEquivalent_cobounded_leading_monomial (P := P)).isLittleO.def
+    (by norm_num : (0 : ℝ) < 1/2)
+  simp only [Pi.sub_apply, hm.leadingCoeff, one_mul] at a
+  let bad := {z : ℂ | ¬ ‖P.eval z - z ^ n‖ ≤ 1/2 * ‖z ^ n‖}
+  have bound : Bornology.IsBounded bad := by
+    rw [Bornology.isBounded_def]
+    exact a.mono fun _ h => not_not.mpr h
+  obtain ⟨C, hC⟩ := bound.exists_norm_le
+  filter_upwards [eventually_gt_atTop C, eventually_gt_atTop (2 : ℝ)] with R hRC hR
+  let H := fun u : ℝ × ℂ => u.2 ^ n + (1 - u.1) • (P.eval u.2 - u.2 ^ n)
+  have hc : Continuous H := by
+    unfold H
+    fun_prop
+  have av : ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ frontier (ball (0 : ℂ) R), H (t,z) ≠ t • (1 : ℂ) := by
+    intro t ht z hz he
+    rw [frontier_ball _ (by linarith : R ≠ 0), mem_sphere, dist_zero_right] at hz
+    have small : ‖P.eval z - z ^ n‖ ≤ 1/2 * ‖z ^ n‖ := by
+      by_contra h
+      exact hRC.not_ge (hz ▸ hC z h)
+    have big : 2 < ‖z ^ n‖ := by
+      rw [norm_pow, hz]
+      exact hR.trans_le (le_self_pow₀ (by linarith) (show n ≠ 0 by unfold n; omega))
+    have h := norm_sub_le (t • (1 : ℂ)) ((1-t) • (P.eval z - z ^ n))
+    have ee : t • (1 : ℂ) - (1-t) • (P.eval z - z ^ n) = z ^ n := by
+      rw [← he]
+      exact add_sub_cancel_right _ _
+    rw [ee, norm_smul, norm_smul, Real.norm_of_nonneg ht.1, norm_one,
+      Real.norm_of_nonneg (sub_nonneg.mpr ht.2)] at h
+    nlinarith [ht.1, ht.2, norm_nonneg (P.eval z - z ^ n)]
+  have e := homotopy isOpen_ball isBounded_ball hc.continuousOn
+    (p := fun t => t • (1 : ℂ)) (by fun_prop) av 0 (by simp) 1 (by simp)
+  simpa [H, n] using e.trans (by simpa [H] using pow_degree hn (show 1 < R by linarith))
+
+end Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Plane

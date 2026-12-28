@@ -319,6 +319,23 @@ def test_a_reading_that_is_put_first_brings_its_drills(desk, github):
     assert w.to_review(w.Library(), [], ([], set(), []), ["reading:dev.a"])["units"] == ["reading:dev.a", "drills:dev.a"]
 
 
+def test_the_pull_requests_that_the_plan_wants_soon_come_first(desk, github):
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        (desk / f"library/developments/dev.{name}.md").write_text("A new reading.\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        github.setdefault("pulls", []).append({"number": number, "id": 0, "draft": False, "base": {"ref": "main"},
+                                           "head": {"ref": f"claude/{name}", "repo": {"full_name": astra.REPO}}})
+    git(desk, "fetch", "-q", "origin")
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"] == ["reading:dev.one"]
+    assert w.to_review(w.Library(soon=[9, 8]), [], ([], set(), []))["units"] == ["reading:dev.two"]
+    github["pulls"][1]["labels"] = [{"name": w.SOON}]
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"] == ["reading:dev.two"]
+    assert w.to_review(w.Library(soon=[7]), [], ([], set(), []))["units"] == ["reading:dev.one"]
+
+
 def test_what_the_owner_judges_never_reaches_astra(desk, github):
     page = desk / "library/pages/phil.x.mathematics.yaml"
     page.parent.mkdir()

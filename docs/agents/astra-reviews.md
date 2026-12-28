@@ -4,7 +4,7 @@ Astra has two jobs, by the owner's word of 25 December 2026: it writes the Lean 
 
 Nobody keeps a list. `tools/astra_work.py` works out what is missing from the repository itself, gives each session a piece that no other session has, and keeps the claims on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686). What was reviewed is recorded on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text, so a text that changes later comes back. `python3 tools/astra_work.py board` shows who has what and what is left; `python3 tools/astra.py queue` lists the texts to review.
 
-The order: first the pieces that no program can find, which the [plan](astra-batch/plan.json) names under `asked`, and the texts it wants read soon, under `first`; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts, the oldest first. A merged text that an open pull request changes is read only there, in its newer form. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
+The order: first the pieces that no program can find, which the [plan](astra-batch/plan.json) names under `asked`, and the texts it wants read soon, under `first`; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts: those under `pulls_first` in its order, then those with the label `astra-first`, then the oldest first. A pull request that proves what our texts take on trust, or that a release waits for, gets the label from its writer: `gh api repos/emanuelelongoni/arche/issues/<number>/labels -f "labels[]=astra-first"`. A merged text that an open pull request changes is read only there, in its newer form. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
 
 ## The prompt
 
@@ -29,7 +29,7 @@ for i in 1 2 3; do bash tools/cloud_lean.sh && break; sleep 20; done
 
 No script gives access to GitHub. That comes from the GitHub account connected to Codex, and from the ChatGPT Codex app, which must be allowed to use this repository (GitHub settings, Applications). Never put a token into the prompt, the script or the environment. Once the repository is private, nothing can be read without that access: start one session first, and start the others when it has claimed a piece and pushed.
 
-When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks.
+When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks (a second or later round of a review after 45 minutes).
 
 ### What the reviewer does
 

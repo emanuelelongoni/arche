@@ -25,12 +25,14 @@ class Commit:
         return self.files[path]
 
     def units(self):
-        kinds = {"library/developments": "reading", "library/drills": "drills", "docs/proposals/levels/designs": "design", "web/components/days/stories": "story"}
+        kinds = {"library/developments": "reading", "library/drills": "drills", "docs/proposals/levels/designs": "design", "web/components/days/stories": "story",
+                 "library/subjects": "subject", "library/treatises": "treatise"}
         return [f"{kinds[str(Path(p).parent)]}:{Path(p).stem}" for p in self.files if str(Path(p).parent) in kinds]
 
     def parts(self, unit):
         kind, name = unit.split(":")
-        return [{"reading": READING, "drills": DRILLS, "design": "docs/proposals/levels/designs/{}.yaml", "story": "web/components/days/stories/{}.tsx"}[kind].format(name)]
+        return [{"reading": READING, "drills": DRILLS, "design": "docs/proposals/levels/designs/{}.yaml", "story": "web/components/days/stories/{}.tsx",
+                 "subject": "library/subjects/{}.md", "treatise": "library/treatises/{}.md"}[kind].format(name)]
 
     def fingerprint(self, unit):
         return self.files[self.parts(unit)[0]]
@@ -181,12 +183,18 @@ def test_a_link_of_the_site_that_leads_nowhere_is_named():
 
 
 def test_an_approved_text_that_needs_what_is_held_back_is_named():
-    target = Commit("new", {READING.format("dev.x"): "See [this](/read/dev.y) and `top.a`.", READING.format("dev.y"): "", ATOM.format("top.a"): ""})
+    target = Commit("new", {READING.format("dev.x"): "Shows `dev.y` and `top.a`.", READING.format("dev.y"): "", ATOM.format("top.a"): ""})
     made = Commit("made", {READING.format("dev.x"): target.files[READING.format("dev.x")]})
-    assert release_tree.wants(made, target, {"reading:dev.x": ""}) == ["reading:dev.x: dev.y, top.a (in entries:top)"]
+    assert release_tree.wants(made, target, {"reading:dev.x": ""}) == (["reading:dev.x: dev.y, top.a (in entries:top)"], {})
 
 
-def test_a_plain_link_to_a_reading_that_is_held_back_may_be_shown_as_to_come():
+def test_a_plain_link_to_a_reading_that_is_held_back_is_shown_as_to_come():
     target = Commit("new", {READING.format("dev.x"): "See [this](/read/dev.y#part).", READING.format("dev.w"): "Shows `dev.y`.", READING.format("dev.y"): ""})
     made = Commit("made", {p: target.files[p] for p in (READING.format("dev.x"), READING.format("dev.w"))})
-    assert release_tree.wants(made, target, {"reading:dev.w": "", "reading:dev.x": ""}, to_come=True) == ["reading:dev.w: dev.y"]
+    assert release_tree.wants(made, target, {"reading:dev.w": "", "reading:dev.x": ""}) == (["reading:dev.w: dev.y"], {"dev.y": ["reading:dev.x"]})
+
+
+def test_so_is_a_link_to_a_treatise():
+    page, there = "library/subjects/groups.md", "library/treatises/table.md"
+    target = Commit("new", {page: "[This](/treatise/table) begins here.", there: ""})
+    assert release_tree.wants(Commit("made", {page: target.files[page]}), target, {"subject:groups": ""}) == ([], {"treatise table": ["subject:groups"]})

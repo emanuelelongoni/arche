@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { barred, blamed, joined, onceEach, oneHead } from "./prepare.mjs";
+import { read } from "./again.mjs";
+import { barred, blamed, fromGit, joined, onceEach, oneHead } from "./prepare.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
@@ -191,6 +192,7 @@ test("the hourly limit of GitHub is not taken for a lost sign-in", () => {
   assert.match(barred("gh: API rate limit exceeded for user ID 1. (HTTP 403)"), /hourly limit/);
   assert.match(barred("gh: Bad credentials (HTTP 401)"), /gh auth login/);
   assert.match(barred("error connecting to api.github.com"), /does not answer/);
+  assert.match(barred("gh: You have exceeded a secondary rate limit. (HTTP 403)"), /short pause/);
 });
 
 test("a pull request answers for the files that do not build, not for those that lead to them or for the one below it", async (t) => {
@@ -219,6 +221,29 @@ test("a pull request answers for the files that do not build, not for those that
   assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
 });
 
+test("what lies beyond mathematics needs no review by Astra, and never enters a release by itself", (t) => {
+  const s = desk(t), own = { ...text, id: "reading:dev.phil.a", beyond: "Philosophy", review: "unread", house: false, ready: false, asked: true, route: "yours" };
+  assert.deepEqual(checks(own).lacks, []);
+  assert.equal(checks(own).astra.state, "none");
+  decide(s, own, "approve");
+  assert.equal(standing(own, s.read()), "approved");
+  assert.deepEqual(release(s.read(), [own]), []);
+  assert.equal(passes({ ...own, ready: true }, s.read(), [own]), null);
+  assert.match(handing(s.read(), [own]).words, /Philosophy: my judgement/);
+  // Its mathematics still needs certificates.
+  assert.equal(checks({ ...own, lean: { claims: 1, open: 1 } }).lacks.length, 1);
+});
+
+test("an approval stays while a text waits for proofs, and does not let it go online", (t) => {
+  const s = desk(t);
+  decide(s, { ...text, ready: true }, "approve");
+  const held = { ...text, ready: false, rests: "It takes something on trust.", trust: ["On trust: …"] };
+  assert.equal(standing(held, s.read()), "approved");
+  assert.deepEqual(release(s.read(), [held]), []);
+  assert.throws(() => decide(s, held, "approve"), Refused);
+  assert.deepEqual(release(s.read(), [{ ...text, ready: true }]).map((r) => r.id), [text.id]);
+});
+
 test("two branches that add a rule to a style sheet at the same place both keep theirs, whole", () => {
   const top = ".top {\n  color: red;\n}\n", end = ".pin {\n  height: 100%;\n}\n";
   const one = ".a .top {\n  --sign: var(--c);\n}\n", other = ".b .top,\n.c .top {\n  --sign: var(--c);\n}\n";
@@ -237,4 +262,21 @@ test("brackets in comments and strings of a style sheet do not count", () => {
   assert.equal(closed(".a { .b { }"), false);
   assert.equal(closed("} .a {"), false);
   assert.equal(lines("/* one */\n.a,\n.b {\n  top: 0;\n}\n", false).split("\n").length, 3);
+});
+
+test("a hand-off names the versions it was made from, and again.mjs reads them", () => {
+  const folder = mkdtempSync(join(tmpdir(), "desk-"));
+  const store = new Store(folder), sha = (c) => c.repeat(40), group = { id: "entries:grp.a", mark: "g1", title: "Groups" };
+  const made = { online: sha("a"), main: sha("b"), base: sha("c"), root: sha("d"), heads: [sha("e"), sha("f")] };
+  letGo(store, [], [], [], { groups: [group], chosen: [group], made });
+  const words = handing(store.read(), []).words;
+  assert.deepEqual(read(words), { ...made, heads: ["e".repeat(12), "f".repeat(12)] });
+  assert.throws(() => read("## Release approved"), /does not say/);
+  rmSync(folder, { recursive: true });
+});
+
+test("while GitHub's hourly limit is reached, git alone says what is there", () => {
+  const last = { newest: 7, pulls: [{ n: 3, branch: "claude/a", base: "main", sha: "a1", draft: true, title: "A" }, { n: 5, branch: "claude/gone", base: "main", sha: "g1", draft: false, title: "Gone" }] };
+  const refs = ["a2\trefs/heads/claude/a", "m1\trefs/heads/main", "n1\trefs/heads/claude/new", "c1\trefs/heads/codex/x", "o1\trefs/heads/claude/old", "a2\trefs/pull/3/head", "g1\trefs/pull/5/head", "o1\trefs/pull/6/head", "n1\trefs/pull/8/head", "c1\trefs/pull/9/head", "m1\trefs/pull/10/head"].join("\n");
+  assert.deepEqual(fromGit(last, refs).map((p) => [p.n, p.sha, p.title]), [[3, "a2", "A"], [8, "n1", "Pull request 8"]]);
 });

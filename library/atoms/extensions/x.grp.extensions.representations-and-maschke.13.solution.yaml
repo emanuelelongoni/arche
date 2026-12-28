@@ -21,11 +21,11 @@ source:
 solves: x.grp.extensions.representations-and-maschke.13
 techniques:
 - atom: tech.eigenspaces-of-commuting-maps-are-invariant
-  citation: '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector
-    is chosen), [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector is chosen),
+    [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector
-    is chosen), [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector is chosen),
+    [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
 references:
 - grp.cosets.transversal
 - grp.extensions.commuting-maps-common-eigenvector
@@ -36,9 +36,13 @@ references:
 - tech.restrict-the-action-to-a-subgroup
 annotations:
   technique_note:
-  - '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector is chosen),
-    [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+  - '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector is chosen), [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
   related_uses:
-  - The eigenvector proof of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 16, where the same two vectors
-    $v$ and $\rho(t)v$ span the space. Moving a vector by a transversal and collecting the coset representatives
+  - The eigenvector proof of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 16, where the same two
+    vectors $v$ and $\rho(t)v$ span the space. Moving a vector by a transversal and collecting the coset representatives
     is also how the transfer is computed ([[grp.extensions.transfer]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B18.lean
+  declaration: Arche.Lessons.Sol.L5.B18.maschke13
+  scope: 'Proved for every finite group, abelian subgroup and irreducible complex representation: dim V is at most
+    the index. The special cases mentioned afterwards are left out.'

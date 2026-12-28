@@ -21,8 +21,14 @@ references:
 - grp.extensions.transfer-cycle-formula
 annotations:
   technique_note:
-  - None from the registry. The value of the transfer named in the statement is computed from the definition,
-    with a transversal chosen to contain $g$.
+  - None from the registry. The value of the transfer named in the statement is computed from the definition, with
+    a transversal chosen to contain $g$.
   related_uses:
-  - 'The cycle formula in general, [[grp.extensions.transfer-cycle-formula]]: here $g \notin H$ swaps
-    the two cosets and $g \in H$ fixes both. The witness is also the witness of [[grp.extensions.false-power-map-with-abelian-subgroup]].'
+  - 'The cycle formula in general, [[grp.extensions.transfer-cycle-formula]]: here $g \notin H$ swaps the two cosets
+    and $g \in H$ fixes both. The witness is also the witness of [[grp.extensions.false-power-map-with-abelian-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B23.lean
+  declaration: Arche.Lessons.Sol.L5.B23.transfer05
+  scope: 'For every subgroup of index 2: V(g) = g^2 H'' for g outside H, and V(g) = g t^-1 g t H'' for g in H and
+    any t outside H, for every finite left transversal. The witness S3, A3 with trivial commutator subgroup, t =
+    (1 2), g = (1 2 3), where V(g) = 1 and g^2 is not 1.'

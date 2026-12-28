@@ -24,7 +24,14 @@ annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] (the infinite dihedral group refutes the step).'
   related_uses:
-  - Whether a finitely generated group in which every element has finite order must be finite is Burnside's
-    problem; its answer is no in general, a far harder fact than this witness, where the generators have
-    finite order but their product does not. The same witness shows that the product of two elements of
-    finite order can have infinite order ($s \cdot s r = r$).
+  - Whether a finitely generated group in which every element has finite order must be finite is Burnside's problem;
+    its answer is no in general, a far harder fact than this witness, where the generators have finite order but
+    their product does not. The same witness shows that the product of two elements of finite order can have infinite
+    order ($s \cdot s r = r$).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B20.lean
+  declaration: Arche.Lessons.Sol.L5.B20.sol08
+  scope: Steps 1, 2, 3 and 5 hold in every group with centre of finite index n; step 4 is false in Mathlib's infinite
+    dihedral group, where s and sr are involutions generating an infinite group; an abelian group on q generators
+    with d^n = 1, n positive, has at most n^q elements, and the intersection of G' with the centre has finite index
+    in G' and is finitely generated. The dihedral group is not restated as maps of the integers.

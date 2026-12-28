@@ -21,11 +21,11 @@ source:
 solves: x.grp.extensions.representations-and-maschke.17
 techniques:
 - atom: tech.count-fixed-points-mod-p
-  citation: '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]],
-    for the fixed vectors of the regular representation.'
+  citation: '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]], for the
+    fixed vectors of the regular representation.'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]],
-    for the fixed vectors of the regular representation.'
+  citation: '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]], for the
+    fixed vectors of the regular representation.'
 references:
 - grp.extensions.eg-regular-representation-of-c3-over-three-fields
 - grp.extensions.maschke-converse
@@ -34,11 +34,17 @@ references:
 - tech.interpret-the-fixed-points
 annotations:
   technique_note:
-  - '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]], for the
-    fixed vectors of the regular representation.'
+  - '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]], for the fixed vectors
+    of the regular representation.'
   related_uses:
-  - '[[grp.extensions.eg-regular-representation-of-c3-over-three-fields]], where the invariant subspaces
-    of $\mathbb{F}_3[C_3]$ form a chain; [[grp.extensions.maschke-converse]], which shows one subspace
-    without a complement for every group of order divisible by $p$. The group-theoretic relative is that
-    a non-trivial normal subgroup of a $p$-group meets the centre ([[grp.pgroups.normal-meets-centre]]):
-    there too every non-zero invariant object contains a fixed element.'
+  - '[[grp.extensions.eg-regular-representation-of-c3-over-three-fields]], where the invariant subspaces of $\mathbb{F}_3[C_3]$
+    form a chain; [[grp.extensions.maschke-converse]], which shows one subspace without a complement for every group
+    of order divisible by $p$. The group-theoretic relative is that a non-trivial normal subgroup of a $p$-group
+    meets the centre ([[grp.pgroups.normal-meets-centre]]): there too every non-zero invariant object contains a
+    fixed element.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B18.lean
+  declaration: Arche.Lessons.Sol.L5.B18.maschke17
+  scope: 'Proved for every group of order p^n with n at least 1: a proper non-zero invariant subspace of the regular
+    representation over F_p has no invariant complement, the representation is reducible and is not a sum of two
+    non-zero invariant subspaces.'

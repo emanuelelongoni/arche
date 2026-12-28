@@ -17,17 +17,21 @@ source:
 solves: x.grp.extensions.transfer.06
 techniques:
 - atom: tech.check-well-definedness
-  citation: '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning
-    one into the other.'
+  citation: '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning one into the
+    other.'
 references:
 - grp.cosets.index
 - grp.extensions.transfer
 - tech.check-well-definedness
 annotations:
   technique_note:
-  - '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning one into
-    the other.'
+  - '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning one into the other.'
   related_uses:
-  - The same trick, inversion swapping left and right cosets, shows that the numbers of left and of right
-    cosets of a subgroup are equal ([[grp.cosets.index]]). Changing the transversal inside one recipe
-    is part 2 of [[grp.extensions.transfer]].
+  - The same trick, inversion swapping left and right cosets, shows that the numbers of left and of right cosets
+    of a subgroup are equal ([[grp.cosets.index]]). Changing the transversal inside one recipe is part 2 of [[grp.extensions.transfer]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B23.lean
+  declaration: Arche.Lessons.Sol.L5.B23.transfer06
+  scope: For every subgroup, every finite right transversal with any sigma and h_i satisfying r_i g = h_i r_sigma(i),
+    and every finite left transversal, the product of the h_i in H/H' equals V(g), so the claimed counterexample
+    does not exist.

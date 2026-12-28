@@ -17,8 +17,8 @@ source:
 solves: x.grp.extensions.factor-sets.05
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.bezout-on-exponents]]: from $1 = \alpha n + \beta |A|$, the element $a$ is $n$ times
-    an element of $A^Q$.'
+  citation: '[[tech.bezout-on-exponents]]: from $1 = \alpha n + \beta |A|$, the element $a$ is $n$ times an element
+    of $A^Q$.'
 references:
 - grp.extensions.h2-of-cyclic
 - grp.extensions.order-kills-cohomology
@@ -28,10 +28,13 @@ references:
 - tech.bezout-on-exponents
 annotations:
   technique_note:
-  - '[[tech.bezout-on-exponents]]: from $1 = \alpha n + \beta |A|$, the element $a$ is $n$ times an element
-    of $A^Q$.'
+  - '[[tech.bezout-on-exponents]]: from $1 = \alpha n + \beta |A|$, the element $a$ is $n$ times an element of $A^Q$.'
   related_uses:
-  - The same Bezout step, with the averaging map in place of the norm, gives $|Q|\, H^2(Q, A) = 0$ for
-    every finite $Q$ and so the abelian case of the Schur–Zassenhaus theorem ([[grp.extensions.order-kills-cohomology]],
-    [[grp.extensions.schur-zassenhaus-abelian-kernel]]); it also gives $k$-th roots in groups of order
-    prime to $k$ ([[grp.foundations.order-of-power]]).
+  - The same Bezout step, with the averaging map in place of the norm, gives $|Q|\, H^2(Q, A) = 0$ for every finite
+    $Q$ and so the abelian case of the Schur–Zassenhaus theorem ([[grp.extensions.order-kills-cohomology]], [[grp.extensions.schur-zassenhaus-abelian-kernel]]);
+    it also gives $k$-th roots in groups of order prime to $k$ ([[grp.foundations.order-of-power]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B12.lean
+  declaration: Arche.Lessons.Sol.L5.B12.ex05
+  scope: 'For every finite cyclic Q and finite Q-module A of coprime order: the fixed elements are the norms, H^2
+    is zero and every extension splits.'

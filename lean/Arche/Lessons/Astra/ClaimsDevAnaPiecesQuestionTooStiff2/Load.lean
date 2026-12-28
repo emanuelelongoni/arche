@@ -47,5 +47,42 @@ theorem product (bound : ∀ x y, |a x y| ≤ 2 * ‖x‖ * ‖y‖)
     _ ≤ 2 * (0.01 : ℝ) * 0.03 := by gcongr
     _ = _ := by norm_num
 
+lemma monotoneLoad (sym : ∀ x y, a x y = a y x) (pos : ∀ x, 0 ≤ a x x)
+    (hu : ∀ x, a u x = f x) (hv : Solves a f V v) (ht : Solves a f W t)
+    (sub : V ≤ W) : f v ≤ f u ∧ f v ≤ f t := by
+  constructor
+  · exact sub_nonneg.mp ((square sym hu hv).symm ▸ pos (u-v) : 0 ≤ f u - f v)
+  · have eq : a (t-v) (t-v) = f t - f v := by
+      rw [map_sub, map_sub a, LinearMap.sub_apply, LinearMap.sub_apply, sym v t,
+        ht.2 t ht.1, ht.2 v (sub hv.1), hv.2 v hv.1]
+      ring
+    exact sub_nonneg.mp (eq ▸ pos (t-v) : 0 ≤ f t - f v)
+
+/-- On the real line take the zero space and the full space. The identity
+load and its negative as a question refute option three. Zero load refutes
+option four even for a strict inclusion. -/
+theorem finerSpace :
+    (∀ (a : H →ₗ[ℝ] H →ₗ[ℝ] ℝ) (f : H →L[ℝ] ℝ) (V W : Submodule ℝ H) (u v t : H),
+      (∀ x y, a x y = a y x) → (∀ x, 0 ≤ a x x) → (∀ x, a u x = f x) →
+      Solves a f V v → Solves a f W t → V ≤ W → f v ≤ f u ∧ f v ≤ f t) ∧
+    (let b := LinearMap.mul ℝ ℝ
+     let g := ContinuousLinearMap.id ℝ ℝ
+     let U : Submodule ℝ ℝ := ⊥
+     let T : Submodule ℝ ℝ := ⊤
+     (∀ x y, b x y = b y x) ∧ (∀ x y, |b x y| ≤ 1 * ‖x‖ * ‖y‖) ∧
+     (∀ x, 1 * ‖x‖^2 ≤ b x x) ∧ U < T ∧
+     (∀ x, b 1 x = g x) ∧ Solves b g U 0 ∧ Solves b g T 1 ∧
+     (∃ ℓ : ℝ →L[ℝ] ℝ, ℓ 1 < ℓ 0) ∧
+     (∀ x, b 0 x = (0 : ℝ →L[ℝ] ℝ) x) ∧ Solves b 0 U 0 ∧ Solves b 0 T 0 ∧
+     ¬ (0 : ℝ →L[ℝ] ℝ) 0 < (0 : ℝ →L[ℝ] ℝ) 0) := by
+  refine ⟨fun _ _ _ _ _ _ _ => monotoneLoad, ?_⟩
+  refine ⟨fun x y => mul_comm x y, ?_, ?_, bot_lt_top, ?_, ?_, ?_,
+    ⟨-ContinuousLinearMap.id ℝ ℝ, by simp⟩, ?_, ?_, ?_, lt_irrefl _⟩
+  · intro x y
+    simp [abs_mul, Real.norm_eq_abs]
+  · intro x
+    simp [Real.norm_eq_abs, sq]
+  all_goals simp [Solves]
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff2.Load

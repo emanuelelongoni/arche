@@ -149,10 +149,10 @@ lemma last {f : G → ℂ} (hf : f ∈ Irr ℂ G)
   have v := H 2
   have w := H 3
   norm_num [table,cols,Fin.castSucc,h3,h5,h7] at t u v w
-  have a : f (C.e 1) = -f (C.e 0) := by linear_combination 2*t + 2*u + 2*v + 2*w
-  have b : f (C.e 2) = 0 := by linear_combination t + u - v - w
-  have d : f (C.e 4) = 0 := by linear_combination t - u + v - w
-  have e : f (C.e 6) = 0 := by linear_combination t - u - v + w
+  have a : f (C.e 1) = -f (C.e 0) := by linear_combination (t + u + v + w) / 4
+  have b : f (C.e 2) = 0 := by linear_combination (t + u - v - w) / 8
+  have d : f (C.e 4) = 0 := by linear_combination (t - u + v - w) / 8
+  have e : f (C.e 6) = 0 := by linear_combination (t - u - v + w) / 8
   have s := pr_self hf
   rw [C.pairing hf] at s
   norm_num [Fin.sum_univ_succ,h3,h5,h7,a,b,d,e] at s
@@ -168,4 +168,85 @@ lemma last {f : G → ℂ} (hf : f ∈ Irr ℂ G)
   obtain ⟨i,rfl⟩ := C.e.surjective x
   rw [C.value]
   fin_cases i <;> norm_num [table,cols,h3,h5,h7,a,b,d,e,f0]
+
+
+/-- Some simple summand of the regular representation distinguishes the
+two singleton classes. None of the four linear rows can do this. -/
+lemma lastIrr : C.row 4 ∈ Irr ℂ G := by
+  by_contra bad
+  let z := C.e 1
+  have ne : z ≠ 1 := by rw [← C.first]; exact C.e.injective.ne (by decide)
+  have same {f : G → ℂ} (hf : f ∈ Irr ℂ G) : f 1 = f z := by
+    by_cases h : ∃ i : Fin 4, f = C.row i.castSucc
+    · obtain ⟨i,rfl⟩ := h
+      change C.row _ 1 = C.row _ (C.e 1)
+      rw [← C.first,C.value,C.value]
+      exact congrArg Int.cast (show table i.castSucc (cols 0) = table i.castSucc (cols 1)
+        from (by fin_cases i <;> rfl))
+    · exact (bad (C.last hf (not_exists.mp h) ▸ hf)).elim
+  let i : Unit →* G := 1
+  have reg : ind i (1 : Unit → ℂ) ∈ AddSubgroup.closure (Irr ℂ G) :=
+    chars_sub (chars_ind i chars_one)
+  have he (f : G → ℂ) (h : f ∈ AddSubgroup.closure (Irr ℂ G)) : f 1 = f z := by
+    induction h using AddSubgroup.closure_induction with
+    | mem a h => exact same h
+    | zero => rfl
+    | add a b _ _ ha hb => simp [ha,hb]
+    | neg a _ ha => simp [ha]
+  have e := he _ reg
+  have hz (g : G) : 1 ≠ g*z*g⁻¹ := by
+    intro E
+    apply ne
+    calc
+      z = g⁻¹*(g*z*g⁻¹)*g := by group
+      _ = 1 := by rw [← E]; group
+  rw [ind_one i (Function.injective_of_subsingleton i)] at e
+  simp [ind,i,hz,C.order] at e
+
+lemma all_rows : Set.range C.row = Irr ℂ G := by
+  ext f
+  constructor
+  · rintro ⟨i,rfl⟩
+    refine Fin.lastCases C.lastIrr (fun i => C.linearIrr i) i
+  · intro hf
+    by_cases h : ∃ i : Fin 4, f = C.row i.castSucc
+    · obtain ⟨i,rfl⟩ := h
+      exact ⟨_,rfl⟩
+    exact ⟨4,(C.last hf (not_exists.mp h)).symm⟩
+
+end Columns
+
+/-- The column labels enumerate all conjugacy classes, and the rows are
+the complete list of distinct irreducible characters. -/
+def FullTable (C : Columns G) : Prop :=
+  Function.Surjective C.col ∧
+  (∀ x y, C.col x = C.col y ↔ ∃ g : G, g*x*g⁻¹ = y) ∧
+  (∀ i, C.col (C.e i) = cols i) ∧ Function.Injective C.row ∧
+  Set.range C.row = Irr ℂ G ∧ C.row 4 1 = 2
+
+lemma full [Finite G] (C : Columns G) : FullTable C := by
+  refine ⟨fun t => ⟨C.e (rep t), ?_⟩, C.conj,C.labels,C.separates,C.all_rows,?_⟩
+  · rw [C.labels]
+    fin_cases t <;> rfl
+  · norm_num [Columns.row,C.one,table]
+
+lemma last_row [DecidableEq G] (C : Columns G) : C.row 4 = chi (C.e 1) := by
+  funext x
+  obtain ⟨i,rfl⟩ := C.e.surjective x
+  rw [C.value,chi,← C.first,C.e.injective.eq_iff,C.e.injective.eq_iff]
+  fin_cases i <;> norm_num [table,cols]
+
+theorem certificate : FullTable square ∧ FullTable quaternion ∧
+    nu (square.row 4) = 1 ∧ nu (quaternion.row 4) = -1 := by
+  refine ⟨full _, full _, ?_, ?_⟩
+  · rw [last_row]
+    change nu (chi (r 2 : D)) = 1
+    rw [indicator _ (by decide),squaresD.1,squaresD.2.1,show Fintype.card D = 8 by decide]
+    norm_num
+  · rw [last_row]
+    change nu (chi (a 2 : Q)) = -1
+    rw [indicator _ (by decide),squaresQ.1,squaresQ.2.1,show Fintype.card Q = 8 by decide]
+    norm_num
+
+end Arche.Lessons.Astra.ClaimsCharacters1.Eight
 

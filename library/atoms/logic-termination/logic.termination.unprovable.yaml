@@ -50,6 +50,12 @@ requires:
 - atom: logic.termination.kruskal
   capability: read
   reason: Know the relation between trees with ordered branches.
+- atom: logic.proof-theory.goodstein-unprovable
+  capability: read
+  reason: Find the proof that Peano's axioms do not prove Goodstein's theorem.
+- atom: logic.proof-theory.provably-total
+  capability: read
+  reason: Find the proof of a bound for searches that Peano's axioms prove to end.
 relations:
 - relation: illuminates
   target: logic.diagonal.incompleteness

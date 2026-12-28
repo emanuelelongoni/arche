@@ -88,7 +88,7 @@ lemma ring_iff : G.Ring S ↔ ∃ z : E → ℚ, z ≠ 0 ∧ (∀ e ∉ S, z e =
       rw [hz i (fun k => hi k.1),ite_eq_right (by rintro rfl; contradiction),sub_zero]
     · intro u
       unfold pair at *
-      simp [sub_mul,sum_sub_distrib,h,ite_mul]; rfl
+      simp [sub_mul,sum_sub_distrib,h,ite_mul]; exact sub_self _
   · rintro ⟨z,nz,hz,h⟩; by_contra nr
     apply nz
     funext e
@@ -109,8 +109,8 @@ differences precisely for connected nets. Arbitrary differences can be realized
 precisely on forests. -/
 def paint (o : V) : (V → ℚ) →ₗ[ℚ] ((S → ℚ) × ℚ) where
   toFun u := (fun e => G.diff u e.val,u o)
-  map_add' u v := by ext <;> simp [diff] <;> ring
-  map_smul' c u := by ext <;> simp [diff] <;> ring
+  map_add' u v := by ext <;> simp [diff]; ring
+  map_smul' c u := by ext <;> simp [diff]; ring
 
 omit [Fintype E] in
 lemma inj (o : V) : Function.Injective (G.paint S o) ↔ G.Connected S := by
@@ -118,7 +118,7 @@ lemma inj (o : V) : Function.Injective (G.paint S o) ↔ G.Connected S := by
   · intro h x y
     have eq : G.colour S x = fun _ => G.colour S x o := by
       apply h
-      apply Prod.ext _ rfl
+      refine Prod.ext ?_ rfl
       funext i
       exact (G.same S x i i.property).trans (sub_self _).symm
     have e := (congrFun eq x).trans (congrFun eq y).symm
@@ -139,7 +139,7 @@ lemma surj (o : V) : Function.Surjective (G.paint S o) ↔ ¬ G.Ring S := by
     obtain ⟨u,hu⟩ := h (fun i => if i.val = e then 1 else 0,0)
     have d (i : E) (hi : i ∈ S) : G.diff u i = if i = e then 1 else 0 :=
       congrFun (congrArg Prod.fst hu) ⟨i,hi⟩
-    have a := G.constant _ u (fun i hi => (d i hi.1).trans (ite_eq_right hi.2)) r
+    have a := G.constant (S \ {e}) u (fun i hi => (d i hi.1).trans (ite_eq_right hi.2)) r
     have b := d e he
     simp [diff,a] at b
   · intro h
@@ -179,3 +179,53 @@ lemma count' [Fintype V] (o : V) :
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simpa using he)).mpr h
 
 end Net
+
+/-- The dimensions are m+1 by n+1, so a single row or column is allowed.
+An inner post (i,j) is bounded by the four rooms with first coordinate i,i+1
+and second coordinate j,j+1. The outer wall is none. -/
+abbrev Room (m n : ℕ) := Fin (m+1) × Fin (n+1)
+abbrev Post (m n : ℕ) := Option (Fin m × Fin n)
+abbrev Place (m n : ℕ) := (Fin m × Fin (n+1)) ⊕ (Fin n × Fin (m+1))
+
+variable {m n : ℕ}
+
+def rooms (m n : ℕ) : Net (Place m n) (Room m n) where
+  a := Sum.elim (fun p => (p.1.castSucc,p.2)) (fun p => (p.2,p.1.castSucc))
+  b := Sum.elim (fun p => (p.1.succ,p.2)) (fun p => (p.2,p.1.succ))
+
+def lo {V : Type} (f : Fin n → V) : Fin (n+1) → Option V :=
+  Fin.cases none (fun i => some (f i))
+
+def hi {V : Type} (f : Fin n → V) : Fin (n+1) → Option V :=
+  Fin.lastCases none (fun i => some (f i))
+
+def posts (m n : ℕ) : Net (Place m n) (Post m n) where
+  a := Sum.elim (fun p => lo (fun j => (p.1,j)) p.2) (fun p => hi (fun i => (i,p.1)) p.2)
+  b := Sum.elim (fun p => hi (fun j => (p.1,j)) p.2) (fun p => lo (fun i => (i,p.1)) p.2)
+
+/-- Collect contributions on one row, leaving the two boundary ends at none. -/
+lemma collect {V : Type} (f : Fin n → V) (z : Fin (n+1) → ℚ) (u : Option V → ℚ) :
+    (∑ j, z j * (u (hi f j) - u (lo f j))) =
+    ∑ j : Fin n, (z j.castSucc - z j.succ) * (u (some (f j)) - u none) := by
+  have e (j) : z j * (u (hi f j) - u (lo f j)) =
+      z j * (u (hi f j) - u none) - z j * (u (lo f j) - u none) := by ring
+  simp_rw [e,sub_mul,sum_sub_distrib]
+  rw [Fin.sum_univ_castSucc (fun j => z j * (u (hi f j) - u none)),
+    Fin.sum_univ_succ (fun j => z j * (u (lo f j) - u none))]
+  simp [hi,lo]
+
+def curl (z : Place m n → ℚ) (i : Fin m) (j : Fin n) :=
+  z (.inl (i,j.castSucc)) - z (.inl (i,j.succ)) -
+  (z (.inr (j,i.castSucc)) - z (.inr (j,i.succ)))
+
+lemma around (z : Place m n → ℚ) (u : Post m n → ℚ) :
+    (posts m n).pair z u = ∑ i, ∑ j, curl z i j * (u (some (i,j)) - u none) := by
+  unfold Net.pair
+  rw [Fintype.sum_sum_type,Fintype.sum_prod_type,Fintype.sum_prod_type]
+  simp only [Net.diff,posts,Sum.elim_inl,Sum.elim_inr]
+  have rev (j : Fin n) (i : Fin (m+1)) :
+      z (.inr (j,i)) * (u (lo (fun k => (k,j)) i) - u (hi (fun k => (k,j)) i)) =
+      -(z (.inr (j,i)) * (u (hi (fun k => (k,j)) i) - u (lo (fun k => (k,j)) i))) := by ring
+  simp_rw [rev,sum_neg_distrib,collect]
+  rw [← sub_eq_add_neg,Finset.sum_comm (s := (univ : Finset (Fin n)))]
+  simp [curl,sub_mul,sum_sub_distrib]

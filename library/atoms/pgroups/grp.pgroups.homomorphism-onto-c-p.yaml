@@ -20,3 +20,13 @@ relations:
   reason: The maximal subgroups of a finite p-group are exactly the kernels of the homomorphisms onto
     C_p, which kill every p-th power and every commutator; this is the first step towards the description
     of the Frattini subgroup.
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The theorem gives a homomorphism with a chosen subgroup in its kernel.
+- atom: grp.cosets.index
+  capability: read
+  reason: The normal subgroups in question have index equal to the prime.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: They are also the maximal subgroups.

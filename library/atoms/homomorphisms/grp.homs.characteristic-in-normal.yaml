@@ -19,3 +19,10 @@ relations:
   target: grp.homs.characteristic-transitive
   reason: Both restrict to the middle subgroup an automorphism that carries it onto itself; they differ
     only in whether that automorphism is a conjugation or any automorphism.
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The smaller subgroup is characteristic in the larger one.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that it is normal in the whole group.

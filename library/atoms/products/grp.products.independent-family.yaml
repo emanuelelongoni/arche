@@ -20,3 +20,13 @@ references:
 - grp.foundations.join-of-subgroups
 - grp.products.false-pairwise-trivial-suffices
 - grp.products.internal-direct-sum
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Independence compares each member with the join of the others.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The members of a normal family are normal subgroups.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: For two normal subgroups it makes the join equal to the product set.

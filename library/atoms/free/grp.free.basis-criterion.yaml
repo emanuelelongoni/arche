@@ -20,3 +20,13 @@ relations:
   target: grp.homs.injective-iff-trivial-kernel
   reason: The evaluation map F(X) -> G is injective exactly when its kernel, the set of reduced words
     with value e, is trivial.
+requires:
+- atom: grp.free.universal-property
+  capability: read
+  reason: A free basis is defined by extending maps to homomorphisms.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The third condition is about the values of reduced words.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The elements must generate the group.

@@ -119,3 +119,41 @@ with Fig("no-and-yes", 112) as f:
         for i, r in enumerate(inner):
             for k in range(r):
                 f.box(x + 6 + 32 * k, 14 + 32 * i, 17, 17, "a" if k < (3, 3, 1)[i] else "b", 3)
+
+# ---------------------------------------------------------------- subgroups of the lattice
+folder("dev.grp.abelian.lattices.one-point-in-three")
+
+
+def patch(f, x, y, step, cols, rows, green, small=1.3, big=3.2, low=0, left=0):
+    """Points with whole coordinates; the point (left, low) is at x, y, and the second coordinate goes up."""
+    for i in range(cols):
+        for j in range(rows):
+            g = green(i + left, j + low)
+            f.dot(x + step * i, y - step * j, "a" if g else "h", big if g else small)
+
+
+def halves(e, d, a):
+    return lambda x, y: y % d == 0 and (x - a * (y // d)) % e == 0
+
+
+def triples(n):
+    return [(e, n // e, a) for e in range(1, n + 1) if n % e == 0 for a in range(e)]
+
+
+assert [len(triples(n)) for n in range(1, 7)] == [1, 3, 4, 7, 6, 12]
+with Fig("halves", 84) as f:
+    for k, t in enumerate(((2, 1, 0), (1, 2, 0), (2, 1, 1))):
+        patch(f, 14 + 88 * k, 72, 13, 5, 5, halves(*t))
+with Fig("seven", 236) as f:
+    for k, t in enumerate(triples(4)):
+        row, col = (0, k) if k < 3 else (1, k - 3)
+        patch(f, (14 + 88 * col) if row == 0 else (8 + 66 * col), 78 if row == 0 else 200, 13 if row == 0 else 11, 5, 5, halves(*t), 1.2, 3)
+with Fig("three-numbers", 168) as f:
+    e, d, a = 3, 2, 1
+    X, Y = (lambda x: 48 + 32 * x), (lambda y: 128 - 32 * y)
+    f.path(f"M{X(-.3)} {Y(-.3)}H{X(e - .7)}V{Y(d - .7)}H{X(-.3)}Z", "wash")
+    patch(f, X(-1), Y(-1), 32, 7, 5, halves(e, d, a), 1.8, 4.6, -1, -1)
+    f.arrow(X(0), Y(0), X(e), Y(0), 0, cut=(7, 8))
+    f.arrow(X(0), Y(0), X(a), Y(d), 0, cut=(7, 8))
+    f.text(X(e) + 4, Y(0) + 21, "(_e_, 0)", size=14)
+    f.text(X(a) + 6, Y(d) - 9, "(_a_, _d_)", size=14)

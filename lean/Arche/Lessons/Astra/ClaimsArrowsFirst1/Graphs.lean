@@ -145,5 +145,66 @@ lemma mutualIso [Finite X] {G : X → X → Prop} {H : Y → Y → Prop} (f : In
   rw [← f.property (Prod.mk.inj eq).1,← f.property (Prod.mk.inj eq).2]
   exact hab
 
+def onePoint (G : Y → Y → Prop) :
+    ((fun _ _ : PUnit.{u+1} => False) →r G) ≃ Y where
+  toFun f := f PUnit.unit
+  invFun y := ⟨fun _ => y, fun h => h.elim⟩
+  left_inv f := RelHom.ext fun x => by cases x; rfl
+  right_inv _ := rfl
+
+lemma selfPos [Finite X] (G : X → X → Prop) : 0 < Nat.card (Inj G G) :=
+  Nat.card_pos_iff.mpr ⟨⟨RelHom.id G,injective_id⟩,inferInstance⟩
+
+lemma identify [Finite X] [Finite Y] {G : X → X → Prop} {H : Y → Y → Prop}
+    (sg : Undirected G) (sh : Undirected H) (n : ℕ)
+    (test : ∀ (V : Type u) [Finite V] (T : V → V → Prop), Undirected T → Nat.card V ≤ n →
+      Nat.card (T →r G) = Nat.card (T →r H))
+    (gx : Nat.card X ≤ n) (hy : Nat.card Y ≤ n) : Nonempty (G ≃r H) := by
+  have a := selfPos G
+  have b := selfPos H
+  rw [unmix G H n test G sg gx] at a
+  rw [← unmix G H n test H sh hy] at b
+  obtain ⟨f⟩ := (Nat.card_pos_iff.mp a).1
+  obtain ⟨g⟩ := (Nat.card_pos_iff.mp b).1
+  exact mutualIso f g
+
+theorem loops [Finite X] [Finite Y] {G : X → X → Prop} {H : Y → Y → Prop}
+    (sg : Undirected G) (sh : Undirected H)
+    (test : ∀ (V : Type u) [Finite V] (T : V → V → Prop), Undirected T →
+      Nat.card (T →r G) = Nat.card (T →r H)) : Nonempty (G ≃r H) :=
+  identify sg sh (max (Nat.card X) (Nat.card Y)) (fun V _ T s _ => test V T s)
+    (le_max_left _ _) (le_max_right _ _)
+
+lemma simple [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y) (n : ℕ)
+    (test : ∀ (V : Type u) [Finite V] (T : SimpleGraph V), Nat.card V ≤ n →
+      Nat.card (T →g G) = Nat.card (T →g H))
+    (gx : Nat.card X ≤ n) (hy : Nat.card Y ≤ n) : Nonempty (G ≃g H) := by
+  refine identify (G := G.Adj) (H := H.Adj) (fun _ _ e => e.symm) (fun _ _ e => e.symm)
+    n ?_ gx hy
+  intro V _ T hs h
+  by_cases irr : ∀ x, ¬ T x x
+  · exact test V ⟨T,⟨fun _ _ => hs⟩,⟨irr⟩⟩ h
+  push Not at irr
+  obtain ⟨x,hx⟩ := irr
+  have z {W : Type u} (A : SimpleGraph W) : Nat.card (T →r A.Adj) = 0 :=
+    Nat.card_eq_zero.mpr (.inl ⟨fun f => (f.map_rel' hx).ne rfl⟩)
+  rw [z G,z H]
+
+theorem lovasz [Finite X] [Finite Y] [Nonempty X] [Nonempty Y]
+    (G : SimpleGraph X) (H : SimpleGraph Y)
+    (test : ∀ (V : Type u) [Finite V] [Nonempty V] (T : SimpleGraph V), Nat.card V ≤ Nat.card X →
+      Nat.card (T →g G) = Nat.card (T →g H)) : Nonempty (G ≃g H) := by
+  have p := test PUnit.{u+1} ⊥ (by simpa using (Nat.card_pos : 0 < Nat.card X))
+  have eq := (Nat.card_congr (onePoint G.Adj)).symm.trans (p.trans (Nat.card_congr (onePoint H.Adj)))
+  refine simple G H (Nat.card X) ?_ le_rfl eq.ge
+  intro V _ T h
+  cases isEmpty_or_nonempty V with
+  | inr ne => exact test V T h
+  | inl em =>
+    have z {W : Type u} (A : SimpleGraph W) : Nat.card (T →g A) = 1 :=
+      Nat.card_eq_one_iff_unique.mpr ⟨⟨fun f g => RelHom.ext fun x => isEmptyElim x⟩,
+        ⟨⟨isEmptyElim, fun {x} _ => isEmptyElim x⟩⟩⟩
+    rw [z G,z H]
+
 end
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs

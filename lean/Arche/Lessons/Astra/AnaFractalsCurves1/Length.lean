@@ -1,6 +1,8 @@
 import Arche.Lessons.Astra.AnaFractalsCurves1.Roofs
 import Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Length
 import Arche.Lessons.LebesgueMeasure.Monotone
+import Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Slopes
+import Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Moments
 
 namespace Arche.Lessons.Astra.AnaFractalsCurves1.Length
 noncomputable section
@@ -212,6 +214,196 @@ theorem missing (hr : 0 < r) (h1 : r < 1) : LengthClaim r := by
   obtain ⟨x,hx⟩ := (slopes_ae (finite_of_ne_top hf) hab.le
     (Roofs.scaled_cont hr h1 c).continuousOn).exists
   exact Roofs.scaled_nowhere hr h1 hc hl x hx
+
+section Signs
+
+open Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Shared (Toss Coin sign total avg last total_last plus minus)
+open Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Moments (A second_fourth fourth_le avg_add avg_mul)
+open Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Slopes (branch)
+open Finset (sum_nonneg)
+variable {m : ℕ}
+
+def shift (r : ℝ) (k i : ℕ) := (2*r)^(k+i)
+
+/-- Step 1. This is a bijection of cells, so repeated numerical slopes
+have the right multiplicity. The parent need not start at zero. -/
+lemma children (hr : 0 < r) (h1 : r < 1) (k : ℕ) (j : ℤ) (m : ℕ) :
+    ∃ e : Toss m ≃ Fin (2^m), ∀ v, D r (k+m) (index j m (e v).val) =
+      D r k j + total (shift r k) v := by
+  induction m with
+  | zero =>
+    let e : Toss 0 ≃ Fin (2^0) := Fintype.equivOfCardEq (by simp)
+    refine ⟨e,fun v => ?_⟩
+    simp [index, total]
+  | succ m ih =>
+    obtain ⟨e,he⟩ := ih
+    refine ⟨branch e,fun v => ?_⟩
+    obtain ⟨⟨d,w⟩,rfl⟩ := (last m).surjective v
+    have hin : (branch e (last m (d,w))).val = 2*(e w).val+d.val := by
+      simp only [branch,Equiv.trans_apply,Equiv.symm_apply_apply]
+      change (finProdFinEquiv (e w,d)).val = _
+      rw [finProdFinEquiv_apply_val,add_comm]
+    have hn : index j (m+1) (2*(e w).val+d.val) = 2*index j m (e w).val+d.val := by
+      unfold index
+      push_cast
+      rw [pow_succ]
+      ring
+    rw [hin, hn, total_last, Nat.add_succ]
+    have halves := Roofs.halves hr h1 (k+m) (index j m (e w).val)
+    fin_cases d
+    · norm_num
+      rw [halves.1, he, shift, add_assoc]
+    · norm_num
+      rw [halves.2, he, shift, sub_eq_add_neg, add_assoc]
+
+lemma cs (X Y : Toss m → ℝ) : avg (fun v => X v*Y v)^2 ≤
+    avg (fun v => X v ^ 2) * avg (fun v => Y v ^ 2) := by
+  unfold avg
+  rw [div_pow, div_mul_div_comm, ← sq]
+  exact div_le_div_of_nonneg_right (Finset.sum_mul_sq_le_sq_mul_sq _ _ _) (by positivity)
+
+lemma two_applications (S : Toss m → ℝ) :
+    avg (fun v => S v ^ 2)^2 ≤ avg (fun v => |S v|) * avg (fun v => |S v|^3) ∧
+    avg (fun v => |S v|^3)^2 ≤ avg (fun v => S v^2) * avg (fun v => S v^4) := by
+  constructor
+  · have e (x : ℝ) : √|x| * (√|x| * |x|) = x^2 := by
+      rw [← mul_assoc,Real.mul_self_sqrt (abs_nonneg _), ← sq, sq_abs]
+    have e' (x : ℝ) : (√|x| * |x|)^2 = |x|^3 := by
+      rw [mul_pow,Real.sq_sqrt (abs_nonneg _)]
+      ring
+    simpa only [e,e', Real.sq_sqrt (abs_nonneg _)] using
+      cs (fun v => √|S v|) (fun v => √|S v| * |S v|)
+  · have e (x : ℝ) : |x| * x^2 = |x|^3 := by rw [← sq_abs x]; ring
+    have f (x : ℝ) : (x^2)^2 = x^4 := by ring
+    have res := cs (m := m) (fun v => |S v|) (fun v => S v ^ 2)
+    simp only [e, sq_abs, f] at res
+    exact res
+
+/-- Step 2. First pair opposite signs in the squared and fourth powers.
+Only after excluding the empty string do we cancel the positive A³. -/
+lemma signed_lower (c : ℕ → ℝ) (hc : ∀ i < m, 1 ≤ c i) :
+    Real.sqrt ((m:ℝ)/3) ≤ avg (fun v : Toss m => |total c v|) := by
+  by_cases hm : m = 0
+  · subst m
+    simp [avg, total]
+  have z : (m:ℝ) ≤ A c m := by
+    calc
+      _ = ∑ _ ∈ Finset.range m, (1:ℝ) := by simp
+      _ ≤ _ := sum_le_sum fun i hi => one_le_pow₀ (hc i (mem_range.mp hi))
+  have p := (show 0 < (m:ℝ) by positivity).trans_le z
+  let B := avg (fun v : Toss m => |total c v|)
+  let T := avg (fun v : Toss m => |total c v|^3)
+  have bp : 0 ≤ B := by unfold B avg; positivity
+  obtain ⟨h,h'⟩ := two_applications (m := m) (total c)
+  rw [(second_fourth c m).1] at h h'
+  rw [(second_fourth c m).2] at h'
+  have e : T^2 ≤ A c m * (3 * A c m ^ 2) :=
+    h'.trans (mul_le_mul_of_nonneg_left (fourth_le c m) p.le)
+  have b : (A c m ^ 2)^2 ≤ (B*T)^2 := pow_le_pow_left₀ (sq_nonneg _) h _
+  rw [mul_pow] at b
+  rw [Real.sqrt_le_left bp]
+  refine (div_le_div_of_nonneg_right z (by norm_num : (0:ℝ) ≤ 3)).trans ?_
+  apply le_of_mul_le_mul_left _ (show 0 < 3*A c m^3 by positivity)
+  linarith only [b, mul_le_mul_of_nonneg_left e (sq_nonneg B)]
+
+def flip (m : ℕ) : Toss m ≃ Toss m :=
+  Equiv.arrowCongr (Equiv.refl _) (Equiv.swap 0 1)
+
+lemma flip_sum (c : ℕ → ℝ) (v : Toss m) : total c (flip m v) = - total c v := by
+  have neg (d : Coin) : sign (Equiv.swap 0 1 d) = -sign d := by fin_cases d <;> simp
+  rw [total, total, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  change sign (Equiv.swap 0 1 (v i)) * c i.val = _
+  rw [neg, neg_mul]
+
+lemma offset (σ : ℝ) (c : ℕ → ℝ) (m : ℕ) :
+    avg (fun v : Toss m => |total c v|) ≤ avg (fun v : Toss m => |σ+total c v|) := by
+  have rev : avg (fun v : Toss m => |σ+total c v|) =
+      avg (fun v : Toss m => |σ-total c v|) := by
+    rw [avg, ← Equiv.sum_comp (flip m),avg]
+    simp only [flip_sum, sub_eq_add_neg]
+  have h : avg (fun v : Toss m => 2 * |total c v|) ≤
+      avg (fun v : Toss m => |σ+total c v| + |σ-total c v|) := by
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    apply sum_le_sum
+    intro v _
+    have t := abs_sub (σ+total c v) (σ-total c v)
+    rwa [show σ+total c v - (σ-total c v) = 2 * total c v by ring, abs_mul,
+      abs_of_pos (by norm_num : (0:ℝ) < 2)] at t
+  rw [avg_mul, avg_add, ← rev] at h
+  linarith
+
+def travel (r c : ℝ) (k : ℕ) (j : ℤ) (m : ℕ) :=
+  ∑ i ∈ Finset.range (2^m),
+    |g r c (division k j m (i+1)) - g r c (division k j m i)|
+
+lemma travel_eq (hr : 0 < r) (h1 : r < 1) (c : ℝ) (k : ℕ) (j : ℤ) (m : ℕ) :
+    travel r c k j m = |c| * span k *
+      avg (fun v : Toss m => |D r k j + total (shift r k) v|) := by
+  obtain ⟨e,he⟩ := children hr h1 k j m
+  rw [travel, ← Fin.sum_univ_eq_sum_range, ← Equiv.sum_comp e, avg, ← mul_div_assoc,
+      Finset.mul_sum, Finset.sum_div]
+  refine Finset.sum_congr rfl fun v _ => ?_
+  rw [← he, division, division, index_step, g, g, ← mul_sub, abs_mul, D, abs_mul,
+    abs_of_pos (by positivity : 0 < (2:ℝ)^(k+m)), span, pow_add]
+  field_simp
+
+lemma travel_le (r c : ℝ) (k : ℕ) (j : ℤ) (m : ℕ) :
+    travel r c k j m ≤ polygon (g r c) (2^m) (division k j m) := by
+  apply sum_le_sum
+  intro i _
+  exact Real.le_sqrt_of_sq_le (by rw [sq_abs]; exact le_add_of_nonneg_left (sq_nonneg _))
+
+lemma rate (hr : 0 < r) (h1 : r < 1) (hl : 1/2 ≤ r) (c : ℝ) (k : ℕ) (j : ℤ) (m : ℕ) :
+    |c| * span k * Real.sqrt ((m:ℝ)/3) ≤ polygon (g r c) (2^m) (division k j m) := by
+  apply le_trans _ (travel_le _ _ _ _ _)
+  rw [travel_eq hr h1]
+  refine mul_le_mul_of_nonneg_left ((signed_lower (shift r k) ?_).trans (offset _ _ _))
+    (mul_nonneg (abs_nonneg _) (span_pos k).le)
+  intro i _
+  exact one_le_pow₀ (by linarith : 1 ≤ 2*r)
+
+lemma unbounded (hr : 0 < r) (h1 : r < 1) (hc : c ≠ 0) (hab : a < b) (hl : 1/2 ≤ r) :
+    length (g r c) a b = ⊤ := by
+  by_contra hf
+  obtain ⟨L,hL⟩ := bound_all (finite_of_ne_top hf)
+  obtain ⟨k,j,hk⟩ := inside hab
+  have large : Tendsto (fun m : ℕ => Real.sqrt ((m:ℝ)/3)) atTop atTop :=
+    Real.tendsto_sqrt_atTop.comp (tendsto_natCast_atTop_atTop.atTop_div_const (by norm_num))
+  obtain ⟨m,hm⟩ := (large.eventually (eventually_gt_atTop (L/(|c| * span k)))).exists
+  have hp := mul_pos (abs_pos.mpr hc) (span_pos k)
+  have he := hL _ _ ((division_inc k j m).strictMonoOn (Iic (2^m)))
+    (fun i hi => hk (division_in k j m i hi))
+  exact (not_lt.mpr ((rate hr h1 hl c k j m).trans he)) ((div_lt_iff₀' hp).mp hm)
+
+/-- The random slope argument with its quantitative conclusion on every cell. -/
+theorem random (hr : 0 < r) (h1 : r < 1) :
+    LengthClaim r ∧
+    (1/2 ≤ r → ∀ c k j (m : ℕ), |c| * span k * Real.sqrt ((m:ℝ)/3) ≤
+      polygon (g r c) (2^m) (division k j m)) :=
+  ⟨assemble hr (fun _ hc _ _ hab => unbounded hr h1 hc hab),rate hr h1⟩
+
+/-- Over [0,1/4] at r = 1/2, one bisection. The parent slope is two,
+the unshifted mean is one, and the total vertical travel is one half. -/
+lemma first_quarter :
+    D (1/2) 2 0 = 2 ∧ avg (fun v : Toss 1 => |total (shift (1/2) 2) v|) = 1 ∧
+    travel (1/2) 1 2 0 1 = 1/2 := by
+  have p := show (0:ℝ) < 1/2 by norm_num
+  have t := show (1:ℝ)/2 < 1 by norm_num
+  have start : D (1/2) 0 0 = 0 := by simp [D,node]
+  have e := (Roofs.halves p t 0 0).1
+  have e' := (Roofs.halves p t 1 0).1
+  norm_num [start] at e
+  norm_num [e] at e'
+  refine ⟨e',?_,?_⟩
+  · rw [Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Shared.avg_last (m := 0)]
+    simp only [total_last, plus, minus]
+    norm_num [shift, total, avg]
+  · rw [travel_eq p t, e', Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Shared.avg_last (m := 0)]
+    simp only [total_last, plus, minus]
+    norm_num [span, shift, total, avg]
+
+end Signs
 
 end
 end Arche.Lessons.Astra.AnaFractalsCurves1.Length

@@ -70,5 +70,13 @@ lemma converse (em : ∀ p : Prop, p ∨ ¬p) (span : Span.{u}) : AC.{u} := by
   · cases uniq _ (by simp) _ (by simp) cx (symm _ _ tx)
   · cases uniq _ (by simp) _ (by simp) cy (symm _ _ ty)
 
+theorem certificate (em : ∀ p : Prop, p ∨ ¬p) :
+    (Span.{u} ↔ AC.{u}) ∧
+    ∀ (A : Type u) (G : A → A → Prop) (index : A → ℕ),
+      Function.Injective index → (∀ x y, G x y → G y x) → Connected G → ∃ T, Tree G T :=
+  ⟨⟨converse em, forward em⟩,fun _ _ index => listed em index⟩
+
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Rail.certificate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms certificate
 end
 end Arche.Lessons.Astra.ClaimsChoice1.Rail

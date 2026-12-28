@@ -1,0 +1,77 @@
+id: ana.ode.ring.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: Integrate twice, and repair the closing each time
+gist: Integrating a function around the ring gives a function on the ring exactly if its mean is zero, and a constant
+  can be subtracted before the second integration.
+body: |-
+  *The idea*
+
+  An integral of a periodic function is periodic exactly if the function has the mean $0$. The equation asks for two integrations. For the first one this is a condition on $h$. Before the second one there is a constant to choose, and it can be chosen so that the mean is $0$.
+
+  *The argument*
+
+  *Step 1.* If there is a solution $u$, then $\int_0^1h=0$. As $u$ has the period $1$, so has $u'$. Since $u''=-h$ is continuous, $\int_0^1h=-(u'(1)-u'(0))=0$.
+
+  *Step 2.* If $\int_0^1h=0$, there is a solution. Let $H(x)=\int_0^xh$. The integral of $h$ over every interval of length $1$ is $0$, so $H(x+1)=H(x)$. Let $m=\int_0^1H$ and $u(x)=-\int_0^x(H(s)-m)\,ds$. The function $H-m$ has the period $1$ and the mean $0$, so $u$ has the period $1$ for the same reason. By [[ana.integral.fundamental-one]] $u'=m-H$ and $u''=-h$.
+
+  *Step 3.* Two solutions differ by a constant, and exactly one has the mean $0$. The difference $d$ satisfies $d''=0$, so $d(x)=\alpha x+\beta$. Since $d$ has the period $1$, we have $\alpha=0$. Conversely $u+\beta$ is a solution if $u$ is one. The means of $u+\beta$ and $u$ differ by $\beta$, so exactly one $\beta$ gives the mean $0$.
+
+  *Step 4.* The solution $u$ with the mean $0$ is given by the formula. Fix $x$ and let $w(y)=u(x-y)$. Then $w''(y)=u''(x-y)=-h(x-y)$. We have $G(0)=G(1)=\frac1{12}$, $G'(0)=-\frac12$, $G'(1)=\frac12$ and $G''=1$, and $w$ and $w'$ have the period $1$. Integrate by parts twice:
+  $$\begin{aligned}\int_0^1G(y)h(x-y)\,dy&=-\int_0^1Gw''\,dy=-\bigl[Gw'\bigr]_0^1+\int_0^1G'w'\,dy\\&=0+\bigl[G'w\bigr]_0^1-\int_0^1w\,dy=\tfrac12w(1)+\tfrac12w(0)=u(x),\end{aligned}$$
+  because $w$ has the mean $0$ too, and $w(1)=w(0)=u(x)$. $\blacksquare$
+
+  *Remarks*
+
+  The constant $\frac1{12}$ in $G$ is not needed for a solution, since $\int h=0$. It makes the mean of $G$ equal to $0$. Any other constant gives the same $u$.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.ode.ring
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two solutions of the same equation differ by a solution without a load.
+  distance: 2
+  span:
+  - s3
+- atom: tech.move-it-to-the-other-side
+  citation: Integration by parts moves the two derivatives to the known function $G$.
+  distance: 2
+  span:
+  - s4
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate the two integrals.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: Compute an integral from the values of an antiderivative.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Move two derivatives from one factor to the other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The loads must cancel
+  output: If there is a solution $u$, then $\int_0^1h=0$.
+- id: s2
+  title: Integrate twice
+  output: If $\int_0^1h=0$, there is a solution.
+- id: s3
+  title: The only freedom
+  output: Two solutions differ by a constant, and exactly one has the mean $0$.
+  after:
+  - s2
+- id: s4
+  title: The formula
+  output: The solution $u$ with the mean $0$ is given by the formula.
+  after:
+  - s3

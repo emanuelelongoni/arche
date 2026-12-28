@@ -1,0 +1,37 @@
+id: geo.polytopes.false-equal-faces.witness
+kind: witness
+cluster: geo-polytopes
+status: draft
+title: Two tetrahedra glued together
+gist: 'Glue two equal regular tetrahedra along a side: three triangles meet at the two tips and four at the other corners.'
+body: |-
+  Let $P$ be the convex hull of the five points
+  $$e_1,\quad e_2,\quad e_3,\quad a=(1,1,1),\quad b=-\tfrac13(1,1,1).$$
+  The six vectors $(1,1,-1)$, $(1,1,-5)$ and those that arise from them by moving the coordinates around have at most the value $1$ at the five points. For $(1,1,-1)$ the values at $e_1,e_2,e_3,a,b$ are $1,1,-1,1,-\frac13$. For $(1,1,-5)$ they are $1,1,-5,-3,1$. So $\{e_1,e_2,a\}$ and $\{e_1,e_2,b\}$ are the corners of facets, and the same holds for the other two pairs of $e_1,e_2,e_3$.
+
+  These are all facets. For each edge lies in exactly two facets by [[geo.polytopes.flags]], and each side of the six triangles is a side of two of them: $e_1e_2$ belongs to $a$ and $b$, and $e_1a$ to $e_2$ and $e_3$. So no other facet has an edge in common with one of them, and one can reach every facet through edges.
+
+  All six are equilateral triangles with the side $\sqrt2$. For $|e_1-e_2|^2=2$, $|a-e_1|^2=1+1=2$ and $|b-e_1|^2=\frac{16+1+1}9=2$. But $a$ and $b$ lie on three facets, and $e_1,e_2,e_3$ on four.
+
+  *What is true*
+
+  If the number of facets at each vertex is the same, the solid is one of the five regular ones, by [[geo.polytopes.regular-solids]].
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+refutes: geo.polytopes.false-equal-faces
+requires:
+- atom: geo.polytopes.false-equal-faces
+  capability: read
+  reason: Find a solid with equal regular sides and different corners.
+- atom: geo.polytopes.flags
+  capability: apply
+  reason: See that no facet is missing.
+relations:
+- relation: contrasts-with
+  target: geo.polytopes.regular-solids
+  reason: There the corners are alike as well, and only five solids remain.
+parts:
+- id: what-is-true
+  title: What is true

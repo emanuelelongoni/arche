@@ -1,0 +1,96 @@
+id: geo.polytopes.regular-solids.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: The gap, the coordinates, and the rigidity
+gist: The angles at a corner leave five kinds, coordinates show that each exists, and Cauchy's theorem shows that each
+  has only one form.
+body: |-
+  *The idea*
+
+  There are three questions, and each has its own answer. Which kinds are possible? The angles at a corner decide. Do they exist? One writes them down. Is there only one of each kind? The pattern of corners, edges and sides is determined by the kind, and Cauchy's theorem says that a convex solid with given sides and a given pattern has only one form.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The angle of a regular polygon with $p$ corners is $\pi-\frac{2\pi}p$. At each vertex $q$ of these angles meet, and by [[geo.polytopes.flags]] (d) $q\ge3$. By [[geo.polytopes.corner-angles]] $q(\pi-\frac{2\pi}p)<2\pi$. Divide by $2\pi q$: this is $\frac1p+\frac1q>\frac12$. By [[grp.reflections.platonic]] (a) there are the five solutions.
+
+  *Step 2.* Let $X\subset\mathbb R^3$ be a finite set that does not lie in a plane, $P$ its convex hull, and $c_1,\ldots,c_k$ vectors with $\langle c_i,x\rangle\le1$ for all $x\in X$. Let $X_i$ be the set of all $x\in X$ with $\langle c_i,x\rangle=1$. Suppose that each $X_i$ is the set of the corners of a convex polygon, and that each side of each of these polygons is a side of another one. Then the polygons are all the facets of $P$. The convex hull of $X_i$ is the face of $P$ on which $\langle c_i,\cdot\rangle$ is largest. It has dimension $2$, so it is a facet. By [[geo.polytopes.flags]] (a) each edge lies in exactly two facets. So if a facet is on the list, so is every facet that has an edge in common with it. By (b) there one reaches every facet in this way.
+
+  *Step 3.* The convex hulls of $\mathsf T$, $\mathsf O$, $\mathsf C$ are regular solids of the kinds $(3,3)$, $(3,4)$, $(4,3)$. For $\mathsf T$ take the four vectors $-w$ with $w\in\mathsf T$. We have $\langle w,w\rangle=3$ and $\langle w,x\rangle=-1$ for the other three $x\in\mathsf T$, which are the corners of an equilateral triangle with the side $2\sqrt2$. Two points of $\mathsf T$ lie in two of the four triangles, and each point lies in three. For $\mathsf O$ take the eight vectors $(\pm1,\pm1,\pm1)$. Each has the value $1$ at three of the points $\pm e_1,\pm e_2,\pm e_3$, one from each pair, and the value $-1$ at the others. These are the corners of an equilateral triangle with the side $\sqrt2$. Two points from different pairs lie in two of the triangles, and each point in four. For $\mathsf C$ take the six vectors $\pm e_i$. Each has the value $1$ at the four corners of a square with the side $2$. Two corners that differ in one coordinate lie in two of the squares, and each corner lies in three.
+
+  *Step 4.* For $w\in\mathsf D$ and $x\in\mathsf I$ we have $\langle w,x\rangle\le\varphi^2$. For $w=(1,1,1)$ there is equality exactly for $x=(0,1,\varphi),(1,\varphi,0),(\varphi,0,1)$. For $w=(\frac1\varphi,0,\varphi)$ there is equality exactly for $x=(0,1,\varphi),(0,-1,\varphi),(\varphi,0,1)$. For $x=(0,1,\varphi)$ there is equality exactly for
+  $$w=(\tfrac1\varphi,0,\varphi),\quad(1,1,1),\quad(0,\varphi,\tfrac1\varphi),\quad(-1,1,1),\quad(-\tfrac1\varphi,0,\varphi).$$
+  Recall $\varphi^2=\varphi+1$ and $\frac1\varphi=\varphi-1$. Both sets are preserved if one changes the sign of a coordinate or moves the three coordinates around in a circle. By such changes every $w$ becomes $(1,1,1)$ or $(\frac1\varphi,0,\varphi)$, and every $x$ becomes $(0,1,\varphi)$. The numbers $\langle(1,1,1),x\rangle$ are $\pm1\pm\varphi$. The numbers $\langle(\frac1\varphi,0,\varphi),x\rangle$ are $\pm\varphi^2$ for $x=(0,\pm1,\pm\varphi)$, $\pm\frac1\varphi$ for $x=(\pm1,\pm\varphi,0)$ and $\pm1\pm\varphi$ for $x=(\pm\varphi,0,\pm1)$. The largest value is $1+\varphi=\varphi^2$ in both cases, and one reads off where it is attained. The last list follows in the same way: $\langle w,(0,1,\varphi)\rangle$ is $\pm1\pm\varphi$ for $w=(\pm1,\pm1,\pm1)$, $\pm\varphi^2$ for $w=(\pm\frac1\varphi,0,\pm\varphi)$, $\pm\frac1\varphi$ for $w=(\pm\varphi,\pm\frac1\varphi,0)$ and $\pm\varphi\pm1$ for $w=(0,\pm\varphi,\pm\frac1\varphi)$.
+
+  *Step 5.* The convex hull of $\mathsf I$ is a regular solid of the kind $(3,5)$. Take the twenty vectors $\varphi^{-2}w$ with $w\in\mathsf D$. By Step 4 each of them has its largest value $1$ at three points. The distance of $(0,1,\varphi)$ from $(0,-1,\varphi)$ is $2$, and that from $(\varphi,0,1)$ is $\sqrt{\varphi^2+1+\varphi^{-2}}=2$. Up to the changes in Step 4 all pairs that occur are of these two forms. So the three points are the corners of an equilateral triangle with the side $2$. The first pair belongs to the two vectors $w=(\pm\frac1\varphi,0,\varphi)$, and the second to $(1,1,1)$ and $(\frac1\varphi,0,\varphi)$. So Step 2 applies. By Step 4 each point of $\mathsf I$ lies in five triangles.
+
+  *Step 6.* The convex hull of $\mathsf D$ is a regular solid of the kind $(5,3)$. Take the twelve vectors $\varphi^{-2}x$ with $x\in\mathsf I$. By Step 4 each has its largest value $1$ at five points. Let $w_1,\ldots,w_5$ be the five points for $x=(0,1,\varphi)$ in the order of Step 4. Then $|w_1-w_2|^2=\varphi^{-4}+1+\varphi^{-2}=4\varphi^{-2}$, and the same holds for $|w_2-w_3|^2$. Also $|w_5-w_1|=\frac2\varphi$, and changing the sign of the first coordinate gives the other two distances. So all five distances of neighbours are $\frac2\varphi$. The points lie in one plane and have the same length $\sqrt3$, so they lie on a circle. The step from $w_i$ to $w_{i+1}$ is then a turn by a fixed angle, always in the same direction, because after a change of direction one would be back at an earlier point. After five steps one is at the beginning. So the $w_i$ are the corners of a regular pentagon. The $w_iw_{i+1}$ are its sides and not its diagonals, since $|w_2-w_4|=2$ is larger than $\frac2\varphi$. The side $w_1w_2$ belongs also to $x=(\varphi,0,1)$, the side $w_2w_3$ to $x=(1,\varphi,0)$ and the side $w_5w_1$ to $x=(0,-1,\varphi)$. The other two sides are obtained by the change of sign. So Step 2 applies. By Step 4 each point of $\mathsf D$ lies in three pentagons.
+
+  *Step 7.* Part (c) holds. Change the size of one of the solids $P,P'$ so that all their edges have the same length. By [[geo.polytopes.same-pattern]] there is a bijection $\varphi$ of the vertices that preserves the sets of vertices of edges and of facets. So it takes the corners of a facet to those of a facet in the same cyclic order. Both are regular polygons with $p$ corners and the same side, so $\varphi$ preserves all distances between vertices of one facet. By [[geo.cauchy.rigidity]] an isometry takes $P$ to $P'$. $\blacksquare$
+
+  *Remarks*
+
+  In Step 7 the letter $\varphi$ stands for a map, as in Cauchy's theorem, and no longer for the number $\frac{1+\sqrt5}2$. If one asks only that the facets are congruent regular polygons, there are more solids, by [[geo.polytopes.false-equal-faces]].
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: geo.polytopes.regular-solids
+requires:
+- atom: geo.polytopes.corner-angles
+  capability: apply
+  reason: Bound the sum of the angles at a corner.
+- atom: grp.reflections.platonic
+  capability: apply
+  reason: Solve the inequality for the two numbers.
+- atom: geo.polytopes.flags
+  capability: apply
+  reason: Reach every facet through edges, and know that an edge lies in two facets.
+- atom: geo.polytopes.same-pattern
+  capability: apply
+  reason: Two solids of the same kind have the same pattern.
+- atom: geo.cauchy.rigidity
+  capability: apply
+  reason: Congruent sides in the same pattern give congruent solids.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: Take the coordinates of the five sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: At most five kinds
+  output: Part (a) holds.
+- id: s2
+  title: When a list of facets is complete
+  output: Let $X\subset\mathbb R^3$ be a finite set that does not lie in a plane, $P$ its convex hull, and $c_1,\ldots,c_k$
+    vectors with $\langle c_i,x\rangle\le1$ for all $x\in X$.
+- id: s3
+  title: Tetrahedron, octahedron, cube
+  output: The convex hulls of $\mathsf T$, $\mathsf O$, $\mathsf C$ are regular solids of the kinds $(3,3)$, $(3,4)$,
+    $(4,3)$.
+  after:
+  - s2
+- id: s4
+  title: One table for two solids
+  output: For $w\in\mathsf D$ and $x\in\mathsf I$ we have $\langle w,x\rangle\le\varphi^2$.
+- id: s5
+  title: The icosahedron
+  output: The convex hull of $\mathsf I$ is a regular solid of the kind $(3,5)$.
+  after:
+  - s2
+  - s4
+- id: s6
+  title: The dodecahedron
+  output: The convex hull of $\mathsf D$ is a regular solid of the kind $(5,3)$.
+  after:
+  - s2
+  - s4
+- id: s7
+  title: One form for each kind
+  output: Part (c) holds.

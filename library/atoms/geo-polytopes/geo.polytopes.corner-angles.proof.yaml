@@ -1,0 +1,51 @@
+id: geo.polytopes.corner-angles.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Put a lid on the corner
+gist: Cut off the corner; the triangles around it and the polygon of the cut have angles that can be compared at every
+  corner of the cut.
+body: |-
+  *The idea*
+
+  (Euclid, Book XI, Proposition 21) Cut the corner off. This gives a pyramid with the corner as its top. Of all angles of its triangles we want those at the top. The sum of all angles is known. So it is enough to bound the angles at the base from below, and these are larger than the angles of the base polygon.
+
+  *The argument*
+
+  *Step 1.* If three rays from a point do not lie in one plane, each of the three angles between them is less than the sum of the other two. Let $a,b,c$ be the unit vectors along the rays, $x\in(0,\pi)$ the angle between $a$ and $c$, and $y\in(0,\pi)$ the one between $c$ and $b$. If $x+y\ge\pi$, the claim holds, since the angle between $a$ and $b$ is less than $\pi$. Otherwise write $a=\cos x\,c+\sin x\,a'$ and $b=\cos y\,c+\sin y\,b'$ with unit vectors $a',b'$ perpendicular to $c$. Then $b'\ne-a'$, since $a,b,c$ do not lie in one plane, so $\langle a',b'\rangle>-1$. So
+  $$\langle a,b\rangle=\cos x\cos y+\sin x\sin y\,\langle a',b'\rangle>\cos(x+y).$$
+  As the cosine decreases on $[0,\pi]$, the angle between $a$ and $b$ is less than $x+y$.
+
+  *Step 2.* The theorem holds. Choose a plane that separates $v$ from all other vertices. By [[geo.polytopes.flags]] (d) it cuts $P$ in a convex polygon with corners $w_1,\ldots,w_n$, in this order, which lie on the edges at $v$, and the triangles $vw_iw_{i+1}$ lie in the $n$ facets at $v$. Here the indices are taken modulo $n$. So the angles of the triangles at $v$ are the $\alpha_F$. Let $\beta_i$ and $\gamma_i$ be the angles of the two triangles $vw_{i-1}w_i$ and $vw_iw_{i+1}$ at $w_i$. The angle of the polygon at $w_i$ is less than $\beta_i+\gamma_i$ by Step 1 for the rays from $w_i$ to $w_{i-1}$, $w_{i+1}$ and $v$. The angles of the polygon have the sum $(n-2)\pi$, and those of the $n$ triangles have the sum $n\pi$. Hence
+  $$\sum_F\alpha_F=n\pi-\sum_i(\beta_i+\gamma_i)<n\pi-(n-2)\pi=2\pi.$$
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: geo.polytopes.corner-angles
+techniques:
+- atom: tech.count-two-ways
+  citation: The angles of the triangles are added triangle by triangle and corner by corner.
+  distance: 2
+  span:
+  - s2
+requires:
+- atom: geo.polytopes.flags
+  capability: apply
+  reason: The cut near a corner is a polygon with one corner on each edge and one side in each facet.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Three rays
+  output: If three rays from a point do not lie in one plane, each of the three angles between them is less than the
+    sum of the other two.
+- id: s2
+  title: Two ways to add the angles
+  output: The theorem holds.
+  after:
+  - s1

@@ -1,0 +1,59 @@
+id: geo.polytopes.flags.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Cut off a corner and look at the cut
+gist: Around a corner the edges and sides follow each other like the corners and sides of the polygon that a cut near
+  the corner leaves.
+body: |-
+  *The idea*
+
+  In a polygon each corner lies on two sides and each side has two corners. A facet is a polygon. The surroundings of a vertex are one too, if one cuts the vertex off and looks at the cut.
+
+  *The argument*
+
+  *Step 1.* Part (d) holds. Let the plane be $H$, and let $x\in P\cap H$ lie in the inner part of the face $G$ of $P$. The set $P\cap H$ is given by the inequalities of $P$ and two more for $H$, which are equalities everywhere. So by [[geo.polytopes.faces]] (a) the smallest face of $P\cap H$ that contains $x$ is $G\cap H$. No vertex lies on $H$. So $G$ is not a vertex, and since $G$ is the convex hull of its vertices, it has vertices on both sides of $H$. The only one on the side of $v$ is $v$. So $v\in G$. The plane $H$ passes through the inner part of $G$ and does not contain $G$, so $G\cap H$ has one dimension less than $G$. Conversely each face of dimension at least $1$ that contains $v$ meets $H$, and it does so in its inner part, since it has points on both sides of $H$ and inner points near each of them. So $G\mapsto G\cap H$ is a bijection from the faces with $v$, other than $\{v\}$, to the faces of $P\cap H$. It sends $P$ to a polygon, facets to sides and edges to corners. If $e\subseteq F$, the corner lies on the side. Conversely let the corner of $e$ lie on the side of $F$. This point is in the inner part of $e$, and it lies in the face $e\cap F$. So $e\subseteq F$.
+
+  *Step 2.* Part (a) holds. An edge is a segment and has two ends. So there is one other flag with the same edge and facet. For the other two exchanges use the polygon of Step 1 for the vertex $v$ of the flag. The side in $F$ has two corners, so there are exactly two edges at $v$ in $F$. The corner on $e$ lies on two sides, so there are exactly two facets that contain $e$ and $v$. Every facet that contains $e$ contains $v$. If one exchanges twice, one is back. The exchange $r_0$ needs only $e$, and $r_2$ needs only $e$. So it does not matter which comes first.
+
+  *Step 3.* Part (c) holds. A convex polygon with $k$ corners has $2k$ pairs of a corner and a side through it. If one exchanges in turn the corner and the side, one walks once around the polygon, meets every pair, and is back after $2k$ exchanges. For a facet with $p$ vertices the pairs are its flags, and the exchanges are $r_0$ and $r_1$. For a vertex on $q$ facets take the polygon of Step 1, which has $q$ sides. The pairs are the flags at the vertex, and the exchanges are $r_1$ and $r_2$. The flags of an edge are the choices of one of its two ends and one of its two facets, and $r_0$ and $r_2$ change these.
+
+  *Step 4.* Part (b) holds. By Step 3 one can reach from a flag all flags with the same vertex. If $e$ is an edge from $v$ to $w$ and $F$ a facet that contains it, $r_0$ leads from $(v,e,F)$ to $(w,e,F)$. By [[geo.polytopes.balinski]] any two vertices are connected by a path of edges. So all flags can be reached. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: geo.polytopes.flags
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Describe the faces of the cut by the inequalities that become equalities.
+- atom: geo.polytopes.balinski
+  capability: apply
+  reason: Any two vertices are connected by edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The cut near a corner
+  output: Part (d) holds.
+- id: s2
+  title: Two of each
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Once around a polygon
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: From corner to corner
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3

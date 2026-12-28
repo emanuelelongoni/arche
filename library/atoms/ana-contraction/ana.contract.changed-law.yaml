@@ -1,0 +1,29 @@
+id: ana.contract.changed-law
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Small changes of the law
+gist: If the law of motion is changed a little, the state after a fixed time changes a little.
+body: |-
+  (a) Let $D\subseteq\mathbb R^n$, let $\varepsilon\ge0$ and $L\ge0$, and let $F,G:[a,b]\times D\to\mathbb R^n$ be continuous with
+  $$|F(t,x)-F(t,y)|\le L|x-y|\qquad\text{and}\qquad|F(t,x)-G(t,x)|\le\varepsilon$$
+  for all $t$, $x$, $y$. If $x,y:[a,b]\to D$ are solutions of $x'=F(t,x)$ and $y'=G(t,y)$, then
+  $$|x(t)-y(t)|\le\bigl(|x(a)-y(a)|+\varepsilon(t-a)\bigr)e^{L(t-a)}\qquad\text{for all }t\in[a,b].$$
+
+  (b) Let $A$ and $B$ be continuous functions from $[a,b]$ to the real $n\times n$ matrices, with $\|A(t)\|\le\Lambda$ and $\|A(t)-B(t)\|\le\varepsilon$ for all $t$. Here $\|M\|$ is the largest value of $|Mv|$ for $|v|\le1$. Let $X$ and $Y$ be the matrices with $X'=A(t)X$, $Y'=B(t)Y$ and $X(a)=Y(a)=1$. Then
+  $$\|X(b)-Y(b)\|\le\varepsilon\,(b-a)\,e^{(2\Lambda+\varepsilon)(b-a)}.$$
+  So for fixed $a$, $b$ and $A$ the matrix $X(b)$ changes as little as one likes if $A$ changes little enough at all times.
+
+  The matrices $X$ and $Y$ exist by [[ana.contract.continuation]]: their columns are the solutions that begin in the vectors of the standard basis.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.continuation
+  capability: read
+  reason: Know that linear equations have solutions for all times.
+relations:
+- relation: generalises
+  target: ana.contract.dependence
+  reason: There only the start changes, and here the law may change too.

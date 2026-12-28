@@ -1,0 +1,42 @@
+id: x.ana.near.between-six-and-eight.solution
+kind: solution
+cluster: ana-near
+status: draft
+title: Two sides change and four do not
+gist: Moving one pair of corners along the diagonal changes the length of two sides only, and the length passes through
+  all values between the two bounds.
+body: |-
+  *The answer*
+
+  (a) $B_s$ is convex, compact, symmetric to the origin and contains a disc around it.
+
+  (b) $\ell=4+\frac2s$.
+
+  (c) Exactly the numbers in $[6,8]$.
+
+  *The argument*
+
+  (a) The set $B_s$ is the convex hull of finitely many points, so it is convex and compact. With each point the six points contain the opposite one, so $B_s=-B_s$. It contains the square with the corners $\pm(1,0),\pm(0,1)$, so $0$ is an inner point. By [[ana.near.unit-ball]] it is the unit ball of a norm.
+
+  (b) For $\frac12<s\le1$ the six points are the corners of $B_s$: they are met in the order $(1,0),(s,s),(0,1),(-1,0),(-s,-s),(0,-1)$, and $(s,s)$ lies beyond the line $x+y=1$ but not beyond the lines $x=1$ and $y=1$. For $s=\frac12$ the points $\pm(s,s)$ are the middles of two sides of a square, and the sum over the six pieces is the sum over the four sides. So by [[ana.near.own-circle]] (b) we add the lengths of the six pieces.
+
+  The boundary of $B_s$ in the quarter $x\le0\le y$ is the segment from $(0,1)$ to $(-1,0)$. So for $v=(x,y)$ in this quarter $\|v\|=|x|+|y|$. The differences $(s,s)-(1,0)=(s-1,s)$ and $(0,1)-(s,s)=(-s,1-s)$ lie there, and both have the norm $1$. The same holds for the opposite sides. The difference $(0,1)-(-1,0)=(1,1)$ is $\frac1s(s,s)$, and $(s,s)$ lies on the unit circle. So its norm is $\frac1s$, and the opposite side has the same length. Together $\ell=4\cdot1+2\cdot\frac1s$.
+
+  (c) By [[ana.near.own-circle]] (a) no other numbers are possible. If $6\le\ell\le8$, then $s=\frac2{\ell-4}$ lies between $\frac12$ and $1$, and $B_s$ has the length $\ell$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+solves: x.ana.near.between-six-and-eight
+requires:
+- atom: ana.near.own-circle
+  capability: apply
+  reason: The sum of the sides is the length, and no length lies outside the two bounds.
+- atom: ana.near.unit-ball
+  capability: apply
+  reason: Recognise the hexagon as a unit ball.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

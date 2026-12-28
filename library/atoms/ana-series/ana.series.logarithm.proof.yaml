@@ -1,0 +1,67 @@
+id: ana.series.logarithm.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Divide with a remainder before integrating
+gist: A finite geometric sum with its remainder is integrated, and the integral of the remainder is small also at the
+  end of the interval.
+body: |-
+  *The idea*
+
+  The derivative $\frac1{1+t}$ of the logarithm is the sum of a geometric series. To integrate a series term by term one needs a reason, and at $x=1$ the usual one fails. So stop the geometric sum after $n$ terms, keep what is left over, and integrate this finite formula.
+
+  *The argument*
+
+  For $n\ge1$ and $t\ne-1$
+  $$\frac1{1+t}=1-t+t^2-\cdots+(-t)^{n-1}+\frac{(-t)^n}{1+t}.$$
+
+  *Step 1.* For $x>-1$ the difference $r_n(x)$ of $\ln(1+x)$ and the sum of the first $n$ terms is $\int_0^x\frac{(-t)^n}{1+t}\,dt$. Integrate the formula from $0$ to $x$. The point $-1$ is not between $0$ and $x$, and the term $(-t)^{k-1}$ gives $\frac{(-1)^{k-1}}kx^k$.
+
+  *Step 2.* For $0\le x\le1$ we have $|r_n(x)|\le\frac{x^{n+1}}{n+1}$. For $t\ge0$ the denominator is at least $1$, so the integrand has at most the absolute value $t^n$.
+
+  *Step 3.* For $-1<x<0$ we have $|r_n(x)|\le\frac{|x|^{n+1}}{(n+1)(1+x)}$. For $x\le t\le0$ the denominator is at least $1+x>0$, and the integral of $|t|^n$ over $[x,0]$ is $\frac{|x|^{n+1}}{n+1}$.
+
+  *Step 4.* The theorem holds. In both cases $r_n(x)\to0$ for $n\to\infty$. For $x=-1$ the series is $-\sum\frac1n$, which diverges by [[ana.series.harmonic]]. For $|x|>1$ the terms $\frac{|x|^n}n$ do not tend to $0$. $\blacksquare$
+
+  *Remarks*
+
+  At $x=1$ the error after $n$ terms is at most $\frac1{n+1}$, and it is at least half of this, since $\frac1{1+t}\ge\frac12$ for $0\le t\le1$. So the series is a slow way to compute $\ln2$. If one knows the formula only for $0\le x<1$, the theorem of Abel [[ana.series.abel]] gives it for $x=1$ as well.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.series.logarithm
+requires:
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: The logarithm is an antiderivative of its derivative.
+- atom: ana.series.harmonic
+  capability: apply
+  reason: Exclude the left end of the interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The error is an integral
+  output: For $x>-1$ the difference $r_n(x)$ of $\ln(1+x)$ and the sum of the first $n$ terms is $\int_0^x\frac{(-t)^n}{1+t}\,dt$.
+- id: s2
+  title: To the right of zero
+  output: For $0\le x\le1$ we have $|r_n(x)|\le\frac{x^{n+1}}{n+1}$.
+  after:
+  - s1
+- id: s3
+  title: To the left of zero
+  output: For $-1<x<0$ we have $|r_n(x)|\le\frac{|x|^{n+1}}{(n+1)(1+x)}$.
+  after:
+  - s1
+- id: s4
+  title: Conclusion
+  output: The theorem holds.
+  after:
+  - s2
+  - s3

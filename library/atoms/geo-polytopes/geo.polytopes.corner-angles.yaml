@@ -1,0 +1,18 @@
+id: geo.polytopes.corner-angles
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: The angles at a corner
+gist: The flat angles that meet at a corner of a convex solid leave a gap when they are laid out in the plane.
+body: |-
+  Let $v$ be a vertex of a polytope $P$ of dimension $3$. For each facet $F$ with $v\in F$ let $\alpha_F$ be the angle of the polygon $F$ at $v$. Then
+  $$\sum_F\alpha_F<2\pi.$$
+  For example, three squares can meet at a corner of a convex solid, and four cannot.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know the vertices and facets of a polytope.

@@ -1,0 +1,27 @@
+id: ana.near.own-circle
+kind: statement
+cluster: ana-near
+status: draft
+title: A circle measured with its own ruler
+gist: Measured with the norm itself, the unit circle of a norm on the plane has a length between six and eight.
+body: |-
+  Let $\|\cdot\|$ be a norm on $\mathbb R^2$, let $B$ be its unit ball and $S=\{v:\|v\|=1\}$ its unit circle. Let $p_1,\ldots,p_n$ be points of $S$, listed in the order in which one meets them on one walk around the origin. The closed polygon through these points has the length $\|p_2-p_1\|+\|p_3-p_2\|+\cdots+\|p_1-p_n\|$, measured with the same norm. Let $\ell$ be the least upper bound of these lengths for all such lists. It is the length of $S$ in its own norm.
+
+  (a) (Gołąb 1932) $6\le\ell\le8$.
+
+  (b) If $B$ is a convex polygon, $\ell$ is the sum of the lengths of its sides.
+
+  (c) If $B$ is a parallelogram, $\ell=8$. If $u,v$ is a basis of $\mathbb R^2$ and $B$ is the hexagon with the corners $\pm u,\pm v,\pm(v-u)$, then $\ell=6$.
+
+  For the usual length $\ell=2\pi$. So the number that takes the place of $\pi$ for a norm on the plane is $\frac\ell2$, and it lies between $3$ and $4$.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: Know what a norm and its unit ball are.
+- atom: ana.near.unit-ball
+  capability: read
+  reason: Know which sets are the unit ball of a norm.

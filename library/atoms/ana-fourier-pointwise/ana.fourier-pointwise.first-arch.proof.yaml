@@ -1,0 +1,79 @@
+id: ana.fourier-pointwise.first-arch.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: The first peak is a sum of strips under the arch
+gist: At its first peak the sum of sines is the area of strips that lie under the arch, and behind the first peak the
+  kernel of the partial sums keeps it lower.
+body: |-
+  *The idea*
+
+  Up to its first peak, at $x=\frac1{2(n+1)}$, the sum grows. There its terms are the areas of $n+1$ strips of equal width under the curve $\frac{\sin u}u$ on $[0,\pi]$. The curve falls, so the strips lie under it. Farther to the right the integral of the kernel gives a bound that falls like a straight line.
+
+  *The argument*
+
+  *Step 1.* The function $g(u)=\frac{\sin u}u$, $g(0)=1$, is strictly decreasing on $[0,\pi]$. For $0<u<\pi$ the numerator of $g'(u)=\frac{u\cos u-\sin u}{u^2}$ is negative, since it is $0$ at $u=0$ and has the derivative $-u\sin u<0$.
+
+  *Step 2.* With $x_n=\frac1{2(n+1)}$ we have $s_n(x_n)<S$, and $s_n(x_n)\to S$ for $n\to\infty$. Let $d=\frac\pi{n+1}$. Then
+  $$s_n(x_n)=\sum_{k=1}^n\frac{\sin kd}k=\sum_{k=1}^{n+1}d\,g(kd),$$
+  because the term for $k=n+1$ is $0$. By Step 1 $d\,g(kd)$ is less than the integral of $g$ from $(k-1)d$ to $kd$. Adding over $k$ gives $s_n(x_n)<S$. The sums on the right side are Riemann sums of the continuous function $g$ on $[0,\pi]$, so they tend to $S$.
+
+  *Step 3.* For $0\le x\le x_n$ we have $0\le s_n(x)\le s_n(x_n)$. For $0<x<x_n$
+  $$s_n'(x)=2\pi\sum_{k=1}^n\cos2\pi kx=2\pi\,\frac{\sin(n\pi x)\cos((n+1)\pi x)}{\sin\pi x}>0,$$
+  since $n\pi x$ and $(n+1)\pi x$ lie between $0$ and $\frac\pi2$. The formula for the sum follows if one multiplies by $\sin\pi x$ and uses $2\sin\pi x\cos2\pi kx=\sin(2k+1)\pi x-\sin(2k-1)\pi x$.
+
+  *Step 4.* For $x_n\le x\le\frac12$ we have $s_n(x)<S$. Let $N=2n+1$, and let $D_n(t)=1+2\sum_{k=1}^n\cos2\pi kt$ be the kernel in [[ana.fourier-pointwise.kernel]]. Integrating from $0$ to $x$ gives $s_n(x)=\pi\int_0^xD_n(t)\,dt-\pi x$. By (c) there the integral is at most $J=\int_0^{1/N}D_n(t)\,dt$. By (a) there and with $u=N\pi t$
+  $$\pi J=\int_0^\pi\frac{\sin u}{N\sin\frac uN}\,du.$$
+  For $0<v\le\frac\pi3$ we have $v-\sin v\le\frac{v^3}6$ and $\sin v\ge\frac{2v}\pi$, so $\frac1{\sin v}-\frac1v=\frac{v-\sin v}{v\sin v}\le\frac{\pi v}{12}$. Use this for $v=\frac uN$, where $N\ge3$:
+  $$\pi J-S=\int_0^\pi\sin u\cdot\frac1N\Bigl(\frac1{\sin\frac uN}-\frac Nu\Bigr)du\le\frac\pi{12N^2}\int_0^\pi u\sin u\,du=\frac{\pi^2}{12N^2}.$$
+  Since $\pi(n+1)<6(2n+1)^2$, this is less than $\frac\pi{2(n+1)}=\pi x_n$. So $s_n(x)\le\pi J-\pi x_n<S$.
+
+  *Step 5.* Part (c) holds. The series of the sine gives $S=\sum_{j\ge0}(-1)^j\frac{\pi^{2j+1}}{(2j+1)\,(2j+1)!}$, where we may integrate term by term because the series converges uniformly on $[0,\pi]$. The terms are $3.14159\ldots$, $1.72257\ldots$, $0.51003\ldots$, $0.08561\ldots$, $0.00912\ldots$, $0.00067\ldots$, and from the first one on they decrease. So $S$ lies between the sum of the first six and the sum of the first five terms with their signs, that is, between $1.8518$ and $1.8527$.
+
+  *Step 6.* Parts (a) and (b) hold. For $0\le x\le\frac12$ Steps 2, 3 and 4 give $s_n(x)<S$. From below, $s_n(x)=\pi\int_0^xD_n(t)\,dt-\pi x\ge-\pi x\ge-\frac\pi2$ by (c) of [[ana.fourier-pointwise.kernel]], and $\frac\pi2<1.58<S$. So $|s_n(x)|<S$ on $[0,\frac12]$. As $s_n$ is odd and has the period $1$, this holds for all $x$. Part (b) is in Step 2. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.first-arch
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: apply
+  reason: Bound the integral of the kernel by its first arch.
+- atom: ana.integral.continuous
+  capability: apply
+  reason: Riemann sums of a continuous function tend to its integral.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Integrate the series of the sine term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The curve falls
+  output: The function $g(u)=\frac{\sin u}u$, $g(0)=1$, is strictly decreasing on $[0,\pi]$.
+- id: s2
+  title: Strips under the arch
+  output: With $x_n=\frac1{2(n+1)}$ we have $s_n(x_n)<S$, and $s_n(x_n)\to S$ for $n\to\infty$.
+  after:
+  - s1
+- id: s3
+  title: Up to the first peak
+  output: For $0\le x\le x_n$ we have $0\le s_n(x)\le s_n(x_n)$.
+- id: s4
+  title: Behind the first peak
+  output: For $x_n\le x\le\frac12$ we have $s_n(x)<S$.
+- id: s5
+  title: The number
+  output: Part (c) holds.
+- id: s6
+  title: All places
+  output: Parts (a) and (b) hold.
+  after:
+  - s2
+  - s3
+  - s4
+  - s5

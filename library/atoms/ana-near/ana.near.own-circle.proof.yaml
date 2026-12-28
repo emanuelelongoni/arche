@@ -1,0 +1,112 @@
+id: ana.near.own-circle.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: A hexagon inside and a parallelogram outside
+gist: Every unit circle carries six points with neighbours at distance one, and it fits into a parallelogram whose sides
+  have length two.
+body: |-
+  *The idea*
+
+  If a convex polygon lies in another one, it is not longer, because it arises by cutting off pieces, and every cut is a way straight on in place of a way around. So one needs a polygon around the ball whose length is $8$ and a polygon in it whose length is $6$. Both are given by two well-chosen vectors.
+
+  *The argument*
+
+  All lengths are measured with $\|\cdot\|$. By [[ana.near.finite-dimension]] the norm is continuous for the usual distance and $S$ is compact.
+
+  *Step 1.* If $Q$ and $R$ are convex polygons with inner points and $R\subseteq Q$, the sum of the sides of $R$ is at most that of $Q$. Cut $Q$ along the line through one side of $R$ and keep the part that contains $R$. The part of the boundary of $Q$ that is cut off is a path between two points of the line, and it is replaced by the segment between them. By the triangle inequality the sum of the sides does not grow. After all sides of $R$ have been used, $R$ is left.
+
+  *Step 2.* If $p_1,\ldots,p_n$ is a list as in the definition of $\ell$, and $0$ is an inner point of the convex hull $R$ of these points, then the length of the closed polygon is the sum of the sides of $R$. No $p_i$ is an inner point of $R$, for then it would be an inner point of $B$ and have a norm less than $1$. So all $p_i$ lie on the boundary of $R$, and they contain the corners of $R$. A walk around the origin along the boundary of $R$ meets them in the given order. Points in the middle of a side do not change the sum, since $\|s(b-a)\|=s\|b-a\|$ for $s\ge0$.
+
+  *Step 3.* If $B$ lies in a convex polygon $Q$, then $\ell$ is at most the sum of the sides of $Q$. A new point in the list does not make the closed polygon shorter, by the triangle inequality. So we may add points until the list contains $w,-w,w',-w'$ for two independent vectors $w,w'\in S$. Then $0$ is an inner point of the convex hull $R$. Since $R\subseteq B\subseteq Q$, Steps 2 and 1 give the bound.
+
+  *Step 4.* Part (b) holds. Let $B$ be a convex polygon. Step 3 with $Q=B$ gives one inequality. The list of all corners of $B$ gives the other one.
+
+  *Step 5.* We have $\ell\le8$. The function $\det(u,v)$ has a largest value $\Delta$ for $u,v\in S$, and $\Delta>0$. Let it be attained at $u,v$. Every $x\in B$ is $su+tv$ with $s=\frac{\det(x,v)}\Delta$ and $t=\frac{\det(u,x)}\Delta$, so $|s|,|t|\le1$. So $B$ lies in the parallelogram with the corners $\pm u\pm v$. Its sides are $\pm2u$ and $\pm2v$, and each has the length $2$. Now use Step 3.
+
+  *Step 6.* We have $\ell\ge6$. Let $u\in S$, and let $x$ run along $S$ from $u$ to $-u$ on one side of the line through $u$ and $-u$. Then $\|x-u\|$ changes continuously from $0$ to $2$. So there is a place $v$ with $\|v-u\|=1$. It is neither $u$ nor $-u$, so $u$ and $v$ are independent. The points
+  $$u,\quad v,\quad v-u,\quad-u,\quad-v,\quad u-v$$
+  all lie on $S$, and they come in this order around the origin, since $v-u$ lies between $v$ and $-u$. The differences of neighbours are $v-u$, $-u$, $-v$ and their negatives. So the closed polygon has the length $6$.
+
+  *Step 7.* Part (c) holds. If $B$ is a parallelogram, it has corners $\pm a,\pm b$, since $B=-B$. The points $\frac{a+b}2$ and $\frac{a-b}2$ lie on sides of $B$, so $\|a+b\|=\|a-b\|=2$. The four sides are $\pm(a-b)$ and $\pm(a+b)$, and with (b) we get $\ell=8$. The six points $\pm u,\pm v,\pm(v-u)$ are the images of the corners of a regular hexagon under an invertible linear map. So they are the corners of a convex hexagon, and by [[ana.near.unit-ball]] it is the unit ball of a norm. Its sides are $\pm u,\pm v,\pm(v-u)$ again, as computed in Step 6, and all six have the length $1$. $\blacksquare$
+
+  *Remarks*
+
+  Only the parallelogram and the hexagon in (c) reach the two bounds. This is not needed here and not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.near.own-circle
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The two unit vectors with the largest determinant span a parallelogram that contains the ball.
+  distance: 2
+  span:
+  - s5
+requires:
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: The unit circle of a norm on the plane is compact.
+- atom: ana.near.unit-ball
+  capability: apply
+  reason: A symmetric convex hexagon is the unit ball of a norm.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a point of the circle at distance one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A polygon inside is not longer
+  output: If $Q$ and $R$ are convex polygons with inner points and $R\subseteq Q$, the sum of the sides of $R$ is at
+    most that of $Q$.
+- id: s2
+  title: The hull of the points
+  output: If $p_1,\ldots,p_n$ is a list as in the definition of $\ell$, and $0$ is an inner point of the convex hull
+    $R$ of these points, then the length of the closed polygon is the sum of the sides of $R$.
+- id: s3
+  title: A polygon around the ball
+  output: If $B$ lies in a convex polygon $Q$, then $\ell$ is at most the sum of the sides of $Q$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Balls that are polygons
+  output: Part (b) holds.
+  after:
+  - s3
+- id: s5
+  title: The parallelogram
+  output: We have $\ell\le8$.
+  after:
+  - s3
+- id: s6
+  title: The hexagon
+  output: We have $\ell\ge6$.
+- id: s7
+  title: Both bounds are reached
+  output: Part (c) holds.
+  after:
+  - s4
+  - s6
+hypotheses:
+- hypothesis: $\|v+w\|\le\|v\|+\|w\|$ for all $v,w$
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: $\|tv\|=|t|\,\|v\|$ for all $t$ and $v$
+  used_in:
+  - s2
+  - s3
+  - s5
+  - s6
+  - s7

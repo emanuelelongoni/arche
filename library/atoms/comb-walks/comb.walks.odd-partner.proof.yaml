@@ -1,0 +1,40 @@
+id: comb.walks.odd-partner.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: Count only what can be reached
+gist: The part of the graph that can be reached from the odd vertex is a graph of its own, and there the odd vertices
+  come in even number.
+body: |-
+  *The idea*
+
+  The number of odd vertices of a graph is even. Apply this not to the whole graph but to the part that can be reached from $x$.
+
+  *The argument*
+
+  Let $C$ be the set of all vertices that can be reached from $x$ along edges, together with $x$, and let $H$ be the graph with these vertices and all edges of $G$ between them. If $y\in C$, every edge at $y$ leads to a vertex of $C$. So $y$ has the same degree in $H$ as in $G$. By [[comb.count.handshake]] the number of vertices of odd degree in $H$ is even. One of them is $x$. So there is another one, $z$. A shortest walk from $x$ to $z$ does not meet a vertex twice, so it is a path. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not say which odd vertex one reaches. If there are exactly two, there is no choice.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: comb.walks.odd-partner
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: One odd vertex is known, and an even number of them must exist, so there is a second one.
+  distance: 2
+  span: whole
+requires:
+- atom: comb.count.handshake
+  capability: apply
+  reason: The number of vertices of odd degree in the reachable part is even.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks

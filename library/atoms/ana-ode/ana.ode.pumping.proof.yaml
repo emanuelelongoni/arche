@@ -1,0 +1,90 @@
+id: ana.ode.pumping.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: Look once in each period
+gist: The matrix of one period decides, and it is a small change of a turn; for half a turn a small change makes one
+  of its eigenvalues larger than one.
+body: |-
+  *The idea*
+
+  Look at the swing only at the times $0,T,2T,\ldots$ From each look to the next the state is moved by one and the same matrix with determinant $1$. If $q$ is nearly $1$, this matrix is nearly a turn by the angle $T$. A turn that is neither the identity nor a half turn has two eigenvalues that are not real, and a small change cannot take them off the unit circle. For $T=\pi$ both eigenvalues are $-1$, and a small change can pull them apart along the real line.
+
+  *The argument*
+
+  Write the equation as $z'=A(t)z$ for $z=(x,x')$, with $A(t)=\begin{pmatrix}0&1\\-q(t)&0\end{pmatrix}$, and let $q$ have the period $T$. By [[ana.contract.continuation]], used forwards and backwards in time, there is a matrix $X(t)$ for all real $t$ with $X'=AX$ and $X(0)=1$. The solutions are the functions $X(t)v$.
+
+  *Step 1.* We have $\det X(t)=1$ and $X(t+kT)=X(t)X(T)^k$ for all $t$ and all integers $k$. If $x,y$ are the first entries of the two columns, $\det X=xy'-x'y$ has the derivative $xy''-x''y=-qxy+qxy=0$, and it is $1$ at $0$. Both $X(t+T)$ and $X(t)X(T)$ satisfy $Y'=AY$, and they agree at $t=0$. So they are equal. Repeat this, and for negative $k$ solve for $X(t)$.
+
+  *Step 2.* If $\tau$ is the trace of $X(T)$ and $|\tau|<2$, then all solutions are bounded on $\mathbb R$, together with their derivatives. The characteristic polynomial $\lambda^2-\tau\lambda+1$ has two different roots, which are conjugate to each other and have the product $1$. So both have the absolute value $1$, and $X(T)$ is diagonalisable over $\mathbb C$. So the entries of all powers $X(T)^k$, $k\in\mathbb Z$, have a common bound. As $X$ is bounded on $[0,T]$, Step 1 gives a bound for $X$ on $\mathbb R$.
+
+  *Step 3.* Part (a) holds. For $q=1$ we have $X(T)=\begin{pmatrix}\cos T&\sin T\\-\sin T&\cos T\end{pmatrix}$ with the trace $2\cos T$, and $|2\cos T|<2$. If $|q-1|\le\delta$, the matrix $A$ differs from the one for $q=1$ by at most $\delta$ in norm. By [[ana.contract.changed-law]] (b) the trace of $X(T)$ is as close to $2\cos T$ as we like if $\delta$ is small. So $|\tau|<2$ for a suitable $\delta$, and Step 2 applies.
+
+  *Step 4.* Let $q=1+\varepsilon\cos2t$, $|\varepsilon|\le1$ and $T=\pi$; then $X(\pi)=-(1+\varepsilon S)$ with a matrix $S$ that depends on $\varepsilon$ and tends to $M=-\frac\pi4\begin{pmatrix}0&1\\1&0\end{pmatrix}$ for $\varepsilon\to0$. Let $R(t)=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}$ be the matrix for $\varepsilon=0$, and write $X(t)=R(t)Y(t)$. As $R'=A_0R$, where $A_0$ is $A$ for $\varepsilon=0$, we get
+  $$Y'=\varepsilon\cos2t\;N(t)\,Y,\qquad N=R^{-1}\begin{pmatrix}0&0\\-1&0\end{pmatrix}R=\begin{pmatrix}\sin t\cos t&\sin^2t\\-\cos^2t&-\sin t\cos t\end{pmatrix}.$$
+  The matrix $R$ is orthogonal, so $\|N\|=1$. By [[ana.contract.changed-law]] (b), used with the matrix $0$ in place of $A$ there, $\|Y(t)-1\|\le|\varepsilon|\pi e^\pi$ for $0\le t\le\pi$. Hence
+  $$Y(\pi)=1+\varepsilon\int_0^\pi\cos2t\;N(t)\,dt+\varepsilon\int_0^\pi\cos2t\;N(t)\bigl(Y(t)-1\bigr)dt,$$
+  and the last integral tends to $0$ for $\varepsilon\to0$. The first integral is $M$. For $\int_0^\pi\cos2t\sin t\cos t\,dt=\frac14\int_0^\pi\sin4t\,dt=0$. And $\int_0^\pi\cos2t\sin^2t\,dt=\frac12\int_0^\pi(\cos2t-\cos^22t)\,dt=-\frac\pi4$, and $-\int_0^\pi\cos2t\cos^2t\,dt=-\frac12\int_0^\pi(\cos2t+\cos^22t)\,dt=-\frac\pi4$. Finally $R(\pi)=-1$.
+
+  *Step 5.* For small $\varepsilon\ne0$ the matrix $X(\pi)$ has a real eigenvalue $\mu$ with $|\mu|>1$. By Step 1 $\det(1+\varepsilon S)=1$. For a matrix of size two $\det(1+\varepsilon S)=1+\varepsilon\operatorname{tr}S+\varepsilon^2\det S$. So $\varepsilon\operatorname{tr}S=-\varepsilon^2\det S$, and the trace of $1+\varepsilon S$ is $2-\varepsilon^2\det S$. For $\varepsilon\to0$ we have $\det S\to\det M=-\frac{\pi^2}{16}<0$. So the trace is larger than $2$ for all small $\varepsilon\ne0$. Then $1+\varepsilon S$ has two different positive eigenvalues with the product $1$, and one of them is larger than $1$.
+
+  *Step 6.* Part (b) holds. Let $X(\pi)v=\mu v$ with $v\ne0$, and let $(x,x')=X(t)v$. By Step 1 its value at $k\pi$ is $\mu^kv$, so $x$ and $x'$ are not both bounded for $t\ge0$. Suppose that $|x|\le K$ for $t\ge0$. As $|q|\le2$, we have $|x''|\le2K$. For each $t\ge0$ there is by [[ana.deriv.mean-value]] a place between $t$ and $t+1$ where $x'$ is $x(t+1)-x(t)$, so at most $2K$ in absolute value. From there to $t$ the derivative changes by at most $2K$. So $|x'|\le4K$, and both would be bounded. So $x$ is not bounded. $\blacksquare$
+
+  *Remarks*
+
+  By Step 5 the trace of $X(\pi)$ is $-2-\frac{\pi^2}{16}\varepsilon^2$ up to an error that is small compared with $\varepsilon^2$. So the larger eigenvalue is about $-(1+\frac\pi4|\varepsilon|)$: in each half swing the height grows by about $\frac\pi4|\varepsilon|$ of itself, if one starts at the right moment.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.ode.pumping
+requires:
+- atom: ana.contract.changed-law
+  capability: apply
+  reason: Compare the matrix of one period with that of the swing that is left alone.
+- atom: ana.contract.continuation
+  capability: apply
+  reason: The solutions of a linear equation exist for all times.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Find a place where the speed is a difference of two places.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: From one period to the next
+  output: We have $\det X(t)=1$ and $X(t+kT)=X(t)X(T)^k$ for all $t$ and all integers $k$.
+- id: s2
+  title: When the trace is small
+  output: If $\tau$ is the trace of $X(T)$ and $|\tau|<2$, then all solutions are bounded on $\mathbb R$, together with
+    their derivatives.
+  after:
+  - s1
+- id: s3
+  title: Most periods do nothing
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: The first change of the half turn
+  output: Let $q=1+\varepsilon\cos2t$, $|\varepsilon|\le1$ and $T=\pi$; then $X(\pi)=-(1+\varepsilon S)$ with a matrix
+    $S$ that depends on $\varepsilon$ and tends to $M=-\frac\pi4\begin{pmatrix}0&1\\1&0\end{pmatrix}$ for $\varepsilon\to0$.
+  after:
+  - s1
+- id: s5
+  title: An eigenvalue beyond one
+  output: For small $\varepsilon\ne0$ the matrix $X(\pi)$ has a real eigenvalue $\mu$ with $|\mu|>1$.
+  after:
+  - s1
+  - s4
+- id: s6
+  title: The swing goes higher
+  output: Part (b) holds.
+  after:
+  - s1
+  - s5

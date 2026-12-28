@@ -1,0 +1,29 @@
+id: ana.ode.pumping
+kind: statement
+cluster: ana-ode
+status: draft
+title: How to pump a swing
+gist: A small change of the law with half the period of the swing makes it go higher and higher, and small changes with
+  most other periods do nothing of the kind.
+body: |-
+  The swing $x''+x=0$ comes back after the time $2\pi$. Let its law change a little with the time, and let the change repeat itself.
+
+  (a) Let $T>0$ not be a multiple of $\pi$. There is $\delta>0$ such that for every continuous $q:\mathbb R\to\mathbb R$ with $q(t+T)=q(t)$ and $|q(t)-1|\le\delta$ for all $t$, every solution of $x''+q(t)x=0$ is bounded on $\mathbb R$, together with $x'$.
+
+  (b) There is $\varepsilon_0>0$ such that for all real $\varepsilon$ with $0<|\varepsilon|<\varepsilon_0$ the equation
+  $$x''+(1+\varepsilon\cos2t)\,x=0$$
+  has a solution that is not bounded for $t\ge0$.
+
+  So a change that may be as small as one likes can work only if its period is a multiple of $\pi$, and with the period $\pi$, half the period of the swing, it does work.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.changed-law
+  capability: read
+  reason: Know how little the state after one period changes with the law.
+relations:
+- relation: uses
+  target: ana.contract.changed-law
+  reason: The matrix of one period depends continuously on the law.

@@ -1,0 +1,20 @@
+id: comb.walks.odd-partner
+kind: statement
+cluster: comb-walks
+status: draft
+title: An odd vertex is never alone
+gist: From each vertex with an odd number of edges one can walk to another such vertex.
+body: Let $G$ be a finite graph, possibly with several edges between two vertices, but without loops. Let $x$ be a vertex
+  of odd degree. Then a path in $G$ leads from $x$ to another vertex of odd degree.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: comb.count.handshake
+  capability: read
+  reason: Know the degree of a vertex and that odd degrees come in even number.
+relations:
+- relation: uses
+  target: comb.count.handshake
+  reason: The lemma is applied to the part of the graph that can be reached.

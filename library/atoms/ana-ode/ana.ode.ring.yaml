@@ -1,0 +1,31 @@
+id: ana.ode.ring
+kind: statement
+cluster: ana-ode
+status: draft
+title: A loaded ring
+gist: On a ring the equation of a loaded string has a solution exactly if the loads cancel, and then the answer is an
+  average over the ring.
+body: |-
+  Let $h:\mathbb R\to\mathbb R$ be continuous with $h(x+1)=h(x)$ for all $x$.
+
+  (a) There is a twice differentiable $u:\mathbb R\to\mathbb R$ with $u(x+1)=u(x)$ and $-u''=h$ if and only if $\int_0^1h(x)\,dx=0$.
+
+  (b) If the integral is $0$, any two such $u$ differ by a constant, and every constant may be added. Exactly one of them has $\int_0^1u(x)\,dx=0$, namely
+  $$u(x)=\int_0^1G(y)\,h(x-y)\,dy,\qquad G(y)=\frac{y^2-y}2+\frac1{12}.$$
+
+  If $u$ is the temperature of a thin ring and $h$ the strength of the heaters along it, with $h<0$ where there are coolers, then $-u''=h$ says that the temperature does not change with time. So a ring that loses nothing to the outside can keep a steady temperature exactly if the coolers take away as much as the heaters give.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-one
+  capability: read
+  reason: Know the derivative of an integral.
+relations:
+- relation: contrasts-with
+  target: ana.ode.boundary
+  reason: A string with fixed ends has an answer for every load.
+- relation: same-idea-as
+  target: ana.ends.alternative
+  reason: There too a shape that needs no load decides which loads have an answer.

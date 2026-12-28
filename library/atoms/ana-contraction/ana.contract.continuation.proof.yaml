@@ -1,0 +1,94 @@
+id: ana.contract.continuation.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: A step whose length depends only on the compact set
+gist: From every state in a compact set the motion goes on for one and the same time, so it cannot end there.
+body: |-
+  *The idea*
+
+  The theorem of Picard and Lindelöf gives a solution for a short time. How short this time is depends on the size of $F$ around the starting point, and on a compact set there is one bound for all points. So as long as the motion is in this set, it can be continued by a step of a fixed length.
+
+  *The argument*
+
+  *Step 1.* Let $K\subseteq U$ be compact and not empty, and let $a\le c<b$; then there is $h>0$ such that for each $s\in[a,c]$ and each $y\in K$ there is a solution on $[s,s+h]$ with the value $y$ at $s$. Here a solution may begin at $s$ in place of $a$. Choose $c'$ with $c<c'<b$. Choose $r>0$ so small that the set $K_r$ of all points with a distance at most $r$ from $K$ lies in $U$. It is compact. So there is $M>0$ with $|F|\le M$ on $[a,c']\times K_r$. The closed ball with the centre $y$ and the radius $r$ lies in $K_r$, and on it $F$ satisfies a Lipschitz condition for $a\le t\le c'$. By [[ana.contract.picard]] there is a solution on $[s,s+h]$ with $h=\min(c'-c,\frac rM)$. This $h$ does not depend on $s$ and $y$.
+
+  *Step 2.* Two solutions $y,z:I\to U$ with $y(a)=z(a)$ are equal. Otherwise let $\sigma$ be the greatest lower bound of all $t\in I$ with $y(t)\ne z(t)$. By continuity $y(\sigma)=z(\sigma)$, and $\sigma$ is not the last point of $I$. Let $B\subseteq U$ be a closed ball around $y(\sigma)$. There is $\delta>0$ such that $y$ and $z$ stay in $B$ for $\sigma\le t\le\sigma+\delta$. By [[ana.contract.dependence]] they agree there. This contradicts the choice of $\sigma$.
+
+  *Step 3.* Part (a) holds. By Step 1 for $K=\{x_0\}$ and $c=a$ there is a solution with the value $x_0$ at $a$. By Step 2 any two of these solutions agree where both are defined. So together they define one solution $x$ on the union $J$ of their intervals, and each of them is a restriction of it. Suppose that $J$ has a last point $c$. By Step 1 for $K=\{x(c)\}$ there is a solution on some $[c,c+h]$ with the value $x(c)$ at $c$. Put it after $x$. At $c$ both one-sided derivatives are $F(c,x(c))$, so this is a solution on $[a,c+h]$, although $J$ is the largest interval. So $J=[a,\omega)$. By the condition on restrictions $\omega$ and $x$ are determined.
+
+  *Step 4.* Part (b) holds. Let $\omega<b$, and suppose that for some compact $K$ there is no such $s$. Then there are times $t_k<\omega$ with $t_k\to\omega$ and $x(t_k)\in K$. Take the number $h$ of Step 1 for $K$ and $c=\omega$, and choose $k$ with $\omega-t_k<h$. There is a solution on $[t_k,t_k+h]$ with the value $x(t_k)$ at $t_k$. Put it after $x$ at the time $t_k$. This gives a solution on $[a,t_k+h]$, which goes beyond $\omega$. This contradicts (a).
+
+  *Step 5.* Part (c) holds. Here $U=\mathbb R^n$, and $F(t,x)=A(t)x+g(t)$ satisfies the condition, where $L$ is the largest value of $\|A(t)\|$ on $[a,c]$. Suppose that $\omega<b$. Let $\Lambda$ and $m$ be the largest values of $\|A(t)\|$ and $|g(t)|$ on $[a,\omega]$. For $a\le t<\omega$
+  $$|x(t)|\le|x_0|+m(\omega-a)+\Lambda\int_a^t|x(s)|\,ds.$$
+  By [[ana.contract.gronwall]] $|x(t)|\le R$ with $R=(|x_0|+m(\omega-a))e^{\Lambda(\omega-a)}$. So $x$ stays in the closed ball with the centre $0$ and the radius $R$. This contradicts (b). $\blacksquare$
+
+  *Remarks*
+
+  For times before $a$ apply the theorem to $t\mapsto x(-t)$, which solves $y'=-F(-t,y)$. That $F$ is bounded on each compact set is not enough to keep $x$ in one of them: for $x'=x^2$ and $x(0)=1$ the solution $\frac1{1-t}$ leaves every ball before the time $1$.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.contract.continuation
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: Find a solution for a short time from each state.
+- atom: ana.contract.dependence
+  capability: apply
+  reason: Two solutions with the same start in one ball agree.
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Bound the solutions of a linear equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One length for a compact set
+  output: Let $K\subseteq U$ be compact and not empty, and let $a\le c<b$; then there is $h>0$ such that for each $s\in[a,c]$
+    and each $y\in K$ there is a solution on $[s,s+h]$ with the value $y$ at $s$.
+- id: s2
+  title: No two futures
+  output: Two solutions $y,z:I\to U$ with $y(a)=z(a)$ are equal.
+- id: s3
+  title: The longest solution
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: It leaves every compact set
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Linear equations
+  output: Part (c) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $U$ is open
+  used_in:
+  - s1
+- hypothesis: $F$ is continuous
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F$ satisfies a Lipschitz condition on each closed ball in $U$, for the times up to $c$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is compact
+  used_in:
+  - s1
+  - s4
+- hypothesis: The equation in (c) is linear
+  used_in:
+  - s5

@@ -251,8 +251,14 @@ export default {
     Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: [], auto: null, long: 850, last: MOVES.two.map((_, i) => i) });
     Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null, rows: FIFTEEN.map((q) => [q.list[0], q.list[0]]) });
     o.old = o.g;
-    o.make = (key) => {
+    o.make = (key, waited = false) => {
       const now = performance.now();
+      // The four moves are words in the group of 24. In the other groups the same words would do something else, so they lead back.
+      // This is settled when the move is pressed and not when its picture comes, for the reader may choose another group meanwhile.
+      if (o.seen === 7 && !waited) {
+        if (o.n !== 4) Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null });
+        o.queue.push(...WORDS[key]);
+      }
       // Presses during a move are made after it, all of them and in their order, and faster the more there are.
       if (o.move) {
         o.waiting.push(key);
@@ -260,11 +266,6 @@ export default {
       }
       o.long = 850 / (1 + o.waiting.length);
       Object.assign(o, { old: o.g, g: times(MOVES[key], o.g), move: MOVES[key], last: MOVES[key], turn: spin(MOVES[key]), t0: now, key });
-      // The four moves are words in the group of 24. In the other groups the same words would do something else, so they lead back.
-      if (o.seen === 7) {
-        if (o.n !== 4) Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null });
-        o.queue.push(...WORDS[key]);
-      }
       const k = KEYS.indexOf(key);
       o.rows = o.rows.map(([, c], i) => [c, times(i === OURS ? MOVES[key] : FIFTEEN[i].by[k], c)]);
     };
@@ -303,7 +304,7 @@ export default {
     const g = o.cv.getContext("2d");
     const ms = performance.now();
     if (o.move && ms - o.t0 > o.long + 50) Object.assign(o, { old: o.g, move: null });
-    if (!o.move && o.waiting.length) o.make(o.waiting.shift());
+    if (!o.move && o.waiting.length) o.make(o.waiting.shift(), true);
     // Whenever a new picture has come up, one move shows what is acted on. After that it waits for the reader.
     const here = Math.round(p);
     if (here !== o.seen && Math.abs(p - here) < 0.06) {

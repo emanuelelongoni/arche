@@ -232,7 +232,7 @@ lemma cut_bound (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
   let Z := ∑ i ∈ Finset.range n, T i
   have l (i) : MemLp (T i) 2 P := lp (h i) b
   have lz : MemLp Z 2 P := by
-    simp only [Z,← Finset.sum_apply]
+    simp only [Z]
     exact memLp_finsetSum' _ (fun i _ => l i)
   have m : (∫ ω, Z ω ∂P) = n*(harmonic b:ℝ) := by
     simp only [Z, Finset.sum_apply]
@@ -254,7 +254,7 @@ lemma cut_bound (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
   have bd : P.real (⋃ i ∈ Finset.range n, bad i) ≤ n*(1/((b:ℝ)+1)) := by
     apply (measureReal_biUnion_finset_le _ _).trans
     have e (i) := t i (b+1) (by omega)
-    simp [bad,e]
+    simp only [bad,e,Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one,le_refl]
   refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add bd err))
   intro ω hw
   by_cases he : ω ∈ ⋃ i ∈ Finset.range n, bad i
@@ -267,4 +267,69 @@ lemma cut_bound (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
     intro i hi'
     have k : ¬ b+1 ≤ X i ω := fun w => he (mem_iUnion₂.mpr ⟨i,hi',w⟩)
     simp only [T,Function.comp_apply,cap,min_eq_left (show X i ω ≤ b by omega)]
-  simpa only [mem_setOf_eq,e] using hw
+  simpa only [mem_ofPred_eq,e] using hw
+
+lemma harmonic_ratio :
+    Tendsto (fun n : ℕ => (harmonic ⌊(n:ℝ)*log n⌋₊ : ℝ) / log n) atTop (𝓝 1) := by
+  have l := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  have q := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp l
+  have u := (tendsto_inv_atTop_zero.comp l).add (tendsto_const_nhds (x := (1:ℝ)) |>.add q)
+  rw [add_zero,zero_add] at u
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds u ?_ ?_
+  · filter_upwards [l.eventually_ge_atTop 1,eventually_gt_atTop 0] with n hn hn0
+    change 1 ≤ log n at hn
+    rw [le_div_iff₀ (by linarith : 0 < log n),one_mul]
+    exact (log_le_log (by positivity : 0 < (n:ℝ))
+      (le_mul_of_one_le_right (Nat.cast_nonneg n) hn)).trans
+        (log_le_harmonic_floor _ (by positivity))
+  · filter_upwards [l.eventually_ge_atTop 1,eventually_ge_atTop 1] with n hn hn'
+    change 1 ≤ log n at hn
+    have np : (1:ℝ) ≤ n := by exact_mod_cast hn'
+    have hp : 0 < log n := by linarith
+    apply le_trans (div_le_div_of_nonneg_right
+      (harmonic_floor_le_one_add_log _ (one_le_mul_of_one_le_of_one_le np hn)) hp.le)
+    change (1+log ((n:ℝ)*log n))/log n ≤ (log n)⁻¹ + (1+log (log n)/log n)
+    rw [Real.log_mul (by linarith) hp.ne']
+    field_simp
+    linarith
+
+theorem friends_log (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
+    (hi : iIndepFun X P) :
+    TendstoInMeasure P (fun n ω => A X n ω / log n) atTop (fun _ => (1:ℝ)) ∧
+    (∀ᵐ ω ∂P, ∃ᶠ n : ℕ in atTop, 100 * log n < A X n ω) := by
+  refine ⟨tendstoInMeasure_iff_measureReal_norm.mpr fun ε he => ?_,spikes h t hi⟩
+  let δ := ε/2
+  have hd : 0 < δ := by unfold δ; positivity
+  have l := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  have u := (tendsto_inv_atTop_zero.comp l).const_mul (1 + 2/δ^2)
+  rw [mul_zero] at u
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds u
+    (.of_forall fun _ => measureReal_nonneg) ?_
+  filter_upwards [l.eventually_gt_atTop 0,eventually_gt_atTop 0,
+    harmonic_ratio.eventually (Metric.ball_mem_nhds _ hd)] with n hl hn e
+  change 0 < log n at hl
+  let b := ⌊(n:ℝ)*log n⌋₊
+  have hb : (b:ℝ) ≤ n*log n := Nat.floor_le (by positivity)
+  have hb' : (n:ℝ)*log n < b+1 := Nat.lt_floor_add_one _
+  have ee : |(harmonic b:ℝ)/log n - 1| < δ := by
+    rwa [← Real.dist_eq]
+  apply le_trans _ (show (n:ℝ)*(1/((b:ℝ)+1)) + n*(2*b)/(δ*(n*log n))^2 ≤
+      (1+2/δ^2)*(log n)⁻¹ from ?_)
+  · apply le_trans _ (cut_bound h t hi n b (by positivity : 0 < δ*(n*log n)))
+    refine measureReal_mono ?_
+    intro ω hw
+    change ε ≤ ‖A X n ω / log n - 1‖ at hw
+    rw [Real.norm_eq_abs] at hw
+    have a := abs_sub_le (A X n ω / log n) ((harmonic b:ℝ)/log n) 1
+    have k : δ ≤ |A X n ω / log n - (harmonic b:ℝ)/log n| := by unfold δ at *; linarith
+    unfold A avg at k
+    rw [div_div,show (harmonic b:ℝ)/log n = n*(harmonic b:ℝ)/(n*log n) by
+      field_simp,← sub_div,abs_div,abs_of_pos (by positivity : 0 < n*log n),
+      le_div_iff₀ (by positivity)] at k
+    exact k
+  · rw [add_mul,one_mul]
+    apply add_le_add
+    · field_simp;linarith
+    · field_simp;linarith
+
+end Arche.Lessons.Astra.ClaimsAveragesSettle1.Friends

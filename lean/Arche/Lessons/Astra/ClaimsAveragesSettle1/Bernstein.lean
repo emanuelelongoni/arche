@@ -15,10 +15,13 @@ lemma step (n : ℕ) (x : ℝ) (g : ℕ → ℝ) :
   unfold expect
   simp_rw [mul_add]
   rw [sum_add_distrib]
-  rw [sum_range_succ' _ (n+1), sum_range_succ _ n, sum_range_succ _ n]
+  rw [sum_range_succ' _ (n+1)]
+  conv_rhs => lhs; rw [sum_range_succ']
   simp only [Nat.choose_succ_succ, Nat.cast_add, Nat.choose_zero_right, Nat.cast_one,
-    pow_zero, tsub_zero, Nat.add_sub_add_right, Nat.choose_self, tsub_self]
+    pow_zero, tsub_zero, Nat.add_sub_add_right]
   simp_rw [add_mul, sum_add_distrib]
+  conv_lhs => lhs; rhs; rw [sum_range_succ]
+  simp only [Nat.choose_eq_zero_of_lt (Nat.lt_succ_self n), Nat.cast_zero, zero_mul, add_zero]
   have e : (∑ i ∈ Finset.range n, (n.choose (i+1):ℝ) * x^(i+1) * (1-x)^(n-i) * g (i+1)) =
       ∑ i ∈ Finset.range n, (n.choose (i+1):ℝ) * x^(i+1) * (1-x)^(n-(i+1)) * ((1-x)*g (i+1)) := by
     apply Finset.sum_congr rfl
@@ -27,8 +30,8 @@ lemma step (n : ℕ) (x : ℝ) (g : ℕ → ℝ) :
     rw [show n-i=n-(i+1)+1 by omega,pow_succ]
     ring
   simp_rw [pow_succ, mul_assoc] at *
-  try rw [e]
-  ring
+  rw [e]
+  simp only [mul_comm,mul_left_comm,mul_assoc,add_comm,add_left_comm,add_assoc]
 
 lemma mono (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) {g h : ℕ → ℝ}
     (le : ∀ k ≤ n, g k ≤ h k) : expect n x g ≤ expect n x h := by

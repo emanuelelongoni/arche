@@ -79,7 +79,7 @@ lemma add_column (S : Finset (Wish G)) (P : C → Finset Bool) (a : G ⊕ C) :
   | inr c =>
     have eq : S.filter (fun w => w ∈ cards c) = S ∩ cards c := by ext; simp
     simp only [guest, extra, sum_boole, eq, columns]
-    simp
+    simp [apply_ite Finset.card]
 
 lemma add_numbers (S : Finset (Wish G)) (P : C → Finset Bool) :
     total cards order S P = number order (columns cards S P) := by
@@ -92,12 +92,62 @@ lemma add_numbers (S : Finset (Wish G)) (P : C → Finset Bool) :
   rw [← add_column, add_mul, sum_mul, sum_mul]
   simp_rw [sum_mul]
 
+omit [DecidableEq C] [Fintype C] in
 lemma no_carry (small : ∀ c, (cards c).card ≤ 3)
     (S : Finset (Wish G)) (P : C → Finset Bool) (a : G ⊕ C) :
     columns cards S P a ≤ 5 := by
   cases a with
-  | inl g => unfold columns; split_ifs <;> decide
+  | inl g => simp only [columns]; split_ifs <;> decide
   | inr c =>
     have hc := (card_le_card (inter_subset_right (s₁ := S) (s₂ := cards c))).trans (small c)
     have hp : (P c).card ≤ 2 := by simpa using card_le_univ (P c)
     exact Nat.add_le_add hc hp
+
+lemma fill {j : ℕ} (lo : 0 < j) (hi : j ≤ 3) :
+    ∃ p : Finset Bool, j + p.card = 3 := by
+  interval_cases j
+  · exact ⟨{true, false}, by decide⟩
+  · exact ⟨{true}, by decide⟩
+  · exact ⟨∅, by decide⟩
+
+/-- For any assignment of decimal places, the constructed sum problem has
+a solution precisely when the cards have a satisfying invitation. -/
+theorem sums_that_think [Fintype G] (small : ∀ c, (cards c).card ≤ 3) :
+    (∃ S P, total cards order S P = number order target) ↔ ∃ f, happy cards f := by
+  have match_digits (S : Finset (Wish G)) (P : C → Finset Bool) :
+      total cards order S P = number order target ↔
+        ∀ a, columns cards S P a = target a := by
+    rw [add_numbers]
+    exact places order (fun a => lt_of_le_of_lt (no_carry cards small S P a) (by decide))
+      (fun a => by cases a <;> norm_num [target])
+  constructor
+  · rintro ⟨S, P, he⟩
+    have eq := (match_digits S P).mp he
+    refine ⟨fun g => decide ((g, true) ∈ S), fun c => ?_⟩
+    have hcard := eq (.inr c)
+    simp only [columns, target] at hcard
+    have hp : (P c).card ≤ 2 := by simpa using card_le_univ (P c)
+    have pos : 0 < (S ∩ cards c).card := by omega
+    obtain ⟨⟨g, b⟩, h⟩ := card_pos.mp pos
+    obtain ⟨hs, hc⟩ := mem_inter.mp h
+    refine ⟨(g, b), hc, ?_⟩
+    have guest_eq := eq (.inl g)
+    cases b
+    · by_cases hh : (g, true) ∈ S
+      · simp [columns, target, hs, hh] at guest_eq
+      · simp [hh]
+    · simp [hs]
+  · rintro ⟨f, hf⟩
+    let S : Finset (Wish G) := univ.filter (fun w => f w.1 = w.2)
+    have choice (c : C) : ∃ p : Finset Bool, (S ∩ cards c).card + p.card = 3 := by
+      obtain ⟨w, hw, h⟩ := hf c
+      apply fill
+      · exact card_pos.mpr ⟨w, mem_inter.mpr ⟨by simp [S, h], hw⟩⟩
+      · exact (card_le_card inter_subset_right).trans (small c)
+    choose P hp using choice
+    refine ⟨S, P, (match_digits S P).mpr ?_⟩
+    rintro (g|c)
+    · cases h : f g <;> simp [columns, target, S, h]
+    · exact hp c
+
+end Arche.Lessons.Astra.ClaimsHard1.Digits

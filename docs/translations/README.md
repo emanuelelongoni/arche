@@ -34,6 +34,10 @@ A warning may be right: "row" in "fifteen heads in a row" is not the row of a ma
 
 [glossary.yaml](glossary.yaml) gives one word for each term, and says where else the word was found. No single source is enough: the printed school glossaries of the State of New York give "negative number" for "irrational number" in Arabic, and "sound" for "volume" in Swahili. "Found" means only that the word stands there beside the English one. `source: none` is the list to put before a teacher first: 5 of 54 words in Italian, 6 in Arabic, 28 in Swahili.
 
+## A second reader
+
+The check can't see a wrong word, so a model from another company reads each piece beside the English, with a few errors planted in its copy to see how far it can be trusted. In the pilot Gemini Helium (High) found both errors planted in the Italian, and over 100 places worth changing that two readings by the translator's model had passed. Its suggestions are not to be copied unread: one of them made a true sentence false ("shrink towards nothing" became "fino a zero").
+
 ## Rules for all languages
 
 - Translate the thought, sentence by sentence, and keep the claim exactly as strong as it is: "need not be" is not "is not".
@@ -47,6 +51,15 @@ A warning may be right: "row" in "fifteen heads in a row" is not the row of a ma
 ## Italian
 
 "Tu". Quotation marks « ». Decimal comma, written `{,}` in formulas. Numero naturale for 0, 1, 2 and so on, numero intero with the negative ones. Cartesio and Eulero, other names as they are.
+
+Traps met in the pilot, most of them English showing through:
+
+- "Exactly if" is "esattamente quando", not "esattamente se". "In terms of" is "in funzione di".
+- "Stretches by the factor s" is "allunga del fattore s". Without the word "fattore" it says that s is added.
+- "Can be undone", of a map, is "si può invertire". "Annullare" means to make zero.
+- "Let S be" is "Sia S" or "Supponi che S sia", not a bare "S sia".
+- Look what each "lo", "ne", "lui" and "tutti" refers to: the gender of the noun often changed with the translation.
+- "Tile" is "tassellare", not "ricoprire".
 
 ## Arabic
 

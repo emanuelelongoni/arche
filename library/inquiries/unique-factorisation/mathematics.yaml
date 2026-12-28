@@ -3,154 +3,247 @@
   place: 'Try indivisible'
   claim: 'Let $W$ be the set of positive integers that leave the remainder $1$ on division by $4$. A number $n > 1$ in $W$ is not a product of two numbers greater than $1$ in $W$ if and only if $n$ is a prime number, or $n = pq$ with primes $p, q$, possibly equal, that leave the remainder $3$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.indivisible_step_four
+    scope: "The full equivalence for every n > 1 with n % 4 = 1, with primes p and q possibly equal."
 - id: prime-in-step-four
   place: 'Try kinds'
   claim: 'Let $W$ be as before and let $p$ be a prime number in $W$. If $a, b, c \in W$ and $ab = pc$, then $p$ divides $a$ or $b$, and the quotient is in $W$. But $9$ divides $21 \cdot 21$ and not $21$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.prime_in_step_four
+    scope: "For a prime p in W and a, b, c in W with ab = pc, p divides a or b with quotient in W. Also 9 times 49 equals 21 times 21 and 9 does not divide 21."
 - id: couples-count
   place: 'Try couples'
   claim: 'Let $k \ge 1$ and let $n$ be a product of $2k$ different primes with the remainder $3$ on division by $4$. Then $n$ has exactly $(2k-1)(2k-3)\cdots3\cdot1$ factorisations, up to order, into irreducible elements of the monoid of positive integers congruent to $1$ modulo $4$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.couples_count
+    scope: "For every set of 2k distinct primes that are 3 mod 4, the number of multisets of irreducible elements of the monoid with that product is the double factorial of 2k-1. Also 3 for k = 2 and 945 for k = 5, the equalities 3*7*11*19 = 21*209 = 33*133 = 57*77, and that the factorisations of this number are exactly these three."
 - id: step-unique
   place: 'The law "When the number of factors is fixed", 1'
   claim: 'Let $m \ge 1$. In the monoid of positive integers congruent to $1$ modulo $m$ factorisation into irreducible elements is unique up to order if and only if $\varphi(m) = 1$, so if and only if $m$ is $1$ or $2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.step_unique
+    scope: "For every m at least 1, uniqueness up to order (equal multisets of irreducibles) holds iff the totient of m is 1, iff m is 1 or 2. Membership in the monoid is stated as positive and equal to 1 in ZMod m."
 - id: step-lengths
   place: 'The law "When the number of factors is fixed", 2; try fixed, try fails'
   claim: 'Let $m \ge 1$. In the monoid of positive integers congruent to $1$ modulo $m$ any two factorisations of the same element into irreducible elements have the same number of factors if and only if $\varphi(m) \le 2$, so if and only if $m \in \{1,2,3,4,6\}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.step_lengths
+    scope: "For every m at least 1, equal length of all factorisations of each element holds iff the totient of m is at most 2, iff m is 1, 2, 3, 4 or 6 (uses Dirichlet from Mathlib). For totient 2: the one other class r, the irreducibles are exactly the primes of class 1 and the products of two primes of class r, and every factorisation has a + b/2 factors. For each unit class u with square not 1: the order k of u is at least 3, primes p, q of classes u and its inverse exist, p^k, q^k, pq are irreducible and (pq)^k = p^k q^k. The second case is the claim three-square-classes."
 - id: three-square-classes
   place: 'Try fails, the second case; try eight'
   claim: 'Let $m \ge 1$ and let $p, q, l$ be primes whose remainders $r, s, t$ modulo $m$ satisfy $r^2 = s^2 = t^2 = 1$, $rs = t$, and $r, s, t \ne 1$ in $\mathbb Z/m$. Then $pql$, $p^2$, $q^2$, $l^2$ are irreducible in the monoid of positive integers congruent to $1$ modulo $m$, and $(pql)^2 = p^2q^2l^2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.three_square_classes
+    scope: "All parts for every m and primes p, q, l with the stated classes in ZMod m: the four elements are irreducible and the identity holds in the monoid. The hypothesis m at least 1 is not needed."
 - id: missing-minus
   place: 'Try minus'
   claim: 'If $1 + X$, $1 + X^3$, $1 + X + X^2$ or $1 + X^2 + X^4$ is a product of two real polynomials without negative coefficients, one of the two is constant. And $(1+X)(1+X^2+X^4) = (1+X+X^2)(1+X^3)$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.missing_minus
+    scope: "The four polynomials admit only factorisations with a constant factor among real polynomials with non-negative coefficients, and the identity holds, both sides being 1+X+...+X^5. Also both factorisations through 1-X+X^2, irreducibility of 1+X, 1+X+X^2 and 1-X+X^2 over the reals, no real zeros of the two quadratics, the divisors of 1+X^3 and of 1+X^2+X^4 up to constants, and that 1-X+X^2 has a negative coefficient."
 - id: splitting-a-row
   place: 'The law "Splitting a row", try why'
   claim: 'Let $n \ge 2$. The unordered pairs $\{A, B\}$ of sets of integers $\ge 0$ for which $(a, b) \mapsto a + b$ is a bijection $A \times B \to \{0, \dots, n-1\}$ are in bijection with the finite sequences $(d_1, \dots, d_k)$, $k \ge 1$, of integers $d_i \ge 2$ with $d_1 \cdots d_k = n$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF1.lean
+    declaration: Arche.Lessons.Claims.UF1.splitting_a_row
+    scope: "For every n at least 2, a bijection between non-empty lists of integers at least 2 with product n and unordered pairs of sets of naturals whose addition is a bijection from A x B onto 0 to n-1. Also the step of try why (the least non-zero d of B divides every element of B, A consists of blocks of length d, the quotients split 0 to n/d - 1 with 1 on the other side, and B = {0} gives A everything), and the lists and counts of the ways for n = 6 (three) and n = 12 (eight)."
 - id: blocks
   place: 'Try why'
   claim: 'Let $n \ge 2$, let $A, B$ be sets of integers $\ge 0$ such that $(a, b) \mapsto a + b$ is a bijection $A \times B \to \{0, \dots, n-1\}$, let $1 \in A$, and let $d$ be the smallest element of $B$ other than $0$. Then $d$ divides $n$ and every element of $B$, and $A$ is a union of blocks $\{kd, kd+1, \dots, kd+d-1\}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.blocks
+    scope: "For all n at least 2 and sets A, B of naturals with the sum bijective onto the numbers below n, 1 in A and d the smallest nonzero element of B: d divides n and every element of B, and A contains the whole block of length d of each of its elements."
 - id: six-does-not-split
   place: 'Try norm'
   claim: 'In $\mathbb Z[\sqrt{-5}]$ the numbers $2$, $3$, $1 + \sqrt{-5}$ and $1 - \sqrt{-5}$ are irreducible, and the units are $1$ and $-1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.six_does_not_split
+    scope: "2, 3, 1+√-5 and 1-√-5 are irreducible in Zsqrtd (-5) and its units are exactly 1 and -1."
 - id: right-shape-is-principal
   place: 'The passage after the piece "lattice"'
   claim: 'A nonzero ideal $L$ of $\mathbb Z[\sqrt{-5}]$ is principal if and only if there is a complex number $\alpha \ne 0$ with $L = \alpha\,\mathbb Z[\sqrt{-5}]$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.right_shape_is_principal
+    scope: "A nonzero ideal of Zsqrtd (-5) is principal iff its image in the complex numbers is α times the image of the whole ring for some nonzero complex α. Also the ideal generated by 2 and 1+√-5 is nonzero, not principal and not of this shape."
 - id: two-shapes
   place: 'The law "Two shapes", try shortest'
   claim: 'Let $s = \sqrt{-5}$ and let $L \ne 0$ be an ideal of $\mathbb Z[s]$. Then there is a complex number $\alpha \ne 0$ with $L = \alpha(\mathbb Z + \mathbb Z s)$ or $L = \alpha(\mathbb Z + \mathbb Z\frac{1+s}2)$, and never both.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.two_shapes
+    scope: "Every nonzero ideal of Zsqrtd (-5), seen in the complex numbers, is α(Z+Zs) or α(Z+Z(1+s)/2) with α nonzero and s = i√5, and no ideal is both."
 - id: five-primes
   place: 'Try primes'
   claim: 'For $p = 3, 7, 23, 29, 41$ the ring $\mathbb Z[\sqrt{-5}]$ has an ideal of index $p$. Such an ideal is principal if and only if $p = a^2 + 5b^2$ with integers $a, b$. This holds for $29$ and $41$ and not for $3, 7, 23$, and $6$, $14$, $46$ are of the form $a^2 + 5b^2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.five_primes
+    scope: "For p = 3, 7, 23, 29, 41 an ideal of index p exists and every such ideal is principal iff p = a²+5b²; this holds for 29 and 41, fails for 3, 7, 23, and 6, 14, 46 are of that form. Also every nonzero non-principal ideal times the ideal (2, 1+√-5) is principal, every prime that is 1 or 9 mod 20 is a²+5b², and twice every prime that is 3 or 7 mod 20 is a²+5b²."
 - id: fermat-twenty-six
   place: 'Try coprime, try sandwich'
   claim: 'If $x, y$ are integers with $x^2 + 2 = y^3$, then $x = \pm5$ and $y = 3$. Here $x$ is odd, and $x + \sqrt{-2}$ and $x - \sqrt{-2}$ have only the common divisors $\pm1$ in $\mathbb Z[\sqrt{-2}]$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.fermat_twenty_six
+    scope: "Integer solutions of x²+2=y³ have x = 5 or -5 and y = 3; also x is odd and the common divisors of x+√-2 and x-√-2 in Zsqrtd (-2) are 1 and -1."
 - id: cube-form
   place: 'The passage before the piece "cubes"'
   claim: 'Let $k \ge 1$ and $x, a, b$ be integers and $u$ a complex number with $u^2 = -k$. If $x + u = (a + bu)^3$, then $b(3a^2 - kb^2) = 1$, so $b = \pm1$ and $3a^2$ is $k + 1$ or $k - 1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.cube_form
+    scope: "For k at least 1, integers x, a, b and complex u with u² = -k, x+u = (a+bu)³ gives b(3a²-kb²) = 1, b = 1 or -1, and 3a² = k+1 or k-1."
 - id: twenty-seven
   place: 'Try traitor'
   claim: 'Let $u = \sqrt{-26}$. In $\mathbb Z[u]$ the numbers $3$, $1 + u$ and $1 - u$ are irreducible, $27 = 3^3 = (1+u)(1-u)$, the only common divisors of $1 + u$ and $1 - u$ are $\pm1$, and neither of them is a cube.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF2.lean
+    declaration: Arche.Lessons.Claims.UF2.twenty_seven
+    scope: "In Zsqrtd (-26): 3, 1+u, 1-u are irreducible, 27 = 3³ = (1+u)(1-u), the common divisors of 1+u and 1-u are 1 and -1, and neither is a cube. Also 3a² is 27 or 25 only for a = ±3, any integer cube root of x+u has a = ±3, x = ±207 and a²+26b² = 35, x = 207 occurs, 207²+26 = 35³ and 1²+26 = 3³."
 - id: nineteen
   place: 'Try nineteen'
   claim: '$18^2 + 19 = 7^3$, there are no integers $a, b$ with $18 + \sqrt{-19} = (a + b\sqrt{-19})^3$, and $\bigl(\frac{3+\sqrt{-19}}2\bigr)^3 = -18 + \sqrt{-19}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.nineteen
+    scope: "All three parts, with sqrt(-19) as the complex number i times the real root of 19."
 - id: seven-common-factor
   place: 'Try common'
   claim: 'Let $w = \sqrt{-7}$ and $R = \mathbb Z[\frac{1+w}2]$. Then $1^2 + 7 = 2^3$, the number $2$ divides $1 + w$ and $1 - w$ in $R$, and $1 + w$ is not a cube in $R$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.sevenCommonFactor
+    scope: "All parts, with R as the subalgebra of the complex numbers generated over the integers by (1+w)/2."
 - id: row-ends
   place: 'Try longest'
   claim: 'For an integer $q \ge 2$ the number $n^2 + n + q$ with $n = q - 1$ is $q^2$, so not a prime number.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.rowEnds
+    scope: "The identity and that the value is not prime, for every natural q at least 2."
 - id: primes-in-a-row
   place: 'The law "Primes in a row", try composite, try straight, try finish'
   claim: 'Let $q \ge 2$ and $\theta = \frac{1+\sqrt{1-4q}}2$. All numbers $n^2 + n + q$ with $0 \le n \le q - 2$ are prime if and only if $\mathbb Z[\theta]$ is a unique factorisation domain. In that case every ideal of $\mathbb Z[\theta]$ is principal.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.primesInARow
+    scope: "The equivalence, that every ideal is then principal, and that the only units of Z[theta] are 1 and -1 (so unique up to units is unique up to order and sign), for every q at least 2; theta is (1 + i sqrt(4q-1))/2 and Z[theta] is the subalgebra of the complex numbers it generates."
 - id: few-are-enough
   place: 'Try seven'
   claim: 'Let $q \ge 2$. If $k^2 + k + q$ is a prime number for all integers $k \ge 0$ with $3(k+1)^2 \le 4q - 1$, then $n^2 + n + q$ is a prime number for all integers $n$ with $0 \le n \le q - 2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.fewAreEnough
+    scope: "The full statement for every q at least 2, and the answer of Try seven: 3*4^2 <= 4q-1, and also having more than three k with 3(k+1)^2 <= 4q-1, hold exactly when q >= 13."
 - id: even-world
   place: 'Try even'
   claim: 'In the monoid consisting of $1$ and all even positive integers the irreducible elements are exactly the numbers $2u$ with $u$ odd and positive. Any two factorisations of an element into irreducible elements have the same number of factors, but $36 = 2 \cdot 18 = 6 \cdot 6$ are two different ones.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.evenWorld
+    scope: "All parts, in the submonoid of the natural numbers made of 1 and the positive even numbers."
 - id: row-of-two-power
   place: 'Try powers'
   claim: 'For $k \ge 1$ there are exactly $2^{k-1}$ unordered pairs $\{A, B\}$ of sets of integers $\ge 0$ for which $(a, b) \mapsto a + b$ is a bijection $A \times B \to \{0, \dots, 2^k - 1\}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.rowOfTwoPower
+    scope: "For every k at least 1: exactly 2^(k-1) unordered pairs of sets of natural numbers, and (A,B) works exactly when for some set S of places below k, A is the numbers with binary ones only in S and B those with ones only at the other places below k. The question in Try powers says A + B without asking that each number arise exactly once; the certificate requires it, and proves that without it {0,1} + {0,1,2} also gives {0,...,3}."
 - id: shapes-minus-six
   place: 'Try six2'
   claim: 'Let $s = \sqrt{-6}$ and let $L \ne 0$ be an ideal of $\mathbb Z[s]$. Then there is a complex number $\alpha \ne 0$ with $L = \alpha(\mathbb Z + \mathbb Z s)$ or $L = \alpha(\mathbb Z + \mathbb Z\frac s2)$, never both, and both occur. The numbers $2$, $5$, $2 + s$ and $2 - s$ are irreducible in $\mathbb Z[s]$, and $10 = 2 \cdot 5 = (2+s)(2-s)$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF3.lean
+    declaration: Arche.Lessons.Claims.UF3.shapesMinusSix
+    scope: "All parts, for every non-zero ideal of the subalgebra of the complex numbers generated by i sqrt(6), the grids being sets of complex numbers; also 2 is associated to neither 2+s nor 2-s, and the ring is not a unique factorisation domain."
 - id: two-and-two
   place: 'Try thirds'
   claim: 'The numbers $2$ and $1 \pm \sqrt{-3}$ are irreducible in $\mathbb Z[\sqrt{-3}]$, and $1 + \sqrt{-3}$ is not $2$ times a unit there. In $\mathbb Z[\frac{1+\sqrt{-3}}2]$ both $1 + \sqrt{-3}$ and $1 - \sqrt{-3}$ are $2$ times a unit, and $2$ is irreducible.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.two_and_two
+    scope: "All parts, with 4 = 2*2 = (1+sqrt-3)(1-sqrt-3). The second ring is Z[omega] with omega^2 = omega - 1, and s = 2 omega - 1 stands for sqrt-3. The sentence that a factor other than +-1 would have value 2 is false as written (2 is a factor of 2 of value 4); proved instead: if two numbers other than +-1 have values with product 4, each value is 2, and a^2+3b^2 is never 2."
 - id: at-most-h-primes
   place: 'Try pigeon, try ratio'
   claim: 'Let $m \ge 1$ and $h = \varphi(m)$. An irreducible element of the monoid of positive integers congruent to $1$ modulo $m$ has at most $h$ prime factors, counted with multiplicity.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.at_most_h_primes
+    scope: "The bound for irreducible elements (prime factors counted by primeFactorsList), and Try pigeon: among h = phi(m) or more numbers in a row coprime to m, some consecutive ones have product 1 mod m. The text says missing primes, which is false for primes dividing m (for m = 4 and the primes 2, 2 no block works, also proved); coprime to m is required instead, which covers all missing primes not dividing m."
 - id: ratio-of-lengths
   place: 'Try ratio'
   claim: 'Let $m \ge 1$ with $h = \varphi(m) \ge 2$. If an element other than $1$ of the monoid of positive integers congruent to $1$ modulo $m$ has factorisations into $k$ and into $l$ irreducible elements, then $k \le \frac h2 l$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.ratio_of_lengths
+    scope: "The claim in full for factorisations given as lists of irreducibles, and that for step 5 the bound 2 is reached: 6, 16, 81 are irreducible there and 6*6*6*6 = 16*81."
 - id: zero-one-ten
   place: 'Try overlap'
   claim: 'Every word over $\{0,1\}$ of length at most $2$ is in at most one way a product of the words $0$, $01$, $10$, and $010 = 0 \cdot 10 = 01 \cdot 0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.zero_one_ten
+    scope: "The claim in full, with words as lists over Fin 2 and a product given as a list of factors."
 - id: read-from-the-end
   place: 'Try backwards'
   claim: 'Every word over $\{0,1\}$ is in at most one way a product of the words $0$, $01$, $11$. For $k \ge 1$ the word $01^{2k-1}$ is such a product that begins with $01$, and $01^{2k}$ is one that begins with $0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.read_from_the_end
+    scope: "The claim in full, with words as lists over Fin 2 and a product given as a list of factors."
 - id: missing-splinter
   place: 'The law "The missing splinter", try splinter, try converse'
   claim: 'Let $M$ be a submonoid of the free monoid on a set. Every element of $M$ is in only one way a product of irreducible elements of $M$ if and only if for all words $u, v, w$ with $u, v, uw, wv \in M$ also $w \in M$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.missing_splinter
+    scope: "The equivalence in full for every submonoid of the free monoid on any type; in only one way includes that a factorisation into irreducible elements exists."
 - id: four-short-words
   place: 'Try enough'
   claim: 'If $C$ is a set of nonempty words of length at most $2$ over $\{0,1\}$ such that every word is in at most one way a product of elements of $C$, then $C$ has at most $4$ elements, and there is such a set with $4$ elements.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/UF4.lean
+    declaration: Arche.Lessons.Claims.UF4.four_short_words
+    scope: "The bound for every such code, and that the four words 00, 01, 10, 11 are such a code with 4 elements, with words as lists over Fin 2."

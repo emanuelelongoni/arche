@@ -395,6 +395,48 @@ lemma S3_not_subgroup : ¬ ∃ L : Subgroup (Equiv.Perm (Fin 3)), (L : Set (Equi
   revert x y
   decide +kernel
 
+lemma a4_central : ∀ x : M16, a ^ 4 * x = x * a ^ 4 := by decide +kernel
+
+lemma M16_comm : ∀ g h : M16, g * h * g⁻¹ * h⁻¹ = 1 ∨ g * h * g⁻¹ * h⁻¹ = a ^ 4 := by
+  decide +kernel
+
+lemma M16_elem : ∀ x : M16, x = 1 ∨ x = b ∨ x = a ^ 4 * b ∨ ∃ m : Fin 8, x ^ (m : ℕ) = a ^ 4 := by
+  decide +kernel
+
+lemma normal_of_a4 (H : Subgroup M16) (h4 : a ^ 4 ∈ H) : H.Normal := by
+  refine ⟨fun n hn g => ?_⟩
+  have c : g * n * g⁻¹ * n⁻¹ ∈ H := by
+    rcases M16_comm g n with e | e <;> rw [e]
+    exacts [one_mem _, h4]
+  simpa [mul_assoc] using mul_mem c hn
+
+lemma without_a4 (H : Subgroup M16) (h4 : a ^ 4 ∉ H) :
+    H = ⊥ ∨ H = zpowers b ∨ H = zpowers (a ^ 4 * b) := by
+  have el : ∀ x ∈ H, x = 1 ∨ x = b ∨ x = a ^ 4 * b := by
+    intro x hx
+    rcases M16_elem x with h | h | h | ⟨m, h⟩
+    exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr h), (h4 (h ▸ pow_mem hx _)).elim]
+  have both : b ∈ H → a ^ 4 * b ∈ H → False := by
+    intro hb hc
+    have e : (a ^ 4 * b) * b⁻¹ = a ^ 4 := by group
+    exact h4 (e ▸ mul_mem hc (inv_mem hb))
+  have gen : ∀ y ∈ H, (∀ x ∈ H, x = 1 ∨ x = y) → H = zpowers y := by
+    intro y hy h
+    refine le_antisymm (fun x hx => ?_) (zpowers_le.2 hy)
+    rcases h x hx with rfl | rfl
+    exacts [one_mem _, mem_zpowers _]
+  by_cases hb : b ∈ H
+  · refine Or.inr (Or.inl (gen b hb fun x hx => ?_))
+    rcases el x hx with h | h | h
+    exacts [Or.inl h, Or.inr h, (both hb (h ▸ hx)).elim]
+  by_cases hc : a ^ 4 * b ∈ H
+  · refine Or.inr (Or.inr (gen _ hc fun x hx => ?_))
+    rcases el x hx with h | h | h
+    exacts [Or.inl h, (hb (h ▸ hx)).elim, Or.inr h]
+  refine Or.inl ((eq_bot_iff_forall H).2 fun x hx => ?_)
+  rcases el x hx with h | h | h
+  exacts [h, (hb (h ▸ hx)).elim, (hc (h ▸ hx)).elim]
+
 /-- x.tech.ask-for-the-converse.15.solution -/
 theorem converse15 :
     (∀ (G : Type*) [Group G], AllNormal G → AllProducts G) ∧
@@ -402,10 +444,19 @@ theorem converse15 :
       AllProducts M16 ∧ ¬ (zpowers b).Normal ∧ Nat.card (Subgroup M16) = 11) ∧
     (∀ (G : Type*) [Group G] [Finite G], Nat.card G < 16 → AllProducts G → AllNormal G) ∧
     (∀ (G : Type*) [Group G], AllProducts G → IsModularLattice (Subgroup G)) ∧
-    (IsModularLattice (Subgroup (Equiv.Perm (Fin 3))) ∧ ¬ AllProducts (Equiv.Perm (Fin 3))) := by
+    (IsModularLattice (Subgroup (Equiv.Perm (Fin 3))) ∧ ¬ AllProducts (Equiv.Perm (Fin 3))) ∧
+    -- the steps of the argument for `M₁₆`
+    ((∀ x : M16, a ^ 4 * x = x * a ^ 4) ∧
+      (∀ g h : M16, g * h * g⁻¹ * h⁻¹ ∈ zpowers (a ^ 4)) ∧
+      (∀ H : Subgroup M16, a ^ 4 ∈ H → H.Normal) ∧
+      (∀ H : Subgroup M16, a ^ 4 ∉ H → H = ⊥ ∨ H = zpowers b ∨ H = zpowers (a ^ 4 * b))) := by
+  have comm : ∀ g h : M16, g * h * g⁻¹ * h⁻¹ ∈ zpowers (a ^ 4) := by
+    intro g h
+    rcases M16_comm g h with e | e <;> rw [e]
+    exacts [one_mem _, mem_zpowers _]
   refine ⟨?_, ⟨?_, by decide +kernel, by decide +kernel, by decide +kernel, M16_allProducts,
-    b_not_normal, M16_count⟩, ?_, fun G _ h => modular_of_allProducts h, S3_modular,
-    fun h => S3_not_subgroup (h _ _)⟩
+    b_not_normal, M16_count⟩, ?_, fun G _ h => modular_of_allProducts h, ⟨S3_modular,
+    fun h => S3_not_subgroup (h _ _)⟩, a4_central, comm, normal_of_a4, without_a4⟩
   · intro G _ h H K
     have := h K
     exact ⟨H ⊔ K, (mul_normal H K).symm ▸ rfl⟩

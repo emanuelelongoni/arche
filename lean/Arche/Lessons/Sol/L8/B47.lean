@@ -497,14 +497,17 @@ theorem orderPQ :
     (∀ p q : ℕ, (p, q) ∈ [(3, 5), (5, 7)] → ∀ (G : Type u) [Group G], Nat.card G = p * q →
       IsCyclic G ∧ ∀ a b : G, a * b = b * a) ∧
     (∀ p q : ℕ, p.Prime → q.Prime → p < q →
-      ((∀ (G : Type) [Group G], Nat.card G = p * q → ∀ a b : G, a * b = b * a) ↔ q % p ≠ 1)) := by
+      ((∀ (G : Type) [Group G], Nat.card G = p * q → ∀ a b : G, a * b = b * a) ↔ q % p ≠ 1)) ∧
+    -- the choices of `t` for the pairs `(3, 7)` and `(5, 11)`
+    ((2 : ZMod 7) ^ 3 = 1 ∧ (2 : ZMod 7) ≠ 1 ∧ (3 : ZMod 11) ^ 5 = 1 ∧ (3 : ZMod 11) ≠ 1) := by
   have dir (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (pq : p < q) (hm : q % p ≠ 1)
       (G : Type u) [Group G] (hG : Nat.card G = p * q) :
       IsCyclic G ∧ ∀ a b : G, a * b = b * a := by
     have : Finite G := Nat.finite_of_card_ne_zero (hG ▸ Nat.mul_ne_zero hp.ne_zero hq.ne_zero)
     have c := cyclic_pq hp hq pq hm G hG
     exact ⟨c, fun a b => (IsCyclic.commGroup (α := G)).mul_comm a b⟩
-  refine ⟨fun p q h => ?_, fun p q h G _ hG => ?_, fun p q hp hq pq => ⟨fun h hm => ?_, fun hm G _ hG => ?_⟩⟩
+  refine ⟨fun p q h => ?_, fun p q h G _ hG => ?_, fun p q hp hq pq => ⟨fun h hm => ?_, fun hm G _ hG => ?_⟩,
+    by decide⟩
   · simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at h
     rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
       exact noncomm_pq (by norm_num) (by norm_num) (by norm_num)
@@ -702,6 +705,10 @@ lemma self_normalising {G : Type*} [Group G] [Finite G] (x : G) (m : ℕ) (hm : 
     exact (mem g).2 (h g ((mem _).1 ((mem_normalizer_iff.1 hg x).1 (mem_zpowers x))))
   exact ⟨lt, nz, fun c => (c _ lt).ne nz.symm⟩
 
+/-- The three-cycle of `A₄` used in 14. -/
+def x3 : alternatingGroup (Fin 4) :=
+  ⟨swap 0 1 * swap 1 2, by rw [Perm.mem_alternatingGroup]; decide⟩
+
 /-- `x.tech.ask-for-the-converse.14.solution` -/
 theorem normaliserCondition :
     (¬ NormalizerCondition (Perm (Fin 3)) ∧ ¬ Group.IsNilpotent (Perm (Fin 3))) ∧
@@ -710,24 +717,28 @@ theorem normaliserCondition :
     (NormalizerCondition (DihedralGroup 4) ∧ Group.IsNilpotent (DihedralGroup 4)) ∧
     (∀ (G : Type u) [Group G] [Finite G], (∀ H : Subgroup G, H < ⊤ → H < normalizer (H : Set G)) →
       Group.IsNilpotent G ∧
-      ∀ (p : ℕ) [Fact p.Prime] (P : Sylow p G), (P : Subgroup G).Normal) := by
+      ∀ (p : ℕ) [Fact p.Prime] (P : Sylow p G), (P : Subgroup G).Normal) ∧
+    -- the two named subgroups are proper and equal to their normalisers
+    (zpowers (swap (0 : Fin 3) 1) < ⊤ ∧
+      normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) = zpowers (swap 0 1)) ∧
+    (x3 ^ 3 = 1 ∧ x3 ≠ 1 ∧ zpowers x3 < ⊤ ∧
+      normalizer (zpowers x3 : Set (alternatingGroup (Fin 4))) = zpowers x3) := by
   have nil (G : Type) [Group G] [Finite G] (n : ¬ NormalizerCondition G) :
       ¬ Group.IsNilpotent G := fun _ => n Group.normalizerCondition_of_isNilpotent
-  have s3 : ¬ NormalizerCondition (Perm (Fin 3)) :=
-    (self_normalising (swap (0 : Fin 3) 1) 2 (orderOf_eq_prime (by decide) (by decide))
-      (by decide) (by decide)).2.2
-  have a4 : ¬ NormalizerCondition (alternatingGroup (Fin 4)) := by
-    let x : alternatingGroup (Fin 4) :=
-      ⟨swap 0 1 * swap 1 2, by rw [Perm.mem_alternatingGroup]; decide⟩
-    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-    exact (self_normalising x 3 (orderOf_eq_prime (by decide) (by decide))
-      (by decide +kernel) (by decide +kernel)).2.2
+  have n3 := self_normalising (swap (0 : Fin 3) 1) 2 (orderOf_eq_prime (by decide) (by decide))
+    (by decide) (by decide)
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have n4 := self_normalising x3 3 (orderOf_eq_prime (by decide +kernel) (by decide +kernel))
+    (by decide +kernel) (by decide +kernel)
+  have s3 := n3.2.2
+  have a4 := n4.2.2
   have d4 : Group.IsNilpotent (DihedralGroup 4) := by
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     exact (IsPGroup.of_card (p := 2) (n := 3) (G := DihedralGroup 4)
       (by rw [DihedralGroup.nat_card]; rfl)).isNilpotent
   refine ⟨⟨s3, nil _ s3⟩, ⟨a4, nil _ a4⟩,
-    ⟨Group.normalizerCondition_of_isNilpotent, d4⟩, fun G _ _ h => ?_⟩
+    ⟨Group.normalizerCondition_of_isNilpotent, d4⟩, fun G _ _ h => ?_, ⟨n3.1, n3.2.1⟩,
+    by decide +kernel, by decide +kernel, n4.1, n4.2.1⟩
   have n : Group.IsNilpotent G := ((Group.isNilpotent_of_finite_tfae (G := G)).out 1 2).2 h
   have t : Group.IsNilpotent G ↔
       ∀ (p : ℕ) (_ : Fact p.Prime) (P : Sylow p G), (P : Subgroup G).Normal :=

@@ -439,6 +439,7 @@ lemma small_abelian (G : Type*) [Group G] [Finite G] (h : Nat.card G < 6) (a b :
 theorem converse05 :
     (∃ H : Subgroup (Perm (Fin 3)), H = zpowers (swap 0 1) ∧ H.index = 3 ∧ ¬ H.Normal) ∧
     ¬ (∀ (G : Type) [Group G] [Finite G] (H : Subgroup G), H.index.Prime → H.Normal) ∧
+    (∀ (G : Type*) [Group G] [Finite G], Nat.card G < 6 → ∀ a b : G, a * b = b * a) ∧
     (∀ (G : Type*) [Group G] [Finite G], Nat.card G < 6 → ∀ H : Subgroup G, H.Normal) ∧
     (∃ H : Subgroup (Multiplicative (ZMod 6)), H.Normal ∧ Nat.card H = 2 ∧ H.index = 3) := by
   have h2 : orderOf (swap 0 1 : Perm (Fin 3)) = 2 := orderOf_eq_prime (by decide) (by decide)
@@ -453,7 +454,8 @@ theorem converse05 :
     rw [mem_zpowers_iff_mem_range_orderOf, h2] at this
     revert this
     decide
-  refine ⟨⟨_, rfl, hidx, hnn⟩, fun h => hnn (h _ _ (by rw [hidx]; exact Nat.prime_three)), ?_, ?_⟩
+  refine ⟨⟨_, rfl, hidx, hnn⟩, fun h => hnn (h _ _ (by rw [hidx]; exact Nat.prime_three)),
+    fun G _ _ h => small_abelian G h, ?_, ?_⟩
   · intro G _ _ h H
     refine ⟨fun n hn g => ?_⟩
     rw [small_abelian G h g n, mul_inv_cancel_right]

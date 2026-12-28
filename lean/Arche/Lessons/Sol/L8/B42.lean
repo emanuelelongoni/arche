@@ -1641,6 +1641,8 @@ theorem abelianise_03 :
       ¬ (closure ({c4, t13} : Set S4)).Normal ∧
       (closure ({c4, t13} : Set S4)).map (MulAut.conj (swap 0 1)).toMonoidHom =
         closure ({c4', t23} : Set S4) ∧
+      -- `c4'` is the cycle `(2 1 3 4)`, written on `0..3`
+      (c4' 1 = 0 ∧ c4' 0 = 2 ∧ c4' 2 = 3 ∧ c4' 3 = 1) ∧
       t23 ∈ closure ({c4', t23} : Set S4) ∧ t23 ∉ closure ({c4, t13} : Set S4)) := by
   have c8 : ∀ H : Subgroup S4, H.index = 3 → Nat.card H = 8 := by
     intro H h
@@ -1682,7 +1684,7 @@ theorem abelianise_03 :
   have no : t23 ∉ closure ({c4, t13} : Set S4) := by
     rw [cl]; rintro ⟨x, hx⟩; exact t23_not x hx
   refine ⟨c8, fun H h => h, c3, commutator_S4, card_alt4, by norm_num, step4, ?_, notn,
-    cl, inj, card8, i3, notn _ i3, m, subset_closure (Or.inr rfl), no⟩
+    cl, inj, card8, i3, notn _ i3, m, by decide, subset_closure (Or.inr rfl), no⟩
   rintro H ⟨mu, hm⟩
   refine ⟨fun n hn g => ?_⟩
   have h1 : (QuotientGroup.mk n : S4 ⧸ H) = QuotientGroup.mk 1 := by

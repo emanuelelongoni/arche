@@ -20,7 +20,7 @@ Why does the check work at all? Compare a number with the sum of its digits.
 +++ A hint
 What does $1000$ leave on division by $9$?
 +++ Ours
-$10$, $100$ and $1000$ are each one more than a multiple of $9$. So $4738 = 4 \cdot 1000 + 7 \cdot 100 + 3 \cdot 10 + 8$ differs from $4 + 7 + 3 + 8$ by a multiple of $9$. A number and the sum of its digits leave the same remainder on division by $9$. (The check says $9$ where the remainder is $0$.)
+$10$, $100$ and $1000$ are each one more than a multiple of $9$. So $4738 = 4 \cdot 1000 + 7 \cdot 100 + 3 \cdot 10 + 8$ differs from $4 + 7 + 3 + 8$ by a multiple of $9$. A number and the sum of its digits leave the same remainder on division by $9$. (The check says $9$ where the remainder is $0$, except for the number $0$ itself. We count $0$ and $9$ as the same.)
 
 And remainders may be multiplied. If $x$ and $y$ leave the remainders $r$ and $s$, then $xy$ and $rs$ differ by a multiple of $9$, for $(9a + r)(9b + s) = 9(\dots) + rs$. So the way through the small numbers must end where the way through the large ones ends.
 :::
@@ -150,7 +150,7 @@ Count the pairs consisting of any board and a neighbour of it in $C$. Taking the
 So for $12$ squares nobody needs to look. And look at what was used: that all answers are taken equally often. With a homomorphism we know this from the law. Here the game itself enforced it.
 
 :::law One coin
-On a board with $n \ge 1$ squares there is a method for the two friends exactly if $n$ is a power of $2$. The numbers of the squares with heads, added in binary without carrying, are one.
+On a board with $n \ge 1$ squares there is a method for the two friends exactly if $n$ is a power of $2$. Such a method is to add the numbers of the squares with heads in binary, without carrying.
 :::
 
 ## What is left is the image
@@ -268,7 +268,7 @@ Rounding gives $f(0), \dots, f(8) = 0, 0, 1, 1, 1, 2, 2, 2, 0$, where $\frac83$ 
 And it agrees with each of the three homomorphisms at exactly three of the nine places. So it is far from all of them, as far as something that has been written down at random.
 :::
 
-So rounding nearly goes along with addition. It succeeds in seven cases out of nine, and there is no homomorphism behind it. The faults are not faults of a machine. They are everywhere in the same way, small and well distributed, and no majority can remove them. (Between $\frac16$ and $\frac29$ our proof says nothing. The example goes back to Don Coppersmith, and [with Michael Ben-Or, Michael Luby and Ronitt Rubinfeld](https://eccc.weizmann.ac.il/report/2004/052/) he studied by a finer proof how far one can go. We shall not need it.)
+So rounding nearly goes along with addition. It succeeds in seven cases out of nine, and there is no homomorphism behind it. The faults are not faults of a machine. They come back in the same pattern all over the table, and no majority can remove them. (Between $\frac16$ and $\frac29$ our proof says nothing. The example goes back to Don Coppersmith, and [with Michael Ben-Or, Michael Luby and Ronitt Rubinfeld](https://eccc.weizmann.ac.il/report/2004/052/) he studied by a finer proof how far one can go. We shall not need it.)
 
 :::answer 1
 **What does a homomorphism forget, and what does it keep?** You have seen one that has forgotten nearly everything and one that has been damaged. What is it that cannot be damaged so easily?
@@ -283,7 +283,7 @@ So rounding nearly goes along with addition. It succeeds in seven cases out of n
 # Nothing alone
 @ Can one choose what to forget?
 
-A clerk who knows the kernel knows the check. So let us begin at the other end. We choose something that we want to forget, and look for a homomorphism that does so. For whole numbers this is easy. Who wants to forget $9$ must forget its multiples and nothing else. Where the order matters it is not so easy.
+A clerk who knows the kernel knows the check. So let us begin at the other end. We choose something that we want to forget, and look for a homomorphism that does so. For whole numbers this is easy. Who wants to forget $9$ must forget its multiples, and need not forget anything else. Where the order matters it is not so easy.
 
 Take cards in a row. A **move** rearranges the places. The moves of four cards are a group with $24$ elements, those of five cards one with $120$. We write $ab$ for "first $b$, then $a$". Let us now decide that some move is to count as nothing. What else must count as nothing then?
 
@@ -300,7 +300,7 @@ $f(gkg^{-1}) = f(g) \cdot 1 \cdot f(g)^{-1} = 1$.
 The move $gkg^{-1}$ undoes $g$, does $k$, and does $g$ again. If $g$ carries the first place to the place $p$ and the second to the place $q$, then it is the exchange of $p$ and $q$. So whoever counts one exchange as nothing counts them all as nothing. And as every move can be made of exchanges, nothing is left at all.
 :::
 
-We call $gkg^{-1}$ a **look** of $k$: the same move, done at other places. A homomorphism that forgets a move forgets all its looks, and all products of what it forgets. That is a first bond between things that seemed to be independent. For four cards the piece finds just four possibilities. One can forget nothing; or the three double exchanges, with "nothing" these are $4$ moves; or the $12$ moves that are made of an even number of exchanges; or all $24$. In the second case six values are left, and they multiply like the moves of *three* things. (The three things are the three ways to divide four cards into two pairs.)
+We call $gkg^{-1}$ a **look** of $k$: the same move, done at other places. A homomorphism that forgets a move forgets all its looks, and all products of what it forgets. That is a first bond between things that seemed to be independent. For four cards there are just four possibilities. One can forget nothing; or the three double exchanges, with "nothing" these are $4$ moves; or the $12$ moves that are made of an even number of exchanges; or all $24$. In the second case six values are left, and they multiply like the moves of *three* things. (The three things are the three ways to divide four cards into two pairs.)
 
 :::read R:dev.grp.homs.kernel.which-subgroups | Which subgroups are kernels?
 Those that contain all looks of their elements, and only those. There one also sees how to find the homomorphism.
@@ -371,7 +371,7 @@ With whole numbers one may forget as much or as little as one likes: multiples o
 
 It seems a weakness that five cards have no simple pictures. We shall see now that it is a power.
 
-You have four switches, and they stand far apart. A messenger walks from one to another. They cannot remember anything, not even what they have just seen. But they carry a tray with five cups in a row, and under one cup there is a ball. At each switch they look, and rearrange the cups by a rule that depends on whether this switch is on or off. The list of the switches and of the rules is written down before, and it is the same whatever the switches show. At the end somebody looks where the ball is. *Can one tell from it whether all switches are on?*
+You have four switches, and they stand far apart. A messenger walks from one to another. They cannot remember anything, not even what they have just seen. But they carry a tray with five cups in a row, and under one cup there is a ball. At each switch they look, and rearrange the cups by a rule that depends on whether this switch is on or off. The list of the switches and of the rules is written down before, and it is the same whatever the switches show. At the end somebody looks where the ball is, and they know where it was at the beginning. *Can one tell from it whether all switches are on?*
 
 To the messenger every rule is a move of the five cups, and the walk makes one product of moves. We want this product to be some fixed $\sigma \ne 1$ if all switches are on, and $1$ in all other cases, whatever they are.
 
@@ -414,7 +414,7 @@ Each step takes four times as many visits and twice as many switches: $1, 4, 16,
 Let $n = 2^k$. There is a fixed list of $n^2$ visits to $n$ switches, with a move of five cups for "on" and "off" at each visit, such that all moves together are $1$ if some switch is off, and a certain round of three if all are on.
 :::
 
-"Not" costs nothing: exchange the rules for on and off. And with "and" and "not" one can say everything that can be said about switches. David Barrington showed in 1986 how far this goes. Take a tree of "and", "or" and "not" in which each path from the root has at most $d$ of the signs "and" and "or". What it says about the switches can also be said by a messenger with five cups after at most $4^d$ visits.
+"Not" costs no visit either. Let a walk leave $\sigma$ if something is true, and $1$ if it is false. Change the last visit, so that $\sigma^{-1}$ is done after it in both cases. Now the walk leaves $1$ if the thing is true, and $\sigma^{-1}$ if it is false. That is a round of three again. And with "and" and "not" one can say everything that can be said about switches. David Barrington showed in 1986 how far this goes. Take a tree of "and", "or" and "not" in which each "and" and each "or" joins two things, and in which each path from the root has at most $d$ of the signs "and" and "or". What it says about the switches can also be said by a messenger with five cups after at most $4^d$ visits.
 
 ## Why four cups are worse
 
@@ -441,10 +441,10 @@ Remember what one could forget with four cards.
 
 *Four cups.* Commutators are among the $12$ even moves. There is a homomorphism that forgets the three double exchanges, and the values that the even moves have there are $12 : 4 = 3$ turns, which can change places. So the commutator of two even moves is forgotten by it. It is a double exchange or $1$. And double exchanges can change places with one another. So one can treat two switches, and four, and with eight nothing is left.
 
-*Five cups.* Every round of three is a commutator of two rounds of three. So the trick never ends. A homomorphism that forgets commutators cannot find anything here that it does not forget.
+*Five cups.* Every round of three is a commutator of two rounds of three. So the trick never ends. A homomorphism that forgets all commutators forgets every even move here.
 :::
 
-So the row of pictures decides. With four cups one finds a picture in which the moves lose a part of their unrest, and what this picture forgets is a smaller group, and there one finds another picture. After three steps all is calm. With five cups there is no first step. *What cannot be simplified can be used for calculating.*
+So the row of pictures decides. With four cups one finds a picture in which the moves lose a part of their unrest, and what this picture forgets is a smaller group, and there one finds another picture. After three steps all is calm. With five cups one can ask whether a move is even or odd, and there it stops. The even moves have no picture between all and nothing. *What cannot be simplified can be used for calculating.*
 
 :::answer 2
 **What does a homomorphism forget, and what does it keep?** Some groups can be forgotten little by little, and others only as a whole. What does this say about what they can do?
@@ -481,7 +481,7 @@ Now to the opposite end, to a group in which there are no rules at all.
 
 Take two letters $a$ and $b$, and two more that undo them, $a^{-1}$ and $b^{-1}$. Write words, such as $a\,b\,a^{-1}b^{-1}$. If $a$ and $a^{-1}$ stand side by side, or $b$ and $b^{-1}$, they may be struck out, and that is the *only* rule. Two words are put together by writing them one after the other. This is a group. Undone is a word by reading it backwards and replacing each letter by its opposite. A word in which nothing can be struck out, and which is not empty, is not $1$ here.
 
-Every group in which somebody chooses two elements, and calls them $a$ and $b$, is a picture of this one. So the question becomes: *is there an equation in two letters that holds in all finite groups?* It might be $abab = baba$, or something with a thousand letters.
+If somebody chooses two elements in any group, and calls them $a$ and $b$, there is a homomorphism from this group to that one. It sends each word to what the word gives there. So the question becomes: *is there an equation in two letters that holds in all finite groups, apart from those that hold by striking out?* It might be $abab = baba$, or something with a thousand letters.
 
 :::piece word
 :::
@@ -506,7 +506,7 @@ So $a$ is told where some points go, and they go to different points. As many po
 For each word in $a$ and $b$ with $n \ge 1$ letters, in which nothing can be struck out, there are two moves of $n + 1$ cards for which this word does not give $1$.
 :::
 
-So the group with no rules is seen completely by its shadows. Each single word is seen by some finite group, and a small one at that. No single finite group sees them all, for it is finite and there are infinitely many words.
+So the group with no rules is seen completely by its shadows. Each single word is seen by some finite group, and a small one at that. No single finite group sees them all. If it has $N$ elements, the word $a^N$ gives $1$ in it, whatever $a$ is.
 
 There is a use for this. Suppose that a group is given by letters and by a finite list of rules, words that shall be $1$. Somebody asks whether a certain word is $1$ in it. One person begins to write down everything that follows from the rules. If the word is $1$, this will come to light some day. A second person goes through all finite groups and all ways to choose elements that obey the rules, and looks for one in which the word is not $1$. If every element of the group other than $1$ has a shadow that is not $1$, then one of the two will be finished some day, and the question is decided. For groups in general there is [no method at all](A:grp.undecidable.novikov-boone).
 
@@ -540,7 +540,8 @@ Then perhaps the four are always $1$, in every group? No. [Graham Higman showed 
 :::found
 - Whole numbers, and words without rules, are seen by finite pictures, each by some
 - Fractions are seen by none
-- Two searches of which one must end, and four elements that no finite group can hold
+- Two searches of which one must end, if the shadows show everything
+- Four elements in a circle that are all $1$ in every finite group
 :::
 
 # Your turn
@@ -561,7 +562,7 @@ Choose the $n$ entries of a column $r$ by chance. Calculate $Br$, then $A(Br)$, 
 
 Let $C \neq AB$, and let $D = AB - C$. One sees nothing if $Dr = 0$. The columns are a group with $p^n$ elements, by addition, and $r \mapsto Dr$ is a homomorphism. As $D$ is not $0$, some column $r$ has $Dr \ne 0$. So the kernel is not everything. By the law the number of its elements divides $p^n$, so it is at most $p^{n-1}$. So at most the share $\frac1p$ of all $r$ overlooks the mistake. If one repeats the check with another $r$, it is $\frac1{p^2}$.
 
-This idea of Rūsiņš Freivalds is the clerk again. The map $D \mapsto Dr$ goes along with adding tables, and it forgets much. But for each table it forgets it only for few $r$.
+This idea of Rūsiņš Freivalds is the clerk again. The map $D \mapsto Dr$ goes along with adding tables, and it forgets much. But a table other than $0$ is forgotten for at most the share $\frac1p$ of all $r$.
 :::
 
 :::try squares
@@ -569,7 +570,7 @@ This idea of Rūsiņš Freivalds is the clerk again. The map $D \mapsto Dr$ goes
 +++ A hint
 $x \mapsto x^2$ is a homomorphism of the group of these remainders with multiplication. What is its kernel?
 +++ Ours
-The remainders $1, \dots, p-1$ are a group with multiplication, and $f(x) = x^2$ is a homomorphism. $x^2 = 1$ means that $p$ divides $(x - 1)(x + 1)$, so $x$ is $1$ or $-1$. So the kernel has two elements, and by the law there are $\frac{p-1}2$ values. The squares cut the group into two lots, the squares and the others. Let $u$ be no square. The products of $u$ with the squares are no squares, and they are half of all, so they are *all* that are not. So another one is $uv$ with a square $v$, and $u \cdot uv = u^2v$ is a square.
+The remainders $1, \dots, p-1$ are a group with multiplication: if $x$ is one of them, the products of $x$ with $1, \dots, p-1$ are all different and not $0$, so one of them is $1$, and $x$ can be undone. And $f(x) = x^2$ is a homomorphism. $x^2 = 1$ means that $p$ divides $(x - 1)(x + 1)$, so $x$ is $1$ or $-1$. So the kernel has two elements, and by the law there are $\frac{p-1}2$ values. The squares cut the group into two lots, the squares and the others. Let $u$ be no square. The products of $u$ with the squares are no squares, and they are half of all, so they are *all* that are not. So another one is $uv$ with a square $v$, and $u \cdot uv = u^2v$ is a square.
 
 On division by $N$ a remainder is known by its remainders $r$ on division by $p$ and $s$ on division by $q$, and all pairs occur. So $x^2 = 1$ has four solutions, $r = \pm1$ and $s = \pm1$, and only a quarter are squares. Now there are four lots, and two lots that are not the squares need not give the squares. For $N = 15$ the remainders without a common divisor are $1, 2, 4, 7, 8, 11, 13, 14$, and the squares are $1$ and $4$. The product $2 \cdot 7 = 14$ is no square.
 :::
@@ -583,13 +584,13 @@ For these $x$ calculate $f(ax)$ in two ways. And if some elements of $G$ form a 
 +++ Ours
 Fix $a$ in $S$. Less than a quarter of all $x$ is not in $S$, and for less than a quarter $ax$ is not in $S$. So for more than half of all $x$ both are. Then $f(ax) = (ax)^{-1} = x^{-1}a^{-1}$, and $f(a)f(x) = a^{-1}x^{-1}$. So $x^{-1}a^{-1} = a^{-1}x^{-1}$, and $x$ and $a$ can change places.
 
-The elements that can change places with $a$ form a group. The number of its elements divides that of $G$. As it is more than half, it is all. So each $a$ in $S$ can change places with everything. The elements that can do this form a group too, and it contains $S$, so it is all of $G$. Now $f(x) = x^{-1}$ holds for a set of $x$ that is a group, since $(xy)^{-1} = x^{-1}y^{-1}$. It is more than half, so it is everything.
+The elements that can change places with $a$ form a group $H$. The number of its elements divides that of $G$, for the lots $xH$ cut $G$ into parts of equal size. As it is more than half, it is all. So each $a$ in $S$ can change places with everything. The elements that can do this form a group too, and it contains $S$, so it is all of $G$. Now $f(x) = x^{-1}$ holds for a set of $x$ that is a group, since $(xy)^{-1} = x^{-1}y^{-1}$. It is more than half, so it is everything.
 
 *Exactly three quarters.* Take the eight moves by which a square fits its hole, and $f(x) = x$. Then $x = x^{-1}$ holds for doing nothing, for the half turn and for the four flips, so for $6$ of $8$.
 :::
 
 :::try curve
-**Repairing a parabola.** On division by a prime $p > 3$ somebody has a program for a polynomial $P(x) = \alpha x^2 + \beta x + \gamma$, whose coefficients are not known to you. The program is wrong for at most one $x$ in twenty. This $P$ is no homomorphism. Find a detour all the same, with which one learns $P(x)$ for *every* $x$, with a chance of at least $\frac{17}{20}$ at each attempt.
+**Repairing a parabola.** On division by a prime $p > 3$ somebody has a program for a polynomial $P(x) = \alpha x^2 + \beta x + \gamma$, whose coefficients are not known to you. The program is wrong for at most one $x$ in twenty. This $P$ is in general no homomorphism. Find a detour all the same, with which one learns $P(x)$ for *every* $x$, with a chance of at least $\frac{17}{20}$ at each attempt.
 +++ A hint
 For a polynomial of degree $1$ one has $P(x) = 2P(x + r) - P(x + 2r)$. What is it for degree $2$?
 +++ Another hint
@@ -617,7 +618,7 @@ For degree $d$ one needs $d + 1$ questions, and a prime $p > d + 1$. A homomorph
 
 One cannot choose freely what to forget. With a move one forgets its looks and all products, and the more things fail to change places, the more goes with it. Some groups can be simplified step by step, and the steps can be seen in what they are able to calculate. Others are kept as a whole or lost as a whole.
 
-The rule $f(xy) = f(x)f(y)$ holds a map so tightly that it can be repaired from a few honest values. If it holds nearly always, something stands behind it for which it holds always. But "nearly" has a border, and rounding is beyond it.
+The rule $f(xy) = f(x)f(y)$ holds a map so tightly that it can be repaired if a few of its values are wrong. If it holds nearly always, something stands behind it for which it holds always. But "nearly" has a border, and rounding is beyond it.
 
 And there are things that no finite picture shows. A homomorphism is a way of looking. That one sees nothing in any of them does not mean that nothing is there.
 :::

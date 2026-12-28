@@ -56,7 +56,7 @@ So dividing is of no use at all: $288 : 3072$ is $\frac{3}{32}$. The reason is t
 What does come out evenly? Not the things, and not the moves, but the pairs of a move and a thing that it leaves alone.
 
 :::law The mean
-Let a finite group $G$ act on a finite set. Then each kind has exactly as many pairs $(g, x)$ with $gx = x$ as $G$ has elements. So the number of kinds is the mean, over all $g$, of the number of things that $g$ leaves alone.
+Let a finite group $G$ act on a finite set. Then for each kind there are exactly as many pairs $(g, x)$ with $gx = x$ and $x$ of this kind as $G$ has elements. So the number of kinds is the mean, over all $g$, of the number of things that $g$ leaves alone.
 :::
 
 :::try pairs
@@ -156,7 +156,7 @@ Before counting one has to say which differences do not matter. The group is thi
 :::found
 - $23$ patterns up to turns, and $15$ if inside and outside may be exchanged
 - With $15$ pictures the surfaces do not always fit
-- One pattern has a mirror image that no turn produces
+- Up to turns, just two patterns differ from their mirror image, and they are the images of each other
 :::
 
 # When dividing is nearly right
@@ -210,7 +210,7 @@ One chooses the points that are moved and says for each where it goes. This can 
 The number of kinds times $n!$ is the sum of the $2^c$ over all moves. The move $1$ contributes $2^e$, and the others contribute something positive. So the quotient is at least $1$. By the last task the moves with $m$ moved points contribute at most $n^m \cdot 2^{\,e - m(n-2)/4} = 2^e q^m$.
 :::
 
-For large $n$ the power of two wins against $n$, and $q$ becomes as small as one likes. For $n = 50$ it is about $0.012$.
+For large $n$ the power of two wins against $n$, and $q$ becomes as small as one likes. As soon as $q < \frac12$, the sum $q^2 + q^3 + \dots + q^n$ is less than $2q^2$, so it becomes as small as one likes too. For $n = 50$ it is about $0.012$.
 
 :::law Nearly right
 The number of kinds of nets with $n$ points, divided by $2^e/n!$, tends to $1$ as $n$ grows.
@@ -285,7 +285,7 @@ Second. The first person begins with the given thing, the second with a fair pai
 The bound is poor, for $|G|$ is large. Often the walk is much faster. But [not for all groups](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/burnside-process-converges-slowly/2552810B02E0F60DEC16965562652559): Leslie Ann Goldberg and Mark Jerrum found groups that move $n$ points, for which the number of rounds needed grows exponentially with $n$.
 
 :::try coinfair
-Check for four coins by calculation that the walk favours no kind. If each number of heads has the chance $\frac15$, and all rows with the same number are equally likely, what is the chance that the next row shows four heads?
+Check one case for four coins by calculation. If each number of heads has the chance $\frac15$, and all rows with the same number are equally likely, what is the chance that the next row shows four heads?
 +++ A hint
 If $x$ has $h$ heads, one mixes $h$ places and the other $4 - h$. For four heads each cycle must get heads. What is the mean of $\left(\frac12\right)^c$ over all moves of $h$ things, where $c$ is the number of cycles?
 +++ Another hint
@@ -314,7 +314,7 @@ Take a ring of $n$ beads in $k$ colours, or a cube with coloured faces, or anyth
 $$P(k) = \frac1{|G|}\sum_{g} k^{c(g)} .$$
 [This is a polynomial in $k$.](A:grp.actions.colouring-count) One can put anything into a polynomial, for example $k = -2$. That there are colourings with $-2$ colours is nonsense. But the result is a whole number. What does it count?
 
-Begin with the smallest example. Two places may change places, as with a domino stone. The number of dominoes with $k$ different halves is $P(k) = \frac{k^2 + k}{2}$, and
+Begin with the smallest example. Two places may change places, as with a domino stone. If there are $k$ sorts of halves, the number of dominoes is $P(k) = \frac{k^2 + k}{2}$, and
 $$P(-k) = \frac{k^2 - k}{2} .$$
 That is the number of dominoes whose two halves are *different*.
 
@@ -372,7 +372,7 @@ With three black faces there are two kinds: three faces at one corner, or two op
 :::
 
 :::try rings
-Turn a ring of $n$ beads by one place. Is this an even or an odd move? Which rings are not counted by the law of the minus if $n$ is odd? And which for $n = 4$ in black and white?
+A ring of $n$ beads may only be turned, not turned over. Turn it by one place. Is this an even or an odd move? Which rings are not counted by the law of the minus if $n$ is odd? And which for $n = 4$ in black and white?
 +++ Ours
 All beads form one cycle, so $n - c = n - 1$. The turn is even for odd $n$ and odd for even $n$. If $n$ is odd, all turns are made of even ones, so no ring is left out, and $-P(-k) = P(k)$.
 
@@ -457,7 +457,7 @@ If a million people get back their hats by chance, one of them on average gets t
 
 :::found
 - The mean of $f$ counts the kinds of places, the mean of $f^2$ the kinds of pairs
-- With one kind, at least one move in $n$ leaves nothing alone
+- With $n \ge 2$ places of one kind, at least one move in $n$ leaves nothing alone
 - It can be exactly one in $n$
 :::
 
@@ -473,7 +473,7 @@ When does the exchange of the two names leave a table with $n = 2$ alone?
 +++ Ours
 For $n = 2$ there are $2^4 = 16$ tables and two moves. The exchange of the names $a$ and $b$ leaves a table alone if $b * b$ is the other element than $a * a$, and $b * a$ the other one than $a * b$. So two results can be chosen, and the others follow: $4$ tables. The mean is $\frac{16 + 4}{2} = 10$.
 
-For $n = 3$ there are $3^9 = 19\,683$ tables and $6$ moves. The move that does nothing contributes $19\,683 : 6 = 3280.5$ to the mean, and the others contribute at least $0$. (An exchange of two names leaves $3 \cdot 3^3$ tables alone? Try it: $c * c$ must be $c$, for it has to rest, and the other eight results form four couples, so there are $3^4 = 81$ tables. A cycle of the three names leaves $3^3 = 27$ alone. So the number is $\frac{19\,683 + 3 \cdot 81 + 2 \cdot 27}{6} = 3330$.)
+For $n = 3$ there are $3^9 = 19\,683$ tables and $6$ moves. The move that does nothing contributes $19\,683 : 6 = 3280.5$ to the mean, and the others contribute at least $0$. (An exchange of two names leaves $3^4 = 81$ tables alone: $c * c$ must be $c$, for it has to rest, and the other eight results form four couples. A cycle of the three names leaves $3^3 = 27$ alone. So the number is $\frac{19\,683 + 3 \cdot 81 + 2 \cdot 27}{6} = 3330$.)
 :::
 
 :::try twokinds
@@ -521,7 +521,7 @@ For $n = 1000$ and $c = 17$ this is $\frac{1001}{131\,072}$, less than $0.008$.
 
 Before counting one has to decide which moves are allowed. This decision does not come from the counting. The number $15$ was right, and it was the wrong question for a surface without holes.
 
-If things have so many details that nearly every move is noticed, the mean is nearly the simple quotient, as for nets with many points. With a sign for odd moves the same pairs count the things without an odd symmetry. If one chooses the pairs by chance, one gets a fair choice of a kind. And read backwards, the mean says something about the moves. If all places are of one kind, a move leaves one place alone on average, and at least one move in $n$ leaves nothing alone.
+If things have so many details that nearly every move is noticed, the mean is nearly the simple quotient, as for nets with many points. With a sign for odd moves the same pairs count the things without an odd symmetry. If one chooses the pairs by chance, one gets a fair choice of a kind. And read backwards, the mean says something about the moves. If all places are of one kind, a move leaves one place alone on average, and if there are $n \ge 2$ places, at least one move in $n$ leaves nothing alone.
 :::
 
 :::found

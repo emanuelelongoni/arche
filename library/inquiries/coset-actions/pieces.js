@@ -62,7 +62,7 @@ export const pieces = {
         });
       });
       const rest = X.DAYS.filter((d) => now.every((m) => d.includes(m)) && !d.split(" ").some((m) => past.includes(m)));
-      const state = list.length === 15 ? "A complete schedule!" : rest.length ? `Day $${Math.floor(list.length / 3) + 1}$.` : "This cannot be completed: the teams that are left have played already.";
+      const state = list.length === 15 ? "A complete schedule!" : rest.length ? `Day $${Math.floor(list.length / 3) + 1}$.` : "This cannot be completed: every day that is still possible repeats a match.";
       say(says, `${note || state}`);
       say(tally, `Schedules found: $${found.size}$.`);
     };

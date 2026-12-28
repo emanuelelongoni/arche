@@ -53,7 +53,7 @@ Take a day of the schedule on which $1$ and $2$ do not play against each other.
 On such a day let $1$ play against $a$ and $2$ against $b$, and let the third match be $cd$. After the exchange $1$ plays against $b$, $2$ against $a$, and $c$ against $d$. If the schedule were the same as before, it would have to contain this day as well as the old one. But then the match $cd$ would occur twice.
 :::
 
-So the smallest change of the teams, which leaves four of them alone, moves every schedule. The $720$ moves of the teams also move six other things, and they do it quite differently.
+So the smallest change of the teams, which leaves four of them alone, moves every schedule. There are $720$ ways to exchange the places of the teams, and we call them *moves*. If $g$ and $h$ are two of them, $gh$ means first $h$, then $g$. The moves of the teams also move six other things, and they do it quite differently.
 
 :::answer 0
 **What does a group look like through its action on the cosets of a subgroup?** The question uses words that will be explained soon. For now: the same $720$ moves have been seen on two different sets of six things. What would you call "the same" and what "different" here?
@@ -120,7 +120,7 @@ So the group of the couples moves *six* places in $120$ ways, and at the same ti
 
 ## Things and lots
 
-It is time to look at what we do all the time. A group $G$ moves things of *one kind*: each can be led to each. We choose one thing $x$. The moves that leave $x$ alone form a subgroup $H$. And for each $g$ all the moves $gh$ with $h$ in $H$ lead $x$ to the same place $gx$. They form the **lot** $gH$.
+It is time to look at what we do all the time. A group $G$ moves things of *one kind*: each can be led to each. We choose one thing $x$. The moves that leave $x$ alone form a subgroup $H$. And for each $g$ all the moves $gh$ with $h$ in $H$ lead $x$ to the same place $gx$. They form the **lot** $gH$. (The usual word is *coset*.)
 
 :::law Known by what leaves it alone
 Let a group $G$ move things of one kind, and let $H$ be the subgroup of the moves that leave the thing $x$ alone. Then $gH \mapsto gx$ is a perfect dictionary between the lots of $H$ and the things. A move $k$ takes the lot $gH$ to the lot $kgH$, and the thing $gx$ to the thing $kgx$.
@@ -134,7 +134,7 @@ $gx = g'x$ means that $g^{-1}g'$ leaves $x$ alone, that is, that it is in $H$, t
 $k$ leaves $gx$ alone exactly if $g^{-1}kg$ leaves $x$ alone. So the subgroup is $gHg^{-1}$, which consists of all $ghg^{-1}$ with $h$ in $H$. It is called a **look** of $H$.
 :::
 
-So one can throw the things away. Everything about how $G$ moves them can be read from $H$, inside the group. The teams are the lots of the subgroup $H_1$ of the $120$ moves that leave team $1$ alone. The schedules are the lots of the subgroup $H_2$ of the $120$ moves that leave one schedule alone. If one looks from another team or another schedule, the subgroup is replaced by one of its looks. [Only that can happen](A:grp.actions.coset-actions-isomorphic-iff-conjugate): two sets of one kind are the same for $G$, up to the names of the things, exactly if a subgroup of the one is a look of a subgroup of the other.
+So one can throw the things away. Everything about how $G$ moves them can be read from $H$, inside the group. The teams are the lots of the subgroup $H_1$ of the $120$ moves that leave team $1$ alone. The schedules are the lots of the subgroup $H_2$ of the $120$ moves that leave one schedule alone. If one looks from another team or another schedule, the subgroup is replaced by one of its looks. [Only that can happen](A:grp.actions.coset-actions-isomorphic-iff-conjugate): two sets of one kind are the same for $G$, up to the names of the things, exactly if the subgroup that leaves a thing of the one alone is a look of the subgroup that leaves a thing of the other alone.
 
 :::try nolook
 Show that $H_2$ is not a look of $H_1$.
@@ -159,7 +159,7 @@ With six things there are six other things, moved by the same $720$ moves, in qu
 
 Let $n \ge 5$, and let all $n!$ moves of $n$ things be given. (We write $n!$ for $1 \cdot 2 \cdots n$.) Suppose that the same group also moves a second set of $n$ things, which are of one kind. We call them *stars*. What can we know about them?
 
-First, different moves of the things give different moves of the stars. The moves that leave all stars alone are a normal subgroup. [For five or more things](A:grp.permutations.an-simple) such a subgroup is $\{1\}$, or it contains all even moves. In the second case the stars could be moved in at most two ways, and that is too little for $n \geq 5$ stars of one kind. So all $n!$ moves of the stars occur, each once. We have a dictionary between the moves of the things and the moves of the stars, and it respects "one after the other".
+First, different moves of the things give different moves of the stars. The moves that leave all stars alone are a normal subgroup, that is, one that is equal to all its looks. [For five or more things](A:grp.permutations.normal-subgroups-of-sn) such a subgroup is $\{1\}$, or it contains all even moves. In the second case the stars could be moved in at most two ways, and that is too little for $n \geq 5$ stars of one kind. So all $n!$ moves of the stars occur, each once. We have a dictionary between the moves of the things and the moves of the stars, and it respects "one after the other".
 
 The simplest moves are the **swaps**, which exchange two things and leave the others alone. What do the stars do then?
 
@@ -214,7 +214,7 @@ Let $n \geq 5$ and $n \neq 6$. If the group of all moves of $n$ things moves a s
 :::
 
 :::try subgroup
-Say the same with subgroups: which subgroups of index $n$ does the group of all moves of $n$ things have?
+Say the same with subgroups: which subgroups of index $n$, that is, with $n$ lots, does the group of all moves of $n$ things have?
 +++ Ours
 A subgroup $H$ of index $n$ has $n$ lots, and they are moved as things of one kind. So for $n \geq 5$, $n \ne 6$, they are the $n$ things with other names, and $H$, which leaves the lot $H$ alone, is the subgroup of all moves that leave a certain thing alone. For $n = 6$ there are besides these the subgroups that leave a schedule alone. [There are six of them, and no others.](A:grp.permutations.index-n-subgroups)
 :::
@@ -227,7 +227,7 @@ A fact about the number $6$, then, which rests on one equation: $4 \cdot 3 \cdot
 
 :::found
 - A swap of two of six teams exchanges the schedules in three couples
-- For $n \geq 5$ other than $6$ there is no second picture with $n$ things
+- For $n \geq 5$ other than $6$ there is no second picture with $n$ things of one kind
 - $24 = 24$, and nowhere else
 :::
 
@@ -262,7 +262,7 @@ If $ga = a$, then $gf(a) = f(ga) = f(a)$. So $f(a)$ is such a $b$. Conversely le
 For the teams we need a schedule that is left alone by all moves that leave team $1$ alone. But already the exchange of teams $2$ and $3$ moves every schedule. So there is no such rule. Nor is there one for "another team", for the moves that leave team $1$ alone lead every other team to every other. The only rule from teams to teams is: each team gets itself.
 :::
 
-The situations are not of one kind. But one can apply the law to each kind by itself. So there is a fair rule exactly if in *every* situation there is a proposal that is left alone by all moves that do not change the situation.
+The situations need not be of one kind. But one can apply the law to each kind by itself. So there is a fair rule exactly if in *every* situation there is a proposal that is left alone by all moves that do not change the situation.
 
 :::piece vote
 :::
@@ -318,7 +318,7 @@ Take a circle of $p$ proposals and let all others keep their place. Let the firs
 :::
 
 :::found
-- A rule without preference is known by one value
+- On things of one kind, a rule without preference is known by one value
 - A fair vote can decide if and only if $m$ is not a sum of divisors of $n$ larger than $1$
 - A fair rule may have to choose what nobody wants
 :::
@@ -410,7 +410,7 @@ In the second drum the tiles $1, 3$ and the tiles $5, 7$ meet along $a$. The sum
 
 Take twelve cards again, but shuffle in another way. Before the halves fall into each other, turn the lower half round, so that its last card comes first. The second move is to turn round the whole pack. How many orders can one reach? One would have to try them all. For a pack of $52$ cards, or for a cube with coloured faces, that is hopeless.
 
-But the lots help. Let $G$ be a group that moves $n$ things. Let $G_1$ be the subgroup of the moves that leave thing $1$ alone, $G_2$ the subgroup of those that leave $1$ and $2$ alone, and so on. The number of elements of $G$ is the number of places which $1$ can reach, times the number of elements of $G_1$. So one goes on.
+But the lots help. Let $G$ be a group that moves $n$ things, where different elements move them differently. Let $G_1$ be the subgroup of the moves that leave thing $1$ alone, $G_2$ the subgroup of those that leave $1$ and $2$ alone, and so on. The number of elements of $G$ is the number of places which $1$ can reach, times the number of elements of $G_1$. So one goes on.
 
 :::try chain
 Let $r_1$ be the number of places that $1$ can reach with $G$, $r_2$ the number of places that $2$ can reach with $G_1$, $r_3$ the number for $3$ with $G_2$, and so on. Show that $G$ has $r_1 r_2 \cdots r_n$ elements. Check this for the six couples of cards.
@@ -458,7 +458,7 @@ What can one do if two moves have the same $i$ and the same $j$?
 Call $(i, j)$ the mark of $g$. As the things before $i$ stay, $j > i$. So there are at most $\frac{n(n-1)}2$ marks. If $g$ and $h$ have the same mark, replace $h$ by $g^{-1}h$. This leaves the things before $i$ alone, and also $i$, because $h$ leads $i$ to $j$ and $g^{-1}$ leads $j$ to $i$. So it is $1$ and can be left out, or its first moved thing comes later than $i$. This can happen only finitely often, for the first moved thing moves on each time. In the end all marks are different.
 :::
 
-With this one can calculate from step to step without ever having more than a few hundred moves in hand. Charles Sims used it in 1970, and [the whole method](A:grp.permutation-groups.schreier-sims) is named after him and Otto Schreier. A computer needs only moments to find that the coloured cube of Ernő Rubik has $43\,252\,003\,274\,489\,856\,000$ positions.
+With this one can calculate from step to step without the list of generators ever becoming long: if each new one is sieved at once, there are never more than $\frac{n(n-1)}2$ in it. For twelve cards that is $66$. Charles Sims used it in 1970, and [the whole method](A:grp.permutation-groups.schreier-sims) is named after him and Otto Schreier. A computer needs only moments to find that the coloured cube of Ernő Rubik has $43\,252\,003\,274\,489\,856\,000$ positions.
 
 :::try member
 A friend gives you a pack of twelve cards in some order. How can one decide with the chain whether it can be reached by the allowed moves, without trying?
@@ -515,7 +515,7 @@ So no schedule stays. If one makes the change three times, everything is as befo
 
 ## Still open
 
-**A drum with a smooth border.** The two drums have corners. Are there two different pieces of the plane with a *smooth* border and the same tones? [This is not known.](https://cordis.europa.eu/project/id/885707) Nor do the methods with tiles help, for a figure made of tiles has corners. For drums without holes one can even hear [whether there are corners](https://arxiv.org/abs/2012.06465).
+**A drum with a smooth border.** The two drums have corners. Are there two different pieces of the plane with a *smooth* border and the same tones? [This is not known.](https://cordis.europa.eu/project/id/885707) Nor do the known pairs made of tiles help, for they have corners. For drums without holes one can even hear [whether there are corners](https://arxiv.org/abs/2012.06465).
 
 **Two groups, one picture?** Two groups are given, each by a few moves of $n$ things. Can one give the things of the first other names, so that it becomes the second? The method of Schreier and Sims tells quickly how large the two groups are. But for this question the best way that we have found described [needs a number of steps that grows exponentially with $n$](https://arxiv.org/abs/1904.10454). Whether there is a much faster one is not known.
 
@@ -528,14 +528,14 @@ So no schedule stays. If one makes the change three times, everything is as befo
 
 Different subgroups can be equally large and give quite different pictures. All moves of six teams also move six schedules, and there a swap of teams leaves nothing alone. For five, seven or more things there is no second picture of this sort. Two pictures can even agree in the number of things that each move leaves alone, and still be different, as the two drums are.
 
-The subgroup answers questions about the picture. A rule that goes along with all moves is known by one value, and this value has to be left alone by $H$. So one can say when a vote can be fair and decide. And the size of a group is the number of things times the size of $H$. If one goes on in this way, one can count even a group that is too large to be written down.
+The subgroup answers questions about the picture. On things of one kind, a rule that goes along with all moves is known by one value, and this value has to be left alone by $H$. So one can say when a vote can be fair and decide. And the size of a group is the number of things times the size of $H$. If one goes on in this way, one can count even a group that is too large to be written down.
 
 What leaves all things alone cannot be seen in the picture.
 :::
 
 :::found
 - $8$ ways to move six stars with three things
-- A group in which the order does not matter has as many elements as things
+- If the order does not matter, the things are of one kind and different elements move them differently, there are as many elements as things
 - Three teams in a circle move the schedules in two circles
 - Two questions, on smooth drums and on pictures up to names, that are open
 :::

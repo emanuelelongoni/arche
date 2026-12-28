@@ -119,7 +119,7 @@ export const pieces = {
         text += `${word[i].toLowerCase()}${e === 1 ? "" : `^{${e}}`}\\,`;
       }
       say(spelt, word ? `$${text}$` : "Nothing yet");
-      say(says, `${note}$${word.length}$ steps. The end is $(${x}, ${y})$, and $A = ${A}$.${closed && word ? " The walk is closed, and $A$ is its area." : ""}`);
+      say(says, `${note}$${word.length}$ steps. The end is $(${x}, ${y})$, and $A = ${A}$.${closed && word ? " The walk is closed, and $A$ is its area, with a minus sign if one walks round clockwise." : ""}`);
     };
     // squares left of the line x = 0 are counted from the other side
     const extra = (j) => {

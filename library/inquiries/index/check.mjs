@@ -46,7 +46,13 @@ eq(X.rounds([1, 0], [1, 0]).rounds.map((r) => r.word).sort(), ["Ab", "aa", "ba"]
 
 // rows
 const systems = (rows) => X.judge(rows);
-eq(systems([[2, 0], [3, 0], [4, 1], [8, 3], [12, 7], [24, 23]]).free, 0);
+// the short test of the rows against going through all numbers
+for (let t = 0; t < 3000; t++) {
+  const rows = X.upto(1 + (t % 6)).map(() => { const m = 2 + Math.floor(Math.random() * 7); return [m, Math.floor(Math.random() * m)]; });
+  const j = X.judge(rows), c = X.upto(j.N).map((x) => X.taken(rows, x));
+  eq([j.free, j.twice, j.share], [c.includes(0), c.some((n) => n > 1), c.reduce((a, b) => a + b, 0)]);
+}
+eq(systems([[2, 0], [3, 0], [4, 1], [8, 3], [12, 7], [24, 23]]).free, false);
 {
   // all exact systems with steps up to 12 and at most five rows: the largest step occurs twice
   let count = 0;

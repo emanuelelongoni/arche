@@ -66,7 +66,7 @@ There is nothing else. Whoever divides the whole numbers into heaps and wants to
 :::
 
 :::found
-- Three rounded shares add up in three cases out of four
+- Three rounded shares add up in three cases out of four, if chance decides what stands behind the point
 - If two things in a heap differ by $d$, then in the same way everywhere
 - All heaps of whole numbers that can be added
 :::
@@ -197,7 +197,7 @@ John Conway and Jeffrey Lagarias found in 1990 [something that sees more](https:
 
 ## Words for walks
 
-Write $a$ for a step to the right and $b$ for a step upwards, $a^{-1}$ for a step to the left and $b^{-1}$ for one downwards. A walk along the lines is a word, read from left to right. Whoever walks round a bar that lies along the floor, with the bar on the left hand, writes
+Write $a$ for a step to the right and $b$ for a step upwards, $a^{-1}$ for a step to the left and $b^{-1}$ for one downwards. A walk along the lines is a word, read from left to right. So here $xy$ means first $x$, then $y$, the other way round than with the moves. Whoever walks round a bar that lies along the floor, with the bar on the left hand, writes
 $$a\,a\,a\;b\;a^{-1}a^{-1}a^{-1}\;b^{-1} .$$
 We are going to treat certain words as if they were nothing. If a step is taken and at once taken back, that is nothing: we strike out $aa^{-1}$ and the like. And now also: *three steps in the same direction count as nothing.* We strike out $aaa$ and $bbb$ wherever they stand, and we may also insert them. Then nothing is left of the word above, because $a^{-1}a^{-1}a^{-1}$ undoes $aaa$, and $b$ and $b^{-1}$ meet. The upright bar gives $a\,bbb\,a^{-1}b^{-1}b^{-1}b^{-1}$, and that is nothing too.
 
@@ -248,7 +248,7 @@ is left, three times the same. These are twelve letters in turn, and nothing mor
 The colours had counted, and in counting the order is lost. The walk keeps the order. That is the whole difference: $aba\,b^{-1}$ three times is not nothing, although as a sum it would be six times $a$, and six is a multiple of three.
 
 :::try backwards
-Is every floor whose border vanishes among the short words covered easily? Look at six squares: a column of four, one more on the left of its top, and one more on the right of its foot.
+Is every floor whose border vanishes among the short words one that can be covered? Look at six squares: a column of four, one more on the left of its top, and one more on the right of its foot.
 +++ Ours
 Walk round it, beginning at the lower left corner of the foot: $aa\,b\,a^{-1}\,bbb\,a^{-1}a^{-1}\,b^{-1}\,a\,b^{-1}b^{-1}b^{-1}$. If one strikes out $bbb$ and its opposite, $aa\,b\,a^{-1}a^{-1}a^{-1}\,b^{-1}a$ is left, and then $aa\,b\,b^{-1}a = aaa$. That is nothing.
 
@@ -262,7 +262,7 @@ But the square on the left of the top is in a row of two and in a column of one.
 :::found
 - A floor that no colouring can tell from one that can be covered
 - The group of the short words, made by a decision
-- The walk round a covered floor is nothing
+- The walk round a covered floor is nothing, if its border is one closed path that does not touch itself
 :::
 
 # Ends and area
@@ -277,7 +277,7 @@ is the smallest closed walk, round a single square. We do not say that it is not
 :::piece walk
 :::
 
-*Walk.* The line gives the end and one more number, $A$. It counts the coloured squares, and the orange ones as negative. Find a second walk with the same end and the same $A$, then one with the same end and another $A$.
+*Walk.* The line gives the end and one more number, $A$. It counts the coloured squares, the orange ones as negative, and a darker square more than once. Find a second walk with the same end and the same $A$, then one with the same end and another $A$.
 
 :::try collect
 Among the words in which $c$ may change places with everything, show: $ab = c\,ba$. Use this to bring every word into the form $c^A\,b^y\,a^x$. What are $x$ and $y$?
@@ -296,7 +296,7 @@ Divide the inside of the walk into rows of squares. How long is a row, if its ri
 +++ Ours
 A letter $b$ must go past all letters $a^{\pm1}$ that stand before it. For each $a$ there is a $c$, and for each $a^{-1}$ a $c^{-1}$. Together that is $c^x$, where $x$ is the place at which one is before this step. For $b^{-1}$ it is $c^{-x}$.
 
-Let a closed walk go round a piece of the plane, with the piece on the left hand. In each row the borders are steps up and down. If one goes through the row from right to left, there is a step up, where the inside begins, then a step down, where it ends, and so on. A piece from $x'$ to $x$ contributes $x - x'$, the number of its squares. So $A$ is the *area*. If one walks the other way round, it is minus the area. If the walk crosses itself, each square counts as often as one walks round it.
+Let a closed walk go round a piece of the plane, with the piece on the left hand. In each row the borders are steps up and down. If one goes through the row from right to left, there is a step up, where the inside begins, then a step down, where it ends, and so on. A piece from $x'$ to $x$ contributes $x - x'$, the number of its squares. So $A$ is the *area*. If one walks the other way round, it is minus the area. If the walk crosses itself, each square counts as often as one walks round it with the square on the left, less the times with the square on the right.
 :::
 
 :::law Ends and area
@@ -389,7 +389,7 @@ Look at what has happened. Games cannot be undone. A game that lies on the table
 What are the elements of this group? Take the heaps of stones. Two heaps with different numbers $m > k$ are not worth the same. The first player takes stones from the larger heap until both are equal, so the two together are won. So there are at least the lots of $0, 1, 2, 3, \dots$ stones. The surprise is that there are no others.
 
 :::try heap
-A game $G$ allows only finitely many moves, and suppose that each of them leads to a game that is worth a heap. Let $m$ be the smallest of the numbers $0, 1, 2, \dots$ that does *not* occur as such a heap. Show that $G$ is worth a heap of $m$ stones. What follows for all games?
+A game $G$ allows only finitely many moves, and suppose that each of them leads to a game that is worth a heap. Let $m$ be the smallest of the numbers $0, 1, 2, \dots$ that does *not* occur as such a heap. Show that $G$ is worth a heap of $m$ stones. What follows for all games with finitely many moves at each time in which every play has at most a certain number of moves?
 +++ A hint
 You have to show that $G$ together with a heap of $m$ is lost. So you are second. Answer every move.
 +++ Ours
@@ -424,7 +424,7 @@ In general one adds heaps by writing the numbers in binary and [adding without c
 
 :::found
 - Lost games count as nothing, and then each game undoes itself
-- Every game is worth a heap of stones
+- Every game of this kind is worth a heap of stones
 - A group that is there only after one has made the heaps
 :::
 
@@ -452,13 +452,13 @@ With three cards the elements $xyx^{-1}y^{-1}$ are moves with an even number of 
 ## What comes back at some time
 
 :::try comesback
-In a group in which all things can change places, let $T$ be the set of the elements $t$ with $t^n = 1$ for some $n \ge 1$. If one lets $T$ count as nothing, is there then no such element left, except $1$? And is this also true if the order matters? Take the moves of the whole numbers $n \mapsto n + k$ and $n \mapsto k - n$.
+In a group in which all things can change places, let $T$ be the set of the elements $t$ with $t^n = 1$ for some $n \ge 1$. If one lets $T$ count as nothing, is there then no such element left, except $1$? And is this also true if the order matters? Take the moves of the whole numbers $z \mapsto z + k$ and $z \mapsto k - z$.
 +++ A hint
 A reflection of the row of numbers, done twice, is nothing. What do two different reflections make, one after the other?
 +++ Ours
 If $s^m = 1$ and $t^n = 1$, then $(st)^{mn} = 1$, as they can change places. So $T$ is a subgroup, and looks are no question here. Let the lot of $x$ be such that $x^n$ is in $T$. Then $(x^n)^m = 1$ for some $m \geq 1$, so $x^{nm} = 1$, and $x$ was in $T$ already. So nothing is left but $1$.
 
-For the moves of the whole numbers it is different. Each reflection $n \mapsto k - n$ is nothing if done twice. So all of them would have to count as nothing. But two reflections, $n \mapsto -n$ and then $n \mapsto 1 - n$, make $n \mapsto n + 1$. This one never comes back. It must go too, and so everything goes. The set of those that come back is not a subgroup.
+For the moves of the whole numbers it is different. Each reflection $z \mapsto k - z$ is nothing if done twice. So all of them would have to count as nothing. But two reflections, $z \mapsto -z$ and then $z \mapsto 1 - z$, make $z \mapsto z + 1$. This one never comes back. It must go too, and so everything goes. The set of those that come back is not a subgroup.
 :::
 
 ## Dust
@@ -562,7 +562,7 @@ With $n \ge 3$ cards let $k$ take the card on the place $p$ to $q \neq p$. Take 
 
 So one is free to choose what shall count as nothing, and one must take what follows. With a bar it is three equal steps, and a floor becomes a short word. With a walk it is the difference between $cx$ and $xc$, and an area is left. If one chooses the lost games, a group appears where there was none.
 
-If one chooses badly, too much follows, or so much that no one can see what is left. And if things cannot be undone, the heap of nothing does not decide the rest.
+If one chooses badly, too much follows, or so much that no one can see what is left. And if things cannot be undone, the heap of nothing need not decide the rest.
 :::
 
 :::found

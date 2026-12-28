@@ -17,7 +17,7 @@ On a round table stand four glasses, evenly spaced. Some stand upright, others u
 
 Of course one can be lucky. But is there a list of moves that works for certain, for every beginning and whatever the host does?
 
-There are four kinds of moves that seem useful. The waiter can turn over two opposite glasses (O), or two neighbours (N), or a single one (S). Turning over all four changes nothing that matters.
+Three kinds of moves seem useful. The waiter can turn over two opposite glasses (O), or two neighbours (N), or a single one (S). Turning over all four changes nothing that matters, and so three are as good as one.
 
 :::try four
 Show that the list O, N, O, S, O, N, O works.
@@ -108,7 +108,7 @@ If $Dx = Dy$, then $D(x + y) = 0$, so $y$ is $x$ or its opposite. So $D$ sends a
 $x + T^ix = (x + Tx) + T(x + Tx) + \dots + T^{i-1}(x + Tx)$, since everything in the middle occurs twice. Each term is a turned $Dx$, and it lies in $V_j$, for $Dx$ does, and turning does not lead out of $V_j$.
 :::
 
-Imagine the sets $V_j$ as stairs. Turning the table does not lead from one stair to another, and what is more, it moves a pattern only by something that is lower. So the waiter knows at each moment on which stair they stand, though they cannot see the pattern.
+Imagine the sets $V_j$ as stairs. Turning the table does not lead from one stair to another, and what is more, it moves a pattern only by something that is lower. So if the waiter knew the stair before the turn, they know it afterwards, though they cannot see the pattern.
 
 :::law The waiter's list
 Let $n = 2^k$. There is a list of $2^{n-1} - 1$ moves that is certain for $n$ glasses, and no shorter one. If $n \geq 3$ is not a power of $2$, there is no list.
@@ -148,7 +148,7 @@ Let the host have a finite group $G$ of moves of $n \geq 2$ places, where differ
 
 If the number is a power of $2$, there are such stairs too: one goes up by patterns that [the whole group leaves alone](A:tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag), up to what is lower. And if it is not, there is an odd prime $q$ that divides the number, and then [an element $g$](A:grp.actions.cauchy) with $g^q = 1$, $g \neq 1$. It moves $q$ places in a circle, and as with three glasses the host needs only the powers of $g$.
 
-So whether the waiter can win depends on one property of the group: whether it belongs to the prime $2$. If one replaces the glasses by dials with $p$ positions, it depends in the same way on the prime $p$. This is what it means to look at a group *at one prime*. But most groups are not made of one prime. What does one see of them?
+So whether the waiter can win depends on one property of the group: whether it belongs to the prime $2$. If one replaces the glasses by dials with $p$ positions, it depends in the same way on the prime $p$. This is what it means to look at a group *at one prime*. But many groups are not made of one prime. What does one see of them?
 
 :::found
 - Differences in a ring of $2^k$ numbers come to zero
@@ -164,7 +164,7 @@ Eight teams play a knock-out tournament. In the first round there are four match
 :::piece bracket
 :::
 
-*Press two teams, and they change places.* If two teams that would play against each other in the first round change places, or if two halves of the plan do, it remains the same bracket. The piece counts the different ones that you have seen.
+*Press two teams, and they change places.* If the two sides of a match change places, in the first round, in the second or in the final, it remains the same bracket. The piece counts the different ones that you have seen.
 
 :::try count
 Show that there are exactly $315$ brackets for eight teams. How many of the $40\,320$ moves of the teams leave a given bracket the same?
@@ -181,7 +181,7 @@ Let $H$ be a group of moves of the eight teams whose number of elements is a pow
 +++ A hint
 $H$ moves the $315$ brackets. Into how large kinds does it divide them?
 +++ Ours
-Two brackets are of one kind if an element of $H$ leads from one to the other. The size of a kind is the index of a subgroup of $H$, so it divides the number of elements of $H$ and is a power of $2$: $1, 2, 4, \dots$ If all kinds had an even size, there would be an even number of brackets. So there is a kind with only one bracket.
+Two brackets are of one kind if an element of $H$ leads from one to the other. The size of a kind is the index of a subgroup of $H$, that is, the number of elements of $H$ divided by that of the subgroup. So it divides the number of elements of $H$ and is a power of $2$: $1, 2, 4, \dots$ If all kinds had an even size, there would be an even number of brackets. So there is a kind with only one bracket.
 :::
 
 So every such group, however one has found it, is hidden in the symmetries of a bracket. Mix the teams by any move which returns to the beginning after $2$, $4$ or $8$ times: there is a tournament plan that does not notice it.
@@ -190,7 +190,7 @@ So every such group, however one has found it, is hidden in the symmetries of a 
 Every group of moves of eight things whose number of elements is a power of $2$ consists of symmetries of a bracket. The groups with $128$ elements are exactly the groups of all symmetries of a bracket. There are $315$ of them, and they are looks of each other.
 :::
 
-(A **look** of a subgroup $H$ is a subgroup $gHg^{-1}$, the same thing seen from another place.)
+(A **look** of a subgroup $H$ is a subgroup $gHg^{-1}$, the same thing seen from another place. The usual word is *conjugate*.)
 
 :::try looks
 Prove the second and the third sentence.
@@ -228,7 +228,7 @@ Here one has to find in every group something that plays the role of the bracket
 If one of them is known, it can serve as a bracket for all the others.
 :::
 
-In our example the remainder is $1$ as well, for $315 = 2 \cdot 157 + 1$, and $4480 = 3 \cdot 1493 + 1$.
+For eight teams and $p = 2$ the number is $315 = 2 \cdot 157 + 1$. For nine people and $p = 3$ it is $1120 = 3 \cdot 373 + 1$. These are fewer than the $4480$ seatings, for always four seatings have the same symmetries: one can reverse all three tables at once, and also the order of the tables.
 
 :::found
 - $315$ brackets, an odd number
@@ -266,7 +266,7 @@ Now count, for a given group and a given prime, the $p$-elements. In the group o
 Let $G$ be a finite group with $p^km$ elements, where the prime $p$ does not divide $m$. Then the number of $p$-elements of $G$ is divisible by $p^k$.
 :::
 
-For five things, $120 = 8 \cdot 3 \cdot 5$, and $56 = 7 \cdot 8$, $21 = 7 \cdot 3$, $25 = 5 \cdot 5$. And $11\,264 = 88 \cdot 128$. The theorem is due to Georg Frobenius. We can prove it with nothing but parts and counting.
+For five things, $120 = 8 \cdot 3 \cdot 5$, and $56 = 7 \cdot 8$, $21 = 7 \cdot 3$, $25 = 5 \cdot 5$. And $11\,264 = 88 \cdot 128$. The theorem is due to Georg Frobenius. We can prove it with parts, counting and one known theorem.
 
 :::try frob
 Prove it. Assume that it is already known for all groups with fewer elements than $G$.
@@ -305,7 +305,7 @@ If there are more $p$-elements, there are at least $2p^k$, by the theorem. So a 
 :::found
 - Every element is a product of parts, one for each prime
 - The number of $p$-elements is divisible by the full power of $p$
-- One Sylow subgroup, or at least $2p^k$ elements
+- One Sylow subgroup, or at least $2p^k$ $p$-elements
 :::
 
 # Which numbers occur?
@@ -380,7 +380,7 @@ So the Sylow subgroups alone do not know how the group is put together. What a s
 But how far does one have to go out? Let $N(P)$ be the set of all $g$ in $G$ with $gPg^{-1} = P$. It is a subgroup that contains $P$, the nearest surroundings of $P$.
 
 :::law Near $P$
-Let $P$ be a Sylow subgroup of a finite group $G$ in which all elements commute with each other. If two elements $x$ and $y$ of $P$ are looks of each other in $G$, so $y = gxg^{-1}$ with $g$ in $G$, then already $y = nxn^{-1}$ with some $n$ in $N(P)$.
+Let $G$ be a finite group and $P$ a Sylow subgroup of $G$. Let all elements of $P$ commute with each other. If two elements $x$ and $y$ of $P$ are looks of each other in $G$, so $y = gxg^{-1}$ with $g$ in $G$, then already $y = nxn^{-1}$ with some $n$ in $N(P)$.
 :::
 
 :::try near
@@ -421,7 +421,7 @@ In general one needs not only $N(P)$, but also the surroundings of smaller subgr
 
 ## Almost everything is two
 
-One can also ask how many finite groups there are that belong to only one prime. There are $49\,910\,529\,484$ groups with at most $2000$ elements, if one does not distinguish groups with the same table. Of these $49\,487\,367\,289$ have exactly $1024 = 2^{10}$ elements. That is more than $99$ in $100$.
+One can also ask how many finite groups there are that belong to only one prime. There are $49\,910\,531\,351$ groups with at most $2000$ elements, if one does not distinguish groups with the same table. Of these $49\,487\,367\,289$ have exactly $1024 = 2^{10}$ elements. That is more than $99$ in $100$.
 
 For a long time one has suspected that this goes on: that almost all finite groups have a power of $2$ as their number of elements. In October 2026 [two](https://arxiv.org/abs/2610.11092) [manuscripts](https://arxiv.org/abs/2610.14509) appeared that prove it. (Both are new, and we do not know whether others have examined them.) If one takes by chance one of the groups with at most $x$ elements, the chance that it belongs to the prime $2$ tends to $1$.
 
@@ -434,7 +434,7 @@ So if somebody has built a table and has chosen its group by chance from a long 
 :::found
 - Two groups with the same Sylow subgroups
 - If $P$ commutes, one need not go farther than $N(P)$
-- Most finite groups belong to the prime $2$
+- Of the groups with at most $2000$ elements, more than $99$ in $100$ belong to the prime $2$
 :::
 
 # Your turn
@@ -496,7 +496,7 @@ For $m = 1$ every pattern dies out. For $n = 6$ only the patterns do that repeat
 
 **Stranger switches.** Let the positions of the switches be the elements of any finite group $S$ with more than one element, and let the waiter multiply by elements of $S$. If in $S$ the order does not matter, [one knows the answer](https://arxiv.org/abs/2210.09408): the waiter can win if and only if $S$ and the group of the table belong to the same prime, provided the table can be turned at all. What if the order matters? The article of 2022 in which Peter Kagey asked this contains a list for our two stranger switches. It took three years until somebody noticed that it does not work. In November 2026 [a manuscript was announced](https://github.com/6/clank-lab/pull/220) which claims that the answer is the same for all $S$. It says itself that no expert has reviewed it yet.
 
-**How many?** The groups with $1024$ elements have been counted. How many groups have $2048$ elements? [Nobody knows the exact number](https://www.math.auckland.ac.nz/~obrien/research/gnu.pdf), only that it is larger than $1\,774\,274\,116\,992\,170$. That most groups belong to the prime $2$ does not mean that we know them.
+**How many?** The groups with $1024$ elements have been counted. How many groups have $2048$ elements? [Nobody knows the exact number](https://www.math.auckland.ac.nz/~obrien/research/gnu.pdf), only that it is larger than $1\,774\,274\,116\,992\,170$. That so many groups belong to the prime $2$ does not mean that we know them.
 
 :::answer 3
 **How much of a finite group can be read off at one prime?** Give your answer for the last time. What always exists, what can be counted, and what remains hidden?
@@ -505,9 +505,9 @@ For $m = 1$ every pattern dies out. For $n = 6$ only the patterns do that repeat
 :::ours
 **Our answer.** For each prime $p$ there is a subgroup that has the full power of $p$ as its size, and up to looks there is only one. All that belongs to $p$ in the group lies in one of these subgroups: every element whose order is a power of $p$, and every subgroup whose size is one. For eight teams and the prime $2$ one can see them. They are the symmetries of brackets.
 
-Groups that belong to one prime have stairs, on which everything moves only by what is lower. That is why a blind waiter can win against them, and against no others.
+Groups that belong to one prime have stairs, on which everything moves only by what is lower. That is why a blind waiter can win against them if the things on the table have $p$ positions. With glasses this is the prime $2$. Against other groups no list is certain.
 
-Also numbers can be read off. The number of the Sylow subgroups leaves the remainder $1$, and the number of the elements that belong to $p$ is divisible by the full power. But not every number with the remainder $1$ occurs.
+Also numbers can be read off. The number of the Sylow subgroups leaves the remainder $1$, and the number of the elements that belong to $p$ is divisible by the full power. But if $p$ is odd, not every number with the remainder $1$ occurs.
 
 What one cannot see from $P$ alone is how the primes work together. The turns of a hexagon and the moves of three things have the same Sylow subgroups. To know which elements of $P$ are looks of each other in the group, one has to look at the surroundings of $P$. If everything in $P$ commutes, the nearest ones are enough.
 :::

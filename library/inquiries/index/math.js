@@ -1,6 +1,6 @@
 // What the pieces calculate. No drawing here, so that check.mjs can test it.
 export const left = (x, m) => ((x % m) + m) % m;
-const upto = (n) => Array.from({ length: n }, (_, i) => i);
+export const upto = (n) => Array.from({ length: n }, (_, i) => i);
 export const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 export const moves = (n) => (n ? moves(n - 1).flatMap((p) => upto(n).map((i) => [...p.slice(0, i), n - 1, ...p.slice(i)])) : [[]]);
 
@@ -100,9 +100,15 @@ export const subgroups = (n) => {
 // rows of numbers [step, remainder]
 export const taken = (rows, x) => rows.filter(([m, a]) => left(x - a, m) === 0).length;
 export const common = (rows) => rows.reduce((n, [m]) => (n * m) / gcd(n, m), 1);
+/** What a few rows take. If k rows take 2^k numbers that follow each other, they take all (Crittenden and Vanden Eynden, 1970), so nothing as long as the common step has to be gone through. */
 export const judge = (rows) => {
-  const N = common(rows), c = upto(N).map((x) => taken(rows, x));
-  return { N, free: c.filter((n) => !n).length, twice: c.filter((n) => n > 1).length, share: c.reduce((s, n) => s + n, 0) };
+  const N = common(rows);
+  return {
+    N,
+    free: upto(2 ** rows.length).some((x) => !taken(rows, x)),
+    twice: rows.some(([m, a], i) => rows.slice(0, i).some(([k, b]) => left(a - b, gcd(m, k)) === 0)),
+    share: rows.reduce((s, [m]) => s + N / m, 0),
+  };
 };
 
 // cells in the plane

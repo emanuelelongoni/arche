@@ -27,7 +27,7 @@ It depends only on which letter is multiplied by $x_1$. That can be $x_2$, $x_3$
 The expression remains as it is if $x_1$ and $x_2$ change places, if $x_3$ and $x_4$ do, and if the two pairs do. Together these are $2 \cdot 2 \cdot 2 = 8$ moves. If some move $g$ leads to another value, exactly the moves $gh$ lead there, where $h$ is one of the $8$. So each value arises $8$ times, and $24 : 8 = 3$.
 :::
 
-Let us keep this in general. The moves of some things are a **group**: one can do one after the other ($gh$ means first $h$, then $g$), there is the move $1$ that does nothing, and each $g$ is undone by $g^{-1}$. The moves that do not change a certain expression are a group by themselves, a **subgroup** $H$. For every $g$ the elements $gh$ with $h$ in $H$ form a **lot** $gH$. Two moves give the same value exactly if they lie in the same lot. The number of lots is called the **index** of $H$ in $G$, and is written $[G : H]$.
+Let us keep this in general. The moves of some things are a **group** $G$: one can do one after the other ($gh$ means first $h$, then $g$), there is the move $1$ that does nothing, and each $g$ is undone by $g^{-1}$. The moves that do not change a certain expression are a group by themselves, a **subgroup** $H$. For every $g$ the elements $gh$ with $h$ in $H$ form a **lot** $gH$. Two moves give the same value exactly if they lie in the same lot. The number of lots is called the **index** of $H$ in $G$, and is written $[G : H]$.
 
 :::law Values
 Let an expression in $n$ letters be given, and let $H$ be the subgroup of the moves of the letters that do not change it. Then the number of its values is the index of $H$, and each value arises from as many moves as $H$ has. So the number of values divides $1 \cdot 2 \cdots n$.
@@ -62,7 +62,7 @@ Put $y = x^2$.
 +++ Ours
 Each of the six products occurs in exactly one of the three values. So their sum is $-3$.
 
-From $y^2 - 3y + 1 = 0$ follows $y = \frac{3 \pm \sqrt5}2$. Both are positive. Let $\pm s$ and $\pm t$ be the four solutions. Then $s^2t^2 = 1$, so $st = 1$ if $s$ and $t$ are positive, and $s^2 + t^2 = 3$. Pairing $s$ with $-s$ gives $-s^2 - t^2 = -3$. Pairing $s$ with $t$ gives $st + st = 2$, and pairing $s$ with $-t$ gives $-2$. The sum is $-3$. The solutions themselves need roots of roots, and the three values are whole numbers.
+From $y^2 - 3y + 1 = 0$ follows $y = \frac{3 \pm \sqrt5}2$. Both are positive. Let $\pm s$ and $\pm t$ be the four solutions. Then $s^2t^2 = 1$, so $st = 1$ if $s$ and $t$ are positive, and $s^2 + t^2 = 3$. Pairing $s$ with $-s$ gives $-s^2 - t^2 = -3$. Pairing $s$ with $t$ gives $st + st = 2$, and pairing $s$ with $-t$ gives $-2$. The sum is $-3$. The solutions themselves need $\sqrt5$: they are $\frac{\pm1 \pm \sqrt5}2$. The three values are whole numbers.
 :::
 
 Then he turned to five letters. There one would need an expression with at most four values. He did not find a useful one. Was he only unlucky?
@@ -148,7 +148,7 @@ There are $120$ ways to put the letters on the corners. Ten of them give the sam
 
 The expression
 $$(x_1x_2 + x_2x_3 + x_3x_4 + x_4x_5 + x_5x_1)(x_1x_3 + x_3x_5 + x_5x_2 + x_2x_4 + x_4x_1)$$
-is the product for the pentagon and the star. It has one value for each couple. Different couples give different expressions, because one can read off the two factors: they cannot be divided into factors any further, and a factor names its five pairs.
+is the product for the pentagon and the star. It has one value for each couple. Different couples give different expressions, because one can read off the two factors: they cannot be divided into factors any further, and a factor names its five pairs. (If such a sum were a product of two factors with letters in both, no letter could occur in both of them, since there are no squares. Then each letter of the one would be paired with each letter of the other. That makes $1 \cdot 4$ or $2 \cdot 3$ pairs, and not five. And a division into factors that cannot be divided is possible in only one way, up to numbers as factors.)
 :::
 
 So the $120$ moves of five letters also move *six* things, the couples, and different moves move them differently. Five letters have a second picture, in which there are six. With such an expression of six values one gets an equation of degree six for an equation of degree five. That does not look like progress. And yet it is useful: it can be used to [find out whether an equation of degree five can be solved by roots](https://en.wikipedia.org/wiki/Quintic_function).
@@ -164,7 +164,7 @@ So the $120$ moves of five letters also move *six* things, the couples, and diff
 
 Turn the question round. Now the index is given, a number $n$, and we ask for all subgroups that have it. For this take the freest group with two letters. Its elements are the words in $a$, $b$, $a^{-1}$ and $b^{-1}$. A letter and its opposite, side by side, may be struck out, and otherwise there is no rule.
 
-Such a subgroup looks like a house. There are $n$ rooms. In each room there are two doors that lead out, one with the sign $a$ and one with the sign $b$, and each room is entered by one door $a$ and by one door $b$. (A door may lead back into the same room.) A word is a way through the house. You stand in the room $1$.
+Such a subgroup looks like a house. There are $n$ rooms. In each room there are two doors that lead out, one with the sign $a$ and one with the sign $b$, and each room is entered by one door $a$ and by one door $b$. (A door may lead back into the same room.) A word is a way through the house. Read it from the right. For $a^{-1}$ go backwards through the door $a$ that leads into your room. Two words are multiplied by writing one after the other. You stand in the room $1$.
 
 :::piece rooms
 :::
@@ -203,7 +203,7 @@ $n = 1$: $s_1 = 1$. $n = 2$: $4 = s_1 \cdot 1 \cdot 1 + s_2 \cdot 1$, so $s_2 = 
 A group that is generated by finitely many elements has for each $n \ge 1$ only finitely many subgroups of index $n$. With two generators there are at most $n \cdot n!$. The group of the words in two letters without rules has $1, 3, 13, 71$ for $n = 1, 2, 3, 4$.
 :::
 
-(For the bound: a subgroup of index $n$ has $(n-1)!$ houses with names, and there are at most $(n!)^2$ altogether.)
+(For the bound: a subgroup of index $n$ has $(n-1)!$ houses with names, and there are at most $(n!)^2$ altogether. If there are rules, the lots make a house as before, and the house determines the subgroup. With $r$ generators there are at most $(n!)^r$ houses.)
 
 This has a consequence that one does not expect. Take a group and a map $f$ from the group to itself with $f(xy) = f(x)f(y)$, which reaches every element. For finite groups such a map can send no two elements to the same place, for a reason of counting. For infinite groups this need not be so.
 
@@ -228,7 +228,7 @@ So if in a group with finitely many generators each element other than $1$ is mi
 :::found
 - A subgroup of index $n$ is a house with $n$ rooms
 - $1, 3, 13, 71$, and a rule to go on
-- A map onto itself that forgets something forgets only what lies in all subgroups of finite index
+- If a group with finitely many generators is mapped onto itself, only what lies in all subgroups of finite index can be forgotten
 :::
 
 # Ways that come back
@@ -264,20 +264,20 @@ Let the word lead through the rooms $1 = r_0, r_1, \dots, r_l = 1$. Between two 
 :::
 
 :::try free
-Show that between the $n + 1$ rounds there are no rules: a product of rounds and undone rounds, in which no round stands next to itself undone, is not $1$.
+Show that between the $n + 1$ rounds there are no rules: a product of at least one round or undone round, in which no round stands next to itself undone, is not $1$.
 +++ A hint
 Each round passes a door that no other round passes. Can this step be struck out?
 +++ Ours
 Write down the product as a word in $a$ and $b$ and strike out what can be struck out. In each round the step through its own door, the one that is not green, has only green steps before and after it. Between the special steps of two neighbouring rounds there is a green way home and a green way out. Strike out in it what can be struck out. What is left is the green way from the end of the first door to the beginning of the second one, without turning back.
 
-Can now a special step meet another one and be struck out with it? Then nothing would be between them, and the second would be the first one undone, so the second round would be the first round undone. That was excluded. So all special steps remain, and the word is not empty.
+A special step cannot be struck out with a green one, for this must be the same door used backwards, and its door is not green. Can now a special step meet another one and be struck out with it? Then nothing would be between them, and the second would be the first one undone, so the second round would be the first round undone. That was excluded. So all special steps remain, and the word is not empty.
 :::
 
 :::law One more than the index
 In the group of the words in two letters without rules let $H$ be a subgroup of the finite index $n$. Then $H$ is itself a group of words without rules, in $n + 1$ letters. With $r \ge 1$ letters instead of two there are $n(r - 1) + 1$.
 :::
 
-(With $r$ letters there are $rn$ doors, and $n - 1$ of them are green.) So subgroups of large index are *larger* in one sense: they need more letters. The number of letters less one is multiplied by the index. For two letters, less one, this is $1 \cdot n$.
+(With $r$ letters there are $rn$ doors, and $n - 1$ of them are green.) So with two or more letters, subgroups of large finite index are *larger* in one sense: they need more letters. The number of letters less one is multiplied by the index. For two letters, less one, this is $1 \cdot n$.
 
 :::try even
 Take all words of even length in two letters. Show that they are a subgroup of index $2$, and find three words from which they can all be made.
@@ -294,10 +294,10 @@ For the second part look at the house: it is a line of rooms. How far does a fin
 +++ Ours
 The rooms are the lots $gH$, and the $r$ generators are the doors. The green tree and the rounds are the same as before, and also the proof that each way home is a product of rounds. (Only that there are no rules between them is no longer certain.)
 
-For the second part let a word lead to the room with the number (letters $a$) less (letters $a^{-1}$). The door $a$ leads from each room to the next one, and the door $b$ back into the same room. Suppose that finitely many words of $H$ were enough. Walking along each of them one gets only to finitely many rooms, let us say from $-s$ to $s$. So all their products pass the doors $b$ only in these rooms, except for steps that can be struck out. But $a^{-s-1}\,b\,a^{s+1}$ is in $H$, nothing in it can be struck out, and it passes the door $b$ in the room $s + 1$.
+For the second part let a word lead to the room with the number (letters $a$) less (letters $a^{-1}$). The door $a$ leads from each room to the next one, and the door $b$ back into the same room. Suppose that finitely many words of $H$ were enough. Walking along each of them one gets only to finitely many rooms, let us say from $-s$ to $s$. Each of these words, and each of them undone, begins and ends in the room $0$. So all their products pass the doors $b$ only in these rooms, and striking out adds no new steps. But $a^{-s-1}\,b\,a^{s+1}$ is in $H$, nothing in it can be struck out, and it passes the door $b$ in the room $s + 1$.
 :::
 
-There is a strange consequence. In the group of the words in two letters a subgroup that is made of five letters without rules has either the index $4$, or an infinite one. One only has to count its letters, and one knows how thin it lies.
+There is a strange consequence. In the group of the words in two letters a subgroup that is made of five letters without rules has either the index $4$, or an infinite one. One only has to count its letters, and one knows how thin it lies. (The number of letters is determined by the group: a group without rules in $r$ letters has $2^r - 1$ subgroups of index $2$.)
 
 :::found
 - For each house a green tree and $n + 1$ rounds
@@ -308,7 +308,7 @@ There is a strange consequence. In the group of the words in two letters a subgr
 # Every number is taken
 @ Can one share out the numbers among a few rows?
 
-The even numbers and the odd numbers share all whole numbers between them. So do the multiples of $3$ and what is left if one divides once more: some numbers are taken in steps of $2$, some in steps of $4$, and again some in steps of $4$. A **row** with the step $m$ consists of all whole numbers that leave a certain remainder on division by $m$. It is a lot of the multiples of $m$, which have the index $m$ in the whole numbers.
+The even numbers and the odd numbers share all whole numbers between them. One can divide the odd numbers once more. Then some numbers are taken in steps of $2$, some in steps of $4$, and again some in steps of $4$. A **row** with the step $m$ consists of all whole numbers that leave a certain remainder on division by $m$. It is a lot of the multiples of $m$, which have the index $m$ in the whole numbers.
 
 :::piece cover
 :::
@@ -323,7 +323,7 @@ Let $N$ be a common multiple of all steps. Among $N$ numbers in succession there
 If all are taken, some of them several times, the sum is larger than $1$. For then two rows have a number in common, and so also a number among each $N$ in succession.
 :::
 
-Each row takes a share, the inverse of its index. With this one sees at once that $\frac12 + \frac13 + \frac16 = 1$ might be possible. Try it. It does not work, for a row with the step $2$ and one with the step $3$ always meet, since $2$ and $3$ have no common divisor. Is there perhaps a better choice of different steps?
+Each row takes a share, the inverse of its index. With this one sees at once that $\frac12 + \frac13 + \frac16 = 1$ might be possible. Try it. It does not work, for a row with the step $2$ and one with the step $3$ always meet, since $2$ and $3$ have no common divisor except $1$. Is there perhaps a better choice of different steps?
 
 :::try largest
 Rows with the steps $m_1, \dots, m_r$, at least two of them, take every number exactly once. Show that the largest step occurs at least *twice*.
@@ -367,7 +367,7 @@ All looks contain the element $1$.
 If $g'$ lies in the lot $gH$, so $g' = gh$, then $g'Hg'^{-1} = ghHh^{-1}g^{-1} = gHg^{-1}$. So there are at most $m$ looks, one for each lot. Each has the share $\frac1m$ of the group. So together they could fill the group only if there are $m$ of them and no two have an element in common. But all contain $1$, and $m \geq 2$. So something is missing.
 :::
 
-So if a group moves things and each of its moves is a look of a move from $H$, then $H$ is already everything.
+So if $H$ is a subgroup of a *finite* group $G$, and each element of $G$ is $ghg^{-1}$ with some $h$ in $H$ and some $g$ in $G$, then $H$ is already everything. For infinite groups this can fail.
 
 And infinite indices? A lot of a subgroup of infinite index should have the share $0$. That is true in the following sense.
 
@@ -386,7 +386,7 @@ The plane with addition is a group, and a line through the origin is a subgroup.
 :::found
 - Shares: $\frac1{m_1} + \dots + \frac1{m_r} = 1$
 - The largest step occurs twice, by arrows on a clock
-- The looks of a subgroup never fill a finite group, and finitely many lots of infinite index never fill any group
+- The looks of a subgroup that is not everything never fill a finite group, and finitely many lots of infinite index never fill any group
 :::
 
 # The area of a cell
@@ -417,7 +417,7 @@ Let $v$ and $w$ be two whole vectors in the plane that do not lie on one line. T
 
 (The formula for the area is the [determinant](A:lin.volume.eg-parallelogram).)
 
-So the index can be seen and measured. A subgroup of the index $5$ has cells of the size $5$. If $v$ and $w$ are changed so that the same points are reached, the shape of the cell changes and the area does not.
+So the index can be seen and measured. A subgroup of the index $5$ has cells of the size $5$. If $v$ and $w$ are changed so that the same points are reached, the shape of the cell can change, but the area cannot.
 
 :::try leaper
 A knight jumps by $(1, 2)$ and by all vectors that come from it if one changes the signs or exchanges the two numbers, eight altogether. A *camel* jumps by $(1, 3)$ in the same way, a *zebra* by $(2, 3)$. In how many lots does the board fall for each of them?
@@ -431,7 +431,7 @@ The camel makes $(1, 3) + (1, -3) = (2, 0)$, and in the same way $(0, 2)$. With 
 The zebra makes $(4, 0)$ from $(2, 3)$ and $(2, -3)$, and $(6, 0)$ from $(3, 2)$ and $(3, -2)$. So it makes $(2, 0)$, and in the same way $(0, 2)$. With these $(2, 3)$ becomes $(0, 1)$. So it reaches everything.
 :::
 
-How many subgroups of index $n$ are there in the board? For words in two letters there were $1, 3, 13, 71$. Now $a$ and $b$ may change places, and there are far fewer.
+How many subgroups of index $n$ are there in the board? For words in two letters there were $1, 3, 13, 71$. Now $a$ and $b$ may change places, and from $n = 3$ on there are fewer.
 
 :::try sigma
 Show that each subgroup of index $n$ of the whole vectors in the plane has exactly one pair of generators of the form $(d, 0)$ and $(k, e)$ with $de = n$ and $0 \le k < d$. How many are there for $n = 1, 2, 3, 4, 5, 6$, and for a prime?
@@ -587,9 +587,9 @@ The subgroup that $(1, 0)$ and $(0, n)$ generate has the index $n$ and contains 
 :::
 
 :::ours
-**Our answer.** The index says in how many ways something looks different when the group moves it. So it is a count of values, of rooms, and of lots. It also says how much of the group a lot takes: the share is its inverse, and for a grid in the plane this is the size of a cell.
+**Our answer.** The index says in how many ways something looks different when the group moves it. So it is a count of values, of rooms, and of lots. It also says how much of the group a lot takes: the share is its inverse. For a subgroup of finite index among the whole points of the plane, the index is the area of a cell.
 
-A small index leaves little room. The group moves few lots, and if it is larger than the group of all their moves, much of it does not move them at all. So there is a normal subgroup, and in five or more letters this forbids all expressions with three or four values. A finite index still brings a normal subgroup, there are only finitely many subgroups of each index if there are finitely many generators, and among more points than lots two are in the same one. The number of generators does not grow faster than the index.
+A small index leaves little room. The group moves few lots, and if it is larger than the group of all their moves, some move other than $1$ does not move them at all. So there is a normal subgroup other than $\{1\}$ inside the given one, and in five or more letters this forbids all expressions with three or four values. A finite index still brings a normal subgroup, there are only finitely many subgroups of each index if there are finitely many generators, and among more points than lots two are in the same one. For a finite index $n$ and $r \ge 1$ generators of the group, $n(r - 1) + 1$ generators are enough for the subgroup.
 
 The index does not say how the lots lie. A grid of large index can have a very short vector, and two subgroups with the same index can be quite different.
 :::

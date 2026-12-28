@@ -18,6 +18,7 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace (V 2) M] [IsManifold (�
 section
 variable [IsManifold (𝓡 2) 1 M]
 
+omit [IsManifold (𝓡 2) ∞ M] [T2Space M] [SecondCountableTopology M] [IsManifold (𝓡 2) 1 M] in
 /-- Every neighbourhood of the critical point contains the points obtained by
 small displacements in its Morse coordinates. -/
 private lemma move {k l : ℕ} (F : Form (𝓡 2) f (f p) p k l)
@@ -140,7 +141,7 @@ theorem passes (e : M ≃ₜ Surface (S 2)) (hf : ContMDiff (𝓡 2) 𝓘(ℝ) �
     (peaks : Nat.card {p // Nondeg (m := 2) f p 2} = 2) :
     Nat.card {p // Nondeg (m := 2) f p 1} = 7 := by
   have balance := (counts hf hn).2.2
-  rw [Smooth.orientable ℚ 2 e, pits, peaks] at balance
+  simp only [Smooth.orientable ℚ 2 e, pits, peaks] at balance
   omega
 
 end

@@ -99,3 +99,21 @@ test("limits of functions: the tools come alive and answer", async ({ page }) =>
     expect(errors).toEqual([]);
   }
 });
+
+test("the best line is found by hand, the errors are levelled, and a tolerance asks for a degree", async ({ page }) => {
+  await open(page, "/read/dev.ana.approx.equioscillation.room-for-one-line");
+  const line = page.locator(".plate", { has: page.getByRole("slider", { name: "The height of the line at 0" }) });
+  await expect(line.locator(".big")).toHaveText("The greatest error is 0.25.");
+  await press(page, line.getByRole("slider", { name: "The height of the line at 0" }), "ArrowUp", 5);
+  await press(page, line.getByRole("slider", { name: "The height of the line at 1" }), "ArrowUp", 5);
+  await expect(line.locator(".big")).toHaveText("The greatest error is 0.125.");
+  await expect(line).toContainText("It is reached at three places.");
+  const level = page.locator(".plate", { has: page.getByRole("group", { name: "The greatest degree" }) });
+  await expect(level.locator(".big")).toHaveText("The best error is at least 0.1035 and at most 0.1465.");
+  await level.getByRole("button", { name: "Move the points to the tops" }).click();
+  await expect(level.locator(".big")).toHaveText("The best error is about 0.1250.");
+  const degree = page.locator(".plate", { hasText: "The error may be at most" });
+  await expect(degree.locator(".big")).toHaveText("Degree 28 is enough, and degree 27 is not.");
+  await degree.getByRole("button", { name: "eˣ, smooth" }).click();
+  await expect(degree.locator(".big")).toHaveText("Degree 3 is enough, and degree 2 is not.");
+});

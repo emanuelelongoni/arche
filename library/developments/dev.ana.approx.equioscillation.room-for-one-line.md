@@ -104,7 +104,7 @@ $$\lambda_k = \prod_{j \ne k}\frac1{|t_k - t_j|} > 0 .$$
 
 Any $n + 2$ values at the points are taken by [exactly one polynomial](/atom/ring.interpolation.lagrange) of degree at most $n + 1$, and its coefficient of $x^{n+1}$ is, up to the sign, the sum of the values with the weights $\lambda_0, -\lambda_1, \lambda_2, \dots$ For a polynomial $q$ of degree at most $n$ this coefficient is $0$. So this sum does not see such a $q$ at all, and
 
-$$\Bigl|\sum_k(-1)^k\lambda_kf(t_k)\Bigr| = \Bigl|\sum_k(-1)^k\lambda_k\bigl(f(t_k) - q(t_k)\bigr)\Bigr| \le \sum_k\lambda_k\cdot\max|f - q| .$$
+$$\begin{aligned}\Bigl|\sum_k(-1)^k\lambda_kf(t_k)\Bigr| &= \Bigl|\sum_k(-1)^k\lambda_k\bigl(f(t_k) - q(t_k)\bigr)\Bigr| \\ &\le \sum_k\lambda_k\cdot\max|f - q| .\end{aligned}$$
 
 On the left there is no $q$. So the left side, divided by the sum of the weights, is a bound for all polynomials of degree at most $n$ together. For the levelled one all terms in the middle have the same sign, and the bound is exactly $h$.
 
@@ -116,7 +116,7 @@ The weights are $\frac1{\frac14\cdot1} = 4$, then $\frac1{\frac14\cdot\frac34} =
 
 ::proofs zeros-or-weights
 
-It is also the reason why moving the points helps. Let $p$ be levelled with the size $h > 0$, and move the points to places where its errors still alternate, are at least $h$ in size, and at one place are larger. The new bound is the average of these sizes with the new weights, all of them positive. So it is larger than $h$. The lower bound climbs with every step.
+The weights also show why moving the points helps. Let $p$ be levelled with the size $h > 0$, and move the points to places where its errors still alternate, are at least $h$ in size, and at one place are larger. The new bound is the average of these sizes with the new weights, all of them positive. So it is larger than $h$. The lower bound climbs with every step.
 
 ## The smallest wave
 

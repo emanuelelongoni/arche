@@ -71,7 +71,7 @@ export default function Levelling() {
           ) : (
             <p className="big">{done ? `The best error is about ${dec(h, 4)}.` : `The best error is at least ${down(h)} and at most ${up(high)}.`}</p>
           )}
-          <p>{none ? "Move one of the points." : done ? "The errors at your points are, as nearly as one can see, the greatest ones, and they alternate. Nothing can be improved." : "At your points the error has the size of the shaded band. Elsewhere it goes further, up to the dashed lines."}</p>
+          <p>{none ? "Move one of the points." : done ? "The errors at your points are, as nearly as one can see, the greatest ones, and they alternate. Nothing can be improved." : "At your points the error has the size of the light band. Elsewhere it goes further, up to the dashed lines."}</p>
           <p>
             <button type="button" className="drill__link" disabled={done || !next} onClick={() => next && setAt(next)}>
               Move the points to the tops

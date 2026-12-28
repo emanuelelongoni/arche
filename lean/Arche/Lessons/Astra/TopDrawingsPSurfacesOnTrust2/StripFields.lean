@@ -131,7 +131,7 @@ on a single border in strips, Step 8. -/
 theorem twins {ι K : Type} {J : ι → Type} (k : ∀ i, J i → K)
     (inj : ∀ i, Injective (k i))
     (two : ∀ i (x : J i), {j | k i x ∈ range (k j)}.ncard = 2) :
-    ∃ swap : Equiv.Perm (Σ i, J i), ∀ u, u.1 ≠ (swap u).1 ∧ k u.1 u.2 = k (swap u).1 (swap u).2 := by
+    ∃ swap : Equiv.Perm (Σ i, J i), Involutive swap ∧ ∀ u, u.1 ≠ (swap u).1 ∧ k u.1 u.2 = k (swap u).1 (swap u).2 := by
   let label := fun u : Σ i, J i => k u.1 u.2
   have separate {u v : Σ i, J i} (h : label u = label v) (e : u.1 = v.1) : u = v := by
     rcases u with ⟨i,x⟩
@@ -162,7 +162,7 @@ theorem twins {ι K : Type} {J : ι → Type} (k : ∀ i, J i → K)
   have prop (u) : label (flip u) = label u ∧ flip u ≠ u := (ex u).choose_spec.1
   have inv : Involutive flip := fun u =>
     (ex (flip u)).unique (prop _) ⟨(prop _).1.symm,(prop _).2.symm⟩
-  exact ⟨Involutive.toPerm flip inv,fun u =>
+  exact ⟨Involutive.toPerm flip inv,inv,fun u =>
     ⟨fun e => (prop u).2 (separate (prop u).1 e.symm),(prop u).1.symm⟩⟩
 
 /-- Assemble the comparison along a finite family of chart strips. -/
@@ -180,7 +180,7 @@ theorem compare {ι K : Type} [Fintype ι] (H : Immersion S E)
   let D := fun i => data H V W (A i) (v i) (w i)
   let a := fun e : Σ i, (A i).s.Occ (C i) =>
     (D e.1).arc ((A e.1).s.part (C e.1) e.2)
-  obtain ⟨sw,opp⟩ := twins k inj two
+  obtain ⟨sw,_,opp⟩ := twins k inj two
   have pair (e) : Paired (a e) (a (sw e)) :=
     Sheet.pair (reads _ _ _ _ _ _) (reads _ _ _ _ _ _)
       (agree _ _ _ _ (opp e).2) (dis _ _ (opp e).1)

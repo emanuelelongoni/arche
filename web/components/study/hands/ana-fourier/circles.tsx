@@ -22,10 +22,13 @@ export default function Circles() {
   const one = 140 / reach;
   const { L, A } = measures(motions);
   const point = r.every((c) => c === 0);
-  const [square, four] = [L * L, 4 * Math.PI * A];
+  /** The area, divided by π/100, is a whole number. So its sign is known without rounding. */
+  const whole = r.reduce((s, c, i) => s + N[i] * c * c, 0);
   const round = !point && r.slice(1).every((c) => c === 0);
   const single = r.filter(Boolean).length === 1;
   const n = N[r.findIndex(Boolean)];
+  const part = (400 * Math.PI * A) / (L * L);
+  const percent = whole === 0 ? "0 %" : Math.abs(part) < 0.5 ? "nearly 0 %" : part >= 99.5 && !round ? "just below 100 %" : `${dec(part, 0)} %`;
   return (
     <>
       <p>Five circular motions make a closed curve. Pull their radii. Or begin with</p>
@@ -44,7 +47,7 @@ export default function Circles() {
               </span>
             ))}
           </p>
-          <p className="big">{point ? "The point stands still." : `4πA is ${dec((100 * four) / square, 0)} % of L².`}</p>
+          <p className="big">{point ? "The point stands still." : `4πA is ${percent} of L².`}</p>
           <p>
             {point
               ? "Length and area are 0."
@@ -54,18 +57,20 @@ export default function Circles() {
                   ? n < 0
                     ? "A circle, but run through clockwise. So the area counts as negative."
                     : `A circle, run through ${n} times. The area counts ${n} times, but L² has grown ${n * n} times.`
-                  : four < 0
+                  : whole === 0
+                    ? "The areas with their signs cancel."
+                    : whole < 0
                     ? "The clockwise motions win, and the area counts as negative."
                     : "It never passes 100 %, and only a circle that is run through once reaches it."}
           </p>
           {!point && (
             <p>
-              Length <i>L</i> = {dec(L, 2)}, area <i>A</i> = {dec(A, 2)}.
+              Length <i>L</i> = {dec(L, 2)}, area <i>A</i> = {dec(whole && A, 2)}.
             </p>
           )}
         </Say>
       </div>
-      <p className="lab">The drawing is scaled so that the curve fits in. Where the curve crosses itself, the area counts each part as often as the curve goes round it.</p>
+      <p className="lab">The drawing is scaled so that the curve fits in. The speed is not constant for most of these curves, so the length is the integral of the speed. Where the curve crosses itself, the area counts each part as often as the curve goes round it, and clockwise rounds with a minus sign.</p>
     </>
   );
 }

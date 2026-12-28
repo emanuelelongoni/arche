@@ -31,13 +31,13 @@ The second proof shows only this: *if* there is a largest whole number, it is $1
 Both proofs show that nothing else can be best. That something is best is missing. For the numbers it is false. For the fences it is true, but it must be proved.
 :::
 
-One can prove it, with some effort, by a [theorem on closed and bounded sets](/read/dev.ana.line.equivalent-forms.six-promises). We shall go another way. We compare *every* fence directly with the circle, and never ask whether there is a best one. For this we need a formula for the length and the area. The waves will give it.
+One can prove it with a sequence of better and better fences. But then one must show that these have a limit, and that the limit is again a fence of the same length. We shall go another way. We take *every* fence without corners, compare it directly with the circle, and never ask whether there is a best one. For this we need a formula for the length and the area. The waves will give it.
 
 ::drills improve
 
 ## The slowest wave
 
-First a warm-up without curves. A real function $f$ on a circle has the average $0$. It swings above and below. How flat can it be, if it is not $0$? Compare the mean square of $f$ with that of its slope.
+First a warm-up without curves. Let $f$ be a real function with period $1$ and a continuous derivative. Let it have the average $0$, and let it not be $0$ everywhere. So it swings above and below $0$. How flat can it be? Compare the mean square of $f$ with that of its slope.
 
 We know two things. [The shares determine the mean square](/read/dev.ana.fourier.unique.invisible-to-powers): $\int_0^1|f|^2 = \sum|\hat f(n)|^2$. And [a derivative multiplies the share at $n$ by $2\pi in$](/read/dev.ana.fourier.smooth.same-waves-moved).
 
@@ -86,9 +86,9 @@ With $\varphi = 2\pi x$ it is $(2 + 1)\cos\varphi + i(2 - 1)\sin\varphi$. So it 
 
 ## Length and area
 
-Let the point move with constant speed. Then the speed is the length $L$ of the curve, since a round takes the time $1$. So $|z'(x)| = L$ for all $x$. [This is no loss.][^speed]
+The fence has no corners. So let the point move with constant speed. Then the speed is the length $L$ of the curve, since a round takes the time $1$. So $|z'(x)| = L$ for all $x$. [Every fence without corners can be run through in this way.][^speed]
 
-[^speed]: For a curve with a continuous derivative that is never $0$, one can take the length of the way as the new time. This changes neither the length nor the area.
+[^speed]: Without corners means: one can run through the fence with a continuous velocity that is never $0$. Then one can take the length of the way, divided by $L$, as the new time. This changes neither the length nor the area. The inequality holds for fences with corners, too, but this needs one more step.
 
 :::write formulas proof | Two formulas
 Let $z$ have period $1$, a continuous derivative and constant speed $L$, and let $c_n = \hat z(n)$. The area is
@@ -132,7 +132,9 @@ A circle encloses more than any other curve of the same length, *because $n^2 \g
 *What about crossings?* If a curve crosses itself, $A$ counts each part of the plane as often as the curve winds round it, with a sign. The theorem holds all the same. The circle that is run through twice is the motion $re_2$. It has $L = 4\pi r$ and $A = 2\pi r^2$, so $L^2$ is $16\pi^2r^2$, and $4\pi A$ is only half of this.
 :::
 
-And the improvement of the beginning? No curve was improved here. The formula says at once, for each curve, how far it is from the best: every motion except $n = 0$ and $n = 1$ costs $4\pi^2(n^2 - n)|c_n|^2$. A curve for which $L^2 - 4\pi A$ is small has only small other motions. So it is nearly a circle.
+And the improvement of the beginning? No curve was improved here. The formula says at once, for each curve, how far it is from the best: every motion except $n = 0$ and $n = 1$ costs $4\pi^2(n^2 - n)|c_n|^2$. Let $D = L^2 - 4\pi A$. All these other motions together move a point by [at most $\frac{\sqrt{2D}}{2\pi}$][^near]. So if $D$ is small compared with $L^2$, the curve is nearly a circle.
+
+[^near]: By the inequality of Cauchy and Schwarz the square of $\sum|c_n|$, without $n = 0$ and $n = 1$, is at most $\sum(n^2 - n)|c_n|^2 = \frac D{4\pi^2}$ times $\sum\frac1{n^2 - n}$. The last sum is $2$, for $\frac1{n^2 - n} = \frac1{n - 1} - \frac1n$.
 
 ::live ana-fourier/circles
 
@@ -144,9 +146,9 @@ And the improvement of the beginning? No curve was improved here. The formula sa
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To show that everything else can be improved is not enough. There might be no best one.
-- If one has a formula for the difference to the best, one need not ask if a best one exists.
+- If one can name a candidate, and show that the difference to every other one is never negative, the candidate is a best one. Then one need not ask if a best one exists.
 - With waves, an inequality between a function and its slope is an inequality between whole numbers, one for each frequency. Equality holds where the numbers are equal.
-- A closed curve is a sum of circular motions. The one with frequency $n$ gives $n^2$ to the square of the length and $n$ to the area, up to factors.
+- A closed curve is a sum of circular motions. The one with frequency $n$ gives $4\pi^2n^2|c_n|^2$ to the mean square of the speed and $\pi n|c_n|^2$ to the area. At constant speed the mean square of the speed is $L^2$.
 :::
 
 The waves have turned a question of geometry into one about whole numbers. They do the same with heat: [What happens if each wave fades at its own rate?](/read/dev.ana.fourier.heat.fine-pattern-gone)

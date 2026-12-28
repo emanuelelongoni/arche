@@ -104,6 +104,12 @@ test("curves, the cut, the balance, running intervals and bells", async ({ page 
   await expect(plates(page)).toContainText("4πA is 50 % of L².");
   await slide(page, "Radius for n = 2", "ArrowLeft", 7);
   await expect(plates(page)).toContainText("The point stands still.");
+  for (const [n, times] of [["1", 3], ["2", 6], ["-1", 9]] as const) await slide(page, `Radius for n = ${n}`, "ArrowRight", times);
+  await expect(plates(page)).toContainText("The areas with their signs cancel.");
+  await slide(page, "Radius for n = -1", "ArrowLeft", 9);
+  await slide(page, "Radius for n = 2", "ArrowLeft", 5);
+  await slide(page, "Radius for n = 1", "ArrowRight", 7);
+  await expect(plates(page)).toContainText("just below 100 %");
 
   await open(page, "/read/dev.ana.fourier.divergence.half-of-a-small-sum");
   await plates(page).getByRole("button", { name: "Q with n = 400" }).click();

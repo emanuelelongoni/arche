@@ -94,7 +94,52 @@ theorem simple (p : Closed γ a b) (ab : a < b) (inj : InjOn γ (Ico a b)) :
   rcases hh with ⟨hc, hp, hm⟩|⟨hc,hp,hm⟩
   · exact .inl ⟨by rw [hc,one_re],hp,hm⟩
   · exact .inr ⟨by rw [hc,neg_re,one_re],hp,hm⟩
-/-- The same example also invalidates the first inference of step 4. -/
+
+/-- geo.curves.inside-once.proof. Signed area holds for every closed
+piecewise C¹ path. Only the assertions about an inside and an outside
+need a nondegenerate interval and simplicity. The orientation works for
+all regular parameters at once, with a possibly different radius at each. -/
+theorem certificate (p : Closed γ a b) :
+    volume (trace γ a b) = 0 ∧
+    (∃ R : ℝ, 0 < R ∧ ∀ z, R ≤ ‖z‖ → wind γ a b z = 0) ∧
+    Integrable (wind γ a b) ∧
+    xdy γ a b = -ydx γ a b ∧ xdy γ a b = (1/2) * detInt γ a b ∧
+    (xdy γ a b : ℂ) = ∫ w, wind γ a b w ∧
+    xdy γ a b = (∫ w, (wind γ a b w).re) ∧
+    (a < b → InjOn γ (Ico a b) →
+      (∃ τ, RegularAt γ a b τ) ∧
+      (∀ (n : ℕ) (t : ℕ → ℝ), Monotone t → t 0 = a → t n = b →
+        (∀ i < n, ContDiffOn ℝ 1 γ (Icc (t i) (t (i+1)))) →
+        ∃ i < n, ∃ τ ∈ Ioo (t i) (t (i+1)), RegularAt γ a b τ) ∧
+      (∀ τ, RegularAt γ a b τ → ∀ᶠ h : ℝ in 𝓝[>] 0,
+        side γ τ h ∉ trace γ a b ∧ side γ τ (-h) ∉ trace γ a b ∧
+        wind γ a b (side γ τ h) - wind γ a b (side γ τ (-h)) = 1) ∧
+      ∃ U V : Set ℂ, U ≠ V ∧ components (trace γ a b)ᶜ = {U,V} ∧
+        Bornology.IsBounded U ∧ ¬ Bornology.IsBounded V ∧
+        (∀ w ∈ V, wind γ a b w = 0) ∧
+        ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ (∀ w ∈ U, wind γ a b w = ε) ∧
+          (∀ τ, RegularAt γ a b τ → ∀ᶠ h : ℝ in 𝓝[>] 0,
+            (ε = 1 ∧ side γ τ h ∈ U ∧ side γ τ (-h) ∈ V) ∨
+            (ε = -1 ∧ side γ τ h ∈ V ∧ side γ τ (-h) ∈ U)) ∧
+          volume.real U = ε * xdy γ a b ∧ volume.real U = |xdy γ a b| ∧
+          (∀ τ, RegularAt γ a b τ → (∀ᶠ h : ℝ in 𝓝[>] 0, side γ τ h ∈ U) →
+            volume.real U = xdy γ a b)) := by
+  obtain ⟨nul, far, integ, xy, det, comp, real⟩ := Area.signed p
+  refine ⟨nul, far, integ, xy, det, comp, real, ?_⟩
+  intro ab inj
+  obtain ⟨reg, U, V, ne, cs, bd, unb, out, ε, sign, val, sides, signed, unsigned⟩ :=
+    simple p ab inj
+  refine ⟨reg, Divide.existsOn ab inj, fun _ => Jump.crossing p inj, U, V, ne, cs,
+    bd, unb, out, ε, sign, val, sides, signed, unsigned, ?_⟩
+  intro τ hτ left
+  obtain ⟨h, hleft, hs⟩ := (left.and (sides τ hτ)).exists
+  rcases hs with ⟨pos, _⟩ | ⟨_, hv, _⟩
+  · simpa only [pos, one_mul] using signed
+  · have mu : U ∈ components (trace γ a b)ᶜ := by rw [cs]; simp
+    have mv : V ∈ components (trace γ a b)ᶜ := by rw [cs]; simp
+    exact (ne (component_unique mu mv hleft hv)).elim
+
+/-- Without the strict endpoint inequality a singleton trace has no inside. -/
 theorem noInside : ¬ Divides (trace (fun _ => 0) 0 0) := by
   have eq : (trace (fun _ => 0) 0 0)ᶜ = {z : ℂ | 0 < ‖z‖} := by
     ext z; simp [trace]

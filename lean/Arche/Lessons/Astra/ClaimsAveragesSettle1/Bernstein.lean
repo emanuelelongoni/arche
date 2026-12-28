@@ -31,7 +31,11 @@ lemma step (n : ℕ) (x : ℝ) (g : ℕ → ℝ) :
     ring
   simp_rw [pow_succ, mul_assoc] at *
   rw [e]
-  simp only [mul_comm,mul_left_comm,mul_assoc,add_comm,add_left_comm,add_assoc]
+  have q : (∑ i ∈ Finset.range (n+1), (n.choose i:ℝ) * (x^i * (x * ((1-x)^(n-i)*g (i+1))))) =
+      ∑ i ∈ Finset.range (n+1), (n.choose i:ℝ) * (x^i * ((1-x)^(n-i) * (x*g (i+1)))) := by
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  rw [q]
+  ring
 
 lemma mono (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) {g h : ℕ → ℝ}
     (le : ∀ k ≤ n, g k ≤ h k) : expect n x g ≤ expect n x h := by

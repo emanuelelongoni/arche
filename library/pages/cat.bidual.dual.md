@@ -9,7 +9,7 @@ reading:
   - id: dev.lin.dual.transpose.all-lamps-on
     says: What a linear map does with measurements, and how this decides whether an equation has a solution.
   - id: dev.lin.dual.second.baskets-and-prices
-    says: Why a space fits its second dual without any choice, and its first dual only after one.
+    says: Why a space of finite dimension fits its second dual without any choice, and its first dual in general only after one.
 says: |-
   Let $V$ be a vector space over a field $K$. A *linear functional* on $V$ is a linear map $f : V \to K$: it gives a scalar for each vector, with $f(v + w) = f(v) + f(w)$ and $f(cv) = c\,f(v)$.
 
@@ -24,7 +24,7 @@ techniques:
     says: 'In $f(Tv)$ the map $T$ acts on the vector. Read it as $(f \circ T)(v)$: now the vector has stayed, and the question has changed.'
   - atom: tech.dualise-the-statement
     name: Turn the statement round
-    says: 'Take a statement about sums, intersections, inclusions and dimensions of subspaces that is true in every space of dimension $n$ over $K$. It stays true if one exchanges sums with intersections, reverses the inclusions, and writes $n - d$ for each dimension $d$.'
+    says: 'Take a statement about sums, intersections, inclusions and dimensions of subspaces that is true in every space of dimension $n$ over $K$. It stays true if one takes the annihilator of each subspace, everywhere and also in the hypotheses: exchange sums with intersections and $0$ with the whole space, reverse the inclusions, and write $n - d$ for each dimension $d$.'
 neighbours:
   same:
     items:
@@ -32,7 +32,7 @@ neighbours:
         name: Rows, if the vectors are columns
         says: 'If $V$ has a basis with $n$ members, $f$ is the same thing as the row of its $n$ values on the basis. This needs the basis. The definition does not.'
       - name: A partner in a product that misses nothing
-        says: 'In finite dimension: a space $W$ with a product of its vectors and those of $V$, in which only $0$ gives $0$ with everything, on both sides. See the claim above.'
+        says: 'In finite dimension: a space $W$ with a product of its vectors and those of $V$ that is linear in each of the two, and in which only $0$ gives $0$ with everything, on both sides. See the claim above.'
   stronger:
     items:
       - atom: mod.free.dual
@@ -42,7 +42,7 @@ neighbours:
     items:
       - atom: lin.spectral.riesz
         name: Functionals on a space with an inner product
-        says: 'In finite dimension each of them is $v \mapsto \langle v, w \rangle$ for exactly one vector $w$. So there one may write arrows instead of functionals, as long as the inner product stays the same.'
+        says: 'Let the inner product $\langle v, w \rangle$ be linear in $v$. In finite dimension each functional is $v \mapsto \langle v, w \rangle$ for exactly one vector $w$. So there one may write arrows instead of functionals, as long as the inner product stays the same.'
   elsewhere:
     items:
       - atom: grp.abelian.dual-group
@@ -57,7 +57,7 @@ neighbours:
     items:
       - atom: cat.bidual.detour
         name: The space $V$ itself
-        says: 'In finite dimension both have the same dimension, so they are isomorphic. But no isomorphism is marked out by the space alone, and no choice of them fits all linear maps.'
+        says: 'In finite dimension both have the same dimension, so they are isomorphic. But in general the space alone marks out no isomorphism. And one cannot choose an isomorphism $\varphi_V : V \to V^*$ for every $V$ of finite dimension so that they fit all linear maps $T : V \to W$, that is, $\varphi_W(Tv) \circ T = \varphi_V(v)$ for all $v$. For $T = 0$ this would already say $\varphi_V = 0$, which is false for $V \ne 0$.'
       - atom: lin.maps.dual
         name: A partner $v^*$ for each vector $v$
         says: 'The dual vector $b_1^*$ belongs to the whole basis $b_1, \dots, b_n$ and not to $b_1$. If $b_2$ changes, $b_1^*$ may change.'
@@ -85,7 +85,7 @@ A hillside is flat like a tilted board. One step to the east brings you $2$ metr
 
 Many people would draw an arrow, to the side where it is steepest. Others would draw the lines of equal height, one for every metre. On most days the two drawings say the same thing: the arrow is perpendicular to the lines.
 
-Now the map is printed again, twice as wide as before, but not taller. The place where you stand, the place where you want to go, the step between them, the lines of equal height: all of this is still right in the new print. You still count the lines that a step crosses, and get the metres that you climb. But the arrow of the steepest way is no longer perpendicular to the lines. Whoever draws the perpendicular on the wide map walks off in a wrong direction.
+Now the map is printed again, twice as wide as before, but not taller. The place where you stand, the place where you want to go, the step between them, the lines of equal height: all of this is still right in the new print. You still find the metres that you climb by counting the gaps between the lines along a step, with the right part of a gap at each end, and with a minus sign downhill. But the arrow of the steepest way is no longer perpendicular to the lines. Whoever draws the perpendicular on the wide map walks off in a wrong direction.
 
 So what *is* the slope of the hill? It gives a number for each step, $2x + y$ for the step $(x, y)$, and it respects sums of steps. That is all. It is a linear functional. The arrow says something more. It needs right angles, and the slope knows nothing of them.
 
@@ -95,7 +95,7 @@ Steps can be added. Slopes can be added too: put a layer of earth on the hill th
 | --- | --- | --- |
 | steps on a hillside | slopes | metres climbed |
 | columns with $n$ entries from $K$ | rows with $n$ entries | row times column |
-| lengths of cloth | prices per metre | what the piece costs |
+| metres of cloth, with a minus sign for what one gives back | prices per metre | what one has to pay |
 | real functions on a finite set | a weight for each point | the sum of the values, each times its weight |
 | subsets of a finite set, over $\mathbb{F}_2$ | subsets again | $0$ if the two have an even number of common elements, $1$ if odd |
 | lists $(x_0, x_1, \dots)$ over $K$ with only finitely many entries other than $0$ | *all* lists $(a_0, a_1, \dots)$ | $a_0 x_0 + a_1 x_1 + \dots$ |
@@ -227,7 +227,7 @@ Let $V$ be the space of the real polynomials, with the infinite basis $1, t, t^2
 
 (b) Suppose that $g_1, g_2, \dots$ span $V^*$. Let $G_n$ be the span of $g_1, \dots, g_n$. Each $f_s$ lies in some $G_n$. The dimension of $G_n$ is at most $n$, so by (a) at most $n$ of the $f_s$ lie in it. So one could list all real numbers: first the $s$ with $f_s \in G_1$, then those with $f_s \in G_2$, and so on. But the real numbers cannot be listed.
 
-(c) An isomorphism $V \to V^*$ would send $1, t, t^2, \dots$ to a list that spans $V^*$. In finite dimension $V$ and $V^*$ have the same dimension, so there are isomorphisms, though none is marked out. Here there is not even one.
+(c) An isomorphism $V \to V^*$ would send $1, t, t^2, \dots$ to a list that spans $V^*$. In finite dimension $V$ and $V^*$ have the same dimension, so there are isomorphisms, though in general the space alone marks out none. Here there is not even one.
 :::
 
 ::problem x.lin.dual.two-readings

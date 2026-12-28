@@ -41,7 +41,11 @@ The pages on [torsors](grp.actions.torsor.md) and [products](cat.products.binary
 
 ## Several proofs
 
+<<<<<<< HEAD
 Proofs side by side are not yet a comparison. Say how they are related: what they share, what each knows that the others do not, how one is got from another by forgetting something or by a choice, and which of them survives when the setting changes. Always draw the map of proofs, `::proofs <name>`, wherever a page gives more than one proof of the same statement, short ones too (the owner, 27 December 2026). In it a strut from below says that the statement above *uses* the one below, so word the rooms so that this is true. The page on [the tower law](grp.cosets.index-multiplicative.md) is the model. It ends with a part for advanced readers that treats the proofs as objects. Write such a part only where there is a theorem to tell.
+=======
+Proofs side by side are not yet a comparison. Say how they are related: what they share, what each knows that the others do not, how one is got from another by forgetting something or by a choice, and which of them survives when the setting changes. Wherever a page gives more than one proof, it shows the map of proofs (the owner, 27 December 2026). In it a strut from below says that the statement above *uses* the one below, so word the rooms so that this is true. The page on [the tower law](grp.cosets.index-multiplicative.md) is the model. It ends with a part for advanced readers that treats the proofs as objects. Write such a part only where there is a theorem to tell.
+>>>>>>> origin/claude/inquiry-uniform-fibres
 
 ## The proof on the bench
 

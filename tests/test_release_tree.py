@@ -40,6 +40,7 @@ class Commit:
 def plain(monkeypatch):
     commits = {}
     monkeypatch.setattr(release_tree, "listing", lambda sha: {p: ("100644", t) for p, t in commits[sha].files.items()})
+    monkeypatch.setattr(release_tree.astra, "blob", lambda text: text)
     monkeypatch.setattr(Commit, "__init__", lambda self, sha, files, make=Commit.__init__: (make(self, sha, files), commits.__setitem__(sha, self))[0])
 
 
@@ -51,7 +52,7 @@ def test_only_what_was_approved_changes():
     old = Commit("old", {READING.format("a"): "a1", READING.format("b"): "b1", "web/page.tsx": "1"})
     new = Commit("new", {READING.format("a"): "a2", READING.format("b"): "b2", READING.format("c"): "c1", "web/page.tsx": "2"})
     files, held, _, faults = release_tree.compose(old, new, {"reading:a": "a2"})
-    assert words(files) == {READING.format("a"): "a2", READING.format("b"): "b1", "web/page.tsx": "2"}
+    assert words(files) == {READING.format("a"): "a2", READING.format("b"): "b1", "web/page.tsx": "1"}
     assert held == ["reading:b", "reading:c"] and not faults
     assert release_tree.compose(old, new, {"reading:a": "a3"})[3]  # approved in another version
 
@@ -65,9 +66,41 @@ def test_atoms_without_a_certificate_stay_as_they_are():
     old = Commit("old", {ATOM.format("s"): "kind: statement\nold"})
     new = Commit("new", {ATOM.format("s"): "kind: statement\nnew", ATOM.format("t"): "kind: statement", ATOM.format("t.proof"): "kind: proof\nproves: t\nlean:\n",
                          ATOM.format("u"): "kind: statement", ATOM.format("u.proof"): "kind: proof\nproves: u", ATOM.format("d"): "kind: definition"})
-    files, _, atoms, _ = release_tree.compose(old, new, {})
-    assert sorted(atoms) == ["s", "u", "u.proof"]
+    found = release_tree.grouped(*(release_tree.listing(c) for c in ("old", "new", "new")), {ATOM.format(n) for n in ("s", "u", "u.proof")})
+    assert words(release_tree.compose(old, new, {})[0]) == old.files  # nothing without a yes
+    assert release_tree.compose(old, new, {"entries:top": "0000000000"})[3]
+    files, _, atoms, faults = release_tree.compose(old, new, {"entries:top": release_tree.mark(found["entries:top"])})
+    assert sorted(atoms) == ["s", "u", "u.proof"] and not faults
     assert words(files)[ATOM.format("s")].endswith("old") and {Path(p).stem for p in files} == {"s", "t", "t.proof", "d"}
+
+
+def test_the_site_changes_only_with_a_yes_and_only_by_what_is_merged():
+    tool, listed = "web/components/study/new.tsx", release_tree.REGISTER
+    old = Commit("old", {"web/app/page.tsx": "1", "web/lib/gone.ts": "1", listed: "1", "tools/x.py": "1"})
+    main = Commit("main", {"web/app/page.tsx": "2", listed: "2", "tools/x.py": "2", "library/clusters/top.json": "{}"})
+    new = Commit("new", {**main.files, "web/app/page.tsx": "3", "web/app/lab/page.tsx": "1", tool: "1", listed: "3", "library/techniques/a.yaml": "1"})
+    came = {tool: "1", listed: "3", "tools/x.py": "2"}  # what a text shows, and what no reader sees
+    assert words(release_tree.compose(old, new, {}, "main")[0]) == {**old.files, **came}
+    found = release_tree.grouped(*(release_tree.listing(c) for c in ("old", "new", "main")))
+    assert set(found) == {"site:web", "entries:techniques"}
+    files, _, _, faults = release_tree.compose(old, new, {"site:web": release_tree.mark(found["site:web"])}, "main")
+    assert words(files) == {"web/app/page.tsx": "2", **came} and not faults
+
+
+def test_a_new_tool_brings_what_it_is_made_of():
+    tool = "web/components/study/hands/new.tsx"
+    old, main = Commit("old", {"web/lib/old.ts": "1"}), Commit("main", {"web/lib/old.ts": "1"})
+    new = Commit("new", {"web/lib/old.ts": "2", tool: 'import { a } from "../../../lib/a";\nimport { b } from "../../../lib/old";', "web/lib/a.ts": 'import "./b"; import("./c");',
+                         "web/lib/c.ts": "", "web/lib/other.ts": ""})
+    files = release_tree.compose(old, new, {}, "main")[0]
+    assert set(files) == {"web/lib/old.ts", tool, "web/lib/a.ts", "web/lib/c.ts"} and words(files)["web/lib/old.ts"] == "1"
+    assert not release_tree.grouped(*(release_tree.listing(c) for c in ("old", "new", "main")))
+
+
+def test_an_approved_text_waits_for_the_page_around_it():
+    old, new = {"web/lib/render.ts": "1"}, {"web/lib/render.ts": "2"}
+    assert release_tree.frame(old, new, {"reading:a": "", "drills:a": ""}) == ["reading:a"]
+    assert not release_tree.frame(old, new, {"reading:a": "", "site:web": ""}) and not release_tree.frame(new, new, {"reading:a": ""})
 
 
 def test_stories_that_are_online_change_together():
@@ -150,4 +183,4 @@ def test_a_link_of_the_site_that_leads_nowhere_is_named():
 def test_an_approved_text_that_needs_what_is_held_back_is_named():
     target = Commit("new", {READING.format("dev.x"): "See [this](/read/dev.y) and `top.a`.", READING.format("dev.y"): "", ATOM.format("top.a"): ""})
     made = Commit("made", {READING.format("dev.x"): target.files[READING.format("dev.x")]})
-    assert release_tree.wants(made, target, {"reading:dev.x": ""}) == ["reading:dev.x: dev.y, top.a"]
+    assert release_tree.wants(made, target, {"reading:dev.x": ""}) == ["reading:dev.x: dev.y, top.a (in entries:top)"]

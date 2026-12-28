@@ -102,7 +102,7 @@ It is a straight line [minus a convex function][^tangent]. Its derivative is $0$
 [^tangent]: ![tangent]
   $A(\eta) = \ln(1 + e^\eta)$ for the coin. The best $\eta$ is where the slope of the tangent is the observed share, here $0.7$.
 
-Two more things can be read off. First, the data enter only through $\bar x$ and $n$. Who has kept these two numbers can still compare any two parameters: the quotient of the two products depends on nothing else. Second, the function to be maximised is concave, so it has *one hill at most*. A walker who always goes uphill cannot end at a wrong summit.
+Two more things can be read off. First, the data enter only through $\bar x$ and $n$. Whoever has kept these two numbers can still compare any two parameters: the quotient of the two products depends on nothing else. Second, the function to be maximised is concave, so it has *one hill at most*. A walker who always goes uphill cannot end at a wrong summit.
 
 ::drills form
 

@@ -180,7 +180,8 @@ export default {
       if (Math.abs(1 / o.lamp - 1 / o.lampGoal) < 1e-3) Object.assign(o, { lamp: o.lampGoal, lampGoal: null });
     }
     o.only = near(o.only, o.wish);
-    if (o.dGoal !== null) o.dist = near(o.dist ?? 1.7, o.dGoal);
+    // The walk ends in good time, so that the name below is that of the curve.
+    if (o.dGoal !== null) o.dist = Math.abs((o.dist ?? 1.7) - o.dGoal) < 0.02 ? o.dGoal : near(o.dist ?? 1.7, o.dGoal);
     o.place = near(o.place, o.placeGoal);
     o.k = clamp(Math.round(p), 0, 6);
     o.spots = [];
@@ -534,7 +535,7 @@ const curve = (pen) => {
     // The hand keeps its own count: the edge of the circle holds the walker a little, and the hand goes on.
     o.dGoal = null;
     o.held.walked = clamp((o.held.walked ?? o.dist) + (dy * 3) / b.h, 0, 3);
-    o.dist = Math.abs(o.held.walked - 1) < 0.02 ? 1 : o.held.walked;
+    o.dist = Math.abs(o.held.walked - 1) < 0.05 ? 1 : o.held.walked;
   };
 };
 

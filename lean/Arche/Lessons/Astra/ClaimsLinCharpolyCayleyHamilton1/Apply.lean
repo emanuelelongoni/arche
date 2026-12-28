@@ -28,19 +28,19 @@ theorem cubic (A : Matrix (Fin 3) (Fin 3) ℝ) (hA : A.charpoly = X^3 - X) :
     A^3 = A ∧ A^5 = A ∧ A^2 ≠ 1 ∧ A^2 ≠ A := by
   have e := A.aeval_self_charpoly
   rw [hA, map_sub, map_pow, aeval_X, sub_eq_zero] at e
-  have ev (μ : ℝ) (hμ : μ ^ 3 - μ = 0) : Module.End.HasEigenvalue A.toLin' μ := by
-    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_toLin', hA, Polynomial.IsRoot]
+  have ev (μ : ℝ) (hμ : μ ^ 3 - μ = 0) : Module.End.HasEigenvalue A.mulVecLin μ := by
+    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_mulVecLin, hA, Polynomial.IsRoot]
     simpa using hμ
   refine ⟨e, by rw [show A^5 = A^2 * A^3 from pow_add A 2 3, e, ← pow_succ, e], ?_, ?_⟩
   · intro H
     obtain ⟨v,hv⟩ := (ev 0 (by norm_num)).exists_hasEigenvector
     have E := hv.pow_apply 2
-    rw [← Matrix.toLin'_pow, H, Matrix.toLin'_one] at E
+    rw [← Matrix.mulVecLin_pow, H, Matrix.mulVecLin_one] at E
     exact hv.2 (by simpa using E)
   · intro H
     obtain ⟨v,hv⟩ := (ev (-1) (by norm_num)).exists_hasEigenvector
     have E := hv.pow_apply 2
-    rw [← Matrix.toLin'_pow, H, hv.apply_eq_smul] at E
+    rw [← Matrix.mulVecLin_pow, H, hv.apply_eq_smul] at E
     have := smul_left_injective ℝ hv.2 E
     norm_num at this
 
@@ -57,7 +57,7 @@ theorem inverse {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
     subst n
     have u := congrArg (Polynomial.eval 0) h
     norm_num at u
-  haveI : NeZero n := ⟨hn⟩
+  have : NeZero n := ⟨hn⟩
   have e := A.aeval_self_charpoly
   rw [h] at e
   simp only [map_add, map_sub, map_mul, map_pow, aeval_X, map_ofNat] at e
@@ -80,6 +80,28 @@ theorem inverse {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
       rw [H, mul_sub, Matrix.mul_smul, mul_one, ← pow_succ'] at r
       linear_combination (norm := module) e' - r
     exact (smul_ne_zero (by norm_num : (3:ℚ) ≠ 0) one_ne_zero) E
+
+def stair (a b c : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![1,a,b; 0,2,c; 0,0,3]
+
+theorem secondStair :
+    (∀ a b c : ℝ, let T := stair a b c
+      ((T - 1) * (T - (2:ℝ) • 1)) *ᵥ ![0,1,0] = 0) ∧
+    (let T := stair 1 0 0
+     (T - (2:ℝ) • 1) *ᵥ ![0,1,0] ≠ 0 ∧
+     ((T - (2:ℝ) • 1) * (T - (3:ℝ) • 1)) *ᵥ ![0,1,0] ≠ 0 ∧
+     ((T - 1) * (T - (3:ℝ) • 1)) *ᵥ ![0,1,0] ≠ 0) := by
+  constructor
+  · intro a b c
+    funext i
+    fin_cases i <;> norm_num [stair, Matrix.mul_apply, mulVec, dotProduct, Fin.sum_univ_succ, Matrix.one_apply]
+  · refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+    · have e := congrFun h 0
+      norm_num [stair, mulVec, dotProduct, Fin.sum_univ_succ, Matrix.one_apply] at e
+    · have e := congrFun h 0
+      norm_num [stair, Matrix.mul_apply, mulVec, dotProduct, Fin.sum_univ_succ, Matrix.one_apply] at e
+    · have e := congrFun h 1
+      norm_num [stair, Matrix.mul_apply, mulVec, dotProduct, Fin.sum_univ_succ, Matrix.one_apply] at e
 
 end
 end Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply

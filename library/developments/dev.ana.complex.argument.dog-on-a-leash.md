@@ -116,7 +116,7 @@ At the edge $|f + tg| \ge |f| - |g| > 0$, so no $f + tg$ has a zero there, and
 
 $$N(t) = \frac1{2\pi i}\int\frac{f'(z) + tg'(z)}{f(z) + tg(z)}\,dz .$$
 
-The denominator stays away from $0$, because $|f| - |g|$ has a positive least value on the circle. So the integrand depends continuously on $z$ and $t$, and the integral depends continuously on $t$. But $N(t)$ is a whole number. [A continuous function on an interval with whole values is constant](/read/dev.ana.line.equivalent-forms.six-promises), since it takes every value between two of its values.
+The denominator stays away from $0$, because $|f| - |g|$ has a positive least value on the circle. So the integrand depends continuously on $z$ and $t$, and the integral depends continuously on $t$. But $N(t)$ is a whole number. [A continuous function on an interval with whole values is constant](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran), since it takes every value between two of its values.
 :::
 
 ::proofs two-proofs

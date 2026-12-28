@@ -101,9 +101,9 @@ private lemma same (n : ℕ) (i : ℤ) : (N n:ℤ) ∣ i - rep n i := by
 private lemma unique {n : ℕ} {i j : ℤ} (hi : i ∈ band n) (hj : j ∈ band n)
     (h : (N n:ℤ) ∣ i-j) : i = j := by
   by_contra he
-  have e := Int.le_of_dvd (abs_pos.mpr (sub_ne_zero.mpr he)) (show (N n:ℤ) ∣ |i-j| by rcases abs_choice (i-j) with e|e <;> rw [e] <;> simp [h])
+  have e := Int.le_of_dvd (abs_pos.mpr (sub_ne_zero.mpr he)) (show (N n:ℤ) ∣ |i-j| by rcases abs_choice (i-j) with e|e <;> rw [e] <;> simp only [dvd_neg, h])
   simp only [band, Finset.mem_Icc, N] at *
-  omega
+  rcases abs_choice (i-j) with heq | heq <;> omega
 
 private lemma equivRep {n : ℕ} {j : ℤ} (hj : j ∈ band n) (i : ℤ) :
     (N n:ℤ) ∣ i-j ↔ rep n i = j := by
@@ -135,7 +135,7 @@ lemma aliases (n : ℕ) (hf : expansion f) (j : ℤ) :
     exact mul_right_cancel₀ hn (add_left_cancel h)
   have he : ∀ i ∉ Set.range g, (if (N n:ℤ) ∣ i-j then coeff f i else 0) = 0 := by
     intro i h
-    apply if_neg
+    apply ite_eq_right
     rintro ⟨m, hm⟩
     exact h ⟨m, by unfold g; linarith⟩
   refine ((hi.hasSum_iff he).mpr (proj n hf j)).congr_fun fun m => ?_
@@ -148,7 +148,7 @@ private lemma folded (n : ℕ) (hf : expansion f) (x : ℝ) :
   rw [Finset.sum_eq_single_of_mem _ (inside n i)]
   · simp [same]
   · intro j hj hj'
-    rw [if_neg (mt (equivRep hj i).mp (Ne.symm hj')), zero_mul]
+    rw [ite_eq_right (mt (equivRep hj i).mp (Ne.symm hj')), zero_mul]
 
 lemma interpolate (n : ℕ) (hf : expansion f) (l : ℕ) : F n f (grid n l) = f (grid n l) := by
   apply (folded n hf _).unique
@@ -169,4 +169,28 @@ lemma recover (n : ℕ) (a : ℤ → ℂ) {j : ℤ} (hj : j ∈ band n) :
   rw [Finset.sum_eq_single_of_mem _ hj]
   · simp
   · intro i hi he
-    rw [if_neg (mt (unique hi hj) he), mul_zero]
+    rw [ite_eq_right (mt (unique hi hj) he), mul_zero]
+
+private lemma small (n : ℕ) (i : ℤ) (hi : |i| ≤ (n:ℤ)) : rep n i = i :=
+  unique (inside n i) (Finset.mem_Icc.mpr (abs_le.mp hi)) (by
+    rw [← neg_sub, dvd_neg]; exact same n i)
+
+private lemma tailBound (n : ℕ) {w : ℤ → ℂ} {a b : ℂ} {u : ℤ → ℝ}
+    (ha : HasSum w a) (v : ℤ → ℂ) (hb : HasSum v b) (hs : Summable u)
+    (hi : ∀ i, |i| ≤ (n:ℤ) → w i = v i)
+    (h : ∀ i, ‖w i‖ ≤ u i ∧ ‖v i‖ ≤ u i) :
+    ‖a-b‖ ≤ 2 * ∑' i : ℤ, if (n : ℤ) < |i| then u i else 0 := by
+  have ht : Summable (fun i => if (n:ℤ) < |i| then u i else 0) :=
+    by simpa [Set.indicator] using hs.indicator {i | (n:ℤ) < |i|}
+  apply (ha.sub hb).norm_le_of_bounded (ht.hasSum.mul_left 2)
+  intro i
+  split
+  · linarith [(h i).1, (h i).2, norm_sub_le (w i) (v i)]
+  · next he => simp [hi i (le_of_not_gt he)]
+
+theorem error (n : ℕ) (f : ℝ → ℂ) (hf : Continuous f) (hp : Function.Periodic f (2*π))
+    (hc : Summable (fun j => ‖coeff f j‖)) (x : ℝ) :
+    ‖f x - F n f x‖ ≤ 2 * ∑' j : ℤ, if (n : ℤ) < |j| then ‖coeff f j‖ else 0 := by
+  have h := series f hf hp hc
+  exact tailBound n (h x) _ (folded n h x) hc (fun i hi => by rw [small n i hi])
+    (fun i => by simp [size])

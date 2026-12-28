@@ -16,5 +16,17 @@ theorem moon :
   · have h := pow_le_pow_left₀ pi_pos.le pi_lt_d4.le 2
     linarith
 
+theorem cavity {E : Type*} [AddCommGroup E] [Module ℝ E] (G ρ : ℝ) (x c : E) :
+    -((4*π/3)*G*ρ) • x + ((4*π/3)*G*ρ) • (x-c) = -((4*π/3)*G*ρ) • c ∧
+    (G*ρ ≠ 0 → (-((4*π/3)*G*ρ) • x + ((4*π/3)*G*ρ) • (x-c) = 0 ↔ c = 0)) := by
+  have eq : -((4*π/3)*G*ρ) • x + ((4*π/3)*G*ρ) • (x-c) = -((4*π/3)*G*ρ) • c := by
+    rw [smul_sub, neg_smul, neg_smul]
+    abel
+  refine ⟨eq, fun h => ?_⟩
+  have hn : (4*π/3)*G*ρ ≠ 0 := by
+    rw [mul_assoc]
+    exact mul_ne_zero (by positivity) h
+  rw [eq, smul_eq_zero, or_iff_right (neg_ne_zero.mpr hn)]
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Earth

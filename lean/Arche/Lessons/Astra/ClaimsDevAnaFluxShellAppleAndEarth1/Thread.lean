@@ -16,10 +16,10 @@ private theorem limit (r : ℝ) :
     simpa using (((tendsto_const_nhds (x := r)).div_atTop tendsto_id).pow 2).add_const 1
   have h' : Tendsto (fun z : ℝ => 1 / √((r/z)^2 + 1) / r) atTop (𝓝 (1/r)) := by
     simpa using (tendsto_const_nhds (x := (1:ℝ)) |>.div h.sqrt (by simp)).div_const r
-  apply h'.congr
+  apply h'.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with z hz
   dsimp [primitive]
-  rw [show (r/z)^2 + 1 = (r^2 + z^2) / z^2 by field_simp; ring,
+  rw [show (r/z)^2 + 1 = (r^2 + z^2) / z^2 by field_simp,
     sqrt_div (by positivity), sqrt_sq hz.le, div_div_eq_mul_div, one_mul]
 
 theorem certificate (L r : ℝ) (hr : 0 < r) :
@@ -38,6 +38,7 @@ theorem certificate (L r : ℝ) (hr : 0 < r) :
     simp only [f, p, Pi.pow_apply]
     have := sqrt_pos_of_pos hz
     field_simp
+    norm_num
     nlinarith [sq_sqrt hz.le]
   have hi := integral_Ioi_of_hasDerivAt_of_nonneg' der
     (by intro z _; unfold f; positivity) (limit r)

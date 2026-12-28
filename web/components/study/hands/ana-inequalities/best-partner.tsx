@@ -21,7 +21,8 @@ export default function BestPartner() {
   const q = fits(p);
   const b = partner(t, q);
   const [sum, bound] = [bill(a, b), size(a, p)];
-  const near = bound - sum < 0.005;
+  const c = best(a, p);
+  const near = Math.max(Math.abs(b[0] - c[0]), Math.abs(b[1] - c[1])) < 0.02;
   const put = (v: number) => setT(clamp(Math.round(v * 200) / 200, 0, 1));
   const curve = Array.from({ length: 101 }, (_, i) => partner(i / 100, q).map((v, j) => (j ? Y(v) : X(v)).toFixed(1)).join(" "));
   // The level line a₁x + a₂y = sum, cut off at the edges of the drawing.
@@ -30,7 +31,6 @@ export default function BestPartner() {
     [sum / a[0] <= right ? sum / a[0] : right, sum / a[0] <= right ? 0 : (sum - a[0] * right) / a[1]],
     [sum / a[1] <= top ? 0 : (sum - a[1] * top) / a[0], sum / a[1] <= top ? sum / a[1] : top],
   ];
-  const c = best(a, p);
   return (
     <>
       <Choose names={LISTS.map((l) => `a = (${l.join(", ")})`)} at={k} on={setK} label="The list a" />
@@ -70,7 +70,7 @@ export default function BestPartner() {
             The sum <i>a</i>₁<i>b</i>₁ + <i>a</i>₂<i>b</i>₂ is about {dec(sum)}.
           </p>
           <p>
-            The size of <i>a</i> is about {dec(bound)}. {near ? `The best partner is here, or very near. It is about (${dec(c[0])}, ${dec(c[1])}).` : "On the brown line the sum has everywhere the same value. It cuts the curve, so there are better partners on the other side of it."}
+            The size of <i>a</i> is about {dec(bound)}. {near ? `The best partner is here, or very near. It is about (${dec(c[0])}, ${dec(c[1])}).` : "On the brown line the sum has everywhere the same value. A part of the curve lies beyond it, and there the partners are better."}
           </p>
         </div>
       </div>

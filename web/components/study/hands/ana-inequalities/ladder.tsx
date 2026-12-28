@@ -27,7 +27,7 @@ export default function Ladder() {
         Your prices are {p.slice(0, 4).join(", ")} and {p[4]}. The exponent is <i>r</i> = <Scrub value={r} min={-FAR} max={FAR} step={0.5} px={7} label="The exponent of the mean" show={(v) => dec(v, 1).replace(".0", "")} on={setR} />.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 460 350" className="art art--square" role="img" aria-label={`The means of your prices for all exponents from −${FAR} to ${FAR}. They climb from near ${least} to near ${most}`}>
+        <svg viewBox="0 0 460 350" className="art art--square" role="img" aria-label={`The means of your prices for all exponents from −${FAR} to ${FAR}. ${same ? `All of them are ${most}` : `They climb from near ${least} to near ${most}`}`}>
           <path className="guide" d={`M${L} ${Y(most)}H${R}M${L} ${Y(least)}H${R}`} />
           <path className="axis" d={`M${L} 310H${R}`} />
           <path className="ai-line" d={`M${rs.map((v) => `${X(v).toFixed(1)} ${Y(mean(p, v)).toFixed(1)}`).join("L")}`} />
@@ -54,7 +54,7 @@ export default function Ladder() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "11em" } as React.CSSProperties}>
           <p className="big">The mean is {told(m)}.</p>
-          <p>{NAMES[String(r)] ? `This is ${NAMES[String(r)]}.` : r > 2 ? "High exponents listen to the dear months most of all." : r < -1 ? "Exponents far below 0 listen to the cheap months most of all." : "This one has no name."}</p>
+          <p>{NAMES[String(r)] ? `This is ${NAMES[String(r)]}.` : same ? "" : r > 2 ? "High exponents listen most to the dear months." : r < -1 ? "Low exponents listen most to the cheap months." : "This one has no name."}</p>
           <p>{same ? "All five prices are equal, and so all the means are this price." : "However far you go, no mean reaches the highest or the lowest price."}</p>
         </div>
       </div>

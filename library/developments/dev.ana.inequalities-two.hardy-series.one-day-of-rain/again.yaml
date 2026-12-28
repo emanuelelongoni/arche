@@ -13,7 +13,7 @@
     $H_N = 1 + \frac12 + \cdots + \frac1N$, and this comes as close to $4$ as one likes.'
 - part: Slopes instead of days
   ask: A function $F$ has a continuous slope $f$ on $[0, \infty)$ and $F(0) = 0$, and $\int_0^\infty f^2$ is finite. What follows for $F(x)$ and for the average slope $\frac{F(x)}x$?
-  say: '$F(x)^2$ is at most $x\int_0^xf^2$, so $F$ grows at most like $\sqrt x$. And $\int_0^\infty\bigl(\frac Fx\bigr)^2dx$ is at most $4\int_0^\infty f^2\,dx$. The proof integrates $\frac{F^2}{x^2}$ by parts.'
+  say: '$F(x)^2$ is at most $x\int_0^xf^2$, so $F$ grows at most like $\sqrt x$. And $\int_0^\infty\bigl(\frac Fx\bigr)^2dx$ is at most $4\int_0^\infty f^2\,dx$. The proof uses the slope of $-\frac{F^2}x$, which is $\frac{F^2}{x^2} - \frac{2Ff}x$.'
 - part: Held at both ends
   ask: Why does a second zero, at the other end of the interval, halve the constant in $\int_0^h|Ff| \le \frac h2\int_0^hf^2$?
   say: 'Up to a point $a$ the factor is $\frac a2$, half the length of the way from the zero. With a zero at each end one starts from the nearer one, so each half of the interval has the factor $\frac h4$.'

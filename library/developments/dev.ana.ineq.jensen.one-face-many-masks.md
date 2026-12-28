@@ -49,7 +49,7 @@ But one of its proofs can. It used only a line that touches the curve at the ave
 
 ::live ana-inequalities/own-polygon
 
-The same argument works for every number of corners from four on. For three corners the tangent falls, and in the end it does get below the sine. But [a triangle that doesn't contain the centre is small anyway][^half].
+The same argument works for every number of corners from four on. (For four the tangent is level, at the height $1$, and that is enough.) For three corners the tangent falls, and in the end it does get below the sine. But [a triangle that doesn't contain the centre is small anyway][^half].
 
 [^half]: It lies in a half of the disc. So no side is longer than $2$, and the height over the longest side is at most $1$. The area is at most $1$, and the triangle with equal sides has $\frac{3\sqrt3}4$, about $1.30$.
 
@@ -81,7 +81,7 @@ Find beads, weights and a curve for $\sum p_i\ln\frac1{p_i}$, where $n$ chances 
 The weights are the $p_i$ again, the curve is $\ln$, and the beads are at $\frac1{p_i}$. Their average is $\sum p_i\cdot\frac1{p_i} = n$. So $H \le \ln n$. There is equality only if all $\frac1{p_i}$ are equal, that is, if all kinds of weather are equally likely.
 :::
 
-This number is called the [*entropy*](/atom/prob.finite.entropy) of the chances. (With the logarithm to the base $2$ it counts questions that can be answered by yes or no.) That it is largest for equal chances is the same fact as for the seven numbers and for the polygon. In all three cases the dullest answer is the best.
+This number is called the [*entropy*](/atom/prob.finite.entropy) of the chances. (Often one takes the logarithm to the base $2$. That only multiplies all entropies by the same number.) That it is largest for equal chances is the same fact as for the seven numbers and for the polygon. In all three cases the dullest answer is the best.
 
 ## Unmasking an old acquaintance
 
@@ -139,7 +139,7 @@ Up to now one side of the inequality had all beads at one place. Can one also co
 
 $$f(5) + f(5) + f(2) \le f(7) + f(4) + f(1) \,?$$
 
-Go from the second group to the first by moving coins. The one with $7$ gives $1$ to the one with $4$, and we have $6, 5, 1$. Then the one with $6$ gives $1$ to the one with $1$. Now they have $5, 5, 2$. Each time somebody richer has given to somebody poorer, and at most the difference of the two. Call this a *transfer*.
+Go from the first group to the second by moving coins. The one with $7$ gives $1$ to the one with $4$, and we have $6, 5, 1$. Then the one with $6$ gives $1$ to the one with $1$. Now they have $5, 5, 2$. Each time somebody richer has given to somebody poorer, and at most the difference of the two. Call this a *transfer*.
 
 A transfer from $u$ to $v < u$ leads to two numbers between $v$ and $u$ with the same sum. If the part $s$ of the difference is given, $0 \le s \le 1$, they are $(1 - s)u + sv$ and $su + (1 - s)v$. Both are averages of $u$ and $v$. So use Jensen's inequality twice:
 
@@ -167,7 +167,7 @@ We have seen that the third follows from the second. Why does the first follow f
 
 [^above]: For $y$ this is exactly the sum of the $k$ largest numbers less $kc$. For $x$ it is at least the sum of its $k$ largest numbers less $kc$, since no term is negative and each is at least $u - c$.
 
-And from the first statement one finds the transfers [one after the other](/atom/lin.inequalities.majorisation.proof). Take two places where one number of $y$ is too large and a later one too small, and move so much that one of them becomes right. After at most $n - 1$ steps all of them are.
+And from the first statement one finds the transfers [one after the other](/atom/lin.inequalities.majorisation.proof). Write both lists with the largest number first. Take the last place where the number of $y$ is too large, and the first place after it where it is too small. Move so much that one of the two becomes right. After at most $n - 1$ steps all of them are.
 
 Try it. A coin goes from the first column that you choose to the second.
 
@@ -192,7 +192,7 @@ This was your guess about the three answers.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To unmask an inequality, find the beads, the weights and the curve. When there is equality, the beads must be together, and this tells where they are.
+- To unmask an inequality, find the beads, the weights and the curve. If the curve is strictly convex and all weights are positive, equality means that the beads are together, and this tells where they are.
 - What counts is a line that touches the curve at the average. The curve may even bend the other way far from there, if it stays on its side of the line.
 - With a logarithm as payment nobody does better than by saying what they believe. Uncertainty is largest for equal chances.
 - The inequalities of Cauchy and Schwarz and of Hölder are Jensen's, with weights made from one of the lists.

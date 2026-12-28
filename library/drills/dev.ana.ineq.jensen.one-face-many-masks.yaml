@@ -21,7 +21,7 @@ piles:
     notes:
     - Then the average would be $\frac1B\sum a_ib_i$, and this sum does not occur.
     - ''
-    - The average of the $\frac{a_i}{b_i}$ with equal weights is not a multiple of $\sum a_i$.
+    - The average of the $\frac{a_i}{b_i}$ with equal weights is in general not a multiple of $\sum a_i$.
     - The square already belongs to the curve, not to the place of the bead.
     explanation: The average of the beads is $\frac1B\sum a_i$, and the average of the squares is $\frac1B\sum b_i\frac{a_i^2}{b_i^2} = \frac1B\sum\frac{a_i^2}{b_i}$. Multiply Jensen's inequality by $B$.
     lean: {status: open, scope: To be written.}
@@ -92,19 +92,19 @@ piles:
     marks: {purpose: one-curve-is-not-enough, capability: recognise, about: [lin.inequalities.majorisation], needs: [], world: lists, load: 3,
       belief: A smaller sum of squares means that a list is spread less for every convex function.}
     form: choice
-    question: Two lists of $n$ real numbers have the same sum, and the squares of the first have a smaller sum than those of the second. What follows?
+    question: Two lists $x$ and $y$ of $n$ real numbers have the same sum, and the squares of $x$ have a smaller sum than those of $y$. What follows?
     options:
-    - One gets from the second list to the first by transfers.
+    - One gets from $y$ to $x$ by transfers.
     - $\sum f(x_i) \le \sum f(y_i)$ for every convex $f$.
-    - One does not get from the first list to the second by transfers.
-    - The largest number of the first list is smaller.
+    - One does not get from $x$ to $y$ by transfers.
+    - The largest number of $x$ is smaller than that of $y$.
     answer: 2
     notes:
-    - Take $5, 5, 2$ and $6.1, 3, 2.9$. The squares have the sums $54$ and $54.62$. But the two largest of the first list have $10$ together, and those of the second only $9.1$.
-    - This would mean that the second list leads to the first by transfers.
+    - Take $5, 5, 2$ for $x$ and $6.1, 3, 2.9$ for $y$. The squares have the sums $54$ and $54.62$. But the two largest of $x$ have $10$ together, and those of $y$ only $9.1$.
+    - This would mean that one gets from $y$ to $x$ by transfers.
     - ''
-    - Take $4, 0, 0, 0$ and $3, 3, -2, 0$. The sums are both $4$, the squares have the sums $16$ and $22$, and the largest number of the first list is larger.
-    explanation: A transfer never makes the sum of the squares larger. The second list has the larger one, so no transfers lead to it from the first. The other direction may be closed as well.
+    - Take $4, 0, 0, 0$ for $x$ and $3, 3, -2, 0$ for $y$. The sums are both $4$, the squares have the sums $16$ and $22$, and the largest number of $x$ is larger.
+    explanation: A transfer never makes the sum of the squares larger. For $y$ it is larger than for $x$, so no transfers lead from $x$ to $y$. The other direction may be closed as well.
     lean: {status: open, scope: To be written.}
   - id: dev.ana.ineq.jensen.one-face-many-masks/how-many-transfers
     marks: {purpose: find-transfers, capability: apply, about: [lin.inequalities.majorisation], needs: [], world: coins, load: 2,
@@ -113,7 +113,7 @@ piles:
     question: Five people have $9, 4, 3, 3, 1$ coins, and in the end each is to have $4$. In one transfer any number of coins may go from a richer one to a poorer one, at most their difference. How many
     rows:
     - transfers are needed at least
-    - coins does the first one give away in total
+    - coins does the first one give away in total, if there are no more transfers than needed
     answer:
     - '3'
     - '5'

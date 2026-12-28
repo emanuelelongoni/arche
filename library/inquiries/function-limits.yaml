@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: pocket-calculator
+  title: A calculator that can only add and multiply
+  question: |-
+    A small chip can add and multiply, and it can keep a few numbers. It is to calculate $\sin x$ for all $x$ from $0$ to $\frac\pi4$, and the mistake must never be larger than $\frac1{10\,000}$.
+
+    1. Say exactly what has to be small: a number for each $x$, or one number for all $x$?
+    2. Find three different polynomials for the chip. One may come from the derivatives at $0$, one from the values at a few points, and one from the averages with tossed coins. Calculate the largest mistake of each, at least roughly.
+    3. Which of the three needs the fewest multiplications? Where in the interval does each of them make its largest mistake?
+    4. Can you change the numbers in your best polynomial a little, so that the largest mistake becomes smaller? What do you notice about the places where the mistake is largest?
+    5. The chip rounds every result to six decimals. Does this change your choice?
+  good:
+    - "For each polynomial there is a bound for the mistake at every point, and it is said how the bound was found."
+    - "A drawing shows the mistake and not only the two curves, which can hardly be told apart."
+    - "It is said what was proved and what was only seen on a grid of points."
+  note: |-
+    A grid of points shows the mistake at the points of the grid. What do you need to know to say something about the places between them?
+  why: |-
+    *Where the theorem meets a machine.* That a polynomial exists is one thing. To find a cheap one is a subject of its own.
+- id: two-sounds
+  title: When are two sounds alike?
+  question: |-
+    A sound of one second is a function on $[0, 1]$: the pressure of the air at each moment. You want to say with one number how different two sounds are.
+
+    1. Compare two ways: the largest difference at any moment, and the average of the squared difference. Invent two pairs of sounds. For the first pair the one number is large and the other small. For the second pair both are small, but you would hear a difference at once.
+    2. Suppose that sounds $f_1, f_2, \dots$ come closer and closer to $f$, in the first way or in the second. Which of these pass to the limit: that the sounds are continuous, that they are never louder than $1$, the value at one moment, the average loudness?
+    3. A sound is played a thousandth of a second later. How far is it from the first one, in your two ways? What does this say about them?
+    4. Invent a third way that agrees better with your ear. Which rules of a distance does it satisfy?
+  good:
+    - "The sounds are given by formulas or exact drawings, and the numbers are calculated."
+    - "Every 'no' in the second part has a sequence of functions as an example."
+    - "The third way is defined so exactly that somebody else could calculate with it."
+  note: |-
+    Think of a click: a very short and very loud sound. And think of a pure tone that is played a little too high for a long time.
+  why: |-
+    *Closeness is chosen for a purpose.* What a limit keeps depends on the choice.
+- id: three-sided-die
+  title: Polynomials from a die with three sides
+  question: |-
+    With a coin that shows heads with the chance $x$ one gets polynomials in $x$ that come close to a curve. Take a die with three sides instead. They come up with the chances $x$, $y$ and $z$, where $x + y + z = 1$.
+
+    1. The points $(x, y, z)$ form a triangle. Draw it, and say where the corners, the edges and the middle are.
+    2. Let $f$ be a continuous function on the triangle. Throw the die $n$ times and count how often each side comes. What payment depends only on the counts, and has an average that is a polynomial in $x$, $y$ and $z$ and close to $f(x, y, z)$?
+    3. Prove that the largest mistake goes to $0$. Which parts of the proof for the coin can you copy, and where is something new needed?
+    4. What do your polynomials do on an edge of the triangle, and in a corner?
+    5. The same is possible with a die that has more sides. For which shapes does it work, and what would you do for a square?
+  good:
+    - "The polynomial is written down, at least for $n = 2$."
+    - "The proof says where it uses that $f$ is continuous and that the triangle is closed and bounded."
+    - "In the last part a claim and a guess are kept apart."
+  note: |-
+    For the square one could use two coins.
+  why: |-
+    *One idea and its reach.* If a proof is understood, one can see what else it proves.

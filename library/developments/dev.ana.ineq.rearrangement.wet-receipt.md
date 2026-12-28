@@ -27,7 +27,7 @@ Look at two lines only. Let the prices be $a < a'$, and suppose that the dearer 
 $$(ab' + a'b) - (ab + a'b') = (a' - a)(b - b') > 0 .$$
 
 [^swap]: ![swap]
-  In both cases the left column is the same. Only the strip on its right changes its height, from $b'$ to $b$. The gain is the pale rectangle.
+  The left column has the width $a$ and the height $b + b'$, before and after the swap. Only the strip on its right changes its height, from $b'$ to $b$. The gain is the pale rectangle.
 
 It becomes higher. So a pairing with such a pair of lines is not the most expensive one. Whoever looks for the highest bill can swap again and again until no pair stands like that. Then the larger price always has the quantity that is at least as large. For the receipt this means $2\cdot1 + 3\cdot2 + 5\cdot4 + 9\cdot6 = 82$. The lowest bill comes from the opposite order, and it is $2\cdot6 + 3\cdot4 + 5\cdot2 + 9\cdot1 = 43$.
 
@@ -55,7 +55,7 @@ With equal prices more care is needed. For the prices $1, 2, 2, 3$ and the quant
 
 ## The bill on average
 
-Between $43$ and $82$ there are $22$ other bills. What are they on average? In the $24$ pairings each price meets each quantity equally often, six times. So all the bills together are $6\cdot(2 + 3 + 5 + 9)\cdot(1 + 2 + 4 + 6)$, and the average is
+Between $43$ and $82$ lie the $22$ other bills. What is the average of all $24$? In the $24$ pairings each price meets each quantity equally often, six times. So all the bills together are $6\cdot(2 + 3 + 5 + 9)\cdot(1 + 2 + 4 + 6)$, and the average is
 
 $$\frac{19\cdot13}4 = 61.75 .$$
 
@@ -73,7 +73,7 @@ One does not even need all the pairings. [Four of them are enough for the receip
 :::pause
 In a shop the dearer things are bought in smaller quantities. Somebody multiplies the average price by the average quantity and by the number of kinds of things. Is the result too large or too small for the bill?
 +++
-It is at least as large as the bill. The two lists stand in opposite order, so the inequality is turned round: replace $b_i$ by $-b_i$. It is right only if all prices or all quantities are equal.
+It is at least as large as the bill. The two lists stand in opposite order, so the inequality is turned round: replace $b_i$ by $-b_i$. It is right only if all prices or all quantities are equal. Otherwise the dearest and the cheapest thing have different prices and different quantities. If these two exchange their quantities, the bill rises. So it was not equal to the average of all pairings, but below it.
 :::
 
 ## Only two numbers are left
@@ -92,7 +92,7 @@ Write $\|a\| = \sqrt{\sum a_i^2}$ for the *size* of a list. If one of the two si
 
 $$\sum_i x_iy_i \;\le\; \tfrac12\sum_i x_i^2 + \tfrac12\sum_i y_i^2 = 1 .$$
 
-Multiply by the two sizes, and $\sum|a_ib_i| \le \|a\|\,\|b\|$. $\blacksquare$ (For equality one needs $x_i = y_i$ everywhere, and that all products $a_ib_i$ have the same sign, apart from those that are $0$. This makes the lists proportional.)
+Multiply by the two sizes, and $\bigl|\sum a_ib_i\bigr| \le \sum|a_ib_i| \le \|a\|\,\|b\|$. Now square. For equality one needs $x_i = y_i$ everywhere, and that all products $a_ib_i$ have the same sign, apart from those that are $0$. This makes the lists proportional. Conversely, if they are proportional and $a$ is not only zeros, then $b_i = \lambda a_i$ with one number $\lambda$ for all $i$, and both sides are $\lambda^2\|a\|^4$. $\blacksquare$
 
 The unreadable bill is at most $\sqrt{119\cdot57} = \sqrt{6783}$, which is a little more than $82.3$. It belongs, by the way, to the first receipt. There the highest bill was $82$. [Two numbers have told nearly as much as the two lists.][^near]
 
@@ -121,9 +121,9 @@ Let $p, q > 1$ with $\frac1p + \frac1q = 1$, and let $a_1, \dots, a_n$ and $b_1,
 $$\sum_i a_ib_i \le \|a\|_p\,\|b\|_q .$$
 :::
 
-Must the exponents fit together so exactly? Take two lists of $n$ ones. The sum of the products is $n$, and the sizes are $n^{1/p}$ and $n^{1/q}$. So the bound says $n \le n^{1/p + 1/q}$. If $\frac1p + \frac1q < 1$, this is false for every $n \ge 2$. If $\frac1p + \frac1q > 1$, it is true, but the bound is [larger than it need be][^waste].
+Must the exponents fit together so exactly? Take two lists of $n$ ones. The sum of the products is $n$, and the sizes are $n^{1/p}$ and $n^{1/q}$. So the bound says $n \le n^{1/p + 1/q}$. If $\frac1p + \frac1q < 1$, this is false for every $n \ge 2$. If $\frac1p + \frac1q > 1$, it is true, but for $n \ge 2$ the bound is [larger than it need be][^waste].
 
-[^waste]: For all lists, not only for ones. The last problem shows that then only lists with a single entry different from $0$ can reach the bound.
+[^waste]: Not only for lists of ones. The last problem shows: if both sides are positive, the bound is reached only if each list has a single entry different from $0$.
 
 With the right $q$ the bound is reached, and again each list has a best partner. For numbers $a_i \ge 0$ that are not all $0$, take
 
@@ -168,7 +168,7 @@ One partner has served both lists. It is the best for the sum, and for the two p
 
 ::proofs three-ways-to-a-sum
 
-If some entries are negative, one uses $|a_i + b_i| \le |a_i| + |b_i|$ first. So for each $p \ge 1$ the size $\|a - b\|_p$ can serve as a distance between two lists. The lists of size at most $1$ then form [a body without dents](/read/dev.ana.near.unit-ball.no-dents), another one for each $p$. For $p = 2$ the size comes from a product, and one can speak of [angles and shadows](/read/dev.lin.nearest.length.at-most-three) as well.
+If some entries are negative, one uses $|a_i + b_i| \le |a_i| + |b_i|$ first. So for each $p \ge 1$ the size $\|a - b\|_p$ can serve as a distance between two lists. The lists of size at most $1$ then form [a body without dents](/read/dev.ana.near.unit-ball.no-dents), and for two or more entries it is another one for each $p$. For $p = 2$ the size comes from a product, and one can speak of [angles and shadows](/read/dev.lin.nearest.length.at-most-three) as well.
 
 There is more in the inequality of Cauchy and Schwarz than its two lists show. One can choose the second list oneself. With $1, 1, 1, \dots$ as a partner it bounds a plain sum, and in this way [a function by its slope](/read/dev.ana.inequalities-two.hardy-series.one-day-of-rain).
 
@@ -184,7 +184,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A sum of products is largest if both lists stand in the same order, and smallest if they stand in opposite order. One swap proves it.
 - The average over all pairings is the product of the sums divided by $n$, so it lies between the two.
 - If only the sizes are known: first make both sizes $1$, then bound each product by a sum of two parts.
-- The exponents must satisfy $\frac1p + \frac1q = 1$. Then every list has a best partner, and the size of a list is the largest sum of products with a partner of size $1$.
+- For other exponents: if $\frac1p + \frac1q < 1$, the bound is false, and if the sum is larger than $1$, the bound is wasteful. If it is $1$, every list has a partner that reaches the bound, and the size of a list is the largest sum of products with a partner of size $1$.
 - Because one partner serves a sum of two lists, the size of a sum is at most the sum of the sizes.
 :::
 

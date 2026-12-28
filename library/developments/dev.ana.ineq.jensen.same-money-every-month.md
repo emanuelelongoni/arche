@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 Anna and Ben drink the same coffee. Anna buys one kilogram every month. Ben spends the same amount of money every month, and takes home whatever it buys. In March a kilogram costs $10$, and in April it costs $20$.
 
-Anna has paid $30$ for two kilograms, so $15$ for each. Ben spends $60$ each time. In March he gets six kilograms and in April three. That makes nine kilograms for $120$, so $13.33$ for each. [He has paid less for a kilogram than Anna][^less].
+Anna has paid $30$ for two kilograms, so $15$ for each. Ben spends $60$ each time. In March he gets six kilograms and in April three. That makes nine kilograms for $120$, so about $13.33$ for each. [He has paid less for a kilogram than Anna][^less].
 
 Was it luck? Let the prices be anything you like, for as many months as you like. Can Ben ever pay more for a kilogram than Anna?
 
@@ -50,9 +50,9 @@ Let $f$ be convex on an interval, let $x_1, \dots, x_n$ be points of the interva
 $$f\Bigl(\sum_i w_ix_i\Bigr) \le \sum_i w_if(x_i) .$$
 :::
 
-*Join the beads one at a time.* For one bead nothing is claimed. Suppose that the inequality holds for $n$ beads, and take $n + 1$. Let $w$ be the weight of the last one. If $w = 1$, all others have the weight $0$, and both sides are $f(x_{n+1})$. Otherwise the others have the weight $1 - w$ together, and their centre of mass is above $y = \sum_{i \le n}\frac{w_i}{1 - w}x_i$. By assumption its height is at least $f(y)$. So the height of the whole is at least $(1 - w)f(y) + wf(x_{n+1})$. This is a point of the chord from $y$ to $x_{n+1}$, and it lies above the point $(1 - w)y + wx_{n+1}$, the average of all $x_i$. So it is not below the curve. $\blacksquare$
+*Join the beads one at a time.* For one bead nothing is claimed. Suppose that the inequality holds for $n$ beads, and take $n + 1$. Let $w$ be the weight of the last one. If $w = 1$, all others have the weight $0$, and both sides are $f(x_{n+1})$. Otherwise the others have the weight $1 - w$ together, and their centre of mass is above $y = \sum_{i \le n}\frac{w_i}{1 - w}x_i$. This $y$ lies between the smallest and the largest of the points, so in the interval. By assumption its height is at least $f(y)$. So the height of the whole is at least $(1 - w)f(y) + wf(x_{n+1})$. This is a point of the chord from $y$ to $x_{n+1}$, and it lies above the point $(1 - w)y + wx_{n+1}$, the average of all $x_i$. So it is not below the curve. $\blacksquare$
 
-Ben can never pay more than Anna. Here are five months. Pull the prices.
+Ben can never pay more for a kilogram than Anna. Here are five months. Pull the prices.
 
 ::live ana-inequalities/own-prices
 
@@ -99,7 +99,7 @@ with equality if and only if all the numbers are equal.
 
 For this take the curve $e^u$. It is strictly convex. Suppose that all $a_i$ are positive, and put the points at $u_i = \ln a_i$, all with the weight $\frac1n$. The average of the values $e^{u_i}$ is the arithmetic mean. And the value at the average is $e^{(u_1 + \cdots + u_n)/n}$, the geometric mean. Equality needs equal $u_i$, so equal $a_i$. If some $a_i$ is $0$, the left side is $0$, and there is equality only if all are $0$.
 
-With other weights one gets $a_1^{w_1}a_2^{w_2}\cdots a_n^{w_n} \le w_1a_1 + \cdots + w_na_n$ in the same way. There are [more proofs without any curve](/atom/ana.ineq.amgm.comparison). One of them moves two numbers towards their mean and watches the product grow. For two numbers this is a picture that everybody can remember: [$\bigl(\frac{a + b}2\bigr)^2 - ab = \bigl(\frac{a - b}2\bigr)^2$][^square].
+With other weights one gets $a_1^{w_1}a_2^{w_2}\cdots a_n^{w_n} \le w_1a_1 + \cdots + w_na_n$ in the same way. There are also [proofs without any curve](/atom/ana.ineq.amgm.comparison). One of them moves two numbers towards their mean and watches the product grow. For two numbers this is a picture that everybody can remember: [$\bigl(\frac{a + b}2\bigr)^2 - ab = \bigl(\frac{a - b}2\bigr)^2$][^square].
 
 [^square]: ![square]
   A rectangle with the sides $a$ and $b$, and the square with the same perimeter. Move the pale strip, and the small square in the corner is what is missing.
@@ -110,7 +110,7 @@ Now there are three means for the prices. Anna pays the arithmetic one. Ben pays
 
 $$M_r = \Bigl(\sum_i w_ix_i^r\Bigr)^{1/r} \quad (r \ne 0), \qquad M_0 = x_1^{w_1}x_2^{w_2}\cdots x_n^{w_n} .$$
 
-Here $r$ may be any real number. So $M_{-1}$ is Ben's price, $M_1$ is Anna's, and $M_2$ is the root of the average square. For the numbers $1$ and $4$ the steps $M_{-1}, M_0, M_1, M_2$ are $1.6$, $2$, $2.5$ and about $2.92$.
+Here $r$ may be any real number. With equal weights $M_{-1}$ is Ben's price, $M_1$ is Anna's, and $M_2$ is the root of the average square. For the numbers $1$ and $4$ with equal weights the steps $M_{-1}, M_0, M_1, M_2$ are $1.6$, $2$, $2.5$ and about $2.92$.
 
 :::atom ana.inequalities-two.power-means | The means go up with their exponent
 If $r < s$, then $M_r \le M_s$, with equality if and only if all the numbers $x_i$ are equal. For $r \to 0$ the means tend to $M_0$, for $r \to \infty$ to the largest of the numbers, and for $r \to -\infty$ to the smallest.
@@ -132,7 +132,7 @@ The harmonic one, $15$ kilometres an hour. For a way of $30$ kilometres up and $
 
 ## How large is the difference?
 
-If the prices hardly change, Anna and Ben pay nearly the same. A number that says how far apart the points are is the average of the squares of their distances from the mean,
+If the prices hardly change, Anna and Ben pay nearly the same for a kilogram. A number that says how far apart the points are is the average of the squares of their distances from the mean,
 
 $$V = \sum_i w_i(x_i - m)^2 .$$
 
@@ -151,7 +151,7 @@ Take $f(p) = \frac1p$ and the prices $10$ and $20$ again. What do the bounds say
 The mean is $15$, and $V = 25$. So the gap lies between $\frac{25}2\cdot0.00025 = 0.003125$ and $\frac{25}2\cdot0.002 = 0.025$. Really it is $\frac3{40} - \frac1{15} = \frac1{120}$, about $0.0083$. (The theorem asks for an open interval. Take a slightly larger one, and let it shrink.)
 :::
 
-So the difference grows with the *square* of the distances. If all prices move only half as far away from the same mean, about a quarter of it is left. In calm times it hardly matters which of the two one imitates.
+So for prices that lie close together the difference shrinks like the *square* of the distances. If they all move only half as far away from the same mean, about a quarter of it is left. (Far apart this can be quite wrong, because $f''$ then changes a lot between the points.) In calm times it hardly matters which of the two one imitates.
 
 ## What one product knows
 
@@ -183,7 +183,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - One line that touches the curve at the mean proves the same, and for a strictly convex curve it shows that equality needs equal points.
 - With the curve $e^u$ this compares the geometric and the arithmetic mean, and with powers a whole ladder of means.
 - Ask what stays the same while the other number changes. That decides which mean is meant.
-- The gap is at most half the largest and at least half the smallest second derivative, times the average squared distance from the mean.
+- If the second derivative lies between $c$ and $C$, the gap lies between $\frac c2$ and $\frac C2$ times the average squared distance from the mean.
 :::
 
 ## Problems

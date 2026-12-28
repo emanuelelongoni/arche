@@ -45,7 +45,7 @@ Each single bound cannot be improved. Why can their sum still be much too large?
 Because they cannot all be equations at the same time. The bound for the evening $n$ is reached only if it rained the same amount on the first $n$ days. If this were so for every $n$, it would rain the same amount for ever, and then $A$ would be infinite, unless there is no rain at all. For a finite $A$ the rain has to fade, and so most of the bounds lose something.
 :::
 
-The factor does not grow fast. After a thousand evenings it is about $7.5$. So only a little is lost, but on every evening again. One has to look at two evenings together.
+The factor does not grow fast. After a thousand evenings it is about $7.5$. But it grows, because each evening is bounded as if it were the only one. One has to look at two evenings together.
 
 ## Two evenings together
 
@@ -84,13 +84,13 @@ So a hundred times is out of reach, and more than four times too. Let it rain yo
 
 On eight days one does not come very far. A computer that improves the rain a little at a time ends at about $2.45$. What does its rain look like? Heavy at first, then less and less, but it fades slowly.
 
-There is a guess for the right way of fading. In the proof something was lost in two places. The step $2\alpha_n\alpha_{n - 1} \le \alpha_n^2 + \alpha_{n - 1}^2$ is nearly an equation if the averages change slowly. And Cauchy and Schwarz lose nothing if the averages are proportional to the rain. Take $a_n = \frac1{\sqrt n}$ for the days up to $N$, and no rain afterwards. The sum of the first $n$ amounts is about $2\sqrt n$, so the average is about $\frac2{\sqrt n}$. That is nearly twice the rain, and squares become four times as large.
+There is a guess for the right way of fading. Apart from the last term $-N\alpha_N^2$, something was lost in the proof in two places. The step $2\alpha_n\alpha_{n - 1} \le \alpha_n^2 + \alpha_{n - 1}^2$ is nearly an equation if the averages change slowly. And Cauchy and Schwarz lose nothing if the averages are proportional to the rain. Take $a_n = \frac1{\sqrt n}$ for the days up to $N$, and no rain afterwards. The sum of the first $n$ amounts is about $2\sqrt n$, so the average is about $\frac2{\sqrt n}$. That is nearly twice the rain, and squares become four times as large.
 
 Let us be exact. Since $\frac1{\sqrt k} \ge 2\bigl(\sqrt{k + 1} - \sqrt k\bigr)$, the first $n$ amounts have at least the sum $2\sqrt{n + 1} - 2$. So for $n \le N$
 
 $$\alpha_n \ge \frac{2\sqrt n - 2}n , \qquad \alpha_n^2 \ge \frac4n\Bigl(1 - \frac1{\sqrt n}\Bigr)^2 \ge \frac4n - \frac8{n\sqrt n} .$$
 
-Let $H_N = 1 + \frac12 + \cdots + \frac1N$. This is the sum of the squares of the rain. The numbers $\frac1{n\sqrt n}$ have a sum of at most $3$. Hence the averages up to day $N$ have squares with a sum of at least $4H_N - 24$, and the quotient is at least
+Let $H_N = 1 + \frac12 + \cdots + \frac1N$. This is the sum of the squares of the rain. The numbers $\frac1{n\sqrt n}$ have a sum of at most $3$, since for $n \ge 2$ each is at most $\int_{n - 1}^nx^{-3/2}\,dx$, and these integrals add up to $2$. Hence the averages up to day $N$ have squares with a sum of at least $4H_N - 24$, and the quotient is at least
 
 $$4 - \frac{24}{H_N} .$$
 
@@ -117,7 +117,7 @@ So $F$ grows at most like $\sqrt x$. This is the bound for one evening. The boun
 
 $$\int_0^\infty\Bigl(\frac{F(x)}x\Bigr)^2dx \;\le\; 4\int_0^\infty f(x)^2\,dx .$$
 
-Where neighbours cancelled in the sum, one now [integrates by parts](/read/dev.ana.integral.fundamental-one.broken-milometer). The function $-\frac1x$ has the slope $\frac1{x^2}$. So for $0 < \varepsilon < R$
+Where neighbours cancelled in the sum, one now uses that [the change of a function is the integral of its slope](/read/dev.ana.integral.fundamental-one.broken-milometer). The function $-\frac{F^2}x$ has the slope $\frac{F^2}{x^2} - \frac{2Ff}x$, by the rule for products. So for $0 < \varepsilon < R$
 
 $$\begin{aligned}
 \int_\varepsilon^R\frac{F^2}{x^2}\,dx &= \frac{F(\varepsilon)^2}\varepsilon - \frac{F(R)^2}R + 2\int_\varepsilon^R\frac Fx\,f\,dx \\
@@ -126,7 +126,7 @@ $$\begin{aligned}
 
 For the first term we have used the bound for $F(\varepsilon)^2$, and the second has been left out, because it only helps. Now let $\varepsilon$ go to $0$. The first integral on the right disappears. If $J$ is what the integral on the left becomes, then $J \le 2\sqrt J\sqrt A$, so $J \le 4A$. This is so for every $R$. $\blacksquare$
 
-This too is a case of [a more general statement](/atom/ana.inequalities-two.hardy), with other exponents and with much rougher slopes.
+This too is a case of [a more general statement](/atom/ana.inequalities-two.hardy), with other exponents and with much rougher slopes. It is about slopes that are nowhere negative, but one may use it for $|f|$, since $|F(x)| \le \int_0^x|f|$.
 
 :::pause
 Which path would give equality? Nothing may be lost, so $\frac Fx$ and $f$ would have to be proportional.
@@ -155,7 +155,7 @@ $$\int_0^a|Ff|\,dx \le \tfrac12y(a)^2 \le \tfrac a2\int_0^af^2\,dx .$$
 
 The second step is Cauchy and Schwarz with the function $1$, as before. For $a = h$ this is the first claim. For the second take $a = \frac h2$. The other half of the way is treated in the same manner, walking backwards from $h$. In both halves the factor is $\frac h4$, and one may add. $\blacksquare$
 
-A second condition at the other end has halved the constant. There are many inequalities of this kind. In each of them a function is known at some places, and its slope says how far it can go from there. The most famous one is about functions that repeat themselves and have the average $0$. It shows [why the circle holds the largest area](/read/dev.ana.fourier.isoperimetric.always-improve).
+A second condition at the other end has halved the constant. There are many inequalities of this kind. In each of them one knows something about a function, its value at some place or its average, and then its slope bounds how large it can be. A famous one is about functions that repeat themselves and have the average $0$. It shows [why the circle holds the largest area](/read/dev.ana.fourier.isoperimetric.always-improve).
 
 ## Multiplying instead of adding
 
@@ -165,12 +165,12 @@ They are the last step of [the ladder of means](/read/dev.ana.ineq.jensen.same-m
 
 $$\sum_{n = 1}^\infty\Bigl(\frac{a_1^{1/p} + \cdots + a_n^{1/p}}n\Bigr)^p \le \Bigl(\frac p{p - 1}\Bigr)^p\sum_{n = 1}^\infty a_n .$$
 
-In the brackets on the left, with the power, stands the mean of $a_1, \dots, a_n$ with the exponent $\frac1p$. It is at least the geometric mean $g_n$. So $\sum g_n$ is at most $\bigl(\frac p{p - 1}\bigr)^p\sum a_n$, and this is so for every $p > 1$. For $p = 2, 3, 10, 100$ the constant is $4$, $3.375$, about $2.87$ and about $2.73$. One may take $p$ as large as one likes.
+In the brackets on the left, with the power, stands the mean of $a_1, \dots, a_n$ with the exponent $\frac1p$. It is at least the geometric mean $g_n$. (If one of the numbers is $0$, then $g_n = 0$, and this is clear.) So $\sum g_n$ is at most $\bigl(\frac p{p - 1}\bigr)^p\sum a_n$, and this is so for every $p > 1$. For $p = 2, 3, 10, 100$ the constant is $4$, $3.375$, about $2.87$ and about $2.73$. One may take $p$ as large as one likes.
 
 :::pause
 Where does $\bigl(\frac p{p - 1}\bigr)^p$ go if $p$ grows?
 +++
-It is $\frac1{(1 - \frac1p)^p}$. The number $\bigl(1 - \frac1p\bigr)^p$ goes to $\frac1e$, as with [a debt that is paid back in many small parts](/read/dev.ana.series.e.the-generous-bank). So the constant goes to $e$, about $2.718$.
+It is $\frac1{(1 - \frac1p)^p}$. The number $\bigl(1 - \frac1p\bigr)^p$ goes to $\frac1e$, as with [the chance of never winning in a lottery](/read/dev.ana.series.e.the-generous-bank). So the constant goes to $e$, about $2.718$.
 :::
 
 :::atom ana.inequalities-two.carleman | Carleman's inequality
@@ -192,7 +192,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A good bound for each day can be a bad bound for all days together, if the days cannot all be extreme at the same time.
 - Averages of a list have squares whose sum is at most four times the sum of the squares of the list. The proof compares two neighbouring evenings, and then the sum collapses.
-- Four is the best constant, but only the list of zeros reaches it. Lists that fade like $\frac1{\sqrt n}$ come close, very slowly.
+- Four is the best constant, but only the list of zeros reaches it. Lists that fade like $\frac1{\sqrt n}$ and stop at a late day come close, very slowly.
 - A slope controls a function from a place where the function is known. The integral of the squares of the average slopes is at most four times that of the squares of the slope.
 - If the function is known at both ends, start from the nearer one.
 :::
@@ -222,7 +222,7 @@ The bracket is $\frac h{x(h - x)}$. This is the first claim. And $x(h - x) \le \
 :::
 
 :::write twice short | Averages of averages
-The gardener also takes the averages of the averages, $\beta_n = \frac{\alpha_1 + \cdots + \alpha_n}n$, for amounts of rain whose squares have a finite sum. By which factor can the sum of the squares have grown at most now? For one day of rain, which of the $\beta_n$ are larger than $\frac2n$?
+The gardener also takes the averages of the averages, $\beta_n = \frac{\alpha_1 + \cdots + \alpha_n}n$, for amounts of rain whose squares have a finite sum. Give a bound for the factor by which the sum of the squares has grown now. For one day of rain, which of the $\beta_n$ are larger than $\frac2n$?
 +++ hint
 The list $\alpha_1, \alpha_2, \dots$ is a list like any other.
 +++

@@ -2,9 +2,9 @@ id: grp.cosets.false-one-sided-normaliser.witness
 kind: witness
 cluster: cosets
 status: draft
-body: 'Take the permutation group of the integers and let H fix each negative integer pointwise. For the
-  shift g(n)=n+1, the conjugate gHg⁻¹ fixes every nonpositive integer. This lies strictly inside H: transposing
-  0 and 1 belongs to H but moves 0. Thus the shift satisfies the inclusion and does not normalise H.'
+body: 'Take the permutation group of the integers and let H fix each negative integer pointwise. For the shift g(n)=n+1,
+  the conjugate gHg⁻¹ fixes every nonpositive integer. This lies strictly inside H: transposing 0 and 1 belongs
+  to H but moves 0. Thus the shift satisfies the inclusion and does not normalise H.'
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
@@ -19,3 +19,8 @@ requires:
   capability: read
   reason: The transposition of 0 and 1 lies in H and not in its conjugate.
 refutes: grp.cosets.false-one-sided-normaliser
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B32.lean
+  declaration: Arche.Lessons.Sol.L1.B32.one_sided_normaliser_witness
+  scope: The stabiliser of the negative integers in the symmetric group of Z, its conjugate by the shift, strict
+    inclusion, that the shift does not normalise it, and the negation of the claim.

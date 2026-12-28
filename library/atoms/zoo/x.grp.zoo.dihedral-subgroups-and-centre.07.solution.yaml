@@ -19,8 +19,13 @@ references:
 - grp.zoo.dn-subgroups.proof-intersect-with-the-rotations
 annotations:
   technique_note:
-  - None from the registry. The flaw is a failure of the distinctness step, found by testing on one value
-    of $n$.
+  - None from the registry. The flaw is a failure of the distinctness step, found by testing on one value of $n$.
   related_uses:
-  - '[[grp.zoo.dn-subgroup-count]]; overcounting of the same kind in counting subgroups of order $p$ by
-    their generators, each subgroup having $p - 1$ of them ([[grp.actions.cauchy]]); [[grp.pgroups.counting-subgroups]].'
+  - '[[grp.zoo.dn-subgroup-count]]; overcounting of the same kind in counting subgroups of order $p$ by their generators,
+    each subgroup having $p - 1$ of them ([[grp.actions.cauchy]]); [[grp.pgroups.counting-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B20.lean
+  declaration: Arche.Lessons.Sol.L8.B20.flawed_count
+  scope: 'Proved for every n at least 1: steps A to C, the failure of the distinctness in step D (each d gives d
+    distinct subgroups, each obtained n/d times), the total tau(n) + sigma(n), agreement with tau(n) + n tau(n)
+    only for n = 1, and the values 28 and 16 for n = 6.'

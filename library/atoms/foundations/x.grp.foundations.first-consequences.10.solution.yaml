@@ -36,8 +36,8 @@ source:
 solves: x.grp.foundations.first-consequences.10
 techniques:
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
-    from the permutations of three points.'
+  citation: '[[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed from the
+    permutations of three points.'
 references:
 - grp.foundations.cayley-table-latin
 - grp.free.metacyclic-by-generators
@@ -48,11 +48,17 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - '[[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed from the
-    permutations of three points. The completion uses [[grp.foundations.cayley-table-latin]].'
+  - '[[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed from the permutations
+    of three points. The completion uses [[grp.foundations.cayley-table-latin]].'
   related_uses:
-  - The table contains the rule $ca = a^{-1}c$. This rule with $a^3 = c^2 = e$ is a presentation of the dihedral group of order $6$
-    ([[grp.zoo.dn]], [[grp.free.presentation]]). Pushing words into the shape $a^ic^j$ is the main tool
-    for groups with one normal cyclic subgroup, as in [[grp.free.metacyclic-by-generators]]. That a group
-    of order $6$ with a non-commuting pair has this table is part of the classification of small groups. Another way to complete the
-    table is [[tech.rewrite-to-a-normal-form]].
+  - The table contains the rule $ca = a^{-1}c$. This rule with $a^3 = c^2 = e$ is a presentation of the dihedral
+    group of order $6$ ([[grp.zoo.dn]], [[grp.free.presentation]]). Pushing words into the shape $a^ic^j$ is the
+    main tool for groups with one normal cyclic subgroup, as in [[grp.free.metacyclic-by-generators]]. That a group
+    of order $6$ with a non-commuting pair has this table is part of the classification of small groups. Another
+    way to complete the table is [[tech.rewrite-to-a-normal-form]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.first10
+  scope: All 36 entries of the table are forced in any group of six distinct elements with the given relations,
+    and permutations of three points realise it. No associative operation has the entries of part b with d different
+    from f, and an explicit six-element loop table with identity and those entries is given.

@@ -65,8 +65,8 @@ piles:
   title: Which are laws?
   show: 3
   place: before "Whole proof"
-  note: '*Write the exponent with the prime.* If the characteristic is a prime $p$, then $p$-th powers can be pulled into
-    a sum, again and again. What remains of the exponent has to be multiplied out as usual.'
+  note: '*Write the exponent with the prime.* In a commutative ring whose characteristic is a prime $p$ one can pull
+    $p$-th powers into a sum, again and again. What remains of the exponent has to be multiplied out as usual.'
   items:
   - id: dev.ring.cancel.power-additive.a-lost-mark/characteristic-five
     marks: {purpose: use-the-law, capability: explain, about: [ring.characteristic.additive-power, ring.characteristic.prime-power],
@@ -139,11 +139,13 @@ piles:
       $8 = 2^3$. On the clock with $6$ hours the formula does hold for $n = 3$, since there every hour is its own cube.
       But it fails for polynomials over this clock. In the same way it holds on the clock with $5$ hours for $n = 9$, because
       $a^5 = a$ there, and hence $a^9 = a$. But in the polynomials $(X + 1)^9$ has the coefficient $9$ at $X$, and this
-      is not $0$ in characteristic $5$. For $m = n = 4$ and for $m = 9$, $n = 27$ the formula fails for $a = b = 1$.
+      is not $0$ in characteristic $5$. For $a = b = 1$ the formula says
+      $2^n = 2$. But for $m = n = 4$ we have $2^4 = 0$, and for $m = 9$, $n = 27$ we have $2^{27} = 8$, because $2^6 = 1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ALostMark.lean
       declaration: Arche.Drills.Items.ALostMark.law_or_accident
       scope: 'Proved: exactly the pairs m = 7, n = 49 and m = 2, n = 8 give a law, and for m, n >= 2 it is a law exactly
-        if m is a prime and n a power of it. Also proved: what the explanation says about the clocks with 5 and 6 hours,
-        the polynomials, and m = n = 4.'
+        if m is a prime and n a power of it. Also proved: the formulas on the clocks with 5 and 6 hours, the failure
+        for the polynomials over the clock with 6 hours, and the failure for a = b = 1 with m = n = 4. The coefficient for m = 5,
+        n = 9 and the example for m = 9, n = 27 are checked only in the explanation.'

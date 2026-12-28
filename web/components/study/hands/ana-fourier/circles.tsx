@@ -28,7 +28,7 @@ export default function Circles() {
   const single = r.filter(Boolean).length === 1;
   const n = N[r.findIndex(Boolean)];
   const part = (400 * Math.PI * A) / (L * L);
-  const percent = whole === 0 ? "0 %" : Math.abs(part) < 0.5 ? "nearly 0 %" : part >= 99.5 && !round ? "just below 100 %" : `${dec(part, 0)} %`;
+  const percent = whole === 0 ? "0 %" : Math.abs(part) < 0.5 ? "nearly 0 %" : part >= 99.5 && !round ? "just below 100 %" : part <= -99.5 && !(single && n === -1) ? "just above −100 %" : `${dec(part, 0)} %`;
   return (
     <>
       <p>Five circular motions make a closed curve. Pull their radii. Or begin with</p>

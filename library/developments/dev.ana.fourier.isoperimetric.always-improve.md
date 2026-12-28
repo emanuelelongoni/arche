@@ -25,7 +25,7 @@ What is missing in both proofs?
 
 ## No best one
 
-The second proof shows only this: *if* there is a largest whole number, it is $1$. There is none. In the same way the first proof shows: *if* there is a best fence, it is the circle. But why should there be one? Perhaps one can improve for ever, and no fence is best.
+The second proof shows only this: *if* there is a largest positive whole number, it is $1$. There is none. In the same way the first proof shows: *if* there is a best fence, it is the circle. But why should there be one? Perhaps one can improve for ever, and no fence is best.
 
 :::recall guess
 Both proofs show that nothing else can be best. That something is best is missing. For the numbers it is false. For the fences it is true, but it must be proved.

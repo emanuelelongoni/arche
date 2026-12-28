@@ -149,8 +149,9 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=(), soon=(), here=()):
-        self.here = tuple(here)  # kinds of merged atoms that sessions here certify, so that Astra leaves them
+    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=()):
+        self.here = tuple(here)  # kinds of atoms, and "claims", that sessions here certify, so that Astra leaves them
+        self.enough = tuple(enough)  # folders of Lean files: what is certified there needs no review by Astra
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -175,6 +176,13 @@ class Library:
         """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
         return not about(unit).removeprefix("x.").startswith(self.kept)
 
+    def settled(self, unit, tree):
+        """Whether the certificate of this atom is enough: the owner wants no review where sessions here certified it."""
+        if not self.enough or not unit.startswith("atom:"):
+            return False
+        path = re.search(r"^lean:\n(?:  .*\n)*?  path: *(\S+)", tree.read(tree.atoms[unit[5:]]) + "\n", re.M)
+        return bool(path and path[1].strip("'\"").startswith(self.enough))
+
 
 def field(name, text):
     found = re.search(rf"^{name}: *(\S+)", text, re.M)
@@ -192,19 +200,20 @@ def open_files(tree, among=None):
         and entries(tree.read(p), "open")]
 
 
-def uncertified(library, busy, dealt):
+def uncertified(library, busy, dealt, everything=False):
     """(tier, tree, branch, unit, lesson, statement, weight) for each proof without a certificate that nobody has.
 
+    What sessions here certify is left out, unless `everything` is asked for.
     A file of drills or claims with open certificates is one unit, and a piece of its own. `dealt` holds, for
     files that were a piece before, the entries that are done or were left with a reason.
     """
     out, seen = [], set(busy)
     base_branch = astra.AHEAD.removeprefix("origin/") if library.base is not library.main else "main"
     pulls = sorted(library.pulls, key=lambda p: p[0] in library.last)
+    here = () if everything else library.here
     places = [(i, tree, branch, [u[5:] for u in units if u.startswith("atom:")], PROVED + ["example"])
               for i, (_, branch, tree, units) in enumerate(pulls)]
-    places.append((len(places), library.base, base_branch, sorted(library.base.atoms),
-                   [k for k in PROVED if k not in library.here]))
+    places.append((len(places), library.base, base_branch, sorted(library.base.atoms), PROVED))
     users = defaultdict(int)
     sure = set()  # statements that have a certificate, their own or that of a proof
     for name in library.base.atoms:
@@ -216,14 +225,14 @@ def uncertified(library, busy, dealt):
                 users[need] += 1
     base = library.base
     for place, tree, branch, names, kinds in places:
-        for path in open_files(tree, library.changed.get(branch)):
+        for path in open_files(tree, library.changed.get(branch)) if "claims" not in here else ():
             if f"file:{path}" not in seen and library.offers(f"file:{path}") and pending(library, tree, path, dealt):
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))
         for name in names:
             text = tree.read(tree.atoms[name])
             kind = field("kind", text)
-            if kind not in kinds or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
+            if kind not in kinds or kind in here or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
                     name in base.atoms and re.search(r"^lean:", base.read(base.atoms[name]), re.M)):
                 continue
             seen.add(f"atom:{name}")
@@ -347,7 +356,7 @@ def to_review(library, claims, records, only=None, without=()):
     first = {}
     for u, t in todo:
         first.setdefault(u, t)
-    todo = {u: t for u, t in first.items() if u not in busy and library.offers(u)}
+    todo = {u: t for u, t in first.items() if u not in busy and library.offers(u) and not library.settled(u, t)}
     if only is not None:
         texts = {f"pull:{number}": list(dict.fromkeys(u for u, t in changed + kept if t is tree))
                  for number, _, tree, _ in library.pulls}
@@ -562,7 +571,7 @@ def next_piece(kind, wait, lane=None):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
-                      todo.get("certified_here", []))
+                      todo.get("certified_here", []), todo.get("certificate_is_enough", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -735,7 +744,7 @@ def show_board():
     read, wanted, _ = records
     todo = plan()
     library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
-                      here=todo.get("certified_here", []))
+                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -752,16 +761,16 @@ def show_board():
             home = homes.get(c.get("start")) if c["kind"] == "certify" else c["place"] if c["place"] != astra.LEDGER else None
             print(f"  {age(c):5.1f} hours  {f'for #{home}' if home else 'merged text':12}  {c['name']}  {c.get('said', c['url'])}")
     counts, proofs = defaultdict(int), defaultdict(int)
-    for (place, _, kind), *_ in uncertified(library, *taken(claims)):
+    for (place, _, kind), *_ in uncertified(library, *taken(claims), everything=True):
         waits = place < len(library.pulls)
         proofs[place] += waits and kind >= 0
         counts["in pull requests" if waits else "files of claims" if kind < 0 else f"of kind {PROVED[kind]}"] += 1
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     if library.here:
-        print(f"certified here and not by Astra: merged atoms of kind {', '.join(library.here)}")
+        print(f"of these, certified here and not by Astra: {', '.join(library.here)}")
     lines, total = [], 0
     for place, (number, branch, tree, units) in enumerate(library.pulls):
-        new, old = unread(tree, units, records)
+        new, old = ([u for u in some if not library.settled(u, tree)] for some in unread(tree, units, records))
         total += len(new) + len(old)
         claimed = sum(len(entries(tree.read(p), "open")) for p in open_files(tree, library.changed[branch]))
         talks = sum(c["state"] != "back" and c.get("turn") != CLOSED and not followed(c, claims)
@@ -771,7 +780,8 @@ def show_board():
                                               (claimed, "open claims"), (proofs[place], "proofs without certificate"),
                                               (talks, "pieces not settled")) if n]
         lines.append(f"  #{number}: {', '.join(left) or 'nothing left'}")
-    merged = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted) if library.offers(r[0])]
+    merged = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted)
+              if library.offers(r[0]) and not library.settled(r[0], r[1])]
     print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
     for lane, units in todo.get("lanes", {}).items():

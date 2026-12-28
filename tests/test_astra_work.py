@@ -679,7 +679,7 @@ def test_an_answer_that_its_lane_leaves_lying_goes_to_any_session(desk, github):
     assert w.choose("review", [claim], library, todo, records)["name"] == "N1"
 
 
-def test_kinds_that_are_certified_here_stay_out_unless_a_pull_request_brings_them(desk, github):
+def test_kinds_that_are_certified_here_stay_out_merged_or_not(desk, github):
     git(desk, "checkout", "-q", "-b", "claude/one", "origin/main")
     (desk / "library/atoms/c/grp.n.s.yaml").write_text(proof("grp.n.s", "grp.n", "04-four").replace("kind: proof", "kind: solution"))
     git(desk, "add", "library")
@@ -693,8 +693,36 @@ def test_kinds_that_are_certified_here_stay_out_unless_a_pull_request_brings_the
     github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
                         "head": {"ref": "claude/one", "repo": {"full_name": astra.REPO}}}]
 
-    def units(**more):
-        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {})}
+    def units(everything=False, **more):
+        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {}, everything)}
 
-    assert units() - units(here=["solution"]) == {"atom:grp.a.s"}
-    assert {"atom:grp.n.s", "atom:grp.a.p"} <= units(here=["solution"])
+    assert units() - units(here=["solution"]) == {"atom:grp.a.s", "atom:grp.n.s"}
+    assert "atom:grp.a.p" in units(here=["solution"])
+    assert units(everything=True, here=["solution"]) == units()
+
+
+def test_claims_that_are_certified_here_stay_out(desk, github):
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.z.mathematics.yaml").write_text("- id: one\n  lean:\n    status: open\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "claims")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+
+    def files(**more):
+        return [t[3] for t in w.uncertified(w.Library(**more), set(), {}) if t[3].startswith("file:")]
+
+    assert files() == ["file:library/pages/grp.z.mathematics.yaml"]
+    assert files(here=["claims"]) == []
+
+
+def test_a_certificate_that_is_enough_spares_the_review(desk, github):
+    text = proof("grp.a.p", "grp.a", "01-one")
+    for name, folder in (("grp.a.p", "Sol/L1"), ("grp.b.p", "Index")):
+        lean = f"lean:\n  path: lean/Arche/Lessons/{folder}/One.lean\n  declaration: x\n"
+        (desk / f"library/atoms/c/{name}.yaml").write_text(text.replace("grp.a.p", name) + lean)
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "certified")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+    both, records = ["atom:grp.a.p", "atom:grp.b.p"], ([], {"atom:grp.a.p", "atom:grp.b.p"}, [])
+    assert w.to_review(w.Library(), [], records, both)["units"] == both
+    assert w.to_review(w.Library(enough=["lean/Arche/Lessons/Sol/"]), [], records, both)["units"] == ["atom:grp.b.p"]

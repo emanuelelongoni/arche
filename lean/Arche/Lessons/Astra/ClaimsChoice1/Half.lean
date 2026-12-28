@@ -314,7 +314,7 @@ def search (p : ℕ → Prop) (hp : ∃ n, p n) : {n // p n} :=
     induction m with
     | zero =>
       intro k h
-      exact .intro _ (fun _ e => (e.2 (h.symm ▸ hn)).elim)
+      exact .intro _ (fun _ e => (e.2 (by rw [← Nat.add_zero k,h]; exact hn)).elim)
     | succ m ih =>
       intro k h
       refine .intro _ fun a e => ih a ?_
@@ -355,10 +355,101 @@ lemma selected {x : Shoe A B} (h : ¬paired e x) (hx : red x ↔ out e x) :
     exact fun f => f hx
   rcases x with ⟨a,i⟩
   cases i
-  · exact (@ite_eq_right _ _ (em _) _ _ k).trans rfl
-  · exact @ite_eq_left _ _ (em _) _ _ hx
+  · split
+    · rename_i f; exact (k f).elim
+    · rfl
+  · split
+    · rfl
+    · rename_i f; exact (f hx).elim
 
-#print axioms search
-#print axioms seek
-#print axioms pick_spec
-#print axioms selected
+
+def mate (e : A × Bool ≃ B × Bool) (p : A ⊕ B) : A ⊕ B :=
+  @dite _ (paired e (p,true)) (em _)
+    (fun h => (seek em h).val.1)
+    (fun _ => (tie e (pick em e (p,true))).1)
+
+lemma from_match {p q : A ⊕ B} (h : paired e (p,true)) (g : Match e (p,true) (q,true)) :
+    mate em e p = q := by
+  unfold mate
+  split
+  · rename_i k; exact congrArg Prod.fst ((seek em k).property.unique g)
+  · rename_i k; exact (k h).elim
+
+lemma mate_spec (p : A ⊕ B) :
+    ((mate em e p).isLeft = true ↔ ¬ p.isLeft = true) ∧
+      mate em e (mate em e p) = p := by
+  let _ := em
+  cases em (paired e (p,true)) with
+  | isTrue h =>
+    obtain ⟨⟨q,j⟩,g⟩ := seek em h
+    have ej : j = true := g.2
+    subst j
+    have hq := (paired_tie _).mp (g.1.paired_iff.mpr h)
+    have r := g.1.same
+    rw [red_tie] at r
+    rw [from_match em h g]
+    constructor
+    · change red (q,true) ↔ ¬red (p,true)
+      rw [← r, Decidable.not_not]
+    · exact from_match em hq (g.rev rfl)
+  | isFalse h =>
+    unfold mate
+    rw [dite_eq_right h]
+    let x := pick em e (p,true)
+    obtain ⟨hp,hx,sx⟩ := pick_spec em (p,true) h
+    have hy : ¬ paired e (tie e x) := fun k => hx ((paired_tie _).mp k)
+    have sy : red (tie e x) ↔ out e (tie e x) := by
+      rw [red_tie,(turn em hx).1]
+      exact not_congr sx
+    have eq := selected em hy sy
+    constructor
+    · change red (tie e x) ↔ ¬p.isLeft = true
+      rw [red_tie]
+      exact not_congr (show red x ↔ p.isLeft = true by unfold red; rw [show x.1 = p from hp])
+    · have no : ¬paired e ((tie e x).1,true) := by
+        cases q : (tie e x).2
+        · have f : ((tie e x).1,true) = flip (tie e x) := by simp [flip,q]
+          rw [f,paired_flip]
+          exact hy
+        · rwa [← q,Prod.mk.eta]
+      split
+      · rename_i k
+        exact (no k).elim
+      · change (tie e (pick em e ((tie e x).1,true))).1 = p
+        rw [eq,twice]
+        exact hp
+
+
+def forward (e : A × Bool ≃ B × Bool) (a : A) : {b : B // mate em e (.inl a) = .inr b} := by
+  cases h : mate em e (.inl a) with
+  | inr b => exact ⟨b,rfl⟩
+  | inl x =>
+    have g := (mate_spec em (e := e) (.inl a)).1
+    rw [h] at g
+    exact False.elim ((g.mp rfl) rfl)
+
+def backward (e : A × Bool ≃ B × Bool) (b : B) : {a : A // mate em e (.inr b) = .inl a} := by
+  cases h : mate em e (.inr b) with
+  | inl a => exact ⟨a,rfl⟩
+  | inr y =>
+    have g := (mate_spec em (e := e) (.inr b)).1
+    rw [h] at g
+    exact False.elim (Bool.false_ne_true (g.mpr Bool.false_ne_true))
+
+def half (e : A × Bool ≃ B × Bool) : A ≃ B where
+  toFun a := (forward em e a).val
+  invFun b := (backward em e b).val
+  left_inv a := by
+    apply Sum.inl.inj (β := B)
+    rw [← (backward em e _).property,← (forward em e a).property]
+    exact (mate_spec em _).2
+  right_inv b := by
+    apply Sum.inr.inj (α := A)
+    rw [← (forward em e _).property,← (backward em e b).property]
+    exact (mate_spec em _).2
+
+/- The sole logical input is informative excluded middle. All searches are on
+ℕ along the given strings. No representative of a row or ring is selected. -/
+theorem certificate (e : A × Bool ≃ B × Bool) : Nonempty (A ≃ B) := ⟨half em e⟩
+
+end Arche.Lessons.Astra.ClaimsChoice1.Half

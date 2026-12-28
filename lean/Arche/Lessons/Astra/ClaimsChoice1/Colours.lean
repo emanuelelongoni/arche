@@ -127,6 +127,7 @@ theorem select (em : ∀ p : Prop, p ∨ ¬p) (paint : Paint.{u}) : PairChoice.{
 theorem certificate (em : ∀ p : Prop, p ∨ ¬p) : Paint.{u} ↔ PairChoice.{u} :=
   ⟨select em,colour⟩
 
-#print axioms certificate
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Colours.certificate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms certificate
 
 end Arche.Lessons.Astra.ClaimsChoice1.Colours

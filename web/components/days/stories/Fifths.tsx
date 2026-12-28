@@ -30,7 +30,7 @@ export default function FifthsStory() {
 
       <NearMisses />
 
-      <p>He found that after 53 fifths the last note is almost right. The gap has shrunk to about a sixth of what it was, to less than four hundredths of a semitone. In the seventeenth century Nicholas Mercator found this again in Europe, and Newton seems to have known it as a student. <To id="dev.nt.approx.convergents.name-for-every-number">How one finds such numbers</To> without trying them all, 12 and 41 and 53, is a piece of number theory with a long life of its own.</p>
+      <p>He found that after 53 fifths the last note is almost right. The gap has shrunk to about a sixth of what it was, to less than four hundredths of a semitone. In the seventeenth century Nicholas Mercator found this again in Europe. <To id="dev.nt.approx.convergents.name-for-every-number">How one finds such numbers</To> without trying them all, 12 and 41 and 53, is a piece of number theory with a long life of its own.</p>
 
       <h3>The wolf</h3>
       <p>Fifty-three keys to an octave are too many for ten fingers. Whoever stays with twelve has a gap on their hands and must put it somewhere. The simplest way is to tune eleven fifths pure and let the twelfth take what is left. That one is then too narrow by the whole gap, and it howls. Musicians called such a fifth a wolf. They put it between two notes that were seldom played together, and kept away from it.</p>
@@ -42,7 +42,7 @@ export default function FifthsStory() {
 
       <h3>Twelve equal steps</h3>
       <p>The even solution takes from each fifth the same small amount, a twelfth of the gap. Musicians measure such distances in cents, 1,200 to the octave, so that equal ratios count as equal steps. A pure fifth has about 702 cents, and the narrowed one has 8,400 divided by 12, exactly 700. So all notes come to lie on whole hundreds, and since 7 and 12 have no common divisor but 1, all twelve hundreds of the octave are reached. Now all semitones are alike, and each multiplies the speed of the string by the same number. Twelve of them make an octave, so this number, multiplied by itself twelve times, must be 2. It is 1.059463…, and no fraction is exactly right.</p>
-      <p>Who found it first? Zhu Zaiyu, a prince of the Ming dynasty, who later gave up a title to live as a scholar, published in 1584 the string lengths that one needs. “I have founded a new system,” he wrote. “I establish one foot as the number from which the others are to be extracted, and using proportions I extract them. Altogether one has to find the exact figures for the pitch-pipers in twelve operations.” He needed nine abacuses for his figures. A year later the Flemish engineer Simon Stevin showed how to extract the same root, and then he worked out the lengths for himself, less exactly. There is no evidence that either knew of the other.</p>
+      <p>Who found it first? Zhu Zaiyu, a prince of the Ming dynasty, who later left the title of Prince of Zheng to his cousin, published in 1584 the string lengths that one needs. “I have founded a new system,” he wrote. “I establish one foot as the number from which the others are to be extracted, and using proportions I extract them. Altogether one has to find the exact figures for the pitch-pipers in twelve operations.” He needed nine abacuses for his figures. A year later the Flemish engineer Simon Stevin showed how to extract the same root, and then he worked out the lengths for himself, less exactly. There is no evidence that either knew of the other.</p>
 
       <Frets />
 

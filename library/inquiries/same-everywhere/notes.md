@@ -13,7 +13,7 @@ Looked up on 28 December 2026.
 | Fewer than 45 do not suffice for 13 | Tomar, [Sorting networks on 13 inputs need 45 comparators](https://www.mefyi.com/papers/sorting-networks-13-inputs-45/), 25 November 2026: abstract, introduction and what its Lean proof assumes were read. A manuscript without review; we did not run the Lean proof. A [version of 27 December](https://www.alphaxiv.org/abs/2612.sorting-networks-comparator-lower-bounds) gives 50 or 51 for 14 wires. **Look again before a release** |
 | Borchardt 1860, Cayley 1889, Joyal's proof | the article on Cayley's formula in Wikipedia, with its references |
 | No leader in a ring of equal computers | the article on leader election in Wikipedia; the proof is in the text |
-| A language for quick programs that cannot see names, Gurevich's conjecture | Blass, Gurevich, Shelah, [Choiceless Polynomial Time](https://arxiv.org/abs/math/9705225), abstract ("one of us conjectured the negative answer") |
+| A language for quick programs that cannot see names, Gurevich's conjecture | Blass, Gurevich, Shelah, [Choiceless Polynomial Time](https://arxiv.org/abs/math/9705225), abstract ("one of us conjectured the negative answer"). That the language of that paper is not enough is claimed in a [preprint of September 2026](https://github.com/openai/math/blob/main/lean/docs/243.md) with a formal version; this does not settle the conjecture, and the text does not mention it |
 
 From memory, without a source that was opened: that Angluin wrote this in 1980, and that a proof of Gurevich's conjecture would separate P from NP (by Fagin's theorem NP has such a language). Look at these and at "Still open" again before the text goes online.
 

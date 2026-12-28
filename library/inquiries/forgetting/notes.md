@@ -8,6 +8,7 @@ Looked up on 28 December 2026.
 
 | Sentence | Source |
 |---|---|
+| Finite lattices as intervals of subgroups: a negative answer, September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/A-Negative-Solution-to-the-Finite-Lattice-Representation-Problem-September-24-2026/paper.pdf), a [second one](https://github.com/openai/math/blob/main/preprints/Finite-Congruence-Lattices-Characterization-and-Undecidability-September-24-2026/paper.pdf) (abstracts) and the [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/206.md), which leaves the conclusions on groups out. By Pálfy and Pudlák a negative answer for algebras gives one for groups. Read on 28 December 2026; a search found no review. **This will date** |
 | The numbers of Dedekind, 1897, the ninth found in 2023 by two groups, the tenth not known | the article on the Dedekind numbers in Wikipedia (December 2026); Jäkel, [arXiv 2304.00895](https://arxiv.org/abs/2304.00895); Van Hirtum and others, [arXiv 2304.03039](https://arxiv.org/abs/2304.03039), pages with the abstracts |
 | Birkhoff's theorem | the article in Wikipedia, with its references to a paper of 1937 |
 | Linnainmaa 1976, several people at about that time | the article on automatic differentiation in Wikipedia, which cites Griewank: suggested since the late 1960s, the inventor is unknown |

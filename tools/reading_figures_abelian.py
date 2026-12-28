@@ -108,3 +108,14 @@ assert len(partitions(4)) == 5 and len(partitions(6)) == 11
 with Fig("five", 158) as f:
     for (x, y), rows in zip(((10, 12), (110, 12), (194, 12), (50, 84), (166, 84)), partitions(4)):
         boxes(f, x, y, rows, 19)
+
+# ---------------------------------------------------------------- boxes in boxes
+folder("dev.grp.abelian.inside.boxes-in-boxes")
+with Fig("no-and-yes", 112) as f:
+    for x, inner in ((16, (2, 2, 2)), (146, (3, 2, 1))):
+        for i, r in enumerate((3, 3, 1)):
+            for k in range(r):
+                f.box(x + 32 * k, 8 + 32 * i, 29, 29, "c", 4)
+        for i, r in enumerate(inner):
+            for k in range(r):
+                f.box(x + 6 + 32 * k, 14 + 32 * i, 17, 17, "a" if k < (3, 3, 1)[i] else "b", 3)

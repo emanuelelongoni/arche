@@ -539,7 +539,8 @@ lemma not_sim_A_B : ¬ SimZ A B := by
   have := residue_A (a := -1) (b := -3) (c := 2) (d := 1) hB (by decide)
   omega
 
-/-- clear-the-denominators. Lines 1 to 3 are valid for integer matrices of every size; line 4 is
+/-- clear-the-denominators. Lines 1 to 3 are valid for integer matrices of every size and every common
+denominator `N` (the last part); line 4 is
 not: `A` and `B` are similar over `ℚ`, with whole `Q = 2P` of determinant not `±1`, but they are
 not similar over `ℤ`. -/
 theorem clear_the_denominators :
@@ -555,21 +556,26 @@ theorem clear_the_denominators :
         (P : Matrix (Fin 2) (Fin 2) ℚ) * A.map (Int.cast) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℚ)
           = B.map (Int.cast) ∧
         Q.map (Int.cast) = (2 : ℚ) • (P : Matrix (Fin 2) (Fin 2) ℚ) ∧
-        Q.det ≠ 1 ∧ Q.det ≠ -1) ∧ ¬ SimZ A B) := by
-  constructor
-  · intro n X Y P h
-    let N : ℕ := ∏ i, ∏ j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den
-    have hN : 1 ≤ N := by
-      apply Finset.one_le_prod
-      intro i _
-      apply Finset.one_le_prod
-      intro j _
-      exact Nat.one_le_iff_ne_zero.2 (Rat.den_nz _)
-    have hdvd : ∀ i j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den ∣ N := fun i j =>
-      dvd_trans (Finset.dvd_prod_of_mem (fun j => ((P : Matrix (Fin n) (Fin n) ℚ) i j).den)
-        (Finset.mem_univ j))
-        (Finset.dvd_prod_of_mem (fun i => ∏ j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den)
-          (Finset.mem_univ i))
+        Q.det ≠ 1 ∧ Q.det ≠ -1) ∧ ¬ SimZ A B) ∧
+    (∀ (n : ℕ) (X Y : Matrix (Fin n) (Fin n) ℤ) (P : (Matrix (Fin n) (Fin n) ℚ)ˣ),
+      (P : Matrix (Fin n) (Fin n) ℚ) * X.map (Int.cast) * (↑P⁻¹ : Matrix (Fin n) (Fin n) ℚ)
+        = Y.map (Int.cast) →
+      ∀ N : ℕ, 1 ≤ N → (∀ i j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den ∣ N) →
+      ∃ Q : Matrix (Fin n) (Fin n) ℤ,
+        Q.map (Int.cast) = (N : ℚ) • (P : Matrix (Fin n) (Fin n) ℚ) ∧
+        IsUnit (Q.map (Int.cast) : Matrix (Fin n) (Fin n) ℚ) ∧
+        (Q.map (Int.cast) : Matrix (Fin n) (Fin n) ℚ) * X.map (Int.cast)
+          * (Q.map (Int.cast) : Matrix (Fin n) (Fin n) ℚ)⁻¹ = Y.map (Int.cast)) := by
+  have key : ∀ (n : ℕ) (X Y : Matrix (Fin n) (Fin n) ℤ) (P : (Matrix (Fin n) (Fin n) ℚ)ˣ),
+      (P : Matrix (Fin n) (Fin n) ℚ) * X.map (Int.cast) * (↑P⁻¹ : Matrix (Fin n) (Fin n) ℚ)
+        = Y.map (Int.cast) →
+      ∀ N : ℕ, 1 ≤ N → (∀ i j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den ∣ N) →
+      ∃ Q : Matrix (Fin n) (Fin n) ℤ,
+        Q.map (Int.cast) = (N : ℚ) • (P : Matrix (Fin n) (Fin n) ℚ) ∧
+        IsUnit (Q.map (Int.cast) : Matrix (Fin n) (Fin n) ℚ) ∧
+        (Q.map (Int.cast) : Matrix (Fin n) (Fin n) ℚ) * X.map (Int.cast)
+          * (Q.map (Int.cast) : Matrix (Fin n) (Fin n) ℚ)⁻¹ = Y.map (Int.cast) := by
+    intro n X Y P h N hN hdvd
     let Q : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j =>
       ((P : Matrix (Fin n) (Fin n) ℚ) i j).num * (N / ((P : Matrix (Fin n) (Fin n) ℚ) i j).den : ℕ)
     have hQ : Q.map (Int.cast) = (N : ℚ) • (P : Matrix (Fin n) (Fin n) ℚ) := by
@@ -587,10 +593,27 @@ theorem clear_the_denominators :
         * ((N : ℚ)⁻¹ • (↑P⁻¹ : Matrix (Fin n) (Fin n) ℚ)) = 1 := by
       rw [hQ, Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ hN0, one_smul,
         Units.mul_inv]
-    refine ⟨N, Q, hN, hQ, IsUnit.of_mul_eq_one _ hR, ?_⟩
+    refine ⟨Q, hQ, IsUnit.of_mul_eq_one _ hR, ?_⟩
     rw [Matrix.inv_eq_right_inv hR, hQ, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
       smul_smul, mul_inv_cancel₀ hN0, one_smul]
     exact h
+  refine and_assoc.mp ⟨?_, key⟩
+  constructor
+  · intro n X Y P h
+    let N : ℕ := ∏ i, ∏ j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den
+    have hN : 1 ≤ N := by
+      apply Finset.one_le_prod
+      intro i _
+      apply Finset.one_le_prod
+      intro j _
+      exact Nat.one_le_iff_ne_zero.2 (Rat.den_nz _)
+    have hdvd : ∀ i j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den ∣ N := fun i j =>
+      dvd_trans (Finset.dvd_prod_of_mem (fun j => ((P : Matrix (Fin n) (Fin n) ℚ) i j).den)
+        (Finset.mem_univ j))
+        (Finset.dvd_prod_of_mem (fun i => ∏ j, ((P : Matrix (Fin n) (Fin n) ℚ) i j).den)
+          (Finset.mem_univ i))
+    obtain ⟨Q, hQ⟩ := key n X Y P h N hN hdvd
+    exact ⟨N, Q, hN, hQ⟩
   · refine ⟨?_, not_sim_A_B⟩
     obtain ⟨h1, h2, h3⟩ := A_B_over_Q
     refine ⟨⟨_, _, h1, h2⟩, !![1, -1; 0, 2], h3, ?_, ?_, ?_⟩

@@ -706,6 +706,9 @@ theorem count_the_factors :
       (∃ t : Multiset E, (∀ p ∈ t, Irreducible p) ∧ t.prod = f ∧ t.card = n) ∧
       ∀ t : Multiset E, (∀ p ∈ t, Irreducible p) → Associated t.prod f → t.card = n;
     ∃ f g h : E,
+      f = lin 0 * lin 0 * lin 1 * expE ∧ g = lin 0 * lin 0 * lin 0 * lin 1 * lin (-1) ∧
+      h = lin Complex.I * lin Complex.I * lin (-Complex.I) * lin (-Complex.I) ∧
+      (∀ a z : ℂ, (lin a).1 z = z - a) ∧
       (∀ z, f.1 z = z ^ 2 * (z - 1) * Complex.exp z) ∧ (∀ z, g.1 z = z ^ 5 - z ^ 3) ∧
       (∀ z, h.1 z = (z ^ 2 + 1) ^ 2) ∧ N f 3 ∧ N g 5 ∧ N h 4 ∧ IsUnit expE := by
   intro N
@@ -716,7 +719,8 @@ theorem count_the_factors :
   let f : E := lin 0 * lin 0 * lin 1 * expE
   let g : E := lin 0 * lin 0 * lin 0 * lin 1 * lin (-1)
   let h : E := lin Complex.I * lin Complex.I * lin (-Complex.I) * lin (-Complex.I)
-  refine ⟨f, g, h, fun z => ?_, fun z => ?_, fun z => ?_, ?_, ?_, ?_, expE_unit⟩
+  refine ⟨f, g, h, rfl, rfl, rfl, fun _ _ => rfl, fun z => ?_, fun z => ?_, fun z => ?_, ?_, ?_, ?_,
+    expE_unit⟩
   · change (z - 0) * (z - 0) * (z - 1) * Complex.exp z = _
     ring
   · change (z - 0) * (z - 0) * (z - 0) * (z - 1) * (z - -1) = _

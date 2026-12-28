@@ -402,8 +402,7 @@ lemma card_mul_zero (N : ℕ) [NeZero N] (a : ℤ) :
   · conv_lhs => rw [e]
     rw [Int.cast_neg, Int.cast_natCast, neg_mul, neg_eq_zero]
 
-/-- m7, part (a). -/
-theorem count_modulo {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ)
+lemma count_modulo_general {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ)
     (P : Matrix (Fin m) (Fin m) ℤ) (Q : Matrix (Fin n) (Fin n) ℤ)
     (hP : IsUnit P.det) (hQ : IsUnit Q.det) (a : Fin r → ℤ) (hrm : r ≤ m) (hrn : r ≤ n)
     (hD : P * A * Q = diagOf m n a) (N : ℕ) (hN : 1 ≤ N) :
@@ -480,6 +479,23 @@ theorem count_opening :
     Fintype.card {x : Fin 3 → ZMod 7 // A0.map (Int.castRingHom (ZMod 7)) *ᵥ x = 0} = 7 ∧
     Fintype.card {x : Fin 3 → ZMod 8 // A0.map (Int.castRingHom (ZMod 8)) *ᵥ x = 0} = 32 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- m7, part (a). -/
+theorem count_modulo {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ)
+    (P : Matrix (Fin m) (Fin m) ℤ) (Q : Matrix (Fin n) (Fin n) ℤ)
+    (hP : IsUnit P.det) (hQ : IsUnit Q.det) (a : Fin r → ℤ) (hrm : r ≤ m) (hrn : r ≤ n)
+    (hD : P * A * Q = diagOf m n a) (N : ℕ) (hN : 1 ≤ N) :
+    (Nat.card {x : Fin n → ZMod N // A.map (Int.castRingHom (ZMod N)) *ᵥ x = 0}
+      = N ^ (n - r) * ∏ k, Int.gcd N (a k)) ∧
+    (Fintype.card {x : Fin 3 → ZMod 1 // A0.map (Int.castRingHom (ZMod 1)) *ᵥ x = 0} = 1 ∧
+    Fintype.card {x : Fin 3 → ZMod 2 // A0.map (Int.castRingHom (ZMod 2)) *ᵥ x = 0} = 4 ∧
+    Fintype.card {x : Fin 3 → ZMod 3 // A0.map (Int.castRingHom (ZMod 3)) *ᵥ x = 0} = 3 ∧
+    Fintype.card {x : Fin 3 → ZMod 4 // A0.map (Int.castRingHom (ZMod 4)) *ᵥ x = 0} = 16 ∧
+    Fintype.card {x : Fin 3 → ZMod 5 // A0.map (Int.castRingHom (ZMod 5)) *ᵥ x = 0} = 5 ∧
+    Fintype.card {x : Fin 3 → ZMod 6 // A0.map (Int.castRingHom (ZMod 6)) *ᵥ x = 0} = 12 ∧
+    Fintype.card {x : Fin 3 → ZMod 7 // A0.map (Int.castRingHom (ZMod 7)) *ᵥ x = 0} = 7 ∧
+    Fintype.card {x : Fin 3 → ZMod 8 // A0.map (Int.castRingHom (ZMod 8)) *ᵥ x = 0} = 32) :=
+  ⟨count_modulo_general A P Q hP hQ a hrm hrn hD N hN, count_opening⟩
 
 /-! ## The smallest deciding modulus -/
 

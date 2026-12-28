@@ -319,6 +319,7 @@ theorem m6 (p : R) (hp : Prime p) (j : ℕ) (a : R) (ha : a ≠ 0) :
     (p ^ (j + 1) ∣ a →
       Module.finrank (R ⧸ Ideal.span {p}) (Layer R (R ⧸ Ideal.span {a}) p j) = 1) ∧
     (¬ p ^ (j + 1) ∣ a →
+      Subsingleton (Layer R (R ⧸ Ideal.span {a}) p j) ∧
       Module.finrank (R ⧸ Ideal.span {p}) (Layer R (R ⧸ Ideal.span {a}) p j) = 0) ∧
     Module.finrank (R ⧸ Ideal.span {p}) (Layer R R p j) = 1 := by
   have hpj : ¬ p ^ (j + 1) ∣ p ^ j := by
@@ -361,7 +362,7 @@ theorem m6 (p : R) (hp : Prime p) (j : ℕ) (a : R) (ha : a ≠ 0) :
       rw [← hm, LinearMap.lsmul_apply, hsm, hsm, Ideal.Quotient.eq, Ideal.mem_span_singleton]
       refine ⟨-(t * p ^ (j - i) * c), ?_⟩
       linear_combination (-c) * hcomb
-    exact Module.finrank_zero_of_subsingleton
+    exact ⟨hsub, Module.finrank_zero_of_subsingleton⟩
   · refine finrank_layer_one _ p hp j 1 (fun m => ⟨m, by simp⟩) ?_
     rintro ⟨m, hm⟩
     rw [LinearMap.lsmul_apply, smul_eq_mul, smul_eq_mul, mul_one] at hm
@@ -621,14 +622,30 @@ theorem exists_fits (v w : Z2) (hd : det v w ≠ 0) :
 theorem m2 (v w : Z2) (hd : det v w ≠ 0) :
     Fits (AddSubgroup.closure {v, w}) (content v w) ((det v w).natAbs / content v w) ∧
       content v w ∣ (det v w).natAbs / content v w ∧
-      Nat.card (Z2 ⧸ AddSubgroup.closure ({v, w} : Set Z2)) = (det v w).natAbs := by
-  obtain ⟨a, b, ha, -, hab, hfit⟩ := exists_fits v w hd
+      Nat.card (Z2 ⧸ AddSubgroup.closure ({v, w} : Set Z2)) = (det v w).natAbs ∧
+      ∃ e : Z2 ≃+ Z2,
+        AddSubgroup.closure {v, w} = AddSubgroup.closure
+          {e ((content v w : ℤ), 0), e (0, (((det v w).natAbs / content v w : ℕ) : ℤ))} ∧
+        LinearIndependent ℤ
+          ![e ((content v w : ℤ), 0), e (0, (((det v w).natAbs / content v w : ℕ) : ℤ))] := by
+  obtain ⟨a, b, ha, hb0, hab, hfit⟩ := exists_fits v w hd
   have hc := content_fits hab hfit
   have hidx : a * b = (det v w).natAbs := by rw [← index_fits hfit, index_eq_det v w hd]
   have hb : (det v w).natAbs / a = b := by
     rw [← hidx]; exact Nat.mul_div_cancel_left b ha
   rw [hc, hb]
-  exact ⟨hfit, hab, index_eq_det v w hd⟩
+  refine ⟨hfit, hab, index_eq_det v w hd, ?_⟩
+  obtain ⟨e, he⟩ := hfit
+  refine ⟨e, he, ?_⟩
+  rw [LinearIndependent.pair_iff]
+  intro s t h
+  have h' : e (s • ((a : ℤ), 0) + t • (0, (b : ℤ))) = 0 := by
+    rw [map_add, map_zsmul, map_zsmul, h]
+  have h0 := e.injective (h'.trans (map_zero e).symm)
+  simp only [Prod.ext_iff, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
+    mul_zero, add_zero, zero_add, Prod.fst_zero, Prod.snd_zero, mul_eq_zero,
+    Int.natCast_eq_zero] at h0
+  exact ⟨h0.1.resolve_right ha.ne', h0.2.resolve_right hb0.ne'⟩
 
 /-- Claim `m1`. -/
 theorem m1 :

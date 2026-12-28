@@ -709,7 +709,8 @@ theorem divisible_or_not :
     (∀ f : ℂ[X], ∃ y : ℂ[X], derivative y = f) ∧
     (∀ (l : ℂ), l ≠ 0 → ∀ f : ℂ[X], ∀ N : ℕ, f.natDegree ≤ N →
       let y := -(l⁻¹ • ∑ k ∈ Finset.range (N + 1), (l⁻¹) ^ k • derivative^[k] f);
-      derivative y - l • y = f) := by
+      derivative y - l • y = f) ∧
+    (∀ f : ℂ[X], ∀ k : ℕ, f.natDegree < k → derivative^[k] f = 0) := by
   have no2 : ¬ ∃ y : ℤ, 2 * y = 1 := by
     rintro ⟨y, hy⟩
     omega
@@ -717,7 +718,7 @@ theorem divisible_or_not :
     fun M => Differential.finite_not _,
     fun _ _ _ _ _ _ _ T => ⟨T.charpoly_monic.ne_zero, T.aeval_self_charpoly,
       Differential.finite_not T⟩, anti,
-    fun l hl f N hN => ?_⟩
+    fun l hl f N hN => ?_, fun f k hk => iterate_derivative_eq_zero hk⟩
   · exact ⟨f / a, by rw [zsmul_eq_mul, mul_div_cancel₀ _ (Int.cast_ne_zero.2 ha)]⟩
   · obtain ⟨y, hy⟩ := h 2 two_ne_zero 1
     exact ⟨y, by simpa using hy⟩

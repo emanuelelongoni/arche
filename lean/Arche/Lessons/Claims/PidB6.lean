@@ -925,6 +925,19 @@ lemma one_not_cyc : ¬ Cyc (1 : Module.End ℚ (Fin 2 → ℚ)) := by
   rw [le, finrank_top] at h1
   simp at h1
 
+lemma squarefree_card_cyclic (G : Type*) [AddCommGroup G] [Finite G]
+    (h : Squarefree (Nat.card G)) : IsAddCyclic G := by
+  have hd : Nat.card G ∣ AddMonoid.exponent G := by
+    rw [← Nat.prod_primeFactors_of_squarefree h]
+    refine Finset.prod_primes_dvd _ (fun p hp => (Nat.prime_of_mem_primeFactors hp).prime) ?_
+    intro p hp
+    have : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
+    obtain ⟨x, hx⟩ := exists_prime_addOrderOf_dvd_card' p (Nat.dvd_of_mem_primeFactors hp)
+    rw [← hx]
+    exact AddMonoid.addOrder_dvd_exponent x
+  exact IsAddCyclic.of_exponent_eq_card
+    (Nat.dvd_antisymm AddGroup.exponent_dvd_nat_card hd)
+
 /-- `dev.mod.grid.similar.one-basis-or-two/no-square-factor`. Option 0 is true over every field;
 options 1 and 2 are false, with the identity on a space of dimension two. -/
 theorem no_square_factor :
@@ -936,7 +949,8 @@ theorem no_square_factor :
       (∀ p : ℕ, p.Prime → ¬ p ^ 2 ∣ finrank ℚ (Fin 2 → ℚ)) → Cyc T) ∧
     ¬ Cyc (1 : Module.End ℚ (Fin 2 → ℚ)) ∧
     (∀ q : ℚ[X], Irreducible q → ¬ q ^ 2 ∣ minpoly ℚ (1 : Module.End ℚ (Fin 2 → ℚ))) ∧
-    (∀ p : ℕ, p.Prime → ¬ p ^ 2 ∣ 2) := by
+    (∀ p : ℕ, p.Prime → ¬ p ^ 2 ∣ 2) ∧
+    (∀ (G : Type*) [AddCommGroup G] [Finite G], Squarefree (Nat.card G) → IsAddCyclic G) := by
   have mp : ∀ q : ℚ[X], Irreducible q → ¬ q ^ 2 ∣ minpoly ℚ (1 : Module.End ℚ (Fin 2 → ℚ)) := by
     intro q hq d
     rw [minpoly.one, show (X : ℚ[X]) - 1 = X - C 1 by simp] at d
@@ -951,7 +965,7 @@ theorem no_square_factor :
     omega
   refine ⟨?_, fun H => one_not_cyc (H 1 mp),
     fun H => one_not_cyc (H 1 fun p hp => by rw [finrank_fin_fun]; exact pr p hp),
-    one_not_cyc, mp, pr⟩
+    one_not_cyc, mp, pr, fun G _ _ h => squarefree_card_cyclic G h⟩
   · intro F V _ _ _ _ T sq
     let b := Module.finBasis F V
     let M := LinearMap.toMatrix b b T

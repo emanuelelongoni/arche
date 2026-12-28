@@ -1,0 +1,56 @@
+id: nt.spread.totients.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: Look for one prime in a progression
+gist: One prime factor that leaves the remainder one on division by m is enough, and almost all numbers have such a factor.
+body: |-
+  *The argument*
+
+  Let $S$ be the set of all primes $p$ with $p\equiv1$ modulo $m$.
+
+  *Step 1.* If a prime $p\in S$ divides $n$, then $m$ divides $\varphi(n)$. Let $p^k$ be the highest power of $p$ that divides $n$. By [[grp.foundations.totient-multiplicative]] $\varphi(n)=\varphi(p^k)\,\varphi(n/p^k)$, and $\varphi(p^k)=p^{k-1}(p-1)$. And $m$ divides $p-1$.
+
+  *Step 2.* The sums $\sum_{p\in T}\frac1p$ over the finite subsets $T$ of $S$ are not bounded. If $C$ were a bound, then $\sum_{p\in S}\frac1{p^s}\le C$ for all $s>1$. But by [[nt.analytic.dirichlet]] this sum grows beyond every bound for $s\to1$.
+
+  *Step 3.* The theorem holds. By the first step $B_m(x)$ is at most the number of $n\le x$ that no prime of $S$ divides. By the second step and [[nt.spread.avoiding]] the share of these numbers tends to $0$. $\blacksquare$
+
+  *Remarks*
+
+  That there are infinitely many primes in $S$ would not be enough. The powers of $2$ show what can happen: infinitely many numbers may have reciprocals with a finite sum, and primes with this property leave a positive share of all numbers untouched. So the proof needs the full strength of Dirichlet's theorem.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+proves: nt.spread.totients
+requires:
+- atom: nt.spread.totients
+  capability: read
+  reason: The claim that is proved here.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Read off the factor p - 1 of the totient.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: The primes in the progression have reciprocals with an unbounded sum.
+- atom: nt.spread.avoiding
+  capability: apply
+  reason: The numbers that avoid these primes have share zero.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If a prime $p\in S$ divides $n$, then $m$ divides $\varphi(n)$.
+  title: One prime is enough
+- id: s2
+  output: The sums $\sum_{p\in T}\frac1p$ over the finite subsets $T$ of $S$ are not bounded.
+  title: Enough primes
+- id: s3
+  output: The theorem holds.
+  title: Almost all numbers
+  after:
+  - s1
+  - s2

@@ -1,0 +1,57 @@
+id: x.prob.entropy.small-member.solution
+kind: solution
+cluster: prob-entropy
+status: draft
+title: Add the small set
+gist: Adding T to a set that misses T gives a set that contains T, and different sets stay different.
+body: |-
+  *The answer*
+
+  (c) At least $\frac1t$.
+
+  *The argument*
+
+  For $U\subseteq T$ let $m_U$ be the number of members $S$ with $S\cap T=U$.
+
+  *Step 1.* We have $m_\emptyset\le m_T$. If $S\cap T=\emptyset$, then $S\cup T$ is a member that contains $T$. One gets $S$ back by taking the elements of $T$ away, so different $S$ give different $S\cup T$.
+
+  *Step 2.* Part (a) holds. For $t=1$ the members with the element of $T$ are counted by $m_T$ and the others by $m_\emptyset$.
+
+  *Step 3.* For $t\ge2$ some element of $T$ lies in at least $\frac1t|\mathcal F|$ members. Add for all elements of $T$ the numbers of members in which they lie. A member $S$ is counted $|S\cap T|$ times. So the sum is
+  $$\sum_{U\subseteq T}|U|\,m_U\ge\sum_{U\ne\emptyset}m_U+(t-1)m_T\ge\sum_{U\ne\emptyset}m_U+m_\emptyset=|\mathcal F|.$$
+  One of the $t$ numbers is at least the $t$-th part. For $t=2$ this is part (b), and for $t\ge3$ it answers (c). $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+solves: x.prob.entropy.small-member
+requires:
+- atom: x.prob.entropy.small-member
+  capability: read
+  reason: The problem that is solved here.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $m_\emptyset\le m_T$.
+  title: Add the small set
+- id: s2
+  output: Part (a) holds.
+  title: One element
+  after:
+  - s1
+- id: s3
+  output: For $t\ge2$ some element of $T$ lies in at least $\frac1t|\mathcal F|$ members.
+  title: More elements
+  after:
+  - s1
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: The numbers for the $t$ elements have a sum of at least $|\mathcal F|$, so one of them is at least the $t$-th
+    part.
+  distance: 1
+  span:
+  - s3

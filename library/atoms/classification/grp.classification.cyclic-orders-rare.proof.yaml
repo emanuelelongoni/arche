@@ -1,0 +1,72 @@
+id: grp.classification.cyclic-orders-rare.proof
+kind: proof
+cluster: classification
+status: draft
+title: A small prime factor is a danger
+gist: Almost every number has some small prime factor p, and almost every number has a prime factor that leaves the remainder
+  one on division by p.
+body: |-
+  *The idea*
+
+  Let every group of order $n$ be cyclic, and let the small prime $p$ divide $n$. Then no prime factor of $n$ may leave the remainder $1$ on division by $p$. This is asking a lot, since almost all numbers have such a factor. And the numbers without any small prime factor are few.
+
+  *The argument*
+
+  Call $n$ *calm* if every group of order $n$ is cyclic. By [[grp.classification.cyclic-orders]] this means that $n$ and $\varphi(n)$ have no common prime factor. Let $T$ be a finite set of primes.
+
+  *Step 1.* The calm numbers that are divisible by some $p\in T$ have share $0$. If $n$ is calm and $p$ divides $n$, then $p$ does not divide $\varphi(n)$. By [[nt.spread.totients]] with $m=p$ the share of these $n\le x$ tends to $0$. There are only finitely many $p\in T$.
+
+  *Step 2.* The share of the $n\le x$ that no $p\in T$ divides tends to $\prod_{p\in T}\bigl(1-\frac1p\bigr)$. This is [[nt.spread.avoiding]] for a finite set.
+
+  *Step 3.* The theorem holds. Let $\varepsilon>0$. By [[nt.primes.reciprocals]] the sums of reciprocals of finitely many primes are not bounded. So by [[nt.spread.avoiding]], for the set of all primes, we can choose $T$ with $\prod_{p\in T}\bigl(1-\frac1p\bigr)<\varepsilon$. By the first two steps $\frac{C(x)}x<2\varepsilon$ for all sufficiently large $x$. $\blacksquare$
+
+  *Remarks*
+
+  Paul Erdős proved this in 1948, and more. For large $x$ the share $\frac{C(x)}x$ is close to $\frac{e^{-\gamma}}{\ln\ln\ln x}$ with Euler's constant $\gamma$, in the sense that the quotient tends to $1$. The proof here gives no speed.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+proves: grp.classification.cyclic-orders-rare
+requires:
+- atom: grp.classification.cyclic-orders-rare
+  capability: read
+  reason: The claim that is proved here.
+- atom: grp.classification.cyclic-orders
+  capability: apply
+  reason: Translate the question about groups into one about n and its totient.
+- atom: nt.spread.totients
+  capability: apply
+  reason: Almost all totients are divisible by p.
+- atom: nt.spread.avoiding
+  capability: apply
+  reason: Find the share of the numbers without small prime factors.
+- atom: nt.primes.reciprocals
+  capability: apply
+  reason: Make this share as small as wanted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The calm numbers that are divisible by some $p\in T$ have share $0$.
+  title: With a small prime factor
+- id: s2
+  output: The share of the $n\le x$ that no $p\in T$ divides tends to $\prod_{p\in T}\bigl(1-\frac1p\bigr)$.
+  title: Without small prime factors
+- id: s3
+  output: The theorem holds.
+  title: Choose the primes
+  after:
+  - s1
+  - s2
+techniques:
+- atom: tech.split-into-few-and-small
+  citation: The numbers without a prime factor in $T$ are a small share, and the finitely many primes of $T$ are treated
+    one by one.
+  distance: 2
+  span: whole

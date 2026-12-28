@@ -1,0 +1,28 @@
+id: prob.walks.comb
+kind: statement
+cluster: prob-walks
+status: draft
+title: Two walkers on the comb
+gist: On the comb each walker surely comes home again and again, but two walkers who start together surely meet for a
+  last time.
+body: |-
+  The *comb* has the places $(x,y)$ with integers $x$ and $y$. Streets lead from $(x,y)$ to $(x,y+1)$ for all $x$ and $y$, and from $(x,0)$ to $(x+1,0)$ for all $x$. A walker goes in each step to one of the neighbours, each with the same chance, independently of the past. Two walkers step at the same moments, independently of each other. They *meet* at a time at which both are at the same place.
+
+  (a) A single walker is almost surely at the start again infinitely often, wherever the start is.
+
+  (b) Two walkers meet almost surely only finitely often, wherever they start.
+
+  (c) If they start at the same place, the mean number of their meetings is infinite.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.fewer-streets
+  capability: read
+  reason: Walks on a graph in which some streets of another graph are closed.
+relations:
+- relation: contrasts-with
+  target: x.prob.walks.two-walkers
+  reason: In the square grid two walkers meet again and again, and there the difference of their places is a walk of
+    its own.

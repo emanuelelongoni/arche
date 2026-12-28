@@ -1,0 +1,93 @@
+id: prob.entropy.union-closed.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Draw two sets and unite them
+gist: If every element were rare, the union of two sets drawn from the list would be more uncertain than one of them,
+  although it is drawn from the same list.
+body: |-
+  *The idea*
+
+  Draw two sets $A$ and $B$ from the list, independently and fairly. No random member of the list has more entropy than a fair one, so the union cannot have more entropy than $A$. Go through the elements one after the other and ask of each whether it belongs to the set. If an element is rare, then this question is more uncertain for the union than for $A$, by the inequality for products. If all elements were rare, the union would be more uncertain as a whole. That is a contradiction.
+
+  *The argument*
+
+  Let $N=|\mathcal F|$, let $h$ be the entropy of a yes with a given chance, and let $\varphi=\frac{\sqrt5-1}2$, so that $\frac{3-\sqrt5}2=1-\varphi$. If $N=1$, the only set is not empty, and its elements lie in all sets. So let $N\ge2$. Let $1,\ldots,n$ be the elements that occur. Suppose that each of them lies in fewer than $(1-\varphi)N$ sets.
+
+  Let $A$ and $B$ be independent, each with the chance $\frac1N$ for every member of $\mathcal F$, and let $C=A\cup B$. Let $A_i=1$ if $i\in A$ and $A_i=0$ if not, and let $A_{<i}=(A_1,\ldots,A_{i-1})$. Use the same signs for $B$ and $C$.
+
+  *Step 1.* We have $H(C)\le H(A)=\log_2N$. The set $C$ is always a member of $\mathcal F$, so it takes at most $N$ values, and $A$ takes $N$ values with the same chance. So both claims are part (a) of [[prob.finite.entropy]].
+
+  *Step 2.* Let $p_i$ be the conditional chance of $A_i=0$, given $A_{<i}$; then $H(A)=\sum_iE(h(p_i))$ and $E(p_i)>\varphi$. The number $p_i$ depends on $A_{<i}$, so it is a random variable. The differences $H(A_{<i+1})-H(A_{<i})=H(A_i\mid A_{<i})$ add up to $H(A)$. The entropy of $A_i$ under the condition that $A_{<i}$ has a certain value is $h(p_i)$, and $H(A_i\mid A_{<i})$ is the mean of these numbers. The mean of $p_i$ is $P(A_i=0)$. This is the share of the sets without $i$, and it is larger than $\varphi$ by our assumption.
+
+  *Step 3.* Let $p_i'$ be made from $B$ as $p_i$ is made from $A$; then $H(C)\ge\sum_iE(h(p_ip_i'))$. Again $H(C)=\sum_iH(C_i\mid C_{<i})$. The values of $A_{<i}$ and $B_{<i}$ determine $C_{<i}$. So by part (c) of [[prob.finite.entropy]]
+  $$H(C_i\mid C_{<i})\ge H(C_i\mid A_{<i},B_{<i}).$$
+  Since $A$ and $B$ are independent, $A_i$ and $B_i$ are independent under each condition on the values of $A_{<i}$ and $B_{<i}$. And $C_i=0$ means that $A_i=0$ and $B_i=0$. So under this condition $C_i=0$ has the chance $p_ip_i'$, and $H(C_i\mid A_{<i},B_{<i})=E(h(p_ip_i'))$.
+
+  *Step 4.* We have $H(C)>H(A)$. By [[prob.entropy.golden]] $h(p_ip_i')\ge\frac1{2\varphi}(p_ih(p_i')+p_i'h(p_i))$. The variables $p_i$ and $p_i'$ are independent and have the same law. So
+  $$E(h(p_ip_i'))\ge\frac1{2\varphi}\cdot2\,E(p_i)\,E(h(p_i))=\frac{E(p_i)}\varphi\,E(h(p_i)).$$
+  Each factor $\frac{E(p_i)}\varphi$ is larger than $1$. The numbers $E(h(p_i))\ge0$ have the sum $\log_2N>0$, so one of them is positive. By the second and the third step $H(C)>\sum_iE(h(p_i))=H(A)$.
+
+  This contradicts the first step. So some element lies in at least $(1-\varphi)N$ sets. $\blacksquare$
+
+  *Remarks*
+
+  The idea to draw two sets and compare entropies is due to Justin Gilmer, who proved the theorem with $\frac1{100}$ in November 2022. Within days Ryan Alweiss, Brice Huang and Mark Sellke, Zachary Chase and Shachar Lovett, and others reached $\frac{3-\sqrt5}2$.
+
+  If each element belonged to $A$ with the chance $1-\varphi$, independently of the others, each element would belong to $A\cup B$ with the chance $1-\varphi^2=\varphi$. Then the union would be exactly as uncertain as $A$. So a comparison of these two entropies alone gives nothing beyond $1-\varphi$. The other places where the proof gives something away are the two inequalities in the first and the third step.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+proves: prob.entropy.union-closed
+requires:
+- atom: prob.entropy.union-closed
+  capability: read
+  reason: The theorem that is proved here.
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Bound an entropy by the number of values, and add up entropies one element at a time.
+- atom: prob.entropy.golden
+  capability: apply
+  reason: Compare the uncertainty about the union with the uncertainty about a single set.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The mean of a product of independent variables is the product of the means.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $H(C)\le H(A)=\log_2N$.
+  title: The union is on the list
+- id: s2
+  output: Let $p_i$ be the conditional chance of $A_i=0$, given $A_{<i}$; then $H(A)=\sum_iE(h(p_i))$ and $E(p_i)>\varphi$.
+  title: One element after the other
+- id: s3
+  output: Let $p_i'$ be made from $B$ as $p_i$ is made from $A$; then $H(C)\ge\sum_iE(h(p_ip_i'))$.
+  title: The union, element by element
+- id: s4
+  output: We have $H(C)>H(A)$.
+  title: The union is more uncertain
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\mathcal F$ is finite.
+  used_in:
+  - s1
+- hypothesis: The union of two members is a member.
+  used_in:
+  - s1
+- hypothesis: Some member is not empty.
+  used_in: []
+  note: It is used before the steps, in the case that the list has only one member.
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The entropy of the union is bounded from above by the length of the list and from below by the single elements.
+  distance: 2
+  span: whole

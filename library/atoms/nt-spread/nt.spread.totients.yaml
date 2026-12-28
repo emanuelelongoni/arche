@@ -1,0 +1,19 @@
+id: nt.spread.totients
+kind: statement
+cluster: nt-spread
+status: draft
+title: Almost every number has a totient divisible by a given one
+gist: For every m the number of units modulo n is divisible by m, except for a share of the n that tends to zero.
+body: |-
+  For $n\ge1$ let $\varphi(n)$ be the number of residues modulo $n$ that are coprime to $n$. Let $m\ge1$ be an integer. For real $x\ge1$ let $B_m(x)$ be the number of integers $n$ with $1\le n\le x$ for which $m$ does not divide $\varphi(n)$. Then
+  $$\frac{B_m(x)}x\to0\qquad\text{for }x\to\infty.$$
+
+  For $m=2$ only $n=1$ and $n=2$ are counted. For larger $m$ the share may fall very slowly. Up to $100$ there are still $53$ numbers $n$ for which $3$ does not divide $\varphi(n)$.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: read
+  reason: The totient and its product formula.

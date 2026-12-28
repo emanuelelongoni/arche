@@ -1,0 +1,32 @@
+id: prob.walks.false-meet-again.witness
+kind: witness
+cluster: prob-walks
+status: draft
+title: The comb
+gist: Each of two walkers on the comb comes home infinitely often, but not at the same moments.
+body: |-
+  Take the comb of [[prob.walks.comb]]: the places are those of the square grid, and all streets from east to west are closed except those on the single avenue $y=0$. By part (a) there a walker almost surely returns to the start, even infinitely often. By part (b) two independent walkers who start together almost surely meet only finitely often.
+
+  *What is true*
+
+  If all places of $G$ look alike, the claim is true. More exactly, it is true if for any two places there is a map of $G$ onto itself that takes one to the other and keeps the streets. This is [[x.prob.walks.places-alike]]. On the comb the avenue differs from all other streets.
+
+  It would also be wrong to conclude from the mean. By part (c) of the theorem the mean number of meetings on the comb is infinite, although the number itself is almost surely finite.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+refutes: prob.walks.false-meet-again
+requires:
+- atom: prob.walks.false-meet-again
+  capability: read
+  reason: This claim is refuted.
+- atom: prob.walks.comb
+  capability: apply
+  reason: It gives both facts about the comb.
+- atom: x.prob.walks.places-alike
+  capability: recognise
+  reason: The case in which the claim holds.
+parts:
+- id: what-is-true
+  title: What is true

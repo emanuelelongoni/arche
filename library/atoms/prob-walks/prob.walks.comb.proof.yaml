@@ -1,0 +1,140 @@
+id: prob.walks.comb.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Give each meeting a weight
+gist: Each meeting counts with one divided by its height. The mean of the total weight is finite, but every meeting promises
+  more meetings with a total weight above a fixed bound.
+body: |-
+  *The idea*
+
+  The mean number of meetings is infinite, so it cannot show that there are only finitely many. But meetings high up in a tooth of the comb come in crowds. Two walkers who meet at the height $h$ are both far from the avenue. For about $h^2$ steps they behave like two fair walkers on a line, and such walkers meet about $h$ times in this time. A few such crowds make the mean infinite, although they are rare. So let a meeting at the height $h\ge1$ have only the weight $\frac1h$. Then each crowd has about the weight $1$, however high it is. If now the mean of the total weight is finite, there cannot be infinitely many crowds.
+
+  *The argument*
+
+  A meeting on the avenue has the weight $1$, and a meeting at the height $h\ge1$ has the weight $\frac1h$. Let $w_n$ be the weight of the meeting at the time $n$, and $w_n=0$ if the walkers do not meet at this time.
+
+  *Step 1.* Part (a) holds. The comb is a connected part of the square grid. In the grid a return is certain by [[prob.finite.polya]]. So by [[prob.walks.fewer-streets]] a return to $a$ is certain on the comb, for every place $a$. At each return the walk begins anew. So for every $k$ there are at least $k$ returns with the chance $1$.
+
+  *Step 2.* For (b) it is enough that two walkers who both start at $(0,0)$ almost surely meet only finitely often. Let $v$ and $w$ be any two starts. In each step the sum of the coordinates changes between even and odd. So if these sums are not both even or both odd, the walkers never meet. Otherwise two walkers from $(0,0)$ are at $v$ and at $w$ at a common time with a positive chance, because the one with the shorter way can go to and fro on a street first. If walkers from $v$ and $w$ met infinitely often with a positive chance, the same would hold for walkers from $(0,0)$.
+
+  From now on both start at $(0,0)$, except in the fifth step.
+
+  *Step 3.* For $n\ge2$ and $h\ge0$ the chance to meet at the time $n$ at the height $h$ is at most $7n^{-9/8}$. Describe the first walker as in [[prob.walks.gate]] by a fair walk with the numbers $K_n$ and $L_n$ and by signs, and the second one in the same way by $K_n'$, $L_n'$ and other signs. This gives the places up to a reflection in the avenue, and walkers who meet have the same $x$ and the same height. When both fair walks are known, the difference of the two numbers $x$ is a sum of $L_n+L_n'$ independent fair signs. By [[prob.averages.lead]] it is $0$ with a chance of at most $\frac1{\sqrt{L_n+L_n'+1}}\le\frac1{\sqrt{L_n+1}}$. For no signs at all this is clear. The two fair walks are independent. So the chance in question is at most
+  $$P(K_n'=h)\cdot E\Bigl(\frac{1_{\{K_n=h\}}}{\sqrt{L_n+1}}\Bigr).$$
+  The first factor is at most $\frac1{\sqrt n}$ by part (b) of [[prob.walks.gate]]. For the second let $m=\lfloor\frac n2\rfloor$. Then $L_n\ge L_m$. When the first $m$ steps are known, $K_n=h$ has a chance of at most $\frac1{\sqrt{n-m+1}}\le\sqrt{\frac2n}$, by the same part (b). So the second factor is at most $\sqrt{\frac2n}\,E\bigl(\frac1{\sqrt{L_m+1}}\bigr)$.
+
+  The last mean is small, because $L_m$ is seldom small. Let $k$ be the least integer with $k\ge m^{1/4}$, so $k\le2m^{1/4}$. By part (c) of [[prob.walks.gate]]
+  $$E\Bigl(\frac1{\sqrt{L_m+1}}\Bigr)\le P(L_m<k)+\frac1{\sqrt k}\le k^{3/2}m^{-1/2}+k^{-1/2}\le(2\sqrt2+1)\,m^{-1/8}\le4\,m^{-1/8}.$$
+  For $n\ge2$ we have $m\ge\frac n3$. Together the chance is at most $\frac{\sqrt2}n\cdot4\cdot3^{1/8}n^{-1/8}\le7n^{-9/8}$.
+
+  *Step 4.* The sum $E(w_0)+E(w_1)+E(w_2)+\cdots$ is finite. After $n$ steps the height is at most $n$. So by the third step for $n\ge2$
+  $$E(w_n)\le7n^{-9/8}\Bigl(1+1+\frac12+\cdots+\frac1n\Bigr)\le7n^{-9/8}(2+\ln n).$$
+  Since $\ln n\le16n^{1/16}$, the sum of these numbers over $n$ is finite.
+
+  *Step 5.* If two walkers start together at any place, the mean of $w_0+w_1+w_2+\cdots$ is at least $c=\frac1{23}$. Let $h$ be the height of the start. If $h=0$, then $w_0=1$. So let $h\ge1$. As long as a walker is not on the avenue, the height is a fair walk. Let $T_0,T_1,\ldots$ and $T_0',T_1',\ldots$ be two independent fair walks on $\mathbb Z$ that start at $h$. We let the walkers follow them, each until it reaches the avenue for the first time. Let $m\ge1$ be an integer with $m\le\frac{h^2}8$, and let $A_m$ be the event that $T_m=T_m'$ and that both walks stay strictly between $0$ and $2h$ up to the time $m$. Then the walkers meet at the time $m$ at a height below $2h$, and $w_m>\frac1{2h}$.
+
+  The difference $T_m-T_m'$ is a sum of $2m$ fair signs. So $P(T_m=T_m')=\binom{2m}m\frac1{4^m}\ge\frac1{2\sqrt m}$ by [[prob.walks.at-home]], since the numbers $m\binom{2m}m^2\frac1{16^m}$ increase and the first of them is $\frac14$. The numbers $(T_j-h)^2$ satisfy the condition of [[prob.martingales.doob]], and the last one has the mean $m$. So the first walk leaves the region before or at the time $m$ with a chance of at most $\frac m{h^2}$. When the first walk is known, $T_m'=T_m$ has a chance of at most $\frac1{\sqrt m}$. The same holds with the two walks exchanged. Hence
+  $$P(A_m)\ge\frac1{2\sqrt m}-2\cdot\frac m{h^2}\cdot\frac1{\sqrt m}\ge\frac1{4\sqrt m}.$$
+  Let $M=\lfloor\frac{h^2}8\rfloor$. The sum of $\frac1{\sqrt m}$ for $m=1,\ldots,M$ is at least $\sqrt M$, because each term is at least $\frac1{\sqrt M}$. The start itself has the weight $\frac1h$. So the mean of the total weight is at least
+  $$\frac1h+\frac{\sqrt M}{8h}\ge\frac{1+\sqrt M}{8h}\ge\frac{\sqrt{M+1}}{8h}\ge\frac1{8\sqrt8}>\frac1{23}.$$
+
+  *Step 6.* Part (b) holds. For $N\ge0$ let $B_N$ be the event that the walkers meet at some time $n\ge N$. Divide $B_N$ according to the first such time and the place. From then on the two walks are independent of the past, and they are walks that start together at this place. So by the fifth step
+  $$E(w_N+w_{N+1}+\cdots)\ge c\,P(B_N).$$
+  By the fourth step the left side tends to $0$ for $N\to\infty$. So $P(B_N)\to0$. If the walkers meet infinitely often, then all events $B_N$ happen. So this has the chance $0$, and the second step gives (b).
+
+  *Step 7.* Part (c) holds. Let $v$ be the common start, let $p_n(v,z)$ be the chance to come from $v$ to $z$ in $n$ steps, and let $d(z)$ be the number of streets at $z$. It is $2$ or $4$. A way from $v$ to $z$ and the same way back have the chances $\frac1{d(v)}\cdots$ and $\frac1{d(z)}\cdots$ with the same other factors, so $d(v)\,p_n(v,z)=d(z)\,p_n(z,v)$. Hence the chance to meet at the time $n$ is
+  $$\sum_zp_n(v,z)^2=\sum_z\frac{d(z)}{d(v)}\,p_n(v,z)\,p_n(z,v)\ge\frac12\,p_{2n}(v,v).$$
+  A walker can be home only after an even number of steps. So the sum of the numbers $p_{2n}(v,v)$ over all $n\ge0$ is the mean number of visits home, and this is infinite by (a). $\blacksquare$
+
+  *Remarks*
+
+  The theorem is due to Manjunath Krishnapur and Yuval Peres (2004), and they prove more: any infinite graph in which each place has the same number of streets and a walker surely comes home can stand in place of the avenue. They cut time and height into blocks between powers of two. The weights replace these blocks.
+
+  The third step does not use the true size of the chances. A chance of the order $\frac1n$ would not be enough for the fourth step. The small extra factor $n^{-1/8}$ comes from the wandering along the avenue.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+proves: prob.walks.comb
+requires:
+- atom: prob.walks.comb
+  capability: read
+  reason: The three claims that are proved here.
+- atom: prob.walks.gate
+  capability: apply
+  reason: Bound the chance of a height, and show that the walker has often moved along the avenue.
+- atom: prob.averages.lead
+  capability: apply
+  reason: No value of a sum of fair signs has a large chance.
+- atom: prob.walks.at-home
+  capability: apply
+  reason: Two fair walkers on a line are together with a chance that is not too small.
+- atom: prob.martingales.doob
+  capability: apply
+  reason: A fair walk seldom goes far within a short time.
+- atom: prob.finite.polya
+  capability: apply
+  reason: A return is certain in the square grid.
+- atom: prob.walks.fewer-streets
+  capability: apply
+  reason: It stays certain when streets are closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One walker comes home
+- id: s2
+  output: For (b) it is enough that two walkers who both start at $(0,0)$ almost surely meet only finitely often.
+  title: A common start
+- id: s3
+  output: For $n\ge2$ and $h\ge0$ the chance to meet at the time $n$ at the height $h$ is at most $7n^{-9/8}$.
+  title: The chance of a meeting
+- id: s4
+  output: The sum $E(w_0)+E(w_1)+E(w_2)+\cdots$ is finite.
+  title: The total weight is finite
+  after:
+  - s3
+- id: s5
+  output: If two walkers start together at any place, the mean of $w_0+w_1+w_2+\cdots$ is at least $c=\frac1{23}$.
+  title: Each meeting promises more
+- id: s6
+  output: Part (b) holds.
+  title: No infinite number of meetings
+  after:
+  - s2
+  - s4
+  - s5
+- id: s7
+  output: Part (c) holds.
+  title: The mean is infinite
+  after:
+  - s1
+hypotheses:
+- hypothesis: Only the streets of the avenue lead from east to west.
+  used_in:
+  - s1
+  - s3
+  - s5
+  - s7
+- hypothesis: The walkers are independent of each other.
+  used_in:
+  - s2
+  - s3
+  - s5
+  - s6
+  - s7
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The mean weight of all late meetings is small because the chances are small, and it is at least a fixed part
+    of the chance of a late meeting.
+  distance: 3
+  span:
+  - s4
+  - s6

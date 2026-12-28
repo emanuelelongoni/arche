@@ -1,0 +1,22 @@
+id: prob.entropy.golden
+kind: statement
+cluster: prob-entropy
+status: draft
+title: An inequality for the uncertainty of a product
+gist: The uncertainty of a yes that needs two yeses is bounded from below by the two single uncertainties, and the best
+  constant comes from the golden ratio.
+body: |-
+  For $0\le x\le1$ let $h(x)=x\log_2\frac1x+(1-x)\log_2\frac1{1-x}$, with $h(0)=h(1)=0$. This is the entropy of a yes with the chance $x$. Let $\varphi=\frac{\sqrt5-1}2=0.618\ldots$, the positive number with $\varphi^2=1-\varphi$.
+
+  (a) For all $x$ and $y$ with $0\le x\le1$ and $0\le y\le1$
+  $$h(xy)\ge\frac{x\,h(y)+y\,h(x)}{2\varphi}.$$
+
+  (b) For $x=y=\varphi$ both sides are equal. So $\frac1{2\varphi}$ cannot be replaced by a larger number.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: The function h is the entropy of a variable with two values.

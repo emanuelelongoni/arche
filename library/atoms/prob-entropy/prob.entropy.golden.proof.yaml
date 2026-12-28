@@ -1,0 +1,107 @@
+id: prob.entropy.golden.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Concave on a logarithmic scale
+gist: Written in the logarithm of the chance, the inequality for two numbers follows from the one for two equal numbers,
+  and that one is settled by counting zeros.
+body: |-
+  *The idea*
+
+  Divide the inequality by $xy$. Then it compares the values of the single function $\frac{h(x)}x$ at $xy$, at $x$ and at $y$. If one writes $x=e^{-s}$, products become sums, and the function turns out to be concave in $s$. So two different numbers may be replaced by two equal ones. What is left is an inequality in one variable, which is an equality at $\varphi$. Its derivative can change its sign only twice, and this decides everything.
+
+  *The argument*
+
+  Both sides of (a) are multiplied by the same number if one changes the base of the logarithm. So let $h(x)=-x\ln x-(1-x)\ln(1-x)$. If $x=0$ or $y=0$, both sides of (a) are $0$. For $s\ge0$ let
+  $$G(s)=\frac{h(x)}x=s-\frac{(1-x)\ln(1-x)}x\qquad\text{with }x=e^{-s},$$
+  and $G(0)=0$. This function is continuous. Let $\lambda=\frac1\varphi=\frac{1+\sqrt5}2$.
+
+  *Step 1.* For $s>0$ we have $G'(s)=-\frac{\ln(1-x)}x$ with $x=e^{-s}$, and $G$ is concave. The derivative of $\frac{h(x)}x$ with respect to $x$ is $-\frac1x+\frac{\ln(1-x)+x}{x^2}=\frac{\ln(1-x)}{x^2}$, and the derivative of $x=e^{-s}$ is $-x$. Now $-\frac{\ln(1-x)}x=\frac1x\int_0^x\frac{dt}{1-t}$ is the mean of an increasing function on the interval from $0$ to $x$. So it increases with $x$, and it decreases when $s$ grows.
+
+  *Step 2.* We have $s\le G(s)\le s+1$ for all $s\ge0$. For $s=0$ this is clear. For $0<x<1$ we have $0\le-(1-x)\ln(1-x)\le x$, because $\ln\frac1{1-x}\le\frac1{1-x}-1=\frac x{1-x}$ by [[ana.ineq.exponential-tangent]].
+
+  *Step 3.* The function $e(x)=-2\ln(1-x^2)+\lambda x\ln(1-x)$ has at most two zeros with $0<x<1$. We write $e(x)=-2\ln(1+x)-(2-\lambda x)\ln(1-x)$ and differentiate twice:
+  $$e'(x)=-\frac2{1+x}+\lambda\ln(1-x)+\frac{2-\lambda x}{1-x},\qquad e''(x)=\frac{q(x)}{(1-x^2)^2},$$
+  $$q(x)=(4-2\lambda)-3\lambda x+4x^2+\lambda x^3.$$
+  For $x\ge0$ we have $q''(x)=8+6\lambda x>0$. So $q$ is strictly convex there and has at most two zeros. Suppose that $e$ has three zeros between $0$ and $1$. Since $e(0)=0$ too, $e'$ has at least three zeros between $0$ and $1$ by Rolle's theorem [[ana.deriv.rolle]]. Since $e'(0)=0$, the same theorem gives three zeros of $e''$, and so of $q$. This is impossible.
+
+  *Step 4.* For all $u\ge0$ we have $G(2u)\ge\lambda G(u)$. Let $D(u)=G(2u)-\lambda G(u)$. For $u>0$ and $x=e^{-u}$ the first step gives
+  $$D'(u)=2G'(2u)-\lambda G'(u)=\frac{e(x)}{x^2}.$$
+  By the third step $D'$ has at most two zeros. For $x\to1$ we have $e(x)\to\infty$, because $2-\lambda>0$. So $D$ increases near $u=0$, and $D(0)=0$. By the second step $D(u)\ge2u-\lambda(u+1)$, and so $D(u)\to\infty$ for $u\to\infty$.
+
+  Now let $u_0=\ln\lambda$, so that $x=\varphi$. From $1-\varphi=\varphi^2$ and $1-\varphi^2=\varphi$ follows $h(\varphi^2)=h(1-\varphi)=h(\varphi)$. So $D(u_0)=\frac{h(\varphi)}{\varphi^2}-\lambda\frac{h(\varphi)}\varphi=0$. Also $e(\varphi)=-2\ln\varphi+\ln\varphi^2=0$, because $\lambda\varphi=1$. So $u_0$ is a zero of $D'$.
+
+  Since $D(0)=D(u_0)=0$ and $D$ is positive for small $u>0$, it has a largest value between $0$ and $u_0$, at some $u_1$, and $D(u_1)>0$. There $D'(u_1)=0$. So $u_1$ and $u_0$ are all zeros of $D'$. On each of the three intervals $0<u<u_1$, $u_1<u<u_0$ and $u>u_0$ the function $D$ is monotone. On the first it runs from $0$ to $D(u_1)>0$, on the second from there to $0$, and on the third from $0$ towards $\infty$. So $D\ge0$ everywhere.
+
+  *Step 5.* Part (a) holds. Let $x=e^{-s}$ and $y=e^{-t}$. By the fourth step with $u=\frac{s+t}2$, and since $G$ is concave,
+  $$\frac{h(xy)}{xy}=G(s+t)\ge\lambda\,G\Bigl(\frac{s+t}2\Bigr)\ge\frac\lambda2\bigl(G(s)+G(t)\bigr)=\frac1{2\varphi}\Bigl(\frac{h(x)}x+\frac{h(y)}y\Bigr).$$
+  Multiply by $xy$.
+
+  *Step 6.* Part (b) holds. For $x=y=\varphi$ the right side is $\frac{2\varphi h(\varphi)}{2\varphi}=h(\varphi)$, and the left side is $h(\varphi^2)=h(\varphi)$. This number is not $0$. $\blacksquare$
+
+  *Remarks*
+
+  The inequality for $x=y$ says $\varphi\,h(x^2)\ge x\,h(x)$. Ravi Boppana found it in the 1980s, in work on formulas made of "and" and "or". The third step follows the usual way to prove such an inequality: differentiate until a polynomial is left, and count its zeros.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+proves: prob.entropy.golden
+requires:
+- atom: prob.entropy.golden
+  capability: read
+  reason: The inequality that is proved here.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound the logarithm by a simple fraction.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: Between two zeros of a function lies a zero of its derivative.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A function is monotone where its derivative keeps its sign.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $s>0$ we have $G'(s)=-\frac{\ln(1-x)}x$ with $x=e^{-s}$, and $G$ is concave.
+  title: A concave function
+- id: s2
+  output: We have $s\le G(s)\le s+1$ for all $s\ge0$.
+  title: A simple bound
+- id: s3
+  output: The function $e(x)=-2\ln(1-x^2)+\lambda x\ln(1-x)$ has at most two zeros with $0<x<1$.
+  title: Count the zeros
+- id: s4
+  output: For all $u\ge0$ we have $G(2u)\ge\lambda G(u)$.
+  title: Two equal numbers
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Part (a) holds.
+  title: Two different numbers
+  after:
+  - s1
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: The best constant
+hypotheses:
+- hypothesis: $0\le x\le1$ and $0\le y\le1$
+  used_in:
+  - s5
+techniques:
+- atom: tech.let-the-derivative-judge
+  citation: The difference $D(u)=G(2u)-\lambda G(u)$ is put into one function, and the zeros of its derivative decide
+    its sign.
+  distance: 1
+  span:
+  - s3
+  - s4

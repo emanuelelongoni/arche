@@ -1,0 +1,48 @@
+id: grp.classification.eg-calm-to-hundred
+kind: example
+cluster: classification
+status: draft
+title: The orders up to a hundred with only one group
+gist: There are thirty-seven of them, and eleven are products of two primes.
+body: |-
+  Which $n\le100$ have only the cyclic group? By [[grp.classification.cyclic-orders]] $n$ must be a product of different primes, and no prime factor $p$ of $n$ may divide $q-1$ for another prime factor $q$.
+
+  *No or one prime factor*
+
+  The number $1$ and the $25$ primes up to $100$ satisfy the condition.
+
+  *Two prime factors*
+
+  The factor $2$ is impossible, since $2$ divides $q-1$ for every odd prime $q$. Let $n=pq$ with odd primes $p<q$. Then $p$ must not divide $q-1$.
+
+  (a) For $p=3$ the prime $q\le33$ must leave the remainder $2$ on division by $3$: $q=5,11,17,23,29$. This gives $15,33,51,69,87$.
+
+  (b) For $p=5$ we have $7\le q\le20$, and $q$ must not leave the remainder $1$ on division by $5$: $q=7,13,17,19$. This gives $35,65,85,95$.
+
+  (c) For $p=7$ we have $q=11$ or $q=13$. This gives $77$ and $91$.
+
+  (d) For $p\ge11$ the product is at least $11\cdot13=143$.
+
+  *Three prime factors*
+
+  The least product of three different odd primes is $3\cdot5\cdot7=105$.
+
+  Together there are $1+25+11=37$ such orders. The share of these numbers among all numbers up to $x$ tends to $0$ by [[grp.classification.cyclic-orders-rare]], but from one hundred this cannot be guessed.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: grp.classification.cyclic-orders
+  capability: apply
+  reason: Test each order by its prime factors.
+- atom: grp.classification.cyclic-orders-rare
+  capability: recognise
+  reason: What happens to the share in the long run.
+parts:
+- id: one-prime
+  title: No or one prime factor
+- id: two-primes
+  title: Two prime factors
+- id: three-primes
+  title: Three prime factors

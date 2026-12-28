@@ -1,0 +1,56 @@
+id: x.prob.walks.places-alike.solution
+kind: solution
+cluster: prob-walks
+status: draft
+title: Every meeting is a new beginning
+gist: The chance to meet again is the same at every place, so the number of meetings has a geometric law, and its mean
+  decides.
+body: |-
+  *The answer*
+
+  (c) The chance $q$ to meet again is the same after each meeting, and only for this the places must look alike. An infinite mean then forces $q=1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. All places have the same number $d$ of neighbours. A way of $n$ steps from $a$ to $z$ has the chance $d^{-n}$, and so has the same way back. So $p_n(a,z)=p_n(z,a)$. The walkers are independent, so they are together at the time $n$ with the chance
+  $$\sum_zp_n(a,z)^2=\sum_zp_n(a,z)\,p_n(z,a)=p_{2n}(a,a).$$
+
+  *Step 2.* Part (b) holds. At each return the walk begins anew. So there are almost surely infinitely many returns, and the mean number of visits home, the sum of all $p_n(a,a)$, is infinite. The odd numbers $n$ do not contribute more than the even ones: since $rs\le\frac12(r^2+s^2)$ for all real $r$ and $s$,
+  $$p_{2n+1}(a,a)=\sum_zp_n(a,z)\,p_{n+1}(z,a)\le\tfrac12\sum_zp_n(a,z)^2+\tfrac12\sum_zp_{n+1}(a,z)^2=\tfrac12\bigl(p_{2n}(a,a)+p_{2n+2}(a,a)\bigr).$$
+  So the sum over the odd numbers is at most the sum over the even ones. Hence the sum of all $p_{2n}(a,a)$ is infinite. By (a) this is the mean number of meetings, with the start included.
+
+  *Step 3.* Part (c) holds. Let $q$ be the chance that two walkers who are together meet again at some later time. A map that takes one place to another and keeps the streets turns walks into walks with the same chances. So $q$ does not depend on the place. When the walkers meet, everything begins anew. So for every $k\ge0$ there are at least $k$ meetings after the start with the chance $q^k$. If $q<1$, the mean number of meetings would be $1+q+q^2+\cdots=\frac1{1-q}$, which is finite. This contradicts (b). So $q=1$, and for each $k$ there are at least $k$ meetings with the chance $1$. $\blacksquare$
+
+  *Remarks*
+
+  On the comb the chance to meet again depends on the place. It comes nearer and nearer to $1$ at great heights. So the mean can be infinite although there is a last meeting.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+solves: x.prob.walks.places-alike
+requires:
+- atom: x.prob.walks.places-alike
+  capability: read
+  reason: The problem that is solved here.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: There and back
+- id: s2
+  output: Part (b) holds.
+  title: Even and odd times
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The chance to meet again
+  after:
+  - s2

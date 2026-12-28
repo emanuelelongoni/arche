@@ -1,0 +1,56 @@
+id: prob.entropy.false-nearly-closed.witness
+kind: witness
+cluster: prob-entropy
+status: draft
+title: Sets of one size and all large sets
+gist: Two sets with a little more than thirty-eight per cent of all elements almost always have a union with more than
+  sixty-one per cent.
+body: |-
+  Let $\varphi=\frac{\sqrt5-1}2$ and $\psi=1-\varphi=0.3819\ldots$ Then $\varphi^2=\psi$. For a large number $n$ let $a$ be the least integer with $a\ge\psi n+n^{2/3}$ and $b$ the least integer with $b\ge(1-\psi)n$. Let $\mathcal F_1$ consist of all subsets of $\{1,\ldots,n\}$ with $a$ elements, $\mathcal F_2$ of all subsets with at least $b$ elements, and $\mathcal F=\mathcal F_1\cup\mathcal F_2$. For large $n$ we have $a\le\frac25n$, and so $a<b$.
+
+  *Almost all members have $a$ elements*
+
+  Let $c=n-b$, the greatest integer with $c\le\psi n$. The complements of the sets in $\mathcal F_2$ have at most $c<\frac n2$ elements, so $|\mathcal F_2|\le(n+1)\binom nc$. On the other hand
+  $$\binom na=\binom nc\prod_{j=c}^{a-1}\frac{n-j}{j+1}\ge\binom nc\Bigl(\frac32\Bigr)^{a-c},$$
+  because $n-j>\frac35n$ and $j+1\le\frac25n$ for $j<a$. Since $a-c\ge n^{2/3}$, the quotient $\frac{|\mathcal F_2|}{|\mathcal F_1|}\le(n+1)\bigl(\frac23\bigr)^{n^{2/3}}$ tends to $0$.
+
+  *Almost all unions are on the list*
+
+  Draw $A$ and $B$ independently and fairly from $\mathcal F_1$. Given $A$, the number $|A\cap B|$ is a sum of $a$ variables, one for each $i\in A$, with the value $1$ if $i\in B$ and $0$ if not. Each has the mean $\frac an$. Two of them have the product $1$ with the chance $\frac{a(a-1)}{n(n-1)}\le\bigl(\frac an\bigr)^2$, so their covariance is not positive. Hence the variance of $|A\cap B|$ is at most $a\le n$. The mean of $|A\cup B|=2a-|A\cap B|$ is
+  $$2a-\frac{a^2}n=n\Bigl(1-\bigl(1-\tfrac an\bigr)^2\Bigr)\ge n\bigl(1-(\varphi-\delta)^2\bigr)=(1-\psi)n+\delta n(2\varphi-\delta)\qquad\text{with }\delta=n^{-1/3}.$$
+  For large $n$ we have $2\varphi-\delta\ge1$. So the mean is at least $(1-\psi)n+n^{2/3}$, and $b<(1-\psi)n+1$. By Chebyshev's inequality [[prob.finite.markov-chebyshev]] the chance of $|A\cup B|<b$ is at most $\frac n{(n^{2/3}-1)^2}$, which tends to $0$. In all other cases $A\cup B\in\mathcal F_2$. Pairs in which a member of $\mathcal F_2$ occurs have a share that tends to $0$ by the first part.
+
+  *No element lies in half of the members*
+
+  By symmetry all elements lie in the same number of members. So each lies in a share of the members that is the mean of $\frac{|S|}n$ over all $S\in\mathcal F$. This is at most $\frac an+\frac{|\mathcal F_2|}{|\mathcal F|}$, and it tends to $\psi$. Hence for every $\varepsilon>0$ a sufficiently large $n$ gives a list that refutes the claim.
+
+  *What is true*
+
+  For lists that contain all unions some element lies in at least the share $\psi$ of the sets, by [[prob.entropy.union-closed]]. The lists here come as near to $\psi$ as one likes. So a proof of Frankl's conjecture must fail for lists in which a few unions are missing. Zachary Chase and Shachar Lovett found these lists in 2022. They also showed that nearly closed lists do not fall far below $\psi$.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+refutes: prob.entropy.false-nearly-closed
+requires:
+- atom: prob.entropy.false-nearly-closed
+  capability: read
+  reason: This claim is refuted.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: The size of a union is seldom far from its mean.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Add up means and variances of the single elements.
+- atom: prob.entropy.union-closed
+  capability: recognise
+  reason: The theorem for lists that contain all unions.
+parts:
+- id: one-size
+  title: Almost all members have $a$ elements
+- id: unions
+  title: Almost all unions are on the list
+- id: shares
+  title: No element lies in half of the members
+- id: what-is-true
+  title: What is true

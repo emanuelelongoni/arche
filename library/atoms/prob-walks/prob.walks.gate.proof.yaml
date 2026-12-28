@@ -1,0 +1,65 @@
+id: prob.walks.gate.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Follow the steps and read off the waiting times
+gist: The pair made from the fair walk moves by the same rules as the walker, and the times between two passages of the
+  gate are independent waiting times.
+body: |-
+  *The idea*
+
+  On the avenue a walker has four streets: two lead along it and two away from it. So with the chance $\frac12$ the height stays $0$, and with the chance $\frac12$ it becomes $1$. The fair walk behaves in the same way at the gate. Both places next to the gate, $0$ and $1$, have the distance $\frac12$ from its middle. From each of them one step leads through the gate, and this does not change the distance, and the other leads away.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The walker on the comb begins at $(0,0)$ and at the height $0$, and so does the other pair. For the walker the rules are these. At a height $h\ge1$ the height becomes $h+1$ or $h-1$, each with the chance $\frac12$, and $x$ stays the same. At the height $0$ the number $x$ becomes $x+1$ or $x-1$ with the chances $\frac14$ and $\frac14$, and the height stays $0$; or the height becomes $1$, up or down, with the chance $\frac12$, and $x$ stays the same.
+
+  Now look at the other pair, when the first $n$ steps of the fair walk are known. If $K_n=h\ge1$, then $S_n=h+1$ or $S_n=-h$. One of the two possible steps leads away from the gate and the other towards it, without passing it. So the height changes as for the walker, and $L_{n+1}=L_n$. If $K_n=0$, then $S_n=0$ or $S_n=1$. With the chance $\frac12$ the walk moves away from the gate, and $K_{n+1}=1$. With the chance $\frac12$ it passes the gate. Then $K_{n+1}=0$, and the sum gets a new term, which is $1$ or $-1$ with equal chances and independent of all that went before. These are the same rules, and rules and start determine the law.
+
+  *Step 2.* Part (b) holds. If the start has the height $j$, let the fair walk start at $j+1$ instead of $0$. Then $K_0=j$, and as in the first step $K_n$ has the law of the height. The event $K_n=h$ means $S_n=h+1$ or $S_n=-h$. These two numbers differ by the odd number $2h+1$, so only one of them can be reached after $n$ steps. For $n\ge1$ it is reached with a chance of at most $\frac1{\sqrt{n+1}}$ by part (b) of [[prob.averages.lead]]. For $n=0$ the bound is $1$.
+
+  *Step 3.* Let $\tau$ be the first time at which a fair walk with the start $0$ is at $1$; then $P(\tau>t)\le\frac1{\sqrt{t+1}}$ for every integer $t\ge0$. Look at a fair walk that starts at $0$. After its first step it is at $1$ or at $-1$. From there the time until it is at $0$ has the law of $\tau$, by symmetry. So by [[prob.finite.no-return]] for $n\ge1$
+  $$P(\tau>2n-1)=P(\text{no return within }2n\text{ steps})=\binom{2n}n\frac1{4^n}.$$
+  This is the chance that a fair walk is at $0$ after $2n$ steps. By [[prob.averages.lead]] it is at most $\frac1{\sqrt{2n+1}}$. The number $\tau$ is odd or infinite, so $P(\tau>2n)=P(\tau>2n-1)$. Both numbers $t=2n-1$ and $t=2n$ satisfy the claim, and for $t=0$ the bound is $1$.
+
+  *Step 4.* Part (c) holds. The bound of the third step tends to $0$, so $\tau$ is almost surely finite. Let $\tau_1$ be the time of the first passage of the gate, and $\tau_i$ for $i\ge2$ the time between the passages $i-1$ and $i$. After each passage the walk stands next to the gate, on the other side. So by symmetry, and because the later steps are independent of the earlier ones, all $\tau_i$ have the law of $\tau$. If $\tau_i\le\frac nk$ for $i=1,\ldots,k$, then the gate is passed at least $k$ times in $n$ steps. So
+  $$P(L_n<k)\le k\,P\bigl(\tau>\tfrac nk\bigr)\le\frac k{\sqrt{\lfloor n/k\rfloor+1}}\le k\sqrt{\frac kn}.$$
+  $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+proves: prob.walks.gate
+requires:
+- atom: prob.walks.gate
+  capability: read
+  reason: The three claims that are proved here.
+- atom: prob.averages.lead
+  capability: apply
+  reason: No single place has a large chance after n fair steps.
+- atom: prob.finite.no-return
+  capability: apply
+  reason: Find the chance that a fair walk needs a long time to come back.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The same rules
+- id: s2
+  output: Part (b) holds.
+  title: The height
+  after:
+  - s1
+- id: s3
+  output: Let $\tau$ be the first time at which a fair walk with the start $0$ is at $1$; then $P(\tau>t)\le\frac1{\sqrt{t+1}}$
+    for every integer $t\ge0$.
+  title: The first passage
+- id: s4
+  output: Part (c) holds.
+  title: Many passages
+  after:
+  - s3

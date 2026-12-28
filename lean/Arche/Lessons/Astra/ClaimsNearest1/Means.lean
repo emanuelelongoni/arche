@@ -132,3 +132,61 @@ theorem sums (a : Fin m → Fin n → ℝ) (hm : 0 < m) (hn : 0 < n) :
   simp_rw [he, hf]
   rw [split w hw' (row a) (fun j => col a j - grand a)]
   exact le_add_of_nonneg_left (nonneg w)
+
+def loss (d : Fin n → Fin n → ℝ) (h : Fin n → ℝ) :=
+  ∑ i, ∑ j with i < j, (d i j - h i + h j)^2
+
+def res (d : Fin n → Fin n → ℝ) (h : Fin n → ℝ) (i j : Fin n) :=
+  d i j - h i + h j
+
+variable (d : Fin n → Fin n → ℝ) (hd : ∀ i j, d i j = - d j i)
+
+include hd in
+lemma twice (h : Fin n → ℝ) : energy (res d h) = 2 * loss d h := by
+  let p (i j : Fin n) := if i < j then (d i j - h i + h j)^2 else 0
+  have pt (i j : Fin n) : res d h i j ^ 2 = p i j + p j i := by
+    unfold p res
+    rcases lt_trichotomy i j with hij | rfl | hji
+    · simp [hij, not_lt.mpr hij.le]
+    · have he : d i i = 0 := by linarith [hd i i]
+      simp [he]
+    · simp only [if_neg (not_lt.mpr hji.le), if_pos hji, zero_add]
+      rw [hd i j]
+      ring
+  unfold energy
+  simp_rw [pt, sum_add_distrib]
+  rw [sum_comm (f := fun i j => p j i), two_mul]
+  simp only [loss, sum_filter, p]
+
+include hd in
+lemma zeroSum : (∑ i, row d i) = 0 := by
+  have e : (∑ i, ∑ j, d i j) = -(∑ i, ∑ j, d i j) := by
+    conv_rhs => rw [sum_comm]
+    simp only [← sum_neg_distrib]
+    apply sum_congr rfl
+    intro i _
+    exact sum_congr rfl fun j _ => hd i j
+  simp only [row, ← sum_div, show (∑ i, ∑ j, d i j) = 0 by linarith, zero_div]
+
+include hd in
+lemma residual (hn : 0 < n) : Balanced (res d (row d)) := by
+  have h (i : Fin n) : (∑ j, res d (row d) i j) = 0 := by
+    simp only [res, sum_add_distrib, sum_sub_distrib, zeroSum d hd, sum_const,
+      card_univ, Fintype.card_fin, nsmul_eq_mul]
+    rw [row, mul_div_cancel₀ _ (by positivity), sub_self, add_zero]
+  refine ⟨h, fun j => ?_⟩
+  have e (i : Fin n) : res d (row d) i j = -res d (row d) j i := by
+    unfold res
+    linarith [hd i j]
+  simp_rw [e, sum_neg_distrib, h, neg_zero]
+
+include hd in
+lemma loss_gap (hn : 0 < n) (h : Fin n → ℝ) :
+    2 * loss d h = 2 * loss d (row d) +
+      energy (fun i j => (row d i - h i) + (h j - row d j)) := by
+  rw [← twice d hd, ← twice d hd, ← split _ (residual d hd hn)
+    (fun i => row d i - h i) (fun j => h j - row d j)]
+  congr 1
+  funext i j
+  unfold res
+  ring

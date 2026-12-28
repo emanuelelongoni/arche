@@ -20,7 +20,7 @@ lemma gram (m n : ℕ) : ⟪x m, x n⟫ = 1 / ((m:ℝ)+n+1) := by
     _ = ∫ t in Icc (0:ℝ) 1, t^(m+n) := by
       apply integral_congr_ae
       filter_upwards [(mem m).coeFn_toLp, (mem n).coeFn_toLp] with t hm hn
-      simp only [x, hm, hn, Real.inner_apply, pow_add, mul_comm]
+      simp only [x, hm, hn, Real.inner_apply, pow_add]
     _ = _ := by
       rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one, integral_pow]
       simp
@@ -61,3 +61,46 @@ lemma residual (s : Finset ℕ) (m : ℕ) :
         Finset.prod_insert hi
       rw [inner_sub_left, real_inner_smul_left, er, eq, hp, hp]
       exact update m n i _ _ _ (nonzero hi)
+
+lemma orthogonal (s : Finset ℕ) (m : ℕ) (r : H)
+    (he : ∀ n : ℕ, ⟪r, x n⟫ = prod s m * prod s n / (m+n+1:ℝ)) :
+    ∀ v ∈ space s, ⟪r, v⟫ = 0 := by
+  intro v hv
+  induction hv using Submodule.span_induction with
+  | mem v hv =>
+    obtain ⟨n,hn,rfl⟩ := hv
+    have hz : prod s n = 0 := Finset.prod_eq_zero hn (by simp [factor])
+    rw [he, hz, mul_zero, zero_div]
+  | zero => simp
+  | add a b _ _ ha hb => rw [inner_add_right,ha,hb,add_zero]
+  | smul c a _ ha => rw [real_inner_smul_right,ha,mul_zero]
+
+theorem certificate (s : Finset ℕ) (m : ℕ) :
+    Metric.infDist (x m) (space s : Set H) =
+      1 / Real.sqrt (2*m+1) * ∏ i ∈ s, |(m:ℝ)-i|/(m+i+1:ℝ) := by
+  obtain ⟨r,hr,he⟩ := residual s m
+  have ho := orthogonal s m r he
+  have hnorm : ‖r‖^2 = (prod s m)^2 / (2*m+1:ℝ) := by
+    have e := ho _ hr
+    rw [inner_sub_right, he, real_inner_self_eq_norm_sq, sub_eq_zero] at e
+    rw [← e, pow_two, two_mul]
+  have hi : Metric.infDist (x m) (space s : Set H) = ‖r‖ := by
+    apply le_antisymm
+    · simpa [dist_eq_norm] using Metric.infDist_le_dist_of_mem (x := x m)
+        (s := (space s : Set H)) hr
+    · apply (Metric.le_infDist (show (space s : Set H).Nonempty from ⟨0,(space s).zero_mem⟩)).mpr
+      intro y hy
+      have e := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero r (x m - r - y)
+        (ho _ ((space s).sub_mem hr hy))
+      rw [show r + (x m - r - y) = x m - y by abel] at e
+      rw [dist_eq_norm]
+      nlinarith [sq_nonneg ‖x m-r-y‖, norm_nonneg (x m-y)]
+  rw [hi, ← Real.sqrt_sq (norm_nonneg r), hnorm, Real.sqrt_div (sq_nonneg _),
+    Real.sqrt_sq_eq_abs, prod, Finset.abs_prod]
+  have ha (i : ℕ) : |factor m i| = |(m:ℝ)-i|/(m+i+1:ℝ) := by
+    rw [factor, abs_div, abs_of_pos (show 0 < (m+i+1:ℝ) by positivity)]
+  simp_rw [ha]
+  ring
+
+end
+end Arche.Lessons.Astra.ClaimsNearest1.Powers

@@ -117,3 +117,54 @@ theorem balance (m : Flow E) (h : V → ℝ) :
   · intro ho g
     rw [← Submodule.eq_starProjection_of_mem_orthogonal hh ho]
     exact (closest K m _ ⟨g,rfl⟩).1
+
+lemma same (x y : Flow E) :
+    x - y ∈ (slopes a b)ᗮ ↔ div a b x = div a b y := by
+  rw [balanced, funext_iff]
+  apply forall_congr'
+  intro v
+  simp only [div, total, PiLp.sub_apply, sum_sub_distrib]
+  constructor <;> intro h <;> linarith
+
+def Least (d : V → ℝ) (x : Flow E) :=
+  div a b x = d ∧ ∀ y, div a b y = d → energy x ≤ energy y
+
+def Voltage (x : Flow E) := ∃ h : V → ℝ, ∀ e, x e = h (a e) - h (b e)
+
+lemma voltage_iff (x : Flow E) : Voltage a b x ↔ x ∈ slopes a b := by
+  constructor
+  · rintro ⟨h,hh⟩
+    exact ⟨h, by ext e; exact (hh e).symm⟩
+  · rintro ⟨h,rfl⟩
+    exact ⟨h,fun _ => rfl⟩
+
+theorem lazy (d : V → ℝ) (feasible : ∃ x, div a b x = d) :
+    (∃! f, Least a b d f) ∧
+    (∀ f, Least a b d f ↔ div a b f = d ∧ Voltage a b f) ∧
+    (∃! f, div a b f = d ∧ Voltage a b f) := by
+  obtain ⟨x,hx⟩ := feasible
+  let K := slopes a b
+  let p := K.starProjection x
+  have hp : p ∈ K := K.starProjection_apply_mem x
+  have hd : div a b p = d := ((same a b x p).mp
+    (K.sub_starProjection_mem_orthogonal x)).symm.trans hx
+  have uniqueV (f : Flow E) (hf : div a b f = d ∧ Voltage a b f) : f = p :=
+    (Submodule.eq_starProjection_of_mem_orthogonal ((voltage_iff a b f).mp hf.2)
+      ((same a b x f).mpr (hx.trans hf.1.symm))).symm
+  have vp : div a b p = d ∧ Voltage a b p := ⟨hd,(voltage_iff a b p).mpr hp⟩
+  have compare (y : Flow E) (hy : div a b y = d) :
+      energy y = energy p + ‖y-p‖^2 := by
+    have ho := (K.mem_orthogonal _).mp ((same a b y p).mpr (hy.trans hd.symm)) p hp
+    simpa only [add_sub_cancel, add_sub_cancel_left, add_sub_cancel_right,
+      add_sub_cancel_comm, energy_eq] using pyth ho
+  have lp : Least a b d p := by
+    refine ⟨hd,fun y hy => ?_⟩
+    rw [compare y hy]
+    exact le_add_of_nonneg_right (sq_nonneg _)
+  have uniqueL (f : Flow E) (hf : Least a b d f) : f = p := by
+    have hl := hf.2 p hd
+    rw [compare f hf.1] at hl
+    have : ‖f-p‖ = 0 := by nlinarith
+    exact sub_eq_zero.mp (norm_eq_zero.mp this)
+  exact ⟨⟨p,lp,uniqueL⟩, fun f => ⟨fun hf => (uniqueL f hf).symm ▸ vp,
+    fun hf => (uniqueV f hf).symm ▸ lp⟩, ⟨p,vp,uniqueV⟩⟩

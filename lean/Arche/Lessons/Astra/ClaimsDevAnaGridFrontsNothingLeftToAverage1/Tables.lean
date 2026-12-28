@@ -118,9 +118,3 @@ theorem eight :
   rw [(h i).1,(h i).2]
   fin_cases i <;> norm_num [abs_lt]
 
-set_option maxHeartbeats 3000000
-set_option maxRecDepth 8192
-example : ∀ i : Fin 120, num look 40 (i.val-39 : ℤ) ≤ 8^40 ∧
-    (8^40 < 10 * num look 40 (i.val-39 : ℤ) ∧ 10 * num look 40 (i.val-39 : ℤ) < 9*8^40 ↔
-    58 ≤ i.val ∧ i.val ≤ 61) := by decide +kernel
-

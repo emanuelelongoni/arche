@@ -47,7 +47,7 @@ theorem mem_cube {x : V d} : x ∈ cube q d ↔
   · have h' : i.succ.val+1 < d+1 := Nat.succ_lt_succ h
     rw [prev,prev,dite_eq_left h,dite_eq_left h']
     rfl
-  · have h' : ¬ i.succ.val+1 < d+1 := by omega
+  · have h' : ¬ i.succ.val+1 < d+1 := by simpa using h
     rw [prev,prev,dite_eq_right h,dite_eq_right h']
     rfl
 
@@ -109,7 +109,7 @@ theorem indispensable (hq : 0 < q) (hq' : q < 1/2) (j : Fin d × Bool) :
     unfold prev
     split
     · rename_i h
-      have hn : (⟨i.val+1,h⟩ : Fin d) ≠ i := by omega
+      have hn : (⟨i.val+1,h⟩ : Fin d) ≠ i := by intro eq; have hEq : i.val + 1 = i.val := congrArg Fin.val eq; omega
       simp [x,hn]
     · simp
   have hu (k) : q * prev k x ≤ 1/2 := by
@@ -188,3 +188,126 @@ theorem endpoint {x : V (d+1)} (hx : x ∈ (cube q (d+1)).extremePoints ℝ)
     exact ⟨false, by simpa [hab] using eq.symm⟩
   exact ⟨false,(hx.2 (side_mem hq hq' false h) (side_mem hq hq' true h)
     ⟨a,b,ha,hb,hab,eq⟩).symm⟩
+
+/-- The points of the solid maximizing a specified linear functional. -/
+def Peak (P F : Set (V d)) : Prop :=
+  ∃ (l : V d →ₗ[ℝ] ℝ) (m : ℝ), ∀ z ∈ P, l z ≤ m ∧ (l z = m ↔ z ∈ F)
+
+theorem Peak.face {P F : Set (V d)} (h : Peak P F) (hne : F.Nonempty) (hs : F ⊆ P) :
+    IsFace P F := by
+  obtain ⟨l,m,hl⟩ := h
+  refine ⟨hne,l,Set.ext fun x => ⟨fun hx => ⟨hs hx,fun y hy => ?_⟩,?_⟩⟩
+  · exact (hl y hy).1.trans_eq ((hl x (hs hx)).2.mpr hx).symm
+  · rintro ⟨hx,h⟩
+    obtain ⟨y,hy⟩ := hne
+    exact (hl x hx).2.mp (le_antisymm (hl x hx).1
+      (((hl y (hs hy)).2.mpr hy).symm.trans_le (h y (hs hy))))
+
+theorem Peak.extreme {P : Set (V d)} {x : V d} (h : Peak P {x}) (hx : x ∈ P) :
+    x ∈ P.extremePoints ℝ := by
+  obtain ⟨l,m,hl⟩ := h
+  refine ⟨hx,?_⟩
+  rintro y hy z hz ⟨a,b,ha,hb,hab,eq⟩
+  have hmax := (hl x hx).2.mpr rfl
+  rw [← eq,map_add,map_smul,map_smul,smul_eq_mul,smul_eq_mul] at hmax
+  apply (hl y hy).2.mp
+  by_contra hn
+  have hlt := lt_of_le_of_ne (hl y hy).1 hn
+  nlinarith [mul_lt_mul_of_pos_left hlt ha, mul_le_mul_of_nonneg_left (hl z hz).1 hb.le,
+    congrArg (fun t => t*m) hab]
+
+/-- Add the supporting functional of the floor or ceiling to that of a base face. -/
+theorem Peak.onSide {F : Set (V d)} (h : Peak (cube q d) F) (b : Bool) :
+    Peak (cube q (d+1)) (side q b '' F) := by
+  obtain ⟨l,m,hl⟩ := h
+  refine ⟨l.comp drop + demand q (0,b), m + limit (d := d+1) (0,b),fun z hz => ?_⟩
+  have hp := hl _ (mem_succ.mp hz).1
+  have hd := hz (0,b)
+  have he : demand q (0,b) z = limit (d := d+1) (0,b) ↔ z = side q b (drop z) := by
+    constructor
+    · intro h
+      apply vector_ext _ (drop_side _ _).symm
+      cases b <;> simp [demand,limit] at h ⊢ <;> linarith
+    · intro h
+      have e := congrFun h 0
+      cases b <;> simp [demand,limit] at e ⊢ <;> linarith
+  simp only [LinearMap.add_apply, LinearMap.comp_apply]
+  refine ⟨add_le_add hp.1 hd,?_⟩
+  constructor
+  · intro heq
+    exact ⟨drop z,hp.2.mp (by linarith [hp.1]),(he.mp (by linarith [hp.1])).symm⟩
+  · rintro ⟨x,hx,rfl⟩
+    exact congrArg₂ (· + ·) (hp.2.mpr (by simpa)) (he.mpr (by simp))
+
+theorem drop_vertex (hq : 0 < q) (hq' : q < 1/2) {x : V (d+1)}
+    (hx : x ∈ (cube q (d+1)).extremePoints ℝ) :
+    drop x ∈ (cube q d).extremePoints ℝ := by
+  obtain ⟨b,hb⟩ := endpoint hx hq hq'
+  refine ⟨(mem_succ.mp hx.1).1,?_⟩
+  rintro y hy z hz ⟨a,c,ha,hc,hac,e⟩
+  have h := hx.2 (side_mem hq hq' b hy) (side_mem hq hq' b hz)
+    ⟨a,c,ha,hc,hac,by rw [mix_side b y z hac,e,← hb]⟩
+  exact (drop_side b y).symm.trans (congrArg drop h)
+
+theorem vertex_peak (hq : 0 < q) (hq' : q < 1/2) {x : V d}
+    (hx : x ∈ (cube q d).extremePoints ℝ) : Peak (cube q d) {x} := by
+  induction d with
+  | zero =>
+    refine ⟨0,0,fun y _ => ⟨le_rfl,iff_of_true rfl ?_⟩⟩
+    exact Subsingleton.elim y x
+  | succ d ih =>
+    obtain ⟨b,hb⟩ := endpoint hx hq hq'
+    have h := (ih (drop_vertex hq hq' hx)).onSide b
+    rwa [Set.image_singleton,← hb] at h
+
+theorem side_vertex (hq : 0 < q) (hq' : q < 1/2) (b : Bool) {x : V d}
+    (hx : x ∈ (cube q d).extremePoints ℝ) :
+    side q b x ∈ (cube q (d+1)).extremePoints ℝ := by
+  have h := (vertex_peak hq hq' hx).onSide b
+  rw [Set.image_singleton] at h
+  exact h.extreme (side_mem hq hq' b hx.1)
+
+theorem rise (hq : 0 < q) (hq' : q < 1/2) {x : V d}
+    (hx : x ∈ (cube q d).extremePoints ℝ) :
+    Adj (cube q (d+1)) (side q false x) (side q true x) := by
+  have ne : side q false x ≠ side q true x := by
+    intro e
+    exact (gap hq hq' hx.1).ne (by simpa using congrFun e 0)
+  refine ⟨ne,Peak.face ?_ ⟨_,left_mem_segment ℝ _ _⟩
+    (convex_poly.segment_subset (side_mem hq hq' false hx.1) (side_mem hq hq' true hx.1))⟩
+  obtain ⟨l,m,hl⟩ := vertex_peak hq hq' hx
+  refine ⟨l.comp drop,m,fun z hz => ?_⟩
+  have h := hl _ (mem_succ.mp hz).1
+  refine ⟨h.1,h.2.trans ?_⟩
+  change drop z = x ↔ _
+  constructor
+  · rintro rfl
+    exact vertical hq hq' hz
+  · rintro ⟨a,b,_,_,hab,rfl⟩
+    simp only [map_add,map_smul,drop_side,← add_smul,hab,one_smul]
+
+theorem side_adj (hq : 0 < q) (hq' : q < 1/2) (b : Bool) {x y : V d}
+    (h : Adj (cube q d) x y) :
+    Adj (cube q (d+1)) (side q b x) (side q b y) := by
+  have hp : Peak (cube q d) (segment ℝ x y) := by
+    obtain ⟨⟨z,hz⟩,l,e⟩ := h.2
+    rw [e] at hz
+    refine ⟨l,l z,fun w hw => ⟨hz.2 w hw,?_⟩⟩
+    rw [e]
+    exact ⟨fun eq => ⟨hw,fun u hu => (hz.2 u hu).trans_eq eq.symm⟩,
+      fun k => le_antisymm (hz.2 w hw) (k.2 z hz.1)⟩
+  have eq : side q b '' segment ℝ x y = segment ℝ (side q b x) (side q b y) := by
+    ext z
+    constructor
+    · rintro ⟨_,⟨a,c,ha,hc,hac,rfl⟩,rfl⟩
+      exact ⟨a,c,ha,hc,hac,mix_side _ _ _ hac⟩
+    · rintro ⟨a,c,ha,hc,hac,rfl⟩
+      exact ⟨_,⟨a,c,ha,hc,hac,rfl⟩,(mix_side _ _ _ hac).symm⟩
+  have hn : side q b x ≠ side q b y := fun e => h.1 (by simpa using congrArg drop e)
+  refine ⟨hn,?_⟩
+  rw [← eq]
+  exact (hp.onSide b).face (h.2.1.image _) (image_subset_iff.mpr
+    fun z hz => side_mem hq hq' b (h.2.subset hz))
+
+end
+end Arche.Lessons.Astra.ClaimsPolytopes1.Squeezed

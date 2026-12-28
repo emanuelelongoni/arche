@@ -8,13 +8,14 @@ gist: If a piece of the graph had a finite length, the function would be a diffe
 body: |-
   *The idea*
 
-  An increasing function has a derivative at almost every point. A function whose graph has a finite length is a difference of two increasing functions. So it has a derivative somewhere, and our $f$ has none.
+  A continuous increasing function has a derivative at almost every point. A continuous function whose graph has a finite length is a difference of two such functions. So it has a derivative somewhere, and our $f$ has none.
 
   *The argument*
 
-  *Step 1.* Let $h:[a,b]\to\mathbb R$ be a function whose graph has the finite length $\Lambda$. Then there are increasing functions $v$ and $w$ on $[a,b]$ with $h=v-w$. For $a\le x\le b$ let $v(x)$ be the least upper bound of all sums $\sum_{i=1}^q|h(x_i)-h(x_{i-1})|$ with $a=x_0\le x_1\le\cdots\le x_q=x$. Such a sum is at most the length of a polygon, so $v(x)\le\Lambda$. For $x<y$ one can add the point $y$ to each sum for $x$. So $v(y)\ge v(x)+|h(y)-h(x)|$. Hence $v$ is increasing, and so is $w=v-h$, because $w(y)-w(x)\ge|h(y)-h(x)|-(h(y)-h(x))\ge0$.
+  *Step 1.* Let $h:[a,b]\to\mathbb R$ be a function whose graph has the finite length $\Lambda$; then there are increasing functions $v$ and $w$ on $[a,b]$ with $h=v-w$, and if $h$ is continuous, so are $v$ and $w$. For $a\le x\le b$ let $v(x)$ be the least upper bound of all sums $\sum_{i=1}^q|h(x_i)-h(x_{i-1})|$ with $a=x_0\le x_1\le\cdots\le x_q=x$. Such a sum is at most the length of a polygon, so $v(x)\le\Lambda$. For $x<y$ one can add the point $y$ to each sum for $x$. So $v(y)\ge v(x)+|h(y)-h(x)|$. Hence $v$ is increasing, and so is $w=v-h$, because $w(y)-w(x)\ge|h(y)-h(x)|-(h(y)-h(x))\ge0$.
+  Now let $h$ be continuous and $\varepsilon>0$. Choose a sum for $b$ that is greater than $v(b)-\varepsilon$. Let $x<y$ be points with no point of this division strictly between them, and add $x$ and $y$ to the division. This does not make the sum smaller. Its part up to $x$ is at most $v(x)$, and its part from $y$ on is at most $v(b)-v(y)$. So $v(b)-\varepsilon<v(x)+|h(y)-h(x)|+v(b)-v(y)$, that is, $0\le v(y)-v(x)<|h(y)-h(x)|+\varepsilon$. All points near a given point $x_0$, on each side of it, form such a pair with $x_0$. So $v$ is continuous at $x_0$, and $w$ is too.
 
-  *Step 2.* The graph of $f$ over $[a,b]$ has an infinite length if $\frac12\le r<1$. Otherwise $f=v-w$ on $[a,b]$ with increasing $v$ and $w$. By [[ana.lebesgue.monotone]] each of them has a finite derivative at almost every point of $(a,b)$. So there is a point at which both have one, and there $f$ has one too. This contradicts (d) of [[ana.fractals.roofs]].
+  *Step 2.* The graph of $f$ over $[a,b]$ has an infinite length if $\frac12\le r<1$. Otherwise $f=v-w$ on $[a,b]$ with continuous increasing $v$ and $w$, because $f$ is continuous. By [[ana.lebesgue.monotone]] each of them has a finite derivative at almost every point of $(a,b)$. So there is a point at which both have one, and there $f$ has one too. This contradicts (d) of [[ana.fractals.roofs]].
 
   *Step 3.* Part (b) holds. By (c) of [[ana.fractals.roofs]] with $\beta=1$ no chord is steeper than $C=\frac1{1-2r}$. So a side of a polygon over $[x_{i-1},x_i]$ has at most the length $(x_i-x_{i-1})\sqrt{1+C^2}$. Add these bounds. $\blacksquare$
 
@@ -29,7 +30,7 @@ proves: ana.fractals.roof-length
 requires:
 - atom: ana.lebesgue.monotone
   capability: apply
-  reason: Increasing functions have a derivative almost everywhere.
+  reason: Continuous increasing functions have a derivative almost everywhere.
 - atom: ana.fractals.roofs
   capability: apply
   reason: The function has no derivative for steep roofs, and bounded chords for flat ones.
@@ -42,7 +43,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $h:[a,b]\to\mathbb R$ be a function whose graph has the finite length $\Lambda$.
+  output: Let $h:[a,b]\to\mathbb R$ be a function whose graph has the finite length $\Lambda$; then there are increasing
+    functions $v$ and $w$ on $[a,b]$ with $h=v-w$, and if $h$ is continuous, so are $v$ and $w$.
   title: A finite length gives two increasing functions
 - id: s2
   output: The graph of $f$ over $[a,b]$ has an infinite length if $\frac12\le r<1$.
@@ -53,6 +55,9 @@ steps:
   output: Part (b) holds.
   title: Flat roofs
 hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s2
 - hypothesis: $r\ge\frac12$, in part (a)
   used_in:
   - s2

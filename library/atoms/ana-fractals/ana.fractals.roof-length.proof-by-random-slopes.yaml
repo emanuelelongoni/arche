@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$. The slopes of the chords over the $2^m$ cells of level $k+m$ in $I$ are the numbers $\sigma+\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ with $c_i=(2r)^{k+i}$, one for each choice of signs $\varepsilon_i=\pm1$. Let $[a',b']$ be a cell of level $n$ with the middle $m'$. By (b) of [[ana.fractals.roofs]] the point of the curve over $m'$ lies $\frac{r^n}2$ above the middle of the chord. So over the left half the slope is greater by $\frac{r^n}2\cdot2^{n+1}=(2r)^n$, and over the right half it is smaller by the same number. Use this for $n=k,k+1,\ldots,k+m-1$. A small cell in $I$ is determined by the choices of left and right.
+  *Step 1.* Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$; then the slopes of the chords over the $2^m$ cells of level $k+m$ in $I$ are the numbers $\sigma+\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ with $c_i=(2r)^{k+i}$, one for each choice of signs $\varepsilon_i=\pm1$. Let $[a',b']$ be a cell of level $n$ with the middle $m'$. By (b) of [[ana.fractals.roofs]] the point of the curve over $m'$ lies $\frac{r^n}2$ above the middle of the chord. So over the left half the slope is greater by $\frac{r^n}2\cdot2^{n+1}=(2r)^n$, and over the right half it is smaller by the same number. Use this for $n=k,k+1,\ldots,k+m-1$. A small cell in $I$ is determined by the choices of left and right.
 
-  *Step 2.* Let $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs. Then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ satisfies $E|S|\ge\sqrt{\frac m3}$. Let $A=c_0^2+\cdots+c_{m-1}^2$, so $A\ge m$. If one multiplies out $S^2$ and $S^4$, a product in which some sign occurs an odd number of times has the average $0$. What remains is
+  *Step 2.* Let $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ satisfies $E|S|\ge\sqrt{\frac m3}$. Let $A=c_0^2+\cdots+c_{m-1}^2$, so $A\ge m$. If one multiplies out $S^2$ and $S^4$, a product in which some sign occurs an odd number of times has the average $0$. What remains is
   $$E S^2=A,\qquad E S^4=\sum_ic_i^4+3\sum_{i\ne j}c_i^2c_j^2\le3A^2.$$
   Twice the inequality of Cauchy and Schwarz gives
   $$A^2=\bigl(E|S|^{1/2}|S|^{3/2}\bigr)^2\le E|S|\cdot E|S|^3\qquad\text{and}\qquad E|S|^3=E|S|\,|S|^2\le\sqrt{ES^2\cdot ES^4}\le\sqrt3\,A^{3/2}.$$
@@ -47,10 +47,13 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$.
+  output: Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$; then the slopes of
+    the chords over the $2^m$ cells of level $k+m$ in $I$ are the numbers $\sigma+\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
+    with $c_i=(2r)^{k+i}$, one for each choice of signs $\varepsilon_i=\pm1$.
   title: Every sequence of signs occurs once
 - id: s2
-  output: Let $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs.
+  output: Let $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
+    satisfies $E|S|\ge\sqrt{\frac m3}$.
   title: The average size of a signed sum
 - id: s3
   output: For every real $\sigma$ we have $E|\sigma+S|\ge E|S|$.

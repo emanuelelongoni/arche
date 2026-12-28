@@ -31,9 +31,10 @@ requires:
   capability: read
   reason: Know that a closed curve without crossings has an inside and an outside.
 relations:
-- relation: generalises
+- relation: illuminates
   target: ana.plane-flows.inside
-  reason: There the curve is a closed orbit of a flow, so it has no corners and its speed is never zero.
+  reason: There the same jump of the winding number is used for a closed orbit of a flow, which has no corners. Here corners
+    are allowed, but only the area is computed and not the flux of a general field.
 - relation: illuminates
   target: ana.fourier.isoperimetric
   reason: The integral that is bounded there is the area inside, if the curve has no crossings and keeps its inside on the

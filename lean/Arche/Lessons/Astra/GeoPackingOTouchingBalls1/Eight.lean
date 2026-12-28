@@ -240,7 +240,7 @@ private theorem ebound (l : Fin 3 → ℕ) {a : S l ≃ simple Φ v}
   let f : J → Fin 8 → ℤ := Sum.elim (fun p => Roots.layer 0 (Roots.signed p))
     (fun s => Roots.layer 1 (Roots.signs s.val))
   have hc : Nat.card J = 176 := by
-    simp only [J, Nat.card_eq_fintype_card, Fintype.card_sum, Fintype.card_coe, Roots.integerCount, size]; decide
+    simp only [J, Nat.card_eq_fintype_card, Fintype.card_sum, Fintype.card_coe, Roots.integerCount, size]
   rw [← hc]
   let L : Set (Fin 8 → ℤ) := {x | x ∈ L8 ∧ x 6 = -x 7}
   have single : ∀ i j, arms l i j ≤ 1 := by
@@ -392,7 +392,7 @@ private theorem Family.part (h : Family (A ∪ B))
   rcases h.refl x (.inl hx) y (.inl hy) with ht | ht
   · exact ht
   have hh := orth x hx _ ht
-  rw [inner_sub_right, real_inner_smul_right, real_inner_comm x y, h.norm _ (.inl hx)] at hh
+  rw [inner_sub_right, real_inner_smul_right, real_inner_comm y x, h.norm _ (.inl hx)] at hh
   exact (hz (by linarith)).elim
 
 private theorem orthogonal_spans (orth : ∀ x ∈ A, ∀ y ∈ B, ⟪x,y⟫ = 0) :
@@ -466,8 +466,8 @@ private theorem dichotomy (h : Family Φ) (ne : Φ.Nonempty)
     have pb := hb.positive hB
     have ltA : finrank ℝ (Submodule.span ℝ A) < d := by omega
     have ltB : finrank ℝ (Submodule.span ℝ B) < d := by omega
-    have ca := (ih _ ltA ha hA (by omega) rfl).resolve_right (fun h => by omega)
-    have cb := (ih _ ltB hb hB (by omega) rfl).resolve_right (fun h => by omega)
+    have ca := (ih _ ltA ha hA rfl (by omega)).resolve_right (fun h => by omega)
+    have cb := (ih _ ltB hb hB rfl (by omega)).resolve_right (fun h => by omega)
     have := Set.ncard_union_le A B
     left; omega
 

@@ -1,4 +1,5 @@
 import Arche.Lessons.Packing.Delsarte
+import Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Eight
 
 set_option autoImplicit false
 
@@ -12,11 +13,7 @@ noncomputable section
 
 abbrev V := E 8
 
-structure Full (Φ : Set V) : Prop where
-  card : Φ.ncard = 240
-  norm : ∀ x ∈ Φ, ⟪x,x⟫ = 2
-  integral : ∀ x ∈ Φ, ∀ y ∈ Φ, ∃ k : ℤ, ⟪x,y⟫ = (k:ℝ)
-  refl : ∀ x ∈ Φ, ∀ y ∈ Φ, y - ⟪y,x⟫ • x ∈ Φ
+open Eight (Full)
 
 /- Step 1. In the lower estimate of Delsarte.bound we keep the constant
 term, and in the upper estimate we keep the diagonal. Equality forces
@@ -152,7 +149,8 @@ def scaled (a c : V) : V := √2 • direction a c
 private lemma scaled_inj (a : V) : Function.Injective (scaled a) := by
   intro c d h
   have eq := dbl_inj h
-  exact sub_left_injective (a := a) (smul_right_injective ℝ (by norm_num : (1 / 2 : ℝ) ≠ 0) eq)
+  have hsub : c - a = d - a := smul_right_injective V (by norm_num : (1 / 2 : ℝ) ≠ 0) eq
+  exact sub_left_injective hsub
 
 /-- The scaled directions from any maximal arrangement have the required root data. -/
 theorem full {a : V} {C : Set V} (h : Touching a C) (card : C.ncard = 240) :
@@ -171,7 +169,7 @@ theorem full {a : V} {C : Set V} (h : Touching a C) (card : C.ncard = 240) :
   refine full_of_integral (by rw [Set.ncard_image_of_injective _ (scaled_inj a), card]) ?_ ?_
   · rintro _ ⟨c,hc,rfl⟩
     exact sq _ hc
-  letI : Fintype C := (at_most h).1.fintype
+  let _ : Fintype C := (at_most h).1.fintype
   let e : Fin 240 ≃ C := (Fintype.equivFinOfCardEq
     (show Fintype.card C = 240 by rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq, card])).symm
   let x (i : Fin 240) := direction a (e i).val
@@ -200,3 +198,90 @@ theorem full {a : V} {C : Set V} (h : Touching a C) (card : C.ncard = 240) :
   · exact ⟨0, by rw [h]; norm_num⟩
   · exact ⟨1, by rw [h]; norm_num⟩
 
+/-- Shortest nonzero vectors, with the lattice in its explicit coordinate model. -/
+def shortest : Set V := {x | E8.E (fun i => x i) ∧ x ≠ 0 ∧
+  ∀ y : V, E8.E (fun i => y i) → y ≠ 0 → ‖x‖ ≤ ‖y‖}
+
+private lemma dot (x y : V) :
+    ⟪x,y⟫ = (fun i => x i) ⬝ᵥ (fun i => y i) := by
+  simp [PiLp.inner_apply, dotProduct, mul_comm]
+
+private lemma normalized (r : Root) : scaled 0 (centre 0 r) = WithLp.toLp 2 (root r) := by
+  rw [scaled, direction, centre, zero_add, sub_zero, smul_smul, smul_smul,
+    show √2 * (1/2 : ℝ) * √2 = 1 by linarith only [sqrt_sq], one_smul]
+
+/-- The explicit packing in Delsarte.attained recovers the shortest vectors.
+Evenness precludes shorter vectors, integrality precludes additional roots. -/
+theorem shortest_eq : scaled 0 '' range (centre 0) = shortest := by
+  let R : Set V := {x | E8.E (fun i => x i) ∧ ⟪x,x⟫ = 2}
+  have known := full (attained 0).1 (attained 0).2
+  have sub : scaled 0 '' range (centre 0) ⊆ R := by
+    rintro _ ⟨_,⟨r,rfl⟩,rfl⟩
+    refine ⟨?_, known.norm _ ⟨_, ⟨r, rfl⟩, rfl⟩⟩
+    rw [normalized]
+    exact (root_mem r).1
+  have z (x : V) (hx : x ∈ R) (y : V) (hy : y ∈ R) : ∃ k : ℤ, ⟪x,y⟫ = (k:ℝ) := by
+    rw [dot]
+    exact (E8.integral _ _ hx.1 hy.1).2
+  have min (x : V) (hx : E8.E (fun i => x i)) (ne : x ≠ 0) : 2 ≤ ⟪x,x⟫ := by
+    obtain ⟨k,hk⟩ := E8.evenE hx
+    rw [← dot] at hk
+    have pos : 0 < ⟪x,x⟫ := by
+      rw [real_inner_self_eq_norm_sq]
+      exact pow_pos (norm_pos_iff.mpr ne) 2
+    have kpos : (0 : ℝ) < k := by linarith
+    have : 0 < k := by exact_mod_cast kpos
+    have h1 : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
+    linarith
+  have nz (x : V) (hx : x ∈ R) : x ≠ 0 := by
+    have h := hx.2
+    rintro rfl
+    norm_num at h
+  have eq := exhaust known.card sub (fun _ hx => hx.2) z
+  rw [eq]
+  apply Set.Subset.antisymm
+  · intro x hx
+    refine ⟨hx.1, nz _ hx, ?_⟩
+    intro y hy ne
+    apply le_of_sq_le_sq _ (norm_nonneg y)
+    rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, hx.2]
+    exact min _ hy ne
+  · intro x hx
+    have pos : 0 < R.ncard := by rw [← eq, known.card]; decide
+    obtain ⟨y,hy⟩ := (Set.ncard_pos (Set.finite_of_ncard_pos pos)).mp pos
+    refine ⟨hx.1, le_antisymm ?_ (min x hx.1 hx.2.1)⟩
+    have le := hx.2.2 y hy.1 (nz _ hy)
+    rw [← hy.2, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
+    exact pow_le_pow_left₀ (norm_nonneg _) le _
+
+private theorem to_shortest
+    {a : V} {C : Set V} (h : Touching a C) (card : C.ncard = 240) :
+    ∃ g : V ≃ₗᵢ[ℝ] V, (fun c => √2 • g (direction a c)) '' C = shortest := by
+  obtain ⟨g,hg⟩ := Eight.unique (show Module.finrank ℝ V = 8 by rw [finrank_euclideanSpace_fin])
+    (full h card) (full (attained 0).1 (attained 0).2)
+  rw [Set.image_image, shortest_eq] at hg
+  exact ⟨g, by simpa only [scaled, map_smul] using hg⟩
+
+theorem certificate :
+    shortest.ncard = 240 ∧
+    (∀ (a : V) (C : Set V), Touching a C → C.ncard = 240 →
+      ∃ g : V ≃ₗᵢ[ℝ] V, (fun c => √2 • g (direction a c)) '' C = shortest) ∧
+    (∀ (a b : V) (C D : Set V), Touching a C → C.ncard = 240 → Touching b D → D.ncard = 240 →
+      ∃ g : V ≃ₗᵢ[ℝ] V, (fun c => b + g (c - a)) '' C = D) := by
+  refine ⟨by rw [← shortest_eq]; exact (full (attained 0).1 (attained 0).2).card,
+    fun _ _ h n => to_shortest h n, ?_⟩
+  intro a b C D hC nC hD nD
+  obtain ⟨g,hg⟩ := to_shortest hC nC
+  obtain ⟨f,hf⟩ := to_shortest hD nD
+  refine ⟨g.trans f.symm, ?_⟩
+  have inj : Function.Injective (fun c => √2 • f (direction b c)) := by
+    intro c d h
+    apply scaled_inj b
+    exact congrArg (fun y : V => √2 • y) (f.injective (dbl_inj h))
+  apply Set.image_injective.mpr inj
+  rw [Set.image_image, hf, ← hg]
+  simp only [direction, add_sub_cancel_left, LinearIsometryEquiv.trans_apply, map_smul,
+    LinearIsometryEquiv.apply_symm_apply]
+
+end
+end Arche.Lessons.Astra.GeoPackingOTouchingBalls1.EightRoots

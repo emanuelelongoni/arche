@@ -26,5 +26,11 @@ annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]].'
   related_uses:
-  - '[[grp.foundations.order-of-element]], where the set of $k$ with $g^k = e$ is treated in the same
-    way; [[grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent]].'
+  - '[[grp.foundations.order-of-element]], where the set of $k$ with $g^k = e$ is treated in the same way; [[grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B56.lean
+  declaration: Arche.Lessons.Sol.L8.B56.exponent_sets
+  scope: For g = finRotate 6 on Fin 6 (the numbers 1 to 6 written as 0 to 5), proves that g^k adds k mod 6, that
+    g^k maps each of the three sets onto itself exactly when 2, 3, 6 respectively divides k, and that a set of integers
+    closed under addition and negation with a least positive member consists of its multiples. The stabilisers are
+    not packaged as Subgroup objects.

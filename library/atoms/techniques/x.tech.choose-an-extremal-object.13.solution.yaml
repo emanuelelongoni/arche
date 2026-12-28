@@ -31,16 +31,16 @@ solves: x.tech.choose-an-extremal-object.13
 techniques:
 - atom: tech.ask-what-the-proof-used
   citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
-    states the result for the groups that have it.'
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and states the
+    result for the groups that have it.'
 - atom: tech.choose-an-extremal-object
   citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
-    states the result for the groups that have it.'
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and states the
+    result for the groups that have it.'
 - atom: tech.tabulate-and-guess
   citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
-    states the result for the groups that have it.'
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and states the
+    result for the groups that have it.'
 references:
 - grp.abelian.exponent
 - grp.abelian.exponent.proof-larger-element
@@ -54,8 +54,16 @@ references:
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
-    states the result for the groups that have it.'
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and states the
+    result for the groups that have it.'
   related_uses:
-  - '[[grp.abelian.exponent.proof-larger-element]]; [[grp.nilpotent.direct-product-of-sylows]], from which
-    the conjecture also follows prime by prime; [[grp.abelian.false-exponent-attained-without-commuting]].'
+  - '[[grp.abelian.exponent.proof-larger-element]]; [[grp.nilpotent.direct-product-of-sylows]], from which the conjecture
+    also follows prime by prime; [[grp.abelian.false-exponent-attained-without-commuting]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B57.lean
+  declaration: Arche.Lessons.Sol.L8.B57.max_order_and_exponent
+  scope: All six rows of the table and the orders in D_6, m(G) = exp(G) for finite nilpotent groups, failure of
+    the converse by D_6, m dividing exp, no counterexample to the converse below order 12, the pq case, and D_5
+    and the dicyclic group of order 12 (shown to have the stated semidirect shape) with m < exp and not nilpotent.
+    Part (b) is proved by multiplying elements of prime power order rather than by the improvement step, and uses
+    an Arche certificate that coprime-order elements commute.

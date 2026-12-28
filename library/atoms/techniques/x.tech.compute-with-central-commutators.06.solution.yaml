@@ -17,9 +17,9 @@ source:
 solves: x.tech.compute-with-central-commutators.06
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule
-    $b a^k = a^{-k} b$; it does not count the normal forms to bound the order, which is the move recorded
-    as [[tech.rewrite-to-a-normal-form]], since the elements are listed in the statement.
+  citation: None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule $b a^k
+    = a^{-k} b$; it does not count the normal forms to bound the order, which is the move recorded as [[tech.rewrite-to-a-normal-form]],
+    since the elements are listed in the statement.
 references:
 - grp.solvable.false-power-of-product-without-centrality
 - grp.zoo.dic3-power-formula
@@ -27,8 +27,14 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule $b a^k
-    = a^{-k} b$; it does not count the normal forms to bound the order, which is the move recorded as
-    [[tech.rewrite-to-a-normal-form]], since the elements are listed in the statement.
+  - None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule $b a^k = a^{-k}
+    b$; it does not count the normal forms to bound the order, which is the move recorded as [[tech.rewrite-to-a-normal-form]],
+    since the elements are listed in the statement.
   related_uses:
   - '[[grp.zoo.dic3-power-formula]]; [[grp.zoo.dicn-element-orders]]; [[grp.solvable.false-power-of-product-without-centrality]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B60.lean
+  declaration: Arche.Lessons.Sol.L8.B60.sol06
+  scope: 'Proved in QuaternionGroup 3 with a = a 1 and b = xa 0: the defining relations and normal form, the number
+    of elements of every order and which they are, the value of (ab)^3 and of a^3 b^3 [b,a]^3, that they differ,
+    and that [b,a] is not central.'

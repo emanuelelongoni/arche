@@ -113,11 +113,11 @@ $$\|\nabla(u - u_V)\| \le 13\,\frac h\sigma\,\|D^2u\| ,$$
 where $\|w\|$ is the root of the integral of $|w|^2$ over the region.
 :::
 
-Here the second derivatives need not be bounded, and that is important. Already for the even load on a square they are not continuous at the corners of the square, where $-\Delta u = 1$ should hold. For $u_{xx}$ is $0$ along the two level sides and $u_{yy}$ along the two upright ones, so both would have to be $0$ at a corner. [Are they at least square integrable?][^quoted] For regions without a corner that points inwards, yes. Here are the errors of the slopes for the square, with $\int|\nabla u|^2 \approx 0.0351$:
+Here the second derivatives need not be bounded, and that is important. Already for the even load on a square they are not continuous at the corners of the square, where $-\Delta u = 1$ should hold. For $u_{xx}$ is $0$ along the two level sides and $u_{yy}$ along the two upright ones, so both would have to be $0$ at a corner. [Are they at least square integrable?][^quoted] For regions without a corner that points inwards, yes. Here are the errors of the slopes for the square, cut into $m \times m$ small squares with all diagonals in the same direction. For comparison, $\int|\nabla u|^2 \approx 0.0351$.
 
 | $m$ | $2$ | $4$ | $8$ | $16$ | $32$ |
 |---|---|---|---|---|---|
-| error | $0.140$ | $0.080$ | $0.042$ | $0.021$ | $0.0105$ |
+| error | $0.140$ | $0.080$ | $0.041$ | $0.021$ | $0.0105$ |
 
 [^quoted]: This is a theorem of its own, which we take from the literature: P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, 1985. If a corner of the region points inwards, the second derivatives may fail to be square integrable, and then one needs smaller triangles there.
 

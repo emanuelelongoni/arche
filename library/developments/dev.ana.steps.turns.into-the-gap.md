@@ -42,7 +42,7 @@ In the first, $\frac{A^2}{2} + AB + \frac{B^2}{2}$. In the second, $\frac12(A + 
 
 So everything depends on the *commutator* $[A, B] = AB - BA$. If it is $0$, the order does not matter. If not, one round of taking turns is wrong by about $\frac{h^2}{2}[A, B]$.
 
-And the whole way? As in every calculation in steps, there are $\frac1h$ rounds up to the time $1$. They use up one power of $h$, and what remains is an error of the size of $h$. So with more and shorter turns the two motions become one.
+And the whole way? As in every calculation in steps, there are $\frac1h$ rounds up to the time $1$. They use up one power of $h$, and what remains is an error of at most a constant times $h$. So with more and shorter turns the two motions become one.
 
 :::atom ana.steps.two-motions | The price of taking turns
 Let $A$ and $B$ be real matrices with $d$ rows and $d$ columns, and let $\|\cdot\|$ be the norm of linear maps. For $n \ge 1$
@@ -52,7 +52,7 @@ $$\begin{gathered} \Bigl\|e^{A + B} - \bigl(e^{A/n}e^{B/n}\bigr)^n\Bigr\| \\ \le
 If $e^{hA}e^{hB} = e^{h(A + B)}$ for all $h$ between $0$ and some $\delta > 0$, then $AB = BA$.
 :::
 
-The last sentence says that the commutator is not only an upper bound for the trouble. Where nothing is lost, it is $0$.
+The last sentence says that the commutator is not only an upper bound for the trouble. Where nothing is lost for all small $h$, it is $0$.
 
 :::note
 *Where the bound comes from.* The curve $W(s) = e^{sA}e^{sB}$ nearly satisfies the common law: $W' = AW + e^{sA}Be^{sB}$. To get $(A + B)W$ one has to bring $B$ to the front, past $e^{sA}$. On its way it leaves $[e^{sA}, B]$ behind, which is at most of the size $s\,\|[A, B]\|\,e^{s\|A\|}$. The [whole argument](/atom/ana.steps.two-motions) is half a page.
@@ -128,7 +128,7 @@ So the commutator of two motions is itself a motion, and [by taking turns one ca
 
 ::live ana-steps/own-robot
 
-[^slow]: It is slow. Four moves of size $h$ bring one only $h^2$ to the side. So half the size needs four times as many rounds and twice the total time.
+[^slow]: It is slow. For small $h$ a round of four moves brings one only about $h^2$ to the side. With half the size one needs about four times as many rounds for the same way, and so about twice the total time. In the same total time one comes only about half as far.
 
 The same thought is useful where one looks at all matrices that a few motions can produce together. If one can do $e^{tA}$ and $e^{tB}$ for all times $t$, then one can also come as near as one likes to $e^{t(A + B)}$, by taking turns, and to $e^{t[A, B]}$, by going back and forth. So the directions in which one can go are closed under sums and under commutators.
 
@@ -188,7 +188,7 @@ Multiply the three matrices and compare the lower left entries first.
 +++
 The product is $\begin{pmatrix} 1 + ab & 2a + a^2b \\ b & 1 + ab \end{pmatrix}$. So $b = \sin t$, and $1 + ab = \cos t$ gives $a = \frac{\cos t - 1}{\sin t}$. Then
 $$\begin{aligned} 2a + a^2b &= a(2 + ab) = a(1 + \cos t) \\ &= \frac{\cos^2t - 1}{\sin t} = -\sin t . \end{aligned}$$
-So a palindrome of two shears can even give a rotation exactly, if one changes the two amounts a little.
+So a palindrome of two shears can even give a rotation exactly. The palindrome of this page, with $h = -t$, has the amounts $-\frac t2$ and $t$. The exact ones are $a = -\tan\frac t2$ and $b = \sin t$, and for small $t$ they differ from these only by terms of the size of $t^3$.
 
 Each shear moves the rows or the columns of the picture along themselves. If one moves each of them by a rounded whole number of dots, no dot is lost and no two fall together. So the picture turns, a little ruggedly, and can be turned back exactly.
 :::

@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 Money grows at the rate of one hundred percent a year, and it grows all the time. If you add the interest only once, at the end of the year, one euro becomes $2$. If you add it twice, you get $1.5 \cdot 1.5 = 2.25$. With ten times it is $1.1^{10} \approx 2.594$. The true value is $e \approx 2.71828$.
 
-So one takes small steps, and more of them. Yet with ten times it is still wrong by more than a tenth, and [every step starts from a value that is wrong already][^fan].
+So one takes small steps, and more of them. Yet with ten times it is still wrong by more than a tenth, and [after the first step each one starts from a value that is wrong already][^fan].
 
 [^fan]: ![fan]
   The straight pieces follow the direction at their beginning. Each corner lies on another true curve, and the curves run apart.
@@ -56,7 +56,7 @@ $$\frac Th \cdot \frac M2h^2 = \frac{TM}{2}\,h .$$
 
 One power of $h$ is used up by the number of steps. What remains goes to zero with $h$, as the table shows.
 
-But they do not simply add up. A wrong value $z$ gives a wrong direction $f(z)$, so an old error can grow. By how much? Suppose that $|f(x) - f(w)| \le L|x - w|$ for all $x$ and $w$. Then a step turns the distance $|x - w|$ into
+But they do not simply add up. A wrong value $z$ can give a wrong direction $f(z)$, and then an old error can grow. By how much? Suppose that $|f(x) - f(w)| \le L|x - w|$ for all $x$ and $w$. Then a step turns the distance $|x - w|$ into
 
 $$\begin{gathered} |x + hf(x) - w - hf(w)| \\ \le (1 + hL)\,|x - w| . \end{gathered}$$
 
@@ -64,7 +64,7 @@ After $\frac Th$ steps the factor has become $(1 + hL)^{T/h}$. This is [at most 
 
 [^exp]: Since $1 + x \le e^x$. The same bound belongs to the true motions: two of them move apart by the factor $e^{LT}$ at most, as in [Does the present fix the future?](/read/dev.ana.contract.picard.one-future)
 
-So early errors are enlarged, but only by a factor that does not know $h$. That is the whole secret, and it works for each method that goes in steps.
+So early errors are enlarged, but only by a factor that does not know $h$. That is the whole secret. It works for each method whose single step enlarges distances by such a factor at most.
 
 :::atom ana.steps.one-step | From one step to the whole way
 Let a method go in steps of length $h$ up to the time $T$, and suppose:
@@ -110,7 +110,7 @@ To see it, expand both sides up to $h^2$. From $y' = f(y)$ follows $y'' = f'(y)f
 
 $$y + hf(y) + \tfrac{h^2}{2}f'(y)f(y) ,$$
 
-and the method gives the same three terms, since $f(y + \frac h2f(y)) = f(y) + \frac h2f'(y)f(y) + \cdots$. They first differ at $h^3$, which is the order $2$.
+and the method gives the same three terms, since $f(y + \frac h2f(y)) = f(y) + \frac h2f'(y)f(y) + \cdots$. So the two agree up to $h^2$, and they differ by at most a constant times $h^3$. This is the order $2$.
 
 :::note
 *The law of the money* is not bounded: $f(y) = y$ can be as large as one likes. But up to the time $1$ all values stay below $3$, and one can change $f$ far away from there without changing the calculation.
@@ -127,9 +127,9 @@ $$1 + h + \frac{h^2}{2} + \frac{h^3}{6} + \frac{h^4}{24} ,$$
 and with ten steps it gives $2.71828$. The error is about $0.000002$. Euler's method would need more than half a million steps for this.
 
 :::pause
-Could a clever method with four questions have the order $5$?
+Suppose that each place where a method asks, and also the new value, is the old value plus $h$ times a fixed combination of the answers before. Could such a method, with four questions, have the order $5$ for the money?
 +++
-Not if each question uses only the answers before it. Read on.
+No, however clever it is. Read on.
 :::
 
 Take $y' = y$ and begin at $1$. The first answer is $1$. The next question is asked at a point $1 + ch$, so the answer has the degree $1$ in $h$ at most. Each further question can raise the degree by one, and the factor $h$ before the sum by one more. So a step with $s$ questions multiplies by a polynomial in $h$ of the degree $s$ at most. For the order $p$ it has to agree with $e^h$ up to the term $\frac{h^p}{p!}$. This term is not $0$. Hence $p \le s$.
@@ -146,26 +146,26 @@ Back to the money, now with a poor calculator that keeps [six digits][^six]. We 
 
 | steps | error |
 |---|---|
-| $100$ | $0.0135$ |
-| $1000$ | $0.0014$ |
+| $100$ | $0.0134$ |
+| $1000$ | $0.0013$ |
 | $10\,000$ | $0.0021$ |
 | $100\,000$ | $0.2183$ |
 
-[^six]: After each step the value is rounded to six digits, so numbers between $1$ and $10$ to five places after the point.
+[^six]: In each step $z + hz$ is calculated exactly and then rounded to six digits, so numbers between $1$ and $10$ to five places after the point. If two such numbers are equally near, it takes the larger one.
 
 With a hundred thousand steps it is worse than with ten!
 
 :::pause
 With $100\,000$ steps the first interest is $0.00001$. How much interest does the calculator add while the value is less than $1.5$? What does it add between $1.5$ and $2.5$?
 +++
-The interest lies between $0.00001$ and $0.000015$, and the sum has only five places after the point. So it always adds $0.00001$. After half of the steps the value is $1.5$. From there on it adds $0.00002$, and it ends at exactly $2.5$.
+The interest lies between $0.00001$ and $0.000015$, and the sum has only five places after the point. So it always adds $0.00001$. After half of the steps the value is $1.5$. There the interest is exactly $0.000015$ and is rounded up. From there on it adds $0.00002$, and it ends at exactly $2.5$.
 :::
 
 If each step is rounded, a further error of up to $\rho$ is added in each of them. In the proof $Ch^{p+1}$ becomes $Ch^{p+1} + \rho$, and dividing by $h$ gives
 
 $$\frac{e^{LT} - 1}{L}\Bigl(Ch^p + \frac{\rho}{h}\Bigr) .$$
 
-The first part falls with $h$, and the second one grows. So [this bound is best for a certain size of the step][^best], and for a method of high order few steps are enough to come there. That is its real advantage.
+The first part falls with $h$, and the second one grows. So [this bound is best for a certain size of the step][^best]. If $C$ is the same and $\rho$ is small, a method of higher order comes there with far fewer steps. That is its real advantage. The error itself may be luckier than the bound.
 
 ::live ana-steps/own-steps
 
@@ -199,9 +199,9 @@ Finally $q^k \le e^{hLk} \le e^{LT}$, since $kh \le T$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To bound a long calculation, look at one step. What does it do to an old error, and what does it add?
-- The number of steps costs one power of $h$. What is of the size $h^{p+1}$ in one step is of the size $h^p$ in the end.
-- To find the order of a method, halve the step and look at the factor by which the error falls.
-- Smaller steps are better only until rounding takes over.
+- The number of steps costs one power of $h$. If old errors grow by the factor $1 + hL$ at most, and each step adds at most a constant times $h^{p+1}$, then the error at the end is at most a constant times $h^p$.
+- To estimate the order of a method, halve the step and look at the factor by which the error falls. This works as long as one power of $h$ dominates the error.
+- Once rounding matters, more steps may help or hurt.
 - The bound contains $e^{LT}$. For a long time $T$ it says almost nothing, and one has to ask in another way.
 :::
 

@@ -24,8 +24,10 @@ piles:
       falls in a straight line to $0$ at $1$. The middle is one third of this way, so the height there is $2$. The true
       one is $4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner2/Quarter.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Quarter.certificate
+      scope: "Unit interval with load 32 and the nodal chord from ana.pieces.string-exact. Both calculated heights and the exact midpoint."
   - id: dev.ana.pieces.best.rope-with-one-corner/always-true
     marks: {purpose: polygon-below-the-string, capability: recognise, about: [ana.pieces.string-exact], needs: [], world: a
         string, load: 2, belief: 'If the heights at the corners are right, the area is right too.'}
@@ -76,8 +78,10 @@ piles:
       point of the axis is $(3, 0)$, with the square $16$. Here $a(v, v) = |v|^2$ and $|a(v, w)| \le \sqrt2|v||w|$, so the
       factor $\sqrt2$ of the lemma is reached.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner2/Twist.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Twist.certificate
+      scope: "Galerkin equation and its unique solution, squared error, attained minimum, coercivity and sharp squared continuity estimate in coordinates."
   - id: dev.ana.pieces.best.rope-with-one-corner/three-factors
     marks: {purpose: use-the-factor, capability: apply, about: [ana.pieces.cea], needs: [], world: a Hilbert space, load: 1,
       belief: The bound is the same for all forms.}
@@ -93,8 +97,10 @@ piles:
     explanation: Céa's lemma gives $\frac82 \cdot 0.1 = 0.4$. For a symmetric form the factor is $\sqrt4 = 2$, so the bound
       is $0.2$. The true error can be smaller than both.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner2/Cea.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Cea.certificate
+      scope: "Both norm bounds from coercivity, boundedness and Galerkin orthogonality, the second under symmetry."
 - name: layer
   title: Too long for the layer
   show: 2
@@ -109,15 +115,16 @@ piles:
     question: Take $-\varepsilon u'' + u' = 1$ with $u(0) = u(1) = 0$ and $\varepsilon = 0.05$.
     rows:
     - Calculated height in the middle, with two equal pieces
-    - Least number of equal pieces for which the difference between $x$ and the calculated height does not grow and fall
-      in turns
+    - Least number of equal pieces, at least two, for which $x$ minus the calculated height, with its sign, never falls
+      from one corner to the next
     answer:
     - 2.5
     - 10
     explanation: With one tent $\varphi$ in the middle, $\int\varphi'\varphi = 0$, so the condition is $\varepsilon U \cdot
-      4 = \frac12$ and $U = \frac1{8\varepsilon} = 2.5$. The true height there is about $0.5$. The turns stop when $h \le
-      2\varepsilon = 0.1$. Already with a few pieces more than two the heights themselves may only rise and then fall, but
-      their distance from $x$ still goes up and down.
+      4 = \frac12$ and $U = \frac1{8\varepsilon} = 2.5$. The true height there is about $0.5$. The change of $x - u_V$ over
+      a piece is a fixed number times its change over the piece before, and this number is negative for $h > 2\varepsilon$.
+      So the difference stops falling when $h \le 2\varepsilon = 0.1$. With a few more pieces than two the heights themselves
+      may only rise and then fall, while the signed difference still goes up and down.
     lean:
       status: open
       scope: To be written.
@@ -144,5 +151,7 @@ piles:
       More digits do not change the solution of the equations. A straight line through the zigzag hides it and has no theorem
       behind it.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner2/Remedies.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Remedies.certificate
+      scope: "Nodal balance gives the local criterion, sufficiently short downstream pieces or full upstream weighting prevent local alternation. Exact two-piece example survives every interpolating curve."

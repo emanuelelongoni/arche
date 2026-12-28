@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-pieces
 status: draft
 title: A slope that is constant on each piece
-gist: The difference between the true shape and the chords has slopes with mean zero on each piece, and the test functions
-  have constant slopes there.
+gist: The difference between the true shape and the chords has slopes with mean zero on each piece, and the test
+  functions have constant slopes there.
 body: |-
   *The idea*
 
@@ -63,3 +63,8 @@ hypotheses:
 - hypothesis: '|f| is at most M'
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/StringExact.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.StringExact.certificate
+  scope: All claims on arbitrary strictly increasing meshes, using nodal coordinates, cell integrals and Taylor
+    remainders to bound the value and slope errors.

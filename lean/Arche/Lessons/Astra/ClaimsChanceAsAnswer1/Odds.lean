@@ -38,6 +38,7 @@ theorem circles {n : ℕ} (hn : 1 ≤ n) (o : Fin n → Fin n → ℝ)
     let k : Fin n := ⟨0,hn⟩
     refine ⟨fun i => if i = k then 1 else o i k, ?_, ?_⟩
     · intro i
+      dsimp only
       split
       · exact one_pos
       · exact pos _ _ ‹_›
@@ -45,7 +46,8 @@ theorem circles {n : ℕ} (hn : 1 ≤ n) (o : Fin n → Fin n → ℝ)
     by_cases b : j = k
     · subst j
       simp [a]
-    rw [if_neg b, eq_div_iff (pos j k b).ne']
+    dsimp only
+    rw [ite_eq_right b, eq_div_iff (pos j k b).ne']
     split
     · subst i
       exact inv _ _ a

@@ -62,13 +62,18 @@ lemma converse (em : ∀ p : Prop, p ∨ ¬p) (span : Span.{u}) : AC.{u} := by
   obtain ⟨x,hx,tx,cx⟩ := existsStop
   refine ⟨x,⟨hx,h,tx,cx⟩,?_⟩
   rintro y ⟨_,_,ty,cy⟩
-  obtain ⟨v,hv,uniq⟩ := leaf [capital,town S h,stop S x,stop S y] (by simp)
+  obtain ⟨v,hv,uniq⟩ := leaf [capital,town S h,stop S x,stop S y] (List.cons_ne_nil _ _)
+  let l := [capital,town S h,stop S x,stop S y]
+  have mc : capital ∈ l := .head _
+  have mt : town S h ∈ l := .tail _ (.head _)
+  have mx : stop S x ∈ l := .tail _ (.tail _ (.head _))
+  have my : stop S y ∈ l := .tail _ (.tail _ (.tail _ (.head _)))
   simp only [List.mem_cons,List.not_mem_nil,or_false] at hv
   rcases hv with rfl|rfl|rfl|rfl
-  · exact (V.stop.inj (uniq _ (by simp) _ (by simp) (symm _ _ cy) (symm _ _ cx))).2
-  · exact (V.stop.inj (uniq _ (by simp) _ (by simp) ty tx)).2
-  · cases uniq _ (by simp) _ (by simp) cx (symm _ _ tx)
-  · cases uniq _ (by simp) _ (by simp) cy (symm _ _ ty)
+  · exact (V.stop.inj (uniq _ my _ mx (symm _ _ cy) (symm _ _ cx))).2
+  · exact (V.stop.inj (uniq _ my _ mx ty tx)).2
+  · cases uniq _ mc _ mt cx (symm _ _ tx)
+  · cases uniq _ mc _ mt cy (symm _ _ ty)
 
 theorem certificate (em : ∀ p : Prop, p ∨ ¬p) :
     (Span.{u} ↔ AC.{u}) ∧
@@ -76,7 +81,7 @@ theorem certificate (em : ∀ p : Prop, p ∨ ¬p) :
       Function.Injective index → (∀ x y, G x y → G y x) → Connected G → ∃ T, Tree G T :=
   ⟨⟨converse em, forward em⟩,fun _ _ index => listed em index⟩
 
-/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Rail.certificate' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Rail.certificate' depends on axioms: [propext] -/
 #guard_msgs in #print axioms certificate
 end
 end Arche.Lessons.Astra.ClaimsChoice1.Rail

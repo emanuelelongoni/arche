@@ -142,6 +142,8 @@ theorem listed (em : ∀ p : Prop, p ∨ ¬p) (index : X → ℕ)
   have first (z) (hz : z ∈ S) := low (index z) ⟨z,hz,rfl⟩
   exact ⟨y,⟨hy,first⟩,fun z hz => inj (Nat.le_antisymm (hz.2 y hy) (first z hz.1))⟩
 
-#print axioms forward
-#print axioms listed
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Routes.forward' depends on axioms: [propext] -/
+#guard_msgs in #print axioms forward
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Routes.listed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms listed
 end Arche.Lessons.Astra.ClaimsChoice1.Routes

@@ -174,7 +174,7 @@ def extend (f : Flow E) : Flow (Option E) := WithLp.toLp 2 (Option.elim · 0 f)
 omit [Fintype V] in
 lemma total_extend (s : V) (f : Flow E) (v : V) :
     total (fun e => Option.elim e s a) (extend f) v = total a f v := by
-  by_cases h : s = v <;> simp [total, sum_filter, Fintype.sum_option, extend, h]
+  by_cases h : s = v <;> simp [total, sum_filter, Fintype.sum_option, extend, h] <;> rfl
 
 omit [Fintype V] in
 lemma div_extend (s t : V) (f : Flow E) :

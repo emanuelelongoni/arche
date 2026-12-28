@@ -82,3 +82,29 @@ with Fig("rings", 200) as f:
     for y, m in ((72, v[1]), (120, v[3])):
         f.dot(194, y, "b")
         f.text(194, y + (20 if y < 96 else -9), str(m), size=14)
+
+# ---------------------------------------------------------------- counting solutions
+def boxes(f, x, y, rows, w=26, inside=None):
+    """Rows of boxes. Those of `inside` are dark."""
+    for i, r in enumerate(rows):
+        for k in range(r):
+            dark = inside is None or (i < len(inside) and k < inside[i])
+            f.box(x + k * w, y + i * w, w - 3, w - 3, "a" if dark else "wash", 3)
+
+
+def partitions(n, top=None):
+    top = n if top is None else top
+    return [[]] if n == 0 else [[k] + rest for k in range(min(n, top), 0, -1) for rest in partitions(n - k, k)]
+
+
+folder("dev.grp.abelian.two-lists.counting-solutions")
+with Fig("boxes", 142) as f:
+    boxes(f, 90, 8, (3, 2, 1), 30)
+    for i, m in enumerate((8, 4, 2)):
+        f.text(72, 28 + 30 * i, str(m), "end")
+    for k, h in enumerate((3, 2, 1)):
+        f.text(103.5 + 30 * k, 124, str(h))
+assert len(partitions(4)) == 5 and len(partitions(6)) == 11
+with Fig("five", 158) as f:
+    for (x, y), rows in zip(((10, 12), (110, 12), (194, 12), (50, 84), (166, 84)), partitions(4)):
+        boxes(f, x, y, rows, 19)

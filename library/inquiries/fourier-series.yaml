@@ -2,12 +2,12 @@
 - id: sound-of-a-voice
   title: What makes a sound
   question: |-
-    Sing or play a long, steady note and record it. (Or take a recording of an instrument.) A steady note is nearly periodic, so it is a function on a circle.
+    Sing or play a long, steady note and record it. (Or take a recording of an instrument.) A steady note nearly repeats itself. So choose one period and repeat it: this is a function on a circle, and a model of the note.
 
-    1. Cut out one period. How do you find its length? Compute the shares $\hat f(n)$ for $n$ up to $20$, as sums over the recorded values, and draw their sizes.
+    1. Cut out one period. How do you find its length, and how well does the next period agree with it? Compute the shares $\hat f(n)$ for $n$ up to $20$, as sums over the recorded values, and draw their sizes.
     2. Do this for two different vowels, or two instruments, at the same pitch. What is the same, and what differs?
-    3. Build the sound again from the sizes only, with directions that you choose by chance. The curve looks quite different. Does it *sound* different? Try it, also with other people, who do not know which is which.
-    4. How fast do the shares fall? What does this say about corners in the curve? A plucked string begins with a corner. Compute its shares, for a string of length $1$ that is lifted at the point $a$, and say which of them are missing, depending on $a$.
+    3. Build the sound again from the sizes only, with directions that you choose by chance. Take opposite directions for $n$ and $-n$, and a real number for $n = 0$, so that the function is real. How does the curve change? Does it *sound* different? Try it, also with other people, who do not know which is which.
+    4. How fast do the shares fall? Does this suggest that the curve has corners? Can twenty shares prove or refute it? A plucked string begins with a corner. Take a string of length $1$ with fixed ends that is lifted to the height $H > 0$ at the point $a$, with $0 < a < 1$, and is straight on both sides. Compute its shares, and say which of them are missing, depending on $a$.
   good:
     - "The recording, the length of the period and the way of computing are described so that somebody else can repeat them."
     - "It is said how large the errors are, for example by taking the next period, too."
@@ -22,10 +22,10 @@
   question: |-
     Take a function on the $N$ hours of a clock, a list $f(0), f(1), \dots, f(N - 1)$ of complex numbers, instead of a function on the circle.
 
-    1. Which waves are there? Show that they are exactly the functions, up to factors, that every shift only multiplies by a number.
+    1. Which waves are there? Show that their multiples are exactly the functions that every shift only multiplies by a number.
     2. Which of the theorems on the circle have a counterpart? Which of them become easier, and which disappear? Write the counterpart of the best approximation, of the return from the shares to the function, and of the sum of squares.
-    3. Sample a function on the circle at the $N$ points $\frac jN$. How do the shares of the list come from the shares of the function? When can one get the function back from the list?
-    4. Let $f$ be a list that is $0$ except at $a$ hours, and let its shares be $0$ except at $b$ frequencies. Try small $N$. How small can $ab$ be? State a guess, and prove as much of it as you can.
+    3. Let $F$ be a continuous function on the circle with $\sum|\hat F(n)| < \infty$, for example a finite sum of waves. Take its values at the $N$ points $\frac jN$. How do the shares of this list come from the shares of $F$? What must one know about $F$ to get it back from the list? And what can go wrong if the sum is not finite?
+    4. Let $f$ be a list that is not $0$ everywhere. Let $a$ be the number of hours at which it is not $0$, and $b$ the number of frequencies at which its shares are not $0$. Try small $N$. How small can $ab$ be? State a guess, and prove as much of it as you can.
   good:
     - "The first part does not assume that the waves are known: it derives them."
     - "In the third part there is an example of two different functions with the same list."
@@ -41,13 +41,13 @@
 
     1. Take $g_n(x) = x^n$ for $n = 0, 1, 2, \dots$ Show that they see every continuous $f$. (Every continuous function on this interval is a uniform limit of polynomials.)
     2. Leave out finitely many of the powers. Do the others still see everything? Leave out all odd powers. And if one takes only the powers $1, 10, 100, 1000, \dots$?
-    3. Do the same with the waves $e^{2\pi inx}$. What happens if one is left out? How do you explain the difference?
+    3. Do the same with the waves $e^{2\pi inx}$, where $n$ runs through all integers, also the negative ones. What happens if one is left out? Answer it for complex functions $f$ and for real ones. How do you explain the difference to the powers?
     4. Find a general principle for one of the questions, or a family that surprises you.
   good:
     - "Each answer is a proof, or an example of a function that is missed, or is clearly marked as a guess."
     - "In the second part the case of finitely many powers is settled completely."
     - "The explanation in the third part uses the word *perpendicular*, or shows why one can do without it."
   note: |-
-    If $f$ is missed by $x^k, x^{k + 1}, \dots$, look at $x^kf(x)$. For the even powers substitute $s = x^2$. The question on $1, 10, 100, \dots$ is hard. The theorem that answers it bears the names of Müntz and Szász.
+    If $f$ is missed by $x^k, x^{k + 1}, \dots$, look at $x^kf(x)$. For the even powers bring $f(\sqrt s)$ near to a polynomial in $s$, and put $s = x^2$. The question on $1, 10, 100, \dots$ is hard. The theorem of Müntz and Szász, in its form for the mean square, gives a function $h \ne 0$ with a finite mean square and $\int_0^1h(x)x^m\,dx = 0$ for $m = 0$ and for $m = 1 + 10^j$, $j = 0, 1, 2, \dots$ You may use this without proof. Then look at $\int_0^xh$, and integrate by parts.
   why: |-
     *A question that one learns to ask.* Before concluding from "all measurements are zero", one must know what the measurements can see.

@@ -75,4 +75,50 @@ private theorem triple (hx : Function.Injective x) (S : Finset (Fin n)) (h : S.c
   · exact pick j k i b c (by ext; simp; tauto)
   exact pick k j i b a (by ext; simp; tauto)
 
+private theorem strip (u v e : ℝ) :
+    Convex ℝ {l : ℝ × ℝ | |v - (l.1*u + l.2)| ≤ e} := by
+  intro l hl m hm a b ha hb hab
+  change |v - (l.1*u + l.2)| ≤ e at hl
+  change |v - (m.1*u + m.2)| ≤ e at hm
+  obtain ⟨hl1,hl2⟩ := abs_le.mp hl
+  obtain ⟨hm1,hm2⟩ := abs_le.mp hm
+  simp only [Set.mem_ofPred_eq,Prod.fst_add, Prod.snd_add,Prod.smul_fst,Prod.smul_snd,smul_eq_mul]
+  rw [abs_le]
+  constructor
+  · linear_combination a * hl1 + b * hm1 + (v+e) * hab
+  · linear_combination a * hl2 + b * hm2 + (e-v) * hab
+
+theorem best_line (h : 3 ≤ n) (hx : Function.Injective x) :
+    ∃ S : Finset (Fin n), S.card = 3 ∧ ∃ e : ℝ,
+      IsLeast {r | fits x y S r} e ∧ IsLeast {r | fits x y univ r} e := by
+  classical
+  let J := {S : Finset (Fin n) // S.card = 3}
+  obtain ⟨A,_,ha⟩ := exists_subset_card_eq
+    (show 3 ≤ (univ : Finset (Fin n)).card by simpa)
+  have : Nonempty J := ⟨⟨A,ha⟩⟩
+  choose err opt using fun S : J => triple x y hx S.val S.property
+  obtain ⟨S,_,maxi⟩ := exists_max_image univ err univ_nonempty
+  refine ⟨S.val,S.property,err S,opt S,?_,?_⟩
+  · let F := fun i => {l : ℝ × ℝ | |y i - (l.1*x i+l.2)| ≤ err S}
+    have meet : (⋂ i ∈ (univ : Finset (Fin n)), F i).Nonempty := by
+      apply Convex.helly_theorem (𝕜 := ℝ) (by simpa using h)
+        (fun i _ => strip (x i) (y i) (err S))
+      intro I _ hI
+      let U : J := ⟨I, by simpa using hI⟩
+      obtain ⟨a,b,fit⟩ := (opt U).1
+      exact ⟨(a,b),Set.mem_iInter₂.mpr fun i hi => (fit i hi).trans (maxi U (mem_univ _))⟩
+    obtain ⟨l,hl⟩ := meet
+    exact ⟨l.1,l.2,Set.mem_iInter₂.mp hl⟩
+  · rintro e ⟨a,b,fit⟩
+    exact (opt S).2 ⟨a,b,fun i _ => fit i (mem_univ _)⟩
+
+theorem certificate (h : 3 ≤ n) (hx : Function.Injective x) :
+    (∃ S : Finset (Fin n), S.card = 3 ∧ ∃ e : ℝ,
+      IsLeast {r | fits x y S r} e ∧ IsLeast {r | fits x y univ r} e) ∧
+    ∀ i j k, x i < x j → x j < x k →
+      IsLeast {e | fits x y {i,j,k} e} (|gap x y i j k| / 2) ∧
+      ∃ a b : ℝ, y i - (a*x i+b) = -gap x y i j k/2 ∧
+        y j - (a*x j+b) = gap x y i j k/2 ∧ y k - (a*x k+b) = -gap x y i j k/2 :=
+  ⟨best_line x y h hx, alternate x y⟩
+
 end Arche.Lessons.Astra.ClaimsHelly1.Line

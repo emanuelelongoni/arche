@@ -70,5 +70,50 @@ theorem problems (f : ℝ → ℝ) (hf : ContinuousOn f (Icc 0 1)) :
       (show c ∈ Ioo (f 1) (f m) by rw [b,e]; exact ⟨l,u⟩)
     exact ⟨x,hx,y,hy,ex,ey⟩
 
+private theorem reciprocal (f : ℝ → ℝ) (hf : ContinuousOn f (Icc 0 1))
+    (endpoints : f 0 = f 1) (n : ℕ) (hn : 0 < n) :
+    ∃ x ∈ Icc (0:ℝ) (1-1/n), f x = f (x+1/n) := by
+  let d : ℝ := 1/n
+  let g (x : ℝ) := f (x+d) - f x
+  have pos : 0 < d := by unfold d; positivity
+  have hg : ContinuousOn g (Icc 0 (1-d)) := by
+    apply ContinuousOn.sub
+    · apply hf.comp (show ContinuousOn (fun x => x+d) (Icc 0 (1-d)) by fun_prop)
+      intro x hx
+      exact ⟨add_nonneg hx.1 pos.le,by dsimp; linarith [hx.2]⟩
+    · exact hf.mono (Icc_subset_Icc le_rfl (by linarith))
+  have nd : (n:ℝ)*d = 1 := by unfold d; field_simp
+  have zero : ∑ i ∈ Finset.range n, g (i*d) = 0 := by
+    have e := Finset.sum_range_sub (fun i : ℕ => f (i*d)) n
+    simpa [g,add_mul,nd,endpoints] using e
+  have mem (i : ℕ) (hi : i ∈ Finset.range n) : (i:ℝ)*d ∈ Icc 0 (1-d) := by
+    have l : (i:ℝ)+1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt (Finset.mem_range.mp hi)
+    exact ⟨by positivity,by nlinarith [mul_le_mul_of_nonneg_right l pos.le]⟩
+  have ne : (Finset.range n).Nonempty := ⟨0,Finset.mem_range.mpr hn⟩
+  have lo : ∃ i ∈ Finset.range n, g (i*d) ≤ 0 := by
+    by_contra! h
+    exact (Finset.sum_pos h ne).ne' zero
+  have hi : ∃ i ∈ Finset.range n, 0 ≤ g (i*d) := by
+    by_contra! h
+    exact (Finset.sum_neg h ne).ne zero
+  obtain ⟨i,a,b⟩ := lo
+  obtain ⟨j,c,e⟩ := hi
+  obtain ⟨x,hx,z⟩ := isPreconnected_Icc.intermediate_value (mem i a) (mem j c) hg
+    (show (0:ℝ) ∈ Icc (g (i*d)) (g (j*d)) from ⟨b,e⟩)
+  exact ⟨x,hx,(sub_eq_zero.mp z).symm⟩
+
+def ramp (x : ℝ) := x - 3 * min (max (x-1/3) 0) (1/3)
+
+theorem chord :
+    (∀ f : ℝ → ℝ, ContinuousOn f (Icc 0 1) → f 0 = f 1 →
+      ∀ n : ℕ, 0 < n → ∃ x ∈ Icc (0:ℝ) (1-1/n), f x = f (x+1/n)) ∧
+    (ContinuousOn ramp (Icc 0 1) ∧ ramp 0 = ramp 1 ∧
+      ∀ x ∈ Icc (0:ℝ) (1/3), ramp x ≠ ramp (x+2/3)) := by
+  refine ⟨reciprocal,by unfold ramp; fun_prop,by norm_num [ramp,min_def,max_def],?_⟩
+  intro x hx
+  obtain ⟨a,b⟩ := hx
+  simp only [ramp,min_def,max_def]
+  split_ifs <;> linarith
+
 end
 end Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Crossings

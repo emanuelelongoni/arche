@@ -113,7 +113,7 @@ theorem sine :
         rw [he, neg_neg]
     · have hc' : ContinuousOn wave (uIcc a b) := by
         rw [uIcc_of_le hab.le]
-        exact (continuousOn_const.div continuousOn_id (fun x hx he => h (he ▸ hx))).sin
+        exact Real.continuous_sin.comp_continuousOn (continuousOn_const.div continuousOn_id (fun x hx he => h (he ▸ hx)))
       simpa only [uIcc_of_le hab.le, mem_image] using intermediate_value_uIcc hc' hc
   · intro ht
     obtain ⟨δ, hd, he⟩ := Metric.continuousAt_iff.mp ht 1 one_pos

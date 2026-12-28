@@ -81,7 +81,7 @@ lemma area_continuous (K : Set Plane) (hK : MeasurableSet K) (hb : Bornology.IsB
     apply tendsto_const_nhds.congr'
     rcases hx.lt_or_gt with h | h
     · filter_upwards [lt_mem_nhds h] with t ht
-      simp [F, Set.indicator, h.le, ht.le]
+      by_cases hk : x ∈ K <;> simp [F, hk, h.le, ht.le]
     · filter_upwards [gt_mem_nhds h] with t ht
       simp [F, h.not_ge, ht.not_ge]
 

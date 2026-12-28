@@ -16,7 +16,7 @@ theorem certificate :
     1/2 - gap 2 1 = 2.5 ∧ IsLeast {m | 2 ≤ m ∧ rising m} 10 ∧
     IsLeast {m : ℕ | 2 ≤ m ∧ ∀ j < m, |gap m j| ≤ |gap m (j+1)|} 4 := by
   refine ⟨fun U => by constructor <;> intro h <;> linarith,
-    by norm_num [gap], ⟨by decide,?_⟩,?_,⟨by decide,?_⟩,?_⟩
+    by norm_num [gap], ⟨⟨by decide,?_⟩,?_⟩,⟨by decide,?_⟩,?_⟩
   · intro j hj
     interval_cases j <;> norm_num [gap]
   · rintro m ⟨hm,h⟩

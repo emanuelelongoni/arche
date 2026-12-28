@@ -1,0 +1,59 @@
+import Mathlib
+
+namespace Arche.Lessons.Astra.ClaimsRank1.Pivot
+noncomputable section
+
+open Matrix Submodule Module Set Filter Topology
+variable {I J K : Type*} [Field K] [Fintype I] [Fintype J]
+
+def strip (A : Matrix I J K) (p : I) (q : J) : Matrix I J K :=
+  Matrix.of fun i j => A i j - A i q * A p j / A p q
+
+theorem drop (A : Matrix I J K) (p : I) (q : J) (h : A p q ≠ 0) :
+    (strip A p q).rank + 1 = A.rank := by
+  let B := strip A p q
+  let S := span K (range A.col)
+  let T := span K (range B.col)
+  let U := K ∙ A.col q
+  have e (j : J) : B.col j = A.col j - (A p j / A p q) • A.col q := by
+    funext i
+    simp [B,strip,Matrix.col]
+    ring
+  have old (j) : A.col j ∈ S := subset_span (mem_range_self _ _)
+  have new (j) : B.col j ∈ T := subset_span (mem_range_self _ _)
+  have le : T ≤ S := by
+    apply span_le.mpr
+    rintro _ ⟨j,rfl⟩
+    rw [e]
+    exact S.sub_mem (old _) (S.smul_mem _ (old _))
+  have zero : T ≤ LinearMap.ker (LinearMap.proj p : (I → K) →ₗ[K] K) := by
+    apply span_le.mpr
+    rintro _ ⟨j,rfl⟩
+    change A p j - A p q * A p j / A p q = 0
+    rw [mul_div_cancel_left₀ _ h,sub_self]
+  have lt : T < S := lt_of_le_not_ge le fun hle => h (zero (hle (old q)))
+  have upper : S ≤ T ⊔ U := by
+    apply span_le.mpr
+    rintro _ ⟨j,rfl⟩
+    have mem := new j
+    rw [e] at mem
+    have val := Submodule.add_mem_sup mem (U.smul_mem (A p j / A p q) (mem_span_singleton_self (A.col q)))
+    rwa [sub_add_cancel] at val
+  have l := finrank_lt_finrank_of_lt lt
+  have u := Submodule.finrank_mono upper
+  have t := finrank_sup_add_finrank_inf_eq T U
+  have c : finrank K U = 1 := finrank_span_singleton (fun eq => h (congrFun eq p))
+  change B.rank + 1 = _
+  rw [← rank_eq_finrank_span_cols,← rank_eq_finrank_span_cols A]
+  change finrank K T + 1 = finrank K S
+  omega
+#check Matrix.rank_zero
+#check Matrix.continuous_iff
+#check continuous_matrix
+#check Matrix.norm_def
+#check Matrix.norm_lt_iff
+#check Matrix.norm_le_iff
+#check Metric.mem_nhds_iff
+
+end
+end Arche.Lessons.Astra.ClaimsRank1.Pivot

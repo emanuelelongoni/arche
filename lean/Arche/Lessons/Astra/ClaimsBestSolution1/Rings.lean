@@ -26,7 +26,9 @@ theorem half :
   refine ⟨ZMod.castHom (show 3 ∣ 12 by decide) _, by decide, ?_⟩
   rintro f ⟨h,hh⟩
   have twelve : (12:R) = 0 := by
-    simpa using congrArg f (show (12:ZMod 12) = 0 by decide)
+    have e := congrArg f (show ((12:ℕ):ZMod 12) = 0 by decide)
+    rw [map_natCast, map_zero] at e
+    simpa using e
   have three : (3:R) = 0 := calc
     (3:R) = 3*(2*h)*(2*h) := by rw [hh, mul_one, mul_one]
     _ = 12*h*h := by noncomm_ring

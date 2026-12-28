@@ -194,6 +194,13 @@ import Arche.Lessons.Astra.ClaimsOneArgument1.Dial
 import Arche.Lessons.Astra.ClaimsOneArgument1.Players
 import Arche.Lessons.Astra.ClaimsOneArgument1.Programs
 import Arche.Lessons.Astra.ClaimsOneArgument1.Safe
+import Arche.Lessons.Astra.ClaimsPolytopes1.Borders
+import Arche.Lessons.Astra.ClaimsPolytopes1.Curves
+import Arche.Lessons.Astra.ClaimsPolytopes1.Glass
+import Arche.Lessons.Astra.ClaimsPolytopes1.Helpers
+import Arche.Lessons.Astra.ClaimsPolytopes1.Regions
+import Arche.Lessons.Astra.ClaimsPolytopes1.SqueezedWalk
+import Arche.Lessons.Astra.ClaimsPolytopes1.Stars
 import Arche.Lessons.Astra.ClaimsPrimesFirst1.Account
 import Arche.Lessons.Astra.ClaimsPrimesFirst1.Beads
 import Arche.Lessons.Astra.ClaimsPrimesFirst1.Bill

@@ -20,8 +20,13 @@ references:
 - grp.permutations.false-cycles-commute
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the hypotheses, and the faulty step is confirmed
-    by a witness.
+  - None from the registry. Each step is tested against the hypotheses, and the faulty step is confirmed by a witness.
   related_uses:
-  - The witness is [[grp.permutations.false-cycles-commute]]. A step that lets two elements commute without
-    a warrant is the flaw to look for in any argument that two conjugate objects are equal; compare [[grp.actions.stabilisers-conjugate]].
+  - The witness is [[grp.permutations.false-cycles-commute]]. A step that lets two elements commute without a warrant
+    is the flaw to look for in any argument that two conjugate objects are equal; compare [[grp.actions.stabilisers-conjugate]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B39.lean
+  declaration: Arche.Lessons.Sol.L3.B39.findFlaw
+  scope: Steps (1), (2), (3) and (5) are proved for all permutations, step (4) is proved for disjoint ones, and
+    the witness shows that step (4) and the claimed statement fail. The judgement about the form of step (6) is
+    not formalised.

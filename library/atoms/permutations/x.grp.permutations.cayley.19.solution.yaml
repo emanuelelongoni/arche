@@ -15,8 +15,8 @@ source:
 solves: x.grp.permutations.cayley.19
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
-  citation: '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image
-    to the other.'
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image to the
+    other.'
 references:
 - grp.permutations.index-n-subgroups
 - grp.permutations.conjugacy-is-cycle-type
@@ -27,9 +27,14 @@ references:
 - tech.transport-structure-along-an-isomorphism
 annotations:
   technique_note:
-  - '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image to
-    the other.'
+  - '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image to the other.'
   related_uses:
-  - '[[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]]; [[grp.actions.transitive-action]],
-    since the regular copy is transitive and the copy fixing three points is not; [[grp.permutations.index-n-subgroups]], where an automorphism
-    of $S_6$ that is not inner exchanges two kinds of subgroup isomorphic to $S_5$.'
+  - '[[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]]; [[grp.actions.transitive-action]], since
+    the regular copy is transitive and the copy fixing three points is not; [[grp.permutations.index-n-subgroups]],
+    where an automorphism of $S_6$ that is not inner exchanges two kinds of subgroup isomorphic to $S_5$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B32.lean
+  declaration: Arche.Lessons.Sol.L3.B32.regularCopies
+  scope: With points 0 to 5 and the stated labelling, T and the image of left translation are copies of S3, the
+    latter fixes no point off the identity and has cycle types 2,2,2 and 3,3, so it is not conjugate to T. Inversion
+    is the transposition of the second and third labels and conjugates the left image onto the right image.

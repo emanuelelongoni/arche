@@ -29,8 +29,8 @@ source:
 solves: x.grp.permutations.cayley.15
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the
-    smallest order where the argument of part (a) has room to fail.'
+  citation: '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the smallest
+    order where the argument of part (a) has room to fail.'
 references:
 - grp.foundations.cayley-table-latin
 - grp.free.rows-closed-test
@@ -38,8 +38,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the smallest
-    order where the argument of part (a) has room to fail.'
+  - '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the smallest order
+    where the argument of part (a) has room to fail.'
   related_uses:
   - '[[grp.foundations.cayley-table-latin]], the related fact that every group table is a Latin square; [[grp.free.rows-closed-test]];
     [[grp.permutations.coherent-table-is-coset]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B32.lean
+  declaration: Arche.Lessons.Sol.L3.B32.latinSquares
+  scope: '(a) is true: the rows of each Latin square of order 4 are coherent and the common transition set is a
+    subgroup, cyclic on a 4-cycle or else V. (b) is false by the given square, whose column condition, permutation
+    (12)(345) of order 6 and incoherence are checked directly rather than through Lagrange. No fixed points and
+    distinct images are proved for every order.'

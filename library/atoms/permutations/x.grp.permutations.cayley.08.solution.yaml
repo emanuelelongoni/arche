@@ -18,8 +18,14 @@ references:
 - grp.permutations.symmetric-group
 annotations:
   technique_note:
-  - None from the registry. The flaw is found by evaluating both sides at a point and tracking which map
-    is applied first.
+  - None from the registry. The flaw is found by evaluating both sides at a point and tracking which map is applied
+    first.
   related_uses:
-  - The right-to-left convention for composing permutations ([[grp.permutations.symmetric-group]]); the
-    same reversal decides whether $g \cdot x = x g^{-1}$ or $x g$ defines a left action ([[grp.actions.action]]).
+  - The right-to-left convention for composing permutations ([[grp.permutations.symmetric-group]]); the same reversal
+    decides whether $g \cdot x = x g^{-1}$ or $x g$ defines a left action ([[grp.actions.action]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B31.lean
+  declaration: Arche.Lessons.Sol.L3.B31.cayley08
+  scope: 'For right multiplication on every group in Type: steps 1 and 2, both readings of the equalities in step
+    3, the reversed product law, failure for every non-commuting pair and explicitly in S3, injectivity by evaluation
+    at the identity, and the repair by inverses giving an isomorphism onto a subgroup.'

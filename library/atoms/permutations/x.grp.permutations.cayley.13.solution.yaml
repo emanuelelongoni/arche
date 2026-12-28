@@ -26,8 +26,13 @@ references:
 - grp.permutations.eg-cayley-conjugation-not-faithful
 annotations:
   technique_note:
-  - None from the registry. The count is the order of $G/Z(G)$ by the first isomorphism theorem, with
-    the centres found by direct computation.
+  - None from the registry. The count is the order of $G/Z(G)$ by the first isomorphism theorem, with the centres
+    found by direct computation.
   related_uses:
   - '[[grp.homs.inner-automorphisms]], where the image is named $\mathrm{Inn}(G)$; [[grp.actions.class-equation]],
     which studies the orbits of this action; [[grp.cosets.quotient-by-centre-cyclic]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B32.lean
+  declaration: Arche.Lessons.Sol.L3.B32.conjugationCounts
+  scope: For every group the kernel of g -> c(g) is the centre and the number of distinct c(g) equals the order
+    of G/Z(G). For S3, D4, Q8, V4, C6 the numbers are 6, 4, 4, 1, 1, and the centres of S3, D4 and Q8 are computed.

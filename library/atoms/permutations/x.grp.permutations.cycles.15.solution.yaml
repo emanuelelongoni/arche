@@ -17,11 +17,11 @@ source:
 solves: x.grp.permutations.cycles.15
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and
-    [[tech.count-two-ways]] (the number of cosets is both the index and the number of subsets).'
+  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
+    (the number of cosets is both the index and the number of subsets).'
 - atom: tech.fibres-are-cosets
-  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and
-    [[tech.count-two-ways]] (the number of cosets is both the index and the number of subsets).'
+  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
+    (the number of cosets is both the index and the number of subsets).'
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.coset
@@ -38,6 +38,12 @@ annotations:
   - '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
     (the number of cosets is both the index and the number of subsets).'
   related_uses:
-  - The index computed here is the size of an orbit, by [[grp.actions.orbit-stabiliser-index]]. Subgroups of
-    small index in $S_n$, of which $H_A$ for $k = 1$ is the first example, are the subject of [[grp.permutations.small-index-in-sn]]
+  - The index computed here is the size of an orbit, by [[grp.actions.orbit-stabiliser-index]]. Subgroups of small
+    index in $S_n$, of which $H_A$ for $k = 1$ is the first example, are the subject of [[grp.permutations.small-index-in-sn]]
     and [[grp.permutations.index-n-subgroups]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B40.lean
+  declaration: Arche.Lessons.Sol.L3.B40.cycles15
+  scope: 'All of (a), (b) and (c) for every n, k with 1 <= k <= n and every k-element subset: both subgroups and
+    their orders, the coset criteria, surjectivity onto the k-subsets and onto the injections of A, both indices
+    and the index n when k is 1. The restriction argument is replaced by a stabiliser count.'

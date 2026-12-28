@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Look for a matrix'
+  ask: 'Why is the sum of the tenth powers of the solutions of $t^3 = t + 1$ a whole number?'
+  say: 'The solutions are the eigenvalues of a matrix $A$ of whole numbers. They are different, so $A^{10}$ is diagonal in a suitable basis, with the tenth powers on the diagonal. The trace does not depend on the basis, and in the old basis it is a whole number.'
+- part: 'A point, a line, a plane'
+  ask: 'What does it say about an operator $T$ that its matrix is upper triangular? What happens if one puts $T$ into its own characteristic polynomial?'
+  say: '$T$ keeps the span $W_k$ of the first $k$ basis vectors, for every $k$. If $d_k$ is the entry number $k$ on the diagonal, then $T - d_k$ sends $W_k$ into $W_{k-1}$. So the product of all $T - d_k$ sends every vector down to $0$, and this product is $\chi_T(T)$.'
+- part: 'One step at a time'
+  ask: 'When is there a basis in which the matrix of an operator is upper triangular, and how does one find it? The dimension is finite.'
+  say: 'Exactly if the characteristic polynomial is a product of factors $t - \lambda$ over the field. Take an eigenvector $v_1$. Then take an eigenvector in the quotient by its line, and so on. In the quotient the polynomial has lost one factor, so there is a root again until the quotient is $0$.'
+- part: 'Powers without roots'
+  ask: 'Why is $\operatorname{tr}(A^k)$ the sum of the $k$-th powers of the eigenvalues, also if there is no basis of eigenvectors?'
+  say: 'Let $\chi_A$ be a product of factors $t - \lambda_i$ over the field. Then $A$ can be brought to an upper triangle with the $\lambda_i$ on the diagonal. In a power of a triangle the powers of the diagonal entries stand on the diagonal. The trace does not depend on the basis.'

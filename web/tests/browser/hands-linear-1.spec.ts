@@ -344,3 +344,24 @@ test("a list, a vector and what it reaches, and two columns", async ({ page }) =
   await step(page, both, "The whole number m", ["ArrowRight"]);
   await expect(both).toContainText("Divided by 6, the number 21 leaves the remainder 3.");
 });
+
+test("ranks of powers, a product read by rows and by columns, sums of powers", async ({ page }) => {
+  await open(page, "dev.lin.rank.products.falling-ranks");
+  const ranks = plates(page, "Rank of A to the power 3");
+  await expect(ranks).toContainText("No matrix has these ranks.");
+  await step(page, ranks, "Rank of A to the power 3", ["ArrowRight"]);
+  await expect(ranks).toContainText("There is such a matrix.");
+  await step(page, ranks, "Rank of I, the number of rows", Array(3).fill("ArrowLeft"));
+  await expect(ranks).toContainText("The first step loses nothing");
+  await open(page, "dev.lin.rank.rows.thousand-rows");
+  const width = plates(page, "B, row 1, column 1");
+  await width.getByRole("button", { name: "column 3" }).click();
+  await expect(width).toContainText("made of the columns of B");
+  await width.getByRole("button", { name: "wider than needed" }).click();
+  await expect(width).toContainText("But the rank is only 1");
+  await open(page, "dev.lin.invariant.flag.point-line-plane");
+  const sums = plates(page, "The exponent");
+  await expect(sums).toContainText("The sum is 17.");
+  await sums.getByRole("button", { name: "two are equal" }).click();
+  await expect(sums).toContainText("no basis of eigenvectors");
+});

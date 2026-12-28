@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-triangles-can-reached" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.flag.point-line-plane/checks/
 mathematics: dev.lin.invariant.flag.point-line-plane/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -116,6 +118,8 @@ and $s_{10} = 17$.
 :::
 
 ::drills powers
+
+::live lin-invariant/own-sums
 
 :::write whole-proof proof | From roots to a triangle
 Let $T$ be an operator on a vector space $V$ of finite dimension $n$ over a field $K$. Prove without looking back:

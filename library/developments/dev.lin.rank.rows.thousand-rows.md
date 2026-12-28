@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-row-rank-column-rank" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.rows.thousand-rows/checks/
 mathematics: dev.lin.rank.rows.thousand-rows/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: no
 assumes: []
 ---
 
@@ -65,6 +67,8 @@ Its entry at $j$ is $\sum_l b_{il}c_{lj}$. So [the row $i$ of $BC$][^rows] is th
   The shaded row of the table is made from the shaded row of $B$ and all of $C$.
 
 If $A$ has rank $r$, we can choose the product with width $r$. Then $C$ has $r$ rows. So all rows of $A$ are combinations of $r$ rows. That is the whole idea: *a product is a statement about columns and a statement about rows at the same time.*
+
+::live lin-rank/own-width
 
 :::atom lin.rank.row-is-column | Row rank equals column rank
 Let $A$ be an $m$ by $n$ matrix over a field $K$. The *column rank* of $A$ is the dimension of the subspace of $K^m$ spanned by its $n$ columns. This is the rank of $A$. The *row rank* is the dimension of the subspace of $K^n$ spanned by its $m$ rows. The two numbers are equal.

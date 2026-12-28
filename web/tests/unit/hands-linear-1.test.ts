@@ -15,6 +15,8 @@ import { area, curve, hidden, places, weights } from "../../components/study/han
 import { MAPS, diagonal, square, tableIn } from "../../components/study/hands/lin-bases/tables.ts";
 import { CORNERS, groups, inner, plane, type V3 as W3 } from "../../components/study/hands/lin-spaces/cube.ts";
 import { add, many, rankOf, swap, turned } from "../../components/study/hands/lin-rank/coins.ts";
+import { chains, drops, grows, matrix, pulled } from "../../components/study/hands/lin-rank/chains.ts";
+import { different, pair, solutions, sums } from "../../components/study/hands/lin-invariant/sums.ts";
 import { det, good as nonzero, part, size } from "../../components/study/hands/lin-rank/minors.ts";
 import { fill } from "../../components/study/hands/lin-systems/margins.ts";
 import { ORDERS, lu, minors } from "../../components/study/hands/lin-pivot/lu.ts";
@@ -554,5 +556,50 @@ test("lists with the rule 5 and −6", () => {
       assert.ok(n === three * 3 ** m + two * 2 ** m);
     });
     assert.equal(l[0] * l[2] !== l[1] * l[1], !!three && !!two);
+  }
+});
+
+test("the ranks of the powers: the lists that occur are those whose drops never grow", () => {
+  const F = FF(2);
+  const ranks = (a: number[][], m: number) => {
+    const l = [a.length];
+    for (let x = a; l.length <= m; x = times(F, x, a)) l.push(rank(F, x));
+    return l;
+  };
+  // Every list that a matrix with three rows over two elements has, against every list without a growing drop.
+  const seen = new Set(all(9, [0, 1]).map((v) => ranks([v.slice(0, 3), v.slice(3, 6), v.slice(6)], 4).join()));
+  const falling = (n: number) => all(4, upTo(n + 1)).map((l) => [n, ...l]).filter((l) => drops(l).every((d) => d >= 0));
+  assert.deepEqual([...seen].sort(), falling(3).filter((l) => grows(l) < 0).map((l) => l.join()).sort());
+  for (const n of [1, 2, 3, 4, 5, 6])
+    for (const l of falling(n)) {
+      assert.deepEqual(pulled(l, 2, l[2]), l);
+      for (const k of upTo(5)) assert.ok(drops(pulled(l, k, 1)).every((d) => d >= 0));
+      if (grows(l) >= 0) continue;
+      const { lengths, kept } = chains(l);
+      assert.equal(lengths.reduce((s, x) => s + x, kept), n);
+      assert.deepEqual(ranks(matrix(l), 4), l);
+    }
+});
+
+test("sums of powers of the three solutions, and when two of them are equal", () => {
+  for (const [a, b, c] of all(3, upTo(7).map((i) => i - 3))) {
+    const A = [[0, 0, c], [1, 0, b], [0, 1, a]].map((r) => r.map((x) => q(x)));
+    const s = sums(a, b, c, 8);
+    const { x, m, d } = solutions(a, b, c);
+    let P = A;
+    for (let k = 1; k <= 8; k++, P = times(QQ, P, A)) {
+      assert.equal(num(P[0][0]) + num(P[1][1]) + num(P[2][2]), s[k]);
+      assert.ok(Math.abs(x ** k + pair(m, d, k) - s[k]) < 1e-6 * (1 + Math.abs(s[k])));
+    }
+    // Equal solutions are whole. Then the eigenspaces, counted together, are too small.
+    const whole = upTo(41).map((i) => i - 20).filter((t) => t ** 3 === a * t * t + b * t + c);
+    const n = different(a, b, c);
+    if (n === 3) {
+      assert.ok(Math.abs(d) > 1e-6 && Math.abs((x - m) ** 2 - d) > 1e-6);
+      continue;
+    }
+    assert.equal(whole.length, n);
+    const own = whole.map((t) => kernel(QQ, A.map((r, i) => r.map((v, j) => (i === j ? q(v[0] - t) : v)))).length);
+    assert.ok(own.reduce((u, v) => u + v, 0) < 3);
   }
 });

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-rank-behave-under-sums" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.products.falling-ranks/checks/
 mathematics: dev.lin.rank.products.falling-ranks/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -62,6 +64,8 @@ If two neighbours are equal, the drop is $0$, and all later drops are $0$ too. S
 :::
 
 ::drills powers
+
+::live lin-rank/own-ranks
 
 ## Two factors
 

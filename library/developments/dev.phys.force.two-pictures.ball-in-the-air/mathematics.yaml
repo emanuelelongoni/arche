@@ -3,52 +3,68 @@
   place: '"What the law leaves open"'
   claim: For g real the solutions of x'' = -g on the line are exactly x₀ + v₀t - gt²/2.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Throws.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Throws.allThrows
+    scope: "Exact equivalence on the whole line for twice differentiable solutions, with some real constants. That these are the place and the velocity at the beginning is the auxiliary lemma ballData."
 - id: m2
   place: '"A point in a plane", the note on crossing paths'
   claim: For x'' = t the solution with x(1) = x'(1) = 0 is positive just after the time 1, and has x'' > 0 there, and the solution with x(-1) = x'(-1) =
     0 is negative just after the time -1.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Throws.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Throws.crossing
+    scope: "Unique global solution starting at rest at zero at any chosen time. Proves positive position and acceleration after 1, and negative position on (−1,2) from the start at −1."
 - id: m3
   place: '"A point in a plane", the box'
   claim: Let m > 0 and let F be a locally Lipschitz function on the line. Then for all t₀, x₀, v₀ there is an open interval around t₀ and on it exactly
     one solution of m x'' = F(x) with x(t₀) = x₀ and x'(t₀) = v₀. Two solutions on open intervals that have the same place and velocity at one common time
     agree on the whole intersection of the intervals.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Local.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Local.certificate
+    scope: "Local existence and uniqueness on an open interval for locally Lipschitz force and positive mass. Agreement of position and velocity throughout the intersection of solution intervals."
 - id: m4
   place: '"Are two pictures enough?", the ball'
   claim: For all x₁, x₂ and T > 0 there is exactly one v₀ with x₁ + v₀T - gT²/2 = x₂.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Throws.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Throws.twoPhotos
+    scope: "Existence and uniqueness of the initial velocity for any two heights, any real g and positive separation in time."
 - id: m5
   place: '"Are two pictures enough?", the spring'
   claim: Let ω, T > 0. If sin ωT ≠ 0, then for all x₁, x₂ there is exactly one solution of x'' = -ω²x on the line with x(0) = x₁ and x(T) = x₂. If sin ωT
     = 0, there is none unless x₂ = x₁ cos ωT, and then every velocity x'(0) gives one. For 0 < T < π/ω the first case holds.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Spring.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Spring.certificate
+    scope: "All endpoint cases and the short-time range for solutions on the real line. Includes uniqueness for every prescribed velocity in the compatible resonant case."
 - id: m6
   place: '"What if the law is too steep?"'
   claim: Both x = 0 and x = t⁴ satisfy x'' = 12√|x| on the line, with x(0) = x'(0) = 0. For every s the function that is 0 for t ≤ s and (t - s)⁴ for t
     ≥ s is a solution too. There is no K with 12√h ≤ K h for all h in (0, 1).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Delay.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Delay.certificate
+    scope: "Checks both initial states, both derivatives at every waiting-time join, all real delays and failure of the Lipschitz bound."
 - id: m7
   place: Problem "The film runs backwards"
   claim: If m x'' = F(x) - k x' and y(t) = x(-t), then m y'' = F(y) + k y'.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Film.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Film.certificate
+    scope: "Time reversal and both derivative conditions on the full real line for arbitrary real m and k and any position force."
 - id: m8
   place: Problem "Two throws, one meeting"
   claim: For x₀, g real and v ≠ w the functions x₀ + vt - gt²/2 and x₀ + wt - gt²/2 agree only at t = 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir1/Throws.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir1.Throws.oneMeeting
+    scope: "For every real time, distinct initial velocities with the same initial position and gravity give equal heights exactly at zero."

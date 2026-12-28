@@ -24,8 +24,10 @@ piles:
     explanation: The gap is $16$ at the beginning, $8$ after two hours, $4$ after four and $2$ after six. The temperature
       is $2$ plus the gap. It never gets quite as cold as outside.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Weights.gap
+      scope: "From the ODE and two-hour halving time derives 10, 6 and 4 degrees at two, four and six hours and a strict lower bound of 2 at every finite nonnegative time."
   - id: dev.ana.rates.memory.cellar-in-october/weight-of-the-start
     marks: {purpose: weights-of-the-past, capability: apply, about: [ana.rates.memory], needs: [], world: three days, load: 2,
       belief: All days weigh the same.}
@@ -44,8 +46,10 @@ piles:
       for all that was there before it has been halved. The day before weighs half of that, $25$ percent. With the first
       day, $12.5$ percent, this makes $100$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Weights.threeDays
+      scope: "Evaluates the weight of the beginning and the integral of the weights of the last three days, for the halving time that is given. That the state is this weighted sum is taken from the certificate of ana.rates.memory and is not restated here."
   - id: dev.ana.rates.memory.cellar-in-october/bounds-without-integral
     marks: {purpose: bounds-from-weights, capability: apply, about: [ana.rates.memory], needs: [], world: room, load: 2,
       belief: In the long run the room has the mean of the two extreme temperatures.}
@@ -65,8 +69,10 @@ piles:
       between $5$ and $25$. It need not come near the middle: if it is always $5$ degrees outside, it approaches $5$. And
       while it is warmer outside than inside, $x'' > 0$, so it does not get colder.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Bounds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Bounds.certificate
+      scope: "Strict room temperature bounds and positive derivative when warmer outside, with the constant 5 degree exterior solution as a counterexample to both remaining options."
 - name: lag
   title: Late and smaller
   show: 3
@@ -88,8 +94,10 @@ piles:
     - 50
     explanation: $60°$ is a sixth of a full turn, so $4$ hours. The height is $\cos60° = \frac12$ of the height outside.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Lag.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Lag.height_from_delay
+      scope: "For the limiting sinusoid the 60 degree phase and 24 hour period give four hours and 50 percent. Includes the ODE and convergence."
   - id: dev.ana.rates.memory.cellar-in-october/possible-delays
     marks: {purpose: less-than-a-quarter, capability: recognise, about: [ana.rates.lag], needs: [], world: year, load: 2,
       belief: A slow enough thing can be late by half a year.}
@@ -108,8 +116,10 @@ piles:
     explanation: The delay is less than a quarter of the period, so less than three months, and every positive delay below
       that occurs for some $a$. Exactly three months would need $a = 0$, and then the thing does not follow at all.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Lag.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Lag.possible_delays
+      scope: "The exact range is (0,3) months, including the two listed possibilities and excluding both other choices, for any week length strictly between zero and one third of a month."
   - id: dev.ana.rates.memory.cellar-in-october/slower-thing
     marks: {purpose: one-angle-delay-height, capability: explain, about: [ana.rates.lag], needs: [], world: two things,
       load: 1, belief: What follows more closely in time must lose more height.}
@@ -125,5 +135,7 @@ piles:
     explanation: $\tan\delta = \frac\omega a$, so a larger $a$ gives a smaller angle. A smaller angle means a shorter delay
       and a larger height $\cos\delta$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Lag.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Lag.slower_thing
+      scope: "For every positive frequency the larger positive rate gives less delay and greater height, with convergence to each steady wave."

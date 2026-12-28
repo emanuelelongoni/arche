@@ -5,51 +5,67 @@
     μ₀ times the current plus ε₀μ₀ times the rate of the flux of E is the same number for both pieces, each with the direction that belongs to the common
     edge.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Flux.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Flux.certificate
+    scope: "With outward totals written as differences of the measurements oriented by the common loop, differentiating the flux balance gives equality of the two corrected currents."
 - id: m2
   place: '"Two thin loops"'
   claim: Let e(x, t), b(x, t) have continuous first derivatives, E = (0, e, 0), B = (0, 0, b). Then div E = div B = 0, curl E = (0, 0, ∂e/∂x), curl B =
     (0, -∂b/∂x, 0). So the third and the fourth law without currents say ∂e/∂x = -∂b/∂t and -∂b/∂x = ε₀μ₀ ∂e/∂t.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Plane.fields
+    scope: "Both divergences and curls and the equivalence of each current-free field law with its scalar equation at every point of C1 regularity."
 - id: m3
   place: The pause on the shape that travels, and the proof "The speed in the laws"
   claim: Let c, v > 0, let h, k be continuously differentiable functions on the line that are 0 outside of a bounded interval, h not 0 everywhere, and let
     e = h(x - vt), b = k(x - vt) satisfy ∂e/∂x = -∂b/∂t and ∂b/∂x = -(1/c²)∂e/∂t. Then v = c and k = h/c.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Travel.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Travel.m3
+    scope: "The two travelling-wave equations determine the positive speed and the magnetic profile for bounded-support profiles with nonzero electric profile."
 - id: m4
   place: The proof "The speed in the laws"
   claim: If e and b have continuous second derivatives and satisfy ∂e/∂x = -∂b/∂t and ∂b/∂x = -(1/c²)∂e/∂t with c > 0, both satisfy f_tt = c² f_xx.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Plane.wave
+    scope: "Local wave equations for both fields using the two first-order laws on a neighbourhood and symmetry of the second derivative."
 - id: m5
   place: The pause without the added term
   claim: If h' = v k' and k' = 0 for differentiable functions on the line that are 0 far away, then h = k = 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Travel.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Travel.m5
+    scope: "Without the added term both differentiable profiles vanish identically."
 - id: m6
   place: The pause on the tables
   claim: 1/√(8.854·10⁻¹² · 1.2566·10⁻⁶) lies between 2.997·10⁸ and 2.999·10⁸.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Light.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Light.speed
+    scope: "Exact strict bounds on the reciprocal square root of the stated product."
 - id: m7
   place: Problem "To and fro"
   claim: sin(k(x - ct)) + sin(k(x + ct)) = 2 sin(kx) cos(kct) and sin(k(x - ct)) - sin(k(x + ct)) = -2 cos(kx) sin(kct). For k, c > 0 the first sum is 0
     for all t exactly if kx is a multiple of π.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Light.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Light.standing
+    scope: "Sum and difference identities and the equivalence for a node at every time, valid for arbitrary real k and c."
 - id: m8
   place: Problem "No charge gets lost"
   claim: If E, B have continuous second derivatives, ϱ and j continuous first ones, div E = ϱ/ε₀ and curl B = μ₀ j + ε₀μ₀ ∂E/∂t with ε₀, μ₀ > 0, then ∂ϱ/∂t
     + div j = 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements1/Charge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Charge.certificate
+    scope: "Pointwise continuity equation on any open spacetime region, by differentiating the two stated laws."

@@ -3,50 +3,65 @@
   place: '"The Sun moves too"'
   claim: If r = x₁ - x₂ and c is the centre of mass, then x₁ - c = m₂r/(m₁ + m₂) and x₂ - c = -m₁r/(m₁ + m₂).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Momentum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Momentum.positions
+    scope: "Both displacement identities over any real vector space with nonzero total mass"
 - id: m2
   place: The correction to the period
-  claim: Let γ, m₁, m₂, a > 0. A circular motion r of radius a with r'' = -γ(m₁ + m₂) r/|r|³ has the period T with T² = 4π²a³/(γ(m₁ + m₂)). For m₂ = m₁/1047
-    the quotient of T and the period for m₂ = 0 lies between 1 - 1/2090 and 1 - 1/2100.
+  claim: Let γ, m₁, m₂, a > 0. A circular motion r of radius a with r'' = -γ(m₁ + m₂) r/|r|³ repeats after the time T > 0 with T² = 4π²a³/(γ(m₁ + m₂)). For m₂ = m₁/1047 the quotient of T and of this number for m₂ = 0, with the same a and m₁, lies between 1 - 1/2090 and 1 - 1/2100.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Oscillation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Oscillation.orbit
+    scope: "For every solution of constant radius a on the whole line, the positive number T with T² = 4π²a³/(γ(m₁ + m₂)) is a period, without asserting that it is the least one. Strict bounds for the quotient of this number and the one for m₂ = 0, with the same a and m₁."
 - id: m3
   place: '"The rocket", one piece'
   claim: If m v = (m - q)(v + d) + q(v + d - u) and m ≠ 0, then d = u q/m.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Momentum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Momentum.ejection
+    scope: "The velocity gain from conservation of momentum for a single ejection"
 - id: m4
   place: '"The more pieces, the better"'
   claim: Let 0 < f < 1 and u > 0, and let a rocket of mass 1 throw out n equal pieces of mass f/n one after the other. The gain is u times the sum of (f/n)/(1
     - kf/n) for k = 0, …, n - 1. It increases strictly with n and tends to -u log(1 - f). For f = 1/2 it is u/2 for n = 1 and 7u/12 for n = 2.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Pieces.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Pieces.certificate
+    scope: "Gain from each momentum balance, strict increase for successive counts, the logarithmic limit and both half-fuel examples"
 - id: m5
   place: '"Why one throws rockets away"'
   claim: log(100/12) lies between 2.11 and 2.13, log 25 between 3.21 and 3.22, and log 25 > (3/2) log(100/12).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Bounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Bounds.stages
+    scope: "All four strict logarithm bounds and the comparison of the two gains by exponential series estimates"
 - id: m6
   place: Problem "Who gets the apple?"
   claim: Two bodies of 50 and 70 kilograms, at rest at the places 0 and 6 at the time 0, with no force from outside, meet only at 3.5. If the first is at
     x > 0, the second is at 6 - 5x/7.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Momentum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Momentum.apple
+    scope: "From zero net force and initial rest on every closed time interval, the meeting position and the full relation between positions"
 - id: m7
   place: Problem "There and back"
   claim: If u log(1/p) = 4u with u, p > 0, then p = e^(-4), and this lies between 1/55 and 1/54.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Bounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Bounds.trip
+    scope: "The mass fraction from the log equation and both strict rational bounds"
 - id: m8
   place: Problem "Two balls and a spring"
-  claim: For m₁, m₂, k > 0 the solutions of μs'' = -ks with μ = m₁m₂/(m₁ + m₂) have the period 2π√(μ/k), and μ < m₁.
+  claim: For m₁, m₂, k > 0 the solutions of μs'' = -ks with μ = m₁m₂/(m₁ + m₂) all repeat after the time 2π√(μ/k), and μ < m₁.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1/Oscillation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Oscillation.spring
+    scope: "Reduced mass inequality and a period for all real spring solutions, without asserting minimality"

@@ -4,44 +4,58 @@
   claim: For a > 0 the solutions of u' = -a u are u(t) = u(0) e^(-at), and u(t + h) = u(t)/2 for h = log 2/a. After ten halvings the factor is less than
     1/1000.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/Cooling.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.Cooling.halves
+    scope: "Both directions on any interval containing the origin with within-interval derivatives, repeated halving and the exact ten-half-life bound."
 - id: m2
   place: '"If the surroundings change", the paragraph on a(t)'
   claim: Let a and b be continuous on an interval and A a function with A' = a. For two solutions x, y of x' = a(t)(b(t) - x) the function e^(A(t)) (x(t)
     - y(t)) is constant.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/Cooling.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.Cooling.gap
+    scope: "Any interval, arbitrary primitive. Constancy by the derivative of the weighted difference without needing separate continuity of the coefficients."
 - id: m3
   place: '"A year that comes and goes"'
   claim: Let a, ω > 0. For the angle δ in (0, π/2) with tan δ = ω/a one has cos δ = a/√(a² + ω²), and x = cos δ cos(ωt - δ) satisfies x' = a (cos ωt - x).
     Moreover δ/ω < π/(2ω) and δ/ω < 1/a.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/Phase.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.Phase.m3
+    scope: "Amplitude, equation at every time and strict bounds for the delay. Angle existence and uniqueness proved separately."
 - id: m4
   place: The cellar on 29 September
   claim: With ω = 2π/365 and δ = 75° the number a = ω/tan δ lies between 0.0046 and 0.0047, log 2/a between 149 and 151, cos δ between 0.258 and 0.259,
     and e^(-30a) between 0.86 and 0.88.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/September.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.September.certificate
+    scope: "All four strict numerical bounds with the given angle exactly 75 degrees and the 365-day angular frequency."
 - id: m5
   place: Problem "Two doors"
   claim: For x' = a(b - x) with a > 0 and b = 0 a value of 20 becomes 10 after the time log 2/a, and 20/√2 after half this time.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/Cooling.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.Cooling.frost
+    scope: "Initial value 20 with outside temperature zero, evaluated at a full and half halving time."
 - id: m6
   place: Problem "What a wall lets through"
   claim: With a = 0.0046, ω = 2π, δ in (0, π/2) and tan δ = ω/a one has 1/1370 < cos δ < 1/1360, and 12 cos δ < 1/100.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/Phase.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.Phase.m6
+    scope: "The three daily frequency bounds at the specified rounded coefficient 0.0046."
 - id: m7
   place: Problem "Read the past from the present"
   claim: If a ≠ 0 and x' = a(b - x), then b = x + x'/a.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober1/Cooling.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober1.Cooling.recover
+    scope: "Recover the outside value from the actual derivative at each time with nonzero coefficient."

@@ -114,7 +114,7 @@ When does the pull grow on the way down? Compare the density $\varrho(r)$ at you
 +++
 $M'(r) = 4\pi r^2\varrho(r)$, so
 $$g'(r) = 4\pi G\,\varrho(r) - \frac{2\,G\,M(r)}{r^3} = 4\pi G\left(\varrho(r) - \tfrac23\,\bar\varrho(r)\right) ,$$
-since $M(r) = \frac{4\pi}3r^3\bar\varrho(r)$. Going down, the pull grows exactly where $g'(r) < 0$, that is, where the density is less than two thirds of the mean density of all that lies deeper.
+since $M(r) = \frac{4\pi}3r^3\bar\varrho(r)$. Going down, the pull grows where $g'(r) < 0$, that is, where the density is less than two thirds of the mean density of all that lies deeper. It gets weaker where the density is more than that.
 :::
 
 The mean density of the Earth is about $5.51$ grams in a cubic centimetre, and two thirds of it are $3.67$. The rocks of the crust have between $2.6$ and $2.9$. So in a mine through such rock the pull [grows with the depth][^depth]. It is not enough that the Earth is denser inside than outside. It must be so by enough.
@@ -149,7 +149,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Counting gives one sum. Only the symmetry tells how it is spread.
 - A body of even shells pulls everything outside as if its mass were at the centre.
 - In an even hollow ball there is no pull anywhere, neither at the centre nor beside the wall.
-- On the way down the pull grows exactly where the rock is lighter than two thirds of the mean density below.
+- On the way down the pull grows where the rock is lighter than two thirds of the mean density below, and gets weaker where it is heavier.
 :::
 
 ## Problems

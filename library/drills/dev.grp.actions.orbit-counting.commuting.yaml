@@ -213,8 +213,8 @@ piles:
     question: Are there, up to isomorphism, only finitely many finite groups in which two elements, chosen at random, independently
       and each with the same chance, commute with probability $\frac12$?
     answer: false
-    explanation: Among the permutations of $1, 2, 3$ the chance is $\frac12$. Now take the pairs $(g, a)$ with such a permutation
-      $g$ and a residue $a$ modulo $n$, and multiply them entry by entry. Two pairs commute exactly when their first entries
+    explanation: Among the permutations of $1, 2, 3$ the chance is $\frac12$. Now let $n \ge 1$, and take the pairs $(g, a)$ with such a permutation $g$ and a residue $a$ modulo $n$, with $(g, a)(h, b)
+      = (gh, a + b)$, where the residues are added. Two pairs commute exactly when their first entries
       do. So the chance is again $\frac12$, and the group has $6n$ elements. The number of classes grows along with the
       order.
     lean:

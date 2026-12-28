@@ -16,7 +16,7 @@ theorem double_angle :
   have formula (x : ℝ) (hx : x ≠ 0) :
       deriv f x ≠ 0 ∧ step x = 1/2 * (x - 1/x) := by
     have d : HasDerivAt f (2*x) x := by
-      simpa using (((hasDerivAt_id' x).pow 2).add_const (1:ℝ))
+      simpa [f] using (((hasDerivAt_id' x).pow 2).add_const (1:ℝ))
     unfold step
     rw [d.deriv]
     refine ⟨by positivity, ?_⟩
@@ -31,7 +31,6 @@ theorem double_angle :
   constructor
   · exact mul_ne_zero (mul_ne_zero (by norm_num) hs) h
   · field_simp
-    nlinarith [sin_sq_add_cos_sq θ]
 
 end
 end Arche.Lessons.Astra.ClaimsContraction1.Newton

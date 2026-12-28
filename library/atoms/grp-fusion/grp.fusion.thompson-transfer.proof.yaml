@@ -1,0 +1,77 @@
+id: grp.fusion.thompson-transfer.proof
+kind: proof
+cluster: grp-fusion
+status: draft
+title: An odd number of transpositions
+gist: The involution moves all cosets of $M$, in pairs, and the number of the pairs is odd.
+body: |-
+  *The idea*
+
+  A subgroup of index $2$ is the kernel of a homomorphism onto a group with two elements. The sign of a permutation is such a homomorphism. So let $G$ permute something in such a way that $t$ is an odd permutation.
+
+  *The argument*
+
+  *Step 1.* The element $t$ moves every coset in $G/M$. Let $G$ act on the set $G/M$ of the left cosets by left multiplication. If $tgM=gM$, then $g^{-1}tg\in M$. This was excluded.
+
+  *Step 2.* The element $t$ is an odd permutation of $G/M$. Since $t^2=1$ and $t$ has no fixed point, it is a product of $\frac12[G:M]$ disjoint transpositions. We have $[G:M]=2\,[G:S]$, and $[G:S]$ is odd because $S$ is a Sylow $2$-subgroup.
+
+  *Step 3.* The theorem holds. The action is a homomorphism from $G$ to the group of the permutations of $G/M$. Compose it with the sign, which is a homomorphism by [[grp.permutations.sign]]. The result is a homomorphism $G\to\{1,-1\}$ with the value $-1$ at $t$. Its kernel is normal, has index $2$ and does not contain $t$.
+
+  For the last sentence of the statement, let $G$ be simple and not abelian. A normal subgroup of index $2$ is proper, so it is $1$, and $G$ would have only two elements. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: grp.fusion.thompson-transfer
+techniques:
+- atom: tech.act-on-cosets
+  citation: The subgroup is $M$, and what is used of the action is the sign of one element.
+  distance: 2
+  span:
+  - s1
+  - s3
+- atom: tech.track-a-parity-invariant
+  citation: The sign of the permutation of the cosets gives the homomorphism onto two elements.
+  distance: 2
+  span:
+  - s2
+  - s3
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: A group acts on the cosets of a subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No fixed coset
+  output: The element $t$ has no fixed point in $G/M$.
+- id: s2
+  title: An odd permutation
+  output: The element $t$ is a product of $[G:S]$ disjoint transpositions, and this number is odd.
+  after:
+  - s1
+- id: s3
+  title: Take the sign
+  output: The even permutations give a normal subgroup of index $2$ that does not contain $t$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $S$ is a Sylow $2$-subgroup of $G$
+  used_in:
+  - s2
+- hypothesis: $M$ has index $2$ in $S$
+  used_in:
+  - s2
+- hypothesis: $t$ is an involution
+  used_in:
+  - s2
+- hypothesis: no conjugate of $t$ lies in $M$
+  used_in:
+  - s1

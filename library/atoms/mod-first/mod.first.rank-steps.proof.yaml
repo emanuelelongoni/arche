@@ -1,0 +1,115 @@
+id: mod.first.rank-steps.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: Count the diagonal modulo m minus one
+gist: For the maps in this ring the ones on the diagonal can be counted modulo $m-1$, and this count behaves like
+  a trace.
+body: |-
+  *The idea*
+
+  If a ring $R$ has a basis with $n$ elements, there are $a_i,b_i\in R$ with $\sum_ia_ib_i=1$ and $b_ia_i=1$ for all $i$. An additive map $\tau$ on $R$ with $\tau(ab)=\tau(ba)$ would give $\tau(1)=n\,\tau(1)$. For matrices the sum of the diagonal has this property. A map $V\to V$ has an infinite diagonal. But the maps in $R$ repeat themselves so regularly that the diagonal has a sum modulo $m-1$.
+
+  *The argument*
+
+  As $K=\mathbb Z/(m-1)$, a multiple of an element of $R$ by an element of $K$ is a multiple by an integer.
+
+  *Step 1.* The $2m$ maps satisfy $p_is_i=1$, $p_is_j=0$ for $i\ne j$, and $s_0p_0+\cdots+s_{m-1}p_{m-1}=1$. This is checked on the basis: $s_ip_i$ keeps the $e_n$ with $n\equiv i\pmod m$ and sends the others to $0$.
+
+  *Step 2.* If $n\ge1$ and $n\equiv1\pmod{m-1}$, then $R$ has a basis with $n$ elements. For $n=1$ take the basis $1$. In a basis of a left $R$-module replace one element $x$ by the $m$ elements $p_0x,\ldots,p_{m-1}x$. They generate $x=\sum_is_i(p_ix)$. If $\sum_ic_ip_ix$ together with multiples of the other basis elements gives $0$, then $\sum_ic_ip_i=0$, because $x$ and the others are independent. Multiply from the right by $s_j$. This gives $c_j=0$, and then the other coefficients are $0$ too. So we have a new basis with $m-1$ elements more. Repeat this.
+
+  *Step 3.* Every element of $R$ is a sum of maps $s_\alpha p_\beta$. Here $\alpha=(a_1,\ldots,a_k)$ and $\beta=(b_1,\ldots,b_l)$ are finite lists of numbers from $0$ to $m-1$, possibly empty, and
+  $$s_\alpha=s_{a_1}\cdots s_{a_k},\qquad p_\beta=p_{b_l}\cdots p_{b_1}.$$
+  So $p_\beta s_\beta=1$. We write $\beta\varepsilon$ for the list $\beta$ followed by the list $\varepsilon$. Then $s_{\beta\varepsilon}=s_\beta s_\varepsilon$ and $p_{\beta\varepsilon}=p_\varepsilon p_\beta$. By the first step
+  $$p_\beta s_\gamma=\begin{cases}s_\varepsilon&\text{if }\gamma=\beta\varepsilon,\\p_\varepsilon&\text{if }\beta=\gamma\varepsilon,\\0&\text{in all other cases.}\end{cases}$$
+  So the product of $s_\alpha p_\beta$ and $s_\gamma p_\delta$ is $0$ or of the same form. The $s_i$, the $p_i$ and $1$ have this form, and $-1$ is a sum of copies of $1$. So the sums of such maps form the ring $R$.
+
+  *Step 4.* For every $f\in R$ there is $\tau(f)\in K$ with the following property. For all sufficiently large $N$ and all $u\ge1$ the sum of the diagonal entries of $f$ at the places $e_j$ with $um^N\le j<(u+1)m^N$ is $\tau(f)$. Moreover $\tau(f+g)=\tau(f)+\tau(g)$, and
+  $$\tau(s_\alpha p_\beta)=\begin{cases}1&\text{if }\alpha=\beta,\\0&\text{if }\alpha\ne\beta.\end{cases}$$
+  By the third step it is enough to prove this for $f=s_\alpha p_\beta$. Let $k$ and $l$ be the lengths of $\alpha$ and $\beta$. There are numbers $0\le a<m^k$ and $0\le b<m^l$ with $s_\alpha(e_j)=e_{m^kj+a}$ and $s_\beta(e_j)=e_{m^lj+b}$ for all $j$. Different lists of the same length give different numbers. So $f(e_{m^lj+b})=e_{m^kj+a}$, and $f$ sends the other $e_n$ to $0$. The diagonal entry at $e_n$ is $1$ if $n=m^lj+b=m^kj+a$ for some $j\ge0$, and otherwise it is $0$.
+
+  If $\alpha=\beta$, the entry is $1$ exactly for $n\equiv a\pmod{m^k}$. For $N\ge k$ there are $m^{N-k}$ such numbers among $m^N$ consecutive ones, and $m^{N-k}\equiv1\pmod{m-1}$.
+
+  If $k=l$ and $\alpha\ne\beta$, then $a\ne b$, and all entries are $0$.
+
+  If $k\ne l$, let $h$ be the larger one of them. The equation $(m^l-m^k)j=a-b$ has at most one solution $j$. As $|a-b|<m^h$ and $|m^l-m^k|\ge m^h-m^{h-1}\ge\frac23m^h$, it satisfies $j\le1$. So $n<2m^h$, and all entries at places from $m^{h+1}$ on are $0$. Hence the sums are $0$ for $N>h$ and $u\ge1$.
+
+  *Step 5.* We have $\tau(fg)=\tau(gf)$ for all $f,g\in R$. As $\tau$ is additive, let $f=s_\alpha p_\beta$ and $g=s_\gamma p_\delta$. By the fourth step both values are $0$ or $1$. By symmetry it is enough to show that $\tau(fg)=1$ implies $\tau(gf)=1$. Then $fg\ne0$. If $\gamma=\beta\varepsilon$, then $fg=s_{\alpha\varepsilon}p_\delta$, so $\delta=\alpha\varepsilon$. Hence $p_\delta s_\alpha=p_\varepsilon$ and $gf=s_\gamma p_\varepsilon p_\beta=s_\gamma p_\gamma$. If $\beta=\gamma\varepsilon$, then $fg=s_\alpha p_\varepsilon p_\delta=s_\alpha p_{\delta\varepsilon}$, so $\alpha=\delta\varepsilon$. Hence $p_\delta s_\alpha=s_\varepsilon$ and $gf=s_\gamma s_\varepsilon p_\beta=s_\beta p_\beta$. In both cases $\tau(gf)=1$.
+
+  *Step 6.* If $R$ has a basis with $n$ elements, then $n\ge1$ and $n\equiv1\pmod{m-1}$. As $R\ne0$, we have $n\ge1$. Let $b_1,\ldots,b_n$ be a basis, and let $1=a_1b_1+\cdots+a_nb_n$. Multiply by $b_j$ from the left: $b_j=\sum_i(b_ja_i)b_i$. The coefficients are determined, so $b_ja_j=1$. By the fifth step
+  $$\tau(1)=\sum_i\tau(a_ib_i)=\sum_i\tau(b_ia_i)=n\,\tau(1).$$
+  By the fourth step with empty lists $\tau(1)=1$. So $n=1$ in $K=\mathbb Z/(m-1)$. $\blacksquare$
+
+  *Remarks*
+
+  The count must be made modulo $m-1$, because $1=\sum_is_ip_i$ and $\tau(s_ip_i)=\tau(p_is_i)$ force $\tau(1)=m\,\tau(1)$.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: mod.first.rank-steps
+techniques:
+- atom: tech.take-the-trace
+  citation: A statement on the size of a basis becomes an equation between residues, by a sum over the diagonal
+    that is made to work for infinite matrices.
+  distance: 2
+  span:
+  - s4
+  - s6
+requires:
+- atom: mod.free.basis
+  capability: apply
+  reason: Coefficients with respect to a basis are determined.
+- atom: mod.free.extension
+  capability: apply
+  reason: Give linear maps by their values on a basis, and compare them there.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The relations
+  output: $p_is_i=1$, $p_is_j=0$ for $i\ne j$, and $\sum_is_ip_i=1$.
+- id: s2
+  title: Make a basis longer
+  output: If $n\ge1$ and $n\equiv1\pmod{m-1}$, then $R$ has a basis with $n$ elements.
+  after:
+  - s1
+- id: s3
+  title: The elements of the ring
+  output: Every element of $R$ is a sum of maps $s_\alpha p_\beta$, and $p_\beta s_\gamma$ is $s_\varepsilon$, $p_\varepsilon$
+    or $0$.
+  after:
+  - s1
+- id: s4
+  title: A sum for an infinite diagonal
+  output: There is an additive map $\tau:R\to K$ with $\tau(s_\alpha p_\beta)=1$ if $\alpha=\beta$, and $0$ otherwise.
+  after:
+  - s3
+- id: s5
+  title: The order of a product does not matter
+  output: $\tau(fg)=\tau(gf)$ for all $f,g\in R$.
+  after:
+  - s3
+  - s4
+- id: s6
+  title: No other sizes
+  output: If $R$ has a basis with $n$ elements, then $n\ge1$ and $n\equiv1\pmod{m-1}$.
+  after:
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $m\ge3$
+  used_in:
+  - s4
+  - s6
+  note: For $m=2$ the ring $K$ is zero, and the statement says nothing.
+- hypothesis: $K=\mathbb Z/(m-1)$
+  used_in:
+  - s3
+  - s4
+  - s6

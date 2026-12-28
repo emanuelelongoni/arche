@@ -1,0 +1,56 @@
+id: x.mod.first.no-trace.solution
+kind: solution
+cluster: mod-first
+status: draft
+title: Projections with images of the same size
+gist: Two projections whose images have the same dimension have the same value, and one infinite set of vectors
+  can be divided into two.
+body: |-
+  *The answer*
+
+  All three values are $0$. The additive map $\tau$ sees of a projection only the dimension of its image, and an infinite dimension does not change when it is doubled or when one is added.
+
+  *The argument*
+
+  *Step 1.* If $P$ and $Q$ are projections and there is a linear bijection $h:P(V)\to Q(V)$, then $\tau(P)=\tau(Q)$. Let $f=h\circ P$ and $g=h^{-1}\circ Q$, regarded as maps $V\to V$. Then $gf=P$ and $fg=Q$, because $Q$ is the identity on its image, and so is $P$.
+
+  *Step 2.* We have $\tau(1)=0$. Let $S$ and $T$ be the projections that keep the $e_n$ with even $n$ and with odd $n$, respectively, and send the others to $0$. Then $S+T=1$, and the images of $S$, $T$ and $1$ all have a countably infinite basis. So $\tau(1)=\tau(S)+\tau(T)=2\tau(1)$ by the first step.
+
+  *Step 3.* If the image of a projection $P$ has infinite dimension, then $\tau(P)=0$. The dimension of $V$ is countable, so the image has a countably infinite basis. By the first step $\tau(P)=\tau(1)=0$.
+
+  *Step 4.* Part (c) holds. The map $1-P$ is the projection that keeps $e_1,e_2,\ldots$ and sends $e_0$ to $0$. Its image has infinite dimension. So $\tau(P)=\tau(1)-\tau(1-P)=0$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+solves: x.mod.first.no-trace
+requires:
+- atom: mod.first.eg-no-rank
+  capability: apply
+  reason: The basis is divided into two infinite halves.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Only the dimension counts
+  output: Projections with isomorphic images have the same value.
+- id: s2
+  title: Double the identity
+  output: $\tau(1)=0$.
+  after:
+  - s1
+- id: s3
+  title: Infinite images
+  output: If the image of a projection has infinite dimension, its value is $0$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: One more dimension
+  output: The projection onto one line has the value $0$.
+  after:
+  - s2
+  - s3

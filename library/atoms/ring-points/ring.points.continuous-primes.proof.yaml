@@ -1,0 +1,87 @@
+id: ring.points.continuous-primes.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: Avoid the powers of one function
+gist: An ideal that is as large as possible without containing a power of $t-x$ is prime, and it can be chosen inside
+  $M_x$.
+body: |-
+  *The idea*
+
+  The function $t\mapsto t-x$ belongs to $M_x$. A prime ideal that does not contain it is certainly not $M_x$. So we look for an ideal that avoids all powers of this function and is as large as possible. Such an ideal is prime. To keep it inside $M_x$ and out of every other $M_y$, we let it contain all functions that vanish near $x$.
+
+  *The argument*
+
+  For $x\in[a,b]$ and $\delta>0$ let $u_{x,\delta}(t)=\max(0,\delta-|t-x|)$. This function lies in $C$. It is $\delta$ at $x$, and it is $0$ at all points whose distance from $x$ is at least $\delta$.
+
+  *Step 1.* Every prime ideal $P$ lies in some $M_x$. A prime ideal is proper, so it is contained in a maximal ideal by [[ring.maximal.above]], and this is some $M_x$ by [[ring.points.continuous]].
+
+  *Step 2.* No prime ideal $P$ lies in both $M_x$ and $M_y$ with $x\ne y$. Let $\delta=\frac12|x-y|$. At each point $t$ one of the distances $|t-x|$ and $|t-y|$ is at least $\delta$, so $u_{x,\delta}\,u_{y,\delta}=0\in P$. Hence one of the two functions is in $P$. But $u_{x,\delta}\notin M_x$ and $u_{y,\delta}\notin M_y$. With the first step this is (a).
+
+  *Step 3.* Let $x\in[a,b]$, let $O_x$ be the set of all $f\in C$ that are $0$ at all points of $[a,b]$ with a distance less than $\varepsilon$ from $x$, for some $\varepsilon>0$ that may depend on $f$, and let $g(t)=t-x$. There is an ideal $P\supseteq O_x$ that contains no power $g^n$ with $n\ge0$ and is maximal with this property. The set $O_x$ is an ideal: for a sum take the smaller $\varepsilon$. The function $g^n$ is $0$ at $x$ at most. As $a<b$, there are other points of $[a,b]$ as near to $x$ as we like, so $g^n\notin O_x$. In particular $1=g^0\notin O_x$. Now [[ring.maximal.separation]] gives $P$.
+
+  *Step 4.* The ideal $P$ is prime. It is proper, because it does not contain $g^0=1$. Let $r,s\in C$ be not in $P$. Then the ideals $P+(r)$ and $P+(s)$ are larger than $P$, so there are $m,n\ge0$ with $g^m\in P+(r)$ and $g^n\in P+(s)$. The product $g^{m+n}$ lies in $P+(rs)$. So $rs\notin P$.
+
+  *Step 5.* We have $P\subseteq M_x$ and $P\ne M_x$, so (b) holds. By the first step $P\subseteq M_y$ for some $y$. If $y\ne x$, let $\delta=\frac12|x-y|$. The function $u_{y,\delta}$ is $0$ near $x$, so it lies in $O_x\subseteq P$, but it is not in $M_y$. This is impossible, so $y=x$. The function $g$ is in $M_x$ and not in $P$. As $P$ is strictly contained in the proper ideal $M_x$, it is not maximal. $\blacksquare$
+
+  *Remarks*
+
+  The ideal $P$ comes from Zorn's lemma, through [[ring.maximal.separation]]. The proof does not describe it.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: ring.points.continuous-primes
+techniques:
+- atom: tech.maximal-with-respect-to-avoiding
+  citation: Here an ideal takes the place of the subgroup, and it avoids all powers of $t-x$ in place of one element.
+  distance: 2
+  span:
+  - s3
+  - s4
+requires:
+- atom: ring.maximal.above
+  capability: apply
+  reason: Put a prime ideal into a maximal one.
+- atom: ring.points.continuous
+  capability: apply
+  reason: Every maximal ideal belongs to a point of the interval.
+- atom: ring.maximal.separation
+  capability: apply
+  reason: Find an ideal that avoids the powers of $t-x$ and is as large as possible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A point for each prime ideal
+  output: Every prime ideal lies in some $M_x$.
+- id: s2
+  title: Only one point
+  output: No prime ideal lies in both $M_x$ and $M_y$ with $x\ne y$.
+- id: s3
+  title: Avoid the powers of one function
+  output: There is an ideal $P\supseteq O_x$ that contains no power of $g$ and is maximal with this property.
+- id: s4
+  title: It is prime
+  output: The ideal $P$ is prime.
+  after:
+  - s3
+- id: s5
+  title: It is not maximal
+  output: $P\subseteq M_x$ and $P\ne M_x$, so $P$ is not maximal.
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $a<b$
+  used_in:
+  - s3
+- hypothesis: the functions are continuous
+  used_in:
+  - s1

@@ -1,0 +1,143 @@
+id: grp.small-simple.a5-by-involution.proof
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: A character that sees only the involutions
+gist: A combination of induced characters has only four parts, and the degrees of these parts have to satisfy two
+  equations with one solution.
+body: |-
+  *The idea*
+
+  The preceding facts on the Sylow subgroup $S$ make it possible to write down a class function on $G$ that is $0$ except at the involutions and is a combination of irreducible characters with integer coefficients. It is so small that it has only four parts. Then count in two ways how often an involution is a product of two involutions. This gives an equation between $|G|$ and the degrees of the parts, and it has only one solution.
+
+  *The argument*
+
+  If $G$ were abelian, the centraliser of $t$ would be $G$, and a group with four elements is not simple. So $G$ is not abelian, and we can use [[grp.small-simple.four-group]]: $S=C_G(t)\cong C_2\times C_2$ is a Sylow $2$-subgroup, all involutions are conjugate, and $|N_G(S)|=12$. So $|G|=12r$ with an odd number $r$, and $G$ has $\frac{|G|}4$ involutions.
+
+  *Step 1.* There is a class function $\Theta$ on $G$ with the value $4$ at the involutions and $0$ at all other elements, and it is a combination of irreducible characters with integer coefficients. Let $\mu:S\to\{1,-1\}$ be a homomorphism that is not constant, and let $\Theta=\operatorname{Ind}1_S-\operatorname{Ind}\mu$. By [[grp.chars.induced-formula]]
+  $$\Theta(x)=\frac14\sum_{\substack{g\in G\\gxg^{-1}\in S}}\bigl(1-\mu(gxg^{-1})\bigr).$$
+  This is $0$ for $x=1$, and for all $x$ without a conjugate in $S$. If $x$ is an involution, then for each of the three involutions $y\in S$ there are $|C_G(x)|=4$ elements $g$ with $gxg^{-1}=y$. So $\Theta(x)=\sum_y(1-\mu(y))$. This is $4$, since $\mu$ is $-1$ at two of the three involutions.
+
+  *Step 2.* There are different irreducible characters $\chi_1,\chi_2,\chi_3\ne1$ and signs $\varepsilon_i$ with
+  $$\Theta=1+\varepsilon_1\chi_1+\varepsilon_2\chi_2+\varepsilon_3\chi_3,\qquad\chi_i(t)=\varepsilon_i,$$
+  and $\chi(t)=0$ for all other irreducible characters $\chi\ne1$. The values of characters at an involution are integers, because its eigenvalues are $1$ and $-1$. So for every irreducible $\chi$
+  $$\langle\Theta,\chi\rangle=\frac1{|G|}\cdot\frac{|G|}4\cdot4\,\chi(t)=\chi(t).$$
+  By [[grp.extensions.character-orthogonality]] this is the coefficient of $\chi$ in $\Theta$. For $\chi=1$ it is $1$. The sum of the squares of all coefficients is $\langle\Theta,\Theta\rangle=\frac1{|G|}\cdot\frac{|G|}4\cdot16=4$. So exactly three other coefficients are not $0$, and they are $1$ or $-1$.
+
+  *Step 3.* Let $e_i=\varepsilon_i\chi_i(1)$. Then $e_i\equiv1\pmod4$, $e_i\ne1$ and $e_1+e_2+e_3=-1$. The last equation is $\Theta(1)=0$. The trivial representation of $S$ occurs in the restriction of $\chi_i$ exactly $\frac14(\chi_i(1)+3\varepsilon_i)$ times. This is an integer, so $\chi_i(1)\equiv-3\varepsilon_i\equiv\varepsilon_i\pmod4$. Multiply by $\varepsilon_i$. If $e_i=1$, then $\chi_i$ has the degree $1$. By [[grp.extensions.linear-characters]] the number of characters of degree $1$ is $[G:G']$, and this is $1$ for a nonabelian simple group. So $\chi_i=1$, which is excluded.
+
+  *Step 4.* We have $|G|\bigl(1+\frac1{e_1}+\frac1{e_2}+\frac1{e_3}\bigr)=32$. Count the pairs of involutions $(x,y)$ with $xy=t$. Then $x=ty$ is an involution, so $y$ commutes with $t$. So $y\in S$, and $y\ne1,t$. Both remaining elements $y$ are possible, so there are exactly $2$ pairs. By [[grp.chars.count-products]] and the second step this number is
+  $$\frac{(|G|/4)^2}{|G|}\sum_\chi\frac{\chi(t)^3}{\chi(1)}=\frac{|G|}{16}\Bigl(1+\sum_i\frac{\varepsilon_i}{\chi_i(1)}\Bigr),$$
+  and $\frac{\varepsilon_i}{\chi_i(1)}=\frac1{e_i}$.
+
+  *Step 5.* We have $|G|=60$. By the third step each $e_i$ is one of $5,9,13,\ldots$ or one of $-3,-7,-11,\ldots$, and the sum is $-1$. So the $e_i$ are neither all positive nor all negative.
+
+  Suppose that two of them are positive, say $a$ and $b$. Then the third is $-c$ with $c=a+b+1$, and $\frac1a+\frac1b-\frac1c>0$. So $|G|<32$. As $|G|=12r$ with odd $r$, we get $|G|=12$. But then $N_G(S)=G$, and $G$ is not simple.
+
+  So exactly one is positive, say $a$, and the others are $-b$ and $-c$ with $3\le b\le c$ and $a=b+c-1$.
+
+  If $b\ge7$, then $a>b$, so $\frac1a-\frac1b-\frac1c$ is negative and at least $-\frac27$. So $32<|G|\le\frac{32\cdot7}5<45$, and $|G|=36$. But $a\ge13$, and $|G|$ is at least the square of the degree $a$. This is impossible.
+
+  If $b=3$ and $c\ge7$, then $a=c+2$, and
+  $$1+\frac1a-\frac1b-\frac1c=\frac23-\frac2{c(c+2)}$$
+  is less than $\frac23$ and at least $\frac23-\frac2{63}=\frac{40}{63}$. So $48<|G|\le50.4$, and no number $12r$ lies there.
+
+  So $b=c=3$ and $a=5$. Then $|G|\bigl(1+\frac15-\frac23\bigr)=32$, and $|G|=60$.
+
+  *Step 6.* The theorem holds. By [[grp.sylow.simple-of-order-60]] a simple group with $60$ elements is isomorphic to $A_5$. Conversely, by [[grp.zoo.a5-classes]] the involutions of $A_5$ are the products of two disjoint transpositions, they are all conjugate, and the centraliser of $(1\,2)(3\,4)$ has four elements. $\blacksquare$
+
+  *Remarks*
+
+  The three characters $\chi_i$ are those of degrees $5,3,3$ of $A_5$. The remaining irreducible character of $A_5$ has the degree $4$ and the value $0$ at the involutions.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: grp.small-simple.a5-by-involution
+techniques:
+- atom: tech.take-inner-products-with-the-irreducible-characters
+  citation: The function is known only by its values, and the inner products show that it has exactly four parts.
+  distance: 1
+  span:
+  - s2
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The number of pairs of involutions with the product $t$ is found in the centraliser and by characters.
+  distance: 1
+  span:
+  - s4
+requires:
+- atom: grp.small-simple.four-group
+  capability: apply
+  reason: Use that $S$ is a Sylow subgroup and that all involutions are conjugate.
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Calculate the values of the induced characters.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Read off coefficients with the inner product.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: A nonabelian simple group has only one character of degree $1$.
+- atom: grp.chars.count-products
+  capability: apply
+  reason: Count the products of two involutions with characters.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: Recognise $A_5$ by its order.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: Find the centralisers in $A_5$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A function that sees only involutions
+  output: The class function that is $4$ at the involutions and $0$ elsewhere is an integer combination of irreducible
+    characters.
+- id: s2
+  title: It has four parts
+  output: $\Theta=1+\varepsilon_1\chi_1+\varepsilon_2\chi_2+\varepsilon_3\chi_3$ with $\chi_i(t)=\varepsilon_i$,
+    and all other $\chi\ne1$ are $0$ at $t$.
+  after:
+  - s1
+- id: s3
+  title: The degrees with signs
+  output: $e_i\equiv1\pmod4$, $e_i\ne1$ and $e_1+e_2+e_3=-1$.
+  after:
+  - s2
+- id: s4
+  title: Count products
+  output: $|G|(1+\frac1{e_1}+\frac1{e_2}+\frac1{e_3})=32$.
+  after:
+  - s2
+- id: s5
+  title: One solution
+  output: $|G|=60$.
+  after:
+  - s3
+  - s4
+- id: s6
+  title: The group
+  output: $G\cong A_5$, and $A_5$ has the property.
+  after:
+  - s5
+hypotheses:
+- hypothesis: $G$ is finite and simple
+  used_in:
+  - s3
+  - s5
+  - s6
+- hypothesis: $t$ is an involution
+  used_in:
+  - s2
+  - s4
+- hypothesis: $|C_G(t)|=4$
+  used_in:
+  - s1
+  - s2
+  - s4

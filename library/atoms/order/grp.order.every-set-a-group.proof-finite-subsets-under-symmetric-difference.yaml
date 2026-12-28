@@ -3,14 +3,14 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof of statement 1 (outline): the finite subsets under symmetric difference.**
+  **Proof of statement 1: the finite subsets under symmetric difference.**
 
   *Idea.* A finite set is in bijection with a cyclic group. An infinite set is, with choice, in bijection with the set of its own finite subsets, which is a group under symmetric difference. A bijection with a group carries the group structure across.
 
-  *Status.* An outline for infinite sets: it quotes two facts of cardinal arithmetic, which this library has not proved.
+  *Two facts on sizes.* For infinite sets we use two facts of cardinal arithmetic.
 
-  - (C1) Assume AC. For every infinite set $X$ there is a bijection $X \times X \to X$.
-  - (C2) The Schröder–Bernstein theorem (ZF): if each of two sets injects into the other, there is a bijection between them.
+  - (C1) Assume AC. For every infinite set $X$ there is a bijection $X \times X \to X$ ([[set.size.square]]).
+  - (C2) The Schröder–Bernstein theorem (ZF): if each of two sets injects into the other, there is a bijection between them ([[set.size.schroeder-bernstein]]).
 
   *Transport of structure.* If $\beta \colon X \to G$ is a bijection onto a group $G$, then $x \ast y = \beta^{-1}(\beta(x)\beta(y))$ makes $X$ a group, and $\beta$ an isomorphism ([[grp.order.eg-group-structures-by-transport]]). So it is enough to find a group in bijection with $X$.
 
@@ -37,6 +37,8 @@ references:
 - grp.foundations.group
 - grp.order.axiom-of-choice
 - grp.order.eg-group-structures-by-transport
+- set.size.schroeder-bernstein
+- set.size.square
 annotations:
   uses_note:
   - (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
@@ -59,6 +61,12 @@ requires:
   capability: apply
   reason: A well-order supplies a countably infinite sequence of distinct points of the infinite set by repeatedly
     taking a least unused point.
+- atom: set.size.square
+  capability: apply
+  reason: An infinite set has as many pairs as elements.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Injections in both directions give a bijection between the set and its finite subsets.
 lean:
   path: lean/Arche/Lessons/GroupProofs/Order/GroupsOnEverySet.lean
   declaration: Arche.Lessons.GroupProofs.Order.GroupsOnEverySet.every_set_a_group

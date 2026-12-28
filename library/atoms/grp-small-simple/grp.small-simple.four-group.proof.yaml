@@ -1,0 +1,97 @@
+id: grp.small-simple.four-group.proof
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: A larger Sylow subgroup would have too many involutions
+gist: If the Sylow subgroup had eight or more elements, three of the four cosets of its derived subgroup would consist
+  of conjugates of $t$.
+body: |-
+  *The idea*
+
+  Let $T$ be a Sylow $2$-subgroup that contains the centraliser. If $T$ is larger, then $t$ has as many conjugates in $T$ as possible, and they fill a whole coset of $T'$. The transfer theorem of Thompson brings other conjugates of $t$ into two further cosets. Then there are so many involutions that one of them commutes with $t$ although it should not.
+
+  *The argument*
+
+  The group $C_G(t)$ has four elements, so by [[grp.sylow.containment]] it is contained in a Sylow $2$-subgroup $T$ of $G$. In the first two steps we suppose $|T|\ge8$ and look for a contradiction. Let $T'$ be the derived subgroup of $T$.
+
+  *Step 1.* If $y\in T$ is conjugate to $t$ in $G$, then the conjugates of $y$ in $T$ are exactly the elements of the coset $yT'$, and $y\notin T'$. Moreover $T/T'\cong C_2\times C_2$. The centraliser of $y$ in $G$ has four elements, so the one in $T$ has at most four, and $y$ has at least $\frac{|T|}4$ conjugates in $T$. They lie in $yT'$, because $uyu^{-1}=y\cdot y^{-1}uyu^{-1}$. By [[grp.pgroups.quotients-of-every-order]] $T$ has a quotient with four elements. It is abelian by [[grp.pgroups.order-p-squared]], so $|T/T'|\ge4$ and $|T'|\le\frac{|T|}4$. Therefore we have equality everywhere, the conjugates of $y$ fill $yT'$, and $|T/T'|=4$. In particular $|T'|\ge2$. If $y$ were in $T'$, then $1\in T'=yT'$ would be conjugate to $y$, which is impossible.
+
+  If $T/T'$ were cyclic, let $z\in T$ be such that $zT'$ generates it. By [[grp.pgroups.frattini-of-p-group]] $T'\le\Phi(T)$, so $z$ generates $T$ modulo $\Phi(T)$, and by [[grp.pgroups.burnside-basis]] $z$ generates $T$. Then $T$ is abelian and $T'=1$. This contradicts $|T'|\ge2$.
+
+  *Step 2.* The case $|T|\ge8$ is impossible. By the first step $tT'\ne T'$. Let the other two cosets of $T'$ be $uT'$ and $tuT'$. Then $M_1=T'\cup uT'$ and $M_2=T'\cup tuT'$ are subgroups of index $2$ in $T$. By [[grp.fusion.thompson-transfer]] $t$ has a conjugate $x_1\in M_1$ and a conjugate $x_2\in M_2$, since $G$ is simple and not abelian. By the first step these are not in $T'$. So $x_1\in uT'$ and $x_2\in tuT'$, and all elements of $uT'$ and of $tuT'$ are conjugates of $t$. In particular they are involutions. Hence $tx_1\in tuT'$ is an involution, and so $t$ and $x_1$ commute. The four elements $1,t,x_1,tx_1$ lie in four different cosets of $T'$ and form the centraliser $C_G(t)$. So $C_G(t)\cap T'=1$. But $T'$ is a normal subgroup of $T$ with $T'\ne1$, and by [[grp.pgroups.normal-meets-centre]] it contains an element $\ne1$ of the centre of $T$. This element commutes with $t$, a contradiction.
+
+  *Step 3.* So $|T|=4$ and $S=C_G(t)=T$. This group has order $4$ and is abelian. Since $S$ is abelian and every element that commutes with all of $S$ commutes with $t$, we have $C_G(S)=S$. If $N_G(S)=S$, then [[grp.extensions.burnside-normal-complement]] gives a normal subgroup $K$ with $G=KS$ and $K\cap S=1$. As $G$ is simple and $K\ne G$, we have $K=1$, and $G=S$ is abelian. This is excluded, so $N_G(S)\ne S$. By [[grp.homs.n-over-c]] $N_G(S)/S$ is isomorphic to a subgroup of $\operatorname{Aut}(S)$, and its order is odd because $S$ is a Sylow $2$-subgroup. The automorphism group of $C_4$ has only two elements, so $S\cong C_2\times C_2$. Its automorphism group has six elements, so $N_G(S)/S$ has exactly three. This proves (a) and (c).
+
+  *Step 4.* Part (b) holds. An element of order $3$ in $N_G(S)/S$ gives an automorphism of $S$ of order $3$. It permutes the three involutions of $S$ in a cycle. So they are conjugate in $G$. Every involution of $G$ has a conjugate in $S$ by [[grp.sylow.containment]], so all of them are conjugate. If $x\ne1$ is in $S$, then $C_G(x)$ has four elements like $C_G(t)$, and it contains the abelian group $S$. So $C_G(x)=S$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: grp.small-simple.four-group
+requires:
+- atom: grp.fusion.thompson-transfer
+  capability: apply
+  reason: Find conjugates of $t$ in two subgroups of index $2$.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Put $2$-subgroups into a Sylow subgroup.
+- atom: grp.pgroups.quotients-of-every-order
+  capability: apply
+  reason: A $2$-group with at least four elements has a quotient with four elements.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group with four elements is abelian.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The derived subgroup lies in the Frattini subgroup.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Generators modulo the Frattini subgroup generate the group.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: A normal subgroup of a $2$-group contains a central element.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Exclude that the Sylow subgroup is its own normaliser.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Compare the normaliser with the automorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Conjugates fill a coset
+  output: If $|T|\ge8$ and $y\in T$ is conjugate to $t$, the conjugates of $y$ in $T$ form $yT'\ne T'$, and $T/T'\cong
+    C_2\times C_2$.
+- id: s2
+  title: Too many involutions
+  output: The case $|T|\ge8$ is impossible.
+  after:
+  - s1
+- id: s3
+  title: The normaliser
+  output: $S=T\cong C_2\times C_2$ and $|N_G(S)|=12$.
+  after:
+  - s2
+- id: s4
+  title: All involutions are conjugate
+  output: The involutions of $G$ form one class, and $C_G(x)=S$ for all $x\ne1$ in $S$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ is finite, simple and not abelian
+  used_in:
+  - s2
+  - s3
+- hypothesis: $t$ is an involution
+  used_in:
+  - s2
+- hypothesis: $|C_G(t)|=4$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

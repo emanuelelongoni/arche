@@ -1,0 +1,22 @@
+id: grp.small-simple.a5-by-involution
+kind: statement
+cluster: grp-small-simple
+status: draft
+title: The alternating group of degree five from one centraliser
+gist: Among all finite simple groups one is singled out by the number of elements that commute with an involution.
+body: |-
+  Let $G$ be a finite simple group with an involution $t$ whose centraliser has exactly four elements. Then $G\cong A_5$.
+
+  Conversely, in $A_5$ the centraliser of every involution has exactly four elements.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.a5-simple
+  capability: state
+  reason: The group $A_5$ is simple.
+relations:
+- relation: illuminates
+  target: grp.small-simple.brauer-fowler
+  reason: For each centraliser there are only finitely many simple groups. Here there is exactly one.

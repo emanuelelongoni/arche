@@ -1,0 +1,28 @@
+id: ring.points.continuous-primes
+kind: statement
+cluster: ring-points
+status: draft
+title: Prime ideals of continuous functions that are not maximal
+gist: Between the functions that vanish near a point and those that vanish at it there is room for a further prime
+  ideal.
+body: |-
+  Let $a<b$ be real numbers, and let $C$ be the ring of all continuous functions $[a,b]\to\mathbb R$. For $x\in[a,b]$ let $M_x=\{f\in C:f(x)=0\}$.
+
+  (a) Every prime ideal of $C$ is contained in $M_x$ for exactly one $x\in[a,b]$.
+
+  (b) For every $x\in[a,b]$ there is a prime ideal $P$ of $C$ with $P\subseteq M_x$ and $P\ne M_x$. It is not a maximal ideal.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.points.continuous
+  capability: state
+  reason: The ideals $M_x$ are the maximal ideals of this ring.
+- atom: ring.spec.prime
+  capability: state
+  reason: The statement is about prime ideals.
+relations:
+- relation: contrasts-with
+  target: ring.points.continuous
+  reason: The maximal ideals are the points of the interval, but the prime ideals are more than that.

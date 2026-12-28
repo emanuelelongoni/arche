@@ -1,0 +1,105 @@
+id: lin.dimension.two-periods.proof
+kind: proof
+cluster: lin-dimension
+status: draft
+title: One recurrence for both periods
+gist: Both sequences solve the same recurrence of order $p+q-d$, so their difference is zero as soon as that many
+  terms in a row are zero.
+body: |-
+  *The idea*
+
+  Replace the elements of $X$ by numbers. Then sequences can be subtracted, and those with a given period form a vector space. The difference of the two sequences satisfies one recurrence whose order is exactly $p+q-d$. This gives (a). The dimension of the space of all such differences is the same number, and this gives (b).
+
+  *The argument*
+
+  For a field $K$ let $V$ be the vector space of all sequences $x=(x_0,x_1,\ldots)$ in $K$, and let $T:V\to V$ be the shift, $(Tx)_n=x_{n+1}$. For $m\ge1$ let $U_m$ be the space of the sequences with the period $m$. So $U_m$ is the kernel of $T^m-1$. Its elements are given by their first $m$ terms, which can be chosen freely, and $\dim U_m=m$. Let $k=p+q-d$.
+
+  *Step 1.* We have $U_p\cap U_q=U_d$. As $d$ divides $p$ and $q$, the period $d$ implies the other two. Conversely, there are integers $u,v\ge0$ with $d=up-vq$: take any integers with this property and add the same large multiple of $q$ to $u$ and of $p$ to $v$. If $x$ has the periods $p$ and $q$, then $x_{n+d}=x_{n+d+vq}=x_{n+up}=x_n$. This argument holds for sequences in any set.
+
+  *Step 2.* There is a monic polynomial $f$ of degree $k$ with $f(T)x=0$ for all $x\in U_p+U_q$. Since $d$ divides $q$, the polynomial $t^d-1$ divides $t^q-1$, and in the same way it divides $t^p-1$. Let
+  $$f=\frac{(t^p-1)(t^q-1)}{t^d-1}.$$
+  It is monic of degree $p+q-d$, and it is a multiple of $t^p-1$ and of $t^q-1$. So $f(T)$ is $0$ on $U_p$ and on $U_q$.
+
+  *Step 3.* If $x\in U_p+U_q$ and $x_n=0$ for $k$ consecutive numbers $n$, then $x_n=0$ for all larger $n$. Let $f=t^k+c_{k-1}t^{k-1}+\cdots+c_0$. By the second step
+  $$x_{n+k}=-c_{k-1}x_{n+k-1}-\cdots-c_0x_n\qquad\text{for all }n\ge0.$$
+  So after $k$ zeros in a row the next term is $0$, and so on.
+
+  *Step 4.* Part (a) holds. Only finitely many elements of $X$ occur in $a$ and $b$. Replace different elements by different rational numbers. The periods remain, and $a=b$ before the replacement if and only if this is so after it. With $K=\mathbb Q$ the sequence $x=a-b$ lies in $U_p+U_q$. By the third step there is $r$ with $a_n=b_n$ for all $n\ge r$. For any $n\ge0$ we have $n+rpq\ge r$, so $a_n=a_{n+rpq}=b_{n+rpq}=b_n$. So $a=b$. It has the periods $p$ and $q$, and by the first step it has the period $d$.
+
+  *Step 5.* Part (b) holds. Let $K=\mathbb F_2$ be the field with two elements. By [[lin.dimension.grassmann]] and the first step $\dim(U_p+U_q)=p+q-d=k$. Taking the first $k-1$ terms is a linear map $U_p+U_q\to K^{k-1}$. The dimension of the source is larger, so by [[grp.linear.rank-nullity]] there is a sequence $x\ne0$ in $U_p+U_q$ whose first $k-1$ terms are $0$. Let $x=a+b$ with $a\in U_p$ and $b\in U_q$. In $\mathbb F_2$ we have $a_n+b_n=0$ exactly if $a_n=b_n$. So $a$ and $b$ agree at the first $k-1$ places, and $a\ne b$. Put two different elements of $X$ in the place of $0$ and $1$. $\blacksquare$
+
+  *Remarks*
+
+  Where the common stretch begins does not matter in (a). In (b) the two sequences must differ at the next place, since otherwise they would agree at $k$ places.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: lin.dimension.two-periods
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two sequences are equal if their difference is zero, and the difference solves a recurrence.
+  distance: 1
+  span:
+  - s3
+  - s4
+- atom: tech.too-many-for-the-dimension
+  citation: A space of dimension $k$ cannot be mapped to $K^{k-1}$ without sending some nonzero sequence to zero.
+  distance: 3
+  span:
+  - s5
+requires:
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Find the dimension of the sum of the two spaces of periodic sequences.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A linear map to a space of smaller dimension sends some vector other than zero to zero.
+- atom: lin.annihilate.eg-recurrence
+  capability: read
+  reason: A polynomial in the shift is a recurrence, and its first terms decide the rest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Two periods give their common divisor
+  output: $U_p\cap U_q=U_d$.
+- id: s2
+  title: One polynomial for both
+  output: There is a monic polynomial $f$ of degree $p+q-d$ with $f(T)x=0$ for all $x\in U_p+U_q$.
+- id: s3
+  title: Zeros go on
+  output: If $x\in U_p+U_q$ has $p+q-d$ consecutive terms equal to $0$, all later terms are $0$.
+  after:
+  - s2
+- id: s4
+  title: Part (a)
+  output: Sequences with the periods $p$ and $q$ that agree at $p+q-d$ consecutive places are equal and have the
+    period $d$.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Part (b)
+  output: There are different sequences with the periods $p$ and $q$ that agree at the first $p+q-d-1$ places.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $d$ is the greatest common divisor of $p$ and $q$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $a$ has the period $p$ and $b$ the period $q$
+  used_in:
+  - s4
+- hypothesis: $a_n=b_n$ for $p+q-d$ consecutive $n$
+  used_in:
+  - s4
+- hypothesis: $X$ has at least two elements
+  used_in:
+  - s5

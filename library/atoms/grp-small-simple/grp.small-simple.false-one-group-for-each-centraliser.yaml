@@ -1,0 +1,23 @@
+id: grp.small-simple.false-one-group-for-each-centraliser
+kind: refuted-claim
+cluster: grp-small-simple
+status: draft
+title: One simple group for each centraliser
+gist: What is true for the smallest possible centraliser of an involution is not true in general.
+body: '*Claim.* Let $G$ and $H$ be nonabelian finite simple groups with involutions $s\in G$ and $t\in H$. If $C_G(s)\cong
+  C_H(t)$, then $G\cong H$.'
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+requires:
+- atom: grp.small-simple.a5-by-involution
+  capability: read
+  reason: For a centraliser with four elements the claim is true.
+relations:
+- relation: contrasts-with
+  target: grp.small-simple.a5-by-involution
+  reason: The centraliser with four elements belongs to one simple group only.
+- relation: contrasts-with
+  target: grp.small-simple.brauer-fowler
+  reason: The number of the simple groups with a given centraliser is finite, but it need not be $1$.

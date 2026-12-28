@@ -1,0 +1,32 @@
+id: x.mod.first.no-trace
+kind: problem
+cluster: mod-first
+status: draft
+title: A sum over the diagonal for all linear maps
+gist: It asks whether infinite matrices can have a trace at all.
+body: |-
+  Let $K$ be a field, let $V$ be a vector space with the basis $e_0,e_1,e_2,\ldots$, and let $E$ be the ring of all linear maps $V\to V$. Let $A$ be an abelian group, and let $\tau:E\to A$ be an additive map with $\tau(fg)=\tau(gf)$ for all $f,g\in E$.
+
+  (a) Show that $\tau(1)=0$.
+
+  (b) Let $P\in E$ be a *projection*, that is $P^2=P$, and let the image of $P$ have infinite dimension. Show that $\tau(P)=0$.
+
+  (c) Show that $\tau(P)=0$ for the projection $P$ with $P(e_0)=e_0$ and $P(e_n)=0$ for $n\ge1$. So the sum of the diagonal of a finite matrix cannot be continued to all of $E$.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+requires:
+- atom: mod.first.eg-no-rank
+  capability: apply
+  reason: Divide the basis into its even and its odd half.
+relations:
+- relation: illuminates
+  target: mod.first.rank-steps
+  reason: The smaller ring there has such a map, with $\tau(1)\ne0$.
+exercises:
+- atom: mod.first.eg-no-rank
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

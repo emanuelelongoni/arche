@@ -1,0 +1,155 @@
+id: nt.dedekind-zeta.class-primes.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Characters of the class group
+gist: As for primes in arithmetic progressions, everything depends on certain series not being zero at $1$.
+body: |-
+  *The idea*
+
+  The plan is the one for primes in arithmetic progressions. The characters of the class group pick out one class, and each character $\chi\ne1$ has a series $L(s,\chi)$ that must not vanish at $s=1$. If $\chi$ has values that are not real, a zero would come together with a second one, and this is too much. If $\chi$ is real, genus theory writes it with congruences, and $L(s,\chi)$ becomes a product of two series of ordinary Dirichlet characters.
+
+  *The argument*
+
+  Let $C$ be the class group and $\hat C$ the group of the homomorphisms $\chi:C\to\mathbb C^\times$. Write $\chi(I)$ for $\chi([I])$. For $\operatorname{Re}s>1$ let
+  $$L(s,\chi)=\sum_{I\ne0}\frac{\chi(I)}{N(I)^s}=\prod_P\frac1{1-\chi(P)N(P)^{-s}}\ne0.$$
+  The series converges absolutely by [[nt.dedekind-zeta.euler]], and the product comes from the unique factorisation into prime ideals in the same way as there. For $\chi=1$ this is $\zeta_K(s)$. Let $w$ be the number of the units of $\mathcal O$. It is finite, because units have the absolute value $1$ and $\mathcal O$ is a lattice in $\mathbb C$.
+
+  *Step 1.* For every class $c$ the number of ideals $I\in c$ with $N(I)\le x$ is $\frac{2\pi}{w\sqrt{|D|}}\,x+O(\sqrt x)$ for $x\ge1$. Let $J$ be an ideal in the class $c^{-1}$. The map $I\mapsto IJ$ is a bijection from the ideals in question to the principal ideals $(\alpha)\subseteq J$ with $0\ne\alpha$ and $|\alpha|^2=N(\alpha)\le x\,N(J)$, since each ideal contained in $J$ has the form $IJ$ with exactly one $I$. Each $(\alpha)$ has $w$ generators. By [[nt.units.integers]] $J$ is a lattice in $\mathbb C$ with the covolume $v=\frac12\sqrt{|D|}\,N(J)$. Put a copy of a fundamental parallelogram at each lattice point in the disc of radius $\varrho=\sqrt{x\,N(J)}$. If $\delta$ is its diameter, these copies lie in the disc of radius $\varrho+\delta$ and cover the disc of radius $\varrho-\delta$, if $\varrho\ge\delta$. So the number of lattice points in the disc is $\frac{\pi\varrho^2}v+O(\varrho+1)$. Leave out $0$ and divide by $w$.
+
+  *Step 2.* For $\chi\ne1$ the function $L(s,\chi)$ extends to a holomorphic function for $\operatorname{Re}s>\frac12$. Moreover $(s-1)\zeta_K(s)$ has a positive limit for $s\to1$, $s>1$. Let $A(x)=\sum_{N(I)\le x}\chi(I)$. Add the first step over all classes, each with the factor $\chi(c)$. By [[grp.abelian.orthogonality-relations]] $\sum_c\chi(c)=0$, so $A(x)=O(\sqrt x)$. For $\operatorname{Re}s>1$ we have
+  $$L(s,\chi)=\sum_{I\ne0}\chi(I)\int_{N(I)}^\infty\frac{s\,dx}{x^{s+1}}=s\int_1^\infty\frac{A(x)}{x^{s+1}}\,dx.$$
+  The last integral converges uniformly on every set $\operatorname{Re}s\ge\frac12+\varepsilon$ with $\varepsilon>0$, so it is holomorphic for $\operatorname{Re}s>\frac12$. For $\chi=1$ we have $A(x)=\kappa x+O(\sqrt x)$ with $\kappa=\frac{2\pi h}{w\sqrt{|D|}}>0$. The same formula gives $\zeta_K(s)=\frac{\kappa s}{s-1}+O(1)$ for $1<s\le2$.
+
+  *Step 3.* If $\chi$ takes a value that is not real, then $L(1,\chi)\ne0$. For real $s>1$ let $Z(s)=\prod_{\psi\in\hat C}L(s,\psi)$. The products over $P$ give
+  $$Z(s)=\exp\Bigl(\sum_P\sum_{k\ge1}\frac1{k\,N(P)^{ks}}\sum_{\psi\in\hat C}\psi(P)^k\Bigr),$$
+  and the inner sum is $h$ if $P^k$ is principal, and otherwise $0$. So $Z(s)\ge1$. Suppose $L(1,\chi)=0$. Then $\bar\chi\ne\chi$ and $L(1,\bar\chi)=\overline{L(1,\chi)}=0$. By the second step both $L(s,\chi)$ and $L(s,\bar\chi)$ are $O(s-1)$ for $s\to1$, $\zeta_K(s)$ is $O(\frac1{s-1})$, and the other factors are bounded. So $Z(s)\to0$, a contradiction.
+
+  *Step 4.* If $\chi\ne1$ has only real values, there is a Dirichlet character $\psi$ modulo $|D|$ with $\chi(I)=\psi(N(I))$ for all ideals $I$ whose norm is coprime to $D$, and neither $\psi$ nor $\psi\chi_D$ is principal. Here $\chi_D$ is the character from [[nt.dedekind-zeta.quadratic]]. The values of $\chi$ are $\pm1$, so $\chi$ is $1$ on the squares in $C$. By [[nt.genus.classes]] (c) $\chi$ is therefore a character of the image of $C$ in $\{\pm1\}^t$, composed with $c\mapsto(\varepsilon_p(c))_p$. By [[grp.abelian.character-extension]] it extends to a character of $\{\pm1\}^t$, and each of these is a product of some of the coordinates. So there is a set $T$ of primes dividing $D$ with $\chi(c)=\prod_{p\in T}\varepsilon_p(c)$. Let $\psi(n)=\prod_{p\in T}\varepsilon_p(n)$ for $n$ coprime to $D$. By (a) of that theorem $\psi$ depends only on $n$ modulo $D$. It is multiplicative, since the symbols $(n,D)_p$ are.
+
+  Let $I$ be an ideal with $n=N(I)$ coprime to $D$. Since $I\bar I=(n)$, we have $n\in\bar I$, and $\frac{N(n)}{N(\bar I)}=\frac{n^2}n=n$ is a value of $q_{\bar I}$. So $\varepsilon_p(n)=\varepsilon_p([\bar I])=\varepsilon_p([I]^{-1})=\varepsilon_p([I])$, because these are signs. Hence $\chi(I)=\psi(N(I))$.
+
+  Every class contains an ideal with a norm coprime to $D$. Indeed for a class $c=[I]$ there is a value $n=\frac{N(\alpha)}{N(I)}$ of $q_I$ that is coprime to $D$, with $\alpha\in I$. Then $(\alpha)=IJ$ with $N(J)=n$, and $J$ lies in $c^{-1}$. So if $\psi(N(I))$ were $1$ for all $I$ with a norm coprime to $D$, we would have $\chi=1$. Thus $\psi$ is not principal. Moreover $\chi_D(N(I))=1$ for these $I$: a prime ideal with a norm coprime to $D$ has as its norm a prime $p$ with $\chi_D(p)=1$ or a square $p^2$. So $\psi(N(I))\chi_D(N(I))=\chi(I)$ is not always $1$, and $\psi\chi_D$ is not principal either.
+
+  *Step 5.* For these $\chi$ we have $L(1,\chi)\ne0$. We compare the products for $\operatorname{Re}s>1$. Let $p$ be a prime that does not divide $D$. If $\chi_D(p)=1$, there are two prime ideals of norm $p$ that contain $p$, and both have $\chi(P)=\psi(p)$. They contribute $(1-\psi(p)p^{-s})^{-2}$. If $\chi_D(p)=-1$, then $(p)$ is a prime ideal of norm $p^2$ with $\chi((p))=1=\psi(p)^2$. It contributes
+  $$\frac1{1-p^{-2s}}=\frac1{1-\psi(p)p^{-s}}\cdot\frac1{1+\psi(p)p^{-s}}.$$
+  In both cases this is the contribution of $p$ to $L(s,\psi)\,L(s,\psi\chi_D)$. The primes that divide $D$ contribute nothing to these two series. So
+  $$L(s,\chi)=L(s,\psi)\,L(s,\psi\chi_D)\prod_{P\mid D}\frac1{1-\chi(P)N(P)^{-s}},$$
+  where the product is over the finitely many prime ideals that contain a prime divisor of $D$. By [[nt.analytic.characters]] and [[nt.analytic.l-one]] the first two factors are continuous for real $s\ge1$ and not $0$ at $s=1$. Each factor of the finite product is finite and not $0$ at $s=1$. By the second step $L(s,\chi)$ is continuous at $1$, so its value there is not $0$.
+
+  *Step 6.* Part (a) holds. Let $\chi\ne1$. The function $L(s,\chi)$ is continuous on $[1,2]$ and has no zero there, by the second step, the product and the steps on $L(1,\chi)$. As in the first step of [[nt.analytic.dirichlet.proof]] it follows that $\sum_P\sum_{k\ge1}\frac{\chi(P)^k}{k\,N(P)^{ks}}$ is bounded for $1<s\le2$. The members with $k\ge2$ have a sum of absolute value at most $\sum_P\frac1{N(P)(N(P)-1)}\le2\sum_p\frac1{p(p-1)}\le2$, because there are at most two prime ideals $P$ for each prime $p$, and $N(P)\ge p$. So $\sum_P\chi(P)N(P)^{-s}=O(1)$. By [[grp.abelian.orthogonality-relations]] and [[nt.dedekind-zeta.primes]] (a)
+  $$\sum_{P\in c}\frac1{N(P)^s}=\frac1h\sum_{\chi\in\hat C}\overline{\chi(c)}\sum_P\frac{\chi(P)}{N(P)^s}=\frac1h\ln\frac1{s-1}+O(1).$$
+  By (b) of the same theorem the prime ideals whose norm is not a prime number contribute only a bounded amount. This is (a). A finite set has the density $0$, so there are infinitely many such $P$ in $c$.
+
+  *Step 7.* Part (b) holds. By [[nt.ideals.forms]] $q$ is equivalent to $q_I$ for some ideal $I\ne0$, so both have the same values. By (a) there are infinitely many prime ideals $P$ in the class $[I]^{-1}$ with a prime norm. For each of them $IP=(\alpha)$ with $\alpha\in I$, and $\frac{N(\alpha)}{N(I)}=N(P)$ is a value of $q_I$. At most two prime ideals have the same prime norm, so infinitely many primes occur.
+
+  *Step 8.* Part (c) holds. The ring $\mathcal O$ is a Dedekind domain by [[nt.ideals.factorisation]], and its ideal classes are those of [[ring.factors.carlitz]]. If $h\le2$, use (a) of that theorem. If $h>2$, every class contains a prime ideal other than $0$ by our part (a), so (b) of that theorem gives an element with factorisations of different lengths. $\blacksquare$
+
+  *Remarks*
+
+  The even distribution also holds for real quadratic fields and for all number fields. The proof here uses an estimate for lattice points in a disc, and genus theory for $D<0$, so it does not show this.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.class-primes
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The product of all $L(s,\psi)$ is at least $1$ as a product over prime ideals, and it tends to $0$ if
+    one of the values $L(1,\chi)$ with $\chi\ne\bar\chi$ is $0$.
+  distance: 2
+  span:
+  - s3
+requires:
+- atom: nt.units.integers
+  capability: apply
+  reason: Ideals are lattices with known covolume, which gives the number of ideals in a class.
+- atom: nt.dedekind-zeta.euler
+  capability: apply
+  reason: Write the series as a product over the prime ideals.
+- atom: nt.dedekind-zeta.primes
+  capability: apply
+  reason: Find the sum over all prime ideals, up to a bounded amount.
+- atom: nt.dedekind-zeta.quadratic
+  capability: apply
+  reason: Read off from a character modulo $D$ how a prime number splits.
+- atom: nt.genus.classes
+  capability: apply
+  reason: Write a real character of the class group with congruences for the norm.
+- atom: nt.analytic.characters
+  capability: apply
+  reason: The series of Dirichlet characters are continuous at $1$.
+- atom: nt.analytic.l-one
+  capability: apply
+  reason: The series of a Dirichlet character that is not principal is not zero at $1$.
+- atom: nt.ideals.forms
+  capability: apply
+  reason: Translate prime ideals in a class into primes that are values of a form.
+- atom: nt.ideals.factorisation
+  capability: apply
+  reason: Ideals are products of prime ideals, and an ideal contained in another is a multiple of it.
+- atom: ring.factors.carlitz
+  capability: apply
+  reason: Compare the lengths of factorisations with the class group.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Pick out one ideal class with characters.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: Extend a character from the group of the possible signs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Count the ideals of a class
+  output: The number of ideals $I\in c$ with $N(I)\le x$ is $\frac{2\pi}{w\sqrt{|D|}}x+O(\sqrt x)$.
+- id: s2
+  title: Go beyond the number one
+  output: For $\chi\ne1$ the series $L(s,\chi)$ is holomorphic for $\operatorname{Re}s>\frac12$, and $(s-1)\zeta_K(s)$
+    has a positive limit at $1$.
+  after:
+  - s1
+- id: s3
+  title: Characters with values that are not real
+  output: If $\chi$ is not real, then $L(1,\chi)\ne0$.
+  after:
+  - s2
+- id: s4
+  title: Real characters are congruences
+  output: If $\chi\ne1$ is real, then $\chi(I)=\psi(N(I))$ for a Dirichlet character $\psi$, and neither $\psi$
+    nor $\psi\chi_D$ is principal.
+- id: s5
+  title: Real characters
+  output: If $\chi\ne1$ is real, then $L(1,\chi)\ne0$.
+  after:
+  - s2
+  - s4
+- id: s6
+  title: Every class gets the same share
+  output: The prime ideals in $c$ of prime norm have the density $\frac1h$.
+  after:
+  - s2
+  - s3
+  - s5
+- id: s7
+  title: Primes as values of a form
+  output: Every form of discriminant $D$ has infinitely many primes among its values.
+  after:
+  - s6
+- id: s8
+  title: Lengths of factorisations
+  output: All factorisations of each element have the same length if and only if $h\le2$.
+  after:
+  - s6
+hypotheses:
+- hypothesis: $K$ is an imaginary quadratic field
+  used_in:
+  - s1
+  - s4
+  - s5
+  - s7

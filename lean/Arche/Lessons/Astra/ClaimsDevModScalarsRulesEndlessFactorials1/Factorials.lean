@@ -50,3 +50,70 @@ theorem certificate [Finite A] (a : A) (f : A →+ B) :
     rw [clock 7 7 (by decide),show (s 7 : ZMod 7) = 6 by decide]
   · intro x
     rw [clock 12 4 (by decide),show (s 4 : ZMod 12) = 10 by decide]
+
+lemma next_s (m : ℕ) : s (m+1) = s m + m.factorial := by rw [s,s,sum_range_succ]
+
+lemma half (m : ℕ) (hm : 4 ≤ m) : 2 * s m ≤ m.factorial := by
+  induction m, hm using Nat.le_induction with
+  | base => decide
+  | succ m h ih =>
+    rw [next_s,Nat.factorial_succ]
+    nlinarith
+
+lemma impossible : ¬ ∃ N : ℤ, ∀ m : ℕ, 1 ≤ m → N ≡ s m [ZMOD m.factorial] := by
+  rintro ⟨N,hN⟩
+  have he (m : ℕ) (hm : 2*N.natAbs+4 ≤ m) : (s m : ℤ) = N := by
+    have h := half m (by omega)
+    have h' := Nat.self_le_factorial m
+    have hd := (hN m (by omega)).dvd
+    exact sub_eq_zero.mp (Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hd (by omega))
+  let m := 2*N.natAbs+4
+  have h := he m le_rfl
+  have h' := he (m+1) (Nat.le_succ m)
+  rw [next_s] at h'
+  have := Nat.factorial_pos m
+  omega
+
+theorem noInteger :
+    (∀ m : ℕ, 4 ≤ m → 2*s m ≤ m.factorial) ∧
+    (¬ ∃ N : ℤ, ∀ m : ℕ, 1 ≤ m → N ≡ s m [ZMOD m.factorial]) ∧
+    ¬ ∃ N : ℤ, ∀ (G : Type) [AddCommGroup G] [Finite G], ∀ a : G, t a = N • a := by
+  refine ⟨half,impossible,?_⟩
+  rintro ⟨N,hN⟩
+  apply impossible
+  refine ⟨N,?_⟩
+  intro m _
+  let : NeZero m.factorial := ⟨(Nat.factorial_pos m).ne'⟩
+  have h := hN (ZMod m.factorial) 1
+  rw [clock m.factorial m (dvd_refl _),zsmul_eq_mul,mul_one,mul_one] at h
+  rw [← ZMod.intCast_eq_intCast_iff,Int.cast_natCast]
+  exact h.symm
+
+lemma telescopes (m : ℕ) :
+    (∑ k ∈ range m, k*k.factorial) + 1 = m.factorial := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sum_range_succ,Nat.factorial_succ]
+    linarith
+
+theorem weighted [Finite A] (a : A) :
+    (∀ m : ℕ, 1 ≤ m → (∑ k ∈ range m, k*k.factorial) = m.factorial - 1) ∧
+    (Function.support fun k : ℕ => (k*k.factorial) • a).Finite ∧
+    (∑ᶠ k : ℕ, (k*k.factorial) • a) = -a := by
+  have hs : Function.support (fun k : ℕ => (k*k.factorial) • a) ⊆
+      (range (Nat.card A) : Set ℕ) := by
+    intro k hk
+    apply mem_range.mpr
+    by_contra! h
+    apply hk
+    dsimp only
+    rw [mul_smul,later a (killed a) h,smul_zero]
+  refine ⟨fun m _ => by have := telescopes m; omega,
+    (range (Nat.card A)).finite_toSet.subset hs,?_⟩
+  rw [finsum_eq_sum_of_support_subset _ hs,← Finset.sum_smul]
+  apply eq_neg_of_add_eq_zero_left
+  simpa [add_smul] using (congrArg (fun n : ℕ => n • a) (telescopes (Nat.card A))).trans (killed a)
+
+end
+end Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials1.Factorials

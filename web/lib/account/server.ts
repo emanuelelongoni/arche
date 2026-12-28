@@ -72,6 +72,10 @@ export const ready = () =>
       sql()`create table if not exists study_handwriting (
         id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(), used json)`,
       sql()`create index if not exists study_handwriting_last on study_handwriting (reader, asked)`,
+      // The assistants that a reader let in: lib/account/assistants.ts.
+      sql()`create table if not exists study_assistants (
+        reader text not null, client text not null, name text not null, since timestamptz not null default now(), seen timestamptz,
+        primary key (reader, client))`,
       // `sender` only counts the reports of one day, and is taken away with the next day's first report.
       sql()`create table if not exists study_reports (
         id uuid primary key default gen_random_uuid(), sent timestamptz not null default now(),

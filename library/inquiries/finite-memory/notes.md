@@ -45,7 +45,9 @@ Without an atom, as far as a search shows: the sum read column by column, the co
 
 ## On trust
 
-1. For statements with sums and products there is no method that decides them.
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `logic.diagonal.mrdp`.
 
 Reported and not proved: that every method for sums is slow in the worst case, that the list of primes is complete, and the two open questions. The rule for the numbers of accepted words is proved for one machine and stated for all.
 

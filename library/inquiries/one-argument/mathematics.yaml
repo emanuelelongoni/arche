@@ -3,34 +3,55 @@
   place: 'Try algebraic'
   claim: 'There is a real number between $0$ and $1$ that solves no equation $a_nx^n + \dots + a_0 = 0$ with whole coefficients, not all $0$, and whose decimal digits a program calculates.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Decimal.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Decimal.certificate
+    scope: "A real strictly between zero and one, transcendental over the integers, whose actual decimal digits are primitive recursive and always 1 or 2. Diagonalizes against repeated polynomial comparisons at rational prefix cutoffs without requiring a sorted enumeration of roots."
 - id: some-fill
   place: 'Try gaps'
   claim: 'No program answers every number $n$ and gives $p_n(n) + 1$ whenever $p_n(n)$ has a value. None always answers $0$ or $1$ and gives the other one of the two whenever $p_n(n)$ is $0$ or $1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Programs.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Programs.some_fill
+    scope: "Neither a total successor extension nor a total binary flip of the diagonal exists in the enumeration of partial recursive programs."
 - id: safe
   place: 'Try hypergame'
   claim: 'Let a subset $S_a$ of $A$ be given for each $a$ in $A$. The set $E$ of those $a$ from which every walk, each step leading from $b$ to an element of $S_b$, comes to an end is none of the $S_a$. It is contained in the set of all $b$ that do not belong to $S_b$, and it can be smaller.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Safe.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Safe.certificate
+    scope: "Safety means absence of an infinite walk. The safe set differs from every successor set and lies inside the non-self-membership diagonal. The Boolean two-cycle exhibits strict inclusion."
 - id: fair-lenient
   place: 'Try fair, try lenient'
   claim: 'Let $T$ satisfy the conditions of Löb''s theorem and be free of contradiction, and let the players be sentences with $F \leftrightarrow \Box(\text{the other cooperates})$ for Fair and $L \leftrightarrow \neg\Box(\text{the other refuses})$ for Lenient, proved in $T$. Two Fairs both cooperate. Two Lenients both refuse. When Fair meets Lenient, Fair refuses.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Players.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Players.certificate
+    scope: "Outcomes by the stated external proof tests under consistency, diagonalization and the three derivability laws. Löb gives both matching outcomes. Neither proof sought in the mixed match exists, so Fair refuses and Lenient cooperates."
 - id: play
   place: 'Try unbeatable'
   claim: 'For each program that always answers $0$, $1$ or $2$ when it is given a number there is another such program that beats it in rock, paper, scissors, where each is given the number of the other. There is one program that beats every program that always answers. It does not always answer itself.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Programs.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Programs.play
+    scope: "For every total legal player a total counterplayer wins. A single partial player wins against every total legal player, makes only legal moves and diverges on its own code."
 - id: dial
   place: 'Try dial'
   claim: 'Let a table with a row and a column for each point of a set have entries on a circle. The row that is opposite to the diagonal at each place is no row of the table, and it is continuous if the diagonal is. Every continuous map from the numbers between $0$ and $1$, both included, to themselves leaves some number as it is.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Dial.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Dial.certificate
+    scope: "The antipodal diagonal differs from every row and inherits continuity from the diagonal. The intermediate value theorem applied to j(x) minus x gives a fixed point on the closed unit interval."
 - id: certain-answer
   place: 'Try total'
   claim: 'Let the theorems of $T$ be printed by a program, and let $T$ prove of no program wrongly that it always answers. Then there is a program that always answers, and of which $T$ does not prove it.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsOneArgument1/Programs.lean
+    declaration: Arche.Lessons.Astra.ClaimsOneArgument1.Programs.certain_answer
+    scope: "Diagonally increments an endless padded enumeration of provably total programs. Assumes recursively enumerable theorems, computable coding of totality statements and soundness only for those statements."

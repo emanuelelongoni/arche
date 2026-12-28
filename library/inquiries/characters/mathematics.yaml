@@ -3,54 +3,87 @@
   place: 'Try pairs'
   claim: 'The average of the $k$-th power of the number of cards in place, over all $n!$ arrangements of $n$ cards, is for $1 \le k \le n$ the number of ways to divide a set with $k$ elements into parts that are not empty. For $k = 2$, $n \ge 2$ it is $2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Powers.certificate
+    scope: "All fixed-card moments through n and the second moment by orbit averaging and a bijection with partitions"
 - id: ace
   place: 'Try ace'
   claim: 'An ace lies on top of $n \ge 3$ cards, and in each step two different cards, all pairs equally likely, change places. After $k$ steps the chance that it lies on top is $\frac1n + \left(1 - \frac1n\right)\left(\frac{n-3}{n-1}\right)^k$. For $n = 52$ this is at most $\frac2{52}$ from $k = 99$ on, and not for $k = 98$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Ace.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Ace.certificate
+    scope: "All n and k with exact 52-card threshold via the scalar action on zero-sum patterns computed by averaging swaps"
 - id: ways-back
   place: 'The law "The ways back"'
   claim: 'In a finite group $G$ let $K$ be a class with $N$ members. The number of rows $(g_1, \dots, g_k)$ from $K$ with the product $1$ is $\frac1{|G|}\sum_S d_S^2\left(\frac{N\chi_S(K)}{d_S}\right)^k$, over all irreducible characters.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Ways.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Ways.certificate
+    scope: "All finite groups and lengths including zero by the trace of the class sum power and the regular character column, given pairwise inequivalent irreducibles indexed by conjugacy classes"
 - id: circles-of-three
   place: 'Try threes'
   claim: 'The number of rows of $k \ge 1$ circles of three in the group of the arrangements of four cards whose product changes nothing is $\frac{2 \cdot 8^k + 4 \cdot (-4)^k}{24}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Circles.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Circles.certificate
+    scope: "All positive lengths of ordered three-cycle rows in S4 using the explicit two-state class recurrence with eigenvalues 8 and -4"
 - id: methane
   place: 'Try fifteen, try pitches, the law "Four pitches"'
   claim: 'The group of the $24$ symmetries of a regular tetrahedron acts on the displacements of its four corners and its centre, a space of dimension $15$. Without the shifts and the small turns a space of dimension $9$ is left, the sum of one irreducible space of dimension $1$, one of dimension $2$ and two alike ones of dimension $3$. So a symmetric linear map of it that commutes with the group has at most four different eigenvalues.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Methane.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Methane.certificate
+    scope: "Centred tetrahedral coordinates over ℂ with polar shifts and axial turns. Equivariant splitting and four-eigenvalue bound for all commuting maps"
 - id: heavy-hydrogen
   place: 'Try heavy'
   claim: 'With one hydrogen marked, the six symmetries that keep it divide the same space of dimension $9$ into $3$ parts of dimension $1$ and $3$ of dimension $2$. With two marked, the four symmetries that keep the pair divide it into nine parts of dimension $1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Methane.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Methane.heavy
+    scope: "Explicit decomposition of the same vibration representation on restriction to the stabilizers of one or two marked vertices"
 - id: football
   place: 'Try football'
   claim: 'The group of the $60$ turns of the icosahedron acts freely on the $60$ corners of the football. The displacements of dimension $180$, without the shifts and the small turns, fall into $46$ irreducible parts.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Sixty.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Sixty.football
+    scope: "Truncated vertices as directed edges. Free action, displacement tensor product, subtraction of two space characters and 46 irreducible summands at character level"
 - id: same-table
   place: 'Try same, try squares'
   claim: 'The group of the eight symmetries of the square and the group of the eight quaternions $\pm1, \pm i, \pm j, \pm k$ have the same table. For the row of dimension $2$ the average of $\chi(g^2)$ is $1$ for the first and $-1$ for the second.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Eight.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Eight.certificate
+    scope: "Complete common table with all conjugacy classes and distinct irreducible rows for D₄ and Q₈ and the opposite degree-two square averages"
 - id: table-of-sixty
   place: 'Try sixty'
   claim: 'The group of the $60$ turns of the icosahedron has irreducible spaces of the dimensions $1, 3, 3, 4, 5$. The numbers on its twelve corners fall into four simple parts, of the dimensions $1, 3, 3, 5$, no two alike.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Sixty.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Sixty.certificate
+    scope: "Actual icosahedral rotation group, complete list of distinct irreducible characters with degrees and character decomposition of the vertex action via traces and orthogonality"
 - id: all-from-one
   place: 'Try onerow'
   claim: 'Let $\chi$ be an irreducible character of degree $d$ of a finite group with $\chi(g) = d$ only for $g = 1$. Then each irreducible character occurs in some power $\chi^k$, $k \ge 0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/OneRow.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.OneRow.certificate
+    scope: "Every irreducible occurs with nonzero inner product in a character power by the interpolating polynomial argument"
 - id: large-determinant
   place: 'Try dedekind'
   claim: 'For a finite group and unknown numbers $x_g$ the determinant of the table $(x_{gh^{-1}})_{g,h}$ is $\prod_S D_S^{d_S}$ over the irreducible spaces $S$ over the complex numbers, where $D_S = \det\left(\sum_g x_g\,\rho_S(g)\right)$ is homogeneous of degree $d_S$. The $D_S$ are different for different $S$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCharacters1/Determinant.lean
+    declaration: Arche.Lessons.Astra.ClaimsCharacters1.Determinant.certificate
+    scope: "Group determinant as a multivariate polynomial for all finite groups. Simple group-algebra modules, evaluation, distinctness, homogeneity and exact degree"

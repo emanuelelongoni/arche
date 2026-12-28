@@ -3,39 +3,78 @@
   place: 'The law "What the slope says"'
   claim: 'Let $T$ have a continuous derivative near a fixed point $p$. If $|T''(p)| < 1$, every walk that begins near enough to $p$ converges to $p$. If $|T''(p)| > 1$, no walk converges to $p$ except one that hits $p$ exactly.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Local.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Local.stability
+    scope: "Attraction and repulsion from the fixed-point difference quotient. Differentiability just at the fixed point suffices."
 - id: no-room
   place: 'The law "When there is no room to escape"'
   claim: 'Let $T$ map a bounded closed interval $I$ to itself, with $|Tx - Ty| < |x - y|$ for all $x \ne y$. Then $T$ has exactly one fixed point, and every walk converges to it.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Power.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Power.compact
+    scope: "Every nonempty compact metric space, including bounded closed real intervals. Extends compactWeak to convergence by monotonicity of distances and a convergent subsequence."
 - id: power
   place: 'Try power'
   claim: 'Let $T$ map a complete space with a distance, not empty, to itself, and let $T^m$ be a contraction for some $m \ge 1$. Then $T$ has exactly one fixed point, and every walk with $T$ converges to it.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Power.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Power.power
+    scope: "On every nonempty complete metric space, extends Contractions.Power.power to full convergence via the finitely many residue classes, without continuity of T."
 - id: one-future
   place: 'The law "One future"'
   claim: 'Let $b > 0$, and let $F(t, y)$ be continuous for $0 \le t \le b$ and all $y$, with $|F(t, y) - F(t, z)| \le L|y - z|$ for some $L$. Then for each $a$ there is exactly one function $y$ on $[0, b]$ with $y''(t) = F(t, y(t))$ and $y(0) = a$. The walk of the map $(Ty)(t) = a + \int_0^t F(s, y(s))\,ds$ leads to it, uniformly on $[0, b]$, from every continuous function.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Future.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Future.one_future
+    scope: "Real Banach spaces with derivative within the interval, uniqueness on it and uniform convergence for every continuous initial curve by factorial bounds and Picard.power."
 - id: hutchinson-walk
   place: 'The law "Hutchinson''s theorem"'
   claim: 'Let $f_1, \dots, f_k$, $k \ge 1$, be maps of the plane that shrink all distances at least by a factor $q < 1$. From every bounded closed set $A$ that is not empty, the walk of $T(A) = f_1(A) \cup \dots \cup f_k(A)$ converges, in Hausdorff''s distance, to the one bounded closed set $K$, not empty, with $T(K) = K$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Sets.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Sets.hutchinson_walk
+    scope: "Finite nonempty families of plane contractions, unique fixed nonempty bounded closed set and Hausdorff convergence from every such set."
 - id: collage
   place: 'Try collage'
   claim: 'With the maps and the set $K$ of Hutchinson''s theorem, $d(A, K) \le \frac1{1-q}\,d(A, f_1(A) \cup \dots \cup f_k(A))$ for every bounded closed set $A$ that is not empty.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Sets.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Sets.collage
+    scope: "Full Hausdorff distance bound for every nonempty bounded closed picture and fixed picture."
 - id: repeated-sine
   place: 'Try sine'
   claim: 'Let $x_{n+1} = \sin x_n$. If $\sin x_0 > 0$, then $x_n\sqrt n \to \sqrt3$. If $\sin x_0 < 0$, then $x_n\sqrt n \to -\sqrt3$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Sine.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Sine.certificate
+    scope: "Both signed square-root asymptotics by reciprocal-square increments and Cesàro averaging."
 - id: double-angle
   place: 'Try cot'
   claim: 'For $f(x) = x^2 + 1$ Newton''s step is $\frac12\left(x - \frac1x\right)$, and it takes $\cot\theta$ to $\cot 2\theta$ whenever $\cot\theta$ is defined and not $0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsContraction1/Newton.lean
+    declaration: Arche.Lessons.Astra.ClaimsContraction1.Newton.double_angle
+    scope: "The derivative and actual Newton step for every nonzero real input, with the cotangent identity and defined doubled cotangent."
+- id: dust-everywhere
+  place: 'Try dust'
+  claim: 'Let $f_1, \dots, f_k$ be maps of the plane that shrink all distances at least by a factor $q < 1$, and $K$ the set of Hutchinson''s theorem. Let the maps be chosen independently, in each step with the same positive chances $p_1, \dots, p_k$ of sum $1$. Then for each start $x_0$, with probability $1$, for every point $z$ of $K$ and every $\varepsilon > 0$ some place $x_n$ of the walk has a distance less than $\varepsilon$ from $z$.'
+  lean:
+    status: open
+- id: three-basins
+  place: 'The paragraph after the piece basins'
+  claim: 'For Newton''s step $N(z) = z - \frac{z^3 - 1}{3z^2}$ and a zero $\zeta$ of $z^3 - 1$ let $A_\zeta$ be the set of the complex starts whose walk never meets $0$ and converges to $\zeta$. The three sets are open and no two have a common point. Every limit of points of $A_\zeta$ that does not belong to $A_\zeta$ is also a limit of points of each of the two other sets.'
+  lean:
+    status: open
+- id: no-return
+  place: 'The passage on two steps at a time'
+  claim: 'For $T(x) = 4x(1 - x)$ and $s = 1 - |1 - 2t|$ with $0 \le t \le 1$ we have $T\left(\sin^2\frac{\pi t}2\right) = \sin^2\frac{\pi s}2$. If $t$ is irrational, no two places of the walk from $\sin^2\frac{\pi t}2$ are equal, and the walk does not converge.'
   lean:
     status: open

@@ -477,7 +477,7 @@ For $y \ne 0$ we have $\frac{F(x, y) - F(0, y)}x = y\,\frac{x^2 - y^2}{x^2 + y^2
 
 One can feel this theorem on the lips. Hang a small weight on a rubber band and warm the band with a hair dryer. It does not become longer, as a wire would. It becomes shorter, so when it is warm it pulls more strongly. John Gough described this in 1805.
 
-*On trust*, from physics: for a rubber band there is a function $F(L, T)$ of its length and its temperature whose slope in the direction of $L$ is the force $f$ with which it pulls. The slope in the direction of $T$ is $-S$, where $S$ is a quantity called entropy. At a fixed length, $S$ grows with the temperature. And if one stretches the band quickly, so that no heat can flow, $S$ stays as it is.
+From physics we take this: for a rubber band there is a function $F(L, T)$ of its length and its temperature whose slope in the direction of $L$ is the force $f$ with which it pulls. The slope in the direction of $T$ is $-S$, where $S$ is a quantity called entropy. At a fixed length, $S$ grows with the temperature. And if one stretches the band quickly, so that no heat can flow, $S$ stays as it is.
 
 :::try rubber
 What happens if you stretch a rubber band quickly? Predict it, and then hold it to your lips.
@@ -621,7 +621,7 @@ If a state has the average $-m$ with $m > \frac12$, then the weight of the rever
 Let $J = 2$. For each $N$, $\mu_N(h)$ tends to $0$ as the field $h > 0$ tends to $0$. But for each $h > 0$, however small, $\mu_N(h) > 0.4$ for all large $N$.
 :::
 
-*First the field away, then the large nail: $0$. First the large nail, then the field away: never below $0.4$.* (*On trust:* for each $h > 0$ the numbers $\mu_N(h)$ do settle on a limit as $N$ grows. Our estimate shows only that this limit cannot be less than $0.4$.) The two limits cannot be exchanged. And this is not a defect of the calculation. *It is the magnet.* The trace of a field that is no longer there is exactly the difference between the two orders.
+*First the field away, then the large nail: $0$. First the large nail, then the field away: never below $0.4$.* (We have not shown that the numbers $\mu_N(h)$ settle on a limit as $N$ grows. But whatever they do, from some $N$ on they stay above $0.4$.) The two limits cannot be exchanged. And this is not a defect of the calculation. *It is the magnet.* The trace of a field that is no longer there is exactly the difference between the two orders.
 
 Look at the proof for the place where the pace was lost. The factor $e^{-Nh}$ is small only if $N$ is large compared with $\frac1h$. The weaker the field, the larger the nail must be. For a real nail $N$ is about $10^{23}$, so a field that deserves the name "zero" would have to be absurdly weak. The nail is finite, and still the order in which $N$ comes first describes it, and the other one does not.
 
@@ -635,7 +635,7 @@ $$\mu_N(h) = \frac{e^h - e^{-h}}{e^h + e^{-h}} .$$
 There is no $N$ on the right side. So the limit with $N$ is reached at once, for all $h$ together, and both orders give $0$. A hot nail has no memory, whatever its size.
 :::
 
-*Move $J$ in the picture from $0$ to $2$, with a large $N$.* Somewhere on the way the middle hill splits into two. *On trust:* in the limit this happens exactly at $J = 1$. Up to there both orders give $0$, and beyond it they disagree.
+*Move $J$ in the picture from $0$ to $2$, with a large $N$.* Somewhere on the way the middle hill splits into two. In the limit [this happens exactly at $J = 1$](A:prob.ising.curie-weiss). Without a field, and up to $J = 1$, nearly all of the chance gathers round $m = 0$ as $N$ grows. Beyond it the chance gathers round two values, $m^*$ and $-m^*$, one half round each, where $m^*$ is the positive solution of $m = \frac{e^{Jm} - e^{-Jm}}{e^{Jm} + e^{-Jm}}$.
 
 Ice and water, iron above and below its temperature: there is no sharp border in any finite crowd, for all its functions are smooth. The sharp borders of nature live in the limit, and they show themselves in limits that must not change places. A soft picture got an edge in the same way.
 
@@ -704,9 +704,9 @@ The chance tends to $\frac6{\pi^2} = 0.6079\dots$ Two exchanges, and the lake ha
 
 ## Still open
 
-**A magnet with neighbours.** In our nail each arrow sees all others. In a crystal it sees mainly its neighbours, and by quantum theory it is no simple arrow with two directions. The usual model for this is that of Werner Heisenberg. Hardly anybody doubted that in space, at low temperature, it is a magnet, but for a very long time there was no proof. *On trust:* a paper of 2012 by Michele Correggi and Alessandro Giuliani still calls it an important open problem. In September 2026 a proof was announced, found by a computer system. It says that at every sufficiently low temperature an endless crystal has a state of equilibrium in which the arrows prefer one direction, although there is no field. Its formal version has been checked by computer. As far as we know, no expert has yet published a review of the written proof.
+**A magnet with neighbours.** In our nail each arrow sees all others. In a crystal it sees mainly its neighbours, and by quantum theory it is no simple arrow with two directions. The usual model for this is that of Werner Heisenberg. Hardly anybody doubted that in space, at low temperature, it is a magnet, but for a very long time there was no proof. A paper of 2012 by Michele Correggi and Alessandro Giuliani still calls it an important open problem. In September 2026 a proof was announced, found by a computer system. It says that at every sufficiently low temperature an endless crystal has a state of equilibrium in which the arrows prefer one direction, although there is no field. Its formal version has been checked by computer. As far as we know, no expert has yet published a review of the written proof.
 
-**Water without friction.** Stir water, and it comes to rest, because its friction turns motion into heat. Let the friction become smaller and smaller. In experiments with strong turbulence the loss does not seem to become smaller with it. But a smooth flow with friction $0$ loses nothing. So here, too, "first the limit of the flow" and "first the limit of the loss" seem to disagree, and what runs away goes into ever smaller eddies. *On trust:* a proof from the equations of fluids is missing, and in 2025 a large calculation even suggested that without walls the loss does die out.
+**Water without friction.** Stir water, and it comes to rest, because its friction turns motion into heat. Let the friction become smaller and smaller. In experiments with strong turbulence the loss does not seem to become smaller with it. But a smooth flow with friction $0$ loses nothing. So here, too, "first the limit of the flow" and "first the limit of the loss" seem to disagree, and what runs away goes into ever smaller eddies. As far as we know, a proof from the equations of fluids is missing, and in 2025 a large calculation even suggested that without walls the loss does die out.
 
 :::answer 3
 **When may two limits change places?** Answer for the last time. A good answer says what can be lost, who prevents it, and what a disagreement can mean.

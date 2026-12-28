@@ -271,7 +271,7 @@ One builds a machine for each part of the statement, from the inside to the outs
 
 Mojżesz Presburger proved in 1929 that there is such a method, in another way. It can take very long. Each "there is" can make $2^n$ notes out of $n$, and the next "not" forces one to carry this out. It has been proved that in the worst case every method needs a number of steps that grows even faster than $2^n$ with the length of the statement. But this one always comes to an end.
 
-And with products? "There are $x$ and $y$, both larger than $1$, with $x \cdot y = n$" speaks about primes. *On trust:* for statements with sums *and* products there is no such method. Alonzo Church proved this. So there must be a place where the small sheet fails, and it must lie somewhere near multiplication.
+And with products? "There are $x$ and $y$, both larger than $1$, with $x \cdot y = n$" speaks about primes. For statements with sums *and* products there is no such method, [not even for those that only say that an equation has a solution](A:logic.diagonal.mrdp). Alonzo Church was the first to prove that there is no method for all of them. So there must be a place where the small sheet fails, and it must lie somewhere near multiplication.
 
 :::read R:dev.logic.sentences.quantifiers.always-awake | What changes if "every" and "some" change places?
 At every moment somebody is awake. Is somebody awake at every moment?

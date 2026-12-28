@@ -553,7 +553,7 @@ What would the account say for $n$ and for $404\,n$ if there were none? And $e^6
 If there were none, the sum of $\frac{\ln p}p$ would be the same for $n$ and for $404n$. But for $n$ it is less than $\ln n + 3$, and for $404n$ it is more than $\ln 404n - 3 = \ln n + \ln 404 - 3$. So $\ln 404 < 6$, and that is false.
 :::
 
-*On trust:* instead of $404$ one may write $2$. For every $n \ge 1$ there is a prime $p$ with $n < p \le 2n$. Joseph Bertrand conjectured it in 1845, and Chebyshev proved it in 1852, with the difference of bills that we have used, and with better constants. The stripes show how it might go. If the last stripe were empty, only the primes below $\frac{2n}3$ could pay for $\binom{2n}n$, and they are not enough.
+Instead of $404$ one may write $2$. [For every $n \ge 1$ there is a prime $p$ with $n < p \le 2n$](A:nt.primes.bertrand). Joseph Bertrand conjectured it in 1845, and Chebyshev proved it in 1852, with the difference of bills that we have used, and with better constants. The stripes show how it might go. If the last stripe were empty, only the primes below $\frac{2n}3$ could pay for $\binom{2n}n$, and they are not enough.
 
 ## Bills of another kind
 
@@ -664,7 +664,7 @@ A few numbers with unusually many prime factors are so rich in divisors that the
 
 **Between squares.** Is there always a prime between $n^2$ and $(n+1)^2$? As far as one has counted, there are plenty. A proof is missing.
 
-**How evenly.** $\frac{T(n)}n$ tends to $1$. How far can $T(n)$ be from $n$? If the Riemann hypothesis is true, the distance is not much larger than $\sqrt n$. In November and December 2026 two proofs of this hypothesis were announced, both found with the help of computer systems. Computers have checked them step by step, and mathematicians are now working to understand them. In the world without carrying one sees something like this at once: there the error in $2^n$ is at most $2 \cdot 2^{n/2}$, twice the square root.
+**How evenly.** $\frac{T(n)}n$ tends to $1$. How far can $T(n)$ be from $n$? If the Riemann hypothesis is true, the distance is not much larger than $\sqrt n$. In November and December 2026 two proofs of this hypothesis were announced, both found with the help of computer systems. According to the announcements a computer has checked every step of each, down to a formal statement of the hypothesis. Mathematicians are now working to understand them. In the world without carrying one sees something like this at once: there the error in $2^n$ is at most $2 \cdot 2^{n/2}$, twice the square root.
 
 :::answer 3
 **Who decides how many primes there are?** Answer for the last time. Say what is given, what follows from it, and what does not.

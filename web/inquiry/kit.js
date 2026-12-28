@@ -4,7 +4,7 @@ import katex from "katex";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 export const tex = (s, displayMode = false) => katex.renderToString(s, { displayMode, throwOnError: false });
 
-/** `$…$`, `$$…$$`, `*…*`, `**…**` and links; `R:` is a reading and `Q:` an inquiry. */
+/** `$…$`, `$$…$$`, `*…*`, `**…**` and links; `R:` is a reading, `Q:` an inquiry and `A:` an entry of the library. */
 export function inline(s) {
   const kept = [];
   const keep = (h) => `\u0001${kept.push(h) - 1}\u0002`;
@@ -12,7 +12,7 @@ export function inline(s) {
   return esc(s)
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(tex(open(t), true)))
     .replace(/\$([^$]+?)\$/g, (_, t) => keep(`<span class="m">${tex(open(t))}</span>`))
-    .replace(/\[([^\]]+)\]\(([RQ]):([^)]+)\)/g, (_, t, k, id) => `<a href="/${k === "R" ? "read" : "inquiry"}/${id}">${t}</a>`)
+    .replace(/\[([^\]]+)\]\(([RQA]):([^)]+)\)/g, (_, t, k, id) => `<a href="/${{ R: "read", Q: "inquiry", A: "atom" }[k]}/${id}">${t}</a>`)
     .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/\*([^*]+)\*/g, "<i>$1</i>")

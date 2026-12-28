@@ -3,69 +3,111 @@
   place: 'Try column'
   claim: 'The machine with the notes "carry $0$", "carry $1$" and "lost" that reads the columns of the binary digits of $x$, $y$, $z$, units first, with noughts in front so that all are equally long, says yes exactly if $x + y = z$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Columns.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Columns.certificate
+    scope: "Three-state carry DFA on all equal-width binary columns, including zero padding."
 - id: coins
   place: 'Try pay'
   claim: 'The lucky machine whose notes are the carries $0, \dots, 9$, and which guesses digits $a$, $b$ and needs the last digit of $3a + 7b + c$ to be the digit read, accepts the binary digits of $n$, units first and with enough noughts in front, exactly if $n = 3x + 7y$ with whole $x, y \ge 0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Coins.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Coins.certificate
+    scope: "Ten-state NFA accepts exactly 3x+7y on any binary input, units first."
 - id: there-is
   place: 'Try exists'
   claim: 'Let a machine recognise the words of columns of pairs $(x, y)$ with some property, whatever noughts stand in front. Then a machine recognises the $x$ for which there is a $y$ with this property, whatever noughts stand in front.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Sums.thereIs
+    scope: "Projection for arbitrary remaining variables via subset construction and bounded search for a witness tail with zero padding on all retained tracks."
 - id: sums-decided
   place: 'The law "Sums can be decided"'
   claim: 'For every statement about $0, 1, 2, \dots$ built from sums, equality, given numbers, "and", "or", "not", "there is" and "for all" there is a machine that reads the values of its free letters column by column and says whether it is true for them. There is a method that finds this machine from the statement, so there is one that decides every statement without free letters.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Sums.certificate
+    scope: "Executable compiler on terms and quantified formulas, correctness on every binary input and executable truth test for closed sentences."
 - id: bring-together
   place: 'Try meet'
   claim: 'Let a machine have $n \ge 1$ notes, and let there be for any two notes a word that leads both to the same note. Then there is a word with at most $(n-1)\cdot\frac{n(n-1)}2$ letters that leads all notes to the same one.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Bring.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Bring.certificate
+    scope: "Pairwise synchronization gives a common word within the stated bound by shortest paths of unordered pairs and successive image reductions."
 - id: prime-table
   place: 'The table of the $26$ primes'
   claim: 'Each prime number, written with ten digits, contains one of the $26$ numbers of the table, if digits may be left out. The $26$ numbers are primes, and none of them contains another.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/PrimeTable.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.PrimeTable.certificate
+    scope: "All decimal primes by induction with 18 prefix invariants, plus primality and the subsequence antichain check on the 26 entries."
 - id: no-primes
   place: 'Try primes'
   claim: 'No machine recognises the prime numbers in binary, read from the largest digit on.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/NoPrimes.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.NoPrimes.certificate
+    scope: "Pumps the loop p times and uses Fermat to rule out even recognizers required correct only on inputs beginning with one."
 - id: silent-circle
   place: 'Try silent'
   claim: 'Let the set consist of the words that have first some letters $c$, then some $a$, then some $b$, each perhaps none, and that have as many $a$ as $b$ if there is exactly one $c$. Every word $w$ of the set that is not empty is $yz$ with $y$ not empty such that $z$, $yz$, $yyz$, … all belong to the set. But no finite machine recognises the set.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Silent.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Silent.certificate
+    scope: "Pumps a nonempty initial segment of length at most two and uses Automata.FalsePumping for nonregularity after renaming letters."
 - id: undo
   place: 'The law "Back at the beginning"'
   claim: 'Let every move of a toy be a one-to-one map of its positions onto themselves, with finitely many moves, each undone by a row of moves. A machine recognises the rows of moves that lead back to the beginning exactly if only finitely many positions can be reached, and the smallest one has as many notes as these positions.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Undo.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Undo.certificate
+    scope: "Equivalence, machine on reachable positions and matching lower bound, even without restricting alphabet size."
 - id: tester
   place: 'The law "When the tester may go home", try sort'
   claim: 'If two machines with $m \ge 1$ and $n \ge 1$ notes give the same answer to all words with at most $m + n - 2$ letters, they give the same answer to all words.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Tester.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Tester.certificate
+    scope: "Equality on lengths through m+n−2 implies equality on all words via bounded futures on the disjoint union."
 - id: no-infinite-bad
   place: 'Try bad, try list'
   claim: 'In each infinite sequence of words over a finite alphabet some word is contained in a later one, if letters may be left out. So each set $L$ of words has finitely many words such that each word of $L$ contains one of them, and a machine recognises the words that contain a word of $L$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/NoBad.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.NoBad.certificate
+    scope: "Good pair, finite minimal basis and regular upward closure using Automata.Higman and Automata.Subwords."
 - id: as-often
   place: 'Try often'
   claim: 'A machine recognises the words of $0$ and $1$ in which $01$ and $10$ occur equally often. None recognises the words with as many noughts as ones.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/Often.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.Often.certificate
+    scope: "Counts adjacent pairs, proves the five-state recognizer minimal and proves equal digit counts nonregular."
 - id: first-half
   place: 'Try halves'
   claim: 'If a machine recognises $L$, then a machine recognises the words $u$ to which there is a word $v$ of the same length with $uv$ in $L$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/FirstHalf.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.FirstHalf.certificate
+    scope: "Regularity with the current state and set of states admitting a continuation of matching length, using Automata.Halves."
 - id: by-three
   place: 'Try counting'
   claim: 'Let $x_n$ be the number of words of $0$ and $1$ with $n$ letters whose number in binary is divisible by $3$. Then $x_{n+3} = 2x_{n+2} + x_{n+1} - 2x_n$, and $x_7 = 43$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFiniteMemory1/ByThree.lean
+    declaration: Arche.Lessons.Astra.ClaimsFiniteMemory1.ByThree.certificate
+    scope: "Counts all fixed-width binary words, proves the recurrence with the subtracted term moved left and x₇ = 43."

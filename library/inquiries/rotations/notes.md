@@ -18,12 +18,14 @@ Opened on 27 December 2026. They are surveys and articles of an encyclopaedia, a
 
 ## On trust
 
-1. The shapes that one gets by gluing the sides of a polygon (classification of surfaces with borders). The text points to chapter 5 of "Two names for one place" (`gluing-spaces`), which proves it.
-2. Two patterns are of the same kind exactly if they have the same bill.
-3. The hyperbolic plane exists and has a triangle for each triple with a price above 2, and the images in its mirrors fit together.
-4. There are finitely many kinds of patterns in each dimension, with the numbers for dimensions 3 and 4.
-5. The theorem of Bourgain and Gamburd.
-6. The number of kinds in six dimensions.
+Still without a proof in the text or in the library:
+
+1. Two patterns are of the same kind exactly if they have the same bill.
+2. There are finitely many kinds of patterns in each dimension.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `geo.hyperbolic.half-plane`, `geo.hyperbolic.area`, `geo.hyperbolic.angles`, `geo.tilings.poincare`.
+
+Told as history, with the source in the text, and no argument leans on it: Bourgain and Gamburd 2007; the counts of kinds, for six dimensions Plesken and Schulz 2000 ([Space group](https://en.wikipedia.org/wiki/Space_group)).
 
 ## Theorems
 

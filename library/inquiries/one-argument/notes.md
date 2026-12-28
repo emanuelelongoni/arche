@@ -48,11 +48,13 @@ Without an atom, as far as a search shows: a number that solves no equation, by 
 
 ## On trust
 
-1. Addition and multiplication are enough to speak about the runs of programs.
-2. The usual theory of whole numbers has the three laws of "has a proof".
-3. McCallum's theorem on the bar.
-4. Tarski's complete theory of the real numbers.
-5. The machine with 745 states.
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `logic.diagonal.mrdp`, `logic.diagonal.second-incompleteness`, `logic.real.elimination`.
+
+Told as history, with the source in the text, and no argument leans on it: McCallum 2020; Riebel 2023, the machine with 745 states ([Busy beaver](https://en.wikipedia.org/wiki/Busy_beaver)).
+
+On Tarski the text says what `logic.real.elimination` proves. It no longer speaks of his axioms.
 
 ## Checked, and not
 

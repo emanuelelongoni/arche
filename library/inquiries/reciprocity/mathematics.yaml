@@ -3,44 +3,71 @@
   place: 'The law "A test with a coin", try onewitness, try halfwitness'
   claim: 'Let $n$ be odd, above $1$ and not a prime. For at least half of the remainders $a$ that have no common factor with $n$, $a^{(n-1)/2}$ and the sign $s_n(a)$, Jacobi''s symbol, are different modulo $n$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Coin.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Coin.certificate
+    scope: "All odd composite moduli greater than one. Counts the mismatching units with the Jacobi symbol and proves at least half mismatch."
 - id: nine
   place: 'Try nine'
   claim: 'The primes that divide some number $x^3 - 3x + 1$ with whole $x$ are $3$ and exactly the primes that leave $1$ or $8$ on division by $9$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Cubic.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Cubic.nine
+    scope: "For every prime the cubic has an integer root modulo that prime exactly at 3 and the two indicated classes modulo 9. Uses primitive ninth roots over the algebraic closure and Frobenius."
 - id: one-sign
   place: 'The law "There is only one sign"'
   claim: 'For an odd prime $p$ there is only one map from the remainders $1, \dots, p-1$ to $\{+, -\}$ that respects products and is not constant. It gives $+$ exactly to the squares.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Signs.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Signs.one_sign
+    scope: "Existence and uniqueness among all nonconstant multiplicative functions on the nonzero remainders with values plus or minus one. Identifies precisely the positive class."
 - id: columns
   place: 'The law "The columns"'
   claim: 'Let $a \ge 1$ be whole. Whether $a$ is a square modulo a prime $p$ that does not divide $2a$ depends only on the remainder of $p$ on division by $4a$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Columns.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Columns.certificate
+    scope: "Identical residue modulo 4a gives identical square status for every pair of primes not dividing 2a. Uses periodicity of the Jacobi symbol."
 - id: no-deceiver
   place: 'The law "Nobody deceives every prime", try unmask'
   claim: 'A whole number that is a square modulo every prime is a square. For each whole number $a$ that is no square there is an odd positive $n$ without a common factor with $a$ and with $s_n(a) = -1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Deceiver.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Deceiver.certificate
+    scope: "All integers, including negative inputs. Proves both the local-to-global implication and existence of a positive odd coprime modulus with Jacobi sign minus one, in fact an odd prime."
 - id: no-exception
   place: 'The law "The law without an exception"'
   claim: 'Let $p$ and $q$ be different odd primes, and let $p^*$ be the one of $p$, $-p$ that leaves $1$ on division by $4$. Then $q$ divides some $x^2 - p^*$ exactly if $q$ is a square modulo $p$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Star.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Star.certificate
+    scope: "Identifies the signed prime congruent to one modulo four and proves the integer divisibility equivalence by quadratic reciprocity."
 - id: cube-two
   place: 'Try cubic'
   claim: 'Every prime that leaves $2$ on division by $3$ divides some number $x^3 - 2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Cubic.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Cubic.cube_two
+    scope: "For every prime congruent to two modulo three including two, proves existence of an integer whose cube is two modulo the prime."
 - id: ends-in-nine
   place: 'Try endnine'
   claim: 'There are infinitely many primes whose last digit is $9$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Ends.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Ends.certificate
+    scope: "Infinitely many primes ending in nine by applying the factor argument to five times the square of twice a factorial minus one."
 - id: long-run
   place: 'Try longrun'
   claim: 'For an odd prime $p$ the least positive number that is no square modulo $p$ is less than $1 + \sqrt p$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReciprocity1/Signs.lean
+    declaration: Arche.Lessons.Astra.ClaimsReciprocity1.Signs.long_run
+    scope: "Proves existence of the least positive nonsquare modulo any odd prime and its strict bound using the library proof by the first multiple beyond the prime."

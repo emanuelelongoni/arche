@@ -45,9 +45,17 @@ The statements of the atoms on the branch `claude/inquiry-uniform-fibres` marked
 | The next quotient, between $\frac1k$ and $\frac2k$; averages of quotients without a bound | no atom | |
 | Stick, bulbs, new values, longest run | no atom | |
 
-*On trust* in the text: the means of all powers determine how a random point on the circle is spread. Quoted without proof as well: that Champernowne's number has the right shares, and what stands under "Still open".
+Quoted without proof as well: that Champernowne's number has the right shares, and what stands under "Still open".
 
 Left to others on purpose: the number of prime factors (`primes-first` has Turán's proof), walks of the lead (`walks`), averages without chance and first digits (the arc "On average").
+
+## On trust
+
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `top.compact.stone-weierstrass`.
+
+That the means of all powers determine the spread on the circle is now derived from `top.compact.stone-weierstrass`.
 
 ## Checked, and not
 

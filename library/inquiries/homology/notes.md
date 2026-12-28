@@ -20,10 +20,14 @@ The proof about the fence, by the parity of a ray, was worked out for this text.
 
 ## On trust
 
-1. The three numbers are the same for any two nets on one shape. The text proves that a finer net has the same numbers.
-2. No method decides for every net whether a thread can be pulled together.
-3. Pulling a thread without a break comes down to steps across faces and to taking out pieces that run to and fro.
-4. The growth of the sum in "Still open" and the Riemann hypothesis are equivalent.
+Still without a proof in the text or in the library:
+
+1. Pulling a thread without a break comes down to steps across faces and to taking out pieces that run to and fro.
+2. The growth of the sum in "Still open" and the Riemann hypothesis are equivalent. `nt.explicit.riemann-hypothesis` is about another sum, over the prime powers, and does not say this.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `top.singular.simplicial`, `grp.undecidable.novikov-boone`, `top.homotopy.deformation`, `top.singular.homotopy`.
+
+New in the text on 28 December 2026: that words in a group are threads in a net with one corner, for `grp.undecidable.novikov-boone`.
 
 ## The twisted band over a table
 
@@ -45,8 +49,11 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | Exchange rates | `x.comb.heights.rates` |
 | The linking number | `top.intersections.linking` (smooth curves, by an integral) |
 | Two blankets | `top.simplicial.mayer-vietoris` |
+| The bars | `ring.quivers.barcode` (b), by adding earlier columns to later ones |
 
-No atom was found, by a search through names and words, for these: heights and rounds as the two parts of all results; the watched forest; the task of the two walls for closed sets in space; what an arc or a closed curve leaves outside; no twisted band over a table; the bars; the surface of the drilled cube; the shape made of numbers.
+Three differences of convention. The sign of a crossing here is the opposite of the one in `top.intersections.linking` (c): the upper thread to the east and the lower one to the south count $+1$ here. Whether the number is $0$, or even, does not depend on this. A difference of heights is here the beginning less the end, in `comb.heights.differences` the end less the beginning. And `top.simplicial.torus` calculates with one net of seven corners, while `top.singular.simplicial` (c) speaks of nets of triangles, so a glued polygon has to be cut into such a net first.
+
+No atom was found, by a search through names and words, for these: heights and rounds as the two parts of all results; the watched forest; the task of the two walls for closed sets in space; what an arc or a closed curve leaves outside; no twisted band over a table; the surface of the drilled cube; the shape made of numbers.
 
 ## Neighbours
 

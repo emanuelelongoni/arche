@@ -66,7 +66,7 @@ $A$ is $(1, 0, 0)$ and $B$ is $(0, 1, 0)$. The middle needs $z = 0$ and equal we
 There are points of this world in every spot of the paper, however small, since fractions lie everywhere. So whatever region you name for your next point, the other person can serve you from the world. You never leave it, and the middle is not in it.
 
 :::law A ruler alone cannot halve
-Let $A$ and $B$ be two points. There is no construction with a ruler alone that reaches the middle of $AB$ for every position of the further points.
+Let $A$ and $B$ be two different points. There is no construction with a ruler alone that reaches the middle of $AB$ for every position of the further points.
 :::
 
 It was not enough to say that all ways fail. We found something that *all ways have in common*: a world that contains the beginning, that no stroke can leave, and in which the goal is missing.
@@ -682,7 +682,7 @@ It is no proof. With the same words one could show that $\frac13$ cannot be draw
 
 So "cannot be drawn" does not mean that one cannot come close. It never means that. Every real number has fractions as near to it as one likes.
 
-There are also numbers that have no equation at all. *On trust:* $\pi$ is one of them. If one could draw a square with the area of a circle of radius $1$, its side $\sqrt\pi$ would be reachable, and so would $\pi$. But every reachable number solves an equation with fractions as coefficients. So the circle cannot be squared.
+There are also numbers that have no equation at all. [The number $\pi$ is one of them](A:nt.transc.values), as Ferdinand von Lindemann proved in 1882. If one could draw a square with the area of a circle of radius $1$, its side $\sqrt\pi$ would be reachable, and so would $\pi$. But every reachable number solves an equation with fractions as coefficients. So the circle cannot be squared.
 
 ## Four problems
 

@@ -27,7 +27,13 @@ Titles and statements were compared, no certificates.
 
 ## On trust
 
-The function F(L, T) of the rubber band; that the magnet begins at J = 1 exactly, and that for h > 0 the magnetisation has a limit as N grows; that the ferromagnet with neighbours has an announced proof since September 2026; that the loss without friction is open, with the calculation of 2025.
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `prob.ising.curie-weiss`.
+
+Told as news or knowledge from outside, without the mark: The function $F(L,T)$ of the rubber band is physics, and the text says so.
+
+The text no longer says that the magnetisation settles for each $h>0$, nor that both orders agree up to $J=1$. It says what `prob.ising.curie-weiss` proves.
 
 ## Sources, opened on 27 December 2026
 

@@ -35,6 +35,16 @@ The atoms are on `claude/inquiry-uniform-fibres`, each with a certificate. Their
 
 Without an atom, as far as a search shows: where a walk can settle, what the slope says, the estimate from the last step, the bound on the sum of all mistakes, the change of the fixed point with the step, the rate of the repeated sine, the pair that is born at $r = 3$ (calculated in an example of the library), the estimate for collages, the doubled angle in Newton's method for $x^2 + 1$, and the four problems at the end. Kepler's equation is an exercise in the library.
 
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. Bessaga's theorem on a distance for the step $3n+1$.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `top.dynamics.tent`, `ana.conformal.montel`, `ana.complex.identity`.
+
+New in the text on 28 December 2026: that the dust comes near every point, and that the three sets for $z^3 = 1$ have one border, with `ana.conformal.montel` and `ana.complex.identity`.
+
 ## Checked, and not
 
 `check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script. No sentence has been compared with a certificate, and the corrected text waits for its second independent reading. GPT-6.3 Astra reviewed the mathematics at 636960948 (round 1), and its findings were worked in. Safari, Firefox and a real phone were not tried.

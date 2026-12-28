@@ -3,17 +3,26 @@
   place: 'Try chordspace'
   claim: 'The space of all pairs of points of a circle, without an order and with repetition allowed, is a Möbius band. The pairs of equal points form its edge.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Notes.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Notes.certificate
+    scope: "Explicit homeomorphism between the rectangle with a reversed seam and the symmetric square of the circle. Identifies precisely the edge with repeated pairs."
 - id: three-notes
   place: 'Try triads'
   claim: 'The space of all triples of points of a circle, without an order and with repetition allowed, is a prism over an equilateral triangle whose ends are glued after a third of a turn, so it is a solid ring.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Torus.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Torus.certificate
+    scope: "Explicit homeomorphisms from the triangular prism with cyclic end gluing to the quotient of circle triples by all six permutations and from that quotient to a circle times a closed disk. Repetitions are allowed."
 - id: no-mean
   place: 'Try mean'
   claim: 'There is no continuous map $M$ from pairs of points of a circle to the circle with $M(x, y) = M(y, x)$ and $M(x, x) = x$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Mean.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Mean.certificate
+    scope: "No continuous symmetric map from the product of two unit circles to the circle restricts to the identity on the diagonal. Lifting angles would force twice an integer to equal one."
 - id: rectangle
   place: 'The law "Vaughan''s theorem"'
   claim: 'On every closed curve in the plane that does not cross itself there are four points that are the corners of a rectangle.'
@@ -23,24 +32,39 @@
   place: 'Try sides'
   claim: 'A surface in space that consists of finitely many flat triangles, two of which meet along each edge and which otherwise do not cross, has an inside and an outside: the points off the surface fall into two sets, so that every way that crosses the surface once inside a triangle leads from one to the other.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Sides.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Sides.certificate
+    scope: "A locally constant parity coloring off the mesh changes at every single interior crossing. Uses generic coordinates in which each triangle projects nondegenerately with distinct vertex abscissas. Choice of coordinates and reparametrizing the crossing to time zero are not formalized."
 - id: five-rods
   place: 'The chapter "A frame that moves"'
   claim: 'The shapes of a closed frame of five rods of equal length in the plane, with one rod fixed, where rods may lie across one another, form a surface in one piece that is a ball with four handles.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Frame.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Frame.certificate
+    scope: "The connected unit-vector closure space is homeomorphic to two tori each with three open disks removed, joined at one rim by identity and at two by cylinders with a half-turn. This gives a concrete genus-four model, without a general surface classification or genus invariant."
 - id: octave
   place: 'Try octave'
   claim: 'Glue $x$ and $2x$ for all $x > 0$. The result is a circle. If one glues $x$ and $2x$ for all $x \ge 0$, every continuous function on the glued space is constant.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Octave.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Octave.certificate
+    scope: "The positive doubling quotient is homeomorphic via log to the circle of circumference log 2. Every continuous map from the nonnegative doubling quotient to a Hausdorff space is constant."
 - id: fractions
   place: 'Try constant'
   claim: 'Glue two positive numbers if their quotient is a fraction of whole numbers. Every continuous function on the glued space is constant, and it has more than one point.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Fractions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Fractions.certificate
+    scope: "The positive rational-ratio quotient separates the classes of 1 and √2, yet every continuous map into a T1 space is constant, by density of the class of 1."
 - id: lines
   place: 'Try lines'
   claim: 'The space of all straight lines of the plane is a Möbius band without its edge. One cannot choose one of the two sides of each line continuously.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGluingSpaces1/Lines.lean
+    declaration: Arche.Lessons.Astra.ClaimsGluingSpaces1.Lines.certificate
+    scope: "Line space has the quotient topology on unit normals and signed distances modulo equality of point sets. Identifies it with the open Möbius band in the double cover model and rules out any continuous choice of normal direction."

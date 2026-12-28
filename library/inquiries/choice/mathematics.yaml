@@ -3,59 +3,95 @@
   place: 'The law "The fair rule"'
   claim: 'For $n \ge 1$ there is a map that assigns to each tournament on $n$ things one of the things and is carried along by every renaming of the things exactly if $n$ is $1$, $2$ or $4$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Tournaments.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Tournaments.fair_rule
+    scope: "Classifies equivariant tournament selectors for every nonempty finite type."
 - id: four-from-two
   place: 'The law "Four from two"'
   claim: 'Without the axiom of choice: if there is a map that chooses an element from each set with two elements, then there is one that chooses an element from each set with four.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Tournaments.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Tournaments.four_from_two
+    scope: "Builds a selector on unordered four-element subsets from pair choices with decidable excluded middle and no Classical.choice."
 - id: no-winning-plan
   place: 'The law "No plan", try steal'
   claim: 'Let a function on the rows of zeros and ones change its value whenever one place of the row is changed. In the game of the text, in which two players by turns fix finitely many further places, at least one, and the value of the function at the whole row decides, neither player has a winning strategy.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Game.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Game.certificate
+    scope: "Both roles in the nonempty finite block game. Copies replies on two boards and proves their infinite rows differ at just one position."
 - id: climb
   place: 'The law "The end of the climb"'
   claim: 'Without the axiom of choice: for each map $f$ from the parts of a set $X$ to $X$ there is a well-ordered part $W$ of $X$ such that $f(\{y \in W : y < x\}) = x$ for each $x$ in $W$, and $f(W) \in W$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Climb.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Climb.climb
+    scope: "Given any map on subsets proves a genuine well-order on a subset with the stated predecessor and stopping equations. Explicit excluded middle and no Classical.choice."
 - id: hardin-taylor
   place: 'The law of Hardin and Taylor, try gaps'
   claim: 'Grant the axiom of choice. There is a map that assigns to each moment $t$ on the line and each history before $t$ a guess, on or off, such that for each history of the whole line the set of the moments with a wrong guess is countable.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/History.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.History.now
+    scope: "A prediction function taking only time and the strict past makes at most countably many errors on every real-time Boolean history."
 - id: a-little-future
   place: 'Try future'
   claim: 'With the same method, for each history the set of the moments $t$ for which the believed history has an error at $t$ or arbitrarily soon after $t$ is countable.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/History.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.History.future
+    scope: "The least full extension of each strict past agrees with the true history on some right interval including now outside a countable set, via disjoint rational gaps."
 - id: always-upwards
   place: 'The law "Always upwards", try upwards'
   claim: 'Let a non-empty set be ordered so that every chain has an upper bound. From a map that chooses an element from each non-empty part one gets a maximal element by the climb, which never uses one step back.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Climb.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Climb.always_upwards
+    scope: "Derives maximality by a strictly increasing climb from the supplied selector and chain bounds, using explicit excluded middle without Classical.choice."
 - id: trees
   place: 'The law "Trees and choices", try railway, try listed'
   claim: 'If each net in which one gets from every place to every other contains a tree through all its places, then the axiom of choice holds, and conversely. If the places of the net are written on a list, there is such a tree without any choice.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Rail.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Rail.certificate
+    scope: "Spanning trees iff choice, plus the numbered case. Uses shortest paths for both constructions and the railway for the converse. Acyclicity by the finite leaf criterion, explicit excluded middle and no Classical.choice."
 - id: half
   place: 'The law "Half of the same"'
   claim: 'Without the axiom of choice: if there is a one-to-one map from $A \times \{0, 1\}$ onto $B \times \{0, 1\}$, there is one from $A$ onto $B$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Half.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Half.certificate
+    scope: "Constructs a bijection cancelling the Boolean factor via balanced pairs and oriented infinite rows, with decidable excluded middle and no Classical.choice."
 - id: six-eight-five
   place: 'Try sixeight'
   claim: 'Decisions are given for each pair and each triple of $n$ things, each naming one of its members. A rule that names one of the $n$ things and is carried along by every renaming exists for $n = 6$ and for $n = 8$, and not for $n = 5$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Tournaments.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Tournaments.six_eight_five
+    scope: "Equivariant selection from pair and triple decisions for six and eight seats and impossibility for five."
 - id: two-colours
   place: 'Try twocolours'
   claim: 'Without the axiom of choice: that every net in which no closed way has an odd number of lines can be painted with two colours is equivalent to the choice of an element from each set of every collection of sets with two elements.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Colours.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Colours.certificate
+    scope: "Proves the equivalence for arbitrary graphs without odd closed walks and arbitrary families of pairs, with excluded middle and no Classical.choice."
 - id: list-inside
   place: 'Try listinside'
   claim: 'Without further choices: if for each $n = 1, 2, 3, \dots$ a list $s_n$ of $n$ different elements of $X$ is given, then $X$ contains an endless list of different elements.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChoice1/Inside.lean
+    declaration: Arche.Lessons.Astra.ClaimsChoice1.Inside.certificate
+    scope: "From given lists of length n+1 selects the first unused item of each by a total single-valued injective graph. Explicit excluded middle, no Classical.choice."

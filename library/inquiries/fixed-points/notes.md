@@ -40,6 +40,16 @@ The atoms are on `claude/inquiry-uniform-fibres`, each with a certificate. Their
 
 Without an atom, as far as a search shows: the law of pairs, the windmills with their walk and the case of numbers that are not prime, Smith's theorem.
 
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. The corridor in Smith's theorem can be extremely long.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `nt.whole.gaussian-table`.
+
+Told as history, with the source in the text, and no argument leans on it: Papadimitriou 1994, and that the search for a point that nearly stays belongs to his smaller class.
+
 ## Checked, and not
 
 `check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script. No sentence has been compared with a certificate, and the corrected text waits for its second independent reading. GPT-6.3 Astra reviewed the mathematics at 636960948 (round 1), and its fourteen findings were worked in. Safari, Firefox and a real phone were not tried.

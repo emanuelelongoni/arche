@@ -3,19 +3,31 @@
   place: 'Chapter 1, "Two squares" and the walk with the windmills'
   claim: 'For a prime $p$ that leaves $1$ on division by $4$, the triples $(x, y, z)$ of positive whole numbers with $x^2 + 4yz = p$ form a finite set. The map "recut" given in the text is an involution of it, and exactly one triple is alone under it. So the number of triples is odd, the map that swaps $y$ and $z$ leaves some triple alone, and $p = x^2 + (2y)^2$. If one begins at the triple that recutting leaves alone and does by turns "swap" and "recut", the walk ends at a triple with $y = z$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFixedPoints1/Primes.lean
+    declaration: Arche.Lessons.Astra.ClaimsFixedPoints1.Primes.certificate
+    scope: "All primes one modulo four. Identifies the finite set of positive triples, the unique fixed point of recut and odd cardinality. The alternating walk has a first stop with no prior repetition, at a swap-fixed triple yielding the two squares."
 - id: windmills-other-numbers
   place: 'The task on numbers that are not prime'
   claim: 'Let $n$ be a positive whole number that leaves $1$ on division by $4$ and is not a square. Then the number of triples that recutting leaves alone is half the number of positive divisors of $n$. If this half is odd, then $n$ is a sum of two squares. If it is even, both can happen: $21$ is not a sum of two squares, and $65$ is one in two ways.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFixedPoints1/Divisors.lean
+    declaration: Arche.Lessons.Astra.ClaimsFixedPoints1.Divisors.certificate
+    scope: "For nonsquares one modulo four, fixed recuts correspond to ordered factor pairs with smaller factor first, giving half the divisor count and the two-square implication. Checks counts at 21, 45, 65 and the exact two representations of 65 up to signs and order."
 - id: sperner-any-division
   place: 'The law "Sperner''s lemma"'
   claim: 'A triangle is divided into finitely many small triangles which meet edge to edge. Each corner of the division gets one of the labels $1, 2, 3$, the corners of the large triangle get different ones, and a point on a side of the large triangle gets the label of one of the two ends of this side. Then the number of small triangles with all three labels is odd.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFixedPoints1/Sperner.lean
+    declaration: Arche.Lessons.Astra.ClaimsFixedPoints1.Sperner.certificate
+    scope: "Arbitrary finite triangulations encoded by face triples and three boundary chains, taking the edge-to-edge incidence rule as data. Counts tricoloured faces modulo two and proves existence, with no regular grid assumption."
 - id: smith
   place: 'The law "Smith''s theorem"'
   claim: 'In a finite net without loops and without parallel roads, in which three roads meet at each town, the number of round trips through all towns that use a given road is even.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFixedPoints1/Smith.lean
+    declaration: Arche.Lessons.Astra.ClaimsFixedPoints1.Smith.certificate
+    scope: "For any finite simple cubic graph and chosen edge, the Hamiltonian cycles using it, counted by unordered edge sets, are even in number. Each has a distinct alternative. Fixing an orientation at the chosen edge gives unique path representatives."

@@ -47,6 +47,12 @@ The atoms are on `claude/inquiry-uniform-fibres`. "Same" means: the statement wa
 | The largest box | `comb.algebraic.hadamard`, part (a), for the multiple of 4 | the bound itself: no atom looked for |
 | The walker's sum; equal areas under kicks; the empty triangle; three neighbours | none found by name | |
 
+## On trust
+
+Nothing.
+
+Told as news or knowledge from outside, without the mark: No fast method for the permanent, and the preprint on Valiant's conjecture.
+
 ## Checked, and not
 
 `check.mjs` tests by numbers: the walker's sum and the count of each crumb, the areas under kicks, the strings and their crossings up to six strings, the rules of the determinant, the kinds of dots, the pairs of ways ($175$, and the exchange of tails as a pairing), all $980$ piles with their lines, Cauchy and Binet, the trees of the net, the counterexamples, and the four problems. Each piece was used by a script at 1280 and 390 pixels, and every chapter was opened with all answers unfolded, in Chromium only.

@@ -581,7 +581,7 @@ Take the orders $2, 3, 7$. The prices are $\frac12 + \frac23 + \frac67 = 2 + \fr
 :::piece worlds
 :::
 
-*Choose three numbers.* If $\frac1p + \frac1q + \frac1r$ is more than $1$, the triangles close to a ball. If it is $1$, they fill the plane. If it is less, there is too much room around each corner for a plane. *On trust:* there is a third world, the *hyperbolic plane*, in which the angles of a triangle add up to less than $180°$, and more is missing the larger it is. In it there is such a triangle for all $p$, $q$, $r$ with $\frac1p + \frac1q + \frac1r < 1$, and the images in its mirrors fit together. The picture has to show it in a disc, and so it draws the triangles smaller and smaller towards the rim. In their own world they are all of the same size.
+*Choose three numbers.* If $\frac1p + \frac1q + \frac1r$ is more than $1$, the triangles close to a ball. If it is $1$, they fill the plane. If it is less, there is too much room around each corner for a plane. There is a third world, [the *hyperbolic plane*](A:geo.hyperbolic.half-plane), in which the angles of a triangle add up to less than $180°$, and [more is missing the larger it is](A:geo.hyperbolic.area). In it [there is such a triangle](A:geo.hyperbolic.angles) for all $p$, $q$, $r$ with $\frac1p + \frac1q + \frac1r < 1$, and [the images in its mirrors fit together](A:geo.tilings.poincare). The picture has to show it in a disc, and so it draws the triangles smaller and smaller towards the rim. In their own world they are all of the same size.
 
 The question “which turns can live together?” has changed its meaning under our hands. *Three orders can always live together. The price decides in which world.* A sum below $2$ asks for a ball, the sum $2$ asks for paper, and above $2$ there are infinitely many possibilities, and room for all of them.
 
@@ -636,7 +636,7 @@ The pattern with the lonely centre is the shadow of a part of a lattice in four 
 
 ## What else it does not see
 
-**It needs a pattern that closes up.** Take a screw that never ends, and let it advance by $1$ while it turns by an angle that is no fraction of a full turn. Its motions are tidy, since in space one can go away upwards. And yet no motion of it, other than nothing, is a shift. If one asks for shifts in as many directions as there are dimensions, order returns. *On trust:* then there are only finitely many kinds in each dimension. If mirror images count as one, there are $17$ in the plane, $219$ in space, and $4783$ in four dimensions.
+**It needs a pattern that closes up.** Take a screw that never ends, and let it advance by $1$ while it turns by an angle that is no fraction of a full turn. Its motions are tidy, since in space one can go away upwards. And yet no motion of it, other than nothing, is a shift. If one asks for shifts in as many directions as there are dimensions, order returns. *On trust:* then there are only finitely many kinds in each dimension. They [have been counted](https://en.wikipedia.org/wiki/Space_group). If mirror images count as one, there are $17$ in the plane, $219$ in space, and $4783$ in four dimensions.
 
 **It gives numbers, and somebody has to build.** On the ball the solution $2, 3, 5$ needed the twelve points. On paper the seventeen bills needed seventeen patterns. The price says what is possible. That it is there is another matter.
 
@@ -705,9 +705,9 @@ It is the old price. Put a point into every face, and join the points of neighbo
 
 ## Still open
 
-Most pairs of turns of a ball make dust. *How evenly does the dust fall?* Take two turns at random, and all chains of length $L$. As $L$ grows, their dots fill the ball evenly. It is believed that nearly always they do so as fast as one could wish, with an error that shrinks by a fixed factor with each step. *On trust:* Jean Bourgain and Alex Gamburd proved in 2007 that this is so if the numbers in the turns are algebraic, that is, zeros of polynomials with whole coefficients, and if no chain of the turns is nothing unless a turn is followed at once by its own opposite. For turns taken at random it is not known.
+Most pairs of turns of a ball make dust. *How evenly does the dust fall?* Take two turns at random, and all chains of length $L$. As $L$ grows, their dots fill the ball evenly. It is believed that nearly always they do so as fast as one could wish, with an error that shrinks by a fixed factor with each step. [Jean Bourgain and Alex Gamburd proved in 2007](https://en.wikipedia.org/wiki/Spectral_gap_conjecture) that this is so if the numbers in the turns are algebraic, that is, zeros of polynomials with whole coefficients, and if no chain of the turns is nothing unless a turn is followed at once by its own opposite. For turns taken at random it is not known.
 
-The seventeen has its open side too. *On trust:* the kinds of patterns have been counted in up to six dimensions, where there are more than twenty-eight million. Is there a way to read their number from a price, as in the plane?
+The seventeen has its open side too. The kinds of patterns [have been counted](https://en.wikipedia.org/wiki/Space_group) with computers in up to six dimensions, by Plesken and Schulz in 2000, where there are more than twenty-eight million. Is there a way to read their number from a price, as in the plane?
 
 :::answer 3
 **Which turns can live together?** Answer for the last time. Say what is counted, what it has to add up to, and why.

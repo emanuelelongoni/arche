@@ -38,7 +38,11 @@ Atoms on the branch `claude/inquiry-uniform-fibres`. The statements were laid be
 
 No atom was looked for: the sheet with pins, the timetable (`geo.convex.birkhoff` is near), one side with two candidates each, at most one matching in a tree, and three of the four closing problems (tournament, trick, subsets). The fourth is `x.comb.pairs.trees`.
 
-On trust: that the question with three sides belongs to the NP-complete problems.
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. The question with three sides belongs to the NP-complete problems.
 
 ## Checked, and not
 

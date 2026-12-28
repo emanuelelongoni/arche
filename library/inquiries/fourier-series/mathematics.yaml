@@ -3,59 +3,92 @@
   place: 'Try oval'
   claim: 'Let five points of the plane have the centre of gravity $0$, and let the ring be replaced again and again by the ring of the midpoints of its sides. Let $c_1$, $c_4$ be the shares of the ring at the beginning and $\omega = e^{2\pi i/5}$. The ring after $m$ steps, divided by $\left(\cos\frac\pi5\right)^m$, differs from the images of the points $e^{\pi im/5}\omega^j$, $j = 0, \dots, 4$, under $z \mapsto c_1z + c_4\bar z$ by an amount that tends to $0$. These points are the corners of a regular pentagon on the unit circle, so their images always lie on the same image of the circle, an oval if $|c_1| \ne |c_4|$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Oval.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Oval.certificate
+    scope: "Convergence of scaled midpoint iterates to images of rotating regular pentagon corners on one fixed real-linear image of the circle, with bijective map for unequal norms."
 - id: napoleon-areas
   place: 'Try areas'
   claim: 'Let a triangle run against the clock. The area of the triangle of the centres of the equilateral triangles on its outer sides, minus the area of that on its inner sides, is the area of the triangle.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Napoleon.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Napoleon.certificate
+    scope: "The difference of unsigned centroid triangle areas for any counterclockwise triangle. Uses explicit equilateral apices and determinant identities instead of Fourier expansion."
 - id: factors
   place: 'The law "The list of factors", try back'
   claim: 'The rules $w_j = \sum_m a_mz_{j+m}$ for rings of $n$ complex numbers correspond one to one with the lists of the $n$ factors $\sum_m a_m\omega^{mk}$, and one after the other they multiply. A rule can be undone exactly if no factor is $0$. For the rule of the midpoints this is so exactly if $n$ is odd.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Factors.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Factors.certificate
+    scope: "DFT bijection on coefficient lists and injectivity of the induced circular rules, composition via multiplication, invertibility criterion and the exact odd-size condition for midpoint averaging."
 - id: camera
   place: 'The law "The camera"'
   claim: 'Let $0 < \ell < 1$. A continuous pattern $f$ on the ring of length $1$ is determined by the averages of $f$ over all arcs of the length $\ell$ exactly if $\ell$ is irrational.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Camera.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Camera.certificate
+    scope: "Injectivity of fixed-length averaging on continuous complex one-periodic functions iff length is irrational, by dense periods and a rational cosine counterexample."
 - id: canon
   place: 'The law "One of the two is silent"'
   claim: 'Let $A$ and $B$ be subsets of the ring of $N$ beats. Every beat is $a + b$ with $a$ in $A$ and $b$ in $B$ in exactly one way, exactly if $|A| \cdot |B| = N$ and for each $k = 1, \dots, N-1$ one of the sums $\sum_{a \in A}\omega^{ka}$, $\sum_{b \in B}\omega^{kb}$ is $0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Canon.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Canon.certificate
+    scope: "Unique representation on any nonempty finite cyclic ring iff the cardinalities multiply to its size and every nontrivial frequency vanishes on one set."
 - id: three-strokes
   place: 'Try threestrokes'
   claim: 'Let $a$, $b$ be whole numbers without a common divisor above $1$. If $\{0, a, b\}$ with three different elements fills some ring of $N$ beats exactly once together with a set of starts, then $0, a, b$ leave the remainders $0, 1, 2$ in some order on division by $3$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Strokes.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Strokes.certificate
+    scope: "Coprime integer offsets giving three distinct beats in an exact tiling must have residues 1 and 2 in either order."
 - id: endless-to-ring
   place: 'Try endless'
   claim: 'Let $A$ be a finite set of whole numbers that contains $0$ as its smallest. If each whole number is $a + b$ in exactly one way with $a$ in $A$ and $b$ in some set $B$ of whole numbers, then $A$ also does so on some ring.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/CanonPeriod.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.CanonPeriod.certificate
+    scope: "Explicit period of the given set of starts, modulus exceeding the largest stroke, injective projection and exact unique tiling on the ring."
 - id: largest-gap
   place: 'Try paces'
-  claim: 'If finitely many progressions $r_i + d_i\mathbb Z$, at least two, contain each whole number exactly once, then the largest $d_i$ occurs at least twice.'
+  claim: 'If finitely many progressions $r_i + d_i\mathbb Z$ with $d_i \ge 1$, at least two, contain each whole number exactly once, then the largest $d_i$ occurs at least twice.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Gap.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Gap.certificate
+    scope: "For any exact cover by at least two integer progressions with positive gaps, each maximum gap occurs again."
 - id: two-dice
   place: 'Try twodice'
-  claim: 'There are no two dice with the numbers $1$ to $6$, with any chances, for which all sums from $2$ to $12$ are equally likely.'
+  claim: 'There are no two dice with the numbers $1$ to $6$, thrown independently and each with any chances, for which all sums from $2$ to $12$ are equally likely.'
   lean:
     status: open
 - id: finite-sum
   place: 'Try sum'
   claim: 'If the sizes $|c_n|$ of the shares of a continuous pattern $f$ have a finite sum, then $f(x) = \sum_n c_n\,e_n(x)$ for every $x$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Sum.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Sum.certificate
+    scope: "Pointwise reconstruction on the unit circle from absolutely summable coefficients via Mathlib."
 - id: no-slow-waves
   place: 'Try noslow'
   claim: 'A real continuous pattern on the ring that is not $0$ everywhere and whose shares $c_n$ are $0$ for all $|n| \le N$ changes its sign at least $2N + 2$ times on the way round.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Waves.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Waves.certificate
+    scope: "At least 2N+2 sign changes over a period as ordered pairs of successive samples of opposite signs, even with zero plateaus."
 - id: best-ring
   place: 'Try bestring'
   claim: 'Let $n \ge 3$. A ring of $n$ points in the plane whose sides have squares with the sum $S$ encloses an area, with sign, of at most $\frac S{4\tan\frac\pi n}$. There is equality only for the regular $n$-gon that runs once against the clock, or if all points are equal.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsFourierSeries1/Best.lean
+    declaration: Arche.Lessons.Astra.ClaimsFourierSeries1.Best.certificate
+    scope: "Signed shoelace area bound for every n at least three. Equality forces translation plus a complex multiple of the positive basic character, including zero multiple."

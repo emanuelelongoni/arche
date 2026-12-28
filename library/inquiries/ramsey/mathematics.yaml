@@ -3,44 +3,71 @@
   place: 'Try angles'
   claim: 'If each pair of six points is coloured red or blue, there are at least two triangles of one colour.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Triangles.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Triangles.two_triangles
+    scope: "Two distinct increasing triples are each monochromatic by mixed-corner counting. The two triangles need not have the same color as each other."
 - id: one-draw
   place: 'Try five'
   claim: 'If each pair of five points is coloured red or blue and there is no triangle of one colour, then the red pairs form a ring through all five points, and so do the blue ones.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Triangles.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Triangles.one_draw
+    scope: "In a symmetric two-coloring with no monochromatic triangle each color gives an explicit cycle visiting all five vertices. All its diagonals have the other color."
 - id: monotone
   place: 'Try monotone'
   claim: 'Every endless sequence of real numbers has an endless part that never falls or that always falls.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Sequence.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Sequence.certificate
+    scope: "Uses infinite Ramsey on index pairs colored by nondecrease or strict decrease. Enumerating the homogeneous set in order yields a strictly increasing subsequence of indices with the required comparison."
 - id: rado
   place: 'The law "Rado''s theorem for one equation"'
   claim: 'Let $a_1, \dots, a_n$, $n \ge 1$, be whole numbers other than $0$. The equation $a_1x_1 + \dots + a_nx_n = 0$ has a solution of one colour in positive whole numbers, not necessarily different, for every colouring of the positive whole numbers with finitely many colours exactly when some of the coefficients, at least one, have the sum $0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Rado.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Rado.certificate
+    scope: "For nonzero integer coefficients in a nonempty finite equation, proves both directions of the zero-subsum criterion. Uses last nonzero digits and a positive monochromatic difference with sign adjustment. Values may repeat."
 - id: three-z
   place: 'Try threez'
   claim: 'Give each positive whole number the last digit other than $0$ of its expansion in base $5$ as its colour. Then $x + y = 3z$ has no solution in one colour.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Last.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Last.three_z
+    scope: "Strips common powers of five and shows no nonempty subsum of the coefficients 1, 1, -3 is divisible by five. Positive inputs use just the four nonzero digits."
 - id: step
   place: 'Try step'
   claim: 'For all positive whole numbers $a$, $b$ and $c$ there is an $N$ such that in every colouring of $1, \dots, N$ with $c$ colours there are $x, y, z$ of one colour with $a(x - y) = bz$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Steps.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Steps.step
+    scope: "Induction on the color count gives a finite bound on positive x, y, z with ax = ay + bz in one color. The coloring is extended to all naturals, and only its values from 1 through the bound matter."
 - id: products
   place: 'Try products'
   claim: 'If the numbers $2, 3, 4, \dots$ are sorted into finitely many lists, some list contains numbers $x$, $y$ and $xy$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Clubs.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Clubs.products
+    scope: "Schur applied to colors of powers of two yields two numbers at least two of the same color as their product."
 - id: clubs
   place: 'Try sets'
   claim: 'If a finite group of people is large enough and each part of it other than the empty one gets one of seven colours, there are two parts without a common member that have the same colour, and also their union.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Clubs.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Clubs.clubs
+    scope: "For all sufficiently large finite populations, two disjoint nonempty clubs and their union have one of the seven colors in common. Uses three ordered marks. The empty club may be colored arbitrarily."
 - id: brauer
   place: 'Try brauer'
   claim: 'For each $k \ge 1$ and each colouring of the positive whole numbers with finitely many colours there are $a, d \ge 1$ such that $d$ and $a, a + d, \dots, a + (k-1)d$ all have one colour.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRamsey1/Steps.lean
+    declaration: Arche.Lessons.Astra.ClaimsRamsey1.Steps.brauer
+    scope: "Gives k positive terms and a positive step of the same color. Uses a longer progression in the induction, including when k is one."

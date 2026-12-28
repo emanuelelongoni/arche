@@ -569,13 +569,13 @@ And there is a third limit. On the ring it does not matter whether one goes on b
 ## Four problems
 
 :::try twodice
-**Two dice.** Two dice show the numbers $1$ to $6$, and both may be loaded, each in its own way. Can they be loaded so that all sums from $2$ to $12$ are equally likely?
+**Two dice.** Two dice show the numbers $1$ to $6$, and both may be loaded, each in its own way. They are thrown independently of each other. Can they be loaded so that all sums from $2$ to $12$ are equally likely?
 +++ A hint
 The sums $2, 3, \dots, 12$ are eleven numbers. Put them on a ring of $11$ places.
 +++ Another hint
 A die has chances $p_1, \dots, p_6$. For how many $k$ can $\sum_j p_j\,\omega^{jk}$ be $0$? Think of a polynomial, and remember that the chances are real numbers.
 +++ Ours
-No. On the ring of $11$ places the sums $2, \dots, 12$ are all different and fill it. If they were equally likely, the ring of their chances would be flat. Let $\omega = e^{2\pi i/11}$, $\hat p(k) = \sum_j p_j\,\omega^{jk}$ for the first die and $\hat q(k)$ for the second. As in the canon the products $\hat p(k)\,\hat q(k)$ belong to the sums. So for each $k = 1, \dots, 10$ one of the two would be $0$.
+No. On the ring of $11$ places the sums $2, \dots, 12$ are all different and fill it. If they were equally likely, the ring of their chances would be flat. Let $\omega = e^{2\pi i/11}$, $\hat p(k) = \sum_j p_j\,\omega^{jk}$ for the first die and $\hat q(k)$ for the second. As in the canon the products $\hat p(k)\,\hat q(k)$ belong to the sums, because the dice are independent. So for each $k = 1, \dots, 10$ one of the two would be $0$.
 
 Now $\hat p(k) = \omega^k P(\omega^k)$ with the polynomial $P(x) = p_1 + p_2x + \cdots + p_6x^5$. It is not the zero polynomial, so it has at most five zeros. The $p_j$ are real, so with $\omega^k$ also $\omega^{-k}$ is a zero, and these are two different numbers. So the number of zeros among $\omega, \dots, \omega^{10}$ is even, and at most $4$. The same holds for the second die. Together that is at most $8$, and we need $10$.
 :::
@@ -609,7 +609,7 @@ So $f\cdot p$ is nowhere negative, or nowhere positive, and it is not $0$ everyw
 :::
 
 :::try bestring
-**The best ring.** Let $n \ge 3$. The squares of the $n$ sides of a ring of points have the sum $S$. Show that the area is at most $\frac S{4\tan\frac\pi n}$, and that only the regular $n$-gon reaches it.
+**The best ring.** Let $n \ge 3$. The squares of the $n$ sides of a ring of points have the sum $S$. Show that the area is at most $\frac S{4\tan\frac\pi n}$, and that only a regular $n$-gon that runs once against the clock reaches it, apart from a ring whose points are all in one spot.
 +++ A hint
 You have calculated the area of a triangle from its shares. The same works for $n$ points, and for the sides as well.
 +++ Another hint
@@ -619,14 +619,14 @@ Let $\omega = e^{2\pi i/n}$. The products of different figures cancel, as they d
 $$\begin{aligned}\text{area} &= \tfrac12\sum_j\operatorname{Im}(\bar z_jz_{j+1})\\ &= \frac n2\sum_k|c_k|^2\sin\frac{2\pi k}n,\\ S &= \sum_j|z_{j+1} - z_j|^2\\ &= n\sum_k|c_k|^2\,|\omega^k - 1|^2\\ &= 4n\sum_k|c_k|^2\sin^2\frac{\pi k}n.\end{aligned}$$
 With $\sin\frac{2\pi k}n = 2\sin\frac{\pi k}n\cos\frac{\pi k}n$ we get
 $$S - 4\tan\frac\pi n\cdot\text{area} = \frac{4n}{\cos\frac\pi n}\sum_k|c_k|^2\sin\frac{\pi k}n\,\sin\frac{\pi(k-1)}n.$$
-For $k = 0$ and $k = 1$ the term is $0$, and for $k = 2, \dots, n-1$ both sines are positive. So the sum is not negative, and it is $0$ only if all $c_k$ with $k \ge 2$ are $0$. Then the ring is $c_0 + c_1\omega^j$, a regular $n$-gon, or a single point if $S = 0$.
+For $k = 0$ and $k = 1$ the term is $0$, and for $k = 2, \dots, n-1$ both sines are positive. So the sum is not negative, and it is $0$ only if all $c_k$ with $k \ge 2$ are $0$. Then the ring is $c_0 + c_1\omega^j$, a regular $n$-gon that runs once against the clock, or a single point if $S = 0$.
 :::
 
 ## Still open
 
-**Fifths.** Go on by the same amount, and every arc gets its due. But take the powers of $\frac32$, and look at what stands behind the decimal point: $0.5,\ 0.25,\ 0.375,\ 0.0625,\ 0.59375, \dots$ They have been calculated for the first hundred million powers, and they look evenly spread over the ring. It would be enough to show that each pure pattern averages out. *On trust:* nobody can show it. It is not even known whether these numbers come close to every place of the ring.
+**Fifths.** Go on by the same amount, and every arc gets its due. But take the powers of $\frac32$, and look at what stands behind the decimal point: $0.5,\ 0.25,\ 0.375,\ 0.0625,\ 0.59375, \dots$ They have been calculated for the first hundred million powers, and they look evenly spread over the ring. It would be enough to show that each pure pattern averages out. As far as we know, nobody can show it. It is not even known whether these numbers come close to every place of the ring.
 
-**A figure on a carpet.** Lay a disc on a coloured carpet, and measure the average colour under it, in every position. For a disc something can hide: there are carpets, not grey, on which every disc of this size sees the same average. They are waves whose length fits the disc. In 1929 Dimitrie Pompeiu asked for other figures. *On trust:* if the figure may also be turned, then nothing hides from a square, nor from any other figure without holes that has a corner. For a long time it was conjectured that among the figures without holes only the disc fails. In 2026 this was disproved, by Matthew Colbrook and George Stepaniants with a figure that has ten shallow bulges and is nearly a disc, and by Gonzalo Cao-Labora and Jaume de Dios Pont with infinitely many others. Which figures are they, all of them? Nobody has a list.
+**A figure on a carpet.** Lay a disc on a coloured carpet, and measure the average colour under it, in every position. For a disc something can hide: there are carpets, not grey, on which every disc of this size sees the same average. They are waves whose length fits the disc. In 1929 Dimitrie Pompeiu asked for other figures, which may also be turned. For a long time it was conjectured that among the figures without holes only the disc fails. In 2026 this was disproved, by Matthew Colbrook and George Stepaniants with a figure that has ten shallow bulges and is nearly a disc, and by Gonzalo Cao-Labora and Jaume de Dios Pont with infinitely many others. Which figures are they, all of them? Nobody has a list.
 
 :::answer 3
 **What can a rule do that treats all places alike?** Answer for the last time. A good answer says what such a rule cannot do, when it can be undone, and what it has to do with counting.

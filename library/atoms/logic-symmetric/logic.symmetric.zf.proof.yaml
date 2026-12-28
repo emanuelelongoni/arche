@@ -37,6 +37,9 @@ source:
 references: []
 proves: logic.symmetric.zf
 requires:
+- atom: logic.symmetric.names
+  capability: apply
+  reason: The model consists of the values of these names, and the group and the filter are used as defined there.
 - atom: logic.forcing.extension.proof
   capability: reconstruct
   reason: The same names are used for unions, separation and power sets.

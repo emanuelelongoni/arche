@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 There is an endless row of pairs of socks, one pair for each of the numbers $0, 1, 2, \dots$ The two socks of a pair look exactly alike. Somebody wants to take one sock from every pair, all at once.
 
-With shoes one says "the left one". For socks nobody has ever found such a rule. But people have failed to find many things that were found later.
+With shoes one says “the left one”. For socks nobody has ever found such a rule. But people have failed to find many things that were found later.
 
 :::write guess line
 Could one *prove* that there is no way to choose? What would such a proof have to look at? Write one line.
@@ -22,7 +22,7 @@ One cannot go through all rules and refute them one after the other. One has to 
 
 ## Swap a pair
 
-Suppose that you describe a set of socks to a friend on the telephone. You may point at single socks beforehand and give them names, "Anna", "Bert" and so on, but your description must come to an end, so you can name only finitely many. Your friend has the same row of socks in front of them.
+Suppose that you describe a set of socks to a friend on the telephone. You may point at single socks beforehand and give them names, “Anna”, “Bert” and so on, but your description must come to an end, so you can name only finitely many. Your friend has the same row of socks in front of them.
 
 While you speak, somebody [exchanges the two socks][^swap] of a pair in which no sock has a name. Neither of you can notice it. Whatever set you have described, it is still the same set.
 
@@ -139,7 +139,7 @@ How such sequences are added to a universe is [a longer story](/atom/logic.forci
 
 ## A lamp that notices every switch
 
-A lamp has one switch for each of the numbers $0, 1, 2, \dots$ Whatever the positions of all the switches are, if one of them is turned, the lamp changes: it goes on if it was off, and off if it was on. For ten switches this is easy, count whether the number of switches that are up is even. For endlessly many there is such a lamp [if one may choose][^lamp].
+A lamp has one switch for each of the numbers $0, 1, 2, \dots$ Whatever the positions of all the switches are, if one of them is turned, the lamp changes: it goes on if it was off, and off if it was on. For ten switches this is easy, count whether the number of switches that are up is even. For endlessly many there is such a lamp too, [if one may choose][^lamp] infinitely often.
 
 [^lamp]: Put two positions of all switches into one class if they differ at finitely many switches only. Choose one position in each class. The lamp is on if the present position differs from the chosen one at an odd number of switches.
 
@@ -172,7 +172,7 @@ Suppose that there is a plan, and let $A_k$ be the set of all sequences of hats 
 
 ## What has been proved
 
-We have worlds in which choice fails. What does this say about proofs? Whatever is proved from the axioms is true in every world in which the axioms are true. In such a world without choice there is no choice, so there cannot be a proof of it. One has to be careful with one point: to build the world one needs a model of the axioms to begin with, and nobody can prove that there is one. But a proof uses only finitely many axioms, and for finitely many a model [can be found](/atom/logic.sets.reflection).
+We have worlds in which choice fails. What does this say about proofs? Whatever is proved from the axioms is true in every world in which the axioms are true. In such a world without choice there is no choice, so there cannot be a proof of it. One has to be careful with one point: to build the world one needs a model of the axioms to begin with, and the axioms do not prove that there is one, unless they contradict each other. But a proof uses only finitely many axioms, and for finitely many a model [can be found](/atom/logic.sets.reflection).
 
 :::atom logic.symmetric.choice-unprovable | The axiom of choice cannot be proved
 Suppose that the usual axioms of set theory without the axiom of choice do not contradict each other. Then one cannot prove from them

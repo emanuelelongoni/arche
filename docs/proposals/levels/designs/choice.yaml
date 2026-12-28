@@ -28,7 +28,7 @@ readings:
       choice/one-step-after-another: Here all choices are made at once. What if each depends on the one before?
       chance-means/when-equally-likely: Symmetry decides there which chances are equal. Here it decides what cannot be named.
     note: >-
-      The wrong turn is a knockout. On rock, paper and scissors its winner depends on who plays first, and for infinitely many sets the order of play would again have to be chosen. The proof that teaches most is the count of six votes for four things. For three things draw the circle and turn it. The picture shows both, with the votes written at the points. Say clearly that the theorem on fair rules is not a proof that choices from triples cannot be had from choices from pairs. That is a quoted theorem. Close with x.set.choice.six.
+      The wrong turn is a knockout. On rock, paper and scissors its winner depends on who plays first, and for infinitely many sets the order of play would again have to be chosen. The proof that teaches most is the count of six votes for four things. For three things draw the circle and turn it. The picture shows both, with the votes written at the points. Say clearly that the theorem on fair rules is not a proof that choices from triples cannot be had from choices from pairs. That is proved in *How can one show that a choice cannot be made?* Close with x.set.choice.six.
 
   - id: one-step-after-another
     question: If one can always take one more step, can one walk for ever?
@@ -152,7 +152,7 @@ readings:
       proofs: [set.choice.spanning-tree.proof, set.choice.baire.proof]
     leaves:
       ring.maximal.existence: A ring with $1\ne0$ has a maximal ideal. That this, for all commutative rings, gives back the axiom is a theorem of Hodges and is only quoted.
-      lin.coords.maximal: Bases are the maximal independent sets. That every vector space over every field has one gives back the axiom, by a theorem of Blass, which is only quoted.
+      lin.coords.maximal: Bases are the maximal independent sets. That every vector space over every field has one gives back the axiom, by a theorem of Blass, set.choice.bases.
       grp.order.finite-choice: Finitely many choices need no axiom. Known from *What does a choice function give?*
       grp.order.product-empty-cases: Products with an empty factor. One line in *What does a choice function give?*
     leads:
@@ -160,7 +160,7 @@ readings:
       baire/what-exists-because-most-things: Baire's theorem proves that things exist. For all complete spaces together its price is dependent choice. Where a countable set is dense, as in the space of continuous functions on an interval, a rule finds the balls and nothing has to be paid.
       matroids/what-two-notions-independence-share: Among finitely many edges the sets without a cycle, and among finitely many vectors the independent sets, obey the same rules. A spanning tree and a basis are sets of this kind that cannot be enlarged.
     note: >-
-      The wrong turn is to conclude from a proof that uses Zorn's lemma that the theorem needs it. A maximal subgroup of a finitely generated group is usually found with Zorn's lemma, and no choice is needed there (grp.order.finitely-generated-maximal-subgroup-in-zf). One way to see that a theorem needs choice is to prove the axiom, or a weaker one, from it. The other way, a model of set theory in which the theorem fails, is only quoted here. The proof that teaches most is the railway, Step 1 of set.choice.spanning-tree.proof. Then Baire's theorem in the space of all sequences of squares of a town. A sequence that lies in all the dense open sets need not be a walk, but it contains one. The picture is the railway with three towns, before and after. For compact spaces say one sentence and link. Close with x.set.choice.two-colours, which returns to the pairs of the first page.
+      The wrong turn is to conclude from a proof that uses Zorn's lemma that the theorem needs it. A maximal subgroup of a finitely generated group is usually found with Zorn's lemma, and no choice is needed there (grp.order.finitely-generated-maximal-subgroup-in-zf). One way to see that a theorem needs choice is to prove the axiom, or a weaker one, from it. The other way, a model of set theory in which the theorem fails, is told in *How can one show that a choice cannot be made?* The proof that teaches most is the railway, Step 1 of set.choice.spanning-tree.proof. Then Baire's theorem in the space of all sequences of squares of a town. A sequence that lies in all the dense open sets need not be a walk, but it contains one. The picture is the railway with three towns, before and after. For compact spaces say one sentence and link. Close with x.set.choice.two-colours, which returns to the pairs of the first page.
 
   - id: what-choice-make-nobody-can
     question: What does choice make that nobody can show?
@@ -220,3 +220,32 @@ readings:
       chance-means/how-can-chance-zero-happen: With fair coins as colours a single guess, if it has a chance at all, is right with chance one half, and yet the errors are few. This is no contradiction, but some set of cases has no chance at all.
     note: >-
       The wrong turn is to look for a law or for some continuity. Nothing of this kind is given. Then test the question with the moments $0,1,2,\ldots$, where every method can be made wrong at every moment. On the line things are different, because the errors are well-ordered. After each error, except a last one, comes an interval without any. The proof that teaches most is that of set.choice.prediction. Believe the first history that fits, and each error forces a history that comes later in the list. The picture has three histories above one another, each following the true one a little longer. Say who proved it, Hardin and Taylor in 2008. Close with x.set.choice.forecast, whose last part lets the forecaster look ahead.
+
+  - id: what-cannot-be-chosen
+    question: How can one show that a choice cannot be made?
+    role: spine
+    answer: >-
+      One does not look at the ways to choose. One finds something that every description leaves alone and that a choice would not leave alone. A set that can be described with finitely many names is not changed when two socks without a name are exchanged. The sets of this kind form a world in which all the other axioms hold and no function takes one sock from every pair.
+    opening: >-
+      There is an endless row of pairs of socks. Describe a set of socks on the telephone, with names for finitely many of them. While you speak, somebody exchanges the two socks of a pair without a name, and neither of you notices it. Which sets can be described?
+    able:
+      - find a symmetry that moves a set, and leaves alone everything that has a name
+      - say why a proof is impossible if the axioms hold in a world and the claim does not
+      - decide by divisibility from which families of finite sets one can choose
+    needs:
+      choice/when-pairs-are-enough: Choices from pairs give choices from sets of four, and what a fair rule may use.
+      choice/how-many-forms-choice-appear: What the axiom of choice says, and bases of vector spaces.
+      maps/choose: The hats in a line, and classes of sequences that differ at finitely many places.
+    atoms: [logic.symmetric.things, set.choice.overlook, logic.symmetric.overlook, logic.symmetric.one-prime, logic.symmetric.choice-unprovable, set.choice.bases]
+    shows:
+      proofs: [logic.symmetric.things.proof, set.choice.overlook.proof]
+    leaves:
+      logic.symmetric.zf: That all axioms without choice hold for the symmetric names. The page says what is needed for the socks, and the entry has the rest.
+      logic.symmetric.few-balls: Why bags of new sequences behave like things that can be turned in a circle.
+      set.choice.finite-parts: Choosing finite parts gives the whole axiom. It is a step in the proof on bases.
+      set.choice.hats-chance: What chance says about the hats.
+    leads:
+      forcing/how-condition-decide-formula: How new sequences are added to a universe, and why a finite piece of them already decides what is true there.
+    note: >-
+      The wrong turn is to ask only that the set itself is symmetric. The set of all ways to choose is symmetric, and its elements are not. Then sets of three among the pairs, where somebody is always left alone. Say clearly that the theorem on fair rules is not such a proof, and that this one is. At the end keep apart a world and a proof: without a contradiction in the other axioms there is none after the claim is denied. Close with x.set.choice.additive-overlook.
+    exists: dev.set.choice.symmetry.finitely-many-names

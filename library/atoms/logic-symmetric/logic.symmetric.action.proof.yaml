@@ -25,6 +25,9 @@ source:
 references: []
 proves: logic.symmetric.action
 requires:
+- atom: logic.forcing.theorem
+  capability: apply
+  reason: The clauses of the definition of forcing, and that it is definable, are taken from there.
 - atom: logic.forcing.theorem.proof
   capability: reconstruct
   reason: The same induction is carried out with fewer names in the clause for the quantifier.

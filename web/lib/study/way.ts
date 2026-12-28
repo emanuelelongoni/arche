@@ -37,7 +37,9 @@ export function below(d: Pick<Placing, "readings">, from: number[]): Set<number>
   return way;
 }
 
-const inquiry = (d: NextData, id: string) => {
+/** The aim of whoever wants to study all there is. It has no way of its own; stretch.ts takes some weeks of it at a time. */
+export const EVERYTHING = "all";
+export const inquiry = (d: Pick<NextData, "readings">, id: string) => {
   const own = d.readings.flatMap((r, i) => (r.inquiry === id ? [i] : []));
   const spine = own.filter((i) => d.readings[i].role === "spine");
   return spine.length ? spine : own;

@@ -79,27 +79,39 @@ private theorem pdisk {z : ℂ} (hz : z ∈ H) : p z ∈ disk := by
   rw [disk, Metric.mem_ball, dist_zero_right, pnorm, Real.exp_lt_one_iff]
   exact mul_neg_of_neg_of_pos (neg_neg_of_pos Real.pi_pos) hz
 
+private theorem contA {u : ℂ → ℂ} (hu : ContinuousOn u disk) : ContinuousOn (A u) disk := by
+  have X : ContinuousOn (fun x : ℂ => x) disk := continuousOn_id
+  exact (continuousOn_const.add (continuousOn_const.mul (X.pow 2))).add ((X.pow 3).mul hu)
+
+private theorem contB {v : ℂ → ℂ} (hv : ContinuousOn v disk) : ContinuousOn (B v) disk := by
+  have X : ContinuousOn (fun x : ℂ => x) disk := continuousOn_id
+  exact ((continuousOn_const.add (continuousOn_const.mul X)).add
+    (continuousOn_const.mul (X.pow 2))).add ((X.pow 3).mul hv)
+
 private theorem normalized (h : Data U V W) :
     ∃ F : ℂ → ℂ, ContinuousOn F disk ∧ ∀ z ∈ H, psi U V W z = F (p z) * p z := by
   obtain ⟨u,v,w,hu,hv,hw,hn,hs⟩ := h.series
   let F (x : ℂ) := 128 * A u x *
     (2*(x*A u x)^2 + 5*(x*A u x)*D w x + 5*D w x^2) / (B v x^2 * D w x^2)
   refine ⟨F, ?_, ?_⟩
-  · unfold F
-    apply ContinuousOn.div
-    · unfold A D
-      fun_prop
-    · unfold B D
-      fun_prop
-    · exact fun x hx => mul_ne_zero (pow_ne_zero _ (hn x hx).2.1)
-        (pow_ne_zero _ (hn x hx).2.2)
+  · have X : ContinuousOn (fun x : ℂ => x) disk := continuousOn_id
+    have ca := contA hu
+    have cb := contB hv
+    have cd : ContinuousOn (D w) disk :=
+      ((continuousOn_const.sub (continuousOn_const.mul X)).add
+        (continuousOn_const.mul (X.pow 2))).add ((X.pow 3).mul hw)
+    exact ((continuousOn_const.mul ca).mul
+      (((continuousOn_const.mul ((X.mul ca).pow 2)).add
+        ((continuousOn_const.mul (X.mul ca)).mul cd)).add
+        (continuousOn_const.mul (cd.pow 2)))).div ((cb.pow 2).mul (cd.pow 2))
+          (fun x hx => mul_ne_zero (pow_ne_zero _ (hn x hx).2.1) (pow_ne_zero _ (hn x hx).2.2))
   intro z hz
   obtain ⟨eu,ev,ew⟩ := hs z hz
   obtain ⟨_,nv,nw⟩ := h.nz z hz
   unfold F
   rw [psi, ← ev, ← ew]
   field_simp
-  rw [← eu, h.rel z hz]
+  rw [h.rel z hz, eu]
   ring
 
 /-- The order-three remainder after squaring U/p. -/
@@ -132,20 +144,20 @@ private theorem expansion (h : Data U V W) :
     128 * ((-8+24*x+x^2*w x) - A u x -
       (8+24*x+x^2*v x)*(B v x+1)) / B v x^2
   refine ⟨F, ?_, ?_⟩
-  · unfold F
-    apply ContinuousOn.add
-    · apply ContinuousOn.div
-      · unfold d
-        fun_prop
-      · unfold A
-        fun_prop
-      · exact fun x hx => pow_ne_zero _ (hn x hx).1
-    · apply ContinuousOn.div
-      · unfold B A
-        fun_prop
-      · unfold B
-        fun_prop
-      · exact fun x hx => pow_ne_zero _ (hn x hx).2.1
+  · have X : ContinuousOn (fun x : ℂ => x) disk := continuousOn_id
+    have ca := contA hu
+    have cb := contB hv
+    have cd : ContinuousOn (d u) disk :=
+      (continuousOn_const.mul hu).add (X.mul ((continuousOn_const.add (X.mul hu)).pow 2))
+    have c8 (a : ℂ) (b : ℂ → ℂ) (h : ContinuousOn b disk) :
+        ContinuousOn (fun x => a + 24*x + x^2*b x) disk :=
+      (continuousOn_const.add (continuousOn_const.mul X)).add ((X.pow 2).mul h)
+    exact (((continuousOn_const.mul (hv.add hw)).sub cd).sub
+      ((continuousOn_const.mul X).mul (continuousOn_const.add (X.mul cd)))).div
+      (ca.pow 2) (fun x hx => pow_ne_zero _ (hn x hx).1) |>.add
+      ((continuousOn_const.mul (((c8 (-8) w hw).sub ca).sub
+        ((c8 8 v hv).mul (cb.add continuousOn_const)))).div (cb.pow 2)
+          (fun x hx => pow_ne_zero _ (hn x hx).2.1))
   intro z hz
   obtain ⟨eu,ev,ew⟩ := hs z hz
   obtain ⟨ha,hb,_⟩ := hn (p z) (pdisk hz)
@@ -154,3 +166,46 @@ private theorem expansion (h : Data U V W) :
   unfold F
   rw [add_mul, ← first u v w _ hp ha, ← other u v w _ hb]
   ring
+
+theorem minus (h : Data U V W) :
+    Conditions (-1) (psi U V W) ∧
+    (∀ z ∈ H, T (-1) (psi U V W) z = 128*((V z + W z)/U z^2 + (W z-U z)/V z^2)) ∧
+    ∃ C : ℝ, ∀ t : ℝ, 1 ≤ t → ‖MinusError (psi U V W) t‖ ≤ C * Real.exp (-π*t) := by
+  obtain ⟨F,hF,expan⟩ := expansion h
+  obtain ⟨C,hC,bd⟩ := compact F hF
+  have est (z : ℂ) (hz : 1 ≤ z.im) :
+      ‖T (-1) (psi U V W) z - (q z)⁻¹ - 144‖ ≤ C * Real.exp (-π*z.im) := by
+    have mem : z ∈ H := show 0 < z.im by linarith
+    rw [expan z mem, norm_mul, pnorm]
+    exact mul_le_mul_of_nonneg_right (bd z (by linarith)) (Real.exp_pos _).le
+  refine ⟨⟨diff h, anti h, second h, ?_, ?_⟩, formula h, C, ?_⟩
+  · obtain ⟨G,hG,eG⟩ := normalized h
+    obtain ⟨K,_,hk⟩ := compact G hG
+    refine ⟨K, fun z hz => ?_⟩
+    rw [eG z (show 0 < z.im by linarith), norm_mul, pnorm]
+    exact mul_le_mul_of_nonneg_right (hk z hz) (Real.exp_pos _).le
+  · refine ⟨C+145, fun z hz => ?_⟩
+    have pos : 0 ≤ π*z.im := mul_nonneg Real.pi_pos.le (by linarith)
+    have h1 : Real.exp (-π*z.im) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+    have h2 : 1 ≤ Real.exp (2*π*z.im) := Real.one_le_exp_iff.mpr (by linarith)
+    have hq : ‖(q z)⁻¹‖ = Real.exp (2*π*z.im) := by
+      rw [norm_inv, qnorm, neg_mul, Real.exp_neg, inv_inv]
+    let t := T (-1) (psi U V W) z
+    calc
+      ‖t‖ = ‖t - (q z)⁻¹ - 144 + 144 + (q z)⁻¹‖ := by rw [sub_add_cancel, sub_add_cancel]
+      _ ≤ ‖t - (q z)⁻¹ - 144 + 144‖ + ‖(q z)⁻¹‖ := norm_add_le _ _
+      _ ≤ ‖t - (q z)⁻¹ - 144‖ + ‖(144:ℂ)‖ + ‖(q z)⁻¹‖ := by gcongr; exact norm_add_le _ _
+      _ ≤ C + 144 + Real.exp (2*π*z.im) := by
+        rw [hq, Complex.norm_ofNat]
+        exact add_le_add_left (add_le_add_left ((est z hz).trans (mul_le_of_le_one_right hC h1)) _) _
+      _ ≤ (C+145) * Real.exp (2*π*z.im) := by nlinarith
+      _ ≤ (C+145) * (1 + ‖z‖^2) * Real.exp (2*π*z.im) := by
+        gcongr
+        exact le_mul_of_one_le_right (by positivity) (by nlinarith [sq_nonneg ‖z‖])
+  · intro t ht
+    have he := est (t*I) (by simpa using ht)
+    rw [qaxis, neg_mul, Real.exp_neg, ofReal_inv, inv_inv] at he
+    simpa [MinusError] using he
+
+end
+end Arche.Lessons.Astra.GeoEight2.Minus

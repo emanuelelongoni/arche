@@ -212,8 +212,8 @@ test("every day has its story, with its sources, and it fits on a phone", async 
     ["2027-01-01", "Half on"], // stories/Midnight
     ["2027-01-02", "The thirtieth of February"], // stories/Names
     ["2027-01-03", "The stolen answer"], // stories/Chomp
-    ["2027-01-04", "The longest loop"], // stories/Boxes
-    ["2027-01-05", "A quarter of a semitone"], // stories/Fifths
+    ["2027-01-04", "A quarter of a semitone"], // stories/Fifths
+    ["2027-01-05", "The longest loop"], // stories/Boxes
     ["2027-01-06", "There and back"], // stories/Nails
   ]) {
     await page.clock.setFixedTime(new Date(`${date}T12:00:00+01:00`));
@@ -357,7 +357,7 @@ test("the calendar page stands beside the words, also on a tablet held upright",
 });
 
 test("a hundred people are sent in, and one of them follows the numbers", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
+  await page.clock.setFixedTime(new Date("2027-01-05T12:00:00+01:00"));
   await page.goto("/");
   // To look at a single way after a game doesn't make a new game of the same arrangement.
   await page.getByRole("button", { name: "Send in all hundred" }).click();
@@ -376,7 +376,7 @@ test("a hundred people are sent in, and one of them follows the numbers", async 
 });
 
 test("the star of fifths closes when the gap is shared", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2027-01-05T12:00:00+01:00"));
+  await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
   await page.goto("/");
   await page.getByRole("button", { name: "All twelve" }).click();
   await expect(page.locator(".stage__told")).toContainText("23.5 hundredths", { timeout: 12000 });

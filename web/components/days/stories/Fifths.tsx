@@ -8,11 +8,13 @@ export default function FifthsStory() {
       title="A quarter of a semitone"
       lead="On a keyboard with twelve notes to the octave no tuner can make all the fifths pure. The reason is that threes, multiplied together, never give what twos give."
       sources={
-        <p>
-          The gap and who knew it: <Source href="https://en.wikipedia.org/wiki/Pythagorean_comma">The Pythagorean comma</Source>. The wolf: <Source href="https://en.wikipedia.org/wiki/Wolf_interval">Wolf interval</Source>. The prince, the engineer and the lute: <Source href="https://en.wikipedia.org/wiki/Zhu_Zaiyu">Zhu Zaiyu</Source> and <Source href="https://en.wikipedia.org/wiki/Equal_temperament">Equal temperament</Source>, where his words are quoted. Bach: <Source href="https://en.wikipedia.org/wiki/The_Well-Tempered_Clavier">The Well-Tempered Clavier</Source>. Fifty-three notes: <Source href="https://en.wikipedia.org/wiki/53_equal_temperament">53 equal temperament</Source>.
-        </p>
+        <>
+          <p>
+            The gap and who knew it: <Source href="https://en.wikipedia.org/wiki/Pythagorean_comma">The Pythagorean comma</Source>. The wolf: <Source href="https://en.wikipedia.org/wiki/Wolf_interval">Wolf interval</Source>. The prince, the engineer and the lute: <Source href="https://en.wikipedia.org/wiki/Zhu_Zaiyu">Zhu Zaiyu</Source> and <Source href="https://en.wikipedia.org/wiki/Equal_temperament">Equal temperament</Source>, where his words are quoted. Bach: <Source href="https://en.wikipedia.org/wiki/The_Well-Tempered_Clavier">The Well-Tempered Clavier</Source>. Fifty-three notes: <Source href="https://en.wikipedia.org/wiki/53_equal_temperament">53 equal temperament</Source>.
+          </p>
+          <p>The strings here are ideal ones: such a string, kept at the same tension, swings faster in the same measure as it is made shorter. Real ones come close to it. That simple ratios sound well together is what listeners have reported since antiquity, and how much they like them is a matter of habit and taste as well. Octaves are exactly 2 to 1 here. On real pianos they are often tuned a little wider.</p>
+        </>
       }
-      trust="Taken on trust here: that a string swings faster in the same measure as it is made shorter, which holds for an ideal string whose tension doesn’t change, and that ears like simple ratios, as listeners have reported since antiquity. How much they like them is a matter of habit and taste as well. Octaves are taken as exactly 2 to 1. On real pianos they are often tuned a little wider."
     >
       <p>Pluck a string, then stop it in the middle and pluck again. The second note is so like the first that people who sing together, high voices and low ones, take the two for the same. It is an octave higher, and the string swings twice as fast. Now let two thirds of the string sound. This note is a different one, but the two go together well, with hardly any roughness. It swings three times while the first swings twice. Musicians call the step a fifth, and a violinist tunes the four strings by it.</p>
 

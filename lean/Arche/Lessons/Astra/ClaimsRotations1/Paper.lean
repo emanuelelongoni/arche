@@ -272,9 +272,45 @@ theorem budget (h : Tidy G) (span : Spans G) (center : ∃ x, Centre G x)
     Finset.sum_congr rfl (fun r hr => (col r hr).2),← Finset.mul_sum] at e
   have eq : ∑ r ∈ c, Complex.normSq (1-r) = 2*(colors G).ncard := by
     rw [← sumColors center t ht]
-    exact Finset.sum_erase_eq_of_eq_zero (by simp)
+    have ht1 : 1 ∈ t := by change (1:ℂ) ∈ (t : Set ℂ); rw [ht]; exact ⟨1,G.one_mem,rfl⟩
+    simpa [c] using Finset.sum_erase_add _ (fun r : ℂ => Complex.normSq (1-r)) ht1
   rw [eq,mul_comm (2:ℝ)] at e
   exact mul_left_cancel₀ (by exact_mod_cast (nonzero fin).ne') e
+
+theorem certificate (h : Tidy G) (span : Spans G) (center : ∃ x, Centre G x) :
+    (∃ s, Reps G s) ∧ ∀ s, Reps G s → ∑ x ∈ s, (1 - 1 / (Plane.order G x : ℝ)) = 2 := by
+  classical
+  refine ⟨?_,budget h span center⟩
+  let f := Quotient.mk (MulAction.orbitRel G ℂ)
+  have iff (x y : ℂ) : f x = f y ↔ Same G y x := by
+    constructor
+    · intro eq
+      obtain ⟨g,eg⟩ := Quotient.exact eq
+      exact ⟨g.val,g.property,eg⟩
+    · rintro ⟨g,hg,e⟩
+      exact Quotient.sound ⟨⟨g,hg⟩,e⟩
+  have fin := (finite_rot h (nontrivialShift span) : (colors G).Finite)
+  have pts : (pt G '' {x | Centre G x}).Finite := by
+    refine (((show (colors G \ {1}).Finite from fin.sdiff).biUnion (t := column G) (fun r hr => (total_col h span hr).1)).image Prod.fst).subset ?_
+    rintro _ ⟨x,⟨g,hg,ne,e⟩,rfl⟩
+    have gn : g.rot ≠ 1 := fun he => ne (determined (h := 1) he (e.trans (one_smul _ _).symm))
+    exact ⟨(pt G x,g.rot),mem_iUnion₂.mpr ⟨g.rot,⟨⟨g,hg,rfl⟩,gn⟩,⟨x,rfl,g,hg,e,rfl⟩,rfl⟩,rfl⟩
+  have kinds : (f '' {x | Centre G x}).Finite := by
+    refine (pts.image (fun q => f q.out)).subset ?_
+    rintro _ ⟨x,hx,rfl⟩
+    exact ⟨pt G x,⟨x,hx,rfl⟩,(iff _ _).mpr (of_pt (Quotient.out_eq (pt G x)).symm)⟩
+  have ex : ∀ q ∈ f '' {x | Centre G x}, ∃ x, Centre G x ∧ f x = q := fun _ hq => hq
+  choose! p hp ep using ex
+  refine ⟨(kinds.image p).toFinset,?_,?_,?_⟩
+  · simp only [Finite.mem_toFinset]
+    rintro _ ⟨q,hq,rfl⟩
+    exact hp q hq
+  · intro x hx
+    have hx' : f x ∈ f '' {x | Centre G x} := ⟨x,hx,rfl⟩
+    exact ⟨p (f x),by rw [Finite.mem_toFinset]; exact ⟨_,hx',rfl⟩,(iff _ _).mp (ep _ hx').symm⟩
+  · simp only [Finite.mem_toFinset]
+    rintro _ ⟨q,hq,rfl⟩ _ ⟨r,hr,rfl⟩ eq
+    exact congrArg p ((ep _ hq).symm.trans (((iff _ _).mpr eq).symm.trans (ep _ hr)))
 
 end
 end Arche.Lessons.Astra.ClaimsRotations1.Paper

@@ -199,7 +199,7 @@ theorem four_generators (f : P → G) (hf : Observation f) :
   obtain ⟨φ, hφ, _⟩ := universal f hf
   have he : AddSubgroup.closure S = φ.range := by
     apply le_antisymm
-    · apply AddSubgroup.closure_le.mpr
+    · rw [AddSubgroup.closure_le]
       intro x hx
       simp only [S, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
       rcases hx with rfl | rfl | rfl | rfl
@@ -225,3 +225,41 @@ theorem four_generators (f : P → G) (hf : Observation f) :
   rintro _ ⟨x, rfl⟩
   rw [← map_add, colour_twice, map_zero]
 
+
+/-- Two generators cannot replace four: their binary combinations cannot
+cover the sixteen sums of the values on the central square. -/
+theorem no_pair (x y : Colour) :
+    ¬ ∀ p ∈ board, colours p ∈ AddSubgroup.closure ({x,y} : Set Colour) := by
+  let φ : V →+ Colour :=
+    { toFun := fun u => bit x u.1 + bit y u.2
+      map_zero' := by simp [bit]
+      map_add' := by
+        intro u v
+        simp only [Prod.fst_add, Prod.snd_add, bit_add x (colour_twice x),
+          bit_add y (colour_twice y)]
+        abel }
+  have le : AddSubgroup.closure ({x,y} : Set Colour) ≤ φ.range := by
+    rw [AddSubgroup.closure_le]
+    intro z hz
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    rcases hz with rfl | rfl
+    · exact ⟨(1,0), by simp [φ, bit]⟩
+    · exact ⟨(0,1), by simp [φ, bit]⟩
+  intro hall
+  have sur : Function.Surjective φ := by
+    intro u
+    change u ∈ φ.range
+    have part (p : P) (hp : p ∈ board) (i : ZMod 2) : bit (colours p) i ∈ φ.range := by
+      unfold bit
+      split
+      · exact zero_mem _
+      · exact le (hall p hp)
+    rw [← span_all u]
+    unfold combine
+    repeat' apply add_mem
+    all_goals exact part _ (by decide) _
+  have bound := Fintype.card_le_of_surjective φ sur
+  rw [show Fintype.card Colour = 16 by decide, show Fintype.card V = 4 by decide] at bound
+  omega
+
+end Arche.Lessons.Astra.ClaimsBestSolution1.Pegs

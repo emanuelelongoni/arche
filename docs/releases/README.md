@@ -87,6 +87,22 @@ The command stops if an approved text shows or links to something that is held b
 
 What changed in the site itself, its look and its tools, has no route of its own. Say it in one sentence when you ask for the yes.
 
+## Questions called open
+
+A question can be answered between the day a text is read and the day it goes online. So before you ask the owner for the yes, and on the same day, list each sentence that is new in the release and calls a question open:
+
+```sh
+python3 tools/open_questions.py <commit> --against origin/online
+```
+
+Compare each with [the catalogue of openai/math](https://github.com/openai/math/blob/main/CONTENTS.md) and with a search of the web; the results that the tool proposes are only a help. The sentences that are online already need the same from time to time: leave out `--against` and give `origin/online`. If something was claimed:
+
+- Say that it was announced, when, and whether a proof assistant has checked it. Say "proved" only if experts have read and accepted the proof. The catalogue itself says that its results stand at different stages of verification, and that some may have issues.
+- Compare what was claimed with what the text asks: a special case, a weaker form or another field may be left open.
+- Leave the correction to the session that owns the text. It changes the mathematics, so Astra reads it, and a text that is online needs the owner's yes again.
+
+A sentence stays true for longer if it carries its date: "in December 2026 no proof was known".
+
 ## When the owner raises something
 
 1. Name the kind of problem. If [house-style.md](house-style.md) has it, the process failed: say there how, and sharpen the rule or its check.

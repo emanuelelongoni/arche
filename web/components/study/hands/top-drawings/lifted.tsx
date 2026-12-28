@@ -16,7 +16,7 @@ const py = (h: number) => r1(H / 2 - Y * h);
 /** The wave as one path. The steps are small where it turns quickly, and it stops where it is finer than the pen. */
 const WAVE = [-1, 1].map((side) => {
   const pts: string[] = [];
-  for (let u = 2; u < 75; u += 0.04) pts.push(`${px(side / u)} ${py(drawn(side / u))}`);
+  for (let u = 2.3; u < 75; u += 0.04) pts.push(`${px(side / u)} ${py(drawn(side / u))}`);
   return `M${pts.join("L")}`;
 });
 
@@ -59,7 +59,7 @@ export default function Lifted() {
           {at.map((x, i) => (Math.abs(x) < 0.49 ? <circle key={i} className="meet" cx={px(x)} cy={py(h)} r={n > 13 ? 3 : 4.5} /> : null))}
           <Grip svg={svg} x={W - 34} y={py(h)} now={Math.round(h * 100)} min={-40} max={40} says={h ? `${n} crossings` : "infinitely many crossings"} kind="b" label="The line" move={(_, y) => put((H / 2 - y) / Y)} nudge={(d) => step(d)} />
         </svg>
-        <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           {h ? (
             <>
               <p className="big">{n === 1 ? "One crossing." : `${n} crossings.`}</p>

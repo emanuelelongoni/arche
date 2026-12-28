@@ -10,6 +10,9 @@ const ROOF: Given = { name: "a corner", h: [1, 0.7, 0.4, 0.1, -0.2, -0.5, -0.8, 
 const own = kept({ h: SAW.h });
 const LAST = 36;
 
+/** The height of a bar. What is only the rounding of a 0 has none. */
+const bar = (v: number, most: number) => (v < 1e-9 ? 0 : Math.max(1, 78 * (v / most)));
+
 /** The shares times n, and times n²: which of the two rows dies out? */
 export default function Speed() {
   const { h } = own.use();
@@ -31,8 +34,9 @@ export default function Speed() {
             const most = Math.max(...r, 1e-9);
             return (
               <g key={k}>
+                <path className="axis" d={`M10 ${k ? 238 : 108}H${W - 10}`} />
                 {r.map((v, i) => (
-                  <rect key={i} className={k ? "wv-green" : "wv-on"} x={16 + i * 12} width={7} y={(k ? 238 : 108) - (flat ? 0 : 78 * (v / most)) - 1} height={(flat ? 0 : 78 * (v / most)) + 1} />
+                  <rect key={i} className={k ? "wv-green" : "wv-on"} x={16 + i * 12} width={7} y={(k ? 238 : 108) - bar(v, most)} height={bar(v, most)} />
                 ))}
                 <text data-start="" x={16} y={k ? 146 : 16}>
                   {k ? "n² times the size of the share" : "n times the size of the share"}

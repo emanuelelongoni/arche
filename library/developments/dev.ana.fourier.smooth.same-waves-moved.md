@@ -43,7 +43,7 @@ The bracket is $f(1) - f(0) = 0$, because the function closes up. So $\hat{f'}(n
 
 Differentiating has become multiplying. This is one of the great simplifications of mathematics, and most uses of waves rest on it.
 
-And it answers the first half of our question. The shares of $f'$ tend to $0$, like [those of every continuous function](/read/dev.ana.fourier.bessel.the-constant-stays). So $n\hat f(n)$ tends to $0$. If there are $k$ continuous derivatives, we may repeat this $k$ times.
+And it answers the first half of our question. The shares of $f'$ tend to $0$, like [those of every continuous function](/read/dev.ana.fourier.bessel.the-constant-stays). So $n\hat f(n)$ tends to $0$ for $|n| \to \infty$. If there are $k$ continuous derivatives, we may repeat this $k$ times.
 
 :::atom ana.fourier.smooth | Smooth functions have small coefficients
 Let $f$ be continuous and periodic.
@@ -77,9 +77,11 @@ Integrate by parts until the integral that remains is $0$. In the third case, tr
   The first integral is $\frac{1 - (-1)^n}{2\pi in}$, and the second is minus the first. So $\hat f(n) = -\frac{2(1 - (-1)^n)}{(2\pi in)^2}$. This is $\frac1{\pi^2n^2}$ for odd $n$ and $0$ for the other even $n$.
 :::
 
-There is a pattern. A *jump* of $f$ leaves shares of the size $\frac1n$. A *corner* is a jump of the slope, and it leaves $\frac1{n^2}$. A jump in the second derivative leaves $\frac1{n^3}$, and so on. [The rougher the function, the more it needs of the fast waves.][^falls]
+There is a pattern. Let a round be cut into finitely many pieces, and let $f$ be [smooth on each piece][^pieces]. If $f$ has a *jump*, the numbers $n\hat f(n)$ stay bounded, but they do not tend to $0$. So the shares have the size $\frac1n$, although some of them can be $0$. A *corner* is a jump of the slope. If $f$ is continuous and has a corner, the same is true of $n^2\hat f(n)$. If $f$ and its slope are continuous and the second derivative jumps, it is true of $n^3\hat f(n)$, and so on. [The rougher the function, the more it needs of the fast waves.][^falls]
 
 ::live ana-fourier/speed
+
+[^pieces]: Between the two ends of the piece $f$ agrees with a function that has two continuous derivatives on the piece with its ends. For each later step of the pattern one more derivative is needed. Without such a condition infinitely many small and fast waves could hide the jump.
 
 [^falls]: ![falls]
   The sizes $|\hat f(n)|$ for odd $n$ from $1$ to $31$. Both scales grow by factors, so that a power of $n$ is a straight line. Rings: a jump. Light dots: a corner. Dark dots: the function $e^{\cos2\pi x}$, which has derivatives of all orders and leaves the picture after $n = 5$.
@@ -90,7 +92,7 @@ There is a pattern. A *jump* of $f$ leaves shares of the size $\frac1n$. A *corn
 
 Now the other direction. We know the shares, and they fall fast. Must the function be smooth?
 
-If the sum of all $|\hat f(n)|$ is finite, then the waves with their shares add up uniformly, because [the term with $e_n$ is never larger than $|\hat f(n)|$](/read/dev.ana.exchange.limits.syrup-and-water). The sum is a continuous function $g$. One may compute its shares term by term, and they are those of $f$. So $g = f$. This is part (a) above.
+If the sum of all $|\hat f(n)|$ is finite, then the waves with their shares add up uniformly, because [the term with $e_n$ is never larger than $|\hat f(n)|$](/read/dev.ana.exchange.limits.syrup-and-water). The sum is a continuous function $g$. One may compute its shares term by term, and they are those of $f$. Let $f$ be continuous, too. Then $g = f$, for the shares determine a continuous function. This is part (a) above.
 
 :::pause
 Use this for the parabola $f(x) = x(1 - x)$. Its average is $\hat f(0) = \frac16$. What does one get at $x = 0$?
@@ -102,7 +104,7 @@ $$\frac16 = \frac1{\pi^2}\Bigl(1 + \frac14 + \frac19 + \cdots\Bigr) .$$
 So the sum of all $\frac1{n^2}$ is $\frac{\pi^2}6$.
 :::
 
-And the slope? One would like to [differentiate each wave by itself](/read/dev.ana.exchange.derivative.stairs-and-diagonal). This multiplies the share by $2\pi in$. It is allowed if the new series converges uniformly. So we need that the sum of all $|n||\hat f(n)|$ is finite.
+And the slope? One would like to [differentiate each wave by itself](/read/dev.ana.exchange.derivative.stairs-and-diagonal). This multiplies the share by $2\pi in$. It is allowed if the new series converges uniformly. For this it is enough that the sum of all $|n||\hat f(n)|$ is finite.
 
 :::atom ana.waves.smooth-converse | Coefficients that fall fast make a function smooth
 Let $f$ be continuous with period $1$.
@@ -119,7 +121,7 @@ If $f$ has derivatives of all orders, then $n^k\hat f(n) \to 0$ for every $k$: t
 :::
 
 :::recall guess
-Roughly, the speed of the fall says how often one can differentiate. And if the shares fall faster than every power, the function has derivatives of all orders, and only then.
+Roughly, the speed of the fall says how often one can differentiate. And if the shares of a continuous function fall faster than every power, the function has derivatives of all orders, and only then.
 :::
 
 ::drills back
@@ -128,7 +130,7 @@ Roughly, the speed of the fall says how often one can differentiate. And if the 
 
 For derivatives of all orders the answer is exact. And for a single one? We have shown:
 
-- If $f$ has a continuous derivative, then $n\hat f(n) \to 0$.
+- If $f$ has a continuous derivative, then $n\hat f(n) \to 0$ for $|n| \to \infty$.
 - If $\sum|n||\hat f(n)|$ is finite, then $f$ has a continuous derivative.
 
 These are not the same condition. Perhaps we were only too careful, and the first one is enough?
@@ -183,8 +185,8 @@ The [proof](/atom/ana.fourier-pointwise.absolutely.proof) has a fine idea. Compa
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A derivative multiplies the share at $n$ by $2\pi in$.
-- A jump leaves shares like $\frac1n$, a corner shares like $\frac1{n^2}$.
-- Derivatives of all orders mean exactly that the shares fall faster than every power.
+- If a function is smooth in pieces, a jump leaves shares like $\frac1n$. If it is continuous, a corner leaves shares like $\frac1{n^2}$.
+- A continuous function has derivatives of all orders exactly if its shares fall faster than every power.
 - For finitely many derivatives there is a gap between what is necessary and what is enough. The sum of squares makes it smaller.
 - If $f$ has a continuous derivative, its partial sums tend to it uniformly.
 - The sizes of the shares do not say how large the function is. For this one needs their directions, too.
@@ -213,12 +215,12 @@ What is $g'$? For which $n$ does the average of $e_n$ over a piece of length $h$
 
   And $\hat g(0) = \hat f(0)$, since both functions have the same average.
 
-2. $g$ has one more continuous derivative than $f$. In the shares one sees the new factor $\frac1n$.
+2. If $f$ has $k$ continuous derivatives, $g$ has at least $k + 1$, by the formula for $g'$. In the shares one sees the new factor $\frac1n$. It can be more: for $h = \frac12$ and $f(x) = |\sin2\pi x|$ the average $g$ is constant.
 3. If $h$ is irrational. Then $nh$ is never a whole number for $n \ne 0$, so $e_n(h) \ne 1$, and one can divide. So all shares of $f$ are known, and they determine $f$. If $h = \frac pq$ is a fraction, then the wave $e_q$ becomes $0$. So $f$ and $f + e_q$ have the same sliding average.
 :::
 
 :::write flat proof | Too fast to be flat
-Let $f$ be continuous with period $1$, and let $|\hat f(n)| \le Cq^{|n|}$ for all $n$, with numbers $C$ and $0 < q < 1$. Suppose that $f = 0$ on some interval, perhaps a very short one.
+Let $f$ be continuous with period $1$, and let $|\hat f(n)| \le Cq^{|n|}$ for all $n$, with numbers $C$ and $0 < q < 1$. Suppose that $f = 0$ on some interval of a positive length, perhaps a very short one.
 
 1. Show that $F(z) = \sum_n\hat f(n)z^n$, with all whole numbers $n$, defines a holomorphic function for $q < |z| < \frac1q$. What has it to do with $f$?
 2. Conclude that $f = 0$.

@@ -26,6 +26,7 @@ struct Frame: View {
                 Tab(place.name, systemImage: place.picture, value: place) {
                     PageView(page: tabs.page(place))
                         .ignoresSafeArea(.container, edges: .bottom)
+                        .background(Color(uiColor: air).ignoresSafeArea())
                 }
             }
         }

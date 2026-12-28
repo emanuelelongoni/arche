@@ -9,6 +9,9 @@ let site: URL = {
     return URL(string: "https://www.arche.academy")!
 }()
 
+/// --air in design/tokens.css, the ground of every page.
+let air = UIColor(red: 0.980, green: 0.988, blue: 0.969, alpha: 1)
+
 func isOurs(_ url: URL) -> Bool { url.scheme == site.scheme && url.host() == site.host() && url.port == site.port }
 
 @MainActor @Observable
@@ -69,7 +72,7 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
         view.uiDelegate = self
         view.allowsBackForwardNavigationGestures = true
         view.isOpaque = false
-        view.backgroundColor = UIColor(red: 0.980, green: 0.988, blue: 0.969, alpha: 1)
+        view.backgroundColor = air
         #if DEBUG
         view.isInspectable = true
         #endif

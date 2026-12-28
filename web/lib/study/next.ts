@@ -3,6 +3,7 @@
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
 import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
 import { goalsOf, lanesOf, turn, type Lane, type Past, type Turn } from "./goals.ts";
+import { justRead, larger, type Place, type Work } from "./works.ts";
 import { below, endingTo, EVERYTHING, HAVE, READ, wayOf, wayTo, type Ending, type Entry, type Stop, type Way } from "./way.ts";
 import type { DrillView } from "../drill";
 import type { Reader } from "./reader";
@@ -79,6 +80,8 @@ export interface NextData {
   background: { id: string; title: string }[];
   /** The ends of the ways to entries of the library, by their names: only of those that were asked for. */
   endings?: Record<string, Ending>;
+  /** The larger texts: see works.ts. */
+  works?: Work[];
 }
 
 /** What the belief about a reader needs, without what `/next` shows: for other pages, at `/next/known`. */
@@ -289,9 +292,9 @@ export function walked(d: Placing, b: Belief, log: Logged[], way: Way): (i: numb
 }
 /** The goals that do not rest, in the reader's order. Everything has no way of its own and is not among them. */
 export const active = (s: Said) => goalsOf(s).filter((g) => g !== EVERYTHING && !s.rest?.includes(g));
-/** The readings on the ways to all these goals; null, if there is none. */
 /** Whether every goal rests: then nothing new is proposed, and only what was read comes back. */
 export const paused = (s: Said) => goalsOf(s).length > 0 && goalsOf(s).every((g) => s.rest?.includes(g));
+/** The readings on the ways to all these goals; null, if there is none. */
 const wayAll = (d: NextData, s: Said) => (active(s).length ? new Set(active(s).flatMap((g) => [...wayTo(d, g)])) : null);
 /** So many of the last steps say whose turn it is. */
 const STEPS = 60;
@@ -300,11 +303,14 @@ const STEPS = 60;
  * asks nothing, only the reader can say so.
  */
 export function pastOf(d: NextData, log: Logged[], s: Said): Past {
-  const at = new Map<number | string, number>();
+  return [...readAt(d, log, s), ...Object.entries(s.says).flatMap(([id, x]): [string, number][] => (x.has && !/[/:]/.test(id) && !d.readings.some((r) => r.id === id) ? [[id, x.at]] : []))].sort((x, y) => x[1] - y[1]).slice(-STEPS).map(([x]) => x);
+}
+/** When each reading was last read, as far as it shows. */
+export function readAt(d: NextData, log: Logged[], s: Said): [number, number][] {
+  const at = new Map<number, number>();
   for (const l of log) if (l.by !== "next" && readingOf(d, l.drill) >= 0) at.set(readingOf(d, l.drill), l.at);
-  const quiet = new Map(d.readings.flatMap((r, i) => (r.questions.length ? [] : [[r.id, i]])));
-  for (const [id, x] of Object.entries(s.says)) if (x.has && (quiet.has(id) || !id.includes("/"))) at.set(quiet.get(id) ?? id, x.at);
-  return [...at].sort((x, y) => x[1] - y[1]).slice(-STEPS).map(([x]) => x);
+  d.readings.forEach((r, i) => !r.questions.length && s.says[r.id]?.has && at.set(i, s.says[r.id].at));
+  return [...at];
 }
 /** The next step to the goals, and whose turn it is. With one goal its way is walked in its own order. */
 export function turnOf(d: NextData, b: Belief, log: Logged[], s: Said, now: number, lanes = lanesOf(d, active(s), wayOf(s.way))): Turn | null {
@@ -568,10 +574,11 @@ export function again(pool: Pooled[], log: Logged[], lacks: string[], now: numbe
 /** A thing to do now. */
 export type Item =
   | { kind: "back"; of: number }
-  | { kind: "assess"; scope: string; why: "begin" | "doubt" | "reached" }
+  | { kind: "assess"; scope: string; why: "begin" | "doubt" | "reached" | "text" }
   | { kind: "read"; of: number }
   | { kind: "write"; of: number }
-  | { kind: "step"; step: Further };
+  | { kind: "step"; step: Further }
+  | { kind: "work"; place: Place };
 /** Minutes that each takes, but for a reading, which knows its own. */
 export const TAKES = { back: 2, assess: 6, write: 10, step: 10 };
 /** More than so many questions about old things in one go would be a chore. */
@@ -628,6 +635,14 @@ export function today(d: NextData, b: Belief, log: Logged[], s: Said, now: numbe
   const own = byReading(d, log);
   const reached = holds(s) && s.stretch.parts.length > 0 && inStretch(d, b, log, s, now) === null && log.some((l) => l.by !== "next" && l.at > Math.max(s.ended ?? 0, s.stretch.at));
   if (reached) out.push({ kind: "assess", scope: "stretch", why: "reached" });
+  const text = justRead(d, walked(d, b, log, wayOf(s.way)), log, s);
+  if (text) out.push({ kind: "assess", scope: text, why: "text" });
+  const work = larger(d, walked(d, b, log, wayOf(s.way)), log, s, now, next ?? null);
+  if (work) {
+    out.push({ kind: "work", place: work });
+    // It takes as long as a reading, so a short day holds only one of them.
+    if (minutes < 45) return out;
+  }
   const { lane, step: { entry } = {} } = turnOf(d, b, log, s, now) ?? {};
   if (entry) out.push({ kind: "step", step: { kind: "deepen", id: entry.id, href: entry.href, title: entry.title, why: whyEntry(lane!.end!, entry), from: entry.on, needs: [], last: true } });
   else if (next !== undefined) {

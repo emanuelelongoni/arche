@@ -94,7 +94,9 @@ export function stops(d: NextData, goal: string | null): Stop[] {
     return [...new Set(d.readings.filter((r) => r.tree === tree).map((r) => r.inquiry))].map((q) => ({ read: inquiry(d, q) }));
   }
   const read = inquiry(d, id);
-  return read.length ? [{ read }] : [];
+  // First what its long text needs, so that one can begin with it as early as possible.
+  const first = (d.works?.find((w) => w.id === `inquiry:${id}`)?.needs ?? []).flatMap((n) => (n.light ? [] : [n.of]));
+  return read.length ? [...(first.length ? [{ read: first }] : []), { read }] : [];
 }
 
 /** The readings on the way to an aim, themselves included. */

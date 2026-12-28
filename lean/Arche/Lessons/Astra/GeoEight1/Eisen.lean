@@ -8,11 +8,11 @@ noncomputable section
 namespace Arche.Lessons.Astra.GeoEight1.Eisen
 open Level Paths
 
-private def q (z : ℂ) := exp (2 * π * I * z)
-private def p (t : ℝ) := Real.exp (-(2 * π) * t)
-private def S (k : ℕ) (z : ℂ) := ∑' n : ℕ, (σ k n : ℂ) * z^n
+def q (z : ℂ) := exp (2 * π * I * z)
+def p (t : ℝ) := Real.exp (-(2 * π) * t)
+def S (k : ℕ) (z : ℂ) := ∑' n : ℕ, (σ k n : ℂ) * z^n
 
-private lemma qp (t : ℝ) : q (ray t) = (p t : ℂ) := by
+lemma qp (t : ℝ) : q (ray t) = (p t : ℂ) := by
   simp only [q, p, ray, ofReal_exp, ofReal_mul, ofReal_neg, ofReal_ofNat]
   congr 1
   linear_combination (2 * ↑π * t) * I_sq
@@ -50,7 +50,7 @@ private lemma dsum {z : ℂ} (hz : ‖z‖ < 1) :
     (show ‖r‖ < 1 by rwa [Real.norm_of_nonneg hp.le])).mul_right r⁻¹)
   exact fun n => bound hp n z hr
 
-private lemma dS {z : ℂ} (hz : ‖z‖ < 1) :
+lemma dS {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (S 3) (∑' n : ℕ, (σ 3 n : ℂ) * ((n : ℂ) * z^(n-1))) z := by
   obtain ⟨r, hr, hr'⟩ := exists_between hz
   have hp := (norm_nonneg _).trans_lt hr
@@ -70,7 +70,7 @@ private lemma S_pnat (k : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
     (S_sum k hz).tsum_eq_zero_add]
   simp
 
-private lemma e4q (z : ℂ) (hz : 0 < z.im) : e4 z = 1 + 240 * S 3 (q z) := by
+lemma e4q (z : ℂ) (hz : 0 < z.im) : e4 z = 1 + 240 * S 3 (q z) := by
   let w : ℍ := ⟨z, hz⟩
   have he := q_expansion_bernoulli (k := 4) (by decide) (by decide) w
   simp_rw [zpow_natCast] at he
@@ -85,7 +85,7 @@ private lemma e2q (z : ℂ) (hz : 0 < z.im) : e2 z = 1 - 24 * S 1 (q z) := by
     ← S_pnat 1 (show ‖q z‖ < 1 from norm_exp_two_pi_I_lt_one w)]
   rfl
 
-private lemma Aq (z : ℂ) (hz : 0 < z.im) :
+lemma Aq (z : ℂ) (hz : 0 < z.im) :
     A z = 720 * q z * deriv (S 3) (q z) := by
   let w : ℍ := ⟨z, hz⟩
   have hn : ‖q z‖ < 1 := norm_exp_two_pi_I_lt_one w
@@ -154,14 +154,15 @@ theorem e2_lt (t : ℝ) (ht : 0 < t) : (e2 (ray t)).re < 1 := by
 
 private lemma plim : Tendsto (fun t => (p t : ℂ)) atTop (𝓝 0) := by
   have h : Tendsto p atTop (𝓝 0) :=
-    Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by positivity : -(2*π) < 0))
+    Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by simpa using neg_neg_of_pos (show 0 < 2 * π by positivity) : -(2*π) < 0))
   simpa using h.ofReal
 
-private lemma S_zero : S 3 0 = 0 := by
+lemma S_zero : S 3 0 = 0 := by
   unfold S
-  apply tsum_eq_zero
-  intro n
-  cases n <;> simp
+  have h : (fun n : ℕ => (σ 3 n : ℂ) * (0 : ℂ)^n) = fun _ => 0 := by
+    funext n
+    cases n <;> simp
+  rw [h, tsum_zero]
 
 theorem e4_lim : Tendsto (fun t => e4 (ray t)) atTop (𝓝 1) := by
   have hs := (dS (z := 0) (by simp)).continuousAt.tendsto.comp plim
@@ -171,7 +172,7 @@ theorem e4_lim : Tendsto (fun t => e4 (ray t)) atTop (𝓝 1) := by
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
   simp only [Function.comp_apply, e4q _ (inH _ ht), qp]
 
-theorem A_lim : Tendsto (fun t => (t : ℂ) * A (ray t)) atTop (𝓝 0) := by
+theorem A_lim : Tendsto (fun t : ℝ => (t : ℂ) * A (ray t)) atTop (𝓝 0) := by
   have hs : DifferentiableOn ℂ (S 3) (Metric.ball 0 1) :=
     fun z hz => (dS (by simpa using hz)).differentiableAt.differentiableWithinAt
   have hc := (hs.analyticAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self one_pos))).deriv.continuousAt

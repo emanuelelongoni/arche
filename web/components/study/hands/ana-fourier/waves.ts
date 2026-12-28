@@ -57,15 +57,24 @@ export function sawSum(N: number, x: number, averages = false) {
   for (let k = 1; k <= N; k++) s += ((averages ? 1 - k / N : 1) * Math.sin(TAU * k * x)) / (Math.PI * k);
   return s;
 }
-/** Where a sum of the saw is largest: on its first hill for the sums themselves, and by search for the averages. */
+/** Where a sum of the saw is largest, and how high. The slope of the sum itself is first 0 at 1/(2N + 2). The averages are searched, and every top that the search meets is then found exactly. */
 export function sawTop(N: number, averages = false): [number, number] {
   if (N === 1 && averages) return [0, 0];
+  const at = (x: number) => sawSum(N, x, averages);
+  if (!averages) return [1 / (2 * N + 2), at(1 / (2 * N + 2))];
+  const step = 0.5 / 400;
+  const y = Array.from({ length: 401 }, (_, i) => at(i * step));
   let best: [number, number] = [0, 0];
-  const end = averages ? 0.5 : 1 / (N + 1);
-  for (let i = 1; i <= 400; i++) {
-    const x = (i / 400) * end;
-    const y = sawSum(N, x, averages);
-    if (y > best[1]) best = [x, y];
+  for (let i = 1; i < 400; i++) {
+    if (y[i] < y[i - 1] || y[i] < y[i + 1]) continue;
+    let [a, b] = [(i - 1) * step, (i + 1) * step];
+    for (let k = 0; k < 24; k++) {
+      const third = (b - a) / 3;
+      if (at(a + third) < at(b - third)) a += third;
+      else b -= third;
+    }
+    const x = (a + b) / 2;
+    if (at(x) > best[1]) best = [x, at(x)];
   }
   return best;
 }

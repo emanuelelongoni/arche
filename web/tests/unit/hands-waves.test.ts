@@ -40,11 +40,14 @@ test("shares of a drawn function: the formula agrees with the integral, with and
 
 test("the saw: its highest places", () => {
   for (const [N, top] of [[5, 0.504], [10, 0.543], [50, 0.58]]) near(sawTop(N)[1], top, 6e-4);
+  near(sawTop(87, true)[1], 0.45360533, 1e-7);
+  near(sawTop(91, true)[1], 0.45450907, 1e-7);
   for (const N of [1, 2, 7, 40]) {
     const all = Array.from({ length: 5000 }, (_, i) => i / 10000);
     near(sawTop(N)[1], Math.max(...all.map((x) => sawSum(N, x))), 1e-3);
     near(sawTop(N, true)[1], Math.max(...all.map((x) => sawSum(N, x, true))), 1e-3);
     assert.ok(sawTop(N, true)[1] < 0.5);
+    for (const x of all) assert.ok(sawSum(N, x) <= sawTop(N)[1] + 1e-12 && sawSum(N, x, true) <= sawTop(N, true)[1] + 1e-9);
   }
   near(sawSum(4000, 0.2), saw(0.2), 1e-3);
 });

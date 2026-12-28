@@ -8,7 +8,7 @@ import { saw, sawSum, sawTop } from "./waves";
 
 const own = kept({ N: 5, x: 0.1, averages: true });
 const Y = (y: number) => +(236 - y * 340).toFixed(1);
-/** The left drawing shows 0 ≤ x ≤ 1/4, the right one 0 ≤ 2Nx ≤ 5. */
+/** The left drawing shows 0 ≤ x ≤ 1/4, the right one 0 ≤ 2Nx ≤ 5, but only as far as x = 1/2, where the saw has gone half its way. */
 const X = (x: number) => 14 + x * 1728;
 const S = (s: number) => 14 + s * 86.4;
 const line = (f: (u: number) => number, x: (u: number) => number, end: number) => `M${Array.from({ length: 301 }, (_, i) => (i / 300) * end).map((u) => `${x(u).toFixed(1)} ${Y(f(u))}`).join("L")}`;
@@ -38,12 +38,12 @@ export default function Jump({ show = "sums" }: { show?: "sums" | "averages" }) 
             0 ≤ x ≤ 0.25
           </text>
         </svg>
-        <svg viewBox={`0 0 ${W} 260`} className="art art--square" role="img" aria-label={`The same, magnified ${2 * N} times in width`}>
+        <svg viewBox={`0 0 ${W} 260`} className="art art--square" role="img" aria-label="The same sum, drawn against 2Nx">
           <path className="axis" d={`M14 236H${W - 14}`} />
           <path className="wv-edge" d={`M14 ${Y(0.5)}H${W - 14}`} />
-          <path className="wv-s" d={line((s) => sawSum(N, s / (2 * N), averages), S, 5)} />
+          <path className="wv-s" d={line((s) => sawSum(N, s / (2 * N), averages), S, Math.min(5, N))} />
           <text x={S(2.5)} y={256}>
-            magnified {2 * N} times: 0 ≤ 2Nx ≤ 5
+            the same against 2Nx, from 0 to 5
           </text>
         </svg>
       </div>

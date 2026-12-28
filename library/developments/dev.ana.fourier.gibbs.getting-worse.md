@@ -7,7 +7,7 @@ checks: dev.ana.fourier.gibbs.getting-worse/checks/
 mathematics: dev.ana.fourier.gibbs.getting-worse/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Let us build a saw from waves. One tooth of it is
@@ -103,7 +103,7 @@ This is about $1 - 0.548 + 0.162 - 0.027 = 0.587$.
 The same calculation works at $x = \frac s{2N}$ for each fixed $s > 0$. There the sums tend to $\frac1\pi\int_0^{\pi s}\frac{\sin u}u\,du$. So if one looks at the jump through a microscope that magnifies $2N$ times, [the picture hardly changes][^zoom] any more. The sum does not get rid of the excess. It pushes it together, into a narrower and narrower strip beside the jump.
 
 [^zoom]: ![zoom]
-  The three sums of the first picture, each drawn against $s = 2Nx$. They are almost the same curve.
+  The three sums of the first picture, each drawn against $s = 2Nx$. The first tops nearly agree. Farther to the right the sums with few waves fall away.
 
 :::recall guess
 Both. At every fixed point the sum tends to the saw. But the highest value tends to $G \approx 0.5895$, and with a million waves it is still about that. It is taken nearer and nearer to the jump, and every fixed point is passed at some time.
@@ -153,7 +153,7 @@ Uniformly means that the point may move. At $x_N = c + \frac1{2N}$ we have $S_Nh
 $$\begin{aligned}S_Nf(x_N) &= S_Nh(x_N) + J\,S_Nw(x_N - c)\\&\to f(c+) + \bigl(G - \tfrac12\bigr)J .\end{aligned}$$
 :::
 
-On the other side of the jump the sums fall too low by the same amount. So a jump of the height $1$ is drawn as a jump of the height $2G = 1.179\dots$ One can see this at sharp edges, wherever only the slow waves of a signal are kept.
+On the other side of the jump the sums fall too low by the same amount. So a jump of the height $1$ is drawn as a jump of the height $2G \approx 1.179$. One can see this at sharp edges, wherever only the slow waves of a signal are kept.
 
 Can one avoid it? Yes, but not with better shares. The shares are right. It is the weight.
 
@@ -188,7 +188,7 @@ Let $f$ have the period $1$, and let it be [continuous but for finitely many poi
 [The proof](/atom/ana.fourier-pointwise.jordan.proof) uses the steps.
 
 :::pause
-Near $0$ let $f(t) = \dfrac1{\ln(1/|t|)}$ and $g(t) = \sqrt{|t|}\sin\dfrac1t$. For which of them does Jordan's test work? For which does the test of Dini work, that $\dfrac{|f(t) + f(-t) - 2f(0)|}t$ has a finite integral?
+Let $f(0) = g(0) = 0$, and for the other $t$ near $0$ let $f(t) = \dfrac1{\ln(1/|t|)}$ and $g(t) = \sqrt{|t|}\sin\dfrac1t$. For which of them does Jordan's test work? For which does the test of Dini work, that $\dfrac{|f(t) + f(-t) - 2f(0)|}t$ has a finite integral?
 +++
 $f$ only falls to the left of $0$ and only rises to the right. So Jordan's test works. Dini's does not, for $\int\frac{dt}{t\ln(1/t)}$ is not finite. The function $g$ swings infinitely often, and the heights $\sqrt t$ at $t = \frac1{\pi(k + 1/2)}$ behave like $\frac1{\sqrt k}$, whose sum is infinite. So its variation is not bounded. But $g$ is odd, so $g(t) + g(-t) = 0$, and Dini's test works. (It works also for $\sqrt{|t|}\bigl|\sin\frac1t\bigr|$, since $|t|^{-1/2}$ has a finite integral.) No test contains the other.
 :::
@@ -202,7 +202,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "At every point" does not say anything about points that move with $N$.
 - If a picture seems to change without end, choose the scale that grows with it. Perhaps it stands still.
-- At a jump the partial sums tend to the middle. Beside it they rise too high by nine hundredths of the jump.
+- Let a function have one jump in each period, and a continuous slope up to both sides of it. At the jump its partial sums tend to the middle. Beside it they go too far by about nine hundredths of the jump.
 - To understand all jumps, understand one and subtract it.
 - The weight $D_N$ has bounded integrals, but $|D_N|$ has not. Functions that only rise feel the first, wild functions feel the second.
 :::
@@ -221,7 +221,7 @@ Let $q$ have the period $1$, with $q = 1$ for $0 < x < \frac12$ and $q = -1$ for
 +++ hint
 For the first part write $q$ with two saws. For the second part look for rectangles of the width $\frac\pi n$, with heights taken in the middle.
 +++
-1. The function $2w(x) - 2w(x + \frac12)$ is $2\bigl(\frac12 - x\bigr) - 2\bigl(\frac12 - x - \frac12\bigr) = 1$ for $0 < x < \frac12$, and $-1$ for the other half. So it is $q$. In the sum for $w(x + \frac12)$ the term $\sin2\pi k(x + \frac12)$ is $(-1)^k\sin2\pi kx$. So the even $k$ cancel, and the odd ones get the factor $4$.
+1. The function $2w(x) - 2w(x + \frac12)$ is $2\bigl(\frac12 - x\bigr) - 2\bigl(\frac12 - x - \frac12\bigr) = 1$ for $0 < x < \frac12$, and $-1$ for the other half. So it agrees with $q$, except perhaps at the jumps, and has the same shares. In the sum for $w(x + \frac12)$ the term $\sin2\pi k(x + \frac12)$ is $(-1)^k\sin2\pi kx$. So the even $k$ cancel, and the odd ones get the factor $4$.
 2. With $u_k = \frac{\pi(2k - 1)}{2n}$ the value is
 
    $$\frac4\pi\sum_{k = 1}^n\frac{\sin u_k}{2k - 1} = \frac2\pi\sum_{k = 1}^n\frac{\sin u_k}{u_k} \cdot \frac\pi n .$$

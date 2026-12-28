@@ -20,27 +20,34 @@ references:
 - grp.sylow.conjugacy.proof-fixed-point-among-conjugates
 - grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
 title: Subgroups of order 2 in the four-group, and two four-groups in S_4
-gist: Two non-conjugate subgroups of one prime power order, first in an abelian group and then, isomorphic
-  to each other, in the symmetric group on four letters.
+gist: Two non-conjugate subgroups of one prime power order, first in an abelian group and then, isomorphic to each
+  other, in the symmetric group on four letters.
 parts:
 - id: object
   title: The object
   reason: The second pair shows that even isomorphic subgroups of a non-abelian group can fail to be conjugate.
 - id: failure
   title: Where the argument fails
-  reason: The witness is followed through each of the two proofs of conjugacy to the first step that needs the hypothesis it lacks.
+  reason: The witness is followed through each of the two proofs of conjugacy to the first step that needs the hypothesis
+    it lacks.
 requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
-  reason: 'The conjugates of each of the named subgroups are found: one for a normal subgroup, three for
-    W.'
+  reason: 'The conjugates of each of the named subgroups are found: one for a normal subgroup, three for W.'
 - atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
   capability: read
   reason: The witness is followed through this proof to its determination of the fixed points.
 - atom: grp.sylow.conjugacy.proof-fixed-coset
   capability: read
-  reason: The witness is followed through this proof to the count of cosets, which is here divisible by
-    p.
+  reason: The witness is followed through this proof to the count of cosets, which is here divisible by p.
 - atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
   capability: state
   reason: It is the statement whose hypothesis of maximality the first proof needs and the witness lacks.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/S8.lean
+  declaration: Arche.Lessons.Sol.L5.S8.sameOrderWitness
+  scope: Three non-conjugate normal subgroups of order 2 in V4, no such pair below order 4, the groups V and W in
+    S4 (both Klein, V normal, W with three conjugates, none equal to V), the negation of the claim, and for the
+    failure of the proofs that p divides the index when the order is not full, that V4 has no fixed coset, that
+    a normalising subgroup need not lie inside, and that a p-subgroup lies in a conjugate of a Sylow subgroup. The
+    narrative of which proof step uses which statement is left out.

@@ -1,0 +1,57 @@
+id: nt.class-one.torsion.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: One point generates all of them
+gist: Every point of order dividing n is a multiple of one point by an element of the ring, and the automorphism
+  respects these multiples.
+body: |-
+  *The argument*
+
+  Let $T=\frac1n\Lambda/\Lambda$. For $\alpha\ne0$ in $\mathcal O$ let $R_\alpha$ be the rational function with $\wp(\alpha z)=R_\alpha(\wp(z))$ from [[nt.class-one.multiplication]] (a). Its coefficients lie in $\mathbb Q(g_2,g_3,\alpha)\subseteq K$, so $\sigma\in G$ does not change them. Moreover $\wp'(\alpha z)=\alpha^{-1}R_\alpha'(\wp(z))\wp'(z)$.
+
+  *Step 1.* Part (a) holds. Let $R_n=\frac PQ$ with coprime polynomials over $K$. For $z\notin\Lambda$ we have $nz\in\Lambda$ if and only if $\wp(z)$ is a root of $Q$. So the numbers $\wp(z)$ in question are algebraic. The number $\wp'(z)$ is a square root of $4\wp(z)^3-g_2\wp(z)-g_3$, so it is algebraic too.
+
+  *Step 2.* Each $\sigma\in G$ gives a bijection $s:T\to T$ with $s(0)=0$, $\wp(s(z))=\sigma(\wp(z))$ and $\wp'(s(z))=\sigma(\wp'(z))$ for $z\ne0$. The pair $(\sigma(\wp(z)),\sigma(\wp'(z)))$ satisfies the equation $y^2=4x^3-g_2x-g_3$, because $g_2$ and $g_3$ are rational. So by [[ana.elliptic.curve]] (a) it belongs to exactly one class $s(z)$ of $\mathbb C/\Lambda$. With $\wp(z)$ also $\sigma(\wp(z))$ is a root of $Q$, so $s(z)\in T$ by Step 1. The automorphism $\sigma^{-1}$ gives the inverse map.
+
+  *Step 3.* We have $s(\alpha z)=\alpha s(z)$ for $\alpha\in\mathcal O$ and $z\in T$. For $\alpha=0$ or $z=0$ this is clear. Let both be different from $0$. If $\alpha z\notin\Lambda$, then
+  $$\sigma(\wp(\alpha z))=\sigma\bigl(R_\alpha(\wp(z))\bigr)=R_\alpha\bigl(\sigma(\wp(z))\bigr)=R_\alpha(\wp(s(z)))=\wp(\alpha s(z)),$$
+  and in the same way $\sigma(\wp'(\alpha z))=\wp'(\alpha s(z))$. So $s(\alpha z)=\alpha s(z)$. If $\alpha z\in\Lambda$, then $\wp(z)$ is a pole of $R_\alpha$. So $\sigma(\wp(z))$ is one too, and $\alpha s(z)\in\Lambda$.
+
+  *Step 4.* Part (b) holds. Let $z_0$ be the class of $\frac cn$. Each element of $T$ is $\lambda z_0$ with some $\lambda\in\mathcal O$, because $\Lambda=c\,\mathcal O$. In particular $s(z_0)=uz_0$ with $u\in\mathcal O$. By Step 3
+  $$s(\lambda z_0)=\lambda s(z_0)=\lambda uz_0=u(\lambda z_0).$$
+  So $s$ is the multiplication by $u$. We have $uz_0=u'z_0$ if and only if $\frac{(u-u')c}n\in c\,\mathcal O$, that is, $u-u'\in n\mathcal O$. So $u$ is determined modulo $n\mathcal O$. As $s$ is surjective, there is $v\in\mathcal O$ with $u(vz_0)=z_0$, and $uv-1\in n\mathcal O$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.torsion
+requires:
+- atom: nt.class-one.multiplication
+  capability: apply
+  reason: The functions $R_\alpha$ have coefficients in $K$, so the automorphism commutes with them.
+- atom: ana.elliptic.curve
+  capability: apply
+  reason: A point of the curve belongs to exactly one class of $\mathbb C/\Lambda$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Algebraic numbers
+  output: Part (a) holds.
+- id: s2
+  title: A permutation of the points
+  output: Each $\sigma\in G$ gives a bijection $s$ of $T$.
+  after:
+  - s1
+- id: s3
+  title: It commutes with the ring
+  output: $s(\alpha z)=\alpha s(z)$ for $\alpha\in\mathcal O$ and $z\in T$.
+  after:
+  - s2
+- id: s4
+  title: A multiplication
+  output: Part (b) holds.
+  after:
+  - s3

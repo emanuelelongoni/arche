@@ -1,0 +1,39 @@
+id: nt.class-one.eg-cubics
+kind: example
+cluster: nt-class-one
+status: draft
+title: A small cubic behind a large number
+gist: A root of a cubic with coefficients of at most two digits gives e to the power π√163 almost exactly.
+body: |-
+  For each prime $p$ in the table the polynomial has exactly one positive root $x$, and $x<1$. The number $t=x^{12}$ satisfies $(t-16)^3=j\,t$, where $j=j(\mathcal O_p)$ for the ring of integers $\mathcal O_p$ of $\mathbb Q(\sqrt{-p})$.
+
+  | $p$ | polynomial | $x$ | $j$ |
+  |---|---|---|---|
+  | $11$ | $X^3+2X^2-2$ | $0.83928\ldots$ | $-32^3$ |
+  | $19$ | $X^3-2X^2+4X-2$ | $0.63889\ldots$ | $-96^3$ |
+  | $43$ | $X^3+4X^2+4X-2$ | $0.35930\ldots$ | $-960^3$ |
+  | $67$ | $X^3+2X^2+8X-2$ | $0.23462\ldots$ | $-5280^3$ |
+  | $163$ | $X^3+4X^2+28X-2$ | $0.07070\ldots$ | $-640320^3$ |
+
+  *Why*
+
+  Each polynomial is $-2$ at $0$ and positive at $1$, and its derivative is positive for $X>0$. So there is exactly one positive root, and it lies between $0$ and $1$. Let $\gamma^3=j$. By the table in [[nt.class-one.six-values]] the fourth powers of the roots of the polynomial are the roots of $X^3-\gamma X-16$. So $s=x^4$ satisfies $s^3-16=\gamma s$, and $t=s^3$ satisfies $(t-16)^3=\gamma^3s^3=j\,t$. The values of $j$ are those of [[nt.class-one.near-integer]] (a).
+
+  *What a calculator shows*
+
+  For $p=163$
+  $$\begin{aligned}\frac{2^{12}}{x^{12}}-24&=262537412640768743.9999999999992511\ldots,\\e^{\pi\sqrt{163}}&=262537412640768743.9999999999992500\ldots\end{aligned}$$
+  So a root of a cubic whose coefficients have at most two digits gives this power of $e$ with an error of about $10^{-15}$.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.near-integer
+  capability: read
+  reason: Know the five values of $j$.
+parts:
+- id: why
+  title: Why
+- id: what-a-calculator-shows
+  title: What a calculator shows

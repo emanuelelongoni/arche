@@ -1,0 +1,22 @@
+id: nt.class-one.whole
+kind: statement
+cluster: nt-class-one
+status: draft
+title: When j is an algebraic integer
+gist: If a complex number shrinks a lattice into itself with a prime index, then j of the lattice is an algebraic
+  integer.
+body: |-
+  Let $\Lambda$ be a lattice and $\alpha$ a complex number such that $\alpha\Lambda\subseteq\Lambda$ and the index $[\Lambda:\alpha\Lambda]$ is a prime number $\ell$. Then $j(\Lambda)$ is an algebraic integer.
+
+  For example $(1+i)\mathbb Z[i]$ has the index $2$ in $\mathbb Z[i]$, and $j(\mathbb Z[i])=1728$. For a prime number $p$ with $p\equiv3\pmod4$ the ring $\mathcal O$ of the integers of $\mathbb Q(\sqrt{-p})$ is a lattice, and $\sqrt{-p}\,\mathcal O$ has the index $p$ in it.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.lattices
+  capability: read
+  reason: Know the number $j$ of a lattice.
+- atom: nt.whole.number-field
+  capability: read
+  reason: Know what an algebraic integer is.

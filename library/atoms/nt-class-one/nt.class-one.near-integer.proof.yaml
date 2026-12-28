@@ -1,0 +1,54 @@
+id: nt.class-one.near-integer.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Order the five cubes
+gist: The five values are known as a set, and their sizes tell which belongs to which prime.
+body: |-
+  *The argument*
+
+  For $p\equiv3\pmod4$ we have $\mathcal O_p=\mathbb Z+\mathbb Zz$ with $z=\frac{1+\sqrt{-p}}2$, and $q=e^{2\pi iz}=-e^{-\pi\sqrt p}$.
+
+  *Step 1.* Part (a) holds. By Steps 3 to 5 in [[nt.class-one.nine.proof]] $p\mapsto j(\mathcal O_p)$ is a bijection from $\{11,19,43,67,163\}$ to the set of the five cubes in the table. For these $p$ [[nt.modforms.j-size]] (b) gives
+  $$\bigl|-j(\mathcal O_p)-\bigl(e^{\pi\sqrt p}-744\bigr)\bigr|\le492^2e^{-\pi\sqrt p}<13,$$
+  since $e^{\pi\sqrt p}>e^{10}>20000$. The numbers $e^{\pi\sqrt p}$ grow with $p$, and from one $p$ in the list to the next by more than $26$: already $\sqrt{19}-\sqrt{11}>1$, so the first step multiplies by more than $e^\pi$. The other differences of the roots are greater than $1$ too. So $-j(\mathcal O_p)$ grows with $p$, and the bijection respects the order.
+
+  *Step 2.* We have $|\varepsilon|<10^{-12}$. For $p=163$ let $r=e^{-\pi\sqrt{163}}=-q$. By (a) and [[nt.modforms.j-size]] (b)
+  $$|\varepsilon|=\Bigl|\,640320^3+744-\frac1r\,\Bigr|=\Bigl|\,j(\mathcal O_{163})-\frac1q-744\,\Bigr|\le492^2\,r .$$
+  As $r<1$, this gives first $\frac1r>640320^3-492^2>2.6\cdot10^{17}$, and then $|\varepsilon|<\frac{242064}{2.6\cdot10^{17}}<10^{-12}$.
+
+  *Step 3.* We have $\varepsilon>0$. The expansion in [[nt.modforms.j-size]] gives $-640320^3=-\frac1r+744+\sum_{n\ge1}c_n(-r)^n$. So $-\varepsilon=\frac1r-640320^3-744=\sum_{n\ge1}c_n(-r)^n$. Let $r_0=e^{-2\pi}$. As in the proof there $\sum_{n\ge1}c_nr_0^n<984$. So
+  $$\sum_{n\ge2}c_nr^n\le\Bigl(\frac r{r_0}\Bigr)^2\sum_{n\ge2}c_nr_0^n<984\,e^{4\pi}r^2<10^9\,r^2<r\le c_1r .$$
+  So the first term $-c_1r$ is larger in absolute value than the sum of the others, and $-\varepsilon<0$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.near-integer
+requires:
+- atom: nt.modforms.j-size
+  capability: apply
+  reason: Bound the distance between $j$ and the first two terms.
+- atom: nt.class-one.nine
+  capability: apply
+  reason: The five fields take the five values.
+- atom: nt.class-one.six-values
+  capability: apply
+  reason: Know the five numbers whose cubes occur.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Which cube belongs to which prime
+  output: Part (a) holds.
+- id: s2
+  title: How near
+  output: $|\varepsilon|<10^{-12}$.
+  after:
+  - s1
+- id: s3
+  title: From which side
+  output: $\varepsilon>0$.
+  after:
+  - s2

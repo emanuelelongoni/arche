@@ -1,0 +1,33 @@
+id: x.nt.class-one.rounding
+kind: problem
+cluster: nt-class-one
+status: draft
+title: Find a value of j by rounding
+gist: One rough estimate and one theorem about cubes determine a value of j exactly.
+body: |-
+  Let $\mathcal O$ be the ring of integers of $\mathbb Q(\sqrt{-19})$. All its ideals are principal. You may use $e^{\pi\sqrt{19}}=885479.78$, rounded to two places.
+
+  (a) Show that $j(\mathcal O)$ differs from $-884735.78$ by less than $1$.
+
+  (b) Find $j(\mathcal O)$ with the help of (a) and of the theorem that it is the cube of an integer.
+
+  (c) How much of this remains if one knows only that $j(\mathcal O)$ is an integer?
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+exercises:
+- atom: nt.modforms.j-size
+  capability: apply
+- atom: nt.class-one.cube
+  capability: apply
+cue: named
+difficulty:
+- notation
+requires:
+- atom: nt.class-one.cube
+  capability: apply
+  reason: Know that the value is a cube.
+- atom: nt.modforms.j-size
+  capability: apply
+  reason: Estimate the value.

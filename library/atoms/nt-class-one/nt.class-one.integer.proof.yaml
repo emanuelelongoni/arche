@@ -1,0 +1,82 @@
+id: nt.class-one.integer.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: No other lattice to go to
+gist: A symmetry of the algebraic numbers must send the lattice to one with the same multiplications, and with class
+  number one there is only one up to scaling.
+body: |-
+  *The idea*
+
+  The lattices that all of $\mathcal O$ maps into themselves are, up to scaling, the ideals. If all ideals are principal, an automorphism of the algebraic numbers cannot move $j(\mathcal O)$. So this number is rational. It is also an algebraic integer.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[nt.genus.classes]] (c) the class number is divisible by $2^{t-1}$, where $t$ is the number of primes that divide $D$. So $t=1$. Write $D=d$ or $D=4d$ as in [[nt.ideals.integers]], where no square greater than $1$ divides $d<0$. If the only prime is $2$, then $D=4d$ and $d\in\{-1,-2\}$. If it is an odd $p$, then $D=d=-p\equiv1\pmod4$.
+
+  *Step 2.* A lattice $\Lambda'$ with $\mathcal O\Lambda'\subseteq\Lambda'$ is $c\,\mathcal O$ with some $c\ne0$. Let $\mathcal O=\mathbb Z+\mathbb Z\omega$. Divide $\Lambda'$ by an element of a basis. So we may assume $\Lambda'=\mathbb Z+\mathbb Z\tau$. As $\omega\cdot1\in\Lambda'$, we have $\omega=a+b\tau$ with integers $a$ and $b\neq0$. So $\tau\in K$. A suitable integer $m\ge1$ gives $m\Lambda'\subseteq\mathcal O$. This is an ideal other than $0$, so it is principal.
+
+  *Step 3.* The number $j(\mathcal O)$ is an algebraic integer. The ring $\mathcal O$ contains an element $\alpha$ whose norm is a prime number: $1+i$ for $D=-4$, $\sqrt{-2}$ for $D=-8$ and $\sqrt{-p}$ for $D=-p$. By [[nt.ideals.norm]] the index of $\alpha\mathcal O$ in $\mathcal O$ is $N(\alpha)$. So [[nt.class-one.whole]] applies.
+
+  *Step 4.* The number $j=j(\mathcal O)$ is rational. If $j$ is $0$ or $1728$, there is nothing to show. Otherwise by [[nt.class-one.lattices]] (d) there is $c\ne0$ such that $\Lambda=c\,\mathcal O$ has $g_2=g_3=\frac{27j}{j-1728}$. These are algebraic numbers by Step 3. Let $\sigma$ be an automorphism of $\overline{\mathbb Q}$. We have $\omega\Lambda\subseteq\Lambda$. By [[nt.class-one.conjugate]] (b) $\sigma(\omega)\Lambda^\sigma\subseteq\Lambda^\sigma$. The number $\sigma(\omega)$ is $\omega$ or $\bar\omega$, and $\omega+\bar\omega$ is an integer. So $\mathcal O\Lambda^\sigma\subseteq\Lambda^\sigma$. By Step 2 $\Lambda^\sigma=c'\mathcal O$, and by [[nt.class-one.conjugate]] (a) $\sigma(j)=j(\Lambda^\sigma)=j$. So all automorphisms of $\overline{\mathbb Q}$ fix $j$. As $\overline{\mathbb Q}$ is a Galois extension of $\mathbb Q$, $j$ is rational by [[fld.infinite-galois.krull]] (b).
+
+  *Step 5.* Parts (b) and (c) hold. By Steps 3 and 4 and [[grp.chars.integers]] (c) $j$ is an integer. By [[nt.class-one.lattices]] (d) it remains to see when $j$ is $0$ or $1728$. By [[nt.modforms.j-size]] $j(\mathbb Z[i])=1728$. For $\varrho=e^{2\pi i/3}$ the series $E_4$ satisfies $E_4(\varrho)=E_4(-\frac1{\varrho+1})=(\varrho+1)^4E_4(\varrho)$, and $(\varrho+1)^4=\varrho^2\neq1$ since $\varrho+1=-\varrho^2$. So $E_4(\varrho)=0$ and $j(\mathbb Z[\varrho])=0$. If $j(\mathcal O)$ is one of these two values, then $\mathcal O=\mu\,\mathbb Z[i]$ or $\mathcal O=\mu\,\mathbb Z[\varrho]$ by [[nt.class-one.lattices]] (a). The numbers $\alpha$ with $\alpha\mathcal O\subseteq\mathcal O$ are those of $\mathcal O$, and they are the same for $\mu^{-1}\mathcal O$. So $\mathcal O$ is $\mathbb Z[i]$ or $\mathbb Z[\varrho]$, and $D$ is $-4$ or $-3$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.integer
+requires:
+- atom: nt.genus.classes
+  capability: apply
+  reason: The number of genera divides the class number, so only one prime divides the discriminant.
+- atom: nt.class-one.conjugate
+  capability: apply
+  reason: An automorphism of the algebraic numbers gives a lattice with the conjugate multiplications.
+- atom: nt.class-one.whole
+  capability: apply
+  reason: An element of prime norm makes $j$ an algebraic integer.
+- atom: nt.class-one.lattices
+  capability: apply
+  reason: Scale the lattice so that its two numbers are rational.
+- atom: nt.modforms.j-size
+  capability: apply
+  reason: Know the value $1728$ at $i$.
+- atom: nt.ideals.norm
+  capability: apply
+  reason: The index of a principal ideal is the norm of its generator.
+- atom: fld.infinite-galois.krull
+  capability: apply
+  reason: An algebraic number that all automorphisms fix is rational.
+- atom: grp.chars.integers
+  capability: apply
+  reason: A rational algebraic integer is an integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One prime
+  output: Part (a) holds.
+- id: s2
+  title: Lattices with these multiplications
+  output: A lattice $\Lambda'$ with $\mathcal O\Lambda'\subseteq\Lambda'$ is $c\,\mathcal O$ with some $c\ne0$.
+- id: s3
+  title: Whole
+  output: The number $j(\mathcal O)$ is an algebraic integer.
+  after:
+  - s1
+- id: s4
+  title: Rational
+  output: The number $j(\mathcal O)$ is rational.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: An integer
+  output: Parts (b) and (c) hold.
+  after:
+  - s3
+  - s4

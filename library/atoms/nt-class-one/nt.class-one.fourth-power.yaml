@@ -1,0 +1,24 @@
+id: nt.class-one.fourth-power
+kind: statement
+cluster: nt-class-one
+status: draft
+title: A fourth root that needs no new field
+gist: For class number one and an inert prime two, the real solution of a cubic equation is the fourth power of
+  a number in its own field.
+body: |-
+  Let $p>3$ be a prime number with $p\equiv3\pmod8$ such that every ideal in the ring of integers $\mathcal O$ of $\mathbb Q(\sqrt{-p})$ is principal, and let $j=j(\mathcal O)$, an integer by [[nt.class-one.integer]]. Consider the equation
+  $$(X-16)^3=j\,X .\tag{1}$$
+
+  (a) It has exactly one real solution $t$. We have $0<t<1$, and the field $L=\mathbb Q(t)$ has the degree $3$ over $\mathbb Q$.
+
+  (b) There is $w\in L$ with $t=w^4$.
+
+  For most numbers of a field the fourth root lies in a larger field. For $p=11$ we have $j=-32768$ and $t\approx0.1222$. The number $w\approx0.5912$ is a root of $X^3+2X^2+12X-8$.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.integer
+  capability: read
+  reason: Know that $j(\mathcal O)$ is an integer.

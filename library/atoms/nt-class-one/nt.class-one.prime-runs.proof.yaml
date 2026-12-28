@@ -1,0 +1,39 @@
+id: nt.class-one.prime-runs.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: A square would show itself early
+gist: If a square divided 4q − 1, one of the first values would be divisible by it, and otherwise the theorem on
+  nine fields applies.
+body: |-
+  *The argument*
+
+  *Step 1.* If all the numbers $n^2+n+q$ with $0\le n\le q-2$ are prime, then no square greater than $1$ divides $4q-1$. Suppose $4q-1=r^2m$ with $r>1$. The numbers $4q-1$, $r$ and $m$ are odd. As $r^2\equiv1\pmod4$, $m\equiv3\pmod4$, so $m\ge3$. Let $n=\frac{r-1}2$. Then
+  $$n^2+n+q=\frac{(2n+1)^2+4q-1}4=r^2\cdot\frac{1+m}4,$$
+  and this is not a prime number. So $n>q-2$, that is, $r\ge2q-1$. But $3r^2\le4q-1$ then gives $3(2q-1)^2\le4q-1<4(2q-1)$, so $3(2q-1)<4$, against $q\ge2$.
+
+  *Step 2.* The theorem holds. If the condition on the primes holds, then by Step 1 $D=1-4q$ is the discriminant of a quadratic field, because $D\equiv1\pmod4$. So [[nt.ideals.rabinowitsch]] shows that every ideal of its ring of integers is principal, and by [[nt.class-one.nine]] $D$ is one of $-3,-7,-11,-19,-43,-67,-163$. As $q\ge2$, $D\ne-3$. The others give $q=2,3,5,11,17,41$. For these six numbers the values are prime by [[nt.ideals.rabinowitsch]]. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.prime-runs
+requires:
+- atom: nt.ideals.rabinowitsch
+  capability: apply
+  reason: Translate the primes in a row into principal ideals.
+- atom: nt.class-one.nine
+  capability: apply
+  reason: Know all discriminants with principal ideals.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No square
+  output: No square greater than $1$ divides $4q-1$.
+- id: s2
+  title: Six numbers
+  output: The theorem holds.
+  after:
+  - s1

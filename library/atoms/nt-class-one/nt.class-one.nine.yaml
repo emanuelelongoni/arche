@@ -1,0 +1,26 @@
+id: nt.class-one.nine
+kind: statement
+cluster: nt-class-one
+status: draft
+title: The number 163 is the last
+gist: There are exactly nine imaginary quadratic fields in which every ideal is principal.
+body: |-
+  (Heegner, Baker, Stark) Let $d<0$ be an integer that no square greater than $1$ divides. Every ideal in the ring of integers of $\mathbb Q(\sqrt d)$ is principal if and only if
+  $$d\in\{-1,-2,-3,-7,-11,-19,-43,-67,-163\}.$$
+
+  Such a ring is one of $\mathbb Z[\sqrt d]$ and $\mathbb Z\bigl[\frac{1+\sqrt d}2\bigr]$, according to the remainder of $d$ modulo $4$. All its ideals are principal exactly if every number in it other than $0$ and the units is a product of irreducible numbers in only one way, up to order and units.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.integers
+  capability: read
+  reason: Know the ring of integers of a quadratic field.
+- atom: nt.ideals.classes
+  capability: read
+  reason: Know when the class number is one.
+relations:
+- relation: illuminates
+  target: nt.ideals.rabinowitsch
+  reason: The list there of the discriminants with principal ideals is complete.

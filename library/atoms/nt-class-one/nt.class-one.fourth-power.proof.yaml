@@ -1,0 +1,124 @@
+id: nt.class-one.fourth-power.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Signs at the points of order eight
+gist: The fourth root is written with the points of order eight, and each symmetry that could move it changes two
+  signs at once.
+body: |-
+  *The idea*
+
+  The solutions of (1) can be written with the differences of $e_1,e_2,e_3$. These differences are squares of numbers that belong to points of order $4$, and the next square roots belong to points of order $8$. A symmetry of the algebraic numbers acts on these points as the multiplication by one $u\in\mathcal O$. So it cannot choose the signs of the square roots freely.
+
+  *The argument*
+
+  Let $K=\mathbb Q(\sqrt{-p})$, and let $G$ be the group of the automorphisms of $\overline{\mathbb Q}$ over $K$. By [[nt.class-one.integer]] (c) there is a lattice $\Lambda=c\,\mathcal O$ with rational $g_2=g_3$. Let $\omega=\frac{1+\sqrt{-p}}2$, so $\mathcal O=\mathbb Z+\mathbb Z\omega$ and $\omega^2-\omega+\frac{p+1}4=0$. As $p\equiv3\pmod8$, $\frac{p+1}4$ is odd. So modulo $2$ we have $\omega^2=\omega+1$ and $\omega^3=1$, and $\mathcal O/2\mathcal O$ is a field with the four elements $0,1,\omega,\omega^2$. Let
+  $$\nu_1=1,\quad\nu_2=\omega,\quad\nu_3=\omega^2,\qquad h_i=\frac{c\,\nu_i}2,\qquad e_i=\wp(h_i).$$
+  Then $h_1,h_2,h_3$ represent the three classes of half periods. Let $d_1=e_2-e_3$, $d_2=e_3-e_1$, $d_3=e_1-e_2$. So $d_1+d_2+d_3=0$.
+
+  *Step 1.* Part (a) holds. Let $z=\omega\in\mathbb H$, so $\mathcal O=\mathbb Z+\mathbb Zz$ and $q=e^{2\pi iz}=-e^{-\pi\sqrt p}$. As $p\equiv3\pmod8$ and $p>3$, we have $p\ge11$, and $\pi\sqrt p>10$. So $\frac1{|q|}>e^{10}>20000$. As $\operatorname{Im}z>1$, [[nt.modforms.j-size]] gives $j<-20000+744+13<-15^3$. Let $f(X)=(X-16)^3-jX$. The derivative $3(X-16)^2-j$ is positive on $\mathbb R$, and $f(0)=-16^3<0$, $f(1)=-15^3-j>0$. So $f$ has exactly one real root $t$, and $0<t<1$. The polynomial $f$ has integer coefficients and leading coefficient $1$. So a rational root would be an integer. It would be real, so it would be $t$, which is not an integer. So $f$ has no rational root, and it is irreducible of degree $3$.
+
+  *Step 2.* The number $t_1=\frac{16\,d_1^2}{d_2d_3}$ is a root of $f$. Let $S=d_2^2+d_2d_3+d_3^2$. As $d_1=-(d_2+d_3)$, we have $d_1^2-d_2d_3=S$ and $S=\frac12(d_1^2+d_2^2+d_3^2)$. From $e_1+e_2+e_3=0$ and $e_1e_2+e_1e_3+e_2e_3=-\frac{g_2}4$ we get $S=\frac{3g_2}4$. Also $g_2^3-27g_3^2=16(d_1d_2d_3)^2$ by [[ana.elliptic.equation]]. So
+  $$\frac{(t_1-16)^3}{t_1}=\frac{16^3S^3}{d_2^3d_3^3}\cdot\frac{d_2d_3}{16\,d_1^2}=\frac{256\,S^3}{(d_1d_2d_3)^2}=\frac{108\,g_2^3}{(d_1d_2d_3)^2}=j .$$
+
+  *Step 3.* Let $M=K(e_1,e_2,e_3)$ and $H\subseteq G$ the group of the automorphisms over $M$. Every $\sigma\in G$ acts on the points of $\frac18\Lambda$ as the multiplication by some $u\in\mathcal O$, and $\sigma\in H$ if and only if $u\equiv1$ modulo $2\mathcal O$. Moreover $[M:K]$ is $1$ or $3$. The first claim is [[nt.class-one.torsion]] with $n=8$. As $u$ has an inverse modulo $8$, it is not in $2\mathcal O$, so $u\equiv\nu_k$ modulo $2$ with some $k$. We have $\sigma(e_i)=\wp(uh_i)$, and $uh_i\equiv\frac{c\,\nu_k\nu_i}2$ is a half period. So $\sigma$ fixes all $e_i$ exactly if $\nu_k=1$, and otherwise it permutes $e_1,e_2,e_3$ in a cycle. So $M$ is a Galois extension of $K$ whose group has at most $3$ elements and permutes the $e_i$ cyclically.
+
+  *Step 4.* There are numbers $A_1,A_2,A_3$ and $A_1^*$ with
+  $$A_1^2=d_1,\quad A_2^2=d_2,\quad A_3^2=d_3,\quad(A_1^*)^2=-d_1,$$
+  such that $\sigma\in H$ with $u=1+2v$ multiplies $A_1,A_2,A_3$ by one common sign, which is $1$ if and only if $v$ is $0$ or $\omega$ modulo $2$. It multiplies $A_1^*$ by a sign that is $1$ if and only if $v$ is $0$ or $\omega^2$ modulo $2$. With the functions $F_i$ of [[ana.elliptic.halves]] let
+  $$A_1=F_3\bigl(\tfrac{h_2}2\bigr),\quad A_2=F_1\bigl(\tfrac{h_3}2\bigr),\quad A_3=F_2\bigl(\tfrac{h_1}2\bigr),\quad A_1^*=F_2\bigl(\tfrac{h_3}2\bigr).$$
+  From $F_i(z)^2=\wp(2z)-e_i$ we get the squares. The coefficients of $F_i$ are polynomials in $e_1,e_2,e_3$, so $\sigma\in H$ does not change them. For $k\ne i$ this gives
+  $$\sigma\bigl(F_i(\tfrac{h_k}2)\bigr)=F_i\bigl(u\tfrac{h_k}2\bigr)=F_i\bigl(\tfrac{h_k}2+vh_k\bigr)=\pm F_i\bigl(\tfrac{h_k}2\bigr).$$
+  Here $vh_k=\frac{c\,v\nu_k}2$ is in $\Lambda$ or a half period. By [[ana.elliptic.halves]] (b) the sign is $1$ if and only if $v\nu_k$ is $0$ or $\nu_i$ modulo $2$. For $A_1,A_2,A_3$ the pairs $(i,k)$ are $(3,2)$, $(1,3)$, $(2,1)$, and $\nu_i\nu_k^{-1}=\omega$ in all three cases, since $\omega^3=1$. For $A_1^*$ it is $(2,3)$, and $\nu_2\nu_3^{-1}=\omega^{-1}=\omega^2$.
+
+  *Step 5.* The numbers $m=\frac{A_2}{A_1}$ and $n=\frac{A_3}{A_1}$ lie in $M$, and $\sigma\in H$ fixes $i=\sqrt{-1}$ if and only if $v$ is $0$ or $1$ modulo $2$. By Step 4 all $\sigma\in H$ fix $m$ and $n$. So they are in $M$ by [[fld.infinite-galois.krull]] (b). The number $\frac{A_1^*}{A_1}$ has the square $-1$, so it is $i$ or $-i$. The two signs of Step 4 are equal exactly for $v=0$, where both are $1$, and for $v=1$, where both are $-1$.
+
+  *Step 6.* The number $mn$ or the number $-mn$ is a square in $M$. Let $B_k=F_k\bigl(\frac{h_k}4\bigr)$ for $k=2,3$. Then $B_k^2=\wp\bigl(\frac{h_k}2\bigr)-e_k$. As $F_k\bigl(\frac{h_k}2\bigr)^2=\wp(h_k)-e_k=0$, the numerator of $F_k$ vanishes at $\frac{h_k}2$, and so
+  $$B_2^4=(e_2-e_1)(e_2-e_3)=-d_1d_3,\qquad B_3^4=(e_3-e_1)(e_3-e_2)=-d_1d_2 .$$
+  So $(B_2B_3)^4=d_1^2d_2d_3=(A_1^2A_2A_3)^2$. Let $\gamma=\frac{B_2B_3}{A_1^2}$. Then
+  $$\gamma^2=\pm\frac{A_1^2A_2A_3}{A_1^4}=\pm mn .$$
+
+  We show that $\gamma$ is fixed by every $\sigma\in H$ that fixes $i$. As $A_1^2=d_1\in M$, it is enough to look at $B_2B_3$. By Step 5 $v$ is $0$ or $1$ modulo $2$. First let $v=2a$ with $a\in\mathcal O$, so $u=1+4a$. Then
+  $$\sigma(B_k)=F_k\bigl(\tfrac{h_k}4+ah_k\bigr)=\pm B_k,$$
+  and the sign is $1$ if and only if $a\nu_k$ is $0$ or $\nu_k$ modulo $2$, that is, if $a$ is $0$ or $1$ modulo $2$. This condition is the same for $k=2$ and $k=3$. So $\sigma(B_2B_3)=B_2B_3$. Now let $v\equiv1$ modulo $2$. Then $-u=1-2(v+1)$ is of the form $1+4a$. As $F_k$ is odd, $\sigma(B_k)=F_k\bigl(u\frac{h_k}4\bigr)=-F_k\bigl(-u\frac{h_k}4\bigr)$. The two signs in front cancel in the product, and $\sigma(B_2B_3)=B_2B_3$ again.
+
+  So $\gamma\in M(i)$. If $i\in M$, then $\gamma\in M$, and $\pm mn=\gamma^2$. If $i\notin M$, let $\gamma=x+yi$ with $x,y\in M$. As $\gamma^2\in M$, we have $xy=0$. So $\gamma^2$ is $x^2$ or $-y^2$, and again $mn$ or $-mn$ is a square in $M$.
+
+  *Step 7.* There is $w_1\in M$ with $w_1^4=t$. By Step 6 let $mn=\pm r^2$ with $r\in M$. It is not $0$. By Step 2
+  $$t_1=\frac{16\,d_1^2}{d_2d_3}=\frac{16}{(mn)^2}=\Bigl(\frac2r\Bigr)^4 .$$
+  The polynomial $f$ has the degree $3$ and is irreducible over $\mathbb Q$, so it is irreducible over the quadratic field $K$. So there is $\sigma\in G$ with $\sigma(t_1)=t$. As $\sigma(M)=M$, the number $w_1=\sigma\bigl(\frac2r\bigr)$ is in $M$.
+
+  *Step 8.* Part (b) holds. We have $K(t)\subseteq M$, $[K(t):K]=3$ and $[M:K]\le3$. So $M=K(t)=L(\sqrt{-p})$, a quadratic extension of the real field $L$. The real numbers in $M$ are those of $L$. The number $w_1^2$ is $\sqrt t$ or $-\sqrt t$. So $\sqrt t\in L$. Let $w_1=x+y\sqrt{-p}$ with $x,y\in L$. As $w_1^2$ is real, $xy=0$. If $y=0$, then $w=x$ has the property. Otherwise $w_1^2=-py^2$ and $\sqrt t=py^2$. We take norms from $L$ to $\mathbb Q$. The product of the roots of $f$ is $16^3$, so $N(\sqrt t)^2=N(t)=2^{12}$, and $N(\sqrt t)=\pm2^6$. On the other hand $N(\sqrt t)=p^3N(y)^2$. So $p=\pm\bigl(\frac{8}{p\,N(y)}\bigr)^2$. But neither $p$ nor $-p$ is the square of a rational number. So this case does not occur. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.fourth-power
+requires:
+- atom: nt.modforms.j-size
+  capability: apply
+  reason: See that $j$ is below $-15^3$.
+- atom: nt.class-one.integer
+  capability: apply
+  reason: Take a multiple of $\mathcal O$ with rational coefficients.
+- atom: nt.class-one.torsion
+  capability: apply
+  reason: A symmetry acts on the points of order eight as one multiplication.
+- atom: ana.elliptic.halves
+  capability: apply
+  reason: Write square roots as values of elliptic functions and read off their signs.
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: Express $g_2$ and the discriminant by $e_1,e_2,e_3$.
+- atom: fld.infinite-galois.krull
+  capability: apply
+  reason: What all symmetries over $M$ fix lies in $M$.
+- atom: nt.whole.norm
+  capability: apply
+  reason: Compare norms from the cubic field to exclude one case.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The real solution
+  output: Part (a) holds.
+- id: s2
+  title: The solutions and the half periods
+  output: $t_1=\frac{16d_1^2}{d_2d_3}$ is a root of $f$.
+- id: s3
+  title: Which symmetries fix the half periods
+  output: $\sigma\in H$ if and only if $u\equiv1$ modulo $2$, and $[M:K]$ is $1$ or $3$.
+- id: s4
+  title: Points of order four
+  output: Three square roots change their signs together.
+  after:
+  - s3
+- id: s5
+  title: Two quotients and i
+  output: $m,n\in M$, and $\sigma\in H$ fixes $i$ if and only if $v$ is $0$ or $1$ modulo $2$.
+  after:
+  - s4
+- id: s6
+  title: Points of order eight
+  output: $mn$ or $-mn$ is a square in $M$.
+  after:
+  - s4
+  - s5
+- id: s7
+  title: A fourth root over K
+  output: There is $w_1\in M$ with $w_1^4=t$.
+  after:
+  - s1
+  - s2
+  - s3
+  - s6
+- id: s8
+  title: A real fourth root
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+  - s7

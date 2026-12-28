@@ -1,0 +1,28 @@
+id: nt.class-one.conjugate
+kind: statement
+cluster: nt-class-one
+status: draft
+title: Conjugating a lattice
+gist: A symmetry of the algebraic numbers can be applied to a lattice, and the new lattice allows the conjugate
+  multiplications.
+body: |-
+  Let $\overline{\mathbb Q}$ be the field of the algebraic numbers in $\mathbb C$, and let $\Lambda$ be a lattice for which $g_2$ and $g_3$ are algebraic. Let $\sigma$ be an automorphism of $\overline{\mathbb Q}$. By [[nt.class-one.lattices]] there is exactly one lattice with the numbers $\sigma(g_2)$ and $\sigma(g_3)$. Call it $\Lambda^\sigma$.
+
+  (a) $j(\Lambda^\sigma)=\sigma(j(\Lambda))$.
+
+  (b) If $\alpha\ne0$ is algebraic and $\alpha\Lambda\subseteq\Lambda$, then $\sigma(\alpha)\Lambda^\sigma\subseteq\Lambda^\sigma$.
+
+  The automorphism $\sigma$ need not be continuous, and it is not applied to the points of $\Lambda$. It acts on the coefficients of the curve.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.lattices
+  capability: read
+  reason: Know that a lattice is determined by $g_2$ and $g_3$.
+relations:
+- relation: illuminates
+  target: nt.class-one.multiplication
+  reason: An identity between polynomials survives an automorphism of the coefficients, and an inclusion of lattices
+    survives with it.

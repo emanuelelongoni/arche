@@ -1,0 +1,63 @@
+id: nt.class-one.lattices.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Scale until both numbers fit
+gist: Scaling multiplies the two numbers by a fourth and a sixth power, and the differential equation gives back
+  all of the function.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $\Lambda_z=\mathbb Z+\mathbb Zz$ we have $g_2=60G_4(z)$ and $g_3=140G_6(z)$ with $G_k(z)=2\zeta(k)E_k(z)$, so
+  $$g_2=\frac{4\pi^4}3E_4(z),\qquad g_3=\frac{8\pi^6}{27}E_6(z),\qquad g_2^3-27g_3^2=\frac{64\pi^{12}}{27}\bigl(E_4^3-E_6^2\bigr),$$
+  because $\zeta(4)=\frac{\pi^4}{90}$ and $\zeta(6)=\frac{\pi^6}{945}$. By [[nt.modforms.structure]] $E_4^3-E_6^2=1728\Delta$. So $j(\Lambda_z)=\frac{E_4^3}{\Delta}=j(z)$. From the series for $G_k$ we get
+  $$g_2(\mu\Lambda)=\mu^{-4}g_2(\Lambda),\qquad g_3(\mu\Lambda)=\mu^{-6}g_3(\Lambda),$$
+  so $j(\mu\Lambda)=j(\Lambda)$. Every lattice is $\mu\Lambda_z$ with some $z\in\mathbb H$: divide by one element of a basis, chosen such that the quotient lies in $\mathbb H$. If $j(\Lambda_z)=j(\Lambda_w)$, then $w=\frac{az+b}{cz+d}$ with integers and $ad-bc=1$, by [[nt.modforms.j]] (a). So $(cz+d)\Lambda_w=\mathbb Z(cz+d)+\mathbb Z(az+b)=\Lambda_z$.
+
+  *Step 2.* Part (b) holds. Differentiation of the equation gives $\wp''=6\wp^2-\frac{g_2}2$, and the equation itself gives $a_1=\frac{g_2}{20}$ and $a_2=\frac{g_3}{28}$. For $r\ge3$ compare the coefficients at $z^{2r-2}$ in the equation for $\wp''$:
+  $$\bigl(2r(2r-1)-12\bigr)a_r=6\sum_{s+t=r-1}a_sa_t\qquad(s,t\ge1).$$
+  The factor on the left is at least $18$. So the $a_r$ follow one after the other.
+
+  *Step 3.* Part (c) holds. Two lattices with the same numbers have the same $\wp$ near $0$ by Step 2, so everywhere, and the lattice is the set of the poles of $\wp$. For the existence let $\delta=g_2^3-27g_3^2$. By [[nt.modforms.j]] (a) there is $z$ with $j(z)=1728\frac{g_2^3}\delta$. Choose $\mu$ with $\mu^{-12}\bigl(g_2(\Lambda_z)^3-27g_3(\Lambda_z)^2\bigr)=\delta$. Then $g_2(\mu\Lambda_z)^3=g_2^3$, and so $g_3(\mu\Lambda_z)^2=g_3^2$. If $\mu$ is multiplied by a $12$-th root of unity $\zeta$, the two numbers are multiplied by $\zeta^{-4}$ and $\zeta^{-6}$. For $\zeta=e^{2\pi ik/12}$ the first depends on $k$ modulo $3$ and takes every third root of unity, the second depends on $k$ modulo $2$ and takes $1$ and $-1$. So both can be corrected at once.
+
+  *Step 4.* Part (d) holds. Let $g=\frac{27j}{j-1728}$. Then $g\ne0$ and $g\ne27$, so $g^3\ne27g^2$. By Step 3 there is a lattice $\Lambda'$ with $g_2=g_3=g$. Its value is $1728\frac g{g-27}=j$, since $g(j-1728)=27j$. By Step 1 $\Lambda'=\mu\Lambda$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.lattices
+requires:
+- atom: nt.modforms.j
+  capability: apply
+  reason: Every complex number is a value of $j$, and it is taken in one orbit only.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Know that $E_4^3-E_6^2=1728\Delta$.
+- atom: nt.modforms.eisenstein
+  capability: apply
+  reason: Compare $g_2$ and $g_3$ with the normalised series.
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: Read off the first coefficients of $\wp$ from its equation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Scaling
+  output: Part (a) holds.
+- id: s2
+  title: A recursion
+  output: Part (b) holds.
+- id: s3
+  title: Existence and uniqueness
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Equal numbers
+  output: Part (d) holds.
+  after:
+  - s1
+  - s3

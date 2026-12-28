@@ -1,0 +1,25 @@
+id: nt.class-one.torsion
+kind: statement
+cluster: nt-class-one
+status: draft
+title: Symmetries of the fractions of a lattice
+gist: An automorphism that fixes the quadratic field acts on the points of finite order as a multiplication by one
+  number of the ring.
+body: |-
+  Let $K$ be an imaginary quadratic field with the ring of integers $\mathcal O$, and let $\Lambda=c\,\mathcal O$ be a lattice with rational $g_2$ and $g_3$. Let $G$ be the group of the automorphisms of $\overline{\mathbb Q}$ that fix every element of $K$, and let $n\ge2$ be an integer.
+
+  (a) For $z\in\frac1n\Lambda$ with $z\notin\Lambda$ the numbers $\wp(z)$ and $\wp'(z)$ are algebraic.
+
+  (b) For every $\sigma\in G$ there is $u\in\mathcal O$ such that for all these $z$
+  $$\sigma(\wp(z))=\wp(uz),\qquad\sigma(\wp'(z))=\wp'(uz).$$
+  The class of $u$ modulo $n\mathcal O$ is determined by $\sigma$, and there is $v\in\mathcal O$ with $uv\equiv1$ modulo $n\mathcal O$.
+
+  The points $z\in\frac1n\Lambda$, up to $\Lambda$, form a group with $n^2$ elements. As a group it has many automorphisms. Those that come from $G$ are only the multiplications by elements of $\mathcal O$, so any two of them commute.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.multiplication
+  capability: read
+  reason: Know how a multiplication acts on the values of $\wp$.

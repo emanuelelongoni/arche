@@ -1,0 +1,43 @@
+id: x.nt.class-one.without-the-cube.solution
+kind: solution
+cluster: nt-class-one
+status: draft
+title: A curve that is too easy
+gist: The equation has a double factor, and what remains is an equation of Pell.
+body: |-
+  *The answer*
+
+  (c) For every solution of $k^2-2l^2=1$ in integers, $a=4l-2$ and $b=a^2+2(a-2)k$ is a solution. So the equation in integers alone does not bound the number of fields. The proof needs that $j(\mathcal O)$ is a cube.
+
+  *The argument*
+
+  (a) By [[nt.class-one.fourth-power]] $t$ has the degree $3$. As $w^4=t$ and $w\in\mathbb Q(t)$, $w$ has the degree $3$ too. As $t$ is an algebraic integer, $w$ is one, and its minimal polynomial $X^3-aX^2+bX-c$ has integer coefficients [[nt.whole.minimal]]. The fourth powers of its roots are the conjugates of $t$, that is, the roots of
+  $$(X-16)^3-j(\mathcal O)X=X^3-48X^2+(768-j(\mathcal O))X-4096 .$$
+  So $c^4=4096$ and $c=\pm8$. If $c=-8$, take $-w$ in place of $w$. The sum of the roots is $48$.
+
+  (b) As in [[nt.class-one.six-values.proof]] the sum of the fourth powers of the roots is $(a^2-2b)^2-2(b^2-2ac)=a^4-4a^2b+2b^2+4ac$. With $c=8$ the condition is $a^4-4a^2b+2b^2+32a=48$, or
+  $$2(b-a^2)^2=a^4-32a+48=(a-2)^2(a^2+4a+12).$$
+
+  (c) Let $k^2-2l^2=1$ and $a=4l-2$. Then $a^2+4a+12=(a+2)^2+8=16l^2+8=8k^2$. So $b=a^2+2(a-2)k$ satisfies the equation. By [[nt.units.real-quadratic]] there are infinitely many units in $\mathbb Z[\sqrt2]$. The square $k+l\sqrt2$ of a unit has the norm $k^2-2l^2=1$. So there are infinitely many pairs $(k,l)$. For example $k=3$, $l=-2$ gives $a=-10$ and $b=100-72=28$, and $k=-3$, $l=-2$ gives $a=-10$ and $b=172$. The second belongs to $p=43$.
+
+  Each solution gives an integer $768-(w_1^4w_2^4+w_1^4w_3^4+w_2^4w_3^4)$ in the place of $j(\mathcal O)$. So among these infinitely many integers only the additional condition selects a finite number. In [[nt.class-one.nine.proof]] this is the condition that $j(\mathcal O)$ is a cube. It leads from the curve in (b) to the curve $y^2=2u(u^3+1)$, which has only six points with integer coordinates. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+solves: x.nt.class-one.without-the-cube
+requires:
+- atom: nt.class-one.fourth-power
+  capability: apply
+  reason: Know the number $w$ and its degree.
+- atom: nt.whole.minimal
+  capability: apply
+  reason: The minimal polynomial of $w$ has integer coefficients.
+- atom: nt.units.real-quadratic
+  capability: apply
+  reason: There are infinitely many units in $\mathbb Z[\sqrt2]$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

@@ -1,0 +1,49 @@
+id: nt.class-one.multiplication.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: One differential equation, solved twice
+gist: The identity says that two functions satisfy the same differential equation, so they differ by a shift, and
+  the periods of one are periods of the other.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds, apart from the claim on the coefficients. If $\alpha\Lambda\subseteq\Lambda$, then $\wp(\alpha z)$ has all elements of $\Lambda$ as periods, and it is even. So $R$ exists and is unique by [[ana.elliptic.field]]. Differentiation of $\wp(\alpha z)=R(\wp(z))$ gives the formula for $\wp'(\alpha z)$. Its square and the equation of $\wp$ at $z$ and at $\alpha z$ give (1) for $X=\wp(z)$, that is, for every $X\in\mathbb C$ that is not a pole of $R$. So (1) holds as an identity.
+
+  *Step 2.* The coefficients of $R$ can be chosen in $k=\mathbb Q(g_2,g_3,\alpha)$. Write $R=\frac PQ$ with complex polynomials of degree at most $n$. The equation $P(\wp(z))=\wp(\alpha z)\,Q(\wp(z))$ compares two Laurent series around $0$. By [[nt.class-one.lattices]] (b) the coefficients of $\wp(z)$ and of $\wp(\alpha z)$ lie in $k$. So the equation is a system of homogeneous linear equations with coefficients in $k$ for the $2n+2$ coefficients of $P$ and $Q$. It has a solution in $\mathbb C$ other than $0$. So its rank is less than $2n+2$, and it has a solution $(P_1,Q_1)\ne(0,0)$ with coefficients in $k$. If $Q_1$ were $0$, then $P_1(\wp(z))=0$ for all $z$, and $P_1=0$. So $Q_1\ne0$ and $R=\frac{P_1}{Q_1}$.
+
+  *Step 3.* Part (b) holds. Let $f(z)=R(\wp(z))$. By (1) and the equation of $\wp$
+  $$f'^2=R'(\wp)^2\,\wp'^2=\alpha^2\bigl(4f^3-g_2f-g_3\bigr).$$
+  As $f$ is not constant, there is a point $z_0$ where $f$ is finite and $f'(z_0)\ne0$. By [[ana.elliptic.liouville]] (c) there is $b$ with $\wp(b)=f(z_0)$. Then $(\alpha\wp'(b))^2=f'(z_0)^2$. If necessary replace $b$ by $-b$. So we may assume $\alpha\wp'(b)=f'(z_0)$. The function $h(z)=\wp(\alpha(z-z_0)+b)$ satisfies the same equation as $f$, and $h(z_0)=f(z_0)$, $h'(z_0)=f'(z_0)$. Near $z_0$ both derivatives are not $0$. We differentiate the equation and divide by $2f'$ or $2h'$. So both functions satisfy $y''=\alpha^2\bigl(6y^2-\frac{g_2}2\bigr)$ there. This equation gives all higher derivatives at $z_0$ from the first two values. So $f=h$ near $z_0$, and everywhere.
+
+  Now each $\lambda\in\Lambda$ is a period of $f$. So $\wp(w+\alpha\lambda)=\wp(w)$ for all $w$, and $\alpha\lambda$ is a pole of $\wp$, like $0$. This means $\alpha\lambda\in\Lambda$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.multiplication
+requires:
+- atom: ana.elliptic.field
+  capability: apply
+  reason: Write $\wp(\alpha z)$ as a rational function of $\wp(z)$.
+- atom: nt.class-one.lattices
+  capability: apply
+  reason: The Laurent coefficients of $\wp$ are polynomials in $g_2$ and $g_3$.
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: The function $\wp$ takes every value.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The function and the identity
+  output: Part (a) holds, apart from the claim on the coefficients.
+- id: s2
+  title: A linear system
+  output: The coefficients of $R$ can be chosen in $\mathbb Q(g_2,g_3,\alpha)$.
+  after:
+  - s1
+- id: s3
+  title: Back to the lattice
+  output: Part (b) holds.

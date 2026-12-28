@@ -1,0 +1,30 @@
+id: nt.class-one.lattices
+kind: statement
+cluster: nt-class-one
+status: draft
+title: A lattice and its two numbers
+gist: Lattices up to scaling are the values of j, and lattices themselves are pairs of numbers.
+body: |-
+  For a lattice $\Lambda\subset\mathbb C$ let $g_2=g_2(\Lambda)$ and $g_3=g_3(\Lambda)$ be the numbers in the equation $\wp'^2=4\wp^3-g_2\wp-g_3$ [[ana.elliptic.equation]], and let
+  $$j(\Lambda)=1728\,\frac{g_2^3}{g_2^3-27g_3^2} .$$
+
+  (a) $j(\mathbb Z+\mathbb Zz)=j(z)$ for $z\in\mathbb H$, with the function $j$ of [[nt.modforms.j]]. For two lattices $j(\Lambda)=j(\Lambda')$ if and only if $\Lambda'=\mu\Lambda$ with some $\mu\ne0$.
+
+  (b) Around $0$ we have $\wp(z)=z^{-2}+\sum_{r\ge1}a_rz^{2r}$, where each $a_r$ is a polynomial in $g_2$ and $g_3$ with rational coefficients that depend only on $r$.
+
+  (c) For complex numbers $g_2,g_3$ with $g_2^3\ne27g_3^2$ there is exactly one lattice with these two numbers.
+
+  (d) If $j(\Lambda)=j$ is neither $0$ nor $1728$, then there is $\mu\ne0$ with $g_2(\mu\Lambda)=g_3(\mu\Lambda)=\dfrac{27j}{j-1728}$.
+
+  So a lattice whose $j$ is rational can be scaled such that its curve $y^2=4x^3-g_2x-g_3$ has rational coefficients. For $j=0$ and $j=1728$ the pairs $(g_2,g_3)=(0,1)$ and $(1,0)$ serve, by (a) and (c).
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.equation
+  capability: read
+  reason: Know the numbers $g_2$ and $g_3$ of a lattice.
+- atom: nt.modforms.j
+  capability: read
+  reason: Know the function $j$ on the half-plane.

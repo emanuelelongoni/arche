@@ -1,0 +1,19 @@
+id: nt.class-one.prime-runs
+kind: statement
+cluster: nt-class-one
+status: draft
+title: No polynomial like Euler's beyond 41
+gist: The polynomial n² + n + q has prime values as long as it possibly can for six numbers q only.
+body: |-
+  Let $q\ge2$ be an integer. All the numbers $n^2+n+q$ with $0\le n\le q-2$ are prime if and only if
+  $$q\in\{2,3,5,11,17,41\}.$$
+
+  For $n=q-1$ the value is $q^2$, so a longer run of primes from $n=0$ is not possible. For $q=41$ the run has $40$ members.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.rabinowitsch
+  capability: read
+  reason: Know how the primes in a row are connected with principal ideals.

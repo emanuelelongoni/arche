@@ -50,13 +50,17 @@
     for t to infinity if and only if x(0) + y(0) = 0. If x(0) + y(0) is not 0 and c > 0, then |x + y| = c at exactly one time T, and for the start
     (x(0)/10, y(0)/10) at exactly the time T + ln(10)/l."
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter4/Delay.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter4.Delay.certificate
+    scope: "Both exponential identities, convergence iff the initial sum vanishes, unique real threshold time for every positive level, and the exact logarithmic delay for every solution with tenfold reduced initial data. Includes existence by scaling."
 - id: m9
   place: "\"A number that pushes away\", the note on Euler's equations"
   claim: "Let 0 < I1 < I2 < I3 and let Euler's equations be I1 a' = (I2 - I3) b c, I2 b' = (I3 - I1) c a, I3 c' = (I1 - I2) a b. For w != 0 their
     linearisation at (0, w, 0) is a' = (I2 - I3) w c / I1, b' = 0, c' = (I1 - I2) w a / I3, and its solutions satisfy a'' = l^2 a and c'' = l^2 c with
     l^2 = w^2 (I2 - I1)(I3 - I2)/(I1 I3) > 0. At (w, 0, 0) and at (0, 0, w) each of the two other components satisfies z'' = -m^2 z with a number m > 0."
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter4/Euler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter4.Euler.certificate
+    scope: "Actual derivatives of the Euler vector field at all three equilibrium spins, positive rates and second derivatives for every local solution of each linearization."

@@ -183,7 +183,7 @@ $$x'' = \lambda^2x \qquad\text{with a number } \lambda > 0 .$$
 
 With $y = \frac1\lambda x'$ this is $x' = \lambda y$, $y' = \lambda x$. The matrix has the eigenvalues $\lambda$ and $-\lambda$.
 
-[^euler]: This comes from Euler's equations for a body on which nothing pulls. If the moments of inertia about the long, the middle and the short axis are $I_1 < I_2 < I_3$ and the book spins at the rate $\omega$, then $\lambda^2 = \omega^2\frac{(I_2 - I_1)(I_3 - I_2)}{I_1I_3}$. About the long or the short axis the right side has a minus sign: there the tilt only sways.
+[^euler]: This comes from Euler's equations for a body on which nothing pulls. If the moments of inertia about the long, the middle and the short axis are $I_1 < I_2 < I_3$ and the book spins at the rate $\omega$, then $\lambda^2 = \omega^2\frac{(I_2 - I_1)(I_3 - I_2)}{I_1I_3}$. In a spin about the long or the short axis each small part obeys $x'' = -\mu^2x$ instead, with a number $\mu > 0$ that belongs to the axis: there the tilt only sways.
 
 :::pause
 Which starts of this law tend to $0$? And let all others begin ten times nearer to $0$, in the same direction. How much longer do they need until $|x + y|$ has a given size, larger than it had at the beginning?

@@ -25,7 +25,7 @@ Beside the way: an example with 20 coverings (`eg-two`), a refuted claim (`false
 
 ## Literature
 - H. Cohn, M. Larsen, J. Propp, *The shape of a typical boxed plane partition*, New York Journal of Mathematics 4 (1998), 137–165. The theorem.
-- V. Gorin, *Nonintersecting paths and the Hahn orthogonal polynomial ensemble*, Functional Analysis and Its Applications 42 (2008), 180–197 (arXiv 0708.2349). The local limit in the hexagon.
-- A. Borodin, G. Olshanski, *Asymptotics of Plancherel-type random partitions*, Journal of Algebra 313 (2007), 40–60. The method with difference operators.
+- V. Gorin, *Nonintersecting paths and the Hahn orthogonal polynomial ensemble*, Functional Analysis and Its Applications 42 (2008), no. 3 (arXiv 0708.2349). The local limit in the hexagon.
+- A. Borodin, G. Olshanski, *Asymptotics of Plancherel-type random partitions*, Journal of Algebra 313 (2007) (arXiv math/0610240). The method with difference operators.
 
-The first paper was looked at in its online version. The data of the others were taken from lists of references and memory. The proofs in the entries are written out in full and do not refer to them.
+The first paper was looked at in its online version. The data of the others were checked in online lists; the papers were not read. The proofs in the entries are written out in full and do not refer to them.

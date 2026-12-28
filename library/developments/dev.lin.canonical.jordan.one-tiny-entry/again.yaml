@@ -1,8 +1,8 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: A number that jumps
-  ask: 'The entry $\varepsilon$ above the diagonal of $\begin{pmatrix} 1 & \varepsilon \\ 0 & 1 \end{pmatrix}$ becomes smaller and smaller. When does the
-    operator become another one?'
-  say: 'Only at $\varepsilon = 0$. For all other $\varepsilon$ a longer or shorter first basis vector turns the entry into $1$, so these matrices are similar.
+  ask: 'The entry $\varepsilon$ above the diagonal of $\begin{pmatrix} 1 & \varepsilon \\ 0 & 1 \end{pmatrix}$ becomes smaller and smaller. For which
+    $\varepsilon$ is this matrix not similar to the one with $\varepsilon = 1$?'
+  say: 'Only for $\varepsilon = 0$. For every other $\varepsilon$ take $\varepsilon e_1$ and $e_2$ as the basis. Then the entry is $1$, so these matrices are similar.
     The rank of $S_\varepsilon - 1$ is $1$ for them and $0$ for the identity. A rank jumps.'
 - part: Taking an operator apart
   ask: 'From which two facts does one get the Jordan form, and what determines the blocks?'
@@ -12,8 +12,10 @@
 - part: Are two polynomials enough?
   ask: 'For which sizes do the characteristic and the minimal polynomial decide whether two matrices are similar?'
   say: 'Up to size three, over every field. For size four they do not: with the one eigenvalue $0$ the sizes $2, 2$ and $2, 1, 1$ give the same two polynomials
-    $t^4$ and $t^2$, but the ranks are $2$ and $1$. The minimal polynomial sees only the largest block.'
+    $t^4$ and $t^2$, but the ranks are $2$ and $1$. More blocks of size one
+    give the same for every larger size. For each eigenvalue in the field the minimal polynomial sees only the largest block.'
 - part: A form that no computer can round
-  ask: 'Why can one not find the Jordan form of a complex matrix whose entries are known only up to a small error?'
-  say: 'As near as one likes to every complex matrix there are matrices with a basis of eigenvectors. One makes the matrix triangular and changes the diagonal
-    a little, so that all eigenvalues are different. So a block of size two can disappear with the last digit.'
+  ask: 'The entries of a complex matrix are known only up to a small error. Why can this be too little to find even the sizes of its Jordan blocks?'
+  say: 'The identity of size two has two blocks of size one. With an entry $\varepsilon \ne 0$ above the diagonal there is one block of size two, and
+    $\varepsilon$ can be smaller than the error. The other way round, as near as one likes to every complex matrix there are matrices that have only blocks
+    of size one: one makes the matrix triangular and changes the diagonal a little, so that all eigenvalues are different.'

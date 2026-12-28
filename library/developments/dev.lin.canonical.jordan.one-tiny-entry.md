@@ -32,7 +32,7 @@ Let $\varepsilon \ne 0$. Replace $e_1$ by another vector, so that the matrix bec
 Take $\varepsilon e_1$ and $e_2$. The first is fixed, and the second is sent to itself plus the first. So in this basis the matrix is $S_1$.
 :::
 
-So all the matrices with $\varepsilon \ne 0$ are similar, for $\varepsilon = 1$ and for $\varepsilon = 10^{-100}$. The entry says nothing about the operator. But $S_0$ is the identity, and $P^{-1}IP = I$ for every $P$. *The identity is similar only to itself.*
+So all the matrices with $\varepsilon \ne 0$ are similar, for $\varepsilon = 1$ and for $\varepsilon = 10^{-100}$. As long as the entry is not $0$, its value does not matter for this question. But $S_0$ is the identity, and $P^{-1}IP = I$ for every $P$. *The identity is similar only to itself.*
 
 Which number sees the difference? The determinant is $1$ for all of them. The characteristic polynomial is $(t - 1)^2$ for all of them. But look at the rank of $S_\varepsilon - 1$: it is $1$ for $\varepsilon \ne 0$, and $0$ for $\varepsilon = 0$. [A rank does not become small slowly.][^surface] It is a whole number, and it jumps.
 
@@ -101,14 +101,16 @@ This works for several eigenvalues too, since each one occurs at most three time
 Let $K$ be a field and $1 \le n \le 3$. Two $n$ by $n$ matrices over $K$ are similar over $K$ if and only if they have the same characteristic polynomial and the same minimal polynomial.
 :::
 
-We have proved it for matrices whose eigenvalues lie in $K$. The theorem says it for every field. For this one needs a normal form without eigenvalues, and that is [the next question][^next].
+We have proved it for matrices whose eigenvalues lie in $K$. The theorem says it for every field. One way to prove it uses a normal form without eigenvalues, and that is [the next question][^next].
 
-[^next]: If an eigenvalue of a matrix of size two or three is missing in $K$, and the characteristic polynomial is irreducible, then the matrix is determined by this polynomial alone. The remaining case is a factor of degree one times an irreducible one of degree two.
+[^next]: If an eigenvalue of a matrix of size two or three is missing in $K$, and the characteristic polynomial is irreducible, then this polynomial alone decides which matrices are similar to it. The remaining case is a factor of degree one times an irreducible one of degree two.
 
 :::pause
 And for size four?
 +++
 The lists $2, 2$ and $2, 1, 1$ have the same largest number. So let $A$ have two blocks of size two for the eigenvalue $0$, and $B$ one block of size two and two of size one. Both have $\chi = t^4$ and $\mu = t^2$. But $A$ has rank $2$ and $B$ has rank $1$. They are not similar.
+
+For every larger size $n$ add $n - 4$ blocks of size one for the eigenvalue $0$ to both. Now both have $\chi = t^n$ and still $\mu = t^2$, and the ranks are still $2$ and $1$.
 :::
 
 :::atom lin.second.false-similar | Too much to hope for
@@ -158,7 +160,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If all eigenvalues lie in the field, an operator is a sum of blocks: a number plus a chain.
 - The rank of $(T - \lambda)^{k-1}$ minus the rank of $(T - \lambda)^k$ counts the blocks for $\lambda$ of size at least $k$. For two matrices of the same size with all eigenvalues in the field, these numbers, compared for the same $\lambda$ and $k$, decide whether they are similar.
-- The characteristic polynomial knows how often an eigenvalue occurs, and the minimal polynomial knows its largest block. Up to size three this is enough. From size four on it is not.
+- The characteristic polynomial knows how often an eigenvalue occurs, and, if all eigenvalues lie in the field, the minimal polynomial knows the largest block for each of them. Up to size three this is enough. From size four on it is not.
 - An entry can go to $0$ slowly. A rank jumps. So rounded entries alone cannot in general tell the sizes of the blocks.
 :::
 

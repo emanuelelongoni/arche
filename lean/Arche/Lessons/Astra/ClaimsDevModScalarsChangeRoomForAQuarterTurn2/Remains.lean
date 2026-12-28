@@ -17,9 +17,8 @@ lemma cyclic (n : ℕ) : Nat.card (ZMod n ⊗[ℤ] ZMod 12) *
     apply Nat.card_congr
     apply Equiv.subtypeEquiv (Equiv.refl (ZMod 12))
     intro x
-    simp [L,I,Submodule.ideal_span_singleton_smul,Submodule.mem_smul_pointwise_iff_exists,
-      zsmul_eq_mul]
-  rw [Nat.card_congr w.toEquiv,← hc,← Submodule.card_eq_card_quotient_mul_card,Nat.card_zmod]
+    simp [L,I,Ideal.map_span,Ideal.mem_span_singleton,dvd_def,eq_comm]
+  rw [Nat.card_congr w.toEquiv,← hc,mul_comm,← Submodule.card_eq_card_quotient_mul_card,Nat.card_zmod]
 
 theorem certificate :
     Nat.card (ℚ ⊗[ℤ] ZMod 12) = 1 ∧ Nat.card (ZMod 8 ⊗[ℤ] ZMod 12) = 4 ∧

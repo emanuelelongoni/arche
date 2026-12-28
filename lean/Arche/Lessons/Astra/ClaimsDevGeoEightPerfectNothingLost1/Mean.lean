@@ -54,7 +54,7 @@ lemma continuous_average {f : E n → ℝ} (hf : Continuous f) : Continuous (ave
   have ha : Continuous (fun p : E n × O n => iso p.2 p.1) :=
     (continuous_subtypeVal.comp continuous_snd).clm_apply continuous_fst
   unfold average
-  simpa only [average, Measure.restrict_univ] using
+  simpa only [Measure.restrict_univ] using
     (continuous_parametric_integral_of_continuous (μ := μ n)
       (f := fun x g => f (iso g x)) (hf.comp ha) isCompact_univ)
 
@@ -104,7 +104,7 @@ theorem mean {C : ℝ} (f : E n → ℝ) (hf : Continuous f)
     average f 0 = f 0 ∧ 𝓕 (lift (average f)) 0 = 𝓕 (lift f) 0 ∧
     (∀ r : ℝ, (∀ x, r ≤ ‖x‖ → f x ≤ 0) → ∀ x, r ≤ ‖x‖ → average f x ≤ 0) ∧
     ((∀ y, 0 ≤ (𝓕 (lift f) y).re) → ∀ y, 0 ≤ (𝓕 (lift (average f)) y).re) := by
-  rw [lift_average, fourier_average (Complex.continuous_ofReal.comp hf) hd]
+  rw [lift_average, fourier_average (f := lift f) (Complex.continuous_ofReal.comp hf) hd]
   let F (y : E n) := (𝓕 (lift f) y).re
   have he : average (𝓕 (lift f)) = lift (average F) := by
     rw [lift_average]

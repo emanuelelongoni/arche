@@ -92,7 +92,7 @@ lemma endpoints (v : Nodes m) (i : Fin m) :
 
 lemma straight (v : Nodes m) (i : Fin m) (t : ℝ) :
     HasDerivAt (piece X v i) (slope X v i) t := by
-  simpa only [mul_one] using (((hasDerivAt_id' t).sub_const (X.x i.castSucc)).const_mul
+  simpa only [mul_one] using! (((hasDerivAt_id' t).sub_const (X.x i.castSucc)).const_mul
     (slope X v i)).const_add (v i.castSucc)
 
 def energy (w v : Nodes m) := ∑ i : Fin m,
@@ -139,7 +139,7 @@ lemma solve (s : Solution u p f) : passes X f (u ∘ X.x) := by
   simp only [Function.comp_apply]
   have ne := sub_ne_zero.mpr (lt X i).ne'
   field_simp
-  <;> ring
+  ring
 
 lemma unique {w z : Nodes m} (hw : passes X f w) (hz : passes X f z) : w = z := by
   let d := w - z
@@ -187,7 +187,7 @@ lemma bounds (s : Solution u p f) (hf : ∀ x ∈ Icc (0:ℝ) 1, |f x| ≤ M)
       change (u a + ((u b - u a)/(b-a)) * (t-a) - u t) * (b-a) = _
       dsimp [A,B]
       field_simp
-      <;> ring
+      ring
     rw [abs_sub_comm]
     apply le_of_mul_le_mul_right _ hl
     rw [← abs_of_pos hl, ← abs_mul, eq]
@@ -206,7 +206,7 @@ lemma bounds (s : Solution u p f) (hf : ∀ x ∈ Icc (0:ℝ) 1, |f x| ≤ M)
       change (p t - (u b - u a)/(b-a)) * (b-a) = _
       dsimp [A,B]
       field_simp
-      <;> ring
+      ring
     apply le_of_mul_le_mul_right _ hl
     rw [← abs_of_pos hl, ← abs_mul, eq, abs_of_pos hl]
     calc
@@ -219,3 +219,42 @@ lemma bounds (s : Solution u p f) (hf : ∀ x ∈ Icc (0:ℝ) 1, |f x| ≤ M)
         gcongr
       _ = _ := by ring
 
+lemma covers (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+    ∃ i : Fin m, t ∈ Icc (X.x i.castSucc) (X.x i.succ) := by
+  by_contra! h
+  have hlt (k : Fin (m+1)) : X.x k ≤ t := by
+    induction k using Fin.induction with
+    | zero => rw [X.left]; exact ht.1
+    | succ i ih => exact (lt_of_not_ge fun e => h i ⟨ih,e⟩).le
+  cases m with
+  | zero =>
+    have hu : X.x 0 = 1 := X.right
+    linarith [X.left]
+  | succ n =>
+    apply h (Fin.last n)
+    exact ⟨hlt _, by rw [Fin.succ_last, X.right]; exact ht.2⟩
+
+/-- Nodal coordinates with the affine pieces defined by their two endpoints.
+The two estimates hold for every upper bound on the mesh widths. -/
+theorem certificate (s : Solution u p f) :
+    (∃! w : Nodes m, passes X f w) ∧
+    (∀ t ∈ Icc (0:ℝ) 1, ∃ i : Fin m, t ∈ Icc (X.x i.castSucc) (X.x i.succ)) ∧
+    ∀ w : Nodes m, passes X f w →
+      (∀ k, w k = u (X.x k)) ∧
+      (∀ i, piece X w i (X.x i.castSucc) = w i.castSucc ∧
+        piece X w i (X.x i.succ) = w i.succ) ∧
+      ∀ M h : ℝ, (∀ t ∈ Icc (0:ℝ) 1, |f t| ≤ M) →
+        (∀ i : Fin m, X.x i.succ - X.x i.castSucc ≤ h) →
+        ∀ i : Fin m, ∀ t ∈ Icc (X.x i.castSucc) (X.x i.succ),
+          |u t - piece X w i t| ≤ M * h^2 / 8 ∧
+          HasDerivAt (piece X w i) (slope X w i) t ∧
+          |p t - slope X w i| ≤ M * h / 2 := by
+  refine ⟨⟨_, solve X s, fun _ hw => unique X hw (solve X s)⟩,
+    covers X, fun w hw => ?_⟩
+  rw [unique X hw (solve X s)]
+  refine ⟨fun _ => rfl, endpoints X _, fun M h hf hh i t ht => ?_⟩
+  obtain ⟨h₁, h₂⟩ := bounds X s hf hh i t ht
+  exact ⟨h₁, straight X _ i t, h₂⟩
+
+end
+end Arche.Lessons.Astra.AnaPiecesComputation1.StringExact

@@ -260,3 +260,35 @@ readings:
       The proof that teaches most is this step with four pieces of path that fit together. Do degree five or more first. Then ask why the proof does not forbid the formula for the cubic, and count: the permutations of three letters are used up after two rounds, those of four letters after three. The picture is a tree of loops with a commutator at each branching, and a cycle of length three at every node.
       Two objections must be met. A formula that divides by something that is $0$ at some $t$ in the set is not covered by the statement, which asks for all $t$ there. If only finitely many more points are left out, the proof still works: choose the starting point and the loops so that they miss them. This is so for a formula made of $t$, numbers, root signs and the four operations. A divisor that may be any continuous function can be $0$ on whole curves that cut the loops, and then the proof says nothing. For degree four the page shows that at least three layers are needed, and says that it does not show whether three are enough for this family on the whole set.
       The last wrong turn is another objection. For real $t>4$ the equation $x^5-5x+t=0$ has exactly one real root, and this is a continuous function of $t$ without any root sign. True, and no contradiction, since a half line has no loops that move anything. Say clearly what each theorem forbids. Galois gives a single equation, $t=1$, and speaks only of radicals. This theorem allows all continuous functions and says nothing about any single $t$. For $t=12$ there is a formula. Hermite solved the equation of degree five with elliptic modular functions. One must first find the point at which to evaluate them, and there are many such points. This is only named. Close with x.fld.parameter.two-theorems.
+
+  - id: what-if-logarithms-allowed
+    question: What if a formula may also use logarithms and integrals?
+    role: spine
+    answer: >-
+      Nothing is gained. If a root of an irreducible equation with a parameter $t$ is given on some disc by a formula with roots, logarithms, integrals and functions that are holomorphic on the whole plane, then the group of the permutations that loops of $t$ cause is solvable, and root signs alone suffice. For $x^n-nx+t$ with $n\ge5$ this group consists of all permutations, so there is no such formula.
+    opening: >-
+      The equation $x^5-5x^3+5x+t=0$ is solved by $x=2\cos(\frac15\arccos(-\frac t2))$, on any pocket calculator and without a root sign. The equation $x^5-5x+t=0$ looks simpler. Might there be a formula for it too, with cosines, logarithms and integrals put into each other in some way that nobody has found? Nobody can try all formulas. But one can pull $t$ round a loop, and see what the roots do and what a formula does.
+    able:
+      - follow the roots of an equation and a formula along a loop of the parameter
+      - show that a commutator of loops brings one more layer of roots, logarithms and integrals home
+      - say why a dense countable set of places to avoid does no harm
+      - tell what the theorem says about all $t$ and what it says about a single number
+    needs:
+      radicals/what-roots-do-round-loop: Loops of the coefficients permute the roots.
+      radicals/what-if-every-function-is-allowed: A commutator of loops brings a root sign home, and circles of three do not run out among five letters.
+      solvable/which-groups-built-from-abelian: Nested commutators end in a solvable group.
+    helps:
+      holomorphic/how-rigid-such-function: A holomorphic function that is $0$ on a small disc is $0$ wherever it is continued.
+    atoms: [fld.formula.solvable, fld.formula.critical-values, fld.formula.only-roots, fld.formula.quintic, fld.parameter.star]
+    shows:
+      proofs: [fld.formula.commutator.proof]
+      refutes: [fld.formula.false-inverse]
+    leaves:
+      fld.formula.monodromy-galois: The permutations that loops cause are the Galois group over the rational functions of $t$. The page uses it to come back to root signs.
+      fld.formula.single: The count of formulas for several coefficients. The page does it for one letter.
+      ana.complex.countable-branches: The theorem of Poincaré and Volterra on the countably many continuations.
+    leads:
+      inverse-galois/which-groups-come-easily: The group of loops is again the group of an equation with a letter $t$.
+    note: >-
+      The reader pulls $t$ and sees five roots and four lines of a formula. Four pieces bring one layer home, sixteen bring two, and the roots still move. Do not hide the gap. A formula cannot be carried along every loop, and the places to avoid may be dense. Count them, and go between them. At the end keep apart what holds for all $t$, for almost all $t$, and for $t=1$.
+    exists: dev.fld.formula.solvable.home-again

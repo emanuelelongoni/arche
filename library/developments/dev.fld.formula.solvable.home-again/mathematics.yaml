@@ -1,0 +1,108 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, and "Why the cosine was allowed", the last pause'
+  claim: >-
+    For all complex theta, x = 2 cos(theta) satisfies x^5 - 5 x^3 + 5 x = 2 cos(5 theta). For every complex t and every theta with cos(5 theta) = -t/2 the
+    number x = 2 cos(theta) is a root of x^5 - 5 x^3 + 5 x + t. For every complex y other than 0 with y^10 + t y^5 + 1 = 0 the number x = y + 1/y is a
+    root of the same polynomial, and every root has this form.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Pull the coefficient"'
+  claim: >-
+    For complex t the polynomial x^5 - 5x + t has a multiple root exactly for t in {4, 4i, -4, -4i}. While t grows from 0 to 4 through the real numbers,
+    the root that begins at 0 and the root that begins at the fourth root of 5 stay real and different for t < 4 and have the common value 1 at t = 4. For
+    each whole number k there is a loop of t at 0 that goes round 4 i^k once counterclockwise, avoids the four numbers, and exchanges the roots that begin
+    at 0 and at i^k times the fourth root of 5, and carries the other three back to themselves.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Four pieces", the last pause'
+  claim: >-
+    Let alpha and beta be the loops of the claim m2 for k = 0 and k = 1. Along alpha, beta, alpha backwards, beta backwards the root of x^5 - 5x + t that
+    begins at 0 is carried to the one that begins at i times the fourth root of 5, this one to the fourth root of 5, and that one to 0. The other two
+    return.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Four pieces", the claim about one layer'
+  claim: >-
+    Let u_1, ..., u_N be a formula on a disc in the sense of the atom fld.formula.formula, and suppose that no root, logarithm or integral in it is taken
+    of a line that itself depends on a root, a logarithm or an integral. Then u_N does not give a root of x^5 - 5x + t on the disc.
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Layer upon layer", the tool'
+  claim: >-
+    Let D be a branch near 0 of the square root of 1 - A/sqrt(1 - i), where A is the branch of sqrt(1 - t/4) with A(0) = 1 and sqrt(1 - i) has a positive
+    real part. Let alpha, beta, gamma, delta be loops at 0 once counterclockwise round 4, 4i, -4, -4i, each going straight out to a small circle and
+    straight back. Continuation along alpha beta alpha^-1 beta^-1 takes A to A and D to -D. With kappa this trip and lambda the trip gamma delta gamma^-1
+    delta^-1, continuation along kappa lambda kappa^-1 lambda^-1 takes D to D, and it moves exactly three of the roots of x^5 - 5x + t.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"It never ends"'
+  claim: >-
+    For permutations of {1, 2, 3, 4, 5} let kappa = (1 4 3) and lambda = (1 5 2). First kappa, then lambda, then the inverse of kappa, then the inverse of
+    lambda gives (1 2 3). Consequently, for every n and any formula with n layers there is, for any three of the five roots of x^5 - 5x + t, a loop that
+    brings every line of the formula home and moves these three roots in a circle and returns the other two.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"A way through the dust"'
+  claim: >-
+    Let E be a countable subset of the plane, let P and Q be different points outside E, and let e > 0. Then there is a point R at a distance less than e
+    from the middle of the segment PQ such that the broken line from P to R to Q contains no point of E.
+  lean:
+    scope: To be written.
+    status: open
+- id: m8
+  place: '"Why the cosine was allowed", the first pause and the paragraph after it'
+  claim: >-
+    The polynomial x^5 - 5 x^3 + 5 x + t has a multiple root exactly for t = 2 and t = -2. For each of these two values it has two different double roots
+    and one simple root. The group of the permutations of its roots that loops of t cause has ten elements, it acts on the roots 2 cos(theta + 2 pi k/5)
+    as the symmetries of a regular pentagon, each commutator of two of its elements is a rotation, and all rotations commute.
+  lean:
+    scope: To be written.
+    status: open
+- id: m9
+  place: '"Almost every number"'
+  claim: >-
+    Consider all formulas made of rational constants and the letter t with the four operations, m-th roots, logarithms and the exponential function. For
+    all complex numbers t except countably many, no root of x^5 - 5x + t is a value at t of any such formula, for any choice of the values of its roots
+    and logarithms.
+  lean:
+    scope: To be written.
+    status: open
+- id: m10
+  place: '"All equations, and a single one", the last paragraphs'
+  claim: >-
+    The polynomial x^5 - 5x + 12 is solvable by radicals over the rational numbers. The polynomial x^5 - 5x + 1 is irreducible over the rational numbers,
+    its Galois group has 120 elements, and it is not solvable by radicals.
+  lean:
+    scope: To be written.
+    status: open
+- id: m11
+  place: 'Problem "The second loop meets another function"'
+  claim: >-
+    Near 4 let u be the square root of t with u(4) = 2, and v the logarithm of u - 1 with v(4) = 0. Continuation along the circle alpha round 0 through 4
+    gives functions with the values -2 and ln 3 + pi i at 4. Continuation along beta, once counterclockwise round 1 on a small circle and the segment from
+    4 to it, gives u and v + 2 pi i. Along alpha beta alpha^-1 beta^-1 one gets u and v - 2 pi i. Along alpha alpha beta alpha^-1 alpha^-1 beta^-1 one
+    gets u and v.
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: 'Problem "A formula in disguise"'
+  claim: >-
+    With formulas in the sense of the atom fld.formula.formula: on no disc does a formula give a root of x^10 - 5x^2 + t, and on no disc does one give a
+    root of x^5 + t x + t. On some disc a formula gives a root of x^10 - 5x^6 + 5x^2 + t.
+  lean:
+    scope: To be written.
+    status: open

@@ -20,7 +20,8 @@ theorem twins (step : S → S → S → S) (x : ZMod n → S)
   induction t generalizing i j with
   | zero => exact init i j
   | succ t ih =>
-    rw [evolve, evolve, ih i j, ih (i-1) (j-1), ih (i+1) (j+1)]
+    simp only [evolve]
+    rw [ih i j, ih (i-1) (j-1), ih (i+1) (j+1)]
 
 def project (n : ℕ) : ZMod (2*n) →+* ZMod n :=
   ZMod.castHom (dvd_mul_left n 2) _

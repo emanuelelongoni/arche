@@ -154,7 +154,7 @@ lemma below (x : Fin n → α) (t : α) :
     (Finset.univ.filter (fun i => sorted x i ≤ t)).card =
     (Finset.univ.filter (fun i => x i ≤ t)).card := by
   have h := Equiv.sum_comp (Tuple.sort x) (fun i => if x i ≤ t then (1:ℕ) else 0)
-  simpa only [Finset.sum_boole,Nat.cast_id] using h
+  simpa only [sorted,Function.comp_apply,Finset.sum_boole,Nat.cast_id] using! h
 
 lemma sorted_mono {x y : Fin m → α} (h : ∀ i, x i ≤ y i) (j : Fin m) :
     sorted x j ≤ sorted y j := by

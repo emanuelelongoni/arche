@@ -108,7 +108,17 @@ A function on Vercel may weigh 250 MB. `/mcp`, the heaviest, had about 165 MB on
 
 ## The connector
 
-`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`, and `find` is the search described below. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`, and `find` is the search described below. `node scripts/mcp.mjs` serves the same on this computer, with a tool more, `keep_note`. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+
+`my_study` needs the reader's sign-in and their yes. It is there only when `CONNECTOR_ADDRESS` is set (SETUP.md, part 2).
+
+- `app/mcp/route.ts` refuses a call of `my_study` without a good token with 401, before the protocol, since only then does an assistant offer to sign in. All other tools never look at who asks.
+- Neon is the authorization server and leads the reader to our two pages, `/connect` (sign-in) and `/connect/allow` (their yes). `lib/account/assistants.ts` keeps in the table `study_assistants` whom they let in. A token counts only together with a row there, so ending an access works at once, whatever the token says. Whoever adds a private tool adds its name to `PRIVATE` there.
+- `lib/account/study.ts` reads the account and never writes. What is told is in `lib/mcp/study.ts`; whoever adds to it changes the list on `/connect/allow` and the privacy page too.
+- The nightly copy leaves `study_assistants` out: after an accident a reader connects again.
+- `tests/browser/oauth.mjs` runs Better Auth's OAuth provider, which Neon says it uses, on tables in memory. The whole way is tested with it and with the client of the MCP SDK. Neon itself, and Claude, are not.
+
+The button *Add to my calendar* on `/next` has nothing to do with this: `lib/study/calendar.ts` makes a file, or a link to Google Calendar, in the browser.
 
 ## Accounts
 

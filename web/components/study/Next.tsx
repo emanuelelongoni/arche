@@ -304,7 +304,7 @@ function Known({ data: d }: { data: NextData }) {
 
   return (
     <div className="desk next">
-      {inIt.length > 0 && scope && now - s.ended! < DAY && <Found data={d} belief={belief} among={scope.among} log={inIt} />}
+      {inIt.length > 0 && scope && now - s.ended! < DAY && <Found data={d} belief={belief} among={scope.among} log={inIt} shown={log.some((l) => l.result === "right") || Object.values(s.says).some((x) => x.has)} />}
       <section ref={box} tabIndex={-1} aria-label="What to do now">
         <div className="next__form">
           <h2 className="t-h2">Now</h2>
@@ -468,11 +468,11 @@ function Session({ items, one, heading, show, anew }: { items: Item[]; one: bool
 }
 
 /** What an assessment found, in words: how far the reader seems to have come, and where it ends. */
-function Found({ data: d, belief: b, among, log }: { data: NextData; belief: Belief; among: boolean[]; log: Logged[] }) {
+function Found({ data: d, belief: b, among, log, shown }: { data: NextData; belief: Belief; among: boolean[]; log: Logged[]; shown: boolean }) {
   const own = d.readings.flatMap((_, i) => (among[i] ? [i] : []));
-  // Without one good answer the questions showed nothing of the kind, however probable a reading was before them.
-  const some = log.some((l) => l.result === "right");
-  const has = (i: number) => some && b.held[i] >= 0.75;
+  // The belief is drawn by chance and varies by some hundredths. Without a single right answer, and without a word of the
+  // reader's own, it is a guess from the others, and nothing is said to be there.
+  const has = (i: number) => shown && b.held[i] >= 0.75;
   // The last ones that they seem to have, nearest to what was asked.
   const last = own.filter((i) => has(i) && !own.some((k) => has(k) && d.readings[k].needs.includes(i))).sort((x, y) => b.held[y] - b.held[x]);
   const edge = own.filter((i) => b.edge[i] > 0.25).sort((x, y) => b.edge[y] - b.edge[x]);

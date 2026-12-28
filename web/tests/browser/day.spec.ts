@@ -317,7 +317,7 @@ test("a choice is kept in the account though its page is left before anything co
     if (location.pathname === "/") indexedDB.open = () => ({}) as IDBOpenDBRequest;
   });
   await page.goto("/");
-  await page.getByLabel("My own work first").check();
+  await page.getByLabel("Only my own work").check();
   await page.goto("/desk");
   await expect(page.locator(".standing")).toHaveAttribute("data-state", "same");
   const kept = await page.evaluate(async () => {
@@ -325,7 +325,7 @@ test("a choice is kept in the account though its page is left before anything co
     const db = await new Promise<IDBDatabase>((yes) => (((r) => (r.onsuccess = () => yes(r.result)))(indexedDB.open(name))));
     return new Promise((yes) => ((r) => (r.onsuccess = () => yes(r.result?.kind)))(db.transaction("papers").objectStore("papers").get("set:door")));
   });
-  expect(kept).toBe("work");
+  expect(kept).toBe("only");
 });
 
 test("the page loses its bar of chocolate to whoever follows its advice, and wins when it begins", async ({ page }) => {

@@ -331,6 +331,9 @@ def test_the_pull_requests_that_the_plan_wants_soon_come_first(desk, github):
     git(desk, "fetch", "-q", "origin")
     assert w.to_review(w.Library(), [], ([], set(), []))["units"] == ["reading:dev.one"]
     assert w.to_review(w.Library(soon=[9, 8]), [], ([], set(), []))["units"] == ["reading:dev.two"]
+    github["pulls"][1]["labels"] = [{"name": w.SOON}]
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"] == ["reading:dev.two"]
+    assert w.to_review(w.Library(soon=[7]), [], ([], set(), []))["units"] == ["reading:dev.one"]
 
 
 def test_what_the_owner_judges_never_reaches_astra(desk, github):

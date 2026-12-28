@@ -1,0 +1,44 @@
+# How the proofs hang together. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Two stems rise to one goal: the shares determine the function. Left stem: the weight F_N is a square and crowds at 0, so the averages of the partial sums
+  come back to f. Right stem: the powers of p are huge only near 0, so the integral of h times such a power is not 0. In the middle of the ground stands
+  what both use: on short ways a continuous function hardly changes.
+caption: '$F_N$ and $p^k$ do the same work: both are finite sums of waves that point at a single place. The left proof finds $f$ again. The right one takes an $h$ that is not $0$ but has no shares, and refutes it.'
+height: {wide: 520, narrow: 730}
+ground: {wide: 352, narrow: 530}
+rooms:
+  goal:
+    text: 'The shares determine<br>the continuous function'
+    wide: [50, 62, 42, 96]
+    narrow: [50, 62, 72, 96]
+    tone: goal
+  left:
+    text: 'The averages $\sigma_Nf$<br>come back to $f$'
+    wide: [21, 238, 36, 108]
+    narrow: [24, 232, 45, 120]
+  right:
+    text: 'The integral of $hp^k$<br>is not $0$ for<br>large $k$'
+    wide: [79, 238, 36, 108]
+    narrow: [76, 232, 45, 120]
+  a:
+    text: 'The weight $F_N$<br>is a square and<br>crowds at $0$'
+    wide: [15, 446, 28, 108]
+    narrow: [21, 620, 40, 112]
+    tone: ground
+  b:
+    text: 'On short ways a<br>continuous function<br>hardly changes'
+    wide: [50, 446, 30, 108]
+    narrow: [50, 398, 39, 116]
+    tone: ground
+  c:
+    text: 'The powers $p^k$<br>are huge only<br>near $0$'
+    wide: [85, 446, 28, 108]
+    narrow: [79, 620, 40, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -16]
+  - [right, goal, 14, 16]
+  - [a, left, 12, [0, -88]]
+  - [b, left, 12, 0]
+  - [b, right, 12, 0]
+  - [c, right, 12, [0, 88]]

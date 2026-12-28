@@ -32,8 +32,8 @@ annotations:
   uses_note:
   - '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
   packaging:
-  - Direct. Part 1 is also part (e) of [[grp.solvable.commutator-subgroup-criteria]] with $H = N$ and
-    $K = G$, read on one generator.
+  - Direct. Part 1 is also part (e) of [[grp.solvable.commutator-subgroup-criteria]] with $H = N$ and $K = G$, read
+    on one generator.
 requires:
 - atom: grp.solvable.commutator
   capability: interpret
@@ -44,3 +44,8 @@ requires:
 - atom: grp.solvable.commutator-trivial-iff-commute
   capability: apply
   reason: Deduce that every member of the subgroup commutes with every member of the ambient group.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableCommutators1/Normal.lean
+  declaration: Arche.Lessons.Astra.SolvableCommutators1.Normal.certificate
+  scope: Both parts by normality applied to the conjugate of the inverse, then the trivial commutator criterion.
+    The separate counterexample is not part of this proof.

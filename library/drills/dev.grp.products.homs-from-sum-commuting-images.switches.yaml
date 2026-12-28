@@ -62,7 +62,7 @@ piles:
     - $K$ consists of the polynomials with integer coefficients, and $\alpha_i(f)$ is the coefficient of $X^i$ in $f$
     - $K = \mathbb{Z}$, with $\alpha_i(k) = k$ for $i \le 10$ and $\alpha_i(k) = 0$ for $i > 10$
     - $K = \mathbb{Z}$, and $\alpha_i(k) = ik$
-    - $K$ consists of the rational numbers, where two numbers count as the same if their difference is a whole number, and
+    - $K$ consists of the rational numbers, where two numbers count as the same if their difference is an integer, and
       $\alpha_i(x) = i!\,x$ in the same group
     notes:
     - Take $k = 1$.
@@ -76,7 +76,7 @@ piles:
     - 4
     explanation: A polynomial of degree $d$ has the coefficient $0$ at $X^i$ for $i > d$. In the third line only the first
       ten entries can differ from $0$. In the last, let $x$ have the denominator $n$. For $i \ge n$ the number $i! = 1 \cdot
-      2 \cdots i$ is a multiple of $n$, so $i!\,x$ is a whole number. In the first line $k = 1$ gives $1$ for every $i \ge
+      2 \cdots i$ is a multiple of $n$, so $i!\,x$ is an integer. In the first line $k = 1$ gives $1$ for every $i \ge
       2$, and in the fourth it gives $i$.
     lean:
       status: certified

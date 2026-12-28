@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Grip, Scrub, kept } from "../kit";
 import { clamp, dec } from "../numbers";
 import { send, unit, type Vec } from "../lin-svd/plane";
-import { condition, gain, inverse, judge, len, minus, pair } from "./calc";
+import { atMost, condition, gain, inverse, judge, len, minus, pair } from "./calc";
 
 /** The reader's own pair of equations x + s y = sx + y = 1 + s, the directions of the right side and of its error, and an answer handed in. */
 const own = kept({ s: 0.67, b: 20, e: 80, y: [1.6, 0.4] as Vec });
@@ -13,11 +13,6 @@ const [CX, CY] = [230, 200];
 const at = ([x, y]: Vec, k = S) => `${(CX + x * k).toFixed(1)} ${(CY - y * k).toFixed(1)}`;
 const ROUND = Array.from({ length: 181 }, (_, i) => unit(i * 2));
 const percent = (v: number) => (v >= 9.95 ? dec(v, 0) : v >= 0.095 ? dec(v, 1) : dec(v, 3));
-/** A promise is rounded up, so that what is shown is never less than the bound. */
-const atMost = (v: number) => {
-  const n = v >= 9.95 ? 0 : v >= 0.095 ? 1 : 3;
-  return dec(Math.ceil(v * 10 ** n - 1e-9) / 10 ** n, n);
-};
 const near = (x: number, to: number) => Math.abs(x - to) < 1.5;
 
 function Entry({ s }: { s: number }) {
@@ -135,7 +130,7 @@ function Answer() {
               ? "Now pull it away along the lines, and then across them."
               : j.bound === null
                 ? `Here ε times κ is about ${dec(j.back * condition(s))}, which is not less than 1. The theorem promises nothing.`
-                : `From this and κ the theorem promises an error of at most ${atMost(j.bound * 100)}%.`}
+                : `From this and κ the theorem promises an error of at most ${atMost(j.bound * 100, j.bound >= 0.0995 ? 0 : j.bound >= 0.00095 ? 1 : 3)}%.`}
           </p>
           {len(minus(y, [1, 1])) > 0 && s < 0.9 && <p className="lab">Make the entry larger, and see how far away an answer can lie that nearly fits.</p>}
         </div>

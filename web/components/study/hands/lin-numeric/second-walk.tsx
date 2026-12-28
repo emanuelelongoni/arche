@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Grip, Scrub } from "../kit";
 import { dec } from "../numbers";
 import { unit, type Vec } from "../lin-svd/plane";
-import { conjugate, height, lowest } from "./calc";
+import { conjugate, height, inner, lowest } from "./calc";
 
 const [CX, CY, S] = [360, 180, 100];
 const START: Vec = [-2.9, 1.1];
@@ -37,6 +37,8 @@ export default function SecondWalk() {
   const turnQ = (d: number) => setQ(Math.abs(((d - right + 270) % 180) - 90) < 1.2 ? right : whole(d));
   const there = height(n, one) / total < 1e-9;
   const done = left < 1e-9;
+  const product = inner(n, unit(p), unit(q));
+  const paired = Math.abs(product) < 1e-9;
   const same = Math.abs(((q - p + 270) % 180) - 90) < 0.01;
   return (
     <>
@@ -64,16 +66,18 @@ export default function SecondWalk() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
         <p className="big">
-          {there ? "You are there after one walk." : done ? "You are there." : same ? "The second walk goes along the first one, and gains nothing." : `After two walks ${left < 0.001 ? "less than 0.1" : dec(left * 100, 1)}% of the height is left.`}
+          {there ? "You are there after one walk." : paired ? "You are there." : done ? "You are very close to the lowest point." : same ? "The second walk goes along the first one, and gains nothing." : `After two walks ${left < 0.001 ? "less than 0.1" : dec(left * 100, 1)}% of the height is left.`}
         </p>
         <p>
           {there
             ? "The lowest point happened to lie on your first line."
-            : done
+            : paired
               ? `The two directions are conjugate: ⟨p, Aq⟩ = 0. The angle between them is ${dec(Math.abs(((q - p + 270) % 180) - 90) === 90 ? 90 : Math.abs(((q - p + 270) % 180) - 90), 0)}°. ${n === 1 ? "In a round bowl this is a right angle." : "The second walk has spoiled nothing."}`
-              : spoiled > 0.0005
-                ? `You could now go down in the first direction once more, along the broken line. The second walk has spoiled a part of what the first one had gained.`
-                : "A third walk in the first direction would gain next to nothing."}
+              : done
+                ? `But not at it. The two directions are not conjugate: for directions of length 1, ⟨p, Aq⟩ is about ${dec(product, 5)}.`
+                : spoiled > 0.0005
+                  ? `You could now go down in the first direction once more, along the broken line. The second walk has spoiled a part of what the first one had gained.`
+                  : "A third walk in the first direction would gain next to nothing."}
         </p>
       </div>
       <p className="hands__acts">

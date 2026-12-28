@@ -1,5 +1,9 @@
 // Calculated answers: a pair of equations, elimination with few digits, two people who take turns, a walk downhill.
+import { dec } from "../numbers.ts";
 import { send, type Map2, type Vec } from "../lin-svd/plane.ts";
+
+/** A promise "at most v" with n digits after the point, rounded up, so that what is shown is never less than v. */
+export const atMost = (v: number, n: number) => dec(Math.ceil(v * 10 ** n - 1e-9) / 10 ** n, n);
 
 export const len = (v: Vec) => Math.hypot(v[0], v[1]);
 export const minus = (u: Vec, v: Vec): Vec => [u[0] - v[0], u[1] - v[1]];

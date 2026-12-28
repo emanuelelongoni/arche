@@ -67,6 +67,10 @@ test("walking downhill: a conjugate second walk ends at the lowest point, and sp
     near(C.len(C.lowest(n, one, q)), 0, 1e-8);
     for (const d of [-0.1, 0.1]) assert.ok(C.height(n, one) <= C.height(n, [one[0] + d * p[0], one[1] + d * p[1]]) + 1e-12);
   }
+  // Near the lowest point without being conjugate, and a promise that is rounded up.
+  assert.ok(Math.abs(C.inner(9, unit(159), unit(16))) > 0.008);
+  assert.equal(C.atMost(69.642857, 1), "69.7");
+  assert.equal(C.atMost(0.7, 1), "0.7");
   near(C.poly([1, 2, 5], 0), 1);
   near(C.poly([1, 2, 5], 5), 0);
 });

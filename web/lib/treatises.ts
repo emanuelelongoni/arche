@@ -81,6 +81,8 @@ function read(dir: string, name: string): Treatise {
   const meta = parse(head) as { title: string; question: string; subject: string; treatise?: string; tree?: string; arc?: string; turn?: string; needs: string };
   const proofs = path.join(dir, "certificates", `${name}.json`);
   const certificates = existsSync(proofs) ? (JSON.parse(readFileSync(proofs, "utf8")) as Certificate[]) : [];
+  const twice = certificates.find((c, i) => certificates.findIndex((x) => x.mark === c.mark) !== i);
+  if (twice) throw new Error(`${name}: two certificates have the mark ${twice.mark}`);
   const tree = plan().trees.find((t) => (meta.treatise ? t.treatises.some((s) => s.id === meta.treatise) : t.id === meta.tree));
   const arc = plan().arcs.find((a) => a.id === meta.arc);
   const turn = plan().turns.find((u) => u.id === meta.turn);

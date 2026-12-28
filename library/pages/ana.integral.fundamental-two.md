@@ -113,7 +113,7 @@ Both proofs stand on the mean value theorem. It is the only place where somethin
 
 The first needs only what an integral *is*: the one number between all sums. So it works for each derivative that is integrable, continuous or not. The point $\xi_i$ is chosen anew for each piece. Nobody has to know where it is.
 
-The second needs what an integral *does*: that it can be differentiated with respect to its upper end. For this $F'$ has to be continuous. In return it proves more on the way. For any continuous $f$ the function $\int_a^x f$ is a road with the slope $f$. So there always *is* a mountain to be found, even if no formula describes it. This is so for $e^{-x^2}$.
+The second needs what an integral *does*: that it can be differentiated with respect to its upper end. The theorem that says so asks for a continuous $F'$. In return it proves more on the way. For any continuous $f$ the function $\int_a^x f$ is a road with the slope $f$. So there always *is* a mountain to be found, even if no formula describes it. This is so for $e^{-x^2}$.
 
 | If one asks for … | every cut at once | two roads |
 | --- | --- | --- |

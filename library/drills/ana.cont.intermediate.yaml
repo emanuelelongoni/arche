@@ -30,8 +30,10 @@ piles:
       least $0$ at $0$ and at most $0$ at $1$. The second function may be $f(x) = x$. The third may be the function with
       $f(x) = -1$ for $x < 0$ and $f(x) = 1$ for $x > 0$, which is continuous at each point of its domain.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.which_values
+      scope: "All four options with identity and sign counterexamples, and two applications of the intermediate value theorem."
   - id: ana.cont.intermediate/two-functions
     marks: {purpose: does-the-theorem-apply, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
       belief: The theorem only speaks of one function and one number.}
@@ -41,8 +43,10 @@ piles:
     answer: true
     explanation: The difference $f - g$ is continuous, negative at $0$ and positive at $1$. So it is $0$ somewhere.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.two_functions
+      scope: "Equality at an interior point by applying the theorem to the difference."
 - name: signs
   title: How many must there be?
   show: 2
@@ -62,8 +66,10 @@ piles:
     explanation: The sign changes between $0$ and $1$, between $1$ and $2$, and between $3$ and $4$. This gives three different
       points. If you join the six points of the graph by straight lines, there are exactly three.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.six_values
+      scope: "Three disjoint intervals with roots and the entire three-point zero set of the linear interpolant."
   - id: ana.cont.intermediate/no-change
     marks: {purpose: count-by-changes-of-sign, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
       belief: No change of sign means no solution.}
@@ -71,11 +77,13 @@ piles:
     question: A continuous function on the numbers from $0$ to $1$ has $f(0) = 1$ and $f(1) = 1$. Does it follow that $f(x)
       \ne 0$ for all $x$?
     answer: false
-    explanation: The function $f(x) = (2x - 1)^2$ has these values, and it is $0$ at $\tfrac12$. Without a change of sign
-      the theorem says nothing at all.
+    explanation: The function $f(x) = (2x - 1)^2$ has these values, and it is $0$ at $\tfrac12$. Two equal signs at the ends alone
+      do not tell whether there is a zero, for the constant function $1$ has the same two values and no zero.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.no_change
+      scope: "The stated quadratic has both endpoint values one and a zero at one half."
 - name: which-proof
   title: What does the proof tell you?
   show: 2
@@ -98,8 +106,10 @@ piles:
       (-1) > 0$. So one keeps the left half, and in it only $1$ is a solution. The last point with $f(x) \le 0$ is $\tfrac52$,
       since beyond it all three factors are positive.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Halving.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Halving.which_root
+      scope: "Both bisection endpoints converge to one after the indicated first cut. The greatest nonpositive point is five halves."
   - id: ana.cont.intermediate/how-many-halvings
     marks: {purpose: what-a-proof-gives, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
       belief: Each new decimal place costs as much as all before it.}
@@ -112,8 +122,10 @@ piles:
     - 10
     explanation: After $n$ steps the length is $\tfrac1{2^n}$. We have $2^9 = 512$ and $2^{10} = 1024$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Halving.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Halving.how_many_halvings
+      scope: "Exact length of every iterate for the square root search and least step with length strictly below one thousandth."
 - name: words
   title: Where does it fail?
   show: 2
@@ -139,8 +151,10 @@ piles:
     explanation: If $s = 1$, there are points of $X$ to the right of $s$, but none near $s$. So $f(1) < c$ is possible.
       For example, $f$ may be $0$ on the first piece and $1$ on the second, with $c = \tfrac12$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Gaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Gaps.two_pieces
+      scope: "First three conclusions for any such function, then the two constant pieces with supremum one refute line four."
   - id: ana.cont.intermediate/skips-nothing
     marks: {purpose: where-it-stops, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1, belief: The
         theorem can be read backwards.}
@@ -151,5 +165,7 @@ piles:
     explanation: Let $f(x) = 2x$ for $x \le \tfrac12$, let $f(x) = 0$ for $\tfrac12 < x < 1$, and $f(1) = 1$. Every value
       from $0$ to $1$ occurs already on the left half, and $f$ jumps at $\tfrac12$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Gaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Gaps.skips_nothing
+      scope: "The given map covers the interval on its left half and fails continuity at the midpoint."

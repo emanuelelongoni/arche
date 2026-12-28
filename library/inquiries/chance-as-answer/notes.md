@@ -44,4 +44,4 @@ Left to others on purpose: betting, codes and the rule of Laplace (`entropy`), t
 
 `check.mjs` tests the shares of the three forecasters, the honest charges on a grid, the umbrellas, the tables, the law on the best curve for all answers of five and of eight pupils, the law on strengths for all 1024 tournaments of five players, the three dice, and the forecaster with the coin against five kinds of weather. Simulations agree with the bounds and prove nothing.
 
-What was looked at in a browser stands in the pull request. No proof has been compared with a certificate, and nobody has reviewed the mathematics independently.
+What was looked at in a browser stands in the pull request. The claims in `mathematics.yaml` have certificates by GPT-6.3 Astra, and Opus 5.6 compared each with its claim. Nobody has reviewed the text as a whole independently.

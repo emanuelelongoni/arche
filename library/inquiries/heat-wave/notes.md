@@ -46,4 +46,4 @@ Least worked out: in try still the convex logarithm on an endless rod (the bound
 
 `check.mjs` tests by numbers: the plucked string, the finger, the blind spots, the three claps, total and spread of a warm spot, the bound on what is forgotten, the convexity, the shadow against Poisson's integral and the mean over circles, the films with little friction, the twelfth, and that only the total is left for five falling ramps.
 
-What was looked at in a browser stands in the pull request. No proof has been compared with a certificate, and nobody has reviewed the mathematics independently.
+What was looked at in a browser stands in the pull request. The claims in `mathematics.yaml` have certificates by GPT-6.3 Astra, and Opus 5.6 compared each with its claim. Nobody has reviewed the text as a whole independently.

@@ -75,6 +75,86 @@ private lemma generate (P : (Idx r → ZMod 2) → Prop) (h0 : P 0)
     simp [Finset.sum_apply, Pi.single_apply]
   rw [← hx]
   exact hs _
-#check Submonoid.closure_induction
-#check Finite.surjective_of_injective
-#check LinearEquiv.ofBijective
+
+def lamps (f : Rule r s) (w : V s) : G f := ⟨0,w⟩
+
+lemma lamp_add (f : Rule r s) (u v : V s) :
+    lamps f (u+v) = lamps f u * lamps f v := by
+  apply G.ext <;> simp [lamps]
+
+lemma sq (f : Rule r s) (x : G f) :
+    x*x = lamps f (f (input x.fst x.fst)) := by
+  apply G.ext <;> simp [lamps, twice]
+
+def squares (f : Rule r s) : Submonoid (G f) :=
+  Submonoid.closure (Set.range fun x : G f => x*x)
+
+lemma lamp_of_mem {f : Rule r s} {x : G f} (h : x ∈ squares f) :
+    x.fst = 0 := by
+  induction h using Submonoid.closure_induction with
+  | mem x hx =>
+    obtain ⟨y,rfl⟩ := hx
+    simp [twice]
+  | one => rfl
+  | mul x y _ _ hx hy => simp [hx,hy]
+
+lemma mem_of_lamp (f : Full r s) (w : V s) : lamps f.val w ∈ squares f.val := by
+  obtain ⟨x,rfl⟩ := f.property w
+  refine generate (fun y => lamps f.val (f.val y) ∈ squares f.val) ?_ ?_ ?_ x
+  · rw [map_zero]; exact (squares f.val).one_mem
+  · intro a b ha hb
+    rw [map_add, lamp_add]
+    exact (squares _).mul_mem ha hb
+  · intro v
+    exact Submonoid.subset_closure ⟨⟨v,0⟩, sq f.val _⟩
+
+theorem inside (f : Full r s) (x : G f.val) :
+    x ∈ squares f.val ↔ x.fst = 0 := by
+  refine ⟨lamp_of_mem, fun h => ?_⟩
+  rw [show x = lamps f.val x.snd from G.ext h rfl]
+  exact mem_of_lamp _ _
+
+variable {f g : Full r s}
+
+lemma map_lamp (e : G f.val ≃* G g.val) (w : V s) : (e (lamps f.val w)).fst = 0 := by
+  have hh (x : G f.val) (h : x ∈ squares f.val) : (e x).fst = 0 := by
+    induction h using Submonoid.closure_induction with
+    | mem x hx =>
+      obtain ⟨y,rfl⟩ := hx
+      simp [twice]
+    | one => simp
+    | mul x y _ _ hx hy => simp [hx,hy]
+  exact hh _ (mem_of_lamp f w)
+
+lemma fst_image (e : G f.val ≃* G g.val) (x : G f.val) :
+    (e x).fst = (e ⟨x.fst,0⟩).fst := by
+  have h : (⟨x.fst,0⟩ : G f.val) * lamps f.val x.snd = x := by
+    apply G.ext <;> simp [lamps]
+  exact (congrArg (fun y => (e y).fst) h).symm.trans (by
+    simp only [map_mul, fst_mul, map_lamp, add_zero])
+
+def switches (e : G f.val ≃* G g.val) : V r →+ V r where
+  toFun v := (e ⟨v,0⟩).fst
+  map_zero' := by change (e 1).fst = 0; simp
+  map_add' u v := by
+    have h := fst_image e ((⟨u,0⟩ : G f.val) * ⟨v,0⟩)
+    rw [map_mul, fst_mul] at h
+    exact h.symm
+
+def lights (e : G f.val ≃* G g.val) : V s →+ V s where
+  toFun w := (e (lamps f.val w)).snd
+  map_zero' := by change (e 1).snd = 0; simp
+  map_add' u v := by simp only [lamp_add, map_mul, snd_mul, map_lamp, zero_left, map_zero, add_zero]
+
+lemma switches_inj (e : G f.val ≃* G g.val) : Function.Injective (switches e) := by
+  apply Function.LeftInverse.injective (g := switches e.symm)
+  intro x
+  have h := fst_image e.symm (e ⟨x,0⟩)
+  rw [e.symm_apply_apply] at h
+  exact h.symm
+
+lemma lights_inj (e : G f.val ≃* G g.val) : Function.Injective (lights e) := by
+  intro u v h
+  have he := e.injective (G.ext ((map_lamp e u).trans (map_lamp e v).symm) h)
+  exact congrArg G.snd he
+

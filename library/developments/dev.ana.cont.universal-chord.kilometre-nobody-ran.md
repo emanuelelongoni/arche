@@ -225,7 +225,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To skip no value is less than to be continuous.
 :::
 
-A runner who never stops has a fastest kilometre. That sounds even simpler than what we have proved. The next page asks why it is true, and when it is not.
+A runner who never stops has a fastest kilometre. That sounds even simpler than what we have proved. [Why is it true, and when is it not?](/read/dev.ana.cont.extreme.fastest-kilometre)
 
 ## Problems
 

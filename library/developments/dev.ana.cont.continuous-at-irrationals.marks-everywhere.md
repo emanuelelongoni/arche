@@ -149,7 +149,7 @@ A black screen, if every point of the graph is drawn as a small dot: in every li
 
 ## Calm is not smooth
 
-Can a function be bad if it is calm *everywhere*? For a long time it was common to think of a continuous function as a curve that has a direction at most points. But there are continuous functions that have no slope at any point. And they are not rare: [as close as one likes to every continuous function][^most] on $[0, 1]$ there is one. We do not prove it here.
+Can a function be bad if it is calm *everywhere*? For a long time it was common to think of a continuous function as a curve that has a direction at most points. But there are continuous functions that have no slope at any point. And they are not rare: [as close as one likes to every continuous function][^most] on $[0, 1]$ there is one.
 
 [^most]: [The statement and a proof](/atom/ana.second-proofs.nowhere). The distance of two functions $f$ and $g$ is the largest value of $|f(x) - g(x)|$. The proof uses a nest once more, this time of balls in the space of all continuous functions.
 

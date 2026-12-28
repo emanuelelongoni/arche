@@ -159,7 +159,7 @@ Let $e_r$ be the symbol of the group $C_p \times \cdots \times C_p$ with $r$ fac
 *(b)* If one multiplies $u_\mu$ by $e_r$, the coefficient of $u_\lambda$ is the sum of powers of $p$ over those choices of $r$ rows of $\lambda$ that leave $\mu$. These choices and the exponents do not depend on $p$. So each coefficient is the value at $p$ of a polynomial with whole coefficients. Multiplying step by step one gets the same for all products of symbols $e_r$. Solving for the $u_\lambda$ uses only subtraction and multiplication, so the coefficients there are such values too. Now write $u_\mu$ and $u_\nu$ with the $e_r$, multiply, and go back to the $u_\lambda$. All coefficients are values at $p$ of polynomials that are the same for all $p$.
 :::
 
-So the primes do have something in common. A field with $p$ elements has $p$ elements, and everything is counted by choosing coefficients in this field.
+So the primes do have something in common. For each of them there is a field with $p$ elements, and the subgroups are counted by choosing coefficients in this field. The choices are the same for all primes, and only the number of values changes.
 
 Hall's ring turns up in a place where no groups are to be seen. [The symmetric functions][^symmetric] form a ring of polynomials in infinitely many variables too. So questions on subgroups can be turned into questions on symmetric functions, and back.
 

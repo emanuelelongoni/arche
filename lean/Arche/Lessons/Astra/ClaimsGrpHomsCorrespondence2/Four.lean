@@ -42,17 +42,20 @@ theorem s4 :
   have topCard : Nat.card (⊤ : Subgroup G) = 24 := Subgroup.card_top.trans card_S4
   have rem : Set.Ici V \ {V, A 4, ⊤} = {H : Subgroup G | V ≤ H ∧ Nat.card H = 8} := by
     ext H
-    simp only [Set.mem_sdiff,Set.mem_Ici,Set.mem_insert_iff,Set.mem_singleton_iff,Set.mem_setOf_eq]
+    simp only [Set.mem_sdiff,Set.mem_Ici,Set.mem_insert_iff,Set.mem_singleton_iff,Set.mem_ofPred_eq]
     constructor
     · rintro ⟨h,n⟩
       exact ⟨h,by have := sizes H h; tauto⟩
     · rintro ⟨h,c⟩
       refine ⟨h,?_⟩
-      rintro (rfl | rfl | rfl) <;> simp [card_V,card_A4,topCard] at c
+      rintro (rfl | rfl | rfl) <;> simp only [card_V,card_A4,topCard] at c <;> contradiction
   refine ⟨rfl,inferInstance,⟨iso⟩,count,rem,?_⟩
   have sub : ({V, A 4, ⊤} : Set (Subgroup G)) ⊆ Set.Ici V := by
     rintro H (rfl | rfl | rfl)
-    exacts [le_rfl, V_le, le_top]
+    all_goals apply Set.mem_Ici.mpr
+    · exact le_rfl
+    · exact V_le
+    · exact le_top
   have va : V ≠ A 4 := fun e => by have := card_V; rw [e,card_A4] at this; contradiction
   have vt : V ≠ ⊤ := fun e => by have := card_V; rw [e,topCard] at this; contradiction
   have atp : A 4 ≠ ⊤ := fun e => by have := card_A4; rw [e,topCard] at this; contradiction

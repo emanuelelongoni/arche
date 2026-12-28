@@ -91,6 +91,7 @@ def family : ZMod n →+ (ZMod n →+ T) where
 
 lemma atOne (j : ZMod n) : family j 1 = root j := by simp [family]
 
+omit [NeZero n] in
 lemma hom_torsion {A : Type} [AddCommGroup A] (f : ZMod n →+ A) : n • f 1 = 0 := by
   rw [← map_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, map_zero]
 

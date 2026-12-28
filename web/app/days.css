@@ -566,7 +566,8 @@
   font-style: normal;
   letter-spacing: -0.01em;
 }
-.bar {
+/* Only the chocolate, which is a div: the drawings of the readings have a class of the same name. */
+div.bar {
   position: absolute;
   right: clamp(28px, 7vw, 120px);
   top: 50%;
@@ -1916,7 +1917,7 @@ html:is([data-door="work"], [data-door="only"]) .front:has(.front__mine) .front_
     translate: 50% -50%;
     width: min(92vw, 56svh);
   }
-  .bar {
+  div.bar {
     right: 50%;
     translate: 50% -50%;
     width: min(80vw, (min(94vw, 58svh) - 70px) * var(--cols) / var(--rows));

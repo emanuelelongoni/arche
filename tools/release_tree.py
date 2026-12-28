@@ -332,15 +332,19 @@ def trim(files, read):
     return out
 
 
-def wants(made, target, yes):
+LINK = re.compile(r"\]\(/read/[\w.-]+(?:#[\w-]*)?\)")
+
+
+def wants(made, target, yes, to_come=False):
     """Approved texts that show or link to something which the target has and the release does not. A technique is no hindrance:
-    the site gives its name without a link while its page is not there."""
+    the site gives its name without a link while its page is not there. `to_come`: neither is a plain link to a reading, whose
+    words the site then shows with "(to come)"."""
     atoms, readings = {n for n in target.atoms.keys() - made.atoms.keys() if not n.startswith("tech.")}, target.beside.keys() - made.beside.keys()
     families = {u[7:] for u in {*target.units()} - {*made.units()} if u.startswith("family:")}
     out = []
     for unit in sorted(yes):
         text = "\n".join(made.read(p) for p in made.parts(unit) if not p.endswith(".svg"))
-        words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", text))
+        words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", LINK.sub("]", text) if to_come else text))
         missing = sorted(words & (atoms | readings)) + sorted(families & set(re.findall(r"\bfamily: *([\w-]+)", text)))
         if missing:
             homes = sorted({group_of(target.atoms[n], ()) for n in missing if n in atoms})

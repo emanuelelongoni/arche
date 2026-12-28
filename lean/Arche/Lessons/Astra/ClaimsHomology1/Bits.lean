@@ -28,7 +28,7 @@ lemma bits_single (d : ℕ) (i : Fin d) : bits d (2^i.val) = Pi.single i 1 := by
   ext j
   simp [bits,Nat.testBit_two_pow,Pi.single_apply,Fin.ext_iff,eq_comm]
 
-private lemma row_le {d : ℕ} (xs : List ℕ) (U : Submodule K (Fin d → K)) :
+lemma row_le {d : ℕ} (xs : List ℕ) (U : Submodule K (Fin d → K)) :
     rows d xs ≤ U ↔ ∀ x ∈ xs, bits d x ∈ U := by
   rw [rows,span_le]
   exact ⟨fun h x hx => h ⟨x,hx,rfl⟩,by rintro h _ ⟨x,hx,rfl⟩; exact h x hx⟩
@@ -36,14 +36,14 @@ private lemma row_le {d : ℕ} (xs : List ℕ) (U : Submodule K (Fin d → K)) :
 private lemma split (d x : ℕ) (xs : List ℕ) :
     rows d (x::xs) = rows d (xs.map (clearBit x)) ⊔ span K {bits d x} := by
   let U := rows d (xs.map (clearBit x)) ⊔ span K {bits d x}
-  have fresh : bits d x ∈ U := mem_sup_right (mem_span_singleton_self _)
+  have fresh : bits d x ∈ U := Submodule.mem_sup_right (mem_span_singleton_self _)
   apply le_antisymm
   · rw [row_le]
     intro y h
     rcases List.mem_cons.mp h with rfl|hy
     · exact fresh
     have old : bits d (clearBit x y) ∈ U :=
-      mem_sup_left (subset_span ⟨_,List.mem_map_of_mem hy,rfl⟩)
+      Submodule.mem_sup_left (subset_span ⟨_,List.mem_map_of_mem hy,rfl⟩)
     unfold clearBit at old
     split at old
     · rw [bits_xor] at old
@@ -51,7 +51,7 @@ private lemma split (d x : ℕ) (xs : List ℕ) :
     · exact old
   · have sub := (row_le (x::xs) (rows d (x::xs))).mp le_rfl
     have hx := sub x (by simp)
-    refine sup_le ((row_le _ _).mpr ?_) (span_singleton_le_iff_mem.mpr hx)
+    refine sup_le ((row_le _ _).mpr ?_) ((span_singleton_le_iff_mem _ _).mpr hx)
     intro z hz
     obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hz
     have hy' := sub y (List.mem_cons_of_mem _ hy)
@@ -65,13 +65,14 @@ private lemma split (d x : ℕ) (xs : List ℕ) :
 all later rows, which then span a subspace missing this pivot. -/
 theorem rank (d n : ℕ) (xs : List ℕ) (hlen : xs.length ≤ n)
     (bound : ∀ x ∈ xs, x < 2^d) : finrank K (rows d xs) = pivots n xs := by
+  have empty : rows d [] = ⊥ := le_bot_iff.mp ((row_le _ _).mpr (by simp))
   induction n generalizing xs with
   | zero =>
     have : xs = [] := by simpa using hlen
-    simp [this,rows,pivots]
+    subst xs; rw [empty]; simp [pivots]
   | succ n ih =>
     cases xs with
-    | nil => simp [rows,pivots]
+    | nil => rw [empty]; simp [pivots]
     | cons x xs =>
       have len := Nat.le_of_succ_le_succ hlen
       have small := bound x (by simp)
@@ -81,7 +82,7 @@ theorem rank (d n : ℕ) (xs : List ℕ) (hlen : xs.length ≤ n)
       · subst x
         have z : bits d 0 = 0 := by ext; simp [bits]
         have c : clearBit 0 = id := by funext y; simp [clearBit]
-        simpa [z,c] using ih xs len rest
+        rw [z,c,List.map_id,sup_eq_left.mpr ((span_singleton_le_iff_mem _ _).mpr (zero_mem _))]; exact ih xs len rest
       next hx =>
         let i : Fin d := ⟨x.log2,Nat.log2_lt hx |>.mpr small⟩
         have missed : bits d x ∉ rows d (xs.map (clearBit x)) := by
@@ -91,7 +92,7 @@ theorem rank (d n : ℕ) (xs : List ℕ) (hlen : xs.length ≤ n)
             obtain ⟨y,_,rfl⟩ := List.mem_map.mp hz
             change bits d (clearBit x y) i = 0
             simp only [bits,i,clearBit]
-            split <;> simp_all only [Nat.testBit_xor,Nat.testBit_log2 hx,Bool.not_eq_true,Bool.false_eq_true,ite_true,ite_false,Bool.xor_self]
+            split <;> simp_all only [Nat.testBit_xor,Nat.testBit_log2 hx,Bool.not_eq_true,Bool.false_eq_true,ite_false,Bool.xor_self]
           intro h
           have e : bits d x i = 0 := sub h
           simp [bits,i,Nat.testBit_log2 hx] at e

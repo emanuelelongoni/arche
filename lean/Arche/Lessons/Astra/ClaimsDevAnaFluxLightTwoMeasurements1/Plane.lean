@@ -3,23 +3,23 @@ import Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Shared
 namespace Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Plane
 open Shared
 noncomputable section
-abbrev Plane := ℝ × ℝ
-def partialD (v : Plane) (g : Plane → ℝ) (p : Plane) :=
+abbrev XT := ℝ × ℝ
+def partialD (v : XT) (g : XT → ℝ) (p : XT) :=
   fderiv ℝ g p v
 abbrev dx := partialD (1,0)
 abbrev dt := partialD (0,1)
-def pr : X →L[ℝ] Plane :=
+def pr : X →L[ℝ] XT :=
   (ContinuousLinearMap.proj (0 : Fin 4)).prod (ContinuousLinearMap.proj 3)
-def E (e : Plane → ℝ) : Field := ![0,e ∘ pr,0]
-def B (b : Plane → ℝ) : Field := ![0,0,b ∘ pr]
+def E (e : XT → ℝ) : Field := ![0,e ∘ pr,0]
+def B (b : XT → ℝ) : Field := ![0,0,b ∘ pr]
 
-lemma spec {f : Plane → ℝ} (h : ContDiff ℝ 1 f) (i : Fin 4) (z : X) :
+lemma spec {f : XT → ℝ} (h : ContDiff ℝ 1 f) (i : Fin 4) (z : X) :
     D i (f ∘ pr) z = partialD (pr (Pi.single i 1)) f (pr z) := by
   unfold D partialD
   rw [fderiv_comp z (h.differentiable one_ne_zero _) pr.differentiable.differentiableAt,
     pr.fderiv,ContinuousLinearMap.comp_apply]
 
-theorem fields {e b : Plane → ℝ} (he : ContDiff ℝ 1 e) (hb : ContDiff ℝ 1 b)
+theorem fields {e b : XT → ℝ} (he : ContDiff ℝ 1 e) (hb : ContDiff ℝ 1 b)
     (z : X) (ε μ : ℝ) :
     div (E e) z = 0 ∧ div (B b) z = 0 ∧
     (fun i => curl (E e) i z) = ![0,0,dx e (pr z)] ∧
@@ -27,12 +27,30 @@ theorem fields {e b : Plane → ℝ} (he : ContDiff ℝ 1 e) (hb : ContDiff ℝ 
     ((∀ i, curl (E e) i z = -D 3 (B b i) z) ↔ dx e (pr z) = -dt b (pr z)) ∧
     ((∀ i, curl (B b) i z = ε*μ*D 3 (E e i) z) ↔ -dx b (pr z) = ε*μ*dt e (pr z)) := by
   have z0 (i : Fin 4) : D i 0 z = 0 := by simp [D]
-  have n (f : Plane → ℝ) : partialD (0,0) f (pr z) = 0 :=
-    map_zero (fderiv ℝ f (pr z))
-  simp [div,curl,E,B,funext_iff,Fin.forall_fin_succ,z0,spec he,spec hb,pr,Pi.single_apply,
-    dx,dt,partialD]
-#check ContDiffAt.isSymmSndFDerivAt
-#check IsSymmSndFDerivAt
-#check HasFDerivAt.clm_apply
+  simp [div,curl,E,B,funext_iff,Fin.forall_fin_succ,z0,spec he,spec hb]
+  norm_num [pr,Pi.single_apply,dx,dt,partialD,show ((0,0) : XT) = 0 by rfl]
+
+open Filter Topology
+variable {f : XT → ℝ} {z : XT}
+lemma mixed (h : ContDiffAt ℝ 2 f z) (v w : XT) :
+    partialD v (partialD w f) z = partialD w (partialD v f) z := by
+  have d := (h.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
+  have e (u t : XT) : partialD u (partialD t f) z = fderiv ℝ (fderiv ℝ f) z u t := by
+    unfold partialD
+    rw [fderiv_clm_apply d (differentiableAt_const _)]
+    simp
+  rw [e,e]
+  exact (h.isSymmSndFDerivAt (by simp)).eq _ _
+
+lemma scale {g : XT → ℝ} {a : ℝ} (h : ContDiffAt ℝ 2 f z)
+    (eq : ∀ᶠ y in 𝓝 z, g y = a * dt f y) (v : XT) :
+    partialD v g z = a * partialD v (dt f) z := by
+  have d : DifferentiableAt ℝ (dt f) z :=
+    ((h.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)).clm_apply
+      (differentiableAt_const _)
+  have e : g =ᶠ[𝓝 z] fun y => a * dt f y := eq
+  unfold partialD
+  rw [e.fderiv_eq, fderiv_const_mul d]
+  rfl
 end
 end Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Plane

@@ -186,3 +186,42 @@ theorem universal (f : P → G) (hf : Observation f) :
       hs (0,1) (by decide), hs (1,1) (by decide)]
     rfl
 
+
+lemma colour_twice : ∀ u : Colour, u + u = 0 := by decide
+
+/-- The four generators and exponent two, as in the actual text. -/
+theorem four_generators (f : P → G) (hf : Observation f) :
+    Observation colours ∧ (∃! φ : Colour →+ G, ∀ p ∈ board, φ (colours p) = f p) ∧
+    (∀ p ∈ board, f p ∈ AddSubgroup.closure ({f (0,0), f (1,0), f (0,1), f (1,1)} : Set G)) ∧
+    ∀ x ∈ AddSubgroup.closure ({f (0,0), f (1,0), f (0,1), f (1,1)} : Set G), x + x = 0 := by
+  refine ⟨colour_observation, universal f hf, ?_⟩
+  let S : Set G := {f (0,0), f (1,0), f (0,1), f (1,1)}
+  obtain ⟨φ, hφ, _⟩ := universal f hf
+  have he : AddSubgroup.closure S = φ.range := by
+    apply le_antisymm
+    · apply AddSubgroup.closure_le.mpr
+      intro x hx
+      simp only [S, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact ⟨_, hφ (0,0) (by decide)⟩
+      · exact ⟨_, hφ (1,0) (by decide)⟩
+      · exact ⟨_, hφ (0,1) (by decide)⟩
+      · exact ⟨_, hφ (1,1) (by decide)⟩
+    · rintro _ ⟨u, rfl⟩
+      have part (x : G) (hx : x ∈ S) (i : ZMod 2) : bit x i ∈ AddSubgroup.closure S := by
+        unfold bit
+        split
+        · exact zero_mem _
+        · exact AddSubgroup.subset_closure hx
+      rw [from_four, hφ (0,0) (by decide), hφ (1,0) (by decide),
+        hφ (0,1) (by decide), hφ (1,1) (by decide)]
+      unfold combine
+      repeat' apply add_mem
+      all_goals exact part _ (by simp [S]) _
+  change (∀ p ∈ board, f p ∈ AddSubgroup.closure S) ∧
+    ∀ x ∈ AddSubgroup.closure S, x + x = 0
+  rw [he]
+  refine ⟨fun p hp => ⟨_, hφ p hp⟩, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  rw [← map_add, colour_twice, map_zero]
+

@@ -77,7 +77,7 @@ theorem certificate [CompactSpace M] [ConnectedSpace M] (hf : ContMDiff (𝓡 2)
       Module.finrank ℚ (Arche.Lessons.Singular.Chains.HAbs ℚ M i) = -2) :
     4 ≤ Nat.card {p // Nondeg (m := 2) f p 1} := by
   classical
-  haveI : IsManifold (𝓡 2) 1 M := IsManifold.of_le (n := ∞) (by simp)
+  have : IsManifold (𝓡 2) 1 M := IsManifold.of_le (n := ∞) (by simp)
   choose! k hk using hn
   obtain ⟨fin, -, h⟩ := (Handle.certificate hf).2.2 k hk
   let Z (i : ℕ) := {p : M | Crit (𝓡 2) f p ∧ k p = i}
@@ -98,11 +98,11 @@ theorem certificate [CompactSpace M] [ConnectedSpace M] (hf : ContMDiff (𝓡 2)
     exact hq.not_ge (hb (mem_univ q)))
   have e : ∑ i ∈ Finset.range 3, (-1 : ℤ) ^ i * Nat.card (Z i) = -2 :=
     (h ℚ).2.2.trans hχ
-  norm_num [Finset.sum_range_succ] at e
-  haveI : Finite {p // Nondeg (m := 2) f p 1} :=
+  norm_num only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, one_mul, neg_one_mul] at e
+  have : Finite {p // Nondeg (m := 2) f p 1} :=
     (fin.subset (show {p | Nondeg (m := 2) f p 1} ⊆ _ from fun _ hp => hp.1)).to_subtype
   refine le_trans (show 4 ≤ Nat.card (Z 1) by omega) (Nat.card_le_card_of_injective
-    (fun p : Z 1 => ⟨p.val, by rw [← p.property.2]; exact hk _ p.property.1⟩) ?_)
-  exact fun _ _ he => Subtype.ext (congrArg Subtype.val he)
+    (fun p : Z 1 => ⟨p.val, by have hp := hk _ p.property.1; rw [p.property.2] at hp; exact hp⟩) ?_)
+  exact fun _ _ he => Subtype.ext (congrArg (fun u : {p // Nondeg (m := 2) f p 1} => u.val) he)
 
 end Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Saddles

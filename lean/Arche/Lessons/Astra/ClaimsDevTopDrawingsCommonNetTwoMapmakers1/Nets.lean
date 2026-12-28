@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Singular.Cellular
 
 namespace Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Nets
 
@@ -118,7 +118,7 @@ end Drawing
 /-- Apply the common Euler characteristic of top.drawings.smooth-surfaces (b)
 to the two original nets and the net obtained by cutting both at X.
 All three face counts are natural numbers; the Euler identity is over ℤ. -/
-theorem certificate {M E E' : Type*} [Finite E] [Finite E']
+lemma byEuler {M E E' : Type*} [Finite E] [Finite E']
     (A : Drawing M E) (B : Drawing M E') (X : Set M)
     (cross : X = A.lines ∩ B.lines) (fin : X.Finite)
     (a : Disjoint A.corners B.lines) (b : Disjoint B.corners A.lines)
@@ -147,5 +147,47 @@ theorem certificate {M E E' : Type*} [Finite E] [Finite E']
     omega
   rw [corners,edges] at eAB
   exact ⟨corners,edges,by omega⟩
+
+open Arche.Lessons.Cells.Complex (CW)
+open Arche.Lessons.Singular
+
+/-- A net presented as its finite two-dimensional cell decomposition.
+The 0-cells index its corners and the 1-cells index its edges.
+The faces are the 2-cells. -/
+structure Net (M : Type) [TopologicalSpace M] (V E : Type) where
+  cells : CW.{0,0} M
+  fin : ∀ n, Finite (cells.Cell n)
+  dim : ∀ n, 3 ≤ n → IsEmpty (cells.Cell n)
+  vertices : cells.Cell 0 ≃ V
+  edges : cells.Cell 1 ≃ E
+
+noncomputable def euler (M : Type) [TopologicalSpace M] : ℤ :=
+  ∑ n ∈ Finset.range 3, (-1:ℤ)^n * Module.finrank ℚ (Chains.HAbs ℚ M n)
+
+noncomputable def Net.faces {M : Type} [TopologicalSpace M] {V E : Type} (N : Net M V E) :=
+  Nat.card (N.cells.Cell 2)
+
+lemma Net.euler_eq {M : Type} [TopologicalSpace M] {V E : Type} (N : Net M V E) :
+    (Nat.card V : ℤ) - Nat.card E + N.faces = euler M := by
+  let inst := N.fin
+  have h := (Cellular.certificate.2.2.1 ℚ M N.cells 3 N.dim).2
+  change _ = euler M at h
+  rw [Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_zero,
+    Nat.card_congr N.vertices,Nat.card_congr N.edges] at h
+  unfold Net.faces
+  norm_num at h
+  linear_combination h
+
+theorem certificate {M E E' : Type} [TopologicalSpace M] [Finite E] [Finite E']
+    (A : Drawing M E) (B : Drawing M E') (X : Set M)
+    (cross : X = A.lines ∩ B.lines) (fin : X.Finite)
+    (a : Disjoint A.corners B.lines) (b : Disjoint B.corners A.lines)
+    (P : Net M A.corners E) (Q : Net M B.corners E')
+    (R : Net M ↥(A.corners ∪ B.corners ∪ X) ↥(A.splitEdges X ∪ B.splitEdges X)) :
+    (A.corners ∪ B.corners ∪ X).ncard = A.corners.ncard + B.corners.ncard + X.ncard ∧
+    (A.splitEdges X ∪ B.splitEdges X).ncard = Nat.card E + Nat.card E' + 2*X.ncard ∧
+    (R.faces:ℤ) = P.faces + (Q.faces:ℤ) + X.ncard - euler M :=
+  byEuler A B X cross fin a b P.faces Q.faces R.faces (euler M)
+    P.euler_eq Q.euler_eq R.euler_eq
 
 end Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Nets

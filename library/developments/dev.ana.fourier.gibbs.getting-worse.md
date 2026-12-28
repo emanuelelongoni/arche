@@ -106,7 +106,7 @@ The same calculation works at $x = \frac s{2N}$ for each fixed $s > 0$. There th
   The three sums of the first picture, each drawn against $s = 2Nx$. The first tops nearly agree. Farther to the right the sums with few waves fall away.
 
 :::recall guess
-Both. At every fixed point the sum tends to the saw. But the highest value tends to $G \approx 0.5895$, and with a million waves it is still about that. It is taken nearer and nearer to the jump, and every fixed point is passed at some time.
+Both. At every fixed point the sum tends to the saw. But the highest value tends to $G \approx 0.5895$, and with a million waves it is still about that. It is taken nearer and nearer to the jump: for every fixed $x > 0$ the first hill lies at last between $0$ and $x$.
 :::
 
 ::live ana-fourier/jump

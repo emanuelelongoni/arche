@@ -3,7 +3,7 @@
 import { kept, Scrub } from "../kit";
 import { dec } from "../numbers";
 import { Begin, drawn, FLAT, HILL, path, Pull, py, ROUGH, Say, W, type Given } from "./parts";
-import { constant, mean, shares, sum } from "./waves";
+import { constant, mean, shares, sum, value } from "./waves";
 
 const PATTERN: Given = { name: "a fine pattern", h: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1].map((v) => v * 1.2 - 0.6) };
 const own = kept({ h: ROUGH.h, part: 87, n: 6 });
@@ -15,6 +15,16 @@ const small = (e: number) => {
   return (
     <>
       {dec(v / 10 ** p, 1)} · 10<sup>−{-p}</sup>
+    </>
+  );
+};
+/** A large factor, rounded, with the power of 10 beside it. */
+const large = (v: number) => {
+  if (v < 1000) return dec(v, v < 100 ? 2 : 0);
+  const [m, e] = v.toExponential(1).split("e+");
+  return (
+    <>
+      about {m} · 10<sup>{e}</sup>
     </>
   );
 };
@@ -38,7 +48,7 @@ export default function Fading({ show = "on" }: { show?: "on" | "back" }) {
           <clipPath id="wv-ring">
             <rect x={0} y={4} width={W} height={252} />
           </clipPath>
-          {back && <path className="wv-s" clipPath="url(#wv-ring)" d={path((x) => sum(shares(h, 40), x) + error * Math.cos(2 * Math.PI * n * x))} />}
+          {back && <path className="wv-s" clipPath="url(#wv-ring)" d={path((x) => value(h, x) + error * Math.cos(2 * Math.PI * n * x))} />}
         </Pull>
         <Say tall={back ? "13em" : "11em"}>
           <p>
@@ -51,12 +61,12 @@ export default function Fading({ show = "on" }: { show?: "on" | "back" }) {
           {back && (
             <p>
               Suppose you measured the present wave with <Scrub value={n} min={1} max={10} px={16} label="Crests of the wave with the error" on={(v) => own.set({ n: v })} /> {n === 1 ? "crest" : "crests"} wrongly, by 0.001. Going back multiplies this by{" "}
-              {halvings * n * n < 10 ? dec(2 ** (halvings * n * n), 1) : <>2<sup>{dec(halvings * n * n, 0)}</sup></>}. {error > 0.5 ? "The past that you compute has nothing to do with the true one." : error > 0.05 ? "One can see it." : "That does little harm yet."}
+              {large(2 ** (halvings * n * n))}. {error > 0.5 ? "The past that you compute has nothing to do with the true one." : error > 0.05 ? "One can see it." : "That does little harm yet."}
             </p>
           )}
         </Say>
       </div>
-      <p className="lab">Dark: the beginning. Green: now. Dotted: the average.{back ? " Orange: the beginning, computed back from now." : ""}</p>
+      <p className="lab">Dark: the beginning. Green: now. Dotted: the average.{back ? " Orange: the beginning, computed back from now with this one error." : ""}</p>
     </>
   );
 }

@@ -7,10 +7,10 @@ checks: dev.ana.fourier.heat.fine-pattern-gone/checks/
 mathematics: dev.ana.fourier.heat.fine-pattern-gone/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
-A thin metal ring has been warmed. The temperature along it has the form of a wave with one crest. On top of it lies a fine pattern with ten crests, just as high. Now the ring is left alone, and no heat gets in or out. The warm places cool down, and the cold ones grow warmer.
+A thin metal ring has been warmed. The temperature along it has the form of a wave with one crest. On top of it lies a fine pattern with ten crests, just as high. Now the ring is left alone, and no heat gets in or out. The hottest places cool down, and the coldest grow warmer.
 
 After some time the large wave has sunk to one half. How much is left of the fine pattern? One half, too? A tenth?
 
@@ -22,11 +22,11 @@ Why does the fine pattern fade so much faster? And why such a strange number as 
 
 ## One wave at a time
 
-We need a law. Think of a place on the ring and its two neighbours. If the neighbours are warmer on average, the place gets warmer. How much warmer they are on average, one sees from [how strongly the curve of the temperature is bent][^bent]. So let $u(x, t)$ be the temperature at the place $x$ and the time $t$. In suitable units the law is the *heat equation*
+We need a law. Compare a place on the ring with its two neighbours, at a very small distance on both sides. How much warmer these are on average, one sees from [how strongly the curve of the temperature is bent][^bent]. This bend decides how fast the place grows warmer or colder. So let $u(x, t)$ be the temperature at the place $x$ and the time $t$. In suitable units the law is the *heat equation*
 
 $$\frac{\partial u}{\partial t} = \frac{\partial^2u}{\partial x^2} .$$
 
-[^bent]: The mean of $u(x + h)$ and $u(x - h)$, minus $u(x)$, is about $\frac{h^2}2u''(x)$. At a crest $u''$ is negative or $0$, and the crest sinks.
+[^bent]: The mean of $u(x + h)$ and $u(x - h)$, minus $u(x)$, is about $\frac{h^2}2u''(x)$. At a crest $u''$ is negative or $0$, so there the temperature is not rising.
 
 The ring has the length $1$, so $u(x + 1, t) = u(x, t)$.
 
@@ -49,7 +49,7 @@ The equation adds up: if $u$ and $v$ satisfy it, so does $u + v$. So if a functi
 $$u(x, t) = \sum_n\hat f(n)e^{-4\pi^2n^2t}e^{2\pi inx} . \tag{1}$$
 
 [^profiles]: ![profiles]
-  A temperature at three times, and beside it the sizes of the shares for $n = 1, \dots, 10$. The average stays, and the fast waves go first.
+  A temperature at three times, and beside it the sizes of the shares for $n = 1, \dots, 10$. The average stays, and the fast waves go first. Shares of a size below $0.002$ are not drawn.
 
 This is a general plan. [An equation $u' = Au$](/read/dev.ana.operators.exponential.carousel) with a map $A$ is easy on the eigenvectors of $A$. There it is an equation for numbers. Here $A$ is the second derivative, and the waves are eigenvectors.
 
@@ -59,7 +59,7 @@ This is a general plan. [An equation $u' = Au$](/read/dev.ana.operators.exponent
 
 ## Smooth at once
 
-Let $f$ be any continuous function with period $1$. It may have corners everywhere. Is (1) a solution, for $t > 0$?
+Let $f$ be any continuous function with period $1$. It may have no derivative at any point. Is (1) a solution, for $t > 0$?
 
 :::pause
 How large are the terms, if $t > 0$? How many derivatives has $u(\cdot, t)$?
@@ -69,7 +69,7 @@ The shares are bounded: $|\hat f(n)| \le \max|f|$. And $e^{-4\pi^2n^2t}$ falls f
 
 So the ring is smooth *at once*. However rough the temperature was, after a billionth of a second it has derivatives of all orders.
 
-This has a price. Suppose we know the temperature now, and want to know what it was before. Then we must *divide* the shares by these tiny factors. An error of one part in a million million in the tenth wave becomes enormous, if the first wave has sunk to a half: it is multiplied by $2^{100}$. [The past of a warm ring cannot be computed in practice.][^past]
+This has a price. Suppose we know the temperature now, and want to know what it was before. Then we must *divide* the shares by these tiny factors. If we knew the present exactly, this would give the past. But let the height of the tenth wave be wrong by only $10^{-12}$ degrees. If the first wave has sunk to a half, this error is multiplied by $2^{100}$, and the result is wrong by more than $10^{18}$ degrees. [From a measurement one cannot compute the past of a warm ring.][^past]
 
 ::live ana-fourier/fading show=back
 
@@ -85,7 +85,7 @@ Find two mistakes.
 First, the series $\sum\hat f(n)e_n(x)$ need not converge, for a function $f$ that is only continuous. We know only that the *averages* of its partial sums tend to $f$. Secondly, even if it does, one may not simply take the limit in each term. The bound that made everything converge was $e^{-4\pi^2n^2t}$, and this bound is lost when $t$ tends to $0$.
 :::
 
-The waves do not help here. We need another idea, and it comes from physics. The hottest place of a ring that is left alone cannot become still hotter. For at a crest the curve is bent downwards.
+The waves do not help here. We need another idea, and it comes from physics. The hottest place of a ring that is left alone cannot become still hotter. For at a crest the curve is never bent upwards.
 
 :::write maximum proof | The highest temperature never rises
 Let $w$ be real and continuous for all $x$ and all $t \ge 0$, with period $1$ in $x$, and let it satisfy the heat equation for $t > 0$. Let $M$ be the largest value of $w(x, 0)$. We want to show that $w(x, t) \le M$ for all $x$ and $t$.
@@ -103,9 +103,9 @@ If the largest value is taken at a time $s > 0$, then shortly before it the valu
 
 With $-w$ in place of $w$ one sees that the lowest temperature never falls. So $|w|$ never grows beyond its largest value at the beginning.
 
-Now the way back to $t = 0$ is open. Let $g$ be a [finite sum of waves that is uniformly close to $f$](/read/dev.ana.fourier.unique.invisible-to-powers), say $|f - g| \le \varepsilon$. For a finite sum there is no problem with limits: its solution $u_g$ is continuous down to $t = 0$. And the solutions stay close, too, $|u - u_g| \le \varepsilon$ [for all times][^close]. So $u$ is a uniform limit of functions that are continuous down to $t = 0$. Hence it is continuous there itself.
+Now the way back to $t = 0$ is open. Let $f$ be real, and let $g$ be a real [finite sum of waves that is uniformly close to $f$](/read/dev.ana.fourier.unique.invisible-to-powers), say $|f - g| \le \varepsilon$. For a finite sum there is no problem with limits: its solution $u_g$ is continuous down to $t = 0$. And the solutions stay close, too, $|u - u_g| \le \varepsilon$ [for all times][^close]. So $u$ is a uniform limit of functions that are continuous down to $t = 0$. Hence it is continuous there itself.
 
-[^close]: For two finite sums this is the principle just shown. For $f$ itself take finite sums $g_N$ that tend to $f$ uniformly, such as the averages of the partial sums. For $t > 0$ their solutions tend to $u$, and the bound passes to the limit.
+[^close]: For two real finite sums this is the principle just shown. For $f$ itself take real finite sums $g_N$ that tend to $f$ uniformly, such as the averages of the partial sums. Every share of $g_N - f$ is at most $\max|g_N - f|$ in size. So for a fixed $t > 0$ the solutions for $g_N$ and for $f$ differ by at most $\max|g_N - f| \cdot \sum_ne^{-4\pi^2n^2t}$, and this tends to $0$. So the bound passes to the limit.
 
 This is a pattern that occurs again and again. *Prove a bound that is good for all functions at once. Prove the claim for easy functions. Then approximate.*
 
@@ -150,13 +150,13 @@ $$\begin{aligned}u(re^{2\pi ix}) &= \int_0^1P_r(x - t)f(t)\,dt,\\P_r(t) &= \sum_
 :::write weight proof | The weight of a point
 1. Show that $P_r(t) = \dfrac{1 - r^2}{|1 - re^{2\pi it}|^2}$.
 2. Show that this is a true average: the weight is positive and has the total $1$.
-3. What happens to the weight if $r$ tends to $1$? What does this say about $u$ near the edge?
+3. What happens to the weight if $r$ tends to $1$? What does this say about $u$ near the edge, if $f$ is continuous?
 +++ hint
 Let $q = re^{2\pi it}$. There are two geometric series, one in $q$ and one in $\bar q$.
 +++
 1. With $q = re^{2\pi it}$ the sum is $\frac1{1 - q} + \frac{\bar q}{1 - \bar q}$. Over the common denominator the numerator is $1 - \bar q + \bar q - q\bar q = 1 - |q|^2 = 1 - r^2$.
 2. The numerator and the denominator are positive for $r < 1$. In the integral of $\sum r^{|n|}e_n$ over a round only the term with $n = 0$ is left, and this is $1$.
-3. [The weight crowds at $t = 0$][^poisson]: for $t$ away from the whole numbers the denominator does not tend to $0$, and the numerator does. So, as for the averages of the partial sums, $u(re^{2\pi ix})$ tends to $f(x)$ for $r \to 1$, uniformly in $x$.
+3. [The weight crowds at $t = 0$][^poisson]: for $t$ away from the whole numbers the denominator does not tend to $0$, and the numerator does. So, if $f$ is continuous, $u(re^{2\pi ix})$ tends to $f(x)$, as for the averages of the partial sums, for $r \to 1$, uniformly in $x$.
 :::
 
 [^poisson]: ![poisson]
@@ -184,7 +184,7 @@ So for the edge there was no trouble like that at $t = 0$, because the weight ca
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A linear equation that treats all places alike treats each wave by itself. So solve it for one wave, and add up.
-- Under the heat equation the wave with $n$ crests fades like $e^{-4\pi^2n^2t}$. So a ring is smooth at once, and its past is lost.
+- Under the heat equation the wave with $n$ crests fades like $e^{-4\pi^2n^2t}$. So a ring is smooth at once, and the smallest error of a measurement hides its past.
 - The limit $t \to 0$ needs another tool: the highest temperature never rises.
 - Prove a bound for all functions, the claim for easy ones, and then approximate.
 - From the values on a circle one gets a harmonic function inside, as an average with a positive weight.

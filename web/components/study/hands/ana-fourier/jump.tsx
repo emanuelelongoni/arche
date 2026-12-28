@@ -33,7 +33,7 @@ export default function Jump({ show = "sums" }: { show?: "sums" | "averages" }) 
           <path className="wv-old" d={`M${X(0)} ${Y(0.5)}L${X(0.25)} ${Y(0.25)}`} />
           <path className="wv-s" d={line((u) => sawSum(N, u, averages), X, 0.25)} />
           <path className="guide" d={`M${X(x)} 236V${Y(at)}`} />
-          <Grip svg={svg} x={X(x)} y={Y(at)} now={x} min={0} max={0.25} says={dec(x, 3)} kind="b" label="The point x" move={(p) => put((p - 14) / 1728)} nudge={(d) => put(x + d / 200)} />
+          <Grip svg={svg} x={X(x)} y={Y(at)} now={x} min={0.005} max={0.25} says={dec(x, 3)} kind="b" label="The point x" move={(p) => put((p - 14) / 1728)} nudge={(d) => put(x + d / 200)} />
           <text x={X(0.125)} y={256}>
             0 ≤ x ≤ 0.25
           </text>
@@ -43,7 +43,7 @@ export default function Jump({ show = "sums" }: { show?: "sums" | "averages" }) 
           <path className="wv-edge" d={`M14 ${Y(0.5)}H${W - 14}`} />
           <path className="wv-s" d={line((s) => sawSum(N, s / (2 * N), averages), S, Math.min(5, N))} />
           <text x={S(2.5)} y={256}>
-            the same against 2Nx, from 0 to 5
+            2Nx from 0 to 5{N < 5 && `, the curve only to 2Nx = ${N}, where x = 1/2`}
           </text>
         </svg>
       </div>
@@ -51,7 +51,7 @@ export default function Jump({ show = "sums" }: { show?: "sums" | "averages" }) 
         <p className="big">{averages ? (N === 1 ? "The average is 0 everywhere, as S₀ is." : `The highest value is ${dec(height, 3)}. It cannot come above 0.5.`) : `The highest value is ${dec(height, 3)}, at the place ${dec(top, 4)}.`}</p>
         <p>
           At your point <i>x</i> = {dec(x, 3)} the {averages ? "average" : "sum"} is {dec(at, 3)}, and the saw is {dec(saw(x), 3)}.{" "}
-          {averages ? "The hill beside the jump is gone. For it the jump is less steep." : top > x * 1.02 ? "The top of the hill has not passed your point yet. Let N grow." : top < x * 0.98 ? "The top of the hill has already passed your point, on its way to the jump." : "The top of the hill is just there."}
+          {averages ? "At the jump it climbs less steeply than the partial sum does." : top > x * 1.02 ? "The top of the hill has not passed your point yet. Let N grow." : top < x * 0.98 ? "The top of the hill has already passed your point, on its way to the jump." : "The top of the hill is just there."}
         </p>
       </Say>
     </>

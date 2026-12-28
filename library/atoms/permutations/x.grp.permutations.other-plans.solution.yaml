@@ -3,8 +3,8 @@ kind: solution
 cluster: permutations
 status: draft
 title: Cycles of another permutation
-gist: With other first boxes the people walk along the cycles of a composite permutation, which is as random as the first
-  one.
+gist: With other first boxes the people walk along the cycles of a composite permutation, which is as random as
+  the first one.
 body: |-
   *Answer*
 
@@ -41,10 +41,18 @@ parts:
 steps:
 - id: s1
   title: One box each
-  output: The greatest chance for $m=1$ is $1/n!$, reached without chance exactly if everybody opens one box and all these boxes are different.
+  output: The greatest chance for $m=1$ is $1/n!$, reached without chance exactly if everybody opens one box and
+    all these boxes are different.
 - id: s2
   title: All boxes but one
   output: The greatest chance for $m=n-1$ is $1-1/n$.
 - id: s3
   title: Other first boxes
   output: The plan with $\pi$ wins exactly if $s\circ\pi$ has no cycle longer than $m$.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsBoxesAndNails3/Other.lean
+  declaration: Arche.Lessons.Astra.PermutationsBoxesAndNails3.Other.solution
+  scope: All three parts for every n at least two. Classifies optimal deterministic one-box plans including possible
+    abstention, identifies the inverse winning placement and gives both extreme maxima. The relabeled search has
+    the stated first return and wins exactly on short cycles of the composite. It attains the best chance at every
+    budget, including against randomized adaptive competitors independent of the placement.

@@ -1255,6 +1255,7 @@ import Arche.Lessons.Astra.PermutationsAlternatingGroup1.Spare
 import Arche.Lessons.Astra.PermutationsBoxesAndNails1.Best
 import Arche.Lessons.Astra.PermutationsBoxesAndNails1.Count
 import Arche.Lessons.Astra.PermutationsBoxesAndNails2.Witness
+import Arche.Lessons.Astra.PermutationsBoxesAndNails3.Other
 import Arche.Lessons.Astra.PermutationsCayley1.Translation
 import Arche.Lessons.Astra.PermutationsClassSplitting1.Inverse
 import Arche.Lessons.Astra.PermutationsClassSplitting1.Split

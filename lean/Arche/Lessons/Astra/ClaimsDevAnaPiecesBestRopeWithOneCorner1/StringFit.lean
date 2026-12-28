@@ -21,8 +21,8 @@ lemma area {a p b : ℝ} (h : a < p) (k : p < b) : load a p b = (b-a)/2 := by
   have ha := sub_ne_zero.mpr h.ne'
   have hb := sub_ne_zero.mpr k.ne'
   unfold load
-  rw [integral_div,integral_div,integral_sub (by fun_prop) (by fun_prop),
-    integral_sub (by fun_prop) (by fun_prop)]
+  rw [integral_div,integral_div,integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _),
+    integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _)]
   simp [integral_id]
   field_simp
   ring

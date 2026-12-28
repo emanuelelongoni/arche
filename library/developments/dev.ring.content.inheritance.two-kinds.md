@@ -73,7 +73,7 @@ A polynomial of positive degree with integer coefficients is irreducible in $\ma
 So there are two kinds of irreducible elements: up to sign they are the prime numbers, and the primitive polynomials of positive degree that cannot be split over the rational numbers. [One can draw them][^lines].
 
 [^lines]: ![lines]
-  Each vertical line is a prime number $p$, and the points on it are the remainders modulo $p$. Each curve is a polynomial. The remainder $0$ is at the bottom. The curve meets the line $p$ at its zeros modulo $p$, if there are any. Only the points on the lines count: between them a curve has no meaning. The line $2$ and the curve $X$ meet, though they have no common factor.
+  Each vertical line is a prime number $p$, and the points on it are the remainders modulo $p$. Each curve is a polynomial. The remainder $0$ is at the bottom. The curve meets the line $p$ at its zeros modulo $p$, if there are any. Only the points on the lines count: between them a curve has no meaning. The line $2$ and the curve $X$ meet, though they have no common factor except $1$ and $-1$.
 
 Our example $6X^2 + 30X + 36$ consists of the lines $2$ and $3$ and the curves $X + 2$ and $X + 3$.
 

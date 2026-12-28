@@ -154,7 +154,7 @@ Let $R$ be a ring, commutative or not, in which $2$ has an inverse. Then $x \map
 
 *The clock with fifteen hours.* Here $\tfrac12$ is $8$, as $2 \cdot 8 = 16$. The square roots of one are $1, 4, 11, 14$, and $x \mapsto 8(1 + x)$ sends them to $1, 10, 6, 0$. Indeed $10 \cdot 10 = 100$ leaves the remainder $10$, and $6 \cdot 6 = 36$ leaves $6$. Why are there four? An hour of this clock is as good as [a pair of remainders][^pairs], one on division by $3$ and one on division by $5$. Its square is $1$ if and only if both remainders have the square $1$. As $3$ and $5$ are primes, [the clocks with $3$ and with $5$ hours are fields](/atom/ring.residues.prime-field), so each remainder is $1$ or $-1$. [A square root of one is a pair of signs][^signs].
 
-[^pairs]: Because $3$ and $5$ have no common factor. [Which pairs of remainders occur?](/read/dev.ring.crt.pair.which-remainders-occur)
+[^pairs]: Because $3$ and $5$ have no common factor greater than $1$. [Which pairs of remainders occur?](/read/dev.ring.crt.pair.which-remainders-occur)
 
 [^signs]: ![signs]
   The numbers $0$ to $14$, placed by their remainders on division by $3$ and by $5$. The four square roots of one are filled.
@@ -177,7 +177,7 @@ How many hours have the square one on the clocks with $27$, with $33$ and with $
 +++
 On the clock with $27$ hours there are two, $1$ and $26$, although $27$ is not a prime. For $27$ divides $(x - 1)(x + 1)$. The two factors differ by $2$, so not both are divisible by $3$, and $27$ divides one of them.
 
-On the clock with $33$ hours there are four, one for each pair of signs at $3$ and $11$. On the clock with $24$ hours there are eight: four remainders on division by $8$, and two on division by $3$, and all pairs occur, since $8$ and $3$ have no common factor.
+On the clock with $33$ hours there are four, one for each pair of signs at $3$ and $11$. On the clock with $24$ hours there are eight: four remainders on division by $8$, and two on division by $3$, and all pairs occur, since $8$ and $3$ have no common factor greater than $1$.
 
 In general, one can show that more than two hours have the square one unless $n$ is $1$, $2$, $4$, a power of an odd prime, or twice such a power.
 :::

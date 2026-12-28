@@ -54,7 +54,7 @@ First let $n = q$ be a prime number. Suppose that $X^q - a$ has a factor $g$ of 
 In some larger field $X^q - a$ is a product of linear factors, and each root $\alpha$ satisfies $\alpha^q = a$.
 
 :::pause
-Let $c$ be the product of the $d$ roots of $g$, each as often as it occurs in $g$. Why is $c$ in $K$? What is $c^q$? Now use that $d$ and $q$ have no common factor.
+Let $c$ be the product of the $d$ roots of $g$, each as often as it occurs in $g$. Why is $c$ in $K$? What is $c^q$? Now use that $d$ and $q$ have no common factor greater than $1$.
 +++
 Up to the sign, $c$ is the constant term of $g$. So it is in $K$. As each root has the $q$th power $a$, we get $c^q = a^d$.
 

@@ -43,7 +43,7 @@ private theorem strips {K : Type} [TopologicalSpace K] [CompactSpace K]
     exists_monotone_Icc_subset_open_cover_unitInterval (c := U) opened covers
   have step (i : ℕ) : Fills (f '' (Icc 0 (s i) ×ˢ (univ : Set K)))ᶜ z := by
     induction i with
-    | zero => rw [s0,Icc_self,fibre]; exact localFill 0
+    | zero => rw [s0,Icc_self,fibre]; exact ⟨_,ha 0,da 0⟩
     | succ i ih =>
       have h : s i ≤ s (i+1) := mono (Nat.le_succ _)
       rw [← Icc_union_Icc_eq_Icc (show (0:I) ≤ s i from bot_le) h, union_prod, image_union]
@@ -86,3 +86,74 @@ private lemma high (p : Space3) {z : Chain R Space3 4} (hz : z ∈ region R {p}�
   obtain ⟨a,ha,q,hq,e⟩ := mem_B.mp ((cls_zero _).mp zero)
   rw [mem_none.mp hq, add_zero] at e
   exact ⟨a,ha,e⟩
+
+/-- The degree at one endpoint tests whether a skin fills off the whole arc. -/
+theorem skin (f : C(I,Space3)) (hi : Function.Injective f) {z : Chain R Space3 3}
+    (hz : z ∈ region R (range f)ᶜ 3) (hc : bd R Space3 2 z = 0)
+    (h : Fills {f 0}ᶜ z) : Fills (range f)ᶜ z := by
+  have avoid (t : I) : z ∈ region R {f t}ᶜ 3 :=
+    within_mono (compl_subset_compl.mpr (singleton_subset_iff.mpr (mem_range_self t))) _ hz
+  have each (t : I) : Fills {f t}ᶜ z := by
+    let γ : C(I,I) := ⟨fun u => u * t, by fun_prop⟩
+    let g : C(I,Space3) := f.comp γ
+    have hg : z ∈ region R (range g)ᶜ 3 := within_mono (compl_subset_compl.mpr
+      (show range g ⊆ range f by rintro _ ⟨u,rfl⟩; exact ⟨γ u,rfl⟩)) _ hz
+    have e := Degree.along g hg hc
+    rw [show g 0 = f 0 from congrArg f (zero_mul t), show g 1 = f t from congrArg f (one_mul t)] at e
+    exact (Degree.deg_zero _ (avoid t) hc).mp
+      (e.symm.trans ((Degree.deg_zero _ (avoid 0) hc).mpr h))
+  let G : C(I × Unit,Space3) := ⟨fun x => f x.1, by fun_prop⟩
+  have inj : Function.Injective G := fun _ _ e => Prod.ext (hi e) (Subsingleton.elim _ _)
+  have eg : range G = range f := by
+    ext x
+    exact ⟨by rintro ⟨u,rfl⟩; exact ⟨u.1,rfl⟩,by rintro ⟨u,rfl⟩; exact ⟨(u,()),rfl⟩⟩
+  have fibre (t : I) : range (fun y => G (t,y)) = {f t} := by
+    change range (fun _ : Unit => f t) = {f t}
+    exact Set.range_const
+  rw [← eg]
+  refine strips G inj (fun t => by rw [fibre]; exact each t) ?_
+  rintro A B ha hb t e ⟨a,ha',da⟩ ⟨b,hb',db⟩
+  rw [fibre] at e
+  rw [compl_union]
+  apply glue ha.isClosed.isOpen_compl hb.isClosed.isOpen_compl ha' hb' da
+  rw [← compl_inter, e]
+  apply high
+  · rw [← e]
+    exact Submodule.sub_mem _ (within_mono (compl_subset_compl.mpr inter_subset_left) _ ha')
+      (within_mono (compl_subset_compl.mpr inter_subset_right) _ hb')
+  · rw [map_sub,da,db,sub_self]
+
+theorem joinArc {A B : Set Space3} (ha : IsCompact A) (hb : IsCompact B)
+    (f : C(I,Space3)) (hi : Function.Injective f) (e : A ∩ B = range f)
+    {z : Chain R Space3 2} (fa : Fills Aᶜ z) (fb : Fills Bᶜ z) : Fills (A ∪ B)ᶜ z := by
+  obtain ⟨a,ha',da⟩ := fa
+  obtain ⟨b,hb',db⟩ := fb
+  have h : a-b ∈ region R (range f)ᶜ 3 := by
+    rw [← e]
+    exact Submodule.sub_mem _ (within_mono (compl_subset_compl.mpr inter_subset_left) _ ha')
+      (within_mono (compl_subset_compl.mpr inter_subset_right) _ hb')
+  have hp : a-b ∈ region R {f 0}ᶜ 3 :=
+    within_mono (compl_subset_compl.mpr (singleton_subset_iff.mpr (mem_range_self 0))) _ h
+  obtain ⟨w,hw,dw,hf⟩ := Point.move (f 0) hb.isBounded hp (by rw [map_sub,da,db,sub_self])
+  rw [compl_union]
+  apply glue ha.isClosed.isOpen_compl hb.isClosed.isOpen_compl ha'
+    (Submodule.add_mem (region R Bᶜ 3) hb' hw) da
+  rw [← compl_inter,e,← sub_sub]
+  have sub : range f ⊆ B := by rw [← e]; exact inter_subset_right
+  exact skin f hi (Submodule.sub_mem _ h (within_mono (compl_subset_compl.mpr sub) _ hw))
+    (by rw [map_sub,map_sub,da,db,dw,sub_self,sub_zero]) hf
+
+theorem outside (f : C(I × I,Space3)) (hi : Function.Injective f)
+    {z : Chain R Space3 2} (hz : z ∈ region R (range f)ᶜ 2)
+    (hc : bd R Space3 1 z = 0) : Fills (range f)ᶜ z := by
+  let arc (t : I) : C(I,Space3) := ⟨fun y => f (t,y), by fun_prop⟩
+  have inject (t : I) : Function.Injective (arc t) := fun _ _ e => congrArg Prod.snd (hi e)
+  refine strips f hi (fun t => Arc.outside (arc t) (inject t) ?_ hc)
+    (fun _ _ ha hb t e => joinArc ha hb (arc t) (inject t) e)
+  have sub : range (arc t) ⊆ range f := by
+    rintro _ ⟨x,rfl⟩
+    exact ⟨(t,x),rfl⟩
+  exact within_mono (compl_subset_compl.mpr sub) _ hz
+
+end
+end Arche.Lessons.Astra.ClaimsHomology1.Disc

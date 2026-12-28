@@ -15,7 +15,13 @@ structure Strip where
     (x.1 = 0 ∧ y.1 = 0 ∧ x.2 = unitInterval.symm y.2) ∨
     (x.1 = 1 ∧ y.1 = 1 ∧ x.2 = y.2)
 
-namespace Strip
+end
+end Arche.Lessons.Astra.ClaimsHomology1
+
+namespace Arche.Lessons.Astra.ClaimsHomology1.Strip
+
+open Set unitInterval Shared
+noncomputable section
 variable (S : Strip)
 
 def p := S.f (0,0)
@@ -196,6 +202,5 @@ theorem mirror (h0 : ∀ x ∈ S.C, x 2 = 0) (hpos : ∀ x ∈ S.M \ S.C, 0 < x 
     refine ⟨S.boundary hx,S.reflected.boundary ?_⟩
     simpa only [C,ea,eb] using hx
 
-end Strip
 end
-end Arche.Lessons.Astra.ClaimsHomology1
+end Arche.Lessons.Astra.ClaimsHomology1.Strip

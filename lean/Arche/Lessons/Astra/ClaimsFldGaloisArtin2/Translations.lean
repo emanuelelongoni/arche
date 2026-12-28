@@ -7,7 +7,7 @@ namespace Arche.Lessons.Astra.ClaimsFldGaloisArtin2.Translations
 noncomputable section
 
 open RatFunc (X C)
-open IntermediateField
+open IntermediateField algebraAdjoinAdjoin
 
 abbrev Aut (K : Type*) [Field K] := RatFunc K ≃ₐ[K] RatFunc K
 
@@ -28,7 +28,7 @@ private theorem infinite_degree (K : Type*) [Field K] : ¬ FiniteDimensional K (
 
 private theorem periodic [CharZero K] (σ : Aut K) (hσ : σ X = X + 1)
     (f : RatFunc K) (hf : σ f = f) : ∃ c, f = C c := by
-  have powX (n : ℕ) : (σ ^ n) X = X + n := by
+  have powX (n : ℕ) : (σ ^ n) X = X + (n : RatFunc K) := by
     induction n with
     | zero => simp
     | succ n ih => rw [pow_succ, AlgEquiv.mul_apply, hσ, map_add, map_one, ih]; push_cast; ring
@@ -38,14 +38,16 @@ private theorem periodic [CharZero K] (σ : Aut K) (hσ : σ X = X + 1)
     | succ n ih => rw [pow_succ, AlgEquiv.mul_apply, hf, ih]
   have hinj : Function.Injective (fun n : ℕ => (σ ^ n) X) := by
     intro m n h
-    simpa [powX] using h
+    dsimp only at h
+    rw [powX, powX] at h
+    exact Nat.cast_injective (add_left_cancel h)
   apply f.minpolyX_eq_zero_iff.mp
   apply Polynomial.map_injective (algebraMap K⟮f⟯ (RatFunc K)) (RingHom.injective _)
   rw [Polynomial.map_zero, RatFunc.minpolyX_map]
   apply Polynomial.eq_zero_of_infinite_isRoot
   apply (Set.infinite_range_of_injective hinj).mono
   rintro _ ⟨n, rfl⟩
-  simp only [Set.mem_setOf_eq, Polynomial.IsRoot, RatFunc.minpolyX, Polynomial.eval_sub,
+  simp only [Set.mem_ofPred_eq, Polynomial.IsRoot, RatFunc.minpolyX, Polynomial.eval_sub,
     Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_map_algebraMap,
     Polynomial.aeval_algHom_apply, RatFunc.aeval_X_left_eq_algebraMap]
   change (σ ^ n) _ - f * (σ ^ n) _ = 0

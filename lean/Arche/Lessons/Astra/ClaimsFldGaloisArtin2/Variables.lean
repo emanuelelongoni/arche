@@ -45,3 +45,45 @@ theorem every_group (G : Type*) [Group G] [Finite G] :
     refine (mem_fixedField_iff J z).mpr fun j hj => ?_
     exact (he ⟨j, hj⟩ z).symm.trans (hz _)
 
+
+/-- The order-p power map here need not be the *prime* Frobenius.
+The cardinality itself forces p to be a power of the characteristic. -/
+theorem finite_field (p n : ℕ) (hn : 1 ≤ n) (E : Type*) [Field E] [Finite E]
+    (hc : Nat.card E = p ^ n) :
+    ∃ σ : Gal(E/(⊥ : Subfield E)), (∀ x, σ x = x ^ p) ∧
+      (∀ τ, τ ∈ Subgroup.zpowers σ ↔ ∃ k : ℕ, σ ^ k = τ) ∧
+      Nat.card (Subgroup.zpowers σ) = n ∧
+      Nat.card (fixedField (Subgroup.zpowers σ)) = p ∧
+      finrank (fixedField (Subgroup.zpowers σ)) E = n := by
+  classical
+  letI := Fintype.ofFinite E
+  let K := (⊥ : Subfield E)
+  letI := Fintype.ofFinite K
+  obtain ⟨q, hchar, m, hq, hm⟩ := FiniteField.card' E
+  have : Fact q.Prime := ⟨hq⟩
+  have hk : Fintype.card K = q := Subfield.fintypeCard_bot E q
+  rw [Nat.card_eq_fintype_card] at hc
+  obtain ⟨d, rfl⟩ := Nat.exists_base_eq_prime_pow_of_prime_pow_eq_base_pow hq
+    (by omega : n ≠ 0) (hm.symm.trans hc)
+  have hdim : finrank K E = d * n := by
+    apply Nat.pow_right_injective hq.two_le
+    rw [← pow_mul, ← hk, ← Module.card_eq_pow_finrank, hk, hc]
+  have hd : 0 < d := Nat.pos_of_mul_pos_right (hdim ▸ Module.finrank_pos (R := K) (M := E))
+  let φ := FiniteField.frobeniusAlgEquivOfAlgebraic K E
+  have ho : orderOf φ = d * n :=
+    (FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic K E).trans hdim
+  have hgroup : Nat.card (Subgroup.zpowers (φ ^ d)) = n := by
+    rw [Nat.card_zpowers, orderOf_pow_of_dvd hd.ne' (by rw [ho]; exact dvd_mul_right _ _),
+      ho, Nat.mul_div_cancel_left _ hd]
+  have hdegree := (finrank_fixedField_eq_card _).trans hgroup
+  refine ⟨φ ^ d, ?_, ?_, hgroup, ?_, hdegree⟩
+  · intro x
+    rw [AlgEquiv.coe_pow, FiniteField.coe_frobeniusAlgEquivOfAlgebraic_iterate, hk]
+  · intro τ
+    exact mem_powers_iff_mem_zpowers.symm.trans (Submonoid.mem_powers_iff _ _)
+  · apply Nat.pow_left_injective (by omega : n ≠ 0)
+    have h := Module.natCard_eq_pow_finrank
+      (K := fixedField (Subgroup.zpowers (φ ^ d))) (V := E)
+    rw [hdegree, Nat.card_eq_fintype_card (α := E), hc] at h
+    exact h.symm
+

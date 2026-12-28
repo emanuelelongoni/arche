@@ -1,0 +1,68 @@
+id: ana.sphere.axis.proof
+kind: proof
+cluster: ana-sphere
+status: draft
+title: Compare coefficients
+gist: A polynomial that is unchanged around the axis contains only the height and the distance from the axis, and
+  the Laplace operator fixes one coefficient after the other.
+body: |-
+  *The idea*
+
+  A pattern that is unchanged around the axis depends only on the height and on the distance from the axis. So it has few coefficients, and $\Delta q=0$ connects each of them with the next one.
+
+  *The argument*
+
+  *Step 1.* A polynomial $q\in\mathcal P_l$ is unchanged by all turns about the $z$-axis if and only if $q=\sum_ja_jz^{l-2j}(x^2+y^2)^j$ with complex numbers $a_j$, $0\le j\le l/2$. Let $w=x+iy$ and $\overline w=x-iy$. The products $w^a\overline w^bz^c$ with $a+b+c=l$ are a basis of $\mathcal P_l$. A turn by the angle $\varphi$ multiplies $w^a\overline w^bz^c$ by $e^{i(a-b)\varphi}$ or by the inverse of this number, depending on the direction in which $\varphi$ is counted. So $q$ is unchanged by all of them exactly if only products with $a=b$ occur, and $w\overline w=x^2+y^2$.
+
+  *Step 2.* Such a polynomial satisfies $\Delta q=0$ if and only if $4(j+1)^2a_{j+1}=-(l-2j)(l-2j-1)\,a_j$ for all $j\ge0$ with $2j+2\le l$. With $s=x^2+y^2$ we have $(\partial_x^2+\partial_y^2)s^j=4j^2s^{j-1}$, and so
+  $$\Delta(z^ks^j)=k(k-1)z^{k-2}s^j+4j^2z^ks^{j-1}.$$
+  In $\Delta q$ the product $z^{l-2j-2}s^j$ has the coefficient $(l-2j)(l-2j-1)a_j+4(j+1)^2a_{j+1}$.
+
+  *Step 3.* Parts (a) and (b) hold. The recursion determines all coefficients from $a_0$, and $a_0$ can be chosen freely. At $N$ only the term with $j=0$ is not $0$, so $a_0=q(N)$.
+
+  *Step 4.* Part (c) holds. On the equator $z=0$ and $x^2+y^2=1$, so only a term without $z$ remains. For odd $l$ there is none. For $l=2m$ it is $a_m$, and
+  $$a_m=\prod_{j=0}^{m-1}\frac{-(2m-2j)(2m-2j-1)}{4(j+1)^2}=(-1)^m\frac{(2m)!}{4^m\,m!^2}.$$
+  $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.sphere.axis
+requires:
+- atom: ana.sphere.pattern
+  capability: apply
+  reason: Write the condition that the polynomial is harmonic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A polynomial $q\in\mathcal P_l$ is unchanged by all turns about the $z$-axis if and only if $q=\sum_ja_jz^{l-2j}(x^2+y^2)^j$
+    with complex numbers $a_j$, $0\le j\le l/2$.
+  title: Only two quantities remain
+- id: s2
+  output: Such a polynomial satisfies $\Delta q=0$ if and only if $4(j+1)^2a_{j+1}=-(l-2j)(l-2j-1)\,a_j$ for all
+    $j\ge0$ with $2j+2\le l$.
+  title: The recursion
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: One pattern
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The value on the equator
+  after:
+  - s2
+hypotheses:
+- hypothesis: $q$ is unchanged by all turns about the axis
+  used_in:
+  - s1
+- hypothesis: $\Delta q=0$
+  used_in:
+  - s2

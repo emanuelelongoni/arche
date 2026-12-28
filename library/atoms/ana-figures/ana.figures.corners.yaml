@@ -1,0 +1,25 @@
+id: ana.figures.corners
+kind: statement
+cluster: ana-figures
+status: draft
+title: One equation for the four corners
+gist: If the alternating sum over the corners of every turned and shifted copy of one parallelogram is zero, the
+  function is a polynomial.
+body: |-
+  Let $p$ and $q$ be complex numbers that are not $0$. Let $f:\mathbb C\to\mathbb C$ be continuous, and suppose that
+  $$f(z+pu+qu)-f(z+pu)-f(z+qu)+f(z)=0$$
+  for all $z\in\mathbb C$ and all $u\in\mathbb C$ with $|u|=1$. Then $f(x+iy)$ is a polynomial in $x$ and $y$ of degree at most $6$.
+
+  If $\frac pq$ is not real, the four points are the corners of a parallelogram, and $u$ turns it.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know derivatives in a direction.
+relations:
+- relation: illuminates
+  target: ana.figures.triangle
+  reason: This equation follows from the averages over a parallelogram.

@@ -1,0 +1,47 @@
+id: ana.figures.false-disc.witness
+kind: witness
+cluster: ana-figures
+status: draft
+title: A wave whose length fits the disc
+gist: For some length of the wave the crests and the troughs under a disc always balance.
+body: |-
+  For $\kappa\ge0$ let $m(\kappa)$ be the integral of $\cos\kappa x$ over the disc $x^2+y^2\le1$. We find $\kappa>0$ with $m(\kappa)=0$, and take $f(x+iy)=\cos\kappa x$.
+
+  *All discs give zero*
+
+  The integral of $f$ over the disc with centre $a+ib$ is the integral of $\cos\kappa(x+a)=\cos\kappa a\cos\kappa x-\sin\kappa a\sin\kappa x$ over the disc with centre $0$. The part with $\sin\kappa x$ is $0$, because $x$ and $-x$ cancel. So the integral is $\cos(\kappa a)\,m(\kappa)=0$.
+
+  *There is such a number*
+
+  The function $m$ is continuous, and $m(0)=\pi>0$. We show that $m(\kappa)<0$ for $\kappa=\frac{3\pi}2$. Let $w(s)=\sqrt{1-s^2}$. The chord at $x=s$ has the length $2w(s)$, so $m(\kappa)=4\int_0^1\cos(\kappa s)\,w(s)\,ds$. The cosine is positive for $s<\frac13$ and negative for $\frac13<s<1$. As $w\le1$,
+  $$\int_0^{1/3}\cos(\kappa s)\,w(s)\,ds\le\int_0^{1/3}\cos(\kappa s)\,ds=\frac1\kappa.$$
+  For the other part write $s=\frac23\pm t$ with $0\le t\le\frac13$. There $\cos\kappa s=-\cos\kappa t$. So
+  $$-\int_{1/3}^1\cos(\kappa s)\,w(s)\,ds=\int_0^{1/3}\cos(\kappa t)\,W(t)\,dt,\qquad W(t)=w\bigl(\tfrac23+t\bigr)+w\bigl(\tfrac23-t\bigr).$$
+  The function $W$ is concave, since $w$ is. Moreover $W(0)=\frac{2\sqrt5}3>1.49$ and $W(\frac13)=\frac{\sqrt8}3>0.94$. So $W(t)\ge1.49-1.65\,t$. With $\int_0^{1/3}t\cos(\kappa t)\,dt=\frac{\pi/2-1}{\kappa^2}<\frac{0.13}\kappa$ the integral is at least $\frac{1.49-0.22}\kappa>\frac1\kappa$. So $m(\kappa)<0$, and by [[ana.cont.intermediate]] $m$ has a zero between $0$ and $\frac{3\pi}2$.
+
+  *What is true*
+
+  A triangle or a parallelogram misses nothing ([[ana.figures.triangle]]). Turning does not help a disc, because a turned disc is a disc.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+refutes: ana.figures.false-disc
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a wave for which the integral is zero between two for which it has different signs.
+- atom: ana.integral.fubini
+  capability: apply
+  reason: Integrate over the disc by vertical chords.
+relations:
+- relation: contrasts-with
+  target: ana.figures.triangle
+  reason: A triangle has no wave that it misses.
+parts:
+- id: all-discs-give-zero
+  title: All discs give zero
+- id: there-is-such-a-number
+  title: There is such a number
+- id: what-is-true
+  title: What is true

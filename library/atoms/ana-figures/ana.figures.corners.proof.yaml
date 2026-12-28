@@ -1,0 +1,115 @@
+id: ana.figures.corners.proof
+kind: proof
+cluster: ana-figures
+status: draft
+title: Differentiate in the angle
+gist: The equation holds for every angle, so its derivative in the angle holds too, and after two derivatives one
+  of the two sides is separated from the other.
+body: |-
+  *The idea*
+
+  For $w\in\mathbb C$ let $\tau_wf(z)=f(z+w)$ and $\delta_wf=\tau_wf-f$. The equation says $\delta_{pu}\delta_{qu}f=0$. If a product of two numbers is zero, one of the factors is zero. Differences of functions do not obey this rule. But the equation holds for all angles, and a derivative in the angle gives new equations that contain only one of the two differences.
+
+  *The argument*
+
+  All $\tau_w$ and $\delta_w$ commute with each other and with derivatives. For $w=a+ib$ let $\partial_w=a\,\partial_x+b\,\partial_y$. This is linear in $w$ over the real numbers.
+
+  *Step 1.* We may assume that $f$ has continuous partial derivatives of all orders. Let $\rho_n\ge0$ be functions with continuous partial derivatives of all orders, $\rho_n(w)=0$ for $|w|\ge\frac1n$, and $\int\rho_n\,d\lambda=1$. Then $f_n(z)=\int f(z-w)\rho_n(w)\,d\lambda(w)=\int f(w)\rho_n(z-w)\,d\lambda(w)$ has continuous partial derivatives of all orders. It is an average of shifted copies of $f$, so it satisfies the same equation. And $f_n\to f$ uniformly on every disc. If each $f_n$ is a polynomial of degree at most $6$, then so is $f$, because on a disc the polynomials of degree at most $6$ are a space of finite dimension, and such a space is closed under uniform limits.
+
+  *Step 2.* For all $u$ with $|u|=1$ we have $\partial_{iqu}\,\delta_{pu}^2f=0$. Let $u=e^{i\theta}$. The derivative of $pu$ in $\theta$ is $ipu$. So the derivative of $\delta_{pu}h$ for a fixed function $h$ is $\tau_{pu}\partial_{ipu}h$. Differentiate $\delta_{pu}\delta_{qu}f=0$ in $\theta$:
+  $$\tau_{pu}\,\partial_{ipu}\,\delta_{qu}f+\tau_{qu}\,\partial_{iqu}\,\delta_{pu}f=0.$$
+  Apply $\delta_{pu}$. The first term becomes $\tau_{pu}\,\partial_{ipu}(\delta_{pu}\delta_{qu}f)=0$. So $\tau_{qu}\,\partial_{iqu}\,\delta_{pu}^2f=0$, and the shift $\tau_{qu}$ can be undone.
+
+  *Step 3.* For all $u$ with $|u|=1$ the function $\delta_{pu}^3f$ is constant. Differentiate the equation of the second step in $\theta$. The derivative of $iqu$ is $-qu$, so
+  $$-\partial_{qu}\,\delta_{pu}^2f+2\,\partial_{iqu}\,\tau_{pu}\,\partial_{ipu}\,\delta_{pu}f=0.$$
+  Apply $\delta_{pu}$. The second term becomes $2\,\tau_{pu}\,\partial_{ipu}(\partial_{iqu}\delta_{pu}^2f)=0$ by the second step. So $\partial_{qu}\,\delta_{pu}^3f=0$, and by the second step also $\partial_{iqu}\,\delta_{pu}^3f=0$. The directions $qu$ and $iqu$ are perpendicular and not $0$. So all derivatives of $\delta_{pu}^3f$ are $0$.
+
+  *Step 4.* If $|w|=|p|$, then $\delta_w^4f=0$. Such a $w$ is $pu$ for some $u$ with $|u|=1$, and a difference of a constant is $0$.
+
+  *Step 5.* If $|v|\le2|p|$, then $\delta_v^7f=0$. There are $w$ and $w'$ with $v=w-w'$ and $|w|=|w'|=|p|$: take $w=\frac v2+s$ and $w'=-\frac v2+s$, where $s$ is perpendicular to $v$ and has a suitable length. Then $\delta_v=\tau_{-w'}(\delta_w-\delta_{w'})$. In the expansion of $(\delta_w-\delta_{w'})^7$ each term contains $\delta_w$ or $\delta_{w'}$ at least four times. So it sends $f$ to $0$ by the fourth step.
+
+  *Step 6.* $f(x+iy)$ is a polynomial in $x$ and $y$ of degree at most $6$. Let $v\in\mathbb C$. For all small real $t$ we have $\delta_{tv}^7f(z)=0$. For $t\to0$ the quotient $t^{-7}\delta_{tv}^7f(z)$ tends to $\partial_v^7f(z)$. So $\partial_v^7f=0$, and $t\mapsto f(tv)$ is a polynomial of degree at most $6$ in the real variable $t$. At $t=1$ its expansion at $0$ gives
+  $$f(v)=\sum_{k=0}^6\frac1{k!}\,(\partial_v^kf)(0).$$
+  With $v=x+iy$ we have $\partial_v^k=(x\,\partial_x+y\,\partial_y)^k$, where $x$ and $y$ are treated as constants. So $(\partial_v^kf)(0)$ is a homogeneous polynomial of degree $k$ in $x$ and $y$, or $0$. $\blacksquare$
+
+  *Remarks*
+
+  The degree $6$ is not the best possible. For the corners of a square the solutions are found in [[x.ana.figures.corners]], and their degree is at most $2$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.figures.corners
+requires:
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: Differentiate along a path and in a direction.
+- atom: ana.integral.fubini
+  capability: apply
+  reason: Differentiate an average of moved copies of the function.
+relations:
+- relation: illuminates
+  target: x.ana.figures.corners
+  reason: There the solutions for a square are found exactly.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We may assume that $f$ has continuous partial derivatives of all orders.
+  title: Smooth functions are enough
+- id: s2
+  output: For all $u$ with $|u|=1$ we have $\partial_{iqu}\,\delta_{pu}^2f=0$.
+  title: The first derivative in the angle
+  after:
+  - s1
+- id: s3
+  output: For all $u$ with $|u|=1$ the function $\delta_{pu}^3f$ is constant.
+  title: The second derivative in the angle
+  after:
+  - s2
+- id: s4
+  output: If $|w|=|p|$, then $\delta_w^4f=0$.
+  title: Four equal differences are zero
+  after:
+  - s3
+- id: s5
+  output: If $|v|\le2|p|$, then $\delta_v^7f=0$.
+  title: Seven differences in any small direction
+  after:
+  - s4
+- id: s6
+  output: $f(x+iy)$ is a polynomial in $x$ and $y$ of degree at most $6$.
+  title: A polynomial
+  after:
+  - s5
+hypotheses:
+- hypothesis: The equation holds for all $u$ with $|u|=1$
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: 'One position of the angle would not be enough: for the unit square with sides along the axes, $f(x+iy)=\sin2\pi
+    x$ is a solution.'
+- hypothesis: $p\ne0$
+  used_in:
+  - s5
+- hypothesis: $q\ne0$
+  used_in:
+  - s3
+- hypothesis: $\frac pq$ is not real
+  used_in: []
+  note: This is not assumed, and the argument does not use it.
+- hypothesis: $f$ is continuous
+  used_in:
+  - s1
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The function is replaced by smooth functions near it. They are polynomials of bounded degree, and so
+    is their limit.
+  span:
+  - s1

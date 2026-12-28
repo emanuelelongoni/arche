@@ -1,0 +1,18 @@
+id: ana.sphere.slices
+kind: statement
+cluster: ana-sphere
+status: draft
+title: Slices of equal height have equal area
+gist: Cut a sphere by parallel planes, and the area between two of them depends only on their distance.
+body: |-
+  Let $S$ be the unit sphere in $\mathbb R^3$ with the area $\sigma$, let $a\in S$, and let $k:[-1,1]\to[0,\infty]$ be a Borel function. Then
+  $$\int_Sk(y\cdot a)\,d\sigma(y)=2\pi\int_{-1}^1k(t)\,dt.$$
+  So the part of $S$ with $c\le y\cdot a\le d$ has the area $2\pi(d-c)$ for $-1\le c\le d\le1$, and $\sigma(S)=4\pi$. The same formula holds for a Borel function $k:[-1,1]\to\mathbb C$ with $\int_{-1}^1|k(t)|\,dt<\infty$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know the measure σ on the unit sphere.

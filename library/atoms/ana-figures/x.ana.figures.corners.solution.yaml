@@ -1,0 +1,43 @@
+id: x.ana.figures.corners.solution
+kind: solution
+cluster: ana-figures
+status: draft
+title: Four parameters
+gist: Besides the obvious solutions there is the square of the distance.
+body: |-
+  *The answer*
+
+  Exactly the functions $f(x+iy)=\alpha+\beta x+\gamma y+\delta(x^2+y^2)$ with complex numbers $\alpha,\beta,\gamma,\delta$.
+
+  *The argument*
+
+  Let $V$ be the set of all solutions.
+
+  *Step 1.* All these functions are solutions. Let $c$ be the centre of the square, and let the corners be $c\pm v$ and $c\pm iv$. The sum of the values at $c+v$ and $c-v$ is $2\alpha+2\beta\operatorname{Re}c+2\gamma\operatorname{Im}c+2\delta(|c|^2+|v|^2)$. It does not change if $v$ is replaced by $iv$.
+
+  *Step 2.* A solution of degree at most $2$ has this form. A polynomial of degree at most $2$ in $x$ and $y$ is a function of the given form plus $az^2+b\overline z^2$ with $a,b\in\mathbb C$. So by the first step $az^2+b\overline z^2$ is a solution, too. Take the square with the centre $0$ and the corners $\pm v$ and $\pm iv$. The equation gives $2(av^2+b\overline v^2)=-2(av^2+b\overline v^2)$. So $av^2+b\overline v^2=0$ for all $v$ with $|v|=\frac1{\sqrt2}$, and $a=b=0$.
+
+  *Step 3.* No solution has a degree above $2$. If $f\in V$ is a polynomial, then so are its partial derivatives, and they are in $V$, because the equation may be differentiated under a shift of the square. Suppose that $V$ contains a polynomial of a degree $d\ge3$. Some partial derivative of order $d-3$ has the degree $3$, since not all derivatives of order $d-3$ of the terms of degree $d$ are $0$. So let $f\in V$ have the degree $3$, and let $h$ be the sum of its terms of degree $3$, written in $z$ and $\overline z$. The derivatives $\partial=\frac12(\partial_x-i\partial_y)$ and $\overline\partial=\frac12(\partial_x+i\partial_y)$ of $f$ are in $V$ and have a degree of at most $2$. By the second step their terms of degree $2$ are multiples of $z\overline z$. So $\partial h=\mu z\overline z$ and $\overline\partial h=\nu z\overline z$. Then $\mu z=\overline\partial\partial h=\partial\overline\partial h=\nu\overline z$ for all $z$. So $\mu=\nu=0$, and $h$ is constant. This contradicts its degree.
+
+  By [[ana.figures.corners]] every solution is a polynomial. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+solves: x.ana.figures.corners
+requires:
+- atom: ana.figures.corners
+  capability: apply
+  reason: Start from a polynomial.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All these functions are solutions.
+- id: s2
+  output: A solution of degree at most $2$ has this form.
+- id: s3
+  output: No solution has a degree above $2$.

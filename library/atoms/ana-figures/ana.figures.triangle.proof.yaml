@@ -1,0 +1,82 @@
+id: ana.figures.triangle.proof
+kind: proof
+cluster: ana-figures
+status: draft
+title: From the area to the corners
+gist: Two derivatives turn the average over a parallelogram into an alternating sum over its corners, and a triangle
+  is half of a parallelogram.
+body: |-
+  *The idea*
+
+  Moving one side of a parallelogram changes the integral by what is swept over. Two such changes, one for each direction of the sides, leave only the four corners.
+
+  *The argument*
+
+  *Step 1.* It is enough to prove the claim for parallelograms. A triangle and its image under the half-turn about the midpoint of one side fill a parallelogram, and they have only this side in common, which has the area $0$. So the claim follows from what [[ana.figures.sees]] says about figures that are filled by copies of another one.
+
+  *Step 2.* Let $D$ be a parallelogram with a corner $z_0$ and the sides $p$ and $q$. If all integrals over $\varphi(D)$ are $0$, then $f(z+pu+qu)-f(z+pu)-f(z+qu)+f(z)=0$ for all $z\in\mathbb C$ and $|u|=1$. For real $a$ and $b$ let
+  $$\Phi(a,b)=\int_0^a\int_0^bf(z+spu+tqu)\,dt\,ds.$$
+  The points $z+spu+tqu$ with $a\le s\le a+1$ and $b\le t\le b+1$ form a moved copy of $D$. So
+  $$\Phi(a+1,b+1)-\Phi(a,b+1)-\Phi(a+1,b)+\Phi(a,b)=0$$
+  for all $a$ and $b$. The derivative of $\Phi$, first in $a$ and then in $b$, is $f(z+apu+bqu)$. Differentiate the equation in this way and put $a=b=0$.
+
+  *Step 3.* $f(x+iy)$ is a polynomial in $x$ and $y$. This is [[ana.figures.corners]].
+
+  *Step 4.* $f=0$. Suppose not, let $d$ be the degree of the polynomial, and let $h$ be the sum of its terms of degree $d$. There is $v\in\mathbb C$ with $h(v)\ne0$. For $t\to\infty$ the function $z\mapsto t^{-d}f(z+tv)$ tends to $h(v)$, uniformly on $D$. So
+  $$t^{-d}\int_Df(z+tv)\,d\lambda(z)\to h(v)\,\lambda(D)\ne0.$$
+  But the integral is the integral of $f$ over a shifted copy of $D$, and so it is $0$ for every $t$. $\blacksquare$
+
+  *Remarks*
+
+  C. Christov proved this theorem for triangles and parallelograms. Brown, Schreiber and Taylor proved in 1973 that every polygon misses nothing. Their proof uses a theorem of L. Schwartz on the functions that are spanned by exponentials. The proof here does not need it, but it uses the special form of a parallelogram.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.figures.triangle
+requires:
+- atom: ana.figures.corners
+  capability: apply
+  reason: Conclude from the equation for the corners that the function is a polynomial.
+- atom: ana.figures.sees
+  capability: apply
+  reason: Go from a figure to a part whose copies fill it.
+- atom: ana.integral.fubini
+  capability: apply
+  reason: Differentiate an integral over a rectangle in both upper limits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: It is enough to prove the claim for parallelograms.
+  title: Parallelograms are enough
+- id: s2
+  output: 'For a parallelogram with the sides $p$ and $q$: $f(z+pu+qu)-f(z+pu)-f(z+qu)+f(z)=0$ for all $z\in\mathbb C$ and $|u|=1$.'
+  title: The corners
+- id: s3
+  output: $f(x+iy)$ is a polynomial in $x$ and $y$.
+  title: A polynomial
+  after:
+  - s2
+- id: s4
+  output: $f=0$.
+  title: No polynomial is left
+  after:
+  - s3
+hypotheses:
+- hypothesis: $D$ may be turned
+  used_in:
+  - s1
+  - s3
+  note: With shifts alone the claim is false for a square.
+- hypothesis: $f$ is continuous
+  used_in:
+  - s2
+- hypothesis: $D$ has a positive area
+  used_in:
+  - s4

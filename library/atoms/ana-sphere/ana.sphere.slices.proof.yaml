@@ -1,0 +1,62 @@
+id: ana.sphere.slices.proof
+kind: proof
+cluster: ana-sphere
+status: draft
+title: Two ways to integrate over a ball
+gist: Spheres and circles around the axis both fill the ball, and the comparison of the two gives the formula.
+body: |-
+  *The idea*
+
+  The function $x\mapsto k\bigl(\frac{x\cdot a}{|x|}\bigr)$ on the unit ball depends only on the angle with the axis. Its integral can be found in two ways.
+
+  *The argument*
+
+  *Step 1.* We may take $a=(0,0,1)$ and $k\ge0$. A turn of space changes no volume, so it does not change $\sigma$, and some turn moves $(0,0,1)$ to $a$. A complex function is a combination of four functions that are not negative.
+
+  *Step 2.* We have $\displaystyle\int_{0<|x|\le1}k\Bigl(\frac{x_3}{|x|}\Bigr)dx=\frac13\int_Sk(y_3)\,d\sigma(y)$. By [[ana.lebesgue.polar]] the left side is $\int_0^1\bigl(\int_Sk(y_3)\,d\sigma(y)\bigr)r^2dr$.
+
+  *Step 3.* The same integral is $\displaystyle\frac{2\pi}3\int_{-1}^1k(t)\,dt$. Let $s=\sqrt{x_1^2+x_2^2}$. Polar coordinates in the plane of $x_1$ and $x_2$ turn the integral into $\iint2\pi s\,k\bigl(\frac{x_3}{\sqrt{s^2+x_3^2}}\bigr)ds\,dx_3$ over the half-disc with $s>0$ and $s^2+x_3^2\le1$. With $x_3=r\cos\theta$ and $s=r\sin\theta$ this is
+  $$2\pi\int_0^1r^2dr\int_0^\pi k(\cos\theta)\sin\theta\,d\theta=\frac{2\pi}3\int_{-1}^1k(t)\,dt.$$
+
+  *Step 4.* The formula holds. Compare the two values. The area of a slice is the case in which $k$ is $1$ between $c$ and $d$ and $0$ elsewhere. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.sphere.slices
+requires:
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over a ball by spheres, and over a half-disc by half-circles.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the ball by the planes through the axis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may take $a=(0,0,1)$ and $k\ge0$.
+  title: The axis may be chosen
+- id: s2
+  output: We have $\displaystyle\int_{0<|x|\le1}k\Bigl(\frac{x_3}{|x|}\Bigr)dx=\frac13\int_Sk(y_3)\,d\sigma(y)$.
+  title: Over spheres
+  after:
+  - s1
+- id: s3
+  output: The same integral is $\displaystyle\frac{2\pi}3\int_{-1}^1k(t)\,dt$.
+  title: Over circles around the axis
+  after:
+  - s1
+- id: s4
+  output: The formula holds.
+  title: The comparison
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $k\ge0$, or $\int_{-1}^1|k|<\infty$
+  used_in:
+  - s4

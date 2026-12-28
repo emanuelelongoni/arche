@@ -1,0 +1,47 @@
+id: x.ana.sphere.half-globe.solution
+kind: solution
+cluster: ana-sphere
+status: draft
+title: The odd orders are seen
+gist: Half-spheres have a factor zero exactly for the even orders from 2 on.
+body: |-
+  *The answer*
+
+  The values of $f$ at opposite points must agree, and this is enough.
+
+  *The argument*
+
+  Let $M=\int_Sf\,d\sigma$. The half-spheres that belong to $x$ and to $-x$ cover $S$, and they have only a great circle in common, which has the area $0$. So $A(x)+A(-x)=M$.
+
+  *Step 1.* If $f(-y)=f(y)$ for all $y$, then $A$ is constant. The map $y\mapsto-y$ exchanges the two half-spheres and changes no area. So $A(x)=A(-x)=\frac M2$.
+
+  *Step 2.* For $l\ge1$ the integral $\int_0^1P_l(t)\,dt$ is $0$ if $l$ is even, and not $0$ if $l$ is odd. By [[ana.approx.legendre]] $P_l$ is a constant times the $l$-th derivative of $(t^2-1)^l$. The derivative of order $l-1$ is $0$ at $t=1$, because $1$ is a zero of order $l$. So the integral is, up to a factor that is not $0$, the derivative of order $l-1$ at $t=0$. This is $(l-1)!$ times the coefficient of $t^{l-1}$ in $(t^2-1)^l$. In this polynomial exactly the even powers up to $t^{2l}$ have a coefficient that is not $0$.
+
+  *Step 3.* If $A$ is constant, then $f(-x)=f(x)$ for all $x$. From $A(x)+A(-x)=M$ we get $A=\frac M2$. Let $h=f-\frac M{4\pi}$. The integral of $h$ over each half-sphere is $\frac M2-2\pi\cdot\frac M{4\pi}=0$. So $Th=0$ for the rule $T$ of [[ana.sphere.one-factor]] with $k=1$ on $[0,1]$ and $k=0$ elsewhere. By the second step its factors for odd orders are not $0$. So $\int_Sh\,\overline p\,d\sigma=0$ for all patterns $p$ of odd order. The function $u(x)=\frac12(h(x)-h(-x))$ satisfies $u(-x)=-u(x)$. So it is perpendicular to all patterns of even order, and for a pattern $p$ of odd order $\int_Su\,\overline p\,d\sigma=\int_Sh\,\overline p\,d\sigma=0$. By [[ana.sphere.families]] $u=0$. So $h(-x)=h(x)$, and the same holds for $f$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+solves: x.ana.sphere.half-globe
+requires:
+- atom: ana.sphere.one-factor
+  capability: apply
+  reason: Find what a rule with the given factors sends to $0$.
+- atom: ana.sphere.families
+  capability: apply
+  reason: Conclude that a function without any share is $0$.
+- atom: ana.approx.legendre
+  capability: apply
+  reason: Integrate the polynomial from $0$ to $1$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f(-y)=f(y)$ for all $y$, then $A$ is constant.
+- id: s2
+  output: For $l\ge1$ the integral $\int_0^1P_l(t)\,dt$ is $0$ if $l$ is even, and not $0$ if $l$ is odd.
+- id: s3
+  output: If $A$ is constant, then $f(-x)=f(x)$ for all $x$.

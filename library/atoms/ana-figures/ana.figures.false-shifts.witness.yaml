@@ -1,0 +1,20 @@
+id: ana.figures.false-shifts.witness
+kind: witness
+cluster: ana-figures
+status: draft
+title: A wave of length one
+gist: A square with sides of length 1 always covers one full wave.
+body: |-
+  Let $f(x,y)=\sin2\pi x$. This function is continuous and not $0$. For all $a$ the integral of $\sin2\pi x$ from $a$ to $a+1$ is $0$, because it goes over one full period. So all integrals in the claim are $0$.
+
+  If the square may also be turned, the conclusion is true, by [[ana.figures.triangle]]. For example, let the square with the centre $(\frac14,0)$ stand on a corner. Its chord at $x=\frac14+s$ has the length $2(h-|s|)$ with $h=\frac1{\sqrt2}$. The integral of $f$ over it is
+  $$\int_{-h}^h2(h-|s|)\cos(2\pi s)\,ds=\frac{1-\cos2\pi h}{\pi^2}>0.$$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+refutes: ana.figures.false-shifts
+requires:
+- atom: ana.figures.triangle
+  capability: read
+  reason: It says what changes if the square may be turned.

@@ -1,0 +1,31 @@
+id: ana.sphere.pattern
+kind: definition
+cluster: ana-sphere
+status: draft
+title: The patterns of one order on the sphere
+gist: On the sphere the place of the pure waves is taken by spaces of polynomials, one space for each whole number.
+body: |-
+  Let $S=\{x\in\mathbb R^3:|x|=1\}$, and let $N=(0,0,1)$. A *turn* is a linear map $g:\mathbb R^3\to\mathbb R^3$ that preserves lengths and has the determinant $1$. A turn moves a function $f$ on $S$ or on $\mathbb R^3$ to the function $gf$ with $(gf)(x)=f(g^{-1}x)$.
+
+  For $l\ge0$ let $\mathcal P_l$ be the space of the homogeneous polynomials of degree $l$ in $x,y,z$ with complex coefficients, together with $0$. Let
+  $$H_l=\{p\in\mathcal P_l:\Delta p=0\}.$$
+  A *pattern of order $l$* is the restriction to $S$ of a polynomial in $H_l$.
+
+  A polynomial $p\in\mathcal P_l$ satisfies $p(rx)=r^lp(x)$. So it is determined by its values on $S$, and we use the same letter for the polynomial and for the pattern.
+
+  If $g$ is a turn and $p\in H_l$, then $gp\in H_l$: a linear substitution keeps the degree, and $\Delta(gp)=g(\Delta p)$ because $g$ preserves lengths. So a turn of the sphere carries patterns of order $l$ to patterns of order $l$.
+
+  The patterns of order $0$ are the constants. Those of order $1$ are the combinations of $x$, $y$ and $z$. Examples of order $2$ are $xy$, $x^2-y^2$ and $2z^2-x^2-y^2$, but not $z^2$, since $\Delta z^2=2$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: A pattern is the restriction of a harmonic polynomial.
+relations:
+- relation: same-idea-as
+  target: ana.fourier.coefficients
+  reason: On the circle the homogeneous harmonic polynomials of degree n give the waves with the frequencies n and
+    −n.

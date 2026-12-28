@@ -57,7 +57,7 @@ If $fg = 1$, then $\deg f + \deg g = 0$, so both have degree $0$. They are const
 If a function can be split into $g$ and $h$, and neither is a unit, then both have degree at least $1$. So both have a smaller degree than the function. Go on with $g$ and $h$. As degrees are whole numbers, this comes to an end.
 :::
 
-So the six factors of $\sin 2t$ cannot be split. All of them have degree $1$. And no two of them differ by a unit, that is, by a constant. One sees this from their zeros, which are different for all six. Think of $t$ as the point $(x, y) = (\cos t, \sin t)$ of the unit circle. $\sin t$ vanishes at $0$ and $\pi$. The function $\cos t + \sin t - 1$ vanishes at $0$ and $\tfrac\pi2$, because the line $x + y = 1$ meets the circle there. [Each factor belongs to a line through two of four points][^square]. Four points can be joined in two pairs in three ways.
+So the six factors of $\sin 2t$ cannot be split. All of them have degree $1$. And no two of them differ by a unit, that is, by a constant factor. One sees this from their zeros, which are different for all six. Think of $t$ as the point $(x, y) = (\cos t, \sin t)$ of the unit circle. $\sin t$ vanishes at $0$ and $\pi$. The function $\cos t + \sin t - 1$ vanishes at $0$ and $\tfrac\pi2$, because the line $x + y = 1$ meets the circle there. [Each factor belongs to a line through two of four points][^square]. Four points can be joined in two pairs in three ways.
 
 ::live ring-circle/own-four show=pairs
 

@@ -74,7 +74,7 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
             <Grip key={i} svg={svg} x={at(k)[0]} y={at(k)[1]} now={k * 15} min={0} max={360} says={degrees(k)} kind={show === "pieces" || w.indexOf(k) < 2 ? "a" : "b"} label={`Point ${i + 1}`} move={(x, y) => move(i, Math.round((Math.atan2(C - y, x - C) / (2 * Math.PI)) * PLACES))} nudge={(d) => move(i, k + d)} />
           ))}
         </svg>
-        <svg viewBox={`-6 0 ${W + 12} ${H + 26}`} className="art art--square" role="img" aria-label={`The product over one turn. It is 0 at ${and([...new Set(sorted(p))].map(degrees))}.`}>
+        <svg viewBox={`-6 0 ${W + 12} ${H + 26}`} className="art art--square" role="img" aria-label={show === "prime" ? `Three functions over one turn: the two factors, with ${zeros(one)} and ${zeros(two)}, and the function of points 1 and 2, with ${zeros(mine)}.` : `The product over one turn. It is 0 at ${and([...new Set(sorted(p))].map(degrees))}.`}>
           <path d={`M0 ${H / 2}H${W}`} className="axis" />
           {show !== "prime" && <path d={curve((t) => line(p[0], p[1], t) * line(p[2], p[3], t))} className="curve-all" />}
           {show !== "pieces" && <path d={curve((t) => line(one[0], one[1], t))} className="chord-a" />}
@@ -97,9 +97,9 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
           <>
             <p className="big">{ways === 3 ? "One function, and three factorisations." : ways === 2 ? "Here only two of the three ways are different." : "Here the three ways are one."}</p>
             <p>
-              The thick curve is the product. The two factors have {zeros(one)}, and {zeros(two)}. {ways > 1 ? "Join the points in another way: the factors change, and the product does not." : "All three ways give the same factors."} Each curve is enlarged by a constant.
+              The thick curve is the product. The two factors have {zeros(one)}, and {zeros(two)}. {ways === 3 ? "Join the points in another way: the factors change, and the product does not." : ways === 2 ? "Another way of joining can change the factors, but not the product." : "All three ways give the same factors."} Each curve is enlarged by a constant.
             </p>
-            {ways < 3 && <p>Where two points come together the line becomes a tangent, and its function is 0 there without changing its sign.</p>}
+            {(one[0] === one[1] || two[0] === two[1]) && <p>Where the two points of one line come together, the line becomes a tangent, and its function is 0 there without changing its sign.</p>}
           </>
         )}
         {show === "prime" &&
@@ -114,7 +114,7 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
               <p>
                 {p[0] === p[1]
                   ? `It is 0 twice at ${degrees(p[0])}. Each of the two factors is 0 there only once.`
-                  : `Its multiples are 0 at ${degrees(p[0])} and at ${degrees(p[1])}. But the factor with point 1 has at ${degrees(p[1])} the value ${dec(atTwo)}, and the other one has at ${degrees(p[0])} the value ${dec(atOne)}.`}
+                  : `Its multiples are 0 at ${degrees(p[0])} and at ${degrees(p[1])}. But the factor with point 1 has at ${degrees(p[1])} a value of about ${dec(atTwo)}, and the other one has at ${degrees(p[0])} a value of about ${dec(atOne)}.`}
               </p>
             </>
           ))}

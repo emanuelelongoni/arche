@@ -58,6 +58,14 @@ After about 3, 10, 30, 90 and 240 days, for what you had; after a miss, the next
 
 No study found here tested any of this with adults who learn mathematics by proofs. The nearest are school mathematics and first programming. What works for one reader has to be seen from that reader's answers.
 
+## When an answer shows a mistake
+
+A wrong answer can come from a rule that is wrong but looks right, such as $(ab)^n = a^nb^n$. For group theory [library/mistakes](../../../library/mistakes/README.md) names 22 such rules that come back, and the wrong answers in 93 drills that fit them. After such an answer the page names the rule and offers a question about just that. If this goes wrong too, it leads to the reading where the idea behind it is built up, and offers another question. A question that uses an idea the reader has not met is not offered.
+
+Nothing is asked by itself: one presses a button or goes on. The answers count like all others. Which mistakes somebody makes is not kept or shown as a judgement; it can be worked out from the answers at any time.
+
+The lists were made by Opus 5.6 from the marks of the drills, and nobody else has read them. That a wrong answer fits a rule does not show that somebody believes it. Whether a second question helps more than the explanation alone, only real readers can show.
+
 ## How the calculation goes
 
 `web/lib/study/known.ts` keeps 1200 possible states of knowledge, each a set of readings one may have. A state is likely when each reading in it stands on what it needs, and when it reaches in each subject about as far as the reader said. Each answer makes some states likelier: somebody who has a reading is taken to answer an easy question about it rightly in 93 of 100 cases and a hard one in 78, and somebody who has not, as often as guessing allows. An old answer says less than a new one, so doubt comes back by itself. What you say yourself about one reading counts as three answers. The next question is the one after which, on average, least doubt is left about the edge.

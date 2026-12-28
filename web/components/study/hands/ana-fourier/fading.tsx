@@ -74,7 +74,7 @@ export default function Fading({ show = "on" }: { show?: "on" | "back" }) {
           {back && (
             <p>
               Suppose you measured the present wave with <Scrub value={n} min={1} max={10} px={16} label="Crests of the wave with the error" on={(v) => own.set({ n: v })} /> {n === 1 ? "crest" : "crests"} wrongly, by 0.001. Going back multiplies this by{" "}
-              {large(2 ** (halvings * n * n))}. {error > 0.5 ? "The past that you compute has nothing to do with the true one." : error > 0.05 ? "One can see it." : "That does little harm yet."}
+              {large(2 ** (halvings * n * n))}. {error > 0.5 ? "At some places the past that you compute is off by more than 0.5." : error > 0.05 ? "One can see it." : "That does little harm yet."}
             </p>
           )}
         </Say>

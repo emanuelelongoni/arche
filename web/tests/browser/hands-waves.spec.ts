@@ -33,7 +33,7 @@ test("a drawn function: averages, jumps, heat, the far half, and the saw", async
 
   await open(page, "/read/dev.ana.fourier.heat.fine-pattern-gone");
   await slide(page, "Crests of the wave with the error", "ArrowRight", 4);
-  await expect(plates(page).nth(1)).toContainText("has nothing to do with the true one");
+  await expect(plates(page).nth(1)).toContainText("is off by more than 0.5");
   await slide(page, "What is left of the first wave", "ArrowRight", 13);
   await expect(plates(page).nth(0)).toContainText("This is the beginning.");
 

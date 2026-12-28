@@ -214,7 +214,7 @@ Consider $y' = 2\sqrt{|y|}$ with $y(0) = 0$.
 
 (a) Which values does Euler's method calculate? Is $y(t) = t^2$ a solution for $t \ge 0$?
 
-(b) How does this fit with the theorem of this page?
+(b) How does this fit with the theorem on the whole way?
 +++ hint
 Try to find a number $L$ with $|f(x) - f(0)| \le L|x|$ near $0$.
 +++

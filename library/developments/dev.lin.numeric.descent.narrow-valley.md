@@ -165,7 +165,7 @@ Let $A$ be symmetric with positive eigenvalues, and let $p_0, \dots, p_{k-1}$ be
 Write $f(x_0 + \sum t_ip_i)$ as a function of the numbers $t_i$. Which products $t_it_j$ occur?
 +++
 Let $r_0 = b - Ax_0$. As $A$ is symmetric,
-$$\begin{aligned} f\Bigl(x_0 + \sum_i t_ip_i\Bigr) = f(x_0) &- \sum_i t_i\langle r_0, p_i \rangle \\ &+ \tfrac12\sum_{i,j}t_it_j\langle p_i, Ap_j \rangle . \end{aligned}$$
+$$\begin{aligned} &f\Bigl(x_0 + \sum_i t_ip_i\Bigr) \\ &\quad = f(x_0) - \sum_i t_i\langle r_0, p_i \rangle \\ &\qquad + \tfrac12\sum_{i,j}t_it_j\langle p_i, Ap_j \rangle . \end{aligned}$$
 All terms with $i \ne j$ vanish. So
 $$f = f(x_0) + \sum_i\Bigl(\tfrac12t_i^2\langle p_i, Ap_i \rangle - t_i\langle r_0, p_i \rangle\Bigr) .$$
 This is a sum of functions of one variable each, and every one of them is a parabola that opens upwards. So the whole sum is least exactly if each $t_i$ is chosen best, and the best $t_i$ does not depend on the others. The walk along $p_i$ chooses this $t_i$.

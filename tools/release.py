@@ -231,7 +231,9 @@ def command_prepare(args):
                                                               (trimmed, "of the order and of /next left out what is not there")) if what)
           + "".join(f"\nno place in the plan: {name}" for name in lost) + "".join(f"\nwaits, its day leads to a reading: {u}" for u in late)
           + "".join(f"\na link of the site leads nowhere, repair it: {link}" for link in release_tree.nowhere(files, read)))
-    wants = release_tree.wants(astra.Tree(sha), new, {u: m for u, m in yes.items() if ":" in u and u.split(":")[0] in astra.KINDS})
+    wants, later = release_tree.wants(astra.Tree(sha), new, {u: m for u, m in yes.items() if ":" in u and u.split(":")[0] in astra.KINDS})
+    for name, where in sorted(later.items()):
+        print(f"to come: {name}, linked in {', '.join(where)}")
     if needy := release_tree.frame(files, release_tree.listing(site), yes):
         wants.append(f"{len(needy)} texts, for example {needy[0]}: the page around a text has changed (in site:web)")
     if wants:

@@ -130,6 +130,8 @@ function read(dir: string, name: string): Treatise {
       })
       .replace(/ ?\{([a-z]+)\}/g, (_, mark: string) => keep(sign(mark)));
     let html = (marked.parse(s) as string).replace(/\[\[#(\w+)\]\]/g, '<i class="at" data-at="$1"></i>');
+    // A link to a treatise that is not here yet: its words stay, and say so. It is a link again as soon as the treatise is there.
+    html = html.replace(/<a href="\/treatise\/([\w-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (existsSync(path.join(DIR, `${id}.md`)) ? whole : `${words} <span class="to-come">(to come)</span>`));
     // A formula keeps the stop after it, and a sign the word before it.
     html = html.replace(/@@(\d+)@@([.,;:?!)]*)/g, (_, n: string, stop: string) => (stop && !stock[+n].startsWith("<button") ? `<span class="nb">${stock[+n]}${stop}</span>` : stock[+n] + stop));
     html = html.replace(/([^\s<>]+)(<button type="button" class="cert"[^]*?<\/button>)/g, '<span class="nb">$1&#8288;$2</span>');

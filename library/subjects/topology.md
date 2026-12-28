@@ -162,7 +162,7 @@ So the group of the threads does not always know the space.
 
 [[#question]]But perhaps it does when no thread is caught at all? In 1904 Poincaré asks whether a closed space of three dimensions in which every thread comes in must be the sphere. It is the end of a long paper, and he adds one more sentence: "However, this question would carry us too far away."
 
-It carried ninety-nine years far. In three texts of 2002 and 2003 Grigori Perelman [follows Richard Hamilton's idea](https://arxiv.org/abs/math/0211159): let the curvature of the space flow apart like heat, and cut where it becomes too narrow. {T0: The answer is yes.}
+It carried ninety-nine years far. In three texts of 2002 and 2003 Grigori Perelman [follows Richard Hamilton's idea](https://arxiv.org/abs/math/0211159): let the curvature of the space flow apart like heat, and cut where it becomes too narrow. The answer is yes. Others then [wrote the proof out in full](https://arxiv.org/abs/math/0607607), and it took them hundreds of pages.
 
 ## 2022: a ring in the head
 @ How does one see the shape of a cloud of points?

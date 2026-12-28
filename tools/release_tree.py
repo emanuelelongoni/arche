@@ -332,20 +332,31 @@ def trim(files, read):
     return out
 
 
+LINK = re.compile(r"\]\(/read/[\w.-]+(?:#[\w-]*)?\)")
+TREATISE = re.compile(r"\]\(/treatise/([\w-]+)(?:#[\w-]*)?\)")
+
+
 def wants(made, target, yes):
-    """Approved texts that show or link to something which the target has and the release does not. A technique is no hindrance:
-    the site gives its name without a link while its page is not there."""
+    """(what stops the release, readings and treatises that are to come). The first: approved texts that show or link to something which the
+    target has and the release does not. A technique is no hindrance: the site gives its name without a link while its page is
+    not there. Neither is a plain link to a reading or a treatise, whose words the site then shows with "(to come)"."""
     atoms, readings = {n for n in target.atoms.keys() - made.atoms.keys() if not n.startswith("tech.")}, target.beside.keys() - made.beside.keys()
     families = {u[7:] for u in {*target.units()} - {*made.units()} if u.startswith("family:")}
-    out = []
+    treatises = {u.split(":")[1] for u in {*target.units()} - {*made.units()} if u.startswith("treatise:")}
+    names = re.compile(r"[\w-]+(?:\.[\w-]+)+")
+    out, later = [], {}
     for unit in sorted(yes):
         text = "\n".join(made.read(p) for p in made.parts(unit) if not p.endswith(".svg"))
-        words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", text))
+        words = set(names.findall(LINK.sub("]", text)))
+        for name in {n for link in LINK.findall(text) for n in names.findall(link)} & readings - words:
+            later.setdefault(name, []).append(unit)
+        for name in {*TREATISE.findall(text)} & treatises:
+            later.setdefault(f"treatise {name}", []).append(unit)
         missing = sorted(words & (atoms | readings)) + sorted(families & set(re.findall(r"\bfamily: *([\w-]+)", text)))
         if missing:
             homes = sorted({group_of(target.atoms[n], ()) for n in missing if n in atoms})
             out.append(f"{unit}: {', '.join(missing)}" + (f" (in {', '.join(homes)})" if homes else ""))
-    return out
+    return out, later
 
 
 def nowhere(files, read):

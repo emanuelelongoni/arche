@@ -30,7 +30,7 @@ private lemma expansion (x : ℝ) :
     rw [ofReal_cos, Complex.cos]
     unfold a b
     rw [← add_div]
-    <;> simp [neg_mul]
+    simp [neg_mul]
   let s (j : ℤ) := cexp (j * ((x:ℂ)*I)) * (1/2:ℂ)^j.natAbs
   have hp : HasSum (fun n : ℕ => s n) (1-a)⁻¹ := by
     refine (hasSum_geometric_of_norm_lt_one ha).congr_fun fun n => ?_

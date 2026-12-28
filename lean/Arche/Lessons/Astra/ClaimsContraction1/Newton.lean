@@ -16,7 +16,9 @@ theorem double_angle :
   have formula (x : ℝ) (hx : x ≠ 0) :
       deriv f x ≠ 0 ∧ step x = 1/2 * (x - 1/x) := by
     have d : HasDerivAt f (2*x) x := by
-      simpa [f] using (((hasDerivAt_id' x).pow 2).add_const (1:ℝ))
+      change HasDerivAt (fun z : ℝ => z^2 + 1) (2*x) x
+      simp only [hasDerivAt_add_const_iff]
+      simpa [Pi.pow_def] using (hasDerivAt_id' x).pow 2
     unfold step
     rw [d.deriv]
     refine ⟨by positivity, ?_⟩

@@ -26,6 +26,7 @@ Look at how steep the curve is at the place where it meets the diagonal.
 - "Double and subtract $2$" runs away, unless one begins at $2$ exactly.
 - $1 - x^3$ meets the diagonal at $0.682\dots$, but the walk from $0.7$ moves away from this place, and in the end it jumps between numbers near $0$ and $1$.
 - $\frac12\left(x + \frac2x\right)$ settles very quickly, and $x + \frac1x$ does not settle, although its steps become ever shorter.
+- $\sin$ creeps towards $0$, so slowly that one may doubt whether it arrives. It does. The proof, and how slowly it goes, will come when we know more.
 
 It seems that a curve that is flat where it meets the diagonal draws the walk in, and a steep one pushes it away. That is a guess, and a good one. But it speaks of a place that we usually do not know.
 :::
@@ -50,11 +51,11 @@ A first answer, however rough. **When does repeating a step lead to a solution?*
 
 Here is an equation that somebody really has to solve. It will be with us to the end.
 
-A comet moves round the sun in an ellipse. It is fast near the sun and slow far away. Johannes Kepler found how the time and the place are related. Measure time by a number $M$ that grows evenly and gains $2\pi$ in each turn. Describe the place by an angle $E$. Both are $0$ when the comet is nearest to the sun. Then
+A comet moves round the sun in an ellipse. It is fast near the sun and slow far away. Johannes Kepler found how the time and the place are related. Measure time by a number $M$ that grows evenly and gains $2\pi$ in each turn. Describe the place by an angle $E$. Both are $0$ when the comet is nearest to the sun. (On a circle all places are equally near. There one chooses a place to begin, and points the first axis towards it.) Then
 $$M = E - e \sin E .$$
 Here $e$ says how long and thin the ellipse is. It is $0$ for a circle, and always less than $1$. For Mars it is about $0.093$, and for Halley's comet about $0.967$. When one knows $E$, one knows the place: with the sun at the origin, the first axis pointing to the place nearest to the sun, and half of the long axis as the unit, it is $\left(\cos E - e,\ \sqrt{1 - e^2}\,\sin E\right)$.
 
-So from the place one gets the time at once. But one wants the opposite. Tonight it is $M = 1$. *Where is the comet?* One has to solve $1 = E - e \sin E$ for $E$, and it is hard to see how one could get $E$ alone on one side.
+So from the place one gets the time within the turn at once. But one wants the opposite. Tonight it is $M = 1$. *Where is the comet?* One has to solve $1 = E - e \sin E$ for $E$, and it is hard to see how one could get $E$ alone on one side.
 
 :::try kepler
 Bring Kepler's equation into the form $E = T(E)$, so that one can walk. What do you expect for Mars, and what for the comet?
@@ -79,7 +80,7 @@ Look at "halve and add $1$". How far apart are the two after one step?
 +++ Ours
 They should come closer to each other. For "halve and add $1$" the distance between them is halved in each step, wherever they are. To see that, one needs to know nothing about $2$.
 
-It is natural to ask for a bit more than "closer". There should be *one* factor $q < 1$, the same for all pairs, with
+It is natural to ask for a bit more than "closer". There should be *one* factor $q$ with $0 \le q < 1$, the same for all pairs, with
 $$|T(x) - T(y)| \le q\,|x - y| .$$
 Is it really necessary to have one factor for all? Keep the doubt. It will turn out to be well founded.
 :::
@@ -115,7 +116,7 @@ At most $q^n c + q^{n+1}c + \cdots = \frac{q^n c}{1 - q}$. So all later places l
 Now one more thing is needed. If the places of a walk crowd together in this way, there should be a place on which they settle. This is not a property of the walk. It is a property of the world in which one walks. The real numbers have it, and so do the plane and the space. One says that they are *complete*. The fractions do not have it. The step $\frac12\left(x + \frac2x\right)$, starting from $1$, visits only fractions, $1, \frac32, \frac{17}{12}, \frac{577}{408}, \dots$ They crowd together at $\sqrt2$, and there is no such fraction.
 
 :::law The fixed point theorem of Banach
-Let $X$ be a complete space with a distance, not empty, and let $T$ be a map from $X$ to itself with $d(Tx, Ty) \le q\, d(x, y)$ for all $x$ and $y$, with one $q < 1$. Then $T$ has exactly one fixed point $p$. Every walk converges to it, and
+Let $X$ be a complete space with a distance, not empty, and let $T$ be a map from $X$ to itself with $d(Tx, Ty) \le q\, d(x, y)$ for all $x$ and $y$, with one $q$ such that $0 \le q < 1$. Then $T$ has exactly one fixed point $p$. Every walk converges to it, and
 $$d(x_n, p) \le \frac{q^n}{1 - q}\, d(x_0, x_1) .$$
 :::
 
@@ -127,7 +128,7 @@ The same theorem at a slower pace, with a second proof that does not add up the 
 
 ## The comet is found
 
-Is Kepler's step a contraction? For any two numbers $a$ and $b$ the mean value theorem gives a place $t$ between them with $\sin a - \sin b = \cos t \cdot (a - b)$, and $|\cos t| \le 1$. So
+Is Kepler's step a contraction? For any two different numbers $a$ and $b$ the mean value theorem gives a place $t$ between them with $\sin a - \sin b = \cos t \cdot (a - b)$, and $|\cos t| \le 1$. So for all $a$ and $b$, also for equal ones,
 $$|T(a) - T(b)| = e\,|\sin a - \sin b| \le e\,|a - b| .$$
 The factor is $e$, and $e < 1$. *So at each time there is exactly one place for the comet, and the walk finds it from every start.* That there is only one place at a time is something one hopes of a comet. Here it is proved.
 
@@ -143,7 +144,7 @@ For the cosine $n \ge \frac{\log\left(10^{-10}(1 - q)\right)}{\log q}$ with $q =
 And how many did it really take? For the cosine only $55$. For the comet at $M = 1$ only $20$, and at $M = 0.1$ it was $64$. The theorem has promised the right thing, and it was far too careful.
 :::
 
-Why was it too careful? The factor $q$ has to be good for *all* pairs, also for those far from the goal. For the comet, $e = 0.967$ is needed only where $\cos E$ is near $1$ or $-1$, that is, near the two ends of the long axis. At $M = 1$ the walk ends at $E = 1.911$, and there the slope of the step is $e \cos E = -0.32$. Near the goal each step cuts the error to a third.
+Why was it too careful? The factor $q$ has to be good for *all* pairs, also for those far from the goal. For the comet, $e = 0.967$ is needed only where $\cos E$ is near $1$ or $-1$, that is, near the two ends of the long axis. At $M = 1$ the walk ends at $E \approx 1.911$, and there the slope of the step is $e \cos E \approx -0.32$. Near the goal each step cuts the error to about a third.
 
 ## Ask the walk itself
 
@@ -165,7 +166,7 @@ $$d(x, p) \le \frac{1}{1 - q}\,d(x, Tx) .$$
 
 ## The calculator makes mistakes
 
-A calculator keeps perhaps twelve digits, so it never makes the step $T$ exactly. It makes the step and a small mistake. Do the mistakes add up?
+A calculator keeps perhaps twelve digits, so as a rule it does not make the step $T$ exactly. It makes the step and a small mistake. Do the mistakes add up?
 
 :::try mistakes
 Suppose that instead of $x_{n+1} = T x_n$ one has places $y_n$ with $d(y_{n+1}, T y_n) \le \varepsilon$. How far can $y_n$ be from the fixed point after a long time?
@@ -181,7 +182,7 @@ So a walk by a contraction forgives. If you press a wrong key in the middle, not
 
 The same line of thought answers a question about the comet. The clock is never exactly right. If the time $M$ is wrong by $\delta$, how wrong is the place $E$? Let $T$ and $S$ be two steps, both contractions with the factor $q$, with $d(Tx, Sx) \le \delta$ for all $x$. Let $p$ and $s$ be their fixed points. Then $d(p, s) = d(Tp, Ss) \le d(Tp, Ts) + d(Ts, Ss) \le q\,d(p, s) + \delta$, and so
 $$d(p, s) \le \frac{\delta}{1 - q} .$$
-*A small change of the question changes the answer only a little.* For Mars the factor $\frac1{1-e}$ is $1.1$. For Halley's comet it is about $30$. It must be so. When the comet passes the sun, it is so fast that a small mistake in the time means a large one in the place. In numbers, $M = E - e\sin E$ grows with the slope $1 - e\cos E$, so $E$ grows with $M$ at the rate $\frac1{1 - e\cos E}$, and at $E = 0$ this is just $\frac1{1-e}$.
+*A small change of the question changes the answer only a little.* For Mars the factor $\frac1{1-e}$ is about $1.1$. For Halley's comet it is about $30$. It must be so. When the comet passes the sun, it is so fast that a small mistake in the time means a large one in the place. In numbers, $M = E - e\sin E$ grows with the slope $1 - e\cos E$, so $E$ grows with $M$ at the rate $\frac1{1 - e\cos E}$, and at $E = 0$ this is just $\frac1{1-e}$.
 
 :::answer 1
 You have a theorem now. **When does repeating a step lead to a solution?** Compare with your first answer. What do you know now that one could not see by pressing keys?
@@ -223,12 +224,14 @@ Prove the first part. You need an interval around $p$ on which $T$ is a contract
 +++ A hint
 Choose $q$ between $|T'(p)|$ and $1$. As $T'$ is continuous, $|T'| \le q$ on some interval $[p - r, p + r]$. Now use the mean value theorem.
 +++ Ours
-On $I = [p - r, p + r]$ we have $|T'| \le q$. By the mean value theorem $|Tx - Ty| \le q\,|x - y|$ for all $x$ and $y$ in $I$. With $y = p$ this says $|Tx - p| \le q\,|x - p| \le r$, so $T$ does not leave $I$. So Banach's theorem holds on $I$, and each walk that begins in $I$ converges to the fixed point in $I$, which is $p$.
+On $I = [p - r, p + r]$ we have $|T'| \le q$. By the mean value theorem $|Tx - Ty| \le q\,|x - y|$ for all $x \ne y$ in $I$, and for $x = y$ both sides are $0$. With $y = p$ this says $|Tx - p| \le q\,|x - p| \le r$, so $T$ does not leave $I$. So Banach's theorem holds on $I$, and each walk that begins in $I$ converges to the fixed point in $I$, which is $p$.
 :::
 
 *Proof of the second part.* Let $q$ be a number between $1$ and $|T'(p)|$. Then $|T'| \ge q$ on some interval $I$ around $p$, and so $|Tx - p| \ge q\,|x - p|$ for $x$ in $I$. If a walk converged to $p$ without ever being at $p$, it would lie in $I$ from some place on. But then its distance from $p$ would grow in each step. $\square$
 
-For $x^3 + x = 1$ the solution is $p = 0.6823\dots$ The slope of $1 - x^3$ is $-3p^2 \approx -1.397$. The slope of $\frac1{1+x^2}$ is $-0.64$, and the slope of the third step is $-\frac1{3p^2} \approx -0.716$. This is just what one saw. For the cosine the slope is $-\sin p = -0.674$. From $1$ the first error is $0.26$, and $0.26 \cdot 0.6736^{55}$ is just below $10^{-10}$. So the riddle of the $55$ presses is solved.
+For $x^3 + x = 1$ the solution is $p = 0.6823\dots$ The slope of $1 - x^3$ is $-3p^2 \approx -1.397$. The slope of $\frac1{1+x^2}$ is about $-0.64$, and the slope of the third step is $-\frac1{3p^2} \approx -0.716$. This is just what one saw.
+
+Now back to the cosine, whose fixed point is $0.7390\dots$ There its slope is about $-0.6736$. So near this place each press multiplies the error by about $0.6736$. The first press from $1$ does not do so yet: it multiplies the error by about $0.76$. But if we take $0.6736$ for all of them, we get a prediction. At the start the error is about $0.261$, and $0.261 \cdot 0.6736^n$ falls below $10^{-10}$ for the first time at $n = 55$. In fact the error is about $1.45 \cdot 10^{-10}$ after $54$ presses and about $0.98 \cdot 10^{-10}$ after $55$.
 
 :::read R:dev.ana.deriv.mean-value.two-cameras | The mean value theorem
 It turns a statement about slopes into one about distances. We use it each time a step on the line has to be judged.
@@ -271,7 +274,7 @@ Let $f$ have a continuous second derivative near $p$, with $f(p) = 0$ and $f'(p)
 $$|N(x) - p| \le C\,|x - p|^2 .$$
 :::
 
-*Proof.* Taylor's formula at $x$ says that $0 = f(p) = f(x) + f'(x)(p - x) + \frac12 f''(t)(p - x)^2$ for some $t$ between $x$ and $p$. Divide by $f'(x)$, which is not zero if $x$ is near $p$. This gives $\frac{f(x)}{f'(x)} + p - x = -\frac{f''(t)}{2f'(x)}(p-x)^2$, and so
+*Proof.* For $x = p$ both sides are $0$. For $x \ne p$ [Taylor's formula](A:ana.deriv.taylor) at $x$ says that $0 = f(p) = f(x) + f'(x)(p - x) + \frac12 f''(t)(p - x)^2$ for some $t$ between $x$ and $p$. Divide by $f'(x)$, which is not zero if $x$ is near $p$. This gives $\frac{f(x)}{f'(x)} + p - x = -\frac{f''(t)}{2f'(x)}(p-x)^2$, and so
 $$N(x) - p = \frac{f''(t)}{2 f'(x)}\,(x - p)^2 .$$
 Near $p$ the fraction is bounded by some $C$. $\square$
 
@@ -293,10 +296,10 @@ And the comet? Here $f(E) = E - e\sin E - M$ and $f'(E) = 1 - e\cos E$. Newton's
 $$E - \frac{E - e\sin E - M}{1 - e\cos E} .$$
 For $M = 0.1$, where the simple walk took $64$ steps for ten digits, it takes $4$ if one begins at $E = 1$.
 
-But Newton's method is not kind to everybody. For $f(x) = x^3 - 2x + 2$ begin at $0$. The next place is $1$, and the next is $0$ again. The walk goes to and fro for ever, though there is a zero, at $-1.77$. The theorem has promised something only for those who begin *near enough*. Banach's theorem, where it applies, asks nothing of the start.
+But Newton's method is not kind to everybody. For $f(x) = x^3 - 2x + 2$ begin at $0$. The next place is $1$, and the next is $0$ again. The walk goes to and fro for ever, though there is a zero, near $-1.77$. The theorem has promised something only for those who begin *near enough*. Banach's theorem, where it applies, asks nothing of the start.
 
 :::read R:dev.ana.deriv.newton.what-was-dropped | How does Newton's method find a root?
-How near is near enough? There you find a bound that one can compute, and the same walk among numbers where "near" means "divisible by a high power of $7$".
+How near is near enough? There you find a bound that one can compute if one has bounds for the slope and for how fast it changes, and the same walk among numbers where "near" means "divisible by a high power of $7$".
 :::
 
 # On the edge
@@ -361,7 +364,7 @@ Up to $r = 3$ the slope at $p$ is at least $-1$. *Move $r$ slowly beyond $3$.* W
 +++ A hint
 If $a$ and $b$ are the two places, then $b = ra(1-a)$ and $a = rb(1-b)$. Subtract the two equations and divide by $a - b$. Then add them.
 +++ Ours
-The walk no longer settles on one place. For $r$ a little above $3$ it comes closer and closer to jumping between two. (Only a walk that meets $p$ or $0$ exactly stays there.)
+The walk that is drawn no longer settles on one place. For $r$ a little above $3$ one sees it come closer and closer to jumping between two. (For such $r$ the slopes at $p$ and at $0$ are larger than $1$ in size. So a walk can settle on one of these places only if it hits it exactly.)
 
 Subtracting: $b - a = r(a - b)(1 - a - b)$, so $1 - a - b = -\frac1r$ and $a + b = \frac{r+1}r$. Adding: $a + b = r(a + b) - r(a^2 + b^2)$. With $a^2 + b^2 = (a+b)^2 - 2ab$ this gives $ab = \frac{r+1}{r^2}$. So $a$ and $b$ are the zeros of
 $$x^2 - \frac{r+1}r\,x + \frac{r+1}{r^2} .$$
@@ -370,12 +373,12 @@ There are two different real ones exactly when $\frac{(r+1)^2}{r^2} > \frac{4(r+
 Conversely, the two zeros do change places. If $a$ is one of them, then $ra^2 = (r+1)a - \frac{r+1}r$, so $T(a) = ra - ra^2 = \frac{r+1}r - a$, and that is the other one.
 :::
 
-If one makes *two* steps at a time, then $a$ and $b$ are fixed points of the double step. So the theorem on slopes applies to it. By the chain rule the slope of the double step at $a$ is $T'(b)\,T'(a) = r^2(1 - 2a)(1 - 2b)$. With the sum and the product from above it is $4 + 2r - r^2$. Its size is less than $1$ for $3 < r < 1 + \sqrt6 = 3.449\dots$ For these $r$ the pair draws in the walks that begin near it. After that it lets go in its turn, and there are four places, and then eight. If one calculates on, the doublings come at $3$, $3.4495$, $3.5441$, $3.5644$, $3.5688$ and $3.5697$, faster and faster, and they seem to end near $3.57$. Beyond this there are $r$ for which the walk need not come to rest or repeat itself. One is $r = 4$. There the step sends $\sin^2\frac{\pi t}2$ to $\sin^2\frac{\pi s}2$ with [$s = 1 - |1 - 2t|$](A:top.dynamics.tent), and if $t$ is irrational, the numbers $t, s, \dots$ never repeat.
+If one makes *two* steps at a time, then $a$ and $b$ are fixed points of the double step. So the theorem on slopes applies to it. By the chain rule the slope of the double step at $a$ is $T'(b)\,T'(a) = r^2(1 - 2a)(1 - 2b)$. With the sum and the product from above it is $4 + 2r - r^2$. Its size is less than $1$ for $3 < r < 1 + \sqrt6 = 3.449\dots$ For these $r$ the pair draws in the walks that begin near it. After that it lets go in its turn, and there are four places, and then eight. If one calculates on, the doublings come at $3$, $3.4495$, $3.5441$, $3.5644$, $3.5688$ and $3.5697$, faster and faster, and they seem to end near $3.57$. Beyond this there are $r$ for which the walk need not come to rest or repeat itself. One is $r = 4$. There the step sends $\sin^2\frac{\pi t}2$ to $\sin^2\frac{\pi s}2$ with [$s = 1 - |1 - 2t|$](A:top.dynamics.tent), and if $t$ is irrational, the numbers $t, s, \dots$ never repeat. For after $n$ steps one is at a whole number plus or minus $2^n t$. If two of these were equal at different times, $t$ would be a fraction.
 
 :::try cot
 There is a walk of this kind that one can understand completely. Newton's method for $x^2 + 1 = 0$ looks for a zero that does not exist among the real numbers. The step is $\frac12\left(x - \frac1x\right)$. Put $x = \cot\theta$. What does the step do to $\theta$?
 +++ Ours
-$\frac12\left(\cot\theta - \tan\theta\right) = \frac{\cos^2\theta - \sin^2\theta}{2\sin\theta\cos\theta} = \cot 2\theta$. It *doubles the angle*, for as long as one can take a step. (From $x = 1$, an angle of $45$ degrees, one comes to $0$ and cannot go on.) Two walkers who start with angles that differ by a millionth of a degree are, after some twenty-seven steps, in quite different places. Each step doubles the ignorance. The contraction forgets where one began, and this walk magnifies it.
+$\frac12\left(\cot\theta - \tan\theta\right) = \frac{\cos^2\theta - \sin^2\theta}{2\sin\theta\cos\theta} = \cot 2\theta$. It *doubles the angle*, for as long as one can take a step. (From $x = 1$, an angle of $45$ degrees, one comes to $0$ and cannot go on.) Take two walkers who start with angles that differ by a millionth of a degree. The difference doubles with each step, for as long as both can go on, and after twenty-seven steps it is about $134$ degrees. (Angles that differ by $180$ degrees belong to the same place. So once the difference is large, it says nothing any more about how far apart the two are.) As long as the ignorance of the angle is small, each step doubles it. The contraction forgets where one began, and this walk magnifies it.
 
 A walk that goes on for ever cannot settle, for if it did, then by the first theorem on where a walk can settle, its limit would solve $x^2 = -1$. (The step is not continuous at $0$. But near $0$ it leads far away, so it cannot settle there either.)
 :::
@@ -497,7 +500,7 @@ What if $F$ has such an $L$ only near the beginning? Then the future may end aft
 :::piece copier
 :::
 
-*Draw something on the sheet, whatever you like, and press "Copy".* The machine makes three copies of the sheet at half the size and pastes them on a new sheet. Then it does the same with this sheet, and so on. After eight copies one cannot tell any more what you have drawn. Do it with a dot, with your name, with a black sheet.
+*Draw something on the sheet, whatever you like, and press "Copy".* The machine makes three copies of the sheet at half the size and pastes them on a new sheet. Then it does the same with this sheet, and so on. After eight copies the large shapes look alike, whatever you have drawn, though one sheet may still have less ink on it than another. Do it with a dot, with your name, with a black sheet.
 
 By now you know this behaviour. It does not matter where one begins. So it looks like a contraction, whose points are *pictures*.
 
@@ -528,7 +531,7 @@ If $d(A, B) = 0$, each point of $A$ is a limit of points of $B$, and as $B$ is c
 :::
 
 :::try closer
-Let each $f_i$ shrink distances at least by the factor $q$. Show that $d(T(A), T(B)) \le q\,d(A, B)$.
+Let each $f_i$ shrink distances at least by the factor $q$, with $0 \le q < 1$. Show that $d(T(A), T(B)) \le q\,d(A, B)$.
 +++ Ours
 Let $r = d(A, B)$. A point of $T(A)$ has the form $f_i(a)$. There is a $b$ in $B$ within $r$ of $a$. Then $f_i(b)$ belongs to $T(B)$, and it is within $qr$ of $f_i(a)$. The other half is the same with $A$ and $B$ exchanged.
 :::
@@ -542,7 +545,7 @@ Each point of $K$ belongs to $U_n$, so it is within $r_n$ of $A_n$. Conversely, 
 That $K$ is a fixed point, and the only one, now follows as before: $d(T(A_n), T(K)) \le q\,d(A_n, K) \to 0$, so $A_{n+1}$ converges to $T(K)$ and to $K$.
 
 :::law Hutchinson's theorem
-Let $f_1, \dots, f_k$ be one or more maps of the plane that shrink all distances at least by a factor $q < 1$. Then there is exactly one bounded closed set $K$, not empty, with
+Let $f_1, \dots, f_k$ be one or more maps of the plane that shrink all distances at least by a factor $q$, with $0 \le q < 1$. Then there is exactly one bounded closed set $K$, not empty, with
 $$K = f_1(K) \cup \dots \cup f_k(K) .$$
 From every bounded closed set $A$ that is not empty, the walk $A, T(A), T^2(A), \dots$ converges to $K$.
 :::
@@ -576,7 +579,7 @@ You have proved it already, for any contraction, when you asked how far a walk s
 +++ Ours
 $d(x, p) \le \frac1{1-q}\,d(x, Tx)$ says here
 $$d(A, K) \le \frac{1}{1 - q}\; d\bigl(A,\ f_1(A) \cup \dots \cup f_k(A)\bigr) .$$
-So one only has to cover $A$ well with small copies of itself. If the *collage* is close to $A$, then so is $K$. The estimate that told a calculator when to stop now says how to draw a fern.
+So one has to cover $A$ well with small copies of itself, in both directions: each point of $A$ should be near to a copy, and each point of each copy near to $A$. A copy that lies far off spoils it, even if the others cover $A$ exactly. If the *collage* is close to $A$, then so is $K$. The estimate that told a calculator when to stop now says how to draw a fern.
 :::
 
 :::read R:dev.ana.contract.banach.one-proof-many-spaces | How many theorems is one contraction?
@@ -595,7 +598,7 @@ For each of these problems one has to choose a space, a distance and a step. Ope
 +++ A hint
 Look at the error in the form $1 - ax$.
 +++ Ours
-$1 - aT(x) = 1 - 2ax + a^2x^2 = (1 - ax)^2$. So the error $1 - ax$ is squared in each step. The walk goes to $\frac1a$ exactly when $|1 - ax_0| < 1$, that is, $0 < x_0 < \frac2a$. (For $x_0 = 0$ or $\frac2a$ it goes to $0$, and otherwise it runs away.) And $1 - ax$ is the error of $x$ as a share of $\frac1a$, so the number of correct digits doubles each time. For $x \ne 0$ it is Newton's method for $f(x) = \frac1x - a$, and one never has to divide.
+$1 - aT(x) = 1 - 2ax + a^2x^2 = (1 - ax)^2$. So the error $1 - ax$ is squared in each step. The walk goes to $\frac1a$ exactly when $|1 - ax_0| < 1$, that is, $0 < x_0 < \frac2a$. (For $x_0 = 0$ or $\frac2a$ it goes to $0$, and otherwise it runs away.) And $1 - ax$ is the error of $x$ as a share of $\frac1a$. If this share is $10^{-k}$ in size, the next one is $10^{-2k}$. So, counted in this way, the number of correct digits doubles in each step. For $x \ne 0$ it is Newton's method for $f(x) = \frac1x - a$, and one never has to divide.
 :::
 
 :::try matrix
@@ -634,14 +637,20 @@ Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ onl
 
 ## Still open
 
-**Which start leads where?** For $x^2 - 2$ the answer was simple: the positive numbers go to $\sqrt2$, the negative ones to $-\sqrt2$. With complex numbers it is as simple for every quadratic polynomial with two different zeros: each start goes to the nearer zero, if one of them is nearer. In 1879 Arthur Cayley asked the same for polynomials of degree three, and could not answer it. For $z^3 = 1$ here is what a computer draws. Each colour belongs to one of the three zeros.
+**Which start leads where?** For $x^2 - 2$ the answer was simple: the positive numbers go to $\sqrt2$, the negative ones to $-\sqrt2$. With complex numbers it is as simple for every quadratic polynomial with two different zeros: [each start goes to the nearer zero](A:ana.complex-dynamics.newton), if one of them is nearer. For if $a$ is the nearer zero and $b$ the other, a step squares the number $\frac{z - a}{z - b}$, as it did with $\sqrt2$ and $-\sqrt2$. In 1879 Arthur Cayley asked the same for polynomials of degree three, and could not answer it. For $z^3 = 1$ here is what a computer draws. Each colour belongs to one of the three zeros.
 
 :::piece basins
 :::
 
-*Press on a place where colours meet, to enlarge it.* Black are the starts that had not arrived after $60$ steps, and those from which one comes to $0$, where the step is not defined. Take for each zero all starts whose walk converges to it, however long it takes. Then wherever two of these three sets meet, the third is there as well.
+*Press on a place where colours meet, to enlarge it.* Black are the starts whose calculated walk is not within $0.001$ of a zero after $60$ steps at most, and those from which one comes to $0$, where the step is not defined. Take for each zero all starts whose walk converges to it, however long it takes. A place is on the border of such a set if it does not belong to the set, but has points of it as near as one likes. *Each place on the border of one of the three sets is on the border of the other two as well.*
 
-Here is the reason. Let $1$, $u$ and $v$ be the zeros, and let $w$ be a place that has points of the sets of $1$ and of $u$ as near as one likes. Each set is open, for a start near one that arrives arrives as well. And no two of them have a point in common. So $w$ belongs neither to the set of $1$ nor to that of $u$. Suppose that some disc round $w$ contains no point of the set of $v$. Then no walk from this disc comes near $v$, for it would be caught there. So with $z_n$ for the place after $n$ steps, the functions $\frac1{z_n - v}$ of the start stay below one bound on the whole disc, where the value is $0$ from the moment at which the walk meets the place $0$ and the next step leads to infinity. [A part of this list of functions converges](A:ana.conformal.montel) on the disc to a function that again has a derivative. On the points of the set of $1$ it is $\frac1{1 - v}$. [Then it is the same constant everywhere](A:ana.complex.identity) on the disc, also at $w$. So the walk from $w$ comes as near to $1$ as one likes, and is caught there. But $w$ does not belong to the set of $1$.
+Here is the reason. The step is $N(z) = \frac{2z^3 + 1}{3z^2}$, and for each of the three zeros $\zeta$
+$$N(z) - \zeta = (z - \zeta)^2\,\frac{2z + \zeta}{3z^2} .$$
+If $z$ is less than $\frac18$ away from $\zeta$, then $|2z + \zeta| < \frac{13}4$ and $|z| > \frac78$, and the new error is at most half of the old one. So a walk that comes so near is caught: it goes to $\zeta$. And a start near one that is caught by $\zeta$ is caught by $\zeta$ as well, since the place after $n$ steps depends continuously on the start as long as the walk has not met $0$. So the three sets are open, and no two of them have a point in common.
+
+Let $a$ be one of the zeros and $w$ a place on the border of its set. Let $v$ be either of the other two zeros. The place $w$ does not belong to the set of $v$, for this set is open and contains no point of the set of $a$. Suppose that some open disc round $w$ contains no point of the set of $v$. Then no walk from this disc comes nearer to $v$ than $\frac18$. Let $z_n$ be the place after $n$ steps, as a function of the start $z$. It is a quotient of two polynomials, $z_n = \frac{P_n(z)}{Q_n(z)}$, without a common zero. So
+$$\frac1{z_n - v} = \frac{Q_n(z)}{P_n(z) - v\,Q_n(z)} .$$
+The lower side is never $0$ on the disc, for there $z_n$ would be $v$. So these functions have a derivative on the whole disc, also where a walk has met $0$ and $Q_n$ is $0$. And none of their values is larger than $8$ in size. [A part of this list of functions converges](A:ana.conformal.montel) on the disc to a function that again has a derivative. On the points of the set of $a$, which are an open part of the disc, it is $\frac1{a - v}$. [Then it is the same constant everywhere](A:ana.complex.identity) on the disc, also at $w$, and it is not $0$. So the walk from $w$ never meets $0$. For after that the value would be $0$ at every later step, since infinity stays at infinity. And as the values at $w$ come as near to $\frac1{a - v}$ as one likes, the places come as near to $a$ as one likes, and the walk is caught there. But $w$ does not belong to the set of $a$.
 
 So the border is not a line, and it looks like parts of itself. It is a relative of the fern, though made in another way.
 

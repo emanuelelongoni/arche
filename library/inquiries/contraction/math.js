@@ -58,16 +58,16 @@ export function factor([a, b, c, d]) {
   return Math.sqrt((s + Math.sqrt(Math.max(0, s * s - 4 * (a * d - b * c) ** 2))) / 2);
 }
 
-/** Newton's method for z³ = 1: which root, and after how many steps. */
+/** Newton's method for z³ = 1: which root, and after how many steps the place is less than 0.001 away from it; -1 if this takes more than 60 steps, or if a step is not defined. */
 export function basin(x, y) {
-  for (let n = 0; n < 60; n++) {
+  for (let n = 0; ; n++) {
+    if ((x - 1) ** 2 + y * y < 1e-6) return [0, n];
+    if ((x + 0.5) ** 2 + (y - Math.sqrt(0.75)) ** 2 < 1e-6) return [1, n];
+    if ((x + 0.5) ** 2 + (y + Math.sqrt(0.75)) ** 2 < 1e-6) return [2, n];
+    if (n === 60) return [-1, n];
     const x2 = x * x - y * y, y2 = 2 * x * y, q = 3 * (x2 * x2 + y2 * y2);
     if (q === 0) return [-1, n];
     // z - (z³ - 1)/(3z²) = (2z + 1/z²)/3
     [x, y] = [(2 * x) / 3 + x2 / q, (2 * y) / 3 - y2 / q];
-    if ((x - 1) ** 2 + y * y < 1e-6) return [0, n];
-    if ((x + 0.5) ** 2 + (y - Math.sqrt(0.75)) ** 2 < 1e-6) return [1, n];
-    if ((x + 0.5) ** 2 + (y + Math.sqrt(0.75)) ** 2 < 1e-6) return [2, n];
   }
-  return [-1, 60];
 }

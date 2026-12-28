@@ -27,7 +27,7 @@ Still without a proof in the text or in the library:
 
 Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `top.singular.simplicial`, `grp.undecidable.novikov-boone`, `top.homotopy.deformation`, `top.singular.homotopy`.
 
-New in the text on 28 December 2026: that words in a group are threads in a net with one corner, for `grp.undecidable.novikov-boone`.
+New in the text on 28 December 2026: how every net is cut into a simplicial complex, for `top.singular.simplicial`, and that words in a group are threads in a net with one corner, for `grp.undecidable.novikov-boone`.
 
 ## The twisted band over a table
 
@@ -44,14 +44,14 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | The account $V - E + F = p - h + c$ | `top.simplicial.euler` (triangles only, for a field) |
 | The torus has 1, 2, 1 | `top.simplicial.torus` (one net) |
 | The disc and the band, with whole numbers and with fractions | `top.simplicial.projective-plane` (one net) |
-| Two nets on one shape (on trust in the text) | `top.singular.simplicial` (c) |
+| Two nets on one shape | `top.singular.simplicial` (c), for simplicial complexes; the text first cuts each net into such a complex |
 | Results that come from heights | `comb.heights.differences`, `comb.heights.loops` |
 | Exchange rates | `x.comb.heights.rates` |
 | The linking number | `top.intersections.linking` (smooth curves, by an integral) |
 | Two blankets | `top.simplicial.mayer-vietoris` |
 | The bars | `ring.quivers.barcode` (b), by adding earlier columns to later ones |
 
-Three differences of convention. The sign of a crossing here is the opposite of the one in `top.intersections.linking` (c): the upper thread to the east and the lower one to the south count $+1$ here. Whether the number is $0$, or even, does not depend on this. A difference of heights is here the beginning less the end, in `comb.heights.differences` the end less the beginning. And `top.simplicial.torus` calculates with one net of seven corners, while `top.singular.simplicial` (c) speaks of nets of triangles, so a glued polygon has to be cut into such a net first.
+Three differences of convention. The sign of a crossing here is the opposite of the one in `top.intersections.linking` (c): the upper thread to the east and the lower one to the south count $+1$ here. Whether the number is $0$, or even, does not depend on this. A difference of heights is here the beginning less the end, in `comb.heights.differences` the end less the beginning. And `top.simplicial.torus` calculates with one net of seven corners, while `top.singular.simplicial` (c) speaks of nets of triangles, so a glued polygon has to be cut into such a net first. The passage after the task `refine` does this.
 
 No atom was found, by a search through names and words, for these: heights and rounds as the two parts of all results; the watched forest; the task of the two walls for closed sets in space; what an arc or a closed curve leaves outside; no twisted band over a table; the surface of the drilled cube; the shape made of numbers.
 
@@ -63,4 +63,4 @@ No atom was found, by a search through names and words, for these: heights and r
 
 `check.mjs` tests by numbers the counts of the text on nets, the piece-by-piece account, the sensors of the piece, the split of results, the two threads, the shuffles, the bars, the hexagon and the numbers up to 30. A test by numbers proves none of the general statements, and nothing in chapter 6 but the linking number of the picture is tested.
 
-All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded. A script used every piece at 1100 and 390 pixels and measured that its height does not change. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody has reviewed the mathematics independently.
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded. A script used every piece at 1100 and 390 pixels and measured that its height does not change. Safari, Firefox and a real phone were not tried. Which claims have a certificate, and for what scope, is written in `mathematics.yaml`. The independent review by GPT-6.3 Astra, with its findings and the answers, is in the comments on pull request 2177.

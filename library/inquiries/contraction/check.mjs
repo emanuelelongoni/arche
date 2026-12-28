@@ -47,3 +47,17 @@ for (const m of Object.values(X.machines)) {
   }
 }
 assert.equal(X.basin(2, 0.01)[0], 0);
+assert.deepEqual([X.basin(1, 0), X.basin(-0.5, 0), X.basin(0, 0)], [[0, 0], [0, 1], [-1, 0]]);
+// close to a zero of z³ - 1 a step cuts the error to less than half
+for (let i = 0; i < 2000; i++) {
+  const t = (Math.PI * i) / 1000, s = 0.1249 * ((i % 7) + 1) / 7, x = 1 + s * Math.cos(t), y = s * Math.sin(t);
+  const x2 = x * x - y * y, y2 = 2 * x * y, q = 3 * (x2 * x2 + y2 * y2);
+  assert(Math.hypot((2 * x) / 3 + x2 / q - 1, (2 * y) / 3 - y2 / q) < s / 2);
+}
+// the cosine from 1: what the slope predicts, and what happens
+{
+  const p = 0.7390851332151607, s = Math.sin(p), e = 1 - p;
+  assert(e * s ** 54 > 1e-10 && e * s ** 55 < 1e-10);
+  near(Math.abs(run(Math.cos, 1, 54) - p), 1.45e-10, 1e-12);
+  near(Math.abs(run(Math.cos, 1, 55) - p), 0.98e-10, 1e-12);
+}

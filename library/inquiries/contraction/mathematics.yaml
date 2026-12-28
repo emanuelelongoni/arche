@@ -33,7 +33,7 @@
     scope: "Real Banach spaces with derivative within the interval, uniqueness on it and uniform convergence for every continuous initial curve by factorial bounds and Picard.power."
 - id: hutchinson-walk
   place: 'The law "Hutchinson''s theorem"'
-  claim: 'Let $f_1, \dots, f_k$, $k \ge 1$, be maps of the plane that shrink all distances at least by a factor $q < 1$. From every bounded closed set $A$ that is not empty, the walk of $T(A) = f_1(A) \cup \dots \cup f_k(A)$ converges, in Hausdorff''s distance, to the one bounded closed set $K$, not empty, with $T(K) = K$.'
+  claim: 'Let $f_1, \dots, f_k$, $k \ge 1$, be maps of the plane that shrink all distances at least by a factor $q$ with $0 \le q < 1$. From every bounded closed set $A$ that is not empty, the walk of $T(A) = f_1(A) \cup \dots \cup f_k(A)$ converges, in Hausdorff''s distance, to the one bounded closed set $K$, not empty, with $T(K) = K$.'
   lean:
     status: certified
     path: lean/Arche/Lessons/Astra/ClaimsContraction1/Sets.lean
@@ -65,7 +65,7 @@
     scope: "The derivative and actual Newton step for every nonzero real input, with the cotangent identity and defined doubled cotangent."
 - id: dust-everywhere
   place: 'Try dust'
-  claim: 'Let $f_1, \dots, f_k$ be maps of the plane that shrink all distances at least by a factor $q < 1$, and $K$ the set of Hutchinson''s theorem. Let the maps be chosen independently, in each step with the same positive chances $p_1, \dots, p_k$ of sum $1$. Then for each start $x_0$, with probability $1$, for every point $z$ of $K$ and every $\varepsilon > 0$ some place $x_n$ of the walk has a distance less than $\varepsilon$ from $z$.'
+  claim: 'Let $f_1, \dots, f_k$ be maps of the plane that shrink all distances at least by a factor $q$ with $0 \le q < 1$, and $K$ the set of Hutchinson''s theorem. Let the maps be chosen independently, in each step with the same positive chances $p_1, \dots, p_k$ of sum $1$. Then for each start $x_0$, with probability $1$, for every point $z$ of $K$ and every $\varepsilon > 0$ some place $x_n$ of the walk has a distance less than $\varepsilon$ from $z$.'
   lean:
     status: open
 - id: three-basins

@@ -138,7 +138,13 @@ A new edge that ends in a new corner joins something. What does the last piece d
 *The face.* Begin with the net that has the whole face, and take the face out. Put in the new edge. Its ends lie in one piece, so $h$ rises by $1$. Now put in the first half. Its rim contains the new edge, which no other face has. So it is no rim yet, and $h$ falls by $1$. Now the second half is missing. The rims of the two halves have the rim of the whole face as their sum. So the rim of the second half is a rim exactly if the rim of the whole face would have been one. So it does to the account just what the whole face did.
 :::
 
-So making a net finer changes nothing. [The three numbers are even the same for any two nets on the same shape](A:top.singular.simplicial). They belong to the shape, and the net is only a scaffolding.
+So making a net finer changes nothing. And every net can be made so fine that all its faces are triangles with three different corners, and two triangles have nothing in common, or one corner, or one whole edge. We speak of nets with finitely many pieces, in which each face is a polygon that is sewn on along a closed walk of one or more edges. The walk may use an edge twice, even if the edge then drops out of the rim.
+
+First cut each edge into three. In each face put a new corner, and join it to one corner on the walk about the face. This new edge ends blindly, so it is in no round, and the rim of the face does not change. Then follow the walk and join the new corner to each corner that comes, with a new edge each time, also if the walk has been at this corner before. Now all faces are triangles, and each has three different corners. But two of them may still have two corners in common and not the edge between them.
+
+So cut all of them once more: each edge into two by a new corner, and each triangle into six, by a new corner inside that is joined to the six corners on its rim. Each small triangle then has one old corner, the middle of one edge and the inside of one triangle as its corners. These three belong to it alone, for different edges have different middles, and the corners of a triangle are different. In the same way the ends of a small edge belong to it alone. So what two small triangles have in common is just what their common corners span.
+
+[For nets of such triangles the three numbers, counted with even and odd, depend only on the shape](A:top.singular.simplicial). So they are the same for any two nets on the same shape. They belong to the shape, and the net is only a scaffolding.
 
 Enrico Betti studied such numbers in 1871, and Henri Poincaré named them after him. It was Poincaré who built a theory on rounds and rims, in 1895.
 
@@ -543,7 +549,7 @@ For the two sides of the square, this thread is the rim of the square, and it ca
 On the ball with ears choose a corner on the ball. Let $a$ go from there over the ball to the first ear, once round it, and back the same way, and let $b$ do so with the second ear. Let the ears do the two shuffles of the last task, and let the ball do nothing. The faces lie only on the ball, so all fits. But $a\,b\,a^{-1}b^{-1}$ moves the cups.
 :::
 
-So rounds see less than threads. In return they can be calculated. For rounds there is an elimination that always comes to an end. For threads there is no such method. Take a net with a single corner, a closed edge for each letter of an alphabet, and a face for each of finitely many rules, which say that certain words count as nothing. Then a thread is a word, in which a letter may also be undone, and pulling it by our steps is calculating with the rules. [There are lists of letters and rules](A:grp.undecidable.novikov-boone) for which no program decides for every word whether it counts as nothing.
+So rounds see less than threads. In return they can be calculated. For rounds there is an elimination that always comes to an end. For threads there is no such method. Take a net with a single corner, a closed edge for each letter of an alphabet, and finitely many rules, which say that certain words count as nothing. The empty word needs no rule. For each rule a face is sewn on along the walk that the word spells. Then a thread is a word, in which a letter may also be undone, and pulling it by our steps is calculating with the rules. For a step across a face exchanges one part of its rim for the rest of it, run through the other way, and by the rule both are worth the same. Conversely, take a word that counts as nothing. If one may put in and take out letters beside their inverses, it can be brought to a row of pieces of one form: go out along some word, run through a rule forwards or backwards, and come back by the same word. For call two words equal if they differ by such a row. Rows can be joined and run backwards, and if one goes out along a word, through a row and back, that is a row again. So with this agreement one can calculate, and all rules count as nothing. And whoever lets the rules count as nothing must let every row do so. Now each rule can be pulled across its face, and then the way out and the way back undo each other. [There are lists of letters and rules](A:grp.undecidable.novikov-boone) for which no program decides for every word whether it counts as nothing.
 
 ## How large is a hole?
 
@@ -630,13 +636,13 @@ The net has $\frac{n(n-1)}2 - n + 1 = \frac{(n-1)(n-2)}2$ independent rounds. Th
 :::
 
 :::try numbers
-**A shape made of numbers.** The corners are the primes up to $n$. A set of primes is a piece of the shape if its product is at most $n$: two primes make an edge, three a triangle, four a tetrahedron, and so on. Continue the account to all dimensions, with $V - E + F - T + \dots$ on the left. Which sum over the numbers up to $n$ does it give? Draw the shape for $n = 30$ and count its holes.
+**A shape made of numbers.** The corners are the primes up to $n$. Here $n$ is a whole number from $1$ on. A set of one or more primes is a piece of the shape if its product is at most $n$: two primes make an edge, three a triangle, four a tetrahedron, and so on. Continue the account to all dimensions, with $V - E + F - T + \dots$ on the left. Which sum over the numbers up to $n$ does it give? Draw the shape for $n = 30$ and count its holes.
 +++ A hint
 Each piece belongs to its product. Which numbers occur?
 +++ Another hint
 Up to $30$ the edges are $6, 10, 14, 15, 21, 22, 26$. Is there a triangle?
 +++ Ours
-Each set of primes has a product, and different sets have different ones. The products are the numbers from $2$ to $n$ that no square greater than $1$ divides. A number with $j$ prime factors is counted with $+$ if $j$ is odd and with $-$ if $j$ is even. Usually one takes the opposite signs, writes $\mu(k)$ for them, and $0$ if a square divides $k$. As $\mu(1) = 1$,
+Each set of one or more primes has a product, and different sets have different ones. The products are the numbers from $2$ to $n$ that no square greater than $1$ divides. A number with $j$ prime factors is counted with $+$ if $j$ is odd and with $-$ if $j$ is even. Usually one takes the opposite signs, writes $\mu(k)$ for them, and $0$ if a square divides $k$. As $\mu(1) = 1$,
 $$V - E + F - \dots = 1 - \bigl(\mu(1) + \mu(2) + \dots + \mu(n)\bigr) .$$
 
 For $n = 30$ the corners are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$, ten of them. There are seven edges, and one triangle, $30 = 2 \cdot 3 \cdot 5$. So the number is $10 - 7 + 1 = 4$. The primes $17, 19, 23, 29$ stand alone. The others hang together: $2$ with $3, 5, 7, 11, 13$, and $3$ with $5$ and $7$. So $p = 5$. There are $7 - 10 + 5 = 2$ independent rounds: $2, 3, 5$ and $2, 3, 7$. The first is filled by the triangle. The second is not, since $42 > 30$. So $h = 1$, and $5 - 1 + 0 = 4$.
@@ -653,7 +659,7 @@ The shape made of numbers was studied by Anders Björner. Its alternating sum is
 :::ours
 **Our answer.** A hole is a round that is not a rim. One cannot point at it, but one can go round it, and two rounds go about the same if they differ only by the rim of something. How many holes there are is the number of rounds that are independent of each other in this sense. So a hole is no thing, and no place either. It is what is left when from all that closes one takes away all that is filled.
 
-For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a face, changes exactly one entry of the account, by one. It is enough to have a list that says for each edge where it begins and ends, and for each face how often its rim runs through each edge, forwards and backwards. A map is not needed.
+For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a face, changes exactly one entry of the account, by one. It is enough to have a list that names every corner, also one at which no edge ends, and that says for each edge where it begins and ends, and for each face how often its rim runs through each edge, forwards and backwards. A map is not needed.
 
 One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. With fractions both ways give the same number.
 

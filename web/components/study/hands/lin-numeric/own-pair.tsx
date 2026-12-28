@@ -13,6 +13,11 @@ const [CX, CY] = [230, 200];
 const at = ([x, y]: Vec, k = S) => `${(CX + x * k).toFixed(1)} ${(CY - y * k).toFixed(1)}`;
 const ROUND = Array.from({ length: 181 }, (_, i) => unit(i * 2));
 const percent = (v: number) => (v >= 9.95 ? dec(v, 0) : v >= 0.095 ? dec(v, 1) : dec(v, 3));
+/** A promise is rounded up, so that what is shown is never less than the bound. */
+const atMost = (v: number) => {
+  const n = v >= 9.95 ? 0 : v >= 0.095 ? 1 : 3;
+  return dec(Math.ceil(v * 10 ** n - 1e-9) / 10 ** n, n);
+};
 const near = (x: number, to: number) => Math.abs(x - to) < 1.5;
 
 function Entry({ s }: { s: number }) {
@@ -66,17 +71,17 @@ function ErrorOf() {
       <p className="lab">In the circle only directions are shown. The green arm is the thing itself, the other one its error, drawn on a scale of its own.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.5em" } as React.CSSProperties}>
         <p className="big">
-          An error of 1% in the right side becomes one of {percent(g)}% in the answer.
+          An error of 1% in the right side becomes one of about {percent(g)}% in the answer.
         </p>
         <p>
           {s === 0
             ? "Your matrix keeps all lengths. No direction is better or worse than another."
-            : g > k * 0.9995
+            : b % 180 === 45 && e % 180 === 135
               ? "This is the worst that can happen: κ times as much. The right side lies on the direction that is stretched most, and the error on the one that is squeezed."
-              : g < 1.0005 / k
-                ? "This is the best that can happen. The answer is exact far beyond the data, and nobody has earned it."
+              : b % 180 === 135 && e % 180 === 45
+                ? "This is the best that can happen. The answer is better than the data, and nobody has earned it."
                 : g > 1
-                  ? `With other directions it could be as much as ${percent(k)}%.`
+                  ? `With other directions it could be as much as κ times 1%, about ${percent(k)}%.`
                   : "Here the answer is no worse than the data. With other directions it could be."}
         </p>
       </div>
@@ -123,14 +128,14 @@ function Answer() {
             {j.error === 0 ? "This is the true answer." : j.back < 0.01 && j.error > 0.3 ? "Nearly fits, and is far away." : j.back < 0.01 ? "Nearly fits." : "Does not fit."}
           </p>
           <p>
-            The answer ({dec(y[0])}, {dec(y[1])}) is wrong by {percent(j.error * 100)}%. It solves exactly a system that differs from yours by {percent(j.back * 100)}%.
+            The answer ({dec(y[0])}, {dec(y[1])}) is wrong by about {percent(j.error * 100)}%. It solves exactly a system that differs from yours by about {percent(j.back * 100)}%.
           </p>
           <p>
             {j.error === 0
               ? "Now pull it away along the lines, and then across them."
               : j.bound === null
-                ? `Here ε times κ is ${dec(j.back * condition(s))}, which is not less than 1. The theorem promises nothing.`
-                : `From this and κ the theorem promises an error of at most ${percent(j.bound * 100)}%.`}
+                ? `Here ε times κ is about ${dec(j.back * condition(s))}, which is not less than 1. The theorem promises nothing.`
+                : `From this and κ the theorem promises an error of at most ${atMost(j.bound * 100)}%.`}
           </p>
           {len(minus(y, [1, 1])) > 0 && s < 0.9 && <p className="lab">Make the entry larger, and see how far away an answer can lie that nearly fits.</p>}
         </div>

@@ -48,7 +48,7 @@ theorem tight {n : ℕ} (hn : 3 ≤ n) {s : ℝ} (_ : -1 ≤ s) (_ : s < 1) {N :
     unfold g
     split
     · subst j
-      simp [real_inner_self_eq_norm_sq, hx]
+      simp [hx]
     · have h := abs_real_inner_le_norm (x i) (x j)
       rw [hx,hx,mul_one] at h
       exact neg _ (abs_le.mp h).1 (sep i j ‹_›)

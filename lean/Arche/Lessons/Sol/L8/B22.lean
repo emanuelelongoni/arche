@@ -560,7 +560,18 @@ theorem ex13 :
           Equiv.swap 0 3 * Equiv.swap 1 2} ∧
       Nonempty (K ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ K.Normal) ∧
     Nat.card {H : Subgroup S4 //
-      Nonempty (H ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ ¬ H.Normal} = 3 := by
+      Nonempty (H ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ ¬ H.Normal} = 3 ∧
+    (∃ H : Subgroup S4, (H : Set S4) =
+        {1, Equiv.swap 0 2, Equiv.swap 1 3, Equiv.swap 0 2 * Equiv.swap 1 3} ∧
+      Nonempty (H ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ ¬ H.Normal) ∧
+    (∃ H : Subgroup S4, (H : Set S4) =
+        {1, Equiv.swap 0 3, Equiv.swap 1 2, Equiv.swap 0 3 * Equiv.swap 1 2} ∧
+      Nonempty (H ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ ¬ H.Normal) ∧
+    (∀ H : Subgroup S4,
+      (Nonempty (H ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ ¬ H.Normal) ↔
+        (H : Set S4) = {1, Equiv.swap 0 1, Equiv.swap 2 3, Equiv.swap 0 1 * Equiv.swap 2 3} ∨
+        (H : Set S4) = {1, Equiv.swap 0 2, Equiv.swap 1 3, Equiv.swap 0 2 * Equiv.swap 1 3} ∨
+        (H : Set S4) = {1, Equiv.swap 0 3, Equiv.swap 1 2, Equiv.swap 0 3 * Equiv.swap 1 2}) := by
   have notnormal : ∀ s (hs : s ∈ fourSets), (∃ g x : S4, x ∈ s ∧ g * x * g⁻¹ ∉ s) →
       ¬ (subgroupOf4 s hs).Normal := by
     intro s hs ⟨g, x, hx, hg⟩ hn
@@ -594,7 +605,45 @@ theorem ex13 :
         exact ⟨⟨s, this⟩, Subtype.ext e⟩
     rw [← Nat.card_congr key, Nat.card_eq_fintype_card, Fintype.card_coe]
   refine ⟨⟨subgroupOf4 _ m1, ?_, subgroupOf4_v4 _ m1, n1⟩, ?_,
-    ⟨subgroupOf4 _ mk, ?_, subgroupOf4_v4 _ mk, kn⟩, ?_⟩
+    ⟨subgroupOf4 _ mk, ?_, subgroupOf4_v4 _ mk, kn⟩, ?_,
+    ⟨subgroupOf4 _ m2, ?c2, subgroupOf4_v4 _ m2, n2⟩,
+    ⟨subgroupOf4 _ m3, ?c3, subgroupOf4_v4 _ m3, n3⟩, ?all⟩
+  case c2 => simp [subgroupOf4, pairing]
+  case c3 => simp [subgroupOf4, pairing]
+  case all =>
+    have c : ∀ s (hs : s ∈ fourSets) (a b c d : Fin 4), s = pairing a b c d →
+        (subgroupOf4 s hs : Set S4) =
+          {1, Equiv.swap a b, Equiv.swap c d, Equiv.swap a b * Equiv.swap c d} := by
+      rintro s hs a b c d rfl
+      simp [subgroupOf4, pairing]
+    intro H
+    constructor
+    · rintro ⟨hv, hn⟩
+      obtain ⟨s, hs, hsH⟩ := mem_fourSets_of_v4 H hv
+      have e : subgroupOf4 s hs = H := SetLike.coe_injective hsH.symm
+      subst e
+      have := hs
+      simp only [fourSets, Finset.mem_insert, Finset.mem_singleton] at this
+      rcases this with h | h | h | h
+      · exact Or.inl (c s hs _ _ _ _ h)
+      · exact Or.inr (Or.inl (c s hs _ _ _ _ h))
+      · exact Or.inr (Or.inr (c s hs _ _ _ _ h))
+      · subst h
+        exact absurd kn hn
+    · have go : ∀ s (hs : s ∈ fourSets) (a b c' d : Fin 4), s = pairing a b c' d →
+          ¬ (subgroupOf4 s hs).Normal →
+          (H : Set S4) = {1, Equiv.swap a b, Equiv.swap c' d,
+            Equiv.swap a b * Equiv.swap c' d} →
+          Nonempty (H ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧ ¬ H.Normal := by
+        intro s hs a b c' d h hn hH
+        have e : subgroupOf4 s hs = H :=
+          SetLike.coe_injective ((c s hs _ _ _ _ h).trans hH.symm)
+        subst e
+        exact ⟨subgroupOf4_v4 s hs, hn⟩
+      rintro (h | h | h)
+      · exact go _ m1 _ _ _ _ rfl n1 h
+      · exact go _ m2 _ _ _ _ rfl n2 h
+      · exact go _ m3 _ _ _ _ rfl n3 h
   · simp [subgroupOf4, pairing]
   · refine Eq.trans ?_ fourSets_card
     exact count _ fourSets (Finset.Subset.refl _) (fun _ h => h)

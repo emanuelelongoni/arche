@@ -515,7 +515,16 @@ theorem binary_tetrahedral :
       Subgroup.zpowers (QuotientGroup.mk' N w) = ⊤ ∧
       Nat.card {x : T // orderOf x = 1} = 1 ∧ Nat.card {x : T // orderOf x = 2} = 1 ∧
       Nat.card {x : T // orderOf x = 4} = 6 ∧ Nat.card {x : T // orderOf x = 3} = 8 ∧
-      Nat.card {x : T // orderOf x = 6} = 8) ∧
+      Nat.card {x : T // orderOf x = 6} = 8 ∧
+      (∀ x : T, orderOf x = 1 ↔ ((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = 1) ∧
+      (∀ x : T, orderOf x = 2 ↔ ((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = -1) ∧
+      (∀ x : T, orderOf x = 4 ↔ ∃ e : ℝ, (e = 1 ∨ e = -1) ∧
+        (((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = ⟨0, e, 0, 0⟩ ∨ ((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = ⟨0, 0, e, 0⟩ ∨
+          ((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = ⟨0, 0, 0, e⟩)) ∧
+      (∀ x : T, orderOf x = 6 ↔ ∃ t u v : ℝ, (t = 1 ∨ t = -1) ∧ (u = 1 ∨ u = -1) ∧
+        (v = 1 ∨ v = -1) ∧ ((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = ⟨1 / 2, t / 2, u / 2, v / 2⟩) ∧
+      (∀ x : T, orderOf x = 3 ↔ ∃ t u v : ℝ, (t = 1 ∨ t = -1) ∧ (u = 1 ∨ u = -1) ∧
+        (v = 1 ∨ v = -1) ∧ ((x : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = ⟨-(1 / 2), t / 2, u / 2, v / 2⟩)) ∧
     -- the test of the conjecture
     (Nat.card S = 24 ∧ (∀ g : S, orderOf g = 2 ↔ g.val = -1) ∧
       (∃ M : Subgroup S, M.Normal ∧ (∀ g, g ∈ M ↔ g ^ 4 = 1) ∧
@@ -624,7 +633,7 @@ theorem binary_tetrahedral :
     refine ⟨T, Q8, hN, eT 8, memT, ?_, cardT, h8, ?_, ?_, ?_, ?_, cardq,
       isCyclic_of_prime_card cardq,
       (Subgroup.eq_top_iff' _).2 (fun y => mem_zpowers_of_prime_card cardq hw),
-      ?_, ?_, ?_, ?_, ?_⟩
+      ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro q hq
       obtain ⟨i, rfl⟩ := (InT_iff q).1 hq
       exact ⟨U i, ⟨i, rfl⟩, rfl⟩
@@ -681,6 +690,63 @@ theorem binary_tetrahedral :
     · rw [hw2]
       have h := par 16 (-1) (Or.inr rfl) (by decide)
       simpa using h
+    rotate_left 5
+    · have val : ∀ i : Fin 24, (((eT i : T) : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = Q i := fun _ => rfl
+      have at_ : ∀ (i j : Fin 24) (q : ℍ[ℝ]), Q j = q → (Q i = q ↔ i = j) := by
+        rintro i j q rfl
+        exact Q_injective.eq_iff
+      have halves : ∀ (e : ℤ) (c : ℝ), c = (e : ℝ) / 2 → (e = 1 ∨ e = -1) → ∀ i : Fin 24,
+          (∀ i : Fin 24, (vec i).1 = e → ((vec i).2.1 = 1 ∨ (vec i).2.1 = -1) ∧
+            ((vec i).2.2.1 = 1 ∨ (vec i).2.2.1 = -1) ∧
+            ((vec i).2.2.2 = 1 ∨ (vec i).2.2.2 = -1)) →
+          ((vec i).1 = e ↔ ∃ t u v : ℝ, (t = 1 ∨ t = -1) ∧ (u = 1 ∨ u = -1) ∧
+            (v = 1 ∨ v = -1) ∧ Q i = ⟨c, t / 2, u / 2, v / 2⟩) := by
+        intro e c hc _ i H
+        have key : ∀ n : ℤ, (n = 1 ∨ n = -1) → ((n : ℝ) = 1 ∨ (n : ℝ) = -1) := by
+          rintro n (rfl | rfl) <;> simp
+        constructor
+        · intro h
+          obtain ⟨h2, h3, h4⟩ := H i h
+          refine ⟨_, _, _, key _ h2, key _ h3, key _ h4, ?_⟩
+          rw [hc, ← h]; rfl
+        · rintro ⟨t, u, v, _, _, _, h⟩
+          have h1 := congrArg QuaternionAlgebra.re h
+          simp only [Q, quat] at h1
+          rw [hc] at h1
+          exact_mod_cast (show ((vec i).1 : ℝ) = e by linarith)
+      have q0 : Q 1 = -1 := by ext <;> simp [Q, quat, vec] <;> norm_num
+      refine ⟨fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩ <;>
+        obtain ⟨i, rfl⟩ := eT.surjective x <;> rw [orderOf_eT, val]
+      · rw [at_ i 0 1 Q_zero]
+        revert i; decide
+      · rw [at_ i 1 (-1) q0]
+        revert i; decide
+      · have a2 : Q 2 = ⟨0, 1, 0, 0⟩ := by ext <;> simp [Q, quat, vec]
+        have a3 : Q 3 = ⟨0, -1, 0, 0⟩ := by ext <;> simp [Q, quat, vec] <;> norm_num
+        have a4 : Q 4 = ⟨0, 0, 1, 0⟩ := by ext <;> simp [Q, quat, vec]
+        have a5 : Q 5 = ⟨0, 0, -1, 0⟩ := by ext <;> simp [Q, quat, vec] <;> norm_num
+        have a6 : Q 6 = ⟨0, 0, 0, 1⟩ := by ext <;> simp [Q, quat, vec]
+        have a7 : Q 7 = ⟨0, 0, 0, -1⟩ := by ext <;> simp [Q, quat, vec] <;> norm_num
+        have h : ∀ i : Fin 24, ord i = 4 ↔
+            (i = 2 ∨ i = 4 ∨ i = 6) ∨ (i = 3 ∨ i = 5 ∨ i = 7) := by decide
+        rw [h]
+        constructor
+        · rintro (hi | hi)
+          · refine ⟨1, Or.inl rfl, ?_⟩
+            rwa [at_ i 2 _ a2, at_ i 4 _ a4, at_ i 6 _ a6]
+          · refine ⟨-1, Or.inr rfl, ?_⟩
+            rwa [at_ i 3 _ a3, at_ i 5 _ a5, at_ i 7 _ a7]
+        · rintro ⟨e, rfl | rfl, hq⟩
+          · rw [at_ i 2 _ a2, at_ i 4 _ a4, at_ i 6 _ a6] at hq
+            exact Or.inl hq
+          · rw [at_ i 3 _ a3, at_ i 5 _ a5, at_ i 7 _ a7] at hq
+            exact Or.inr hq
+      · have h : ∀ i : Fin 24, ord i = 6 ↔ (vec i).1 = 1 := by decide
+        rw [h]
+        exact halves 1 (1 / 2) (by norm_num) (Or.inl rfl) i (by decide)
+      · have h : ∀ i : Fin 24, ord i = 3 ↔ (vec i).1 = -1 := by decide
+        rw [h]
+        exact halves (-1) (-(1 / 2)) (by norm_num) (Or.inr rfl) i (by decide)
     all_goals
       rw [count_eT _ (fun i => ord i = _) (fun i => by rw [orderOf_eT])]
       decide

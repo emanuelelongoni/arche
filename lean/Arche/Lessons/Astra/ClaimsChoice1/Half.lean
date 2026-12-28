@@ -142,8 +142,223 @@ lemma opening {x : Shoe A B} (hx : x.2 = false) (n : ℕ) :
     exact ⟨z,⟨.cons (by rwa [twice]) (y := tie e y) (by rwa [twice])
       (by rwa [twice]) (by rwa [twice]),hz⟩,hz'⟩
 
-#print axioms Skip.length
-#print axioms down
-#print axioms opening
-#print axioms closing
-#print Acc.rec
+
+/-- With no unmatched person in a direction there are arbitrarily many matches. -/
+def full (e : A × Bool ≃ B × Bool) (x : Shoe A B) := ∀ n, depth e x n
+def paired (e : A × Bool ≃ B × Bool) (x : Shoe A B) := full e x ∧ full e (tie e x)
+
+lemma full_tie (x : Shoe A B) : full e (tie e x) ↔ full e (flip x) := by
+  cases h : x.2
+  · constructor
+    · exact fun f n => down ((opening h n).mp (f _)) (Nat.le_add_right ..)
+    · rintro f (_|n)
+      · trivial
+      · exact (opening h n).mpr (f _)
+  · constructor
+    · exact fun f n => (closing h n).mp (f _)
+    · rintro f (_|n)
+      · trivial
+      · exact (closing h n).mpr (f _)
+
+lemma flip_full (x : Shoe A B) : full e (tie e (flip x)) ↔ full e x := by
+  rw [full_tie,flip_flip]
+
+lemma paired_tie (x : Shoe A B) : paired e (tie e x) ↔ paired e x := by
+  unfold paired
+  rw [twice,and_comm]
+
+lemma paired_flip (x : Shoe A B) : paired e (flip x) ↔ paired e x := by
+  unfold paired
+  rw [flip_full,full_tie,and_comm]
+
+lemma Skip.paired_iff {x y : Shoe A B} (h : Skip e x y) : paired e y ↔ paired e x := by
+  induction h with
+  | nil => rfl
+  | cons _ _ _ _ ih jh =>
+    rw [jh,paired_flip,paired_tie,ih,paired_flip,paired_tie]
+
+def wide (e : A × Bool ≃ B × Bool) (x : Shoe A B) (n : ℕ) :=
+  depth e x n ∨ depth e (tie e x) n
+
+lemma height {x : Shoe A B} (hx : x.2 = true) (n : ℕ) :
+    wide e x (n+1) ↔ wide e (flip x) n := by
+  unfold wide
+  rw [closing hx]
+  cases n with
+  | zero => exact ⟨fun _ => .inl trivial,fun _ => .inr trivial⟩
+  | succ n =>
+    rw [opening (show (flip x).2 = false by simp [flip,hx]), flip_flip, or_comm]
+
+def bottom (e : A × Bool ≃ B × Bool) (x : Shoe A B) (n : ℕ) :=
+  wide e x n ∧ ¬wide e x (n+1)
+
+lemma unique_bottom {x : Shoe A B} {n m : ℕ} (h : bottom e x n) (g : bottom e x m) :
+    n = m := by
+  have aux {i j : ℕ} (hi : bottom e x i) (hj : bottom e x j) : j ≤ i :=
+    Nat.le_of_not_gt fun lt => hi.2 (hj.1.imp (fun k => down k lt) (fun k => down k lt))
+  exact Nat.le_antisymm (aux g h) (aux h g)
+
+lemma bottom_flip {x : Shoe A B} (hx : x.2 = true) (n : ℕ) :
+    bottom e x (n+1) ↔ bottom e (flip x) n := by
+  unfold bottom
+  rw [height hx,height hx]
+
+section
+variable (em : ∀ p : Prop, Decidable p)
+include em
+
+lemma has_bottom {x : Shoe A B}
+    (left : ¬ full e x) (right : ¬ full e (tie e x)) :
+    ∃ n, bottom e x n := by
+  let _ := em
+  apply Decidable.byContradiction
+  intro no
+  have all (n : ℕ) : wide e x n := by
+    induction n with
+    | zero => exact .inl trivial
+    | succ n ih => exact Decidable.byContradiction fun w => no ⟨n,ih,w⟩
+  apply left
+  intro n
+  apply Decidable.byContradiction
+  intro k
+  apply right
+  intro m
+  rcases all (n+m) with a | a
+  · exact (k (down a (Nat.le_add_right ..))).elim
+  · exact down a (Nat.le_add_left ..)
+
+end
+
+
+def even : ℕ → Prop
+  | 0 => True
+  | n+1 => ¬even n
+
+/-- With one kind of survivor, orient toward that end. With two, orient
+from A to B across the bottom gap, transporting by parity to this edge. -/
+def out (e : A × Bool ≃ B × Bool) (x : Shoe A B) :=
+  full e x ∨ ∃ n, bottom e x n ∧ (red x ↔ even n)
+
+lemma out_bottom {x : Shoe A B} {n : ℕ} (h : bottom e x n) :
+    out e x ↔ (red x ↔ even n) := by
+  constructor
+  · rintro (k | ⟨m,g,p⟩)
+    · exact (h.2 (.inl (k _))).elim
+    · rwa [unique_bottom h g]
+  · exact fun p => .inr ⟨n,h,p⟩
+
+lemma out_false {x : Shoe A B} (l : ¬full e x) (r : full e (tie e x)) : ¬out e x := by
+  rintro (h|⟨n,h,_⟩)
+  · exact l h
+  · exact h.2 (.inr (r _))
+
+variable (em : ∀ p : Prop, Decidable p)
+include em
+
+lemma not_iff {p q : Prop} : (¬p ↔ q) ↔ ¬ (p ↔ q) := by
+  let _ := em
+  cases em p with
+  | isTrue h => simp [h]
+  | isFalse h => simp [h,Decidable.not_not]
+
+lemma turn {x : Shoe A B} (h : ¬ paired e x) :
+    (out e (tie e x) ↔ ¬out e x) ∧ (out e (flip x) ↔ ¬out e x) := by
+  let _ := em
+  have k := full_tie (e := e) x
+  have j := flip_full (e := e) x
+  cases em (full e x) with
+  | isTrue l =>
+    have r : ¬full e (tie e x) := fun r => h ⟨l,r⟩
+    have f := out_false (x := tie e x) r (by rwa [twice])
+    have g := out_false (x := flip x) (fun a => r (k.mpr a)) (j.mpr l)
+    have z : out e x := .inl l
+    exact ⟨⟨fun p => (f p).elim,fun a => (a z).elim⟩,⟨fun p => (g p).elim,fun a => (a z).elim⟩⟩
+  | isFalse l =>
+    cases em (full e (tie e x)) with
+    | isTrue r =>
+      have z := out_false l r
+      exact ⟨⟨fun _ => z,fun _ => .inl r⟩,⟨fun _ => z,fun _ => .inl (k.mp r)⟩⟩
+    | isFalse r =>
+      obtain ⟨n,g⟩ := has_bottom em l r
+      have gt : bottom e (tie e x) n := by
+        unfold bottom wide
+        rw [twice,or_comm,or_comm (a := depth e (tie e x) (n+1))]
+        exact g
+      constructor
+      · rw [out_bottom gt,red_tie,out_bottom g]
+        exact not_iff em
+      · cases hx : x.2 with
+        | false =>
+          have f := (bottom_flip (e := e) (x := flip x) (by simp [flip,hx]) n).mpr
+            (by rwa [flip_flip])
+          rw [out_bottom f,red_flip,out_bottom g,even,iff_comm (a := red x),
+            iff_comm (a := red x)]
+          exact not_iff em
+        | true =>
+          cases n with
+          | zero => exact (g.2 ((height hx 0).mpr (.inl trivial))).elim
+          | succ n =>
+            rw [out_bottom ((bottom_flip hx n).mp g),red_flip,out_bottom g,even]
+            have t := not_iff em (p := even n) (q := red x)
+            rw [iff_comm (a := ¬even n),iff_comm (a := even n)] at t
+            rw [t,Decidable.not_not]
+
+
+/-- Explicit terminating search, using accessibility directly. -/
+def search (p : ℕ → Prop) (hp : ∃ n, p n) : {n // p n} :=
+  let R := fun m k : ℕ => m = k+1 ∧ ¬p k
+  have acc : Acc R 0 := by
+    obtain ⟨n,hn⟩ := hp
+    suffices ∀ m k : ℕ, k+m = n → Acc R k from this n 0 (Nat.zero_add n)
+    intro m
+    induction m with
+    | zero =>
+      intro k h
+      exact .intro _ (fun _ e => (e.2 (h.symm ▸ hn)).elim)
+    | succ m ih =>
+      intro k h
+      refine .intro _ fun a e => ih a ?_
+      rw [e.1,Nat.add_right_comm]
+      exact h
+  Acc.rec (motive := fun _ _ => {n // p n}) (fun k _ ih =>
+    @dite _ (p k) (em _) (fun hk => ⟨k,hk⟩) (fun hk => ih (k+1) ⟨rfl,hk⟩)) acc
+
+def seek {x : Shoe A B} (h : paired e x) : {y // Match e x y} :=
+  have ok : ∃ n : ℕ, Match e x (tie e ((step e)^[n] x)) := by
+    obtain ⟨y,g,_⟩ := h.1 1
+    obtain ⟨n,hn⟩ := g.1.length
+    exact ⟨n,by rwa [hn,twice]⟩
+  let n := search em _ ok
+  ⟨_, n.property⟩
+
+def pick (e : A × Bool ≃ B × Bool) (x : Shoe A B) : Shoe A B :=
+  @ite _ (red x ↔ out e x) (em _) x (flip x)
+
+lemma pick_spec (x : Shoe A B) (h : ¬paired e x) :
+    (pick em e x).1 = x.1 ∧ ¬paired e (pick em e x) ∧
+    (red (pick em e x) ↔ out e (pick em e x)) := by
+  let _ := em
+  unfold pick
+  split
+  · exact ⟨rfl,h,by assumption⟩
+  · rename_i k
+    refine ⟨rfl,fun w => h ((paired_flip x).mp w),?_⟩
+    rw [red_flip,(turn em h).2,iff_comm,not_iff em,iff_comm (a := out e x)]
+    exact k
+
+lemma selected {x : Shoe A B} (h : ¬paired e x) (hx : red x ↔ out e x) :
+    pick em e (x.1,true) = x := by
+  let _ := em
+  unfold pick
+  have k : ¬(red (flip x) ↔ out e (flip x)) := by
+    rw [red_flip,(turn em h).2,iff_comm,not_iff em,iff_comm (a := out e x)]
+    exact fun f => f hx
+  rcases x with ⟨a,i⟩
+  cases i
+  · exact (@ite_eq_right _ _ (em _) _ _ k).trans rfl
+  · exact @ite_eq_left _ _ (em _) _ _ hx
+
+#print axioms search
+#print axioms seek
+#print axioms pick_spec
+#print axioms selected

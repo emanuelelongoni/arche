@@ -55,7 +55,7 @@ theorem certificate (c : ℝ) (hc : 0 < c) (cl : c < 1) :
     have hω : ω^2 = 1-c^2 := sq_sqrt (by nlinarith)
     simp only [Pi.add_apply, Pi.neg_apply, mul_one]
     field_simp
-    linear_combination -exp (-c*t)*sin (ω*t)*hω
+    linear_combination -sin (ω*t)*hω
   have h := intervalIntegral.integral_Ioi_sub_Ioi hi hL.le
   rw [tail,intervalIntegral.integral_eq_sub_of_hasDerivAt hd (cont.intervalIntegrable _ _)] at h
   have last : F L - F 0 = 1+q := by

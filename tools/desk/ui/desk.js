@@ -355,6 +355,21 @@ function besides() {
   ];
 }
 
+/** Finished texts that nobody asks the editor to read. An approval here puts them on the list above. */
+function finished() {
+  const some = those("passing").filter((t) => !t.passes && !t.changes && free(t));
+  for (const id of chosen) if (!some.some((t) => t.id === id)) chosen.delete(id);
+  if (!some.length) return null;
+  return [
+    h("h2.besides", {}, "Finished, without your yes"),
+    h("p.lead", {}, "Certified, settled by Astra, and read once for the house style. You are not asked to read them, but none goes online before you approve it. Then it joins the list above."),
+    some.length > 1 && h("div.row", { style: "margin-top:20px" }, h("label.all", {}, tick(some, "Choose all finished texts"), `Choose all ${n(some.length)}`)),
+    [...Map.groupBy(some, (t) => t.subject)].map(([subject, texts]) => h("section.group", {}, h("header", {}, h("h3", {}, subject), h("label.all", {}, tick(texts, `Choose all finished texts in ${subject}`), many(texts.length, "text"))),
+      h("div", {}, texts.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", {}, KIND[t.kind]), signs(t)))))),
+    chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
+  ];
+}
+
 /** The next release, whole: one yes lets it go. */
 function online() {
   const go = S.release ?? [], held = those("approved").filter((t) => !t.passes), given = Object.values(S.releases ?? {}).sort((a, b) => b.at.localeCompare(a.at))[0];
@@ -381,6 +396,7 @@ function online() {
     Object.entries(HOW).map(([how, name]) => { const some = go.filter((t) => t.how === how); return some.length > 0 && h("section.group", { style: "margin-top:32px" }, h("header", {}, h("h2", {}, name), h("p.small", {}, many(some.length, "text"))), h("div", {}, some.map(row))); }),
     held.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Approved, held back"), h("p.small", {}, "Not finished, or being reworked")), h("div", {}, held.map((t) => row({ ...t, why: null })))),
     !go.length && h("p.nothing", { style: "margin-top:48px" }, "No text is ready to go online."),
+    finished(),
     loose,
   ];
 }

@@ -107,7 +107,7 @@
 - id: m10
   place: 'Problem "A map that knows the Fibonacci numbers"'
   claim: >-
-    Let F(x, y) = (x + y, x) on Z^2, f_0 = 0, f_1 = 1, f_(n+1) = f_n + f_(n-1). Then F^2 = F + 1, F^n = f_n F + f_(n-1) for n >= 1, the map aF + b takes (0, 1) to (a, b), and
+    Let F(x, y) = (x + y, x) on Z^2, f_0 = 0, f_1 = 1, f_(n+1) = f_n + f_(n-1) for n >= 1. Then F^2 = F + 1, F^n = f_n F + f_(n-1) for n >= 1, the map aF + b takes (0, 1) to (a, b), and
     f_(m+n) = f_m f_n + f_m f_(n-1) + f_(m-1) f_n for all m, n >= 1.
   lean:
     path: lean/Arche/Developments/WhatARingDoes/Claim10.lean
@@ -120,7 +120,7 @@
   place: 'Problem "Without the last law"'
   claim: >-
     Let R be a ring and A an abelian group with an action that satisfies all laws of a module except perhaps 1a = a. Let A_1 = {a : 1a = a} and A_0 = {a : 1a = 0}. Every a in A is b + c with b in A_1 and c in A_0 in exactly one way, with b = 1a, and
-    ra = 0 for all r in R and a in A_0. Moreover ra lies in A_1 for all r in R and a in A, so that A_1 is a module.
+    ra = 0 for all r in R and a in A_0. Both A_1 and A_0 are subgroups. Moreover ra lies in A_1 for all r in R and a in A, so that A_1 is a module.
   lean:
     path: lean/Arche/Developments/WhatARingDoes/Claim11.lean
     declaration: Arche.Developments.WhatARingDoes.Claim11.certificate

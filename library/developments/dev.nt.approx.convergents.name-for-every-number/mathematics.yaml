@@ -153,12 +153,16 @@
     integer. Then e(q) < e(r) holds for all integers r with 1 <= r < q if and only if q = q_k for some k >= 0. For k >= 1 the integer nearest
     to q_k alpha is p_k.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtApproxConvergentsNameForEveryNumber1/Records.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtApproxConvergentsNameForEveryNumber1.Records.certificate
+    scope: "Both directions for all positive integer denominators and irrational reals, and rounding to the convergent numerator at every index k ≥ 1. Uses the library indexing p and q at k+1 for index k and round for the nearest integer."
 - id: m11
   place: What the tool "own-digits" says about the numbers with given first digits
   claim: 'Let a_0 be an integer and a_1, ..., a_k integers that are at least 1, with p_k, q_k and p_(k-1), q_(k-1) as on the page. An irrational
     number has these first digits if and only if it lies strictly between p_k/q_k and (p_k + p_(k-1))/(q_k + q_(k-1)).'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtApproxConvergentsNameForEveryNumber1/Cylinder.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtApproxConvergentsNameForEveryNumber1.Cylinder.certificate
+    scope: "Both directions for all irrational reals and all finite digit prefixes including k = 0. Only digits 1 through k must be positive. Strict betweenness allows either endpoint order."

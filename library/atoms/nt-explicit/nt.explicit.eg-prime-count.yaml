@@ -1,0 +1,33 @@
+id: nt.explicit.eg-prime-count
+kind: example
+cluster: nt-explicit
+status: draft
+title: The number of primes below a million, wave by wave
+gist: The smooth terms alone miss by about thirty, and a hundred waves bring the error down to about four.
+body: |-
+  In [[nt.explicit.prime-count]] (b) put the formula (a) for $\Pi_0(x^{1/m})$, but add only over the $N$ zeros with the smallest $\gamma>0$ and their conjugates. This gives a number $R_N(x)$. The table comes from a calculation, with zeros that were computed too.
+
+  | $x$ | $\operatorname{li}(x)$ | $R_0(x)$ | $R_{10}(x)$ | $R_{100}(x)$ | $R_{1000}(x)$ | $\pi_0(x)$ |
+  |---|---|---|---|---|---|---|
+  | $10^3$ | $177.61$ | $168.33$ | $168.09$ | $167.60$ | $168.04$ | $168$ |
+  | $10^4$ | $1246.14$ | $1226.89$ | $1229.81$ | $1229.66$ | $1229.51$ | $1229$ |
+  | $10^6$ | $78627.55$ | $78527.37$ | $78516.82$ | $78501.94$ | $78500.60$ | $78498$ |
+
+  *What it shows*
+
+  Most of the lead of $\operatorname{li}(x)$ is the drift. For $x=10^6$ it is $129.55$, and the smooth terms with $m\ge2$ take away $100.18$ of it. The waves account for the rest. The approach is not steady: for $x=10^3$ a hundred zeros are worse than ten.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.prime-count
+  capability: apply
+  reason: The table contains its partial sums.
+relations:
+- relation: illuminates
+  target: nt.explicit.prime-count
+  reason: It shows the drift and the waves with numbers.
+parts:
+- id: what-it-shows
+  title: What it shows

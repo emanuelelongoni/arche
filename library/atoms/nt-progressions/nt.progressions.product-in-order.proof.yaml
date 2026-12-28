@@ -1,0 +1,101 @@
+id: nt.progressions.product-in-order.proof
+kind: proof
+cluster: nt-progressions
+status: draft
+title: A sum that is not zero steadies the primes
+gist: Because the sum at one is not zero, the primes weighted by the character stay in balance, and so the product converges.
+body: |-
+  *The idea*
+
+  For $s>1$ the sum and the product are equal, and one would like to let $s$ tend to $1$. That gives nothing as long as one does not know that the product converges at $s=1$. Whether it does is a question on how the values $\chi(p)$ are balanced among the primes. The answer comes from writing $\ln n$ as a sum over prime powers and from $L(1,\chi)\ne0$.
+
+  *The argument*
+
+  The sum of $\chi$ over any finite run of consecutive integers has at most the absolute value $q$, since by [[grp.abelian.orthogonality-relations]] full periods add up to $0$. Let $\Lambda$ be the function in [[nt.elementary-primes.mangoldt]], so $\ln n=\sum_{d\mid n}\Lambda(d)$.
+
+  *Step 1.* The series $\sum\frac{\chi(n)}n$ and $\sum\frac{\chi(n)\ln n}n$ converge, and $\bigl|\sum_{n>y}\frac{\chi(n)}n\bigr|\le\frac qy$ for $y\ge1$. The numbers $\frac1n$, and $\frac{\ln n}n$ for $n\ge3$, decrease to $0$. So [[ana.series.dirichlet-test]] applies. Its summation by parts bounds a sum by the largest partial sum of the $\chi(n)$, which is at most $q$, times the first of the decreasing numbers, which is at most $\frac1y$.
+
+  *Step 2.* The numbers $\sum_{d\le x}\frac{\chi(d)\Lambda(d)}d$ are bounded for $x\ge1$. As $\chi(dk)=\chi(d)\chi(k)$,
+  $$\sum_{n\le x}\frac{\chi(n)\ln n}n=\sum_{d\le x}\frac{\chi(d)\Lambda(d)}d\sum_{k\le x/d}\frac{\chi(k)}k.$$
+  By the first step the inner sum differs from $L(1,\chi)$ by at most $\frac{qd}x$. So the right side differs from $L(1,\chi)\sum_{d\le x}\frac{\chi(d)\Lambda(d)}d$ by at most $\frac qx\sum_{d\le x}\Lambda(d)$, and by [[nt.elementary-primes.mangoldt-sums]] this is at most $5q$. The left side is bounded by the first step. And $L(1,\chi)\ne0$ by [[nt.analytic.l-one]], so one may divide.
+
+  *Step 3.* Part (a) holds. In the second step the prime powers $p^k$ with $k\ge2$ contribute at most $\sum_p\frac{\ln p}{p(p-1)}$, which is finite. So the sums $\sum_{p\le x}\frac{\chi(p)\ln p}p$ are bounded. The numbers $\frac1{\ln p}$ decrease to $0$. By [[ana.series.dirichlet-test]] $\sum_p\frac{\chi(p)\ln p}p\cdot\frac1{\ln p}$ converges.
+
+  *Step 4.* The product in (b) converges. For $\delta\ge0$ let
+  $$\ell(\delta)=\sum_p\frac{\chi(p)}{p^{1+\delta}}+\sum_p\sum_{k\ge2}\frac{\chi(p)^k}{k\,p^{k(1+\delta)}}.$$
+  The double sum converges absolutely, since its terms have absolute values with a sum of at most $\sum_p\frac1{p(p-1)}$. As $\frac1{1-z}=e^{z+z^2/2+\cdots}$ for $|z|<1$, the products in (b) converge to $e^{\ell(0)}$.
+
+  *Step 5.* Part (b) holds. For $\delta>0$ we have $e^{\ell(\delta)}=L(1+\delta,\chi)$ by [[nt.analytic.characters]] (a), and for $\delta\to0$ this tends to $L(1,\chi)$, because $L(s,\chi)$ is holomorphic for $\operatorname{Re}s>0$. It remains to see that $\ell(\delta)\to\ell(0)$. The double sum converges uniformly in $\delta\ge0$, so it is continuous. For the first sum let $\varepsilon>0$, and choose $y$ such that $\bigl|\sum_{y<p\le z}\frac{\chi(p)}p\bigr|\le\varepsilon$ for all $z>y$. The factors $p^{-\delta}$ are at most $1$ and do not increase with $p$. So by summation by parts $\bigl|\sum_{p>y}\frac{\chi(p)}pp^{-\delta}\bigr|\le\varepsilon$ for all $\delta\ge0$. The finitely many terms with $p\le y$ are continuous in $\delta$. $\blacksquare$
+
+  *Remarks*
+
+  The convergence in (a) is slow. The absolute values $\frac1p$ of the terms with $p\nmid q$ have an infinite sum, so everything rests on the balance of the signs.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.progressions.product-in-order
+requires:
+- atom: nt.analytic.l-one
+  capability: apply
+  reason: One divides by the sum at one.
+- atom: nt.analytic.characters
+  capability: apply
+  reason: It gives the product to the right of one and the continuity at one.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: It proves three convergences, and its summation by parts bounds the tails.
+- atom: nt.elementary-primes.mangoldt
+  capability: apply
+  reason: The logarithm of an integer is a sum over the prime powers that divide it.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: It bounds the error that comes from cutting the inner sums.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: The values over a full period add up to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Two series over all integers
+  output: The series $\sum\frac{\chi(n)}n$ and $\sum\frac{\chi(n)\ln n}n$ converge, and $\bigl|\sum_{n>y}\frac{\chi(n)}n\bigr|\le\frac
+    qy$ for $y\ge1$.
+- id: s2
+  title: A bounded sum over prime powers
+  output: The numbers $\sum_{d\le x}\frac{\chi(d)\Lambda(d)}d$ are bounded for $x\ge1$.
+  after:
+  - s1
+- id: s3
+  title: The series over the primes
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: The product converges
+  output: The product in (b) converges.
+  after:
+  - s3
+- id: s5
+  title: The limit
+  output: Part (b) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $\chi$ is not principal
+  used_in:
+  - s1
+  - s2
+  note: For the principal character the sums over a period are not zero, and both sides are infinite.
+techniques:
+- atom: tech.exchange-the-order
+  citation: The sum of $\frac{\chi(n)\ln n}n$ over $n$ and the divisors $d$ of $n$ is carried out over the cofactor first.
+    That sum is almost $L(1,\chi)$ for every $d$.
+  distance: 1
+  span:
+  - s2

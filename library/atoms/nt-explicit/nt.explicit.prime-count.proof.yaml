@@ -1,0 +1,123 @@
+id: nt.explicit.prime-count.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: Give each prime power less and less weight
+gist: One over the logarithm of n is the integral of all negative powers of n, so the count is an integral of weighted
+  sums with known formulas.
+body: |-
+  *The idea*
+
+  A prime power $n$ counts $\ln p$ in $\psi$ and $\frac1k$ in $\Pi$, that is, $\Lambda(n)$ and $\frac{\Lambda(n)}{\ln n}$. Now $\frac1{\ln n}=\int_0^\infty n^{-y}dy$. So it is enough to know $\sum\Lambda(n)n^{-y}$ for each $y>0$, and to integrate. The constant in that sum is $-\frac{\zeta'(y)}{\zeta(y)}$, whose integral is a value of $\ln|\zeta|$. That is where $\ln2$ comes from.
+
+  *The argument*
+
+  Fix $x\ge2$. For $y>0$ let $A_y(x)=\sum_{n\le x}\Lambda(n)n^{-y}$, where the term with $n=x$ counts half. The function $\zeta$ has no zeros on the real line between $0$ and $1$, as the formula in [[nt.analytic.zeta-strip]] shows: there both of its terms are at most $0$, and the first is negative. The number of zeros $\rho$ below any height is finite, so there is $\eta>0$ with $|\gamma|\ge\eta$ for all of them. And $\sum\frac1{|\gamma|^2}$ is finite by [[nt.explicit.zeros]] (a).
+
+  *Step 1.* For $y>0$, $y\ne1$ there is a number $c(y)$, the same for all $x\ge2$, with
+  $$A_y(x)=\frac{x^{1-y}}{1-y}-\lim_{T\to\infty}\sum_{|\gamma|\le T}\frac{x^{\rho-y}}{\rho-y}+\sum_{k\ge1}\frac{x^{-2k-y}}{2k+y}+c(y).$$
+  As $n^{-y}=x^{-y}+y\int_n^xu^{-y-1}du$, we have $A_y(x)=x^{-y}\psi_0(x)+y\int_2^x\psi_0(u)u^{-y-1}du$. Insert the formula for $\psi_0(u)$ in [[nt.explicit.formula]] (a) with $-\frac12\ln(1-u^{-2})=\sum_k\frac{u^{-2k}}{2k}$. Its error $E(u,T)$ is bounded for $2\le u\le x$ and $T\ge10$, and for each $u$ it tends to $0$. By [[ana.measure.dominated]] its part tends to $0$. A term $\frac{u^a}a$ with $a\ne0,y$ becomes
+  $$\frac{x^{a-y}}a+\frac ya\int_2^xu^{a-y-1}du=\frac{x^{a-y}}{a-y}-\frac{y\,2^{a-y}}{a(a-y)},$$
+  and the constant $-\ln2\pi$ becomes $-2^{-y}\ln2\pi$. Here $a=1$, $a=\rho$ and $a=-2k$. The parts without $x$ add up to
+  $$c(y)=-2^{-y}\ln2\pi-\frac{y\,2^{1-y}}{1-y}+\sum_\rho\frac{y\,2^{\rho-y}}{\rho(\rho-y)}+\sum_{k\ge1}\frac{y\,2^{-2k-y}}{2k(2k+y)},$$
+  where both sums converge absolutely.
+
+  *Step 2.* We have $c(y)=-\frac{\zeta'(y)}{\zeta(y)}$ for all $y>0$ with $y\ne1$. First let $y>1$, and let $x\to\infty$ in the first step. The left side tends to $-\frac{\zeta'(y)}{\zeta(y)}$ by [[nt.analytic.zeta]] (c). On the right the first and the third term tend to $0$. In the second write $\frac1{\rho-y}=\frac1\rho+\frac y{\rho(\rho-y)}$. By [[nt.explicit.formula]] (b) and $0\le\psi_0(x)\le5x$ from [[nt.elementary-primes.mangoldt-sums]] the limit of $\sum\frac{x^\rho}\rho$ is at most a constant times $x$, and $\sum\frac1{|\rho(\rho-y)|}$ is finite. So the second term is at most a constant times $x^{1-y}$, which tends to $0$. This proves the claim for $y>1$. The formula for $c(y)$ makes sense for complex $y$ with $\operatorname{Re}y>0$, $|\operatorname{Im}y|<\eta$, $y\ne1$, and is holomorphic there, because the sums converge uniformly near each such $y$. The same is true for $-\frac{\zeta'(y)}{\zeta(y)}$. By [[ana.complex.identity]] the two agree.
+
+  *Step 3.* Part (a) holds. We have $\Pi_0(x)=\int_0^\infty A_y(x)\,dy$. Leave out the interval from $1-\varepsilon$ to $1+\varepsilon$, integrate the formula of the first step term by term, and let $\varepsilon\to0$.
+
+  - With $u=x^{1-y}$ the integral of $\frac{x^{1-y}}{1-y}$ becomes $\int\frac{du}{\ln u}$ from $0$ to $x$ without the interval from $x^{-\varepsilon}$ to $x^\varepsilon$. As $\varepsilon\to0$, it tends to $\operatorname{li}(x)$, since $\frac{x^\varepsilon-1}{1-x^{-\varepsilon}}\to1$.
+  - For the zeros the integrand is bounded for all $T$ at once: by the second step
+  $$\Bigl|\sum_{|\gamma|\le T}\frac{x^{\rho-y}}{\rho-y}\Bigr|\le x^{-y}\Bigl(\Bigl|\sum_{|\gamma|\le T}\frac{x^\rho}\rho\Bigr|+xy\sum_\rho\frac1{\gamma^2}\Bigr),$$
+  and the first sum is bounded in $T$, because it converges for $T\to\infty$ and takes only finitely many values below any height. So by [[ana.measure.dominated]] limit and integral may be exchanged, and the result is $\lim\sum\ell_\rho(x)$. In particular this limit exists.
+  - As $\int_0^\infty\frac{x^{-2k-y}}{2k+y}dy=\int_x^\infty\frac{u^{-2k-1}}{\ln u}du$ and $\sum_{k\ge1}u^{-2k-1}=\frac1{u(u^2-1)}$, the third term gives the last integral in (a).
+  - The antiderivative of $-\frac{\zeta'(y)}{\zeta(y)}$ is $-\ln|\zeta(y)|$. It tends to $0$ for $y\to\infty$. So this part is $\ln|\zeta(0)|-\ln|\zeta(1-\varepsilon)|+\ln|\zeta(1+\varepsilon)|$, where $\zeta(0)$ is the limit for $y\to0$. As $\zeta$ has a simple pole at $1$, the last two terms together tend to $0$. And $\zeta(0)=-\frac12$: in [[nt.analytic.zeta-strip]] let $s\to0$ and write $\{x\}=\frac12+(\{x\}-\frac12)$. The first part gives $-\frac12$. The second is $-s$ times an integral that stays bounded, because $\{x\}-\frac12$ has a bounded antiderivative. So the constant is $-\ln2$.
+
+  *Step 4.* Part (b) holds. In the finite double sum
+  $$\sum_{m\ge1}\frac{\mu(m)}m\sum_{k\ge1}\frac1k\,\pi_0\bigl(x^{1/(mk)}\bigr)=\sum_{n\ge1}\frac{\pi_0(x^{1/n})}n\sum_{m\mid n}\mu(m)$$
+  only $n=1$ remains, by [[nt.functions.mobius-sum]].
+
+  *Step 5.* Part (c) holds. By definition $\Pi_0(x)-\pi_0(x)=\frac12\pi_0(\sqrt x)+\sum_{k\ge3}\frac1k\pi_0(x^{1/k})$. By [[nt.analytic.prime-number-theorem]] the quotient of $\frac12\pi_0(\sqrt x)$ and $\frac{\sqrt x}{\ln x}$ tends to $1$. In the last sum there are at most $\frac{\ln x}{\ln2}$ terms that are not $0$, each at most $x^{1/3}$. The last two terms in (a) are bounded.
+
+  *Step 6.* Part (d) holds. Integrate by parts:
+  $$\ell_\rho(x)=\frac{x^\rho}{\rho\ln x}+\frac1{\ln x}\int_0^\infty\frac{x^{\rho-y}}{(\rho-y)^2}\,dy.$$
+  As $|\rho-y|\ge\gamma$, the last term is at most $\frac{x^\beta}{\gamma^2\ln^2x}$ in absolute value. For $\bar\rho$ everything is conjugate, and $\frac{x^\rho}\rho=\frac{x^\beta}{|\rho|}e^{i(\gamma\ln x-\varphi)}$. $\blacksquare$
+
+  *Remarks*
+
+  If all $\beta$ are $\frac12$, then (c) and (d) together say that $\frac{(\pi_0(x)-\operatorname{li}(x))\ln x}{\sqrt x}$ is $-1$ minus the sum of the waves $\frac{2}{|\rho|}\cos(\gamma\ln x-\varphi)$, up to something that tends to $0$. Riemann stated the formula (a) in 1859 without a full proof. Hans von Mangoldt proved it in 1895.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.explicit.prime-count
+requires:
+- atom: nt.explicit.formula
+  capability: apply
+  reason: The formula for the weighted count is integrated.
+- atom: nt.explicit.zeros
+  capability: apply
+  reason: The sum of the inverse squares of the heights is finite.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: It gives the limit of the weighted sums for large exponents.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Zeta is negative between zero and one and tends to minus one half at zero.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: It bounds the weighted count.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: It undoes the sum over the roots.
+- atom: nt.analytic.prime-number-theorem
+  capability: apply
+  reason: It gives the number of squares of primes.
+- atom: ana.complex.identity
+  capability: apply
+  reason: The constant is known for large exponents and so for all.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Limits and integrals are exchanged.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The weighted sums
+  output: For $y>0$, $y\ne1$ we have $A_y(x)=\frac{x^{1-y}}{1-y}-\lim_T\sum_{|\gamma|\le T}\frac{x^{\rho-y}}{\rho-y}+\sum_{k\ge1}\frac{x^{-2k-y}}{2k+y}+c(y)$,
+    where $c(y)$ does not depend on $x$.
+- id: s2
+  title: The constant
+  output: For all $y>0$ with $y\ne1$ we have $c(y)=-\frac{\zeta'(y)}{\zeta(y)}$.
+  after:
+  - s1
+- id: s3
+  title: Integrate over the weights
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: From prime powers to primes
+  output: Part (b) holds.
+- id: s5
+  title: The squares of the primes
+  output: Part (c) holds.
+  after:
+  - s3
+- id: s6
+  title: One wave
+  output: Part (d) holds.
+techniques:
+- atom: tech.exchange-the-order
+  citation: The number $\frac1{\ln n}$ is an integral over $y$. Integrating last turns a sum with logarithms into sums
+    whose formulas are known.
+  distance: 1
+  span:
+  - s1
+  - s3

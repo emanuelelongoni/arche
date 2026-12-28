@@ -1,0 +1,39 @@
+id: nt.explicit.prime-count
+kind: statement
+cluster: nt-explicit
+status: draft
+title: Riemann's formula for the number of primes
+gist: The number of primes is a smooth main term, a drift downwards of the size of a square root, and a sum of waves,
+  one for each zero.
+body: |-
+  Let $\rho=\beta+i\gamma$ run through the zeros of $\zeta$ with $0<\beta<1$, each as often as its order says. None of them is real. For $x\ge2$ let
+  $$\operatorname{li}(x)=\int_0^x\frac{du}{\ln u}\quad\text{(principal value at }u=1),\qquad\ell_\rho(x)=\int_0^\infty\frac{x^{\rho-y}}{\rho-y}\,dy.$$
+  Let $\pi(x)$ be the number of primes $p\le x$, and $\Pi(x)=\sum_{p^k\le x}\frac1k=\sum_{k\ge1}\frac1k\pi(x^{1/k})$. Let $\pi_0(x)$ and $\Pi_0(x)$ be the means of the limits from the left and from the right at $x$. They differ from $\pi(x)$ and $\Pi(x)$ only where these functions jump.
+
+  (a) (Riemann, von Mangoldt) For every $x\ge2$
+  $$\Pi_0(x)=\operatorname{li}(x)-\lim_{T\to\infty}\sum_{|\gamma|\le T}\ell_\rho(x)-\ln2+\int_x^\infty\frac{du}{u(u^2-1)\ln u}.$$
+
+  (b) For every $x\ge2$, with the Möbius function $\mu$,
+  $$\pi_0(x)=\sum_{m\ge1}\frac{\mu(m)}m\,\Pi_0\bigl(x^{1/m}\bigr),$$
+  where only the terms with $x^{1/m}\ge2$ are different from $0$.
+
+  (c) (The drift) For $x\to\infty$
+  $$\pi_0(x)=\operatorname{li}(x)-\frac{\sqrt x}{\ln x}-\lim_{T\to\infty}\sum_{|\gamma|\le T}\ell_\rho(x)+r(x),\qquad\frac{r(x)\ln x}{\sqrt x}\to0.$$
+
+  (d) (The waves) If $\gamma>0$ and $\varphi=\arg\rho$, then the zeros $\rho$ and $\bar\rho$ together contribute
+  $$\ell_\rho(x)+\ell_{\bar\rho}(x)=\frac{2x^\beta}{|\rho|\ln x}\cos(\gamma\ln x-\varphi)+q_\rho(x),\qquad|q_\rho(x)|\le\frac{2x^\beta}{\gamma^2\ln^2x}.$$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.formula
+  capability: read
+  reason: Know the formula for the weighted count, with its waves.
+- atom: nt.functions.mobius-function
+  capability: state
+  reason: It defines the signs in the second part.
+relations:
+- relation: illuminates
+  target: nt.oscillation.littlewood
+  reason: It shows where the drift comes from against which the waves must win.

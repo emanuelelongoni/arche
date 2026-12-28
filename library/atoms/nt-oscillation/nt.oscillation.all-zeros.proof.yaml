@@ -1,0 +1,98 @@
+id: nt.oscillation.all-zeros.proof
+kind: proof
+cluster: nt-oscillation
+status: draft
+title: Integrate around larger and larger rectangles
+gist: Multiplied by a factor that falls like one over the square, the logarithmic derivative has integrals around large
+  rectangles that tend to zero.
+body: |-
+  *The idea*
+
+  The sum of all residues of a function is $0$ if its integrals around larger and larger rectangles tend to $0$. The function $\frac{\zeta'(w)}{\zeta(w)}\cdot\frac s{w(w-s)}$ has this property. Its poles are $s$, $0$, $1$ and all zeros of $\zeta$.
+
+  *The argument*
+
+  The letters $C_1,C_2,\ldots$ denote constants that do not depend on $n$.
+
+  *Step 1.* The sum of the $\frac1{|\rho|^2}$ is finite, and both series converge absolutely. By [[nt.explicit.zeros]] (a) there are at most $C_1\ln(j+3)$ zeros $\rho$ with $j\le|\gamma|<j+1$, for each integer $j\ge0$. For $j\ge1$ they satisfy $|\rho|\ge j$, and $\sum_{j\ge1}\frac{\ln(j+3)}{j^2}$ is finite. For $|\rho|\ge2|s|$ we have $|s-\rho|\ge\frac{|\rho|}2$, so the term of $\rho$ is at most $\frac{2|s|}{|\rho|^2}$. The second series is compared with $\sum\frac1{k^2}$.
+
+  *Step 2.* For each integer $n\ge10$ there is $T_n$ with $n\le T_n\le n+1$ such that $\bigl|\frac{\zeta'(w)}{\zeta(w)}\bigr|\le C_2\ln^2n$ for all $w=\sigma\pm iT_n$ with $-1\le\sigma\le3$. At most $C_3\ln n$ zeros have $n-1\le\gamma\le n+2$. They divide the interval from $n$ to $n+1$ into at most $C_3\ln n+1$ parts, so the middle $T_n$ of a longest part keeps at least the distance $\frac1{C_4\ln n}$ from all $\gamma$. By [[nt.explicit.zeros]] (b) with $T=T_n$ the quotient differs by at most $C_5\ln n$ from a sum of at most $C_3\ln n$ terms, each at most $C_4\ln n$. The zeros lie symmetrically to the real axis, so the same is true at $-T_n$.
+
+  *Step 3.* Let $Q_n$ be the rectangle with the corners $\pm(2n+1)\pm iT_n$. On its boundary $\bigl|\frac{\zeta'(w)}{\zeta(w)}\bigr|\le C_6\ln^2n$. For $\operatorname{Re}w\ge3$ the quotient is at most $\sum_k\Lambda(k)k^{-3}$ in absolute value, by [[nt.analytic.zeta]] (c). For $-1\le\operatorname{Re}w\le3$ use the second step. For $\operatorname{Re}w\le-1$ the points of the boundary have at least the distance $1$ from $-2,-4,\ldots$, and $|w|\le4n$. So [[nt.explicit.zeros]] (c) gives at most $C_7\ln(8n)$.
+
+  *Step 4.* The formula in (a) holds. First let $s\ne0$. For $n\ge2|s|$ and $w$ on the boundary of $Q_n$ we have $|w|\ge n$ and $|w-s|\ge\frac{|w|}2$, so $\bigl|\frac s{w(w-s)}\bigr|\le\frac{2|s|}{n^2}$. The boundary has a length of at most $16n$. So the integral of $\frac{\zeta'(w)}{\zeta(w)}\cdot\frac s{w(w-s)}$ around $Q_n$ tends to $0$. Divided by $2\pi i$ it is the sum of the residues inside, as for the rectangle in the proof of [[nt.explicit.formula]], where the poles are simple too. The residues are:
+
+  - at $s$: $\frac{\zeta'(s)}{\zeta(s)}$;
+  - at $0$: $-\frac{\zeta'(0)}{\zeta(0)}=-\ln2\pi$, by [[nt.explicit.continuation]] (e);
+  - at $1$, where $\frac{\zeta'}\zeta$ has the residue $-1$: $-\frac s{1-s}=\frac s{s-1}$;
+  - at a zero $a$ of order $m$: $\frac{ms}{a(a-s)}$. For the zeros $\rho$ this gives $-\frac s{\rho(s-\rho)}$, as often as the order says. For $a=-2k$ it gives $\frac s{2k(2k+s)}$.
+
+  Let $n\to\infty$. The sum of all these numbers is $0$. That is the formula. For $s=0$ it says $\frac{\zeta'(0)}{\zeta(0)}=\ln2\pi$.
+
+  *Step 5.* Part (b) holds. For real $s\ge2$ the left side in (a) is at most $\sum_k\Lambda(k)k^{-2}$ in absolute value, and $0<\frac s{s-1}\le2$. So it is enough to compare the last sum with $\frac12\ln s$. Let $y=\frac s2\ge1$. Then
+  $$\sum_{k\ge1}\frac s{2k(2k+s)}=\frac12\sum_{k\ge1}\Bigl(\frac1k-\frac1{k+y}\Bigr).$$
+  The sum on the right grows with $y$, and for an integer $y=N$ it is $1+\frac12+\cdots+\frac1N$. This number lies between $\ln(N+1)$ and $1+\ln N$. With $N\le y<N+1$ the sum lies between $\ln y$ and $1+\ln2y$, because $N+1\le2y$. So the last sum in (a) differs from $\frac12\ln s$ by at most a constant. $\blacksquare$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.oscillation.all-zeros
+requires:
+- atom: nt.explicit.zeros
+  capability: apply
+  reason: It bounds the logarithmic derivative on the rectangles and the number of zeros at each height.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: It gives the poles, the trivial zeros and the value at zero.
+- atom: nt.explicit.formula
+  capability: recognise
+  reason: Its proof uses the theorem of residues for the same kind of rectangle.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: The series for the logarithmic derivative bounds it on the right.
+- atom: ana.complex.residue
+  capability: apply
+  reason: It turns the integrals into sums over the poles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The sums converge
+  output: The sum of the $\frac1{|\rho|^2}$ is finite, and both series converge absolutely.
+- id: s2
+  title: Heights without zeros nearby
+  output: For each integer $n\ge10$ there is $T_n$ with $n\le T_n\le n+1$ such that $\bigl|\frac{\zeta'(w)}{\zeta(w)}\bigr|\le
+    C_2\ln^2n$ for all $w=\sigma\pm iT_n$ with $-1\le\sigma\le3$.
+- id: s3
+  title: The boundary of the rectangle
+  output: On the boundary of $Q_n$ we have $\bigl|\frac{\zeta'(w)}{\zeta(w)}\bigr|\le C_6\ln^2n$.
+  after:
+  - s2
+- id: s4
+  title: The sum of the residues
+  output: The formula in (a) holds.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: What the trivial zeros force
+  output: Part (b) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $s$ is neither $1$ nor a zero of $\zeta$
+  used_in:
+  - s4
+- hypothesis: $s$ is real and $s\ge2$ in (b)
+  used_in:
+  - s5
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The integral around a large rectangle is small, and it is the sum of all residues. So the residues balance
+    each other.
+  distance: 2
+  span:
+  - s4

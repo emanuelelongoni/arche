@@ -1,0 +1,67 @@
+id: x.nt.oscillation.mobius.solution
+kind: solution
+cluster: nt-oscillation
+status: draft
+title: The transform is one over zeta
+gist: The zeros of zeta are poles of the transform, and a nonnegative function has a transform that is largest on the
+  real line.
+body: |-
+  *The answer*
+
+  Both parts are true. A zero off the line would stop the convergence of a transform that nothing stops on the real line. A multiple zero on the line would make this transform grow faster above the real line than on it.
+
+  *The argument*
+
+  Let $h(u)=M(e^u)e^{-u/2}$ and $s=\frac12+z$.
+
+  *Step 1.* For $\operatorname{Re}z>\frac12$ we have $\int_0^\infty h(u)e^{-zu}du=\frac1{s\,\zeta(s)}$. For $\operatorname{Re}s>1$ multiply the series of $\zeta(s)$ and $\sum\mu(n)n^{-s}$, which converge absolutely. The coefficient of $n^{-s}$ in the product is $\sum_{d\mid n}\mu(d)$, which is $1$ for $n=1$ and $0$ otherwise by [[nt.functions.mobius-sum]]. So $\sum\mu(n)n^{-s}=\frac1{\zeta(s)}$. As $n^{-s}=s\int_n^\infty x^{-s-1}dx$, this is $s\int_1^\infty M(x)x^{-s-1}dx$. Put $x=e^u$.
+
+  *Step 2.* Part (a) holds. Let $g=K-h$, so $g(u)\ge0$ for large $u$, and its transform is $G(z)=\frac Kz-\frac1{s\zeta(s)}$. For real $s>\frac12$, $s\ne1$, we have $\zeta(s)\ne0$: it is positive for $s>1$, and negative for $s<1$ by [[nt.analytic.zeta-strip]]. At $s=1$ the function $\frac1\zeta$ is holomorphic with the value $0$. So $G$ is holomorphic near the real half-line $z>0$. By [[nt.oscillation.landau-integral]] the integral converges for $\operatorname{Re}z>0$ and is holomorphic there. So $\frac1{s\zeta(s)}$ has no pole with $\operatorname{Re}s>\frac12$, and $\zeta$ has no zero there. By [[nt.explicit.continuation]] (c) there is none with $0<\operatorname{Re}s<\frac12$ either.
+
+  *Step 3.* Part (b) holds. Let $B$ be the integral of $|g(u)|$ from $0$ to a point from which on $g$ is not negative. For $\delta>0$ and real $\gamma$
+  $$|G(\delta+i\gamma)|\le\int_0^\infty|g(u)|e^{-\delta u}\,du\le G(\delta)+2B.$$
+  As $\zeta(\frac12)\ne0$, the right side is at most $\frac K\delta$ plus a constant for $0<\delta\le1$. At a zero $\frac12+i\gamma$ of order $m$ the left side grows like a positive constant times $\delta^{-m}$. So $m=1$. $\blacksquare$
+
+  *Remarks*
+
+  Nobody knows whether there is such a $K$. That $M(x)\le\sqrt x$ for all $x\ge1$ was refuted by Andrew Odlyzko and Herman te Riele in 1985.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+solves: x.nt.oscillation.mobius
+requires:
+- atom: nt.oscillation.landau-integral
+  capability: apply
+  reason: It gives the convergence in the half-plane.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: It shows that the series is one over zeta.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Zeta has no real zero between one half and one.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: The zeros are symmetric.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The transform
+  output: For $\operatorname{Re}z>\frac12$ we have $\int_0^\infty h(u)e^{-zu}du=\frac1{s\,\zeta(s)}$.
+- id: s2
+  title: The zeros lie on the line
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The zeros are simple
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2

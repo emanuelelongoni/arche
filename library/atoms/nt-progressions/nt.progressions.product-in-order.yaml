@@ -1,0 +1,32 @@
+id: nt.progressions.product-in-order
+kind: statement
+cluster: nt-progressions
+status: draft
+title: The product over the primes in their order
+gist: At the point one the sum of a character and its product over the primes both converge, and to the same number,
+  if one keeps the order.
+body: |-
+  Let $\chi$ be a Dirichlet character modulo $q$ that is not principal. Below, $p$ runs through the primes in their natural order.
+
+  (a) The series $\sum_p\frac{\chi(p)}p$ converges.
+
+  (b) $\displaystyle\lim_{x\to\infty}\prod_{p\le x}\frac1{1-\frac{\chi(p)}p}=\sum_{n=1}^\infty\frac{\chi(n)}n=L(1,\chi)$.
+
+  For example
+  $$\frac34\cdot\frac54\cdot\frac78\cdot\frac{11}{12}\cdot\frac{13}{12}\cdots=1-\frac13+\frac15-\frac17+\cdots,$$
+  where a prime $p$ gives $\frac p{p-1}$ if it is $1$ modulo $4$ and $\frac p{p+1}$ if it is $3$ modulo $4$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.characters
+  capability: state
+  reason: It proves the same equation where everything converges absolutely.
+- atom: nt.analytic.l-one
+  capability: state
+  reason: It says that the sum of the series is not zero.
+relations:
+- relation: illuminates
+  target: nt.analytic.characters
+  reason: Its product formula reaches as far as the point one, with sums that depend on the order.

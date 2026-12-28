@@ -1,0 +1,112 @@
+id: nt.explicit.mobius-sums.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: Bound one over zeta to the right of the zeros
+gist: If there are no zeros to the right of the middle line, one over zeta grows there slower than every power, and an
+  integral can be moved close to the line.
+body: |-
+  *The idea*
+
+  The series $\sum\mu(n)n^{-s}$ is $\frac1{\zeta(s)}$. A small $M(x)$ makes it converge further to the left, and then $\zeta$ has no zeros there. Conversely, if there are no zeros, $M(x)$ is an integral of $\frac{x^s}{s\,\zeta(s)}$ along a vertical line, and this line may be moved close to $\operatorname{Re}s=\frac12$. For that one needs a bound for $\frac1{\zeta(s)}$. The logarithmic derivative of $\zeta$ is bounded far to the right and at most about $\ln t$ near the middle line. Between them it is smaller than $\ln t$ by a power, and that is enough.
+
+  *The argument*
+
+  Write $s=\sigma+it$. Constants called $C$ may change from line to line. They may depend on $\varepsilon$ and $\delta$, not on $x$, $s$ or $T$.
+
+  *Step 1.* For $\operatorname{Re}s>1$
+  $$\frac1{\zeta(s)}=\sum_{n\ge1}\frac{\mu(n)}{n^s}=s\int_1^\infty M(x)\,x^{-s-1}\,dx.$$
+  Multiply the series of $\zeta(s)$ and $\sum\mu(n)n^{-s}$, which converge absolutely. The coefficient of $n^{-s}$ is $\sum_{d\mid n}\mu(d)$, which is $1$ for $n=1$ and $0$ otherwise by [[nt.functions.mobius-sum]]. For the second equation use $n^{-s}=s\int_n^\infty x^{-s-1}dx$.
+
+  *Step 2.* Statement (b) implies (a). For $\varepsilon>0$ the integral in the first step converges absolutely and uniformly for $\operatorname{Re}s\ge\frac12+2\varepsilon$, so by [[ana.complex.morera]] it is holomorphic for $\operatorname{Re}s>\frac12$. Call the right side $h(s)$. By [[ana.complex.identity]] $h(s)\zeta(s)=1$ for $\operatorname{Re}s>\frac12$, $s\ne1$. So $\zeta$ has no zero there. By the symmetry in [[nt.explicit.continuation]] (c) it has none with $0<\operatorname{Re}s<\frac12$.
+
+  *Step 3.* Assume (a), and let $0<\delta\le\frac18$. Then $\bigl|\frac{\zeta'(s)}{\zeta(s)}\bigr|\le C(\ln|t|)^{1-\delta}$ for $\frac12+2\delta\le\sigma\le2$ and $|t|\ge16$. By symmetry let $t>0$. For $w=u+iv$ with $\frac12+\delta\le u\le3$ and $v\ge8$ each of the at most $C\ln v$ members of the sum in [[nt.explicit.zeros]] (b) is at most $\frac1\delta$, so $\bigl|\frac{\zeta'(w)}{\zeta(w)}\bigr|\le C\ln v$. For $u\ge1+\delta$ it is at most $\sum\Lambda(n)n^{-1-\delta}$, a constant. So the claim is clear for $\sigma\ge1+\delta$. Let $\sigma<1+\delta$ and $L=\ln t$, and consider
+  $$g(w)=\frac{\zeta'(w)}{\zeta(w)}\,e^{(w-s)^2}L^{w-s}$$
+  on the rectangle $\frac12+\delta\le u\le1+\delta$, $|v-t|\le\frac t2$. There $v\ge8$, and $g$ is holomorphic, because by (a) there are no zeros and the pole at $1$ is not in it. As $|u-\sigma|<1$, we have $|e^{(w-s)^2}|\le e\cdot e^{-(v-t)^2}$. On the left side $|g(w)|\le CL\cdot L^{\frac12+\delta-\sigma}$, and on the right side $|g(w)|\le C\,L^{1+\delta-\sigma}$. Both exponents are at most $1-\delta$, because $\sigma\ge\frac12+2\delta$. On the upper and the lower side $|g(w)|\le CL\cdot L\,e^{-t^2/4}\le C$. By the maximum principle in [[ana.complex.open-mapping]] $|g(s)|\le C\,L^{1-\delta}$, and $g(s)=\frac{\zeta'(s)}{\zeta(s)}$.
+
+  *Step 4.* Assume (a), and let $0<\varepsilon\le\frac14$. Then $\bigl|\frac1{\zeta(s)}\bigr|\le C(1+|t|)^\varepsilon$ for $\frac12+\varepsilon\le\sigma\le2$. For $|t|\le16$ this is clear, because $\frac1\zeta$ is continuous there, also at $1$ with the value $0$. For $|t|\ge16$ take $\delta=\frac\varepsilon2$ in the third step:
+  $$\ln\Bigl|\frac1{\zeta(s)}\Bigr|=-\ln|\zeta(2+it)|+\int_\sigma^2\operatorname{Re}\frac{\zeta'(u+it)}{\zeta(u+it)}\,du\le C+C(\ln|t|)^{1-\delta}\le C+\varepsilon\ln|t|.$$
+  Here $|\zeta(2+it)|\ge1-\sum_{n\ge2}n^{-2}=2-\frac{\pi^2}6>0$.
+
+  *Step 5.* Statement (a) implies (b). As $M$ is constant between integers, let $x=N+\frac12$ with an integer $N\ge1$. Let $0<\varepsilon\le\frac14$, $c=1+\frac1{\ln2x}$ and $T=x+1$. The series in the first step converges uniformly on the segment from $c-iT$ to $c+iT$. So [[nt.explicit.perron]] gives
+  $$\Bigl|M(x)-\frac1{2\pi i}\int_{c-iT}^{c+iT}\frac{x^s}{s\,\zeta(s)}\,ds\Bigr|\le\sum_{n\ge1}\Bigl(\frac xn\Bigr)^c\frac1{T\,|\ln\frac xn|}\le C\ln2x.$$
+  For the last bound: for $n\le\frac x2$ and $n\ge2x$ the logarithm is at least $\ln2$ in absolute value, $x^c\le ex$, and $\sum n^{-c}\le1+\frac1{c-1}$. For the other $n$ we have $|\ln\frac xn|\ge\frac{|x-n|}{2x}$, and $\sum\frac1{|x-n|}$ over them is at most $C\ln2x$. Now move the segment to $\operatorname{Re}s=\frac12+\varepsilon$. On the rectangle between them $\frac{x^s}{s\,\zeta(s)}$ is holomorphic, so by [[ana.complex.goursat]] the integral around it is $0$. By the fourth step the two horizontal sides give at most $C\,x^c\,T^{\varepsilon-1}\le C\,x^\varepsilon$, and the vertical side gives at most
+  $$C\,x^{\frac12+\varepsilon}\int_{-T}^T\frac{(1+|t|)^\varepsilon}{\frac12+|t|}\,dt\le C\,x^{\frac12+\varepsilon}\,T^\varepsilon\ln2T\le C\,x^{\frac12+3\varepsilon}.$$
+  As $\varepsilon$ is arbitrary, (b) follows. $\blacksquare$
+
+  *Remarks*
+
+  J. E. Littlewood proved this in 1912. With more care the third step gives a better bound than $x^{\frac12+\varepsilon}$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.explicit.mobius-sums
+requires:
+- atom: nt.explicit.zeros
+  capability: apply
+  reason: It bounds the logarithmic derivative near the zeros.
+- atom: nt.explicit.perron
+  capability: apply
+  reason: It writes the sum of the signs as an integral.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: The zeros are symmetric.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: It gives the logarithmic derivative on the right as a series.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: The series with the signs is one over zeta.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: A holomorphic function on a rectangle is largest on its boundary.
+- atom: ana.complex.goursat
+  capability: apply
+  reason: The line of integration can be moved.
+- atom: ana.complex.identity
+  capability: apply
+  reason: The equation continues to the left.
+- atom: ana.complex.morera
+  capability: apply
+  reason: The integral is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One over zeta
+  output: For $\operatorname{Re}s>1$ we have $\frac1{\zeta(s)}=\sum\mu(n)n^{-s}=s\int_1^\infty M(x)x^{-s-1}dx$.
+- id: s2
+  title: A small sum leaves no room for zeros
+  output: Statement (b) implies (a).
+  after:
+  - s1
+- id: s3
+  title: Between two lines
+  output: Under (a) $\bigl|\frac{\zeta'(s)}{\zeta(s)}\bigr|\le C(\ln|t|)^{1-\delta}$ for $\frac12+2\delta\le\sigma\le2$
+    and $|t|\ge16$.
+- id: s4
+  title: One over zeta near the line
+  output: Under (a) $\bigl|\frac1{\zeta(s)}\bigr|\le C(1+|t|)^\varepsilon$ for $\frac12+\varepsilon\le\sigma\le2$.
+  after:
+  - s3
+- id: s5
+  title: Move the line
+  output: Statement (a) implies (b).
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: All zeros have the real part $\frac12$, for (b)
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $M(x)$ is bounded by nearly the square root, for (a)
+  used_in:
+  - s2

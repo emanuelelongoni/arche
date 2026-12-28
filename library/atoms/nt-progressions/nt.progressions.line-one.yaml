@@ -1,0 +1,23 @@
+id: nt.progressions.line-one
+kind: statement
+cluster: nt-progressions
+status: draft
+title: No zeros on the line for characters
+gist: The series of a Dirichlet character has no zero where its real part is one.
+body: |-
+  Let $\chi$ be a Dirichlet character modulo $q$ and let $t$ be a real number. If $\chi$ is principal, let $t\ne0$. Then $L(1+it,\chi)\ne0$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.characters
+  capability: state
+  reason: It defines these functions to the right of zero and finds their one pole.
+relations:
+- relation: generalises
+  target: nt.analytic.line-one
+  reason: For $q=1$ the only character is principal and its series is the zeta function.
+- relation: generalises
+  target: nt.analytic.l-one
+  reason: There only the point $t=0$ is treated.

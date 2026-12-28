@@ -1,0 +1,85 @@
+id: nt.oscillation.one-sided.proof
+kind: proof
+cluster: nt-oscillation
+status: draft
+title: Nothing stops the transform on the real line
+gist: The transform of the error is holomorphic along the real line, so a bound on one side makes it converge in a whole
+  half-plane.
+body: |-
+  *The idea*
+
+  A zero with a real part larger than $a$ would be a pole of the transform of $\psi(x)-x$. By Landau's lemma a function with a bound on one side has a first singularity on the real line, if it has any. But $\zeta$ has no real zeros between $0$ and $1$.
+
+  *The argument*
+
+  Let $h(u)=\bigl(\psi(e^u)-e^u\bigr)e^{-au}$ for $u\ge0$.
+
+  *Step 1.* For $\operatorname{Re}z>1-a$ and $s=z+a$
+  $$\int_0^\infty h(u)e^{-zu}\,du=H(z)\quad\text{with}\quad H(z)=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1}.$$
+  As $n^{-s}=s\int_n^\infty x^{-s-1}dx$, [[nt.analytic.zeta]] (c) gives $-\frac{\zeta'(s)}{\zeta(s)}=s\int_1^\infty\psi(x)x^{-s-1}dx$ for $\operatorname{Re}s>1$. Subtract $\frac1{s-1}=\int_1^\infty x\cdot x^{-s-1}dx$ and put $x=e^u$. By [[nt.elementary-primes.mangoldt-sums]] $0\le\psi(x)\le5x$, so the integrals converge absolutely.
+
+  *Step 2.* $H$ is holomorphic on an open set that contains the real half-line $(0,\infty)$. This half-line belongs to the real $s>a$. The only pole of $\zeta$ is at $s=1$, and there $-\frac{\zeta'(s)}{s\zeta(s)}$ has the residue $1$, which $-\frac1{s-1}$ cancels. For $s>1$ we have $\zeta(s)>0$. For $0<s<1$ both terms of
+  $$\zeta(s)=\frac s{s-1}-s\int_1^\infty\{x\}x^{-s-1}dx$$
+  in [[nt.analytic.zeta-strip]] are at most $0$, and the first is negative. So $\zeta$ has no real zero $s>a$.
+
+  *Step 3.* There is no zero with $\operatorname{Re}\rho>a$. In the first case let $g=K-h$, in the second $g=K+h$. Then $g(u)\ge0$ for large $u$, and the transform of $g$ is $\frac Kz\mp H(z)$. By the second step and [[nt.oscillation.landau-integral]] with $\sigma_0=0$ and $\sigma_1=1-a$ it converges for $\operatorname{Re}z>0$ and is holomorphic there. So $H$ has a holomorphic continuation to $\operatorname{Re}z>0$. By [[ana.complex.identity]] it is given by the formula in the first step wherever this has no pole. At a zero $\rho$ of $\zeta$ with $a<\operatorname{Re}\rho<1$ the formula has a pole. So there is no such zero.
+
+  *Step 4.* The theorem holds. If $\operatorname{Re}\rho<1-a$ for a zero in the strip, then $1-\rho$ is a zero with a real part larger than $a$, by [[nt.explicit.continuation]] (c). This is excluded. The last sentence of the theorem is the contraposition. $\blacksquare$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.oscillation.one-sided
+requires:
+- atom: nt.oscillation.landau-integral
+  capability: apply
+  reason: It carries the convergence to the left as long as the real line is free.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: It connects the logarithmic derivative with the weights of the prime powers.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Its formula shows that zeta is negative between zero and one.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: It gives the symmetry of the zeros.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: It makes the integrals converge.
+- atom: ana.complex.identity
+  capability: apply
+  reason: The transform and the formula agree in the larger half-plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The transform of the error
+  output: For $\operatorname{Re}z>1-a$ and $s=z+a$ we have $\int_0^\infty h(u)e^{-zu}du=H(z)$ with $H(z)=-\frac{\zeta'(s)}{s\zeta(s)}-\frac1{s-1}$.
+- id: s2
+  title: The real line is free
+  output: $H$ is holomorphic on an open set that contains the real half-line $(0,\infty)$.
+  after:
+  - s1
+- id: s3
+  title: No zero to the right
+  output: There is no zero with $\operatorname{Re}\rho>a$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: No zero to the left
+  output: The theorem holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: One of the two bounds holds for large $x$
+  used_in:
+  - s3
+- hypothesis: $\frac12\le a<1$
+  used_in:
+  - s1
+  - s2
+  - s4

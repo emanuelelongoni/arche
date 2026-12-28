@@ -1,0 +1,63 @@
+id: nt.progressions.line-one.proof
+kind: proof
+cluster: nt-progressions
+status: draft
+title: The square of the character stands at twice the height
+gist: A zero at height t forces a pole for the squared character at height 2t, and there is none.
+body: |-
+  *The idea*
+
+  If $L(1+it,\chi)=0$, then $\chi(p)p^{-it}$ is near $-1$ for most primes $p$. Then its square $\chi(p)^2p^{-2it}$ is near $1$ for most primes, and the series of the character $\chi^2$ would have to be infinite at $1+2it$. The point $t=0$ escapes this argument if $\chi^2$ is principal. It needs a theorem of its own.
+
+  *The argument*
+
+  Let $\chi_0$ be the principal character modulo $q$, and let $\chi^2$ be the Dirichlet character with the values $\chi(n)^2$.
+
+  *Step 1.* For $\sigma>1$ and real $t$ we have $|L(\sigma,\chi_0)^3\,L(\sigma+it,\chi)^4\,L(\sigma+2it,\chi^2)|\ge1$. For $|z|<1$ we have $-\ln|1-z|=\operatorname{Re}\sum_{k\ge1}\frac{z^k}k$. For a prime $p$ that does not divide $q$ write $\chi(p)p^{-it}=e^{i\theta_p}$. By the product in [[nt.analytic.characters]] (a) the logarithm of the left side is
+  $$\sum_{p\nmid q}\sum_{k\ge1}\frac{3+4\cos(k\theta_p)+\cos(2k\theta_p)}{k\,p^{k\sigma}}.$$
+  And $3+4\cos\alpha+\cos2\alpha=2(1+\cos\alpha)^2\ge0$ for every real $\alpha$.
+
+  *Step 2.* The theorem holds for $t=0$. Then $\chi$ is not principal, and this is [[nt.analytic.l-one]].
+
+  *Step 3.* The theorem holds for $t\ne0$. Suppose $L(1+it,\chi)=0$, and let $\sigma\to1$, $\sigma>1$. By [[nt.analytic.characters]] the only pole that any of the three functions can have to the right of zero is a simple one at the point $1$. So $(\sigma-1)L(\sigma,\chi_0)$ has a finite limit. The function $L(s,\chi)$ is holomorphic near $1+it$ and is zero there, so $\frac{L(\sigma+it,\chi)}{\sigma-1}$ has a finite limit too. As $2t\ne0$, $L(\sigma+2it,\chi^2)$ stays bounded. So the product in the first step is $\sigma-1$ times something bounded. It tends to $0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.progressions.line-one
+requires:
+- atom: nt.analytic.characters
+  capability: apply
+  reason: Its product over the primes gives the logarithm, and its parts (b) and (c) the only pole.
+- atom: nt.analytic.l-one
+  capability: apply
+  reason: It settles the point one, where the square of a real character has a pole.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: An inequality
+  output: For $\sigma>1$ and real $t$ we have $|L(\sigma,\chi_0)^3\,L(\sigma+it,\chi)^4\,L(\sigma+2it,\chi^2)|\ge1$.
+- id: s2
+  title: The point one
+  output: The theorem holds for $t=0$.
+- id: s3
+  title: The other points
+  output: The theorem holds for $t\ne0$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $t\ne0$ if $\chi$ is principal
+  used_in:
+  - s2
+  note: At $t=0$ the series of the principal character has a pole.
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: The combination $3+4\cos\alpha+\cos2\alpha$ is twice the square of $1+\cos\alpha$. So no choice of the angles
+    makes the sum over the primes negative.
+  distance: 1
+  span:
+  - s1

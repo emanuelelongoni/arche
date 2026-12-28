@@ -1,0 +1,95 @@
+id: nt.progressions.prime-number-theorem.proof
+kind: proof
+cluster: nt-progressions
+status: draft
+title: One pole for each class
+gist: The series over the primes of one class has a single pole on the line, and its residue is the share of the class.
+body: |-
+  *The idea*
+
+  A Dirichlet series with coefficients that are not negative tells the average of its coefficients, if its only singularity on the line $\operatorname{Re}s=1$ is a simple pole at $1$. So take the series over the primes of one class. By orthogonality it is a mean of series that belong to the characters. Only the principal character has a pole at $1$, and no character has a zero on the line that would disturb.
+
+  *The argument*
+
+  Let $a_n=\ln n$ if $n$ is a prime with $n\equiv a$ modulo $q$, and $a_n=0$ otherwise. Let $S(x)=\sum_{n\le x}a_n$ and $F(s)=\sum_n a_nn^{-s}$ for $\operatorname{Re}s>1$.
+
+  *Step 1.* For $\operatorname{Re}s>1$ we have
+  $$F(s)=\frac1m\sum_\chi\overline{\chi(a)}\Bigl(-\frac{L'(s,\chi)}{L(s,\chi)}-R(s,\chi)\Bigr),$$
+  where $\chi$ runs through the characters modulo $q$ and $R(s,\chi)$ is holomorphic for $\operatorname{Re}s>\frac12$. The product in [[nt.analytic.characters]] (a) gives, as for the zeta function in [[nt.analytic.zeta]] (c),
+  $$-\frac{L'(s,\chi)}{L(s,\chi)}=\sum_p\sum_{k\ge1}\frac{\chi(p)^k\ln p}{p^{ks}}.$$
+  Let $R(s,\chi)$ be the part with $k\ge2$. For $\operatorname{Re}s\ge\sigma>\frac12$ its terms are at most those of the convergent series $\sum_p\sum_{k\ge2}\frac{\ln p}{p^{k\sigma}}$ in absolute value, so by [[ana.complex.morera]] it is holomorphic. What remains is $\sum_p\chi(p)\ln p\;p^{-s}$. By [[grp.abelian.orthogonality-relations]] the mean of $\overline{\chi(a)}\chi(p)$ over all $\chi$ is $1$ for $p\equiv a$ and $0$ for the other primes.
+
+  *Step 2.* There is a holomorphic function on an open set that contains all $s$ with $\operatorname{Re}s\ge1$ which is $F(s)-\frac{1/m}{s-1}$ for $\operatorname{Re}s>1$. Take a character $\chi$ that is not principal. By [[nt.analytic.characters]] $L(s,\chi)$ is holomorphic for $\operatorname{Re}s>0$. It has no zero with $\operatorname{Re}s>1$ because of the product, and none with $\operatorname{Re}s=1$ by [[nt.progressions.line-one]]. So $\frac{L'}L$ is holomorphic near each $s$ with $\operatorname{Re}s\ge1$. For the principal character the same is true except at $s=1$. There $L$ has a simple pole, so $-\frac{L'}L$ is $\frac1{s-1}$ plus a holomorphic function. Its factor in the mean is $\overline{\chi_0(a)}=1$. Now use the first step.
+
+  *Step 3.* Part (a) holds. We have $S(x)\le\sum_{p\le x}\ln p\le x\ln4$ for $x\ge1$ by [[nt.primes.chebyshev-upper]], and $a_n\ge0$. So with the second step [[ana.tauberian.dirichlet-series]] gives $\frac{S(x)}x\to\frac1m$.
+
+  *Step 4.* Part (b) holds. Clearly $S(x)\le\pi_a(x)\ln x$. For $0<\varepsilon<1$ the primes between $x^{1-\varepsilon}$ and $x$ give $S(x)\ge(1-\varepsilon)\ln x\,\bigl(\pi_a(x)-x^{1-\varepsilon}\bigr)$. So
+  $$\frac{S(x)}x\le\frac{\pi_a(x)\ln x}x\le\frac1{1-\varepsilon}\cdot\frac{S(x)}x+\frac{\ln x}{x^\varepsilon}.$$
+  Let $x\to\infty$ and then $\varepsilon\to0$. For the quotient divide by $\frac{\pi(x)\ln x}x$, which tends to $1$ by [[nt.analytic.prime-number-theorem]]. $\blacksquare$
+
+  *Remarks*
+
+  Nothing is said about how fast the shares become equal, nor about which class is ahead at a given $x$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.progressions.prime-number-theorem
+requires:
+- atom: nt.analytic.characters
+  capability: apply
+  reason: It gives the products, and the pole of the principal character.
+- atom: nt.progressions.line-one
+  capability: apply
+  reason: No character brings a singularity from a zero on the line.
+- atom: ana.tauberian.dirichlet-series
+  capability: apply
+  reason: It turns the residue of the pole into the average of the coefficients.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: A mean over the characters picks out one class.
+- atom: nt.primes.chebyshev-upper
+  capability: apply
+  reason: It bounds the sums, as the theorem on averages demands.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: The logarithmic derivative of a product over the primes is computed as there.
+- atom: ana.complex.morera
+  capability: apply
+  reason: A uniform limit of holomorphic functions is holomorphic.
+- atom: nt.analytic.prime-number-theorem
+  capability: apply
+  reason: It counts all primes, with which the class is compared.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A mean over the characters
+  output: For $\operatorname{Re}s>1$ we have $F(s)=\frac1m\sum_\chi\overline{\chi(a)}\bigl(-\frac{L'(s,\chi)}{L(s,\chi)}-R(s,\chi)\bigr)$,
+    where $R(s,\chi)$ is holomorphic for $\operatorname{Re}s>\frac12$.
+- id: s2
+  title: One pole on the line
+  output: The function $F(s)-\frac{1/m}{s-1}$ continues holomorphically to an open set that contains all $s$ with $\operatorname{Re}s\ge1$.
+  after:
+  - s1
+- id: s3
+  title: The weighted count
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: The number of primes
+  output: Part (b) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $a$ is coprime to $q$
+  used_in:
+  - s1
+  - s2
+  note: Otherwise $\chi(a)=0$ for all characters, and at most one prime lies in the class.

@@ -1,0 +1,45 @@
+id: x.nt.progressions.first-and-last.solution
+kind: solution
+cluster: nt-progressions
+status: draft
+title: Compare the counts at two places
+gist: The numbers of primes of the class up to two proportional places differ by a positive share.
+body: |-
+  *The answer*
+
+  (a) There are such primes for all large $x$, and their number even tends to infinity.
+
+  (b) There are infinitely many such primes for every $k$.
+
+  *The argument*
+
+  Let $m$ be the number of residues modulo $q$ that are coprime to $q$, and let $\pi_a(x)$ count the primes $p\le x$ with $p\equiv a$.
+
+  *Step 1.* Part (a) holds. By [[nt.progressions.prime-number-theorem]] $\frac{\pi_a(x)\ln x}x\to\frac1m$. Put $(1+\varepsilon)x$ in place of $x$. As $\frac{\ln(1+\varepsilon)x}{\ln x}\to1$, we get $\frac{\pi_a((1+\varepsilon)x)\ln x}x\to\frac{1+\varepsilon}m$. So
+  $$\frac{\ln x}x\Bigl(\pi_a\bigl((1+\varepsilon)x\bigr)-\pi_a(x)\Bigr)\to\frac\varepsilon m>0,$$
+  and since $\frac x{\ln x}\to\infty$, the difference tends to infinity.
+
+  *Step 2.* Part (b) holds. The integers with $k\cdot10^r\le n<(k+1)10^r$ are those that begin with the digits of $k$ and have $r$ more digits. Use the first step with $q=10$, $a=7$, $\varepsilon=\frac1k$ and $x=k\cdot10^r$ for a large $r\ge1$. It gives a prime $p$ that ends in $7$ with $k\cdot10^r<p\le(k+1)10^r$. The number $(k+1)10^r$ ends in $0$, so $p$ is smaller. Different $r$ give different primes. $\blacksquare$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+solves: x.nt.progressions.first-and-last
+requires:
+- atom: nt.progressions.prime-number-theorem
+  capability: apply
+  reason: Its counts at $x$ and at $(1+\varepsilon)x$ are compared.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Between two proportional places
+  output: Part (a) holds.
+- id: s2
+  title: Digits at both ends
+  output: Part (b) holds.
+  after:
+  - s1

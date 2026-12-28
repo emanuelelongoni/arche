@@ -1,0 +1,36 @@
+id: nt.progressions.false-any-order.witness
+kind: witness
+cluster: nt-progressions
+status: draft
+title: First many primes of one class
+gist: With the primes that are one modulo four taken early enough, the product for the character modulo four grows without
+  bound.
+body: |-
+  Let $\chi$ be the character modulo $4$ with $\chi(1)=1$ and $\chi(3)=-1$. A prime $p\equiv1$ gives the factor $\frac p{p-1}>1$, and a prime $p\equiv3$ gives $\frac p{p+1}$, which is less than $1$ and at least $\frac34$. The prime $2$ gives $1$.
+
+  By [[nt.analytic.dirichlet]] the sum of $\frac1p$ over the primes $p\equiv1$ modulo $4$ is infinite. And $\frac p{p-1}\ge1+\frac1p$. So the product of the factors of infinitely many primes $p\equiv1$, with only finitely many of them left out, passes every bound.
+
+  Now arrange the primes in stages. Begin with $2$. In stage $k=1,2,\ldots$ take primes $p\equiv1$, the smallest unused ones, at least one of them and so many that the product is at least $k$. Then take the smallest unused prime $p\equiv3$. Every prime gets its place. After its first part stage $k$ has a product of at least $k$, and from there to the same point of stage $k+1$ the product is never less than $\frac34k$. So the products tend to infinity.
+
+  *What is true*
+
+  In the natural order the products tend to $L(1,\chi)=1-\frac13+\frac15-\cdots$ by [[nt.progressions.product-in-order]]. For the same character every positive number $c$ is a limit for some order. Take unused primes $p\equiv1$ until the product is above $c$, then unused primes $p\equiv3$ until it is below $c$, and so on. The factors tend to $1$, so the products tend to $c$. To the right of the point $1$ the product converges absolutely, and there the order plays no role.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+refutes: nt.progressions.false-any-order
+requires:
+- atom: nt.progressions.false-any-order
+  capability: read
+  reason: Test the claim on the smallest modulus with a character that is not principal.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: In each of the two classes the reciprocals of the primes have an infinite sum.
+relations:
+- relation: same-idea-as
+  target: ana.series.false-rearrangement
+  reason: There the terms of a series are arranged anew. Here it is the factors of a product.
+parts:
+- id: what-is-true
+  title: What is true

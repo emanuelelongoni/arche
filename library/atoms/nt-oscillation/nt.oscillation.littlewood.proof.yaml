@@ -1,0 +1,132 @@
+id: nt.oscillation.littlewood.proof
+kind: proof
+cluster: nt-oscillation
+status: draft
+title: Near the start the waves are in step
+gist: Close to the start all waves of the zeros rise together without bound, and what they do there they must nearly
+  do again far away.
+body: |-
+  *The idea*
+
+  If all zeros are $\rho=\frac12+i\gamma$, the error $\frac{\psi(e^u)-e^u}{e^{u/2}}$ is a sum of waves $-\frac{e^{i\gamma u}}\rho$. Each is small, but the sum of their heights is infinite. Close to $u=0$ they are in step: all of them rise there. So their sum is as large as one likes just beside $0$, and as small as one likes on the other side of $0$. What finitely many waves do near $0$ they do again far away. For $\pi(x)$ the squares of the primes add a constant $-1$, and a constant cannot hold against something without a bound. If there is a zero off the line, then the error is even larger, by Landau's lemma.
+
+  *The argument*
+
+  If all zeros $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ have the real part $\frac12$, write them as $\rho=\frac12+i\gamma$, each as often as its order says, and let
+  $$W_T(v)=\sum_{|\gamma|<T}\Bigl(1-\frac{|\gamma|}T\Bigr)\frac{e^{i\gamma v}}\rho\qquad(T>0,\ v\in\mathbb R).$$
+
+  *Step 1.* Suppose that all these zeros have the real part $\frac12$. Then the numbers $W_T(v)$ are real, and they are bounded neither above nor below, as $T>0$ and $v$ vary. With $\rho$ also $\bar\rho$ is a zero of the same order, so they are real. Suppose $W_T(v)\le B$ for all $T>0$ and $v>0$. Let $b\ge\frac32$ and $s=\frac12+b$. As $\int_0^\infty b\,e^{-bv}e^{i\gamma v}dv=\frac b{b-i\gamma}=\frac b{s-\rho}$,
+  $$B\ge\int_0^\infty b\,e^{-bv}\,W_T(v)\,dv=\sum_{|\gamma|<T}\Bigl(1-\frac{|\gamma|}T\Bigr)\frac b{\rho(s-\rho)}.$$
+  Let $T\to\infty$. By [[nt.oscillation.all-zeros]] (a) the sum over all $\rho$ converges absolutely, so the right side tends to $\frac bs\sum_\rho\frac s{\rho(s-\rho)}$. By part (b) there, and since $\frac bs\ge\frac34$, this is larger than $B$ if $s$ is large. That is a contradiction. So $W_T(v)$ is not bounded above. Further $\frac1\rho+\frac1{\bar\rho}=\frac1{|\rho|^2}$, because $\rho+\bar\rho=1$. So
+  $$W_T(v)+W_T(-v)=\sum_{|\gamma|<T}\Bigl(1-\frac{|\gamma|}T\Bigr)\frac{\cos\gamma v}{|\rho|^2}\le\sum_\rho\frac1{|\rho|^2},$$
+  which is finite. So $W_T(-v)$ is not bounded below.
+
+  *Step 2.* Part (a) holds. Suppose that for some $K$ either $\psi(x)-x\le K\sqrt x$ for all large $x$, or $\psi(x)-x\ge-K\sqrt x$ for all large $x$. By [[nt.oscillation.one-sided]] all zeros in the strip have the real part $\frac12$. Let $h(u)=(\psi(e^u)-e^u)e^{-u/2}$, and let $g=K-h$ in the first case and $g=K+h$ in the second. By the proof of that theorem with $a=\frac12$ the transform of $g$ is
+  $$G(z)=\frac Kz\mp H(z),\qquad H(z)=-\frac{\zeta'(s)}{s\,\zeta(s)}-\frac1{s-1},\qquad s=\tfrac12+z,$$
+  and it converges absolutely for $\operatorname{Re}z>0$. Now let $z=\delta+i\lambda$ and $\delta\to0$. At a zero $\rho=\frac12+i\gamma$ of order $m$ the function $H$ has a simple pole with the residue $-\frac m\rho$. At all other points of the line $\operatorname{Re}s=\frac12$ it is holomorphic, also at $s=\frac12$, because $\zeta(\frac12)<0$ by [[nt.analytic.zeta-strip]]. So the limits in [[nt.oscillation.returning-waves]] are $r_0=K$, $r_\gamma=\pm\frac m\rho$, and $0$ otherwise. The theorem says $K\pm W_T(v)\ge0$ for all $T$ and $v$. This contradicts the first step in both cases.
+
+  *Step 3.* Let $r(x)=\pi(x)-\operatorname{li}(x)$ for $x\ge2$ and $r(x)=0$ for $1\le x<2$, and let $k(u)=u\,e^{-u/2}\,r(e^u)$ for $u\ge0$. For $\operatorname{Re}s>1$ let $F(s)=s\int_1^\infty r(x)x^{-s-1}dx$. Then for $\operatorname{Re}z>\frac12$ and $s=\frac12+z$
+  $$\int_0^\infty k(u)e^{-zu}\,du=\frac{F(s)}{s^2}-\frac{F'(s)}s,\qquad F'(s)=\frac{\zeta'(s)}{\zeta(s)}-\frac{\zeta'(2s)}{\zeta(2s)}+\frac{2^{1-s}}{s-1}+D(s)$$
+  with a function $D$ that is holomorphic for $\operatorname{Re}s>\frac13$. Put $x=e^u$: the integral is $\int_1^\infty\ln x\;r(x)x^{-s-1}dx$, which is $-\bigl(\frac{F(s)}s\bigr)'$. As $p^{-s}=s\int_p^\infty x^{-s-1}dx$, and in the same way for the integral in $\operatorname{li}$,
+  $$F(s)=\sum_p\frac1{p^s}-\int_2^\infty\frac{x^{-s}}{\ln x}\,dx,\qquad F'(s)=-\sum_p\frac{\ln p}{p^s}+\int_2^\infty x^{-s}\,dx.$$
+  The last integral is $\frac{2^{1-s}}{s-1}$. By [[nt.analytic.zeta]] (c) $-\frac{\zeta'(w)}{\zeta(w)}=\sum_p\sum_{j\ge1}\frac{\ln p}{p^{jw}}$. Use this for $w=s$ and for $w=2s$. Then
+  $$-\sum_p\frac{\ln p}{p^s}=\frac{\zeta'(s)}{\zeta(s)}-\frac{\zeta'(2s)}{\zeta(2s)}+D(s),\qquad D(s)=\sum_p\ln p\Bigl(\sum_{j\ge3}\frac1{p^{js}}-\sum_{j\ge2}\frac1{p^{2js}}\Bigr),$$
+  and $D$ converges absolutely and locally uniformly for $\operatorname{Re}s>\frac13$.
+
+  *Step 4.* Suppose that for some $K$ either $k(u)\le K$ for all large $u$, or $k(u)\ge-K$ for all large $u$. Then all zeros in the strip have the real part $\frac12$, and the integral of $k(u)e^{-zu}$ converges absolutely for $\operatorname{Re}z>0$. Let $\sigma_0>\frac12$. The formula for $F'$ is holomorphic on a strip $\operatorname{Re}s>\sigma_0$, $|\operatorname{Im}s|<\eta$ with some $\eta>0$. For $\zeta$ has no real zeros there, as in the proof of [[nt.oscillation.one-sided]], so by compactness none near the real line; at $s=1$ the poles of $\frac{\zeta'(s)}{\zeta(s)}$ and $\frac{2^{1-s}}{s-1}$ cancel; and $\operatorname{Re}2s>1$. The strip is convex. So by [[ana.conformal.star]] $F'$ has an antiderivative on it, which continues $F$. Now apply [[nt.oscillation.landau-integral]] to $K-k$ or $K+k$, for every $\sigma_0>\frac12$. The integral converges absolutely for $\operatorname{Re}z>0$. So $-\bigl(\frac{F(s)}s\bigr)'$ is holomorphic for $\operatorname{Re}s>\frac12$, and with it $\frac{F(s)}s$, $F$ and $F'$. By [[ana.complex.identity]] and the formula for $F'$ the quotient $\frac{\zeta'(s)}{\zeta(s)}$ has no pole with $\operatorname{Re}s>\frac12$ except $1$. So there is no zero with $\operatorname{Re}s>\frac12$, and by the symmetry in [[nt.explicit.continuation]] (c) none in the strip with $\operatorname{Re}s<\frac12$.
+
+  *Step 5.* Part (b) holds. Suppose that the quotient, which is $k(\ln x)$, is bounded above or below. Then the fourth step applies with some $K$. For real $\lambda$ let $s=\frac12+\delta+i\lambda$ with $\delta\to0$, $\delta>0$. Near $\frac12+i\lambda$ the function $F'$ is $\frac{c_\lambda}{s-\frac12-i\lambda}$ plus a holomorphic function, where
+
+  - $c_\gamma=m$ at a zero $\frac12+i\gamma$ of order $m$;
+  - $c_0=\frac12$, because $\frac{\zeta'(w)}{\zeta(w)}$ has the residue $-1$ at $w=1$, so $-\frac{\zeta'(2s)}{\zeta(2s)}$ has the residue $\frac12$ at $s=\frac12$, and $\zeta(\frac12)\ne0$;
+  - $c_\lambda=0$ otherwise, since $\zeta(1+2i\lambda)\ne0$ for $\lambda\ne0$ by [[nt.analytic.line-one]].
+
+  By integration $|F(s)|$ is at most a constant times $1+|\ln\delta|$. So $\delta\bigl(\frac{F(s)}{s^2}-\frac{F'(s)}s\bigr)\to-\frac{c_\lambda}{\frac12+i\lambda}$. This is $-1$ for $\lambda=0$ and $-\frac m\rho$ at a zero. If $k(u)\le K$ for large $u$, take $g=K-k$ in [[nt.oscillation.returning-waves]]. Then $r_0=K+1$ and $r_\gamma=\frac m\rho$, and $K+1+W_T(v)\ge0$ for all $T$ and $v$. If $k(u)\ge-K$ for large $u$, take $g=K+k$ and get $K-1-W_T(v)\ge0$. Both contradict the first step.
+
+  *Step 6.* The last statements of the theorem hold. By (b) the quotient takes values above $1$ and values below $-1$ at arbitrarily large $x$. A constant $c$ added to $\operatorname{li}(x)$ changes the quotient by $-\frac{c\ln x}{\sqrt x}$, which tends to $0$. $\blacksquare$
+
+  *Remarks*
+
+  The $-1$ in the fifth step is the reason why $\pi(x)$ is smaller than $\operatorname{li}(x)$ in every table. It comes from $\zeta(2s)$, that is, from the squares of the primes. The proof gives no place at which $\pi(x)>\operatorname{li}(x)$. J. E. Littlewood proved more in 1914: the quotients in (a) and (b) pass a constant multiple of $\ln\ln\ln x$, with both signs, at arbitrarily large $x$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.oscillation.littlewood
+requires:
+- atom: nt.oscillation.returning-waves
+  capability: apply
+  reason: It carries the behaviour of finitely many waves near the start to places far away.
+- atom: nt.oscillation.all-zeros
+  capability: apply
+  reason: It shows that the waves together have no bound near the start.
+- atom: nt.oscillation.one-sided
+  capability: apply
+  reason: A bound on one side puts all zeros on the line.
+- atom: nt.oscillation.landau-integral
+  capability: apply
+  reason: It gives the convergence of the transform for the primes themselves.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: It writes the sum over the primes with the zeta function at $s$ and at $2s$.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Zeta is negative at one half.
+- atom: nt.analytic.line-one
+  capability: apply
+  reason: The factor with $2s$ brings no pole except at one half.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: The zeros are symmetric.
+- atom: ana.conformal.star
+  capability: apply
+  reason: An antiderivative continues the transform along the real line.
+- atom: ana.complex.identity
+  capability: apply
+  reason: The formula for the transform holds in the larger half-plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The waves near the start
+  output: If all zeros in the strip have the real part $\frac12$, the numbers $W_T(v)$ are real and bounded neither above
+    nor below.
+- id: s2
+  title: The weighted count
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The transform for the primes
+  output: For $\operatorname{Re}s>1$ the transform of $k$ is $\frac{F(s)}{s^2}-\frac{F'(s)}s$ with $F'(s)=\frac{\zeta'(s)}{\zeta(s)}-\frac{\zeta'(2s)}{\zeta(2s)}+\frac{2^{1-s}}{s-1}+D(s)$,
+    where $D$ is holomorphic for $\operatorname{Re}s>\frac13$.
+- id: s4
+  title: A bound puts the zeros on the line
+  output: If $k$ is bounded above or below for large $u$, all zeros in the strip have the real part $\frac12$, and the
+    transform of $k$ converges absolutely for $\operatorname{Re}z>0$.
+  after:
+  - s3
+- id: s5
+  title: The number of primes
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  title: Both signs
+  output: The last statements of the theorem hold.
+  after:
+  - s5
+techniques:
+- atom: tech.exchange-the-order
+  citation: The mean of $W_T(v)$ over $v>0$ with the weight $be^{-bv}$ is computed wave by wave. That gives a sum over
+    the zeros which is known.
+  distance: 2
+  span:
+  - s1

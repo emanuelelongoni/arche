@@ -1,0 +1,76 @@
+id: nt.oscillation.landau-integral.proof
+kind: proof
+cluster: nt-oscillation
+status: draft
+title: Step across the supposed border
+gist: Around a point just to the right of the border the power series reaches a little beyond it, and all its terms are
+  nonnegative.
+body: |-
+  *The idea*
+
+  Where a function that is not negative has an infinite integral, this cannot be hidden by cancellation. So the first place on the real line where the integral stops to converge must be a place where the function stops to be holomorphic.
+
+  *The argument*
+
+  *Step 1.* One may assume that $g(u)\ge0$ for all $u$. The integral from $0$ to $u_0$ converges for every $z$ and is a holomorphic function on $\mathbb C$, because $g$ is bounded there. Subtract it from $G$ and $H$, and replace $g$ by $0$ on $[0,u_0)$. This changes neither the assumptions nor the claim.
+
+  *Step 2.* The integral converges for each real $z>\sigma_0$. If it converges for a real number $b$, then it converges absolutely for all $z$ with $\operatorname{Re}z\ge b$, since $|e^{-zu}|\le e^{-bu}$. Let $c$ be the infimum of these $b$, and suppose $c>\sigma_0$. For $\operatorname{Re}z>c$ the function $G$ is holomorphic, and one may differentiate under the integral: for real $z>c$
+  $$(-1)^kG^{(k)}(z)=\int_0^\infty u^kg(u)e^{-zu}\,du.$$
+  Let $U$ be the open set on which $H$ is given. The half-line $(c,\infty)$ lies in one connected component of the open set $\{z\in U:\operatorname{Re}z>c\}$, and $G=H$ on $(\sigma_1,\infty)$. So $G=H$ on this component by [[ana.complex.identity]]. Choose $r>0$ such that the disc with the centre $a=c+r$ and the radius $3r$ lies in $U$. By [[ana.complex.analytic]]
+  $$H(a-2r)=\sum_{k\ge0}\frac{(-2r)^k}{k!}H^{(k)}(a)=\sum_{k\ge0}\int_0^\infty\frac{(2ru)^k}{k!}\,g(u)e^{-au}\,du=\int_0^\infty g(u)\,e^{-(a-2r)u}\,du.$$
+  Sum and integral may be exchanged, because nothing is negative. The left side is finite. So the integral converges at $a-2r=c-r$, which contradicts the choice of $c$.
+
+  *Step 3.* The theorem holds. By the second step the integral converges absolutely for $\operatorname{Re}z>\sigma_0$. The integrals from $0$ to $N$ are holomorphic, and for $\operatorname{Re}z\ge b>\sigma_0$ they converge uniformly. Use [[ana.complex.morera]]. $\blacksquare$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+proves: nt.oscillation.landau-integral
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: The power series converges on the whole disc on which the function is holomorphic.
+- atom: ana.complex.identity
+  capability: apply
+  reason: The integral and the given function agree near the centre of the disc.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Uniform limits are holomorphic.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Sum and integral of nonnegative functions may be exchanged.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Forget the beginning
+  output: One may assume that $g(u)\ge0$ for all $u$.
+- id: s2
+  title: The real line
+  output: The integral converges for each real $z>\sigma_0$.
+  after:
+  - s1
+- id: s3
+  title: The half-plane
+  output: The theorem holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $g(u)\ge0$ for large $u$
+  used_in:
+  - s1
+  - s2
+  note: It allows the exchange. For $g(u)=e^{u}\cos e^{u}$ the claim fails.
+- hypothesis: $g$ is bounded on bounded intervals
+  used_in:
+  - s1
+techniques:
+- atom: tech.exchange-the-order
+  citation: The power series of $H$ at $a$ is a sum of integrals. Since nothing is negative, it is also the integral
+    of a sum, and that sum is an exponential function.
+  distance: 1
+  span:
+  - s2

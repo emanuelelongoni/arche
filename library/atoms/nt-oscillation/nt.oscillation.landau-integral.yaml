@@ -1,0 +1,25 @@
+id: nt.oscillation.landau-integral
+kind: statement
+cluster: nt-oscillation
+status: draft
+title: Landau's lemma for integrals
+gist: A Laplace integral of a function that is not negative in the end converges as far to the left as its value continues
+  along the real line.
+body: |-
+  Let $\sigma_0<\sigma_1$ be real numbers. Let $g:[0,\infty)\to\mathbb R$ be measurable and bounded on every bounded interval, and suppose that there is $u_0$ with $g(u)\ge0$ for all $u\ge u_0$. Let the integral
+  $$G(z)=\int_0^\infty g(u)\,e^{-zu}\,du$$
+  converge absolutely for $\operatorname{Re}z>\sigma_1$. Suppose that there is a holomorphic function $H$ on an open set that contains the real half-line $(\sigma_0,\infty)$, with $H(z)=G(z)$ for all real $z>\sigma_1$.
+
+  Then the integral converges absolutely for all $z$ with $\operatorname{Re}z>\sigma_0$, and it is a holomorphic function there.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.analytic
+  capability: read
+  reason: Know that a holomorphic function is the sum of its power series on every disc.
+relations:
+- relation: same-idea-as
+  target: nt.analytic.landau
+  reason: There a series takes the place of the integral.

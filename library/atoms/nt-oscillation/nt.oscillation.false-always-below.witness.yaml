@@ -1,0 +1,30 @@
+id: nt.oscillation.false-always-below.witness
+kind: witness
+cluster: nt-oscillation
+status: draft
+title: An unknown number with too many primes
+gist: There are arbitrarily large numbers at which the count is ahead of the integral, though none can be written down
+  here.
+body: |-
+  By [[nt.oscillation.littlewood]] there are arbitrarily large $x$ with $\pi(x)>\operatorname{li}(x)$, also for the integral that begins at $0$, since the two integrals differ by a constant. So the claim is false.
+
+  The witness is not a number that one could name. The proof assumes that $\pi(x)\le\operatorname{li}(x)$ from some point on, and finds a contradiction.
+
+  *What is true*
+
+  A calculation shows $\pi(x)<\operatorname{li}(x)$ for $2\le x\le10^7$, see [[nt.oscillation.eg-below]]. And there are arbitrarily large $x$ with $\pi(x)<\operatorname{li}(x)$ as well.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+refutes: nt.oscillation.false-always-below
+requires:
+- atom: nt.oscillation.false-always-below
+  capability: read
+  reason: Test the claim far beyond every table.
+- atom: nt.oscillation.littlewood
+  capability: apply
+  reason: It gives numbers with the opposite inequality.
+parts:
+- id: what-is-true
+  title: What is true

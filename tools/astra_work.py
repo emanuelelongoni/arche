@@ -41,6 +41,7 @@ import astra  # noqa: E402
 BOARD = 1686
 STALE = 3  # hours
 SOON = "astra-first"  # the label of a pull request that goes before the others
+STILL = 0.75  # hours, for a later round of a review, which takes minutes
 WEEK = 7 * 24  # hours: over this time certificates and reviews get an equal number of pieces
 CERTIFY, REVIEW = 8, 6  # at most so many proofs, or atoms to review, in one piece
 CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
@@ -83,7 +84,8 @@ def holds(claim, claims):
     if claim["state"] == "done":
         # a settled review counts by its record, so a text that changes later comes back
         return claim["kind"] != "review" or claim.get("turn", OPUS) != CLOSED
-    return claim["state"] == "working" and age(claim) < STALE
+    later = claim["kind"] == "review" and claim.get("round", 1) > 1
+    return claim["state"] == "working" and age(claim) < (STILL if later else STALE)
 
 
 def written(claim, text):

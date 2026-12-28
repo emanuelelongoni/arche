@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Scrub } from "../kit";
+import { atMost } from "../at-most";
 import { dec } from "../numbers";
 import { climb } from "./tents";
 import "./contract.css";
@@ -39,7 +40,7 @@ export default function Mountain() {
             ? `The factor is not below 1, and the walk from 0 runs away. At ⅓ it has the value ${dec(climb(c, n, 1 / 3), 2)} now, and this grows beyond every bound.`
             : c === 0
               ? "The unknown has gone from the right side. One step from anywhere leads to the solution."
-              : `The factor of the step is ${dec(Math.abs(c), 2)}. What you see misses the solution by ${rest < 1e-4 ? "less than 0.0001" : `at most ${dec(rest, rest < 0.01 ? 4 : 2)}`}.`}
+              : `The factor of the step is ${dec(Math.abs(c), 2)}. What you see misses the solution by ${rest < 1e-4 ? "less than 0.0001" : `at most ${atMost(rest, rest < 0.01 ? 4 : 2)}`}.`}
           {c === 0.25 && " From 0 to 1 the solution is 2x(1 − x). All the corners of the tents smooth each other out."}
         </p>
       </div>

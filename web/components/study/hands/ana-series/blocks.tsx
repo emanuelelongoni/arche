@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Scrub } from "../kit";
+import { atMost } from "../at-most";
 import { dec } from "../numbers";
 import { block } from "./books";
 import "./series.css";
@@ -35,7 +36,7 @@ export default function Blocks() {
       <p className="cap">Below each column stands the number of terms in the block. The dark lines are what the first term and the next block’s first term give as bounds.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8.5em" } as React.CSSProperties}>
         <p>From block to block the bounds are multiplied by 2<sup>1−<i>s</i></sup> = {dec(q, 3)}.</p>
-        <p className="big">{s > 1 ? `The sum has a value, at most ${dec(1 / (1 - q), 2)}.` : "The sum passes every bound."}</p>
+        <p className="big">{s > 1 ? `The sum has a value, at most ${atMost(1 / (1 - q), 2)}.` : "The sum passes every bound."}</p>
         <p>
           {s > 1
             ? `The first ten blocks give ${dec(sum, 3)}. ${s < 1.3 ? "The columns fall so slowly that nobody would guess it from them." : "The columns fall quickly."}`

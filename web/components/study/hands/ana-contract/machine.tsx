@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Choose, Grip, Scrub } from "../kit";
+import { atMost } from "../at-most";
 import { clamp, dec } from "../numbers";
 import { corners, lies, still, type Frames, type Vec } from "./copier";
 import "./contract.css";
@@ -66,7 +67,7 @@ export default function Machine() {
           <>
             <p className="big">{n === 0 ? "Nothing has been copied yet." : n > 4 ? "Now choose another start. Can you see a difference?" : `${3 ** n} copies, and ${2 ** n} of them would fit side by side.`}</p>
             <p>
-              The distance of this sheet from the last picture is at most <span className="fr"><sup>1</sup>⁄<sub>{2 ** n}</sub></span> of what it was at the beginning, so at most {dec(Math.SQRT2 * 2 ** -n, n > 3 ? 3 : 2)} of the width of the sheet.
+              The distance of this sheet from the last picture is at most <span className="fr"><sup>1</sup>⁄<sub>{2 ** n}</sub></span> of what it was at the beginning, so at most {atMost(Math.SQRT2 * 2 ** -n, n > 3 ? 3 : 2)} of the width of the sheet.
             </p>
             {kind !== "plane" && <p>{kind === "point" ? `Your three frames are one. So the last picture is a single point, at ${dec(px, 2)} to the right and ${dec(py, 2)} up.` : "Your three frames stand in a row. So the last picture lies on one straight line."}</p>}
           </>

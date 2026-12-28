@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Scrub } from "../kit";
+import { atMost } from "../at-most";
 import { dec } from "../numbers";
 import { goal, heap } from "./tables";
 import "./exchange.css";
@@ -41,7 +42,7 @@ export default function Heaps() {
         <p>
           All heaps together make (1 + <i>x</i>/<i>n</i>)<sup><i>n</i></sup> = {dec(total, 4)}. Their limits together make {dec(Math.exp(x), 4)}.
         </p>
-        <p className="big">{x === 0 ? "Without interest there is only the first heap." : n === 1 ? "Two heaps, and no others yet." : `No heap is farther than ${dec(gap, gap < 0.01 ? 4 : 2)} from its limit.`}</p>
+        <p className="big">{x === 0 ? "Without interest there is only the first heap." : n === 1 ? "Two heaps, and no others yet." : `No heap is farther than ${atMost(gap, gap < 0.01 ? 4 : 2)} from its limit.`}</p>
         <p>{x === 0 ? "Take another x." : x < 0 ? "The heaps change their signs, and the ceiling is one for the sizes. The theorem does not ask for more." : "If n grows, no heap shrinks, and each stays under its ceiling. The ceiling has a finite sum. So nothing can walk away."}</p>
       </div>
     </>

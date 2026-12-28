@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { atMost } from "../../components/study/hands/at-most.ts";
 import { VALUE, bound, coefficient, exact, grows, polynomial } from "../../components/study/hands/ana-deriv/arrive.ts";
 import { SMOOTH, error, flat, guess, turns } from "../../components/study/hands/ana-deriv/wander.ts";
 
@@ -92,4 +93,8 @@ test("for 1/(1 + x²) the error has the size |x|^(2m+2)/(1 + x²): it sinks insi
     }
   }
   for (const x of [-4, 0.1, 1, 3]) assert.equal(exact(3, 7, x), VALUE[3](x));
+});
+
+test("bounds are rounded up, never down", () => {
+  assert.deepEqual([atMost(0.3536), atMost(0.25), atMost(1 / 3, 3), atMost(0.1 + 0.2, 1)], ["0.36", "0.25", "0.334", "0.3"]);
 });

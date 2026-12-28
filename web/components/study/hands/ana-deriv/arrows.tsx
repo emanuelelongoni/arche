@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Grip } from "../kit";
+import { atMost } from "../at-most";
 import { clamp, dec } from "../numbers";
 import { average, fastest, inLine, long, position, when, type Arrow } from "./velocities";
 import "./deriv.css";
@@ -75,7 +76,7 @@ export default function Arrows() {
               ? "The velocities make a path in the plane, and this path goes round the average. On a line it would have to go through it."
               : "The path of the velocities happens to go through the average. Move one arrow a little."}
         </p>
-        <p>But the bound holds: the walker is never faster than {dec(M, 2)}, and gets {dec(way, 2)} far in 3 seconds, not more than {dec(3 * M, 2)}.</p>
+        <p>But the bound holds: the walker is never faster than {atMost(M, 2)}, and gets {dec(way, 2)} far in 3 seconds, not more than {atMost(3 * M, 2)}.</p>
       </div>
     </>
   );

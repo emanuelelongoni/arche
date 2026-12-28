@@ -299,6 +299,11 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
 
 /** So much must speak for a reading before something is built on it that is not on the way through the plan. */
 const FIRM = 0.7;
+/**
+ * For a step off the way it must be more. `held` is counted in 1200 drawn sets and can miss by 0.04, and for the first
+ * reading of a subject somebody who has not begun there stands at 0.67. With 0.7 chance decided what a beginner saw.
+ */
+const SURE = 0.75;
 /** What a proof stands on: places of readings, and the number of statements that no placed reading shows. */
 export interface Rests {
   on: number[];
@@ -353,7 +358,7 @@ export function further(d: NextData, b: Belief, log: Logged[], s: Said, now: num
   for (const f of d.further) {
     if (f.kind !== kind || s.says[f.id]?.has || (s.later[f.id] ?? 0) > now || f.needs.some((n) => s.lacks.includes(n))) continue;
     const firm = Math.min(...f.from.map((i) => b.held[i]));
-    if (firm < FIRM) continue;
+    if (firm < SURE) continue;
     const worth = firm * (f.from.some((i) => lately.has(i)) ? 1.3 : 1) * (way && f.from.some((i) => way.has(i)) ? 1.3 : 1) * (0.6 + 0.8 * lot(f.id, day));
     if (worth > most) [best, most] = [f, worth];
   }

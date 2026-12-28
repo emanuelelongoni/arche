@@ -62,8 +62,10 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
           {show !== "pieces" && <path d={chord(two[0], two[1])} className="chord-b" />}
           {show === "prime" && <path d={chord(mine[0], mine[1])} className="chord-own" />}
           {p.map((k, i) => {
-            const pile = p.slice(0, i).filter((x) => x === k).length;
-            const [x, y] = at(k, R + 27 + 17 * pile);
+            // Points at one place have their numbers side by side along the circle, inside the frame.
+            const here = p.flatMap((x, j) => (x === k ? [j] : []));
+            const side = 17 * (here.indexOf(i) - (here.length - 1) / 2);
+            const [x, y] = [at(k, R + 27)[0] - side * Math.sin(angle(k)), at(k, R + 27)[1] - side * Math.cos(angle(k))].map((z) => Number(z.toFixed(2)));
             return (
               <text key={i} x={x} y={y + 6} className="cap">
                 {i + 1}

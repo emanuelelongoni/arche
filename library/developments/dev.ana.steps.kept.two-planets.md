@@ -10,7 +10,7 @@ raised: 2026-12-27
 mathematics-changed: yes
 ---
 
-Two programs calculate the same planet on a long ellipse around the sun. In the time that the true planet needs for one turn, [both ask for the force four hundred times][^count]. The first program uses a method of order $4$, the second one a method of order $2$.
+Two programs calculate the same planet on a long ellipse around the sun. In the time that the true planet needs for one turn, [both need four hundred new values of the force][^count]. The first program uses a method of order $4$, the second one a method of order $2$.
 
 The energy of the planet should not change. After the time of one turn it is off by $0.0001$ in the first program, and by less than a tenth of this in the second. We let them run.
 
@@ -20,11 +20,11 @@ The energy of the planet should not change. After the time of one turn it is off
 | $100$ | $0.011$ | $0.0009$ |
 | $1000$ | $0.11$ | $0.0009$ |
 
-The true energy is $-0.5$. After a thousand turns the first program has changed it by a fifth. Its energy goes up and down a little, but in the long run it sinks and sinks. The second program is [as good as after a hundred turns][^measured].
+The true energy is $-0.5$. After a thousand turns the first program has changed it by more than a fifth. Its energy goes up and down a little, but in the long run it sinks and sinks. The second program is [as good as after a hundred turns][^measured].
 
-[^count]: The first one takes $100$ steps of the classical method with four questions, the second one $400$ steps of the method called leapfrog, which we shall meet below.
+[^count]: The first one takes $100$ steps of the classical method with four questions, the second one $400$ steps of the method called leapfrog, which we shall meet below. Leapfrog also asks once at the very beginning, and it keeps the last force of a step for the next one.
 
-[^measured]: These are results of one calculation, for an ellipse of eccentricity $0.6$. At no time in the thousand turns is the energy of the second program off by more than $0.00092$.
+[^measured]: These are results of one calculation, for an ellipse of eccentricity $0.6$: it starts at $(0.4, 0)$ with the speed $(0, 2)$, the push is $-\frac{q}{\|q\|^3}$, and a turn takes the time $2\pi$. At no time in the thousand turns is the energy of the second program off by more than $0.00092$.
 
 :::write guess line
 The bound for the error of a method contains $e^{LT}$, where $T$ is the time. For a thousand turns it says nothing. What else could keep a calculation near the truth?
@@ -71,11 +71,11 @@ Let $0 < h < 2$. From a start other than $(0, 0)$ the calculated points stay for
 
 To check the identity, use $q_1 - hp_1 = q$ and $p_1 + hq = p$: the left side is $q_1(q_1 - hp_1) + p_1^2 = q_1q + p_1^2 = q^2 + p_1(hq + p_1) = q^2 + p_1p$, and this is the right side.
 
-The step does not keep the energy. It keeps [something close to the energy][^nearby], exactly and for ever. That is worth more than a small error that adds up.
+The step does not keep the energy. It keeps something else exactly and for ever, and so [the energy stays between fixed bounds][^nearby]. For small $h$ these are close to its first value. That is worth more than a small error that adds up.
 
 ::live ana-steps/own-swing
 
-[^nearby]: So the calculated swing is not a bad copy of our swing. Its points lie on the path of a slightly different swing.
+[^nearby]: The energy of the swing is half of $q^2 + p^2$. For small $h$ the calculated points lie on an ellipse that is nearly the circle. But they do not go round in quite the right time, and this error adds up.
 
 ::drills swing
 
@@ -156,7 +156,7 @@ Go forward with the true motion for the time $h$, and then back with the method.
 Take a point $x$ with $c(x) \ne 0$. After the true motion one stands $c\,h^{p+1}$ away from the point where the method would be. From that point the method leads exactly back to $x$, and going back hardly changes a small difference, since a short step is close to standing still, and so is its derivative to the identity. But the true motion back leads to $x$ itself. So for the step $-h$ the true motion minus the method is $-c\,h^{p+1}$, and by the formula it is $c\,(-h)^{p+1}$. (The formula is used at the point that the true motion has reached. There $c$ is nearly the same, as it is continuous.) The two agree only if $(-1)^{p+1} = -1$.
 :::
 
-So a symmetric step that has the order $1$ at all has at least the order $2$. Leapfrog gets this without asking for the force more than once in each step, since the force at the end of a step is used again at the beginning of the next one.
+So a symmetric step that has the order $1$ at all has at least the order $2$. Leapfrog gets this without asking for the force more than once in each step, apart from one question at the very beginning, since the force at the end of a step is used again at the beginning of the next one.
 
 ## What the planet keeps
 
@@ -167,7 +167,7 @@ For the planet the push always points to the sun. Look at the triangle with the 
 
 It is an old proof. Newton let the planet run straight on for a short time, gave it a push towards the sun, and let it run on again. He then made the pieces shorter and shorter. We may stop before that, and we have a good algorithm.
 
-And the energy? For the swing we have a proof that nothing gets worse. For the planet we have only seen it in an experiment. One knows theorems that explain it for very long times, but not for ever, and they are much harder.
+And the energy? For the swing we have a proof that its error stays bounded, if $0 < h < 2$. For the planet we have only seen it in an experiment. One knows theorems that explain it for very long times, but not for ever, and they are much harder.
 
 :::recall guess
 Has your idea come up?

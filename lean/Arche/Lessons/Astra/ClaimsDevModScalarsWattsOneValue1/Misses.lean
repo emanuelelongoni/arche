@@ -40,3 +40,23 @@ theorem torsion :
   refine ⟨obj,act,laws _,sums,ints,?_,seq,nc,nt⟩
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, ZMod.card]
 
+
+/-- Sequences preserve cokernels. The harmonic sequence witnesses failure
+of surjectivity for the comparison map, and the sequence of coordinate
+vectors witnesses failure to preserve countable direct sums. -/
+theorem sequences :
+    (∀ (M : Type) [AddCommGroup M] [Module ℤ M], NearMisses.Seq.obj M = (ℕ → M)) ∧
+    (∀ (M N : Type) [AddCommGroup M] [Module ℤ M] [AddCommGroup N] [Module ℤ N]
+      (f : M →ₗ[ℤ] N) (x : ℕ → M), NearMisses.Seq.map f x = fun k => f (x k)) ∧
+    Laws NearMisses.Seq ∧ NearMisses.Seq.KeepsCokernels ∧
+    (∀ (x : ℕ → ℤ) (q : ℚ), comparison (x ⊗ₜ[ℤ] q) = fun k => (x k : ℚ) * q) ∧
+    (∀ t, ∃ d : ℕ, 0 < d ∧ ∀ k, ∃ z : ℤ, (d : ℚ) * comparison t k = z) ∧
+    (∀ t, comparison t ≠ fun k : ℕ => 1 / ((k : ℚ) + 1)) ∧
+    ¬ Function.Surjective comparison ∧
+    (∀ s : Finset ℕ, basis ∉ ⨆ k ∈ s, (NearMisses.Seq.map (DirectSum.lof ℤ ℕ (fun _ => ℤ) k)).range) ∧
+    ¬ Function.Surjective (NearMisses.Seq.sumMap fun _ : ℕ => ℤ) ∧ ¬ NearMisses.Seq.KeepsSums := by
+  obtain ⟨obj,act,_,cok,cmp,den,miss,ns,_,fail,_⟩ := near_misses.2
+  exact ⟨obj,act,laws _,cok,fun x q => (cmp x q).2,den,miss,ns,basis_notMem,seq_sums_fail,fail⟩
+
+end Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue1.Misses
+

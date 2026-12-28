@@ -13,14 +13,14 @@ def pr : X →L[ℝ] XT :=
 def E (e : XT → ℝ) : Field := ![0,e ∘ pr,0]
 def B (b : XT → ℝ) : Field := ![0,0,b ∘ pr]
 
-lemma spec {f : XT → ℝ} (h : ContDiff ℝ 1 f) (i : Fin 4) (z : X) :
+lemma spec {f : XT → ℝ} {z : X} (h : ContDiffAt ℝ 1 f (pr z)) (i : Fin 4) :
     D i (f ∘ pr) z = partialD (pr (Pi.single i 1)) f (pr z) := by
   unfold D partialD
-  rw [fderiv_comp z (h.differentiable one_ne_zero _) pr.differentiable.differentiableAt,
+  rw [fderiv_comp z (h.differentiableAt one_ne_zero) pr.differentiable.differentiableAt,
     pr.fderiv,ContinuousLinearMap.comp_apply]
 
-theorem fields {e b : XT → ℝ} (he : ContDiff ℝ 1 e) (hb : ContDiff ℝ 1 b)
-    (z : X) (ε μ : ℝ) :
+theorem fields {e b : XT → ℝ} (z : X)
+    (he : ContDiffAt ℝ 1 e (pr z)) (hb : ContDiffAt ℝ 1 b (pr z)) (ε μ : ℝ) :
     div (E e) z = 0 ∧ div (B b) z = 0 ∧
     (fun i => curl (E e) i z) = ![0,0,dx e (pr z)] ∧
     (fun i => curl (B b) i z) = ![0,-dx b (pr z),0] ∧

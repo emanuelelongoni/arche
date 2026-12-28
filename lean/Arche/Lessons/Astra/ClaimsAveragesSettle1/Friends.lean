@@ -144,19 +144,81 @@ theorem infinite_mean {Y : ℕ → Ω → ℝ} (hm : ∀ i, Measurable (Y i))
   change (i:ℝ) ≤ |Y i ω| at hx
   rw [abs_div,abs_of_pos (by positivity : 0 < (i:ℝ)+1),div_lt_iff₀ (by positivity)] at h2
   linarith [show (1:ℝ) ≤ i by exact_mod_cast h1]
-#check summable_condensed_iff_of_eventually_nonneg
-#check Summable.of_nonneg_of_le
-#check Summable.of_nonneg_of_le_eventually
-#check Summable.of_eventuallyLE
-#check summable_nat_add_iff
-#check Frequently.comp_tendsto
-#check frequently_atTop
-#check Real.tendsto_log_div_atTop
-#check tendsto_log_div_atTop
-#check TendstoInMeasure
-#check tendstoInMeasure_iff_measureReal_norm
-#check tendstoInMeasure_iff_measureReal_dist
-#check MeasureTheory.measureReal_biUnion_finset_le
-#check measureReal_mono
-#check memLp_finsetSum
-#check integral_finsetSum
+def target (n : ℕ) := ⌊100*((n:ℝ)+1)*log (n+1)⌋₊ + 1
+
+lemma divergence : ¬ Summable (fun n => 1 / (target n : ℝ)) := by
+  intro h
+  have mono : Monotone target := by
+    intro m n hmn
+    have e : (m:ℝ)+1 ≤ n+1 := by gcongr
+    have p : 0 ≤ log ((m:ℝ)+1) := log_nonneg (by simp)
+    unfold target
+    gcongr
+  have d := (summable_condensed_iff_of_nonneg (f := fun n => 1 / (target n : ℝ))
+    (fun n => by positivity) (fun m n _ hmn => by
+      have hp : 0 < (target m : ℝ) := by unfold target; positivity
+      exact one_div_le_one_div_of_le hp (Nat.cast_le.mpr (mono hmn)))).mpr h
+  apply Real.not_summable_one_div_natCast
+  rw [← summable_nat_add_iff 1]
+  refine (d.mul_left 201).of_nonneg_of_le (fun n => by positivity) fun n => ?_
+  have h1 : (1:ℝ) ≤ 2^n := one_le_pow₀ (by norm_num)
+  have h2 : log ((2:ℝ)^n+1) ≤ n+1 := by
+    calc
+      _ ≤ log (2^(n+1)) := log_le_log (by positivity) (by rw [pow_succ];linarith)
+      _ ≤ _ := by rw [log_pow];push_cast; exact mul_le_of_le_one_right (by positivity)
+        (by linarith [Real.log_two_lt_d9])
+  have b : (target (2^n) : ℝ) ≤ 201*2^n*(n+1) := by
+    unfold target
+    rw [Nat.cast_add,Nat.cast_one]
+    apply le_trans (add_le_add_left (Nat.floor_le (mul_nonneg (by positivity)
+      (log_nonneg (by simp)))) _)
+    push_cast
+    nlinarith [mul_le_mul (show 100*((2:ℝ)^n+1) ≤ 200*2^n by linarith) h2
+      (log_nonneg (by linarith)) (by positivity),show 0 ≤ (2:ℝ)^n*n by positivity]
+  have hp : (0:ℝ) < target (2^n) := by unfold target; positivity
+  push_cast
+  field_simp
+  linarith
+
+lemma spikes (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
+    (hi : iIndepFun X P) :
+    ∀ᵐ ω ∂P, ∃ᶠ n : ℕ in atTop, 100 * log n < A X n ω := by
+  let s := fun n => Ici (target n)
+  have d : ∑' i, P (X i ⁻¹' s i) = ∞ := by
+    by_contra ne
+    apply divergence
+    exact (ENNReal.summable_toReal ne).congr fun i => t i _ (by unfold target;omega)
+  filter_upwards [bc h hi s (fun i => measurableSet_Ici) d] with ω hw
+  refine frequently_atTop.mpr fun m => ?_
+  obtain ⟨n,hn,e⟩ := frequently_atTop.mp hw m
+  refine ⟨n+1,by omega,?_⟩
+  have k : 100*((n:ℝ)+1)*log (n+1) < X n ω := by
+    apply lt_of_lt_of_le (Nat.lt_floor_add_one _)
+    exact_mod_cast (show target n ≤ X n ω from e)
+  unfold A avg
+  rw [lt_div_iff₀ (by positivity),Finset.sum_range_succ]
+  push_cast
+  linarith [show 0 ≤ ∑ i ∈ Finset.range n, (X i ω : ℝ) by positivity]
+
+lemma second {Y : Ω → ℕ} (h : Measurable Y) (t : Tail P Y) (b : ℕ) :
+    (∫ ω, cap b (Y ω)^2 ∂P) ≤ 2*b := by
+  induction b with
+  | zero => simp [cap]
+  | succ b ih =>
+    let s := {ω | b+1 ≤ Y ω}
+    have ms : MeasurableSet s := measurableSet_le measurable_const h
+    let c : ℝ := 2*b+1
+    have eq (ω) : cap (b+1) (Y ω)^2 = cap b (Y ω)^2 + c * s.indicator (1 : Ω → ℝ) ω := by
+      by_cases e : b+1 ≤ Y ω
+      · rw [indicator_of_mem (show ω ∈ s from e),cap,cap,min_eq_right e,
+          min_eq_right (show b ≤ Y ω by omega)]
+        simp [c];ring
+      · rw [indicator_of_notMem (show ω ∉ s from e),cap,cap,min_eq_left (show Y ω ≤ b+1 by omega),
+          min_eq_left (show Y ω ≤ b by omega),mul_zero,add_zero]
+    simp_rw [eq]
+    rw [integral_add (f := fun ω => cap b (Y ω)^2) (g := fun ω => c * s.indicator 1 ω)
+      (lp h b).integrable_sq (((integrable_const (1:ℝ)).indicator ms).const_mul c),
+      integral_const_mul, integral_indicator_one ms, t _ (by omega)]
+    push_cast
+    have k : c*(1/((b:ℝ)+1)) ≤ 2 := by unfold c;field_simp;linarith
+    linarith

@@ -42,8 +42,8 @@ theorem certificate {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     rcases lt_or_ge (j (X i ω)) k with h'|h'
     · exact Finset.mem_union_left _ (mem_range.mpr h')
     · exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ (mem_filter.mpr ⟨hi,h'⟩))
-  have le := (card_le_card sub).trans ((card_union_le ..).trans
-    (Nat.add_le_add_left card_image_le _))
+  have le := (Finset.card_le_card sub).trans ((Finset.card_union_le ..).trans
+    (Nat.add_le_add_left Finset.card_image_le _))
   rw [← show j ∘ (fun i => X i ω) = (fun i => j (X i ω)) from rfl,
     ← Finset.image_image,card_image_of_injective _ hj,card_range] at le
   simp only [Function.comp_apply,f,← sum_filter,sum_const,nsmul_eq_mul,mul_one]

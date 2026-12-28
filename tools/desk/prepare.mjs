@@ -59,12 +59,16 @@ export function joined(text, other) {
   return text.replace(/^import /m, `${imports.join("")}import `).replace(/^\};$/m, `${lost.join("").replaceAll("$", "$$$$")}};`);
 }
 
+/** Why GitHub did not answer. When the hourly limit is reached, `gh auth status` wrongly calls the sign-in invalid. */
+export const barred = (said) => (/rate limit/i.test(said) ? "GitHub answers no more requests from your account for now: its hourly limit is reached. The desk tries again by itself; you need not sign in."
+  : /HTTP 401|Bad credentials|gh auth login|not logged/i.test(said) ? "GitHub does not let you in. Run: gh auth login" : `GitHub does not answer. ${said.trim().split("\n")[0].slice(0, 200)}`);
+
 /** What the desk cannot do without, said before anything begins. */
 export async function ready() {
   if (Number(process.versions.node.split(".")[0]) < 22) throw new Error(`The desk needs Node 22 or later; this is ${process.version}. On a Mac: brew install node`);
   await run("git", ["--version"]).catch(() => { throw new Error("The desk needs git. On a Mac: xcode-select --install"); });
   await run("gh", ["--version"]).catch(() => { throw new Error("The desk needs GitHub's command line. On a Mac: brew install gh, then gh auth login"); });
-  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch(() => { throw new Error("GitHub does not let you in. Run: gh auth login"); });
+  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch((e) => { throw new Error(barred(String(e.stderr ?? "") + e.message)); });
 }
 
 /** The open pull requests that are gathered, and a sign that changes when one of them, or a branch they build on, does. */

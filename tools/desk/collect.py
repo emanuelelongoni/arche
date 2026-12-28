@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -128,7 +129,8 @@ written = in_chapters(here)
 planned_only = {u for u in present if u.startswith("inquiry:")} - written  # assignments of the old form: they are read with the plan
 CLAIMS = "mathematics.yaml"
 replaced = {f"design:{u.partition(':')[2]}" for u in written}
-before = {u: mark for u, mark in before.items() if u not in written - in_chapters(online)}  # the old form was another text
+renewed = written - in_chapters(online)
+before = {u: mark for u, mark in before.items() if u not in renewed}  # the old form was another text
 pulls = {}
 for p in astra_work.pulls_open():
     if not p["head"]["ref"].startswith("codex/"):
@@ -210,12 +212,17 @@ def files_of(units):
     return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
 
 
+unproved = set(release_tree.held_atoms(online, here))  # they stay behind although their family goes
+
+
 def needs(units):
-    """What a text links to that is not online: readings, and families of the library with new entries."""
+    """What a text links to that is not online: readings, families of the library with new entries, and single entries that
+    no release can take."""
     said = "\n".join(here.read(p) for u in units for p in here.parts(u) if not p.endswith(".svg"))
     words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", said))
     readings = {f"reading:{r}" for r in words & (here.beside.keys() - online.beside.keys())}
-    families = {f"entries:{here.atoms[a].split('/')[2]}" for a in words & (here.atoms.keys() - online.atoms.keys())}
+    fresh = words & (here.atoms.keys() - online.atoms.keys())
+    families = {f"atom:{a}" if a in unproved else f"entries:{here.atoms[a].split('/')[2]}" for a in fresh}
     drilled = {f"family:{f}" for f in re.findall(r"\bfamily: *([\w-]+)", said)} & present.keys() - before.keys()
     return sorted((readings | families | drilled) - set(units))
 
@@ -274,13 +281,13 @@ texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"]
 
 # ---- corrections to what is online ----
 
-def changes(path):
+def changes(path, was, now):
     """What changed since it went online: paragraphs, each a list of [how, words], how being "=", "+" or "-"."""
     with tempfile.TemporaryDirectory() as folder:
         old, new = Path(folder, "old"), Path(folder, "new")
         read = prose if path.endswith(".tsx") else plain
-        old.write_text(read(git("show", f"{ONLINE}:{path}")))
-        new.write_text(read(here.read(path)))
+        old.write_text(read(was))
+        new.write_text(read(now))
         # Leaves with 1 when the files differ, so git() would take it for a failure.
         body = subprocess.run(["git", "diff", "--no-index", "--word-diff=porcelain", r"--word-diff-regex=(\$[^$]+\$|[^[:space:]$])+", "-U0", old, new], capture_output=True, text=True).stdout
     out, line = [], []
@@ -295,16 +302,20 @@ def changes(path):
     return [p for p in out if any(words.strip() for _, words in p)]
 
 
+corrected = []
 for unit in present:
+    if unit.split(":")[0] not in KINDS or unit.startswith("design:") or unit not in before or unit in planned_only:
+        continue
+    if any(here.files[f] != online.files.get(f) for f in here.parts(unit) if f.endswith((".md", ".tsx"))):
+        corrected.append((unit, main_file(unit)))
+# The trees read through one process each, so the texts are read first, and only the comparing runs side by side.
+with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+    compared = list(pool.map(lambda x: changes(*x), [(path, online.read(path), here.read(path)) for _, path in corrected]))
+for (unit, path), what in zip(corrected, compared):
     kind, name = unit.split(":")
-    if kind not in KINDS or kind == "design" or unit not in before or unit in planned_only:
-        continue
-    path = main_file(unit)
-    if all(here.files[f] == online.files.get(f) for f in here.parts(unit) if f.endswith((".md", ".tsx"))):
-        continue
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
-    state, proved, what = review(unit), lean(files_of([unit, *also])), changes(path)
+    state, proved = review(unit), lean(files_of([unit, *also]))
     size = release.share_changed(what, (prose if path.endswith(".tsx") else plain)(here.read(path)))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
                   "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
@@ -322,7 +333,15 @@ beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place
 
 
 # What a release brings besides texts, in groups (tools/release_tree.py).
-groups = release_tree.groups(online, here) if hasattr(release_tree, "groups") else []
+try:
+    groups = release_tree.groups(online, here)
+    if any(g["id"] == "site:web" for g in groups):  # texts in a form that the site online does not show yet
+        framed = set(release_tree.frame(release_tree.listing(online.sha), release_tree.listing(release_tree.merged()), {t["id"] for t in texts}))
+        for t in texts:
+            t["needs"] += ["site:web"] * (t["id"] in framed)
+except SystemExit as error:  # main and the working branch do not merge by themselves: the texts are shown all the same
+    print(error, file=sys.stderr)
+    groups = []
 
 
 # ---- every unit of the plan, on its level ----

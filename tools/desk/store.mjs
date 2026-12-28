@@ -170,7 +170,7 @@ export function letGo(store, seen, texts, beside, { groups = [], chosen = [], no
   if (!list.length && !marked.length) throw new Refused("Nothing is ready to go online.");
   if (seen.map(name).sort().join() !== list.map(name).sort().join()) throw new Refused("The list has changed while you looked at it. Look at it again.");
   for (const [id, old] of Object.entries(store.all("releases"))) if (!old.handed) store.drop("releases", id);
-  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), texts: [...list, ...marked.map(({ id, mark, title, why }) => ({ id, mark, title, how: "automatic", route: "automatic", why }))] });
+  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), texts: [...list, ...marked.map(({ id, mark, title }) => ({ id, mark, title, how: "automatic", route: "automatic" }))] });
 }
 
 /** What Claude has not been given yet, in words, and the names of what it holds. */
@@ -180,7 +180,7 @@ export function handing(kept, texts) {
   const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers"), releases = fresh("releases");
   const lines = [];
   const quote = (words) => words.trim().split("\n").map((l) => `  > ${l}`).join("\n");
-  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}; ${t.why}`), "");
+  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}${t.why ? `; ${t.why}` : ""}`), "");
   if (answers.length) lines.push("## Assignments", ...answers.map(([id, a]) => [`- ${kept.tasks[id]?.title ?? id} (\`${id}\`)${a.done ? ": done" : ""}${a.choice ? `. Chosen: ${a.choice}` : ""}`, a.words && quote(a.words)].filter(Boolean).join("\n")), "");
   if (verdicts.length) {
     lines.push("## Verdicts");

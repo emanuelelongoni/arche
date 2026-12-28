@@ -101,19 +101,19 @@ export async function blamed(repo, pulls, error) {
 /** What the site and the counts are made from. When it is the same as before, nothing has to be built. */
 export const made = async (site) => createHash("sha256").update((await run("git", ["-C", site, "ls-tree", "HEAD"])).split("\n").filter((l) => !/\t(tools|tests|jobs|\..*|[A-Z]+\.md)$/.test(l)).join("\n")).digest("hex");
 
-/** The checkout, brought up to date with these pull requests. `tell(step, detail)` is called as it goes. */
-export async function gather(repo, site, pulls, tell) {
+/** The checkout, brought up to date with these pull requests. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
+export async function gather(repo, site, pulls, tell, made = null) {
   const git = (...args) => run("git", ["-C", repo, ...args]);
   const there = (...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args]);
   tell("Fetching what was written");
-  const branches = ["main", ...pulls.map((p) => p.branch)];
-  await git("fetch", "-q", "origin", ...[BASE, "online", ...branches].map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`));
+  const branches = made ? made.heads : ["main", ...pulls.map((p) => p.branch)].map((b) => `origin/${b}`), first = made?.root ?? `origin/${BASE}`;
+  if (!made) await git("fetch", "-q", "origin", ...[BASE, "online", "main", ...pulls.map((p) => p.branch)].map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`));
   if (existsSync(join(site, ".git"))) {
     await there("merge", "--abort").catch(() => {});
-    await there("checkout", "-q", "--detach", "-f", `origin/${BASE}`);
+    await there("checkout", "-q", "--detach", "-f", first);
   } else {
     await git("worktree", "prune");
-    await git("worktree", "add", "-q", "--detach", site, `origin/${BASE}`);
+    await git("worktree", "add", "-q", "--detach", site, first);
   }
   // Style sheets, lists of checks and the list of scenes grow by whole entries: keep both sides. A style sheet is joined by whole rules (rules.mjs).
   const unions = join(site, "..", "unions");
@@ -123,7 +123,7 @@ export async function gather(repo, site, pulls, tell) {
   for (const [i, branch] of branches.entries()) {
     tell("Putting the branches together", `${i + 1} of ${branches.length}`);
     try {
-      await there("-c", `core.attributesFile=${unions}`, "-c", `merge.rules.driver=${rules}`, "merge", "-q", "--no-edit", "-X", "theirs", `origin/${branch}`);
+      await there("-c", `core.attributesFile=${unions}`, "-c", `merge.rules.driver=${rules}`, "merge", "-q", "--no-edit", "-X", "theirs", branch);
     } catch (e) {
       // What is left is a file deleted on one side or added on both: the newer side counts.
       const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);

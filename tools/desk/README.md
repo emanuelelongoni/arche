@@ -51,6 +51,8 @@ The editor pastes what "Hand to Claude" copies. To give something back, write a 
 
 `kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all being reworked rests until one of them is finished; one with `after`, a list of texts, rests until none of those is being reworked. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
 
+A hand-off names the commits that it was made from, since pull requests go on changing. `node tools/desk/again.mjs <file with the hand-off> <new folder>` makes the same state again: a commit for the texts and entries, and one for the site itself. The marks of the hand-off fit these two, whatever was pushed since.
+
 ## Safety
 
 The server listens on this computer only, refuses any other host name, and accepts changes only from its own pages, so that another site open in the same browser can neither read nor write here.

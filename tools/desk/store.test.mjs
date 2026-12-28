@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { read } from "./again.mjs";
 import { barred, blamed, joined, onceEach, oneHead } from "./prepare.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
@@ -260,4 +261,15 @@ test("brackets in comments and strings of a style sheet do not count", () => {
   assert.equal(closed(".a { .b { }"), false);
   assert.equal(closed("} .a {"), false);
   assert.equal(lines("/* one */\n.a,\n.b {\n  top: 0;\n}\n", false).split("\n").length, 3);
+});
+
+test("a hand-off names the versions it was made from, and again.mjs reads them", () => {
+  const folder = mkdtempSync(join(tmpdir(), "desk-"));
+  const store = new Store(folder), sha = (c) => c.repeat(40), group = { id: "entries:grp.a", mark: "g1", title: "Groups" };
+  const made = { online: sha("a"), main: sha("b"), base: sha("c"), root: sha("d"), heads: [sha("e"), sha("f")] };
+  letGo(store, [], [], [], { groups: [group], chosen: [group], made });
+  const words = handing(store.read(), []).words;
+  assert.deepEqual(read(words), { ...made, heads: ["e".repeat(12), "f".repeat(12)] });
+  assert.throws(() => read("## Release approved"), /does not say/);
+  rmSync(folder, { recursive: true });
 });

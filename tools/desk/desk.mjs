@@ -264,7 +264,7 @@ const deeds = {
     now.forEach((t) => decide(store, t, verdict, { sure, how }));
   },
   /** The editor's yes to a release. `texts` is the list that was on the screen. */
-  release({ texts, groups: chosen = [] }) { letGo(store, texts, all(store.read()), list.beside, { groups: list.groups, chosen }); },
+  release({ texts, groups: chosen = [] }) { letGo(store, texts, all(store.read()), list.beside, { groups: list.groups, chosen, made: list.made }); },
   hold() { for (const [id, r] of Object.entries(store.all("releases"))) if (!r.handed) store.drop("releases", id); },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
   comment({ name, words, text: id = null, mark = null, path, title, spot }) {

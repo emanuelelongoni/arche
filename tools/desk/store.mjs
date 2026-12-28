@@ -165,15 +165,18 @@ export function waits(list, groups = []) {
  * One yes for a release. It covers exactly the list that the editor saw; if that has changed since, they look again.
  * `chosen` are the groups that they marked. Groups never go without that, although their route is automatic.
  */
-export function letGo(store, seen, texts, beside, { groups = [], chosen = [], now = new Date() } = {}) {
+export function letGo(store, seen, texts, beside, { groups = [], chosen = [], made = null, now = new Date() } = {}) {
   const list = release(store.read(), texts, beside), offers = offered(store.read(), groups), name = (t) => `${t.id} ${t.mark} ${t.how}`;
   const marked = offers.filter((g) => g.given === "marked" || chosen.some((c) => c.id === g.id && c.mark === g.mark));
   if (chosen.some((c) => !marked.some((g) => g.id === c.id))) throw new Refused("A group has changed while you looked at it. Look at it again.");
   if (!list.length && !marked.length) throw new Refused("Nothing is ready to go online.");
   if (seen.map(name).sort().join() !== list.map(name).sort().join()) throw new Refused("The list has changed while you looked at it. Look at it again.");
   for (const [id, old] of Object.entries(store.all("releases"))) if (!old.handed) store.drop("releases", id);
-  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), texts: [...list, ...marked.map(({ id, mark, title }) => ({ id, mark, title, how: "automatic", route: "automatic" }))] });
+  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), made, texts: [...list, ...marked.map(({ id, mark, title }) => ({ id, mark, title, how: "automatic", route: "automatic" }))] });
 }
+
+/** The commits behind a release, in one line that again.mjs reads. */
+const versions = (m) => `Versions: online ${m.online}, main ${m.main}, base ${m.base}, root ${m.root}, heads ${m.heads.map((h) => h.slice(0, 12)).join(" ")}`;
 
 /** What Claude has not been given yet, in words, and the names of what it holds. */
 export function handing(kept, texts) {
@@ -182,7 +185,7 @@ export function handing(kept, texts) {
   const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers"), releases = fresh("releases");
   const lines = [];
   const quote = (words) => words.trim().split("\n").map((l) => `  > ${l}`).join("\n");
-  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}${t.why ? `; ${t.why}` : ""}`), "");
+  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...(r.made ? [versions(r.made)] : []), ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}${t.why ? `; ${t.why}` : ""}`), "");
   if (answers.length) lines.push("## Assignments", ...answers.map(([id, a]) => [`- ${kept.tasks[id]?.title ?? id} (\`${id}\`)${a.done ? ": done" : ""}${a.choice ? `. Chosen: ${a.choice}` : ""}`, a.words && quote(a.words)].filter(Boolean).join("\n")), "");
   if (verdicts.length) {
     lines.push("## Verdicts");

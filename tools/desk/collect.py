@@ -397,6 +397,16 @@ beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place
           for u in present if u.split(":")[0] in ("drills", "family") and u not in covered and before.get(u) != present[u]]
 
 
+def made_of():
+    """The commits that everything here was made from, so that a hand-off can be made again later (again.mjs)."""
+    base = "origin/claude/inquiry-uniform-fibres"
+    rows = [row.split() for row in git("rev-list", "--first-parent", "--reverse", "--parents", "HEAD", f"^{base}").splitlines()]
+    root = rows[0][1] if rows else git("rev-parse", "HEAD").strip()
+    return {"online": online.sha, "main": git("rev-parse", "origin/main").strip(), "base": git("rev-parse", base).strip(),
+            "root": root, "heads": [r[2] for r in rows if len(r) == 3]}
+
+
+made = made_of()  # just before the groups, which are taken from the same main and working branch
 # What a release brings besides texts, in groups (tools/release_tree.py).
 try:
     groups = release_tree.groups(online, here)
@@ -473,6 +483,7 @@ out.write_text(json.dumps({
     "beyond": [f for f in fields if any(part["texts"] for part in f["parts"])],
     "beside": beside,
     "groups": groups,
+    "made": made,
     "batches": [{**b, "day": str(b["day"])} for b in batches],
     "names": {u: place_of(u)[0] for u in present},
     "levels": by_level,

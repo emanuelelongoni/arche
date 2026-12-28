@@ -57,8 +57,8 @@ theorem certificate (h k : ℝ) (hh : 0 < h) (hk : 0 < k) :
     | succ n ih =>
       intro x
       rw [Function.iterate_succ_apply', S, ih, ih, ih, pow_succ,
-        show π*(x-h)/h = π*x/h - π by field_simp; ring,
-        show π*(x+h)/h = π*x/h + π by field_simp; ring,
+        show π*(x-h)/h = π*x/h - π by field_simp,
+        show π*(x+h)/h = π*x/h + π by field_simp,
         cos_sub_pi, cos_add_pi]
       ring
 

@@ -35,13 +35,16 @@ theorem certificate :
   refine ⟨fun _ _ => restriction,?_,?_,yes 1 (1/3 : ℚ) (by norm_num),
     yes 1 (2 : ZMod 5) (by decide),yes 6 (2 : ℤ) (by decide)⟩
   · let e : A ≃+ ℤ := zmultiplesEquivInt (by decide : (3:ℤ) ≠ 0)
-    refine ⟨e.toAddMonoidHom,e.eq_symm_apply.mpr ?_⟩
+    refine ⟨e.toAddMonoidHom,?_⟩
+    change e three = 1
+    apply e.eq_symm_apply.mp
     apply Subtype.ext
     rw [show e = zmultiplesEquivInt (by decide : (3:ℤ) ≠ 0) from rfl,coe_zmultiplesEquivInt_symm_apply,one_smul]
     rfl
   rintro ⟨w,hw,h⟩
   obtain ⟨c,hc⟩ := (restriction w).mp h
   rw [hw,zsmul_eq_mul] at hc
+  change 3 * c = (1:ℤ) at hc
   omega
 
 end

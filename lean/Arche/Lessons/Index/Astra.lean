@@ -270,6 +270,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Hammer
 import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Numbers
 import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Peak
 import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Resonance
+import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Beats
 import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Delay
 import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Fault
 import Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs

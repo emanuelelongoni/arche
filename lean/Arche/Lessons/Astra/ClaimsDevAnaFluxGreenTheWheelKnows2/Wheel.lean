@@ -8,9 +8,22 @@ noncomputable section
 normal direction. Each run supplies this scalar speed along its path. -/
 def travel (v : ℝ → ℝ) (s t : ℝ) : ℝ := ∫ u in s..t, v u
 
-/-- The same motion read in decreasing parameter order. -/
-theorem backwards (v : ℝ → ℝ) (s t : ℝ) :
-    travel v t s = -travel v s t := intervalIntegral.integral_symm _ _
+/-- Retrace the run on the original time interval. The reversed normal
+speed is the negative of the old one evaluated at the reflected time. -/
+theorem backwards (v : ℝ → ℝ) (s t A rod : ℝ)
+    (pos : 0 < A) (length : 0 < rod) (outside : A = rod * travel v s t) :
+    let back := travel (fun u => -v (s+t-u)) s t
+    back = -travel v s t ∧ back < 0 ∧ back ≠ 0 ∧ back ≠ travel v s t ∧
+      rod * back = -A := by
+  have forward : 0 < travel v s t := pos_of_mul_pos_right (outside ▸ pos) length.le
+  have rev : travel (fun u => -v (s+t-u)) s t = -travel v s t := by
+    unfold travel
+    rw [intervalIntegral.integral_neg, intervalIntegral.integral_comp_sub_left,
+      add_sub_cancel_right, add_sub_cancel_left]
+  dsimp only
+  rw [rev, mul_neg, ← outside]
+  exact ⟨rfl, neg_neg_of_pos forward, (neg_neg_of_pos forward).ne,
+    ((neg_neg_of_pos forward).trans forward).ne, rfl⟩
 
 /-- Apply the outside-pole formula and the area conversion for a similarity. -/
 theorem read_the_wheel (v : ℝ → ℝ) (s t rod scale mapArea lakeArea : ℝ)

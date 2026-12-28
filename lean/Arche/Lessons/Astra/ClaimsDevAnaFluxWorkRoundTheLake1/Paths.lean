@@ -29,11 +29,43 @@ inductive Paired (F : E → E) (γ : ℝ → E) (τ : ℝ → ℝ) :
   | join {l m r u v x y : ℝ} : Paired F γ τ l m u x → Paired F γ τ m r v y →
       Paired F γ τ l r (u+v) (x+y)
 
-theorem changeTime {F : E → E} {U : Set E} :
-    (∀ (p q : E) (w : ℝ), Walk U F p q w → Walk U F q p (-w)) ∧
+/-- Keep the actual path and its time interval in every piece. -/
+inductive WorkOn (F : E → E) (γ : ℝ → E) : ℝ → ℝ → ℝ → Prop where
+  | arc {a b : ℝ} (h : a ≤ b) (v : ℝ → E)
+      (d : ∀ x ∈ Icc a b, HasDerivWithinAt γ (v x) (Icc a b) x)
+      (cv : ContinuousOn v (Icc a b)) :
+      WorkOn F γ a b (∫ x in a..b, ⟪F (γ x), v x⟫)
+  | join {a m b u w : ℝ} : WorkOn F γ a m u → WorkOn F γ m b w → WorkOn F γ a b (u+w)
+
+lemma reflect {F : E → E} {γ : ℝ → E} {a b u : ℝ} (c : ℝ) (h : WorkOn F γ a b u) :
+    WorkOn F (fun t => γ (c-t)) (c-b) (c-a) (-u) := by
+  induction h with
+  | join _ _ l r => rw [neg_add_rev]; exact r.join l
+  | @arc a b ab v d cv =>
+    let τ := fun t : ℝ => c-t
+    have maps : MapsTo τ (Icc (c-b) (c-a)) (Icc a b) := by
+      intro t ht
+      exact ⟨by unfold τ; linarith [ht.2],by unfold τ; linarith [ht.1]⟩
+    have deriv (t : ℝ) : HasDerivWithinAt τ (-1) (Icc (c-b) (c-a)) t :=
+      ((hasDerivAt_id' t).const_sub c).hasDerivWithinAt
+    have e : (∫ t in c-b..c-a, ⟪F (γ (c-t)), (-1:ℝ) • v (c-t)⟫) =
+        -(∫ t in a..b, ⟪F (γ t), v t⟫) := by
+      simp only [neg_one_smul,inner_neg_right,intervalIntegral.integral_neg]
+      rw [intervalIntegral.integral_comp_sub_left (fun x => ⟪F (γ x), v x⟫) c,
+        sub_sub_cancel,sub_sub_cancel]
+    rw [← e]
+    exact WorkOn.arc (sub_le_sub_left ab c) (fun t => (-1:ℝ) • v (τ t))
+      (fun t ht => (d _ (maps ht)).scomp t (deriv t) maps)
+      (continuousOn_const.smul (cv.comp (continuousOn_const.sub continuousOn_id) maps))
+
+theorem changeTime {F : E → E} :
+    (∀ (γ : ℝ → E) (a b w : ℝ), WorkOn F γ a b w →
+      WorkOn F (fun t => γ (a+b-t)) a b (-w)) ∧
     ∀ (γ : ℝ → E) (τ : ℝ → ℝ) (l r u w : ℝ),
       Paired F γ τ l r u w → w = u ∧ Walk univ F ((γ ∘ τ) l) ((γ ∘ τ) r) w := by
-  refine ⟨fun _ _ _ h => h.reverse,?_⟩
+  constructor
+  · intro γ a b w h
+    simpa only [add_sub_cancel_right,add_sub_cancel_left] using reflect (a+b) h
   intro γ τ l r u w h
   induction h with
   | join _ _ ih ij => exact ⟨congrArg₂ (· + ·) ih.1 ij.1,ih.2.join ij.2⟩
@@ -61,3 +93,4 @@ theorem changeTime {F : E → E} {U : Set E} :
         exact cs.smul (cv.comp ct maps)
 
 end Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Paths
+

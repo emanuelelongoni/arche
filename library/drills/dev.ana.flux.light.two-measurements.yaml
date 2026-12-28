@@ -22,11 +22,12 @@ piles:
     answer:
     - 0
     - 1
-    explanation: Without charges, the flux of $E$ through a closed surface is $0$, and that of $B$ always is. The work round
-      a loop is the change of the flux of the other field through it, and it need not be $0$. This is what makes waves possible.
+    explanation: Without charges, the flux of $E$ through a closed surface is $0$, and that of $B$ always is. The work round a loop is, up to a constant factor, the rate at which the flux of the other field through it changes, and it need not be $0$. This is what makes waves possible.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements2/Flux.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements2.Flux.certificate
+      scope: "Takes both Gauss laws in integral form as hypotheses on two numbers for a measurable set: the flux of B is 0 by the law itself, that of E because the density is 0. Does not derive the fluxes from the fields. Then exhibits C1 vacuum fields with nonzero work of both round a fixed unit circle at all times."
   - id: dev.ana.flux.light.two-measurements/changing-flux
     marks: {purpose: work-is-rate-of-flux, capability: apply, about: [ana.flux.edges], needs: [], world: loop, load: 1,
       belief: The work round the loop is large when the flux is large.}
@@ -44,8 +45,10 @@ piles:
     explanation: The work of $E$ is minus the rate of the flux, $-(6 - 2t) = 2t - 6$. At the time $0$ it is $-6$, at the
       time $3$ the flux is greatest and the work is $0$, and at the time $5$ it is $4$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements2/Changing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements2.Changing.certificate
+      scope: "From the oriented Faraday law, derives the work function and all three answers, including maximal flux at time three."
   - id: dev.ana.flux.light.two-measurements/two-surfaces
     marks: {purpose: same-edge-same-count, capability: explain, about: [ana.flux.edges], needs: [], world: plates, load: 2,
       belief: Between the plates there must be a hidden current of charges.}
@@ -59,11 +62,12 @@ piles:
     - Because charge is lost between the plates.
     answer: 0
     explanation: The work round the loop is one number. The disc in the loop and the bag have the same edge, so the right
-      side must be the same for both. The current alone is not, but the flux of $E$ through the bag grows, and with this
-      term the two agree.
+      side must be the same for both. The current alone is not. But the flux of $E$ through the bag grows faster than the one through the disc, by just the rate that makes up for the current, and with this term the two agree.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements2/Plates.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements2.Plates.certificate
+      scope: "Assumes Gauss's law for the closed surface made of bag and disc, and that the enclosed charge grows at the rate I ≠ 0. Then the current alone gives different values on the two surfaces and the full law gives the same. For I > 0 and constant disc flux the bag flux increases. The other three options are not formalised."
 - name: speed
   title: A bump that runs
   show: 3
@@ -87,8 +91,10 @@ piles:
     explanation: To the right $e = h(x - t)$, and the first law gives $h' = k\,h'$, so $k = 1$. To the left $e = h(x + t)$,
       and it gives $h' = -k\,h'$, so $k = -1$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements2/Waves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements2.Waves.partner
+      scope: "For any differentiable nonconstant profile, both laws hold exactly for the two stated directions with the corresponding signed ratios."
   - id: dev.ana.flux.light.two-measurements/what-fixes-speed
     marks: {purpose: one-speed-for-all, capability: recognise, about: [ana.flux.wave], needs: [], world: bumps, load: 1,
       belief: A stronger bump runs faster.}
@@ -105,8 +111,10 @@ piles:
     explanation: For such a bump the equations fix the speed $\frac1{\sqrt{\varepsilon_0\mu_0}}$, whatever its shape. A
       strong bump and a weak one, a wide one and a narrow one, all run equally fast.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements2/Waves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements2.Waves.speed
+      scope: "All six differentiable travelling profiles in propagation coordinates, at least one nonconstant, subject to the four vacuum laws imply the speed in option 3."
   - id: dev.ana.flux.light.two-measurements/constant-change
     marks: {purpose: one-speed-for-all, capability: apply, about: [ana.flux.wave], needs: [], world: material, load: 1,
       belief: The speed is divided by the same factor as the constant is multiplied with.}
@@ -125,5 +133,7 @@ piles:
     explanation: The speed is one over the root of the product of the two constants. Four times one constant divides it
       by $2$, nine times by $3$, and both together by $\sqrt{36} = 6$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxLightTwoMeasurements2/Material.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements2.Material.certificate
+      scope: "For arbitrary positive material constants the wave speed formula gives positive speed and the exact divisors 2, 3, and 6."

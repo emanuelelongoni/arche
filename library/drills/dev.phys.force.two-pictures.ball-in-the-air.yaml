@@ -22,8 +22,10 @@ piles:
     explanation: $x' = v = -1$, so it moves to the left. $v' = -x = -1$, so the velocity becomes more negative and the body
       gets faster. It is moving back to the middle.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir2.Plane.read_the_plane
+      scope: "At the given state shows the signed position and velocity derivatives are −1 and the derivative of absolute speed is +1, hence motion left and speeding up."
   - id: dev.phys.force.two-pictures.ball-in-the-air/crossing
     marks: {purpose: when-paths-cross, capability: recognise, about: [ana.contract.picard], needs: [], world: four laws,
       load: 3, belief: 'The same place and velocity always lead to the same motion, whatever the law.'}
@@ -44,8 +46,10 @@ piles:
       time go on in another way. For $x'' = 12\sqrt{|x|}$ the state $(0, 0)$ has both the rest and $x = t^4$. The laws $x''
       = -x$ and $x'' = -g - x'$ do not allow it.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir2/Crossing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir2.Crossing.certificate
+      scope: "All four choices for motions on the real line. Proves uniqueness up to time shift for the spring and linear drag and constructs nontranslated motions with matching states for both remaining laws."
   - id: dev.phys.force.two-pictures.ball-in-the-air/numbers-for-a-state
     marks: {purpose: count-the-state, capability: apply, about: [ana.contract.picard], needs: [], world: counting, load: 1,
       belief: It is enough to know all places.}
@@ -63,8 +67,10 @@ piles:
     explanation: For each direction in which a body can move, one number for the place and one for the velocity. A bead
       on a wire has one direction, a ball in space three, two balls six.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir2.Plane.numbers_for_a_state
+      scope: "Computes dimensions 2, 6, 12 of position-velocity spaces and proves uniqueness of global motions from one state with time-dependent acceleration uniformly Lipschitz in state. Does not assert existence."
 - name: pictures
   title: Data at two times
   show: 3
@@ -92,8 +98,10 @@ piles:
       second picture tells nothing new about the velocity. For $T = 1$ and $T = 5$ the place is $\frac{v_0}\omega$, and
       it tells the velocity.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir2/Spring.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir2.Spring.spring_second_picture
+      scope: "Uses the period-four spring solution for every initial velocity. The position map is bijective at 1 and 5 seconds and constant at −3 at 2 and 6, with distinct solutions giving the same picture."
   - id: dev.phys.force.two-pictures.ball-in-the-air/ball-velocity
     marks: {purpose: velocity-from-two-places, capability: apply, about: [phys.force.false-two-pictures], needs: [], world: ball,
       load: 2, belief: A ball that is at the same place in two pictures has rested in between.}
@@ -111,8 +119,10 @@ piles:
     explanation: $2 + v_0 - 5 = 2$ gives $v_0 = 5$. The velocity $5 - 10t$ is $0$ at the time $\frac12$, half way between
       the two pictures. The height is then $2 + \frac52 - \frac54 = \frac{13}4$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir2/Ball.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir2.Ball.ball_velocity
+      scope: "Derives velocity and height from constant acceleration and both photographs, proving the two velocities and the attained global maximum 13/4."
   - id: dev.phys.force.two-pictures.ball-in-the-air/one-motion
     marks: {purpose: meeting-again, capability: reconstruct, about: [phys.force.false-two-pictures], needs: [], world: hilltop,
       load: 3, belief: For no law except free fall do two places fix the motion.}
@@ -124,5 +134,7 @@ piles:
       e^T + \beta e^{-T} = x_2$. Since $e^T \ne e^{-T}$, exactly one pair $\alpha, \beta$ satisfies them. Here different
       motions from one place run apart and never meet again.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTwoPicturesBallInTheAir2/Hill.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTwoPicturesBallInTheAir2.Hill.one_motion
+      scope: "Existence and uniqueness of the motion on the whole line for arbitrary places at 0 and at T > 0. The form with two exponentials and its unique coefficients are auxiliary lemmas in the same file."

@@ -24,8 +24,10 @@ piles:
     explanation: The work is $f$ at the end minus $f$ at the beginning. From $(0, 0)$ to $(2, 1)$ this is $4 + 3 = 7$ on
       every way. Round a closed way it is $0$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake2/Segments.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake2.Segments.ways
+      scope: "Integrates the actual gradient over arbitrary straight segments and adds the segment integrals for all three routes."
   - id: dev.ana.flux.work.round-the-lake/equivalent
     marks: {purpose: closed-paths, capability: state, about: [ana.flux.work], needs: [], world: conditions, load: 2, belief: 'If
         the work round one closed path is 0, there is a hill.'}
@@ -45,8 +47,10 @@ piles:
       only on the two ends. One closed path is not enough: a turning wind can have the work $0$ round a figure of eight.
       A field of constant length need not be a slope, for example the arrows of length $1$ along circles.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake2/Equivalent.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake2.Equivalent.certificate
+      scope: "Both work equivalences on nonempty open regions joined by finite piecewise C1 walks. For the other two options, one continuous field of length 1 on the plane that has a closed walk with work 0 (a constant walk is allowed) and has no potential."
   - id: dev.ana.flux.work.round-the-lake/triangle-walk
     marks: {purpose: add-up-work, capability: apply, about: [ana.flux.work], needs: [], world: triangle, load: 2, belief: On
         the way back one always gets the opposite of the way out.}
@@ -67,8 +71,10 @@ piles:
       way back $x$ goes evenly from $2$ to $0$ while one goes down by $3$, so $-1\cdot3 = -3$. Together $3$, which is not
       $0$: this wind is not the slope of a hill.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake2/Segments.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake2.Segments.triangle
+      scope: "Integrates (0,x) over arbitrary straight segments, specializing to all three oriented edges and their total."
 - name: hole
   title: Round and round
   show: 3
@@ -93,8 +99,10 @@ piles:
     explanation: 'For $(2xy, x^2)$ it is $2x - 2x = 0$, and the field is the slope of $x^2y$. For $(-2y, 3x)$ it is $3 +
       2 = 5$. For $(y, -x)$ it is $-1 - 1 = -2$: this wind turns with the clock.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake2/Curl.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake2.Curl.certificate
+      scope: "Computes all three signed curls and verifies both partials of the first potential."
   - id: dev.ana.flux.work.round-the-lake/regions
     marks: {purpose: shape-of-the-region, capability: recognise, about: [ana.forms.poincare, ana.forms.false-exact], needs: [],
       world: regions, load: 2, belief: Curl 0 is always enough.}
@@ -114,8 +122,10 @@ piles:
       along straight lines gives the function. In the plane without the origin the arrows $\frac{(-y, x)}{x^2 + y^2}$ have
       the curl $0$ and are not a slope.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake2/Regions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake2.Regions.certificate
+      scope: "Proves the universal C1 potential property for the plane, right half-plane and open disc, and disproves it on the punctured plane using the angular field normalized by two pi."
   - id: dev.ana.flux.work.round-the-lake/turns
     marks: {purpose: count-turns, capability: apply, about: [ana.forms.false-exact], needs: [], world: whirl, load: 1, belief: A
         larger circle gives more work.}
@@ -134,5 +144,7 @@ piles:
       runs round it once. The circle about $(3, 0)$ with the radius $1$ does not run round it. Two turns with the clock
       give $-2$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake2/Turns.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake2.Turns.turns
+      scope: "Checks closure, avoidance of the origin and all three oriented integrals in units of two pi."

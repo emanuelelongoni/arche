@@ -60,10 +60,10 @@ theorem liftHit {i j d : ℕ} {w : List ℕ}
   obtain ⟨t,ht,hs⟩ := h
   rcases ok t ht with h | h
   · exact ⟨t,h,hs.cons d⟩
-  · exact ⟨d :: t,h,hs.cons₂ d⟩
+  · exact ⟨d :: t,h,hs.cons_cons d⟩
 
 theorem direct {i d : ℕ} {w : List ℕ} (h : [d] ∈ row i) : hits i (d :: w) :=
-  ⟨[d],h,(nil_sublist w).cons₂ d⟩
+  ⟨[d],h,(nil_sublist w).cons_cons d⟩
 
 theorem composite {n : ℕ} (k : ℕ) (h : k ∣ n) (a : 2 ≤ k) (b : k < n) : ¬ n.Prime :=
   Nat.not_prime_of_dvd_of_lt h a b
@@ -713,7 +713,7 @@ theorem certificate :
   · intro p hp
     obtain ⟨t,ht,hs⟩ := cover (Nat.digits 10 p).reverse
       (fun _ h => Nat.digits_lt_base (by decide) (mem_reverse.mp h)) 0 0 (by decide)
-      (by rfl) (by simpa using hp)
+      (by rfl) (by simpa [Nat.ofDigits_digits] using hp)
     rw [← digits, mem_map] at ht
     obtain ⟨q,hq,rfl⟩ := ht
     exact ⟨q,hq,hs⟩

@@ -34,7 +34,7 @@ test("a form is made diagonal from the reader's vector, and the vector with the 
   await take(p, "only mixed terms");
   await expect(p.locator(".big")).toContainText("2s² − 2t²");
   await slider(p, "The vector e").press("ArrowDown");
-  await expect(p.locator(".big")).toContainText("one cannot begin");
+  await expect(p.locator(".big")).toContainText("this step cannot begin with e");
 });
 
 test("the lines through a point count the conic on every clock", async ({ page }) => {

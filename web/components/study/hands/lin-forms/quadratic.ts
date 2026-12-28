@@ -25,14 +25,36 @@ export function signs(f: Form): { plus: number; minus: number } {
 }
 /** The curve on which the form has the value l, in polar coordinates around 0: its pieces inside the radius `far`. */
 export function level(f: Form, l: number, far: number): P2[][] {
+  const N = 720;
   const out: P2[][] = [[]];
-  for (let i = 0; i <= 720; i++) {
-    const t = (i * Math.PI) / 360;
+  const at = (i: number) => {
+    const t = (i * 2 * Math.PI) / N;
     const u: P2 = [Math.cos(t), Math.sin(t)];
     const s = square(f, u) / l;
     const r = s > 1e-9 ? 1 / Math.sqrt(s) : Infinity;
-    if (r <= far) out.at(-1)!.push([u[0] * r, u[1] * r]);
-    else if (out.at(-1)!.length) out.push([]);
+    return { u, r, near: r <= far };
+  };
+  const put = (i: number) => {
+    const { u, r } = at(i);
+    out.at(-1)!.push([u[0] * r, u[1] * r]);
+  };
+  // Near its asymptotes a hyperbola runs far between two samples: find the place where it leaves the radius.
+  const edge = (inside: number, outside: number) => {
+    for (let n = 0; n < 40; n++) {
+      const m = (inside + outside) / 2;
+      if (at(m).near) inside = m;
+      else outside = m;
+    }
+    return inside;
+  };
+  for (let i = 0; i <= N; i++) {
+    const [here, before] = [at(i).near, i > 0 && at(i - 1).near];
+    if (here && i > 0 && !before) put(edge(i, i - 1));
+    if (here) put(i);
+    if (!here && before) {
+      put(edge(i - 1, i));
+      out.push([]);
+    }
   }
   return out.filter((x) => x.length > 1);
 }

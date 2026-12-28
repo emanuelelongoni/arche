@@ -75,8 +75,8 @@ export default function OwnForm({ show = "begin" }: { show?: "begin" | "signs" }
             </>
           ) : !g ? (
             <>
-              <p className="big">{say("*q*(*e*) = 0. With this *e* one cannot begin.")}</p>
-              <p>{e.some(Boolean) ? "One would have to divide by 0. Take another vector." : "The vector 0 is never a beginning."}</p>
+              <p className="big">{say("*q*(*e*) = 0. So this step cannot begin with *e*.")}</p>
+              <p>{e.some(Boolean) ? say("It would divide by *q*(*e*). Take another vector.") : "The vector 0 is never a beginning."}</p>
             </>
           ) : show === "begin" ? (
             <>

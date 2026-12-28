@@ -23,7 +23,7 @@ private def First (P : ℕ → Prop) (n : ℕ) := P n ∧ ∀ m, P m → n ≤ m
 private lemma least (em : ∀ p : Prop, p ∨ ¬p) {P : ℕ → Prop} (h : ∃ n, P n) :
     ∃ n, First P n := by
   obtain ⟨n,hn⟩ := h
-  induction n using Nat.strong_induction_on with
+  induction n using Nat.strongRecOn with
   | ind n ih =>
     rcases em (∃ m < n, P m) with ⟨m,hm,e⟩|none
     · exact ih m hm e
@@ -136,6 +136,19 @@ theorem listed (em : ∀ p : Prop, p ∨ ¬p) (index : X → ℕ)
   have first (z) (hz : z ∈ S) := low (index z) ⟨z,hz,rfl⟩
   exact ⟨y,⟨hy,first⟩,fun z hz => inj (Nat.le_antisymm (hz.2 y hy) (first z hz.1))⟩
 
+#print axioms Nat.strongRecOn
+#print axioms Nat.le_of_not_lt
+#print axioms least
+#print axioms ranked
+#print axioms unique
+#print axioms down
+#print axioms farthest
+#print axioms build
+#print axioms Nat.not_succ_le_self
+#print axioms List.mem_cons_self
+#print axioms List.mem_singleton
+#print axioms Tree
+#print axioms Nat.le_total
 #print axioms forward
 #print axioms listed
 end Arche.Lessons.Astra.ClaimsChoice1.Routes

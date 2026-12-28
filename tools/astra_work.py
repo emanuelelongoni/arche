@@ -330,6 +330,8 @@ def to_review(library, claims, records, only=None):
         first.setdefault(u, t)
     todo = {u: t for u, t in first.items() if u not in busy and library.offers(u)}
     if only is not None:
+        # a reading or page brings its drills, also where the list names it alone
+        only = [v for u in only for v in (u, "drills:" + u.split(":", 1)[1]) if v == u or u.startswith(("reading:", "page:"))]
         todo = {u: todo[u] for u in only if u in todo}
     if not todo:
         return None

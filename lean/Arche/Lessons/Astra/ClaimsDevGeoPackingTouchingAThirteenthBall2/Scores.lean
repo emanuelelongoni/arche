@@ -107,16 +107,16 @@ private lemma attain (s : ℝ) (hs : 0 < s) (hN : (1+s)/s = (N:ℝ))
     intro i j e
     by_contra h
     have := gram i j
-    rw [e, gram j j, if_pos rfl, if_neg h] at this
+    rw [e, gram j j, ite_eq_left rfl, ite_eq_right h] at this
     linarith
   constructor
   · refine ⟨Set.range x, ⟨?_,?_⟩, by simp [Set.ncard_range_of_injective inj]⟩
     · rintro _ ⟨i,rfl⟩
       have h := gram i i
-      rw [if_pos rfl, real_inner_self_eq_norm_sq] at h
+      rw [ite_eq_left rfl, real_inner_self_eq_norm_sq] at h
       nlinarith [norm_nonneg (x i)]
     · rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ ne
-      exact (gram i j).le.trans (by rw [if_neg (ne ∘ congrArg x)])
+      exact (gram i j).le.trans (by rw [ite_eq_right (ne ∘ congrArg x)])
   · rintro m ⟨A,h,rfl⟩
     exact_mod_cast (all_sets s hs A h).2.trans_eq hN
 
@@ -135,12 +135,15 @@ theorem wide_angles :
     attain (1/2) (by norm_num) (by norm_num) triangle ?_,
     attain (1/3) (by norm_num) (by norm_num) tetra ?_⟩
   · intro i j
-    fin_cases i <;> fin_cases j <;> norm_num [coords,poles,Fin.sum_univ_three]
+    rw [coords]
+    fin_cases i <;> fin_cases j <;> norm_num [poles,Fin.sum_univ_three]
   · intro i j
-    fin_cases i <;> fin_cases j <;> norm_num [coords,triangle,Fin.sum_univ_three] <;>
+    rw [coords]
+    fin_cases i <;> fin_cases j <;> norm_num [triangle,Fin.sum_univ_three] <;>
       nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
   · intro i j
-    fin_cases i <;> fin_cases j <;> norm_num [coords,tetra,Fin.sum_univ_three] <;>
+    rw [coords]
+    fin_cases i <;> fin_cases j <;> norm_num [tetra,Fin.sum_univ_three] <;>
       nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
 
 end Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Scores

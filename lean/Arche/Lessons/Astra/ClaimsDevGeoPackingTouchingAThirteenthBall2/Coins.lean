@@ -26,8 +26,8 @@ private lemma radius (hr : 0 < r) (a : ℝ) : ‖point r a‖ = 1+r := by
 
 private lemma recover {z : ℂ} (hz : ‖z‖ = 1+r) : point r z.arg = z := by
   apply Complex.ext
-  · simpa only [hz] using Complex.norm_mul_cos_arg z
-  · simpa only [hz] using Complex.norm_mul_sin_arg z
+  · simpa only [point,hz] using Complex.norm_mul_cos_arg z
+  · simpa only [point,hz] using Complex.norm_mul_sin_arg z
 
 lemma angle_bounds (hr : 0 < r) :
     0 < θ r ∧ θ r < π ∧ sin (θ r / 2) = r/(1+r) := by
@@ -223,3 +223,77 @@ private lemma unit_angle : θ 1 = π/3 := by
   rw [show (1:ℝ)/(1+1) = sin (π/6) by rw [sin_pi_div_six]; norm_num,
     arcsin_sin (by linarith [pi_pos]) (by linarith [pi_pos])]
   ring
+
+def Maximum (r : ℝ) (n : ℕ) : Prop :=
+  Packing r (Set.range (polygon r n)) ∧ (Set.range (polygon r n)).ncard = n ∧
+  ∀ S : Set ℂ, Packing r S → S.Finite ∧ S.ncard ≤ n
+
+private lemma maximum_of_angle (hr : 0 < r) {n : ℕ} (hn : 0 < n)
+    (low : n * θ r ≤ 2*π) (high : 2*π < (n+1 : ℝ)*θ r) : Maximum r n := by
+  obtain ⟨p,c⟩ := attain hr hn low
+  exact ⟨p,c,fun _ => upper hr hn high⟩
+
+theorem other_sizes :
+    Maximum (1/2) 9 ∧ Maximum 1 6 ∧ Maximum 2 4 ∧
+    38.85*π < 180*θ (1/2) ∧ 180*θ (1/2) < 38.95*π ∧ θ 1 = π/3 ∧
+    83.55*π < 180*θ 2 ∧ 180*θ 2 < 83.65*π ∧
+    9*θ (1/2) < 2*π ∧ 6*θ 1 = 2*π ∧ 4*θ 2 < 2*π ∧
+    (∀ s : ℝ, 0 < s → sin (θ s / 2) = s/(1+s) ∧
+      ∀ a b : ℝ, 2*s ≤ dist (point s a) (point s b) ↔ cos (a-b) ≤ cos (θ s)) := by
+  refine ⟨?_,?_,?_,half.1,half.2,unit_angle,double.1,double.2,?_,?_,?_,
+    fun s hs => ⟨(angle_bounds hs).2.2, separated hs⟩⟩
+  · apply maximum_of_angle (by norm_num) (by decide) <;> norm_num <;> linarith [half.1,half.2,pi_pos]
+  · apply maximum_of_angle (by norm_num) (by decide) <;> norm_num [unit_angle] <;> linarith [pi_pos]
+  · apply maximum_of_angle (by norm_num) (by decide) <;> norm_num <;> linarith [double.1,double.2,pi_pos]
+  · linarith [half.2,pi_pos]
+  · rw [unit_angle]; ring
+  · linarith [double.2,pi_pos]
+
+/-- Every possible additional centre falls strictly within the exclusion
+distance of the nearest vertex of the regular pentagon. -/
+theorem five_coins :
+    Packing 1 (Set.range (polygon 1 5)) ∧ (Set.range (polygon 1 5)).ncard = 5 ∧
+    ∀ z : ℂ, ‖z‖ = 2 → ∃ w ∈ Set.range (polygon 1 5), dist z w < 2 := by
+  have att := attain (r := 1) (n := 5) (by norm_num) (by decide)
+    (by rw [unit_angle]; norm_num; linarith [pi_pos])
+  refine ⟨att.1,att.2,?_⟩
+  intro z hz
+  let d := 2*π/5
+  let t := z.arg + π
+  have pd : 0 < d := by unfold d; positivity
+  have pt : 0 < t := by unfold t; linarith [z.neg_pi_lt_arg]
+  have hi : t ≤ 5*d := by unfold t d; linarith [z.arg_le_pi]
+  let k := ⌊(t+d/2)/d⌋₊
+  have a : (k:ℝ)*d ≤ t+d/2 :=
+    (le_div_iff₀ pd).mp (Nat.floor_le (by positivity))
+  have b : t+d/2 < ((k:ℝ)+1)*d := (div_lt_iff₀ pd).mp (Nat.lt_floor_add_one _)
+  have hk : k ≤ 5 := by
+    have q : (k:ℝ) < 6 := (mul_lt_mul_iff_left₀ pd).mp (by linarith)
+    have : k < 6 := by exact_mod_cast q
+    omega
+  have small : cos (θ 1) < cos (t - k*d) := by
+    have size : |t-k*d| < θ 1 := by
+      rw [unit_angle]
+      unfold d at a b ⊢
+      exact abs_lt.mpr ⟨by linarith [pi_pos],by linarith [pi_pos]⟩
+    rw [← cos_abs (t-k*d)]
+    exact cos_lt_cos_of_nonneg_of_le_pi (abs_nonneg _) (angle_bounds (by norm_num : (0:ℝ)<1)).2.1.le size
+  have hit (i : Fin 5) (e : cos (t - i.val*d) = cos (t - k*d)) :
+      dist z (polygon 1 5 i) < 2 := by
+    have az := recover (r := 1) (z := z) (by linarith)
+    have w : ¬2*1 ≤ dist (point 1 z.arg) (polygon 1 5 i) := by
+      rw [polygon, separated (by norm_num : (0:ℝ)<1)]
+      norm_num
+      rw [show z.arg - ((i.val : ℝ) * (2*π/5) - π) = t - i.val*d by unfold d t; ring,e]
+      exact small
+    rw [az,mul_one] at w
+    exact lt_of_not_ge w
+  rcases hk.eq_or_lt with he|hl
+  · refine ⟨_,⟨0,rfl⟩,hit 0 ?_⟩
+    rw [he]
+    norm_num
+    rw [show 5*d = 2*π by unfold d; ring,cos_sub_two_pi]
+  · exact ⟨_,⟨⟨k,hl⟩,rfl⟩,hit ⟨k,hl⟩ rfl⟩
+
+end
+end Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Coins

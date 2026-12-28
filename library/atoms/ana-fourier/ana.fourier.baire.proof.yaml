@@ -58,3 +58,10 @@ lean:
   declaration: Arche.Lessons.FourierSeries.Baire.cover
   scope: For a countable closed cover of a nonempty complete metric space, nested closed balls of geometrically
     decreasing radii force some member to contain an open ball.
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: Closed balls with shrinking radii are chosen inside one another.
+- atom: top.baire.complete
+  capability: apply
+  reason: The centres form a Cauchy sequence, and completeness gives the common point.

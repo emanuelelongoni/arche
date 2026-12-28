@@ -14,3 +14,10 @@ source:
   last: 173
 references:
 - grp.abelian.free-abelian-universal-property
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: It defines a basis of an abelian group.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The criterion is that the determinant is 1 or -1.

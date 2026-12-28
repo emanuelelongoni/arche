@@ -23,3 +23,10 @@ source:
   last: 203
 references:
 - grp.order.false-monotone-bijection-is-isomorphism
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: It defines the order-preserving maps and the embeddings that are compared with isomorphisms.
+- atom: grp.order.poset
+  capability: read
+  reason: The maps go between partially ordered sets.

@@ -96,7 +96,7 @@ export function Next() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data(said().goal).then(setData, () => fail(true));
+    data(said().goal, ...(said().also ?? [])).then(setData, () => fail(true));
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Known data={d} />;
@@ -195,7 +195,7 @@ function Known({ data: d }: { data: NextData }) {
           data={d}
           said={s}
           start={(told, questions) => {
-            change((x) => Object.assign(x, told, { scope: x.goal && x.goal !== EVERYTHING ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
+            change((x) => Object.assign(x, told, { scope: x.also?.length ? "goals" : x.goal && x.goal !== EVERYTHING ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
             setTalk(false);
             top();
           }}
@@ -597,7 +597,7 @@ export function NextLine() {
     const look = async () => {
       const s = said();
       if (!asked(s)) return set({ r: null, back: 0 });
-      const d = await data(s.goal).catch(() => null);
+      const d = await data(s.goal, ...(s.also ?? [])).catch(() => null);
       if (!d || gone) return;
       const log = answers();
       const b = beliefOf(d, log, s, Date.now(), QUICK);

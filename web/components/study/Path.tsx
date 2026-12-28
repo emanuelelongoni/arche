@@ -83,7 +83,7 @@ export function Paths() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data(said().goal).then(setData, () => fail(true));
+    data(said().goal, ...(said().also ?? [])).then(setData, () => fail(true));
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Chosen data={d} />;

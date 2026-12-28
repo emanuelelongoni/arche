@@ -2,7 +2,8 @@
 // behind them and what is next in front of them. It needs no page and no browser. The way itself is in way.ts.
 import type { Logged } from "./drilled";
 import type { Belief } from "./known";
-import { byReading, metEntry, onLast, onWay, today, walked, whyEntry, type Further, type Item, type NextData, type Said } from "./next.ts";
+import { goalsOf, lanesOf, turn } from "./goals.ts";
+import { active, byReading, metEntry, onLast, onWay, pastOf, today, walked, whyEntry, type Further, type Item, type NextData, type Said } from "./next.ts";
 import { endingTo, EVERYTHING, legs, stops, wayOf, wayTo, type Entry, type Leg, type Way } from "./way.ts";
 
 export interface Station {
@@ -107,24 +108,26 @@ const apart = (list: Station[]): Station[] => {
   });
 };
 
-export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: number, minutes = 30): Path | null {
-  const to = aim(d, s.goal);
+/** The path to one goal, the first one unless another is named. If it is the turn of another goal, no station is the one of now. */
+export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: number, minutes = 30, goal = s.goal): Path | null {
+  const to = aim(d, goal);
   if (!to || to.id === EVERYTHING) return null;
   const way = wayOf(s.way);
   const next = onWay(d, b, log, s, now);
   const has = walked(d, b, log, way);
   const cost = (l: number[]) => l.reduce((sum, i) => sum + d.readings[i].minutes, 0);
   const lacks = (p: Leg) => p.read.filter((i) => !has(i));
+  const open = (i: number) => !has(i) && !((s.later[d.readings[i].id] ?? 0) > now);
   const name = (l: Leg) => d.inquiries.find((q) => q.id === l.inquiry)!.title;
 
-  const all: Part[] = legs(d, s.goal, way).map((l) => ({ ...l, read: [...l.read], names: [name(l)] }));
+  const all: Part[] = legs(d, goal, way).map((l) => ({ ...l, read: [...l.read], names: [name(l)] }));
   const walk = [...new Set(all.flatMap((l) => l.read))];
   const last = all.at(-1);
-  const end = endingTo(d, s.goal);
+  const end = endingTo(d, goal);
   const entry = onLast(d, b, log, s, now);
-  const entries = (end?.last ?? []).map((e): Last => ({ ...e, why: whyEntry(end!, e), has: metEntry(s, e), now: e === entry }));
+  const entries = (end?.last ?? []).map((e): Last => ({ ...e, why: whyEntry(end!, e), has: metEntry(s, e), now: e.id === entry?.id }));
   // The destination stays in front, whatever one has of it, until nothing is lacking.
-  const behind = all.filter((l) => !lacks(l).length && (l !== last || next === null));
+  const behind = all.filter((l) => !lacks(l).length && (l !== last || !walk.some(open)));
   const ahead = all.filter((l) => !behind.includes(l));
   const join = (a: Part, z: Part): Part => (z.title || a.title ? { ...(z.title ? z : a), read: [...a.read, ...z.read] } : { ...z, read: [...a.read, ...z.read], names: [...new Set([...a.names, ...z.names])] });
   // A little that a written station needs is done on the way to it.
@@ -180,7 +183,7 @@ export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
       id: d.readings[p.read[0]].id,
       href: d.readings[at].href,
       title: p.title ?? (p.one ? d.readings[p.read[0]].title : named(p.names)),
-      why: p.why ?? (end && !p.one && !s.goal!.startsWith("subject:") && !entries.length ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer || (d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "It is on the way to where you want to go.")),
+      why: p.why ?? (end && !p.one && !goal!.startsWith("subject:") && !entries.length ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer || (d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "It is on the way to where you want to go.")),
       minutes: cost(left.length ? left : p.read),
       state,
       read: p.read.map((of) => ({ of, has: has(of) })),
@@ -215,6 +218,8 @@ export interface Step {
   state: "done" | "now" | "off" | "open";
   /** How many steps stand below it, one on the other. */
   height: number;
+  /** The goals on whose ways it lies. */
+  for: string[];
 }
 /** The whole way as an order: what may be done side by side, and what has to wait for what. */
 export interface Journey {
@@ -222,34 +227,140 @@ export interface Journey {
   /** From a step to one directly below it, by their places, with what it takes from there, as HTML. Ties that others imply are left out. */
   ties: { from: number; to: number; why: string }[];
 }
+/** The way to all goals, as one order in which each thing stands once. Those that rest are in it too. */
 export function journey(d: NextData, b: Belief, log: Logged[], s: Said, now: number): Journey | null {
-  if (!s.goal || s.goal === EVERYTHING || !aim(d, s.goal)) return null;
-  const has = walked(d, b, log, wayOf(s.way));
+  const way = wayOf(s.way);
+  const goals = goalsOf(s).flatMap((goal) => (goal !== EVERYTHING && aim(d, goal) ? [{ goal, read: new Set(legs(d, goal, way).flatMap((l) => l.read)), last: endingTo(d, goal)?.last ?? [] }] : []));
+  if (!goals.length) return null;
+  const has = walked(d, b, log, way);
   const [next, entry] = [onWay(d, b, log, s, now), onLast(d, b, log, s, now)];
-  const walk = [...new Set(legs(d, s.goal, wayOf(s.way)).flatMap((l) => l.read))];
-  const at = new Map(walk.map((i, k) => [i, k]));
-  const last = endingTo(d, s.goal)?.last ?? [];
+  const walk = [...new Set(goals.flatMap((g) => [...g.read]))];
+  const last = [...new Map(goals.flatMap((g) => g.last.map((e) => [e.id, { e, end: g.last }] as const)).reverse()).values()].reverse();
+  const at = new Map<number | string, number>([...walk, ...last.map((x) => x.e.id)].map((x, k) => [x, k]));
   const state = (id: string, done: boolean, isNow: boolean): Step["state"] => (done ? "done" : isNow ? "now" : (s.later[id] ?? 0) > now ? "off" : "open");
   const steps: Step[] = [
     ...walk.map((of) => {
       const { id, title, href, minutes } = d.readings[of];
-      return { id, of, title, href, minutes, state: state(id, has(of), of === next), height: 0 };
+      return { id, of, title, href, minutes, state: state(id, has(of), of === next), height: 0, for: goals.filter((g) => g.read.has(of)).map((g) => g.goal) };
     }),
-    ...last.map((e) => ({ id: e.id, entry: e, title: e.title, href: e.href, minutes: e.minutes, state: state(e.id, metEntry(s, e), e === entry), height: 0 })),
+    ...last.map(({ e }) => ({ id: e.id, entry: e, title: e.title, href: e.href, minutes: e.minutes, state: state(e.id, metEntry(s, e), e.id === entry?.id), height: 0, for: goals.filter((g) => g.last.some((x) => x.id === e.id)).map((g) => g.goal) })),
   ];
   const direct = [
     ...walk.map((i) => d.readings[i].needs.map((j, k) => ({ to: at.get(j)!, why: d.readings[i].because[k] ?? "" }))),
-    ...last.map((e) => [...e.on.map((j) => ({ to: at.get(j)!, why: "" })), ...e.needs.map((n) => ({ to: walk.length + n.to, why: n.why }))]),
+    ...last.map(({ e, end }) => [...e.on.map((j) => ({ to: at.get(j)!, why: "" })), ...e.needs.map((n) => ({ to: at.get(end[n.to].id)!, why: n.why }))]),
   ];
-  // Everything stands behind what it needs, so one pass is enough.
   const under: Set<number>[] = [];
   const ties: Journey["ties"] = [];
-  direct.forEach((l, from) => {
+  const height: number[] = [];
+  // What a step needs comes first, wherever it stands in the list.
+  const climb = (from: number) => {
+    if (under[from]) return;
+    const l = direct[from];
+    l.forEach((n) => climb(n.to));
     under[from] = new Set(l.flatMap((n) => [n.to, ...under[n.to]]));
-    steps[from].height = l.length ? 1 + Math.max(...l.map((n) => steps[n.to].height)) : 0;
+    height[from] = l.length ? 1 + Math.max(...l.map((n) => height[n.to])) : 0;
+  };
+  direct.forEach((l, from) => {
+    climb(from);
+    steps[from].height = height[from];
     ties.push(...l.filter((n) => !l.some((m) => under[m.to].has(n.to))).map((n) => ({ from, ...n })));
   });
   return { steps, ties };
+}
+
+/** One of several goals, beside the others. */
+export interface Abreast {
+  id: string;
+  /** As HTML. */
+  title: string;
+  /**
+   * `now`: the next step is for it. `open`: it waits for its turn. `rest`: the reader lets it rest. `within`: it lies on the
+   * way to another goal and is reached before that one, without a step of its own. `reached`: all it asks for seems to be there.
+   */
+  state: "now" | "open" | "rest" | "within" | "reached";
+  within?: string;
+  /** Readings on its way, and how many of them the reader seems to have. */
+  all: number;
+  had: number;
+  /** For what is left of it alone. */
+  minutes: number;
+  /** Minutes until it is reached, if all goals go on as they do now; null while it rests, or if something on its way was put off. */
+  until: number | null;
+  /** How many steps that are left also serve another goal, for each one with which it shares any. */
+  shares: { with: string; steps: number }[];
+}
+export interface Goals {
+  goals: Abreast[];
+  /** Everything on the ways to the goals, each reading once. */
+  all: number;
+  had: number;
+  /** For what is left, each thing once, without what lies only on the way to goals that rest. */
+  minutes: number;
+  /** The same if each of those goals were studied without the others. The difference is what they share. */
+  apart: number;
+  /** The next steps, in the order in which they will come if nothing changes: places of readings, or names of entries. */
+  order: (number | string)[];
+}
+/** All goals of the reader side by side: how they lie to one another, and when each of them will be reached. */
+export function goals(d: NextData, b: Belief, log: Logged[], s: Said, now: number): Goals | null {
+  const way = wayOf(s.way);
+  const has = walked(d, b, log, way);
+  const off = (id: string) => (s.later[id] ?? 0) > now;
+  const list = goalsOf(s).flatMap((goal) => {
+    const to = goal === EVERYTHING ? null : aim(d, goal);
+    if (!to) return [];
+    const read = [...new Set(legs(d, goal, way).flatMap((l) => l.read))];
+    const last = endingTo(d, goal)?.last ?? [];
+    const left = [...read.filter((i) => !has(i)), ...last.filter((e) => !metEntry(s, e)).map((e) => e.id)];
+    return [{ to, read, left, last }];
+  });
+  if (!list.length) return null;
+  const cost = new Map<number | string, number>(list.flatMap((g) => [...g.read.map((i) => [i, d.readings[i].minutes] as const), ...g.last.map((e) => [e.id, e.minutes] as const)]));
+  const sum = (l: Iterable<number | string>) => [...l].reduce<number>((n, x) => n + cost.get(x)!, 0);
+  const lanes = lanesOf(d, active(s), way);
+  // Go on as today, until nothing is left.
+  const past = pastOf(d, log, s);
+  const done = new Set<number | string>();
+  const order: (number | string)[] = [];
+  const reached = new Map<string, number>();
+  let spent = 0;
+  let first: string | null = null;
+  for (;;) {
+    for (const g of list) if (!reached.has(g.to.id) && g.left.every((x) => done.has(x))) reached.set(g.to.id, spent);
+    const next = turn(d, lanes, (i) => has(i) || done.has(i), off, (id) => done.has(id) || metEntry(s, { id }), past, s.turns === "one");
+    if (!next) break;
+    first ??= next.lane.goal;
+    const x = next.step.of ?? next.step.entry.id;
+    done.add(x);
+    past.push(x);
+    order.push(x);
+    spent += cost.get(x)!;
+  }
+  const going = list.filter((g) => !s.rest?.includes(g.to.id));
+  return {
+    goals: list.map((g): Abreast => {
+      const { id, title } = g.to;
+      const over = lanes.find((l) => l.within.includes(id))?.goal;
+      const state = !g.left.length ? "reached" : s.rest?.includes(id) ? "rest" : over ? "within" : id === first ? "now" : "open";
+      const own = new Set(g.left);
+      return {
+        id,
+        title,
+        state,
+        ...(state === "within" && { within: over }),
+        all: g.read.length,
+        had: g.read.filter(has).length,
+        minutes: sum(g.left),
+        until: state === "rest" ? null : (reached.get(id) ?? null),
+        shares: list.flatMap((x) => (x === g ? [] : [{ with: x.to.id, steps: x.left.filter((i) => own.has(i)).length }])).filter((x) => x.steps),
+      };
+    }),
+    all: new Set(list.flatMap((g) => g.read)).size,
+    had: new Set(list.flatMap((g) => g.read.filter(has))).size,
+    minutes: sum(new Set(going.flatMap((g) => g.left))),
+    apart: going.reduce((n, g) => n + sum(g.left), 0),
+    order,
+  };
 }
 
 /** How long a way is, in words. The minutes are a guess, so nothing finer is said. */

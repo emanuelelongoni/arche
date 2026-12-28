@@ -40,7 +40,7 @@ interface Day {
 /** The proposal of `/next` for half an hour. Its code and data are fetched only for somebody who studies here. */
 async function work(): Promise<Day> {
   const [n, { progress, settled }] = await Promise.all([import("../../lib/study/next"), import("../../lib/study/stretch")]);
-  const data = await fetched(n.said().goal);
+  const data = await fetched(n.said().goal, ...(n.said().also ?? []));
   const [told, log, now] = [n.said(), n.answers(), Date.now()];
   const b = n.beliefOf(data, log, told, now);
   const s = settled(data, b, log, told, now);

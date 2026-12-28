@@ -36,7 +36,7 @@ export default function OwnCombination() {
             <p>
               {product
                 ? `In both terms there is a factor that ${p} divides. So ${p} divides ${b}.`
-                : `In the first term ${p} is a factor. But ${p} does not divide ${a * b}, so nothing is said about ${b}.`}
+                : `${p} does not divide ${a * b}. So it does not divide ${b} either, because every divisor of ${b} divides ${a * b}.`}
               {split ? ` (That ${p} can be split does no harm for this a.)` : ""}
             </p>
           </>

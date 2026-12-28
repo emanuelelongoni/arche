@@ -74,14 +74,14 @@ export default function OwnFour({ show = "pairs" }: { show?: "pairs" | "prime" |
             <Grip key={i} svg={svg} x={at(k)[0]} y={at(k)[1]} now={k * 15} min={0} max={360} says={degrees(k)} kind={show === "pieces" || w.indexOf(k) < 2 ? "a" : "b"} label={`Point ${i + 1}`} move={(x, y) => move(i, Math.round((Math.atan2(C - y, x - C) / (2 * Math.PI)) * PLACES))} nudge={(d) => move(i, k + d)} />
           ))}
         </svg>
-        <svg viewBox={`0 0 ${W} ${H + 26}`} className="art art--square" role="img" aria-label={`The product over one turn. It is 0 at ${and([...new Set(sorted(p))].map(degrees))}.`}>
+        <svg viewBox={`-6 0 ${W + 12} ${H + 26}`} className="art art--square" role="img" aria-label={`The product over one turn. It is 0 at ${and([...new Set(sorted(p))].map(degrees))}.`}>
           <path d={`M0 ${H / 2}H${W}`} className="axis" />
           {show !== "prime" && <path d={curve((t) => line(p[0], p[1], t) * line(p[2], p[3], t))} className="curve-all" />}
           {show !== "pieces" && <path d={curve((t) => line(one[0], one[1], t))} className="chord-a" />}
           {show !== "pieces" && <path d={curve((t) => line(two[0], two[1], t))} className="chord-b" />}
           {show === "prime" && <path d={curve((t) => line(mine[0], mine[1], t))} className="chord-own" />}
           {[...new Set(p)].map((k) => (
-            <circle key={k} cx={(k / PLACES) * W || 5} cy={H / 2} r={5} className="bar" />
+            <circle key={k} cx={(k / PLACES) * W} cy={H / 2} r={5} className="bar" />
           ))}
           <text x={12} y={H + 22} className="num--pale" style={{ textAnchor: "start" }}>
             0°

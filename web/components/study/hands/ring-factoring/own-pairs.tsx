@@ -60,10 +60,10 @@ function Complex({ c, way }: { c: number; way: number }) {
     says = whole(t) ? "All coefficients are rational. So the polynomial splits over the rational numbers." : "The roots of each pair are conjugate, so the coefficients are real. They are not both rational.";
   } else if (c > 0 && way === 0) {
     [first, second] = [`X² − ${m(t, "iX")} − ${n(s)}`, `X² + ${m(t, "iX")} − ${n(s)}`];
-    says = "Here i is needed, whatever positive number stands in the place of c.";
+    says = "These factors have coefficients that are not real, whatever positive number stands in the place of c.";
   } else if (c > 0) {
     [first, second] = [`X² − ${m(s, "i")}`, `X² + ${m(s, "i")}`];
-    says = "Here i is needed, whatever positive number stands in the place of c.";
+    says = "These factors have coefficients that are not real, whatever positive number stands in the place of c.";
   } else if (way === 1) {
     [first, second] = [`X² − ${n(s)}`, `X² + ${n(s)}`];
     says = whole(s) ? "All coefficients are rational. So the polynomial splits over the rational numbers." : "The coefficients are real, and not rational.";
@@ -71,7 +71,7 @@ function Complex({ c, way }: { c: number; way: number }) {
     const u = Math.sqrt(s);
     const k = way === 0 ? "+" : "−";
     [first, second] = [`X² − ${n(u)}(1 ${k} i)X ${k} ${m(s, "i")}`, `X² + ${n(u)}(1 ${k} i)X ${k} ${m(s, "i")}`];
-    says = "Here i is needed. Two of the roots are real, but they are not in one pair.";
+    says = "These factors have coefficients that are not real. Two of the roots are real, but they are not in one pair.";
   }
   // Which of the three pairings is rational?
   const good = (c > 0 && c % 4 === 0 && root(c / 4, 4)) || (c < 0 && root(-c, 2));

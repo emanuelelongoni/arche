@@ -5,7 +5,7 @@ status: draft
 commission: the reading "why-principal-ideal-domains-factorial" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.factors.pid-unique.two-halves/mathematics.yaml
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -145,7 +145,7 @@ We quote that [every complex polynomial of positive degree has a zero][^fund]. A
 Let $K$ be a field. The ring of all sums $\sum_{k = -n}^n c_kX^k$ with $c_k \in K$ is a principal ideal domain. If $K = \mathbb{C}$, then up to units its prime elements are the $X - a$ with $a \ne 0$.
 :::
 
-So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. The first part holds for every field with the same proof. In the next pages we use this to see what the real functions lack.
+So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. That every ideal has one generator holds over every field, with the same proof. The list of points needs that every complex polynomial of positive degree has a zero. In the next pages we use this to see what the real functions lack.
 
 ::live ring-circle/own-four show=pieces
 

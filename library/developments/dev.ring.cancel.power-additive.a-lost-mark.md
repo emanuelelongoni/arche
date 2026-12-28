@@ -5,7 +5,7 @@ status: draft
 commission: the reading "wrong-formula" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.power-additive.a-lost-mark/mathematics.yaml
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -57,7 +57,7 @@ Recall that the [*characteristic*][^char] of a ring is the least $m \ge 1$ such 
 
 In every commutative ring
 
-$$\begin{aligned} (a + b)^n = a^n &+ \binom n1 a^{n - 1}b + \cdots \\ &+ \binom n{n - 1}ab^{n - 1} + b^n , \end{aligned}$$
+$$(a + b)^n = a^n + \sum_{k = 1}^{n - 1} \binom nk a^{n - k}b^k + b^n ,$$
 
 where [$\binom nk$ is the number of ways][^choose] to choose $k$ things among $n$. Here one chooses the brackets $(a + b)$ from which $b$ is taken. For the formula to be a law in characteristic $m$, it is enough that $m$ divides all the numbers in the middle, those with $0 < k < n$. It is also necessary: put $a = X$ and $b = 1$ in the polynomials over $\mathbb{Z}/m$. The coefficients of $(X + 1)^n$ are exactly these numbers. If the formula holds, those in the middle are $0$ on the clock with $m$ hours, and $m$ divides them.
 

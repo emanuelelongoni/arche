@@ -96,7 +96,7 @@ $$X^4 + c = (X^2 + uX + v)(X^2 + u'X + w)$$
 
 with $u, u', v, w$ in $K$.
 
-[^fp]: For a prime $p$ the remainders $0, 1, \dots, p - 1$ on division by $p$ form a field $\mathbb{F}_p$. [Why?](/read/dev.fld.extensions.finite-domain.room-to-divide)
+[^fp]: For a prime $p$ the remainders $0, 1, \dots, p - 1$ on division by $p$ form a field $\mathbb{F}_p$. A prime that divides a product divides a factor, so a product of two remainders other than $0$ is not $0$. [Why this is enough](/read/dev.fld.extensions.finite-domain.room-to-divide).
 
 :::pause
 Compare the coefficients at $X^3$, $X^2$, $X$ and $1$. What follows if $u = 0$, and what if $u \ne 0$?
@@ -120,7 +120,7 @@ In particular $X^4 + 1$ splits over $K$ if and only if one of the elements $-1$,
 
 For $c = 1$ the first case says that $-1$ is a square. In the second, $4b^4 = 1$ gives $2b^2 = \pm1$, and $(2b)^2$ is $2$ or $-2$. Conversely let $t^2$ be $2$ or $-2$. If $2 \ne 0$, take $b = \tfrac t2$. Then $4b^4 = \tfrac{t^4}4 = 1$. If $2 = 0$, then $-1 = 1$ is a square.
 
-In the picture there were three pairings, and here are only two cases. Joining opposite corners is case (a). The two other pairings are both case (b). If $K$ contains a square root $i$ of $-1$, one may pass from $b$ to $ib$, and this exchanges the two.
+In the picture there were three pairings, and here are only two cases. Joining opposite corners is case (a). The two other pairings are both case (b). Over the complex numbers $(ib)^4 = b^4$. So one may pass from $b$ to $ib$, and this exchanges the two.
 
 ::proofs three-numbers
 

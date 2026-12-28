@@ -82,7 +82,7 @@ def dy (f : ℝ → ℝ → ℝ) (x y : ℝ) := deriv (f x) y
 lemma ux (x y : ℝ) : dx u x y = -2*x*(1-y^2) := by
   unfold dx u
   rw [deriv_mul_const (by fun_prop), deriv_const_sub, (hasDerivAt_pow 2 x).deriv]
-  norm_num; ring
+  norm_num
 lemma uy (x y : ℝ) : dy u x y = -2*y*(1-x^2) := by
   unfold dy u
   rw [deriv_const_mul _ (by fun_prop), deriv_const_sub, (hasDerivAt_pow 2 y).deriv]
@@ -165,3 +165,69 @@ lemma err (a : ℝ) : errorSq a = 4*a^2 - 128*a/15 + 256/45 := by
     integral_pow]
   norm_num
   ring
+
+lemma cover (p : ℝ × ℝ) (hp : max |p.1| |p.2| ≤ 1) :
+    ∃ (i j : Bool) (x y : ℝ), |y| ≤ x ∧ x ≤ 1 ∧ chart i j x y = p := by
+  rcases le_total |p.2| |p.1| with h | h
+  · rcases le_total 0 p.1 with h1 | h1
+    · exact ⟨false,false,|p.1|,p.2,h,(max_le_iff.mp hp).1,by simp [chart,abs_of_nonneg h1]⟩
+    · exact ⟨false,true,|p.1|,p.2,h,(max_le_iff.mp hp).1,by simp [chart,abs_of_nonpos h1]⟩
+  · rcases le_total 0 p.2 with h2 | h2
+    · exact ⟨true,false,|p.2|,p.1,h,(max_le_iff.mp hp).2,by simp [chart,abs_of_nonneg h2]⟩
+    · exact ⟨true,true,|p.2|,p.1,h,(max_le_iff.mp hp).2,by simp [chart,abs_of_nonpos h2]⟩
+
+lemma preserve (i j : Bool) (x y s t : ℝ) :
+    ((chart i j x y).1 - (chart i j s t).1)^2 +
+    ((chart i j x y).2 - (chart i j s t).2)^2 = (x-s)^2 + (y-t)^2 := by
+  cases i <;> cases j <;> simp [chart] <;> ring
+
+def answers (a : ℝ) : Prop := ∀ b : ℝ, stiffness (v a) b = rhs b
+
+def Example : Prop :=
+  (∀ p : ℝ × ℝ, max |p.1| |p.2| ≤ 1 →
+    ∃ (i j : Bool) (x y : ℝ), |y| ≤ x ∧ x ≤ 1 ∧ chart i j x y = p) ∧
+  (∀ (i j : Bool) (x y s t : ℝ), ((chart i j x y).1 - (chart i j s t).1)^2 +
+    ((chart i j x y).2 - (chart i j s t).2)^2 = (x-s)^2 + (y-t)^2) ∧
+  (∀ (i j : Bool) (x y : ℝ), |y| ≤ x → exactU (chart i j x y) = u x y ∧
+    ∀ a, tent a (chart i j x y) = v a x y) ∧
+  (∀ a, Trial (tent a)) ∧
+  (∀ w, Trial w → ∀ i j x y, |y| ≤ x → x ≤ 1 → w (chart i j x y) = v (w (0,0)) x y) ∧
+  (∀ x y, -dx (dx u) x y - dy (dy u) x y = load x y) ∧
+  (∀ b, stiffness u b = rhs b) ∧
+  (∀ p : ℝ × ℝ, max |p.1| |p.2| = 1 → exactU p = 0 ∧ tent 1 p = 0) ∧
+  exactU (0,0) = tent 1 (0,0) ∧
+  (∀ a, answers a ↔ a = 16/15) ∧
+  tent (16/15) (0,0) ≠ tent 1 (0,0) ∧
+  errorSq (16/15) < errorSq 1 ∧ ¬ answers 1
+
+/-- why-enough. The third option is the projection inequality.
+The four-triangle example simultaneously rules out the other three. -/
+theorem certificate : Nearest ∧ Example := by
+  refine ⟨nearest,cover,preserve,restrict,space,one_dof,pde,?_,?_,?_,?_,?_,?_,?_⟩
+  · exact fun b => (pairing b).trans (force b).symm
+  · intro p hp
+    have hz (x : ℝ) (hx : |x| = 1) : 1-x^2 = 0 := by rw [← sq_abs, hx]; norm_num
+    constructor
+    · rcases le_total |p.1| |p.2| with h | h
+      · rw [max_eq_right h] at hp
+        rw [exactU, hz _ hp, mul_zero]
+      · rw [max_eq_left h] at hp
+        rw [exactU, hz _ hp, zero_mul]
+    · simp [tent,hp]
+  · norm_num [exactU,tent]
+  · intro a
+    constructor
+    · intro h
+      have hh := h 1
+      rw [stiff,force] at hh
+      linarith
+    · rintro rfl b
+      rw [stiff,force]
+      ring
+  · norm_num [tent]
+  · norm_num [err]
+  · intro h
+    have hh := h 1
+    norm_num [stiff,force] at hh
+
+end Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Best

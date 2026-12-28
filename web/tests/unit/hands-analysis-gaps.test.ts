@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { error, height, outcome, seen, tooMuch, waits, weight, type Family, type Makers, type Wear } from "../../components/study/hands/ana-functions/errors.ts";
+import { average, chances, greatestGap, polygon, through } from "../../components/study/hands/ana-functions/imitate.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
 
@@ -43,4 +44,33 @@ test("waiting times: below one tenth from then on, and not one step before", () 
   assert.equal(most, 4);
   for (const f of ["tents", "blocks"] as Family[]) assert.ok(waits(f, 0.001) > 900);
   assert.ok(waits("powers", 0.999) > 2000);
+});
+
+test("imitating a curve: through the points, and as an average that never overshoots", () => {
+  const curves = [[0.2, 0.2, 0.2, 0.9, 0.2, 0.2, 0.2], [0.1, 0.8, 0.2, 0.7, 0.3, 0.9, 0.4], [0, 1, 0, 1, 0, 1, 0]];
+  for (const h of curves) {
+    for (let m = 2; m <= 19; m++) {
+      const p = through(h, m);
+      for (let j = 0; j < m; j++) near(p(j / (m - 1)), polygon(h, j / (m - 1)));
+      // It is the polynomial through the points: compare with Lagrange's formula.
+      const x = 0.123;
+      let sum = 0;
+      for (let j = 0; j < m; j++) {
+        let l = polygon(h, j / (m - 1));
+        for (let k = 0; k < m; k++) if (k !== j) l *= (x - k / (m - 1)) / ((j - k) / (m - 1));
+        sum += l;
+      }
+      near(p(x), sum, 1e-6 * Math.max(1, Math.abs(sum)));
+    }
+    for (const n of [1, 2, 10, 100, 400]) {
+      const p = average(h, n);
+      for (let i = 0; i <= 50; i++) assert.ok(p(i / 50) >= Math.min(...h) - 1e-12 && p(i / 50) <= Math.max(...h) + 1e-12);
+      near(p(0), h[0], 1e-12);
+      near(p(1), h[6], 1e-12);
+    }
+    assert.ok(greatestGap(h, through(h, 19)).gap > greatestGap(h, average(h, 400)).gap);
+  }
+  const p = chances(100, 0.3);
+  near(p.reduce((s, v) => s + v, 0), 1, 1e-12);
+  near(p.reduce((s, v, k) => s + v * (k / 100 - 0.3) ** 2, 0), 0.21 / 100, 1e-12);
 });

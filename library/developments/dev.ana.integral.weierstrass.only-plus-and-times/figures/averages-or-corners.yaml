@@ -1,0 +1,42 @@
+# How the two proofs of Weierstrass's theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs of Weierstrass's theorem, drawn as two stems. The left one takes the average payment after n tosses of a coin. The right one builds polygons
+  from shifted corners. Both use that a continuous function on a closed bounded interval has one tolerance for all points.
+caption: 'On the left one number about coins, on the right one function with a corner. The curve itself is used in the same way in both.'
+height: {wide: 660, narrow: 780}
+ground: {wide: 530, narrow: 630}
+rooms:
+  goal:
+    text: 'a polynomial within $\varepsilon$<br>of the curve everywhere'
+    wide: [50, 50, 48, 84]
+    narrow: [50, 50, 80, 84]
+    tone: goal
+  average:
+    text: '**The average payment**<br>is a polynomial in $x$,<br>and close to $f(x)$'
+    wide: [23, 206, 38, 120]
+    narrow: [24, 206, 45, 136]
+  polygon:
+    text: '**Polygons**<br>a line and a sum of<br>corners, close to<br>the curve'
+    wide: [77, 206, 38, 130]
+    narrow: [76, 206, 45, 146]
+  square:
+    text: 'the average of $(\frac kn - x)^2$<br>is at most $\frac1{4n}$'
+    wide: [20, 400, 36, 96]
+    narrow: [24, 440, 45, 104]
+  corner:
+    text: 'polynomials come<br>close to $\lvert x\rvert$'
+    wide: [80, 400, 34, 88]
+    narrow: [77, 440, 42, 92]
+  ground:
+    text: 'a closed bounded interval: one<br>tolerance for all points'
+    wide: [50, 606, 52, 90]
+    narrow: [50, 710, 84, 100]
+    tone: ground
+struts:
+  - [average, goal, 14, -20]
+  - [polygon, goal, 14, 20]
+  - [square, average, 12, 0]
+  - [corner, polygon, 12, 0]
+  - [ground, average, 14, -40]
+  - [ground, polygon, 14, 40]

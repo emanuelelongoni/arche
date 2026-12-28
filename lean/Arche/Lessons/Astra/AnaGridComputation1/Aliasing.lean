@@ -197,3 +197,77 @@ theorem error (n : ℕ) (f : ℝ → ℂ) (hf : Continuous f) (hp : Function.Per
   have h := series f hf hp hc
   exact tailBound n (h x) _ (folded n h x) hc (fun i hi => by rw [small n i hi])
     (fun i => by simp [size])
+
+private def dw (j : ℤ) (x : ℝ) := wave j x * (j * I)
+
+private lemma dwSize (j : ℤ) (x : ℝ) : ‖dw j x‖ = |(j:ℝ)| := by
+  simp [dw, size]
+
+private lemma dwHas (c : ℂ) (j : ℤ) (x : ℝ) :
+    HasDerivAt (fun t => c * wave j t) (c * dw j x) x := by
+  have h : HasDerivAt (fun t : ℝ => (t:ℂ)) 1 x := ofRealCLM.hasDerivAt
+  simpa only [wave, dw, one_mul] using (((h.mul_const I).const_mul (j:ℂ)).cexp.const_mul c)
+
+private lemma smaller (n : ℕ) (j : ℤ) : |(rep n j:ℝ)| ≤ |(j:ℝ)| := by
+  by_cases h : |j| ≤ (n:ℤ)
+  · rw [small n j h]
+  have hi : |rep n j| ≤ (n:ℤ) := abs_le.mpr (Finset.mem_Icc.mp (inside n j))
+  exact_mod_cast hi.trans (le_of_not_ge h)
+
+private lemma derive {q : ℤ → ℤ} {g : ℝ → ℂ}
+    (h : ∀ x, HasSum (fun j => coeff f j * wave (q j) x) (g x))
+    (hq : ∀ j, |(q j:ℝ)| ≤ |(j:ℝ)|)
+    (hd : Summable (fun j : ℤ => |(j:ℝ)| * ‖coeff f j‖)) :
+    Differentiable ℝ g ∧ Continuous (deriv g) ∧
+    ∀ x, HasSum (fun j => coeff f j * dw (q j) x) (deriv g x) := by
+  have hb (j : ℤ) (x : ℝ) : ‖coeff f j * dw (q j) x‖ ≤ |(j:ℝ)| * ‖coeff f j‖ := by
+    rw [norm_mul, dwSize, mul_comm]
+    exact mul_le_mul_of_nonneg_right (hq j) (norm_nonneg _)
+  have he : (fun x => ∑' j, coeff f j * wave (q j) x) = g := funext fun x => (h x).tsum_eq
+  have H := hasDerivAt_tsum hd (fun j x => dwHas (coeff f j) (q j) x) hb (h 0).summable
+  rw [he] at H
+  have e : deriv g = fun x => ∑' j, coeff f j * dw (q j) x := funext fun x => (H x).deriv
+  refine ⟨fun x => (H x).differentiableAt, ?_, ?_⟩
+  · rw [e]
+    exact continuous_tsum (fun j => by unfold dw wave; fun_prop) hd hb
+  · intro x
+    rw [(H x).deriv]
+    exact (Summable.of_norm_bounded hd (fun j => hb j x)).hasSum
+
+theorem certificate (n : ℕ) (f : ℝ → ℂ) (hf : Continuous f) (hp : Function.Periodic f (2*π))
+    (hc : Summable (fun j => ‖coeff f j‖)) :
+    (∀ j : ℤ, HasSum (fun m : ℤ => coeff f (j + m * N n)) (gamma n f j)) ∧
+    (∀ l : ℕ, l < N n → F n f (grid n l) = f (grid n l)) ∧
+    (∀ a : ℤ → ℂ, (∀ l : ℕ, l < N n → poly n a (grid n l) = f (grid n l)) →
+      (∀ j ∈ band n, a j = gamma n f j) ∧ poly n a = F n f) ∧
+    (∀ x : ℝ, ‖f x - F n f x‖ ≤ 2 * ∑' j : ℤ, if (n:ℤ) < |j| then ‖coeff f j‖ else 0) ∧
+    (Summable (fun j : ℤ => |(j:ℝ)| * ‖coeff f j‖) →
+      Differentiable ℝ f ∧ Continuous (deriv f) ∧ Differentiable ℝ (F n f) ∧
+      ∀ x : ℝ, ‖deriv f x - deriv (F n f) x‖ ≤
+        2 * ∑' j : ℤ, if (n:ℤ) < |j| then |(j:ℝ)| * ‖coeff f j‖ else 0) := by
+  have h := series f hf hp hc
+  refine ⟨aliases n h, fun l _ => interpolate n h l, ?_, error n f hf hp hc, ?_⟩
+  · intro a ha
+    have he (j : ℤ) (hj : j ∈ band n) : a j = gamma n f j := by
+      rw [← recover n a hj]
+      unfold gamma
+      congr 1
+      exact Finset.sum_congr rfl fun l hl => by rw [ha l (Finset.mem_range.mp hl)]
+    refine ⟨he, ?_⟩
+    funext x
+    exact Finset.sum_congr rfl fun j hj => by rw [he j hj]
+  · intro hd
+    obtain ⟨d,c,H⟩ := derive (q := id) h (fun _ => le_rfl) hd
+    obtain ⟨d',_,H'⟩ := derive (folded n h) (smaller n) hd
+    refine ⟨d,c,d', fun x => tailBound n (H x) _ (H' x) hd ?_ ?_⟩
+    · intro i hi
+      rw [small n i hi]; rfl
+    · intro i
+      simp only [norm_mul, dwSize, id_eq]
+      constructor
+      · exact (mul_comm _ _).le
+      · rw [mul_comm]
+        exact mul_le_mul_of_nonneg_right (smaller n i) (norm_nonneg _)
+
+end
+end Arche.Lessons.Astra.AnaGridComputation1.Aliasing

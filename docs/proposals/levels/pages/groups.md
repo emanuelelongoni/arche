@@ -34,6 +34,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](#fibres): The same translations carry a subgroup onto each of its cosets.
    - *Leads to* [What does an isomorphism keep?](#homs): Which facts can be read from the table whatever the names are?
    - *Leads to* [What are orthogonal squares?](combinatorics.md#designs): Squares in which each symbol stands once in every row and column are studied for themselves. When can two of them be laid on each other so that every pair of symbols occurs once?
+   - *Leads to* [Can a part of a ring have a one of its own?](rings.md#first-rings): In a group $xx = x$ forces $x = e$, because $x$ can be cancelled. Among last digits $6 \cdot 6 = 36$ ends in $6$ again, but $6$ is not $1$. The cancelling fails, and $6$ is the one of the even digits.
    - *For the writer:* The table with five symbols comes from the refutation, with the three elements for which the brackets matter.
 3. **Why may brackets be forgotten?** **Exists:** `dev.grp.foundations.generalised-associativity.any-bracketing`. 3 atoms.
    - *Answer:* Because the law for three factors, used again and again, turns every bracketing of a product into any other. So $a_1 a_2 \cdots a_n$ has a meaning for every $n \ge 1$, and so has $a^n$. With the identity there is $a^0$, and with inverses there are negative powers. The laws $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$ hold for all integers. The order of the factors is another matter: $(ab)^n = a^n b^n$ holds for every $n$ only if $a$ and $b$ commute, and $n = 2$ already decides it.
@@ -44,6 +45,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): The law for three factors, and inverses for negative powers.
    - *Leads to* [When do the powers of an element come back?](#order-of-element): All powers of one element are now defined. When do two of them agree?
    - *Leads to* [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory): All ways to set brackets give the same product. How many ways are there?
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): In a group two bracketings give the same element. For pairs, $((x, y), z)$ and $(x, (y, z))$ are different things. But exactly one translation between them keeps all three entries, and this is the right to leave the brackets out.
    - *For the writer:* For the failure of $(ab)^2 = a^2b^2$ two exchanges of neighbours among three things are enough. A single exponent can satisfy the law without commuting, as $6$ does in $S_3$. That example uses orders of elements and stands in the reading on small exponents.
 4. **How little must one assume to have a group?** *(tangent)* **Exists:** `dev.grp.foundations.one-sided-axioms.how-little`. 4 atoms.
    - *Answer:* Of the identity and the inverses one side is enough, if it is the same side for both: an associative operation with a left identity and left inverses is a group. For an associative operation on a set that is not empty one can instead ask that all equations $ax = b$ and $ya = b$ have solutions. If the set is also finite, cancellation on both sides suffices, and the identity need not be mentioned.
@@ -62,9 +64,10 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Afterwards the reader can* explain how a group operation on a larger set lets one choose
    - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): What a monoid and a group are.
    - *Needs* [In how many forms does choice appear?](logic.md#choice): The axiom of choice, and that it lets every set be well ordered.
-   - *Needs* [How are two injections turned into a bijection?](logic.md#sizes): An infinite set has as many finite subsets as elements, and two injections give a bijection.
+   - *Needs* [How are two injections turned into a bijection?](logic.md#sizes): Two injections, one each way, give a bijection.
+   - *Needs* [Are two copies of an infinite set more than one?](logic.md#sizes): With the axiom of choice an infinite set has as many finite subsets as elements.
    - *Needs* [Is there a line that is too long for every list, or for any given set?](logic.md#ordinals): For every set there is a well-ordered one that does not fit into it.
-   - *For the writer:* Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first proof, `set.size.hartogs`, part (a), the second. The second may not use choice, so it may use no other part of that theorem.
+   - *For the writer:* Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first proof, `set.size.hartogs`, part (a), the second. The second may not use choice. It needs only part (a) of that theorem. Part (b) has the assumption that any two sets can be compared in size, which would already give choice.
 
 <a id="order-of-element"></a>
 
@@ -76,7 +79,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
 
 1. **When do the powers of an element come back?** **Exists:** `dev.grp.foundations.order-of-power.come-back`. 7 atoms.
    - *Answer:* Either never, and then all powers are different and the order is infinite, or for the first time after $n$ steps. Then $n$ is the order, $g^i = g^j$ exactly when $n$ divides $i - j$, and the order of $g^k$ is $n/\gcd(n,k)$. In a finite group every element comes back.
-   - *Opening:* Walk round the face of a clock in steps of five hours, and then in steps of eight. How many hours do you visit before you are back at the start? Can you tell for steps of any length, without walking?
+   - *Opening:* Walk round the face of a clock in steps of five hours, and then in steps of eight. How many hours do you visit before you are back at the start? Can you tell for steps of any whole number of hours, without walking?
    - *Afterwards the reader can* find the order of an element from one positive power that is $e$, by testing the divisors of the exponent
    - *Afterwards the reader can* compute the order of $g^k$ when $g$ has finite order, and decide whether $g^j$ and $g^k$ have the same powers
    - *Afterwards the reader can* count the solutions of $x^m = e$ among the powers of $g$
@@ -121,6 +124,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Helped by* [Why does the order of an element divide the order of a finite group?](#order-of-element): The converse: an element of order two makes the order of the group even.
    - *Leads to* [How does turning a word round prove Cauchy's theorem?](#fixed-points): For a prime $p$ in place of two, pairs become rings of $p$ elements that are turned.
    - *Leads to* [When does a power return to 1?](numbers.md#division): Here the invertible remainders modulo a prime were multiplied together. There each of them is first multiplied by one fixed invertible remainder. The product runs over the same elements, and this gives an exponent at which every power returns to $1$.
+   - *Leads to* [How many numbers have the square one?](rings.md#first-rings): Modulo $8$ also $3$ and $5$ are their own inverses, and $1 \cdot 3 \cdot 5 \cdot 7$ leaves $1$ and not $-1$. There you find the word in the proof that breaks, and what the extra solutions tell about the modulus.
 6. **Which rules for powers make a group abelian?** *(tangent)* **Exists:** `dev.grp.foundations.exponent-two-abelian.which-rules`. 6 atoms.
    - *Answer:* If every element is its own inverse, or if $(ab)^2 = a^2b^2$ always holds, the group is abelian. The third power is weaker: there are groups in which $x^3 = e$ for all $x$ and which are not abelian. If $(ab)^n = a^nb^n$ holds for all $a$ and $b$ and three consecutive exponents, it is enough. Two consecutive exponents are in general not enough, $3$ and $4$ for example, though a pair that contains $2$ is. A finite group in which every element is its own inverse has $2^k$ elements.
    - *Opening:* Suppose every element of a group is its own inverse. Must $ab$ be equal to $ba$? And if instead $xxx = e$ for every $x$?
@@ -131,13 +135,14 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Helped by* [What do centralisers and normalisers hold?](#quotient-group): If $(ab)^3 = a^3b^3$ for all $a$ and $b$, every cube lies in the centre.
    - *Leads to* [How does one recognise a direct product from inside?](#direct): A finite group of exponent two is a product of groups of order two.
    - *Leads to* [What do columns, functions and sequences have in common?](linear.md#adding-scaling): A group in which every element is its own inverse can be scaled by $0$ and $1$. So it is a vector space over the field with two elements, and a finite one has $2^k$ elements because it has a basis.
+   - *Leads to* [When is the power of a sum the sum of the powers?](rings.md#first-rings): In $S_3$ the rule $(ab)^6 = a^6b^6$ holds only because every sixth power is $e$. The formula $(a + b)^n = a^n + b^n$ for numbers on a clock has such accidents too. There one learns to separate them from laws.
    - *For the writer:* Give the group with $27$ elements as triples modulo three, with $(x,y,z)(x',y',z') = (x+x',\, y+y',\, z+z'+xy')$. No matrices are needed.
 
 <a id="cyclic"></a>
 
 ### What are the subgroups of a group with one generator?
 
-They have one generator too. In the integers they are the multiples of a fixed number, and one contains another when the numbers divide the other way. In a cyclic group of order $n$ there is one subgroup for each divisor of $n$, and no other. This can be turned round: a finite group is cyclic if the equation $x^d = e$ never has more than $d$ solutions. That is why the units modulo a prime are cyclic.
+They have one generator too. In the integers they are the multiples of a fixed number, and one contains another when the numbers divide the other way. In a cyclic group of order $n$ there is one subgroup for each divisor of $n$, and no other. This can be turned round: a finite group is cyclic if for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions. That is why the units modulo a prime are cyclic.
 
 *What belongs here.* A reading belongs if one element generates the group it speaks about, or if it proves that one does. Homomorphisms out of cyclic groups belong with homomorphisms, products of cyclic groups with direct products.
 
@@ -158,10 +163,10 @@ They have one generator too. In the integers they are the multiples of a fixed n
    - *Afterwards the reader can* prove that two cyclic groups of the same order are isomorphic
    - *Needs* [What are the subgroups of the integers?](#cyclic): The subgroups of the integers.
    - *Leads to* [What are all the homomorphisms out of a cyclic group?](#homs): A homomorphism out of a cyclic group is one choice, and here one sees which choices are allowed.
-   - *Leads to* [Which finite field lies in which?](fields.md#finite-fields): A cyclic group with $n$ elements has exactly one subgroup with $d$ elements for each divisor $d$ of $n$, and no others. A field with $p^n$ elements has exactly one subfield with $p^d$ elements for each divisor $d$ of $n$, and no others.
+   - *Leads to* [Which finite field lies in which?](fields.md#finite-fields): A cyclic group with $n$ elements has exactly one subgroup with $d$ elements for each divisor $d$ of $n$, and no others. For a prime $p$, a field with $p^n$ elements has exactly one subfield with $p^d$ elements for each divisor $d$ of $n$, and no others.
    - *For the writer:* First pull back to the integers, which shows that every subgroup is cyclic. The proof by solutions uses this and shows only that there is no second one.
 3. **Which counts betray a cyclic group?** **Exists:** `dev.grp.foundations.cyclic-by-counting.counts`. 9 atoms.
-   - *Answer:* The numbers of solutions of $x^d = e$. A finite group is cyclic exactly when for each $d \ge 1$ there are at most $d$ solutions. Elements of order $d$ come in blocks of $\varphi(d)$, one block for each cyclic subgroup of order $d$. If there are at most $d$ solutions, one such subgroup already contains them all, so there is at most one block. But the numbers $\varphi(d)$ for the divisors of $n$ add up to $n$, so no block may be missing, not even the one for $n$.
+   - *Answer:* The numbers of solutions of $x^d = e$. A finite group is cyclic exactly when for each $d \ge 1$ there are at most $d$ solutions. Elements of order $d$ come in blocks of $\varphi(d)$, one block for each cyclic subgroup of order $d$. If there are at most $d$ solutions and there is such a subgroup, its $d$ elements are all of them, so there is at most one block. But the numbers $\varphi(d)$ for the divisors of $n$ add up to $n$, so no block may be missing, not even the one for $n$.
    - *Opening:* Write down the twelve fractions $\frac{1}{12}, \frac{2}{12}, \dots, \frac{12}{12}$ in lowest terms and sort them by their denominators. What has this to do with the orders of the residues modulo twelve?
    - *Afterwards the reader can* count the elements of each order in a cyclic group, and its generators
    - *Afterwards the reader can* prove that a finite group with at most one subgroup of each order is cyclic
@@ -169,8 +174,9 @@ They have one generator too. In the integers they are the multiples of a fixed n
    - *Needs* [Why has a cyclic group one subgroup for each divisor?](#cyclic): One subgroup for each divisor.
    - *Needs* [Why does the order of an element divide the order of a finite group?](#order-of-element): In a group of order $n$ only divisors of $n$ occur as orders.
    - *Leads to* [Do its values determine a polynomial?](rings.md#polynomial-choices): A finite group is cyclic if $x^d=1$ has at most $d$ solutions in it for every $d\ge1$. In a field $X^d-1$ has at most $d$ roots. So every finite group of nonzero elements of a field, under multiplication, is cyclic.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A finite group is cyclic exactly when for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions. Linear maps $T$ of a space of finite dimension over a field to itself have a twin. Some $v, Tv, T^2v, \dots$ span the space exactly when no kernel of $f(T)$, $f \neq 0$, has a dimension above the degree of $f$.
 4. **Why are the units modulo a prime cyclic?** **Exists:** `dev.grp.foundations.primitive-root-mod-p.units-of-a-prime`. 3 atoms.
-   - *Answer:* Because modulo a prime a polynomial of degree $d$ whose leading coefficient is not zero has at most $d$ roots. So $x^d = 1$ never has more than $d$ solutions, and the count does the rest. The same holds for every finite group of nonzero elements of a field. The proof does not say which unit generates, but a given one is quickly tested.
+   - *Answer:* Because modulo a prime a polynomial of degree $d$ whose leading coefficient is not zero has at most $d$ roots. So for every $d \ge 1$ the equation $x^d = 1$ has at most $d$ solutions, and the count does the rest. The same holds for every finite group of nonzero elements of a field. The proof does not say which unit generates, but a given one is quickly tested.
    - *Opening:* Modulo seven the powers of $3$ are $3, 2, 6, 4, 5, 1$, and every unit occurs. Modulo eight no number does this. What is so good about seven?
    - *Afterwards the reader can* prove that the units modulo a prime form a cyclic group
    - *Afterwards the reader can* test whether a given number is a primitive root
@@ -187,6 +193,7 @@ They have one generator too. In the integers they are the multiples of a fixed n
    - *Needs* [Why are the units modulo a prime cyclic?](#cyclic): The case of a prime.
    - *Needs* [When is a product of cyclic groups cyclic?](#direct): When a product of cyclic groups is cyclic, and that two commuting elements of coprime orders generate together a group with one generator.
    - *Needs* [What do many coprime ideals give?](rings.md#split-ring): The residues modulo $n$ split into residues modulo prime powers, and so do the units.
+   - *Leads to* [How many numbers have the square one?](rings.md#first-rings): The units modulo $n$ are cyclic exactly when $x^2 = 1$ has no solutions modulo $n$ except $1$ and $-1$. The other page starts from this equation, asks where the school proof breaks, and shows that every extra solution splits $n$ into two factors.
    - Joins: [When is a group a product of two of its subgroups?](#direct) · [When does a ring come apart as a product, and how can one tell from inside?](rings.md#split-ring)
    - *For the writer:* A primitive root modulo $p$ need not be one modulo $p^2$: modulo nine $8$ has order two.
 
@@ -250,12 +257,12 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [Which subgroups does a quotient have?](#homs): The law passes to quotients.
    - *Needs* [What does dividing out the kernel leave?](#homs): The last step takes a homomorphism onto $C_p \times C_p$, and the subgroups that contain its kernel.
    - *Needs* [How large is a product of two subgroups?](#fibres): The size of a product of two subgroups.
-   - *Needs* [When do two matrices describe the same operator?](rings.md#pid-modules): A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
+   - *Needs* [How does a matrix describe an abelian group?](#fg-abelian): A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
    - *Needs* [What does a set of elements generate?](#subgroups): What commutes with the generators commutes with everything they generate.
    - *Leads to* [Which pictures are forbidden?](algebra.md#lattices): Whether a lattice obeys this law can be read from two small pictures that must not occur in it.
    - *For the writer:* The proof first puts two intersections into the centraliser of $a$. Say there that the elements which commute with $a$ form a subgroup.
 6. **Which families of subgroups are closed under intersection and join?** *(tangent)* **Exists:** `dev.grp.order.normal-subgroup-lattice.which-survive`. 4 atoms.
-   - *Answer:* The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite subgroups and abelian ones survive intersection but not the join: two of them can generate a group that is infinite, or not abelian.
+   - *Answer:* The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. The intersection of one or more finite subgroups is finite, and that of one or more abelian subgroups is abelian. The join is different: two finite subgroups can generate an infinite group, and two abelian ones a group that is not abelian.
    - *Opening:* Two subgroups have a certain property. Has it also the subgroup that they generate? Ask this for being normal, being of finite index, being finite and being abelian.
    - *Afterwards the reader can* prove that a family of subgroups is closed under joins, or give two members whose join falls out
    - *Afterwards the reader can* bound the index of an intersection
@@ -263,9 +270,10 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [What does the pattern of subgroups remember of the group?](#subgroups): Meets and joins of subgroups.
    - *Needs* [How is normality tested without testing everything?](#quotient-group): Products and intersections of normal subgroups.
    - *Needs* [Which subgroups does a quotient have?](#homs): Images and preimages of subgroups.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A subgroup of finite index contains a normal one of finite index.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A subgroup of finite index contains a normal one of finite index.
    - *Needs* [How do indices multiply and intersect?](#index): The index of an intersection is at most the product of the indices.
-   - *Leads to* [How few open sets does one have to name?](topology.md#without-distance): Open sets allow only finitely many intersections as well. The cosets of the subgroups of finite index are a base of a topology on the group.
+   - *Leads to* [How few open sets does one have to name?](topology.md#without-distance): The intersection of finitely many open sets is open, and that of infinitely many need not be. In the same way infinitely many subgroups of finite index can have an intersection of infinite index. The cosets of the subgroups of finite index are a base of a topology on the group.
+   - *Leads to* [When can a map be undone as well as possible?](algebra.md#two-orders): The sentence $f(A) \subseteq B$ if and only if $A \subseteq f^{-1}(B)$ was enough to show that images respect joins. There the same argument covers rounding down and "if, then", and one learns when a map that respects joins must have such a partner.
    - *For the writer:* The selected proof on finite index settles the normal subgroup inside. For the intersection send $g(H \cap K)$ to the pair $(gH, gK)$, which loses nothing.
 
 ## The same number over every point
@@ -283,25 +291,25 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
 1. **Why do all the cosets of a subgroup have the same size?** **Exists:** `dev.grp.cosets.lagrange.equal-cosets`. 7 atoms.
    - *Answer:* Multiplication by $g$ carries $H$ onto $gH$ and can be undone, so every coset is a copy of $H$. This half is true for any subset. That two copies are equal or do not meet is the other half, and there one uses that $H$ is a subgroup.
    - *Opening:* The multiples of three slide along the number line and only three sets ever appear. In $S_3$, a far less orderly group, the same happens with $\lbrace e, (1\,2) \rbrace$.
-   - *Afterwards the reader can* prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup, such as the odd integers
+   - *Afterwards the reader can* prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup. The shifts of $\{0,1\}$ in $\mathbb Z$ by $0$ and by $1$ meet without being equal, while any two shifts of the set of odd integers are equal or do not meet
    - *Afterwards the reader can* decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
    - *Afterwards the reader can* explain why a divisor of $|G|$ need not be the order of a subgroup
    - *Needs* [How does one recognise a subgroup?](#subgroups): What a subgroup is, and how one is recognised.
    - *Helped by* [Why does the order of an element divide the order of a finite group?](#order-of-element): The case of the powers of one element, drawn as circles.
-   - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): There the pieces are no longer equal, and the count becomes an average.
+   - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): There the pieces are orbits, which can differ in size, and the count becomes an average.
    - *For the writer:* Prove on the page that a subgroup $H$ of index two contains every square: if $g$ is not in $H$, multiplying by $g$ exchanges the two cosets. All eight three-cycles of $A_4$ are squares.
 2. **Why are the fibres of an orbit map cosets?** **Exists:** `dev.grp.actions.orbit-map.fibres-are-cosets`. 4 atoms.
    - *Answer:* If $g$ and $h$ both carry $x$ to $y$, then $h^{-1}g$ leaves $x$ alone. So one solution $h$ gives them all as the coset $hG_x$, and every point that is reached at all is reached equally often.
    - *Opening:* Ask each of the six permutations of $1, 2, 3$ only where it sends $1$. The answers form three piles of two, and only one of the piles is a subgroup.
    - *Afterwards the reader can* find every element that carries $x$ to $y$ from a single one
-   - *Afterwards the reader can* compute the size of an orbit from a stabiliser, and of a stabiliser from an orbit
+   - *Afterwards the reader can* for a finite group of known order compute the size of an orbit from a stabiliser and the other way round, and for any group match the orbit with the cosets of the stabiliser
    - *Afterwards the reader can* recognise the fibres of a homomorphism and the conjugators of two elements as the same theorem
-   - *Afterwards the reader can* explain why moves that cannot be undone break the count
+   - *Afterwards the reader can* explain why the count can break if moves cannot be undone
    - *Needs* [Why do all the cosets of a subgroup have the same size?](#fibres): The answer is stated with cosets, and the count uses that they have one size.
    - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Let the space of a covering be path connected. The loops at a point below permute the sheets above it, and those that leave one sheet in place form a subgroup of the fundamental group. The sheets correspond to its cosets.
 3. **How large is a product of two subgroups?** **Exists:** `dev.grp.cosets.product-formula.size`. 3 atoms.
-   - *Answer:* $HK$ is a union of cosets of $K$, one for each coset of $H \cap K$ in $H$, so $|HK|\,|H \cap K| = |H|\,|K|$. The formula holds whether or not $HK$ is a subgroup, and counting is a good way to find out which.
-   - *Opening:* In $S_3$ two subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
+   - *Answer:* $HK$ is a union of cosets of $K$, one for each coset of $H \cap K$ in $H$, so $|HK|\,|H \cap K| = |H|\,|K|$. The formula holds whether or not $HK$ is a subgroup, and sometimes a count decides it: if $|HK|$ does not divide the order of the group, $HK$ is no subgroup.
+   - *Opening:* In $S_3$ two different subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
    - *Afterwards the reader can* prove the formula by cutting $HK$ into cosets of $K$
    - *Afterwards the reader can* show by a count that two large subgroups must meet, or that they fill the group
    - *Afterwards the reader can* decide whether $HK$ is a subgroup by comparing it with $KH$
@@ -314,10 +322,11 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
    - *Afterwards the reader can* see the product as an orbit of $H \times K$, and so recognise the formula as orbit and stabiliser again
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The last section reads the count as an orbit with its stabiliser.
    - *Needs* [How large is a product of two subgroups?](#fibres): The formula is taken as known, and the question is what its denominator means.
-   - *Leads to* [In how many ways can an element of a double coset be written?](#index): Put $g$ between $h$ and $k$. The fibres stay even, but the subgroup now changes with $g$.
+   - *Leads to* [In how many ways can an element of a double coset be written?](#index): Put a fixed $g$ between $h$ and $k$. The fibres over the products $hgk$ still have one size, that of $H\cap gKg^{-1}$. With another $g$ it may be another one.
    - *Leads to* [How many solutions does a system of linear equations have?](linear.md#elimination): One solution of a linear system gives all the others by adding the kernel, for the same reason.
+   - *Leads to* [What changes over a ring?](linear.md#tensors): In $hk = (hx)(x^{-1}k)$ a common element crosses the gap. Over a ring that need not be commutative this becomes a rule, $mr \otimes n = m \otimes rn$. So the scalar acts on the right of one and on the left of the other.
 5. **What survives of the product formula without finiteness?** **Exists:** `dev.grp.cosets.product-formula.without-finiteness`. 3 atoms.
-   - *Answer:* The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices, the matching gives $[H : H \cap K] \le [G : K]$, and equality means $HK = G$ only while the indices are finite.
+   - *Answer:* The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices, the matching gives $[H : H \cap K] \le [G : K]$. It reaches every coset of $K$ exactly when $HK=G$. So if $[G:K]$ is finite, equality means $HK = G$. If it is infinite, the two sizes can agree without that.
    - *Opening:* Put $6\mathbb{Z}$ and $10\mathbb{Z}$ into the product formula. Every number on the page becomes infinite, and yet something true about $2\mathbb{Z}$ and $30\mathbb{Z}$ is still in sight.
    - *Afterwards the reader can* separate the part of a proof that matches from the part that counts
    - *Afterwards the reader can* bound the index of an intersection, and say when the bound is reached
@@ -327,28 +336,30 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
    - *Helped by* [How many ways can an element of $HK$ be written?](#fibres): The fibres are matched there, and that proof never counts.
    - *Leads to* [How do indices multiply and intersect?](#index): The bound is applied again and again, to several subgroups at once.
    - *Leads to* [How much must two subspaces share?](linear.md#dimension): For subspaces the matching also respects sums and multiples, so $U/(U \cap W)$ and $(U+W)/W$ are isomorphic. In finite dimension one compares their dimensions and has a formula that adds where the product formula multiplies.
+   - *Leads to* [When do two flat pieces of a space meet?](geometry.md#affine): The cosets $aH$ and $bK$ meet exactly when $a^{-1}b$ lies in $HK$, and then in one coset of $H \cap K$. For lines and planes this is the test whether they meet: the shift between them must lie in the sum of their directions.
 6. **What is left of a group if we keep only how it moves itself?** *(bridge)* **Exists:** `dev.grp.actions.torsors.fibre-of-multiplication`. 6 atoms.
    - *Answer:* Forget the multiplication and keep only how the group moves its own elements. What is left is a set that is not empty, on which the group acts so that exactly one element carries any point to any other. Such a set is called a torsor. Choose any point as origin and it becomes the group. Two choices differ by one element. Differences make sense before any choice, positions do not.
-   - *Opening:* The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of themselves. Is this set a coset of some subgroup of $H \times K$?
+   - *Opening:* Fix an element $g$ of $HK$. The ways of writing it as $hk$ are as many as the elements of $H \cap K$, and look alike from each of themselves. Is this set a coset of some subgroup of $H \times K$?
    - *Afterwards the reader can* recognise a torsor among cosets, transporters, solutions of a linear equation and ordered bases
    - *Afterwards the reader can* turn a torsor into a group by choosing an origin, and say what changes with the choice
    - *Afterwards the reader can* explain why a section of a family of torsors is a choice of origin in every fibre at once
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): Transporters are the first examples.
    - *Needs* [How many ways can an element of $HK$ be written?](#fibres): The motivating fibre is the set of ways to write one element of $HK$.
-   - *Leads to* [When does a family give every vector exactly one name?](linear.md#basis): The ordered bases of $F^n$ are a torsor for the invertible matrices, so none of them is the first. There one sees what is gained by choosing one: every vector gets exactly one list of coordinates.
+   - *Leads to* [When does a family give every vector exactly one name?](linear.md#basis): The ordered bases of $F^n$ are a torsor for the invertible matrices, so any one of them can serve as the origin. There one sees what is gained by choosing one: every vector gets exactly one list of coordinates.
    - *Leads to* [What makes a section a homomorphism?](#complements): A section is a choice of origin in each coset, and one asks whether the choices can be made to multiply.
    - Joins: [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
 7. **When do two subgroups permute?** *(tangent)* **Exists:** `dev.grp.cosets.product-formula.permute`. 6 atoms.
    - *Answer:* Exactly when $HK$ is a subgroup, and normality of either is enough but not necessary. When they do permute, products behave as joins, and an intermediate subgroup splits along the same two factors.
    - *Opening:* In $D_4$ the subgroup generated by one reflection permutes with some subgroups and not with others. What does $HK = KH$ promise, if elements of $H$ and $K$ need not commute?
    - *Afterwards the reader can* use Dedekind's law to split a subgroup that lies between $H$ and $HK$
-   - *Afterwards the reader can* show with $D_4$ that the law fails when neither subgroup contains the other
+   - *Afterwards the reader can* show in $D_4$ that the law for joins, $(H\vee K)\cap L=H\vee(K\cap L)$, can fail even with $H\le L$ when $H$ and $K$ do not permute
    - *Afterwards the reader can* prove that a maximal subgroup which permutes with its conjugates is normal
    - *Needs* [How large is a product of two subgroups?](#fibres): It asks when $HK$ is a subgroup, and answers with $HK = KH$.
    - *Needs* [When do blocks multiply?](#quotient-group): What it means that a subgroup is normal.
    - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): Two subspaces always permute, because addition does not ask for an order. So everything that they reach together is one sum $u + w$.
+   - *Leads to* [When do two quotients of a thing make up the whole?](algebra.md#structures): Go from $x$ to $xh$ and then to $xhk$. The two orders of steps always reach the same places exactly when $HK = KH$. The other page asks this for two ways of sorting into classes, and finds the reason for normal subgroups.
 8. **What does one gain by choosing a point in every coset?** *(tangent)* **Exists:** `dev.grp.cosets.transversals.coordinates`. 4 atoms.
-   - *Answer:* Coordinates. Every element of $G$ is $th$ in one way only, and choices for a chain of subgroups multiply to a choice for the whole chain. The price is that the chosen points need not form a subgroup, so the coordinates do not multiply as the elements do.
+   - *Answer:* Coordinates. Every element of $G$ is $th$ in one way only, and choices for a chain of subgroups multiply to a choice for the whole chain. The price is that the chosen points need not form a subgroup, and that the coordinates of a product need not be the products of the coordinates.
    - *Opening:* An hour and a number of minutes from $0$ to $59$ name each minute of the day once. The whole hours are a subgroup, the sixty numbers are chosen points in its cosets, and adding two times makes the minutes carry.
    - *Afterwards the reader can* choose a transversal, and write any element in the coordinates it gives
    - *Afterwards the reader can* build a transversal of $K$ in $G$ from one of $H$ in $G$ and one of $K$ in $H$
@@ -375,7 +386,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Afterwards the reader can* describe a given transitive action by a subgroup, starting from any point
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The bijection between cosets and points of an orbit is proved there. Here it is shown to respect the action.
    - *Leads to* [What does the action on cosets forget?](#coset-actions): Each coset has its stabiliser. Which elements leave all cosets where they are?
-   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Let $X$ be path connected and $p\colon E\to X$ a covering with path connected $E$. The loops at a point $x$ move the points of $E$ over $x$, and this action is transitive. So these points match the cosets of a subgroup of $\pi_1(X,x)$.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Let $X$ be path connected and $p\colon E\to X$ a covering with non-empty path connected $E$. The loops at a point $x$ move the points of $E$ over $x$. There is at least one, and the action is transitive. So after the choice of one of these points they match the cosets of a subgroup of $\pi_1(X,x)$.
    - *For the writer:* Show the first proof only up to the stabilisers, and of the examples only the stabilisers and the maps from cosets to points. Kernels belong to the next reading, automorphisms to the one on maps.
 2. **What does the action on cosets forget?** **Exists:** `dev.grp.actions.coset-spaces.kernel-is-the-core`. 6 atoms.
    - *Answer:* The elements that lie in every conjugate of $H$. They form the core, the largest normal subgroup of $G$ inside $H$. When $H$ is trivial nothing is forgotten, which is Cayley's theorem. When $H$ is normal, all of $H$ is.
@@ -386,7 +397,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Needs* [Is every transitive action an action on cosets?](#coset-actions): The stabiliser of $aH$ is $aHa^{-1}$.
    - *Needs* [How do the cosets form a group?](#quotient-group): The group modulo the kernel acts, and nothing in it but the identity acts trivially.
    - *Helped by* [What does dividing out the kernel leave?](#homs): It says what $G$ modulo the core is.
-   - *Leads to* [When does a subgroup of small index force a normal one?](#index): The image lies in a group of order $n!$, and arithmetic begins.
+   - *Leads to* [When does a subgroup of small index force a nontrivial normal one?](#index): The image lies in a group of order $n!$, and arithmetic begins.
    - *Leads to* [When does a field have only one place in every larger one?](fields.md#places-for-a-field): In a finite Galois extension of $K$ let $M$ be the field of the elements that a subgroup $H$ fixes. The smallest normal extension of $K$ that contains $M$ is fixed by the core of $H$, the largest normal subgroup inside $H$.
 3. **When do two subgroups give the same action?** **Exists:** `dev.grp.actions.coset-spaces.conjugate-subgroups`. 5 atoms.
    - *Answer:* Exactly when they are conjugate. Moving to another point of an orbit conjugates the stabiliser, and that is the only freedom there is.
@@ -415,6 +426,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Needs* [What does the action on cosets forget?](#coset-actions): Cayley's theorem is proved there.
    - *Helped by* [Which maps respect the action?](#coset-actions): The right translations are the automorphisms of the action, computed there in general.
    - *Leads to* [What is left of a group if we keep only how it moves itself?](#fibres): A regular action is a torsor, looked at from inside the permutations.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A map that commutes with all left translations is known from its value at $e$. An operator that commutes with $T$ is known from its value at $v$, if $v, Tv, T^2v, \dots$ span the space. Then it is a polynomial in $T$.
 6. **What is an arbitrary action made of?** *(tangent)* **Exists:** `dev.grp.actions.decomposition-into-orbits.pieces`. 2 atoms.
    - *Answer:* Of coset spaces side by side, one for each orbit. Two actions are the same exactly when each class of conjugate subgroups occurs equally often among the stabilisers, one orbit counted once.
    - *Opening:* In how many ways can $S_3$ act on four points, if one does not care how the points are named? There are only four transitive actions to build with, of sizes $1$, $2$, $3$ and $6$.
@@ -429,7 +441,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
 
 ### How does one count things that a group confuses?
 
-By an average. Dividing by $|G|$ is right only if every orbit is as large as the group. In general one counts the pairs of an element and a point it fixes, once by elements and once by points, and finds that the number of orbits is the mean number of fixed points.
+By an average. Let a finite group $G$ act on a finite set $X$. Then $|X|/|G|$ is the number of orbits only if every orbit is as large as the group. In general one counts the pairs of an element and a point it fixes, once by elements and once by points, and finds that the number of orbits is the mean number of fixed points.
 
 *What belongs here.* A reading belongs if it counts orbits, or reads something from the number of them. Sizes of single orbits belong to the fibres. What the sizes say modulo a prime belongs to fixed points.
 
@@ -440,34 +452,38 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Afterwards the reader can* count orbits in a small case, with a check by listing
    - *Afterwards the reader can* say why $|X|/|G|$ is never too large, and when it is exact
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit is the index of a stabiliser.
-   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): The averaging operator is a projection onto what is fixed, and the formula is its trace.
+   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): On the real functions on $X$ the average of the operators of all group elements is a projection onto the functions that are constant on orbits. Its trace is the number of orbits, and also the mean number of fixed points.
 2. **How many necklaces, bracelets and coloured cubes are there?** **Exists:** `dev.grp.actions.orbit-counting.colourings`. 6 atoms.
    - *Answer:* A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
-   - *Opening:* How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube unchanged. So only the first count is a plain division.
+   - *Opening:* In how many ways can one write the numbers one to six on the faces of a cube, each once and in any arrangement, if turned cubes count as the same? In how many ways can one paint each face black or white? A rotation other than the identity never leaves a numbered cube as it was, but it may leave a painted cube unchanged. So only the first count is a plain division.
    - *Afterwards the reader can* find the cycles of each symmetry of a figure, and from them the number of colourings
    - *Afterwards the reader can* count necklaces of any length with Euler's function
    - *Afterwards the reader can* count bracelets, and say where the parity of the length enters
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The formula is applied, not proved.
+   - *Needs* [When do the powers of an element come back?](#order-of-element): The rotation by $j$ beads out of $n$ has order $n/\gcd(n, j)$, and this is the length of its cycles.
+   - *Needs* [Which counts betray a cyclic group?](#cyclic): For each divisor $d$ of $n$ exactly $\varphi(d)$ rotations have order $d$.
    - *Leads to* [How many shapes are left when the names are taken away?](combinatorics.md#generating): On ten named points there are $100\,000\,000$ trees, and without names only $106$ shapes are left. Dividing by $10!$ does not give this number. What does it count, and how does one find the shapes?
 3. **How many conjugates has a subgroup or an element?** **Exists:** `dev.grp.actions.orbit-counting.conjugates`. 5 atoms.
    - *Answer:* As many as the cosets of what leaves it alone: the centraliser for an element, the normaliser for a subgroup. Hence the conjugates of a proper subgroup are too few to fill a finite group.
-   - *Opening:* A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them? For the rotations of space, those about one axis do.
+   - *Opening:* A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them? In the group of the rotations of space that fix a given point, the rotations about one axis through this point and their conjugates do.
    - *Afterwards the reader can* compute the size of a conjugacy class from a centraliser
    - *Afterwards the reader can* prove that the conjugates of a proper subgroup do not cover a finite group, and name the infinite group that breaks this
    - *Afterwards the reader can* find, in any transitive action of a finite group on two points or more, an element that moves every point
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): Conjugation is an action, and the stabiliser gets a name.
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The mean number of fixed points is one, and the identity fixes more. So some element fixes none.
-   - *Leads to* [How often does each symmetry occur as a Frobenius element?](numbers.md#frobenius): Let an irreducible polynomial with integer coefficients have degree at least $2$. Some element of its Galois group moves every root. By a theorem of Chebotarev there are then infinitely many primes modulo which the polynomial has no root.
+   - *Leads to* [What does the group of an equation know about its factors modulo a prime?](numbers.md#frobenius): Let an irreducible polynomial with integer coefficients have degree at least $2$. Some element of its Galois group moves every root. By a theorem of Chebotarev it belongs, up to conjugation, to infinitely many primes. Apart from finitely many primes, a root modulo $p$ would be a root that this element leaves in place. So there are infinitely many primes modulo which the polynomial has no root.
+   - *Leads to* [What does an orthogonal map look like?](linear.md#spectral): That every rotation of a ball has an axis was only quoted here, and it is why the conjugates of one subgroup fill the whole group. There it is proved in a few lines, with a sign that depends on the dimension three being odd.
 4. **How likely is it that two elements commute?** *(tangent)* **Exists:** `dev.grp.actions.orbit-counting.commuting`. 5 atoms.
-   - *Answer:* The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most five eighths, and a given number of classes is possible for finitely many finite groups only.
+   - *Answer:* Draw two elements of a finite group independently, each with the same chance. They commute with a probability that is the number of classes divided by the order of the group. If the group is not abelian it is at most five eighths. Up to isomorphism only finitely many finite groups have a given number of classes.
    - *Opening:* Pick two symmetries of a square at random, independently and each with the same chance. They commute with probability exactly $5/8$. No finite group comes closer to being abelian without being so.
    - *Afterwards the reader can* count commuting pairs through conjugacy classes
    - *Afterwards the reader can* prove the bound of five eighths, and say when it is reached
-   - *Afterwards the reader can* find all finite groups with at most three classes
+   - *Afterwards the reader can* find, up to isomorphism, all finite groups with at most three classes
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): It is the count of orbits for conjugation.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Class sizes are indices of centralisers.
    - *Needs* [When may an argument pass from the quotient to the group?](#quotient-group): The centre of a non-abelian group has index at least four.
-   - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): The table of commuting pairs is the same by rows and by columns. In other tables they differ, and one learns from both. If $m$ rows have at least $a$ marks each and $n$ columns at most $b$ each, then $am \le bn$.
+   - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): The table of commuting pairs is the same by rows and by columns. In other tables the rows and the columns may be filled differently, but the total is the same, and one learns from both. If a table has $m$ rows with at least $a$ marks each and $n$ columns with at most $b$ each, then $am \le bn$.
+   - *Leads to* [What does a form say without lengths?](linear.md#nearest): If the centre has index $4$, two elements commute exactly when $x_1y_2 - x_2y_1 = 0$ in the field with two elements. Here $(x_1, x_2)$ and $(y_1, y_2)$ are their classes modulo the centre, under an isomorphism of the quotient with the pairs of zeros and ones. For this form every vector is perpendicular to itself, as every element commutes with itself.
 5. **What becomes of a conjugacy class that lies in a normal subgroup?** *(tangent)* **Exists:** `dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup`. 5 atoms.
    - *Answer:* Let $x$ lie in $N \trianglelefteq G$. Its class in $G$ lies in $N$ and falls into classes of $N$, all of one size, which $G$ permutes transitively. Their number is $[G : N\,C_G(x)]$. If $N$ has prime index $p$, there are only two cases: the class stays whole, or it falls into $p$ pieces.
    - *Opening:* The eight three-cycles of $S_4$ are one class. In $A_4$ they are two classes of four, and a three-cycle is no longer conjugate to its inverse.
@@ -478,13 +494,13 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Needs* [What do centralisers and normalisers hold?](#quotient-group): The product of a subgroup and a normal one is a subgroup.
    - *Needs* [What does the diamond of subgroups say?](#homs): The index of $N$ in $N\,C_G(x)$, seen inside the centraliser.
    - *Helped by* [When do blocks multiply?](#quotient-group): A normal subgroup is a union of classes.
-   - *Leads to* [What remains of the symmetry when the base grows?](fields.md#symmetric-extension): An irreducible polynomial with different roots may fall apart over a larger normal extension. All factors then have the same degree, because the roots are an orbit of a group and the roots of one factor are an orbit of a normal subgroup.
+   - *Leads to* [What remains of the symmetry when the base grows?](fields.md#symmetric-extension): An irreducible polynomial with different roots may fall apart over a larger normal extension. All its irreducible factors there have the same degree, because the roots are an orbit of a group and the roots of one irreducible factor are an orbit of a normal subgroup.
 
 <a id="index"></a>
 
 ### What does the index of a subgroup control?
 
-How far $H$ can be from normal, and how far apart two subgroups can lie. The index is the number of points on which $G$ acts, so a small index leaves the group little room: at index two there is no room at all, at the smallest prime that divides a finite $|G|$ still none, and at index $n$ a normal subgroup must exist whose index divides $n!$.
+How far $H$ can be from normal, and how far apart two subgroups can lie. The index is the number of points on which $G$ acts, so a small index leaves the group little room: at index two there is no room at all, at the smallest prime that divides a finite $|G|$ still none, and at finite index $n$ the subgroup $H$ contains a subgroup that is normal in $G$ and whose index in $G$ divides $n!$.
 
 *What belongs here.* A reading belongs if it draws a conclusion from the number $[G:H]$ alone, or from two such numbers. Why the cosets are equal belongs to the fibres, and what the action on them is belongs to coset actions.
 
@@ -504,23 +520,24 @@ How far $H$ can be from normal, and how far apart two subgroups can lie. The ind
    - *Afterwards the reader can* show that a subgroup of index two cuts every other subgroup in half or not at all
    - *Needs* [Why do all the cosets of a subgroup have the same size?](#fibres): Two cosets, left and right.
    - *Helped by* [When do blocks multiply?](#quotient-group): It says what normality is good for.
-   - *Leads to* [What does a linear map do to every volume?](linear.md#determinant): The invertible real matrices of one size, at least $1$, with positive determinant form a subgroup of index two. The matrices in the other coset change the sign of every volume.
-3. **When does a subgroup of small index force a normal one?** **Exists:** `dev.grp.actions.n-factorial.small-index`. 4 atoms.
-   - *Answer:* As soon as $G$ does not embed in $S_n$, for instance when $|G|$ is finite and does not divide $n!$, where $n > 1$ is the index of $H$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of $H$ has an index that is a multiple of $n$ and divides $n!$.
+   - *Leads to* [What does a linear map do to every volume?](linear.md#determinant): The invertible real matrices of one size, at least $1$, with positive determinant form a subgroup of index two. The matrices in the other coset change the sign of every signed volume that is not zero.
+   - *Leads to* [What does a subspace become among the measurements?](linear.md#dual): Every subgroup of index two contains all squares. Divide by the subgroup that they generate. This leaves a vector space over the field with two elements, and the subgroups become its hyperplanes. In dimension $d$ there are $2^d - 1$.
+3. **When does a subgroup of small index force a nontrivial normal one?** **Exists:** `dev.grp.actions.n-factorial.small-index`. 4 atoms.
+   - *Answer:* Let $H$ have the finite index $n > 1$ in $G$. If $G$ does not embed in $S_n$, for instance if $|G|$ is finite and does not divide $n!$, then $H$ contains a nontrivial normal subgroup of $G$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of $H$ has an index that is a multiple of $n$ and divides $n!$.
    - *Opening:* Suppose a group of order $36$ has a subgroup of order $9$. The group moves its four cosets, and four things can be moved in only $24$ ways. What does that force?
    - *Afterwards the reader can* bound the index of the core from above and below
    - *Afterwards the reader can* show that a group of given order is not simple by finding a subgroup of small index
    - *Afterwards the reader can* explain what the theorem leaves open at a given index
    - *Needs* [What does the action on cosets forget?](#coset-actions): The kernel of the action is the core of $H$.
    - *Leads to* [What does a number forbid?](#no-simple-order): With Sylow's theorem supplying the subgroups, whole lists of orders fall.
-   - *Leads to* [Which permutations of the roots are symmetries?](fields.md#symmetric-extension): Let an irreducible polynomial have $n$ different roots. In the group of its symmetries the elements that fix one root form a subgroup of index $n$, and only the identity fixes all roots. So the group lies in $S_n$.
+   - *Leads to* [Which permutations of the roots are symmetries?](fields.md#symmetric-extension): Let an irreducible polynomial have $n$ different roots. Choose one of them. In the group of the symmetries of all roots the elements that fix the chosen root form a subgroup of index $n$, and only the identity fixes all roots. So the group lies in $S_n$.
 4. **Why is a subgroup of smallest prime index normal?** **Exists:** `dev.grp.actions.smallest-prime-index.image-or-orbits`. 4 atoms.
    - *Answer:* Let $p$ be the smallest prime that divides the order of a finite group $G$, and let $H$ have index $p$. Let $H$ act on its $p$ cosets. It fixes one and has $p - 1$ left, and no orbit can have a size between $1$ and $p$, because every orbit size divides $|H|$. So $H$ fixes them all, and that is normality.
    - *Opening:* Index two forces normality, index three does not: look at $S_3$. Yet in a group of order $15$ or $45$ index three does force it. What has changed?
    - *Afterwards the reader can* prove the theorem by the size of an image and again by the sizes of orbits, and say why the smallest prime means the smallest that divides the order of the group
    - *Afterwards the reader can* find the exact step at which each proof fails when a smaller prime divides $|G|$
    - *Afterwards the reader can* use the first proof at an index that is not prime
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): The first proof is that bound with $p$ in place of $n$.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): The first proof is that bound with $p$ in place of $n$.
    - *Needs* [Which maps respect the action?](#coset-actions): The second reads normality from fixed cosets.
    - *Helped by* [Why is a subgroup of index two normal?](#index): The case $p = 2$, seen without any theory.
    - *Leads to* [When does a field have only one place in every larger one?](fields.md#places-for-a-field): An extension of degree two contains, with one root of an irreducible quadratic polynomial, the other root too. This is the case of index two for fields, and with $\sqrt[3]{2}$ one sees that degree three does not suffice.
@@ -529,12 +546,13 @@ How far $H$ can be from normal, and how far apart two subgroups can lie. The ind
    - *Opening:* Take $H = K = \lbrace e, (1\,2) \rbrace$ in $S_3$. The sets $HgK$ cut the six elements into a piece of two and a piece of four. Four does not divide six. What decides how large a piece is?
    - *Afterwards the reader can* compute the size of a double coset from an overlap with a conjugate
    - *Afterwards the reader can* write $|G|$ or $[G:K]$ as a sum over double cosets
-   - *Afterwards the reader can* see a double coset as an orbit in two ways
+   - *Afterwards the reader can* see $HgK$ as an orbit of $H\times K$ in $G$, and as the union of the cosets of $K$ in one orbit of $H$ on $G/K$
    - *Needs* [How many ways can an element of $HK$ be written?](#fibres): The same argument with $g = e$.
    - *Needs* [When do two subgroups give the same action?](#coset-actions): The subgroup that does the counting is an intersection with a conjugate.
    - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): How many double cosets are there? Dividing no longer answers, and an average is one way that does.
    - *Leads to* [How many double cosets do the triangular matrices have?](#flags): For the invertible matrices and the triangular ones, the double cosets are numbered by permutations.
    - *Leads to* [When is elimination a factorisation?](linear.md#elimination): For the invertible upper triangular matrices over a field, each double coset contains exactly one permutation matrix. Elimination with exchanges of rows also writes a matrix with a permutation and two triangular factors. But one factor is lower triangular, and several permutations may serve.
+   - *Leads to* [What is left when both bases are free?](linear.md#rank): Pairs $(P, Q)$ of invertible matrices move matrices by $A \mapsto PAQ^{-1}$, as $(h, k)$ carries $x$ to $hxk^{-1}$. The matrices of each rank form one orbit, and the sizes of the orbits can differ. Modulo $2$, for two rows and columns, $16 = 1 + 9 + 6$.
 
 <a id="fixed-points"></a>
 
@@ -545,42 +563,43 @@ When a remainder separates none from some. A finite set on which a group acts is
 *What belongs here.* A reading belongs if a sum of orbit sizes is read modulo a prime and the remainder says that something exists or how many there are. Counting orbits is another question. The subgroups that the count produces have their own inquiry, on what is seen at one prime.
 
 1. **What does a prime see of a group action?** **Exists:** `dev.grp.actions.fixed-point-congruence.modulo-p`. 6 atoms.
-   - *Answer:* Only the fixed points. The orbits of a group of order $p^n$ have sizes $1, p, p^2, \dots$, so $|X^G| \equiv |X| \pmod p$. Whichever side is known, the other follows modulo $p$. When both are $0$ this alone does not show a fixed point, but if one is known, there are at least $p$.
+   - *Answer:* Only the fixed points. Let a group $G$ of order $p^n$ act on a finite set $X$. The orbits have sizes $1, p, p^2, \dots$, so $|X^G| \equiv |X| \pmod p$. Whichever side is known, the other follows modulo $p$. When both remainders are $0$ this alone does not show a fixed point, but if one is known, there are at least $p$.
    - *Opening:* A group of order $9$ acts on a set of $20$ points. Nothing more is said, and yet at least two of the points do not move.
    - *Afterwards the reader can* write the size of a set as a sum of orbit sizes, and strike out what a prime does not see
    - *Afterwards the reader can* use the congruence in each of its three directions, and say which one a problem calls for
-   - *Afterwards the reader can* find an orbit of size prime to $p$, and so a large stabiliser, when the group is not a $p$-group
+   - *Afterwards the reader can* for any finite group acting on a finite set whose size is prime to $p$, find an orbit of size prime to $p$, and conclude that the order of its stabilisers is divisible by the full power of $p$ in the order of the group
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit divides the order of the group.
    - *Leads to* [Why is there a subgroup of the full power of $p$?](#sylow): The orbit of size prime to $p$ is the key step in a proof that Sylow subgroups exist.
 2. **How does turning a word round prove Cauchy's theorem?** **Exists:** `dev.grp.actions.cauchy.rotating-tuples`. 4 atoms.
-   - *Answer:* Let $G$ be finite and let the prime $p$ divide $|G|$. Write $p$ elements in a ring so that their product is $e$. The ring may be turned, and it stays such a ring. The fixed rings are the constant ones, which are the solutions of $x^p = e$. Their number is a multiple of $p$. One of them is $e$ itself, so there are others.
+   - *Answer:* Let $G$ be finite and let the prime $p$ divide $|G|$. Write $p$ elements in a ring with numbered places so that their product is $e$. Rings that differ by a turn count as different. There are $|G|^{p-1}$ of them, since the last element is forced by the others. If the first element is moved to the end, the product is conjugated, so it stays $e$. The fixed rings are the constant ones, which are the solutions of $x^p = e$. Their number is a multiple of $p$. One of them is $e$ itself, so there are others.
    - *Opening:* In a group of even order pair each element with its inverse. The identity is its own partner, so some other element is too, and it has order two. What replaces the pairing for the prime three?
    - *Afterwards the reader can* build the set and the group for which the fixed points are the elements sought
    - *Afterwards the reader can* prove Cauchy's theorem, and count the elements of order $p$ modulo $p$
    - *Afterwards the reader can* say what a ring of composite length still shows, and why it does not give an element of exactly that order, as four does not in $V_4$
    - *Needs* [What does a prime see of a group action?](#fixed-points): The count of fixed rings.
-   - *Leads to* [In how many ways can one choose?](combinatorics.md#counting-means): How many rings are there? The first $p - 1$ elements are free, and the last one is forced. There one learns to count words by asking which letters are free.
+   - *Leads to* [In how many ways can one choose?](combinatorics.md#counting-means): How many rings with numbered places are there? The first $p - 1$ elements are free, and the last one is forced. There one learns to count words by asking which letters are free.
 3. **What does a group learn by conjugating itself?** **Exists:** `dev.grp.actions.class-equation.conjugating-itself`. 7 atoms.
-   - *Answer:* Its order is the size of its centre plus a sum of indices. The sizes alone can rule out normal subgroups, but a divisor of the order that is such a sum, with the identity counted in, need not be the order of a normal subgroup. In a nontrivial group of prime power order they force a centre with at least $p$ elements.
+   - *Answer:* Its order is the size of its centre plus a sum of indices. The sizes alone can rule out normal subgroups, but a divisor of the order that is such a sum, with the identity counted in, need not be the order of a normal subgroup. In $S_3\times C_2$ the classes have the sizes $1,1,2,2,3,3$, and $4=1+3$ divides $12$, but there is no normal subgroup of order $4$. Its image in $S_3$ would be normal of order $2$ or $4$. In a nontrivial group of prime power order they force a centre with at least $p$ elements.
    - *Opening:* The class equation of $A_4$ is $12 = 1 + 3 + 4 + 4$. Could $A_4$ have a subgroup of order six? It would have index two, so it would be normal, so it would be a union of classes.
    - *Afterwards the reader can* write the class equation of a small group
-   - *Afterwards the reader can* use class sizes to list the only orders that normal subgroups can have
+   - *Afterwards the reader can* use class sizes to list the orders that remain possible for normal subgroups
    - *Afterwards the reader can* prove that a nontrivial finite $p$-group has a nontrivial centre, and that every nontrivial normal subgroup meets it in more than the identity
    - *Needs* [What does a prime see of a group action?](#fixed-points): The class equation is the orbit equation, and the centre is the set of fixed points.
    - *Needs* [Why is a subgroup of index two normal?](#index): A subgroup of index two is normal.
    - *Needs* [How do the cosets form a group?](#quotient-group): The chain of central steps is built by dividing by the centre.
    - *Needs* [When may an argument pass from the quotient to the group?](#quotient-group): A group that is cyclic modulo a central subgroup is abelian. This settles order $p^2$.
-   - *Leads to* [How many commutators can one nest before nothing is left?](#nilpotent): Divide by the centre and begin again. The group is climbed in central steps.
+   - *Leads to* [How many commutators can one nest before nothing is left?](#nilpotent): Divide a finite $p$-group by its centre and begin again with the quotient, until the quotient is trivial. So the group is climbed in central steps. If each time one divides only by a central subgroup of order $p$, every step has order $p$.
    - *Leads to* [Can there be finite quaternions?](fields.md#finite-fields): In a finite ring with $1 \neq 0$ in which every element but $0$ has an inverse, the nonzero elements form a group. Its class equation, with an argument about divisors, proves that the multiplication is commutative.
 4. **What do rings of beads know about prime numbers?** *(tangent)* **Exists:** `dev.grp.actions.lucas-congruence.rings-of-beads`. 4 atoms.
-   - *Answer:* Fermat's congruence, Lucas's congruence and more. Turn a ring of $p$ beads, or the columns of an array with $p$ rows, and the arrangements that do not change are few and easily counted. For Lucas's congruence in full one leaves a few further places unturned.
-   - *Opening:* Make all rings of five beads in three colours. Of the $243$ words, three have one colour only. The other $240$ fall into groups of five.
+   - *Answer:* Fermat's congruence, Lucas's congruence and more. Number the places of a ring of $p$ beads and count the words before turned ones are put together. Turn such a ring, or the columns of an array with $p$ rows, and the arrangements that do not change are few and easily counted. For Lucas's congruence in full take $pa+r$ places with $0\le r<p$ and leave $r$ of them unturned. A choice of $pb+s$ places with $0\le s<p$ that does not change consists of $b$ whole columns and $s$ of the $r$ places. So modulo $p$ the number is $\binom ab\binom rs$, and one goes on with $a$ and $b$.
+   - *Opening:* Put beads of three colours on five numbered places of a ring, in every way. Of the $243$ words, three have one colour only. The other $240$ fall into groups of five.
    - *Afterwards the reader can* prove $a^p \equiv a$ by turning words
    - *Afterwards the reader can* reduce a binomial coefficient modulo a prime, one digit at a time
    - *Afterwards the reader can* recognise a congruence modulo $p$ as a count of what does not move
    - *Needs* [What does a prime see of a group action?](#fixed-points): Each congruence is this one, with a set chosen.
    - *Helped by* [How does turning a word round prove Cauchy's theorem?](#fixed-points): Rings are turned there for the first time.
    - *Leads to* [Why does $p^2$ divide the numerator of $1+\frac12+\cdots+\frac1{p-1}$ for a prime $p\ge5$?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
+   - *Leads to* [When is the power of a sum the sum of the powers?](rings.md#first-rings): The congruence $\binom{pa}{pb} \equiv \binom ab$ has a second proof. Modulo $p$ one has $(1 + X)^{pa} = (1 + X^p)^a$. Compare the coefficients of $X^{pb}$. The factors $1 + X^p$ play the part of the columns.
 
 ## What may be set equal to one
 
@@ -639,8 +658,9 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Afterwards the reader can* prove that $G/Z(G)$ is never cyclic unless it is trivial, and use it to bound the centre
    - *Afterwards the reader can* find an element of order $k$ in a coset of order $k$, when $N$ is finite and $k$ is prime to $|N|$
    - *Needs* [How do the cosets form a group?](#quotient-group): The order of a coset is used throughout.
-   - *Leads to* [What does a section fail by?](#cocycle): What $N$ and $G/N$ leave open is measured there.
+   - *Leads to* [What does a section fail by?](#cocycle): $N$ and $G/N$ do not determine $G$. It also matters how $G$ acts on $N$ by conjugation. If $N$ is abelian and this action is given, one can measure how far a choice of representatives is from respecting products.
    - *Leads to* [How much must two subspaces share?](linear.md#dimension): A subspace and its quotient determine the space up to isomorphism, since only the dimensions count. Here two groups of order $2$ and $4$ do not even tell whether the whole is abelian.
+   - *Leads to* [When does the middle fall apart into the two ends?](algebra.md#sequences): Modulo $12$ the coset $\lbrace 1, 5, 9 \rbrace$ contains $9$, which has order $4$. Its multiples $0, 9, 6, 3$ are one member of each coset, chosen so that sums go to sums. There such a choice takes the whole group apart.
 6. **What do centralisers and normalisers hold?** **Exists:** `dev.grp.cosets.normaliser-universal-property.best-answer`. 7 atoms.
    - *Answer:* The centraliser of $H$ is what $H$ does not notice, the normaliser is the largest subgroup in which $H$ is normal. The first is normal in the second, and the quotient acts on $H$ faithfully.
    - *Opening:* A subgroup $H$ is not normal in $G$. How much of $G$ must be given up before it is? There is one best answer, and it contains every other.
@@ -653,6 +673,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Helped by* [How is normality tested without testing everything?](#quotient-group): Tests on generators.
    - *Leads to* [How does one recognise a direct product from inside?](#direct): Two normal subgroups that meet trivially and fill the group make it a product.
    - *Leads to* [Do the subgroups find every field in between?](fields.md#galois): In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.
+   - *Leads to* [What happens if one asks for everything that fits, and then asks back?](algebra.md#two-orders): Take the centraliser of $H$, then the centraliser of that, and then once more. The third subgroup is the first one again. This needs nothing about groups. Take any table that says which rows fit which columns. Go from some rows to all columns that fit them, back to all rows that fit these, and once more to the columns. The third answer is the first. That two elements commute is symmetric, so here both directions are the same.
 
 <a id="homs"></a>
 
@@ -802,7 +823,7 @@ They are the ways of renaming its elements that respect all products. A group ma
    - *Needs* [Where do the other symmetries come from?](#aut): The pentagon with its $20$ symmetries, as permutations of the corners.
    - *Needs* [What do centralisers and normalisers hold?](#quotient-group): Two normal subgroups that have only the identity in common commute with each other.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): The group $A_5$ has only the two obvious normal subgroups.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): What a simple group is.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): What a simple group is.
    - *Helped by* [What can be made of a single permutation if one may rename the points?](#alternating): All alternating groups from five points on are simple, so the last theorem applies to each of them.
    - *Leads to* [What if no two elements can be told apart?](#aut): In these groups conjugation is almost everything. In the next ones it is nothing, and all elements except the identity are alike.
    - *Leads to* [How do six points give six other points?](#outer-six): The group of symmetries of $A_6$ is complete, by the theorem of this page. The group $S_6$ is not, so there must be more symmetries of $A_6$ than permutations of six points.
@@ -855,7 +876,7 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Afterwards the reader can* recognise a direct product from conditions on two subgroups
    - *Afterwards the reader can* prove that normal subgroups with trivial intersection commute
    - *Afterwards the reader can* turn a retraction onto a normal subgroup into a second factor
-   - *Afterwards the reader can* show that a given group has no such factorisation
+   - *Afterwards the reader can* show that a given group is not the product of two nontrivial direct factors
    - *Needs* [When do blocks multiply?](#quotient-group): Both subgroups must be normal.
    - *Needs* [How large is a product of two subgroups?](#fibres): Uniqueness of $hk$ is the case of trivial intersection.
    - *Needs* [Which subgroups are kernels?](#homs): A retraction is a homomorphism, and its kernel is the second factor.
@@ -871,12 +892,13 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Leads to* [What changes when there are infinitely many factors?](#direct): With infinitely many factors, receiving and sending part ways.
    - *Leads to* [What may one choose freely?](#free): Some groups send maps with no condition at all.
 3. **What changes when there are infinitely many factors?** *(tangent)* **Exists:** `dev.grp.products.homs-from-sum-commuting-images.switches`. 2 atoms.
-   - *Answer:* The product still receives families of maps, but what a homomorphism does on the single factors no longer determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates different from the identity. Every family of homomorphisms from the factors whose images commute in pairs extends to the sum, in exactly one way.
+   - *Answer:* The product still receives families of maps, but if infinitely many of them are nontrivial, what a homomorphism does on the single factors no longer determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates different from the identity. Every family of homomorphisms from the factors whose images commute in pairs extends to the sum, in exactly one way.
    - *Opening:* Take infinitely many switches in a row, all of them off. You may flip as many as you like, one after the other, but you must stop at some time. Which states of the row can you reach?
-   - *Afterwards the reader can* tell the sum from the product, and say which one a universal property describes
-   - *Afterwards the reader can* find a homomorphism out of an infinite product that is trivial on every factor but not on the product
+   - *Afterwards the reader can* tell the sum from the product, and say which families of homomorphisms into the factors or out of them each of the two turns into one homomorphism
+   - *Afterwards the reader can* find a homomorphism out of a product of infinitely many nontrivial groups that is trivial on every factor but not on the product
    - *Needs* [What does a product receive, and what does it send?](#direct): The case of two factors.
    - *Leads to* [What may a linear map do on a basis?](linear.md#basis): A space with an infinite basis is a sum in this sense, and a linear map may be prescribed on the basis. All infinite sequences together form a product, and the unit vectors are not a basis of it.
+   - *Leads to* [How many coordinates may an open set restrict?](topology.md#gluing-spaces): A homomorphism out of the infinite product may be trivial on every factor and still not be trivial. If it is continuous, and limits are unique in its target, this cannot happen. In the topology of the product every sequence is the limit of its beginnings, continued with the identity, and these lie in the direct sum. If the factors cannot be listed in a sequence, one takes finite sets of places instead of beginnings.
    - *For the writer:* The two refutations say different things. One has images that do not commute. The other divides the product of infinitely many $C_2$ by the sum: every factor dies, and the state with all switches on does not.
 4. **When is a product of cyclic groups cyclic?** **Exists:** `dev.grp.products.crt.two-wheels`. 5 atoms.
    - *Answer:* For finitely many finite cyclic groups, when no two of the orders have a common factor. In $C_m \times C_n$ the element $(1,1)$ has order $\operatorname{lcm}(m,n)$, which is $mn$ just when $m$ and $n$ are coprime. So a finite cyclic group is the product of its parts at each prime, and these parts cannot be split further.
@@ -893,11 +915,11 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Afterwards the reader can* list and count the subgroups of a small product
    - *Afterwards the reader can* find the two sections and the isomorphism that belong to a given subgroup
    - *Afterwards the reader can* build groups by gluing along a common quotient
-   - *Needs* [What does dividing out the kernel leave?](#homs): Each projection of the subgroup is divided by its kernel.
+   - *Needs* [What does dividing out the kernel leave?](#homs): The projection of the subgroup $L$ onto its first coordinates, $A$, has the kernel $1\times B_0$, and the one onto its second coordinates, $B$, has the kernel $A_0\times1$. The quotients that match are $A/A_0$ and $B/B_0$.
    - *Needs* [How does one recognise a direct product from inside?](#direct): The factors as normal subgroups.
    - *Leads to* [What remains of the symmetry when the base grows?](fields.md#symmetric-extension): Two Galois extensions with a common part give an example. The symmetries of both together are the pairs that agree on the common part.
 6. **What are the symmetries of a product?** **Exists:** `dev.grp.products.aut-of-product-factorwise.more-than-pairs`. 5 atoms.
-   - *Answer:* At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into the centre of the other, or when factors are isomorphic and can be exchanged. There are no more exactly when every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
+   - *Answer:* At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into the centre of the other, or when the factors are nontrivial and isomorphic, so that they can be exchanged. There are no more exactly when every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
    - *Opening:* A group with two elements has no symmetry but the identity. The product of two such groups has six.
    - *Afterwards the reader can* decide when the automorphism group of a product is the product of automorphism groups
    - *Afterwards the reader can* write an automorphism of a product of abelian groups as a matrix, and count them in small cases
@@ -935,16 +957,16 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Afterwards the reader can* find the complements of a normal subgroup in a small group, or show that there is none
    - *Afterwards the reader can* use the orders to check one condition fewer
    - *Afterwards the reader can* compute with elements written as $nh$
-   - *Needs* [What does the diamond of subgroups say?](#homs): It identifies $H$ with $HN/N$.
-   - *Helped by* [What does one gain by choosing a point in every coset?](#fibres): Most sets of representatives are no subgroups.
+   - *Needs* [What does the diamond of subgroups say?](#homs): It identifies $H/(H \cap N)$ with $HN/N$, and so $H$ itself with $HN/N$ if $H \cap N$ has only the identity.
+   - *Helped by* [What does one gain by choosing a point in every coset?](#fibres): A set of representatives of the cosets need not be a subgroup. A complement is one that is.
 2. **What makes a section a homomorphism?** **Exists:** `dev.grp.products.complement.homomorphic-section`. 2 atoms.
    - *Answer:* Its image must be a subgroup. Complements of $N$ are the same as homomorphisms $s \colon G/N \to G$ that choose an element in each coset. If there is one, every element of the quotient has a representative of the same order.
    - *Opening:* The sign sends odd permutations to $-1$. Choose the identity for $1$ and a transposition for $-1$, and multiplication is respected. Now send the integers to their remainders modulo two, and try to choose an odd number that added to itself gives $0$.
    - *Afterwards the reader can* pass between complements and homomorphic sections
    - *Afterwards the reader can* rule out a complement by comparing orders of elements
-   - *Needs* [What is a complement?](#complements): The image of the section is one.
+   - *Needs* [What is a complement?](#complements): The image of a section that is a homomorphism is a complement. Is it enough that the image is a subgroup?
    - *Leads to* [What does a section fail by?](#cocycle): A section that is not a homomorphism fails by something definite.
-   - *Leads to* [When can one map be computed from another?](linear.md#rank): For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, since the values of $R$ on a basis may be chosen freely. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.
+   - *Leads to* [When can one map be computed from another?](linear.md#rank): For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, for one can choose, for each vector $b$ of a basis of the target, a vector $R(b)$ with $T(R(b)) = b$, and extend linearly. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.
 3. **What does the twist of a semidirect product do?** **Exists:** `dev.grp.products.semidirect.conjugation-twist`. 7 atoms.
    - *Answer:* It records how $H$ conjugates $N$: $(n,h)(n',h') = (n\,\varphi_h(n'),\,hh')$. Any homomorphism $\varphi \colon H \to \operatorname{Aut}(N)$ will do, and gives a group in which $N$ is normal and $H$ is a complement. The product is direct as a decomposition exactly when $\varphi$ is trivial.
    - *Opening:* Turn a pentagon and then reflect it, or reflect first and turn the other way. The reflection has reached past the rotation and inverted it.
@@ -965,7 +987,8 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [What makes a section a homomorphism?](#complements): Each $d$ corrects one section into another.
    - *Helped by* [How many conjugates has a subgroup or an element?](#orbit-counting): The number of conjugates is an index.
    - *Leads to* [When can the error be chosen away?](#cocycle): The same measure, taken of sections that are not homomorphisms.
-   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added, but no complement is zero, just as no point of a plane is.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added. If there is a complement, one can choose one and give it the difference zero, just as one chooses an origin in a plane. No complement is zero before the choice.
+   - *Leads to* [When does the middle fall apart into the two ends?](algebra.md#sequences): If the elements of $H$ and $N$ commute, a crossed homomorphism is just a homomorphism $H \to N$. For abelian groups this is the theorem on ways back from a quotient: any two differ by a homomorphism into the subgroup, and every such homomorphism occurs.
 5. **How does one show that a normal subgroup has no complement?** **Exists:** `dev.grp.products.complements.no-copy-inside`. 2 atoms.
    - *Answer:* By a subgroup that cannot be avoided, for instance. In $Q_8$ every nontrivial subgroup contains $-1$, so only the trivial subgroup and the whole group have complements. The cause can also be subtler, and then the order of an element or a count reveals it. A subgroup isomorphic to $G/N$ proves nothing by itself.
    - *Opening:* The group $Q_8$ has a quotient of order two and also a subgroup of order two. But that subgroup is $\{1,-1\}$, and it lies inside every subgroup that it would have to avoid.
@@ -997,6 +1020,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Classes and their sizes.
    - *Needs* [How many groups have order $pq$?](#small-groups): Every non-abelian group of order $pq$ is a group of affine maps, so its class equation is known.
    - *Leads to* [What can be measured without a ruler?](geometry.md#affine): With every multiplier except $0$ allowed, the maps $x \mapsto cx + k$ are the symmetries of a line without origin. There one asks what they leave alone, and finds the ratio of two shifts.
+   - *Leads to* [Which groups can a figure in the plane have?](geometry.md#plane-motions): Read $x \mapsto cx + k$ with complex numbers and $|c| = 1$. If $c \neq 1$, one point stays, the map is a turn about it, and shifts carry this centre anywhere. If $c = 1$, it is a shift. Same proof.
 8. **For which $n$ does the stabiliser of a point in $S_n$ have a normal complement?** *(tangent)* **Exists:** `dev.grp.products.point-stabiliser-normal-complement.which-n`. 2 atoms.
    - *Answer:* For $n \le 4$ only. A normal complement would have $n$ elements, one for each place to which the point can go. For $n = 4$ the Klein group does this. From $n = 5$ on, the stabiliser would act on the complement by automorphisms and still permute its elements other than the identity as it likes. But an automorphism that fixes $a$ and $b$ must fix $ab$.
    - *Opening:* In $S_4$ exactly one of the identity and the three double transpositions takes $4$ to each chosen place. Four elements replace the twenty-four as far as one point is concerned.
@@ -1713,10 +1737,10 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
    - *Needs* [Which subgroups does a quotient have?](#homs): The proof by induction brings a subgroup back from a quotient.
    - *Leads to* [What does a binomial coefficient know about primes?](numbers.md#primes-first): For a prime $p$ the number $\binom{p^nm}{p^n}$ leaves the same remainder as $m$ on division by $p$. A theorem of Kummer says how often $p$ divides $\binom{a+b}{a}$. It is the number of carries when $a$ and $b$ are added in base $p$.
 2. **Why are they all conjugate?** **Exists:** `dev.grp.sylow.conjugacy.conjugate-and-counted`. 5 atoms.
-   - *Answer:* Let a $p$-subgroup $T$ act on the cosets of $S$. Their number is prime to $p$, so $T$ fixes a coset $gS$, which says that $T \le gSg^{-1}$. If $S$ acts on the Sylow subgroups themselves, it fixes only itself, and their number is $1$ modulo $p$.
+   - *Answer:* Let a $p$-subgroup $T$ act on the cosets of $S$. Their number is prime to $p$, so $T$ fixes a coset $gS$, which says that $T \le gSg^{-1}$. If $S$ acts by conjugation on the Sylow $p$-subgroups themselves, for the same prime $p$, it fixes only itself, and their number is $1$ modulo $p$.
    - *Opening:* A group of order $24$ has one or three subgroups of order $8$, and one or four of order $3$. No other number can occur.
    - *Afterwards the reader can* place any $p$-subgroup inside a conjugate of $S$
-   - *Afterwards the reader can* list the possible numbers of Sylow subgroups from the order
+   - *Afterwards the reader can* list the numbers of Sylow subgroups that the two tests on the order allow, by divisibility and by the remainder modulo $p$
    - *Afterwards the reader can* use that a Sylow subgroup is normal exactly when it is the only one
    - *Needs* [Why is there a subgroup of the full power of $p$?](#sylow): There is an $S$ to act on.
    - *Needs* [What does a prime see of a group action?](#fixed-points): A fixed coset is found by counting modulo $p$.
@@ -1735,6 +1759,7 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
    - *Needs* [What do centralisers and normalisers hold?](#quotient-group): What a normaliser is.
    - *Leads to* [What do the orders of elements say about a finite group?](#nilpotent): All Sylow subgroups normal is the same as every proper subgroup having a larger normaliser.
    - *Leads to* [Which groups can a figure in the plane have?](geometry.md#plane-motions): The same step proves that every motion of the plane is a shift after a motion that fixes a chosen point. The shifts alone already carry any point to any other, as $N$ does with its Sylow subgroups.
+   - *Leads to* [What does the procedure of Gram and Schmidt give?](linear.md#nearest): The step back inside the subgroup also works for matrices. Gram and Schmidt show that rotations and reflections alone can carry the standard chain of subspaces to every other. So every invertible real matrix is an orthogonal matrix times an upper triangular one.
 4. **What happens to Sylow subgroups in subgroups and quotients?** **Exists:** `dev.grp.sylow.sylow-of-subgroup.cut-and-divide`. 7 atoms.
    - *Answer:* In a quotient the image of $S$ is a Sylow subgroup, and in a normal subgroup so is the intersection with $S$. In an arbitrary subgroup the intersection may be too small, but some conjugate of $S$ meets it as it should.
    - *Opening:* In $S_4$ let $S$ have order eight. Cut it with $A_4$, and the four elements left are Sylow in $A_4$. Cut it with the group generated by a transposition, and sometimes only the identity is left.
@@ -1763,7 +1788,7 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
    - *Afterwards the reader can* prove Wilson's theorem by counting Sylow subgroups
    - *Afterwards the reader can* count those of $GL_n(\mathbb{F}_q)$ by flags, and those of $S_p$ by dividing the number of $p$-cycles by $p - 1$
    - *Needs* [Why are they all conjugate?](#sylow): One found is all found.
-   - *Needs* [What does a prime see of a group action?](#fixed-points): A fixed vector exists.
+   - *Needs* [What does a prime see of a group action?](#fixed-points): On a vector space other than $\{0\}$ over the finite field the number of fixed vectors is a multiple of $p$. Since $0$ is fixed, some other vector is too.
    - *Helped by* [What does the twist of a semidirect product do?](#complements): Circles of circles are repeated semidirect products.
    - *Leads to* [How many double cosets do the triangular matrices have?](#flags): Compare two flags.
    - *Leads to* [When does a plane made only of points and lines have coordinates?](geometry.md#projective): For matrices of size three over $\mathbb{F}_q$ a flag is a point of a projective plane together with a line through it. The number of these pairs is the number of Sylow subgroups for the prime that divides $q$.
@@ -1922,7 +1947,7 @@ Because one even permutation, used again under other names, gives all of them. I
    - *Needs* [Which few permutations give all of them?](#cycles): The cycles of length three generate the even permutations.
    - *Needs* [When are two permutations conjugate?](#cycles): A conjugate is the same permutation with renamed points.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A normal subgroup is a union of classes, and $A_5$ as an example.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): What a simple group is.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): What a simple group is.
    - *Leads to* [When can a cycle be turned round by an even renaming?](#alternating): Here all renamings had to be even, and two spare points made this possible. What happens without spare points?
    - *Leads to* [What can one note about a permutation if the notes are to be multiplied?](#alternating): A normal subgroup is what one forgets of a group. Now one knows how little there is to choose.
    - *Leads to* [What do the roots do when a coefficient goes round a loop?](fields.md#radicals): With five points one can write each cycle of three points as a commutator of two others, and so on without end. No formula with roots can follow this.
@@ -1963,7 +1988,7 @@ Because one even permutation, used again under other names, gives all of them. I
    - *Afterwards the reader can* exclude small indices with the kernel of an action
    - *Needs* [What can one note about a permutation if the notes are to be multiplied?](#alternating): The kernel of a homomorphism from $S_n$ is one of three subgroups for $n\ge5$.
    - *Needs* [Is every transitive action an action on cosets?](#coset-actions): A subgroup of index $m$ gives an action on $m$ things.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A subgroup of small index contains a normal subgroup that is not small. The page also shows that $S_5$ has no subgroup of index three.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A subgroup of small index contains a normal subgroup that is not small. The page also shows that $S_5$ has no subgroup of index three.
    - *Leads to* [What becomes of even and odd when there are infinitely many points?](#alternating): With more unknowns the sign stays the only short note. Does it stay when their number has no end?
    - *Leads to* [Why does the fifth degree fail?](fields.md#radicals): A helping equation whose roots are the values of a formula in the five roots has degree $1$, $2$ or at least $5$. If one first solves the equation of degree two, only even permutations are left, and among them the number of values is $1$ or at least $5$. So the way that works for degree four stops here.
    - *Leads to* [When is an automorphism conjugation by a permutation?](#outer-six): Six pentagons with their pentagrams are permuted by the permutations of five points. How do five points give six things?
@@ -2347,7 +2372,7 @@ How one shows that nothing is hidden, and which small orders allow it.
 
 ### How many groups have a given number of elements?
 
-It depends on the prime factors, and hardly at all on the size. For the orders with few prime factors that are treated here a normal Sylow subgroup is found by counting. It has a complement, and one lists the actions of the complement up to renaming. Where a normal subgroup has no complement this recipe stops, already for $C_4$, and powers of a prime resist.
+It depends on the prime factors, and hardly at all on the size. For the orders $pq$ and $p^2q$, with different primes $p$ and $q$, a normal Sylow subgroup is found by counting. A Sylow subgroup for the other prime is a complement, and one lists the actions of the complement up to renaming. A normal subgroup need not have a complement in general, as the subgroup of order two in $C_4$ shows. So this recipe does not reach the powers of a prime, and they resist.
 
 *What belongs here.* A reading belongs if it lists all groups of certain orders, or proves that a list has no repetitions. Proving only that an order admits no simple group is the next inquiry.
 
@@ -2356,11 +2381,12 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Opening:* There is one group of order $15$, and there are two of order $21$. Both numbers are products of two odd primes. Where does the difference come from?
    - *Afterwards the reader can* find the number of groups of order $pq$ by looking at $q-1$
    - *Afterwards the reader can* write the non-abelian one as affine maps, and by generators and relations, with a proof that the relations leave $pq$ elements and no fewer
-   - *Afterwards the reader can* explain why different $t$ do not give different groups
+   - *Afterwards the reader can* explain why all solutions $t \ne 1$ give isomorphic groups, and why $t = 1$ gives another one
    - *Needs* [Why are they all conjugate?](#sylow): The subgroup of order $q$ is the only one.
    - *Needs* [What does the twist of a semidirect product do?](#complements): The action turns numbers $t$ into groups.
    - *Helped by* [When do two twists give the same group?](#complements): The renaming of the generator is the simplest case of the criterion.
    - *Leads to* [When does a power return to 1?](numbers.md#division): The solutions of $t^p = 1$ modulo a prime decide here. There one sees when powers of a remainder return to $1$.
+   - *Leads to* [How does one show that an equation does not follow?](algebra.md#laws): One example in which the rules hold showed that the rules cannot make two of the $pq$ products equal. There you see that this is the only way it can go. If something does not follow from given laws, some example shows it.
 2. **What are the groups of order $p^2q$?** **Exists:** `dev.grp.classification.order-p-squared-q.two-runs`. 4 atoms.
    - *Answer:* For different primes $p$ and $q$ one of the two Sylow subgroups is normal and the other is a complement. So every such group is a semidirect product, and there are two runs: the normal subgroup has order $p^2$, or it has order $q$. In each run one counts the actions up to renaming. The two groups in which nothing acts turn up in both runs and are counted once.
    - *Opening:* Suppose a group of order twelve has four subgroups of order three. They contain eight elements of order three. The four elements left over can make only one subgroup of order four.
@@ -2383,7 +2409,8 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Needs* [Why are the units modulo a prime cyclic?](#cyclic): The automorphisms of $C_\ell$ form a cyclic group, and four divides its order or not.
    - *Needs* [When is a product of cyclic groups cyclic?](#direct): When a product of cyclic groups is cyclic.
    - *Leads to* [When is there a basis of eigenvectors?](linear.md#invariant): An element of order two acts on $C_3 \times C_3$ as an operator $T$ with $T^2 = 1$ over the field with three elements. It has a basis of eigenvectors, with eigenvalues $1$ or $-1$. The three possible pairs give three of the five groups of order $18$.
-   - *For the writer:* Two of the groups of order $18$ have nine involutions. Only $D_9$ has an element of order nine.
+   - *Leads to* [How many numbers have the square one?](rings.md#first-rings): An automorphism $\beta$ with $\beta^2 = 1$ is a square root of one. It splits $P$ into a fixed and an inverted part because one can halve in $P$. There every square root of one becomes, by halving, an element equal to its own square.
+   - *For the writer:* Two of the groups of order $18$ have nine involutions. Of these two only $D_9$ has an element of order nine.
 4. **What are the groups of order up to fifteen?** **Exists:** `dev.grp.classification.up-to-fifteen.twenty-eight-groups`. 6 atoms.
    - *Answer:* There are $28$ of them. Order by order one asks for a large cyclic or normal subgroup and for its complement. Orders $8$ and $12$, with five groups each, need the most care, and $Q_8$ and the dicyclic group of order twelve are the two surprises. With order $8$ worked out first, the rest fits into one table.
    - *Opening:* Before order six every group is commutative. How many groups that you have not met appear before order sixteen?
@@ -2438,10 +2465,11 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Afterwards the reader can* prove that no non-abelian simple group has fewer than sixty elements
    - *Afterwards the reader can* run four tests in a fixed order (prime power, twice an odd number, a forced Sylow subgroup, the factorial) and find the orders up to two hundred that pass them, $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$
    - *Needs* [Why are they all conjugate?](#sylow): The possible numbers.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A subgroup of index $k$ puts a simple group into $S_k$.
-   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A group of prime power order has a centre, so it is simple only if its order is prime.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A proper subgroup of finite index $k$ puts a simple group into $S_k$.
+   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A nontrivial group of prime power order has a nontrivial centre, so it is simple only if its order is prime.
    - *Helped by* [What are the groups of order $p^2q$?](#small-groups): The first orders in which elements are counted.
    - *Leads to* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): A simple group of order $30$ would need $44$ elements of orders $3$ and $5$, and there is no room. There you find the simplest such count. With more objects than boxes, some box holds at least two, because one box is at least average.
+   - *Leads to* [What do ordinary integers know about a larger number?](numbers.md#whole-numbers): The sign of the permutation $x \mapsto tx$ is the determinant of its matrix. For numbers in a number field the determinant of $x \mapsto \alpha x$ is the norm, and it tells which whole numbers have a whole inverse.
    - *For the writer:* At $30$ assume that the group is simple and count: $6 \cdot 4 + 10 \cdot 2$ is more than $29$. The stronger statement on order $30$ is not needed. At $4095$ say why the subgroup of order $13$ in the normaliser of a Sylow $7$-subgroup is normal there, so that one normaliser lies in the other.
 2. **Why is there only one simple group of order sixty?** **Exists:** `dev.grp.sylow.order-sixty.only-one-simple-group`. 4 atoms.
    - *Answer:* It must act on five things. The order alone allows $1$, $3$, $5$ or $15$ Sylow $2$-subgroups. Simplicity excludes one, and since the group acts faithfully on them, also three. If there are five, the normaliser of one has index five. If there are fifteen, two of them share an involution, and the normaliser of what they share has index five. The action on the five cosets is an isomorphism to $A_5$, and only then does one see that fifteen never occurs.
@@ -2450,7 +2478,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Afterwards the reader can* construct the subgroup of index five in both cases
    - *Afterwards the reader can* settle the open Sylow number once the group is known
    - *Needs* [What does a number forbid?](#no-simple-order): The tests narrow the numbers down.
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): There is no subgroup of index two, three or four.
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): There is no subgroup of index two, three or four.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Groups of order four are abelian, and sums of class sizes show that $A_5$ is simple.
    - *Leads to* [Which numbers of elements allow only solvable groups?](#solvable): No non-abelian simple group has fewer than sixty elements, so all smaller groups are solvable.
    - *Leads to* [Which regular solids are there, and why no others?](geometry.md#plane-motions): The sixty rotations of the icosahedron form a simple group, so by this page they permute five things. Its fifteen axes of half turns fall into five triples at right angles, and these are the five. There you meet the solid.
@@ -2464,9 +2492,10 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [What is the largest group that obeys given relations?](#presentations): A homomorphism is a choice of elements that obey the relations.
    - *Helped by* [What do the Sylow subgroups of matrices and of permutations belong to?](#sylow): The $21$ pairs of a point and a line through it correspond to their stabilisers, the Sylow $2$-subgroups.
    - *Leads to* [When does a plane made only of points and lines have coordinates?](geometry.md#projective): The matrices in $GL_3(\mathbb{F}_2)$ are the symmetries of the smallest projective plane, which has seven points and seven lines.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): Let $g$ be a two by two matrix over a field that is not a multiple of $I$. Only the matrices $\alpha I + \beta g$ commute with $g$, because $v$ and $gv$ form a basis for some vector $v$. The same proof works in every dimension. If $v, gv, g^2v, \dots$ span the space, only polynomials in $g$ commute with $g$.
    - *For the writer:* Define both actions, on the line and on the plane. The three matrices obey the relations, but this alone does not make them a presentation. Show that they generate, by transvections, and that the group with these relations has at most $21 + 7 \cdot 21 = 168$ elements. Only then map out. The map is not trivial because the image of the first generator moves a vector. The trace is known only up to sign, and trace $2$ holds for the identity and for two classes more, because $-1$ is not a square modulo seven.
 4. **How is a simple group of order $168$ pinned down?** **Exists:** `dev.grp.small-simple.one-six-eight.eight-points`. 2 atoms.
-   - *Answer:* By its eight Sylow $7$-subgroups. The group acts on them faithfully, and one of them with its normaliser gives coordinates: the eight points become the projective line over $\mathbb{F}_7$. One more element, which exchanges two points, generates the group with that normaliser, and so the group is $PSL_2(\mathbb{F}_7)$.
+   - *Answer:* By its eight Sylow $7$-subgroups. The group acts on them faithfully, and one of them with its normaliser gives coordinates: the eight points become the projective line over $\mathbb{F}_7$. One more element, $z\mapsto-1/z$, which exchanges $0$ and $\infty$ and the other six points in pairs, generates the group with that normaliser, and so the group is $PSL_2(\mathbb{F}_7)$.
    - *Opening:* A simple group of order $168$ has eight subgroups of order seven, and nothing else is given. One of them fixes itself and turns the other seven round in a circle. Can the eight be numbered so that every element of the group becomes a fraction $\frac{az+b}{cz+d}$?
    - *Afterwards the reader can* say which Sylow numbers the arithmetic leaves open, and which argument settles each
    - *Afterwards the reader can* put coordinates on eight points so that the group consists of fractional linear maps
@@ -2489,7 +2518,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [What happens to Sylow subgroups in subgroups and quotients?](#sylow): How two Sylow subgroups can meet.
    - *Needs* [What can be made of a single permutation if one may rename the points?](#alternating): The group $A_6$ is simple, so it has no subgroup of index three.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Groups of order nine are abelian.
-   - *Leads to* [Why does the fifth degree fail?](fields.md#radicals): A group is solvable if it can be taken apart into abelian steps. The order $60$ is the first at which this can fail. It is also the first at which the group of an equation over the rational numbers can forbid a solution by radicals.
+   - *Leads to* [Why does the fifth degree fail?](fields.md#radicals): A group is solvable if it can be taken apart into abelian steps. The order $60$ is the first at which this can fail. So the group of an equation over the rational numbers must have at least $60$ elements to forbid a solution by radicals. There you meet one with $120$.
 6. **What do representations prove about orders?** **Exists:** `dev.grp.extensions.prime-power-class.two-primes`. 3 atoms.
    - *Answer:* That two primes are not enough: a group of order $p^aq^b$ is solvable. Let $c$ lie in a class whose size is a power of $p$ greater than one. Some irreducible character $\chi$, not the trivial one, has a degree prime to $p$ and does not vanish at $c$. Then $\chi(c)/\chi(1)$ is an algebraic integer and also an average of roots of unity. So $c$ acts as a scalar, and this forces a normal subgroup.
    - *Opening:* Both orders of non-abelian simple groups that have appeared so far have three different prime factors, $60 = 2^2 \cdot 3 \cdot 5$ and $168 = 2^3 \cdot 3 \cdot 7$. Can two suffice?
@@ -2510,8 +2539,8 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Answer:* Enough to bound it. The order of a finite simple group with an involution $t$ is bounded in terms of the order of the centraliser of $t$ alone. So for a given group $C$ only finitely many finite simple groups have an involution whose centraliser is isomorphic to $C$, and one can begin to look for all of them.
    - *Opening:* In $A_5$ the centraliser of an involution has four elements. How large can a simple group be if its involutions commute with so little?
    - *Afterwards the reader can* show that the order of the centraliser of one involution bounds the order of a finite simple group
-   - *Afterwards the reader can* explain why the search for simple groups began with involutions
-   - *Needs* [When does a subgroup of small index force a normal one?](#index): A proper subgroup of bounded index bounds the order of a simple group.
+   - *Afterwards the reader can* explain why centralisers of involutions were a starting point for the classification of the finite simple groups
+   - *Needs* [When does a subgroup of small index force a nontrivial normal one?](#index): A proper subgroup of bounded index bounds the order of a simple group.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Classes are counted through centralisers.
    - *Leads to* [Which maps keep distances?](geometry.md#plane-motions): Two mirrors through one point make a rotation. There one sees how far mirrors reach. Every map of the plane that keeps all distances is made of at most three reflections.
    - Joins: [What does a prime see of conjugacy in the whole group?](#fusion) · [How does one show that no normal subgroup is hidden?](#simplicity)

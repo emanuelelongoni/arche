@@ -30,7 +30,7 @@ private theorem periodic {N : ℕ} (hN : (N:ℝ) ≠ 0) (k : ℕ) :
   | zero =>
     intro j
     simp only [row, Int.cast_add, Int.cast_natCast]
-    rw [show 2*π*((j:ℝ)+N)/N = 2*π*j/N + 2*π by field_simp; ring,
+    rw [show 2*π*((j:ℝ)+N)/N = 2*π*j/N + 2*π by field_simp,
       Real.sin_add_two_pi]
   | succ k ih =>
     intro j
@@ -61,7 +61,7 @@ private theorem mode (N k : ℕ) (j : ℤ) :
 
 private theorem error_eq {N : ℕ} (hN : (N:ℝ) ≠ 0) (j : ℕ) :
     error N j = |((1+z N^N)*phase N j).im| := by
-  have shift : 2*π*((j:ℝ)-N/2)/N = 2*π*j/N - π := by field_simp; ring
+  have shift : 2*π*((j:ℝ)-N/2)/N = 2*π*j/N - π := by field_simp
   rw [error, shift, Real.sin_sub_pi, mode, add_mul, one_mul, Complex.add_im, sub_neg_eq_add, add_comm]
   simp [phase]
 
@@ -80,7 +80,7 @@ theorem good (N q : ℕ) (hq : N = 4*(q+1)) (lo hi : ℝ) (hu : ‖1+z N ^ N‖ 
       rw [hn]
       ring
     rw [error_eq hN, phase, angle, Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub]
-    exact lt_of_lt_of_le (by linarith : lo < -((1+z N ^ N) * (⟨Real.sin (2*Real.pi/N), Real.cos (2*Real.pi/N)⟩ : ℂ)).im) (neg_le_abs _)
+    exact lt_of_lt_of_le ((neg_neg lo).symm.trans_lt (neg_lt_neg hl)) (neg_le_abs _)
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Wave

@@ -59,14 +59,15 @@ private lemma cast_diff (a b : ℕ) :
   · rw [Nat.sub_eq_zero_of_le h, add_zero, Nat.cast_sub h,
       abs_of_nonneg (sub_nonneg.mpr (by exact_mod_cast h))]
 
+private lemma pos_mul_abs {x : ℝ} (hx : 0 < x) (y : ℝ) : x * |y| = |x*y| := by
+  rw [abs_mul, abs_of_pos hx]
+
 private lemma start_real {N : ℕ} (h : 0 < N) (i : ℕ) :
     (start N i : ℝ) = N * tent N i := by
-  rw [start, cast_diff, tent, ← abs_of_pos (show (0 : ℝ) < N by positivity)]
+  rw [start, cast_diff, tent, pos_mul_abs (show (0 : ℝ) < N by positivity)]
   push_cast
-  rw [← abs_mul]
   congr 1
   field_simp
-  ring
 
 private lemma row_real {N : ℕ} (h : 0 < N) (t i : ℕ) (hi : i < N) :
     (row N t i : ℝ) = N * (6 : ℝ)^t + N * (4 : ℝ)^t * v N t i := by
@@ -82,7 +83,7 @@ private lemma error_real {N : ℕ} (h : 0 < N) (i : ℕ) (hi : i < N) :
     (error N i : ℝ) = N * (4 : ℝ)^N * deviation N i := by
   rw [error, cast_diff, row_real h _ _ hi, deviation]
   push_cast
-  rw [start_real h, ← abs_of_pos (show (0 : ℝ) < N * (4 : ℝ)^N by positivity), ← abs_mul]
+  rw [start_real h, pos_mul_abs (show (0 : ℝ) < N * (4 : ℝ)^N by positivity)]
   congr 1
   ring
 

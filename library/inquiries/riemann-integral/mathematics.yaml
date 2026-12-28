@@ -1,0 +1,185 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: cavalieri-ball
+  place: 'Try ball'
+  claim: 'For $0 \le z \le r$ the cut at the height $z$ of the half ball $x^2 + y^2 + z^2 \le r^2$, $z \ge 0$, and that of $\{z \ge 0,\ z^2 \le x^2 + y^2 \le r^2\}$ have the same area $\pi(r^2 - z^2)$, and both bodies have the volume $\frac23\pi r^3$, for $r > 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.cavalieri_ball_above
+    scope: "The whole claim: for r > 0 and 0 ≤ z ≤ r both cuts have area π(r² − z²), and the half ball and the second body above the table both have volume 2πr³/3."
+- id: napkin-ring
+  place: 'Try ring'
+  claim: 'Let $0 < h \le 2R$. The points of the ball with the radius $R$ around $0$ with $x^2 + y^2 \ge R^2 - \frac{h^2}4$ form a body with the volume $\frac{\pi h^3}6$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.napkin_ring
+    scope: "Proved as stated, for the set in R^3 with product Lebesgue measure, written as (R x R) x R with the height last."
+- id: two-pipes
+  place: 'Try crossing'
+  claim: 'For $r > 0$ the set $\{y^2 + z^2 \le r^2,\ x^2 + z^2 \le r^2\}$ in $\mathbb R^3$ has the volume $\frac{16}3r^3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.two_pipes
+    scope: "Proved as stated, for the set in R^3 with product Lebesgue measure, written as (R x R) x R."
+- id: two-demands
+  place: 'Try unique'
+  claim: 'Let $f : [a, b] \to \mathbb R$ be continuous, and let $I(u, v)$ be real numbers for $a \le u \le v \le b$ with $I(u, w) + I(w, v) = I(u, v)$ for $u \le w \le v$, and with $m(v - u) \le I(u, v) \le M(v - u)$ whenever $m \le f \le M$ on $[u, v]$. Then $I(u, v) = \int_u^vf$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.two_demands
+    scope: "Proved for every function I of two real numbers that satisfies the two demands for a, b and every continuous f: I(u,v) is the interval integral of f for all a <= u <= v <= b."
+- id: steps-rise
+  place: 'Try rise'
+  claim: 'Let $f : [a, b] \to \mathbb R$ be monotone increasing, $n \ge 1$, $w = \frac{b - a}n$, $x_i = a + iw$. Then $\sum_{i=1}^nwf(x_i) - \sum_{i=1}^nwf(x_{i-1}) = \frac{(b - a)(f(b) - f(a))}n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.steps_rise
+    scope: "The identity is proved for every function f, so in particular for the monotone increasing ones; monotonicity is not needed."
+- id: inverse-area
+  place: 'Try inverse'
+  claim: 'Let $c > 0$, let $f : [0, c] \to \mathbb R$ be continuous and strictly increasing with $f(0) = 0$, and let $g : [0, f(c)] \to [0, c]$ be its inverse. Then $\int_0^cf + \int_0^{f(c)}g = c\,f(c)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.inverse_area
+    scope: "Proved as stated, with g any function that is inverse to f between [0, c] and [0, f(c)]."
+- id: three-cuts
+  place: 'Try prismoid'
+  claim: 'Let $h > 0$ and let $A$ be a real polynomial of a degree of at most $3$. Then $\int_0^hA = \frac h6\big(A(0) + 4A(\frac h2) + A(h)\big)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.three_cuts
+    scope: "Proved as stated, for every real polynomial of degree at most 3, the zero polynomial included."
+- id: three-cuts-fourth
+  place: 'Try fourth'
+  claim: 'Let $c, k > 0$, $R > ck^2$ and $A(z) = \pi(R - cz^2)^2$. Then $\frac{2k}6\big(A(-k) + 4A(0) + A(k)\big) - \int_{-k}^kA = \frac4{15}\pi c^2k^5$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral1.lean
+    declaration: Arche.Lessons.Claims.Integral1.three_cuts_fourth
+    scope: "Proved as stated."
+- id: interest
+  place: 'Try interest'
+  claim: 'For each whole number $n \ge 1$, $\big(1 + \frac1n\big)^n < e < \big(1 + \frac1n\big)^{n+1}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.interest
+    scope: "Both inequalities for every whole number n at least 1, with e the real number exp 1."
+- id: half-harmonic
+  place: 'Try half'
+  claim: 'For $n \ge 1$ let $s_n = \sum_{k=1}^n\frac1{n + k}$. Then $0 < \ln 2 - s_n < \frac1{2n}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.half_harmonic
+    scope: "Both inequalities for the sum s_n for every n at least 1."
+- id: tangent-sweep
+  place: 'What a tangent sweeps'
+  claim: 'Let $a < b$, let $\varphi, \ell : [a, b] \to \mathbb R$ be continuously differentiable with $\varphi'' \ge 0$ and $\ell \ge 0$, let $u(t) = (\cos\varphi(t), \sin\varphi(t))$, and let $r : [a, b] \to \mathbb R^2$ be continuously differentiable with $r''(t)$ a multiple of $u(t)$ for each $t$. If $F(t, s) = r(t) + s\,u(t)$ is injective on $\{(t, s) : a < t < b,\ 0 < s < \ell(t)\}$, then the image of this set has the area $\frac12\int_a^b\ell(t)^2\varphi''(t)\,dt$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.tangent_sweep
+    scope: "The Lebesgue area of the swept set is half the integral of l^2 phi prime, for phi with a continuous nonnegative derivative and r with velocity a multiple of u on [a,b]; l is only needed differentiable and nonnegative, and continuity of the velocity of r is not needed."
+- id: dog-area
+  place: 'Try dog'
+  claim: 'For $0 < \alpha \le \frac\pi2$ let $p(\alpha) = \big(-\ln\tan\frac\alpha2 - \cos\alpha,\ \sin\alpha\big)$. This curve starts at $(0, 1)$, its tangent at $p(\alpha)$ for $\alpha < \frac\pi2$ meets the first axis at the distance $1$ from $p(\alpha)$, and the area between the curve and the ray $\{(x, 0) : x \ge 0\}$ is $\frac\pi4$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.dog_area
+    scope: "The starting point, the tangent meeting the first axis at distance 1 for alpha below pi/2, that the abscissas fill the ray [0, infinity) once, and that the region between curve and ray has area pi/4."
+- id: arch-area
+  place: 'Try arch'
+  claim: 'For $r > 0$ the area under the curve $\big(r(u - \sin u), r(1 - \cos u)\big)$, $0 \le u \le 2\pi$, and above the first axis is $3\pi r^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.arch_area
+    scope: "The region above the first axis and below the points of one arch, 0 to 2 pi, has Lebesgue area 3 pi r^2."
+- id: constant-width
+  place: 'Try width'
+  claim: 'Let $K \subset \mathbb R^2$ be compact and convex, and let $w > 0$ with $\max_{x \in K}\langle x, u\rangle - \min_{x \in K}\langle x, u\rangle = w$ for each unit vector $u$. Then the border of $K$ has the length $\pi w$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.constant_width
+    scope: "For every compact convex set of the plane with width w>0 in every direction the one-dimensional Hausdorff measure of its border is pi w."
+- id: line-inside
+  place: 'Try inside'
+  claim: 'Let $K \subseteq L$ be compact convex sets in the plane with interior points. In the measure on lines that is invariant under motions of the plane, the measure of the lines that meet $K$, divided by that of the lines that meet $L$, is the length of the border of $K$ divided by that of $L$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.line_inside
+    scope: "For compact convex K inside L with interior points and every nonzero measure on lines that is invariant under motions and finite on the lines meeting a disc, the ratio of the measures of lines meeting K and L is the ratio of the Hausdorff lengths of the borders. It is also proved that dp dtheta from geo.integral.lines is such a measure."
+- id: equal-crust
+  place: 'Try crust'
+  claim: 'Let $R > 0$ and $-R \le a < b \le R$. The part of the sphere $x^2 + y^2 + z^2 = R^2$ with $a \le z \le b$ has the area $2\pi R(b - a)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral2.lean
+    declaration: Arche.Lessons.Claims.Integral2.equal_crust
+    scope: "The zone has area 2 pi R (b-a) for -R <= a < b <= R, where area on the sphere is R^2 times the standard (cone) surface measure of the unit sphere applied to the directions of the points."
+- id: cube-shadow
+  place: 'Try shadow'
+  claim: 'The orthogonal projection of a cube with the side $1$ and edges parallel to the axes along the unit vector $u$ has the area $|u_1| + |u_2| + |u_3|$. Its mean over the unit sphere is $\frac32$, and its maximum is $\sqrt3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.cube_shadow
+    scope: "The projection of any unit cube with edges parallel to the axes onto the plane orthogonal to a unit vector u has as area the sum of the absolute values of the coordinates of u, its mean over the unit sphere with surface measure is 3/2, and its largest value over unit vectors is sqrt 3, attained."
+- id: lantern-area
+  place: 'Try fold'
+  claim: 'For whole numbers $m \ge 3$ and $n \ge 1$ and for $k = 0, \dots, n$ and $i$ modulo $m$ let $p_{k,i} = \big(\cos\alpha, \sin\alpha, \frac kn\big)$ with $\alpha = \frac{2\pi}m\big(i + \frac{k \bmod 2}2\big)$. The $2mn$ triangles of two neighbouring points of one row and the nearest point of a neighbouring row have together the area $S(m, n) = 2m\sin\frac\pi m\sqrt{1 + n^2(1 - \cos\frac\pi m)^2}$. Moreover $S(m, m^3) \to \infty$ and $S(m, m) \to 2\pi$ for $m \to \infty$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.lantern_area
+    scope: "For all m at least 3 and n at least 1 the areas of the 2mn triangles, each given by the Gram determinant of two sides, sum to S(m,n), and S(m,m^3) tends to infinity and S(m,m) to 2 pi. The third corner used is proved to be the only nearest point of the neighbouring row to the middle of the base."
+- id: length-below
+  place: 'Try shorter'
+  claim: 'Let $c, c_1, c_2, \dots : [0, 1] \to \mathbb R^2$ with $c_n(t) \to c(t)$ for each $t$, and let the length of each $c_n$ be at most $\ell$. Then the length of $c$ is at most $\ell$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.length_below
+    scope: "Length is the variation on [0,1], the supremum of the polygon sums; pointwise limits of curves of length at most l have length at most l."
+- id: pizza
+  place: 'Try pizza'
+  claim: 'Let $P$ be a point inside a disc with the radius $R$. Four lines through $P$, each turned by $45°$ from the last, cut the disc into eight sectors around $P$. Taken alternately, four of them have together the area $\frac{\pi R^2}2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.pizza
+    scope: "For every point inside a disc and every angle of the first cut, the four alternate closed sectors of angle 45 degrees have together the area pi R^2 / 2; this covers both sets of alternate pieces."
+- id: plough
+  place: 'Try snow'
+  claim: 'Let $c, T > 0$ and $\int_T^{T+1}\frac ct\,dt = 2\int_{T+1}^{T+2}\frac ct\,dt$. Then $T = \frac{\sqrt5 - 1}2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.plough
+    scope: "Proved as stated."
+- id: mirror
+  place: 'Try mirror'
+  claim: 'For each real $p > 0$, $\int_0^{\pi/2}\frac{dx}{1 + (\tan x)^p} = \frac\pi4$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.mirror
+    scope: "Proved as stated for every p>0; Lean takes tan(pi/2)=0, so the integrand differs from the text at one endpoint only, which does not change the integral."
+- id: whole-sides
+  place: 'Try tiles'
+  claim: 'Let a rectangle $[0, a] \times [0, b]$ with $a, b > 0$ be the union of finitely many rectangles with sides parallel to the axes whose interiors are disjoint, and let each of these have a width or a height that is a whole number. Then $a$ or $b$ is a whole number.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Integral3.lean
+    declaration: Arche.Lessons.Claims.Integral3.whole_sides
+    scope: "For finitely many closed axis-parallel rectangles with disjoint interiors whose union is [0,a]x[0,b], each with a side of whole length, a or b is a whole number."

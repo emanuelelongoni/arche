@@ -304,7 +304,10 @@ theorem dihedral_endomorphisms (n : ℕ) (hn : 3 ≤ n) :
     Nonempty (MulAut (DihedralGroup n) ≃*
       Multiplicative (ZMod n) ⋊[MonoidHom.id (MulAut (Multiplicative (ZMod n)))]
         MulAut (Multiplicative (ZMod n))) ∧
-    -- the closing remarks: inner automorphisms
+    -- the closing remarks: inner automorphisms (here `r k * sr 0` is `r ^ k * s`)
+    (∀ k : ZMod n, (MulAut.conj (r k)).toMonoidHom = aff 1 (2 * k)) ∧
+    (∀ k : ZMod n, (MulAut.conj (sr k)).toMonoidHom = aff (-1) (-(2 * k))) ∧
+    (∀ k : ZMod n, (MulAut.conj (r k * sr 0)).toMonoidHom = aff (-1) (2 * k)) ∧
     (∀ α : MulAut (DihedralGroup n), α ∈ (MulAut.conj : DihedralGroup n →* _).range ↔
       ∃ i j : ZMod n, (i = 1 ∨ i = -1) ∧ (∃ m, j = 2 * m) ∧ α.toMonoidHom = aff i j) ∧
     (Even n ∨ (Odd n ∧ 5 ≤ n) →
@@ -406,23 +409,27 @@ theorem dihedral_endomorphisms (n : ℕ) (hn : 3 ≤ n) :
     rw [this, hA, hA, hA, hcomp, Units.val_mul]
   have hEA : ∀ u j, E.symm (A u j) = (u, j) := fun u j => E.symm_apply_apply (u, j)
   have hAE : ∀ α, A (E.symm α).1 (E.symm α).2 = α := fun α => E.apply_symm_apply α
+  have hr : ∀ k : ZMod n, (MulAut.conj (r k)).toMonoidHom = aff 1 (2 * k) := by
+    intro k
+    apply dihedral_hom_ext
+    · change r k * r 1 * (r k)⁻¹ = aff 1 (2 * k) (r 1)
+      rw [aff_r, inv_r, r_mul_r, r_mul_r]; congr 1; ring
+    · change r k * sr 0 * (r k)⁻¹ = aff 1 (2 * k) (sr 0)
+      rw [aff_sr, inv_r, r_mul_sr, sr_mul_r]; congr 1; ring
+  have hs : ∀ k : ZMod n, (MulAut.conj (sr k)).toMonoidHom = aff (-1) (-(2 * k)) := by
+    intro k
+    apply dihedral_hom_ext
+    · change sr k * r 1 * (sr k)⁻¹ = aff (-1) (-(2 * k)) (r 1)
+      rw [aff_r, inv_sr, sr_mul_r, sr_mul_sr]; congr 1; ring
+    · change sr k * sr 0 * (sr k)⁻¹ = aff (-1) (-(2 * k)) (sr 0)
+      rw [aff_sr, inv_sr, sr_mul_sr, r_mul_sr]; congr 1; ring
+  have hrs : ∀ k : ZMod n, (MulAut.conj (r k * sr 0)).toMonoidHom = aff (-1) (2 * k) := by
+    intro k
+    rw [r_mul_sr, zero_sub, hs]
+    congr 1; ring
   have hinner : ∀ α : MulAut (DihedralGroup n),
       α ∈ (MulAut.conj : DihedralGroup n →* _).range ↔
       ∃ i j : ZMod n, (i = 1 ∨ i = -1) ∧ (∃ m, j = 2 * m) ∧ α.toMonoidHom = aff i j := by
-    have hr : ∀ k : ZMod n, (MulAut.conj (r k)).toMonoidHom = aff 1 (2 * k) := by
-      intro k
-      apply dihedral_hom_ext
-      · change r k * r 1 * (r k)⁻¹ = aff 1 (2 * k) (r 1)
-        rw [aff_r, inv_r, r_mul_r, r_mul_r]; congr 1; ring
-      · change r k * sr 0 * (r k)⁻¹ = aff 1 (2 * k) (sr 0)
-        rw [aff_sr, inv_r, r_mul_sr, sr_mul_r]; congr 1; ring
-    have hs : ∀ k : ZMod n, (MulAut.conj (sr k)).toMonoidHom = aff (-1) (-(2 * k)) := by
-      intro k
-      apply dihedral_hom_ext
-      · change sr k * r 1 * (sr k)⁻¹ = aff (-1) (-(2 * k)) (r 1)
-        rw [aff_r, inv_sr, sr_mul_r, sr_mul_sr]; congr 1; ring
-      · change sr k * sr 0 * (sr k)⁻¹ = aff (-1) (-(2 * k)) (sr 0)
-        rw [aff_sr, inv_sr, sr_mul_sr, r_mul_sr]; congr 1; ring
     intro α
     constructor
     · rintro ⟨g, rfl⟩
@@ -492,7 +499,7 @@ theorem dihedral_endomorphisms (n : ℕ) (hn : 3 ≤ n) :
     rw [card_dihedral_end]; decide
   have c6 : Nat.card (DihedralGroup 6 →* DihedralGroup 6) = 64 := by
     rw [card_dihedral_end]; decide
-  refine ⟨?_, ?_, ?_, hex, ?_, hcomp, ?_, ?_, hinner, hnotinner, ⟨1, htriv⟩, hother,
+  refine ⟨?_, ?_, ?_, hex, ?_, hcomp, ?_, ?_, hr, hs, hrs, hinner, hnotinner, ⟨1, htriv⟩, hother,
     c3, c4, c5, c6⟩
   · intro i j
     refine ⟨aff (i : ZMod n) (j : ZMod n), ?_, ?_⟩

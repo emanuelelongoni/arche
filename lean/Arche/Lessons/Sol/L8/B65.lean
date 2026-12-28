@@ -1177,7 +1177,7 @@ theorem a4_flawed_step :
     -- step 4 is false
     (¬ ∃ φ : A4 →* ℤˣ, φ a4a = -1 ∧ φ a4b = 1) ∧
     -- step 5 would follow
-    (∀ φ : A4 →* ℤˣ, φ a4a = -1 → Function.Surjective φ) ∧
+    (∀ (G : Type*) [Group G] (φ : G →* ℤˣ) (g : G), φ g = -1 → Function.Surjective φ) ∧
     -- the further relation
     ((a4a * a4b : A4).1 1 = 3 ∧ (a4a * a4b : A4).1 3 = 2 ∧ (a4a * a4b : A4).1 2 = 1 ∧
       (a4a * a4b : A4).1 0 = 0) ∧
@@ -1210,8 +1210,10 @@ theorem a4_flawed_step :
     by decide, by decide, by decide, m1, a4_presentation, ?_, one⟩
   · rintro ⟨φ, h, -⟩
     exact m1 (h.symm.trans (triv φ).1)
-  · intro φ h
-    exact absurd (h.symm.trans (triv φ).1) m1
+  · intro G _ φ g h u
+    rcases Int.units_eq_one_or u with rfl | rfl
+    · exact ⟨1, map_one φ⟩
+    · exact ⟨g, h⟩
   · intro x y
     constructor
     · rintro ⟨φ, rfl, rfl⟩

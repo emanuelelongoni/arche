@@ -1001,10 +1001,10 @@ theorem solution13 :
     (∀ (G : Type) [Group G], (∀ n k : ℤ, Endo G n → Endo G k → Endo G (n * k)) ∧
       (Endo G (-1) ↔ ∀ x y : G, x * y = y * x)) ∧
     -- what else a reader might find
-    (∀ (G : Type) [Group G] [Finite G] (n : ℤ), Endo G n →
+    (∀ (G : Type) [Group G] (n : ℤ), Endo G n →
       ∃ f : G →* G, (∀ x, f x = x ^ n) ∧ (∀ x, x ∈ f.ker ↔ x ^ n = 1) ∧
         (∀ y, y ∈ f.range ↔ ∃ x : G, x ^ n = y) ∧
-        Nat.card f.ker * Nat.card f.range = Nat.card G) ∧
+        (Finite G → Nat.card f.ker * Nat.card f.range = Nat.card G)) ∧
     (∀ (p : ℕ), p.Prime → Odd p → ∀ (G : Type) [Group G] [Finite G], IsPGroup p G →
       (∀ a b : G, ⁅a, b⁆ ∈ center G) → Monoid.exponent (commutator G) = p →
       (closure {x : G | orderOf x ∣ p} : Set G) = {x : G | x ^ p = 1} ∧
@@ -1264,9 +1264,9 @@ theorem solution13 :
     · intro h x y
       simp only [zpow_neg_one, mul_inv_rev]
       exact h _ _
-  · intro G _ _ n e
+  · intro G _ n e
     let f : G →* G := MonoidHom.mk' (fun x => x ^ n) e
-    refine ⟨f, fun _ => rfl, fun x => Iff.rfl, fun y => Iff.rfl, ?_⟩
+    refine ⟨f, fun _ => rfl, fun x => Iff.rfl, fun y => Iff.rfl, fun _ => ?_⟩
     rw [card_eq_card_quotient_mul_card_subgroup f.ker,
       Nat.card_congr (QuotientGroup.quotientKerEquivRange f).toEquiv, mul_comm]
   · intro p hp hodd G _ _ _ h d

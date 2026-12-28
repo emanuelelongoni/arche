@@ -443,6 +443,32 @@ theorem unip_dec : (∀ u : M, u ≠ 0 → u ^ 2 = 0 →
   simp only [Matrix.det_fin_two]
   decide
 
+theorem unip_upper_dec : ∀ g : M, (g - 1) ^ 2 = 0 → g 1 0 = 0 → g 0 0 = 1 ∧ g 1 1 = 1 := by
+  decide
+
+theorem unip_conj_dec : ∀ g : M, (g - 1) ^ 2 = 0 → g 1 0 ≠ 0 →
+    g * !![g 0 0 - 1, 1; g 1 0, 0] = !![g 0 0 - 1, 1; g 1 0, 0] * !![1, 1; 0, 1] := by
+  decide
+
+/-- A matrix `g` with `g - 1` nilpotent is conjugate to an upper unitriangular matrix. -/
+theorem unip_conj (g : M) (h : IsNilpotent (g - 1)) :
+    ∃ P T : M, IsUnit P.det ∧ g = P * T * P⁻¹ ∧ T 0 0 = 1 ∧ T 1 1 = 1 ∧ T 1 0 = 0 := by
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have sq : (g - 1) ^ 2 = 0 := by
+    have c := (Matrix.isNilpotent_charpoly_sub_pow_of_isNilpotent h).eq_zero
+    rw [sub_eq_zero] at c
+    have := Matrix.aeval_self_charpoly (g - 1)
+    rw [c] at this
+    simpa using this
+  by_cases h10 : g 1 0 = 0
+  · obtain ⟨h0, h1⟩ := unip_upper_dec g sq h10
+    exact ⟨1, g, by simp, by simp, h0, h1, h10⟩
+  · have hP : IsUnit (!![g 0 0 - 1, 1; g 1 0, 0] : M).det := by
+      rw [isUnit_iff_ne_zero, Matrix.det_fin_two_of, mul_zero, one_mul, zero_sub]
+      exact neg_ne_zero.2 h10
+    refine ⟨_, !![1, 1; 0, 1], hP, ?_, rfl, rfl, rfl⟩
+    rw [← unip_conj_dec g sq h10, Matrix.mul_nonsing_inv_cancel_right _ _ hP]
+
 /-- `x.tech.distinguish-by-an-invariant.07.solution` -/
 theorem s4_sl23 :
     (∀ (G H : Type*) [Group G] [Group H] (e : G ≃* H),
@@ -464,7 +490,9 @@ theorem s4_sl23 :
     Nat.card {g : SL // orderOf g = 2} = 1 ∧
     IsEmpty (S4 ≃* SL) ∧
     (∀ u : M, u ≠ 0 → u ^ 2 = 0 → (1 + u).det = 1 ∧ orderOf (1 + u) = 3) ∧
-    (Finset.univ.filter fun u : M => u ≠ 0 ∧ u ^ 2 = 0).card = 8 := by
+    (Finset.univ.filter fun u : M => u ≠ 0 ∧ u ^ 2 = 0).card = 8 ∧
+    (∀ g : M, IsNilpotent (g - 1) → ∃ P T : M, IsUnit P.det ∧ g = P * T * P⁻¹ ∧
+      T 0 0 = 1 ∧ T 1 1 = 1 ∧ T 1 0 = 0) := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have i9 : Nat.card {g : S4 // orderOf g = 2} = 9 := by rw [card_orderOf]; decide
@@ -472,7 +500,8 @@ theorem s4_sl23 :
   have o3 : ∀ g : M, orderOf g = 3 ↔ g ^ 3 = 1 ∧ g ≠ 1 := fun g => orderOf_eq_prime_iff
   refine ⟨fun G H _ _ e => card_orderOf_congr 3 e, ?_, ?_, by decide, ?_, ?_, ?_, by decide, by decide, ?_,
     center_perm 4 (by norm_num), i9, i1, ⟨fun e => ?_⟩,
-    fun u h0 h2 => ⟨(unip_dec.1 u h0 h2).1, (o3 _).mpr (unip_dec.1 u h0 h2).2⟩, unip_dec.2⟩
+    fun u h0 h2 => ⟨(unip_dec.1 u h0 h2).1, (o3 _).mpr (unip_dec.1 u h0 h2).2⟩, unip_dec.2,
+    unip_conj⟩
   · intro g
     rw [orderOf_eq_prime_iff, ← card_supportFinset_eq_three_iff]
     revert g

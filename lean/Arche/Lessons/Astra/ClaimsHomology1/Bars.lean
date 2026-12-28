@@ -92,3 +92,80 @@ private lemma choose {f : F} (hf : Fills N f) : ∃ e, Chosen N f e := by
   refine ⟨e, r, hr, he, ?_⟩
   rw [show N.edge e = k by omega]
   exact ⟨hlast, minimal⟩
+
+private lemma birth {f : F} {e : E} (h : Chosen N f e) : Born N e := by
+  obtain ⟨r, hr, he, hlast, _⟩ := h
+  have closed := (valid N hr).1
+  refine ⟨r, closed, hlast, ?_, ?_⟩
+  · intro s hs hm
+    have hz : s e = 0 := Classical.byContradiction fun h => (lt_irrefl _) (hs e h)
+    have kill : ∀ u ∈ rims N (N.edge e + 1), u e = 0 := by
+      intro u hu
+      induction hu using Submodule.span_induction with
+      | mem v hv =>
+        obtain ⟨g, hg, rfl⟩ := hv
+        by_contra ne
+        have := N.earlier g e ne
+        omega
+      | zero => rfl
+      | add u v _ _ hu hv => simp [hu, hv]
+      | smul a u _ hu => simp [hu]
+    exact he (by simpa [hz] using kill _ hm)
+  · intro s hs ht
+    have one : r e = 1 := (show ∀ x : ZMod 2, x ≠ 0 → x = 1 by decide) _ he
+    refine ⟨s e, ⟨N.rounds.sub_mem hs (N.rounds.smul_mem _ closed), ?_⟩, ?_⟩
+    · intro a ha
+      have neq : N.edge a ≠ N.edge e := by
+        intro eq
+        obtain rfl := N.edge_inj eq
+        exact ha (by simp [one])
+      by_contra hge
+      have hz : s a = 0 := Classical.byContradiction fun hn => by have := ht a hn; omega
+      have hw : r a = 0 := Classical.byContradiction fun hn => by have := hlast a hn; omega
+      exact ha (by simp [hz, hw])
+    · intro b hb
+      have hz : (s - b • r) e = 0 := Classical.byContradiction fun hn => (lt_irrefl _) (hb.2 e hn)
+      symm
+      simpa [one, sub_eq_zero] using hz
+
+private lemma distinct {f g : F} {e : E} (hlt : N.face f < N.face g)
+    (hf : Chosen N f e) (hg : Chosen N g e) : False := by
+  obtain ⟨r, hr, he, ht, _⟩ := hf
+  obtain ⟨s, hs, he', ht', least⟩ := hg
+  have inc : rims N (N.face f) ≤ rims N (N.face g) := by
+    apply Submodule.span_mono
+    rintro _ ⟨u, hu, rfl⟩
+    exact ⟨u, hu.trans hlt, rfl⟩
+  have killed : r ∈ rims N (N.face g) := by
+    have mem : N.rim f ∈ rims N (N.face g) := Submodule.subset_span ⟨f, hlt, rfl⟩
+    simpa using (rims N (N.face g)).add_mem (inc hr) mem
+  apply least (s - r)
+  · unfold Same at hs ⊢
+    rw [sub_right_comm]
+    exact (rims N (N.face g)).sub_mem hs killed
+  intro a ha
+  have up : N.edge a < N.edge e + 1 := by
+    by_cases h : r a = 0
+    · exact ht' a (by simpa [h] using ha)
+    · exact ht a h
+  by_contra hge
+  obtain rfl := N.edge_inj (show N.edge a = N.edge e by omega)
+  have unique : ∀ x y : ZMod 2, x ≠ 0 → y ≠ 0 → x = y := by decide
+  exact ha (sub_eq_zero.mpr (unique _ _ he' he))
+
+theorem certificate :
+    (∀ f, Fills N f → ∃ e, Chosen N f e) ∧
+    (∀ f e, Chosen N f e → N.edge e < N.face f ∧ Born N e) ∧
+    (∀ f g e, Chosen N f e → Chosen N g e → f = g) := by
+  refine ⟨fun _ hf => choose N hf, ?_, ?_⟩
+  · intro f e h
+    refine ⟨?_, birth N h⟩
+    obtain ⟨r, hr, he, _⟩ := h
+    exact (valid N hr).2 e he
+  · intro f g e hf hg
+    rcases lt_trichotomy (N.face f) (N.face g) with h | h | h
+    · exact (distinct N h hf hg).elim
+    · exact N.face_inj h
+    · exact (distinct N h hg hf).elim
+
+end Arche.Lessons.Astra.ClaimsHomology1.Bars

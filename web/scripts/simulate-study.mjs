@@ -3,7 +3,7 @@
 // forgets, and work on what stands on a reading keeps it alive as much as in the answers of Junyi Academy.
 // Results: docs/proposals/next/evidence.md.
 //
-// The ways to compare may be named by a part of their names; all of them take about twenty minutes.
+// The ways to compare may be named by a part of their names; all of them take hours, one with 12 learners and 84 days some minutes.
 //
 //   node scripts/simulate-study.mjs [learners] [days] [part of a name]
 import { availableParallelism } from "node:os";
@@ -33,10 +33,10 @@ Object.assign(WAYS, {
   "learners: knew here and there": { ...PAGE, scattered: true },
   "learners: learn elsewhere too": { ...PAGE, elsewhere: 2 },
   "learners: half does not stay": { ...PAGE, takes: 0.5 },
+  "learners: had begun nothing": { ...PAGE, knew: [0, 0] },
 });
 for (const [name, way] of Object.entries(WAYS).filter(([n]) => n.startsWith("learners"))) WAYS[`${name}, no check-ups`] = { ...way, check: null };
 const CHOSEN = Object.entries(WAYS).filter(([name]) => name.includes(isMainThread ? (process.argv[4] ?? "") : workerData.part));
-const TREES = ["linear", "rings", "fields", "numbers"];
 const SETS = 300;
 const REVIEWS = 4;
 
@@ -142,12 +142,10 @@ if (isMainThread) {
   const root = path.join(import.meta.dirname, "..", "..");
   const plan = readPlan(root);
   const all = placed(root, plan);
-  const inside = all.map((p) => TREES.includes(p.tree));
-  const at = new Map();
-  const list = all.flatMap((p, i) => (inside[i] ? (at.set(i, at.size), [p]) : []));
-  const nodes = list.map((p) => ({ id: p.id, needs: p.needs.filter((j) => at.has(j)).map((j) => at.get(j)), tree: TREES.indexOf(p.tree) }));
+  const TREES = [...new Set(all.map((p) => p.tree))];
+  const nodes = all.map((p) => ({ id: p.id, needs: p.needs, tree: TREES.indexOf(p.tree) }));
   const open = opens(nodes);
-  const readings = nodes.map((n, i) => ({ ...n, inquiry: list[i].inquiry.id, role: list[i].reading.role, opens: open[i], written: true, minutes: 20, questions: [0, 1].map((k) => ({ id: `${n.id}#${k}`, guess: 0.2, needs: [] })) }));
+  const readings = nodes.map((n, i) => ({ ...n, inquiry: all[i].inquiry.id, role: all[i].reading.role, opens: open[i], written: true, minutes: 20, questions: [0, 1].map((k) => ({ id: `${n.id}#${k}`, guess: 0.2, needs: [] })) }));
   const d = { subjects: TREES.map((id) => ({ id, title: id })), readings, further: [], inquiries: [], background: [], devs: {}, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
   const workers = Math.min(4, availableParallelism());
   const parts = await Promise.all(Array.from({ length: workers }, (_, w) => new Promise((ok, no) => new Worker(import.meta.filename, { workerData: { d, days, part: process.argv[4] ?? "", seeds: Array.from({ length: learners }, (_, i) => i + 1).filter((x) => x % workers === w) } }).on("message", ok).on("error", no))));

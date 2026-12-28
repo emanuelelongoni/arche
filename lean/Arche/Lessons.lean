@@ -315,6 +315,7 @@ import Arche.Lessons.Topology.TopologicalGroups
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
+import Arche.Lessons.Winding
 import Arche.Lessons.Gear
 import Arche.Lessons.Interchange
 import Arche.Lessons.Family

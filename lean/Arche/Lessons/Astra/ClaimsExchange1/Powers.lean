@@ -92,6 +92,7 @@ private theorem unique {r s : Root} {i j : ℕ} (hi : 1 ≤ i) (h : r.val ^ i = 
   exact ⟨rfl, Nat.pow_right_injective r.property.1 h⟩
 
 private theorem big (r : Root) (i : ℕ) : 2 ≤ r.val ^ (i + 1) := by
+  change 1 < r.val ^ (i + 1)
   simpa only [pow_zero] using Nat.pow_lt_pow_right (a := r.val) r.property.1 (show 0 < i + 1 by omega)
 
 private noncomputable def bases : Root × ℕ ≃ ℕ :=
@@ -151,8 +152,7 @@ theorem perfect_powers : HasSum (fun q : Perfect => 1 / ((q.val : ℝ) - 1)) 1 :
   have hq : 1 < (q.val : ℝ) := by
     obtain ⟨m,k,hm,hk,h⟩ := q.property
     rw [h]
-    exact_mod_cast (show 1 < m ^ k by simpa using
-      Nat.pow_lt_pow_right (a := m) hm (show 0 < k by omega))
+    exact_mod_cast (show 1 < m ^ k by simpa only [pow_zero] using Nat.pow_lt_pow_right (a := m) hm (show 0 < k by omega))
   change HasSum (fun j : ℕ => 1 / (q.val : ℝ) ^ (j + 1)) _
   convert geometric _ hq 1 using 1
   have hp : (0 : ℝ) < q.val := by linarith

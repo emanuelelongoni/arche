@@ -100,7 +100,7 @@ export default function OwnPicture() {
           {!rank
             ? "Paint something."
             : next > 1e-7
-              ? `The squares of the differences of all points add up to ${about(errors)}. ${tie ? "But the last value kept and the first one left out are equal. So another choice of terms is just as good." : `With ${rank} terms the picture would be complete.`}`
+              ? `The squares of the differences of all points add up to ${about(errors)}. ${tie ? "The last value kept and the first one left out are equal, or closer than this calculation can tell. If they are equal, another choice of terms is just as good." : `With ${rank} terms the picture would be complete.`}`
               : most > rank
                 ? `${rank} term${rank > 1 ? "s" : ""} would do.`
                 : rank === N

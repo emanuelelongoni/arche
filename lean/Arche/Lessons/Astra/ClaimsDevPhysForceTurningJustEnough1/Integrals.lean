@@ -77,7 +77,6 @@ private lemma side {a E u v : ℝ} (D : ℝ → ℝ) (ha : 0 < a) (he : 0 < E)
     dsimp
     rw [hr]
     field_simp
-    <;> ring
   have hi : IntervalIntegrable (fun s => 2/√(D s)) volume u v := by
     apply intervalIntegral.intervalIntegrable_deriv_of_nonneg hc.continuousOn
     · rwa [min_eq_left huv, max_eq_right huv]
@@ -141,8 +140,8 @@ theorem m9 {E : ℝ} (he : 0 < E) :
     (by simp) (by simp)
   refine ⟨by simpa using hi, by simpa [one_add_one_eq_two] using ht, ?_, ?_⟩
   · apply period_of (a := 3/2) (b := 2) _ (by norm_num) (by norm_num) he
-    · intro s hs; rw [if_neg hs.not_ge]; ring
-    · intro s hs; rw [if_pos hs]; ring
+    · intro s hs; rw [ite_eq_right hs.not_ge]; ring
+    · intro s hs; rw [ite_eq_left hs]; ring
     · norm_num
   · apply period_of (a := 7/4) (b := 7/4) _ (by norm_num) (by norm_num) he
     · intros; ring

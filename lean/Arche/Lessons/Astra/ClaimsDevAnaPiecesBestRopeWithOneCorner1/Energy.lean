@@ -1,6 +1,6 @@
 import Mathlib
 open MeasureTheory Set Filter
-open scoped Interval
+open scoped Interval Topology
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Energy
 set_option autoImplicit false
@@ -33,7 +33,8 @@ theorem excess (h : WeakSolution f u) (hv : v ∈ H01) :
       2 * ∫ x, deriv u x * deriv v x ∂μ := by
     have cross : Integrable (fun x => deriv u x * deriv v x) μ := du.integrable_mul dv
     rw [← integral_const_mul, ← integral_add dv.integrable_sq du.integrable_sq,
-      ← integral_sub (dv.integrable_sq.add du.integrable_sq) (cross.const_mul 2)]
+      ← integral_sub (show Integrable (fun x => (deriv v x)^2 + (deriv u x)^2) μ from
+        dv.integrable_sq.add du.integrable_sq) (cross.const_mul 2)]
     apply integral_congr_ae
     filter_upwards with x
     ring
@@ -44,7 +45,10 @@ theorem excess (h : WeakSolution f u) (hv : v ∈ H01) :
   ring
 
 theorem weak_minimum (h : WeakSolution f u) : u ∈ H01 ∧ IsMinOn (energy f) H01 u := by
-  refine ⟨h.1, fun v hv => sub_nonneg.mp ?_⟩
+  refine ⟨h.1, ?_⟩
+  intro v hv
+  change energy f u ≤ energy f v
+  apply sub_nonneg.mp
   rw [excess h hv]
   exact mul_nonneg (by norm_num) (integral_nonneg (fun _ => sq_nonneg _))
 
@@ -72,7 +76,7 @@ theorem weak_of_slope {s : ℝ → ℝ} (hu : AbsolutelyContinuousOnInterval u 0
   have hi := (intervalIntegrable_iff_integrableOn_Icc_of_le zero_le_one).mp work
   have g : Integrable (fun x => deriv s x * v x) μ := hi.mono_set Ioo_subset_Icc_self
   refine ⟨?_, ?_⟩
-  · simpa only [neg_neg] using (g.congr neg).neg
+  · exact (g.congr neg).neg.congr (Eventually.of_forall (fun x => neg_neg (f x * v x)))
   · have eq := hs.integral_mul_deriv_eq_deriv_mul hv
     rw [integral_open, integral_open, hv0, hv1, integral_congr_ae neg, integral_neg] at eq
     refine (integral_congr_ae ?_).trans (show (∫ x, s x * deriv v x ∂μ) = _ by simpa using eq)
@@ -88,7 +92,7 @@ theorem classical_minimum (hu : ContDiffOn ℝ 2 u (Icc 0 1))
   have eq (x) (hx : x ∈ Ioo (0:ℝ) 1) : s x = deriv u x :=
     derivWithin_of_mem_nhds (Icc_mem_nhds hx.1 hx.2)
   apply weak_minimum
-  apply weak_of_slope (s := s) _ hu0 hu1
+  refine weak_of_slope (s := s) ?_ hu0 hu1 ?_ ?_ ?_
   · apply ContDiffOn.absolutelyContinuousOnInterval
     rw [uIcc_of_le zero_le_one]
     exact hu.of_le (by norm_num)
@@ -98,7 +102,7 @@ theorem classical_minimum (hu : ContDiffOn ℝ 2 u (Icc 0 1))
   · filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioo] with x hx
     have hs' : s =ᶠ[𝓝 x] deriv u := by
       filter_upwards [isOpen_Ioo.mem_nhds hx] with y hy using eq y hy
-    exact hs'.deriv_eq.trans (eq_neg_of_neg_eq (he x hx))
+    exact hs'.deriv_eq.trans (by rw [← he x hx, neg_neg])
 
 theorem certificate :
     (∀ f u, WeakSolution f u → u ∈ H01 ∧ IsMinOn (energy f) H01 u) ∧

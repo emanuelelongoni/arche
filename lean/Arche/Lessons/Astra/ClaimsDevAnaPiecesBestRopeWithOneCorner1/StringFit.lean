@@ -66,5 +66,45 @@ theorem opening :
     norm_num [u]
     constructor <;> rintro ⟨h,k,l⟩ <;> refine ⟨?_,?_,?_⟩ <;> linarith
 
+/-- Split the integral at the apex, where the derivative is immaterial. -/
+def error (p U : ℝ) :=
+  (∫ x in (0:ℝ)..p, (1/2 - x - U/p)^2) +
+  (∫ x in p..1, (1/2 - x - (-U)/(1-p))^2)
+
+lemma piece (a b c : ℝ) :
+    (∫ x in a..b, (1/2 - x - c)^2) =
+      (b+c-1/2)^3 / 3 - (a+c-1/2)^3 / 3 := by
+  apply integral_eq_sub_of_hasDerivAt (f := fun x => (x+c-1/2)^3/3)
+  · intro x _
+    convert ((((hasDerivAt_id' x).add_const c).sub_const (1/2)).pow 3).div_const 3 using 1
+    ring
+  · exact Continuous.intervalIntegrable (by fun_prop) _ _
+
+theorem corner (p : ℝ) (hp : 0 < p) (h1 : p < 1) :
+    (∃! U, row 0 p 1 0 U 0) ∧
+    ∀ U, row 0 p 1 0 U 0 →
+      error p U = (1-3*p+3*p^2)/12 ∧ 1/48 ≤ error p U ∧
+      (error p U = 1/48 ↔ p = 1/2) := by
+  simp only [one hp h1]
+  refine ⟨⟨u p,rfl,fun _ e => e⟩,?_⟩
+  intro U h
+  subst U
+  have a : u p / p = (1-p)/2 := by rw [u]; field_simp
+  have b : -u p / (1-p) = -p/2 := by
+    have := sub_pos.mpr h1
+    rw [u]
+    field_simp
+  have e : error p (u p) = 1/48 + (p-1/2)^2/4 := by
+    rw [error,piece,piece,a,b]
+    ring
+  rw [e]
+  refine ⟨by ring, by nlinarith [sq_nonneg (p-1/2)], ?_⟩
+  constructor
+  · intro h
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp (by linarith : (p-1/2)^2 = 0))
+  · intro h
+    rw [h]
+    norm_num
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.StringFit

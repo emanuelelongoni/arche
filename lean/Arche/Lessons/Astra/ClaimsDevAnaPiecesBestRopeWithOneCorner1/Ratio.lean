@@ -29,7 +29,7 @@ theorem height {ε : ℝ} (he : 0 < ε) (h : ℝ) : Galerkin ε h ↔ h = 1/(8*�
         rw [integral_const_mul, integral_sub, integral_const, smul_eq_mul, integral_id]
         · ring
         all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
-      rw [integral_const_mul, integral_const_mul (r := -2*h), hL, hR,
+      rw [integral_const_mul (r := 2*h), integral_const_mul (r := -2*h), hL, hR,
         integral_const, integral_const, smul_eq_mul, smul_eq_mul]
       ring_nf
     all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
@@ -106,7 +106,7 @@ lemma expand {ε : ℝ} (he : 0 < ε) (h : ℝ) : sq ε h =
   have hc := cont ε
   unfold sq
   rw [piece, piece, (endpoints he).1, (endpoints he).2,
-    ← integral_add_adjacent_intervals (b := 1/2) (c := 1)]
+    ← integral_add_adjacent_intervals (a := 0) (b := 1/2) (c := 1)]
   · ring
   all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
 

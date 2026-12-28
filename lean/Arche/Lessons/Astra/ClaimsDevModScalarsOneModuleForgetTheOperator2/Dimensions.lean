@@ -53,8 +53,9 @@ private lemma one : finrank ℚ (twice scalarT) = 1 := by
     have K := entries (h (!![0,0,0; 0,0,0; 1,0,0]) (by
       ext i j; fin_cases i <;> fin_cases j <;> norm_num [scalarT,mul_apply,Fin.sum_univ_succ]))
     norm_num [Fin.forall_fin_succ,shift,mul_apply,Fin.sum_univ_succ] at H K e
+    trace_state
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num <;> grind
+    fin_cases i <;> fin_cases j <;> norm_num <;> grind +verbose
   · intro x
     refine ⟨_,poly scalarT (x 0) 0 0,?_⟩
     intro i

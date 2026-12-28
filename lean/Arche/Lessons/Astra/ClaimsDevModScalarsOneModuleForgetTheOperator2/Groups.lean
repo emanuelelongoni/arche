@@ -23,7 +23,9 @@ theorem reach : reaches (ℤ × ℤ) ∧ ¬ reaches ℚ ∧ reaches (zmultiples 
   · have zero (u : ZMod 6 →+ ℤ) (x : ZMod 6) : u x = 0 := by
       have h := map_nsmul u 6 x
       rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul, map_zero] at h
-      omega
+      change 0 = (6 : ℕ) • u x at h
+      norm_num [nsmul_eq_mul] at h
+      exact h
     rintro ⟨n,u,x,h⟩
     simp [zero] at h
 
@@ -46,11 +48,17 @@ theorem groups : knows (ℤ × ℚ) ∧ ¬ knows ℚ ∧ knows (ZMod 12) ∧ kno
   exact (int_value (LinearMap.proj (R := ℤ) (φ := fun _ : Fin 3 => ℤ) 0).toAddMonoidHom
     (fun _ => 1) rfl t ht).exists
 
-theorem counterexample : ¬ Claim ∧
+lemma rational (f : ℚ →+ ℚ) (x : ℚ) : f x = x * f 1 := by
+  apply mul_left_cancel₀ (show (x.den : ℚ) ≠ 0 by exact_mod_cast x.den_ne_zero)
+  rw [← nsmul_eq_mul, ← map_nsmul,nsmul_eq_mul,mul_comm (x.den : ℚ) x,
+    Rat.mul_den_eq_num,← mul_assoc,mul_comm (x.den : ℚ) x,Rat.mul_den_eq_num]
+  simpa [zsmul_eq_mul] using map_zsmul f x.num (1:ℚ)
+
+theorem counterexample : (∀ (f : ℚ →+ ℚ) (x : ℚ), f x = x * f 1) ∧ ¬ Claim ∧
     (∀ r : ℤ, (∀ x : ℚ, r • x = 0) → r = 0) ∧
     (∀ (f : ℚ →+ ℚ) (x : ℚ), half (f x) = f (half x)) ∧
     (¬ ∃ r : ℤ, ∀ x : ℚ, half x = r • x) :=
-  ⟨false_faithful.1,faithful,half_comm,not_integer⟩
+  ⟨rational,false_faithful.1,faithful,half_comm,not_integer⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Groups

@@ -15,14 +15,15 @@ theorem step (C : Set M → Prop)
       (∀ r, 0 < r → r ≤ R → C (Metric.eball x r)) ∧
       ∀ W : Opens M, (W : Set M).Nonempty → C W → (W : Set M) ⊆ Metric.eball x R →
         Nonempty (W ≃ₘ⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ E))
+    (shrink : ∀ {x : M} {R : ℝ≥0∞} {u : Set M}, 0 < R → C (Metric.eball x R) →
+      IsOpen u → x ∈ u → ∃ r, 0 < r ∧ r ≤ R ∧ Metric.eball x r ⊆ u)
     (U : Set (Set M)) (ho : ∀ u ∈ U, IsOpen u) (hu : ⋃₀ U = univ) : Good E U := by
   classical
   choose R hr balls disc using small
   have point (x : M) : ∃ r, 0 < r ∧ r ≤ R x ∧ ∃ u ∈ U, Metric.eball x r ⊆ u := by
     obtain ⟨u,h,hx⟩ := mem_sUnion.mp (show x ∈ ⋃₀ U by rw [hu]; trivial)
-    obtain ⟨ε,he,hs⟩ := EMetric.isOpen_iff.mp (ho u h) x hx
-    exact ⟨min ε (R x), lt_min he (hr x), min_le_right _ _,u,h,
-      (Metric.eball_subset_eball (min_le_left _ _)).trans hs⟩
+    obtain ⟨ε,he,le,hs⟩ := shrink (hr x) (balls x _ (hr x) le_rfl) (ho u h) hx
+    exact ⟨ε,he,le,u,h,hs⟩
   choose r hp hR ref using point
   let v (x : M) := Metric.eball x (r x)
   obtain ⟨K,_,hk⟩ := isCompact_univ.elim_nhds_subcover v (fun x _ => Metric.eball_mem_nhds x (hp x))

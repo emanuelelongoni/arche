@@ -169,3 +169,46 @@ with Fig("table", 148) as f:
         f.dot(x, y, "a", 7)
     for (x, y), m in zip(seats, "ABCD"):
         f.text(x + (-20 if x < 128 else 20), y + 6, f"_{m}_")
+
+# ---------------------------------------------------------------- the subgroups turned over
+folder("dev.grp.abelian.turned-over.the-same-from-behind")
+
+
+def subgroups(m, n):
+    out = []
+    for d in (d for d in range(1, n + 1) if n % d == 0):
+        for e in (e for e in range(1, m + 1) if m % e == 0):
+            for a in range(e):
+                if n // d * a % e == 0:
+                    out.append(frozenset(((i * e + j * a) % m, j * d % n) for i in range(m // e) for j in range(n // d)))
+    return out
+
+
+def diagram(f, m, n, levels, gap, top, step):
+    """Rows by order, the trivial subgroup at the bottom."""
+    rows = [[h for h in subgroups(m, n) if len(h) == 2 ** k] for k in range(levels)]
+    # Rows are ordered so that the lines cross little: a subgroup stands near those that it contains.
+    at = {}
+    for k, row in enumerate(rows):
+        near = lambda h: sum(at[g][0] for g in rows[k - 1] if g < h) / max(1, sum(g < h for g in rows[k - 1])) if k else 0
+        row = sorted(row, key=lambda h: (near(h), sorted(h)))
+        links = [sum(g < h or h < g for r in rows for g in r) for h in row]
+        if links.count(max(links)) == 1:  # the one with the most lines stands in the middle
+            hub = row.pop(links.index(max(links)))
+            row.insert(len(row) // 2, hub)
+        for i, h in enumerate(row):
+            at[h] = (128 + (i - (len(row) - 1) / 2) * gap, top + step * (levels - 1 - k))
+    for low, high in zip(rows, rows[1:]):
+        for g in low:
+            for h in high:
+                if g < h:
+                    f.line(*at[g], *at[h], "h")
+    for x, y in at.values():
+        f.dot(x, y, "a", 4.6)
+    return [len(r) for r in rows]
+
+
+with Fig("fifteen", 196) as f:
+    assert diagram(f, 4, 4, 5, 36, 14, 42) == [1, 3, 7, 3, 1]
+with Fig("types", 160) as f:
+    assert diagram(f, 4, 2, 4, 56, 14, 44) == [1, 3, 3, 1]

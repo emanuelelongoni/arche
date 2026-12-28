@@ -104,3 +104,46 @@
 .ab-matrix [data-mark] {
   background: #f3cf9f;
 }
+.art .ab-line {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 0.9;
+}
+.art .ab-node {
+  cursor: pointer;
+  outline: none;
+}
+.art .ab-knot {
+  fill: var(--field);
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.ab-node:hover .ab-knot {
+  fill: var(--moss);
+}
+.ab-node:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .ab-over {
+  pointer-events: none;
+}
+.art .ab-ring {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.ab-small {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0 0.7em;
+  padding: 0 0.5em;
+  vertical-align: middle;
+  font-feature-settings: "tnum", "lnum";
+  text-align: center;
+  border-inline: 1.5px solid var(--ink-3);
+  border-radius: 8px;
+}
+.page .plate .ab-product {
+  margin: 0.8em 0;
+}

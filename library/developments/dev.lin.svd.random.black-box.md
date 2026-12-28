@@ -94,7 +94,7 @@ If $V$ has the first $k$ axes as columns, the first term is the smallest possibl
 
 ## The price on average
 
-How large is the price for random vectors? With the normal distribution one can calculate the average. The proof uses that the chances do not change if the axes are turned. So one may think that the axes of $A$ are the axes of the coordinates.
+How large is the price for random vectors? With the normal distribution one can calculate the average. We quote the result. Its proof uses that the chances do not change if the axes are turned. So one may think that the axes of $A$ are the axes of the coordinates.
 
 :::atom ana.sparse.matrix-mean | A random range is almost the best one
 Let $A$ be a real $m$ by $n$ matrix with the singular values $\sigma_1 \ge \cdots \ge \sigma_p$, where $p = \min(m, n)$. Let $1 \le k \le p$ and $q \ge 2$, and let $\Omega$ be an $n$ by $k + q$ matrix whose entries are independent standard Gaussian variables. Let $P$ be the matrix of the orthogonal projection of $\mathbb{R}^m$ onto the space spanned by the columns of $A\Omega$. Then

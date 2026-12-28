@@ -65,7 +65,7 @@ lemma flat {F : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hc : ContinuousOn F (I
     (hd : ∀ x ∈ Ioo a b, HasDerivAt F 0 x) : F a = F b := by
   have H := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
     (f' := fun _ => (0:ℝ)) hab hc hd intervalIntegrable_const
-  simpa [eq_comm] using H
+  simpa [sub_eq_zero,eq_comm] using H
 
 theorem one_corner (F : ℝ → ℝ) (hc : ContinuousOn F (Icc 0 1))
     (hd : ∀ x ∈ Ioo (0:ℝ) 1, x ≠ 1/2 → HasDerivAt F 0 x) :

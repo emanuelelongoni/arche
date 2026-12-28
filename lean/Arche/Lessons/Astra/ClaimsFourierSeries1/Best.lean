@@ -143,12 +143,12 @@ theorem certificate (hn : 3 ≤ n) (z : ZMod n → ℂ) :
     rw [he]
     exact mul_nonneg (by norm_num) (sum_nonneg ht)
   intro heq
-  rw [eq_div_iff hp, mul_comm] at heq
+  rw [eq_div_iff hp.ne', mul_comm] at heq
   rw [heq, sub_self, mul_zero] at he
   have hz := (sum_eq_zero_iff_of_nonneg ht).mp
     ((mul_eq_zero.mp he.symm).resolve_left (by norm_num))
   refine ⟨coeff z 0, coeff z 1, fun j => ?_⟩
-  rw [inversion]
+  rw [inversion z j]
   calc
     _ = ∑ k ∈ ({0,1} : Finset (ZMod n)), coeff z k * stdAddChar (k*j) := by
       refine (sum_subset (subset_univ _) ?_).symm

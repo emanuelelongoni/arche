@@ -71,8 +71,8 @@ theorem certificate {l : ℝ} (hl : 0 < l) (_hl' : l < 1) :
       (fun _ => rfl) a) 0
     simp [f] at bad
   · intro irr f g cf pf cg pg h
-    have hp : Periodic (fun x => f x - g x) 1 := fun x => by rw [pf x,pg x]
-    have e := kernel (cf.sub cg) hp irr fun x => by
+    have hp : Periodic (fun x => f x - g x) 1 := fun x => by simp only [pf x,pg x]
+    have e := kernel (f := fun x => f x - g x) (cf.sub cg) hp irr fun x => by
       have a := congrFun h x
       unfold average at a
       rw [intervalIntegral.integral_sub (cf.intervalIntegrable _ _) (cg.intervalIntegrable _ _)]

@@ -37,8 +37,7 @@ annotations:
   - '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
     [[grp.solvable.sn-not-solvable]].'
   packaging:
-  - Contradiction for the simplicity; then a citation. Exercise 9 gives a second route through a composition
-    series.
+  - Contradiction for the simplicity; then a citation. Exercise 9 gives a second route through a composition series.
 requires:
 - atom: grp.solvable.order-below-60-solvable
   capability: apply
@@ -52,3 +51,8 @@ requires:
 - atom: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five
   capability: apply
   reason: Verify A_5 actually is nonsolvable to prove uniqueness at the bound.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups2/Smallest.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups2.Smallest.certificate
+  scope: For every finite nonsolvable group of order at most 60 proves exact order, simplicity, noncommutativity
+    and isomorphism to A5 by excluding proper normal factors. Also verifies A5 has order 60 and is nonsolvable.

@@ -9,6 +9,7 @@ and the numbers. Reads the claims and records of Astra's reviews from GitHub.
 """
 import collections
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -30,6 +31,7 @@ import release_tree  # noqa: E402
 
 ONLINE = "origin/online"
 FIRST_DAY = datetime.date(2026, 12, 25)
+JUDGED = "This is not mathematics, so you judge it yourself."  # tools/desk/beyond.yaml
 KINDS = {"reading": "Reading", "page": "Page", "treatise": "Treatise", "subject": "Subject", "arc": "Arc", "atlas": "Atlas",
          "guide": "Guide", "story": "Story of the day", "inquiry": "Inquiry", "design": "Plan of an inquiry"}
 
@@ -193,6 +195,29 @@ for entry in yaml.safe_load(listed.read_text()) or [] if listed.exists() else []
         rests |= {u: entry["why"] for u in present if (u.startswith(name[:-1]) if name.endswith("*") else u == name)}
 
 
+# ---- what lies beyond mathematics ----
+
+def order_of(unit):
+    """Readings stand in the order of their inquiry."""
+    name = unit.partition(":")[2]
+    row = [r.get("exists") for r in designs.get(inquiry_of.get(name), {}).get("readings", [])]
+    return row.index(name) if name in row else len(row), name
+
+
+def named(pattern):
+    return sorted((u for u in present if (u.startswith(pattern[:-1]) if pattern.endswith("*") else u == pattern)), key=order_of)
+
+
+listed = Path("tools/desk/beyond.yaml")
+fields = yaml.safe_load(listed.read_text()) if listed.exists() else []
+beyond = {}  # text: its field
+for f in fields:
+    for part in f["parts"]:
+        part["texts"] = [u for pattern in part.pop("units", []) for u in named(pattern) if u not in before and u not in replaced]
+        beyond |= dict.fromkeys(part["texts"], f["field"])
+rests = {u: why for u, why in rests.items() if u not in beyond}
+
+
 def place_of(unit):
     """(title, address) of a text without a page of its own: exercises are called after the page where they stand."""
     kind, name = unit.split(":")
@@ -249,7 +274,7 @@ def triage(unit, changed=None):
 
 def finished(text):
     """Nothing is missing any more: certificates, those of the library included, Astra's review, the reading for the house style."""
-    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["lean"].get("unlisted") or text["draft"] or text["rests"])
+    return not text.get("beyond") and text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["lean"].get("unlisted") or text["draft"] or text["rests"])
 
 
 texts, covered = [], set()
@@ -275,7 +300,28 @@ for unit in present:
         "review": state, "lean": proved, "rests": rests.get(unit),
         "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "needs": needs([unit, *also]), **triage(unit),
     })
+    if unit in beyond:
+        texts[-1] |= {"beyond": beyond[unit], "draft": False, "needs": [], "route": "yours", "why": JUDGED, "batch": None, "asked": True, "look": []}
     covered |= {unit, *also}
+# The trees of tools/astra.py hold only what is checked, so the proposals are asked for by themselves.
+sheets = {path: blob.split()[2] for blob, path in (row.split("\t") for row in git("ls-tree", "-r", "-z", "HEAD", "docs/proposals/").split("\0") if row)}
+for f in fields:
+    for part in f["parts"]:
+        for page in part.pop("pages", []):
+            file = page["file"]
+            if file not in sheets:
+                continue
+            # A page with scripts, records or pictures beside it changes when one of them does.
+            parts = [file] if file.endswith(".md") else sorted(p for p in sheets if p.startswith(f"{file.rpartition('/')[0]}/"))
+            unit = f"beyond:{slug(re.sub(r'^docs/proposals/|/(build|index)[.]\w+$|[.]\w+$', '', file))}"
+            part["texts"].append(unit)
+            texts.append({
+                "id": unit, "kind": "beyond", "beyond": f["field"], "subject": f["field"], "group": part["name"], "path": f"/_desk/page/{file}", "file": file,
+                "title": page["title"], "says": page["says"], "mark": hashlib.sha256("".join(sheets[p] for p in parts).encode()).hexdigest()[:10],
+                "review": "unread", "lean": {"claims": 0, "open": 0, "used": 0, "bare": []}, "rests": None, "said": None, "pull": held.get(file), "draft": False,
+                "needs": [], "route": "yours", "why": JUDGED, "batch": None, "asked": True, "look": [], "house": False,
+            })
+KINDS["beyond"] = "Page"
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
 
 
@@ -346,7 +392,7 @@ except SystemExit as error:  # main and the working branch do not merge by thems
 
 # ---- every unit of the plan, on its level ----
 
-waits = {t["id"]: "ready" if t["ready"] and t["asked"] else "passing" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
+waits = {t["id"]: "ready" if t.get("beyond") or t["ready"] and t["asked"] else "passing" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
 
 
 def level(kind, planned):
@@ -405,6 +451,7 @@ out.write_text(json.dumps({
     "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
     "texts": texts,
     "rests": rests,
+    "beyond": [f for f in fields if any(part["texts"] for part in f["parts"])],
     "beside": beside,
     "groups": groups,
     "batches": [{**b, "day": str(b["day"])} for b in batches],

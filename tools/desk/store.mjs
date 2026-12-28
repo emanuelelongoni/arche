@@ -91,6 +91,7 @@ export function checks(text) {
   if (used) proof.push(bare.length ? `${bare.length} of the ${count(used, "theorem")} it takes from the library ${bare.length === 1 ? "has" : "have"} no Lean certificate: ${bare.map((b) => b.title).join("; ")}.` : `${used === 1 ? "The theorem it takes from the library is" : `All ${used} theorems it takes from the library are`} certified in Lean.`);
   if (bare.length) lacks.push(proof.at(-1));
   if (text.lean?.unlisted) lacks.push("Claude has not listed yet which of its own claims need a Lean certificate.");
+  if (text.beyond) return { lean: { state: open || bare.length ? "open" : own || used ? "done" : "none", says: proof }, astra: text.review === "read" ? { state: "done", says: "Astra's review is finished. It is not asked about this field any more." } : { state: "none", says: "Astra is not asked about this field. You are its reviewer." }, lacks };
   if (text.review !== "read") lacks.push(REVIEW[text.review]);
   if (text.house === false) lacks.push("Claude has not read it for the house style yet.");
   return { lean: { state: text.lean?.unlisted || lacks.some((l) => proof.includes(l)) ? "open" : own || used ? "done" : "none", says: proof }, astra: { state: text.review === "read" ? "done" : "open", says: REVIEW[text.review] }, lacks };
@@ -118,11 +119,12 @@ const settled = (text) => !text.draft && !text.rests && !checks({ ...text, house
 /**
  * How a finished text may go online, or null if it may not yet: "read" on its page or "listed" by the editor's approval,
  * "batch" when every drawn text of its batch is approved and no comment on the batch is open, "automatic" by its route.
+ * What lies beyond mathematics never goes by itself: an approval there is a judgement for Claude, not a yes to a release.
  * docs/releases/README.md says what each means. A drawn text that is not at the desk any more is online already.
  */
 export function passes(text, kept, texts) {
   const stands = standing(text, kept), talked = (t) => comments(t.id, kept).some((c) => c.open);
-  if (talked(text)) return null;
+  if (text.beyond || talked(text)) return null;
   // The editor's own approval stands in for the reading for the house style, and for nothing else that is missing.
   // An approval from before the desk kept how it was given counts as the weaker one.
   if (stands === "approved" && (text.ready || settled(text))) return kept.verdicts[text.id].how ?? "listed";
@@ -186,7 +188,7 @@ export function handing(kept, texts) {
     lines.push("## Verdicts");
     for (const [kind, name] of [["approve", "Approved"], ["back", "Sent back"], ["reject", "Rejected"]]) {
       const some = verdicts.filter(([, v]) => v.verdict === kind);
-      if (some.length) lines.push(`${name}:`, ...some.map(([id, v]) => `- ${v.title} (\`${id}\` as of \`${v.mark}\`)`));
+      if (some.length) lines.push(`${name}:`, ...some.map(([id, v]) => `- ${v.title} (\`${id}\` as of \`${v.mark}\`)${kind === "approve" && by[id]?.beyond ? `, ${by[id].beyond}: my judgement of it, not a yes to a release or a merge` : ""}`));
     }
     lines.push("");
   }

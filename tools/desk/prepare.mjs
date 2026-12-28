@@ -160,24 +160,27 @@ export async function build(site, tell) {
   await long("nice", ["npm", "run", "build"], { cwd: web, env }, (line) => tell("Building the site", line));
 }
 
-/** The texts, the levels and the numbers. Needs a Python of 3.10 or later; brings its own copy of PyYAML if there is none. */
+/** A Python of 3.10 or later that has PyYAML. If there is none, the desk makes its own beside its sites, once. */
+let found;
+export const python = (folder) => (found ??= seek(join(folder, "python")).catch((e) => { found = undefined; throw e; }));
+async function seek(own) {
+  const fine = (which, what) => run(which, ["-c", `import sys; assert sys.version_info >= (3, 10); ${what}`]).then(() => true, () => false);
+  const all = ["python3", "python3.14", "python3.13", "python3.12", "python3.11", "python3.10"];
+  for (const p of [join(own, "bin", "python"), ...all]) if (await fine(p, "import yaml")) return p;
+  for (const p of all) if (await fine(p, "import venv")) {
+    await run(p, ["-m", "venv", own]);
+    await run(join(own, "bin", "python"), ["-m", "pip", "install", "-q", "pyyaml"]);
+    return join(own, "bin", "python");
+  }
+  throw new Error("The desk needs Python 3.10 or later. On a Mac: brew install python");
+}
+
+/** The texts, the levels and the numbers. */
 export async function count(tools, site, file, tell) {
   tell("Counting");
-  const own = join(site, "..", "python");
-  const fine = (python, what) => run(python, ["-c", `import sys; assert sys.version_info >= (3, 10); ${what}`]).then(() => true, () => false);
-  let python = null;
-  for (const p of [join(own, "bin", "python"), "python3", "python3.14", "python3.13", "python3.12", "python3.11", "python3.10"]) if (await fine(p, "import yaml")) { python = p; break; }
-  if (!python) {
-    for (const p of ["python3", "python3.14", "python3.13", "python3.12", "python3.11", "python3.10"]) if (await fine(p, "import venv")) {
-      await run(p, ["-m", "venv", own]);
-      python = join(own, "bin", "python");
-      await run(python, ["-m", "pip", "install", "-q", "pyyaml"]);
-      break;
-    }
-  }
-  if (!python) throw new Error("The desk needs Python 3.10 or later. On a Mac: brew install python");
+  const which = await python(join(site, ".."));
   mkdirSync(join(file, ".."), { recursive: true });
-  const collect = () => long("nice", [python, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+  const collect = () => long("nice", [which, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
   // A branch may be merged and deleted while its texts are being counted. The second time it is no longer asked for.
   await collect().catch(collect);
 }

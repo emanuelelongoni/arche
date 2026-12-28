@@ -38,10 +38,10 @@ button:disabled { cursor: default; opacity: .45; }
 .top__home { display: flex; align-items: center; gap: 9px; text-decoration: none; }
 .top__home span { font-style: italic; font-size: 19px; color: var(--ink-4); margin-left: 1px; padding-top: 1px; }
 .top nav { display: flex; gap: 4px; }
-.top nav a { padding: 6px 15px 7px; border-radius: 999px; text-decoration: none; color: var(--ink-3); }
+.top nav a { padding: 6px 12px 7px; white-space: nowrap; border-radius: 999px; text-decoration: none; color: var(--ink-3); }
 .top nav a:hover { color: var(--ink); }
 .top nav a[aria-current] { background: var(--canopy-tint); color: var(--ink); }
-.top__end { display: flex; justify-content: flex-end; align-items: center; gap: 18px; font-size: 15px; }
+.top__end { white-space: nowrap; display: flex; justify-content: flex-end; align-items: center; gap: 18px; font-size: 15px; }
 .top__end .button { padding: 6px 15px 7px; }
 .job { padding: 9px 32px; text-align: center; font-size: 15px; background: var(--vellum); color: var(--ink-2); border-bottom: 1px solid var(--rule-soft); }
 .job pre { text-align: left; font: 12px/1.5 var(--font-mono); max-height: 240px; overflow: auto; white-space: pre-wrap; }
@@ -132,6 +132,28 @@ main > .all { margin: 14px 0 18px; }
 ins { text-decoration: none; background: var(--canopy-tint); border-radius: 3px; padding: 1px 2px; }
 del { color: var(--miss); text-decoration-thickness: 1px; background: var(--miss-soft); border-radius: 3px; padding: 1px 2px; }
 .nothing { padding: 64px 0; border-top: 1px solid var(--rule); font-size: 21px; font-style: italic; color: var(--ink-3); }
+
+/* ---- beyond mathematics ---- */
+.sheet-row { display: grid; grid-template-columns: 1fr auto auto; gap: 0 14px; align-items: baseline; padding: 9px 0 10px; border-bottom: 1px solid var(--rule-soft); }
+.sheet-row:last-child { border-bottom: 0; }
+.sheet-row p { max-width: 38em; margin-top: 2px; }
+/* A Markdown page of a proposal. */
+.sheet { max-width: 780px; font-size: 18px; line-height: 1.6; }
+.sheet h1 { font-size: 46px; line-height: 1.1; text-wrap: balance; margin-bottom: 24px; }
+.sheet h2 { margin: 52px 0 14px; }
+.sheet h3 { font-size: 21px; font-style: italic; margin: 32px 0 8px; }
+.sheet :is(p, ul, ol, pre, blockquote) { margin: 0 0 16px; }
+.sheet ul { list-style: disc; padding-left: 24px; }
+.sheet ol { list-style: decimal; padding-left: 26px; }
+.sheet li { margin-bottom: 5px; }
+.sheet li > :is(ul, ol) { margin: 5px 0 0; }
+.sheet blockquote { padding-left: 18px; border-left: 2px solid var(--fruit); color: var(--ink-3); }
+.sheet code { font: 14px/1.5 var(--font-mono); }
+.sheet pre { overflow-x: auto; padding: 14px 18px; background: var(--air-2); border: 1px solid var(--rule-soft); border-radius: 12px; }
+.sheet img { max-width: 100%; }
+.sheet .wide { margin: 22px calc(50% - min(50vw - 32px, 640px)) 26px; }
+.sheet table { width: auto; min-width: min(780px, 100%); margin: 0 auto; }
+main.sheet table :is(td, th) { text-align: left; vertical-align: top; padding: 8px 18px 9px 0; line-height: 1.45; }
 
 /* ---- project ---- */
 .key { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 34px 0 0; font-size: 15px; color: var(--ink-3); align-items: center; }

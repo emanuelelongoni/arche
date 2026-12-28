@@ -219,6 +219,19 @@ test("a pull request answers for the files that do not build, not for those that
   assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
 });
 
+test("what lies beyond mathematics needs no review by Astra, and never enters a release by itself", (t) => {
+  const s = desk(t), own = { ...text, id: "reading:dev.phil.a", beyond: "Philosophy", review: "unread", house: false, ready: false, asked: true, route: "yours" };
+  assert.deepEqual(checks(own).lacks, []);
+  assert.equal(checks(own).astra.state, "none");
+  decide(s, own, "approve");
+  assert.equal(standing(own, s.read()), "approved");
+  assert.deepEqual(release(s.read(), [own]), []);
+  assert.equal(passes({ ...own, ready: true }, s.read(), [own]), null);
+  assert.match(handing(s.read(), [own]).words, /Philosophy: my judgement/);
+  // Its mathematics still needs certificates.
+  assert.equal(checks({ ...own, lean: { claims: 1, open: 1 } }).lacks.length, 1);
+});
+
 test("two branches that add a rule to a style sheet at the same place both keep theirs, whole", () => {
   const top = ".top {\n  color: red;\n}\n", end = ".pin {\n  height: 100%;\n}\n";
   const one = ".a .top {\n  --sign: var(--c);\n}\n", other = ".b .top,\n.c .top {\n  --sign: var(--c);\n}\n";

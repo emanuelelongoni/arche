@@ -62,7 +62,7 @@ const STANDS = {
   rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
 };
 const KIND = { reading: "Reading", inquiry: "Inquiry", design: "Plan of an inquiry", page: "Full page", treatise: "Treatise", subject: "Subject", arc: "Arc", atlas: "Atlas", story: "Story", guide: "Guide" };
-const those = (stand) => S.texts.filter(STANDS[stand][1]);
+const those = (stand) => S.texts.filter((t) => !t.beyond && STANDS[stand][1](t));
 
 
 // ---- today ----
@@ -116,9 +116,10 @@ function task(t) {
 
 function stand(t) {
   const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
-  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.ready || t.passes ? "Approved" : "Approved, not finished";
+  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.beyond || t.ready || t.passes ? "Approved" : "Approved, not finished";
   if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
   if (t.standing === "rejected") return "Rejected";
+  if (t.beyond) return open ? `${many(open, "comment")}, not sent back yet` : settled ? "Changed after your comments" : "";
   if (open) return `${many(open, "comment")}, not sent back yet`;
   if (settled) return "Changed after your comments";
   if (t.rests) return "Being reworked";
@@ -201,6 +202,26 @@ function fixes(title, texts) {
         h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
 }
 const one = async (t) => { chosen.clear(); asking = false; if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved.", h("button", { onclick: () => send("undo", { ids: [t.id] }) }, "Undo")); };
+
+
+// ---- beyond mathematics ----
+
+/** Fields that the editor judges alone: neither Astra nor the reading for the house style stands before them. */
+function beyond() {
+  const by = new Map(S.texts.map((t) => [t.id, t])), fields = S.beyond ?? [];
+  const row = (t) => h("div.sheet-row", {}, h("div", {}, h("a.text__title", { href: t.path }, rich(t.title)), t.says && h("p.small", {}, t.says)),
+    h("span.small", {}, stand(t) || (t.kind === "beyond" ? "" : KIND[t.kind])), t.kind !== "beyond" && signs(t));
+  return [
+    h("h1", {}, "Beyond mathematics"),
+    h("p.lead", {}, "First samples from four other fields. Astra does not check them: you are their reviewer. Comment on any part, send back, or approve. An approval is your judgement for Claude; nothing here goes online or is merged by it. The sign for Lean speaks only of the mathematics inside a text."),
+    h("div", { style: "margin-top:44px" }, fields.length ? fields.map((f) => {
+      const all = f.parts.flatMap((p) => p.texts).map((id) => by.get(id)).filter(Boolean), left = all.filter((t) => t.standing === "open");
+      return h("section.group", {},
+        h("header", {}, h("h2", {}, f.field), h("p.small", {}, f.says), h("p.small", {}, left.length ? `${n(left.length)} of ${n(all.length)} to judge` : "All judged"), left.length > 0 && h("a.button", { href: left[0].path }, left.length < all.length ? "Go on" : "Begin here")),
+        h("div", {}, f.parts.map((p) => { const own = p.texts.map((id) => by.get(id)).filter(Boolean); return own.length > 0 && [h("p.under", {}, p.name), own.map(row)]; })));
+    }) : h("p.nothing", {}, "Nothing is written beyond mathematics yet, or it has not been fetched.")),
+  ];
+}
 
 
 // ---- project ----
@@ -446,7 +467,7 @@ function fetching() {
 
 // ---- drawing ----
 
-const VIEWS = { today, review, project, online, published };
+const VIEWS = { today, review, beyond, project, online, published };
 
 function ago(at) {
   const minutes = Math.round((Date.now() - new Date(at)) / 6e4);

@@ -50,6 +50,46 @@ lemma towards (R : Room ι) (i : ι) (z : Plane) (hz : view R (R.wall i).picture
   change w.level ≤ w.normal z
   nlinarith
 
+lemma along (w : Wall) (x z : Plane) (hz : z ∈ w.side) {t u : ℝ} (ht : t < 1)
+    (hu : t < u) (hu' : u < 1) (h : ray x z t ∈ w.side) : ray x z u ∈ w.side := by
+  simp only [Wall.side,mem_ofPred_eq,ray,map_add,map_smul,smul_eq_mul] at hz h ⊢
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr ht)
+  linear_combination (1-u)*h + (u-t)*hz
+
+lemma kernel (R : Room ι) (z : Plane) (hz : ∀ i, z ∈ (R.wall i).side)
+    (x : Plane) (hx : x ∈ R.area) : view R x z := by
+  have hc : Continuous (ray x z) := by unfold ray; fun_prop
+  have cls := (R.closed.preimage hc).inter (isClosed_Icc (a := (0:ℝ)) (b := 1))
+  rw [view,segment_eq_image]
+  apply image_subset_iff.mpr
+  apply cls.Icc_subset_of_forall_mem_nhdsWithin
+  · simpa [ray] using hx
+  rintro t ⟨h,_,ht⟩
+  have cont := (hc.tendsto t).mono_left (nhdsWithin_le_nhds (s := Ioi t))
+  have a : ∀ᶠ u in 𝓝[>] t, t < u := self_mem_nhdsWithin
+  have b : ∀ᶠ u in 𝓝[>] t, u < 1 := mem_nhdsWithin_of_mem_nhds (gt_mem_nhds ht)
+  rcases R.patch _ h with hi | ⟨i,j,e|e⟩
+  · exact cont hi
+  · obtain ⟨hi,hj⟩ := e.self_of_nhds.mp h
+    filter_upwards [a,b,cont.eventually e] with u hu hu' he
+    exact he.mpr ⟨along _ _ _ (hz i) ht hu hu' hi,along _ _ _ (hz j) ht hu hu' hj⟩
+  · have hh := e.self_of_nhds.mp h
+    filter_upwards [a,b,cont.eventually e] with u hu hu' he
+    exact he.mpr (hh.imp (along _ _ _ (hz i) ht hu hu') (along _ _ _ (hz j) ht hu hu'))
+
+theorem certificate [Fintype ι] (R : Room ι) (size : 3 ≤ Fintype.card ι)
+    (h : ∀ t : Finset ι, t.card = 3 → ∃ z ∈ R.area, ∀ i ∈ t, view R (R.wall i).picture z) :
+    ∃ z ∈ R.area, ∀ x ∈ R.area, view R x z := by
+  obtain ⟨z,hz⟩ := meet (d := 3) Finset.univ (fun i => (R.wall i).side)
+    (by simp [Plane]) (by simpa) (fun i _ => convex_halfSpace_ge (R.wall i).normal.isLinear _) (by
+      intro t _ card
+      obtain ⟨z,_,v⟩ := h t card
+      exact ⟨z,fun i hi => towards R i z (v i hi)⟩)
+  have see := kernel R z (fun i => hz i (Finset.mem_univ _))
+  obtain ⟨t,_,ht⟩ := Finset.exists_subset_card_eq
+    (show 3 ≤ (Finset.univ : Finset ι).card by simpa)
+  obtain ⟨x,hx,_⟩ := h t ht
+  exact ⟨z,see x hx (right_mem_segment ℝ x z),see⟩
 
 end
 end Arche.Lessons.Astra.ClaimsHelly1.Gallery

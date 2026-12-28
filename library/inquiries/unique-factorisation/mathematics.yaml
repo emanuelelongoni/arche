@@ -1,0 +1,156 @@
+# What the text states in its own words, for a certificate.
+- id: indivisible-step-four
+  place: 'Try indivisible'
+  claim: 'Let $W$ be the set of positive integers that leave the remainder $1$ on division by $4$. A number $n > 1$ in $W$ is not a product of two numbers greater than $1$ in $W$ if and only if $n$ is a prime number, or $n = pq$ with primes $p, q$, possibly equal, that leave the remainder $3$.'
+  lean:
+    status: open
+- id: prime-in-step-four
+  place: 'Try kinds'
+  claim: 'Let $W$ be as before and let $p$ be a prime number in $W$. If $a, b, c \in W$ and $ab = pc$, then $p$ divides $a$ or $b$, and the quotient is in $W$. But $9$ divides $21 \cdot 21$ and not $21$.'
+  lean:
+    status: open
+- id: couples-count
+  place: 'Try couples'
+  claim: 'Let $k \ge 1$ and let $n$ be a product of $2k$ different primes with the remainder $3$ on division by $4$. Then $n$ has exactly $(2k-1)(2k-3)\cdots3\cdot1$ factorisations, up to order, into irreducible elements of the monoid of positive integers congruent to $1$ modulo $4$.'
+  lean:
+    status: open
+- id: step-unique
+  place: 'The law "When the number of factors is fixed", 1'
+  claim: 'Let $m \ge 1$. In the monoid of positive integers congruent to $1$ modulo $m$ factorisation into irreducible elements is unique up to order if and only if $\varphi(m) = 1$, so if and only if $m$ is $1$ or $2$.'
+  lean:
+    status: open
+- id: step-lengths
+  place: 'The law "When the number of factors is fixed", 2; try fixed, try fails'
+  claim: 'Let $m \ge 1$. In the monoid of positive integers congruent to $1$ modulo $m$ any two factorisations of the same element into irreducible elements have the same number of factors if and only if $\varphi(m) \le 2$, so if and only if $m \in \{1,2,3,4,6\}$.'
+  lean:
+    status: open
+- id: three-square-classes
+  place: 'Try fails, the second case; try eight'
+  claim: 'Let $m \ge 1$ and let $p, q, l$ be primes whose remainders $r, s, t$ modulo $m$ satisfy $r^2 = s^2 = t^2 = 1$, $rs = t$, and $r, s, t \ne 1$ in $\mathbb Z/m$. Then $pql$, $p^2$, $q^2$, $l^2$ are irreducible in the monoid of positive integers congruent to $1$ modulo $m$, and $(pql)^2 = p^2q^2l^2$.'
+  lean:
+    status: open
+- id: missing-minus
+  place: 'Try minus'
+  claim: 'If $1 + X$, $1 + X^3$, $1 + X + X^2$ or $1 + X^2 + X^4$ is a product of two real polynomials without negative coefficients, one of the two is constant. And $(1+X)(1+X^2+X^4) = (1+X+X^2)(1+X^3)$.'
+  lean:
+    status: open
+- id: splitting-a-row
+  place: 'The law "Splitting a row", try why'
+  claim: 'Let $n \ge 2$. The unordered pairs $\{A, B\}$ of sets of integers $\ge 0$ for which $(a, b) \mapsto a + b$ is a bijection $A \times B \to \{0, \dots, n-1\}$ are in bijection with the finite sequences $(d_1, \dots, d_k)$, $k \ge 1$, of integers $d_i \ge 2$ with $d_1 \cdots d_k = n$.'
+  lean:
+    status: open
+- id: blocks
+  place: 'Try why'
+  claim: 'Let $n \ge 2$, let $A, B$ be sets of integers $\ge 0$ such that $(a, b) \mapsto a + b$ is a bijection $A \times B \to \{0, \dots, n-1\}$, let $1 \in A$, and let $d$ be the smallest element of $B$ other than $0$. Then $d$ divides $n$ and every element of $B$, and $A$ is a union of blocks $\{kd, kd+1, \dots, kd+d-1\}$.'
+  lean:
+    status: open
+- id: six-does-not-split
+  place: 'Try norm'
+  claim: 'In $\mathbb Z[\sqrt{-5}]$ the numbers $2$, $3$, $1 + \sqrt{-5}$ and $1 - \sqrt{-5}$ are irreducible, and the units are $1$ and $-1$.'
+  lean:
+    status: open
+- id: right-shape-is-principal
+  place: 'The passage after the piece "lattice"'
+  claim: 'A nonzero ideal $L$ of $\mathbb Z[\sqrt{-5}]$ is principal if and only if there is a complex number $\alpha \ne 0$ with $L = \alpha\,\mathbb Z[\sqrt{-5}]$.'
+  lean:
+    status: open
+- id: two-shapes
+  place: 'The law "Two shapes", try shortest'
+  claim: 'Let $s = \sqrt{-5}$ and let $L \ne 0$ be an ideal of $\mathbb Z[s]$. Then there is a complex number $\alpha \ne 0$ with $L = \alpha(\mathbb Z + \mathbb Z s)$ or $L = \alpha(\mathbb Z + \mathbb Z\frac{1+s}2)$, and never both.'
+  lean:
+    status: open
+- id: five-primes
+  place: 'Try primes'
+  claim: 'For $p = 3, 7, 23, 29, 41$ the ring $\mathbb Z[\sqrt{-5}]$ has an ideal of index $p$. Such an ideal is principal if and only if $p = a^2 + 5b^2$ with integers $a, b$. This holds for $29$ and $41$ and not for $3, 7, 23$, and $6$, $14$, $46$ are of the form $a^2 + 5b^2$.'
+  lean:
+    status: open
+- id: fermat-twenty-six
+  place: 'Try coprime, try sandwich'
+  claim: 'If $x, y$ are integers with $x^2 + 2 = y^3$, then $x = \pm5$ and $y = 3$. Here $x$ is odd, and $x + \sqrt{-2}$ and $x - \sqrt{-2}$ have only the common divisors $\pm1$ in $\mathbb Z[\sqrt{-2}]$.'
+  lean:
+    status: open
+- id: cube-form
+  place: 'The passage before the piece "cubes"'
+  claim: 'Let $k \ge 1$ and $x, a, b$ be integers and $u$ a complex number with $u^2 = -k$. If $x + u = (a + bu)^3$, then $b(3a^2 - kb^2) = 1$, so $b = \pm1$ and $3a^2$ is $k + 1$ or $k - 1$.'
+  lean:
+    status: open
+- id: twenty-seven
+  place: 'Try traitor'
+  claim: 'Let $u = \sqrt{-26}$. In $\mathbb Z[u]$ the numbers $3$, $1 + u$ and $1 - u$ are irreducible, $27 = 3^3 = (1+u)(1-u)$, the only common divisors of $1 + u$ and $1 - u$ are $\pm1$, and neither of them is a cube.'
+  lean:
+    status: open
+- id: nineteen
+  place: 'Try nineteen'
+  claim: '$18^2 + 19 = 7^3$, there are no integers $a, b$ with $18 + \sqrt{-19} = (a + b\sqrt{-19})^3$, and $\bigl(\frac{3+\sqrt{-19}}2\bigr)^3 = -18 + \sqrt{-19}$.'
+  lean:
+    status: open
+- id: seven-common-factor
+  place: 'Try common'
+  claim: 'Let $w = \sqrt{-7}$ and $R = \mathbb Z[\frac{1+w}2]$. Then $1^2 + 7 = 2^3$, the number $2$ divides $1 + w$ and $1 - w$ in $R$, and $1 + w$ is not a cube in $R$.'
+  lean:
+    status: open
+- id: row-ends
+  place: 'Try longest'
+  claim: 'For an integer $q \ge 2$ the number $n^2 + n + q$ with $n = q - 1$ is $q^2$, so not a prime number.'
+  lean:
+    status: open
+- id: primes-in-a-row
+  place: 'The law "Primes in a row", try composite, try straight, try finish'
+  claim: 'Let $q \ge 2$ and $\theta = \frac{1+\sqrt{1-4q}}2$. All numbers $n^2 + n + q$ with $0 \le n \le q - 2$ are prime if and only if $\mathbb Z[\theta]$ is a unique factorisation domain. In that case every ideal of $\mathbb Z[\theta]$ is principal.'
+  lean:
+    status: open
+- id: few-are-enough
+  place: 'Try seven'
+  claim: 'Let $q \ge 2$. If $k^2 + k + q$ is a prime number for all integers $k \ge 0$ with $3(k+1)^2 \le 4q - 1$, then $n^2 + n + q$ is a prime number for all integers $n$ with $0 \le n \le q - 2$.'
+  lean:
+    status: open
+- id: even-world
+  place: 'Try even'
+  claim: 'In the monoid consisting of $1$ and all even positive integers the irreducible elements are exactly the numbers $2u$ with $u$ odd and positive. Any two factorisations of an element into irreducible elements have the same number of factors, but $36 = 2 \cdot 18 = 6 \cdot 6$ are two different ones.'
+  lean:
+    status: open
+- id: row-of-two-power
+  place: 'Try powers'
+  claim: 'For $k \ge 1$ there are exactly $2^{k-1}$ unordered pairs $\{A, B\}$ of sets of integers $\ge 0$ for which $(a, b) \mapsto a + b$ is a bijection $A \times B \to \{0, \dots, 2^k - 1\}$.'
+  lean:
+    status: open
+- id: shapes-minus-six
+  place: 'Try six2'
+  claim: 'Let $s = \sqrt{-6}$ and let $L \ne 0$ be an ideal of $\mathbb Z[s]$. Then there is a complex number $\alpha \ne 0$ with $L = \alpha(\mathbb Z + \mathbb Z s)$ or $L = \alpha(\mathbb Z + \mathbb Z\frac s2)$, never both, and both occur. The numbers $2$, $5$, $2 + s$ and $2 - s$ are irreducible in $\mathbb Z[s]$, and $10 = 2 \cdot 5 = (2+s)(2-s)$.'
+  lean:
+    status: open
+- id: two-and-two
+  place: 'Try thirds'
+  claim: 'The numbers $2$ and $1 \pm \sqrt{-3}$ are irreducible in $\mathbb Z[\sqrt{-3}]$, and $1 + \sqrt{-3}$ is not $2$ times a unit there. In $\mathbb Z[\frac{1+\sqrt{-3}}2]$ both $1 + \sqrt{-3}$ and $1 - \sqrt{-3}$ are $2$ times a unit, and $2$ is irreducible.'
+  lean:
+    status: open
+- id: at-most-h-primes
+  place: 'Try pigeon, try ratio'
+  claim: 'Let $m \ge 1$ and $h = \varphi(m)$. An irreducible element of the monoid of positive integers congruent to $1$ modulo $m$ has at most $h$ prime factors, counted with multiplicity.'
+  lean:
+    status: open
+- id: ratio-of-lengths
+  place: 'Try ratio'
+  claim: 'Let $m \ge 1$ with $h = \varphi(m) \ge 2$. If an element other than $1$ of the monoid of positive integers congruent to $1$ modulo $m$ has factorisations into $k$ and into $l$ irreducible elements, then $k \le \frac h2 l$.'
+  lean:
+    status: open
+- id: zero-one-ten
+  place: 'Try overlap'
+  claim: 'Every word over $\{0,1\}$ of length at most $2$ is in at most one way a product of the words $0$, $01$, $10$, and $010 = 0 \cdot 10 = 01 \cdot 0$.'
+  lean:
+    status: open
+- id: read-from-the-end
+  place: 'Try backwards'
+  claim: 'Every word over $\{0,1\}$ is in at most one way a product of the words $0$, $01$, $11$. For $k \ge 1$ the word $01^{2k-1}$ is such a product that begins with $01$, and $01^{2k}$ is one that begins with $0$.'
+  lean:
+    status: open
+- id: missing-splinter
+  place: 'The law "The missing splinter", try splinter, try converse'
+  claim: 'Let $M$ be a submonoid of the free monoid on a set. Every element of $M$ is in only one way a product of irreducible elements of $M$ if and only if for all words $u, v, w$ with $u, v, uw, wv \in M$ also $w \in M$.'
+  lean:
+    status: open
+- id: four-short-words
+  place: 'Try enough'
+  claim: 'If $C$ is a set of nonempty words of length at most $2$ over $\{0,1\}$ such that every word is in at most one way a product of elements of $C$, then $C$ has at most $4$ elements, and there is such a set with $4$ elements.'
+  lean:
+    status: open

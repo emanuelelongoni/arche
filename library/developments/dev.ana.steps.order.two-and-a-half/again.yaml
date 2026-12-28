@@ -1,7 +1,8 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: "One step, and then all of them"
   ask: >-
-    One step errs by at most $Ch^{p+1}$. Why is the whole error of the size of $h^p$, and why does the growth of old errors not spoil this?
+    A calculation begins on the true curve. One step from this curve errs by at most $Ch^{p+1}$, and a step enlarges distances by at most the
+    factor $1 + hL$. Why is the whole error at most a constant times $h^p$?
   say: >-
     There are $\frac Th$ steps, and they use up one power of $h$. An old error is enlarged by at most $1 + hL$ in each step, and after all
     steps by at most $e^{LT}$. This number does not know $h$.
@@ -14,13 +15,14 @@
     direction there.
 - part: "Ask more often"
   ask: >-
-    Why can a method that asks $s$ times, each time using only earlier answers, not have an order larger than $s$?
+    A method asks $s$ times in each step. Each place where it asks, and also the new value, is the old value plus $h$ times a fixed combination of
+    the earlier answers. Why can its order for $y' = y$ not be larger than $s$?
   say: >-
     For $y' = y$ each question raises the degree in $h$ by one at most. So a step multiplies by a polynomial of degree at most $s$. For the
     order $p$ it must agree with $e^h$ up to the term with $h^p$, and this term is not $0$.
 - part: "Too many steps"
   ask: >-
-    When do smaller steps make a calculation worse?
+    When can smaller steps make a calculation worse?
   say: >-
-    When rounding takes over. Each step adds a rounding error of up to $\rho$, and more steps add more of them. The bound contains $Ch^p +
-    \frac{\rho}{h}$. The first part falls with $h$ and the second one grows.
+    When rounding takes over. Each step can add a rounding error of up to $\rho$, and more steps can add more of them. The bound contains $Ch^p +
+    \frac{\rho}{h}$. The first part falls with $h$ and the second one grows. The error itself may be luckier than the bound.

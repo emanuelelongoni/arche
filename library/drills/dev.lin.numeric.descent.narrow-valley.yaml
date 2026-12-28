@@ -4,7 +4,7 @@ piles:
   title: Down along the axes
   show: 2
   place: after "together go too far"
-  note: '*Solve one equation, and you stand lower.* For how much lower, use the residual of that equation. And before you
+  note: '*Solve one equation, and you stand lower*, unless it was satisfied already. For how much lower, use the residual of that equation. And before you
     speak of a lowest point, make sure that there is one.'
   items:
   - id: dev.lin.numeric.descent.narrow-valley/two-steps
@@ -106,6 +106,8 @@ piles:
     explanation: The point $x_3$ is the lowest one in the span of $b, Ab, A^2b$. If $A$ has only three rows, this span is
       the whole space here, because the method did not end earlier, and $x_3$ is the solution. The next direction corrects
       the residual $r_2$, so it is in general not a multiple of $r_2$, and no more than $x_3 = x_2 + \alpha_2p_2$ is said.
+      An example for both false sentences has four rows. Let $A$ have the diagonal $1, 2, 2, 2$, the number $-1$ beside the diagonal and $0$ elsewhere,
+      and let $b = (1, 0, 0, 0)$. Then $x_2 = (2, 1, 0, 0)$ with the residual $(0, 0, 1, 0)$, and $x_3 = (3, 2, 1, 0)$ with the residual $(0, 0, 0, 1)$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley2/Third.lean

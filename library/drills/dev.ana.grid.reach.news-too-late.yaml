@@ -14,26 +14,29 @@ piles:
     question: Each new value is calculated from the old values at the place itself, one place to the left and two places
       to the left. The places are half a metre apart, and a step takes $0.1$ seconds.
     rows:
-    - Smallest place on which the value at the place $20$ after $1$ second can depend
-    - Largest such place
+    - Smallest place, in metres, on which the value at $20$ metres after $1$ second can depend
+    - Largest such place, in metres
     - Greatest speed to the right, in metres a second, at which the table still hears enough
     answer:
     - 10
     - 20
     - 10
     explanation: One second is ten steps. In each step the news comes at most one metre further from the left, and never
-      from the right. So the value depends only on places from $10$ to $20$. A shape may move at most one metre in $0.1$
-      seconds.
+      from the right. So the value depends only on places from $10$ to $20$ metres. A shape may move at most one metre in
+      $0.1$ seconds.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridReachNewsTooLate2/Reach.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Reach.stretch
+      scope: "Exact sites after ten steps, endpoints 10 and 20, dependency and greatest speed 10 for interval coverage."
   - id: dev.ana.grid.reach.news-too-late/which-steps
     marks: {purpose: find-the-longest-step, capability: apply, about: [ana.grid.reach], needs: [], world: a river, load: 1,
       belief: The step in time only decides how exact the result is.}
     form: choice
     many: true
     question: A shape moves to the right at $3$ metres a second. The table has a value at every metre, and it asks the place
-      itself and the left neighbour. With which steps in time does it hear from the place on which the true value depends?
+      itself and the left neighbour. With which steps in time does the place on which the true value depends lie between
+      the places asked, or on one of them?
     options:
     - $0.2$ seconds
     - $\frac13$ second
@@ -50,8 +53,10 @@ piles:
     explanation: In one step of $k$ seconds the shape moves by $3k$ metres, and the news by at most one metre. So one needs
       $3k \le 1$. With $k = \frac13$ the true place is just at the end of the stretch.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridReachNewsTooLate2/Reach.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Reach.steps
+      scope: "For interval coverage the choices are 0.2 and one third, including the endpoint. For literal one-step sampling only one third hits the foot."
 - name: between
   title: Read off the chord
   show: 2
@@ -76,14 +81,17 @@ piles:
     explanation: 'The new value is $\frac34$ of the old one and $\frac14$ of its left neighbour: $6 + 0$, $3 + 2$ and $0
       + 1$. Together this is $12$, as before. The rule moves the water and loses none, but the top is lower.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridReachNewsTooLate2/Chord.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Chord.certificate
+      scope: "Applies the stated rule on every integer site, giving 6,5,1 and zero elsewhere, with total 12 and lower peak."
   - id: dev.ana.grid.reach.news-too-late/finer
     marks: {purpose: price-of-exactness, capability: apply, about: [ana.grid.upwind], needs: [], world: a river, load: 2,
       belief: Twice the work halves the error.}
     form: numbers
-    question: A river is calculated with $r = \frac12$ up to a fixed time. Then the calculation is repeated with half the
-      distance between the places and half the step in time.
+    question: A river is calculated with $r = \frac12$ up to a fixed time. This time is a whole number of steps. Then the
+      calculation is repeated on the same stretch, with half the distance between the places and half the step in time.
+      The work is the number of new values.
     rows:
     - By which number is the bound for the error divided?
     - By which number is the work multiplied?
@@ -95,8 +103,10 @@ piles:
     explanation: The bound is $\frac M2(1 - r)h\,ct$, and only $h$ has changed. There are twice as many lines, each with
       twice as many values. With $r = \frac34$ in place of $\frac12$ the factor $1 - r$ is halved.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridReachNewsTooLate2/Finer.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Finer.certificate
+      scope: "Ratios of the displayed error bounds at fixed travel distance, with work counted as updated grid values when both step and column counts double."
 - name: both
   title: What does hearing prove?
   show: 2
@@ -125,8 +135,10 @@ piles:
       right neighbour, in the middle. The first rule asks only the left. The third one hears enough, but for some smooth
       shapes its error grows without bound. The last one moves the shape to the right.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridReachNewsTooLate2/Direction.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Direction.certificate
+      scope: "All four options at fixed travel distance. A vanishing uniform error bound for right-neighbour averaging, a smooth bump defeating the two left-neighbour rules, and a single smooth periodic profile with unbounded centred-rule errors at sampled grid points."
   - id: dev.ana.grid.reach.news-too-late/what-follows
     marks: {purpose: what-the-condition-says, capability: recognise, about: [ana.grid.reach], needs: [], world: a river,
       load: 2, belief: 'If the condition fails, the result is wrong for every start.'}
@@ -148,5 +160,7 @@ piles:
       So there is a smooth start for which the values do not converge. For other starts, such as a constant one, they may
       still be right.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridReachNewsTooLate2/What.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.What.certificate
+      scope: "A smooth bump defeats every three-site rule at r=3/2. Equal averaging preserves constants and bounds, and the zero rule annihilates all inputs."

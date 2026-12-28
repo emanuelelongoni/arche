@@ -3,8 +3,8 @@ kind: witness
 cluster: ana-pieces
 status: draft
 title: A flat triangle in a valley
-gist: Two corners stand high on the two slopes of a valley, and the third one lies between them on the bottom, very near
-  to their connection.
+gist: Two corners stand high on the two slopes of a valley, and the third one lies between them on the bottom, very
+  near to their connection.
 body: |-
   Let $u(x,y)=x^2$, so $\nabla u(0)=0$. Let $0<\delta<h<1$, and let $T$ be the triangle with the corners $(-h,0)$, $(h,0)$ and $(0,\delta)$. It contains $0$ and has the diameter $2h$. The values at the corners are $h^2$, $h^2$ and $0$. So $\ell(x,y)=h^2-\frac{h^2}\delta y$, and
   $$\nabla\ell=\Bigl(0,\,-\frac{h^2}\delta\Bigr).$$
@@ -20,3 +20,9 @@ requires:
 - atom: ana.pieces.triangle
   capability: apply
   reason: Use the largest angle of the triangle.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation2/Valley.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation2.Valley.certificate
+  scope: Explicit sequence of nondegenerate triangles containing zero with vanishing diameters but nonconvergent
+    gradients for x squared. Includes unique affine interpolation, the cubic divergence and both angle limits. For
+    the contrasting right triangles the gradient error for this surface is bounded directly by h.

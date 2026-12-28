@@ -92,8 +92,8 @@ piles:
       belief: Rounding always loses something.}
     form: choice
     many: true
-    question: Here $[x]$ is the greatest whole number that is at most $x$. Which maps are bijections of the set of all pairs
-      $(q, p)$ of whole numbers?
+    question: Here $[x]$ is the greatest integer that is at most $x$. Which maps are bijections of the set of all pairs
+      $(q, p)$ of integers, negative ones included?
     options:
     - $(q, p) \mapsto (q + [\frac{p}{10}],\ p)$
     - $(q, p) \mapsto ([\frac q2],\ p)$
@@ -123,14 +123,14 @@ piles:
       $5$.
     rows:
     - Steps until a point of the cycle of length $4$ is back
-    - Least number of steps after which all points are back at once
+    - Least positive number of steps after which all points are back at once
     - Number of points that go to a given point in one step
     answer:
     - 4
     - 60
     - 1
     explanation: A point in a cycle of length $4$ returns after $4$ steps. All points are back at the same time after a
-      number of steps that $3$, $4$ and $5$ divide, and the least one is $60$. In a bijection each point has exactly one
+      number of steps that $3$, $4$ and $5$ divide, and the least positive one is $60$. In a bijection each point has exactly one
       that leads to it.
     lean:
       status: certified

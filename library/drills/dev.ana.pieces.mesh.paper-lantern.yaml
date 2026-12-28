@@ -11,7 +11,8 @@ piles:
     marks: {purpose: plane-through-three-points, capability: apply, about: [ana.pieces.false-small], needs: [], world: a
         valley, load: 1, belief: The plane has nearly the slope of the surface below it.}
     form: numbers
-    question: On the surface $z = x^2$ lay the plane through the points above $(-0.2, 0)$, $(0.2, 0)$ and $(0, d)$.
+    question: On the surface $z = x^2$ lay the plane through the points above $(-0.2, 0)$, $(0.2, 0)$ and $(0, d)$, with
+      $d > 0$.
     rows:
     - Height of the plane above $(0, 0)$
     - Slope in the direction of $y$ for $d = 0.1$
@@ -24,8 +25,10 @@ piles:
       above $(0, 0)$ it has the height $0.04$, where the surface has $0$. It falls by $0.04$ on the way $d$. This gives
       $-0.4$ and $-4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesMeshPaperLantern2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Plane.certificate
+      scope: "Solves all three incidence equations, gives the general plane for nonzero d, and proves both numerical slope values uniquely."
   - id: dev.ana.pieces.mesh.paper-lantern/which-families
     marks: {purpose: which-triangles-are-safe, capability: recognise, about: [ana.pieces.triangle], needs: [], world: triangles
         on a surface, load: 2, belief: Thin triangles are always dangerous.}
@@ -51,8 +54,10 @@ piles:
       A fixed shape has a fixed sine, even with an angle of $179$ degrees, and then the bound goes to $0$ with $h$. In the
       third kind the angle at the top goes to $180$ degrees, and the valley shows the harm.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesMeshPaperLantern2/Families.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Families.certificate
+      scope: "Uniform gradient convergence for all three safe families via the angle estimate. For the other family the top angle tends to π and the quadratic valley gives error at least 1/4 everywhere when h denotes the full base length."
 - name: mesh
   title: Heights at the corners
   show: 3
@@ -75,16 +80,18 @@ piles:
       have the same height. Each has two inner neighbours and two on the border. So $4U - 2U = \frac{36}9 = 4$, and $U =
       2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesMeshPaperLantern2/Square.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Square.certificate
+      scope: "Computes the unique solution of the supplied four-neighbour systems with zero boundary values for both grids, without assuming equal heights at the four interior nodes."
   - id: dev.ana.pieces.mesh.paper-lantern/price
     marks: {purpose: price-of-exactness, capability: apply, about: [ana.pieces.mesh], needs: [], world: a membrane, load: 1,
       belief: The number of triangles grows like the exactness.}
     form: numbers
     question: For some load, and a square cut into $10 \times 10$ squares with diagonals, the error of the slopes is $0.04$.
-      One wants $0.005$, and the error behaves like a multiple of $h$.
+      One wants at most $0.005$. Take the error to be exactly a constant multiple of $h$.
     rows:
-    - Number of squares on each side
+    - Least number of squares on each side
     - By what is the number of triangles multiplied?
     answer:
     - 80
@@ -92,8 +99,10 @@ piles:
     explanation: The error must become $8$ times smaller, so $h$ too. That means $80$ squares on each side. The number of
       triangles grows with the square of this, by the factor $64$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesMeshPaperLantern2/Price.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Price.certificate
+      scope: "Under the exact proportional model C/n, 80 is both the unique grid with error 0.005 and the first reaching that target. Counts 64 times the triangles."
   - id: dev.ana.pieces.mesh.paper-lantern/why-enough
     marks: {purpose: compare-with-one-good-function, capability: recognise, about: [ana.pieces.mesh, ana.pieces.cea], needs: [],
       world: a membrane, load: 2, belief: 'The calculated heights at the corners are the true ones, as for the string.'}
@@ -115,5 +124,7 @@ piles:
       of $w$ is therefore an upper bound. In general $u_V$ and $w$ are different: with one inner point the calculated height
       was $0.0625$ in place of $0.0737$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesMeshPaperLantern2/Best.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Best.certificate
+      scope: "Energy projection inequality with equality criterion. A four-triangle polynomial membrane example gives centre values 16/15 and 1 and disproves the other three choices by explicit integrals."

@@ -26,8 +26,10 @@ piles:
     explanation: The new values are $1, 1, -1, -1$. At the second place it is $0 - \frac12(-1 - 1) = 1$. The sum of the
       squares was $2$ and is now $4$, in agreement with $|g|^2 = 1 + r^2 = 2$. The wave should only have moved by one place.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn2/Ring.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Ring.certificate
+      scope: "All four updated values and both sums of squares on the cyclic grid."
   - id: dev.ana.grid.lax.wave-nobody-put-in/up-and-down
     marks: {purpose: factor-of-a-wave, capability: apply, about: [ana.grid.waves-test, ana.grid.eg-four-rules], needs: [],
       world: a row of values, load: 1, belief: A rule treats all waves in the same way.}
@@ -46,8 +48,10 @@ piles:
       the wave is gone after one step, for $r = 1$ it moves by one column as it should, and for $r = \frac32$ it doubles
       in each step.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn2/Alternating.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Alternating.certificate
+      scope: "Exact multiplier and all three cases for any alternating sequence."
 - name: stable
   title: How much more than one?
   show: 2
@@ -78,12 +82,15 @@ piles:
     - 0
     - 1
     - 4
-    explanation: Take the power with the exponent $\frac1k$. $(1 + 3k)^{1/k}$ stays below $e^3$. $1.001^{1/k}$ grows without
-      bound for $k \to 0$, and $(1 + \sqrt k)^{1/k}$ is about $e^{1/\sqrt k}$. A factor of $1 - k$ enlarges nothing, though
-      in time it makes everything smaller.
+    explanation: 'Take the power with the exponent $\frac1k$. $(1 + 3k)^{1/k}$ stays below $e^3$. $1.001^{1/k}$ grows without
+      bound for $k \to 0$, and $(1 + \sqrt k)^{1/k}$ does so too: $\sqrt k$ divided by $k$ is $1/\sqrt k$, which grows without
+      bound, so no constant $C$ gives $\sqrt k \le Ck$. A factor of $1 - k$ enlarges nothing, though in time it makes everything
+      smaller.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn2/Factors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Factors.certificate
+      scope: "All five choices by the equivalent largest-factor criterion in ana.grid.waves-test (b)."
   - id: dev.ana.grid.lax.wave-nobody-put-in/do-nothing
     marks: {purpose: two-separate-demands, capability: recognise, about: [ana.grid.lax], needs: [], world: a river, load: 1,
       belief: A stable rule converges to the truth.}
@@ -103,8 +110,10 @@ piles:
     explanation: All factors are $1$, so nothing is enlarged. One step is wrong by about $k$ times the slope. Divided by
       $k$ this does not go to $0$. So the rule is stable and not consistent, and it converges to a river that stands still.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn2/Still.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Still.certificate
+      scope: "Identity updates in periodic complex L² are stable for every positive horizon and inconsistent with unit-speed translation even under the dense-set definition."
 - name: lax
   title: Add up, and look for the bad start
   show: 2
@@ -129,8 +138,10 @@ piles:
     explanation: 'Up to the time $2$ there are $200$ steps, and each error is at most tripled: $200 \cdot 3 \cdot 0.00001
       = 0.006$. With half the step there are $400$ steps, each with an error of at most $0.0000025$. This gives $0.003$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn2/Accumulation.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Accumulation.certificate
+      scope: "Both time counts and propagated bounds via telescoping on arbitrary normed real spaces, including complex spaces by restriction."
   - id: dev.ana.grid.lax.wave-nobody-put-in/what-is-known
     marks: {purpose: what-instability-says, capability: recognise, about: [ana.grid.lax], needs: [], world: a linear law,
       load: 2, belief: An unstable rule fails for each start.}
@@ -150,5 +161,7 @@ piles:
     explanation: By the theorem the rules do not converge for every start. So there is one for which they fail, even if
       one calculates without rounding. For some starts, such as $0$, they converge all the same.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn2/Known.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Known.certificate
+      scope: "Failure for some start by uniform boundedness, success at zero, and a consistent unstable example on continuous functions with failure for the smooth identity function."

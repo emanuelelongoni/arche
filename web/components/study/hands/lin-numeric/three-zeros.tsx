@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
-import { poly } from "./calc";
+import { atMost, poly } from "./calc";
 
 const GIVEN = [
   { name: "Three different ones", at: [2, 5, 9] },
@@ -54,7 +54,7 @@ export default function ThreeZeros() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.5em" } as React.CSSProperties}>
         <p className="big">
-          {most < 1e-9 ? "Q is 0 at every eigenvalue. Three steps, and the method is there." : most >= 1 ? `At the mark ${dec(worst, 1)} your Q has the size ${dec(most, 1)}. It promises nothing.` : `After three steps at most ${most < 0.0005 ? "0.05" : dec(most * 100, 1)}% of the error is left.`}
+          {most < 1e-9 ? "Q is 0 at every eigenvalue. Three steps, and the method is there." : most >= 1 ? `At the mark ${dec(worst, 1)} your Q has the size ${dec(most, most < 1.05 ? 2 : 1)}. It promises nothing.` : `After three steps at most ${atMost(most * 100, 1)}% of the error is left.`}
         </p>
         <p>
           {most < 1e-9

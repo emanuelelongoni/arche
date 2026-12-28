@@ -22,6 +22,8 @@ test("a pair of equations: the condition number bounds the gain, and the theorem
       if (j.bound !== null) assert.ok(j.error <= j.bound + 1e-12);
     }
   }
+  // There ε times κ is exactly 1, and the theorem says nothing.
+  for (const s of [0.1, 0.4, 0.7]) assert.equal(C.judge(s, [s, s]).bound, null);
   near(C.gain(C.pair(0.99), [1.99, 1.99], [-0.01, 0.01]), 199);
 });
 
@@ -67,6 +69,10 @@ test("walking downhill: a conjugate second walk ends at the lowest point, and sp
     near(C.len(C.lowest(n, one, q)), 0, 1e-8);
     for (const d of [-0.1, 0.1]) assert.ok(C.height(n, one) <= C.height(n, [one[0] + d * p[0], one[1] + d * p[1]]) + 1e-12);
   }
+  // Near the lowest point without being conjugate, and a promise that is rounded up.
+  assert.ok(Math.abs(C.inner(9, unit(159), unit(16))) > 0.008);
+  assert.equal(C.atMost(69.642857, 1), "69.7");
+  assert.equal(C.atMost(0.7, 1), "0.7");
   near(C.poly([1, 2, 5], 0), 1);
   near(C.poly([1, 2, 5], 5), 0);
 });
@@ -91,7 +97,14 @@ test("steps: the tables of the readings", () => {
   near(wrong(1, 10), 0.0042, 1e-4);
   near(wrong(2, 10), 0.000002, 1e-6);
   assert.equal(S.money(0, 100000, 6), 2.5);
-  near(wrong(0, 1000, 6), 0.0014, 1e-4);
+  for (const [n, e] of [[100, 0.0134], [1000, 0.0013], [10000, 0.0021], [100000, 0.2183]]) near(wrong(0, n, 6), e, 5e-5);
+  assert.equal(S.money(0, 16, 3), 2.67);
+  near(wrong(1, 128, 5) / wrong(1, 256, 5), 37.5, 0.1);
+  // Without rounding, doubling the steps gains something, and never more than the order says.
+  for (const m of [0, 1, 2]) for (let k = 0; k < (m === 2 ? 7 : 12); k++) {
+    const gain = wrong(m, 2 ** k) / wrong(m, 2 ** (k + 1));
+    assert.ok(gain > 1 && gain < 2 ** [1, 2, 4][m] * 1.02, `${m} ${k} ${gain}`);
+  }
   const rule = (a: number, n: number) => Math.abs(Math.E - S.moneyByRule(a, n));
   near(rule(-4, 5), 0.016, 1e-3);
   near(rule(-4, 10), 2.9, 0.1);
@@ -133,6 +146,7 @@ test("the swing: what each step does to the energy, and the whole numbers come b
     }
   }
   assert.equal(S.cycle([1000, 0], 0.1).points.length, 1068);
+  assert.deepEqual(S.push([-30, 22], 1.1), [30, 55]); // a tie, 60.5, goes to the even number 60
   assert.equal(S.orbit(2, 1, 6).length, 7);
 });
 
@@ -142,5 +156,21 @@ test("the robot: the four moves bring it h sin h to the right", () => {
     near(end.x, h - h * Math.cos(h));
     near(end.y, -h * Math.sin(h));
     near(end.at, 0);
+  }
+});
+
+test("the robot: what comes back exactly, and what only nearly", () => {
+  const of = (list: string) => [...list].map((c) => "FLBR".indexOf(c));
+  assert.deepEqual(S.exactly(of("FLRB")), { x: true, y: true, at: true });
+  assert.ok(S.undone(of("FLRB")) && !S.undone(of("FLBR")) && !S.undone([]));
+  assert.deepEqual(S.exactly(of("FLBBLFRR")), { x: false, y: false, at: true });
+  assert.deepEqual(S.exactly(of("FLBRBLFR")), { x: true, y: true, at: true });
+  assert.ok(!S.undone(of("FLBRBLFR")));
+  // All lists of up to seven moves: the exact answer agrees with the numbers at a few sizes together.
+  for (let n = 1; n <= 7; n++) for (let c = 0; c < 4 ** n; c++) {
+    const list = Array.from({ length: n }, (_, i) => Math.floor(c / 4 ** i) % 4);
+    const ends = [0.35, 0.8, 1.45].map((h) => S.drive(list, h).at(-1)!);
+    const seen = { x: ends.every((e) => Math.abs(e.x) < 1e-9), y: ends.every((e) => Math.abs(e.y) < 1e-9), at: ends.every((e) => Math.abs(e.at) < 1e-9) };
+    assert.deepEqual(S.exactly(list), seen, list.join(""));
   }
 });

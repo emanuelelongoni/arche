@@ -142,6 +142,11 @@ def test_the_order_of_the_plan_names_only_readings_that_are_in_it():
     assert release_tree.trim(files, files.__getitem__) == {release_tree.ORDER: "# Traced.\nloops/r:\n  loops/s: a uses b\nloops/s:\n  loops/r: b uses a\n"}
 
 
+def test_a_link_of_the_site_that_leads_nowhere_is_named():
+    files = {"web/app/layout.tsx": '<a href="/guide/there">x</a><a href="/guide/gone#how">x</a>', "library/guides/there.md": ""}
+    assert release_tree.nowhere(files, files.__getitem__) == ["web/app/layout.tsx: /guide/gone"]
+
+
 def test_an_approved_text_that_needs_what_is_held_back_is_named():
     target = Commit("new", {READING.format("dev.x"): "See [this](/read/dev.y) and `top.a`.", READING.format("dev.y"): "", ATOM.format("top.a"): ""})
     made = Commit("made", {READING.format("dev.x"): target.files[READING.format("dev.x")]})

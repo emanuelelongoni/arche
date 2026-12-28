@@ -15,7 +15,6 @@ lemma differs (p : ℝ[X]) : ∃ x ∈ Icc (0:ℝ) 1, p.eval x ≠ f x := by
     change p.eval x = _
     rw [h x ⟨hx.1.le,by linarith [hx.2]⟩, f, abs_of_neg (by linarith [hx.2])]
     simp
-    <;> ring
   specialize h 1 ⟨zero_le_one, le_rfl⟩
   norm_num [he, f] at h
 
@@ -44,3 +43,12 @@ theorem certificate : ¬ ∃ p : ℝ[X], ∀ q : ℝ[X], loss p ≤ loss q := by
   linarith [hp q]
 end
 end Arche.Lessons.Astra.ClaimsNearest1.Nonearest
+#check IntervalIntegrable.congr_uIoo
+#check ContinuousOn.intervalIntegrable_of_Icc
+#check intervalIntegral.integral_add_adjacent_intervals
+#check intervalIntegral.integral_congr_Ioo_of_le
+#check IntervalIntegrable.const_mul
+#check HasDerivAt.congr_of_eventuallyEq
+#check IntervalIntegrable.sub
+#check intervalIntegral.integral_add
+#check Set.uIoo_of_le

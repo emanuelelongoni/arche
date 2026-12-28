@@ -140,3 +140,66 @@ private lemma sector_pos (x y : V) (hx : x 0 ≠ 0 ∨ x 1 ≠ 0)
   · exact add_pos_of_pos_of_nonneg (mul_pos_of_neg_of_neg b e) (mul_nonneg_of_nonpos_of_nonpos c f)
   · exact add_pos_of_nonneg_of_pos (mul_nonneg c f) (mul_pos_of_neg_of_neg b e)
 
+
+lemma closed_four {n : ℕ} (p : V) (hp : ‖p‖ = 1) (x : Fin n → V)
+    (hx : Shared.Code x) (hi : ∀ i, cos (π/4) ≤ ⟪p,x i⟫) : n ≤ 4 := by
+  obtain ⟨r, hr⟩ := rotate p hp
+  let y (i) := r (x i)
+  have high (i : Fin n) : √2/2 ≤ y i 2 := by
+    rw [← height, ← hr, show y i = r (x i) from rfl, r.inner_map_map, ← cos_pi_div_four]
+    exact hi i
+  have sep (i j : Fin n) (h : i ≠ j) : ⟪y i,y j⟫ ≤ 1/2 := by
+    unfold y; rw [r.inner_map_map]; exact hx.2 i j h
+  have a : √2 ^ 2 = 2 := sq_sqrt (by norm_num)
+  have b : 1/2 < √2/2 := by nlinarith [sqrt_nonneg (2:ℝ)]
+  by_cases hn : n ≤ 1
+  · omega
+  have nz (i : Fin n) : y i 0 ≠ 0 ∨ y i 1 ≠ 0 := by
+    by_contra! h
+    obtain ⟨j,hj⟩ : ∃ j : Fin n, i ≠ j := by
+      by_cases hi : i.val = 0
+      · exact ⟨⟨1,by omega⟩,by simp [Fin.ext_iff,hi]⟩
+      · exact ⟨⟨0,by omega⟩,by simp [Fin.ext_iff,hi]⟩
+    have hu := (unit_iff (y i)).mp ((r.norm_map _).trans (hx.1 i))
+    rw [dot,h.1,h.2] at hu
+    have one : y i 2 = 1 := by nlinarith [high i]
+    have low := sep i j hj
+    rw [dot,h.1,h.2,one] at low
+    linarith [high j]
+  have inj : Function.Injective (fun i => sector (y i)) := by
+    intro i j h
+    by_contra ne
+    have low := sep i j ne
+    rw [dot] at low
+    have lower := mul_le_mul (high i) (high j) (by positivity)
+      (by linarith [high i])
+    nlinarith [sector_pos _ _ (nz i) (nz j) h]
+  simpa using Fintype.card_le_of_injective _ inj
+
+theorem how_many_near {n : ℕ} (p : V) (hp : ‖p‖ = 1) (x : Fin n → V) (hx : Shared.Code x) :
+    ((∀ i, cos (π/6) < ⟪p,x i⟫) → n ≤ 1) ∧
+    ((∀ i, cos (π/4) < ⟪p,x i⟫) → n ≤ 3) ∧
+    ((∀ i, cos (π/4) ≤ ⟪p,x i⟫) → n ≤ 4) := by
+  refine ⟨?_,?_,closed_four p hp x hx⟩
+  · intro h
+    by_contra! hn
+    let i : Fin n := ⟨0,by omega⟩
+    let j : Fin n := ⟨1,by omega⟩
+    let u : Fin n → S 3 := fun k => ⟨x k,mem_sphere_zero_iff_norm.mpr (hx.1 k)⟩
+    have hit (k) : (⟨p,mem_sphere_zero_iff_norm.mpr hp⟩ : S 3) ∈ openCap (u k) := by
+      change cos (π/6) < ⟪x k,p⟫
+      rw [real_inner_comm]; exact h k
+    exact Set.disjoint_left.mp ((cap_iff (u i) (u j)).mpr
+      (hx.2 i j (by simp [i,j,Fin.ext_iff]))) (hit i) (hit j)
+  · intro h
+    rw [← Fintype.card_fin n]
+    apply Pole.few p x hp hx.1 hx.2 (by simp [V,E])
+    intro i
+    rw [show 1/√2 = cos (π/4) by
+      rw [cos_pi_div_four]
+      field_simp
+      nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]]
+    exact h i
+
+end Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Caps
+

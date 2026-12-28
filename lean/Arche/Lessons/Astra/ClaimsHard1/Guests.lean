@@ -47,9 +47,9 @@ lemma pack (p : Path E s t) : Row (know E) := by
   refine ⟨enter s,leave t,⟨⟨expanded p.step,label p.rank,?_,?_,?_,?_,?_,?_,?_,?_⟩⟩⟩
   · intro x y h
     left
-    cases x <;> cases y <;> simp only [expanded] at * <;> first | exact h | exact p.sub h | contradiction
+    cases x <;> cases y <;> simp only [expanded] at * <;> first | exact h | exact p.sub h
   · intro x y h
-    cases x <;> cases y <;> simp only [expanded,label] at * <;> try contradiction
+    cases x <;> cases y <;> simp only [expanded,label] at *
     · rw [h]; omega
     · rw [h]; omega
     · have := p.up h; omega
@@ -68,12 +68,12 @@ lemma pack (p : Path E s t) : Row (know E) := by
     | middle a => exact ⟨enter a,rfl⟩
     | leave a => exact ⟨middle a,rfl⟩
   · intro x y z h k
-    cases x <;> cases y <;> cases z <;> simp only [expanded] at * <;> try contradiction
+    cases x <;> cases y <;> cases z <;> simp only [expanded] at *
     · exact congrArg _ (h.symm.trans k)
     · exact congrArg _ (h.symm.trans k)
     · exact congrArg _ (p.nj h k)
   · intro x y z h k
-    cases x <;> cases y <;> cases z <;> simp only [expanded] at * <;> try contradiction
+    cases x <;> cases y <;> cases z <;> simp only [expanded] at *
     · exact congrArg _ (p.pj h k)
     · exact congrArg _ (h.trans k.symm)
     · exact congrArg _ (h.trans k.symm)
@@ -112,7 +112,7 @@ lemma blocks [Finite A] (x : A) :
   let bad := {a | p.step (leave a) (middle a)}
   by_contra hx
   have xb : x ∈ bad := ((block p x).resolve_left hx).1
-  obtain ⟨a,ha,hmin⟩ := bad.toFinite.exists_min_image (fun a => p.rank (leave a)) ⟨x,xb⟩
+  obtain ⟨a,ha,hmin⟩ := Set.exists_min_image bad (fun a => p.rank (leave a)) bad.toFinite ⟨x,xb⟩
   obtain ⟨z,hz⟩ := p.pre (leave a) (by simp)
   have ha' : p.step (leave a) (middle a) := ha
   have ne : z ≠ middle a := fun e => (p.up hz).not_ge (by rw [e]; exact (p.up ha').le)
@@ -120,9 +120,227 @@ lemma blocks [Finite A] (x : A) :
   cases z with
   | enter b =>
     rcases block p b with h|h
-    · exact Guest.noConfusion (p.nj hz h.1)
+    · cases p.nj hz h.1
     · have hi := hmin b h.1
       exact (not_lt_of_ge hi) (((p.up h.1).trans (p.up h.2)).trans (p.up hz))
   | middle b => simp [know,expanded] at hu; exact ne (by rw [hu])
   | leave b => simp [know,expanded] at hu
+
+lemma contract [Finite A] (hs : ∀ x, ¬ E x s) (ht : ∀ x, ¬ E t x)
+    (r : Path (know E) (enter s) (leave t)) : Nonempty (Path E s t) := by
+  have sub {x y} (h : r.step (leave x) (enter y)) : E x y := (r.sub h).resolve_right id
+  refine ⟨⟨fun x y => r.step (leave x) (enter y),fun x => r.rank (enter x),
+    fun h => sub h,?_,?_,?_,fun h k => enter.inj (r.nj h k),fun h k => leave.inj (r.pj h k),
+    fun x h => hs x (sub h),fun x h => ht x (sub h)⟩⟩
+  · intro x y h
+    exact ((r.up (blocks r x).1).trans (r.up (blocks r x).2)).trans (r.up h)
+  · intro x hx
+    obtain ⟨v,hv⟩ := r.nxt (leave x) (by simp [hx])
+    have hl := r.sub hv
+    cases v with
+    | enter b => exact ⟨b,hv⟩
+    | leave b => simp [know,expanded] at hl
+    | middle b =>
+      simp [know,expanded] at hl
+      subst b
+      exact False.elim ((r.up hv).not_ge (r.up (blocks r x).2).le)
+  · intro x hx
+    obtain ⟨v,hv⟩ := r.pre (enter x) (by simp [hx])
+    have hl := r.sub hv
+    cases v with
+    | leave b => exact ⟨b,hv⟩
+    | enter b => simp [know,expanded] at hl
+    | middle b =>
+      simp [know,expanded] at hl
+      subst b
+      exact False.elim ((r.up hv).not_ge (r.up (blocks r x).1).le)
+
+lemma unpack [Finite A] (hs : ∀ x, ¬ E x s) (ht : ∀ x, ¬ E t x) (row : Row (know E)) :
+    Nonempty (Path E s t) := by
+  obtain ⟨a,b,⟨r⟩⟩ := row
+  have ha := ends r (enter s) (middle s) (by
+    intro y h
+    cases y <;> simp [know,expanded,hs] at *; grind)
+  have hb := ends r (leave t) (middle t) (by
+    intro y h
+    cases y <;> simp [know,expanded,ht] at *; grind)
+  rcases ha with rfl|rfl <;> rcases hb with e|e <;> try contradiction
+  · subst b; exact contract hs ht r
+  · subst a; exact contract hs ht (reverse r)
+
+inductive V (n m : ℕ) where
+| S (g : Fin (n+1))
+| L (g : Fin n)
+| R (g : Fin n)
+| sep (g : Fin n) (i : Fin (m+1))
+| P (g : Fin n) (j : Fin m)
+| Q (g : Fin n) (j : Fin m)
+| K (j : Fin m)
+deriving Fintype
+
+open V
+
+variable {n m : ℕ}
+abbrev Wishes (n m : ℕ) := Fin m → Fin n → Bool → Prop
+def Sat (W : Wishes n m) := ∃ f : Fin n → Bool, ∀ j, ∃ g, W j g (f g)
+
+def lane (W : Wishes n m) : V n m → V n m → Prop
+| S i, L g | S i, R g => i = g.castSucc
+| L g, S i | R g, S i => i = g.succ
+| L g, sep h i | sep h i, L g => g = h ∧ i = 0
+| R g, sep h i | sep h i, R g => g = h ∧ i = Fin.last m
+| sep g i, P h j | P h j, sep g i => g = h ∧ i = j.castSucc
+| sep g i, Q h j | Q h j, sep g i => g = h ∧ i = j.succ
+| P g i, Q h j | Q h j, P g i => g = h ∧ i = j
+| P g i, K j | K j, Q g i => i = j ∧ W j g true
+| Q g i, K j | K j, P g i => i = j ∧ W j g false
+| _,_ => False
+
+abbrev source : V n m := S 0
+abbrev sink : V n m := S (Fin.last n)
+lemma start (W : Wishes n m) (x) : ¬lane W x source := by
+  cases x <;> simp [lane,Fin.ext_iff]
+lemma finish (W : Wishes n m) (x) : ¬lane W sink x := by
+  cases x <;> simp [lane,Fin.ext_iff] <;> omega
+
+/-- Selected lane set. Each card's chosen guest picks up the detour. -/
+inductive Pick (f : Fin n → Bool) (g : Fin m → Fin n) : V n m → V n m → Prop
+| sl (i) : f i = true → Pick f g (S i.castSucc) (L i)
+| sr (i) : f i = false → Pick f g (S i.castSucc) (R i)
+| ls (i) : f i = false → Pick f g (L i) (S i.succ)
+| rs (i) : f i = true → Pick f g (R i) (S i.succ)
+| left (i) : f i = true → Pick f g (L i) (sep i 0)
+| right (i) : f i = false → Pick f g (R i) (sep i (Fin.last m))
+| left' (i) : f i = false → Pick f g (sep i 0) (L i)
+| right' (i) : f i = true → Pick f g (sep i (Fin.last m)) (R i)
+| rp (i j) : f i = true → Pick f g (sep i j.castSucc) (P i j)
+| pr (i j) : f i = false → Pick f g (P i j) (sep i j.castSucc)
+| qr (i j) : f i = true → Pick f g (Q i j) (sep i j.succ)
+| rq (i j) : f i = false → Pick f g (sep i j.succ) (Q i j)
+| pq (i j) : f i = true → g j ≠ i → Pick f g (P i j) (Q i j)
+| qp (i j) : f i = false → g j ≠ i → Pick f g (Q i j) (P i j)
+| pk (i j) : f i = true → g j = i → Pick f g (P i j) (K j)
+| kq (i j) : f i = true → g j = i → Pick f g (K j) (Q i j)
+| qk (i j) : f i = false → g j = i → Pick f g (Q i j) (K j)
+| kp (i j) : f i = false → g j = i → Pick f g (K j) (P i j)
+
+variable {W : Wishes n m} {f : Fin n → Bool} {g : Fin m → Fin n}
+
+lemma Pick.sub (h : ∀ j, W j (g j) (f (g j))) {x y} (k : Pick f g x y) : lane W x y := by
+  cases k <;> simp [lane] <;> grind
+
+lemma Pick.nxt (f : Fin n → Bool) (g : Fin m → Fin n) (x : V n m) (hx : x ≠ sink) :
+    ∃ y, Pick f g x y := by
+  cases x with
+  | S i =>
+    refine Fin.lastCases ?_ (fun j hj => ?_) i hx
+    · exact fun h => False.elim (h rfl)
+    cases he : f j with
+    | true => exact ⟨_,.sl j he⟩
+    | false => exact ⟨_,.sr j he⟩
+  | L i =>
+    cases he : f i with
+    | true => exact ⟨_,.left i he⟩
+    | false => exact ⟨_,.ls i he⟩
+  | R i =>
+    cases he : f i with
+    | true => exact ⟨_,.rs i he⟩
+    | false => exact ⟨_,.right i he⟩
+  | sep i j =>
+    cases he : f i with
+    | true => exact Fin.lastCases ⟨_,.right' i he⟩ (fun j => ⟨_,.rp i j he⟩) j
+    | false => exact Fin.cases ⟨_,.left' i he⟩ (fun j => ⟨_,.rq i j he⟩) j
+  | P i j =>
+    cases he : f i with
+    | true =>
+      by_cases eq : g j = i
+      · exact ⟨_,.pk i j he eq⟩
+      exact ⟨_,.pq i j he eq⟩
+    | false => exact ⟨_,.pr i j he⟩
+  | Q i j =>
+    cases he : f i with
+    | true => exact ⟨_,.qr i j he⟩
+    | false =>
+      by_cases eq : g j = i
+      · exact ⟨_,.qk i j he eq⟩
+      exact ⟨_,.qp i j he eq⟩
+  | K j =>
+    cases he : f (g j) with
+    | true => exact ⟨_,.kq _ _ he rfl⟩
+    | false => exact ⟨_,.kp _ _ he rfl⟩
+
+lemma Pick.pre (f : Fin n → Bool) (g : Fin m → Fin n) (x : V n m) (hx : x ≠ source) :
+    ∃ y, Pick f g y x := by
+  cases x with
+  | S i =>
+    refine Fin.cases ?_ (fun j hj => ?_) i hx
+    · exact fun h => False.elim (h rfl)
+    cases he : f j with
+    | true => exact ⟨_,.rs j he⟩
+    | false => exact ⟨_,.ls j he⟩
+  | L i =>
+    cases he : f i with
+    | true => exact ⟨_,.sl i he⟩
+    | false => exact ⟨_,.left' i he⟩
+  | R i =>
+    cases he : f i with
+    | true => exact ⟨_,.right' i he⟩
+    | false => exact ⟨_,.sr i he⟩
+  | sep i j =>
+    cases he : f i with
+    | false => exact Fin.lastCases ⟨_,.right i he⟩ (fun j => ⟨_,.pr i j he⟩) j
+    | true => exact Fin.cases ⟨_,.left i he⟩ (fun j => ⟨_,.qr i j he⟩) j
+  | P i j =>
+    cases he : f i with
+    | false =>
+      by_cases eq : g j = i
+      · exact ⟨_,.kp i j he eq⟩
+      exact ⟨_,.qp i j he eq⟩
+    | true => exact ⟨_,.rp i j he⟩
+  | Q i j =>
+    cases he : f i with
+    | false => exact ⟨_,.rq i j he⟩
+    | true =>
+      by_cases eq : g j = i
+      · exact ⟨_,.kq i j he eq⟩
+      exact ⟨_,.pq i j he eq⟩
+  | K j =>
+    cases he : f (g j) with
+    | true => exact ⟨_,.pk _ _ he rfl⟩
+    | false => exact ⟨_,.qk _ _ he rfl⟩
+
+set_option maxHeartbeats 800000 in
+lemma Pick.nj {x y z} (a : Pick f g x y) (b : Pick f g x z) : y = z := by
+  generalize hx : x = u at b
+  cases a <;> cases b <;> simp [Fin.ext_iff] at hx <;> grind [Fin.ext_iff]
+
+set_option maxHeartbeats 800000 in
+lemma Pick.pj {x y z} (a : Pick f g y x) (b : Pick f g z x) : y = z := by
+  generalize hx : x = u at b
+  cases a <;> cases b <;> simp [Fin.ext_iff] at hx <;> grind [Fin.ext_iff]
+
+def base (m : ℕ) {k : ℕ} (i : Fin k) : ℤ := (4*(m:ℤ)+4) * i.val
+
+def ord (f : Fin n → Bool) (i : Fin n) (m : ℕ) (z : ℤ) :=
+  base m i + 1 + (if f i then z else 4*(m:ℤ)+2-z)
+
+def index (f : Fin n → Bool) (g : Fin m → Fin n) : V n m → ℤ
+| S i => base m i
+| L i => ord f i m 0
+| R i => ord f i m (4*m+2)
+| sep i j => ord f i m (4*j.val+1)
+| P i j => ord f i m (4*j.val+2)
+| Q i j => ord f i m (4*j.val+4)
+| K j => ord f (g j) m (4*j.val+3)
+
+lemma Pick.incr {x y} (a : Pick f g x y) : index f g x < index f g y := by
+  cases a <;> simp_all [index,ord,base,mul_add] <;> omega
+
+lemma there (h : Sat W) : Row (know (lane W)) := by
+  obtain ⟨f,hf⟩ := h
+  choose g hg using hf
+  exact pack (s := source) (t := sink)
+    ⟨Pick f g,index f g,fun h => Pick.sub hg h,fun h => h.incr,Pick.nxt f g,Pick.pre f g,
+      fun h k => h.nj k,fun h k => h.pj k,
+      fun x h => start W x (Pick.sub hg h),fun x h => finish W x (Pick.sub hg h)⟩
 

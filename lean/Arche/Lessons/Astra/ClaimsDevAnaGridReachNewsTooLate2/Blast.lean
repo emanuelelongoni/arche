@@ -99,8 +99,61 @@ private lemma recCoeff (n m : ℕ) (hm : m ≤ n) :
       rw [← hh]
       have he : g x * (1 - 19/20 * wave 1 (-x)) = 1 := inv_mul_cancel₀ (dn x)
       linear_combination wave (m+1) x * he
-      ring
     calc
       _ = coeff n (m+1) (fun _ => 1) + 19/20 * coeff n m g := by
         simp only [coeff, step, sum_add_distrib, mul_sum]
       _ = _ := by rw [empty n (m+1) (by omega) hm, zero_add, ih (by omega), pow_succ]; ring
+
+private def V (n k : ℕ) (x : ℝ) : ℂ :=
+  ↑((rule (h n))^[k] (fun x => (g x).re) x) + ↑((rule (h n))^[k] (fun x => (g x).im) x) * I
+
+private lemma v0 (n : ℕ) : V n 0 = g := by funext x; simp [V]
+private lemma vs (n k : ℕ) (x : ℝ) :
+    V n (k+1) x = V n k x + (V n k (x+h n) - V n k (x-h n))/4 := by
+  simp only [V, iterate_succ_apply', rule]
+  push_cast
+  ring
+
+private lemma vp (n k : ℕ) : Periodic (V n k) (2*π) := by
+  induction k with
+  | zero => rw [v0]; exact gp
+  | succ k ih =>
+    intro x
+    rw [vs, vs, add_right_comm x (2*π) (h n), add_sub_right_comm x (2*π) (h n),
+      ih, ih, ih]
+
+private lemma coeffV (n : ℕ) (hn : 0 < n) (k : ℕ) :
+    coeff n n (V n k) = (1-I/2)^k * coeff n n g := by
+  induction k with
+  | zero => simp [v0]
+  | succ k ih =>
+    have w : wave n (h n) = I := by
+      have hh : (n:ℝ)*h n = π/2 := by unfold h; field_simp
+      rw [wave,hh,ofReal_div,ofReal_ofNat,exp_pi_div_two_mul_I]
+    have plus := shift n n hn _ (vp n k)
+    rw [w] at plus
+    have minus := shift n n hn (fun x => V n k (x-h n)) (by
+      intro x
+      rw [add_sub_right_comm, vp n k])
+    simp only [add_sub_cancel_right, w] at minus
+    have eq : coeff n n (V n (k+1)) = coeff n n (V n k) +
+        (coeff n n (fun x => V n k (x+h n)) - coeff n n (fun x => V n k (x-h n)))/4 := by
+      simp only [coeff, vs, add_mul, div_mul_eq_mul_div, sub_mul, sum_add_distrib,
+        sum_sub_distrib, sum_div]
+    rw [eq, ← minus, pow_succ', mul_assoc, ← ih]
+    linear_combination (-I/4) * plus + (coeff n n (fun x => V n k (x+h n))/4) * I_sq
+
+private lemma first : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, (4*n : ℝ)*c ≤ ‖coeff n 0 g‖ := by
+  have hc := gp.compact_of_continuous (by positivity) gc.continuous
+  obtain ⟨_,⟨x,rfl⟩,hx⟩ := hc.exists_isMinOn (Set.range_nonempty g) continuous_re.continuousOn
+  refine ⟨(g x).re, ?_, ?_⟩
+  · rw [g, inv_re]
+    exact div_pos (den x) (normSq_pos.mpr (dn x))
+  intro n
+  apply le_trans _ (re_le_norm _)
+  have he : (coeff n 0 g).re = ∑ j ∈ range (4*n), (g (j*h n)).re := by
+    simp [coeff, wave, re_sum]
+  rw [he]
+  simpa using sum_le_sum (s := range (4*n))
+    (f := fun _ => (g x).re) (g := fun j => (g (j*h n)).re)
+    (fun j _ => hx (Set.mem_range_self _))

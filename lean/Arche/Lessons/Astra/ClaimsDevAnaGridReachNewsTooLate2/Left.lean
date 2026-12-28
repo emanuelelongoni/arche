@@ -47,7 +47,7 @@ lemma globalError {f : ℝ → ℝ} {M : ℝ} (hf : Regular f M) (h : ℝ) (hh :
     have a := abs_le.mp (ih x)
     have b := abs_le.mp (ih (x+h))
     have c := abs_le.mp (localError hf (x+n*h/2) h hh)
-    unfold up at c ⊢
+    unfold up at a b c ⊢
     rw [show x+n*h/2+h=x+h+n*h/2 by ring, show x+n*h/2+h/2=x+(n+1)*h/2 by ring] at c
     exact abs_le.mpr ⟨by linarith, by linarith⟩
 
@@ -58,9 +58,25 @@ lemma fail :
   let f : ContDiffBump (1:ℝ) := ⟨1/4,1/2,by norm_num,by norm_num⟩
   have sm : ContDiff ℝ 2 (⇑f) := f.contDiff
   have sm' : ContDiff ℝ 1 (deriv (⇑f)) := sm.deriv'
-  have cont : Continuous (deriv (deriv (⇑f))) := sm'.deriv'.continuous
+  have cont : Continuous (deriv (deriv (⇑f))) := (ContDiff.deriv' (n := 0) sm').continuous
   obtain ⟨M,hM⟩ := (f.hasCompactSupport.deriv.deriv.isCompact_range cont).exists_bound_of_continuousOn
     (continuous_id.continuousOn)
   refine ⟨f, f.contDiff, ⟨M, sm.differentiable (by decide), sm'.differentiable le_rfl,
     fun x => ?_⟩, ?_⟩
   · simpa [Real.norm_eq_abs] using hM _ (mem_range_self x)
+  intro n _ h hh _
+  have van (k : ℕ) (x : ℝ) (hx : x ≤ 0) : (down h)^[k] (⇑f) x = 0 ∧ (away h)^[k] (⇑f) x = 0 := by
+    induction k generalizing x with
+    | zero =>
+      have e : f x = 0 := f.zero_of_le_dist (by
+        change 1/2 ≤ dist x 1
+        rw [Real.dist_eq]
+        exact le_trans (by linarith : 1/2 ≤ -(x-1)) (neg_le_abs _))
+      simp [e]
+    | succ k ih =>
+      obtain ⟨a,b⟩ := ih x hx
+      obtain ⟨c,d⟩ := ih (x-h) (by linarith)
+      simp [Function.iterate_succ_apply',down,away,a,b,c,d]
+  have peak := f.one_of_mem_closedBall (Metric.mem_closedBall_self f.rIn_pos.le)
+  rw [(van n 0 le_rfl).1,(van n 0 le_rfl).2,peak]
+  norm_num

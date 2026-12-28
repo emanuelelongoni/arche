@@ -120,3 +120,4 @@ import Arche.Lessons.Astra.TreatisesNew.Rays
 import Arche.Lessons.Astra.TreatisesNew.Roots
 import Arche.Lessons.Astra.TreatisesNew.Squares
 import Arche.Lessons.Astra.TreatisesNew.Weaving
+-- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

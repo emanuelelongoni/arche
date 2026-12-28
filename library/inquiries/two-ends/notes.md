@@ -47,3 +47,5 @@ Left to others on purpose: masses on springs and finite interlacing (`spectral`)
 `check.mjs` tests by numbers, for three ropes: the exchange, the hidden pull, the tones and their zeros, that shapes are perpendicular, the growth of the last angle, the bound with the time of a wave for twelve tones, the remainder of a mixture, the sum of the reciprocals, the bounds for the first tone, the rope that calculates; for the chain its tones and threads; the rope without tones; the thicker rope; and the factorial series.
 
 What was looked at in a browser stands in the pull request. The claims in `mathematics.yaml` have certificates by GPT-6.3 Astra, and Opus 5.6 compared each with its claim. Nobody has reviewed the text as a whole independently.
+
+On 28 December 2026 the questions under "Still open" were compared with the results listed in the [catalogue of 764 preprints](https://github.com/openai/math/blob/main/CONTENTS.md). None of them settles one of these questions.

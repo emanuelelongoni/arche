@@ -51,3 +51,5 @@ Left to others on purpose: least squares and lines (`straight-line`), chances as
 `check.mjs` goes through all draws from small boxes (means, gaps, errors, averaging), all $2^{11}$ choices of totals, all rows of a few tosses, all rows and columns of the table of boxes, all rows of six from the urn, and tests the rest by numbers or simulation. Simulations agree within the usual errors and prove nothing.
 
 What was looked at in a browser stands in the pull request. The claims in `mathematics.yaml` have certificates by GPT-6.3 Astra, and Opus 5.6 compared each with its claim. Nobody has reviewed the text as a whole independently.
+
+On 28 December 2026 the questions under "Still open" were compared with the results listed in the [catalogue of 764 preprints](https://github.com/openai/math/blob/main/CONTENTS.md). None of them settles one of these questions.

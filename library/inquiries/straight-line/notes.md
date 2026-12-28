@@ -44,3 +44,5 @@ Left to others on purpose: chances of classes and the logistic curve (`chance-as
 `check.mjs` tests the errors of all plans in the text, the bound for random plans, that no three columns of signs are perpendicular for the sizes 3, 5, 6 and 7, the shortest lists, the laws on old and new points, the intervals from one, two and three measurements, shrinking to 0 and to the average, the middle of the extremes, the rows ABBA and ABBABAAB among all rows, and the tournament, partly by simulation. Simulations agree within the usual errors and prove nothing.
 
 What was looked at in a browser stands in the pull request. The claims in `mathematics.yaml` have certificates by GPT-6.3 Astra, and Opus 5.6 compared each with its claim. Nobody has reviewed the text as a whole independently.
+
+On 28 December 2026 the questions under "Still open" were compared with the results listed in the [catalogue of 764 preprints](https://github.com/openai/math/blob/main/CONTENTS.md). None of them settles one of these questions.

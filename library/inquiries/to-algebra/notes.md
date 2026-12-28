@@ -44,3 +44,5 @@ Least worked out: in try roots and try one, that every free motion is a mixture 
 `check.mjs` tests by numbers: the rooms, undoing from both ends with its bounds, the free motion, the second tap, one tap against a direct solution of the equation, the prices, the tickets and the totals, the size of the factors, the worst push against its bound, the times on three tracks, the cycloid, the circle, the dice, the feedback and the pills.
 
 What was looked at in a browser stands in the pull request. The claims in `mathematics.yaml` have certificates by GPT-6.3 Astra, and Opus 5.6 compared each with its claim. Nobody has reviewed the text as a whole independently.
+
+On 28 December 2026 the questions under "Still open" were compared with the results listed in the [catalogue of 764 preprints](https://github.com/openai/math/blob/main/CONTENTS.md). None of them settles one of these questions.

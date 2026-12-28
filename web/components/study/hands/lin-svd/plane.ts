@@ -1,4 +1,5 @@
 // Linear maps of the plane, as the images (a, c) and (b, d) of the two basis vectors.
+import { dec } from "../numbers.ts";
 
 export type Map2 = { a: number; b: number; c: number; d: number };
 export type Vec = [number, number];
@@ -30,4 +31,18 @@ export function eigenvector(m: Map2, l: number): Vec | null {
   const v: Vec = Math.hypot(m.b, l - m.a) > 1e-6 ? [m.b, l - m.a] : [l - m.d, m.c];
   const n = Math.hypot(...v);
   return n < 1e-6 ? null : [v[0] / n, v[1] / n];
+}
+/** Whether two decimals say the number exactly. The slack is for the computer's own rounding: with entries in tenths no length, singular value or eigenvalue other than 0 is that small. */
+export const whole = (v: number) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6;
+/** A number with two decimals, or with three digits where two decimals would hide that it is not 0. */
+export const digits = (v: number) => (whole(v) || Math.abs(v) >= 0.1 ? dec(v) : v.toPrecision(3).replace("-", "−"));
+/** "about ", unless every one of the numbers is said exactly. */
+export const about = (...vs: number[]) => (vs.every(whole) ? "" : "about ");
+/** The angle between two images of the map, in words. It is a right angle or a straight one only where it really is. */
+export function angleSaid(m: Map2, x: Vec, y: Vec): string {
+  const angle = (Math.acos(Math.min(1, Math.max(-1, dot(x, y) / (Math.hypot(...x) * Math.hypot(...y))))) * 180) / Math.PI;
+  const n = Math.round(angle);
+  const flat = n === 0 || n === 180;
+  if (flat ? Math.abs(m.a * m.d - m.b * m.c) > 1e-3 : n === 90) return `nearly ${n}°, but not quite`;
+  return `${flat ? "" : "about "}${n}°`;
 }

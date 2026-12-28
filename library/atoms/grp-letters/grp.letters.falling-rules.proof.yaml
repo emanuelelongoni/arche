@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-letters
 status: draft
 title: Let one factor survive
-gist: After some nails are out, each factor is either gone or untouched. If factors are left, take out all nails that
-  one of them does not use, and it alone remains.
+gist: After some nails are out, each factor is either gone or untouched. If factors are left, take out all nails
+  that one of them does not use, and it alone remains.
 body: |-
   *The idea*
 
@@ -52,8 +52,8 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: The rule in terms of the sets $C_i$
-  output: A set belongs to $\mathcal F$ exactly if it meets all the sets $C_i$. There is at least one of them, none is
-    empty, and none contains another.
+  output: A set belongs to $\mathcal F$ exactly if it meets all the sets $C_i$. There is at least one of them, none
+    is empty, and none contains another.
 - id: s3
   title: Each factor alone
   output: $\kappa_A(u_i)$ is $e$ if $A$ meets $C_i$, and $u_i\ne e$ if not.
@@ -78,8 +78,13 @@ hypotheses:
   - s2
 techniques:
 - atom: tech.kill-all-but-one
-  citation: The homomorphism that strikes out all letters not in $u_j$ sends the other factors to $e$ and leaves $u_j$
-    as it is.
+  citation: The homomorphism that strikes out all letters not in $u_j$ sends the other factors to $e$ and leaves
+    $u_j$ as it is.
   distance: 2
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GrpLettersBoxesAndNails1/Rules.lean
+  declaration: Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Rules.certificate
+  scope: All three parts for Fin n. Uses the cited recursive nail word in any order on each complement and isolates
+    a single surviving factor by erasing a maximal nonmember. The three-nail length calculation is separate in example_length.

@@ -3,8 +3,8 @@ kind: proof
 cluster: top-knots
 status: draft
 title: Let all rings shrink together
-gist: Take the same amount away from the squares of all radii. Two rings that meet while they shrink were linked from
-  the beginning.
+gist: Take the same amount away from the squares of all radii. Two rings that meet while they shrink were linked
+  from the beginning.
 body: |-
   *The idea*
 
@@ -80,11 +80,12 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: Small displacements
-  output: If $u$ is bounded and changes at most half as fast as its argument, $x\mapsto x+t\,u(x)$ is a motion of space.
+  output: If $u$ is bounded and changes at most half as fast as its argument, $x\mapsto x+t\,u(x)$ is a motion of
+    space.
 - id: s3
   title: Two small motions
-  output: A ring can be shrunk or widened a little, and a small ball can be moved a little, by motions that move only
-    points nearby.
+  output: A ring can be shrunk or widened a little, and a small ball can be moved a little, by motions that move
+    only points nearby.
   after:
   - s2
 - id: s4
@@ -139,3 +140,9 @@ techniques:
   span:
   - s1
   - s7
+lean:
+  path: lean/Arche/Lessons/Astra/TopKnotsBoxesAndNails1/Round.lean
+  declaration: Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Round.certificate
+  scope: All parts in Euclidean three-space including zero-radius limiting circles. Common power, local Lipschitz
+    motions, shrinking, transport along an avoiding path, induction into disjoint open balls, and winding obstruction.
+    Uses connected propagation for finite motions and a perpendicular line for coincident planes.

@@ -1,0 +1,136 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: wheel-ahead
+  place: 'Try which'
+  claim: 'Let $r : \mathbb R \to \mathbb R^2$ be differentiable, $\ell > 0$, and let $f(t) \ne r(t)$ with $|f(t) - r(t)| = \ell$ and $r''(t) = c(t)(f(t) - r(t))$ with $c(t) > 0$ for all $t$. Then $f(t) = r(t) + \ell\frac{r''(t)}{|r''(t)|}$.'
+  lean:
+    status: open
+- id: ring
+  place: 'Try round'
+  claim: 'Let $r, \ell > 0$. The points $x + \ell u$, where $|x| = r$ in the plane and $u$ is a unit vector orthogonal to $x$, form the circle around $0$ with the radius $\sqrt{r^2 + \ell^2}$, and the area between it and the circle with the radius $r$ is $\pi\ell^2$.'
+  lean:
+    status: open
+- id: four-powers
+  place: 'Try four'
+  claim: 'For real $x$, $2^x + 5^x = 3^x + 4^x$ if and only if $x \in \{0, 1\}$.'
+  lean:
+    status: open
+- id: exponential-sums
+  place: 'Try terms-why'
+  claim: 'Let $n \ge 1$, $c_1, \dots, c_n \in \mathbb R \setminus \{0\}$ and $0 < a_1 < \dots < a_n$. Then $\sum c_ia_i^x = 0$ for at most $n - 1$ real $x$.'
+  lean:
+    status: open
+- id: exact-zeros
+  place: 'Try reach'
+  claim: 'Let $n \ge 2$, $0 < a_1 < \dots < a_n$ and let $x_1, \dots, x_{n-1}$ be different real numbers. There are real $c_1, \dots, c_n$, not all $0$, such that $\{x \in \mathbb R : \sum c_ia_i^x = 0\} = \{x_1, \dots, x_{n-1}\}$.'
+  lean:
+    status: open
+- id: differences
+  place: 'Try gap'
+  claim: 'Let $k \ge 1$ and let $f : (0, \infty) \to \mathbb R$ be $k$ times differentiable. For each $x > 0$ there is $u \in (x, x + k)$ with $\sum_{j=0}^k(-1)^{k-j}\binom kjf(x + j) = f^{(k)}(u)$.'
+  lean:
+    status: open
+- id: whole-powers
+  place: 'Try whole'
+  claim: 'Let $a \in \mathbb R$ with $n^a \in \mathbb Z$ for all integers $n \ge 1$. Then $a$ is an integer and $a \ge 0$.'
+  lean:
+    status: open
+- id: slow
+  place: 'Try slow'
+  claim: 'Let $f : (0, \infty) \to \mathbb R$ be differentiable with $f''(x) \to 0$ for $x \to \infty$ and $f(n) \in \mathbb Z$ for all integers $n \ge 1$. Then $f(n)$ is constant for all large $n$.'
+  lean:
+    status: open
+- id: threads
+  place: 'Try street'
+  claim: 'For $0 < x < 10$ the greatest value of $(10 - a)(1 - \frac xa)$ over $x \le a < 10$ is $(\sqrt{10} - \sqrt x)^2$.'
+  lean:
+    status: open
+- id: ladder
+  place: 'Try corner'
+  claim: 'For $p, q > 0$ the least value of $\frac p{\cos\theta} + \frac q{\sin\theta}$ over $0 < \theta < \frac\pi2$ is $(p^{2/3} + q^{2/3})^{3/2}$.'
+  lean:
+    status: open
+- id: tangent-list
+  place: 'Try back'
+  claim: 'Let $f : \mathbb R \to \mathbb R$ be convex and differentiable, $M = f''(\mathbb R)$ and $f^*(m) = \max_{y}(my - f(y))$ for $m \in M$. These maxima exist, and $f(x) = \max_{m \in M}(mx - f^*(m))$ for all real $x$.'
+  lean:
+    status: open
+- id: exceptions
+  place: 'Try exceptions'
+  claim: 'Let $a < b$, let $f : [a, b] \to \mathbb R$ be continuous and $D \subseteq (a, b)$ countable, with $f''(x) = 0$ for all $x \in (a, b) \setminus D$. Then $f(a) = f(b)$.'
+  lean:
+    status: open
+- id: staircase
+  place: '"How many places may one miss?", the staircase'
+  claim: 'There is a continuous $f : [0, 1] \to [0, 1]$ that never falls, with $f(0) = 0$ and $f(1) = 1$, and an open set $U \subseteq (0, 1)$ of total length $1$ with $f''(x) = 0$ for all $x \in U$.'
+  lean:
+    status: open
+- id: speed
+  place: 'Try limit'
+  claim: 'Let $f : \mathbb R \to [-1, 1]$ be differentiable with $|f''(x) - f''(y)| \le |x - y|$ for all $x, y$. Then $|f''(x)| \le \sqrt2$ for all $x$, and there is such an $f$ with $f''(0) = \sqrt2$.'
+  lean:
+    status: open
+- id: speed-at-the-start
+  place: 'Try halfline'
+  claim: 'Let $f : [0, \infty) \to [-1, 1]$ be differentiable with $|f''(x) - f''(y)| \le |x - y|$ for all $x, y$. Then $|f''(x)| \le 2$ for all $x$, and there is such an $f$ with $f''(0) = 2$.'
+  lean:
+    status: open
+- id: train
+  place: 'Try train'
+  claim: 'Let $f : [0, 1] \to \mathbb R$ be twice differentiable with $f(0) = 0$, $f(1) = 1$ and $f''(0) = f''(1) = 0$. There is $t \in [0, 1]$ with $|f''''(t)| \ge 4$.'
+  lean:
+    status: open
+- id: real-zeros
+  place: 'Try between'
+  claim: 'Let $p$ be a real polynomial of degree $n \ge 2$ that is a product of linear real polynomials. Then $p''$ is one too.'
+  lean:
+    status: open
+- id: inside
+  place: 'The law "The zeros of the slope lie inside"'
+  claim: 'Let $p$ be a complex polynomial of degree at least $2$. Each zero of $p''$ lies in the convex hull of the zeros of $p$.'
+  lean:
+    status: open
+- id: same-centre
+  place: 'Try centre'
+  claim: 'Let $p$ be a complex polynomial of degree $n \ge 2$. The mean of the $n$ zeros of $p$ and the mean of the $n - 1$ zeros of $p''$, with multiplicities, are equal.'
+  lean:
+    status: open
+- id: third-zero
+  place: 'Try cubic'
+  claim: 'Let $p(x) = k(x - a)(x - b)(x - c)$ with real $a, b, c, k$, and $m = \frac{a + b}2$. Then $p(m) + p''(m)(c - m) = 0$.'
+  lean:
+    status: open
+- id: four-numbers
+  place: 'Try signs'
+  claim: 'Let $f : \mathbb R \to \mathbb R$ be three times differentiable with $f''''''$ continuous. There is $x$ with $f(x)f''(x)f''''(x)f''''''(x) \ge 0$.'
+  lean:
+    status: open
+- id: calm
+  place: 'Try calm'
+  claim: 'Let $f : \mathbb R \to \mathbb R$ be differentiable with $f(x) + f''(x) \to 0$ for $x \to \infty$. Then $f(x) \to 0$ for $x \to \infty$.'
+  lean:
+    status: open
+- id: too-fast
+  place: 'Try itself'
+  claim: 'There is no differentiable $f : (0, \infty) \to (0, \infty)$ with $f''(x) = f(f(x))$ for all $x > 0$.'
+  lean:
+    status: open
+- id: rear-is-shorter
+  place: 'Try longer'
+  claim: 'Let $r, f : \mathbb R \to \mathbb R^2$ be differentiable with $|f(t) - r(t)| = \ell > 0$ and $r''(t)$ a multiple of $f(t) - r(t)$ for all $t$. Then $|r''(t)| \le |f''(t)|$ for all $t$.'
+  lean:
+    status: open
+- id: exponential-and-polynomial
+  place: 'Try meets'
+  claim: 'Let $p$ be a real polynomial of degree $d \ge 0$. Then $e^x = p(x)$ for at most $d + 1$ real $x$. For $d + 1$ different real numbers there is a real polynomial of degree at most $d$, or $0$, for which the set of solutions is exactly these numbers.'
+  lean:
+    status: open
+- id: whole-polynomials
+  place: 'Try binomials'
+  claim: 'Let $p$ be a real polynomial of degree $d \ge 0$ with $p(j) \in \mathbb Z$ for $j = 0, \dots, d$. There are integers $c_0, \dots, c_d$ with $p(x) = \sum c_k\binom xk$, and $p(n) \in \mathbb Z$ for all integers $n$.'
+  lean:
+    status: open
+- id: equal-sides
+  place: 'Try equal'
+  claim: 'Let $z_1, z_2, z_3$ be different complex numbers and $p(z) = (z - z_1)(z - z_2)(z - z_3)$. Then $p''$ has a double zero if and only if $|z_1 - z_2| = |z_2 - z_3| = |z_3 - z_1|$.'
+  lean:
+    status: open

@@ -89,5 +89,16 @@ theorem certificate :
       exact h
     exact oddRank _ second (by simpa only [second, Int.cast_ofNat] using h2) h2
 
+theorem firstClaim :
+    (finrank ℚ (ℚ ⊗[ℤ] M first) = 1 ∧
+      finrank (ZMod 2) (ZMod 2 ⊗[ℤ] M first) = 2 ∧
+      c first ≠ 0 ∧ (1:ℚ) ⊗ₜ[ℤ] c first = 0) := certificate.1
+
+theorem secondClaim :
+    ((∀ p : ℕ, ∀ [Fact p.Prime], finrank (ZMod p) (ZMod p ⊗[ℤ] M second) =
+      if p = 2 then 2 else 1) ∧
+      finrank ℚ (ℚ ⊗[ℤ] M second) = 1 ∧ c second ≠ 0 ∧
+      (1:ℚ) ⊗ₜ[ℤ] c second = 0) := certificate.2
+
 end
 end Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn1.Relations

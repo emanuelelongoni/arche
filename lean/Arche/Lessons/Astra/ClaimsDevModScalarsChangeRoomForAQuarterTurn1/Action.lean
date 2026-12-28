@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn1.Gauss
 namespace Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn1.Action
 open MeasureTheory Set Real Filter Topology
 noncomputable section
@@ -57,6 +57,12 @@ lemma rotate (v : N) : i • diff v = diff (-(i • v)) := by
   rw [smul_sub, smul_tmul',smul_tmul',smul_eq_mul,smul_eq_mul,ii,mul_one,
     smul_neg,smul_smul,ii,neg_one_smul,neg_neg,tmul_neg,neg_tmul]
   abel
+
+lemma five : ∃ m : Module S (ZMod 5), ∀ v : ZMod 5, @SMul.smul S (ZMod 5) m.toSMul i v = 2*v := by
+  let e := Gauss.evalRoot (n := 5) ⟨2,by decide⟩
+  refine ⟨Module.compHom (ZMod 5) e, fun v => ?_⟩
+  change e i * v = _
+  simp [e,i,Gauss.evalRoot]
 
 theorem certificate :
     (∀ (s : S) (v : N), act (s ⊗ₜ[ℤ] v) = s • v) ∧

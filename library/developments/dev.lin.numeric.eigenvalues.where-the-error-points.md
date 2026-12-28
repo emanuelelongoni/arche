@@ -35,17 +35,17 @@ Let $v_1, \dots, v_n$ be a basis of eigenvectors of some matrix $A$, with the ei
 
 $$A^kx = c_1\lambda_1^k\,v_1 + \dots + c_n\lambda_n^k\,v_n .$$
 
-Let $\lambda_1$ be larger than all the others in absolute value, and let $c_1 \ne 0$. Then the first term outgrows all the rest. The *line* through $A^kx$ turns into the line of $v_1$.
+Let $\lambda_1 \ne 0$ be larger than all the others in absolute value, and let $c_1 \ne 0$. Then the first term outgrows all the rest. The *line* through $A^kx$ turns into the line of $v_1$.
 
 :::atom ana.approx.power-iteration | Multiplying again and again
 Let $\lambda$ be a simple zero of the characteristic polynomial of the complex matrix $A$, and $|\lambda| > |\mu|$ for all other eigenvalues $\mu$. If $A$ has only one row, let $\lambda \ne 0$. Then for every $x$ outside the image of $A - \lambda I$ the lines through $A^kx$ converge to the line of the eigenvectors for $\lambda$.
 :::
 
-[A basis of eigenvectors is not needed][^basis]. The condition on $x$ says that $x$ has a part in the right direction, that is, $c_1 \ne 0$ above. The vectors without such a part form a space of one dimension less than the whole. A vector with coordinates chosen at random from the normal distribution lies outside it with probability one.
+[A basis of eigenvectors is not needed][^basis]. The condition on $x$ says that $x$ has a part in the right direction, that is, $c_1 \ne 0$ above. The vectors without such a part form a space of one dimension less than the whole. A vector whose coordinates are chosen independently from the normal distribution lies outside it with probability one.
 
 [^basis]: One splits the space into the line of the eigenvector and the image of $A - \lambda I$. On the second part the powers of $\frac1\lambda A$ go to zero.
 
-How fast does it go? In a basis of eigenvectors, each other part, compared with the leading one, is multiplied by the quotient $\left|\frac{\lambda_i}{\lambda_1}\right|$ in each step. If the two largest eigenvalues are nearly equal, this is slow.
+How fast does it go? In a basis of eigenvectors, each other part, compared with the leading one, is multiplied by the quotient $\left|\frac{\lambda_i}{\lambda_1}\right|$ in each step. If $\left|\frac{\lambda_2}{\lambda_1}\right|$ is nearly $1$ and $c_2 \ne 0$, this is slow.
 
 Now use a trick. If $v$ is an eigenvector of $A$ for $\lambda$, and $\mu$ is not an eigenvalue, then $v$ is an eigenvector of $(A - \mu I)^{-1}$ too, for $\frac{1}{\lambda - \mu}$.
 
@@ -67,7 +67,7 @@ That is what happened at the beginning, with $\mu = 0$. Compared with the right 
 
 ::live lin-numeric/own-guess
 
-But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu I$ then has nearly no inverse, and solving with it can enlarge errors enormously. And it does. But for a real symmetric matrix it enlarges an error most [in the direction of the eigenvector that we want][^harmless]. We only want to know the line. Making the part along it longer does not turn it, and it even helps, as long as this part outweighs the others.
+But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu I$ then has nearly no inverse, and solving with it can enlarge errors enormously. And it does. But for a real symmetric matrix it enlarges an error most [in the direction of the eigenvector that we want][^harmless]. We only want to know the line. The longer the part along it is, compared with the others, the nearer our vector comes to this line.
 
 [^harmless]: For a real symmetric matrix and the usual length of vectors the largest stretching of $(A - \mu I)^{-1}$ is $\frac{1}{|\lambda - \mu|}$, and it is reached on the eigenvectors for an eigenvalue nearest to $\mu$.
 
@@ -75,10 +75,10 @@ But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu 
 
 ## A line, a plane, and all the rest
 
-This gives one eigenvector. How do we get the others? Take *two* vectors and multiply both by $A$ again and again. If both have a part in the leading direction, both turn to the same line, and nothing is won. But the *plane* that they span does something of its own. If the eigenvalues have different absolute values, it turns, for nearly all pairs of vectors, into [the plane of the first two eigenvectors][^plane].
+This gives one eigenvector. How do we get the others? Take *two* vectors and multiply both by $A$ again and again. If both have a part in the leading direction, both turn to the same line, and nothing is won. But the *plane* that they span does something of its own. Let $|\lambda_1| > |\lambda_2| > \dots > |\lambda_n| > 0$. Then it turns, for nearly all pairs of vectors, into [the plane of the first two eigenvectors][^plane].
 
 [^plane]: ![plane]
-  A line in a plane, and both turn into place at the same time, for a matrix whose eigenvalues have different absolute values. The line goes to the first eigenvector, and the plane to the one that is spanned by the first two.
+  A line in a plane, and both turn into place at the same time, for a matrix with $|\lambda_1| > |\lambda_2| > |\lambda_3| > 0$. The line goes to the first eigenvector, and the plane to the one that is spanned by the first two.
 
 So we must keep the plane and forget the two vectors. For this one chooses a good basis of the plane after each step: the first vector on the line, the second perpendicular to it. With $n$ vectors one keeps a line, a plane, a space of dimension three, and so on. The procedure of Gram and Schmidt does this for all of them at once. In matrices, it writes $A = QR$, with [orthonormal columns in $Q$ and an upper triangular $R$][^qr].
 
@@ -149,7 +149,7 @@ The eigenvalues of the matrix were not difficult at all. The detour made them di
 So how much do eigenvalues move if the matrix is changed a little? For systems of equations the condition number of $A$ decided. Here it is another one: that of a *basis of eigenvectors*.
 
 :::atom lin.numeric.bauer-fike | How far eigenvalues can move
-Let $A = X\Lambda X^{-1}$ with a diagonal matrix $\Lambda$, and $\kappa(X) = \|X\|\,\|X^{-1}\|$. For every matrix $E$ and every eigenvalue $\mu$ of $A + E$ there is an eigenvalue $\lambda$ of $A$ with
+Let $A = X\Lambda X^{-1}$ with a diagonal matrix $\Lambda$, and $\kappa(X) = \|X\|\,\|X^{-1}\|$. Here $\|X\|$ is the largest stretching by $X$ of the usual length of vectors. For every matrix $E$ and every eigenvalue $\mu$ of $A + E$ there is an eigenvalue $\lambda$ of $A$ with
 
 $$|\mu - \lambda| \le \kappa(X)\,\|E\| .$$
 
@@ -158,7 +158,7 @@ If $A$ is real symmetric, one can take $\kappa(X) = 1$.
 
 The proof looks at $A - \mu I$ in the basis of eigenvectors. There it multiplies the coordinates by $\lambda_i - \mu$. If $(A + E)y = \mu y$, then $(A - \mu I)y = -Ey$ is at most $\|E\|$ times as long as $y$. So not all of the numbers $|\lambda_i - \mu|$ can be large. The factor $\kappa(X)$ is the price for changing to the basis and back.
 
-For a symmetric matrix the eigenvectors can be chosen perpendicular, and there is no price. Even our first matrix, so bad for equations, has two perfectly safe eigenvalues. For others one can be badly surprised.
+For a real symmetric matrix the eigenvectors can be chosen perpendicular, and there is no price. Even our first matrix, so bad for equations, has two perfectly safe eigenvalues. For others one can be badly surprised.
 
 :::atom lin.numeric.false-eigenvalues | Do eigenvalues move only a little if the matrix does?
 If two complex square matrices $A$ and $B$ satisfy $\|A - B\| \le \varepsilon$ with $\varepsilon \le 1$, then every eigenvalue of $B$ is at a distance of at most $1000\,\varepsilon$ from an eigenvalue of $A$.

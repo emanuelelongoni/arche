@@ -126,7 +126,7 @@ private lemma length {p r q s L : ℝ} (hq : 0 < q) (hs : 0 ≤ s)
   have diff : f L - f 0 = (r*q-p*s)*L/(q*(q+s*L)) := by
     simp only [f,mob,mul_zero,add_zero]
     field_simp
-    <;> ring
+    ring
   rw [measureReal_def,eq,ENNReal.toReal_ofReal (abs_nonneg _),diff,abs_div,abs_mul,
     det,one_mul,abs_of_pos hl,abs_of_pos (by positivity : 0 < q*(q+s*L))]
 
@@ -161,3 +161,74 @@ theorem next_quotient (a : ℕ → ℕ) (n k : ℕ) (ha : ∀ i < n, 0 < a i) (h
     nlinarith
   · rw [div_le_div_iff₀ (by positivity) pk]
     nlinarith
+
+private lemma meas (n : ℕ) : Measurable (fun x : ℝ => digit x n) := by
+  have h (i : ℕ) : Measurable (fun x : ℝ => remainder x i) := by
+    induction i with
+    | zero => exact measurable_id
+    | succ i ih => exact ih.inv.sub ih.inv.nat_floor.natCast
+  exact (h n).inv.nat_floor
+
+private lemma meas_cyl (a : ℕ → ℕ) (n : ℕ) : MeasurableSet (cylinder a n) :=
+  measurableSet_Ioo.inter (measurableSet_setOf_forall fun i =>
+    measurableSet_setOf_forall fun _ => (meas i) (measurableSet_singleton (a i)))
+
+private lemma fin {s : Set ℝ} (h : s ⊆ Ioo 0 1) : volume s ≠ ∞ :=
+  measure_ne_top_of_subset h (by simp [volume_Ioo])
+
+private def small (c n : ℕ) : Set ℝ :=
+  {x ∈ Ioo (0:ℝ) 1 | ∀ i < n, 0 < digit x i ∧ digit x i < c*(i+1)}
+
+private abbrev Words (c n : ℕ) := (i : Fin n) → ↥(Finset.Ico 1 (c*(i.val+1)))
+private def seq {c n : ℕ} (w : Words c n) (i : ℕ) : ℕ :=
+  if h : i < n then (w ⟨i,h⟩).val else 1
+
+private lemma drop (c n : ℕ) (hc : 0 < c) :
+    volume.real (small c (n+1)) ≤
+    (1 - 1 / ((c:ℝ)*(n+1))) * volume.real (small c n) := by
+  let C := fun w : Words c n => cylinder (seq w) n
+  have cover : small c n = ⋃ w, C w := by
+    ext x
+    constructor
+    · intro h
+      let w : Words c n := fun i => ⟨digit x i,Finset.mem_Ico.mpr (h.2 i i.isLt)⟩
+      exact mem_iUnion.mpr ⟨w,h.1,fun i hi => by simp [seq,hi,w]⟩
+    intro h
+    obtain ⟨w,hw⟩ := mem_iUnion.mp h
+    refine ⟨hw.1,fun i hi => ?_⟩
+    rw [hw.2 i hi,seq,dif_pos hi]
+    exact Finset.mem_Ico.mp (w ⟨i,hi⟩).property
+  have dis : Pairwise (fun w u => Disjoint (C w) (C u)) := by
+    intro w u h
+    apply disjoint_left.mpr
+    intro x hx hy
+    apply h
+    funext i
+    apply Subtype.ext
+    simpa [seq,i.isLt] using (hx.2 i i.isLt).symm.trans (hy.2 i i.isLt)
+  let k := c*(n+1)
+  let D := fun w => {x ∈ C w | k ≤ digit x n}
+  have sub : small c (n+1) ⊆ ⋃ w, C w \ D w := by
+    intro x hx
+    have h : x ∈ small c n := ⟨hx.1,fun i hi => hx.2 i (by omega)⟩
+    rw [cover] at h
+    obtain ⟨w,hw⟩ := mem_iUnion.mp h
+    exact mem_iUnion.mpr ⟨w,hw,fun he => (hx.2 n (by omega)).2.not_ge he.2⟩
+  have cf (w) : volume (C w) ≠ ∞ := fin (fun _ hx => hx.1)
+  have cm (w) : MeasurableSet (C w) := meas_cyl _ _
+  refine (measureReal_mono sub (fin (by
+    intro x hx
+    obtain ⟨w,hw⟩ := mem_iUnion.mp hx
+    exact hw.1.1))).trans ?_
+  rw [cover,measureReal_iUnion_fintype dis cm cf, Finset.mul_sum]
+  refine (measureReal_iUnion_fintype_le _).trans (Finset.sum_le_sum fun w _ => ?_)
+  have hd : MeasurableSet (D w) := (cm w).inter ((meas n) measurableSet_Ici)
+  rw [measureReal_sdiff (show D w ⊆ C w from fun _ h => h.1) hd (cf w)]
+  have pos (i) (hi : i < n) : 0 < seq w i := by
+    rw [seq,dif_pos hi]
+    exact (Finset.mem_Ico.mp (w ⟨i,hi⟩).property).1
+  have h := next_quotient (seq w) n k pos (Nat.mul_pos hc (Nat.succ_pos _))
+  have le : 1/(k:ℝ)*volume.real (C w) ≤ volume.real (D w) := (le_div_iff₀ h.1).mp h.2.1
+  unfold k at le
+  push_cast at le
+  linarith

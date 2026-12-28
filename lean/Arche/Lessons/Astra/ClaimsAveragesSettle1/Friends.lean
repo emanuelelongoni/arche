@@ -13,7 +13,7 @@ def cap (b n : ℕ) : ℝ := ↑(min n b : ℕ)
 lemma mc (b : ℕ) : Measurable (cap b) := measurable_of_countable _
 lemma lp {X : Ω → ℕ} (h : Measurable X) (b : ℕ) : MemLp (cap b ∘ X) 2 P :=
   memLp_of_bounded (a := 0) (b := b)
-    (.of_forall fun ω => ⟨Nat.cast_nonneg _,Nat.cast_le.mpr (min_le_right ..)⟩)
+    (.of_forall fun _ω => ⟨Nat.cast_nonneg _,Nat.cast_le.mpr (min_le_right ..)⟩)
     ((mc b).comp h).aestronglyMeasurable _
 
 lemma mean {X : Ω → ℕ} (h : Measurable X) (t : Tail P X) (b : ℕ) :
@@ -81,9 +81,65 @@ theorem friends_average (h : ∀ i, Measurable (X i)) (t : Tail P (X 0))
   filter_upwards [(hw b).eventually (lt_mem_nhds hb)] with n hn
   exact le_trans (le_of_lt hn) (div_le_div_of_nonneg_right
     (Finset.sum_le_sum fun i _ => Nat.cast_le.mpr (min_le_left (X i ω) b)) (Nat.cast_nonneg _))
-#check ENNReal.summable_toReal
-#check summable_condensed_iff_of_nonneg
-#check Real.not_summable_one_div_natCast
-#check Real.not_summable_one_div_natCast_add_one
-#check ENNReal.tsum_le_tsum
-#check ENNReal.tsum_eq_iSup_nat
+
+lemma bc {α : Type*} [MeasurableSpace α] {Y : ℕ → Ω → α}
+    (hm : ∀ i, Measurable (Y i)) (hi : iIndepFun Y P)
+    (s : ℕ → Set α) (ms : ∀ i, MeasurableSet (s i))
+    (div : ∑' i, P (Y i ⁻¹' s i) = ∞) : ∀ᵐ ω ∂P, ∃ᶠ i in atTop, Y i ω ∈ s i := by
+  have m (i) : MeasurableSet (Y i ⁻¹' s i) := hm i (ms i)
+  have ind : iIndepSet (fun i => Y i ⁻¹' s i) P := by
+    apply (iIndepSet_iff_meas_biInter m).mpr
+    intro I
+    exact hi.measure_inter_preimage_eq_mul I (sets := s) (fun i _ => ms i)
+  have e := (mem_ae_iff_prob_eq_one (MeasurableSet.measurableSet_limsup m)).mpr
+    (measure_limsup_eq_one m ind div)
+  filter_upwards [e] with ω hw using mem_limsup_iff_frequently_mem.mp hw
+
+omit [MeasurableSpace Ω] in
+lemma increments {Y : ℕ → Ω → ℝ} {ω : Ω} {l : ℝ}
+    (h : Tendsto (fun n => avg Y n ω) atTop (𝓝 l)) :
+    Tendsto (fun n : ℕ => Y n ω / (n+1:ℝ)) atTop (𝓝 0) := by
+  have e := (h.comp (tendsto_add_atTop_nat 1)).sub
+    (h.mul (tendsto_const_nhds (x := (1:ℝ)) |>.sub
+      (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ) |>.comp (tendsto_add_atTop_nat 1))))
+  rw [sub_zero,mul_one,sub_self] at e
+  apply e.congr'
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  simp only [Function.comp_apply,avg,Finset.sum_range_succ,Nat.cast_add,Nat.cast_one]
+  field_simp
+  ring
+
+lemma tail_infinite {Y : Ω → ℝ} (hm : Measurable Y)
+    (h : (∫⁻ ω, ENNReal.ofReal |Y ω| ∂P) = ∞) :
+    ∑' n : ℕ, P {ω | (n:ℝ) ≤ |Y ω|} = ∞ := by
+  let s := fun n : ℕ => {ω | (n:ℝ) ≤ |Y ω|}
+  have ms (n) : MeasurableSet (s n) := measurableSet_le measurable_const hm.abs
+  let f := fun n => (s n).indicator (fun _ => (1:ℝ≥0∞))
+  have le (ω) : ENNReal.ofReal |Y ω| ≤ ∑' n, f n ω := by
+    let m := ⌊|Y ω|⌋₊
+    apply le_trans _ (ENNReal.sum_le_tsum (Finset.range (m+1)) (f := fun n => f n ω))
+    have e (i) (hi : i ∈ Finset.range (m+1)) : f i ω = 1 := by
+      have hm' : i ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+      exact indicator_of_mem ((Nat.le_floor_iff (abs_nonneg _)).mp hm' : ω ∈ s i) _
+    rw [Finset.sum_congr rfl e, Finset.sum_const, Finset.card_range, nsmul_eq_mul,mul_one]
+    exact_mod_cast ENNReal.ofReal_le_ofReal (Nat.lt_floor_add_one |Y ω|).le
+  have k := lintegral_mono (μ := P) le
+  rw [h, lintegral_tsum (fun i => (measurable_const.indicator (ms i)).aemeasurable)] at k
+  simpa [f,s,lintegral_indicator,ms] using (top_unique k)
+
+theorem infinite_mean {Y : ℕ → Ω → ℝ} (hm : ∀ i, Measurable (Y i))
+    (hi : iIndepFun Y P) (id : ∀ i, IdentDistrib (Y i) (Y 0) P P)
+    (h : (∫⁻ ω, ENNReal.ofReal |Y 0 ω| ∂P) = ∞) :
+    ∀ᵐ ω ∂P, ¬ ∃ l, Tendsto (fun n => avg Y n ω) atTop (𝓝 l) := by
+  let s := fun i : ℕ => {y : ℝ | (i:ℝ) ≤ |y|}
+  have ms (i) : MeasurableSet (s i) := measurableSet_le measurable_const measurable_id.abs
+  have d : ∑' i, P (Y i ⁻¹' s i) = ∞ := by
+    rw [tsum_congr (fun i => (id i).measure_preimage_eq (ms i))]
+    exact tail_infinite (hm 0) h
+  filter_upwards [bc hm hi s ms d] with ω hw
+  rintro ⟨l,hl⟩
+  obtain ⟨i,hx,h1,h2⟩ := (hw.and_eventually ((eventually_ge_atTop 1).and
+    ((increments hl).abs.eventually (gt_mem_nhds (show |(0:ℝ)| < 1/2 by norm_num))))).exists
+  change (i:ℝ) ≤ |Y i ω| at hx
+  rw [abs_div,abs_of_pos (by positivity : 0 < (i:ℝ)+1),div_lt_iff₀ (by positivity)] at h2
+  linarith [show (1:ℝ) ≤ i by exact_mod_cast h1]

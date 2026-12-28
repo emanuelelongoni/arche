@@ -280,6 +280,18 @@ test("a sequence comes back to a cluster point, and not to another one", async (
   await expect(plate).toContainText("This x is a cluster point");
 });
 
+test("points from the sets of a list need not arrive, points from what the sets have in common must", async ({ page }) => {
+  const plate = await plates(page, "dev.top.filters.first-countable.a-lamp-for-every-number", "The sets to choose from");
+  await expect(plate).toContainText("In the large sets your points stay at 0.60. The sequence does not converge to 0");
+  const second = plate.getByRole("slider", { name: "The second point" });
+  for (let i = 0; i < 12; i++) await second.press("ArrowDown");
+  await expect(plate).toContainText("This sequence converges to 0. But only because every second point is 0 itself");
+  await second.press("ArrowUp");
+  await expect(plate).toContainText("But make W smaller.");
+  await plate.getByRole("group", { name: "The sets to choose from" }).getByRole("button").nth(1).click();
+  await expect(plate).toContainText("You cannot prevent it: from n = 5 on the whole set Vn lies in W.");
+});
+
 test("further terms move the sum as far as one likes, unless p is greater than 1", async ({ page }) => {
   const plate = await plates(page, "dev.top.filters.unordered-sums.no-first-term", "The signs");
   await expect(plate).toContainText("So there is no unordered sum.");

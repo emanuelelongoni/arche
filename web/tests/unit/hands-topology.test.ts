@@ -10,6 +10,7 @@ import { clash, fitted, glued, height } from "../../components/study/hands/top-b
 import { into } from "../../components/study/hands/top-built/price.ts";
 import { UNIT, apart, orbit as shifted } from "../../components/study/hands/top-built/shifts.ts";
 import { TERMS, next as returns } from "../../components/study/hands/top-filters/back.ts";
+import { inside, point, radius, settled } from "../../components/study/hands/top-filters/choice.ts";
 import { limit, open as undecided, type Verdict } from "../../components/study/hands/top-filters/decide.ts";
 import { FAMILIES, f as swing, outside } from "../../components/study/hands/top-filters/family.ts";
 import { reach, term } from "../../components/study/hands/top-filters/order.ts";
@@ -422,5 +423,23 @@ test("a ring of strips: turning keeps even and odd, and leaves two ways", () => 
       assert.ok(now.slice(0, -1).every(Boolean));
     }
     assert.equal(all.filter((s) => wrong(s) % 2).length, 2 ** (n - 1));
+  }
+});
+
+test("points from a list of sets: V_n is what the sets have in common, and only there do the points have to arrive", () => {
+  const steps = (lo: number, hi: number) => upTo(Math.round((hi - lo) * 20) + 1).map((i) => Math.round((lo + i / 20) * 20) / 20);
+  for (let n = 1; n < 40; n++) assert.equal(radius(n, true), Math.min(...upTo(n).map((i) => radius(i + 1, false))));
+  for (const e of steps(0.05, 1)) {
+    const m = inside(e);
+    assert.ok(radius(m, true) <= e && (m === 1 || radius(m - 1, true) > e));
+    for (const p of steps(-0.95, 0.95))
+      for (const q of steps(-0.95, 0.95))
+        for (const common of [true, false]) {
+          const from = settled([p, q], e, common);
+          const out = upTo(200).map((i) => i + 1).filter((n) => Math.abs(point(n, [p, q], common)) >= e);
+          if (from === null) assert.ok(!common && out.length >= 100);
+          else assert.equal(from, (out.at(-1) ?? 0) + 1);
+          if (common) assert.ok(from !== null && from <= m);
+        }
   }
 });

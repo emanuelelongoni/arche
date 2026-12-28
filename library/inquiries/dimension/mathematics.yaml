@@ -1,0 +1,69 @@
+# What the text states in its own words and no atom was found to hold.
+- id: repair-a-tree
+  place: 'Try swap'
+  claim: 'Let $S$ and $T$ be spanning trees of a finite graph and $s$ an edge of $S$. There is an edge $t$ of $T$ so that $S$ without $s$ and with $t$ is a spanning tree.'
+  lean: {status: open}
+- id: glue-wins
+  place: 'Try glue'
+  claim: 'Let a finite graph with two different vertices $A$ and $B$ contain two spanning trees without a common edge. Two players move in turn. The first takes away an edge that is not fixed, the second fixes an edge that is still there. The second player, who does not begin, can always reach a path of fixed edges from $A$ to $B$.'
+  lean: {status: open}
+- id: independent-roads
+  place: 'Try loops'
+  claim: 'Let $e_1, \dots, e_n$ be the standard basis over the field with two elements. For a finite simple graph on $1, \dots, n$ the vectors $e_i + e_j$ of its edges $ij$ are independent exactly if the graph has no cycle.'
+  lean: {status: open}
+- id: greedy-in-every-place
+  place: 'Try greedy'
+  claim: 'Let finitely many vectors with real prices span a space of dimension $n \ge 1$. Go through them in an order of rising price and take each that is not a combination of those taken before. The result is a basis $g_1, \dots, g_n$. If $t_1, \dots, t_n$ is another basis from the given vectors, ordered by price, then the price of $g_k$ is at most the price of $t_k$ for each $k$.'
+  lean: {status: open}
+- id: twenty-eight-lines
+  place: 'Try twentyeight'
+  claim: 'The $28$ vectors of $\mathbb R^8$ with two entries $3$ and six entries $-1$ span a space of dimension $7$ and lie on $28$ different lines, any two of which enclose an angle with the cosine $\frac13$.'
+  lean: {status: open}
+- id: ninth-point
+  place: 'Try ninth'
+  claim: 'Let $a_1, a_2, a_3, b_1, b_2, b_3$ be lines of the real plane so that each $a_i$ meets each $b_j$ in exactly one point $p_{ij}$ and these nine points are different. A real polynomial in two variables of degree at most $3$ that is zero at eight of them is zero at the ninth, and it is $c\,b_1b_2b_3 + d\,a_1a_2a_3$ with real $c, d$.'
+  lean: {status: open}
+- id: hexagon-on-an-ellipse
+  place: 'Try pascal'
+  claim: 'Let $1, \dots, 6$ be different points of an ellipse so that the lines $12$ and $45$, $23$ and $56$, $34$ and $61$ are not parallel. Then the three points $12 \cap 45$, $23 \cap 56$, $34 \cap 61$ lie on one line.'
+  lean: {status: open}
+- id: sums-of-powers
+  place: 'Try powersums'
+  claim: 'For each $k \ge 0$ there is exactly one real polynomial $S$ of degree at most $k+1$ with $S(0) = 0$ and $S(x+1) - S(x) = (x+1)^k$, and $S(n) = 1^k + \dots + n^k$ for each whole $n \ge 1$.'
+  lean: {status: open}
+- id: moving-average
+  place: 'Try mean'
+  claim: 'For each real polynomial $q$ there is exactly one real polynomial $p$ with $q(x) = \int_x^{x+1} p(t)\,dt$ for all real $x$.'
+  lean: {status: open}
+- id: roots-below
+  place: 'Try roots'
+  claim: 'Let $a, b, c$ be rational and $z = a + b\sqrt[3]2 + c\sqrt[3]4 \ne 0$. Then $\frac1z = a^\prime + b^\prime\sqrt[3]2 + c^\prime\sqrt[3]4$ with rational $a^\prime, b^\prime, c^\prime$.'
+  lean: {status: open}
+- id: inverse-in-powers
+  place: 'Try inpowers'
+  claim: 'Let $n \ge 1$ and let $A$ be an invertible $n \times n$ matrix over a field. Then $A^{-1}$ is a linear combination of powers $A^i$ with $i \ge 0$.'
+  lean: {status: open}
+- id: slices
+  place: 'Try slices'
+  claim: 'Let $A$ be a finite set and $K$ a field. The function $T$ on $A \times A \times A$ with $T(x,y,z) = 1$ for $x = y = z$ and otherwise $0$ is not a sum of fewer than $|A|$ functions of the forms $f(x)g(y,z)$, $f(y)g(x,z)$, $f(z)g(x,y)$ with values in $K$.'
+  lean: {status: open}
+- id: line-and-plane
+  place: 'Try lineplane'
+  claim: 'There is a bijection $f$ from $\mathbb R$ to $\mathbb R^2$ with $f(x+y) = f(x) + f(y)$ for all $x, y$.'
+  lean: {status: open}
+- id: different-grids
+  place: 'Try modtwo'
+  claim: 'If $m, n \ge 0$ are whole numbers and there is a bijection $f$ from $\mathbb Z^m$ to $\mathbb Z^n$ with $f(x+y) = f(x) + f(y)$ for all $x, y$, then $m = n$.'
+  lean: {status: open}
+- id: equation-of-a-path
+  place: 'Try pinned'
+  claim: 'For real polynomials $p, q$ in one variable there is a real polynomial $F \ne 0$ in two variables with $F(p(t), q(t)) = 0$ for all $t$.'
+  lean: {status: open}
+- id: exchange-both-ways
+  place: 'Try double'
+  claim: 'Let $b_1, \dots, b_n$ and $c_1, \dots, c_n$ be bases of a vector space, $n \ge 1$. There is a $j$ so that $c_j, b_2, \dots, b_n$ is a basis and $c_1, \dots, c_n$ with $b_1$ in the place of $c_j$ is a basis.'
+  lean: {status: open}
+- id: pushing-away
+  place: 'Try obtuse'
+  claim: 'For $n \ge 1$ the largest number of vectors in $\mathbb R^n$ any two of which have a negative inner product is $n + 1$.'
+  lean: {status: open}

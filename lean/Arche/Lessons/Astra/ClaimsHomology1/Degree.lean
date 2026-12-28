@@ -159,3 +159,41 @@ theorem unitCycle (p : Space3) :
   have h : bd R O 2 c = 0 := mem_none.mp hc.2
   refine ⟨_,inside p 3 c, by rw [psh_bd, h, map_zero], ?_⟩
   rw [placed, number_eq hc, ← e, LinearEquiv.apply_symm_apply]
+
+/-- Translate by the moving point, always avoiding the origin. -/
+theorem along (f : C(unitInterval, Space3)) {z : Chain R Space3 3}
+    (hz : z ∈ region R (Set.range f)ᶜ 3) (hc : bd R Space3 2 z = 0) :
+    deg (f 0) z = deg (f 1) z := by
+  let U := (Set.range f)ᶜ
+  let i := Chains.val U
+  obtain ⟨c, _, he⟩ := val_onto 3 z hz
+  change Chain R U 3 at c
+  change psh R i 3 c = z at he
+  have hd : bd R U 2 c = 0 := by
+    have hi : Injective (psh R i 2) := val_inj _ _
+    apply hi
+    rw [← psh_bd, he, hc, map_zero]
+  let g (t : unitInterval) : C(U,O) :=
+    ⟨fun x => ⟨x.val - f t, sub_ne_zero.mpr (fun h => x.property ⟨t,h.symm⟩)⟩, by fun_prop⟩
+  let H : (g 0).Homotopy (g 1) := {
+    toFun := fun u => g u.1 u.2
+    continuous_toFun := by unfold g; simp only [ContinuousMap.coe_mk]; fun_prop
+    map_zero_left := fun _ => rfl
+    map_one_left := fun _ => rfl }
+  have eq (t : unitInterval) : deg (f t) z = number R (psh R (g t) 3 c) := by
+    have comp : psh R (place (f t)) 3 (psh R (g t) 3 c) =
+        psh R ((place (f t)).comp (g t)) 3 c := push_comp _ _ _ _
+    have idg : (place (f t)).comp (g t) = i := ContinuousMap.ext fun _ => sub_add_cancel _ _
+    rw [← placed (f t), comp, idg, he]
+  rw [eq, eq]
+  symm
+  rw [← sub_eq_zero, ← map_sub]
+  have zero : bd R O 2 (psh R (g 1) 3 c - psh R (g 0) 3 c) = 0 := by
+    rw [map_sub, psh_bd, psh_bd, hd, map_zero, map_zero, sub_zero]
+  apply (number_zero zero).mpr
+  have prism := Homotopy.P_bd H c
+  rw [hd, map_zero, add_zero] at prism
+  exact ⟨_, prism⟩
+
+end
+end Arche.Lessons.Astra.ClaimsHomology1.Degree

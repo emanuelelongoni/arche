@@ -75,6 +75,8 @@ theorem used : (∀ e : Fin 144, ∃ f : Face, shell f = true ∧
     (∀ v : Fin 64, ∃ e : Fin 144, (ends e).testBit v.val = true) := by
   constructor <;> decide +kernel
 
+set_option maxHeartbeats 200000
+set_option maxRecDepth 800
 noncomputable section
 
 def d₁ : (Fin 144 → K) →ₗ[K] (Fin 64 → K) where
@@ -83,14 +85,17 @@ def d₁ : (Fin 144 → K) →ₗ[K] (Fin 64 → K) where
   map_smul' t x := by simp [Finset.smul_sum,mul_smul]
 
 lemma single (e : Fin 144) : d₁ (Pi.single e 1) = bits 64 (ends e) := by
-  change (∑ i, (Pi.single e (1 : K) i) • bits 64 (ends i)) = _
+  simp only [d₁,LinearMap.coe_mk,AddHom.coe_mk]
   simp [Pi.single_apply,ite_smul]
 
 lemma image : LinearMap.range d₁ = rows 64 links := by
   apply le_antisymm
   · have sub := (row_le links (rows 64 links)).mp le_rfl
     rintro _ ⟨x,rfl⟩
-    exact sum_mem fun i _ => smul_mem _ _ (sub (ends i) (List.mem_map_of_mem (by simp)))
+    simp only [d₁,LinearMap.coe_mk,AddHom.coe_mk]
+    apply Submodule.sum_mem
+    intro i _
+    exact smul_mem _ _ (sub (ends i) (List.mem_map_of_mem (by simp)))
   · rw [row_le]
     intro x hx
     obtain ⟨e,_,rfl⟩ := List.mem_map.mp hx

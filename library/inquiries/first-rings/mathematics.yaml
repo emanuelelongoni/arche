@@ -1,0 +1,111 @@
+# What the text states in its own words, for a certificate.
+- id: ducci
+  place: 'The law "The game of differences", try end, try never'
+  claim: 'Let $n \ge 2$, and for $a = (a_0, \dots, a_{n-1})$ of whole numbers let $S(a)_i = |a_i - a_{i-1}|$, with $a_{-1} = a_{n-1}$. For every $a$ there is a $k$ with $S^k(a) = 0$ if and only if $n$ is a power of $2$.'
+  lean:
+    status: open
+- id: forgotten-reached
+  place: 'The law "What is forgotten and what is reached", try fibres'
+  claim: 'Let $R$ be a finite ring and $f \colon R \to R$ a map with $f(r + s) = f(r) + f(s)$. The number of $r$ with $f(r) = 0$, multiplied by the number of elements of $f(R)$, is the number of elements of $R$. So for $a \in R$ the map $r \mapsto ar$ is one to one if and only if it is onto.'
+  lean:
+    status: open
+- id: power-one
+  place: 'Try goon'
+  claim: 'Let $R$ be a finite ring and $a \in R$ such that $ar = as$ implies $r = s$. Then $a^k = 1$ for some $k \ge 1$.'
+  lean:
+    status: open
+- id: circle-returns
+  place: 'Try before, try return'
+  claim: 'For $n = 5$ and $n = 7$ let $S$ act on the rows of $n$ elements of the field with two elements by $S(a)_i = a_i + a_{i-1}$, round a circle. A row has exactly two rows before it if its sum is $0$, and none otherwise. If the sum of $c$ is $0$, then $S^{15}(c) = c$ for $n = 5$ and $S^7(c) = c$ for $n = 7$.'
+  lean:
+    status: open
+- id: eight-lamps
+  place: 'Try eightlamps'
+  claim: 'In $\mathbb F_2[x]/(x^8 - 1)$ we have $(1 + x + x^3)^4 = 1$ and $(1 + x + x^3)(1 + x^2 + x^5 + x^6 + x^7) = 1$. For every sum $a$ of $m$ different powers $x^i$ with $0 \le i < 8$ we have $a^8 = 1$ if $m$ is odd and $a^8 = 0$ if $m$ is even.'
+  lean:
+    status: open
+- id: rows
+  place: 'The law "Forgetting here, reaching there", try free'
+  claim: 'Let $a \colon \mathbb Z \to \mathbb F_2$ have finitely many ones and at least one, the first at $r$ and the last at $r + d$. For a row $b \colon \mathbb Z \to \mathbb F_2$ let $(ab)_k = \sum_i a_i b_{k - i}$. On the rows with finitely many ones $b \mapsto ab$ is one to one, and it is onto if and only if $d = 0$. On all rows it is onto, and each row is the image of exactly $2^d$ rows.'
+  lean:
+    status: open
+- id: chessboard
+  place: 'Try chessboard'
+  claim: 'Let $f \colon \mathbb Z^2 \to \mathbb F_2$ have finitely many ones and at least one. Then $g(x, y) = f(x + 1, y) + f(x - 1, y) + f(x, y + 1) + f(x, y - 1)$ is not $0$ everywhere.'
+  lean:
+    status: open
+- id: life-eden
+  place: 'Try eden'
+  claim: 'For the step of Conway''s Life on $\mathbb Z^2$ there are a finite square and a pattern on it that is not the restriction to this square of any pattern that comes out of a step. A square of side $5n - 2$ with $n = 500\,000\,000$ is large enough.'
+  lean:
+    status: open
+- id: newton
+  place: 'Try degree, try newton'
+  claim: 'Let $p$ be a polynomial with real coefficients of degree $d$ and $(\Delta p)(x) = p(x + 1) - p(x)$. Then $\Delta^d p$ is a constant other than $0$, $\Delta^{d+1}p = 0$, and $p(k) = \sum_{j=0}^d \binom kj (\Delta^jp)(0)$ for every whole $k \ge 0$.'
+  lean:
+    status: open
+- id: stops
+  place: 'The law "The sum that stops"'
+  claim: 'Let $R$ be a ring, $N \in R$, $k \ge 1$ and $N^k = 0$. Then $(1 - N)(1 + N + \dots + N^{k-1}) = 1 = (1 + N + \dots + N^{k-1})(1 - N)$.'
+  lean:
+    status: open
+- id: equation
+  place: 'Try equation, try alternate'
+  claim: 'The only real polynomial $f$ with $f + f'' = x^3$ is $x^3 - 3x^2 + 6x - 6$. The polynomial $f = \frac{x^2 - x}2$ satisfies $f(x) + f(x + 1) = x^2$.'
+  lean:
+    status: open
+- id: shift-exponential
+  place: 'The passage on one place on and the derivative, try sums'
+  claim: 'For every real polynomial $p$ we have $p(x + 1) = \sum_{j \ge 0} \frac{p^{(j)}(x)}{j!}$. If $1 - \frac D2 + \frac{D^2}{12} - \frac{D^4}{720} + \cdots$ is the inverse of $1 + \frac D2 + \frac{D^2}{6} + \cdots$ as a power series, applying it to $\int_0^x p$ and taking away the value at $0$ gives a polynomial $S$ with $S(0) = 0$ and $S(x + 1) - S(x) = p(x)$.'
+  lean:
+    status: open
+- id: normal-order
+  place: 'Try sorted'
+  claim: 'As maps on the real polynomials let $x$ be the multiplication by $x$ and $D$ the derivative. The maps $x^iD^j$ with $i, j \ge 0$ are linearly independent over the real numbers. Starting from a word in $x$ and $D$ and replacing in each step one $Dx$ in one word of the sum by $xD + 1$, one can only make finitely many steps.'
+  lean:
+    status: open
+- id: partitions
+  place: 'Try groups'
+  claim: 'For $n \ge 1$, $(xD)^n = \sum_{k=1}^n s(n, k)x^kD^k$, where $s(n, k)$ is the number of ways to divide $n$ things into $k$ groups, none empty.'
+  lean:
+    status: open
+- id: commutator-tables
+  place: 'The law "When a table is a difference of products"'
+  claim: 'Let $p$ be a prime and $n \ge 1$. There are $n \times n$ matrices $A$, $B$ over $\mathbb Z/p$ with $AB - BA = 1$ if and only if $p$ divides $n$. There are none over the real numbers.'
+  lean:
+    status: open
+- id: no-size
+  place: 'Try wielandt'
+  claim: 'Let $R$ be a ring with $1 \neq 0$ and a map $|\cdot| \colon R \to [0, \infty)$ with $|u + v| \le |u| + |v|$, $|{-u}| = |u|$, $|nu| = n|u|$ for whole $n \ge 1$, $|uv| \le |u||v|$, and $|u| = 0$ only for $u = 0$. There are no $a, b \in R$ with $ab - ba = 1$.'
+  lean:
+    status: open
+- id: odd-dimension
+  place: 'The law "No room in odd dimensions", try cubic, try cayley'
+  claim: 'Let $n \ge 3$ be odd and $\beta \colon \mathbb R^n \times \mathbb R^n \to \mathbb R^n$ bilinear. Every subspace of dimension two contains a $u \neq 0$ for which there is a $v \neq 0$ with $\beta(u, v) = 0$.'
+  lean:
+    status: open
+- id: commutative-dimension
+  place: 'Try commute'
+  claim: 'Let $A$ be a commutative and associative algebra with $1$ over the real numbers, of finite dimension $n \ge 1$, in which $uv = 0$ implies $u = 0$ or $v = 0$. Then $n \le 2$.'
+  lean:
+    status: open
+- id: roots-sphere
+  place: 'Try quaternion, try sphere'
+  claim: 'In the quaternions a product is $0$ only if a factor is, and $u^2 = -1$ holds exactly for $u = bi + cj + dk$ with $b^2 + c^2 + d^2 = 1$.'
+  lean:
+    status: open
+- id: eight-elements
+  place: 'Try sevenpowers'
+  claim: 'In $\mathbb F_2[x]/(x^3 + x + 1)$ the powers $x, x^2, \dots, x^7$ are the seven elements other than $0$, and a product of two elements is $0$ only if one of them is.'
+  lean:
+    status: open
+- id: real-start
+  place: 'Try fourreal'
+  claim: 'There is a real $q$ with $1 < q < 2$ and $q^3 = q^2 + q + 1$. For $S(a)_i = |a_i - a_{i-1}|$ on a circle of four real numbers, $S^k(1, q, q^2, q^3) \neq 0$ for every $k \ge 0$.'
+  lean:
+    status: open
+- id: hundred-steps
+  place: 'Try hundred'
+  claim: 'For $n \ge 0$ the polynomial $(1 + x)^n$ over the field with two elements has exactly $2^s$ coefficients other than $0$, where $s$ is the number of ones in the binary form of $n$.'
+  lean:
+    status: open

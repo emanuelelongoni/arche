@@ -65,6 +65,16 @@ In the second case one of the chains of length three has no partner, because it 
 
 But is it allowed to argue like this? If $S^2 = T$, then the chains of $S$ fall into chains of $T$. [The lengths do not depend on the choice of the chains](/read/dev.lin.canonical.chains.impossible-ranks). So the lengths for $T$ must be a list that can be paired. And if they can be paired, one makes $S$ by jumping to and fro between the two chains of a pair. One starts at the first vector of the longer chain (of either one, if they are equally long) and goes along both chains in their order. The last vector goes to $0$, and so does a chain of length one that stays alone.
 
+There are many ways to form pairs. Must one try them all? No: write the lengths in order, the largest first, with a $0$ at the end if their number is odd, and pair neighbours. The $0$ stands for no partner, so it fits only to a $1$.
+
+:::pause
+Suppose that one of these pairs does not fit. Why does no other choice of pairs help? Try it with $5, 4, 4, 2$.
++++
+The two lengths of this pair differ by at least two. So no chain above the gap can be joined with one below it. Above the gap there is an odd number of chains, because the pairs before this one are complete and one more chain follows. All of them have at least the length two, so none can stay alone. An odd number of chains cannot be divided into pairs. *So if the neighbours do not fit, there is no root.*
+
+For $5, 4, 4, 2$ the gap is between $4$ and $2$. Whichever way one joins $5, 4, 4$, one of them is left.
+:::
+
 ::drills pairs
 
 Join some chains of your own. How far does the trick with the zeros go?
@@ -73,7 +83,7 @@ Join some chains of your own. How far does the trick with the zeros go?
 
 ## A test without chains
 
-To use this test, one needs the lengths of the chains. One can put them in order and try to pair neighbours. Can one also see directly from the ranks whether there is a root? Let $T$ be an operator on a space of finite dimension, and let
+To use this test, one needs the lengths of the chains. Can one also see directly from the ranks whether there is a root? Let $T$ be an operator on a space of finite dimension, and let
 
 $$c_j = \operatorname{rank}T^{j-1} - \operatorname{rank}T^j .$$
 
@@ -87,7 +97,7 @@ Write $c_1$ and $c_2$ with the numbers $a_j$. What follows if $c_1 = c_2$?
 $c_1 = a_1 + a_2$ and $c_2 = a_3 + a_4$. As $a_1 \ge a_2 \ge a_3 \ge a_4$, the sums can be equal only if all four numbers are equal. Then $c_1 = 2a_1$ is even.
 :::
 
-So an odd number cannot occur twice in a row among the falls of a square. For $N$ the ranks are $2, 1, 0, 0$, and the falls are $1, 1, 0$. For $N^\prime$ the ranks are $3, 1, 0$, and the falls are $2, 1, 0$.
+So an odd number cannot occur twice in a row among the falls of a square. For $N$ the ranks are $2, 1, 0, 0$, and the falls are $1, 1, 0$. For $N^\prime$ the ranks are $3, 1, 0, 0$, and the falls are $2, 1, 0$.
 
 Now the other direction, for a nilpotent $T$. Let its falls be $c_1 \ge c_2 \ge \cdots$, and suppose that among them no odd number occurs twice in a row. Cut each into two halves, the larger one first: $5 = 3 + 2$ and $4 = 2 + 2$. Then all halves in a row are again numbers that do not grow. For if $c_j$ is greater than $c_{j+1}$, its smaller half is at least as large as [the larger half of $c_{j+1}$][^half]. If they are equal, the number is even, and all four halves are equal.
 

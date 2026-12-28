@@ -33,7 +33,17 @@ import Arche.Lessons.Sol.L8.B38
 import Arche.Lessons.Sol.L8.B39
 import Arche.Lessons.Sol.L8.B4
 import Arche.Lessons.Sol.L8.B40
+import Arche.Lessons.Sol.L8.B41
+import Arche.Lessons.Sol.L8.B42
+import Arche.Lessons.Sol.L8.B43
+import Arche.Lessons.Sol.L8.B44
+import Arche.Lessons.Sol.L8.B45
+import Arche.Lessons.Sol.L8.B46
+import Arche.Lessons.Sol.L8.B47
+import Arche.Lessons.Sol.L8.B48
+import Arche.Lessons.Sol.L8.B49
 import Arche.Lessons.Sol.L8.B5
+import Arche.Lessons.Sol.L8.B50
 import Arche.Lessons.Sol.L8.B6
 import Arche.Lessons.Sol.L8.B7
 import Arche.Lessons.Sol.L8.B8

@@ -23,11 +23,11 @@ source:
 solves: x.tech.ask-for-the-converse.15
 techniques:
 - atom: tech.ask-for-the-converse
-  citation: '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]]
-    through all groups up to order $15$.'
+  citation: '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]] through
+    all groups up to order $15$.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]]
-    through all groups up to order $15$.'
+  citation: '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]] through
+    all groups up to order $15$.'
 references:
 - grp.classification.order-up-to-15
 - grp.cosets.dedekind-group
@@ -41,8 +41,18 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]] through
-    all groups up to order $15$.'
+  - '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]] through all groups
+    up to order $15$.'
   related_uses:
-  - '[[grp.cosets.false-permutable-is-normal]], which uses the same group; [[grp.cosets.dedekind-group]];
-    Problem 1, the converse one step earlier.'
+  - '[[grp.cosets.false-permutable-is-normal]], which uses the same group; [[grp.cosets.dedekind-group]]; Problem
+    1, the converse one step earlier.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B48.lean
+  declaration: Arche.Lessons.Sol.L8.B48.converse15
+  scope: 'Proves that all normal implies all products are subgroups but not conversely: M16, built on Z/8 x Z/2
+    with its relations, has order 16, all products HK subgroups, <b> not normal and exactly 11 subgroups. Also that
+    a^4 is central, commutators lie in <a^4>, subgroups containing a^4 are normal and the others are trivial, <b>
+    or <a^4 b>. Every finite group of order below 16 with the product property has all subgroups normal, and all-permuting
+    subgroups give a modular lattice, which S3 has without the product property. That all products in M16 are subgroups
+    is checked by a finite computation, and for the smaller groups the particular products named in the prose are
+    not restated.'

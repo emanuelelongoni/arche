@@ -3,7 +3,9 @@ kind: witness
 cluster: techniques
 status: draft
 title: The even integers on the second axis of the integer plane
-gist: In $\mathbb{Z} \times \mathbb{Z}$ over its first axis, the even multiples on the second axis meet the first axis only in the origin and are isomorphic to the quotient, and with the first axis they reach only half of the group.
+gist: In $\mathbb{Z} \times \mathbb{Z}$ over its first axis, the even multiples on the second axis meet the first
+  axis only in the origin and are isomorphic to the quotient, and with the first axis they reach only half of the
+  group.
 body: |-
   *The subgroup*
 
@@ -17,7 +19,8 @@ parts:
   title: The subgroup
 - id: failure
   title: The step that breaks
-  reason: The isomorphism the claim asks for is any isomorphism, and the one a complement supplies is the particular map sending each element to its coset.
+  reason: The isomorphism the claim asks for is any isomorphism, and the one a complement supplies is the particular
+    map sending each element to its coset.
 source:
   path: lessons/techniques/recognise-a-product-from-inside.md
   first: 268
@@ -28,7 +31,15 @@ references:
 requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The quotient $G/N$ is identified with $\mathbb{Z}$ from the surjection $(x, y) \mapsto y$ with kernel $N$.
+  reason: The quotient $G/N$ is identified with $\mathbb{Z}$ from the surjection $(x, y) \mapsto y$ with kernel
+    $N$.
 - atom: grp.products.complement
   capability: state
-  reason: The witness satisfies the condition $N \cap H = \lbrace e \rbrace$ of the definition and is shown to fail the condition $NH = G$.
+  reason: The witness satisfies the condition $N \cap H = \lbrace e \rbrace$ of the definition and is shown to fail
+    the condition $NH = G$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B41.lean
+  declaration: Arche.Lessons.Sol.L8.B41.even_axis_not_complement
+  scope: In Z times Z (written multiplicatively) the even multiples on the second axis meet the first axis trivially
+    and are isomorphic to the quotient but do not give a complement, the group still splits, and the claim holds
+    in every finite group. The pointer to the plane isometries is left out.

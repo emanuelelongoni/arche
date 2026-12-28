@@ -19,13 +19,11 @@ source:
 solves: x.tech.ask-for-the-converse.14
 techniques:
 - atom: tech.ask-for-the-converse
-  citation: '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$:
-    the subgroup $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$
-    fixes it.'
+  citation: '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$: the subgroup
+    $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$ fixes it.'
 - atom: tech.show-normal-by-uniqueness
-  citation: '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$:
-    the subgroup $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$
-    fixes it.'
+  citation: '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$: the subgroup
+    $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$ fixes it.'
 references:
 - grp.nilpotent.finite-characterisation
 - grp.nilpotent.normaliser-condition
@@ -37,9 +35,15 @@ references:
 - tech.show-normal-by-uniqueness
 annotations:
   technique_note:
-  - '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$: the
-    subgroup $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$ fixes
-    it.'
+  - '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$: the subgroup
+    $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$ fixes it.'
   related_uses:
   - '[[grp.sylow.normaliser-self-normalising]], the step proved in the middle; [[grp.pgroups.normalisers-grow]],
     the theorem for $p$-groups; [[grp.nilpotent.finite-characterisation]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B47.lean
+  declaration: Arche.Lessons.Sol.L8.B47.normaliserCondition
+  scope: Proves that S3 and A4 fail the normaliser condition, each through a named proper subgroup that equals its
+    normaliser, that D4 satisfies it, with their nilpotency or lack of it, and that a finite group with the condition
+    is nilpotent with all Sylow subgroups normal. The verdicts on D4 and on nilpotency use Mathlib results rather
+    than the arguments of the prose.

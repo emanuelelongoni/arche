@@ -21,8 +21,8 @@ source:
 solves: x.tech.build-a-semidirect-product.01
 techniques:
 - atom: tech.build-a-semidirect-product
-  citation: '[[tech.build-a-semidirect-product]] for the existence half. The non-existence half applies
-    [[grp.sylow.order-pq]] and [[grp.pgroups.order-p-squared]] directly.'
+  citation: '[[tech.build-a-semidirect-product]] for the existence half. The non-existence half applies [[grp.sylow.order-pq]]
+    and [[grp.pgroups.order-p-squared]] directly.'
 references:
 - grp.actions.cauchy
 - grp.classification.eg-order-21
@@ -38,3 +38,9 @@ annotations:
   related_uses:
   - '[[grp.products.order-pq-semidirect-nonabelian-criterion]]; [[grp.sylow.roots-of-one-mod-q]], which finds the
     elements of order $p$ modulo $q$; [[grp.classification.eg-order-21]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B50.lean
+  declaration: Arche.Lessons.Sol.L8.B50.sd01
+  scope: For primes q < 50 a non-abelian group of order 3q (searched in Type) exists exactly for q = 2, 7, 13, 19,
+    31, 37, 43; order 9 is abelian, order 3q is cyclic for the other q > 3, the six values of t cube to 1, and Z/3
+    by C_2 with inversion is S_3.

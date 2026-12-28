@@ -17,9 +17,9 @@ source:
 solves: x.tech.apply-dedekind-modular-law.11
 techniques:
 - atom: tech.apply-dedekind-modular-law
-  citation: 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from
-    the registry: it turns an equality of points into membership of the stabiliser, $l''^{-1} g l \in
-    G_x$, as one turns an equality of cosets into membership of a subgroup.'
+  citation: 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from the registry:
+    it turns an equality of points into membership of the stabiliser, $l''^{-1} g l \in G_x$, as one turns an equality
+    of cosets into membership of a subgroup.'
 references:
 - grp.permutations.block
 - grp.linear.primitive-iff-maximal-stabiliser
@@ -27,9 +27,15 @@ references:
 - tech.turn-coset-equality-into-membership
 annotations:
   technique_note:
-  - 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from the registry:
-    it turns an equality of points into membership of the stabiliser, $l''^{-1} g l \in G_x$, as one turns
-    an equality of cosets into membership of a subgroup.'
+  - 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from the registry: it turns
+    an equality of points into membership of the stabiliser, $l''^{-1} g l \in G_x$, as one turns an equality of
+    cosets into membership of a subgroup.'
   related_uses:
   - '[[grp.linear.primitive-iff-maximal-stabiliser]]; [[grp.permutations.block]]; [[tech.turn-coset-equality-into-membership]],
     the same step for cosets.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B45.lean
+  declaration: Arche.Lessons.Sol.L8.B45.ex11
+  scope: 'For every group, every set it acts on and every transitive subgroup K: the translates of L.x by K cover
+    X and are pairwise equal or disjoint. Also the facts of the second route: G = K G_x, L = (K meet L) G_x and
+    L.x = (K meet L).x.'

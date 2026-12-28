@@ -201,14 +201,13 @@ lemma support_congruent {n : ℕ} (hn : 2 ≤ n) {F : Form} (hf : invariant n F)
     simp only [Matrix.cons_val_zero,Matrix.cons_val_one,mono,mul_pow,inv_pow,w]
     ring
   have eq := congrArg (fun P : Form => P.coeff m) fixed
-  dsimp only at eq
   rw [coeff_sum,Finset.sum_eq_single_of_mem m hm] at eq
-  · rw [coeff_monomial,if_pos rfl] at eq
+  · rw [coeff_monomial,ite_eq_left rfl] at eq
     have hw : w m = 1 := mul_left_cancel₀ (mem_support_iff.mp hm) (eq.trans (mul_one _).symm)
     rw [← congruent n hn]
     exact (div_eq_one_iff_eq (pow_ne_zero _ (Complex.exp_ne_zero _))).mp
       (by rw [div_eq_mul_inv];exact hw)
-  · intro j _ ne; rw [coeff_monomial,if_neg ne.symm]
+  · intro j _ ne; rw [coeff_monomial,ite_eq_right ne.symm]
 
 def exps (n k : ℕ) (m : Degree) : Degree :=
   Finsupp.equivFunOnFinite.symm ![order n k (m 0) (m 1),order n (k+1) (m 0) (m 1)]
@@ -244,9 +243,9 @@ lemma distinct {n k : ℕ} (hn : 2 ≤ n) (hk : k < n) {F : Form} (hf : invarian
 lemma no_cancel {n k : ℕ} (hn : 2 ≤ n) (hk : k < n) {F : Form} (hf : invariant n F)
     {m : Degree} (hm : m ∈ F.support) :
     (pull n k F).coeff (exps n k m) = F.coeff m := by
-  rw [pull,coeff_sum,Finset.sum_eq_single_of_mem m hm,coeff_monomial,if_pos rfl]
+  rw [pull,coeff_sum,Finset.sum_eq_single_of_mem m hm,coeff_monomial,ite_eq_left rfl]
   intro j hj ne
-  rw [coeff_monomial, if_neg (fun e => ne (distinct hn hk hf hj hm e.symm))]
+  rw [coeff_monomial, ite_eq_right (fun e => ne (distinct hn hk hf hj hm e.symm))]
 
 def HasOrder (P : Form) (i : Fin 2) (d : ℕ) :=
   X i ^ d ∣ P ∧ ¬ X i ^ (d+1) ∣ P
@@ -256,7 +255,7 @@ lemma multiplicity {n k : ℕ} (hn : 2 ≤ n) (hk : k < n) {F : Form}
     ∃ m ∈ F.support, HasOrder (pull n k F) i ((exps n k m) i) ∧
       ∀ j ∈ F.support, (exps n k m) i ≤ (exps n k j) i := by
   obtain ⟨m,hm,least⟩ := Finset.exists_min_image F.support (fun d => exps n k d i)
-    (Finset.nonempty_iff_ne_empty.mpr (mt support_eq_empty.mp ne))
+    (Finset.ne_empty_iff_nonempty.mp (mt support_eq_empty.mp ne))
   refine ⟨m,hm,⟨?_,?_⟩,least⟩
   · unfold pull
     apply Finset.dvd_sum
@@ -264,9 +263,9 @@ lemma multiplicity {n k : ℕ} (hn : 2 ≤ n) (hk : k < n) {F : Form}
     have le : Finsupp.single i (exps n k m i) ≤ exps n k j := Finsupp.single_le_iff.mpr (least j hj)
     let w := Finsupp.single i (exps n k m i)
     refine ⟨monomial (exps n k j - w) (F.coeff j),?_⟩
-    rw [X_pow_eq_monomial,monomial_mul,one_mul,add_tsub_cancel_of_le le]
+    rw [X_pow_eq_monomial,monomial_mul_monomial,one_mul,add_tsub_cancel_of_le le]
   · rintro ⟨P,hP⟩
     have c := no_cancel hn hk hf hm
-    rw [hP,X_pow_eq_monomial,coeff_monomial_mul',if_neg (by rw [Finsupp.single_le_iff];omega)] at c
+    rw [hP,X_pow_eq_monomial,coeff_monomial_mul',ite_eq_right (by rw [Finsupp.single_le_iff];omega)] at c
     exact mem_support_iff.mp hm c.symm
 

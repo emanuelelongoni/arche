@@ -398,7 +398,7 @@ lemma inc_inj (i : I) : Function.Injective (P.inc i) := by
   · exact P.single i x y h (Subtype.ext e)
 
 lemma cont (i : I) : Continuous (fun x => (P.f i x).1) :=
-  continuous_subtype_val.comp (P.proper i).continuous
+  continuous_subtypeVal.comp (P.proper i).continuous
 
 lemma projection : Continuous P.π := by
   apply continuous_quot_lift
@@ -424,7 +424,7 @@ lemma piece (i : I) : IsOpenEmbedding (P.inc i) := by
       · exact (h (congrArg Sigma.fst e')).elim
       · exact ⟨⟨y,hy,e'⟩,show P.base ⟨j,x⟩ ∈ P.regular from e' ▸ h'⟩
     · rintro ⟨⟨y,hy,e⟩,h'⟩
-      exact ⟨y,hy,Quotient.sound (Or.inr ⟨e, e.symm ▸ h'⟩)⟩
+      exact ⟨y,hy,Quotient.sound (Or.inr ⟨e, by change (P.f i y).1 ∈ P.regular; rw [show (P.f i y).1 = (P.f j x).1 from e]; exact h'⟩)⟩
   rw [he]
   exact (P.opens i s hs).preimage (P.cont j)
 

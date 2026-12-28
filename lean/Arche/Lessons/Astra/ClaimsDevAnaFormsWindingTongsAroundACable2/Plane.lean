@@ -9,7 +9,7 @@ theorem choices :
     ¬ closed (fun _ y => y) (fun x _ => -x) ∧
     closed (fun x _ => x) (fun _ y => y^2) ∧
     ¬ closed (fun _ _ => 0) (fun x _ => x) := by
-  simp [closed,deriv.fun_neg]
+  norm_num [closed]
 
 def border (P Q : Coeff) (a b c d : ℝ) :=
   (∫ x in a..b, P x c) + (∫ y in c..d, Q b y) +
@@ -29,7 +29,7 @@ theorem find :
   · refine ⟨by norm_num, fun x y => ⟨?_,?_⟩⟩
     · convert (((hasDerivAt_id' x).pow 2).mul_const y).add_const y using 1
       ring
-    · simpa using ((hasDerivAt_id' y).const_mul (x^2)).add (hasDerivAt_id' y)
+    · simpa using ((hasDerivAt_id' y).const_mul (x^2)).fun_add (hasDerivAt_id' y)
   · intro f h
     have a := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := 2)
       (fun t _ => (h.2 t 0).1)

@@ -1,0 +1,51 @@
+name: app for Android
+
+# An emulated phone needs KVM, which our sessions do not have. On request only, like web.yml:
+#   gh api -X POST repos/emanuelelongoni/arche/actions/workflows/app-android.yml/dispatches -f ref=main
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-6dsg8x]
+    paths: ["apps/android/**", "apps/shared/**", ".github/workflows/app-android.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: ./gradlew -q assembleDebug
+      - name: An emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin; image="system-images;android-36;google_apis;x86_64"
+          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME
+          yes | $tools/sdkmanager --install emulator "$image" > /dev/null
+          echo no | $tools/avdmanager create avd -n phone -k "$image" -d pixel_7
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > /tmp/emulator.log 2>&1 &
+          adb=$ANDROID_HOME/platform-tools/adb
+          for i in $(seq 60); do [ "$(timeout 5 $adb shell getprop sys.boot_completed 2> /dev/null)" = 1 ] && exit 0; sleep 4; done
+          tail -40 /tmp/emulator.log; $adb devices; df -h /; exit 1
+      - run: PATH=$ANDROID_HOME/platform-tools:$PATH ./try.sh shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-android
+          path: apps/android/shots
+          retention-days: 7

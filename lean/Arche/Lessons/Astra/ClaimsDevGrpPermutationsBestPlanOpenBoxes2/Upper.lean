@@ -32,7 +32,7 @@ theorem transfer (m : ℕ) (P : Fin n → Plan n) (s : Arr n) (w : wins m P s) :
     obtain ⟨l,hl,eq⟩ := mem_image.mp hq
     have qp : q = p := le_antisymm (hmin _ mem)
       (a.symm.le.trans ((current_le r i l (mem_Ici.mp hl)).trans_eq eq))
-    subst q
+    rw [qp] at h
     have b : v.symm (r i) ≤ v.symm p := h _ mem
     have d : v.symm p = k := v.symm_apply_eq.mpr he.symm
     rw [d] at b

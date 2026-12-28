@@ -20,7 +20,7 @@ $$x = 2\cos\Bigl(\tfrac15\arccos\bigl(-\tfrac t2\bigr)\Bigr) .$$
 
 The reason is one line of trigonometry. For $x = 2\cos\theta$ the sum $x^5 - 5x^3 + 5x$ is $2\cos5\theta$. No fifth root was needed, only a cosine and its inverse.
 
-The second equation looks simpler. Everybody has heard that root signs do not solve it. But why should one stop at root signs? There are the logarithm, the exponential function, the sine. There are integrals such as $\int e^{-t^2}dt$, which nobody can simplify. Put them into each other, as often as you like. Somewhere among all these formulas there might be one that solves the second equation too.
+The second equation looks simpler. Everybody has heard that root signs do not solve it. But why should one stop at root signs? There are the logarithm, the exponential function, the sine. There are integrals such as $\int e^{-t^2}dt$, which [cannot be written](/atom/fld.liouville.eg-gaussian) without an integral sign. Put them into each other, as often as you like. Somewhere among all these formulas there might be one that solves the second equation too.
 
 :::write guess line
 What do you think? And if there is none, how could one ever know that? Nobody can try all formulas.
@@ -155,7 +155,7 @@ So $1 \to 2 \to 3 \to 1$, and $4$ and $5$ return. The numbers were given to the 
 
 Here one needs five roots: three to move, and two to help. With only four roots the trick breaks down after three layers. With three roots it breaks down after two.
 
-Now the theorem for our equation is close. Suppose that a formula gives a root $x$ on some small disc of numbers $t$. It has finitely many layers. Take a trip that brings all of them home and moves $x$ to another root. Along the whole trip the formula gives a root, for the equation $x^5 - 5x + t = 0$ is carried along with it. At the end the formula is what it was. So the root is what it was. But it has moved. This is a contradiction.
+Now the theorem for our equation is close. Suppose that a formula gives a root $x$ on some small disc of numbers $t$. It has finitely many layers. Let the trips begin in this disc. This makes no difference for the roots, since one can go to $0$ first and come back at the end. Take a trip that brings all of them home and moves $x$ to another root. Along the whole trip the formula gives a root, for the equation $x^5 - 5x + t = 0$ is carried along with it. At the end the formula is what it was. So the root is what it was. But it has moved. This is a contradiction.
 
 ::drills travel
 
@@ -198,7 +198,7 @@ The same holds for $x^n - nx + t$ with $n \ge 5$, and for $p(x) - t$ with any po
 Nobody has tried all formulas. The proof does not look at what a formula says, only at how it can move. Every choice in it adds or multiplies, and adding and multiplying do not depend on the order.
 :::
 
-Askold Khovanskii found this proof as a student, at the beginning of the 1970s. He took up an idea of Vladimir Arnold, who had shown in this way why root signs do not solve the equation.
+Askold Khovanskii, a student of Vladimir Arnold, found this theorem at the beginning of the 1970s. Arnold had shown in the same way, with loops and commutators, why root signs do not solve the equation.
 
 :::pause
 In 1858 Charles Hermite solved the equation of the fifth degree with elliptic modular functions. How can that be?
@@ -272,7 +272,7 @@ Take one of them, with the last line $u$, on its disc. The function $u^5 - 5u + 
 Now let $t$ be a number at which a recipe has a root of the equation as a value. Follow the recipe at $t$ with the same choices. As long as nothing that is a divisor, or stands under a root or logarithm, is $0$ at $t$, all lines are holomorphic on a small disc around $t$, and so on a rational disc that contains $t$. Then $t$ is in the countable set. A line that is $0$ on a whole disc can only stand under a root, and this root is $0$ too. There remain the numbers $t$ at which a line that is not $0$ everywhere on its disc is $0$. Again they are countably many.
 :::
 
-The real numbers are not countable. So there are real numbers $t$ for which no root of $x^5 - 5x + t$ can be written from $t$ and the rational numbers in this way, neither with sines nor with $\pi$, since $\pi = \frac{\ln(-1)}i$. In fact this is true for [almost all](/atom/fld.formula.single).
+The real numbers are not countable. So there are real numbers $t$ for which no root of $x^5 - 5x + t$ can be written from $t$ and the rational numbers in this way. Sines and the number $\pi$ do not help, since $\sin u = \frac{e^{iu} - e^{-iu}}{2i}$ and $\pi = \frac{\ln(-1)}i$ for one value of the logarithm. In fact this is true for [almost all](/atom/fld.formula.single).
 
 But which ones? Take $t = 1$. [By Galois's theorem](/atom/fld.galois.quintic) one can decide such cases for root signs, and $x^5 - 5x + 1 = 0$ is not solvable by them. For logarithms and exponentials of rational numbers the proof above says nothing about $t = 1$, because one number cannot be carried round a loop. Timothy Chow showed in 1999 that an open conjecture of Stephen Schanuel on exponentials would settle [the question][^chow]: then they would not help here either.
 

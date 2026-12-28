@@ -18,9 +18,10 @@ const BEGIN = formula(HOME);
 
 const number = ([a, b]: Point) => {
   const [x, y] = [a, b].map((v) => Number(v.toFixed(2)));
-  if (y === 0) return dec(x, 2);
-  const i = `${Math.abs(y) === 1 ? "" : dec(Math.abs(y), 2)}i`;
-  return x === 0 ? (y < 0 ? "−" : "") + i : `${dec(x, 2)} ${y < 0 ? "−" : "+"} ${i}`;
+  const short = (v: number) => dec(v, Number.isInteger(v) ? 0 : 2);
+  if (y === 0) return short(x);
+  const i = `${Math.abs(y) === 1 ? "" : short(Math.abs(y))}i`;
+  return x === 0 ? (y < 0 ? "−" : "") + i : `${short(x)} ${y < 0 ? "−" : "+"} ${i}`;
 };
 const Piece = ({ c: [k, way] }: { c: Crossing }) => <span className={way < 0 ? "fo-back" : undefined}>{NAMES[k]}</span>;
 const Word = ({ w }: { w: readonly Crossing[] }) => (
@@ -53,13 +54,13 @@ export default function Pull({ show = "roots" }: { show?: "roots" | "formula" })
   const now = formula(trip);
   const lost = now.flatMap((v, i) => (same(v, BEGIN[i]) ? [] : [LINES[i].name]));
   const walk = (w: readonly Crossing[]) => set(w.reduce(loop, home ? trip : { ...trip, t: [0, 0] }));
-  const where = moved.map(([i, q]) => `${i + 1} stands where ${q + 1} began`);
+  const where = moved.map(([i, q]) => `root ${i + 1} stands where root ${q + 1} began`);
 
   return (
     <>
       <p>
         {show === "roots"
-          ? "Pull t round one of the crosses and back to the middle. The five roots follow. Or let t run once round a cross with a button."
+          ? "Pull t round one of the crosses and back to the middle. The five roots follow. Or let t run by a button: α goes once round 4, β round 4i, γ round −4 and δ round −4i, all counterclockwise. A stroke means backwards."
           : "This is your t again, and now four lines of a formula go with it. Look for a trip that brings all four lines home and still moves a root."}
       </p>
       <div className="fo-two">
@@ -67,6 +68,7 @@ export default function Pull({ show = "roots" }: { show?: "roots" | "formula" })
           <Plane label="The plane of t, with four crosses">
             {(svg) => (
               <>
+                <rect className="pl-fill" x={2} y={4} width={456} height={336} rx={14} />
                 {CROSSES.map((c, k) => (
                   <g key={k} transform={`translate(${at(c, T)})`}>
                     <path className="fo-cross" d="M-6 -6L6 6M-6 6L6 -6" />
@@ -87,6 +89,7 @@ export default function Pull({ show = "roots" }: { show?: "roots" | "formula" })
           <Plane still label={`The five roots. ${x.map((z, i) => `Root ${i + 1} at ${number(z)}`).join(", ")}.`}>
             {() => (
               <>
+                <rect className="pl-fill" x={2} y={4} width={456} height={336} rx={14} />
                 {START.map((z, i) => (
                   <circle key={i} className="pl-ring fo-start" cx={+(CX + z[0] * X).toFixed(1)} cy={+(CY - z[1] * X).toFixed(1)} r={19} />
                 ))}
@@ -166,14 +169,14 @@ export default function Pull({ show = "roots" }: { show?: "roots" | "formula" })
           <p className="big">{trail.length ? "This trip can be drawn together to the point 0. Everything is home." : "Everything is at its beginning."}</p>
         ) : show === "roots" ? (
           moved.length ? (
-            <p className="big">t is back at 0. {list(where)}.</p>
+            <p className="big">t is back at 0, but {list(where)}.</p>
           ) : (
             <p className="big">t is back at 0, and so is every root.</p>
           )
         ) : (
           <p className="big">
             {lost.length === 0 ? "The whole formula is home. " : `Not home: ${lost.join(", ")}. `}
-            {moved.length === 0 ? (lost.length ? "The roots are home." : "So are the roots.") : <>{lost.length === 0 ? "But of the roots " : "Of the roots "}{list(where)}.</>}
+            {moved.length === 0 ? (lost.length ? "The roots are home." : "So are the roots.") : <>{lost.length === 0 ? "But " : "And "}{list(where)}.</>}
           </p>
         )}
       </Said>

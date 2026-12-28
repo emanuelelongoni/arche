@@ -1,0 +1,117 @@
+# What the text states in its own words and no atom was found to hold.
+- id: arm-equally-quick
+  place: 'Try round'
+  claim: 'Let $a, f \in \mathbb R^2$ with $|a| = \sqrt2$, $|f| = 1$ and $h = a + f$. The number $|ph + qf|$ is the same for all real $p, q$ with $p^2 + q^2 = 1$ if and only if $h \cdot f = 0$, and this is so if and only if the angle between $-a$ and $f$ is $45°$.'
+  lean: {status: open}
+- id: two-wheels
+  place: 'Try twowheels'
+  claim: 'For every real linear map $A : \mathbb C \to \mathbb C$ there is exactly one pair $p, q \in \mathbb C$ with $A(z) = pz + q\bar z$ for all $z$.'
+  lean: {status: open}
+- id: half-axes-from-the-wheels
+  place: 'Try halfaxes'
+  claim: 'Let $p, q \in \mathbb C$. The image of the unit circle under $z \mapsto pz + q\bar z$ is, up to a rotation about $0$, the set of the points $\bigl((|p|+|q|)\cos s, (|p|-|q|)\sin s\bigr)$ with real $s$.'
+  lean: {status: open}
+- id: half-axes-from-the-entries
+  place: 'Try entries'
+  claim: 'Let a real $2$ by $2$ matrix have the entries $a, b, c, d$ and the singular values $s_1 \ge s_2 \ge 0$. Then $(s_1 + s_2)^2 = a^2+b^2+c^2+d^2 + 2|ad-bc|$ and $(s_1-s_2)^2 = a^2+b^2+c^2+d^2 - 2|ad-bc|$.'
+  lean: {status: open}
+- id: rolling-coin
+  place: 'Try tusi'
+  claim: 'For each $q \in \mathbb C$ with $|q| = 1$ the points $e^{it} + qe^{-it}$ with real $t$ are exactly the points of a segment of length $4$ with the middle $0$.'
+  lean: {status: open}
+- id: two-towers
+  place: 'Try angle'
+  claim: 'Let $e_1, e_2 \in \mathbb R^2$ have the length $1$ and form the angle $\theta$. The matrix with the rows $e_1, e_2$ has the singular values $\sqrt{1 + |\cos\theta|}$ and $\sqrt{1 - |\cos\theta|}$.'
+  lean: {status: open}
+- id: many-towers
+  place: 'Try manytowers'
+  claim: 'Let $n \ge 2$ and $\theta_1, \dots, \theta_n \in \mathbb R$. The matrix with the rows $(\cos\theta_j, \sin\theta_j)$ has a smaller singular value $s_2$ with $s_2^2 \le \frac n2$, and equality holds if and only if $\sum_je^{2i\theta_j} = 0$.'
+  lean: {status: open}
+- id: errors-backwards
+  place: 'The law "Errors backwards"'
+  claim: 'Let $A$ be an invertible real $n$ by $n$ matrix, $n \ge 1$, with the smallest singular value $s_n$. The greatest value of $|A^{-1}y|$ for $|y| \le \delta$ is $\frac\delta{s_n}$, for each $\delta \ge 0$.'
+  lean: {status: open}
+- id: best-fit
+  place: 'The law "The best fit"'
+  claim: 'Let $M$ be a real $n$ by $n$ matrix, $n \ge 1$, with the singular values $s_1, \dots, s_n$. The greatest value of $\operatorname{tr}(R^TM)$ over all orthogonal $R$ is $s_1 + \cdots + s_n$, and it is reached if $Rv_j = u_j$ for a singular value decomposition $Mv_j = s_ju_j$.'
+  lean: {status: open}
+- id: best-turn-in-the-plane
+  place: 'Try handed'
+  claim: 'Let $M$ be a real $2$ by $2$ matrix with singular values $s_1 \ge s_2$. The greatest value of $\operatorname{tr}(R^TM)$ over all rotations $R$ of the plane is $s_1 + s_2$ if $\det M \ge 0$, and $s_1 - s_2$ otherwise.'
+  lean: {status: open}
+- id: nearest-without-stretching
+  place: 'Try nearest'
+  claim: 'Let $A$ be a real $n$ by $n$ matrix, $n \ge 1$, with the singular values $s_j$. The least sum of the squares of the entries of $A - R$ over all orthogonal $R$ is $\sum_j(s_j - 1)^2$.'
+  lean: {status: open}
+- id: pond
+  place: 'Try bloom'
+  claim: 'Let $c > 0$, $x_0 = 0$, $y_0 = 1$, $x_{n+1} = 0.9x_n + cy_n$ and $y_{n+1} = 0.8y_n$. Then $x_n = 10c(0.9^n - 0.8^n)$ for all $n \ge 0$, and $x_n$ is greatest for $n = 6$ only.'
+  lean: {status: open}
+- id: pond-in-the-long-run
+  place: 'Try longrun'
+  claim: 'Let $c \in \mathbb R$ and let $A$ be the matrix with the rows $(0.9, c)$ and $(0, 0.8)$. The $n$th root of the operator norm of $A^n$ tends to $0.9$.'
+  lean: {status: open}
+- id: eigenvalues-between
+  place: 'The law "Now and in the long run"'
+  claim: 'Let $A$ be a real $n$ by $n$ matrix, $n \ge 1$, with singular values $s_1 \ge \cdots \ge s_n$. Then $s_n \le |\lambda| \le s_1$ for each real eigenvalue $\lambda$. If $A$ is symmetric, $s_1$ is the greatest $|\lambda|$.'
+  lean: {status: open}
+- id: no-one-sided-corner
+  place: 'Try corner'
+  claim: 'Let $H$ be an $n$ by $n$ matrix, $n \ge 1$, with entries $\pm1$ and pairwise orthogonal rows. For each set $I$ of rows and each set $J$ of columns $\bigl|\sum_{i \in I, j \in J}H_{ij}\bigr| \le \sqrt{n|I||J|}$.'
+  lean: {status: open}
+- id: signs-are-at-least-this-long
+  place: 'Try flat'
+  claim: 'Let $A$ be an $n$ by $n$ matrix, $n \ge 1$, with entries $\pm1$. Its largest singular value is at least $\sqrt n$, with equality if and only if its rows are pairwise orthogonal.'
+  lean: {status: open}
+- id: points-on-lines
+  place: 'Try incidence'
+  claim: 'Let a finite projective plane of order $q$ with $N = q^2 + q + 1$ points be given. For $a$ of its points and $b$ of its lines the number $I$ of the pairs of a chosen point on a chosen line satisfies $\bigl|I - \frac{q+1}Nab\bigr| \le \sqrt{qab}$.'
+  lean: {status: open}
+- id: they-must-meet
+  place: 'Try mustmeet'
+  claim: 'In a projective plane of order $31$ any $173$ points and any $173$ lines contain a point and a line with the point on the line.'
+  lean: {status: open}
+- id: plans-win-three-of-four
+  place: 'Try plan'
+  claim: 'For $a_1, a_2, b_1, b_2 \in \{1, -1\}$ we have $a_1b_1 + a_1b_2 + a_2b_1 - a_2b_2 \in \{2, -2\}$.'
+  lean: {status: open}
+- id: four-arrows
+  place: 'Try arrowsbound'
+  claim: 'For vectors $x_1, x_2, y_1, y_2$ of length $1$ in $\mathbb R^d$, $d \ge 1$, we have $x_1 \cdot y_1 + x_1 \cdot y_2 + x_2 \cdot y_1 - x_2 \cdot y_2 \le 2\sqrt2$. For $d = 2$ there are such vectors with equality.'
+  lean: {status: open}
+- id: corners-of-the-cube
+  place: 'Try corners'
+  claim: 'Let $A$ be a real matrix with $n \ge 1$ columns, the sum $S$ of the squares of its entries and the largest singular value $s_1$. The greatest value of $|Ae|$ over $e \in \{1,-1\}^n$ lies between $\sqrt S$ and $s_1\sqrt n$.'
+  lean: {status: open}
+- id: random-line
+  place: 'Try line'
+  claim: 'Let $x, y$ be unit vectors in the plane with the angle $\theta \in [0, \pi]$, and let $g$ be a uniformly random unit vector. The expected value of the product of the signs of $g \cdot x$ and $g \cdot y$ is $1 - \frac{2\theta}\pi$.'
+  lean: {status: open}
+- id: two-planes-two-angles
+  place: 'Try planes'
+  claim: 'Let $E, F$ be two-dimensional subspaces of $\mathbb R^4$. There are orthonormal bases $e_1, e_2$ of $E$ and $f_1, f_2$ of $F$ with $e_1 \cdot f_2 = e_2 \cdot f_1 = 0$. For $E = \{(x,y,0,0)\}$ and $F = \{(x,y,x,y)\}$ the orthogonal projection of each $v \in E$ to $F$ has the length $\frac{|v|}{\sqrt2}$.'
+  lean: {status: open}
+- id: all-images-equally-long
+  place: 'Try samelength'
+  claim: 'Let $A$ be a real $n$ by $n$ matrix, $n \ge 1$. There is an orthonormal basis $w_1, \dots, w_n$ of $\mathbb R^n$ for which all $|Aw_j|$ are equal.'
+  lean: {status: open}
+- id: other-order
+  place: 'Try twoorders'
+  claim: 'There are real $2$ by $2$ matrices $A, B$ for which $AB$ and $BA$ have different singular values.'
+  lean: {status: open}
+- id: repaired-calculation
+  place: 'Try corrected'
+  claim: 'Let $A$ be an invertible real $n$ by $n$ matrix, $n \ge 1$, $X_0 = A$ and $X_{k+1} = \frac12(X_k + (X_k^{-1})^T)$. All $X_k$ are invertible, and they converge to the orthogonal matrix $R$ in $A = RP$ with $P$ symmetric and positive definite.'
+  lean: {status: open}
+- id: right-areas
+  place: 'Try globe'
+  claim: 'Let $f(\varphi, \lambda) = (\lambda, \sin\varphi)$ for $|\varphi| < \frac\pi2$. In the orthonormal directions east and north of the unit sphere at the latitude $\varphi$ the derivative of $f$ is diagonal with the entries $\frac1{\cos\varphi}$ and $\cos\varphi$, so its determinant is $1$.'
+  lean: {status: open}
+- id: right-angles
+  place: 'Try sailor'
+  claim: 'Let $f(\varphi, \lambda) = (\lambda, y(\varphi))$ with an increasing differentiable $y$ on $|\varphi| < \frac\pi2$. The derivative of $f$, as a map from the tangent plane of the unit sphere, is a multiple of a map that keeps lengths at every place if and only if $y^\prime(\varphi) = \frac1{\cos\varphi}$ for all $\varphi$.'
+  lean: {status: open}
+- id: no-short-description
+  place: 'Try describe'
+  claim: 'Let $H$ be an $n$ by $n$ matrix, $n \ge 1$, with entries $\pm1$ and pairwise orthogonal rows, and let $B$ be a real matrix of the same size and of rank at most $k$, $0 \le k \le n$. The sum of the squares of the entries of $H - B$ is at least $n(n-k)$.'
+  lean: {status: open}

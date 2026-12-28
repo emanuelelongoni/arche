@@ -565,14 +565,16 @@ const lens = ({ g, o, p, ms, narrow, px }, b) => {
   g.fillStyle = "#2D3E48";
   g.fillRect(up.x, up.y, up.w, up.h);
   const ends = o.goal < 1 && o.k < 0.9999;
+  let points = 0;
   if (ends) {
-    const cols = Math.min(900, Math.ceil(up.w));
+    // Places with the denominator 2^m, where all later roofs are 0, and between them the two at a third, where all later roofs are
+    // at two thirds of their height. So the drawing meets the peaks as well as the valleys.
+    const m = 2 ** Math.ceil(Math.log2((up.w * scale) / 3));
     const q = [];
-    for (let i = 0; i <= cols; i++) {
-      const x = cx + (i / cols - 0.5) / scale;
-      if (x >= 0 && x <= 1) q.push([X(x), Y(height(o.k, x, FAR))]);
-    }
-    // The point itself belongs to the curve, although no column may meet it.
+    for (let j = Math.max(0, Math.floor((cx - 0.5 / scale) * m)); j <= Math.min(m, Math.ceil((cx + 0.5 / scale) * m)); j++)
+      for (const x of [j / m, (j + 1 / 3) / m, (j + 2 / 3) / m]) if (x <= 1) q.push([X(x), Y(height(o.k, x, FAR))]);
+    points = Math.round(q.length / 100) * 100;
+    // The point itself belongs to the curve, although no such place may meet it.
     q.push([X(c), Y(h0)]);
     q.sort((s, u) => s[0] - u[0]);
     line(g, q, INK, 2.2);
@@ -583,7 +585,7 @@ const lens = ({ g, o, p, ms, narrow, px }, b) => {
   // What the first steps leave out is less than a third of a pixel, or it is said.
   const whole = (o.k ** FAR / (1 - o.k)) * unit < 0.3;
   const z = Math.round(scale * 10) / 10;
-  label(g, !ends ? "There is no curve at the end" : `${whole ? "The finished curve" : `The first ${FAR} steps`}${o.zoom < 0.05 ? "" : `, enlarged ${scale < 10 ? z : Math.round(scale)} times`}`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
+  label(g, !ends ? "There is no curve at the end" : `${whole ? "The finished curve" : `The first ${FAR} steps`}${o.zoom < 0.05 ? "" : `, enlarged ${scale < 10 ? z : Math.round(scale)} times`}, drawn through about ${points} points`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
   const low = { x: b.x, y: up.y + up.h + px * 0.6, w: b.w, h: b.y + b.h - up.y - up.h - px * 0.6 };
   if (mid) {
     const k = o.goal;
@@ -681,7 +683,7 @@ const gauges = ({ g, o, narrow, px }, b) => {
   const f = frame({ ...b, y: b.y + px * 1.6, h: b.h - px * 1.6 - foot }, 0, o.high);
   strata(g, f, o.k, DEEP);
   const k = o.goal;
-  label(g, k < 1 ? `Area ${o.k === k ? num(1 / (2 * (1 - k)), 3) : "…"}` : `After ${DEEP} steps, and it goes on growing`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
+  label(g, k < 1 ? `Area in the end ${o.k === k ? num(1 / (2 * (1 - k)), 3) : "…"} (${DEEP} steps shown)` : `After ${DEEP} steps, and it goes on growing`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
   const rows = [
     ["r", o.k, k < 1 ? "there is a curve" : "no curve"],
     ["2r", 2 * o.k, k < 0.5 ? "the slopes settle" : k < 1 ? "no slope anywhere" : "no curve"],

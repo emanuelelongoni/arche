@@ -43,10 +43,11 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
     const ac = (sound.current ??= new AudioContext());
     void ac.resume();
     hush();
+    const base = ac.currentTime + 0.02;
     for (const t of times) {
       const o = ac.createOscillator();
       const g = ac.createGain();
-      const at = ac.currentTime + t + 0.02;
+      const at = base + t;
       o.frequency.value = 1900;
       g.gain.setValueAtTime(0.0001, at);
       g.gain.exponentialRampToValueAtTime(0.35, at + 0.002);

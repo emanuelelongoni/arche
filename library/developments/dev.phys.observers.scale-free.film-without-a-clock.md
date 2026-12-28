@@ -57,13 +57,13 @@ Which $x$ are possible?
 Multiply out: $2a^2 + 5ax = 2a^2 + 3ax + x^2$, so $2ax = x^2$. Either $x = 0$, and then the stone does not get faster, or $x = 2a$. With $a = 1$ the distances are $1, 3, 5, 7, \dots$
 :::
 
-There is one single way to grow by equal amounts, and it is the [odd numbers][^gnomons]. Let us test them. Joined in pairs they are $1 + 3 = 4$ and $5 + 7 = 12$, and $4$ is to $12$ as $1$ is to $3$. Joined in threes they are $9$ and $27$. The whole way after $n$ rounds is $1 + 3 + \cdots + (2n - 1) = n^2$.
+There is one single way to grow by the same positive amount each time, and it is the [odd numbers][^gnomons]. Let us test them. Joined in pairs they are $1 + 3 = 4$ and $5 + 7 = 12$, and $4$ is to $12$ as $1$ is to $3$. Joined in threes they are $9$ and $27$. The whole way after $n$ rounds is $1 + 3 + \cdots + (2n - 1) = n^2$.
 
 [^gnomons]: ![gnomons]
   Each odd number bends round the square before it and makes the next square.
 
 :::atom phys.observers.odd-numbers | Which progressions survive a change of the unit of time?
-Let positive distances $d_1, d_2, \dots$ satisfy the principle. If they grow by equal amounts, they are to each other as $1, 1, 1, \dots$ or as $1, 3, 5, 7, \dots$ If each is the same multiple of the one before, they are all equal. The odd numbers do satisfy the principle.
+Let positive distances $d_1, d_2, \dots$ satisfy the principle. If each is the one before plus the same amount, which may be $0$, they are to each other as $1, 1, 1, \dots$ or as $1, 3, 5, 7, \dots$ If each is the same multiple of the one before, they are all equal. The odd numbers do satisfy the principle.
 :::
 
 Eight years before that letter Galileo had published the odd numbers as [the law of falling bodies][^groove]. He had measured. The boy in Holland writes that if there is an order in the fall at all, he believes it is this one.
@@ -88,7 +88,7 @@ They pass. The whole ways are $1, 8, 27, 64$, so the distances are $1, 7, 19, 37
 
 ::live phys-observers/own-film
 
-The same calculation works for $S(n) = n^p$ with any number $p > 0$. What he believed went further than what he had shown: the odd numbers are the only answer *among those that grow by equal amounts*. But now a new question can be asked. Are these all?
+The same calculation works for $S(n) = n^p$ with any number $p > 0$. What he believed went further than what he had shown: the odd numbers are the only answer *among those that grow by the same positive amount each time*. But now a new question can be asked. Are these all?
 
 Write $f(n) = \frac{S(n)}{S(1)}$. The principle becomes very short:
 
@@ -171,7 +171,7 @@ For $x = 0$ the equation holds as well. A body that moves with a constant speed 
 | | |
 |---|---|
 | **Assumed** | The film begins when the body is let go. The body never climbs back. Nothing in the motion marks a special length of time. |
-| **Follows** | The way is a constant times a power $t^p$. If the ways in successive rounds grow by equal amounts, then $p = 2$. |
+| **Follows** | The way is a constant times a power $t^p$. If the ways in successive rounds grow by the same positive amount each time, then $p = 2$. |
 | **Measured** | $p = 2$ for a ball that rolls in a groove, by Galileo. For falling nuts, what your own ear has told you. |
 | **Ends where** | something brings a time with it. The air does, and so does a push at the beginning if the body also falls. |
 

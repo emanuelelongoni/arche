@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-curves
 status: draft
 title: Cross the curve, and let every point of a disc pull
-gist: Crossing the curve changes the winding number by one, and the conjugate of a point is the total pull of a disc on
-  it.
+gist: Crossing the curve changes the winding number by one, and the conjugate of a point is the total pull of a
+  disc on it.
 body: |-
   *The idea*
 
@@ -64,8 +64,9 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $\alpha<\beta$, let $\gamma$ be injective on $[\alpha,\beta)$, let $\tau$ be as in (c), and let $q_\pm=\gamma(\tau)\pm ih\gamma'(\tau)$;
-    then for all sufficiently small $h>0$ the points $q_+$ and $q_-$ are not on $\gamma$, and $n(q_+)-n(q_-)=1$.
+  output: Let $\alpha<\beta$, let $\gamma$ be injective on $[\alpha,\beta)$, let $\tau$ be as in (c), and let $q_\pm=\gamma(\tau)\pm
+    ih\gamma'(\tau)$; then for all sufficiently small $h>0$ the points $q_+$ and $q_-$ are not on $\gamma$, and
+    $n(q_+)-n(q_-)=1$.
   title: Across the curve
 - id: s4
   output: Parts (b) and (c) hold.
@@ -89,8 +90,15 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.exchange-the-order
-  citation: The conjugate of a point is an integral over all points of a disc. Integrate along the curve first and over
-    the disc afterwards. Then each point of the disc contributes its winding number.
+  citation: The conjugate of a point is an integral over all points of a disc. Integrate along the curve first and
+    over the disc afterwards. Then each point of the disc contributes its winding number.
   distance: 1
   span:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoCurvesCurves1/Inside.lean
+  declaration: Arche.Lessons.Astra.GeoCurvesCurves1.Inside.certificate
+  scope: All four parts. For every closed piecewise C¹ path, including a point or a self-crossing trace, proves
+    zero trace area, zero winding far away and the signed identities via polar integration and Fubini. For simple
+    paths on positive intervals, proves the jump by two logarithm cuts, finds a regular point in every partition,
+    and gives the two Jordan components, their winding numbers, the side test and both area formulas.

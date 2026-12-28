@@ -88,7 +88,7 @@ def square (d u : ℂ) : Set ℂ :=
 theorem certificate (c d u : ℂ) (s : ℝ) (hs : 0 < s) (hu : u ≠ 0) :
     Pieces (closedBall c s) (square d u) := by
   have hp := norm_pos_iff.mpr hu
-  refine general _ _ isBounded_closedBall ?_ hs hp (ball_subset_closedBall (x := c)) ?_
+  refine general (d := d) _ _ isBounded_closedBall ?_ hs hp (ball_subset_closedBall (x := c)) ?_
   · refine (isBounded_closedBall (x := d) (r := 2 * ‖u‖)).subset ?_
     intro z hz
     have h := (Complex.norm_le_abs_re_add_abs_im ((z-d)/u)).trans (add_le_add hz.1 hz.2)

@@ -92,10 +92,12 @@ def bottomEquiv (T : X → X → Prop) (G : Y → Y → Prop) : Fiber T G ⊥ �
   left_inv _ := rfl
   right_inv _ := rfl
 
+def Undirected (T : X → X → Prop) := ∀ ⦃x y⦄, T x y → T y x
+
 lemma unmix [Finite Y] [Finite Z] (G : Y → Y → Prop) (H : Z → Z → Prop) (n : ℕ)
-    (test : ∀ (V : Type u) [Finite V] (T : V → V → Prop), Symmetric T → Nat.card V ≤ n →
+    (test : ∀ (V : Type u) [Finite V] (T : V → V → Prop), Undirected T → Nat.card V ≤ n →
       Nat.card (T →r G) = Nat.card (T →r H))
-    [Finite X] (T : X → X → Prop) (hs : Symmetric T) (bound : Nat.card X ≤ n) :
+    {X : Type u} [Finite X] (T : X → X → Prop) (hs : Undirected T) (bound : Nat.card X ≤ n) :
     Nat.card (Inj T G) = Nat.card (Inj T H) := by
   classical
   let := Fintype.ofFinite (Setoid X)
@@ -107,15 +109,41 @@ lemma unmix [Finite Y] [Finite Z] (G : Y → Y → Prop) (H : Z → Z → Prop) 
       ∑ s ∈ Finset.univ.erase (⊥ : Setoid X), Nat.card (Fiber T H s) := by
     refine Finset.sum_congr rfl fun s mem => ?_
     have lt := smallerQ s (Finset.mem_erase.mp mem).1
-    have sym : Symmetric (collapsed T s) := by
+    have sym : Undirected (collapsed T s) := by
       rintro _ _ ⟨a,b,rfl,rfl,h⟩
       exact ⟨b,a,rfl,rfl,hs h⟩
     rw [← Nat.card_congr (Equiv.ofBijective _ (factor T G s)),
       ← Nat.card_congr (Equiv.ofBijective _ (factor T H s))]
-    exact unmix G H n test _ sym (lt.le.trans bound)
+    exact unmix G H n test (collapsed T s) sym (lt.le.trans bound)
   omega
 termination_by Nat.card X
 decreasing_by exact lt
+
+lemma ontoOfMutual [Finite X] (f : X → Y) (g : Y → X) (hf : Injective f) (hg : Injective g) :
+    Surjective f := by
+  intro y
+  obtain ⟨x,h⟩ := (Finite.injective_iff_surjective.mp (hg.comp hf)) (g y)
+  exact ⟨x,hg h⟩
+
+abbrev Edges (G : X → X → Prop) := {e : X × X // G e.1 e.2}
+
+def edgeMap {G : X → X → Prop} {H : Y → Y → Prop} (f : Inj G H) :
+    Edges G → Edges H := fun e => ⟨(f.val e.val.1,f.val e.val.2),f.val.map_rel' e.property⟩
+
+lemma edgeInj {G : X → X → Prop} {H : Y → Y → Prop} (f : Inj G H) :
+    Injective (edgeMap f) := fun _ _ h => Subtype.ext (Prod.ext
+      (f.property (congrArg (fun z : Edges H => z.val.1) h))
+      (f.property (congrArg (fun z : Edges H => z.val.2) h)))
+
+lemma mutualIso [Finite X] {G : X → X → Prop} {H : Y → Y → Prop} (f : Inj G H) (g : Inj H G) :
+    Nonempty (G ≃r H) := by
+  refine ⟨⟨Equiv.ofBijective f.val ⟨f.property,ontoOfMutual _ _ f.property g.property⟩,?_⟩⟩
+  intro x y
+  refine ⟨fun h => ?_,f.val.map_rel'⟩
+  obtain ⟨⟨⟨a,b⟩,hab⟩,he⟩ := ontoOfMutual _ _ (edgeInj f) (edgeInj g) ⟨(f.val x,f.val y),h⟩
+  have eq : (f.val a,f.val b) = (f.val x,f.val y) := congrArg Subtype.val he
+  rw [← f.property (Prod.mk.inj eq).1,← f.property (Prod.mk.inj eq).2]
+  exact hab
 
 end
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs

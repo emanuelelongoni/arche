@@ -132,11 +132,14 @@ theorem blind [Finite V] (T : SimpleGraph V) (ht : T.IsTree) :
     revert x
     decide
   have ht' : ∀ x, Nat.card (triangles.neighborSet x) = 2 := by
-    intro x
-    rw [Nat.card_eq_fintype_card,card_neighborSet_eq_degree]
-    cases x with
-    | inl a => fin_cases a <;> decide +kernel
-    | inr b => fin_cases b <;> decide +kernel
+    have h : ∀ a : Fin 3, Nat.card ((⊤ : SimpleGraph (Fin 3)).neighborSet a) = 2 := by
+      intro a
+      rw [Nat.card_eq_fintype_card,card_neighborSet_eq_degree]
+      revert a
+      decide
+    rintro (a|a)
+    · rw [triangles,neighborSet_sum_inl,Nat.card_coe_set_eq,Set.ncard_image_of_injective _ Sum.inl_injective,← Nat.card_coe_set_eq,h]
+    · rw [triangles,neighborSet_sum_inr,Nat.card_coe_set_eq,Set.ncard_image_of_injective _ Sum.inr_injective,← Nat.card_coe_set_eq,h]
   rw [regular _ 2 hc T ht,regular _ 2 ht' T ht]
   simp
 

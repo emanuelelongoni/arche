@@ -63,3 +63,77 @@ private lemma necessary (hn : ∀ i, 0 < n i) (hm : ∀ j, 0 < m j)
   rw [ratio n hn p k hp,ratio m hm p k hp,eq] at both
   exact Nat.pow_right_injective hp.one_lt (Nat.eq_of_mul_eq_mul_left pos both)
 
+/-- One slot per prime in each clock. Its label records the prime and
+the exponent minus one, so every label represents a nontrivial prime power. -/
+private abbrev Slot := Σ i, (n i).primeFactors
+private abbrev Label := {p : ℕ // p.Prime} × ℕ
+private def label (x : Slot n) : Label :=
+  (⟨x.2.val,Nat.prime_of_mem_primeFactors x.2.property⟩,
+    (n x.1).factorization x.2.val - 1)
+
+private lemma exponent (x : Slot n) :
+    (n x.1).factorization x.2.val = (label n x).2 + 1 := by
+  obtain ⟨hp,dvd,ne⟩ := Nat.mem_primeFactors.mp x.2.property
+  have pos := hp.factorization_pos_of_dvd ne dvd
+  unfold label
+  dsimp
+  omega
+
+private def slots_at (t : Label) (hn : ∀ i, 0 < n i) :
+    {x : Slot n // label n x = t} ≃ {i : ι // (n i).factorization t.1.val = t.2 + 1} where
+  toFun x := ⟨x.val.1,by rw [← x.property]; exact exponent n x.val⟩
+  invFun i := by
+    have d := Nat.dvd_of_factorization_pos (show (n i.val).factorization t.1.val ≠ 0 by
+      rw [i.property]; omega)
+    have mem := Nat.mem_primeFactors.mpr ⟨t.1.property,d,(hn i.val).ne'⟩
+    refine ⟨⟨i.val,⟨t.1.val,mem⟩⟩,Prod.ext rfl ?_⟩
+    change (n i.val).factorization t.1.val - 1 = t.2
+    rw [i.property,Nat.add_sub_cancel]
+  left_inv x := by
+    apply Subtype.ext
+    apply Sigma.ext rfl
+    apply heq_of_eq
+    apply Subtype.ext
+    exact (congrArg (fun t : Label => t.1.val) x.property).symm
+  right_inv _ := rfl
+
+private lemma exact_count (t : Label) (hn : ∀ i, 0 < n i) :
+    Nat.card {x : Slot n // label n x = t} + count n (t.1.val ^ (t.2+2)) =
+      count n (t.1.val ^ (t.2+1)) := by
+  rw [Nat.card_congr (slots_at n t hn),Nat.card_eq_fintype_card,Fintype.card_subtype]
+  unfold count
+  let p := t.1.val
+  let k := t.2
+  let s := univ.filter (fun i => p^(k+1) ∣ n i)
+  have e := Finset.card_filter_add_card_filter_not (s := s) (fun i => (n i).factorization p = k+1)
+  have a : s.filter (fun i => (n i).factorization p = k+1) =
+      univ.filter (fun i => (n i).factorization p = k+1) := by
+    ext i
+    simp only [s,mem_filter,mem_univ,true_and,t.1.property.pow_dvd_iff_le_factorization (hn i).ne']
+    omega
+  have b : s.filter (fun i => ¬ (n i).factorization p = k+1) =
+      univ.filter (fun i => p^(k+2) ∣ n i) := by
+    ext i
+    simp only [s,mem_filter,mem_univ,true_and,t.1.property.pow_dvd_iff_le_factorization (hn i).ne']
+    omega
+  rw [a,b] at e
+  exact e
+
+private def size (t : Label) := t.1.val ^ (t.2+1)
+
+private def decompose (hn : ∀ i, 0 < n i) :
+    Hands n ≃+ ∀ x : Slot n, ZMod (size (label n x)) := by
+  let D := fun x : Slot n => x.2.val ^ ((n x.1).factorization x.2.val)
+  have eq (x : Slot n) : D x = size (label n x) := by
+    unfold D
+    rw [exponent n x]
+    rfl
+  let split : Hands n ≃+ (∀ x : Slot n, ZMod (D x)) :=
+    { toFun := fun a x => ZMod.equivPi (n x.1) (hn x.1).ne' (a x.1) x.2
+      invFun := fun b i => (ZMod.equivPi (n i) (hn i).ne').symm (fun p => b ⟨i,p⟩)
+      left_inv := fun a => funext fun i => (ZMod.equivPi (n i) (hn i).ne').symm_apply_apply (a i)
+      right_inv := fun b => funext fun x => congrFun
+        ((ZMod.equivPi (n x.1) (hn x.1).ne').apply_symm_apply (fun p => b ⟨x.1,p⟩)) x.2
+      map_add' := fun a b => funext fun x => congrFun
+        (map_add (ZMod.equivPi (n x.1) (hn x.1).ne') (a x.1) (b x.1)) x.2 }
+  exact split.trans (RingEquiv.piCongrRight fun x => ZMod.ringEquivCongr (eq x)).toAddEquiv

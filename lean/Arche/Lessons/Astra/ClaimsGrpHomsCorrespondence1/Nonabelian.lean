@@ -25,6 +25,7 @@ lemma small : Abelian A ∧ Abelian (S ⧸ A) := by
   have s : Nat.card S = 6 := by rw [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin]; rfl
   have d := Subgroup.card_eq_card_quotient_mul_card_subgroup A
   rw [a,s] at d
+  change 6 = Nat.card (S ⧸ A) * 3 at d
   have c : Nat.card (S ⧸ A) = 2 := by omega
   let : Fact (Nat.Prime 3) := ⟨by decide⟩
   let : Fact (Nat.Prime 2) := ⟨by decide⟩

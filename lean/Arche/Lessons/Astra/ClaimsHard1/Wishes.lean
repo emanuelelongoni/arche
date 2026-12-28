@@ -247,3 +247,49 @@ def invite (C : List (Horn n)) : ℕ → Finset (Guest n) → Option (Finset (Gu
     | none => some s
     | some (_,none) => none
     | some (_,some g) => invite C k (insert g s)
+
+private theorem forced (C : List (Horn n)) (k : ℕ) (s : Finset (Guest n))
+    (hk : n < s.card + k) (hs : ∀ t, AllHappy C t → s ⊆ t) :
+    match invite C k s with
+    | some u => AllHappy C u ∧ ∀ t, AllHappy C t → u ⊆ t
+    | none => ¬ ∃ t, AllHappy C t := by
+  induction k generalizing s with
+  | zero =>
+    have h : s.card ≤ n := by simpa [Guest] using card_le_univ s
+    omega
+  | succ k ih =>
+    rw [invite]
+    cases e : C.find? (fun c => decide (¬ happy s c)) with
+    | none =>
+      refine ⟨?_,hs⟩
+      simpa [AllHappy] using List.find?_eq_none.mp e
+    | some c =>
+      have hc := List.mem_of_find?_eq_some e
+      have hn := List.find?_some e
+      have h : ¬ happy s c := of_decide_eq_true hn
+      have sub : c.1 ⊆ s := by
+        by_contra bad
+        exact h (fun h' => False.elim (bad h'))
+      have need (t) (ht : AllHappy C t) := ht c hc (sub.trans (hs t ht))
+      rcases c with ⟨neg,_|g⟩
+      · rintro ⟨t,ht⟩
+        obtain ⟨a,ha,_⟩ := need t ht
+        contradiction
+      · have hnew : g ∉ s := fun hg => h (fun _ => ⟨g,rfl,hg⟩)
+        apply ih (insert g s)
+        · rw [card_insert_of_notMem hnew]
+          omega
+        · intro t ht
+          obtain ⟨a,ha,h'⟩ := need t ht
+          have e' : g = a := Option.some.inj ha
+          exact insert_subset (e'.symm ▸ h') (hs t ht)
+
+/-- Start with nobody. At most n forced invitations and one last scan suffice.
+A successful result is contained in every solution. -/
+theorem shy_guests (C : List (Horn n)) :
+    match invite C (n+1) ∅ with
+    | some u => AllHappy C u ∧ ∀ t, AllHappy C t → u ⊆ t
+    | none => ¬ ∃ t, AllHappy C t :=
+  forced C (n+1) ∅ (by simp) (fun _ _ => empty_subset _)
+
+end Arche.Lessons.Astra.ClaimsHard1.Wishes

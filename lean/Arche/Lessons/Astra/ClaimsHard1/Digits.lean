@@ -1,0 +1,103 @@
+import Mathlib
+
+/-! Decimal places for guests and cards, in "All in one row". -/
+
+namespace Arche.Lessons.Astra.ClaimsHard1.Digits
+
+open Finset
+
+variable {A : Type*} {n : ℕ}
+
+/-- Number in base ten, in any fixed order of the places, units first. -/
+def number (order : Fin n ≃ A) (d : A → ℕ) :=
+  ∑ i : Fin n, d (order i) * 10 ^ i.val
+
+lemma decimal (f : Fin n → ℕ) :
+    Nat.ofDigits 10 (List.ofFn f) = ∑ i : Fin n, f i * 10 ^ i.val := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.ofFn_succ, Nat.ofDigits_cons, ih, Fin.sum_univ_succ, mul_sum]
+    simp only [Fin.val_zero, pow_zero, mul_one, Fin.val_succ, pow_succ]
+    congr 1
+    exact sum_congr rfl fun _ _ => by ring
+
+lemma places (order : Fin n ≃ A) {d t : A → ℕ}
+    (hd : ∀ a, d a < 10) (ht : ∀ a, t a < 10) :
+    number order d = number order t ↔ ∀ a, d a = t a := by
+  constructor
+  · intro eq a
+    unfold number at eq
+    rw [← decimal (fun i => d (order i)), ← decimal (fun i => t (order i))] at eq
+    have l := Nat.ofDigits_inj_of_len_eq (by decide : 1 < 10) (by simp)
+      (List.forall_mem_ofFn_iff.mpr fun i => hd (order i))
+      (List.forall_mem_ofFn_iff.mpr fun i => ht (order i)) eq
+    simpa using congrFun (List.ofFn_injective l) (order.symm a)
+  · intro h
+    rw [funext h]
+
+variable {G C : Type*} [DecidableEq G] [DecidableEq C] [Fintype C]
+
+/-- A wish names a guest and a decision. A card is a finite set of wishes. -/
+abbrev Wish (G : Type*) := G × Bool
+
+variable (cards : C → Finset (Wish G)) (order : Fin n ≃ G ⊕ C)
+
+def happy (f : G → Bool) := ∀ c, ∃ w ∈ cards c, f w.1 = w.2
+
+def guest (w : Wish G) : G ⊕ C → ℕ
+  | .inl g => if w.1 = g then 1 else 0
+  | .inr c => if w ∈ cards c then 1 else 0
+
+def extra (c : C) : G ⊕ C → ℕ
+  | .inl _ => 0
+  | .inr j => if c = j then 1 else 0
+
+def target : G ⊕ C → ℕ
+  | .inl _ => 1
+  | .inr _ => 3
+
+/-- S selects guest numbers. For each card, P selects among two separately
+labelled copies of its one-place number. -/
+def total (S : Finset (Wish G)) (P : C → Finset Bool) : ℕ :=
+  (∑ w ∈ S, number order (guest cards w)) +
+    ∑ c : C, ∑ _ ∈ P c, number order (extra c)
+
+def columns (S : Finset (Wish G)) (P : C → Finset Bool) : G ⊕ C → ℕ
+  | .inl g => (if (g, true) ∈ S then 1 else 0) + (if (g, false) ∈ S then 1 else 0)
+  | .inr c => (S ∩ cards c).card + (P c).card
+
+lemma add_column (S : Finset (Wish G)) (P : C → Finset Bool) (a : G ⊕ C) :
+    (∑ w ∈ S, guest cards w a) + (∑ c, ∑ _ ∈ P c, extra c a) = columns cards S P a := by
+  cases a with
+  | inl g =>
+    have split (w : Wish G) : guest cards w (.inl g) =
+        (if (g, true) = w then 1 else 0) + (if (g, false) = w then 1 else 0) := by
+      rcases w with ⟨x, b⟩
+      cases b <;> simp [guest, eq_comm]
+    simp only [split, sum_add_distrib, sum_ite_eq, extra, sum_const_zero, add_zero, columns]
+  | inr c =>
+    have eq : S.filter (fun w => w ∈ cards c) = S ∩ cards c := by ext; simp
+    simp only [guest, extra, sum_boole, eq, columns]
+    simp
+
+lemma add_numbers (S : Finset (Wish G)) (P : C → Finset Bool) :
+    total cards order S P = number order (columns cards S P) := by
+  unfold total number
+  rw [sum_comm (s := S), show (∑ c : C, ∑ _ ∈ P c, ∑ i, extra c (order i) * 10 ^ i.val) =
+      ∑ i, ∑ c : C, ∑ _ ∈ P c, extra c (order i) * 10 ^ i.val by
+        rw [sum_comm (s := univ) (t := univ) (f := fun i c => ∑ _ ∈ P c, extra c (order i) * 10 ^ i.val)]
+        exact sum_congr rfl fun c _ => sum_comm, ← sum_add_distrib]
+  refine sum_congr rfl fun i _ => ?_
+  rw [← add_column, add_mul, sum_mul, sum_mul]
+  simp_rw [sum_mul]
+
+lemma no_carry (small : ∀ c, (cards c).card ≤ 3)
+    (S : Finset (Wish G)) (P : C → Finset Bool) (a : G ⊕ C) :
+    columns cards S P a ≤ 5 := by
+  cases a with
+  | inl g => unfold columns; split_ifs <;> decide
+  | inr c =>
+    have hc := (card_le_card (inter_subset_right (s₁ := S) (s₂ := cards c))).trans (small c)
+    have hp : (P c).card ≤ 2 := by simpa using card_le_univ (P c)
+    exact Nat.add_le_add hc hp

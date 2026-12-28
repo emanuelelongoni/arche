@@ -27,7 +27,8 @@ test("nets: the theorem agrees with the search on every small net without a gate
     for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) all.push([a, b]);
     for (let m = 0; m < 1 << all.length; m++) nets.push([n, all.filter((_, i) => (m >> i) & 1)]);
   }
-  for (const w of [[0, 1, 3], [0, 2, 2], [1, 1, 2], [0, 2, 3], [0, 1, 4], [1, 1, 3], [1, 2, 2]] as const) nets.push([2 + w[0] + w[1] + w[2], theta(...w).lines]);
+  const three: [number, number, number][] = [[0, 1, 3], [0, 2, 2], [1, 1, 2], [0, 2, 3], [0, 1, 4], [1, 1, 3], [1, 2, 2]];
+  for (const w of three) nets.push([2 + w[0] + w[1] + w[2], theta(...w).lines]);
   let seen = 0;
   for (const [n, lines] of nets) {
     if (lines.length < n || gates(n, lines).length || new Set(lines.flat()).size < n) continue;

@@ -118,3 +118,69 @@ theorem eight :
   rw [(h i).1,(h i).2]
   fin_cases i <;> norm_num [abs_lt]
 
+def middle (k : Scheme) : Set ℤ := {j | 1/10 < heat k 40 j ∧ heat k 40 j < 9/10}
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3000000
+
+/-- Only the 120 positions from -39 through 80 can differ from the constant tails. -/
+lemma verify (k : Scheme) (m p a b : ℤ) (lo : 8^40 ≤ m)
+    (bounds : -39 ≤ a ∧ b ≤ 80) (len : (row k 40).length = 120)
+    (peak : num k 40 p = m)
+    (check : ∀ i : Fin 120, num k 40 (i.val-39 : ℤ) ≤ m ∧
+      (8^40 < 10 * num k 40 (i.val-39 : ℤ) ∧ 10 * num k 40 (i.val-39 : ℤ) < 9*8^40 ↔
+        a ≤ (i.val:ℤ)-39 ∧ (i.val:ℤ)-39 ≤ b)) :
+    IsGreatest (Set.range (heat k 40)) ((m:ℝ)/8^40) ∧ middle k = Set.Icc a b := by
+  have all (j : ℤ) : num k 40 j ≤ m ∧
+      (8^40 < 10 * num k 40 j ∧ 10 * num k 40 j < 9*8^40 ↔ a ≤ j ∧ j ≤ b) := by
+    by_cases l : j < -39
+    · have h : num k 40 j = 8^40 := by unfold num val; rw [ite_eq_left (by omega)]
+      rw [h]
+      norm_num at lo ⊢
+      omega
+    by_cases r : 80 < j
+    · have h : num k 40 j = 0 := by
+        unfold num val
+        rw [ite_eq_right (by omega),get,List.getElem?_eq_none (by omega)]
+        rfl
+      rw [h]
+      norm_num at lo ⊢
+      omega
+    have h := check ⟨(j+39).toNat, by omega⟩
+    simpa only [show (((j+39).toNat : ℤ)-39) = j by omega] using h
+  constructor
+  · refine ⟨⟨p, by rw [exact_heat,peak]⟩,?_⟩
+    rintro _ ⟨j,rfl⟩
+    rw [exact_heat]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast (all j).1) (by positivity)
+  · ext j
+    change (1/10 < heat k 40 j ∧ heat k 40 j < 9/10) ↔ a ≤ j ∧ j ≤ b
+    rw [exact_heat,div_lt_div_iff₀ (by norm_num) (by positivity),
+      div_lt_div_iff₀ (by positivity) (by norm_num),one_mul,mul_comm _ (10:ℝ)]
+    exact_mod_cast (all j).2
+
+theorem forty :
+    (IsGreatest (Set.range (heat line 40)) 1 ∧ (middle line).ncard = 8) ∧
+    (∃ m, IsGreatest (Set.range (heat parabola 40)) m ∧ |m - 1.20| < 1/200 ∧
+      (middle parabola).ncard = 4) ∧
+    IsGreatest (Set.range (heat look 40)) 1 ∧ (middle look).ncard = 4 := by
+  have h := verify line (8^40) (-40) 17 24 (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have g := verify parabola 1592005753818688120223733027367297020 16 19 22
+    (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have f := verify look (8^40) (-40) 19 22 (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  rw [h.2,g.2,f.2]
+  refine ⟨⟨?_,?_⟩,⟨_,g.1,?_,?_⟩,?_,?_⟩
+  · norm_num at h
+    exact h.1
+  · rw [Set.ncard_Icc]; decide
+  · norm_num [abs_lt]
+  · rw [Set.ncard_Icc]; decide
+  · norm_num at f
+    exact f.1
+  · rw [Set.ncard_Icc]; decide
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Tables
+

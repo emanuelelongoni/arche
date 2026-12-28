@@ -73,7 +73,10 @@ Think of it [as shopping][^purse]. Each reading has a price, namely its chance u
 Prove that this is the best way: let $A$ be a set of readings, and $k \ge 0$ a number such that $p_1 \ge k\,p_0$ on $A$ and $p_1 \le k\,p_0$ outside. Let $B$ be another set that costs at most as much. Then $B$ is worth at most as much.
 +++
 What is in both sets may be left out. A reading that is only in $A$ has $p_1 - k\,p_0 \ge 0$, and one that is only in $B$ has $p_1 - k\,p_0 \le 0$. So the sum of $p_1 - k\,p_0$ over $A$ is at least as large as the sum over $B$. That is
-$$\text{worth}(A) - \text{worth}(B) \ge k\left(\text{price}(A) - \text{price}(B)\right) \ge 0 .$$
+$$\begin{aligned}
+&\text{worth}(A) - \text{worth}(B) \\
+&\quad\ge k\left(\text{price}(A) - \text{price}(B)\right) \ge 0 .
+\end{aligned}$$
 :::
 
 :::atom prob.statistics.neyman-pearson | The best test between two laws

@@ -337,9 +337,10 @@ export function drawn(d: NextData, log: Logged[], s: Said, now: number): number[
 
 /**
  * What is left of the worth of a reading for somebody who has nothing of what helps with it. The plan asks only for what
- * nobody can do without, so the first reading on rings stands open to a beginner; but its examples are groups.
+ * nobody can do without, so the first reading on rings stands open to a beginner; but its examples are groups. At 0.7 the
+ * draws of `believe` still decided for some beginners, and one more reading in the plan was enough to change the outcome.
  */
-const UNHELPED = 0.7;
+const UNHELPED = 0.6;
 export const eased = (r: NextReading, b: Pick<Belief, "held">) => (r.helps?.length ? UNHELPED + ((1 - UNHELPED) * r.helps.reduce((n, i) => n + b.held[i], 0)) / r.helps.length : 1);
 
 /** What to read next: the first, and at most two others, from other inquiries where there are any. */

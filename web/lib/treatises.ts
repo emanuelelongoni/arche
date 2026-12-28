@@ -29,10 +29,8 @@ export interface Treatise {
   tree: string;
   opening: string;
   sections: Section[];
-  /** What a reader must know, how many places are taken on trust, and how many theorems stand behind the page. */
+  /** What a reader must know. No page shows it: it is for what recommends pages. */
   needs: string;
-  trust: number;
-  theorems: number;
 }
 
 const DIR = path.join(ROOT, "library/treatises");
@@ -41,7 +39,7 @@ const ARCS = path.join(ROOT, "library/arcs");
 const ATLAS = path.join(ROOT, "library/atlas");
 const NAMESPACE = /^Arche\.(Developments\.Treatises|Lessons\.Astra\.\w+)\./;
 const marked = new Marked({ gfm: true });
-export const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
+const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
 
 /** Quotation marks and apostrophes, outside the mathematics. */
 const quote = (s: string) =>
@@ -87,7 +85,6 @@ function read(dir: string, name: string): Treatise {
   if (!tree && !arc && !turn) throw new Error(`${name}: the plan has no ${meta.turn ?? meta.arc ?? meta.treatise ?? meta.tree}`);
   const inquiries = tree?.treatises.find((s) => s.id === meta.treatise)?.inquiries ?? [];
   let notes = 0;
-  let trust = 0;
   let signs = 0;
   const boxes: string[] = [];
 
@@ -98,9 +95,8 @@ function read(dir: string, name: string): Treatise {
     if (!c.theorems.length) return "";
     const id = `lean-${++signs}`;
     const says = c.says.replace(/^(Status: proved[^.]*\.|Certified( in part)?[.:,]?( for psi:)?) */, "");
-    const tell = signs === 1 ? '<small class="tell">checked by Lean</small>' : "";
     return (
-      `<button type="button" class="cert" aria-expanded="false" aria-controls="${id}" aria-label="What Lean has checked here">${SIGN}</button>${tell}` +
+      `<button type="button" class="cert" aria-expanded="false" aria-controls="${id}" aria-label="What Lean has checked here">${SIGN}</button>` +
       `<!--note ${boxes.push(`<div class="lean" id="${id}" hidden><p>Checked by Lean: ${escapeHtml(says)}</p><p><code>${c.theorems.map((t) => t.replace(NAMESPACE, "")).join(", ")}</code></p></div>`) - 1}-->`
     );
   };
@@ -114,7 +110,6 @@ function read(dir: string, name: string): Treatise {
         return `](/read/${id})`;
       })
       .replace(/\{T(0?):([^}]*)\}/g, (_, none: string, t: string) => {
-        trust++;
         if (none) return `<span class="trust"><b>On trust.</b> ${t}</span>`;
         const mark = `T${++notes}`;
         const s = sign(mark);
@@ -172,7 +167,5 @@ function read(dir: string, name: string): Treatise {
     opening: first,
     sections,
     needs: md(meta.needs.trim()),
-    trust,
-    theorems: new Set(certificates.flatMap((c) => c.theorems)).size,
   };
 }

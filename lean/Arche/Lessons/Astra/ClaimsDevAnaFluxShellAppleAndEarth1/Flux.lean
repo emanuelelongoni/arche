@@ -24,6 +24,7 @@ theorem constant (v a : Space) (R : ℝ) (hr : 0 < R) :
 
 def stone (x : Space) := (‖x‖^3)⁻¹ • x
 
+set_option maxHeartbeats 600000 in
 lemma source {x : Space} (hx : x ≠ 0) : divergence stone x = 0 := by
   have hn := norm_pos_iff.mpr hx
   have d : HasFDerivAt (fun z : Space => ‖z‖) (‖x‖⁻¹ • innerSL ℝ x) x := by
@@ -40,24 +41,22 @@ lemma source {x : Space} (hx : x ≠ 0) : divergence stone x = 0 := by
   have k := (dd.comp_hasFDerivAt x d).smul (hasFDerivAt_id x)
   have e (i : Fin 3) : ⟪fderiv ℝ stone x (b 3 i), b 3 i⟫ =
       (‖x‖^3)⁻¹ + (-3 / ‖x‖^5) * ⟪x,b 3 i⟫^2 := by
-    change ⟪fderiv ℝ ((fun r : ℝ => (r^3)⁻¹) ∘ (fun z : Space => ‖z‖) • id) x
-      (b 3 i), b 3 i⟫ = _
-    rw [k.fderiv]
+    have k2 : HasFDerivAt stone _ x := k
+    rw [k2.fderiv]
     simp [inner_add_left,real_inner_smul_left]
     field_simp
-    <;> ring
   unfold divergence
   simp_rw [e]
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, (b 3).sum_sq_inner_left]
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
   field_simp
-  <;> ring
+  ring
 
 lemma central {r : ℝ} (hr : 0 < r) : outward stone 0 r = 4*π := by
   have area : (σ 3).real univ = 4*π := by
     rw [Measure.toSphere_real_apply_univ, measureReal_def, EuclideanSpace.volume_ball_fin_three]
     simp [E, ENNReal.toReal_ofReal (show 0 ≤ π * 4 / 3 by positivity)]
-    <;> ring
+    ring
   have e (θ : S 3) : ⟪stone (0 + r • θ.val), θ.val⟫ = (r^2)⁻¹ := by
     have ht := mem_sphere_zero_iff_norm.mp θ.property
     rw [zero_add, stone, real_inner_smul_left, real_inner_smul_left,
@@ -92,3 +91,47 @@ lemma cutoff {r : ℝ} (hr : 0 < r) :
       exact agree y hy
     conv => lhs; unfold divergence; rw [h.fderiv_eq]
     exact source (norm_pos_iff.mp (hr.trans_le hx))
+
+lemma reduce {G : Space → Space} {a : Space} {r R : ℝ} (hr : 0 < R)
+    (cd : ContDiff ℝ 1 G) (eq : ∀ x, r ≤ ‖x‖ → G x = stone x)
+    (h : ∀ x ∈ sphere a R, r ≤ ‖x‖) :
+    outward stone a R = ∫ x in ball a R, divergence G x := by
+  rw [ballFlux a hr G (fun _ _ => cd.contDiffAt)]
+  have he (θ : S 3) : G (a + R • θ.val) = stone (a + R • θ.val) := by
+    apply eq
+    apply h
+    rw [mem_sphere, dist_eq_norm, add_sub_cancel_left, norm_smul,
+      Real.norm_eq_abs, abs_of_pos hr, mem_sphere_zero_iff_norm.mp θ.property, mul_one]
+  simp only [outward, he]
+
+theorem certificate :
+    (∀ x, x ≠ 0 → divergence stone x = 0) ∧
+    ∀ a : Space, ∀ R : ℝ, 0 < R →
+    (‖a‖ < R → outward stone a R = 4*π) ∧
+    (R < ‖a‖ → outward stone a R = 0) := by
+  refine ⟨fun _ h => source h, ?_⟩
+  intro a R hr
+  constructor
+  · intro inside
+    let r := R - ‖a‖
+    have pos : 0 < r := sub_pos.mpr inside
+    obtain ⟨G,cd,eq,hG⟩ := cutoff pos
+    have far (x : Space) (hx : R ≤ dist x a) : r ≤ ‖x‖ := by
+      rw [dist_eq_norm] at hx
+      exact sub_le_iff_le_add.mpr (hx.trans (norm_sub_le x a))
+    rw [reduce hr cd eq (fun x hx => far x (mem_sphere.mp hx).ge), ← central pos,
+      reduce pos cd eq (fun x hx => (mem_sphere_zero_iff_norm.mp hx).ge)]
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx =>
+      hG x (far x (not_lt.mp (mt mem_ball.mpr hx))))]
+    exact (setIntegral_eq_integral_of_forall_compl_eq_zero
+      (fun x hx => hG x (not_lt.mp (mt mem_ball_zero_iff.mpr hx)))).symm
+  · intro outside
+    obtain ⟨G,cd,eq,hG⟩ := cutoff (sub_pos.mpr outside)
+    have far (x : Space) (hx : dist x a ≤ R) : ‖a‖ - R ≤ ‖x‖ := by
+      rw [dist_comm, dist_eq_norm] at hx
+      linarith [norm_sub_norm_le a x]
+    rw [reduce hr cd eq (fun x hx => far x (mem_sphere.mp hx).le)]
+    exact setIntegral_eq_zero_of_forall_eq_zero (fun x hx => hG x (far x (mem_ball.mp hx).le))
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Flux

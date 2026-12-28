@@ -326,8 +326,13 @@ def with_drills(units):
 
 
 def to_review(library, claims, records, only=None, without=()):
-    """The next text to read; with `only`, the first of these units that Astra has not read, in their order."""
-    busy = {u for c in claims if holds(c, claims) for u in c["units"]} | set(without)
+    """The next text to read; with `only`, the first of these units that Astra has not read, in their order.
+
+    There "pull:<number>" stands for all texts that this open pull request changes.
+    """
+    # a proof whose certificate is settled still has to be read
+    busy = {u for c in claims if holds(c, claims) and (c["kind"] == "review" or c.get("turn") != CLOSED)
+            for u in c["units"]} | set(without)
     read, wanted, _ = records
     changed, kept = [], []  # (unit, tree), the most important first
     for _, _, tree, units in library.pulls:
@@ -344,6 +349,9 @@ def to_review(library, claims, records, only=None, without=()):
         first.setdefault(u, t)
     todo = {u: t for u, t in first.items() if u not in busy and library.offers(u)}
     if only is not None:
+        texts = {f"pull:{number}": list(dict.fromkeys(u for u, t in changed + kept if t is tree))
+                 for number, _, tree, _ in library.pulls}
+        only = [v for u in only for v in (texts.get(u, []) if u.startswith("pull:") else [u])]
         todo = {u: todo[u] for u in with_drills(only) if u in todo}
     if not todo:
         return None
@@ -378,7 +386,8 @@ def by_hand(asked, claims):
 
 
 def choose(kind, claims, library, todo, records, lane=None):
-    """The next piece: answers first, then what a session left behind, what was asked for by hand, and new work.
+    """The next piece: answers, then the texts that the plan names first, what a session left behind, what was asked for
+    by hand, and new work.
 
     New work is of the kind that was given out less often lately. A session with a lane gets the texts of that list and the
     answers to its reports, and nothing else. The other sessions get neither, but for an answer that the lane has left
@@ -394,19 +403,20 @@ def choose(kind, claims, library, todo, records, lane=None):
     for c in mine:
         if c["state"] == "done" and c.get("turn") == ASTRA:
             return again(c, round=c.get("round", 1) + 1)
+    kept = {u for units in lanes.values() for u in with_drills(units)}
+    if not lane:
+        urgent = to_review(library, claims, records, todo.get("first", []), kept) if kind != "certify" else None
+        if urgent:
+            return urgent
     for c in mine:
         if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
             return again(c)
     if lane:
         found = to_review(library, claims, records, lanes[lane])
         return found and {**found, "lane": lane}
-    kept = {u for units in lanes.values() for u in with_drills(units)}
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
     if asked:
         return asked
-    urgent = to_review(library, claims, records, todo.get("first", []), kept) if kind != "certify" else None
-    if urgent:
-        return urgent
     lately = [c["kind"] for c in claims if c["state"] != "back" and age(c) < WEEK]
     order = [kind] if kind else sorted(["certify", "review"], key=lately.count)
     for k in order:

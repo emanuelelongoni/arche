@@ -6,9 +6,10 @@
     0.03514, that of u_V is 0.01563, 0.02881, 0.03342, 0.03470 for m = 2, 4, 8, 16, and the L^2 norms of grad(u - u_V) are
     0.1397, 0.0796, 0.0415, 0.0210, all rounded to the last place shown, ties upwards.
   lean:
-    scope: Open. The calculated function has to be built as an element of the space V of AnaPiecesComputation1 (Geometry,
-      Energy), with the integrals and the equations derived. They were assumed in the attempts so far.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff1/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.Table.certificate
+    scope: "All nine roundings from the zero-trace weak solution on the square. Given the conforming SW–NE triangulation (Paper), constructs a Galerkin function, proves the integral and gradient error for every such solution, and derives the polynomial bounds. Mesh geometry and continuous solution existence are given."
 - id: m2
   place: Pause "Let z have the slope 1 - y"
   claim: For 0 < y < 1 let z(x) = (1-y)x for x <= y and z(x) = y(1-x) for x >= y. For each absolutely continuous u on [0,1]

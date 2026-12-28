@@ -1,0 +1,67 @@
+id: grp.crystal.finitely-many.proof
+kind: proof
+cluster: grp-crystal
+status: draft
+title: Finitely many actions, finitely many shifts for each
+gist: The point group acts on the lattice in one of finitely many ways, and after a good choice of the origin all translation
+  parts are fractions with a fixed denominator.
+body: |-
+  *The idea*
+
+  A crystallographic group consists of a lattice, a finite group that acts on it, and for each element of the finite group a translation part. For the action there are finitely many possibilities. The translation parts could be arbitrary real vectors. But if the origin is chosen as a mean, they become fractions whose denominator is the order of the point group.
+
+  *The argument*
+
+  *Step 1.* Let $\Gamma$ be a crystallographic group with the lattice $L$ and the point group $P$ of order $N$. After a change of the origin the translation part of every element of $\Gamma$ lies in $\frac1NL$. For each $A\in P$ choose an element $(A,a_A)\in\Gamma$. For $A,B\in P$ the elements $(A,a_A)(B,a_B)$ and $(AB,a_{AB})$ have the same linear part. So $a_A+Aa_B-a_{AB}\in L$. We add over all $B\in P$ and put $S=\sum_{B\in P}a_B$. With $B$ also $AB$ runs through $P$, so
+  $$Na_A+AS-S\in L.$$
+  Let $s=-\frac1NS$. Then $\tau_s(A,a_A)\tau_s^{-1}=(A,\ a_A+s-As)$, and $a_A+s-As=\frac1N(Na_A-S+AS)\in\frac1NL$. The other elements of $\Gamma$ with the linear part $A$ differ from $(A,a_A)$ by a translation in $L$. The group $\tau_s\Gamma\tau_s^{-1}$ has the same lattice $L$ and the same point group $P$, and all its translation parts lie in $\frac1NL$.
+
+  *Step 2.* There are finite groups $G_1,\ldots,G_k\subseteq GL_n(\mathbb Z)$, depending only on $n$, such that $\Gamma$ is isomorphic to a group $\Gamma^*$ of maps $x\mapsto gx+a$ of $\mathbb R^n$ with the following properties. The matrices $g$ that occur form one of the groups $G_i$, the maps with $g=1$ are the translations by $\mathbb Z^n$, and all $a$ lie in $\frac1N\mathbb Z^n$ with $N=|G_i|$. By [[grp.crystal.bieberbach]] $P$ is finite, and in a basis of $L$ its elements are integer matrices with integer inverses. If we change the basis of $L$, this group of matrices is replaced by a conjugate in $GL_n(\mathbb Z)$. So by [[grp.crystal.finite-matrix-groups]] we can choose the basis such that $P$ becomes one of finitely many groups $G_i$. We take $\Gamma$ as in the first step and describe its elements by their coordinates in this basis.
+
+  *Step 3.* For each $G_i$ there are only finitely many groups $\Gamma^*$. Let $N=|G_i|$. For $g\in G_i$ the maps in $\Gamma^*$ with the linear part $g$ are $x\mapsto gx+a$, where $a$ runs through one class of $\frac1N\mathbb Z^n$ modulo $\mathbb Z^n$. So $\Gamma^*$ is determined by $G_i$ and a function from $G_i$ to the quotient of $\frac1N\mathbb Z^n$ by $\mathbb Z^n$. This quotient has $N^n$ elements, so there are at most $(N^n)^N$ such functions. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+proves: grp.crystal.finitely-many
+requires:
+- atom: grp.crystal.bieberbach
+  capability: apply
+  reason: The translations form a lattice on which the finite point group acts by integer matrices.
+- atom: grp.crystal.finite-matrix-groups
+  capability: apply
+  reason: Only finitely many actions on the lattice are possible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A good origin
+  output: After a change of the origin the translation part of every element of $\Gamma$ lies in $\frac1NL$, where $N$
+    is the order of the point group.
+- id: s2
+  title: Integer coordinates
+  output: $\Gamma$ is isomorphic to a group $\Gamma^*$ of maps $x\mapsto gx+a$ whose matrices $g$ form one of finitely
+    many groups $G_i\subseteq GL_n(\mathbb Z)$, whose translations are those by $\mathbb Z^n$, and in which all $a$ lie
+    in $\frac1N\mathbb Z^n$ with $N=|G_i|$.
+  after:
+  - s1
+- id: s3
+  title: Finitely many for each action
+  output: For each $G_i$ there are only finitely many groups $\Gamma^*$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: the group is crystallographic
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.average-over-the-group
+  citation: The mean of the translation parts over the point group is the new origin. It turns arbitrary real translation
+    parts into fractions with a fixed denominator.
+  distance: 1
+  span:
+  - s1

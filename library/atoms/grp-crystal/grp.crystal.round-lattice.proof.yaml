@@ -1,0 +1,90 @@
+id: grp.crystal.round-lattice.proof
+kind: proof
+cluster: grp-crystal
+status: draft
+title: Shrink the directions without shortest vectors
+gist: As long as the shortest vectors span too little, one shrinks everything perpendicular to them until a new vector
+  becomes as short.
+body: |-
+  *The idea*
+
+  Averaging gives a scalar product that $G$ preserves. Its shortest integer vectors may span only a part $E$ of the space. We keep lengths in $E$ and shrink the directions perpendicular to $E$, slowly. By Minkowski's theorem some integer vector outside $E$ must become short at last. We stop at the first moment at which it is as short as the vectors in $E$. Then the shortest vectors span more than before.
+
+  *The argument*
+
+  For a scalar product with the squared length $q$ and a number $r$ only finitely many $x\in\mathbb Z^n$ satisfy $q(x)\le r$, because the set of the points of $\mathbb R^n$ with this property is bounded.
+
+  *Step 1.* There is a squared length $q$ with (a) and (b) for which some $x\in\mathbb Z^n$ has $q(x)=1$. The function $q_0(x)=\sum_{g\in G}|gx|^2$ is the squared length of a scalar product. For $h\in G$ the sum $q_0(hx)$ has the same terms as $q_0(x)$ in another order. So $q_0$ has the property (a). Let $m$ be the smallest value of $q_0$ on the integer vectors different from $0$. It exists and is positive. Take $q=\frac1mq_0$.
+
+  *Step 2.* Let $q$ be as in the first step, let $E$ be the span of the vectors $x\in\mathbb Z^n$ with $q(x)=1$, and suppose $E\ne\mathbb R^n$. For $0<t\le1$ write $x=x'+x''$ with $x'\in E$ and $x''$ perpendicular to $E$, and put
+  $$q_t(x)=q(x')+t^2q(x'').$$
+  Then $q_t$ is the squared length of a scalar product, it has the property (a), and it agrees with $q$ on $E$. An element of $G$ permutes the integer vectors with $q(x)=1$. So it maps $E$ to itself, and it also maps the space perpendicular to $E$ to itself, because it preserves $q$. Hence $q_t(gx)=q(gx')+t^2q(gx'')=q_t(x)$. The other two statements are clear.
+
+  *Step 3.* For small $t$ there is an integer vector $u\ne0$ with $q_t(u)<1$. Let $d\ge1$ be the dimension of the space perpendicular to $E$. The set $C_t$ of all $x$ with $q_t(x)\le\frac12$ is convex and contains $-x$ with $x$. It arises from $C_1$ by stretching $d$ directions by the factor $\frac1t$. So its volume is $t^{-d}\operatorname{vol}(C_1)$, and this is larger than $2^n$ if $t$ is small. By [[nt.squares.minkowski]], applied to $\mathbb Z^n$, the set $C_t$ contains an integer vector different from $0$.
+
+  *Step 4.* There is $t\in(0,1]$ such that $q_t$ has the property (b) and $q_t(u)=1$ for some $u\in\mathbb Z^n$ outside $E$. Let $T$ be the set of the $t\in(0,1]$ for which $q_t$ has the property (b). It contains $1$. As $q_t(x)$ does not decrease when $t$ grows, $T$ contains with $t$ all numbers between $t$ and $1$. By the third step the infimum $t_0$ of $T$ is positive. For fixed $x$ the value $q_t(x)$ is continuous in $t$, so $t_0$ belongs to $T$. Suppose that no integer vector outside $E$ has $q_{t_0}(u)=1$. Let $u_1,\ldots,u_k$ be the finitely many integer vectors $u\ne0$ with $q_{t_0/2}(u)<1$. They lie outside $E$, because on $E$ all $q_t$ agree with $q$. So $q_{t_0}(u_i)>1$ for each $i$. By continuity there is $t$ with $\frac{t_0}2\le t<t_0$ and $q_t(u_i)>1$ for all $i$. The other integer vectors $x\ne0$ satisfy $q_t(x)\ge q_{t_0/2}(x)\ge1$. So $t\in T$, which contradicts the choice of $t_0$.
+
+  *Step 5.* The theorem holds. Begin with $q$ from the first step. If (c) fails, replace $q$ by the $q_t$ of the fourth step. The integer vectors that had $q(x)=1$ lie in $E$ and keep this value, and the new vector $u$ lies outside $E$. So the span of the vectors with the value $1$ has a larger dimension than before, and (a) and (b) still hold. After at most $n-1$ replacements the span is $\mathbb R^n$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+proves: grp.crystal.round-lattice
+requires:
+- atom: nt.squares.minkowski
+  capability: apply
+  reason: A symmetric convex set of large volume contains an integer vector different from zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A length that the group preserves
+  output: There is a squared length $q$ with (a) and (b) for which some $x\in\mathbb Z^n$ has $q(x)=1$.
+- id: s2
+  title: Shrinking keeps the symmetry
+  output: The function $q_t$ is the squared length of a scalar product, it has the property (a), and it agrees with $q$
+    on $E$.
+  after:
+  - s1
+- id: s3
+  title: Some vector becomes short
+  output: For small $t$ there is an integer vector $u\ne0$ with $q_t(u)<1$.
+  after:
+  - s2
+- id: s4
+  title: The first moment
+  output: There is $t\in(0,1]$ such that $q_t$ has the property (b) and $q_t(u)=1$ for some $u\in\mathbb Z^n$ outside
+    $E$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Repeat
+  output: The theorem holds.
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: the group is finite
+  used_in:
+  - s1
+- hypothesis: the matrices and their inverses have integer entries
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.average-over-the-group
+  citation: The sum of the squared lengths of all images of a vector is a length that the group preserves.
+  distance: 1
+  span:
+  - s1
+- atom: tech.choose-an-extremal-object
+  citation: The smallest factor of shrinking is taken for which no integer vector is too short. If no new vector had
+    the length one there, one could shrink a little more.
+  distance: 1
+  span:
+  - s4

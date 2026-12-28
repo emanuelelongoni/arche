@@ -1,0 +1,33 @@
+id: grp.crystal.finitely-many
+kind: statement
+cluster: grp-crystal
+status: draft
+title: Bieberbach's third theorem
+gist: In each dimension there are only finitely many crystallographic groups up to isomorphism.
+body: |-
+  Let $n\ge1$. Up to isomorphism there are only finitely many crystallographic groups of dimension $n$. (Bieberbach)
+
+  By [[grp.crystal.affine]] one may also say: up to a change of coordinates $x\mapsto Fx+c$ with an invertible real matrix $F$ there are only finitely many of them.
+
+  This answers the first question in the eighteenth of the problems that Hilbert posed in 1900.
+
+  *The numbers*
+
+  In dimension $1$ there are two groups, as [[grp.crystal.group]] says, and in dimension $2$ there are seventeen ([[grp.crystal.seventeen]]). For the next dimensions the groups have been counted, from dimension $4$ on with computers: $219$ in dimension $3$, $4783$ in dimension $4$, $222\,018$ in dimension $5$ and $28\,927\,915$ in dimension $6$. If only changes of coordinates with positive determinant are allowed, some groups differ from their mirror images, and the number in dimension $3$ becomes $230$. These counts are reported here and not proved.
+
+  *Sources read.* [OEIS A004029](https://oeis.org/A004029) and [A006227](https://oeis.org/A006227), on 28 December 2026. The first names H. Brown, R. Bülow, J. Neubüser, H. Wondratschek and H. Zassenhaus, *Crystallographic Groups of Four-Dimensional Space* (1978), and W. Plesken and T. Schulz, *Counting crystallographic groups in low dimensions* (2000), who also corrected the number for dimension $6$.
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+requires:
+- atom: grp.crystal.group
+  capability: read
+  reason: Know crystallographic groups.
+relations:
+- relation: uses
+  target: grp.crystal.seventeen
+  reason: The number for the plane is found there.
+parts:
+- id: the-numbers
+  title: The numbers

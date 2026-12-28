@@ -26,11 +26,11 @@ body: |-
 
   A lattice is *rectangular* if it has a basis of two orthogonal vectors, *rhombic* if it has a basis of two vectors of equal length, *square* if it has a basis of two orthogonal vectors of equal length, and *hexagonal* if it has a basis of two vectors of equal length with an angle of $60^\circ$. In the table the type describes how $P$ acts: for $D_1$ and $D_2$ the reflections preserve the lines through the two orthogonal basis vectors, or they exchange the two vectors of equal length up to sign.
 
-  *What is proved in this library*
+  *Where the groups are described*
 
-  [[grp.crystal.rotations-and-one-reflection]] states and its proof gives the rows for the groups $C_n$ and for $D_1$. These are eight of the seventeen groups, in seven of the twelve rows. The rows for $D_2$, $D_3$, $D_4$ and $D_6$ are quoted (Fedorov, Pólya). They follow in the same way, with more cases.
+  Generators of pm, pg and cm are given in [[grp.crystal.rotations-and-one-reflection]], and generators of the nine groups in the last five rows in [[grp.crystal.rotations-and-mirrors]]. The five groups without reflections are the semidirect products of the lattice with a cyclic group of rotations. The theorem is due to Fedorov (1891) and was found again by Pólya (1924).
 source:
-  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  path: docs/commissions/trust-2026-12/12-patterns.md
   original: true
 references: []
 requires:
@@ -43,9 +43,12 @@ requires:
 relations:
 - relation: uses
   target: grp.crystal.rotations-and-one-reflection
-  reason: Eight of the seventeen groups, in seven of the twelve rows, are proved there.
+  reason: Eight of the seventeen groups, in seven of the twelve rows, are described and proved there.
+- relation: uses
+  target: grp.crystal.rotations-and-mirrors
+  reason: The other nine groups, in the last five rows, are described and proved there.
 parts:
 - id: the-lattices
   title: The lattices
-- id: what-is-proved-in-this-library
-  title: What is proved in this library
+- id: where-the-groups-are-described
+  title: Where the groups are described

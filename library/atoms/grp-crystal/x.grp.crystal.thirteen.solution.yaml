@@ -1,0 +1,47 @@
+id: x.grp.crystal.thirteen.solution
+kind: solution
+cluster: grp-crystal
+status: draft
+title: Those in which one point shows every linear part
+gist: The classes correspond to the plane groups in which the stabiliser of some point is as large as the point group.
+body: |-
+  *The answer*
+
+  There are $13$ classes.
+
+  *From matrices to patterns*
+
+  Let $G$ be a finite subgroup of $GL_2(\mathbb Z)$. It preserves the scalar product $\langle x,y\rangle=\sum_{g\in G}(gx)\cdot(gy)$ on $\mathbb R^2$. In coordinates for an orthonormal basis of this scalar product $\Gamma_G$ is a group of motions. Its translations are those by a lattice, and there are finitely many linear parts. So it is a crystallographic group with a point group that corresponds to $G$, and the stabiliser of $0$ in it is mapped isomorphically onto the point group.
+
+  Conversely, let $\Gamma$ be a plane crystallographic group with the lattice $L$ in which the stabiliser of some point $z$ is mapped onto the point group $P$. We take $z$ as the origin and a basis of $L$ as the basis of the plane. Then $\Gamma$ becomes $\Gamma_G$, where $G$ is the group of the matrices of $P$.
+
+  *Isomorphic patterns and conjugate matrices*
+
+  If $H=UGU^{-1}$, then $x\mapsto Ux$ carries $\Gamma_G$ to $\Gamma_H$, so these groups are isomorphic. Suppose conversely that $\varphi:\Gamma_G\to\Gamma_H$ is an isomorphism. By [[grp.crystal.affine]] it has the form $\gamma\mapsto\alpha\gamma\alpha^{-1}$ with $\alpha(x)=U(x+s)$. It carries the translations by $\mathbb Z^2$ to themselves, so $U\mathbb Z^2=\mathbb Z^2$ and $U\in GL_2(\mathbb Z)$. The linear parts are carried from $g$ to $UgU^{-1}$, so $H=UGU^{-1}$.
+
+  So we have to count the groups among the seventeen in which the stabiliser of some point is mapped onto $P$.
+
+  *The count*
+
+  For p1 every point will do. For p2, p3, p4, p6 it is a centre of the largest order. For pm and cm it is a point on a mirror. If $P$ has $2m$ elements, among them $m\ge2$ rotations, we need a point that is a centre of order $m$ and lies on a mirror, so a corner of order $m$. By the table in [[grp.crystal.folding]] there are such corners in pmm, cmm, p3m1, p31m, p4m and p6m. In pmg and pgg there is no corner, and in p4g the corners have only the order $2$. In pg no element with a reflection as linear part fixes a point. So four of the seventeen groups drop out, pg, pmg, pgg and p4g, and $17-4=13$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+solves: x.grp.crystal.thirteen
+requires:
+- atom: grp.crystal.affine
+  capability: apply
+  reason: An isomorphism is a change of coordinates, and its linear part preserves the integer vectors.
+- atom: grp.crystal.folding
+  capability: apply
+  reason: The table shows the orders of the corners.
+parts:
+- id: answer
+  title: The answer
+- id: patterns
+  title: From matrices to patterns
+- id: conjugate
+  title: Isomorphic patterns and conjugate matrices
+- id: count
+  title: The count

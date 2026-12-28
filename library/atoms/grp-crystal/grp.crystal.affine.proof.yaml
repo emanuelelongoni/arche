@@ -1,0 +1,90 @@
+id: grp.crystal.affine.proof
+kind: proof
+cluster: grp-crystal
+status: draft
+title: Fit the lattices, then move the origin to a mean
+gist: The isomorphism is linear on the lattice, and what is left of it on the other elements is removed by averaging
+  over the point group.
+body: |-
+  *The idea*
+
+  On the translations the isomorphism is the restriction of a linear map $F$. We undo $F$. Then both groups have the same lattice and the same linear parts, and only the translation parts may still differ. A shift of the origin by a mean value over the point group makes these equal too.
+
+  *The argument*
+
+  Let $L,L'$ be the lattices and $P,P'$ the point groups of $\Gamma$ and $\Gamma'$. We write $\tau_b$ for the translation by $b$.
+
+  *Step 1.* There is an invertible matrix $F$ with $\varphi(\tau_b)=\tau_{Fb}$ for all $b\in L$. By [[grp.crystal.bieberbach]] we have $\varphi(\{\tau_b:b\in L\})=\{\tau_b:b\in L'\}$, and $L$ and $L'$ are lattices in $\mathbb R^n$. So $\varphi$ gives an isomorphism of groups $L\to L'$. It carries a basis of $L$ to a basis of $L'$. Both are bases of $\mathbb R^n$, so there is exactly one linear map $F$ of $\mathbb R^n$ with these values on the basis, and it is invertible.
+
+  *Step 2.* If $\gamma=(A,a)\in\Gamma$ and $\varphi(\gamma)=(A',a')$, then $F^{-1}A'F=A$. We have $\gamma\tau_b\gamma^{-1}=\tau_{Ab}$ for $b\in L$. We apply $\varphi$ and get $\tau_{A'Fb}=\tau_{FAb}$. So $A'Fb=FAb$ for all $b\in L$. As $L$ contains a basis of $\mathbb R^n$, it follows that $A'F=FA$.
+
+  *Step 3.* There is a map $t:P\to\mathbb R^n$ with $F^{-1}\varphi(A,a)F=(A,\,a+t(A))$ for all $(A,a)\in\Gamma$, and $t(AB)=t(A)+A\,t(B)$ for $A,B\in P$. By the second step the map $\psi(\gamma)=F^{-1}\varphi(\gamma)F$ sends $\gamma=(A,a)$ to $(A,F^{-1}a')$. Put $t(\gamma)=F^{-1}a'-a$. As $\psi$ is a homomorphism, we find for $\gamma=(A,a)$ and $\delta=(B,b)$
+  $$\bigl(AB,\ a+Ab+t(\gamma\delta)\bigr)=\psi(\gamma\delta)=\psi(\gamma)\psi(\delta)=\bigl(AB,\ a+t(\gamma)+Ab+A\,t(\delta)\bigr),$$
+  so $t(\gamma\delta)=t(\gamma)+A\,t(\delta)$. For a translation $\tau_b\in\Gamma$ the first step gives $t(\tau_b)=0$. Hence $t(\tau_b\gamma)=t(\gamma)$. Two elements of $\Gamma$ with the same linear part differ by a translation $\tau_b\in\Gamma$ on the left. So $t(\gamma)$ depends only on $A$.
+
+  *Step 4.* With $s=\frac1{|P|}\sum_{B\in P}t(B)$ we have $t(A)=s-As$ for all $A\in P$. The group $P$ is finite by [[grp.crystal.bieberbach]]. We add the equations $t(AB)=t(A)+A\,t(B)$ over all $B\in P$. With $B$ also $AB$ runs through $P$. So the sum on the left is $|P|\,s$, and we get $|P|\,s=|P|\,t(A)+|P|\,As$.
+
+  *Step 5.* The map $\alpha(x)=F(x+s)$ has the property we want. For $(A,a)\in\Gamma$ we have
+  $$\tau_s(A,a)\tau_s^{-1}=(A,\ a+s-As)=(A,\ a+t(A))=F^{-1}\varphi(A,a)F.$$
+  Since $\alpha=F\tau_s$, this means $\alpha(A,a)\alpha^{-1}=\varphi(A,a)$. Conversely, if $\Gamma'=\alpha\Gamma\alpha^{-1}$, then $\gamma\mapsto\alpha\gamma\alpha^{-1}$ is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+proves: grp.crystal.affine
+requires:
+- atom: grp.crystal.bieberbach
+  capability: apply
+  reason: Isomorphisms carry lattice to lattice, and the point group is finite.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The isomorphism is linear on the lattice
+  output: There is an invertible matrix $F$ with $\varphi(\tau_b)=\tau_{Fb}$ for all $b\in L$.
+- id: s2
+  title: The linear parts correspond
+  output: If $\gamma=(A,a)\in\Gamma$ and $\varphi(\gamma)=(A',a')$, then $F^{-1}A'F=A$.
+  after:
+  - s1
+- id: s3
+  title: What is left depends on the linear part
+  output: There is a map $t:P\to\mathbb R^n$ with $F^{-1}\varphi(A,a)F=(A,\,a+t(A))$ for all $(A,a)\in\Gamma$, and $t(AB)=t(A)+A\,t(B)$
+    for $A,B\in P$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The mean value
+  output: With $s=\frac1{|P|}\sum_{B\in P}t(B)$ we have $t(A)=s-As$ for all $A\in P$.
+  after:
+  - s3
+- id: s5
+  title: The change of coordinates
+  output: The map $\alpha(x)=F(x+s)$ satisfies $\varphi(\gamma)=\alpha\gamma\alpha^{-1}$ for all $\gamma\in\Gamma$.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: both groups are crystallographic
+  used_in:
+  - s1
+  - s4
+- hypothesis: the dimensions agree
+  used_in:
+  - s1
+- hypothesis: the map is an isomorphism
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.average-over-the-group
+  citation: The translation parts that do not fit are given by a function on the finite point group. Its mean value is
+    the vector by which the origin has to move.
+  distance: 1
+  span:
+  - s4

@@ -1,0 +1,77 @@
+id: grp.crystal.finite-matrix-groups.proof
+kind: proof
+cluster: grp-crystal
+status: draft
+title: A basis of bounded length
+gist: In a round lattice there is a basis of bounded length and bounded volume, and in this basis the matrices of the
+  group have bounded entries.
+body: |-
+  *The idea*
+
+  A matrix of the group is large only if the basis is bad. We measure the integer vectors with a length that the group preserves and for which the shortest vectors span the space. Then there is a basis that is not long and whose box is not too flat. The group maps it to vectors that are not long either, so the matrices in this basis have small entries. There are only finitely many matrices with small integer entries.
+
+  *The argument*
+
+  Let $G$ be a finite subgroup of $GL_n(\mathbb Z)$, and let $q$ be the squared length of a scalar product as in [[grp.crystal.round-lattice]]. We write $\|x\|=\sqrt{q(x)}$.
+
+  *Step 1.* $\mathbb Z^n$ has a basis $w_1,\ldots,w_n$ with $\|w_j\|\le n$. There are vectors $v_1,\ldots,v_n\in\mathbb Z^n$ that form a basis of $\mathbb R^n$ and have $\|v_j\|=1$. Let $L_j$ be the group of the integer vectors in the span of $v_1,\ldots,v_j$, and $L_0=0$. Let $C_j$ be the set of the coefficients of $v_j$ in the vectors of $L_j$. It is a subgroup of $\mathbb R$ that contains $1$. If $c\in C_j$ with $0<c\le1$, there is a vector in $L_j$ with the coefficient $c$ of $v_j$ whose other coefficients lie in $[0,1)$, because we may subtract integer multiples of $v_1,\ldots,v_{j-1}$. There are only finitely many integer vectors of this form, since they form a bounded set. So $C_j$ has a smallest positive element $c_j\le1$, and $C_j=\mathbb Zc_j$. Let $w_j\in L_j$ be a vector with the coefficient $c_j$ of $v_j$ and the other coefficients in $[0,1)$. Then $\|w_j\|\le j\le n$.
+
+  We see by induction that $w_1,\ldots,w_j$ is a basis of $L_j$. If $x\in L_j$ has the coefficient $kc_j$ of $v_j$, then $x-kw_j\in L_{j-1}$. And $w_j$ is not in the span of $L_{j-1}$. For $j=n$ we have $L_n=\mathbb Z^n$.
+
+  *Step 2.* Choose an orthonormal basis for the scalar product and let $T$ be the matrix that sends $x$ to its coordinates in this basis, so $\|x\|=|Tx|$. Then $\Delta=|\det(Tw_1,\ldots,Tw_n)|\ge n^{-n/2}$. The vectors $Tw_j$ are a basis of the lattice $T\mathbb Z^n$, whose covolume is $\Delta$. The cube of the points with coordinates of absolute value at most $\Delta^{1/n}$ is compact and convex, and its volume is $2^n\Delta$. By [[geo.lattice.minkowski-compact]] it contains a vector $Tx$ with $x\in\mathbb Z^n$ and $x\ne0$. Its length is at least $1$ and at most $\sqrt n\,\Delta^{1/n}$. So $\Delta\ge n^{-n/2}$.
+
+  *Step 3.* If $g\in G$ and $gw_j=\sum_ik_{ij}w_i$, then $|k_{ij}|\le n!\,n^{3n/2}$. By Cramer's rule $k_{ij}$ is the quotient of two determinants. In the denominator are the columns $Tw_1,\ldots,Tw_n$, and in the numerator the column $Tw_i$ is replaced by $Tgw_j$. All these columns have at most the length $n$, because $\|gw_j\|=\|w_j\|$. So their entries have at most the absolute value $n$, and a determinant of such columns has at most the absolute value $n!\,n^n$. The denominator has at least the absolute value $n^{-n/2}$ by the second step.
+
+  *Step 4.* The theorem holds. Let $U$ be the matrix with the columns $w_1,\ldots,w_n$. By the first step $U\in GL_n(\mathbb Z)$. The matrix $U^{-1}gU$ has the entries $k_{ij}$. So $U^{-1}GU$ is a set of integer matrices with entries of absolute value at most $n!\,n^{3n/2}$. There are finitely many such matrices, so there are finitely many sets of them. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+proves: grp.crystal.finite-matrix-groups
+requires:
+- atom: grp.crystal.round-lattice
+  capability: apply
+  reason: Measure the integer vectors so that the group preserves lengths and the shortest vectors span the space.
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: A lattice without short vectors has no small covolume.
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: The covolume can be computed from any basis, and bases differ by integer matrices with an integer inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A basis that is not long
+  output: $\mathbb Z^n$ has a basis $w_1,\ldots,w_n$ with $\|w_j\|\le n$.
+- id: s2
+  title: A box that is not flat
+  output: The covolume satisfies $\Delta=|\det(Tw_1,\ldots,Tw_n)|\ge n^{-n/2}$.
+  after:
+  - s1
+- id: s3
+  title: Small entries
+  output: If $g\in G$ and $gw_j=\sum_ik_{ij}w_i$, then $|k_{ij}|\le n!\,n^{3n/2}$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Only finitely many
+  output: Every finite subgroup is conjugate in $GL_n(\mathbb Z)$ to one of finitely many.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: the group is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: It enters through the length that the group preserves.
+- hypothesis: the matrices have integer entries and integer inverses
+  used_in:
+  - s1
+  - s4

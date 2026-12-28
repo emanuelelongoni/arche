@@ -1,0 +1,29 @@
+id: grp.crystal.affine
+kind: statement
+cluster: grp-crystal
+status: draft
+title: Bieberbach's second theorem
+gist: An isomorphism between two crystallographic groups of the same dimension is always a change of coordinates.
+body: |-
+  Let $\Gamma$ and $\Gamma'$ be crystallographic groups of dimension $n$, and let $\varphi:\Gamma\to\Gamma'$ be an isomorphism of groups. Then there are an invertible real matrix $F$ and a vector $s\in\mathbb R^n$ such that the map $\alpha(x)=F(x+s)$ of $\mathbb R^n$ satisfies
+  $$\varphi(\gamma)=\alpha\gamma\alpha^{-1}\quad\text{for all }\gamma\in\Gamma.\qquad\text{(Bieberbach)}$$
+
+  So the groups $\Gamma$ and $\Gamma'$ are isomorphic if and only if $\Gamma'=\alpha\Gamma\alpha^{-1}$ for some map $\alpha(x)=Fx+c$ with an invertible matrix $F$ and a vector $c$.
+
+  *Why a motion is not enough*
+
+  The translations by $\mathbb Z^2$ and the translations by the vectors $(k,4l)$ with $k,l\in\mathbb Z$ are isomorphic groups. In the first group the shortest translations in two independent directions have the same length, in the second they do not. So no motion, not even one combined with a change of scale, carries one group to the other. The map $(x,y)\mapsto(x,4y)$ does.
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+requires:
+- atom: grp.crystal.group
+  capability: read
+  reason: Know crystallographic groups, their translations and their linear parts.
+- atom: grp.crystal.bieberbach
+  capability: read
+  reason: Know that the translations form a lattice.
+parts:
+- id: why-a-motion-is-not-enough
+  title: Why a motion is not enough

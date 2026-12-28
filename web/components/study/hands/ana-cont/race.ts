@@ -36,7 +36,7 @@ export function pieces(r: Race): Piece[] {
   });
 }
 const same = (a: number, b: number) => Math.abs(a - b) < 1e-7;
-/** The first place where a kilometre begins that takes exactly v, or null. */
+/** A place where a kilometre begins that takes exactly v, or null if there is none. */
 export function find(r: Race, v: number): number | null {
   for (const { x0, x1, v0, v1 } of pieces(r)) {
     if (same(kilometre(r, x0), v)) return x0;

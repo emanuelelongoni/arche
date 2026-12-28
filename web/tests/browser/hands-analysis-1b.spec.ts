@@ -17,7 +17,7 @@ test("a kilometre nobody ran: the reader's run is met again with a rest", async 
   await run.getByRole("button", { name: "faster and faster" }).click();
   await expect(run).toContainText("One of them is the average at once.");
   await expect(rest).toContainText("average");
-  await pull(rest, "Length of the rest, in seconds", "ArrowLeft", 6);
+  await pull(rest, "Length of the rest, in seconds", "ArrowLeft", 2);
   await expect(rest).toContainText("The kilometre that begins at 1.00 takes exactly the average time.");
 });
 

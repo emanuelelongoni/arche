@@ -36,6 +36,8 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
   const values = all.flatMap((p) => [p.v0, p.v1]).concat(mean, leaps.map((j) => j.v));
   const [lo, hi] = [Math.min(...values) - 8, Math.max(...values) + 8];
   const Y = (v: number) => LOW + 130 - ((v - lo) / (hi - lo)) * 110;
+  /** The marks at a jump never touch each other: together they are at most as high as the jump. */
+  const mark = Math.min(6.5, ...leaps.map((j) => Math.abs(Y(j.v) - Y(j.after)) / 2));
   const whole = Array.from({ length: Math.floor(km) }, (_, i) => kilometre(r, i));
   const put = (i: number, s: number) => own.set({ pace: pace.map((p, j) => (j === i ? clamp(Math.round(s / 2) * 2, 90, 240) : p)) });
   const slide = (to: number) => setX(clamp(Math.round(to * 20) / 20, 0, km - 1));
@@ -45,7 +47,7 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
       <p>
         {resting ? (
           <>
-            Your run once more, over three kilometres, now with a rest of <Scrub value={secs} min={0} max={120} step={10} px={8} label="Length of the rest, in seconds" on={(s) => own.set({ secs: s })} /> seconds at the lamp post at{" "}
+            Your run once more, over three kilometres, now with a rest of <Scrub value={secs} min={0} max={120} step={30} px={24} label="Length of the rest, in seconds" on={(s) => own.set({ secs: s })} /> seconds at the lamp post at{" "}
             <Scrub value={at} min={1} max={5} px={26} label="Place of the lamp post" show={(h) => dec(h / 2, 1)} on={(h) => own.set({ at: h })} /> kilometres.
           </>
         ) : (
@@ -64,7 +66,7 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         {r.pace.map((p, i) => (
           <g key={i}>
             <rect className="halfkm" x={X(i / 2) + 5} y={BASE - (p - 60) * SCALE} width={STEP - 10} height={(p - 60) * SCALE} />
-            <text x={X(i / 2) + STEP / 2} y={BASE - 12} className="over-bar">
+            <text x={X(i / 2) + STEP / 2} y={BASE - ((p - 60) * SCALE < 36 ? (p - 60) * SCALE + 18 : 12)} className="over-bar">
               {clock(p)}
             </text>
           </g>
@@ -86,8 +88,8 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         ))}
         {leaps.map((j) => (
           <g key={j.x}>
-            <circle className="missing" cx={X(j.x)} cy={Y(j.after)} r={5.5} />
-            <circle className="taken" cx={X(j.x)} cy={Y(j.v)} r={5.5} />
+            <circle className="missing" cx={X(j.x)} cy={Y(j.after)} r={mark * 0.85} style={{ strokeWidth: mark * 0.3 }} />
+            <circle className="taken" cx={X(j.x)} cy={Y(j.v)} r={mark} />
           </g>
         ))}
         {hit !== null && <circle className="found" cx={X(hit)} cy={Y(mean)} r={8} />}

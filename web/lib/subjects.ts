@@ -51,7 +51,7 @@ export function subjects(): Subject[] {
 
 let home: Map<string, Subject> | undefined;
 /** The subject a cluster belongs to. */
-export function subjectOf(cluster: string): Subject {
+export function subjectOfFamily(cluster: string): Subject {
   home ??= new Map(subjects().flatMap((s) => s.families.map((f) => [f.name, s])));
   return home.get(cluster)!;
 }

@@ -28,14 +28,14 @@ lemma finite (x : ℝ) : Integrable (K ε t S x) := by
   refine Integrable.mono' (((h.comp_sub_left (x-t)).mul_const (exp ((t-2*x)/(4*ε)))).add
     ((h.comp_sub_left x).mul_const (exp (M/(2*ε))))) (cont hS x).aestronglyMeasurable ?_
   filter_upwards with y
-  simp only [K, Real.norm_eq_abs, abs_of_pos (mul_pos (exp_pos _) (exp_pos _))]
+  simp only [Pi.add_apply, K, Real.norm_eq_abs, abs_of_pos (mul_pos (exp_pos _) (exp_pos _))]
   rcases le_total y 0 with hy | hy
   · apply le_add_of_le_of_nonneg _ (by positivity)
     rw [hS.2.1 y hy, ← exp_add, ← exp_add]
     apply le_of_eq
     congr 1
     field_simp
-    <;> ring
+    ring
   · apply le_add_of_nonneg_of_le (by positivity)
     have hsy : -S y ≤ M := by
       apply (neg_le_abs _).trans
@@ -49,8 +49,8 @@ lemma finite (x : ℝ) : Integrable (K ε t S x) := by
 
 include he ht hS in
 lemma pos (x : ℝ) : 0 < φ ε t S x :=
-  integral_pos_of_integrable_nonneg_nonzero (x := 0) (cont hS x) (finite he ht hS x)
-    (fun y => (mul_pos (exp_pos _) (exp_pos _)).le) (mul_pos (exp_pos _) (exp_pos _)).ne'
+  integral_pos_of_integrable_nonneg_ne_zero (x := 0) (cont hS x) (finite he ht hS x)
+    (fun _ => (mul_pos (exp_pos _) (exp_pos _)).le) (mul_pos (exp_pos _) (exp_pos _)).ne'
 
 def μ (ε t : ℝ) (S : ℝ → ℝ) (k : ℝ) : Measure ℝ :=
   volume.withDensity (fun y => ENNReal.ofReal (k * K ε t S 0 y))
@@ -75,5 +75,63 @@ lemma transform {k : ℝ} (hk : 0 < k) (s : ℝ) :
     rw [← exp_add, ← exp_add]
     congr 1
     field_simp
-    <;> ring
+    ring
   linear_combination k * exp (-S y / (2*ε)) * heq
+
+lemma unique {m n : Measure ℝ} [IsFiniteMeasure m] [IsFiniteMeasure n]
+    (hm : ∀ s, 0 < mgf id m s) (h : mgf id m = mgf id n) : m = n := by
+  have hall : integrableExpSet id m = univ := by
+    apply eq_univ_of_forall
+    intro s
+    by_contra hn
+    exact (hm s).ne' (mgf_undef hn)
+  have hmn : m = 0 ↔ n = 0 := by
+    have h₀ := hm 0
+    have h₁ := h₀
+    rw [h] at h₁
+    constructor
+    · intro e
+      simp [e, mgf] at h₀
+    · intro e
+      simp [e, mgf] at h₁
+  apply Measure.ext_of_complexMGF_id_eq
+  funext z
+  exact eqOn_complexMGF_of_mgf' h hmn (show z.re ∈ interior (integrableExpSet id m) by
+    simp [hall])
+
+include he ht in
+theorem certificate {S₁ S₂ : ℝ → ℝ} (h₁ : Profile S₁) (h₂ : Profile S₂)
+    (hne : S₁ ≠ S₂) : ¬ ∃ k : ℝ, ∀ x, φ ε t S₁ x / φ ε t S₂ x = k := by
+  rintro ⟨k,hk⟩
+  have hk' : 0 < k := (hk 0) ▸ div_pos (pos he ht h₁ 0) (pos he ht h₂ 0)
+  let := mass he ht h₁ 1
+  let := mass he ht h₂ k
+  have hm : μ ε t S₁ 1 = μ ε t S₂ k := by
+    apply unique
+    · intro s
+      rw [transform he ht h₁ one_pos]
+      exact mul_pos (mul_pos one_pos (exp_pos _)) (pos he ht h₁ _)
+    · funext s
+      rw [transform he ht h₁ one_pos, transform he ht h₂ hk',
+        (div_eq_iff (pos he ht h₂ _).ne').mp (hk _)]
+      ring
+  have h₁c := cont (ε := ε) (t := t) h₁ 0
+  have h₂c := cont (ε := ε) (t := t) h₂ 0
+  unfold μ at hm
+  rw [withDensity_eq_iff_of_sigmaFinite (by fun_prop) (by fun_prop),
+    Continuous.ae_eq_iff_eq volume (by apply ENNReal.continuous_ofReal.comp; fun_prop) (by apply ENNReal.continuous_ofReal.comp; fun_prop)] at hm
+  have hh (y : ℝ) : K ε t S₁ 0 y = k * K ε t S₂ 0 y := by
+    have hy := congrArg ENNReal.toReal (congrFun hm y)
+    simpa only [one_mul, ENNReal.toReal_ofReal (show 0 ≤ K ε t S₁ 0 y by unfold K; positivity),
+      ENNReal.toReal_ofReal (show 0 ≤ k * K ε t S₂ 0 y by unfold K; positivity)] using hy
+  have heq : 1 = k := by
+    simpa [K, h₁.2.1 0 le_rfl, h₂.2.1 0 le_rfl] using hh 0
+  apply hne
+  funext y
+  specialize hh y
+  rw [← heq, one_mul, K, K, mul_right_inj' (exp_pos _).ne', exp_eq_exp,
+    div_left_inj₀ (by positivity : 2*ε ≠ 0), neg_inj] at hh
+  exact hh
+
+end
+end Arche.Lessons.Astra.ClaimsHeatWave1.Never

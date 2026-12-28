@@ -184,10 +184,10 @@ lemma chord (ht : t ∈ Ioo 0 T) : E u t ≤ E u 0 ^ (1-t/T) * E u T ^ (t/T) := 
 
 theorem certificate (r : Rod u T) :
     (∀ t ∈ Ioo 0 T, E u t ≤ E u 0 ^ (1-t/T) * E u T ^ (t/T)) ∧
-    (∀ s ∈ Ioo 0 T, E u s = 0 → ∀ t ∈ Icc 0 T, E u t = 0) := by
+    (∀ s ∈ Ioc 0 T, E u s = 0 → ∀ t ∈ Icc 0 T, E u t = 0) := by
   refine ⟨fun _ ht => chord r ht,?_⟩
   intro s hs hz
-  have hT := hs.1.trans hs.2
+  have hT := hs.1.trans_le hs.2
   have anti : AntitoneOn (E u) (Icc 0 T) := by
     refine antitoneOn_of_deriv_nonpos (convex_Icc _ _) (cont r.co) ?_ ?_ <;> rw [interior_Icc]
     · exact fun _ h => (d1 r h).differentiableAt.differentiableWithinAt
@@ -195,7 +195,7 @@ theorem certificate (r : Rod u T) :
       rw [(d1 r ht).deriv]
       exact mul_nonpos_of_nonpos_of_nonneg (by norm_num) (posE _ _)
   have he : E u T = 0 := le_antisymm
-    ((anti (Ioo_subset_Icc_self hs) (right_mem_Icc.mpr hT.le) hs.2.le).trans hz.le) (posE _ _)
+    ((anti (Ioc_subset_Icc_self hs) (right_mem_Icc.mpr hT.le) hs.2).trans hz.le) (posE _ _)
   have hzero : EqOn (E u) (fun _ => 0) (Ioo 0 T) := by
     intro t ht
     have h := chord r ht

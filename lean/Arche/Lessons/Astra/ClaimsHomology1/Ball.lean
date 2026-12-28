@@ -158,5 +158,83 @@ theorem ball {a : ℝ} (ha : 0 < a) (ha' : a < 1) (s : Sign) :
     continuous_invFun := by have := cont_flip s; fun_prop }
   exact ⟨e.trans (f.subtype fun u => (shift ha ha' s u).symm)⟩
 
+
+open Filter Topology
+
+private theorem unit (g : X → ℝ) (hc : Continuous g) (hz : g 0 = 0)
+    (hp : ∀ x, x ≠ 0 → 0 < g x)
+    (hl : ∀ (t : ℝ), 0 ≤ t → ∀ x, g (t • x) = t * g x) :
+    Nonempty (↥(sphere (0:X) 1) ≃ₜ ↥(frontier {x : X | g x ≤ 1})) := by
+  have eq : frontier {x : X | g x ≤ 1} = {x : X | g x = 1} := by
+    ext x
+    rw [frontier,(isClosed_le hc (continuous_const (y := (1:ℝ)))).closure_eq]
+    constructor
+    · rintro ⟨h,h'⟩
+      exact le_antisymm h (le_of_not_gt (fun hl' =>
+        h' (interior_maximal (show {y | g y < 1} ⊆ {y | g y ≤ 1} from fun y hy => (show g y < 1 from hy).le)
+          (isOpen_lt hc continuous_const) hl')))
+    · intro he
+      change g x = 1 at he
+      refine ⟨he.le,fun h => ?_⟩
+      have hsm : Continuous (fun t : ℝ => t • x) := by fun_prop
+      have hev : ∀ᶠ t : ℝ in 𝓝 1, t • x ∈ {y | g y ≤ 1} :=
+        hsm.continuousAt.eventually (mem_interior_iff_mem_nhds.mp (by simpa using h))
+      obtain ⟨t,ht,htx⟩ := hev.exists_gt
+      change g (t • x) ≤ 1 at htx
+      rw [hl _ (by linarith),he,mul_one] at htx
+      exact ht.not_ge htx
+  rw [eq]
+  have px (x : ↥(sphere (0:X) 1)) : ‖x.val‖ = 1 :=
+    by simpa only [mem_sphere,dist_zero_right] using x.property
+  have pg (x : ↥(sphere (0:X) 1)) : 0 < g x := hp x (by
+    intro he; simpa [he] using px x)
+  have py (y : {x : X // g x = 1}) : 0 < ‖y.val‖ := norm_pos_iff.mpr (by
+    intro he; have hy : g y = 1 := y.property; simp [he,hz] at hy)
+  refine ⟨{
+    toFun := fun x => ⟨(g x)⁻¹ • x.val,by
+      change g _ = 1
+      rw [hl _ (inv_pos.mpr (pg x)).le,inv_mul_cancel₀ (pg x).ne']⟩
+    invFun := fun y => ⟨‖y.val‖⁻¹ • y.val,by
+      rw [mem_sphere,dist_zero_right,norm_smul,Real.norm_of_nonneg (inv_pos.mpr (py y)).le,
+        inv_mul_cancel₀ (py y).ne']⟩
+    left_inv := by
+      intro x
+      apply Subtype.ext
+      change ‖(g x)⁻¹ • x.val‖⁻¹ • ((g x)⁻¹ • x.val) = x.val
+      rw [norm_smul,Real.norm_of_nonneg (inv_pos.mpr (pg x)).le,px x,mul_one,inv_inv,
+        smul_inv_smul₀ (pg x).ne']
+    right_inv := by
+      intro y
+      apply Subtype.ext
+      change (g (‖y.val‖⁻¹ • y.val))⁻¹ • (‖y.val‖⁻¹ • y.val) = y.val
+      rw [hl _ (inv_pos.mpr (py y)).le,show g y = 1 from y.property,mul_one,inv_inv,
+        smul_inv_smul₀ (py y).ne']
+    continuous_toFun := by
+      apply Continuous.subtype_mk
+      exact ((Continuous.inv₀ (hc.comp continuous_subtypeVal)
+        (fun x => (pg x).ne')).smul continuous_subtypeVal)
+    continuous_invFun := by
+      apply Continuous.subtype_mk
+      exact ((Continuous.inv₀ continuous_subtypeVal.norm
+        (fun y => (py y).ne')).smul continuous_subtypeVal) }⟩
+
+theorem sphereBoundary {a : ℝ} (ha : 0 < a) (ha' : a < 1) (s : Sign) :
+    Nonempty (↥(sphere (0:X) 1) ≃ₜ ↥(frontier (block a s))) := by
+  let c := (1+a)/2
+  let r := (1-a)/2
+  obtain ⟨e⟩ := unit (gauge r c) (by unfold gauge; fun_prop) (by simp [gauge])
+    (pos _ _ (by unfold r; linarith) (by unfold c; linarith)) (scale r c)
+  let f : X ≃ₜ X := {
+    toFun := fun u => flip s (fun i => c + u i)
+    invFun := fun x i => flip s x i - c
+    left_inv := by intro u; simp [flip_flip]
+    right_inv := by intro x; simp [flip_flip]
+    continuous_toFun := (cont_flip s).comp (by fun_prop)
+    continuous_invFun := by have := cont_flip s; fun_prop }
+  have eq : f ⁻¹' block a s = {u | gauge r c u ≤ 1} := Set.ext fun u => shift ha ha' s u
+  have eq' := f.preimage_frontier (block a s)
+  rw [eq] at eq'
+  exact ⟨e.trans (f.subtype fun u => (Set.ext_iff.mp eq' u).symm)⟩
+
 end
 end Arche.Lessons.Astra.ClaimsHomology1.Ball

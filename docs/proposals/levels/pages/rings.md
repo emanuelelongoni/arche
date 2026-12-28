@@ -1427,7 +1427,7 @@ Much of it survives over principal ideal domains, such as the integers and the p
    - *Afterwards the reader can* say what is determined by the module, the list and not the parts
    - *Needs* [Does a subspace still have a basis?](#pid-modules): The kernel of a linear function on a free module has a basis.
    - *Needs* [How far does elimination get if it may not divide?](#pid-modules): The same theorem for matrices, and the uniqueness by minors.
-   - *Needs* [Can one go on for ever naming elements that are missing?](#noetherian): In a Noetherian ring every nonempty set of ideals has a member that lies in no larger one of the set.
+   - *Helped by* [Can one go on for ever naming elements that are missing?](#noetherian): In a Noetherian ring every nonempty set of ideals has a member that lies in no larger one of the set.
    - *Helped by* [Why is every finite abelian group a product of cyclic groups?](groups.md#fg-abelian): The theorem for finite commutative groups, by an element of the largest order.
    - *Leads to* [When do two matrices describe the same operator?](#pid-modules): The theorem holds for the polynomials as well. What does it say there?
    - *Leads to* [From which modules can every map be lifted?](algebra.md#exact): Over a field every subspace has a complement. Which submodules have one?

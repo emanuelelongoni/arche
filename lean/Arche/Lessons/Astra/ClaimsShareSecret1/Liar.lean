@@ -57,7 +57,7 @@ theorem liar :
     uniqueFit places reports answer ∧ (errors places reports answer).image places = {3} ∧
     answer.eval 3 = 0 ∧ answer.eval 0 = 4 := by
   refine ⟨fun _ _ _ => recovery, ?_, ?_, ?_, ?_⟩
-  · haveI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  · have : Fact (Nat.Prime 11) := ⟨by decide⟩
     apply recovery
     · intro i j
       fin_cases i <;> fin_cases j <;> decide

@@ -23,12 +23,12 @@ def seen (i : Person) (c : Coins) : Bool × Bool :=
 
 /-- None means the employer paid. A payer among the three reverses
 exactly their own announcement. -/
-def says (payer : Option Person) (c : Coins) (i : Person) : Bool :=
+def announce (payer : Option Person) (c : Coins) (i : Person) : Bool :=
   let pair := seen i c
   xor (xor pair.1 pair.2) (decide (payer = some i))
 
 def heard (payer : Option Person) (c : Coins) : Answers :=
-  (says payer c anna, says payer c ben, says payer c clara)
+  (announce payer c anna, announce payer c ben, announce payer c clara)
 
 def different (a : Answers) : ℕ := a.1.toNat + a.2.1.toNat + a.2.2.toNat
 
@@ -57,8 +57,8 @@ lemma same_view (i p q : Person) (hp : p ≠ i) (hq : q ≠ i) (hne : p ≠ q) (
   rcases c with ⟨a, b, d⟩
   cases i <;> cases p <;> cases q <;> first | contradiction | (cases a <;> cases b <;> cases d <;> decide)
 
-/-- An arbitrary event in the observer's view, under independent fair tosses. -/
 open Classical in
+/-- An arbitrary event in the observer’s view, under independent fair tosses. -/
 noncomputable def chance (i p : Person) (E : Set View) : ℝ :=
   (∑ c : Coins, if view i (some p) c ∈ E then (1 : ℝ) else 0) / 8
 

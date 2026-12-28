@@ -22,7 +22,7 @@ lemma rectangle {r : Rule A B M} {a a' : A} {b b' : B} {h t : List M}
   have step (h : List M) (m : Option M) (ha : nextWord r a b h = m)
       (hb : nextWord r a' b' h = m) : nextWord r a b' h = m := by
     unfold nextWord at *
-    cases r h <;> simp_all
+    cases e : r h <;> simp_all
   induction t generalizing h with
   | nil => exact step h none u v
   | cons m ms ih =>

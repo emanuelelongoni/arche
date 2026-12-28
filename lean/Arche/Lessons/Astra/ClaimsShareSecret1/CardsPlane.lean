@@ -24,7 +24,7 @@ lemma other_count : ∀ c x : Card, c ≠ x →
     (univ.filter fun i => c ∉ line i ∧ x ∈ line i).card = 2 := by decide
 
 lemma mem_onLine (p : Layout) (i x : Card) : x ∈ onLine p i ↔ p.symm x ∈ line i := by
-  simp [onLine, Equiv.eq_symm_apply]
+  simp [onLine]
 
 lemma size (p : Layout) (i : Card) : (onLine p i).card = 3 := by
   rw [onLine, card_map,line_size]
@@ -73,3 +73,79 @@ theorem two (p : Layout) (c x : Card) (h : c ≠ x) :
     · rintro ⟨i,⟨hc,hx⟩,rfl⟩
       exact ⟨⟨⟨i,rfl⟩,(mem_onLine _ _ _).not.mpr hc⟩,(mem_onLine _ _ _).mpr hx⟩
   rw [eq,card_image_of_injective _ (inj p),other_count _ _ (p.symm.injective.ne h)]
+
+lemma trans_line (p r : Layout) (i : Card) :
+    onLine (p.trans r) i = (onLine p i).map r.toEmbedding := by
+  rw [onLine,onLine,map_map]
+  rfl
+
+/-- Relabellings of the seven positions preserving the list of lines. -/
+def Sym (p : Layout) : Prop := ∀ i, ∃ j, onLine p i = line j
+
+lemma Sym.trans {p r : Layout} (hp : Sym p) (hr : Sym r) : Sym (p.trans r) := by
+  intro i
+  obtain ⟨j,hj⟩ := hp i
+  rw [trans_line,hj]
+  exact hr j
+
+lemma Sym.announce {p : Layout} (h : Sym p) (r : Layout) :
+    announcement (p.trans r) = announcement r := by
+  apply eq_of_subset_of_card_le _ (by rw [count,count])
+  intro s hs
+  obtain ⟨i,rfl⟩ := (announced _ _).mp hs
+  obtain ⟨j,hj⟩ := h i
+  exact (announced _ _).mpr ⟨j,by rw [trans_line,hj]; rfl⟩
+
+def shift (a : Card) : Layout where
+  toFun x := a + x
+  invFun x := x - a
+  left_inv := by revert a; decide
+  right_inv := by revert a; decide
+
+lemma shift_line : ∀ a i, onLine (shift a) i = line (a+i) := by decide
+
+lemma shift_sym (a) : Sym (shift a) := fun i => ⟨_,shift_line a i⟩
+lemma unshift_sym : ∀ a i : Card, ∃ j, onLine (shift a).symm i = line j := by
+  intro a i
+  refine ⟨i-a,?_⟩
+  have eq : a+(i-a) = i := by revert a i; decide
+  have h := shift_line a (i-a)
+  rw [eq] at h
+  rw [onLine, ← h,onLine,map_map]
+  ext x
+  simp
+
+private def flip₁ : Layout := (Equiv.swap 1 3).trans (Equiv.swap 4 5)
+private def flip₂ : Layout := (Equiv.swap 0 1).trans (Equiv.swap 4 6)
+private lemma aut₁ : Sym flip₁ := by unfold Sym; decide
+private lemma aut₂ : Sym flip₂ := by unfold Sym; decide
+
+/-- These six reorderings let Anna put her own cards down in any order. -/
+private lemma reorder (p : Layout) (h : onLine p 0 = line 0) :
+    ∃ a : Layout, Sym a ∧ ∀ x ∈ line 0, a x = p x := by
+  let D : List Layout := [Equiv.refl _,flip₁,flip₂,flip₁.trans flip₂,
+    flip₂.trans flip₁,(flip₁.trans flip₂).trans flip₁]
+  have perms : ∀ a ∈ D, Sym a := by
+    intro a ha
+    simp only [D,List.mem_cons,List.not_mem_nil,or_false] at ha
+    rcases ha with rfl|rfl|rfl|rfl|rfl|rfl
+    · exact fun i => ⟨i,by simp [onLine]⟩
+    · exact aut₁
+    · exact aut₂
+    · exact aut₁.trans aut₂
+    · exact aut₂.trans aut₁
+    · exact (aut₁.trans aut₂).trans aut₁
+  have cases₆ : ∀ x y z : Card, x ∈ line 0 → y ∈ line 0 → z ∈ line 0 →
+      x ≠ y → x ≠ z → y ≠ z →
+      ∃ a ∈ D, a 0 = x ∧ a 1 = y ∧ a 3 = z := by
+    unfold D
+    decide
+  have m (i) (hi : i ∈ line 0) : p i ∈ line 0 := by
+    rw [← h]
+    exact mem_map.mpr ⟨i,hi,rfl⟩
+  obtain ⟨a,ha,h₀,h₁,h₃⟩ := cases₆ (p 0) (p 1) (p 3) (m _ (by decide))
+    (m _ (by decide)) (m _ (by decide)) (p.injective.ne (by decide))
+    (p.injective.ne (by decide)) (p.injective.ne (by decide))
+  refine ⟨a,perms _ ha,fun x hx => ?_⟩
+  have : x = 0 ∨ x = 1 ∨ x = 3 := by simpa [line] using hx
+  rcases this with rfl|rfl|rfl <;> assumption

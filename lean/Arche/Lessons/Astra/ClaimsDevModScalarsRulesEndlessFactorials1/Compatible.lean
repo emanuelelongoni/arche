@@ -69,8 +69,7 @@ lemma digitsAt {T : Rule.{u}} {r : Digits} (h : Acts T r) (i j : ℕ) (d : ten i
 lemma chosen {B : Type u} [AddCommGroup B] (b : Good B) (x : B) :
     ten b.choose • x = 0 := by
   apply kill (n := Nat.card B) (by simp)
-  rw [b.choose_spec]
-  exact pow_dvd_pow _ (by omega)
+  exact dvd_trans (dvd_of_eq b.choose_spec) (pow_dvd_pow _ (Nat.le_succ _))
 
 lemma consistent {r : Digits} (hr : Fits r) {x : A} (i j : ℕ) (h : i ≤ j)
     (hi : ten i • x = 0) : (r j).val • x = (r i).val • x := by
@@ -107,3 +106,71 @@ theorem decimal :
     intro S hs
     funext B _ b x
     exact (hs.2 B b x _ (chosen b x)).trans (h B b x _ (chosen b x)).symm
+
+abbrev C := AddCircle (1:ℚ)
+abbrev Rem := ∀ n : ℕ+, ZMod n.val
+def Compatible (r : Rem) : Prop :=
+  ∀ n m : ℕ+, n.val ∣ m.val → ((r m).val : ZMod n.val) = r n
+
+def root (n : ℕ+) : ZMod n.val →+ C :=
+  ZMod.lift n.val ⟨AddMonoidHom.mk' (fun j ↦ ↑(j / n.val : ℚ)) (by simp [add_div]), by simp⟩
+
+lemma root_int (n : ℕ+) (j : ℤ) :
+    root n (j : ZMod n.val) = ↑(j / n.val : ℚ) := by simp [root]
+
+lemma root_val (n : ℕ+) (j : ZMod n.val) :
+    root n j = ↑(j.val / n.val : ℚ) := by simpa using root_int n j.val
+
+lemma root_inj (n : ℕ+) : Function.Injective (root n) := by
+  intro x y hxy
+  have : (0 : ℚ) < n.val := Nat.cast_pos.mpr n.property
+  rwa [root_val, root_val, AddCircle.coe_eq_coe_iff_of_mem_Ico,
+    div_left_inj₀ this.ne', Nat.cast_inj, (ZMod.val_injective _).eq_iff] at hxy <;>
+    exact ⟨by positivity, by simpa only [zero_add, div_lt_one this, Nat.cast_lt] using ZMod.val_lt _⟩
+
+lemma torsion (n : ℕ+) (x : C) : n.val • x = 0 ↔ ∃ j, root n j = x := by
+  constructor
+  · induction x using QuotientAddGroup.induction_on with
+    | _ y =>
+      change n.val • (y : C) = 0 → _
+      rw [← AddCircle.coe_nsmul, AddCircle.coe_eq_zero_iff]
+      rintro ⟨j, hj⟩
+      refine ⟨j, ?_⟩
+      rw [root_int]
+      rw [nsmul_eq_mul, zsmul_eq_mul, mul_one] at hj
+      rw [hj, mul_div_cancel_left₀ _ (by positivity)]
+  · rintro ⟨j,rfl⟩
+    rw [← map_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, map_zero]
+
+lemma covered (x : C) : ∃ n : ℕ+, n.val • x = 0 := by
+  induction x using QuotientAddGroup.induction_on with
+  | _ y =>
+    refine ⟨⟨y.den,y.den_pos⟩, (torsion _ _).mpr ⟨y.num, ?_⟩⟩
+    rw [root_int]
+    change (↑((y.num:ℚ)/y.den) : C) = (y : C)
+    rw [Rat.num_div_den]
+
+def Formula (h : C →+ C) (r : Rem) : Prop :=
+  ∀ (n : ℕ+) (k : ℤ), h ↑((k : ℚ)/n.val) = ↑(((r n).val : ℚ)*k/n.val)
+
+lemma criterion {h : C →+ C} {r : Rem} : Formula h r ↔
+    ∀ (n : ℕ+) (x : C), n.val • x = 0 → h x = (r n).val • x := by
+  have e (n : ℕ+) (k : ℤ) : (r n).val • (↑((k:ℚ)/n.val) : C) =
+      ↑(((r n).val : ℚ)*k/n.val) := by
+    rw [← AddCircle.coe_nsmul, nsmul_eq_mul, mul_div_assoc]
+  constructor
+  · intro hh n x hx
+    obtain ⟨j,rfl⟩ := (torsion n x).mp hx
+    obtain ⟨k,rfl⟩ := ZMod.intCast_surjective j
+    rw [root_int, hh, e]
+  · intro hh n k
+    rw [← e, ← root_int]
+    exact hh n _ ((torsion _ _).mpr ⟨_,rfl⟩)
+
+lemma compatible {h : C →+ C} {r : Rem} (hr : Formula h r) : Compatible r := by
+  intro n m d
+  have hx := (torsion n _).mpr ⟨1,rfl⟩
+  have he := ((criterion.mp hr) m _ (kill hx d)).symm.trans ((criterion.mp hr) n _ hx)
+  rw [← map_nsmul, ← map_nsmul, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_one,
+    ZMod.natCast_zmod_val] at he
+  exact root_inj n he

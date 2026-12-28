@@ -61,6 +61,14 @@ lemma tail (hχ : χ ≠ 1) (m : ℕ) (hm : 0 < m) :
   simpa only [w, Complex.real_smul, Complex.ofReal_inv, Complex.ofReal_natCast, Nat.add_zero,
     div_eq_mul_inv, mul_comm] using b
 
+/-- The same estimate at a real cutoff, since the first omitted integer exceeds y. -/
+lemma tail_real (hχ : χ ≠ 1) {y : ℝ} (hy : 1 ≤ y) :
+    ‖χ.LFunction 1 - ∑ k ∈ range (⌊y⌋₊+1), χ k / (k : ℂ)‖ ≤ (q : ℝ) / y := by
+  refine (tail hχ _ (Nat.succ_pos _)).trans (div_le_div_of_nonneg_left (Nat.cast_nonneg _)
+    (zero_lt_one.trans_le hy) ?_)
+  rw [Nat.cast_add_one]
+  exact (Nat.lt_floor_add_one y).le
+
 private lemma logWeight {x y : ℝ} (hx : 3 ≤ x) (h : x ≤ y) :
     Real.log y / y ≤ Real.log x / x := by
   have xp : 0 < x := by linarith
@@ -101,12 +109,13 @@ private lemma upto (f : ℕ → ℂ) (h : f 0 = 0) (N : ℕ) :
 
 def weight (χ : DirichletCharacter ℂ q) (d : ℕ) : ℂ := χ d / (d : ℂ) * (vonMangoldt d : ℂ)
 
+omit [NeZero q] in
 lemma weight_norm (χ : DirichletCharacter ℂ q) (d : ℕ) :
     ‖weight χ d‖ ≤ vonMangoldt d / d := by
   rw [weight, norm_mul, norm_div, Complex.norm_natCast, Complex.norm_real,
     Real.norm_of_nonneg vonMangoldt_nonneg]
   calc
-    _ ≤ 1 / (d : ℝ) * vonMangoldt d := by gcongr; exact vonMangoldt_nonneg; exact χ.norm_le_one _
+    _ ≤ 1 / (d : ℝ) * vonMangoldt d := by gcongr; exact χ.norm_le_one _
     _ = _ := by ring
 
 /- Collect the divisors giving log m, and then sum first over the cofactor. -/
@@ -185,7 +194,7 @@ lemma primeBound (hχ : χ ≠ 1) :
     intro p _
     by_cases h : p.Prime
     · simp [g,h]
-    · simpa only [g,h,if_false,sub_zero] using weight_norm χ p
+    · simpa only [g,h,ite_false,sub_zero] using weight_norm χ p
   rw [norm_sub_rev] at b
   exact (norm_le_norm_sub_add _ _).trans ((add_le_add b (hM n)).trans_eq (add_comm _ _))
 
@@ -212,7 +221,7 @@ theorem primes (hχ : χ ≠ 1) :
   by_cases hp : p.Prime
   · have hn : (Real.log p : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (Real.log_pos (by exact_mod_cast hp.one_lt)).ne'
-    rw [if_pos hp, if_pos hp, weight, vonMangoldt_apply_prime hp, Complex.real_smul]
+    simp only [hp, ite_true, weight, vonMangoldt_apply_prime hp, Complex.real_smul]
     simp only [w, max_eq_right hp.two_le, Complex.ofReal_inv]
     field_simp
   · simp [hp]

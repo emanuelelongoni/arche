@@ -112,12 +112,12 @@ lemma regular_ne (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 ≤ s.re) :
       exact LSeries_ne_zero_of_one_lt_re χ e
   by_cases principal : χ = 1
   · subst χ
-    rw [regular,if_pos rfl]
+    rw [regular,ite_eq_left rfl]
     by_cases h : s = 1
     · subst s; exact LFunctionTrivChar₁_apply_one_ne_zero q
     · rw [LFunctionTrivChar₁,Function.update_of_ne h]
       exact mul_ne_zero (sub_ne_zero.mpr h) (nz (Or.inr h))
-  · rw [regular,if_neg principal]
+  · rw [regular,ite_eq_right principal]
     exact nz (Or.inl principal)
 
 def extension (a : ZMod q) (s : ℂ) : ℂ :=
@@ -143,7 +143,7 @@ lemma correction (a : ZMod q) (ha : IsUnit a) (χ : DirichletCharacter ℂ q)
       rw [LFunctionTrivChar,LFunction_eq_LSeries _ hs]
       exact LSeries_ne_zero_of_one_lt_re _ hs
     have hi : IsUnit a⁻¹ := isUnit_of_dvd_one ⟨a,(ZMod.inv_mul_of_unit a ha).symm⟩
-    rw [regular,if_pos rfl,if_pos rfl,MulChar.one_apply hi,
+    rw [regular,ite_eq_left rfl,ite_eq_left rfl,MulChar.one_apply hi,
       deriv_LFunctionTrivChar₁_apply_of_ne_one q ne,LFunctionTrivChar₁,Function.update_of_ne ne]
     unfold LFunctionTrivChar at *
     field_simp [sub_ne_zero.mpr ne]
@@ -168,3 +168,44 @@ theorem continuation (a : ZMod q) (ha : IsUnit a) :
   ⟨_,isOpen_analyticAt ℂ (extension a), fun _ hs => extendsAt a hs,
     fun _ hs => (show AnalyticAt ℂ (extension a) _ from hs).differentiableAt.differentiableWithinAt,
     fun _ hs => extension_eq a ha hs⟩
+
+omit [NeZero q] in
+lemma weight_nonneg (a : ZMod q) (n : ℕ) : 0 ≤ weight a n := by
+  unfold weight
+  split
+  · rename_i h
+    exact Real.log_nonneg (by exact_mod_cast h.1.one_le)
+  · exact le_rfl
+
+omit [NeZero q] in
+lemma weight_bound (a : ZMod q) (n : ℕ) :
+    ∑ i ∈ range n, weight a i ≤ Real.log 4 * n := by
+  apply le_trans _ (Chebyshev.theta_le_log4_mul_x (Nat.cast_nonneg n))
+  rw [Chebyshev.theta_eq_sum_Icc,Nat.floor_natCast,sum_filter]
+  refine le_trans (sum_le_sum_of_subset_of_nonneg (t := Icc 0 n) ?_
+    (fun i _ _ => weight_nonneg a i)) ?_
+  · intro i hi
+    exact mem_Icc.mpr ⟨Nat.zero_le _,(mem_range.mp hi).le⟩
+  apply sum_le_sum
+  intro i _
+  by_cases hi : i.Prime
+  · have pos := Real.log_nonneg (show (1:ℝ) ≤ i by exact_mod_cast hi.one_le)
+    simp only [weight,hi,true_and,ite_true]
+    split <;> first | exact le_rfl | exact pos
+  · simp [weight,hi]
+
+/-- Step 3: apply Wiener–Ikehara to just the primes of the chosen class. -/
+theorem theta (a : ZMod q) (ha : IsUnit a) :
+    Tendsto (fun x : ℝ =>
+      (∑ p ∈ (range (⌊x⌋₊+1)).filter (fun p : ℕ => p.Prime ∧ (p : ZMod q) = a), Real.log p) / x)
+      atTop (𝓝 (1 / (q.totient : ℝ))) := by
+  obtain ⟨U,_,covers,diff,eq⟩ := continuation a ha
+  have h : IsWienerIkehara (weight a) (Real.log 4) (1 / (q.totient : ℝ)) (extension a) :=
+    ⟨weight_nonneg a,weight_bound a,diff.continuousOn.mono covers,fun _ hs => eq _ hs⟩
+  apply (WienerIkehara.tendsto_sum_div h).congr
+  intro x
+  rw [Nat.range_eq_Icc_zero_sub_one _ (by omega),Nat.add_sub_cancel,sum_filter]
+  rfl
+
+end
+end Arche.Lessons.Astra.NtProgressions1.Theta

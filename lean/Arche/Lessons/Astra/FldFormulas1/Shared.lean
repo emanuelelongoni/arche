@@ -443,3 +443,30 @@ structure Sheet (P : Poly) (a x : ℂ) (f : Fn) : Prop where
   root : ∀ᶠ t in 𝓝 a, P.evalEval t (f t) = 0
 
 end Arche.Lessons.Astra.FldFormulas1.Shared
+
+namespace Arche.Lessons.Astra.FldFormulas1.Shared
+open Set Filter Metric
+
+/-- The sublanguage allowed in only-roots (b). -/
+def Step.basic {i : ℕ} : Step i → Prop
+  | .direct (.entire ..) => False
+  | .direct _ => True
+  | .pick (.root ..) _ => True
+  | .pick _ _ => False
+
+/-- A function given by an actual nonempty list of steps. Requiring basic steps
+excludes the entire-function, logarithm and primitive instructions. -/
+def Output (basic : Prop) (D : Set ℂ) (f : Fn) :=
+  ∃ (i : ℕ) (s : Steps) (u : ℕ → Fn), Formula (i+1) D s u ∧
+    (∀ j < i+1, basic → (s j).basic) ∧ u i = f
+
+structure Disc where
+  center : ℂ
+  radius : ℝ
+  pos : 0 < radius
+
+def Disc.set (D : Disc) := ball D.center D.radius
+
+lemma Disc.mem (D : Disc) : D.center ∈ D.set := mem_ball_self D.pos
+
+end Arche.Lessons.Astra.FldFormulas1.Shared

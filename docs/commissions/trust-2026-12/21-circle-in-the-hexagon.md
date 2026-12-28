@@ -29,3 +29,7 @@ Beside the way: an example with 20 coverings (`eg-two`), a refuted claim (`false
 - A. Borodin, G. Olshanski, *Asymptotics of Plancherel-type random partitions*, Journal of Algebra 313 (2007) (arXiv math/0610240). The method with difference operators.
 
 The first paper was looked at in its online version. The data of the others were checked in online lists; the papers were not read. The proofs in the entries are written out in full and do not refer to them.
+
+## The reading
+
+`dev.comb.lozenges.triangle.no-one-arranged`, "What does a tiling look like that nobody has arranged?", tells the whole way for the regular hexagon. Its inquiry `tilings` was only an outline and has a design now, `docs/proposals/levels/designs/tilings.yaml`. The other three readings of it are not written.

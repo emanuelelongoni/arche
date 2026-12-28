@@ -1,0 +1,153 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: bridges
+  place: 'Try coffee'
+  claim: 'Let $m, n \ge 1$, let all $u_i$ and $v_j$ be real numbers other than $0$, and let some places $(i, j)$ of the $m$ by $n$ table $u_iv_j$ be known. These entries determine all others among tables of this kind exactly if the graph with the $m$ rows and $n$ columns as points and the known places as edges is connected. So at least $m + n - 1$ places are needed, and some choice of $m + n - 1$ places is enough.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Bridges.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Bridges.certificate
+    scope: "Determination among nonzero product tables is equivalent to connectivity, with a sharp minimum of rows plus columns minus one."
+- id: balanced
+  place: 'Try balanced'
+  claim: 'A finite table of numbers in a field is of the form $u_iv_j$ exactly if $a_{ij}a_{kl} = a_{il}a_{kj}$ for all rows $i, k$ and columns $j, l$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Tables.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Tables.balanced
+    scope: "All rectangles characterize outer products over any field, including zero and empty tables."
+- id: strip
+  place: 'Try strip'
+  claim: 'Let $a_{pq} \ne 0$ in a finite table $A$ over a field. The table with the entries $a_{ij} - a_{iq}a_{pj}/a_{pq}$ has the rank of $A$ minus $1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Pivot.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Pivot.drop
+    scope: "The stripped column span is strictly smaller, and adjoining the pivot column restores the original span."
+- id: odd-clubs
+  place: 'The law "The odd clubs"'
+  claim: 'Let $m$ different subsets of a set with $n$ elements have odd sizes, and let any two different ones have an even number of common elements. Then $m \le n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Clubs.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Clubs.oddClubs
+    scope: "The incidence Gram matrix modulo two is the identity."
+- id: same-overlap
+  place: 'Try share'
+  claim: 'Let $k \ge 1$, and let $m$ different subsets of a finite set with $n \ge 1$ elements have exactly $k$ common elements in each two different ones. Then $m \le n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Clubs.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Clubs.sameOverlap
+    scope: "Constant positive intersection size gives the bound for every nonempty finite ground set."
+- id: points-lines
+  place: 'The law "Points and lines (de Bruijn and Erdős)"'
+  claim: 'If $n$ points of the plane do not all lie on one line, then at least $n$ different lines join two of them.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Clubs.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Clubs.pointsLines
+    scope: "Counts the distinct affine lines spanned by pairs in every noncollinear finite subset of the Euclidean plane."
+- id: reached
+  place: 'The law "What can be reached"'
+  claim: 'Let $A$ be a symmetric $n$ by $n$ matrix over the field with two elements. A vector $b$ is of the form $Ax$ exactly if $\sum y_ib_i = 0$ for every $y$ with $Ay = 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Lamps.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Lamps.reached
+    scope: "Symmetry and rank-nullity identify the image with the dot-product annihilator of the kernel."
+- id: all-lamps
+  place: 'Try all'
+  claim: 'Let $A$ be a symmetric matrix over the field with two elements with only ones on the diagonal. Then there is an $x$ for which all entries of $Ax$ are $1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Lamps.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Lamps.allLamps
+    scope: "The reachable-pattern test with off-diagonal pair cancellation in characteristic two."
+- id: even-clubs
+  place: 'Try even'
+  claim: 'A family of subsets of a set with $32$ elements, in which every set has an even size and any two have an even number of common elements, has at most $2^{16}$ members, and there is one with $2^{16}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Clubs.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Clubs.evenClubs
+    scope: "Rank bound modulo two and construction by all unions of sixteen pairs."
+- id: no-jump-down
+  place: 'Try jump'
+  claim: 'For every real $m$ by $n$ matrix $A$ there is a $\delta > 0$ such that every $B$ with $|b_{ij} - a_{ij}| < \delta$ for all $i, j$ has at least the rank of $A$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Pivot.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Pivot.jump
+    scope: "The same nonzero pivots remain available in an entrywise neighbourhood by continuity."
+- id: best-small-rank
+  place: 'The law "The best table of small rank"'
+  claim: 'Let $A$ be a real matrix with $n$ columns, and let $v_1, \dots, v_n$ be orthonormal such that the $Av_i$ are pairwise orthogonal with $s_1 = |Av_1| \ge \dots \ge s_n = |Av_n|$. For $0 \le k < n$ let $A_k = \sum_{i \le k} Av_i v_i^T$. Then the operator norm of $A - A_k$ is $s_{k+1}$, and it is at least $s_{k+1}$ for $A - B$ in place of $A - A_k$, for every $B$ of rank at most $k$. Such $v_i$ exist.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Best.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Best.certificate
+    scope: "Extends the specified right basis to a singular decomposition and derives optimality and the exact operator error for the given outer-product sum."
+- id: conversation
+  place: 'The law "A conversation is a sum"'
+  claim: 'If a function $f$ on $X \times Y$ with values $0$ and $1$, for finite $X$ and $Y$, has a deterministic protocol after which both sides know the value and which uses at most $c$ bits, then the real matrix of its values has rank at most $2^c$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Talk.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Talk.certificate
+    scope: "An arbitrary binary communication tree with separate local decoders yields a sum of at most 2^c outer products."
+- id: nearly-diagonal
+  place: 'The law "Nearly the diagonal"'
+  claim: 'Let $N \ge 2$, $0 < \varepsilon < 1$ and let $d$ be an integer with $d > 4\ln N/\varepsilon^2$. There is a real $N$ by $N$ matrix of rank at most $d$ with ones on the diagonal and all other entries between $-\varepsilon$ and $\varepsilon$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Nearly.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Nearly.certificate
+    scope: "Normalized sign Gram matrix by an exponential moment bound. The integer d is natural since the given lower bound is positive."
+- id: complex-three
+  place: 'Try three and try two'
+  claim: 'Over the real numbers the bilinear map $((a, b), (c, d)) \mapsto (ac - bd, ad + bc)$ has rank $3$: both values are linear combinations of three products of a linear form in $a, b$ and one in $c, d$, and not of two. With complex coefficients two are enough.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Bilinear.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Bilinear.complexThree
+    scope: "Explicit real triple and complex pair, with a determinant obstruction after killing a factor for every possible real pair."
+- id: limit-two
+  place: 'Try limit'
+  claim: 'Over the real numbers the bilinear map $((a, b), (c, d)) \mapsto (ac, ad + bc)$ is not a combination of two products of linear forms, but for each $t \ne 0$ the map to $(ac, ad + bc + t\,bd)$ is.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Bilinear.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Bilinear.limitTwo
+    scope: "The same lower bound at zero and an explicit pair of products at every nonzero real parameter."
+- id: strassen
+  place: 'Section "Seven"'
+  claim: 'The seven products $p_1, \dots, p_7$ of the text give the product of two $2$ by $2$ matrices over any ring by the formula shown.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Tables.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Tables.strassen
+    scope: "The seven products give the stated matrix product even over a noncommutative ring."
+- id: stones
+  place: 'Try stones'
+  claim: 'Let thirteen real numbers be such that, whichever one is left out, the other twelve can be divided into two groups of six with equal sums. Then all thirteen are equal.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Stones.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Stones.certificate
+    scope: "Adds the total weight to every balance equation to obtain an integral matrix equal to the identity modulo two."
+- id: gcd-table
+  place: 'Try gcd'
+  claim: 'For $n \ge 1$ the $n$ by $n$ matrix with the entries $\gcd(i, j)$, $1 \le i, j \le n$, has rank $n$ over the rational numbers.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/GcdTable.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.GcdTable.certificate
+    scope: "Full rational rank by the unit triangular divisor incidence matrix and the positive diagonal of totients."
+- id: rounds
+  place: 'Try rounds'
+  claim: 'Let $n \ge 2$. If the edges of the complete graph on $n$ points are divided into $m$ complete bipartite graphs, then $m \ge n - 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRank1/Rounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsRank1.Rounds.certificate
+    scope: "Partition into complete bipartite games implies the total and first-side sums determine every weight vector."

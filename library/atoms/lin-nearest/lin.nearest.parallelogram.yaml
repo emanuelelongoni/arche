@@ -1,0 +1,33 @@
+id: lin.nearest.parallelogram
+kind: statement
+cluster: lin-nearest
+status: draft
+title: The rule of the parallelogram makes an inner product
+gist: A way to measure lengths that obeys the rule of the parallelogram comes from exactly one inner product.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, let $V$ be a vector space over $K$, of any dimension, and let $N\colon V\to\mathbb R$ satisfy $N(v)>0$ for $v\ne0$ and $N(cv)=|c|\,N(v)$ for all $v\in V$ and $c\in K$. Suppose that
+  $$N(v+w)^2+N(v-w)^2=2N(v)^2+2N(w)^2\qquad\text{for all }v,w\in V.$$
+
+  (a) There is exactly one inner product on $V$ with $N(v)=\sqrt{\langle v,v\rangle}$ for all $v\in V$.
+
+  (b) For all $v,w\in V$ we have $N(v+w)\le N(v)+N(w)$.
+
+  Pascual Jordan and John von Neumann proved (a) in 1935 for lengths that obey the triangle inequality. By (b) this need not be assumed.
+source:
+  path: library/inquiries/nearest/text.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Know what an inner product over the real or the complex numbers has to satisfy.
+- atom: lin.rail.length
+  capability: read
+  reason: Know the length that belongs to an inner product.
+relations:
+- relation: contrasts-with
+  target: lin.nearest.false-norm
+  reason: Without the rule of the parallelogram the conclusion fails, even if the triangle inequality holds.
+- relation: illuminates
+  target: lin.nearest.polarisation
+  reason: That statement derives the rule of the parallelogram from an inner product, and this one goes back from the rule to the inner product.

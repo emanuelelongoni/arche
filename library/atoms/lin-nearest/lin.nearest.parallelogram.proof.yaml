@@ -1,0 +1,109 @@
+id: lin.nearest.parallelogram.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: Define the product by lengths, then move numbers out
+gist: The rule of the parallelogram makes the product additive, fractions follow by adding, and a bound carries the step to all real numbers.
+body: |-
+  *The idea*
+
+  If there is an inner product, its real part must be half of $N(v+w)^2-N(v)^2-N(w)^2$. So we take this as a definition and prove the laws. Additivity needs only the rule of the parallelogram. It gives the rule for multiples first for whole numbers, then for fractions. For the other real numbers one needs a bound, and the bound comes from the fact that squares of lengths are not negative.
+
+  *The argument*
+
+  Write $Q(v)=N(v)^2$ and $B(v,w)=\frac12\bigl(Q(v+w)-Q(v)-Q(w)\bigr)$. We have $Q(cv)=|c|^2Q(v)$ for $c\in K$, so $Q(0)=0$. Clearly $B(v,w)=B(w,v)$, and $B(v,v)=\frac12\bigl(Q(2v)-2Q(v)\bigr)=Q(v)$.
+
+  *Step 1.* We have $B(u+v,w)=B(u,w)+B(v,w)$ for all $u,v,w\in V$. The rule of the parallelogram, used for the pairs $u+v,w$ and $u,v-w$ and $u+w,v$, gives
+  $$\begin{aligned}Q(u+v+w)+Q(u+v-w)&=2Q(u+v)+2Q(w),\\ Q(u+v-w)+Q(u-v+w)&=2Q(u)+2Q(v-w),\\ Q(u+w+v)+Q(u+w-v)&=2Q(u+w)+2Q(v).\end{aligned}$$
+  Add the first and the third equation and subtract the second. On the left $2Q(u+v+w)$ remains. On the right put $Q(v-w)=2Q(v)+2Q(w)-Q(v+w)$. After division by $2$ this is
+  $$Q(u+v+w)=Q(u+v)+Q(u+w)+Q(v+w)-Q(u)-Q(v)-Q(w).$$
+  So $2B(u+v,w)=Q(u+v+w)-Q(u+v)-Q(w)=\bigl(Q(u+w)-Q(u)-Q(w)\bigr)+\bigl(Q(v+w)-Q(v)-Q(w)\bigr)$, and this is $2B(u,w)+2B(v,w)$.
+
+  *Step 2.* We have $B(rv,w)=r\,B(v,w)$ for every rational number $r$. By step 1 the map $v\mapsto B(v,w)$ is additive. So $B(0,w)=0$, $B(-v,w)=-B(v,w)$, and $B(nv,w)=n\,B(v,w)$ for every whole number $n$. For $n\ge1$ and a whole number $m$ we get $n\,B\bigl(\tfrac mnv,w\bigr)=B(mv,w)=m\,B(v,w)$.
+
+  *Step 3.* We have $|B(v,w)|\le N(v)\,N(w)$. For rational $t$ the definition of $B$ and step 2 give
+  $$0\le Q(tv+w)=t^2Q(v)+2t\,B(v,w)+Q(w).$$
+  The right side is a polynomial in $t$, so it is continuous, and it is not negative for any real $t$ either. If $v=0$, then $B(v,w)=0$. Otherwise put $t=-\frac{B(v,w)}{Q(v)}$ and multiply by $Q(v)$. This gives $0\le Q(v)Q(w)-B(v,w)^2$.
+
+  *Step 4.* We have $B(cv,w)=c\,B(v,w)$ for every real number $c$. Let $r$ be rational. By steps 1 and 2 we have $B(cv,w)-c\,B(v,w)=B\bigl((c-r)v,w\bigr)-(c-r)\,B(v,w)$. By step 3 the absolute value of the right side is at most $2\,|c-r|\,N(v)\,N(w)$. This is as small as one likes, because there are rational numbers $r$ as near to $c$ as one likes. So the left side is $0$.
+
+  *Step 5.* There is an inner product with $\langle v,v\rangle=Q(v)$ for all $v$. If $K=\mathbb R$, take $\langle v,w\rangle=B(v,w)$. It is symmetric, by steps 1 and 4 it is linear in the first argument, and $B(v,v)=Q(v)$ is positive for $v\ne0$.
+
+  Let $K=\mathbb C$, and put $\langle v,w\rangle=B(v,w)+i\,B(v,iw)$. Since $Q(iv)=Q(v)$, we have $B(iv,iw)=B(v,w)$. With $iv$ in the place of $v$ this gives $B(iv,w)=B(i\,iv,iw)=B(-v,iw)=-B(v,iw)$. Three things follow.
+  $$\begin{aligned}\langle iv,w\rangle&=B(iv,w)+i\,B(iv,iw)=-B(v,iw)+i\,B(v,w)=i\,\langle v,w\rangle,\\ \langle w,v\rangle&=B(w,v)+i\,B(w,iv)=B(v,w)+i\,B(iv,w)=B(v,w)-i\,B(v,iw)=\overline{\langle v,w\rangle},\\ B(v,iv)&=B(iv,v)=-B(v,iv),\quad\text{so } B(v,iv)=0\text{ and }\langle v,v\rangle=B(v,v)=Q(v).\end{aligned}$$
+  The product is additive in the first argument, and real numbers can be moved out of it, by steps 1 and 4. Together with $\langle iv,w\rangle=i\langle v,w\rangle$ it is linear over $\mathbb C$.
+
+  *Step 6.* There is only one such inner product. By [[lin.nearest.polarisation]] every value of an inner product can be computed from the lengths, and the lengths are given by $N$.
+
+  *Step 7.* We have $N(v+w)\le N(v)+N(w)$. By step 3, $Q(v+w)=Q(v)+2B(v,w)+Q(w)\le\bigl(N(v)+N(w)\bigr)^2$. $\blacksquare$
+
+  *Remarks*
+
+  Continuity of $N$ is not assumed. It enters by step 3, which bounds $B$ and is proved with rational multiples only.
+source:
+  path: library/inquiries/nearest/text.md
+  original: true
+references: []
+proves: lin.nearest.parallelogram
+requires:
+- atom: lin.rail.inner
+  capability: apply
+  reason: Check the laws of an inner product for the product that is defined from lengths.
+- atom: lin.nearest.polarisation
+  capability: apply
+  reason: Compute an inner product from its lengths, so that two with the same lengths agree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $B(u+v,w)=B(u,w)+B(v,w)$ for all $u,v,w\in V$.
+  title: Sums
+- id: s2
+  output: We have $B(rv,w)=r\,B(v,w)$ for every rational number $r$.
+  title: Fractions
+  after:
+  - s1
+- id: s3
+  output: We have $|B(v,w)|\le N(v)\,N(w)$.
+  title: A bound
+  after:
+  - s2
+- id: s4
+  output: We have $B(cv,w)=c\,B(v,w)$ for every real number $c$.
+  title: All real numbers
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: There is an inner product with $\langle v,v\rangle=Q(v)$ for all $v$.
+  title: The inner product
+  after:
+  - s1
+  - s4
+- id: s6
+  output: There is only one such inner product.
+  title: Only one
+- id: s7
+  output: We have $N(v+w)\le N(v)+N(w)$.
+  title: The triangle inequality
+  after:
+  - s3
+hypotheses:
+- hypothesis: $N$ obeys the rule of the parallelogram.
+  used_in:
+  - s1
+- hypothesis: $N(cv)=|c|\,N(v)$ for all $c\in K$ and $v\in V$.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $N(v)>0$ for $v\ne0$.
+  used_in:
+  - s3
+  - s5

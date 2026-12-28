@@ -18,7 +18,8 @@ theorem certificate {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbab
     have i := he.integrable_sq
     have j := hf.integrable_sq
     have k : Integrable (fun ω => e ω * f ω) P := he.integrable_mul hf
-    rw [integral_div, integral_add (i.add j) (k.const_mul r), integral_add i j,
+    have ij : Integrable (fun ω => e ω^2 + f ω^2) P := i.add j
+    rw [integral_div, integral_add ij (k.const_mul r), integral_add i j,
       integral_const_mul, ee, ff, ef]
     ring
   constructor

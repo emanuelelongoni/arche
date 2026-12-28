@@ -2,6 +2,7 @@
 
     python3 tools/reading_figures_abelian.py
 """
+import itertools
 import math
 
 import drill_figures as df
@@ -225,3 +226,41 @@ with Fig("bars", 214) as f:
         f.text(x, 134 - h, "1" if symmetries == 1 else f"1/{symmetries}", size=13)
         for j, n in enumerate(g or (1,)):
             f.text(x, 162 + 20 * j, ("× " if j else "") + f"_C_{sub[n]}" if g else "1", size=15)
+
+# ---------------------------------------------------------------- the first two cuts
+folder("dev.grp.abelian.polynomials.one-formula")
+
+
+def cuts(shape, r):
+    """What is left if r rows lose a box, with the exponents of p. A cut row counts each whole row above it."""
+    out = {}
+    for rows in itertools.combinations(range(len(shape)), r):
+        rest = tuple(sorted((n - (i in rows) for i, n in enumerate(shape) if n > (i in rows)), reverse=True))
+        out.setdefault(rest, []).append(sum(i not in rows for j in rows for i in range(j)))
+    return out
+
+
+with Fig("ways", 250) as f:
+    def boxes_at(x, y, shape):
+        for i, n in enumerate(shape):
+            for k in range(n):
+                f.box(x + 13 * (k - shape[0] / 2), y + 13 * i, 11, 11, "a", 2)
+    name = {(0,): "1", (1,): "p", (2,): "p²", (0, 1): "1 + p"}
+    first = cuts((3, 2, 1), 2)
+    assert first == {(2, 1, 1): [0], (2, 2): [1], (3, 1): [2]}
+    boxes_at(128, 8, (3, 2, 1))
+    at = {(2, 1, 1): (44, 96), (2, 2): (128, 96), (3, 1): (212, 96)}
+    end = {(1, 1): (82, 204), (2,): (178, 204)}
+    for shape, (x, y) in at.items():
+        boxes_at(x, y, shape)
+        f.line(128 + (x - 128) * 0.24, 52, 128 + (x - 128) * 0.9, 90)
+        f.text(128 + (x - 128) * 0.62 + (-13 if x < 128 else 13), 70, f"_{name[tuple(first[shape])]}_" if first[shape] != [0] else "1", size=14)
+        for rest, k in cuts(shape, 2).items():
+            u, v = end[rest]
+            low = y + 13 * len(shape) + 4
+            f.line(x + (u - x) * 0.08, low, u - (u - x) * 0.08, v - 6)
+            s = {"1": "1", "p²": "_p_²", "1 + p": "1 + _p_"}[name[tuple(k)]]
+            t, side = {(44, 82): (0.5, -24), (128, 82): (0.22, 12), (44, 178): (0.72, 13), (212, 178): (0.5, 12)}[x, u]
+            f.text(x + (u - x) * t + side, low + (v - low) * t, s, size=14)
+    for shape, (x, y) in end.items():
+        boxes_at(x, y, shape)

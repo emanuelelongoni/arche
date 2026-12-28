@@ -24,7 +24,9 @@ body: |-
 
   *What follows*
 
-  The places to avoid of this formula are dense in the plane. If one removes them, no disc is left. So one cannot speak of the open set on which the formula lives, and loops must be chosen one by one, around countably many points that lie everywhere.
+  Every set $A$ of places to avoid for this formula is dense in the plane. Suppose that a disc $V$ contains no point of $A$. Take a small disc on which $u$ is defined, and in it a point $t_1\notin A$. By the last section there is a path in $\mathbb C\setminus\{1,2,3,4\}$ from $t_1$ to a simple zero $z\in V$ of the continued function $y$. It can be chosen so that its last part is a segment in $V$ from a point $b\ne z$ to $z$. By [[top.coverings.avoid-countable]] the part from $t_1$ to $b$ is homotopic in $\mathbb C\setminus\{1,2,3,4\}$ to a path that avoids $A$, and by [[ana.complex.monodromy]] this path leads to the same continuation of $y$. Together with the segment it is a path that avoids $A$. So $u$ would have a continuation along it to $z$, but there is none.
+
+  If one removes the places to avoid, no disc is left. So one cannot speak of the open set on which the formula lives, and loops must be chosen one by one, around countably many points that lie everywhere.
 source:
   path: docs/commissions/no-formula/README.md
   original: true
@@ -39,6 +41,12 @@ requires:
 - atom: nt.approx.line-subgroups
   capability: apply
   reason: Two incommensurable steps lead near every real number.
+- atom: top.coverings.avoid-countable
+  capability: apply
+  reason: A path can be moved off countably many places.
+- atom: ana.complex.monodromy
+  capability: apply
+  reason: Homotopic paths lead to the same continuation.
 relations:
 - relation: illuminates
   target: fld.formula.continues
@@ -50,3 +58,9 @@ parts:
   title: A zero in every disc
 - id: follows
   title: What follows
+lean:
+  path: lean/Arche/Lessons/Astra/FldFormulas5/Dense.lean
+  declaration: Arche.Lessons.Astra.FldFormulas5.Dense.certificate
+  scope: Four normalized logarithms, local square root, independent turns, dense shifts, the rational derivative
+    and reachable simple zeros in every disc. A countable set suffices for continuation of all the steps, and every
+    such set is dense, neither closed nor discrete, with no disc in its complement.

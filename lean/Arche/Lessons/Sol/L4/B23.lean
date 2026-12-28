@@ -849,7 +849,9 @@ theorem solution12 (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n) :
       e.val = transvection i₀ i₁ 1 ∧ Uni e.val ∧ s⁻¹ = s ∧
       (∀ j, s.val *ᵥ Pi.single j 1 = Pi.single (Equiv.swap i₀ i₁ j) 1) ∧
       (s * e * s⁻¹).val = transvection i₁ i₀ 1 ∧ ¬ Uni (s * e * s⁻¹).val) ∧
-    (∀ g u : GL (Fin n) F, Uni u.val → IsNilpotent ((g * u * g⁻¹).val - 1)) := by
+    (∀ g u : GL (Fin n) F, Uni u.val → IsNilpotent ((g * u * g⁻¹).val - 1)) ∧
+    ((∀ N : Matrix (Fin n) (Fin n) F, N ^ n = 0 → ∀ i j, j ≤ i → N i j = 0) →
+      ∀ g u : GL (Fin n) F, Uni u.val → Uni (g * u * g⁻¹).val) := by
   have step1 : ∀ u : GL (Fin n) F, Uni u.val → (u.val - 1) ^ n = 0 := by
     intro u hu
     have tri : (u.val - 1).BlockTriangular id := by
@@ -883,7 +885,19 @@ theorem solution12 (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n) :
     simp at this
   refine ⟨step1, step2, ⟨_, nil2, niln, notU⟩,
     fun h => notU fun i j hij => h _ niln i j hij.le, ?_,
-    fun g u hu => ⟨n, by rw [(step2 g u).2, step1 u hu, mul_zero, zero_mul]⟩⟩
+    fun g u hu => ⟨n, by rw [(step2 g u).2, step1 u hu, mul_zero, zero_mul]⟩, ?step4⟩
+  case step4 =>
+    intro step3 g u hu
+    have nil : ((g * u * g⁻¹).val - 1) ^ n = 0 := by
+      rw [(step2 g u).2, step1 u hu, mul_zero, zero_mul]
+    have z := step3 _ nil
+    constructor
+    · intro i j hij
+      have := z i j hij.le
+      rwa [Matrix.sub_apply, one_apply_ne hij.ne', sub_zero] at this
+    · intro i
+      have := z i i le_rfl
+      rwa [Matrix.sub_apply, one_apply_eq, sub_eq_zero] at this
   obtain ⟨f, hf⟩ : ∃ f : Equiv.Perm (Fin n) →* GL (Fin n) F,
       ∀ w j, (f w).val *ᵥ Pi.single j 1 = Pi.single (w j) 1 := by
     obtain ⟨f, _, hf⟩ := (solution10.{_, 0} F).1 n

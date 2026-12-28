@@ -41,20 +41,20 @@ source:
 solves: x.grp.linear.projective-space.09
 techniques:
 - atom: tech.act-by-conjugation-on-elements
-  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
-    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial,
+    the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
     for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
 - atom: tech.classify-matrices-by-canonical-form
-  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
-    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial,
+    the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
     for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
 - atom: tech.count-orbits-by-averaging
-  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
-    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial,
+    the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
     for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
 - atom: tech.expand-one-plus-nilpotent-binomially
-  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
-    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial,
+    the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
     for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
 references:
 - grp.actions.class-size-finite-order
@@ -74,11 +74,18 @@ references:
 - tech.expand-one-plus-nilpotent-binomially
 annotations:
   technique_note:
-  - '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial,
-    the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+  - '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial, the
+    nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
     for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
   related_uses:
-  - 'The table gives the Sylow counts of this group: $48/6 = 8$ subgroups of order $7$ and $56/2 = 28$
-    of order $3$ ([[grp.sylow.counting]]); cycle types of some elements of $PGL_2(\mathbb{F}_5)$ on six
-    points are worked out in [[grp.linear.eg-cycle-types-on-p1-f5]]; the group reappears as $PSL_2(\mathbb{F}_7)$
-    in [[grp.linear.psl2-f7-is-gl3-f2]] and in [[grp.zoo.psl2-f7]].'
+  - 'The table gives the Sylow counts of this group: $48/6 = 8$ subgroups of order $7$ and $56/2 = 28$ of order
+    $3$ ([[grp.sylow.counting]]); cycle types of some elements of $PGL_2(\mathbb{F}_5)$ on six points are worked
+    out in [[grp.linear.eg-cycle-types-on-p1-f5]]; the group reappears as $PSL_2(\mathbb{F}_7)$ in [[grp.linear.psl2-f7-is-gl3-f2]]
+    and in [[grp.zoo.psl2-f7]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B34.lean
+  declaration: Arche.Lessons.Sol.L4.B34.s09
+  scope: 'For every element of GL_3(F_2): the table of orders, numbers of elements, cycle types and fixed points
+    on the seven nonzero vectors, and that all elements of order 4 are conjugate to I + J_0. The intermediate steps
+    (characteristic polynomial, transvections, the centraliser of J_0) are not stated; the classification is checked
+    by exhaustive computation.'

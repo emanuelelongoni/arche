@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { DrillView } from "../lib/drill";
 import type { Result } from "../lib/study/drilled";
+import { shows } from "../lib/study/signs";
 import { Html } from "./Html";
 import { MAKERS, type Tried } from "./study/Make";
+
+// Fetched only when a wrong answer calls for it.
+const Mistake = lazy(() => import("./Mistake").then((x) => ({ default: x.Mistake })));
 
 const VERDICT: Record<Result, string> = { right: "Right.", wrong: "Not yet.", helped: "The answer." };
 const YESNO = ["Yes", "No", "Not sure"];
@@ -43,17 +47,20 @@ interface Props {
   onDone: (r: Result, given: unknown) => void;
   /** In a placement: the answer is taken and nothing is said about it. */
   silent?: boolean;
+  /** Asked about a mistake: a wrong answer leads to no further question from here. */
+  alone?: boolean;
   /** Shown again as it was answered. */
   was?: { result: Result; given?: unknown };
 }
 /** One drill. `onDone` is told once how it went, and what was answered. */
-export function Drill({ drill: d, onDone, silent, was }: Props) {
+export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
   const before = Array.isArray(was?.given) ? (was.given as number[]) : typeof was?.given === "number" ? [was.given] : [];
   const [picked, pick] = useState<number[]>(d.form === "numbers" ? [] : before);
   const [typed, type] = useState<string[]>(() => d.rows?.map((_, i) => (before[i] === undefined ? "" : String(before[i]))) ?? []);
   const [tried, setTried] = useState<{ t: Tried | null; given: unknown }>({ t: null, given: null });
   const [result, setResult] = useState<Result | null>(was?.result ?? null);
   const [remark, setRemark] = useState("");
+  const [mistake, setMistake] = useState<string | null>(null);
   const after = useRef<HTMLDivElement>(null);
   const over = result !== null;
 
@@ -62,6 +69,7 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
     if (!silent) {
       setResult(r);
       setRemark(more);
+      if (r === "wrong" && !alone) setMistake(shows(d.signs, given));
     }
     onDone(r, given);
   };
@@ -142,6 +150,11 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
               <span className={result === "right" ? "chip-ok" : result === "wrong" ? "chip-miss" : "drill__shown"}>{VERDICT[result]}</span> <span dangerouslySetInnerHTML={{ __html: remark }} />
             </p>
             <Html html={d.explanation} />
+            {mistake && (
+              <Suspense>
+                <Mistake id={mistake} from={d.id} />
+              </Suspense>
+            )}
           </div>
         )}
       </div>

@@ -5,6 +5,7 @@ import { parse } from "yaml";
 import { isBrief, keyOf, type DrillView, type FamilyView, type PileItem, type PileView } from "./drill";
 import { escapeHtml, inline, md } from "./render";
 import { ROOT, listDir, type LeanRecord } from "./repo";
+import { signOf, type Signs } from "./study/signs";
 
 const DIR = path.join(ROOT, "library", "drills");
 
@@ -49,6 +50,29 @@ function read() {
   return (g.__archeDrills = { piles, drills });
 }
 
+interface RawMistake {
+  id: string;
+  says: string;
+  signs: Record<string, unknown>;
+  ask: string[];
+  /** Those that use an idea of their own page. */
+  later?: string[];
+  earlier: string[];
+}
+const m = globalThis as typeof globalThis & { __archeMistakes?: RawMistake[]; __archeSigns?: Map<string, Signs[]> };
+/** The mistakes of library/mistakes, in their order. */
+export const mistakes = () =>
+  (m.__archeMistakes ??= listDir("library/mistakes").flatMap((f) =>
+    f.endsWith(".yaml") ? (parse(readFileSync(path.join(ROOT, "library", "mistakes", f), "utf8")) as { mistakes: RawMistake[] }).mistakes : [],
+  ));
+/** For each drill, which wrong answers show which mistake. */
+function signs() {
+  if (m.__archeSigns) return m.__archeSigns;
+  const out = new Map<string, Signs[]>();
+  for (const { id, signs } of mistakes()) for (const [drill, sign] of Object.entries(signs)) out.set(drill, [...(out.get(drill) ?? []), { of: id, sign: signOf(sign) }]);
+  return (m.__archeSigns = out);
+}
+
 export type Figure = (name: string) => string | null;
 export const drillFigure: Figure = (name) => {
   const file = path.join(DIR, "figures", `${name}.svg`);
@@ -89,6 +113,7 @@ function view(d: RawDrill): DrillView {
     rows: d.rows?.map((r) => ({ label: inline(r) })),
     make: d.make,
     answer: keyOf(d.answer),
+    signs: signs().get(d.id),
   };
 }
 

@@ -183,7 +183,7 @@ $$m_{rr} + \frac{n - 1}r\,m_r = \frac1{c^2}\,m_{tt} .$$
 
 For $n = 1$ this is a string at once. For $n = 3$ the factor is $2$, and it is just what the product rule gives for $r\,m$. For $n = 2$ the factor is $1$, and [no such trick][^odd-n] works.
 
-[^odd-n]: We take this on trust: in $5, 7, 9, \dots$ dimensions a longer trick of the same kind works, and there too it becomes silent after a push. In spaces with an even number of dimensions it never does.
+[^odd-n]: We take this on trust: in $5, 7, 9, \dots$ dimensions a longer trick of the same kind works, and there too it becomes silent after a push. In spaces with an even number of dimensions it never becomes silent for good, for anyone who hears anything at all.
 
 And on the line, where the equation is simplest, a push does not end. So the silence after a clap is not a matter of course. We speak in syllables, and one note of a melody is over when the next one begins. This would be harder in a space where no sound has an end. [Three is the first number of dimensions][^first] in which they do.
 

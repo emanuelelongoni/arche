@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { bound, fair, plan, value, type P } from "../../components/study/hands/lin-inequalities/bakery.ts";
 import { add, clip, decide, inside, proves, type Row } from "../../components/study/hands/lin-inequalities/rows.ts";
+import { against, least, most as worst, num, pays, solve, type Game } from "../../components/study/hands/lin-inequalities/strategies.ts";
 import { either, type P as Point } from "../../components/study/hands/lin-inequalities/wall.ts";
 import { circle, cut, eigen, value as at, without, type Mat, type V3 } from "../../components/study/hands/lin-perturb/forms.ts";
 import { matrix, tooMuch, transfers } from "../../components/study/hands/lin-perturb/horn.ts";
+import { border, point, shadow, size, vector, type C, type Tri } from "../../components/study/hands/lin-perturb/range.ts";
 import { eigenvalues, parts as groups, radii } from "../../components/study/hands/lin-perturb/roots.ts";
 import { SIGNS, factor, image, parts } from "../../components/study/hands/lin-several/signs.ts";
 import { block, dimension, most, quarrel, quarrels, type Place } from "../../components/study/hands/lin-several/units.ts";
@@ -158,5 +160,47 @@ test("no plan earns more than fair prices allow, and in the bakery they meet at 
     assert.ok(best <= least);
     if (b[0] === 4) assert.deepEqual([best, least], [14, 14]);
     if (b[0] === 7) assert.deepEqual([best, least], [18, 18]);
+  }
+});
+
+test("in every small game both sides hold the same number, openly or by chance", () => {
+  for (const [a, b, c, d] of lists(4, -3, 4)) {
+    const g: Game = [[a, b], [c, d]];
+    const { p, q, v, open } = solve(g);
+    for (const s of [p, q]) assert.ok(num(s) >= 0 && num(s) <= 1);
+    assert.deepEqual(least(against(g, p)), v);
+    assert.deepEqual(worst(pays(g, q)), v);
+    assert.equal(open, Math.max(Math.min(a, b), Math.min(c, d)) === Math.min(Math.max(a, c), Math.max(b, d)));
+  }
+});
+
+test("the values on unit vectors are the shadow of the sphere", () => {
+  const times = (x: C, y: C): C => [x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]];
+  const bar = ([x, y]: C): C => [x, -y];
+  const angles = range(0, 7).map((k) => (k * Math.PI) / 4);
+  for (const [a0, a1, d0, d1, b] of lists(5, -1, 2).filter((l) => l[4] >= 0)) {
+    const m: Tri = { a: [a0, a1], d: [d0, d1], b };
+    const { long, short, right } = size(m);
+    const middle: C = [(a0 + d0) / 2, (a1 + d1) / 2];
+    for (const t of range(0, 4).map((k) => (k * Math.PI) / 8)) {
+      for (const s of angles) {
+        const [v1, v2]: [C, C] = [[Math.cos(t), 0], [Math.sin(t) * Math.cos(s), Math.sin(t) * Math.sin(s)]];
+        const p = point(v1, v2);
+        close(Math.hypot(...p), 1);
+        const parts = [times(m.a, times(bar(v1), v1)), times([b, 0], times(bar(v1), v2)), times(m.d, times(bar(v2), v2))];
+        const value = shadow(m, p);
+        [0, 1].forEach((i) => close(value[i], parts.reduce((sum, x) => sum + x[i], 0)));
+        assert.ok(value[0] <= right + 1e-9);
+        const [w1, w2] = vector(p);
+        point(w1, w2).forEach((x, i) => close(x, p[i], 1e-6));
+        // The sum of the distances from the eigenvalues, which are the foci.
+        assert.ok(Math.hypot(value[0] - a0, value[1] - a1) + Math.hypot(value[0] - d0, value[1] - d1) <= 2 * long + 1e-9);
+      }
+    }
+    for (const [x, y] of border(m)) {
+      const r = Math.hypot(x - middle[0], y - middle[1]);
+      assert.ok(r <= long + 1e-9 && r >= short - 1e-9);
+      if (b) close(Math.hypot(x - a0, y - a1) + Math.hypot(x - d0, y - d1), 2 * long);
+    }
   }
 });

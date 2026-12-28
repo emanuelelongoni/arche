@@ -23,14 +23,14 @@ What would you ask for a round? How often would you take the left hand?
 Suppose first that you always do the same, and that I know it.
 
 :::pause
-You always hide the coin on the left, or always on the right. What do I win in each round? And the other way round: what do I win if I always guess the same and you know it?
+You always hide the coin on the left, or always on the right. What do I win in each round, if I guess as well as I can? And the other way round: what do I win if I always guess the same and you know it?
 +++
 If it is always on the left, I guess left and win $2$. If it is always on the right, I win $1$. So your best fixed choice is the right hand, and I am sure to win $1$.
 
 If I always guess left, you hide it on the right. If I always guess right, you hide it on the left. Then I win $0$.
 :::
 
-There is a gap. If you have to commit yourself first, I win $1$. If I have to, I win $0$. *Whoever comes second has the advantage.* So the question what the game is worth has no answer yet.
+There is a gap. If you have to commit yourself first, I win $1$. If I have to, I win $0$. *In this game whoever comes second has the advantage.* So the question what the game is worth has no answer yet.
 
 ## Choosing by chance
 
@@ -46,11 +46,11 @@ With $q = \frac13$ you pay at most $\frac23$ on average, whatever I do. That is 
 
 And I? I guess left with the probability $p$. If the coin is on the left, I win $2p$ on average, and if it is on the right, $1 - p$. With $p = \frac13$ both are $\frac23$. So I win at least $\frac23$ on average, whatever you do.
 
-You can prevent more than $\frac23$, and I can secure $\frac23$. *So the game is worth $\frac23$ to me*, and this is a fair price for a round.
+You can keep me from winning more than $\frac23$ on average, and I can secure $\frac23$. *So the game is worth $\frac23$ to me*, and this is a fair price for a round.
 
 ::live lin-inequalities/game
 
-Look at my number once more. Left pays twice as much, and yet I guess left only once in three rounds. The larger prize makes you avoid the left hand, and I have to follow you.
+Look at my number once more. Left pays twice as much, and yet I guess left only once in three rounds. A hit on the left brings twice as much, so half as many guesses there are enough to make both hands equally expensive for you. If I guessed left more often, you would take the right hand, and I would get less.
 
 :::recall guess
 This was your guess about the coin:
@@ -60,15 +60,15 @@ This was your guess about the coin:
 
 ## Rows against columns
 
-In general the first player chooses among $m \ge 1$ rows and the second among $n \ge 1$ columns of a real matrix $A$. If the choices are the row $i$ and the column $j$, the first one receives $a_{ij}$ from the second. A negative number means that the first one pays. For the coin
+In general the first player chooses among $m \ge 1$ rows and the second among $n \ge 1$ columns of a real matrix $A$. If the choices are the row $i$ and the column $j$, the first one receives $a_{ij}$ from the second. A negative number means that the first one pays. For the coin I am the first player. The rows are my guesses, left and right, and the columns are your hands:
 
 $$A = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix} .$$
 
-Choosing by chance is a list of probabilities: a column $p \ge 0$ of length $m$ with the sum $1$ for the first player, and a column $q \ge 0$ of length $n$ with the sum $1$ for the second. Let $P$ and $Q$ be the sets of these columns. If both choose independently of each other, the first one receives on average
+Choosing by chance is now a list of probabilities: a column $p$ of length $m$ for the first player and a column $q$ of length $n$ for the second. We write $p \ge 0$ if no entry is negative. So let $P$ be the set of the columns $p \ge 0$ of length $m$ with the sum $1$, and $Q$ the same for the length $n$. My $\frac13$ from before has become the column with the entries $\frac13$ and $\frac23$. If both choose independently of each other, the first one receives on average
 
 $$\sum_{i, j} p_ia_{ij}q_j = p^{\mathsf T}Aq .$$
 
-The entries of $A^{\mathsf T}p$ are what the choice $p$ brings against each single column. Every $q$ gives an average of them. So with $p$ the first player is sure of the least entry of $A^{\mathsf T}p$, and with $q$ the second one pays at most the largest entry of $Aq$.
+Here $A^{\mathsf T}$ is the matrix $A$ with rows and columns exchanged. The entries of $A^{\mathsf T}p$ are what the choice $p$ brings against each single column. Every $q$ gives an average of them. So with $p$ the first player is sure of the least entry of $A^{\mathsf T}p$, and with $q$ the second one pays at most the largest entry of $Aq$.
 
 :::pause
 Why is what the first player can be sure of, with any $p$, never larger than the limit that the second one can keep, with any $q$?
@@ -76,7 +76,7 @@ Why is what the first player can be sure of, with any $p$, never larger than the
 Let both play. Then the average $p^{\mathsf T}Aq$ is at least the first number and at most the second one.
 :::
 
-So again there are numbers from below and numbers from above, and if two of them are equal, both choices are the best possible. For the coin they met. The theorem says that they always do:
+So again there are numbers from below and numbers from above, and if one from below is equal to one from above, both choices are the best possible. For the coin they met. The theorem says that they always do:
 
 :::atom geo.convex.minimax | The theorem of von Neumann
 Let $A$ be a real matrix with $m \ge 1$ rows and $n \ge 1$ columns, and let $P$ and $Q$ be as above. There are $p \in P$, $q \in Q$ and a number $v$ with
@@ -90,15 +90,15 @@ $$\max_{p \in P}\,\min_{q \in Q}\, p^{\mathsf T}Aq = \min_{q \in Q}\,\max_{p \in
 This number $v$ is called the *value* of the game.
 :::
 
-John von Neumann proved it in 1928. *If both choose by chance, it is no disadvantage to announce one's probabilities first.*
+John von Neumann proved it in 1928. *It is no disadvantage to have to announce one's probabilities first, if one chooses them well.*
 
-## The two problems of the bakery
+## A plan and its prices
 
-The numbers from below and from above resemble [the plans and the prices of a linear program](/read/dev.lin.inequalities.best.two-offers). Can one turn the game into one? The second player looks for a $q \in Q$ with
+The numbers from below and from above resemble [the plans and the prices of a linear program](/read/dev.lin.inequalities.best.two-offers). There a plan $x \ge 0$ with $Ax \le b$ is to earn as much as possible, and prices $y \ge 0$ with $A^{\mathsf T}y \ge c$ are to cost as little as possible. If there is a plan and the earnings are bounded, the best plan and the best prices give the same number. Can one turn the game into such a pair? The second player looks for a $q \in Q$ with
 
 $$Aq \le v \quad \text{in every row}$$
 
-and with the smallest possible $v$. The trouble is that $v$ is unknown too.
+and with the smallest possible $v$. But $v$ is unknown too, and the sum of $q$ must be exactly $1$. This does not have the right form yet.
 
 First we make all entries of $A$ positive, by adding one large number $s$ to all of them. Then every average rises by $s$, and nothing else changes in the game. Now $v$ must be positive.
 
@@ -110,15 +110,15 @@ $Aq \le v$ in every row becomes $Ax \le 1$ in every row. The sum of the entries 
 For the first player $A^{\mathsf T}p \ge v$ in every row, so $A^{\mathsf T}y \ge 1$ in every row, and $y_1 + \dots + y_m = \frac1v$ is to be as *small* as possible.
 :::
 
-These are the two problems of the bakery, with only ones in place of the earnings and of the supplies. *The second player makes a plan, and the first one names the prices.* There is a plan, $x = 0$. And the sums are bounded, because the entries of $A$ are positive: from $Ax \le 1$ follows $x_j \le \frac1{a_{1j}}$. So by the theorem on duality there are a best $x$ and a best $y$ with the same sum $w$. It is positive, since a small positive $x$ is allowed as well. Go back with $q = \frac1wx$, $p = \frac1wy$ and $v = \frac1w$, and the theorem is proved.
+These are the two problems of a linear program, in which all entries of $b$ and $c$ are $1$. *The second player makes a plan, and the first one names the prices.* There is a plan, $x = 0$. And the sums are bounded, because the entries of $A$ are positive: because $x \ge 0$ too, $Ax \le 1$ gives $x_j \le \frac1{a_{1j}}$. So by the theorem on duality there are a best $x$ and a best $y$ with the same sum $w$. This sum is positive, since a small positive $x$ is allowed as well. Now go back with $q = \frac1wx$ and $p = \frac1wy$. In the game with the added $s$ they secure $\frac1w$ for the first player and limit the second one's payment to $\frac1w$. So in the old game they do this with $v = \frac1w - s$, and the theorem is proved.
 
-This says more than that the best choices exist. One can calculate them like a best plan, and if all $a_{ij}$ are rational, [there are rational ones](/read/dev.lin.inequalities.none.zero-below-minus-two).
+This says more than that the best choices exist. One can calculate them from a best plan, and if all $a_{ij}$ are rational, [there are rational ones](/read/dev.lin.inequalities.none.zero-below-minus-two).
 
-When George Dantzig told von Neumann about linear programs in the autumn of 1947, von Neumann saw this connection at once, for he knew the game.
+When George Dantzig told von Neumann about linear programs in the autumn of 1947, von Neumann saw this connection at once, for he knew the theorem on games.
 
 ## A wall for the hider
 
-One can also see the weights. Each hand of yours is a column of $A$: a list of what I win with each of my guesses. Left is the point $(2, 0)$, right is $(0, 1)$. By chance you reach [every point of the segment between them][^wall].
+One can also see the probabilities in a picture. Each hand of yours is a column of $A$: a list of what I win with each of my guesses. Left is the point $(2, 0)$, right is $(0, 1)$. By chance you reach [every point of the segment between them][^wall].
 
 [^wall]: ![wall]
   The points $(2, 0)$ and $(0, 1)$ and the segment between them. A corner comes from the lower left along the diagonal until it touches the segment.
@@ -131,7 +131,7 @@ The points of the segment are $(2q, 1 - q)$. Both coordinates are at most $v$ fo
 The line has the equation $z_1 + 2z_2 = 2$, or, with coefficients whose sum is $1$, $\frac13z_1 + \frac23z_2 = \frac23$. These coefficients are my probabilities. For each hand of yours the average of my two gains with these weights is $\frac23$.
 :::
 
-This is a second proof, for all sizes. Let $v'$ be a number that the second player cannot keep to. So no point $Aq$ has all coordinates at most $v'$. The set $K$ of all points that have in every coordinate at least as much as some $Aq$ is convex and closed, and $(v', \dots, v')$ is not in it. So [there is a wall between them](/read/dev.geo.between.wall.sea-and-garden): a vector $u$ with $u \cdot z > v'(u_1 + \dots + u_m)$ for all $z \in K$.
+The same idea gives a second proof, for all sizes. Let $v'$ be a number that the second player cannot keep to. So no point $Aq$ has all coordinates at most $v'$. The set $K$ of all points that have in every coordinate at least as much as some $Aq$ is convex, and it is closed because $Q$ is closed and bounded. The point $(v', \dots, v')$ is not in it. So [there is a wall between them, a hyperplane with the point on one side and $K$ on the other](/read/dev.geo.between.wall.sea-and-garden): a vector $u$ with $u \cdot z > v'(u_1 + \dots + u_m)$ for all $z \in K$.
 
 :::pause
 In $K$ every coordinate may grow as much as one likes. What does this say about the entries of $u$? How does one get a $p \in P$ from $u$, and what does it secure?
@@ -139,7 +139,7 @@ In $K$ every coordinate may grow as much as one likes. What does this say about 
 If $u_i$ were negative, $u \cdot z$ would fall below every number when $z_i$ grows. So $u \ge 0$, and $u \ne 0$ because the inequality is strict. Divide $u$ by the sum of its entries. This gives $p \in P$ with $p^{\mathsf T}Aq > v'$ for all $q \in Q$.
 :::
 
-So whatever limit the second player cannot keep, the first one can secure. Let $v$ be the least limit that the second one can keep; there is one, because $Q$ is closed and bounded. The first player can secure every $v' < v$, and since $P$ is closed and bounded too, also $v$ itself.
+So whatever limit the second player cannot keep, the first one can secure. Let $v$ be the least limit that the second one can keep; there is one, because $Q$ is closed and bounded. The first player can secure every $v' < v$, and since $P$ is closed and bounded too, also $v$ itself. Together with a $q$ that keeps the limit $v$, this is the theorem.
 
 ::proofs plan-or-wall
 
@@ -151,7 +151,7 @@ The value is an average. In a single round of the coin I win $2$, $1$ or $0$, an
 
 It also rests on the rule that the one wins exactly what the other loses. If both can lose together, as two drivers can who meet in a narrow street, it may matter very much who commits themselves first.
 
-And the best choice is careful, not greedy. With $p = \frac13$ I secure $\frac23$ against everybody, and against this coin I never get more.
+And the best choice is careful, not greedy. With $p = \frac13$ I secure $\frac23$ on average against everybody, and in this game I get exactly that on average, however badly you play.
 
 :::pause
 Suppose you hide the coin on the left half of the time, out of habit, and I know it. What should I do, and what do I win on average? What do I risk?
@@ -159,7 +159,7 @@ Suppose you hide the coin on the left half of the time, out of habit, and I know
 If I always guess left, I win $2 \cdot \frac12 = 1$ on average, more than $\frac23$. But if you notice it and always take the right hand, I win nothing.
 :::
 
-:::write pair proof | A pair is a proof, from memory
+:::write pair proof | Why two choices prove the value
 Let $A$ be a real matrix with $m \ge 1$ rows and $n \ge 1$ columns. Let $p \in P$, $q \in Q$ and a number $v$ be given. Suppose that every entry of $A^{\mathsf T}p$ is at least $v$ and every entry of $Aq$ is at most $v$.
 
 (a) Show that $p^{\mathsf T}Aq' \ge v$ for all $q' \in Q$ and $p'^{\mathsf T}Aq \le v$ for all $p' \in P$.
@@ -179,9 +179,9 @@ What is $p^{\mathsf T}Aq'$, seen as an average of the entries of $A^{\mathsf T}p
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a game with finitely many choices on each side, in which one side wins what the other loses, there is a number $v$: the first side can secure at least $v$ on average, and the second can prevent more.
-- For this both choose by chance, with suitable probabilities. Without chance there can be a gap.
-- One choice for each side with the same number $v$ is a proof that $v$ is the value.
-- After one number is added to all entries, so that they are positive, the best choices are the best plan and the best prices of a linear program.
+- For this both may have to choose by chance, with suitable probabilities. Without chance there can be a gap.
+- A choice that secures $v$ and a choice of the other side that limits the average to $v$ prove together that $v$ is the value.
+- After one number is added to all entries, so that they are positive, a linear program gives the best choices: its best plan and its best prices, each divided by the sum of its entries.
 :::
 
 ## Problems
@@ -201,7 +201,7 @@ You hide the coin in one of $n \ge 1$ boxes, and I guess the box. If I find it i
 
 $$\frac1v = \frac1{a_1} + \dots + \frac1{a_n} .$$
 
-(b) With these $p$ I win exactly $v$ on average, wherever the coin is. If you hide it in the box $i$ with the same probability $q_i = \frac v{a_i}$, I win $a_iq_i = v$ on average with every guess $i$. So $p$ secures $v$ and $q$ limits me to $v$, and $v$ is the value.
+(b) With these $p$ I win exactly $v$ on average, wherever the coin is. If you hide it in the box $i$ with the same probabilities, $q_i = \frac v{a_i}$, I win $a_iq_i = v$ on average with every guess $i$. So $p$ secures $v$ and $q$ limits me to $v$, and $v$ is the value.
 
 (c) At first $\frac1v = 10$ and $v = \frac1{10}$. Then $\frac1v = 9 + \frac1{1000}$, and $v$ is a little less than $\frac19$. *For me a thousandfold prize in one box is worth no more than one box less to search.*
 :::
@@ -211,7 +211,7 @@ A game is called symmetric if $m = n$ and $a_{ij} = -a_{ji}$ for all $i$ and $j$
 
 (a) Show that $p^{\mathsf T}Ap = 0$ for every $p \in P$, and conclude that the value of a symmetric game is $0$.
 
-(b) Rock beats scissors, scissors beat paper, and paper beats rock. Who wins receives $1$, but a win with paper brings $2$. If both choose the same, nobody pays. Which move should become more frequent than the others?
+(b) Rock beats scissors, scissors beat paper, and paper beats rock. The loser pays $1$ to the winner, but $2$ if the winner has played paper. If both choose the same, nobody pays. With which probabilities should one play? Which move is the most frequent one?
 +++ hint
 (a) Let $p$, $q$ and $v$ be as in the theorem. Play $p$ against $p$, and $q$ against $q$. (b) Look for probabilities with which every move of the other side brings $0$ on average.
 +++
@@ -221,5 +221,5 @@ A game is called symmetric if $m = n$ and $a_{ij} = -a_{ji}$ for all $i$ and $j$
 
 $$A = \begin{pmatrix} 0 & -2 & 1 \\ 2 & 0 & -1 \\ -1 & 1 & 0 \end{pmatrix} .$$
 
-We look for $p$ with $A^{\mathsf T}p = 0$: $2p_2 = p_3$, $2p_1 = p_3$ and $p_1 = p_2$. So $p = (\frac14, \frac14, \frac12)$. It secures $0$, and by (a) nothing better is possible. *Paper has become more valuable, and so one should play scissors more often.*
+We look for $p$ with $A^{\mathsf T}p = 0$: $2p_2 = p_3$, $2p_1 = p_3$ and $p_1 = p_2$. So $p = (\frac14, \frac14, \frac12)$. It secures $0$, and by (a) nothing better is possible. No other $p$ secures $0$: for this we need $2p_2 \ge p_3$, $p_3 \ge 2p_1$ and $p_1 \ge p_2$, so $2p_2 \ge p_3 \ge 2p_1 \ge 2p_2$, and all of these are equal. *Paper has become more valuable, and so one plays scissors most often.*
 :::

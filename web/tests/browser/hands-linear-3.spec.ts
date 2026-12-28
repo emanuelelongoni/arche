@@ -94,3 +94,26 @@ test("a plan and prices are led to each other until they meet", async ({ page })
   for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowDown");
   await expect(plate).toContainText("They meet at 14. Both are the best.");
 });
+
+test("both sides of a game move until they hold the same number", async ({ page }) => {
+  await open(page, "/read/dev.lin.inequalities.game.left-or-right");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("Move the two points until the dashed lines are at the same height.");
+  for (const name of ["How often the guesser says left", "How often the coin is hidden left"]) {
+    await plate.getByRole("slider", { name }).focus();
+    for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowLeft");
+  }
+  await expect(plate).toContainText("They meet: the game is worth");
+  await plate.getByRole("button", { name: "one guess is always better" }).click();
+  await expect(plate).toContainText("In this game chance is not needed.");
+});
+
+test("a point of the sphere has its shadow among the values", async ({ page }) => {
+  await open(page, "/read/dev.lin.perturb.range.shadow-of-a-sphere");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("The value is 0.60.");
+  await plate.getByRole("button", { name: "to the back of the sphere" }).click();
+  await expect(plate.getByRole("button", { name: "to the front of the sphere" })).toBeVisible();
+  await plate.getByRole("button", { name: "a normal matrix" }).click();
+  await expect(plate).toContainText("The shadow is only the segment between the two eigenvalues.");
+});

@@ -1,9 +1,9 @@
 # How the two proofs of the minimax theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement above
 # uses the one below.
 alt: >-
-  Two proofs that a finite game has a value, drawn as two stems. The left one turns the game into two linear programs and uses that the
-  best plan and the best prices have the same value. The right one looks for a wall between a point and a closed convex set. Both stand on
-  finitely many choices on each side.
+  Two proofs that a finite game has a value, drawn as two stems. The left one makes the entries positive, so that the duality of linear
+  programs gives a plan and prices with the same sum. The right one uses that the set of the reachable points is convex and closed, so
+  that a point outside has a wall, and the wall gives the probabilities.
 caption: 'The proof on the left shows how to calculate the best choices. The one on the right shows why chance helps: it makes the set of the reachable points convex.'
 height: {wide: 640, narrow: 740}
 ground: {wide: 490, narrow: 584}
@@ -25,19 +25,24 @@ rooms:
     text: 'duality of<br>linear programs'
     wide: [22, 376, 34, 90]
     narrow: [21, 420, 39, 126]
-  closed:
-    text: 'what can be<br>reached is convex<br>and closed'
-    wide: [78, 376, 34, 112]
+  outside:
+    text: 'a point outside<br>has a wall'
+    wide: [78, 376, 34, 90]
     narrow: [79, 420, 39, 126]
-  ground:
-    text: 'finitely many choices, taken by chance'
-    wide: [50, 564, 54, 70]
-    narrow: [50, 664, 84, 70]
+  positive:
+    text: 'positive entries,<br>so bounded sums'
+    wide: [22, 564, 34, 84]
+    narrow: [21, 664, 39, 90]
+    tone: ground
+  closed:
+    text: 'a convex and<br>closed set'
+    wide: [78, 564, 34, 84]
+    narrow: [79, 664, 39, 90]
     tone: ground
 struts:
   - [plan, goal, 14, -20]
   - [wall, goal, 14, 20]
   - [duality, plan, 14, 0]
-  - [closed, wall, 14, 0]
-  - [ground, duality, 14, -16]
-  - [ground, closed, 14, 16]
+  - [outside, wall, 14, 0]
+  - [positive, duality, 14, 0]
+  - [closed, outside, 14, 0]

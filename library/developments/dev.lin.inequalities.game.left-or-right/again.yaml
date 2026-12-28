@@ -1,16 +1,16 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Without chance
   ask: 'A coin is hidden in the left or in the right hand. Whoever finds it gets $2$ on the left and $1$ on the right. What does the guesser win if one of the two has to announce a fixed choice?'
-  say: 'If the hider has to, they take the right hand, and the guesser wins $1$. If the guesser has to, the coin is in the other hand, and the guesser wins $0$. So without chance there is a gap.'
+  say: 'If the hider has to, they take the right hand, and the guesser wins $1$. If the guesser has to, the coin is in the other hand, and the guesser wins $0$. So without chance there is a gap in this game.'
 - part: Choosing by chance
   ask: 'What are the best probabilities for both sides, and what is the game with the coin worth?'
   say: 'The hider takes the left hand with the probability $\frac13$, so that both guesses bring $\frac23$ on average. The guesser says left with the probability $\frac13$ and wins $\frac23$ on average, wherever the coin is. So the value is $\frac23$.'
 - part: Rows against columns
   ask: 'What does the theorem of von Neumann say about a game with finitely many choices on each side, in which one side wins what the other loses?'
   say: 'There are probabilities for both sides and a number $v$ with which the first side gets at least $v$ on average against every choice, and the second one pays at most $v$ on average against every choice.'
-- part: The two problems of the bakery
+- part: A plan and its prices
   ask: 'How does a game become a pair of linear programs?'
-  say: 'Add a number to all entries so that they are positive. Divide the probabilities by the unknown $v$. Then the second player looks for an $x \ge 0$ with $Ax \le 1$ in every row and the largest sum, and the first one for a $y \ge 0$ with $A^{\mathsf T}y \ge 1$ in every row and the smallest sum.'
+  say: 'Add a number to all entries so that they are positive. Divide the probabilities by the unknown $v$. Then the second player looks for an $x \ge 0$ with $Ax \le 1$ in every row and the largest sum, and the first one for a $y \ge 0$ with $A^{\mathsf T}y \ge 1$ in every row and the smallest sum. At the end one divides both by their common sum $w$, and the value is $\frac1w$ minus the added number.'
 - part: A wall for the hider
   ask: 'The second player cannot keep the limit $v^\prime$. How does one see that the first player can secure more than $v^\prime$?'
   say: 'No point $Aq$ has all coordinates at most $v^\prime$. So a wall separates $(v^\prime, \dots, v^\prime)$ from the points that have in every coordinate at least as much as some $Aq$. Its coefficients are not negative. Divided by their sum they are the probabilities of the first player.'

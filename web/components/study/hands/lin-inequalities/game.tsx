@@ -9,7 +9,7 @@ const GIVEN: { name: string; g: Game }[] = [
   { name: "the coin", g: [[2, 0], [0, 1]] },
   { name: "nine on the left", g: [[9, 0], [0, 1]] },
   { name: "win or lose one", g: [[1, -1], [-1, 1]] },
-  { name: "one row is better", g: [[3, 1], [2, 0]] },
+  { name: "one guess is always better", g: [[3, 1], [2, 0]] },
 ];
 const own = kept<{ g: Game; p: Q; q: Q }>({ g: GIVEN[0].g, p: quo(1, 2), q: quo(1, 2) });
 const n1 = (x: number) => +x.toFixed(1);
@@ -75,7 +75,7 @@ export default function Play() {
   return (
     <>
       <p>
-        What the guesser gets: {cell(0, 0, "Hidden left, guessed left")} if the coin is left and is guessed left, {cell(1, 1, "Hidden right, guessed right")} if it is right and is guessed right. If the guess is left but the coin is right {cell(0, 1, "Hidden right, guessed left")}, and the other way round {cell(1, 0, "Hidden left, guessed right")}.
+        What the guesser gets: {cell(0, 0, "Hidden left, guessed left")} if the coin is left and is guessed left, {cell(1, 1, "Hidden right, guessed right")} if it is right and is guessed right. If the guess is left but the coin is right {cell(0, 1, "Hidden right, guessed left")}, and the other way round {cell(1, 0, "Hidden left, guessed right")}. With a negative number the guesser pays. The thick line shows the worse one of the two averages.
       </p>
       <Choose names={GIVEN.map((x) => x.name)} at={GIVEN.findIndex((x) => x.g.flat().join() === g.flat().join())} on={(i) => own.set({ g: GIVEN[i].g, p: quo(1, 2), q: quo(1, 2) })} label="A game to begin with" />
       <div className="duo duo--even" style={{ alignItems: "start" }}>

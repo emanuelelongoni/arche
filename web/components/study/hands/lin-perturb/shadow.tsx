@@ -9,13 +9,13 @@ import "./shadow.css";
 
 /** The eye: to the right, up, and towards the reader. */
 const [RIGHT, UP, TO]: V3[] = [
-  [0.848, -0.53, 0],
-  [-0.195, -0.312, 0.93],
-  [0.493, 0.7885, 0.368],
+  [0.848, 0.53, 0],
+  [-0.195, 0.312, 0.93],
+  [0.493, -0.7885, 0.368],
 ].map((v) => v.map((x) => x / Math.hypot(...v))) as V3[];
 const n1 = (x: number) => +x.toFixed(1);
 const [CX, CY, R] = [170, 160, 118];
-const S = 46;
+const S = 45;
 const X = (v: number) => n1(170 + S * v);
 const Y = (v: number) => n1(160 - S * v);
 /** Circles on the sphere, of equal height and through the two poles. */
@@ -31,11 +31,14 @@ const GIVEN: { name: string; m: Tri }[] = [
   { name: "both to the left", m: { a: [-1, 0], d: [-0.5, 0], b: 3 } },
 ];
 const own = kept<{ m: Tri; p: V3 }>({ m: GIVEN[0].m, p: [0.6, 0, 0.8] });
-const half = (v: number) => clamp(Math.round(v * 2) / 2, -3, 3);
+const half = (v: number) => clamp(Math.round(v * 2) / 2, -2, 2);
 const show = (x: number) => dec(x, Math.abs(x * 100 - Math.round(x * 100)) < 1e-7 && Math.abs(x * 2 - Math.round(x * 2)) < 1e-9 ? (Math.abs(x % 1) < 1e-9 ? 0 : 1) : 2);
 const complex = ([x, y]: C) => (Math.abs(y) < 5e-3 ? show(x) : Math.abs(x) < 5e-3 ? `${show(y)}i` : `${show(x)} ${y < 0 ? "−" : "+"} ${show(Math.abs(y))}i`);
 
-/** The lines of a complex plane as points of a sphere, and the values of a matrix as its shadow. */
+/** What stands before numbers that are shown rounded. */
+const round2 = (...x: number[]) => (x.some((t) => Math.abs(t * 100 - Math.round(t * 100)) > 1e-7) ? "about " : "");
+
+/** The complex lines through 0 in C² as points of a sphere, and the values of a matrix as its shadow. */
 export default function Shadow() {
   const { m, p } = own.use();
   const [ball, flat] = [useRef<SVGSVGElement>(null), useRef<SVGSVGElement>(null)];
@@ -57,7 +60,7 @@ export default function Shadow() {
   return (
     <div className="shadow">
       <p>
-        The matrix has the rows ({complex(m.a)}, <Scrub value={m.b} min={0} max={4} step={0.5} px={22} label="The entry above the diagonal" on={(b) => own.set({ m: { ...m, b } })} />) and (0, {complex(m.d)}). Move the point on the sphere, or the two eigenvalues in the plane.
+        The matrix has the rows ({complex(m.a)}, <Scrub value={m.b} min={0} max={3} step={0.5} px={22} label="The entry above the diagonal" on={(b) => own.set({ m: { ...m, b } })} />) and (0, {complex(m.d)}). Move the point on the sphere, or the two eigenvalues in the plane{same ? ", which lie on each other here" : ""}. The lines in the plane are the shadows of those on the sphere.
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => JSON.stringify(g.m) === JSON.stringify(m))} on={(i) => own.set({ m: GIVEN[i].m })} label="A matrix to begin with" />
       <div className="duo duo--even">
@@ -80,8 +83,8 @@ export default function Shadow() {
           {WIRE.map((w, i) => (
             <path key={i} className="shadow__wire" d={"M" + w.map((v) => shadow(m, v)).map(([x, y]) => `${X(x)} ${Y(y)}`).join("L")} />
           ))}
-          <Grip svg={flat} x={X(m.d[0])} y={Y(m.d[1])} now={m.d[0]} min={-3} max={3} says={`The eigenvalue ${complex(m.d)}`} kind="a" label="The second eigenvalue" move={move("d")} nudge={nudge("d")} />
-          <Grip svg={flat} x={X(m.a[0])} y={Y(m.a[1])} now={m.a[0]} min={-3} max={3} says={`The eigenvalue ${complex(m.a)}`} kind="a" label="The first eigenvalue" move={move("a")} nudge={nudge("a")} />
+          <Grip svg={flat} x={X(m.d[0])} y={Y(m.d[1])} now={m.d[0]} min={-2} max={2} says={`The eigenvalue ${complex(m.d)}`} kind="a" label="The second eigenvalue" move={move("d")} nudge={nudge("d")} />
+          <Grip svg={flat} x={X(m.a[0])} y={Y(m.a[1])} now={m.a[0]} min={-2} max={2} says={`The eigenvalue ${complex(m.a)}`} kind="a" label="The first eigenvalue" move={move("a")} nudge={nudge("a")} />
           <circle className="shadow__now" cx={X(value[0])} cy={Y(value[1])} r={6.5} />
         </svg>
       </div>
@@ -91,17 +94,17 @@ export default function Shadow() {
         </button>
       </p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
-        <p className="big">The value is {complex(value)}.</p>
+        <p className="big">The value is {round2(...value)}{complex(value)}.</p>
         <p>
-          It belongs to the vector ({complex(v1)}, {complex(v2)}) and its multiples of length 1.{" "}
+          The point on the sphere belongs to the vector ({complex(v1)}, {complex(v2)}) and its multiples of length 1{round2(...v1, ...v2) && ", with rounded numbers"}.{" "}
           {m.b === 0
             ? same
-              ? "This matrix is a multiple of the identity, and all vectors have the same value."
+              ? "This matrix is a multiple of the identity, and all unit vectors have the same value."
               : "The shadow is only the segment between the two eigenvalues."
             : same
-              ? `The shadow is a disc with the radius ${show(short)} around the only eigenvalue.`
-              : `The shadow is an ellipse with its interior, with the half-axes ${show(long)} and ${show(short)}. Where in it do the two eigenvalues lie?`}{" "}
-          The largest real part of a value is {show(right)}.
+              ? `The shadow is a disc with the radius ${round2(short)}${show(short)} around the only eigenvalue.`
+              : `The shadow is an ellipse with its interior, with the half-axes ${round2(long)}${show(long)} and ${round2(short)}${show(short)}. Where in it do the two eigenvalues lie?`}{" "}
+          The largest real part of a value is {round2(right)}{show(right)}.
         </p>
       </div>
     </div>

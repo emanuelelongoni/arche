@@ -202,6 +202,85 @@ def ShortChart (n v : ℕ) : Prop :=
     (∀ p ∈ S, 4 ≤ p.1 + p.2) ∧ (leading n z ≠ 0 → (4,0) ∈ S) ∧
     IsLeast ((fun p : ℕ × ℕ => p.1 + 3*p.2) '' S) (4*v)
 
+/-- The pole (1,z) is fixed by turn ∘ diag u. Use the actual support
+in a basis beginning there and the order formula from three-chains (c). -/
+def PolePatch (F : ℂ × ℂ → ℂ) (n v : ℕ) : Prop :=
+  ∃ (u z a b : ℂ) (S : Finset (ℕ × ℕ)) (c : ℕ × ℕ → ℂ),
+    u^(2*n) = 1 ∧ z * (u⁻¹*z) = -u ∧ b ≠ z*a ∧
+    (∀ p ∈ S, c p ≠ 0) ∧
+    (∀ x y, F (x+a*y,z*x+b*y) = ∑ p ∈ S, c p * x^p.1 * y^p.2) ∧
+    IsLeast ((fun p : ℕ × ℕ => p.1 + 3*p.2) '' (S : Set (ℕ × ℕ))) (4*v)
+
+open Polynomial in
+lemma support_short {n v : ℕ} (hn : 2 ≤ n) (h : PolePatch (polygon n) n v) :
+    ShortChart n v := by
+  obtain ⟨u,z,a,b,S,c,hu,hz,_,nz,eq,lo⟩ := h
+  have nu : u ≠ 0 := by intro t; simp [t,show 2*n ≠ 0 by omega] at hu
+  have sq : z^2 = -(u^2) := by field_simp at hz; linear_combination hz
+  have slope : n = 2 → z^2 = 1 ∨ z^2 = -1 := by
+    intro e
+    subst n
+    have : (z^2)^2 = 1 := by rw [sq,neg_sq,← pow_mul];exact hu
+    exact sq_eq_one_iff.mp this
+  have part (t : ℂ) (r : ℕ) :
+      (∑ p ∈ S, if r = p.1 + p.2 then c p * t^p.2 else 0) =
+        (if r = 4 then (1+a*t)^2 * (z+b*t)^2 else 0) +
+        (if r = 2*n then ((1+a*t)^(2*n) + (z+b*t)^(2*n)) else 0) := by
+    have poly : (∑ p ∈ S, C (c p * t^p.2) * X^(p.1+p.2)) =
+        C ((1+a*t)^2 * (z+b*t)^2) * X^4 +
+        C ((1+a*t)^(2*n) + (z+b*t)^(2*n)) * X^(2*n) := by
+      apply Polynomial.funext
+      intro x
+      simp only [eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X,eval_add]
+      calc
+        _ = ∑ p ∈ S, c p * x^p.1 * (t*x)^p.2 := by
+          apply Finset.sum_congr rfl
+          intro p _
+          rw [pow_add,mul_pow]; ring
+        _ = _ := by
+          rw [← eq]
+          simp only [polygon,show x+a*(t*x) = (1+a*t)*x by ring,
+            show z*x+b*(t*x) = (z+b*t)*x by ring,mul_pow]
+          ring
+    simpa only [finsetSum_coeff, coeff_add,coeff_C_mul_X_pow,eq_comm] using
+      congrArg (fun P : ℂ[X] => P.coeff r) poly
+  refine ⟨z,S,fun e => nu (by simp [e] at hz;exact hz),slope,?_,?_,lo⟩
+  · intro p hp
+    by_contra! small
+    have ident : (∑ j ∈ S, C (if p.1+p.2 = j.1+j.2 then c j else 0) * X^j.2) = 0 := by
+      apply Polynomial.funext
+      intro x
+      simpa [eval_finsetSum,ite_mul,show p.1+p.2 ≠ 4 by omega,
+        show p.1+p.2 ≠ 2*n by omega] using part x (p.1+p.2)
+    have e := congrArg (fun P : ℂ[X] => P.coeff p.2) ident
+    simp only [finsetSum_coeff,coeff_C_mul_X_pow,coeff_zero] at e
+    rw [Finset.sum_eq_single_of_mem p hp] at e
+    · exact nz _ hp (by simpa using e)
+    intro j _ ne
+    split_ifs <;> try rfl
+    exact (ne (Prod.ext (by omega) (by omega))).elim
+  · intro hne
+    by_contra ha
+    have t := part 0 4
+    have zer : (∑ p ∈ S, if 4 = p.1+p.2 then c p * (0:ℂ)^p.2 else 0) = 0 := by
+      apply Finset.sum_eq_zero
+      intro p hp
+      split
+      · have : p.2 ≠ 0 := by
+          intro e
+          apply ha
+          have he : p = (4,0) := Prod.ext (by dsimp;omega) e
+          rwa [← he]
+        rw [zero_pow this,mul_zero]
+      rfl
+    rw [zer] at t
+    apply hne
+    by_cases he : n = 2
+    · subst n
+      norm_num [leading] at t ⊢
+      linear_combination -t
+    simpa [leading,he,show 4 ≠ 2*n by omega] using t.symm
+
 lemma short {n v : ℕ} (h : ShortChart n v) : v = 1 := by
   obtain ⟨z, S, nz, slope, deg, pure, ⟨⟨p,hp,e⟩,lo⟩⟩ := h
   have ne : leading n z ≠ 0 := by
@@ -316,6 +395,66 @@ def groupOrder : Ext → ℕ
   | .E7 => 48
   | .E8 => 120
 
+/-- The distinguished orbit product has a single factor through a
+representative of that orbit and none through the other representatives.
+Use these multiplicities in the homogeneous formula of three-chains. -/
+def orbitData {l : Fin 3 → ℕ} (F : ℂ × ℂ → ℂ) (ns : Fin 3 → ℕ)
+    (d : ℕ) (arm : Fin 3) (i : S l) (v : ℕ) : Prop :=
+  ∃ (L : Fin d → (ℂ × ℂ) →ₗ[ℂ] ℂ) (p : Fin 3 → ℂ × ℂ),
+    (∀ x, F x = ∏ t, L t x) ∧ (∀ t, L t ≠ 0) ∧ (∀ j, p j ≠ 0) ∧
+    (∀ x, x ≠ 0 → ∀ r s, L r x = 0 → L s x = 0 → r = s) ∧
+    (∀ j, (∃ t, L t (p j) = 0) ↔ j = arm) ∧
+    v = (match i with
+      | none => d/2
+      | some q =>
+        let e := (Finset.univ.filter fun t => L t (p q.1) = 0).card
+        let m := ns q.1 - (q.2.val+1)
+        e + m * (d - 2*e) / (2*ns q.1))
+
+lemma orbitWeight {l : Fin 3 → ℕ} {F : ℂ × ℂ → ℂ} {ns : Fin 3 → ℕ}
+    {d : ℕ} {arm : Fin 3} {i : S l} {v : ℕ} (h : orbitData F ns d arm i v) :
+    v = starOrder ns d arm i := by
+  obtain ⟨L,p,_,_,nz,simple,hit,hv⟩ := h
+  cases i with
+  | none => exact hv
+  | some q =>
+    have e : (Finset.univ.filter fun t => L t (p q.1) = 0).card =
+        if q.1 = arm then 1 else 0 := by
+      split
+      · rename_i he
+        obtain ⟨t,ht⟩ := (hit q.1).mpr he
+        apply Finset.card_eq_one.mpr
+        refine ⟨t,?_⟩
+        ext r
+        simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton]
+        exact ⟨fun hr => simple _ (nz _) _ _ hr ht,by rintro rfl;exact ht⟩
+      · rename_i he
+        have miss : ¬ ∃ t, L t (p q.1) = 0 := mt (hit q.1).mp he
+        push Not at miss
+        simp [miss]
+    simpa only [starOrder,e] using hv
+
+def data (F : ℂ × ℂ → ℂ) : (g : Ext) → g.V → ℕ → Prop
+  | .A k, i, v => chart (.A k) i v
+  | .D k, .inl i, v => chart (.D k) (.inl i) v
+  | .D k, .inr (.inl i), v => chart (.D k) (.inr (.inl i)) v
+  | .D k, .inr (.inr _), v => PolePatch F (k+2) v
+  | .E6, i, v => orbitData F ![2,3,3] 6 0 i v
+  | .E7, i, v => orbitData F ![2,3,4] 8 1 i v
+  | .E8, i, v => orbitData F ![2,3,5] 12 2 i v
+
+lemma derive {G : Subgroup SU2} {B : Frame} {F : ℂ × ℂ → ℂ} :
+    ∀ {g : Ext} {i : g.V} {v}, row G B F g → data F g i v → chart g i v
+  | .A _, _, _, _, h => h
+  | .D _, .inl _, _, _, h => h
+  | .D _, .inr (.inl _), _, _, h => h
+  | .D k, .inr (.inr _), _, forms, h => by
+    rw [forms.1] at h
+    exact support_short (by omega : 2 ≤ k+2) h
+  | .E6, _, _, _, h => orbitWeight h
+  | .E7, _, _, _, h => orbitWeight h
+  | .E8, _, _, _, h => orbitWeight h
+
 /-- geo.quotient-surfaces.mckay-net.proof, from the cited geometric and character
 inputs. The old lines have the indices of the indicated chain or three arms,
 omitting the marked vertex. Only the old adjacencies are used in contactLaw.
@@ -325,7 +464,7 @@ theorem certificate (G : Subgroup SU2) [Finite G] [Nontrivial G] (g : Ext)
     (B : Frame) (F : ℂ × ℂ → ℂ) (v s : g.V → ℕ)
     (groupSize : Nat.card G = groupOrder g)
     (forms : row G B F g)
-    (charts : Invariant G B F → ∀ i, i ≠ root g → chart g i (v i))
+    (charts : Invariant G B F → ∀ i, i ≠ root g → data F g i (v i))
     (crossings : Invariant G B F → contactLaw g v s)
     (lines : Nat.card (ConjClasses G) = Nat.card {i : g.V // i ≠ root g} + 1)
     (characters : Nat.card (Irr ℂ G) = Nat.card (ConjClasses G)) :
@@ -337,7 +476,7 @@ theorem certificate (G : Subgroup SU2) [Finite G] [Nontrivial G] (g : Ext)
       (∀ i j, mult G (e i) (e j) = net g s i j) ∧ (∀ i, deg (e i) = weights g v i)) ∧
     IsIso (remove g.m (root g)) (remove (mult G) triv) := by
   have inv := invariant_of_row G B F g forms
-  obtain ⟨wv, ns⟩ := extension g v s (charts inv) (crossings inv)
+  obtain ⟨wv, ns⟩ := extension g v s (fun i hi => derive forms (charts inv i hi)) (crossings inv)
   have size : Nat.card (Irr ℂ G) = Fintype.card g.V := by
     rw [characters, lines, Nat.card_eq_fintype_card,
       Fintype.card_subtype_compl (fun i => i = root g), Fintype.card_subtype_eq]
@@ -354,3 +493,4 @@ theorem certificate (G : Subgroup SU2) [Finite G] [Nontrivial G] (g : Ext)
 
 end
 end Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.McKay
+

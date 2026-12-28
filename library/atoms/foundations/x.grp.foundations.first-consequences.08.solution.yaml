@@ -15,19 +15,25 @@ source:
 solves: x.grp.foundations.first-consequences.08
 techniques:
 - atom: tech.evaluate-a-product-two-ways
-  citation: '[[tech.evaluate-a-product-two-ways]]: the product $b\,a\,b\,c$ is evaluated as $(ba)(bc)
-    = (ba)e = ba$ and as $(b(ab))c = (be)c = bc = e$.'
+  citation: '[[tech.evaluate-a-product-two-ways]]: the product $b\,a\,b\,c$ is evaluated as $(ba)(bc) = (ba)e =
+    ba$ and as $(b(ab))c = (be)c = bc = e$.'
 references:
 - grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms
 - grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
 - tech.evaluate-a-product-two-ways
 annotations:
   technique_note:
-  - '[[tech.evaluate-a-product-two-ways]]: the product $b\,a\,b\,c$ is evaluated as $(ba)(bc) = (ba)e
-    = ba$ and as $(b(ab))c = (be)c = bc = e$.'
+  - '[[tech.evaluate-a-product-two-ways]]: the product $b\,a\,b\,c$ is evaluated as $(ba)(bc) = (ba)e = ba$ and
+    as $(b(ab))c = (be)c = bc = e$.'
   related_uses:
-  - '[[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]] is the left-hand version
-    of this proof, with every product reversed; there the right-hand version is obtained through the opposite
-    operation instead. Line B is step (1) of Exercise 7, wrong there and right here, because here $e$
-    is a right identity. The order of the lines matters for the same reason in [[grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms]],
+  - '[[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]] is the left-hand version of this
+    proof, with every product reversed; there the right-hand version is obtained through the opposite operation
+    instead. Line B is step (1) of Exercise 7, wrong there and right here, because here $e$ is a right identity.
+    The order of the lines matters for the same reason in [[grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms]],
     where the identity for one element must be shown to serve every element before it is used.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B17.lean
+  declaration: Arche.Lessons.Sol.L1.B17.first08
+  scope: For every semigroup with the stated right identity and right inverses, each equality in lines C, B, F,
+    E, H, A holds in that order and S is a group with identity e. The discussion of why the order is forced and
+    why lines D and G do not belong is left out.

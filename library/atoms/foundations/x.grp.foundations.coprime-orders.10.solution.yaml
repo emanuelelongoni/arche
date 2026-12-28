@@ -19,11 +19,11 @@ source:
 solves: x.grp.foundations.coprime-orders.10
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]:
-    a cyclic group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
+  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic
+    group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
 - atom: tech.count-elements-by-order
-  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]:
-    a cyclic group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
+  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic
+    group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.eg-sums-in-z12-against-the-bounds
@@ -34,8 +34,12 @@ references:
 - tech.count-elements-by-order
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic
-    group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
+  - '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic group has
+    one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
   related_uses:
-  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]], rows four and five; [[grp.products.crt]];
-    [[grp.foundations.cyclic-by-counting]].'
+  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]], rows four and five; [[grp.products.crt]]; [[grp.foundations.cyclic-by-counting]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.sixAndTen
+  scope: The examples in (a) and (b), the impossibility of order 6 in every group, and order 15, hence not 30, for
+    any such a, b in any cyclic group.

@@ -151,9 +151,36 @@ readings:
     shows:
       proofs: [ana.fourier-pointwise.fejer-lebesgue.proof, ana.fourier-mean.maximal.proof]
     leads:
+      fourier-converge/how-all-cuts-at-once: The bound for the largest partial sum, on which everything hangs.
       ergodic/which-averages-along-orbit-converge: Averages along an orbit converge at almost every point, by a bound for the largest average.
       multipliers/what-simplest-singular-integral: To keep the frequencies from $-N$ to $N$ is the difference of two operations, to keep those from $-N$ on and to keep those from $N+1$ on. Up to shifts of the frequencies these two are one and the same for all $N$.
       averages-settle/which-events-far-future-certain: Statements that hold with probability one are proved by bounds for the largest deviation.
     note: >-
       Carleson's theorem is quoted, as the atom says. The dates and the question of Lusin need a source on the page. The proof to show is the one from the maximal bound. That the partial sums converge at almost every point follows from their oscillation: the set where the oscillation is larger than $t$ is the same for $f$ and for $f-u$ with a finite sum of waves $u$, and $\|f-u\|$ is as small as one likes. That the limit is $f$ needs one more line: $\limsup|S_Nf-f|\le S^*(f-u)+|f-u|$. This is the pattern *bound, easy case, approximation* of the page on heat, now for points. The wrong turn: convergence in the mean gives convergence at almost every point. It gives this only for a subsequence; the usual example of intervals that run round the circle and shrink slowly shows it. Pictures: these running intervals; the
       function $S^*f$, which is at least $|f|$ at almost every point.
+
+  - id: how-all-cuts-at-once
+    question: How can one bound all cuts at once?
+    role: tangent
+    exists: dev.ana.fourier.tiles.cuts-that-move
+    answer: >-
+      Build all cuts from one stock of pieces. A number written in powers of two says which blocks of frequencies lie below it, and this alone gives a bound with a logarithm, for all orthogonal functions. For waves a block of the length $L$ is known from one number for each time of the length $\frac1L$, so a function becomes a score of tiles with the area $1$. The tiles under one top contain a common frequency and behave like a single cut. Take the loud and the heavy tiles away first. The bounds of the layers rise like a geometric series and fall like one, and no logarithm is left.
+    opening: >-
+      Drop all waves from the frequency $N$ on. This costs nothing in the mean. Now let another $N$ be chosen at each point, as badly as possible. There are far too many choices to go through them.
+    able:
+      - cut the frequencies below a number into dyadic pieces, and bound all partial sums of orthogonal functions with a logarithm
+      - read a function as a score of tiles, and say when two tiles are comparable
+      - explain how size and mass bound one tree, and why loud and heavy trees have few tops
+      - add bounds that rise and fall like geometric series
+    needs:
+      fourier-converge/does-it-converge-almost-everywhere: One bound for the largest partial sum gives convergence at almost every point.
+    helps:
+      uncertainty/what-cost-narrow: A short time needs many frequencies.
+    atoms: [ana.fourier-mean.halving, ana.tiles.average, ana.tiles.tree, ana.tiles.mass, ana.tiles.size, ana.tiles.sorting, ana.tiles.square, ana.tiles.line, ana.fourier-mean.largest]
+    shows:
+      terms: [ana.tiles.tile]
+      proofs: [ana.fourier-mean.halving.proof, ana.tiles.sorting.proof, ana.tiles.square.proof]
+    leads:
+      wavelets/what-wavelet: Pieces that are short in time, without a choice of frequency.
+    note: >-
+      The wrong turn is to pay for every length of blocks the same price, which leaves the logarithm. The heart of it is that a line has only one height at each time, so tiles that do not meet cannot share a point of it. Quote the lemma for one tree and for loud trees, and prove the counting of heavy tiles without tails and the sum of the layers. The reader draws the line and sees its tiles and tops.

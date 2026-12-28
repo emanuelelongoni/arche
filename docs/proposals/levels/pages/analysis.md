@@ -1450,10 +1450,22 @@ At a point where the function is only a little better than continuous, the parti
    - *Needs* [What can go wrong?](#fourier-converge): A continuous function whose series is not bounded at a point.
    - *Needs* [What do small averages say?](#averages): At almost every point a function is the limit of its averages over small intervals.
    - *Needs* [How close is almost everywhere to everywhere?](#limit-integral): Convergence almost everywhere, and in the mean.
+   - *Leads to* [How can one bound all cuts at once?](#fourier-converge): The bound for the largest partial sum, on which everything hangs.
    - *Leads to* [Does the average along one single orbit converge?](dynamics.md#ergodic): Averages along an orbit converge at almost every point, by a bound for the largest average.
    - *Leads to* [What does the simplest singular integral do?](#multipliers): To keep the frequencies from $-N$ to $N$ is the difference of two operations, to keep those from $-N$ on and to keep those from $N+1$ on. Up to shifts of the frequencies these two are one and the same for all $N$.
    - *Leads to* [Which events of the far future are certain?](probability.md#averages-settle): Statements that hold with probability one are proved by bounds for the largest deviation.
    - *For the writer:* Carleson's theorem is quoted, as the atom says. The dates and the question of Lusin need a source on the page. The proof to show is the one from the maximal bound. That the partial sums converge at almost every point follows from their oscillation: the set where the oscillation is larger than $t$ is the same for $f$ and for $f-u$ with a finite sum of waves $u$, and $\|f-u\|$ is as small as one likes. That the limit is $f$ needs one more line: $\limsup|S_Nf-f|\le S^*(f-u)+|f-u|$. This is the pattern *bound, easy case, approximation* of the page on heat, now for points. The wrong turn: convergence in the mean gives convergence at almost every point. It gives this only for a subsequence; the usual example of intervals that run round the circle and shrink slowly shows it. Pictures: these running intervals; the function $S^*f$, which is at least $|f|$ at almost every point.
+6. **How can one bound all cuts at once?** *(tangent)* **Exists:** `dev.ana.fourier.tiles.cuts-that-move`. 9 atoms.
+   - *Answer:* Build all cuts from one stock of pieces. A number written in powers of two says which blocks of frequencies lie below it, and this alone gives a bound with a logarithm, for all orthogonal functions. For waves a block of the length $L$ is known from one number for each time of the length $\frac1L$, so a function becomes a score of tiles with the area $1$. The tiles under one top contain a common frequency and behave like a single cut. Take the loud and the heavy tiles away first. The bounds of the layers rise like a geometric series and fall like one, and no logarithm is left.
+   - *Opening:* Drop all waves from the frequency $N$ on. This costs nothing in the mean. Now let another $N$ be chosen at each point, as badly as possible. There are far too many choices to go through them.
+   - *Afterwards the reader can* cut the frequencies below a number into dyadic pieces, and bound all partial sums of orthogonal functions with a logarithm
+   - *Afterwards the reader can* read a function as a score of tiles, and say when two tiles are comparable
+   - *Afterwards the reader can* explain how size and mass bound one tree, and why loud and heavy trees have few tops
+   - *Afterwards the reader can* add bounds that rise and fall like geometric series
+   - *Needs* [Does the series converge at almost every point?](#fourier-converge): One bound for the largest partial sum gives convergence at almost every point.
+   - *Helped by* [What does it cost to be narrow?](#uncertainty): A short time needs many frequencies.
+   - *Leads to* [What does a wavelet do?](#wavelets): Pieces that are short in time, without a choice of frequency.
+   - *For the writer:* The wrong turn is to pay for every length of blocks the same price, which leaves the logarithm. The heart of it is that a line has only one height at each time, so tiles that do not meet cannot share a point of it. Quote the lemma for one tree and for loud trees, and prove the counting of heavy tiles without tails and the sum of the layers. The reader draws the line and sees its tiles and tops.
 
 <a id="fourier-transform"></a>
 

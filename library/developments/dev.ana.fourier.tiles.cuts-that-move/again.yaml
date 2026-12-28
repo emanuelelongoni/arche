@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Every number writes its own cut
+  ask: Why does a bound for all cuts below $2^k$ cost only a power of $k$, and not of $2^k$?
+  say: 'Every cut is put together from at most one block of each length, and the blocks belong to a stock that is fixed in advance. For orthogonal functions the squares of all blocks of one length add up to the square of the whole. So one pays once for each length, and once more for adding up at most $k + 1$ numbers.'
+- part: A piece needs its time
+  ask: Why are the pieces of a function rectangles of the area $1$, and why must one move the grid?
+  say: 'A block of frequencies of the length $L$ is known if one number is known for each time interval of the length $\frac1L$. The dyadic intervals have borders in arbitrary places. An average over all positions and scales of the grid removes them, and what remains is the sharp cut, up to a constant factor.'
+- part: Tops
+  ask: What do the tiles of one tree have in common, and what does this help?
+  say: 'They lie under one top, so all of them contain the frequencies of the top. After multiplying by one wave they are arranged around the frequency $0$, as for a single cut.'
+- part: Two measures of a tree
+  ask: Which two numbers bound the part of one tree, and what does each of them not know?
+  say: 'The size says how strong the function is on the tree, and does not know the line. The mass says for which share of the time the line stays there, and does not know the function. The part of a tree is at most a constant times size, mass and length of the top.'
+- part: Heavy and loud tiles are few
+  ask: Where is it used that the line has only one height at each time?
+  say: 'In the bound for heavy tiles. If no two of them meet, a point $(x, \xi(x))$ lies in at most one. So no $x$ is counted twice, and the times of the tiles add up to at most $|E|$ divided by the smallest share.'
+- part: Adding up
+  ask: Why does no logarithm remain?
+  say: 'If $f$ has the norm $1$, the layer $n$ costs at most a constant times $\min(2^n|E|, 2^{-n})$. This doubles up to about $2^n = |E|^{-1/2}$ and halves after that. So the sum over all layers is less than four times $\sqrt{|E|}$.'
+- part: Back to the points
+  ask: How does a bound for a sum with a test function $h$ become a bound for the set where the cut is large?
+  say: 'Let $E$ be the set where $|Tf| > \lambda$, and choose $h$ on $E$ so that $Tf \cdot \bar h = |Tf|$. Then $\lambda|E|$ is at most $C\sqrt{|E|}$ times the norm of $f$. Divide by $\lambda\sqrt{|E|}$. The constant does not depend on the heights of the cut, so the heights may be the worst ones.'

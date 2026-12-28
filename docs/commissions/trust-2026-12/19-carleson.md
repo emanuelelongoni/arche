@@ -18,7 +18,9 @@ The library quoted Carleson's theorem, Hunt's extension and Kolmogorov's diverge
 | An integrable function whose Fourier series diverges at every point (Kolmogorov 1923, 1926) | `ana.fourier-mean.kolmogorov` | `ana.fourier-mean.blocks`, `ana.fourier-mean.null-sets` |
 | A continuous function whose Fourier series diverges on a given set of measure zero (Kahane and Katznelson 1966) | `ana.fourier-mean.null-sets` | `ana.fourier-mean.blocks` |
 
-Also new: the refuted claim `ana.fourier-mean.false-almost-everywhere`, and the problem `x.ana.fourier-mean.powers-of-two`, in which a sparse sequence of partial sums converges almost everywhere for an elementary reason.
+Also new: a bound with a logarithm for the largest partial sum of orthogonal functions, `ana.fourier-mean.halving`; the refuted claim `ana.fourier-mean.false-almost-everywhere`, and the problem `x.ana.fourier-mean.powers-of-two`, in which a sparse sequence of partial sums converges almost everywhere for an elementary reason.
+
+The reading `dev.ana.fourier.tiles.cuts-that-move`, "How can one bound all cuts at once?", tells the idea of the proof. It belongs to the inquiry `fourier-converge`.
 
 ## Where the text goes its own way
 

@@ -1,0 +1,64 @@
+id: ana.fourier-mean.halving.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: By halving again and again
+gist: Cut every beginning into blocks of lengths that are different powers of two, and add up all blocks of all lengths.
+body: |-
+  *The idea*
+
+  There are $M$ beginnings, but only $k+1$ ways to cut the whole list into blocks of one length. Each beginning takes at most one block of each length.
+
+  *The argument*
+
+  For $0\le j\le k$ and $0\le i<2^{k-j}$ let $b_{j,i}=\sum g_n$ over $i2^j\le n<(i+1)2^j$. Let $Q=\sum_{j=0}^k\sum_i|b_{j,i}|^2$.
+
+  *Step 1.* For $0\le N\le M$ the sum $s_N$ is a sum of blocks $b_{j,i}$ with at most one for each $j$. For $N=M$ take the block $b_{k,0}$, and for $N=0$ none. For $0<N<M$ write $N=2^{j_1}+\dots+2^{j_r}$ with $k>j_1>\dots>j_r\ge0$. Cut the numbers from $0$ to $N-1$ into neighbouring pieces with these lengths, in this order. The piece of the length $2^{j_l}$ begins at $2^{j_1}+\dots+2^{j_{l-1}}$, which is a multiple of $2^{j_l}$. So its functions form one block.
+
+  *Step 2.* At every point $\max_N|s_N|^2\le(k+1)Q$. For a sum of $r\le k+1$ numbers $c_l$ the inequality of Cauchy and Schwarz gives $|\sum c_l|^2\le r\sum|c_l|^2$. Use this with the blocks of Step 1. The right side does not contain $N$.
+
+  *Step 3.* $\int Q\,d\mu=(k+1)\sum_n\int|g_n|^2\,d\mu$. For orthogonal functions $\int|b_{j,i}|^2\,d\mu=\sum\int|g_n|^2\,d\mu$ over the $n$ in the block. For each fixed $j$ the blocks contain every $n$ once, and there are $k+1$ values of $j$.
+
+  Integrate Step 2 and insert Step 3. $\blacksquare$
+
+  *Remarks*
+
+  This is the method of H. Rademacher (1922) and D. Menshov (1923). Nothing is used about the functions but that they are orthogonal. For the waves $e^{2\pi inx}$ the factor can be replaced by a constant that does not depend on $M$, by the theorem of Carleson and Hunt.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.fourier-mean.halving
+requires:
+- atom: ana.fourier-mean.halving
+  capability: read
+  reason: The statement to be proved.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound the square of the absolute value of a sum of few terms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Few blocks
+  output: Every $s_N$ is a sum of blocks, at most one of each length.
+- id: s2
+  title: At every point
+  output: $\max_N|s_N|^2\le(k+1)Q$.
+  after:
+  - s1
+- id: s3
+  title: All blocks
+  output: $\int Q\,d\mu=(k+1)\sum_n\int|g_n|^2\,d\mu$.
+hypotheses:
+- hypothesis: The functions are orthogonal.
+  used_in:
+  - s3
+- hypothesis: The number of functions is a power of two.
+  used_in:
+  - s1

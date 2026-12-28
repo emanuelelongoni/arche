@@ -1,0 +1,84 @@
+owner: dev.ana.fourier.tiles.cuts-that-move
+piles:
+- name: pieces
+  title: Cut a number into pieces
+  show: 1
+  place: after "And of each length there is at most one piece"
+  note: '*Begin with the longest.* The pieces are not chosen. The number itself says which lengths occur, and the order fixes where each piece begins. Look closely at a piece that begins late.'
+  items:
+  - id: dev.ana.fourier.tiles.cuts-that-move/pieces-of-twenty-two
+    marks: {purpose: dyadic-pieces-of-an-interval, capability: apply, about: [ana.fourier-mean.halving], needs: [], world: whole numbers, load: 1, belief: A piece may begin anywhere.}
+    form: numbers
+    question: 'The whole numbers from $0$ to $21$ are cut into neighbouring blocks. The lengths are different powers of two, and they fall from left to right. With which number does each of the three blocks begin?'
+    rows: ['First block', 'Second block', 'Third block']
+    answer: [0, 16, 20]
+    explanation: 'There are $22 = 16 + 4 + 2$ numbers. The first block has the numbers from $0$ to $15$, the second one from $16$ to $19$, and the third one $20$ and $21$. Each block begins at a multiple of its length.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.fourier.tiles.cuts-that-move/dearest-cut
+    marks: {purpose: dyadic-pieces-of-an-interval, capability: explain, about: [ana.fourier-mean.halving], needs: [], world: whole numbers, load: 1, belief: A larger number needs more pieces.}
+    form: choice
+    question: 'A whole number $N$ is written as a sum of different powers of two. For which of these $N$ are the most powers needed?'
+    options: ['$31$', '$32$', '$48$', '$100$']
+    notes: ['', 'This is itself a power of two.', '$48 = 32 + 16$.', '$100 = 64 + 32 + 4$.']
+    answer: 0
+    explanation: '$31 = 16 + 8 + 4 + 2 + 1$ needs five powers. The next number, $32$, needs one.'
+    lean:
+      scope: To be written.
+      status: open
+- name: order
+  title: Which tile lies under which?
+  show: 1
+  place: after "a line has only one height at each time"
+  note: '*Two conditions.* The order asks for something in time and for the opposite in frequency. If only one of the two is true, the tiles have nothing to do with each other, even if they are close.'
+  items:
+  - id: dev.ana.fourier.tiles.cuts-that-move/three-tiles
+    marks: {purpose: order-of-tiles, capability: apply, about: [ana.tiles.tile], needs: [], world: real line, load: 2, belief: Tiles whose times lie in each other are comparable.}
+    form: choice
+    question: 'A tile is a rectangle $I \times \omega$ of a time interval and a frequency interval, both dyadic, with the area $1$. Let $u = [0, 4) \times \bigl[1, \frac54\bigr)$. Which of these tiles has a point in common with $u$?'
+    options: ['$[0, 1) \times [1, 2)$', '$[0, 1) \times [0, 1)$', '$[4, 5) \times [1, 2)$', '$[0, 2) \times \bigl[\frac12, 1\bigr)$']
+    notes: ['', 'Its frequencies end where those of $u$ begin.', 'Its time begins where that of $u$ has ended.', 'Its frequencies end where those of $u$ begin.']
+    answer: 0
+    explanation: 'The time $[0, 1)$ lies in $[0, 4)$, and the frequencies $\bigl[1, \frac54\bigr)$ lie in $[1, 2)$. So the two tiles cross. For the others, either the times or the frequencies are disjoint.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.fourier.tiles.cuts-that-move/how-long-together
+    marks: {purpose: disjoint-sets-under-a-line, capability: apply, about: [ana.tiles.mass], needs: [], world: real line, load: 2, belief: The bound depends on how many tiles there are.}
+    form: choice
+    question: 'Let $\xi$ be a real function on a set $E$ of the length $3$. Some tiles $I \times \omega$ are given, no two of which meet. For each of them, the $x$ in $E \cap I$ with $\xi(x) \in \omega$ make up at least a quarter of the length of $I$. What is the smallest number that is sure to bound the sum of the lengths of all the $I$?'
+    options: ['$12$', '$3$', '$\frac34$', 'There is none without knowing how many tiles there are.']
+    notes: ['', 'This would be right if the set filled each $I$.', 'A quarter of each $I$ is covered, not a quarter of $E$.', 'Can one $x$ be counted for two of the tiles?']
+    answer: 0
+    explanation: 'The point $(x, \xi(x))$ lies in at most one tile. So the sets for the different tiles are disjoint, and their lengths add up to at most $3$. Each of them is at least a quarter of its $I$. So the $I$ add up to at most $12$. This can be reached: let $E = [0, 3)$ and $\xi(x) = 0$ on $[0, 1)$, and so on, with three tiles $[0, 4) \times \omega$ for three different $\omega$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: layers
+  title: What if a bound were missing?
+  show: 1
+  place: after the bound for all lines
+  note: '*Take one away.* Two bounds hold for the mass in each layer, and the sum uses both. The best way to see what each of them does is to leave it out and to add up again.'
+  items:
+  - id: dev.ana.fourier.tiles.cuts-that-move/without-the-mass
+    marks: {purpose: two-geometric-series, capability: explain, about: [ana.tiles.square], needs: [], world: real numbers, load: 2, belief: The better of two bounds is the same for all terms.}
+    form: choice
+    question: 'For a number $a > 0$ and every integer $n$ let $b_n$ be the smaller one of $2^na$ and $2^{-n}$. The sum of all $b_n$ is finite. What happens if $b_n$ is replaced by $2^{-n}$ for all $n$?'
+    options: ['The terms with negative $n$ have no finite sum.', 'The terms with positive $n$ have no finite sum.', 'Both halves have no finite sum.', 'The sum stays finite, but it is larger.']
+    notes: ['', '$\frac12 + \frac14 + \frac18 + \cdots = 1$.', 'Look at the positive $n$ again.', 'What is $2^{-n}$ for $n = -10$?']
+    answer: 0
+    explanation: 'For $n = -1, -2, -3, \dots$ the numbers $2^{-n}$ are $2, 4, 8, \dots$. There one needs the other bound, $2^na$, which falls quickly in this direction. In the same way $2^na$ alone would fail for large $n$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.fourier.tiles.cuts-that-move/highest-layer
+    marks: {purpose: two-geometric-series, capability: apply, about: [ana.tiles.square], needs: [], world: real numbers, load: 1, belief: The largest term lies at 0.}
+    form: numbers
+    question: 'For which integer $n$ is the smaller one of the two numbers $\frac{2^n}{256}$ and $2^{-n}$ as large as possible?'
+    rows: ['$n$']
+    answer: [4]
+    explanation: 'The two numbers are equal if $4^n = 256$, that is, for $n = 4$. Both are $\frac1{16}$ there. For smaller $n$ the first one is smaller than $\frac1{16}$, for larger $n$ the second one.'
+    lean:
+      scope: To be written.
+      status: open

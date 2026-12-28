@@ -8,8 +8,10 @@
     number of arcs that contain t, and it is at least N^2/L. If no two arcs with j other than l have a common piece of positive
     length, then N <= L.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice1/Arcs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Arcs.m1
+    scope: "Closed unit arcs on AddCircle L with length measure for every L ≥ 2, including repeated centres. Computes all intersections, the squared-count integral, lower bound and packing bound."
 - id: m2
   place: 'The section "Wave by wave"'
   claim: >-
@@ -18,23 +20,29 @@
     p_1, ..., p_N the sum of e^{2 pi i y (p_j - p_l)} over all j and l is the square of the absolute value of the sum of
     e^{2 pi i y p_j} over all j.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice1/Tent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Tent.m2
+    scope: "Full period-six tent series on the closed interval with absolute convergence and the finite exponential identity for all real frequencies. Uses second differences of the Bernoulli series."
 - id: m3
   place: 'The section "The overlap of two balls"'
   claim: >-
-    Let a periodic set of centres v_j + x, with j from 1 to N and x in a lattice of the covolume D, be given, and let B be the volume of a ball
+    Let a periodic set of centres v_j + x, with j from 1 to N and x in a lattice of the covolume D, be given, where no two of the v_j differ by a vector of the lattice, and let B be the volume of a ball
     of the radius r/2 in R^n. Let f(x) be the volume of the common part of two such balls with the centres 0 and x. Let n(t) be the number of
     these balls around the centres that contain t. Then the sum of f over all x + v_j - v_l is the integral of n(t)^2 over a cell of the lattice and at least
     (N B)^2/D. If any two different centres have at least the distance r, the sum is N B, and N B/D <= 1.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice1/Balls.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Balls.m3
+    scope: "All Euclidean dimensions and lattice translates, open balls, any fundamental domain for the integral and a bounded measurable cell for covolume. As in geo.eight.periodic, separation applies to distinct indexed translates, excluding duplicate cosets in the packing conclusion."
 - id: m4
   place: 'The problem "Six cars"'
   claim: >-
     If six arcs of the length 1 on a circle of the length 6 have in pairs no common piece of positive length, then every point of the circle but finitely
     many lies in exactly one of them.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice1/Arcs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Arcs.m4
+    scope: "For any six closed unit arcs on the length-six circle with pairwise null intersections, the set without unique coverage is finite."

@@ -100,7 +100,7 @@ Insert the power series of the exponential function. One gets a power series in 
 A function with $\hat f = -f$ is even worse off. For it $\frac{f(0)}{\hat f(0)} = -1$, and the bound would say that every packing has a negative density.
 
 :::atom geo.eight.one-sign | One sign is not enough
-No function with $\hat f = f$, and none with $\hat f = -f$, satisfies the conditions of the bound, whatever $r$ is.
+For $n \ge 1$ no function on $\mathbb R^n$ with $\hat f = f$, and none with $\hat f = -f$, satisfies the conditions of the bound, whatever $r$ is.
 :::
 
 So both are needed, a function $a$ that the transform keeps and a function $b$ whose sign it changes. Both must have double zeros at the lengths $2, \sqrt6, \sqrt8, \dots$, as $f$ and $\hat f$ have. At $\sqrt2$ a simple zero is allowed. And since $f(0) = \hat f(0)$, we have $b(0) = 0$. So there are now two functions to be found, and we know where each of them vanishes.

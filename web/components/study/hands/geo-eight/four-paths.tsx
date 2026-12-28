@@ -36,7 +36,7 @@ export default function FourPaths() {
     <>
       <p>Choose one of the four paths, and move the green point along it.</p>
       <Choose names={PATHS.map((p) => p.name)} at={which} on={choose} label="The path" />
-      <svg ref={svg} viewBox="0 0 960 420" className="art" role="img" aria-label={`A point on the path ${path.name}, and its image under minus one over z`}>
+      <svg ref={svg} viewBox="0 0 960 420" className="art" role="group" aria-label={`A point on the path ${path.name}, and its image under minus one over z`}>
         <path d="M150 372H810" className="axis" />
         {PATHS.map((p, i) => (
           <path key={i} d={i === 3 ? line([[0, 1], [0, TOP]]) : line([p.at(0), [0, 1]])} className="axis" />

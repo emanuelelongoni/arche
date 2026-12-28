@@ -76,7 +76,7 @@ It may just as well be negative there. The sum over the pairs is then at most $N
 
 ## Balls
 
-A *packing* is a set of balls of the radius $1$ without common inner points, so that any two centres have at least the distance $2$. Its *density* is the share of space that the balls fill, [measured in large balls][^density]. Let us first suppose that the packing repeats itself: there are $N$ centres $v_1, \dots, v_N$, a lattice $\Lambda$, and all centres are the $v_j + x$ with $x$ in $\Lambda$.
+A *packing* is a set of balls of the radius $1$ without common inner points, so that any two centres have at least the distance $2$. Its *density* is the share of space that the balls fill, [measured in large balls][^density]. Let us first suppose that the packing repeats itself: there are a lattice $\Lambda$ and $N$ centres $v_1, \dots, v_N$, no two of which differ by a vector of $\Lambda$, and all centres are the $v_j + x$ with $x$ in $\Lambda$.
 
 [^density]: Take the balls whose centres lie within the distance $R$ of $0$, and divide their volume by the one of the ball of radius $R$. If this has no limit for $R \to\infty$, take the largest number to which it returns again and again. That is the *upper* density.
 

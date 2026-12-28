@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
-import { clamp } from "./numbers";
+import { clamp, gcd } from "./numbers";
 
 const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
 /** Arrow keys as steps up and down, and whether it was one of the two upright ones. */
@@ -48,8 +48,8 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
 /** Where an event is, in the measures of the drawing. */
 export const place = (svg: SVGSVGElement, e: { clientX: number; clientY: number }) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
 
-/** A point of a drawing that can be dragged, or moved with the arrow keys. `says` tells in words where it is, if one number does not. */
-export function Grip({ svg, x, y, now, says, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; says?: string; kind: "a" | "b"; label: string; move: (x: number, y: number) => void; nudge: (d: number, upright: boolean) => void }) {
+/** A point of a drawing that can be dragged, or moved with the arrow keys. `says` tells in words where it is, if one number does not, and `min` and `max` bound that number. The drawing must be a group, not an image: an image hides what is in it from a screen reader. */
+export function Grip({ svg, x, y, now, min, max, says, kind, label, move, nudge }: { svg: RefObject<SVGSVGElement | null>; x: number; y: number; now: number; min?: number; max?: number; says?: string; kind: "a" | "b"; label: string; move: (x: number, y: number) => void; nudge: (d: number, upright: boolean) => void }) {
   const held = useRef(false);
   const end = () => (held.current = false);
   return (
@@ -59,6 +59,8 @@ export function Grip({ svg, x, y, now, says, kind, label, move, nudge }: { svg: 
       role="slider"
       tabIndex={0}
       aria-label={label}
+      aria-valuemin={min ?? Math.min(0, now)}
+      aria-valuemax={max ?? Math.max(100, now)}
       aria-valuenow={now}
       aria-valuetext={says}
       onPointerDown={(e: PointerEvent<SVGGElement>) => {
@@ -136,4 +138,19 @@ export function kept<T extends object>(first: T) {
         () => first,
       ),
   };
+}
+
+/** A fraction in lowest terms. */
+export function Frac({ n, d }: { n: number; d: number }) {
+  const g = gcd(n, d) * Math.sign(d);
+  const [p, q] = [n / g, d / g];
+  if (q === 1) return <>{signed(p)}</>;
+  return (
+    <>
+      {p < 0 && "−"}
+      <span className="fr">
+        <sup>{Math.abs(p)}</sup>⁄<sub>{q}</sub>
+      </span>
+    </>
+  );
 }

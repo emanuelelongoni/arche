@@ -1,0 +1,96 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: finite-talk
+  place: 'Try caught, try bo'
+  claim: 'If finitely many fractions are each marked "higher" or "lower", and every fraction marked "higher" is smaller than every fraction marked "lower", then some fraction is larger than all those marked "higher" and smaller than all those marked "lower". Mark every fraction $r$ with $r < 0$ or $r^2 < 2$ "higher" and every other fraction "lower". Then every "higher" one is smaller than every "lower" one, and no fraction is at least as large as all "higher" ones and at most as large as all "lower" ones.'
+  lean:
+    status: open
+- id: growing-world
+  place: 'Try between'
+  claim: 'Order the quotients of two real polynomials in $x$ by their values from some moment on. Then $x$ is larger than every real number. Let $L$ be the set of those that are smaller than some whole number, and $U$ the set of all others. Both are not empty, every member of $L$ is smaller than every member of $U$, and no quotient $c$ satisfies $l \le c \le u$ for all $l$ in $L$ and $u$ in $U$.'
+  lean:
+    status: open
+- id: walking
+  place: 'The law "Walking along the line"'
+  claim: 'Let $a < b$ be real and let $S$ be a set of real numbers between $a$ and $b$, ends included. Suppose that $a$ is in $S$, that for every $x < b$ in $S$ there is $y$ with $x < y \le b$ such that all numbers from $x$ to $y$ are in $S$, and that every $x$ with $a < x \le b$ is in $S$ if all $t$ with $a \le t < x$ are. Then $S$ contains all numbers from $a$ to $b$. For the fractions from $0$ to $2$ this is false: the set of all fractions $r$ with $0 \le r \le 2$ and $r^2 < 2$ satisfies the three conditions, read among the fractions, and does not contain $2$.'
+  lean:
+    status: open
+- id: one-colour
+  place: 'Try fence, try chain'
+  claim: 'If every real number from $a$ to $b$ has a colour, and around each of them there is an open stretch in which all numbers from $a$ to $b$ have the same colour, then all have the same colour. If two sets of real numbers, both not empty, together contain all real numbers, then one of them has a member that belongs to the other or has members of the other as near as one likes. Among the fractions both are false.'
+  lean:
+    status: open
+- id: climbing
+  place: 'Try climbs'
+  claim: 'Let $a < b$, and let $f$ be a real function on the numbers from $a$ to $b$ such that every $x$ has a $d > 0$ with $f(t) < f(x)$ for all $t$ in the interval with $x - d < t < x$ and $f(t) > f(x)$ for all $t$ in the interval with $x < t < x + d$. Then $f(a) < f(b)$. On the fractions from $0$ to $2$ the function with $f(x) = x$ if $x^2 < 2$ and $f(x) = x - 5$ otherwise has this property at every fraction, and $f(0) > f(2)$.'
+  lean:
+    status: open
+- id: rolf
+  place: 'Try rolf'
+  claim: 'Let $s_1, s_2, \dots$ be a list of real numbers. Lena and Rolf name real numbers in turn, Lena $a_1$ with $0 < a_1 < 1$, Rolf $b_1$ with $a_1 < b_1 < 1$, and then each time strictly between the two last numbers. Rolf has a way of playing such that, whatever Lena does, the least upper bound of her numbers is none of the $s_n$.'
+  lean:
+    status: open
+- id: listed-system
+  place: 'Chapter "Two who close in"'
+  claim: 'An ordered field whose elements can be written in a list has two sets $L$ and $U$, both not empty, with no element of $L$ larger than an element of $U$, such that no element $c$ satisfies $l \le c \le u$ for all $l$ in $L$ and $u$ in $U$.'
+  lean:
+    status: open
+- id: three-four
+  place: 'Try threefour'
+  claim: 'Let $T$ be the set of the numbers $\sum_{k \ge 1} \frac{d_k}{10^k}$ with every $d_k$ equal to $3$ or $4$. In the game of Lena and Rolf between $0$ and $1$ Lena has a way of playing such that, whatever Rolf does, the least upper bound of her numbers is in $T$.'
+  lean:
+    status: open
+- id: lonely
+  place: 'Try lonely'
+  claim: 'If each member $s$ of a set of real numbers has a distance $d_s > 0$ within which there is no other member, then the set is finite or can be written in a list.'
+  lean:
+    status: open
+- id: wishes
+  place: 'The law "Endless wishes"'
+  claim: 'Let $m_1, m_2, \dots$ be positive real numbers with $m_{n+1} \ge 3m_n$ for all $n$. Then there is a real number $x$ such that $|m_nx - k| \ge \frac14$ for all $n$ and all whole numbers $k$.'
+  lean:
+    status: open
+- id: wishes-many-and-rare
+  place: 'Chapter "Endless wishes"'
+  claim: 'The set of the real numbers $x$ between $0$ and $1$ such that $|5^nx - k| \ge \frac14$ for all $n \ge 1$ and all whole numbers $k$ cannot be written in a list. The set of those for which this holds for $1 \le n \le N$ has the length $\frac12\left(\frac35\right)^{N-1}$.'
+  lean:
+    status: open
+- id: all-at-once
+  place: 'The law "All at once"'
+  claim: 'Let $a \le b$ and let $A_1, A_2, \dots$ be closed sets of real numbers between $a$ and $b$, such that for each $n$ some number belongs to $A_1, \dots, A_n$. Then some number belongs to all of them.'
+  lean:
+    status: open
+- id: line-by-order
+  place: 'The law "What the line is"'
+  claim: 'Let an ordered set be given, not empty, without a smallest and without a largest member. Suppose that for any two sets $L$ and $U$ of its members, both not empty, with no member of $L$ larger than one of $U$, there is a member $c$ with $l \le c \le u$ for all $l$ in $L$ and $u$ in $U$, and that a list of members has a member strictly between any two members of the set. Then the ordered set is isomorphic to the real numbers with their order.'
+  lean:
+    status: open
+- id: hole-seen
+  place: 'Try notline'
+  claim: 'No bijection from the real numbers to the real numbers without $0$ respects the order.'
+  lean:
+    status: open
+- id: unfinished-sum
+  place: 'The law "A gap that one can walk into"'
+  claim: 'There is a program that prints fractions $a_1 \le a_2 \le \cdots$, all below $1$, such that no program prints, for each $n$, a fraction at a distance of at most $\frac1{2^n}$ from their least upper bound. The sums of $\frac1{2^k}$ over the $k \le n$ such that the program number $k$ stops within $n$ steps are such fractions.'
+  lean:
+    status: open
+- id: both-sides
+  place: 'Try bothsides'
+  claim: 'If one program prints fractions $a_1 \le a_2 \le \cdots$, another prints $b_1 \ge b_2 \ge \cdots$, $a_n \le b_n$ for all $n$, and $b_n - a_n$ tends to $0$, then there is exactly one real number $x$ with $a_n \le x \le b_n$ for all $n$, and a program prints for each $n$ a fraction at a distance of at most $\frac1{2^n}$ from $x$.'
+  lean:
+    status: open
+- id: locally-tame
+  place: 'Try bounded'
+  claim: 'Let $f$ be a real function on the numbers from $a$ to $b$, ends included, such that around each of them there is a stretch on which $f$ is bounded. Then $f$ is bounded. The function $\frac1{r^2 - 2}$ on the fractions from $0$ to $2$ is bounded near each fraction, and it is not bounded.'
+  lean:
+    status: open
+- id: doubling
+  place: 'Try double'
+  claim: 'If $|2^nx - k| \ge d$ for all $n \ge 0$ and all whole numbers $k$, then $d \le \frac13$. For $x = \frac13$ the inequality holds with $d = \frac13$.'
+  lean:
+    status: open
+- id: peaks
+  place: 'Try peaks'
+  claim: 'Let $f$ be any real function on the real numbers. The set of all $x$ for which there is $d > 0$ with $f(t) < f(x)$ whenever $0 < |t - x| < d$ is finite or can be written in a list. For the function with $f\left(\frac pq\right) = \frac1q$ in lowest terms with $q \ge 1$, and $f(x) = 0$ if $x$ is not a fraction, it is the set of all fractions.'
+  lean:
+    status: open

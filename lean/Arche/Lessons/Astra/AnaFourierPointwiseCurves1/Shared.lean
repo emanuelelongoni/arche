@@ -66,19 +66,28 @@ lemma closedPiece {f : Fn} {a b L : ℝ} (ab : a < b) (p : 0 ≤ L)
   have t : LipschitzOnWith L.toNNReal f (Ioo a b) :=
     LipschitzOnWith.of_dist_le' fun x hx y hy ↦ by
       simpa only [dist_eq_norm,Real.norm_eq_abs] using h x hx y hy
-  obtain ⟨g,u,e⟩ := t.extend_finite_dimension
+  -- The one-sided filters are Cauchy, and so are their images.
+  have limits (x : ℝ) (hx : x ∈ closure (Ioo a b)) :
+      ∃ y, Tendsto f (𝓝[Ioo a b] x) (𝓝 y) := by
+    have := mem_closure_iff_nhdsWithin_neBot.mp hx
+    have k : Cauchy (𝓝[Ioo a b] x) := cauchy_nhds.mono nhdsWithin_le_nhds
+    exact cauchy_map_iff_exists_tendsto.mp
+      (k.map_of_le t.uniformContinuousOn inf_le_right)
+  let g := extendFrom (Ioo a b) f
+  have e : EqOn f g (Ioo a b) :=
+    fun x hx ↦ (extendFrom_extends t.continuousOn x hx).symm
   have v : LipschitzOnWith L.toNNReal g (Ioo a b) := by
     refine LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ ?_
     rw [← e hx,← e hy]
     exact t.dist_le_mul x hx y hy
-  have w := v.closure u.continuous.continuousOn
+  have w := v.closure (continuousOn_extendFrom (Subset.refl _) limits)
   rw [closure_Ioo ab.ne] at w
   refine ⟨g,?_,e,?_,?_⟩
   · intro x hx y hy
     simpa only [dist_eq_norm,Real.norm_eq_abs, Real.coe_toNNReal _ p] using w.dist_le_mul x hx y hy
-  · refine (u.continuous.continuousWithinAt (x := a) (s := Ioi a)).tendsto.congr' ?_
-    exact (eventually_mem_set.mpr (Ioo_mem_nhdsGT ab)).mono fun x hx ↦ (e hx).symm
-  refine (u.continuous.continuousWithinAt (x := b) (s := Iio b)).tendsto.congr' ?_
-  exact (eventually_mem_set.mpr (Ioo_mem_nhdsLT ab)).mono fun x hx ↦ (e hx).symm
+  · rw [← nhdsWithin_Ioo_eq_nhdsGT ab]
+    exact tendsto_extendFrom (limits a (by rw [closure_Ioo ab.ne]; exact ⟨le_rfl,ab.le⟩))
+  rw [← nhdsWithin_Ioo_eq_nhdsLT ab]
+  exact tendsto_extendFrom (limits b (by rw [closure_Ioo ab.ne]; exact ⟨ab.le,le_rfl⟩))
 
 end Arche.Lessons.Astra.AnaFourierPointwiseCurves1.Shared

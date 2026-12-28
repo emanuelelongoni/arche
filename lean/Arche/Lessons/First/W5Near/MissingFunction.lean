@@ -125,8 +125,9 @@ theorem ramp_mem (n : ℕ) (x : ℝ) : rampFun n x ∈ Icc (0 : ℝ) 1 :=
 theorem ext_ramp (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) : ext (ramp n) x = rampFun n x :=
   ext_of_mem _ hx
 
-/-- Let `n ≥ 2`. An integrable function on `[0,1]` that is `0` outside the interval from `1/2` to
-`1/2 + 1/n`, and has absolute value at most `1` there, has an integral of at most `1/n`. -/
+/-- Let `n ≥ 2`, and let `g` be integrable on every bounded interval. If on `[0,1]` it is `0` outside the
+open interval from `1/2` to `1/2 + 1/n`, and `|g| ≤ 1` inside it, then its integral over `[0,1]` is at most
+`1/n`. -/
 theorem small {g : ℝ → ℝ} (hg : ∀ a b, IntervalIntegrable g volume a b) {n : ℕ} (hn : 2 ≤ n)
     (hl : ∀ x ∈ Icc (0 : ℝ) (1 / 2), g x = 0) (hr : ∀ x ∈ Icc (1 / 2 + 1 / (n : ℝ)) 1, g x = 0)
     (hm : ∀ x ∈ Icc (1 / 2 : ℝ) (1 / 2 + 1 / n), |g x| ≤ 1) : ∫ x in (0 : ℝ)..1, g x ≤ 1 / n := by

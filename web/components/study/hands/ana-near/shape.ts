@@ -27,7 +27,7 @@ export function size(corners: Vec[], v: Vec): number {
   }
   return Infinity;
 }
-/** Which tips lie inside the straight line between their neighbours, or on it. */
+/** The corners of the convex hull: the tips without those that lie inside the straight line between their neighbours, or on it. */
 export function hull(corners: Vec[]): Vec[] {
   let out = corners;
   for (;;) {

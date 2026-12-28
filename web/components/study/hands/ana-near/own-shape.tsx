@@ -65,7 +65,7 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
       return (
         <>
           <p className="big">{star.length ? "All your steps lie on one line." : "You have no steps at all."}</p>
-          <p>{show === "steps" ? (star.length ? "So you never leave it." : "You stay where you are.") : "A length in the plane needs tips in two directions. Pull another tip out."}</p>
+          <p>{show === "steps" ? (star.length ? "So you never leave it." : "You stay where you are.") : "A length in the plane needs two arms that do not lie on one line. Pull another tip out."}</p>
         </>
       );
     if (show === "steps")
@@ -75,7 +75,7 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
           <p>
             {d
               ? `To get between the tips ${name(d.v)} and ${name(d.w)}, take some steps along one arm and the others along the other. With many steps every share is met as closely as you like.`
-              : "However many steps you take, the drawing never leaves the broken line. And with many steps you come as close as you like to every point inside it."}
+              : "The dots stay on or inside the broken line, however many steps you take. And with enough steps they come as close as you like to every point of this region."}
           </p>
         </>
       );
@@ -136,7 +136,7 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
       <p>
         {show === "steps" ? (
           <>
-            Pull the four tips, and take <Scrub value={n} min={1} max={12} label="How many steps" on={(k) => own.set({ n: k })} /> {n === 1 ? "step" : "steps"}. The picture is drawn smaller for more steps, so that the arms look equally long.
+            Pull the four tips. The dots show where you can get with at most <Scrub value={n} min={1} max={12} label="How many steps" on={(k) => own.set({ n: k })} /> {n === 1 ? "step" : "steps"}. The picture is divided by the number of steps, so that the arms look equally long.
           </>
         ) : show === "length" ? (
           "Here are your tips from the beginning, joined by straight lines. Let every vector on this edge have the length 1. Is this a length?"

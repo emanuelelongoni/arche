@@ -35,7 +35,7 @@ Say that from $P$ one comes to the tip $P + v$ with the length $1$ or less, and 
 
 Take the share $1 - s$ of the first arm and the share $s$ of the second, for any $s$ between $0$ and $1$. You arrive at $P + (1 - s)v + sw$. These are all the points on the straight line between the two tips. So what lies between two places that you can reach, you can reach too. A dent is impossible.
 
-On squared paper one cannot take half a step, and so the star of the first step has its dents. But of many steps one can take one part along one arm and the rest along the other. Of $n$ steps, take the whole number nearest to $ns$ along the second arm. Then the share is wrong by at most $\tfrac1{2n}$. So with many steps every share is met as closely as you like, and the dents fill up. (Places further in need only some of the $n$ steps.)
+On squared paper one cannot take half a step, and so the star of the first step has its dents. But of many steps one can take one part along one arm and the rest along the other. Of $n$ steps, take the whole number nearest to $ns$ along the second arm. Then the share is wrong by at most $\tfrac1{2n}$. So with many steps every share is met as closely as you like, and the dents fill up. (Nor do gaps remain further in. For a place $(a, b)$ of the drawing with $|a| + |b| \le 3$ take $\tfrac{n|a|}3$ long steps to the side and $\tfrac{n|b|}3$ up or down, both rounded down to whole numbers. These are at most $n$ steps, and in each coordinate they miss the place by less than $\tfrac3n$.)
 
 ::live ana-near/own-shape
 
@@ -81,13 +81,13 @@ Here are three distances. None of them keeps both demands. What goes wrong?
 
 - On the line, $\sqrt{|x - y|}$.
 - In the plane, let each straight line through $0$ be a railway, and let there be no others. Take the distance along the rails: the usual one for two points on one of these lines, and by way of $0$ for all others.
-- Among the whole numbers, the *halving distance*: $\tfrac1{2^k}$ if the difference can be halved exactly $k$ times, and $0$ for equal numbers.
+- Among the integers, negative ones included, the *halving distance*: $\tfrac1{2^k}$ if the difference can be halved exactly $k$ times, and $0$ for equal numbers.
 +++
 The root is the same everywhere. But what is four times as far is only twice as long.
 
 The trains fail both. From $0$ the shift $(0, 1)$ has the length $1$. From $(1, 0)$ it leads to another line, by way of $0$, and the length is $1 + \sqrt2$. And from $(1, 0)$ twice this shift has the length $1 + \sqrt5$, which is less than twice $1 + \sqrt2$.
 
-The halving distance is the same everywhere. But if a difference is doubled, the distance is *halved*. (Among the whole numbers not every multiple of a shift is a shift again, but its double is.)
+The halving distance is the same everywhere. But if a difference is doubled, the distance is *halved*. (Among the integers not every real multiple of a shift is a shift again, but its double is.)
 :::
 
 ::drills shifts
@@ -126,7 +126,7 @@ As long as $N(tv) = |t|\,N(v)$ holds, what $N$ does and what the shape has are t
 (For the last row: all $tv$ lie in the shape exactly if $|t|\,N(v) \le 1$ for all $t$, that is, if $N(v) = 0$.)
 
 :::pause
-How long is a circle? In the plane, all vectors of length exactly $1$ are the *circle* of that length. For $|x| + |y|$ it is the edge of the diamond. Measure it with its own length, side by side, and divide by the diameter, which is $2$. What number do you get in the place of $\pi$? And if the circle is the hexagon with the corners $\pm(1, 0)$, $\pm(0, 1)$, $\pm(1, 1)$, again measured with its own length?
+How long is a circle? In the plane, all vectors of length exactly $1$ are the *circle* of that length. For $|x| + |y|$ it is the edge of the diamond. Measure it with its own length, side by side, and divide by the diameter. This is $2$, since $\|v - w\| \le 1 + 1$ for vectors of length $1$, and for $w = -v$ it is $2$. What number do you get in the place of $\pi$? And if the circle is the hexagon with the corners $\pm(1, 0)$, $\pm(0, 1)$, $\pm(1, 1)$, again measured with its own length?
 +++
 From $(1, 0)$ to $(0, 1)$ goes the shift $(-1, 1)$, and its length is $2$. Four such sides give $8$, and $\tfrac82 = 4$.
 
@@ -168,7 +168,7 @@ $$\|v\| \le \|v - v_k\| + \|v_k\| \le C\,|v - v_k|_1 + \tfrac1k ,$$
 and the right side becomes as small as we like when $k$ grows. So $\|v\| = 0$ and $v = 0$.
 :::
 
-So there is a $c > 0$ such that $\|v\| \ge c$ whenever $|v|_1 = 1$. In proportion, $\|v\| \ge c\,|v|_1$ for all $v$. If two people compare their lengths with $|v|_1$, they can compare them with each other. And $v_k \to v$ for the one length exactly if each coordinate converges. For let $u = v_k - v$. If all $n$ coordinates of $u$ are small, so is $\|u\| \le C\,|u|_1$. If $\|u\|$ is small, so is each coordinate, because its absolute value is at most $|u|_1 \le \tfrac1c\,\|u\|$.
+So there is a $c > 0$ such that $\|v\| \ge c$ whenever $|v|_1 = 1$. In proportion, $\|v\| \ge c\,|v|_1$ for all $v$. If two people compare their lengths with $|v|_1$, they can compare them with each other. And for a given $v$ we have $v_k \to v$ for the one length exactly if each coordinate of $v_k$ converges to the same coordinate of $v$. For let $u = v_k - v$. If all $n$ coordinates of $u$ are small, so is $\|u\| \le C\,|u|_1$. If $\|u\|$ is small, so is each coordinate, because its absolute value is at most $|u|_1 \le \tfrac1c\,\|u\|$.
 
 :::atom ana.near.finite-dimension | In finite dimension there is one nearness
 Let $V$ be a real vector space with a finite basis. For any two norms on $V$ there are numbers $c, C > 0$ with $c\,\|v\| \le \|v\|' \le C\,\|v\|$ for all $v$. A sequence converges, for any norm, exactly if each coordinate converges.
@@ -182,9 +182,9 @@ In $\mathbb R^n$ we shall never disagree about a limit, however strange our leng
 
 How different were two days? Compare the curves of their temperatures. You may take the largest gap between them, or the area between them. Both are lengths, [on the vector space][^functions] of continuous functions $f$ for $0 \le x \le 1$: the *height* $\max|f(x)|$ and the *area* $\int_0^1|f(x)|\,dx$.
 
-[^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). A continuous function on this interval has [a largest value](/atom/ana.cont.extreme) and [an integral](/atom/ana.integral.continuous). If $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$. And $|f(x) + g(x)| \le |f(x)| + |g(x)|$ at each $x$ gives the triangle inequality for both.
+[^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). A continuous function on this interval has [a largest value](/atom/ana.cont.extreme) and [an integral](/atom/ana.integral.continuous). If $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$. At each $x$ we have $|tf(x)| = |t|\,|f(x)|$ and $|f(x) + g(x)| \le |f(x)| + |g(x)|$. The largest value and the integral [respect multiples, sums and inequalities](/atom/ana.integral.rules), so both are lengths.
 
-Now look at [the functions $x, x^2, x^3$][^thin] and so on. Each has the height $1$. The areas are $\tfrac12, \tfrac13, \tfrac14, \dots$, because [$x^n$ is the derivative of $\tfrac{x^{n + 1}}{n + 1}$](/atom/ana.integral.fundamental-two). For the area this sequence converges to $0$. For the height it does not.
+Now look at [the functions $x, x^2, x^3$][^thin] and so on. Each has the height $1$. The areas are $\tfrac12, \tfrac13, \tfrac14, \dots$, because $\tfrac{x^{n + 1}}{n + 1}$ has the derivative $x^n$, and so the integral of $x^n$ is [the change of this function](/atom/ana.integral.fundamental-two) from $0$ to $1$. For the area this sequence converges to $0$. For the height it does not.
 
 [^thin]: ![thin]
   $x^n$ for $n = 1, 3, 9, 27$. The height stays, and the area goes.
@@ -223,7 +223,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Points have distances, and shifts have lengths. If a distance is the same everywhere and in proportion, it is the length of the shift from one point to the other.
 - To understand a length, draw what has length at most $1$.
 - An inequality may be a shape. The triangle inequality says: no dents.
-- To compare two lengths, ask by which factor one ball must be shrunk to fit into the other.
+- To compare two lengths, ask by which factors one ball can be enlarged or shrunk so that it fits into the other.
 - If finitely many coordinates are enough, all lengths agree about limits. If not, say which length you mean.
 :::
 

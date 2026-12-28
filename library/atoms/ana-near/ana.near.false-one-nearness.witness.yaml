@@ -7,9 +7,9 @@ gist: A continuous function can have the height one and an area as small as one 
 body: |-
   Let $V=C([0,1])$ be the space of the continuous functions $[0,1]\to\mathbb R$, with
   $$\|f\|=\max_{0\le x\le1}|f(x)|,\qquad\|f\|'=\int_0^1|f(x)|\,dx.$$
-  The maximum exists because $|f|$ is continuous on a bounded closed interval, [[ana.cont.extreme]]. Both are norms. For the second one note that if $|f(x_0)|>0$ at some point, then $|f|>\frac12|f(x_0)|$ at all points of $[0,1]$ close enough to $x_0$. They contain an interval of positive length, also if $x_0$ is $0$ or $1$, so the integral is positive.
+  The maximum exists because $|f|$ is continuous on a bounded closed interval, [[ana.cont.extreme]]. Both are norms. For multiples and sums this follows from $|tf(x)|=|t||f(x)|$ and $|f(x)+g(x)|\le|f(x)|+|g(x)|$ at each $x$, since maxima and integrals respect multiples, sums and inequalities, [[ana.integral.rules]]. The integrals exist by [[ana.integral.continuous]]. For the second norm note that if $|f(x_0)|>0$ at some point, then $|f|>\frac12|f(x_0)|$ at all points of $[0,1]$ close enough to $x_0$. They contain an interval of positive length, also if $x_0$ is $0$ or $1$, so the integral is positive.
 
-  For $f_n(x)=x^n$ we have $\|f_n\|=1$ and $\|f_n\|'=\frac1{n+1}$. If $\|v\|\le C\|v\|'$ held for all $v$, then $1\le\frac C{n+1}$ for all $n\ge1$, which is impossible.
+  For $f_n(x)=x^n$ we have $\|f_n\|=1$ and $\|f_n\|'=\frac1{n+1}$, by [[ana.integral.fundamental-two]] with $F(x)=\frac{x^{n+1}}{n+1}$. If $\|v\|\le C\|v\|'$ held for all $v$, then $1\le\frac C{n+1}$ for all $n\ge1$, which is impossible.
 
   *Where the argument breaks*
 
@@ -17,7 +17,7 @@ body: |-
 
   *What is true*
 
-  One inequality does hold here: $\|f\|'\le\|f\|$. So convergence in the maximum norm implies convergence for the integral, and not conversely.
+  One inequality does hold here: $\|f\|'\le\|f\|$, since $|f(x)|\le\|f\|$ on an interval of length $1$. So convergence in the maximum norm implies convergence for the integral, and not conversely.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -27,6 +27,15 @@ requires:
 - atom: ana.cont.extreme
   capability: apply
   reason: A continuous function on a bounded closed interval has a maximum.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Integrals respect sums, multiples and inequalities.
+- atom: ana.integral.continuous
+  capability: apply
+  reason: The absolute value of a continuous function has an integral.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Compute the integral of a power.
 - atom: ana.near.false-one-nearness
   capability: read
   reason: Find a space where two norms disagree.

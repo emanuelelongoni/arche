@@ -11,6 +11,7 @@ import "./reading.css";
 import "./study.css";
 import "./hands.css";
 import "./goto.css";
+import "./viewbar.css";
 import { first } from "../lib/letters";
 import Counted from "../components/Counted";
 import { Foot } from "../components/foot/Foot";

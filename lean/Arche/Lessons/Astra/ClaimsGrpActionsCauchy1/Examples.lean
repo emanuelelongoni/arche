@@ -56,3 +56,59 @@ theorem from_the_quotient :
     decide
 
 end Arche.Lessons.Astra.ClaimsGrpActionsCauchy1.Examples
+
+namespace Arche.Lessons.Astra.ClaimsGrpActionsCauchy1.Examples
+open DihedralGroup
+set_option autoImplicit false
+
+abbrev D := DihedralGroup 3
+
+lemma rotation_order (i : ZMod 3) : orderOf (r i) = if i = 0 then 1 else 3 := by
+  rw [orderOf_r]
+  revert i
+  decide
+
+lemma reflections : {x : D | orderOf x = 2} = Set.range (sr : ZMod 3 → D) := by
+  ext x
+  cases x with
+  | r i => simp [rotation_order,Set.mem_range]; split <;> decide
+  | sr i => exact iff_of_true (orderOf_sr i) ⟨i,rfl⟩
+
+lemma rotations : {x : D | orderOf x = 3} = r '' ({1,2} : Set (ZMod 3)) := by
+  ext x
+  cases x with
+  | r i =>
+    have cases3 : ∀ i : ZMod 3, i = 0 ∨ i = 1 ∨ i = 2 := by decide
+    rcases cases3 i with rfl|rfl|rfl <;> simp [rotation_order] <;> decide
+  | sr i => simp [orderOf_sr]
+
+lemma separate {G : Type*} [Group G] [Finite G] (h : 6 ∣ Nat.card G) :
+    (∃ x : G, orderOf x = 2) ∧ (∃ y : G, orderOf y = 3) :=
+  ⟨exists_prime_orderOf_dvd_card' 2 (dvd_trans (by decide : 2 ∣ 6) h),
+   exists_prime_orderOf_dvd_card' 3 (dvd_trans (by decide : 3 ∣ 6) h)⟩
+
+theorem six :
+    (type_of% @separate) ∧
+    Nat.card D = 6 ∧
+    {x : D | orderOf x = 2} = Set.range (sr : ZMod 3 → D) ∧
+    {x : D | orderOf x = 3} = r '' ({1,2} : Set (ZMod 3)) ∧
+    {x : D | orderOf x = 2}.ncard = 3 ∧
+    {x : D | orderOf x = 3}.ncard = 2 ∧
+    {x : D | orderOf x = 1} = {1} ∧
+    orderOf (sr 0 : D) = 2 ∧ orderOf (r 1 : D) = 3 ∧
+    ¬ Commute (sr 0 : D) (r 1) ∧ ¬ ∃ x : D, orderOf x = 6 := by
+  refine ⟨@separate,nat_card,reflections,rotations,?_,?_,?_,orderOf_sr _,orderOf_r_one,?_,?_⟩
+  · rw [reflections,← Set.image_univ,Set.ncard_image_of_injective _ (fun _ _ h => sr.inj h),
+      Set.ncard_univ,Nat.card_zmod]
+  · rw [rotations,Set.ncard_image_of_injective _ (fun _ _ h => r.inj h)]
+    exact Set.ncard_pair (by decide)
+  · ext x; simp [orderOf_eq_one_iff]
+  · intro h
+    have e := h.eq
+    rw [sr_mul_r,r_mul_sr] at e
+    exact (by decide : (0:ZMod 3) + 1 ≠ 0 - 1) (sr.inj e)
+  · rintro ⟨i|i,h⟩
+    · rw [rotation_order] at h; split at h <;> contradiction
+    · rw [orderOf_sr] at h; contradiction
+
+end Arche.Lessons.Astra.ClaimsGrpActionsCauchy1.Examples

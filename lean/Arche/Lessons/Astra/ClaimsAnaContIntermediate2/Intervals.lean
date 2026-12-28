@@ -79,7 +79,7 @@ theorem halving (hab : a < b) (hf : ContinuousOn f (Icc a b))
     have le := (inv n).2.1
     apply Icc_subset_Icc
     all_goals
-      unfold l r at le ⊢
+      simp only [l,r] at le ⊢
       rw [stages]
       simp only [halve]
       split <;> simp only <;> linarith

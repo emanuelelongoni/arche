@@ -59,24 +59,26 @@ noncomputable def area (K : Set Plane) (u : Plane) (s : ℝ) :=
 noncomputable def fraction (K : Set Plane) (u : Plane) (s : ℝ) :=
   area K u s / volume.real K
 
-lemma area_continuous (K : Set Plane) (hK : MeasurableSet K) (hb : Bornology.IsBounded K)
+lemma area_continuous (K : Set Plane) (hK : NullMeasurableSet K volume) (hb : Bornology.IsBounded K)
     (u : Plane) (hu : ‖u‖ = 1) : Continuous (area K u) := by
   let F (s : ℝ) := (K ∩ {x | ⟪x, u⟫ ≤ s}).indicator (1 : Plane → ℝ)
-  have hm (s : ℝ) : MeasurableSet (K ∩ {x | ⟪x, u⟫ ≤ s}) :=
-    hK.inter (isClosed_le (continuous_id.inner continuous_const) continuous_const).measurableSet
+  have hm (s : ℝ) : NullMeasurableSet (K ∩ {x | ⟪x, u⟫ ≤ s}) volume :=
+    hK.inter (isClosed_le (continuous_id.inner continuous_const) continuous_const).measurableSet.nullMeasurableSet
   have eq : area K u = fun s => ∫ x, F s x := by
     funext s
-    exact (integral_indicator_one (hm s)).symm
+    unfold F area
+    rw [integral_indicator₀ (hm s)]
+    simp [Pi.one_def, setIntegral_const]
   rw [eq]
   apply continuous_iff_continuousAt.mpr
   intro s
   apply tendsto_integral_filter_of_dominated_convergence (F := F) (f := F s)
     (K.indicator (1 : Plane → ℝ))
   · exact Eventually.of_forall fun t =>
-      (stronglyMeasurable_one.indicator (hm t)).aestronglyMeasurable
+      stronglyMeasurable_one.aestronglyMeasurable.indicator₀ (hm t)
   · refine Eventually.of_forall fun t => ae_of_all _ fun x => ?_
     by_cases hx : x ∈ K <;> by_cases ht : ⟪x, u⟫ ≤ t <;> simp [F, hx, ht]
-  · exact (integrable_indicator_iff hK).mpr (integrableOn_const hb.measure_lt_top.ne)
+  · exact (integrable_indicator_iff₀ hK).mpr (integrableOn_const hb.measure_lt_top.ne)
   · filter_upwards [off_line u hu s] with x hx
     apply tendsto_const_nhds.congr'
     rcases hx.lt_or_gt with h | h
@@ -85,7 +87,7 @@ lemma area_continuous (K : Set Plane) (hK : MeasurableSet K) (hb : Bornology.IsB
     · filter_upwards [gt_mem_nhds h] with t ht
       simp [F, h.not_ge, ht.not_ge]
 
-theorem cake (K : Set Plane) (hK : MeasurableSet K) (hb : Bornology.IsBounded K)
+theorem cake (K : Set Plane) (hK : NullMeasurableSet K volume) (hb : Bornology.IsBounded K)
     (hp : 0 < volume.real K) (u : Plane) (hu : ‖u‖ = 1) :
     Continuous (fraction K u) ∧
     ∃ a b : ℝ, a < b ∧ fraction K u a = 0 ∧ fraction K u b = 1 ∧

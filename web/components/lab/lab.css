@@ -1,0 +1,497 @@
+/* The labs: a photographic plate, a bench in the dark, engineers' paper. Sources: Harold Edgerton's stroboscope, semi-logarithmic paper. */
+:is(.labs, .rig) {
+  --ground: #0c0c0d;
+  --surface: #fcfcfa;
+  --ink: #111214;
+  --quiet: #55585e;
+  --line: #cfd0d2;
+  --accent: #d7301f;
+  --accent-2: #1c3f94;
+  --on: #f4f2ed;
+  --on-quiet: #a9a8a4;
+  --edge: 2px;
+  --t: var(--lab-text), "Helvetica Neue", Arial, sans-serif;
+  --m: var(--lab-label), ui-monospace, Menlo, monospace;
+  font: 17px/1.55 var(--t);
+}
+.labs {
+  color: var(--ink);
+  background: var(--surface);
+  min-height: 100vh;
+}
+.labs .top {
+  --sign: var(--on);
+  background: var(--ground);
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-family: var(--font-body);
+}
+.labs .top :is(.crumbs a, .goto, .goto kbd, .top__map, .own a, .own button) {
+  color: var(--on-quiet);
+}
+.labs .top .goto {
+  background: none;
+  border-color: #3a3a3c;
+}
+.labs .top :is(.crumbs a, .goto, .top__map, .own a, .own button):hover {
+  color: var(--on);
+  background: none;
+}
+.labs .top dialog {
+  color: var(--ink-2);
+}
+.lab__wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px max(24px, 2vw);
+  box-sizing: border-box;
+}
+.labs :is(h1, h2) {
+  margin: 0;
+  font-family: var(--t);
+  font-style: normal;
+  font-weight: 600;
+  color: inherit;
+  text-wrap: balance;
+}
+.labs h2 {
+  margin-bottom: 14px;
+  font-size: clamp(25px, 2.6vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+.labs main p {
+  margin: 0 0 14px;
+}
+.labs main a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.labs strong {
+  font-weight: 600;
+}
+.labs main .lab__small {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.lab__dark {
+  color: var(--on);
+  background: var(--ground);
+}
+.lab__dark .lab__small {
+  color: var(--on-quiet) !important;
+}
+.lab__dark :focus-visible,
+.rig :focus-visible {
+  outline: 2px solid var(--on);
+}
+.labs summary {
+  color: inherit;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* The plate */
+.strobe {
+  position: relative;
+  color: var(--on);
+  background: var(--ground);
+}
+.strobe canvas {
+  display: block;
+  width: 100%;
+  height: clamp(380px, 62vh, 600px);
+}
+.strobe h1 {
+  position: absolute;
+  top: clamp(12px, 3vw, 36px);
+  left: max(24px, 2vw, calc(50vw - 620px + 24px));
+  max-width: 9em;
+  font-size: clamp(36px, 5.4vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.labs .strobe p {
+  position: absolute;
+  bottom: 16px;
+  left: max(24px, 2vw, calc(50vw - 620px + 24px));
+  right: 24px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--on-quiet);
+}
+.labs .strobe .strobe__narrow {
+  display: none;
+}
+
+/* One of a few, and all buttons of the bench */
+:is(.labs, .rig) .choose {
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+:is(.labs main, .rig) :is(.choose, .rig__row) button,
+.rig__hit {
+  min-height: 44px;
+  padding: 6px 14px;
+  font: 16px/1.2 var(--m);
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: var(--edge);
+  box-shadow: none;
+  cursor: pointer;
+}
+:is(.labs, .rig) .choose button + button {
+  margin-left: -1px;
+}
+.labs .choose button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--ink);
+}
+.rig :is(.choose, .rig__row) button[aria-pressed="true"],
+.rig .rig__row .rig__go {
+  color: var(--ground);
+  background: var(--on);
+  border-color: var(--on);
+}
+
+/* What was expected */
+.lab__lead {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 0 64px;
+}
+.lab__guess {
+  border-top: 1px solid var(--ink);
+}
+.lab__guess > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The bench */
+.rig {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 0 40px;
+  align-items: start;
+  color: var(--on);
+}
+.rig__stage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 5.1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.rig__trace {
+  display: block;
+  width: 100%;
+  height: 120px;
+  font-family: var(--m);
+}
+.rig__panel {
+  border-top: 1px solid var(--on);
+}
+.rig__panel > div,
+.rig__panel > .rig__say {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid #3a3a3c;
+}
+:is(.labs main, .page .plate) .rig__small {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--on-quiet);
+}
+.rig__trace + .rig__small {
+  padding-top: 8px;
+}
+:is(.labs main, .page .plate) .choose + .rig__say {
+  min-height: 3.1em;
+  margin: 10px 0 0;
+}
+.rig__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.rig__go {
+  min-width: 110px;
+}
+.rig__read {
+  display: flex;
+  gap: 28px;
+}
+:is(.labs main, .page .plate) .rig__read p {
+  margin: 0;
+  min-width: 4.3em;
+  font: 34px/1.1 var(--m);
+}
+.rig__read small {
+  display: block;
+  margin-bottom: 4px;
+  font: 15px/1.3 var(--t);
+  color: var(--on-quiet);
+}
+.rig__hit {
+  width: 100%;
+  min-height: 72px;
+  font: 600 20px/1.2 var(--t);
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.rig__hit:disabled {
+  color: var(--on);
+  background: none;
+  border-color: #3a3a3c;
+  cursor: default;
+}
+.rig a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* In a reading the bench brings its own dark with it. */
+.page .plate:has(.rig) {
+  background: #0c0c0d;
+}
+.plate .rig {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 0 30px;
+}
+.page .plate .rig__say {
+  min-height: 10em;
+  font-size: 16px;
+}
+.page .plate .rig__say:last-child {
+  min-height: 0;
+  border-bottom: 0;
+}
+
+/* The notebook and the paper */
+.lab__note {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 0 56px;
+  align-items: start;
+}
+.lab__book {
+  width: 100%;
+  margin-bottom: 10px;
+  border-collapse: collapse;
+  font: 16px/1.4 var(--m);
+}
+.lab__book th {
+  font: 15px/1.4 var(--t);
+  text-align: left;
+  color: var(--quiet);
+}
+.lab__book :is(th, td) {
+  padding: 4px 10px 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lab__book td {
+  height: 44px;
+}
+.lab__book :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.lab__book button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px 4px 0;
+  font: 17px/1.2 var(--m);
+  text-align: left;
+  color: var(--accent-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lab__book button[aria-pressed="true"] {
+  text-decoration: line-through;
+  color: var(--quiet);
+}
+.semilog {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+.semilog path {
+  fill: none;
+  stroke: var(--accent);
+}
+.semilog .semilog__fine {
+  stroke-opacity: 0.17;
+}
+.semilog .semilog__middle {
+  stroke-opacity: 0.3;
+}
+.semilog .semilog__bold {
+  stroke-opacity: 0.5;
+}
+.semilog .semilog__line {
+  stroke: var(--accent-2);
+  stroke-width: 2;
+}
+.semilog .semilog__point {
+  stroke: var(--accent-2);
+  stroke-width: 2.2;
+}
+.semilog text {
+  font: 15px var(--t);
+  fill: var(--quiet);
+}
+.semilog .semilog__numbers text {
+  font: 14px var(--m);
+}
+.semilog .semilog__said {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 6px;
+  paint-order: stroke;
+}
+.semilog__guess {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.labs input {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font: 17px var(--m);
+  color: inherit;
+  background: none;
+  border: 1px solid var(--quiet);
+  border-radius: var(--edge);
+}
+.lab__compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0 0;
+  border-top: 1px solid var(--ink);
+}
+.lab__compare > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 10px 12px 10px 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.lab__compare dd {
+  margin: 0;
+  font: clamp(26px, 3vw, 38px) / 1.15 var(--m);
+}
+.lab__why,
+.lab__real {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 64px;
+  align-items: start;
+}
+.lab__why {
+  padding-top: 0;
+}
+.lab__why > details {
+  border-top: 1px solid var(--ink);
+}
+.lab__real {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.labs__list {
+  list-style: none;
+  margin: 0 auto;
+}
+.labs__list li {
+  max-width: 40rem;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+}
+.labs main .labs__ask {
+  font-size: 20px;
+}
+
+@media (max-width: 820px) {
+  .lab__wrap {
+    padding: 36px 16px;
+  }
+  :is(.lab__lead, .rig, .plate .rig, .lab__note, .lab__why, .lab__real) {
+    display: block;
+  }
+  :is(.lab__lead, .lab__note, .lab__why, .lab__real) > * + * {
+    margin-top: 26px;
+  }
+  .lab__why {
+    padding-top: 0;
+  }
+  .rig__panel {
+    margin-top: 16px;
+  }
+  .strobe {
+    padding-bottom: 20px;
+  }
+  .strobe h1 {
+    top: 10px;
+    left: 16px;
+  }
+  .labs .strobe p {
+    position: static;
+    padding: 4px 16px 0;
+  }
+  .labs .strobe .strobe__wide {
+    display: none;
+  }
+  .labs .strobe .strobe__narrow {
+    display: block;
+  }
+}
+@media (max-width: 480px) {
+  .lab__guess > div {
+    grid-template-columns: 1fr;
+  }
+  :is(.labs, .rig) .choose {
+    flex-wrap: nowrap;
+  }
+  :is(.labs main, .rig) .choose button {
+    padding-inline: 10px;
+  }
+  /* The paper is drawn for a wide place: here its words are larger, and every second number goes. */
+  .semilog text {
+    font-size: 28px;
+  }
+  .semilog .semilog__numbers text {
+    font-size: 25px;
+  }
+  .semilog .semilog__sparse {
+    display: none;
+  }
+  .lab__compare {
+    display: block;
+  }
+  .lab__compare > div {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 14px;
+    align-items: baseline;
+  }
+}

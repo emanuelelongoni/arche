@@ -390,6 +390,8 @@ import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Both
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers
 import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes
+import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter4.Delay
+import Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter4.Euler
 import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel1.Harmonic
 import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel1.PendulumPeriod
 import Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel1.Scaling

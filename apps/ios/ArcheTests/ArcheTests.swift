@@ -1,6 +1,6 @@
 import XCTest
 
-/// Against the live site. `testKept` runs after `testTabs`, once the site can no longer be reached: .github/workflows/apps.yml.
+/// Against the live site. `testKept` runs after `testTabs`, once the site can no longer be reached: .github/workflows/app-apple.yml.
 @MainActor
 final class ArcheTests: XCTestCase {
     private let app = XCUIApplication()

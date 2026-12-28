@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { best, meeting, pairs, value, walking } from "../../components/study/hands/ana-cont/knots.ts";
-import { arrive, average, find, kilometre, long, pieces, total, type Race } from "../../components/study/hands/ana-cont/race.ts";
+import { arrive, average, find, jumps, kilometre, long, pieces, spot, told, total, type Race } from "../../components/study/hands/ana-cont/race.ts";
 import { PLACES, lowest, marks } from "../../components/study/hands/ana-cont/ruler.ts";
 import { offer } from "../../components/study/hands/ana-cont/shop.ts";
 import { arrival, corners, place, posts, whole } from "../../components/study/hands/ana-cont/stories.ts";
@@ -30,6 +30,18 @@ test("runs: the window finds a kilometre of the average time exactly if there is
     if (x === null && !r.rest) assert.ok(r.pace.length === 5 && (seen.every((v) => v < mean) || seen.every((v) => v > mean)));
     for (const p of pieces(r)) near(kilometre(r, (p.x0 + p.x1) / 2), (p.v0 + p.v1) / 2);
   }
+  // The jumps: the value is the one from the left, and the graph shows both.
+  const lamp = (pace: number[], at: number): Race => ({ pace, rest: { at, secs: 60 } });
+  for (const pace of lists([120, 150], 6)) for (const at of upTo(1, 5)) for (const j of jumps(lamp(pace, at))) {
+    near(j.v, kilometre(lamp(pace, at), j.x));
+    near(j.after, kilometre(lamp(pace, at), j.x + 1e-7), 1e-3);
+    near(Math.abs(j.after - j.v), 60);
+  }
+  assert.deepEqual(jumps(lamp([150, 150, 150, 150, 150, 150], 2)).map((j) => [j.x, j.v, j.after].map(Math.round)), [[0, 300, 360], [1, 360, 300]]);
+  // Both jumps cross the average, and still it is taken; and a jump that only touches it leaves it out.
+  assert.equal(spot(find(lamp([120, 120, 150, 150, 150, 210], 3), 320)!), "about 1.67");
+  assert.equal(find(lamp([120, 120, 140, 166, 170, 184], 3), 320), null);
+  assert.deepEqual([told(320), told(800 / 3), spot(0.5)], ["5:20", "about 4:26.7", "0.50"]);
   // The run of the text: every kilometre takes 4:48, and none the average of 5:00.
   const day = { pace: [174, 114, 174, 114, 174] };
   assert.ok(average(day) === 300 && upTo(0, 15).every((i) => Math.abs(kilometre(day, i / 10) - 288) < 1e-9) && find(day, 300) === null);

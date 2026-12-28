@@ -46,6 +46,16 @@ export function find(r: Race, v: number): number | null {
   const end = long(r) - 1;
   return same(kilometre(r, end), v) ? end : null;
 }
+/** The places where the time of the window jumps. It has the value `v` there, and just to the right it comes from `after`. */
+export function jumps(r: Race): { x: number; v: number; after: number }[] {
+  return pieces(r)
+    .map((p) => ({ x: p.x0, v: kilometre(r, p.x0), after: p.v0 }))
+    .filter((j) => !same(j.v, j.after));
+}
+/** "4:48", or "about 4:26.7" where the time does not end with the tenths of a second. */
+export const told = (s: number) => (same(s * 10, Math.round(s * 10)) ? "" : "about ") + clock(s);
+/** "0.5", or "about 0.64" where the place does not end with the hundredths. */
+export const spot = (x: number) => (same(x * 100, Math.round(x * 100)) ? "" : "about ") + x.toFixed(2);
 /** 4:48, or 5:02.4 where it does not come out in seconds. */
 export function clock(s: number): string {
   const t = Math.round(s * 10) / 10;

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Choose, Grip, Scrub, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { arrive, average, clock, find, kilometre, long, pieces, type Race } from "./race";
+import { arrive, average, clock, find, jumps, kilometre, long, pieces, spot, told, type Race } from "./race";
 import "./cont.css";
 
 const GIVEN = [
@@ -32,7 +32,8 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
   const mean = average(r);
   const hit = find(r, mean);
   const all = pieces(r);
-  const values = all.flatMap((p) => [p.v0, p.v1]).concat(mean);
+  const leaps = jumps(r);
+  const values = all.flatMap((p) => [p.v0, p.v1]).concat(mean, leaps.map((j) => j.v));
   const [lo, hi] = [Math.min(...values) - 8, Math.max(...values) + 8];
   const Y = (v: number) => LOW + 130 - ((v - lo) / (hi - lo)) * 110;
   const whole = Array.from({ length: Math.floor(km) }, (_, i) => kilometre(r, i));
@@ -78,10 +79,16 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         ))}
         <path className="guide" d={`M${X(0)} ${Y(mean)}H${X(km - 1)}`} />
         <text x={X(km - 1) + 14} y={Y(mean) + 6} data-start="" className="num--goal">
-          average {clock(mean)}
+          average {told(mean)}
         </text>
         {all.map((p) => (
           <path key={p.x0} className="hop hop-a shown" d={`M${X(p.x0)} ${Y(p.v0)}L${X(p.x1)} ${Y(p.v1)}`} />
+        ))}
+        {leaps.map((j) => (
+          <g key={j.x}>
+            <circle className="missing" cx={X(j.x)} cy={Y(j.after)} r={5.5} />
+            <circle className="taken" cx={X(j.x)} cy={Y(j.v)} r={5.5} />
+          </g>
         ))}
         {hit !== null && <circle className="found" cx={X(hit)} cy={Y(mean)} r={8} />}
         <path className="guide" d={`M${X(start)} ${BASE}V${HIGH}`} />
@@ -95,16 +102,16 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         <p>
           The kilometre that begins at {dec(start, 2)} takes {clock(kilometre(r, start))}.
         </p>
-        <p className="big">{hit === null ? "No kilometre takes the average time." : `The kilometre that begins at ${dec(hit, 2)} takes the average time.`}</p>
+        <p className="big">{hit === null ? "No kilometre takes the average time." : `The kilometre that begins at ${spot(hit)} takes exactly the average time.`}</p>
         <p>
           {hit !== null
             ? km === 3 && !r.rest
               ? `The three kilometres from marker to marker take ${list(whole.map(clock))}. ${whole.some((w) => Math.abs(w - mean) < 1e-7) ? "One of them is the average at once." : "One is above the average and one is below, and the window slides from the one to the other."}`
               : r.rest
-                ? "This time the window did not jump over it. But with a rest one cannot be sure."
+                ? "This time a kilometre takes the average time even with the rest. Another run with a rest can miss it."
                 : "This time there is one. But for two and a half kilometres one cannot be sure of it."
             : r.rest
-              ? `The three kilometres from marker to marker take ${list(whole.map(clock))}. So the account is right. But when the lamp post comes into the window or leaves it, the time jumps by ${secs} seconds, over the average.`
+              ? `The three kilometres from marker to marker take ${list(whole.map(clock))}. So the account is right: there are kilometres faster and slower than the average. But the rest makes the time of the window jump, by ${secs} seconds, and the average is left out.`
               : `Every kilometre is ${side} than the average. Two windows, side by side, leave half a kilometre over, and this one is ${side === "faster" ? "slow" : "fast"}.`}
         </p>
       </div>

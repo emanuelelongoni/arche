@@ -11,14 +11,14 @@ test("a kilometre nobody ran: the reader's run is met again with a rest", async 
   await open(page, "/read/dev.ana.cont.universal-chord.kilometre-nobody-ran");
   const run = plate(page, "Where the window begins").first();
   const rest = plate(page, "Place of the lamp post");
-  await expect(run).toContainText("The kilometre that begins at 0.64 takes the average time.");
+  await expect(run).toContainText("The kilometre that begins at about 0.64 takes exactly the average time.");
   await run.getByRole("button", { name: "the other day" }).click();
   await expect(run).toContainText("Every kilometre is faster than the average.");
   await run.getByRole("button", { name: "faster and faster" }).click();
   await expect(run).toContainText("One of them is the average at once.");
   await expect(rest).toContainText("average");
   await pull(rest, "Length of the rest, in seconds", "ArrowLeft", 6);
-  await expect(rest).toContainText("The kilometre that begins at 1.00 takes the average time.");
+  await expect(rest).toContainText("The kilometre that begins at 1.00 takes exactly the average time.");
 });
 
 test("the fastest kilometre: a condition is taken away, and one tolerance is named", async ({ page }) => {

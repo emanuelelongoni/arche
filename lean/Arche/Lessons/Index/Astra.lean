@@ -882,7 +882,10 @@ import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Regular
 import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Saddles
 import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Wave
 import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Fault
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Height
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Lift
 import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Net
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Planet
 import Arche.Lessons.Astra.ClaimsDevTopFiltersFirstCountableALampForEveryNumber1.Bidual
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios
@@ -1492,6 +1495,7 @@ import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Morse
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Nudge
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Poincare
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Smooth
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust3.Witness
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.Winding
 import Arche.Lessons.Astra.TopSymbols1.Itinerary

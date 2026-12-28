@@ -12,7 +12,7 @@ const arrows = (step: (d: number, upright: boolean) => void) => (e: KeyboardEven
   step(d, e.key === "ArrowUp" || e.key === "ArrowDown");
 };
 
-/** A number in a sentence that can be taken in hand: dragged sideways, or changed with the arrow keys. */
+/** A number in a sentence that can be taken in hand: dragged sideways, or changed with the arrow keys. A screen reader says what is shown, if that is a text. */
 export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed, on }: { value: number; min: number; max: number; step?: number; px?: number; label: string; show?: (v: number) => ReactNode; on: (v: number) => void }) {
   const from = useRef<{ x: number; v: number } | null>(null);
   const put = (v: number) => {
@@ -20,6 +20,7 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
     if (n !== value) on(n);
   };
   const end = () => (from.current = null);
+  const shown = show(value);
   return (
     <span
       className="scrub"
@@ -29,6 +30,7 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
+      aria-valuetext={typeof shown === "string" ? shown : undefined}
       onPointerDown={(e) => {
         from.current = { x: e.clientX, v: value };
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -40,7 +42,7 @@ export function Scrub({ value, min, max, step = 1, px = 14, label, show = signed
       onPointerCancel={end}
       onKeyDown={arrows((d) => put(value + d * step))}
     >
-      {show(value)}
+      {shown}
     </span>
   );
 }

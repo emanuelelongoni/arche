@@ -136,4 +136,5 @@ test("curves, the cut, the balance, running intervals and bells", async ({ page 
   await open(page, "/read/dev.ana.transform.poisson.almost-ten");
   await slide(page, "Width of the bell", "ArrowRight", 24);
   await expect(plates(page)).toContainText("The sum of the values is 3.000000.");
+  await expect(page.getByRole("slider", { name: "Width of the bell" })).toHaveAttribute("aria-valuetext", "3.0");
 });

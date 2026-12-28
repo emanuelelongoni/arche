@@ -17,7 +17,7 @@ export function wound(w: number, x: number) {
 }
 /** cos 2πt, exactly 0 at the quarters: what is left there of a rounded cosine would drown the later terms. */
 function crest(t: number) {
-  return Math.abs((t % 0.5) - 0.25) < 1e-9 ? 0 : Math.cos(2 * Math.PI * t);
+  return t % 0.5 === 0.25 ? 0 : Math.cos(2 * Math.PI * t);
 }
 /** The same sum minus the area w, from the transform, for x >= 0. */
 export function error(w: number, x: number) {

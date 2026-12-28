@@ -226,7 +226,7 @@ For a function that is a sum of powers, the first derivative brings all others w
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A linear map of the plane is $ah + b\bar h$: one arrow turns with $h$, the other against it. If neither number is $0$, their sum draws an ellipse while $h$ runs round a circle.
+- A linear map of the plane is $ah + b\bar h$. If neither number is $0$ and $h$ runs round the circle $|h| = 1$, one arrow turns with $h$ and the other against it. Their sum draws an ellipse, or a segment if both arrows are equally long.
 - A complex derivative exists exactly when there is a derivative in the plane and the second arrow is missing. Then the derivative takes the step upwards to the image of the step to the right, turned by a quarter.
 - Where the derivative is not $0$, angles are kept. At $0$ the function $z^2$ doubles them, if one counts the turn from one ray to the other.
 - At a single point it is not enough to check two directions. It is enough if one knows that there is a derivative in the plane.

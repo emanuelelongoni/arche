@@ -37,7 +37,8 @@ export default function Near() {
   const images = STEPS.map((h) => seen(fn, z, h, r));
   const ring = Array.from({ length: 145 }, (_, i) => seen(fn, z, at(i * 2.5), r));
   const p = plane(230, 200, 100);
-  const q = plane(230, 200, 165 / Math.max(0.02, ...ring.map(long)));
+  const longest = Math.max(...ring.map(long));
+  const q = plane(230, 200, 165 / longest);
   const parts = fn.parts(z);
   const zero = z[0] === 0 && z[1] === 0;
   const [a, b] = parts ?? [[0, 0], [0, 0]];
@@ -48,10 +49,10 @@ export default function Near() {
     : long(b) > 0
       ? ["no complex derivative here.", `The second number is ${told(b)}, and not 0. The derivative does not take the step upwards to the image of the step to the right, turned by a quarter.`]
       : long(a) > 0
-        ? [`the complex derivative is ${told(a)}.`, `Every small step is multiplied by nearly this number: turned by ${about(degrees(a), 0)}° and stretched by ${about(long(a))}. The smaller the steps, the nearer green and brown come to a right angle, and grey to the direction half way between them.`]
+        ? [`the complex derivative is ${told(a)}.`, `Every small step is multiplied by nearly this number: turned by ${about(degrees(a), 0)}° and stretched by ${about(long(a))}. As the length of the steps goes to 0, the angle between green and brown tends to a right one, and grey tends to the direction half way between them.`]
         : f === 0
-          ? ["the complex derivative is 0.", "The closer you come, the shorter all images are in comparison with the steps. And the right angle between green and brown has become a straight one."]
-          : ["the complex derivative is 0, at this one point.", "The closer you come, the shorter all images are in comparison with the steps. At every point beside it there is no complex derivative."];
+          ? ["the complex derivative is 0.", `The closer you come, the shorter all images are in comparison with the steps: now they have ${fine(longest)} times their length. And the right angle between green and brown has become a straight one.`]
+          : ["the complex derivative is 0, at this one point.", `The closer you come, the shorter all images are in comparison with the steps: now they have ${fine(longest)} times their length. At every point beside it there is no complex derivative.`];
   return (
     <>
       <p>Choose a function, and pull the point. On the left you see small steps from it, enlarged so that one can see their directions. On the right you see what becomes of them, in a scale of its own that always fills the picture.</p>

@@ -68,7 +68,7 @@ lemma area_continuous (K : Set Plane) (hK : NullMeasurableSet K volume) (hb : Bo
     funext s
     unfold F area
     rw [integral_indicator₀ (hm s)]
-    simp [Pi.one_def, setIntegral_const]
+    simp
   rw [eq]
   apply continuous_iff_continuousAt.mpr
   intro s

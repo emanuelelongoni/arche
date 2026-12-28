@@ -86,12 +86,12 @@ lemma fromList [Nonempty A] (l : List A) (nd : l.Nodup) (all : ∀ a, a ∈ l) (
   · intro x y h; omega
   · intro x ne
     have h := bound x
-    have n : pos x ≠ pos t := mt pinj ne
+    have n : pos x ≠ pos t := fun h => ne (pinj h)
     have hi : pos x + 1 < l.length := by omega
     exact ⟨l[pos x+1], (get _ hi).symm⟩
   · intro x ne
     have h := bound x
-    have n : pos x ≠ pos s := mt pinj ne
+    have n : pos x ≠ pos s := fun h => ne (pinj h)
     have hi : pos x - 1 < l.length := by omega
     refine ⟨l[pos x-1],?_⟩
     rw [get _ hi]
@@ -105,10 +105,12 @@ theorem row_iff [Finite A] [Nonempty A] :
     Guests.Row E ↔ ∃ l : List A, l.Nodup ∧ (∀ a, a ∈ l) ∧ l.IsChain E :=
   ⟨asList,by rintro ⟨l,h,k,e⟩; exact fromList l h k e⟩
 
+deriving instance Fintype for Guest
+
 theorem certificate (n m : ℕ) (W : Wishes n m) :
     (∃ l : List (Guest (V n m)), l.Nodup ∧ (∀ a, a ∈ l) ∧
       l.IsChain (know (lane W))) ↔ Sat W := by
-  letI : Nonempty (Guest (V n m)) := ⟨.enter source⟩
+  let : Nonempty (Guest (V n m)) := ⟨.enter source⟩
   rw [← row_iff, Guests.certificate]
 
 end Arche.Lessons.Astra.ClaimsHard1.Row

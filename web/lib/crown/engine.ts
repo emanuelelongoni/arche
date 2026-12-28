@@ -2,7 +2,7 @@
 import { fly, type Flight, type View } from "./flight";
 import { chance, clamp, lerp, onCubic, smooth, tangent, TAU, turn, type Cubic } from "./geometry";
 import { layCrown, type Crown, type Tie } from "./layout";
-import { clearing, nameOf, samePick, tiesOf, type CrownIn, type Level, type Pick } from "./types";
+import { clearing, nameOf, samePick, tiesOf, type CrownIn, type Distance, type Pick } from "./types";
 
 type Rgb = [number, number, number];
 const css = (c: Rgb, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
@@ -49,7 +49,7 @@ interface Told {
 }
 export interface Hooks {
   onPick(p: Pick | null): void;
-  onLevel(l: Level): void;
+  onLevel(l: Distance): void;
   onSettle(): void;
   /** What stands in the middle: an inquiry, or null for the beginnings. */
   onMiddle(i: number | null): void;
@@ -63,7 +63,7 @@ export interface Inset {
 }
 
 /** From how much room an inquiry has on the screen: what has a name there. */
-const TREATISES = 72;
+const PARTS = 72;
 const INQUIRIES = 150;
 const READINGS = 400;
 
@@ -114,7 +114,7 @@ export class CrownEngine {
   private family = "serif";
   private pointers = new Map<number, { x: number; y: number }>();
   private press: { x: number; y: number; at: number; moved: boolean } | null = null;
-  private level: Level | null = null;
+  private level: Distance | null = null;
   private stop = new AbortController();
   private seen: ResizeObserver;
   private leaf = leafPath();
@@ -243,7 +243,7 @@ export class CrownEngine {
     if (p.type === "inquiry") return [p.index];
     if (p.type === "idea") return ideas[p.index].steps.map((s) => s.at);
     if (p.type === "question") return questions[p.index].steps.map((s) => s.at);
-    return inquiries.flatMap((q, i) => (q[p.type as "subject" | "treatise"] === p.index ? [i] : []));
+    return inquiries.flatMap((q, i) => (q[p.type as "subject" | "part"] === p.index ? [i] : []));
   }
 
   viewOf(p: Pick): View {
@@ -256,7 +256,7 @@ export class CrownEngine {
     const at = p.type === "subject" ? [this.names[p.index]] : [];
     const xs = [...own.map((i) => this.X[i]), ...at.map((o) => o.x)];
     const ys = [...own.map((i) => this.Y[i]), ...at.map((o) => o.y)];
-    const v = this.fit(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad, this.kFor(p.type === "treatise" ? 300 : 210));
+    const v = this.fit(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad, this.kFor(p.type === "part" ? 300 : 210));
     return p.type === "idea" && v.k < home.k ? home : v;
   }
 
@@ -372,7 +372,7 @@ export class CrownEngine {
     this.stir();
   }
 
-  toLevel(l: Level) {
+  toLevel(l: Distance) {
     if (l === "subjects") return this.flyTo(this.home());
     const own = this.picked && this.picked.type !== "question" ? this.members(this.picked) : [];
     let x = this.view.x + (this.inset.left - this.inset.right) / 2 / this.view.k;
@@ -380,7 +380,7 @@ export class CrownEngine {
     if (own.length) (x = own.reduce((s, i) => s + this.X[i], 0) / own.length), (y = own.reduce((s, i) => s + this.Y[i], 0) / own.length);
     // Not into a gap between two inquiries.
     const i = this.nearest(x, y);
-    this.flyTo(this.centred(this.X[i], this.Y[i], this.kFor({ treatises: 112, inquiries: 215, readings: 520 }[l as "treatises"])));
+    this.flyTo(this.centred(this.X[i], this.Y[i], this.kFor({ inquiries: 215, readings: 520 }[l])));
   }
 
   private nearest(x: number, y: number) {
@@ -619,9 +619,9 @@ export class CrownEngine {
     }
   };
 
-  private levelNow(): Level {
+  private levelNow(): Distance {
     const r = this.room();
-    return r > READINGS ? "readings" : r > INQUIRIES ? "inquiries" : r > TREATISES ? "treatises" : "subjects";
+    return r > READINGS ? "readings" : r > INQUIRIES ? "inquiries" : "subjects";
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────────────────────
@@ -636,7 +636,7 @@ export class CrownEngine {
       for (const t of this.ties) if (t.from === i || t.to === i) on.add(t.from).add(t.to);
       return { on, rest: p ? 0.2 : 0.5, centre: i };
     }
-    return { on: own, rest: p?.type === "subject" || p?.type === "treatise" ? 0.34 : 0.22, centre: -1 };
+    return { on: own, rest: p?.type === "subject" || p?.type === "part" ? 0.34 : 0.22, centre: -1 };
   }
 
   /** Draws a frame; true if something still fades. */
@@ -1053,16 +1053,16 @@ export class CrownEngine {
       say("leaf", { text: data.inquiries[i].readings[j].question, x: this.sx(l.x + dx * l.long * small * 1.05) + (dx > 0 ? 6 : -6), y: this.sy(l.y + Math.sin(l.angle) * l.long * small * 1.05) + 4, align: dx > 0 ? "left" : "right", size: 14.5, italic: false, most: 190, lines: 4, colour: c.deep, force: true });
     }
     if (ready && room > INQUIRIES * 0.94) for (const i of this.order) if (!first.has(i)) put(i, false);
-    if (ready && room > TREATISES * 0.9 && room < INQUIRIES * 1.5) {
-      this.spots ??= data.treatises.map((_, t) => this.members({ type: "treatise", index: t }));
-      data.treatises.forEach((t, i) => {
+    if (ready && room > PARTS * 0.9 && room < INQUIRIES * 1.5) {
+      this.spots ??= data.parts.map((_, t) => this.members({ type: "part", index: t }));
+      data.parts.forEach((t, i) => {
         const own = this.spots![i];
         if (!own.length) return;
         const x = own.reduce((s, j) => s + this.X[j], 0) / own.length;
         const y = own.reduce((s, j) => s + this.Y[j], 0) / own.length;
-        const size = wide ? 19 : 16;
-        const chosen = this.picked?.type === "treatise" && this.picked.index === i;
-        say(`t${i}`, { text: t.title, x: this.sx(x), y: this.sy(y) + 6, size, most: wide ? 190 : 130, colour: c.canopy, pick: { type: "treatise", index: i }, want: (this.picked && !chosen && !own.some(lit) ? 0.35 : 1) * (1 - near), others: [{ x: this.sx(x), y: this.sy(y) - 22, above: true }, { x: this.sx(x), y: this.sy(y) + 34 }] });
+        const size = (wide ? 19 : 16) * (t.page ? 1.12 : 1);
+        const chosen = this.picked?.type === "part" && this.picked.index === i;
+        say(`t${i}`, { text: t.title, x: this.sx(x), y: this.sy(y) + 6, size, most: wide ? 190 : 130, colour: t.page ? c.deep : c.canopy, pick: { type: "part", index: i }, want: (this.picked && !chosen && !own.some(lit) ? 0.35 : 1) * (1 - near), others: [{ x: this.sx(x), y: this.sy(y) - 22, above: true }, { x: this.sx(x), y: this.sy(y) + 34 }] });
       });
     }
 

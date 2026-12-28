@@ -28,7 +28,7 @@ def last (x : Journey n (k+1)) : Journey n k :=
   ⟨fun i => x.val i.succ, x.property.comp Fin.strictMono_succ⟩
 
 lemma endpoints (x : Journey n (k+1)) : Next (first x) (last x) :=
-  ⟨x.property (Fin.castSucc_lt_succ (0 : Fin (k+1))), fun i => rfl⟩
+  ⟨x.property (show (0 : Fin (k+1)).castSucc < (0 : Fin (k+1)).succ from Fin.castSucc_lt_succ), fun i => rfl⟩
 
 lemma overlap (x y : Journey n (k+1)) : Next x y ↔ last x = first y := by
   constructor
@@ -36,7 +36,7 @@ lemma overlap (x y : Journey n (k+1)) : Next x y ↔ last x = first y := by
   · intro h
     have e (i : Fin (k+1)) : x.val i.succ = y.val i.castSucc :=
       congrArg (fun z : Journey n k => z.val i) h
-    exact ⟨lt_of_lt_of_eq (x.property (Fin.castSucc_lt_succ (0 : Fin (k+1)))) (e 0), e⟩
+    exact ⟨lt_of_lt_of_eq (x.property (show (0 : Fin (k+1)).castSucc < (0 : Fin (k+1)).succ from Fin.castSucc_lt_succ)) (e 0), e⟩
 
 /-- Combine two consecutive journeys into one longer journey. -/
 def join (x y : Journey n k) (h : Next x y) : Journey n (k+1) :=
@@ -48,13 +48,12 @@ lemma first_join (x y : Journey n k) (h : Next x y) : first (join x y h) = x := 
   funext i
   refine Fin.cases ?_ (fun j => ?_) i
   · rfl
-  · change Fin.cons (x.val 0) y.val j.castSucc.succ = x.val j.succ
-    rw [Fin.cons_succ, h.2 j]
+  · simp [first, join, Fin.succ_castSucc, h.2]
 
 lemma last_join (x y : Journey n k) (h : Next x y) : last (join x y h) = y := by
   apply Subtype.ext
   funext i
-  exact Fin.cons_succ _ _ _
+  simp [last, join]
 
 lemma descend (hc : (graph n (k+1)).Colorable q) : (graph n k).Colorable (2^q) := by
   obtain ⟨c⟩ := hc
@@ -72,7 +71,7 @@ lemma many (k q : ℕ) : ∃ n, ¬ (graph n k).Colorable q := by
     refine ⟨q+1, ?_⟩
     rintro ⟨c⟩
     let station (i : Fin (q+1)) : Journey (q+1) 0 :=
-      ⟨fun _ => i, Subsingleton.strictMono _⟩
+      ⟨fun _ => i, fun a b hab => by omega⟩
     have inj : Function.Injective (fun i => c (station i)) := by
       intro i j e
       rcases lt_trichotomy i j with l|l|l
@@ -85,3 +84,82 @@ lemma many (k q : ℕ) : ∃ n, ¬ (graph n k).Colorable q := by
   | succ k ih =>
     obtain ⟨n,h⟩ := ih (2^q)
     exact ⟨n, fun c => h (descend c)⟩
+
+/-- The common part with an incoming neighbour, for a forward or a backward step. -/
+def side (x : Journey n (k+1)) (forward : Bool) : Journey n k :=
+  if forward then first x else last x
+
+lemma crossing (x : Journey n (k+1)) (b : Bool) :
+    (graph n k).Adj (side x b) (side x (!b)) := by
+  cases b
+  · exact Or.inr (endpoints x)
+  · exact Or.inl (endpoints x)
+
+lemma direction {x y : Journey n (k+1)} (a : (graph n (k+1)).Adj x y) :
+    ∃ b : Bool, side x (!b) = side y b ∧
+      (if b then x.val 0 < y.val 0 else y.val 0 < x.val 0) := by
+  rcases a with h|h
+  · exact ⟨true, (overlap _ _).mp h, h.1⟩
+  · exact ⟨false, ((overlap _ _).mp h).symm, h.1⟩
+
+/-- Count a visit for each vertex including both ends, specifying the directions
+of the steps just before and after the walk. At a turn the two common parts
+coincide, and otherwise we traverse the lower arrow. Parity records whether
+the directions at the ends agree. Full length forces monotonicity. -/
+private lemma eraseTurns {x y : Journey n (k+1)} (p : (graph n (k+1)).Walk x y)
+    (i j : Bool) :
+    ∃ r : (graph n k).Walk (side x i) (side y (!j)),
+      r.length ≤ p.length + 1 ∧
+      r.length % 2 = (p.length + if i = j then 1 else 0) % 2 ∧
+      (r.length = p.length + 1 →
+        if i then x.val 0 ≤ y.val 0 else y.val 0 ≤ x.val 0) := by
+  induction p generalizing i with
+  | @nil x =>
+    by_cases h : i = j
+    · subst j
+      refine ⟨.cons (crossing x i) .nil, ?_⟩
+      simp
+    · have e : i = !j := by cases i <;> cases j <;> simp_all
+      refine ⟨(.nil : (graph n k).Walk (side x i) (side x i)).copy rfl
+        (congrArg (side x) e), ?_⟩
+      simp [h]
+  | @cons x y z a p ih =>
+    obtain ⟨b,eq,lt⟩ := direction a
+    obtain ⟨r,le,par,mono⟩ := ih b
+    by_cases h : i = b
+    · subst i
+      refine ⟨.cons (crossing x b) (r.copy eq.symm rfl), ?_⟩
+      simp only [Walk.length_cons, Walk.length_copy]
+      refine ⟨by omega, by by_cases hj : b = j <;> simp only [hj, ↓reduceIte] at par ⊢ <;> omega, ?_⟩
+      intro he
+      specialize mono (by omega)
+      cases b
+      · exact le_trans mono (le_of_lt lt)
+      · exact le_trans (le_of_lt lt) mono
+    · have e : i = !b := by cases i <;> cases b <;> simp_all
+      refine ⟨r.copy (eq.symm.trans (congrArg (side x) e.symm)) rfl, ?_⟩
+      simp only [Walk.length_copy, Walk.length_cons]
+      refine ⟨by omega, ?_, fun he => False.elim (by omega)⟩
+      cases i <;> cases b <;> cases j <;> simp_all <;> omega
+
+/-- On a closed walk use the first step as both boundary directions for
+the remaining walk. There must be a turn since the first station cannot
+move strictly in the same direction all the way around. -/
+private lemma shorten {x : Journey n (k+1)} (p : (graph n (k+1)).Walk x x)
+    (odd : Odd p.length) :
+    ∃ (y : Journey n k) (r : (graph n k).Walk y y), Odd r.length ∧ r.length + 2 ≤ p.length := by
+  cases p with
+  | nil => simp at odd
+  | @cons _ y _ a p =>
+    obtain ⟨b,e,lt⟩ := direction a
+    obtain ⟨r,le,par,mono⟩ := eraseTurns p b b
+    have ne : r.length ≠ p.length + 1 := by
+      intro he
+      specialize mono he
+      cases b
+      · exact (not_le_of_gt lt) mono
+      · exact (not_le_of_gt lt) mono
+    refine ⟨_, r.copy rfl e, ?_⟩
+    simp only [Walk.length_copy, Walk.length_cons, Nat.odd_iff, if_true] at par odd ⊢
+    omega
+

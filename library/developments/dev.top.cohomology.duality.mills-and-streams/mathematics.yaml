@@ -3,41 +3,55 @@
   place: 'The opening, "A river takes toll"'
   claim: 'On the torus on Z/7 with the triangles {i,i+1,i+3}, {i,i+2,i+3} each vertex lies in 6 triangles, which form one ring. A closed sequence of triangles, consecutive ones having a common edge, gives a cochain: on a directed edge the number of crossings from its right to its left minus the number from left to right. This cochain is a cocycle. The same holds on every finite simplicial surface without boundary whose triangles are coherently oriented.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Surface.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Surface.certificate
+    scope: "Six distinct sectors at each vertex of the seven-vertex torus, ordered cyclically. For arbitrary oriented edge incidences the signed crossing table sums to zero around each face."
 - id: m2
   place: '"A river takes toll"'
   claim: 'On a finite simplicial surface without boundary with coherently oriented triangles every 1-cocycle with integer values is the sum of the crossing cochains of finitely many closed sequences of triangles, consecutive ones having a common edge.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Flow.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Flow.certificate
+    scope: "Every balanced integer table is a finite sum of signed crossings of closed walks. Each edge has one reference orientation with specified left and right faces."
 - id: m3
   place: '"Clocks and lakes"'
   claim: 'On such a surface, in which the triangles around each vertex form one ring, the crossing cochain of the ring of triangles around the vertex v, gone round once in the suitable sense, is the coboundary of the function that is 1 at v and 0 at all other vertices.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Orient.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Orient.certificate
+    scope: "From either enumeration of the ring, one of the two traversal directions gives the coboundary of the vertex indicator."
 - id: m4
   place: '"Two rivers cross" and the tool'
   claim: 'On the torus on Z/7 with the triangles {i,i+1,i+3}, {i,i+2,i+3}, let the edges i to i+1, i+2, i+3 be the vectors (1,0), (0,1), (1,1). If a closed sequence of triangles is displaced by (c,d) on the universal cover, and a closed walk on the edges by (a,b), then the crossing cochain has the sum (ad - bc)/7 on the walk.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Cross.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Cross.certificate
+    scope: "For all closed lists of oriented road steps and dual crossings, the toll equals the determinant divided by seven. Lifted square origins track dual displacements."
 - id: m5
   place: '"An even number"'
   claim: 'A finite-dimensional vector space with an alternating bilinear form for which each x != 0 has a y with <x,y> != 0 has an even dimension. So a connected finite simplicial surface without boundary whose triangles can be coherently oriented has an even number V - E + F, at most 2.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Parity.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Parity.m5
+    scope: "Nondegenerate alternating forms over any field have even dimension. Counts of faces on a connected coherently oriented closed simplicial surface give even Euler characteristic at most two."
 - id: m6
   place: The problem "Why seven towns?"
   claim: 'For a finite simplicial surface in which each edge lies in exactly two triangles, with V vertices, E edges and F triangles and chi = V - E + F, E = 3(V - chi). If chi = 0 and V > 0, then V >= 7. If chi = 1 and V > 1, then V >= 6. In the case of equality each two vertices are joined by an edge.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Towns.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Towns.certificate
+    scope: "Double counting edges in triangles gives E = 3(V − χ). For χ = 0 and χ = 1 the vertex lower bounds are 7 and 6 under the stated size assumptions, with every edge present at equality."
 - id: m7
   place: The problem "Dimension six"
   claim: 'Let K be a finite simplicial complex in which each point has a neighbourhood homeomorphic to R^6, with a rational cycle of degree 6 in which each 6-simplex has the coefficient 1 or -1. Then the Euler characteristic of K is even.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyDualityMillsAndStreams1/Parity.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams1.Parity.m7
+    scope: "For a finite simplicial complex locally Euclidean of dimension six with a signed rational fundamental cycle, the alternating sum of simplex counts is even. A vertex order is chosen to present chains."

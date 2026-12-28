@@ -18,3 +18,13 @@ source:
   first: 110
   last: 121
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Each step takes the centre of a quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It gives the subgroup of the group that belongs to the centre of the quotient.
+- atom: grp.nilpotent.central-modulo-n
+  capability: apply
+  reason: It expresses membership in the next term by commutators.

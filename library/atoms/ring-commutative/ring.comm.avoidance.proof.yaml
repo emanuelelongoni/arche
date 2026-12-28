@@ -38,3 +38,7 @@ lean:
   declaration: Arche.Lessons.CommutativeRings.Avoidance.avoidance
   scope: Induction on finite subfamilies produces elements avoiding all but one ideal, then adds the last element
     to the product of the others.
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: A product lies outside a prime ideal if all its factors do.

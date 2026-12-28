@@ -26,3 +26,10 @@ source:
 references:
 - grp.free.group-specified-by-relations
 - grp.free.normal-form-set
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: It defines consequences of relators and values in the presented group.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: Derived relations and sets of normal forms are defined there.

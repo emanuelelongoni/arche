@@ -25,3 +25,13 @@ relations:
   target: grp.pgroups.maximal-subgroups
   reason: The hyperplane proof sends a non-generating set into a maximal subgroup, whose image in G/Phi(G) is a hyperplane
     because the maximal subgroup has index p.
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: state
+  reason: It makes the quotient by the Frattini subgroup a vector space.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The theorem is about sets that generate the group.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Minimal generating sets correspond to bases of the quotient.

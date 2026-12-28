@@ -13,7 +13,7 @@ theorem certificate :
   have d : deriv u = fun x => 16*(1-x)-16*x := by
     funext x
     unfold u
-    convert (((hasDerivAt_id' x).const_mul (16:ℝ)).mul ((hasDerivAt_id' x).const_sub 1)).deriv using 1 <;> ring
+    convert (((hasDerivAt_id' x).const_mul (16:ℝ)).mul ((hasDerivAt_id' x).const_sub 1)).deriv using 1; ring
   rw [d]
   norm_num [chord,u]
   intro x

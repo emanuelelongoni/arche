@@ -137,6 +137,23 @@ Sixty invented readers of each kind walk to a goal, after an assessment of at mo
 
 So the site uses 0.8. A best next step that knows only the subjects, and not the goal, took more than 70 readings and brought about 60%; it was not made for this. The readers are invented, the shares of understanding are assumptions, and with 60 readers differences of a few points mean nothing. The last way does nearly as well as a path here, because these readers know little on the way: 2 to 5 readings of 17.
 
+## A goal of several weeks, and how wide its mix should be
+
+Sixteen invented learners who study everything, 84 days, one reading on each of five days a week (`node web/scripts/simulate-study.mjs 16 84 "mix:"`, 28 December 2026). Each value has its standard error. "Links" counts the pairs of readings from different subjects, both still there a month later, of which one needs or helps the other. "Whole" counts inquiries of which everything is there.
+
+| Way | Proposal fits | Needs are there | Still there a month later | Links | Whole | Subjects |
+|---|---|---|---|---|---|---|
+| One reading at a time, as before | 0.91 ± 0.01 | 0.98 ± 0.01 | 53.3 ± 2.2 | 4.1 ± 1.1 | 1.9 ± 0.3 | 5.8 ± 0.5 |
+| A goal, only going on | 0.89 ± 0.02 | 0.95 ± 0.01 | 53.8 ± 1.7 | 5.8 ± 1.4 | 3.2 ± 0.3 | 6.3 ± 0.5 |
+| A goal, with something near | 0.90 ± 0.01 | 0.95 ± 0.01 | 53.2 ± 1.5 | 6.3 ± 1.0 | 3.2 ± 0.4 | 6.7 ± 0.4 |
+| **A goal, the mix of the page** | 0.87 ± 0.01 | 0.94 ± 0.01 | 51.7 ± 1.9 | 7.1 ± 1.3 | 2.8 ± 0.4 | 7.2 ± 0.4 |
+| A goal, wide | 0.86 ± 0.02 | 0.92 ± 0.02 | 51.5 ± 2.1 | 7.2 ± 1.1 | 2.3 ± 0.3 | 7.1 ± 0.4 |
+| A goal, very wide | 0.89 ± 0.02 | 0.95 ± 0.01 | 53.4 ± 1.8 | 6.5 ± 0.9 | 3.4 ± 0.3 | 7.1 ± 0.4 |
+
+A goal costs a little of the fit, since a plan for weeks cannot follow every answer. No way makes these learners keep measurably more or less. With a goal they bring more inquiries to an end and perhaps join more across subjects. Between the mixes there is no difference that sixteen learners can show, so **no optimal mix is known**. The mix of the page is a judgement: enough of one thing to get somewhere, and something of another subject every week. The learners do not get tired or curious, and they gain nothing from seeing how things hang together, which is the reason for going wide at all. Only real readers can decide it.
+
+A first version took ground that was there with a probability of 0.6. Its proposals fitted in 77% only. The goal now stands on what is there with 0.75, or comes earlier in it.
+
 ## What is still a guess
 
 The chances of 93, 87 and 78% that somebody who has a reading answers an easy, a middling and a hard question rightly, the chance to guess, the loose links, the first interval of 3 days, how many minutes a reading takes, and that a self-judged answer from memory counts half. The page stores with each answer how probable a right one seemed, so real answers can correct all but the minutes.

@@ -74,5 +74,240 @@ lemma exchanges : ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ ω 
 lemma rad_ne : (rad 5 : ℂ) ≠ 0 := by
   exact_mod_cast (zero_lt_one.trans (one_lt_rad (n := 5) (by decide))).ne'
 
+/-! A logarithmic increment is measured by a continuous lift through exp.
+In particular it need not be the difference of the two principal logarithms. -/
+
+open Complex
+local notation "J" => unitInterval
+
+local instance : ContractibleSpace J :=
+  (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by simp⟩
+
+local instance : LocallyPathConnectedSpace J :=
+  (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
+
+def Inc (f : J → ℂ) (d : ℂ) : Prop :=
+  ∃ l : C(J, ℂ), (∀ s, exp (l s) = f s) ∧ l 1 - l 0 = d
+
+/-- A path in the nonzero part of the range, lifted through P. -/
+def Lift {a b : ℂ} (P : ℂ → ℂ) (f : J → ℂ) (u : Path a b) : Prop :=
+  ∀ s, P (u s) = f s ∧ f s ≠ 0
+
+/-- Simultaneous continuation of u² = F(t), H(v) = G(u). We keep the paths, not
+just the algebraic relations at their endpoints. H is the square or exponential. -/
+def Travel {x y : ℂ} (F G H : ℂ → ℂ) (γ : Path x y) (a v b w : ℂ) : Prop :=
+  ∃ u : Path a b, ∃ l : Path v w,
+    Lift (· ^ 2) (F ∘ γ) u ∧ Lift H (G ∘ u) l
+
+section
+variable {f g : J → ℂ} {d e : ℂ}
+
+lemma Inc.any (hf : Continuous f) (hn : ∀ s, f s ≠ 0) : ∃ d, Inc f d := by
+  obtain ⟨l, ⟨_, hl⟩, _⟩ := isCoveringMapOn_exp.existsUnique_continuousMap_lifts
+    ⟨f, hf⟩ (a₀ := 0) (e₀ := log (f 0)) (exp_log (hn 0)) hn
+  exact ⟨_, l, fun s => congrFun hl s, rfl⟩
+
+lemma Inc.nz (h : Inc f d) (s : J) : f s ≠ 0 := by
+  obtain ⟨l, hl, _⟩ := h
+  rw [← hl s]
+  exact exp_ne_zero _
+
+lemma Inc.mul (hf : Inc f d) (hg : Inc g e) : Inc (fun s => f s * g s) (d + e) := by
+  obtain ⟨u, hu, rfl⟩ := hf
+  obtain ⟨v, hv, rfl⟩ := hg
+  refine ⟨u + v, fun s => ?_, ?_⟩
+  · rw [add_apply, exp_add, hu, hv]
+  · simp only [add_apply]; ring
+
+lemma Inc.div (hf : Inc f d) (hg : Inc g e) : Inc (fun s => f s / g s) (d - e) := by
+  obtain ⟨u, hu, rfl⟩ := hf
+  obtain ⟨v, hv, rfl⟩ := hg
+  refine ⟨u - v, fun s => ?_, ?_⟩
+  · rw [sub_apply, exp_sub, hu, hv]
+  · simp only [sub_apply]; ring
+
+lemma Inc.const {z : ℂ} (hz : z ≠ 0) : Inc (fun _ => z) 0 :=
+  ⟨ContinuousMap.const J (log z), fun _ => exp_log hz, sub_self _⟩
+
+lemma Inc.right (hf : Continuous f) (h : ∀ s, 0 < (f s).re) :
+    Inc f (log (f 1) - log (f 0)) := by
+  have hc : Continuous (log ∘ f) := continuous_iff_continuousAt.2 fun s =>
+    (continuousAt_clog (Or.inl (h s))).comp hf.continuousAt
+  exact ⟨⟨_, hc⟩, fun s => exp_log (by
+    intro hz; have := h s; rw [hz, zero_re] at this; exact lt_irrefl _ this), rfl⟩
+
+lemma Inc.closed (hf : Continuous f) (h : ∀ s, 0 < (f s).re) (he : f 1 = f 0) :
+    Inc f 0 := by simpa [he] using Inc.right hf h
+
+lemma pos_ne {z : ℂ} (h : 0 < z.re) : z ≠ 0 := by
+  rintro rfl
+  exact lt_irrefl _ h
+
+lemma posSqrt {z : ℂ} (h : 0 < z.re) : 0 < z.sqrt.re := by
+  rw [Complex.sqrt_eq_real_add_ite]
+  split <;> simp <;> positivity
+
+lemma uniquePos {u v : ℂ} (h : u^2 = v^2) (hu : 0 < u.re) (hv : 0 < v.re) : u = v := by
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp h with e | e
+  · exact e
+  · rw [e, neg_re] at hu
+    linarith
+
+lemma rightRoot {a : ℂ} (hf : Continuous f) (h : ∀ s, 0 < (f s).re)
+    (ha : 0 < a.re) (h₀ : a^2 = f 0) (h₁ : a^2 = f 1) :
+    ∃ u : Path a a, Lift (· ^ 2) f u ∧ ∀ s, 0 < (u s).re := by
+  have hc : Continuous (Complex.sqrt ∘ f) := continuous_iff_continuousAt.2 fun s =>
+    (Complex.continuousAt_sqrt (Or.inl (h s).le)).comp hf.continuousAt
+  have hs (s : J) : (f s).sqrt ^ 2 = f s := by simp [Complex.sqrt]
+  refine ⟨⟨⟨_, hc⟩, uniquePos ((hs 0).trans h₀.symm) (posSqrt (h 0)) ha,
+      uniquePos ((hs 1).trans h₁.symm) (posSqrt (h 1)) ha⟩, fun s =>
+        ⟨hs s, pos_ne (h s)⟩, fun s => posSqrt (h s)⟩
+
+lemma Inc.linear (z : ℂ) : Inc (fun s => exp (z * s.val)) z :=
+  ⟨⟨fun s => z*s.val, by fun_prop⟩, fun _ => rfl, by simp⟩
+
+lemma Inc.logPath (h : Inc f d) {v w : ℂ} (hv : exp v = f 0) (hw : v + d = w) :
+    ∃ l : Path v w, Lift exp f l := by
+  have hn := h.nz
+  obtain ⟨u, hu, rfl⟩ := h
+  let L : C(J, ℂ) := ⟨fun s => v + (u s - u 0), by fun_prop⟩
+  refine ⟨⟨L, by simp [L], hw⟩, fun s => ⟨?_, hn s⟩⟩
+  change exp (v + (u s - u 0)) = _
+  rw [exp_add, exp_sub, hu, hu, hv, mul_div_cancel₀ _ (hn 0)]
+
+lemma Inc.rootPath (h : Inc f d) {v w : ℂ} (hv : v^2 = f 0) (hw : v * exp (d/2) = w) :
+    ∃ u : Path v w, Lift (· ^ 2) f u := by
+  have hn := h.nz
+  obtain ⟨l, hl, rfl⟩ := h
+  let u : C(J, ℂ) := ⟨fun s => v * exp ((l s - l 0)/2), by fun_prop⟩
+  refine ⟨⟨u, by simp [u], hw⟩, fun s => ⟨?_, hn s⟩⟩
+  change (v * exp ((l s - l 0)/2))^2 = _
+  rw [mul_pow, hv, ← exp_ofNat_mul, mul_div_cancel₀ _ (two_ne_zero : (2 : ℂ) ≠ 0),
+    exp_sub, hl, hl, mul_div_cancel₀ _ (hn 0)]
+
+lemma Inc.turn {c : ℂ} (hc : c ≠ 0) :
+    Inc (fun s => c * exp (2 * Real.pi * s.val * I)) (2 * Real.pi * I) := by
+  have h := (Inc.const hc).mul (Inc.linear (2 * Real.pi * I))
+  rw [zero_add] at h
+  convert h using 1
+  funext s
+  rw [mul_right_comm (2 * Real.pi : ℂ)]
+
+end
+
+section
+variable {x y z a b c v w r : ℂ} {F G H : ℂ → ℂ} {γ : Path x y} {δ : Path y z}
+
+lemma Lift.endpoints {f : J → ℂ} {u : Path a b} (h : Lift H f u) :
+    H a = f 0 ∧ H b = f 1 := ⟨by simpa using (h 0).1, by simpa using (h 1).1⟩
+
+lemma Lift.unique {f : J → ℂ} {u : Path a b} {p : Path a c}
+    (cov : IsCoveringMapOn H {0}ᶜ) (h : Lift H f u) (k : Lift H f p) :
+    (u : J → ℂ) = p := by
+  have hc : Continuous f := by
+    have e : f = H ∘ u := funext fun s => (h s).1.symm
+    rw [e]
+    exact cov.continuousOn.comp_continuous u.continuous fun s =>
+      show H (u s) ≠ 0 by rw [(h s).1]; exact (h s).2
+  have m := cov.existsUnique_continuousMap_lifts ⟨f, hc⟩ (a₀ := 0) (e₀ := a)
+    h.endpoints.1 (fun s => (h s).2)
+  have he := m.unique (y₁ := u.toContinuousMap) (y₂ := p.toContinuousMap)
+    ⟨u.source, funext fun s => (h s).1⟩ ⟨p.source, funext fun s => (k s).1⟩
+  exact congrArg DFunLike.coe he
+
+lemma Travel.unique {b' w' : ℂ} (cov : IsCoveringMapOn H {0}ᶜ)
+    (h : Travel F G H γ a v b w) (k : Travel F G H γ a v b' w') :
+    b = b' ∧ w = w' := by
+  obtain ⟨u, l, hu, hl⟩ := h
+  obtain ⟨p, q, hp, hq⟩ := k
+  have e := hu.unique (isCoveringMapOn_npow 2 (by norm_num)) hp
+  rw [← e] at hq
+  have ee := hl.unique cov hq
+  exact ⟨by simpa using congrFun e 1, by simpa using congrFun ee 1⟩
+
+lemma Travel.trans (h : Travel F G H γ a v b w) (k : Travel F G H δ b w c r) :
+    Travel F G H (γ.trans δ) a v c r := by
+  obtain ⟨u, l, hu, hl⟩ := h
+  obtain ⟨p, q, hp, hq⟩ := k
+  refine ⟨u.trans p, l.trans q, fun s => ?_, fun s => ?_⟩
+  · simp only [Function.comp_apply, Path.trans_apply]
+    split_ifs
+    exacts [hu _, hp _]
+  · simp only [Function.comp_apply, Path.trans_apply]
+    split_ifs
+    exacts [hl _, hq _]
+
+lemma Travel.symm (h : Travel F G H γ a v b w) :
+    Travel F G H γ.symm b w a v := by
+  obtain ⟨u, l, hu, hl⟩ := h
+  exact ⟨u.symm, l.symm, fun s => hu _, fun s => hl _⟩
+
+lemma Travel.neg (h : Travel F G (· ^ 2) γ a v b w) :
+    Travel F G (· ^ 2) γ a (-v) b (-w) := by
+  obtain ⟨u, l, hu, hl⟩ := h
+  refine ⟨u, ⟨⟨fun s => -l s, by fun_prop⟩, by simp, by simp⟩, hu, fun s => ?_⟩
+  change (-l s)^2 = _ ∧ _
+  rw [neg_sq]
+  exact hl s
+
+lemma Travel.add (h : Travel F G exp γ a v b w) (hr : exp r = 1) :
+    Travel F G exp γ a (v+r) b (w+r) := by
+  obtain ⟨u, l, hu, hl⟩ := h
+  refine ⟨u, ⟨⟨fun s => l s + r, by fun_prop⟩, by simp, by simp⟩, hu, fun s => ?_⟩
+  change exp (l s + r) = _ ∧ _
+  rw [exp_add, hr, mul_one]
+  exact hl s
+
+/-- Out and back along the same stem cancel, whatever increment the stem has. -/
+lemma Inc.stem {β : Path y y} {d : ℂ} (hc : Continuous (F ∘ γ))
+    (hn : ∀ s, F (γ s) ≠ 0) (h : Inc (F ∘ β) d) :
+    Inc (F ∘ ((γ.trans β).trans γ.symm)) d := by
+  obtain ⟨e, he⟩ := Inc.any hc hn
+  let r := log (F x)
+  obtain ⟨p, hp⟩ := he.logPath (v := r) (w := r+e)
+    (by simpa [r] using exp_log (show F x ≠ 0 by simpa using hn 0)) rfl
+  have hj : exp (r+e) = F y := by simpa using hp.endpoints.2
+  obtain ⟨q, hq⟩ := h.logPath (v := r+e) (w := r+e+d) (by simpa using hj) rfl
+  have hD : exp d = 1 := by
+    have h' : exp (r+e+d) = F y := by simpa using hq.endpoints.2
+    rw [exp_add, ← hj] at h'
+    exact (mul_left_cancel₀ (exp_ne_zero _) (h'.trans (mul_one _).symm))
+  let p' : Path (r+e+d) (r+d) :=
+    ⟨⟨fun s => p.symm s + d, by fun_prop⟩, by simp, by simp⟩
+  let l := (p.trans q).trans p'
+  refine ⟨l.toContinuousMap, fun s => ?_, ?_⟩
+  · change exp (((p.trans q).trans p') s) = F (((γ.trans β).trans γ.symm) s)
+    simp only [Path.trans_apply]
+    split_ifs
+    · exact (hp _).1
+    · exact (hq _).1
+    · change exp (p.symm _ + d) = _
+      rw [exp_add, hD, mul_one]
+      exact (hp _).1
+  · change l 1 - l 0 = _
+    rw [l.target, l.source, add_sub_cancel_left]
+
+end
+
+/-! Holomorphic germs are represented by functions modulo equality on a neighbourhood. -/
+
+open Filter Topology
+
+structure Along (γ : J → ℂ) (U : J → ℂ → ℂ) : Prop where
+  an : ∀ s, AnalyticAt ℂ (U s) (γ s)
+  near : ∀ s, ∀ᶠ t in 𝓝 s, U t =ᶠ[𝓝 (γ t)] U s
+
+def Follows {x y : ℂ} (γ : Path x y) (f g : ℂ → ℂ) : Prop :=
+  ∃ U, Along γ U ∧ U 0 =ᶠ[𝓝 x] f ∧ U 1 =ᶠ[𝓝 y] g
+
+def Regular (P : ℂ → ℂ) : Prop :=
+  ∀ z, P z ≠ 0 → AnalyticAt ℂ P z ∧ deriv P z ≠ 0
+
+def Sheet (P F : ℂ → ℂ) (x v : ℂ) (f : ℂ → ℂ) : Prop :=
+  AnalyticAt ℂ f x ∧ f x = v ∧ P ∘ f =ᶠ[𝓝 x] F
+
+def Pair (F G H : ℂ → ℂ) (x a v : ℂ) (f g : ℂ → ℂ) : Prop :=
+  Sheet (· ^ 2) F x a f ∧ Sheet H (G ∘ f) x v g
+
 end
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Shared

@@ -781,11 +781,15 @@ theorem mem_of_coprime_zpow {G : Type*} [Group G] (H : Subgroup G) (a : G) (j k 
 theorem coprime_powers :
     (∀ (G : Type*) [Group G] (H : Subgroup G) (a : G), IsOfFinOrder a → ∀ k : ℤ,
       a ^ k ∈ H → Int.gcd k (orderOf a) = 1 → a ∈ H) ∧
-    (∃ (G : Type) (_ : Group G) (H : Subgroup G) (a : G) (k : ℤ),
-      orderOf a = 2 ∧ a ^ k ∈ H ∧ a ∉ H) ∧
+    (∃ (G : Type) (_ : Group G) (a : G), orderOf a = 2 ∧ Subgroup.zpowers a = ⊤ ∧
+      a ^ (2 : ℤ) ∈ (⊥ : Subgroup G) ∧ a ∉ (⊥ : Subgroup G) ∧ Int.gcd 2 (orderOf a) = 2) ∧
+    (let a : Multiplicative (ZMod 4) := Multiplicative.ofAdd 1;
+      let H : Subgroup (Multiplicative (ZMod 4)) := Subgroup.zpowers (Multiplicative.ofAdd 2);
+      (H : Set (Multiplicative (ZMod 4))) = {1, Multiplicative.ofAdd 2} ∧
+        a ^ (2 : ℤ) ∈ H ∧ a ∉ H) ∧
     (∀ (G : Type*) [Group G] (H : Subgroup G) (a : G) (j k : ℤ),
       a ^ j ∈ H → a ^ k ∈ H → Int.gcd j k = 1 → a ∈ H) := by
-  refine ⟨?_, ?_, fun G _ H a j k => ?_⟩
+  refine ⟨?_, ?_, ?_, fun G _ H a j k => ?_⟩
   · intro G _ H a _ k hk h
     have hn : a ^ (orderOf a : ℤ) ∈ H := by
       rw [zpow_natCast, pow_orderOf_eq_one]; exact H.one_mem
@@ -795,10 +799,37 @@ theorem coprime_powers :
     have := H.mul_mem (H.zpow_mem hn (Int.gcdA (orderOf a) k))
       (H.zpow_mem hk (Int.gcdB (orderOf a) k))
     rwa [← zpow_mul, ← zpow_mul, ← zpow_add, key, zpow_one] at this
-  · refine ⟨Multiplicative (ZMod 2), inferInstance, ⊥, Multiplicative.ofAdd 1, 2, ?_, ?_, ?_⟩
-    · rw [orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]
+  · have o : orderOf (Multiplicative.ofAdd (1 : ZMod 2)) = 2 := by
+      rw [orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]
+    refine ⟨Multiplicative (ZMod 2), inferInstance, Multiplicative.ofAdd 1, o, ?_, ?_, ?_, ?_⟩
+    · rw [Subgroup.eq_top_iff']
+      intro x
+      have key : ∀ x : Multiplicative (ZMod 2), x = 1 ∨ x = Multiplicative.ofAdd 1 := by decide
+      rcases key x with rfl | rfl
+      · exact one_mem _
+      · exact Subgroup.mem_zpowers _
     · rw [mem_bot]; decide
     · rw [mem_bot]; decide
+    · rw [o]; decide
+  · intro a H
+    have mem : ∀ x, x ∈ H ↔ x = 1 ∨ x = Multiplicative.ofAdd 2 := by
+      intro x
+      constructor
+      · intro hx
+        obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hx
+        have h2 : (Multiplicative.ofAdd (2 : ZMod 4)) ^ (2 : ℤ) = 1 := by
+          rw [zpow_two]; decide
+        rcases Int.even_or_odd' k with ⟨m, rfl | rfl⟩
+        · exact Or.inl (by rw [zpow_mul, h2, one_zpow])
+        · exact Or.inr (by rw [zpow_add, zpow_mul, h2, one_zpow, one_mul, zpow_one])
+      · rintro (rfl | rfl)
+        · exact one_mem _
+        · exact Subgroup.mem_zpowers _
+    refine ⟨?_, ?_, ?_⟩
+    · ext x
+      rw [SetLike.mem_coe, mem]; rfl
+    · rw [mem, zpow_two]; right; decide
+    · rw [mem]; decide
   · exact mem_of_coprime_zpow H a j k
 
 /-- Atom `x.grp.foundations.subgroups.08.solution`. -/

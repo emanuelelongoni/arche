@@ -346,8 +346,11 @@ theorem sheet15 :
     (∀ (G : Type*) [Group G], (∀ x y : G, (x * y)⁻¹ = x⁻¹ * y⁻¹) ↔ (∀ x y : G, x * y = y * x)) ∧
     (∀ (G : Type*) [Group G], (∀ x y : G, (x * y) ^ 2 = x ^ 2 * y ^ 2) ↔ (∀ x y : G, x * y = y * x)) ∧
     ¬ (∀ (G : Type) [Group G], (∀ x y : G, (x * y) ^ 3 = x ^ 3 * y ^ 3) →
-        ∀ x y : G, x * y = y * x) := by
-  refine ⟨fun G _ g j k => zpow_add g j k, fun G _ g x y => by group, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+        ∀ x y : G, x * y = y * x) ∧
+    ((∀ x y : Heis, x * y = ⟨x.a + y.a, x.b + y.b, x.c + y.c + x.a * y.b⟩) ∧
+      Nat.card Heis = 27 ∧ (∀ x : Heis, x ^ 3 = 1) ∧ ¬ ∀ x y : Heis, x * y = y * x) := by
+  refine ⟨fun G _ g j k => zpow_add g j k, fun G _ g x y => by group, ⟨?_, ?_⟩, ?_, ?_, ?_,
+    Heis.mul_def, by rw [Nat.card_eq_fintype_card]; decide, heis_cube, heis_noncomm⟩
   · intro G _ a
     constructor
     · intro h
@@ -906,7 +909,10 @@ theorem qpos_not_cyclic : ¬ IsCyclic Qpos := by
 /-- `x.grp.foundations.mixed-sheet.20.solution` -/
 theorem sheet20 :
     (∀ (G : Type*) [Group G] [Finite G], (∀ x : G, ∃ y, y ^ 2 = x) → ∀ x : G, ∃ y, y ^ 4 = x) ∧
-    (∃ (G : Type) (_ : Group G), Infinite G ∧ ∀ H : Subgroup G, H ≠ ⊤ → Finite H) ∧
+    ((∀ z : ℂˣ, z ∈ Arche.Lessons.Sol.L1.B05.muTwo ↔ ∃ k : ℕ, z ^ 2 ^ k = 1) ∧
+      Infinite Arche.Lessons.Sol.L1.B05.muTwo ∧
+      ∀ H : Subgroup ℂˣ, H ≤ Arche.Lessons.Sol.L1.B05.muTwo → H ≠ Arche.Lessons.Sol.L1.B05.muTwo →
+        ∃ k : ℕ, (H : Set ℂˣ) = {z | z ^ 2 ^ k = 1} ∧ Finite H) ∧
     ((∃ x : Equiv.Perm (Fin 3), orderOf x = 2) ∧ (∃ x : Equiv.Perm (Fin 3), orderOf x = 3) ∧
       (¬ ∃ x : Equiv.Perm (Fin 3), orderOf x = 6) ∧ Nat.card (Equiv.Perm (Fin 3)) = 6 ∧
       ∀ (G : Type*) [Group G] [Finite G] (x y : G), orderOf x = 2 → orderOf y = 3 → 6 ≤ Nat.card G) ∧
@@ -915,7 +921,8 @@ theorem sheet20 :
       (Nat.card {x : G // x ^ d = 1} = Nat.card {x : G // orderOf x = d} ↔ d = 1)) ∧
     (∀ (G : Type*) [Group G] [Finite G] (H K : Subgroup G),
       Nat.Coprime (Nat.card H) (Nat.card K) → H ⊓ K = ⊥) ∧
-    (∃ H : Subgroup Qpos, H ≠ ⊥ ∧ ¬ Nonempty (Qpos ≃* H)) ∧
+    (∃ two : Qpos, ((two : ℚˣ) : ℚ) = 2 ∧ zpowers two ≠ ⊥ ∧
+      ¬ Nonempty (Qpos ≃* zpowers two)) ∧
     (∀ n : ℕ, 3 ≤ n → ∀ [Fintype (ZMod n)ˣ], (∏ x : (ZMod n)ˣ, x) = 1 ∨ (∏ x : (ZMod n)ˣ, x) = -1) ∧
     (∀ (G : Type*) [Group G] [Finite G], (∀ H K : Subgroup G, H ≤ K ∨ K ≤ H) → IsCyclic G) ∧
     (∀ (G : Type*) [CommGroup G] [Fintype G] (d : ℕ), 3 ≤ d →
@@ -926,21 +933,10 @@ theorem sheet20 :
     obtain ⟨z, rfl⟩ := h y
     exact ⟨z, by rw [← pow_mul]⟩
   · have W := Arche.Lessons.Sol.L1.B05.infinite_group_without_infinite_proper_subgroup
-    refine ⟨Arche.Lessons.Sol.L1.B05.muTwo, inferInstance, W.1, fun H hH => ?_⟩
-    have hle : H.map Arche.Lessons.Sol.L1.B05.muTwo.subtype ≤ Arche.Lessons.Sol.L1.B05.muTwo :=
-      Subgroup.map_subtype_le H
-    have hne : H.map Arche.Lessons.Sol.L1.B05.muTwo.subtype ≠ Arche.Lessons.Sol.L1.B05.muTwo := by
-      intro e
-      apply hH
-      rw [eq_top_iff]
-      rintro ⟨x, hx⟩ _
-      have : x ∈ H.map Arche.Lessons.Sol.L1.B05.muTwo.subtype := by rw [e]; exact hx
-      obtain ⟨y, hy, rfl⟩ := this
-      exact hy
+    refine ⟨fun z => Iff.rfl, W.1, fun H hle hne => ?_⟩
     obtain ⟨k, hk⟩ := (W.2.1 _ hle).1 hne
-    have hfin : (H.map Arche.Lessons.Sol.L1.B05.muTwo.subtype : Set ℂˣ).Finite := hk ▸ W.2.2.1 k
-    have : Finite (H.map Arche.Lessons.Sol.L1.B05.muTwo.subtype) := hfin.to_subtype
-    exact Finite.of_equiv _ (Subgroup.equivMapOfInjective H _ (Subgroup.subtype_injective _)).symm.toEquiv
+    have hfin : (H : Set ℂˣ).Finite := hk ▸ W.2.2.1 k
+    exact ⟨k, hk, hfin.to_subtype⟩
   · have o : ∀ (x : Equiv.Perm (Fin 3)) (k : ℕ), 0 < k → x ^ k = 1 → (∀ m < k, 0 < m → x ^ m ≠ 1) →
         orderOf x = k := fun x k hk h1 h2 => (orderOf_eq_iff hk).2 ⟨h1, h2⟩
     refine ⟨⟨Equiv.swap 0 1, o _ _ (by norm_num) (by decide) (by decide)⟩,
@@ -983,7 +979,7 @@ theorem sheet20 :
     exact Nat.eq_one_of_dvd_coprimes h (Subgroup.card_dvd_of_le inf_le_left)
       (Subgroup.card_dvd_of_le inf_le_right)
   · have hpos : Units.mk0 (2 : ℚ) two_ne_zero ∈ Qpos := by change (0 : ℚ) < 2; norm_num
-    refine ⟨zpowers ⟨_, hpos⟩, ?_, ?_⟩
+    refine ⟨⟨_, hpos⟩, rfl, ?_, ?_⟩
     · rw [Ne, zpowers_eq_bot]
       intro h
       have := congrArg (fun x : Qpos => ((x : ℚˣ) : ℚ)) h

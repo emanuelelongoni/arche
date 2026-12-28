@@ -312,6 +312,19 @@ open DihedralGroup
 
 /-- x.grp.cosets.cosets.15.solution -/
 theorem cosets15 :
+    -- the counterexamples of the answer
+    (((swap 0 2 : Perm (Fin 3)) • ({1, swap 0 1} : Set (Perm (Fin 3))) ≠
+        op (swap 0 2 : Perm (Fin 3)) • ({1, swap 0 1} : Set (Perm (Fin 3)))) ∧
+      ∀ k : Fin 4,
+        let t : DihedralGroup 4 := r 1 ^ (k : ℕ) * sr 0;
+        r 1 * t = r 1 ^ ((k : ℕ) + 1) * sr 0 ∧ t * r 1 = r 1 ^ ((k : ℕ) + 3) * sr 0 ∧
+        r 1 * t ≠ t * r 1 ∧
+        (r 1 : DihedralGroup 4) • ({1, t} : Set (DihedralGroup 4))
+          = {r 1, r 1 ^ ((k : ℕ) + 1) * sr 0} ∧
+        op (r 1 : DihedralGroup 4) • ({1, t} : Set (DihedralGroup 4))
+          = {r 1, r 1 ^ ((k : ℕ) + 3) * sr 0} ∧
+        (r 1 : DihedralGroup 4) • ({1, t} : Set (DihedralGroup 4))
+          ≠ op (r 1 : DihedralGroup 4) • ({1, t} : Set (DihedralGroup 4))) ∧
     (let all : Finset (Finset (Perm (Fin 3))) :=
         {{1}, {1, swap 0 1}, {1, swap 0 2}, {1, swap 1 2}, {1, c[0, 1, 2], c[0, 2, 1]},
           Finset.univ};
@@ -348,6 +361,40 @@ theorem cosets15 :
       (H ≤ Subgroup.center G → ∀ g : G, g • (H : Set G) = op g • (H : Set G)) ∧
       (H.index = 2 → ∀ g : G, g • (H : Set G) = op g • (H : Set G) ∧
         (g ∈ H → g • (H : Set G) = H) ∧ (g ∉ H → g • (H : Set G) = (H : Set G)ᶜ))) := by
+  refine ⟨?_, ?_⟩
+  · refine ⟨?_, fun k => ?_⟩
+    · intro h
+      have h1 : (swap 0 2 : Perm (Fin 3)) * swap 0 1 ∈
+          op (swap 0 2 : Perm (Fin 3)) • ({1, swap 0 1} : Set (Perm (Fin 3))) := by
+        rw [← h]
+        exact Set.smul_mem_smul_set (Set.mem_insert_of_mem _ rfl)
+      rw [Set.mem_smul_set] at h1
+      obtain ⟨y, hy, e⟩ := h1
+      rcases hy with rfl | rfl
+      · exact absurd e (by decide)
+      · exact absurd e (by decide)
+    · intro t
+      have e1 : r 1 * t = r 1 ^ ((k : ℕ) + 1) * sr 0 := by
+        revert k; decide
+      have e2 : t * r 1 = r 1 ^ ((k : ℕ) + 3) * sr 0 := by
+        revert k; decide
+      have ne : r 1 * t ≠ t * r 1 := by
+        revert k; decide
+      have l : (r 1 : DihedralGroup 4) • ({1, t} : Set (DihedralGroup 4))
+          = {r 1, r 1 ^ ((k : ℕ) + 1) * sr 0} := by
+        rw [Set.smul_set_insert, Set.smul_set_singleton, smul_eq_mul, smul_eq_mul, mul_one, e1]
+      have rr : op (r 1 : DihedralGroup 4) • ({1, t} : Set (DihedralGroup 4))
+          = {r 1, r 1 ^ ((k : ℕ) + 3) * sr 0} := by
+        rw [Set.smul_set_insert, Set.smul_set_singleton, op_smul_eq_mul, op_smul_eq_mul, one_mul,
+          e2]
+      refine ⟨e1, e2, ne, l, rr, fun h => ?_⟩
+      rw [l, rr] at h
+      have m : r 1 ^ ((k : ℕ) + 1) * sr 0 ∈
+          ({r 1, r 1 ^ ((k : ℕ) + 3) * sr 0} : Set (DihedralGroup 4)) := by
+        rw [← h]; exact Set.mem_insert_of_mem _ rfl
+      rcases m with m | m
+      · exact absurd m (by clear h l rr; revert k; decide)
+      · exact ne (e1.trans (m.trans e2.symm))
   refine ⟨?_, ?_, ?_⟩
   · intro all good
     have h1 : ∀ s : Finset (Perm (Fin 3)), Closed s ↔ s ∈ all := by decide +kernel

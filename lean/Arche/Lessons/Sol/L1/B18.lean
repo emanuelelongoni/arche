@@ -543,39 +543,56 @@ theorem gen06 :
     rw [h]
     exact inv_mem (Subgroup.subset_closure rfl)
 
-/-- Number of correct orders. The five middle lines G, C, E, H, A take the positions
-p 0 to p 4; B is first and F last. -/
+/-- The orders of the five middle lines G, C, E, H, A (B is first and F last) that keep G and C
+before E and H before A. -/
 lemma orders_count :
-    let good : Finset (Fin 5 → Fin 5) := Finset.univ.filter (fun p =>
-      Function.Injective p ∧ p 0 < p 2 ∧ p 1 < p 2 ∧ p 3 < p 4);
-    good.card = 20 ∧
-    (good.filter (fun p => (p 4).val = (p 3).val + 1)).card = 8 ∧
-    (good.filter (fun p => (p 4).val = (p 3).val + 1 ∧
-      (((p 2).val = (p 0).val + 1 ∧ (p 0).val = (p 1).val + 1) ∨
-       ((p 2).val = (p 1).val + 1 ∧ (p 1).val = (p 0).val + 1)))).card = 4 := by
+    let good : List (List Char) := "GCEHA".toList.permutations'.filter (fun l =>
+      l.idxOf 'G' < l.idxOf 'E' ∧ l.idxOf 'C' < l.idxOf 'E' ∧ l.idxOf 'H' < l.idxOf 'A');
+    good.length = 20 ∧ good.Nodup ∧
+    "GCEHA".toList ∈ good ∧ "CGEHA".toList ∈ good ∧ "HAGCE".toList ∈ good ∧ "GHACE".toList ∈ good ∧
+    (good.filter (fun l => l.idxOf 'A' = l.idxOf 'H' + 1)).length = 8 ∧
+    (good.filter (fun l => l.idxOf 'A' = l.idxOf 'H' + 1 ∧
+      ((l.idxOf 'E' = l.idxOf 'G' + 1 ∧ l.idxOf 'G' = l.idxOf 'C' + 1) ∨
+       (l.idxOf 'E' = l.idxOf 'C' + 1 ∧ l.idxOf 'C' = l.idxOf 'G' + 1)))).toFinset =
+      {"GCEHA".toList, "CGEHA".toList, "HAGCE".toList, "HACGE".toList} := by
   decide +kernel
 
-/-- x.grp.foundations.generated-subgroup.07.solution -/
+/-- x.grp.foundations.generated-subgroup.07.solution. Besides the result, each line is stated as an
+implication from the lines it uses; the last part counts the admissible orders. -/
 theorem gen07 :
     (∀ (G : Type*) [Group G] (S : Set G),
+      -- B
       let val : List (G × Bool) → G := fun l => (l.map (fun p => if p.2 then p.1 else p.1⁻¹)).prod;
       let W : Set G := {v | ∃ l : List (G × Bool), (∀ p ∈ l, p.1 ∈ S) ∧ val l = v};
       let I : Subgroup G := sInf {H : Subgroup G | S ⊆ H};
-      (∀ l m, val (l ++ m) = val l * val m) ∧
-      (∀ l, val (l.reverse.map (fun p => (p.1, !p.2))) = (val l)⁻¹) ∧
-      (I : Set G) = W) ∧
+      let lineG : Prop := (1 : G) ∈ W ∧ S ⊆ W;
+      let lineC : Prop := (∀ l m, val (l ++ m) = val l * val m) ∧
+        (∀ l, val (l.reverse.map (fun p => (p.1, !p.2))) = (val l)⁻¹) ∧
+        (∀ x ∈ W, ∀ y ∈ W, x * y ∈ W) ∧ (∀ x ∈ W, x⁻¹ ∈ W);
+      let lineE : Prop := (∃ K : Subgroup G, (K : Set G) = W ∧ S ⊆ K) ∧ (I : Set G) ⊆ W;
+      let lineH : Prop := ∀ H : Subgroup G, S ⊆ H →
+        ∀ l : List (G × Bool), (∀ p ∈ l, p.1 ∈ S) → val l ∈ H;
+      let lineA : Prop := (∀ H : Subgroup G, S ⊆ H → W ⊆ H) ∧ W ⊆ I;
+      let lineF : Prop := (I : Set G) = W;
+      lineG ∧ lineC ∧ (lineG → lineC → lineE) ∧ lineH ∧ (lineH → lineA) ∧
+        (lineA → lineE → lineF) ∧ lineF) ∧
+    -- line D fails
     (let S : Set (Multiplicative ℤ) := {Multiplicative.ofAdd 1};
      S.Finite ∧ Set.Infinite {v : Multiplicative ℤ | ∃ l : List (Multiplicative ℤ × Bool),
        (∀ p ∈ l, p.1 ∈ S) ∧ (l.map (fun p => if p.2 then p.1 else p.1⁻¹)).prod = v}) ∧
-    (let good : Finset (Fin 5 → Fin 5) := Finset.univ.filter (fun p =>
-       Function.Injective p ∧ p 0 < p 2 ∧ p 1 < p 2 ∧ p 3 < p 4);
-     good.card = 20 ∧
-     (good.filter (fun p => (p 4).val = (p 3).val + 1)).card = 8 ∧
-     (good.filter (fun p => (p 4).val = (p 3).val + 1 ∧
-       (((p 2).val = (p 0).val + 1 ∧ (p 0).val = (p 1).val + 1) ∨
-        ((p 2).val = (p 1).val + 1 ∧ (p 1).val = (p 0).val + 1)))).card = 4) := by
+    -- the admissible orders
+    (let good : List (List Char) := "GCEHA".toList.permutations'.filter (fun l =>
+       l.idxOf 'G' < l.idxOf 'E' ∧ l.idxOf 'C' < l.idxOf 'E' ∧ l.idxOf 'H' < l.idxOf 'A');
+     good.length = 20 ∧ good.Nodup ∧
+     "GCEHA".toList ∈ good ∧ "CGEHA".toList ∈ good ∧ "HAGCE".toList ∈ good ∧
+     "GHACE".toList ∈ good ∧
+     (good.filter (fun l => l.idxOf 'A' = l.idxOf 'H' + 1)).length = 8 ∧
+     (good.filter (fun l => l.idxOf 'A' = l.idxOf 'H' + 1 ∧
+       ((l.idxOf 'E' = l.idxOf 'G' + 1 ∧ l.idxOf 'G' = l.idxOf 'C' + 1) ∨
+        (l.idxOf 'E' = l.idxOf 'C' + 1 ∧ l.idxOf 'C' = l.idxOf 'G' + 1)))).toFinset =
+       {"GCEHA".toList, "CGEHA".toList, "HAGCE".toList, "HACGE".toList}) := by
   refine ⟨?_, ?_, orders_count⟩
-  · intro G _ S val W I
+  · intro G _ S val W I lineG lineC lineE lineH lineA lineF
     have happ : ∀ l m, val (l ++ m) = val l * val m := by
       intro l m; simp [val]
     have hinv : ∀ l, val (l.reverse.map (fun p => (p.1, !p.2))) = (val l)⁻¹ := by
@@ -589,33 +606,48 @@ theorem gen07 :
         congr 1
         obtain ⟨x, b⟩ := a
         cases b <;> simp [val]
-    refine ⟨happ, hinv, ?_⟩
-    let WG : Subgroup G :=
-      { carrier := W
-        one_mem' := ⟨[], by simp, by simp [val]⟩
-        mul_mem' := by
-          rintro _ _ ⟨l, hl, rfl⟩ ⟨m, hm, rfl⟩
-          refine ⟨l ++ m, fun p hp => ?_, happ l m⟩
-          rcases List.mem_append.1 hp with h | h
-          exacts [hl p h, hm p h]
-        inv_mem' := by
-          rintro _ ⟨l, hl, rfl⟩
-          refine ⟨_, fun p hp => ?_, hinv l⟩
-          obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hp
-          exact hl q (List.mem_reverse.1 hq) }
-    have hSW : S ⊆ WG := fun x hx => ⟨[(x, true)], by simpa using hx, by simp [val]⟩
-    have h1 : I ≤ WG := sInf_le hSW
-    apply Set.Subset.antisymm h1
-    rintro v ⟨l, hl, rfl⟩
-    change val l ∈ I
-    rw [Subgroup.mem_sInf]
-    intro H hH
-    apply list_prod_mem
-    intro y hy
-    obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hy
-    split
-    · exact hH (hl p hp)
-    · exact inv_mem (hH (hl p hp))
+    have hG : lineG :=
+      ⟨⟨[], by simp, by simp [val]⟩, fun x hx => ⟨[(x, true)], by simpa using hx, by simp [val]⟩⟩
+    have hC : lineC := by
+      refine ⟨happ, hinv, ?_, ?_⟩
+      · rintro _ ⟨l, hl, rfl⟩ _ ⟨m, hm, rfl⟩
+        refine ⟨l ++ m, fun p hp => ?_, happ l m⟩
+        rcases List.mem_append.1 hp with h | h
+        exacts [hl p h, hm p h]
+      · rintro _ ⟨l, hl, rfl⟩
+        refine ⟨_, fun p hp => ?_, hinv l⟩
+        obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hp
+        exact hl q (List.mem_reverse.1 hq)
+    have hE : lineG → lineC → lineE := by
+      intro g c
+      let WG : Subgroup G :=
+        { carrier := W
+          one_mem' := g.1
+          mul_mem' := fun ha hb => c.2.2.1 _ ha _ hb
+          inv_mem' := fun ha => c.2.2.2 _ ha }
+      have hSW : S ⊆ WG := g.2
+      have h1 : I ≤ WG := sInf_le hSW
+      exact ⟨⟨WG, rfl, hSW⟩, h1⟩
+    have hH : lineH := by
+      intro H hH l hl
+      apply list_prod_mem
+      intro y hy
+      obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hy
+      split
+      · exact hH (hl p hp)
+      · exact inv_mem (hH (hl p hp))
+    have hA : lineH → lineA := by
+      intro h
+      have hW : ∀ H : Subgroup G, S ⊆ H → W ⊆ H := by
+        rintro H hS v ⟨l, hl, rfl⟩
+        exact h H hS l hl
+      refine ⟨hW, fun v hv => ?_⟩
+      change v ∈ I
+      rw [Subgroup.mem_sInf]
+      intro H hH
+      exact hW H hH hv
+    have hF : lineA → lineE → lineF := fun a e => Set.Subset.antisymm e.2 a.2
+    exact ⟨hG, hC, hE, hH, hA, hF, hF (hA hH) (hE hG hC)⟩
   · intro S
     refine ⟨Set.finite_singleton _, ?_⟩
     have : Function.Injective (fun n : ℕ => (Multiplicative.ofAdd (1:ℤ)) ^ n) := by

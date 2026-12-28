@@ -98,13 +98,20 @@ theorem sol17 :
       (∃! t : QuaternionGroup 2, orderOf t = 2) ∧
       (∀ t : QuaternionGroup 2, orderOf t = 2 → ∀ x, t * x = x * t)) ∧
     -- (b) the Klein four-group
-    (∃ t u : Multiplicative (ZMod 2 × ZMod 2), orderOf t = 2 ∧ orderOf u = 2 ∧ t ≠ u ∧
-      ∀ x, t * x = x * t) ∧
+    ((∃ a b c : Multiplicative (ZMod 2 × ZMod 2), a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
+        ∀ t : Multiplicative (ZMod 2 × ZMod 2), orderOf t = 2 ↔ t = a ∨ t = b ∨ t = c) ∧
+      (∀ t x : Multiplicative (ZMod 2 × ZMod 2), t * x = x * t)) ∧
     -- (c)
     (∀ (G : Type*) [Group G], ¬ ∃! c : G, orderOf c = 4) ∧
     -- (d) S3
-    ((∃ a b c : Perm (Fin 3), a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
-        ∀ t : Perm (Fin 3), orderOf t = 2 ↔ t = a ∨ t = b ∨ t = c) ∧
+    ((∀ t : Perm (Fin 3), orderOf t = 2 ↔ t = swap 0 1 ∨ t = swap 1 2 ∨ t = swap 0 2) ∧
+      (swap (0 : Fin 3) 1 ≠ swap 1 2 ∧ swap (0 : Fin 3) 1 ≠ swap 0 2 ∧
+        swap (1 : Fin 3) 2 ≠ swap 0 2) ∧
+      (swap (0 : Fin 3) 1 * swap 1 2 = finRotate 3 ∧
+        swap (1 : Fin 3) 2 * swap 0 1 = (finRotate 3)⁻¹ ∧
+        swap (0 : Fin 3) 2 * swap 0 1 = finRotate 3 ∧
+        swap (0 : Fin 3) 1 * swap 0 2 = (finRotate 3)⁻¹ ∧
+        finRotate 3 ≠ (finRotate 3)⁻¹) ∧
       (∀ t : Perm (Fin 3), orderOf t = 2 → ∃ x, t * x ≠ x * t)) ∧
     -- (e)
     (∀ (G : Type*) [Group G] [Finite G], Nat.card {t : G // orderOf t = 2} ≠ 2) := by
@@ -112,14 +119,17 @@ theorem sol17 :
       orderOf t = 2 ↔ t ^ 2 = 1 ∧ t ≠ 1 := by
     intro H _ _ t
     exact orderOf_eq_prime_iff
-  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ⟨?_, ?_⟩, ?_⟩
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ⟨?_, by decide, by decide, ?_⟩, ?_⟩
   · exact ⟨QuaternionGroup.a 1, QuaternionGroup.xa 0, by decide⟩
   · have h : ∀ t : QuaternionGroup 2, (t ^ 2 = 1 ∧ t ≠ 1) ↔ t = QuaternionGroup.a 2 := by decide
     exact ⟨QuaternionGroup.a 2, (key _ _).2 ((h _).2 rfl), fun t ht => (h t).1 ((key _ _).1 ht)⟩
   · have h : ∀ t : QuaternionGroup 2, t ^ 2 = 1 ∧ t ≠ 1 → ∀ x, t * x = x * t := by decide
     exact fun t ht => h t ((key _ _).1 ht)
-  · exact ⟨Multiplicative.ofAdd (1, 0), Multiplicative.ofAdd (0, 1),
-      (key _ _).2 (by decide), (key _ _).2 (by decide), by decide, fun x => mul_comm _ _⟩
+  · have h : ∀ t : Multiplicative (ZMod 2 × ZMod 2), (t ^ 2 = 1 ∧ t ≠ 1) ↔
+        t = Multiplicative.ofAdd (1, 0) ∨ t = Multiplicative.ofAdd (0, 1) ∨
+          t = Multiplicative.ofAdd (1, 1) := by decide
+    exact ⟨⟨_, _, _, by decide, by decide, by decide, fun t => (key _ t).trans (h t)⟩,
+      fun t x => mul_comm t x⟩
   · rintro G _ ⟨c, hc, hu⟩
     have h1 : c⁻¹ = c := hu _ (by simpa using hc)
     have h2 : c ^ 2 = 1 := by
@@ -128,8 +138,7 @@ theorem sol17 :
     omega
   · have h : ∀ t : Perm (Fin 3), (t ^ 2 = 1 ∧ t ≠ 1) ↔
         t = swap 0 1 ∨ t = swap 1 2 ∨ t = swap 0 2 := by decide
-    exact ⟨swap 0 1, swap 1 2, swap 0 2, by decide, by decide, by decide,
-      fun t => (key _ t).trans (h t)⟩
+    exact fun t => (key _ t).trans (h t)
   · have h : ∀ t : Perm (Fin 3), t ^ 2 = 1 ∧ t ≠ 1 → ∃ x, t * x ≠ x * t := by decide
     exact fun t ht => h t ((key _ _).1 ht)
   · intro G _ _ h
@@ -238,6 +247,15 @@ theorem sol19 :
     -- (a) S3
     (∀ a b : Perm (Fin 3), orderOf a = 2 → orderOf b = 2 →
       (a = b → orderOf (a * b) = 1) ∧ (a ≠ b → orderOf (a * b) = 3)) ∧
+    (∀ t : Perm (Fin 3), orderOf t = 2 ↔ t = swap 0 1 ∨ t = swap 0 2 ∨ t = swap 1 2) ∧
+    ((∀ t : DihedralGroup 4, orderOf t = 2 ↔
+        t = DihedralGroup.r 2 ∨ ∃ i : ZMod 4, t = DihedralGroup.sr i) ∧
+      Function.Injective (DihedralGroup.sr : ZMod 4 → DihedralGroup 4) ∧
+      (∀ i : ZMod 4, DihedralGroup.r (2 : ZMod 4) * DihedralGroup.sr i = DihedralGroup.sr (i - 2) ∧
+        i - 2 ≠ i) ∧
+      (∀ i : ZMod 4, DihedralGroup.sr i * DihedralGroup.sr (i + 1) = DihedralGroup.r 1 ∧
+        DihedralGroup.sr (i + 1) * DihedralGroup.sr i = DihedralGroup.r (-1) ∧
+        orderOf (DihedralGroup.sr (i + 1) * DihedralGroup.sr i) = 4)) ∧
     -- (a) the symmetries of a square
     ((∀ a b : DihedralGroup 4, orderOf a = 2 → orderOf b = 2 →
         orderOf (a * b) = 1 ∨ orderOf (a * b) = 2 ∨ orderOf (a * b) = 4) ∧
@@ -320,7 +338,7 @@ theorem sol19 :
         simpa using this
     · exact Nat.dvd_antisymm (orderOf_dvd_of_pow_eq_one ((key n).2 dvd_rfl))
         ((key _).1 (pow_orderOf_eq_one _))
-  refine ⟨?_, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, explicit, ?_⟩
+  refine ⟨?_, ?_, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, explicit, ?_⟩
   · intro a b ha hb
     have h : ∀ a b : Perm (Fin 3), a ^ 2 = 1 → a ≠ 1 → b ^ 2 = 1 → b ≠ 1 →
         (a = b → a * b = 1) ∧ (a ≠ b → (a * b) ^ 3 = 1 ∧ a * b ≠ 1) := by decide
@@ -328,6 +346,25 @@ theorem sol19 :
     obtain ⟨h1, h2⟩ := h a b ha.1 ha.2 hb.1 hb.2
     refine ⟨fun e => by rw [h1 e, orderOf_one], fun e => ?_⟩
     exact orderOf_eq_prime (h2 e).1 (h2 e).2
+  · intro t
+    have h : ∀ t : Perm (Fin 3), (t ^ 2 = 1 ∧ t ≠ 1) ↔
+        t = swap 0 1 ∨ t = swap 0 2 ∨ t = swap 1 2 := by decide
+    rw [orderOf_eq_prime_iff]; exact h t
+  · intro t
+    have h : ∀ t : DihedralGroup 4, (t ^ 2 = 1 ∧ t ≠ 1) ↔
+        t = DihedralGroup.r 2 ∨ ∃ i : ZMod 4, t = DihedralGroup.sr i := by decide
+    rw [orderOf_eq_prime_iff]; exact h t
+  · intro i j h
+    exact DihedralGroup.sr.inj h
+  · intro i
+    have h : ∀ i : ZMod 4, i - 2 ≠ i := by decide
+    exact ⟨DihedralGroup.r_mul_sr _ _, h i⟩
+  · intro i
+    have h : ∀ i : ZMod 4, DihedralGroup.sr i * DihedralGroup.sr (i + 1) = DihedralGroup.r 1 ∧
+        DihedralGroup.sr (i + 1) * DihedralGroup.sr i = DihedralGroup.r (-1) ∧
+        (DihedralGroup.sr (i + 1) * DihedralGroup.sr i) ^ 4 = 1 ∧
+        (DihedralGroup.sr (i + 1) * DihedralGroup.sr i) ^ 2 ≠ 1 := by decide
+    exact ⟨(h i).1, (h i).2.1, o4 _ (h i).2.2.1 (h i).2.2.2⟩
   · intro a b ha hb
     have h : ∀ a b : DihedralGroup 4, a ^ 2 = 1 → b ^ 2 = 1 →
         a * b = 1 ∨ ((a * b) ^ 2 = 1 ∧ a * b ≠ 1) ∨ ((a * b) ^ 4 = 1 ∧ (a * b) ^ 2 ≠ 1) := by
@@ -1094,20 +1131,71 @@ theorem lat08 {G : Type*} [Group G] [Finite G] (H : Subgroup G) (hH : H ≠ ⊤)
   by_contra h
   exact hK.not_ge (hM.2 ⟨hM.1.1.trans hK.le, h⟩ hK.le)
 
-/-- `x.grp.foundations.subgroup-lattice.09.solution`. The theorem of the ordered lines, and the
-failure of line D. -/
+/-- `x.grp.foundations.subgroup-lattice.09.solution`. The theorem, each line of the order
+B, E, A, G, C, F as an implication from the lines it uses, and the failure of line D. -/
 theorem lat09 :
     (∀ m n : ℕ, 0 < m → 0 < n →
-      AddSubgroup.zmultiples (m : ℤ) ⊓ AddSubgroup.zmultiples (n : ℤ) =
-        AddSubgroup.zmultiples (Nat.lcm m n : ℤ)) ∧
+      let I : AddSubgroup ℤ :=
+        AddSubgroup.zmultiples (m : ℤ) ⊓ AddSubgroup.zmultiples (n : ℤ);
+      I = AddSubgroup.zmultiples (Nat.lcm m n : ℤ) ∧
+      -- B
+      (∃ H : AddSubgroup ℤ, (H : Set ℤ) =
+        (AddSubgroup.zmultiples (m : ℤ) : Set ℤ) ∩ (AddSubgroup.zmultiples (n : ℤ) : Set ℤ)) ∧
+      -- E, from B
+      (∃! l : ℤ, 0 ≤ l ∧ I = AddSubgroup.zmultiples l) ∧
+      -- A, from E
+      (∀ l : ℤ, I = AddSubgroup.zmultiples l →
+        (m * n : ℤ) ∈ I ∧ I ≠ ⊥ ∧ l ≠ 0) ∧
+      -- G, from E and A
+      (∀ l : ℤ, 0 ≤ l → I = AddSubgroup.zmultiples l → l ≠ 0 →
+        0 < l ∧ (m : ℤ) ∣ l ∧ (n : ℤ) ∣ l) ∧
+      -- C, from E
+      (∀ l : ℤ, I = AddSubgroup.zmultiples l → ∀ c : ℤ, (m : ℤ) ∣ c → (n : ℤ) ∣ c →
+        c ∈ I ∧ l ∣ c ∧ (0 < c → l ≤ c)) ∧
+      -- F, from G and C
+      (∀ l : ℤ, 0 < l → (m : ℤ) ∣ l → (n : ℤ) ∣ l →
+        (∀ c : ℤ, 0 < c → (m : ℤ) ∣ c → (n : ℤ) ∣ c → l ≤ c) → l = (Nat.lcm m n : ℤ))) ∧
     ¬ ∃ H : AddSubgroup ℤ, (H : Set ℤ) =
       (AddSubgroup.zmultiples (2 : ℤ) : Set ℤ) ∪ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) := by
   constructor
-  · intro m n _ _
-    ext x
-    rw [AddSubgroup.mem_inf, Int.mem_zmultiples_iff, Int.mem_zmultiples_iff,
-      Int.mem_zmultiples_iff, Int.natCast_dvd, Int.natCast_dvd, Int.natCast_dvd,
-      Nat.lcm_dvd_iff]
+  · intro m n hm hn I
+    have memI : ∀ x : ℤ, x ∈ I ↔ (m : ℤ) ∣ x ∧ (n : ℤ) ∣ x := by
+      intro x
+      rw [AddSubgroup.mem_inf, Int.mem_zmultiples_iff, Int.mem_zmultiples_iff]
+    have lcmd : ∀ x : ℤ, (Nat.lcm m n : ℤ) ∣ x ↔ (m : ℤ) ∣ x ∧ (n : ℤ) ∣ x := by
+      intro x
+      rw [Int.natCast_dvd, Int.natCast_dvd, Int.natCast_dvd, Nat.lcm_dvd_iff]
+    have main : I = AddSubgroup.zmultiples (Nat.lcm m n : ℤ) := by
+      ext x
+      rw [memI, Int.mem_zmultiples_iff, lcmd]
+    have lpos : (0 : ℤ) < Nat.lcm m n := by exact_mod_cast Nat.lcm_pos hm hn
+    refine ⟨main, ⟨I, AddSubgroup.coe_inf _ _⟩, ?_, ?_, ?_, ?_, ?_⟩
+    · refine ⟨Nat.lcm m n, ⟨lpos.le, main⟩, ?_⟩
+      rintro l ⟨l0, hl⟩
+      have h := hl.symm.trans main
+      have d1 : l ∣ (Nat.lcm m n : ℤ) := by
+        rw [← Int.mem_zmultiples_iff, h]; exact AddSubgroup.mem_zmultiples _
+      have d2 : (Nat.lcm m n : ℤ) ∣ l := by
+        rw [← Int.mem_zmultiples_iff, ← h]; exact AddSubgroup.mem_zmultiples _
+      exact Int.dvd_antisymm l0 lpos.le d1 d2
+    · intro l hl
+      have h1 : (m * n : ℤ) ∈ I := (memI _).2 ⟨dvd_mul_right _ _, dvd_mul_left _ _⟩
+      have h0 : (m * n : ℤ) ≠ 0 := by
+        have : 0 < m * n := Nat.mul_pos hm hn
+        exact_mod_cast this.ne'
+      have h2 : I ≠ ⊥ := fun e => h0 (AddSubgroup.mem_bot.1 (e ▸ h1))
+      refine ⟨h1, h2, fun e => h2 ?_⟩
+      rw [hl, e, AddSubgroup.zmultiples_zero_eq_bot]
+    · intro l l0 hl lne
+      have : l ∈ I := hl ▸ AddSubgroup.mem_zmultiples l
+      exact ⟨lt_of_le_of_ne l0 lne.symm, (memI l).1 this⟩
+    · intro l hl c h1 h2
+      have hc : c ∈ I := (memI c).2 ⟨h1, h2⟩
+      have d : l ∣ c := by rw [← Int.mem_zmultiples_iff, ← hl]; exact hc
+      exact ⟨hc, d, fun c0 => Int.le_of_dvd c0 d⟩
+    · intro l l0 h1 h2 least
+      refine le_antisymm (least _ lpos ((lcmd _).1 dvd_rfl).1 ((lcmd _).1 dvd_rfl).2) ?_
+      exact Int.le_of_dvd l0 ((lcmd l).2 ⟨h1, h2⟩)
   · rintro ⟨H, h⟩
     have mem : ∀ x : ℤ, x ∈ H ↔ 2 ∣ x ∨ 3 ∣ x := by
       intro x

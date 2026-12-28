@@ -557,7 +557,23 @@ theorem automorphismNotInner :
     Nat.card {g : Perm (Fin 6) // g.cycleType = {2}} = 15 ∧
     Nat.card {g : Perm (Fin 6) // g.cycleType = Multiset.replicate 3 2} = 15 ∧
     (∀ n : ℕ, n ≠ 6 → ∀ φ : MulAut (Perm (Fin n)), ∃ σ, φ = MulAut.conj σ) ∧
-    ¬ ∀ n : ℕ, 1 ≤ n → ∀ φ : MulAut (Perm (Fin n)), ∃ σ, φ = MulAut.conj σ := by
+    (¬ ∀ n : ℕ, 1 ≤ n → ∀ φ : MulAut (Perm (Fin n)), ∃ σ, φ = MulAut.conj σ) ∧
+    ∀ n : ℕ, Nat.card {g : Perm (Fin n) // g.cycleType = {2}} = n * (n - 1) / 2 := by
+  have count : ∀ n : ℕ,
+      Nat.card {g : Perm (Fin n) // g.cycleType = {2}} = n * (n - 1) / 2 := by
+    intro n
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Perm.card_of_cycleType]
+    rcases n with _ | _ | m
+    · simp
+    · simp
+    · rw [ite_eq_left (by simp)]
+      simp only [Fintype.card_fin, Multiset.sum_singleton, Multiset.prod_singleton,
+        Multiset.toFinset_singleton, Finset.prod_singleton, Multiset.count_singleton_self,
+        Nat.factorial_one, mul_one, Nat.add_sub_cancel]
+      rw [show (m + 2).factorial = (m + 2) * (m + 1) * m.factorial by
+          rw [Nat.factorial_succ, Nat.factorial_succ, mul_assoc],
+        show m + 2 - 2 = m by omega, show m + 1 + 1 = m + 2 by omega,
+        Nat.mul_comm ((m + 2) * (m + 1)), Nat.mul_div_mul_left _ _ (Nat.factorial_pos m)]
   have w : ∃ (H : Subgroup (Perm (Fin 6))) (α : MulAut (Perm (Fin 6))),
       (∃ f : Perm (Fin 5) →* Perm (Fin 6), Function.Injective f ∧ f.range = H) ∧
       H.index = 6 ∧ MulAction.IsPretransitive H (Fin 6) ∧
@@ -587,7 +603,7 @@ theorem automorphismNotInner :
     intro n hn φ
     obtain ⟨σ, h⟩ := (AutOfSn.byTranspositions n hn).1 φ
     exact ⟨σ, h.symm⟩
-  refine ⟨w, ?_, ?_, rest, ?_⟩
+  refine ⟨w, ?_, ?_, rest, ?_, count⟩
   · rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Perm.card_of_cycleType]
     decide
   · rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Perm.card_of_cycleType]

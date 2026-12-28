@@ -39,9 +39,23 @@ theorem joinAndResidues :
       AddSubgroup.zmultiples m ⊔ AddSubgroup.zmultiples n =
         AddSubgroup.zmultiples (Int.gcd m n : ℤ)) ∧
     (∀ n : ℕ, 1 ≤ n → ∀ a b : ℤ,
-      AddSubgroup.closure ({(a : ZMod n), (b : ZMod n)} : Set (ZMod n)) = ⊤ ↔
-        Int.gcd (Int.gcd a b) n = 1) := by
-  constructor
+      (AddSubgroup.closure ({(a : ZMod n), (b : ZMod n)} : Set (ZMod n)) = ⊤ ↔
+        Int.gcd (Int.gcd a b) n = 1)) ∧
+    (∀ n a b u v : ℤ,
+      Int.gcd (Int.gcd (a + u * n) (b + v * n)) n = Int.gcd (Int.gcd a b) n) := by
+  refine ⟨?_, ?_, fun n a b u v => ?_⟩
+  rotate_left 2
+  · have h : ∀ d : ℤ, d ∣ (Int.gcd (Int.gcd (a + u * n) (b + v * n)) n : ℤ) ↔
+        d ∣ (Int.gcd (Int.gcd a b) n : ℤ) := by
+      intro d
+      simp only [Int.dvd_coe_gcd_iff]
+      constructor
+      · rintro ⟨⟨ha, hb⟩, hn⟩
+        exact ⟨⟨(dvd_add_left (hn.mul_left u)).1 ha, (dvd_add_left (hn.mul_left v)).1 hb⟩, hn⟩
+      · rintro ⟨⟨ha, hb⟩, hn⟩
+        exact ⟨⟨dvd_add ha (hn.mul_left u), dvd_add hb (hn.mul_left v)⟩, hn⟩
+    exact Nat.dvd_antisymm (Int.natCast_dvd_natCast.1 ((h _).1 dvd_rfl))
+      (Int.natCast_dvd_natCast.1 ((h _).2 dvd_rfl))
   · intro m n _
     apply le_antisymm
     · refine sup_le ?_ ?_

@@ -20,8 +20,10 @@ theorem cyclic_groups_11 :
       (∀ g : Multiplicative (ZMod 2 × ZMod 2), g ≠ 1 → orderOf g = 2)) ∧
     (∀ (G : Type*) [Group G], Nat.card G = 4 → ∀ g : G, g ≠ 1 → orderOf g = 2 ∨ orderOf g = 4) ∧
     (∀ (G : Type*) [Group G], Nat.card G = 4 → ∀ g : G, orderOf g = 4 →
-      Subgroup.zpowers g = ⊤) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+      Subgroup.zpowers g = ⊤) ∧
+    (∀ (G : Type*) [Group G], Nat.card G = 4 → (∀ g : G, g ≠ 1 → orderOf g = 2) →
+      Nonempty (G ≃* Multiplicative (ZMod 2 × ZMod 2))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro G _ a b h k
     exact h.mul_pow k
   · intro G _ a b h ha hb
@@ -60,6 +62,16 @@ theorem cyclic_groups_11 :
     have : Finite G := Nat.finite_of_card_ne_zero (by omega)
     apply Subgroup.eq_top_of_card_eq
     rw [Nat.card_zpowers, hg, hG]
+  · intro G _ hG h
+    have : Finite G := Nat.finite_of_card_ne_zero (by omega)
+    have : Nontrivial G := Finite.one_lt_card_iff_nontrivial.1 (by omega)
+    have h1 : IsKleinFour G := ⟨hG, (Monoid.exponent_eq_prime_iff Nat.prime_two).2 h⟩
+    have h2 : IsKleinFour (Multiplicative (ZMod 2 × ZMod 2)) := by
+      have : Nontrivial (Multiplicative (ZMod 2 × ZMod 2)) := ⟨⟨Multiplicative.ofAdd (1, 0), 1, by decide⟩⟩
+      refine ⟨by rw [Nat.card_eq_fintype_card]; rfl,
+        (Monoid.exponent_eq_prime_iff Nat.prime_two).2 fun g hg => ?_⟩
+      exact orderOf_eq_prime ((by decide : ∀ g : Multiplicative (ZMod 2 × ZMod 2), g ^ 2 = 1) g) hg
+    exact IsKleinFour.nonempty_mulEquiv
 
 /-- The order in which the witness to the converse of Zorn lives. -/
 inductive ZP where

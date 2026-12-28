@@ -380,6 +380,13 @@ theorem first03 {S : Type*} [Semigroup S] (e : S) (he : ∀ x : S, x * e = x)
 /-- Atom `x.grp.foundations.first-consequences.04.solution`. The symmetries of a rectangle are the
 sign changes of the two coordinates, `ℤˣ × ℤˣ`: `h = (1, -1)`, `v = (-1, 1)`, `r = (-1, -1)`. -/
 theorem first04 :
+    -- the elements of the two groups and their multiplication tables
+    (∀ x : ZMod 5, IsUnit x ↔ x ∈ ({1, 2, 3, 4} : Finset (ZMod 5))) ∧
+    (∀ i j : Fin 4, (![1, 2, 3, 4] i : ZMod 5) * ![1, 2, 3, 4] j =
+      (![![1, 2, 3, 4], ![2, 4, 1, 3], ![3, 1, 4, 2], ![4, 3, 2, 1]] : Fin 4 → Fin 4 → ZMod 5) i j) ∧
+    (∀ x : ZMod 8, IsUnit x ↔ x ∈ ({1, 3, 5, 7} : Finset (ZMod 8))) ∧
+    (∀ i j : Fin 4, (![1, 3, 5, 7] i : ZMod 8) * ![1, 3, 5, 7] j =
+      (![![1, 3, 5, 7], ![3, 1, 7, 5], ![5, 7, 1, 3], ![7, 5, 3, 1]] : Fin 4 → Fin 4 → ZMod 8) i j) ∧
     (∃ f : (ZMod 5)ˣ ≃* Multiplicative (ZMod 4),
       ∀ x : (ZMod 5)ˣ,
         ((x : ZMod 5) = 1 → f x = Multiplicative.ofAdd 0) ∧
@@ -395,6 +402,7 @@ theorem first04 :
     IsEmpty ((ZMod 5)ˣ ≃* ℤˣ × ℤˣ) ∧
     IsEmpty ((ZMod 8)ˣ ≃* Multiplicative (ZMod 4)) ∧
     (∀ f : (ZMod 8)ˣ ≃ ℤˣ × ℤˣ, f 1 = 1 → ∀ x y : (ZMod 8)ˣ, f (x * y) = f x * f y) := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
   refine ⟨?_, ?_, ⟨fun f => ?_⟩, ⟨fun f => ?_⟩, fun f h1 x y => ?_⟩
   · let u : (ZMod 5)ˣ := ⟨2, 3, by decide, by decide⟩
     let g : (ZMod 5)ˣ → Multiplicative (ZMod 4) := fun x =>

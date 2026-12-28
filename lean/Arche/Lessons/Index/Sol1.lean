@@ -35,5 +35,13 @@ import Arche.Lessons.Sol.L1.B29
 import Arche.Lessons.Sol.L1.B30
 import Arche.Lessons.Sol.L1.B31
 import Arche.Lessons.Sol.L1.B32
+import Arche.Lessons.Sol.L1.B33
+import Arche.Lessons.Sol.L1.B34
+import Arche.Lessons.Sol.L1.B35
+import Arche.Lessons.Sol.L1.B36
+import Arche.Lessons.Sol.L1.B37
+import Arche.Lessons.Sol.L1.B38
+import Arche.Lessons.Sol.L1.B39
+import Arche.Lessons.Sol.L1.B40
 
 /-! Certificates of solutions and witnesses, lane 1. `tools/lean_accept.py --attach Sol1` adds the imports. -/

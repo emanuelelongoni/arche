@@ -4,23 +4,29 @@
   claim: Let $T$ be the matrix with the rows $1, 1, 0$ and $0, 1, 0$ and $0, 0, 1$ with entries modulo $3$. Exactly $243$ of the $19683$ matrices commute
     with $T$, and exactly $9$ commute with all of these, namely the $a + bT$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Sheet.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Sheet.certificate
+    scope: "Counts all matrices and both centralizers over the field of three elements and identifies the second as aI+bT."
 - id: m2
   place: Say it with modules
   claim: 'Let $M$ be a left module over a ring $R$ with $1$, $v$ in $M$ and $u : M \to R$ linear with $u(v) = 1$. If a map $C : M \to M$, not assumed to
     be additive, commutes with all linear maps $M \to M$, then $C(m) = u(C(v))m$ for all $m$, and no other element of $R$ does this for all $m$.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/One.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.One.certificate
+    scope: "Unique scalar action from the value at a split generator for arbitrary commuting functions, without assuming additivity."
 - id: m3
   place: Why it was no luck
   claim: 'Let $V \neq 0$ be a vector space of finite dimension over a field $K$ and $T$ an operator with the minimal polynomial $\mu$. As a module over
     $K[t]$ there are no linear maps $u_i : V \to K[t]$ and $m_i$ in $V$ with $\sum u_i(m_i) = 1$. As a module over $K[t]/(\mu)$ there are $v$ in $V$ and
     a linear map $u : V \to K[t]/(\mu)$ with $u(v) = 1$.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Reach.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Reach.certificate
+    scope: "No finite sum reaches one over the polynomial ring, and a single value reaches one over the minimal polynomial quotient."
 - id: m4
   place: Why it was no luck
   claim: Let $T$ be an operator on a vector space $V$ of finite dimension over a field, with minimal polynomial $\mu$ of degree $k \ge 1$, and let $v$ be
@@ -28,24 +34,30 @@
     at $T^{k-1}v$. Then the $x$ with $\varphi(T^ix) = 0$ for all $i \ge 0$ form an invariant subspace $C$, and $V$ is the direct sum of $C$ and the span
     of the $T^iv$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Complement.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Complement.certificate
+    scope: "Moment equations define the invariant complement to the span of the iterates."
 - id: m5
   place: Where one is out of reach
   claim: 'Let $K$ be a field. The columns $K^2$ as a module over all matrices with two rows and two columns: every linear map to the ring has only values
     of rank at most $1$, and the values of two linear maps add up to the identity matrix. So every additive map of the columns that commutes with all module
     maps is multiplication by a matrix.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Columns.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Columns.full
+    scope: "Additive maps respecting the full matrix action have rank at most one as ring-valued maps, two values reach one, and every additive bicommutant map is a matrix."
 - id: m6
   place: Where one is out of reach
   claim: 'Let $R$ be the ring of the matrices with rows $a, b$ and $0, d$ over a field $K$, acting on the columns $K^2$. The linear maps $K^2 \to K^2$ of
     $R$-modules are the multiplications by elements of $K$, all matrices commute with these, and for each linear map $u : K^2 \to R$ there is $c$ in $K$
     with $u(e_1) = cE_{12}$ and $u(e_2) = cE_{22}$. So no sum of values is $1$.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Columns.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Columns.triangular
+    scope: "For upper triangular actions, exactly the scalar module endomorphisms, commutation with every matrix, both basis images of each ring-valued map and impossibility of reaching one."
 - id: m7
   place: Where one is out of reach, the second tool
   claim: Let $A$ and $B$ be matrices with two rows and two columns over a field with $3$ elements, and $R$ the ring that they make together with the multiples
@@ -53,42 +65,54 @@
     has $27$ elements. In that case they are all matrices, and in a suitable basis $R$ consists of all triangular matrices. If $R$ has $9$ elements, they
     are the $a + bX$ for one matrix $X$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Pair.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Pair.certificate
+    scope: "Classification over any three-element field, with all four sizes, the double commutant, a change of basis in the triangular case and the affine description at size nine."
 - id: m8
   place: Where one is out of reach
   claim: Every additive map $\mathbb{Q} \to \mathbb{Q}$ is multiplication by a fraction, and every additive map $\mathbb{Q} \to \mathbb{Z}$ is $0$. The
     map $x \mapsto \frac x2$ commutes with all additive maps $\mathbb{Q} \to \mathbb{Q}$ and is not multiplication by an integer.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Fractions.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Fractions.certificate
+    scope: "Rational endomorphisms, vanishing of integer-valued maps, and central noninteger halving."
 - id: m9
   place: Where one is out of reach
   claim: Let $M$ be the group of all fractions whose denominator in lowest terms is not divisible by the square of a prime number. Every additive map $M
     \to \mathbb{Z}$ is $0$, and every additive map $M \to M$ is multiplication by an integer.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Squarefree.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Squarefree.certificate
+    scope: "Reduced squarefree denominators, vanishing maps into the integers and integer endomorphisms."
 - id: m10
   place: Problems, Which groups know the integers?
   claim: Every additive map that commutes with all additive maps of the group to itself is multiplication by an integer for $\mathbb{Z} \oplus \mathbb{Z}/2$
     and for $\mathbb{Z}/m \oplus \mathbb{Z}/n$ with $m, n \ge 1$ and $m$ dividing $n$; in the second case there are exactly $n$ such maps. It is not so
     for the group of the fractions with a power of $2$ as denominator, nor for the direct sum of all $\mathbb{Z}/p$ with $p$ prime.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Groups.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Groups.certificate
+    scope: "Both descriptions of central maps and the count, with counterexamples for dyadic fractions and the direct sum over primes."
 - id: m11
   place: Problems, More on the sheet, fewer polynomials
   claim: If the minimal polynomial of an operator $T$ on a space of finite dimension $n \ge 1$ has the degree $n$, every operator that commutes with $T$
     is a polynomial in $T$. For the rational diagonal matrix with $1, 1, 2$ the matrices that commute with it form a space of dimension $5$, and those that
     commute with all of these are the diagonal matrices with $a, a, b$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Diagonal.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Diagonal.certificate
+    scope: "The cyclic case and the rational diagonal example, with dimension five and exact double commutant."
 - id: m12
   place: Problems, The fractions modulo one know more
   claim: Any two additive maps from $\mathbb{Q}/\mathbb{Z}$ to itself commute. The map $x \mapsto \sum_{k \ge 0} k!\,x$ is one of them and is not multiplication
     by an integer.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator1/Circle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Circle.certificate
+    scope: "All additive endomorphisms commute and the pointwise finite factorial sum is additive and not an integer action."

@@ -13,18 +13,22 @@ piles:
     form: choice
     question: The abelian group $M$ has the generators $x, y$ and the relations $2x = 0$ and $3x = 5y$. How can one describe
       $\mathbb{Z}[i] \otimes_{\mathbb{Z}} M$, as a module over the ring $\mathbb{Z}[i]$ of all $a + bi$ with integers $a,
-      b$?
+      b$? All relations between the generators have to follow from the ones that are listed.
     options:
-    - Generators $x, ix, y, iy$, and the relations $2x = 0$, $3x = 5y$
+    - Four generators $x, ix, y, iy$, and the relations $2x = 0$, $3x = 5y$
     - Generators $x, y$, and the relations $2x = 0$, $3x = 5y$
     - Generators $x, y$, and the relations $2x = 0$, $3x = 5y$, $ix = x$
     - It depends on which generators one uses for $M$, and the results need not be isomorphic.
     answer: 1
     explanation: The generators $1 \otimes x$ and $1 \otimes y$ and the same relations, with coefficients from $\mathbb{Z}[i]$.
-      The multiples of $1 \otimes x$ by $i$ are there already, because $i$ is now a coefficient. That $i$ acts in some other
+      The multiples of $1 \otimes x$ by $i$ are there already, because $i$ is now a coefficient. If one takes $ix$ as a
+      generator of its own, one has to list its relation to $x$ too. That $i$ acts in some other
       way on $M$ is not known and not asked.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Presentation.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Presentation.certificate
+      scope: "Under the reading convention of complete presentations, generators and relation span after scalar extension, the resulting isomorphism and missing or extraneous relations in the distractors."
   - id: dev.mod.scalars.change.room-for-a-quarter-turn/dimension-over-fields
     marks: {purpose: count-over-a-field, capability: apply, about: [mod.scalars.change], needs: [], world: fields, load: 2,
       belief: 'Where some coefficients become $0$, the relation is lost.'}
@@ -45,7 +49,10 @@ piles:
       field. Modulo $2$ it says $z = 0$, modulo $3$ it says $y = 0$, modulo $5$ it says $x = 0$. No prime number divides
       all three coefficients, so the relation is never empty.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Relations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Relations.dimensionOverFields
+      scope: "All four dimensions for the quotient of the free abelian group by the span of (6,10,15)."
   - id: dev.mod.scalars.change.room-for-a-quarter-turn/one-map-out
     marks: {purpose: map-out-of-the-new-module, capability: explain, about: [mod.scalars.change], needs: [], world: modules,
       load: 2, belief: There is such a map only if g is S-linear in some sense.}
@@ -62,7 +69,10 @@ piles:
     explanation: $s \otimes m = s(1 \otimes m)$, so $G(s \otimes m) = s\,g(m)$ is forced. And this respects the rule $sf(r)
       \otimes m = s \otimes rm$, because $g$ is $R$-linear. So there is one such map, whatever $M$ is.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Map.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Map.certificate
+      scope: "Unique extension for possibly noncommutative rings, formula on simple tensors and the balancing rule."
 - name: quarter
   title: How many ways to turn?
   show: 2
@@ -89,7 +99,10 @@ piles:
       $25 = 26 - 1$. Modulo $7$ the squares are $0, 1, 2, 4$, and $-1 = 6$ is not among them. Modulo $2$ it is $c = 1$.
       Modulo $4$ the squares are $0$ and $1$, and $-1 = 3$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Counts.count_the_turns
+      scope: "Counts unital Gaussian actions via the possible images of i and proves emptiness in both zero cases."
   - id: dev.mod.scalars.change.room-for-a-quarter-turn/count-the-room
     marks: {purpose: find-the-actions, capability: apply, about: [mod.scalars.change], needs: [], world: remainders, load: 2,
       belief: 'If $i$ can act already, nothing is added.'}
@@ -109,7 +122,10 @@ piles:
       or not $i$ could act on $\mathbb{Z}/n$ already. But $\mathbb{Z}/5 \otimes \mathbb{Z}/5$ is $\mathbb{Z}/5$, since only
       the coefficients modulo $5$ are new and $5$ kills the group already.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Counts.count_the_room
+      scope: "All four tensor cardinalities, with an explicit action of i by two modulo five."
 - name: three-fates
   title: Added, kept or lost
   show: 2
@@ -137,7 +153,10 @@ piles:
       In $\mathbb{Z}/12$ every element is a multiple of $5$, so $\mathbb{Z}/5 \otimes \mathbb{Z}/12 = 0$. And $\mathbb{Z}/6
       \otimes \mathbb{Z}$ is $\mathbb{Z}/6$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Remains.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Remains.certificate
+      scope: "Tensor cardinalities 1, 4, 1, 6 via rational divisibility, finite quotients and the unit equivalence."
   - id: dev.mod.scalars.change.room-for-a-quarter-turn/which-die
     marks: {purpose: what-is-lost, capability: apply, about: [mod.scalars.change], needs: [], world: abelian groups, load: 2,
       belief: Only the element 0 goes to 0.}
@@ -156,4 +175,7 @@ piles:
     explanation: $1 \otimes m = 0$ holds exactly if an integer other than $0$ kills $m$. Here $3(2x - 3y) = 0$, and so also
       $3(4x - 6y) = 0$. No multiple $k(x - y)$ with $k \ne 0$ is a multiple of $6x - 9y$, and none of $3x$ is.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsChangeRoomForAQuarterTurn2/Relations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsChangeRoomForAQuarterTurn2.Relations.whichDie
+      scope: "All four vanishing decisions for classes in the quotient by the span of (6,-9), detected using a linear functional for the survivors."

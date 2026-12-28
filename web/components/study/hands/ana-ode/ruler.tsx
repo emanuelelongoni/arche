@@ -74,7 +74,7 @@ function Linear({ c, g, from, t }: { c: number; g: number; from: Pair; t: number
                   ? "With g = 0 the second fault stays as it is. If it is not 0, what is still to come adds up to an infinite sum. So there is no such ruler."
                   : "With g below 0 a second fault grows, however small it begins. So no ruler falls along every solution other than 0."
                 : worse
-                  ? `The usual length reaches about ${num(most)} on the way, more than at the start. The solution leaves the circle, but it never leaves the ellipse.`
+                  ? `${num(most) === num(long(from)) ? "On the way the usual length gets a little larger than at the start, by less than the rounded numbers show." : `The usual length reaches about ${num(most)} on the way, more than at the start.`} The solution leaves the circle, but it never leaves the ellipse.`
                   : "From this start the usual length never passes its first value. The better ruler falls all the time, as it does from every start other than 0."}
           </p>
         </div>

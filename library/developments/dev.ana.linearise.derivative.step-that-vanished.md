@@ -16,7 +16,7 @@ Now square a table of numbers. Take the matrix $S = \begin{pmatrix}1 & 0\\0 & -1
 
 $$\begin{pmatrix}1 & 0.01\\0.01 & -1\end{pmatrix}^2 = \begin{pmatrix}1.0001 & 0\\0 & 1.0001\end{pmatrix} .$$
 
-Where is the step? For numbers $0.01$ became about $0.02$. Here it has nearly vanished. Another step of the same size, $0.01$ in the first entry of the first row, comes out nearly doubled again.
+Where is the step? For numbers $0.01$ became about $0.02$. Here it has nearly vanished. Another step, with $0.01$ in the first entry of the first row and $0$ elsewhere, comes out nearly doubled again.
 
 :::write guess line
 What is the slope of "squaring" at the place $S$? Is it a number? Is it a matrix? What should it tell us about every small step?
@@ -66,7 +66,7 @@ For the square of a matrix [this is satisfied][^matrixnorm]: $H \mapsto AH + HA$
   In [the language of points and shifts](/read/dev.grp.actions.torsor.points-without-origin) $f$ takes points to points, and $Df(a)$ takes shifts to shifts. The picture shows a net of small squares near $a$. Bent, in green: its image under $f$. Straight, in red: what one gets if each point $a + h$ goes to $f(a) + Df(a)h$.
 
 :::note
-*Where you have used this.* The earth is round, and the map of your city is flat. It shows places by a linear rule, with errors that nobody notices, because the city is small in comparison with the earth.
+*Where you have used this.* The earth is round, and the map of your city is flat. Near a chosen point of the city, small steps on the earth become steps on the paper by a rule that is almost linear. If the map is smooth, the error divided by the length of the step tends to $0$ as the step shrinks.
 :::
 
 ::drills steps
@@ -132,16 +132,18 @@ Let $f$ be differentiable at $a$, and let $g$ be differentiable at $f(a)$. Then 
 $$D(g \circ f)(a) = Dg(f(a)) \circ Df(a) .$$
 :::
 
-The derivative of a chain is the chain of the derivatives, each taken at the point that one has reached. It could not be simpler.
+[The derivative of a chain is the chain of the derivatives][^elsewhere], each taken at the point that one has reached. It could not be simpler.
+
+[^elsewhere]: Mark the point $a$ in the source and $f(a)$ in the target. Then differentiating respects chains, and the map that changes nothing has as its derivative the map that changes no step. These are the two rules for a *functor*. So if $f$ and $g$ undo each other, in both orders, and both are differentiable, then $Df(a)$ and $Dg(f(a))$ undo each other too, with nothing to calculate. [What must a construction do to maps?](/read/dev.cat.natural.preserves.through-and-back)
 
 ## Products keep their order
 
 There are many products: of numbers, of matrices, the inner product of two real vectors, a matrix times a vector. What they share is that they are linear in each factor, and that [the product of small things is small][^bilinear].
 
-[^bilinear]: Exactly: there is a number $C$ with $\|\beta(x, y)\| \le C\,\|x\|\,\|y\|$ for all $x$ and $y$. Then $\beta$ is a *bounded bilinear map*.
+[^bilinear]: Exactly: there is a number $C \ge 0$ with $\|\beta(x, y)\| \le C\,\|x\|\,\|y\|$ for all $x$ and $y$. Then $\beta$ is a *bounded bilinear map*.
 
 :::atom ana.linearise.product | One product rule for all products
-Let $\beta(x, y)$ be linear in $x$ and in $y$, with $\|\beta(x, y)\| \le C\,\|x\|\,\|y\|$ for a number $C$. If $f$ and $g$ are differentiable at $a$, so is $p(x) = \beta(f(x), g(x))$, and
+Let $\beta(x, y)$ be linear in $x$ and in $y$, with $\|\beta(x, y)\| \le C\,\|x\|\,\|y\|$ for a number $C \ge 0$. If $f$ and $g$ are differentiable at $a$, so is $p(x) = \beta(f(x), g(x))$, and
 
 $$Dp(a)h = \beta(Df(a)h,\ g(a)) + \beta(f(a),\ Dg(a)h) .$$
 :::
@@ -202,7 +204,7 @@ For the second part begin with $\langle x, x\rangle$ and the product rule. For t
 +++
 1. Take $v \ne 0$. The quotient $\frac{\|tv\|}t$ is $\|v\|$ for $t > 0$ and $-\|v\|$ for $t < 0$. So it has no limit.
 2. The derivative of $\langle x, x\rangle$ at $a$ is $h \mapsto \langle h, a\rangle + \langle a, h\rangle = 2\langle a, h\rangle$. The square root has at $s > 0$ the slope $\frac1{2\sqrt s}$. By the chain rule the derivative of $|x|$ is $h \mapsto \frac{\langle a, h\rangle}{|a|}$. It takes to $0$ the steps at right angles to $a$. So for small steps to the side the length hardly changes.
-3. Where $|x| > |y|$, the length is $|x|$ near the point, and this is differentiable for $x \ne 0$. In the same way for $|x| < |y|$. If $|x| = |y| \ne 0$, lengthen $x$ a little: the length grows at the pace $1$. Shorten $x$ a little: the length stays, because $|y|$ holds it. So the slopes from the two sides are $1$ and $0$, and there is no derivative. For the point $0$ use part 1. So it is differentiable exactly at the points with $|x| \ne |y|$.
+3. Where $|x| > |y|$, the length is $|x|$ near the point, and this is differentiable for $x \ne 0$. In the same way for $|x| < |y|$. If $|x| = |y| \ne 0$, replace $x$ by $x + t\,\frac{x}{|x|}$, so that its size becomes $|x| + t$. For small $t > 0$ the length grows by $t$. For small $t < 0$ it stays, because $|y|$ holds it. So the slopes in $t$ from the two sides are $1$ and $0$, and there is no derivative. For the point $0$ use part 1. So it is differentiable exactly at the points with $|x| \ne |y|$.
 4. The points of length $1$ form a square. The points without a derivative are exactly the points of its two diagonals, prolonged without end. On the square itself these are the four corners.
 :::
 

@@ -6,8 +6,19 @@ open scoped ContDiff
 
 abbrev Plane := ℝ × ℝ
 
-def regularIn {M : Type} [TopologicalSpace M] (e : OpenPartialHomeomorph M Plane)
+def regularIn {M : Type*} [TopologicalSpace M] (e : OpenPartialHomeomorph M Plane)
     (s : Set M) := s ⊆ e.source ∧ RegularArc (e '' s)
+
+/-- An embedded arc would give an injective continuous image of [0,1].
+This obstruction applies even without any regularity of such an arc. -/
+def HasArc {M : Type*} [TopologicalSpace M] (s : Set M) : Prop :=
+  ∃ γ : unitInterval → M, Continuous γ ∧ Function.Injective γ ∧ range γ ⊆ s
+
+theorem noArc {M : Type*} [TopologicalSpace M] {s : Set M} (hs : IsTotallyDisconnected s) :
+    ¬ HasArc s := by
+  rintro ⟨γ,hc,hi,sub⟩
+  have hh := hs _ sub (isPreconnected_range hc)
+  exact zero_ne_one (hi (hh (mem_range_self 0) (mem_range_self 1)))
 
 lemma rescale {s : Set Plane} (h : RegularArc s) (p : Plane) {r : ℝ} (hr : 0 < r) :
     RegularArc ((fun x => p + r • x) '' s) := by
@@ -25,7 +36,7 @@ lemma compactArc {s : Set Plane} (h : RegularArc s) : IsCompact s := by
   obtain ⟨γ,hg,_,_,rfl⟩ := h
   exact isCompact_Icc.image hg.continuous
 
-theorem inChart {M : Type} [TopologicalSpace M] [T35Space M] [ChartedSpace Plane M]
+theorem inChart {M : Type*} [TopologicalSpace M] [ChartedSpace Plane M]
     (p : M) {s t : Set Plane} (hs : RegularArc s) (ht : RegularArc t)
     (hi : (s ∩ t).Infinite) (hc : (s ∩ t).Countable) :
     ∃ a b : Set M, regularIn (chartAt Plane p) a ∧ regularIn (chartAt Plane p) b ∧
@@ -55,6 +66,13 @@ theorem inChart {M : Type} [TopologicalSpace M] [T35Space M] [ChartedSpace Plane
     exact rescale h _ pos
   refine ⟨_,_,reg _ subset_union_left hs,reg _ subset_union_right ht,?_⟩
   rw [← inj.image_inter subset_union_left subset_union_right]
-  exact ⟨hi.image (inj.mono (inter_subset_left.trans subset_union_left)),(hc.image _).isTotallyDisconnected⟩
+  refine ⟨hi.image (inj.mono (inter_subset_left.trans subset_union_left)),?_⟩
+  have sub : g '' (s ∩ t) ⊆ e.source :=
+    (image_mono inter_subset_left).trans (reg s subset_union_left hs).1
+  intro u hu hconn
+  have hc' := (((hc.image g).mono hu).image e).isTotallyDisconnected
+  have small := hc' _ Subset.rfl (hconn.image e (e.continuousOn.mono (hu.trans sub)))
+  intro x hx y hy
+  exact e.injOn (sub (hu hx)) (sub (hu hy)) (small (mem_image_of_mem _ hx) (mem_image_of_mem _ hy))
 end
 end Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust3.Local

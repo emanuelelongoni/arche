@@ -57,7 +57,10 @@ with a number $a$ near $d$. The data themselves say how large the correction sho
 
 So far this is only an idea. From here on let $d \ge 3$. Let $h(x) = \frac{x}{\|x\|^2}$, and $h(0) = 0$, so that the new rule is $X - a\,h(X)$. ($X = 0$ has the chance $0$.) [All the means that follow are finite.][^finite] Its error is $(X - \theta) - a\,h(X)$. The mean of the squared length is
 
-$$d \;-\; 2a \cdot \text{mean of } (X - \theta) \cdot h(X) \;+\; a^2 \cdot \text{mean of } \frac{1}{\|X\|^2} .$$
+$$\begin{aligned}
+d &- 2a \cdot \text{mean of } (X - \theta) \cdot h(X) \\
+&+ a^2 \cdot \text{mean of } \frac{1}{\|X\|^2} .
+\end{aligned}$$
 
 The term in the middle looks bad, since it contains the unknown $\theta$. Here a small trick of Charles Stein helps. It is [an integration by parts][^parts].
 
@@ -105,7 +108,7 @@ The mean $q$ of $\frac{1}{\|X\|^2}$ has to be finite. For $d = 1$ and $d = 2$ it
 
 Nothing. It is worth saying this slowly, since the theorem is easy to misunderstand.
 
-[The rule is better in total.][^total] It is not better for the cat alone. If $\theta = (3, 0, 0)$, then the first number is estimated *worse* than before: its mean squared error is about $1.2$ in place of $1$. The two others gain more than the first one loses. Who wants to know only the weight of the cat should stay with $X_1$.
+[The rule is better in total.][^total] It is not better for the cat alone. If $\theta = (3, 0, 0)$, then the first number is estimated *worse* than before: its mean squared error is about $1.2$ in place of $1$. The two others gain more than the first one loses. Whoever wants to know only the weight of the cat should stay with $X_1$.
 
 [^total]: ![total]
   The mean of the total squared error for $d = 3$, if $\theta$ is at the distance shown from $0$. It always lies below $3$.
@@ -200,5 +203,5 @@ Let $u$ be a positive function with two continuous derivatives on $\mathbb{R}^d$
 
 (c) Put the two results together. The mean is $d$ plus the mean of $2\frac{\Delta u}{u} - \|\nabla\ln u\|^2$. Both parts are at most $0$, and the second one is negative on a set with positive chance, since $u$ is not constant and $\nabla\ln u$ is continuous.
 
-(d) $\ln u = \frac{2-d}{2}\ln\|x\|^2$, so $\nabla\ln u = -(d-2)\frac{x}{\|x\|^2}$. This is the rule of the page. And $\Delta u = 0$ away from $0$: by (b) $\frac{\Delta u}{u} = \Delta\ln u + \|\nabla\ln u\|^2 = -\frac{(d-2)^2}{\|x\|^2} + \frac{(d-2)^2}{\|x\|^2}$. For $d = 3$ the function $\frac{1}{\|x\|}$ is the potential of a point mass. It has no value at $0$, so (c) does not apply as it stands, and the page has treated this case by hand. *Some corrections that help for every $\theta$ come from the same functions as gravity and electric fields.*
+(d) $\ln u = \frac{2-d}{2}\ln\|x\|^2$, so $\nabla\ln u = -(d-2)\frac{x}{\|x\|^2}$. This is Stein's rule. And $\Delta u = 0$ away from $0$: by (b) $\frac{\Delta u}{u} = \Delta\ln u + \|\nabla\ln u\|^2 = -\frac{(d-2)^2}{\|x\|^2} + \frac{(d-2)^2}{\|x\|^2}$. For $d = 3$ the function $\frac{1}{\|x\|}$ is the potential of a point mass. It has no value at $0$, so (c) does not apply as it stands, but the calculation with $h$ above covers this case. *Some corrections that help for every $\theta$ come from the same functions as gravity and electric fields.*
 :::

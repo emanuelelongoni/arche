@@ -306,6 +306,52 @@ def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     assert "page:grp.z" not in capsys.readouterr().out
 
 
+
+def test_what_the_plan_puts_first_comes_before_what_a_session_left_behind(desk, github, capsys):
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.z.md").write_text("A page.\n")
+    (desk / w.NOTES / "plan.json").write_text('{"skip": [], "asked": [], "first": ["page:grp.z"]}')
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "first")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    w.main(["next", "certify"])
+    certificate(desk, "COne1", ["grp.a.p"])
+    w.main(["save", "COne1"])
+    older(github, w.STALE + 1)
+    capsys.readouterr()
+    w.main(["next"])
+    assert "page:grp.z" in capsys.readouterr().out
+    w.main(["next"])
+    assert "COne1: certify" in capsys.readouterr().out
+
+
+def test_a_proof_with_a_settled_certificate_is_still_read(desk, github):
+    library = w.Library()
+    records = ([], {"atom:grp.a.p"}, [])
+    piece = {"name": "COne1", "kind": "certify", "units": ["atom:grp.a.p"], "state": "done", "comment": 1,
+             "at": w.now().isoformat()}
+    assert w.to_review(library, [{**piece, "turn": w.OPUS}], records, ["atom:grp.a.p"]) is None
+    assert w.to_review(library, [{**piece, "turn": w.CLOSED}], records, ["atom:grp.a.p"])["units"] == ["atom:grp.a.p"]
+
+
+def test_the_plan_can_put_a_whole_pull_request_first(desk, github):
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        (desk / f"library/developments/dev.{name}.md").write_text("A new reading.\n")
+        (desk / f"library/atoms/c/grp.{name}.yaml").write_text(f"id: grp.{name}\nkind: theorem\ncluster: c\nbody: New.\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        github.setdefault("pulls", []).append(pull(number, f"claude/{name}", "main"))
+    git(desk, "fetch", "-q", "origin")
+    library, records, seen = w.Library(), ([], set(), []), set()
+    while piece := w.to_review(library, [], records, ["pull:8"], seen):
+        assert piece["place"] == 8
+        seen |= set(piece["units"])
+    assert seen == {"reading:dev.two", "atom:grp.two"}
+    assert w.to_review(library, [], records, ["pull:12345"]) is None
+
+
 def test_a_claim_written_on_one_line_counts():
     short = "- id: one\n  lean: {status: open, scope: To be written.}\n- id: two\n  lean: {status: certified, path: x}\n"
     assert w.entries(short, "open") == ["one"]

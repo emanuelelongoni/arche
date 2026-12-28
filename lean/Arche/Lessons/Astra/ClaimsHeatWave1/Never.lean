@@ -1,0 +1,25 @@
+import Mathlib
+
+namespace Arche.Lessons.Astra.ClaimsHeatWave1.Never
+open MeasureTheory Real ProbabilityTheory Set
+noncomputable section
+#check integral_pos_of_integrable_nonneg_nonzero
+#check integral_pos_of_integrable_nonneg_nonzero_on
+#check integral_pos_iff_support_of_nonneg
+#check integrable_exp_neg_mul_sq
+#check Integrable.comp_sub_left
+#check Integrable.comp_sub_right
+#check Integrable.comp_add_right
+#check Integrable.hasFiniteIntegral
+#check Integrable.lintegral_lt_top
+#check withDensity_isFiniteMeasure
+#check withDensity_eq_iff
+#check withDensity_eq_iff_of_sigmaFinite
+#check MeasureTheory.withDensity_eq_iff
+#check Measure.ext_of_complexMGF_id_eq
+#check Continuous.ae_eq_iff_eq
+#check integral_withDensity_eq_integral_toReal_smul
+#check mgf
+#check integrableExpSet
+#check eqOn_complexMGF_of_mgf'
+#check integrable_of_integral_ne_zero

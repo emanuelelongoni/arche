@@ -156,7 +156,7 @@ export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
       id: d.readings[p.read[0]].id,
       href: d.readings[at].href,
       title: p.title ?? (p.one ? d.readings[p.read[0]].title : named(p.names)),
-      why: p.why ?? (end && !p.one && !s.goal!.startsWith("subject:") ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer),
+      why: p.why ?? (end && !p.one && !s.goal!.startsWith("subject:") ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer || (d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "It is on the way to where you want to go.")),
       minutes: cost(left.length ? left : p.read),
       state,
       read: p.read.map((of) => ({ of, has: has(of) })),

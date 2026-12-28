@@ -333,5 +333,45 @@ lemma chronological (h : [p,q,r,s,t].Nodup) :
 
 end Cycles
 
+/-! A countable family of discs, for following germs and for counting formula values. -/
+
+abbrev Disc := ℕ × ℚ
+def disc (d : Disc) : Set ℂ := Metric.ball (TopologicalSpace.denseSeq ℂ d.1) (d.2 : ℝ)
+abbrev Chart := Set ℂ × (ℂ → ℂ)
+
+/-- Expressions are finite trees obtained by unfolding the earlier-line references of
+a formula. The index is an upper bound on the number of choices on any one branch.
+Equality on D forgets any arbitrary values used to represent functions off their disc. -/
+inductive Line (D : Set ℂ) : ℕ → (ℂ → ℂ) → Prop
+  | num {n} (z : ℂ) : Line D n (fun _ => z)
+  | var {n} : Line D n id
+  | add {n f g} : Line D n f → Line D n g → Line D n (fun z => f z + g z)
+  | sub {n f g} : Line D n f → Line D n g → Line D n (fun z => f z - g z)
+  | mul {n f g} : Line D n f → Line D n g → Line D n (fun z => f z * g z)
+  | div {n f g} : Line D n f → Line D n g → (∀ z ∈ D, g z ≠ 0) →
+      Line D n (fun z => f z / g z)
+  | entire {n f} {φ : ℂ → ℂ} : Line D n f → Differentiable ℂ φ → Line D n (φ ∘ f)
+  | root {n f g} (m : ℕ) : 0 < m → Line D n f → AnalyticOnNhd ℂ g D →
+      (∀ z ∈ D, g z ^ m = f z) → Line D (n+1) g
+  | log {n f g} : Line D n f → AnalyticOnNhd ℂ g D →
+      (∀ z ∈ D, exp (g z) = f z) → Line D (n+1) g
+  | integral {n f} {g : ℂ → ℂ} : Line D n f → (∀ z ∈ D, HasDerivAt g (f z) z) → Line D (n+1) g
+  | eq {n f g} : Line D n f → EqOn f g D → Line D n g
+  | up {n f} : Line D n f → Line D (n+1) f
+
+def Clear (E : Set ℂ) (γ : J → ℂ) := ∀ s, γ s ∉ E
+
+/-- All paths are understood to lie in the complement of E, including the endpoints.
+The return property is imposed only on the indicated iterated commutators. -/
+def Works (D E : Set ℂ) (f : ℂ → ℂ) :=
+  ∀ x ∈ D, ∀ {y : ℂ} (γ : Path x y), Clear E γ → ∃ g, Follows γ f g
+
+def Returns (D E : Set ℂ) (n : ℕ) (f : ℂ → ℂ) :=
+  ∀ x ∈ D, ∀ γ ∈ Arche.Lessons.MissingAlgebra.Parameters.NoFormula.L x n,
+    Clear E γ → Follows γ f f
+
+def Good (D : Set ℂ) (n : ℕ) (f : ℂ → ℂ) :=
+  AnalyticOnNhd ℂ f D ∧ ∃ E : Set ℂ, E.Countable ∧ Works D E f ∧ Returns D E n f
+
 end
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Shared

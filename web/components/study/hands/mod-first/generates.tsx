@@ -50,14 +50,14 @@ export default function Generates() {
             </>
           ) : at === 1 ? (
             <>
-              <p className="big">{norm === 1 ? "Every point is reached." : `One point in ${norm} is reached.`}</p>
+              <p className="big">{norm === 1 ? "Every point is reached." : `In large squares about one point in ${norm} is reached.`}</p>
               <p>
-                The points form a mesh of squares. One side goes from (0, 0) to ({signed(x)}, {signed(y)}), and the next one to its quarter turn ({signed(-y || 0)}, {signed(x)}). Each square has the area {x < 0 ? `(${signed(x)})` : x}² + {y < 0 ? `(${signed(y)})` : y}² = {norm}.
+                The points form a mesh of squares. Two sides of one of them go from (0, 0) to ({signed(x)}, {signed(y)}) and to its quarter turn ({signed(-y || 0)}, {signed(x)}). Each square has the area {x < 0 ? `(${signed(x)})` : x}² + {y < 0 ? `(${signed(y)})` : y}² = {norm}.
               </p>
             </>
           ) : at === 2 ? (
             <>
-              <p className="big">{both ? (Math.abs(x * y) === 1 ? "Every point is reached." : `One point in ${Math.abs(x * y)} is reached.`) : "The points lie on an axis."}</p>
+              <p className="big">{both ? (Math.abs(x * y) === 1 ? "Every point is reached." : `In large squares about one point in ${Math.abs(x * y)} is reached.`) : "The points lie on an axis."}</p>
               <p>
                 {both
                   ? `The two coordinates are multiplied separately. The first can be any multiple of ${Math.abs(x)}, the second any multiple of ${Math.abs(y)}.`

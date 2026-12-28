@@ -37,7 +37,7 @@ export default function Spiral() {
           </p>
           <p>After four steps I am at {at(way[4])}, which is −4 times my point.</p>
           <p className="big">After eight steps I am at {at(way[8])}.</p>
-          <p>{v[0] || v[1] ? "This is my own point again, 16 times as far out." : "The point (0, 0) stays where it is."} The picture shows four steps.</p>
+          <p>{v[0] || v[1] ? "This is 16 times my own point." : "The point (0, 0) stays where it is."} The picture shows four steps.</p>
         </div>
       </div>
     </>

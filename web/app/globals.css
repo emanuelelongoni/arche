@@ -376,6 +376,17 @@ html {
   font-size: 14.5px;
   color: var(--ink-3);
 }
+.side .side__list .side__where {
+  font-size: inherit;
+  font-style: italic;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule-strong);
+}
+.side .side__list .side__where:hover {
+  color: var(--canopy);
+}
 .side__list--leaves li {
   display: flex;
   gap: 11px;
@@ -540,9 +551,6 @@ summary::marker {
     gap: 12px;
   }
   .crumbs__last {
-    display: none;
-  }
-  .crown .top__all {
     display: none;
   }
   .levels button {
@@ -1186,8 +1194,3 @@ summary::marker {
   break-inside: avoid;
 }
 /* On a phone the list and the search lead there. */
-@media (max-width: 720px) {
-  .top__all {
-    display: none;
-  }
-}

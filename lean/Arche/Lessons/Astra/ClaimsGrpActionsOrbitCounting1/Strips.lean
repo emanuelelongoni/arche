@@ -37,10 +37,17 @@ theorem certificate :
     · rfl
     exact swap _
   refine ⟨rel,by decide,by decide,?_⟩
-  have e := Quotient.quotientKerEquivRange rep
-  rw [show same = Setoid.ker rep from rfl, Nat.card_congr e]
-  have hr : Set.range rep = ↑((univ : Finset Strip).image rep) := by simp
-  rw [hr,Nat.card_eq_fintype_card,Fintype.card_coe]
+  let f : Quotient same → ↥((univ : Finset Strip).image rep) :=
+    Quotient.lift (fun s => ⟨rep s,mem_image_of_mem _ (mem_univ _)⟩)
+      (fun _ _ h => Subtype.ext h)
+  have hf : Function.Bijective f := by
+    constructor
+    · rintro ⟨s⟩ ⟨t⟩ h
+      exact Quotient.sound (show rep s = rep t from congrArg Subtype.val h)
+    · rintro ⟨s,hs⟩
+      obtain ⟨t,_,rfl⟩ := mem_image.mp hs
+      exact ⟨⟦t⟧,rfl⟩
+  rw [Nat.card_congr (Equiv.ofBijective f hf),Nat.card_eq_fintype_card,Fintype.card_coe]
   decide
 end
 end Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Strips

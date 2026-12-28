@@ -3,6 +3,7 @@ import test from "node:test";
 import { error, height, outcome, seen, tooMuch, waits, weight, type Family, type Makers, type Wear } from "../../components/study/hands/ana-functions/errors.ts";
 import { mean, told } from "../../components/study/hands/ana-inequalities/means.ts";
 import { best, better, bill, extremes, fits, partner, size } from "../../components/study/hands/ana-inequalities/products.ts";
+import { averages, squares } from "../../components/study/hands/ana-inequalities/rain.ts";
 import { average, chances, greatestGap, polygon, through } from "../../components/study/hands/ana-functions/imitate.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
@@ -119,4 +120,20 @@ test("the best partner: size 1, reaches the size of the list, and nothing on the
         assert.ok(bill(a, partner(i / 200, q)) <= size(a, p) + 1e-9);
       }
     }
+});
+
+test("rain on eight days: the numbers in the text, and always below four times", () => {
+  near(squares([1, 0, 0, 0, 0, 0, 0, 0]).averages, Math.PI ** 2 / 6);
+  near(averages([1], 4)[3], 0.25);
+  const times = (r: number[]) => squares(r).averages / squares(r).rain;
+  const fading = (n: number) => Array.from({ length: n }, (_, i) => 1 / Math.sqrt(i + 1));
+  near(times(fading(8)), 2.37, 0.005);
+  near(times(fading(100)), 2.91, 0.005);
+  near(times(fading(1000)), 3.19, 0.005);
+  near(times([1, 0.592, 0.43, 0.338, 0.278, 0.235, 0.202, 0.177]), 2.45, 0.005);
+  let seed = 7;
+  for (let k = 0; k < 2000; k++) {
+    const r = Array.from({ length: 8 }, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
+    assert.ok(times(r) < 2.46);
+  }
 });

@@ -405,7 +405,7 @@ Here is what the steps of a proof are, and why one can check them without unders
 
 So take the list of *all texts*, the shortest first. Go through it, test each text, and whenever it is a proof, print its last line. In this way a program prints everything that follows from the axioms. *A theory is a printer.* Does it leave out something that is true?
 
-Can a theory of whole numbers speak about programs at all? A program at work is a row of signs that changes step by step, and one can number the rows of signs. Then "after $t$ steps $p_e(x)$ has given no answer" becomes a statement about whole numbers, and "$e$ is silent" says that it is true for all $t$. *On trust:* addition, multiplication, "and", "not" and "for all" are enough to write these sentences down. Kurt Gödel found this in 1931. Since Yuri Matiyasevich in 1970 added the last piece to the work of others, one knows that they can take the simplest form one could wish for: a certain equation between polynomials has no solution in whole numbers.
+Can a theory of whole numbers speak about programs at all? A program at work is a row of signs that changes step by step, and one can number the rows of signs. Then "after $t$ steps $p_e(x)$ has given no answer" becomes a statement about whole numbers, and "$e$ is silent" says that it is true for all $t$. Addition, multiplication, "and", "not" and "for all" are enough to write these sentences down. Kurt Gödel found this in 1931. Since Yuri Matiyasevich in 1970 added the last piece to the work of others, one knows that [they can take the simplest form](A:logic.diagonal.mrdp) one could wish for: a certain equation between polynomials has no solution in whole numbers.
 
 So the law of the blind spot speaks about every theory of numbers whose axioms a machine can recognise and that proves nothing false. Some true sentence about whole numbers is not proved. New axioms do not end it, as we have just seen.
 
@@ -514,7 +514,7 @@ This is a form of a theorem of Alfred Tarski. Let $T$ consist of all true senten
 2. $\vdash \Box(A \to B) \to (\Box A \to \Box B)$. Two proofs can be joined.
 3. $\vdash \Box A \to \Box \Box A$. The theory knows the first law.
 
-*On trust:* the usual theory of whole numbers, with induction, has all three, and so has every theory that adds to it axioms that a program can recognise. The third is the hard one. The theory has to prove in general that it can follow each of its own calculations.
+[The usual theory of whole numbers](A:logic.diagonal.second-incompleteness), with induction, has all three, if "has a proof" is written down in a suitable way. So has every theory that adds to it axioms that can be recognised by a program in which the number of rounds of each loop is fixed when the loop begins. The third is the hard one. The theory has to prove in general that it can follow each of its own calculations.
 
 :::law Löb's theorem
 Let the three laws hold for $T$, and let $T$ contain the usual logic and calculate with its own texts as above. If $T$ proves $\Box A \to A$, then $T$ proves $A$.
@@ -631,22 +631,22 @@ Turn the pointer on the diagonal by half a circle: $d(b)$ is the position opposi
 On the bar let $j$ be a map without jumps from the numbers between $0$ and $1$ to themselves. The function $j(x) - x$ is at least $0$ for $x = 0$, and at most $0$ for $x = 1$. As it does not jump, it is $0$ somewhere. *Every* such $j$ leaves some number as it is. So there is no change without jumps that could be used. The crossing is silent.
 :::
 
-The obstacle is gone. Does the bar then have a complete table? *On trust:* there is none. Rupert McCallum showed that no space can name in this way all functions without jumps from itself to the bar, if one uses the natural notion of when two functions are near each other. The silence of the crossing is not a yes.
+The obstacle is gone. Does the bar then have a complete table? There is none. [Rupert McCallum showed in 2020](https://arxiv.org/abs/2005.01563) that no space can name in this way all functions without jumps from itself to the bar, if one uses the natural notion of when two functions are near each other. The silence of the crossing is not a yes.
 
 ## Lists that are complete
 
-There are theories that leave no question open. Take the sentences about *all real numbers* that one can form with addition, multiplication, "smaller than", "and", "not" and "for all". *On trust:* Alfred Tarski gave axioms that a program can recognise, and that prove each such sentence or its opposite, always correctly. So there is a complete list of these truths, and for each sentence one can find out by a procedure whether it is true.
+There are theories that leave no question open. Take the sentences about *all real numbers* that one can form with addition, multiplication, "smaller than", "and", "not" and "for all". Alfred Tarski found a procedure that turns each such sentence into [one without "for all"](A:logic.real.elimination) that is true in the same cases. What remains speaks only about given whole numbers, such as $0 < 3$, and one can work it out. So for each sentence one can find out by a procedure whether it is true, and there is a complete list of these truths.
 
 How is that possible, when the real numbers contain the whole numbers?
 
 :::try tarski
-With this theory one can speak about $\sqrt2$, about ellipses and about systems of equations. Why does the argument that led to the blind spot not work here? What must be impossible to say in this language?
+In this language one can speak about $\sqrt2$, about ellipses and about systems of equations. Why does the argument that led to the blind spot not work here? What must be impossible to say in this language?
 +++ A hint
 What did a theory have to be able to speak about?
 +++ Ours
 One had to be able to write "$e$ is silent". If one could express in this language "$x$ is a whole number", one could write every sentence about whole numbers in it, by speaking only of those real numbers that are whole. Then the list would contain a complete list of the truths about whole numbers. There is none. So *no formula of this language says that $x$ is a whole number*.
 
-The theory is complete because it cannot count. It knows much about curves, and it cannot say "and so on".
+The list can be complete because this language cannot count. It can say much about curves, and it cannot say "and so on".
 :::
 
 A language that is poor enough can be mastered completely. As soon as it can speak about its own texts, whether its inventor wanted it to or not, the diagonal can be written down, and then the list has a gap.
@@ -710,7 +710,7 @@ That is a second proof of Gödel's theorem, for theories that prove nothing fals
 
 ## Still open
 
-Go back to the machines with their few states. With five states every one has been understood. *On trust:* there is a machine with $745$ states that never stops, unless the usual axioms of set theory contradict themselves, and so these axioms, if they do not contradict themselves, do not prove that it never stops. Somewhere between $5$ and $745$ begins what our axioms cannot decide. Nobody knows where.
+Go back to the machines with their few states. With five states every one has been understood. In 2023 Johannes Riebel found [a machine with $745$ states](https://en.wikipedia.org/wiki/Busy_beaver) that never stops, unless the usual axioms of set theory contradict themselves, and so these axioms, if they do not contradict themselves, do not prove that it never stops. Somewhere between $5$ and $745$ begins what our axioms cannot decide. Nobody knows where.
 
 And with six states there is a machine that people call Antihydra. It does nothing but this. Begin with $8$. In each step multiply by $\frac32$, and if the result is not a whole number, round it down:
 $$8 \to 12 \to 18 \to 27 \to 40 \to 60 \to 90 \to 135 \to 202 \to \dots$$

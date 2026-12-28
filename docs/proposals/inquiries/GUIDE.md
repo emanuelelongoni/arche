@@ -26,7 +26,10 @@ It goes beyond the design. The design in `docs/proposals/levels/designs/<name>.y
 - Nothing about AI, Lean or certificates on the page.
 - Do not explain what the reader plainly knows, and do not say how signs are read aloud.
 - No dashes (— –), no "Proof A", no closing maxim at the end of every section, no praise of the reader, no rhetorical drum roll.
-- `*On trust:*` marks what is said without proof. Use it seldom, never in the main line of the argument. Better: find a proof that fits.
+- What the library proves gets a link to the entry, `[words](A:id.of.the.entry)`, and no mark. Search first: most well-known theorems are there. Compare its statement with your sentence, and see that its proof has a certificate.
+- `*On trust:*` marks a theorem whose proof is missing in the text and in the library. A text with this mark is held back until the proof is written (the owner, 28 December 2026), so tell the thread that collects them. Never use it in the main line of the argument. Better: find a proof that fits.
+- A theorem whose proof is out of reach may be told as history, if no argument leans on it (the owner, 28 December 2026): who proved it and when, with a link to the source in the text, and no mark.
+- News of research ("nobody knows", "a preprint of November 2026 claims") says who and when, with the source in `notes.md`, and has no mark. What was counted or calculated is called a calculation, and `check.mjs` repeats it if it can.
 - Read each sentence about chance once as an exact statement: given what, and on average over whom? "You wait unusually long" and "you write down how long you wait" are two different experiments, and no script notices it. For "typically" give the median, by a simulation, and not the leading term of a formula. Before you write that nobody can do something for any known number, group or map, go through the examples in your own pieces.
 - A piece must not open on the pair or the case that is the answer of the task beside it. Open the page once as a beginner and look at what each piece gives away. A formula directly before a closing quotation mark or a question mark can break across the line at 390 pixels: put a word after it.
 - With many buttons in a grid, put the line that answers above them. Below, it is off the screen of a phone. Write the sentences that a piece can say in `math.js`: `check.mjs` cannot import `pieces.js`, because `draw.js` needs a page.
@@ -62,7 +65,7 @@ form: chapters
 # Press it again
 @ Where does a walk go?
 
-Text with $x^2$, *stress*, **a word that matters**, [a link](R:id-of-a-reading).
+Text with $x^2$, *stress*, **a word that matters**, [a link](R:id-of-a-reading), [another one](A:id.of.an.entry).
 
 :::piece bench
 :::

@@ -168,7 +168,7 @@ If $x^3 - s^2x^2 + \dots$ has the zeros $3$, $3$ and $x_1$, what is their sum?
 Put $y = 5 + s(x - 3)$ with $s = \frac{27}{10}$ into the equation. We get a polynomial $x^3 - s^2x^2 + \cdots$ with the double zero $3$. The sum of the zeros is $s^2 = \frac{729}{100}$. So the third is $\frac{729}{100} - 6 = \frac{129}{100}$, and $y = 5 - \frac{27}{10} \cdot \frac{171}{100} = \frac{383}{1000}$. Indeed $1.29^3 - 2 = 0.146689 = 0.383^2$.
 :::
 
-So there is a new solution in fractions, and from this one again a new one. *On trust:* this never closes, and there are infinitely many. But the *whole* numbers with $y^2 = x^3 - 2$ are another matter. Apart from $x = 3$ and $y = \pm5$ none has turned up. May one stop looking? The lines do not tell.
+So there is a new solution in fractions, and from this one again a new one. This never closes, and there are infinitely many. For with such lines [one can add the points of the curve](A:nt.elliptic.curve). If the row of tangents came back to an earlier point, some multiple of $(3, 5)$ would be the zero of this addition, and the same would be true for the new point. But [then both its coordinates would be whole numbers](A:nt.elliptic.torsion), as Trygve Nagell and Élisabeth Lutz found, and $\frac{129}{100}$ is not. The *whole* numbers with $y^2 = x^3 - 2$ are another matter. Apart from $x = 3$ and $y = \pm5$ none has turned up. May one stop looking? The lines do not tell.
 
 :::read R:dev.nt.quadratic.formulas.every-second-number | Is every other number of a triangle even?
 The same triangles, and what a formula promises about even and odd.
@@ -595,7 +595,7 @@ So equations can say "and" and "or", and they can say "there is". What can they 
 Whatever set of numbers a program can print, one after the other, if it runs for ever, there is an equation that can be solved for exactly the numbers in this set.
 :::
 
-*On trust.* Martin Davis, Hilary Putnam and Julia Robinson worked on this for twenty years. In the end a single thing was missing: an equation whose solutions grow as fast as powers do, but not faster by too much. Yuri Matiyasevich found it in 1970, with the Fibonacci numbers. We have seen that growth ourselves. The solutions of $x^2 - dy^2 = 1$ grow like powers, although only squares stand in the equation.
+[This theorem](A:logic.diagonal.mrdp) took a long time. Martin Davis, Hilary Putnam and Julia Robinson worked on it for twenty years. In the end a single thing was missing: an equation whose solutions grow as fast as powers do, but not faster by too much. Yuri Matiyasevich found it in 1970, with the Fibonacci numbers. We have seen that growth ourselves. The solutions of $x^2 - dy^2 = 1$ grow like powers, although only squares stand in the equation.
 
 A program can print the primes. So there is an equation for the primes. One was written down in 1976, in $26$ unknowns, one for each letter of the alphabet.
 

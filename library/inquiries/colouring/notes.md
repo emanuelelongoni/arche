@@ -53,7 +53,13 @@ The statements of the atoms on the branch `claude/inquiry-uniform-fibres` marked
 
 New for the library: the station at every point, the odd rings among the journeys, renting boxes, the count of mixed ladders, the theorem of Hajós. They need a certificate before anything goes online.
 
-*On trust* in the text: the theorem of Erdős on graphs without short rings. Quoted without proof as well: four colours for maps, the results on pairs, and what stands under "Still open".
+Quoted without proof as well: four colours for maps, the results on pairs, and what stands under "Still open".
+
+## On trust
+
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `comb.graphs.girth`.
 
 ## Checked, and not
 

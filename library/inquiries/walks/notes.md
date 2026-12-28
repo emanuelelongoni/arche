@@ -43,7 +43,13 @@ The conditions of each sentence were compared with the text of the atom on the b
 
 New for the library: cut and move, the mean time home in infinite nets, the bound from the fan. They need a certificate before anything goes online.
 
-*On trust* in the text: the two walkers on the comb. Quoted without proof as well: the chance $0.3405$, that a knight reaches every square, the number of positions of the cube, and what stands under "Still open".
+Quoted without proof as well: the chance $0.3405$, that a knight reaches every square, the number of positions of the cube, and what stands under "Still open".
+
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. The two walkers on the comb.
 
 ## Checked, and not
 

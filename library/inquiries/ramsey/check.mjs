@@ -157,7 +157,7 @@ const draw = (n, bent) => {
   const go = (i) => i === 3 ** n || [1, 2].some((v) => ((c[i] = v), by[i].every(([a, b]) => c[a] !== v || c[b] !== v) && go(i + 1)));
   return go(0);
 };
-assert(draw(2, true) && !draw(3, true) && draw(3, false));
+assert(draw(2, true) && !draw(3, true) && draw(3, false) && !draw(4, false));
 
 // equations: a base that avoids a solution, where no choice of coefficients has the sum 0
 for (const a of range(6, 1))

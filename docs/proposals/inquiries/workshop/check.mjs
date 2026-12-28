@@ -17,6 +17,7 @@ try {
 } catch {
   console.log("the base branch is not fetched: only the readings of this branch are known");
 }
+const atoms = new Set(fs.readdirSync(path.join(root, "library/atoms"), { recursive: true }).filter((f) => f.endsWith(".yaml")).map((f) => path.basename(f, ".yaml")));
 
 let bad = 0;
 for (const id of fs.readdirSync(full).filter((f) => fs.existsSync(path.join(full, f, "text.md")) && (!only.length || only.includes(f)))) {
@@ -29,6 +30,7 @@ for (const id of fs.readdirSync(full).filter((f) => fs.existsSync(path.join(full
   no(/^#[0-9a-f]{6}$/.test(p.colour), "the head has no colour");
   for (const c of p.chapters) no(c.ask, `no question under "${c.title}"`);
   for (const [, r] of t.matchAll(/R:([\w.-]+)/g)) no(known.has(`${r}.md`), `no reading ${r}`);
+  for (const [, a] of t.matchAll(/\(A:([^)]*)\)/g)) no(atoms.has(a), `no entry ${a}`);
   for (const [, k] of t.matchAll(/^:::(\w+)/gm)) no(kinds.includes(k), `no block ${k}`);
   const used = [...t.matchAll(/^:::piece (\w+)/gm)].map((m) => m[1]), made = [...pieces.matchAll(/^  (\w+)\(box\)/gm)].map((m) => m[1]);
   no(used.length === made.length && used.every((x) => made.includes(x)), `pieces in the text: ${used}; made: ${made}`);

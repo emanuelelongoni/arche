@@ -36,7 +36,13 @@ Titles and statements were compared, no certificates. The atoms are those of `cl
 
 ## On trust
 
-The theorem of Novikov on the word problem. What is known on groups with xⁿ = 1: finite for n = 3, 4, 6, infinite for large odd n, unknown for n = 5. The numbers of closure systems for six and seven lamps are quoted as well, without the mark; those for one to three lamps are counted in `check.mjs`.
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `grp.undecidable.novikov-boone`, `grp.geometric.exponent-three`, `grp.geometric.exponent-four`.
+
+Told as history, with the source in the text, and no argument leans on it: Marshall Hall 1957, exponent 6 ([Burnside problem](https://en.wikipedia.org/wiki/Burnside_problem), title and year of the paper).
+
+The numbers of closure systems for six and seven lamps are quoted as well, without the mark; those for one to three lamps are counted in `check.mjs`.
 
 ## Sources, opened on 27 December 2026
 

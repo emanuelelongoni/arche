@@ -49,6 +49,12 @@ The atoms are on `claude/inquiry-uniform-fibres`. "Same" means: the statement wa
 
 Quoted in the text without a proof: the theorem of Gauss on whole coefficients (in the task `eisenstein`), that some number $g$ runs through all remainders (linked), and, marked *On trust*, that $\pi$ solves no equation with fractions.
 
+## On trust
+
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `nt.transc.values`.
+
 ## Checked, and not
 
 `check.mjs` tests by numbers: the figure with the parallel in both directions, the world with $\sqrt2$, calculating with parallels, Carlyle's circle, pentagon and star, the cubic equations and that no whole number solves them, the alley, the three ways to make pairs with their cubic equation, all counts for $17$ and $13$ corners, the eight stars, the fold, Archimedes, coin and stick, and the closing problems. Each piece was used by a script at 1280 and 390 pixels and brought to its goal by hand-written steps, and every chapter was opened with all answers unfolded, in Chromium only.

@@ -725,7 +725,7 @@ $$p < \frac{3 - \sqrt5}2 = 0.3819\dots$$
 So for a rare element, union makes things more uncertain.
 :::
 
-If every element were rare, one would expect that the union as a whole is more uncertain than one set. That would be a contradiction, so some element is not rare. The difficulty is that the elements depend on each other, and one cannot simply add. *On trust:* Gilmer got through with one hundredth: some element lies in at least one percent of the sets. In the same month others reached $\frac{3 - \sqrt5}2$, the number that you have just found for a single element. By now one is a little beyond it, and still far from one half.
+If every element were rare, one would expect that the union as a whole is more uncertain than one set. That would be a contradiction, so some element is not rare. The difficulty is that the elements depend on each other, and one cannot simply add. Gilmer got through with one hundredth: some element lies in at least one percent of the sets. In the same month others reached $\frac{3 - \sqrt5}2$, the number that you have just found for a single element. By now one is a little beyond it, and still far from one half.
 
 :::found
 A set can be counted by drawing from it. Whatever leaves little open about the drawn element makes the set small. And what a shadow or a union says about it can be added up, in bits.

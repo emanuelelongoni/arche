@@ -53,9 +53,13 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 | Rings of beads | `fld.power.necklaces` | there $q$ colours and also the total of all necklaces; that the counts for each $d$ agree is the same |
 | Rich and poor | `nt.functions.divisor-average` | the same average; the typical number of divisors has no atom that we found |
 
-## On trust in the text
+## On trust
 
-That there is a prime between $n$ and $2n$; it is used in two of the four problems. Quoted besides: the prime number theorem, Ford's rate, and what stands under "Still open".
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `nt.primes.bertrand`.
+
+Quoted besides: the prime number theorem, Ford's rate, and what stands under "Still open".
 
 ## Checked, and not
 

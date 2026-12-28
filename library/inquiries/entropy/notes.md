@@ -48,7 +48,11 @@ Atoms on the branch `claude/inquiry-uniform-fibres`. Statements marked with a st
 
 No atom was looked for: the line (a word inside the own part), the races, the list that learns and its rule $\frac{k+1}{m+2}$, thirteen coins, the infinite average, sorting, few heads, the single element in a union. Astra should look at these first.
 
-On trust: the theorem of Gilmer and what followed it in the same month.
+## On trust
+
+Nothing.
+
+Told as news or knowledge from outside, without the mark: Gilmer and what followed (see the sources).
 
 ## Checked, and not
 

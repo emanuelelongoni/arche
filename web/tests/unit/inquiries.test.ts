@@ -4,7 +4,11 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { test } from "node:test";
 import { parse as yaml } from "yaml";
 import { blocks, parse } from "../../inquiry/parse.js";
+// @ts-expect-error -- plain JavaScript without types
+import { md } from "../../inquiry/kit.js";
 import { exercise } from "../../lib/review/exercise.ts";
+
+const { written } = await import("../../lib/written.ts");
 
 const at = "../library/inquiries";
 const names = readdirSync(at).filter((f) => existsSync(`${at}/${f}/text.md`));
@@ -41,4 +45,11 @@ test("a task and the question of an inquiry can be found for a review", () => {
       assert.doesNotMatch(x.question + x.answer + x.before, /\+\+\+|:::/, `${name}/${b.arg}`);
     }
   for (const id of ["inquiry.none/a", "inquiry.homology/none", "inquiry.../a", "inquiry.homology/answer4"]) assert.equal(exercise(id), null, id);
+});
+
+test("a link leads to an entry, a reading or a source, also with a formula in its words", () => {
+  for (const name of names) assert.doesNotMatch(JSON.stringify(written(name)), /\]\((?:[RQA]:|https?:|\/)/, name);
+  assert.match(JSON.stringify(written("contraction")), /href=\\"\/atom\/top\.dynamics\.tent\\"/);
+  assert.match(JSON.stringify(written("fixed-points")), /href=\\"https:\/\/en\.wikipedia\.org\/wiki\/PPAD_%28complexity%29\\"/);
+  assert.match(md("[$a - |1 - 2t|$](A:top.dynamics.tent)"), /^<p><a href="\/atom\/top\.dynamics\.tent"><span class="m">/);
 });

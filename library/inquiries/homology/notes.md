@@ -20,11 +20,14 @@ The proof about the fence, by the parity of a ray, was worked out for this text.
 
 ## On trust
 
-1. The three numbers are the same for any two nets on one shape. The text proves that a finer net has the same numbers.
-2. No method decides for every net whether a thread can be pulled together.
-3. Pulling a thread without a break comes down to steps across faces and to taking out pieces that run to and fro.
-4. The growth of the sum in "Still open" and the Riemann hypothesis are equivalent.
-5. If a shape is drawn together into a part of itself whose points do not move, its numbers stay the same (used for the drilled cube). The text shows the motion itself in coordinates.
+Still without a proof in the text or in the library:
+
+1. Pulling a thread without a break comes down to steps across faces and to taking out pieces that run to and fro.
+2. The growth of the sum in "Still open" and the Riemann hypothesis are equivalent. `nt.explicit.riemann-hypothesis` is about another sum, over the prime powers, and does not say this.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `top.singular.simplicial`, `grp.undecidable.novikov-boone`, `top.homotopy.deformation`, `top.singular.homotopy`.
+
+New in the text on 28 December 2026: that words in a group are threads in a net with one corner, for `grp.undecidable.novikov-boone`.
 
 ## The twisted band over a table
 

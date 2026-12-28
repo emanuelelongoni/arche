@@ -4,7 +4,7 @@ import path from "node:path";
 import { blocks, parse, type Text } from "../inquiry/parse.js";
 import { developments } from "./developments";
 import { inline, md, plainText } from "./render";
-import { ROOT } from "./repo";
+import { hasAtom, ROOT } from "./repo";
 import { signsIn } from "./study/words";
 
 export type View =
@@ -51,8 +51,8 @@ function read(name: string): Written | null {
 }
 
 const has = (reading: string) => developments().has(reading);
-/** `R:` is a reading and `Q:` an inquiry. The words of a link to a reading that is not here stay without it. */
-const links = (s: string) => s.replace(/\[([^\]]+)\]\(([RQ]):([^)\s]+)\)/g, (_, words: string, kind: string, id: string) => (kind === "Q" ? `[${words}](/inquiry/${id})` : has(id) ? `[${words}](/read/${id})` : words));
+/** `R:` is a reading, `Q:` an inquiry and `A:` an entry of the library. The words of a link to a reading or an entry that is not here stay without it. */
+const links = (s: string) => s.replace(/\[([^\]]+)\]\(([RQA]):([^)\s]+)\)/g, (_, words: string, kind: string, id: string) => (kind === "Q" ? `[${words}](/inquiry/${id})` : kind === "A" ? (hasAtom(id) ? `[${words}](/atom/${id})` : words) : has(id) ? `[${words}](/read/${id})` : words));
 const html = (s: string) => md(links(s));
 const slug = (s: string) => plainText(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

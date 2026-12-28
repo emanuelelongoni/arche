@@ -353,7 +353,7 @@ A cut from corner to corner adds one edge and one face. To glue takes away one e
 
 So for $a\,b\,c\,a\,b\,c$ we count the corners. There are three, so the number is $3 - 3 + 1 = 1$. The letters occur in the same direction, so it is a ball with one twist. The Klein bottle $a\,b\,a^{-1}b$ has one corner and the number $0$, and it is a ball with two twists.
 
-Different numbers mean different surfaces, however they are glued. For if two nets are drawn on one surface, lay one on the other, and make a corner wherever they cross. Then both have been refined to the same net, and a new corner on an edge or a new edge through a face changes nothing in $V - E + F$. (*On trust:* one can move the lines a little so that they cross only finitely often.) *So the surfaces that one can glue from a polygon are completely known: a number, and yes or no.*
+Different numbers mean different surfaces, however they are glued. The idea is this. If two nets are drawn on one surface, lay one on the other, and make a corner wherever they cross. If they cross only finitely often, both have been refined to the same net, and a new corner on an edge or a new edge through a face changes nothing in $V - E + F$. But two lines can cross infinitely often, and so [the proof](A:top.surfaces.classification) goes another way. It compares the closed walks on the two surfaces, and finds the number and the answer to the first question in them. *So the surfaces that one can glue from a polygon are completely known: a number, and yes or no.*
 
 # A frame that moves
 @ What shape has the set of all shapes?

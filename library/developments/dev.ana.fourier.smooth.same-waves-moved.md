@@ -140,7 +140,7 @@ Let $f$ be continuous with period $1$, and let $n\hat f(n) \to 0$ for $|n| \to \
 :::
 
 :::pause no
-Look for a function with very few waves: only at the frequencies $2, 4, 8, 16, \dots$ Let the wave at $2^j$ have the weight $\frac{2^{-j}}{\sqrt j}$. Then look at the *squares* of the sizes of the shares of $f'$.
+Look for a function with infinitely many waves, but with large gaps between them: only at the frequencies $2, 4, 8, 16, \dots$ Let the wave at $2^j$ have the weight $\frac{2^{-j}}{\sqrt j}$. Then look at the *squares* of the sizes of the shares of $f'$.
 +++
 Let $f(x) = \sum_{j \ge 1}\frac{2^{-j}}{\sqrt j}\cos(2\pi2^jx)$. The weights have a finite sum, so $f$ is continuous. At $n = \pm2^j$ we have $|n\hat f(n)| = \frac1{2\sqrt j}$, and this tends to $0$.
 
@@ -156,7 +156,7 @@ The gap can be made smaller, if one does not look at each share alone, but at th
 :::write squares proof | Squares help
 Let $f$ have a continuous derivative. Show that $\sum|\hat f(n)|$ is finite.
 +++ hint
-$|\hat f(n)| = \frac1{2\pi|n|}|\hat{f'}(n)|$. For positive numbers $ab \le \frac12(a^2 + b^2)$.
+For $n \ne 0$ we have $|\hat f(n)| = \frac1{2\pi|n|}|\hat{f'}(n)|$. For numbers $a, b \ge 0$ we have $ab \le \frac12(a^2 + b^2)$.
 +++
 For $n \ne 0$ we have
 

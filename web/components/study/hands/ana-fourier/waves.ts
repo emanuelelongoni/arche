@@ -40,6 +40,14 @@ export const caught = (c: Complex[]) => c.reduce((s, z, n) => s + (n ? 2 : 1) * 
 /** The factors of the averages of S_0, …, S_(N-1). */
 export const fejer = (N: number) => (n: number) => Math.max(0, 1 - n / N);
 
+/** The largest value that the sum up to N, with its last share multiplied by t, can have for any heights between -1 and 1. */
+export function highest(N: number, t: number) {
+  const hat = shares(Array.from({ length: NODES + 1 }, (_, j) => (j % NODES ? 0 : 1)), N);
+  const one = Array.from({ length: 240 }, (_, i) => Math.abs(sum(hat, i / 240, (n) => (n === N ? t : 1))));
+  const step = 240 / NODES;
+  return Math.max(...Array.from({ length: step }, (_, i) => Array.from({ length: NODES }, (_, j) => one[i + j * step]).reduce((s, v) => s + v, 0)));
+}
+
 export const constant = (h: Heights) => h.every((v) => v === h[0]);
 
 /** The saw 1/2 - x between 0 and 1, its sum of N waves, and the average of the first N sums. */

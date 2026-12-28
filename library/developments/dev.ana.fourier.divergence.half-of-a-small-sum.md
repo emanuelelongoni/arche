@@ -52,11 +52,11 @@ Then $|Q_n| \le 2\pi$ everywhere, and $Q_n(0) = 0$. The partial sum $S_{2n}Q_n$ 
 Each $Q_n$ is only a finite sum of waves. In the end its partial sums are $Q_n$ itself, and nothing goes wrong. We want *one* function for which the partial sums are large again and again. So take infinitely many of the $Q_n$ at once, made smaller so that the sum converges.
 
 :::pause
-Let $f = \sum_{j \ge 1}\frac1{j^2}Q_{n_j}$. Why is $f$ continuous, whatever the numbers $n_j$ are? What must the $n_j$ satisfy, if $S_{2n_j}f(0)$ shall be large?
+Let $f = \sum_{j \ge 1}\frac1{j^2}Q_{n_j}$. Why is $f$ continuous, whatever the numbers $n_j$ are? How can one choose them so that in $S_{2n_j}f(0)$ the term with the number $j$ is large and the others do not disturb it?
 +++
 The terms are at most $\frac{2\pi}{j^2}$ in size, and the sum of these numbers is finite. So the series converges uniformly, and $f$ is continuous.
 
-Now look at $S_{2n_j}f(0)$. The term with the number $j$ gives about $\frac{\ln n_j}{j^2}$. So $\ln n_j$ must grow faster than $j^2$. And the other terms must not disturb. This is so if the blocks of frequencies from $n_i$ to $3n_i$ do not overlap and the cut at $2n_j$ meets only the block $j$.
+Now look at $S_{2n_j}f(0)$. The term with the number $j$ gives more than $\frac{\ln n_j}{j^2}$. This passes every bound if $\ln n_j$ grows faster than $j^2$. And let the blocks of frequencies from $n_i$ to $3n_i$ not overlap. Then the cut at $2n_j$ meets only the block $j$. Every other block is dropped, or it is kept as a whole and gives $0$ at the place $0$.
 :::
 
 Both wishes come true if the $n_j$ grow fast enough, for example with $n_j = 2^{j^3}$.
@@ -91,9 +91,9 @@ The function was made for this purpose. Perhaps one only has to avoid such stran
 
 The partial sum at $0$ is [an average with a weight](/read/dev.ana.fourier.pointwise.far-half-changed),
 
-$$\begin{aligned}S_Nf(0) &= \int_{-1/2}^{1/2}f(t)D_N(t)\,dt,\\D_N(t) &= \frac{\sin((2N + 1)\pi t)}{\sin\pi t} .\end{aligned}$$
+$$\begin{aligned}S_Nf(0) &= \int_{-1/2}^{1/2}f(t)D_N(t)\,dt,\\D_N(t) &= \frac{\sin((2N + 1)\pi t)}{\sin\pi t} ,\end{aligned}$$
 
-Let $|f| \le 1$. How large can this be? The best choice would be $f = 1$ where $D_N$ is positive and $f = -1$ where it is negative. This is not continuous, but one can make the jumps a little less steep, and one loses as little as one likes. So the largest possible value is
+where $D_N(0) = 2N + 1$. Let $|f| \le 1$. How large can this be? The best choice would be $f = 1$ where $D_N$ is positive and $f = -1$ where it is negative. This is not continuous, but one can make the jumps a little less steep, and one loses as little as one likes. So the least upper bound of $|S_Nf(0)|$ is
 
 $$L_N = \int_{-1/2}^{1/2}|D_N(t)|\,dt .$$
 
@@ -123,7 +123,7 @@ This putting together can be done once and for all. It does not depend on waves.
 Let $X$ be a [complete][^complete] normed space, and let $\mathcal T$ be a set of continuous linear maps from $X$ to normed spaces. If for every $x$ in $X$ the numbers $\|Tx\|$ with $T$ in $\mathcal T$ are bounded, then the norms $\|T\|$ with $T$ in $\mathcal T$ are bounded.
 :::
 
-[^complete]: A sequence whose members come arbitrarily close to each other has a limit in the space. [When is there nowhere to meet?](/read/dev.ana.near.nested.nowhere-to-meet) The continuous functions with the period $1$ and the norm $\max|f|$ are such a space.
+[^complete]: Let there be, for every $\varepsilon > 0$, a place in the sequence after which any two members have a distance less than $\varepsilon$. In a complete space every such sequence has a limit in the space. [When is there nowhere to meet?](/read/dev.ana.near.nested.nowhere-to-meet) The continuous functions with the period $1$ and the norm $\max|f|$ are such a space.
 
 :::write hump proof | A step for each map
 Suppose that the norms are not bounded. Choose maps $T_1, T_2, \dots$ with $\|T_n\| \ge 4^n$. Construct an $x$ for which the numbers $\|T_nx\|$ are not bounded.
@@ -139,14 +139,14 @@ $$\|T_nx\| \ge \Bigl(\frac23 - \frac12\Bigr)3^{-n}\|T_n\| \ge \frac16\Bigl(\frac
 
 Take for $X$ the continuous functions with the period $1$, and for $\mathcal T$ the maps $f \mapsto S_Nf(0)$. Their norms $L_N$ are not bounded. So there must be a continuous $f$ whose partial sums at $0$ are not bounded.
 
-Now we have two proofs. The first one shows the function and the numbers $N$. The second one shows none, but it says *why*: the weights have an unbounded absolute integral. It works in the same way for every other method to get back a function from its shares, and it needs only one number for each step. And it works at every other point as well as at $0$. So it was no accident.
+Now we have two proofs. The first one shows the function and the numbers $N$. The second one shows none, but it says *why*: the weights have an unbounded absolute integral. It works in the same way for every other method that gives the value at $0$ by an average with a continuous weight. If the absolute integrals of these weights are not bounded, the method fails for some continuous function. And it works at every other point as well as at $0$. So it was no accident.
 
 ::proofs two-proofs
 
 :::pause
 The averages $\sigma_Nf(0)$ use the weight $F_N \ge 0$ with the integral $1$. What is the norm of $f \mapsto \sigma_Nf(0)$? Which theorem fits to this?
 +++
-It is $\int|F_N| = \int F_N = 1$ for every $N$. The norms are bounded, and indeed [the averages come back for every continuous function](/read/dev.ana.fourier.unique.invisible-to-powers).
+It is $\int|F_N| = \int F_N = 1$ for every $N$. The norms are bounded, so from here no harm can come. This alone does not make the averages converge to $f(0)$, but indeed [the averages come back for every continuous function](/read/dev.ana.fourier.unique.invisible-to-powers).
 :::
 
 ::drills norms
@@ -192,7 +192,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A small sum can have large pieces. Whoever cuts something off must ask about the size of the piece.
 - To make one object with infinitely many bad properties, put finite ones together, each much later than the one before.
-- For averages with a weight only one number matters: the integral of the absolute value of the weight.
+- The norm of an average with a continuous weight is the integral of the absolute value of the weight. If these norms are not bounded, some continuous function has averages that are not bounded.
 - In a complete space, maps that are bounded at each vector are bounded together. So unbounded norms *prove* that a bad vector exists.
 - If a series is too wild, integrate it twice.
 :::

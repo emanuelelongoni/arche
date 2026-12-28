@@ -7,7 +7,8 @@ import { Say, W } from "./parts";
 
 const SIZES = [3, 10, 30, 400];
 const own = kept({ i: 1, N: 30 });
-const XS = Array.from({ length: 321 }, (_, i) => i / 320 - 0.5);
+/** Places of the round, and more of them near 0: there the waves of a large block make narrow peaks, with a distance of about 1/n. */
+const places = (n: number) => [...Array.from({ length: 321 }, (_, i) => i / 320 - 0.5), ...Array.from({ length: 161 }, (_, i) => (i - 80) / (8 * n))].filter((x) => Math.abs(x) <= 0.5).sort((x, y) => x - y);
 
 /** The block Q_n, and what a partial sum keeps of it. */
 export default function Cut() {
@@ -18,7 +19,7 @@ export default function Cut() {
   const X = (m: number) => +(20 + ((m - n + step) / (2 * n + 2 * step)) * 420).toFixed(1);
   const Y = (v: number) => +(236 - v * 31).toFixed(1);
   const bars = (from: number, to: number) => Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => from + k).map((m) => `M${X(m)} 70V${(70 - 56 * block(n, m)).toFixed(1)}`).join("");
-  const line = (M: number) => `M${XS.map((x) => `${(230 + x * 420).toFixed(1)} ${Y(cut(n, M, x))}`).join("L")}`;
+  const line = (M: number) => `M${places(n).map((x) => `${(230 + x * 420).toFixed(1)} ${Y(cut(n, M, x))}`).join("L")}`;
   return (
     <>
       <Choose names={SIZES.map((s) => `Q with n = ${s}`)} at={i} on={(k) => own.set({ i: k, N: 3 * SIZES[k] })} label="Size of the block" />

@@ -58,7 +58,7 @@ export default function Start() {
           )}
         </Say>
       </div>
-      <p className="lab">Light: before. Below, the shares of the first three waves as arrows. The longest one reaches the rim.</p>
+      <p className="lab">Light: before. Below, the shares of the first three waves as arrows. If there is an arrow, the longest one reaches the rim.</p>
     </>
   );
 }

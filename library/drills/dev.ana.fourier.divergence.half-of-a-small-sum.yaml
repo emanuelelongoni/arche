@@ -39,10 +39,9 @@ piles:
     answer: false
     explanation: The function $f_N$ enters the sum only with the factor $\frac1{N^2}$, and $\frac{\ln N}{N^2}$ tends to
       $0$. So its large partial sum contributes next to nothing. One must take only a few of the $f_N$, with $N$ growing
-      so fast that the factors do not spoil it. In fact one can choose each $f_M$ as a finite sum of waves with frequencies
-      up to $10M^3$. Then for $N > 10M^3$ its part at $0$ is only $\frac{f_M(0)}{M^2}$. The other parts are at most $\frac{3
-      + \ln N}{M^2}$, and since here $M$ is at least about $\sqrt[3]{N/10}$, their sum tends to $0$. So all partial sums
-      of the whole series at $0$ stay bounded.
+      so fast that the factors do not spoil it. And it is never so. The weighted
+      sum converges uniformly to a continuous function $g$, and for every continuous $g$ the numbers $\frac{S_Ng(0)}{\ln N}$ tend
+      to $0$. With the proposed bound they would be at least $\frac14 - \frac M{\ln N}$, and this tends to $\frac14$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/All.lean
@@ -52,8 +51,8 @@ piles:
   title: How large can it become?
   show: 3
   place: after the pause on the averages
-  note: '*Try the function that is worst for this map.* It has the size $1$ and the right sign or direction wherever the
-    map looks.'
+  note: '*Match the direction.* Take a function of the size $1$ that has the right sign or direction wherever the map looks. Where
+    this function would have to jump, come close to it with continuous ones.'
   items:
   - id: dev.ana.fourier.divergence.half-of-a-small-sum/three-norms
     marks: {purpose: find-a-norm, capability: apply, about: [ana.fourier.uniform-boundedness], needs: [], world: continuous

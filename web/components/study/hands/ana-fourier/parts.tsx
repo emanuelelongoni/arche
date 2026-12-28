@@ -12,7 +12,7 @@ const SPAN = W - 2 * L;
 /** The place of x between 0 and 1, and of a height, in a drawing whose middle line is at `mid`. */
 export const px = (x: number) => +(L + x * SPAN).toFixed(2);
 export const py = (y: number, mid = 130, one = 88) => +(mid - y * one).toFixed(2);
-export const GRID = Array.from({ length: 241 }, (_, i) => i / 240);
+const GRID = Array.from({ length: 241 }, (_, i) => i / 240);
 export const path = (f: (x: number) => number, mid?: number, one?: number) => `M${GRID.map((x) => `${px(x)} ${py(clamp(f(x), -9, 9), mid, one)}`).join("L")}`;
 /** The reader's function itself: straight lines between its heights. */
 export const drawn = (h: Heights, one?: number) => `M${h.map((v, j) => `${px(j / NODES)} ${py(v, 130, one)}`).join("L")}`;

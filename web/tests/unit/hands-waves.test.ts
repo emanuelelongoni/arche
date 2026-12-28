@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { above, area, around, crossings, distance, highest, least, line, LINES, back, moved, mul, inverse, polar, power, product, regions, ROUND, said, size, sub, turns, type Point } from "../../components/study/hands/ana-complex/loops.ts";
 import { block, cut, hits, measures, ways } from "../../components/study/hands/ana-fourier/more.ts";
-import { caught, fejer, meanSquare, saw, sawSum, sawTop, share, shares, sum, value } from "../../components/study/hands/ana-fourier/waves.ts";
+import { caught, fejer, highest as largest, meanSquare, saw, sawSum, sawTop, share, shares, sum, value } from "../../components/study/hands/ana-fourier/waves.ts";
 import { after, error, wound } from "../../components/study/hands/ana-transform/bells.ts";
 
 const near = (x: number, y: number, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} ${y}`);
@@ -115,6 +115,18 @@ test("curves, blocks, weights and running intervals", () => {
     assert.ok(hits((k) => 1 / k ** 2, x / 100, 600).found.length <= 2);
     assert.ok(hits((k) => 1 / k, x / 100, 600).found.length >= 6);
   }
+});
+
+test("the drawing of the best sum has room for every function", () => {
+  for (const N of [0, 1, 3, 8]) for (const t of [0.3, 1, 2]) {
+    const top = largest(N, t);
+    for (let i = 0; i < 40; i++) {
+      const h = Array.from({ length: 12 }, () => (i % 2 ? Math.sign(random() - 0.5) : 2 * random() - 1));
+      const c = shares([...h, h[0]], N);
+      for (let k = 0; k < 60; k++) assert.ok(Math.abs(sum(c, k / 60, (n) => (n === N ? t : 1))) <= top + 1e-9);
+    }
+  }
+  near(largest(0, 2), 2);
 });
 
 test("bells: each transform is the integral of the one before, and the sums at the whole numbers", () => {

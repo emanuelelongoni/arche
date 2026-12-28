@@ -740,7 +740,31 @@ theorem poset07 :
     (∃ H K : Subgroup (Multiplicative (ZMod 2 × ZMod 2)), Nat.card H = 2 ∧ Nat.card K = 2 ∧
       ¬ ∃ L : Subgroup (Multiplicative (ZMod 2 × ZMod 2)), (L : Set (Multiplicative (ZMod 2 × ZMod 2))) = (H : Set _) ∪ (K : Set _)) ∧
     -- line H is false
-    (∀ (G : Type u) [Group G] (H : Subgroup G), (1 : G) ∈ H) := by
+    (∀ (G : Type u) [Group G] (H : Subgroup G), (1 : G) ∈ H) ∧
+    -- a union of two subgroups is a subgroup only if one contains the other
+    (∀ (G : Type u) [Group G] (H K L : Subgroup G), (L : Set G) = (H : Set G) ∪ (K : Set G) →
+      H ≤ K ∨ K ≤ H) ∧
+    -- the supremum is the generated subgroup, and it is the union only in that case
+    (∀ (G : Type u) [Group G] (H K : Subgroup G),
+      IsLUB {H, K} (Subgroup.closure ((H : Set G) ∪ (K : Set G))) ∧
+      ((Subgroup.closure ((H : Set G) ∪ (K : Set G)) : Set G) = (H : Set G) ∪ (K : Set G) →
+        H ≤ K ∨ K ≤ H)) ∧
+    -- in V4, any two distinct subgroups of order 2
+    (∀ H K : Subgroup (Multiplicative (ZMod 2 × ZMod 2)), Nat.card H = 2 → Nat.card K = 2 → H ≠ K →
+      ¬ ∃ L : Subgroup (Multiplicative (ZMod 2 × ZMod 2)),
+        (L : Set (Multiplicative (ZMod 2 × ZMod 2))) = (H : Set _) ∪ (K : Set _)) ∧
+    -- lines B to F, in order, under the supposition of line A
+    (∀ (G : Type u) [Group G] (H K : Subgroup G), H ≠ ⊤ → K ≠ ⊤ →
+      (H : Set G) ∪ (K : Set G) = Set.univ →
+      -- B
+      (¬ H ≤ K ∧ ¬ K ≤ H) ∧
+      -- C, from B
+      ((¬ H ≤ K ∧ ¬ K ≤ H) → ∃ h ∈ H, ∃ k ∈ K, h ∉ K ∧ k ∉ H) ∧
+      -- D, E and F, for the elements chosen in C
+      (∀ h ∈ H, ∀ k ∈ K, h ∉ K → k ∉ H →
+        (h * k ∈ H ∨ h * k ∈ K) ∧
+        (h * k ∈ H → k = h⁻¹ * (h * k) ∧ k ∈ H ∧ False) ∧
+        (h * k ∈ K → h = (h * k) * k⁻¹ ∧ h ∈ K ∧ False))) := by
   have V : ∃ H K : Subgroup (Multiplicative (ZMod 2 × ZMod 2)), Nat.card H = 2 ∧ Nat.card K = 2 ∧
       ¬ ∃ L : Subgroup (Multiplicative (ZMod 2 × ZMod 2)), (L : Set (Multiplicative (ZMod 2 × ZMod 2))) = (H : Set _) ∪ (K : Set _) := by
     have hk : IsKleinFour (Multiplicative (ZMod 2 × ZMod 2)) := inferInstance
@@ -750,10 +774,38 @@ theorem poset07 :
     rcases union_subgroup H K L hL with h | h
     · exact hg.2 hH hK hne h
     · exact hg.2 hK hH (Ne.symm hne) h
-  refine ⟨fun G _ H K hH hK h => ?_, fun h => ?_, V, fun G _ H => one_mem H⟩
+  refine ⟨fun G _ H K hH hK h => ?_, fun h => ?_, V, fun G _ H => one_mem H,
+    fun G _ H K L h => union_subgroup H K L h, fun G _ H K => ⟨?_, fun h => union_subgroup H K _ h⟩,
+    fun H K hH hK hne ⟨L, hL⟩ => ?_, fun G _ H K hH hK hu => ?_⟩
   · exact (union_two H K h).elim hH hK
   · obtain ⟨H, K, -, -, hn⟩ := V
     exact hn (h _ H K)
+  · have e : Subgroup.closure ((H : Set G) ∪ (K : Set G)) = H ⊔ K :=
+      (Subgroup.sup_eq_closure H K).symm
+    rw [e]; exact isLUB_pair
+  · rcases union_subgroup H K L hL with h | h
+    · exact hne (Subgroup.eq_of_le_of_card_ge h (by omega))
+    · exact hne (Subgroup.eq_of_le_of_card_ge h (by omega)).symm
+  · have hHK : ¬ H ≤ K := by
+      intro hle
+      rw [Set.union_eq_right.2 (show (H : Set G) ⊆ K from hle)] at hu
+      exact hK (SetLike.coe_injective (hu.trans Subgroup.coe_top.symm))
+    have hKH : ¬ K ≤ H := by
+      intro hle
+      rw [Set.union_eq_left.2 (show (K : Set G) ⊆ H from hle)] at hu
+      exact hH (SetLike.coe_injective (hu.trans Subgroup.coe_top.symm))
+    refine ⟨⟨hHK, hKH⟩, fun ⟨h1, h2⟩ => ?_, fun a ha b hb haK hbH => ⟨?_, fun hab => ?_, fun hab => ?_⟩⟩
+    · obtain ⟨a, haH, haK⟩ := not_le_iff_exists_mem_notMem.1 h1
+      obtain ⟨b, hbK, hbH⟩ := not_le_iff_exists_mem_notMem.1 h2
+      exact ⟨a, haH, b, hbK, haK, hbH⟩
+    · have : a * b ∈ (H : Set G) ∪ K := hu ▸ Set.mem_univ _
+      exact this
+    · have e : b = a⁻¹ * (a * b) := (inv_mul_cancel_left a b).symm
+      have m : b ∈ H := e ▸ mul_mem (inv_mem ha) hab
+      exact ⟨e, m, hbH m⟩
+    · have e : a = a * b * b⁻¹ := (mul_inv_cancel_right a b).symm
+      have m : a ∈ K := e ▸ mul_mem hab (inv_mem hb)
+      exact ⟨e, m, haK m⟩
 
 /-! ### Exercise 8 -/
 

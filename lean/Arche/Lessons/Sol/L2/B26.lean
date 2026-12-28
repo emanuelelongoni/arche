@@ -161,8 +161,14 @@ theorem poset04 :
     (∀ (P : Type u) [PartialOrder P] (S : Set P),
       (∀ a : S, (a : P) ≤ a) ∧ (∀ a b : S, (a : P) ≤ b → (b : P) ≤ a → a = b) ∧
       (∀ a b c : S, (a : P) ≤ b → (b : P) ≤ c → (a : P) ≤ c)) ∧
-    (∀ (P : Type u) [PartialOrder P] [Finite P], (∃! m : P, IsMin m) → ∃ l : P, IsBot l) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    (∀ (P : Type u) [PartialOrder P] [Finite P], (∃! m : P, IsMin m) → ∃ l : P, IsBot l) ∧
+    -- the witness for (b): the subsets of a two-element set
+    (IsTop (Finset.univ : Finset (Fin 2)) ∧ ¬ ({0} : Finset (Fin 2)) ≤ {1} ∧
+      ¬ ({1} : Finset (Fin 2)) ≤ {0}) ∧
+    -- the witness for (c): the integers
+    ((∀ n : ℤ, n - 1 < n) ∧ ∀ m : ℤ, ¬ IsMin m) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ⟨fun s => Finset.subset_univ s, by decide, by decide⟩,
+    fun n => sub_one_lt n, fun m => not_isMin m⟩
   · intro P _ a ha b hb hne hab
     exact hne (le_antisymm hab (ha hab))
   · intro h
@@ -1072,9 +1078,21 @@ theorem iso15 :
     (¬ ∀ (G H : Type) [Group G] [Group H] (f : G →* H) (B B' : Subgroup H),
       (B ⊔ B').comap f = B.comap f ⊔ B'.comap f) ∧
     (∀ (G : Type u) (H : Type v) [Group G] [Group H] (f : G →* H), Function.Surjective f →
-      ∀ B B' : Subgroup H, (B ⊔ B').comap f = B.comap f ⊔ B'.comap f) := by
+      ∀ B B' : Subgroup H, (B ⊔ B').comap f = B.comap f ⊔ B'.comap f) ∧
+    -- the witnesses: `a, b` the generators of `V4`; the projection `V4 → V4/⟨ab⟩` for (c),
+    -- the inclusion `⟨ab⟩ → V4` for (d)
+    (let a : V4 := Multiplicative.ofAdd (1, 0)
+     let b : V4 := Multiplicative.ofAdd (0, 1)
+     let π := QuotientGroup.mk' (Subgroup.zpowers (a * b))
+     let i := (Subgroup.zpowers (a * b)).subtype
+     (Subgroup.zpowers a ⊓ Subgroup.zpowers b).map π ≠
+        (Subgroup.zpowers a).map π ⊓ (Subgroup.zpowers b).map π ∧
+     (Subgroup.zpowers a ⊔ Subgroup.zpowers b).comap i ≠
+        (Subgroup.zpowers a).comap i ⊔ (Subgroup.zpowers b).comap i) := by
   let a : V4 := Multiplicative.ofAdd (1, 0)
   let b : V4 := Multiplicative.ofAdd (0, 1)
+  let π := QuotientGroup.mk' (Subgroup.zpowers (a * b))
+  let i := (Subgroup.zpowers (a * b)).subtype
   have ha : orderOf a = 2 := orderOf_eq_prime (by decide) (by decide)
   have hb : orderOf b = 2 := orderOf_eq_prime (by decide) (by decide)
   have mem : ∀ (x : V4), x ^ 2 = 1 → ∀ y ∈ Subgroup.zpowers x, y = 1 ∨ y = x := by
@@ -1084,12 +1102,9 @@ theorem iso15 :
     rcases Int.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
     · left; rw [hk, ← two_mul, zpow_mul, hx2, one_zpow]
     · right; rw [hk, zpow_add, zpow_mul, hx2, one_zpow, one_mul, zpow_one]
-  refine ⟨fun G H _ _ f A A' => Subgroup.map_sup A A' f, fun G H _ _ f B B' => Subgroup.comap_inf B B' f,
-    ?_, ?_, fun G H _ _ f hf B B' => (Subgroup.comap_sup_eq f B B' hf).symm⟩
-  · intro h
-    let f : V4 →* Multiplicative (ZMod 2) :=
-      AddMonoidHom.toMultiplicative (AddMonoidHom.fst (ZMod 2) (ZMod 2) + AddMonoidHom.snd _ _)
-    have h1 := h V4 _ f (Subgroup.zpowers a) (Subgroup.zpowers b)
+  have wc : (Subgroup.zpowers a ⊓ Subgroup.zpowers b).map π ≠
+      (Subgroup.zpowers a).map π ⊓ (Subgroup.zpowers b).map π := by
+    intro h1
     have h2 : Subgroup.zpowers a ⊓ Subgroup.zpowers b = ⊥ := by
       rw [Subgroup.eq_bot_iff_forall]
       rintro y ⟨hya, hyb⟩
@@ -1099,14 +1114,21 @@ theorem iso15 :
       · exact h'
       exact absurd (h.symm.trans h') (by decide)
     rw [h2, Subgroup.map_bot] at h1
-    have h3 : f a ∈ (Subgroup.zpowers a).map f ⊓ (Subgroup.zpowers b).map f :=
-      ⟨⟨a, Subgroup.mem_zpowers a, rfl⟩, ⟨b, Subgroup.mem_zpowers b, by decide⟩⟩
+    have hab : π a = π b := by
+      refine QuotientGroup.eq.2 ?_
+      rw [show a⁻¹ * b = a * b by decide]
+      exact Subgroup.mem_zpowers _
+    have h3 : π a ∈ (Subgroup.zpowers a).map π ⊓ (Subgroup.zpowers b).map π :=
+      ⟨⟨a, Subgroup.mem_zpowers a, rfl⟩, ⟨b, Subgroup.mem_zpowers b, hab.symm⟩⟩
     rw [← h1, Subgroup.mem_bot] at h3
-    exact absurd h3 (by decide)
-  · intro h
+    have h4 : a ∈ Subgroup.zpowers (a * b) := (QuotientGroup.eq_one_iff a).1 h3
+    rcases mem (a * b) (by decide) a h4 with h | h
+    · exact absurd h (by decide)
+    · exact absurd h (by decide)
+  have wd : (Subgroup.zpowers a ⊔ Subgroup.zpowers b).comap i ≠
+      (Subgroup.zpowers a).comap i ⊔ (Subgroup.zpowers b).comap i := by
+    intro h1
     let c : V4 := a * b
-    let i := (Subgroup.zpowers c).subtype
-    have h1 := h (Subgroup.zpowers c) V4 i (Subgroup.zpowers a) (Subgroup.zpowers b)
     have triv : ∀ x : V4, x ^ 2 = 1 → x ≠ c → (Subgroup.zpowers x).comap i = ⊥ := by
       intro x hx hxc
       rw [Subgroup.eq_bot_iff_forall]
@@ -1123,6 +1145,10 @@ theorem iso15 :
       Subgroup.mul_mem_sup (Subgroup.mem_zpowers a) (Subgroup.mem_zpowers b)
     rw [h1, Subgroup.mem_bot] at h2
     exact absurd (congrArg Subtype.val h2) (show c ≠ 1 by decide)
+  exact ⟨fun G H _ _ f A A' => Subgroup.map_sup A A' f,
+    fun G H _ _ f B B' => Subgroup.comap_inf B B' f,
+    fun h => wc (h V4 _ π _ _), fun h => wd (h _ V4 i _ _),
+    fun G H _ _ f hf B B' => (Subgroup.comap_sup_eq f B B' hf).symm, wc, wd⟩
 
 /-! ## Order embeddings -/
 

@@ -90,6 +90,9 @@ theorem proper_subgroup_in_maximal :
     (∀ M : AddSubgroup QC, IsCoatom M → ¬ AddSubgroup.prod ⊥ ⊤ ≤ M) ∧
     (∀ L : AddSubgroup QC, AddSubgroup.prod ⊥ ⊤ ≤ L →
       ∃ A : AddSubgroup ℚ, L = A.prod ⊤) ∧
+    (∀ A B : AddSubgroup ℚ,
+      A.prod (⊤ : AddSubgroup (ZMod 2)) ≤ B.prod ⊤ ↔ A ≤ B) ∧
+    (∀ A : AddSubgroup ℚ, A.prod (⊤ : AddSubgroup (ZMod 2)) ≠ ⊤ ↔ A ≠ ⊤) ∧
     (∃ c : ℕ → AddSubgroup ℚ,
       (∀ n, c n = AddSubgroup.zmultiples (1 / (n.factorial : ℚ))) ∧ Monotone c ∧
       (∀ n, (c n).prod (⊤ : AddSubgroup (ZMod 2)) ≠ ⊤) ∧
@@ -100,7 +103,17 @@ theorem proper_subgroup_in_maximal :
     intro M hM h
     rw [(coatom_iff M).1 hM] at h
     exact not_C2_le h
-  refine ⟨coatom_iff, C2_ne_top, no, ?_, ⟨Zfac, fun _ => rfl, ?_, ?_, ?_⟩, ?_⟩
+  have le_iff : ∀ A B : AddSubgroup ℚ,
+      A.prod (⊤ : AddSubgroup (ZMod 2)) ≤ B.prod ⊤ ↔ A ≤ B := by
+    intro A B
+    refine ⟨fun h a ha => ?_, fun h x hx => ⟨h hx.1, hx.2⟩⟩
+    have : ((a, 0) : QC) ∈ B.prod (⊤ : AddSubgroup (ZMod 2)) := h ⟨ha, AddSubgroup.mem_top _⟩
+    exact this.1
+  have ne_iff : ∀ A : AddSubgroup ℚ, A.prod (⊤ : AddSubgroup (ZMod 2)) ≠ ⊤ ↔ A ≠ ⊤ := by
+    intro A
+    refine not_congr ⟨fun h => ?_, fun h => by rw [h, AddSubgroup.top_prod_top]⟩
+    rw [eq_top_iff, ← le_iff, AddSubgroup.top_prod_top, h]
+  refine ⟨coatom_iff, C2_ne_top, no, ?_, le_iff, ne_iff, ⟨Zfac, fun _ => rfl, ?_, ?_, ?_⟩, ?_⟩
   · intro L hL
     refine ⟨L.comap (AddMonoidHom.inl ℚ (ZMod 2)), ?_⟩
     ext ⟨a, c⟩
@@ -651,6 +664,40 @@ private lemma V_pair (g h : V4) (g1 : g ≠ 1) (h1 : h ≠ 1) (gh : g ≠ h) :
     · exact absurd c gh
   · exact top_V4 _ g h (Subgroup.mem_sup_left (mem_zpowers _)) (Subgroup.mem_sup_right (mem_zpowers _)) g1 h1 gh
 
+private lemma four_in_five :
+    let s : Set (WithTop (Bool × Bool)) :=
+      {WithTop.some (false, false), WithTop.some (true, false), WithTop.some (false, true), ⊤}
+    Nat.card (WithTop (Bool × Bool)) = 5 ∧ s.ncard = 4 ∧ InducedLattice s ∧ ¬ SupClosed s ∧
+      ∃ x ∈ s, ∃ y ∈ s, ∃ j ∈ s, x ≤ j ∧ y ≤ j ∧ (∀ u ∈ s, x ≤ u → y ≤ u → j ≤ u) ∧
+        x ⊔ y < j := by
+  intro s
+  let t : Finset (WithTop (Bool × Bool)) :=
+    {WithTop.some (false, false), WithTop.some (true, false), WithTop.some (false, true), ⊤}
+  have es : s = (t : Set _) := by simp [s, t]
+  rw [es]
+  let _ : DecidableRel (α := WithTop (Bool × Bool)) (· ≤ ·) := fun a b =>
+    match a, b with
+    | _, none => isTrue le_top
+    | none, some y => isFalse (WithTop.not_top_le_coe y)
+    | some x, some y => decidable_of_iff (x ≤ y) WithTop.coe_le_coe.symm
+  have a : (WithTop.some (true, false) : WithTop (Bool × Bool)) ∈ t := by decide
+  have b : (WithTop.some (false, true) : WithTop (Bool × Bool)) ∈ t := by decide
+  refine ⟨?_, ?_, ?_, ?_, _, a, _, b, ⊤, by decide, le_top, le_top, by decide, ?_⟩
+  · have : Nat.card (WithTop (Bool × Bool)) = Nat.card (Option (Bool × Bool)) := rfl
+    rw [this, Nat.card_eq_fintype_card]; decide
+  · rw [Set.ncard_coe_finset]; decide
+  · have : ∀ x ∈ t, ∀ y ∈ t,
+        (∃ j ∈ t, x ≤ j ∧ y ≤ j ∧ ∀ u ∈ t, x ≤ u → y ≤ u → j ≤ u) ∧
+        (∃ m ∈ t, m ≤ x ∧ m ≤ y ∧ ∀ u ∈ t, u ≤ x → u ≤ y → u ≤ m) := by decide
+    exact this
+  · intro h
+    have c := h (Finset.mem_coe.2 a) (Finset.mem_coe.2 b)
+    rw [Finset.mem_coe] at c
+    revert c
+    decide
+  · rw [← WithTop.coe_sup]
+    exact WithTop.coe_lt_top _
+
 /-- grp.order.false-sublattice-is-subposet-lattice.witness -/
 theorem sublattice_is_subposet_lattice :
     (let Q : Set (Set V4) := Set.range ((↑) : Subgroup V4 → Set V4)
@@ -670,32 +717,20 @@ theorem sublattice_is_subposet_lattice :
      Nat.lcm 2 3 = 6 ∧ 6 ∈ Nat.divisors 12 ∧ 6 ∉ P) ∧
     (∀ (L : Type*) [Lattice L] (Q : Set L), InducedLattice Q →
       ¬ (SupClosed Q ∧ InfClosed Q) → ∃ f : Fin 5 → L, Function.Injective f) ∧
-    (∃ Q : Set (WithTop (Bool × Bool)), Nat.card (WithTop (Bool × Bool)) = 5 ∧
-      InducedLattice Q ∧ ¬ SupClosed Q) ∧
+    (let s : Set (WithTop (Bool × Bool)) :=
+       {WithTop.some (false, false), WithTop.some (true, false), WithTop.some (false, true), ⊤}
+     Nat.card (WithTop (Bool × Bool)) = 5 ∧ s.ncard = 4 ∧
+       InducedLattice s ∧ ¬ SupClosed s) ∧
+    (∃ (L : Type) (_ : Lattice L) (Q : Set L), InducedLattice Q ∧
+      ∃ x ∈ Q, ∃ y ∈ Q, ∃ j ∈ Q, x ≤ j ∧ y ≤ j ∧ (∀ u ∈ Q, x ≤ u → y ≤ u → j ≤ u) ∧
+        x ⊔ y < j) ∧
+    (∃ (L : Type) (_ : Lattice L) (Q : Set L), InducedLattice Q ∧
+      ∃ x ∈ Q, ∃ y ∈ Q, ∃ m ∈ Q, m ≤ x ∧ m ≤ y ∧ (∀ u ∈ Q, u ≤ x → u ≤ y → u ≤ m) ∧
+        m < x ⊓ y) ∧
     ¬ (∀ (L : Type) [Lattice L] (Q : Set L), InducedLattice Q → SupClosed Q ∧ InfClosed Q) := by
+  obtain ⟨c5, c4, ind4, ns4, joinlt⟩ := four_in_five
   have ex : ∃ Q : Set (WithTop (Bool × Bool)), Nat.card (WithTop (Bool × Bool)) = 5 ∧
-      InducedLattice Q ∧ ¬ SupClosed Q := by
-    let s : Finset (WithTop (Bool × Bool)) :=
-      {WithTop.some (false, false), WithTop.some (true, false), WithTop.some (false, true), ⊤}
-    let _ : DecidableRel (α := WithTop (Bool × Bool)) (· ≤ ·) := fun a b =>
-      match a, b with
-      | _, none => isTrue le_top
-      | none, some y => isFalse (WithTop.not_top_le_coe y)
-      | some x, some y => decidable_of_iff (x ≤ y) WithTop.coe_le_coe.symm
-    refine ⟨(s : Set _), ?_, ?_, ?_⟩
-    · have : Nat.card (WithTop (Bool × Bool)) = Nat.card (Option (Bool × Bool)) := rfl
-      rw [this, Nat.card_eq_fintype_card]; decide
-    · have : ∀ x ∈ s, ∀ y ∈ s,
-          (∃ j ∈ s, x ≤ j ∧ y ≤ j ∧ ∀ u ∈ s, x ≤ u → y ≤ u → j ≤ u) ∧
-          (∃ m ∈ s, m ≤ x ∧ m ≤ y ∧ ∀ u ∈ s, u ≤ x → u ≤ y → u ≤ m) := by decide
-      exact this
-    · intro h
-      have a : (WithTop.some (true, false) : WithTop (Bool × Bool)) ∈ s := by decide
-      have b : (WithTop.some (false, true) : WithTop (Bool × Bool)) ∈ s := by decide
-      have c := h (Finset.mem_coe.2 a) (Finset.mem_coe.2 b)
-      rw [Finset.mem_coe] at c
-      revert c
-      decide
+      InducedLattice Q ∧ ¬ SupClosed Q := ⟨_, c5, ind4, ns4⟩
   have v1 : va ≠ 1 := by decide
   have v2 : vb ≠ 1 := by decide
   have v3 : va * vb ≠ 1 := by decide
@@ -756,9 +791,21 @@ theorem sublattice_is_subposet_lattice :
   have nsup : ¬ SupClosed (Set.range ((↑) : Subgroup V4 → Set V4)) :=
     fun h => notin (h ⟨_, rfl⟩ ⟨_, rfl⟩)
   refine ⟨⟨five_subgroups, nd, pAB.1, pAC.1, pBC.1, pAB.2, pAC.2, pBC.2, ind, union, notin, nsup⟩,
-    ?_, fun L _ Q => five Q, ex, fun h => ?_⟩
+    ?_, fun L _ Q => five Q, ⟨c5, c4, ind4, ns4⟩, ⟨_, inferInstance, _, ind4, joinlt⟩, ?_,
+    fun h => ?_⟩
   · intro P
     exact ⟨by decide, by decide, by decide, by decide, by decide⟩
+  · -- the same example upside down: the meet in `Q` is strictly below the meet in `L`
+    obtain ⟨x, hx, y, hy, j, hj, xj, yj, least, lt⟩ := joinlt
+    refine ⟨(WithTop (Bool × Bool))ᵒᵈ, inferInstance, OrderDual.ofDual ⁻¹'
+      ({WithTop.some (false, false), WithTop.some (true, false), WithTop.some (false, true), ⊤} :
+        Set (WithTop (Bool × Bool))), ?_,
+      OrderDual.toDual x, hx, OrderDual.toDual y, hy, OrderDual.toDual j, hj, xj, yj,
+      fun u hu a b => least _ hu a b, lt⟩
+    intro a ha b hb
+    obtain ⟨⟨p, pQ, p1, p2, p3⟩, ⟨q, qQ, q1, q2, q3⟩⟩ := ind4 _ ha _ hb
+    exact ⟨⟨OrderDual.toDual q, qQ, q1, q2, fun u hu c d => q3 _ hu c d⟩,
+      ⟨OrderDual.toDual p, pQ, p1, p2, fun u hu c d => p3 _ hu c d⟩⟩
   · obtain ⟨Q, -, hQ, ns⟩ := ex
     exact ns (h _ Q hQ).1
 

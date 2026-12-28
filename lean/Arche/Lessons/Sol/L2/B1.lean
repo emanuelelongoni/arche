@@ -817,7 +817,13 @@ theorem sol20 :
         (H = ⊤ → H.map π = ⊤)) ∧
       (∀ T : Subgroup (D4 ⧸ Z), Z ≤ T.comap π ∧ (T.comap π).map π = T) ∧
       (∀ H : Subgroup D4, Z ≤ H → (H.map π).comap π = H ∧
-        Nat.card H = 2 * Nat.card (H.map π)) := by
+        Nat.card H = 2 * Nat.card (H.map π)) ∧
+      (∀ S ∈ [({.r 0, .r 2} : Finset D4), {.r 0, .r 1, .r 2, .r 3}, {.r 0, .r 2, .sr 0, .sr 2},
+          {.r 0, .r 2, .sr 3, .sr 1}, Finset.univ], ∃ H : Subgroup D4, (H : Set D4) = S) ∧
+      (∀ S : Set (D4 ⧸ Z), (∃ T : Subgroup (D4 ⧸ Z), (T : Set (D4 ⧸ Z)) = S) ↔
+        S = {1} ∨ S = {1, π (.r 1)} ∨ S = {1, π (.sr 0)} ∨ S = {1, π (.r 1 * .sr 0)} ∨
+        S = Set.univ) ∧
+      Nat.card {H : Subgroup D4 // Z ≤ H} = 5 ∧ Nat.card (Subgroup (D4 ⧸ Z)) = 5 := by
   obtain ⟨Z, hZ⟩ := realised dZ (d4_real dZ (by unfold dAll D4; decide +kernel))
   have hZ' : (Z : Set D4) = {.r 0, .r 2} := by rw [hZ]; simp [dZ]
   have normal : Z.Normal := (d4_normal_iff Z).mpr ⟨dZ, by unfold dNormal D4; decide +kernel, hZ⟩
@@ -860,7 +866,99 @@ theorem sol20 :
     intro T
     have := Subgroup.ker_le_comap π T
     rwa [QuotientGroup.ker_mk'] at this
-  refine ⟨⟨cq, ?_, ?_⟩, ?_, ?_, fun T => ⟨zle T, mapcomap T⟩, fun H h => ⟨comapmap H h, ?_⟩⟩
+  have ex : ∀ S ∈ [dZ, dR, dA, dB, dTop], ∃ H : Subgroup D4, (H : Set D4) = S := by
+    intro S hS
+    have sub : ∀ S ∈ [dZ, dR, dA, dB, dTop], S ∈ dAll := by
+      unfold dZ D4; decide +kernel
+    exact realised S (d4_real S (sub S hS))
+  have five : ∀ H : Subgroup D4, Z ≤ H ↔ ∃ S ∈ [dZ, dR, dA, dB, dTop], (H : Set D4) = S := by
+    intro H
+    have key : ∀ S ∈ dAll, ((∀ x ∈ dZ, x ∈ S) ↔ S ∈ [dZ, dR, dA, dB, dTop]) := by
+      unfold dZ D4; decide +kernel
+    rw [leiff]
+    constructor
+    · intro h
+      obtain ⟨S, hS, e⟩ := listed dAll d4_all H
+      exact ⟨S, (key S hS).mp (fun x hx => by have := h x hx; rwa [e] at this), e⟩
+    · rintro ⟨S, hS, e⟩ x hx
+      have sub : ∀ S ∈ [dZ, dR, dA, dB, dTop], ∀ x ∈ dZ, x ∈ S := by
+        unfold dZ D4; decide +kernel
+      rw [e]
+      exact sub S hS x hx
+  have img : ∀ H : Subgroup D4, ((H : Set D4) = dZ → (H.map π : Set (D4 ⧸ Z)) = {1}) ∧
+      ((H : Set D4) = dR → (H.map π : Set (D4 ⧸ Z)) = {1, π (.r 1)}) ∧
+      ((H : Set D4) = dA → (H.map π : Set (D4 ⧸ Z)) = {1, π (.sr 0)}) ∧
+      ((H : Set D4) = dB → (H.map π : Set (D4 ⧸ Z)) = {1, π (.r 1 * .sr 0)}) ∧
+      ((H : Set D4) = dTop → (H.map π : Set (D4 ⧸ Z)) = Set.univ) := by
+    intro H
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · intro e
+      rw [Subgroup.coe_map, e]
+      simp only [dZ, Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+        Set.image_singleton, m0, m2, Set.insert_eq_of_mem, Set.mem_singleton_iff]
+    · intro e
+      rw [Subgroup.coe_map, e]
+      simp only [dR, Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+        Set.image_singleton, m0, m2, m3]
+      ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    · intro e
+      rw [Subgroup.coe_map, e]
+      simp only [dA, Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+        Set.image_singleton, m0, m2, s2]
+      ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    · intro e
+      rw [Subgroup.coe_map, e, rs]
+      simp only [dB, Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+        Set.image_singleton, m0, m2, s1]
+      ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    · intro e
+      rw [Subgroup.coe_map, e, dTop, Finset.coe_univ, Set.image_univ, surj.range_eq]
+  have quot : ∀ S : Set (D4 ⧸ Z), (∃ T : Subgroup (D4 ⧸ Z), (T : Set (D4 ⧸ Z)) = S) ↔
+      S = {1} ∨ S = {1, π (.r 1)} ∨ S = {1, π (.sr 0)} ∨ S = {1, π (.r 1 * .sr 0)} ∨
+      S = Set.univ := by
+    intro S
+    constructor
+    · rintro ⟨T, rfl⟩
+      obtain ⟨U, hU, e⟩ := (five _).mp (zle T)
+      rw [← mapcomap T]
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hU
+      rcases hU with rfl | rfl | rfl | rfl | rfl
+      · exact Or.inl ((img _).1 e)
+      · exact Or.inr (Or.inl ((img _).2.1 e))
+      · exact Or.inr (Or.inr (Or.inl ((img _).2.2.1 e)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl ((img _).2.2.2.1 e))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr ((img _).2.2.2.2 e))))
+    · rintro (rfl | rfl | rfl | rfl | rfl)
+      · obtain ⟨H, e⟩ := ex dZ (by simp)
+        exact ⟨_, (img H).1 e⟩
+      · obtain ⟨H, e⟩ := ex dR (by simp)
+        exact ⟨_, (img H).2.1 e⟩
+      · obtain ⟨H, e⟩ := ex dA (by simp)
+        exact ⟨_, (img H).2.2.1 e⟩
+      · obtain ⟨H, e⟩ := ex dB (by simp)
+        exact ⟨_, (img H).2.2.2.1 e⟩
+      · obtain ⟨H, e⟩ := ex dTop (by simp)
+        exact ⟨_, (img H).2.2.2.2 e⟩
+  have count : Nat.card {H : Subgroup D4 // Z ≤ H} = 5 := by
+    have e : (fun H : Subgroup D4 => (H : Set D4)) '' {H | Z ≤ H} =
+        (fun S : Finset D4 => (S : Set D4)) ''
+          (([dZ, dR, dA, dB, dTop].toFinset : Finset (Finset D4)) : Set (Finset D4)) := by
+      ext X
+      constructor
+      · rintro ⟨H, h, rfl⟩
+        obtain ⟨S, hS, e⟩ := (five H).mp h
+        exact ⟨S, List.mem_toFinset.mpr hS, e.symm⟩
+      · rintro ⟨S, hS, rfl⟩
+        obtain ⟨H, e⟩ := ex S (List.mem_toFinset.mp hS)
+        exact ⟨H, (five H).mpr ⟨S, List.mem_toFinset.mp hS, e⟩, e⟩
+    change Nat.card ({H : Subgroup D4 | Z ≤ H} : Set (Subgroup D4)) = 5
+    rw [Nat.card_coe_set_eq, ← Set.ncard_image_of_injective _ SetLike.coe_injective, e,
+      Set.ncard_image_of_injective _ Finset.coe_injective, Set.ncard_coe_finset]
+    unfold dZ D4; decide +kernel
+  have count' : Nat.card (Subgroup (D4 ⧸ Z)) = 5 :=
+    (Nat.card_congr (QuotientGroup.comapMk'OrderIso Z).toEquiv).trans count
+  refine ⟨⟨cq, ?_, ?_⟩, ?_, ?_, fun T => ⟨zle T, mapcomap T⟩, fun H h => ⟨comapmap H h, ?_⟩,
+    ex, quot, count, count'⟩
   · intro x
     obtain ⟨y, rfl⟩ := surj x
     have key : ∀ y : D4, y ^ 2 ∈ dZ := by unfold dZ D4; decide +kernel

@@ -1309,6 +1309,13 @@ theorem flaw_is_step_three :
     -- and fails for the map F of an infinite poset, where the conclusion is false
     (∃ (P : Type) (_ : PartialOrder P) (f : P → P), Function.Bijective f ∧ Monotone f ∧
       (∃ q : P × P, q.1 ≤ q.2 ∧ ∀ q' : P × P, q'.1 ≤ q'.2 → (f q'.1, f q'.2) ≠ q) ∧
+      ¬ ∀ x y, f x ≤ f y → x ≤ y) ∧
+    -- the named counterexample: `ℤ`, with `m ≤ n` iff `m = n` or `0 ≤ m ≤ n`, and `n ↦ n + 1`
+    ((∀ a b : Z, a ≤ b ↔ a = b ∨ (0 ≤ a.val ∧ a.val ≤ b.val)) ∧
+      Function.Surjective Z.val ∧ Function.Injective Z.val ∧
+      let f : Z → Z := fun a => ⟨a.val + 1⟩
+      Function.Bijective f ∧ Monotone f ∧ (⟨0⟩ : Z) ≤ ⟨1⟩ ∧
+      (∀ q' : Z × Z, q'.1 ≤ q'.2 → (f q'.1, f q'.2) ≠ (⟨0⟩, ⟨1⟩)) ∧
       ¬ ∀ x y, f x ≤ f y → x ≤ y) := by
   have step5 : ∀ (P : Type u) [PartialOrder P] (f : P → P), Function.Injective f →
       ∀ x y x' y' : P, x' ≤ y' → (f x', f y') = (f x, f y) → x ≤ y := by
@@ -1316,25 +1323,11 @@ theorem flaw_is_step_three :
     obtain ⟨e1, e2⟩ := Prod.mk.inj e
     rw [hf e1, hf e2] at h
     exact h
-  refine ⟨?_, ?_, ⟨fun a b h => Nat.succ.inj h, fun h => ?_⟩, ?_⟩
-  · intro P _ f hf hm R G
-    refine ⟨fun q h => hm h, fun a _ b _ h => ?_, fun x y h => h,
-      fun x y x' y' h e => step5 P f hf.1 x y x' y' h e⟩
-    obtain ⟨e1, e2⟩ := Prod.mk.inj h
-    exact Prod.ext (hf.1 e1) (hf.1 e2)
-  · intro P _ _ f hf hm R
-    have maps : Set.MapsTo (fun q : P × P => (f q.1, f q.2)) R R := fun q h => hm h
-    have inj : Set.InjOn (fun q : P × P => (f q.1, f q.2)) R := by
-      intro a _ b _ h
-      obtain ⟨e1, e2⟩ := Prod.mk.inj h
-      exact Prod.ext (hf.1 e1) (hf.1 e2)
-    have surj := ((Set.toFinite R).injOn_iff_bijOn_of_mapsTo maps).mp inj
-    refine ⟨surj.surjOn, fun x y h => ?_⟩
-    obtain ⟨⟨x', y'⟩, hq, e⟩ := surj.surjOn (show (f x, f y) ∈ R from h)
-    exact step5 P f hf.1 x y x' y' hq e
-  · obtain ⟨n, hn⟩ := h 0
-    exact Nat.succ_ne_zero n hn
-  · let f : Z → Z := fun a => ⟨a.val + 1⟩
+  have key : let f : Z → Z := fun a => ⟨a.val + 1⟩
+      Function.Bijective f ∧ Monotone f ∧ (⟨0⟩ : Z) ≤ ⟨1⟩ ∧
+      (∀ q' : Z × Z, q'.1 ≤ q'.2 → (f q'.1, f q'.2) ≠ (⟨0⟩, ⟨1⟩)) ∧
+      ¬ ∀ x y, f x ≤ f y → x ≤ y := by
+    intro f
     have bij : Function.Bijective f := by
       constructor
       · intro a b h
@@ -1355,12 +1348,32 @@ theorem flaw_is_step_three :
       rintro (h | h)
       · exact absurd (congrArg Z.val h) (by decide)
       · exact absurd h.1 (by decide)
-    refine ⟨Z, inferInstance, f, bij, mono, ⟨(⟨0⟩, ⟨1⟩), h01, fun q hq e => ?_⟩,
-      fun h => nle (h ⟨-1⟩ ⟨0⟩ h01)⟩
+    refine ⟨bij, mono, h01, fun q hq e => ?_, fun h => nle (h ⟨-1⟩ ⟨0⟩ h01)⟩
     obtain ⟨e1, e2⟩ := Prod.mk.inj e
     have a1 : q.1 = ⟨-1⟩ := bij.1 (e1.trans rfl)
     have a2 : q.2 = ⟨0⟩ := bij.1 (e2.trans rfl)
     rw [a1, a2] at hq
     exact nle hq
+  refine ⟨?_, ?_, ⟨fun a b h => Nat.succ.inj h, fun h => ?_⟩, ?_,
+    ⟨fun _ _ => Iff.rfl, fun n => ⟨⟨n⟩, rfl⟩, fun a b h => by cases a; cases b; cases h; rfl, key⟩⟩
+  · intro P _ f hf hm R G
+    refine ⟨fun q h => hm h, fun a _ b _ h => ?_, fun x y h => h,
+      fun x y x' y' h e => step5 P f hf.1 x y x' y' h e⟩
+    obtain ⟨e1, e2⟩ := Prod.mk.inj h
+    exact Prod.ext (hf.1 e1) (hf.1 e2)
+  · intro P _ _ f hf hm R
+    have maps : Set.MapsTo (fun q : P × P => (f q.1, f q.2)) R R := fun q h => hm h
+    have inj : Set.InjOn (fun q : P × P => (f q.1, f q.2)) R := by
+      intro a _ b _ h
+      obtain ⟨e1, e2⟩ := Prod.mk.inj h
+      exact Prod.ext (hf.1 e1) (hf.1 e2)
+    have surj := ((Set.toFinite R).injOn_iff_bijOn_of_mapsTo maps).mp inj
+    refine ⟨surj.surjOn, fun x y h => ?_⟩
+    obtain ⟨⟨x', y'⟩, hq, e⟩ := surj.surjOn (show (f x, f y) ∈ R from h)
+    exact step5 P f hf.1 x y x' y' hq e
+  · obtain ⟨n, hn⟩ := h 0
+    exact Nat.succ_ne_zero n hn
+  · obtain ⟨bij, mono, h01, miss, nref⟩ := key
+    exact ⟨Z, inferInstance, _, bij, mono, ⟨(⟨0⟩, ⟨1⟩), h01, miss⟩, nref⟩
 
 end Arche.Lessons.Sol.L2.B24

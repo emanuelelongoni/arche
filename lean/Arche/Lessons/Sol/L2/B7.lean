@@ -598,7 +598,15 @@ theorem normal_l_not_enough :
       ((H : Set G) * (K : Set G) = (K : Set G) * (H : Set G) ∨ H.Normal ∨ K.Normal) →
       (H ⊔ K) ⊓ L = H ⊔ (K ⊓ L)) ∧
     ¬ (∀ (G : Type) [Group G] (H K L : Subgroup G), H ≤ L → L.Normal →
-      (H ⊔ K) ⊓ L = H ⊔ (K ⊓ L)) := by
+      (H ⊔ K) ⊓ L = H ⊔ (K ⊓ L)) ∧
+    (∀ (G : Type) [Group G] (H K : Subgroup G), H.Normal ∨ K.Normal →
+      (H : Set G) * (K : Set G) = (K : Set G) * (H : Set G)) := by
+  have perm : ∀ (G : Type) [Group G] (H K : Subgroup G), H.Normal ∨ K.Normal →
+      (H : Set G) * (K : Set G) = (K : Set G) * (H : Set G) := by
+    intro G _ H K h
+    rcases h with h | h
+    · rw [← Subgroup.normal_mul H K, ← Subgroup.mul_normal K H, sup_comm]
+    · rw [← Subgroup.mul_normal H K, ← Subgroup.normal_mul K H, sup_comm]
   have top : Hs ⊔ Krs = ⊤ := by
     rw [eq_top_iff]
     intro x _
@@ -635,13 +643,12 @@ theorem normal_l_not_enough :
     rw [h, mem_Hs] at this
     exact absurd this (by decide)
   refine ⟨⟨Hs_le_K1, K1_index, K1_normal, top, bot, l, rr, ne⟩, ?_,
-    fun h => ne (h D4 Hs Krs K1 Hs_le_K1 K1_normal)⟩
+    fun h => ne (h D4 Hs Krs K1 Hs_le_K1 K1_normal), perm⟩
   intro G _ H K L hHL h
   apply modular_of_permute H K L hHL
-  rcases h with h | h | h
+  rcases h with h | h
   · exact h
-  · rw [← Subgroup.normal_mul H K, ← Subgroup.mul_normal K H, sup_comm]
-  · rw [← Subgroup.mul_normal H K, ← Subgroup.normal_mul K H, sup_comm]
+  · exact perm G H K h
 
 /-! ### A subgroup of index 3 with no normal subgroup of index 3 inside -/
 

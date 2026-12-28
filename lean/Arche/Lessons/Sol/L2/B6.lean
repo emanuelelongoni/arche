@@ -397,6 +397,9 @@ theorem avoiding_not_unique :
     Maximal (fun H => va * vb ∉ H) (Subgroup.zpowers vb) ∧
     Subgroup.zpowers va ≠ Subgroup.zpowers vb ∧
     va * vb ∈ Subgroup.closure ((Subgroup.zpowers va : Set V4) ∪ Subgroup.zpowers vb) ∧
+    Subgroup.closure ((Subgroup.zpowers va : Set V4) ∪ Subgroup.zpowers vb) = ⊤ ∧
+    (⊥ < Subgroup.zpowers (Multiplicative.ofAdd (2 : ZMod 4)) ∧
+      Subgroup.zpowers (Multiplicative.ofAdd (2 : ZMod 4)) < ⊤) ∧
     (∀ (G : Type*) [Group G] [Finite G], Nat.card G ≤ 4 → ∀ (x : G) (M N : Subgroup G),
       Maximal (fun H => x ∉ H) M → Maximal (fun H => x ∉ H) N → M ≠ N →
       Nat.card G = 4 ∧ Nonempty (G ≃* V4)) ∧
@@ -424,7 +427,7 @@ theorem avoiding_not_unique :
     have : va ∈ Subgroup.zpowers vb := h ▸ Subgroup.mem_zpowers va
     rw [mem_V] at this; revert this; decide
   refine ⟨?_, fun K => v4_above (by decide), fun K => v4_above (by decide), maxz _ (Or.inl rfl),
-    maxz _ (Or.inr rfl), ne, ?_, ?_, c4_subgroups, ?_, int_maximal, ?_, ?_⟩
+    maxz _ (Or.inr rfl), ne, ?_, ?_, ?_, ?_, c4_subgroups, ?_, int_maximal, ?_, ?_⟩
   · intro H
     constructor
     · intro h
@@ -440,6 +443,15 @@ theorem avoiding_not_unique :
       · exact nz _ (Or.inr rfl)
   · exact mul_mem (Subgroup.subset_closure (Or.inl (Subgroup.mem_zpowers va)))
       (Subgroup.subset_closure (Or.inr (Subgroup.mem_zpowers vb)))
+  · exact v4_two (Or.inl ⟨Subgroup.subset_closure (Or.inl (Subgroup.mem_zpowers va)),
+      Subgroup.subset_closure (Or.inr (Subgroup.mem_zpowers vb))⟩)
+  · constructor
+    · rw [bot_lt_iff_ne_bot, Ne, Subgroup.zpowers_eq_bot]; decide
+    · rw [lt_top_iff_ne_top]
+      intro h
+      have := h ▸ Subgroup.mem_top (Multiplicative.ofAdd (1 : ZMod 4))
+      rw [mem_zpowers_two (by decide)] at this
+      revert this; decide
   · intro G _ _ hG x M N hM hN hne
     have := klein_of_two_maximal hG _ M N hM hN hne
     have : IsKleinFour V4 := ⟨by rw [Nat.card_eq_fintype_card]; rfl, by

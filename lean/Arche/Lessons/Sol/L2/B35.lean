@@ -297,9 +297,20 @@ theorem wdm18 :
     (¬ ∃ f : ZMod 4 → ZMod 4 → ZMod 4, ∀ x y : ℕ, f x y = ((max x y : ℕ) : ZMod 4)) ∧
     (¬ ∃ f : ZMod 4 → ZMod 4 → ZMod 4, ∀ x y : ℕ, f x y = ((Nat.gcd x y : ℕ) : ZMod 4)) ∧
     (∀ y : ℕ, ∃ f : ZMod 4 → ZMod 4, ∀ x : ℕ, f x = ((x ^ y : ℕ) : ZMod 4)) ∧
-    (¬ ∃ f : ZMod 4 → ZMod 4 → ZMod 4, ∀ x y : ℕ, f x y = ((x ^ y : ℕ) : ZMod 4)) := by
+    (¬ ∃ f : ZMod 4 → ZMod 4 → ZMod 4, ∀ x y : ℕ, f x y = ((x ^ y : ℕ) : ZMod 4)) ∧
+    (((0 : ℕ) : ZMod 4) = ((4 : ℕ) : ZMod 4) ∧ max 0 1 = 1 ∧ max 4 1 = 4 ∧
+      ((max 4 1 : ℕ) : ZMod 4) = 0 ∧ ((max 0 1 : ℕ) : ZMod 4) ≠ ((max 4 1 : ℕ) : ZMod 4)) ∧
+    (((2 : ℕ) : ZMod 4) = ((6 : ℕ) : ZMod 4) ∧ Nat.gcd 3 2 = 1 ∧ Nat.gcd 3 6 = 3 ∧
+      ((Nat.gcd 3 2 : ℕ) : ZMod 4) ≠ ((Nat.gcd 3 6 : ℕ) : ZMod 4)) ∧
+    (2 ^ 0 = 1 ∧ 2 ^ 4 = 16 ∧ ((16 : ℕ) : ZMod 4) = 0 ∧
+      ((2 ^ 0 : ℕ) : ZMod 4) ≠ ((2 ^ 4 : ℕ) : ZMod 4)) ∧
+    ((∀ x x' y : ℕ, (x : ZMod 4) = (x' : ZMod 4) →
+        ((x ^ y : ℕ) : ZMod 4) = ((x' ^ y : ℕ) : ZMod 4)) ∧
+      ¬ ∀ x y y' : ℕ, (y : ZMod 4) = (y' : ZMod 4) →
+        ((x ^ y : ℕ) : ZMod 4) = ((x ^ y' : ℕ) : ZMod 4)) := by
   refine ⟨⟨fun a b => a * b, fun x y => by simp⟩, ?_, ?_,
-    fun y => ⟨fun a => a ^ y, fun x => by simp⟩, ?_⟩
+    fun y => ⟨fun a => a ^ y, fun x => by simp⟩, ?_,
+    by decide, by decide, by decide, fun x x' y h => by simp [h], fun h => ?_⟩
   · rintro ⟨f, hf⟩
     have h0 := hf 0 1
     have h4 := hf 4 1
@@ -315,6 +326,7 @@ theorem wdm18 :
     have h4 := hf 2 4
     rw [show ((4 : ℕ) : ZMod 4) = ((0 : ℕ) : ZMod 4) by decide, h0] at h4
     exact absurd h4 (by decide)
+  · exact absurd (h 2 0 4 (by decide)) (by decide)
 
 /-! ### Congruences on the natural numbers -/
 

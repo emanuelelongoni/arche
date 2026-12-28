@@ -961,12 +961,11 @@ def mids (k : ℕ) : List (Fin (k+1) × Fin (k+1)) :=
   ((List.finRange (k+1)).product (List.finRange (k+1))).filter
     fun p => decide (0 < p.1 ∧ p.1 < p.2 ∧ p.2 < Fin.last k)
 
-private lemma normal_form (k : ℕ) (L : Type*) [Lattice L] [Finite L] (hc : Nat.card L = k + 1) :
+private lemma normal_form_po (k : ℕ) (L : Type*) [PartialOrder L] [BoundedOrder L] [Finite L]
+    (hc : Nat.card L = k + 1) :
     ∃ R ∈ (mids k).sublists, Trans' k R ∧ IsoTo L k R := by
   classical
   have := Fintype.ofFinite L
-  have : Nonempty L := (Nat.card_pos_iff.1 (by omega)).1
-  have : BoundedOrder L := Fintype.toBoundedOrder L
   have : Fintype (LinearExtension L) := inferInstanceAs (Fintype L)
   have hc' : Fintype.card (LinearExtension L) = k + 1 := by
     rw [← hc, Nat.card_eq_fintype_card]
@@ -1009,6 +1008,13 @@ private lemma normal_form (k : ℕ) (L : Type*) [Lattice L] [Finite L] (hc : Nat
   · intro a b c h1 h2
     exact (iso _ _).1 (((iso _ _).2 h1).trans ((iso _ _).2 h2))
   · rw [← iso, f.symm_apply_apply, f.symm_apply_apply]
+
+private lemma normal_form (k : ℕ) (L : Type*) [Lattice L] [Finite L] (hc : Nat.card L = k + 1) :
+    ∃ R ∈ (mids k).sublists, Trans' k R ∧ IsoTo L k R := by
+  have := Fintype.ofFinite L
+  have : Nonempty L := (Nat.card_pos_iff.1 (by omega)).1
+  have : BoundedOrder L := Fintype.toBoundedOrder L
+  exact normal_form_po k L hc
 
 private lemma IsoTo_of (k : ℕ) (L : Type*) [LE L] (R S : List (Fin (k+1) × Fin (k+1)))
     (h : IsoTo L k R) (p : Fin (k+1) → Fin (k+1)) (hp : Function.Bijective p)
@@ -1182,6 +1188,166 @@ private lemma c6 : Count 5 reps6 := by
       have := (hg _ _).1 (sup_le a b)
       rwa [g.apply_symm_apply] at this
 
+/-! #### Posets with `n - 2` elements -/
+
+private lemma card_bounds (Q : Type*) [Finite Q] : Nat.card (WithBot (WithTop Q)) = Nat.card Q + 2 := by
+  change Nat.card (Option (Option Q)) = _
+  rw [Finite.card_option, Finite.card_option]
+
+/-- An isomorphism of the bounded posets restricts to one of the posets. -/
+private lemma unbounded_iso (Q Q' : Type) [PartialOrder Q] [PartialOrder Q']
+    (e : WithBot (WithTop Q) ≃o WithBot (WithTop Q')) : Nonempty (Q ≃o Q') := by
+  have key : ∀ (A B : Type) [PartialOrder A] [PartialOrder B]
+      (e : WithBot (WithTop A) ≃o WithBot (WithTop B)) (a : A),
+      ∃ b : B, e ((a : WithTop A) : WithBot (WithTop A)) = ((b : WithTop B) : WithBot (WithTop B)) := by
+    intro A B _ _ e a
+    have nb : e ((a : WithTop A) : WithBot (WithTop A)) ≠ ⊥ := by
+      intro h
+      rw [← e.map_bot] at h
+      exact WithBot.coe_ne_bot (e.injective h)
+    obtain ⟨x, hx⟩ := WithBot.ne_bot_iff_exists.1 nb
+    have nt : x ≠ ⊤ := by
+      intro h
+      rw [h] at hx
+      have : e ((a : WithTop A) : WithBot (WithTop A)) = e ⊤ := by
+        rw [e.map_top, ← hx]; rfl
+      exact WithTop.coe_ne_top (WithBot.coe_injective (e.injective this))
+    obtain ⟨b, hb⟩ := WithTop.ne_top_iff_exists.1 nt
+    exact ⟨b, by rw [hb, hx]⟩
+  choose f hf using key Q Q' e
+  choose g hg using key Q' Q e.symm
+  have gf : ∀ a, g (f a) = a := by
+    intro a
+    have h := hg (f a)
+    rw [← hf a, e.symm_apply_apply] at h
+    exact (WithTop.coe_injective (WithBot.coe_injective h)).symm
+  have fg : ∀ b, f (g b) = b := by
+    intro b
+    have h := hf (g b)
+    rw [← hg b, e.apply_symm_apply] at h
+    exact (WithTop.coe_injective (WithBot.coe_injective h)).symm
+  refine ⟨⟨⟨f, g, gf, fg⟩, ?_⟩⟩
+  intro a b
+  change f a ≤ f b ↔ a ≤ b
+  rw [← WithTop.coe_le_coe, ← WithBot.coe_le_coe, ← hf, ← hf, e.le_iff_le,
+    WithBot.coe_le_coe, WithTop.coe_le_coe]
+
+/-- The elements other than bottom and top, without the order of `Fin`. -/
+private structure Mid (k : ℕ) where
+  val : Fin (k+1)
+  ne0 : val ≠ 0
+  nel : val ≠ Fin.last k
+
+/-- Every partial order `le k R` is a poset with `k - 1` elements between a new bottom and top. -/
+private lemma realised (k : ℕ) (hk : 0 < k) (R : List (Fin (k+1) × Fin (k+1)))
+    (anti : ∀ a b, le k R a b → le k R b a → a = b) (tr : Trans' k R) :
+    ∃ (Q : Type) (_ : PartialOrder Q), Nat.card Q = k - 1 ∧ IsoTo (WithBot (WithTop Q)) k R := by
+  let Q := Mid k
+  letI o : PartialOrder Q :=
+    { le := fun a b => le k R a.val b.val
+      le_refl := fun _ => Or.inl rfl
+      le_trans := fun a b c h h' => tr _ _ _ h h'
+      le_antisymm := fun a b h h' => by
+        have := anti _ _ h h'
+        cases a; cases b; subst this; rfl }
+  have l0 : (Fin.last k : Fin (k+1)) ≠ 0 := by
+    intro h
+    have := congrArg Fin.val h
+    simp at this
+    omega
+  have bot : ∀ i, le k R 0 i := fun _ => Or.inr (Or.inl rfl)
+  have top : ∀ i, le k R i (Fin.last k) := fun _ => Or.inr (Or.inr (Or.inl rfl))
+  have nb : ∀ i, i ≠ 0 → ¬ le k R i 0 := fun i h c => h (anti _ _ c (bot i))
+  have nt : ∀ i, i ≠ Fin.last k → ¬ le k R (Fin.last k) i := fun i h c => h (anti _ _ (top i) c)
+  let g : WithTop Q → Fin (k+1) := WithTop.recTopCoe (Fin.last k) (fun a => a.val)
+  let f : WithBot (WithTop Q) → Fin (k+1) := WithBot.recBotCoe 0 g
+  have g0 : ∀ x, g x ≠ 0 := by
+    intro x
+    induction x using WithTop.recTopCoe with
+    | top => exact l0
+    | coe a => exact a.ne0
+  have gle : ∀ x y : WithTop Q, x ≤ y ↔ le k R (g x) (g y) := by
+    intro x y
+    induction y using WithTop.recTopCoe with
+    | top => exact iff_of_true le_top (top _)
+    | coe b =>
+      induction x using WithTop.recTopCoe with
+      | top => exact iff_of_false (WithTop.not_top_le_coe b) (nt _ b.nel)
+      | coe a => exact WithTop.coe_le_coe
+  have fle : ∀ x y, x ≤ y ↔ le k R (f x) (f y) := by
+    intro x y
+    induction x using WithBot.recBotCoe with
+    | bot => exact iff_of_true bot_le (bot _)
+    | coe a =>
+      induction y using WithBot.recBotCoe with
+      | bot => exact iff_of_false (WithBot.not_coe_le_bot a) (nb _ (g0 a))
+      | coe b => exact WithBot.coe_le_coe.trans (gle a b)
+  have inj : Function.Injective f := fun x y h =>
+    le_antisymm ((fle x y).2 (h ▸ Or.inl rfl)) ((fle y x).2 (h ▸ Or.inl rfl))
+  have sur : Function.Surjective f := by
+    intro i
+    by_cases h0 : i = 0
+    · exact ⟨⊥, h0.symm⟩
+    by_cases h1 : i = Fin.last k
+    · exact ⟨((⊤ : WithTop Q) : WithBot (WithTop Q)), h1.symm⟩
+    exact ⟨(((⟨i, h0, h1⟩ : Mid k) : WithTop Q) : WithBot (WithTop Q)), rfl⟩
+  refine ⟨Q, o, ?_, Equiv.ofBijective f ⟨inj, sur⟩, fle⟩
+  have : Finite Q := Finite.of_injective Mid.val fun a b h => by
+    cases a; cases b; subst h; rfl
+  have h := Nat.card_congr (Equiv.ofBijective f ⟨inj, sur⟩)
+  rw [card_bounds, Nat.card_fin] at h
+  omega
+
+/-- `reps` lists, once each, the posets with `k - 1` elements (with bottom and top added). -/
+private def Posets (k : ℕ) (reps : List (List (Fin (k+1) × Fin (k+1)))) : Prop :=
+  (∀ R ∈ reps, ∃ (Q : Type) (_ : PartialOrder Q), Nat.card Q = k - 1 ∧
+      IsoTo (WithBot (WithTop Q)) k R) ∧
+  ∀ (Q : Type) [PartialOrder Q] [Finite Q], Nat.card Q = k - 1 →
+    ∃! R, R ∈ reps ∧ IsoTo (WithBot (WithTop Q)) k R
+
+private lemma posets_of (k : ℕ) (hk : 0 < k) (reps : List (List (Fin (k+1) × Fin (k+1))))
+    (po : ∀ R ∈ reps, (∀ a b, le k R a b → le k R b a → a = b) ∧ Trans' k R)
+    (dist : Distinct k reps)
+    (sur : ∀ R ∈ (mids k).sublists, Trans' k R → ∃ S ∈ reps, ∃ p : Fin (k+1) → Fin (k+1),
+      Function.Bijective p ∧ ∀ i j, le k R i j ↔ le k S (p i) (p j)) : Posets k reps := by
+  refine ⟨fun R hR => realised k hk R (po R hR).1 (po R hR).2, fun Q _ _ hQ => ?_⟩
+  obtain ⟨R, hR, ht, hi⟩ := normal_form_po k (WithBot (WithTop Q)) (by rw [card_bounds]; omega)
+  obtain ⟨S, hS, p, hp, h⟩ := sur R hR ht
+  have hiS := IsoTo_of k _ R S hi p hp h
+  refine ⟨S, ⟨hS, hiS⟩, fun T ⟨hT, f, hf⟩ => ?_⟩
+  by_contra ne
+  obtain ⟨g, hg⟩ := hiS
+  have sym : Std.Symm (fun R S : List (Fin (k+1) × Fin (k+1)) =>
+      ∀ p : Equiv.Perm (Fin (k+1)), ¬ ∀ i j, le k R i j ↔ le k S (p i) (p j)) :=
+    ⟨fun A B h p c => h p.symm fun i j => by
+      have := c (p.symm i) (p.symm j)
+      rw [p.apply_symm_apply, p.apply_symm_apply] at this
+      exact this.symm⟩
+  refine dist.forall hT hS ne (f.symm.trans g) fun i j => ?_
+  have a := hf (f.symm i) (f.symm j)
+  rw [f.apply_symm_apply, f.apply_symm_apply] at a
+  exact a.symm.trans (hg _ _)
+
+private lemma posets_small (k : ℕ) (hk : 0 < k) (reps : List (List (Fin (k+1) × Fin (k+1))))
+    (c : Count k reps)
+    (h3 : ∀ R ∈ (mids k).sublists, Trans' k R → ∃ S ∈ reps, ∃ p : Equiv.Perm (Fin (k+1)),
+      ∀ i j, le k R i j ↔ le k S (p i) (p j)) : Posets k reps :=
+  posets_of k hk reps (fun R hR => ⟨(c.1 R hR).2.1, (c.1 R hR).2.2.1⟩) c.2.1 fun R hR ht => by
+    obtain ⟨S, hS, p, hp⟩ := h3 R hR ht
+    exact ⟨S, hS, p, p.bijective, hp⟩
+
+private lemma p2 : Posets 1 reps2 := posets_small 1 (by omega) _ c2 (by decide +kernel)
+private lemma p3 : Posets 2 reps3 := posets_small 2 (by omega) _ c3 (by decide +kernel)
+private lemma p4 : Posets 3 reps4 := posets_small 3 (by omega) _ c4 (by decide +kernel)
+private lemma p5 : Posets 4 reps5 := posets_small 4 (by omega) _ c5 (by decide +kernel)
+
+private lemma p6 : Posets 5 (reps6 ++ [bfly]) := by
+  have po : ∀ R ∈ reps6 ++ [bfly], (∀ a b, le 5 R a b → le 5 R b a → a = b) ∧ Trans' 5 R := by
+    unfold Trans'; decide +kernel
+  refine posets_of 5 (by omega) _ po six_distinct fun R hR ht => ?_
+  obtain ⟨S, hS, p, hp⟩ := six_sur R hR ht
+  exact ⟨S, hS, lift p, lift_bij p, hp⟩
+
 /-- `le k R` is realised by the divisors of `m` under divisibility. -/
 private lemma to_divisors (k m : ℕ) (R : List (Fin (k+1) × Fin (k+1))) (v : Fin (k+1) → ℕ)
     (hv : ∀ i, v i ∣ m) (hinj : Function.Injective v)
@@ -1270,7 +1436,16 @@ theorem lattice16 :
     (∀ m : ℕ, 1 ≤ m → ∀ (G : Type) [Group G] [IsCyclic G], Nat.card G = m →
       ∃ φ : DivisorsOf m ≃o Subgroup G, ∀ d, Nat.card (φ d) = d.val) ∧
     (∃ f : Fin 5 ≃ Subgroup V4, ∀ i j, le 4 [] i j ↔ f i ≤ f j) ∧
-    (∀ k ∈ [1, 2, 3, 4], ∀ R ∈ (mids k).sublists, Trans' k R → IsLat k R) := by
+    (∀ k ∈ [1, 2, 3, 4], ∀ R ∈ (mids k).sublists, Trans' k R → IsLat k R) ∧
+    -- the posets with `n - 2` elements, `n = 2, …, 6`, are listed once each
+    (let Pos : (k : ℕ) → List (List (Fin (k+1) × Fin (k+1))) → Prop := fun k reps =>
+      (∀ R ∈ reps, ∃ (Q : Type) (_ : PartialOrder Q), Nat.card Q = k - 1 ∧
+        IsoTo (WithBot (WithTop Q)) k R) ∧
+      ∀ (Q : Type) [PartialOrder Q] [Finite Q], Nat.card Q = k - 1 →
+        ∃! R, R ∈ reps ∧ IsoTo (WithBot (WithTop Q)) k R
+     Pos 1 reps2 ∧ Pos 2 reps3 ∧ Pos 3 reps4 ∧ Pos 4 reps5 ∧ Pos 5 (reps6 ++ [bfly])) ∧
+    (∀ (Q Q' : Type) [PartialOrder Q] [PartialOrder Q'],
+      (WithBot (WithTop Q) ≃o WithBot (WithTop Q')) → Nonempty (Q ≃o Q')) := by
   intro Cnt Dv
   have small : ∀ k ∈ [1, 2, 3, 4], ∀ R ∈ (mids k).sublists, Trans' k R → IsLat k R := by
     have a : ∀ R ∈ (mids 1).sublists, Trans' 1 R → IsLat 1 R := by decide +kernel
@@ -1282,7 +1457,8 @@ theorem lattice16 :
     rcases hk with rfl | rfl | rfl | rfl
     exacts [a, b, c, d]
   refine ⟨⟨c1, c2, c3, c4, c5, c6⟩, by decide, ⟨by decide, c6, by unfold Trans'; decide +kernel,
-    by decide +kernel, six_distinct, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, small⟩
+    by decide +kernel, six_distinct, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, small,
+    ⟨p2, p3, p4, p5, p6⟩, fun Q Q' _ _ e => unbounded_iso Q Q' e⟩
   · intro R hR ht
     obtain ⟨S, hS, p, hp⟩ := six_sur R hR ht
     exact ⟨S, hS, lift p, lift_bij p, hp⟩

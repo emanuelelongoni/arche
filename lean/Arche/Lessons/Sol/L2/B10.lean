@@ -327,7 +327,9 @@ theorem zorn_with_sequences :
     (∀ x : ℕ → P, Monotone x → ∃ b : P, ∀ n, x n ≤ b) ∧
     (∀ A : P, ∃ r : ℝ, r ∉ A.1 ∧ ∃ B : P, B.1 = insert r A.1 ∧ A < B) ∧
     (¬ ∃ m : P, IsMax m) ∧
-    ∃ c : Set P, IsChain (· ≤ ·) c ∧ ¬ BddAbove c ∧ ¬ (⋃ A ∈ c, (A : P).1).Countable := by
+    (∃ c : Set P, IsChain (· ≤ ·) c ∧ ¬ BddAbove c ∧ ¬ (⋃ A ∈ c, (A : P).1).Countable) ∧
+    (∀ c : Set P, IsChain (· ≤ ·) c → ¬ BddAbove c →
+      ¬ (⋃ A ∈ c, (A : P).1).Countable ∧ ¬ c.Countable) := by
   intro P
   have hbig : ∀ A : P, ∃ r : ℝ, r ∉ A.1 ∧ ∃ B : P, B.1 = insert r A.1 ∧ A < B := by
     intro A
@@ -346,13 +348,17 @@ theorem zorn_with_sequences :
     by_contra h
     push Not at h
     exact hmax (zorn_le h)
-  refine ⟨⟨⟨∅, Set.countable_empty⟩⟩, fun x _ => ?_, hbig, hmax, ?_⟩
+  have unb : ∀ c : Set P, ¬ BddAbove c → ¬ (⋃ A ∈ c, (A : P).1).Countable := by
+    intro c hb h
+    exact hb ⟨⟨_, h⟩, fun A hA => Set.subset_biUnion_of_mem (u := fun A : P => A.1) hA⟩
+  have all : ∀ c : Set P, IsChain (· ≤ ·) c → ¬ BddAbove c →
+      ¬ (⋃ A ∈ c, (A : P).1).Countable ∧ ¬ c.Countable := fun c _ hb =>
+    ⟨unb c hb, fun h => unb c hb (h.biUnion fun A _ => A.2)⟩
+  refine ⟨⟨⟨∅, Set.countable_empty⟩⟩, fun x _ => ?_, hbig, hmax, ?_, all⟩
   · refine ⟨⟨⋃ n, (x n).1, Set.countable_iUnion fun n => (x n).2⟩, fun n => ?_⟩
     exact Set.subset_iUnion (fun n => (x n).1) n
   · obtain ⟨c, hc, hb⟩ := hchain
-    refine ⟨c, hc, hb, fun h => hb ?_⟩
-    refine ⟨⟨_, h⟩, fun A hA => ?_⟩
-    exact Set.subset_biUnion_of_mem (u := fun A : P => A.1) hA
+    exact ⟨c, hc, hb, unb c hb⟩
 
 /-! ### Chains and antichains among the divisors of 12 and of 30 -/
 

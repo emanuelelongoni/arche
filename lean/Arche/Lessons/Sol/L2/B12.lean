@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Order.Dilworth
 import Arche.Lessons.Sol.L2.B2
 import Arche.Lessons.GroupProofs.Order.ChainsOfSubgroups
 
@@ -201,6 +202,10 @@ theorem all_prime_order (G : Type u) [Group G] (p : ℕ) (hp : p.Prime)
     have : rk (s ⟨s.length, by omega⟩) ≤ 2 := by simp only [rk]; split_ifs <;> omega
     omega
 
+def ser3 {α : Type*} [Preorder α] (a b c : α) (h1 : a < b) (h2 : b < c) : LTSeries α :=
+  ((RelSeries.singleton {(x, y) : α × α | x < y} c).cons b h2).cons a
+    (show a < b from h1)
+
 /-- x.grp.order.chains-and-antichains.15.solution -/
 theorem ex15 :
     (∀ (G : Type u) [Group G] [WellFoundedLT (Subgroup G)] (g : G), IsOfFinOrder g) ∧
@@ -214,12 +219,31 @@ theorem ex15 :
     (∀ (G : Type u) [Group G] (p : ℕ), p.Prime →
       (∀ H : Subgroup G, H ≠ ⊥ → H ≠ ⊤ → Nat.card H = p) →
       WellFoundedLT (Subgroup G) ∧ WellFoundedGT (Subgroup G) ∧
-        ∀ s : LTSeries (Subgroup G), s.length ≤ 2) := by
+        ∀ s : LTSeries (Subgroup G), s.length ≤ 2) ∧
+    (∀ (G : Type u) [Group G] [Infinite G] (p : ℕ), p.Prime →
+      (∀ H : Subgroup G, H ≠ ⊥ → H ≠ ⊤ → Nat.card H = p) →
+      IsGreatest {m | ∃ s : LTSeries (Subgroup G), s.length = m} 2) := by
+  have height : ∀ (G : Type u) [Group G] [Infinite G] (p : ℕ), p.Prime →
+      (∀ H : Subgroup G, H ≠ ⊥ → H ≠ ⊤ → Nat.card H = p) →
+      IsGreatest {m | ∃ s : LTSeries (Subgroup G), s.length = m} 2 := by
+    intro G _ _ p hp h
+    obtain ⟨dcc, -, le⟩ := all_prime_order G p hp h
+    obtain ⟨g, g1⟩ := exists_ne (1 : G)
+    have fin : Finite (Subgroup.zpowers g) := (finOrder_of_dcc G g).finite_zpowers
+    have bot : (⊥ : Subgroup G) < Subgroup.zpowers g :=
+      bot_lt_iff_ne_bot.mpr fun e => g1 (Subgroup.zpowers_eq_bot.mp e)
+    have top : Subgroup.zpowers g < ⊤ := by
+      refine lt_top_iff_ne_top.mpr fun e => ?_
+      rw [e] at fin
+      have : Finite G := Finite.of_equiv _ Subgroup.topEquiv.toEquiv
+      exact not_finite G
+    exact ⟨⟨ser3 _ _ _ bot top, rfl⟩, fun m ⟨s, hs⟩ => hs ▸ le s⟩
   have fg : ∀ (G : Type u) [Group G] [WellFoundedGT (Subgroup G)], Group.FG G :=
     fun G _ _ => Group.fg_def.mpr (fg_of_acc G ⊤)
   refine ⟨fun G _ _ g => finOrder_of_dcc G g, ?_,
     fun G _ r g h h' => (card_le_prod_orders G r g h h').2,
-    fun G _ _ _ => ⟨fg G, finOrder_of_dcc G⟩, fun G _ p hp h => all_prime_order G p hp h⟩
+    fun G _ _ _ => ⟨fg G, finOrder_of_dcc G⟩, fun G _ p hp h => all_prime_order G p hp h,
+    height⟩
   intro G _ _ _
   obtain ⟨t, hs, tf⟩ := Group.fg_iff.mp (fg G)
   obtain ⟨s, rfl⟩ := tf.exists_finset_coe
@@ -767,10 +791,6 @@ theorem comm_chain : ∀ (n : ℕ) (G : Type u) [CommGroup G] [Finite G], Nat.ca
     rw [len]
     conv_rhs => rw [← cq]
     rw [cardFactors_mul q0 hp.ne_zero, cardFactors_apply_prime hp, hs]
-
-def ser3 {α : Type*} [Preorder α] (a b c : α) (h1 : a < b) (h2 : b < c) : LTSeries α :=
-  ((RelSeries.singleton {(x, y) : α × α | x < y} c).cons b h2).cons a
-    (show a < b from h1)
 
 theorem omega6 : cardFactors 6 = 2 := by
   rw [show 6 = 2 * 3 from rfl, cardFactors_mul (by norm_num) (by norm_num),
@@ -1500,6 +1520,19 @@ def le3 (a b : Fin 3) : Prop := a = b ∨ (a = 0 ∧ b = 1)
 
 instance : DecidableRel le3 := fun a b => by unfold le3; infer_instance
 
+theorem dilworth (P : Type u) [PartialOrder P] [Finite P] :
+    ∃ w, FewestIsWidth (· ≤ ·) (Set.univ : Set P) w := by
+  classical
+  have := Fintype.ofFinite P
+  obtain ⟨A, -, hA, Q, hQ, hc⟩ :=
+    Finset.exists_isAntichain_card_eq_card_parts (Finset.univ : Finset P)
+  let c : Fin A.card → Finset P := fun i => (Q.parts.equivFin.symm (finCongr hc i)).1
+  refine ⟨A.card, fewest_of A (Set.subset_univ _) hA rfl (fun i => (c i : Set P))
+    (fun i => hQ _ (Q.parts.equivFin.symm (finCongr hc i)).2) fun x _ => ?_⟩
+  obtain ⟨t, ht, hx⟩ := Q.exists_mem (Finset.mem_univ x)
+  refine Set.mem_iUnion.mpr ⟨(finCongr hc).symm (Q.parts.equivFin ⟨t, ht⟩), ?_⟩
+  simpa [c] using hx
+
 /-- x.grp.order.chains-and-antichains.13.solution -/
 theorem ex13 :
     -- (a)
@@ -1525,6 +1558,8 @@ theorem ex13 :
     (∀ (P : Type u) [PartialOrder P] (m : ℕ) (A : Finset P) (C : Fin m → Set P),
       IsAntichain (· ≤ ·) (A : Set P) → (∀ i, IsChain (· ≤ ·) (C i)) →
       (∀ a ∈ A, ∃ i, a ∈ C i) → A.card ≤ m) ∧
+    (∀ (P : Type u) [PartialOrder P] [Finite P],
+      ∃ w, FewestIsWidth (· ≤ ·) (Set.univ : Set P) w) ∧
     FewestIsWidth (· ∣ ·) (↑(Nat.divisors 30) : Set ℕ) 3 ∧
     FewestIsWidth (· ≤ ·) (Set.univ : Set (Subgroup V4)) 3 ∧
     FewestIsWidth (· ≤ ·) (Set.univ : Set (Subgroup D4)) 5 ∧
@@ -1561,7 +1596,8 @@ theorem ex13 :
     have key : ∀ i, ∀ a ∈ layer36 i, ∀ b ∈ layer36 i, a ∣ b → a = b := by decide
     exact ne (key i a ha b hb h)
   refine ⟨⟨by decide, by decide, anti36, layer36_omega, chain36, by decide, fun m B hB cov => ?_⟩,
-    divisor_height, ?_, rows_sharp, ?_, fewest_30, fewest_V4, fewest_D4, fewest_E8, ?_, by decide,
+    divisor_height, ?_, rows_sharp, ?_,
+    fun P _ _ => dilworth P, fewest_30, fewest_V4, fewest_D4, fewest_E8, ?_, by decide,
     maximal_divisor_chain, ?_, width_two_primes⟩
   · refine antichains_ge_chain _ chain36 B hB fun a ha => Set.mem_iUnion.mp (cov ?_)
     have key : ({1, 2, 4, 12, 36} : Finset ℕ) ⊆ Nat.divisors 36 := by decide
@@ -1640,6 +1676,17 @@ theorem P3_chains : IsMaxChain (· ≤ ·) ({.x, .y} : Set P3) ∧ IsMaxChain (�
     · exact e
     exact z a (ht ha (sub rfl) ne)
 
+theorem P3_only (C : Set P3) (hC : IsMaxChain (· ≤ ·) C) : C = {.x, .y} ∨ C = {.z} := by
+  by_cases hz : P3.z ∈ C
+  · refine Or.inr (P3_chains.2.2 hC.1 fun a ha => ?_).symm
+    rcases ha with rfl
+    exact hz
+  · refine Or.inl (hC.2 P3_chains.1.1 fun a ha => ?_)
+    cases a
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · exact absurd ha hz
+
 theorem max_chain_contains_max (P : Type u) [PartialOrder P] [Finite P] (C : Set P)
     (hC : IsMaxChain (· ≤ ·) C) (ne : C.Nonempty) : ∃ m ∈ C, IsMax m := by
   obtain ⟨m, hm⟩ := C.toFinite.exists_maximal ne
@@ -1679,7 +1726,10 @@ theorem ex17 :
         ∃ m ∈ C, IsMax m) ∧
     (((∀ a b : P3, a < b ↔ a = .x ∧ b = .y) ∧
       IsMaxChain (· ≤ ·) ({.x, .y} : Set P3) ∧ IsMaxChain (· ≤ ·) ({.z} : Set P3) ∧
+      (∀ C : Set P3, IsMaxChain (· ≤ ·) C → C = {.x, .y} ∨ C = {.z}) ∧
       ({.x, .y} : Set P3).ncard = 2 ∧ ({.z} : Set P3).ncard = 1) ∧
+      (∃ C D : Set (Subgroup (alternatingGroup (Fin 4))),
+        IsMaxChain (· ≤ ·) C ∧ IsMaxChain (· ≤ ·) D ∧ C.ncard = 3 ∧ D.ncard = 4) ∧
       ¬ (∀ (G : Type) [Group G] [Finite G], ∀ C D : Set (Subgroup G),
         IsMaxChain (· ≤ ·) C → IsMaxChain (· ≤ ·) D → C.ncard = D.ncard)) ∧
     (∀ (P : Type u) [PartialOrder P] [Finite P] (A : Set P), IsAntichain (· ≤ ·) A →
@@ -1687,8 +1737,13 @@ theorem ex17 :
   refine ⟨fun P _ C S hC sub _ => hC.mono sub, fun P _ _ C hC _ => in_max_chain P C hC,
     ⟨⟨fun a _ b _ _ => le_total a b, fun t _ sub => Set.Subset.antisymm sub (Set.subset_univ _)⟩,
       fun m h => ?_, fun P _ _ C hC ne => max_chain_contains_max P C hC ne⟩,
-    ⟨⟨fun a b => ?_, P3_chains.1, P3_chains.2, Set.ncard_pair (by decide),
-      Set.ncard_singleton _⟩, Arche.Lessons.Sol.L2.B2.maximalChainsOfDifferentLengths.{0}.2.2.2⟩,
+    ⟨⟨fun a b => ?_, P3_chains.1, P3_chains.2, P3_only, Set.ncard_pair (by decide),
+      Set.ncard_singleton _⟩,
+      ⟨_, _, Arche.Lessons.Sol.L2.B2.maximalChainsOfDifferentLengths.{0}.1.2.1,
+        Arche.Lessons.Sol.L2.B2.maximalChainsOfDifferentLengths.{0}.2.1.1,
+        Arche.Lessons.Sol.L2.B2.maximalChainsOfDifferentLengths.{0}.1.2.2.1,
+        Arche.Lessons.Sol.L2.B2.maximalChainsOfDifferentLengths.{0}.2.1.2.1⟩,
+      Arche.Lessons.Sol.L2.B2.maximalChainsOfDifferentLengths.{0}.2.2.2⟩,
     fun P _ _ A hA => in_max_antichain P A hA⟩
   · have := h (show m ≤ m + 1 by omega)
     omega

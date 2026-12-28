@@ -182,10 +182,19 @@ theorem ex08 :
       (H : Set G) * ((K ⊓ L : Subgroup G) : Set G) = ((K ⊓ L : Subgroup G) : Set G) * H →
       H ⊔ (K ⊓ L) = (H ⊔ K) ⊓ L) ∧
     (∀ (G : Type*) [Group G] (H K L : Subgroup G), H ≤ L → (H : Set G) * K = (K : Set G) * H →
-      H ⊔ (K ⊓ L) = (H ⊔ K) ⊓ L) := by
+      H ⊔ (K ⊓ L) = (H ⊔ K) ⊓ L) ∧
+    -- the counterexample for (c) and (d): `H = ⟨s⟩`, `K = ⟨rs⟩`, `L = K1` in `D4`
+    (zpowers (sr 0 : D4) ≤ K1 ∧ zpowers (sr 3 : D4) ⊓ K1 = ⊥ ∧
+      (zpowers (sr 3 : D4) ⊓ K1).Normal ∧
+      (zpowers (sr 0 : D4) : Set D4) * ((zpowers (sr 3 : D4) ⊓ K1 : Subgroup D4) : Set D4) =
+        ((zpowers (sr 3 : D4) ⊓ K1 : Subgroup D4) : Set D4) * zpowers (sr 0 : D4) ∧
+      zpowers (sr 0 : D4) ⊔ (zpowers (sr 3 : D4) ⊓ K1) ≠
+        (zpowers (sr 0 : D4) ⊔ zpowers (sr 3)) ⊓ K1) := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := triple
   refine ⟨fun G _ H K L h n => ?_, fun G _ H K L h n => ?_, fun c => ?_, fun d => ?_,
-    fun G _ H K L h p => modular_of_permute_pair G H K L h p⟩
+    fun G _ H K L h p => modular_of_permute_pair G H K L h p,
+    h1, h2, by rw [h2]; infer_instance, by rw [h2, coe_bot, Set.singleton_one, mul_one, one_mul],
+    by rw [h3, h4]; exact h5⟩
   · exact modular_of_permute_pair G H K L h (by rw [← normal_mul, ← mul_normal, sup_comm])
   · exact modular_of_permute_pair G H K L h (by rw [← mul_normal H K, ← normal_mul K H, sup_comm])
   · have := c D4 _ (zpowers (sr 3)) _ h1 (by rw [h2]; infer_instance)

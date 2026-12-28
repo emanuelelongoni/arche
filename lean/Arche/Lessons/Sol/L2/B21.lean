@@ -1078,9 +1078,12 @@ theorem finset_inf_finiteIndex {G : Type*} [Group G] (s : Finset (Subgroup G))
 theorem finite_index_flaw :
     (∀ (G : Type) [Group G], (⊤ : Subgroup G).FiniteIndex ∧
       (∀ H K : Subgroup G, H.FiniteIndex → K.FiniteIndex → (H ⊓ K).FiniteIndex) ∧
-      (∀ s : Finset (Subgroup G), (∀ H ∈ s, H.FiniteIndex) → (s.inf id).FiniteIndex)) ∧
+      (∀ s : Finset (Subgroup G), (∀ H ∈ s, H.FiniteIndex) → (s.inf id).FiniteIndex) ∧
+      (∀ H K : Subgroup G, H.FiniteIndex → K.FiniteIndex →
+        (H ⊓ K).index ≤ H.index * K.index)) ∧
     ((∀ n : ℕ, 1 ≤ n → ∃ H : Subgroup (Multiplicative ℤ), H.FiniteIndex ∧
         ∀ x, x ∈ H ↔ (n : ℤ) ∣ x.toAdd) ∧
+      (∀ x : Multiplicative ℤ, (∀ n : ℕ, 1 ≤ n → (n : ℤ) ∣ x.toAdd) → x = 1) ∧
       sInf {H : Subgroup (Multiplicative ℤ) | H.FiniteIndex} = ⊥ ∧
       ¬ (⊥ : Subgroup (Multiplicative ℤ)).FiniteIndex) ∧
     ¬ ∀ (G : Type) [Group G], (sInf {H : Subgroup G | H.FiniteIndex}).FiniteIndex := by
@@ -1092,20 +1095,24 @@ theorem finite_index_flaw :
       AddMonoidHom.toMultiplicative (Int.castRingHom (ZMod n)).toAddMonoidHom
     refine ⟨f.ker, inferInstance, fun x => ?_⟩
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd x.toAdd n)
+  have meet : ∀ x : Multiplicative ℤ, (∀ n : ℕ, 1 ≤ n → (n : ℤ) ∣ x.toAdd) → x = 1 := by
+    intro x hx
+    have h2 : x.toAdd = 0 := by
+      apply Int.eq_zero_of_dvd_of_natAbs_lt_natAbs (hx (x.toAdd.natAbs + 1) (by omega))
+      rw [Int.natAbs_natCast]; omega
+    exact toAdd_eq_zero.mp h2
   have hbot : sInf {H : Subgroup (Multiplicative ℤ) | H.FiniteIndex} = ⊥ := by
     rw [eq_bot_iff]
     intro x hx
-    obtain ⟨H, hH, hm⟩ := nz (x.toAdd.natAbs + 1) (by omega)
-    have h1 := (hm x).mp (mem_sInf.mp hx H hH)
-    have h2 : x.toAdd = 0 := by
-      apply Int.eq_zero_of_dvd_of_natAbs_lt_natAbs h1
-      rw [Int.natAbs_natCast]; omega
-    exact mem_bot.mpr (toAdd_eq_zero.mp h2)
+    refine mem_bot.mpr (meet x fun n hn => ?_)
+    obtain ⟨H, hH, hm⟩ := nz n hn
+    exact (hm x).mp (mem_sInf.mp hx H hH)
   have hnf : ¬ (⊥ : Subgroup (Multiplicative ℤ)).FiniteIndex := by
     intro h
     exact h.index_ne_zero (by rw [index_bot, Nat.card_eq_zero_of_infinite])
-  refine ⟨fun G _ => ⟨inferInstance, fun H K _ _ => inferInstance, finset_inf_finiteIndex⟩,
-    ⟨nz, hbot, hnf⟩, fun h => ?_⟩
+  refine ⟨fun G _ => ⟨inferInstance, fun H K _ _ => inferInstance, finset_inf_finiteIndex,
+      fun H K _ _ => Subgroup.index_inf_le⟩,
+    ⟨nz, meet, hbot, hnf⟩, fun h => ?_⟩
   have := h (Multiplicative ℤ)
   rw [hbot] at this
   exact hnf this

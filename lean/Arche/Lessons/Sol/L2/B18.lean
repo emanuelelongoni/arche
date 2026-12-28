@@ -917,7 +917,9 @@ lemma union_subgroup {G : Type*} [Group G] (H K M : Subgroup G) (h : (M : Set G)
 
 /-- x.grp.order.lattice.08.solution -/
 theorem lattice08 :
-    -- steps 1 and 2
+    -- step 1
+    (∀ (G : Type*) (A B : Set G), IsGLB {A, B} (A ∩ B) ∧ IsLUB {A, B} (A ∪ B)) ∧
+    -- step 2
     (∀ (G : Type*) (A B C : Set G), A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)) ∧
     -- step 3
     (∀ (G : Type*) [Group G] (H K : Subgroup G),
@@ -934,7 +936,8 @@ theorem lattice08 :
     (zpowers va ⊓ (zpowers vb ⊔ zpowers (va * vb)) = zpowers va ∧
       (zpowers va ⊓ zpowers vb) ⊔ (zpowers va ⊓ zpowers (va * vb)) = ⊥ ∧
       ¬ ∀ (G : Type) [Group G] (H K L : Subgroup G), H ⊓ (K ⊔ L) = (H ⊓ K) ⊔ (H ⊓ L)) := by
-  refine ⟨fun G A B C => Set.inter_union_distrib_left _ _ _, fun G _ H K => rfl, ?_, ?_, ?_⟩
+  refine ⟨fun G A B => ⟨isGLB_pair, isLUB_pair⟩,
+    fun G A B C => Set.inter_union_distrib_left _ _ _, fun G _ H K => rfl, ?_, ?_, ?_⟩
   · refine ⟨fun G _ => union_subgroup, ?_, ?_, ?_, ?_⟩
     · intro G _ H K
       rw [Subgroup.closure_union, Subgroup.closure_eq, Subgroup.closure_eq]

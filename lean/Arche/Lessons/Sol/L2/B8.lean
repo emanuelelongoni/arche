@@ -694,6 +694,19 @@ private lemma zpowers_t4 : (zpowers t4 : Set S4) = F := by
     · exact mem_zpowers _
     · exact mul_mem (mem_zpowers _) (mem_zpowers _)
 
+private lemma mul_eq_univ_of_card {G : Type*} [Group G] [Finite G] (A B : Subgroup G)
+    (hc : Nat.card A * Nat.card B = Nat.card G) (hi : A ⊓ B = ⊥) :
+    (A : Set G) * (B : Set G) = Set.univ := by
+  let f : A × B → G := fun p => p.1 * p.2
+  have inj : Function.Injective f :=
+    Subgroup.mul_injective_of_disjoint (disjoint_iff.mpr hi)
+  have bij : Function.Bijective f :=
+    (Nat.bijective_iff_injective_and_card _).mpr ⟨inj, by rw [Nat.card_prod, hc]⟩
+  apply Set.eq_univ_of_forall
+  intro x
+  obtain ⟨⟨a, b⟩, e⟩ := bij.2 x
+  exact ⟨a, a.2, b, b.2, e⟩
+
 /-- grp.order.false-permuting-subgroups-normalise.witness -/
 theorem permuting_subgroups_need_not_normalise :
     let H : Subgroup S4 := closure {a4, b4}
@@ -704,7 +717,10 @@ theorem permuting_subgroups_need_not_normalise :
     ⇑(t4 * a4 * t4⁻¹) = ![3, 2, 0, 1] ∧ ⇑(a4 * t4 * a4⁻¹) = ![0, 2, 3, 1] ∧
     t4 * a4 * t4⁻¹ ∉ H ∧ (∀ x ∈ H, orderOf x = 4 → x = a4 ∨ x = a4⁻¹) ∧
     a4 * t4 * a4⁻¹ ∉ K ∧
-    ¬ (K ≤ normalizer (H : Set S4)) ∧ ¬ (H ≤ normalizer (K : Set S4)) := by
+    ¬ (K ≤ normalizer (H : Set S4)) ∧ ¬ (H ≤ normalizer (K : Set S4)) ∧
+    (∀ (G : Type*) [Group G] [Finite G] (A B : Subgroup G),
+      Nat.card A * Nat.card B = Nat.card G → A ⊓ B = ⊥ →
+      (A : Set G) * (B : Set G) = Set.univ ∧ (B : Set G) * (A : Set G) = Set.univ) := by
   intro H K
   have hH : H = HE := closure_eq_HE
   have hmH : ∀ x, x ∈ H ↔ x ∈ E := fun x => by rw [hH]; rfl
@@ -749,13 +765,16 @@ theorem permuting_subgroups_need_not_normalise :
       omega
     have : ∀ x ∈ E, x ^ 2 ≠ 1 → x = a4 ∨ x = a4⁻¹ := by decide
     exact this x ((hmH x).1 hx) hx2
-  refine ⟨cH, cK, hinf, hHK, hKH, hHK.trans hKH.symm, by decide, by decide, h1, h3, h2, ?_, ?_⟩
+  refine ⟨cH, cK, hinf, hHK, hKH, hHK.trans hKH.symm, by decide, by decide, h1, h3, h2, ?_, ?_, ?_⟩
   · intro h
     have ht := mem_normalizer_iff.1 (h (show t4 ∈ K from mem_zpowers _)) a4
     exact h1 (ht.1 (subset_closure (Set.mem_insert _ _)))
   · intro h
     have ha := mem_normalizer_iff.1 (h (show a4 ∈ H from subset_closure (Set.mem_insert _ _))) t4
     exact h2 (ha.1 (mem_zpowers _))
+  · intro G _ _ A B hc hi
+    exact ⟨mul_eq_univ_of_card A B hc hi,
+      mul_eq_univ_of_card B A (by rw [mul_comm, hc]) (by rw [inf_comm, hi])⟩
 
 /-! ### Subgroups of a product -/
 

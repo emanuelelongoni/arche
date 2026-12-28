@@ -327,8 +327,48 @@ theorem ex15 :
     (∀ (S : Type*) (R Q : S → S → Prop), Rf R → Rf Q → Rf (cp Q R)) ∧
     (¬ ∀ (S : Type) (R Q : S → S → Prop), Sy R → Sy Q → Sy (cp Q R)) ∧
     (¬ ∀ (S : Type) (R Q : S → S → Prop), An R → An Q → An (cp Q R)) ∧
-    (¬ ∀ (S : Type) (R Q : S → S → Prop), Tr R → Tr Q → Tr (cp Q R)) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    (¬ ∀ (S : Type) (R Q : S → S → Prop), Tr R → Tr Q → Tr (cp Q R)) ∧
+    -- the witnesses, with the points 1, 2, ... written 0, 1, ...
+    -- (a)
+    ((∀ z x, flip (cp (rel [((1 : Fin 3), 2)]) (rel [(0, 1)])) z x ↔ (z, x) = (2, 0)) ∧
+      (∀ z x, ¬ cp (flip (rel [((1 : Fin 3), 2)])) (flip (rel [(0, 1)])) z x)) ∧
+    -- union, antisymmetric
+    (An (rel [((0 : Fin 2), 1)]) ∧ An (rel [((1 : Fin 2), 0)]) ∧
+      ¬ An (rel [((0 : Fin 2), 1)] ⊔ rel [(1, 0)])) ∧
+    -- union, transitive
+    (Tr (rel [((0 : Fin 3), 1)]) ∧ Tr (rel [((1 : Fin 3), 2)]) ∧
+      ¬ (rel [((0 : Fin 3), 1)] ⊔ rel [(1, 2)]) 0 2 ∧
+      ¬ Tr (rel [((0 : Fin 3), 1)] ⊔ rel [(1, 2)])) ∧
+    -- composite, symmetric
+    (Sy (rel [((0 : Fin 3), 1), (1, 0)]) ∧ Sy (rel [((1 : Fin 3), 2), (2, 1)]) ∧
+      (∀ x z, cp (rel [((1 : Fin 3), 2), (2, 1)]) (rel [(0, 1), (1, 0)]) x z ↔ (x, z) = (0, 2)) ∧
+      ¬ Sy (cp (rel [((1 : Fin 3), 2), (2, 1)]) (rel [(0, 1), (1, 0)]))) ∧
+    -- composite, antisymmetric
+    (An (rel [((0 : Fin 4), 2), (1, 3)]) ∧ An (rel [((2 : Fin 4), 1), (3, 0)]) ∧
+      (∀ x z, cp (rel [((2 : Fin 4), 1), (3, 0)]) (rel [(0, 2), (1, 3)]) x z ↔
+        (x, z) = (0, 1) ∨ (x, z) = (1, 0)) ∧
+      ¬ An (cp (rel [((2 : Fin 4), 1), (3, 0)]) (rel [(0, 2), (1, 3)]))) ∧
+    -- composite, transitive
+    (Tr (rel [((0 : Fin 5), 1), (2, 3)]) ∧ Tr (rel [((1 : Fin 5), 2), (3, 4)]) ∧
+      (∀ x z, cp (rel [((1 : Fin 5), 2), (3, 4)]) (rel [(0, 1), (2, 3)]) x z ↔
+        (x, z) = (0, 2) ∨ (x, z) = (2, 4)) ∧
+      ¬ cp (rel [((1 : Fin 5), 2), (3, 4)]) (rel [(0, 1), (2, 3)]) 0 4 ∧
+      ¬ Tr (cp (rel [((1 : Fin 5), 2), (3, 4)]) (rel [(0, 1), (2, 3)]))) := by
+  have wa : (∀ z x, flip (cp (rel [((1 : Fin 3), 2)]) (rel [(0, 1)])) z x ↔ (z, x) = (2, 0)) ∧
+      (∀ z x, ¬ cp (flip (rel [((1 : Fin 3), 2)])) (flip (rel [(0, 1)])) z x) :=
+    ⟨show ∀ z x : Fin 3, cp (rel [(1, 2)]) (rel [(0, 1)]) x z ↔ (z, x) = (2, 0) by decide,
+      show ∀ z x : Fin 3, ¬ ∃ y : Fin 3, rel [(0, 1)] y z ∧ rel [(1, 2)] x y by decide⟩
+  have u1 : ¬ An (rel [((0 : Fin 2), 1)] ⊔ rel [(1, 0)]) := fun h =>
+    absurd (h 0 1 (Or.inl (by decide)) (Or.inr (by decide))) (by decide)
+  have u2 : ¬ (rel [((0 : Fin 3), 1)] ⊔ rel [(1, 2)]) 0 2 := fun c =>
+    c.elim (show ¬ rel [((0 : Fin 3), (1 : Fin 3))] 0 2 by decide)
+      (show ¬ rel [((1 : Fin 3), (2 : Fin 3))] 0 2 by decide)
+  have u3 : ¬ Tr (rel [((0 : Fin 3), 1)] ⊔ rel [(1, 2)]) := fun h =>
+    u2 (h 0 1 2 (Or.inl (by decide)) (Or.inr (by decide)))
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, wa,
+    ⟨by decide, by decide, u1⟩, ⟨by decide, by decide, u2, u3⟩,
+    ⟨by decide, by decide, by decide, by decide⟩, ⟨by decide, by decide, by decide, by decide⟩,
+    ⟨by decide, by decide, by decide, by decide, by decide⟩⟩
   · intro S R Q
     funext z x
     exact propext ⟨fun ⟨y, a, b⟩ => ⟨y, b, a⟩, fun ⟨y, a, b⟩ => ⟨y, b, a⟩⟩

@@ -19,13 +19,13 @@ source:
 solves: x.grp.zoo.dihedral-subgroups-and-centre.16
 techniques:
 - atom: tech.act-by-conjugation-on-subgroups
-  citation: '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before
-    it is proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of
-    the group acting on its subgroups by conjugation, computed here on the indices $k$.'
+  citation: '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before it is
+    proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of the group acting
+    on its subgroups by conjugation, computed here on the indices $k$.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before
-    it is proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of
-    the group acting on its subgroups by conjugation, computed here on the indices $k$.'
+  citation: '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before it is
+    proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of the group acting
+    on its subgroups by conjugation, computed here on the indices $k$.'
 references:
 - grp.sylow.conjugacy
 - grp.zoo.dn
@@ -37,9 +37,15 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before it
-    is proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of the
-    group acting on its subgroups by conjugation, computed here on the indices $k$.'
+  - '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before it is proved.
+    [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of the group acting on its
+    subgroups by conjugation, computed here on the indices $k$.'
   related_uses:
-  - '[[grp.sylow.conjugacy]]; [[grp.zoo.false-subgroups-of-equal-order-are-conjugate]]; counting conjugacy
-    classes of subgroups of $S_4$ ([[grp.zoo.s4]]).'
+  - '[[grp.sylow.conjugacy]]; [[grp.zoo.false-subgroups-of-equal-order-are-conjugate]]; counting conjugacy classes
+    of subgroups of $S_4$ ([[grp.zoo.s4]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B21.lean
+  declaration: Arche.Lessons.Sol.L8.B21.dihedral_subgroup_classes
+  scope: The counts for n = 1 to 8 with the eight representatives for n = 4, the formula for every n, the criterion
+    that equal order implies conjugate exactly for odd n, the bound 3 tau(n), the subgroup count and its comparison
+    with the class count. The remarks on how fast the gap grows and on which axes a reflection has are left out.

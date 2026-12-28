@@ -138,7 +138,8 @@ piles:
       Do the averages $\frac{s_0 + s_1 + \dots + s_{N - 1}}N$ of the partial sums $s_n = a_0 + \dots + a_n$ converge?
     answer: false
     explanation: 'The terms that are not $0$ stand at the powers of $2$. These have large gaps. If the averages converged,
-      the series would converge, too. But its partial sums are $1$ and $0$ in turn. (Compare: for $1 - 1 + 1 - 1 + \cdots$
+      the series would converge, too. But at the powers $1, 2, 4, 8, \dots$ its partial sums are $1$ and $0$ in turn,
+      and in between they do not change. (Compare: for $1 - 1 + 1 - 1 + \cdots$
       without gaps the averages tend to $\frac12$.)'
     lean:
       status: certified

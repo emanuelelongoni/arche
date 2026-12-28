@@ -18,7 +18,7 @@ What has this to do with waves? Take the frequencies $1, 3, 9, 27, \dots$ and gi
 
 $$1, \quad \frac12, \quad \frac13, \quad \frac14, \quad \dots$$
 
-(Here $e_n(x) = e^{2\pi inx}$.) The squares of these numbers have a finite sum, [as they must for a continuous function](/read/dev.ana.fourier.bessel.the-constant-stays). The balance shows that nevertheless there is no continuous function with these shares.
+and all other waves the share $0$. (Here $e_n(x) = e^{2\pi inx}$.) The squares of these numbers have a finite sum, [as they must for a continuous function](/read/dev.ana.fourier.bessel.the-constant-stays). The balance shows that nevertheless there is no continuous function with these shares.
 
 :::write guess line
 [The partial sums of a continuous function can be unbounded at a point.](/read/dev.ana.fourier.divergence.half-of-a-small-sum) Our example was made of blocks of neighbouring frequencies. If the frequencies have large gaps, do you expect more freedom or less?
@@ -137,7 +137,7 @@ There is a second way to see what gaps do. It needs no function, only numbers.
 Let $a_0 + a_1 + a_2 + \cdots$ be a series in which only the terms $a_{n_1}, a_{n_2}, \dots$ are not $0$, with $n_{j + 1} \ge qn_j$ and $q > 1$. The partial sums $s_n$ change only at the places $n_j$. In between they repeat themselves, and for a long time. So a partial sum that is far from the average would drag the average with it.
 
 :::pause
-Let the averages $\frac1N(s_0 + \dots + s_{N - 1})$ tend to $s$. From $n_j$ to $n_{j + 1} - 1$ all partial sums are equal to $s_{n_j}$. Compare the averages for $N = n_j$ and for $N = n_{j + 1}$, and show that $s_{n_j} \to s$.
+Let the averages $\frac1N(s_0 + \dots + s_{N - 1})$ tend to $s$. From $n_j$ to $n_{j + 1} - 1$ all partial sums are equal to $s_{n_j}$. Let $n_j > 0$. Compare the averages for $N = n_j$ and for $N = n_{j + 1}$, and show that $s_{n_j} \to s$.
 +++
 Let the sum of the first $N$ partial sums be $N(s + \varepsilon_N)$ with $\varepsilon_N \to 0$. Between $n_j$ and $n_{j + 1}$ there are $n_{j + 1} - n_j$ equal terms. So
 
@@ -150,7 +150,7 @@ As $n_{j + 1} - n_j \ge (1 - \frac1q)n_{j + 1}$, we get $|s_{n_j} - s| \le \frac
 Let $0 \le n_1 < n_2 < \cdots$ be whole numbers and $q > 1$ with $n_{j + 1} \ge qn_j$ for all $j$. Let $a_n = 0$ for all $n$ that are not among the $n_j$. If the averages of the partial sums of $\sum a_n$ tend to $s$, then the series converges to $s$.
 :::
 
-For waves this says: whatever the averages $\sigma_Nf(x)$ do at a single point, the partial sums $S_Nf(x)$ do as well, if the frequencies of $f$ have large gaps. Usually averages converge [much more easily](/read/dev.ana.tauberian.methods.doubling-for-ever) than sums.
+For waves this says: let the frequencies of $f$ have large gaps. If the averages $\sigma_Nf(x)$ converge at a single point, the partial sums $S_Nf(x)$ converge there, too, and to the same limit. Usually averages converge [much more easily](/read/dev.ana.tauberian.methods.doubling-for-ever) than sums.
 
 ::drills gaps
 
@@ -183,7 +183,7 @@ For the second part use $|a + b|^2 + |a - b|^2 = 2|a|^2 + 2|b|^2$.
 +++
 1. This holds for $k = 0$, and also for $Q_0$. If $P_k$ and $Q_k$ are such sums, then $e_{2^k}Q_k$ uses the frequencies from $2^k$ to $2^{k + 1} - 1$, each once. So $P_{k + 1}$ and $Q_{k + 1}$ are such sums, too.
 2. For $k = 0$ both sides are $2$. As $|e_{2^k}| = 1$, we get $|P_{k + 1}|^2 + |Q_{k + 1}|^2 = 2|P_k|^2 + 2|Q_k|^2$.
-3. So $|P_k| \le \sqrt{2m}$ everywhere, although $m$ waves of the size $1$ are added. The sum of the sizes of the shares is $m$. For $m = 1024$ the largest value is at most $46$. With the frequencies $3^j$ and any signs the theorem gives $m \le 2\max|f|$, so the largest value is at least $\frac m2 = 512$. Neighbours can be arranged so that they cancel each other everywhere. Frequencies with large gaps cannot, whatever the signs are.
+3. So $|P_k| \le \sqrt{2m}$ everywhere, although $m$ waves of the size $1$ are added. The sum of the sizes of the shares is $m$. For $m = 1024$ the largest value is at most $46$. With the frequencies $3^j$ and any signs the theorem gives $m \le 2\max|f|$, so the largest value is at least $\frac m2 = 512$. For neighbouring frequencies one can choose the signs so that the sum is never larger than $\sqrt{2m}$. For the powers of three every choice reaches at least $\frac m2$ somewhere.
 :::
 
 :::write boxes proof | How many weights?
@@ -196,6 +196,6 @@ Let $A$ be a set of $m$ positive whole numbers. Call $A$ a *good set of weights*
 In the first part the proof for large gaps used only one property of the $\lambda_k$. In the second part ask between which bounds all the sums lie.
 +++
 1. Take $R = \prod_{a \in A}(1 + \operatorname{Re}(u_ae_a))$ with the directions $u_a$ of the $c_a$. It is not negative. As the sums are different, the frequency $0$ occurs only for the choice $\varepsilon = 0$, so the integral is $1$. And the frequency $a$ occurs only once, with the coefficient $\frac{u_a}2$. The rest is as before.
-2. The sums are whole numbers between $-mn$ and $mn$. There are $2mn + 1$ such numbers, and the $3^m$ sums are different. So a good set in the numbers up to $n$ has only about $\log_3n$ elements, up to a small correction. Good sets are thin, even if they do not have large gaps everywhere.
+2. The sums are whole numbers between $-mn$ and $mn$. There are $2mn + 1$ such numbers, and the $3^m$ sums are different. For $m \ge 1$ this gives $m \le \log_3n + \log_3(2m + 1)$. So a good set in the numbers up to $n$ has at most $\log_3n$ elements and a few more: as $m$ is at most a multiple of $\ln n$ for $n \ge 2$, the second term is at most of the size of $\ln\ln n$ for large $n$. Good sets are thin, even if they do not have large gaps everywhere.
 3. No. There are $3^4 = 81$ choices, but the sums lie between $-21$ and $21$, so there are at most $43$ different ones. A good set is $\{1, 6, 9\}$. If two choices give the same sum, their difference is $a + 6b + 9c = 0$ with $a$, $b$, $c$ between $-2$ and $2$. So $3$ divides $a$, and $a = 0$. Then $2b + 3c = 0$, so $3$ divides $b$, and $b = c = 0$. The two choices are the same. And $9 < 2 \cdot 6$.
 :::

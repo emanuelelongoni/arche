@@ -69,7 +69,7 @@ The shares are bounded: $|\hat f(n)| \le \max|f|$. And $e^{-4\pi^2n^2t}$ falls f
 
 So the ring is smooth *at once*. However rough the temperature was, after a billionth of a second it has derivatives of all orders.
 
-This has a price. Suppose we know the temperature now, and want to know what it was before. Then we must *divide* the shares by these tiny factors. If we knew the present exactly, this would give the past. But let the height of the tenth wave be wrong by only $10^{-12}$ degrees. If the first wave has sunk to a half, this error is multiplied by $2^{100}$, and the result is wrong by more than $10^{18}$ degrees. [From a measurement one cannot compute the past of a warm ring.][^past]
+This has a price. Suppose we know the temperature now, and want to know what it was before. Then we must *divide* the shares by these tiny factors. If we knew the present exactly, this would give the past. But let the height of the tenth wave be wrong by only $10^{-12}$ degrees. If the first wave has sunk to a half, this error is multiplied by $2^{100}$, and the result is wrong by more than $10^{18}$ degrees. The faster the wave, the worse it is: [an error as small as one likes can make the computed past as wrong as one likes][^past], if it lies in a wave that is fast enough.
 
 ::live ana-fourier/fading show=back
 
@@ -184,7 +184,7 @@ So for the edge there was no trouble like that at $t = 0$, because the weight ca
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A linear equation that treats all places alike treats each wave by itself. So solve it for one wave, and add up.
-- Under the heat equation the wave with $n$ crests fades like $e^{-4\pi^2n^2t}$. So a ring is smooth at once, and the smallest error of a measurement hides its past.
+- Under the heat equation the wave with $n$ crests fades like $e^{-4\pi^2n^2t}$. So a ring is smooth at once, and a very small error in a fast wave can make the computed past very wrong.
 - The limit $t \to 0$ needs another tool: the highest temperature never rises.
 - Prove a bound for all functions, the claim for easy ones, and then approximate.
 - From the values on a circle one gets a harmonic function inside, as an average with a positive weight.

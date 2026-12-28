@@ -8,11 +8,11 @@ universe u
 open Function
 variable {X Y Z : Type u}
 
-instance finiteHom [Finite X] [Finite Y] (T : X → X → Prop) (G : Y → Y → Prop) :
+local instance finiteHom [Finite X] [Finite Y] (T : X → X → Prop) (G : Y → Y → Prop) :
     Finite (T →r G) :=
   Finite.of_injective (fun f : T →r G => f.toFun) (fun _ _ h => RelHom.ext (congrFun h))
 
-instance finitePart [Finite X] : Finite (Setoid X) :=
+local instance finitePart [Finite X] : Finite (Setoid X) :=
   Finite.of_injective (fun s : Setoid X => s.r)
     (fun _ _ h => Setoid.ext fun x y => iff_of_eq (congrFun (congrFun h x) y))
 

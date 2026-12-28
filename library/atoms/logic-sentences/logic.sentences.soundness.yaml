@@ -9,9 +9,11 @@ body: |-
 
   In particular a sentence that is derivable without assumptions is true in every structure, and $\bot$ is not derivable without assumptions.
 
-  *What it is for.* To show that $\varphi$ is not derivable from $\Gamma$, one would have to survey all derivations. By the theorem one structure is enough in which $\Gamma$ is true and $\varphi$ is false.
+  *What it is for.* How can one rule out all derivations of $\varphi$ from $\Gamma$ at once? By the theorem it is enough to give one structure and one assignment for which all formulas of $\Gamma$ are true and $\varphi$ is false.
 
-  *The converse.* What is true in all structures in which $\Gamma$ is true is derivable from $\Gamma$. This is Gödel's completeness theorem. It is not proved here. For formulas without quantifiers it is [[logic.models.completeness]], and for a calculus of another form and a language without the equality sign it is part (a) of [[logic.proof-theory.calculus]].
+  *The converse.* Let $\Gamma$ consist of sentences, and let $\varphi$ be a sentence that is true in every structure in which $\Gamma$ is true. Then $\varphi$ is derivable from $\Gamma$. This is Gödel's completeness theorem, for countable languages [[logic.truth.completeness]]. For formulas with free variables it fails for the rules as they stand: wherever $x=x$ is true, $\forall x\;x=x$ is true, but it is not derivable from $x=x$. The corresponding theorem of propositional logic is [[logic.models.completeness]], and for a calculus of another form and a language without the equality sign it is part (a) of [[logic.proof-theory.calculus]].
+
+  *Why $\forall x\;x=x$ is not derivable from $x=x$.* Read a derivation backwards from its last line $x=x\vdash\forall x\;x=x$. No rule read backwards removes an assumption, so $x=x$ is an assumption in every line. Since $x$ is free in it, two rules are never used, the one that proves a formula $\forall x\,\varphi$ and the one that uses a formula $\exists x\,\varphi$. Now give each formula a value, which is not its truth in a structure. Equations get "true". $\bot$ and the formulas made of a relation symbol and terms get "false". For *and*, *or* and *if* the usual tables hold. Every $\forall x\,\varphi$ gets "false" and every $\exists x\,\varphi$ gets "true". If $y$ is another variable than $x$, then $\forall y\,\varphi$ and $\exists y\,\varphi$ get the value of $\varphi$. Putting a term for a variable does not change a value. One checks for each of the other rules that it keeps the following property of a line: if all its assumptions have the value "true", so has its conclusion. The last line does not have this property.
 source:
   path: docs/commissions/first-words/README.md
   original: true

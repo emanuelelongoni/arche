@@ -15,7 +15,9 @@ body: |-
 
 
 
-  **The two proofs compared.** The refinement proof works with series: it needs the refinement theorem, and it gives the four inequalities by one method. The length-drop proof never refines anything. It uses only that lengths add over a normal subgroup and its quotient, and it yields a statement about two subnormal subgroups, with no series in sight. The refinement proof is the one that generalises to operators (replace "subnormal" by "admissible" throughout, [[grp.series.operator-jordan-holder]]); the length-drop proof is the one to remember when a quick bound is needed, as in Exercise 21.
+  **The two proofs compared.** The refinement proof works with series: it needs the refinement theorem, and it gives the four inequalities by one method. The length-drop proof never refines anything. It uses only that lengths add over a normal subgroup and its quotient, and it yields a statement about two subnormal subgroups, with no series in sight. The length-drop proof is the one to remember when a quick bound is needed, as in Exercise 21.
+
+  The refinement proof also covers groups with operators. There the chain must be a $W$-series without repeated terms: each term is admissible and normal in the one before it. Then part 4 of [[grp.series.operator-jordan-holder]] bounds its length by $l_W(G)$. It is not enough that the terms are admissible. If $W$ is empty, every subgroup is admissible, and $A_5 > \langle (1\,2)(3\,4) \rangle > 1$ has two steps although $l(A_5) = 1$.
 source:
   path: lessons/groups/series/14-mixed-sheet.md
   first: 279
@@ -35,8 +37,8 @@ annotations:
   uses_note:
   - '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
   packaging:
-  - 'Step 2 is the reusable part: among subnormal subgroups, $H < K$ implies $l(H) < l(K)$. It fails for
-    subgroups that are not subnormal: $A_4 < A_5$, and $l(A_4) = 3 > 1 = l(A_5)$.'
+  - 'Step 2 is the reusable part: among subnormal subgroups, $H < K$ implies $l(H) < l(K)$. It fails for subgroups
+    that are not subnormal: $A_4 < A_5$, and $l(A_4) = 3 > 1 = l(A_5)$.'
 requires:
 - atom: grp.series.length-additive
   capability: apply
@@ -47,3 +49,9 @@ requires:
 - atom: grp.series.composition-series
   capability: interpret
   reason: Identify the chains that have simple quotients at every step.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMixedSheet1/Length.lean
+  declaration: Arche.Lessons.Astra.SeriesMixedSheet1.Length.byDrops
+  scope: Full finite-group chain bound and equality criterion. Splice at normal steps for length additivity, skip
+    repetitions, and count the strict drops without refining the given chain. The closing comparison about operators
+    is separate.

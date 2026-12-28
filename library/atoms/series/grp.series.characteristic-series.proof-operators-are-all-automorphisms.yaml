@@ -45,19 +45,17 @@ annotations:
   - '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
     [[grp.series.chief-jordan-holder]].'
   packaging:
-  - 'No new argument is needed for existence, refinement or uniqueness: the choice $W = \operatorname{Aut}(G)$
-    turns the operator theorems into statements about characteristic subgroups, as the choice $W = \operatorname{Inn}(G)$
-    turned them into statements about chief series. The only step special to this case is part 3, where
-    an automorphism of $G$ is pushed down to a factor.'
+  - 'No new argument is needed for existence, refinement or uniqueness: the choice $W = \operatorname{Aut}(G)$ turns
+    the operator theorems into statements about characteristic subgroups, as the choice $W = \operatorname{Inn}(G)$
+    turned them into statements about chief series. The only step special to this case is part 3, where an automorphism
+    of $G$ is pushed down to a factor.'
 requires:
 - atom: grp.series.special-cases-of-operators
   capability: apply
-  reason: Identify characteristic subgroups as the subgroups invariant under all automorphisms of the ambient
-    group.
+  reason: Identify characteristic subgroups as the subgroups invariant under all automorphisms of the ambient group.
 - atom: grp.series.operator-composition-series
   capability: interpret
-  reason: Translate the impossibility of inserting a characteristic subgroup into operator simplicity of a
-    factor.
+  reason: Translate the impossibility of inserting a characteristic subgroup into operator simplicity of a factor.
 - atom: grp.series.operator-jordan-holder
   capability: apply
   reason: Match factors of two characteristic series by isomorphisms respecting all operators.
@@ -70,3 +68,8 @@ requires:
 - atom: grp.series.finite-normal-series-refine-to-chief-series
   capability: apply
   reason: Refine a characteristic series to a chief series and analyse when both lengths agree.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMixedSheet1/Characteristic.lean
+  declaration: Arche.Lessons.Astra.SeriesMixedSheet1.Characteristic.certificate
+  scope: All four numbered parts and identification with composition series for the automorphism action. Lengths
+    compared for arbitrary characteristic and chief series. The separately cited example is outside this proof.

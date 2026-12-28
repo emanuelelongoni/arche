@@ -28,8 +28,8 @@ readings:
       - run four tests in a fixed order (prime power, twice an odd number, a forced Sylow subgroup, the factorial) and find the orders up to two hundred that pass them, $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$
     needs:
       sylow/conjugacy: The possible numbers.
-      index/small-index: A subgroup of index $k$ puts a simple group into $S_k$.
-      fixed-points/conjugating-itself: A group of prime power order has a centre, so it is simple only if its order is prime.
+      index/small-index: A proper subgroup of finite index $k$ puts a simple group into $S_k$.
+      fixed-points/conjugating-itself: A nontrivial group of prime power order has a nontrivial centre, so it is simple only if its order is prime.
     helps:
       small-groups/p2q: The first orders in which elements are counted.
     atoms: [grp.sylow.index-below-p, grp.sylow.no-room-for-a-second-sylow, grp.sylow.sylow-count-factorial, grp.actions.simple-group-embeds-in-an,
@@ -47,6 +47,7 @@ readings:
       grp.classification.order-30: The smallest order that is a product of three different primes, for the exercises.
     leads:
       counting-means/what-counting-twice-gives: A simple group of order $30$ would need $44$ elements of orders $3$ and $5$, and there is no room. There you find the simplest such count. With more objects than boxes, some box holds at least two, because one box is at least average.
+      whole-numbers/what-norm-and-trace-tell: The sign of the permutation $x \mapsto tx$ is the determinant of its matrix. For numbers in a number field the determinant of $x \mapsto \alpha x$ is the norm, and it tells which whole numbers have a whole inverse.
     note: >-
       At $30$ assume that the group is simple and count: $6 \cdot 4 + 10 \cdot 2$ is more than $29$. The stronger
       statement on order $30$ is not needed. At $4095$ say why the subgroup of order $13$ in the normaliser of a Sylow
@@ -111,6 +112,7 @@ readings:
       examples: [grp.linear.eg-element-orders-in-the-groups-of-order-168]
     leads:
       projective/when-plane-made-only-points: The matrices in $GL_3(\mathbb{F}_2)$ are the symmetries of the smallest projective plane, which has seven points and seven lines.
+      annihilate/when-one-vector-carry-whole: Let $g$ be a two by two matrix over a field that is not a multiple of $I$. Only the matrices $\alpha I + \beta g$ commute with $g$, because $v$ and $gv$ form a basis for some vector $v$. The same proof works in every dimension. If $v, gv, g^2v, \dots$ span the space, only polynomials in $g$ commute with $g$.
     note: >-
       Define both actions, on the line and on the plane. The three matrices obey the relations, but this alone does
       not make them a presentation. Show that they generate, by transvections, and that the group with these relations
@@ -124,8 +126,8 @@ readings:
     exists: dev.grp.small-simple.one-six-eight.eight-points
     answer: >-
       By its eight Sylow $7$-subgroups. The group acts on them faithfully, and one of them with its normaliser gives
-      coordinates: the eight points become the projective line over $\mathbb{F}_7$. One more element, which exchanges
-      two points, generates the group with that normaliser, and so the group is $PSL_2(\mathbb{F}_7)$.
+      coordinates: the eight points become the projective line over $\mathbb{F}_7$. One more element, $z\mapsto-1/z$, which exchanges
+      $0$ and $\infty$ and the other six points in pairs, generates the group with that normaliser, and so the group is $PSL_2(\mathbb{F}_7)$.
     opening: >-
       A simple group of order $168$ has eight subgroups of order seven, and nothing else is given. One of them fixes
       itself and turns the other seven round in a circle. Can the eight be numbered so that every element of the group
@@ -177,7 +179,7 @@ readings:
       examples: [grp.classification.eg-order-144]
       refutes: [grp.classification.false-simple-order-not-prime-power]
     leads:
-      radicals/why-fifth-degree-fail: A group is solvable if it can be taken apart into abelian steps. The order $60$ is the first at which this can fail. It is also the first at which the group of an equation over the rational numbers can forbid a solution by radicals.
+      radicals/why-fifth-degree-fail: A group is solvable if it can be taken apart into abelian steps. The order $60$ is the first at which this can fail. So the group of an equation over the rational numbers must have at least $60$ elements to forbid a solution by radicals. There you meet one with $120$.
 
   - id: characters
     question: What do representations prove about orders?
@@ -227,7 +229,7 @@ readings:
       commute with so little?
     able:
       - show that the order of the centraliser of one involution bounds the order of a finite simple group
-      - explain why the search for simple groups began with involutions
+      - explain why centralisers of involutions were a starting point for the classification of the finite simple groups
     needs:
       index/small-index: A proper subgroup of bounded index bounds the order of a simple group.
       orbit-counting/conjugates: Classes are counted through centralisers.

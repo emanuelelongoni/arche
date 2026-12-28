@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A derivative becomes a factor'
+  ask: '$f$ has the period $1$ and a continuous derivative. What does the derivative do to the shares, and why does nothing
+    remain from the ends?'
+  say: 'It multiplies the share at $n$ by $2\pi in$. One integrates by parts, and $f(1) - f(0) = 0$, because $f$ closes up
+    after a round. So $k$ continuous derivatives give $n^k\hat f(n) \to 0$ for $|n| \to \infty$.'
+- part: 'Jumps and corners'
+  ask: 'How does one see a jump in the shares, and how a corner?'
+  say: 'Let the function be smooth on finitely many pieces of the round, up to the ends of each piece. At a jump integration by
+    parts leaves a term: $n\hat f(n)$ stays bounded and does not tend to $0$. If the function is continuous and has a corner,
+    a jump of the slope, this comes one integration later and is true of $n^2\hat f(n)$. The rougher
+    the function, the more it needs of the fast waves.'
+- part: 'The way back'
+  ask: 'The shares of a continuous function with the period $1$ fall faster than every power. Why must the function have
+    derivatives of all orders?'
+  say: 'Then $\sum|n|^k|\hat f(n)|$ is finite for every $k$. So one may differentiate the series term by term, $k$ times,
+    since each new series converges uniformly. And the sum of the series is $f$, because the shares determine a
+    continuous function.'
+- part: 'A gap'
+  ask: 'One continuous derivative gives $n\hat f(n) \to 0$ for $|n| \to \infty$. Is this also enough for one?'
+  say: 'No. With waves only at $2, 4, 8, \dots$ one can have $n\hat f(n) \to 0$ although the numbers $|2\pi
+    n\hat f(n)|^2$ have an infinite sum. But for a continuous $f''$ the squares of the sizes of its shares have a finite sum. This
+    stronger fact also gives $\sum|\hat f(n)| < \infty$, so the partial sums tend to $f$ uniformly.'

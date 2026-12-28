@@ -11,7 +11,10 @@ def NaturalFamily (t : Family) := ∀ {M N : Type} [AddCommGroup M] [AddCommGrou
 lemma reduce (t : Family) (h : NaturalFamily t) {a b : ℕ} [NeZero a] [NeZero b]
     (d : b ∣ a) :
     t (ZMod b) 1 = ZMod.castHom d (ZMod b) (t (ZMod a) 1) := by
-  simpa only [RingHom.toAddMonoidHom_eq_coe, RingHom.coe_coe, map_one] using (h (ZMod.castHom d (ZMod b)).toAddMonoidHom 1).symm
+  let f := ZMod.castHom d (ZMod b)
+  have e : t (ZMod b) (f 1) = f (t (ZMod a) 1) := (h f.toAddMonoidHom 1).symm
+  rw [map_one] at e
+  exact e
 
 theorem forced (t : Family) (h : NaturalFamily t) (v : t (ZMod 60) 1 = 47) :
     t (ZMod 10) 1 = 7 ∧ t (ZMod 6) 1 = 5 ∧ t (ZMod 12) 1 = 11 ∧ t (ZMod 3) 1 = 2 := by

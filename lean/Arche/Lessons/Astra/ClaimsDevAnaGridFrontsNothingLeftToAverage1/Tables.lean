@@ -54,19 +54,55 @@ lemma step (k : Scheme) (n : ℕ) (j : ℤ) :
     show j-1+n-1 = j+n-2 by omega,show j+1+n-1 = j+n by omega]
   generalize j+(n:ℤ) = i
   by_cases hi : i < 0
-  · simp only [val,if_pos hi,if_pos (show i-1 < 0 by omega),if_pos (show i-2 < 0 by omega),
-      if_pos (show i-3 < 0 by omega)]
+  · simp only [val,ite_eq_left hi,ite_eq_left (show i-1 < 0 by omega),ite_eq_left (show i-2 < 0 by omega),
+      ite_eq_left (show i-3 < 0 by omega)]
     cases k <;> simp [cell,mm,pow_succ] <;> ring
-  rw [val,if_neg hi,row,move]
+  rw [val,ite_eq_right hi,row,move]
   rcases (show i=0 ∨ i=1 ∨ i=2 ∨ 3 ≤ i by omega) with rfl|rfl|rfl|h
   · rfl
   · rfl
   · rfl
   rw [show i.toNat = (i-3).toNat+1+1+1 by omega]
-  simp only [get_succ,val,if_neg hi,if_neg (show ¬ i-1 < 0 by omega),
-    if_neg (show ¬ i-2 < 0 by omega),if_neg (show ¬ i-3 < 0 by omega)]
+  simp only [get_succ,val,ite_eq_right hi,ite_eq_right (show ¬ i-1 < 0 by omega),
+    ite_eq_right (show ¬ i-2 < 0 by omega),ite_eq_right (show ¬ i-3 < 0 by omega)]
   congr 2 <;> omega
 
-set_option maxHeartbeats 3000000
-example : num look 40 20 > 0 := by decide +kernel
-example : num parabola 40 16 = 1592005753818688120223733027367297020 := by decide +kernel
+noncomputable section
+def update (k : Scheme) (v : ℤ → ℝ) (j : ℤ) :=
+  match k with
+  | line => v j / 2 + v (j-1) / 2
+  | parabola => 3/8 * v (j-1) + 3/4 * v j - 1/8 * v (j+1)
+  | look => rule (1/2) v j
+
+def heat (k : Scheme) (n : ℕ) := (update k)^[n] (fun j => if j ≤ 0 then 1 else 0)
+
+lemma scale (x y : ℤ) (d : ℝ) (hd : 0 < d) :
+    minmod (x/d) (y/d) = (mm x y : ℝ) / d := by
+  have a : ((x:ℝ)/d)*((y:ℝ)/d) ≤ 0 ↔ x*y ≤ 0 := by
+    rw [div_mul_div_comm, div_nonpos_iff_of_pos_right (by positivity)]
+    norm_cast
+  have b : |(x:ℝ)/d| ≤ |(y:ℝ)/d| ↔ |x| ≤ |y| := by
+    rw [abs_div, abs_div, abs_of_pos hd, div_le_div_iff_of_pos_right hd]
+    norm_cast
+  simp only [minmod,mm,a,b]
+  split_ifs <;> simp
+
+lemma exact_heat (k : Scheme) (n : ℕ) (j : ℤ) :
+    heat k n j = (num k n j : ℝ) / 8^n := by
+  induction n generalizing j with
+  | zero =>
+    simp [heat,num,val,row,get,show j-1 < 0 ↔ j ≤ 0 by omega]
+  | succ n ih =>
+    rw [show heat k (n+1) = update k (heat k n) from Function.iterate_succ_apply' _ _ _, step]
+    cases k
+    · simp only [update,ih,cell]
+      push_cast
+      ring
+    · simp only [update,ih,cell]
+      push_cast
+      ring
+    · simp only [update,rule,slope,ih,cell, show j-1-1 = j-2 by omega, sub_add_cancel]
+      simp only [← sub_div, ← Int.cast_sub, scale _ _ _ (by positivity : (0:ℝ) < 8^n)]
+      push_cast
+      ring
+

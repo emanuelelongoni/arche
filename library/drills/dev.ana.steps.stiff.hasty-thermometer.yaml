@@ -136,18 +136,18 @@ piles:
     marks: {purpose: compare-methods, capability: select, about: [ana.steps.trapezium], needs: [], world: a motion on a
         circle, load: 2, belief: A more exact method keeps the circle.}
     form: choice
-    question: The solutions of $y' = iy$ go round on circles in the complex plane. For which methods do the calculated values
-      stay on a circle around $0$, for every $h > 0$ and every start?
+    question: The solutions of $y' = iy$ go round on circles in the complex plane. For which methods do all calculated
+      values have the same distance from $0$ as the start, for every $h > 0$ and every start?
     options:
     - Euler's method
     - The implicit method of Euler
     - The trapezium rule
     - The midpoint method $z \mapsto z + hf(z + \frac h2f(z))$
     notes:
-    - It goes outwards.
-    - It goes inwards.
+    - From a start other than $0$ it goes outwards.
+    - From a start other than $0$ it goes inwards.
     - ''
-    - It goes outwards, but only a little.
+    - From a start other than $0$ it goes outwards. For small $h$ one step does so only slightly.
     answer: 2
     explanation: The factors are $1 + ih$ with the absolute value $\sqrt{1 + h^2} > 1$, then $\frac{1}{1 - ih}$ with $\frac{1}{\sqrt{1
       + h^2}} < 1$. For the trapezium rule $2 + ih$ and $2 - ih$ have the same absolute value. For the midpoint method the

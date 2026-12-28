@@ -26,8 +26,10 @@ piles:
     explanation: Each new value is a quarter of both neighbours and half of the place itself. At the place $2$ this is $0
       + 4 + 1$, at the place $3$ it is $2 + 2 + 0$. Together the new values are $12$ again. Heat is only moved.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved2/Small.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved2.Small.three_places
+      scope: "Computes all four new temperatures, conservation of their sum and zero values everywhere else on the integer grid."
   - id: dev.ana.grid.heat.forty-steps-saved/how-many-steps
     marks: {purpose: price-of-a-finer-picture, capability: apply, about: [ana.grid.heat-steps], needs: [], world: a rod,
       load: 2, belief: Twice as many pieces need twice as many steps.}
@@ -36,13 +38,13 @@ piles:
     rows:
     - Least number of steps with $s \le \frac12$
     - By what is this number multiplied for $100$ pieces?
-    - By what is the work multiplied, if each place costs the same in each step?
+    - By what is the work multiplied, if each piece costs one unit of work in each step?
     answer:
     - 1000
     - 4
     - 8
     explanation: Here $h^2 = \frac1{2500}$, so $k \le \frac1{5000}$, and $\frac15$ divided by this is $1000$. With $100$
-      pieces $h^2$ is a quarter, so there are four times as many steps, each with twice as many places.
+      pieces $h^2$ is a quarter, so there are four times as many steps, each with twice as many pieces.
     lean:
       status: open
       scope: To be written.
@@ -73,8 +75,10 @@ piles:
       the new ones let the first be $a$ and the two others $b$. Then $a = 4 + 2(b - a)$ and $b = 0 + (a - b)$, so $a = 2b$
       and $b = 1$. The values $2, 1, 1$ lie between $0$ and $4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved2/Small.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved2.Small.ring_of_three
+      scope: "Computes all three explicit temperatures and characterizes the unique implicit triple by both directions of the equations."
   - id: dev.ana.grid.heat.forty-steps-saved/very-long-step
     marks: {purpose: safe-is-not-exact, capability: recognise, about: [ana.grid.heat-implicit], needs: [], world: a ring,
       load: 2, belief: A step that is always safe is also exact.}
@@ -98,13 +102,15 @@ piles:
       $s > 0$. The equations have exactly one solution. The bound for the error contains the length of the step, so a very
       long one may be far from the truth. Adding all equations shows that the sum of all values does not change.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved2/Long.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved2.Long.certificate
+      scope: "For every nonempty ring at s=1000 proves existence, uniqueness, both temperature bounds and conservation. A smooth periodic heat solution has arbitrarily large error at every site for one step at unit spacing."
   - id: dev.ana.grid.heat.forty-steps-saved/ten-neighbours
     marks: {purpose: heat-has-no-speed, capability: recognise, about: [ana.grid.heat-reach], needs: [], world: a line, load: 2,
       belief: With enough neighbours one may take steps in proportion to the distance.}
     form: choice
-    question: A rule asks ten old neighbours on each side, with excellent weights. The steps have the length $k = \frac
+    question: A rule asks ten old neighbours on each side, with any weights one likes. The steps have the length $k = \frac
       h{100}$ on every grid. What can one say for a line without ends?
     options:
     - It converges to the truth for every start.
@@ -121,5 +127,7 @@ piles:
       away is felt too. The weights play no role in this. For $h \to 0$ the quotient $\frac kh$ stays $\frac1{100}$ and
       does not go to $0$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved2/Reach.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved2.Reach.certificate
+      scope: "For any target and positive time, a continuous nonnegative compactly supported start gives zero for every weight choice despite a positive heat integral. A strictly positive averaging rule stays bounded."

@@ -26,8 +26,10 @@ piles:
     explanation: From $-1$ to $0$ the front rises by $0.1$, so $a_{-1} = -0.1$. Then it falls by $a_0 = 0.5$ and by $a_1
       = 0.6$. The mean jump is $0.6 \cdot 1 + (-0.1)(-1) = 0.7$ columns.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage2.Weights.certificate
+      scope: "Attainability, forced weights, mean jump and exact affine shift for arbitrary finitely supported rules."
   - id: dev.ana.grid.fronts.nothing-left-to-average/which-orderly
     marks: {purpose: orderly-by-signs, capability: recognise, about: [ana.grid.no-order], needs: [], world: a front, load: 1,
       belief: A sum of one is enough for an average.}
@@ -51,8 +53,10 @@ piles:
       and none is negative. The second rule has the weight $-\frac12$ at the place itself. The last one has $-\frac14$ at
       the right neighbour. That the sum is $1$ does not help.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage2/Order.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage2.Order.certificate
+      scope: "All four options on nonincreasing real tables on the integers, including step-front counterexamples."
 - name: spread
   title: How far do they jump?
   show: 2
@@ -77,8 +81,10 @@ piles:
       $j^2$ at the place $0$ the rule gives $\sum a_m m^2 = \frac12 + 1 = \frac32$, and right would be $1$. The excess is
       the spread.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage2/Spread.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage2.Spread.certificate
+      scope: "Exact weighted mean, variance and excess for the translated square at zero."
   - id: dev.ana.grid.fronts.nothing-left-to-average/width
     marks: {purpose: width-of-the-blur, capability: apply, about: [ana.grid.no-order], needs: [], world: a front, load: 2,
       belief: A grid that is four times finer has a front that is four times sharper.}
@@ -97,8 +103,10 @@ piles:
     explanation: $16 \cdot \frac14 = 4$ and $64 \cdot \frac14 = 16$. With columns that are four times narrower one needs
       four times as many steps for the same time. The slope is twice as many columns wide, and in metres it is half as wide.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage2/Width.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage2.Width.certificate
+      scope: "Both numerical widths and the factor of two for any positive starting width and step count after quadrupling steps."
 - name: look
   title: Choose the slope
   show: 2
@@ -122,8 +130,10 @@ piles:
     explanation: At $1$ the differences are $0$ and $-0.4$, so the slope is $0$. At $2$ they are $-0.4$ and $-0.1$, and
       at $3$ they are $-0.1$ and $-0.5$. The gentler one is $-0.1$ both times.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage2/Slopes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage2.Slopes.certificate
+      scope: "All three slopes using the very same limiter as the rule in which-door."
   - id: dev.ana.grid.fronts.nothing-left-to-average/which-door
     marks: {purpose: where-the-theorem-ends, capability: recognise, about: [ana.grid.no-order], needs: [], world: a theorem,
       load: 2, belief: The theorem only holds for few neighbours.}
@@ -145,5 +155,7 @@ piles:
       at the table. The rule asks only two places to the left and one to the right, so the number of neighbours is not the
       reason, and the theorem holds for any number of them. The value of $r$ is not a whole number either.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage2/Look.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage2.Look.certificate
+      scope: "Four-point dependence, local range and preservation of falling fronts on the closed unit interval. Nonadditivity rules out any finite fixed weights on the open interval, including the nonintegral half step. That the theorem of Godunov allows any finite number of neighbours is ana.grid.no-order and is not repeated here. The greater exactness of the rule, which the question presupposes, is not proved."

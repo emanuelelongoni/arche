@@ -5,7 +5,7 @@ Written by Opus 5.6 on 28 December 2026. The inquiry `ramsey` tells the theorem 
 ## What the library had
 - That the statement is true: `comb.disorder.large-sets`, with a certificate.
 - The theory: `logic.proof-theory.arithmetic`, which has a symbol for every primitive recursive function.
-- `logic.models.compactness`, `logic.diagonal.ackermann`, `logic.diagonal.fixed-point`, `logic.sentences.soundness`.
+- `logic.models.compactness`, `logic.diagonal.ackermann`, `logic.diagonal.fixed-point`, `logic.proof-theory.calculus`.
 
 ## The proof
 It goes back to the models of Kirby and Paris (initial segments) and to the functions of Kanamori and McAloon (values below the least element). It does not use Gödel's theorems, and nothing has to be proved inside arithmetic.

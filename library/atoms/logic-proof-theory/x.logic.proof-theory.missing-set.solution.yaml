@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. In a model of $\mathrm{PA}$ an element that is at most $\overline n$ is one of $\overline0,\ldots,\overline n$, because $\mathrm{PA}$ proves for each single $n$ that $x\le\overline n$ implies $x=\overline0\lor\cdots\lor x=\overline n$. So if none of $r,c,m$ is larger than every numeral, all three are numerals of ordinary numbers. The conditions $1\le r\le m$ and $1\le c$ then hold for these numbers in $\mathbb N$ too, since $\mathrm{PA}$ decides them by computation. By part (b) of [[logic.proof-theory.paris-harrington]] $\mathrm{PA}$ proves that there is $N$ with $P(r,c,m,N)=0$. So there is such an $N$ in $I$, a contradiction.
 
-  *Step 2.* Part (b) holds. In $I$ all axioms of $\mathrm{PA}$ and the sentence $\neg\mathrm{PH}$ are true. The rules of logic lead from true statements to true ones, so a contradiction that could be derived from them would be true in $I$ [[logic.sentences.soundness]]. The sentence $\neg\mathrm{PH}$ is false in $\mathbb N$ by part (a) of the theorem. $\blacksquare$
+  *Step 2.* Part (b) holds. In $I$ all axioms of $\mathrm{PA}$ and the sentence $\neg\mathrm{PH}$ are true. By parts (a) and (b) of [[logic.proof-theory.calculus]] everything that can be derived from them is true in $I$, and a contradiction is not. The sentence $\neg\mathrm{PH}$ is false in $\mathbb N$ by part (a) of the theorem. $\blacksquare$
 source:
   path: docs/commissions/trust-2026-12/16-paris-harrington.md
   original: true
@@ -22,8 +22,8 @@ solves: x.logic.proof-theory.missing-set
 requires:
 - atom: logic.proof-theory.paris-harrington
   capability: apply
-  reason: Use the proofs of the single cases, and that the sentence is not provable.
-- atom: logic.sentences.soundness
+  reason: Use the proofs of the single cases, and that the sentence is true in the whole numbers.
+- atom: logic.proof-theory.calculus
   capability: apply
   reason: See that nothing false in a model of the axioms can be derived from them.
 parts:

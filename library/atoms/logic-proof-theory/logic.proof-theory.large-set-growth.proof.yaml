@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Suppose that it does not. Then for all $r,c\ge1$ and every $m_0\ge r$ there is $m\ge m_0$ such that no $y<R(r,c,m)$ satisfies $g(m,y)=0$. Let $q$ be a function symbol such that $q(r,c,m,N)=0$ holds exactly if no $y<N$ satisfies $g(m,y)=0$. So for all $r,c\ge1$ there are infinitely many $m\ge r$ with $q(r,c,m,R(r,c,m))=0$. Take $M$, $I$, $\rho,\gamma,\mu$ and $b$ from [[logic.proof-theory.below-the-large-set]]. Since $I$ is a model of $\mathrm{PA}$ and $\mu\in I$, there is $y\in I$ with $g(\mu,y)=0$. This is also true in $M$. As $b\notin I$, we have $y<b$. But $q(\rho,\gamma,\mu,b)=0$ is true in $M$. The equivalence that describes $q$ is a sentence that is true in $\mathbb N$, so it is true in $M$, and no $y<b$ satisfies $g(\mu,y)=0$. This is a contradiction.
+  *Step 1.* Part (a) holds. Suppose that it does not. Then for all $r,c\ge1$ and every $m_0\ge r$ there is $m\ge m_0$ such that no $y<R(r,c,m)$ satisfies $g(m,y)=0$. Let $q$ be a function symbol such that $q(r,c,m,N)=0$ holds exactly if no $y<N$ satisfies $g(m,y)=0$. So for all $r,c\ge1$ there are infinitely many $m\ge r$ with $q(r,c,m,R(r,c,m))=0$. Take $M$, $I$, $\rho,\gamma,\mu$ and $b$ from [[logic.proof-theory.below-the-large-set]]. The set $I$ is a model of $\mathrm{PA}$, so what $\mathrm{PA}$ proves is true in $I$, by parts (a) and (b) of [[logic.proof-theory.calculus]]. As $\mu\in I$, there is $y\in I$ with $g(\mu,y)=0$. This is also true in $M$. As $b\notin I$, we have $y<b$. But $q(\rho,\gamma,\mu,b)=0$ is true in $M$. The equivalence that describes $q$ is a sentence that is true in $\mathbb N$, so it is true in $M$, and no $y<b$ satisfies $g(\mu,y)=0$. This is a contradiction.
 
   *Step 2.* Part (b) holds. Let $e$ be the symbol of the function that is defined by $e(x,y)=0$ for $x=y$ and $e(x,y)=1$ otherwise. It can be defined such that $\mathrm{PA}$ proves $e(x,x)=0$, for example with the distance of $x$ and $y$. Let $g(x,y)=e(f(x),y)$. Then $\mathrm{PA}$ proves $g(x,f(x))=0$ and so $\forall x\,\exists y\ g(x,y)=0$. In $\mathbb N$ only $y=f(m)$ satisfies $g(m,y)=0$. So the claim follows from (a).
 
@@ -25,6 +25,9 @@ requires:
 - atom: logic.proof-theory.below-the-large-set
   capability: apply
   reason: Find a model of arithmetic that ends before R.
+- atom: logic.proof-theory.calculus
+  capability: apply
+  reason: What arithmetic proves is true in this model.
 parts:
 - id: idea
   title: The idea

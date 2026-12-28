@@ -140,3 +140,47 @@ theorem five :
     decide +kernel
 
 end Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting
+
+namespace Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting
+set_option autoImplicit false
+noncomputable section
+
+variable {m n : ℕ} {α : Type*} [LinearOrder α]
+
+def sorted (x : Fin n → α) := x ∘ Tuple.sort x
+
+/-- Sorting conserves the number of entries at or below any threshold. -/
+lemma below (x : Fin n → α) (t : α) :
+    (Finset.univ.filter (fun i => sorted x i ≤ t)).card =
+    (Finset.univ.filter (fun i => x i ≤ t)).card := by
+  have h := Equiv.sum_comp (Tuple.sort x) (fun i => if x i ≤ t then (1:ℕ) else 0)
+  simpa only [Finset.sum_boole,Nat.cast_id] using h
+
+lemma sorted_mono {x y : Fin m → α} (h : ∀ i, x i ≤ y i) (j : Fin m) :
+    sorted x j ≤ sorted y j := by
+  let t := sorted y j
+  have hx : Monotone (sorted x) := Tuple.monotone_sort x
+  have hy : Monotone (sorted y) := Tuple.monotone_sort y
+  have hj : j.val < (Finset.univ.filter fun i => sorted y i ≤ t).card :=
+    (Tuple.lt_card_le_iff_apply_le_of_monotone hy).mpr le_rfl
+  change sorted x j ≤ t
+  rw [← Tuple.lt_card_le_iff_apply_le_of_monotone hx,below]
+  rw [below] at hj
+  exact hj.trans_le (Finset.card_le_card (Finset.monotone_filter_right _ fun i _ hi =>
+    (h i).trans hi))
+
+def rows (x : Fin m → Fin n → α) (i : Fin m) := sorted (x i)
+def cols (x : Fin m → Fin n → α) (i : Fin m) (j : Fin n) := sorted (fun k => x k j) i
+
+theorem columns (x : Fin m → Fin n → α) :
+    (∀ i, Monotone (rows x i)) ∧
+    (∀ j, Monotone (fun i => cols (rows x) i j)) ∧
+    ∀ i, Monotone (cols (rows x) i) := by
+  have h : ∀ i, Monotone (rows x i) := fun i => Tuple.monotone_sort _
+  refine ⟨h,fun j => Tuple.monotone_sort (fun k => rows x k j),?_⟩
+  intro i j k hjk
+  exact sorted_mono (x := fun r => rows x r j) (y := fun r => rows x r k)
+    (fun r => h r hjk) i
+
+end
+end Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting

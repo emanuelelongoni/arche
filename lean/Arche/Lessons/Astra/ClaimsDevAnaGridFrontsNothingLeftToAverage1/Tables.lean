@@ -79,7 +79,7 @@ def heat (k : Scheme) (n : ℕ) := (update k)^[n] (fun j => if j ≤ 0 then 1 el
 lemma scale (x y : ℤ) (d : ℝ) (hd : 0 < d) :
     minmod (x/d) (y/d) = (mm x y : ℝ) / d := by
   have a : ((x:ℝ)/d)*((y:ℝ)/d) ≤ 0 ↔ x*y ≤ 0 := by
-    rw [div_mul_div_comm, div_nonpos_iff_of_pos_right (by positivity)]
+    rw [div_mul_div_comm, div_le_iff₀ (by positivity), zero_mul]
     norm_cast
   have b : |(x:ℝ)/d| ≤ |(y:ℝ)/d| ↔ |x| ≤ |y| := by
     rw [abs_div, abs_div, abs_of_pos hd, div_le_div_iff_of_pos_right hd]
@@ -101,8 +101,17 @@ lemma exact_heat (k : Scheme) (n : ℕ) (j : ℤ) :
     · simp only [update,ih,cell]
       push_cast
       ring
-    · simp only [update,rule,slope,ih,cell, show j-1-1 = j-2 by omega, sub_add_cancel]
+    · simp only [update,rule,Shared.slope,ih,cell, show j-1-1 = j-2 by omega, sub_add_cancel]
       simp only [← sub_div, ← Int.cast_sub, scale _ _ _ (by positivity : (0:ℝ) < 8^n)]
       push_cast
       ring
+
+/-- Displayed entries in hundredths, with strict errors excluding ties. -/
+theorem eight :
+    ∀ i : Fin 8,
+      |heat line 8 i.val - (![100,100,96,86,64,36,14,4] i : ℝ)/100| < 1/200 ∧
+      |heat parabola 8 i.val - (![95,106,117,99,56,21,5,1] i : ℝ)/100| < 1/200 := by
+  intro i
+  rw [exact_heat,exact_heat]
+  fin_cases i <;> norm_num [abs_lt] <;> norm_cast <;> decide +kernel
 

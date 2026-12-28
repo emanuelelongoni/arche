@@ -126,7 +126,7 @@ $$e^{2\pi i(\xi + m)n} = e^{2\pi i\xi n}$$
 for whole numbers $m$ and $n$. The frequencies $\xi$ and $\xi + m$ [cannot be told apart][^alias] at the whole numbers. That is why in a film a wheel sometimes seems to stand still or to turn backwards. The camera takes $24$ pictures in a second. If the wheel makes $23$ full turns in a second, then from picture to picture it turns by $\frac{23}{24}$ of a round, and this looks like $-\frac1{24}$.
 
 [^alias]: ![alias]
-  Two waves, with $0.2$ and with $1.2$ crests in the unit. At the whole numbers they have the same values.
+  Two waves, with $0.2$ and with $1.2$ crests in the unit. At the whole numbers they have the same values. What happens to a function with frequencies outside a band of length $1$: [what sampling does to high frequencies](/atom/ana.wavelets.aliasing).
 
 So the values at the whole numbers see each frequency only up to whole numbers. If they are to determine $f$, we must know more about its frequencies. The simplest way is to prescribe an interval of length $1$ for them. Let $f$ be made of frequencies between $-\frac12$ and $\frac12$:
 

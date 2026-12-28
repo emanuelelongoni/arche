@@ -229,3 +229,37 @@ private lemma basis (u v : K) (hn : u ≠ 0 ∨ v ≠ 0) :
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;>
         field_simp <;> ring
+
+private lemma triangular_of_card (h : Fintype.card R = 27) : triangular R := by
+  obtain ⟨u,v,hn,hv⟩ := invariant hK R h
+  obtain ⟨P,Q,hp,hq,hu,hv'⟩ := basis u v hn
+  let T (X : M K) := Q * X * P
+  have ht (X : M K) (hx : X ∈ R) : T X 1 0 = 0 := by
+    obtain ⟨t,h₁,h₂⟩ := hv X hx
+    have e := congrArg (fun Z : M K => Z 1 0) hq
+    simp only [Matrix.mul_apply,Fin.sum_univ_two,hu,hv'] at e
+    norm_num at e
+    unfold T
+    rw [Matrix.mul_assoc]
+    simp only [Matrix.mul_apply,Fin.sum_univ_two,hu,hv',h₁,h₂]
+    linear_combination t * e
+  have inj : Function.Injective T := by
+    have back (X : M K) : P * T X * Q = X := by
+      unfold T
+      rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hp, Matrix.one_mul,
+        Matrix.mul_assoc, hp, Matrix.mul_one]
+    exact Function.LeftInverse.injective (g := fun Y => P * Y * Q) back
+  let coords (X : M K) := (T X 0 0, T X 0 1, T X 1 1)
+  have he {X Y : M K} (h₁ : T X 1 0 = 0) (h₂ : T Y 1 0 = 0)
+      (e : coords X = coords Y) : X = Y := by
+    apply inj
+    simp only [coords, Prod.mk.injEq] at e
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [h₁,h₂,e.1,e.2.1,e.2.2]
+  let f : R → K × K × K := fun X => coords X
+  have hf : Function.Injective f := fun X Y e =>
+    Subtype.ext (he (ht X X.property) (ht Y Y.property) e)
+  have sur := ((Fintype.bijective_iff_injective_and_card f).mpr ⟨hf,by simp [h,hK]⟩).2
+  refine ⟨P,Q,hp,hq,fun X => ⟨ht X,fun hx => ?_⟩⟩
+  obtain ⟨Y,hy⟩ := sur (coords X)
+  exact (he (ht Y Y.property) hx hy) ▸ Y.property

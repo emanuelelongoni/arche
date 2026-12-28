@@ -16,7 +16,7 @@ def frames : Set E := {p | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ⟪p.1,p.2⟫ = 0
 def gram (p : E) : F := (⟪p.1,p.1⟫, ⟪p.2,p.2⟫, ⟪p.1,p.2⟫)
 
 lemma level (p : E) : p ∈ frames ↔ gram p = (1,1,0) := by
-  simp only [frames, Set.mem_setOf_eq, gram, Prod.mk.injEq, real_inner_self_eq_norm_sq]
+  simp only [frames, Set.mem_ofPred_eq, gram, Prod.mk.injEq, real_inner_self_eq_norm_sq]
   have hn (v : V) : ‖v‖ = 1 ↔ ‖v‖ ^ 2 = 1 := by
     constructor <;> intro h <;> nlinarith [norm_nonneg v]
   rw [hn, hn]
@@ -71,7 +71,9 @@ private lemma chart (p : E) (hp : gram p = (1,1,0)) :
   let e := ContinuousLinearEquiv.ofBijective J (LinearMap.ker_eq_bot.mpr hj)
     (LinearMap.range_eq_top.mpr sur)
   let G : E → Coord 3 3 := fun x => (C x, B (gram x - (1,1,0)))
-  have smooth : ContDiff ℝ ω gram := by unfold gram; fun_prop
+  have smooth : ContDiff ℝ ω gram :=
+    (contDiff_fst.inner ℝ contDiff_fst).prodMk
+      ((contDiff_snd.inner ℝ contDiff_snd).prodMk (contDiff_fst.inner ℝ contDiff_snd))
   have hg : ContDiff ℝ ω G := by unfold G; fun_prop
   have hd : HasFDerivAt G e.toContinuousLinearMap p :=
     C.hasFDerivAt.prodMk (B.hasFDerivAt.comp p
@@ -100,7 +102,7 @@ theorem certificate : frames.Nonempty ∧ Module.finrank ℝ E = 6 ∧ Module.fi
   refine ⟨⟨(EuclideanSpace.single 0 1, EuclideanSpace.single 1 1), ?_⟩, dimE, dimF,
     fun p h => regular p ((level p).mp h), fun p h => chart p ((level p).mp h)⟩
   rw [level]
-  simp [gram, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
+  simp [gram, EuclideanSpace.inner_single_left]
 
 end
 

@@ -110,8 +110,7 @@ def coordinates (ha : 0 < a) (hd : a < d) : Pos a b c d ≃ₜ Model a b c d whe
     unfold decode
     dsimp only
     apply Continuous.subtype_mk
-    refine Continuous.prodMk (by fun_prop) (Continuous.prodMk (by fun_prop) ?_)
-    apply Continuous.prodMk <;> apply Continuous.div <;> first | exact hn | fun_prop
+    fun_prop (disch := first | exact hn | intro q; exact hn q | positivity)
 
 abbrev U := {z : ℝ × ℝ // z.1^2+z.2^2 = 1}
 
@@ -195,11 +194,15 @@ def circleOne : Circle ≃ₜ One :=
     change Continuous (oneBack ∘ unitCircle)
     apply Continuous.comp _ unitCircle.continuous
     unfold oneBack
+    dsimp only
+    apply Continuous.subtype_mk
     fun_prop)
 
 lemma twoEq (q : Two) : q.val.2.1^2 = (q.val.1-9)*(25-q.val.1) ∧
     q.val.2.2^2 = q.val.1*(64-q.val.1) := by
-  simpa using q.property
+  have h := q.property
+  norm_num at h
+  exact h
 
 def branch (i : Fin 2) : ℝ := if i = 0 then -1 else 1
 
@@ -215,3 +218,57 @@ def twoBack (p : Fin 2 × U) : Two :=
     obtain ⟨l,r⟩ := bounds h (by norm_num)
     norm_num
     exact ⟨h, by rw [mul_pow,branchSq, one_mul, Real.sq_sqrt (mul_nonneg (by linarith) (by linarith))]⟩⟩
+
+lemma twoBij : Function.Bijective twoBack := by
+  constructor
+  · rintro ⟨i,x⟩ ⟨j,y⟩ h
+    have eq := congrArg Subtype.val h
+    simp only [twoBack, Prod.mk.injEq] at eq
+    obtain ⟨e,f,g⟩ := eq
+    have e' : x = y := Subtype.ext (Prod.ext (by linarith : x.val.1 = y.val.1)
+      (by linarith : x.val.2 = y.val.2))
+    subst y
+    have h' := bounds (twoEq (twoBack (i,x))).1 (by norm_num)
+    change 9 ≤ 17+8*x.val.1 ∧ 17+8*x.val.1 ≤ 25 at h'
+    have t : branch i = branch j := mul_right_cancel₀
+      (Real.sqrt_pos.mpr (mul_pos (by linarith) (by linarith))).ne' g
+    have ij : i = j := by fin_cases i <;> fin_cases j <;> norm_num [branch] at *
+    rw [ij]
+  · intro q
+    obtain ⟨h,k⟩ := twoEq q
+    let z : U := ⟨((q.val.1-17)/8,q.val.2.1/8), by dsimp; linear_combination h/64⟩
+    have e : 17+8*z.val.1 = q.val.1 := by dsimp [z]; ring
+    have f : 8*z.val.2 = q.val.2.1 := by dsimp [z]; ring
+    refine ⟨(if q.val.2.2 < 0 then 0 else 1,z), ?_⟩
+    apply Subtype.ext
+    dsimp only [twoBack]
+    rw [e,f,← k, Real.sqrt_sq_eq_abs]
+    split
+    · rename_i n
+      simp [branch, abs_of_neg n]
+    · rename_i n
+      simp [branch, abs_of_nonneg (not_lt.mp n)]
+
+def circleTwo : Fin 2 × Circle ≃ₜ Two :=
+  Continuous.homeoOfEquivCompactToT2
+    (f := ((Homeomorph.refl (Fin 2)).prodCongr unitCircle).toEquiv.trans
+      (Equiv.ofBijective twoBack twoBij)) (by
+    change Continuous (twoBack ∘ ((Homeomorph.refl (Fin 2)).prodCongr unitCircle))
+    apply Continuous.comp _ (Homeomorph.continuous _)
+    have hb : Continuous branch := continuous_of_discreteTopology
+    unfold twoBack
+    dsimp only
+    apply Continuous.subtype_mk
+    fun_prop)
+
+theorem certificate :
+    Nonempty (Pos 1 4 4 4 ≃ₜ Fin 2 × Circle) ∧ Nonempty (Pos 4 4 5 6 ≃ₜ Circle) ∧
+    IsEmpty (Pos 1 2 3 8) := by
+  refine ⟨⟨(coordinates (by norm_num) (by norm_num)).trans circleTwo.symm⟩,
+    ⟨(coordinates (by norm_num) (by norm_num)).trans circleOne.symm⟩, ⟨fun p => ?_⟩⟩
+  let q := encode p
+  have l := (bounds q.property.1 (by norm_num)).1
+  have r := (bounds q.property.2 (by norm_num)).2
+  linarith
+
+end Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Positions

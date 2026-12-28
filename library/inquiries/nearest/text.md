@@ -494,7 +494,49 @@ For $|\cdot|_1$ it is the number in the middle of the ordered list, $10.2$. If o
 One of the five has made a gross mistake. The sum of the distances hardly notices it, the squares do, and the largest distance looks at nothing else. So it depends on what kind of mistakes one expects.
 :::
 
-So squares are a decision. What they have for them is the right angle. With them the nearest point depends *linearly* on $x$: if one adds two problems, one may add their solutions. That is why one can calculate it by solving equations. *On trust:* a measure of size for which the equation with the middle holds always comes from a product, as our squares do. This is a theorem of Pascual Jordan and John von Neumann. So whoever wants this equation has no other choice.
+So squares are a decision. What they have for them is the right angle. With them the nearest point depends *linearly* on $x$: if one adds two problems, one may add their solutions. That is why one can calculate it by solving equations.
+
+All of this rests on the equation with the middle. We got it by multiplying out. Can it hold for a size that comes from no product? With $a = x - m$ and $b = \frac{p - q}2$ it says
+$$|a + b|^2 + |a - b|^2 = 2|a|^2 + 2|b|^2 .$$
+[Pascual Jordan and John von Neumann showed](A:lin.nearest.parallelogram) in 1935 that one can also go back.
+
+:::law The middle makes the product
+Let every point $x$ of a space have a size $|x|$, which is positive for $x \neq 0$. Let $|cx|$ be $|x|$ times the number $c$ without its sign, for every number $c$. If the equation above holds for all $a$ and $b$, then there is a product with $x \cdot x = |x|^2$ for which one may multiply out: $x \cdot y = y \cdot x$, $(x + y) \cdot z = x \cdot z + y \cdot z$ and $(cx) \cdot y = c\,(x \cdot y)$.
+:::
+
+If there is such a product, then $|x + y|^2 = |x|^2 + 2\,x \cdot y + |y|^2$. So there is only one possibility, and we take it as the definition:
+$$x \cdot y = \tfrac12\left(|x + y|^2 - |x|^2 - |y|^2\right) .$$
+Then $x \cdot y = y \cdot x$, and $x \cdot x = \frac12\left(4|x|^2 - 2|x|^2\right) = |x|^2$.
+
+:::try additive
+Show that $(x + y) \cdot z = x \cdot z + y \cdot z$.
++++ A hint
+Written out, one has to show that $|x + y + z|^2 = |x + y|^2 + |x + z|^2 + |y + z|^2 - |x|^2 - |y|^2 - |z|^2$.
++++ Another hint
+Use the equation for the pairs $x + y$ and $z$, then $x$ and $y - z$, then $x + z$ and $y$.
++++ Ours
+The three pairs give
+$$|x + y + z|^2 + |x + y - z|^2 = 2|x + y|^2 + 2|z|^2,$$
+$$|x + y - z|^2 + |x - y + z|^2 = 2|x|^2 + 2|y - z|^2,$$
+$$|x + z + y|^2 + |x + z - y|^2 = 2|x + z|^2 + 2|y|^2 .$$
+Take the first and the third together, and take away the second. On the left $2|x + y + z|^2$ remains. On the right use the equation once more, $|y - z|^2 = 2|y|^2 + 2|z|^2 - |y + z|^2$. Half of it is what the hint asks for.
+:::
+
+:::try numbers
+Show that $(cx) \cdot y = c\,(x \cdot y)$ for every number $c$. Begin with whole numbers and fractions.
++++ A hint
+For fractions $t$ one now knows that $|tx + y|^2 = t^2|x|^2 + 2t\,x \cdot y + |y|^2$, and this is never negative. What does it say about the size of $x \cdot y$?
++++ Ours
+From the rule for sums we get $(nx) \cdot y = n\,(x \cdot y)$ for the whole numbers $n$, also for the negative ones, because for the point $0$ the definition gives $0 \cdot y = 0$. And $n$ times $\left(\frac mn x\right) \cdot y$ is $(mx) \cdot y = m\,(x \cdot y)$. So the rule holds for fractions.
+
+The expression in the hint is not negative for any fraction $t$. As every number has fractions as near to it as one likes, it is not negative for any number $t$. If $x \neq 0$, put $t = -\frac{x \cdot y}{|x|^2}$. This gives $(x \cdot y)^2 \leq |x|^2\,|y|^2$, and for $x = 0$ it is clear.
+
+Now let $c$ be any number and $r$ a fraction near it. Then
+$$(cx) \cdot y - c\,(x \cdot y) = \big((c - r)x\big) \cdot y - (c - r)\,(x \cdot y) .$$
+Without the sign, each of the two terms on the right is at most $|x|\,|y|$ times the distance of $c$ and $r$. This is as small as one likes, and the left side does not depend on $r$. So the left side is $0$.
+:::
+
+So whoever wants the equation with the middle has no other choice than a product. For $|\cdot|_1$ and $|\cdot|_\infty$ there is none: with $a = (1, 0)$ and $b = (0, 1)$ the right side is $4$, and the left side is $8$ for the first and $2$ for the second.
 
 ## Only whole numbers
 

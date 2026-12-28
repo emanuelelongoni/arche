@@ -1,0 +1,44 @@
+id: comb.graphs.trees-and-colours
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Trees see what the rounds of colours see
+gist: Counting the maps from all trees and refining colours by the neighbours tell the same pairs of graphs apart.
+body: |-
+  *Rounds of colours*
+
+  Colour the vertices of all graphs in rounds. After round $0$ all vertices have the same colour. After round $k+1$ two vertices $x$ and $y$, of the same graph or of two different ones, have the same colour if and only if they have the same colour after round $k$ and, for every colour $c$ of round $k$, equally many neighbours of colour $c$.
+
+  *Maps from trees*
+
+  A *rooted tree* $(T,r)$ is a tree $T$ with a chosen vertex $r$. Its *height* is the largest length of a path in $T$ that starts at $r$. For a vertex $x$ of a graph $G$ let $n_{T,r}(x)$ be the number of homomorphisms $T\to G$ that send $r$ to $x$.
+
+  *The claim*
+
+  Let $G$ and $H$ be graphs and $k\ge0$.
+
+  (a) A vertex $x$ of $G$ and a vertex $y$ of $H$ have the same colour after round $k$ if and only if $n_{T,r}(x)=n_{T,r}(y)$ for all rooted trees $(T,r)$ of height at most $k$.
+
+  (b) For every colour of round $k$ there are equally many vertices of this colour in $G$ and in $H$ if and only if there are equally many homomorphisms $T\to G$ and $T\to H$ for every tree $T$ that has height at most $k$ for some choice of a root.
+
+  (c) There are equally many homomorphisms $T\to G$ and $T\to H$ for every tree $T$ if and only if after every round every colour occurs equally often in $G$ and in $H$.
+
+  Zdeněk Dvořák proved (c) in 2010. Holger Dell, Martin Grohe and Gaurav Rattan found it again in 2018.
+source:
+  path: library/inquiries/arrows-first/text.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs, which are finite here, neighbours, paths and trees.
+- atom: comb.walks.maps
+  capability: read
+  reason: Know homomorphisms, which send neighbours to neighbours.
+parts:
+- id: rounds
+  title: Rounds of colours
+- id: maps
+  title: Maps from trees
+- id: claim
+  title: The claim

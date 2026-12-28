@@ -22,7 +22,7 @@ The atoms are on `claude/inquiry-uniform-fibres`. Titles were compared, not ever
 
 `mathematics.yaml` lists what no atom was found to hold. The structure of finite commutative groups is used and said to be used.
 
-On trust in the text: that there are translations of all questions about the numbers that belong to no number (free ultrafilters).
+Nothing is on trust. That there are translations of all questions about the numbers that belong to no number (free ultrafilters) is proved from Zorn's lemma, `grp.order.zorn`, as in `top.compact.ultrafilter`, part (a). That it cannot be proved without some form of choice is not said in the text.
 
 ## Checked, and not
 

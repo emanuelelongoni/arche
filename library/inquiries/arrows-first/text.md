@@ -489,11 +489,32 @@ Let $k \geq 1$. Take away the root. The tree falls into branches $T_1, \dots, T_
 Now add up over all $v$. As each colour occurs equally often in $G$ and in $H$, the sums are the same.
 :::
 
-*On trust:* the converse is true too. If the colours tell two nets apart, then some tree does. Zdeněk Dvořák proved this in 2010, and Holger Dell, Martin Grohe and Gaurav Rattan found it again. So trees see exactly what the colours see.
+So if the colours do not tell two nets apart, no tree does. The other direction is more surprising: whenever the colours find a difference, some tree finds one too. [Zdeněk Dvořák proved this](A:comb.graphs.trees-and-colours) in 2010, and Holger Dell, Martin Grohe and Gaurav Rattan found it again in 2018.
+
+:::law Trees see what the colours see
+Two nets receive equally many maps from every tree exactly if after every round they have equally many points of each colour.
+:::
+
+The numbers $n_T(v)$ are the material for the proof. Write such a number at every point of both nets. Two trees with roots can be glued together at their roots, and then the numbers are multiplied. Or one can hang a tree on a new root, and then each point gets the sum of the numbers at its neighbours.
+
+:::try back
+Let $[T \to G] = [T \to H]$ for every tree $T$. Show that after every round the two nets have equally many points of each colour.
++++ A hint
+Allow sums of multiples of such numbers. Suppose that in this way one can write a $1$ at all points of one colour and a $0$ at all others. What do you know if you add up?
++++ Another hint
+Go from one round to the next. If a $1$ stands at the points of the colour $c$ and a $0$ elsewhere, the sum over the neighbours says how many neighbours have the colour $c$.
++++ Ours
+We write numbers at all points of both nets. Call them *made* if they are a sum of multiples of the numbers $n_T(v)$ of some trees with roots. If one multiplies made numbers point by point, one gets made numbers again, because of the gluing. If one replaces the number at each point by the sum of the numbers at its neighbours, they are again made, because of the new root. And a tree with one point makes a $1$ everywhere.
+
+We show that for each colour after $k$ rounds one can make a $1$ at all points of this colour and a $0$ at all others. For $k = 0$ there is only one colour, and we need a $1$ everywhere. Suppose that it is done for the colours after $k$ rounds. Then one can also make, for each of these colours $c$, the numbers $N_c(v)$ that say how many neighbours of $v$ have the colour $c$. Two points that have different colours after $k + 1$ rounds had different colours before, or they differ in some $N_c$. So for any two of the new colours there are made numbers $f$ that have one value $a$ at all points of the first and another value $b$ at all points of the second. Then $\frac{f - b}{a - b}$ is $1$ on the first colour and $0$ on the second. Keep the first colour, do this for each other colour, and multiply. There is a $1$ at the points of the first colour and a $0$ at all others.
+
+Now add up. The sum of the numbers $n_T(v)$ over all points of $G$ is $[T \to G]$, and it is the same for $H$. So for all made numbers the sum over $G$ is the sum over $H$. For the ones that we have just made, these sums say how many points of the colour there are.
+:::
+
 
 What if one asks with more tests, with all nets that can be drawn in the plane without crossings? There are infinitely many of them, much richer than trees. One might hope that they see everything.
 
-*On trust:* they do not. Laura Mančinska and David Roberson proved in 2019 that there are different nets which receive equally many maps from every net that can be drawn in the plane without crossings. They showed more. There is *no method at all*, no program, that decides for any two given nets whether they agree on all these tests. The reason comes from physics. Two players who cannot speak to each other want to convince a referee that two nets are the same, and if they share certain quantum states, they sometimes succeed though the nets are different. They succeed exactly if the nets agree on all tests in the plane.
+They do not. Laura Mančinska and David Roberson [proved in 2019](https://arxiv.org/abs/1910.06958) that there are different nets which receive equally many maps from every net that can be drawn in the plane without crossings. They showed more. There is *no method at all*, no program, that decides for any two given nets whether they agree on all these tests. The reason comes from physics. Two players who cannot speak to each other want to convince a referee that two nets are the same, and if they share certain quantum states, they sometimes succeed though the nets are different. They succeed exactly if the nets agree on all tests in the plane.
 
 It is a strange picture. With *all* tests the question "do $G$ and $H$ agree?" is easy to decide, at least in principle: try all matchings of the points. With *fewer* tests it becomes impossible.
 

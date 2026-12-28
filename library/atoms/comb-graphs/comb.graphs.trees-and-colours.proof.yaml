@@ -1,0 +1,87 @@
+id: comb.graphs.trees-and-colours.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Glue trees at the root to build each colour
+gist: Gluing two trees multiplies their numbers, a new root adds over the neighbours, and with these two operations one can write down where a colour sits.
+body: |-
+  *The idea*
+
+  Write the number $n_{T,r}(x)$ at each vertex $x$. The rounds of colours determine these numbers. Conversely two operations on trees, gluing at the root and putting a new root under the old one, become a product and a sum over the neighbours. With them one can combine numbers from trees into the function that is $1$ on one colour and $0$ on all others. Its sum counts the vertices of this colour.
+
+  *The argument*
+
+  Let $X$ be the set of all vertices of $G$ and of $H$, taken as different sets if $G=H$. It is finite. All functions here go from $X$ to $\mathbb Q$. If $(T,r)$ is a rooted tree, $n_{T,r}$ is such a function. Two rules are used.
+
+  - *Gluing.* If $(S,s)$ and $(T,t)$ are rooted trees and $S\cdot T$ comes from putting $s$ and $t$ on one another, then $n_{S\cdot T}=n_{S,s}\,n_{T,t}$. For a homomorphism from $S\cdot T$ that sends the root to $x$ consists of one from $S$ and one from $T$ that do so, and these can be chosen independently. The height of $S\cdot T$ is the larger of the two heights.
+  - *A new root.* If $T^+$ comes from $(T,t)$ by adding a vertex, joined to $t$ only, and taking it as the root, then $n_{T^+}(x)=\sum_{y\sim x}n_{T,t}(y)$, where $y$ runs through the neighbours of $x$. The height grows by $1$.
+
+  *Step 1.* If $x$ and $y$ have the same colour after round $k$, then $n_{T,r}(x)=n_{T,r}(y)$ for all rooted trees of height at most $k$. We use induction on $k$. A tree of height $0$ is a single vertex, and its number is $1$ everywhere. Let the height of $(T,r)$ be at most $k+1$ and not $0$. If one takes away $r$, trees $T_1,\ldots,T_m$ remain, whose roots are the neighbours of $r$, of heights at most $k$. By the two rules
+  $$n_{T,r}(x)=\prod_{i=1}^m\ \sum_{z\sim x}n_{T_i}(z).$$
+  By the induction hypothesis $n_{T_i}(z)$ depends only on the colour of $z$ after round $k$. And if $x$ and $y$ have the same colour after round $k+1$, they have equally many neighbours of each colour of round $k$. So the sums for $x$ and for $y$ agree.
+
+  *Step 2.* For every colour $c$ of round $k$ that occurs in $X$, the function $1_c$, which is $1$ at the vertices of colour $c$ and $0$ at the others, is a linear combination of functions $n_{T,r}$ with trees of height at most $k$. Call such linear combinations *$k$-made*. By gluing, products of $k$-made functions are $k$-made. The constant $1$ is $k$-made, by the tree with one vertex. If $f$ is $k$-made, then $f^+(x)=\sum_{y\sim x}f(y)$ is $(k+1)$-made, by the second rule.
+
+  Again we use induction on $k$. For $k=0$ there is one colour, and $1_c=1$. Let the claim hold for $k$. Consider the functions $1_c$ and $1_c^+$ for the colours $c$ of round $k$. They are $(k+1)$-made. The value $1_c^+(x)$ is the number of neighbours of $x$ of colour $c$. So all these functions are constant on each colour of round $k+1$, and if $x$ and $y$ have different colours after round $k+1$, one of these functions has different values at $x$ and at $y$.
+
+  Now let $d$ be a colour of round $k+1$, and let $x\in X$ have it. For every other colour $e$ of round $k+1$ that occurs in $X$, choose a vertex $y$ of colour $e$ and one of these functions, $f_e$, with $f_e(x)\ne f_e(y)$. The function
+  $$\prod_{e\ne d}\frac{f_e-f_e(y)}{f_e(x)-f_e(y)}$$
+  is $(k+1)$-made. It is $1$ at the vertices of colour $d$. At a vertex of another colour $e$ the factor of $e$ is $0$. So the product is $1_d$.
+
+  *Step 3.* Part (a) holds. One direction is step 1. For the other let $n_{T,r}(x)=n_{T,r}(y)$ for all rooted trees of height at most $k$. Then every $k$-made function has the same value at $x$ and at $y$. By step 2 this holds for $1_c$, where $c$ is the colour of $x$. So $y$ has the colour $c$ too.
+
+  *Step 4.* Part (b) holds. The number of homomorphisms $T\to G$ is the sum of $n_{T,r}(x)$ over the vertices $x$ of $G$, for each choice of the root $r$. Suppose that every colour of round $k$ occurs equally often in $G$ and in $H$, and choose $r$ so that the height is at most $k$. By step 1 the sums for $G$ and $H$ have the same terms. Conversely suppose that the numbers of homomorphisms agree for all trees named in (b). Then the sum of $n_{T,r}$ over $G$ equals the sum over $H$ for all rooted trees of height at most $k$, and so the same is true for every $k$-made function. For $1_c$ the two sums are the numbers of vertices of colour $c$ in $G$ and in $H$.
+
+  *Step 5.* Part (c) holds. Every tree is finite, so it has some height. Use (b) for all $k$. $\blacksquare$
+
+  *Remarks*
+
+  The trees that are needed to find one colour can be large, because step 2 multiplies one factor for each other colour. Nothing in the proof needs that $G$ and $H$ have equally many vertices. The tree with one vertex says so.
+source:
+  path: library/inquiries/arrows-first/text.md
+  original: true
+references: []
+proves: comb.graphs.trees-and-colours
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Take a tree apart at its root and put trees together.
+- atom: comb.walks.maps
+  capability: apply
+  reason: Count homomorphisms from a glued tree by choosing them on the pieces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $x$ and $y$ have the same colour after round $k$, then $n_{T,r}(x)=n_{T,r}(y)$ for all rooted trees of height at most $k$.
+  title: Colours determine the numbers
+- id: s2
+  output: For every colour $c$ of round $k$ that occurs in $X$, the function $1_c$, which is $1$ at the vertices of colour $c$ and $0$ at the others, is a linear combination of functions $n_{T,r}$ with trees of height at most $k$.
+  title: Trees build each colour
+- id: s3
+  output: Part (a) holds.
+  title: Single vertices
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Whole graphs, round by round
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: All trees
+  after:
+  - s4
+hypotheses:
+- hypothesis: $G$ and $H$ are finite.
+  used_in:
+  - s2
+  - s4

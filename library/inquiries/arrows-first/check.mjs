@@ -81,6 +81,12 @@ for (let k = 0; k < 40; k++) {
   const sixes = range(60).map(() => net(5, 0.5));
   for (const G of sixes) for (const H of sixes) if (stable([G, H])) for (const T of trees) assert.equal(count(T, G), count(T, H));
   assert(stable([ring(6), beside(ring(3), ring(3))]));
+  // the other direction: on all nets with at most five points the trees with at most six points separate whatever the colours separate
+  const grow = (l) => l.flatMap((T) => range(T.n).map((v) => ({ n: T.n + 1, lines: [...T.lines, [v, T.n]] }))).reduce((o, T) => (o.some((S) => same(S, T)) ? o : [...o, T]), []);
+  const all = [[path(1)]]; while (all.length < 6) all.push(grow(all.at(-1)));
+  assert.deepEqual(all.map((l) => l.length), [1, 1, 1, 2, 3, 6]);
+  const few = [...upTo4, ...X.kinds(5)], see = few.map((G) => all.flat().map((T) => count(T, G)).join());
+  for (const i of range(few.length)) for (const j of range(i)) assert.equal(see[i] === see[j], stable([few[i], few[j]]));
 }
 // the two groups with 27 elements
 {

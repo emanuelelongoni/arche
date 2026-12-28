@@ -81,6 +81,11 @@ for (const l of [1, 0.5, 0.01]) { let x = 5; for (let t = 0; t < 5000; t++) (x -
   close(at((c) => x.reduce((s, a) => s + Math.abs(a - c), 0)), 10.2);
   close(at((c) => Math.max(...x.map((a) => Math.abs(a - c)))), 14.85);
 }
+// the equation with the middle: from a product it holds, and the two other sizes break it
+{
+  const sizes = { one: (p) => Math.abs(p[0]) + Math.abs(p[1]), most: (p) => Math.max(...p.map(Math.abs)) }, sum = (f) => f([1, 1]) ** 2 + f([1, -1]) ** 2;
+  assert.deepEqual([sum(sizes.one), sum(sizes.most), 2 * sizes.one([1, 0]) ** 2 + 2 * sizes.most([0, 1]) ** 2], [8, 2, 4]);
+}
 // shapes that touch a line
 for (let t = 0; t < 200; t++) {
   const a = [Math.cos(t / 9), Math.sin(t / 9)], b = 1 + rnd(), len = { circle: (p) => Math.hypot(...p), corner: (p) => Math.abs(p[0]) + Math.abs(p[1]), side: (p) => Math.max(Math.abs(p[0]), Math.abs(p[1])) };

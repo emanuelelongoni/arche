@@ -42,7 +42,7 @@ private lemma upper {g d q : ℝ → ℝ} {C t : ℝ}
     convert (hd x hx).add (((hasDerivAt_id' x).pow 2).const_mul (C/2)) using 1
     unfold D; ring
   have hD (x) (hx : x ∈ Icc (0:ℝ) 1) : HasDerivAt D (q x + C) x := by
-    simpa only [mul_one] using (hq x hx).add ((hasDerivAt_id' x).const_mul C)
+    simpa only [mul_one] using! (hq x hx).add ((hasDerivAt_id' x).const_mul C)
   have hc : ConvexOn ℝ (Icc 0 1) F :=
     convexOn_of_hasDerivWithinAt2_nonneg (convex_Icc _ _)
       (fun x hx => (hF x hx).continuousAt.continuousWithinAt)
@@ -101,7 +101,7 @@ private lemma edge {p q x : ℂ} (hc : Convex ℝ T) (hp : p ∈ T) (hq : q ∈ 
     bound hz' hx
   have he : β (q-p) = fderiv ℝ u z (q-p) := (sub_eq_zero.mp hz).symm
   rw [inner_sub_left, inner_gradient_left, inner_gradient_left,
-    (β.hasFDerivAt.const_add α).fderiv, he, ← ContinuousLinearMap.sub_apply, ← Real.norm_eq_abs]
+    (β.hasFDerivAt.const_add α).fderiv, he, ← Real.norm_eq_abs]
   exact ((fderiv ℝ u x - fderiv ℝ u z).le_opNorm _).trans
     (mul_le_mul_of_nonneg_right (hh.trans (mul_le_mul_of_nonneg_left (hd x hx z hz') hm))
       (norm_nonneg _))
@@ -140,3 +140,48 @@ private lemma chord {p q x : ℂ} (hc : Convex ℝ T) (hp : p ∈ T) (hq : q ∈
       mul_le_mul_of_nonneg_left l.1 ht.1]
   · linarith only [a, mul_le_mul_of_nonneg_left r.2 (sub_nonneg.mpr ht.2),
       mul_le_mul_of_nonneg_left l.2 ht.1]
+
+/-- The plane is ℂ as a real inner product space. The diameter of the three
+vertices is the longest side. The vertex p can be any of the three. -/
+theorem certificate (p q r : ℂ) (hq : q ≠ p) (hr : r ≠ p)
+    (hs : 0 < Real.sin (angle (q-p) (r-p)))
+    (u : ℂ → ℝ) (α : ℝ) (β : ℂ →L[ℝ] ℝ) (M : ℝ)
+    (hu : ∀ y ∈ convexHull ℝ {p,q,r}, ContDiffAt ℝ 2 u y)
+    (hb : ∀ y ∈ convexHull ℝ {p,q,r}, ∀ a b,
+      |fderiv ℝ (fderiv ℝ u) y a b| ≤ M*‖a‖*‖b‖)
+    (hit : ∀ y ∈ ({p,q,r} : Set ℂ), u y = α + β y) :
+    let h := diam ({p,q,r} : Set ℂ)
+    ∀ x ∈ convexHull ℝ {p,q,r}, |u x - (α + β x)| ≤ M/4*h^2 ∧
+      ‖gradient u x - gradient (fun y => α + β y) x‖ ≤ 2*M*h / Real.sin (angle (q-p) (r-p)) := by
+  intro h x hx
+  let T := convexHull ℝ ({p,q,r} : Set ℂ)
+  have hc : Convex ℝ T := convex_convexHull _ _
+  have hp : p ∈ T := subset_convexHull ℝ _ (by simp)
+  have hq' : q ∈ T := subset_convexHull ℝ _ (by simp)
+  have hr' : r ∈ T := subset_convexHull ℝ _ (by simp)
+  have hm : 0 ≤ M := by
+    simpa using (abs_nonneg _).trans (hb p hp 1 1)
+  have hd (a) (ha : a ∈ T) (b) (hb : b ∈ T) : ‖a-b‖ ≤ h := by
+    have ht : Bornology.IsBounded T := isBounded_convexHull.mpr (Set.toFinite _).isBounded
+    rw [← dist_eq_norm, show h = diam T from (convexHull_diam _).symm]
+    exact dist_le_diam_of_mem ht ha hb
+  have ep : err u α β p = 0 := sub_eq_zero.mpr (hit _ (by simp))
+  have eq : err u α β q = 0 := sub_eq_zero.mpr (hit _ (by simp))
+  have er : err u α β r = 0 := sub_eq_zero.mpr (hit _ (by simp))
+  constructor
+  · rw [convexHull_insert (insert_nonempty _ _), convexJoin_singleton_left, convexHull_pair] at hx
+    obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp hx
+    have hy' := hc.segment_subset hq' hr' hy
+    have by' := chord hc hq' hr' hy (hd r hr' q hq') hu hm hb
+      (show |err u α β q| ≤ 0 by simp [eq]) (by simp [er])
+    have bx := chord hc hp hy' hxy (hd y hy' p hp) hu hm hb
+      (show |err u α β p| ≤ 0 + M*h^2/8 by rw [ep, abs_zero]; positivity) by'
+    change |err u α β x| ≤ _
+    linarith
+  · rw [mul_assoc (2:ℝ) M h]
+    exact plane _ _ _ _ (sub_ne_zero.mpr hq) (sub_ne_zero.mpr hr) hs
+      (edge hc hp hq' hx hd hu hm hb (ep.trans eq.symm))
+      (edge hc hp hr' hx hd hu hm hb (ep.trans er.symm))
+
+end
+end Arche.Lessons.Astra.AnaPiecesComputation1.Triangle

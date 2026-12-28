@@ -33,7 +33,6 @@ lemma taylor (s : Solution u p f) (hf : ∀ x ∈ Icc (0:ℝ) 1, |f x| ≤ M)
     · intro z hz
       convert (((hasDerivAt_id' z).const_sub y).pow 2) using 1
       norm_num
-      <;> ring
     · intro z hz
       have hz' := h (Ioo_subset_Icc_self hz)
       have h1 := (s.du z hz').hasDerivAt (interior ha hb hz)
@@ -78,7 +77,7 @@ def slope (v : Nodes m) (i : Fin m) :=
 def piece (v : Nodes m) (i : Fin m) (t : ℝ) :=
   v i.castSucc + slope X v i * (t - X.x i.castSucc)
 
-lemma lt (i : Fin m) : X.x i.castSucc < X.x i.succ := X.inc (Fin.castSucc_lt_succ i)
+lemma lt (i : Fin m) : X.x i.castSucc < X.x i.succ := X.inc Fin.castSucc_lt_succ
 
 lemma unit (i : Fin (m+1)) : X.x i ∈ Icc (0:ℝ) 1 := by
   constructor
@@ -93,7 +92,7 @@ lemma endpoints (v : Nodes m) (i : Fin m) :
 
 lemma straight (v : Nodes m) (i : Fin m) (t : ℝ) :
     HasDerivAt (piece X v i) (slope X v i) t := by
-  simpa [piece] using (((hasDerivAt_id' t).sub_const (X.x i.castSucc)).const_mul
+  simpa only [mul_one] using (((hasDerivAt_id' t).sub_const (X.x i.castSucc)).const_mul
     (slope X v i)).const_add (v i.castSucc)
 
 def energy (w v : Nodes m) := ∑ i : Fin m,
@@ -124,7 +123,7 @@ lemma solve (s : Solution u p f) : passes X f (u ∘ X.x) := by
   have cp : ContinuousOn p (Icc 0 1) := fun z hz => (s.dp z hz).continuousWithinAt
   have e : (∫ t in X.x i.castSucc..X.x i.succ, f t * piece X v i t) =
       G (X.x i.succ) - G (X.x i.castSucc) := by
-    apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hi
+    apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f' := fun t => f t * piece X v i t) hi
       (((cu.mul continuousOn_const).sub (cp.mul cv.continuousOn)).mono h) _
       ((s.cf.mul cv.continuousOn).mono h |>.intervalIntegrable_of_Icc hi)
     intro z hz
@@ -163,4 +162,60 @@ lemma unique {w z : Nodes m} (hw : passes X f w) (hz : passes X f z) : w = z := 
     have hi := h0 i (Finset.mem_univ i)
     have ne := sub_ne_zero.mpr (lt X i).ne'
     simpa [ne, slope, ih, div_eq_zero_iff] using hi
+
+lemma bounds (s : Solution u p f) (hf : ∀ x ∈ Icc (0:ℝ) 1, |f x| ≤ M)
+    {h : ℝ} (hh : ∀ i : Fin m, X.x i.succ - X.x i.castSucc ≤ h)
+    (i : Fin m) (t : ℝ) (ht : t ∈ Icc (X.x i.castSucc) (X.x i.succ)) :
+    |u t - piece X (u ∘ X.x) i t| ≤ M * h^2 / 8 ∧
+    |p t - slope X (u ∘ X.x) i| ≤ M * h / 2 := by
+  have ht' := Icc_subset_Icc (unit X i.castSucc).1 (unit X i.succ).2 ht
+  have ha := taylor s hf ht' (unit X i.castSucc)
+  have hb := taylor s hf ht' (unit X i.succ)
+  let a := X.x i.castSucc
+  let b := X.x i.succ
+  let A := u a - u t - p t * (a-t)
+  let B := u b - u t - p t * (b-t)
+  change |A| ≤ M * (a-t)^2 / 2 at ha
+  change |B| ≤ M * (b-t)^2 / 2 at hb
+  have hm : 0 ≤ M := (abs_nonneg _).trans (hf t ht')
+  have hl : 0 < b-a := sub_pos.mpr (lt X i)
+  have hlh : b-a ≤ h := hh i
+  have h1 : 0 ≤ t-a := sub_nonneg.mpr ht.1
+  have h2 : 0 ≤ b-t := sub_nonneg.mpr ht.2
+  constructor
+  · have eq : (piece X (u ∘ X.x) i t - u t) * (b-a) = (b-t)*A + (t-a)*B := by
+      change (u a + ((u b - u a)/(b-a)) * (t-a) - u t) * (b-a) = _
+      dsimp [A,B]
+      field_simp
+      <;> ring
+    rw [abs_sub_comm]
+    apply le_of_mul_le_mul_right _ hl
+    rw [← abs_of_pos hl, ← abs_mul, eq]
+    calc
+      _ ≤ |(b-t)*A| + |(t-a)*B| := abs_add_le _ _
+      _ ≤ (b-t)*(M*(a-t)^2/2) + (t-a)*(M*(b-t)^2/2) := by
+        rw [abs_mul, abs_mul, abs_of_nonneg h1, abs_of_nonneg h2]
+        exact add_le_add (mul_le_mul_of_nonneg_left ha h2) (mul_le_mul_of_nonneg_left hb h1)
+      _ = M * (4*(b-t)*(t-a)) / 8 * (b-a) := by ring
+      _ ≤ _ := by
+        rw [abs_of_pos hl]
+        have hsq : 4*(b-t)*(t-a) ≤ h^2 := by
+          nlinarith [sq_nonneg ((b-t)-(t-a))]
+        gcongr
+  · have eq : (p t - slope X (u ∘ X.x) i) * (b-a) = A - B := by
+      change (p t - (u b - u a)/(b-a)) * (b-a) = _
+      dsimp [A,B]
+      field_simp
+      <;> ring
+    apply le_of_mul_le_mul_right _ hl
+    rw [← abs_of_pos hl, ← abs_mul, eq, abs_of_pos hl]
+    calc
+      _ ≤ |A| + |B| := abs_sub _ _
+      _ ≤ M * (a-t)^2 / 2 + M * (b-t)^2 / 2 := add_le_add ha hb
+      _ = M * ((a-t)^2 + (b-t)^2) / 2 := by ring
+      _ ≤ M * (h*(b-a)) / 2 := by
+        have hsq : (a-t)^2 + (b-t)^2 ≤ h*(b-a) := by
+          nlinarith [mul_nonneg h1 h2, mul_le_mul_of_nonneg_right hlh hl.le]
+        gcongr
+      _ = _ := by ring
 

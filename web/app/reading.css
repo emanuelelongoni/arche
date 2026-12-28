@@ -32,6 +32,12 @@
   }
 }
 
+/* Parts further down, until the page is there (components/Veil.tsx). */
+[data-veil] article > :nth-child(n + 6):not([data-seen]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 /* ── Notes ───────────────────────────────────────────────────────────────────────────────── */
 /* A note belongs to a phrase, and the phrase is its mark: a raised number would read as an exponent. */
 .cue {

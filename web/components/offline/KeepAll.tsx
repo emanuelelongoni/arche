@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { everything } from "../study/parts";
+import { filesHere, letters } from "./Keeper";
 
 /** Has several pages kept at once, for a journey. */
 export function KeepAll({ paths }: { paths: string[] }) {
@@ -26,7 +28,8 @@ export function KeepAll({ paths }: { paths: string[] }) {
         className="btn"
         onClick={() => {
           setTold("Fetching …");
-          void navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ keep: paths }));
+          // For writing on them too.
+          void everything().then(() => navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ keep: paths, files: [...filesHere(), ...letters()] })));
         }}
       >
         Keep these readings on this device

@@ -353,7 +353,7 @@ def to_review(library, claims, records, only=None):
         name = cluster
     return {"name": fresh_name(f"Read{camel(name)}", claims), "kind": "review", "units": some,
             "shas": {u: todo[u].sha for u in some},
-            "place": next((n for n, _, t, _ in library.pulls if t.sha == todo[unit].sha), astra.LEDGER)}
+            "place": next((n for n, _, t, mine in library.pulls if unit in mine and t.sha == todo[unit].sha), astra.LEDGER)}
 
 
 def again(claim, **more):
@@ -611,9 +611,28 @@ def report(path, start):
     return text
 
 
+def writers(claim):
+    """The open pull request whose writer has to hear of this piece; None if its text is merged and nobody changes it.
+
+    A pull request may have been merged or closed since the piece was given out, so this looks at those open now.
+    """
+    open_ones = waiting(())
+    if claim["kind"] == "certify":
+        return next((p["number"] for p in open_ones if p["head"]["ref"] == claim.get("start")), None)
+    if any(p["number"] == claim.get("place") for p in open_ones):
+        return claim["place"]
+    for p in open_ones:
+        tree = astra.Tree(f"origin/{p['head']['ref']}")
+        if set(claim["units"]) & set(astra.changed_units(tree, f"origin/{p['base']['ref']}")):
+            return p["number"]
+    return None
+
+
 def say(claim, turn, text):
     """Put a comment where this piece is discussed, begun by the line that says whose turn it is."""
     claim.update(state="done", turn=turn)
+    if claim["kind"] == "review" and claim.get("place", astra.LEDGER) != astra.LEDGER:
+        claim["place"] = writers(claim) or astra.LEDGER  # nobody reads a pull request that is closed
     place = claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
     head = f"**{claim['name']}, round {claim.get('round', 1)}. " + (
         "Settled.**" if turn == CLOSED else f"Next: {turn}.**")
@@ -659,6 +678,14 @@ def finish(claim, path, settled):
         claim["place"] = pull["number"]
         text = f"{len(have)} certificates wait for their check. The report is at the top."
     say(claim, CLOSED if settled else OPUS, text)
+    # the certificates have a pull request of their own, or the report stands on the board: tell the writer, whose session
+    # hears only of its own pull request
+    home = writers(claim)
+    if home:
+        where = f"#{claim['place']}" if have else claim["said"]
+        astra.comment(home, f"**{claim['name']}: for the writer of this pull request.** {len(have)} certificates of "
+                      f"{astra.NAME} wait to be accepted, {len(left)} left out: {where}. What to do: \"How a finished batch "
+                      "is accepted\" in docs/agents/astra-reviews.md on main.\n")
 
 
 def post(claim, path, settled):
@@ -684,6 +711,13 @@ def show_board():
             state = "handed back" if followed(c, claims) else c.get("turn", OPUS)
         print(f"{state:15}{c['kind']:9}{c['name']:34}round {c.get('round', 1)}, {len(c['units'])} units, "
               f"{len(c.get('left', []))} left  {c.get('said', c['url'])}")
+    late = [c for c in claims if c["state"] == "done" and c.get("turn", OPUS) == OPUS and not followed(c, claims)]
+    if late:
+        print(f"wait for {OPUS}, the longest first:")
+        homes = {branch: number for number, branch, _, _ in library.pulls}
+        for c in sorted(late, key=lambda c: c["at"]):
+            home = homes.get(c.get("start")) if c["kind"] == "certify" else c["place"] if c["place"] != astra.LEDGER else None
+            print(f"  {age(c):5.1f} hours  {f'for #{home}' if home else 'merged text':12}  {c['name']}  {c.get('said', c['url'])}")
     counts, proofs = defaultdict(int), defaultdict(int)
     for (place, _, kind), *_ in uncertified(library, *taken(claims)):
         waits = place < len(library.pulls)

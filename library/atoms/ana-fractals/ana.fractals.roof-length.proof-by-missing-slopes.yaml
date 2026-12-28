@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-fractals
 status: draft
 title: A curve with a length has slopes
-gist: If a piece of the graph had a finite length, the function would be a difference of two increasing ones, and these
-  have a derivative almost everywhere.
+gist: If a piece of the graph had a finite length, the function would be a difference of two increasing ones, and
+  these have a derivative almost everywhere.
 body: |-
   *The idea*
 
@@ -64,3 +64,9 @@ hypotheses:
 - hypothesis: $r<\frac12$, in part (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFractalsCurves1/Length.lean
+  declaration: Arche.Lessons.Astra.AnaFractalsCurves1.Length.missing
+  scope: Both length claims on all nondegenerate closed intervals, with the exact finite upper bound and all nonzero
+    vertical scales. Bounds cumulative variation by polygon lengths, proves its continuity using a near-maximal
+    partition, then applies the cited a.e. derivative theorem to both increasing functions.

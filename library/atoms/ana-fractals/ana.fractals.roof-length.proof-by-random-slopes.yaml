@@ -8,13 +8,13 @@ gist: The slopes of the small chords are all sums of plus and minus signs with g
 body: |-
   *The idea*
 
-  Halve a cell $m$ times. At each halving the slope of the chord is increased in the left half and decreased in the right half, by the same amount. So over the $2^m$ small cells one meets every sequence of $m$ signs exactly once. The heights that the polygon climbs and falls add up to an average of $|{\pm c_0}\pm c_1\pm\cdots\pm c_{m-1}|$. No average of this kind stays bounded if all $c_i\ge1$.
+  Halve a cell $m$ times. At each halving the slope of the chord is increased in the left half and decreased in the right half, by the same amount. So over the $2^m$ small cells one meets every sequence of $m$ signs exactly once. Let $\sigma$ be the slope of the chord over the whole cell. The heights that the polygon climbs and falls add up to the width of the cell times the average of $|\sigma\pm c_0\pm c_1\pm\cdots\pm c_{m-1}|$. This average is at least as large as the one with $0$ in the place of $\sigma$, and that one grows beyond every bound with $m$ if all $c_i\ge1$.
 
   *The argument*
 
   *Step 1.* Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$; then the slopes of the chords over the $2^m$ cells of level $k+m$ in $I$ are the numbers $\sigma+\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ with $c_i=(2r)^{k+i}$, one for each choice of signs $\varepsilon_i=\pm1$. Let $[a',b']$ be a cell of level $n$ with the middle $m'$. By (b) of [[ana.fractals.roofs]] the point of the curve over $m'$ lies $\frac{r^n}2$ above the middle of the chord. So over the left half the slope is greater by $\frac{r^n}2\cdot2^{n+1}=(2r)^n$, and over the right half it is smaller by the same number. Use this for $n=k,k+1,\ldots,k+m-1$. A small cell in $I$ is determined by the choices of left and right.
 
-  *Step 2.* Let $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ satisfies $E|S|\ge\sqrt{\frac m3}$. Let $A=c_0^2+\cdots+c_{m-1}^2$, so $A\ge m$. If one multiplies out $S^2$ and $S^4$, a product in which some sign occurs an odd number of times has the average $0$. What remains is
+  *Step 2.* Let $m\ge1$ and $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ satisfies $E|S|\ge\sqrt{\frac m3}$. Let $A=c_0^2+\cdots+c_{m-1}^2$, so $A\ge m$. If one multiplies out $S^2$ and $S^4$, a product in which some sign occurs an odd number of times has the average $0$. What remains is
   $$E S^2=A,\qquad E S^4=\sum_ic_i^4+3\sum_{i\ne j}c_i^2c_j^2\le3A^2.$$
   Twice the inequality of Cauchy and Schwarz gives
   $$A^2=\bigl(E|S|^{1/2}|S|^{3/2}\bigr)^2\le E|S|\cdot E|S|^3\qquad\text{and}\qquad E|S|^3=E|S|\,|S|^2\le\sqrt{ES^2\cdot ES^4}\le\sqrt3\,A^{3/2}.$$
@@ -22,7 +22,7 @@ body: |-
 
   *Step 3.* For every real $\sigma$ we have $E|\sigma+S|\ge E|S|$. If all signs are reversed, $S$ becomes $-S$, and the average is the same. So $E|\sigma+S|=\frac12E\bigl(|\sigma+S|+|\sigma-S|\bigr)$, and $|\sigma+S|+|\sigma-S|\ge2|S|$.
 
-  *Step 4.* Part (a) holds. A side of the polygon is at least as long as the difference of the heights of its ends. By the first step these differences are $2^{-k-m}|\sigma+S|$. They add up to $2^{-k}E|\sigma+S|$, which is at least $2^{-k}\sqrt{\frac m3}$ by the second and the third step. This is where $r\ge\frac12$ is used: it makes all $c_i\ge1$. Any interval $[a,b]$ with $a<b$ contains a cell. Add the points $a$ and $b$ to a polygon over this cell. It becomes no shorter, and $m$ was arbitrary. So no number is an upper bound.
+  *Step 4.* Part (a) holds. A side of the polygon is at least as long as the difference of the heights of its ends. By the first step these differences are $2^{-k-m}|\sigma+S|$. They add up to $2^{-k}E|\sigma+S|$, which is at least $2^{-k}\sqrt{\frac m3}$ for $m\ge1$ by the second and the third step. This is where $r\ge\frac12$ is used: it makes all $c_i\ge1$. Any interval $[a,b]$ with $a<b$ contains a cell. Add the points $a$ and $b$ to a polygon over this cell. It becomes no shorter, and $m$ was arbitrary. So no number is an upper bound.
 
   *Step 5.* Part (b) holds. By (c) of [[ana.fractals.roofs]] with $\beta=1$ no chord is steeper than $C=\frac1{1-2r}$. So a side over $[x_{i-1},x_i]$ has at most the length $(x_i-x_{i-1})\sqrt{1+C^2}$. Add these bounds. $\blacksquare$
 
@@ -52,7 +52,7 @@ steps:
     with $c_i=(2r)^{k+i}$, one for each choice of signs $\varepsilon_i=\pm1$.
   title: Every sequence of signs occurs once
 - id: s2
-  output: Let $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
+  output: Let $m\ge1$ and $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
     satisfies $E|S|\ge\sqrt{\frac m3}$.
   title: The average size of a signed sum
 - id: s3

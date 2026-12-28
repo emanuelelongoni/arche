@@ -22,7 +22,7 @@ export default function Turns({ show = "ray" }: { show?: "ray" | "regions" }) {
   const end = polar(6, (ray + BESIDE) / 360);
   return (
     <>
-      <p>{show === "ray" ? "Bend your own wire: pull its corners. The dark point is 0, and the ray can be turned. Or begin with a wire" : "This is your wire again, with numbers in the regions where there is room. Pull the ring into any region to find its number."}</p>
+      <p>{show === "ray" ? "Bend your own wire: pull its corners. The dark point is 0, and the ray can be turned. Or begin with a wire" : "This is your wire again, with numbers in the regions where there is room. Pull the ring to find the number at its centre. It moves in steps of 0.1, so it may skip narrow regions."}</p>
       {show === "ray" && <Begin w={w} set={set} />}
       <div className="duo">
         <Plane label="A closed wire with six corners">
@@ -59,7 +59,7 @@ export default function Turns({ show = "ray" }: { show?: "ray" | "regions" }) {
           {show === "ray" ? (
             <>
               <p>
-                The ray has the angle <Scrub value={ray} min={0} max={355} step={5} px={8} label="Angle of the ray" show={(v) => `${v}°`} on={(v) => own.set({ ray: v })} />.
+                Chosen angle of the ray: <Scrub value={ray} min={0} max={355} step={5} px={8} label="Chosen angle of the ray" show={(v) => `${v}°`} on={(v) => own.set({ ray: v })} />.
               </p>
               {n === null ? (
                 <p className="big">The wire runs through 0. There is no number of turns.</p>

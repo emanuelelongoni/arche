@@ -65,7 +65,8 @@ theorem certificate (m : ℕ) (n : ℕ → ℕ) (h : StrictMono n) (hm : ∀ i, 
   have hc : c ≠ 0 := by unfold c; positivity
   constructor
   · intro ht
-    simpa only [← mul_assoc, inv_mul_cancel₀ hc, one_mul, mul_zero] using ht.const_mul c⁻¹
+    have eq : c⁻¹ * (1 / Real.sqrt (2*m+1)) = 1 := inv_mul_cancel₀ hc
+    simpa only [← mul_assoc, eq, one_mul, mul_zero] using ht.const_mul c⁻¹
   · intro ht
     simpa only [mul_zero] using ht.const_mul c
 

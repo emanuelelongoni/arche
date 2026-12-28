@@ -154,6 +154,7 @@ import Arche.Lessons.Astra.ClaimsCombOrderHall1.Examples
 import Arche.Lessons.Astra.ClaimsCombOrderHall1.Groups
 import Arche.Lessons.Astra.ClaimsCombOrderHall1.Infinite
 import Arche.Lessons.Astra.ClaimsCombOrderHall1.Search
+import Arche.Lessons.Astra.ClaimsCombOrderHall2.Equivalence
 import Arche.Lessons.Astra.ClaimsCombOrderHall2.Groups
 import Arche.Lessons.Astra.ClaimsCombOrderHall2.Infinite
 import Arche.Lessons.Astra.ClaimsCombOrderHall2.Path
@@ -650,6 +651,7 @@ import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Counts
 import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Klein
 import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Permutations
 import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Strips
+import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.TwoElements
 import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting2.Averages
 import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting2.Examples
 import Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting2.Small

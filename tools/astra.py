@@ -61,6 +61,7 @@ KINDS = {"reading": "library/developments", "treatise": "library/treatises", "su
          "family": "library/drills/families", "story": "web/components/days/stories"}
 ORDER = ["reading", "treatise", "subject", "arc", "atlas", "page", "guide", "inquiry", "design", "drills", "family", "story", "atom"]
 ENDS = {"reading": "md", "treatise": "md", "subject": "md", "arc": "md", "atlas": "md", "page": "md", "guide": "md", "story": "tsx"}  # the others are YAML
+WRITTEN = re.compile(r"library/inquiries/[\w-]+/text\.md")  # an inquiry in chapters
 UNIT = re.compile(r"(reading|treatise|subject|arc|atlas|inquiry|design|page|guide|drills|family|story|atom):([A-Za-z0-9_][\w.-]*)")
 
 
@@ -73,7 +74,7 @@ class Tree:
         self.sha = git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
         self.files = {}
         for line in git("ls-tree", "-r", "-z", self.sha, "--", "library", "lean/Arche",
-                        KINDS["design"], "web/components/days", "web/lib/days").split("\0"):
+                        "docs/proposals/levels", "web/components/days", "web/lib/days").split("\0"):
             if line:
                 meta, path = line.split("\t", 1)
                 mode, _, blob = meta.split()
@@ -87,6 +88,12 @@ class Tree:
             if p.startswith(f"{KINDS['reading']}/"):
                 name, below, _ = p.removeprefix(f"{KINDS['reading']}/").partition("/")
                 self.beside.setdefault(name if below else name.removesuffix(".md"), []).append(p)
+        self.asking = {}  # inquiry: its assignments, and its chapters with the pieces, which say things too
+        for p in self.files:
+            if p.startswith(f"{KINDS['inquiry']}/"):
+                name, below, _ = p.removeprefix(f"{KINDS['inquiry']}/").partition("/")
+                if p.endswith(("/text.md", ".js", ".css")) if below else name.endswith(".yaml"):
+                    self.asking.setdefault(name if below else name.removesuffix(".yaml"), []).append(p)
 
     def read(self, path):
         return blob(self.files[path])
@@ -99,7 +106,8 @@ class Tree:
             if stem == "README":
                 continue
             out += [f"{kind}:{stem}" for kind, place in KINDS.items() if folder == place and end == ENDS.get(kind, "yaml")]
-        return sorted(out)
+        out += [f"inquiry:{name}" for name in {p.split("/")[2] for p in self.files if WRITTEN.fullmatch(p)}]
+        return sorted(set(out))
 
     def parts(self, unit):
         """The files whose text the review is of."""
@@ -111,6 +119,10 @@ class Tree:
             own = self.beside.get(name, [])
         elif kind == "treatise":
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
+        elif kind == "story":
+            own = [p for p in (f"{base}.tsx", f"{posixpath.dirname(KINDS[kind])}/pictures/{name}.tsx") if p in self.files]
+        elif kind == "inquiry":
+            own = self.asking.get(name, [])
         elif kind in ("page", "guide"):
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:
@@ -137,7 +149,8 @@ class Tree:
         atoms = {self.atoms[w] for w in words if w in self.atoms}
         atoms |= {self.atoms[f"{w}.solution"] for w in words if f"{w}.solution" in self.atoms}
         lean = {p for p in re.findall(r"lean/Arche/[\w/]+\.lean", text) if p in self.files}
-        return sorted((atoms | lean | self.imported(unit)) - set(self.parts(unit)))
+        notes = {f"{KINDS['inquiry']}/{unit.partition(':')[2]}/notes.md"} & self.files.keys() if unit.startswith("inquiry:") else set()
+        return sorted((atoms | lean | notes | self.imported(unit)) - set(self.parts(unit)))
 
     def imported(self, unit):
         """What a story shows and computes with: the files that it imports, and those that they import."""
@@ -152,17 +165,22 @@ class Tree:
         return found
 
 
-@functools.cache
-def blob(sha):
-    """The text of one git object, through one process for all: a unit rests on dozens of files."""
+def shown(name):
+    """The text of one git object, `<commit>:<path>` for example, or None. One process for all: a program of its own for each is slow."""
     if not blobs:
         blobs.append(subprocess.Popen(["git", "-C", str(ROOT), "cat-file", "--batch"],
                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE))
     pipe = blobs[0]
-    pipe.stdin.write(f"{sha}\n".encode())
+    pipe.stdin.write(f"{name}\n".encode())
     pipe.stdin.flush()
-    size = int(pipe.stdout.readline().split()[2])
-    return pipe.stdout.read(size + 1)[:-1].decode()
+    head = pipe.stdout.readline().split()
+    return None if head[-1] in (b"missing", b"ambiguous") else pipe.stdout.read(int(head[2]) + 1)[:-1].decode()
+
+
+@functools.cache
+def blob(sha):
+    """The text of one file as git stores it: a unit rests on dozens of them."""
+    return shown(sha)
 
 
 blobs = []

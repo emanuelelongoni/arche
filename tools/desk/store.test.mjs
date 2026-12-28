@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { joined, onceEach } from "./prepare.mjs";
-import { Refused, Store, decide, handing, sane, standing } from "./store.mjs";
+import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
+import { Refused, Store, again, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
-const text = { id: "reading:dev.a.b", mark: "m1", title: "A" };
+const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
 const at = "2026-12-26T20:00:00Z";
 const note = { text: text.id, words: "Say why.", title: "A", at, spot: { kind: "Figure", quote: "The stick", heading: "Dust" } };
 function desk(t) {
@@ -55,6 +56,28 @@ test("names cannot lead out of the folder", () => {
   assert.equal(sane("verdicts", text.id), true);
 });
 
+test("a text that is being reworked can be commented on, not approved", (t) => {
+  const s = desk(t), old = { ...text, rests: "It gets the new design first." };
+  assert.throws(() => decide(s, old, "approve"), Refused);
+  s.put("notes", "n1", note);
+  decide(s, old, "back");
+  assert.equal(standing(old, s.read()), "back");
+});
+
+test("a text that is not finished is approved only by an editor who was told", (t) => {
+  const s = desk(t);
+  assert.deepEqual(checks(text).lacks, []);
+  assert.equal(checks(text).lean.state, "done");
+  for (const half of [{ ...text, review: "talk" }, { ...text, lean: { claims: 2, open: 1, used: 0, bare: [] } }, { ...text, lean: { claims: 0, open: 0, used: 2, bare: [{ id: "a.b", title: "Zorn" }] } }]) {
+    assert.equal(checks(half).lacks.length, 1);
+    assert.throws(() => decide(s, half, "approve"), Refused);
+    decide(s, half, "approve", { sure: true });
+    assert.equal(standing(half, s.read()), "approved");
+    s.drop("verdicts", text.id);
+  }
+  assert.equal(checks({ ...text, lean: { claims: 0, open: 0, used: 0, bare: [] } }).lean.state, "none");
+});
+
 test("what Claude gets holds everything once", (t) => {
   const s = desk(t);
   s.put("notes", "n1", note);
@@ -66,7 +89,70 @@ test("what Claude gets holds everything once", (t) => {
   assert.equal(handing(s.read(), [text]).words, "");
 });
 
+const finished = (id, more) => ({ ...text, id, title: id, ready: true, route: "lot", why: "Batch “b”.", batch: "b", asked: false, ...more });
+
+test("the editor's approval stands in for the reading for the house style, and for nothing else", (t) => {
+  const s = desk(t), unread = { ...text, ready: false, house: false, route: "yours", why: "It stands on the front page.", asked: true };
+  assert.equal(passes(unread, s.read(), [unread]), null);
+  decide(s, unread, "approve", { sure: true, how: "read" });
+  assert.equal(passes(unread, s.read(), [unread]), "read");
+  for (const lack of [{ review: "talk" }, { draft: true }, { rests: "It is reworked." }, { lean: { claims: 1, open: 1, used: 0, bare: [] } }]) assert.equal(passes({ ...unread, ...lack }, s.read(), [unread]), null);
+});
+
+test("a text that the editor sent back comes back to them, although its route would not ask", (t) => {
+  const s = desk(t), page = finished("page:a", { batch: null });
+  assert.equal(again(page, s.read()).asked, false);
+  s.put("notes", "n1", { ...note, text: page.id });
+  s.put("replies", "n1", { words: "Changed.", settles: true, at });
+  assert.equal(again({ ...page, mark: "m2" }, s.read()).asked, true);
+});
+
+test("an inquiry whose own claims are not listed is not finished, although every theorem it names is certified", () => {
+  const found = checks({ ...text, review: "read", lean: { used: 20, bare: [], unlisted: true } });
+  assert.equal(found.lean.state, "open");
+  assert.match(found.lacks.join(" "), /not listed/);
+});
+
+test("a batch passes when its drawn texts are approved, and stops at a comment on any of them", (t) => {
+  const s = desk(t), drawn = finished("reading:a", { asked: true }), mate = finished("reading:b"), late = finished("reading:c", { ready: false }), all = [drawn, mate, late];
+  const how = () => all.map((x) => passes(x, s.read(), all));
+  assert.deepEqual(how(), [null, null, null]);
+  decide(s, drawn, "approve", { how: "read" });
+  assert.deepEqual(how(), ["read", "batch", null]);
+  s.put("notes", "n1", { ...note, text: late.id });
+  assert.deepEqual(how(), ["read", null, null]);
+});
+
+test("a batch of which nothing was drawn, or the drawn text changed, does not pass", (t) => {
+  const s = desk(t), drawn = finished("reading:a", { asked: true }), mate = finished("reading:b");
+  assert.equal(passes(mate, s.read(), [mate]), null);
+  decide(s, drawn, "approve");
+  assert.equal(passes(mate, s.read(), [{ ...drawn, mark: "m2" }, mate]), null);
+});
+
+test("what the editor should read never goes by itself, what is automatic does", (t) => {
+  const s = desk(t), mine = finished("story:A", { route: "yours", batch: null, asked: true }), small = finished("reading:b", { route: "automatic", batch: null });
+  assert.equal(passes(mine, s.read(), [mine]), null);
+  assert.equal(passes(small, s.read(), [small]), "automatic");
+  assert.equal(passes({ ...small, ready: false }, s.read(), [small]), null);
+  s.put("verdicts", mine.id, { verdict: "approve", mark: mine.mark, title: "A", at }); // from before the desk kept how
+  assert.equal(passes(mine, s.read(), [mine]), "listed");
+});
+
+test("one yes covers the list that was seen, and no other", (t) => {
+  const s = desk(t), small = finished("reading:b", { route: "automatic", batch: null, why: "A small correction." }), drill = { id: "drills:z", mark: "d1", title: "Z", route: "automatic", why: "Exercises.", ready: true };
+  const seen = release(s.read(), [small], [drill]);
+  assert.equal(seen.length, 2);
+  assert.throws(() => letGo(s, seen, [{ ...small, mark: "m2" }], [drill]), Refused);
+  assert.throws(() => letGo(s, [], [], []), Refused);
+  letGo(s, seen, [small], [drill]);
+  letGo(s, seen, [small], [drill], new Date(Date.now() + 5));
+  assert.equal(Object.keys(s.all("releases")).length, 1);
+  assert.match(handing(s.read(), [small]).words, /^- reading:b \(`reading:b` as of `m1`\): automatic; route automatic; A small correction\.$/m);
+});
+
 test("a link that two branches add stands once", () => {
+  assert.equal(oneHead("---\nid: x\nraised: 1\nassumes:\n  - a\nraised: 1\n---\nraised: 2\n"), "---\nid: x\nraised: 1\nassumes:\n  - a\n---\nraised: 2\n");
   assert.equal(onceEach("a:\n  x: 1\n  x: 2\nb:\n  x: 3\n"), "a:\n  x: 1\nb:\n  x: 3\n");
 });
 
@@ -77,4 +163,30 @@ test("what two branches add to the list of things that compute is kept from both
   assert.equal(both.match(/^import .* from/gm).length, 2);
   assert.ok(both.startsWith('"use client";'));
   assert.equal(joined(both, with_("Boat")), both);
+});
+
+test("a pull request answers for the files that do not build, not for those that lead to them or for the one below it", async (t) => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-"));
+  t.after(() => rmSync(repo, { recursive: true }));
+  const git = (...args) => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@localhost", "-c", "commit.gpgsign=false", ...args]);
+  const branch = (name, from, file) => {
+    git("checkout", "-q", "--detach", ...(from ? [`origin/${from}`] : []));
+    mkdirSync(join(repo, "web"), { recursive: true });
+    writeFileSync(join(repo, "web", file), name);
+    git("add", ".");
+    git("commit", "-qm", name);
+    git("update-ref", `refs/remotes/origin/${name}`, "HEAD");
+  };
+  git("init", "-q");
+  git("commit", "-q", "--allow-empty", "-m", "start");
+  git("update-ref", "refs/remotes/origin/claude/inquiry-uniform-fibres", "HEAD");
+  branch("below", null, "Live.tsx");
+  branch("broken", "below", "parts.tsx");
+  branch("fine", "below", "other.tsx");
+  const pulls = [{ n: 1, branch: "below", base: "claude/inquiry-uniform-fibres" }, { n: 2, branch: "broken", base: "below" }, { n: 3, branch: "fine", base: "below" }];
+  const names = async (error) => (await blamed(repo, pulls, error)).map((p) => p.n);
+  assert.deepEqual(await names("    ./web/Live.tsx [Client Component SSR]\n    ./web/other.tsx [Server Component]\n\n./web/parts.tsx:3:1\nExport Vector doesn't exist\n"), [2]);
+  assert.deepEqual(await names("./web/Live.tsx:3:1\nUnexpected token\n"), [1]);
+  // The type checker runs inside `web` and leaves that out of the names.
+  assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
 });

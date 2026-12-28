@@ -276,6 +276,21 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     assert "Nothing is left" in capsys.readouterr().out
 
 
+def test_a_merged_text_that_a_pull_request_changes_is_read_only_there(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/new", "origin/main")
+    (desk / "library/developments/dev.a.md").write_text("A corrected reading.\n")
+    git(desk, "commit", "-qam", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "fetch", "-q", "origin")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/new", "repo": {"full_name": astra.REPO}}}]
+    library = w.Library()
+    tree = library.pulls[0][2]
+    read = [{"unit": "reading:dev.a", "text": tree.fingerprint("reading:dev.a")}]
+    assert w.to_review(library, [], ([], set(), []))["shas"]["reading:dev.a"] == tree.sha
+    assert w.to_review(library, [], (read, set(), []))["units"] == ["drills:dev.a"]
+
+
 def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.md").write_text("A page.\n")
@@ -376,15 +391,23 @@ def test_a_change_that_leaves_the_mathematics_alone_is_not_read_again(desk, gith
     for name in ("dev.read", "dev.new"):
         reading(name, same, "Text with a tool.", "claude/raise")
     reading("dev.false", "mathematics-changed: yes\n", "New.", "claude/raise")
-    github["pulls"] = [{"number": 7, "draft": False, "head": {"ref": "claude/raise", "repo": {"full_name": astra.REPO}}, "base": {"ref": ahead}}]
+    github["pulls"] = [{"id": 0, "number": 7, "draft": False, "head": {"ref": "claude/raise", "repo": {"full_name": astra.REPO}}, "base": {"ref": ahead}}]
 
     def gets():
         w.main(["next", "review"])
         return capsys.readouterr().out
     assert "reading:dev.false" in gets()  # the only one in the pull request whose mathematics is new
+    w.main(["board"])
+    assert "#7: 1 texts to read, 1 with the mathematics of a text not read yet, 1 pieces not settled" in capsys.readouterr().out
     said = gets()
-    assert "reading:dev.new" in said and git(desk, "rev-parse", "origin/main") in said  # never read: in its ordinary place, as it stands there
+    assert "reading:dev.new" in said and git(desk, "rev-parse", "claude/raise") in said  # never read: after the others, as it stands now
     assert "Nothing is left" in gets()
+    report = desk / "build/report.md"
+    report.write_text(f"## {astra.NAME} review\nNothing to correct.\n")
+    for name in ("ReadDevNew1", "ReadDevFalse1"):
+        w.main(["post", name, "--report", str(report), "--settled"])
+    w.main(["board"])
+    assert "#7: nothing left" in capsys.readouterr().out
     # once merged, the text that was read before counts as read, for the desk too
     git(desk, "push", "-q", "origin", f"HEAD:{ahead}")
     github["pulls"] = []
@@ -433,3 +456,35 @@ def test_other_texts_are_declared_by_hand(desk, github, monkeypatch, capsys):
     astra.main(["same", "--pr", "7", "reading:dev.a", "--why", "words only --> compared by Opus 5.6"])
     (one,) = astra.ledger()[2]
     assert one["unit"] == "reading:dev.a" and one["was"] == astra.Tree(base).fingerprint("reading:dev.a") and "-->" in one["why"]
+
+
+def test_the_queue_reads_every_page_of_open_pull_requests(monkeypatch):
+    """GitHub gives a hundred at a time, and the newest come last."""
+    pulls = [{"number": n} for n in range(1, 107)]
+
+    def gh(path, *args, **kwargs):
+        page = int(path.rsplit("&page=", 1)[1])
+        return pulls[100 * (page - 1):100 * page]
+
+    monkeypatch.setattr(w.astra, "gh", gh)
+    assert [p["number"] for p in w.pulls_open()] == list(range(1, 107))
+
+
+def test_the_claims_of_a_pull_request_can_let_the_others_go_first(desk, github):
+    pulls = []
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        path = desk / f"library/inquiries/{name}/mathematics.yaml"
+        path.parent.mkdir(parents=True)
+        path.write_text("- id: a\n  lean:\n    status: open\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        pulls.append({"number": number, "id": 0, "draft": False, "base": {"ref": "main"},
+                      "head": {"ref": f"claude/{name}", "repo": {"full_name": astra.REPO}}})
+    github["pulls"] = pulls
+    git(desk, "fetch", "-q", "origin")
+    assert w.to_certify(w.Library(), [])["start"] == "claude/one"
+    assert w.to_certify(w.Library(last=[7]), [])["start"] == "claude/two"
+    first = {**w.to_certify(w.Library(last=[7]), []), "comment": 1, "state": "working", "at": w.now().isoformat()}
+    assert w.to_certify(w.Library(last=[7]), [first])["start"] == "claude/one"  # still before what is merged

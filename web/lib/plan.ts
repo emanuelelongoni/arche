@@ -17,7 +17,7 @@ export interface PlanReading {
   id: string;
   question: string;
   role: Role;
-  /** The written reading, by its name in library/developments. */
+  /** The written reading, by its name in library/developments. Left out while it is not in this copy of the library. */
   exists?: string;
   /** Its statements. */
   atoms: string[];
@@ -76,7 +76,7 @@ export function readPlan(root: string): Plan {
     id: r.id,
     question: r.question,
     role: r.role,
-    exists: r.exists,
+    exists: r.exists && existsSync(path.join(root, "library", "developments", `${r.exists}.md`)) ? r.exists : undefined,
     atoms: r.atoms ?? [],
     needs: (designed ? r.needs : traced[`${inquiry}/${r.id}`]) ?? {},
     helps: r.helps ?? {},

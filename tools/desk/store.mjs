@@ -3,12 +3,13 @@
 //   tasks/     assignments, written by Claude           replies/   Claude's answers to comments, under the comment's name
 //   board/     one file: dates and costs, by Claude
 //   answers/   the editor's answers to assignments      notes/     comments       verdicts/  approve, back, reject
+//   releases/  what the editor lets go online, one yes for each list
 //
 // Each file has one writer, so two of them never change the same one.
 import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const KINDS = ["tasks", "answers", "notes", "verdicts", "replies", "board"];
+export const KINDS = ["tasks", "answers", "notes", "verdicts", "replies", "board", "releases"];
 const NAME = /^[A-Za-z0-9_][\w.~-]{0,180}$/;
 const file = (id) => id.replaceAll(":", "~");
 export const sane = (kind, id) => KINDS.includes(kind) && typeof id === "string" && NAME.test(file(id));
@@ -71,24 +72,91 @@ export function standing(text, kept) {
   return { approve: "approved", reject: "rejected" }[verdict.verdict] ?? "open";
 }
 
-/** Writes a verdict, if the rules allow it. */
-export function decide(store, text, verdict, now = new Date()) {
+const REVIEW = {
+  read: "Astra's review is finished, and Claude's corrections are settled.",
+  unread: "Astra has not reviewed it yet.",
+  reading: "Astra is reviewing it now.",
+  talk: "Astra and Claude are still settling what the review found.",
+  changed: "It has changed since Astra's last review.",
+};
+const count = (x, one, more = `${one}s`) => `${x} ${x === 1 ? one : more}`;
+
+/** How far a text has been checked: what Lean has certified, where Astra's review stands, and what is still missing. */
+export function checks(text) {
+  const { claims = 0, open = 0, used = 0, bare = [] } = text.lean ?? {}, own = claims + open, proof = [], lacks = [];
+  if (!text.lean) proof.push("Not counted yet.");
+  else if (!own && !used) proof.push("Nothing in this text is certified in Lean.");
+  if (own) proof.push(open ? `${open} of its ${count(own, "own claim")} ${open === 1 ? "has" : "have"} no Lean certificate yet.` : `${own === 1 ? "Its one claim is" : `All ${own} claims of its own are`} certified in Lean.`);
+  if (open) lacks.push(proof.at(-1));
+  if (used) proof.push(bare.length ? `${bare.length} of the ${count(used, "theorem")} it takes from the library ${bare.length === 1 ? "has" : "have"} no Lean certificate: ${bare.map((b) => b.title).join("; ")}.` : `${used === 1 ? "The theorem it takes from the library is" : `All ${used} theorems it takes from the library are`} certified in Lean.`);
+  if (bare.length) lacks.push(proof.at(-1));
+  if (text.lean?.unlisted) lacks.push("Claude has not listed yet which of its own claims need a Lean certificate.");
+  if (text.review !== "read") lacks.push(REVIEW[text.review]);
+  if (text.house === false) lacks.push("Claude has not read it for the house style yet.");
+  return { lean: { state: text.lean?.unlisted || lacks.some((l) => proof.includes(l)) ? "open" : own || used ? "done" : "none", says: proof }, astra: { state: text.review === "read" ? "done" : "open", says: REVIEW[text.review] }, lacks };
+}
+
+/** Writes a verdict, if the rules allow it. `sure` says that the editor was told what is not finished and approves all the same. */
+export function decide(store, text, verdict, { sure = false, how = "listed", now = new Date() } = {}) {
   const kept = store.read();
   const open = comments(text.id, kept).filter((c) => c.open).length;
   if (!["approve", "back", "reject"].includes(verdict)) throw new Refused("There is no such verdict.");
   if (verdict === "approve" && open) throw new Refused("There are open comments. Send it back with them, or delete them first.");
   if (verdict === "approve" && text.draft) throw new Refused("This is still being written, so there is nothing to approve yet.");
+  if (verdict === "approve" && text.rests) throw new Refused(`This text is being reworked. ${text.rests} It comes back to you after that.`);
+  if (verdict === "approve" && !sure && checks(text).lacks.length) throw new Refused(`This is not finished: ${checks(text).lacks.join(" ")}`);
   if (verdict === "back" && !open) throw new Refused("Say first what should change.");
-  store.put("verdicts", text.id, { verdict, mark: text.mark, title: text.title, at: now.toISOString() });
+  store.put("verdicts", text.id, { verdict, how: how === "read" ? "read" : "listed", mark: text.mark, title: text.title, at: now.toISOString() });
+}
+
+/** The text as this editor meets it: one that they judged or commented on before comes back to them, whatever its route. */
+export const again = (text, kept) => (kept.verdicts[text.id] || comments(text.id, kept).length ? { ...text, asked: true, again: true } : text);
+
+/** Whether nothing is missing but the reading for the house style. */
+const settled = (text) => !text.draft && !text.rests && !checks({ ...text, house: true }).lacks.length;
+
+/**
+ * How a finished text may go online, or null if it may not yet: "read" on its page or "listed" by the editor's approval,
+ * "batch" when every drawn text of its batch is approved and no comment on the batch is open, "automatic" by its route.
+ * docs/releases/README.md says what each means. A drawn text that is not at the desk any more is online already.
+ */
+export function passes(text, kept, texts) {
+  const stands = standing(text, kept), talked = (t) => comments(t.id, kept).some((c) => c.open);
+  if (talked(text)) return null;
+  // The editor's own approval stands in for the reading for the house style, and for nothing else that is missing.
+  // An approval from before the desk kept how it was given counts as the weaker one.
+  if (stands === "approved" && (text.ready || settled(text))) return kept.verdicts[text.id].how ?? "listed";
+  if (!text.ready) return null;
+  if (stands !== "open" || text.asked) return null;
+  if (text.route === "automatic") return "automatic";
+  if (!text.batch) return null;
+  const batch = texts.filter((t) => t.batch === text.batch);
+  return batch.some((t) => t.asked) && batch.every((t) => !talked(t) && (!t.asked || standing(t, kept) === "approved")) ? "batch" : null;
+}
+
+/** The next release: everything that may go online now. `beside` are exercises, which have no page at the desk. */
+export function release(kept, texts, beside = []) {
+  return [...texts.map((t) => ({ ...t, how: passes(t, kept, texts) })), ...beside.map((t) => ({ ...t, how: t.ready ? "automatic" : null }))]
+    .filter((t) => t.how).map(({ id, mark, title, how, route, why }) => ({ id, mark, title, how, route, why }));
+}
+
+/** One yes for a release. It covers exactly the list that the editor saw; if that has changed since, they look again. */
+export function letGo(store, seen, texts, beside, now = new Date()) {
+  const list = release(store.read(), texts, beside), name = (t) => `${t.id} ${t.mark} ${t.how}`;
+  if (!list.length) throw new Refused("Nothing is ready to go online.");
+  if (seen.map(name).sort().join() !== list.map(name).sort().join()) throw new Refused("The list has changed while you looked at it. Look at it again.");
+  for (const [id, old] of Object.entries(store.all("releases"))) if (!old.handed) store.drop("releases", id);
+  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), texts: list });
 }
 
 /** What Claude has not been given yet, in words, and the names of what it holds. */
 export function handing(kept, texts) {
   const by = Object.fromEntries(texts.map((t) => [t.id, t]));
   const fresh = (kind) => Object.entries(kept[kind]).filter(([, v]) => !v.handed).sort(([, a], [, b]) => a.at.localeCompare(b.at));
-  const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers");
+  const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers"), releases = fresh("releases");
   const lines = [];
   const quote = (words) => words.trim().split("\n").map((l) => `  > ${l}`).join("\n");
+  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands (docs/releases/README.md).", ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}; ${t.why}`), "");
   if (answers.length) lines.push("## Assignments", ...answers.map(([id, a]) => [`- ${kept.tasks[id]?.title ?? id} (\`${id}\`)${a.done ? ": done" : ""}${a.choice ? `. Chosen: ${a.choice}` : ""}`, a.words && quote(a.words)].filter(Boolean).join("\n")), "");
   if (verdicts.length) {
     lines.push("## Verdicts");
@@ -110,5 +178,5 @@ export function handing(kept, texts) {
     }
     lines.push("");
   }
-  return { words: lines.join("\n").trim(), names: { notes: notes.map(([id]) => id), verdicts: verdicts.map(([id]) => id), answers: answers.map(([id]) => id) } };
+  return { words: lines.join("\n").trim(), names: { notes: notes.map(([id]) => id), verdicts: verdicts.map(([id]) => id), answers: answers.map(([id]) => id), releases: releases.map(([id]) => id) } };
 }

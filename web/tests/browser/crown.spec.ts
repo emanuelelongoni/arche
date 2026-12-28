@@ -26,6 +26,7 @@ test("every subject has its name on the first page, on a screen and on a phone",
 
 test("each level is one press away", async ({ page }) => {
   await page.goto("/map");
+  await still(page);
   for (const name of ["Treatises", "Inquiries", "Readings", "Subjects"]) {
     await level(page, name).click();
     await expect(level(page, name)).toHaveAttribute("aria-pressed", "true");

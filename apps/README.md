@@ -1,6 +1,6 @@
 # apps
 
-Archē for Android and for iPad and iPhone: a prototype. Each app is a small native program that shows <https://www.arche.academy> under five tabs, so a new text is in it without an update. Why it is built so, and what is missing before a store would take it: [the recommendation](https://claude.ai/artifact/ADbJnPfCu8hMU2pazw6GUt) (private).
+The first prototype for Android and for iPad and iPhone: small native programs that show <https://www.arche.academy> under five tabs. **It will not go to a store.** On 28 December 2026 the owner decided for two fully native apps, one in Swift and one in Kotlin; [the plan](https://claude.ai/artifact/ADbJnPfCu8hMU2pazw6GUt) (private) says how. What carries over is the way to build and test on both systems without a Mac or an account.
 
 | Folder | What it is |
 |---|---|

@@ -44,7 +44,7 @@ Find a patch.
 +++ Ours
 Take all faces of the straw as one patch. Each edge inside the wall belongs to two faces. An edge at one of the ends belongs to one. So the rim of the patch consists of the two end rounds together. Their sum is a rim, and they count as the same. *Two openings, and one hole.*
 
-One end alone is no rim, so the hole is really there. For if an edge inside the wall is not in the rim of a patch, the patch contains both faces at this edge or neither. If this holds for all edges inside the wall, the patch is the whole straw or empty, and it never has one end alone as its rim. That there is no other hole takes a count, and we shall soon have a way to make it. (A straw of $k$ squares in a ring has $2k$ corners, $3k$ edges, $k$ faces and no skin.)
+One end alone is no rim, so the hole is really there. For if an edge inside the wall is not in the rim of a patch, the patch contains both faces at this edge or neither. If this holds for all edges inside the wall, the patch is the whole straw or empty, and it never has one end alone as its rim. That there is no other hole takes a count, and we shall soon have a way to make it. (A straw of $k$ squares in a ring has $2k$ corners, $3k$ edges, $k$ faces, and no skin but the empty one.)
 :::
 
 A shirt can be spread out until it lies flat, with the waist as its outer edge. Then it is a sheet with three holes in it. So the shirt is a case of the sheet on which you have pressed.
@@ -406,7 +406,9 @@ We often want to *run along* a closed thread. A **closed way** is one that can b
 
 *If $c$ is the rim of a chain $t$ that $z$ does not meet, then $L(z, c) = 0$.* For each point $x$ of $t$ there is a filling of $z$ that avoids $x$, and so it avoids a small ball about $x$. Finitely many of these balls cover $t$. Cut $t$ into triangles so small that each lies in one of them. Then for each small triangle there is a filling of $z$ that does not meet it at all, so its rim has the linking number $0$ with $z$. The sum of these rims, each with the number of its triangle, is $c$.
 
-*Two linked threads cannot be pulled apart.* Let the threads move, in straight pieces as before, without ever touching. Divide the time into parts so short that, while one thread moves on, the strips that its segments sweep do not meet the other. Move first one thread and then the other through each part. The strips form a chain whose rim is the new thread less the old one, and the other thread does not meet it. So the linking number stays the same. If at last a plane lies between the threads, join $z$ to a tip on its own side. Then $c$ does not meet this filling, and the linking number is $0$.
+*Two linked threads cannot be pulled apart.* Let the corners of the threads move without a jump, with straight segments between them, so that the threads never touch. Then there is a number $\delta > 0$ such that at each moment they are at least $\delta$ apart. Divide the time into parts so short that in each part no corner moves as far as $\frac\delta3$ from where it was at the beginning. If a segment $PQ$ becomes $P'Q'$ in one part, take the two flat triangles $PQQ'$ and $PQ'P'$. Each of their points is less than $\frac\delta3$ away from $PQ$. We call the triangles of all segments together a **narrow strip**. The sides $PP'$ and $QQ'$ cancel as one goes round, so its rim is the old thread less the new one.
+
+In each part of the time exchange first the old $z$ for the new one, while $c$ stays where it was. The strip does not meet $c$, which is at least $\delta$ away from the old $z$. Then exchange the old $c$ for the new one. The strip lies within $\frac\delta3$ of the old $c$, and the new $z$ within $\frac\delta3$ of the old one, so they do not meet either. Hence the linking number stays the same. If at last a plane lies between them, join $z$ to a tip on its own side. Then $c$ does not meet this filling, and the linking number is $0$.
 
 Now let $C$ be a wild closed curve that $z$ does not meet. Go once round it, in the order in which the curve itself runs, and note places so close to each other that the piece of $C$ between two neighbouring ones lies in a small ball that $z$ avoids. For each place take a *corner*: the place itself, or a point so near to it that it lies in the balls on both sides. Join neighbouring corners by segments. We call this a **fine polygon** for $C$, and its linking number with $z$ is $L(z, C)$.
 
@@ -486,7 +488,7 @@ This chain has fractions on its segments. Cut them so that they meet only at the
 So the band crosses itself.
 :::
 
-It remains to find $p$. By the trick with the small cube there is a closed thread $z$, with whole numbers, that has the linking number $1$ or $-1$ with $C$. Move those of its corners that lie on the table a little away from it. Between the old thread and the new one lies a narrow strip that does not meet $C$, so the linking number stays the same. Now divide $z$ into closed ways. One of them has an odd linking number with $C$, or the one of $z$ would be even. Let this one be $z$ from now on. It passes through the table finitely often, at the points $p_1, \dots, p_r$, one after the other and none of them on $C$, and between two passages it runs only above or only below the table. (It does pass through it. Otherwise join it to a tip on its own side, and its linking number is $0$.) Let $q$ be a point of the table far away. For each $p_i$ choose a way $a_i$ to $q$ under the table and a way $b_i$ over it.
+It remains to find $p$. By the trick with the small cube there is a closed thread $z$, with whole numbers, that has the linking number $1$ or $-1$ with $C$. Move those of its corners that lie on the table a little away from it. Between the old thread and the new one lies a narrow strip, as above, that does not meet $C$, so the linking number stays the same. Now divide $z$ into closed ways. One of them has an odd linking number with $C$, or the one of $z$ would be even. Let this one be $z$ from now on. It passes through the table finitely often, at the points $p_1, \dots, p_r$, one after the other and none of them on $C$, and between two passages it runs only above or only below the table. (It does pass through it. Otherwise join it to a tip on its own side, and its linking number is $0$.) Let $q$ be a point of the table far away. For each $p_i$ choose a way $a_i$ to $q$ under the table and a way $b_i$ over it.
 
 A piece of $z$ that runs above the table from $p_i$ to $p_j$ differs from $b_i - b_j$ by a closed thread. Join this thread to a tip above the table. What one gets meets the table at most in $p_i$, $p_j$ and $q$, so it does not meet $C$, and the linking number of this thread is $0$. The same is true below the table, with $a_i - a_j$. So one may put these ways in the place of all the pieces of $z$. Then $z$ becomes a sum of threads $b_i - a_i$ and $a_i - b_i$, one for each passage. If all their linking numbers were even, the one of $z$ would be even too, and it is odd. So one of the $p_i$ has an odd one. This is $p$.
 
@@ -602,7 +604,7 @@ The surface has twice as many holes as the wood. The empty space has the other f
 :::
 
 :::try blankets
-**Two blankets.** Two patches of a net lie one over the other. Each is in one piece and has no holes, $p = 1$, $h = 0$, $c = 0$. What they have in common, the faces, edges and corners that lie in both, falls into $k \ge 1$ pieces, each without holes and without skins. How many holes have the two together?
+**Two blankets.** Two patches of a net lie one over the other. Each is in one piece and has no holes, $p = 1$, $h = 0$, $c = 0$. What they have in common, the faces, edges and corners that lie in both, falls into $k \ge 1$ pieces, each without holes and with no skin but the empty one. How many holes have the two together?
 +++ A hint
 Count $V - E + F$ for both together. When is there a skin?
 +++ Another hint
@@ -655,7 +657,7 @@ For this reason it can be counted without being seen. Put in one piece after ano
 
 One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. With fractions both ways give the same number.
 
-It depends on what one counts with. There are holes that vanish if one goes round twice, and whoever admits fractions does not see them. That is no defect. Because a band leaves something over for one kind of numbers and not for the other, it has no room above a table. And what the count forgets, the order of the steps and the size of the hole, can be kept if one does not add, or if one watches the holes come and go.
+It depends on what one counts with. There are holes that vanish if one goes round twice, and whoever admits fractions does not see them. That is no defect. Half a thread can cancel an odd linking number, and whole threads cannot. That is why the twisted band has no room above a table. And what the count forgets, the order of the steps and the size of the hole, can be kept if one does not add, or if one watches the holes come and go.
 :::
 
 :::found

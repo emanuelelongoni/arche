@@ -60,7 +60,8 @@ export function joined(text, other) {
 }
 
 /** Why GitHub did not answer. When the hourly limit is reached, `gh auth status` wrongly calls the sign-in invalid. */
-export const barred = (said) => (/rate limit/i.test(said) ? "GitHub answers no more requests from your account for now: its hourly limit is reached. The desk tries again by itself; you need not sign in."
+export const barred = (said) => (/secondary rate limit/i.test(said) ? "GitHub asks for a short pause: too many questions came at once from your account. The desk tries again by itself; you need not sign in."
+  : /rate limit/i.test(said) ? "GitHub answers no more requests from your account for now: its hourly limit is reached. The desk tries again by itself; you need not sign in."
   : /HTTP 401|Bad credentials|gh auth login|not logged/i.test(said) ? "GitHub does not let you in. Run: gh auth login" : `GitHub does not answer. ${said.trim().split("\n")[0].slice(0, 200)}`);
 
 const limited = (e) => /rate limit/i.test(String(e.stderr ?? "") + e.message);

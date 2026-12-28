@@ -162,7 +162,7 @@
       sessionStorage.removeItem("desk:last");
       this.load().then(() => {
         if (last) this.undoable(JSON.parse(last));
-        if ((this.page.text?.changes || this.page.text?.look?.length) && !this.small) { this.panel = "checks"; this.draw(); }
+        if (this.page.text?.changes && !this.small) { this.panel = "checks"; this.draw(); }
       });
       setInterval(() => this.moved(), 400);
       addEventListener("scroll", () => this.place(), { passive: true, capture: true });
@@ -253,7 +253,7 @@
         ?? `${text.beyond ? text.beyond : text.trust ? "Waits for proofs" : text.rests ? "Being reworked" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.checks.lacks.length ? "Not finished" : "Finished"} · ${left} left`);
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
-        text && h("button.word", { "aria-expanded": String(this.panel === "checks"), title: "What Lean has certified, and where Astra's review stands", onclick: () => this.show("checks") }, text.changes ? "Changes" : "Checks", h("i", {}, text.checks.lacks.length ? "!" : "✓")),
+        text && h("button.word", { "aria-expanded": String(this.panel === "checks"), title: "What Lean has certified, and where Astra's review stands", onclick: () => this.show("checks") }, text.changes ? "Changes" : "Checks", h("i", {}, text.checks.lacks.length ? "!" : "✓"), text.look?.length > 0 && h("i", { title: "What to look at" }, ` ${text.look.length} to look at`)),
         comment, list, judge, h("span.line"),
         text ? [go(before, "←", "Previous", "⌥←"), go(next, "→", "Next", "⌥→")] : next && h("a.word", { href: next.path, style: "display:grid;place-items:center;text-decoration:none" }, "Next text to read"),
         toggle,

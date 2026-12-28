@@ -192,6 +192,7 @@ test("the hourly limit of GitHub is not taken for a lost sign-in", () => {
   assert.match(barred("gh: API rate limit exceeded for user ID 1. (HTTP 403)"), /hourly limit/);
   assert.match(barred("gh: Bad credentials (HTTP 401)"), /gh auth login/);
   assert.match(barred("error connecting to api.github.com"), /does not answer/);
+  assert.match(barred("gh: You have exceeded a secondary rate limit. (HTTP 403)"), /short pause/);
 });
 
 test("a pull request answers for the files that do not build, not for those that lead to them or for the one below it", async (t) => {

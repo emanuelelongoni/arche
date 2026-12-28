@@ -143,3 +143,25 @@ theorem interpret_mul (h : Realizes a b t) (p q : Model t) :
   cases i <;> cases j <;> simp [interpret, Pair.prod, h₀, h₁, addPow h.1, mul_assoc]
   · rw [move h]
   · rw [← mul_assoc b, move h, mul_assoc, hs, mul_one]
+
+theorem model_iso [Finite G] (h : Realizes a b t)
+    (size : Nat.card G = 2 * m) (odd : Odd m) : Nonempty (Model t ≃* G) := by
+  have : Finite (Model t) :=
+    Nat.finite_of_card_ne_zero (by rw [Pair.card]; exact mul_ne_zero (by decide) (NeZero.ne m))
+  let f : Model t → G := interpret a b
+  have sur : Function.Surjective f := by
+    intro x
+    by_cases hx : x ∈ Subgroup.zpowers a
+    · rw [← mem_powers_iff_mem_zpowers, Submonoid.mem_powers_iff] at hx
+      obtain ⟨n, hn⟩ := hx
+      exact ⟨⟨n, false⟩, (castPow h.1 n).trans hn⟩
+    · have he : x * b⁻¹ ∈ Subgroup.zpowers a := by
+        rw [Subgroup.mul_mem_iff_of_index_two (h.index size), Subgroup.inv_mem_iff]
+        exact iff_of_false hx (outside odd h.1 h.2.1)
+      rw [← mem_powers_iff_mem_zpowers, Submonoid.mem_powers_iff] at he
+      obtain ⟨n, hn⟩ := he
+      refine ⟨⟨n, true⟩, ?_⟩
+      change clockPow a (n : ZMod m) * b = x
+      rw [castPow h.1, hn, inv_mul_cancel_right]
+  exact ⟨{ Equiv.ofBijective f ((Nat.bijective_iff_surjective_and_card f).mpr
+          ⟨sur, (Pair.card _).trans size.symm⟩) with map_mul' := interpret_mul h }⟩

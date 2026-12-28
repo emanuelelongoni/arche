@@ -19,12 +19,13 @@ lemma convert_bound (m k : ℕ)
     div_lt_iff₀ (by positivity : (0:ℝ) < 2^b), mul_comm (k:ℝ) 2]
   exact hh
 
+set_option exponentiation.threshold 2200 in
 lemma thirty (k : ℕ)
     (h : 2^((2*10^2+10)*10) < 2 * k * 2^((2*10)*(2*10)+10*10)) : 2^1599 < k := by
-  have hh := convert_bound 10 k h
-  rw [show (2:ℝ)/27*(3*((10:ℕ):ℝ))^3 - 4/9*(3*((10:ℕ):ℝ))^2 - 1 =
-    ((1599:ℕ):ℝ) by norm_num, Real.rpow_natCast] at hh
-  have conv (n : ℕ) (hn : (2:ℝ)^n < (k:ℝ)) : 2^n < k := by exact_mod_cast hn
-  exact conv 1599 hh
+  have hh : 2^1599 * 2^501 < k * 2^501 := by
+    rw [← pow_add, show (501 : ℕ) = 1+500 by decide, pow_add 2 1 500, pow_one,
+      ← mul_assoc, mul_comm k 2]
+    exact h
+  exact Nat.lt_of_mul_lt_mul_right hh
 
 end Arche.Lessons.Astra.ClaimsSmallGroups1.Growth

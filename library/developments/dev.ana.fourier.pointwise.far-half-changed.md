@@ -7,7 +7,7 @@ checks: dev.ana.fourier.pointwise.far-half-changed/checks/
 mathematics: dev.ana.fourier.pointwise.far-half-changed/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 The function $\cos2\pi x$ is made of two waves, $e_1$ and $e_{-1}$, each with the share $\frac12$. Now [cut off the lower half][^cut]: where the cosine is negative, put $0$. Call the new function $f$.
@@ -23,7 +23,7 @@ They come back to $1$, the value of the cosine.
 
 [^share]: The share of $e_n(x) = e^{2\pi inx}$ in $f$ is $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$, and $S_Nf = \sum_{|n| \le N}\hat f(n)e_n$. All functions here have the period $1$. [How much of each wave is in a function?](/read/dev.ana.fourier.bessel.the-constant-stays)
 
-This is no luck. Take any continuous function and change it on the far half of the circle, as wildly as you like, only keep it continuous. Every single share may change. And yet at $0$ the old sums and the new ones come closer and closer to each other.
+This is no luck. Take any continuous function and change it on the far half of the circle, as wildly as you like, only keep it continuous. Every single share may change. And yet at $0$ the difference between the old sums and the new ones tends to $0$.
 
 :::write guess line
 How can the sum at $0$ know which values are near and which are far, if each share treats all points of the circle alike? Write down a guess.
@@ -49,7 +49,7 @@ $$\begin{aligned}S_Nf(0) &= \sum_{n = -N}^N\bigl(\hat g(n - 1) - \hat g(n)\bigr)
 Two shares are left, and they tend to $0$.
 :::
 
-And is $g$ continuous? The denominator $e_1 - 1$ is $0$ only at the whole numbers. There $f$ is $0$, too, and it is $0$ in a whole neighbourhood. So $g$ is $0$ near these points, and continuous everywhere.
+And is $g$ continuous? The denominator $e_1 - 1$ is $0$ only at the whole numbers. There the quotient has no meaning, and we put $g = 0$. As $f$ is $0$ in a whole neighbourhood of these points, so is $g$. So $g$ is continuous everywhere.
 
 What we did at $0$ can be done at each point $x$. One only has to [shift the function][^shift].
 
@@ -73,12 +73,12 @@ But this is about the end. For each single $N$ the far values do count. In our e
 
 ## A slope is enough
 
-The division works for more functions. Let $f(0) = 0$, and let $f$ have a slope at $0$. Nothing is said about slopes anywhere else.
+The division works for more functions. Let $f$ be continuous on the whole circle, with $f(0) = 0$, and let it have a slope at $0$. Nothing is said about slopes anywhere else.
 
 :::pause
 What does $\dfrac{f(t)}{e_1(t) - 1}$ do for $t \to 0$?
 +++
-Divide both by $t$. Then the numerator tends to $f'(0)$, and the denominator to the slope of $e_1$ at $0$, which is $2\pi i$. So the quotient tends to $\frac{f'(0)}{2\pi i}$. With this value at the whole numbers $g$ is continuous. The rest of the argument stays as it was, and $S_Nf(0) \to 0 = f(0)$.
+Divide both by $t$. Then the numerator tends to $f'(0)$, and the denominator to the slope of $e_1$ at $0$, which is $2\pi i$. So the quotient tends to $\frac{f'(0)}{2\pi i}$. With this value at the whole numbers $g$ is continuous everywhere, since $f$ is. The rest of the argument stays as it was, and $S_Nf(0) \to 0 = f(0)$.
 :::
 
 If $f(0)$ is not $0$, subtract the constant $f(0)$. It is its own partial sum. So the sums come back at every point with a slope.
@@ -151,12 +151,12 @@ Look at the weight. [We know][^weight] that $S_Nf(0)$ is an average of the value
 :::pause
 Collapse the sum: what is $(e_1 - 1)D_N$? Find a formula for $D_N(t)$ with two sines.
 +++
-$(e_1 - 1)D_N = e_{N + 1} - e_{-N}$. Multiply both sides by $e^{-i\pi t}$. This makes them symmetric: on the left $e^{i\pi t} - e^{-i\pi t} = 2i\sin\pi t$, and on the right $2i\sin((2N + 1)\pi t)$. So for $t$ that is not a whole number
+$(e_1 - 1)D_N = e_{N + 1} - e_{-N}$. Multiply both sides by $e^{-i\pi t}$. This makes them symmetric: $2i\sin(\pi t)\,D_N(t) = 2i\sin((2N + 1)\pi t)$. So for $t$ that is not a whole number
 
 $$D_N(t) = \frac{\sin((2N + 1)\pi t)}{\sin\pi t} .$$
 :::
 
-At $t = 0$ the weight has the height $2N + 1$. So a small value of $f$ near $0$ is multiplied by a large number, and by a larger one if $N$ grows. "The values are small" is not enough. They must be small *compared with $t$*. Write the product in another way,
+At $t = 0$ the weight has the height $2N + 1$, and this peak grows with $N$. So from "the values are small near $0$" one gets no bound for the integral that holds for all $N$. It helps to compare the values *with $t$*. Write the product in another way,
 
 $$f(t)D_N(t) = \frac{f(t)}{\sin\pi t} \cdot \sin((2N + 1)\pi t) .$$
 
@@ -197,9 +197,9 @@ At $x = \frac14$ the function $f$ is $0$, and there $\cos4\pi kx = (-1)^k$. Whic
 $0 = \frac1\pi - \frac2\pi\sum\frac1{4k^2 - 1}$. So $\frac13 + \frac1{15} + \frac1{35} + \cdots = \frac12$. One can check it: $\frac1{4k^2 - 1} = \frac12\bigl(\frac1{2k - 1} - \frac1{2k + 1}\bigr)$, so this sum collapses, too.
 :::
 
-And if $f$ is only continuous? For a function that is $\dfrac1{\ln(1/|t|)}$ near $0$, the integral in the condition [is not finite][^log]. This does not mean that the sums do not converge. The condition is sufficient, not necessary. But our proof stops there, and it has a reason to stop: [What can go wrong?](/read/dev.ana.fourier.divergence.half-of-a-small-sum)
+And if $f$ is only continuous? Let $f(0) = 0$ and $f(t) = \dfrac1{\ln(1/|t|)}$ for the other $t$ near $0$. Then the integral in the condition [is not finite][^log]. This does not mean that the sums do not converge. The condition is sufficient, not necessary. But our proof stops there, and it has a reason to stop: [What can go wrong?](/read/dev.ana.fourier.divergence.half-of-a-small-sum)
 
-[^log]: The function $-\ln\ln\frac1t$ has the slope $\frac1{t\ln(1/t)}$, and it is not bounded for $t \to 0$. The value at $0$ is $0$.
+[^log]: The function $-\ln\ln\frac1t$ has the slope $\frac1{t\ln(1/t)}$, and it is not bounded for $t \to 0$.
 
 ::drills dini
 
@@ -208,11 +208,11 @@ And if $f$ is only continuous? For a function that is $\dfrac1{\ln(1/|t|)}$ near
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A sum of many small terms becomes small if one can write it as a sum of differences. Here one divides by $e_1 - 1$.
+- Dividing by $e_1 - 1$ turns the partial sum into a sum of differences. It collapses to two shares at the ends, and each of them tends to $0$.
 - In the limit a partial sum at $x$ depends only on the function near $x$.
-- At a point with a slope the series comes back. A corner is no obstacle either.
-- A fast wave times a fixed function averages out. Look for the factor that does not depend on $N$.
-- "It is small near the point" must be compared with the size of the weight.
+- The series of a continuous function comes back at a point with a slope. A corner is no obstacle either.
+- A fast wave times a fixed integrable function averages out. Look for the factor that does not depend on $N$.
+- That $f(t)$ is small near $0$ says too little, since the peak of the weight grows. It is enough that $\frac{|f(t) + f(-t)|}t$ has a finite integral.
 :::
 
 At a corner the function still has one value to come back to. What do the sums do where it has two? [What happens at a jump?](/read/dev.ana.fourier.gibbs.getting-worse)
@@ -245,7 +245,7 @@ $2\cos\alpha\cos\beta = \cos(\alpha + \beta) + \cos(\alpha - \beta)$. Use the po
 :::
 
 :::write gauss proof | A sum with a hidden direction
-Let $N \ge 1$ be a whole number and $G = \sum_{j = 0}^{N - 1}e^{2\pi ij^2/N}$. These are $N$ steps of length $1$, and their directions seem to be without order. For an odd prime $N$ algebra finds [the square of this sum](/atom/nt.reciprocity.gauss-sum-square), $N$ or $-N$. It does not find the sign of $G$. Waves do. Take the function
+Let $N \ge 1$ be a whole number and $G = \sum_{j = 0}^{N - 1}e^{2\pi ij^2/N}$. These are $N$ steps of length $1$, and their directions seem to be without order. For an odd prime $N$ algebra finds [the square of this sum][^legendre], $N$ or $-N$. The square alone does not say which of its two roots $G$ is. Waves do. Take the function
 
 $$f(x) = \sum_{j = 0}^{N - 1}e^{2\pi i(j + x)^2/N} \qquad (0 \le x \le 1)$$
 
@@ -272,3 +272,5 @@ For the second part put the pieces together to one integral from $0$ to $N$, and
 
    This is $(1 + i)\sqrt N$, $\sqrt N$, $0$ or $i\sqrt N$, if $N$ leaves the remainder $0$, $1$, $2$ or $3$ when divided by $4$. The integral $C$ was found from a sum with one term.
 :::
+
+[^legendre]: [The theorem on the square](/atom/nt.reciprocity.gauss-sum-square) is about the sum of all $\bigl(\frac tN\bigr)\zeta^t$ with $\zeta = e^{2\pi i/N}$. It is the same number: among the squares $j^2$ the remainder $t$ occurs $1 + \bigl(\frac tN\bigr)$ times, and the sum of all $\zeta^t$ is $0$.

@@ -57,7 +57,7 @@ export default function Far() {
           <i>N</i> = <Scrub value={N} min={0} max={LAST} px={9} label="N" on={(n) => own.set({ N: n })} />. The partial sum at 0 is {dec(a[N], 3)} with nothing on the far half, and {dec(b[N], 3)} with yours.
         </p>
         <p className="big">{same ? "There is nothing on the far half now. Pull something up." : `They differ by ${dec(Math.abs(a[N] - b[N]), 4)}. For N = ${LAST} it is ${dec(Math.abs(a[LAST] - b[LAST]), 4)}.`}</p>
-        <p>{same ? "" : "Every change on the far half moves the first orange dots. The end of the row it cannot move."}</p>
+        <p>{same ? "" : "A change on the far half can move every dot, even the last one here. But the difference tends to 0 if N grows."}</p>
       </Say>
       <p className="lab">The second drawing: the partial sums at 0 for N = 0, 1, …, {LAST}: light with nothing on the far half, orange with your values. Dotted: the value 0.7 of the function at 0.</p>
     </>

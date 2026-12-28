@@ -55,14 +55,15 @@ const STANDS = {
   ready: ["To read", (t) => t.ready && t.asked && t.standing === "open", "Certified, settled by Astra, and read once for the house style. Each says why it comes to you, and where to look."],
   passing: ["Passing without you", (t) => t.ready && !t.asked && t.standing === "open", "Finished, and you are not asked to read them: small corrections, exercises, and texts whose batch you judge by the few that were drawn. Read any of them if you like. A comment stops a text, and its whole batch."],
   waiting: ["Not finished", (t) => !t.ready && !t.draft && !t.rests && t.standing === "open", "Written, but a certificate, Astra's review or the reading for the house style is missing. You may read ahead; none goes online before that."],
-  rework: ["Being reworked", (t) => t.rests && t.standing === "open", "Claude is changing these: readings without the new design, inquiries in the old form, and pages that your comments are changing. Nothing is asked of you here. Each comes back to you when it is ready."],
+  trust: ["Taken on trust", (t) => t.trust && t.standing === "open", "These take something on trust. Each such thing is proved first, in units of its own, and then the text comes to you. Your comments and approvals are kept. You can read any of them, but nothing is asked of you."],
+  rework: ["Being reworked", (t) => t.rests && !t.trust && t.standing === "open", "Claude is changing these: readings without the new design, inquiries in the old form, and pages that your comments are changing. Nothing is asked of you here. Each comes back to you when it is ready."],
   writing: ["In progress", (t) => t.draft && !t.rests && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
   back: ["Sent back", (t) => t.standing === "back", "Your comments are with Claude. A text comes back to you when each has an answer."],
   approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
   rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
 };
 const KIND = { reading: "Reading", inquiry: "Inquiry", design: "Plan of an inquiry", page: "Full page", treatise: "Treatise", subject: "Subject", arc: "Arc", atlas: "Atlas", story: "Story", guide: "Guide" };
-const those = (stand) => S.texts.filter(STANDS[stand][1]);
+const those = (stand) => S.texts.filter((t) => !t.beyond && STANDS[stand][1](t));
 
 
 // ---- today ----
@@ -116,11 +117,13 @@ function task(t) {
 
 function stand(t) {
   const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
-  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.ready || t.passes ? "Approved" : "Approved, not finished";
+  if (t.standing === "approved") return t.trust ? "Approved, waits for proofs" : t.rests ? "Approved, now being reworked" : t.beyond || t.ready || t.passes ? "Approved" : "Approved, not finished";
   if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
   if (t.standing === "rejected") return "Rejected";
+  if (t.beyond) return open ? `${many(open, "comment")}, not sent back yet` : settled ? "Changed after your comments" : "";
   if (open) return `${many(open, "comment")}, not sent back yet`;
   if (settled) return "Changed after your comments";
+  if (t.trust) return `${many(t.trust.length, "place")} on trust`;
   if (t.rests) return "Being reworked";
   if (t.draft) return "Still being written";
   return t.ready ? "" : { unread: "Not read by Astra", reading: "Astra is reading it", talk: "Astra and Claude discuss it", changed: "Changed since Astra read it" }[t.review] ?? (t.lean?.open || t.lean?.bare?.length ? `${many(t.lean.open + t.lean.bare.length, "certificate")} missing` : "Not read for the house style");
@@ -149,13 +152,14 @@ function review() {
   return [
     h("h1", {}, "Review"),
     h("p.lead", {}, STANDS[picked][2]),
+    S.job.limited && h("p.small", { style: "margin-top:14px" }, "GitHub's hourly limit is reached. The texts here are new all the same; what Astra said, and which work is finished, may be up to an hour old."),
     S.job.out?.length > 0 && h("p.small", { style: "margin-top:14px" }, `Left out for now, because the site does not build with it: ${S.job.out.map((p) => p.title).join("; ")}.`),
     h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; chosen.clear(); asking = false; draw(); } }, name, h("i", {}, n(those(key).length))))),
     some.length > 1 && h("label.all", {}, tick(some, "Choose all"), `Choose all ${n(some.length)}`),
     some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
       h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(texts, `Choose all in ${subject}`), many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
       h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", { title: t.rests ?? (t.again ? "You judged it or commented on it before." : t.why) }, stand(t) || KIND[t.kind]), signs(t)))])))))
-      : h("p.nothing", {}, { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+      : h("p.nothing", {}, { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", trust: "Nothing is taken on trust.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
     chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
   ];
 }
@@ -201,6 +205,26 @@ function fixes(title, texts) {
         h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
 }
 const one = async (t) => { chosen.clear(); asking = false; if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved.", h("button", { onclick: () => send("undo", { ids: [t.id] }) }, "Undo")); };
+
+
+// ---- beyond mathematics ----
+
+/** Fields that the editor judges alone: neither Astra nor the reading for the house style stands before them. */
+function beyond() {
+  const by = new Map(S.texts.map((t) => [t.id, t])), fields = S.beyond ?? [];
+  const row = (t) => h("div.sheet-row", {}, h("div", {}, h("a.text__title", { href: t.path }, rich(t.title)), t.says && h("p.small", {}, t.says)),
+    h("span.small", {}, stand(t) || (t.kind === "beyond" ? "" : KIND[t.kind])), t.kind !== "beyond" && signs(t));
+  return [
+    h("h1", {}, "Beyond mathematics"),
+    h("p.lead", {}, "First samples from four other fields. Astra does not check them: you are their reviewer. Comment on any part, send back, or approve. An approval is your judgement for Claude; nothing here goes online or is merged by it. The sign for Lean speaks only of the mathematics inside a text."),
+    h("div", { style: "margin-top:44px" }, fields.length ? fields.map((f) => {
+      const all = f.parts.flatMap((p) => p.texts).map((id) => by.get(id)).filter(Boolean), left = all.filter((t) => t.standing === "open");
+      return h("section.group", {},
+        h("header", {}, h("h2", {}, f.field), h("p.small", {}, f.says), h("p.small", {}, left.length ? `${n(left.length)} of ${n(all.length)} to judge` : "All judged"), left.length > 0 && h("a.button", { href: left[0].path }, left.length < all.length ? "Go on" : "Begin here")),
+        h("div", {}, f.parts.map((p) => { const own = p.texts.map((id) => by.get(id)).filter(Boolean); return own.length > 0 && [h("p.under", {}, p.name), own.map(row)]; })));
+    }) : h("p.nothing", {}, "Nothing is written beyond mathematics yet, or it has not been fetched.")),
+  ];
+}
 
 
 // ---- project ----
@@ -332,6 +356,21 @@ function besides() {
   ];
 }
 
+/** Finished texts that nobody asks the editor to read. An approval here puts them on the list above. */
+function finished() {
+  const some = those("passing").filter((t) => !t.passes && !t.changes && free(t));
+  for (const id of chosen) if (!some.some((t) => t.id === id)) chosen.delete(id);
+  if (!some.length) return null;
+  return [
+    h("h2.besides", {}, "Finished, without your yes"),
+    h("p.lead", {}, "Certified, settled by Astra, and read once for the house style. You are not asked to read them, but none goes online before you approve it. Then it joins the list above."),
+    some.length > 1 && h("div.row", { style: "margin-top:20px" }, h("label.all", {}, tick(some, "Choose all finished texts"), `Choose all ${n(some.length)}`)),
+    [...Map.groupBy(some, (t) => t.subject)].map(([subject, texts]) => h("section.group", {}, h("header", {}, h("h3", {}, subject), h("label.all", {}, tick(texts, `Choose all finished texts in ${subject}`), many(texts.length, "text"))),
+      h("div", {}, texts.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", {}, KIND[t.kind]), signs(t)))))),
+    chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
+  ];
+}
+
 /** The next release, whole: one yes lets it go. */
 function online() {
   const go = S.release ?? [], held = those("approved").filter((t) => !t.passes), given = Object.values(S.releases ?? {}).sort((a, b) => b.at.localeCompare(a.at))[0];
@@ -339,7 +378,7 @@ function online() {
   const key = (texts) => texts.filter((t) => !/^(entries|site):/.test(t.id)).map((t) => t.id + t.mark).sort().join();
   const same = given && !some.length && key(given.texts) === key(go);
   const missing = (t) => (S.waits?.[t.id] ?? []).filter((id) => !taken.has(id)), stuck = go.filter((t) => missing(t).length);
-  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title), missing(t).length > 0 && h("small.after", {}, `Waits for ${missing(t).map((id) => `“${called(id)}”${block.has(id) ? ", a group below" : ""}`).join("; ")}`)), h("span.small", {}, t.why ?? stand(t)));
+  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title), missing(t).length > 0 && h("small.after", {}, `Waits for ${missing(t).map((id) => `“${called(id)}”${block.has(id) ? ", a group below" : ""}`).join("; ")}`), t.code && h("small.after", {}, "Its pull request also changes the site itself. A release takes that only once it is merged, so this text may have to wait.")), h("span.small", {}, t.why ?? stand(t)));
   const all = go.length + some.length;
   const open = (S.batches ?? []).map((b) => ({ ...b, left: S.texts.filter((t) => t.batch === b.name && t.asked && t.standing !== "approved").length, mates: S.texts.filter((t) => t.batch === b.name && !t.asked).length })).filter((b) => b.left);
   const count = (how) => go.filter((t) => how.includes(t.how)).length;
@@ -358,6 +397,7 @@ function online() {
     Object.entries(HOW).map(([how, name]) => { const some = go.filter((t) => t.how === how); return some.length > 0 && h("section.group", { style: "margin-top:32px" }, h("header", {}, h("h2", {}, name), h("p.small", {}, many(some.length, "text"))), h("div", {}, some.map(row))); }),
     held.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Approved, held back"), h("p.small", {}, "Not finished, or being reworked")), h("div", {}, held.map((t) => row({ ...t, why: null })))),
     !go.length && h("p.nothing", { style: "margin-top:48px" }, "No text is ready to go online."),
+    finished(),
     loose,
   ];
 }
@@ -446,7 +486,7 @@ function fetching() {
 
 // ---- drawing ----
 
-const VIEWS = { today, review, project, online, published };
+const VIEWS = { today, review, beyond, project, online, published };
 
 function ago(at) {
   const minutes = Math.round((Date.now() - new Date(at)) / 6e4);

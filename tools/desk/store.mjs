@@ -91,6 +91,7 @@ export function checks(text) {
   if (used) proof.push(bare.length ? `${bare.length} of the ${count(used, "theorem")} it takes from the library ${bare.length === 1 ? "has" : "have"} no Lean certificate: ${bare.map((b) => b.title).join("; ")}.` : `${used === 1 ? "The theorem it takes from the library is" : `All ${used} theorems it takes from the library are`} certified in Lean.`);
   if (bare.length) lacks.push(proof.at(-1));
   if (text.lean?.unlisted) lacks.push("Claude has not listed yet which of its own claims need a Lean certificate.");
+  if (text.beyond) return { lean: { state: open || bare.length ? "open" : own || used ? "done" : "none", says: proof }, astra: text.review === "read" ? { state: "done", says: "Astra's review is finished. It is not asked about this field any more." } : { state: "none", says: "Astra is not asked about this field. You are its reviewer." }, lacks };
   if (text.review !== "read") lacks.push(REVIEW[text.review]);
   if (text.house === false) lacks.push("Claude has not read it for the house style yet.");
   return { lean: { state: text.lean?.unlisted || lacks.some((l) => proof.includes(l)) ? "open" : own || used ? "done" : "none", says: proof }, astra: { state: text.review === "read" ? "done" : "open", says: REVIEW[text.review] }, lacks };
@@ -103,7 +104,7 @@ export function decide(store, text, verdict, { sure = false, how = "listed", now
   if (!["approve", "back", "reject"].includes(verdict)) throw new Refused("There is no such verdict.");
   if (verdict === "approve" && open) throw new Refused("There are open comments. Send it back with them, or delete them first.");
   if (verdict === "approve" && text.draft) throw new Refused("This is still being written, so there is nothing to approve yet.");
-  if (verdict === "approve" && text.rests) throw new Refused(`This text is being reworked. ${text.rests} It comes back to you after that.`);
+  if (verdict === "approve" && text.rests) throw new Refused(`This text ${text.trust ? "waits for proofs" : "is being reworked"}. ${text.rests} It comes back to you after that.`);
   if (verdict === "approve" && !sure && checks(text).lacks.length) throw new Refused(`This is not finished: ${checks(text).lacks.join(" ")}`);
   if (verdict === "back" && !open) throw new Refused("Say first what should change.");
   store.put("verdicts", text.id, { verdict, how: how === "read" ? "read" : "listed", mark: text.mark, title: text.title, at: now.toISOString() });
@@ -118,11 +119,12 @@ const settled = (text) => !text.draft && !text.rests && !checks({ ...text, house
 /**
  * How a finished text may go online, or null if it may not yet: "read" on its page or "listed" by the editor's approval,
  * "batch" when every drawn text of its batch is approved and no comment on the batch is open, "automatic" by its route.
+ * What lies beyond mathematics never goes by itself: an approval there is a judgement for Claude, not a yes to a release.
  * docs/releases/README.md says what each means. A drawn text that is not at the desk any more is online already.
  */
 export function passes(text, kept, texts) {
   const stands = standing(text, kept), talked = (t) => comments(t.id, kept).some((c) => c.open);
-  if (talked(text)) return null;
+  if (text.beyond || talked(text)) return null;
   // The editor's own approval stands in for the reading for the house style, and for nothing else that is missing.
   // An approval from before the desk kept how it was given counts as the weaker one.
   if (stands === "approved" && (text.ready || settled(text))) return kept.verdicts[text.id].how ?? "listed";
@@ -137,7 +139,7 @@ export function passes(text, kept, texts) {
 /** The next release: everything that may go online now. `beside` are exercises, which have no page at the desk. */
 export function release(kept, texts, beside = []) {
   return [...texts.map((t) => ({ ...t, how: passes(t, kept, texts) })), ...beside.map((t) => ({ ...t, how: t.ready ? "automatic" : null }))]
-    .filter((t) => t.how).map(({ id, mark, title, how, route, why, needs = [] }) => ({ id, mark, title, how, route, why, needs }));
+    .filter((t) => t.how).map(({ id, mark, title, how, route, why, needs = [], code = false }) => ({ id, mark, title, how, route, why, needs, code }));
 }
 
 /**
@@ -163,15 +165,18 @@ export function waits(list, groups = []) {
  * One yes for a release. It covers exactly the list that the editor saw; if that has changed since, they look again.
  * `chosen` are the groups that they marked. Groups never go without that, although their route is automatic.
  */
-export function letGo(store, seen, texts, beside, { groups = [], chosen = [], now = new Date() } = {}) {
+export function letGo(store, seen, texts, beside, { groups = [], chosen = [], made = null, now = new Date() } = {}) {
   const list = release(store.read(), texts, beside), offers = offered(store.read(), groups), name = (t) => `${t.id} ${t.mark} ${t.how}`;
   const marked = offers.filter((g) => g.given === "marked" || chosen.some((c) => c.id === g.id && c.mark === g.mark));
   if (chosen.some((c) => !marked.some((g) => g.id === c.id))) throw new Refused("A group has changed while you looked at it. Look at it again.");
   if (!list.length && !marked.length) throw new Refused("Nothing is ready to go online.");
   if (seen.map(name).sort().join() !== list.map(name).sort().join()) throw new Refused("The list has changed while you looked at it. Look at it again.");
   for (const [id, old] of Object.entries(store.all("releases"))) if (!old.handed) store.drop("releases", id);
-  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), texts: [...list, ...marked.map(({ id, mark, title }) => ({ id, mark, title, how: "automatic", route: "automatic" }))] });
+  store.put("releases", `r${now.getTime().toString(36)}`, { at: now.toISOString(), made, texts: [...list, ...marked.map(({ id, mark, title }) => ({ id, mark, title, how: "automatic", route: "automatic" }))] });
 }
+
+/** The commits behind a release, in one line that again.mjs reads. */
+const versions = (m) => `Versions: online ${m.online}, main ${m.main}, base ${m.base}, root ${m.root}, heads ${m.heads.map((h) => h.slice(0, 12)).join(" ")}`;
 
 /** What Claude has not been given yet, in words, and the names of what it holds. */
 export function handing(kept, texts) {
@@ -180,13 +185,13 @@ export function handing(kept, texts) {
   const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers"), releases = fresh("releases");
   const lines = [];
   const quote = (words) => words.trim().split("\n").map((l) => `  > ${l}`).join("\n");
-  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}${t.why ? `; ${t.why}` : ""}`), "");
+  for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...(r.made ? [versions(r.made)] : []), ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}${t.why ? `; ${t.why}` : ""}`), "");
   if (answers.length) lines.push("## Assignments", ...answers.map(([id, a]) => [`- ${kept.tasks[id]?.title ?? id} (\`${id}\`)${a.done ? ": done" : ""}${a.choice ? `. Chosen: ${a.choice}` : ""}`, a.words && quote(a.words)].filter(Boolean).join("\n")), "");
   if (verdicts.length) {
     lines.push("## Verdicts");
     for (const [kind, name] of [["approve", "Approved"], ["back", "Sent back"], ["reject", "Rejected"]]) {
       const some = verdicts.filter(([, v]) => v.verdict === kind);
-      if (some.length) lines.push(`${name}:`, ...some.map(([id, v]) => `- ${v.title} (\`${id}\` as of \`${v.mark}\`)`));
+      if (some.length) lines.push(`${name}:`, ...some.map(([id, v]) => `- ${v.title} (\`${id}\` as of \`${v.mark}\`)${kind === "approve" && by[id]?.beyond ? `, ${by[id].beyond}: my judgement of it, not a yes to a release or a merge` : ""}`));
     }
     lines.push("");
   }

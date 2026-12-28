@@ -25,6 +25,8 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 - A text that is being reworked does not wait for the editor (the owner, 27 December 2026). It can be read and commented on, not approved, and assignments leave it out. These are the readings whose front matter has no `raised: <day>` yet, and what [`resting.yaml`](resting.yaml) names, each with its reason. Whoever finishes a rework takes its line out there; once that is on an open pull request, the desk shows the text again.
 - Each text shows what is certified in Lean and where Astra's review stands: `checks` in `store.mjs`. If a claim has no certificate, a theorem it takes from the library has none, or the review is not settled, the desk says so and asks before it takes an approval, for one text or for many.
 - An inquiry in chapters (`library/inquiries/<name>/text.md`) is one text with all its chapters. Its plan is no longer listed. The atoms that prove it are read from its text and its `notes.md`. What it proves and no atom says stands in `mathematics.yaml` beside it, in the form of `library/pages/<id>.mathematics.yaml`; without that file it does not count as certified.
+- A text that takes something on trust does not come to the editor until that is proved in a unit of its own (the owner, 28 December 2026). The desk finds the marks by itself; [`on-trust.yaml`](on-trust.yaml) adds what other words say, and names the rare exceptions. Review lists these texts under "Taken on trust". Their comments and approvals stay, and none goes into a release. What is online already is not held, so that corrections reach it.
+- What lies beyond mathematics is judged by the editor alone (the owner, 28 December 2026: Astra does not check it, but it has a section of its own). [`beyond.yaml`](beyond.yaml) names the fields, their texts on the site, and pages under `docs/proposals` that are not on the site: Markdown, a page with its scripts, or a `build.py` that writes one page. The desk shows them under "Beyond mathematics", opens each with the bar, and asks for neither Astra's review nor the reading for the house style. An approval there is a judgement for Claude. It never puts a text into a release and does not allow a merge. To add a page, add its line on the pull request that holds it.
 - What a release brings besides texts (families of entries, technique pages, the site itself) stands at the bottom of "Going online", in the groups that `groups` in `tools/release_tree.py` gives. A group goes online only when the editor marked it, as it was then (`offered`, `letGo`).
 - "Going online" says for each text what it links to that is neither online nor on its way (`needs` in `collect.py`, `waits` in `store.mjs`).
 - A text that the editor judged or commented on before comes back to them when it has changed, whatever its route.
@@ -48,6 +50,12 @@ The editor pastes what "Hand to Claude" copies. To give something back, write a 
 ```
 
 `kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all being reworked rests until one of them is finished; one with `after`, a list of texts, rests until none of those is being reworked. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
+
+"Going online" also lists, below the release, the finished texts that nobody is asked to read; an approval there puts them on it.
+
+GitHub answers only so many requests an hour, and everything that works with this account shares them. The desk asks little: a question whose answer is still the same is not counted (`asked` in `tools/astra.py`), and while the limit is reached, git alone says what is new (`fromGit` in `prepare.mjs`), with Astra's verdicts as they were last known.
+
+A hand-off names the commits that it was made from, since pull requests go on changing. `node tools/desk/again.mjs <file with the hand-off> <new folder>` makes the same state again: a commit for the texts and entries, and one for the site itself. The marks of the hand-off fit these two, whatever was pushed since.
 
 ## Safety
 

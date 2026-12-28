@@ -201,7 +201,8 @@ lemma lastIrr : C.row 4 ∈ Irr ℂ G := by
       z = g⁻¹*(g*z*g⁻¹)*g := by group
       _ = 1 := by rw [← E]; group
   rw [ind_one i (Function.injective_of_subsingleton i)] at e
-  simp [ind,i,hz,C.order] at e
+  rw [C.order] at e
+  norm_num [Arche.Lessons.Induction.Support.ind,i,hz] at e
 
 lemma all_rows : Set.range C.row = Irr ℂ G := by
   ext f
@@ -233,7 +234,8 @@ lemma full [Finite G] (C : Columns G) : FullTable C := by
 lemma last_row [DecidableEq G] (C : Columns G) : C.row 4 = chi (C.e 1) := by
   funext x
   obtain ⟨i,rfl⟩ := C.e.surjective x
-  rw [C.value,chi,← C.first,C.e.injective.eq_iff,C.e.injective.eq_iff]
+  rw [C.value,chi,← C.first]
+  simp only [C.e.injective.eq_iff]
   fin_cases i <;> norm_num [table,cols]
 
 theorem certificate : FullTable square ∧ FullTable quaternion ∧

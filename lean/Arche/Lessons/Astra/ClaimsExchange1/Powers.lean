@@ -69,7 +69,7 @@ private theorem base_ge {c i : ℕ} (h : 2 ≤ c ^ i) : 2 ≤ c := by
 private theorem root_exists (m : ℕ) (hm : 2 ≤ m) :
     ∃ (r : Root) (i : ℕ), 1 ≤ i ∧ m = r.val ^ i := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     by_cases h : ∀ c i : ℕ, m = c ^ i → i = 1
     · exact ⟨⟨m,hm,h⟩, 1, le_rfl, (pow_one _).symm⟩
     push Not at h
@@ -92,7 +92,7 @@ private theorem unique {r s : Root} {i j : ℕ} (hi : 1 ≤ i) (h : r.val ^ i = 
   exact ⟨rfl, Nat.pow_right_injective r.property.1 h⟩
 
 private theorem big (r : Root) (i : ℕ) : 2 ≤ r.val ^ (i + 1) := by
-  simpa using Nat.pow_lt_pow_right (a := r.val) r.property.1 (show 0 < i + 1 by omega)
+  simpa only [pow_zero] using Nat.pow_lt_pow_right (a := r.val) r.property.1 (show 0 < i + 1 by omega)
 
 private noncomputable def bases : Root × ℕ ≃ ℕ :=
   Equiv.ofBijective (fun p => p.1.val ^ (p.2 + 1) - 2) (by
@@ -128,3 +128,36 @@ private noncomputable def powers : Root × ℕ ≃ Perfect :=
       refine ⟨(r,i*k-2), Subtype.ext ?_⟩
       dsimp
       rw [Nat.sub_add_cancel h, pow_mul])
+
+/-- Switch the two exponents of the primitive root, then sum the geometric rows. -/
+theorem perfect_powers : HasSum (fun q : Perfect => 1 / ((q.val : ℝ) - 1)) 1 := by
+  let swap : (Root × ℕ) × ℕ ≃ (Root × ℕ) × ℕ :=
+    (Equiv.prodAssoc _ _ _).trans
+      ((Equiv.prodCongr (Equiv.refl _) (Equiv.prodComm _ _)).trans (Equiv.prodAssoc _ _ _).symm)
+  let f (p : Perfect × ℕ) := 1 / (p.1.val : ℝ) ^ (p.2 + 1)
+  have hf : HasSum f 1 := by
+    apply (Equiv.prodCongr powers (Equiv.refl ℕ)).hasSum_iff.mp
+    have h := (swap.trans (Equiv.prodCongr bases (Equiv.refl ℕ))).hasSum_iff.mpr table
+    convert h using 1
+    funext p
+    obtain ⟨⟨r,i⟩,j⟩ := p
+    change 1 / ((↑(r.val ^ (i + 2)) : ℝ) ^ (j + 1)) =
+      1 / (((↑(r.val ^ (j + 1) - 2) : ℝ) + 2) ^ (i + 2))
+    rw [Nat.cast_sub (big r j)]
+    push_cast
+    rw [sub_add_cancel, ← pow_mul, ← pow_mul, mul_comm (i+2)]
+  apply hf.prod_fiberwise
+  intro q
+  have hq : 1 < (q.val : ℝ) := by
+    obtain ⟨m,k,hm,hk,h⟩ := q.property
+    rw [h]
+    exact_mod_cast (show 1 < m ^ k by simpa using
+      Nat.pow_lt_pow_right (a := m) hm (show 0 < k by omega))
+  change HasSum (fun j : ℕ => 1 / (q.val : ℝ) ^ (j + 1)) _
+  convert geometric _ hq 1 using 1
+  have hp : (0 : ℝ) < q.val := by linarith
+  have h1 : 1 - 1 / (q.val : ℝ) = (q.val - 1 : ℝ) / q.val := by field_simp
+  rw [h1, pow_one, inv_div]
+  field_simp
+
+end Arche.Lessons.Astra.ClaimsExchange1.Powers

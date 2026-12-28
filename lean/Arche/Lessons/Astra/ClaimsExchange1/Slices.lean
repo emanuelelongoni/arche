@@ -102,3 +102,74 @@ lemma between (hf : Continuous (Function.uncurry f)) (ab : a ≤ b) (cd : c ≤ 
     exact intervalIntegral.integral_mono_on cd ((hx x).intervalIntegrable _ _)
       (continuous_const.intervalIntegrable _ _) (fun y yh => (h x xh y yh).2)
 
+/-- Bound the discrepancy on a leaf and add up along the cutting tree. -/
+lemma gap (hf : Continuous (Function.uncurry f)) (q : Cut f ε a b c d) :
+    |J f a b c d - J (Function.swap f) c d a b| ≤ (b-a)*(d-c)*ε := by
+  induction q with
+  | @small a b c d ab cd osc =>
+    have ne : (Rect a b c d).Nonempty :=
+      ⟨(a,c),⟨le_rfl,ab⟩,⟨le_rfl,cd⟩⟩
+    obtain ⟨p,hp,lo⟩ := (isCompact_Icc.prod isCompact_Icc).exists_isMinOn ne hf.continuousOn
+    let u := Function.uncurry f p
+    have h (x) (hx : x ∈ Icc a b) (y) (hy : y ∈ Icc c d) : f x y ∈ Icc u (u+ε) := by
+      have e := osc (x,y) ⟨hx,hy⟩ p hp
+      rw [Real.dist_eq,abs_lt] at e
+      exact ⟨lo (show (x,y) ∈ Rect a b c d from ⟨hx,hy⟩),by
+        change Function.uncurry f (x,y) ≤ Function.uncurry f p + ε
+        linarith [e.2]⟩
+    obtain ⟨i,j⟩ := between hf ab cd h
+    obtain ⟨k,l⟩ := between (flip hf) cd ab (fun y hy x hx => h x hx y hy)
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  | @vert a b c d m t s l r =>
+    rw [split_left hf a b m (ordered t).2,split_right (flip hf) c d (ordered t).1 (ordered s).1]
+    obtain ⟨l₁,l₂⟩ := abs_le.mp l
+    obtain ⟨r₁,r₂⟩ := abs_le.mp r
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  | @horiz a b c d m t s l r =>
+    rw [split_left (flip hf) c d m (ordered t).1,split_right hf a b (ordered t).2 (ordered s).2]
+    obtain ⟨l₁,l₂⟩ := abs_le.mp l
+    obtain ⟨r₁,r₂⟩ := abs_le.mp r
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+lemma exchange (ab : a ≤ b) (cd : c ≤ d) (hf : Continuous (Function.uncurry f)) :
+    J f a b c d = J (Function.swap f) c d a b := by
+  by_contra ne
+  let r := |J f a b c d - J (Function.swap f) c d a b|
+  have hr : 0 < r := abs_pos.mpr (sub_ne_zero.mpr ne)
+  let A := (b-a)*(d-c)
+  have hA : 0 ≤ A := mul_nonneg (sub_nonneg.mpr ab) (sub_nonneg.mpr cd)
+  have he : 0 < r/(A+1) := by positivity
+  have h : r ≤ A*(r/(A+1)) := gap hf (spread ab cd hf.continuousOn he)
+  rw [← mul_div_assoc,le_div_iff₀ (by positivity)] at h
+  linarith
+
+lemma agree {g : ℝ → ℝ → ℝ} (ab : a ≤ b) (cd : c ≤ d)
+    (h : ∀ x ∈ Icc a b, ∀ y ∈ Icc c d, f x y = g x y) : J f a b c d = J g a b c d := by
+  apply intervalIntegral.integral_congr
+  rw [uIcc_of_le ab]
+  intro x hx
+  apply intervalIntegral.integral_congr
+  rw [uIcc_of_le cd]
+  exact h x hx
+
+/-- Only continuity on the closed rectangle is needed. Clamp inputs
+outside before appealing to continuity of the one-variable integrals. -/
+theorem certificate (f : ℝ → ℝ → ℝ) (a b c d : ℝ) (ab : a ≤ b) (cd : c ≤ d)
+    (hf : ContinuousOn (Function.uncurry f) (Rect a b c d)) :
+    (∀ ε > 0, Cut f ε a b c d) ∧
+      (∫ x in a..b, ∫ y in c..d, f x y) = ∫ y in c..d, ∫ x in a..b, f x y := by
+  refine ⟨fun _ h => spread ab cd hf h,?_⟩
+  let g := fun x y => f (max a (min x b)) (max c (min y d))
+  have cg : Continuous (Function.uncurry g) := by
+    exact hf.comp_continuous (f := fun p : ℝ × ℝ => (max a (min p.1 b),max c (min p.2 d)))
+      (by fun_prop) (fun _ => ⟨⟨le_max_left _ _,max_le ab (min_le_right _ _)⟩,
+        ⟨le_max_left _ _,max_le cd (min_le_right _ _)⟩⟩)
+  have e (x) (hx : x ∈ Icc a b) (y) (hy : y ∈ Icc c d) : f x y = g x y := by
+    simp only [g,min_eq_left hx.2,min_eq_left hy.2,max_eq_right hx.1,max_eq_right hy.1]
+  change J f a b c d = J (Function.swap f) c d a b
+  rw [agree ab cd e,exchange ab cd cg]
+  exact (agree (f := Function.swap f) (g := Function.swap g) cd ab
+    (fun y hy x hx => e x hx y hy)).symm
+
+end
+end Arche.Lessons.Astra.ClaimsExchange1.Slices

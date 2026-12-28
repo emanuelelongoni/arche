@@ -17,7 +17,9 @@ theorem certificate {R : Type*} [Ring R] {ι : Type*} (P : ι → Type*)
     intro f hf
     choose v hv using fun i =>
       Module.projective_lifting_property f (DirectSum.lof R ι P i) hf
-    refine ⟨DirectSum.toModule R ι _ v, DirectSum.linearMap_ext fun i => ?_⟩
+    refine ⟨DirectSum.toModule R ι _ v, ?_⟩
+    apply DirectSum.linearMap_ext
+    intro i
     apply LinearMap.ext
     intro x
     simp only [LinearMap.comp_apply, DirectSum.toModule_lof, LinearMap.id_apply]

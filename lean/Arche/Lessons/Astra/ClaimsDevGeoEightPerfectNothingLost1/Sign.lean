@@ -77,8 +77,8 @@ private lemma restrictF (f : E 8 → ℂ) (x : ℝ) :
     extensionF f (phase x) = 𝓕 f (x • e) := by
   rw [Real.fourier_eq']
   unfold extensionF phase
-  congr 1
-  funext y
+  apply integral_congr_ae
+  filter_upwards with y
   rw [smul_eq_mul, real_inner_smul_right]
   push_cast
   ring_nf

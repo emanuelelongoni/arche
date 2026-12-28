@@ -18,12 +18,10 @@ solves: x.grp.zoo.dihedral-groups.14
 techniques:
 - atom: tech.distinguish-by-an-invariant
   citation: '[[tech.realise-inside-a-concrete-group]] in (a), with the relations checked on the two generators;
-    [[tech.distinguish-by-an-invariant]] in (b), the invariant being the existence of an element of order
-    $15$.'
+    [[tech.distinguish-by-an-invariant]] in (b), the invariant being the existence of an element of order $15$.'
 - atom: tech.realise-inside-a-concrete-group
   citation: '[[tech.realise-inside-a-concrete-group]] in (a), with the relations checked on the two generators;
-    [[tech.distinguish-by-an-invariant]] in (b), the invariant being the existence of an element of order
-    $15$.'
+    [[tech.distinguish-by-an-invariant]] in (b), the invariant being the existence of an element of order $15$.'
 references:
 - grp.permutations.order-from-cycle-type
 - grp.zoo.a4
@@ -33,10 +31,15 @@ references:
 - tech.realise-inside-a-concrete-group
 annotations:
   technique_note:
-  - '[[tech.realise-inside-a-concrete-group]] in (a), with the relations checked on the two generators;
-    [[tech.distinguish-by-an-invariant]] in (b), the invariant being the existence of an element of order
-    $15$.'
+  - '[[tech.realise-inside-a-concrete-group]] in (a), with the relations checked on the two generators; [[tech.distinguish-by-an-invariant]]
+    in (b), the invariant being the existence of an element of order $15$.'
   related_uses:
-  - The least number of points on which a cyclic group $C_n$ acts faithfully is found the same way, from
-    cycle types ([[grp.permutations.order-from-cycle-type]]); embedding a group in a small symmetric group
-    to compute in it is how $A_4$ and $S_4$ are handled in [[grp.zoo.a4]] and [[grp.zoo.s4]].
+  - The least number of points on which a cyclic group $C_n$ acts faithfully is found the same way, from cycle types
+    ([[grp.permutations.order-from-cycle-type]]); embedding a group in a small symmetric group to compute in it
+    is how $A_4$ and $S_4$ are handled in [[grp.zoo.a4]] and [[grp.zoo.s4]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B19.lean
+  declaration: Arche.Lessons.Sol.L8.B19.d15_in_s8_not_s7
+  scope: The two named permutations, with points relabelled 0 to 7, have orders 15 and 2, satisfy srs = r^-1 and
+    generate a subgroup of order 30 isomorphic to D_15; S_7 has no element of order 15 and no subgroup isomorphic
+    to D_15. The geometric reading on the triangle and the pentagon is left out.

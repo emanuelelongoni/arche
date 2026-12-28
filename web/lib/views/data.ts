@@ -3,7 +3,7 @@ import { developments } from "../developments";
 import { inquiries, plan } from "../inquiries";
 import type { PlanReading } from "../plan";
 import { plainText, plainTitle } from "../render";
-import { atomTexts, hasAtom, loadAtom, type Atom } from "../repo";
+import { atomTexts, hasAtom, home, loadAtom, type Atom } from "../repo";
 import { familyTitle, subjectOfFamily } from "../subjects";
 import { arcs, subjects as subjectPages, treatises, turns, type Treatise } from "../treatises";
 import { covers } from "./order";
@@ -70,17 +70,6 @@ function isMadeOf(): OrderIn {
   }
   for (const r of readings().items) put(`r ${r.id}`, { ...r, floor: 5 }, []);
   return { subjects, items, ties: ties.flatMap(([a, b]): Tie[] => (at.has(b) ? [[a, at.get(b)!]] : [])) };
-}
-
-/** The statement a proof, solution or witness belongs to; anything else is itself. */
-function home(id: string): string | null {
-  let a = loadAtom(id);
-  for (let steps = 0; a && steps < 5; steps++) {
-    const of: string | undefined = a.kind === "proof" ? a.proves : a.kind === "solution" ? a.solves : a.kind === "witness" ? a.refutes : undefined;
-    if (!of || !hasAtom(of)) break;
-    a = loadAtom(of);
-  }
-  return a?.id ?? null;
 }
 
 /** The atoms whose text has these words. Reading them all as YAML would take a minute. */

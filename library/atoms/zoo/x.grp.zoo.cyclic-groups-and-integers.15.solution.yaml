@@ -19,8 +19,8 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.15
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and
-    $\mathbb{Z}$ is where that comparison breaks.'
+  citation: '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$
+    is where that comparison breaks.'
 references:
 - grp.products.cancellation
 - grp.zoo.cn-subgroup-lattice
@@ -31,9 +31,13 @@ references:
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$
-    is where that comparison breaks.'
+  - '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$ is where
+    that comparison breaks.'
   related_uses:
-  - '[[grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup]]; [[grp.products.cancellation]], where
-    cancelling a factor from an isomorphism of products holds for finite groups and fails for some infinite
-    ones.'
+  - '[[grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup]]; [[grp.products.cancellation]], where cancelling
+    a factor from an isomorphism of products holds for finite groups and fails for some infinite ones.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.quotients_and_subgroups
+  scope: In every finite cyclic group, G/H isomorphic to G/K or H isomorphic to K forces H = K, so neither example
+    exists. In Z, isomorphic quotients force H = K, while 2Z and 3Z are isomorphic with non-isomorphic quotients.

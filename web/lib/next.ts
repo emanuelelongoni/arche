@@ -161,7 +161,7 @@ export function placing(): Placing {
 }
 
 /** The first placed reading that shows each atom: as its own statement, or else beside it. */
-function shown(): Map<string, number> {
+export function shown(): Map<string, number> {
   if (g.__archeShown) return g.__archeShown;
   const out = new Map<string, number>();
   for (const list of ["atoms", "shows"] as const) all().forEach((r, i) => r.reading[list].forEach((a) => !out.has(a) && out.set(a, i)));

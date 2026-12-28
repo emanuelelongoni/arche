@@ -21,8 +21,8 @@ lemma ortho (q : Frame n) {i j : Fin n} (hij : i ≠ j) (t : ℝ) :
   by_cases hai : a = i <;> by_cases haj : a = j <;>
     by_cases hbi : b = i <;> by_cases hbj : b = j <;>
     subst_vars <;>
-    simp_all [-real_inner_self_eq_norm_sq, turn, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
-      real_inner_smul_left, real_inner_smul_right, Ne.symm] <;>
+    simp_all only [turn, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+      real_inner_smul_left, real_inner_smul_right, ite_false, ite_true, if_pos, if_neg] <;> simp_all [Ne.symm] <;>
     nlinarith [Real.sin_sq_add_cos_sq t]
 
 def bad (T : V n →ₗ[ℝ] V n) (q : Frame n) :=

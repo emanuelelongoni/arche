@@ -56,8 +56,7 @@ theorem largest_number [Nonempty V] (L : ℝ)
     rw [count, power (adj G), mul_comm (Fintype.card V : ℝ), ← ones (V := V),
       ← mass (adj G) 1, mul_sum]
     exact sum_le_sum fun j _ => mul_le_mul_of_nonneg_right
-      ((le_abs_self _).trans (by rw [abs_pow]; exact pow_le_pow_left₀
-        (abs_nonneg _) (abs_bound G L hu j) k)) (sq_nonneg _)
+      ((le_abs_self _).trans (by rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (abs_bound G L hu j) k)) (sq_nonneg _)
 
 theorem party {d : ℕ} (hd : 1 ≤ d) (reg : G.IsRegularOfDegree d)
     (s : ℝ) (hs : IsLeast (Set.range (adj G).eigenvalues) (-s))
@@ -98,8 +97,8 @@ theorem party {d : ℕ} (hd : 1 ≤ d) (reg : G.IsRegularOfDegree d)
     rw [sym (adj G), ha, smul_dotProduct, dotProduct_comm, hx', smul_eq_mul]
   simp only [mulVec_sub, mulVec_smul, ha, sub_dotProduct, dotProduct_sub, smul_dotProduct,
     dotProduct_smul, smul_eq_mul, hx,hx',hz,h1,dotProduct_comm (1 : V → ℝ) x,ones] at e
-  have hN : 0 < N := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨j⟩
-  have hm : 0 < m := by exact_mod_cast card_pos.mpr he
+  have hN : 0 < N := by unfold N; exact_mod_cast Fintype.card_pos_iff.mpr ⟨j⟩
+  have hm : 0 < m := by unfold m; exact_mod_cast card_pos.mpr he
   apply le_of_mul_le_mul_left _ (mul_pos hN hm)
   dsimp [N,m] at *
   linarith

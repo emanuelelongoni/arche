@@ -143,21 +143,21 @@ So $T$ keeps the space of the vectors perpendicular to $u$. The first two proofs
 
 ### Look for the largest value
 
-Among the vectors of length $1$ there is one, $u$, where $\langle Tu, u \rangle$ is as large as possible. Call this value $\lambda$. Then $\langle Tv, v \rangle \le \lambda \langle v, v \rangle$ for all $v$. Put $v = u + sw$ with a real number $s$. As $T$ is self-adjoint, the terms with one factor $s$ are $2s \langle Tu, w \rangle$ and $2s \lambda \langle u, w \rangle$, and the terms without $s$ are equal. So
+Among the vectors of length $1$ [there is one](/atom/ana.contract.compact), $u$, where $\langle Tu, u \rangle$ is as large as possible. Call this value $\lambda$. Then $\langle Tv, v \rangle \le \lambda \langle v, v \rangle$ for all $v$. Put $v = u + sw$ with a real number $s$. As $T$ is self-adjoint, the terms with one factor $s$ are $2s \langle Tu, w \rangle$ and $2s \lambda \langle u, w \rangle$, and the terms without $s$ are equal. So
 $$2s\, \langle Tu - \lambda u, w \rangle \le s^2 c \qquad \text{for all } s ,$$
 with a number $c$ that does not depend on $s$. For small $s$ of both signs this is possible only if $\langle Tu - \lambda u, w \rangle = 0$. This holds for every $w$, so $Tu = \lambda u$.
 
 ### Borrow a complex number
 
-Take an orthonormal basis of $V$, so that $T$ becomes a real symmetric matrix $A$. The polynomial $\det(tI - A)$ has a complex root $\lambda$. So there is a list $z \ne 0$ of complex numbers with $Az = \lambda z$. Calculate $\sum_{i,j} a_{ij}\, \overline{z_i}\, z_j$. It is $\lambda \sum |z_i|^2$. Because $A$ is real and symmetric, it is equal to its own conjugate, so it is real. So $\lambda$ is real. Then $\lambda I - A$ is a real matrix with the determinant $0$, and it sends some real vector $x \ne 0$ to $0$.
+Take an orthonormal basis of $V$, so that $T$ becomes a real symmetric matrix $A$. The polynomial $\det(tI - A)$ [has a complex root](/atom/ana.complex.fundamental-algebra) $\lambda$. So there is a list $z \ne 0$ of complex numbers with $Az = \lambda z$. Calculate $\sum_{i,j} a_{ij}\, \overline{z_i}\, z_j$. It is $\lambda \sum |z_i|^2$. Because $A$ is real and symmetric, it is equal to its own conjugate, so it is real. So $\lambda$ is real. Then $\lambda I - A$ is a real matrix with the determinant $0$, and it sends some real vector $x \ne 0$ to $0$.
 
 ### Turn the axes until nothing is left to gain
 
 In an orthonormal basis let $T$ have the matrix $(a_{ij})$. The sum of the squares of *all* entries is the same in every orthonormal basis. For another basis the matrix is $Q^{\mathsf T} A Q$, with $Q^{\mathsf T} Q = I$. Multiplying by $Q^{\mathsf T}$ on the left keeps the length of each column, and multiplying by $Q$ on the right keeps the length of each row.
 
-Take a basis in which the entries *on the diagonal* have the largest possible sum of squares. There is one: the matrices $Q$ with $Q^{\mathsf T} Q = I$ form a closed and bounded set that is not empty, and the sum depends continuously on $Q$.
+Take a basis in which the entries *on the diagonal* have the largest possible sum of squares. [There is one](/atom/ana.contract.compact): the matrices $Q$ with $Q^{\mathsf T} Q = I$ form a closed and bounded set that is not empty, and the sum depends continuously on $Q$.
 
-If some $a_{ij}$ with $i \ne j$ were not $0$, turn $e_i$ and $e_j$ in their plane. A quarter turn, $e_i$ to $e_j$ and $e_j$ to $-e_i$, changes the entry from $a_{ij}$ to $-a_{ji}$, which is $-a_{ij}$ by symmetry. The entry changes continuously, so somewhere on the way it is $0$. Stop there. The four entries in the rows and columns $i$ and $j$ form a small matrix, and it was changed by the same turn. So the sum of its four squares is the same as before. As $a_{ij}$ and $a_{ji}$ are now $0$, their squares have gone to the diagonal places $i$ and $j$. The other diagonal entries did not change. So the sum on the diagonal has grown by $2a_{ij}^2$, and it was not the largest. So the matrix is diagonal.
+If some $a_{ij}$ with $i \ne j$ were not $0$, turn $e_i$ and $e_j$ in their plane. A quarter turn, $e_i$ to $e_j$ and $e_j$ to $-e_i$, changes the entry from $a_{ij}$ to $-a_{ji}$, which is $-a_{ij}$ by symmetry. The entry changes continuously, so [somewhere on the way it is $0$](/atom/ana.cont.intermediate). Stop there. The four entries in the rows and columns $i$ and $j$ form a small matrix, and it was changed by the same turn. So the sum of its four squares is the same as before. As $a_{ij}$ and $a_{ji}$ are now $0$, their squares have gone to the diagonal places $i$ and $j$. The other diagonal entries did not change. So the sum on the diagonal has grown by $2a_{ij}^2$, and it was not the largest. So the matrix is diagonal.
 
 ::proofs three-ways
 

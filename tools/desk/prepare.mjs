@@ -111,9 +111,9 @@ export async function gather(repo, site, pulls, tell) {
     await git("worktree", "prune");
     await git("worktree", "add", "-q", "--detach", site, `origin/${BASE}`);
   }
-  // Style sheets and lists of checks grow at their ends: keep both sides. A style sheet is joined by whole rules (rules.mjs).
+  // Style sheets, lists of checks and the list of scenes grow by whole entries: keep both sides. A style sheet is joined by whole rules (rules.mjs).
   const unions = join(site, "..", "unions");
-  writeFileSync(unions, "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\n");
+  writeFileSync(unions, "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n");
   const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
   const rules = `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, "rules.mjs"))} %O %A %B`;
   for (const [i, branch] of branches.entries()) {

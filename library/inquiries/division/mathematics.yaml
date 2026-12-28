@@ -1,0 +1,111 @@
+# What the text states in its own words, for a certificate.
+- id: game-last
+  place: 'Try last'
+  claim: 'For integers $a, b, k$ the common divisors of $a - kb$ and $b$ are the common divisors of $a$ and $b$. Euclid''s game begins with a pair of integers $a, b \ge 1$; a move replaces the larger number of the pair (either one, if they are equal) by itself minus $k \ge 1$ times the smaller one, where the result must be $\ge 0$; the game ends when one number is $0$. Then every play ends, and at its end the number other than $0$ is $\gcd(a, b)$.'
+  lean:
+    status: open
+- id: game-winner
+  place: 'The law "Who wins", try twice, try golden'
+  claim: 'In Euclid''s game (positions: pairs of integers $a \ge b \ge 1$; a move from $a, b$ replaces $a$ by $a - kb$ with an integer $k \ge 1$ and $a - kb \ge 0$; whoever writes $0$ wins) the player who is to move from $(a, b)$ has a winning strategy if and only if $a = b$ or $2a > (1 + \sqrt 5)\,b$.'
+  lean:
+    status: open
+- id: untie-ends
+  place: 'Try back'
+  claim: 'On $\mathbb Q \cup \{\infty\}$ let $w(x) = x + 1$, $w(\infty) = \infty$ and $t(x) = -\frac1x$, $t(0) = \infty$, $t(\infty) = 0$. Repeat: if $x < 0$, replace $x$ by $w(x)$; if $x > 0$ or $x = \infty$, replace it by $t(x)$; if $x = 0$, stop. This stops for every $x$. Also $w t w t w t$ is the identity, and $t t$ is.'
+  lean:
+    status: open
+- id: untie-slow
+  place: 'Try slow'
+  claim: 'For $n \ge 2$ the procedure of the claim untie-ends uses $w$ exactly $2(n - 1)$ times and $t$ exactly $n - 1$ times when it begins at $\frac{n - 1}n$.'
+  lean:
+    status: open
+- id: ropes-words
+  place: 'The law "The same number, the same ropes", try six, try same'
+  claim: 'Let $X$ be a set, $r, l, f : X \to X$ bijections and $T : X \to X$ a map with $T \circ T = \mathrm{id}$, $T r = f T$, $T f = l T$, $l = r$ and $r f r = f r f$, and let $o \in X$ with $T o = r f r\, o$ and $r\,T o = T o$. Assume that every element of $X$ arises from $o$ by $r$ and $T$. Then $T = r f r$. If two words in $r$ and $T$ send $0$ to the same element of $\mathbb Q \cup \{\infty\}$, where $r$ acts as $x \mapsto x + 1$ and $T$ as $x \mapsto -\frac1x$, then they send $o$ to the same element of $X$.'
+  lean:
+    status: open
+- id: ends-relation
+  place: 'Try colours'
+  claim: 'Over $\mathbb Q$ let $W(a, b, c, d) = (a, d, c, 2d - b)$ and $Q(a, b, c, d) = (c, a, d, b)$. Start from $(s, s, t, t)$ with $s \ne t$. After any word in $W$ and $Q$ the result $(a, b, c, d)$ satisfies $a + d = b + c$ and is not constant, and $\frac{b - a}{c - a}$ (read as $\infty$ if $c = a$) is the image of $0$ under the same word, with $W$ acting as $x \mapsto x + 1$ and $Q$ as $x \mapsto -\frac1x$ on $\mathbb Q \cup \{\infty\}$.'
+  lean:
+    status: open
+- id: three-moves
+  place: 'Try moves, the law "Different numbers, different ropes"'
+  claim: 'For $x, y$ in an abelian group put $x * y = 2y - x$. Then $x * x = x$, $(x * y) * y = x$ and $(x * y) * z = (x * z) * (y * z)$.'
+  lean:
+    status: open
+- id: remainder-pattern
+  place: 'Try rule'
+  claim: 'Let $n \ge 1$ and $0 \le k \le n$. Put a beat on the place $j \in \mathbb Z/n$ if $jk \bmod n < k$. Then there are $k$ beats, and for each $m$ with $1 \le m \le n$ any two stretches of $m$ consecutive places contain numbers of beats that differ by at most $1$.'
+  lean:
+    status: open
+- id: one-even-pattern
+  place: 'The law "Only one even pattern", try only'
+  claim: 'Let $n \ge 1$, $0 \le k \le n$, and let $B \subseteq \mathbb Z/n$ have $k$ elements such that for each $m$ with $1 \le m \le n$ the numbers $|B \cap \{i + 1, \dots, i + m\}|$, $i \in \mathbb Z/n$, differ by at most $1$. Then there is $c \in \mathbb Z/n$ with $B = \{j + c : 0 \le j < n,\ jk \bmod n < k\}$.'
+  lean:
+    status: open
+- id: gaps
+  place: 'Try gaps'
+  claim: 'Let $k \ge 1$, $n = qk + r$ with $0 \le r < k$, $n \ge k$. In an even pattern of $k$ beats on $n$ places, as in one-even-pattern, the $k$ distances from a beat to the next one (for $k = 1$ the distance is $n$) are $q$ or $q + 1$, exactly $r$ of them are $q + 1$, and the long distances form an even pattern of $r$ among $k$ places.'
+  lean:
+    status: open
+- id: calendars
+  place: 'The passage on the Jewish calendar, try calendar, try keys'
+  claim: 'The $y \in \{1, \dots, 19\}$ with $(7y + 1) \bmod 19 < 7$ are $3, 6, 8, 11, 14, 17, 19$. The set $\{0, 2, 4, 5, 7, 9, 11\}$ in $\mathbb Z/12$ is an even pattern, as in one-even-pattern. The complement of an even pattern is even.'
+  lean:
+    status: open
+- id: greedy-pieces
+  place: 'Try greedy'
+  claim: 'Let $0 < p < q$ be integers. Repeat: as long as the rest $x$ is positive, subtract $\frac1m$ with $m = \lceil 1/x \rceil$, beginning with $x = \frac pq$. This ends with the rest $0$ after at most $p$ steps, and the denominators $m$ are strictly increasing.'
+  lean:
+    status: open
+- id: pieces-121
+  place: 'The passage on 5/121, try more'
+  claim: '$\frac5{121} = \frac1{33} + \frac1{121} + \frac1{363}$. The denominators of the procedure in greedy-pieces for $\frac5{121}$ are $25$, $757$, $763309$, $873960180913$, $1527612795642093418846225$. $3 = \sum_{m=1}^{10} \frac1m + \frac1{15} + \frac1{230} + \frac1{57960}$.'
+  lean:
+    status: open
+- id: two-pieces
+  place: 'Try twopieces'
+  claim: 'Let $p, q \ge 1$ be coprime integers. There are integers $a, b \ge 1$ with $\frac pq = \frac1a + \frac1b$ if and only if $q$ has positive divisors $d$ and $e$ with $p \mid d + e$. For $\frac5{121}$ there are none.'
+  lean:
+    status: open
+- id: all-fractions
+  place: 'Try more'
+  claim: 'Every positive rational number is $\sum_{m \in F} \frac1m$ for a finite set $F$ of positive integers.'
+  lean:
+    status: open
+- id: coin-clock
+  place: 'The law "The clock of the coins", try prove'
+  claim: 'Let $a, b, c \ge 1$ be integers with $\gcd(a, b, c) = 1$. For $0 \le i < a$ there is a smallest $w_i \in \{by + cz : y, z \in \mathbb N\}$ with $w_i \equiv i \pmod a$. A natural number $n$ with $n \equiv i \pmod a$ is of the form $ax + by + cz$ with $x, y, z \in \mathbb N$ if and only if $n \ge w_i$. The number of natural numbers not of this form is $\sum_i \lfloor w_i / a \rfloor$, and if there are any, the largest is $\max_i w_i - a$.'
+  lean:
+    status: open
+- id: boxes
+  place: 'Try clock'
+  claim: 'For $a = 6$, $b = 9$, $c = 20$ the numbers $w_0, \dots, w_5$ of coin-clock are $0, 49, 20, 9, 40, 29$, and the largest natural number not of the form $6x + 9y + 20z$ is $43$.'
+  lean:
+    status: open
+- id: few-steps
+  place: 'Try steps'
+  claim: 'In the situation of coin-clock, whenever $w_i = by + cz$ with $y, z \in \mathbb N$, then $y + z \le a - 1$.'
+  lean:
+    status: open
+- id: resistors
+  place: 'Try resistors'
+  claim: 'Every positive rational number arises from $1$ by finitely many steps $x \mapsto x + 1$ and $x \mapsto \frac x{x + 1}$. For $\frac pq$ in lowest terms the number of steps is one less than the sum of the quotients in Euclid''s algorithm for $p$ and $q$. For $\frac{22}7$ there are nine steps.'
+  lean:
+    status: open
+- id: mirror
+  place: 'Try mirror'
+  claim: 'If a word in $x \mapsto x + 1$ and $x \mapsto -\frac1x$ on $\mathbb Q \cup \{\infty\}$ sends $0$ to $x$, the word in which each $x \mapsto x + 1$ is replaced by $x \mapsto x - 1$ sends $0$ to $-x$ (with $-\infty = \infty$). And $x = -x$ only for $0$ and $\infty$.'
+  lean:
+    status: open
+- id: neighbour-coins
+  place: 'Try neighbours'
+  claim: 'Let $a \ge 2$ and $k \ge 1$ be integers. The largest natural number that is not a sum of numbers from $\{a, a + 1, \dots, a + k\}$ (repetitions allowed, the empty sum is $0$) is $\left\lceil \frac{a - 1}k \right\rceil a - 1$.'
+  lean:
+    status: open
+- id: four-over-n
+  place: 'Still open'
+  claim: 'For $n \ge 5$ the procedure of greedy-pieces ends for $\frac4n$ after at most four steps. If $n \equiv 3 \pmod 4$ and $n \ge 7$, it ends after two steps.'
+  lean:
+    status: open

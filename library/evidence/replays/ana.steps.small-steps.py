@@ -46,15 +46,14 @@ for n in (10, 20, 40, 80):
     rows.append(row)
 out["y' = y, error at the time 1"] = rows
 
-# 2. Too many steps: Euler with six decimal digits kept after each step
-def six(x):
-    return float(f"{x:.6g}")
+# 2. Too many steps: Euler with six decimal digits kept after each step, that is, z + z/n rounded
+#    to a whole multiple of 10^-5, the larger one if two are equally near. In whole numbers.
 rounded = []
 for n in (10, 100, 1000, 10000, 100000):
-    y = 1.0
+    y = 100000
     for _ in range(n):
-        y = six(y + six(y / n))
-    rounded.append({"n": n, "error": float(f"{math.e - y:.3g}")})
+        y = (2 * y * (n + 1) + n) // (2 * n)
+    rounded.append({"n": n, "error": float(f"{math.e - y / 100000:.3g}")})
 out["y' = y by Euler with six digits, error at the time 1"] = rounded
 
 # 3. The two-step rule of order three, y' = y, the second value exact

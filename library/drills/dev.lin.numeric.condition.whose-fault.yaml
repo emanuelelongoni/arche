@@ -4,8 +4,8 @@ piles:
   title: The two factors
   show: 2
   place: after "The bound was reached"
-  note: '*First the greatest, then the smallest.* For a diagonal matrix both can be seen at once. For others look for perpendicular
-    directions that are only stretched. The order in which they come does not matter.'
+  note: '*First the greatest, then the smallest.* For a diagonal matrix both can be seen at once. A rotation
+    keeps every length. In the last example look at the two diagonals. The order in which they come does not matter.'
   items:
   - id: dev.lin.numeric.condition.whose-fault/three-matrices
     marks: {purpose: read-off-condition, capability: apply, about: [ana.approx.condition], needs: [], world: 2 by 2 matrices,
@@ -89,7 +89,8 @@ piles:
     explanation: With $e = Ay - b$ we have $Ay = b + e$, and $e$ is one millionth as long as $b$. So $y$ solves such a system
       exactly. The bound with the condition number then gives at most $100 \cdot 10^{-6}$ for $\kappa(A) = 100$. Without
       a bound for the condition number nothing follows for the distance of $y$ from $x$, since going back can enlarge the
-      relative error by any factor. And $\kappa(A) \ge 1$ says that an error may be enlarged. It need not be.
+      relative error by any factor. And if $\kappa(A) > 1$, some
+      right sides and changes give an enlarged relative error, but not all do.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Residual.lean

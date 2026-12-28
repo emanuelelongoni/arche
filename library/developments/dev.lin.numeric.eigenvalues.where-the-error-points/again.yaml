@@ -4,7 +4,7 @@
     Multiplying again and again finds the strongest direction. How do you make another eigenvector the strongest one?
   say: >-
     Multiply by $(A - \mu I)^{-1}$ with a guess $\mu$ that is not an eigenvalue. An eigenvector for $\lambda$ now has the number
-    $\frac{1}{\lambda - \mu}$. If one eigenvalue is a simple zero of the characteristic polynomial and nearest to $\mu$, its line wins, from
+    $\frac{1}{\lambda - \mu}$. If one eigenvalue is a simple zero of the characteristic polynomial and nearer to $\mu$ than all others, its line wins, from
     every start that has a part in its direction.
 - part: "A line, a plane, and all the rest"
   ask: >-
@@ -16,9 +16,9 @@
     forgets the vectors.
 - part: "Why not solve the equation?"
   ask: >-
-    Name two reasons why eigenvalues of large matrices are not found as the zeros of the characteristic polynomial.
+    Name two reasons why programs usually do not find eigenvalues as the zeros of the characteristic polynomial.
   say: >-
-    For degree five or more there is no general formula with the four operations and roots, so one has to repeat something in any case. And
+    For degree five or more there is no general formula with the four operations and roots, so the polynomial does not give one, and programs come near by repetition. And
     the zeros can be far more sensitive to the coefficients than the eigenvalues are to the entries of the matrix. The detour makes an easy
     question difficult.
 - part: "Which eigenvalues can be trusted?"

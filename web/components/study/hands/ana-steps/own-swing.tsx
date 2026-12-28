@@ -42,9 +42,9 @@ function Steps() {
           <p className="big">{points.length <= n ? "Out of the picture, and far beyond it." : method === 0 ? (n ? "Outwards." : "At the start.") : method === 1 ? (n ? "Inwards." : "At the start.") : wild ? "The ellipse has broken open." : "On an ellipse."}</p>
           <p>
             {method === 0
-              ? `Each step multiplies q² + p² by 1 + h² = ${dec(1 + h * h, h < 0.5 ? 4 : 2)}.`
+              ? `Each step multiplies q² + p² by 1 + h² = ${dec(1 + h * h, 4)}.`
               : method === 1
-                ? `Each step divides q² + p² by 1 + h² = ${dec(1 + h * h, h < 0.5 ? 4 : 2)}. The swing comes to rest, although nothing slows it down.`
+                ? `Each step divides q² + p² by 1 + h² = ${dec(1 + h * h, 4)}. The swing comes to rest, although nothing slows it down.`
                 : wild
                   ? "The number q² + p² − hqp is still 1 at every point. But for this h that no longer keeps the points near 0, and they go off."
                   : `The number q² + p² − hqp is 1 at every point, however many steps you take. ${h === 1 ? "With h = 1 there are only six points." : h >= 1.9 ? "The ellipse is already long and thin." : ""}`}
@@ -76,7 +76,7 @@ function Whole() {
   return (
     <>
       <p>
-        All numbers are whole. Pull the start to another point of the grid, and take <i>h</i> = <Scrub value={h} min={0.05} max={1.9} step={0.05} px={8} show={(v) => dec(v)} label="Length of a step" on={(v) => (setH(Math.round(v * 100) / 100), setGone(0))} />.
+        All numbers are whole, and only the amounts that are added are rounded. Pull the start to another point of the grid, and take <i>h</i> = <Scrub value={h} min={0.05} max={1.9} step={0.05} px={8} show={(v) => dec(v)} label="Length of a step" on={(v) => (setH(Math.round(v * 100) / 100), setGone(0))} />.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 400 400" className="art art--square" role="group" aria-label="The points of the cycle on the grid">

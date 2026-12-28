@@ -4,56 +4,74 @@
   claim: On a ring with N places let v_0(j) = sin(2 pi j/N), and make N steps of v(j) - (1/4)(v(j+1) - v(j-1)) in exact
     arithmetic. The largest error against sin(2 pi (j - N/2)/N) is, rounded, 0.051, 0.025, 0.012 for N = 100, 200, 400.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Sine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Sine.certificate
+    scope: "All three rounded maxima from exact periodic iteration. Each grid has a uniform upper bound and an explicit witness above the lower endpoint, using certified complex disk arithmetic."
 - id: m2
   place: '"For r = 1/2 the wave with four columns"'
   claim: 1.11 < sqrt(1.25) < 1.12, 4.9*10^9 < 1.25^100 < 5*10^9 and 2.4*10^19 < 1.25^200 < 2.5*10^19.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Growth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Growth.certificate
+    scope: "Strict square root and both power bounds in the reals."
 - id: m3
   place: '"and the factor of all N steps together is close to 1"'
   claim: For fixed r, (1 + r^2 sin(2 pi/N)^2)^(N/2) tends to 1 for N to infinity.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Limit.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Limit.certificate
+    scope: "Limit over all natural grid sizes, with real exponent N divided by two and arbitrary fixed real r."
 - id: m4
   place: '"A factor of 1 + k"'
   claim: 'For k > 0 and T > 0: (1+k)^(T/k) < e^T.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Factor.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Factor.certificate
+    scope: "For all positive real k and T by strict logarithm inequality."
 - id: m5
   place: '"If the numbers in the rule stay the same while the grid becomes finer"'
   claim: Let the finitely many numbers a_m not depend on k, and let h(k) > 0 with h(k) -> 0 for k -> 0. Then the rules are
     stable on [0,T] in the mean of squares if and only if |g(theta)| <= 1 for all real theta.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Stable.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Stable.certificate
+    scope: "All finite complex stencils and positive mesh tending to zero, for T positive. Uses the equivalent modal norm from ana.grid.waves-test part a."
 - id: m6
   place: '"One can exchange the true steps one after the other"'
   claim: 'For linear maps S and E: S^3 - E^3 = S^2(S-E) + S(S-E)E + (S-E)E^2.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Exchange.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Exchange.certificate
+    scope: "Noncommutative identity for arbitrary linear endomorphisms."
 - id: m7
   place: Table for the function with a corner
   claim: On a ring with N places let v_0(j) = |2j/N - 1| for 0 <= j < N, and make N steps of v(j) - (1/4)(v(j+1) - v(j-1)).
     The largest error against the function moved by N/2 places is, rounded, 0.34, 0.81, 24, 170 for N = 20, 40, 80, 100.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Tent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Tent.certificate
+    scope: "Exact cyclic real recurrence and maximum via integer scaling. The four intervals use two significant digits, so 170 is to the nearest ten."
 - id: m8
   place: '"It contains a little of every second wave"'
   claim: The Fourier coefficients of the 2 pi periodic function |x/pi - 1| (0 <= x <= 2 pi) are 1/2 for j = 0, 2/(pi^2 j^2)
     for odd j, and 0 for even j != 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Fourier.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Fourier.certificate
+    scope: "All integer Fourier coefficients on the full interval from zero to two pi, with the Mathlib normalization."
 - id: m9
   place: Problem "The bad rule with very short steps"
   claim: With k = h^2 and speed 1 the factor of the rule with both neighbours satisfies |g| <= sqrt(1+k) <= 1 + k/2.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridLaxWaveNobodyPutIn1/Short.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Short.certificate
+    scope: "Both inequalities for all positive h and all angles with k equal to h squared. The factor 1 - i r sin θ is taken from the text and not derived from the rule here."

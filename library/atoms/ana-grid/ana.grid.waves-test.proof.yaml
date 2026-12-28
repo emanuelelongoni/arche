@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-grid
 status: draft
 title: One number for each wave
-gist: In the coordinates of the pure waves the rule is diagonal. A power stays bounded exactly if the factor exceeds one
-  by no more than a multiple of the step.
+gist: In the coordinates of the pure waves the rule is diagonal. A power stays bounded exactly if the factor exceeds
+  one by no more than a multiple of the step.
 body: |-
   *The idea*
 
@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. We have $e_j(x-mh)=e^{-\mathrm imjh}e_j(x)$, which gives the first claim. If $v$ has the coefficients $c_j$, then $S^nv$ has the coefficients $g(jh)^nc_j$, since a shift by $mh$ multiplies the coefficient $c_j$ by $e^{-\mathrm imjh}$. By [[ana.fourier.parseval]] $\|S^nv\|^2=\sum_j|g(jh)|^{2n}|c_j|^2$. This is at most $\sup_j|g(jh)|^{2n}\,\|v\|^2$, and $v=e_j$ gives each single factor.
+  *Step 1.* Part (a) holds. We have $e_j(x-mh)=e^{-\mathrm imjh}e_j(x)$, which gives the first claim. If $v$ has the coefficients $c_j$, then $S^nv$ has the coefficients $g(jh)^nc_j$, since a shift by $mh$ multiplies the coefficient $c_j$ by $e^{-\mathrm imjh}$. The equation of [[ana.fourier.parseval]] extends from the continuous functions to all of $L^2$, since they are dense there and each coefficient depends continuously on the function. By this equation $\|S^nv\|^2=\sum_j|g(jh)|^{2n}|c_j|^2$. This is at most $\sup_j|g(jh)|^{2n}\,\|v\|^2$, and $v=e_j$ gives each single factor.
 
   *Step 2.* The condition suffices. If $|g_k(jh)|\le1+Ck$ for all $j$, then for $nk\le T$ by (a) $\|S_k^n\|\le(1+Ck)^n\le e^{Cnk}\le e^{CT}$.
 
@@ -49,3 +49,9 @@ hypotheses:
 - hypothesis: The rule has the same numbers at every place
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation2/Test.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation2.Test.certificate
+  scope: Full normalized L² on the circle of length 2π, with functions identified almost everywhere. Proves the
+    stencil, eigenwaves, least upper bound for every operator power and both stability implications by Parseval,
+    the floor estimate and convexity.

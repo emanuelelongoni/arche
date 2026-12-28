@@ -3,8 +3,8 @@ kind: solution
 cluster: ana-grid
 status: draft
 title: Diagonal neighbours
-gist: With the right step the rule says that opposite corners of a diamond have equal sums, and the two running shapes satisfy
-  this.
+gist: With the right step the rule says that opposite corners of a diamond have equal sums, and the two running
+  shapes satisfy this.
 body: |-
   *The answer*
 
@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Let $h=ck$. For $F(x-ct)$ both sides are $F((j-n-1)h)+F((j-n+1)h)$. For $G(x+ct)$ both are $G((j+n+1)h)+G((j+n-1)h)$. The rule is linear, so the sum satisfies it.
 
-  *Step 2.* Part (b) holds. After $n$ steps the value at $x$ depends on the start only within the distance $nh=\frac{nck}r=\frac{ct}r<ct$. The true value is $\frac12(f(x+ct)+f(x-ct))$. Take a smooth $f\ge0$ with $f(x-ct)=1$ that is $0$ within this distance. The first row $v^1$ must be found in some way from the start, and as long as this uses only neighbours, the calculated values are $0$ and the true one is at least $\frac12$. This is the argument of [[ana.grid.reach]].
+  *Step 2.* Part (b) holds. After $n$ steps the value at $x$ depends on the start only within the distance $nh=\frac{nck}r=\frac{ct}r<ct$. The true value is $\frac12(f(x+ct)+f(x-ct))$. Take a smooth $f\ge0$ with $f(x-ct)=1$ that is $0$ within this distance. The first row uses only the place itself and its two neighbours, so the calculated value is the same as for the start $0$. But the true value for $f$ is at least $\frac12$, and for the start $0$ it is $0$. So the calculated values cannot converge to the true ones for both starts. This is the argument of [[ana.grid.reach]].
 
   *Step 3.* Part (c) holds. The rule gives $z^2-2\beta z+1=0$ with $\beta=1-r^2(1-\cos\theta)$. For $0<r\le1$ we have $-1\le\beta\le1$. If $|\beta|<1$, the two zeros are conjugate and their product is $1$, so $|z|=1$. If $\beta=\pm1$, both are equal to $\beta$. $\blacksquare$
 source:
@@ -44,3 +44,8 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Waves
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation4/String.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation4.String.certificate
+  scope: Exact travelling waves at r = 1, failure for r > 1 for arbitrary three-point initialization by indistinguishable
+    smooth starts, zero output if zero is preserved, and all characteristic roots for 0 < r ≤ 1.

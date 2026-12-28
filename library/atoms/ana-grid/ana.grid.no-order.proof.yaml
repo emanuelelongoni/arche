@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-grid
 status: draft
 title: A spread of zero
-gist: The weights are the chances of a random number with mean r. Exactness for the square says that its spread is zero.
+gist: The weights are the chances of a random number with mean r. Exactness for the square says that its spread
+  is zero.
 body: |-
   *The idea*
 
@@ -48,3 +49,8 @@ hypotheses:
 - hypothesis: The rule is exact for 1, x and x²
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation1/Order.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation1.Order.certificate
+  scope: Both parts for arbitrary finite integer stencils. Expands the scaled central second moment directly from
+    exactness at zero.

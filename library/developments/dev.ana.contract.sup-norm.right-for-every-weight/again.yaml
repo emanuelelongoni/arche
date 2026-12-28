@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A promise for things that move
+  ask: Why is it not enough for somebody who measures that the functions converge at each point?
+  say: 'A measured number changes a little each time. If $x_n \to x$ and the error of $f_n$ moves along with $x_n$, then $f_n(x_n)$ need not
+    tend to $f(x)$, although $f_n(x) \to f(x)$ for each fixed $x$. If one bound that tends to $0$ holds for the errors at all points, and $f$
+    is continuous, nothing of this kind can happen.'
+- part: Has the cook asked for too much?
+  ask: Why does it follow that the convergence is uniform, if the limit can be read off along every convergent sequence of points?
+  say: 'If it were not uniform, there would be bad points in infinitely many steps. In a closed bounded interval some of them gather at a point $z$ of the
+    interval. Along them the values of $f_n$ and of the continuous $f$ both tend to $f(z)$, so the errors would tend to $0$. In $(0, 1]$ the bad points can
+    gather at the end that is missing.'
+- part: Functions as points
+  ask: Why is a uniform limit of continuous functions continuous?
+  say: 'Everywhere, the limit is at most $\varepsilon$ away from one single function $f_N$, and this one is continuous. So near a point the limit changes by less than
+    $3\varepsilon$. With an $N$ that depends on the point there would be no such single function.'
+- part: When the weaker promise is enough
+  ask: Which conditions does Dini's theorem put on the errors, and what does each of them do in the proof with the worst weights?
+  say: 'The errors tend to $0$ at each point, they are continuous, they never grow, and the interval is closed and bounded. Because of the interval the worst points gather somewhere.
+    Because the errors never grow, an earlier error at a later worst point is at least as large as the later one. Because they are continuous, this holds at the limit point too, and
+    there the errors tend to $0$.'
+- part: Climbing to a corner
+  ask: How does one see without estimating that the polynomials $r_n$ tend to $|x|$ uniformly on $[-1, 1]$?
+  say: 'They climb and stay below $|x|$, so at each point they have a limit $r \ge 0$, and the rule gives $r^2 = x^2$. The errors are continuous and never grow, and the interval is closed
+    and bounded, so Dini''s theorem applies.'
+- part: No distance for the first promise
+  ask: Why can no distance between continuous functions on $[0, 1]$ describe convergence at each point?
+  say: 'For each $k$ there are combs with $2^k$ teeth that tend to $0$ at each point as the teeth get thinner. A distance would let us choose one comb for each $k$ so that these combs tend to $0$.
+    But every tooth has room for whole pieces of later combs, and nested intervals lead to a point where infinitely many of the chosen combs are at least $\frac12$.'

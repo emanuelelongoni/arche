@@ -4,94 +4,120 @@
   claim: Let U and D be continuous real functions on [8, 18] with U(8) = 0, U(18) = L, D(8) = L and D(18) = 0, where L >
     0. Then U(t) = D(t) for some t in [8, 18].
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Crossings.walk
+    scope: "Arbitrary continuous walks on the given time interval, by the difference."
 - id: cake
   place: the table
   claim: Let K be a bounded measurable subset of the plane with positive area and u a unit vector. For real s let A(s) be
     the area of the part of K with ⟨x, u⟩ ≤ s, divided by the area of K. Then A is continuous, it is 0 for some s and 1
     for some larger s, and A(s) = 1/2 for some s.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Cuts.cake
+    scope: "Any bounded Lebesgue measurable planar set of positive area. Continuity from nullity of each cut line, ordered endpoints and a bisecting cut."
 - id: equator
   place: the table
   claim: Let f be continuous on ℝ with f(x + 2π) = f(x) for all x, and g(x) = f(x) − f(x + π). Then g(π) = −g(0), and f(x)
     = f(x + π) for some x in [0, π].
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Crossings.equator
+    scope: "Negated endpoint difference and equal opposite values on the closed half turn."
 - id: two-solutions
   place: The move it allows
   claim: The function f(x) = 2^x − 3x is continuous on ℝ with f(0) = 1, f(1) = −1, f(3) = −1 and f(4) = 4. There are x in
     (0, 1) and y in (3, 4) with 2^x = 3x and 2^y = 3y.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Crossings.two_solutions
+    scope: "Continuity, the four exact values and roots in both open intervals."
 - id: greatest
   place: Three proofs
   claim: 'Let a < b, f : [a, b] → ℝ continuous and f(a) ≤ c ≤ f(b). The least upper bound s of the points x of [a, b] with
     f(x) ≤ c satisfies f(s) = c, and every x in [a, b] with f(x) = c satisfies x ≤ s. The greatest lower bound of the points
     with f(x) ≥ c is the least solution.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Intervals.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Intervals.greatest
+    scope: "Both extrema with attainment and bounds on every solution via closed level sets and continuity."
 - id: halving
   place: Three proofs
   claim: 'Let a < b, f : [a, b] → ℝ continuous and f(a) ≤ c ≤ f(b). Halving, where the right half is kept if f(m) ≤ c and
     the left half otherwise, gives nested intervals of length (b − a)/2ⁿ whose only common point x satisfies f(x) = c. After
     ten steps every point of the interval is within (b − a)/1000 of x.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Intervals.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Intervals.halving
+    scope: "Exact recursion with ties, nesting, lengths, endpoint limits, sole common point and strict ten-step distance bound."
 - id: connected
   place: Three proofs and its neighbours
   claim: 'Let X be a connected topological space, f : X → ℝ continuous, x, y in X and c between f(x) and f(y). Then f(z)
     = c for some z in X. This holds for the unit sphere in ℝ³.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Cuts.connected
+    scope: "Both endpoint orders on connected spaces and explicitly the unit sphere in real three-space."
 - id: words
   place: No word can be spared
   claim: (1) The function 1/x is continuous on the set of x in [−1, 1] with x ≠ 0, is −1 at −1 and 1 at 1, and is never
     0. (2) x² is continuous on the rational numbers from 1 to 2, is 1 at 1 and 4 at 2, and is never 2. (3) The rational
     numbers from 1 to 2 are not connected as a subspace of ℝ.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Examples.words
+    scope: "All three claims including disconnectedness of the rational subspace."
 - id: bench
   place: the bench
   claim: (1) The function on [0, 2] that is 0 for x < 1 and 1 for x ≥ 1 is 0 at 0 and 1 at 2 and never 1/2; the set of points
     with value at most 1/2 has the least upper bound 1. (2) The set of rational x in [1, 2] with x² ≤ 2 contains 1, is bounded,
     and has no least upper bound among the rational numbers.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Examples.bench
+    scope: "Step values and supremum one, bounded nonempty rational cut with no rational supremum."
 - id: sine
   place: Its neighbours
   claim: Let f(0) = 0 and f(x) = sin(1/x) for real x ≠ 0. For all real a < b and every c between f(a) and f(b) there is
     x in [a, b] with f(x) = c, and f is not continuous at 0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Examples.sine
+    scope: "All intervals in either value order, with actual discontinuity at zero proved from arbitrarily close oscillations."
 - id: range
   place: Its neighbours
   claim: 'If a ≤ b and f : [a, b] → ℝ is continuous, the set of values of f is a closed bounded interval [m, M].'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Cuts.range
+    scope: "Full closed interval image including a singleton domain."
 - id: chord
   place: Its neighbours
   claim: '(1) If f : [0, 1] → ℝ is continuous with f(0) = f(1), then for n = 2, 3, 4 there is x in [0, 1 − 1/n] with f(x)
     = f(x + 1/n). (2) There is a continuous f : [0, 1] → ℝ with f(0) = f(1) and f(x) ≠ f(x + 2/3) for all x in [0, 1/3].'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Crossings.chord
+    scope: "All positive integer reciprocals by telescoping increments, plus a continuous piecewise linear counterexample at two thirds."
 - id: problems
   place: Problems
   claim: '(1) A continuous f : [0, 1] → ℝ all of whose values are rational is constant. (2) If f : [0, 1] → ℝ is continuous
     with f(0) = f(1) = 0 and f(m) = v > 0, then for every c with 0 < c < v there are x < m < y in [0, 1] with f(x) = f(y)
     = c.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate2/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate2.Crossings.problems
+    scope: "Constancy by irrational density and two distinct crossings strictly on opposite sides of the given point of positive value."

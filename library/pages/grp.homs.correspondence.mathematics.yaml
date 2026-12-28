@@ -4,68 +4,88 @@
   claim: 'For d ≥ 1 and m ≥ 1: (for all integers a, b with a ≡ b modulo m, d | a if and only if d | b) if and only if d
     | m. The group ℤ/10ℤ has exactly the subgroups {0}, {0, 5}, {0, 2, 4, 6, 8} and itself. The number 100 has nine divisors.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Integers.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Integers.digits
+    scope: "Integer congruence criterion, classification of the four subgroups modulo ten with explicit intermediate sets, and nine divisors of 100."
 - id: s4
   place: the table
   claim: 'S₄ has exactly six subgroups that contain V = {e, (12)(34), (13)(24), (14)(23)}: V, three with 8 elements, A₄
     and S₄. The quotient S₄/V is isomorphic to S₃.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Four.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Four.s4
+    scope: "The explicit Klein four subgroup, quotient isomorphism from the pairing action, and six overgroups with exactly three of order eight."
 - id: determinant
   place: the table
   claim: For n ≥ 1 the subgroups of GL(n, ℝ) that contain SL(n, ℝ) correspond under the determinant to the subgroups of
     the multiplicative group of ℝ.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Projection.determinant
+    scope: "An order isomorphism by inverse image and image under the determinant with the embedded special linear group as kernel."
 - id: p-group
   place: The move it allows
   claim: Let p be prime, n ≥ 1 and |G| = pⁿ. For every k with 0 ≤ k ≤ n the group G has a normal subgroup with p^k elements.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Orders.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Orders.pGroup
+    scope: "Induction through a central subgroup of order p, lifting and counting its cosets for every requested order."
 - id: element
   place: Two proofs
   claim: 'Let N be a normal subgroup of G and N ≤ H ≤ G. Then x ∈ H if and only if xN ∈ H/N, for all x in G. For N ≤ H,
     K ≤ G: (H ∩ K)/N = H/N ∩ K/N.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Projection.element
+    scope: "The membership criterion for any overgroup and the image of the intersection of two overgroups."
 - id: round-trip
   place: Two proofs
   claim: 'Let π : G → G/N be the projection and H any subgroup of G. Then π⁻¹(π(H)) = HN, and this equals H if and only
     if N ≤ H.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Projection.roundTrip
+    scope: "The inverse image of the image is the actual set product HN and equals H precisely when N is contained."
 - id: inside
   place: Two proofs
   claim: Let N ≤ H ≤ G with N normal in G. If H is commutative, so is H/N; if H is cyclic, so is H/N. For G = H = S₃ and
     N = A₃ both N and H/N are cyclic, and H is not commutative.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Projection.inside
+    scope: "Commutativity and cyclicity pass to the quotient, and the alternating group in S3 shows the converse fails."
 - id: embed
   place: Its neighbours
   claim: The group ℤ/2ℤ is a quotient of ℤ and is not isomorphic to a subgroup of ℤ.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Integers.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Integers.embed
+    scope: "Quotient isomorphism and obstruction to every subgroup isomorphism from the order of one modulo two."
 - id: bench
   place: the bench
   claim: (1) The bijection of ℤ that exchanges 1 and 2 does not send the subgroup 2ℤ to a subgroup. (2) In ℤ/10ℤ the subgroups
     3ℤ and ℤ have the same image. (3) The homomorphism from the trivial group to ℤ/2ℤ gives one subgroup above the kernel,
     and ℤ/2ℤ has two.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Integers.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Integers.bench
+    scope: "The swap breaks addition closure, the two images agree modulo ten, and the trivial-domain example gives one subgroup versus two."
 - id: problems
   place: Problems
   claim: (1) Let N be a normal subgroup of G, N ≠ G. There is no subgroup strictly between N and G if and only if G/N is
     finite of prime order. (2) For every finite group there is d ≥ 0 such that it has exactly 2^d − 1 subgroups of index
     2.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence2/Orders.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence2.Orders.problems
+    scope: "Prime quotient criterion without finiteness on G and the count via nonzero linear forms on the quotient by squares for finite groups."

@@ -19,8 +19,10 @@ piles:
     explanation: 'For those $d$ for which $d\mathbb Z$ contains $100\mathbb Z$, the divisors of $100$: $1, 2, 4, 5, 10,
       20, 25, 50, 100$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Remainders.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Remainders.twoDigits
+      scope: "Exact set and count of positive divisors detected by the last two digits, with a general criterion for natural and integer residues."
   - id: grp.homs.correspondence/modulo-18
     marks: {purpose: what-the-quotient-knows, capability: apply, about: [grp.homs.correspondence], needs: [], world: Z,
       load: 1, belief: It is enough that $d$ and $18$ have a common factor.}
@@ -39,8 +41,10 @@ piles:
     explanation: The subgroups $9\mathbb Z$ and $6\mathbb Z$ contain $18\mathbb Z$, and $4\mathbb Z$ and $12\mathbb Z$ do
       not. For instance $0$ and $18$ have the same remainder, and only $0$ is divisible by $4$ or by $12$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Remainders.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Remainders.modulo18
+      scope: "All four decisions with explicit indistinguishable inputs zero and eighteen."
 - name: between
   title: Between $N$ and $G$
   show: 2
@@ -60,8 +64,10 @@ piles:
     explanation: A cyclic group with $8$ elements has four subgroups, with $1$, $2$, $4$ and $8$ elements. The first and
       the last correspond to $N$ and $G$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Between.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Between.cyclic_eight
+      scope: "Exactly two strict intermediate subgroups by classifying the proper nontrivial subgroups of the cyclic quotient."
   - id: grp.homs.correspondence/six-below
     marks: {purpose: look-between, capability: apply, about: [grp.homs.correspondence], needs: [], world: any, load: 2,
       belief: It depends on whether $G/N$ is commutative.}
@@ -72,8 +78,10 @@ piles:
     explanation: A group with six elements has an element of order $2$, by Cauchy’s theorem. Its powers form a subgroup
       that is neither $\lbrace e \rbrace$ nor everything. The union of its two cosets lies strictly between.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Between.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Between.six_below
+      scope: "The preimage of a cyclic subgroup of order two is strictly intermediate."
 - name: inside
   title: Go down, go up
   show: 2
@@ -95,8 +103,10 @@ piles:
     explanation: '$H$ is the union of $3$ cosets with $4$ elements each. The index is $\tfrac{48}{12} = 4$, the same as
       below: $\tfrac{12}3 = 4$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Correspondence.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Correspondence.threeCosets
+      scope: "The full inverse image has order 12 and index 4, also the index in the quotient."
   - id: grp.homs.correspondence/one-contains
     marks: {purpose: follow-a-proof, capability: reconstruct, about: [grp.homs.correspondence], needs: [], world: any, load: 2,
       belief: Nothing can be concluded unless both subgroups contain $N$.}
@@ -107,8 +117,10 @@ piles:
     explanation: For $h \in H$ we have $hN = kN$ with some $k \in K$. So $h \in kN \subseteq K$. Only for the larger subgroup
       is it needed that it contains $N$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Correspondence.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Correspondence.oneContains
+      scope: "Image inclusion implies inclusion when only the target subgroup is assumed to contain the kernel."
 - name: careful
   title: What is carried up?
   show: 2
@@ -131,8 +143,10 @@ piles:
     explanation: In $S_3$ take $H = G$ and $N = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. Both $N$ and $S_3/N$ are commutative,
       and $S_3$ is not. That $N$ is commutative says nothing about how $x$ and $y$ behave.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Nonabelian.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Nonabelian.certificate
+      scope: "The three valid coset steps and conditional last step, with a nonidentity correction factor in A3 inside S3 refuting line four."
   - id: grp.homs.correspondence/isomorphic-quotients
     marks: {purpose: what-is-not-carried, capability: apply, about: [grp.homs.correspondence], needs: [], world: any, load: 1,
       belief: One must know how $N$ and $M$ lie in $G$.}
@@ -142,5 +156,7 @@ piles:
     answer: true
     explanation: Both numbers are the number of subgroups of the quotient. It does not matter whether $N$ and $M$ are isomorphic.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpHomsCorrespondence1/Correspondence.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpHomsCorrespondence1.Correspondence.isomorphic
+      scope: "A quotient isomorphism induces an order isomorphism between the two families of overgroups, hence equality of their counts."

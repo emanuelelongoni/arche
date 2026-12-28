@@ -4,66 +4,86 @@
   claim: 'For a = (3, 1, −2, 2), b = (1, 1, −2, 0) and c = (6, 2, −4, 4): Σa² = 18, Σb² = 6, Σc² = 72, Σab = 8, Σac = 36,
     and 0.765 < 8/(√18·√6) < 0.775.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Examples.tastes
+    scope: "Exact sums on the three lists and a strict rational enclosure for the quotient."
 - id: quotient
   place: How alike are two tastes?
   claim: For real lists a and b that are not all zero, the quotient Σab/(√Σa²·√Σb²) lies in [−1, 1], and it is 1 if and
     only if a = tb for some t > 0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Lists.quotient
+    scope: "Both bounds and the positive multiple characterization when each list is nonzero."
 - id: table
   place: the table
   claim: For n ≥ 1 real numbers, (Σx/n)² ≤ Σx²/n. For n positive real numbers, Σx·Σ(1/x) ≥ n².
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Applications.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Applications.table
+    scope: "The mean square and reciprocal inequalities by applying Cauchy–Schwarz to ones and to reciprocal square roots."
 - id: thirty-six
   place: The move it allows
   claim: For positive x, y, z with x + y + z = 1 we have 1/x + 4/y + 9/z ≥ 36, with equality exactly for x = 1/6, y = 1/3,
     z = 1/2.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Examples.thirtySix
+    scope: "The sharp lower bound with both directions of equality by expanding three nonnegative squares divided by the variables."
 - id: best-multiple
   place: Three proofs
   claim: Let a, b be real lists with B = Σb² > 0, A = Σa², C = Σab. Then Σ(a − tb)² = A − 2tC + t²B for all t, this is least
     exactly for t = C/B, and the least value is A − C²/B = (1/B)·Σ_{i<j}(a_i b_j − a_j b_i)².
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Lists.bestMultiple
+    scope: "The quadratic error, unique minimizer and both formulas for its minimum."
 - id: pairs
   place: Three proofs
   claim: For lists of the same finite length over any commutative ring, Σa²·Σb² − (Σab)² = Σ_{i<j}(a_i b_j − a_j b_i)².
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Lists.pairs
+    scope: "All pairs identity over arbitrary commutative rings by splitting the ordered double sum."
 - id: size-one
   place: Three proofs
   claim: If Σa² = Σb² = 1 for real lists, then |Σab| ≤ Σ|ab| ≤ 1, and if C = Σab has |C| = 1, then a = Cb.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Lists.sizeOne
+    scope: "Both inequalities for normalized lists and the signed equality conclusion."
 - id: another-power
   place: Three proofs
   claim: For x, y ≥ 0 we have xy ≤ x³/3 + 2y^(3/2)/3, and for real lists without negative entries Σab ≤ (Σa³)^(1/3)·(Σb^(3/2))^(2/3).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Applications.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Applications.anotherPower
+    scope: "Young and Hölder specialized to conjugate exponents three and three halves, including zero entries."
 - id: integrals
   place: Three proofs
   claim: For continuous real functions f and g on [a, b], (∫fg)² ≤ ∫f²·∫g².
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Forms.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Forms.integrals
+    scope: "Continuous real functions on a closed interval with ordered endpoints, including a singleton interval."
 - id: form
   place: the bench
   claim: Let V be a real vector space and ⟨·,·⟩ a symmetric bilinear form on V with ⟨v, v⟩ ≥ 0 for all v. Then ⟨a, b⟩² ≤
     ⟨a, a⟩⟨b, b⟩ for all a, b, also when ⟨b, b⟩ = 0 for some b ≠ 0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Forms.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Forms.form
+    scope: "Positivity of the quadratic for all parameters, including the degenerate case of zero quadratic coefficient."
 - id: bench
   place: the bench
   claim: 'Without one condition the inequality can fail. (1) On ℝ let ⟨x, x⟩ = x² and ⟨x, y⟩ = 2xy for x ≠ y: symmetric,
@@ -71,25 +91,33 @@
     it fails for (1, 0) and (0, 1). (3) On ℝ² let ⟨a, b⟩ = a₁b₁ − a₂b₂: bilinear and symmetric, and it fails for (1, 0)
     and (5, 4).'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Forms.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Forms.bench
+    scope: "All three explicit examples, their remaining properties, the omitted hypotheses and failed inequalities."
 - id: complex
   place: No word can be spared
   claim: 'For the complex lists a = (1, i) and b = (1, 0): Σa² = 0, Σb² = 1 and Σab = 1. For all complex lists |Σab|² ≤
     Σ|a|²·Σ|b|².'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Examples.complex
+    scope: "The counterexample without moduli, then the complex inequality by the triangle inequality and real Cauchy–Schwarz."
 - id: zero-list
   place: No word can be spared
   claim: If b is the zero list and a is not, then a_i b_j = a_j b_i for all i, j, and a is no multiple of b.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Examples.zeroList
+    scope: "All cross products agree but the nonzero list is no multiple of the zero list."
 - id: problems
   place: Problems
   claim: (1) In a finite simple graph with n ≥ 1 vertices, m edges and degrees d_i, Σd_i² ≥ 4m²/n, with equality if and
     only if all degrees are equal. (2) For real lists √Σ(a + b)² ≤ √Σa² + √Σb².
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIneqCauchySchwarz2/Applications.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Applications.problems
+    scope: "The graph degree inequality and equality criterion via squared deviations and the degree sum. The triangle inequality by expansion and Cauchy–Schwarz."

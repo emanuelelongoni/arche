@@ -20,8 +20,10 @@ piles:
     - 2
     explanation: $A^3 = 2A^2 - 5I$, so $x_{m+3} = 2x_{m+2} - 5x_m$. This gives $x_3 = 6 - 5 = 1$ and $x_4 = 2 - 0 = 2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.nextTerms
+      scope: "Both next entries by the matrix relation and its right multiple."
   - id: lin.charpoly.cayley-hamilton/t-cubed-minus-t
     marks: {purpose: use-the-equation, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 2,
       belief: From $A^3 = A$ one may cancel $A$.}
@@ -39,8 +41,10 @@ piles:
     explanation: The theorem gives $A^3 = A$, and so $A^5 = A^2 \cdot A^3 = A^3 = A$. The determinant is $0$, so $A^2 =
       I$ is impossible. And $-1$ is an eigenvalue, but it is no root of $t^2 - t$, so $A^2 = A$ is impossible too.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.cubic
+      scope: "All four options using Cayley–Hamilton and eigenvectors at zero and minus one."
 - name: powers
   title: Run it backwards
   show: 1
@@ -60,8 +64,10 @@ piles:
     answer: 0
     explanation: $A^3 - 4A = -2I$, so $A(A^2 - 4I) = -2I$. Hence $A^{-1} = -\tfrac12(A^2 - 4I) = 2I - \tfrac12A^2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.inverse
+      scope: "Inverse from a right inverse and exclusion of both alternative expressions for every size."
 - name: inside
   title: Inside the proofs
   show: 2
@@ -78,8 +84,10 @@ piles:
     explanation: This is the first relation between the images of $v$. With $v, Av$ at the beginning of a basis one gets
       a block with this characteristic polynomial, and $\chi_A$ is the product of it and the polynomial of the other block.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/First.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.First.certificate
+      scope: "Divisibility for the independent pair by polynomial remainder and Cayley–Hamilton instead of block extension."
   - id: lin.charpoly.cayley-hamilton/second-stair
     marks: {purpose: follow-a-proof, capability: reconstruct, about: [lin.charpoly.cayley-hamilton], needs: [], world: R,
       load: 2, belief: The factor that belongs to the place of the vector is enough.}
@@ -93,10 +101,12 @@ piles:
     - $(T - I)(T - 3I)$
     answer: 1
     explanation: $T - 2I$ sends $e_2$ to a multiple of $e_1$, and $T - I$ sends this to $0$. The factors commute, so without
-      $T - I$ something of $e_1$ may be left.
+      $T - I$ something of $e_1$ may be left. And without $T - 2I$ the second coordinate is always $(2 - 1)(2 - 3) = -1$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.secondStair
+      scope: "Arbitrary three upper entries and one example excluding each other product."
 - name: careful
   title: How much does it say?
   show: 3
@@ -118,8 +128,10 @@ piles:
     explanation: 'The matrix with the rows $(0, 1)$ and $(0, 0)$ has no such form: $D$ would have to be $0$, and then $A
       = 0$. One can only reach a triangular matrix. That is what the proof with the stairs uses.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Careful.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Careful.almost
+      scope: "All five lines, including the non-diagonalizable nilpotent and independent truth of the conclusion."
   - id: lin.charpoly.cayley-hamilton/same-degree
     marks: {purpose: what-it-says, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 1,
       belief: The equation of degree $n$ is unique.}
@@ -130,8 +142,10 @@ piles:
     explanation: Take $A = I$ of size two and $f(t) = (t - 1)(t - 5)$. Then $f(A) = 0 \cdot (-4I) = 0$, but $\chi_A = (t
       - 1)^2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Careful.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Careful.sameDegree
+      scope: "Monic degree two annihilator of the identity distinct from its characteristic polynomial."
   - id: lin.charpoly.cayley-hamilton/two-with-one-polynomial
     marks: {purpose: what-it-says, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 1,
       belief: $\chi_A$ gives $0$ only at $A$ and at matrices similar to it.}
@@ -142,5 +156,7 @@ piles:
     explanation: $\chi_A = \chi_C$, and $\chi_C(C) = 0$ by the theorem for $C$. It does not matter whether $A$ and $C$ are
       similar.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.same
+      scope: "Equal characteristic polynomials transfer annihilation in every real dimension."

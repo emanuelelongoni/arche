@@ -188,7 +188,7 @@ Make a table of the four chances, in per cent.
 +++
 (a) The chances are $1$ per cent for both, $9$ for $A$ only, $9$ for $B$ only, and $81$ for none. The hospital sees the first three groups, together $19$ per cent. Those with $A$ are $10$ per cent, and $1$ per cent has $B$ too, so the chance is $\frac1{10}$. The patients without $A$ all have $B$, so the chance is $1$.
 
-(b) In the town the two illnesses have nothing to do with each other. In the hospital one sees only those who have a reason to be there. Who does not have $A$ must have $B$, otherwise they would not have come.
+(b) In the town the two illnesses have nothing to do with each other. In the hospital one sees only those who have a reason to be there. Whoever does not have $A$ must have $B$, otherwise they would not have come.
 
 (c) The chance to enter depends on both illnesses together. It is $0$ for persons with none and $1$ for the others. This is not a product $u(c)v(x)$: a product that is $0$ for "none" has $u = 0$ or $v = 0$ there, and then it is also $0$ for one of the groups with exactly one illness.
 :::

@@ -30,7 +30,10 @@ How would you find out? What does a large $b$ mean for the curve?
 
 "Best" means that the observed results get the greatest chance. The chance of all four results is the product
 
-$$\left(1 - \sigma(a+b)\right)\left(1 - \sigma(a+2b)\right)\sigma(a+3b)\,\sigma(a+4b) .$$
+$$\begin{aligned}
+&\left(1 - \sigma(a+b)\right)\left(1 - \sigma(a+2b)\right) \\
+&\quad\cdot \sigma(a+3b)\,\sigma(a+4b) .
+\end{aligned}$$
 
 :::pause
 Put $a = -2.5\,b$, so that the curve has the height $\frac12$ in the middle between $2$ and $3$. What happens to the product if $b$ grows?

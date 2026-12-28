@@ -1,4 +1,5 @@
 import Arche.Lessons.EntirePaths.Monodromy
+import Arche.Lessons.MissingAlgebra.Parameters.NoFormula
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.Complex.HasPrimitives
@@ -207,5 +208,218 @@ lemma power_regular {m : ℕ} (hm : m ≠ 0) {z : ℂ} (hz : z ≠ 0) :
 lemma exp_regular (z : ℂ) : deriv Complex.exp z ≠ 0 := by
   rw [(Complex.hasDerivAt_exp z).deriv]
   exact Complex.exp_ne_zero z
+
+/-! ### The three kinds of choices -/
+
+open Arche.Lessons.MissingAlgebra.Parameters.NoFormula (comm)
+
+def Primitive (x : ℂ) (u v : Fn) := ∀ᶠ z in 𝓝 x, HasDerivAt v (u z) z
+
+lemma Primitive.analytic (h : Primitive a f g) : AnalyticAt ℂ g a :=
+  Complex.analyticAt_iff_eventually_differentiableAt.mpr (h.mono fun _ e => e.differentiableAt)
+
+lemma Primitive.shift {v : Fn} (h : Primitive a f g) (k : Primitive a f v) :
+    ∃ c : ℂ, g =ᶠ[𝓝 a] (fun z => v z + c) := by
+  obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp (h.and k)
+  obtain ⟨c, hc⟩ := isOpen_ball.exists_eq_add_of_deriv_eq (convex_ball a r).isPreconnected
+    (f := g) (g := v)
+    (fun _ hz => (hsub hz).1.differentiableAt.differentiableWithinAt)
+    (fun _ hz => (hsub hz).2.differentiableAt.differentiableWithinAt)
+    (fun _ hz => (hsub hz).1.deriv.trans (hsub hz).2.deriv.symm)
+  exact ⟨c, eventuallyEq_of_mem (ball_mem_nhds _ hr) hc⟩
+
+/-- A primitive on a short interval of the path, simultaneously for all the
+integrand germs there. -/
+lemma Along.local_primitive (h : Along γ F) (c : Continuous γ) (t : I) :
+    ∃ v : Fn, ∀ᶠ s in 𝓝 t, Primitive (γ s) (F s) v := by
+  obtain ⟨r, hr, hd⟩ := disc (h.hol t)
+  obtain ⟨v, hv⟩ := hd.isExactOn_ball
+  refine ⟨v, ?_⟩
+  filter_upwards [h.near t, c.continuousAt.eventually (ball_mem_nhds (γ t) hr)] with s es hs
+  unfold Primitive
+  filter_upwards [es, isOpen_ball.mem_nhds hs] with z ez hz
+  rw [ez]
+  exact hv z hz
+
+/-- Extend across one subinterval by matching the additive constant at its
+left endpoint. The old representatives remain in use up to the join. -/
+private def Through (γ : I → ℂ) (F : I → Fn) (v : Fn) (a : I) : Prop :=
+  ∃ G : I → Fn, G 0 =ᶠ[𝓝 (γ 0)] v ∧ ∀ t ≤ a,
+    Primitive (γ t) (F t) (G t) ∧ ∀ᶠ s in 𝓝 t, G s =ᶠ[𝓝 (γ s)] G t
+
+private lemma extend_primitive {u v : Fn} {x y : I} (c : Continuous γ) (le : x ≤ y)
+    (before : Through γ F v x) (next : ∀ s ∈ Icc x y, Primitive (γ s) (F s) u) :
+    Through γ F v y := by
+  obtain ⟨G, h₀, h⟩ := before
+  obtain ⟨k, hk⟩ := (h x le_rfl).1.shift (next x (left_mem_Icc.mpr le))
+  let H := fun s : I => if s ≤ x then G s else (fun z => u z + k)
+  refine ⟨H, by simpa [H, unitInterval.nonneg] using h₀, fun t ht => ?_⟩
+  rcases lt_trichotomy t x with lt | rfl | gt
+  · refine ⟨by simpa [H, lt.le] using (h t lt.le).1, ?_⟩
+    filter_upwards [gt_mem_nhds lt, (h t lt.le).2] with s hs e
+    simpa only [H, ite_eq_left (le_of_lt hs), ite_eq_left lt.le] using e
+  · refine ⟨by simpa [H] using (h t le_rfl).1, ?_⟩
+    filter_upwards [(h t le_rfl).2, c.continuousAt.eventually hk.eventuallyEq_nhds] with s e j
+    by_cases b : s ≤ t
+    · simpa [H, b] using e
+    · simpa [H, b] using j.symm
+  · constructor
+    · simp only [H, ite_eq_right gt.not_ge]
+      exact (next t ⟨gt.le, ht⟩).mono fun _ hz => hz.add_const k
+    · filter_upwards [lt_mem_nhds gt] with s hs
+      simp only [H, ite_eq_right gt.not_ge, ite_eq_right (not_le_of_gt hs)]
+      exact .refl _ _
+
+lemma Along.integrate (h : Along γ F) (c : Continuous γ) (start : Primitive (γ 0) (F 0) g) :
+    ∃ G, Along γ G ∧ G 0 =ᶠ[𝓝 (γ 0)] g ∧ ∀ t, Primitive (γ t) (F t) (G t) := by
+  choose v hv using h.local_primitive c
+  choose U hu op mem using fun t => _root_.eventually_nhds_iff.mp (hv t)
+  obtain ⟨r, z, mono, ⟨n, hn⟩, cover⟩ :=
+    exists_monotone_Icc_subset_open_cover_unitInterval op
+      (fun t _ => mem_iUnion.mpr ⟨t, mem t⟩)
+  have extend (j : ℕ) : Through γ F g (r j) := by
+    induction j with
+    | zero =>
+      rw [z]
+      refine ⟨fun _ => g, .refl _ _, fun t ht => ?_⟩
+      obtain rfl : t = 0 := le_antisymm ht (unitInterval.nonneg t)
+      exact ⟨start, Eventually.of_forall fun _ => .refl _ _⟩
+    | succ j ih =>
+      obtain ⟨t, ht⟩ := cover j
+      exact extend_primitive (u := v t) c (mono (Nat.le_succ j)) ih fun s hs => hu t s (ht hs)
+  obtain ⟨G, e, k⟩ := extend n
+  rw [hn n le_rfl] at k
+  exact ⟨G, ⟨fun t => (k t (unitInterval.le_one t)).1.analytic,
+    fun t => (k t (unitInterval.le_one t)).2⟩, e, fun t => (k t (unitInterval.le_one t)).1⟩
+
+lemma Carry.map {T : Fn} (h : Carry p f g) (entire : ∀ z, AnalyticAt ℂ T z) :
+    Carry p (T ∘ f) (T ∘ g) := by
+  obtain ⟨F, hF, s, t⟩ := h
+  exact ⟨_, hF.comp (f := T) (fun _ => entire _), s.fun_comp T, t.fun_comp T⟩
+
+lemma Carry.add {u v : Fn} (h : Carry p f g) (k : Carry p u v) :
+    Carry p (fun z => f z + u z) (fun z => g z + v z) := by
+  obtain ⟨_, h, e, j⟩ := h
+  obtain ⟨_, k, e', j'⟩ := k
+  exact ⟨_, h.add k, e.add e', j.add j'⟩
+
+lemma Carry.fixed (h : ∀ s, AnalyticAt ℂ f (p s)) : Carry p f f :=
+  ⟨_, Along.fixed h, .refl _ _, .refl _ _⟩
+
+variable {α β : Path a a}
+
+lemma turns {T S : Fn} (h : Carry α f (T ∘ f)) (k : Carry β f (S ∘ f))
+    (t : ∀ z, AnalyticAt ℂ T z) (s : ∀ z, AnalyticAt ℂ S z) (eq : Function.Commute T S) :
+    Carry (comm α β) f f := by
+  have third := (h.map s).symm
+  rw [show S ∘ (T ∘ f) = T ∘ (S ∘ f) from funext fun _ => (eq _).symm] at third
+  exact ((h.trans (k.map t)).trans third).trans k.symm
+
+def Shift (α : Path a a) (f : Fn) : Prop := ∃ c : ℂ, Carry α f (fun z => f z + c)
+
+def Scale (α : Path a a) (f : Fn) : Prop := ∃ c : ℂ, Carry α f (fun z => c * f z)
+
+lemma Shift.commutes (h : Shift α f) (k : Shift β f) : Carry (comm α β) f f := by
+  obtain ⟨c, hc⟩ := h
+  obtain ⟨d, hd⟩ := k
+  exact turns (T := fun z => z + c) (S := fun z => z + d) hc hd
+    (fun _ => analyticAt_id.add analyticAt_const) (fun _ => analyticAt_id.add analyticAt_const)
+    (fun z => add_right_comm z d c)
+
+lemma Scale.commutes (h : Scale α f) (k : Scale β f) : Carry (comm α β) f f := by
+  obtain ⟨c, hc⟩ := h
+  obtain ⟨d, hd⟩ := k
+  exact turns (T := fun z => c * z) (S := fun z => d * z) hc hd
+    (fun _ => analyticAt_const.mul analyticAt_id) (fun _ => analyticAt_const.mul analyticAt_id)
+    (fun z => mul_left_comm c d z)
+
+lemma integral_shift (h : Carry α f f) (pr : Primitive a f g) : Shift α g := by
+  obtain ⟨F, hF, e, j⟩ := h
+  have init : Primitive (α 0) (F 0) g := by
+    rw [α.source]
+    exact (e.and pr).mono fun _ b => b.1.symm ▸ b.2
+  obtain ⟨G, hG, e', pr'⟩ := hF.integrate α.continuous init
+  have last := pr' 1
+  rw [α.target] at last
+  have fin : Primitive a f (G 1) := (j.and last).mono fun _ b => b.1 ▸ b.2
+  obtain ⟨c, hc⟩ := fin.shift pr
+  rw [α.source] at e'
+  exact ⟨c, G, hG, e', hc⟩
+
+/-- A continuation of the argument which returns and is nowhere zero
+along this path. -/
+def RegularReturn (α : Path a a) (f : Fn) : Prop :=
+  ∃ F, Along α F ∧ F 0 =ᶠ[𝓝 a] f ∧ F 1 =ᶠ[𝓝 a] f ∧ ∀ t, F t (α t) ≠ 0
+
+lemma RegularReturn.fixed (an : ∀ t, AnalyticAt ℂ f (α t)) (nz : ∀ t, f (α t) ≠ 0) :
+    RegularReturn α f := ⟨_, Along.fixed an, .refl _ _, .refl _ _, nz⟩
+
+lemma RegularReturn.inverse {P : Fn} (h : RegularReturn α f)
+    (cov : IsCoveringMapOn P {0}ᶜ) (an : ∀ z, AnalyticAt ℂ P z)
+    (reg : ∀ z, P z ≠ 0 → deriv P z ≠ 0) (hg : AnalyticAt ℂ g a)
+    (pg : P ∘ g =ᶠ[𝓝 a] f) :
+    ∃ v, Carry α g v ∧ AnalyticAt ℂ v a ∧ P ∘ v =ᶠ[𝓝 a] f := by
+  obtain ⟨F, hF, s, t, nz⟩ := h
+  let c : C(I, ℂ) := ⟨_, hF.values α.continuous⟩
+  have init : P (g a) = c 0 := by
+    change _ = F 0 (α 0)
+    rw [α.source]; exact (pg.trans s.symm).eq_of_nhds
+  have : ContractibleSpace I := (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by simp⟩
+  have : LocallyPathConnectedSpace I := (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace ℝ
+  obtain ⟨w, ⟨e, l⟩, -⟩ := cov.existsUnique_continuousMap_lifts c init nz
+  have pow (r : I) : P (w r) = F r (α r) := congrFun l r
+  have d (r : I) := reg (w r) (by rw [pow]; exact nz r)
+  obtain ⟨G, hG, val, down⟩ := hF.lift α.continuous w.continuous pow (fun _ => an _) d
+  have g₀ := hG.hol 0
+  have g₁ := hG.hol 1
+  have v₀ := val 0
+  have d₀ := down 0
+  have d₁ := down 1
+  rw [α.source] at g₀ v₀ d₀
+  rw [α.target] at g₁ d₁
+  refine ⟨G 1, ⟨G, hG, ?_, .refl _ _⟩, g₁, d₁.trans t⟩
+  exact inverse_unique g₀.continuousAt hg.continuousAt (an _) (by rw [v₀]; exact d 0)
+    (v₀.trans e) ((d₀.trans s).trans pg.symm)
+
+lemma RegularReturn.log (h : RegularReturn α f) (hg : AnalyticAt ℂ g a)
+    (pg : Complex.exp ∘ g =ᶠ[𝓝 a] f) : Shift α g := by
+  obtain ⟨v, ⟨G, hG, s, t⟩, hv, pv⟩ := h.inverse Complex.isCoveringMapOn_exp
+    (fun _ => analyticAt_cexp) (fun z _ => exp_regular z) hg pg
+  let k := v a - g a
+  have e : Complex.exp (v a) = Complex.exp (g a) := (pv.trans pg.symm).eq_of_nhds
+  have ek : Complex.exp k = 1 := by
+    rw [show k = v a - g a from rfl, Complex.exp_sub, e, div_self (Complex.exp_ne_zero _)]
+  refine ⟨k, G, hG, s, t.trans ?_⟩
+  apply inverse_unique (P := Complex.exp) hv.continuousAt
+    (hg.continuousAt.add continuousAt_const) analyticAt_cexp (exp_regular _)
+  · simp
+  · filter_upwards [pv.trans pg.symm] with z hz
+    change Complex.exp (v z) = Complex.exp (g z + k)
+    rw [Complex.exp_add, ek, mul_one]
+    exact hz
+
+lemma RegularReturn.root (h : RegularReturn α f) {m : ℕ} (hm : m ≠ 0)
+    (hg : AnalyticAt ℂ g a) (pg : (fun z => g z ^ m) =ᶠ[𝓝 a] f) : Scale α g := by
+  have reg (z : ℂ) (nz : z ^ m ≠ 0) : deriv (fun w : ℂ => w ^ m) z ≠ 0 :=
+    power_regular hm (fun hz => nz (by rw [hz, zero_pow hm]))
+  obtain ⟨v, ⟨G, hG, s, t⟩, hv, pv⟩ :=
+    h.inverse (isCoveringMapOn_npow m (Nat.cast_ne_zero.mpr hm)) (fun _ => analyticAt_id.pow m)
+      reg hg pg
+  have nf : f a ≠ 0 := by
+    obtain ⟨F, _, u, _, nz⟩ := h
+    simpa [u.eq_of_nhds] using nz 0
+  have ng : g a ^ m ≠ 0 := by rw [show g a ^ m = f a from pg.eq_of_nhds]; exact nf
+  have nv : v a ^ m ≠ 0 := by rw [show v a ^ m = f a from pv.eq_of_nhds]; exact nf
+  let k := v a / g a
+  have e : v a ^ m = g a ^ m := (pv.trans pg.symm).eq_of_nhds
+  have ek : k ^ m = 1 := by unfold k; rw [div_pow, e, div_self ng]
+  refine ⟨k, G, hG, s, t.trans ?_⟩
+  apply inverse_unique (P := fun w => w ^ m) hv.continuousAt
+    (continuousAt_const.mul hg.continuousAt) (analyticAt_id.pow m) (reg _ nv)
+  · exact (div_mul_cancel₀ _ (fun hz => ng (by rw [hz, zero_pow hm]))).symm
+  · filter_upwards [pv.trans pg.symm] with z hz
+    change v z ^ m = (k * g z) ^ m
+    rw [mul_pow, ek, one_mul]
+    exact hz
 
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain2.Shared

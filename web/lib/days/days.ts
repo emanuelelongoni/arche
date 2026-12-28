@@ -174,8 +174,8 @@ export const POSTS: Record<PostId, Post> = {
   chomp: {
     id: "chomp",
     family: "play",
-    title: "If you begin, you can always win. Nobody knows a rule that says how.",
-    say: "Eat a piece, and with it all that lies to its right and below. The red piece is poisoned, and whoever has to take it loses.",
+    title: "If you begin, you can always win. Nobody knows a short rule that says how.",
+    say: "Choose a piece. You eat it, the rest of its row to the right, and everything below these pieces. The red piece is poisoned, and whoever has to take it loses.",
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.logic.objects.evidence.name-the-numbers", "open", "What does a proof of \"and\", \"or\" and \"if\" consist of?", "There are two numbers, says a proof, and doesn’t say which. What do you have in your hand then?"),
@@ -189,7 +189,7 @@ export const POSTS: Record<PostId, Post> = {
     id: "boxes",
     family: "riddle",
     title: "A hundred people look for their own number. They win only if every one of them finds it.",
-    say: "The numbers lie in a hundred boxes. Each person may open fifty, and may not tell the others what was in them. How often can all of them win?",
+    say: "The numbers lie in a hundred boxes. Each person may open fifty, leaves all as it was, and may not tell the others anything. How often can all of them win?",
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.grp.permutations.average-number-of-cycles.hundred-boxes", "under", "How many cycles has a permutation on average?", "The boxes again, with all proofs. And what if somebody who knows the plan has filled them?"),

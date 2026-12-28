@@ -343,10 +343,18 @@ test("the page loses its bar of chocolate to whoever follows its advice, and win
 test("a hundred people are sent in, and one of them follows the numbers", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
   await page.goto("/");
+  // To look at a single way after a game doesn't make a new game of the same arrangement.
+  await page.getByRole("button", { name: "Send in all hundred" }).click();
+  await expect(page.locator(".stage__told")).toContainText("The longest loop has 22 boxes");
+  await page.getByRole("button", { name: /^Box 1,/ }).click();
+  await page.getByRole("button", { name: "Another game" }).click();
+  await expect(page.locator(".stage__told")).not.toContainText("The longest loop has 22 boxes");
+  await expect(page.locator(".stage__told")).toContainText("Games so far: 2.");
+  await page.getByRole("button", { name: "Close the boxes" }).click();
   await page.getByRole("button", { name: "Box 1", exact: true }).click();
   await expect(page.locator(".stage__told")).toHaveText(/Number 1 has found itself|Fifty boxes are open/, { timeout: 12000 });
   await page.getByRole("button", { name: "A thousand games" }).click();
-  await expect(page.locator(".stage__told")).toContainText("Games so far: 1,000. Won: ");
+  await expect(page.locator(".stage__told")).toContainText("Games so far: 1,002. Won: ");
 });
 
 test("the star of fifths closes when the gap is shared", async ({ page }) => {

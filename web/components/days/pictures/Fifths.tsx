@@ -108,8 +108,8 @@ export function Frets() {
   return (
     <Plate
       height={200}
-      says="The neck of a guitar with its frets up to the twelfth, which halves the string. The frets come closer and closer. The seventh is almost at a third of the string, where the pure fifth is."
-      caption="Each fret shortens the string by the same factor, and the twelfth halves it. The seventh should be at the dashed line, a third of the way, and misses it by less than a thousandth of the string."
+      says="The neck of a guitar with its frets up to the fourteenth. The seventh and the twelfth are marked, and the twelfth halves the string. The frets come closer and closer. The seventh is almost at a third of the string, where the pure fifth is."
+      caption="Each fret shortens the string by the same factor, and the twelfth halves it. For a pure fifth the seventh would be at the dashed line, a third of the way. It misses it by less than a thousandth of the string."
     >
       <rect className="glow" x={x} y={34} width={place(14) - x} height={92} />
       {Array.from({ length: 15 }, (_, k) => <path key={k} className={k === 7 || k === 12 ? "a wide" : "q firm"} d={path([[place(k), 34], [place(k), 126]])} />)}
@@ -129,8 +129,8 @@ export function WhatItCosts() {
   return (
     <Plate
       height={230}
-      says="How far the notes of a piano are from the simple ratios. The fifth is 2 hundredths of a semitone too narrow, the fourth 2 too wide, the major third 14 too wide, the minor third 16 too narrow."
-      caption="What the piano plays instead of the simple ratios, in hundredths of a semitone: to the left too narrow, to the right too wide. The thirds pay most."
+      says="How far twelve equal steps to the octave are from the simple ratios. The fifth is about 2 hundredths of a semitone too narrow, the fourth 2 too wide, the major third 14 too wide, the minor third 16 too narrow."
+      caption="How far twelve equal steps to the octave miss the simple ratios, in hundredths of a semitone, rounded: to the left too narrow, to the right too wide. The thirds pay most."
     >
       <path className="l" d={path([[mid, 8], [mid, y(3) + 24]])} />
       {wants.map(([name, pure, ratio], i) => {

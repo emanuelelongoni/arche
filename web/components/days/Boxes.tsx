@@ -16,6 +16,8 @@ export default function Boxes({ post }: PostProps) {
   const [who, setWho] = useState<number | null>(null);
   const [steps, setSteps] = useState(0);
   const [sent, setSent] = useState(false);
+  // Whether the arrangement on the wall has been counted as a game. It stays so when somebody looks at a single way.
+  const [counted, setCounted] = useState(false);
   const [games, setGames] = useState({ played: 0, won: 0 });
   const [here, setHere] = useState(0);
   const all = loops(inside);
@@ -34,13 +36,14 @@ export default function Boxes({ post }: PostProps) {
     setWho(null);
     setSteps(0);
     setSent(false);
+    setCounted(false);
   };
   const send = (n: number) => {
     let won = 0;
     let last = inside;
     // The arrangement on the wall counts once. After it, new ones.
     for (let i = 0; i < n; i++) {
-      if (i || sent) last = shuffled(N);
+      if (i || counted) last = shuffled(N);
       if (loops(last)[0].length <= HALF) won++;
     }
     setInside(last);
@@ -48,6 +51,7 @@ export default function Boxes({ post }: PostProps) {
     setWho(null);
     setSteps(0);
     setSent(true);
+    setCounted(true);
   };
   const choose = (i: number) => {
     setSent(false);
@@ -113,7 +117,7 @@ export default function Boxes({ post }: PostProps) {
       </p>
       <div className="stage__acts">
         <button type="button" className="is-main" onClick={() => send(1)}>
-          {sent ? "Another game" : "Send in all hundred"}
+          {counted ? "Another game" : "Send in all hundred"}
         </button>
         <button type="button" onClick={() => send(1000)}>
           A thousand games

@@ -32,15 +32,15 @@ variable {V : Type} [DecidableEq V] [Fintype V] {K : Finset (Finset V)}
 
 lemma connected [ConnectedSpace (Realisation.Real K)] (vertex : ∀ v, {v} ∈ K)
     (down : ∀ s ∈ K, ∀ t ⊆ s, t ≠ ∅ → t ∈ K) : (graph K).Connected := by
-  let X := Realisation.Real K
+  let X := ↥(Realisation.Real K)
   let point (v : V) : X := ⟨fun i => if i = v then 1 else 0, by
     refine ⟨fun i => ?_,by simp,?_⟩
-    · split <;> simp
+    · by_cases h : i = v <;> simp [h]
     · convert vertex v using 1
       ext i
       by_cases h : i = v <;> simp [mem_supp,h]⟩
   let star (v : V) : Set X := {x | 0 < x.val v}
-  have st (v : V) : IsOpen (star v) := isOpen_lt continuous_const (by fun_prop)
+  have st (v : V) : IsOpen (star v) := isOpen_lt continuous_const ((continuous_apply v).comp continuous_subtypeVal)
   have both (v w : V) (x : X) (hv : x ∈ star v) (hw : x ∈ star w) :
       (graph K).Reachable v w := by
     by_cases h : v = w
@@ -55,10 +55,12 @@ lemma connected [ConnectedSpace (Realisation.Real K)] (vertex : ∀ v, {v} ∈ K
   have ne : Nonempty V := by
     obtain ⟨x⟩ := (inferInstance : Nonempty (Realisation.Real K))
     exact (some x).nonempty
-  refine ⟨fun v w => ?_,ne⟩
+  refine ⟨?_⟩
+  intro v w
   let U := {x : X | ∃ a, (graph K).Reachable v a ∧ x ∈ star a}
   have cl : IsClopen U := by
     constructor
+    rotate_left
     · refine isOpen_iff_mem_nhds.mpr ?_
       rintro x ⟨a,r,h⟩
       exact mem_of_superset ((st a).mem_nhds h) fun y hy => ⟨a,r,hy⟩
@@ -91,16 +93,16 @@ lemma unique {i j : Label} (hi : matchesModel M i) (hj : matchesModel M j) : i =
   obtain ⟨_,_,a,b,c⟩ := SurfaceList.classification.{0,0} |>.2.2.2
   rcases i with g | ⟨k,hk⟩ <;> rcases j with g' | ⟨k',hk'⟩
   · exact congrArg Sum.inl (a g g' ⟨h⟩)
-  · exact (c g k' hk').false h
-  · exact (c g' k hk).false h.symm
+  · exact False.elim <| (c g k' hk').false h
+  · exact False.elim <| (c g' k hk).false h.symm
   · exact congrArg Sum.inr (Subtype.ext (b k hk k' hk' ⟨h⟩))
 
 /-- Step 1. -/
 theorem classify [ConnectedSpace M] (h : Triangles M) : ∃! i, matchesModel M i := by
   obtain ⟨V,dec,ft,K,⟨e⟩,hne,vert,down,dim,links⟩ := h
-  have : ConnectedSpace (Realisation.Real K) := e.symm.connectedSpace
+  have : ConnectedSpace (Realisation.Real K) := e.connectedSpace_iff.mpr inferInstance
   have surf : IsSurface K := ⟨hne,vert,down,dim,connected vert down,links⟩
-  obtain ⟨W,hw,⟨f⟩⟩ := Triangulated.words.2 surf
+  obtain ⟨W,hw,⟨f⟩⟩ := Triangulated.words.{0,0}.2 surf
   have ex : ∃ i, matchesModel M i := by
     let u := e.symm.trans f
     rcases normal_form W hw with h | ⟨g,hg,h⟩ | ⟨k,hk,h⟩
@@ -182,7 +184,7 @@ lemma invariant (e : M ≃ₜ N) : chi F M = chi F N := by
   unfold chi
   refine Finset.sum_congr rfl fun n _ => ?_
   let L : HAbs F M n ≃ₗ[F] HAbs F N n :=
-    LinearEquiv.ofLinear (mapAbs F e.toContinuousMap n) (mapAbs F e.symm.toContinuousMap n)
+    LinearEquiv.ofLinearMap (mapAbs F e.toContinuousMap n) (mapAbs F e.symm.toContinuousMap n)
       (LinearMap.ext (undo F e.symm n)) (LinearMap.ext (undo F e n))
   rw [L.finrank_eq]
 
@@ -210,9 +212,9 @@ def iso : Arche.Lessons.Cells.Complex.E 2 ≃ₗᵢ[ℝ] ℂ :=
   ((stdOrthonormalBasis ℝ ℂ).reindex (finCongr Complex.finrank_real_complex)).repr.symm
 
 def disc : D 2 ≃ₜ Disc where
-  toFun z := ⟨iso z.val, Metric.mem_closedBall_zero_iff.mpr (by rw [iso.norm_map]; exact D_le z)⟩
-  invFun z := ⟨iso.symm z.val,Metric.mem_closedBall_zero_iff.mpr (by
-    rw [iso.symm.norm_map]; exact Metric.mem_closedBall_zero_iff.mp z.2)⟩
+  toFun z := ⟨iso z.val, mem_closedBall_zero_iff.mpr (by rw [iso.norm_map]; exact D_le z)⟩
+  invFun z := ⟨iso.symm z.val,mem_closedBall_zero_iff.mpr (by
+    rw [iso.symm.norm_map]; exact mem_closedBall_zero_iff.mp z.2)⟩
   left_inv z := Subtype.ext (iso.symm_apply_apply _)
   right_inv z := Subtype.ext (iso.apply_symm_apply _)
   continuous_toFun := by fun_prop
@@ -258,11 +260,90 @@ lemma border_covered (h : W ≠ []) (y : Border W) :
     ∃ c : (Σ n, Cell W n), c.1 < 2 ∧ ∃ w : D c.1, ‖w.1‖ < 1 ∧ polygon W c.2 w = y.val := by
   obtain ⟨⟨a,t⟩,rfl⟩ := surjective_sides h y
   by_cases ht : IsEnd t
-  · exact ⟨⟨0,(⟨_,at_end a t ht⟩ : corners W)⟩,by decide,origin,origin_lt,rfl⟩
+  · exact ⟨⟨0,(⟨_,at_end a t ht⟩ : corners W)⟩,by simp,origin,origin_lt,rfl⟩
   let z := θ 0 (origin,t)
   have he : param z = t := by simp [param,z]
-  refine ⟨⟨1,a⟩,by decide,z,(param_lt z).mpr (he.symm ▸ ht),?_⟩
+  refine ⟨⟨1,a⟩,by simp,z,(param_lt z).mpr (he.symm ▸ ht),?_⟩
   change (sides W (a,param z)).val = _
   rw [he]
 
+
+
+def polygonNet (h : W ≠ []) : Net (Surface W) where
+  Cell := Cell W
+  fin n := by
+    rcases n with _|_|_|n
+    · exact (finite_range _ : (corners W).Finite)
+    · exact inferInstanceAs (Finite (Letters W))
+    · exact inferInstanceAs (Finite Unit)
+    · exact inferInstanceAs (Finite Empty)
+  dim n hn := by
+    obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le hn
+    rw [add_comm]
+    exact inferInstanceAs (IsEmpty Empty)
+  Φ := polygon W
+  cover x := by
+    rcases (attached h).onto x with ⟨y,rfl⟩ | ⟨z,hz,rfl⟩
+    · obtain ⟨c,_,w,hw,e⟩ := border_covered h y
+      exact ⟨c,w,hw,e⟩
+    · obtain ⟨w,rfl⟩ := disc.surjective z
+      rw [disc_norm] at hz
+      exact ⟨⟨2,()⟩,w,hz,rfl⟩
+  inj := by
+    rintro ⟨(_|_|_|n),a⟩ ⟨(_|_|_|m),b⟩ z w hz hw eq
+    all_goals first | exact Empty.elim (a : Empty) | exact Empty.elim (b : Empty) | skip
+    · have e : a = b := Subtype.ext (p := fun v => v ∈ corners W) eq
+      rw [e,Subsingleton.elim z w]
+    · exact (off_corner h b _ ((param_lt w).mp hw) (by change polygon W b w ∈ corners W; exact (congrArg (fun x => x ∈ corners W) eq).mp (a : corners W).2)).elim
+    · obtain ⟨y,hy⟩ := corner_on (a : corners W).2
+      exact ((attached h).apart (disc w) (by rwa [disc_norm]) y (eq.symm.trans hy.symm)).elim
+    · exact (off_corner h a _ ((param_lt z).mp hz) (by exact (congrArg (fun x => x ∈ corners W) eq).mpr (b : corners W).2)).elim
+    · rcases (WordGroup.edges h).meet a b (param z) (param w) (Subtype.ext eq) with e | e
+      · rw [e.1,param_inj e.2]
+      · exact ((param_lt z).mp hz e.1).elim
+    · exact ((attached h).apart (disc w) (by rwa [disc_norm]) (sides W (a,param z)) eq.symm).elim
+    · obtain ⟨y,hy⟩ := corner_on (b : corners W).2
+      exact ((attached h).apart (disc z) (by rwa [disc_norm]) y (eq.trans hy.symm)).elim
+    · exact ((attached h).apart (disc z) (by rwa [disc_norm]) (sides W (b,param w)) eq).elim
+    · have e : z = w := disc.injective ((attached h).inside _ _ (by rwa [disc_norm]) eq)
+      have ab : a = b := Subsingleton.elim (α := Unit) a b
+      rw [e,ab]
+  border := by
+    rintro (_|_|_|n) a z hz
+    · exact (origin_lt.ne (Subsingleton.elim z origin ▸ hz)).elim
+    · have ht : IsEnd (param z) := by
+        by_contra he
+        exact ((param_lt z).mpr he).ne hz
+      exact ⟨⟨0,(⟨_,at_end a _ ht⟩ : corners W)⟩,by simp,origin,origin_lt,rfl⟩
+    · exact border_covered h ⟨_, (border_iff h (disc z)).mp ((disc_norm z).trans hz)⟩
+    · exact Empty.elim (a : Empty)
+
+/-- Step 3. The polygon contributes one face. -/
+lemma word_value [DecidableEq α] (h : IsWord W) :
+    Smooth.chi F (Surface W) = Classification.chi W := by
+  have := (Triangulated.words.{0,0}.1 h).2.2.1
+  rw [← count F (polygonNet h.1)]
+  change (Nat.card (corners W) : ℤ) - Nat.card (Letters W) + Nat.card Unit = _
+  rw [show Nat.card Unit = 1 from Nat.card_unique, Nat.cast_one, Nat.card_coe_set_eq]
+  rfl
+
+end Polygon
+
+theorem orientable (g : ℕ) (e : M ≃ₜ Surface (S g)) : chi F M = 2 - 2 * g := by
+  rw [invariant F e,word_value F (isWord_S g),(values_S g).1]
+
+theorem nonorientable {k : ℕ} (hk : 1 ≤ k) (e : M ≃ₜ Surface (crosscaps k)) :
+    chi F M = 2 - k := by
+  rw [invariant F e,word_value F (isWord_crosscaps hk),(values.2.2 k hk).1]
+
+theorem zero (M : Type) [TopologicalSpace M] [ConnectedSpace M] (h : Triangles M)
+    (hz : chi ℚ M = 0) :
+    Nonempty (M ≃ₜ Surface (S 1)) ∨ Nonempty (M ≃ₜ Surface (crosscaps 2)) := by
+  obtain ⟨g|⟨k,hk⟩,⟨e⟩,_⟩ := classify h
+  · have := orientable ℚ g e
+    obtain rfl : g = 1 := by omega
+    exact .inl ⟨e⟩
+  · have := nonorientable ℚ hk e
+    obtain rfl : k = 2 := by omega
+    exact .inr ⟨e⟩
 

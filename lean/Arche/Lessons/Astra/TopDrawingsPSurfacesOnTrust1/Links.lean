@@ -28,7 +28,8 @@ lemma joins (hv : ({v} : Finset V) ∈ K.faces) (a b : Vertex (link hv)) :
   have ha := ((neighbours hv _).mp a.property).1
   have hb := ((neighbours hv _).mp b.property).1
   change (a ≠ b ∧ ({v} ∪ {a.val,b.val} ∈ K.faces ∧ ¬ ({v} : Finset V) ⊆ {a.val,b.val})) ↔ _
-  simp [Finset.singleton_union,ha,hb]
+  rw [Finset.singleton_union]
+  simp [ha,hb]
 
 lemma degree (h : Plane (sp K)) (hv : ({v} : Finset V) ∈ K.faces)
     (a : Vertex (link hv)) : ((graph (link hv)).neighborSet a).ncard = 2 := by
@@ -46,7 +47,7 @@ lemma degree (h : Plane (sp K)) (hv : ({v} : Finset V) ∈ K.faces)
       simp only [Finset.mem_insert,Finset.mem_singleton,not_or] at hx
       rw [Finset.insert_comm,Finset.pair_comm] at hx'
       have b : ({x} : Finset V) ∈ (link hv).faces :=
-        (neighbours hv _).mpr ⟨hx.1.symm,K.down hx' (by intro i; simp; tauto)⟩
+        (neighbours hv _).mpr ⟨Ne.symm hx.1,K.down hx' (by intro i; simp; tauto)⟩
       exact ⟨⟨x,b⟩,(joins hv a _).mpr ⟨fun e => hx.2 (congrArg Subtype.val e.symm),hx'⟩,rfl⟩
   rw [← Set.ncard_image_of_injective _ Subtype.val_injective,eq]
   exact step4 h hav (by simp [ha])

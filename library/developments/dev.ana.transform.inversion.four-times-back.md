@@ -7,7 +7,7 @@ checks: dev.ana.transform.inversion.four-times-back/checks/
 mathematics: dev.ana.transform.inversion.four-times-back/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 There is an operation on functions with a curious property. Take a smooth function on the line that falls fast on both sides. Apply the operation. You get another function, and as a rule it does not resemble the first one at all. A narrow peak may become a broad hill. A hill far away from $0$ may become a spiral of complex numbers. Apply the operation to the result, and again, and once more.
@@ -32,9 +32,9 @@ $$\hat f(\xi) = \int_{-\infty}^\infty f(x)e^{-2\pi i\xi x}\,dx .$$
 
 The shares are no longer a list. They are themselves a function on the line, the *Fourier transform* of $f$. This is the operation from the beginning. We write $Tf$ for $\hat f$ when we apply it several times.
 
-For the integral to exist, $f$ must become small far out. We take the [functions for which nothing can go wrong][^schwartz]. Let $\mathcal S$ be the set of them.
+The wave has the size $1$ everywhere. So the integral exists for every $\xi$ if $\int|f|$ is finite. We take [functions that fall fast, and all their derivatives with them][^schwartz]. Let $\mathcal S$ be the set of them.
 
-[^schwartz]: They are the *Schwartz functions*: $f$ has derivatives of all orders, and $x^kf^{(m)}(x)$ is bounded for all $k, m \ge 0$. So $f$ and all its derivatives fall faster than every power of $\frac1x$. All integrals below exist, and one may exchange them, because $(1 + x^2)|f(x)|$ is bounded.
+[^schwartz]: They are the *Schwartz functions*: $f$ has derivatives of all orders, and $x^kf^{(m)}(x)$ is bounded for all $k, m \ge 0$. So $f$ and all its derivatives fall faster than every power of $\frac1x$. Each $x^kf^{(m)}(x)$ has an integral, also of its absolute value, because it is bounded even after multiplying by $1 + x^2$. Whether one may exchange two integrals has to be asked each time.
 
 Before we compute a single transform, let us see what the operation does with our changes of $f$.
 
@@ -54,12 +54,13 @@ Integrate by parts. As $f$ tends to $0$ on both sides, no term is left at the en
 For the second question differentiate under the integral. The wave gives the factor $-2\pi ix$. So $\hat f'$ is the transform of $-2\pi ixf(x)$.
 :::
 
-Here is all of it in one table.
+And if one multiplies $f(x)$ by a wave $e^{2\pi iax}$, the exponents add up, and $\xi$ is replaced by $\xi - a$. Here is all of it in one table.
 
 | what one does with $f$ | what happens to $\hat f$ |
 |---|---|
 | shift by $a$ | multiply by $e^{-2\pi ia\xi}$ |
-| replace $f(x)$ by $f(\lambda x)$ | $\frac1\lambda\hat f\bigl(\frac\xi\lambda\bigr)$ |
+| multiply by $e^{2\pi iax}$ | shift by $a$: $\hat f(\xi - a)$ |
+| replace $f(x)$ by $f(\lambda x)$, with $\lambda > 0$ | $\frac1\lambda\hat f\bigl(\frac\xi\lambda\bigr)$ |
 | differentiate | multiply by $2\pi i\xi$ |
 | multiply by $-2\pi ix$ | differentiate |
 
@@ -111,7 +112,7 @@ It has none. Let $s = x - y$. From $-R$ to $R$ the integral is $\frac{\sin2\pi R
 [^nolimit]: ![nolimit]
   The integral of $e^{2\pi i\xi s}$ from $-R$ to $R$, for a fixed $s \ne 0$ and growing $R$. With a damping factor (red) it comes to rest.
 
-So the exchange was not allowed, and the line above means nothing. In physics one writes $\delta(x - y)$ for the inner integral, and calculates with it as with a function that is $0$ except at one point, and still has the integral $1$. The results are right. Something must be true in it.
+So the exchange was not allowed, and the line above means nothing. In physics one writes $\delta(x - y)$ for the inner integral, and calculates with it as if it were a function that is $0$ except at one point, and still has the integral $1$. No function is like that. But the results are right. Something must be true in it.
 
 Let us make the integral behave. Multiply by a very wide bell, $e^{-\pi\varepsilon^2\xi^2}$ with a small $\varepsilon > 0$. Near $0$ it is almost $1$ and changes hardly anything. Far out it presses everything down. In the end we let $\varepsilon$ tend to $0$.
 
@@ -133,7 +134,7 @@ The inner integral is the transform of the bell $e^{-\pi\varepsilon^2\xi^2}$, ta
 3. On the right $f(x + \varepsilon t) \to f(x)$ for each $t$. As $f$ is bounded, the values for large $|t|$ add little, for all $\varepsilon$ at once. So the right side tends to $f(x)\int e^{-\pi t^2}dt = f(x)$. On the left the factor tends to $1$, and $|\hat f|$ has a finite integral, so again the parts far out do not matter. The left side tends to $\int\hat f(\xi)e^{2\pi i\xi x}\,d\xi$.
 :::
 
-So the "function that is $0$ except at one point" is a narrow bell that becomes narrower and narrower. We met the same thought on the circle: [a positive weight with total $1$ that crowds at one point](/read/dev.ana.fourier.unique.invisible-to-powers) gives the function back.
+So in the place of the "function that is $0$ except at one point" stands a narrow bell that becomes narrower and narrower and keeps the area $1$. It is not the bell that has a limit, but its integral against $f$, and this limit is the value $f(x)$. We met the same thought on the circle: [a positive weight with total $1$ that crowds at one point](/read/dev.ana.fourier.unique.invisible-to-powers) gives the function back.
 
 :::atom ana.transform.inversion | The way back
 Let $f$ be a Schwartz function. Then for all real $x$
@@ -203,7 +204,7 @@ Begin with a formula that has nothing to do with the way back. For $f$ and $g$ i
 
 $$\int\hat f(x)g(x)\,dx = \int f(x)\hat g(x)\,dx , \tag{2}$$
 
-since both sides are the integral of $f(y)g(x)e^{-2\pi ixy}$ over the plane. One may throw the hat over from one function to the other.
+since both sides are the integral of $f(y)g(x)e^{-2\pi ixy}$ over the plane. (The integral of $|f(y)||g(x)|$ is finite, so the order does not matter.) One may throw the hat over from one function to the other.
 
 :::pause
 Choose $g$ in (2) in such a way that $\int|\hat f|^2$ appears on the left. What is on the right?
@@ -227,7 +228,7 @@ The integral of $f\bar g$ behaves like an [inner product](/read/dev.lin.nearest.
 
 ## Which functions keep their form?
 
-A [quarter turn of the plane](/read/dev.lin.invariant.field.quarter-turn) keeps no real line. With complex numbers it has two eigenvectors, with the eigenvalues $i$ and $-i$. And $T$?
+A [quarter turn of the plane](/read/dev.lin.invariant.field.quarter-turn) keeps no real line. With complex numbers it has two lines of eigenvectors, with the eigenvalues $i$ and $-i$. And $T$?
 
 :::pause
 Let $Tf = \lambda f$ with $f \ne 0$. Which numbers can $\lambda$ be?
@@ -264,7 +265,7 @@ Let $a^+f = 2\pi xf - f'$, and let $h_0 = e^{-\pi x^2}$ and $h_{n + 1} = a^+h_n$
 (b) $\int h_nh_m = 0$ for $n \ne m$.
 :::
 
-More is true. Together the functions $h_n$ span so much that every function whose square has a finite integral is a sum of multiples of them, in the sense of the mean square. This needs a proof of its own. Then one knows the operation completely: in the right coordinates it only multiplies by $1, -i, -1, i, 1, \dots$
+More is true. Together the functions $h_n$ span so much that every function $f$ with $\int|f|^2 < \infty$ is a sum of multiples of them, in the sense of the mean square. This needs a proof of its own. (For such $f$ the integral for $\hat f(\xi)$ need not exist. There $T$ is [extended by limits in the mean square](/atom/ana.transform.plancherel).) Then one knows the operation completely: in the right coordinates it only multiplies by $1, -i, -1, i, 1, \dots$
 
 :::recall guess
 The quarter turn of the plane is such an operation, or the multiplication by $i$. This was no accident. The Fourier transform turns the "$x$" side of a function into its "$\xi$" side, and the "$\xi$" side into the mirror image of its "$x$" side.
@@ -280,7 +281,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - On the line every real number is a frequency, and the shares form a function $\hat f$.
 - Shifting becomes a factor, differentiating becomes multiplying, narrow becomes wide.
 - The way back is the same integral with the other sign. Twice gives the mirror image, four times the function.
-- If an integral does not converge, damp it, compute, and take the damping away again.
+- If the inner integral has no value, damp the outer formula. Then narrow bells with the area $1$ give $f(x)$ in the limit, and for the other side one must show that the damping may be taken away.
 - What commutes with multiplying by $x$ and with differentiating is only a number.
 - Lengths and angles stay the same. The bell stays what it is.
 :::

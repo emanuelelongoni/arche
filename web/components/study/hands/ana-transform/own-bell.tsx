@@ -62,7 +62,7 @@ export default function OwnBell() {
         </Say>
       </div>
       <p className="lab">
-        {k > 0 ? "Light: your function. " : ""}Green: {k % 2 && !flat ? "the real part. Orange: the imaginary part. Dotted: the size." : "the function now."}
+        {k > 0 ? "Light: your function. " : ""}Green: {k % 2 && !flat ? "the real part. Orange: the imaginary part. Dotted: the size and its negative." : "the function now."}
       </p>
     </>
   );

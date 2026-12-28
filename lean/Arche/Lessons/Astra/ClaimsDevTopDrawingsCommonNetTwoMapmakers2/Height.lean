@@ -144,5 +144,54 @@ theorem passes (e : M ≃ₜ Surface (S 2)) (hf : ContMDiff (𝓡 2) 𝓘(ℝ) �
   simp only [Smooth.orientable ℚ 2 e, pits, peaks] at balance
   omega
 
+private lemma parity (hf : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ f)
+    (hn : ∀ p, Crit (𝓡 2) f p → ∃ i, Nondeg (m := 2) f p i) :
+    Odd (Nat.card {p // Crit (𝓡 2) f p}) ↔ Odd (Smooth.chi ℚ M) := by
+  obtain ⟨_, total, balance⟩ := counts hf hn
+  dsimp only at total balance
+  rw [← Int.odd_natCast]
+  let passes := Nat.card {p // Nondeg (m := 2) f p 1}
+  constructor
+  · rintro ⟨k, hk⟩
+    exact ⟨k - passes, by unfold passes; omega⟩
+  · rintro ⟨k, hk⟩
+    exact ⟨k + passes, by unfold passes; omega⟩
+
+/-- Count all critical points, exclude the three even cases and exhibit the
+possibility on every closed smooth surface homeomorphic to the projective plane. -/
+theorem odd :
+    (∀ f : M → ℝ, ContMDiff (𝓡 2) 𝓘(ℝ) ∞ f →
+      (∀ p, Crit (𝓡 2) f p → ∃ i, Nondeg (m := 2) f p i) →
+      let n := Nat.card {p // Crit (𝓡 2) f p}
+      (Odd n ↔ Odd (Smooth.chi ℚ M)) ∧
+      (Odd n → IsEmpty (M ≃ₜ Surface (S 0)) ∧ IsEmpty (M ≃ₜ Surface (S 1)) ∧
+        IsEmpty (M ≃ₜ Surface (crosscaps 2))) ∧
+      ((M ≃ₜ Surface (crosscaps 1)) → Odd n)) ∧
+    ((M ≃ₜ Surface (crosscaps 1)) → ∃ g : M → ℝ, ContMDiff (𝓡 2) 𝓘(ℝ) ∞ g ∧
+      (∀ p, Crit (𝓡 2) g p → ∃ i, Nondeg (m := 2) g p i) ∧
+      {p | Crit (𝓡 2) g p}.Finite ∧ Odd (Nat.card {p // Crit (𝓡 2) g p})) := by
+  have one (e : M ≃ₜ Surface (crosscaps 1)) : Odd (Smooth.chi ℚ M) := by
+    rw [Smooth.nonorientable ℚ le_rfl e]
+    norm_num
+  constructor
+  · intro f hf hn n
+    refine ⟨parity hf hn, ?_, fun e => (parity hf hn).mpr (one e)⟩
+    intro ho
+    obtain ⟨k, hk⟩ := (parity hf hn).mp ho
+    refine ⟨⟨fun e => ?_⟩, ⟨fun e => ?_⟩, ⟨fun e => ?_⟩⟩
+    · rw [Smooth.orientable ℚ 0 e] at hk
+      omega
+    · rw [Smooth.orientable ℚ 1 e] at hk
+      omega
+    · rw [Smooth.nonorientable ℚ (by decide : 1 ≤ 2) e] at hk
+      omega
+  · intro e
+    obtain ⟨g, hg, fin, good⟩ := Morse.compact (𝓡 2) M
+    obtain ⟨k, hk⟩ := Extrema.indices hg good
+    have hn : ∀ p, Crit (𝓡 2) g p → ∃ i, Nondeg (m := 2) g p i :=
+      fun p hp => ⟨k p, hk p hp⟩
+    exact ⟨g, hg, hn, fin, (parity hg hn).mpr (one e)⟩
+
 end
 end Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Height
+

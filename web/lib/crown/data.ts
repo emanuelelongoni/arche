@@ -58,7 +58,7 @@ export function crownData(): CrownIn {
   const units = all.map((q): InquiryIn => ({
     ...home.get(q.name)!,
     id: q.name,
-    title: q.designed ? plainText(q.title) : null,
+    title: q.designed || q.chapters.length ? plainText(q.title) : null,
     question: plainText(q.question),
     size: q.members.length,
     height: Math.round(high.get(q.name)! * 10) / 10,

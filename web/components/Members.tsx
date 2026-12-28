@@ -78,10 +78,12 @@ export function Joined({ q }: { q: Inquiry }) {
     );
   /** One row for each reading at the other end. */
   const once = (some: Tie[], end: "start" | "end") => some.filter((l, i) => some.findIndex((x) => x[end] === l[end]) === i);
+  // Where the text itself stands on the page, what it takes for granted is data for recommendations and not for the reader.
+  const before = !q.chapters.length;
   return (
     <>
-      {part("What it takes from other inquiries", once(all.filter((l) => l.kind === "need" && l.to === q), "start"), "start")}
-      {part("What helps, and can wait", once(all.filter((l) => l.kind === "help" && l.to === q), "start"), "start")}
+      {before && part("What it takes from other inquiries", once(all.filter((l) => l.kind === "need" && l.to === q), "start"), "start")}
+      {before && part("What helps, and can wait", once(all.filter((l) => l.kind === "help" && l.to === q), "start"), "start")}
       {part("What other inquiries take from it", once(all.filter((l) => l.kind === "need" && l.from === q), "end"), "end")}
       {part("Where it leads", once(all.filter((l) => l.kind === "lead" && l.from === q), "end"), "end")}
     </>

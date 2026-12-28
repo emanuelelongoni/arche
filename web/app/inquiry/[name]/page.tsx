@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
 import { BuiltFrom, Joined, MemberLink } from "../../../components/Members";
 import { Answer } from "../../../components/study/Answer";
 import { assignments } from "../../../lib/assignments";
+import { written, type Written } from "../../../lib/written";
 import { inOrder, inquiry, inquiries, plan, type Member } from "../../../lib/inquiries";
 import { inline, md, plainText } from "../../../lib/render";
 import { signsIn } from "../../../lib/study/words";
+import "../inquiry.css";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -33,13 +36,35 @@ function Rows({ members, built }: { members: Member[]; built: boolean }) {
   );
 }
 
+/** The chapters of an inquiry that is written, each with its question. */
+function Chapters({ q }: { q: Written }) {
+  return (
+    <section className="inq inq--home" style={{ "--you": q.colour } as CSSProperties}>
+      <p className="inq__ask" dangerouslySetInnerHTML={{ __html: q.question }} />
+      <ol className="inq__chapters">
+        {q.chapters.map((c, i) => (
+          <li key={i}>
+            <Link href={`/inquiry/${q.name}/${i + 1}`} prefetch={false}>
+              <b dangerouslySetInnerHTML={{ __html: c.title }} />
+              <span dangerouslySetInnerHTML={{ __html: c.ask }} />
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export default async function InquiryPage({ params }: Props) {
   const q = inquiry((await params).name);
   if (!q) notFound();
   const tree = plan().trees.find((t) => t.id === q.tree)!;
   const order = q.designed ? inOrder(q) : q.members;
-  const spine = order.filter((m) => m.role === "spine");
-  const side = order.filter((m) => m.role !== "spine");
+  const text = written(q.name);
+  // Beside the chapters stand only the readings that one can open.
+  const shown = text ? order.filter((m) => m.dev) : order;
+  const spine = shown.filter((m) => m.role === "spine");
+  const side = shown.filter((m) => m.role !== "spine");
   const work = assignments(q.name);
   return (
     <>
@@ -52,10 +77,11 @@ export default async function InquiryPage({ params }: Props) {
         <header className="page__head" style={{ marginBottom: 36 }}>
           <span className="atom__kind">Inquiry</span>
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(q.title) }} />
-          <p className="draft">{q.designed ? "The plan and its texts are drafts, not yet accepted by the owner of the library." : "This is an outline and a draft: the questions and the statements under them, before anyone has thought the inquiry through."}</p>
+          <p className="draft">{text ? "A draft, not yet accepted by the owner of the library." : q.designed ? "The plan and its texts are drafts, not yet accepted by the owner of the library." : "This is an outline and a draft: the questions and the statements under them, before anyone has thought the inquiry through."}</p>
         </header>
-        {q.designed && <Html className="prose" html={md(q.question)} />}
-        {q.answer && (
+        {text ? <Chapters q={text} /> : q.designed && <Html className="prose" html={md(q.question)} />}
+        {/* Whoever goes through the chapters finds the answer there. */}
+        {!text && q.answer && (
           <section className="links">
             <h2>The answer it teaches</h2>
             <Html className="prose" html={md(q.answer)} />
@@ -63,14 +89,14 @@ export default async function InquiryPage({ params }: Props) {
         )}
         {spine.length > 0 && (
           <section className="links">
-            <h2>{q.designed ? "The spine" : "Its readings"}</h2>
-            <Rows members={spine} built={!q.designed} />
+            <h2>{text ? "Readings on it" : q.designed ? "The spine" : "Its readings"}</h2>
+            <Rows members={spine} built={!q.designed && !text} />
           </section>
         )}
         {side.length > 0 && (
           <section className="links">
-            <h2>Off the spine</h2>
-            <Rows members={side} built={!q.designed} />
+            <h2>{text ? "And to the side" : "Off the spine"}</h2>
+            <Rows members={side} built={!q.designed && !text} />
           </section>
         )}
         {work.length > 0 && (
@@ -101,7 +127,7 @@ export default async function InquiryPage({ params }: Props) {
             ))}
           </section>
         )}
-        {q.missing.length > 0 && (
+        {!text && q.missing.length > 0 && (
           <section className="links">
             <h2>What the library still lacks for it</h2>
             <ul className="rows">

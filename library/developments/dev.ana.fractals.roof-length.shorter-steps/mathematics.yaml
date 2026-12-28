@@ -4,64 +4,82 @@
   claim: Let s(u) be the distance from u to the nearest integer, T(x) the sum over n >= 0 of s(2^n x)/2^n, and H(q) the sum of |T((i+1)/4^q) - T(i/4^q)|
     over 0 <= i < 4^q. Then H(1), H(2), H(3), H(4) are 1, 3/2, 15/8, 35/16. Moreover H(17) < 5, and H(q) < 100 for all q <= 7000.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Walk.strides
+    scope: "With T the actual series using distance to the nearest integer and H the sum on the grid of 4^q equal steps, proves all four exact values and both strict bounds. Uses the exact binomial formula and the bound 3 H(q)^2 ≤ 4q, valid for every q."
 - id: m2
   place: '"What a halving does to a slope"'
   claim: Let 0 < r < 1, f(x) the sum over n >= 0 of r^n s(2^n x), and m >= 0. The family of the slopes 2^m (f((j+1)/2^m) - f(j/2^m)) for 0 <= j < 2^m is,
     up to the order, the family of the numbers e_0 + e_1 (2r) + ... + e_{m-1} (2r)^{m-1}, one for each choice of the signs e_i = 1 or -1. So the sum of
     |f((j+1)/2^m) - f(j/2^m)| over all j is the average of the absolute values of these numbers over all choices of signs.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Slopes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Slopes.slopes
+    scope: "For 0 < r < 1 and every m including zero, constructs a bijection from all strings of m signs to dyadic cells giving the actual chord slopes. Coin 0 means +1 and coin 1 means −1. Proves equality of total height change with the uniform average of absolute signed sums, with multiplicities."
 - id: m3
   place: The pause on squares and sizes
   claim: 'For each integer m >= 1 there is a random variable X with finitely many values such that E(X^2) = m^2 and E|X| = 1/m: it is m^3 and -m^3 with
     the probability 1/(2 m^4) each, and 0 otherwise.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Moments.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Moments.rare_outcomes
+    scope: "For every integer m ≥ 1 exhibits the three-point law, checks nonnegativity and total probability one, proves its distribution by testing against every real function and computes both stated moments. The zero outcome has mass zero when m = 1."
 - id: m4
   place: '"Tossing coins on a mountain", the fourth powers and "From squares and fourth powers to sizes"'
   claim: (i) For real c_0, ..., c_{m-1} let S be the sum of e_i c_i with independent signs, each 1 or -1 with probability 1/2, and A the sum of the c_i^2.
     Then E(S^2) = A and E(S^4) = sum of c_i^4 + 6 times the sum of c_i^2 c_j^2 over i < j, which is at most 3 A^2. (ii) If S is a real random variable with
     finitely many values, E(S^2) = A > 0 and E(S^4) <= 3 A^2, then E|S| >= sqrt(A/3).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Moments.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Moments.moments
+    scope: "For arbitrary real coefficients (the first m entries of c) proves both exact moments under the uniform law on all 2^m sign strings, with the mixed terms summed over i < j, and the bound by 3A². For every finite probability law, represented by its weights on a finite type, proves the lower bound on E|S| from the two moment hypotheses."
 - id: m5
   place: '"Tossing coins on a mountain", the bars'
   claim: For 16 independent signs, each 1 or -1 with probability 1/2, the average of the absolute value of their sum lies between 3.14 and 3.15.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Walk.sixteen
+    scope: "For all 2^16 equiprobable strings proves strict bounds 3.14 and 3.15 on the average absolute sum. Derives the exact central-binomial formula for every even number of signs from the uniform distribution."
 - id: m6
   place: '"A curve with a length has slopes"'
   claim: Let a < b and let h be a continuous real function on [a, b] whose graph has a finite length, that is, the lengths of the polygons with finitely
     many corners on the graph, taken in order, are bounded. Then there are continuous increasing functions v and w on [a, b] with h = v - w, and h has a
     finite derivative at almost every point of (a, b).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Length.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Length.finite_graph
+    scope: "Assumes continuity on [a,b] and a common bound for Euclidean lengths of strictly ordered finite polygons from a to b. Derives bounded variation, the stated continuous nondecreasing decomposition by cumulative variation, and differentiability almost everywhere on (a,b)."
 - id: m7
   place: '"Counting squares"'
   claim: Let f be as above. For n >= 0 and 0 <= j < 2^n let q(j) be the least number of intervals [k/2^n, (k+1)/2^n] with integers k that cover f([j/2^n,
     (j+1)/2^n]), and Q_n the sum of all q(j). If 1/2 < r < 1 and K = 1/(2r-1) + 1/(2(1-r)), then (4r)^n / 2 <= Q_n <= (K+2) (4r)^n. If r = 1/2, then 2^n
     <= Q_n <= (n+3) 2^n.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Squares.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Squares.squares
+    scope: "Defines the count by the minimum over finite sets of integer grid intervals. Proves that the minimum is attained for every column, the lower and upper estimates with the stated K for 1/2 < r < 1 and both bounds at r = 1/2. Includes n = 0."
 - id: m8
   place: Problem "The highest places of the ridge"
   claim: Let T be as in the first claim. Then T(x) <= 2/3 for all real x, and for 0 <= x <= 1 there is equality if and only if x is the sum over k >= 1
     of d_k / 4^k with all d_k in {1, 2}. This set is uncountable, its least element is 1/3 and its greatest 2/3.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Highest.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Highest.highest
+    scope: "Bounds T on the whole real line. For 0 ≤ x ≤ 1 proves both directions of the series characterization of equality, with d 0 the digit of weight 1/4. Proves injectivity of the coding, uncountability of the maximum set, and its least and greatest points 1/3 and 2/3."
 - id: m9
   place: The tool on roofs, "What a halving does to a slope"
   claim: Let 0 < r < 1 and let C_m be the sum of |f((j+1)/2^m) - f(j/2^m)| over 0 <= j < 2^m. Then C_m <= C_{m+1} for all m. If r < 1/2, then C_m <= 1/(1-2r)
     for all m. If r >= 1/2, then C_m >= sqrt(m/3), so C_m tends to infinity.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsRoofLengthShorterSteps1/Growth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Growth.growth
+    scope: "For all 0 < r < 1 proves C_m is nondecreasing. Gives the uniform geometric bound for r below 1/2, and the square-root bound at every m and divergence to infinity for r at or above 1/2."

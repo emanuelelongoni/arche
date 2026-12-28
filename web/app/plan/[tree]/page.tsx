@@ -57,7 +57,7 @@ export default async function TreePage({ params }: Props) {
             <ul className="rows">
               {s.inquiries.map((q) => (
                 <li key={q.id} id={q.id}>
-                  <Link href={`/inquiry/${q.id}`} className={q.designed ? "next" : undefined} prefetch={false} dangerouslySetInnerHTML={{ __html: inline(q.question) }} />
+                  <Link href={`/inquiry/${q.id}`} className={q.designed || q.chapters.length ? "next" : undefined} prefetch={false} dangerouslySetInnerHTML={{ __html: inline(q.question) }} />
                   {q.title && <span className="tag">{q.title}</span>}
                 </li>
               ))}

@@ -4,11 +4,11 @@ cluster: ana-fourier-pointwise
 status: draft
 title: Take the jump away, then the rest of the world
 gist: A multiple of the sawtooth removes the jump, and what is left splits into a gentle function and one that vanishes
-  near the point.
+  near the point, except perhaps at the point itself.
 body: |-
   *The idea*
 
-  Subtract a sawtooth function with the same jump. What remains does not jump at $c$. Near $c$ it changes gently, and there its partial sums converge uniformly, whatever it does elsewhere. So the partial sums of $f$ near $c$ are those of the sawtooth, up to an error that tends to $0$ uniformly.
+  Subtract a sawtooth function with the same jump. What remains has the same limit from both sides of $c$. Give it this limit as its value at $c$. Then it changes gently near $c$, and there its partial sums converge to it uniformly, whatever it does elsewhere. So on a small closed interval about $c$ the partial sums of $f$ are those of the sawtooth plus this continuous remainder, up to an error that tends to $0$ uniformly.
 
   *The argument*
 
@@ -33,7 +33,7 @@ body: |-
   for all these $x$, if $N$ is large. By [[ana.fourier-pointwise.gibbs]] the largest value of $S_Nw$ on $\mathbb R$ tends to $G$, and for large $N$ it is taken in $\bigl(0,\frac1{2N+1}\bigr]$, so in $[-\eta,\eta]$. As $S_Nw$ is odd, its least value on $[-\eta,\eta]$ is the negative of this number. So for large $N$ the largest value of $S_Nf$ on $[c-\eta,c+\eta]$ differs from $h_1(c)+JG=f(c+)+(G-\frac12)J$ by at most $\varepsilon$, and the least value from $h_1(c)-JG=f(c-)-(G-\frac12)J$.
 
   *Step 6.* Part (c) holds. On the set in question $S_Nh_1\to h_1$ and $S_Nh_2\to0=h_2$ uniformly. It remains to show that $S_Nw\to w$ uniformly for $\eta\le|y|\le\frac12$. Both functions are odd, so let $\eta\le y\le\frac12$. As $\int_0^{1/2}D_N=\frac12$, we have $S_Nw(y)=\frac12-y-\int_y^{1/2}D_N(t)\,dt$, and
-  $$\int_y^{1/2}\frac{\sin(2N+1)\pi t}{\sin\pi t}\,dt=\frac1{\sin\pi y}\int_y^\xi\sin\bigl((2N+1)\pi t\bigr)\,dt$$
+  $$\int_y^{1/2}\frac{\sin\bigl((2N+1)\pi t\bigr)}{\sin\pi t}\,dt=\frac1{\sin\pi y}\int_y^\xi\sin\bigl((2N+1)\pi t\bigr)\,dt$$
   for some $\xi\in[y,\frac12]$, by the second mean value theorem, since $\frac1{\sin\pi t}$ is positive and decreasing. So the absolute value is at most $\frac2{(2N+1)\pi\sin\pi\eta}$. This tends to $0$, and at $y=\frac12$ the function $w$ has the value $0=\frac12-y$. $\blacksquare$
 
   *Remarks*

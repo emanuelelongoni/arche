@@ -56,8 +56,8 @@ lemma above_limit : Tendsto (fun N : ℕ =>
   have hlog := one_lt_log (x := (N:ℝ)) (by exact_mod_cast hn)
   have hh : (1+1/5)*log 2 < 0.96 := by linarith [exponent_lt]
   gcongr with n hn'
-  intro h e
-  exact h (e.2.trans_lt (rpow_lt_rpow_of_exponent_lt hlog hh))
+  intro e
+  exact e.2.trans_lt (rpow_lt_rpow_of_exponent_lt hlog hh)
 
 open Classical in
 theorem certificate :
@@ -71,6 +71,6 @@ theorem certificate :
   have hp : (N:ℝ) ≠ 0 := by positivity
   have hc := card_filter_add_card_filter_not (s := Icc 1 N) (below N)
   rw [Nat.card_Icc, Nat.add_sub_cancel] at hc
-  rw [sub_eq_iff_eq_add, ← add_div, ← Nat.cast_add, add_comm, hc, div_self hp]
+  rw [sub_eq_iff_eq_add, ← add_div, ← Nat.cast_add, hc, div_self hp]
 
 end Arche.Lessons.Astra.ClaimsPrimesFirst1.Divisors

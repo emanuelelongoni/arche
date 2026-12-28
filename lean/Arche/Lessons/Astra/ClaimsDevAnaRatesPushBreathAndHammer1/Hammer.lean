@@ -72,7 +72,7 @@ def Kicks (c ω u : ℝ) (n : ℕ) (x v : ℕ → ℝ → ℝ) : Prop :=
 private def speed (q u : ℝ) (k : ℕ) := u*(1-q^(k+1))/(1-q)
 
 private lemma start {q : ℝ} (h : q < 1) (u : ℝ) : speed q u 0 = u := by
-  simp only [speed, pow_one]
+  simp only [speed, Nat.zero_add, pow_one]
   exact mul_div_cancel_right₀ _ (sub_ne_zero.mpr h.ne')
 
 private lemma nextSpeed {q : ℝ} (h : q < 1) (u : ℝ) (k : ℕ) :
@@ -83,12 +83,12 @@ private lemma nextSpeed {q : ℝ} (h : q < 1) (u : ℝ) (k : ℕ) :
   field_simp
   ring
 
-lemma after (hc : 0 < c) (hω : c < ω) {n : ℕ} {u : ℝ} {x v : ℕ → ℝ → ℝ}
+private lemma after (hc : 0 < c) (hω : c < ω) {n : ℕ} {u : ℝ} {x v : ℕ → ℝ → ℝ}
     (motion : Kicks c ω u n x v) (k : ℕ) (hk : k < n) :
     x k (k * period c ω) = 0 ∧ v k (k * period c ω) = speed (ratio c ω) u k := by
   obtain ⟨px,pv,steps⟩ := motion
   induction k with
-  | zero => simpa [start (ratio_lt hc hω),px,pv]
+  | zero => simp [start (ratio_lt hc hω),px,pv]
   | succ k ih =>
     obtain ⟨x₀,v₀⟩ := ih (by omega)
     obtain ⟨free,x₁,v₁⟩ := steps k hk
@@ -113,11 +113,43 @@ private lemma swing (hc : 0 < c) (hω : c < ω) (a V : ℝ) :
     unfold y; ring
   have dx : HasDerivAt x (v t) t := by
     convert (dy.mul (d.const_mul w).sin).div_const w using 1
-    simp only [Pi.mul_apply,v,x]
+    simp only [v,x]
     field_simp
     ring
   refine ⟨dx,?_⟩
   convert (dy.mul (d.const_mul w).cos).sub (dx.const_mul c) using 1
-  simp only [Pi.mul_apply,v,x]
+  simp only [v,x]
   field_simp
   linear_combination y t * sin (w*(t-a)) * sqw
+
+lemma possible (hc : 0 < c) (hω : c < ω) (u : ℝ) (n : ℕ) :
+    ∃ x v, Kicks c ω u n x v := by
+  choose x v sol using fun k : ℕ =>
+    swing hc hω (k * period c ω) (speed (ratio c ω) u k)
+  refine ⟨x,v,?_,?_,?_⟩
+  · simpa using (sol 0).2.1
+  · simpa [start (ratio_lt hc hω)] using (sol 0).2.2
+  intro k _
+  obtain ⟨ex,ev⟩ := oneTurn hc hω (sol k).1
+  refine ⟨(sol k).1,?_,?_⟩
+  · rw [(sol (k+1)).2.1,ex,(sol k).2.1,mul_zero]
+  · rw [(sol (k+1)).2.2,ev,(sol k).2.2,nextSpeed (ratio_lt hc hω)]
+
+theorem certificate (c ω : ℝ) (hc : 0 < c) (hω : c < ω) :
+    (∀ x v : ℝ → ℝ, (∀ t, HasDerivAt x (v t) t ∧ HasDerivAt v (-2*c*v t - ω^2*x t) t) →
+      ∀ t, x (t+period c ω) = ratio c ω*x t ∧ v (t+period c ω) = ratio c ω*v t) ∧
+    ∀ (u : ℝ) (n : ℕ), 1 ≤ n → (∃ x v, Kicks c ω u n x v) ∧
+      ∀ x v, Kicks c ω u n x v →
+        x (n-1) ((n-1 : ℕ)*period c ω) = 0 ∧
+        v (n-1) ((n-1 : ℕ)*period c ω) = u*(1-(ratio c ω)^n)/(1-ratio c ω) := by
+  constructor
+  · intro x v h t
+    exact oneTurn hc hω ⟨fun s _ => (h s).1.continuousAt.continuousWithinAt,
+      fun s _ => (h s).2.continuousAt.continuousWithinAt,fun s _ => h s⟩
+  intro u n hn
+  refine ⟨possible hc hω u n,?_⟩
+  intro x v motion
+  simpa only [speed,Nat.sub_add_cancel hn] using after hc hω motion (n-1) (by omega)
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Hammer

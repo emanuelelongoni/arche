@@ -24,10 +24,8 @@ theorem limit {p : ℝ} (hp : 0 < p) (t : ℝ) :
     rw [show -sin (p*t)*(1*t) / -(p+p) = t*sin (p*t)/(2*p) by ring] at h
     apply h.congr'
     filter_upwards with w
-    rw [slope_def_field]
-    dsimp
-    rw [div_div_eq_mul_div] 
-    ring
+    simp only [Pi.div_apply,slope_def_field,div_eq_mul_inv, mul_assoc]
+    rw [show p^2-w^2 = (w-p)*(-(p+w)) by ring, mul_inv]
 
 theorem phase {c p : ℝ} (hc : 0 < c) (hp : 0 < p) :
     let R := 1/(2*c*p)

@@ -68,4 +68,15 @@ theorem pull :
     fun ε he he' k => h ε he he' _ (i_four k)⟩
   simpa using rad_pow (n := 5) (by decide)
 
+/-- The order is chronological. This works for *any* choices of the two loops
+implementing the specified exchanges, even with different radii. -/
+theorem fourPieces (α β : Path (0 : ℂ) 0)
+    (hα : Acts α (Equiv.swap 0 (rad 5 : ℂ)))
+    (hβ : Acts β (Equiv.swap 0 (I * rad 5))) :
+    Acts (comm α β) (cyc 0 (I * rad 5) (rad 5 : ℂ)) := by
+  refine swap_comm rad_ne (mul_ne_zero Complex.I_ne_zero rad_ne) ?_ hα hβ
+  intro h
+  have E := mul_right_cancel₀ rad_ne ((one_mul (rad 5 : ℂ)).trans h)
+  simpa using congrArg Complex.re E
+
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Quintic

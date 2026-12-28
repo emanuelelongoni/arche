@@ -21,13 +21,14 @@ private lemma integral {s : ℂ} (hs : 1 < s.re) :
       Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg _)]
     exact Chebyshev.psi_le_const_mul_self (by positivity)) (fun _ => vonMangoldt_nonneg)
   have eq := LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs
-  have s0 : s ≠ 0 := by rintro rfl; simp at hs
-  rw [mul_comm s, ← div_div_eq_mul_div_rev, ← eq, h, mul_div_cancel_left₀ _ s0]
+  have s0 : s ≠ 0 := by rintro rfl; simp at hs; linarith
+  rw [mul_comm s, ← div_div, ← eq, h, mul_div_cancel_left₀ _ s0]
   nth_rw 1 [← Real.exp_zero] -- lower endpoint of second integral
   rw [← integral_comp_exp_Ioi]
   apply setIntegral_congr_fun measurableSet_Ioi
   intro u _
-  rw [Complex.cpow_def_of_ne_zero (by positivity), ← ofReal_log (Real.exp_pos u).le,
+  dsimp only
+  rw [Complex.cpow_def_of_ne_zero (show (Real.exp u : ℂ) ≠ 0 by exact_mod_cast (Real.exp_pos u).ne'), ← ofReal_log (Real.exp_pos u).le,
     Real.log_exp, real_smul, ofReal_exp, inter]
   simp only [mainTerm, Chebyshev.psi, ofReal_sum]
   rw [mul_left_comm, ← exp_add]
@@ -59,9 +60,9 @@ theorem transform {a : ℝ} {z : ℂ} (hz : 1-a < z.re) :
     ring_nf
   unfold Landau.laplace
   rw [eq, IntegrableOn, Measure.restrict_congr_set Ioi_ae_eq_Ici.symm,
-    integral_Ici_eq_integral_Ioi, integral_sub (absolutely hs) h, integral hs,
+    integral_sub (absolutely hs) h, integral hs,
     integral_exp_mul_complex_Ioi hn]
-  exact ⟨(absolutely hs).sub h, by simp⟩
+  exact ⟨(absolutely hs).sub h, by rw [ofReal_zero, mul_zero, exp_zero, neg_div_neg_eq]⟩
 
 end
 end Arche.Lessons.Astra.NtOscillation1.Mellin

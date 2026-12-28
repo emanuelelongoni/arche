@@ -151,7 +151,7 @@ private lemma residues' {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
     field_simp
   · rw [value, ite_eq_right h]
     have ht : ContinuousAt (fun z : ℂ => s / (s-z)) p :=
-      by have hn : s-p ≠ 0 := sub_ne_zero.mpr h.symm; fun_prop
+      by have hn : s-p ≠ 0 := sub_ne_zero.mpr (Ne.symm h); fun_prop
     exact ((residues one_pos p).mul (ht.tendsto.mono_left nhdsWithin_le_nhds)).congr
       fun z => by simp only [kernel,mul_assoc]
 
@@ -269,8 +269,8 @@ private lemma rectangle {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
   · intro p hp
     simp only [Finset.mem_insert, Finset.mem_union] at hp
     rcases hp with rfl | rfl | rfl | h | h
-    · obtain ⟨u,v⟩ := abs_le.mp (abs_re_le_norm s)
-      obtain ⟨w,t⟩ := abs_le.mp (abs_im_le_norm s)
+    · obtain ⟨u,v⟩ := abs_le.mp (abs_re_le_norm p)
+      obtain ⟨w,t⟩ := abs_le.mp (abs_im_le_norm p)
       refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
     · refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> simp <;> linarith
     · refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> simp <;> linarith
@@ -286,8 +286,9 @@ private lemma rectangle {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
     rintro z ⟨⟨z1, z2⟩, z3, z4⟩ hz
     simp only [Finset.mem_insert, Finset.mem_union, not_or] at hz
     obtain ⟨hne, h1, h0, hb, ht⟩ := hz
-    refine DifferentiableAt.mul (gDiff one_pos h0 h1 ?_) ((differentiableAt_const _).div
-      ((differentiableAt_const _).sub differentiableAt_id) (sub_ne_zero.mpr hne.symm))
+    have hv : DifferentiableAt ℂ (fun w : ℂ => s / (s-w)) z := by
+      have hn : s-z ≠ 0 := sub_ne_zero.mpr (Ne.symm hne); fun_prop
+    refine (gDiff one_pos h0 h1 ?_).mul hv
     intro h
     rcases zeros h1 h with ⟨n, hn⟩ | hn
     · refine ht (memTriv.mpr ⟨n, ?_, hn⟩)
@@ -296,9 +297,203 @@ private lemma rectangle {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
       have : n < m + 1 := by exact_mod_cast this
       omega
     · exact hb (memBox.mpr ⟨⟨h, hn⟩, abs_le.mpr ⟨z3, z4⟩⟩)
-#check @Finset.sum_union_inter
-#check Finset.sum_subtype_of_mem
-#check harmonic_succ
-#check log_le_harmonic_floor
-#check hasSum_telescoping_of_tendsto
-#check intervalIntegral.norm_integral_le_of_norm_le_const
+
+private lemma rectBound (s : ℂ) {m : ℕ} {T : ℝ} (hm : 10 ≤ (m:ℝ)) (hs : 2 * ‖s‖ ≤ m)
+    (ht : (m:ℝ) ≤ T) (ht' : T ≤ (m:ℝ)+1) {B : ℝ} (hB : 0 < B)
+    (hb : ∀ z : ℂ, |z.re| ≤ U m → |z.im| ≤ T → (|z.re| = U m ∨ |z.im| = T) →
+        ‖deriv ζ z / ζ z‖ ≤ B * Real.log m ^ 2) :
+    ‖Shared.rect (kernel s) (-(U m)) (U m) (-T) T‖ ≤
+      48 * B * ‖s‖ * (Real.log m ^ 2 / m) := by
+  let D := B * Real.log m ^ 2 / (m : ℝ) * (‖s‖ / ((m:ℝ)/2))
+  have hD : 0 ≤ D := by unfold D; positivity
+  have mp : 0 < (m:ℝ) := by linarith
+  have up : 0 < U m := by unfold U; positivity
+  have tp : 0 < T := by linarith
+  have edge (z : ℂ) (r : |z.re| ≤ U m) (i : |z.im| ≤ T) (e : |z.re| = U m ∨ |z.im| = T) :
+      ‖kernel s z‖ ≤ D := by
+    have zl : (m:ℝ) ≤ ‖z‖ := by
+      rcases e with h|h
+      · unfold U at h; linarith [abs_re_le_norm z]
+      · linarith [abs_im_le_norm z]
+    have sl : (m:ℝ)/2 ≤ ‖s-z‖ := by rw [norm_sub_rev]; linarith [norm_sub_norm_le z s]
+    simp only [kernel,g,Perron.f,ofReal_one,one_cpow,norm_mul,norm_neg,one_div,
+      norm_inv,norm_div]
+    rw [← div_eq_mul_inv,← norm_div]
+    unfold D
+    gcongr
+    exact hb z r i e
+  have seg {a : ℝ} (ha : 0 < a) (ha' : a ≤ 3*(m:ℝ)) (f : ℝ → ℂ)
+      (hf : ∀ x, |x| ≤ a → ‖f x‖ ≤ D) : ‖∫ x in (-a)..a, f x‖ ≤ D * (6*(m:ℝ)) := by
+    refine (intervalIntegral.norm_integral_le_of_norm_le_const (C := D) (fun x hx => hf x ?_)).trans ?_
+    · rw [uIoc_of_le (by linarith)] at hx
+      exact abs_le.mpr ⟨hx.1.le,hx.2⟩
+    rw [abs_of_pos (by linarith)]
+    gcongr; linarith
+  have h (y : ℝ) (hy : |y| = T) :
+      ‖∫ x in (-(U m))..(U m), kernel s (x + y * I)‖ ≤ D * (6*(m:ℝ)) := by
+    refine seg up (by unfold U; linarith) _ fun x hx => ?_
+    exact edge _ (by simpa using hx) (by simp [hy]) (.inr (by simp [hy]))
+  have v (x : ℝ) (hx : |x| = U m) :
+      ‖I * ∫ y in (-T)..T, kernel s (x + y * I)‖ ≤ D * (6*(m:ℝ)) := by
+    rw [norm_mul,norm_I,one_mul]
+    refine seg tp (by linarith) _ fun y hy => ?_
+    exact edge _ (by simp [hx]) (by simpa using hy) (.inl (by simp [hx]))
+  unfold Shared.rect
+  refine (norm_sub_le _ _).trans ((add_le_add ((norm_add_le _ _).trans
+    (add_le_add ((norm_sub_le _ _).trans (add_le_add (h (-T) (by simp [tp.le]))
+    (h T (abs_of_pos tp)))) (v _ (abs_of_pos up)))) (v (-(U m)) (by simp [up.le]))).trans ?_)
+  unfold D
+  exact le_of_eq (by field_simp; ring)
+
+
+private lemma boxLim (s : ℂ) : Tendsto (fun T => ∑ z ∈ box T, term s z) atTop
+    (𝓝 (∑' z : strip, term s z)) := by
+  classical
+  have ht : Tendsto (fun T => (box T).subtype (· ∈ strip)) atTop atTop := by
+    apply tendsto_atTop_finset_of_monotone
+    · intro x y h z hz
+      obtain ⟨a,b⟩ := memBox.mp (Finset.mem_subtype.mp hz)
+      exact Finset.mem_subtype.mpr (memBox.mpr ⟨a,b.trans h⟩)
+    · intro z
+      exact ⟨|z.val.im|, Finset.mem_subtype.mpr (memBox.mpr ⟨z.property,le_rfl⟩)⟩
+  exact ((mainSummable s).hasSum.comp ht).congr fun T =>
+    Finset.sum_subtype_of_mem (term s) (p := (· ∈ strip)) (fun z hz => (memBox.mp hz).1)
+
+theorem formula {s : ℂ} (h1 : s ≠ 1) (hz : ζ s ≠ 0) :
+    deriv ζ s / ζ s = Real.log (2*π) - s/(s-1) + (∑' z : strip, term s z) -
+      ∑' k, evenTerm s k := by
+  by_cases h0 : s = 0
+  · subst s
+    simp [term,evenTerm,Continuation.logValue]
+  obtain ⟨B,hB,good⟩ := bounds
+  choose! T ht hk hb using good
+  have hn : ∀ᶠ n : ℕ in atTop, 10 ≤ (n:ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop 10)
+  have hs : ∀ᶠ n : ℕ in atTop, 2 * ‖s‖ ≤ (n:ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop _)
+  have hT : Tendsto T atTop atTop :=
+    tendsto_atTop_mono' _ (hn.mono fun n h => (ht n h).1) tendsto_natCast_atTop_atTop
+  have hlog : Tendsto (fun n : ℕ => Real.log n ^ 2 / n) atTop (𝓝 0) := by
+    simpa [Function.comp_def] using
+      (Real.tendsto_pow_log_div_mul_add_atTop 1 0 2 one_ne_zero).comp
+        (tendsto_natCast_atTop_atTop (R := ℝ))
+  have vanish : Tendsto (fun m => Shared.rect (kernel s) (-(U m)) (U m) (-T m) (T m))
+      atTop (𝓝 0) := by
+    refine squeeze_zero_norm' (a := fun n : ℕ => 48 * B * ‖s‖ * (Real.log n ^ 2 / n)) ?_ ?_
+    · filter_upwards [hn,hs] with n h h'
+      exact rectBound s h h' (ht n h).1 (ht n h).2 hB (hb n h)
+    · simpa using hlog.const_mul (48 * B * ‖s‖)
+  have calcLim := ((tendsto_const_nhds (x := deriv ζ s / ζ s + s/(s-1) -
+    (Real.log (2*π) : ℂ))).sub ((boxLim s).comp hT)).add
+      ((evenSummable s).hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1))
+  have hZ := tendsto_nhds_unique ((calcLim.const_mul (2 * π * I)).congr' (f₂ :=
+      fun m => Shared.rect (kernel s) (-(U m)) (U m) (-T m) (T m)) (by
+        filter_upwards [hn,hs] with n h h'
+        exact (rectangle h0 h1 hz h h' (ht n h).1 (hk n h)).symm)) vanish
+  have nz : 2 * (π : ℂ) * I ≠ 0 := mul_ne_zero (by exact_mod_cast (by positivity : (2:ℝ)*π ≠ 0)) I_ne_zero
+  have he := (mul_eq_zero.mp hZ).resolve_left nz
+  linear_combination he
+
+
+private def diff (y : ℝ) (k : ℕ) := 1 / ((k:ℝ)+1) - 1 / ((k:ℝ)+1+y)
+
+private lemma asReal {y : ℝ} (hy : 0 ≤ y) (k : ℕ) :
+    evenTerm (↑(2*y)) k = ↑(diff y k / 2) := by
+  have hp : (k:ℂ) + 1 ≠ 0 := by exact_mod_cast k.succ_ne_zero
+  have hq : (k:ℂ) + 1 + (y:ℂ) ≠ 0 := by
+    exact_mod_cast (by positivity : (k:ℝ)+1+y ≠ 0)
+  unfold evenTerm diff
+  push_cast
+  rw [← mul_add]
+  field_simp
+  ring
+
+private lemma diffSum {y : ℝ} (hy : 0 ≤ y) : Summable (diff y) := by
+  rw [← Complex.summable_ofReal]
+  refine ((evenSummable (↑(2*y))).mul_right 2).congr fun k => ?_
+  rw [asReal hy]; push_cast; ring
+
+private lemma natural (n : ℕ) : HasSum (diff n) (harmonic n : ℝ) := by
+  induction n with
+  | zero => simp [show diff 0 = fun _ => 0 by funext; simp [diff]]
+  | succ n ih =>
+    let f (k : ℕ) : ℝ := 1 / ((k:ℝ)+1+n)
+    have hf : Tendsto f atTop (𝓝 0) := by
+      simp only [f,one_div]
+      exact tendsto_inv_atTop_zero.comp
+        (tendsto_atTop_add_const_right _ (n:ℝ) (tendsto_atTop_add_const_right _ 1
+          tendsto_natCast_atTop_atTop))
+    rw [(diffSum (Nat.cast_nonneg _)).hasSum_iff_tendsto_nat]
+    have L := (ih.tendsto_sum_nat.add (tendsto_const_nhds (x := f 0))).sub hf
+    rw [harmonic_succ]
+    push_cast
+    have hf0 : f 0 = ((n:ℝ)+1)⁻¹ := by simp [f,add_comm]
+    rw [hf0,sub_zero] at L
+    refine L.congr fun m => ?_
+    rw [← hf0,add_sub_assoc,← Finset.sum_range_sub' f m,← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp only [diff,f,Nat.cast_add,Nat.cast_one]
+    ring
+
+
+private lemma approx (x : ℝ) (hx : 2 ≤ x) :
+    ‖(∑' k, evenTerm (x:ℂ) k) - (Real.log x : ℂ)/2‖ ≤ 1 := by
+  let y := x/2
+  have hy : 1 ≤ y := by unfold y; linarith
+  have yp : 0 ≤ y := by linarith
+  have mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
+      (∑' k, diff a k) ≤ ∑' k, diff b k := by
+    apply (diffSum ha).tsum_le_tsum _ (diffSum (ha.trans hab))
+    intro k
+    unfold diff
+    gcongr
+  have hl : Real.log y ≤ ∑' k, diff y k := by
+    refine (log_le_harmonic_floor y yp).trans ?_
+    rw [← (natural ⌊y⌋₊).tsum_eq]
+    exact mono (Nat.cast_nonneg _) (Nat.floor_le yp)
+  have hu : (∑' k, diff y k) ≤ 1 + Real.log x := by
+    apply (mono yp (Nat.lt_floor_add_one y).le).trans
+    rw [← Nat.cast_succ,(natural (⌊y⌋₊+1)).tsum_eq]
+    refine (harmonic_le_one_add_log _).trans ?_
+    rw [Nat.cast_succ]
+    gcongr
+    unfold y at *
+    linarith [Nat.floor_le yp]
+  have he : (∑' k, evenTerm (x:ℂ) k) = ↑((∑' k, diff y k)/2) := by
+    rw [← tsum_div_const,ofReal_tsum]
+    refine tsum_congr fun k => ?_
+    have := asReal yp k
+    rwa [show 2*y=x by unfold y; ring] at this
+  rw [he,← ofReal_ofNat (n := 2),← ofReal_div,← ofReal_sub,norm_real,Real.norm_eq_abs]
+  unfold y at hl
+  rw [Real.log_div (by linarith) (by norm_num)] at hl
+  exact abs_le.mpr ⟨by linarith [Real.log_two_lt_d9],by linarith⟩
+
+theorem growth : ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
+    ‖(∑' z : strip, term (x:ℂ) z) - (Real.log x : ℂ)/2‖ ≤ C := by
+  let A := ∑' n : ℕ, ArithmeticFunction.vonMangoldt n / (n : ℝ) ^ 2
+  refine ⟨A + ‖(Real.log (2*π) : ℂ)‖ + 2 + 1, fun x hx => ?_⟩
+  have hp : 1 < (x:ℂ).re := by simp; linarith
+  have h1 : (x:ℂ) ≠ 1 := by exact_mod_cast (ne_of_gt (show 1 < x by linarith))
+  have hf := formula h1 (riemannZeta_ne_zero_of_one_lt_re hp)
+  have hr : ‖(x:ℂ)/(x-1)‖ ≤ 2 := by
+    rw [norm_div,← ofReal_one,← ofReal_sub,norm_real,norm_real,Real.norm_eq_abs,
+      Real.norm_eq_abs,abs_of_pos (by linarith),abs_of_pos (by linarith)]
+    exact (div_le_iff₀ (by linarith)).mpr (by linarith)
+  have e : (∑' z : strip, term (x:ℂ) z) - (Real.log x : ℂ)/2 =
+      deriv ζ x / ζ x - Real.log (2*π) + (x:ℂ)/(x-1) +
+      ((∑' k, evenTerm (x:ℂ) k) - (Real.log x : ℂ)/2) := by rw [hf]; ring
+  rw [e]
+  exact (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans
+    (add_le_add ((norm_sub_le _ _).trans (add_le_add (rightBound (by simpa using hx)) le_rfl)) hr))
+      (approx x hx))
+
+theorem certificate : Summable (fun z : strip => (ord z : ℝ) / ‖z.val‖^2) ∧
+    (∀ s : ℂ, s ≠ 1 → ζ s ≠ 0 →
+      Summable (fun z : strip => term s z) ∧ Summable (evenTerm s) ∧
+      deriv ζ s / ζ s = Real.log (2*π) - s/(s-1) + (∑' z : strip, term s z) -
+        ∑' k, evenTerm s k) ∧
+    ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x → ‖(∑' z : strip, term (x:ℂ) z) - (Real.log x : ℂ)/2‖ ≤ C :=
+  ⟨reciprocal,fun s h1 hz => ⟨mainSummable s,evenSummable s,formula h1 hz⟩,growth⟩
+
+end Arche.Lessons.Astra.NtOscillation1.Zeros

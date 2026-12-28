@@ -39,7 +39,7 @@ The real functions have the first half, since the degrees of the factors become 
 :::pause
 Is there a ring in which the first half fails? Try "polynomials" with real coefficients in which the exponents may be any rational numbers $\ge 0$, for example $X^{1/2} + 3X^{5/3}$. Begin to split $X$.
 +++
-$X = X^{1/2} \cdot X^{1/2}$, and $X^{1/2} = X^{1/4} \cdot X^{1/4}$, and so on. Exponents add up in products, so no $X^q$ with $q > 0$ is a unit. And each can be split again. This never stops. One can show that $X$ has no other factors than constants times $X^q$. So $X$ is not a product of irreducible elements at all.
+$X = X^{1/2} \cdot X^{1/2}$, and $X^{1/2} = X^{1/4} \cdot X^{1/4}$, and so on. Exponents add up in products, so no $X^q$ with $q > 0$ is a unit. And each can be split again. This never stops. There is no other way to split $X$. For in a product the greatest exponents of the two factors add up, and so do the least ones. In $X$ the greatest exponent is also the least, so this is so in each factor, and the factor is a constant times some $X^q$. So $X$ is not a product of irreducible elements at all.
 :::
 
 :::atom ring.content.unique | Unique factorisation

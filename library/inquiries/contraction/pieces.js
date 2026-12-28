@@ -117,7 +117,7 @@ export const pieces = {
     let r = 2.8, all = false;
     const svg = picture(box, "0 0 640 300", "The first eighty places of the walk");
     const says = line();
-    const cv = el('<canvas width="1280" height="600" hidden aria-label="The places visited in the long run, for each r"></canvas>');
+    const cv = el('<canvas width="1280" height="600" hidden aria-label="The places visited in the long run, for 1280 values of r"></canvas>');
     const key = el(`<p class="quiet" hidden>${inline("A sample: $1280$ values of $r$, from left to right. For each one the walk begins at $0.3$, and the places from step $401$ to step $560$ are drawn, one above the other.")}</p>`);
     const settle = () => {
       let x = 0.2;
@@ -146,7 +146,7 @@ export const pieces = {
       c.clearRect(0, 0, 1280, 600);
       c.fillStyle = "#0f1720";
       for (let i = 0; i < 1280; i++) {
-        const q = 2.6 + (1.4 * i) / 1280;
+        const q = 2.6 + (1.4 * i) / 1279;
         let x = 0.3;
         for (let k = 0; k < 400; k++) x = q * x * (1 - x);
         c.globalAlpha = 0.35;
@@ -154,9 +154,9 @@ export const pieces = {
       }
       c.globalAlpha = 1;
       c.fillStyle = "#c8321c";
-      if (r >= 2.6) c.fillRect(((r - 2.6) / 1.4) * 1280 - 1.5, 0, 3, 600);
+      if (r >= 2.6) c.fillRect(((r - 2.6) / 1.4) * 1279 - 1, 0, 3, 600);
     };
-    const row = buttons([["Show all r from 2.6 to 4 at once", () => ((all = !all), (cv.hidden = key.hidden = !all), row.firstChild.setAttribute("aria-pressed", all), draw())]]);
+    const row = buttons([["Show a sample from 2.6 to 4", () => ((all = !all), (cv.hidden = key.hidden = !all), row.firstChild.setAttribute("aria-pressed", all), draw())]]);
     box.append(el(`<figcaption>${inline("The first eighty places of the walk with $r\\,x(1-x)$, from $x = 0.2$. Every place is rounded to about sixteen digits. For some $r$ this changes the later places completely.")}</figcaption>`), slider("$r$", 1, 4, 0.005, r, (v) => ((r = v), draw())), says, row, cv, key);
     draw();
   },
@@ -330,7 +330,7 @@ export const pieces = {
       into((e.clientX - q.left) / q.width, (e.clientY - q.top) / q.height);
     });
     const side = el("<div></div>");
-    side.append(says, buttons([["Enlarge the middle", () => into(0.5, 0.5)], ["Back to the whole", () => ((view = first), draw())]]), el('<p class="quiet">The paler a point, the longer its walk. Black: not arrived after 60 steps, or no step possible.</p>'));
+    side.append(says, buttons([["Enlarge the middle", () => into(0.5, 0.5)], ["Back to the whole", () => ((view = first), draw())]]), el('<p class="quiet">The paler a point, the longer its walk. A walk has arrived when its calculated place is less than 0.001 away from a zero. Black: not arrived within 60 steps, or no step possible.</p>'));
     box.append(cv, side);
     draw();
   },

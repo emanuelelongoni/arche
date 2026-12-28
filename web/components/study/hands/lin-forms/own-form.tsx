@@ -101,7 +101,7 @@ export default function OwnForm({ show = "begin" }: { show?: "begin" | "signs" }
                   plus === 2
                     ? "Pull *e* wherever you like. *q* is positive on the whole plane, except in 0, so there is never a minus."
                     : plus === 1 && minus
-                      ? "Pull *e* wherever you like: the coefficients change, and the signs do not. *q* is positive on some lines, but not on the whole plane."
+                      ? "Pull *e* wherever you like: the coefficients change, but there is always one plus and one minus. *q* is positive on some lines, but not on the whole plane."
                       : plus
                         ? "Pull *e* wherever you like. *q* is positive on some lines, and never negative. The other coefficient is 0."
                         : `*q* is positive on no line. So no way leads to a plus${minus === 1 ? ", and the other coefficient is 0" : ""}.`,

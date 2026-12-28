@@ -115,7 +115,7 @@ private lemma small (p : X) (hp : p ∈ square) (δ : ℝ) (hd : 0 < δ) :
       √(∫ x in square, ‖gradient v x‖^2) < δ ∧ v p = 1 := by
   have op : IsOpen square := by
     unfold square
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact isOpen_iInter_of_finite fun j => isOpen_Ioo.preimage (by fun_prop)
   obtain ⟨r, hr, hsub⟩ := nhds_basis_closedBall.mem_iff.mp (op.mem_nhds hp)
   obtain ⟨C, hC⟩ := stack p hr
@@ -135,9 +135,10 @@ private lemma small (p : X) (hp : p ∈ square) (δ : ℝ) (hd : 0 < δ) :
   rw [localEnergy (sv.trans hsub)]
   apply (Real.sqrt_lt (integral_nonneg (fun _ => sq_nonneg _)) hd.le).mpr
   have e (x : X) : ‖fderiv ℝ v x‖^2 = ((n:ℝ)⁻¹)^2 * ‖fderiv ℝ u x‖^2 := by
-    rw [v, fderiv_const_mul (hu.differentiable (by simp) x), norm_smul, Real.norm_eq_abs,
+    unfold v
+    rw [fderiv_const_mul (hu.differentiable (by simp) x), norm_smul, Real.norm_eq_abs,
       abs_of_pos (by positivity), mul_pow]
-  unfold energy at en ⊢
+  unfold energy at en
   simp_rw [e]
   rw [integral_const_mul, en]
   have hc := (div_lt_iff₀ (by positivity : 0 < δ^2)).mp hlt

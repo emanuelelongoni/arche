@@ -7,7 +7,8 @@
     difference is multiplied by $1 - 1000h$. If $h > \frac{2}{1000}$, this is less than $-1$, and every small error starts a growing zigzag.
 - part: "Can a cleverer method help?"
   ask: >-
-    Why can no method that uses only earlier answers be safe for every step size?
+    In an explicit Runge–Kutta method each place where one asks, and also the new value, is the old value plus $h$ times a fixed combination of
+    the earlier answers. Why can no such method of order at least $1$ be safe for every step size?
   say: >-
     For $y' = \lambda y$ its step multiplies by a polynomial in $h\lambda$, and a method of order at least $1$ has one that is not constant.
     So it is unbounded for $h\lambda \to -\infty$. If $|\lambda|h$ is too large, the calculated values grow while the solution dies out.
@@ -15,7 +16,7 @@
   ask: >-
     What does the implicit method keep from the law, and what follows for its error?
   say: >-
-    If two solutions never move apart, two calculations do not either, however large the step is. So old errors do not grow, and the errors
+    If two solutions never move apart, two calculations in implicit steps do not either, however large the step is, as long as the equations have solutions. So old errors do not grow, and the errors
     of the single steps only add up: at most $\frac{tM}{2}h$, if $\|y''\| \le M$. The price is an equation to solve in each step.
 - part: "Halfway"
   ask: >-

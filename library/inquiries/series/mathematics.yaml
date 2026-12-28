@@ -1,0 +1,111 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: least-bound-order
+  place: 'Chapter "The order counts"'
+  claim: 'Let $a_i > 0$ for $i \in \mathbb N$ and let no finite sum of the $a_i$ exceed $B$. The least upper bound of the finite partial sums is the limit of $a_{\sigma(1)} + \dots + a_{\sigma(n)}$ for each bijection $\sigma$ of $\mathbb N$.'
+  lean:
+    status: open
+- id: halves
+  place: 'Try halves'
+  claim: 'Each $x \in [0, 1]$ is a sum of a finite or infinite set of the numbers $\frac1{2^n}$, $n \ge 1$. There are exactly two such sets if $x$ is a sum of a finite set of them that is not empty, and exactly one otherwise.'
+  lean:
+    status: open
+- id: no-hole
+  place: 'The law "No hole"'
+  claim: 'Let $a_1 \ge a_2 \ge \dots$ be positive real numbers with limit $0$. Each real $x \ge 0$ that does not exceed $\sum a_n \in (0, \infty]$ is the sum of some subfamily, if and only if $a_n \le \sum_{k > n} a_k$ for all $n$.'
+  lean:
+    status: open
+- id: harmonic-slow
+  place: 'Try longwait'
+  claim: 'The sum of any $2^{99}$ different numbers $\frac1n$, $n \ge 1$, is less than $100$.'
+  lean:
+    status: open
+- id: greedy-ends
+  place: 'Try egypt'
+  claim: 'Let $0 < \frac pq < 1$ with positive integers $p, q$. If one subtracts again and again the largest $\frac1n$ that does not exceed what is left, one reaches $0$ after at most $p$ steps, and the numbers $n$ are different.'
+  lean:
+    status: open
+- id: squares
+  place: 'Try squares'
+  claim: 'The sums of subfamilies of $\frac1{n^2}$, $n \ge 1$, are exactly the real numbers in $[0, \frac{\pi^2}6 - 1] \cup [1, \frac{\pi^2}6]$.'
+  lean:
+    status: open
+- id: dust
+  place: 'Try dust'
+  claim: 'Let $a_n > 0$ with finite sum and $a_n > \sum_{k > n} a_k$ for all $n$. Then different subsets of $\mathbb N$ give different sums $\sum_{n \in A} a_n$, and between two different such sums there is a number that is no such sum. For $a_n = 3^{-n}$ the set of these sums has measure $0$.'
+  lean:
+    status: open
+- id: two-dusts
+  place: 'Try pairs'
+  claim: 'Each $x \in [0, 1]$ is $y + z$, where $y$ and $z$ are sums of subfamilies of $3^{-n}$, $n \ge 1$.'
+  lean:
+    status: open
+- id: both
+  place: 'The law "A purse that is both"'
+  claim: 'Let $E$ be the set of the sums of all subfamilies of $\frac34, \frac24, \frac3{16}, \frac2{16}, \dots, \frac3{4^k}, \frac2{4^k}, \dots$ Then $[\frac23, 1] \subseteq E$, and for each $k \ge 0$ no number strictly between $\frac5{12 \cdot 4^k}$ and $\frac1{2 \cdot 4^k}$ is in $E$.'
+  lean:
+    status: open
+- id: any-sign
+  place: 'Try anysign'
+  claim: 'Let $a_n > 0$ tend to $0$ with $\sum a_n = \infty$, and let $x$ be real. There are signs $\varepsilon_n \in \{1, -1\}$ such that $\sum \varepsilon_n a_n$ converges to $x$.'
+  lean:
+    status: open
+- id: mean-square
+  place: 'Try meansquare'
+  claim: 'For real $a_1, \dots, a_n$ the mean of $(\varepsilon_1a_1 + \dots + \varepsilon_na_n)^2$ over all $\varepsilon \in \{1, -1\}^n$ is $a_1^2 + \dots + a_n^2$.'
+  lean:
+    status: open
+- id: uniform
+  place: 'Try uniform'
+  claim: 'Let $\varepsilon_1, \varepsilon_2, \dots$ be independent with the values $1$ and $-1$, each with probability $\frac12$. For $-1 \le u < v \le 1$ the probability that $\sum \frac{\varepsilon_n}{2^n}$ lies between $u$ and $v$ is $\frac{v - u}2$.'
+  lean:
+    status: open
+- id: golden
+  place: 'Try ratio, try golden'
+  claim: 'For $0 < q < 1$ each number from $0$ to $\frac q{1-q}$ is the sum of a subfamily of $q, q^2, q^3, \dots$ if and only if $q \ge \frac12$. For $q = \frac{\sqrt5 - 1}2$ and $n \ge 1$ the subsets of $\{q, \dots, q^n\}$ have at most $7q^{-n}$ different sums.'
+  lean:
+    status: open
+- id: rhythm
+  place: 'Try pattern'
+  claim: 'Let $p, q \ge 1$. If in the series $1 - \frac12 + \frac13 - \cdots$ one takes in turn the next $p$ positive terms and the next $q$ negative terms, the new series converges to $\log 2 + \frac12\log\frac pq$.'
+  lean:
+    status: open
+- id: on-a-line
+  place: 'Try onaline'
+  claim: 'Finitely many real numbers in $[-1, 1]$ with the sum $0$ can be ordered so that all partial sums lie in $[-1, 1]$.'
+  lean:
+    status: open
+- id: turning
+  place: 'Try turning'
+  claim: 'Let $\theta$ be real and no integer multiple of $2\pi$. Then $\sum_{n \ge 1} \frac1n(\cos n\theta, \sin n\theta)$ converges in the plane.'
+  lean:
+    status: open
+- id: three-examples
+  place: 'Try planes'
+  claim: 'The set of the sums of the convergent rearrangements is the line $\{(t, t)\}$ for $\sum (-1)^{n+1}(\frac1n, \frac1n)$, one point for $\sum (-1)^{n+1}(\frac1{n^2}, \frac1{2^n})$, and the whole plane for the series with the terms $(\frac{(-1)^{n+1}}n, 0), (0, \frac{(-1)^{n+1}}n)$, $n = 1, 2, \dots$, taken in turn.'
+  lean:
+    status: open
+- id: right-angles
+  place: 'Try perpendicular'
+  claim: 'Let $e_n$ be the standard unit vectors of $\ell^2$ and $a_n > 0$. The family $(a_ne_n)$ has a sum without order in $\ell^2$ if and only if $\sum a_n^2 < \infty$.'
+  lean:
+    status: open
+- id: heirs
+  place: 'Try heirs'
+  claim: 'The set $\{\frac1{2^n} : n \ge 1\}$ is not the disjoint union of three sets with equal sums. The family in which each $\frac1{2^n}$ occurs twice can be divided into three families with the sum $\frac23$ each.'
+  lean:
+    status: open
+- id: factorials
+  place: 'Try factorial'
+  claim: 'If $A$ is an infinite set of positive integers, then $\sum_{n \in A} \frac1{n!}$ is irrational.'
+  lean:
+    status: open
+- id: each-part
+  place: 'Try everypart'
+  claim: 'Let $a_n$ be real numbers such that $\sum_k a_{n_k}$ converges for all $n_1 < n_2 < \cdots$ Then $\sum |a_n| < \infty$.'
+  lean:
+    status: open
+- id: everywhere
+  place: 'Try everywhere'
+  claim: 'There is a bijection $\sigma$ of the positive integers such that each real number is a limit point of the partial sums of $\sum \frac{(-1)^{\sigma(n) + 1}}{\sigma(n)}$.'
+  lean:
+    status: open

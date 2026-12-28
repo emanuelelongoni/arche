@@ -72,7 +72,6 @@ theorem bestMultiple (hb : 0 < ∑ i, b i ^ 2) :
   · rw [← pairs]
     change A - C^2/B = (1/B)*(A*B-C^2)
     field_simp
-    ring
 
 theorem sizeOne (ha : (∑ i, a i ^ 2) = 1) (hb : (∑ i, b i ^ 2) = 1) :
     let C := ∑ i, a i * b i
@@ -90,3 +89,52 @@ theorem sizeOne (ha : (∑ i, a i ^ 2) = 1) (hb : (∑ i, b i ^ 2) = 1) :
     rw [expand, ha, hb]
     change 1 - 2*C*C + C^2*1 = 0
     nlinarith [sq_abs C]
+
+private theorem positive (ha : a ≠ 0) : 0 < ∑ i, a i ^ 2 := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp ha
+  exact sum_pos' (fun _ _ => sq_nonneg _) ⟨i, mem_univ _, sq_pos_of_ne_zero hi⟩
+
+theorem quotient (ha : a ≠ 0) (hb : b ≠ 0) :
+    let A := ∑ i, a i ^ 2
+    let B := ∑ i, b i ^ 2
+    let C := ∑ i, a i * b i
+    let q := C / (Real.sqrt A * Real.sqrt B)
+    (-1) ≤ q ∧ q ≤ 1 ∧ (q = 1 ↔ ∃ t : ℝ, 0 < t ∧ a = t • b) := by
+  intro A B C q
+  have hA : 0 < A := positive a ha
+  have hB : 0 < B := positive b hb
+  let d := Real.sqrt A * Real.sqrt B
+  have hd : 0 < d := by unfold d; positivity
+  have hd2 : d^2 = A * B := by unfold d; rw [mul_pow, Real.sq_sqrt hA.le, Real.sq_sqrt hB.le]
+  have hcs : C^2 ≤ A * B := by
+    apply sub_nonneg.mp
+    rw [show A * B - C^2 = _ from pairs a b]
+    exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _
+  have bound : |C| ≤ d := by nlinarith [sq_abs C]
+  change -1 ≤ C/d ∧ C/d ≤ 1 ∧ (C/d = 1 ↔ _)
+  refine ⟨(le_div_iff₀ hd).mpr ?_, (div_le_iff₀ hd).mpr ?_, ?_⟩
+  · simpa using (abs_le.mp bound).1
+  · simpa using (abs_le.mp bound).2
+  rw [div_eq_one_iff_eq hd.ne']
+  constructor
+  · intro he
+    refine ⟨C/B, div_pos (he.symm ▸ hd) hB, eq_of_error_zero a b _ ?_⟩
+    rw [expand]
+    change A - 2*(C/B)*C + (C/B)^2*B = 0
+    rw [he]
+    field_simp
+    nlinarith
+  · rintro ⟨t, ht, he⟩
+    have hc : C = t*B := by
+      unfold C B
+      rw [he, mul_sum]
+      exact sum_congr rfl fun i _ => by simp [sq, mul_assoc]
+    have hsq : A = t^2*B := by
+      unfold A B
+      rw [he, mul_sum]
+      exact sum_congr rfl fun i _ => by simp [mul_pow]
+    rw [hc]
+    have eq : d^2 = (t*B)^2 := by rw [hd2, hsq]; ring
+    nlinarith [mul_pos ht hB]
+
+end Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Lists

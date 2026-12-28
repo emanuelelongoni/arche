@@ -60,14 +60,17 @@ def indefinite (a b : ℝ × ℝ) := a.1*b.1 - a.2*b.2
 theorem bench :
     ((∀ x y, exceptional x y = exceptional y x) ∧ (∀ x, 0 ≤ exceptional x x) ∧
       ¬ IsBilinearMap ℝ exceptional ∧
+      exceptional (1-2) (1-2) ≠ exceptional 1 1 - exceptional 1 2 - exceptional 2 1 + exceptional 2 2 ∧
       exceptional 1 1 * exceptional 2 2 < exceptional 1 2 ^ 2) ∧
     (IsBilinearMap ℝ twisted ∧ (∀ a, 0 ≤ twisted a a) ∧
       twisted (1,0) (0,1) ≠ twisted (0,1) (1,0) ∧
+      twisted (1,-1) (1,-1) ≠ twisted (1,0) (1,0) - 2*twisted (1,0) (0,1) + twisted (0,1) (0,1) ∧
       twisted (1,0) (1,0) * twisted (0,1) (0,1) < twisted (1,0) (0,1) ^ 2) ∧
     (IsBilinearMap ℝ indefinite ∧ (∀ a b, indefinite a b = indefinite b a) ∧
       indefinite (0,1) (0,1) < 0 ∧
+      indefinite (1,0) (1,0) - 2*(1/2)*indefinite (1,0) (5,4) + (1/2)^2*indefinite (5,4) (5,4) < 0 ∧
       indefinite (1,0) (1,0) * indefinite (5,4) (5,4) < indefinite (1,0) (5,4) ^ 2) := by
-  refine ⟨⟨?_,?_,?_,?_⟩,⟨?_,?_,?_,?_⟩,⟨?_,?_,?_,?_⟩⟩
+  refine ⟨⟨?_,?_,?_,?_,?_⟩,⟨?_,?_,?_,?_,?_⟩,⟨?_,?_,?_,?_,?_⟩⟩
   · intro x y
     by_cases h : x = y
     · rw [h]
@@ -78,15 +81,19 @@ theorem bench :
     have h := bil.smul_right 2 1 1
     norm_num [exceptional] at h
   · norm_num [exceptional]
+  · norm_num [exceptional]
   · constructor <;> intros <;> simp [twisted] <;> ring
   · intro a
     unfold twisted
     nlinarith [sq_nonneg a.1, sq_nonneg a.2]
   · norm_num [twisted]
   · norm_num [twisted]
+  · norm_num [twisted]
   · constructor <;> intros <;> simp [indefinite] <;> ring
   · intros; unfold indefinite; ring
   · norm_num [indefinite]
+  · norm_num [indefinite]
+
   · norm_num [indefinite]
 
 end Arche.Lessons.Astra.ClaimsAnaIneqCauchySchwarz2.Forms

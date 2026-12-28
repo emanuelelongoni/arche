@@ -20,10 +20,13 @@ references:
 - grp.zoo.cn-quotients
 annotations:
   technique_note:
-  - None from the registry. The solution writes two elements as multiples of a supposed generator and
-    compares coordinates.
+  - None from the registry. The solution writes two elements as multiples of a supposed generator and compares coordinates.
   related_uses:
-  - 'That $\mathbb{Z}^r \cong \mathbb{Z}^s$ only when $r = s$ is [[grp.abelian.rank-well-defined]]; a
-    quotient argument does the same: $(\mathbb{Z} \times \mathbb{Z})/(2\mathbb{Z} \times 2\mathbb{Z})$
-    is $\mathbb{Z}/2 \times \mathbb{Z}/2$, not cyclic, while every quotient of a cyclic group is cyclic
-    ([[grp.zoo.cn-quotients]]).'
+  - 'That $\mathbb{Z}^r \cong \mathbb{Z}^s$ only when $r = s$ is [[grp.abelian.rank-well-defined]]; a quotient argument
+    does the same: $(\mathbb{Z} \times \mathbb{Z})/(2\mathbb{Z} \times 2\mathbb{Z})$ is $\mathbb{Z}/2 \times \mathbb{Z}/2$,
+    not cyclic, while every quotient of a cyclic group is cyclic ([[grp.zoo.cn-quotients]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.int_prod_not_cyclic
+  scope: Z x Z is not cyclic, it is infinite and not isomorphic to Z, and a group is infinite cyclic exactly when
+    it is isomorphic to Z.

@@ -13,8 +13,8 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.05
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason
-    being the first sentence of the proof.'
+  citation: '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason being the
+    first sentence of the proof.'
 references:
 - grp.zoo.d4
 - grp.zoo.d4-normality-not-transitive
@@ -22,8 +22,14 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason being the
-    first sentence of the proof.'
+  - '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason being the first sentence
+    of the proof.'
   related_uses:
-  - The same check shows $\langle r^k \rangle$ normal in every $D_n$ ([[grp.zoo.dn]]) and, with the roles
-    reversed, shows that $\langle s \rangle$ is not normal (conjugating by $r$ gives $r^2 s$, [[grp.zoo.d4-normality-not-transitive]]).
+  - The same check shows $\langle r^k \rangle$ normal in every $D_n$ ([[grp.zoo.dn]]) and, with the roles reversed,
+    shows that $\langle s \rangle$ is not normal (conjugating by $r$ gives $r^2 s$, [[grp.zoo.d4-normality-not-transitive]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B16.lean
+  declaration: Arche.Lessons.Sol.L8.B16.missingPower
+  scope: Every equality in the completed line with the blank r^-2, the facts s r s^-1 = r^-1 and r^4 = e, the other
+    accepted forms, r^6 = r^2, and normality of {e, r^2} in DihedralGroup 4. The marking remarks on which answers
+    are accepted are left out.

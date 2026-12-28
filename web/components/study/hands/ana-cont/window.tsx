@@ -83,18 +83,24 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         <text x={X(km - 1) + 14} y={Y(mean) + 6} data-start="" className="num--goal">
           average {told(mean)}
         </text>
+        {hit !== null && (
+          <g>
+            <path className="hit-line" d={`M${X(hit)} ${Y(mean)}V${LOW + 6}`} />
+            <circle className="found" cx={X(hit)} cy={LOW + 6} r={7} />
+          </g>
+        )}
         {all.map((p) => (
           <path key={p.x0} className="hop hop-a shown" d={`M${X(p.x0)} ${Y(p.v0)}L${X(p.x1)} ${Y(p.v1)}`} />
         ))}
+        {/* The marks at the jumps come last, so that nothing covers them. */}
+        <circle className="dot-b" cx={X(start)} cy={Y(kilometre(r, start))} r={6} />
         {leaps.map((j) => (
           <g key={j.x}>
             <circle className="missing" cx={X(j.x)} cy={Y(j.after)} r={mark * 0.85} style={{ strokeWidth: mark * 0.3 }} />
             <circle className="taken" cx={X(j.x)} cy={Y(j.v)} r={mark} />
           </g>
         ))}
-        {hit !== null && <circle className="found" cx={X(hit)} cy={Y(mean)} r={8} />}
         <path className="guide" d={`M${X(start)} ${BASE}V${HIGH}`} />
-        <circle className="dot-b" cx={X(start)} cy={Y(kilometre(r, start))} r={6} />
         {r.pace.map((p, i) => (
           <Grip key={i} svg={svg} x={X(i / 2) + STEP / 2} y={BASE - (p - 60) * SCALE} now={p} min={90} max={240} says={`${clock(p)} minutes`} kind="a" label={`Half kilometre ${i + 1}`} move={(_, y) => put(i, 60 + (BASE - y) / SCALE)} nudge={(d) => put(i, p + d * 2)} />
         ))}
@@ -108,7 +114,7 @@ export default function Window({ show = "window" }: { show?: "window" | "rest" }
         <p>
           {hit !== null
             ? km === 3 && !r.rest
-              ? `The three kilometres from marker to marker take ${list(whole.map(clock))}. ${whole.some((w) => Math.abs(w - mean) < 1e-7) ? "One of them is the average at once." : "One is above the average and one is below, and the window slides from the one to the other."}`
+              ? `The three kilometres from marker to marker take ${list(whole.map(clock))}. ${whole.some((w) => Math.abs(w - mean) < 1e-7) ? "One of them is the average at once." : "At least one is above the average and at least one is below, and the window slides from the one to the other."}`
               : r.rest
                 ? "This time a kilometre takes the average time even with the rest. Another run with a rest can miss it."
                 : "This time there is one. But for two and a half kilometres one cannot be sure of it."

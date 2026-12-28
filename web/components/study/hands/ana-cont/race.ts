@@ -54,8 +54,13 @@ export function jumps(r: Race): { x: number; v: number; after: number }[] {
 }
 /** "4:48", or "about 4:26.7" where the time does not end with the tenths of a second. */
 export const told = (s: number) => (same(s * 10, Math.round(s * 10)) ? "" : "about ") + clock(s);
-/** "0.5", or "about 0.64" where the place does not end with the hundredths. */
-export const spot = (x: number) => (same(x * 100, Math.round(x * 100)) ? "" : "about ") + x.toFixed(2);
+/** "0.50", or "about 0.64" where the place does not end with the hundredths. A place near a half kilometre gets as many digits as it takes to stay on its side of it. */
+export function spot(x: number): string {
+  if (same(x * 100, Math.round(x * 100))) return x.toFixed(2);
+  let n = 2;
+  while (n < 9 && Number.isInteger(2 * Number(x.toFixed(n)))) n++;
+  return `about ${x.toFixed(n)}`;
+}
 /** 4:48, or 5:02.4 where it does not come out in seconds. */
 export function clock(s: number): string {
   const t = Math.round(s * 10) / 10;

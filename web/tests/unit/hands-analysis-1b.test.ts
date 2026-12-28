@@ -41,6 +41,10 @@ test("runs: the window finds a kilometre of the average time exactly if there is
   // Both jumps cross the average, and still it is taken; and a jump that only touches it leaves it out.
   assert.equal(spot(find(lamp([120, 120, 150, 150, 150, 210], 3), 320)!), "about 1.67");
   assert.equal(find(lamp([120, 120, 140, 166, 170, 184], 3), 320), null);
+  // A hit just behind a jump is told on its own side of it.
+  const close: Race = { pace: [150, 150, 240, 240, 90, 92], rest: { at: 2, secs: 30 } };
+  near(find(close, average(close))!, 1 / 270);
+  assert.deepEqual([spot(1 / 270), spot(0.5 - 1 / 700), spot(1 / 2)], ["about 0.004", "about 0.499", "0.50"]);
   assert.deepEqual([told(320), told(800 / 3), spot(0.5)], ["5:20", "about 4:26.7", "0.50"]);
   // The run of the text: every kilometre takes 4:48, and none the average of 5:00.
   const day = { pace: [174, 114, 174, 114, 174] };

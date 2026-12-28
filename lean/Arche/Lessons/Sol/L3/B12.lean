@@ -186,6 +186,102 @@ theorem nFactorial18 :
   ⟨fun _ _ _ _ hn s hs => indexBound hn s hs, fun _ _ _ _ s hs => indexIntersection s hs,
     symmDiffExample⟩
 
+/-! ## Exercise 3: the proof of the counting theorem in order -/
+
+/-- Atom: `x.grp.actions.orbit-counting.04.solution`. -/
+theorem orbitCounting04 {G X : Type*} [Group G] [Finite G] [MulAction G X] (x : X) :
+    (∑ᶠ y ∈ orbit G x, Nat.card (stabilizer G y))
+        = Nat.card (orbit G x) * Nat.card (stabilizer G x) ∧
+    Nat.card (orbit G x) * Nat.card (stabilizer G x) = Nat.card G ∧
+    (∀ y ∈ orbit G x, Nat.card (stabilizer G y) = Nat.card (stabilizer G x)) ∧
+    Nat.card (orbit G x) * (Nat.card G / Nat.card (orbit G x)) = Nat.card G := by
+  have h2 : Nat.card (orbit G x) * Nat.card (stabilizer G x) = Nat.card G := by
+    rw [← Nat.card_prod, Nat.card_congr (orbitProdStabilizerEquivGroup G x)]
+  have h1 : ∀ y ∈ orbit G x, Nat.card (stabilizer G y) = Nat.card (stabilizer G x) := by
+    rintro y ⟨g, rfl⟩
+    exact (Nat.card_congr (stabilizerEquivStabilizer (G := G) (a := x) (b := g • x) (g := g)
+      rfl).toEquiv).symm
+  refine ⟨?_, h2, h1, ?_⟩
+  · have fin : (orbit G x).Finite := Set.finite_range _
+    rw [finsum_mem_congr rfl h1, finsum_mem_eq_finite_toFinset_sum _ fin, sum_const,
+      smul_eq_mul, Nat.card_coe_set_eq, Set.ncard_eq_toFinset_card _ fin]
+  · have pos : 0 < Nat.card (orbit G x) := by
+      have : Finite (orbit G x) := Set.finite_range _
+      have : Nonempty (orbit G x) := ⟨⟨x, mem_orbit_self x⟩⟩
+      exact Nat.card_pos
+    exact Nat.mul_div_cancel' ⟨_, h2.symm⟩
+
+/-- Atom: `x.grp.actions.orbit-counting.03.solution`. -/
+theorem orbitCounting03 :
+    (∀ (G X : Type*) [Group G] [Fintype G] [MulAction G X] [Fintype X] [DecidableEq X]
+        [Fintype (orbitRel.Quotient G X)],
+      let F := {p : G × X | p.1 • p.2 = p.2}
+      Nat.card F = ∑ g : G, Nat.card (fixedBy X g) ∧
+      Nat.card F = ∑ x : X, Nat.card (stabilizer G x) ∧
+      (∀ x : X, Nat.card (stabilizer G x) = Nat.card G / Nat.card (orbit G x)) ∧
+      (∀ x : X, (∑ᶠ y ∈ orbit G x, Nat.card G / Nat.card (orbit G x)) = Nat.card G) ∧
+      Nat.card F = Fintype.card (orbitRel.Quotient G X) * Nat.card G ∧
+      (Fintype.card (orbitRel.Quotient G X) : ℚ)
+        = (∑ g : G, (Nat.card (fixedBy X g) : ℚ)) / Nat.card G) ∧
+    (∃ (G : Type) (_ : Group G) (_ : Finite G) (X : Type) (_ : MulAction G X) (_ : Finite X)
+        (x : X), Nat.card (orbit G x) ≠ Nat.card G ∧
+        (Nat.card (orbitRel.Quotient G X) : ℚ) ≠ (Nat.card X : ℚ) / Nat.card G) ∧
+    (∃ (R : Finset (Equiv.Perm (Fin 3))),
+      (∀ g, ∃! r, r ∈ R ∧ IsConj r g) ∧
+      ∑ r ∈ R, (univ.filter fun i => r i = i).card
+        ≠ ∑ g : Equiv.Perm (Fin 3), (univ.filter fun i => g i = i).card) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro G X _ _ _ _ _ _ F
+    classical
+    have h1 : Nat.card F = ∑ g : G, Nat.card (fixedBy X g) := by
+      rw [← Nat.card_sigma]
+      exact Nat.card_congr (Equiv.subtypeProdEquivSigmaSubtype fun (g : G) (x : X) => g • x = x)
+    have h2 : Nat.card F = ∑ x : X, Nat.card (stabilizer G x) := by
+      rw [← Nat.card_sigma]
+      refine Nat.card_congr (((Equiv.prodComm G X).subtypeEquiv
+        (q := fun q : X × G => q.2 • q.1 = q.1) fun _ => Iff.rfl).trans
+        (Equiv.subtypeProdEquivSigmaSubtype fun (x : X) (g : G) => g • x = x))
+    have os (x : X) : Nat.card (orbit G x) * Nat.card (stabilizer G x) = Nat.card G :=
+      (orbitCounting04 x).2.1
+    have opos (x : X) : 0 < Nat.card (orbit G x) := by
+      have : Nonempty (orbit G x) := ⟨⟨x, mem_orbit_self x⟩⟩
+      exact Nat.card_pos
+    have h3 (x : X) : Nat.card (stabilizer G x) = Nat.card G / Nat.card (orbit G x) := by
+      rw [← os x, Nat.mul_div_cancel_left _ (opos x)]
+    have h4 (x : X) : (∑ᶠ y ∈ orbit G x, Nat.card G / Nat.card (orbit G x)) = Nat.card G := by
+      have : (∑ᶠ y ∈ orbit G x, Nat.card G / Nat.card (orbit G x))
+          = ∑ᶠ y ∈ orbit G x, Nat.card (stabilizer G y) := by
+        refine finsum_mem_congr rfl fun y hy => ?_
+        rw [(orbitCounting04 x).2.2.1 y hy, h3 x]
+      rw [this, (orbitCounting04 x).1, os x]
+    have h5 : Nat.card F = Fintype.card (orbitRel.Quotient G X) * Nat.card G := by
+      have hb := sum_card_fixedBy_eq_card_orbits_mul_card_group G X
+      rw [h1, Nat.card_eq_fintype_card (α := G), ← hb]
+      exact sum_congr rfl fun g _ => Nat.card_eq_fintype_card
+    refine ⟨h1, h2, h3, h4, h5, ?_⟩
+    have hG : (Nat.card G : ℚ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
+    rw [eq_div_iff hG, ← Nat.cast_sum, ← h1, h5, Nat.cast_mul]
+  · let act : MulAction (Multiplicative (ZMod 2)) Unit :=
+      { smul := fun _ x => x, one_smul := fun _ => rfl, mul_smul := fun _ _ _ => rfl }
+    refine ⟨Multiplicative (ZMod 2), inferInstance, inferInstance, Unit, act, inferInstance,
+      (), ?_, ?_⟩
+    · have : Subsingleton (orbit (Multiplicative (ZMod 2)) ()) := inferInstance
+      have : Nonempty (orbit (Multiplicative (ZMod 2)) ()) := ⟨⟨(), mem_orbit_self _⟩⟩
+      rw [Nat.card_unique, show Nat.card (Multiplicative (ZMod 2)) = 2 from Nat.card_zmod 2]
+      decide
+    · have : Unique (orbitRel.Quotient (Multiplicative (ZMod 2)) Unit) :=
+        { default := Quotient.mk'' ()
+          uniq := fun q => by
+            induction q using Quotient.inductionOn
+            rfl }
+      rw [Nat.card_unique, Nat.card_unique,
+        show Nat.card (Multiplicative (ZMod 2)) = 2 from Nat.card_zmod 2]
+      norm_num
+  · refine ⟨{1, Equiv.swap 0 1, finRotate 3}, ?_, by decide⟩
+    unfold ExistsUnique
+    simp only [isConj_iff]
+    decide
+
 /-! ## Exercise 7: the average of the square of the number of fixed points -/
 
 /-- The symmetries of a square with corners `0, 1, 2, 3` in order: the permutations that keep

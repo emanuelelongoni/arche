@@ -43,8 +43,56 @@ lemma increment (w : ℝ → ℂ) (hw : Continuous w) (p : Travel γ a b u) :
     change HasDerivAt (fun x => (2*π)⁻¹ * (w x).im)
       ((2*π)⁻¹ * ((γ t)⁻¹ * deriv γ t).im) t at h
     simpa only [D.deriv,← mul_assoc,mul_inv_cancel₀ (by positivity : 2*π ≠ 0),one_mul]
-      using h.const_mul (2*π)
+      using! h.const_mul (2*π)
   | join _ _ ih ij =>
     refine ⟨ih.1.trans ij.1,fun h => ?_⟩
     rw [ih.2 (h.mono (Icc_subset_Icc_right ij.1)),ij.2 (h.mono (Icc_subset_Icc_left ih.1))]
     ring
+
+theorem certificate (p : Travel γ a b u) (c : ContinuousOn γ (Icc a b))
+    (ne : ∀ t ∈ Icc a b, γ t ≠ 0) :
+    (∀ r φ : ℝ → ℝ, (∀ t ∈ Icc a b, 0 < r t) → ContinuousOn φ (Icc a b) →
+      (∀ t ∈ Icc a b, γ t = r t * cexp (φ t * I)) → u = φ b - φ a) ∧
+    (γ b = γ a → ∃ k : ℤ, u = 2*π*k) := by
+  have ab := (increment _ (continuous_const (y:=(0:ℂ))) p).1
+  let j := projIcc a b ab
+  have ej (t) (ht : t ∈ Icc a b) : (j t).val = t := by simp [j,projIcc_of_mem ab ht]
+  have ea := ej a (left_mem_Icc.mpr ab)
+  have eb := ej b (right_mem_Icc.mpr ab)
+  let f : C(ℝ,ℂ) := ⟨fun t => γ (j t), (continuousOn_iff_continuous_domRestrict.mp c).comp
+    continuous_projIcc⟩
+  have nz (t) : f t ≠ 0 := ne _ (j t).property
+  constructor
+  · intro r φ pos cp pol
+    let w := fun t => (Real.log ‖f t‖ : ℂ) + φ (j t) * I
+    have hw : Continuous w := (continuous_ofReal.comp
+      (f.continuous.norm.log (fun t => norm_ne_zero_iff.mpr (nz t)))).add
+        ((continuous_ofReal.comp ((continuousOn_iff_continuous_domRestrict.mp cp).comp
+          continuous_projIcc)).mul continuous_const)
+    have e : EqOn (cexp ∘ w) γ (Icc a b) := by
+      intro t ht
+      have nf : ‖f t‖ = r t := by
+        change ‖γ (j t)‖ = _
+        rw [ej t ht,pol t ht,norm_mul,norm_real,Real.norm_eq_abs,abs_of_pos (pos t ht)]
+        simp
+      simp only [Function.comp_apply,w,nf,ej t ht,Complex.exp_add,← ofReal_exp,
+        Real.exp_log (pos t ht)]
+      exact (pol t ht).symm
+    rw [(increment _ hw p).2 e]
+    simp [w,ea,eb]
+  · intro loop
+    obtain ⟨w,⟨_,h⟩,_⟩ := Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts
+      f (exp_log (nz a)) nz
+    have e : EqOn (cexp ∘ w) γ (Icc a b) := by
+      intro t ht
+      rw [h]
+      change γ (j t) = _
+      rw [ej t ht]
+    have eq : cexp (w b) = cexp (w a) :=
+      (e (right_mem_Icc.mpr ab)).trans (loop.trans (e (left_mem_Icc.mpr ab)).symm)
+    obtain ⟨k,hk⟩ := exp_eq_exp_iff_exists_int.mp eq
+    refine ⟨k,?_⟩
+    rw [(increment _ w.continuous p).2 e,hk]
+    simp
+    ring
+end Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Angle

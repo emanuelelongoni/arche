@@ -15,9 +15,11 @@ const NAMES = [
   <>z² z̄</>,
   <>z<sup>5</sup>⁄|z|<sup>4</sup></>,
 ].map((n, i) => <span key={i}>{n}</span>);
+/** With as many decimals as it takes to tell a small number from 0. Below 1e-9 it is an error of rounding. */
+const fine = (v: number) => (Math.abs(v) < 1e-9 ? "0" : num(v, Math.max(2, Math.ceil(-Math.log10(Math.abs(v))) + 1)));
 /** The number p + iq in the usual spelling. */
-const z2 = ([p, q]: Pair) => {
-  const [x, y] = [num(p), num(q)];
+const z2 = ([p, q]: Pair, spell: (v: number) => string = (v) => num(v)) => {
+  const [x, y] = [spell(p), spell(q)];
   const i = y === "1" ? "i" : y === "−1" ? "−i" : `${y}i`;
   if (y === "0") return x;
   return x === "0" ? i : `${x} ${y.startsWith("−") ? "−" : "+"} ${i.replace("−", "")}`;
@@ -44,25 +46,25 @@ export default function Near() {
   const verdict = !parts
     ? ["no derivative at all.", "The step to the right stays as it is, and so does the step upwards: the two equations hold. But the step between them, in grey, goes backwards, however close you come. While h goes round once, its image goes round five times."]
     : long(b) > 0
-      ? ["no complex derivative here.", `The second number is ${told(b)}, and not 0. The step upwards does not do what the step to the right does, turned by a quarter.`]
+      ? ["no complex derivative here.", `The second number is ${told(b)}, and not 0. The derivative does not take the step upwards to the image of the step to the right, turned by a quarter.`]
       : long(a) > 0
-        ? [`the complex derivative is ${told(a)}.`, `Every small step is multiplied by nearly this number: turned by ${about(degrees(a), 0)}° and stretched by ${about(long(a))}. Green and brown stay at a right angle, and the grey step stays half way between them.`]
+        ? [`the complex derivative is ${told(a)}.`, `Every small step is multiplied by nearly this number: turned by ${about(degrees(a), 0)}° and stretched by ${about(long(a))}. The smaller the steps, the nearer green and brown come to a right angle, and grey to the direction half way between them.`]
         : f === 0
           ? ["the complex derivative is 0.", "The closer you come, the shorter all images are in comparison with the steps. And the right angle between green and brown has become a straight one."]
           : ["the complex derivative is 0, at this one point.", "The closer you come, the shorter all images are in comparison with the steps. At every point beside it there is no complex derivative."];
   return (
     <>
-      <p>Choose a function, and pull the point. On the right you see what becomes of the small steps from it, enlarged as much as they are small.</p>
+      <p>Choose a function, and pull the point. On the left you see small steps from it, enlarged so that one can see their directions. On the right you see what becomes of them, in a scale of its own that always fills the picture.</p>
       <Choose names={NAMES} at={f} on={(i) => set((s) => ({ ...s, f: i }))} label="The function" />
       <div className="duo duo--even">
-        <Board box={left} label={`The point ${z2(z)} with small steps`} over={<Grip svg={left} x={x} y={y} now={z[0]} min={-1.5} max={1.5} says={z2(z)} kind="a" label="The point z" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(z[0], z[1] + d / 4) : go(z[0] + d / 4, z[1]))} />}>
+        <Board box={left} label={`The point ${z2(z)} with small steps, enlarged`} over={<Grip svg={left} x={x} y={y} now={z[0]} min={-1.5} max={1.5} says={z2(z)} kind="a" label="The point z" move={(u, v) => go(...p.back(u, v))} nudge={(d, up) => (up ? go(z[0], z[1] + d / 4) : go(z[0] + d / 4, z[1]))} />}>
           <Axes p={p} />
           <path className="pl-line" d={`${p.path(Array.from({ length: 72 }, (_, i) => { const [u, v] = at(i * 5, 0.5); return [z[0] + u, z[1] + v]; }))}Z`} />
           {STEPS.map((h, i) => (
             <Arrow key={i} p={p} from={z} to={[z[0] + h[0] / 2, z[1] + h[1] / 2]} kind={KINDS[i]} />
           ))}
         </Board>
-        <Board box={right} label={`Their images. The step to the right becomes ${z2(images[0])}, the step upwards ${z2(images[1])}`}>
+        <Board box={right} label={`Their images, divided by the length of the steps. The step to the right gives ${z2(images[0], fine)}, the step upwards ${z2(images[1], fine)}`}>
           <path className="pl-fill" d={q.path(ring)} />
           {images.map((h, i) => (
             <Arrow key={i} p={q} to={h} kind={KINDS[i]} />
@@ -71,7 +73,7 @@ export default function Near() {
         </Board>
       </div>
       <p className="hands__acts">
-        <span className="lab">The steps have the length {dec(r, zoom + 1)}.</span>
+        <span className="lab">The true length of the steps is {dec(r, zoom + 1)}.</span>
         <button type="button" className="drill__link" disabled={zoom === 3} onClick={() => set((s) => ({ ...s, zoom: s.zoom + 1 }))}>
           Ten times closer
         </button>

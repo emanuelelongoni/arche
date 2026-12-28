@@ -34,9 +34,9 @@ If $h$ is small, $h^2$ is much smaller. So nearly, the step $h$ becomes the step
 [^turn]: For $c = |c|e^{it}$ this is the turn by $t$ and the stretch by $|c|$. For $c = i$ it is the quarter turn to the left. [What can one do in a space whose points are maps?](/read/dev.ana.operators.exponential.carousel)
 
 :::pause
-Now look at $-2i$. By which numbers are the small steps along the two lines multiplied? Why is the angle a right one?
+Now look at $-2i$. Let a point run upwards along the first line and another one to the right along the second, both with speed $1$. With which velocities do their squares pass through $-2i$? Why is the angle a right one?
 +++
-$1 - i$ lies on the first line and $-1 + i$ on the second, and both have the square $-2i$. A step upwards from $1 - i$ is a multiple of $i$, and it is multiplied by $2(1 - i)$. So the first parabola has the direction $2 + 2i$. A step to the right from $-1 + i$ is multiplied by $2(-1 + i)$. So the second parabola has the direction $-2 + 2i$. This is $i(2 + 2i)$, a quarter turn further.
+$1 - i$ lies on the first line and $-1 + i$ on the second, and both have the square $-2i$. In a short time $t$ the first point makes the step $h = it$ from $1 - i$, and its square makes the step $2(1 - i)\,it + h^2$. Here $h^2 = -t^2$. Divide by $t$ and let $t$ go to $0$: the square has the velocity $2(1 - i)\,i = 2 + 2i$. In the same way the second point has the velocity $1$, and its square the velocity $2(-1 + i) = -2 + 2i$. This is $i(2 + 2i)$, a quarter turn further.
 :::
 
 :::recall guess
@@ -74,7 +74,7 @@ $$A(h) = ah + b\bar h \qquad\text{for all } h .$$
 - If $h$ runs through the circle $|h| = 1$, the greatest value of $|A(h)|$ is $|a| + |b|$, and the least is $\bigl||a| - |b|\bigr|$.
 :::
 
-Think of $h$ as running round the circle, to the left. [The arrow $ah$ runs along with it][^ellipse], at the same speed. The arrow $b\bar h$ runs the other way. Their sum draws an ellipse. Somewhere the two arrows point in the same direction. A quarter of a round later each has made a quarter turn, but in opposite senses, so now they point in opposite directions. There are the two half axes. If $|a| = |b|$, the shorter one is $0$, and the ellipse is pressed flat to a segment. (If both are $0$, only a point is left.)
+Think of $h$ as running round the circle, to the left, and let $a$ and $b$ both be different from $0$. [The arrow $ah$ turns along with $h$][^ellipse], by the same angle in the same time. The arrow $b\bar h$ turns just as fast the other way. Their sum draws an ellipse. Somewhere the two arrows point in the same direction. A quarter of a round later each has made a quarter turn, but in opposite senses, so now they point in opposite directions. There are the two half axes. If $|a| = |b|$, the shorter one is $0$, and the ellipse is pressed flat to a segment. (If only one of the two numbers is $0$, the other arrow draws a circle. If both are $0$, only a point is left.)
 
 [^ellipse]: ![ellipse]
   Here $|a| = 2|b|$. For some points of the circle: first the arrow $ah$, which ends on the thin circle, and then the arrow $b\bar h$, in red. The ends lie on an ellipse.
@@ -114,7 +114,7 @@ How does one see this in a formula with $x$ and $y$? The step $1$ goes to the pa
 
 $$\partial_yf = i\,\partial_xf .$$
 
-*What the function does to a step upwards is what it does to a step to the right, turned by a quarter.* So the function treats all directions alike. If we write $f = u + iv$ with real $u$ and $v$, this is a pair of equations.
+*What the derivative does to a step upwards is what it does to a step to the right, turned by a quarter.* So it treats all directions alike. If we write $f = u + iv$ with real $u$ and $v$, this is a pair of equations.
 
 :::atom ana.complex.cauchy-riemann | The equations of Cauchy and Riemann
 Let $f = u + iv$ be a function on an open part of $\mathbb C$, and let $z$ be a point there. The complex derivative $f'(z)$ exists if and only if $f$ is differentiable at $z$ as a map of the plane and at $z$
@@ -157,10 +157,10 @@ Let $f = u + iv$ be continuous on the whole plane. Let the four partial derivati
 :::pause no
 Test it with $f(z) = \frac{z^5}{|z|^4}$ and $f(0) = 0$. What happens to a step $h$ on an axis? And to a step in the direction $e^{i\theta}$?
 +++
-For $h = re^{i\theta}$ with $r > 0$ we get $f(h) = re^{5i\theta}$, so the quotient $\frac{f(h) - f(0)}h$ is $e^{4i\theta}$. On both axes this is $1$. So $\partial_xf = 1$ and $\partial_yf = i$ at $0$, and the equations hold. But for $\theta = 45°$ the quotient is $-1$, however small $r$ is. There is no limit. The function is continuous, as $|f(z)| = |z|$.
+For $h = re^{i\theta}$ with $r > 0$ we get $f(h) = re^{5i\theta}$, so the quotient $\frac{f(h) - f(0)}h$ is $e^{4i\theta}$. On both axes this is $1$. So $\partial_xf = 1$ and $\partial_yf = i$ at $0$, and the equations hold. But for $\theta = 45°$ the quotient is $-1$, however small $r$ is. There is no limit. And the function is continuous: away from $0$ it is a quotient of continuous functions whose denominator is not $0$, and at $0$ it is continuous because $|f(z)| = |z|$.
 :::
 
-What went wrong is not the complex part. This function is not differentiable at $0$ even as a map of the plane: the step $1 + i$ goes to $-1 - i$, while the steps $1$ and $i$ go to themselves. [Two directions tell all only of a linear map][^fog]. That is why the theorem asks for a derivative in the plane first.
+What went wrong is not the complex part. This function is not differentiable at $0$ even as a map of the plane. For every real $t > 0$ the steps $t$ and $it$ go to themselves, and the step $t(1 + i)$ goes to $-t(1 + i)$. Divide by $t$: a derivative at $0$ would have to take $1$ to $1$, $i$ to $i$ and $1 + i$ to $-1 - i$. No linear map does this. [Two directions tell all only of a linear map][^fog]. That is why the theorem asks for a derivative in the plane first.
 
 [^fog]: Usually this costs nothing. If the partial derivatives exist near a point and are continuous there, the derivative exists. [Is it enough to know how a map changes along the axes?](/read/dev.ana.linearise.partials.fog-on-the-mountain)
 
@@ -170,7 +170,7 @@ What went wrong is not the complex part. This function is not differentiable at 
 
 Let two paths go through $z$, with velocities $p$ and $q$ at $z$, both not $0$. If $f'(z)$ exists, then the images go through $f(z)$ with the velocities $f'(z)p$ and $f'(z)q$. If $f'(z) \ne 0$, both have been turned by the same angle. So *a holomorphic function keeps the angle between two paths, and its sense, at every point where its derivative is not $0$.*
 
-[Look at a net][^net] of small squares under $f(x + iy) = e^x(\cos y + i\sin y)$. The derivative is never $0$. A vertical line is wound round a circle. A horizontal line goes to a ray from $0$. And every circle about $0$ meets every ray from $0$ at a right angle.
+[Look at a net][^net] of small squares under $f(x + iy) = e^x(\cos y + i\sin y)$. The derivative is never $0$. A vertical line is wound round a circle. A horizontal line goes to a ray from $0$, without the point $0$ itself. And every circle about $0$ meets every ray from $0$ at a right angle.
 
 [^net]: ![net]
   A net of squares and its image under $e^z$. The squares become nearly squares again, of different sizes. In red one square and its image, with the same corner marked. The small circle is $0$.
@@ -185,7 +185,7 @@ $re^{i\theta}$ goes to $r^2e^{2i\theta}$. So if one must turn the first of two r
 
 ## Sums of powers
 
-Where do holomorphic functions come from? $z$ is one, with the derivative $1$, and so are constants. Products and sums give all polynomials, and $(z^k)' = kz^{k - 1}$ as on the line. Now let us be bold and add infinitely many terms.
+Where do holomorphic functions come from? $z$ is one, with the derivative $1$, and so are constants, with the derivative $0$. Products and sums give all polynomials, and $(z^k)' = kz^{k - 1}$ for $k \ge 1$ as on the line. Now let us be bold and add infinitely many terms.
 
 :::atom ana.complex.power-series | Power series
 Let $f(z) = a_0 + a_1z + a_2z^2 + \cdots$ converge for all $z$ with $|z| < R$. (It may be that $R = \infty$.) Then $f$ is holomorphic in this disc, and
@@ -226,8 +226,8 @@ For a function that is a sum of powers, the first derivative brings all others w
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A linear map of the plane is $ah + b\bar h$: one arrow turns with $h$, the other against it. Together they press the circle to an ellipse.
-- A complex derivative exists exactly when there is a derivative in the plane and the second arrow is missing. Then a small step upwards does what the step to the right does, turned by a quarter.
+- A linear map of the plane is $ah + b\bar h$: one arrow turns with $h$, the other against it. If neither number is $0$, their sum draws an ellipse while $h$ runs round a circle.
+- A complex derivative exists exactly when there is a derivative in the plane and the second arrow is missing. Then the derivative takes the step upwards to the image of the step to the right, turned by a quarter.
 - Where the derivative is not $0$, angles are kept. At $0$ the function $z^2$ doubles them, if one counts the turn from one ray to the other.
 - At a single point it is not enough to check two directions. It is enough if one knows that there is a derivative in the plane.
 - A power series may be differentiated term by term inside its disc.
@@ -249,12 +249,12 @@ These have the form. Conversely let $f$ have it. The equation $\partial_xu = \pa
 Let $A \ne 0$ be linear over the real numbers and map the plane to itself. Suppose that $A$ takes any two arrows at a right angle to two arrows at a right angle. (We say that $0$ is at a right angle to every arrow.)
 
 1. Show that $A(h) = ah$ for all $h$, or $A(h) = b\bar h$ for all $h$.
-2. A map of the plane is differentiable at a point, and its derivative there is not $0$. It keeps the right angles of small crosses at this point, up to small errors. What does this say about other angles?
+2. A map of the plane is differentiable at a point, and its derivative there is not $0$. Take any two arms $p$ and $q$ at a right angle, and shrink this cross to $tp$ and $tq$ at the point. Suppose that the angle between the images of the two arms tends to a right one as $t > 0$ goes to $0$. What does this say about other angles?
 +++ hint
 $h$ and $ih$ are at a right angle. The arrows $p$ and $q$ are at a right angle if and only if the real part of $p\bar q$ is $0$. Let $P = ah$ and $Q = b\bar h$. What are $A(h)$ and $A(ih)$?
 +++
 1. With $P = ah$ and $Q = b\bar h$ we have $A(h) = P + Q$ and $A(ih) = i(P - Q)$. The product $(P + Q)\,\overline{i(P - Q)}$ is $-i\,(|P|^2 - |Q|^2 + Q\bar P - P\bar Q)$. Here $Q\bar P - P\bar Q = -2i$ times the imaginary part of $P\bar Q$. So the real part of the product is $-2$ times the imaginary part of $P\bar Q = a\bar b\,h^2$. It must be $0$ for all $h$. For $h = 1$ and $h = e^{i\pi/4}$ we get that $a\bar b$ and $i\,a\bar b$ have the imaginary part $0$. So $a\bar b = 0$, and one of the two numbers is $0$.
-2. For small $t > 0$ the arms $tp$ and $tq$ of a cross become $tA(p)$ and $tA(q)$, up to errors that are small in comparison with $t$. Divide by $t$ and let $t$ go to $0$: also $A(p)$ and $A(q)$ are at a right angle. So the derivative $A$ satisfies the assumption, and it is $ah$ or $b\bar h$. In both cases all angles are kept, not only the right ones. In the second case their sense is reversed.
+2. For small $t > 0$ the arms $tp$ and $tq$ of a cross become $tA(p)$ and $tA(q)$, up to errors that are small in comparison with $t$. Divide by $t$ and let $t$ go to $0$: also $A(p)$ and $A(q)$ are at a right angle. So the derivative $A$ satisfies the assumption, and it is $ah$ or $b\bar h$. In both cases $A$ keeps all angles, not only the right ones, and in the second case it reverses their sense. So for the map itself every angle between two small arms at the point is kept in the limit $t \to 0$.
 :::
 
 :::write corner proof | Water in a corner
@@ -262,7 +262,7 @@ Let $f = u + iv$ be holomorphic. The arrow $\nabla u = (\partial_xu, \partial_yu
 
 1. Show that $\nabla v$ is $\nabla u$, turned by a quarter to the left. What does this say about the contour lines of $u$ and of $v$ where $f' \ne 0$?
 2. Water flows in the corner $x \ge 0$, $y \ge 0$ between two walls. At the point $(x, y)$ it has the velocity $\nabla u$ with $u = x^2 - y^2$. Find $v$, and describe the lines along which the water flows. Does any water go through a wall?
-3. The *divergence* of the velocity $(p, q)$ is $\partial_xp + \partial_yq$. It is $0$ if nowhere water is added or lost. Calculate it here. Can you do it for every holomorphic $f$, if second partial derivatives exist and do not depend on the order?
+3. The *divergence* of the velocity $(p, q)$ is $\partial_xp + \partial_yq$. We take water to have the same density everywhere and at all times. Then the divergence is $0$ wherever no water is added or taken away. Calculate it here. Can you do it for every holomorphic $f$, if second partial derivatives exist and do not depend on the order?
 +++ hint
 $x^2 - y^2$ is the real part of a function that you know.
 +++

@@ -54,7 +54,7 @@ export default function Lever() {
           <span data-head="">size of c</span>
           <span data-head="">distance of x</span>
           <span>∞</span>
-          <span>{c >= 1e5 ? "large" : c < 0.001 ? "small" : Number(c.toPrecision(3))}</span>
+          <span>{usual(c, one)}</span>
           <span>
             <One>{real}</One>
           </span>
@@ -82,6 +82,13 @@ export default function Lever() {
       </div>
     </>
   );
+}
+/** The usual size of c to three figures. Only the number 1 itself may show as 1. */
+function usual(c: number, one: boolean) {
+  if (c >= 1e5) return "large";
+  if (c < 0.001) return "small";
+  const v = Number(c.toPrecision(3));
+  return v !== 1 || one ? v : c > 1 ? "just above 1" : "just below 1";
 }
 /** The usual distance in words: four places, or a power of ten if it is smaller. */
 function near(v: number) {

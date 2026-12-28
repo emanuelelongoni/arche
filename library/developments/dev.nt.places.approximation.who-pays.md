@@ -6,13 +6,13 @@ commission: the reading "what-p-adic-number" of the inquiry "hasse" in docs/prop
 checks: dev.nt.places.approximation.who-pays/checks/
 mathematics: dev.nt.places.approximation.who-pays/mathematics.yaml
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes:
   - {atom: nt.digits.units, capability: apply}
   - {atom: nt.padic.ultrametric, capability: apply}
 ---
 
-We are looking for a fraction and have two wishes. It is to be close to $1$, nearer than one thousandth. And it is to be divisible by $2$ many times. The fraction $\frac{1024}{1025}$ fulfils both. It misses $1$ by $\frac1{1025}$, and $2$ divides its numerator ten times.
+We are looking for a fraction and have two wishes. It is to be close to $1$, nearer than one thousandth. And it is to be divisible by $2$ many times. The fraction $\frac{1024}{1025}$ fulfils both. It misses $1$ by $\frac1{1025}$, and $2$ divides its numerator ten times. We always cancel first, so that numerator and denominator have no common factor.
 
 Whoever [counts from the right](/read/dev.nt.digits.expansion.digits-to-the-left) calls a number small if it is divisible many times by a prime. In this sense, for the prime $2$, our fraction is close to $0$. So the two wishes were: *close to $1$ in the usual sense, and close to $0$ in the sense of $2$.*
 
@@ -26,7 +26,7 @@ Is there a fraction that fulfils all three wishes? And what if somebody comes wi
 
 Let $p$ be a prime. Every fraction $x \ne 0$ can be written as $p^v \frac ab$ with integers $a$ and $b$ that $p$ does not divide. The integer $v$ may be negative, and it is determined by $x$. We put
 $$|x|_p = p^{-v}, \qquad |0|_p = 0 .$$
-This is the *size of $x$ at $p$*. For integers it is the size that we know from the digits: in base $p$, each zero at the right end makes a number smaller by the factor $p$. New is only that a $p$ in the denominator makes a fraction *large*. For example $\left|\frac{1024}{1025}\right|_2 = \frac1{1024}$ and $\left|\frac{1024}{1025}\right|_5 = 25$. The usual size is now written $|x|_\infty$.
+This is the *size of $x$ at $p$*. For integers it is the size that we know from the digits: in base $p$, each zero at the right end makes a number smaller by the factor $p$. New is only that a $p$ in the denominator, once the fraction is in lowest terms, makes it *large*. For example $\left|\frac{1024}{1025}\right|_2 = \frac1{1024}$ and $\left|\frac{1024}{1025}\right|_5 = 25$. The usual size is now written $|x|_\infty$.
 
 :::note
 *The sign $\infty$.* It is only a name for the usual size, next to the names $2, 3, 5, \dots$ of the others. Nothing here is infinite. The primes and the sign $\infty$ are called *places*.
@@ -40,13 +40,13 @@ $$|xy| = |x|\,|y| \quad\text{and}\quad |x + y| \le |x| + |y| .$$
 The usual size is an absolute value, and so is $|x|_p$ for each prime $p$. For $|x|_p$ even the *strong inequality* $|x + y|_p \le \max(|x|_p, |y|_p)$ holds. Then the absolute value is called *nonarchimedean*.
 :::
 
-The strong inequality says that a sum is divisible by $p$ at least as often as both terms are. As always, the distance of $x$ and $y$ is $|x - y|$. So for each prime we have a distance between fractions, and in addition the usual one.
+The strong inequality says that a sum is divisible by $p$ at least as often as the term that is divisible less often. In $4 + 2 = 6$ this is the $2$. As always, the distance of $x$ and $y$ is $|x - y|$. So for each prime we have a distance between fractions, and in addition the usual one.
 
 ::drills sizes
 
 ## Three wishes at once
 
-We want a fraction that is close to $1$ in the usual sense and at $5$, and close to $0$ at $2$. Here is a trick. Take the number $c = \frac{16}5$. It is large in the usual sense, since $|c|_\infty = 3.2$. It is large at $5$, since $|c|_5 = 5$. And at $2$ it is small, $|c|_2 = \frac1{16}$. Now look at
+We want a fraction that is close to $1$ in the usual sense and at $5$, and close to $0$ at $2$. Here is a trick. Take the number $c = \frac{16}5$. It is large in the usual sense, since $|c|_\infty = 3.2$. It is large at $5$, since $|c|_5 = 5$. And at $2$ it is small, $|c|_2 = \frac1{16}$. Now look, for $n \ge 1$, at
 $$x = \frac{c^n}{1 + c^n} = \frac{16^n}{16^n + 5^n} .$$
 
 :::pause
@@ -105,7 +105,7 @@ $$|x|_\infty \cdot \prod_p |x|_p = 1 .$$
 So the modest wish cannot be fulfilled. If a fraction other than $0$ is small at some place, it is [large at another][^balance]. When we asked for two sizes, the primes $5$ and $41$ paid, and nobody had asked them.
 
 [^balance]: ![balance]
-  The sizes of $\frac{1024}{1025}$. The bars show their logarithms. What goes down at $2$ comes up at $5$ and at $41$. At $\infty$ the bar is too short to be seen.
+  The sizes of $\frac{1024}{1025}$. The bars show their logarithms. What goes down at $2$ and at $\infty$ together comes up at $5$ and at $41$. At $\infty$ the bar is too short to be seen.
 
 :::note
 *A likeness.* The logarithms of all sizes of a fraction other than $0$ add up to $0$, as the climbs on [a round trip](/read/dev.comb.heights.loops.which-sign-is-wrong) do. But here is no landscape in which one walks, and we know of no theorem that makes the one a case of the other.
@@ -165,7 +165,7 @@ The fraction $\frac{1024}{1025}$ from the beginning is one of the fractions $\fr
 The real numbers [fill the gaps](/read/dev.ana.line.supremum.the-missing-border) that the usual size sees between the fractions. The size at $p$ sees other gaps, and they are filled in the same way.
 
 :::atom nt.padic.numbers | The p-adic numbers
-Let $p$ be a prime. A sequence of fractions is a *Cauchy sequence* for the size at $p$ if for each $\varepsilon > 0$ all its terms from some term on have distances less than $\varepsilon$ from each other. The *$p$-adic numbers* are the classes of such sequences, where two sequences are in the same class if their difference tends to $0$. They can be added, multiplied and divided term by term, and form a field $\mathbb{Q}_p$. The size at $p$ extends to it, and in it every Cauchy sequence converges.
+Let $p$ be a prime. A sequence of fractions is a *Cauchy sequence* for the size at $p$ if for each $\varepsilon > 0$ all its terms from some term on have distances less than $\varepsilon$ from each other. The *$p$-adic numbers* are the classes of such sequences, where two sequences are in the same class if their difference tends to $0$. They are added and multiplied term by term, and form a field $\mathbb{Q}_p$. The size at $p$ extends to it, and in it every Cauchy sequence converges.
 :::
 
 That these classes form a field, and that nothing is missing in it any more, we take over [without a proof](/atom/nt.padic.numbers). With the usual size the same construction gives the real numbers. For the $p$-adic numbers there is a way to write them, and it is nearly the one that you know.
@@ -192,7 +192,7 @@ In the same way every number with repeating digits is a fraction. For the conver
 
 To each place $v$ belongs a field $\mathbb{Q}_v$ that contains the fractions, with $\mathbb{Q}_\infty = \mathbb{R}$. By the theorem of Ostrowski no absolute value on the fractions gives another one, except the trivial one. The fractions live in all these worlds at the same time.
 
-This gives a way to ask about equations. Suppose that an equation with fractions as coefficients has a solution in fractions. Then it has a solution in each $\mathbb{Q}_v$, namely the same one. So if we find a single place where there is no solution, there is none in fractions. And if there is a solution at *every* place? Each number in $\mathbb{Q}_v$ is a limit of fractions. So by our theorem we can find, for each unknown, one fraction that is close to its values at finitely many places. But close is not equal, and there are infinitely many places. Whether solutions everywhere make a solution in fractions is a serious question.
+This gives a way to ask about equations. Suppose that a polynomial equation with fractions as coefficients has a solution in fractions. Then it has a solution in each $\mathbb{Q}_v$, namely the same one. So if we find a single place where there is no solution, there is none in fractions. And if there is a solution at *every* place? Each number in $\mathbb{Q}_v$ is a limit of fractions. So by our theorem we can find, for each unknown, one fraction that is close to its values at finitely many places. But close is not equal, and there are infinitely many places. Whether solutions everywhere make a solution in fractions is a serious question.
 
 :::recall guess
 Did you think that a hundred wishes could be fulfilled? Who had to pay?

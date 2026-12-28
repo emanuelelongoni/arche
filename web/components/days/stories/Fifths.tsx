@@ -49,7 +49,7 @@ export default function FifthsStory() {
       <p>Players of the lute had been doing something of the kind with their fingers. On their instrument one fret runs under all the strings, so that a semitone has to serve in many keys at once. In the 1580s Vincenzo Galilei, the father of the astronomer, set his frets by the ratio 18 to 17. Twelve such steps fall a little short of an octave, and one has to help with the finger.</p>
 
       <h3>The price</h3>
-      <p>In this tuning no fifth is pure and no third. The fifths have hardly suffered. A major third, which singers left to themselves like to take as 5 to 4, is too wide by about a seventh of a semitone. We have grown up with it.</p>
+      <p>When the octave is divided into twelve equal steps, no fifth is pure and no third. The fifths have hardly suffered. A major third, which singers left to themselves like to take as 5 to 4, is too wide by about a seventh of a semitone. We have grown up with it.</p>
 
       <WhatItCosts />
 

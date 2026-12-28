@@ -1,0 +1,42 @@
+id: x.top.lens.primes.solution
+kind: solution
+cluster: top-lens
+status: draft
+title: It depends on whether −1 is a square
+gist: If −1 is a square, the sign gives nothing new and half of all numbers fail. If not, the sign repairs every failure.
+body: |-
+  *The answer*
+
+  (a) Every $q$ that is not a square modulo $p$ works, for $p=13$ for example $q=2$.
+
+  (b) For any $q$ and $q'$ there is a $k$ as in the test.
+
+  *The argument*
+
+  *Step 1.* Let $p\equiv1$ modulo $4$. Then $-1$ is a square modulo $p$ by [[nt.reciprocity.minus-one]], so $\pm k^2$ is a square for each $k$. Half of the $p-1$ remainders other than $0$ are not squares. If $q$ is one of them, there is no $k$ with $q\equiv\pm k^2$, and by [[top.lens.square]] the spaces $L(p,q)$ and $L(p,1)$ are not homotopy equivalent. The squares modulo $13$ are $0,1,3,4,9,10,12$, so one can take $q=2$.
+
+  *Step 2.* Let $p\equiv3$ modulo $4$. Then $-1$ is not a square. The squares other than $0$ form a subgroup of index $2$ in the group of the remainders other than $0$. So of $r$ and $-r$ always exactly one is a square. Choose $r$ with $r q'\equiv q$ modulo $p$. Then $r\equiv\pm k^2$ for some $k$, and $q\equiv\pm k^2q'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+solves: x.top.lens.primes
+requires:
+- atom: top.lens.square
+  capability: apply
+  reason: Pass from the spaces to a congruence.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Decide whether −1 is a square.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The sign gives nothing new
+  output: For $p\equiv1$ modulo $4$ the numbers $\pm k^2$ are the squares, and half of the remainders are not squares.
+- id: s2
+  title: The sign repairs everything
+  output: For $p\equiv3$ modulo $4$ of $r$ and $-r$ always one is a square.

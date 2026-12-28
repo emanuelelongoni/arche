@@ -1,0 +1,66 @@
+id: top.lens.group.proof
+kind: proof
+cluster: top-lens
+status: draft
+title: No power of the turn has a fixed point
+gist: The group moves every small ball away from itself, and the sphere has no loops of its own.
+body: |-
+  *The idea*
+
+  A finite group that moves every point of a Hausdorff space moves small neighbourhoods away from themselves. Then the group of the loops can be read off.
+
+  *The argument*
+
+  *Step 1.* If $g^j$ has a fixed point $(z,w)$ in $S^3$, then $p$ divides $j$. If $z\ne0$, then $\zeta^j=1$. If $z=0$, then $w\ne0$ and $\zeta^{qj}=1$, so $p$ divides $qj$ and hence $j$.
+
+  *Step 2.* Statement (a) holds. Let $x\in S^3$. The points $x,gx,\ldots,g^{p-1}x$ are different. So there is a ball $V$ around $x$ such that $V,gV,\ldots,g^{p-1}V$ are disjoint. By [[top.coverings.free-quotient]] the projection is a covering, and over each point lie $p$ points.
+
+  *Step 3.* Statement (b) holds. The sphere $S^3$ is simply connected by [[top.loops.sphere]]. So the group is isomorphic to the group of the powers of $g$ by [[top.coverings.free-quotient]].
+
+  *Step 4.* Statement (c) holds. The space is the image of the compact connected space $S^3$. A small enough neighbourhood of a point is homeomorphic to an open set of $S^3$ by the second step, and a point of $S^3$ has neighbourhoods that are homeomorphic to open balls. Let $x$ and $y$ lie in different orbits. The two orbits are finite and disjoint, so there are $\varepsilon>0$ and disjoint sets $U_x$ and $U_y$, the unions of the balls of radius $\varepsilon$ around the points of the orbits. As $g$ preserves distances, both are unions of orbits, and their images are disjoint and open. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.lens.group
+requires:
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Get a covering and its group from a free action.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Know that the sphere is simply connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No fixed points
+  output: If $g^j$ has a fixed point in $S^3$, then $p$ divides $j$.
+- id: s2
+  title: A covering
+  output: Statement (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The group
+  output: Statement (b) holds.
+  after:
+  - s2
+- id: s4
+  title: A closed space of three dimensions
+  output: Statement (c) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: p and q have no common divisor greater than 1
+  used_in:
+  - s1
+techniques:
+- atom: tech.act-freely-and-divide
+  citation: Steps 1 to 3
+  span:
+  - s1
+  - s3

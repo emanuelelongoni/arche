@@ -1,0 +1,30 @@
+id: comb.nets.false-connected.witness
+kind: witness
+cluster: comb-nets
+status: draft
+title: Two triangles with one common corner
+gist: A tile on the left never gets to the right through a single place.
+body: |-
+  Let $G$ consist of two triangles $v,l_1,l_2$ and $v,r_1,r_2$ with the common vertex $v$. It is connected, it is not a cycle, and a triangle has odd length. Let the hole be at $v$, so that four tiles lie on the other places.
+
+  If the hole goes into the left triangle, a tile from the left comes to $v$. The hole can only return to $v$ if this tile moves into the hole, and the hole is still on the left. So no tile ever changes sides. A round in the left triangle exchanges the tiles on $l_1$ and $l_2$, and a round in the right one those on $r_1$ and $r_2$. So $W_v(G)$ has only $4$ elements, and the $5!=120$ positions fall into $\frac{4!}4=6$ classes.
+
+  *What is true*
+
+  If no single vertex separates the graph, the claim holds. This is [[comb.nets.wilson]].
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+refutes: comb.nets.false-connected
+requires:
+- atom: comb.nets.group
+  capability: apply
+  reason: Count the classes from the order of the puzzle group.
+relations:
+- relation: uses
+  target: comb.nets.wilson
+  reason: What is true if no single vertex separates the graph.
+parts:
+- id: what-is-true
+  title: What is true

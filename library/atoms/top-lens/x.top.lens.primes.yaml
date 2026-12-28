@@ -1,0 +1,31 @@
+id: x.top.lens.primes
+kind: problem
+cluster: top-lens
+status: draft
+title: When the test sees something
+gist: A test with squares modulo p finds different spaces for some primes and none for others.
+body: |-
+  Let $p$ be an odd prime. If $L(p,q)$ and $L(p,q')$ are homotopy equivalent, then $q\equiv\pm k^2q'$ modulo $p$ for some integer $k$. Call this the test.
+
+  (a) Show that for $p\equiv1$ modulo $4$ there is a $q$ such that $L(p,1)$ and $L(p,q)$ are not homotopy equivalent. Find one for $p=13$.
+
+  (b) Show that for $p\equiv3$ modulo $4$ the test is passed by any two lens spaces $L(p,q)$ and $L(p,q')$.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: top.lens.square
+  capability: read
+  reason: Know where the test comes from.
+- atom: nt.reciprocity.minus-one
+  capability: read
+  reason: Know when −1 is a square modulo a prime.
+exercises:
+- atom: top.lens.square
+  capability: apply
+- atom: nt.reciprocity.minus-one
+  capability: apply
+cue: hinted
+difficulty:
+- idea

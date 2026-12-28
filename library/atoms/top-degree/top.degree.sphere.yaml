@@ -1,0 +1,29 @@
+id: top.degree.sphere
+kind: statement
+cluster: top-degree
+status: draft
+title: The degree of a map of a sphere
+gist: How often a map wraps a sphere round itself is a whole number, and one map after another multiplies these numbers.
+body: |-
+  Let $n\ge1$, let $S$ be the unit sphere and $B$ the open unit ball in $\mathbb R^n$, and let $F:S\to S$ be continuous. Let $\widehat F(x)=|x|\,F\bigl(\frac x{|x|}\bigr)$ for $x\ne0$ and $\widehat F(0)=0$. The *degree* of $F$ is $\deg F=\deg(\widehat F,B,0)$.
+
+  (a) If $f:\overline B\to\mathbb R^n$ is continuous and each $f(x)$ with $x\in S$ is a positive multiple of $F(x)$, then $\deg F=\deg(f,B,0)$. Homotopic maps $S\to S$ have the same degree.
+
+  (b) If $G:S\to S$ is continuous too, then $\deg(F\circ G)=\deg F\cdot\deg G$.
+
+  (c) If $F$ is the restriction of an orthogonal linear map $A$, then $\deg F=\det A$. If $F$ is a homotopy equivalence, in particular if it is a homeomorphism, then $\deg F$ is $1$ or $-1$.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: top.degree.degree
+  capability: read
+  reason: Know the degree of a map on a domain.
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Know homotopy equivalences.
+relations:
+- relation: generalises
+  target: top.loops.degree
+  reason: For the circle it is the number of times that a loop goes around.

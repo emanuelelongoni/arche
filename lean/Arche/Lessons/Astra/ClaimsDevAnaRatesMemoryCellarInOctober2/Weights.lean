@@ -39,5 +39,35 @@ theorem gap {a : ℝ} (ha : 0 < a) (hh : log 2 / a = 2) (x : ℝ → ℝ) (hx : 
   · linarith [e 6 (by norm_num)]
   · linarith [e t ht, exp_pos (-(t*a))]
 
+/-- Percentage of the state at time three contributed by an interval of outside input. -/
+def weight (a l r : ℝ) := 100 * ∫ s in l..r, a * exp (-a*(3-s))
+
+lemma endpoints (a l r : ℝ) :
+    weight a l r = 100 * (exp (-a*(3-r)) - exp (-a*(3-l))) := by
+  unfold weight
+  congr 1
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun s => exp (-a*(3-s)))
+  · intro s _
+    convert (((hasDerivAt_id' s).const_sub 3).const_mul (-a)).exp using 1
+    ring
+  · apply Continuous.intervalIntegrable
+    fun_prop
+
+theorem threeDays (a : ℝ) (ha : 0 < a) (hh : log 2 / a = 1) :
+    100 * exp (-a*3) = 25/2 ∧ weight a 2 3 = 50 ∧ weight a 1 2 = 25 ∧
+    weight a 0 1 = 25/2 ∧
+    100 * exp (-a*3) + weight a 0 1 + weight a 1 2 + weight a 2 3 = 100 := by
+  have h₁ : exp (-a) = 1/2 := by simpa using halve ha hh
+  have h₂ : exp (-a*2) = 1/4 := by
+    rw [show -a*2 = -a + -a by ring, exp_add, h₁]
+    norm_num
+  have h₃ : exp (-a*3) = 1/8 := by
+    rw [show -a*3 = -a*2 + -a by ring, exp_add, h₁,h₂]
+    norm_num
+  simp only [endpoints, sub_self, mul_zero, exp_zero, sub_zero, h₃,
+    show (3:ℝ)-2 = 1 by norm_num, show (3:ℝ)-1 = 2 by norm_num, mul_one, h₁,h₂]
+  norm_num
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Weights

@@ -97,4 +97,32 @@ theorem which_angles (hn : 0 < n) (x : Fin N → V n) (hu : ∀ i, ‖x i‖ = 1
     have e : ⟪x i,x j⟫ = -1 := by linarith
     exact ⟨e,by simp [angle,e,hu]⟩
 
+/-- Both possibilities occur together at equality, even in dimension two. -/
+theorem certificate :
+    (∀ {n N : ℕ} (_ : 0 < n) (x : Fin N → V n) (_ : ∀ i, ‖x i‖ = 1)
+      (_ : ∀ i j, i ≠ j → ⟪x i, x j⟫ ≤ 0),
+    N ≤ 2*n ∧ (N = 2*n →
+      (∑ i, ∑ j, f ⟪x i,x j⟫) = 2*N ∧
+      ∀ i j, i ≠ j → f ⟪x i,x j⟫ = 0 ∧
+        ((⟪x i,x j⟫ = 0 ∧ angle (x i) (x j) = π/2) ∨
+         (⟪x i,x j⟫ = -1 ∧ angle (x i) (x j) = π)))) ∧
+    f (-1/2) = -1/4 ∧
+    ∃ x : Fin 4 → V 2, (∀ i, ‖x i‖ = 1) ∧
+      (∀ i j, i ≠ j → ⟪x i, x j⟫ ≤ 0) ∧
+      ⟪x 0,x 1⟫ = 0 ∧ ⟪x 0,x 2⟫ = -1 := by
+  let x : Fin 4 → V 2 := ![!₂[1,0], !₂[0,1], !₂[-1,0], !₂[0,-1]]
+  have pair (i j : Fin 4) : ⟪x i,x j⟫ = x i 0 * x j 0 + x i 1 * x j 1 := by
+    simp [PiLp.inner_apply,Fin.sum_univ_two,mul_comm]
+  refine ⟨@which_angles, by norm_num [f], x, ?_, ?_, ?_, ?_⟩
+  · intro i
+    have h : ‖x i‖ ^ 2 = 1 := by
+      rw [← real_inner_self_eq_norm_sq,pair]
+      fin_cases i <;> norm_num [x]
+    nlinarith [norm_nonneg (x i)]
+  · intro i j h
+    rw [pair]
+    fin_cases i <;> fin_cases j <;> norm_num [x] at *
+  · rw [pair]; norm_num [x]
+  · rw [pair]; norm_num [x]
+
 end Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Angles

@@ -99,3 +99,44 @@ theorem fourteen_by_area :
       (fun i j ne => (cap_iff _ _).mp (h ne))
     omega
 
+
+def north : V := !₂[0,0,1]
+
+lemma dot (x y : V) : ⟪x,y⟫ = x 0 * y 0 + x 1 * y 1 + x 2 * y 2 := by
+  simp [PiLp.inner_apply,Fin.sum_univ_succ]; ring
+
+lemma unit_iff (x : V) : ‖x‖ = 1 ↔ ⟪x,x⟫ = 1 := by
+  rw [real_inner_self_eq_norm_sq]
+  constructor <;> intro <;> nlinarith [norm_nonneg x]
+
+lemma north_unit : ‖north‖ = 1 := by rw [unit_iff,dot]; simp [north]
+
+lemma height (x : V) : ⟪north,x⟫ = x 2 := by rw [dot]; simp [north]
+
+lemma rotate (p : V) (hp : ‖p‖ = 1) :
+    ∃ r : V ≃ₗᵢ[ℝ] V, r p = north :=
+  ⟨_, Submodule.reflection_sub (hp.trans north_unit.symm)⟩
+
+/-- Cut the equator into half-open quadrants, so any two nonzero
+horizontal projections in a common quadrant form an acute angle. -/
+private def sector (x : V) : Fin 4 :=
+  if 0 < x 0 ∧ 0 ≤ x 1 then 0 else
+  if 0 < x 1 ∧ x 0 ≤ 0 then 1 else
+  if x 0 < 0 ∧ x 1 ≤ 0 then 2 else 3
+
+private lemma sector_pos (x y : V) (hx : x 0 ≠ 0 ∨ x 1 ≠ 0)
+    (hy : y 0 ≠ 0 ∨ y 1 ≠ 0) (h : sector x = sector y) :
+    0 < x 0 * y 0 + x 1 * y 1 := by
+  have which (v : V) (hv : v 0 ≠ 0 ∨ v 1 ≠ 0) :
+      (sector v = 0 ∧ 0 < v 0 ∧ 0 ≤ v 1) ∨ (sector v = 1 ∧ 0 < v 1 ∧ v 0 ≤ 0) ∨
+      (sector v = 2 ∧ v 0 < 0 ∧ v 1 ≤ 0) ∨ (sector v = 3 ∧ v 1 < 0 ∧ 0 ≤ v 0) := by
+    unfold sector
+    split_ifs <;> grind
+  rcases which x hx with ⟨a,b,c⟩|⟨a,b,c⟩|⟨a,b,c⟩|⟨a,b,c⟩ <;>
+    rcases which y hy with ⟨d,e,f⟩|⟨d,e,f⟩|⟨d,e,f⟩|⟨d,e,f⟩ <;>
+    rw [a,d] at h <;> try contradiction
+  · exact add_pos_of_pos_of_nonneg (mul_pos b e) (mul_nonneg c f)
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg_of_nonpos_of_nonpos c f) (mul_pos b e)
+  · exact add_pos_of_pos_of_nonneg (mul_pos_of_neg_of_neg b e) (mul_nonneg_of_nonpos_of_nonpos c f)
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg c f) (mul_pos_of_neg_of_neg b e)
+

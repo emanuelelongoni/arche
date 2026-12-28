@@ -1,0 +1,27 @@
+id: fld.formula.false-inverse.witness
+kind: witness
+cluster: fld-formulas
+status: draft
+title: Five times a number, less its fifth power
+gist: A polynomial of degree five with four different critical values can be computed with a few multiplications
+  and cannot be undone by any formula.
+body: |-
+  Let $p(x)=5x-x^5$. A formula with a few multiplications and one subtraction gives it. Near $x=0$ the derivative is not $0$, since $p'(0)=5$. So there is a holomorphic inverse function $r$ on a small disc around $0$, with $r(0)=0$ and $5r(t)-r(t)^5=t$. If $r$ were given by a formula on some smaller disc, this would contradict [[fld.formula.critical-values]] (c) for $n=5$.
+
+  *What is true*
+
+  For $x^m$, $e^x$ and $\sin x$ the inverse functions have formulas, and so has the inverse function of $u(v(x))$ if those of $u$ and $v$ have. For $x^5-t$ and for the polynomial in [[x.fld.formula.chebyshev]] the degree is five too, and there is a formula.
+
+  The function $r$ is not mysterious. It has a power series, its values can be calculated as exactly as one likes, and it satisfies the differential equation $5(1-r^4)\,r'=1$. It only is not in the list of functions that one gets from the steps of a formula.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+refutes: fld.formula.false-inverse
+requires:
+- atom: fld.formula.critical-values
+  capability: apply
+  reason: No formula gives a root of $x^5-5x+t$.
+parts:
+- id: 'true'
+  title: What is true

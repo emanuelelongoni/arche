@@ -1,0 +1,73 @@
+id: top.coverings.avoid-countable.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Choose the corners one after another
+gist: Only countably many directions from a point meet the forbidden set, so each corner of a polygon near the path
+  can be chosen freely.
+body: |-
+  *The idea*
+
+  Replace the path by a polygon that stays close to it. The corners can be moved a little, and only countably many lines are bad for the next corner.
+
+  *The argument*
+
+  *Step 1.* Let $p\in\mathbb C\setminus A$. The points $q$ for which the segment from $p$ to $q$ meets $A$ lie on countably many lines, namely the lines through $p$ and a point $c\in A$. If $c$ lies on the segment, then $c\ne p$, and $q$ lies on the line through $p$ and $c$.
+
+  *Step 2.* Countably many lines do not cover an open disc. Take a circle in the disc. Each line meets it in at most two points. So countably many lines contain only countably many points of the circle, and the circle has uncountably many.
+
+  *Step 3.* There is a polygon as claimed. The set $\gamma([0,1])$ is compact, so there is $\varepsilon>0$ such that for each $s$ the disc $D_s$ with the centre $\gamma(s)$ and the radius $2\varepsilon$ lies in $U$. Since $\gamma$ is uniformly continuous, there are $k\ge2$ and $0=s_0<\cdots<s_k=1$ with $|\gamma(s)-\gamma(r)|<\varepsilon$ whenever $s$ and $r$ lie in the same interval $[s_{j-1},s_j]$. Let $p_0=a$ and $p_k=b$. Choose $p_1,\ldots,p_{k-1}$ one after another with $|p_j-\gamma(s_j)|<\varepsilon$, such that $p_j$ lies on no line through $p_{j-1}$ and a point of $A$. If $A\neq\emptyset$, this gives $p_j\notin A$, so one can go on. For $j=k-1$ choose the point such that it also lies on no line through $b$ and a point of $A$. By the first two steps this is possible, and no segment from $p_{j-1}$ to $p_j$ meets $A$. Let $\delta$ run through these segments, through the $j$th one for $s\in[s_{j-1},s_j]$.
+
+  *Step 4.* The two paths are homotopic in $U$ with fixed ends. Let $s\in[s_{j-1},s_j]$. Then $p_{j-1}$ and $p_j$ have a distance less than $2\varepsilon$ from $\gamma(s)$, so they lie in $D_s$. The disc is convex, so $\delta(s)$ lies in $D_s$ and with it the segment from $\gamma(s)$ to $\delta(s)$. So $(s,r)\mapsto(1-r)\gamma(s)+r\delta(s)$ is a homotopy in $U$. At $s=0$ and $s=1$ it does not move. $\blacksquare$
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: top.coverings.avoid-countable
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Know homotopies with fixed ends.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Few bad directions
+  output: The points q for which the segment from p to q meets A lie on countably many lines.
+- id: s2
+  title: Lines do not fill a disc
+  output: Countably many lines do not cover an open disc.
+- id: s3
+  title: The polygon
+  output: There is a polygon near the path, with the same ends, that does not meet A.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The deformation
+  output: The path and the polygon are homotopic in U with fixed ends.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $U$ is open.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $A$ is countable.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The ends of the path do not lie in $A$.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: Since the interval is compact, the path is divided into finitely many short pieces, so only finitely
+    many corners have to be chosen.
+  distance: 2
+  span:
+  - s3

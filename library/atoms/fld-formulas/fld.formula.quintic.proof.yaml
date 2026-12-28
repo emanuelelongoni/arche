@@ -1,0 +1,100 @@
+id: fld.formula.quintic.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Let one coefficient move, in a place where all goes well
+gist: Outside a thin set every value belongs to one of countably many lists of holomorphic functions, and none of
+  these can give a root, because already one moving coefficient excludes it.
+body: |-
+  *The idea*
+
+  With infinitely many logarithms there are infinitely many choices, but only countably many. So the values form countably many holomorphic functions, except at the points where something is zero. If one of these functions gave a root on a whole ball, one could let the last coefficient alone move and get a formula in one variable.
+
+  *The argument*
+
+  Let the formula have $N$ steps.
+
+  *Step 1.* On an open ball $B\subset\mathbb C^n$ every holomorphic function $h$ without zeros has a holomorphic logarithm. Let $b$ be the centre and $e^{\lambda}=h(b)$. For $z\in B$ put
+  $$g(z)=\lambda+\int_0^1\frac{\frac d{ds}h(b+s(z-b))}{h(b+s(z-b))}\,ds .$$
+  This is holomorphic in $z$, because the function under the integral is, and it is continuous in $s$ and $z$. Replace $z$ by $b+r(z-b)$ with $0\le r\le1$ and differentiate by $r$: the function $h\,e^{-g}$ is constant on the segment from $b$ to $z$. At $b$ it is $1$. So $h=e^g$.
+
+  *Step 2.* For each $i\le N$ there are a thin set $T_i$ and countably many pairs of an open ball $B$ and holomorphic functions $u_1,\ldots,u_i$ on $B$, which follow the first $i$ steps, such that every run of these steps at a point $a\notin T_i$ is $(u_1(a),\ldots,u_i(a))$ for one of the pairs with $a\in B$. For $i=0$ take the balls around $0$ with the radius $1,2,3,\ldots$ and $T_0=\emptyset$. Let the claim hold for $i-1$, and take one of the pairs. If the $i$th step is of the kinds (a), (b) or (d), add the function $u_i$ to the list. Let it be $u_j/u_k$. If $u_k$ is the function $0$ on $B$, no run that belongs to this pair can be continued, and we drop the pair. Otherwise put the zeros of $u_k$ into $T_i$. The rest of $B$ is open, and it is a union of countably many balls. Replace the pair by the pairs on these balls, each with $u_i=u_j/u_k$. Let the step be a root or a logarithm of $u_j$. If $u_j$ is the function $0$, there is no logarithm, and we drop the pair, or the only root is $u_i=0$. Otherwise put the zeros of $u_j$ into $T_i$, and take countably many balls that cover the rest. On each of them $u_j=e^g$ by the first step. All logarithms of $u_j(a)$ are the numbers $g(a)+2\pi il$ with $l\in\mathbb Z$, and all $m$th roots the numbers $e^{(g(a)+2\pi il)/m}$ with $0\le l<m$. So replace the pair by the pairs with these functions as $u_i$, countably many for each ball. In all, countably many zero sets of functions that are not $0$ have been added to $T_{i-1}$. So $T_i$ is thin [[ana.several-complex.thin]].
+
+  *Step 3.* There is a polynomial $\Delta$ in $a_1,\ldots,a_n$, not the zero polynomial, such that $f_a$ has $n-1$ different critical values if $\Delta(a)\ne0$. Let $c_1,\ldots,c_{n-1}$ be the zeros of $f_a'$, each as often as its multiplicity says. The polynomial
+  $$\prod_{j=1}^{n-1}\bigl(s-f_a(c_j)\bigr)$$
+  in $s$ has coefficients that are polynomials in $a_1,\ldots,a_n$. For it is the characteristic polynomial of the multiplication by $f_a$ on the space $\mathbb C[x]/(f_a')$. In the basis $1,x,\ldots,x^{n-2}$ the matrix of this map has polynomials in $a_1,\ldots,a_n$ as entries, because $\frac1nf_a'$ has the leading coefficient $1$ and the remainder of a division by it is found without other divisions. In the basis $e_0=1$, $e_j=(x-c_1)\cdots(x-c_j)$ for $j\le n-2$ the multiplication by $x$ sends $e_{j-1}$ to $c_je_{j-1}+e_j$ for $j<n-1$, and $e_{n-2}$ to $c_{n-1}e_{n-2}$. So it is triangular with the diagonal entries $c_1,\ldots,c_{n-1}$, and the multiplication by $f_a$ is triangular with the diagonal entries $f_a(c_1),\ldots,f_a(c_{n-1})$. Let $\Delta$ be its discriminant. If $\Delta(a)\ne0$, the numbers $f_a(c_j)$ are different, so there are $n-1$ different critical values. For $f_a=x^n-nx$ they are different by [[fld.formula.critical-values]] (c), up to the sign. So $\Delta$ is not the zero polynomial.
+
+  *Step 4.* For each pair $B$, $(u_1,\ldots,u_N)$ of the second step the function $h(a)=f_a(u_N(a))$ is not the function $0$ on $B$. Suppose it is. By the third step there is $b\in B$ with $\Delta(b)\ne0$, since a polynomial that is $0$ on a ball is the zero polynomial. For a complex number $t$ near $0$ let $b(t)=(b_1,\ldots,b_{n-1},b_n-t)$. On a small disc $D$ around $0$ the functions $t\mapsto u_i(b(t))$ are holomorphic, and they follow the steps of the formula. If one writes in front of them the steps for $t$, $b_n$ and $b_n-t$, and uses constants for the other letters, one has a formula on $D$ in the sense of [[fld.formula.formula]]. It gives $x(t)=u_N(b(t))$ with
+  $$0=f_{b(t)}(x(t))=f_b(x(t))-t .$$
+  The polynomial $p=f_b$ has degree $n\ge5$ and $n-1$ different critical values. So this contradicts [[fld.formula.critical-values]] (b).
+
+  *Step 5.* The theorem holds. Let $a$ be a point at which some value of the formula is a root of $f_a$. Then $a\in T_N$, or for one of the pairs $a$ is a zero of the function in the fourth step. So these points form a thin set. The second statement follows from [[ana.several-complex.thin]] (b) and (c). $\blacksquare$
+
+  *Remarks*
+
+  It would not do to fix all coefficients but one from the start, say to look at $x^5-5x+t$ only. A formula may break down on this family, for example because it divides by $a_1$. The fourth step chooses the place after the formula is given, where nothing breaks down.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.quintic
+requires:
+- atom: fld.formula.critical-values
+  capability: apply
+  reason: One moving coefficient already excludes a formula.
+- atom: ana.several-complex.thin
+  capability: apply
+  reason: Collect countably many zero sets.
+- atom: fld.formula.values
+  capability: read
+  reason: Know what a run is.
+- atom: fld.formula.formula
+  capability: apply
+  reason: Read the restricted functions as a formula in one variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Logarithms on a ball
+  output: On an open ball every holomorphic function without zeros has a holomorphic logarithm.
+- id: s2
+  title: Countably many lists of functions
+  output: Outside a thin set every run of the formula belongs to one of countably many lists of holomorphic functions
+    on balls.
+  after:
+  - s1
+- id: s3
+  title: Most polynomials have different critical values
+  output: There is a nonzero polynomial in the coefficients such that f_a has n-1 different critical values wherever
+    it is not zero.
+- id: s4
+  title: No list gives a root on a ball
+  output: For each list the last function is not a root of f_a on the whole ball.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The conclusion
+  output: The points at which some value is a root form a thin set.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $n\ge5$.
+  used_in:
+  - s4
+- hypothesis: The formula has finitely many steps.
+  used_in:
+  - s2
+techniques:
+- atom: tech.follow-the-way-it-is-built
+  citation: The countable list of functions is made along the steps of the formula; each step cuts away a zero set
+    and offers countably many choices.
+  distance: 2
+  span:
+  - s2

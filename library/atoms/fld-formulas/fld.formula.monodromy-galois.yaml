@@ -1,0 +1,24 @@
+id: fld.formula.monodromy-galois
+kind: statement
+cluster: fld-formulas
+status: draft
+title: The monodromy group is the Galois group
+gist: Over the field of rational functions the symmetries of the roots are exactly the permutations that come from
+  loops of the parameter.
+body: |-
+  (Jordan) Let $F\in\mathbb C(t)[x]$ have the leading coefficient $1$, a degree $n\ge1$ and a discriminant that is not $0$. Let $S$, $U$ and the monodromy group be as in [[fld.formula.monodromy-group]], let $t_0\in U$, and let $x_1,\ldots,x_n$ be the holomorphic functions near $t_0$ whose values are the roots. They generate a field $L=\mathbb C(t)(x_1,\ldots,x_n)$ of meromorphic functions near $t_0$, and this is a splitting field of $F$ over $\mathbb C(t)$.
+
+  (a) A permutation of $x_1,\ldots,x_n$ belongs to the monodromy group if and only if it is the restriction of an automorphism of $L$ that fixes every element of $\mathbb C(t)$. So the monodromy group of $F$ is isomorphic to $\operatorname{Gal}(L/\mathbb C(t))$.
+
+  (b) $F$ is irreducible over $\mathbb C(t)$ if and only if the monodromy group is transitive on the $n$ roots.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.monodromy-group
+  capability: read
+  reason: Know the permutations that loops cause.
+- atom: fld.galois.artin
+  capability: read
+  reason: Know the group of a field over the fixed field of a finite group.

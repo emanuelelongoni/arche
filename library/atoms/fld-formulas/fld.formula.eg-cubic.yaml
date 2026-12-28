@@ -1,0 +1,46 @@
+id: fld.formula.eg-cubic
+kind: example
+cluster: fld-formulas
+status: draft
+title: Cardano's formula as a list of steps
+gist: One root of a cubic with a parameter, written as a list in which every function is made from earlier ones.
+body: |-
+  Let $D$ be the disc of all $t$ with $|t-3|<1$. On $D$ the function $t^2-4$ has no zeros. Take the list
+  $$u_1=t,\quad u_2=4,\quad u_3=u_1u_1,\quad u_4=u_3-u_2,\quad u_5=\sqrt{u_4},$$
+  $$u_6=u_5-u_1,\quad u_7=\tfrac12,\quad u_8=u_6u_7,\quad u_9=\sqrt[3]{u_8},\quad u_{10}=1,\quad u_{11}=\frac{u_{10}}{u_9},\quad u_{12}=u_9+u_{11}.$$
+
+  *It is a formula on this disc*
+
+  A square root $u_5$ exists on $D$, since $u_4$ has no zeros there [[ana.conformal.star]]. We have $u_8\cdot\frac12(-u_5-u_1)=\frac14(u_1^2-u_4)=1$. So $u_8$ has no zeros either, there is a cube root $u_9$, and it has no zeros, so one may divide by it.
+
+  *It gives a root*
+
+  Let $x=u_{12}=u_9+\frac1{u_9}$. Then
+  $$x^3-3x=u_9^3+\frac1{u_9^3}=u_8+\frac1{u_8}=\tfrac12(u_5-t)+\tfrac12(-u_5-t)=-t .$$
+  So $x$ is a root of $x^3-3x+t$, for each of the $2\cdot3$ choices of the two roots.
+
+  *Along a loop*
+
+  The disc is small, but the functions can be carried on. If $t$ runs from $3$ round the point $2$ only and back, $t^2-4$ goes once round $0$, and $u_5$ comes back as $-u_5$. Then $u_8$ has become $\frac1{u_8}$, and $x$ has become one of the roots $\omega u_9+\frac1{\omega u_9}$ with $\omega^3=1$.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.formula
+  capability: recognise
+  reason: See the steps of a formula one by one.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find a square root and a cube root on a disc.
+relations:
+- relation: example-of
+  target: fld.formula.formula
+  reason: A formula with two choices, a square root inside a cube root.
+parts:
+- id: formula
+  title: It is a formula on this disc
+- id: root
+  title: It gives a root
+- id: loop
+  title: Along a loop

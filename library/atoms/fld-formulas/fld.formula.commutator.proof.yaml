@@ -1,0 +1,65 @@
+id: fld.formula.commutator.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Factors and summands commute
+gist: Along a loop a root is multiplied by a constant and a logarithm or an integral gains a constant, and going
+  back takes this away again.
+body: |-
+  *The idea*
+
+  A loop that leaves the function under the sign alone can only change the choice that was made: a factor for a root, a summand for a logarithm or an integral. Such changes do not depend on their order.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) hold. The continuation along $\alpha\beta$ continues the result of $\alpha$ along $\beta$, and the one along $\bar\alpha$ undoes the one along $\alpha$. This is (a). For (b) the continuation of $u_i$ is made from those of the earlier functions by the same step, by [[fld.formula.continues]]. A constant, $t$, a sum, a difference, a product, a quotient and an entire function of earlier functions are determined by these, so the result is $u_i$.
+
+  *Step 2.* Let $\gamma$ be a loop that brings $u_1,\ldots,u_{i-1}$ home, and let $u_i$ be a root, a logarithm or an integral of $u_j$. Then the continuation of $u_i$ along $\gamma$ ends with $\omega_\gamma u_i$ for a constant $\omega_\gamma\ne0$ if $u_i$ is a root, and with $u_i+c_\gamma$ for a constant $c_\gamma$ in the other two cases. The result is again a root, a logarithm or an integral of the same function $u_j$. Two $m$th roots of $u_j$ near $t_0$ differ by a constant factor; if $u_j$ is the function $0$, both are $0$, and we take $\omega_\gamma=1$. Two logarithms, and two integrals, differ by a constant.
+
+  *Step 3.* Part (c) holds. By (a) the loop $\alpha\beta\bar\alpha\bar\beta$ brings $u_1,\ldots,u_{i-1}$ home. If $u_i$ is of another kind than in the second step, use (b). Let $u_i$ be a root. If one continues $\omega u_i$ with a constant $\omega$, one continues $u_i$ and multiplies by $\omega$. So along the four pieces one gets one after another
+  $$u_i\;\to\;\omega_\alpha u_i\;\to\;\omega_\alpha\omega_\beta u_i\;\to\;\omega_\beta u_i\;\to\;u_i ,$$
+  because along $\bar\alpha$ the function $\omega_\alpha u_i$ goes to $u_i$, and so $u_i$ goes to $\omega_\alpha^{-1}u_i$. For a logarithm or an integral the same holds with summands:
+  $$u_i\;\to\;u_i+c_\alpha\;\to\;u_i+c_\alpha+c_\beta\;\to\;u_i+c_\beta\;\to\;u_i .\qquad\blacksquare$$
+
+  *Remarks*
+
+  The hypothesis that $\alpha$ and $\beta$ bring the earlier functions home cannot be left out. In [[x.fld.formula.two-layers]] a commutator of two loops moves a logarithm, because the function under it has changed when the second loop begins.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.commutator
+requires:
+- atom: fld.formula.continues
+  capability: apply
+  reason: The continued functions obey the same steps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Two loops, and steps without a choice
+  output: Parts (a) and (b) hold.
+- id: s2
+  title: What a loop does to a choice
+  output: Along a loop that brings the earlier functions home, a root gets a constant factor, and a logarithm or
+    an integral gets a constant summand.
+- id: s3
+  title: Four pieces
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ and $\beta$ bring $u_1,\ldots,u_{i-1}$ home.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The loops avoid the set $A$.
+  used_in:
+  - s1
+  - s2

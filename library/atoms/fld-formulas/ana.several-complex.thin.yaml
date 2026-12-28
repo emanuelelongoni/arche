@@ -1,0 +1,29 @@
+id: ana.several-complex.thin
+kind: statement
+cluster: fld-formulas
+status: draft
+title: Thin sets of points in several complex variables
+gist: Countably many zero sets of functions, each on its own ball, cannot fill a ball, and not even a region of
+  real points.
+body: |-
+  A set $T\subseteq\mathbb C^n$ is called *thin* here if there are countably many open balls $D_1,D_2,\ldots$ in $\mathbb C^n$ and holomorphic functions $h_k:D_k\to\mathbb C$, none of which is the function $0$, such that for each $a\in T$ there is a $k$ with $a\in D_k$ and $h_k(a)=0$.
+
+  (a) Subsets of thin sets and countable unions of thin sets are thin.
+
+  (b) A thin set contains no nonempty open subset of $\mathbb C^n$.
+
+  (c) If $T$ is thin, then $T\cap\mathbb R^n$ contains no nonempty open subset of $\mathbb R^n$. So near every real point there are real points that do not lie in $T$.
+
+  A thin set may be dense. For $n=1$ the thin sets are the countable sets.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: ana.several-complex.cauchy
+  capability: read
+  reason: Know holomorphic functions of several variables.
+relations:
+- relation: specialises
+  target: top.most.meagre
+  reason: Thin sets are meagre, and so are their real parts.

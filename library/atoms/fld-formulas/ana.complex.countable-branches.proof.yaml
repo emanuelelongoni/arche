@@ -1,0 +1,79 @@
+id: ana.complex.countable-branches.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Chains of rational discs
+gist: A path is only needed to choose a finite chain of discs, and the chain alone determines the function at its
+  end.
+body: |-
+  *The idea*
+
+  There are uncountably many paths. But a continuation needs only finitely many discs, these can be taken rational, and there are countably many finite lists of rational discs.
+
+  *The argument*
+
+  Call an open disc *rational* if its centre has rational coordinates and its radius is rational.
+
+  *Step 1.* For every branch $(E,h)$ with a rational disc $E$ there are rational discs $E_0,\ldots,E_k=E$ and holomorphic functions $h_j$ on $E_j$ with $h_k=h$ such that $E_0\cap D\ne\emptyset$ and $h_0=f$ on $E_0\cap D$, and such that $E_{j-1}\cap E_j\ne\emptyset$ and $h_{j-1}=h_j$ on $E_{j-1}\cap E_j$ for $1\le j\le k$. Let the continuation along $\gamma$ consist of the discs $D_s$ and the functions $f_s$ for $s\in[0,1]$. For each $s$ choose a rational disc $E'_s\subseteq D_s$ that contains $\gamma(s)$. There is an interval $I_s$, open in $[0,1]$, that contains $s$ and for which $\gamma(r)\in E'_s$ and $f_r=f_s$ near $\gamma(r)$ for all $r\in I_s$. By [[top.compact.lebesgue-number]] there are $0=r_0<r_1<\cdots<r_k=1$ and $s_0,\ldots,s_{k-1}$ such that $[r_j,r_{j+1}]\subseteq I_{s_j}$. Let $E_j=E'_{s_j}$ and $h_j=f_{s_j}$ on $E_j$ for $j<k$, and $E_k=E$, $h_k=h$. For $1\le j<k$ both $h_{j-1}$ and $h_j$ agree with $f_{r_j}$ near $\gamma(r_j)$. The result of the continuation is $f_1$, and so $h_{k-1}$ and $h_k$ agree near $\gamma(1)$. Also $h_0=f_0=f$ near $\gamma(0)$. The intersection of two discs is convex, so it is connected, and by [[ana.complex.identity]] two holomorphic functions on it that agree near one point are equal.
+
+  *Step 2.* The discs $E_0,\ldots,E_k$ determine $h$. By the identity theorem a holomorphic function on $E_0$ is determined by its values on the nonempty open set $E_0\cap D$. So $h_0$ is determined by $f$ and $E_0$. In the same way $h_j$ is determined by $h_{j-1}$, $E_{j-1}$ and $E_j$.
+
+  *Step 3.* Part (a) holds. There are countably many rational discs, so there are countably many finite lists of them. By the first two steps each branch with a rational disc belongs to such a list, and each list belongs to at most one branch.
+
+  *Step 4.* Part (b) holds. Let $(E,h)$ be a branch along $\gamma$, and let $z\in E$. Choose a rational disc $E'\subseteq E$ that contains $z$. If one continues the path $\gamma$ in $E$ to a point of $E'$, the function $h$ is a continuation there. So $(E',h)$ is a branch too. So it is enough to look at branches with rational discs. In a chain as in the first step, if $h_j$ is the function $0$, then so is $h_{j-1}$, because it is $0$ on a nonempty open set, and at last $f$ is $0$ on $D$. This is excluded. So $h$ is not $0$, and by [[ana.complex.local-form]] each zero of $h$ has a disc around it without other zeros. A closed disc in $E$ contains only finitely many of them, since it is compact, and $E$ is a union of countably many closed discs. So $h$ has countably many zeros. A countable union of countable sets is countable. $\blacksquare$
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: ana.complex.countable-branches
+requires:
+- atom: ana.complex.identity
+  capability: apply
+  reason: Two functions on a connected overlap that agree near one point are equal.
+- atom: ana.complex.local-form
+  capability: apply
+  reason: The zeros of a function that is not zero are isolated.
+- atom: top.compact.lebesgue-number
+  capability: apply
+  reason: Divide the path into finitely many pieces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A chain of discs
+  output: Every branch with a rational disc is the last member of a finite chain of functions on rational discs
+    that begins with f and in which neighbours agree on their overlap.
+- id: s2
+  title: The discs determine the functions
+  output: The discs of the chain determine the function at its end.
+- id: s3
+  title: Counting
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Zeros
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $f$ is holomorphic on $D$.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: In (b) $f$ is not the function $0$.
+  used_in:
+  - s4
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: Every point of the path has a disc that serves for a while, and because $[0,1]$ is compact finitely
+    many of these discs serve the whole path.
+  distance: 1
+  span:
+  - s1

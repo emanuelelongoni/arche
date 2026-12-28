@@ -1,0 +1,67 @@
+id: fld.formula.continues.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Avoid all zeros of all continuations
+gist: A quotient, a root and a logarithm can only fail at a zero of an earlier function, and all continuations of
+  that function together have countably many zeros.
+body: |-
+  *The idea*
+
+  Follow the way the formula is built. Only three kinds of steps can meet an obstacle, and the obstacle is always a zero. A function can have different zeros after different ways, but in all they are countably many.
+
+  *The argument*
+
+  If several functions are continued along one path, we use the same discs $D_s$ for all of them. This is possible, since one can take the smallest of finitely many discs with the same centre.
+
+  *Step 1.* Let $v$ be a holomorphic function near $\gamma(0)$ with a continuation along $\gamma$, given by functions $v_s$ on discs $D_s$. If $v_s(\gamma(s))\ne0$ for all $s$, then every $m$th root and every logarithm of $v$ near $\gamma(0)$ has a continuation along $\gamma$, whose functions are $m$th roots or logarithms of the $v_s$. Every integral of $v$ has a continuation by integrals of the $v_s$, without a condition on zeros. Make the discs smaller, so that $v_s$ has no zeros in $D_s$ in the first two cases. By [[ana.conformal.star]] there is on $D_s$ a function $w$ with $e^w=v_s$, so $e^{w/m}$ is an $m$th root of $v_s$, and there is a function $w$ with $w'=v_s$. On a connected open set two $m$th roots of a function without zeros differ by a constant factor $\omega$ with $\omega^m=1$, because their quotient is continuous and has only finitely many possible values. Two logarithms differ by a constant from $2\pi i\mathbb Z$ for the same kind of reason, and two integrals by a constant. So if a root, a logarithm or an integral of $v_s$ is given near one point of $D_s$, then multiplying $e^{w/m}$ by a constant, or adding one to $w$, extends it to all of $D_s$. As in [[ana.complex.countable-branches.proof]] divide $[0,1]$ by $0=r_0<\cdots<r_k=1$ such that on each $[r_j,r_{j+1}]$ the path lies in one disc $D_{s_j}$, with $v_r=v_{s_j}$ near $\gamma(r)$. Extend the given function to $D_{s_0}$, take the result near $\gamma(r_1)$, extend it to $D_{s_1}$, and so on. This is the continuation.
+
+  *Step 2.* There is a set $A_i$ for the first $i$ functions, for each $i$. Let $A_0=\emptyset$, and let $A_{i-1}$ be found. If $u_i$ is a step of the kinds (a), (b), (d) or (g), let $A_i=A_{i-1}$. The continuation is the constant, $t$, the sum, the difference, the product, the function $\varphi$ of a continuation, or the one from the first step. If $u_i=u_j/u_k$, then $u_k$ is not the function $0$. Let $A_i$ consist of $A_{i-1}$ and all zeros of all branches of $u_k$. If $u_i$ is a root or a logarithm of $u_j$, and $u_j$ is not the function $0$, let $A_i$ consist of $A_{i-1}$ and all zeros of all branches of $u_j$. By [[ana.complex.countable-branches]] (b) the set $A_i$ is countable. Let $\gamma$ avoid it. Then the continuation of $u_k$, or of $u_j$, is not $0$ at any point of the path. So the quotient of the continued functions is holomorphic on smaller discs, and a root or a logarithm is continued by the first step. There remains the case that $u_j$ is the function $0$. Then it has no logarithm, its root $u_i$ is $0$, and the continuation of both is $0$. The set $A=A_N$ has the property. $\blacksquare$
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.continues
+requires:
+- atom: ana.complex.countable-branches
+  capability: apply
+  reason: All branches of one function have countably many zeros together.
+- atom: ana.conformal.star
+  capability: apply
+  reason: A function without zeros on a disc has a logarithm, and every function has an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Roots, logarithms and integrals along a path
+  output: Roots and logarithms of a function can be continued along a path on which its continuation has no zero,
+    and integrals along every path on which the function can be continued.
+- id: s2
+  title: One step of the formula after another
+  output: For each i there is a countable set such that the first i functions can be continued, with the same steps,
+    along every path that avoids it.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The formula has finitely many steps.
+  used_in:
+  - s2
+- hypothesis: The divisor $u_k$ has no zero in $D$.
+  used_in:
+  - s2
+techniques:
+- atom: tech.follow-the-way-it-is-built
+  citation: The claim is proved for one function of the list after another, and each of the seven kinds of steps
+    hands it on, at the price of countably many new places to avoid.
+  distance: 1
+  span:
+  - s2
+- atom: tech.agree-on-overlaps-and-glue
+  citation: On each small disc there is a root or a logarithm, two of them differ by a constant, and the constant
+    is chosen so that neighbours agree.
+  distance: 2
+  span:
+  - s1

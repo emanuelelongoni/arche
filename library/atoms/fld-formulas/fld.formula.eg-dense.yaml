@@ -1,0 +1,52 @@
+id: fld.formula.eg-dense
+kind: example
+cluster: fld-formulas
+status: draft
+title: A short formula whose places to avoid are dense
+gist: 'Four logarithms added with incommensurable factors, and one square root: every disc of the plane contains
+  a point at which some continuation stops.'
+body: |-
+  On the disc $|t|<1$ let $w_k$ for $k=1,2,3,4$ be the function with
+  $$e^{2\pi i\,w_k(t)}=1-\frac tk,\qquad w_k(0)=0,$$
+  and let
+  $$y=w_1+\sqrt2\,w_2+i\,w_3+i\sqrt3\,w_4 .$$
+  Near a point where $y$ is not $0$ let $u=\sqrt y$. This is a formula with four logarithms and one square root.
+
+  *The function has many continuations*
+
+  If $t$ runs from $0$ once round the point $k$, counterclockwise, and round none of the other three, then $w_k$ becomes $w_k+1$ and the other three functions return. So $y$ becomes $y+s$ along suitable loops, for every number
+  $$s\in\Sigma=\{a+b\sqrt2+i(c+d\sqrt3):a,b,c,d\in\mathbb Z\}.$$
+  The set $\Sigma$ is dense in $\mathbb C$, because the numbers $a+b\sqrt2$, and the numbers $c+d\sqrt3$, come near every real number [[nt.approx.line-subgroups]].
+
+  *A zero in every disc*
+
+  Let $V$ be any open disc. We have $w_k'(t)=\frac1{2\pi i(t-k)}$. So $y'$ is a rational function with a pole at $1$. It is not $0$, and it has finitely many zeros. Make $V$ smaller, so that it contains none of these zeros and none of the points $1,2,3,4$. Continue $y$ along a path from $0$ to $V$ that avoids these four points, and let $y_V$ be the result on $V$. It is not constant, so $y_V(V)$ is open [[ana.complex.open-mapping]]. So it contains $-s$ for some $s\in\Sigma$. If one first runs through a loop that turns $y$ into $y+s$, and then goes to $V$, the result is $y_V+s$. This has a zero $z\in V$. It is a simple zero, since $y'(z)\ne0$. So the square root cannot be continued to $z$: the square of a holomorphic function has only zeros of even order.
+
+  *What follows*
+
+  The places to avoid of this formula are dense in the plane. If one removes them, no disc is left. So one cannot speak of the open set on which the formula lives, and loops must be chosen one by one, around countably many points that lie everywhere.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.continues
+  capability: read
+  reason: Know the places that a path has to avoid.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: A function that is not constant takes all values near one of its values.
+- atom: nt.approx.line-subgroups
+  capability: apply
+  reason: Two incommensurable steps lead near every real number.
+relations:
+- relation: illuminates
+  target: fld.formula.continues
+  reason: Shows that the countable set cannot be taken closed or discrete in general.
+parts:
+- id: many
+  title: The function has many continuations
+- id: zero
+  title: A zero in every disc
+- id: follows
+  title: What follows

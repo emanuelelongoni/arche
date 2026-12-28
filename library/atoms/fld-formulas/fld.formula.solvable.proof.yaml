@@ -1,0 +1,102 @@
+id: fld.formula.solvable.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Loops that bring the formula home still move the roots
+gist: The permutations of the loops that bring the first steps home contain the repeated commutators of the whole
+  group, and at the end they must leave one root alone.
+body: |-
+  *The idea*
+
+  Let the formula and the roots run along the same loop. After enough commutators the formula is home. But it gives a root all the time, so this root is home too. In a group that is not solvable the repeated commutators would still move it.
+
+  *The argument*
+
+  Let $S$ and $U=\mathbb C\setminus S$ be as in [[fld.formula.monodromy-group]]. Make $D$ smaller, so that $D\subseteq U$. Let $A$ be a countable set of places to avoid for the formula [[fld.formula.continues]]. As $D$ is not countable, there is a point $t_0\in D\setminus A$. For $0\le i\le N$ let $\Lambda_i$ be the set of all loops at $t_0$ in $U\setminus A$ that bring $u_1,\ldots,u_i$ home, and let $P_i$ be the set of the permutations of the roots of $F_{t_0}$ that these loops cause.
+
+  *Step 1.* $P_0=M$. The set $\Lambda_0$ consists of all loops at $t_0$ in $U\setminus A$. By [[top.coverings.avoid-countable]] every loop in $U$ at $t_0$ is homotopic in $U$ to one of them, and homotopic loops cause the same permutation.
+
+  *Step 2.* Each $P_i$ is a group. For $i\ge1$ it contains all commutators of elements of $P_{i-1}$, and if $u_i$ is not a root, a logarithm or an integral, then $P_i=P_{i-1}$. By [[fld.formula.commutator]] (a) the set $\Lambda_i$ contains with two loops their composition, and with a loop the same loop backwards. So $P_i$ is a group. If $\alpha,\beta\in\Lambda_{i-1}$, then $\alpha\beta\bar\alpha\bar\beta\in\Lambda_i$ by part (c). If $\alpha$ and $\beta$ cause the permutations $\pi$ and $\rho$, this loop causes $\rho^{-1}\pi^{-1}\rho\pi$, where the right factor acts first. If $\pi$ and $\rho$ run through $P_{i-1}$, this gives all commutators of elements of $P_{i-1}$. The last claim is part (b).
+
+  *Step 3.* $M^{(\ell)}\subseteq P_N$. By the first two steps $P_i$ contains $M^{(k)}$, where $k$ is the number of roots, logarithms and integrals among the first $i$ steps.
+
+  *Step 4.* All elements of $P_N$ leave the root $x_1=u_N(t_0)$ alone. Let $\gamma\in\Lambda_N$. The function $F_t(u_N(t))$ is $0$ near $t_0$, and so is its continuation along $\gamma$. So at each point of the loop the continuation of $u_N$ has as its value a root, and it is the continuous way in which $x_1$ is followed. At the end it is $u_N$ again. So $\gamma$ carries $x_1$ to $x_1$.
+
+  *Step 5.* $M^{(\ell)}=1$. Let $\pi\in M^{(\ell)}$, and let $x_i$ be any root. As $F$ is irreducible, $M$ is transitive by [[fld.formula.monodromy-galois]] (b), so there is $\mu\in M$ with $\mu(x_1)=x_i$. The group $M^{(\ell)}$ is normal in $M$, since a conjugate of a commutator is the commutator of the conjugates. So $\mu^{-1}\pi\mu\in M^{(\ell)}$, and by the last two steps $\mu^{-1}\pi\mu(x_1)=x_1$. So $\pi(x_i)=x_i$. This holds for all roots, so $\pi=1$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing is said about how the loops of the formula and those of the equation fit together at the start. They are the same loops, and only two things are asked of them: that the formula comes home, and where the roots go. The proof does not use that the places to avoid are finitely many, or that they lie apart from each other. They may be dense [[fld.formula.eg-dense]].
+
+  Khovanskii proves more. He also allows functions that have one value at each point and countably many singular points.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.solvable
+requires:
+- atom: fld.formula.continues
+  capability: apply
+  reason: Find the places that the loops have to avoid.
+- atom: fld.formula.commutator
+  capability: apply
+  reason: Bring one step after another home.
+- atom: top.coverings.avoid-countable
+  capability: apply
+  reason: Avoid them without changing a permutation.
+- atom: fld.formula.monodromy-galois
+  capability: apply
+  reason: An irreducible equation has a transitive monodromy group.
+relations:
+- relation: generalises
+  target: fld.parameter.layers
+  reason: The same commutators, now for functions with infinitely many values and for every equation with one parameter.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: All permutations at the beginning
+  output: The loops that avoid the places of the formula cause all permutations of the monodromy group.
+- id: s2
+  title: One step of the formula
+  output: P_i is a group that contains all commutators of elements of P_{i-1}, and it is equal to P_{i-1} if the
+    step is no choice.
+- id: s3
+  title: Repeated commutators
+  output: The group M^(l) is contained in P_N.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The formula follows one root
+  output: All elements of P_N leave the root alone that the formula gives.
+- id: s5
+  title: Then all roots stand still
+  output: M^(l) is trivial.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $F$ is irreducible.
+  used_in:
+  - s5
+- hypothesis: The formula gives a root on $D$.
+  used_in:
+  - s4
+- hypothesis: The formula has finitely many steps.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.follow-the-way-it-is-built
+  citation: The groups $P_i$ follow the list of steps of the formula, and each root, logarithm or integral costs
+    at most one round of commutators.
+  distance: 1
+  span:
+  - s2
+  - s3

@@ -1,0 +1,65 @@
+id: ana.several-complex.thin.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: A function that vanishes on a real region vanishes
+gist: The derivatives at a real point can be computed along real directions, so a zero set has no real region inside,
+  and Baire's theorem treats countably many zero sets at once.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds, since a countable union of countable lists can be put into one countable list.
+
+  *Step 2.* Let $h$ be holomorphic on an open ball $D\subseteq\mathbb C^n$ and not the function $0$, and let $X$ be $\mathbb C^n$ or $\mathbb R^n$. Then $Z=\{a\in D\cap X:h(a)=0\}$ contains no nonempty open subset of $X$. For $X=\mathbb C^n$ this is [[ana.several-complex.cauchy]] (c). Let $X=\mathbb R^n$, and suppose that $Z$ contains all real points near $b$. By part (b) of the same theorem $h$ is near $b$ the sum of a power series in $z-b$. Its coefficients are the partial derivatives at $b$ divided by factorials, and these can be computed along real directions, where $h$ is $0$. So all coefficients are $0$, and $h$ is $0$ near $b$. By part (c) $h$ is the function $0$, a contradiction.
+
+  *Step 3.* The set $Z$ is nowhere dense in $X$. Suppose that a nonempty open $W\subseteq X$ lies in the closure of $Z$. Then $W$ meets $Z$, so $W\cap D$ is not empty. It is open, and since $Z$ is closed in $D\cap X$, it lies in $Z$. This contradicts the second step.
+
+  *Step 4.* Parts (b) and (c) hold. By the third step $T\cap X$ is contained in a countable union of nowhere dense subsets of $X$. The space $X$ is complete. By [[top.most.baire]] such a union contains no nonempty open subset of $X$.
+
+  *Step 5.* For $n=1$ the thin sets are the countable sets. The zeros of a function that is not $0$ on a disc are countably many, by [[ana.complex.local-form]] and since the disc is a union of countably many closed discs. Conversely $z-a$ has the only zero $a$. So a countable set is thin, and as countable sets may be dense, thin sets may be dense for $n=1$. For larger $n$ take all points whose first coordinate lies in a countable dense set. $\blacksquare$
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: ana.several-complex.thin
+requires:
+- atom: ana.several-complex.cauchy
+  capability: apply
+  reason: Power series and the identity theorem.
+- atom: top.most.baire
+  capability: apply
+  reason: Countably many thin closed sets fill no region.
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Zeros in one variable are isolated.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Countable unions
+  output: Part (a) holds.
+- id: s2
+  title: No region inside a zero set
+  output: The zero set of one function contains no nonempty open set of complex points, and none of real points.
+- id: s3
+  title: Nowhere dense
+  output: The zero set is nowhere dense.
+  after:
+  - s2
+- id: s4
+  title: Baire's theorem
+  output: Parts (b) and (c) hold.
+  after:
+  - s3
+- id: s5
+  title: One variable
+  output: For one variable thin means countable, and a thin set may be dense.
+hypotheses:
+- hypothesis: None of the functions $h_k$ is the function $0$.
+  used_in:
+  - s2
+- hypothesis: There are countably many of them.
+  used_in:
+  - s1
+  - s4

@@ -1,0 +1,36 @@
+id: fld.formula.only-roots
+kind: statement
+cluster: fld-formulas
+status: draft
+title: Logarithms and integrals solve no more equations than root signs
+gist: If a root of an equation with a parameter can be written with roots, logarithms, exponentials and integrals,
+  then it can be written with root signs alone.
+body: |-
+  Let $F\in\mathbb C(t)[x]$ be irreducible with the leading coefficient $1$, and let $M$ be its monodromy group. The following are equivalent.
+
+  (a) On some disc a root of $F$ is given by a formula in the sense of [[fld.formula.formula]], with roots, logarithms, entire functions and integrals.
+
+  (b) On some disc every root of $F$ is given by a formula whose steps are only constants, $t$, the four operations and roots.
+
+  (c) $M$ is solvable.
+
+  (d) $F$ is solvable by radicals over $\mathbb C(t)$, in the sense of [[fld.galois.radicals]].
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.formula
+  capability: read
+  reason: Know the steps of a formula.
+- atom: fld.formula.monodromy-group
+  capability: read
+  reason: Know the permutations that loops cause.
+- atom: fld.galois.radicals
+  capability: read
+  reason: Know what solvable by radicals means.
+relations:
+- relation: illuminates
+  target: fld.liouville.theorem
+  reason: Liouville describes which integrals can be written without an integral sign. Here integrals are allowed
+    from the start, and they do not help to solve an equation.

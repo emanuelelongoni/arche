@@ -1,0 +1,37 @@
+id: x.fld.formula.two-layers.solution
+kind: solution
+cluster: fld-formulas
+status: draft
+title: The second loop meets another function
+gist: The square root comes home along the commutator, and the logarithm loses one full turn, because the loop round
+  1 only counts for one of the two square roots.
+body: |-
+  *Answer*
+
+  (a) The value of $u_1$ goes from $2$ to $-2$, that of $u_2$ from $0$ to $\log3+\pi i$, where $\log 3$ is real. (b) Along $\beta$ the root $u_1$ comes home, and $u_2$ gains $2\pi i$. The other pair comes home completely. (c) $u_1$ comes home, and $u_2$ becomes $u_2-2\pi i$. (d) It brings $u_2$ home.
+
+  *The argument*
+
+  (a) On the circle $t=4e^{i\theta}$ we have $\sqrt t=2e^{i\theta/2}$, which ends in $-2$. The number $2e^{i\theta/2}-1$ runs on a half circle with the centre $-1$ and the radius $2$ from $1$ through $2i-1$ to $-3$. It stays in the upper half plane between its ends. So its angle grows from $0$ to $\pi$, and the logarithm ends in $\log3+\pi i$.
+
+  (b) Near $t=1$ the root with $u_1(4)=2$ is near $1$, and $u_1-1$ is near $\frac12(t-1)$. So along the small circle it goes once round $0$ and the logarithm gains $2\pi i$. The other root is near $-1$ there. The number under the logarithm is near $-2$ and does not go round $0$. So this logarithm comes home, and the root too, since $\beta$ does not go round $0$.
+
+  (c) Follow the pair of values at $4$:
+  $$(2,\,0)\;\xrightarrow{\ \alpha\ }\;(-2,\ \log3+\pi i)\;\xrightarrow{\ \beta\ }\;(-2,\ \log3+\pi i)\;\xrightarrow{\ \bar\alpha\ }\;(2,\,0)\;\xrightarrow{\ \bar\beta\ }\;(2,\,-2\pi i).$$
+  The loop $\beta$ gives nothing when it meets the root $-2$, and $\bar\beta$ takes away $2\pi i$ when it meets the root $2$. The theorem [[fld.formula.commutator]] (c) does not apply to $u_2$, because $\alpha$ does not bring $u_1$ home.
+
+  (d) Both loops bring $u_1$ home. So by [[fld.formula.commutator]] (c) the commutator brings $u_2$ home. One can also see it directly. Along $\alpha\alpha$ the number $u_1-1$ runs once round the circle with the centre $-1$ and the radius $2$, which contains $0$. So $u_2$ gains $2\pi i$, and it gains $2\pi i$ along $\beta$. On the way back both are taken away.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+solves: x.fld.formula.two-layers
+requires:
+- atom: fld.formula.commutator
+  capability: apply
+  reason: Decide for which loops the commutator brings the logarithm home.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument

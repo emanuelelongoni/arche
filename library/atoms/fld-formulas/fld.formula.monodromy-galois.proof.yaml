@@ -1,0 +1,93 @@
+id: fld.formula.monodromy-galois.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: What no loop changes is rational
+gist: Loops act on the field of the roots, and a function in it that every loop leaves alone has one value at each
+  point and grows slowly, so it is a rational function.
+body: |-
+  *The idea*
+
+  Continuation respects sums and products, so each loop gives an automorphism. These automorphisms form a finite group. The theorem of Artin says that it is the whole Galois group as soon as one knows that only rational functions are fixed.
+
+  *The argument*
+
+  Each element of $L$ has the form $g=h/q$ with a nonzero polynomial $q\in\mathbb C[t]$ and a polynomial $h$ in $t,x_1,\ldots,x_n$ with complex coefficients. For the $x_i$ are algebraic over $\mathbb C(t)$, so $L=\mathbb C(t)[x_1,\ldots,x_n]$, and one can take a common denominator.
+
+  *Step 1.* Each loop $\gamma$ in $U$ at $t_0$ gives an automorphism $\sigma_\gamma$ of $L$ over $\mathbb C(t)$, which acts on $x_1,\ldots,x_n$ as the permutation of $\gamma$. The function $h$ is a polynomial in functions that can be continued along $\gamma$, so it can be continued, and the result $h_\gamma$ is the same polynomial in the permuted roots. Put $\sigma_\gamma(h/q)=h_\gamma/q$. This does not depend on the way in which the element is written: if $h/q=h'/q'$ near $t_0$, then $hq'-h'q$ is $0$, and so is its continuation. Continuation respects sums and products and fixes polynomials in $t$. The loop backwards gives the inverse map.
+
+  *Step 2.* The automorphisms $\sigma_\gamma$ form a finite group $G$, and it acts on $x_1,\ldots,x_n$ as the monodromy group. If two loops are run through one after the other, the automorphisms are composed. An automorphism of $L$ over $\mathbb C(t)$ is determined by what it does to $x_1,\ldots,x_n$. So $G$ has at most $n!$ elements.
+
+  *Step 3.* An element of $L$ that is fixed by $G$ lies in $\mathbb C(t)$. Let $g=h/q$ be fixed. Then $h$ is fixed too. Let $H(t)$ for $t\in U$ be the value of the continuation of $h$ along a path in $U$ from $t_0$ to $t$. Two such paths differ by a loop at $t_0$, and all loops fix $h$. So $H$ is a well defined holomorphic function on $U$. A root of a polynomial with the leading coefficient $1$ has an absolute value of at most $1$ plus the sum of the absolute values of the other coefficients. So there are $K\in\mathbb N$ and $C>0$ with
+  $$|x_i(t)|\le C\,|t-s|^{-K}\text{ near each }s\in S,\qquad|x_i(t)|\le C\,|t|^K\text{ for large }|t|,$$
+  for all continuations of the $x_i$. As $H(t)$ is a fixed polynomial in $t$ and these numbers, $H$ has bounds of the same form, with other $K$ and $C$. Let $r(t)=\prod_{s\in S}(t-s)^K$. By [[ana.complex.removable]] the function $rH$ extends to a holomorphic function on $\mathbb C$, and it is bounded by a constant times $1+|t|^M$ for some $M$. By [[x.ana.complex.polynomial-growth]] it is a polynomial. So $H$ is a rational function, and so is $g=H/q$.
+
+  *Step 4.* Part (a) holds. By the third step $L^G=\mathbb C(t)$. By [[fld.galois.artin]] $\operatorname{Aut}(L/\mathbb C(t))=G$. Use the second step.
+
+  *Step 5.* Part (b) holds. Let $R\subseteq\{x_1,\ldots,x_n\}$ be an orbit. The coefficients of $\prod_{x_i\in R}(x-x_i)$ are fixed by $G$, so they lie in $\mathbb C(t)$, and this polynomial is a factor of $F$. If $F$ is irreducible, there is only one orbit. Conversely, let $F=F_1F_2$ with two factors of positive degree. Automorphisms over $\mathbb C(t)$ carry roots of $F_1$ to roots of $F_1$, and as the roots of $F$ are different, there is more than one orbit. $\blacksquare$
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.monodromy-galois
+requires:
+- atom: fld.formula.monodromy-group
+  capability: read
+  reason: Know the covering of the roots.
+- atom: fld.galois.artin
+  capability: apply
+  reason: Find the whole group from its fixed field.
+- atom: ana.complex.removable
+  capability: apply
+  reason: Extend a function over a point at which it is bounded.
+- atom: x.ana.complex.polynomial-growth
+  capability: apply
+  reason: An entire function with polynomial growth is a polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A loop acts on the field
+  output: Each loop gives an automorphism of L over the rational functions, which acts on the roots as the permutation
+    of the loop.
+- id: s2
+  title: A finite group
+  output: These automorphisms form a finite group G, and it acts on the roots as the monodromy group.
+  after:
+  - s1
+- id: s3
+  title: What all loops leave alone
+  output: An element of L that is fixed by G is a rational function.
+  after:
+  - s1
+- id: s4
+  title: The whole Galois group
+  output: Part (a) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Orbits and factors
+  output: Part (b) holds.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The discriminant of $F$ is not $0$.
+  used_in:
+  - s1
+  - s5
+- hypothesis: The constants are all complex numbers.
+  used_in:
+  - s3
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: A loop is replaced by the automorphism that it causes on the field of the roots, and the question about
+    all loops becomes one about the field that they fix.
+  distance: 2
+  span:
+  - s1
+  - s3

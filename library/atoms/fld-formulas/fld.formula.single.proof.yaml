@@ -1,0 +1,49 @@
+id: fld.formula.single.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: There are only countably many formulas
+gist: Each formula solves a thin set of equations, and countably many thin sets together are still thin.
+body: |-
+  *The argument*
+
+  *Step 1.* There are only countably many formulas of this kind. A formula is a finite list of steps. For each step there are countably many possibilities: a constant from $Q$ or one of $n$ letters, one of four operations with two numbers of earlier steps, a function from $\Phi$, a whole number $m\ge1$ for a root, or a logarithm. So there are countably many lists of each length, and countably many in all.
+
+  *Step 2.* The union of the exceptional sets is thin. For each formula the set of all $a$ for which one of its values is a root of $f_a$ is thin, by [[fld.formula.quintic]]. Let $T$ be the union of these sets. By [[ana.several-complex.thin]] (a) it is thin. For $a\notin T$ no value of any of these formulas is a root of $f_a$. The second statement is part (c) of the same theorem. $\blacksquare$
+
+  *Remarks*
+
+  The proof shows that such equations exist, near every equation, and it does not name one. For an equation with rational coefficients, such as $x^5-x-1=0$, it says nothing: the points of $\mathbb C^n$ with rational coordinates form a countable set, and this set is thin itself. That the roots of this equation cannot be written with radicals follows from the theory of Galois. Whether exponentials and logarithms could help for such an equation is another question. Timothy Chow showed in 1999 that they do not, if Schanuel's conjecture on exponentials is true.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.single
+requires:
+- atom: fld.formula.quintic
+  capability: apply
+  reason: Each formula solves only a thin set of equations.
+- atom: ana.several-complex.thin
+  capability: apply
+  reason: Collect countably many thin sets.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Counting the formulas
+  output: There are only countably many formulas with these constants and functions.
+- id: s2
+  title: One exceptional set for all
+  output: Outside one thin set none of these formulas gives a root.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $Q$ and $\Phi$ are countable.
+  used_in:
+  - s1
+- hypothesis: $n\ge5$.
+  used_in:
+  - s2

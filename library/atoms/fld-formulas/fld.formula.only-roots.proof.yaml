@@ -1,0 +1,75 @@
+id: fld.formula.only-roots.proof
+kind: proof
+cluster: fld-formulas
+status: draft
+title: Through the group and back
+gist: A formula of any kind makes the group solvable, and Galois's theorem gives root signs for a solvable group.
+body: |-
+  *The argument*
+
+  *Step 1.* From (a) follows (c). This is [[fld.formula.solvable]].
+
+  *Step 2.* (c) and (d) are equivalent. By [[fld.formula.monodromy-galois]] the group $M$ is isomorphic to the group of a splitting field of $F$ over $\mathbb C(t)$. The field $\mathbb C(t)$ has the characteristic $0$. Use [[fld.galois.radicals]].
+
+  *Step 3.* From (d) follows (b). Let $\mathbb C(t)=K_0\subseteq\cdots\subseteq K_m$ with $K_i=K_{i-1}(b_i)$ and $b_i^{q_i}\in K_{i-1}$, and let $K_m$ contain a splitting field of $F$. We find discs $D_0\supseteq D_1\supseteq\cdots\supseteq D_m$ and homomorphisms $\varphi_i$ from $K_i$ to the field of the meromorphic functions on $D_i$, each of which agrees with the one before on $K_{i-1}$, such that every $\varphi_i(g)$ is given by a formula as in (b) on some smaller disc in $D_i$, and finitely many of them on one such disc. For $i=0$ let $D_0$ be any disc and $\varphi_0(g)=g$. Let $\varphi_{i-1}$ be found. If $b_i=0$, nothing changes. Otherwise let $c=\varphi_{i-1}(b_i^{q_i})$, which is not $0$. Let $D_i\subseteq D_{i-1}$ be a disc on which $c$ has no zeros and no poles. There is a holomorphic $\rho$ on $D_i$ with $\rho^{q_i}=c$ [[ana.conformal.star]], and
+  $$x^{q_i}-c=\prod_{\omega^{q_i}=1}(x-\omega\rho).$$
+  Let $g$ be the minimal polynomial of $b_i$ over $K_{i-1}$. It divides $x^{q_i}-b_i^{q_i}$. So its image under $\varphi_{i-1}$ divides $x^{q_i}-c$, and it has a root $\omega\rho$. So there is a homomorphism $\varphi_i$ that extends $\varphi_{i-1}$ with $\varphi_i(b_i)=\omega\rho$. Every element of $K_i$ is a polynomial in $b_i$ with coefficients in $K_{i-1}$. So its image is calculated from $\omega\rho$ and finitely many images of elements of $K_{i-1}$, which are given by formulas on a smaller disc. There $c$ is given by a formula too, and $\omega\rho$ by one more root.
+
+  The $n$ roots of $F$ in $K_m$ are different, and their images under $\varphi_m$ are $n$ different roots of $F$. So they are all the roots, and on a small enough disc they are given by formulas as in (b).
+
+  *Step 4.* From (b) follows (a), since the steps in (b) are allowed in (a). $\blacksquare$
+
+  *Remarks*
+
+  The equivalence speaks of equations with polynomials in $x$. For other questions logarithms and integrals do help: $e^x=t$ has the solution $\log t$, which no formula with root signs gives.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+proves: fld.formula.only-roots
+requires:
+- atom: fld.formula.solvable
+  capability: apply
+  reason: A formula with logarithms and integrals makes the group solvable.
+- atom: fld.formula.monodromy-galois
+  capability: apply
+  reason: The monodromy group is the Galois group.
+- atom: fld.galois.radicals
+  capability: apply
+  reason: A solvable group gives a solution by radicals.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find a root of a function without zeros on a disc.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Any formula makes the group solvable
+  output: (a) implies (c).
+- id: s2
+  title: The theorem of Galois
+  output: (c) and (d) are equivalent.
+- id: s3
+  title: From fields to functions
+  output: (d) implies (b).
+- id: s4
+  title: The way back
+  output: (b) implies (a).
+hypotheses:
+- hypothesis: $F$ is irreducible.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The coefficients are rational functions with complex constants.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.follow-the-way-it-is-built
+  citation: The tower of fields is turned into functions one storey after another, on smaller and smaller discs.
+  distance: 2
+  span:
+  - s3

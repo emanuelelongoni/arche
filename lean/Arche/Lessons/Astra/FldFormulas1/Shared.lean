@@ -470,3 +470,50 @@ def Disc.set (D : Disc) := ball D.center D.radius
 lemma Disc.mem (D : Disc) : D.center ∈ D.set := mem_ball_self D.pos
 
 end Arche.Lessons.Astra.FldFormulas1.Shared
+
+namespace Arche.Lessons.Astra.FldFormulas1.Shared
+open Set Filter Metric Polynomial
+
+/-! Formulas in n letters. A run records numbers at one point. No coherence
+of choices between different points is built into the definition. -/
+
+abbrev Coeff (n : ℕ) := Fin n → ℂ
+abbrev MapN (n : ℕ) := Coeff n → ℂ
+
+inductive Rule (n i : ℕ) where
+  | const (a : ℂ)
+  | letter (j : Fin n)
+  | add (j k : Fin i)
+  | sub (j k : Fin i)
+  | mul (j k : Fin i)
+  | div (j k : Fin i)
+  | entire (φ : Fn) (hol : Differentiable ℂ φ) (j : Fin i)
+  | root (m : ℕ) (pos : 0 < m) (j : Fin i)
+  | log (j : Fin i)
+
+abbrev Rules (n : ℕ) := ∀ i, Rule n i
+
+variable {n i : ℕ}
+
+def Rule.Holds (a : Coeff n) (u : ℕ → ℂ) (w : ℂ) : Rule n i → Prop
+  | .const c => w = c
+  | .letter j => w = a j
+  | .add j k => w = u j + u k
+  | .sub j k => w = u j - u k
+  | .mul j k => w = u j * u k
+  | .div j k => u k ≠ 0 ∧ w = u j / u k
+  | .entire φ _ j => w = φ (u j)
+  | .root m _ j => w^m = u j
+  | .log j => Complex.exp w = u j
+
+def Run (N : ℕ) (s : Rules n) (a : Coeff n) (u : ℕ → ℂ) :=
+  ∀ i < N, (s i).Holds a u (u i)
+
+def Value (i : ℕ) (s : Rules n) (a : Coeff n) (w : ℂ) :=
+  ∃ u, Run (i+1) s a u ∧ u i = w
+
+/-- Descending coefficient order. Index 0 is the coefficient of x^(n-1). -/
+def equation (a : Coeff n) : ℂ[X] :=
+  X^n + ∑ j : Fin n, C (a j) * X^(n-1-j.val)
+
+end Arche.Lessons.Astra.FldFormulas1.Shared

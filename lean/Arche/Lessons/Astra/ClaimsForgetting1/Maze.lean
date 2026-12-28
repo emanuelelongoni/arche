@@ -229,3 +229,96 @@ lemma around (z : Place m n → ℚ) (u : Post m n → ℚ) :
   simp_rw [rev,sum_neg_distrib,collect]
   rw [← sub_eq_add_neg,Finset.sum_comm (s := (univ : Finset (Fin n)))]
   simp [curl,sub_mul,sum_sub_distrib]
+
+lemma balance (z : Place m n → ℚ) :
+    (∀ u, (posts m n).pair z u = 0) ↔ ∀ i j, curl z i j = 0 := by
+  constructor
+  · intro h i j
+    have e := h (fun p => if p = some (i,j) then 1 else 0)
+    rw [around] at e
+    simpa [ite_and,mul_ite] using e
+  intro h u
+  simp [around,h]
+
+def integrate (v : ℚ) (z : Fin n → ℚ) : Fin (n+1) → ℚ :=
+  Fin.induction v (fun i a => a + z i)
+
+@[simp] lemma integrate_succ (v : ℚ) (z : Fin n → ℚ) (i : Fin n) :
+    integrate v z i.succ = integrate v z i.castSucc + z i := by
+  simp [integrate]
+
+/-- A balanced wall flow gives a room colouring by first integrating along
+the bottom row and then up each column. The four-room identity propagates
+the horizontal difference to every row. -/
+lemma potential (z : Place m n → ℚ) (h : ∀ i j, curl z i j = 0) :
+    ∃ f : Room m n → ℚ, (rooms m n).diff f = z := by
+  let bottom := integrate 0 (fun i : Fin m => z (.inl (i,0)))
+  let f : Room m n → ℚ := fun p => integrate (bottom p.1) (fun j => z (.inr (j,p.1))) p.2
+  have up (i : Fin (m+1)) (j : Fin n) : f (i,j.succ) = f (i,j.castSucc) + z (.inr (j,i)) :=
+    integrate_succ _ _ _
+  refine ⟨f,?_⟩
+  funext e
+  rcases e with ⟨i,j⟩|⟨j,i⟩
+  · change f (i.succ,j) - f (i.castSucc,j) = _
+    induction j using Fin.induction with
+    | zero =>
+      have base (i : Fin (m+1)) : f (i,0) = bottom i := by simp [f,integrate]
+      rw [base,base]
+      simp [bottom]
+    | succ j ih =>
+      rw [up,up]
+      have he := h i j
+      unfold curl at he
+      linarith
+  · change f (i,j.succ) - f (i,j.castSucc) = _
+    rw [up,add_sub_cancel_left]
+
+lemma full : (rooms m n).Connected Set.univ := by
+  have reach (x : Room m n) : (rooms m n).Reach Set.univ (0,0) x := by
+    obtain ⟨i,j⟩ := x
+    induction j using Fin.induction with
+    | zero =>
+      induction i using Fin.induction with
+      | zero => exact .refl _
+      | succ i ih => exact ih.trans (.edge (.inl (i,0)) trivial)
+    | succ j ih => exact ih.trans (.edge (.inr (j,i)) trivial)
+  exact fun x y => (reach x).symm.trans (reach y)
+
+/-- Inquiry claim ring. S marks the gaps and its complement the walls. -/
+theorem ring (S : Set (Place m n)) :
+    (rooms m n).Connected S ↔ ¬ (posts m n).Ring Sᶜ := by
+  rw [Net.ring_iff]
+  constructor
+  · rintro conn ⟨z,nz,hz,h⟩
+    obtain ⟨f,rfl⟩ := potential z ((balance z).mp h)
+    apply nz
+    funext e
+    exact sub_eq_zero.mpr ((rooms m n).constant S f
+      (fun i hi => hz i (fun hc => hc hi)) (conn _ _))
+  intro no x y
+  by_contra r
+  let R := rooms m n
+  let f := R.colour S x
+  apply no
+  refine ⟨R.diff f,?_,fun e he => R.same S x e (not_not.mp he),(balance _).mpr ?_⟩
+  · intro eq
+    have hh := R.constant Set.univ f (fun e _ => congrFun eq e) (full x y)
+    simp [f,R,Net.colour,Net.Reach.refl,r] at hh
+  intro i j
+  simp only [curl,Net.diff,R,rooms,Sum.elim_inl,Sum.elim_inr]
+  ring
+
+/-- Inquiry claim maze. The two tree edge counts are complementary. -/
+theorem certificate (S : Set (Place m n)) :
+    (rooms m n).Tree S ↔ (posts m n).Tree Sᶜ := by
+  rw [Net.count _ _ (0,0),Net.count' _ _ none,ring S]
+  have e := Fintype.card_subtype_compl (fun i => i ∈ S)
+  have size : Fintype.card S + Fintype.card (↥(Sᶜ)) = Fintype.card (Place m n) := by
+    change Fintype.card S + Fintype.card {i // i ∉ S} = _
+    rw [e,Nat.add_sub_of_le (Fintype.card_subtype_le _ _)]
+  simp [Room,Post,Place] at size ⊢
+  have count : (m+1)*(n+1)+m*n = m*(n+1)+n*(m+1)+1 := by ring
+  omega
+
+end
+end Arche.Lessons.Astra.ClaimsForgetting1.Maze

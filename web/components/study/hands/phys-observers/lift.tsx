@@ -13,7 +13,7 @@ const FILM = [0, 0.2, 0.4, 0.6, 0.8, 1];
 const SAY = [
   "It is let go once more. Whenever the lift comes, the two rows of pictures are the same.",
   "At the hand the stone was pushed, and in front of the window it begins from rest. So this is not the same fall again. For the passenger it is the fall of a stone that is only let go.",
-  "The later the lift comes, the faster the stone leaves it. A passenger could read from this how long the stone has been falling. So the ship forbids this law, if the pull is the same everywhere.",
+  "The later the lift comes, the farther the stone gets from it in one second. A passenger could read from this how long the stone has been falling. So the ship forbids this law, if the pull is the same at every place, at every time and at every speed.",
   "",
 ];
 
@@ -23,8 +23,8 @@ export default function Lift() {
   const box = useRef<SVGSVGElement>(null);
   const f = FALLS[i];
   const down = (s: number) => n1(30 + (s / f.s(LAST)) * 250);
-  // One second at the hand fills the same part of the drawing for each of the four.
-  const film = (s: number) => n1(30 + (s / f.s(1)) * 150);
+  // One scale for both rows, and the same one wherever the lift comes. For each of the four the way from the lift is longest at one end.
+  const film = (s: number) => n1(30 + (s / Math.max(f.s(1), fromLift(f, LAST, 1))) * 250);
   const [hand, lift] = [f.s(1), fromLift(f, t, 1)];
   const go = (v: number) => set((s) => ({ ...s, t: tidy(v, 0.1, 0, LAST) }));
   const when = (y: number) => {
@@ -39,7 +39,7 @@ export default function Lift() {
       <Board
         h={320}
         box={box}
-        label={`Pictures of the first second at the hand and of a second in front of the window of the lift. The ways are ${dec(hand, 1)} and ${dec(lift, 1)} metres`}
+        label={`Pictures of the first second after the release, seen from the hand, and of the first second after the meeting, seen from the lift. The ways are ${dec(hand, 1)} and ${dec(lift, 1)} metres`}
         over={<Grip svg={box} x={70} y={down(f.s(t))} now={Math.round(t * 10) / 10} min={0} max={LAST} says={`after ${dec(t, 1)} seconds`} kind="b" label="The moment at which the lift passes" move={(_, y) => go(when(y))} nudge={(d, upright) => go(t + (upright ? -d : d) / 10)} />}
       >
         <path className="pl-line" d="M70 30V280" />
@@ -59,7 +59,7 @@ export default function Lift() {
       </Board>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9.5em" } as React.CSSProperties}>
         <p>
-          The lift passes after {dec(t, 1)} seconds, with {dec(f.v(t), 1)} metres per second. In one second from then on:
+          The lift passes after {dec(t, 1)} seconds, with {dec(f.v(t), 1)} metres per second. Compare the first second after the release, seen from the hand, with the first second after the meeting, seen from the lift:
         </p>
         <p className="big">
           {dec(hand)} metres from the hand, {dec(lift)} from the lift.

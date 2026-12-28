@@ -38,15 +38,15 @@ with a number $a$ and two shifts $w$ and $b$. We call this a *steady change of o
 [^klein]: This is how one finds out [what may be said about points when none of them is zero](/read/dev.grp.actions.torsor.points-without-origin). There the observers disagreed about the origin. Now they disagree about the motion too.
 
 :::pause
-Two lightnings strike, one at the front and one at the back of the train. You ate a sandwich at noon and another at one o'clock, both in your seat. About which distance will the person beside the track agree with you, the one between the lightnings or the one between the sandwiches?
+Two lightnings strike at the same moment, one at the front and one at the back of the train. You ate a sandwich at noon and another at one o'clock, both in your seat. About which distance will the person beside the track agree with you, the one between the lightnings or the one between the sandwiches?
 +++
-If the lightnings strike *at the same time*, both of you find the same distance between them, because $tw$ is the same for both and cancels. The sandwiches were eaten at the same place for you. For the other person there were $180$ kilometres between them. So whether two events *at different times* happened at the same place is not a question about the events. It has no answer until you say who is asking.
+The lightnings strike *at the same time*. So both of you find the same distance between them, because $tw$ is the same for both and cancels. The sandwiches were eaten at the same place for you. For the other person there were $180$ kilometres between them. So whether two events *at different times* happened at the same place is not a question about the events. It has no answer until you say who is asking.
 :::
 
-Draw the events of a line, [the time upwards and the place to the side][^slant]. A body is a curve in this picture. If it moves uniformly, the curve is a straight line. A change of observer slides each horizontal line along itself, the higher the farther, like a pack of cards that is pushed. Straight lines stay straight, but if $w$ is not $0$, upright ones become slanted. Which line stands upright, is a matter of who draws.
+Draw the events of a line, [the time upwards and the place to the side][^slant]. A body is a curve in this picture. If it moves uniformly, the curve is a straight line. For the drawing let $a = 0$ and $b = 0$. Then a change of observer slides the horizontal line of the time $t$ sideways by $tw$, the higher the farther, like a pack of cards that is pushed. Straight lines stay straight, but if $w$ is not $0$, upright ones become slanted. Which line stands upright, is a matter of who draws.
 
 [^slant]: ![slant]
-  The same three bodies for two observers. Time runs upwards. One body rests for the first observer, another one for the second. The third gets faster: its curve is bent for both.
+  The same three bodies for two observers. Time runs upwards. One body rests for the first observer, another one for the second. The velocity of the third changes: its curve is bent for both.
 
 :::atom phys.observers.galilei | What all steady observers agree on
 All observers who are connected by steady changes find the same time between two events, and the same shift between two events that happen at the same time. For two events at different times any shift is right for some observer. A uniform motion with the velocity $v$ becomes one with the velocity $v + w$. So the difference of two velocities is the same for all, and for each uniform motion there is an observer for whom the body rests. The acceleration of a body at an event is the same for all.
@@ -81,7 +81,7 @@ Just then a lift goes down past the stone. It does not get faster. It goes at a 
 [*It is let go once more*][^lift]. If the principle holds, and the pull is the same here as above, then after the further time $h$ the passenger sees that the stone has fallen by $s(h)$. It is the same fall, from the beginning.
 
 [^lift]: ![lift]
-  The stone at equal intervals of time. Beside it a lift with a constant speed, which has the velocity of the stone at the second picture. From there on the stone moves away from the lift as it moved away from the hand at first.
+  The stone at equal intervals of time. Beside it a lift with a constant speed, which has the velocity of the stone at the picture marked $2$. From there on the stone moves away from the lift as it moved away from the hand at first.
 
 Meanwhile the lift has gone down by $h\,v(t)$. So from outside the stone has fallen
 
@@ -90,14 +90,14 @@ $$s(t + h) = s(t) + h\,v(t) + s(h) .$$
 :::pause
 Look at this equation for a while. What happens if one exchanges $t$ and $h$?
 +++
-On the left nothing changes, and $s(t) + s(h)$ does not change either. So what is left must not change: $h\,v(t) = t\,v(h)$, for all $t$ and $h$. Hence $\frac{v(t)}t = \frac{v(h)}h$. This quotient is always the same number.
+On the left nothing changes, and $s(t) + s(h)$ does not change either. So what is left must not change: $h\,v(t) = t\,v(h)$, for all $t$ and $h$. Put $h = 1$: then $v(t) = t\,v(1)$. The velocity is always the same multiple of the time.
 :::
 
 The velocity grows in proportion to the time. No measurement has told us so. If the assumption is right, no other fall is possible, because it does not matter whether we first wait $t$ and then $h$ or the other way round. Write $v(t) = 2ct$. Then
 
 $$s(t + h) = s(t) + 2c\,th + s(h),$$
 
-and $c\,t^2$ solves this, because $(t + h)^2 = t^2 + 2th + h^2$. Is there anything else? Let $r(t) = s(t) - c\,t^2$ be what is left over. For it the middle term is gone: $r(t + h) = r(t) + r(h)$. So $r(t)$ is $n$ times $r\bigl(\tfrac tn\bigr)$. For a stone that is let go from rest, the way in a very short time, [divided by this time, is very small][^rest], and so $n$ times $r\bigl(\tfrac tn\bigr)$ is as small as we like if $n$ is large. Nothing is left over.
+and $c\,t^2$ solves this, because $(t + h)^2 = t^2 + 2th + h^2$. Is there anything else? Let $r(t) = s(t) - c\,t^2$ be what is left over. For it the middle term is gone: $r(t + h) = r(t) + r(h)$. So $r(0) = 0$, and for $t > 0$ and each whole number $n \ge 1$ the number $r(t)$ is $n$ times $r\bigl(\tfrac tn\bigr)$. For a stone that is let go from rest, the way in a very short time, [divided by this time, is very small][^rest], and so $n$ times $r\bigl(\tfrac tn\bigr)$ is as small as we like if $n$ is large. Nothing is left over.
 
 [^rest]: This is what "from rest" means: $\frac{s(h)}h$ tends to $0$ as $h$ does. The same holds for $\frac{r(h)}h$. So $n\,r\bigl(\tfrac tn\bigr) = t \cdot \frac{r(t/n)}{t/n}$ tends to $0$.
 
@@ -132,14 +132,14 @@ So we have assumed that the pull does not depend on the height, nor on the time,
 :::pause
 A leaf falls in still air, and after a short while its speed is practically constant. Where does the argument with the lift break?
 +++
-A passenger who goes down with the leaf sees it at rest. But for this passenger there is a wind from below that holds the leaf up. At the beginning there was no wind. So what follows is not the first fall over again: the leaf stays where it is, in front of the window. The equation is false for it.
+A passenger who goes down with the leaf sees it almost at rest. But for this passenger there is a wind from below that holds the leaf up. At the beginning there was no wind. So what follows is not the first fall over again: the leaf almost stays where it is, in front of the window. The equation is false for it.
 :::
 
 For a stone that falls some metres all these assumptions are [very nearly true][^nearly], and that is something one can only find out by looking.
 
 [^nearly]: *Reported.* At the height of $400$ kilometres the pull is about a ninth weaker than on the ground, and over a tower one needs very good instruments to see the difference. At speeds that come near to that of light even the change of observer needs [another formula](/atom/geo.spacetime.velocities).
 
-*Try it.* Put a mark on the ground. Walk over it at your usual pace, let a ball fall from your hand when the hand is above the mark, and keep on walking. Most people expect the ball to stay behind. Ask a friend to film you from the side with a phone. At $1.2$ metres a second, from the height of $1.2$ metres, the ball falls for about half a second and lands about $60$ centimetres *beyond* the mark, at your side. In the film put one finger on your hand and one on the ball: they stay one above the other.
+*Try it.* Put a mark on the ground. Walk over it evenly, at your usual pace, and carry a ball in a hand that you hold still beside you. When the hand is above the mark, open it without a push, and keep on walking. Most people expect the ball to stay behind. Ask a friend to film you from the side with a phone. At $1.2$ metres a second, from the height of $1.2$ metres, the ball falls for about half a second and lands about $60$ centimetres *beyond* the mark, at your side. In the film put one finger on your hand and one on the ball: they stay nearly one above the other.
 
 :::write whole-proof proof | The square, with nothing in front of you
 Let $s$ and $v$ be real functions for $t \ge 0$ with $s(t + h) = s(t) + h\,v(t) + s(h)$ for all $t, h \ge 0$, and let $\frac{s(h)}h \to 0$ for $h \to 0$. Prove that $s(t) = s(1)\,t^2$ for all $t \ge 0$. Say in a sentence what the equation means for a falling stone.
@@ -180,7 +180,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write hat short | The hat in the river
-Someone rows upstream. Under a bridge their hat falls into the water, and they notice it only after ten minutes. They turn at once, row downstream with the same effort, and catch the hat one kilometre below the bridge. How fast is the river?
+A river flows evenly. Someone rows upstream, with a constant speed relative to the water. Under a bridge their hat falls into the water and drifts with it, and they notice it only after ten minutes. They turn at once, row downstream with the same speed relative to the water, and catch the hat one kilometre below the bridge. How fast is the river?
 +++ hint
 Describe everything from a raft that drifts with the water.
 +++
@@ -204,14 +204,14 @@ To one who falls, other falling things look as if nothing pulled at them. Einste
 [^einstein]: *Reported.* In [his long article of 1907](https://einsteinpapers.press.princeton.edu/vol2-trans/) he puts a uniform gravitational field and an accelerated observer on the same footing. This is usually called the principle of equivalence.
 
 :::write braking proof | Below decks in a train that brakes
-A train brakes, so that its velocity changes by the same amount $q$ in every second. A passenger lets a ball fall. Show that the passenger too finds the way $s(t) = t^2c'$, with a constant shift $c'$, and that this shift does not point straight down. Does the law $s = t^2c'$ show that the train moves steadily? What would show the difference?
+A train brakes evenly on a straight and level track. A passenger lets a ball fall, and the time $t$ after this the train has the velocity $w + tq$, until the ball lands. Here $q$ is a constant shift against the direction of travel, and not $0$. Show that the passenger too finds the way $s(t) = t^2c'$, with a constant shift $c'$, and that this shift does not point straight down. Does the law $s = t^2c'$ show that the train moves steadily? What would show the difference?
 +++ hint
 The window beside the passenger has moved by $\tfrac12t^2q$ more than it would have without braking.
 +++
-Let $w$ be the velocity of the train when the ball is let go. From outside the ball is at $tw + t^2c$ after the time $t$, measured from the point where it was let go, and the passenger's hand, which stays fixed in the train, is at $tw + \tfrac12t^2q$. The difference is $t^2(c - \tfrac12q) = t^2c'$ with $c' = c - \tfrac12q$. As $q$ points against the direction of travel, $c'$ points down and a little forwards. If the train loses one metre per second in each second, the ball falls along a line that is tilted by about $6$ degrees.
+From outside the ball is at $tw + t^2c$ after the time $t$, measured from the point where it was let go, and the passenger's hand, which stays fixed in the train, is at $tw + \tfrac12t^2q$. The difference is $t^2(c - \tfrac12q) = t^2c'$ with $c' = c - \tfrac12q$. As $q$ points against the direction of travel, $c'$ points down and a little forwards. If the train loses one metre per second in each second, the ball falls along a line that is tilted by about $6$ degrees.
 
-So the square law holds here too, and for this passenger every fall begins again. It cannot tell a steady train from one that brakes evenly. The direction can, if one knows where straight down is. But a thread with a weight on it hangs in the direction of $c'$ as well! Below decks, without a look outside, an even braking and [a slightly tilted and slightly stronger pull][^tilt] are the same.
+So the square law holds here too, and for this passenger every fall begins again. It cannot tell a steady train from one that brakes evenly. The direction can, if one knows where straight down is. But a thread with a weight on it that has come to rest for the passenger hangs in the direction of $c'$ as well! Below decks, without a look outside, an even braking and [a slightly tilted and slightly stronger pull][^tilt] are the same.
 :::
 
 [^tilt]: ![tilt]
-  The pull $c$, what the braking adds, and the sum $c'$. The ball falls along $c'$, and the thread hangs along $c'$.
+  The pull $c$, what the braking adds, and the sum $c'$. The ball falls along $c'$, and the thread hangs along $c'$. The tilt is drawn about three times too large.

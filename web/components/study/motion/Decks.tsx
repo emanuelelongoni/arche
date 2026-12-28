@@ -11,7 +11,7 @@ export const DECKS: DecksState = { w: 0 };
 const T = 5;
 const X = (x: number) => 150 + x * 5.2;
 const Y = (t: number) => 196 - t * 36;
-/** Places as somebody sees them who sits in a steady train: the seat, a tree outside, a car beside the track that gets faster. */
+/** Places as somebody sees them who sits in a steady train: the seat, a tree outside, a car beside the track whose velocity grows by 1.6 in each second. */
 const BODIES = [
   { name: "the seat", at: () => 0, v: () => 0 },
   { name: "a tree", at: (t: number) => 5 - 3 * t, v: () => -3 },
@@ -92,9 +92,9 @@ export function Decks({ state, onChange }: { state?: Partial<DecksState>; onChan
             </td>
           </tr>
           <tr>
-            <th scope="row">how much faster the car gets in each second</th>
+            <th scope="row">change of the car’s velocity in each second</th>
             <td>
-              <b>1.6</b>
+              <b>+1.6</b>
             </td>
           </tr>
           <tr>

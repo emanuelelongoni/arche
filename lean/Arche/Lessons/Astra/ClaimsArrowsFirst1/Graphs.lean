@@ -206,5 +206,71 @@ theorem lovasz [Finite X] [Finite Y] [Nonempty X] [Nonempty Y]
         ⟨⟨isEmptyElim, fun {x} _ => isEmptyElim x⟩⟩⟩
     rw [z G,z H]
 
+lemma allTests [Finite X] [Finite Y] {G : SimpleGraph X} {H : SimpleGraph Y}
+    (h : ∀ (V : Type u) [Finite V] (T : SimpleGraph V), Nat.card (T →g G) = Nat.card (T →g H)) :
+    Nonempty (G ≃g H) :=
+  simple G H (max (Nat.card X) (Nat.card Y)) (fun V _ T _ => h V T)
+    (le_max_left _ _) (le_max_right _ _)
+
+section Products
+
+variable {A B C : Type*}
+
+def tensor (G : SimpleGraph A) (H : SimpleGraph B) : SimpleGraph (A × B) where
+  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2
+  symm := ⟨fun _ _ h => ⟨h.1.symm,h.2.symm⟩⟩
+  loopless := ⟨fun _ h => h.1.ne rfl⟩
+
+def coordinates (T : SimpleGraph C) (G : SimpleGraph A) (H : SimpleGraph B) :
+    (T →g tensor G H) ≃ (T →g G) × (T →g H) where
+  toFun f := (⟨fun x => (f x).1,fun h => (f.map_rel' h).1⟩,
+    ⟨fun x => (f x).2,fun h => (f.map_rel' h).2⟩)
+  invFun p := ⟨fun x => (p.1 x,p.2 x),fun h => ⟨p.1.map_rel' h,p.2.map_rel' h⟩⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+lemma tensorCount (T : SimpleGraph C) (G : SimpleGraph A) (H : SimpleGraph B) :
+    Nat.card (T →g tensor G H) = Nat.card (T →g G) * Nat.card (T →g H) := by
+  rw [Nat.card_congr (coordinates T G H),Nat.card_prod]
+
+def transport (T : SimpleGraph C) {G : SimpleGraph A} {H : SimpleGraph B} (e : G ≃g H) :
+    (T →g G) ≃ (T →g H) where
+  toFun f := ⟨fun x => e (f x),fun h => e.map_rel_iff.mpr (f.map_rel' h)⟩
+  invFun f := ⟨fun x => e.symm (f x),fun h => e.symm.map_rel_iff.mpr (f.map_rel' h)⟩
+  left_inv f := RelHom.ext fun x => e.symm_apply_apply (f x)
+  right_inv f := RelHom.ext fun x => e.apply_symm_apply (f x)
+
+end Products
+
+theorem square [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y)
+    (e : tensor G G ≃g tensor H H) : Nonempty (G ≃g H) := by
+  apply allTests
+  intro V _ T
+  have h := Nat.card_congr (transport T e)
+  rw [tensorCount,tensorCount] at h
+  nlinarith
+
+abbrev line := SimpleGraph.completeGraph (Fin 2)
+
+theorem half [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y) :
+    Nonempty (tensor G line ≃g tensor H line) ↔
+      ∀ (V : Type u) [Finite V] (T : SimpleGraph V), T.IsBipartite →
+        Nat.card (T →g G) = Nat.card (T →g H) := by
+  constructor
+  · rintro ⟨e⟩ V _ T bip
+    have h := Nat.card_congr (transport T e)
+    rw [tensorCount,tensorCount] at h
+    have fin : Finite (T →g line) :=
+      Finite.of_injective (fun f : T →g line => f.toFun) (fun _ _ eq => RelHom.ext (congrFun eq))
+    exact Nat.eq_of_mul_eq_mul_right (Nat.card_pos_iff.mpr ⟨bip,fin⟩) h
+  · intro test
+    apply allTests
+    intro V _ T
+    rw [tensorCount,tensorCount]
+    by_cases h : T.IsBipartite
+    · rw [test V T h]
+    · have z : Nat.card (T →g line) = 0 := Nat.card_eq_zero.mpr (.inl (not_nonempty_iff.mp h))
+      rw [z,mul_zero,mul_zero]
+
 end
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs

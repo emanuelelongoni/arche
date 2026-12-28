@@ -50,7 +50,7 @@ readings:
       Along a path one can add up the values of a function, each multiplied by the step. If the function is the derivative of another one, only the two ends count, and a round trip gives $0$. Conversely, if a function on a disc is continuous and every triangle gives $0$, it is a derivative there. If a function has a complex derivative at every point of an open set, all triangles that lie in the set with their inside give $0$: cut one into four again and again and follow the worst part. It shrinks to a point, and near a point the
       function is almost $c+az$, which costs nothing.
     opening: >-
-      Walk round the triangle with the corners $0$, $4$ and $3i$. Take small steps, multiply each step by the place where you are, and add everything up. The smaller the steps, the closer the result is to $0$. Now multiply each step by the mirror image $\bar z$ of the place instead. The results tend to $12i$. The triangle has the area $6$. With another triangle, somewhere else, one again finds $2i$ times the area in the limit, if one walks round it counterclockwise.
+      Walk round the triangle with the corners $0$, $4$ and $3i$. Take steps, multiply each step by the place where you are, and add everything up. If the length of the longest step tends to $0$, the result tends to $0$. Now multiply each step by the mirror image $\bar z$ of the place instead. The results tend to $12i$. The triangle has the area $6$. With another triangle, somewhere else, one again finds $2i$ times the area in the limit, if one walks round it counterclockwise.
     able:
       - compute an integral along a path from the definition or from an antiderivative
       - bound such an integral by $M$ times the length of the path, if $|f|\le M$ on it
@@ -160,8 +160,8 @@ readings:
       - describe all holomorphic maps of the disc onto itself with an inverse
     needs:
       holomorphic/what-circle-know-about-inside: The value in the centre is the average over the circle.
-      holomorphic/how-rigid-such-function: Zeros stand apart, and one can divide by $z$ at a zero in $0$.
-      line-gaps/how-many-ways-can-one: On a closed bounded interval a continuous real function has a largest value. For a closed disc the page quotes [[ana.contract.compact]].
+      holomorphic/how-rigid-such-function: The zeros of a holomorphic function on a connected open set stand apart, unless it is $0$ everywhere. At a zero at $0$ one can divide by $z$.
+      line-gaps/how-many-ways-can-one: Every bounded sequence of real numbers has a convergent subsequence. That a continuous real function has a largest value on a closed disc is quoted from [[ana.contract.compact]].
     atoms: [ana.complex.open-mapping, ana.complex.fundamental-algebra, ana.complex.schwarz, ana.complex.disc-automorphisms]
     shows:
       proofs: [ana.complex.open-mapping.proof, ana.complex.fundamental-algebra.proof-by-descent, ana.complex.schwarz.proof, ana.complex.disc-automorphisms.proof]

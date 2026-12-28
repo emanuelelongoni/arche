@@ -75,7 +75,7 @@ theorem jump (G : ℝ) (hg : 0 < G) :
       _ = _ := by
         rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul, integral_pow]
         norm_num
-        <;> ring
+        ring
   refine ⟨ρ, by simp [ρ], m 1 one_pos le_rfl, ?_⟩
   intro s hs
   have p := hs.1

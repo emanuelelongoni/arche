@@ -27,8 +27,10 @@ piles:
     explanation: Person $1$ opens box $1$ and finds $3$, then box $2$ and finds $1$. Now it is the turn of person $2$. Box
       $2$ is open, so they open box $3$ and find $4$, then box $4$ and find $2$. The persons $3$ and $4$ never have a turn.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Examples.play_one_game
+      scope: "All four moves with their player, box and revealed number under the cyclic rule, and the full row."
   - id: dev.grp.permutations.best-plan.open-boxes/and-back
     marks: {purpose: what-open-boxes-change, capability: recognise, about: [grp.permutations.best-plan], needs: [], world: boxes,
       load: 2, belief: open-boxes-change-nothing}
@@ -42,8 +44,10 @@ piles:
       2, 3$. If they stay open, person $1$ opens the first, person $2$ the second and person $3$ the third. If they are closed
       again, person $3$ finds only $1$ and $2$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Examples.and_back
+      scope: "The identity arrangement wins with open boxes using the reading’s smallest-closed fallback after the two choices. Person 3 fails when boxes close again."
 - name: turns
   title: Read the row
   show: 2
@@ -72,8 +76,10 @@ piles:
     explanation: The turns are $3\,1 \mid 4\,2$, then $1 \mid 4\,2 \mid 3$, then $2\,3\,1 \mid 4$, then $4\,1 \mid 3\,2$, and
       $1 \mid 3\,4\,2$. In the third case person $1$ has opened three boxes, and in the last one person $2$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Examples.good_rows
+      scope: "Player at every position, hence every turn boundary, and all five verdicts for the two-box limit."
   - id: dev.grp.permutations.best-plan.open-boxes/fill-the-boxes
     marks: {purpose: boxes-from-the-row, capability: apply, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
     form: numbers
@@ -94,8 +100,10 @@ piles:
     explanation: Person $1$ opened box $1$ first, so $3$ lies there. Then they went to box $3$ and found $1$. The next was person
       $2$, who found $4$ in box $2$ and then $2$ in box $4$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Examples.fill_the_boxes
+      scope: "The full loop trace and the unique arrangement giving this row among all permutations of the four labels."
 - name: helpers
   title: Where the argument would break
   show: 2
@@ -109,11 +117,11 @@ piles:
     form: fault
     question: Four people look for their numbers in four boxes, and opened boxes stay open. It is always the turn of the person
       with the smallest number that is not visible yet. In a turn they may open two boxes, and they may open the second one
-      even if they have found their number in the first. What they open is told by a plan. The team wins if everybody sees
-      their number in the end. Somebody wants to prove that all plans win equally often. Which is the first line that does not
+      even if they have found their number in the first. What they open is told by a plan. The team has lost for good as soon as somebody does not
+      see their own number at the end of their turn. Somebody wants to prove that all plans win equally often. Which is the first line that does not
       follow?
     lines:
-    - Let the game go on until all boxes are open, also after a turn that has failed, and write down the numbers in the order
+    - After a loss let the remaining boxes be opened by a fixed rule, until all are open. Write down the numbers in the order
       in which they become visible. For a fixed plan, two different arrangements never give the same row.
     - There are $24$ arrangements and $24$ rows. So for each plan every row appears exactly once.
     - Each turn ends with the number of the person whose turn it is. So the turns can be read from the row.
@@ -121,7 +129,7 @@ piles:
     answer: 2
     explanation: 'A turn may go on after the own number has been found. The row $1\,2\,3\,4$ can begin with the turn $1$ or with
       the turn $1\,2$, and only the plan tells which. The conclusion is false, too. If everybody always opens two boxes, the
-      team wins for $12$ of the $24$ arrangements. If everybody stops at their own number, it wins for $10$.'
+      team wins for $12$ of the $24$ arrangements. If everybody stops exactly when they see their own number, it wins for $10$.'
     lean:
       scope: To be written.
       status: open
@@ -137,8 +145,10 @@ piles:
       row alone. The first one ends with the largest number of all, and each later one with the largest number that has not
       appeared. That the smallest number came first was only an agreement.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Largest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Largest.certificate
+      scope: "For arbitrary n and m, every causal order of fresh openings induces a bijection on rows. Counting each opening for the maximum remaining label gives the same number of wins for any two plans."
 - name: chance
   title: The best chance
   show: 2
@@ -166,8 +176,10 @@ piles:
       $\frac{120}4 + \frac{120}5 = 54$ with a cycle of length $4$ or $5$, and $120 - 54 = 66$. For $m = 1$ all cycles must have
       length $1$, and only one arrangement is like this.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Optimal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Optimal.smallTeams
+      scope: "Sharp optima 18, 66 and 1 for adaptive plans, including attainment by following loops, separate excluded cycle counts and the identity characterization. Orders list fresh openings, extended after stopping. The upper bound includes any outcomes reduced by stops or repeated looks."
   - id: dev.grp.permutations.best-plan.open-boxes/which-are-impossible
     marks: {purpose: what-a-plan-can-change, capability: recognise, about: [grp.permutations.best-plan], needs: [], world: boxes,
       load: 2, belief: one-person-tells-all}
@@ -187,5 +199,7 @@ piles:
       of at most $0.5$, and this can be reached. So on average at most $50$ people succeed. If all open the same $50$ boxes,
       exactly $50$ people find their names, every time.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Optimal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Optimal.largeTeam
+      scope: "The optimal all-team probability lies strictly between 0.3118 and 0.3119. For arbitrary adaptive fresh-box plans and outcomes diminished by stops or repeated looks each probability is at most half and mean successes at most 50. The same first fifty boxes give half for person 1 and exactly fifty successes every time."

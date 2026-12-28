@@ -8,7 +8,7 @@ gist: With other first boxes the people walk along the cycles of a composite per
 body: |-
   *Answer*
 
-  (a) The greatest chance is $\frac1{n!}$. It is reached exactly by the plans in which no two people open the same box.
+  (a) The greatest chance is $\frac1{n!}$. Among the plans without chance it is reached exactly by those in which everybody opens one box and all these boxes are different.
 
   (b) It is $1-\frac1n$.
 
@@ -20,7 +20,7 @@ body: |-
 
   *Step 2.* We show (b). A cycle longer than $n-1$ contains all points. By [[grp.permutations.cycle-of-a-point-has-uniform-length]], with $k=n$, there are $(n-1)!$ such permutations. So the share of the others is $1-\frac{(n-1)!}{n!}=1-\frac1n$.
 
-  *Step 3.* We show (c). The first slip that $p$ finds is $s(\pi(p))$, the second one $s(\pi(s(\pi(p))))$, and so on. These are the images of $p$ under the powers of $u=s\circ\pi$. So $p$ finds the own slip in the box whose place in the row is the length of the cycle of $u$ through $p$, and the team wins exactly if $u$ has no cycle longer than $m$. As $s$ runs through all permutations, so does $s\circ\pi$, each once. So the chance is the share of the permutations without a cycle longer than $m$, and by [[grp.permutations.best-plan]] no plan has a greater one. $\blacksquare$
+  *Step 3.* We show (c). The first slip that $p$ finds is $s(\pi(p))$, the second one $s(\pi(s(\pi(p))))$, and so on. These are the images of $p$ under the powers of $u=s\circ\pi$. So $p$ finds the own slip in the box whose place in the row is the length of the cycle of $u$ through $p$, and the team wins exactly if $u$ has no cycle longer than $m$. As $s$ runs through all permutations, so does $s\circ\pi$, each once. So the chance is the share of the permutations without a cycle longer than $m$, and by [[grp.permutations.best-plan]] no plan has a greater one. So this plan has the greatest possible chance for every $m$. $\blacksquare$
 source:
   path: docs/commissions/trust/boxes-and-nails.md
   original: true
@@ -41,7 +41,7 @@ parts:
 steps:
 - id: s1
   title: One box each
-  output: The greatest chance for $m=1$ is $1/n!$, reached exactly if no two people open the same box.
+  output: The greatest chance for $m=1$ is $1/n!$, reached without chance exactly if everybody opens one box and all these boxes are different.
 - id: s2
   title: All boxes but one
   output: The greatest chance for $m=n-1$ is $1-1/n$.

@@ -4,6 +4,7 @@ open MeasureTheory Set Real Filter Topology
 noncomputable section
 
 open Function Finset
+open Finset (univ mem_image mem_univ)
 open scoped Classical
 
 /-- Reading a ring from a marked bead gives a periodic binary stream. -/
@@ -63,6 +64,51 @@ lemma prim (d : ℕ) (hd : 0 < d) (x : Row) :
 /-- The orbit forgets the mark but retains orientation. -/
 def M (d : ℕ) := if hd : 0 < d then
   ((primRows d hd).image (periodicOrbit turn)).card else 0
+
+lemma marked (d : ℕ) (hd : 0 < d) : (primRows d hd).card = d * M d := by
+  let P := primRows d hd
+  let f := periodicOrbit turn
+  have h : P.card = ∑ c ∈ P.image f, (P.filter fun x => f x = c).card :=
+    card_eq_sum_card_fiberwise (fun _ => Finset.mem_image_of_mem f)
+  rw [show primRows d hd = P from rfl, h, M, dif_pos hd, mul_comm, ← smul_eq_mul, ← sum_const]
+  refine sum_congr rfl ?_
+  intro c hc
+  obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hc
+  have px := (prim d hd x).mp hx
+  have per := minimalPeriod_pos_iff_mem_periodicPts.mp (px.symm ▸ hd : 0 < minimalPeriod turn x)
+  have eq : (P.filter fun y => f y = f x) = (Finset.range d).image (fun i => turn^[i] x) := by
+    ext y
+    rw [mem_filter, Finset.mem_image]
+    constructor
+    · rintro ⟨hy,e⟩
+      have py := (prim d hd y).mp hy
+      have hy' := self_mem_periodicOrbit (minimalPeriod_pos_iff_mem_periodicPts.mp
+        (show 0 < minimalPeriod turn y by omega))
+      change y ∈ f y at hy'
+      rw [e] at hy'
+      obtain ⟨j,rfl⟩ := (mem_periodicOrbit_iff per).mp hy'
+      exact ⟨j%d, mem_range.mpr (Nat.mod_lt _ hd), by rw [← px,iterate_mod_minimalPeriod_eq]⟩
+    · rintro ⟨j,_,rfl⟩
+      exact ⟨(prim d hd _).mpr ((minimalPeriod_apply_iterate per j).trans px),
+        periodicOrbit_apply_iterate_eq per j⟩
+  rw [eq, card_image_iff.mpr, card_range]
+  intro i hi j hj e
+  rw [Finset.mem_coe,mem_range,← px] at hi hj
+  exact (iterate_eq_iterate_iff_of_lt_minimalPeriod hi hj).mp e
+
+theorem certificate (n : ℕ) (hn : 1 ≤ n) :
+    (∑ d ∈ n.divisors, d * M d) = 2^n := by
+  have h : (rows n hn).card = ∑ d ∈ n.divisors,
+      ((rows n hn).filter fun x => minimalPeriod turn x = d).card :=
+    card_eq_sum_card_fiberwise fun x hx => Nat.mem_divisors.mpr ⟨(mem n hn x).mp hx,hn.ne'⟩
+  rw [← count n hn, h]
+  refine sum_congr rfl fun d hd => ?_
+  have dv := (Nat.mem_divisors.mp hd).1
+  have pos := Nat.pos_of_dvd_of_pos dv hn
+  rw [← marked d pos]
+  congr 1
+  ext x
+  rw [mem_filter,mem,prim,and_iff_right_of_imp (fun e => e.symm ▸ dv)]
 
 end
 end Arche.Lessons.Astra.ClaimsPrimesFirst1.Beads

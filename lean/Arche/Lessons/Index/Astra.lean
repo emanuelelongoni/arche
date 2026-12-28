@@ -73,6 +73,10 @@ import Arche.Lessons.Astra.AnaFlux1.Shell
 import Arche.Lessons.Astra.AnaFlux1.Work
 import Arche.Lessons.Astra.AnaFourierCurves1.Several
 import Arche.Lessons.Astra.AnaFourierPointwiseCurves1.AnyJump
+import Arche.Lessons.Astra.AnaFractalsCurves1.Dimension
+import Arche.Lessons.Astra.AnaFractalsCurves1.Length
+import Arche.Lessons.Astra.AnaFractalsCurves1.Roofs
+import Arche.Lessons.Astra.AnaFractalsCurves2.Roof
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.InMeasure
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Linear
@@ -111,6 +115,7 @@ import Arche.Lessons.Astra.AnaRates1.Travel
 import Arche.Lessons.Astra.AnaRates2.Bucket
 import Arche.Lessons.Astra.AnaRates3.Doses
 import Arche.Lessons.Astra.AnaRates3.Taps
+import Arche.Lessons.Astra.AnaWavesCurves1.String
 import Arche.Lessons.Astra.CatModelLTopologyCategories1.Quillen
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples

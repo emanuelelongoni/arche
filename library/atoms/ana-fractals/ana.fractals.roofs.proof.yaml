@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-fractals
 status: draft
 title: What later roofs cannot change
-gist: All later zigzags vanish at the ends of a cell, so the ends fix a chord, and its slope changes by a known amount at
-  each halving.
+gist: All later zigzags vanish at the ends of a cell, so the ends fix a chord, and its slope changes by a known
+  amount at each halving.
 body: |-
   *The idea*
 
@@ -55,8 +55,8 @@ steps:
   output: Part (c) holds.
   title: How fast the curve can change
 - id: s4
-  output: If a cell of level $n$ is halved, the slope of the chord of $f$ over the left half is greater by $(2r)^n$ than
-    the slope over the whole cell, and over the right half it is smaller by $(2r)^n$.
+  output: If a cell of level $n$ is halved, the slope of the chord of $f$ over the left half is greater by $(2r)^n$
+    than the slope over the whole cell, and over the right half it is smaller by $(2r)^n$.
   title: What a halving does to a chord
   after:
   - s2
@@ -78,9 +78,15 @@ hypotheses:
   - s3
 techniques:
 - atom: tech.follow-the-way-it-is-built
-  citation: The curve is built by halving. On each cell the earlier terms are straight and the later ones form a small copy
-    of the whole curve, so every claim is read off from one halving.
+  citation: The curve is built by halving. On each cell the earlier terms are straight and the later ones form a
+    small copy of the whole curve, so every claim is read off from one halving.
   distance: 2
   span:
   - s2
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFractalsCurves1/Roofs.lean
+  declaration: Arche.Lessons.Astra.AnaFractalsCurves1.Roofs.certificate
+  scope: All four parts for every real argument and integer cell index, with the series sum, affine chord and exact
+    tail, both signed slope jumps, Hölder and slope bounds, and the shrinking secant contradiction including dyadic
+    points. Includes all nonzero real rescalings, the unit roof and a corner below the threshold.

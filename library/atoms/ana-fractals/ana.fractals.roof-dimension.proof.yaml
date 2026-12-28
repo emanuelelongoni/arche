@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-fractals
 status: draft
 title: Over each cell the curve climbs
-gist: Over each short cell the curve must pass through all heights between its middle and an end, and that needs many boxes
-  one above the other.
+gist: Over each short cell the curve must pass through all heights between its middle and an end, and that needs
+  many boxes one above the other.
 body: |-
   *The idea*
 
@@ -53,8 +53,8 @@ steps:
   output: Over each cell $I$ of level $n$ the values of $f$ fill an interval of a length of at least $\frac{r^n}2$.
   title: Heights over one cell
 - id: s2
-  output: Let $J$ be a cell of level $k$, let $n\ge k$, and let $M$ sets with a diameter of at most $2^{-n}$ cover the graph
-    over $J$; then $M\ge2^{-k}\frac{(4r)^n}6$.
+  output: Let $J$ be a cell of level $k$, let $n\ge k$, and let $M$ sets with a diameter of at most $2^{-n}$ cover
+    the graph over $J$; then $M\ge2^{-k}\frac{(4r)^n}6$.
   title: Count the sets of a covering
   after:
   - s1
@@ -81,8 +81,8 @@ hypotheses:
 - hypothesis: $r\ge\frac12$, in parts (a) and (b)
   used_in:
   - s4
-  note: In the second and third step the estimates hold for every $r$, but for $r<\frac12$ they are weaker than the bound
-    by the shadow.
+  note: In the second and third step the estimates hold for every $r$, but for $r<\frac12$ they are weaker than
+    the bound by the shadow.
 - hypothesis: $r<1$
   used_in:
   - s1
@@ -92,3 +92,9 @@ hypotheses:
   used_in:
   - s3
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFractalsCurves1/Dimension.lean
+  declaration: Arche.Lessons.Astra.AnaFractalsCurves1.Dimension.certificate
+  scope: All four parts for every nondegenerate interval and all nonzero real scale factors. Counts vertical shadows
+    and the at most three cells per covering set, passes to arbitrary diameters, uses finitely many unit translates
+    for the upper bound, and proves zero area by square covers. Includes the Hausdorff upper bound in the remark.

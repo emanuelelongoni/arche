@@ -19,3 +19,46 @@ test("the page of an inquiry ends with work to do alone, and what is written is 
   await one.getByText("Your work", { exact: true }).click();
   await expect(one.locator(".cm-content")).toContainText("I began with the turns of a square.");
 });
+
+test("a chapter of an inquiry: a piece that answers, a task with its hints, and the way to the next", async ({ page }) => {
+  const wrong: string[] = [];
+  page.on("pageerror", (e) => wrong.push(e.message));
+  await page.goto("/inquiry/polytopes");
+  await page.getByRole("link", { name: /A hundred cuts/ }).click();
+  await expect(page).toHaveURL(/\/inquiry\/polytopes\/1$/);
+
+  const piece = page.locator(".inq__piece").first();
+  await expect(piece).toContainText("The knife would take off 1 corner.");
+  await piece.getByRole("button", { name: "Cut", exact: true }).click();
+  await expect(piece).not.toContainText("The knife would take off 1 corner.");
+
+  const task = page.locator(".inq__task").first();
+  await expect(task.getByText("Our answer")).toBeVisible();
+  const ours = task.locator("details", { hasText: "Our answer" }).locator("div").first();
+  await expect(ours).toBeHidden();
+  await task.getByText("Our answer").click();
+  await expect(ours).toBeVisible();
+
+  await page.getByRole("link", { name: /Next chapter/ }).click();
+  await expect(page).toHaveURL(/\/inquiry\/polytopes\/2$/);
+  await expect(page.locator(".inq__piece").first().locator("figure")).toBeVisible();
+  expect(wrong).toEqual([]);
+});
+
+test("the answer to the question of an inquiry is kept, and shown where it is asked again", async ({ page }) => {
+  await page.goto("/inquiry/polytopes/1");
+  const now = page.locator(".inq__answer");
+  await now.locator(".cm-content").fill("A hundred walls make many corners. <b>$x$</b>");
+  await expect(now.getByText("Kept as you write.")).toBeVisible();
+  await page.reload();
+  await expect(now.locator(".cm-content")).toContainText("A hundred walls make many corners.");
+
+  // The chapter in which it is asked for the second time.
+  for (let n = 2; n < 9; n++) {
+    await page.goto(`/inquiry/polytopes/${n}`);
+    if (await now.count()) break;
+  }
+  await expect(now.locator(".recall")).toContainText("At the beginning");
+  await expect(now.locator(".recall")).toContainText("A hundred walls make many corners. <b>");
+  await expect(now.locator(".recall b")).toHaveCount(0);
+});

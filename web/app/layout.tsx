@@ -9,6 +9,7 @@ import "./fonts/newsreader.css";
 import "./globals.css";
 import "./reading.css";
 import "./study.css";
+import "./words.css";
 import "./hands.css";
 import "./goto.css";
 import "./viewbar.css";

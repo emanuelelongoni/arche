@@ -1,5 +1,6 @@
 import Arche.Lessons.EntirePaths.Monodromy
-import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib
+import Arche.Lessons.RiemannSurfaces.AlgebraicPoly
 
 /-! Local representatives of analytic continuations. A representative is used only
 as a germ at the current point of the path. The equivalence below restores the
@@ -200,5 +201,245 @@ def Home (i : ℕ) (p : Path a a) (u : ℕ → Fn) : Prop :=
   ∀ j < i, Along p (u j) (u j)
 
 def comm (p q : Path a a) : Path a a := (p.trans q).trans (p.symm.trans q.symm)
+
+end Arche.Lessons.Astra.FldFormulas1.Shared
+
+namespace Arche.Lessons.Astra.FldFormulas1.Shared
+open Set Filter Metric Polynomial
+open scoped Topology unitInterval
+open Arche.Lessons.RiemannSurfaces.AlgebraicPoly
+
+/-! Polynomial equations. The outer variable is x, the inner variable t.
+We keep the excluded set exact when clearing denominators. -/
+
+abbrev K := RatFunc ℂ
+abbrev Poly := ℂ[X][X]
+abbrev rat := algebraMap ℂ[X] K
+
+structure Represents (F : K[X]) (P : Poly) : Prop where
+  lead : P.leadingCoeff ≠ 0
+  equation : P.map rat = C (rat P.leadingCoeff) * F
+  poles : ∀ a : ℂ, P.leadingCoeff.eval a ≠ 0 ↔ ∀ i, (F.coeff i).denom.eval a ≠ 0
+
+def Regular (P : Poly) (a : ℂ) : Prop :=
+  P.leadingCoeff.eval a ≠ 0 ∧ ∀ x : ℂ, P.evalEval a x = 0 → (derivative P).evalEval a x ≠ 0
+
+abbrev Fiber (P : Poly) (a : ℂ) := {x : ℂ // P.evalEval a x = 0}
+
+variable {F : K[X]} {P : Poly} {a b c : ℂ} {p : Path a b} {q : Path b c}
+    {x : Fiber P a} {y : Fiber P b} {z : Fiber P c}
+
+/-- Continuous tracking of a root, with the two endpoint values specified. -/
+def Tracks (p : Path a b) (x : Fiber P a) (y : Fiber P b) : Prop :=
+  ∃ l : Path x.val y.val, ∀ t, P.evalEval (p t) (l t) = 0
+
+def Inside (P : Poly) (p : Path a b) := ∀ t, Regular P (p t)
+
+lemma Tracks.refl (x : Fiber P a) : Tracks (Path.refl a) x x :=
+  ⟨Path.refl x.val, fun _ => x.property⟩
+
+lemma Tracks.trans (h : Tracks p x y) (k : Tracks q y z) : Tracks (p.trans q) x z := by
+  obtain ⟨l, hl⟩ := h
+  obtain ⟨m, hm⟩ := k
+  refine ⟨l.trans m, fun t => ?_⟩
+  rw [Path.trans_apply, Path.trans_apply]
+  split_ifs
+  · exact hl _
+  · exact hm _
+
+lemma Tracks.symm (h : Tracks p x y) : Tracks p.symm y x := by
+  obtain ⟨l, hl⟩ := h
+  exact ⟨l.symm, fun t => hl (unitInterval.symm t)⟩
+
+lemma paths {R : ℂ → Prop} (hp : ∀ t, R (p t)) (hq : ∀ t, R (q t)) :
+    ∀ t, R (p.trans q t) := by
+  intro t
+  rw [Path.trans_apply]
+  split_ifs
+  · exact hp _
+  · exact hq _
+
+lemma Inside.trans (hp : Inside P p) (hq : Inside P q) : Inside P (p.trans q) :=
+  paths hp hq
+
+lemma Inside.symm (hp : Inside P p) : Inside P p.symm := fun t => hp (unitInterval.symm t)
+
+def Realizes (p : Path a b) (perm : Fiber P a ≃ Fiber P b) := ∀ x, Tracks p x (perm x)
+
+/-- A permutation belongs exactly when *one loop* tracks every sheet accordingly. -/
+def monodromy (ha : Regular P a) : Subgroup (Equiv.Perm (Fiber P a)) where
+  carrier := {perm | ∃ p : Path a a, Inside P p ∧ Realizes p perm}
+  one_mem' := ⟨Path.refl a, fun _ => ha, Tracks.refl⟩
+  mul_mem' := by
+    rintro perm other ⟨p, hp, sp⟩ ⟨q, hq, tq⟩
+    exact ⟨q.trans p, hq.trans hp, fun x => (tq x).trans (sp (other x))⟩
+  inv_mem' := by
+    rintro perm ⟨p, hp, sp⟩
+    refine ⟨p.symm, hp.symm, fun x => ?_⟩
+    have := sp (perm.symm x)
+    rw [perm.apply_symm_apply] at this
+    exact this.symm
+
+end Arche.Lessons.Astra.FldFormulas1.Shared
+
+namespace Arche.Lessons.Astra.FldFormulas1.Shared
+open Set Filter Metric Polynomial
+open scoped Topology unitInterval
+
+/-! The field of meromorphic germs. Equality is on a punctured neighbourhood,
+so a removable singularity does not introduce a spurious new element. -/
+
+variable {a b c : ℂ} {f g : Fn}
+
+abbrev Punctured (a : ℂ) := Germ (𝓝[≠] a) ℂ
+
+def meroRing (a : ℂ) : Subring (Punctured a) where
+  carrier := {u | ∃ f : Fn, MeromorphicAt f a ∧ (f : Punctured a) = u}
+  zero_mem' := ⟨0, MeromorphicAt.const 0 a, rfl⟩
+  one_mem' := ⟨1, MeromorphicAt.const 1 a, rfl⟩
+  add_mem' := by
+    rintro _ _ ⟨f, hf, rfl⟩ ⟨g, hg, rfl⟩
+    exact ⟨f + g, hf.add hg, rfl⟩
+  mul_mem' := by
+    rintro _ _ ⟨f, hf, rfl⟩ ⟨g, hg, rfl⟩
+    exact ⟨f * g, hf.mul hg, rfl⟩
+  neg_mem' := by
+    rintro _ ⟨f, hf, rfl⟩
+    exact ⟨-f, hf.neg, rfl⟩
+
+abbrev Mer (a : ℂ) := ↥(meroRing a)
+
+def localMer (hf : MeromorphicAt f a) : Mer a := ⟨f, f, hf, rfl⟩
+
+theorem merField (a : ℂ) : IsField (Mer a) := by
+  refine ⟨⟨0, 1, zero_ne_one⟩, mul_comm, ?_⟩
+  rintro ⟨_, f, hf, rfl⟩ ne
+  rcases hf.eventually_eq_zero_or_eventually_ne_zero with hz | hn
+  · exact (ne (Subtype.ext (Germ.coe_eq.mpr (show f =ᶠ[𝓝[≠] a] (0 : Fn) from hz)))).elim
+  · refine ⟨localMer hf.inv, Subtype.ext ?_⟩
+    change ((f * f⁻¹ : Fn) : Punctured a) = ((1 : Fn) : Punctured a)
+    exact Germ.coe_eq.mpr (hn.mono fun _ he => mul_inv_cancel₀ he)
+
+instance (a : ℂ) : Field (Mer a) := (merField a).toField
+
+def localHol (hf : AnalyticAt ℂ f a) : Mer a := localMer hf.meromorphicAt
+
+lemma localHol_eq {df : AnalyticAt ℂ f a} {dg : AnalyticAt ℂ g a} :
+    localHol df = localHol dg ↔ f =ᶠ[𝓝 a] g := by
+  exact (Subtype.ext_iff.trans Germ.coe_eq).trans
+    (df.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE dg.continuousAt)
+
+lemma poly_nonzero {q : ℂ[X]} (hq : q ≠ 0) : ∀ᶠ z in 𝓝[≠] a, q.eval z ≠ 0 := by
+  classical
+  filter_upwards [((q.roots.toFinset.eventually_cofinite_notMem).filter_mono
+    (nhdsNE_le_cofinite a))] with z hz
+  exact fun h => hz (Multiset.mem_toFinset.mpr ((mem_roots hq).mpr h))
+
+def asMer (a : ℂ) (r : K) : Mer a := localMer (f := fun z => RatFunc.eval (RingHom.id ℂ) z r)
+  ((r.num.differentiable.analyticAt a).meromorphicAt.div
+    (r.denom.differentiable.analyticAt a).meromorphicAt)
+
+def rational (a : ℂ) : K →+* Mer a where
+  toFun := asMer a
+  map_zero' := by
+    apply Subtype.ext
+    apply Germ.coe_eq.mpr
+    exact Eventually.of_forall fun z => RatFunc.eval_zero _ _
+  map_one' := by
+    apply Subtype.ext
+    apply Germ.coe_eq.mpr
+    exact Eventually.of_forall fun z => RatFunc.eval_one _ _
+  map_add' u v := by
+    apply Subtype.ext
+    apply Germ.coe_eq.mpr
+    filter_upwards [poly_nonzero (RatFunc.denom_ne_zero u),
+      poly_nonzero (RatFunc.denom_ne_zero v)] with z hu hv
+    exact RatFunc.eval_add _ _ hu hv
+  map_mul' u v := by
+    apply Subtype.ext
+    apply Germ.coe_eq.mpr
+    filter_upwards [poly_nonzero (RatFunc.denom_ne_zero u),
+      poly_nonzero (RatFunc.denom_ne_zero v)] with z hu hv
+    exact RatFunc.eval_mul _ _ hu hv
+
+instance (a : ℂ) : Algebra K (Mer a) := (rational a).toAlgebra
+
+lemma base_poly (a : ℂ) (q : ℂ[X]) :
+    algebraMap K (Mer a) (rat q) = localHol (q.differentiable.analyticAt a) := by
+  apply Subtype.ext
+  apply Germ.coe_eq.mpr
+  filter_upwards with z
+  change RatFunc.eval (RingHom.id ℂ) z (rat q) = q.eval z
+  simp [rat, RatFunc.eval, RatFunc.num_algebraMap, RatFunc.denom_algebraMap]
+
+end Arche.Lessons.Astra.FldFormulas1.Shared
+
+namespace Arche.Lessons.Astra.FldFormulas1.Shared
+open Set Filter Metric Polynomial
+open scoped Topology unitInterval
+variable {a b c : ℂ} {f g h k : Fn} {p : Path a b} {q : Path b c}
+  {x : Mer a} {y y' : Mer b} {z : Mer c}
+
+def Carried (p : Path a b) (x : Mer a) (y : Mer b) : Prop :=
+  ∃ (f g : Fn) (df : AnalyticAt ℂ f a) (dg : AnalyticAt ℂ g b),
+    localHol df = x ∧ localHol dg = y ∧ Along p f g
+
+lemma Along.change (H : Along p f g) (hf : f =ᶠ[𝓝 a] h) (hg : g =ᶠ[𝓝 b] k) :
+    Along p h k := by
+  obtain ⟨F, hF, e, e'⟩ := H
+  exact ⟨F, hF, e.trans hf, e'.trans hg⟩
+
+lemma carried_iff {df : AnalyticAt ℂ f a} {dg : AnalyticAt ℂ g b} :
+    Carried p (localHol df) (localHol dg) ↔ Along p f g := by
+  constructor
+  · rintro ⟨_, _, _, _, ef, eg, H⟩
+    exact H.change (localHol_eq.mp ef) (localHol_eq.mp eg)
+  · exact fun H => ⟨_, _, _, _, rfl, rfl, H⟩
+
+lemma Carried.unique (h : Carried p x y) (k : Carried p x y') : y = y' := by
+  obtain ⟨f, g, df, dg, rfl, rfl, H⟩ := h
+  obtain ⟨u, v, du, dv, eu, rfl, K⟩ := k
+  exact localHol_eq.mpr (H.unique (K.change (localHol_eq.mp eu) (.refl _ _)))
+
+lemma Carried.symm (h : Carried p x y) : Carried p.symm y x := by
+  obtain ⟨_, _, _, _, rfl, rfl, H⟩ := h
+  exact carried_iff.mpr H.symm
+
+lemma Carried.trans (h : Carried p x y) (k : Carried q y z) : Carried (p.trans q) x z := by
+  obtain ⟨_, _, _, _, rfl, rfl, H⟩ := h
+  obtain ⟨_, _, _, _, eu, rfl, K⟩ := k
+  exact carried_iff.mpr (H.trans (K.change (localHol_eq.mp eu) (.refl _ _)))
+
+lemma Carried.add {x' : Mer a} (h : Carried p x y) (k : Carried p x' y') :
+    Carried p (x+x') (y+y') := by
+  obtain ⟨f, g, df, dg, rfl, rfl, F, hF, e, e'⟩ := h
+  obtain ⟨u, v, du, dv, rfl, rfl, G, hG, d, d'⟩ := k
+  refine ⟨_, _, df.add du, dg.add dv, rfl, rfl, F+G, ⟨?_, ?_⟩, e.add d, e'.add d'⟩
+  · exact fun t => (hF.analytic t).add (hG.analytic t)
+  · exact fun t => ((hF.near t).and (hG.near t)).mono fun _ m => m.1.add m.2
+
+lemma Carried.mul {x' : Mer a} (h : Carried p x y) (k : Carried p x' y') :
+    Carried p (x*x') (y*y') := by
+  obtain ⟨f, g, df, dg, rfl, rfl, F, hF, e, e'⟩ := h
+  obtain ⟨u, v, du, dv, rfl, rfl, G, hG, d, d'⟩ := k
+  refine ⟨_, _, df.mul du, dg.mul dv, rfl, rfl, F*G, ⟨?_, ?_⟩, e.mul d, e'.mul d'⟩
+  · exact fun t => (hF.analytic t).mul (hG.analytic t)
+  · exact fun t => ((hF.near t).and (hG.near t)).mono fun _ m => m.1.mul m.2
+
+def polyMer (a : ℂ) (q : ℂ[X]) := algebraMap K (Mer a) (rat q)
+
+lemma poly_ne {q : ℂ[X]} (hq : q ≠ 0) : polyMer a q ≠ 0 :=
+  (_root_.map_ne_zero (algebraMap K (Mer a))).mpr (RatFunc.algebraMap_ne_zero hq)
+
+lemma carry_poly (p : Path a b) (q : ℂ[X]) : Carried p (polyMer a q) (polyMer b q) := by
+  rw [polyMer, polyMer, base_poly, base_poly, carried_iff]
+  exact ⟨fun _ => q.eval, ⟨fun _ => q.differentiable.analyticAt _,
+    fun _ => .of_forall fun _ => .refl _ _⟩, .refl _ _, .refl _ _⟩
+
+/-- Representing the germ of a specified root on a single local sheet. -/
+structure Sheet (P : Poly) (a x : ℂ) (f : Fn) : Prop where
+  an : AnalyticAt ℂ f a
+  val : f a = x
+  root : ∀ᶠ t in 𝓝 a, P.evalEval t (f t) = 0
 
 end Arche.Lessons.Astra.FldFormulas1.Shared

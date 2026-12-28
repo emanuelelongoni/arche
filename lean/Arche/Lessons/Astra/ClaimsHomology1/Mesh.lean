@@ -60,6 +60,21 @@ theorem edge_pivots : pivots 144 links = 63 := by decide +kernel
 theorem shell_pivots : pivots 72 (strips shell) = 71 := by decide +kernel
 theorem solid_pivots : pivots 96 (strips solid) = 76 := by decide +kernel
 
+lemma enumeration : faces.Nodup ∧ (∀ f : Face, f ∈ faces) ∧
+    (faces.filter shell).length = 72 ∧ (faces.filter solid).length = 96 := by
+  refine ⟨?_,?_,?_,?_⟩
+  · decide +kernel
+  · rintro ⟨r,i,j,k⟩
+    simp [faces]
+  · decide +kernel
+  · decide +kernel
+
+/-- No spurious one- or zero-cells in the common grid. -/
+theorem used : (∀ e : Fin 144, ∃ f : Face, shell f = true ∧
+    let (a,b,c,d) := border f; e = a ∨ e = b ∨ e = c ∨ e = d) ∧
+    (∀ v : Fin 64, ∃ e : Fin 144, (ends e).testBit v.val = true) := by
+  constructor <;> decide +kernel
+
 noncomputable section
 
 def d₁ : (Fin 144 → K) →ₗ[K] (Fin 64 → K) where
@@ -91,3 +106,48 @@ lemma cycles : finrank K (LinearMap.ker d₁) = 81 := by
   rw [image,Bits.rank 64 144 links (by decide +kernel) bound,edge_pivots,
     Module.finrank_pi,Fintype.card_fin] at h
   omega
+
+def boundaries (p : Face → Bool) := rows 144 (strips p)
+
+lemma closed (p : Face → Bool) : boundaries p ≤ LinearMap.ker d₁ := by
+  have check : ∀ f : Face, let (a,b,c,d) := border f
+      ends a ^^^ ends b ^^^ ends c ^^^ ends d = 0 := by decide +kernel
+  rw [boundaries,row_le]
+  intro x hx
+  obtain ⟨f,_,rfl⟩ := List.mem_map.mp hx
+  have h := check f
+  rw [LinearMap.mem_ker,rim]
+  cases he : border f with
+  | mk a t =>
+    obtain ⟨b,c,d⟩ := t
+    rw [he] at h
+    simp only [bits_xor,bits_single,map_add,single]
+    rw [← bits_xor,← bits_xor,← bits_xor,h]
+    ext
+    simp [bits]
+
+def holes (p : Face → Bool) :=
+  finrank K ((LinearMap.ker d₁) ⧸ (boundaries p).comap (LinearMap.ker d₁).subtype)
+
+lemma count (p : Face → Bool) (n : ℕ) (len : (strips p).length = n) :
+    holes p + pivots n (strips p) = 81 := by
+  have sm : ∀ f, rim f < 2 ^ 144 := by decide +kernel
+  have bound : ∀ x ∈ strips p, x < 2 ^ 144 := by
+    intro x hx
+    obtain ⟨f,_,rfl⟩ := List.mem_map.mp hx
+    exact sm f
+  have h := ((boundaries p).comap (LinearMap.ker d₁).subtype).finrank_quotient_add_finrank
+  rw [(comapSubtypeEquivOfLe (closed p)).finrank_eq,cycles,boundaries,
+    Bits.rank 144 n (strips p) len.le bound] at h
+  exact h
+
+theorem numbers : holes shell = 10 ∧ holes solid = 5 := by
+  have hs := count shell 72 (by decide +kernel)
+  have hw := count solid 96 (by decide +kernel)
+  rw [shell_pivots] at hs
+  rw [solid_pivots] at hw
+  omega
+
+end
+
+end Arche.Lessons.Astra.ClaimsHomology1.Mesh

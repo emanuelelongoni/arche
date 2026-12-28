@@ -58,7 +58,7 @@ This is the sharp rule. It is right for every polynomial of degree at most $3$. 
 
 [^four]: Take the old times $0$ and $h$. Then $t$ gives $2 = \alpha + \gamma + \delta$, $t^2$ gives $4 = \alpha + 2\gamma$, and $t^3$ gives $8 = \alpha + 3\gamma$. The last two give $\gamma = 4$ and $\alpha = -4$.
 
-[^taylor]: Replace the solution by its Taylor polynomial of degree $3$. The polynomial makes no error, and the rest is of the size of $h^4$. A solution that is less smooth can do worse.
+[^taylor]: Take the Taylor polynomial of degree $3$ at the old time. For it the rule is exact. The values of the solution differ from those of the polynomial by the size of $h^4$. The derivatives differ by the size of $h^3$, by Taylor's formula for $y'$, and each of them is multiplied by $h$. A solution that is less smooth can do worse.
 
 ## Let nothing happen
 
@@ -81,7 +81,7 @@ $-4d$, then $16d + 5d = 21d$, then $-84d - 20d = -104d$, then $416d + 105d = 521
 
 So this is what happened to the money. A step from exact values errs by a very small amount, of the size of $h^4$. But the number of steps is $\frac1h$. The law of the money [changes the factor $-5$ a little][^money], and still the early errors grow on the scale of $5^{1/h}$. No power of $h$ can stand up to this.
 
-[^money]: To about $-5 + 3h$. With $n = \frac1h$ steps the error after a year is of the size of $h^4 \cdot 5^n$, as one also sees in the table.
+[^money]: For $y' = y$ the rule is $z_{k+2} = (4h - 4)z_{k+1} + (5 + 2h)z_k$. Its solutions are mixtures of $r^k$ and $s^k$, where $r$ is near $1$ and $s$ is about $-5 + 3h$. The start $1$, $e^h$ is exact, but $e^h$ is not $r$. It differs from $r$ by about $\frac{h^4}{36}$. So $s^k$ comes in with the factor $\frac{e^h - r}{s - r}$, about $-\frac{h^4}{216}$. With $n = \frac1h$ steps the error after a year is therefore of the size of $h^4 \cdot 5^n$, as one also sees in the table.
 
 ## The rule has a will of its own
 
@@ -91,7 +91,7 @@ $$w^2 + 4w - 5 = (w - 1)(w + 5) = 0 .$$
 
 The zero $1$ is good. It belongs to the constant sequences, and they are the solutions of $y' = 0$. The zero $-5$ belongs to nothing in the law. It is a solution that the rule has brought along.
 
-Every rule that uses $m$ old values has a polynomial of degree $m$ in this way: let $f = 0$ and put $w^k$ for $z_k$. We want no sequence to grow. So no zero may have an absolute value greater than $1$. Is that enough?
+Every rule that takes a fixed combination of $m$ old values, and adds $h$ times a fixed combination of answers, has a polynomial of degree $m$ in this way: let $f = 0$ and put $w^k$ for $z_k$. We want no sequence to grow. So no zero may have an absolute value greater than $1$. Is that enough?
 
 :::pause no
 The rule $z_{k+2} = 2z_{k+1} - z_k$ has the polynomial $w^2 - 2w + 1 = (w - 1)^2$. Do all its sequences stay bounded?

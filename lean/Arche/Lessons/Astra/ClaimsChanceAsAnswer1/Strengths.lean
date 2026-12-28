@@ -207,4 +207,95 @@ theorem zermelo : (∃ r, Best w r) ↔ ¬ Bad w := by
     rw [← cost_gaps, ← cost_gaps, hb]
     exact hv ⟨_,c,rfl⟩
 
+
+def move (r : ι → ℝ) (i : ι) (x : ℝ) (k : ι) :=
+  log (r k) + if k = i then x else 0
+
+def part (r : ι → ℝ) (k j : ι) :=
+  (count w k j : ℝ) * (r j / (r k + r j))
+
+omit [Fintype ι] in
+lemma deriv_term {r : ι → ℝ} (hr : ∀ i, 0 < r i) (i k j : ι) :
+    HasDerivAt (fun x => (count w k j : ℝ) * soft (move r i x j - move r i x k))
+      ((if j = i then part w r k j else 0) - (if k = i then part w r k j else 0)) 0 := by
+  have hd (l : ι) : HasDerivAt (fun x => move r i x l) (if l = i then 1 else 0) 0 := by
+    unfold move
+    by_cases h : l = i
+    · simp only [ite_eq_left h]
+      exact (hasDerivAt_id' (0:ℝ)).const_add _
+    simp only [ite_eq_right h]
+    exact hasDerivAt_const _ _
+  unfold soft
+  have h := ((((hd j).sub (hd k)).exp).const_add 1).log (by dsimp; positivity)
+  convert h.const_mul (count w k j : ℝ) using 1
+  simp only [Pi.sub_apply, move, ite_self, add_zero, exp_sub, exp_log (hr _), part]
+  have hk := hr k
+  have hj := hr j
+  split_ifs <;> field_simp <;> ring
+
+lemma expected {r : ι → ℝ} (h : Best w r) (i : ι) :
+    (∑ j, ((count w i j : ℝ) + count w j i) * (r i / (r i + r j))) =
+    ∑ j, (count w i j : ℝ) := by
+  have he : (fun k => exp (move r i 0 k)) = r := by
+    ext k
+    simp [move, exp_log (h.1 _)]
+  have hm : IsLocalMin (fun x => loss w (move r i x)) 0 := by
+    have H := (best_iff w (move r i 0)).mp (by rwa [he])
+    exact Filter.Eventually.of_forall fun x => H (move r i x)
+  have hd : HasDerivAt (fun x => loss w (move r i x))
+      (∑ k, ∑ j, ((if j = i then part w r k j else 0) -
+        (if k = i then part w r k j else 0))) 0 :=
+    HasDerivAt.fun_sum fun k _ => HasDerivAt.fun_sum fun j _ => deriv_term w h.1 i k j
+  have H := hm.hasDerivAt_eq_zero hd
+  simp_rw [sum_sub_distrib] at H
+  rw [sum_comm (f := fun k j => if k = i then part w r k j else 0)] at H
+  simp only [sum_ite_eq', Finset.mem_univ, ite_true, ← sum_sub_distrib] at H
+  rw [← sub_eq_zero, ← sum_sub_distrib, ← H]
+  refine sum_congr rfl fun j _ => ?_
+  unfold part
+  rw [add_comm (r j) (r i)]
+  have hi := h.1 i
+  have hj := h.1 j
+  field_simp
+  ring
+
+def wins (i : ι) := ∑ j, count w i j
+
+lemma balanced {g : ℕ} (hg : ∀ i j, i ≠ j → w i j + w j i = g)
+    {r : ι → ℝ} (h : Best w r) (i : ι) :
+    (∑ j, (g:ℝ) * (r i / (r i + r j))) = (wins w i : ℝ) + g/2 := by
+  unfold wins
+  rw [Nat.cast_sum, ← expected w h i]
+  have ha : (g:ℝ)/2 = ∑ j : ι, if j = i then (g:ℝ)/2 else 0 := by simp
+  rw [ha, ← sum_add_distrib]
+  refine sum_congr rfl fun j _ => ?_
+  by_cases hij : j = i
+  · subst j
+    simp only [count, ite_true, Nat.cast_zero, zero_add, zero_mul]
+    have hi := h.1 i
+    field_simp
+    ring
+  simp only [count, ite_eq_right hij, ite_eq_right (Ne.symm hij), add_zero,
+    ← Nat.cast_add, hg i j (Ne.symm hij)]
+
+theorem order_by_wins {g : ℕ} (hg : 1 ≤ g) (hall : ∀ i j, i ≠ j → w i j + w j i = g)
+    {r : ι → ℝ} (h : Best w r) (i k : ι) :
+    r i > r k ↔ wins w i > wins w k := by
+  let total (a : ℝ) := ∑ j, (g:ℝ) * (a / (a + r j))
+  have hs : StrictMonoOn total (Ioi 0) := by
+    intro a ha b hb hab
+    have hh (j : ι) : (g:ℝ) * (a / (a + r j)) < (g:ℝ) * (b / (b + r j)) := by
+      have hj := h.1 j
+      change 0 < a at ha
+      change 0 < b at hb
+      apply mul_lt_mul_of_pos_left _ (by exact_mod_cast (show 0 < g from hg))
+      rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+      nlinarith
+    exact sum_lt_sum (fun j _ => (hh j).le) ⟨i,mem_univ _,hh i⟩
+  have hh : total (r k) < total (r i) ↔ r k < r i :=
+    hs.lt_iff_lt (h.1 k) (h.1 i)
+  unfold total at hh
+  rw [balanced w hall h, balanced w hall h, add_lt_add_iff_right, Nat.cast_lt] at hh
+  exact hh.symm
+
 end Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Strengths

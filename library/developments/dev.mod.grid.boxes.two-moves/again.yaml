@@ -1,0 +1,27 @@
+- part: The same points, seen with other axes
+  ask: How does the pattern of the moves $(3, 1)$ and $(1, 2)$ look with better axes?
+  say: With $y_1 = (1, 2)$ and $y_2 = (0, 1)$ it consists of all $ky_1 + 5l\,y_2$, because $3 \cdot (1, 2) - (3, 1) = (0,
+    5)$. It is a box of size $1$ by $5$, repeated.
+- part: Two ways that lead nowhere
+  ask: Why can one not complete a basis of $N$ to one of $F$?
+  say: $N$ may have as many basis elements as $F$ and still be smaller, such as the pattern of the two moves. And one vector
+    that belongs to a basis of both need not fit the other basis vectors.
+- part: The function that sees most
+  ask: Let $N \ne 0$ be a submodule of a module $F$ with a finite basis over a principal ideal domain. How do you find the
+    first axis?
+  say: Take a linear function $f$ for which the generator $a \ne 0$ of $f(N)$ has as few prime factors as possible, and $x$
+    in $N$ with $f(x) = a$. Every linear function has a multiple of $a$ as its value at $x$. So $x = ay$ with $f(y) = 1$,
+    and $f$ splits off $Ry$ from $F$ and $Ray$ from $N$.
+- part: The same with a matrix
+  ask: What does a diagonal form of a matrix say about a submodule?
+  say: Write a basis of $N$ as the columns. Operations on columns choose another basis of $N$, those on rows another basis
+    of $F$. In the end the $i$-th basis vector of $N$ is $a_iy_i$.
+- part: What a finitely generated module looks like
+  ask: What are the finitely generated modules over a principal ideal domain $R$, and why?
+  say: $M$ is $R^n$ modulo the relations between its $n$ generators. With bases that fit it is a direct sum of copies of $R$
+    and of parts $R/(a_i)$, where each $a_i$ divides the next.
+- part: The list is determined
+  ask: How can one read the list of the $a_i$ from the module itself?
+  say: For a prime $p$ the dimension of $p^jM/p^{j+1}M$ over $R/(p)$ is the number of the copies of $R$ plus the number of
+    the $a_i$ that $p^{j+1}$ divides. Since each $a_i$ divides the next, this determines the list up to units. The parts themselves
+    are not determined, as $\mathbb{Z} \oplus \mathbb{Z}/2$ shows.

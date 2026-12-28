@@ -1,0 +1,41 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that a submodule N of a free module F has a basis of multiples of a basis of F, drawn as two stems. The left one takes the linear
+  function that sees most of N and splits off one axis from both modules. The right one writes a basis of N into a matrix and makes it diagonal.
+  Both replace two elements by a greatest common divisor, which has fewer prime factors, and both stand on the principal ideal domain, in which submodules of F have bases.
+caption: 'Both proofs replace two elements by a greatest common divisor. The first does it with the values of functions, the second with the entries of a matrix.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: '$N$ has a basis<br>$a_1y_1, \dots, a_ry_r$'
+    wide: [50, 56, 44, 88]
+    narrow: [50, 56, 76, 88]
+    tone: goal
+  function:
+    text: '**The function**<br>that sees most of $N$<br>splits both modules'
+    wide: [22, 216, 34, 112]
+    narrow: [21, 216, 39, 150]
+  matrix:
+    text: '**The matrix**<br>of a basis of $N$<br>becomes diagonal'
+    wide: [77, 216, 34, 112]
+    narrow: [79, 216, 39, 150]
+  divisor:
+    text: 'a greatest common divisor<br>has fewer prime factors'
+    wide: [50, 390, 40, 88]
+    narrow: [50, 420, 72, 88]
+    tone: shared
+  ground:
+    text: 'every ideal has one generator,<br>and $N$ has a basis'
+    wide: [50, 584, 48, 90]
+    narrow: [50, 664, 80, 92]
+    tone: ground
+struts:
+  - [function, goal, 14, -20]
+  - [matrix, goal, 14, 20]
+  - [divisor, function, 12, -16]
+  - [divisor, matrix, 12, 16]
+  - [ground, divisor, 16, 0]
+  - [ground, function, 12, -90]
+  - [ground, matrix, 12, 90]

@@ -1,0 +1,148 @@
+owner: dev.mod.grid.bases.four-and-six
+piles:
+- name: rows
+  title: One row after the other
+  show: 2
+  place: before "Which rings allow this?"
+  note: '*Count areas, too.* Two vectors of $N$ are a basis of $N$ only if they generate all of it. In the plane compare
+    their determinant with that of a basis that you know.'
+  items:
+  - id: dev.mod.grid.bases.four-and-six/lowest-row
+    marks: {purpose: find-a-basis, capability: apply, about: [mod.pid.submodule-free], needs: [], world: integers, load: 2,
+      belief: A basis must be chosen among the generators.}
+    form: numbers
+    question: The sums of multiples of $(4, 6)$ and $(2, 9)$ have exactly one basis of the form $(a, 0), (b, c)$ with $a,
+      c \ge 1$ and $0 \le b < a$. Find it.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 8
+    - 6
+    - 3
+    explanation: The second coordinates are the multiples of $3$, so $c = 3$. The difference of the generators is $(-2,
+      3)$. Subtract it twice from $(4, 6)$, and $(8, 0)$ is left, and $(2, 9) - 3 \cdot (-2, 3) = (8, 0)$ too. So $a = 8$,
+      and $b = -2 + 8 = 6$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.bases.four-and-six/bases-of-the-even-points
+    marks: {purpose: recognise-a-basis, capability: recognise, about: [mod.pid.submodule-free], needs: [], world: integers,
+      load: 2, belief: Two independent vectors of $N$ are a basis of $N$.}
+    form: choice
+    many: true
+    question: Let $N$ be the set of all $(p, q)$ in $\mathbb{Z}^2$ with even $p + q$. Which pairs are a basis of $N$?
+    options:
+    - $(1, 1), (0, 2)$
+    - $(1, 1), (1, -1)$
+    - $(2, 0), (0, 2)$
+    - $(1, 1), (2, 2)$
+    - $(3, 1), (1, 1)$
+    notes:
+    - ''
+    - ''
+    - How would you reach $(1, 1)$?
+    - Are they independent?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: $N$ has the basis $(1, 1), (0, 2)$ with the determinant $2$. Two vectors of $N$ are a basis of $N$ exactly
+      if their determinant is $2$ or $-2$. The determinants are $2, -2, 4, 0, 2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.bases.four-and-six/as-many-as-the-whole
+    marks: {purpose: recognise-a-basis, capability: select, about: [mod.pid.submodule-free], needs: [], world: integers,
+      load: 2, belief: 'As for vector spaces, $N$ is everything if the numbers of basis elements agree.'}
+    form: choice
+    question: Let $N$ be a submodule of $\mathbb{Z}^2$ with a basis of two elements. What follows?
+    options:
+    - $N = \mathbb{Z}^2$
+    - The basis of $N$ is a basis of $\mathbb{Z}^2$.
+    - $N$ contains $a\mathbb{Z}^2$ for some whole number $a \ge 1$.
+    notes:
+    - Find a smaller $N$ with two basis elements.
+    - Take $(2, 0)$ and $(0, 1)$.
+    - ''
+    answer: 2
+    explanation: The multiples of $(2, 0)$ and $(0, 1)$ show that $N$ can be smaller. But two independent vectors are a
+      basis of $\mathbb{Q}^2$. So each of $(1, 0)$ and $(0, 1)$ is a combination with fractions, and a common denominator
+      $a$ brings $a\mathbb{Z}^2$ into $N$.
+    lean:
+      scope: To be written.
+      status: open
+- name: ideals
+  title: Ideals with and without a basis
+  show: 2
+  place: before "Without coordinates"
+  note: '*Three things can be in the way.* An ideal may need two generators, its generator may be killed by something other
+    than $0$, or a relation between two elements was overlooked.'
+  items:
+  - id: dev.mod.grid.bases.four-and-six/rings-with-bases
+    marks: {purpose: which-rings, capability: recognise, about: [mod.grid.bases], needs: [], world: rings, load: 2, belief: 'One
+        generator for every ideal is enough, zero divisors do no harm.'}
+    form: choice
+    many: true
+    question: In which rings has every ideal a basis?
+    options:
+    - $\mathbb{Z}$
+    - $\mathbb{Z}/6$
+    - $\mathbb{Q}[X]$
+    - $\mathbb{Z}[X]$
+    - $\mathbb{R}$
+    notes:
+    - ''
+    - Every ideal has one generator here. Can it be multiplied to $0$?
+    - ''
+    - Is there a single generator for $2$ and $X$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The integers, the polynomials in one variable over a field, and a field are principal ideal domains. In
+      $\mathbb{Z}/6$ the ideal $\{0, 3\}$ has no basis, since $2 \cdot 3 = 0$. In $\mathbb{Z}[X]$ the ideal of $2$ and $X$
+      has no single generator.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.bases.four-and-six/two-and-x
+    marks: {purpose: two-elements-depend, capability: reconstruct, about: [mod.grid.bases], needs: [], world: rings, load: 2,
+      belief: 'If no generator can be left out, the generators are independent.'}
+    form: fault
+    question: In $\mathbb{Z}[X]$ let $I$ be the ideal of all $2f + Xg$. Someone shows that $2, X$ is a basis of $I$. Which
+      is the first line that does not follow?
+    lines:
+    - Every element of $I$ is $2f + Xg$ with $f$ and $g$ in $\mathbb{Z}[X]$.
+    - So $2$ and $X$ generate $I$.
+    - $X$ is no multiple of $2$ in $\mathbb{Z}[X]$, and $2$ is no multiple of $X$.
+    - So $2$ and $X$ are independent.
+    - So $2, X$ is a basis of $I$.
+    answer: 3
+    explanation: Independent means more than that none is a multiple of the other. Here $X \cdot 2 - 2 \cdot X = 0$ is a
+      relation, and its coefficients are not $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.bases.four-and-six/find-the-relation
+    marks: {purpose: two-elements-depend, capability: apply, about: [mod.grid.bases], needs: [], world: integers, load: 1,
+      belief: Two different numbers that are not multiples of each other are independent.}
+    form: numbers
+    question: The elements $6$ and $15$ of the ideal $6\mathbb{Z} + 15\mathbb{Z}$ satisfy $k \cdot 6 = l \cdot 15$. Find
+      the smallest such $k \ge 1$ with its $l$, and the positive number that is a basis of the ideal.
+    rows:
+    - $k$
+    - $l$
+    - the basis
+    answer:
+    - 5
+    - 2
+    - 3
+    explanation: $5 \cdot 6 = 30 = 2 \cdot 15$, and no smaller positive multiple of $6$ is one of $15$. The ideal consists
+      of the multiples of $3 = 15 - 2 \cdot 6$.
+    lean:
+      scope: To be written.
+      status: open

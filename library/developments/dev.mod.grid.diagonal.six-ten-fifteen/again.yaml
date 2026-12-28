@@ -1,0 +1,25 @@
+- part: Make what you cannot find
+  ask: The row $(6, 10, 15)$ has no entry that divides another one. How does elimination begin all the same?
+  say: One makes such an entry. The three numbers together have no common divisor except $1$ and $-1$, so $-1 = 15 - 6 - 10$
+    is a combination of them, and it can be brought to the last place. Then it clears the others.
+- part: A matrix in the place of division
+  ask: What replaces division over a principal ideal domain, and why does the process end?
+  say: Write a greatest common divisor as $d = ua + vb$. The matrix with the rows $(u, v)$ and $(-\frac bd, \frac ad)$ has
+    the determinant $1$ and brings $d$ into the place of $a$ and $0$ into the place of $b$. If $a$ does not divide $b$, then
+    $d$ has fewer prime factors than $a$. This can happen only finitely often.
+- part: Diagonal is not enough
+  ask: Why does one go on when the matrix is already diagonal?
+  say: The diagonal with $2, 3$ can be turned into the one with $1, 6$. If the corner does not divide an entry of the rest,
+    add the row of this entry to the first row, and the corner loses another prime factor. In the end each entry of the diagonal
+    divides the next.
+- part: What no operation can change
+  ask: How does one see that a matrix over a principal ideal domain can not be turned into another one?
+  say: The minors of size $k$ of $PAQ$ are combinations of those of $A$, and one can go back. So their greatest common divisor
+    stays the same up to a unit, for each $k$. On the diagonal in which each entry divides the next it is the product of the
+    first $k$ entries. So these divisors determine the diagonal, and two matrices of the same shape are equivalent exactly
+    if they have the same ones.
+- part: Back to the row
+  ask: Which rows of integers other than $0$ belong to an integer matrix with the determinant $1$ or $-1$, and why?
+  say: Exactly those whose entries have the greatest common divisor $1$. It divides the determinant, if one expands along the
+    row. Conversely the row can be turned into $(1, 0, \dots, 0)$ by a matrix that is invertible over the integers, and then
+    it is the first row of the inverse.

@@ -1,0 +1,124 @@
+owner: dev.mod.grid.constants.no-constant-left
+piles:
+- name: count
+  title: Count the constants
+  show: 2
+  place: before "When the orders add up"
+  note: '*Write down the matrix first.* All unknowns go to the left side. An unknown without a derivative gives a constant
+    in the matrix, and not $0$.'
+  items:
+  - id: dev.mod.grid.constants.no-constant-left/three-systems
+    marks: {purpose: count-by-the-determinant, capability: apply, about: [mod.grid.constants], needs: [], world: differential
+        equations, load: 2, belief: The number of constants is the sum of the orders.}
+    form: numbers
+    question: All functions are smooth, with complex values. How many constants are free in the solutions?
+    rows:
+    - $x' = y$, $y' = x$
+    - $x' + y' = 0$, $x' + y' + y = 0$
+    - $x'' + y = 0$, $x' + y = 0$
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: The determinants are $D^2 - 1$, then $D(D + 1) - D^2 = D$, then $D^2 - D$. Their degrees are $2, 1, 2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.constants.no-constant-left/sequences-in-two-elements
+    marks: {purpose: count-for-one-equation, capability: apply, about: [mod.grid.sequences-functions], needs: [], world: sequences,
+      load: 1, belief: A recurrence without a given beginning has infinitely many solutions.}
+    form: numbers
+    question: How many sequences $x_0, x_1, x_2, \dots$ in the field with two elements satisfy $x_{j+3} = x_{j+1} + x_j$
+      for all $j \ge 0$?
+    answer:
+    - 8
+    explanation: The polynomial $S^3 - S - 1$ has the degree $3$. So $x_0, x_1, x_2$ can be chosen freely, and all others
+      follow. There are $2^3$ choices.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.constants.no-constant-left/where-orders-add
+    marks: {purpose: compare-the-highest-terms, capability: recognise, about: [mod.grid.highest-terms], needs: [], world: differential
+        equations, load: 3, belief: 'If both equations contain the highest derivatives, their orders can be added.'}
+    form: choice
+    many: true
+    question: For which systems is the number of free constants the sum of the orders of the two equations?
+    options:
+    - $x' = x + y$, $y' = x - y$
+    - $x' + y' = x$, $x' + y' = y$
+    - $x'' = y'$, $y' = x$
+    - $x'' + y' = 0$, $x' + y = 0$
+    - $x' + 2y' = x$, $2x' + y' = y$
+    notes:
+    - ''
+    - Subtract the two equations.
+    - ''
+    - Differentiate the second equation.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The matrices of the highest coefficients have the determinants $1$, $0$, $1$, $0$ and $-3$, up to the sign.
+      In the second system the full determinant is $1 - 2D$, and only one constant is free. In the fourth the determinant
+      is $0$, and a whole function is free.
+    lean:
+      scope: To be written.
+      status: open
+- name: right-sides
+  title: When is a right side possible?
+  show: 2
+  place: before "Real functions"
+  note: '*Look for $0$ on the left.* If a combination of the equations and their derivatives removes all unknowns, the same
+    combination of the right sides must be $0$. No other condition is needed.'
+  items:
+  - id: dev.mod.grid.constants.no-constant-left/one-function-twice
+    marks: {purpose: find-the-condition, capability: apply, about: [mod.grid.divisible], needs: [], world: differential
+        equations, load: 1, belief: 'With two equations for one function there is never a solution, or always.'}
+    form: choice
+    question: Let $f$ and $g$ be smooth functions. When is there a smooth function $x$ with $x' = f$ and $x'' = g$?
+    options:
+    - exactly if $f = g'$
+    - exactly if $f' = g$
+    - always
+    - exactly if $f = g$
+    notes:
+    - Differentiate the first equation.
+    - ''
+    - Take $f = 0$ and $g = 1$.
+    - Take $x = s^2$. What are $f$ and $g$?
+    answer: 1
+    explanation: The derivative of the first equation minus the second has $0$ on the left. So $f' = g$ is needed. If it
+      holds, any $x$ with $x' = f$ satisfies both.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.grid.constants.no-constant-left/divisible-or-not
+    marks: {purpose: recognise-divisible, capability: recognise, about: [mod.grid.divisible], needs: [], world: modules,
+      load: 3, belief: Only a vector space over the ring of scalars allows division.}
+    form: choice
+    many: true
+    question: In which modules has $ay = f$ a solution $y$ for each scalar $a \ne 0$ and each $f$?
+    options:
+    - $\mathbb{Q}$ over $\mathbb{Z}$
+    - $\mathbb{Z}$ over $\mathbb{Z}$
+    - the smooth functions $\mathbb{R} \to \mathbb{C}$ over $\mathbb{C}[D]$
+    - the polynomials in $s$ with complex coefficients over $\mathbb{C}[D]$
+    - $\mathbb{C}^2$ over $\mathbb{C}[t]$, where $t$ acts as a matrix
+    notes:
+    - ''
+    - Divide $1$ by $2$.
+    - ''
+    - ''
+    - Which polynomial in the matrix is $0$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In $\mathbb{Z}$ the equation $2y = 1$ has no solution. On a space of finite dimension other than $0$ the
+      operator satisfies its own characteristic polynomial, and this gives only $0$. For the polynomials in $s$ one can
+      integrate, and $D - \lambda$ with $\lambda \ne 0$ is undone by $-\frac1\lambda(1 + \frac D\lambda + \frac{D^2}{\lambda^2}
+      + \dots)$, where only finitely many terms are not $0$ on a given polynomial.
+    lean:
+      scope: To be written.
+      status: open

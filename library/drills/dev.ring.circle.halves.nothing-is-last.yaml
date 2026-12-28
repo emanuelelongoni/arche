@@ -1,0 +1,147 @@
+owner: dev.ring.circle.halves.nothing-is-last
+piles:
+- name: halves
+  title: Count after halving
+  show: 2
+  place: before "An ideal without end"
+  note: '*Degrees and zeros double.* A function of degree $n$ in $t$ has the degree $2n$ in $\frac t2$, and each point of
+    the circle has two points above it.'
+  items:
+  - id: dev.ring.circle.halves.nothing-is-last/degrees-in-the-tower
+    marks: {purpose: degree-doubles, capability: apply, about: [ring.circle.half-angles], needs: [], world: functions on
+        the circle, load: 2, belief: The degree of a function does not depend on the ring.}
+    form: numbers
+    question: Let $T_k$ be the ring of the functions made from $\cos\frac t{2^k}$ and $\sin\frac t{2^k}$. Find three numbers.
+    rows:
+    - the degree of $\sin t$ in $T_3$
+    - the degree of $\cos\tfrac t2$ in $T_2$
+    - the number of irreducible factors of $\sin t$ in $T_3$
+    answer:
+    - 8
+    - 2
+    - 8
+    explanation: In $T_3$ the function $\sin t$ is $\sin 8s$ with $s = \frac t8$, of degree $8$. In $T_2$ the function $\cos\frac
+      t2$ is $\cos 2s$ with $s = \frac t4$. The irreducible elements of $T_3$ have the degree $1$, and degrees add up, so
+      $\sin t$ has $8$ irreducible factors there.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.circle.halves.nothing-is-last/divisor-after-halving
+    marks: {purpose: find-the-divisor, capability: apply, about: [ring.circle.half-angles], needs: [], world: functions
+        on the circle, load: 2, belief: 'If a common divisor is missing in $T$, it is missing in the larger ring too.'}
+    form: choice
+    question: Which function generates the ideal of $\sin t$ and $1 + \cos t$ in $T_1$?
+    options:
+    - $\sin\frac t2$
+    - $\cos\frac t2$
+    - $\cos^2\frac t2$
+    - $1$
+    notes:
+    - Does it divide $1 + \cos t$? Put $t = 0$.
+    - ''
+    - Does it divide $\sin t$?
+    - Both functions are $0$ at $t = \pi$.
+    answer: 1
+    explanation: $\sin t = 2\sin\frac t2\cos\frac t2$ and $1 + \cos t = 2\cos^2\frac t2$. The two factors $\sin\frac t2$
+      and $\cos\frac t2$ have $1$ as a combination, $\sin^2\frac t2 + \cos^2\frac t2$. So $\cos\frac t2$ is a combination
+      of the two functions.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.circle.halves.nothing-is-last/true-in-the-tower
+    marks: {purpose: what-holds-in-the-tower, capability: recognise, about: [ring.circle.half-angles], needs: [], world: functions
+        on the circle, load: 2, belief: 'If any two elements have a common divisor that is a combination of them, every
+        ideal has one generator.'}
+    form: choice
+    many: true
+    question: What is true in the ring $T_\infty$, in which all half angles are admitted?
+    options:
+    - $\sin t$ is a product of irreducible elements.
+    - Any two elements have a greatest common divisor.
+    - Every ideal has a single generator.
+    - Every ideal with three generators has a single generator.
+    - $\sin\frac t8$ divides $\sin t$.
+    notes:
+    - Which elements are irreducible?
+    - ''
+    - Think of the sines of all $\frac t{2^k}$.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: Nothing is irreducible, so no element except the units is a product of irreducible ones, and $\sin t$ is
+      neither $0$ nor a unit. Ideals with finitely many generators have a single one, but the ideal of all $\sin\frac t{2^k}$
+      has none. By doubling the angle three times $\sin\frac t8$ divides $\sin t$.
+    lean:
+      scope: To be written.
+      status: open
+- name: finish
+  title: Does it finish?
+  show: 2
+  place: after "In $T$ every element finishes"
+  note: '*Only the zeros count.* A function without zeros is a unit and adds no factor. Count each zero as often as it occurs.'
+  items:
+  - id: dev.ring.circle.halves.nothing-is-last/finite-products
+    marks: {purpose: decide-by-the-zeros, capability: recognise, about: [ring.factors.entire], needs: [], world: functions
+        on the plane, load: 2, belief: A function that is not a polynomial never finishes.}
+    form: choice
+    many: true
+    question: Which functions are products of finitely many irreducible elements in the ring of the functions that are complex
+      differentiable on the whole plane?
+    options:
+    - $z^3e^z$
+    - $\sin \pi z$
+    - $e^z - 1$
+    - $z^2 + 1$
+    - $\cos z$
+    notes:
+    - ''
+    - Where is it $0$?
+    - Where is $e^z = 1$?
+    - ''
+    - Where is it $0$?
+    answer:
+    - 0
+    - 3
+    explanation: '$z^3e^z$ has the zero $0$ three times, and $z^2 + 1$ has $i$ and $-i$. The other functions have infinitely
+      many zeros: the whole numbers, the whole multiples of $2\pi i$, and the odd multiples of $\frac\pi2$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.circle.halves.nothing-is-last/count-the-factors
+    marks: {purpose: decide-by-the-zeros, capability: apply, about: [ring.factors.entire], needs: [], world: functions on
+        the plane, load: 1, belief: The factor $e^z$ counts as well.}
+    form: numbers
+    question: How many irreducible factors has the function in this ring, counted with multiplicity?
+    rows:
+    - $z^2(z - 1)e^z$
+    - $z^5 - z^3$
+    - $(z^2 + 1)^2$
+    answer:
+    - 3
+    - 5
+    - 4
+    explanation: The zeros are $0, 0, 1$, then $0, 0, 0, 1, -1$, then $i, i, -i, -i$. The factor $e^z$ is a unit.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.circle.halves.nothing-is-last/an-irreducible-divisor
+    marks: {purpose: why-it-need-not-end, capability: reconstruct, about: [ring.circle.half-angles], needs: [], world: integral
+        domains, load: 2, belief: 'If something is divided again and again, it becomes smaller and must come to an end.'}
+    form: fault
+    question: Let $a \ne 0$ be an element of an integral domain that is no unit. Someone shows that $a$ has an irreducible
+      divisor. Which is the first line that does not follow?
+    lines:
+    - If $a$ is irreducible, it is its own irreducible divisor.
+    - Otherwise $a = bc$, and neither $b$ nor $c$ is a unit.
+    - Then $b$ divides $a$, but $a$ does not divide $b$. Go on with $b$ in place of $a$.
+    - Each step gives a proper divisor of the one before, so after finitely many steps there is no further one.
+    - The last divisor is irreducible, and it divides $a$.
+    answer: 3
+    explanation: Proper divisors need not come to an end. In the ring $T_\infty$ the chain $\sin t, \sin\frac t2, \sin\frac
+      t4, \dots$ goes on for ever, and no element is irreducible.
+    lean:
+      scope: To be written.
+      status: open

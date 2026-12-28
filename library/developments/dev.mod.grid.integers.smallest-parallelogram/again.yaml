@@ -1,0 +1,17 @@
+- part: Something that whole numbers keep
+  ask: What does not change if an integer matrix $M$ of size two is written in another basis of $\mathbb{Z}^2$?
+  say: The set of all areas $\det(v, Mv)$ for whole vectors $v$, up to one common sign. For $PMP^{-1}$ and $Pv$ the area is
+    multiplied by $\det P = \pm1$.
+- part: The smallest parallelogram
+  ask: Why are there only two classes of integer matrices with the square $-5I$?
+  say: Take the vector $v \ne 0$ with the smallest area $m$ as the first vector of a basis. The second one can be moved until
+    the corner entry $r$ satisfies $\lvert r \rvert \le \frac m2$. Its own area is at least $m$, and so $m^2 \le r^2 + 5$.
+    This leaves $m = 1$ and $m = 2$, with one matrix each.
+- part: Which step fails?
+  ask: Why do minors not decide over $\mathbb{Z}[t]$?
+  say: The proof replaces two entries by a greatest common divisor that is a combination of them. The ideal of $2$ and $t
+    + 1$ has no single generator, so this step is not available.
+- part: A matrix and its mirror image
+  ask: Is every integer matrix similar over the integers to its transpose?
+  say: No. For the matrix with the rows $(0, -3), (2, 1)$ a change of basis would have to exchange the two axes, since it
+    keeps the vectors with the areas $2$ and $3$. Then the area at $(1, 1)$ does not fit.

@@ -11,7 +11,8 @@ export function Talk({ data: d, said: s, start }: { data: NextData; said: Said; 
   const [focus, setFocus] = useState(s.focus);
   const [lacks, setLacks] = useState(s.lacks);
   const toggle = (l: string[], id: string) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]);
-  const said = { far, focus, lacks };
+  // What was left at "Nothing yet" is said too.
+  const said = { far: { ...Object.fromEntries(d.subjects.map(({ id }) => [id, 0])), ...far }, focus, lacks };
   return (
     <form
       className="next__talk"

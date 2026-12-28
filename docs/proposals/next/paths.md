@@ -52,4 +52,4 @@ The one trial of paths made for a goal that was found (Pxplore, [arXiv 2510.1321
 - Whether a path really motivates. Only readers can tell.
 - Which of the three ways is worth keeping.
 - The ten ideas were not reviewed independently.
-- Goals outside the 310 readings, such as the equation of degree five, have no path yet. The search says so and offers the subject.
+- Goals outside the 442 readings, such as the equation of degree five, have no path yet. The search says so and offers the subject.

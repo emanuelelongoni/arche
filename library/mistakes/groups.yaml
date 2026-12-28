@@ -1,0 +1,324 @@
+# Mistakes that come back in group theory, and which wrong answers show them. README.md describes the form.
+mistakes:
+  - id: left-factor-first
+    says: In $fg$ the map $f$ acts first.
+    signs:
+      dev.grp.foundations.units-of-a-monoid.undo/follow-an-element: {0: 1, 1: 3, 2: 2}
+      dev.grp.cosets.lagrange.equal-cosets/coset-by-hand: [4]
+      dev.grp.actions.orbit-map.fibres-are-cosets/from-z-to-y: [1]
+      dev.grp.permutations.transposition-graph.five-chairs/go-there-come-back: [1]
+    ask:
+      - dev.grp.foundations.units-of-a-monoid.undo/follow-an-element
+      - dev.grp.cosets.lagrange.equal-cosets/coset-by-hand
+      - dev.grp.actions.orbit-map.fibres-are-cosets/from-z-to-y
+    later:
+      - dev.grp.cosets.lagrange.equal-cosets/coset-by-hand
+      - dev.grp.actions.orbit-map.fibres-are-cosets/from-z-to-y
+    earlier: [dev.grp.foundations.units-of-a-monoid.undo, dev.grp.permutations.cycle-decomposition.eight-shuffles]
+
+  - id: factors-exchanged
+    says: The factors of a product may be exchanged.
+    signs:
+      dev.grp.foundations.cayley-table-latin.each-once/unknown-in-the-middle: [0, 1, 3]
+      dev.grp.cosets.lagrange.equal-cosets/carry-a-left-coset: [0, 2, 3]
+      dev.grp.cosets.normal-subgroups.blocks-that-multiply/turn-a-product-round: [1, 3]
+      dev.grp.cosets.quotient-group.cosets-form-a-group/three-relations: [1, 3]
+      dev.grp.actions.regular.two-translations/without-the-inverse: [0]
+      dev.grp.foundations.units-of-a-monoid.undo/undo-there-and-back: [3]
+      dev.grp.foundations.generalised-associativity.any-bracketing/there-and-back-five-times: [2]
+      dev.grp.permutations.transposition-graph.five-chairs/go-there-come-back: [2]
+      dev.grp.sylow.order-pq.how-many-groups/sort-the-product: {0: 3, 1: 1}
+      dev.grp.classification.up-to-fifteen.twenty-eight-groups/calculate-with-a-and-b: {0: 1}
+      dev.grp.order.subgroup-lattice.hidden-names/multiply-in-the-second-group: {3: 1}
+    ask:
+      - dev.grp.foundations.cayley-table-latin.each-once/unknown-in-the-middle
+      - dev.grp.foundations.units-of-a-monoid.undo/undo-there-and-back
+      - dev.grp.cosets.lagrange.equal-cosets/carry-a-left-coset
+      - dev.grp.cosets.normal-subgroups.blocks-that-multiply/turn-a-product-round
+    later:
+      - dev.grp.cosets.lagrange.equal-cosets/carry-a-left-coset
+      - dev.grp.cosets.normal-subgroups.blocks-that-multiply/turn-a-product-round
+    earlier: [dev.grp.foundations.cayley-table-latin.each-once, dev.grp.foundations.units-of-a-monoid.undo]
+
+  - id: power-to-each-factor
+    says: A power of a product is the product of the powers, $(ab)^n = a^nb^n$.
+    signs:
+      dev.grp.foundations.generalised-associativity.any-bracketing/negative-power-of-a-product: [0, 1]
+      dev.grp.foundations.generalised-associativity.any-bracketing/there-and-back-five-times: [0]
+      dev.grp.foundations.exponent-two-abelian.which-rules/all-orders-divide-four: [0, 3]
+      dev.grp.foundations.order-of-commuting-product.two-orders/what-still-holds: [2]
+      dev.grp.sylow.order-pq.how-many-groups/sort-the-product: {2: 2, 3: 3}
+      dev.grp.classification.up-to-fifteen.twenty-eight-groups/calculate-with-a-and-b: {2: 0}
+      dev.grp.order.subgroup-lattice.hidden-names/multiply-in-the-second-group: {0: 2}
+    ask:
+      - dev.grp.foundations.generalised-associativity.any-bracketing/negative-power-of-a-product
+      - dev.grp.foundations.order-of-commuting-product.two-orders/what-still-holds
+      - dev.grp.foundations.exponent-two-abelian.which-rules/all-orders-divide-four
+    later:
+      - dev.grp.foundations.order-of-commuting-product.two-orders/what-still-holds
+    earlier: [dev.grp.foundations.generalised-associativity.any-bracketing, dev.grp.foundations.exponent-two-abelian.which-rules]
+
+  - id: inverse-keeps-the-order
+    says: The inverse of a product is the product of the inverses in the same order.
+    signs:
+      dev.grp.foundations.units-of-a-monoid.undo/undo-there-and-back: [0]
+      dev.grp.foundations.generated-subgroup.what-you-can-reach/undo-a-word: [1]
+      dev.grp.foundations.generalised-associativity.any-bracketing/negative-power-of-a-product: [3]
+    ask:
+      - dev.grp.foundations.units-of-a-monoid.undo/undo-there-and-back
+      - dev.grp.foundations.generated-subgroup.what-you-can-reach/undo-a-word
+      - dev.grp.foundations.generalised-associativity.any-bracketing/negative-power-of-a-product
+    earlier: [dev.grp.foundations.units-of-a-monoid.undo, dev.grp.foundations.cayley-table-latin.each-once]
+
+  - id: products-make-a-group
+    says: A set of elements of a group that contains the product of any two of them is a subgroup.
+    signs:
+      dev.grp.foundations.one-sided-axioms.how-little/closed-and-perhaps-finite: [1, 3]
+      dev.grp.cosets.one-way-monoid.into-itself/which-products-pass: [1, 3]
+    ask:
+      - dev.grp.foundations.one-sided-axioms.how-little/closed-and-perhaps-finite
+      - dev.grp.cosets.one-way-monoid.into-itself/which-products-pass
+    later:
+      - dev.grp.cosets.one-way-monoid.into-itself/which-products-pass
+    earlier: [dev.grp.foundations.subgroup-tests.what-to-check, dev.grp.foundations.one-sided-axioms.how-little]
+
+  - id: generators-speak-for-all
+    says: What holds for some elements, or for two subgroups, holds for the group they generate.
+    signs:
+      dev.grp.foundations.generated-subgroup.what-you-can-reach/which-properties: [1, 2, 4]
+      dev.grp.order.normal-subgroup-lattice.which-survive/which-pass-to-the-join: [2, 4]
+      dev.grp.order.normal-subgroup-lattice.which-survive/finite-join: [2, 3]
+    ask:
+      - dev.grp.foundations.generated-subgroup.what-you-can-reach/which-properties
+      - dev.grp.order.normal-subgroup-lattice.which-survive/finite-join
+      - dev.grp.order.normal-subgroup-lattice.which-survive/which-pass-to-the-join
+    earlier: [dev.grp.foundations.generated-subgroup.what-you-can-reach, dev.grp.foundations.subgroup-tests.what-to-check]
+
+  - id: divisor-is-an-order
+    says: Every divisor of the number of elements of a group is the order of some element.
+    signs:
+      dev.grp.foundations.order-divides-group-order.circles/twelve-elements: [1, 3]
+      dev.grp.permutations.cycle-decomposition.eight-shuffles/order-six-on-four-points: true
+      dev.grp.actions.cauchy.rotating-tuples/which-orders-must-occur: [2, 3, 4]
+      dev.grp.cosets.quotient-group.cosets-form-a-group/three-and-two: [4]
+      dev.grp.sylow.existence.full-power-subgroup/eight-without-generator: true
+      dev.grp.classification.up-to-fifteen.twenty-eight-groups/twenty-six: {2: 12}
+    ask:
+      - dev.grp.foundations.order-divides-group-order.circles/twelve-elements
+      - dev.grp.permutations.cycle-decomposition.eight-shuffles/order-six-on-four-points
+      - dev.grp.actions.cauchy.rotating-tuples/which-orders-must-occur
+    earlier: [dev.grp.foundations.order-divides-group-order.circles, dev.grp.foundations.order-of-power.come-back]
+
+  - id: divisor-is-a-subgroup
+    says: Every divisor of the number of elements of a group is the number of elements of a subgroup.
+    signs:
+      dev.grp.sylow.existence.full-power-subgroup/order-sixty: [2, 4]
+      dev.grp.sylow.existence.full-power-subgroup/subsets-of-six: true
+      dev.grp.sylow.order-sixty.only-one-simple-group/possible-subgroups: [2, 3, 4]
+      dev.grp.actions.smallest-prime-index.image-or-orbits/index-four-between: true
+    ask:
+      - dev.grp.actions.smallest-prime-index.image-or-orbits/index-four-between
+      - dev.grp.sylow.existence.full-power-subgroup/order-sixty
+      - dev.grp.sylow.existence.full-power-subgroup/subsets-of-six
+    earlier: [dev.grp.cosets.lagrange.equal-cosets, dev.grp.sylow.existence.full-power-subgroup]
+
+  - id: order-is-the-lcm
+    says: The order of a product is the least common multiple of the orders of its factors.
+    signs:
+      dev.grp.foundations.order-of-commuting-product.two-orders/orders-ten-and-fifteen: {exactly: [4]}
+      dev.grp.foundations.order-of-commuting-product.two-orders/an-element-of-order-sixty: [0]
+      dev.grp.foundations.order-of-commuting-product.two-orders/two-reflections-of-a-clock: {0: 2, 1: 2, 2: 2, 3: 2}
+      dev.grp.permutations.cycle-decomposition.eight-shuffles/read-off-orders: {2: 12}
+      dev.grp.products.semidirect-centre.centre-and-classes/order-of-one-one: {0: 20, 1: 8}
+      dev.grp.products.semidirect-centre.centre-and-classes/which-orders-divide: [1, 2]
+    ask:
+      - dev.grp.foundations.order-of-commuting-product.two-orders/orders-ten-and-fifteen
+      - dev.grp.foundations.order-of-commuting-product.two-orders/an-element-of-order-sixty
+      - dev.grp.permutations.cycle-decomposition.eight-shuffles/read-off-orders
+    later:
+      - dev.grp.permutations.cycle-decomposition.eight-shuffles/read-off-orders
+    earlier: [dev.grp.foundations.order-of-commuting-product.two-orders, dev.grp.foundations.order-of-power.come-back]
+
+  - id: as-many-solutions-as-the-exponent
+    says: The equation $x^d = a$ has $d$ solutions.
+    signs:
+      dev.grp.foundations.subgroups-of-cyclic.every-divisor/how-many-solutions: {1: 8, 2: 3}
+      dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/squares-that-are-one: {0: 2, 2: 2, 3: 2}
+      dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/solve-in-the-exponents: {1: 2, 2: 3}
+      dev.grp.homs.cyclic-unit-groups.which-moduli/square-roots-of-one: {0: 2, 2: 2, 3: 2}
+      dev.grp.sylow.order-pq.how-many-groups/how-many-roots: {1: 3, 3: 5}
+      dev.grp.classification.order-4p.twenty-and-twenty-eight/fourth-roots: {0: 4, 2: 4}
+    ask:
+      - dev.grp.foundations.subgroups-of-cyclic.every-divisor/how-many-solutions
+      - dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/squares-that-are-one
+      - dev.grp.classification.order-4p.twenty-and-twenty-eight/fourth-roots
+    earlier: [dev.grp.foundations.subgroups-of-cyclic.every-divisor, dev.grp.foundations.primitive-root-mod-p.units-of-a-prime]
+
+  - id: same-numbers-same-group
+    says: Groups with the same number of elements, or with elements of the same orders, are isomorphic.
+    signs:
+      dev.grp.foundations.cayley-table-latin.each-once/like-the-clock-with-four: [1, 3]
+      dev.grp.foundations.subgroups-of-cyclic.every-divisor/twelve-elements: [2, 4]
+      dev.grp.sylow.conjugacy.conjugate-and-counted/two-of-order-four: [2, 4]
+      dev.grp.classification.order-statistics.counting-orders/all-of-order-three: true
+      dev.grp.classification.order-statistics.counting-orders/only-the-involutions: [2, 4]
+    ask:
+      - dev.grp.foundations.cayley-table-latin.each-once/like-the-clock-with-four
+      - dev.grp.foundations.subgroups-of-cyclic.every-divisor/twelve-elements
+      - dev.grp.classification.order-statistics.counting-orders/all-of-order-three
+    earlier: [dev.grp.foundations.cayley-table-latin.each-once, dev.grp.homs.isomorphism.what-is-kept]
+
+  - id: left-and-right-are-the-same
+    says: The left coset $aH$ and the right coset $Ha$ are always the same.
+    signs:
+      dev.grp.foundations.order-divides-group-order.circles/from-the-left-and-from-the-right: [3]
+      dev.grp.cosets.index-two.one-other-coset/how-often-left-is-right: {0: 6, 2: 8}
+    ask:
+      - dev.grp.foundations.order-divides-group-order.circles/from-the-left-and-from-the-right
+      - dev.grp.cosets.index-two.one-other-coset/how-often-left-is-right
+    later:
+      - dev.grp.cosets.index-two.one-other-coset/how-often-left-is-right
+    earlier: [dev.grp.cosets.lagrange.equal-cosets, dev.grp.foundations.order-divides-group-order.circles]
+
+  - id: as-many-products-as-pairs
+    says: The products $hk$ are as many as the pairs of an $h$ and a $k$.
+    signs:
+      dev.grp.cosets.product-formula.size/sums-of-sets: {0: 4, 2: 9}
+      dev.grp.cosets.product-formula.size/count-the-slabs: {0: 12, 2: 72000}
+      dev.grp.homs.isomorphism-theorems.second-and-third/go-round-the-diamond: {0: 10, 1: 120, 2: 12, 3: 2}
+      dev.grp.products.d4-c4-is-q8-c4.a-shared-centre/size-of-a-central-product: {0: 32, 1: 32, 2: 48}
+      dev.grp.products.complement.transversal-subgroup/meet-in-two: {0: 24, 1: 6, 2: 1}
+      dev.grp.cosets.double-cosets.count/sizes-for-four-and-six: {exactly: [4]}
+    ask:
+      - dev.grp.cosets.product-formula.size/sums-of-sets
+      - dev.grp.cosets.product-formula.size/count-the-slabs
+      - dev.grp.homs.isomorphism-theorems.second-and-third/go-round-the-diamond
+    later:
+      - dev.grp.cosets.product-formula.size/count-the-slabs
+      - dev.grp.homs.isomorphism-theorems.second-and-third/go-round-the-diamond
+    earlier: [dev.grp.cosets.product-formula.size, dev.grp.cosets.lagrange.equal-cosets]
+
+  - id: carried-to-itself-means-commuting
+    says: If $gHg^{-1} = H$, then $g$ commutes with every element of $H$.
+    signs:
+      dev.grp.cosets.normal-subgroups.blocks-that-multiply/carry-past-a-swap: [0]
+      dev.grp.cosets.product-formula.permute/what-follows: [0]
+      dev.grp.cosets.normaliser-universal-property.best-answer/one-normalises-the-other: [4]
+      dev.grp.cosets.normaliser-universal-property.best-answer/normalisers-in-s4: {2: 4, 3: 4}
+      dev.grp.cosets.normaliser-universal-property.best-answer/five-elements: {exactly: [0]}
+      dev.grp.actions.orbit-counting.conjugates/centraliser-or-normaliser: {1: 3, 3: 4}
+      dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/must-be-central: [1, 3]
+    ask:
+      - dev.grp.cosets.normal-subgroups.blocks-that-multiply/carry-past-a-swap
+      - dev.grp.cosets.normaliser-universal-property.best-answer/one-normalises-the-other
+      - dev.grp.actions.orbit-counting.conjugates/centraliser-or-normaliser
+    earlier: [dev.grp.cosets.normal-subgroups.blocks-that-multiply, dev.grp.cosets.lagrange.equal-cosets]
+
+  - id: any-name-will-do
+    says: A rule that uses one name of a coset, or of a number, gives the same for every other name.
+    signs:
+      dev.grp.cosets.normal-subgroups.blocks-that-multiply/names-of-a-fraction: [1, 3]
+      dev.grp.homs.first-isomorphism.dividing-out-the-kernel/rules-on-cosets: [1, 3]
+      dev.grp.homs.first-isomorphism.dividing-out-the-kernel/functions-on-cosets: [1, 2]
+    ask:
+      - dev.grp.cosets.normal-subgroups.blocks-that-multiply/names-of-a-fraction
+      - dev.grp.homs.first-isomorphism.dividing-out-the-kernel/functions-on-cosets
+      - dev.grp.homs.first-isomorphism.dividing-out-the-kernel/rules-on-cosets
+    later:
+      - dev.grp.homs.first-isomorphism.dividing-out-the-kernel/rules-on-cosets
+    earlier: [dev.grp.cosets.normal-subgroups.blocks-that-multiply, dev.grp.cosets.lagrange.equal-cosets]
+
+  - id: coset-has-the-order-of-its-element
+    says: An element has the same order as its coset.
+    signs:
+      dev.grp.cosets.quotient-group.cosets-form-a-group/a-coset-of-order-six: [1, 4]
+      dev.grp.cosets.lifting-from-quotient.way-back/possible-orders: {exactly: [1]}
+      dev.grp.cosets.lifting-from-quotient.way-back/find-the-good-member: {0: 1, 1: 1, 2: 1}
+      dev.grp.products.complement.homomorphic-section/choose-the-lift: {0: 1, 1: 1, 2: 1}
+    ask:
+      - dev.grp.cosets.quotient-group.cosets-form-a-group/a-coset-of-order-six
+      - dev.grp.cosets.lifting-from-quotient.way-back/possible-orders
+      - dev.grp.cosets.lifting-from-quotient.way-back/find-the-good-member
+    earlier: [dev.grp.cosets.quotient-group.cosets-form-a-group, dev.grp.cosets.normal-subgroups.blocks-that-multiply]
+
+  - id: quotient-speaks-for-the-group
+    says: What holds for a normal subgroup and for the quotient by it holds for the group.
+    signs:
+      dev.grp.cosets.quotient-group.cosets-form-a-group/three-and-two: [1, 4]
+      dev.grp.cosets.lifting-from-quotient.way-back/cyclic-over-central: [1]
+      dev.grp.cosets.lifting-from-quotient.way-back/which-properties-go-up: [1, 3]
+      dev.grp.homs.correspondence.subgroups-of-a-quotient/which-questions-move: [2, 4]
+    ask:
+      - dev.grp.cosets.quotient-group.cosets-form-a-group/three-and-two
+      - dev.grp.cosets.lifting-from-quotient.way-back/which-properties-go-up
+      - dev.grp.homs.correspondence.subgroups-of-a-quotient/which-questions-move
+    later:
+      - dev.grp.homs.correspondence.subgroups-of-a-quotient/which-questions-move
+    earlier: [dev.grp.cosets.quotient-group.cosets-form-a-group, dev.grp.cosets.normal-subgroups.blocks-that-multiply]
+
+  - id: quotient-found-inside
+    says: Every normal subgroup has a complement, so that the quotient is found again inside the group.
+    signs:
+      dev.grp.homs.isomorphism-theorems.second-and-third/a-copy-inside: true
+      dev.grp.products.complements.no-copy-inside/what-promises-one: [0, 1, 3]
+      dev.grp.products.complements.no-copy-inside/how-many-split-off: {0: 4, 1: 6, 3: 6}
+    ask:
+      - dev.grp.homs.isomorphism-theorems.second-and-third/a-copy-inside
+      - dev.grp.products.complements.no-copy-inside/what-promises-one
+      - dev.grp.products.complements.no-copy-inside/how-many-split-off
+    later:
+      - dev.grp.products.complements.no-copy-inside/what-promises-one
+      - dev.grp.products.complements.no-copy-inside/how-many-split-off
+    earlier: [dev.grp.products.complement.transversal-subgroup, dev.grp.cosets.quotient-group.cosets-form-a-group]
+
+  - id: only-powers-commute
+    says: Only its own powers commute with an element.
+    signs:
+      dev.grp.permutations.conjugacy-is-cycle-type.other-names/how-many-commute: {1: 2, 2: 2}
+      dev.grp.actions.class-equation.conjugating-itself/how-many-commute: {0: 2, 1: 2}
+      dev.grp.cosets.normaliser-universal-property.best-answer/commuting-with-one-symmetry: {1: 2, 2: 2}
+      dev.grp.actions.orbit-counting.conjugates/commute-with-a-permutation: {0: 2, 1: 2}
+      dev.grp.zoo.data-sheets.few-points/how-many-commute: {0: 2, 2: 2}
+      dev.grp.small-simple.brauer-fowler.one-involution/two-kinds-in-s4: {1: 2, 3: 2}
+    ask:
+      - dev.grp.permutations.conjugacy-is-cycle-type.other-names/how-many-commute
+      - dev.grp.cosets.normaliser-universal-property.best-answer/commuting-with-one-symmetry
+      - dev.grp.actions.class-equation.conjugating-itself/how-many-commute
+    earlier: [dev.grp.permutations.conjugacy-is-cycle-type.other-names, dev.grp.permutations.cycle-decomposition.eight-shuffles]
+
+  - id: same-order-so-conjugate
+    says: Elements of the same order are conjugate.
+    signs:
+      dev.grp.permutations.conjugacy-is-cycle-type.other-names/conjugate-pairs: [1, 2]
+      dev.grp.products.semidirect-centre.centre-and-classes/conjugate-to-the-inverse: true
+      dev.grp.zoo.data-sheets.few-points/conjugate-in-the-smaller-group: true
+      dev.grp.zoo.data-sheets.few-points/conjugate-shifts: [0, 3]
+    ask:
+      - dev.grp.permutations.conjugacy-is-cycle-type.other-names/conjugate-pairs
+      - dev.grp.zoo.data-sheets.few-points/conjugate-in-the-smaller-group
+      - dev.grp.products.semidirect-centre.centre-and-classes/conjugate-to-the-inverse
+    earlier: [dev.grp.permutations.conjugacy-is-cycle-type.other-names, dev.grp.permutations.cycle-decomposition.eight-shuffles]
+
+  - id: one-by-one-means-together
+    says: If each of several elements leaves some point in its place, then some point stays under all of them.
+    signs:
+      dev.grp.actions.decomposition-into-orbits.pieces/each-leaves-one: true
+      dev.grp.actions.orbit-counting.conjugates/sure-to-move-every-point: [3]
+      dev.grp.actions.maps-between-coset-spaces.which-maps/is-there-a-map: [4]
+    ask:
+      - dev.grp.actions.decomposition-into-orbits.pieces/each-leaves-one
+      - dev.grp.actions.maps-between-coset-spaces.which-maps/is-there-a-map
+      - dev.grp.actions.orbit-counting.conjugates/sure-to-move-every-point
+    later:
+      - dev.grp.actions.maps-between-coset-spaces.which-maps/is-there-a-map
+    earlier: [dev.grp.actions.decomposition-into-orbits.pieces, dev.grp.actions.coset-action.every-transitive-action]
+
+  - id: orbits-by-division
+    says: The number of orbits is the number of points divided by the number of elements of the group.
+    signs:
+      dev.grp.actions.burnside.counting-orbits/exactly-when-to-divide: [1, 4]
+      dev.grp.actions.orbit-counting.colourings/division-is-enough: [1, 4]
+    ask:
+      - dev.grp.actions.burnside.counting-orbits/exactly-when-to-divide
+      - dev.grp.actions.orbit-counting.colourings/division-is-enough
+    earlier: [dev.grp.actions.burnside.counting-orbits, dev.grp.actions.decomposition-into-orbits.pieces]

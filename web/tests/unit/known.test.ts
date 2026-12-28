@@ -23,9 +23,9 @@ function exactly(few: Node[], from: number, evidence: Evidence[]) {
   for (let t = 0; t <= 10; t++)
     for (let m = 0; m < 2 ** few.length; m++) {
       const has = (i: number) => (m >> i) & 1;
-      let p = Math.exp(-(((t / 10 - from) / 0.35) ** 2) / 2) + 0.05;
+      let p = from ? Math.exp(-(((t / 10 - from) / 0.35) ** 2) / 2) + 0.05 : t ? 0.15 * Math.exp(-0.4 * t) + 0.01 : 1;
       few.forEach((n, i) => {
-        const c = Math.min(0.96, Math.max(0.04, 1 / (1 + Math.exp(-7 * ((t / 10) * 1.3 - 0.15 - deep[i] / top))))) * (n.needs.every(has) ? 1 : 0.05);
+        const c = (t ? Math.min(0.96, Math.max(0.04, 1 / (1 + Math.exp(-7 * ((t / 10) * 1.3 - 0.15 - deep[i] / top))))) : 0.04) * (n.needs.every(has) ? 1 : 0.05);
         p *= has(i) ? c : 1 - c;
       });
       for (const e of evidence) p *= has(e.of) ? { right: 0.88, wrong: 0.08, unsure: 0.04 }[e.answer] : e.answer === "right" ? e.guess : (1 - e.guess) / 2;
@@ -46,9 +46,9 @@ test("the sets that are drawn agree with going through all of them", () => {
     [{ of: 5, answer: "right", guess: 0.2 }, { of: 1, answer: "unsure", guess: 0.2 }],
     [{ of: 2, answer: "wrong", guess: 0.2 }, { of: 4, answer: "right", guess: 0.2 }, { of: 6, answer: "wrong", guess: 0.2 }],
   ];
-  for (const evidence of cases) {
-    const truth = exactly(few, 0.5, evidence);
-    const b = believe(few, 0.5, evidence, 20000);
+  for (const [from, evidence] of [0, 0.5].flatMap((f) => cases.map((e) => [f, e] as const))) {
+    const truth = exactly(few, from, evidence);
+    const b = believe(few, from, evidence, 20000);
     few.forEach((_, i) => {
       assert.ok(Math.abs(b.held[i] - truth.held[i]) < 0.03, `held ${i}: ${b.held[i]} and ${truth.held[i]}`);
       assert.ok(Math.abs(b.edge[i] - truth.edge[i]) < 0.03, `edge ${i}: ${b.edge[i]} and ${truth.edge[i]}`);
@@ -65,6 +65,37 @@ test("a right answer speaks for what lies below, and a wrong one against what li
   const above = at("homs/diamond");
   assert.ok(up.held[below] > none.held[below] + 0.1);
   assert.ok(down.held[above] < none.held[above] - 0.05);
+});
+
+// All readings with their subjects, as the page has them.
+const names = [...new Set(real.map((r) => r.tree))];
+const whole: Node[] = real.map((r) => ({ id: r.id, needs: r.needs, tree: names.indexOf(r.tree) }));
+
+test("whoever has begun nothing is not thought to have the first readings", () => {
+  const b = believe(whole, names.map(() => 0), []);
+  whole.forEach((n, i) => assert.ok(b.held[i] < 0.35, `${n.id}: ${b.held[i]}`));
+  // But one good answer is believed more than that.
+  const first = whole.findIndex((n) => !n.needs.length);
+  assert.ok(believe(whole, names.map(() => 0), [{ of: first, answer: "right", guess: 0.12, hard: 2 }]).held[first] > 0.6);
+});
+
+test("the belief does not hang on the luck of the draw, with all readings and in each subject", () => {
+  // Somebody who says they have come far and is sure of nothing; and one who has the lower part of every subject.
+  const deep: number[] = [];
+  whole.forEach((n, i) => (deep[i] = Math.max(0, ...n.needs.map((j) => deep[j] + 1))));
+  const asked = whole.flatMap((_, i) => (i % 22 === 3 ? [i] : []));
+  const cases: [(number | null)[], Evidence[]][] = [
+    [names.map((_, k) => (k < 3 ? 1 : 0)), asked.map((of) => ({ of, answer: "unsure", guess: 0.12, hard: 2 }))],
+    [names.map(() => 0.67), asked.map((of) => ({ of, answer: deep[of] < 4 ? "right" : "wrong", guess: 0.12, hard: 2 }))],
+  ];
+  for (const [far, evidence] of cases) {
+    const [first, ...others] = [1, 2, 3, 4].map((seed) => believe(whole, far, evidence, undefined, seed).held);
+    for (const held of others) {
+      const off = held.map((p, i) => Math.abs(p - first[i]));
+      assert.ok(Math.max(...off) < 0.2, `off by ${Math.max(...off)}`);
+      assert.ok(off.filter((x) => x > 0.1).length <= 5, `${off.filter((x) => x > 0.1).length} readings are off by more than 0.1`);
+    }
+  }
 });
 
 test("the same answers give the same belief", () => {

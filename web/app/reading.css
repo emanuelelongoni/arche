@@ -943,3 +943,18 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+/* A mistake that comes back, and a question about it. */
+.mistake {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: var(--hairline) solid var(--rule-strong);
+}
+.page .mistake > p {
+  margin: 0 0 12px;
+}
+.page .mistake > div + p {
+  margin-top: 14px;
+}
+.mistake > div:focus {
+  outline: none;
+}

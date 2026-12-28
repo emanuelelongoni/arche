@@ -7,8 +7,12 @@ const STORE = "arche-drills";
 const NEXT = "arche-next";
 /** Where `/next` keeps what a reader said, beside the answers: lib/study/next.ts. */
 export const saidAt = (r: Reader | null = reader) => drawer(NEXT, r);
-/** As many answers are kept at hand. The records have all of them. */
-const AT_HAND = 1000;
+/**
+ * As many answers are kept at hand as they were given, and of so many altogether what `/next` needs: about which drill,
+ * when, and how it went. That is years of work and about a megabyte. The records have all of them, whole.
+ */
+export const WHOLE = 1000;
+export const AT_HAND = 10_000;
 
 const DONE = "arche-done";
 const KEPT = "arche-done-kept";
@@ -30,7 +34,8 @@ export interface Logged {
   drill: string;
   case?: string;
   result: Result;
-  given: unknown;
+  /** Missing in what is kept at hand of an old answer. */
+  given?: unknown;
   at: number;
   /** Asked by the page `/next` and not on the reading's own page; `p` is how probable a right answer seemed before. */
   by?: "next";
@@ -60,15 +65,19 @@ export function keep(change: (k: Kept) => void) {
   change(k);
   if (put(drawer(STORE, reader), k)) toldKept();
 }
+const brief = ({ drill, case: c, result, at, by }: Logged): Logged => ({ drill, ...(c !== undefined && { case: c }), result, at, ...(by && { by }) });
+/** The answers as they are kept at hand. */
+export const atHand = (log: Logged[]): Logged[] => log.slice(-AT_HAND).map((l, i, all) => (i < all.length - WHOLE ? brief(l) : l));
 function put(at: string, k: Kept) {
-  k.log.splice(0, k.log.length - AT_HAND);
-  try {
-    localStorage.setItem(at, JSON.stringify(k));
-    return true;
-  } catch {
-    // Nothing can be kept here; the drill works all the same.
-    return false;
-  }
+  // If there is no room for all of them, the latest are kept.
+  for (const log of [atHand(k.log), k.log.slice(-WHOLE)])
+    try {
+      localStorage.setItem(at, JSON.stringify({ ...k, log }));
+      return true;
+    } catch {
+      // Tried again with less, below. If nothing can be kept here, the drill works all the same.
+    }
+  return false;
 }
 
 /** Takes in what the records have beside what is here, and tells the page if that is news. */

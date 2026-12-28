@@ -7,7 +7,8 @@ import "./lens.css";
 
 const R = 105;
 const way = (s: number, n = 360) => Array.from({ length: n }, (_, i) => between(s, i / n));
-const at = (v: number) => Math.round(v * 10) / 10;
+/** Rounded with a small push, so that server and browser do not differ where a value lies halfway. */
+const at = (v: number) => Math.round(v * 10 + 1e-6) / 10;
 
 /** (1 − s)z + s z⁶ on the disc: on the left its zeros, on the right the way that it makes from the rim. */
 export default function Zeros() {

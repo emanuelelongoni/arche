@@ -48,7 +48,7 @@ Let $p \ge 1$, and let $q$ have no common divisor with $p$ greater than $1$. Glu
 :::
 
 :::note
-*The name.* One can also make $L(p, q)$ from a single solid body with the shape of a lens. Its upper face is glued to its lower one after a turn by $q/p$ of a full round.
+*The name* comes from another way to make these spaces. It begins with a solid body in the shape of a lens.
 :::
 
 ## Three things one can do

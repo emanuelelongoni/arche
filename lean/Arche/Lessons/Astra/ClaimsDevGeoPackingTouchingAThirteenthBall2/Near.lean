@@ -57,15 +57,15 @@ theorem certificate (p : V) (hp : ‖p‖ = 1) :
     rw [real_inner_self_eq_norm_sq] at h
     nlinarith [norm_nonneg v]
   refine ⟨⟨⟨fun _ => p, ⟨fun _ => hp, fun i j ne => (ne (Subsingleton.elim _ _)).elim⟩,?_⟩,?_⟩,
-    ⟨⟨fun i => U (triple i),⟨fun i => un _ (by rw [dots3,if_pos rfl]),?_⟩,?_⟩,?_⟩,
-    ⟨⟨fun i => U (four i),⟨fun i => un _ (by rw [dots4,if_pos rfl]),?_⟩,?_⟩,?_⟩⟩
+    ⟨⟨fun i => U (triple i),⟨fun i => un _ (by rw [dots3,ite_eq_left rfl]),?_⟩,?_⟩,?_⟩,
+    ⟨⟨fun i => U (four i),⟨fun i => un _ (by rw [dots4,ite_eq_left rfl]),?_⟩,?_⟩,?_⟩⟩
   · intro i
     rw [real_inner_self_eq_norm_sq,hp,cos_pi_div_six]
     nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
   · rintro n ⟨x,hx,h⟩
     exact (Caps.how_many_near p hp x hx).1 h
   · intro i j ne
-    rw [U.inner_map_map,dots3,if_neg ne]
+    rw [U.inner_map_map,dots3,ite_eq_right ne]
     exact latitude.2.le
   · intro i
     rw [← hu,U.inner_map_map,coord]
@@ -73,7 +73,7 @@ theorem certificate (p : V) (hp : ‖p‖ = 1) :
   · rintro n ⟨x,hx,h⟩
     exact (Caps.how_many_near p hp x hx).2.1 h
   · intro i j ne
-    rw [U.inner_map_map,dots4,if_neg ne]
+    rw [U.inner_map_map,dots4,ite_eq_right ne]
     split <;> norm_num
   · intro i
     rw [← hu,U.inner_map_map,coord]

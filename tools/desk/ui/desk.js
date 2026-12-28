@@ -152,6 +152,7 @@ function review() {
   return [
     h("h1", {}, "Review"),
     h("p.lead", {}, STANDS[picked][2]),
+    S.job.limited && h("p.small", { style: "margin-top:14px" }, "GitHub's hourly limit is reached. The texts here are new all the same; what Astra said, and which work is finished, may be up to an hour old."),
     S.job.out?.length > 0 && h("p.small", { style: "margin-top:14px" }, `Left out for now, because the site does not build with it: ${S.job.out.map((p) => p.title).join("; ")}.`),
     h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; chosen.clear(); asking = false; draw(); } }, name, h("i", {}, n(those(key).length))))),
     some.length > 1 && h("label.all", {}, tick(some, "Choose all"), `Choose all ${n(some.length)}`),

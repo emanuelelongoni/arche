@@ -53,6 +53,8 @@ The editor pastes what "Hand to Claude" copies. To give something back, write a 
 
 "Going online" also lists, below the release, the finished texts that nobody is asked to read; an approval there puts them on it.
 
+GitHub answers only so many requests an hour, and everything that works with this account shares them. The desk asks little: a question whose answer is still the same is not counted (`asked` in `tools/astra.py`), and while the limit is reached, git alone says what is new (`fromGit` in `prepare.mjs`), with Astra's verdicts as they were last known.
+
 A hand-off names the commits that it was made from, since pull requests go on changing. `node tools/desk/again.mjs <file with the hand-off> <new folder>` makes the same state again: a commit for the texts and entries, and one for the site itself. The marks of the hand-off fit these two, whatever was pushed since.
 
 ## Safety

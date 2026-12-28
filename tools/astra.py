@@ -213,6 +213,36 @@ def git(*args, fails=False):
 
 # ---- records, on GitHub ----
 
+def kept(path):
+    """Where the last answer to this question lies. GitHub counts no request whose answer is still the same (HTTP 304)."""
+    folder = Path(os.environ.get("ARCHE_GITHUB_CACHE") or Path.home() / ".cache" / "arche" / "github")
+    return folder / f"{hashlib.sha256(f'{REPO}/{path}'.encode()).hexdigest()[:24]}.json"
+
+
+def asked(args, path):
+    """`gh api` for a question, with the last answer at hand. With ARCHE_GITHUB_STALE, as at the editor's desk, that answer
+    also serves while the hourly limit is reached. Nobody else gets an old answer: two could claim the same work."""
+    file, old = kept(path), None
+    try:
+        old = json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    run = subprocess.run([*args, "-i"] + (["-H", f"If-None-Match: {old['etag']}"] if old else []), capture_output=True, text=True)
+    head, _, text = run.stdout.replace("\r\n", "\n").partition("\n\n") if run.stdout.startswith("HTTP/") else ("", "", run.stdout)
+    if old and (re.match(r"HTTP/\S+ 304", head) or run.returncode and os.environ.get("ARCHE_GITHUB_STALE") and "rate limit" in run.stderr.lower()):
+        return subprocess.CompletedProcess(run.args, 0, old["text"], "")
+    etag = re.search(r"^etag: *(.+)$", head, re.I | re.M)
+    if not run.returncode and etag:
+        try:
+            file.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            new = file.with_suffix(f".{os.getpid()}")
+            new.write_text(json.dumps({"etag": etag[1].strip(), "text": text}), encoding="utf-8")
+            new.replace(file)
+        except OSError:
+            pass  # a full disk or a closed folder only costs requests
+    return subprocess.CompletedProcess(run.args, run.returncode, text, run.stderr)
+
+
 def gh(path, body=None, method=None):
     args = ["gh", "api", f"repos/{REPO}/{path}"] + (["-X", method] if method else [])
     if body is not None:
@@ -224,7 +254,8 @@ def gh(path, body=None, method=None):
         if creates:  # again only if nothing was created: a second comment or pull request would do harm
             return code[1] in ("401", "403", "429") if code else "error connecting" in result.stderr
         return not code or code[1] not in ("400", "404", "410", "422")
-    run = patient(lambda: subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True),
+    question = body is None and method is None
+    run = patient(lambda: asked(args, path) if question else subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True),
                   passing)
     if run.returncode:
         raise RuntimeError(f"GitHub refused {path.split('?')[0]}: {run.stderr.strip()[:300]}")

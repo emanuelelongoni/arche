@@ -16,7 +16,7 @@ const own = Number(process.env.DESK_PORT ?? 4600);
 // Beside the main checkout, whichever worktree the desk is started from, so that what was written outlives a worktree.
 const GIT = resolve(REPO, execFileSync("git", ["-C", REPO, "rev-parse", "--git-common-dir"], { encoding: "utf8" }).trim());
 const FOLDER = process.env.DESK_FOLDER ?? join(dirname(GIT), ".desk");
-const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), BY_HAND = join(FOLDER, "by-hand");
+const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), BY_HAND = join(FOLDER, "by-hand"), PULLS = join(FOLDER, "pulls.json");
 // Two copies of the site: one is read while the other is built. Each has two ports, for today and for nine days ahead.
 const COPIES = [join(FOLDER, "site"), join(FOLDER, "site-2")];
 const NOW = 0, LATER = 1;
@@ -64,7 +64,7 @@ const first = (kept) => { const t = all(kept).find((x) => x.ready && x.asked && 
 
 // ---- the site ----
 
-const job = { step: null, detail: null, failed: null };
+const job = { step: null, detail: null, failed: null, limited: false }; // limited: GitHub answers no questions for now, only git does
 const servers = new Map(); // port: {child, up, ready}
 const listeners = new Set();
 const tell = (what) => { for (const res of listeners) res.write(`event: ${what}\ndata: ${JSON.stringify(what === "job" ? shown() : {})}\n\n`); };
@@ -115,8 +115,9 @@ async function refresh() {
   const copy = built() ? 1 - live.copy : live.copy, site = COPIES[copy];
   try {
     say("Looking for what is new");
-    await ready();
-    let { pulls, sign } = await pullRequests(REPO);
+    await ready(PULLS);
+    let { pulls, sign, limited } = await pullRequests(REPO, PULLS);
+    job.limited = limited;
     // What did not build last time will not build now, unless one of those left out was touched since, which may mend the others too.
     // A desk that has just been started tries them all: it may be a newer one that knows better whom to blame.
     let out = tried !== null && live.out.every((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha)) ? live.out : [];
@@ -168,7 +169,8 @@ const PAUSE = 10 * 60e3; // a build keeps the computer busy for minutes, and the
 async function look() {
   if (!listeners.size || job.step || existsSync(BY_HAND) || Date.now() - counted < PAUSE) return;
   try {
-    const { sign } = await pullRequests(REPO);
+    const { sign, limited } = await pullRequests(REPO, PULLS);
+    job.limited = limited;
     if (job.step) return;
     if (sign !== live.sign && sign !== tried) return await refresh();
     counted = Date.now();

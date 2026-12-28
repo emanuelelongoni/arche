@@ -63,25 +63,56 @@ export function joined(text, other) {
 export const barred = (said) => (/rate limit/i.test(said) ? "GitHub answers no more requests from your account for now: its hourly limit is reached. The desk tries again by itself; you need not sign in."
   : /HTTP 401|Bad credentials|gh auth login|not logged/i.test(said) ? "GitHub does not let you in. Run: gh auth login" : `GitHub does not answer. ${said.trim().split("\n")[0].slice(0, 200)}`);
 
-/** What the desk cannot do without, said before anything begins. */
-export async function ready() {
+const limited = (e) => /rate limit/i.test(String(e.stderr ?? "") + e.message);
+
+/** What the desk cannot do without, said before anything begins. While GitHub's hourly limit is reached, the pull requests that it named last (`last`) will do. */
+export async function ready(last) {
   if (Number(process.versions.node.split(".")[0]) < 22) throw new Error(`The desk needs Node 22 or later; this is ${process.version}. On a Mac: brew install node`);
   await run("git", ["--version"]).catch(() => { throw new Error("The desk needs git. On a Mac: xcode-select --install"); });
   await run("gh", ["--version"]).catch(() => { throw new Error("The desk needs GitHub's command line. On a Mac: brew install gh, then gh auth login"); });
-  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch((e) => { throw new Error(barred(String(e.stderr ?? "") + e.message)); });
+  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch((e) => { if (!(limited(e) && existsSync(last))) throw new Error(barred(String(e.stderr ?? "") + e.message)); });
 }
 
-/** The open pull requests that are gathered, and a sign that changes when one of them, or a branch they build on, does. */
-export async function open(repo) {
+/**
+ * The open pull requests as git alone shows them, when GitHub answers no questions: those of the last list whose branch is
+ * still there, as it is now, and the newer ones. One that was closed without a merge stays until GitHub answers again.
+ */
+export function fromGit(last, refs) {
+  const at = new Map(refs.split("\n").filter(Boolean).map((l) => l.split("\t").reverse()));
+  const branches = new Map([...at].filter(([ref]) => ref.startsWith("refs/heads/")).map(([ref, sha]) => [sha, ref.slice(11)]));
+  const known = last.pulls.flatMap((p) => { const sha = at.get(`refs/heads/${p.branch}`); return sha ? [{ ...p, sha }] : []; });
+  const newer = [...at].flatMap(([ref, sha]) => {
+    const n = Number(ref.match(/^refs\/pull\/(\d+)\/head$/)?.[1]), branch = branches.get(sha);
+    return n > last.newest && branch && ![BASE, "main", "online"].includes(branch) && !branch.startsWith("codex/") && !known.some((p) => p.branch === branch) ? [{ n, branch, base: BASE, sha, draft: false, title: `Pull request ${n}` }] : [];
+  });
+  return [...known, ...newer.sort((a, b) => a.n - b.n)];
+}
+
+/** The open pull requests that are gathered, and a sign that changes when one of them, or a branch they build on, does. `last` is the file that keeps GitHub's last list. */
+export async function open(repo, last) {
+  try {
+    return { ...(await listed(repo, last)), limited: false };
+  } catch (e) {
+    if (!limited(e) || !existsSync(last)) throw e;
+    const refs = await run("git", ["-C", repo, "ls-remote", "origin", "refs/heads/*", "refs/pull/*/head"]);
+    const pulls = fromGit(JSON.parse(readFileSync(last, "utf8")), refs);
+    return { pulls, sign: signed(refs.split("\n").filter((l) => [BASE, "main", "online"].some((b) => l.endsWith(`\trefs/heads/${b}`))), pulls), limited: true };
+  }
+}
+
+const signed = (heads, pulls) => createHash("sha256").update(JSON.stringify([heads.sort(), pulls.map((p) => [p.n, p.sha, p.draft])])).digest("hex");
+
+async function listed(repo, last) {
   const all = [];
   for (let page = 1; all.length === 100 * (page - 1); page++) all.push(...JSON.parse(await run("gh", ["api", `repos/{owner}/{repo}/pulls?state=open&per_page=100&page=${page}`], { cwd: repo })));
   const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
     .map((p) => ({ n: p.number, branch: p.head.ref, base: p.base.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
     // Where two touch the same lines the later one counts, so drafts come first and the newest work last.
     .sort((a, b) => b.draft - a.draft || a.n - b.n);
-  const heads = await run("git", ["-C", repo, "ls-remote", "origin", ...[BASE, "main", "online"].map((b) => `refs/heads/${b}`)]);
-  const sign = createHash("sha256").update(JSON.stringify([heads.split("\n").sort(), pulls.map((p) => [p.n, p.sha, p.draft])])).digest("hex");
-  return { pulls, sign };
+  const heads = await run("git", ["-C", repo, "ls-remote", "origin", ...[BASE, "main", "online"].map((b) => `refs/heads/${b}`), "refs/pull/*/head"]);
+  const own = heads.split("\n").filter((l) => l.includes("\trefs/heads/")), newest = Math.max(0, ...[...heads.matchAll(/\trefs\/pull\/(\d+)\/head$/gm)].map((m) => Number(m[1])));
+  if (last) writeFileSync(last, JSON.stringify({ newest, pulls }));
+  return { pulls, sign: signed(own, pulls) };
 }
 
 /** Of these pull requests, those that hold a file which this error names. The type checker names files from inside `web`. */
@@ -180,7 +211,7 @@ export async function count(tools, site, file, tell) {
   tell("Counting");
   const which = await python(join(site, ".."));
   mkdirSync(join(file, ".."), { recursive: true });
-  const collect = () => long("nice", [which, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+  const collect = () => long("nice", [which, join(tools, "collect.py"), site, file], { cwd: site, env: { ...process.env, ARCHE_GITHUB_STALE: "1" } }, () => {});
   // A branch may be merged and deleted while its texts are being counted. The second time it is no longer asked for.
   await collect().catch(collect);
 }

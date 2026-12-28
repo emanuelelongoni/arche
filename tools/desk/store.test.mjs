@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { read } from "./again.mjs";
-import { barred, blamed, joined, onceEach, oneHead } from "./prepare.mjs";
+import { barred, blamed, fromGit, joined, onceEach, oneHead } from "./prepare.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
@@ -272,4 +272,10 @@ test("a hand-off names the versions it was made from, and again.mjs reads them",
   assert.deepEqual(read(words), { ...made, heads: ["e".repeat(12), "f".repeat(12)] });
   assert.throws(() => read("## Release approved"), /does not say/);
   rmSync(folder, { recursive: true });
+});
+
+test("while GitHub's hourly limit is reached, git alone says what is there", () => {
+  const last = { newest: 7, pulls: [{ n: 3, branch: "claude/a", base: "main", sha: "a1", draft: true, title: "A" }, { n: 5, branch: "claude/gone", base: "main", sha: "g1", draft: false, title: "Gone" }] };
+  const refs = ["a2\trefs/heads/claude/a", "m1\trefs/heads/main", "n1\trefs/heads/claude/new", "c1\trefs/heads/codex/x", "o1\trefs/heads/claude/old", "a2\trefs/pull/3/head", "g1\trefs/pull/5/head", "o1\trefs/pull/6/head", "n1\trefs/pull/8/head", "c1\trefs/pull/9/head", "m1\trefs/pull/10/head"].join("\n");
+  assert.deepEqual(fromGit(last, refs).map((p) => [p.n, p.sha, p.title]), [[3, "a2", "A"], [8, "n1", "Pull request 8"]]);
 });

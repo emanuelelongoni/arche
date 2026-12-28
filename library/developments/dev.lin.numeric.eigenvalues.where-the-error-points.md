@@ -35,24 +35,24 @@ Let $v_1, \dots, v_n$ be a basis of eigenvectors of some matrix $A$, with the ei
 
 $$A^kx = c_1\lambda_1^k\,v_1 + \dots + c_n\lambda_n^k\,v_n .$$
 
-If $\lambda_1$ is larger than the others in absolute value, the first term outgrows all the rest. The *line* through $A^kx$ turns into the line of $v_1$.
+Let $\lambda_1$ be larger than all the others in absolute value, and let $c_1 \ne 0$. Then the first term outgrows all the rest. The *line* through $A^kx$ turns into the line of $v_1$.
 
 :::atom ana.approx.power-iteration | Multiplying again and again
 Let $\lambda$ be a simple zero of the characteristic polynomial of the complex matrix $A$, and $|\lambda| > |\mu|$ for all other eigenvalues $\mu$. If $A$ has only one row, let $\lambda \ne 0$. Then for every $x$ outside the image of $A - \lambda I$ the lines through $A^kx$ converge to the line of the eigenvectors for $\lambda$.
 :::
 
-[A basis of eigenvectors is not needed][^basis]. The condition on $x$ says that $x$ has a part in the right direction, that is, $c_1 \ne 0$ above. A vector chosen at random has one, with probability one.
+[A basis of eigenvectors is not needed][^basis]. The condition on $x$ says that $x$ has a part in the right direction, that is, $c_1 \ne 0$ above. The vectors without such a part form a space of one dimension less than the whole. A vector with coordinates chosen at random from the normal distribution lies outside it with probability one.
 
 [^basis]: One splits the space into the line of the eigenvector and the image of $A - \lambda I$. On the second part the powers of $\frac1\lambda A$ go to zero.
 
-How fast does it go? The other parts become smaller by the quotients $\left|\frac{\lambda_i}{\lambda_1}\right|$ in each step. If the two largest eigenvalues are nearly equal, this is slow.
+How fast does it go? In a basis of eigenvectors, each other part, compared with the leading one, is multiplied by the quotient $\left|\frac{\lambda_i}{\lambda_1}\right|$ in each step. If the two largest eigenvalues are nearly equal, this is slow.
 
 Now use a trick. If $v$ is an eigenvector of $A$ for $\lambda$, and $\mu$ is not an eigenvalue, then $v$ is an eigenvector of $(A - \mu I)^{-1}$ too, for $\frac{1}{\lambda - \mu}$.
 
 :::pause
-You have a rough guess $\mu$ for some eigenvalue. Which matrix would you multiply by, and why is the convergence fast?
+You have a rough guess $\mu$ for some eigenvalue. Which matrix would you multiply by, and when is the convergence fast?
 +++
-By $(A - \mu I)^{-1}$. If $\lambda$ is very near to $\mu$, then $\frac{1}{\lambda - \mu}$ is huge, and it is much larger than the numbers for the other eigenvalues. In each step the wrong parts shrink by $\left|\frac{\lambda - \mu}{\lambda' - \mu}\right|$.
+By $(A - \mu I)^{-1}$. In each step the part for another eigenvalue $\lambda'$, compared with the part for $\lambda$, is multiplied by $\left|\frac{\lambda - \mu}{\lambda' - \mu}\right|$. So the convergence is fast if $\lambda$ is *much* nearer to $\mu$ than every other eigenvalue. That $\lambda$ is near is not enough: another one may be just as near.
 :::
 
 :::atom lin.numeric.inverse-iteration | Solving again and again
@@ -63,22 +63,22 @@ $$(A - \mu I)\,x_{k+1} = x_k .$$
 If $x_0$ is not in the image of $A - \lambda I$, the lines through $x_k$ converge to the line of the eigenvectors for $\lambda$.
 :::
 
-That is what happened at the beginning, with $\mu = 0$. The wrong part shrinks by $\frac{0.01}{1.99} = \frac{1}{199}$ in each step.
+That is what happened at the beginning, with $\mu = 0$. Compared with the right part, the wrong one is multiplied by $\frac{0.01}{1.99} = \frac{1}{199}$ in each step.
 
 ::live lin-numeric/own-guess
 
-But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu I$ then has nearly no inverse, and solving with it can enlarge errors enormously. And it does. But for a symmetric matrix it enlarges an error most [in the direction of the eigenvector that we want][^harmless]. We only want to know the line, so an error along it does no harm.
+But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu I$ then has nearly no inverse, and solving with it can enlarge errors enormously. And it does. But for a real symmetric matrix it enlarges an error most [in the direction of the eigenvector that we want][^harmless]. We only want to know the line. Making the part along it longer does not turn it, and it even helps, as long as this part outweighs the others.
 
-[^harmless]: For a symmetric matrix the largest stretching of $(A - \mu I)^{-1}$ is $\frac{1}{|\lambda - \mu|}$, and it is reached on the eigenvectors for an eigenvalue nearest to $\mu$.
+[^harmless]: For a real symmetric matrix and the usual length of vectors the largest stretching of $(A - \mu I)^{-1}$ is $\frac{1}{|\lambda - \mu|}$, and it is reached on the eigenvectors for an eigenvalue nearest to $\mu$.
 
 ::drills repeat
 
 ## A line, a plane, and all the rest
 
-This gives one eigenvector. How do we get the others? Take *two* vectors and multiply both by $A$ again and again. Both turn to the same line, and nothing is won. But the *plane* that they span does something of its own. It usually turns into [the plane of the first two eigenvectors][^plane].
+This gives one eigenvector. How do we get the others? Take *two* vectors and multiply both by $A$ again and again. If both have a part in the leading direction, both turn to the same line, and nothing is won. But the *plane* that they span does something of its own. If the eigenvalues have different absolute values, it turns, for nearly all pairs of vectors, into [the plane of the first two eigenvectors][^plane].
 
 [^plane]: ![plane]
-  A line in a plane, and both turn into place at the same time. The line goes to the first eigenvector, and the plane to the one that is spanned by the first two.
+  A line in a plane, and both turn into place at the same time, for a matrix whose eigenvalues have different absolute values. The line goes to the first eigenvector, and the plane to the one that is spanned by the first two.
 
 So we must keep the plane and forget the two vectors. For this one chooses a good basis of the plane after each step: the first vector on the line, the second perpendicular to it. With $n$ vectors one keeps a line, a plane, a space of dimension three, and so on. The procedure of Gram and Schmidt does this for all of them at once. In matrices, it writes $A = QR$, with [orthonormal columns in $Q$ and an upper triangular $R$][^qr].
 
@@ -108,7 +108,7 @@ For $k = 1$ this is the first factorisation. If it holds for $k$, use $A_{k+1} =
 
 $$\begin{aligned} A^{k+1} &= A\hat{Q}_k\hat{R}_k = \hat{Q}_kA_{k+1}\hat{R}_k \\ &= \hat{Q}_kQ_{k+1}R_{k+1}\hat{R}_k = \hat{Q}_{k+1}\hat{R}_{k+1} . \end{aligned}$$
 
-Now read it column by column. For an invertible $A$ the first $j$ columns of $\hat{Q}_k$ span the space that $A^k$ makes of the first $j$ axes. So the recipe multiplies a line, a plane, and all larger spaces of the chain by $A$ again and again. When they have settled, $A$ maps each of them to itself, and in the basis $\hat{Q}_k$ [the matrix of $A$ is triangular][^flag]. This matrix is $A_{k+1}$.
+Now read it column by column. For an invertible $A$ the first $j$ columns of $\hat{Q}_k$ span the space that $A^k$ makes of the first $j$ axes. So the recipe multiplies a line, a plane, and all larger spaces of the chain by $A$ again and again. The matrix of $A$ in the basis $\hat{Q}_k$ is $A_{k+1}$. If $A$ mapped each of these spaces to itself, [this matrix would be triangular][^flag]. As the spaces come nearer to such a chain, the entries below the diagonal come nearer to zero. In the example they never reach it.
 
 [^flag]: A matrix is upper triangular exactly if the map keeps the line of the first basis vector, the plane of the first two, and so on. See [Which triangles can be reached?](/read/dev.lin.invariant.flag.point-line-plane)
 
@@ -121,26 +121,26 @@ For most matrices the order is $\lambda_1, \lambda_2, \dots, \lambda_n$. It can 
 [^order]: The simplest example is a diagonal matrix with the entries $1$ and $2$. Every $A_k$ is equal to it, and the smaller eigenvalue stays on top.
 
 :::note
-*What programs do in addition.* They first bring the matrix into a form in which most entries below the diagonal are zero, and it keeps this form. In each step they subtract a multiple of the identity, chosen near an eigenvalue, and add it again. This is the trick of the last section, and it makes the convergence much faster. We do not prove that here.
+*What programs do in addition.* They first bring the matrix into a form in which most entries below the diagonal are zero, and it keeps this form. In each step they also choose a number $\mu$, factorise $A_k - \mu I = QR$ and go on with $RQ + \mu I$. This is related to the trick of the last section, though no system is solved here. With a good choice of $\mu$ the convergence can become much faster. We do not prove that here.
 :::
 
 ::drills chain
 
 ## Why not solve the equation?
 
-One learns to find eigenvalues as the zeros of the characteristic polynomial. For large matrices nobody does this, for two reasons.
+One learns to find eigenvalues as the zeros of the characteristic polynomial. Programs that calculate with rounded numbers usually avoid the polynomial, for two reasons.
 
-*There is no formula.* Every polynomial with leading coefficient $1$ is [the characteristic polynomial of some matrix][^companion]. For the zeros of polynomials of degree five or more there is no general formula with the four operations and roots. So every method for eigenvalues has to come near by repetition.
+*There is no formula.* Every polynomial with leading coefficient $1$ is [the characteristic polynomial of some matrix][^companion]. For the zeros of polynomials of degree five or more there is no general formula with the four operations and roots. So the detour through the polynomial does not lead to a formula either, and such programs come near to the eigenvalues by repetition.
 
 [^companion]: For $t^2 + pt + q$ take $\begin{pmatrix} 0 & -q \\ 1 & -p \end{pmatrix}$, and in the same way for higher degrees. The theorem on formulas is due to Ruffini and Abel. It is about roots of numbers, and it comes from permutations.
 
-*The polynomial forgets.* Take a symmetric matrix with the eigenvalues $1, 2, \dots, 20$. The program of a numerical library, which works with a repeated factorisation, found them with an error of $10^{-14}$. Then we wrote down the coefficients of the polynomial $(t - 1)(t - 2) \cdots (t - 20)$, rounded to double precision, and asked for the zeros. In place of $13, 14, 15$ came
+*The polynomial forgets.* Take a real symmetric matrix with the eigenvalues $1, 2, \dots, 20$. The program of a numerical library for symmetric matrices found them with an error of about $10^{-14}$. Then we wrote down the coefficients of the polynomial $(t - 1)(t - 2) \cdots (t - 20)$, rounded to double precision, and asked the same library for the zeros. In place of $13, 14, 15$ came
 
 $$13.07, \quad 13.91, \quad 15.08 .$$
 
-The coefficients are rounded in the sixteenth digit. But the coefficient of $t^{19}$ is $-210$, and if it changes by a tiny $\varepsilon$, the zero $16$ moves a distance of about [$2.4 \cdot 10^9\,|\varepsilon|$][^rate].
+Part of this error comes from the rounded coefficients, and most of it from the errors that the program makes on its way. Both do so much damage because the zeros react so strongly to the coefficients. The coefficient of $t^{19}$ is $-210$, for example. If it changes by a tiny $\varepsilon$, the zero $16$ moves a distance of about [$2.4 \cdot 10^9\,|\varepsilon|$][^rate].
 
-[^rate]: If $P(z) = 0$ and one adds $\varepsilon t^{19}$ to $P$, the zero moves by about $-\frac{z^{19}}{P'(z)}\,\varepsilon$. For $z = 16$ the denominator is $15! \cdot 4!$, which is small beside $16^{19}$.
+[^rate]: If $z$ is a simple zero of $P$ and one adds $\varepsilon t^{19}$ to $P$, the zero moves by about $-\frac{z^{19}}{P'(z)}\,\varepsilon$. For $z = 16$ the denominator is $15! \cdot 4!$, which is small beside $16^{19}$.
 
 The eigenvalues of the matrix were not difficult at all. The detour made them difficult.
 
@@ -169,7 +169,7 @@ Take the matrix with sixteen rows that has $1$ directly above the diagonal and $
 [^ring]: ![ring]
   The sixteen eigenvalues after the change, in the plane of complex numbers. Before, all of them were in the middle.
 
-The first matrix has no basis of eigenvectors, so the theorem says nothing about it. What it loses is not continuity. The eigenvalues do move only a little if the change is small *enough*. But the sixteenth root of a small number is not small.
+The first matrix has no basis of eigenvectors, so the theorem says nothing about it. What it loses is not continuity. The eigenvalues do move only a little if the change is small *enough*. But the sixteenth root of a small number can be much larger than the number itself.
 
 ::drills trust
 
@@ -196,7 +196,7 @@ It need not. Let $A$ be diagonal with the entries $1$ and $1 + \varepsilon$ for 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Repeating a linear map brings out its strongest direction. To bring out another one, use a function of the map, such as $(A - \mu I)^{-1}$, in which that one is the strongest.
+- Repeating a linear map brings out its strongest direction, if there is just one and the start has a part in it. To bring out another one, use a function of the map, such as $(A - \mu I)^{-1}$, in which that one is the strongest.
 - When vectors all run into the same line, follow the spaces that they span.
 - A matrix that is bad for one question can be good for another. Ask for the condition of *this* question.
 - Avoid a detour through numbers that are more sensitive than the answer, such as the coefficients of a polynomial of high degree.
@@ -209,13 +209,15 @@ Let $A$ be a real symmetric matrix with two rows and the eigenvalues $\lambda_1 
 
 (a) Why are all $A_k$ symmetric?
 
-(b) Let $a_k \ge d_k$ be the diagonal entries of $A_k$. Show that $\lambda_1 - a_k = d_k - \lambda_2 = \frac{c_k^2}{a_k - \lambda_2}$. So the error on the diagonal is about the square of the entry beside it.
+(b) Let $a_k \ge d_k$ be the diagonal entries of $A_k$. Show that $\lambda_1 - a_k = d_k - \lambda_2 = \frac{c_k^2}{a_k - \lambda_2}$. How does the error on the diagonal compare with the square of the entry beside it?
 +++ hint
-Trace and determinant do not change.
+Trace and determinant do not change. For the last question, between which bounds does $a_k - \lambda_2$ lie?
 +++
 (a) $A_{k+1} = Q_k^{\mathsf T}A_kQ_k$, because $Q_k^{-1} = Q_k^{\mathsf T}$. So if $A_k$ is symmetric, $A_{k+1}$ is too.
 
 (b) All $A_k$ have the trace $\lambda_1 + \lambda_2$, so $\lambda_1 - a_k = d_k - \lambda_2$. As $\lambda_2$ is an eigenvalue, $(a_k - \lambda_2)(d_k - \lambda_2) = c_k^2$. Here $a_k - \lambda_2 > 0$, because $a_k \ge \frac{\lambda_1 + \lambda_2}{2} > \lambda_2$. Divide by it.
+
+Let $g = \lambda_1 - \lambda_2$. As $\lambda_1 - a_k = \frac{c_k^2}{a_k - \lambda_2} \ge 0$, we have $\frac g2 \le a_k - \lambda_2 \le g$. So the error lies between $\frac{c_k^2}{g}$ and $\frac{2c_k^2}{g}$. It is of the size of the square, with a factor that is large if the two eigenvalues are close together.
 :::
 
 :::write matrix-of-numbers proof | A polynomial as a matrix
@@ -225,5 +227,5 @@ Let the matrix send $e_1$ to $e_2$ and $e_2$ to $e_3$. Where must $e_3$ go, so t
 +++
 Let $Ae_1 = e_2$, $Ae_2 = e_3$ and $Ae_3 = -ce_1 - be_2 - ae_3$, so
 $$A = \begin{pmatrix} 0 & 0 & -c \\ 1 & 0 & -b \\ 0 & 1 & -a \end{pmatrix}.$$
-Expanding $\det(tI - A)$ gives $t(t(t + a) + b) + c = p(t)$. The eigenvalues of $A$ are the zeros of $p$. The theorem applies if $c \ne 0$ and the zeros have different absolute values. If two zeros have the same absolute value, for example a pair of complex zeros of a real polynomial, the repetition in this simple form does not separate them.
+Expanding $\det(tI - A)$ gives $t(t(t + a) + b) + c = p(t)$. The eigenvalues of $A$ are the zeros of $p$. The theorem applies if $c \ne 0$ and the zeros have different absolute values. If two zeros have the same absolute value, the theorem promises nothing. For a real polynomial with a pair of zeros that are not real, the diagonal entries cannot tend to the zeros: with real factors all $A_k$ are real, and so are the limits of their entries.
 :::

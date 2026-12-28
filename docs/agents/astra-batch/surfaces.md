@@ -1,6 +1,6 @@
 # Drawings on surfaces: hints for the Astra batch
 
-PR 2959 into claude/inquiry-uniform-fibres, written by Opus 5.6 on 28 December 2026: 36 new atoms (17 statements with proofs or witnesses, one of them with two proofs, one definition, one problem), one reading with 5 claims and 6 drills. The first batch brought 18 certificates. Still open: `top.drawings.strips.proof`, `top.drawings.two-winds.proof`, `top.drawings.two-sides.proof`, `geo.manifolds.good-cover.proof`, `top.drawings.false-finite.witness`, `x.top.drawings.passes.solution` and four drills. Pages of other threads wait for `top.drawings.two-winds.proof`. No text has been reviewed yet.
+PR 2959 into claude/inquiry-uniform-fibres, written by Opus 5.6 on 28 December 2026: 36 new atoms (17 statements with proofs or witnesses, one of them with two proofs, one definition, one problem), one reading with 5 claims and 6 drills. The first two rounds brought 26 certificates, all claims and drills of the reading among them. Still open: `top.drawings.strips.proof`, `top.drawings.two-winds.proof` and `top.drawings.two-sides.proof`. Pages of other threads wait for `top.drawings.two-winds.proof`. No text has been reviewed yet.
 
 ## First, because pages wait for them
 - `top.cells.punctured-space.proof`. TauCeti may help: AlgebraicTopology/Homotopy/SphereWedge.lean (`sphereWedgeHomotopyGroupBasis`, not compiled by us). Look first at the naturality in steps 2 and 4.

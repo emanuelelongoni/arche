@@ -42,8 +42,10 @@ piles:
     answer: 3
     explanation: All nets on one surface have the same number of corners minus lines plus faces. The first three have $0$, the last one has $1$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDrawingsCommonNetTwoMapmakers2/Planet.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Planet.certificate
+      scope: "For nets described by their characteristic maps, compute all four Euler characteristics. From any three being on homeomorphic surfaces deduce that the first three are on homeomorphic surfaces and exclude the fourth. As in the question, the four nets are given."
 - name: lines
   title: Where lines may cross
   show: 2
@@ -90,8 +92,10 @@ piles:
       answer are good. The others together have length zero, but there can be infinitely many bad ones, and
       they can come as near to $0$ as one likes.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDrawingsCommonNetTwoMapmakers2/Lift.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Lift.certificate
+      scope: "Every regular fibre on the closed interval is finite, including at the endpoints. Critical values and heights with infinite fibres are null. A single continuously differentiable primitive has infinitely many positive plateau values arbitrarily close to zero. Constant functions cover the last alternative."
 - name: heights
   title: Read the surface off a landscape
   show: 2
@@ -109,8 +113,10 @@ piles:
     - 7
     explanation: Pits minus passes plus peaks is $2 - 2 \cdot 2 = -2$. So the number of passes is $3 + 2 + 2 = 7$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDrawingsCommonNetTwoMapmakers2/Height.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Height.passes
+      scope: "Seven passes for any smooth height with only nondegenerate critical points, three pits and two peaks on a closed smooth surface homeomorphic to the sphere with two handles. Counts Hessian indices independently of the choice of chart."
   - id: dev.top.drawings.common-net.two-mapmakers/an-odd-number
     marks: {purpose: surface-from-critical-points, capability: apply, about: [top.drawings.landscape], needs: [], world: surface, load: 2,
       belief: Every closed surface has a landscape with an odd number of level points.}
@@ -125,5 +131,7 @@ piles:
     explanation: Pits plus passes plus peaks is odd exactly if pits minus passes plus peaks is odd. This number is $2$ for the sphere, $0$ for the torus and the Klein
       bottle, and $1$ for the projective plane.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDrawingsCommonNetTwoMapmakers2/Height.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Height.odd
+      scope: "Parity of the full critical set equals parity of the Euler characteristic. Excludes the sphere, torus and Klein bottle and proves existence of such a height on every closed smooth surface homeomorphic to the projective plane. No particular smooth structure or explicit height formula is chosen."

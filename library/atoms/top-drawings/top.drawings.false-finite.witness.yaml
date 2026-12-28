@@ -3,8 +3,8 @@ kind: witness
 cluster: top-drawings
 status: draft
 title: A wave that dies out
-gist: The wave is so flat at one point that all its derivatives are zero there, and it still crosses the axis on the
-  way.
+gist: The wave is so flat at one point that all its derivatives are zero there, and it still crosses the axis on
+  the way.
 body: |-
   In the plane let one arc be the segment of all $(x,0)$ with $-1\le x\le1$, and the other the graph over $[-1,1]$ of
   $$f(x)=e^{-1/x^2}\sin\tfrac1x\quad(x\ne0),\qquad f(0)=0.$$
@@ -29,3 +29,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/TopDrawingsPSurfacesOnTrust3/Witness.lean
+  declaration: Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust3.Witness.certificate
+  scope: The two regular arcs have exactly the stated infinite intersection with no common arc, also after rescaling
+    in a chart at any point. All derivatives vanish at zero. Every nonzero height gives finitely many crossings
+    by the tangent branches and monotonicity. For each fixed pair on a closed surface the cited Nudge.certificate
+    gives finite transverse intersections for almost every small push.

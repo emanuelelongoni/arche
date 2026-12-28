@@ -3,7 +3,7 @@
 import type { Logged } from "./drilled";
 import type { Belief } from "./known";
 import { byReading, onWay, today, walked, type Further, type Item, type NextData, type Said } from "./next.ts";
-import { legs, stops, wayOf, wayTo, type Leg, type Way } from "./way.ts";
+import { EVERYTHING, legs, stops, wayOf, wayTo, type Leg, type Way } from "./way.ts";
 
 export interface Station {
   /** Its first reading, `inquiry/reading`. */
@@ -48,6 +48,7 @@ const SMALL = 2;
 
 /** The name of an aim, its question, and what one gets there. */
 export function aim(d: NextData, goal: string | null): { id: string; title: string; question: string; why: string } | null {
+  if (goal === EVERYTHING) return { id: goal, title: "All of Archē", question: "What is there to know?", why: `${d.readings.length} readings in ${d.subjects.length} subjects, a few weeks' work at a time.` };
   if (!goal || !stops(d, goal).length) return null;
   const id = goal.slice(goal.indexOf(":") + 1);
   if (goal.startsWith("idea:")) {
@@ -88,7 +89,7 @@ const apart = (list: Station[]): Station[] => {
 
 export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: number, minutes = 30): Path | null {
   const to = aim(d, s.goal);
-  if (!to) return null;
+  if (!to || to.id === EVERYTHING) return null;
   const way = wayOf(s.way);
   const next = onWay(d, b, log, s, now);
   const has = walked(d, b, log, way);
@@ -156,7 +157,7 @@ export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
       id: d.readings[p.read[0]].id,
       href: d.readings[at].href,
       title: p.title ?? (p.one ? d.readings[p.read[0]].title : named(p.names)),
-      why: p.why ?? (end && !p.one && !s.goal!.startsWith("subject:") ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer),
+      why: p.why ?? (end && !p.one && !s.goal!.startsWith("subject:") ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer || (d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "It is on the way to where you want to go.")),
       minutes: cost(left.length ? left : p.read),
       state,
       read: p.read.map((of) => ({ of, has: has(of) })),

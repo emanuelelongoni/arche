@@ -1,0 +1,120 @@
+title: Tilings
+question: How many ways are there to tile a region?
+answer: >-
+  None, if a colouring or a wave finds an imbalance. If there are some, two signs that cancel turn their number into a determinant, for dominoes in a region without holes as for lozenges in a hexagon. The tilings are joined by small moves, and they are landscapes over the region with a fixed border. And nearly all tilings of a large hexagon look alike: they are frozen near the corners and mixed in the inscribed circle.
+belongs: >-
+  A reading belongs if it is about covering a region with pieces without overlap: whether one can, in how many ways, how the ways are related, and what most of them look like. Pairs in general graphs belong to *When can everyone be matched?* Tableaux and the hook formula belong to the inquiry on tableaux. Tiles that are moved about by a group belong to geometry.
+readings:
+  - id: when-there-none
+    question: When is there none?
+    role: spine
+    answer: >-
+      If one can give each square a value such that every piece gets the total nought and the region does not. A colouring with two colours is the simplest case, one with roots of unity the most useful. It is a reason against a tiling and never a reason for one, and equal numbers of colours are not enough. Sometimes the obstacles are complete: a rectangle can be covered with bars of length k only if k divides a side, and then one sees how.
+    opening: >-
+      From a chessboard two opposite corners are cut off. There remain 62 squares, and 31 dominoes cover 62 squares. Somebody has tried for an hour. Should they go on?
+    able:
+      - find a colouring that shows that a given region cannot be covered
+      - say what a colouring proves and what it does not prove
+      - decide whether a rectangle can be covered with bars of a given length
+      - prove from an integral that a rectangle made of rectangles with an integer side has one itself
+    needs:
+      counting-means/what-counting-twice-gives: Counting the same thing in two ways.
+    helps:
+      division/what-remainders-keep: The colours of the bars are remainders.
+      matching-c/what-prevents-matching: The exact condition for dominoes. A set of squares with too few neighbours is the only obstacle.
+    atoms: [comb.games.dominoes, comb.games.bars, comb.games.integer-side, comb.tilings.trominoes]
+    shows:
+      proofs: [comb.games.dominoes.proof, comb.games.bars.proof-by-colours, comb.games.bars.proof-by-roots-of-unity, comb.games.integer-side.proof-by-an-integral, comb.tilings.trominoes.proof]
+      refutes: [comb.games.false-colours]
+      compares: [comb.games.bars.comparison, comb.games.integer-side.comparison]
+    leads:
+      tilings/how-determinant-count-tilings: Black and white squares that are paired. If it can be done at all, in how many ways?
+    note: >-
+      The wrong turn is to believe that equally many squares of both colours are enough. Cut off the two neighbours of a corner and two squares of the other colour far away. Then come the corner pieces, so that the reader meets a region where nothing stands in the way and an induction builds the tiling. For the bars show the proof by colours first and let the reader look for the colour that occurs too often. The proof by roots of unity is then the same colouring, and one need not look any more. The integral is that sum on a rectangle whose sides need not be whole numbers. Two proofs of one statement need a map of proofs, here for the bars.
+
+  - id: how-determinant-count-tilings
+    question: How does a determinant count tilings?
+    role: spine
+    answer: >-
+      A determinant is a sum over all pairings with signs. If the signs can be arranged so that all tilings count alike, its absolute value is their number. For dominoes in a region without holes the entry i for upright neighbours does it. For walks that must not meet the signs do the opposite work, and all families with a meeting cancel. So the dominoes on a chessboard, the Aztec diamond and the boxes full of cubes are counted by products.
+    opening: >-
+      A chessboard can be covered with 32 dominoes in 12 988 816 ways. This number is a square, $3604^2$. Nobody has listed the ways. How can one know it?
+    able:
+      - write down a matrix whose determinant is the number of domino tilings of a small region, and explain why no two terms cancel
+      - turn a tiling into walks that do not meet, and count these with a determinant
+      - explain why families of walks with a meeting cancel
+      - calculate the number of piles of cubes in a small box
+    needs:
+      determinant/why-there-only-one-alternating: The determinant as a sum over permutations with signs.
+      tilings/when-there-none: Black and white squares, and tilings as pairings of them.
+    helps:
+      tilings/how-two-tilings-joined: Two tilings of a region without holes are joined by flips. The proof for dominoes uses it, and it can be quoted here.
+      count-first/what-words-never-go-below: Words that never go below a line, counted without a list. Two walkers who must not meet are the next case.
+      determinant/what-if-all-signs-plus: The sum without signs, for which no fast way is known in general.
+    atoms: [comb.tilings.determinant, comb.tilings.rectangle, comb.tilings.schroeder, comb.tilings.aztec, comb.paths.barriers, comb.paths.hankel, comb.paths.macmahon]
+    shows:
+      proofs: [comb.tilings.determinant.proof, comb.tilings.rectangle.proof, comb.tilings.aztec.proof, comb.paths.hankel.proof-by-cutting, comb.paths.hankel.proof-by-disjoint-paths, comb.paths.macmahon.proof]
+      compares: [comb.paths.hankel.comparison]
+    leads:
+      tilings/no-one-arranged: The piles of cubes in a box are the lozenge tilings of a hexagon. What does one of them look like if it is drawn by lot?
+      tableaux/how-many-tableaux-there: The same lemma on walks that do not meet counts tableaux.
+    note: >-
+      The wrong turn is to count each walk alone and to multiply, and then to subtract the meetings one by one. Let the reader do it for two walks and find the exchange. The two uses of signs must be told apart. For the dominoes one chooses the entries such that nothing cancels, and for the walks everything cancels that is not wanted. In the Aztec diamond the walks are those of Schröder, and the determinant is known because of the case of one size less. Walls and Catalan numbers are the exercise in between, where one can still draw everything.
+
+  - id: how-two-tilings-joined
+    question: How are two tilings joined?
+    role: spine
+    answer: >-
+      By flips of two dominoes that lie side by side, if the region has no holes. For a tiling is a landscape: each corner of the grid gets a height, on the border all tilings have the same, and a flip raises or lowers one corner. So one can walk from any landscape to any other. A hole stops this, because a path from the border to the hole can count what no flip changes. That something counted along a path decides also shows which rectangles consist of squares.
+    opening: >-
+      Two friends have covered the same floor with dominoes. One of them may take up two dominoes that form a square and lay them down the other way round, again and again. Can they reach the floor of the other one?
+    able:
+      - find the heights of a tiling and read off where a flip is possible
+      - join two given tilings by flips, and say why this always works without holes
+      - give two tilings of a region with a hole that no flips join, and a number that proves it
+      - show that a rectangle cut into squares has sides with a rational ratio
+    needs:
+      tilings/when-there-none: Dominoes on black and white squares.
+      graph-means/when-differences-come-from-heights: Differences along lines come from heights exactly if they cancel around every loop.
+    helps:
+      dimension/how-two-subspaces-meet: A subspace has a complement. For the rectangles one needs a function that adds and forgets.
+    atoms: [comb.tilings.heights, comb.tilings.flips, comb.tilings.squares]
+    shows:
+      proofs: [comb.tilings.heights.proof, comb.tilings.flips.proof, comb.tilings.squares.proof]
+      refutes: [comb.tilings.false-flips]
+    leads:
+      tilings/how-determinant-count-tilings: All terms of the determinant have the same sign, because a flip does not change the sign of its term.
+      tilings/no-one-arranged: The landscapes over a large hexagon. Nearly all of them have the same shape.
+    note: >-
+      The wrong turn is to look for a flip that brings the two floors nearer at every place. Take the highest corner among those where one landscape lies above the other. There a flip is possible, and it lowers. Let the reader try the ring of eight squares first and see that nothing can be moved. The heights should come from the attempt to say what a flip changes. The rectangles made of squares stand at the end as a different kind of invariant, with an additive function in place of a height.
+
+  - id: no-one-arranged
+    exists: dev.comb.lozenges.triangle.no-one-arranged
+    question: What does a tiling look like that nobody has arranged?
+    role: spine
+    answer: >-
+      In a large regular hexagon nearly every tiling by lozenges is frozen near the corners and mixed in the inscribed circle. Near each point the proportions of the three kinds are the angles of a triangle. The squares of its sides are the products of the distances from the three pairs of opposite sides, and on the circle the triangle becomes flat. This holds for nearly all tilings and not for all.
+    opening: >-
+      The tilings of a hexagon with the side 20 by lozenges are put into an urn, a number with 137 digits, and one is drawn. Nobody has arranged it. And yet the corners are in order, as if somebody had laid them.
+    able:
+      - turn a lozenge tiling into walkers who do not meet, and say what all tilings have in common on a vertical line
+      - explain how a product of squared differences becomes the sum of the squares of the lowest eigenvectors at one place
+      - find the proportions of the three kinds near a point from its distances to the sides
+      - prove that the border is a circle, or an ellipse if the sides are different
+      - say what holds for nearly all tilings, why an average alone does not show it, and which tiling breaks the rule
+    needs:
+      determinant/why-there-only-one-alternating: Determinants and what happens to them if rows are combined.
+      spectral/why-has-symmetric-matrix-orthonormal: A symmetric matrix has an orthonormal basis of eigenvectors.
+    helps:
+      tilings/how-determinant-count-tilings: Walks that do not meet are counted with a determinant.
+      averages-settle/what-variance-promise: A small variance says that a single draw is near the average.
+      nearest/how-shadow-vector-computed: The part of a vector that lies in a space.
+    atoms: [comb.lozenges.walks, comb.lozenges.packed-start, comb.lozenges.one-line, prob.finite.subspace-set, comb.lozenges.low-modes, lin.spectral.slow-band, comb.lozenges.triangle, comb.lozenges.ellipse, comb.lozenges.typical]
+    shows:
+      terms: [comb.lozenges.hexagon]
+      examples: [comb.lozenges.eg-two, comb.lozenges.false-every-tiling.witness]
+      refutes: [comb.lozenges.false-every-tiling]
+    leads:
+      averages-settle/what-variance-promise: The number of walkers in a set of places behaves like a sum of independent coins, although the walkers avoid each other.
+    note: >-
+      The wrong turn is to expect that the mixture is the same everywhere, because all tilings have the same chance. Show the drawn tiling without the circle, and let the reader guess the shape of the border. The law on one line must be tried on the hexagon with twenty tilings before it is used. The heart is the closed walk: a short one does not see that the matrix changes. Do not name the circle before the triangle is flat. In the end keep the chance of a single segment apart from the look of a whole tiling, and show the empty room.

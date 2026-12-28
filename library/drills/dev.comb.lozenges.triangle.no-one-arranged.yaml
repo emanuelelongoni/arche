@@ -1,0 +1,266 @@
+owner: dev.comb.lozenges.triangle.no-one-arranged
+piles:
+- name: walkers
+  title: Count the walkers
+  show: 2
+  place: after the formula for walkers who begin side by side
+  note: '*Who is where?* On every vertical line there are as many walkers as on the left side. What they leave free belongs
+    to the upright lozenges, so some numbers are the same in all tilings.'
+  items:
+  - id: dev.comb.lozenges.triangle.no-one-arranged/fixed-numbers
+    marks:
+      purpose: what-every-tiling-shares
+      capability: apply
+      about:
+      - comb.lozenges.walks
+      needs: []
+      world: a hexagon
+      load: 2
+      belief: The number of upright lozenges on a line depends on the tiling.
+    form: numbers
+    question: A regular hexagon with the side $10$ stands on a corner, so that its left side is upright. It is cut into
+      small triangles with the side $1$ and covered with lozenges, each made of two of them. Call a lozenge *upright* if
+      the common side of its two triangles is upright. Find two numbers. They are the same for all such tilings.
+    rows:
+    - Upright lozenges with this common side on the line $15$ steps from the left side
+    - All upright lozenges
+    answer:
+    - 5
+    - 100
+    explanation: From the left side $10$ walkers start and go through the other lozenges, from one upright line to the next.
+      The line that is $15$ steps from the left is $5$ steps from the right side, so it has $10 + 5$ upright segments in
+      the hexagon. On $10$ of them there is a walker. The numbers for all inner lines are $1, 2, \ldots, 9, 10, 9, \ldots,
+      2, 1$, and their sum is $100$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.lozenges.triangle.no-one-arranged/two-walkers
+    marks:
+      purpose: count-ways-apart
+      capability: apply
+      about:
+      - comb.lozenges.packed-start
+      needs: []
+      world: walks
+      load: 2
+      belief: One may count the ways of each walker alone and multiply.
+    form: numbers
+    question: Two walkers stand at the places $0$ and $1$ of a line. In each step each of them stays or goes up by $1$,
+      and they are never at the same place at the same time. In how many ways can they be at $1$ and $3$ after three steps?
+    answer: 8
+    explanation: 'The formula gives $(3 - 1) \cdot \frac{3!}{1!\,3!} \cdot \frac{4!}{3!\,1!} = 2 \cdot 1 \cdot 4 = 8$. Without
+      the ban the lower walker has $\binom31 = 3$ ways and the upper one $\binom32 = 3$, together $9$. In exactly one of
+      these pairs they meet: the lower one goes up at once, and the upper one stays in the first step.'
+    lean:
+      status: open
+      scope: To be written.
+- name: together
+  title: A law for two
+  show: 1
+  place: after the table for the side 2
+  note: '*Distance counts.* The squares of the differences change the chances even if every place is liked equally. Add
+    up over all pairs before you name a chance.'
+  items:
+  - id: dev.comb.lozenges.triangle.no-one-arranged/equal-weights
+    marks:
+      purpose: repelling-law
+      capability: apply
+      about:
+      - comb.lozenges.one-line
+      needs: []
+      world: two walkers
+      load: 2
+      belief: If every place has the same weight, all pairs have the same chance.
+    form: numbers
+    question: Two walkers stand at two different places among $0, 1, 2, 3$. The chance of a pair of places is proportional
+      to the square of their distance. Find two chances.
+    rows:
+    - The walkers stand at $0$ and $3$.
+    - One of them stands at $0$.
+    answer:
+    - 9/20
+    - 7/10
+    explanation: The squares of the distances are $1$ for three pairs, $4$ for two pairs and $9$ for the pair $0, 3$. The
+      sum is $20$. The pairs with the place $0$ give $1 + 4 + 9 = 14$ of $20$.
+    lean:
+      status: open
+      scope: To be written.
+- name: share
+  title: Read off a share
+  show: 1
+  place: after the theorem on slowly changing matrices
+  note: '*From a cosine to a share.* First find the angle at which the wave reaches the level. Then compare this angle with
+    $\pi$. A level above all waves needs no angle.'
+  items:
+  - id: dev.comb.lozenges.triangle.no-one-arranged/three-levels
+    marks:
+      purpose: share-below-a-level
+      capability: apply
+      about:
+      - lin.spectral.slow-band
+      needs: []
+      world: a long matrix
+      load: 2
+      belief: The share of the eigenvalues up to a level grows in proportion to the level.
+    form: numbers
+    question: A very large symmetric matrix has $2$ at each place of the diagonal, $-1$ at each place directly beside it,
+      and $0$ elsewhere. Let $x$ be a place far from both ends, and let $\varphi_0, \varphi_1, \ldots$ be an orthonormal
+      basis of eigenvectors. In the limit of infinite size, which part of the sum $\varphi_0(x)^2 + \varphi_1(x)^2 + \cdots
+      = 1$ belongs to eigenvalues up to $\ell$?
+    rows:
+    - $\ell = 1$
+    - $\ell = 2$
+    - $\ell = 5$
+    answer:
+    - 1/3
+    - 1/2
+    - 1
+    explanation: The eigenvalues are spread like $2 - 2\cos\theta$ with a random angle $\theta$ between $0$ and $\pi$. This
+      is at most $1$ exactly if $\cos\theta \ge \frac12$, that is, $\theta \le \frac\pi3$. It is at most $2$ for $\theta
+      \le \frac\pi2$. And it is never greater than $4$.
+    lean:
+      status: open
+      scope: To be written.
+- name: triangle
+  title: Which angle?
+  show: 2
+  place: after the tool on the triangle
+  note: '*Products first, then roots.* Two distances belong to each direction. Their product is the *square* of a side.
+    So look for a relation between squares.'
+  items:
+  - id: dev.comb.lozenges.triangle.no-one-arranged/right-angle
+    marks:
+      purpose: angle-from-distances
+      capability: apply
+      about:
+      - comb.lozenges.triangle
+      needs: []
+      world: a hexagon
+      load: 2
+      belief: The largest side of the triangle gives its kind more than all others together.
+    form: numbers
+    question: In a large regular hexagon opposite sides are $24$ metres apart, and two of the sides are upright. It is covered
+      with tiny lozenges of a triangular grid whose lines are parallel to the sides, by lot, and all tilings have the same
+      chance. A lozenge consists of two triangles. Call it *upright* if their common side is upright. A point has the distances
+      $13$ and $11$ metres from the two upright sides, $20$ and $4$ from two other opposite sides, and $21$ and $3$ from
+      the last two. Which part of the lozenges near this point is upright, in the limit of an ever finer grid?
+    answer: 1/2
+    explanation: The products are $143$, $80$ and $63$. Since $80 + 63 = 143$, the triangle with the sides $\sqrt{143},
+      \sqrt{80}, \sqrt{63}$ has a right angle opposite to the first one. The upright lozenges have the share $\frac{90^\circ}{180^\circ}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.lozenges.triangle.no-one-arranged/no-triangle
+    marks:
+      purpose: angle-from-distances
+      capability: recognise
+      about:
+      - comb.lozenges.triangle
+      needs: []
+      world: a hexagon
+      load: 2
+      belief: Near every point of the interior all three kinds occur.
+    form: choice
+    question: A regular hexagon with two upright sides is covered with lozenges of a very fine triangular grid whose lines
+      are parallel to the sides, by lot, and all tilings have the same chance. Call a lozenge *upright* if the common side
+      of its two triangles is upright. A point has the same distance, $12$, from both upright sides. From two other opposite
+      sides it has the distances $1$ and $23$, and from the last two $23$ and $1$. What does one see near this point in
+      nearly all tilings?
+    options:
+    - Nearly all lozenges are upright.
+    - About $\frac{144}{190}$ of the lozenges are upright.
+    - About a third of the lozenges are upright.
+    - Hardly any lozenge is upright.
+    notes:
+    - ''
+    - The products are not the proportions. What has the sides $\sqrt{144}$, $\sqrt{23}$ and $\sqrt{23}$?
+    - That is so in the centre, where the three products are equal.
+    - Which of the three lengths is too long for a triangle?
+    answer: 0
+    explanation: The products are $144$, $23$ and $23$. Their roots are $12$, about $4.8$ and about $4.8$. The first is
+      greater than the sum of the other two, so there is no triangle, and the kind that belongs to it takes everything.
+    lean:
+      status: open
+      scope: To be written.
+- name: circle
+  title: Outside the circle
+  show: 2
+  place: after the tool on tilings drawn by lot
+  note: '*Six corners, three directions.* The circle says how much is in order, and the corners say in which way. Both can
+    be answered without any calculation of chances.'
+  items:
+  - id: dev.comb.lozenges.triangle.no-one-arranged/how-much-is-quiet
+    marks:
+      purpose: area-outside-circle
+      capability: apply
+      about:
+      - comb.lozenges.typical
+      needs: []
+      world: a hexagon
+      load: 2
+      belief: The corners outside the circle are only a negligible part of the hexagon.
+    form: numbers
+    question: A regular hexagon with an extremely fine triangular grid is covered with lozenges by lot, and all tilings
+      have the same chance. Outside of a certain curve nearly all lozenges near a point lie in the same direction, and inside
+      of it the directions are mixed. Which percentage of the area of the hexagon lies outside of this curve? Round to a
+      whole number.
+    answer: 9
+    explanation: The curve is the inscribed circle. If its radius is $1$, its area is $\pi$, and the hexagon has the area
+      $2\sqrt3$. The quotient is $\frac\pi{2\sqrt3} \approx 0.907$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.lozenges.triangle.no-one-arranged/which-corners
+    marks:
+      purpose: kind-at-a-corner
+      capability: recognise
+      about:
+      - comb.lozenges.ellipse
+      needs: []
+      world: a hexagon
+      load: 1
+      belief: Each corner has a kind of its own.
+    form: numbers
+    question: A regular hexagon with two upright sides is covered with lozenges of a very fine triangular grid by lot, and
+      all tilings have the same chance. Call a lozenge *upright* if the common side of its two triangles is upright. Near
+      how many of the six corners are nearly all lozenges upright, in nearly all tilings?
+    answer: 2
+    explanation: Near a corner the kind wins whose common side has the direction of neither of the two sides that meet there.
+      For the upright kind these are the corners where no upright side ends, the highest and the lowest one.
+    lean:
+      status: open
+      scope: To be written.
+- name: nearly
+  title: From the average to all
+  show: 1
+  place: after the pause on the empty room
+  note: '*Most is not all.* An argument with averages can say much about nearly all cases. Watch for the line where the
+    word *nearly* gets lost.'
+  items:
+  - id: dev.comb.lozenges.triangle.no-one-arranged/lost-exception
+    marks:
+      purpose: average-to-typical
+      capability: recognise
+      about:
+      - comb.lozenges.typical
+      needs: []
+      world: chance
+      load: 2
+      belief: What has a chance that tends to 1 holds for all large cases.
+    form: fault
+    question: Outside of the inscribed circle call a lozenge a *stranger* if it does not lie in the direction that wins
+      at its corner. For the regular hexagon with the side $n$, the average number of strangers over all tilings, divided
+      by $n^2$, tends to $0$. Somebody draws conclusions from this. Which is the first line that does not follow?
+    lines:
+    - For large $n$ the average number of strangers is less than $\frac{n^2}{100\,000}$.
+    - So for large $n$ fewer than one tiling in a hundred has more than $\frac{n^2}{1000}$ strangers.
+    - So for large $n$ no tiling has more than $\frac{n^2}{1000}$ strangers.
+    - So for large $n$, whichever tiling one draws, there are at most $\frac{n^2}{1000}$ strangers in it.
+    answer: 2
+    explanation: 'The second line is right. If at least one tiling in a hundred had more than $\frac{n^2}{1000}$ strangers,
+      the average would be at least $\frac{n^2}{100\,000}$, and for large $n$ it is smaller than that. But this leaves room
+      for one tiling in a hundred, or in a million. And such tilings exist for every large $n$: the tiling with three areas,
+      each of one kind, that looks like an empty room.'
+    lean:
+      status: open
+      scope: To be written.

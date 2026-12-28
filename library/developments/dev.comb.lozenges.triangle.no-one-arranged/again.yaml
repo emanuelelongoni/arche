@@ -1,0 +1,39 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Walkers who avoid each other
+  ask: A hexagon with the sides $n$ is covered with lozenges. How do its tilings become $n$ walkers, and why is it enough to know where
+    the walkers are?
+  say: From each segment of the left side one follows the lozenges with two upright sides, from one vertical line to the next. These
+    are $n$ ways to the right side, with steps half a unit up or down, and no two of them meet because lozenges do not overlap. All
+    upright segments inside the hexagon on which nobody walks are the diagonals of the remaining lozenges. So the walkers determine
+    the tiling.
+- part: Polynomials of low degree
+  ask: All tilings of a regular hexagon by lozenges have the same chance. The walkers on a vertical line avoid each other through a
+    factor $\prod(x_i - x_j)^2$. How does this product become a statement about a space of functions?
+  say: The product of the differences is the determinant of the powers $x_i^k$ with $0 \le k < n$, where $n$ is the number of walkers.
+    With the weight it becomes, up to a constant, the determinant of any basis of the space $V$ of all functions $\sqrt w\,p$ with polynomials
+    $p$ of a degree less than $n$. If the basis is orthonormal, the chance that somebody is at $x$ is the sum of the squares of its
+    values at $x$. A symmetric matrix with entries only on the diagonal and beside it has $V$ as the space of its $n$ lowest eigenvectors.
+- part: Close to one place
+  ask: A large symmetric matrix has entries only on the diagonal and directly beside it, and they change slowly. Why may one calculate
+    near one place far from the ends as if they were constant?
+  say: The entry of the $m$-th power at $(x, x)$ is a sum over closed walks of $m$ steps from $x$. Such a walk does not come farther
+    than $m$ places, and there the entries are nearly constant. So all moments of the spread of the place $x$ over the eigenvalues have
+    the same limits as for constant entries $d$ and $-h$. There the spread is that of $d - 2h\cos\theta$ for a random angle $\theta$.
+- part: A triangle
+  ask: A very large regular hexagon is covered with lozenges by lot, and all tilings have the same chance. How does one find the proportions
+    of the three kinds near a point of the hexagon?
+  say: For each of the three directions multiply the distances of the point from the two sides with this direction. The square roots
+    of the three products are the sides of a triangle, if there is one, and its angles divided by $\pi$ are the proportions. The angle
+    opposite to a side belongs to the kind whose short diagonal has the direction of this pair. If there is no triangle, the kind with
+    the longest side takes all.
+- part: Where the triangle breaks
+  ask: Why is the border in a regular hexagon a circle?
+  say: If the centre has the distance $1$ from each side, the three products are $1 - h_i^2$ with $h_1 + h_2 + h_3 = 0$. There is a
+    triangle with their roots as sides exactly if $F > 0$, where $F$ is the expression in Heron's formula. In $F$ the fourth powers
+    of the $h_i$ cancel, and $3\,(1 - r^2)$ remains, where $r$ is the distance from the centre.
+- part: Nearly all, but not all
+  ask: Near each point one knows the chance of each kind of lozenge. Why does nearly every tiling of a large regular hexagon look as
+    these chances say, and why not every one?
+  say: On each vertical line the number of walkers in a given set of places is distributed like a sum of independent coin tosses. So
+    its variance is at most its average, and the deviations on all lines together are small compared with the number of lozenges. But
+    this excludes no single tiling. The empty room, with three areas of one kind each, exists for every size.

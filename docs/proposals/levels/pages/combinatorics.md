@@ -309,11 +309,65 @@ A sequence taken as one series can undergo operations that make no sense for its
 
 ### How many ways are there to tile a region?
 
+None, if a colouring or a wave finds an imbalance. If there are some, two signs that cancel turn their number into a determinant, for dominoes in a region without holes as for lozenges in a hexagon. The tilings are joined by small moves, and they are landscapes over the region with a fixed border. And nearly all tilings of a large hexagon look alike: they are frozen near the corners and mixed in the inscribed circle.
+
+*What belongs here.* A reading belongs if it is about covering a region with pieces without overlap: whether one can, in how many ways, how the ways are related, and what most of them look like. Pairs in general graphs belong to *When can everyone be matched?* Tableaux and the hook formula belong to the inquiry on tableaux. Tiles that are moved about by a group belong to geometry.
+
 1. **When is there none?** 4 atoms.
+   - *Answer:* If one can give each square a value such that every piece gets the total nought and the region does not. A colouring with two colours is the simplest case, one with roots of unity the most useful. It is a reason against a tiling and never a reason for one, and equal numbers of colours are not enough. Sometimes the obstacles are complete: a rectangle can be covered with bars of length k only if k divides a side, and then one sees how.
+   - *Opening:* From a chessboard two opposite corners are cut off. There remain 62 squares, and 31 dominoes cover 62 squares. Somebody has tried for an hour. Should they go on?
+   - *Afterwards the reader can* find a colouring that shows that a given region cannot be covered
+   - *Afterwards the reader can* say what a colouring proves and what it does not prove
+   - *Afterwards the reader can* decide whether a rectangle can be covered with bars of a given length
+   - *Afterwards the reader can* prove from an integral that a rectangle made of rectangles with an integer side has one itself
+   - *Needs* [What does one learn by counting the same thing twice?](#counting-means): Counting the same thing in two ways.
+   - *Helped by* [What can one still do when only remainders are kept?](numbers.md#division): The colours of the bars are remainders.
+   - *Helped by* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c): The exact condition for dominoes. A set of squares with too few neighbours is the only obstacle.
+   - *Leads to* [How does a determinant count tilings?](#tilings): Black and white squares that are paired. If it can be done at all, in how many ways?
+   - *For the writer:* The wrong turn is to believe that equally many squares of both colours are enough. Cut off the two neighbours of a corner and two squares of the other colour far away. Then come the corner pieces, so that the reader meets a region where nothing stands in the way and an induction builds the tiling. For the bars show the proof by colours first and let the reader look for the colour that occurs too often. The proof by roots of unity is then the same colouring, and one need not look any more. The integral is that sum on a rectangle whose sides need not be whole numbers. Two proofs of one statement need a map of proofs, here for the bars.
 2. **How does a determinant count tilings?** 7 atoms.
-   - *Needs, traced:* [How many tableaux are there?](#tableaux)
+   - *Answer:* A determinant is a sum over all pairings with signs. If the signs can be arranged so that all tilings count alike, its absolute value is their number. For dominoes in a region without holes the entry i for upright neighbours does it. For walks that must not meet the signs do the opposite work, and all families with a meeting cancel. So the dominoes on a chessboard, the Aztec diamond and the boxes full of cubes are counted by products.
+   - *Opening:* A chessboard can be covered with 32 dominoes in 12 988 816 ways. This number is a square, $3604^2$. Nobody has listed the ways. How can one know it?
+   - *Afterwards the reader can* write down a matrix whose determinant is the number of domino tilings of a small region, and explain why no two terms cancel
+   - *Afterwards the reader can* turn a tiling into walks that do not meet, and count these with a determinant
+   - *Afterwards the reader can* explain why families of walks with a meeting cancel
+   - *Afterwards the reader can* calculate the number of piles of cubes in a small box
+   - *Needs* [Why are all volumes multiples of one?](linear.md#determinant): The determinant as a sum over permutations with signs.
+   - *Needs* [When is there none?](#tilings): Black and white squares, and tilings as pairings of them.
+   - *Helped by* [How are two tilings joined?](#tilings): Two tilings of a region without holes are joined by flips. The proof for dominoes uses it, and it can be quoted here.
+   - *Helped by* [How often is the winner ahead all the time?](#count-first): Words that never go below a line, counted without a list. Two walkers who must not meet are the next case.
+   - *Helped by* [What if all the signs are plus?](linear.md#determinant): The sum without signs, for which no fast way is known in general.
+   - *Leads to* [What does a tiling look like that nobody has arranged?](#tilings): The piles of cubes in a box are the lozenge tilings of a hexagon. What does one of them look like if it is drawn by lot?
+   - *Leads to* [How many tableaux are there?](#tableaux): The same lemma on walks that do not meet counts tableaux.
+   - *For the writer:* The wrong turn is to count each walk alone and to multiply, and then to subtract the meetings one by one. Let the reader do it for two walks and find the exchange. The two uses of signs must be told apart. For the dominoes one chooses the entries such that nothing cancels, and for the walks everything cancels that is not wanted. In the Aztec diamond the walks are those of Schröder, and the determinant is known because of the case of one size less. Walls and Catalan numbers are the exercise in between, where one can still draw everything.
 3. **How are two tilings joined?** 3 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
+   - *Answer:* By flips of two dominoes that lie side by side, if the region has no holes. For a tiling is a landscape: each corner of the grid gets a height, on the border all tilings have the same, and a flip raises or lowers one corner. So one can walk from any landscape to any other. A hole stops this, because a path from the border to the hole can count what no flip changes. That something counted along a path decides also shows which rectangles consist of squares.
+   - *Opening:* Two friends have covered the same floor with dominoes. One of them may take up two dominoes that form a square and lay them down the other way round, again and again. Can they reach the floor of the other one?
+   - *Afterwards the reader can* find the heights of a tiling and read off where a flip is possible
+   - *Afterwards the reader can* join two given tilings by flips, and say why this always works without holes
+   - *Afterwards the reader can* give two tilings of a region with a hole that no flips join, and a number that proves it
+   - *Afterwards the reader can* show that a rectangle cut into squares has sides with a rational ratio
+   - *Needs* [When is there none?](#tilings): Dominoes on black and white squares.
+   - *Needs* [When do differences come from heights?](#graph-means): Differences along lines come from heights exactly if they cancel around every loop.
+   - *Helped by* [How much must two subspaces share?](linear.md#dimension): A subspace has a complement. For the rectangles one needs a function that adds and forgets.
+   - *Leads to* [How does a determinant count tilings?](#tilings): All terms of the determinant have the same sign, because a flip does not change the sign of its term.
+   - *Leads to* [What does a tiling look like that nobody has arranged?](#tilings): The landscapes over a large hexagon. Nearly all of them have the same shape.
+   - *For the writer:* The wrong turn is to look for a flip that brings the two floors nearer at every place. Take the highest corner among those where one landscape lies above the other. There a flip is possible, and it lowers. Let the reader try the ring of eight squares first and see that nothing can be moved. The heights should come from the attempt to say what a flip changes. The rectangles made of squares stand at the end as a different kind of invariant, with an additive function in place of a height.
+4. **What does a tiling look like that nobody has arranged?** **Exists:** `dev.comb.lozenges.triangle.no-one-arranged`. 9 atoms.
+   - *Answer:* In a large regular hexagon nearly every tiling by lozenges is frozen near the corners and mixed in the inscribed circle. Near each point the proportions of the three kinds are the angles of a triangle. The squares of its sides are the products of the distances from the three pairs of opposite sides, and on the circle the triangle becomes flat. This holds for nearly all tilings and not for all.
+   - *Opening:* The tilings of a hexagon with the side 20 by lozenges are put into an urn, a number with 137 digits, and one is drawn. Nobody has arranged it. And yet the corners are in order, as if somebody had laid them.
+   - *Afterwards the reader can* turn a lozenge tiling into walkers who do not meet, and say what all tilings have in common on a vertical line
+   - *Afterwards the reader can* explain how a product of squared differences becomes the sum of the squares of the lowest eigenvectors at one place
+   - *Afterwards the reader can* find the proportions of the three kinds near a point from its distances to the sides
+   - *Afterwards the reader can* prove that the border is a circle, or an ellipse if the sides are different
+   - *Afterwards the reader can* say what holds for nearly all tilings, why an average alone does not show it, and which tiling breaks the rule
+   - *Needs* [Why are all volumes multiples of one?](linear.md#determinant): Determinants and what happens to them if rows are combined.
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): A symmetric matrix has an orthonormal basis of eigenvectors.
+   - *Helped by* [How does a determinant count tilings?](#tilings): Walks that do not meet are counted with a determinant.
+   - *Helped by* [What does a variance promise?](probability.md#averages-settle): A small variance says that a single draw is near the average.
+   - *Helped by* [How is the shadow of a vector computed?](linear.md#nearest): The part of a vector that lies in a space.
+   - *Leads to* [What does a variance promise?](probability.md#averages-settle): The number of walkers in a set of places behaves like a sum of independent coins, although the walkers avoid each other.
+   - *For the writer:* The wrong turn is to expect that the mixture is the same everywhere, because all tilings have the same chance. Show the drawn tiling without the circle, and let the reader guess the shape of the border. The law on one line must be tried on the hexagon with twenty tilings before it is used. The heart is the closed walk: a short one does not see that the matrix changes. Do not name the circle before the triangle is flat. In the end keep the chance of a single segment apart from the look of a whole tiling, and show the empty room.
 
 <a id="closed-forms"></a>
 

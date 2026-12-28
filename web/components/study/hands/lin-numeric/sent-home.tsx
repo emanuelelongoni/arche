@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Choose, Grip, Scrub } from "../kit";
-import { clamp, dec } from "../numbers";
+import { dec } from "../numbers";
 import { send, singular, unit, type Map2, type Vec } from "../lin-svd/plane";
 import { inverse, len, power } from "./calc";
 
@@ -27,7 +27,11 @@ export default function SentHome() {
   const most = singular(back)[0];
   const [before, after] = [len(f), len(home)];
   const zoom = 150 / Math.max(1, most);
-  const put = (x: number, y: number) => setF([clamp(Math.round(x * 50) / 50, -1.1, 1.1), clamp(Math.round(y * 50) / 50, -1.1, 1.1)]);
+  /** The error stays in the disc, so that its image stays in the image of the disc, which fits the second picture. */
+  const put = (x: number, y: number) => {
+    const far = Math.max(1, Math.hypot(x, y));
+    setF([Math.round((x / far) * 50) / 50, Math.round((y / far) * 50) / 50]);
+  };
   return (
     <>
       <p>
@@ -49,7 +53,7 @@ export default function SentHome() {
         <svg ref={svg} viewBox="0 0 460 390" className="art art--square" role="group" aria-label="The error where it was made">
           <path className="goal" style={{ stroke: "var(--moss)" }} d={path(ROUND, 150)} />
           <path className="hop hop-b" d={path([[0, 0], f], 150)} />
-          <Grip svg={svg} x={CX + f[0] * 150} y={CY - f[1] * 150} now={f[0]} min={-1.1} max={1.1} says={`${dec(f[0])} and ${dec(f[1])}`} kind="b" label="The error" move={(x, y) => put((x - CX) / 150, (CY - y) / 150)} nudge={(d, u) => (u ? put(f[0], f[1] + d / 25) : put(f[0] + d / 25, f[1]))} />
+          <Grip svg={svg} x={CX + f[0] * 150} y={CY - f[1] * 150} now={f[0]} min={-1} max={1} says={`${dec(f[0])} and ${dec(f[1])}`} kind="b" label="The error" move={(x, y) => put((x - CX) / 150, (CY - y) / 150)} nudge={(d, u) => (u ? put(f[0], f[1] + d / 25) : put(f[0] + d / 25, f[1]))} />
           <text x={CX} y={382}>
             where it was made
           </text>

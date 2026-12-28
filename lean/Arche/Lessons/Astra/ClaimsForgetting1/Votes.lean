@@ -22,10 +22,12 @@ lemma covers (f : Ballot → Bool) (h : Good f) : ∃ i, rule i = f := by
     have h' := h.2 (false,false,false)
     simp only [rev,Bool.not_false] at h'
     cases he : f (false,false,false) <;> simp_all
+    exact (by decide : ¬ true ≤ false) e
   have opp (a b : Ballot) (le : a ≤ rev b) (yes : f a = true) : f b = false := by
     have e := h.1 le
     rw [h.2,yes] at e
     cases he : f b <;> simp_all
+    exact (by decide : ¬ true ≤ false) e
   have one := h.2 (false,false,false)
   have two := h.2 (true,false,false)
   have three := h.2 (false,true,false)

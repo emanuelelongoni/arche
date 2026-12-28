@@ -27,6 +27,12 @@ source:
 references: []
 solves: x.nt.class-one.without-the-cube
 requires:
+- atom: nt.class-one.six-values.proof
+  capability: apply
+  reason: Calculate the sum of the fourth powers from the coefficients.
+- atom: nt.class-one.nine.proof
+  capability: read
+  reason: See where the proof uses that $j$ is a cube.
 - atom: nt.class-one.fourth-power
   capability: apply
   reason: Know the number $w$ and its degree.

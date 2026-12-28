@@ -108,7 +108,6 @@ import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Problems
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Rivals
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Table
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave
-<<<<<<< HEAD
 import Arche.Lessons.Astra.ClaimsCatBidualDual1.Binary
 import Arche.Lessons.Astra.ClaimsCatBidualDual1.Dimension
 import Arche.Lessons.Astra.ClaimsCatBidualDual1.Plane
@@ -116,10 +115,8 @@ import Arche.Lessons.Astra.ClaimsCatBidualDual2.Arrow
 import Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality
 import Arche.Lessons.Astra.ClaimsCatBidualDual2.Fixed
 import Arche.Lessons.Astra.ClaimsCatBidualDual2.Lists
-=======
 import Arche.Lessons.Astra.ClaimsDevAlgClosurePolInvAReasonForEveryNo1.Windows
 import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome1.Six
->>>>>>> origin/claude/inquiry-uniform-fibres
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Additive
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Baire
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Ruler

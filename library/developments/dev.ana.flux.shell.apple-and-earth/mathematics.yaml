@@ -4,56 +4,74 @@
   claim: The field x/|x|³ on the space without the origin has the divergence 0. Its flux outwards through a sphere that does not pass through the origin
     is 4π if the origin is inside and 0 if it is outside.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Flux.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Flux.certificate
+    scope: "Divergence off zero and the exact outward flux in both cases for arbitrary centres and positive radii, via a smooth cutoff and ball flux theorem."
 - id: m2
   place: The note on a constant field
   claim: The flux of a constant field through every sphere is 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Flux.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Flux.constant
+    scope: "Every constant vector and every sphere in three-space of positive radius."
 - id: m3
   place: '"Count, and look from all sides"'
   claim: A vector v in space that is fixed by all rotations about the axis through 0 and x ≠ 0 is a multiple of x.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Rotation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Rotation.certificate
+    scope: "All three-dimensional real inner product spaces. Uses the axial half turn and proves that its determinant is one."
 - id: m4
   place: The pause on the Moon
   claim: 9.82/60.3² lies between 0.00269 and 0.00271, and (2π/T)² · 384400000 with T = 27.32 · 86400 between 0.00272 and 0.00273.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Earth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Earth.moon
+    scope: "Both strict numerical intervals over the reals with the stated period in seconds, using rigorous bounds on π."
 - id: m5
   place: '"In the hollow"'
   claim: Let P be inside a sphere, and let a line through P that is not tangent meet it at the points Q₁ and Q₂. The line makes the same angle with the
     radii at Q₁ and Q₂. The pull of a thin even shell on every point inside is 0 for the law 1/d².
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Shell.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Shell.hollow
+    scope: "Equal chord angles and zero inverse-square pull throughout a thin uniform shell, including its centre. Uses orthonormal coordinates aligned with P−C and the standard sphere area element R² dt dφ, t the normalized height."
 - id: m6
   place: The pause on the law 1/d
   claim: Let P be inside a sphere with the centre C, P ≠ C. The integral over the sphere of (Q - P)/|Q - P|² is not 0 and is a positive multiple of C -
     P.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Shell.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Shell.inward
+    scope: "For every 0 < |P−C| < R proves nonzero pull and a strictly positive coefficient of C−P by comparing against the inverse-square integral. Uses axial orthonormal coordinates and R² dt dφ as in m5."
 - id: m7
   place: '"Down a mine"'
-  claim: Let ϱ be continuous on [0, R], M(r) = ∫₀^r 4πs²ϱ(s) ds, g(r) = G M(r)/r² and m(r) = M(r)/(4πr³/3) for r > 0. Then g'(r) = 4πG(ϱ(r) - (2/3) m(r)).
+  claim: Let ϱ be continuous on [0, R], M(r) = ∫₀^r 4πs²ϱ(s) ds, g(r) = G M(r)/r² and m(r) = M(r)/(4πr³/3) for 0 < r ≤ R. Then g'(r) = 4πG(ϱ(r) - (2/3) m(r)), where at R the derivative from the left is meant.
     For constant ϱ one has g(r) = (4π/3)Gϱr.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Mine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Mine.certificate
+    scope: "Derivative on the density domain at 0 < r ≤ R, hence the left derivative at R. Includes constant density for all r > 0."
 - id: m8
   place: Problem "A long thread"
   claim: For λ, r > 0 the integral of r/(r² + z²)^(3/2) over the line, times λ, is 2λ/r.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Thread.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Thread.certificate
+    scope: "Full integral on the real line with exponent 3/2 for all positive radii and arbitrary real λ."
 - id: m9
   place: Problem "A hollow in the wrong place"
   claim: -(4π/3)Gϱx + (4π/3)Gϱ(x - c) = -(4π/3)Gϱc for all x, and for Gϱ ≠ 0 it is 0 exactly if c = 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxShellAppleAndEarth1/Earth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxShellAppleAndEarth1.Earth.cavity
+    scope: "Both the vector identity and the zero criterion in any real vector space, for all x and c."

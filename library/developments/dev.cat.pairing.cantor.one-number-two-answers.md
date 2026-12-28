@@ -70,7 +70,9 @@ Let $X$ and $Y$ be sets. A *pairing scheme* consists of a set $O$ of *codes*, a 
 The maps $\pi_1$ and $\pi_2$ are called the *projections*.
 :::
 
-The first rule says that nothing is lost. The second says that every element of $O$ is the code of something.
+The first rule says that nothing is lost. The second says that [every element of $O$ is the code of something][^elsewhere].
+
+[^elsewhere]: What if $X$, $Y$ and $O$ are one set, as for the numbers? Then these rules are laws of an algebra. If it is generated freely by one element, it is also generated freely by two. [Can one see how many generators a free algebra has?](/read/dev.alg.laws.rank.one-equals-two)
 
 There are many schemes. For numbers one can also take [$2^m 3^n$](/atom/cat.pairing.number-codes). From $72 = 2^3 \cdot 3^2$ one reads off $3$ and $2$. Here not every number is a code, for instance $5$ is not. So one takes for $O$ only the numbers of this form.
 

@@ -3,8 +3,10 @@
   place: '"Adding up along a way", the pause'
   claim: For a constant field w and a piecewise continuously differentiable path γ from p to q the work is ⟨w, q - p⟩. It is 0 for a closed path.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake1/Paths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Paths.constant
+    scope: "Constant-field work and the closed case for finite chains of continuously differentiable arcs"
 - id: m2
   place: '"Adding up along a way"'
   claim: The work along a path run backwards is the negative one, and it does not change under a strictly increasing piecewise continuously differentiable
@@ -16,32 +18,42 @@
   place: The merry-go-round
   claim: The field (-y, x) has the curl 2 everywhere, and its work once round the circle of radius R about the origin, counterclockwise, is 2πR².
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake1/Circles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Circles.merry
+    scope: "Both curl and work computed on the standard counterclockwise circle in the real plane represented by complex numbers"
 - id: m4
   place: '"Round a hole"'
   claim: The field (-y, x)/(x² + y²) on the plane without the origin has the curl 0, and its work once round the circle of radius R > 0 about the origin,
     counterclockwise, is 2π.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake1/Circles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Circles.punctured
+    scope: "Zero curl off the origin and work two pi for every positive radius"
 - id: m5
   place: '"Round a hole", the angle'
-  claim: Let r > 0 and φ be continuous and piecewise continuously differentiable on [a, b]. The work of this field along the path r(t)(cos φ(t), sin φ(t))
+  claim: Let r and φ both be continuous and piecewise continuously differentiable functions on [a, b], with r > 0 everywhere. The work of this field along the path r(t)(cos φ(t), sin φ(t))
     is φ(b) - φ(a). For a closed path of finitely many pieces with continuous derivatives in the plane without the origin it is 2π times a whole number.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake1/Angle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Angle.certificate
+    scope: "For every piecewise C1 path avoiding zero, any continuous polar angle gives the work by subtraction. Closed paths give an integer multiple of two pi via a continuous logarithm lift"
 - id: m6
   place: Problem "Is there a hill?"
   claim: x²y + y has the slope (2xy, x² + 1), sin x + e^y has the slope (cos x, e^y), and no function with continuous partial derivatives on the plane has
     the slope (y², x²).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake1/Hills.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Hills.hills
+    scope: "Both pairs of coordinate derivatives and a rectangle obstruction ruling out even the existence of the proposed partials"
 - id: m7
   place: Problem "A pull towards one point"
   claim: Let h be continuous on (0, ∞) and H' = h. On the plane without the origin the slope of H(|x|) is h(|x|) x/|x|.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxWorkRoundTheLake1/Hills.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxWorkRoundTheLake1.Hills.radial
+    scope: "The radial derivative as inner product with the stated vector in every real inner product space away from zero"

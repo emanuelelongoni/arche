@@ -4,51 +4,67 @@
   claim: Let r > 0 and let α be a real number that is no multiple of 2π. The partial sums of r e^(ikα), k = 0, 1, 2, …, all lie on the circle with the centre
     r/(1 - e^(iα)) and the radius r/|1 - e^(iα)|. For α = 2π/10 the sum of the first ten is 0. For α a multiple of 2π the sum of the first n is n r.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Arrows.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Arrows.m1
+    scope: "All partial sums lie on the stated circle, ten equal angular steps close it, and whole turns give linear growth."
 - id: m2
   place: The pause on two puffs in each turn
   claim: For the additions r e^(ikπ) the sum of the first n is 0 if n is even and r if n is odd.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Arrows.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Arrows.m2
+    scope: "For half-turn increments the sum is zero or r according to parity."
 - id: m3
   place: '"A push that never stops"'
   claim: For ω, ω₀ > 0, ω ≠ ω₀ the function (cos ωt - cos ω₀t)/(ω₀² - ω²) equals 2 sin((ω₀ - ω)t/2) sin((ω₀ + ω)t/2)/(ω₀² - ω²), and for fixed t it tends
     to t sin(ω₀t)/(2ω₀) as ω tends to ω₀.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Resonance.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Resonance.limit
+    scope: "Cosine difference as the stated sine product and the punctured limit at each positive natural frequency for every fixed time."
 - id: m4
   place: The pause on the rhythm of the thing
   claim: For c, ω₀ > 0 and ω = ω₀ the number 1/(2icω₀) is R e^(-iδ) with R = 1/(2cω₀) and δ = π/2, and for x = R sin ω₀t the product cos(ω₀t) x'(t) is never
     negative.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Resonance.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Resonance.phase
+    scope: "Exact phase and amplitude at resonance, with nonnegative instantaneous power via the actual derivative."
 - id: m5
   place: '"Back to the hammer"'
   claim: Let 0 < c < ω₀ and T = 2π/√(ω₀² - c²). Every solution of x'' + 2c x' + ω₀² x = 0 satisfies x(t + T) = e^(-cT) x(t). Let n ≥ 1. If a body is at
     rest at the place 0, obeys this equation between the times 0, T, …, (n-1)T, and its velocity grows by u at each of them, its velocity just after the
     last one is u(1 - q^n)/(1 - q) with q = e^(-cT), and its place is 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Hammer.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Hammer.certificate
+    scope: "Full-period decay for both position and velocity. Constructs motions with the specified jumps and proves the final position and velocity for every such motion."
 - id: m6
   place: The numbers for the hammer
   claim: For q = 2^(-1/60) the number (1 - q^30)/(1 - q) lies between 25 and 26, and 1/(1 - q) between 87 and 88.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Numbers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Numbers.hammer
+    scope: "Both strict numerical intervals using the exact real power and rational bounds on its sixtieth power."
 - id: m7
   place: Problem "Listen to two rhythms"
   claim: If 0 < ω < ω₀, 2π/ω₀ = 2 and 2π/(ω₀ - ω) = 40, then 2π/ω = 40/19.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Numbers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Numbers.beats
+    scope: "The two prescribed periods determine the driving period exactly."
 - id: m8
   place: Problem "No peak at all"
   claim: Let c, ω₀ > 0. Every solution of x'' + 2c x' + ω₀² x = 1 tends to 1/ω₀². If 2c² ≥ ω₀², then 1/√((ω₀² - ω²)² + 4c²ω²) < 1/ω₀² for all ω > 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer1/Peak.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Peak.certificate
+    scope: "Every solution under unit constant forcing tends to the equilibrium. In the stated regime each positive frequency has strictly smaller amplitude."

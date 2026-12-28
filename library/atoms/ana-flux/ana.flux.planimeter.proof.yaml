@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-flux
 status: draft
 title: What the rod sweeps
-gist: Split the area that the pin encircles into what the elbow encircles, what the rod sweeps sideways, and what it
-  sweeps by turning.
+gist: Split the area that the pin encircles into what the elbow encircles, what the rod sweeps sideways, and what
+  it sweeps by turning.
 body: |-
   *The idea*
 
@@ -41,8 +41,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Over the whole motion the angles of arm and rod both grow by $2\pi N$, where $N$ is the winding number of the
-    path of the pin around the pole.
+  output: Over the whole motion the angles of arm and rod both grow by $2\pi N$, where $N$ is the winding number
+    of the path of the pin around the pole.
   title: Turns
 - id: s2
   output: $\frac12\det(p,p^{\prime})=\frac12\det(J,J^{\prime})+b\langle J^{\prime},n\rangle+\frac12b^2\theta^{\prime}-\frac12b\langle
@@ -54,3 +54,8 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFlux2/Planimeter.lean
+  declaration: Arche.Lessons.Astra.AnaFlux2.Planimeter.certificate
+  scope: Both pole cases by integrating the determinant identity along each arc. Explicit fixed-side triangle, wheel
+    velocity via chain rule and relative angles via complex logarithms

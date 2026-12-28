@@ -24,8 +24,10 @@ piles:
     explanation: The work is the integral of the curl $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ over
       the inside. The curls are $1$, $-2$ and $0$ everywhere, so $10$, $-20$ and $0$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxGreenTheWheelKnows2.Area.work_from_area
+      scope: "Assuming the work functional satisfies the cited Green identity for C¹ fields, computes all three curls and integrates over an arbitrary region of area 10. Does not prove Green or construct the boundary."
   - id: dev.ana.flux.green.the-wheel-knows/island-in-the-field
     marks: {purpose: in-order-inside, capability: recognise, about: [ana.flux.green], needs: [], world: disc, load: 2, belief: It
         is enough that the field is in order along the walk.}
@@ -42,8 +44,10 @@ piles:
       on an open set that contains the whole disc and its border. The whirl $\frac{(-y, x)}{x^2 + y^2}$ is in order on the
       unit circle and near it, and its work there is $2\pi$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Island.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxGreenTheWheelKnows2.Island.certificate
+      scope: "Zero work for any C¹ curl-free field on an open neighbourhood of the closed disc using positive circle parametrization. The whirl and its extension by zero on a separate central ball give work 2π and disprove all other choices."
   - id: dev.ana.flux.green.the-wheel-knows/two-pieces
     marks: {purpose: neighbours-cancel, capability: apply, about: [ana.flux.green], needs: [], world: two squares, load: 1,
       belief: The common side counts twice.}
@@ -60,8 +64,10 @@ piles:
     explanation: The common side is walked once in each direction and cancels, so round the rectangle of both the work is
       $5 - 2 = 3$. Walked the other way round it changes its sign.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Pieces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxGreenTheWheelKnows2.Pieces.two_pieces
+      scope: "For a continuous planar field in any affine frame, joins edge integrals and cancels the shared side to obtain 3 and −3. Unit squares use a positively oriented orthonormal frame."
 - name: wheel
   title: Rod and wheel
   show: 3
@@ -85,8 +91,10 @@ piles:
     explanation: The area on the map is the length of the rod times the travel, $20\cdot3 = 60$ square centimetres. One
       square centimetre on the map is $2\cdot2 = 4$ square kilometres, so $240$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Wheel.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxGreenTheWheelKnows2.Wheel.read_the_wheel
+      scope: "Applies the outside-pole area formula and squared scale conversion as inputs to obtain 60 square centimetres and 240 square kilometres. Does not derive the planimeter theorem or similarity law."
   - id: dev.ana.flux.green.the-wheel-knows/what-changes
     marks: {purpose: what-the-wheel-ignores, capability: explain, about: [ana.flux.planimeter], needs: [], world: planimeter,
       load: 3, belief: The wheel has to sit at the elbow.}
@@ -107,8 +115,10 @@ piles:
       as long as it is outside and the pin can get round. The same holds for the length of the arm and for the place of
       the wheel along the rod, since the turning adds up to $0$. Only the length of the rod counts.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Wheel.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFluxGreenTheWheelKnows2.Wheel.what_changes
+      scope: "For any two admissible runs around the same positive area with the same positive orientation, applies the outside-pole theorem as input. Travel is equal iff rod lengths agree regardless of pole, arm or wheel position. Does not construct admissible motions."
   - id: dev.ana.flux.green.the-wheel-knows/backwards
     marks: {purpose: rod-times-travel, capability: explain, about: [ana.flux.planimeter], needs: [], world: wrong way, load: 1,
       belief: 'The wheel shows the same number, because the lake is the same.'}

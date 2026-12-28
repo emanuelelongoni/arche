@@ -40,7 +40,7 @@ theorem certificate (ends : E × Bool → V) (sides : E × Bool → F)
       rcases polys f with h|h <;> norm_num [h]
     rw [sphere] at e
     norm_num at e
-    exact e
+    exact_mod_cast e
   · intro g hg surf polys
     have e : (#{f | degree sides f = 7} : ℚ) = -6 * χ := by
       rw [← budget,mul_sum,← sum_boole]

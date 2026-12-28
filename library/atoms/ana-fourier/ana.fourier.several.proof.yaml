@@ -54,8 +54,8 @@ steps:
   title: Continuous functions
 - id: s2
   output: For square-integrable $f$ and each finite set $E\subset\mathbb Z^d$ we have $\|f-\sum_{n\in E}\hat f(n)e_n\|^2=\|f\|^2-\sum_{n\in
-    E}|\hat f(n)|^2$, and for all complex numbers $c_n$ the number $\|f-\sum_{n\in E}c_ne_n\|$ is at least as large as $\|f-\sum_{n\in
-    E}\hat f(n)e_n\|$.
+    E}|\hat f(n)|^2$, and for all complex numbers $c_n$ the number $\|f-\sum_{n\in E}c_ne_n\|$ is at least as large
+    as $\|f-\sum_{n\in E}\hat f(n)e_n\|$.
   title: Pythagoras for finitely many waves
 - id: s3
   output: Part (b) holds.
@@ -84,8 +84,15 @@ hypotheses:
   - s3
 techniques:
 - atom: tech.approach-and-take-the-limit
-  citation: The claim is known for continuous functions. A square-integrable function is approached by them, and no error
-    grows when averages of partial sums are taken.
+  citation: The claim is known for continuous functions. A square-integrable function is approached by them, and
+    no error grows when averages of partial sums are taken.
   distance: 1
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFourierCurves1/Several.lean
+  declaration: Arche.Lessons.Astra.AnaFourierCurves1.Several.certificate
+  scope: All four parts for every positive dimension on the closed unit cube. Product Fejér means converge uniformly
+    for continuous periodic functions. For square-integrable periodic functions both errors tend to zero in mean
+    square and both Parseval identities hold. Includes real-valued wave sums approximating indicators and absolute
+    uniform convergence for summable coefficients.

@@ -71,6 +71,7 @@ import Arche.Lessons.Astra.AnaEndsTwoEnds2.Tones
 import Arche.Lessons.Astra.AnaEndsTwoEnds2.TraceResult
 import Arche.Lessons.Astra.AnaFlux1.Shell
 import Arche.Lessons.Astra.AnaFlux1.Work
+import Arche.Lessons.Astra.AnaFourierCurves1.Several
 import Arche.Lessons.Astra.AnaFourierPointwiseCurves1.AnyJump
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.InMeasure
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers

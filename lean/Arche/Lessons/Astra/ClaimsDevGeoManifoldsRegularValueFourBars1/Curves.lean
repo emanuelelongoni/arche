@@ -72,7 +72,7 @@ theorem nested (u : r < l) (v : l < h) (w : h < s) :
       · exact mul_left_cancel₀ (by linarith : (h-l)/2 ≠ 0) ex
     subst z'
     have sy := mul_right_cancel₀ (Real.sqrt_pos.mpr (pos z)).ne' ey
-    cases b <;> cases b' <;> norm_num [sign] at sy ⊢
+    cases b <;> cases b' <;> first | rfl | norm_num [sign] at sy
   · rintro ⟨⟨t,x,y⟩,hx,hy⟩
     change x^2 = (t-l)*(h-t) at hx
     change y^2 = (t-r)*(s-t) at hy
@@ -90,3 +90,66 @@ theorem nested (u : r < l) (v : l < h) (w : h < s) :
     · refine ⟨(z,false), Subtype.ext ?_⟩
       change (T z,X z,sign false*Y (T z)) = (t,x,y)
       simp [sign, et, ex, sy, abs_of_nonpos hneg]
+
+theorem partialOverlap (u : l < r) (v : r < h) (w : h < s) :
+    Nonempty (↥(Model l h r s) ≃ₜ Circle) := by
+  let T (z : Circle) := r+(h-r)*z.val.im^2
+  let X (t : ℝ) := √((t-l)*(h-r))
+  let Y (t : ℝ) := √((s-t)*(h-r))
+  have p := sub_pos.mpr v
+  have xpos (t : ℝ) (ht : r ≤ t) := mul_pos (sub_pos.mpr (u.trans_le ht)) p
+  have ypos (t : ℝ) (ht : t ≤ h) := mul_pos (sub_pos.mpr (ht.trans_lt w)) p
+  have hor (z : Circle) : h-T z = (h-r)*z.val.re^2 := by
+    unfold T
+    linear_combination -(h-r) * unit z
+  have ver (z : Circle) : T z-r = (h-r)*z.val.im^2 := by unfold T; ring
+  have lo (z : Circle) : r ≤ T z :=
+    sub_nonneg.mp ((ver z).symm ▸ mul_nonneg p.le (sq_nonneg _))
+  have hi (z : Circle) : T z ≤ h :=
+    sub_nonneg.mp ((hor z).symm ▸ mul_nonneg p.le (sq_nonneg _))
+  let F : Circle → ↥(Model l h r s) := fun z =>
+    ⟨(T z,X (T z)*z.val.re,Y (T z)*z.val.im), by
+      change (X (T z)*z.val.re)^2 = (T z-l)*(h-T z)
+      unfold X
+      rw [mul_pow, Real.sq_sqrt (xpos _ (lo z)).le, hor, mul_assoc], by
+      change (Y (T z)*z.val.im)^2 = (T z-r)*(s-T z)
+      unfold Y
+      rw [mul_pow, Real.sq_sqrt (ypos _ (hi z)).le, ver]
+      ring⟩
+  apply param F
+  · unfold F X Y T
+    fun_prop
+  · intro z z' e
+    have e' : (T z,X (T z)*z.val.re,Y (T z)*z.val.im) =
+        (T z',X (T z')*z'.val.re,Y (T z')*z'.val.im) := congrArg Subtype.val e
+    simp only [Prod.mk.injEq] at e'
+    obtain ⟨et,ex,ey⟩ := e'
+    rw [← et] at ex ey
+    exact Circle.ext (Complex.ext
+      (mul_left_cancel₀ (Real.sqrt_pos.mpr (xpos _ (lo z))).ne' ex)
+      (mul_left_cancel₀ (Real.sqrt_pos.mpr (ypos _ (hi z))).ne' ey))
+  · rintro ⟨⟨t,x,y⟩,hx,hy⟩
+    change x^2 = (t-l)*(h-t) at hx
+    change y^2 = (t-r)*(s-t) at hy
+    have ht := (interval (u.trans v) hx).2
+    have ht' := (interval (v.trans w) hy).1
+    have ex : (x / X t)^2 = (h-t)/(h-r) := by
+      unfold X
+      rw [div_pow, hx, Real.sq_sqrt (xpos _ ht').le]
+      exact mul_div_mul_left _ _ (sub_ne_zero.mpr (u.trans_le ht').ne')
+    have ey : (y / Y t)^2 = (t-r)/(h-r) := by
+      unfold Y
+      rw [div_pow, hy, Real.sq_sqrt (ypos _ ht).le, mul_comm (t-r)]
+      exact mul_div_mul_left _ _ (sub_ne_zero.mpr (ht.trans_lt w).ne')
+    obtain ⟨z,hz,hz'⟩ := make (x / X t) (y / Y t) (by
+      rw [ex, ey, ← add_div, show h-t+(t-r) = h-r by ring, div_self p.ne'])
+    have et : T z = t := by
+      unfold T
+      rw [hz', ey, mul_div_cancel₀ _ p.ne']
+      ring
+    refine ⟨z, Subtype.ext ?_⟩
+    change (T z,X (T z)*z.val.re,Y (T z)*z.val.im) = (t,x,y)
+    rw [et, hz, hz', mul_div_cancel₀ _ (Real.sqrt_pos.mpr (xpos _ ht')).ne',
+      mul_div_cancel₀ _ (Real.sqrt_pos.mpr (ypos _ ht)).ne']
+
+end Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Curves

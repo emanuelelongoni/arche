@@ -57,7 +57,7 @@ lemma trace (H : Mat n) : fderiv ℝ d (unit n) H = (m H).trace := by
     rw [← coe_evalRingHom, RingHom.map_det]
     congr 1
     ext i j
-    simp [Matrix.one_apply]
+    by_cases h : i = j <;> simp [h] <;> ring
   have h := line (unit n) H
   rw [e] at h
   exact (h.unique (p.hasDerivAt 0)).trans (Matrix.derivative_det_one_add_X_smul (m H))
@@ -72,7 +72,7 @@ lemma regular (hn : 2 ≤ n) : IsRegularValue 𝓘(ℝ, Mat n) 𝓘(ℝ, ℝ) (d
 
 lemma noncompact (hn : 2 ≤ n) : ¬ IsCompact (level n) := by
   intro h
-  obtain ⟨R,b⟩ := h.isBounded.exists_norm_le'
+  obtain ⟨R,b⟩ := h.isBounded.exists_norm_le
   let r := |R| + 1
   have hr : 0 < r := by unfold r; positivity
   let i : Fin n := ⟨0, by omega⟩
@@ -83,7 +83,9 @@ lemma noncompact (hn : 2 ≤ n) : ¬ IsCompact (level n) := by
   have mem : A ∈ level n := by
     change (Matrix.diagonal a).det = 1
     rw [Matrix.det_diagonal]
-    simp [a,Finset.prod_mul_distrib,hr.ne']
+    unfold a
+    rw [Finset.prod_mul_distrib]
+    simp [hr.ne']
   have hb := b A mem
   have x := (Matrix.norm_le_iff (A := m A) ((norm_nonneg A).trans hb)).mp hb i i
   change ‖Matrix.diagonal a i i‖ ≤ R at x

@@ -121,7 +121,7 @@ $$\begin{aligned} a' + b' &= a + b + (k + l)\,n, \\ a'b' &= ab + (al + kb + kln)
 
 What are the last three digits of $7^{100}$? We have $7^4 = 2401$. Now $2401^5 = (1 + 2400)^5$ is $1 + 5 \cdot 2400$ plus multiples of $2400^2$. The number $5 \cdot 2400 = 12000$ is a multiple of $1000$, and so is $2400^2$. So $[7]^{20} = [1]$ modulo $1000$, and $[7]^{100} = [1]^5 = [1]$. The number $7^{100}$ has $85$ digits, and the last three are $001$.
 
-**Show that something is impossible.** Take a polynomial equation with integer coefficients, in one unknown or in several. If it has a solution in integers, the classes of the solution solve it in $\mathbb{Z}/n$ for every $n$. There one has only finitely many cases to try. The reading about remainders does this for sums of two squares.
+**Show that something is impossible.** Take a polynomial equation with integer coefficients, in one unknown or in several. If it has a solution in integers, the classes of the solution solve it in $\mathbb{Z}/n$ for every $n$. There one has only finitely many cases to try. In this way one finds [numbers that are not sums of two squares](/read/dev.nt.division.linear-congruence.what-remainders-keep).
 
 :::pause
 Go up from a C by four keys, and do this $2027$ times. How many keys above a C is the key that you reach, if you name a number from $0$ to $11$?
@@ -147,11 +147,11 @@ Let $\sim$ be an equivalence relation on $\mathbb{Z}$ such that $a \sim a'$ and 
 *Products.* If $a - a'$ and $b - b'$ are multiples of $n$, then so is $ab - a'b' = (a - a')\,b + a'\,(b - b')$.
 :::
 
-For $n = 0$ no two integers are put together. For $n \ge 1$ we get the rings of this page, and for $n = 1$ all integers are together.
+For $n = 0$ no two integers are put together. For $n \ge 1$ we get the rings $\mathbb{Z}/n$, and for $n = 1$ all integers are together.
 
 The product is free because a multiple of an integer is a repeated sum. With the angles above it is not free: half an angle is no repeated sum. In [other rings][^rings] one must ask for it.
 
-[^rings]: The page on [quotient rings](/atom/ring.quotient.ring) does this. There the role of the multiples of $n$ is played by an *ideal*.
+[^rings]: This leads to [quotient rings](/atom/ring.quotient.ring). There the role of the multiples of $n$ is played by an *ideal*.
 
 ::drills rules
 

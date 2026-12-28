@@ -35,7 +35,7 @@ $$\sum_v k(v)=V-\tfrac12F=\chi .$$
 
 That is the whole idea. {share} A triangle can share by height, by angle, or equally, and each rule tells something else about the surface. But the sum knows nothing of the rule.
 
-*And it does not depend on the triangles.* Put a new corner into a triangle and join it to the three others: there is one corner more, and there are two triangles more. Put a new corner on an edge and join it to the two corners opposite: the same. In a quadrilateral of two triangles take the other diagonal, if it is not an edge already: nothing changes. {steps} {T0: From any division of a surface into triangles one comes to any other by such steps and their reverses, if one may also bend the edges. So $\chi$ belongs to the surface.} For the ball we shall not need this.
+*And it does not depend on the triangles.* Put a new corner into a triangle and join it to the three others: there is one corner more, and there are two triangles more. Put a new corner on an edge and join it to the two corners opposite: the same. In a quadrilateral of two triangles take the other diagonal, if it is not an edge already: nothing changes. {steps} Nor does it change if the whole surface is cut into triangles in quite another way. For [$\chi$ can be counted from the loops of the surface](/atom/top.simplicial.euler), and [these do not depend on the triangles](/atom/top.singular.simplicial). So $\chi$ belongs to the surface. For the ball we shall not need this.
 
 ## By height
 @ Why do the passes balance the peaks?
@@ -116,7 +116,7 @@ So at every moment there is a place on the Earth where no wind blows along the g
 $$\chi=2-2g .$$
 The ring is a ball with one handle and has $0$. {handle} And what we saw becomes a law for all of them. On a ball with $g$ handles there are at least $2g$ passes. The angles that are missing make $720^\circ\cdot(1-g)$. If $g\ne1$, one cannot comb it.
 
-{T0: And there is nothing else. Every closed surface in space is a ball with handles, if one asks only how it hangs together, and not how it lies in space or is knotted there. So this one number says which surface it is.} Whoever walks over a planet in the fog, and adds up what is missing at the corners, knows in the end how many handles it has.
+And there is nothing else. Take a closed surface on which *clockwise* means the same everywhere, by whatever way one walks. [It arises from a polygon by gluing its sides in pairs](/atom/top.surfaces.words), and [so it is a ball with handles](/atom/top.surfaces.normal-form), if one asks only how it hangs together, and not how it lies in space or is knotted there. Among these surfaces [the one number says which it is](/atom/top.surfaces.classification). Whoever walks over a planet in the fog, and adds up what is missing at the corners, knows in the end how many handles it has.
 
 ## What stands behind the number
 @ Is it only a number?
@@ -134,7 +134,7 @@ The picture shows how the wind finds them. All corners but one blow towards that
 - No sum of one or more different ones of the $2g$ closed ways is a border. For the wind crosses none of their edges. So if a triangle belongs to the set, the one from which it was reached does too, and the other way round. Then all belong to it or none, and the border is empty. But each calm edge lies in only one of the closed ways.
 - Every other round comes from these and from borders. As long as it has edges that the wind crosses, take one of those nearest to the calm triangle, and add the border of the triangle that the wind enters across it. This edge is gone then, and new crossed edges can only be such as lead on from that triangle, farther out. In the end no crossed edge is left. For each calm edge that is left add its closed way. What remains lies on the ways, and so it is empty. {loops}
 
-{T0: This holds in every dimension, for everything that is made of finitely many cells. Count the corners, less the edges, and all the two-dimensional faces added, flat or bent, less the solid cells, and so on. The result is the number of pieces, less the number of independent loops, and the number of independent cavities added, and so on, where they are counted modulo two as here, or with the numbers of another field. The left side can be counted by anyone who has cut the thing into pieces. The right side does not depend on the pieces. And if one replaces the numbers by groups, they say more than the sum: that is homology.}
+[This holds in every dimension](/atom/top.simplicial.euler), for everything that is made of finitely many corners, edges, triangles, tetrahedra and so on, as long as any two of them that meet have exactly one whole corner, edge or side in common. Count the corners, less the edges, and the triangles added, less the tetrahedra, and so on. The result is the number of pieces, less the number of independent loops, and the number of independent cavities added, and so on, where they are counted modulo two as here, or with the numbers of another field. The left side can be counted by anyone who has cut the thing into such parts. [The right side does not depend on the parts](/atom/top.singular.simplicial). And if one replaces the numbers by groups, they say more than the sum: that is homology.
 
 How loops can tell a space from another is told in [Loops and coverings](/treatise/loops). Here they were only counted.
 

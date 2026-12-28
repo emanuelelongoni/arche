@@ -72,7 +72,7 @@ Many functions of which nobody had a formula could now be written down, as sums 
 
 A curve is *continuous* if its heights over $x$ and $y$ differ by as little as one likes, as soon as $x$ and $y$ are close enough. In 1821 Augustin-Louis Cauchy had stated as a theorem: if continuous functions are added up, and the sum has a value everywhere, it is continuous. [[#abel]]Five years later Niels Henrik Abel writes in a footnote that this theorem, as it seems to him, ["admits exceptions"](https://archive.org/details/oeuvrescomplete01abelgoog), and he names one:
 $$\sin x-\tfrac12\sin2x+\tfrac13\sin3x-\dots$$
-Every term is a smooth wave. {T: The sum is $\frac x2$ from $-\pi$ to $\pi$, without the ends, and there it is $0$. Then it begins again.} At $\pi$ it jumps.
+Every term is a smooth wave. [The sum is a straight line](/atom/ana.fourier-pointwise.gibbs), $\frac x2$ from $-\pi$ to $\pi$, without the ends, and there it is $0$. Then it begins again. At $\pi$ it jumps.
 
 Look at what happens near the jump. At each single place the sums come close to the end, but the nearer the place is to $\pi$, the longer it takes. For no number of terms are they close everywhere at once.
 

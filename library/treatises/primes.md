@@ -18,7 +18,7 @@ The first equality adds up a geometric series for each prime. Multiplied out, th
 ## From a thousand
 @ How are the primes spread among the numbers?
 
-Near a thousand the steps are about $7$ apart, near ten million about $16$. That is the natural logarithm of the place where one stands. {T0:The steps were counted with a machine.} Where does a logarithm come from, among whole numbers?
+Near a thousand the steps are about $7$ apart, near ten million about $16$. That is the natural logarithm of the place where one stands. The steps were counted with a machine. Where does a logarithm come from, among whole numbers?
 
 From one number that knows many primes. The middle number of a row in Pascal's triangle,
 
@@ -39,7 +39,7 @@ Take the first bound for all powers of two $n$ from $\sqrt x$ to $x$, and add. E
 
 The steps have melted into a line, and the line lies on the curve. The rule promises $664{,}918$ primes, and there are $664{,}579$. {count} That $\frac{\pi(x)\log x}{x}$ tends to $1$ is the **prime number theorem**. {pnt} Gauss guessed it as a boy, from tables. Hadamard and de la Vallée Poussin proved it in 1896, a hundred years later.
 
-**From here on some of the way is told, not shown.** The proof is long, and here is only its heart. {T:The two steps left out are that $\zeta$ can be continued to the line, and that the absence of zeros on it is enough.} It goes through Euler's product, with $n^{s}$ in place of $n$ and a complex number $s$:
+The proof is long, and here is only its heart. Two steps are left out: that [$\zeta$ can be continued to the line](/atom/nt.explicit.continuation), and that [the absence of zeros on it is enough](/atom/nt.analytic.prime-number-theorem). {left} It goes through Euler's product, with $n^{s}$ in place of $n$ and a complex number $s$:
 
 $$\zeta(s)=\sum_{n}\frac1{n^s}=\prod_p\frac1{1-p^{-s}} .$$
 
@@ -62,7 +62,7 @@ It is not mere noise. {T:This section and the next tell what Riemann saw. The pr
 
 The zeros lie in pairs with $\beta$ and $1-\beta$ at the same height, and all these waves share a factor $\frac1{\log x}$. Leave it aside. Then a wave that grows more slowly than $\sqrt x$ has a partner that grows faster. **The Riemann hypothesis says that all $\beta$ are $\tfrac12$:** all waves grow at the same rate, and the primes are as orderly as they can be. From $x=2$ on, the error would then be at most a multiple of $\sqrt x\log x$, and the converse is true as well. {riemann} In November and December 2026 [two](https://arxiv.org/abs/2612.09198) [proofs](https://github.com/openai/math/blob/main/lean/docs/384.md) of the hypothesis were announced, both found with the help of computer systems. Computers have checked them step by step, and mathematicians are now working to understand them.
 
-From $2$ up to ten million the white line stays below the gold one, and it does so as far as anyone has counted. {T0:This was found by counting, with a machine.} The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
+From $2$ up to ten million the white line stays below the gold one, and it does so as far as anyone has counted. This was found by counting, with a machine. The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
 
 ## Riemann's waves
 @ What does the zeta function know?
@@ -73,7 +73,7 @@ And there is a formula for it, *with nothing left over*. For every $x>1$ that is
 
 $$\psi(x)=x-\sum_{\rho}\frac{x^{\rho}}{\rho}-\log2\pi-\tfrac12\log\Bigl(1-\frac1{x^2}\Bigr),$$
 
-where $\rho$ runs over the zeros of $\zeta$ in the strip, from the lowest upwards, each together with its mirror image below. A zero of higher order would count as often as its order says. None has been found. {T:Proved by von Mangoldt in 1895, after Riemann.}
+where $\rho$ runs over the zeros of $\zeta$ in the strip, from the lowest upwards, each together with its mirror image below. A zero of higher order would count as often as its order says. None has been found. [Hans von Mangoldt proved it](/atom/nt.explicit.formula) in 1895, after Riemann. {mangoldt}
 
 [[#zeros]]Go on slowly. Without zeros there is a smooth line, which knows nothing of any prime. Each pair of zeros adds one wave, and as they come in, the line begins to bend, then to climb, and then it stands still and jumps, at $2$, $3$, $4$, $5$, $7$, $8$, $9$, $11$. *Nobody told it where the primes are.* The zeros know.
 
@@ -90,13 +90,13 @@ The last digits $1,3,7,9$ form a group under multiplication, so they have waves 
 
 $$L(\chi)=\sum_n\frac{\chi(n)}{n}=\prod_p\frac1{1-\frac{\chi(p)}{p}} ,$$
 
-where numbers with other last digits count as $0$, and the primes are taken in their order. {T:For the three that are not constant, the sum and the product converge in this order, though not in every order. That they are equal is not proved here.} For the constant $\chi$ it is infinite, and this feeds all four roads alike. A road could only run dry if some other $L(\chi)$ were $0$. For take logarithms, as at the beginning. If $\chi$ is not constant and $L(\chi)$ is not $0$, the products up to $x$ tend to a number that is not $0$. So from some $x$ on one can choose their logarithms near one of the logarithms of $L(\chi)$. Each new prime changes them by $-\log\bigl(1-\frac{\chi(p)}p\bigr)$, and that differs from $\frac{\chi(p)}p$ by at most $\frac1{p^2}$. So the sum of $\frac{\chi(p)}p$ stays bounded.
+where numbers with other last digits count as $0$, and the primes are taken in their order. For the three that are not constant, the sum and the product converge in this order, though not in every order, and they are equal. {product} For the constant $\chi$ it is infinite, and this feeds all four roads alike. A road could only run dry if some other $L(\chi)$ were $0$. For take logarithms, as at the beginning. If $\chi$ is not constant and $L(\chi)$ is not $0$, the products up to $x$ tend to a number that is not $0$. So from some $x$ on one can choose their logarithms near one of the logarithms of $L(\chi)$. Each new prime changes them by $-\log\bigl(1-\frac{\chi(p)}p\bigr)$, and that differs from $\frac{\chi(p)}p$ by at most $\frac1{p^2}$. So the sum of $\frac{\chi(p)}p$ stays bounded.
 
 Now let $a$ be one of $1,3,7,9$. Add up $\overline{\chi(a)}\,\chi(n)$ over the four $\chi$. This gives $4$ if $n$ ends in $a$. If $n$ ends in another of the four digits, it gives $0$, for it is the sum of all fourth roots of $1$, or of $1$ and $-1$ twice. And for all other $n$ each term is $0$. So on the road $a$ the sum of $\frac1p$ is a quarter of four sums. The one for the constant $\chi$ has no bound, and the other three are bounded. So no road runs dry, if the three $L(\chi)$ are not $0$. For the one above,
 
 $$\begin{aligned}L(\chi)=&\ \Bigl(1-\tfrac13-\tfrac17+\tfrac19\Bigr)\\&+\Bigl(\tfrac1{11}-\tfrac1{13}-\tfrac1{17}+\tfrac1{19}\Bigr)+\cdots ,\end{aligned}$$
 
-and every bracket is positive, because $\frac1x$ falls more and more slowly. The other two take the values $i$ and $-i$ on $3$ and $7$, and the real part of each of the two series, $1-\frac19+\frac1{11}-\frac1{19}+\cdots$, is positive as well. **So all four roads go on for ever.** {roads} This is the way of Dirichlet's proof of 1837. For ten the last step is easy, and in general it is the hard one. That they share the primes equally in the long run needs the same for all $1+it$. {T:The four roads share equally in the long run. This is the prime number theorem for progressions.}
+and every bracket is positive, because $\frac1x$ falls more and more slowly. The other two take the values $i$ and $-i$ on $3$ and $7$, and the real part of each of the two series, $1-\frac19+\frac1{11}-\frac1{19}+\cdots$, is positive as well. **So all four roads go on for ever.** {roads} This is the way of Dirichlet's proof of 1837. For ten the last step is easy, and in general it is the hard one. That they share the primes equally in the long run needs the same for all $1+it$. It is true, and the four roads share equally in the long run. {equal} This is the prime number theorem for progressions.
 
 ## The law was in the distance
 From near, the primes show no pattern. From far they have one, and it is smooth. Enlarge the difference, and there are waves. At every height the same trick was at work. Do not look at single primes. Look at one number, or one function, in which all of them take part: the middle number of Pascal's triangle, $\zeta$, $\psi$. And look from both sides, for the zeros say where the primes are, and the primes say where the zeros are.

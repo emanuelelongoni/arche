@@ -27,7 +27,7 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 1. **One scene for the whole page.** The text runs beside it and moves it. The subject chooses the medium: a thing to hang, a table, a sound, a flight, a film.
 2. **One argument with its proofs.** To stand higher is to see farther, and not to say less.
 3. **Lean certifies that every statement is true.** It does not certify the reasons, so a short proof from Mathlib or TauCeti is enough. The sign after a sentence opens a note with what exactly was checked.
-4. **Only what the reader can have.** A step uses what the text explains or a reading or an atom that it links to where it is used. What is only assumed stands in `needs`. Anything else stands in a note that begins "On trust".
+4. **Only what the reader can have.** A step uses what the text explains or a reading or an atom that it links to where it is used. What is only assumed stands in `needs`. Anything else stands in a note that begins "On trust", and is work to be done: the entry that proves it gets written, the note becomes a link, and until then the page is not shown to the owner (the owner, 28 December 2026). So look in the library first. What was counted by a machine, what belongs to physics, and what is an open question today is said plainly, the last with its source, and is not on trust.
 5. **The picture follows the sentence.** Where a sentence speaks of something, the scene shows it while the sentence is read, and says on the picture itself what one can do there.
 6. **The text speaks of its matter and never of itself** (the owner, 27 December 2026, for all levels). No "this page shows", no list of prerequisites, no notice on AI under every page, no "checked by Lean" under a paragraph. The small sign after a claim stays, and its note opens when it is pressed.
 7. **Each section grows out of the one before** (the owner, the same day). A new case or a new setting comes with the reason why one goes there.
@@ -39,7 +39,7 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 - `## ` opens a section, and `@ ` below it is its question.
 - `{key}` stands after a claim that Lean has checked. `certificates/<name>.json` has under this mark the theorems, what they say and what they leave out. The proofs are in `lean/Arche/Developments/Treatises/`, and those of GPT-6.3 Astra in `lean/Arche/Lessons/Astra/`.
 - `{T:…}` is a note on trust with an entry `T1`, `T2`, … in the certificates, in the order of the text. `{T0:…}` is one without.
-- `[…](R:id)` links a reading.
+- `[…](R:id)` links a reading, and `[…](/atom/<id>)` an atom. A theorem that the library proves is linked at its first use.
 - `[[#name]]` is a place that the scene follows, and `[[name|Label]]` a button of the scene.
 - `::inquiries` lists the inquiries of the plan.
 

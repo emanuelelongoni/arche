@@ -22,7 +22,7 @@ Take one nail, and a loop of cord on the wall that begins and ends at the same p
 
 Angles alone do not answer, since after a whole turn the angle is what it was. So build over the wall a ramp that winds about the nail, one storey higher after each turn. Every point of the wall except the nail now has infinitely many points above it, one on each storey, and near each of them the ramp looks just like the wall below. Such a thing is called a *covering*. It has one property that does all the work:
 
-**A path below, and a point above its beginning, determine one path above.** One builds it piece by piece. Over a small patch of wall the storeys are separate, and the path above has no choice but to stay on its own. {T0:That finitely many patches are enough is the compactness of an interval.}
+**A path below, and a point above its beginning, determine one path above.** One builds it piece by piece. Over a small patch of wall the storeys are separate, and the path above has no choice but to stay on its own. That finitely many patches are enough is [the compactness of an interval](/atom/ana.line.heine-borel).
 
 So lift the loop. It begins on some storey and ends over the same point, $n$ storeys higher. Now pull the loop about, and begin above always at the same point. If it moves very little, each piece stays over its patch, and the path above moves as little. So the end of the lifted path moves continuously, but it can only stand at points above the beginning, and these are a whole storey apart. It cannot jump, so *it does not move at all*. The number $n$ survives every deformation. {winding}
 
@@ -92,7 +92,7 @@ And it turns pictures into proofs. [[#graph]]Shrink the wall to a figure of eigh
 ## Leaving the wall
 @ Why do higher loops commute?
 
-Hang the nails in the air instead, as two points of space. Now any cord slips past them, and no loop remembers anything. {T:That a cord always slips past a point in space needs a careful argument, because a cord may be very wild.} To catch a point in space one needs a net: a square sheet whose whole rim is held together at one place. Nets can be added as loops can, one square beside the other.
+Hang the nails in the air instead, as two points of space. Now any cord slips past them, and no loop remembers anything. That a cord always slips past a point in space needs a careful argument, because a cord may be very wild. {past} To catch a point in space one needs a net: a square sheet whose whole rim is held together at one place. Nets can be added as loops can, one square beside the other.
 
 But squares have room. Shrink both, slide them round each other, and let them grow again. What was left is right. **Nets commute.** More is true. All that a net remembers of two points is two whole numbers, how often it wraps each. {T:That these two numbers tell everything about a square net is a theorem of Hopf and Hurewicz. The rest of this paragraph rests on it. What follows after that does not.} Take one point away, and the number of the other is left. If the net comes free whichever point is taken, both numbers are $0$, and it never held anything. The puzzle has no solution with a square net.
 

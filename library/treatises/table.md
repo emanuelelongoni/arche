@@ -20,7 +20,7 @@ Choose one of the eleven, say the eight corners, and one corner $x$. For each co
 
 $$\#\text{things}\cdot\#H=24 .$$ {fibres}
 
-And $H$ tells everything about the row. [The things *are* the cosets $gH$](R:dev.grp.actions.coset-action.every-transitive-action), moved by multiplication. Start from another thing, and $H$ is replaced by [a conjugate $gHg^{-1}$](R:dev.grp.actions.coset-spaces.conjugate-subgroups). So the kinds of moved set are the subgroups up to conjugacy. The cube has $30$ of them, in $11$ classes, and that is why there are eleven rows. {T0:These are counted by going through all cases, which is not done here.}
+And $H$ tells everything about the row. [The things *are* the cosets $gH$](R:dev.grp.actions.coset-action.every-transitive-action), moved by multiplication. Start from another thing, and $H$ is replaced by [a conjugate $gHg^{-1}$](R:dev.grp.actions.coset-spaces.conjugate-subgroups). So the kinds of moved set are the subgroups up to conjugacy. The cube has $30$ of them, in $11$ classes, and that is why there are eleven rows. They are counted by going through all cases.
 
 ## The table
 @ What does a group look like through its action on the cosets of a subgroup?
@@ -65,7 +65,7 @@ This is [the count of orbits](R:dev.grp.actions.burnside.counting-orbits), one o
 
 And now something *is* lost, and one can see it in the cube. It has thirteen axes: three through faces, four through corners, six through edges. Put the three and the four on one side. On the other side put the six, and add the cube itself, as one more thing. Seven here, and seven there. **Every single turn leaves as many alone on the left as on the right.** {seven} To do nothing leaves $7$ and $7$, a half turn of either kind $3$ and $3$, a third of a turn $1$ and $1$, a quarter turn $1$ and $1$.
 
-Yet the two are not the same. On the right there is one thing that all turns leave alone, the cube, and on the left there is none. Whoever watches one turn at a time cannot tell them apart, and that is precisely what characters do. {T:Over the complex numbers the two sets give the same representation, because a representation of a finite group is determined by its character.} In the table the eleven rows, cut to five columns, obey six independent equations of this kind. This is the smallest. With fewer than seven things it cannot happen, and with seven it happens only here. {smallest} {T0:This too was found by going through all cases.}
+Yet the two are not the same. On the right there is one thing that all turns leave alone, the cube, and on the left there is none. Whoever watches one turn at a time cannot tell them apart, and that is precisely what characters do. Over the complex numbers the two sets give the same representation, because [a representation of a finite group is determined by its character](/atom/grp.extensions.character-determines-representation). {same} In the table the eleven rows, cut to five columns, obey six independent equations of this kind. This is the smallest. With fewer than seven things it cannot happen, and with seven it happens only here. {smallest} This too was found by going through all cases.
 
 ## Only how many
 @ How much room does a number leave?

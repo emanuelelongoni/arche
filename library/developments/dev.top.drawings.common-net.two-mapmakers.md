@@ -5,6 +5,8 @@ status: draft
 commission: the reading "does-drawing-matter" of the inquiry "surfaces" in docs/proposals/levels
 checks: dev.top.drawings.common-net.two-mapmakers/checks/
 mathematics: dev.top.drawings.common-net.two-mapmakers/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 

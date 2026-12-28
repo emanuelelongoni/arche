@@ -94,7 +94,7 @@ with Fig("strips", 330, 640) as f:
     for q in (lower[0], lower[-1], upper[0], upper[-1]):
         f.dot(*q, "a", 4)
     f.text(big(a, 0)[0], 320, "_x_ = _a_"); f.text(big(b, 0)[0], 320, "_x_ = _b_")
-    f.text(upper[20][0], upper[20][1] - 14, "upper graph"); f.text(lower[24][0] + 6, lower[24][1] + 26, "lower graph")
+    f.text(upper[20][0], upper[20][1] - 26, "upper graph"); f.text(lower[24][0] + 6, lower[24][1] + 26, "lower graph")
 
 # The three steps on a square of paper. New things are green.
 with Fig("moves", 100) as f:

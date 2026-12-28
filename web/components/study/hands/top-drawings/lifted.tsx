@@ -66,7 +66,7 @@ export default function Lifted() {
               <p>
                 The line has moved {side} by about 10<sup>−{zeros(h)}</sup>.
               </p>
-              <p>{n === 1 ? "All crests and troughs near 0 are too low to reach it." : `${(n - 1) / 2} of the crests and troughs near 0 still reach${n === 3 ? "es" : ""} it, and each of them is crossed twice. The infinitely many others are too low.`}</p>
+              <p>{n === 1 ? "All crests and troughs near 0 are too low to reach it." : `${n === 3 ? "One crest or trough near 0 still reaches it and" : `${(n - 1) / 2} of the crests and troughs near 0 still reach it, and each of them`} is crossed twice. The infinitely many others are too low.`}</p>
             </>
           ) : (
             <>

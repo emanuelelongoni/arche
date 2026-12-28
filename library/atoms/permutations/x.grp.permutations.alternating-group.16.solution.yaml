@@ -34,8 +34,8 @@ source:
 solves: x.grp.permutations.alternating-group.16
 techniques:
 - atom: tech.look-at-the-smallest-case
-  citation: '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the
-    exception $n = 6$ is found that way before the general statement is guessed.'
+  citation: '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the exception
+    $n = 6$ is found that way before the general statement is guessed.'
 references:
 - grp.permutations.landau-function
 - grp.permutations.order-from-cycle-type
@@ -43,8 +43,15 @@ references:
 - tech.look-at-the-smallest-case
 annotations:
   technique_note:
-  - '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the exception
-    $n = 6$ is found that way before the general statement is guessed.'
+  - '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the exception $n = 6$
+    is found that way before the general statement is guessed.'
   related_uses:
-  - '[[grp.permutations.landau-function]] for the largest order in $S_n$; [[grp.permutations.squares-in-sn]]
-    for another question that is settled by choosing cycle lengths.'
+  - '[[grp.permutations.landau-function]] for the largest order in $S_n$; [[grp.permutations.squares-in-sn]] for
+    another question that is settled by choosing cycle lengths.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B30.lean
+  declaration: Arche.Lessons.Sol.L3.B30.ex16
+  scope: 'Proved: for every n at least 1, A_n has an element of order n exactly when n is odd, or n is not a power
+    of 2 and n is not 6; the n-cycle for odd n at least 3, the cycle types for powers of 2 and for 6, witnesses
+    for 10 and 12, and the closing criterion for elements of any order k through cycle lengths at least 2. The pointer
+    to Landau''s function is left out.'

@@ -43,9 +43,9 @@ source:
 solves: x.grp.permutations.a5-simple.16
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a)
-    h^{-1}$ and for $y s y^{-1}$. No technique in the registry records the opening move, which is to sort
-    the elements of $K$ by cycle type and use the parity of their numbers.'
+  citation: '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a) h^{-1}$ and
+    for $y s y^{-1}$. No technique in the registry records the opening move, which is to sort the elements of $K$
+    by cycle type and use the parity of their numbers.'
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.a4-no-subgroup-of-order-6
@@ -54,11 +54,17 @@ references:
 - tech.conjugate-by-relabelling
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a) h^{-1}$
-    and for $y s y^{-1}$. No technique in the registry records the opening move, which is to sort the
-    elements of $K$ by cycle type and use the parity of their numbers.'
+  - '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a) h^{-1}$ and for $y
+    s y^{-1}$. No technique in the registry records the opening move, which is to sort the elements of $K$ by cycle
+    type and use the parity of their numbers.'
   related_uses:
-  - With actions available, the same statement is proved in [[grp.permutations.subgroups-of-a5]] from
-    the sizes of the orbits of $K$ on the five points. The subgroup $L$ of Step 2 is one of the ten subgroups
-    of order $6$ of Exercise 12. That a subgroup of index $2$ is normal, and so is preserved by conjugation,
-    is used in the same way in [[grp.permutations.a4-no-subgroup-of-order-6]].
+  - With actions available, the same statement is proved in [[grp.permutations.subgroups-of-a5]] from the sizes
+    of the orbits of $K$ on the five points. The subgroup $L$ of Step 2 is one of the ten subgroups of order $6$
+    of Exercise 12. That a subgroup of index $2$ is normal, and so is preserved by conjugation, is used in the same
+    way in [[grp.permutations.a4-no-subgroup-of-order-6]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B28.lean
+  declaration: Arche.Lessons.Sol.L3.B28.subgroupsOfOrderTwelve
+  scope: Every subgroup of order 12 of A5 fixes a point, is the group of all even permutations fixing it, is one
+    of exactly five such subgroups, each isomorphic to A4, and has 3 elements of order 2 and 8 of order 3. The fixed
+    point is found from orbit sizes, so the intermediate identities of the written steps are not checked.

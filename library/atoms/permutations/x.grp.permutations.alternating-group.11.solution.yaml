@@ -23,13 +23,13 @@ source:
 solves: x.grp.permutations.alternating-group.11
 techniques:
 - atom: tech.catch-one-generator-and-conjugate
-  citation: '[[tech.catch-one-generator-and-conjugate]]: $H$ is normal, so one $3$-cycle in it brings
-    in the whole class, which generates $A_n$. [[tech.compare-sizes-to-force-equality]]: for even $m$,
-    $A_n < H \le S_n$ and the index $2$ leave no room.'
+  citation: '[[tech.catch-one-generator-and-conjugate]]: $H$ is normal, so one $3$-cycle in it brings in the whole
+    class, which generates $A_n$. [[tech.compare-sizes-to-force-equality]]: for even $m$, $A_n < H \le S_n$ and
+    the index $2$ leave no room.'
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.catch-one-generator-and-conjugate]]: $H$ is normal, so one $3$-cycle in it brings
-    in the whole class, which generates $A_n$. [[tech.compare-sizes-to-force-equality]]: for even $m$,
-    $A_n < H \le S_n$ and the index $2$ leave no room.'
+  citation: '[[tech.catch-one-generator-and-conjugate]]: $H$ is normal, so one $3$-cycle in it brings in the whole
+    class, which generates $A_n$. [[tech.compare-sizes-to-force-equality]]: for even $m$, $A_n < H \le S_n$ and
+    the index $2$ leave no room.'
 references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.conjugacy-is-cycle-type
@@ -42,9 +42,15 @@ references:
 - tech.compare-sizes-to-force-equality
 annotations:
   technique_note:
-  - '[[tech.catch-one-generator-and-conjugate]]: $H$ is normal, so one $3$-cycle in it brings in the whole
-    class, which generates $A_n$. [[tech.compare-sizes-to-force-equality]]: for even $m$, $A_n < H \le
-    S_n$ and the index $2$ leave no room.'
+  - '[[tech.catch-one-generator-and-conjugate]]: $H$ is normal, so one $3$-cycle in it brings in the whole class,
+    which generates $A_n$. [[tech.compare-sizes-to-force-equality]]: for even $m$, $A_n < H \le S_n$ and the index
+    $2$ leave no room.'
   related_uses:
   - '[[grp.permutations.normal-subgroup-containing-a-3-cycle]] uses the first move inside $A_5$; [[grp.permutations.normal-subgroups-of-sn]]
     lists the normal subgroups of $S_n$, from which the result can be read off again for $n \ge 5$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B29.lean
+  declaration: Arche.Lessons.Sol.L3.B29.cyclesOfOneLength
+  scope: For all m and n with 2 at most m at most n, the m-cycles generate A_n when m is odd and S_n when m is even.
+    Also that the generated subgroup is normal and, for m at least 3, the product of the answer equals the 3-cycle
+    (1 3 2), lies in it, and forces it to contain A_n.

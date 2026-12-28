@@ -21,8 +21,8 @@ source:
 solves: x.grp.permutations.a5-simple.03
 techniques:
 - atom: tech.list-the-possible-kernels
-  citation: '[[tech.list-the-possible-kernels]] for (b). The other parts use none from the registry: (a)
-    and (d) are settled by witnesses, (c) by counting two classes, (e) by the census.'
+  citation: '[[tech.list-the-possible-kernels]] for (b). The other parts use none from the registry: (a) and (d)
+    are settled by witnesses, (c) by counting two classes, (e) by the census.'
 references:
 - grp.homs.homs-from-simple
 - grp.homs.injective-iff-trivial-kernel
@@ -36,10 +36,15 @@ references:
 - tech.list-the-possible-kernels
 annotations:
   technique_note:
-  - '[[tech.list-the-possible-kernels]] for (b). The other parts use none from the registry: (a) and (d)
-    are settled by witnesses, (c) by counting two classes, (e) by the census.'
+  - '[[tech.list-the-possible-kernels]] for (b). The other parts use none from the registry: (a) and (d) are settled
+    by witnesses, (c) by counting two classes, (e) by the census.'
   related_uses:
   - Part (b) is one half of [[grp.homs.homs-from-simple]]. Part (c) is the lemma [[grp.permutations.normal-subgroup-containing-a-3-cycle]]
-    for $n = 4$, where its proof does not apply. Part (d) is an instance of the fact that each factor
-    of a direct product is a normal subgroup ([[grp.products.direct-product]]); a group built from simple
-    pieces is described by a composition series ([[grp.series.composition-series]]).
+    for $n = 4$, where its proof does not apply. Part (d) is an instance of the fact that each factor of a direct
+    product is a normal subgroup ([[grp.products.direct-product]]); a group built from simple pieces is described
+    by a composition series ([[grp.series.composition-series]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B26.lean
+  declaration: Arche.Lessons.Sol.L3.B26.solution03
+  scope: All five verdicts with their witnesses or proofs, including the class facts for 3-cycles in A_4 and the
+    subgroups of orders 3, 4 and 5 covering A_5. Simplicity of A_5 is taken from Mathlib.

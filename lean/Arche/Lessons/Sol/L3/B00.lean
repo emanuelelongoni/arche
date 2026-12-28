@@ -91,7 +91,7 @@ lemma first_half_needs_normality :
 
 /-- x.grp.actions.classes-and-subgroups.08.solution: for normal `N` the map `z ↦ g z g⁻¹` carries
 the class of `x` in `N` bijectively onto that of `g x g⁻¹`; without normality it carries it onto a
-class in `g N g⁻¹`, which need not be a class of `N`. -/
+class in `g N g⁻¹`, which need not be a class of `N`, and the first half can fail. -/
 theorem solution_08 :
     (∀ (G : Type*) [Group G] (N : Subgroup G) [N.Normal] (x g : G),
       (fun z => g * z * g⁻¹) '' classIn N x = classIn N (g * x * g⁻¹) ∧
@@ -100,9 +100,12 @@ theorem solution_08 :
     (∀ (G : Type) [Group G] (N : Subgroup G) (x g : G),
       (fun z => g * z * g⁻¹) '' classIn N x =
         classIn (N.map (MulAut.conj g).toMonoidHom) (g * x * g⁻¹)) ∧
-    ∃ (N : Subgroup (Equiv.Perm (Fin 3))) (x g : Equiv.Perm (Fin 3)), x ∈ N ∧
-      ∀ z ∈ N, classIn (N.map (MulAut.conj g).toMonoidHom) (g * x * g⁻¹) ≠ classIn N z :=
-  ⟨fun _ _ N _ x g => missing_step N x g, without_normality⟩
+    (∃ (N : Subgroup (Equiv.Perm (Fin 3))) (x g : Equiv.Perm (Fin 3)), x ∈ N ∧
+      ∀ z ∈ N, classIn (N.map (MulAut.conj g).toMonoidHom) (g * x * g⁻¹) ≠ classIn N z) ∧
+    (∃ (N : Subgroup (Equiv.Perm (Fin 4))) (x g z : Equiv.Perm (Fin 4)), x ∈ N ∧
+      z ∈ classIn N x ∧ g * z * g⁻¹ ∉ classIn N (g * x * g⁻¹)) :=
+  ⟨fun _ _ N _ x g => missing_step N x g, without_normality.1, without_normality.2,
+    first_half_needs_normality⟩
 
 /-! ### Exercise 20 -/
 

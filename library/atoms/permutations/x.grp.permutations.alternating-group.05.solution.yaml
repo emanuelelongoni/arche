@@ -19,9 +19,9 @@ source:
 solves: x.grp.permutations.alternating-group.05
 techniques:
 - atom: tech.show-normal-as-a-kernel
-  citation: '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel
-    of the restricted sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange''s
-    theorem, and (d) writes an element of odd order as a square.'
+  citation: '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel of the restricted
+    sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange''s theorem, and (d) writes
+    an element of odd order as a square.'
 references:
 - grp.cosets.index-two-meets-subgroup
 - grp.cosets.lagrange
@@ -32,10 +32,16 @@ references:
 - tech.show-normal-as-a-kernel
 annotations:
   technique_note:
-  - '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel of the
-    restricted sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange''s
-    theorem, and (d) writes an element of odd order as a square.'
+  - '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel of the restricted
+    sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange''s theorem, and (d) writes
+    an element of odd order as a square.'
   related_uses:
-  - A group of order $2k$ with $k$ odd acts on itself by an odd permutation, so (a) produces a subgroup
-    of index $2$, and (d) says which elements it contains ([[grp.permutations.order-twice-odd]]). The
-    general form of (a) for any subgroup of index $2$ is [[grp.cosets.index-two-meets-subgroup]].
+  - A group of order $2k$ with $k$ odd acts on itself by an odd permutation, so (a) produces a subgroup of index
+    $2$, and (d) says which elements it contains ([[grp.permutations.order-twice-odd]]). The general form of (a)
+    for any subgroup of index $2$ is [[grp.cosets.index-two-meets-subgroup]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B29.lean
+  declaration: Arche.Lessons.Sol.L3.B29.halfEvenAndOrders
+  scope: All of parts (a) to (d) for every subgroup of every symmetric group, including the restricted sign and
+    its kernel and quotient, the example A_4 of order 12, the claim that A_n has even order and no subgroup of index
+    2 for n at least 4, and the example in S_3.

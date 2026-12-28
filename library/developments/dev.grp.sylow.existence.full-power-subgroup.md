@@ -7,8 +7,7 @@ checks: dev.grp.sylow.existence.full-power-subgroup/checks/
 purpose: >-
   Nothing is known about a finite group except its order, p^n m with p not dividing m, and a subgroup of
   order p^n is wanted. The group translates its subsets of that size. Their stabilisers cannot be large,
-  and the number of subsets makes one of them large. That number is the same for all groups of the same
-  order, so it can be found in a cyclic group, and it then counts the subgroups too.
+  and the number of subsets makes one of them large. That number is the same for all groups of the same order, so it can be found in a cyclic group. As p is prime, it also gives the number of these subgroups modulo p.
 mathematics: dev.grp.sylow.existence.full-power-subgroup/mathematics.yaml
 raised: 2026-12-27
 mathematics-changed: yes
@@ -26,7 +25,7 @@ Someone tells you that they have a group with $72$ elements, and nothing more. W
 Which of the two do you expect in every group with $72$ elements, one of order $9$, one of order $8$, both or neither? Where would you look for such a subgroup if you know nothing about the multiplication?
 :::
 
-Not every divisor of the order is the order of a subgroup. The group $A_4$ has $12$ elements and no subgroup of order $6$. And it is not always enough to look for one element of the right order.
+Not every divisor of the order is the order of a subgroup. The group $A_4$ has $12$ elements and [no subgroup of order $6$](/atom/grp.permutations.a4-no-subgroup-of-order-6). And it is not always enough to look for one element of the right order.
 
 ::drills one-element
 
@@ -38,7 +37,7 @@ Where do subgroups come from when there is nothing to build them with? From acti
 
 So we want $G$ to act on some set. What do we have that is there in every group? The group itself, and its subsets. Let $G$ act on subsets by [translation][^translation]: $g$ moves $S$ to $gS$. Let $p$ be a prime, and write $|G| = p^n m$, where $p$ does not divide $m$. For $72$ and $p = 2$ this is $8 \cdot 9$. We call $p^n$ the *full power* of $p$ in the order. As we hope for a subgroup of order $p^n$, let us take the subsets with $p^n$ elements. If the subgroup exists, it is one of these.
 
-[^translation]: Each $s$ in $S$ goes to $gs$. As $gs = gs'$ only when $s = s'$, the size stays the same.
+[^translation]: Each $s$ in $S$ goes to $gs$. As $gs = gs'$ only when $s = s'$, the size stays the same. And this is an action, because $eS = S$ and $(gh)S = g(hS)$.
 
 Try it in $S_3$, with subsets of two elements. There are $15$ of them. Take
 
@@ -55,7 +54,7 @@ The first is a subgroup, and what keeps it in place is the subgroup itself. The 
 
 ## Not too large
 
-How large can the stabiliser of a subset be? Let $H$ be the stabiliser of $S$, and take some $s$ in $S$. Every $h$ in $H$ carries $s$ to a place inside $S$. So the whole coset $Hs$ lies in $S$, and this is true for each $s$. The set $S$ is [put together from cosets][^pieces] of $H$, and these all have $|H|$ elements.
+How large can the stabiliser of a subset be? Let $H$ be the stabiliser of $S$, and take some $s$ in $S$. Every $h$ in $H$ carries $s$ to a place inside $S$. So the whole coset $Hs$ lies in $S$, and this is true for each $s$. The set $S$ is [put together from cosets][^pieces] of $H$. These all have $|H|$ elements, because $hs = h's$ only when $h = h'$. And two of them are equal if they meet, for from $hs = h't$ it follows that $t = (h')^{-1}hs$ lies in $Hs$, and so $Ht = Hs$.
 
 [^pieces]: ![pieces]
   The set $S$, cut into cosets of its stabiliser. If the stabiliser is as large as $S$, there is one piece only.
@@ -71,7 +70,7 @@ Let $S$ be a finite subset of a group, not empty, and let $H$ be the subgroup of
 So for a subset of $p^n$ elements the stabiliser has at most $p^n$ elements. That is the size we want, and we want it to be reached.
 
 :::pause
-Translation was a choice. The group also moves its subsets by conjugation, $S \mapsto gSg^{-1}$. Would the bound hold for that action?
+Translation was a choice. The group also moves its subsets by conjugation, $S \mapsto gSg^{-1}$. Would the bound hold for that action, for every finite subset that is not empty?
 +++
 No, not if the group has more than one element. Conjugation leaves $\lbrace e \rbrace$ alone, a subset of one element, and the stabiliser is the whole group. Under translation only $e$ leaves an element where it is, and this is what makes the stabiliser small.
 :::
@@ -91,9 +90,9 @@ One can take the binomial coefficient apart and look for factors $p$. But notice
 ::live translates n=12 set=0,3,6,9
 
 :::pause
-Move the points of the set and watch the number of different translates. How few can there be when the set has four points? Which sets have so few?
+Move the points of the set and watch the number of different translates. How few can there be when the set has four of the twelve points? Which sets of four points have so few?
 +++
-Three, and only for $\lbrace 0, 3, 6, 9 \rbrace$ and its translates. The stabiliser has at most four elements, so there are at least $12/4 = 3$ translates. If there are three, the stabiliser has order $4$. Then it is the only subgroup of that order, and the set is one of its cosets. All other sets have $6$ or $12$ translates, and both numbers are even.
+Three, and only for $\lbrace 0, 3, 6, 9 \rbrace$ and its translates. The stabiliser has at most four elements, so there are at least $12/4 = 3$ translates. If there are three, the stabiliser has order $4$. Then it is the only subgroup of that order, and the set is one of its cosets. All other sets of four points have $6$ or $12$ translates, and both numbers are even.
 :::
 
 A smaller case can be [drawn completely][^fifteen]. The same happens for every $p^n m$. A set has $m$ translates if it is a coset of the one subgroup of order $p^n$. In [all other cases][^others] the order of the stabiliser is a smaller power of $p$, and the number of translates is divisible by $p$. So the $\binom{p^n m}{p^n}$ subsets make one orbit of $m$ and otherwise orbits whose sizes are multiples of $p$.
@@ -121,7 +120,7 @@ Let $G$ be a finite group of order $p^n m$, where $p$ is a prime that does not d
 
 The two bounds do different things. The size of the *subset* keeps the stabiliser from being too large. The number of *subsets* keeps one of them from being too small. Neither says anything about how $G$ multiplies.
 
-This proof was published by Helmut Wielandt in 1959. There are others. One of them places $G$ inside a group of invertible matrices, where a subgroup of the right order can be written down, and passes it on to $G$. It needs more preparation, and it shows more of what the subgroup looks like. The proof with subsets needs almost nothing, but the subgroup it gives is hard to recognise.
+This proof was published by Helmut Wielandt in 1959. There are others. [One of them](/atom/grp.sylow.existence.proof-embed-in-gl) places $G$ inside a group of invertible matrices with entries modulo $p$. For this larger group a subgroup of the full power of $p$ can be written down. One of the conjugates of this subgroup meets $G$ in a subgroup of order $p^n$. It needs more preparation, and it shows more of what the subgroup looks like. The proof with subsets needs almost nothing, but the subgroup it gives is hard to recognise.
 
 ## The same number once more
 
@@ -140,7 +139,7 @@ and since $p$ does not divide $m$, we may cancel it: $N \equiv 1 \pmod p$.
 
 This is remarkable. A cyclic group has one such subgroup, since it has exactly one for each divisor of its order. Any other group of the same order has the same number of subsets, and so its number of subgroups of order $p^n$ can differ from one [only by a multiple of $p$][^a4].
 
-[^a4]: In $A_4$ there are four subgroups of order $3$ and one of order $4$. In a cyclic group of order $12$ there is one of each.
+[^a4]: In $A_4$ there are four subgroups of order $3$, for the eight $3$-cycles come in pairs of inverses. There is one of order $4$: no element has order $4$, so it can only consist of $e$ and the three products of two disjoint swaps, and these four do form a subgroup. In a cyclic group of order $12$ there is one of each.
 
 ::drills how-many
 
@@ -177,7 +176,7 @@ Let $G$ be a finite group of order $p^n m$, where $p$ is a prime that does not d
 +++ hint
 Let $G$ translate these subsets. Why is there an orbit whose size is not divisible by $p$? Look at the stabiliser of a set in it from two sides.
 +++
-Let $\Omega$ be the set of all subsets of $G$ with $p^n$ elements. For $S$ in $\Omega$ and $g$ in $G$ the set $gS$ is in $\Omega$ too, and so $G$ acts on $\Omega$.
+Let $\Omega$ be the set of all subsets of $G$ with $p^n$ elements. For $S$ in $\Omega$ and $g$ in $G$ the set $gS$ is in $\Omega$ too. As $eS = S$ and $(gh)S = g(hS)$, this is an action of $G$ on $\Omega$.
 
 The sizes of the orbits add up to the size of $\Omega$, which $p$ does not divide. So there is an orbit whose size $p$ does not divide. Let $S$ be a member of it, and $H$ the stabiliser of $S$. Then $H$ is a subgroup.
 

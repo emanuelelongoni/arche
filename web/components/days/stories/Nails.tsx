@@ -59,8 +59,8 @@ export default function NailsStory() {
       <p>Chemists have made them as well, where nobody can bend anything by hand. In 1997 a group at New York University built the three rings from strands of DNA, and a few years later a group around Fraser Stoddart in Los Angeles let eighteen parts find each other in a flask and close to three rings in a single step.</p>
 
       <h3>Any rule you like</h3>
-      <p>The six authors went further than anybody had asked. Choose for some nails which groups of them are to bring the picture down when they are pulled together. (With all nails in the wall it hangs, and with none it falls.) Three nails, say, of which any two may go but one may not. Or two red and two blue ones, and the picture falls when both red or both blue ones are out. For every such rule there is a cord. Only one thing has to be respected, and the wall sees to that: if the picture has fallen, pulling another nail doesn’t bring it back.</p>
-      <p>For some rules, they also show, every cord is hopelessly long. Four signs are enough for the first of them. The picture above hangs quietly, on two nails that need each other, by a cord that goes there and back.</p>
+      <p>The six authors went further than anybody had asked. Choose for some nails which groups of them are to bring the picture down when they are pulled together. (With all nails in the wall it hangs, and with none it falls.) With three nails, say, the picture falls when any two are pulled, and not when only one is. Or there are two red and two blue ones, and it falls when both red or both blue ones are out. For every such rule there is a cord. Only one thing has to be respected, and the wall sees to that: if the picture has fallen, pulling another nail doesn’t bring it back.</p>
+      <p>For some rules, they also show, every cord is hopelessly long. For the two nails of the beginning four signs are enough. The picture above hangs quietly, on nails that need each other, by a cord that goes there and back.</p>
     </Story>
   );
 }

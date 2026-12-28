@@ -1,0 +1,46 @@
+id: geo.manifolds.good-cover.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Convex balls
+gist: Measure lengths on the manifold and take small balls, which are convex; convex sets meet in convex sets.
+body: |-
+  *Step 1.* We may assume that $M$ is connected and not empty. The components of $M$ are open, because each point has a connected neighbourhood. As $M$ is compact, there are finitely many, and each is compact. Good covers of the components form together one of $M$, since sets in different components do not meet.
+
+  *Step 2.* $M$ has a Riemannian metric. By [[geo.manifolds.whitney]] we can regard $M$ as a submanifold of some $\mathbb R^n$, and the inner product of $\mathbb R^n$ gives one on each tangent space.
+
+  *Step 3.* The cover. For $p\in M$ let $R_p$ be a number as in [[geo.riemannian.convex-balls]] (b) and (c), and let $r_p\le R_p$ be so small that $B(p,r_p)$ lies in one of the given sets. This is possible by [[geo.riemannian.distance]] (b). Finitely many of these balls cover $M$. They are convex by (b). A nonempty intersection of some of them is convex by (a), and it is contained in one ball $B(p,R_p)$. So it is diffeomorphic to $\mathbb R^m$ by (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: geo.manifolds.good-cover
+requires:
+- atom: geo.manifolds.whitney
+  capability: apply
+  reason: Give a compact manifold a metric.
+- atom: geo.riemannian.convex-balls
+  capability: apply
+  reason: Find convex balls and know their intersections.
+- atom: geo.riemannian.distance
+  capability: apply
+  reason: Find a small ball in an open set.
+steps:
+- id: s1
+  title: One component at a time
+  output: It is enough to treat connected manifolds.
+- id: s2
+  title: A metric
+  output: $M$ has a Riemannian metric.
+- id: s3
+  title: The cover
+  output: Finitely many small balls form a good cover.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $M$ is compact
+  used_in:
+  - s1
+  - s2
+  - s3

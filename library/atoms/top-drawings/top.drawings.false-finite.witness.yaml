@@ -1,0 +1,31 @@
+id: top.drawings.false-finite.witness
+kind: witness
+cluster: top-drawings
+status: draft
+title: A wave that dies out
+gist: The wave is so flat at one point that all its derivatives are zero there, and it still crosses the axis on the
+  way.
+body: |-
+  In the plane let one arc be the segment of all $(x,0)$ with $-1\le x\le1$, and the other the graph over $[-1,1]$ of
+  $$f(x)=e^{-1/x^2}\sin\tfrac1x\quad(x\ne0),\qquad f(0)=0.$$
+  For $x\ne0$ each derivative of $f$ is $e^{-1/x^2}$ times a polynomial in $\frac1x$, $\sin\frac1x$ and $\cos\frac1x$. So $\frac{f^{(k)}(x)}x\to0$ for $x\to0$, and by induction all derivatives at $0$ exist and are $0$. Hence $f$ is smooth, on the whole line. The two arcs meet at $(0,0)$ and at all points with $x=\frac1{\pi k}$, where $k\ne0$ is an integer. These are infinitely many points, and there are no others. So no arc lies in both. A small disc of the plane can be put into any surface with a chart, and the example with it.
+
+  *What is true*
+
+  Raise the segment to the height $c$. For each $c\ne0$ it has only finitely many points in common with the graph. Choose $\delta\in(0,1)$ with $e^{-1/\delta^2}<|c|$. For $|x|\le\delta$ we have $|f(x)|<|c|$. For $\delta\le|x|\le1$ let $u=\frac1x$. We have
+  $$f'(x)=e^{-1/x^2}\,u^2\,(2u\sin u-\cos u).$$
+  If this is $0$, then $\cos u\ne0$ and $\tan u=\frac1{2u}$. Between two neighbouring points where $\tan$ is not defined, and on one side of $0$, the left side increases and the right side decreases. So there is at most one solution. Hence $f'$ has only finitely many zeros with $\delta\le|x|\le1$. Between them $f$ is strictly monotonic and takes the value $c$ at most once.
+
+  So here every push up or down helps, however small it is. By [[top.drawings.nudge]] almost every small push helps for all pairs of smooth arcs.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+refutes: top.drawings.false-finite
+requires:
+- atom: top.drawings.nudge
+  capability: read
+  reason: Know that a small push makes the number of crossings finite.
+parts:
+- id: what-is-true
+  title: What is true

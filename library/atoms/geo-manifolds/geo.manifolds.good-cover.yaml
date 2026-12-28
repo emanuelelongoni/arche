@@ -1,0 +1,27 @@
+id: geo.manifolds.good-cover
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: A finite cover by balls that meet in balls
+gist: Every compact manifold is covered by finitely many open balls such that whatever some of them have in common is
+  again a ball.
+body: |-
+  Let $M$ be a compact manifold of dimension $m$. There are finitely many open sets $U_1,\ldots,U_r$ with the union $M$ such that every nonempty intersection
+  $$U_{i_1}\cap\cdots\cap U_{i_k}\qquad(k\ge1)$$
+  is diffeomorphic to $\mathbb R^m$. Such a cover is called *good*.
+
+  If open sets with the union $M$ are given, the $U_i$ can be chosen such that each of them lies in one of the given sets.
+
+  So a closed smooth surface is covered by finitely many open discs whose intersections are open discs or empty.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know manifolds and diffeomorphisms.
+relations:
+- relation: illuminates
+  target: geo.manifolds.de-rham
+  reason: It provides the cover on which the proof there builds.

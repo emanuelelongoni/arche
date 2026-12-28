@@ -1,0 +1,74 @@
+id: geo.riemannian.convex-balls.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: The square of the distance bends upwards
+gist: Along a short geodesic the square of the distance from a near point is a strictly convex function, so it is largest
+  at an end.
+body: |-
+  *The idea*
+
+  In Euclidean space the function $|x-q|^2$ has the second derivative $2$ along each line with speed $1$. On $M$ this holds approximately for near points. So along a shortest line the distance from $q$ is largest at one of the two ends.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The only curve of length $d(x,y)$ lies in $C$ and in $C'$.
+
+  *Step 2.* Let $p\in M$. Choose $W$ and $\varepsilon$ for $p$ as in [[geo.riemannian.exponential]] (c). For $q,x\in W$ let $v(q,x)\in T_qM$ be the vector of length less than $\varepsilon$ with $\exp_q(v(q,x))=x$. By [[geo.riemannian.geodesics]] (b) and (c) $d(q,x)=|v(q,x)|$, and up to the speed $t\mapsto\exp_q(t\,v(q,x))$ is the only curve from $q$ to $x$ of this length. So $d^2$ is a smooth function on $W\times W$.
+
+  *Step 3.* There is an $R>0$ with $B(p,4R)\subseteq W$ such that for all $q\in B(p,4R)$ and every geodesic $c$ in $B(p,4R)$ that is not constant the function $t\mapsto d(q,c(t))^2$ has a positive second derivative everywhere. For $q,x\in W$ and $u\in T_xM$ let $H(q,x,u)$ be the second derivative of $d(q,c_u(t))^2$ at $t=0$, where $c_u$ is the geodesic with $c_u'(0)=u$. This is continuous in $(q,x,u)$, and $H(q,x,\lambda u)=\lambda^2H(q,x,u)$. For $q=x=p$ we have $d(p,c_u(t))^2=t^2|u|^2$ for small $t$, so $H(p,p,u)=2|u|^2$. The vectors of length $1$ in $T_pM$ form a compact set. So $H(q,x,u)>0$ for all $q$ and $x$ near $p$ and all $u\in T_xM$ of length $1$, and then for all $u\ne0$. By [[geo.riemannian.distance]] (b) these neighbourhoods contain some $B(p,4R)$.
+
+  *Step 4.* Part (b) holds for this $R$. Let $q\in B(p,R)$ and $0<r\le R$, and let $x,y\in B(q,r)$ be different. Then $x,y\in B(p,2R)\subseteq W$. By Step 2 there is up to the speed exactly one curve $c:[0,1]\to M$ from $x$ to $y$ of length $d(x,y)<2r\le2R$, and it is a geodesic. Each of its points has a distance less than $2R$ from $x$, so it lies in $B(p,4R)$. By Step 3 $t\mapsto d(q,c(t))^2$ is convex. So it is at most the larger one of its values at the ends, and this is less than $r^2$. Hence $c$ lies in $B(q,r)$. For $x=y$ the constant curve is the only one of length $0$.
+
+  *Step 5.* Part (c) holds for this $R$. Let $C\subseteq B(p,R)$ be convex and $z\in C$. Then $C\subseteq W$. The map $\exp_z$ is a diffeomorphism from the ball of radius $\varepsilon$ in $T_zM$ onto an open set that contains $W$. Let $U$ be the set of all $v$ in this ball with $\exp_z(v)\in C$. It is open, contains $0$, and is mapped diffeomorphically onto $C$. For $v\in U$ the curve $t\mapsto\exp_z(tv)$ with $0\le t\le1$ is the shortest one from $z$ to a point of $C$. As $C$ is convex, it lies in $C$. So $tv\in U$, and $U$ is star-shaped around $0$. By [[geo.manifolds.star-shaped]] $U$ is diffeomorphic to $\mathbb R^m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: geo.riemannian.convex-balls
+requires:
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Join near points by geodesics that depend smoothly on them.
+- atom: geo.riemannian.geodesics
+  capability: apply
+  reason: Know that short geodesics are the shortest curves.
+- atom: geo.riemannian.distance
+  capability: apply
+  reason: Compare balls with open sets of the manifold.
+- atom: geo.manifolds.star-shaped
+  capability: apply
+  reason: An open star is diffeomorphic to the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Intersections
+  output: Part (a) holds.
+- id: s2
+  title: Near points
+  output: For near points there is one shortest curve, and $d^2$ is smooth.
+- id: s3
+  title: Bending upwards
+  output: Along geodesics near $p$ the function $d(q,\cdot)^2$ has a positive second derivative.
+  after:
+  - s2
+- id: s4
+  title: Balls
+  output: Part (b) holds.
+  after:
+  - s3
+- id: s5
+  title: Convex sets are balls
+  output: Part (c) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is connected
+  used_in:
+  - s2
+  - s3
+  note: It is needed only so that all distances are finite.

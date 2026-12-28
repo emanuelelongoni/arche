@@ -1,0 +1,26 @@
+id: geo.riemannian.convex-balls
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Small balls are convex
+gist: In a small ball any two points are joined by one shortest line, and it stays in the ball.
+body: |-
+  Let $M$ be a connected Riemannian manifold of dimension $m$. For $q\in M$ and $r>0$ let $B(q,r)$ be the set of all points with a distance less than $r$ from $q$. An open set $C\subseteq M$ is called *convex* if for any two points $x,y\in C$ there is, up to the speed, exactly one curve in $M$ from $x$ to $y$ of the length $d(x,y)$, and if this curve lies in $C$.
+
+  (a) If $C$ and $C'$ are convex, so is $C\cap C'$.
+
+  (b) Each $p\in M$ has a number $R>0$ such that all balls $B(q,r)$ with $q\in B(p,R)$ and $0<r\le R$ are convex.
+
+  (c) The number $R$ in (b) can be chosen such that every nonempty convex set $C\subseteq B(p,R)$ is diffeomorphic to $\mathbb R^m$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.metric
+  capability: read
+  reason: Know the length of curves and the distance.
+relations:
+- relation: contrasts-with
+  target: geo.riemannian.hopf-rinow
+  reason: There one gets shortest curves between points at any distance, but there can be several.

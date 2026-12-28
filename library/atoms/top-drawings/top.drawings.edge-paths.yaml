@@ -1,0 +1,42 @@
+id: top.drawings.edge-paths
+kind: statement
+cluster: top-drawings
+status: draft
+title: Loops up to pulling are edge paths up to two kinds of steps
+gist: In a surface or complex cut into pieces every path can be pulled onto the lines, and pulling becomes a game with
+  finitely many moves.
+body: |-
+  Let $\Gamma$ be a connected graph with finitely many vertices and edges, and let the space $X$ arise from $\Gamma$ by gluing discs $D_1,\ldots,D_r$, each along its border by a closed edge path $w_j$ with at least one edge. An *edge path* is a finite sequence of edges, each run through in one of its two directions, in which each edge begins where the one before it ends. The constant path at a vertex counts as an edge path without edges. The path $\bar u$ is $u$ in the opposite direction.
+
+  We allow two kinds of *steps* that change an edge path with fixed ends:
+
+  - (A) put in or leave out an edge followed at once by the same edge in the opposite direction;
+  - (B) replace a piece $u$ by $u'$, if $u\bar u'$ is a closed path that runs once around the border of one of the discs, in either direction and from any vertex on it. One of $u$ and $u'$ may be constant.
+
+  (a) Every path in $X$ between two vertices is homotopic, with fixed ends, to an edge path.
+
+  (b) Two edge paths with the same ends are homotopic in $X$ with fixed ends if and only if finitely many steps lead from one to the other.
+
+  (c) The same holds for the space of a connected finite simplicial complex of any dimension, with the graph of its vertices and edges and with the triangles as discs. So in step (B) one goes along two sides of a triangle instead of the third one, or the other way round.
+
+  *Example*
+
+  A net on a connected closed smooth surface is of this kind, with its faces as the discs. So on a surface with a net the classes of loops can be written down with finitely many letters and finitely many rules.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.fibrations.groups
+  capability: read
+  reason: Know the fundamental group.
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know simplicial complexes.
+relations:
+- relation: generalises
+  target: top.surfaces.classification
+  reason: There all corners are glued to one point and there is one disc.
+parts:
+- id: example
+  title: Example

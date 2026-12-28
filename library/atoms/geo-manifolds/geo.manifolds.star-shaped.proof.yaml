@@ -1,0 +1,64 @@
+id: geo.manifolds.star-shaped.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Stretch each ray to infinity
+gist: Along each ray one stretches by an integral that becomes infinite exactly at the border of the set.
+body: |-
+  We may assume $z=0$ and $m\ge1$.
+
+  *Step 1.* There is a smooth function $\varphi:\mathbb R^m\to[0,\infty)$ that is positive exactly on $U$. The set $U$ is the union of countably many open balls $B_1,B_2,\ldots$. For each $i$ there is a smooth function $b_i\ge0$ that is positive exactly on $B_i$, namely $e^{-1/(r^2-|x-c|^2)}$ inside the ball with the centre $c$ and the radius $r$, and $0$ outside. It is $0$ outside a compact set, so its partial derivatives are bounded. Choose $\lambda_i>0$ such that all partial derivatives of $\lambda_ib_i$ of the orders $0,\ldots,i$ have absolute values of at most $2^{-i}$. Then $\varphi=\sum_i\lambda_ib_i$ and all series of derivatives converge uniformly. So $\varphi$ is smooth.
+
+  *Step 2.* For $x\in U$ let
+  $$\lambda(x)=\int_0^1\frac{dt}{\varphi(tx)},\qquad\varrho(x)=1+|x|^2\lambda(x)^2,\qquad F(x)=\varrho(x)\,x.$$
+  This is a smooth map $F:U\to\mathbb R^m$, since $tx\in U$ for $0\le t\le1$, and $\varphi$ is positive and smooth near this segment.
+
+  *Step 3.* $F$ is bijective. Let $\theta$ be a unit vector and let $R\in(0,\infty]$ be the largest number such that $s\theta\in U$ for $0\le s<R$. As $U$ is star-shaped, these are all points of $U$ on the ray. For $0\le s<R$
+  $$F(s\theta)=\Bigl(1+\Bigl(\int_0^s\frac{d\sigma}{\varphi(\sigma\theta)}\Bigr)^2\Bigr)s\,\theta.$$
+  The factor in front of $\theta$ increases strictly and continuously from $0$. We show that it is not bounded. This is clear for $R=\infty$. For $R<\infty$ the point $R\theta$ does not lie in $U$, so $\varphi(R\theta)=0$. As $\varphi$ is differentiable with bounded derivatives near this point, $\varphi(\sigma\theta)\le C(R-\sigma)$ for some $C>0$ and all $\sigma$ near $R$. So the integral tends to $\infty$ for $s\to R$. Hence $F$ maps $U\cap\{s\theta:s\ge0\}$ bijectively onto the whole ray.
+
+  *Step 4.* The derivative of $F$ is injective at every point. We have $DF(x)h=\varrho(x)h+(D\varrho(x)h)\,x$. For $x=0$ this is $h$. Let $x\ne0$ and $DF(x)h=0$. As $\varrho(x)\ge1$, $h=\mu x$ for some $\mu\in\mathbb R$. So $\mu\,(\varrho(x)+D\varrho(x)x)\,x=0$. By Step 3 $\varrho$ does not decrease along the ray, so $D\varrho(x)x\ge0$. Hence $\mu=0$ and $h=0$.
+
+  *Step 5.* The statement holds. By the inverse function theorem [[geo.manifolds.local-form]] (c) the inverse of $F$ is smooth near each point. So $F$ is a diffeomorphism from $U$ onto $\mathbb R^m$. A convex set is star-shaped around each of its points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: geo.manifolds.star-shaped
+requires:
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: A smooth map with bijective derivative has a smooth inverse near each point.
+steps:
+- id: s1
+  title: A function that vanishes outside
+  output: There is a smooth function $\varphi\ge0$ that is positive exactly on $U$.
+- id: s2
+  title: The stretching
+  output: The map $F$ is smooth on $U$.
+  after:
+  - s1
+- id: s3
+  title: Each ray is stretched to infinity
+  output: $F$ is a bijection onto $\mathbb R^m$.
+  after:
+  - s2
+- id: s4
+  title: The derivative
+  output: The derivative of $F$ is injective everywhere.
+  after:
+  - s3
+- id: s5
+  title: The inverse is smooth
+  output: $F$ is a diffeomorphism.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $U$ is open
+  used_in:
+  - s1
+- hypothesis: $U$ is star-shaped around $z$
+  used_in:
+  - s2
+  - s3

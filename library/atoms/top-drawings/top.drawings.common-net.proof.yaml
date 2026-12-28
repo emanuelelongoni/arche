@@ -1,0 +1,36 @@
+id: top.drawings.common-net.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Push first, then draw
+gist: After a push the lines of both nets cross finitely often, and then one net can be drawn that contains them all.
+body: |-
+  *Step 1.* There is a diffeomorphism $h$ as in the statement for which the lines of $N$ and $h(N')$ have only finitely many common points. By [[top.drawings.nudge]] (b) this holds for $h=h_s$ and almost all $s$ in a ball around $0$. So there is such an $s$ with $|s|<\varepsilon$ for the $\varepsilon$ that belongs to $O$.
+
+  *Step 2.* There is a net $N''$ as in the statement. Take as given points all corners of $N$ and of $h(N')$, and as given arcs all their edges. Two edges of the same net have at most their ends in common, and an edge of $N$ and one of $h(N')$ have finitely many common points by Step 1. So [[top.drawings.strips]] (a) gives a net with strips in which each given point is a corner and each given arc is a union of edges. This is the definition of a refinement of both. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.common-net
+requires:
+- atom: top.drawings.nudge
+  capability: apply
+  reason: Push one net until the lines cross finitely often.
+- atom: top.drawings.strips
+  capability: apply
+  reason: Draw a net that contains given lines.
+steps:
+- id: s1
+  title: The push
+  output: For a small push $h$ the lines of $N$ and $h(N')$ have finitely many common points.
+- id: s2
+  title: The net
+  output: There is a net that contains all these lines.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M$ is closed and smooth
+  used_in:
+  - s1
+  - s2

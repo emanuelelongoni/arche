@@ -60,7 +60,7 @@ export default function OwnChoice() {
         <Grip svg={svg} x={X(2)} y={Y(even)} now={even} min={-0.95} max={0.95} says={dec(even)} kind="a" label="The second point" move={(_, py) => to({ even: (MID - py) / S })} nudge={(d) => to({ even: even + d / 20 })} />
         <Grip svg={svg} x={W - 24} y={Y(e)} now={e} min={0.05} max={1} says={`${dec(e)} on both sides`} kind="b" label="The edge of W" move={(_, py) => to({ e: (MID - py) / S })} nudge={(d) => to({ e: e + d / 20 })} />
       </svg>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "10.5em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "12.5em" } as React.CSSProperties}>
         <p className="big">{from === null ? "Again and again a point lies outside W." : from === 1 ? "All your points lie in W." : `From the place ${from} on all your points lie in W.`}</p>
         <p>
           {common ? (

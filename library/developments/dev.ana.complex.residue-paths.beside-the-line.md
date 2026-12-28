@@ -52,7 +52,7 @@ $\frac1{4a^3} = \frac a{4a^4} = -\frac a4$. These are the numbers of the beginni
 We have proved the residue theorem only for the edge of a disc. A half disc needs a word more. As for the disc, take the negative powers at the poles away. What is left has an antiderivative on the whole of a set $U$ like a half plane, so every closed path costs nothing. The powers $\frac1{(z - a)^m}$ with $m \ge 2$ cost nothing either. Only $\frac c{z - a}$ is left, and the price is $2\pi i\,c$ times the number of times that the path goes round $a$.
 
 :::atom ana.complex.residue-paths | The residue theorem for closed paths
-Let $U$ be an open set in the plane with a point $c$ such that for every $z$ in $U$ the segment from $c$ to $z$ lies in $U$. Let $f$ be holomorphic on $U$ but for finitely many points $a_1, \dots, a_n$, with at most a pole at each of them. Let $\gamma$ be a [closed path][^closed] in $U$ that meets none of these points. Then
+Let $U$ be an open set in the plane with a point $c$ such that for every $z$ in $U$ the segment from $c$ to $z$ lies in $U$. Let $f$ be holomorphic on $U$ but for finitely many different points $a_1, \dots, a_n$ of $U$, with at most a pole at each of them. Let $\gamma$ be a [closed path][^closed] in $U$ that meets none of these points. Then
 
 $$\int_\gamma f(z)\,dz = 2\pi i\sum_{j = 1}^nn(\gamma, a_j)\operatorname{Res}_{a_j}f .$$
 
@@ -146,7 +146,7 @@ What is the residue of $\pi\cot\pi z$ at the whole number $n$? What is the resid
 The slope of $\sin\pi z$ at $n$ is $\pi\cos\pi n$, so the residue is $\frac{\pi\cos\pi n}{\pi\cos\pi n} = 1$. With the factor $f$ it is $f(n)$.
 :::
 
-So a sum $\sum f(n)$ over all whole numbers is a sum of residues. Take [a very large circle][^circle]. Let $f$ have only finitely many poles, none of them at a whole number, and let the integrals of $f(z)\pi\cot\pi z$ over the circles $|z| = N + \frac12$ tend to $0$. Then the sum of the $f(n)$ from $-N$ to $N$ tends to minus the sum of the few other residues of $f(z)\pi\cot\pi z$, those at the poles of $f$. If the series converges absolutely, this is its sum.
+So a sum $\sum f(n)$ over all whole numbers is a sum of residues. Take [a very large circle][^circle]. Let $f$ be holomorphic on the plane except for finitely many poles, none of them at a whole number, and let the integrals of $f(z)\pi\cot\pi z$ over the circles $|z| = N + \frac12$ tend to $0$. Then the sum of the $f(n)$ from $-N$ to $N$ tends to minus the sum of the few other residues of $f(z)\pi\cot\pi z$, those at the poles of $f$. If the series converges absolutely, this is its sum.
 
 [^circle]: ![circle]
   The poles of $\frac{\pi\cot\pi z}{1 + z^2}$: the whole numbers, and $\pm i$ (open points). The circle passes between two whole numbers.

@@ -181,7 +181,10 @@ private lemma tailBound (n : ℕ) {w : ℤ → ℂ} {a b : ℂ} {u : ℤ → ℝ
     (h : ∀ i, ‖w i‖ ≤ u i ∧ ‖v i‖ ≤ u i) :
     ‖a-b‖ ≤ 2 * ∑' i : ℤ, if (n : ℤ) < |i| then u i else 0 := by
   have ht : Summable (fun i => if (n:ℤ) < |i| then u i else 0) :=
-    by simpa [Set.indicator] using hs.indicator {i | (n:ℤ) < |i|}
+    by
+      convert hs.indicator {i | (n:ℤ) < |i|} using 1
+      funext i
+      simp [Set.indicator]
   apply (ha.sub hb).norm_le_of_bounded (ht.hasSum.mul_left 2)
   intro i
   split

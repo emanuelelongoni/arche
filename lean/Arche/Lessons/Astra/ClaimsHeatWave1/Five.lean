@@ -71,7 +71,7 @@ theorem certificate (m : E → ℝ) (hm : ∀ y : E, 0 < y.1 → ContDiffAt ℝ 
     rw [product ((diff (hm y hy) R).differentiableAt (by simp))
       ((hm y hy).differentiableAt (by simp))]
     simp [R]
-    <;> ring
+    ring
   have mixed : D T (D R m) =ᶠ[𝓝 x] D R (D T m) := by
     filter_upwards [nb] with y hy
     exact swap ((hm y hy).of_le (by norm_num)) T R

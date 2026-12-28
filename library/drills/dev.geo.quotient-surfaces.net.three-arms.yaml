@@ -34,8 +34,10 @@ piles:
       exactly if $a + b$ is even. In the quotient the two signs cancel. So the direction $\frac yx$ is a function on the
       glued surface wherever $x \ne 0$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Signs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Signs.same
+      scope: "All five choices over complex coordinates, with the ratio restricted to nonzero x and explicit counterexamples for the two failures."
   - id: dev.geo.quotient-surfaces.net.three-arms/two-free-numbers
     marks: {purpose: free-coordinates, capability: apply, about: [geo.quotient-surfaces.three-chains], needs: [], world: C2,
       load: 2, belief: 'Because $x$ is known only up to its sign, the pair $(x, y)$ is not determined.'}
@@ -46,8 +48,10 @@ piles:
     explanation: There are two numbers $x$ with $x^2 = w$, and they differ by the sign. Each of them determines $y = tx$.
       If $x$ changes its sign, $y$ does too. So the two points are opposite to each other, and they form one pair.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Signs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Signs.free
+      scope: "For all complex w nonzero and t, the solutions are exactly two distinct opposite points, with the denominator explicitly nonzero."
 - name: chains
   title: Into the corner
   show: 2
@@ -74,8 +78,10 @@ piles:
     explanation: There is one line for each $k$ from $1$ to $5$, and each line crosses the next, which makes $4$ crossings.
       On the curve $s = 2t^2$ we have $s^2 = 4t^4$, so the quotient is $4$ all the way.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Corner.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Corner.six
+      scope: "Counts the line indices and consecutive crossings from the cited chain theorem for n = 6 and proves both the constant value off zero and the punctured complex limit along the given curve."
   - id: dev.geo.quotient-surfaces.net.three-arms/not-inverse
     marks: {purpose: why-inverse-numbers, capability: explain, about: [geo.quotient-surfaces.chain, geo.quotient-surfaces.false-factor-two.witness],
       needs: [], world: C3, load: 2, belief: Every cyclic corner of order three is repaired by the same two quotients.}
@@ -93,8 +99,10 @@ piles:
       three glued points, unless $s = 0$. It would be a good quotient if $t$ were multiplied by $\eta^{-1}$. Here the direction
       $\frac ts$ itself has one value on glued points, and one line is enough to repair the corner.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Corner.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Corner.notInverse
+      scope: "For the stated complex cube root proves invariance of all four cubics, their vanishing at zero and the invariance of t/s. Gives the multiplier for s/t² and refutes the fourth line at (1,1)."
 - name: arms
   title: Which net?
   show: 2
@@ -122,8 +130,10 @@ piles:
     explanation: A pole with the number $n$ leaves a corner that is repaired by $n - 1$ lines. So the chains have $1$, $2$
       and $2$ lines. With the middle line there are $1 + 1 + 2 + 2 = 6$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Net.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Net.tetrahedron_lines
+      scope: "Counts arms of lengths 1, 2 and 2 and six lines including the middle using the indexing of the three-chains atom for pole numbers 2, 3, 3."
   - id: dev.geo.quotient-surfaces.net.three-arms/left-alone
     marks: {purpose: what-is-left-alone, capability: recognise, about: [geo.quotient-surfaces.three-chains], needs: [],
       world: cube, load: 2, belief: A rotation leaves every vector alone whose direction it keeps.}
@@ -147,8 +157,10 @@ piles:
       is $1$, so the other one is the same, and $M = \pm e$. That is the identity as a rotation. For $v = 0$ only the direction
       has to stay, and that happens exactly at the poles.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Fixed.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Fixed.left_alone
+      scope: "For any subgroup of SU(2) with the given 26 poles, precisely the 26 zero-vector pairs over those poles are fixed by a rotation other than identity. Uses images of the unordered pair and line and proves rigidity by adjugates."
   - id: dev.geo.quotient-surfaces.net.three-arms/pentagon-fork
     marks: {purpose: from-numbers-to-net, capability: recognise, about: [geo.quotient-surfaces.three-chains], needs: [],
       world: pentagon, load: 1, belief: Only the three solids give a net with a fork.}
@@ -162,8 +174,10 @@ piles:
       middle line is crossed by the first line of each. Without a fork the net would belong to turns about one axis, and
       then there are only two poles.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Net.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Net.pentagon_fork
+      scope: "Using the three-chains incidence rule for pole numbers 2, 2, 5, counts the arms and exhibits three distinct lines crossing the middle."
 - name: kinds
   title: Matrices and lines
   show: 1
@@ -191,8 +205,10 @@ piles:
       arms. The matrices $-e$ and $e$ give one class each. That makes $9$. The class of $g$ has one matrix for each of the
       $12$ corners. Its inverse is conjugate to it: $g^{-1}$ is the matrix that belongs in this way to the opposite corner.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Classes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Classes.certificate
+      scope: "For a group of order 120 using the pole exhaustion and orbit conjugacy rules of the poles atom, proves nine conjugacy classes and twelve distinct elements in the vertex class. Conjugacy to the inverse follows given the opposite vertex identity."
 - name: orders
   title: In equal steps
   show: 2
@@ -223,8 +239,10 @@ piles:
     explanation: In the middle the order is half the degree, $6$. From the multiplicity $1$ of the zero there are five equal
       steps up to $6$, so each step is $1$. The value $1$ itself stands on no line. The first line has the order $2$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Orders.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Orders.steps
+      scope: "Applies the homogeneous order formula of three-chains (c) with degree 12, multiplicity 1 and pole number 5. Evaluates all four arm orders from the free end and the middle order."
   - id: dev.geo.quotient-surfaces.net.three-arms/missing-at-the-end
     marks: {purpose: what-is-missing, capability: apply, about: [geo.quotient-surfaces.balance], needs: [], world: any,
       load: 1, belief: Twice the order is always the sum of the neighbours.}
@@ -242,5 +260,7 @@ piles:
       the points in which the curve meets it. Here $2 \cdot 3 = 4 + 2$. For the cube this happens with the square of the
       form of degree $6$ that is zero at the middles of the faces.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms2/Orders.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms2.Orders.missing
+      scope: "For any line system satisfying the balance atom, a single neighbor of order four on an end line of order three forces total contact multiplicity two."

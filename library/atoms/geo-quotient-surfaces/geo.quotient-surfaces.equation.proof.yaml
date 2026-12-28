@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-quotient-surfaces
 status: draft
 title: Invariants that see points and directions
-gist: Averaging over the group makes an invariant with any prescribed derivative at a point, so three generators see
-  every direction.
+gist: Averaging over the group makes an invariant with any prescribed derivative at a point, so three generators
+  see every direction.
 body: |-
   *The argument*
 
@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* Part (a) holds. The map $\Phi$ is continuous. By Step 1 the forms $A,B,C$ have no common zero except $0$. So on the unit sphere $\max(|A|,|B|,|C|)$ has a smallest value $\mu>0$. The three degrees are positive, so for $|v|\ge1$ this maximum is at least $\mu|v|$. So preimages of bounded sets are bounded. A continuous bijection with this property between closed sets, or between a closed set and the space of the orbits, is a homeomorphism, because its restriction to each compact set is one.
 
-  *Step 3.* Part (b) holds. For $AB-C^m$ the derivatives are $b$, $a$ and $-mc^{m-1}$, with $m\ge2$. They are all $0$ only at $0$. In the other rows the derivative $2a$ gives $a=0$. For $(2,2,n)$ the others are $2bc$ and $b^2+(n+1)c^n$. If $c=0$, then $b=0$, and if $b=0$, then $c=0$. For $(2,3,3)$ and $(2,3,5)$ they are $3b^2$ and a multiple of a power of $c$. For $(2,3,4)$ they are $3b^2+c^3$ and $3bc^2$. If $b=0$ or $c=0$, both are $0$. So they are all $0$ only at $0$, and there they are. By the implicit function theorem [[ana.contract.implicit-function]] near every other point of $S$ one coordinate is a continuously differentiable function of the other two. Its derivative is given by the formula in that theorem, and it is complex linear. So the function is holomorphic.
+  *Step 3.* Part (b) holds. For $AB-C^m$ the derivatives are $b$, $a$ and $-mc^{m-1}$, with $m\ge2$. They are all $0$ only at $0$. In the other rows the derivative $2a$ gives $a=0$. For $(2,2,n)$ the others are $2bc$ and $b^2+(n+1)c^n$. If $c=0$, then $b=0$, and if $b=0$, then $c=0$. For $(2,3,3)$ and $(2,3,5)$ they are $3b^2$ and a multiple of a power of $c$. For $(2,3,4)$ they are $3b^2+c^3$ and $3bc^2$. If the second is $0$, then $b=0$ or $c=0$, and then the first is $0$ only if both $b$ and $c$ are. So they are all $0$ only at $0$, and there they are. By the implicit function theorem [[ana.contract.implicit-function]] near every other point of $S$ one coordinate is a continuously differentiable function of the other two. Its derivative is given by the formula in that theorem, and it is complex linear. So the function is holomorphic.
 
   *Step 4.* For $v\ne0$ the derivatives of $A,B,C$ at $v$ span the space of all linear maps $\mathbb C^2\to\mathbb C$. Let $\ell$ be such a map. The points $gv$ with $g\in G$ are different from each other. So there is a polynomial $h$ with $h(v)=0$ and derivative $\ell$ at $v$, that is $0$ at each $gv$ with $g\ne e$ and has the derivative $0$ there. For instance, let $u$ be the product of the squares $\ell_g^2$, where $\ell_g$ is a polynomial of degree $1$ with $\ell_g(gv)=0$ and $\ell_g(v)=1$ for $g\ne e$, and let $h(w)=u(w)\,\ell(w-v)$. The sum $H=\sum_{g\in G}gh$ is invariant. As $(gh)(w)=h(g^{-1}w)$, the derivative of $gh$ at $v$ is $0$ for $g\ne e$. So $H$ has the derivative $\ell$ at $v$. As $H$ is a polynomial in $A,B,C$, the chain rule shows that $\ell$ is a combination of the derivatives of $A,B,C$.
 
@@ -58,7 +58,8 @@ steps:
   output: Part (b) holds.
 - id: s4
   title: Directions
-  output: For $v\ne0$ the derivatives of $A,B,C$ at $v$ span the space of all linear maps $\mathbb C^2\to\mathbb C$.
+  output: For $v\ne0$ the derivatives of $A,B,C$ at $v$ span the space of all linear maps $\mathbb C^2\to\mathbb
+    C$.
 - id: s5
   title: Holomorphic both ways
   output: Part (c) holds.
@@ -83,3 +84,9 @@ techniques:
   citation: Step 4
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids1/Equation.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Equation.certificate
+  scope: From the free action off zero and invariant presentation with one of the listed equations, identifies fibres
+    with orbits, proves a homeomorphism by integrality and properness, isolates the singularity, and constructs
+    holomorphic charts and inverse lifts by derivative interpolation and local inversion.

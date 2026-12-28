@@ -5,22 +5,28 @@
     There is a bijection from the unit sphere in R^3 to the set of complex lines through 0 in C^2 that carries the rotation belonging to a matrix M in SU(2) to the map l -> Ml. It sends
     the unit vector u to the line on which the matrix cos(a) + sin(a) u (u as a pure quaternion, 0 < a < pi) has the eigenvalue e^(ia), and this line does not depend on a.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms1/Lines.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms1.Lines.certificate
+    scope: "Full bijection from unit real three-vectors to complex one-dimensional subspaces of complex pairs. Equivariance uses the quaternion rotation map, and membership is exactly the required eigenvector equation for every angle strictly between zero and pi."
 - id: m2
   place: 'First the directions, then the cube, "outside the sphere no rotation leaves a point alone"'
   claim: 'If M in SU(2) and v in C^2 is not 0 and Mv = v or Mv = -v, then M = e or M = -e.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms1/Fixed.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms1.Fixed.certificate
+    scope: "For every special unitary matrix on complex pairs and every nonzero vector, either stated eigenvector equation forces the matrix to be one of the two indicated scalars."
 - id: m3
   place: 'What a function does on the lines, the balance in the middle'
   claim: >-
     Let n_1, n_2, n_3 >= 2 and N >= 1 be whole numbers with 1/n_1 + 1/n_2 + 1/n_3 = 1 + 2/N, and let d = sum over j of e_j N/n_j with real numbers e_j. Then the sum over j of
     d/2 - (d - 2 e_j)/(2 n_j) is d.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms1/Middle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms1.Middle.certificate
+    scope: "Exact three-arm identity for all real multiplicities, deduced from a general balance identity for k arms."
 - id: m4
   place: 'The tool "net" with show=orders, where the curve meets the lines'
   claim: >-
@@ -29,21 +35,27 @@
     contact is m_j there. That is, with d the degree of F, v(j,m) = m_j + m (d - 2 m_j)/(2 n_j) and v(middle) = d/2, one has 2 v(j,1) - v(j,2) = m_j (where v(j,n_j) is v(middle)), and twice v is the
     sum of the neighbours on every other line.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms1/Contacts.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms1.Contacts.certificate
+    scope: "The stated numerical formulation for any number of arms, including two. Given the pole count and degree identities, proves every end defect and its positivity criterion, interior balance and central balance. Uses the supplied order formula and interprets contact by balance, without constructing the geometric resolution or proving its intersection theorem."
 - id: m5
   place: 'The tool "net" with show=orders, the flat polygon'
   claim: >-
     For the group of 4n matrices with the orbits of poles (2, 2, n), n >= 2, no product F_1^(a) F_2^(b) F_3^(c) that does not change under G meets the lines in exactly one contact at a line of order 2, or
     in two contacts at lines of order 1.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms1/Polygon.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms1.Polygon.certificate
+    scope: "Both patterns are excluded for every n at least two using the character identities of the orbit forms at the third generator and the degree and contact formulas. The geometric inputs and the character formulas themselves are not reproved."
 - id: m6
   place: "McKay's net, \"No two of them agree\""
   claim: >-
     The pairs (number of knots, sum of the squares of the smallest whole balanced weights) are (l + 1, l + 1) for the ring with l + 1 >= 2 knots, (l + 1, 4l - 8) for the cross and the long forks with
     l + 1 >= 5 knots, (7, 24), (8, 48) and (9, 120) for the nets with the arms 3, 3, 3 and 2, 4, 4 and 2, 3, 6. They are all different.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoQuotientSurfacesNetThreeArms1/Nets.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoQuotientSurfacesNetThreeArms1.Nets.certificate
+    scope: "All rings from two vertices, cross and long forks from five, and the three exceptional stars. Proves the balanced weights are pointwise least positive integral weights and all listed pairs are distinct."

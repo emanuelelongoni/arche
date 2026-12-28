@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-quotient-surfaces
 status: draft
 title: Blow up first, then divide
-gist: If the origin is replaced by its sphere of directions before one divides by the group, only cyclic corners are
-  left, one for each orbit of poles.
+gist: If the origin is replaced by its sphere of directions before one divides by the group, only cyclic corners
+  are left, one for each orbit of poles.
 body: |-
   *The idea*
 
@@ -61,8 +61,8 @@ steps:
   output: $L$ is a complex surface, and outside the line $E$ it is $\mathbb C^2/\{e,-e\}$ without $0$.
 - id: s2
   title: The fixed points
-  output: The group $\Gamma=G/\{e,-e\}$ acts on $L$, and only the points $(0,p)$, where $p$ is a pole, are fixed by an
-    element different from the identity.
+  output: The group $\Gamma=G/\{e,-e\}$ acts on $L$, and only the points $(0,p)$, where $p$ is a pole, are fixed
+    by an element different from the identity.
   after:
   - s1
 - id: s3
@@ -122,3 +122,10 @@ techniques:
   citation: 'Step 3: coordinates in which the rotation about the pole is diagonal'
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids1/Solid.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Solid.certificate
+  scope: Constructs the finite orbit quotient and proper resolution in explicit complex charts, with inverse germs
+    off zero, the middle projective line in both coordinates, all arms and crossings, and diagram counts. Orders
+    use finite supports in the chosen pole frames with sign and generator invariance as inputs. Uses disjoint open
+    neighbourhoods instead of angular discs.

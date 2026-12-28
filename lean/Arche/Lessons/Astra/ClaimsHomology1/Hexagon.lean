@@ -41,15 +41,14 @@ private lemma chord (i j : V) :
   have d := dist_nonneg (x := point i) (y := point j)
   have := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
   have := Real.sqrt_nonneg 3
-  split_ifs at geom ⊢ <;> norm_num at geom <;> nlinarith
+  split_ifs at geom ⊢ <;> push_cast at geom <;> nlinarith
 
 private lemma first (t : ℝ) (h : 1 ≤ t) (u : t < Real.sqrt 3) (i j : V) :
     Edge t i j ↔ Side i j := by
-  have no : ∀ a : V, ¬ Side a a := by decide
   have b : t < 2 := u.trans (by nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)])
   rw [Edge, chord]
   by_cases e : i = j
-  · subst j; simp [no]
+  · subst j; simp
   split_ifs <;> simp_all [not_le.mpr u, not_le.mpr b]
 
 /-- An octahedron has three pairs of opposite vertices. Its faces choose
@@ -61,8 +60,8 @@ def Octahedron (t : ℝ) :=
     (label j).1 ≠ (label k).1 ∧ (label k).1 ≠ (label i).1)
 
 private lemma second (t : ℝ) (h : Real.sqrt 3 ≤ t) (u : t < 2) : Octahedron t := by
-  have one : 1 ≤ t := le_trans (by nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3),
-    Real.sqrt_nonneg 3]) h
+  have one : 1 ≤ t := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3), Real.sqrt_nonneg 3]
   have edges (i j : V) : Edge t i j ↔ (label i).1 ≠ (label j).1 := by
     have sep : ∀ a b, Side a b → (label a).1 ≠ (label b).1 := by decide
     rw [Edge, chord]
@@ -72,8 +71,78 @@ private lemma second (t : ℝ) (h : Real.sqrt 3 ≤ t) (u : t < 2) : Octahedron 
     · simp [e, s, one, sep i j s]
     split_ifs <;> simp_all [not_le.mpr u]
   refine ⟨⟨?_, ?_⟩, edges, fun i j k => by simp only [Triangle, edges]⟩
-  · exact (show ∀ i j, label i = label j → i = j by decide) _ _
+  · intro i j; exact (show ∀ i j, label i = label j → i = j by decide) i j
   · unfold Function.Surjective; decide
+
+abbrev Chain := V → V → ZMod 2
+
+def Round (t : ℝ) (r : Chain) :=
+  (∀ i j, r i j = r j i) ∧ (∀ i j, ¬ Edge t i j → r i j = 0) ∧
+  ∀ i, ∑ j, r i j = 0
+
+def ringChain : Chain := fun i j => if Side i j then 1 else 0
+
+private lemma ends (r : Chain) (hr : ∀ i j, ¬ Side i j → r i j = 0) (i : V) :
+    ∑ j, r i j = r i (i-1) + r i (i+1) := by
+  have ne : ∀ a : V, a-1 ≠ a+1 := by decide
+  have pair : ∀ a b : V, Side a b → b ∈ ({a-1, a+1} : Finset V) := by decide
+  calc
+    _ = ∑ j ∈ ({i-1, i+1} : Finset V), r i j := by
+      exact (Finset.sum_subset (Finset.subset_univ _) fun j _ h => hr i j (mt (pair i j) h)).symm
+    _ = _ := by simp [ne i]
+
+private lemma only (t : ℝ) (h : 1 ≤ t) (u : t < Real.sqrt 3) (r : Chain) :
+    Round t r ↔ r = 0 ∨ r = ringChain := by
+  have same := first t h u
+  unfold Round
+  simp only [same]
+  constructor
+  · rintro ⟨sym, supp, cycle⟩
+    let a (i : V) := r i (i+1)
+    have step (i : V) : a i = a (i+1) := by
+      have hh := cycle (i+1)
+      rw [ends r supp, add_sub_cancel_right, sym (i+1) i] at hh
+      exact (show ∀ x y : ZMod 2, x+y = 0 → x = y by decide) _ _ hh
+    have const (i : V) : a i = a 0 := by
+      have h1 : a 0 = a 1 := step 0
+      have h2 : a 1 = a 2 := step 1
+      have h3 : a 2 = a 3 := step 2
+      have h4 : a 3 = a 4 := step 3
+      have h5 : a 4 = a 5 := step 4
+      fin_cases i <;> simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one] <;> grind
+    have onSide (i j : V) (hs : Side i j) : r i j = a 0 := by
+      rcases hs with rfl | rfl
+      · exact const i
+      · rw [sym]; exact const j
+    rcases (show ∀ x : ZMod 2, x = 0 ∨ x = 1 by decide) (a 0) with hz | ho
+    · left; funext i j
+      by_cases hs : Side i j
+      · exact (onSide i j hs).trans hz
+      · exact supp i j hs
+    · right; funext i j
+      unfold ringChain
+      split
+      · exact (onSide i j (by assumption)).trans ho
+      · exact supp i j (by assumption)
+  · rintro (rfl | rfl)
+    · simp
+    have supp : ∀ i j, ¬ Side i j → ringChain i j = 0 := by decide
+    refine ⟨by decide, supp, fun i => ?_⟩
+    rw [ends _ supp]
+    exact (show ∀ a : V, ringChain a (a-1) + ringChain a (a+1) = 0 by decide) i
+
+/-- With no triangles, there are no nonzero rims. Exactly two rounds
+therefore mean exactly two homology classes, or one hole. -/
+theorem certificate :
+    (∀ t : ℝ, 1 ≤ t → t < Real.sqrt 3 →
+      (∀ i j, Edge t i j ↔ Side i j) ∧ (∀ i j k, ¬ Triangle t i j k) ∧
+      ringChain ≠ 0 ∧ (∀ r, Round t r ↔ r = 0 ∨ r = ringChain)) ∧
+    (∀ t : ℝ, Real.sqrt 3 ≤ t → t < 2 → Octahedron t) := by
+  refine ⟨fun t h u => ⟨first t h u, ?_, ?_, only t h u⟩, second⟩
+  · simp only [Triangle, first t h u]
+    decide
+  · intro hz
+    exact (by decide : ringChain 0 1 ≠ 0) (congrFun (congrFun hz 0) 1)
 
 end
 

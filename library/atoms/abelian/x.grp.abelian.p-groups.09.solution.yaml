@@ -2,10 +2,10 @@ id: x.grp.abelian.p-groups.09.solution
 kind: solution
 cluster: abelian
 status: draft
-body: '**Missing step: $\mu$ is onto.** The image of $\mu$ is a subgroup of $A$, being the image of a
-  homomorphism. It contains $u = \mu(u, e)$ and $v = \mu(e, v)$, so it contains $\langle u \rangle$ and
-  also $v \notin \langle u \rangle$: it is strictly larger than $\langle u \rangle$, which has order $p$.
-  Its order divides $p^2$ by Lagrange''s theorem and exceeds $p$, so it is $p^2$, and the image is $A$.'
+body: '**Missing step: $\mu$ is onto.** The image of $\mu$ is a subgroup of $A$, being the image of a homomorphism.
+  It contains $u = \mu(u, e)$ and $v = \mu(e, v)$, so it contains $\langle u \rangle$ and also $v \notin \langle
+  u \rangle$: it is strictly larger than $\langle u \rangle$, which has order $p$. Its order divides $p^2$ by Lagrange''s
+  theorem and exceeds $p$, so it is $p^2$, and the image is $A$.'
 source:
   path: lessons/groups/abelian/05-p-groups.md
   first: 691
@@ -26,6 +26,10 @@ annotations:
   technique_note:
   - '[[tech.cover-by-a-product-of-cyclics]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The same surjection from a product of cyclic groups is [[grp.abelian.product-of-cyclics-covers]],
-    and it bounds the order of a group in [[grp.abelian.torsion-generators-finite]]. This is a third proof
-    of [[grp.abelian.order-p-squared]].
+  - The same surjection from a product of cyclic groups is [[grp.abelian.product-of-cyclics-covers]], and it bounds
+    the order of a group in [[grp.abelian.torsion-generators-finite]]. This is a third proof of [[grp.abelian.order-p-squared]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B1.lean
+  declaration: Arche.Lessons.Sol.L4.B1.ex09
+  scope: The multiplication map from <u> x <v> onto A is surjective, for every abelian non-cyclic group of order
+    p^2, and hence A is isomorphic to C_p x C_p.

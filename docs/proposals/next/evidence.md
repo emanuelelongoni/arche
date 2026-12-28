@@ -56,7 +56,9 @@ Twelve invented learners of each kind study for twelve weeks in all thirteen sub
 
 So the repairs help those who begin, and for the others this shows no difference beyond chance. It is no evidence that real readers learn more.
 
-The same evening the page was opened as a beginner who names no subject, and it offered the first reading on rings, "What does it mean that a ring acts?". By the plan it needs nothing, but its examples are groups. The plan says so under `helps`, and the engine had not read that. Now a reading is worth up to 30% less to somebody who has nothing of what helps with it. The 30% is a guess. The first proposal is now one that nothing else would have helped. In the simulation nothing changes beyond chance: proposals fit 93% before and now for those who had begun nothing, and 69% before and now for those who knew things here and there.
+The same evening the page was opened as a beginner who names no subject, and it offered the first reading on rings, "What does it mean that a ring acts?". By the plan it needs nothing, but its examples are groups. The plan says so under `helps`, and the engine had not read that. Now a reading was worth up to 30% less to somebody who has nothing of what helps with it. The 30% was a guess. The first proposal is now one that nothing else would have helped. In the simulation nothing changes beyond chance: proposals fit 93% before and now for those who had begun nothing, and 69% before and now for those who knew things here and there.
+
+On the evening of 28 December the 30% became 40%. At 30% the first proposal for a beginner still hung on the draws in 4 of 336 cases (24 draws, each with "Not sure" in one of the thirteen subjects or in none), and one more reading in the plan was enough to change it. At 35% and more it happened in none of them. For twenty invented beginners over 84 days the change makes no difference beyond chance: proposals fit 92% before and 89 ± 2% now with check-ups, 91% before and 92% now without them. The test now looks at several draws.
 
 ## Known before, or learned here?
 

@@ -24,7 +24,9 @@ export default function Largest() {
     { name: "The right end belongs to it", on: right, set: setRight },
     { name: "The value at ½ is moved to 0", on: moved, set: setMoved },
   ];
-  const kept = left && right && !moved;
+  /** A value that was 0 already is not moved. */
+  const torn = moved && k[2] > 0;
+  const kept = left && right && !torn;
   const where = (x: number) => (x === 0 ? "the missing left end" : x === 1 ? "the missing right end" : "½, where the function is not continuous");
   return (
     <>
@@ -44,12 +46,12 @@ export default function Largest() {
           {k.map((v, i) => (
             <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={1} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
           ))}
-          {[!left && 0, !right && 4, moved && 2].map((i) => typeof i === "number" && <circle key={i} className="missing" cx={X(i / 4)} cy={Y(k[i])} r={9} />)}
-          {moved && <circle className="dot-a" cx={X(1 / 2)} cy={Y(0)} r={6} />}
+          {[!left && 0, !right && 4, torn && 2].map((i) => typeof i === "number" && <circle key={i} className="missing" cx={X(i / 4)} cy={Y(k[i])} r={9} />)}
+          {moved && <circle className="dot-a" cx={X(1 / 2)} cy={Y(0)} r={torn ? Math.min(6, k[2] * H - 10.3) : 6} />}
           {at !== null && <circle className="crowned" cx={X(at)} cy={Y(sup)} r={16} />}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "11em" } as React.CSSProperties}>
-          <p className="big">{at !== null ? `The largest value is ${dec(sup, 2)}, at ${dec(at, 2)}.` : "There is no largest value."}</p>
+          <p className="big">{at !== null ? `The largest value is ${dec(sup, 2)}, at ${dec(at, Number.isInteger(at * 4) ? 2 : 3)}.` : "There is no largest value."}</p>
           <p>
             {at === null
               ? `The least upper bound is ${dec(sup, 2)}. Points whose values come close to it run ${runs.length > 1 ? "to such places as " : "to "}${where(runs[0])}${runs.length > 1 ? ` and ${where(runs[1])}` : ""}.`

@@ -49,7 +49,7 @@ Take stretches whose speeds converge to $2$. [They run together][^triangle]: $u$
 
 For the kilometres, let $T(x)$ be the time when she passes the point $x$. The kilometre that begins at $x$ takes $w(x) = T(x + 1) - T(x)$, for $0 \le x \le 9$. She never stops, so $T$ is continuous, and [so is $w$][^before]. We look for a point where $w$ is least.
 
-[^before]: This is the window of [the page before](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran). *Continuous at $x$:* for every $\varepsilon > 0$ there is a $\delta > 0$ such that the value changes by less than $\varepsilon$ if one goes less than $\delta$ away from $x$. So if points $x_n$ converge to $x$, their values converge to the value at $x$.
+[^before]: This is [the window that slides along the run](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran). *Continuous at $x$:* for every $\varepsilon > 0$ there is a $\delta > 0$ such that the value changes by less than $\varepsilon$ if one goes less than $\delta$ away from $x$. So if points $x_n$ converge to $x$, their values converge to the value at $x$.
 
 No time is negative. So the numbers $w(x)$ have a greatest lower bound $m$. Is $m$ one of them? We can come close: for every $n \ge 1$ there is a kilometre, beginning at some $x_n$, that takes less than $m + \frac1n$, for otherwise $m + \frac1n$ would be a lower bound too.
 
@@ -198,7 +198,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - *For every point there is a $\delta$* is less than *there is a $\delta$ for every point*.
 :::
 
-What if she does stop? Then the time at which she passes a place jumps, although nobody jumps. The first problem shows what this can do. And the story can be [turned over](/read/dev.ana.cont.injective-monotone.first-arrivals): the clock instead of the way.
+What if she does stop? Then the time at which she passes a place jumps, although nobody jumps. And the story can be [turned over](/read/dev.ana.cont.injective-monotone.first-arrivals): the clock instead of the way.
 
 ## Problems
 

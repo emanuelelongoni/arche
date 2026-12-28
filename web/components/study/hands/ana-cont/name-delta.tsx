@@ -65,7 +65,7 @@ export default function NameDelta() {
                 </>
               ) : (
                 <>
-                  Take {points![0]} and {i === 3 || points![1] !== String(hit.y) ? "about " : ""}
+                  Take {points![0]} and {i === 3 || Math.abs(Number(points![1]) - hit.y) > 1e-12 ? "about " : ""}
                   {points![1]}. They
                 </>
               )}{" "}

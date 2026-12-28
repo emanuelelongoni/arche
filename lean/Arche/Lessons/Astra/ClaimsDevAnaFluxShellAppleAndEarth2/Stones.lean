@@ -45,8 +45,8 @@ theorem flux_of_stones (h : Gauss G Φ) (c : E) {r : ℝ} (hr : 0 < r) :
     (∀ p q w : E, dist p c < r → dist q c < r → r < dist w c →
       Φ c r (field G [(1,p),(4,q),(9,w)]) = 4*π*G*5) := by
   refine ⟨fun p hp => ?_, fun q hq => ?_, fun p q w hp hq hw => ?_⟩
-  · rw [h.point c r hr (3,p) hp.ne, if_pos hp]
-  · rw [h.point c r hr (7,q) hq.ne', if_neg hq.not_gt, mul_zero]
+  · rw [h.point c r hr (3,p) hp.ne, ite_eq_left hp]
+  · rw [h.point c r hr (7,q) hq.ne', ite_eq_right hq.not_gt, mul_zero]
   · rw [h.total (c := c) (L := [(1,p),(4,q),(9,w)]) hr (by simp [hp.ne,hq.ne,hw.ne'])]
     norm_num [inside,hp,hq,hw.not_gt]
 
@@ -67,7 +67,7 @@ lemma near_far (hg : 0 < G) : ‖field G mountain (axis 0)‖ = G ∧
   have f : (2:ℝ) • axis 0 - -axis 0 = (3:ℝ) • axis 0 := by module
   simp only [field, mountain, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, e, f, norm_smul, axis_norm]
   norm_num [abs_of_pos hg]
-  <;> ring
+  ring
 
 lemma off_direction (hg : 0 < G) : ¬ ∃ t : ℝ, field G pair 0 = t • (centre pair - 0) := by
   rintro ⟨t,ht⟩
@@ -77,21 +77,33 @@ lemma off_direction (hg : 0 < G) : ¬ ∃ t : ℝ, field G pair 0 = t • (centr
     PiLp.single_apply] at a b
   linarith
 
+lemma no_zero (hg : 0 < G) (x : E) (hx : x ∈ sphere (0 : E) 1) :
+    field G mountain x ≠ 0 := by
+  have e : (2:ℝ) • axis 0 - x ≠ 0 := by
+    intro h
+    rw [← sub_eq_zero.mp h] at hx
+    norm_num [norm_smul] at hx
+  simp only [field, mountain, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  exact smul_ne_zero (div_ne_zero (mul_ne_zero hg.ne' one_ne_zero)
+    (pow_ne_zero _ (norm_ne_zero_iff.mpr e))) e
+
 theorem needs_symmetry (hg : 0 < G) (h : Gauss G Φ) :
+    (∀ (M f : ℝ), f = 4*π*G*M → M = 0 → f = 0) ∧
     (∀ (c : E) (r : ℝ) (L : List Stone), 0 < r → (∀ s ∈ L, dist s.2 c ≠ r) →
       inside c r L = 0 → Φ c r (field G L) = 0) ∧
     (∀ s ∈ mountain, 1 < dist s.2 0) ∧ inside 0 1 mountain = 0 ∧
     Φ 0 1 (field G mountain) = 0 ∧
     axis 0 ∈ sphere (0 : E) 1 ∧ -axis 0 ∈ sphere (0 : E) 1 ∧
-    field G mountain (axis 0) ≠ 0 ∧
+    (∀ x ∈ sphere (0 : E) 1, field G mountain x ≠ 0) ∧
     ‖field G mountain (axis 0)‖ ≠ ‖field G mountain (-axis 0)‖ ∧
     (∀ s ∈ pair, s.2 ≠ 0) ∧ centre pair ≠ 0 ∧
     ¬ ∃ t : ℝ, field G pair 0 = t • (centre pair - 0) := by
   have far : ∀ s ∈ mountain, 1 < dist s.2 0 := by norm_num [mountain,norm_smul]
   have none : inside 0 1 mountain = 0 := by norm_num [inside,mountain,norm_smul]
   obtain ⟨a,b⟩ := near_far hg
-  refine ⟨fun c r L hr off e => by rw [h.total hr off,e,mul_zero], far, none, ?_,
-    by simp, by simp, norm_pos_iff.mp (a.symm ▸ hg), ?_, ?_, ?_, off_direction hg⟩
+  refine ⟨fun M f hM e => by rw [hM,e,mul_zero],
+    fun c r L hr off e => by rw [h.total hr off,e,mul_zero], far, none, ?_,
+    by simp, by simp, no_zero hg, ?_, ?_, ?_, off_direction hg⟩
   · rw [h.total (by norm_num : (0 : ℝ) < 1) (fun s hs => (far s hs).ne'), none, mul_zero]
   · rw [a,b]
     linarith

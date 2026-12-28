@@ -81,7 +81,8 @@ lemma shift (d : Data ε ρ C)
         (I * F (b + ray t) - I * F (ray t)) t := by
     have ht' : 0 < t := zero_lt_one.trans_le ht
     have dr : HasDerivAt ray I t := by
-      simpa [ray] using ((hasDerivAt_id' (t:ℂ)).const_mul I).comp_ofReal
+      unfold ray
+      simpa only [mul_one] using ((hasDerivAt_id' (t:ℂ)).const_mul I).comp_ofReal
     exact ((hG (b + ray t) (by simpa [H,ray])).scomp t (dr.const_add (b:ℂ))).sub
       ((hG (ray t) (by simpa [H,ray])).scomp t dr)
   have lim : Tendsto (fun u => G (b + ray u) - G (ray u)) atTop (𝓝 0) := by

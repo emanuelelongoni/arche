@@ -130,6 +130,32 @@ readings:
     note: >-
       Begin with the graph that has no round, since it explains the test. Take $i$ points away from a round, and at most $i$ pieces are left. So a graph has no round if $i$ points hold together $i+1$ pieces. Make everything else as large as possible, with $i$ points that are joined to all, $i$ single points, and one piece in which all are joined. Its degrees are the staircase that a list must exceed somewhere. For $n=5$ and $i=2$ it is $2,2,2,4,4$. The wrong turn is that a list which fails belongs to a graph without a round. The list $2,2,2,2,2$ fails and belongs only to a round. What is true speaks of lists that are at least as large at every place. The theorem of Dirac is the case in which no $i$ has to be tested. The heart of the proof is to add lines as long as there is no round, and then to choose the missing line whose ends have the most neighbours. Everybody who is not joined to one end has few neighbours, and there are too many such people. It uses the turn in the form of the older proof, comb.graphs.ore.proof, where one line is missing. Show that as a remark after the method. The picture is the staircase for $n=9$ and $i=3$, with the graph beside it. Close by letting the reader find the list with the fewest lines that passes for six points although at least two of them have only two neighbours. It is $2,2,2,4,4,4$, with nine lines.
 
+  - id: how-far-second-round
+    question: How far is it to the second round trip?
+    role: tangent
+    exists: dev.comb.corridors.long.the-second-round
+    answer: >-
+      If every point has exactly three neighbours, the round trips through all points over a given line come in pairs. For bend the end of a path through all points, again and again. Each path has two ways to be bent, or one if it closes to a round trip. So the bendings form corridors, and each corridor that ends somewhere has two ends. The corridor can be very long. There are graphs with $6n+4$ points in which it has at least $2^n$ steps.
+    opening: >-
+      In a country three roads meet in every town, and a traveller knows one round trip through all towns. Is there a second one over the same first road? And if one can walk to it without ever having to choose, how long is the walk?
+    able:
+      - bend the end of a path through all points, and undo it
+      - show by counting ends that a second round trip exists
+      - replace a point by a piece that behaves like a point, and say what the walk pays for it
+    needs:
+      graph-means/when-same-graph: Graphs and degrees.
+    helps:
+      graphs-first/can-one-walk-along-every: There a round trip is made by turning a part of a path, for people with many friends.
+    atoms: [comb.corridors.second-cycle, comb.corridors.insert, comb.corridors.long]
+    shows:
+      terms: [comb.corridors.rooms]
+      proofs: [comb.corridors.second-cycle.proof, comb.corridors.insert.proof, comb.corridors.long.proof]
+      examples: [comb.corridors.eg-four]
+    leads:
+      hard/how-near-are-easy-and-hard: To say whether there is a round trip at all is as hard as anything in NP. Here one is given, and a second one is certain, but nobody knows a fast way to it for every graph.
+    note: >-
+      Let the reader bend the path by hand before the word corridor falls. The wrong turn is that a proof which never asks for a choice must be a good method. The heart is the piece with seven points and exactly one way through between any two of its ports. What is proved about it must be strong enough to be used again inside, so the lemma speaks of the walk and not only of the round trips. Say that only the walk is long, and that the second round trip in these graphs is easily written down. Close with x.comb.corridors.odd-degrees.
+
   - id: how-many-friends-must-one
     question: If any two people have exactly one common friend, does somebody know everybody?
     role: spine

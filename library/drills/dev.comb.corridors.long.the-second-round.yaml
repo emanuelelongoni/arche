@@ -1,0 +1,71 @@
+owner: dev.comb.corridors.long.the-second-round
+piles:
+- name: doors
+  title: Go through a door
+  show: 1
+  place: after "from the new end the road to"
+  note: '*Only one road goes out.* The new end is the town that came directly after the one to which one jumps. Everything before it stays as it was.'
+  items:
+  - id: dev.comb.corridors.long.the-second-round/new-end
+    marks: {purpose: bend-a-path, capability: apply, about: [comb.corridors.rooms], needs: [], world: graphs, load: 1, belief: The new end is the town to which one jumps.}
+    form: numbers
+    question: 'A path visits the towns $1, 2, 3, 4, 5, 6, 7, 8$ in this order. The town $8$ is joined to $3$, $5$ and $7$. It has two doors. Where does the path end after the door over the road to $3$, and where after the door over the road to $5$?'
+    rows: ['over the road to $3$', 'over the road to $5$']
+    answer: [4, 6]
+    explanation: 'Over the road to $3$ the path becomes $1, 2, 3, 8, 7, 6, 5, 4$. Over the road to $5$ it becomes $1, 2, 3, 4, 5, 8, 7, 6$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: pairs
+  title: What pairs forbid
+  show: 2
+  place: after "So the rooms with one door form pairs"
+  note: '*Fix a road.* Evenness holds for each road by itself. What it says about all round trips together one finds by counting the same trips at the three roads of one town.'
+  items:
+  - id: dev.comb.corridors.long.the-second-round/which-number
+    marks: {purpose: parity-of-hamilton-cycles, capability: apply, about: [comb.corridors.second-cycle], needs: [], world: graphs, load: 1, belief: There is always at least one round trip.}
+    form: choice
+    question: 'In a graph every vertex has degree $3$, and $e$ is one of its edges. Which of these numbers cannot be the number of Hamilton cycles that contain $e$?'
+    options: ['$0$', '$2$', '$3$', '$4$']
+    notes: ['The theorem speaks of a second one only if there is a first one.', 'Try four towns, each joined to all others.', '', 'Try the cube.']
+    answer: 2
+    explanation: 'The number is always even. The number $0$ occurs if there is no Hamilton cycle, for example in the graph of Petersen, $2$ for four vertices that are all joined, and $4$ in the cube.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.comb.corridors.long.the-second-round/three-trips
+    marks: {purpose: parity-of-hamilton-cycles, capability: explain, about: [comb.corridors.second-cycle], needs: [], world: graphs, load: 2, belief: The three edges at a vertex may be used unequally often.}
+    form: numbers
+    question: 'A graph in which every vertex has degree $3$ has exactly three Hamilton cycles. Take a vertex and its three edges. How many of the Hamilton cycles contain the first edge, how many the second, how many the third?'
+    rows: ['first edge', 'second edge', 'third edge']
+    answer: [2, 2, 2]
+    explanation: 'Each Hamilton cycle uses two of the three edges, so the three numbers add up to $6$. Each of them is even and at most $3$, so it is $0$ or $2$. Hence all three are $2$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: price
+  title: What a piece costs
+  show: 2
+  place: after "The walk passes the middle of the piece twice"
+  note: '*Count the doors at the town first.* All other doors keep their price. If the piece is put into itself, the price of one level becomes the unit of the next.'
+  items:
+  - id: dev.comb.corridors.long.the-second-round/twelve-doors
+    marks: {purpose: replace-a-vertex-by-a-piece, capability: apply, about: [comb.corridors.insert], needs: [], world: graphs, load: 1, belief: All steps become longer.}
+    form: numbers
+    question: 'A walk goes through $12$ doors. Three of them lead over a road from the end of the path to a town $k$, and each time the path comes to $k$ from the same neighbour $l$. The town $k$ is never the end of the path. Now $k$ is replaced by a piece, and to pass it takes $10$ doors if the path comes from $l$. How many doors has the walk now?'
+    rows: ['doors']
+    answer: [39]
+    explanation: 'Nine doors stay as they are, and each of the three others becomes $10$ doors. This gives $9 + 30 = 39$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.comb.corridors.long.the-second-round/how-many-levels
+    marks: {purpose: exponential-against-linear, capability: apply, about: [comb.corridors.long], needs: [], world: graphs, load: 2, belief: A long walk needs a large net.}
+    form: numbers
+    question: 'With $n$ pieces, one inside the other, a net has $6n + 4$ towns, and its walk has at least $2^n$ doors. What is the smallest $n$ for which this promises at least $1000$ doors? How many towns are that?'
+    rows: ['$n$', 'towns']
+    answer: [10, 64]
+    explanation: 'We have $2^9 = 512$ and $2^{10} = 1024$. The net has $6 \cdot 10 + 4 = 64$ towns. In fact fewer pieces are enough, since the walk grows faster than the promise.'
+    lean:
+      scope: To be written.
+      status: open

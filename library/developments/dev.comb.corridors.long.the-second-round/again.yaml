@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Bend the end of the path
+  ask: How does one get from one path through all towns to another, and why can one always go back?
+  say: 'Let the path begin with $uv$ and end at $w$, and let $x$ be a neighbour of $w$, neither $u$ nor the town before $w$. Go along the path to $x$, jump to $w$, and walk the rest backwards. The new end is the town that came after $x$. It is a neighbour of $x$, and bending the new path at $x$ gives the old one.'
+- part: A corridor has two ends
+  ask: Why does a second round trip exist, if three roads meet in every town?
+  say: 'A room is a path through all towns that begins with the fixed road $uv$. It has one door if its end is a neighbour of $u$, and two doors otherwise. A walk that begins at a room with one door cannot repeat a room, and there are finitely many. So it stops at another room with one door, and this is another round trip over $uv$.'
+- part: How long is it?
+  ask: Why does the proof that the walk arrives not say that it arrives soon?
+  say: 'It uses only that there are finitely many rooms. For $N$ towns there may be as many as a power of $2$ with an exponent that grows with $N$. The proof excludes repetitions, but it does not exclude that the walk passes very many of them.'
+- part: A piece that looks like a town
+  ask: What must a piece have so that one can put it in the place of a town?
+  say: 'Three roads lead out of it, and between any two of them there is exactly one way through all its towns. Then the round trips correspond, and the walk outside stays the same. Only the visits to the piece become longer, by numbers that depend on the piece alone.'
+- part: Nets within nets
+  ask: Where does the doubling come from?
+  say: 'A walk that passes the piece with seven towns, where the path comes to it at $A$, passes the inner town $k$ twice, both times in the same way. If $k$ is replaced by a piece, each of the two passages costs as much as a passage of that piece. So with six more towns the number of doors at least doubles.'
+- part: Certain, and out of reach
+  ask: Is the second round trip hard to find in these nets?
+  say: 'No. It is only the walk through the doors that is long. Whoever knows how the net was built can write the second trip down piece by piece. For arbitrary nets with three roads in each town no method is known whose number of steps stays below a fixed power of the number of towns.'

@@ -20,10 +20,11 @@ readings:
       algorithms/how-one-sort: Counting the steps of a method in the worst case and on average.
       little-machine/what-may-count-as-a-step: Machines with a tape, and what one step may do.
       little-machine/what-does-little-cost: The length of a number is the number of its digits.
-    atoms: [logic.complexity.np-facts]
+    atoms: [logic.complexity.np-facts, logic.complexity.same-easy]
     shows:
-      terms: [logic.complexity.machine, logic.complexity.np]
+      terms: [logic.complexity.machine, logic.complexity.np, logic.complexity.memory]
       proofs: [logic.complexity.np-facts.proof]
+      refutes: [logic.complexity.false-cheap-products]
     leads:
       hard/what-mean-reduce-one-problem: If one cannot show that a problem is hard, one can still show that it is as hard as another one.
       no-procedure/what-waiting-confirms: The sets that a program can list are the problems with a certificate of any length that a program can check. If there is a certificate, a search through all words finds it. But for some of these sets no program can always tell that there is none.
@@ -108,7 +109,7 @@ readings:
     question: How near are easy and hard problems to each other?
     role: tangent
     answer: >-
-      Very near. Conditions with two literals are easy, with three they are as hard as anything in NP. For a walk that uses every line once there is a fast method, and for a round trip that visits every point once nobody knows one. The difference is often that in the easy case one choice forces the next, and in the hard case it leaves options.
+      Very near. Conditions with two literals are easy, with three they are as hard as anything in NP. For a walk that uses every line once there is a fast method, and for a round trip that visits every point once nobody knows one. Pilots and planes can be matched quickly, but pilots, planes and routes in triples are again as hard as anything in NP. The difference is often that in the easy case one choice forces the next, and in the hard case it leaves options.
     opening: >-
       A guide wants to walk along every street of a town exactly once and to come back. Another one wants to visit every square exactly once and to come back. Both draw the same map, a small one with six squares, and later a map of a big city. Try both tasks on the small map. For which of them could you find a rule that you would trust on the big one?
     able:
@@ -118,14 +119,36 @@ readings:
     needs:
       hard/what-mean-reduce-one-problem: Gadgets and reductions.
       graph-means/when-every-line-once: A round walk along all lines exists if the degrees are even and the lines hold together.
-    atoms: [logic.complexity.hamilton-cycle]
+    atoms: [logic.complexity.hamilton-cycle, logic.complexity.three-sides]
     shows:
-      proofs: [logic.complexity.hamilton-cycle.proof]
+      proofs: [logic.complexity.hamilton-cycle.proof, logic.complexity.three-sides.proof]
     leads:
       nearly-best/when-simple-rule-come-close: A shortest round trip through all towns is at least as hard to find as a round trip that uses only given roads. How much longer is one that a simple rule finds?
       graph-means/how-few-colours: Two colours are enough exactly if no round walk has an odd length. For three colours nobody knows a rule that can be tested quickly for all graphs.
     note: >-
       Begin with two literals. The condition "$a$ or $b$" says that if $a$ is false then $b$ is true, and so it is a pair of arrows. A choice for one variable runs along the arrows until nothing more is forced or a contradiction appears. In the first case the choice is never regretted, and one goes on with a variable that has no value yet. In the second case one tries the other value, and if both fail there is no solution. With three literals the falling of one literal leaves an "or", and the running stops. This is the difference that the reader should see. The wrong turn is to believe that a problem with "every line once" and one with "every point once" must be about equally hard because they sound alike. The proof for round trips has one row for each variable, and a row can be crossed to the left or to the right. Draw one row and two points for conditions, one that contains $v$ and one that contains not $v$, each with its detour. Only one of the two detours fits a given direction. Leave the rest to the atom. The map of the opening with six squares may have the squares $1,2,3$ and $4,5,6$ with a street from each of the first three to each of the last three. Every square has three streets, so the first guide fails, and the round trip $1,4,2,5,3,6$ pleases the second one. Do not say that round trips cannot be found quickly. Say that nobody knows a fast method and that one would give fast methods for all of NP. Close with x.logic.complexity.two-sat.
+
+  - id: is-there-something-between
+    question: Is every problem in NP either easy or as hard as all the others?
+    role: tangent
+    answer: >-
+      Only if all of them are easy. If P is not NP, there is a problem in NP that has no fast method and into which the hardest ones cannot be translated. One makes it by punching holes into a hard problem. At some lengths it is the hard problem, and at others it is empty. The holes are so long that no fast translation gets across them, and so far apart that no fast method is right everywhere.
+    opening: >-
+      Nearly every natural problem in NP that people have examined turned out to be easy or to be as hard as any other. Suppose that some are really hard. Must there then be a gap, with nothing in between?
+    able:
+      - build a problem that agrees with another one at some lengths and is empty at others
+      - let the length of an input decide which of two opponents is beaten next
+      - tell a problem made for a proof from one that somebody has met
+    needs:
+      hard/how-near-are-easy-and-hard: What it means that a problem is as hard as any other in NP.
+      no-procedure/can-one-know-in-advance: One opponent after the other is beaten, along a list.
+    atoms: [logic.complexity.between]
+    shows:
+      proofs: [logic.complexity.between.proof]
+    leads:
+      hard/why-question-p-np-difficult: The theorem begins with "if". Why can nobody take the condition away?
+    note: >-
+      The wrong turn is to look for a natural problem that is certainly in between. None is known, and none can be proved to be so without proving that P is not NP. The heart is that the function which says where the holes lie looks only at short words, so it can be computed in the time that is there. Beat two kinds of opponents in turn, the fast methods and the fast translations. Then let the reader say what goes wrong if the holes are given in advance. Close with x.logic.complexity.between-again.
 
   - id: what-more-time-space-buy
     question: Can more time solve new problems?
